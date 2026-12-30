@@ -406,7 +406,7 @@ def beqQuot : (x₁ x₂ : R[X]) → Bool := by
   intro a₁ b₁ a₂ b₂ eqv₁ eqv₂
   let eq₁ : Eq (α := R[X]) ⟦a₁⟧ ⟦a₂⟧ := Quot.sound eqv₁
   let eq₂ : Eq (α := R[X]) ⟦b₁⟧ ⟦b₂⟧ := Quot.sound eqv₂
-  conv => lhs; congr; rw [eq₁, eq₂]
+  conv => lhs; congr; · rw [eq₁, eq₂]
 
 /--
 Boolean equality for the quotient is equality.

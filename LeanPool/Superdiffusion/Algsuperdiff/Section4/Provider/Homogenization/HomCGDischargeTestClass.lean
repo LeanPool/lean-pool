@@ -134,19 +134,19 @@ theorem smoothDual_legs_of_display {m : ℤ}
     {a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain (originCube d m))} {sigma0 : ℝ}
     {u v : H1Function (openCubeSet (originCube d m))} {s : FractionalOrder}
     {p : FiniteLpExponent} {R : ℝ≥0∞}
-    (h : ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) *
+    (h : ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) *
         centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p ≤ R) :
     ENNReal.ofReal sigma0 *
           cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p
             (centeredCubeGradientDifferenceL2Field m u v) ≤
-        ENNReal.ofReal (Real.rpow 3 (s.1 * (m : ℝ))) * R ∧
+        ENNReal.ofReal (Real.rpow 3 (s.val * (m : ℝ))) * R ∧
       cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p
           (centeredCubeFluxDifferenceL2Field m a sigma0 u v) ≤
-        ENNReal.ofReal (Real.rpow 3 (s.1 * (m : ℝ))) * R := by
-  set Wp : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.1 * (m : ℝ))) with hWp
-  set Wm : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) with hWm
+        ENNReal.ofReal (Real.rpow 3 (s.val * (m : ℝ))) * R := by
+  set Wp : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s.val * (m : ℝ))) with hWp
+  set Wm : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) with hWm
   set X : ℝ≥0∞ := centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p with hX
-  have hpair : Wp * Wm = 1 := ofReal_three_rpow_scale_pair s.1 m
+  have hpair : Wp * Wm = 1 := ofReal_three_rpow_scale_pair s.val m
   have hfull : X ≤ Wp * R := by
     calc X = (Wp * Wm) * X := by rw [hpair, one_mul]
       _ = Wp * (Wm * X) := by ring

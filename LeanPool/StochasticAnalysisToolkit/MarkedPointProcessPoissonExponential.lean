@@ -147,13 +147,14 @@ theorem trim_absolutelyContinuous_withDensity_limitProcess_of_lintegral_inv_le
   set M : ℕ → Ω → ℝ := fun n => f n
   set M' := (natFiltration 𝒢).limitProcess M P
   have hmartN : Martingale M (natFiltration 𝒢) P :=
-    ⟨fun n => hmart.1 n, fun i j hij => hmart.2 i j (Nat.cast_le.2 hij)⟩
+    ⟨fun n => hmart.stronglyAdapted n, fun {i j} hij =>
+      hmart.condExp_ae_eq (i := (i : ℝ≥0)) (j := (j : ℝ≥0)) (Nat.cast_le.2 hij)⟩
   have hbdd : ⨆ n, eLpNorm (M n) 1 P < ⊤ :=
     (iSup_comp_le (fun t => eLpNorm (f t) 1 P) _).trans_lt hUI.iSup_eLpNorm_lt
   have hconv : ∀ᵐ ω ∂P, Tendsto (fun n => M n ω) atTop (𝓝 (M' ω)) :=
     hmartN.submartingale.ae_tendsto_limitProcess hbdd
   have hmeas : ∀ n, Measurable fun ω => (ENNReal.ofReal (M n ω))⁻¹ := fun n =>
-    ((hmart.1 n).mono (𝒢.le n)).measurable.ennreal_ofReal.inv
+    ((hmart.stronglyAdapted n).mono (𝒢.le n)).measurable.ennreal_ofReal.inv
   have hliminf : ∫⁻ ω, liminf (fun n => (ENNReal.ofReal (M n ω))⁻¹) atTop ∂P ≠ ⊤ :=
     ne_top_of_le_ne_top hK ((lintegral_liminf_le hmeas).trans
       (liminf_le_of_frequently_le' (Frequently.of_forall hinv)))
@@ -520,7 +521,7 @@ theorem exists_martingale_poissonPredGirsanovDensityAt_uniformIntegrable_of_lint
     rw [← h]
     exact hL t
   have hUI := uniformIntegrable_toReal_of_lintegral_sq z₀ hφ hε hC hφε hφC hμ₀ hH
-    (fun t => (hmart.1 t).mono
+    (fun t => (hmart.stronglyAdapted t).mono
       ((mppFiltrationNNReal (measurable_seqTime (E := E)) measurable_seqMark).le t)) hL'
   exact ⟨L, hL', hmart, hUI, hiff.1 hUI⟩
 
@@ -582,7 +583,7 @@ theorem trim_iSup_mppLaw_girsanovKernel_poissonMPPKernel_equivalent_of_lintegral
     exact hL' t
   refine ⟨hAC, ?_⟩
   have heq := trim_mppLaw_girsanovKernel_iSup_eq_withDensity_limitProcess hy hG hexpl
-    (fun t => hmart.1 t) hL hUI
+    (fun t => hmart.stronglyAdapted t) hL hUI
   let upperBound := ENNReal.ofReal (Real.exp
     ((∫⁻ q in Ioi s₀ ×ˢ univ, ENNReal.ofReal (((φ q).toReal - 1) ^ 2)
       ∂(ennvolume.prod ν)).toReal * ε.toReal⁻¹))
@@ -810,10 +811,12 @@ theorem girsanovKernel_poissonMPPKernel_mutuallySingular
   set M : ℕ → (ℕ → ℝ≥0∞ × E) → ℝ := fun n ω => (L n ω).toReal with hM
   set M' := (natFiltration 𝒢).limitProcess M P with hM'
   have hmartN : Martingale M (natFiltration 𝒢) P :=
-    ⟨fun n => hmart.1 n, fun i j hij => hmart.2 i j (Nat.cast_le.2 hij)⟩
+    ⟨fun n => hmart.stronglyAdapted n, fun {i j} hij =>
+      hmart.condExp_ae_eq (i := (i : ℝ≥0)) (j := (j : ℝ≥0)) (Nat.cast_le.2 hij)⟩
   have hbdd : ⨆ n, eLpNorm (M n) 1 P < ⊤ := by
     refine lt_of_le_of_lt (iSup_le fun n => ?_) ENNReal.one_lt_top
-    rw [eLpNorm_one_eq_lintegral_eNorm ((hmart.1 n).mono (𝒢.le n)).aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm
+      ((hmart.stronglyAdapted n).mono (𝒢.le n)).aestronglyMeasurable]
     calc ∫⁻ ω, ‖M n ω‖ₑ ∂P ≤ ∫⁻ ω, L n ω ∂P := lintegral_mono fun ω => by
           rw [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
           exact ENNReal.ofReal_toReal_le
@@ -846,7 +849,7 @@ theorem girsanovKernel_poissonMPPKernel_mutuallySingular
           ENNReal.coe_lt_top
   have hM'0 : ∀ᵐ ω ∂P, M' ω = 0 := by
     have hmeas : ∀ n, Measurable fun ω => ENNReal.ofReal (M n ω) ^ (1 / 2 : ℝ) := fun n =>
-      ((hmart.1 n).mono (𝒢.le n)).measurable.ennreal_ofReal.pow_const _
+      ((hmart.stronglyAdapted n).mono (𝒢.le n)).measurable.ennreal_ofReal.pow_const _
     have hfatou := lintegral_liminf_le (μ := P) (u := atTop) hmeas
     rw [hsq.liminf_eq] at hfatou
     have hz := (lintegral_eq_zero_iff (Measurable.liminf hmeas)).1 (le_antisymm hfatou zero_le)
@@ -867,7 +870,7 @@ theorem girsanovKernel_poissonMPPKernel_mutuallySingular
     ⋂ n, ⋂ (_ : N ≤ n), {ω | M n ω < 1 / ((k : ℝ) + 1)} with hA
   set S := ⋂ k, ⋃ N, A k N with hS
   have hMm : ∀ n, Measurable[⨆ t, 𝒢 t] (M n) := fun n =>
-    ((hmart.1 n).mono (le_iSup (fun t => (𝒢 t : MeasurableSpace (ℕ → ℝ≥0∞ × E)))
+    ((hmart.stronglyAdapted n).mono (le_iSup (fun t => (𝒢 t : MeasurableSpace (ℕ → ℝ≥0∞ × E)))
       (n : ℝ≥0))).measurable
   have hSm : MeasurableSet[⨆ t, 𝒢 t] S :=
     MeasurableSet.iInter fun k => MeasurableSet.iUnion fun N => MeasurableSet.iInter fun n =>
@@ -884,7 +887,7 @@ theorem girsanovKernel_poissonMPPKernel_mutuallySingular
           refine le_of_tendsto' (tendsto_measure_iUnion_atTop (μ := Pφ) (s := A k) hmonoA)
             fun N => ?_
           have hNm : MeasurableSet[𝒢 N] {ω | M N ω < 1 / ((k : ℝ) + 1)} :=
-            measurableSet_lt (hmart.1 N).measurable measurable_const
+            measurableSet_lt (hmart.stronglyAdapted N).measurable measurable_const
           calc Pφ (A k N) ≤ Pφ {ω | M N ω < 1 / ((k : ℝ) + 1)} :=
                 measure_mono (iInter₂_subset N le_rfl)
             _ = ∫⁻ ω in {ω | M N ω < 1 / ((k : ℝ) + 1)}, ENNReal.ofReal (L N ω).toReal ∂P :=

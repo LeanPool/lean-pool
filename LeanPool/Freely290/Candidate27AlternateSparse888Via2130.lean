@@ -43,7 +43,8 @@ private def candidate27AlternateSparse888Via2130Option0 :
           candidate27AlternateSparse888Via2130Code (d := 1001) (by decide +kernel)
           (by decide +kernel) w y hy)
 
-private def candidate27AlternateSparse888Via2130Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27AlternateSparse888Via2130Masks`. -/
+private def candidate27AlternateSparse888Via2130MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0x6a2626aa6a22e226a26a22a6222e226a66222a622,
@@ -194,8 +195,11 @@ private def candidate27AlternateSparse888Via2130Masks : List ShiftMaskRow :=
           0x0000000000000000000400000000000000400000000000000000000000000000,
           0x0000000000000000000000000000000000000000000004004000000000000004,
           0x0000000004000040040000000000000000000000040000000000000000000000
-        ]⟩,
-    ⟨10,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27AlternateSparse888Via2130Masks`. -/
+private def candidate27AlternateSparse888Via2130MasksChunk1 : List ShiftMaskRow :=
+  [⟨10,
       freelyPackedNat%[
           0x40000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -347,6 +351,9 @@ private def candidate27AlternateSparse888Via2130Masks : List ShiftMaskRow :=
           0x0000000000000000000004000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27AlternateSparse888Via2130Masks : List ShiftMaskRow :=
+  candidate27AlternateSparse888Via2130MasksChunk0 ++ candidate27AlternateSparse888Via2130MasksChunk1
 private def candidate27AlternateSparse888Via2130Rows (r : Fin 4260) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27AlternateSparse888Via2130Masks r.val)
 private def candidate27AlternateSparse888Via2130Tail :=

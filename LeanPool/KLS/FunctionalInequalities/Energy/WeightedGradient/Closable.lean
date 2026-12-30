@@ -289,10 +289,10 @@ theorem operator_isClosable_of_isOpen (hac : (ν : Measure V) ≪ m)
   -- concrete representatives
   have hrep :
     ∀ n, ∃ (g : V → ℝ) (h : IsTest ν B g), ((f n : Lp ℝ 2 (ν : Measure V))) = h.memLp.toLp g :=
-    fun n ↦ (mem_domain_operator_iff ν B hac _).mp (f n).2
+    fun n ↦ (mem_domain_operator_iff ν B hac _).mp (f n).property
   choose g hg hfg using hrep
   have hTf : ∀ n, operator ν B hac (f n) = (hg n).memLp_apply.toLp (apply B (g n)) := fun n ↦
-    operator_apply ν B hac hfr (hg n) (f n).2 (hfg n)
+    operator_apply ν B hac hfr (hg n) (f n).property (hfg n)
   have hΩo : IsOpen Ω :=
     hΩ
   -- y is locally integrable on Ω

@@ -36,8 +36,9 @@ abbrev unitsModule [IsProGalois Γ K Ω] := of (@unitsRep Γ ..) (continuous_pro
 
 instance [Finite A] : Finite (A →+ DiscreteUnits Ω) := .of_equiv _ toMultiplicativeLeft.symm
 
-instance : DivisibleBy (DiscreteUnits Ω) ℤ := @AddGroup.divisibleByIntOfDivisibleByNat _ _
-  (divisibleByOfSMulRightSurj _ _ (swap (·.exists_nsmul)))
+instance : IsDivisibleBy (DiscreteUnits Ω) ℤ :=
+  AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.2
+    ((isDivisibleBy_iff_smul_surjective _ _).2 (swap (·.exists_nsmul)))
 
 variable {Γ} (b : A →+ B →+ C)
 attribute [local simp] ext_iff LE.le forall_mk funext_iff continuous_prod_of_discrete_right
@@ -68,8 +69,9 @@ variable (W : DiscreteModule S Γ) (M : DiscreteModule R Γ) (N :
 
 /-- The cup product Z¹(M) × Z¹(N) → H²(W) of an equivariant pairing b : M × N → W: the class of
 (g, h) ↦ b(x(g), g y(h)). -/
-def cupProduct : Z1 M.ρ →+ Z1 N.ρ →+ W.H2 := (mk' (fun x ↦ mk' (fun y ↦ (⟨fun p ↦ b (x.1 p.1)
-    (N.ρ p.1 (y.1 p.2)), y.2.rec fun _ _ ↦ x.2.imp (by fun_prop) (by aesop)⟩ : Z2 W.ρ)) (by simp))
+def cupProduct : Z1 M.ρ →+ Z1 N.ρ →+ W.H2 := (mk' (fun x ↦ mk' (fun y ↦ (⟨fun p ↦ b (x.val p.1)
+    (N.ρ p.1 (y.val p.2)), y.property.rec fun _ _ ↦ x.property.imp (by fun_prop) (by
+    aesop)⟩ : Z2 W.ρ)) (by simp))
     (by simp)).compr₂ (mk' _)
 
 variable {W M N}

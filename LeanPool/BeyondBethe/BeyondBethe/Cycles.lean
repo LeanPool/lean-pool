@@ -438,10 +438,10 @@ noncomputable def heavyEdgeTranspose
     {n : ℕ} (eta : ℝ) (P : Matrix (Fin n) (Fin n) ℝ) :
     (Σ i, (heavyCoordinates eta (P i) : Type)) ≃
       Σ j, (heavyRows eta P j : Type) where
-  toFun e := ⟨e.2.1, ⟨e.1, by
-    simpa [heavyRows, heavyCoordinates] using e.2.2⟩⟩
-  invFun e := ⟨e.2.1, ⟨e.1, by
-    simpa [heavyRows, heavyCoordinates] using e.2.2⟩⟩
+  toFun e := ⟨e.2.val, ⟨e.1, by
+    simpa [heavyRows, heavyCoordinates] using e.2.property⟩⟩
+  invFun e := ⟨e.2.val, ⟨e.1, by
+    simpa [heavyRows, heavyCoordinates] using e.2.property⟩⟩
   left_inv e := by rcases e with ⟨i, j, h⟩; rfl
   right_inv e := by rcases e with ⟨j, i, h⟩; rfl
 

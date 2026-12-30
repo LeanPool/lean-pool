@@ -30,7 +30,7 @@ section
 variable {s t : StratifiedSpace gr}
 
 private def includeStratum (s : StratifiedSpace gr) (k) : C(s.regularStratum k, s.X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private abbrev restrictStratum (s : StratifiedSpace gr) (k : ℕ) :=
     cochainComplex.pull (includeStratum s k)
@@ -239,7 +239,7 @@ private theorem ExtendedCochain.miss {m : Stabilization s t} {b : cochainComplex
 private def includeHigherStrata (s : StratifiedSpace gr) (k : ℕ) :
     C(s.regularStratum k, higherStrata s k) :=
   ⟨fun x => ⟨x.val, le_of_eq x.property.1.symm⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private theorem isOpen_inclusion_higherStrata (s : StratifiedSpace gr) (k : ℕ) :
     IsOpenEmbedding (includeHigherStrata s k) := by
@@ -247,8 +247,8 @@ private theorem isOpen_inclusion_higherStrata (s : StratifiedSpace gr) (k : ℕ)
   have hr (x : s.X) (hx : s.stratumIndex x = k) : x ∈ V ↔ s.regular x :=
     Set.ext_iff.mp hreg ⟨x, hx⟩
   refine ⟨IsEmbedding.of_comp (includeHigherStrata s k).continuous
-    continuous_subtype_val IsEmbedding.subtypeVal, ?_⟩
-  have hsub : Continuous (Subtype.val : higherStrata s k → s.X) := continuous_subtype_val
+    continuous_subtypeVal IsEmbedding.subtypeVal, ?_⟩
+  have hsub : Continuous (Subtype.val : higherStrata s k → s.X) := continuous_subtypeVal
   convert! ((s.upper k).inter hV).preimage hsub using 1
   ext x
   constructor
@@ -276,7 +276,7 @@ private theorem SupportedClass.lower {b : cochainComplex s.X} (hb : SupportedCla
       hd.symm ▸ hb.regularSupport, hd.symm ▸ hb.tr⟩, ?_⟩
     exact fun x hx => le_of_not_gt (disjoint_left.mp hdis (supp_p _ _ hx))
   let Y := higherStrata s (k + 1)
-  let i : C(Y, s.X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(Y, s.X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsClosedEmbedding i := (higherStrata_closed _ _).isClosedEmbedding_subtypeVal
   -- Primitive on the closed deep subset, via open extension
   obtain ⟨p, hp, hd⟩ : ∃ p, compactSupport p ∧ (cochainComplex _).d p = cochainComplex.pull i b
@@ -360,7 +360,7 @@ public theorem trace_zero (G : InductionData) (s : StratifiedSpace G.grading)
     (hc : IsCompact (supp b))
     (hr : supp ((cochainComplex s.X).d b) ⊆ range (Subtype.val : s.regularStratum 0 → s.X)) :
     (s.atlas 0 (by rw [G.top]; decide)).trace
-      (cochainComplex.pull (⟨Subtype.val, continuous_subtype_val⟩ : C(s.regularStratum 0,
+      (cochainComplex.pull (⟨Subtype.val, continuous_subtypeVal⟩ : C(s.regularStratum 0,
         s.X)) ((cochainComplex s.X).d b)) = 0 := by
   by_contra h
   have hb : SupportedClass G s b := ⟨hp, hc, inter_subset_left.trans hr, h⟩

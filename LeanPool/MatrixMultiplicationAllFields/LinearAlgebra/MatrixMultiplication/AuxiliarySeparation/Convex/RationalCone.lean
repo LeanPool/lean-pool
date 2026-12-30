@@ -174,7 +174,7 @@ theorem exists_nonneg_rat_solution_of_real
   obtain ⟨x, hxpos, hxeq⟩ := h
   have hb := mem_rationalCone_of_nonneg_real_solution A b x hxpos hxeq
   obtain ⟨q, hq⟩ := (Submodule.mem_span_range_iff_exists_fun (Nonneg ℚ)).1 hb
-  refine ⟨fun i ↦ (q i : ℚ), fun i ↦ (q i).property, ?_⟩
+  refine ⟨fun i ↦ (q i : ℚ), fun i ↦ (q i).val_nonneg, ?_⟩
   intro j
   have hj := congrFun hq j
   simpa only [Finset.sum_apply, Pi.smul_apply, ← Nonneg.coe_smul, smul_eq_mul] using hj

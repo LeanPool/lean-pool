@@ -115,7 +115,7 @@ theorem F2_mem_closure_testClasses {n : ℕ} (D : TopologicalSpace.Opens (Fin n 
     (w : SobolevSpace D p) ∈ closure (f2TestClasses D p) := by
   have hw : (w : SobolevSpace D p) ∈
       ((Submodule.span ℝ (f2TestClasses D p)).topologicalClosure : Set (SobolevSpace D p)) :=
-    w.2
+    w.property
   rw [Submodule.topologicalClosure_coe] at hw
   exact closure_mono (F2_span_testClasses_subset D p) hw
 

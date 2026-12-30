@@ -38,10 +38,10 @@ theorem exists_centered_weightedSource_moment_vectors {b : ℝ}
               (sourceMomentBase b * T) ^ (∑ j, α j) ∧
             (∀ x : SourceTestSpace hm W,
               inner ℂ (ofReal (x : SourceHilbert hm W)) ((sourceReserve hm W ^ b) u) =
-                (centeredSpatialTestMoment a x.1.1 α : ℂ)) ∧
+                (centeredSpatialTestMoment a x.val.1 α : ℂ)) ∧
             (∀ x : SourceTestSpace hm W,
               inner ℂ (ofReal (x : SourceHilbert hm W)) ((sourceReserve hm W ^ b) v) =
-                (centeredSpatialTestMoment a x.1.2 α : ℂ)) := by
+                (centeredSpatialTestMoment a x.val.2 α : ℂ)) := by
   obtain ⟨C, hC, hbound⟩ := exists_weightedSource_moment_vectors hb hb1
   refine ⟨C, hC, ?_⟩
   intro m hm T hT a W hW α
@@ -62,8 +62,8 @@ theorem exists_centered_weightedSource_moment_vectors {b : ℝ}
         (translatedSourceTest hm (-a)
           (fun x hx => by simpa only [sub_eq_add_neg] using hWU x hx) y) = y := by
     apply Subtype.ext
-    change timeZeroTranslate a (timeZeroTranslate (-a) y.1) = y.1
-    simpa only [neg_neg] using timeZeroTranslate_neg_cancel (-a) y.1
+    change timeZeroTranslate a (timeZeroTranslate (-a) y.val) = y.val
+    simpa only [neg_neg] using timeZeroTranslate_neg_cancel (-a) y.val
   have hpair (w : ComplexSourceHilbert hm U) (y : SourceTestSpace hm W) :
       inner ℂ (ofReal (y : SourceHilbert hm W)) ((sourceReserve hm W ^ b) (e w)) =
         inner ℂ (ofReal

@@ -447,11 +447,11 @@ theorem exists_cuff_core (hS : IsSurface S) [ConnectedSpace S] {a b c : ℕ} (hm
     have h6 := mem_V_of_subdrawing (hg.path (f' a')).1 (c2 a' hz') hzV
     exact disjoint_left.mp (hg.path_disj _ _ (hf'.ne hne)) h5 h6
   have hβ2 : β + 2 < β + 3 := by omega
-  have hlay : ∀ i : Fin (v / 2), ks + 1 + i.1 < β := fun i => by
-    have := i.2
+  have hlay : ∀ i : Fin (v / 2), ks + 1 + i.val < β := fun i => by
+    have := i.isLt
     omega
-  exact ⟨En lY, En l0, Δ', Ds (β + 2), N l0, B (β + 2), R, x, t, Q, fun i => N ⟨ks + 1 + i.1,
-    hlay i⟩, fun i => En ⟨ks + 1 + i.1, hlay i⟩,
+  exact ⟨En lY, En l0, Δ', Ds (β + 2), N l0, B (β + 2), R, x, t, Q, fun i => N ⟨ks + 1 + i.val,
+    hlay i⟩, fun i => En ⟨ks + 1 + i.val, hlay i⟩,
     { nkSub := (hg.circuit l0).1
       nkCirc := (hg.circuit l0).2.1
       discE := (hEn l0).1
@@ -489,7 +489,7 @@ theorem exists_cuff_core (hS : IsSurface S) [ConnectedSpace S] {a b c : ℕ} (hm
       layerIn := fun i => hDint _
       layerY := fun i => hmono _ _ (by
         simp only [hlY, Fin.le_def]
-        have := i.2
+        have := i.isLt
         omega)
       layerOff := fun i => disjoint_left.mpr fun z hz hz' => (hΔ'l _ (by
         simp only [hl1, Fin.le_def]

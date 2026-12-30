@@ -59,7 +59,8 @@ lemma entireTheta_translate_finiteImage (hB : ∀ l z, B l z = star l ⬝ᵥ z) 
   ext; erw [thetaShift_apply, entireTheta, entireTheta, ← V.apply_vecAtPoint_add f γ,
     ← heisRep_right_rho, ϱ_apply]
   simp_rw [vecAtPoint_eq_adelicSum, ← adelicSum_real_eq_realVec ε, OrthogonalSum.beta_equiv,
-    ← map_add]; simp [i.1, hB, mul_assoc, realHeis, ← exp_add, mul_add, add_mul, -realImage]; grind
+    ← map_add]; simp [i.signs_eq_one, hB, mul_assoc, realHeis, ← exp_add, mul_add, add_mul,
+    -realImage]; grind
 
 include hb hB
 
@@ -91,7 +92,7 @@ lemma Space.exists_entireTheta_eq {d : E} (hd : ↑d ∈ Ô E) {N : ℕ} (h0 : N
   change LatticeForm L at B
   have U γ f : T _ = B.thetaShift _ (T f) := entireTheta_translate_finiteImage γ V hB f
   have hv : T V.vacElem ∈ B.thetaSpace (canonicalMultiplier B b) :=
-    mem_thetaSpace_iff_normalizedShift.2 ⟨differentiable_entireTheta i.1 (by simp), by
+    mem_thetaSpace_iff_normalizedShift.2 ⟨differentiable_entireTheta i.signs_eq_one (by simp), by
     simpa [normalizedShift, ← U, ← semichar_finiteImage, *, -funext_iff] using
       fun x ↦ congrArg T ∘ finHeisOp_vacElem ∘ smul_mem_stdLattice (star_mem_Ô hd)⟩
   let ⟨H, _⟩ : IsAppellHumbert B (canonicalMultiplier B b) ∧ IsPosRiemann B :=
@@ -101,13 +102,14 @@ lemma Space.exists_entireTheta_eq {d : E} (hd : ↑d ∈ Ô E) {N : ℕ} (h0 : N
     (by simp [isAppellHumbert_iff, mul_comm, hB, -funext_iff]) x y).symm⟩, isPosRiemann_of_re_pos
     (by simp [← normSq_apply, normSq_nonneg, Finset.sum_pos_iff_of_nonneg, *])⟩
   choose γ e using fun a : B.dualLattice ↦ (H.exists_nsmul_mem_of_mem_dualLattice.elim fun M e ↦
-    (hL.1 (e.2 _ a.2)).imp' ((star d / M) • ·) (by clear * - e; simp_all) : ∃ γ, -realImage γ = a)
+    (hL.1 (e.2 _ a.property)).imp' ((star d / M) • ·) (by clear * - e; simp_all) : ∃ γ,
+        -realImage γ = a)
   have k a : d • finiteImage (γ a) ∈ _ :=
     mem_stdLattice_iff_psi₀.2 (denseRange_finiteImage.induction_on · (isClosed_imp
     isOpen_stdLattice (isClosed_eq (by fun_prop) (by fun_prop))) fun y s ↦ by
     simpa [*, smul_left_inj, canonicalMultiplier, ← algebraMap_smul (𝔸f E), -dotProduct]
       using (by simpa only [finHeisOp, _root_.smul_apply, @map_smul _ ℂ, U, e, hL.2 ⟨y, s, rfl⟩,
-      smul_smul, thetaShift_of_mem hv, thetaShift_of_mem (thetaShift_mem_of_dual a.2 hv),
+      smul_smul, thetaShift_of_mem hv, thetaShift_of_mem (thetaShift_mem_of_dual a.property hv),
       H.thetaShift_thetaShift] using congr(B.thetaShift (-a) (T $(V.finHeisOp_comm
       (finiteImage (γ a)) (finiteImage (star d • y)) V.vacElem))).symm :))
   obtain ⟨⟨F, hF, rfl⟩, c⟩ := thetaSpace_le_of_thetaShift_mem hv ‹_› (.map ..) (⟨_,

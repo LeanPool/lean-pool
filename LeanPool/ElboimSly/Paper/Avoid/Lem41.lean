@@ -116,7 +116,7 @@ theorem es4_1 (hd : 5 ≤ d) :
         avoidPath (cycNgood N) ω ∘ fun s : ℝ≥0 => (min (a ω + s) (Tr ω)).toNNReal := by
       funext s
       have h0 : 0 ≤ min (a ω + (s : ℝ)) (Tr ω) :=
-        le_min (by linarith [ha0 ω, s.2]) (le_trans (ha0 ω) (haT ω))
+        le_min (by linarith [ha0 ω, s.val_nonneg]) (le_trans (ha0 ω) (haT ω))
       simp only [Function.comp, avoidPath, Real.coe_toNNReal _ h0]
       rfl
     rw [e]

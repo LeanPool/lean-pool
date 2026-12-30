@@ -23,7 +23,7 @@ namespace PathLaws.WholeLine
 /-- Restrict a continuous path to the compact interval `[-m, m]`. -/
 def restrictToWindow {E : Type*} [TopologicalSpace E] (m : ℕ)
     (f : C(ℝ, E)) : C(Icc (-(m : ℝ)) (m : ℝ), E) :=
-  f.comp ⟨Subtype.val, continuous_subtype_val⟩
+  f.comp ⟨Subtype.val, continuous_subtypeVal⟩
 
 end PathLaws.WholeLine
 

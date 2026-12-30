@@ -35,11 +35,11 @@ theorem ae_canonical_drift_pinned_at_extreme_support
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
-    (hext : (∀ k : SupportTilt g, SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
-      (∀ k : SupportTilt g, SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+    (hh : SupportsAt g η h.val)
+    (hext : (∀ k : SupportTilt g, SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
+      (∀ k : SupportTilt g, SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
-      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i) :
+      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i) :
     let mProc : MeasurableSpace ProcessSample := inferInstance
     let I : MeasurableSpace ProcessSample :=
       ⨅ z : Lattice, @MeasurableSpace.invariants ProcessSample mProc (processShift z)
@@ -47,7 +47,7 @@ theorem ae_canonical_drift_pinned_at_extreme_support
     let u : Fin 2 → ProcessSample → ℝ :=
       fun i => P[B 0 (finiteEdgeStep i) | I]
     ∀ᵐ s ∂P, SupportsAt g η (-u 0 s, -u 1 s) ∧
-      ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.1 i := by
+      ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.val i := by
   classical
   have hGeometry :=
     LPPDifferentiability.expected_rate_shape_geometry_of_absolute_moment
@@ -74,12 +74,12 @@ theorem ae_canonical_drift_pinned_at_extreme_support
     intro i
     exact integrable_condExp
   have hUMean : ∀ i : Fin 2,
-      (∫ s, u i s ∂P) = -finiteTiltCoordinate h.1 i := by
+      (∫ s, u i s ∂P) = -finiteTiltCoordinate h.val i := by
     intro i
     calc
       (∫ s, u i s ∂P) = ∫ s, B 0 (finiteEdgeStep i) s ∂P := by
         exact integral_condExp hI
-      _ = -finiteTiltCoordinate h.1 i := hMean i
+      _ = -finiteTiltCoordinate h.val i := hMean i
   -- The native producer supplies the same canonical drift's majorant.
   have hMajorant := ae_canonical_drift_majorizes_expected_shape
     μ hmoment P hMarginal hShift B hB hInt hRec g hg

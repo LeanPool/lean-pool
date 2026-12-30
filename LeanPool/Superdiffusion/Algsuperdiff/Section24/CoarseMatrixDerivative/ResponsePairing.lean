@@ -56,7 +56,7 @@ def pairing (U : Domain d) (a : CoeffOn U) (h : LInfMatrixFieldOn U)
     (P Q : BlockVec d) : ℝ :=
   volumeAverage (U : Set (Vec d)) (fun x =>
     vecDot (adjointResponseGradient U a P x)
-      (matVecMul (h.1 x) (primalResponseGradient U a Q x)))
+      (matVecMul (h.val x) (primalResponseGradient U a Q x)))
 
 /-- The diagonal quadratic form of the response-gradient perturbation pairing. -/
 def quadraticForm (U : Domain d) (a : CoeffOn U) (h : LInfMatrixFieldOn U)
@@ -107,7 +107,7 @@ theorem pairing_integrable (U : Domain d) (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) (P Q : BlockVec d) :
     IntegrableOn (fun x =>
       vecDot (adjointResponseGradient U a P x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Q x)))
+        (matVecMul (h.val x) (primalResponseGradient U a Q x)))
       (U : Set (Vec d)) := by
   apply integrableOn_vecDot_of_memVectorL2
   · exact (canonicalMaximizer
@@ -131,21 +131,21 @@ theorem average_eq_of_isResponseMaximizers
       vecDot
         ((canonicalMaximizer
           (responseExistenceTheory U a.transpose) p q).toSolution.toH1.grad x)
-        (matVecMul (h.1 x)
+        (matVecMul (h.val x)
           ((canonicalMaximizer
             (responseExistenceTheory U a) p (-q)).toSolution.toH1.grad x))) =
       average U (fun x =>
-        vecDot (vAdj.toH1.grad x) (matVecMul (h.1 x) (v.toH1.grad x))) := by
+        vecDot (vAdj.toH1.grad x) (matVecMul (h.val x) (v.toH1.grad x))) := by
   change
     volumeAverage (U : Set (Vec d)) (fun x =>
       vecDot
         ((canonicalMaximizer
           (responseExistenceTheory U a.transpose) p q).toSolution.toH1.grad x)
-        (matVecMul (h.1 x)
+        (matVecMul (h.val x)
           ((canonicalMaximizer
             (responseExistenceTheory U a) p (-q)).toSolution.toH1.grad x))) =
       volumeAverage (U : Set (Vec d)) (fun x =>
-        vecDot (vAdj.toH1.grad x) (matVecMul (h.1 x) (v.toH1.grad x)))
+        vecDot (vAdj.toH1.grad x) (matVecMul (h.val x) (v.toH1.grad x)))
   apply volumeAverage_congr_ae
   have hadj := canonicalMaximizer_sameGradientAE_of_isResponseMaximizer hvAdj
   have hprimal := canonicalMaximizer_sameGradientAE_of_isResponseMaximizer hv
@@ -158,12 +158,12 @@ theorem pairing_add_left (U : Domain d) (a : CoeffOn U)
   unfold pairing
   have hcongr :
       (fun x => vecDot (adjointResponseGradient U a (X + Y) x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Z x)))
+        (matVecMul (h.val x) (primalResponseGradient U a Z x)))
         =ᵐ[volumeMeasureOn (U : Set (Vec d))]
       fun x => vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Z x)) +
+        (matVecMul (h.val x) (primalResponseGradient U a Z x)) +
         vecDot (adjointResponseGradient U a Y x)
-          (matVecMul (h.1 x) (primalResponseGradient U a Z x)) := by
+          (matVecMul (h.val x) (primalResponseGradient U a Z x)) := by
     filter_upwards [adjointResponseGradient_add U a X Y] with x hx
     simp only [hx, vecDot_add_left]
   rw [volumeAverage_congr_ae hcongr]
@@ -175,17 +175,17 @@ theorem pairing_smul_left (U : Domain d) (a : CoeffOn U)
   unfold pairing
   have hcongr :
       (fun x => vecDot (adjointResponseGradient U a (c • X) x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x)))
+        (matVecMul (h.val x) (primalResponseGradient U a Y x)))
         =ᵐ[volumeMeasureOn (U : Set (Vec d))]
       fun x => c • vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x)) := by
+        (matVecMul (h.val x) (primalResponseGradient U a Y x)) := by
     filter_upwards [adjointResponseGradient_smul U a c X] with x hx
     simp only [hx, vecDot_smul_left, smul_eq_mul]
   rw [volumeAverage_congr_ae hcongr]
   simpa [smul_eq_mul] using!
     (volumeAverage_smul (U : Set (Vec d)) c (fun x =>
       vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x))))
+        (matVecMul (h.val x) (primalResponseGradient U a Y x))))
 
 theorem pairing_add_right (U : Domain d) (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) (X Y Z : BlockVec d) :
@@ -193,12 +193,12 @@ theorem pairing_add_right (U : Domain d) (a : CoeffOn U)
   unfold pairing
   have hcongr :
       (fun x => vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a (Y + Z) x)))
+        (matVecMul (h.val x) (primalResponseGradient U a (Y + Z) x)))
         =ᵐ[volumeMeasureOn (U : Set (Vec d))]
       fun x => vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x)) +
+        (matVecMul (h.val x) (primalResponseGradient U a Y x)) +
         vecDot (adjointResponseGradient U a X x)
-          (matVecMul (h.1 x) (primalResponseGradient U a Z x)) := by
+          (matVecMul (h.val x) (primalResponseGradient U a Z x)) := by
     filter_upwards [primalResponseGradient_add U a Y Z] with x hx
     simp only [hx, matVecMul_add, vecDot_add_right]
   rw [volumeAverage_congr_ae hcongr]
@@ -210,17 +210,17 @@ theorem pairing_smul_right (U : Domain d) (a : CoeffOn U)
   unfold pairing
   have hcongr :
       (fun x => vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a (c • Y) x)))
+        (matVecMul (h.val x) (primalResponseGradient U a (c • Y) x)))
         =ᵐ[volumeMeasureOn (U : Set (Vec d))]
       fun x => c • vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x)) := by
+        (matVecMul (h.val x) (primalResponseGradient U a Y x)) := by
     filter_upwards [primalResponseGradient_smul U a c Y] with x hx
     simp only [hx, matVecMul_smul, vecDot_smul_right, smul_eq_mul]
   rw [volumeAverage_congr_ae hcongr]
   simpa [smul_eq_mul] using!
     (volumeAverage_smul (U : Set (Vec d)) c (fun x =>
       vecDot (adjointResponseGradient U a X x)
-        (matVecMul (h.1 x) (primalResponseGradient U a Y x))))
+        (matVecMul (h.val x) (primalResponseGradient U a Y x))))
 
 end
 

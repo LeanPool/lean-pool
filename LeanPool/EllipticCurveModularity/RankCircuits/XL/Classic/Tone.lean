@@ -88,7 +88,7 @@ def val : Tone →ₗ[ℂ] (ℍ → ℂ) := InTune.space.subtype
 
 theorem val_inj : Function.Injective val := InTune.space.subtype_injective
 
-theorem tuned (f : Tone) : InTune f.val := f.2
+theorem tuned (f : Tone) : InTune f.val := f.property
 
 /-- The slash action of `g` on a `Tone`. -/
 def slash (f : Tone) (g : G) : Tone := ⟨_, f.tuned.slash g⟩

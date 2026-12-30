@@ -87,14 +87,14 @@ theorem integrable_matrixGaussian {P : Matrix ι ι ℝ} (hP : P.PosDef) :
   classical
   let S := CFC.sqrt P
   let f : (ι → ℝ) → ℝ := fun x => ∏ i, Real.exp (-(1 / 2) * (x i) ^ 2)
-  have hSmeas : Measurable (Matrix.toLin' S) :=
+  have hSmeas : Measurable (Matrix.mulVecLin S) :=
     (LinearMap.continuous_on_pi _).measurable
   have hdet : S.det ≠ 0 := (matrix_sqrt_posDef hP).det_pos.ne'
-  have hf : Integrable f (Measure.map (Matrix.toLin' S) volume) := by
+  have hf : Integrable f (Measure.map (Matrix.mulVecLin S) volume) := by
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdet]
     exact integrable_standard_product_gaussian.smul_measure ENNReal.ofReal_ne_top
   have hcomp := hf.comp_measurable hSmeas
-  have heq : f ∘ Matrix.toLin' S = matrixGaussian P := by
+  have heq : f ∘ Matrix.mulVecLin S = matrixGaussian P := by
     funext x
     exact (matrixGaussian_eq_product_sqrt hP x).symm
   rwa [heq] at hcomp
@@ -105,7 +105,7 @@ theorem integral_matrixGaussian [DecidableEq ι] {P : Matrix ι ι ℝ} (hP : P.
       Real.sqrt (2 * Real.pi) ^ Fintype.card ι / Real.sqrt P.det := by
   let S := CFC.sqrt P
   let f : (ι → ℝ) → ℝ := fun x => ∏ i, Real.exp (-(1 / 2) * (x i) ^ 2)
-  have hSmeas : Measurable (Matrix.toLin' S) :=
+  have hSmeas : Measurable (Matrix.mulVecLin S) :=
     (LinearMap.continuous_on_pi _).measurable
   have hdetpos : 0 < S.det := (matrix_sqrt_posDef hP).det_pos
   have hf : StronglyMeasurable f := by fun_prop
@@ -114,7 +114,7 @@ theorem integral_matrixGaussian [DecidableEq ι] {P : Matrix ι ι ℝ} (hP : P.
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdetpos.ne', integral_smul_measure,
     ENNReal.toReal_ofReal (by positivity)] at h
   simp only [abs_inv, abs_of_pos hdetpos, smul_eq_mul] at h
-  have heq : (fun x => f (Matrix.toLin' S x)) = matrixGaussian P := by
+  have heq : (fun x => f (Matrix.mulVecLin S x)) = matrixGaussian P := by
     funext x
     exact (matrixGaussian_eq_product_sqrt hP x).symm
   rw [heq] at h

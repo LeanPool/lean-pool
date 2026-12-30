@@ -33,10 +33,10 @@ lemma finIdeleAbs_adeleNorm y : finIdeleAbs (.map (adeleNorm K L) y) = finIdeleA
     ideleAbs] using (finIdeleAbs_principalIdele (x.map _)).trans (norm_norm.substr
     (finIdeleAbs_principalIdele x).symm))
 
-@[simp] lemma norm_localNorm y : ‖(localNorm K w y).1‖ = ‖y.1‖ := by
+@[simp] lemma norm_localNorm y : ‖(localNorm K w y).val‖ = ‖y.val‖ := by
   simp [← finIdeleAbs_locIdele, ← adeleNorm_locIdele, finIdeleAbs_adeleNorm]
 
-lemma v_localNorm {f} (hf : (w.below K).q ^ f = w.q) y : v (localNorm K w y).1 = v y.1 ^ f :=
+lemma v_localNorm {f} (hf : (w.below K).q ^ f = w.q) y : v (localNorm K w y).val = v y.val ^ f :=
     (toNNReal_strictMono (one_lt_absNorm_nnreal _)).injective (NNReal.eq (by
   simpa [norm_def, toNNReal_neg_apply, ← hf, ← zpow_natCast, zpow_comm] using norm_localNorm y))
 

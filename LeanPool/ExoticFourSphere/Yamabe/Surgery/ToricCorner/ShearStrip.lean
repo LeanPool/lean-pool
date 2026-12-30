@@ -83,7 +83,9 @@ private theorem model_germ (hw : ValidPitch w) (hx : 0 < x) (hy : 0 < y)
   have hs₀ := hw.pos (a.ax (dil x y *ᵥ z))
   have he : Real.smoothTransition (2 - r * (dil x y *ᵥ z) 1) = cutoff (r * y) z := by
     simp [cutoff, dil_mulVec, mul_assoc]
-  rw [pullCoord, rayField, tail_eq_recipe, ExceptionalProfile.stretchFactor_tail hs₀ _
+  rw [pullCoord, rayField]
+  dsimp only
+  rw [tail_eq_recipe, ExceptionalProfile.stretchFactor_tail hs₀ _
     (hkz.le.trans (le_abs_self _)),
     recipe_dil hx.ne' hy.ne' hs₀.ne' hnz, model, pitch_dev hy, he]
 

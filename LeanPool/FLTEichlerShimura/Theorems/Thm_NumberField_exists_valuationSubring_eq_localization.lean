@@ -121,7 +121,7 @@ theorem mem_or_inv_mem (x : ℚ̄) : x ∈ carrier Qt ∨ x⁻¹ ∈ carrier Qt 
     ⟨Qt.comap (algebraMap (𝓞 K) (𝓞 ℚ̄)), Ideal.IsPrime.comap _, comap_ne_bot Qt K⟩
   obtain ⟨n, d, hnd⟩ :=
     IsDedekindDomain.HeightOneSpectrum.exists_primeCompl_mul_eq_or_mul_eq (K := K) v ⟨x, hxK⟩
-  have hd : algebraMap (𝓞 K) (𝓞 ℚ̄) d ∉ Qt := fun h => d.2 (Ideal.mem_comap.mpr h)
+  have hd : algebraMap (𝓞 K) (𝓞 ℚ̄) d ∉ Qt := fun h => d.property (Ideal.mem_comap.mpr h)
   have coe_alg : ∀ a : 𝓞 K, ((algebraMap (𝓞 K) (𝓞 ℚ̄) a : 𝓞 ℚ̄) : ℚ̄) = ((algebraMap (𝓞 K) K a : K)
     : ℚ̄) :=
     fun _ => rfl
@@ -136,7 +136,7 @@ theorem mem_or_inv_mem (x : ℚ̄) : x ∈ carrier Qt ∨ x⁻¹ ∈ carrier Qt 
     simp only [MulMemClass.coe_mul] at hK
     have hx0 : x ≠ 0 := by
       rintro rfl
-      apply d.2
+      apply d.property
       have hd0 : (algebraMap (𝓞 K) K (d : 𝓞 K) : K) = 0 := by
         apply Subtype.ext
         change ((algebraMap (𝓞 K) K (d : 𝓞 K) : K) : ℚ̄) = 0

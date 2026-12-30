@@ -75,7 +75,7 @@ theorem ginibreHamiltonian_stopped_exit_bound
       ginibreRealPaperSpeedGenerator n α (ginibreHamiltonian n) (X t ω)) ≤ᵐ[μ]
       (fun _ => (4*α)*(T : ℝ)) := by
     filter_upwards [hfree, hLg] with ω hf hi
-    have h := intervalIntegral.integral_mono_on (σ ω).property hi
+    have h := intervalIntegral.integral_mono_on (σ ω).val_nonneg hi
       (intervalIntegrable_const (c := 4*α))
       (fun t ht => ginibreRealPaperSpeedGenerator_hamiltonian_le hn α hα (X t ω) (hf t ht))
     have ht : (σ ω : ℝ) ≤ (T : ℝ) := hσT ω
@@ -86,7 +86,7 @@ theorem ginibreHamiltonian_stopped_exit_bound
   have hlower : (fun _ : Ω => -ginibreHamiltonianLowerBoundConstant n) ≤ᵐ[μ]
       (fun ω => ginibreHamiltonian n (X (σ ω : ℝ) ω)) := by
     filter_upwards [hfree] with ω hf
-    exact ginibreHamiltonian_bounded_below hn _ (hf _ ⟨(σ ω).property, le_rfl⟩)
+    exact ginibreHamiltonian_bounded_below hn _ (hf _ ⟨(σ ω).val_nonneg, le_rfl⟩)
   simpa only [sub_neg_eq_add] using continuous_stopped_lyapunov_exit_bound hN hcont hN0
     hσ hσT hA hIto hupper hlower hR
 

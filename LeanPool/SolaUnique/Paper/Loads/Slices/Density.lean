@@ -154,7 +154,7 @@ private theorem weak_first_on_box {m : ℕ} {Ω : TopologicalSpace.Opens (Ambien
   have hEq : ∫ x in D, F x = -∫ x in D, G x := by
     rw [← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hbox hF,
       ← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hbox hG]
-    exact (v.2 0 θ hθ hθc (hθD.trans hbox)).2.2
+    exact (v.property 0 θ hθ hθc (hθD.trans hbox)).2.2
   calc
     _ = ∫ z, F (join m z) ∂((volume.restrict (Ioo a b)).prod (volume.restrict B)) :=
       integral_congr_ae (by filter_upwards [hu] with z hz; rw [hz]; simp [F, hθ', split_join])
@@ -278,8 +278,8 @@ private theorem smooth_slice_integral {m : ℕ} (Q : Problem)
   obtain ⟨C, hbound⟩ := hΩb.isCompact_closure.bddAbove_image hφ.norm.continuousOn
   change (∫ᵛ x : Q.carrier Ω, φ x ∂<•ν.withDensityᵥ (fun x : Q.carrier Ω => ψ x)) = _
   rw [integrate_weight (ψ := fun x : Q.carrier Ω => ψ x) (φ := fun x : Q.carrier Ω => φ x)
-        (hψ.continuous.measurable.comp measurable_subtype_coe)
-        (hφ.measurable.comp measurable_subtype_coe) hψi
+        (hψ.continuous.measurable.comp measurable_subtypeVal)
+        (hφ.measurable.comp measurable_subtypeVal) hψi
         (C := C) (fun x => hbound (mem_image_of_mem _ (hCΩ x.property))),
     show ν = μ.comap Subtype.val from rfl, integral_subtype_comap hC (fun x => ψ x * φ x), hμC, hμ,
     he.measurableEmbedding.integral_map]
@@ -324,7 +324,7 @@ private theorem tested_pairing_limit {m : ℕ} (Q : Problem)
           ((tsupport_comp_subset_preimage ψ (split m).continuous).trans
             ((preimage_mono hψs).trans hbox))
         ∀ L : ↥(Q.testSubmodule Ω p) →L[ℝ] ℝ, IsEnergyPairing Q Ω hΩb hΩL p γ L →
-          L v = ∫ y, ψ (t.val, y) * U ⟨t.val, Ioo_subset_Icc_self t.2⟩ y ∂νB := by
+          L v = ∫ y, ψ (t.val, y) * U ⟨t.val, Ioo_subset_Icc_self t.property⟩ y ∂νB := by
   let B := univ.pi (fun i => Ioo (l i) (h i))
   have hB : IsOpen B := isOpen_set_pi finite_univ (fun _ _ => isOpen_Ioo)
   let νB : Measure (Cross m) := volume.restrict B
@@ -363,7 +363,7 @@ private theorem tested_pairing_limit {m : ℕ} (Q : Problem)
   have hw (j : ℕ) : ContDiff ℝ 1 (w j) :=
     ((hφs j).comp (join m).contDiff).of_le (by simp)
   have hz' : Tendsto (fun j => (z j : SobolevSpace Ω p)) atTop (𝓝 V) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hz
+    continuous_subtypeVal.continuousAt.tendsto.comp hz
   have hzv := (continuous_sobolev_value.continuousAt.tendsto.comp hz')
   have hzG := ((π.compLpL (p := ENNReal.ofReal p) (μ := μ)).continuous.continuousAt.tendsto.comp
     (continuous_sobolev_grad.continuousAt.tendsto.comp hz'))
@@ -388,7 +388,7 @@ private theorem tested_pairing_limit {m : ℕ} (Q : Problem)
       exact (hderiv j x).trans hx) hg'
   intro t ψ hψ hψc hψs θ γ L hL
   have hlim := tendsto_smooth_tested_slices a b hab l h hlh u g hd U hU ψ hψ hψc hψs w
-    hw huv hgv ⟨t.val, Ioo_subset_Icc_self t.2⟩
+    hw huv hgv ⟨t.val, Ioo_subset_Icc_self t.property⟩
   have hEq (j : ℕ) : L (z j) = ∫ y, ψ (t.val, y) * w j (t.val, y) ∂νB := by
     rw [pairing_apply_smooth hL (hφ j).1 _ (hφ j).2.1]
     have ht (y : Cross m) : split m (Fin.cons t.val y) = (t.val, y) :=
@@ -397,7 +397,7 @@ private theorem tested_pairing_limit {m : ℕ} (Q : Problem)
       hbox (by
         change split m (Fin.cons t.val y) ∈ Ioo a b ×ˢ B
         rw [ht]
-        exact ⟨t.2, hy⟩)
+        exact ⟨t.property, hy⟩)
     have hψB (y : Cross m) (hy : y ∉ B) : θ (Fin.cons t.val y) = 0 := by
       change ψ (split m (Fin.cons t.val y)) = 0
       rw [ht]
@@ -419,7 +419,7 @@ private theorem slice_vanishes_of_tests {m : ℕ} (a b : ℝ) (l h : Cross m)
       ∫ y in univ.pi (fun i => Ioo (l i) (h i)), ψ (t.val, y) * f y = 0) : f = 0 := by
   let B := univ.pi (fun i => Ioo (l i) (h i))
   have hB : IsOpen B := isOpen_set_pi finite_univ (fun _ _ => isOpen_Ioo)
-  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 isOpen_Ioo t.val t.2
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 isOpen_Ioo t.val t.property
   let η : ContDiffBump t.val := ⟨r / 4, r / 2, by positivity, by linarith⟩
   have hη : η t.val = 1 := η.one_of_mem_closedBall (Metric.mem_closedBall_self η.rIn_pos.le)
   have hηs : tsupport η ⊆ Ioo a b := by
@@ -463,28 +463,28 @@ private theorem vanishes_on_box {m : ℕ} (Q : Problem)
       (∀ᵐ r ∂volume.restrict (Ioo a b),
         ⇑(U (projIcc a b hab.le r)) =ᵐ[volume.restrict B]
           fun y => (v : SobolevSpace Ω p).value (Fin.cons r y)) ∧
-      ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.2⟩ = 0) ∧
+      ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.property⟩ = 0) ∧
     ((v : SobolevSpace Ω p).value =ᵐ[volume.restrict (split m ⁻¹' (Ioo a b ×ˢ B))] 0) := by
   let B := univ.pi (fun i => Ioo (l i) (h i))
   have hB : IsOpen B := isOpen_set_pi finite_univ (fun _ _ => isOpen_Ioo)
   obtain ⟨U, hU, hPair⟩ := tested_pairing_limit Q Ω hΩb hΩc hΩL p hp hpn v a b hab l h hlh hbox
-  have hzero (t : Ioo a b) (ht : t.val ∈ T) : U ⟨t.val, Ioo_subset_Icc_self t.2⟩ = 0 := by
+  have hzero (t : Ioo a b) (ht : t.val ∈ T) : U ⟨t.val, Ioo_subset_Icc_self t.property⟩ = 0 := by
     refine slice_vanishes_of_tests a b l h t _ (fun ψ hψ hψc hψs => ?_)
     obtain ⟨L, hL, hLv⟩ := hv t.val ht (ψ ∘ split m) (hψ.comp (split m).contDiff)
       (compact_comp_split hψc)
       ((tsupport_comp_subset_preimage ψ (split m).continuous).trans
         ((preimage_mono hψs).trans hbox))
     exact (hPair t ψ hψ hψc hψs L hL).symm.trans hLv
-  have hAll (t : Ioo a b) : U ⟨t.val, Ioo_subset_Icc_self t.2⟩ = 0 := by
+  have hAll (t : Ioo a b) : U ⟨t.val, Ioo_subset_Icc_self t.property⟩ = 0 := by
     by_contra ht
     let W := {s : Icc a b | U s ≠ 0}
     have hW : IsOpen W := isOpen_ne_fun U.continuous continuous_const
     obtain ⟨O, hO, hOW⟩ := isOpen_induced_iff.mp hW
     have htO : t.val ∈ O := by
-      have hm : (⟨t.val, Ioo_subset_Icc_self t.2⟩ : Icc a b) ∈ W := ht
+      have hm : (⟨t.val, Ioo_subset_Icc_self t.property⟩ : Icc a b) ∈ W := ht
       rwa [← hOW] at hm
     obtain ⟨s, hsT, hsO, hsI⟩ := hTd.exists_mem_open (hO.inter isOpen_Ioo)
-      ⟨t.val, htO, t.2⟩
+      ⟨t.val, htO, t.property⟩
     have hn : (⟨s, Ioo_subset_Icc_self hsI⟩ : Icc a b) ∈ W := by
       rw [← hOW]
       exact hsO
@@ -510,7 +510,7 @@ private theorem ae_zero_of_boxes {m : ℕ} (Ω : TopologicalSpace.Opens (Ambient
       let D := split m ⁻¹' (Ioo a b ×ˢ univ.pi (fun i => Ioo (l i) (h i)))
       D ⊆ Ω → v =ᵐ[volume.restrict D] 0) :
     v =ᵐ[volume.restrict (Ω : Set (Ambient m))] 0 := by
-  choose r hr hrΩ using fun x : Ω => Metric.isOpen_iff.1 Ω.isOpen x.val x.2
+  choose r hr hrΩ using fun x : Ω => Metric.isOpen_iff.1 Ω.isOpen x.val x.property
   obtain ⟨J, hJ, hcover⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun x : Ω => Metric.ball x.val (r x)) (fun _ => Metric.isOpen_ball)
   have hΩ : (Ω : Set (Ambient m)) = ⋃ x ∈ J, Metric.ball x.val (r x) := by
@@ -631,7 +631,7 @@ theorem lem_slices.density {m : ℕ} (P : Problem)
             (∀ᵐ r ∂volume.restrict (Ioo a b),
               ⇑(U (projIcc a b hab.le r)) =ᵐ[volume.restrict B]
                 fun y => (v : SobolevSpace Ω p).value (Fin.cons r y)) ∧
-            ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.2⟩ = 0) ∧ v = 0) ∧
+            ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.property⟩ = 0) ∧ v = 0) ∧
       ∀ (ℒ : ↥(Q.testSubmodule Ω p) →L[ℝ] ℝ) (ε : ℝ), 0 < ε →
         ∃ γ ∈ S, ∃ L : ↥(Q.testSubmodule Ω p) →L[ℝ] ℝ,
           IsEnergyPairing Q Ω hΩb hΩL p γ L ∧ ‖L - ℒ‖ < ε := by
@@ -651,7 +651,7 @@ theorem lem_slices.density {m : ℕ} (P : Problem)
           (∀ᵐ r ∂volume.restrict (Ioo a b),
             ⇑(U (projIcc a b hab.le r)) =ᵐ[volume.restrict B]
               fun y => (v : SobolevSpace Ω p).value (Fin.cons r y)) ∧
-          ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.2⟩ = 0) ∧ v = 0 := by
+          ∀ t : Ioo a b, U ⟨t.val, Ioo_subset_Icc_self t.property⟩ = 0) ∧ v = 0 := by
     intro v hv
     have hvGen (t : ℝ) (ht : t ∈ T) (φ : Ambient m → ℝ) (hφ : ContDiff ℝ ∞ φ)
         (hφc : HasCompactSupport φ) (hφΩ : tsupport φ ⊆ (Ω : Set (Ambient m))) :

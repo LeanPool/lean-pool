@@ -55,9 +55,9 @@ private theorem suppGe_EF (κ : Kappa) {α : ℝ} {τ : Symbol} (h : α ≤ homo
   phi43SuppGe_single κ (τ := .old τ) h
 
 theorem phi43AnsatzF_suppGe (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : Fin 3 → ℝ) :
-    Phi43SuppGe κ (-1 / 2 - κ.1) (phi43AnsatzF a φ c₃ c₂ ψ) := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+    Phi43SuppGe κ (-1 / 2 - κ.val) (phi43AnsatzF a φ c₃ c₂ ψ) := by
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   unfold phi43AnsatzF
   refine phi43SuppGe_add κ (phi43SuppGe_add κ (phi43SuppGe_add κ (phi43SuppGe_add κ
     (phi43SuppGe_smul κ _ (suppGe_EF κ ?_)) (phi43SuppGe_smul κ _ (suppGe_EF κ ?_)))
@@ -71,14 +71,14 @@ theorem phi43SqXF_suppGe (κ : Kappa) (ψ : Fin 3 → ℝ) : Phi43SuppGe κ 2 (p
   exact suppGe_sum κ _ _ fun i _ => suppGe_sum κ _ _ fun j _ =>
     phi43SuppGe_smul κ _ (suppGe_EF κ (by simp [homogeneity]))
 
-private theorem mixed (κ : Kappa) {x y z : SymbolF → ℝ} (hx : Phi43SuppGe κ (-1 / 2 - κ.1) x)
-    (hy : Phi43SuppGe κ (-1 / 2 - κ.1) y) (hz : Phi43SuppGe κ (-1 / 2 - κ.1) z)
+private theorem mixed (κ : Kappa) {x y z : SymbolF → ℝ} (hx : Phi43SuppGe κ (-1 / 2 - κ.val) x)
+    (hy : Phi43SuppGe κ (-1 / 2 - κ.val) y) (hz : Phi43SuppGe κ (-1 / 2 - κ.val) z)
     (h : Phi43SuppGe κ (gamma κ) x ∨ Phi43SuppGe κ (gamma κ) y ∨ Phi43SuppGe κ (gamma κ) z) :
-    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
       (phi43ProductLinearF x (phi43ProductLinearF y z)) = 0 := by
-  have hg : -1 / 2 - κ.1 ≤ gamma κ := by
-    unfold gamma; linarith [κ.2.1]
-  have e : gamma κ + (-1 / 2 - κ.1 + (-1 / 2 - κ.1)) = κ.1 := by unfold gamma; ring
+  have hg : -1 / 2 - κ.val ≤ gamma κ := by
+    unfold gamma; linarith [κ.property.1]
+  have e : gamma κ + (-1 / 2 - κ.val + (-1 / 2 - κ.val)) = κ.val := by unfold gamma; ring
   refine lowerProj_eq_zero_of_suppGe κ ?_
   rcases h with h | h | h
   · have := phi43ProductLinearF_suppGe κ h (phi43ProductLinearF_suppGe κ hy hz)
@@ -91,12 +91,12 @@ private theorem mixed (κ : Kappa) {x y z : SymbolF → ℝ} (hx : Phi43SuppGe �
 /-- **The truncated cube of the ansatz** ([Hai14, p. 147]). -/
 theorem lowerProj_cube_ansatz (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : Fin 3 → ℝ) (r : SymbolF → ℝ)
     (hr : Phi43SuppGe κ (gamma κ) r) :
-    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
       ((phi43ProductF κ).mul (phi43AnsatzF a φ c₃ c₂ ψ + r)
         ((phi43ProductF κ).mul (phi43AnsatzF a φ c₃ c₂ ψ + r)
           (phi43AnsatzF a φ c₃ c₂ ψ + r))) = phi43CubeLowF a φ c₃ c₂ ψ := by
-  have hg : -1 / 2 - κ.1 ≤ gamma κ := by
-    unfold gamma; linarith [κ.2.1]
+  have hg : -1 / 2 - κ.val ≤ gamma κ := by
+    unfold gamma; linarith [κ.property.1]
   have hU := phi43AnsatzF_suppGe κ a φ c₃ c₂ ψ
   have hr' := phi43SuppGe_mono κ hg hr
   have hX := phi43SqXF_suppGe κ ψ
@@ -110,11 +110,11 @@ theorem lowerProj_cube_ansatz (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : Fin 3 �
   have h5 := mixed κ hr' hU hr' (Or.inl hr)
   have h6 := mixed κ hU hr' hr' (Or.inr (Or.inl hr))
   have h7 := mixed κ hr' hr' hr' (Or.inl hr)
-  have h8 : RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+  have h8 : RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
       (phi43ProductLinearF U (phi43SqXF ψ)) = 0 := by
     refine lowerProj_eq_zero_of_suppGe κ (phi43SuppGe_mono κ ?_
       (phi43ProductLinearF_suppGe κ hU hX))
-    linarith [κ.2.1, κ.2.2]
+    linarith [κ.property.1, κ.property.2]
   have h0 := lowerProj_mul_ansatz_sqMain κ a φ c₃ c₂ ψ
   have hs := phi43SqF_eq a φ c₃ c₂ ψ
   simp only [h1, h2, h3, h4, h5, h6, h7, add_zero]
@@ -124,7 +124,7 @@ theorem lowerProj_cube_ansatz (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : Fin 3 �
 
 theorem neg_lowerProj_cube_eq_oldEmb (κ : Kappa) (φ : ℝ) (ψ : Fin 3 → ℝ) (r : SymbolF → ℝ)
     (hr : Phi43SuppGe κ (gamma κ) r) :
-    -RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+    -RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
       ((phi43ProductF κ).mul (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ + r)
         ((phi43ProductF κ).mul (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ + r)
           (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ + r))) =

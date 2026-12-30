@@ -39,9 +39,9 @@ noncomputable section
 /-- The source scale carrier `0 < t ≤ 1`. -/
 abbrev ContinuousKScale := Set.Ioc (0 : ℝ) 1
 
-theorem ContinuousKScale.pos (t : ContinuousKScale) : 0 < t.1 := t.2.1
+theorem ContinuousKScale.pos (t : ContinuousKScale) : 0 < t.val := t.property.1
 
-theorem ContinuousKScale.le_one (t : ContinuousKScale) : t.1 ≤ 1 := t.2.2
+theorem ContinuousKScale.le_one (t : ContinuousKScale) : t.val ≤ 1 := t.property.2
 
 /-- A source-faithful `H¹(square_0; ℝ^d)` competitor.  Its coordinates carry
 genuine `H1Function` witnesses on the source-facing open cube. -/
@@ -134,7 +134,7 @@ theorem continuousKGradientNorm_nonneg {d : ℕ} (G : ContinuousKCompetitor d) :
 noncomputable def continuousKFunctionalCompetitorValue {d : ℕ}
     (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d) (G : ContinuousKCompetitor d) : ℝ :=
   Real.sqrt
-    (continuousKResidualNorm F G ^ 2 + t.1 ^ 2 * continuousKGradientNorm G ^ 2)
+    (continuousKResidualNorm F G ^ 2 + t.val ^ 2 * continuousKGradientNorm G ^ 2)
 
 theorem continuousKFunctionalCompetitorValue_nonneg {d : ℕ}
     (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d) (G : ContinuousKCompetitor d) :
@@ -142,7 +142,7 @@ theorem continuousKFunctionalCompetitorValue_nonneg {d : ℕ}
   Real.sqrt_nonneg _
 
 theorem continuousKFunctionalCompetitorValue_mono {d : ℕ}
-    {t u : ContinuousKScale} (htu : t.1 ≤ u.1) (F : UnitCubeEuclideanL2Field d)
+    {t u : ContinuousKScale} (htu : t.val ≤ u.val) (F : UnitCubeEuclideanL2Field d)
     (G : ContinuousKCompetitor d) :
     continuousKFunctionalCompetitorValue t F G ≤
       continuousKFunctionalCompetitorValue u F G := by
@@ -193,7 +193,7 @@ theorem continuousKFunctional_le_competitor {d : ℕ}
   exact csInf_le (continuousKFunctional_range_bddBelow t F) ⟨G, rfl⟩
 
 theorem continuousKFunctional_mono {d : ℕ} {t u : ContinuousKScale}
-    (htu : t.1 ≤ u.1) (F : UnitCubeEuclideanL2Field d) :
+    (htu : t.val ≤ u.val) (F : UnitCubeEuclideanL2Field d) :
     continuousKFunctional t F ≤ continuousKFunctional u F := by
   unfold continuousKFunctional
   refine le_csInf (continuousKFunctional_range_nonempty u F) ?_
@@ -277,14 +277,14 @@ integral convention for an unverified representative. -/
 @[expose]
 noncomputable def continuousKSeminorm {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) : ℝ≥0∞ :=
-  (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t) ^ (1 / 2 : ℝ)
+  (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t) ^ (1 / 2 : ℝ)
 
 /-- Exact continuum-lintegral characterization of the interpolation seminorm,
 including the source weight `t^(-2s)` and measure factor `dt / t`. -/
 theorem continuousKSeminorm_eq_lintegral {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) :
     continuousKSeminorm s F =
-      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t) ^ (1 / 2 : ℝ) :=
+      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t) ^ (1 / 2 : ℝ) :=
   rfl
 
 theorem continuousKResidualNorm_congr_ae {d : ℕ} {F H : UnitCubeEuclideanL2Field d}
@@ -340,7 +340,7 @@ theorem continuousKSeminorm_congr_ae {d : ℕ}
   congr 1
   apply MeasureTheory.lintegral_congr
   intro t
-  exact continuousKSeminormIntegrand_congr_ae s.1 hFH t
+  exact continuousKSeminormIntegrand_congr_ae s.val hFH t
 
 end
 

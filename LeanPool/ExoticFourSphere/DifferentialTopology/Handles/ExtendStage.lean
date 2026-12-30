@@ -215,13 +215,13 @@ theorem Admissible.extend_over_pair {ps : List StageType}
  obtain ⟨N, k, w⟩ := exists_disjoint_neighborhoods o (Admissible.oppositeSupports_closed (h := h))
      (fun p => (t.oppositeSupports_inside p).trans sub) t.separate
  choose Y s d using fun p => t.disjoint_opposite_interiors p (k p).1 (k p).2.1 v l
- let B : r.Outlet → Tower := fun i => Y i.1.1 i.1.2
+ let B : r.Outlet → Tower := fun i => Y i.val.1 i.val.2
  have y : Pairwise (fun i j : r.Outlet => Disjoint (B i).interiorSupport (B j).interiorSupport)
    := by
    intro i j n
-   by_cases h : i.1.1 = j.1.1
-   · have e : i.1.2 ≠ j.1.2 := fun a => n (Subtype.ext (Prod.ext h a))
-     change Disjoint (Y i.1.1 i.1.2).interiorSupport (Y j.1.1 j.1.2).interiorSupport
+   by_cases h : i.val.1 = j.val.1
+   · have e : i.val.2 ≠ j.val.2 := fun a => n (Subtype.ext (Prod.ext h a))
+     change Disjoint (Y i.val.1 i.val.2).interiorSupport (Y j.val.1 j.val.2).interiorSupport
      rw[h]
      generalize i.val.2 = u at e ⊢
      generalize j.val.2 = v at e ⊢

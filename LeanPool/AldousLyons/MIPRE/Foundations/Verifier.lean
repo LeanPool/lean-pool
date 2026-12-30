@@ -150,15 +150,15 @@ instance (T : ℕ) : DecidableEq (Answers T) :=
 
 /-- An answer is determined by its bits at the positions below `T + 1`. -/
 theorem getElem?_injective (T : ℕ) :
-    Function.Injective fun (a : Answers T) (i : Fin (T + 1)) => a.1[(i : ℕ)]? := by
+    Function.Injective fun (a : Answers T) (i : Fin (T + 1)) => a.val[(i : ℕ)]? := by
   intro a b h
   apply Subtype.ext
   apply List.ext_getElem?
   intro i
   by_cases hi : i < T + 1
   · exact congrFun h ⟨i, hi⟩
-  · have ha := a.2
-    have hb := b.2
+  · have ha := a.property
+    have hb := b.property
     rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
 
 instance (T : ℕ) : Finite (Answers T) := Finite.of_injective _ (getElem?_injective T)
@@ -179,7 +179,7 @@ noncomputable def game (n T : ℕ) :
   μ := V.sampler.dist n
   μ_nonneg := V.sampler.dist_nonneg n
   μ_sum_one := V.sampler.sum_dist n
-  D x y a b := decide (V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.1 b.1)
+  D x y a b := decide (V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.val b.val)
 
 /-- `val*(𝒱_n)`, the quantum value of the `n`-th game with answers of length at most `T`. -/
 noncomputable def valStar (n T : ℕ) : ℝ := quantumValue (V.game n T)
@@ -195,7 +195,7 @@ noncomputable def syncGame (n T : ℕ) (h : V.IsSynchronousAt n) :
   μ := V.sampler.dist n
   μ_nonneg := V.sampler.dist_nonneg n
   μ_sum_one := V.sampler.sum_dist n
-  D x y a b := decide (V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.1 b.1)
+  D x y a b := decide (V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.val b.val)
   synchronous x a b hab := by
     rw [decide_eq_false_iff_not]
     exact h _ _ _ fun h' => hab (Subtype.ext h')

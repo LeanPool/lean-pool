@@ -105,9 +105,9 @@ attached, and the printed majorant `3^{(2−γ)(m∧l)}‖∇j_l‖_{W^{1,∞}(�
 never formed. -/
 theorem gradCross_le (M : ABKModel d) {k l : ℤ} (hkl : k ≤ l)
     (omega : Cutoff.CutoffSample d) :
-    Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.1 l) ≤
+    Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.val l) ≤
       (3 : ℝ) ^ (-((1 - M.gamma) * ((l - k : ℤ) : ℝ))) *
-        (Real.rpow 3 ((2 - M.gamma) * (l : ℝ)) * shellW1InfGradNorm l (omega.1 l)) := by
+        (Real.rpow 3 ((2 - M.gamma) * (l : ℝ)) * shellW1InfGradNorm l (omega.val l)) := by
   have hbase := score_le_wt_mul_atomG1a M (sprime := 1 - M.gamma) le_rfl hkl omega
   have hwt : wt (1 - M.gamma) k l = (3 : ℝ) ^ (-((1 - M.gamma) * ((l - k : ℤ) : ℝ))) := by
     have hkl' : ((k : ℤ) : ℝ) ≤ ((l : ℤ) : ℝ) := by exact_mod_cast hkl
@@ -201,7 +201,7 @@ law (`Proportion.iIndep_shellSigma`, the proved form of the frozen
 theorem iIndepFun_gradLayer (M : ABKModel d) :
     ProbabilityTheory.iIndepFun
       (fun l : ℤ => fun omega : Cutoff.CutoffSample d =>
-        Real.rpow 3 ((2 - M.gamma) * (l : ℝ)) * shellW1InfGradNorm l (omega.1 l))
+        Real.rpow 3 ((2 - M.gamma) * (l : ℝ)) * shellW1InfGradNorm l (omega.val l))
       (Cutoff.cutoffSampleLaw M).toMeasure :=
   Algsuperdiff.Section4.Probability.iIndepFun_of_iIndep_sigma (iIndep_shellSigma M)
     fun l => shellLocal_arrayG1a M l l

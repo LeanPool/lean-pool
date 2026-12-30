@@ -108,14 +108,14 @@ theorem coarseBlock_translateCoeff_eq_translateSet
   calc
     coarseBlock U (translateCoeff z a)
         = coarseBlockMatrix U
-            (translateCoeffField (HCPolySupport.Source.AKL.intTranslation z) (⇑a.1)) := by
+            (translateCoeffField (HCPolySupport.Source.AKL.intTranslation z) (⇑a.val)) := by
           simpa [translateCoeffField] using!
             (coarseBlock_eq_of_ae_eq (U := U) (translateCoeff z a)
-              (HCPolySupport.Source.AKL.translateField_ae z a.1))
+              (HCPolySupport.Source.AKL.translateField_ae z a.val))
     _ = coarseBlockMatrix
-          (translateSet (HCPolySupport.Source.AKL.intTranslation z) U) (⇑a.1) := by
+          (translateSet (HCPolySupport.Source.AKL.intTranslation z) U) (⇑a.val) := by
           exact (coarseBlockMatrix_translateSet_eq_translateCoeffField
-            (HCPolySupport.Source.AKL.intTranslation z) U (⇑a.1)).symm
+            (HCPolySupport.Source.AKL.intTranslation z) U (⇑a.val)).symm
     _ = coarseBlock (translateSet (HCPolySupport.Source.AKL.intTranslation z) U) a := rfl
 
 /-- The dagger bound, transported from the `z = 0` event to all integer translates.

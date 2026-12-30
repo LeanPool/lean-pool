@@ -67,7 +67,7 @@ theorem isOs_iSup_slabPair (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) (sl
     (hstraight : ∀ ω, StraightOn X ω (closedBall z (4 * sl.width)) (R₀ * W ω ^ 2)) :
     IsOs X.P 1 ((6 * |b| * R₀ + 2) * θ ^ 2) (fun ω =>
       ⨆ p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2},
-        (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2)) := by
+        (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2)) := by
   have hwidth : 0 < sl.width := by linarith only [hw]
   have hK : 0 < 6 * |b| * R₀ + 2 := by
     have := mul_nonneg (abs_nonneg b) (by linarith only [hR₀] : 0 ≤ R₀)
@@ -76,19 +76,19 @@ theorem isOs_iSup_slabPair (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) (sl
     (aemeasurable_iSup_slabPair X hb sl hwidth.le z) (fun ω => ?_)
   have hsq : 1 ≤ W ω ^ 2 := one_le_pow₀ (hW ω)
   refine Real.iSup_le (fun p => ?_) (by positivity)
-  obtain ⟨hf, hxz, hd⟩ := id p.2
+  obtain ⟨hf, hxz, hd⟩ := id p.property
   have hsqrt : Real.sqrt 5 ≤ 3 := Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
-  have hxB : p.1.1 ∈ closedBall z (4 * sl.width) := by
+  have hxB : p.val.1 ∈ closedBall z (4 * sl.width) := by
     rw [mem_closedBall_iff_norm]
     linarith only [hxz, hwidth]
-  have hyB : p.1.2 ∈ closedBall z (4 * sl.width) := by
+  have hyB : p.val.2 ∈ closedBall z (4 * sl.width) := by
     rw [mem_closedBall_iff_norm]
-    have htri := norm_add_le (p.1.2 - p.1.1) (p.1.1 - z)
+    have htri := norm_add_le (p.val.2 - p.val.1) (p.val.1 - z)
     rw [sub_add_sub_cancel] at htri
     have hmul := mul_le_mul_of_nonneg_right hsqrt hwidth.le
     linarith only [htri, hxz, hd, hmul]
   have hR : 9 ≤ R₀ * W ω ^ 2 := by nlinarith only [hR₀, hsq]
-  have hh := slab_pair_bound X ω hb sl hwidth p.2 (hstraight ω) hxB hyB hR
+  have hh := slab_pair_bound X ω hb sl hwidth p.property (hstraight ω) hxB hyB hR
   have hco := coefficient_le (b := b) (by linarith only [hR₀] : 0 ≤ R₀) hsq
   linarith only [hh, hco]
 

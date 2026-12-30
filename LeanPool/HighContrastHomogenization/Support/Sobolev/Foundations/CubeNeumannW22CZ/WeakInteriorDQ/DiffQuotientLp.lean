@@ -286,7 +286,8 @@ theorem memLp_h10_backwardDifferenceQuotient_of_support_subset
   have hnorm :=
     eLpNorm_h10_backwardDifferenceQuotient_le_eLpNorm_grad
       (U := U) hU_meas ψ hψ_support hstep i
-  exact lt_of_le_of_lt hnorm (ψ.toH1Function.gradMemL2 i).eLpNorm_lt_top
+  exact (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+    (hnorm.trans_lt (ψ.toH1Function.gradMemL2 i).eLpNorm_lt_top)
 
 /-- Forward version of the `H¹₀` quotient estimate. -/
 theorem eLpNorm_h10_forwardDifferenceQuotient_le_eLpNorm_grad

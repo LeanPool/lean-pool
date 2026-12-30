@@ -74,8 +74,7 @@ private theorem source_scale_delay_identity
 /-- **The moment package at the matched threshold.**  The excess above `R / 2`,
 its fourth moment against `R ^ 4` times the crude moment — with no residue —
 and the maximum's own `L⁴` norm. -/
-theorem weakMaximum_moment_package_at
-    {g : ℝ} (hg : g ∈ Set.Ico (0 : ℝ) 1)
+theorem weakMaximum_moment_package_at {g : ℝ} (hg : g ∈ Set.Ico (0 : ℝ) 1)
     {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     {E : BlockMat d} {Ψ : ℝ → ℝ} {K : ℝ} {S : CoeffSpace d → ℝ}
     (hdag : HCPoly.Frozen.CoarseEllipticityDagger P g E Ψ K S)
@@ -87,21 +86,16 @@ theorem weakMaximum_moment_package_at
     {F : BlockMat d} (hFsym : IsSymmetricBlockMat F)
     (hFpd : Book.Ch02.BlockPosDef F)
     {R : ℝ} (hR1 : 1 ≤ R)
-    (henvMax : ∀ᵐ a ∂P,
-      Response.diagonalWeakMaximum rho (roundedGrid l n) t F a ≤
-        ENNReal.ofReal (R *
-          ((max 1 (3 * S a * (3 : ℝ) ^ (-((t : ℝ) + (G : ℝ))))) ^ g / 2)))
+    (henvMax : ∀ᵐ a ∂P, Response.diagonalWeakMaximum rho (roundedGrid l n) t F a ≤
+        ENNReal.ofReal (R * ((max 1 (3 * S a * (3 : ℝ) ^ (-((t : ℝ) + (G : ℝ))))) ^ g / 2)))
     :
     ∃ W : CoeffSpace d → ℝ≥0∞, AEMeasurable W P ∧
       (∀ a, Response.diagonalWeakMaximum rho (roundedGrid l n) t F a ≤
         W a + ENNReal.ofReal (R / 2)) ∧
-      eLpNorm (Response.diagonalWeakMaximum rho (roundedGrid l n) t F)
-          (ENNReal.ofReal 4) P ≤
-        ENNReal.ofReal
-          ((R ^ 4 * badMomentMajorant K (t + (G : ℤ) - 1 - sK)) ^
+      eLpNorm (Response.diagonalWeakMaximum rho (roundedGrid l n) t F) (ENNReal.ofReal 4) P ≤
+        ENNReal.ofReal ((R ^ 4 * badMomentMajorant K (t + (G : ℤ) - 1 - sK)) ^
               ((4 : ℝ)⁻¹) + R / 2) ∧
-      ∫⁻ a, W a ^ (4 : ℝ) ∂P ≤
-        ENNReal.ofReal
+      ∫⁻ a, W a ^ (4 : ℝ) ∂P ≤ ENNReal.ofReal
           (R ^ 4 * badMomentMajorant K (t + (G : ℤ) - 1 - sK)) := by
   classical
   set Delta : ℤ := t + (G : ℤ) - 1 - sK with hDeltadef
@@ -121,8 +115,7 @@ theorem weakMaximum_moment_package_at
     intro a
     change M a ≤ M a - ENNReal.ofReal (R / 2) + ENNReal.ofReal (R / 2)
     exact le_tsub_add
-  have hmeasSet : MeasurableSet
-      {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} := by
+  have hmeasSet : MeasurableSet {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} := by
     refine measurableSet_lt measurable_const ?_
     exact Measurable.max measurable_const (hdag.source_measurable.mul_const _)
   -- the scale identity `3·S·3^{-(t+G)} = (S·3^{-s_K})·3^{-Δ}`
@@ -131,8 +124,7 @@ theorem weakMaximum_moment_package_at
     rw [show (1 : ℝ) = (3 : ℝ) ^ (0 : ℤ) from by norm_num]
     exact zpow_le_zpow_right₀ (by norm_num) (by omega)
   -- the bad-event envelope for the excess
-  have hWbad : ∀ᵐ a ∂P,
-      a ∈ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
+  have hWbad : ∀ᵐ a ∂P, a ∈ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
       W a ≤ ENNReal.ofReal
         ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ g * (R / 2)) := by
     filter_upwards [henvMax] with a hMa hcase
@@ -158,18 +150,15 @@ theorem weakMaximum_moment_package_at
     congr 1
     ring
   -- the good event: the matched threshold leaves nothing behind
-  have hMgood : ∀ᵐ a ∂P,
-      a ∉ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
+  have hMgood : ∀ᵐ a ∂P, a ∉ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
       M a ≤ ENNReal.ofReal (R / 2) := by
     filter_upwards [henvMax] with a hMa hcase
     push Not at hcase
     have hle1 : 3 * S a * (3 : ℝ) ^ (-((t : ℝ) + (G : ℝ))) ≤ 1 := by
       rw [hXeq a]
-      have hS3 : S a * (3 : ℝ) ^ (-sK) ≤ (3 : ℝ) ^ Delta :=
-        le_trans (le_max_right 1 _) hcase
+      have hS3 : S a * (3 : ℝ) ^ (-sK) ≤ (3 : ℝ) ^ Delta := le_trans (le_max_right 1 _) hcase
       calc
-        S a * (3 : ℝ) ^ (-sK) * (3 : ℝ) ^ (-Delta) ≤
-            (3 : ℝ) ^ Delta * (3 : ℝ) ^ (-Delta) :=
+        S a * (3 : ℝ) ^ (-sK) * (3 : ℝ) ^ (-Delta) ≤ (3 : ℝ) ^ Delta * (3 : ℝ) ^ (-Delta) :=
           mul_le_mul_of_nonneg_right hS3 (by positivity)
         _ = 1 := by
           rw [← zpow_add₀ (by norm_num : (3 : ℝ) ≠ 0)]
@@ -179,24 +168,18 @@ theorem weakMaximum_moment_package_at
     congr 1
     ring
   -- the fourth moment of the excess is the bad part alone
-  have hmom : ∫⁻ a, W a ^ (4 : ℝ) ∂P ≤
-      ENNReal.ofReal (R ^ 4 * badMomentMajorant K Delta) := by
+  have hmom : ∫⁻ a, W a ^ (4 : ℝ) ∂P ≤ ENNReal.ofReal (R ^ 4 * badMomentMajorant K Delta) := by
     have hrestrict : ∫⁻ a, W a ^ (4 : ℝ) ∂P =
-        ∫⁻ a in {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a},
-          W a ^ (4 : ℝ) ∂P :=
+        ∫⁻ a in {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a}, W a ^ (4 : ℝ) ∂P :=
       lintegral_pow_eq_setLIntegral_of_matched_threshold (P := P)
         (Q := (4 : ℝ)) (beta := R / 2) (by norm_num) hmeasSet
         (fun a => rfl) hMgood
-    have hbadpow : ∀ᵐ a ∂P,
-        a ∈ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
-        W a ^ (4 : ℝ) ≤ ENNReal.ofReal (R ^ 4 / 16) *
-          ENNReal.ofReal
-            ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^
-              ((4 : ℕ) : ℝ)) := by
+    have hbadpow : ∀ᵐ a ∂P, a ∈ {a | (3 : ℝ) ^ Delta < normalizedSourceScale S sK a} →
+        W a ^ (4 : ℝ) ≤ ENNReal.ofReal (R ^ 4 / 16) * ENNReal.ofReal
+            ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ ((4 : ℕ) : ℝ)) := by
       filter_upwards [hWbad] with a hWa hcase
       have hcase' := hcase
-      have hbase1 : (1 : ℝ) ≤ normalizedSourceScale S sK a *
-          (3 : ℝ) ^ (-Delta) := by
+      have hbase1 : (1 : ℝ) ≤ normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta) := by
         rw [show (1 : ℝ) = (3 : ℝ) ^ Delta * (3 : ℝ) ^ (-Delta) from by
           rw [← zpow_add₀ (by norm_num : (3 : ℝ) ≠ 0)]
           simp]
@@ -204,24 +187,18 @@ theorem weakMaximum_moment_package_at
       have hxnn : (0 : ℝ) ≤ normalizedSourceScale S sK a *
           (3 : ℝ) ^ (-Delta) := by linarith only [hbase1]
       calc
-        W a ^ (4 : ℝ) ≤
-            (ENNReal.ofReal
-              ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ g *
+        W a ^ (4 : ℝ) ≤ (ENNReal.ofReal ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ g *
                 (R / 2))) ^ (4 : ℝ) :=
           ENNReal.rpow_le_rpow (hWa hcase) (by norm_num)
-        _ = ENNReal.ofReal
-            (((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ g *
+        _ = ENNReal.ofReal (((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ g *
               (R / 2)) ^ (4 : ℝ)) := by
           rw [← ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num)]
-        _ ≤ ENNReal.ofReal (R ^ 4 / 16) *
-            ENNReal.ofReal
-              ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^
-                ((4 : ℕ) : ℝ)) := by
+        _ ≤ ENNReal.ofReal (R ^ 4 / 16) * ENNReal.ofReal
+              ((normalizedSourceScale S sK a * (3 : ℝ) ^ (-Delta)) ^ ((4 : ℕ) : ℝ)) := by
           rw [← ENNReal.ofReal_mul (by positivity)]
           refine ENNReal.ofReal_le_ofReal ?_
           have hR4 : (R / 2) ^ (4 : ℝ) = R ^ 4 / 16 := by
-            rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) from by norm_num,
-              Real.rpow_natCast]
+            rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) from by norm_num, Real.rpow_natCast]
             ring
           rw [Real.mul_rpow (Real.rpow_nonneg hxnn _) (by positivity), hR4,
             ← Real.rpow_mul hxnn]
@@ -258,9 +235,7 @@ theorem weakMaximum_moment_package_at
           rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         _ ≤ ENNReal.ofReal (R ^ 4 / 16) *
             (ENNReal.ofReal ((3 : ℝ) ^ (-((2 : ℕ) * (Delta : ℝ)))) *
-              ENNReal.ofReal
-                (1 + 2 * ((4 + 2 : ℕ) : ℝ) *
-                  (1 + Real.log (growthBar K)) *
+              ENNReal.ofReal (1 + 2 * ((4 + 2 : ℕ) : ℝ) * (1 + Real.log (growthBar K)) *
                   growthBar K ^ IndependentSums.natTriangular (4 + 2))) :=
           mul_le_mul' le_rfl
             (setLintegral_normalizedSourceScale_pow_le hdag hsK 4 2

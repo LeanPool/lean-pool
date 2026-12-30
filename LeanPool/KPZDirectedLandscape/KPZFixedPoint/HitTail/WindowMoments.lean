@@ -24,7 +24,7 @@ namespace KPZDirectedLandscape.KPZFixedPoint
 theorem packedHitTail_geometric_sum {a : ℝ} (ha : 0 < a) :
     (∑' N : ℕ, ENNReal.ofReal (Real.exp (-a * N))) < ∞ := by
   have h : Real.exp (-a) < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr ha)
-  simp_rw [mul_comm (-a), Real.exp_nat_mul, ENNReal.ofReal_pow (Real.exp_nonneg (-a))]
+  simp_rw [mul_comm (-a), Real.exp_natCast_mul, ENNReal.ofReal_pow (Real.exp_nonneg (-a))]
   apply tsum_geometric_lt_top.mpr
   rw [← ENNReal.ofReal_one]
   exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr h

@@ -79,21 +79,21 @@ this is the initial-value fact used in [BI-3.4a] and [BI-4.5]. -/
 theorem brownianIntegralL2_zero
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (f : elementaryIntegralDomain ℱ T P) :
-    brownianIntegralL2 hB i ⟨0, T.2⟩ f = 0 := by
+    brownianIntegralL2 hB i ⟨0, T.val_nonneg⟩ f = 0 := by
   have : IsProbabilityMeasure P := hB.probability
   -- Vanishing of every elementary sum extends by density and continuity.
   refine denseRange_elementaryDomainInclusion.induction_on
-    (p := fun g => brownianIntegralL2 hB i ⟨0, T.2⟩ g = 0) f
-    (isClosed_eq (brownianIntegralL2 hB i ⟨0, T.2⟩).continuous continuous_const) ?_
+    (p := fun g => brownianIntegralL2 hB i ⟨0, T.val_nonneg⟩ g = 0) f
+    (isClosed_eq (brownianIntegralL2 hB i ⟨0, T.val_nonneg⟩).continuous continuous_const) ?_
   intro g
   apply Lp.ext
-  have he := brownianIntegralL2_elementary_provider hB i ⟨0, T.2⟩
+  have he := brownianIntegralL2_elementary_provider hB i ⟨0, T.val_nonneg⟩
     (elementaryRepresentation g) (elementaryDomainInclusion g)
     (elementaryRepresentation_ae g)
-  have hz : (elementaryRepresentation g).brownianSum B i ⟨0, T.2⟩ = 0 := by
+  have hz : (elementaryRepresentation g).brownianSum B i ⟨0, T.val_nonneg⟩ = 0 := by
     funext ω
-    have hmin (v : Set.Iic T) : min v ⟨0, T.2⟩ = ⟨0, T.2⟩ :=
-      min_eq_right (show 0 ≤ v.1 from zero_le)
+    have hmin (v : Set.Iic T) : min v ⟨0, T.val_nonneg⟩ = ⟨0, T.val_nonneg⟩ :=
+      min_eq_right (show 0 ≤ v.val from zero_le)
     simp only [PredictableElementary.brownianSum, hmin, sub_self, mul_zero,
       Finset.sum_const_zero, Pi.zero_apply]
   exact he.trans (Filter.EventuallyEq.of_eq hz) |>.trans
@@ -106,14 +106,14 @@ theorem condExp_brownianIntegralL2
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (s t : Set.Iic T) (hst : s ≤ t)
     (f : elementaryIntegralDomain ℱ T P) :
-    P[(brownianIntegralL2 hB i t f : Ω → ℝ) | ℱ s.1] =ᵐ[P]
+    P[(brownianIntegralL2 hB i t f : Ω → ℝ) | ℱ s.val] =ᵐ[P]
       (brownianIntegralL2 hB i s f : Ω → ℝ) := by
   have : IsProbabilityMeasure P := hB.probability
   let C : Lp ℝ 2 P →L[ℝ] Lp ℝ 2 P :=
-    (lpMeas ℝ ℝ (ℱ s.1) 2 P).subtypeL.comp (condExpL2 ℝ ℝ (ℱ.le s.1))
+    (lpMeas ℝ ℝ (ℱ s.val) 2 P).subtypeL.comp (condExpL2 ℝ ℝ (ℱ.le s.val))
   have hC (v : Lp ℝ 2 P) :
-      (C v : Ω → ℝ) =ᵐ[P] P[(v : Ω → ℝ) | ℱ s.1] := by
-    have hc := (Lp.memLp v).condExpL2_ae_eq_condExp (𝕜 := ℝ) (ℱ.le s.1)
+      (C v : Ω → ℝ) =ᵐ[P] P[(v : Ω → ℝ) | ℱ s.val] := by
+    have hc := (Lp.memLp v).condExpL2_ae_eq_condExp (𝕜 := ℝ) (ℱ.le s.val)
     simpa only [Lp.toLp_coeFn, C, ContinuousLinearMap.comp_apply,
       Submodule.subtypeL_apply] using hc
   -- Both sides are continuous operators, so it suffices to check elementary classes.

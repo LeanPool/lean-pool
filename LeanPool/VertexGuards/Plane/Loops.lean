@@ -44,7 +44,7 @@ theorem edge_const {α : Type*} {f : Pt → α} {a b : Pt} (hab : a ≠ b)
     (h : ∀ m ∈ openSegment ℝ a b, ∃ r, ∀ᶠ y in GmL a b m, f y = r) :
     ∃ r, ∀ m ∈ openSegment ℝ a b, ∀ᶠ y in GmL a b m, f y = r := by
   choose g hg using h
-  let G : openSegment ℝ a b → α := fun z => g z.1 z.2
+  let G : openSegment ℝ a b → α := fun z => g z.val z.property
   have n : ∀ m ∈ openSegment ℝ a b, (GmL a b m).NeBot := fun m hm =>
     gmL_neBot hab (ccw_seg (openSegment_subset_segment _ _ _ hm)).ge
   have h1 : IsLocallyConstant G := by
@@ -52,7 +52,7 @@ theorem edge_const {α : Type*} {f : Pt → α} {a b : Pt} (hab : a ≠ b)
     rintro ⟨z, hz⟩
     have h2 := gmL_spread (hg z hz)
     have h3 : Tendsto (Subtype.val : openSegment ℝ a b → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) :=
-      continuous_subtype_val.tendsto _
+      continuous_subtypeVal.tendsto _
     filter_upwards [h3.eventually h2] with ⟨w, hw⟩ h4
     have := n w hw
     exact gm_unique (hg w hw) h4

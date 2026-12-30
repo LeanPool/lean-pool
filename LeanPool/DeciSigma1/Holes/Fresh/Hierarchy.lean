@@ -711,7 +711,7 @@ theorem topLevel_spec :
 theorem active_nonempty_of_le_topLevel {t : ℕ} (ht : 1 ≤ t) (h : t ≤ topLevel W) :
     (active W t).Nonempty := by
   obtain ⟨t, rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
-  exact nonempty_iff_ne_empty.mpr (topLevel_spec.2 t (by omega))
+  exact Finset.ne_empty_iff_nonempty.mp (topLevel_spec.2 t (by omega))
 
 end Top
 

@@ -128,6 +128,42 @@ private theorem normalize_translated_template {N : ℕ} (a γ : ℝ)
             Real.exp (-a * (u - (ell : ℝ)) - b i * Real.exp (-(u - (ell : ℝ)))))) := by ring
       _ = _ := by rw [term]; ring
 
+private theorem exists_positive_translation {R : ℕ} (z : Fin R → ℝ) :
+    ∃ ell : ℕ, 0 < ell ∧ ∀ i, |z i| < (ell : ℝ) := by
+  obtain ⟨ell, hell⟩ := exists_nat_gt (1 + ∑ i : Fin R, |z i|)
+  have hs : 0 ≤ ∑ i : Fin R, |z i| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
+  refine ⟨ell, by exact_mod_cast (show (0 : ℝ) < ell by linarith), ?_⟩
+  intro i
+  have hi : |z i| ≤ ∑ j : Fin R, |z j| :=
+    Finset.single_le_sum (fun j _ ↦ abs_nonneg (z j)) (Finset.mem_univ i)
+  linarith
+
+private theorem phase_expansion {N : ℕ} (a γ ell t u A : ℝ) (α ct : Fin N → ℝ) :
+    A - Real.exp (2 * a * ell - 2 * a * (Real.exp (t * u) - 1) / t) *
+        (γ + ∑ i : Fin N, α i * Real.exp (ct i * Real.exp (-u))) =
+      A + -γ * Real.exp (2 * a * ell - -2 * a / t) *
+          Real.exp (-2 * a / t * Real.exp (t * u)) +
+        ∑ i : Fin N, -α i * Real.exp (2 * a * ell - -2 * a / t) *
+          Real.exp (-2 * a / t * Real.exp (t * u) + ct i * Real.exp (-u)) := by
+  have he : Real.exp (2 * a * ell - -2 * a / t) *
+      Real.exp (-2 * a / t * Real.exp (t * u)) =
+      Real.exp (2 * a * ell - 2 * a * (Real.exp (t * u) - 1) / t) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hc : -γ * Real.exp (2 * a * ell - -2 * a / t) *
+      Real.exp (-2 * a / t * Real.exp (t * u)) =
+      -Real.exp (2 * a * ell - 2 * a * (Real.exp (t * u) - 1) / t) * γ := by
+    rw [mul_assoc, he]; ring
+  have hs (i : Fin N) : -α i * Real.exp (2 * a * ell - -2 * a / t) *
+      Real.exp (-2 * a / t * Real.exp (t * u) + ct i * Real.exp (-u)) =
+      -Real.exp (2 * a * ell - 2 * a * (Real.exp (t * u) - 1) / t) *
+        (α i * Real.exp (ct i * Real.exp (-u))) := by
+    rw [Real.exp_add, ← mul_assoc, mul_assoc (-α i), he]; ring
+  simp_rw [hc, hs]
+  rw [← Finset.mul_sum]
+  ring
+
 /-- Translation, quantitative C¹ phase replacement, and persistence at a rational frequency.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §3.1 lines 291–303.
@@ -283,14 +319,7 @@ theorem phase_replacement (N R : ℕ) (a γ : ℝ) (α b : Fin N → ℝ)
               ∀ i, w i ∈ Ioo (l i) (r i) ∧ w i ∈ Ioo 0 U ∧
                 ψ (theta : ℝ) (w i) = 0 ∧ deriv (ψ (theta : ℝ)) (w i) ≠ 0) := by
   classical
-  constructor
-  · obtain ⟨ell, hell⟩ := exists_nat_gt (1 + ∑ i : Fin R, |z i|)
-    have hs : 0 ≤ ∑ i : Fin R, |z i| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
-    refine ⟨ell, by exact_mod_cast (show (0 : ℝ) < ell by linarith), ?_⟩
-    intro i
-    have hi : |z i| ≤ ∑ j : Fin R, |z j| :=
-      Finset.single_le_sum (fun j _ ↦ abs_nonneg (z j)) (Finset.mem_univ i)
-    linarith
+  refine ⟨exists_positive_translation z, ?_⟩
   intro ell hell hzell
   dsimp only
   let U : ℝ := 2 * (ell : ℝ)
@@ -355,28 +384,7 @@ theorem phase_replacement (N R : ℕ) (a γ : ℝ) (α b : Fin N → ℝ)
     mul_neg_of_neg_of_pos (neg_neg_of_pos (hb i)) (Real.exp_pos _)⟩),
     hHA, hnorm, hp, hproot, ?_, ?_⟩
   · intro t ht
-    refine ⟨hψA t, ?_⟩
-    intro u
-    have he : Real.exp (2 * a * (ell : ℝ) - -2 * a / t) *
-        Real.exp (-2 * a / t * Real.exp (t * u)) =
-        Real.exp (2 * a * (ell : ℝ) - 2 * a * (Real.exp (t * u) - 1) / t) := by
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    have hc : (-γ * Real.exp (2 * a * (ell : ℝ) - -2 * a / t)) *
-        Real.exp (-2 * a / t * Real.exp (t * u)) =
-        -Real.exp (2 * a * (ell : ℝ) - 2 * a * (Real.exp (t * u) - 1) / t) * γ := by
-      rw [mul_assoc, he]; ring
-    have hs (i : Fin N) : (-α i * Real.exp (2 * a * (ell : ℝ) - -2 * a / t)) *
-        Real.exp (-2 * a / t * Real.exp (t * u) + ct i * Real.exp (-u)) =
-        -Real.exp (2 * a * (ell : ℝ) - 2 * a * (Real.exp (t * u) - 1) / t) *
-          (α i * Real.exp (ct i * Real.exp (-u))) := by
-      rw [Real.exp_add, ← mul_assoc, mul_assoc (-α i), he]; ring
-    change ψ t u = A u + _ + ∑ i, _ * Real.exp (_ + ct i * Real.exp (-u))
-    simp_rw [hc, hs]
-    rw [← Finset.mul_sum]
-    dsimp only [ψ, B]
-    ring
+    exact ⟨hψA t, fun u ↦ phase_expansion a γ (ell : ℝ) t u (A u) α ct⟩
   have hbound := Hilbert16.phaseReplacement_bound a (2 * a * (ell : ℝ)) U ha hU
     A B hAA.contDiff hBA.contDiff
   have hHeq : H = fun u ↦ A u -

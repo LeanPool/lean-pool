@@ -144,7 +144,7 @@ theorem mem_RRSpace_iff {f : W.CoordinateRing} {n : ℕ} :
       p • (1 : W.CoordinateRing) + q • mk W Y = f := by
   constructor
   · rintro ⟨⟨p, q⟩, rfl⟩
-    exact ⟨p, q, mem_degreeLT.mp p.2, mem_degreeLT.mp q.2, rfl⟩
+    exact ⟨p, q, mem_degreeLT.mp p.property, mem_degreeLT.mp q.property, rfl⟩
   · rintro ⟨p, q, hp, hq, rfl⟩
     exact ⟨⟨⟨p, mem_degreeLT.mpr hp⟩, ⟨q, mem_degreeLT.mpr hq⟩⟩, rfl⟩
 
@@ -471,7 +471,7 @@ theorem deg_infPlace : (infPlace W).deg = 1 := by
     intro h
     rw [h, map_zero, zero_div] at hzab
     exact hg0 hzab.symm
-  have hmem : (g : W.FunctionField) ∈ v.toValuationSubring := g.2
+  have hmem : (g : W.FunctionField) ∈ v.toValuationSubring := g.property
   rw [← hzab] at hmem
   have hab := (div_mem_infPlace_iff ha0 hb0).mp hmem
   obtain ⟨c, hc⟩ := exists_smul_sub_natDegree_norm_lt hb0 hab

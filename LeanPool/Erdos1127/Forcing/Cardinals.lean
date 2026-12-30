@@ -430,7 +430,7 @@ lemma forces_appCheck_incompat [Countable M] (ℙ : ForcingPoset M) {p₀ q₁ q
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [← hvec, truth_lemma ℙ hH funcFormula tupF]
     refine ⟨p₀, hp₀H, ?_⟩
-    have hval : (fun i : Fin 3 => (tupF i).1) = ![fdot, checkM ℙ A, checkM ℙ B] := by
+    have hval : (fun i : Fin 3 => (tupF i).val) = ![fdot, checkM ℙ A, checkM ℙ B] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rwa [hval]
   let tup1 : Fin 3 → PName ℙ := ![⟨fdot, hfdot⟩, ⟨checkM ℙ a, isPName_checkM ℙ a⟩, ⟨checkM ℙ b₁,
@@ -444,7 +444,7 @@ lemma forces_appCheck_incompat [Countable M] (ℙ : ForcingPoset M) {p₀ q₁ q
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [← hvec, truth_lemma ℙ hH appCheckFormula tup1]
     refine ⟨q₁, hq₁H, ?_⟩
-    have hval : (fun i : Fin 3 => (tup1 i).1) = ![fdot, checkM ℙ a, checkM ℙ b₁] := by
+    have hval : (fun i : Fin 3 => (tup1 i).val) = ![fdot, checkM ℙ a, checkM ℙ b₁] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rwa [hval]
   have hmem2 : opairM (embedG ℙ hH a) (embedG ℙ hH b₂) ∈ₘ mkExt ℙ hH ⟨fdot, hfdot⟩ := by
@@ -454,7 +454,7 @@ lemma forces_appCheck_incompat [Countable M] (ℙ : ForcingPoset M) {p₀ q₁ q
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [← hvec, truth_lemma ℙ hH appCheckFormula tup2]
     refine ⟨q₂, hq₂H, ?_⟩
-    have hval : (fun i : Fin 3 => (tup2 i).1) = ![fdot, checkM ℙ a, checkM ℙ b₂] := by
+    have hval : (fun i : Fin 3 => (tup2 i).val) = ![fdot, checkM ℙ a, checkM ℙ b₂] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rwa [hval]
   have heq : embedG ℙ hH b₁ = embedG ℙ hH b₂ :=
@@ -480,7 +480,7 @@ lemma decide_appCheck_exists [Countable M] (ℙ : ForcingPoset M) {p₀ q fdot A
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [← hvec, truth_lemma ℙ hH funcFormula tupF]
     refine ⟨p₀, hp₀H, ?_⟩
-    have hval : (fun i : Fin 3 => (tupF i).1) = ![fdot, checkM ℙ A, checkM ℙ B] := by
+    have hval : (fun i : Fin 3 => (tupF i).val) = ![fdot, checkM ℙ A, checkM ℙ B] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rwa [hval]
   have hval_mem : (mkExt ℙ hH ⟨fdot, hfdot⟩ ⬝ₘ embedG ℙ hH a) ∈ₘ embedG ℙ hH B :=
@@ -497,7 +497,7 @@ lemma decide_appCheck_exists [Countable M] (ℙ : ForcingPoset M) {p₀ q fdot A
     rw [hvec, realize_appCheckFormula]; exact hpair_in
   obtain ⟨u, huH, huf⟩ := (truth_lemma ℙ hH appCheckFormula tup).mp hreal
   obtain ⟨r, _, hrq, hru⟩ := hH.compat hqH huH
-  have hval : (fun i : Fin 3 => (tup i).1) = ![fdot, checkM ℙ a, checkM ℙ b] := by
+  have hval : (fun i : Fin 3 => (tup i).val) = ![fdot, checkM ℙ a, checkM ℙ b] := by
     funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
   rw [hval] at huf
   exact ⟨r, b, hrq, hbB, forces_le ℙ hru huf⟩
@@ -531,26 +531,26 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [hvec, realize_funcFormula]; exact hf
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma ℙ hG funcFormula tupF).mp hrealF
-  have hvalF : (fun i : Fin 3 => (tupF i).1) = ![fdot.1, checkM ℙ A, checkM ℙ B] := by
+  have hvalF : (fun i : Fin 3 => (tupF i).val) = ![fdot.val, checkM ℙ A, checkM ℙ B] := by
     funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
   rw [hvalF] at hp₀F
   -- Define `Poss a := {b ∈ₘ B | ∃ q, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1, checkM a,
   -- checkM b]}`!
   have hPoss_rel : Def2 M (fun a b =>
-      ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b]) := by
-    have h3 : Def3 M (fun a b q => ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a,
+      ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b]) := by
+    have h3 : Def3 M (fun a b q => ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a,
       checkM ℙ b]) :=
       (Def3.of_def1_2 (Def1.of_def2_right p₀ (def2_ple ℙ))).and
         (Definable.iff_of_equiv (fun xs => by simp)
-          (Definable.reindex (g := ![2, 0, 1]) (def3_forces_appCheck ℙ fdot.1)))
+          (Definable.reindex (g := ![2, 0, 1]) (def3_forces_appCheck ℙ fdot.val)))
     exact Def2.ex_of_def3 h3
   let Poss : M → M := fun a => sepM B (Def1.of_def2_left a hPoss_rel)
   have hPoss_mem : ∀ a b : M, b ∈ₘ Poss a ↔ b ∈ₘ B ∧
-      ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b] :=
+      ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b] :=
     fun _ _ => mem_sepM _
   have hPoss_def : DefFn1 M Poss := by
     have h3 : Def3 M (fun a S b => b ∈ₘ S ↔ b ∈ₘ B ∧
-        ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b]) :=
+        ∃ q : M, ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b]) :=
       (Def3.of_def2_12 Def2.mem.swap).iff ((Def3.of_def1_2 (Def1.mem_const B)).and
         (Def3.of_def2_02 hPoss_rel))
     exact (Def2.all_of_def3 h3).iff_of_equiv fun a S =>
@@ -562,18 +562,18 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
   refine ⟨F, hF_fn, fun a ha => ?_, fun a ha => ?_⟩
   · -- Show `CardLtM (Poss a) κ` by picking an antichain `AC ⊆ₘ ℙ.P` indexed by `Poss a`!
     rw [appM_mkFuncM hPoss_def hF_mem ha]
-    have hwit_rel : Def2 M (fun b q => ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.1,
+    have hwit_rel : Def2 M (fun b q => ple ℙ q p₀ ∧ Forces ℙ q appCheckFormula ![fdot.val,
       checkM ℙ a, checkM ℙ b]) :=
       (Def2.of_def1_right (Def1.of_def2_right p₀ (def2_ple ℙ))).and
         (Definable.iff_of_equiv (fun xs => by simp)
           (Definable.reindex (g := ![1, 0]) (Def2.of_def3_second a (def3_forces_appCheck ℙ
-            fdot.1))))
+            fdot.val))))
     let wit : M → M := fun b => sepM ℙ.P (Def1.of_def2_left b hwit_rel)
     have hwit_mem : ∀ b q : M, q ∈ₘ wit b ↔ q ∈ₘ ℙ.P ∧ ple ℙ q p₀ ∧
-        Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b] := fun _ _ => mem_sepM _
+        Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b] := fun _ _ => mem_sepM _
     have hwit_def : DefFn1 M wit := by
       have h3 : Def3 M (fun b W q => q ∈ₘ W ↔ q ∈ₘ ℙ.P ∧ ple ℙ q p₀ ∧
-          Forces ℙ q appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b]) :=
+          Forces ℙ q appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b]) :=
         (Def3.of_def2_12 Def2.mem.swap).iff ((Def3.of_def1_2 (Def1.mem_const ℙ.P)).and
           (Def3.of_def2_02 hwit_rel))
       exact (Def2.all_of_def3 h3).iff_of_equiv fun b W =>
@@ -589,7 +589,7 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
     let pick : M → M := fun b => ch ⬝ₘ wit b
     have hpick_def : DefFn1 M pick := DefFn1.comp hwit_def (DefFn2.fix_left defFn2_appM ch)
     have hpick_spec : ∀ b : M, b ∈ₘ Poss a → ple ℙ (pick b) p₀ ∧
-        Forces ℙ (pick b) appCheckFormula ![fdot.1, checkM ℙ a, checkM ℙ b] := by
+        Forces ℙ (pick b) appCheckFormula ![fdot.val, checkM ℙ a, checkM ℙ b] := by
       intro b hb
       have hw : wit b ∈ₘ Fam := (mem_imageM hwit_def).mpr ⟨b, hb, rfl⟩
       exact ((hwit_mem b _).mp (hch_mem _ hw)).2
@@ -601,7 +601,8 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
       · rcases (mem_imageM hpick_def).mp hq₁ with ⟨b₁, hb₁, rfl⟩
         rcases (mem_imageM hpick_def).mp hq₂ with ⟨b₂, hb₂, rfl⟩
         have hbne : b₁ ≠ b₂ := fun h => hne (by rw [h])
-        exact forces_appCheck_incompat ℙ fdot.2 hp₀F (hpick_spec b₁ hb₁).1 (hpick_spec b₂ hb₂).1
+        exact forces_appCheck_incompat ℙ fdot.property hp₀F
+          (hpick_spec b₁ hb₁).1 (hpick_spec b₂ hb₂).1
           (hpick_spec b₁ hb₁).2 (hpick_spec b₂ hb₂).2 hbne
     have hAC_lt : CardLtM AC κ := hcc.2 AC hAC_anti
     have hPoss_le_AC : CardLeM (Poss a) AC := by
@@ -611,8 +612,8 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
       rw [appM_mkFuncM hpick_def (fun b hb => (mem_imageM hpick_def).mpr ⟨b, hb, rfl⟩) hb₁,
           appM_mkFuncM hpick_def (fun b hb => (mem_imageM hpick_def).mpr ⟨b, hb, rfl⟩) hb₂] at heq
       by_contra hne
-      have hinc := forces_appCheck_incompat ℙ fdot.2 hp₀F (hpick_spec b₁ hb₁).1 (hpick_spec b₂
-        hb₂).1
+      have hinc := forces_appCheck_incompat ℙ fdot.property hp₀F
+        (hpick_spec b₁ hb₁).1 (hpick_spec b₂ hb₂).1
         (hpick_spec b₁ hb₁).2 (hpick_spec b₂ hb₂).2 hne
       exact hinc ⟨pick b₁, ple_mem_left ℙ (hpick_spec b₁ hb₁).1,
         ple_refl ℙ (ple_mem_left ℙ (hpick_spec b₁ hb₁).1),
@@ -644,7 +645,7 @@ theorem kappaCC_func_covering [Countable M] (ℙ : ForcingPoset M) {G : Set M}
       rw [hvec, realize_appCheckFormula]; exact hpair_in
     obtain ⟨u, huG, huf⟩ := (truth_lemma ℙ hG appCheckFormula tup).mp hreal
     obtain ⟨q, _, hqp₀, hqu⟩ := hG.compat hp₀G huG
-    have hval : (fun i : Fin 3 => (tup i).1) = ![fdot.1, checkM ℙ a, checkM ℙ b] := by
+    have hval : (fun i : Fin 3 => (tup i).val) = ![fdot.val, checkM ℙ a, checkM ℙ b] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [hval] at huf
     exact ⟨q, hqp₀, forces_le ℙ hqu huf⟩
@@ -892,27 +893,27 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [hvec, realize_funcFormula]; exact hf
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma ℙ hG funcFormula tupF).mp hrealF
-  have hvalF : (fun i : Fin 3 => (tupF i).1) = ![fdot.1, checkM ℙ γ, checkM ℙ B] := by
+  have hvalF : (fun i : Fin 3 => (tupF i).val) = ![fdot.val, checkM ℙ γ, checkM ℙ B] := by
     funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
   rw [hvalF] at hp₀F
   -- Define `D := {r ∈ₘ ℙ.P | ∃ g ∈ₘ funsM γ B, ∀ α ∈ₘ γ, Forces ℙ r appCheckFormula ![fdot.1,
   -- checkM α, checkM (g ⬝ₘ α)]}`!
   have hD_def : Def1 M (fun r => ∃ g : M, g ∈ₘ funsM γ B ∧
-      ∀ α : M, α ∈ₘ γ → Forces ℙ r appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ (g ⬝ₘ α)]) := by
-    have h3_f : Def3 M (fun r g α => Forces ℙ r appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ
+      ∀ α : M, α ∈ₘ γ → Forces ℙ r appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ (g ⬝ₘ α)]) := by
+    have h3_f : Def3 M (fun r g α => Forces ℙ r appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ
       (g ⬝ₘ α)]) := by
       have h4 : Definable M (fun xs : Fin 4 → M =>
-          (xs 1 ⬝ₘ xs 2) = xs 3 ∧ Forces ℙ (xs 0) appCheckFormula ![fdot.1, checkM ℙ (xs 2),
+          (xs 1 ⬝ₘ xs 2) = xs 3 ∧ Forces ℙ (xs 0) appCheckFormula ![fdot.val, checkM ℙ (xs 2),
             checkM ℙ (xs 3)]) :=
         (Definable.iff_of_equiv (fun xs => by simp)
           (Definable.reindex (g := ![1, 2, 3]) defFn2_appM)).and
         (Definable.iff_of_equiv (fun xs => by simp)
-          (Definable.reindex (g := ![0, 2, 3]) (def3_forces_appCheck ℙ fdot.1)))
+          (Definable.reindex (g := ![0, 2, 3]) (def3_forces_appCheck ℙ fdot.val)))
       exact (Definable.ex h4).iff_of_equiv fun xs => by
         simp only [Fin.snoc]
         exact ⟨fun ⟨b, hb, hf'⟩ => hb ▸ hf', fun h => ⟨xs 1 ⬝ₘ xs 2, rfl, h⟩⟩
     have h2_all : Def2 M (fun r g => ∀ α : M, α ∈ₘ γ →
-        Forces ℙ r appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ (g ⬝ₘ α)]) :=
+        Forces ℙ r appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ (g ⬝ₘ α)]) :=
       Def2.all_of_def3 ((Def3.of_def1_2 (Def1.mem_const γ)).imp h3_f)
     exact Def1.ex_of_def2 ((Def2.of_def1_right (Def1.mem_const (funsM γ B))).and h2_all)
   set D := sepM ℙ.P hD_def
@@ -924,7 +925,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
     -- Step predicate `GoodStep h idx`: `idx ∈ₘ θ` and `wo ⬝ₘ idx = opairM r b` extends `q` and
     -- every `fstM (h ⬝ₘ β)`
     -- and forces `fdot` at the check name of `domM h` to equal the check name of `b`.
-    have hGood_def := definable_deciding_step ℙ fdot.1 q θ wo
+    have hGood_def := definable_deciding_step ℙ fdot.val q θ wo
     let stepFn : M → M := fun h => wo ⬝ₘ ordMinM _ hGood_def h
     have hstep_def : DefFn1 M stepFn :=
       DefFn1.comp (defFn1_ordMinM hGood_def) (DefFn2.fix_left defFn2_appM wo)
@@ -934,7 +935,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
         (H ⬝ₘ α) ∈ₘ (ℙ.P ×ₘ B) ∧
         ple ℙ (fstM (H ⬝ₘ α)) q ∧
         (∀ β : M, β ∈ₘ α → ple ℙ (fstM (H ⬝ₘ α)) (fstM (H ⬝ₘ β))) ∧
-        Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ (sndM
+        Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ (sndM
           (H ⬝ₘ α))]) := by
       have hH1 : DefFn1 M (fun α => fstM (H ⬝ₘ α)) :=
         DefFn1.comp (DefFn2.fix_left defFn2_appM H) defFn1_fstM
@@ -960,13 +961,13 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
             ⟨fun ⟨r, s, hr, hs, hle'⟩ => by rw [← hr, ← hs] at hle'; exact hle',
              fun h' => ⟨fstM (H ⬝ₘ α), fstM (H ⬝ₘ β), rfl, rfl, h'⟩⟩
         exact Def1.all_of_def2 (Def2.mem.swap.imp hle)
-      have h4 : Def1 M (fun α => Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.1, checkM ℙ α,
+      have h4 : Def1 M (fun α => Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.val, checkM ℙ α,
         checkM ℙ (sndM (H ⬝ₘ α))]) := by
         have h3' : Def3 M (fun α r b => fstM (H ⬝ₘ α) = r ∧ sndM (H ⬝ₘ α) = b ∧
-            Forces ℙ r appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ b]) :=
+            Forces ℙ r appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ b]) :=
           (Def3.of_def2_01 hH1).and ((Def3.of_def2_02 hH2).and
             (Definable.iff_of_equiv (fun xs => by simp)
-              (Definable.reindex (g := ![1, 0, 2]) (def3_forces_appCheck ℙ fdot.1))))
+              (Definable.reindex (g := ![1, 0, 2]) (def3_forces_appCheck ℙ fdot.val))))
         exact (Def1.ex_of_def2 (Def2.ex_of_def3 h3')).iff_of_equiv fun α =>
           ⟨fun ⟨r, b, hr, hb, hf'⟩ => by rw [← hr, ← hb] at hf'; exact hf',
            fun h' => ⟨fstM (H ⬝ₘ α), sndM (H ⬝ₘ α), rfl, rfl, h'⟩⟩
@@ -975,7 +976,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
         (H ⬝ₘ α) ∈ₘ (ℙ.P ×ₘ B) ∧
         ple ℙ (fstM (H ⬝ₘ α)) q ∧
         (∀ β : M, β ∈ₘ α → ple ℙ (fstM (H ⬝ₘ α)) (fstM (H ⬝ₘ β))) ∧
-        Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.1, checkM ℙ α, checkM ℙ (sndM
+        Forces ℙ (fstM (H ⬝ₘ α)) appCheckFormula ![fdot.val, checkM ℙ α, checkM ℙ (sndM
           (H ⬝ₘ α))] := by
       intro α hαγ
       refine ord_ind hInv_def (fun δ hδ ih hδγ => ?_) α (isOrdinalM_mem hγ_ord hαγ) hαγ
@@ -1001,8 +1002,8 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
           exact ⟨u, ple_trans ℙ (hu_le (emptyM M) h0δ) (ih (emptyM M) h0δ (hγ_ord.1 δ hδγ _
             h0δ)).2.1, hu_le⟩
       obtain ⟨u, huq, hubd⟩ := hu_ex
-      obtain ⟨r, b, hru, hbB, hrf⟩ := decide_appCheck_exists ℙ fdot.2 hp₀F (ple_trans ℙ huq hqp₀)
-        hδγ
+      obtain ⟨r, b, hru, hbB, hrf⟩ :=
+        decide_appCheck_exists ℙ fdot.property hp₀F (ple_trans ℙ huq hqp₀) hδγ
       obtain ⟨idx₀, hidx₀θ, hwo₀⟩ := hwo_bij.2 (opairM r b) (opairM_mem_prodM.mpr ⟨ple_mem_left ℙ
         hru, hbB⟩)
       have hrest_fn := isFuncM_restrict hH.2.1 (hγ_ord.1 δ hδγ)
@@ -1012,7 +1013,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
           (∀ β : M, β ∈ₘ domM (restrictM H δ) → ple ℙ (fstM (wo ⬝ₘ idx)) (fstM (restrictM H δ ⬝ₘ
             β))) ∧
           Forces ℙ (fstM (wo ⬝ₘ idx)) appCheckFormula
-            ![fdot.1, checkM ℙ (domM (restrictM H δ)), checkM ℙ (sndM (wo ⬝ₘ idx))] := by
+            ![fdot.val, checkM ℙ (domM (restrictM H δ)), checkM ℙ (sndM (wo ⬝ₘ idx))] := by
         refine ⟨idx₀, isOrdinalM_mem hθ_ord hidx₀θ, hidx₀θ, ?_, ?_, ?_⟩
         · rw [hwo₀, fstM_opairM]; exact ple_trans ℙ hru huq
         · intro β hβ
@@ -1071,7 +1072,7 @@ theorem kappaClosed_no_new_seq [Countable M] (ℙ : ForcingPoset M) {G : Set M}
   have hreal : appCheckFormula.Realize Empty.elim (fun i : Fin 3 => mkExt ℙ hG (tup i)) := by
     rw [truth_lemma ℙ hG appCheckFormula tup]
     refine ⟨r, hrG, ?_⟩
-    have hval : (fun i : Fin 3 => (tup i).1) = ![fdot.1, checkM ℙ α, checkM ℙ (g ⬝ₘ α)] := by
+    have hval : (fun i : Fin 3 => (tup i).val) = ![fdot.val, checkM ℙ α, checkM ℙ (g ⬝ₘ α)] := by
       funext i; refine Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => j.elim0))) i
     rw [hval]; exact hrf α hα
   have hvec : (fun i : Fin 3 => mkExt ℙ hG (tup i)) =

@@ -218,7 +218,8 @@ theorem codeProjector_ne_zero {S : Subgroup (PauliGroup n)} [Fintype S]
       rw [PauliGroup.toMat, Matrix.trace_smul, pauliString_trace, smul_eq_mul, ite_eq_right,
           mul_zero]
       intro h0
-      exact hne (Subtype.ext ((PauliGroup.eq_one_of_checkRowHom_eq_zero_of_negOne_notMem hS t.2
+      exact hne (Subtype.ext ((PauliGroup.eq_one_of_checkRowHom_eq_zero_of_negOne_notMem
+        hS t.property
         ((PauliGroup.checkRowHom_eq_zero_iff _).mpr h0)).trans (OneMemClass.coe_one S).symm))
   intro hP
   have hQ : stabilizerSum S = 0 :=

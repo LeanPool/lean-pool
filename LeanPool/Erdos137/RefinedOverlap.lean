@@ -123,14 +123,14 @@ lemma wgRefinedCap_factorization (g k p : ℕ) :
   unfold WgRefinedCap
   rw [Nat.factorization_prod (fun q hq => by
     have := (Nat.prime_of_mem_primesBelow hq).pos; positivity)]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   by_cases hp : p ∈ Nat.primesBelow (k + 1)
   · rw [ite_eq_left hp]
     have hpp : p.Prime := Nat.prime_of_mem_primesBelow hp
     rw [Finset.sum_eq_single p
           (fun q hq hqp => by
             have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
-            rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hqp])
+            rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hqp])
           (fun h => absurd hp h)]
     rw [Nat.Prime.factorization_pow hpp, Finsupp.single_apply, ite_eq_left rfl]
   · rw [ite_eq_right hp]
@@ -138,7 +138,7 @@ lemma wgRefinedCap_factorization (g k p : ℕ) :
     intro q hq
     have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
     have hne : q ≠ p := by rintro rfl; exact hp hq
-    rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hne]
+    rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hne]
 
 /-! ## The key divisibility -/
 

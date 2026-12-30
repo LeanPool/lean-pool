@@ -161,7 +161,7 @@ private theorem geometricRatio_le_one_sub_half {s : ℝ} (hs : 0 < s) (hs1 : s �
 private theorem tsum_geometricWeight_two_mul_natCast_le
     (s : {s : ℝ // s ∈ Set.Ioo 0 1}) :
     ∑' n : ℕ, Ch02.geometricWeight (s : ℝ) 2 n * (n : ℝ) ≤ 2 / (s : ℝ) := by
-  obtain ⟨hs, hs1⟩ := Set.mem_Ioo.mp s.2
+  obtain ⟨hs, hs1⟩ := Set.mem_Ioo.mp s.property
   let q : ℝ := geometricRatio (s : ℝ)
   have hq0 : 0 ≤ q := by
     exact (geometricRatio_pos (s : ℝ)).le
@@ -190,7 +190,7 @@ theorem summable_geometricWeight_mul_descendantMassFactor
     (d : ℕ) (s : {s : ℝ // s ∈ Set.Ioo 0 1}) :
     Summable fun n : ℕ =>
       Ch02.geometricWeight (s : ℝ) 2 n * descendantMassFactor d n := by
-  have hs : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.2).1
+  have hs : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.property).1
   have hweight := summable_geometricWeight_two hs
   have hmoment := summable_geometricWeight_two_mul_natCast hs
   refine (hweight.add
@@ -204,7 +204,7 @@ theorem tsum_geometricWeight_mul_descendantMassFactor_eq
     ∑' n : ℕ, Ch02.geometricWeight (s : ℝ) 2 n * descendantMassFactor d n =
       1 + (3 * (d : ℝ) * Real.log 3) *
         (Real.rpow 3 (-(s : ℝ) * 2) / (1 - Real.rpow 3 (-(s : ℝ) * 2))) := by
-  have hs : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.2).1
+  have hs : (0 : ℝ) < (s : ℝ) := (Set.mem_Ioo.mp s.property).1
   have hweight := summable_geometricWeight_two hs
   have hmoment := summable_geometricWeight_two_mul_natCast hs
   have hsplit :
@@ -229,7 +229,7 @@ theorem tsum_geometricWeight_mul_descendantMassFactor_le_baseLoss
   have hcoefficient : (0 : ℝ) ≤ 3 * (d : ℝ) * Real.log 3 := by
     positivity
   have hmoment := tsum_geometricWeight_two_mul_natCast_le s
-  rw [tsum_geometricWeight_two_mul_natCast_eq_ratio (Set.mem_Ioo.mp s.2).1] at hmoment
+  rw [tsum_geometricWeight_two_mul_natCast_eq_ratio (Set.mem_Ioo.mp s.property).1] at hmoment
   rw [geometricRatio] at hmoment
   calc
     1 + (3 * (d : ℝ) * Real.log 3) *

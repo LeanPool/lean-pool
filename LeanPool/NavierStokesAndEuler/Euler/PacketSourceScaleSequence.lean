@@ -102,7 +102,7 @@ theorem polynomial_source_scale_summable
   apply hh.congr
   intro n
   have hj : (0 : ℝ) < (J + n : ℕ) := by exact_mod_cast (show 0 < J + n by omega)
-  simp only [exp_add, exp_log hC, exp_nat_mul, exp_log hj, exp_log (hxp n)]
+  simp only [exp_add, exp_log hC, exp_natCast_mul, exp_log hj, exp_log (hxp n)]
   ring
 
 /-- Every polynomially weighted neighbor error in (25) is summable. -/
@@ -553,7 +553,7 @@ theorem monomialCost_eq_exp (J d B : ℕ) (a b c C : ℝ) (p q : ℕ)
         c * (x n / ((J - d + n : ℕ) : ℝ)^B) +
         log C + p * log ((J + n : ℕ) : ℝ) + q * log (x n)) := by
   have hj : (0 : ℝ) < (J + n : ℕ) := by exact_mod_cast (show 0 < J+n by omega)
-  simp only [monomialCost, exp_add, exp_log hC, exp_nat_mul, exp_log hj, exp_log hx]
+  simp only [monomialCost, exp_add, exp_log hC, exp_natCast_mul, exp_log hj, exp_log hx]
   ring
 
 theorem theta_weighted_monomial_bound

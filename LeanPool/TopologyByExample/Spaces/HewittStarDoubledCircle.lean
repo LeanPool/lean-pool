@@ -455,8 +455,8 @@ private def twinToPtPath (z₀ : Circle) (n : ℕ) (z : Circle)
       fun t ↦ z₀ * Circle.exp ((1 - (t : ℝ)) * α₁ + (t : ℝ) * α₂)
     have hγ_cont : Continuous γ :=
       continuous_const.mul (Circle.exp.continuous.comp
-        (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)))
+        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)))
     have hγ0 : γ 0 = seqPt n := by
       dsimp only [γ]
       simpa using mul_exp_localAng hn
@@ -673,7 +673,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
           let γ : Path (pt (seqPt n₀)) (pt z) :=
             { toFun := fun t ↦ pt (seqPt n₀ * Circle.exp ((t : ℝ) * localAng (seqPt n₀) z))
               continuous_toFun := continuous_pt.comp (continuous_const.mul
-                (Circle.exp.continuous.comp (continuous_subtype_val.mul continuous_const)))
+                (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const)))
               source' := by simp
               target' := by
                 have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
@@ -713,7 +713,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
           let γ : Path (pt z₀) (pt z) :=
             { toFun := fun t ↦ pt (z₀ * Circle.exp ((t : ℝ) * localAng z₀ z))
               continuous_toFun := continuous_pt.comp (continuous_const.mul
-                (Circle.exp.continuous.comp (continuous_subtype_val.mul continuous_const)))
+                (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const)))
               source' := by simp
               target' := by
                 have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
@@ -1187,7 +1187,7 @@ private def rightSemi : Set CircleDoubledSequence :=
   {b | 0 < (proj b : ℂ).re}
 
 private theorem isOpen_rightSemi : IsOpen rightSemi :=
-  (isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtype_val)).preimage
+  (isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtypeVal)).preimage
     continuous_proj
 
 private theorem eq_of_re_pos_of_im_eq {z w : Circle} (hz : 0 < (z : ℂ).re) (hw : 0 < (w : ℂ).re)
@@ -1238,11 +1238,11 @@ private theorem exists_cut_point_of_cross {γ : unitInterval → HewittStarDoubl
   let L : Set CircleDoubledSequence := {x ∈ rightSemi | (proj x : ℂ).im < s}
   let R : Set CircleDoubledSequence := {x ∈ rightSemi | s < (proj x : ℂ).im}
   have hL_open : IsOpen L :=
-    isOpen_rightSemi.inter ((isOpen_lt (Complex.continuous_im.comp continuous_subtype_val)
+    isOpen_rightSemi.inter ((isOpen_lt (Complex.continuous_im.comp continuous_subtypeVal)
       continuous_const).preimage continuous_proj)
   have hR_open : IsOpen R :=
     isOpen_rightSemi.inter ((isOpen_lt continuous_const
-      (Complex.continuous_im.comp continuous_subtype_val)).preimage continuous_proj)
+      (Complex.continuous_im.comp continuous_subtypeVal)).preimage continuous_proj)
   let O_L : Set HewittStarDoubledCircle := starTailGrow L
   let O_R : Set HewittStarDoubledCircle := starTailGrow R
   let O_C : Set HewittStarDoubledCircle :=
@@ -1348,7 +1348,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarDoub
     cases this
   obtain ⟨γV, hγV_inj⟩ := hV_arc.exists_injective_path _ _ hneN
   let γ : unitInterval → HewittStarDoubledCircle := fun t ↦ (γV t).val
-  have hγ_cont : Continuous γ := continuous_subtype_val.comp γV.continuous
+  have hγ_cont : Continuous γ := continuous_subtypeVal.comp γV.continuous
   have hγ_inj : Function.Injective γ := fun s t h ↦ hγV_inj (Subtype.ext h)
   have hγ_W₀ : ∀ t : unitInterval, γ t ∈ W₀ := fun t ↦ hVW₀ (γV t).property
   have hγ0 : γ 0 = base starAttach (pt (seqPt N)) := congrArg Subtype.val γV.source

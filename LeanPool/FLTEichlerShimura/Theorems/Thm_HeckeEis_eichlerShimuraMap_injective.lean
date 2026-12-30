@@ -170,7 +170,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) :
     Function.Injective
       (fun f : CuspForm (CongruenceSubgroup.Gamma0 N) ((n : ℤ) + 2) ↦ HeckeEis.eichlerShimuraMap n N
         f) := by
-  have : (Gamma0 N).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma_le_Gamma0 N)
+  have : (Gamma0 N).FiniteIndex := Subgroup.finiteIndex_of_le (HeckeEis.MainAux.Gamma_le_Gamma0 N)
   obtain ⟨ES, hES⟩ := existsEichlerShimuraMapLinear n N
   suffices hker : ∀ f : CuspForm (Gamma0 N) ((n : ℤ) + 2), eichlerShimuraMap n N f = 0 → f = 0 by
     intro f g hfg
@@ -189,7 +189,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) :
     intro d τ
     have := (hEI d τ).add_const
       (AddMonoidAlgebra.coeff ((v : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ) d)
-    simpa [hF₁, Submodule.coe_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply] using this
+    simpa [hF₁, Submodule.coe_add, AddMonoidAlgebra.coeff_add, add_apply] using this
   have hEq : ∀ γ ∈ Gamma0 N, ∀ τ : ℍ, F₁ (γ • τ) = R γ (F₁ τ) := by
     intro γ hγ τ
     have h1 := hF.sub_eq_cocycle ⟨γ, hγ⟩ τ

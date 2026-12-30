@@ -41,8 +41,8 @@ instance unitPowerFiber_finite {F : Type*} [Field F]
   classical
   let e : unitPowerFiber g c →
       {x : F // x ∈ Polynomial.nthRoots g (c : F)} := fun z =>
-    ⟨z.1.1, (Polynomial.mem_nthRoots (NeZero.pos g)).mpr
-      (congrArg (fun u : Fˣ => (u : F)) z.2)⟩
+    ⟨z.val.val, (Polynomial.mem_nthRoots (NeZero.pos g)).mpr
+      (congrArg (fun u : Fˣ => (u : F)) z.property)⟩
   exact Finite.of_injective e (fun z w h => by
     apply Subtype.ext
     apply Units.ext
@@ -57,13 +57,13 @@ theorem natCard_unitPowerFiber_le {F : Type*} [Field F]
   by_cases h : Nonempty (unitPowerFiber g c)
   · let z₀ : unitPowerFiber g c := Classical.choice h
     let e : unitPowerFiber g c → rootsOfUnity g F := fun z =>
-      ⟨z.1 * z₀.1⁻¹, by
-        rw [mem_rootsOfUnity, mul_pow, inv_pow, z.2, z₀.2]
+      ⟨z.val * z₀.val⁻¹, by
+        rw [mem_rootsOfUnity, mul_pow, inv_pow, z.property, z₀.property]
         simp⟩
     have he : Function.Injective e := by
       intro z w hzw
       apply Subtype.ext
-      have hval := congrArg (fun u : rootsOfUnity g F => (u.1 : Fˣ)) hzw
+      have hval := congrArg (fun u : rootsOfUnity g F => (u.val : Fˣ)) hzw
       dsimp only [e] at hval
       exact mul_right_cancel hval
     have : NeZero g := ⟨hg.ne'⟩
@@ -102,55 +102,55 @@ theorem finite_torusCharacterKernel_of_det_ne_zero
   have hD : D ≠ 0 := hdet
   have hDpos : 0 < D.natAbs := Int.natAbs_pos.mpr hD
   have hfirst (z : torusCharacterKernel F a b c d) :
-      z.1.1 ^ D = 1 := by
-    rcases z.2 with ⟨h₁, h₂⟩
+      z.val.1 ^ D = 1 := by
+    rcases z.property with ⟨h₁, h₂⟩
     have hprod :
-        (z.1.1 ^ a * z.1.2 ^ b) ^ d *
-            (z.1.1 ^ c * z.1.2 ^ d) ^ (-b) =
-          z.1.1 ^ (a * d + c * (-b)) *
-            z.1.2 ^ (b * d + d * (-b)) := by
+        (z.val.1 ^ a * z.val.2 ^ b) ^ d *
+            (z.val.1 ^ c * z.val.2 ^ d) ^ (-b) =
+          z.val.1 ^ (a * d + c * (-b)) *
+            z.val.2 ^ (b * d + d * (-b)) := by
       simp only [mul_zpow, zpow_mul, zpow_add]
       ac_rfl
     have hx : a * d + c * (-b) = D := by dsimp only [D]; ring
     have hy : b * d + d * (-b) = 0 := by ring
     calc
-      z.1.1 ^ D = z.1.1 ^ (a * d + c * (-b)) *
-          z.1.2 ^ (b * d + d * (-b)) := by rw [hx, hy]; simp
-      _ = (z.1.1 ^ a * z.1.2 ^ b) ^ d *
-          (z.1.1 ^ c * z.1.2 ^ d) ^ (-b) := hprod.symm
+      z.val.1 ^ D = z.val.1 ^ (a * d + c * (-b)) *
+          z.val.2 ^ (b * d + d * (-b)) := by rw [hx, hy]; simp
+      _ = (z.val.1 ^ a * z.val.2 ^ b) ^ d *
+          (z.val.1 ^ c * z.val.2 ^ d) ^ (-b) := hprod.symm
       _ = 1 := by rw [h₁, h₂]; simp
   have hsecond (z : torusCharacterKernel F a b c d) :
-      z.1.2 ^ D = 1 := by
-    rcases z.2 with ⟨h₁, h₂⟩
+      z.val.2 ^ D = 1 := by
+    rcases z.property with ⟨h₁, h₂⟩
     have hprod :
-        (z.1.1 ^ a * z.1.2 ^ b) ^ (-c) *
-            (z.1.1 ^ c * z.1.2 ^ d) ^ a =
-          z.1.1 ^ (a * (-c) + c * a) *
-            z.1.2 ^ (b * (-c) + d * a) := by
+        (z.val.1 ^ a * z.val.2 ^ b) ^ (-c) *
+            (z.val.1 ^ c * z.val.2 ^ d) ^ a =
+          z.val.1 ^ (a * (-c) + c * a) *
+            z.val.2 ^ (b * (-c) + d * a) := by
       simp only [mul_zpow, zpow_mul, zpow_add]
       ac_rfl
     have hx : a * (-c) + c * a = 0 := by ring
     have hy : b * (-c) + d * a = D := by dsimp only [D]; ring
     calc
-      z.1.2 ^ D = z.1.1 ^ (a * (-c) + c * a) *
-          z.1.2 ^ (b * (-c) + d * a) := by rw [hx, hy]; simp
-      _ = (z.1.1 ^ a * z.1.2 ^ b) ^ (-c) *
-          (z.1.1 ^ c * z.1.2 ^ d) ^ a := hprod.symm
+      z.val.2 ^ D = z.val.1 ^ (a * (-c) + c * a) *
+          z.val.2 ^ (b * (-c) + d * a) := by rw [hx, hy]; simp
+      _ = (z.val.1 ^ a * z.val.2 ^ b) ^ (-c) *
+          (z.val.1 ^ c * z.val.2 ^ d) ^ a := hprod.symm
       _ = 1 := by rw [h₁, h₂]; simp
   have : NeZero D.natAbs := ⟨hDpos.ne'⟩
   let e : torusCharacterKernel F a b c d →
       rootsOfUnity D.natAbs F × rootsOfUnity D.natAbs F := fun z =>
-    ⟨⟨z.1.1, by
+    ⟨⟨z.val.1, by
         rw [mem_rootsOfUnity]
-        exact pow_natAbs_eq_one_of_zpow_eq_one z.1.1 D (hfirst z)⟩,
-      ⟨z.1.2, by
+        exact pow_natAbs_eq_one_of_zpow_eq_one z.val.1 D (hfirst z)⟩,
+      ⟨z.val.2, by
         rw [mem_rootsOfUnity]
-        exact pow_natAbs_eq_one_of_zpow_eq_one z.1.2 D (hsecond z)⟩⟩
+        exact pow_natAbs_eq_one_of_zpow_eq_one z.val.2 D (hsecond z)⟩⟩
   exact Finite.of_injective e (fun z w hzw => by
     apply Subtype.ext
     apply Prod.ext
-    · exact congrArg (fun u => u.1.1) hzw
-    · exact congrArg (fun u => u.2.1) hzw)
+    · exact congrArg (fun u => u.1.val) hzw
+    · exact congrArg (fun u => u.2.val) hzw)
 
 /-- The sharp determinant bound for the common kernel of two characters. -/
 theorem natCard_torusCharacterKernel_le_det
@@ -182,10 +182,10 @@ theorem natCard_torusCharacterKernel_le_det
   have hqpos : 0 < q.natAbs := Int.natAbs_pos.mpr hq
   let base := rootsOfUnity q.natAbs F
   let fiber (η : base) := unitPowerFiber g
-    (η.1 ^ (-(b * Int.gcdA a c + d * Int.gcdB a c)))
+    (η.val ^ (-(b * Int.gcdA a c + d * Int.gcdB a c)))
   have hηq (z : torusCharacterKernel F a b c d) :
-      z.1.2 ^ q = 1 := by
-    rcases z.2 with ⟨h₁, h₂⟩
+      z.val.2 ^ q = 1 := by
+    rcases z.property with ⟨h₁, h₂⟩
     have hx : a * c' + c * (-a') = 0 := by
       rw [ha, hc]
       ring
@@ -193,20 +193,20 @@ theorem natCard_torusCharacterKernel_le_det
       dsimp only [q]
       ring
     have hprod :
-        (z.1.1 ^ a * z.1.2 ^ b) ^ c' *
-            (z.1.1 ^ c * z.1.2 ^ d) ^ (-a') =
-          z.1.1 ^ (a * c' + c * (-a')) *
-            z.1.2 ^ (b * c' + d * (-a')) := by
+        (z.val.1 ^ a * z.val.2 ^ b) ^ c' *
+            (z.val.1 ^ c * z.val.2 ^ d) ^ (-a') =
+          z.val.1 ^ (a * c' + c * (-a')) *
+            z.val.2 ^ (b * c' + d * (-a')) := by
       simp only [mul_zpow, zpow_mul, zpow_add]
       ac_rfl
     calc
-      z.1.2 ^ q = z.1.1 ^ (a * c' + c * (-a')) *
-            z.1.2 ^ (b * c' + d * (-a')) := by rw [hx, hy]; simp
-      _ = (z.1.1 ^ a * z.1.2 ^ b) ^ c' *
-            (z.1.1 ^ c * z.1.2 ^ d) ^ (-a') := hprod.symm
+      z.val.2 ^ q = z.val.1 ^ (a * c' + c * (-a')) *
+            z.val.2 ^ (b * c' + d * (-a')) := by rw [hx, hy]; simp
+      _ = (z.val.1 ^ a * z.val.2 ^ b) ^ c' *
+            (z.val.1 ^ c * z.val.2 ^ d) ^ (-a') := hprod.symm
       _ = 1 := by rw [h₁, h₂]; simp
   have hηabs (z : torusCharacterKernel F a b c d) :
-      z.1.2 ^ q.natAbs = 1 := by
+      z.val.2 ^ q.natAbs = 1 := by
     rcases (Int.natAbs_eq_iff.mp
       (rfl : q.natAbs = q.natAbs)) with hqcast | hqcast
     · rw [← zpow_natCast, ← hqcast]
@@ -215,40 +215,40 @@ theorem natCard_torusCharacterKernel_le_det
       rw [hqcast] at hinv
       simpa [← zpow_neg] using hinv
   have hfirst (z : torusCharacterKernel F a b c d) :
-      z.1.1 ^ g =
-        z.1.2 ^ (-(b * Int.gcdA a c + d * Int.gcdB a c)) := by
-    rcases z.2 with ⟨h₁, h₂⟩
+      z.val.1 ^ g =
+        z.val.2 ^ (-(b * Int.gcdA a c + d * Int.gcdB a c)) := by
+    rcases z.property with ⟨h₁, h₂⟩
     have hbez : (g : ℤ) = a * Int.gcdA a c + c * Int.gcdB a c :=
       Int.gcd_eq_gcd_ab a c
     let A := Int.gcdA a c
     let B := Int.gcdB a c
     let w := b * A + d * B
     have hprod :
-        (z.1.1 ^ a * z.1.2 ^ b) ^ A *
-            (z.1.1 ^ c * z.1.2 ^ d) ^ B =
-          z.1.1 ^ (a * A + c * B) * z.1.2 ^ w := by
+        (z.val.1 ^ a * z.val.2 ^ b) ^ A *
+            (z.val.1 ^ c * z.val.2 ^ d) ^ B =
+          z.val.1 ^ (a * A + c * B) * z.val.2 ^ w := by
       dsimp only [w]
       simp only [mul_zpow, zpow_mul, zpow_add]
       ac_rfl
-    have hone : z.1.1 ^ (g : ℤ) * z.1.2 ^ w = 1 := by
+    have hone : z.val.1 ^ (g : ℤ) * z.val.2 ^ w = 1 := by
       rw [hbez]
       rw [← hprod, h₁, h₂]
       simp
-    have hinv : z.1.1 ^ (g : ℤ) = (z.1.2 ^ w)⁻¹ :=
+    have hinv : z.val.1 ^ (g : ℤ) = (z.val.2 ^ w)⁻¹ :=
       (mul_eq_one_iff_eq_inv).mp hone
     rw [← zpow_natCast]
     simpa [w, A, B, ← zpow_neg] using hinv
   let e : torusCharacterKernel F a b c d → Sigma fiber := fun z =>
-    ⟨⟨z.1.2, by
+    ⟨⟨z.val.2, by
         rw [mem_rootsOfUnity]
         exact hηabs z⟩,
-      ⟨z.1.1, hfirst z⟩⟩
+      ⟨z.val.1, hfirst z⟩⟩
   have he : Function.Injective e := by
     intro z w hzw
     apply Subtype.ext
     apply Prod.ext
-    · exact congrArg (fun s : Sigma fiber => s.2.1) hzw
-    · exact congrArg (fun s : Sigma fiber => s.1.1) hzw
+    · exact congrArg (fun s : Sigma fiber => s.2.val) hzw
+    · exact congrArg (fun s : Sigma fiber => s.1.val) hzw
   have : NeZero q.natAbs := ⟨hqpos.ne'⟩
   have : NeZero g := ⟨hg.ne'⟩
   let : Fintype base := Fintype.ofFinite base
@@ -297,11 +297,11 @@ theorem natCard_planeCurveSupportCharacterStabilizer_le_supportDet
     finite_torusCharacterKernel_of_det_ne_zero a b c d hdet'
   let e : planeCurveSupportCharacterStabilizer F f →
       torusCharacterKernel F a b c d := fun z =>
-    ⟨z.1, z.2 r hr s hs, z.2 r hr t ht⟩
+    ⟨z.val, z.property r hr s hs, z.property r hr t ht⟩
   have he : Function.Injective e := by
     intro z w hzw
     apply Subtype.ext
-    exact congrArg (fun u : torusCharacterKernel F a b c d => u.1) hzw
+    exact congrArg (fun u : torusCharacterKernel F a b c d => u.val) hzw
   calc
     Nat.card (planeCurveSupportCharacterStabilizer F f) ≤
         Nat.card (torusCharacterKernel F a b c d) :=

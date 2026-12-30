@@ -52,7 +52,7 @@ private theorem competitionDirection_closed_future_measurable
 theorem continuity_direction_ties_on_one_level
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ, ∀ ξ : Direction,
       ξ ∉ jumpDirections (fun η => P.minus η ω) (fun η => P.plus η ω) →

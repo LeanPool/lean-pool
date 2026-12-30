@@ -418,15 +418,11 @@ private theorem diamond_box_boundaries_disjoint
 /-- In the `N × N`-grid drawing (`N ≥ 7r + 3`, `r ≥ 1`), the two diamond `O`-arcs `F₁` and `F₂`
 satisfy (i) and (ii) of (9.4)/(9.5): every `G`-normal `[0, 1]`-arc meeting `F₁` and `F₂` contains
 at least `2r` vertices of `G`, and `k(F₁, F₂) ≥ r`. -/
-theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S]
-    (hS : IsSurface S)
+theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S] (hS : IsSurface S)
     {G : Drawing S} {N r : ℕ} (hr : 1 ≤ r) (hN : 7 * r + 3 ≤ N)
     (hGrid : IsGridDrawing G N) :
-    ∃ F₁ F₂ : Set S,
-      G.IsNormal F₁ ∧ G.IsNormal F₂ ∧
-      IsOArc F₁ ∧ IsOArc F₂ ∧ Disjoint F₁ F₂ ∧
-      (∀ F : Set S, G.IsNormal F → IsLine F →
-        (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
+    ∃ F₁ F₂ : Set S, G.IsNormal F₁ ∧ G.IsNormal F₂ ∧ IsOArc F₁ ∧ IsOArc F₂ ∧ Disjoint F₁ F₂ ∧
+      (∀ F : Set S, G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
         2 * r ≤ (G.V ∩ F).ncard) ∧
       r ≤ maxDisjointPaths G F₁ F₂ := by
   have : T2Space S := hS.2.1
@@ -462,7 +458,7 @@ theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S]
   · -- Condition (i): every G-normal line F meeting F₁ and F₂ has ≥ 2r vertices of G
     intro F hF_norm hF_line hFF₁ hFF₂
     obtain ⟨fF⟩ := hF_line
-    have hF_ends : IsLineWithEnds F (fF 0).1 (fF 1).1 := ⟨fF, rfl, rfl⟩
+    have hF_ends : IsLineWithEnds F (fF 0).val (fF 1).val := ⟨fF, rfl, rfl⟩
     have hF_pc : IsPreconnected F := (IsLineWithEnds.isConnected hF_ends).2
     let x₁ : Fin (2 * r) → ℕ := fun m => 2 * r - m.val
     let x₂ : Fin (2 * r) → ℕ := fun m => 3 * r + 4 + m.val
@@ -477,8 +473,7 @@ theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S]
       let B : Set S := (j '' OpenBox m)ᶜ
       have hA_closed : IsClosed A :=
         ((isCompact_Icc.prod isCompact_Icc).image hj.continuous).isClosed
-      have hB_closed : IsClosed B :=
-        (hj.isOpenMap _ (isOpen_Ioo.prod isOpen_Ioo)).isClosed_compl
+      have hB_closed : IsClosed B := (hj.isOpenMap _ (isOpen_Ioo.prod isOpen_Ioo)).isClosed_compl
       have hcov : F ⊆ A ∪ B := fun w _ => by
         by_cases hw : w ∈ j '' OpenBox m
         · exact Or.inl (image_mono (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self) hw)
@@ -521,8 +516,7 @@ theorem sphereGridMinorReduction_aux {S : Type u} [TopologicalSpace S]
       intro m₁ m₂ heq
       have hp_eq : p m₁ = p m₂ := hj.injective heq
       by_contra hne
-      have hlt_or : m₁.val < m₂.val ∨ m₂.val < m₁.val :=
-        lt_or_gt_of_ne (Fin.val_ne_of_ne hne)
+      have hlt_or : m₁.val < m₂.val ∨ m₂.val < m₁.val := lt_or_gt_of_ne (Fin.val_ne_of_ne hne)
       have hsub_open : ∀ a b : Fin (2 * r), a.val < b.val → Box a ⊆ OpenBox b := by
         intro a b hab q ⟨⟨hq1, hq2⟩, ⟨hq3, hq4⟩⟩
         have hx₁_lt : (x₁ b : ℝ) < (x₁ a : ℝ) := by

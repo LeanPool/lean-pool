@@ -159,7 +159,7 @@ theorem hasFPowerSeriesOnBall_taylorSeriesAt {U : Set E} (hU : IsOpen U) {f : E 
     rw [Real.coe_toNNReal _ hr0.le]
     have h1 := norm_iteratedFDeriv_le_of_closedBall hU hf hρ hz hA n
     have h2 : (n : ℝ) ^ n / n.factorial ≤ Real.exp 1 ^ n := by
-      rw [← Real.exp_nat_mul, mul_one]
+      rw [← Real.exp_natCast_mul, mul_one]
       exact Real.pow_div_factorial_le_exp _ (Nat.cast_nonneg n) n
     have hfac : (0 : ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
     calc ‖taylorSeriesAt f z n‖ * (ρ / Real.exp 1) ^ n

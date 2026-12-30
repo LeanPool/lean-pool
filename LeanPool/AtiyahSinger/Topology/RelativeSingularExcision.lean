@@ -385,7 +385,7 @@ theorem range_smallSingularChainsInclusion_pair
   let j := smallSingularChainsInclusion R ({A, B} : Set (Set X))
   let i := biprod.desc (singularSubspaceChains R A) (singularSubspaceChains R B)
   let inc (U : Set X) := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)))
   have hlift (U : Set X) (σ : (TopCat.toSSet.obj (TopCat.of X)).obj (op ⦋n⦌))
       (hσ : Set.range ((TopCat.of X).toSSetObjEquiv (op ⦋n⦌) σ) ⊆ U) :
       ∃ τ : (TopCat.toSSet.obj (TopCat.of U)).obj (op ⦋n⦌),
@@ -534,9 +534,9 @@ theorem isSplitMono_relativeSingularChainsMap_preimage
   let PX := relativeSingularChainsProjection R A
   let PY := relativeSingularChainsProjection R B
   let iA := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
   let iB := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(B, Y)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, Y)))
   have hg : Function.Injective (g.app (op ⦋n⦌)) := by
     intro σ τ h
     apply ((TopCat.of X).toSSetObjEquiv (op ⦋n⦌)).injective

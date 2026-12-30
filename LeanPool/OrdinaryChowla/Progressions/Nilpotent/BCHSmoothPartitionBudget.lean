@@ -382,7 +382,7 @@ theorem exists_bchBoxMetricConstant_exp_bound (s r : ℕ) :
     calc
       _ ≤ (Real.exp ((p + 2) ^ r)) ^ (s * (2 * d + 1)) :=
         pow_le_pow_left₀ B.coe_nonneg hB _
-      _ = Real.exp (((s * (2 * d + 1) : ℕ) : ℝ) * (p + 2) ^ r) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (((s * (2 * d + 1) : ℕ) : ℝ) * (p + 2) ^ r) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp (t ^ 3 * t ^ r) := Real.exp_le_exp.mpr
         (mul_le_mul hlength (pow_le_pow_left₀ (by linarith) hp2 r) (by positivity) (by positivity))
       _ = Real.exp (t ^ (r + 3)) := by rw [← pow_add, Nat.add_comm 3 r]
@@ -759,7 +759,7 @@ theorem smooth_partition_cost_le_exp (n d : ℕ) (A K C B r : ℝ≥0) {q : ℝ}
   calc
     _ ≤ (2 * Real.exp q) * (Real.exp q ^ 4 + 4 * Real.exp q ^ 4) := by gcongr
     _ = 10 * Real.exp q ^ 5 := by ring
-    _ = 10 * Real.exp (5 * q) := by rw [← Real.exp_nat_mul]; norm_num
+    _ = 10 * Real.exp (5 * q) := by rw [← Real.exp_natCast_mul]; norm_num
     _ ≤ Real.exp 16 * Real.exp (5 * q) := by
       apply mul_le_mul_of_nonneg_right ?_ (Real.exp_nonneg _)
       linarith [Real.add_one_le_exp (16 : ℝ)]

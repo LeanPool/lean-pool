@@ -81,7 +81,7 @@ theorem gammaMap_mem_ext_lower (x y : ParabolicSpace) (b : ι → ℝ) :
     M.gammaMap x y (projD D b) ∈ extSector V D ∧
       M.gammaMap x y (projD D b) ∈ lowerSubspace 𝒯.deg γ := by
   obtain ⟨h1, h2⟩ := H.projD_mem_ext_lower b
-  exact ⟨H.isSector_ext.invariant _ (M.gamma x y).2 _ h1,
+  exact ⟨H.isSector_ext.invariant _ (M.gamma x y).property _ h1,
     (M.isGradedUnipotent_gammaMap x y).map_lowerSubspace h2⟩
 
 include H in
@@ -97,7 +97,7 @@ theorem gammaMap_supp (x y : ParabolicSpace) (b : ι → ℝ) :
     simp [map_sum, map_smul, smul_sub, Finset.sum_sub_distrib]
   rw [e]
   refine Submodule.sum_mem _ fun d hd => Submodule.smul_mem _ _ ⟨?_, ?_⟩
-  · exact H.closure' (M.gamma x y).2 hd
+  · exact H.closure' (M.gamma x y).property hd
   · exact Submodule.sub_mem _ ((M.isGradedUnipotent_gammaMap x y).map_lowerSubspace
       (single_mem_lowerSubspace (H.deg_D d hd) 1)) (projD_mem_lower H.deg_D _)
 
@@ -112,7 +112,7 @@ theorem gammaExtMap_comp (x y z : ParabolicSpace) :
   refine E.gammaExt_comp _ _ _ _ _ _ (M.gammaMap_comp x y z) (V ⊓ lowerSubspace 𝒯.deg γ)
     ?_ ?_ (fun b => H.gammaMap_supp y z b) ?_
   · intro w hw
-    exact ⟨H.sector.invariant _ (M.gamma x y).2 _ hw.1,
+    exact ⟨H.sector.invariant _ (M.gamma x y).property _ hw.1,
       (M.isGradedUnipotent_gammaMap x y).map_lowerSubspace hw.2⟩
   · intro w hw d hd
     exact H.coord_D hw.1 hd
@@ -180,7 +180,7 @@ variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [Decidable
 
 theorem gammaExtUnit_mem (x y : ParabolicSpace) : H.gammaExtUnit x y ∈ 𝒯'.group := by
   refine E.mem_group _ ⟨(M.gamma x y : LinearMap.GeneralLinearGroup ℝ (ι → ℝ)),
-    (M.gamma x y).2, fun v => H.gammaExtMap_liftOld x y v⟩ fun d hd => ?_
+    (M.gamma x y).property, fun v => H.gammaExtMap_liftOld x y v⟩ fun d hd => ?_
   have h1 : (H.gammaExtUnit x y : (ι' → ℝ) →ₗ[ℝ] (ι' → ℝ)) (Pi.single (E.old d) 1) =
       liftOld E.old (M.gammaMap x y (Pi.single d 1)) := by
     rw [← E.liftOld_single]
@@ -192,7 +192,7 @@ theorem gammaExtUnit_mem (x y : ParabolicSpace) : H.gammaExtUnit x y ∈ 𝒯'.g
     E.gammaExt_single_new _ _ _ hd
   rw [h2, h1, add_sub_cancel_left]
   refine ⟨E.liftOld_mem_subspace (Submodule.sub_mem _ (jMapP_mem_subspace M h P x _) ?_), ?_⟩
-  · exact P.invariant _ (M.gamma x y).2 _ (jMapP_mem_subspace M h P y _)
+  · exact P.invariant _ (M.gamma x y).property _ (jMapP_mem_subspace M h P y _)
   · rw [E.deg_new d hd]
     refine IntExt.liftOld_mem_lowerSubspace E.old_injective E.deg_old (Submodule.sub_mem _
       (jMapP_mem_lowerSubspace_of_le M h P x fun j hj => M.gammaMap_single_ne_zero_deg_le x y d j

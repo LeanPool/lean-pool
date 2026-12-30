@@ -43,7 +43,7 @@ variable {S : Type u} [TopologicalSpace S]
 theorem exists_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (φ : Circle ≃ₜ C)
     (hU : IsOpen U) (hCU : C ⊆ U) :
     ∃ b : Circle × 𝕀 → S, Continuous b ∧ Function.Injective b ∧ range b ⊆ U ∧
-      (∀ w, b (w, 0) = (φ w).1) ∧ IsOpen (range b \ b '' {x | x.2 = 1}) := by
+      (∀ w, b (w, 0) = (φ w).val) ∧ IsOpen (range b \ b '' {x | x.2 = 1}) := by
   classical
   obtain ⟨hcpt, ht2, hman⟩ := id hS
   obtain ⟨S', _, ι, Δ, hS', hι, hΔ, hcov, hmeet, hbd, hbdS⟩ := paste_disc.{u} S C hS hC
@@ -70,15 +70,15 @@ theorem exists_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (φ : Cir
   have hemb := hι.isEmbedding
   let p : Circle ≃ₜ discBd Δ := (φ.trans (hemb.homeomorphImage C)).trans
     (Homeomorph.setCongr hbd.symm)
-  have hp : ∀ w, (p w).1 = ι (φ w).1 := fun _ => rfl
+  have hp : ∀ w, (p w).val = ι (φ w).val := fun _ => rfl
   obtain ⟨c, c', hcc, hcc', hcm, hcm', hl, hr, hc1, hc2, hcw⟩ := exists_disc_collar hΔ hΔ' h2 p
-  have : Nonempty S := ⟨(φ 1).1⟩
+  have : Nonempty S := ⟨(φ 1).val⟩
   obtain ⟨j, hjc, hjl⟩ := exists_inv_of_compactOn isCompact_univ hι.continuous.continuousOn
     hιi.injOn
   rw [image_univ] at hjc
   let Λ : Set ℂ := closedBall 0 2 \ ball 0 1
   have hΛ2 : Λ ⊆ closedBall 0 2 := sdiff_subset
-  have hcw' : ∀ w : Circle, c w = ι (φ w).1 := fun w => (hcw w).trans (hp w)
+  have hcw' : ∀ w : Circle, c w = ι (φ w).val := fun w => (hcw w).trans (hp w)
   have hsph : ∀ w : Circle, (w : ℂ) ∈ closedBall (0 : ℂ) 2 := fun w => by
     rw [mem_closedBall_zero_iff, Circle.norm_coe]
     norm_num
@@ -95,31 +95,31 @@ theorem exists_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (φ : Cir
     have h7 : ‖z₁‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp hz₁) (by
       have := hz.2
       rwa [mem_ball_zero_iff, not_lt] at this)
-    exact hcon ⟨(φ ⟨z₁, by simpa [Submonoid.unitSphere] using h7⟩).1,
+    exact hcon ⟨(φ ⟨z₁, by simpa [Submonoid.unitSphere] using h7⟩).val,
       (hcw' ⟨z₁, by simpa [Submonoid.unitSphere] using h7⟩).symm⟩
   have hιj : ∀ x ∈ range ι, ι (j x) = x := by
     rintro _ ⟨x, rfl⟩
     rw [hjl (mem_univ x)]
-  let P : Circle × 𝕀 → ℂ := fun x => ((1 + x.2.1 : ℝ) : ℂ) * x.1
+  let P : Circle × 𝕀 → ℂ := fun x => ((1 + x.2.val : ℝ) : ℂ) * x.1
   have hPc : Continuous P := by fun_prop
-  have hPn : ∀ x, ‖P x‖ = 1 + x.2.1 := fun x => by
+  have hPn : ∀ x, ‖P x‖ = 1 + x.2.val := fun x => by
     simp only [P, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real, Real.norm_eq_abs]
-    exact abs_of_nonneg (by linarith [x.2.2.1])
+    exact abs_of_nonneg (by linarith [x.2.property.1])
   have hPΛ : ∀ x, P x ∈ Λ := fun x => by
     refine ⟨?_, ?_⟩
     · rw [mem_closedBall_zero_iff, hPn]
-      linarith [x.2.2.2]
+      linarith [x.2.property.2]
     · rw [mem_ball_zero_iff, hPn]
-      linarith [x.2.2.1]
+      linarith [x.2.property.1]
   have hPi : Function.Injective P := by
     rintro x y he
     have h4 := congrArg norm he
     rw [hPn, hPn] at h4
     have h5 : x.2 = y.2 := Subtype.ext (by linarith)
-    have h6 : ((1 + x.2.1 : ℝ) : ℂ) ≠ 0 := by
-      have : (1 + x.2.1 : ℝ) ≠ 0 := by linarith [x.2.2.1]
+    have h6 : ((1 + x.2.val : ℝ) : ℂ) ≠ 0 := by
+      have : (1 + x.2.val : ℝ) ≠ 0 := by linarith [x.2.property.1]
       exact_mod_cast this
-    have h7 : ((1 + x.2.1 : ℝ) : ℂ) * x.1 = ((1 + x.2.1 : ℝ) : ℂ) * y.1 := by
+    have h7 : ((1 + x.2.val : ℝ) : ℂ) * x.1 = ((1 + x.2.val : ℝ) : ℂ) * y.1 := by
       have : P x = P y := he
       simp only [P] at this
       rwa [← h5] at this
@@ -151,7 +151,7 @@ theorem exists_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (φ : Cir
       obtain ⟨y, hy, he⟩ := h5
       exact hCU (hιi he ▸ hy)
     · exact hWi _ h4
-  have hb0 : ∀ w, b (w, 0) = (φ w).1 := fun w => by
+  have hb0 : ∀ w, b (w, 0) = (φ w).val := fun w => by
     apply hιi
     rw [hιb, ← hcw' w]
     congr 1
@@ -303,25 +303,25 @@ theorem exists_circle_homotopy {h : Circle ≃ₜ Circle} (hh : PreservesCircleO
     have : δ ∘ Circle.exp = D := funext hδ
     rw [this]
     exact continuous_id.sub hlc
-  let μ : 𝕀 × Circle → Circle := fun x => h x.2 * Circle.exp (x.1.1 * δ x.2)
-  let L : 𝕀 → ℝ → ℝ := fun s t => l t + s.1 * (t - l t)
+  let μ : 𝕀 × Circle → Circle := fun x => h x.2 * Circle.exp (x.1.val * δ x.2)
+  let L : 𝕀 → ℝ → ℝ := fun s t => l t + s.val * (t - l t)
   have hμ : ∀ s t, μ (s, Circle.exp t) = Circle.exp (L s t) := fun s t => by
-    change h (Circle.exp t) * Circle.exp (s.1 * δ (Circle.exp t)) = _
+    change h (Circle.exp t) * Circle.exp (s.val * δ (Circle.exp t)) = _
     rw [hle, hδ, ← Circle.exp_add]
   have hLm : ∀ s, StrictMono (L s) := fun s a b hab => by
     have h1 := hlm hab
-    have h2 := s.2.1
-    have h3 := s.2.2
-    change l a + s.1 * (a - l a) < l b + s.1 * (b - l b)
+    have h2 := s.property.1
+    have h3 := s.property.2
+    change l a + s.val * (a - l a) < l b + s.val * (b - l b)
     nlinarith [mul_nonneg h2 (sub_nonneg.mpr hab.le), mul_nonneg (sub_nonneg.mpr h3)
       (sub_pos.mpr h1).le]
   have hLp : ∀ s t, L s (t + 2 * Real.pi) = L s t + 2 * Real.pi := fun s t => by
-    change l (t + 2 * Real.pi) + s.1 * (t + 2 * Real.pi - l (t + 2 * Real.pi)) = _
+    change l (t + 2 * Real.pi) + s.val * (t + 2 * Real.pi - l (t + 2 * Real.pi)) = _
     rw [hper]
-    change _ = l t + s.1 * (t - l t) + 2 * Real.pi
+    change _ = l t + s.val * (t - l t) + 2 * Real.pi
     ring
   have hLc : ∀ s, Continuous (L s) := fun s => by
-    change Continuous fun t => l t + s.1 * (t - l t)
+    change Continuous fun t => l t + s.val * (t - l t)
     fun_prop
   refine ⟨μ, by fun_prop, fun w => ?_, fun w => ?_, fun s => ⟨?_, ?_⟩⟩
   · simp [μ]
@@ -385,7 +385,7 @@ theorem move_cuff : MoveCuffStatement.{u} := by
     exact ⟨(w, y.2), Prod.ext hw rfl⟩
   have hemb := hbc.isClosedEmbedding hbi
   let e : K ≃ₜ range b := hemb.isEmbedding.toHomeomorph
-  have hee : ∀ k, (e k).1 = b k := fun _ => rfl
+  have hee : ∀ k, (e k).val = b k := fun _ => rfl
   let A := range b
   let α : S → S := fun x => if hx : x ∈ A then b (M (e.symm ⟨x, hx⟩)) else x
   have hαb : ∀ k, α (b k) = b (M k) := fun k => by
@@ -402,8 +402,8 @@ theorem move_cuff : MoveCuffStatement.{u} := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : A.domRestrict α = fun x : A => b (M (e.symm x)) := by
       ext x
-      change (if hx : x.1 ∈ A then b (M (e.symm ⟨x.1, hx⟩)) else x.1) = _
-      rw [dite_eq_left x.2]
+      change (if hx : x.val ∈ A then b (M (e.symm ⟨x.val, hx⟩)) else x.val) = _
+      rw [dite_eq_left x.property]
     rw [this]
     exact hbc.comp (hMc.comp e.symm.continuous)
   have hcV : ContinuousOn α Vᶜ := by
@@ -457,7 +457,7 @@ theorem move_cuff : MoveCuffStatement.{u} := by
   let E : S ≃ S := Equiv.ofBijective α ⟨hαi, hαs⟩
   have hEc : Continuous E := hc
   refine ⟨hEc.homeoOfEquivCompactToT2, fun x => ?_, fun x hx => ?_⟩
-  · change α (φ x).1 = _
+  · change α (φ x).val = _
     rw [← hb0 x, hαb, ← hb0]
     change b (μ (0, x), 0) = _
     rw [hμ0]

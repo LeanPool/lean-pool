@@ -28,7 +28,7 @@ theorem open_unit_comap_probability :
     IsProbabilityMeasure (Measure.comap
       (Subtype.val : {u : ℝ // u ∈ Ioo (0 : ℝ) 1} → ℝ) volume) := by
   constructor
-  rw [comap_subtype_coe_apply measurableSet_Ioo, image_univ, Subtype.range_coe,
+  rw [comap_subtypeVal_apply measurableSet_Ioo, image_univ, Subtype.range_coe,
     Real.volume_Ioo]
   norm_num
 
@@ -66,7 +66,7 @@ theorem map_source_quantile (μ : Measure ℝ) [IsProbabilityMeasure μ] :
   apply Measure.ext_of_Iic
   intro t
   rw [Measure.map_apply (measurable_source_quantile μ) measurableSet_Iic,
-    comap_subtype_coe_apply measurableSet_Ioo, source_quantile_Iic_image]
+    comap_subtypeVal_apply measurableSet_Ioo, source_quantile_Iic_image]
   rw [volume_open_unit_inter_Iic]
   · rw [← cdf_eq_real]
     exact ofReal_cdf μ t

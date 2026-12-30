@@ -46,10 +46,11 @@ b]. There are an invertible M over B with invariant columns and a unit v of A_in
 with U = (Eτ)^aM a period matrix over B^+ for (a + b, v^a). -/
 lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab : ∀ k,
   jump ρ (ofId ..) k ≠ 0 → -a ≤ k ∧ k ≤ b) : ∃ M : GL ι Bcris, ∃ U v,
-  (∀ g, (repMatrix ρ e g).map (algebraMap _ _) * M.1.map (toGp g • ·) = M.1) ∧ c.E * tau * v.1 =
+  (∀ g, (repMatrix ρ e g).map (algebraMap _ _) * M.val.map (toGp g • ·) = M.val) ∧ c.E * tau *
+      v.val =
   mu ∧ c.IsPeriodMatrix U (a + b) (v ^ a) ∧ U.map (algebraMap ..) = (c.E * tau) ^
-  a • M.1 := let A m := mapMatrix (MulSemiringAction.toRingHom FrobGal Bcris m)
-  let P := {N : _ˣ // ∀ g, (repMatrix ρ e g).map (↑) * A (1, toGp g) N = N.1}
+  a • M.val := let A m := mapMatrix (MulSemiringAction.toRingHom FrobGal Bcris m)
+  let P := {N : _ˣ // ∀ g, (repMatrix ρ e g).map (↑) * A (1, toGp g) N = N.val}
   let F := (ofId ..).mapMatrix
   have I : Injective F := map_injective injective_BPlus_Bcris
   have X {B m} (h : ∀ n i l, _) : ∃ C, F C = (_ * tau) ^ m • B := ⟨_, ext fun i l ↦
@@ -58,32 +59,36 @@ lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab :
   let M : P :=
     ⟨@unitOfInvertible _ _ _ (invertibleToMatrix ..), fun g ↦ ext_col ((equivFun_tensorAction
     ..).symm.trans <| congrArg _ <| u.reindex_apply (u.indexEquiv (e.baseChange _)) · ▸ hu ..)⟩
-  let N n : P := ⟨M.1.map (A (.ofAdd n, 1)).1, (.trans (by simp [A]) congr(A _ $(M.2 ·)))⟩
+  let N n : P := ⟨M.val.map (A (.ofAdd n, 1)).toMonoidHom, (.trans (by
+      simp [A]) congr(A _ $(M.property ·)))⟩
   choose Y hY W k h₄ h₅ _ using fun N :
     P ↦ by simpa [IsUnit, -hodgeMatrix] using (exists_hodge_frame Γ le_top
-    (N.1.isUnit.map (mapMatrix _)) (.trans (by simp; rfl) congr($(N.2 ·).map (ofId ..))))
+    (N.val.isUnit.map (mapMatrix _)) (.trans (by simp; rfl) congr($(N.property ·).map (ofId ..))))
   have J n i := hab (k n i)
     (by rw [(hasJumps_of_rows e (.map _ (W n))⁻¹ _
     (by exact .of_forall (inv_mul_apply_of_isHodgeTateFrame <| isHodgeTateFrame_of_hodgeMatrix <|
     h₅ n ·))).1]; simp)
   have T {B : Matrix ..} {k c P} (Q : GL ι BdRPlus) (h : ∀ i, _) (e : B * _ = hodgeMatrix P k) i l :
-    B i l ∈ hodgeFil c := (Q.map (ofId ..).1).eq_mul_inv_iff_mul_eq.2 e ▸ sum_mem fun m _ ↦
+    B i l ∈ hodgeFil c := (Q.map (ofId ..).toRingHom).eq_mul_inv_iff_mul_eq.2 e ▸ sum_mem fun m _ ↦
     hodgeFil_anti (h m) (by simp [mem_hodgeFil, ← map_inv, field, ← map_mul])
   choose R hX eX using fun M N : P ↦ (hc.exists_mem_bicommutant_of_fixed fun g ↦ congrFun₂ (by
-    simpa [← map_mul, N.2] using! congr(M.1⁻¹ * $(M.2 g) * A (1, toGp g) (M.1⁻¹ * N.1)).symm) · ·)
+    simpa [← map_mul, N.property] using! congr(M.val⁻¹ * $(M.property g) * A (1, toGp g) (M.val⁻¹ *
+        N.val)).symm) · ·)
   obtain ⟨eX, ⟨v, o⟩, ⟨w, _⟩, ⟨V, H⟩, Z, _⟩ := ((F (of _)).ext <| eX · ·),
     c.associated_E_mul_tau_mu, c.exists_bicommutant_mul_phi_E_eq_one, X (T (.map _ (Y _).toGL) (J _
-    · |>.1) <| h₄ <| N ·), X fun n ↦ T (W (N n)) (neg_le_neg <| J (N n) · |>.2) (((N n).1.map (ofId
-    ..).mapMatrix.1.1).inv_mul_eq_iff_eq_mul.2 (by erw [← mul_assoc, h₄]; simp [zpow_ne_zero]))
+    · |>.1) <| h₄ <| N ·), X fun n ↦ T (W (N n)) (neg_le_neg <|
+    J (N n) · |>.2) (((N n).val.map (ofId
+    ..).mapMatrix.toRingHom.toMonoidHom).inv_mul_eq_iff_eq_mul.2 (by
+    erw [← mul_assoc, h₄]; simp [zpow_ne_zero]))
   have G m : F (m • V) = (_ * m • tau) ^ a • A m _ := ext (by
     simpa [F, smul_def] using! congr(m • $H · ·))
-  refine ⟨_, V, v, M.2, o, ⟨⟨Z, I (by simp [*]; module)⟩,
+  refine ⟨_, V, v, M.property, o, ⟨⟨Z, I (by simp [*]; module)⟩,
     ⟨Chart.ainfToBPlus (c.φ c.E) ^ a • of (R M (N 1)), w ^ a • of (R (N 1) M), by simp [*, mul_mem,
     pow_mem], I (by simp [↓smul_mul_smul, *, ← mul_pow]), I ((G _).trans
     (by simp [Units.smul_def, H, eX, N, ← o, «φ», -smul_of, FrobGal.smul_def]; module))⟩, fun g h ↦
     (hc g h).choose_spec ▸ ((c.associated_smul_E _).symm.mul_mul associated_smul_tau).rec fun r h ↦
-    ⟨r.1 ^ a • (repMatrix ρ e _).map (↑), I (by erw [map_mul, G, H, map_smul
-    (ofId Ainf _).mapMatrix, smul_mul_smul, ← mul_pow, mul_comm, h, M.2])⟩, fun f y ↦ ?_⟩, H⟩
+    ⟨r.val ^ a • (repMatrix ρ e _).map (↑), I (by erw [map_mul, G, H, map_smul
+    (ofId Ainf _).mapMatrix, smul_mul_smul, ← mul_pow, mul_comm, h, M.property])⟩, fun f y ↦ ?_⟩, H⟩
   choose t ht using fun l ↦ hc.dvd_extendToBPlus _ (fun k ⟨_, g, rfl⟩ ↦
     congr($(((toGp g).toAlgHom.map_adjugate _).trans (congrArg _ (hY M g))) l k)) f y
   simp only [smul_def, map_pow, ← dvd_def, (c.associated_E_xi.map _).pow_pow.dvd_iff_dvd_left,
@@ -91,19 +96,19 @@ lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab :
   intro h i
   have period :
       V.map (algebraMap BPlus BdR) =
-        (c.E * tau) ^ a • M.1.1.map (algebraMap Bcris BdR) := by
+        (c.E * tau) ^ a • M.val.val.map (algebraMap Bcris BdR) := by
     simpa [F, ofId, Matrix.map_map] using congrArg (ofId Bcris BdR).mapMatrix H
   have frame :
-      M.1.1.map (algebraMap Bcris BdR) =
-        hodgeMatrix (W M).1 (k M) *
-          (Y M).1.adjugate.map (algebraMap (PadicAlgCl p) BdR) := by
+      M.val.val.map (algebraMap Bcris BdR) =
+        hodgeMatrix (W M).val (k M) *
+          (Y M).val.adjugate.map (algebraMap (PadicAlgCl p) BdR) := by
     simpa [← map_inv, SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.coe_inv]
       using ((Y M).toGL.map _).eq_mul_inv_iff_mul_eq.mpr (h₄ M)
   have rows :
-      (Y M).1.adjugate.map (algebraMap (PadicAlgCl p) BdR) *ᵥ
+      (Y M).val.adjugate.map (algebraMap (PadicAlgCl p) BdR) *ᵥ
           (fun j ↦ algebraMap BPlus BdR (c.extendToBPlus f (y j))) =
         (diagonal fun j ↦ algebraMap BdRPlus BdR (t j)) *ᵥ
-          ((Y M).1.adjugate.map (algebraMap (PadicAlgCl p) BdR) *ᵥ
+          ((Y M).val.adjugate.map (algebraMap (PadicAlgCl p) BdR) *ᵥ
             fun j ↦ algebraMap BPlus BdR (y j)) := by
     ext j
     rw [mulVec_diagonal, mul_comm (algebraMap BdRPlus BdR (t j))]
@@ -111,7 +116,7 @@ lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab :
     simp only [map_sum, map_mul, ← IsScalarTower.algebraMap_apply] at row
     simpa only [mulVec, dotProduct, Matrix.map_apply] using row
   have mulVec_eq :
-      (((W M).1 * diagonal t * (W M).2) *ᵥ (↑) ∘ (V *ᵥ y)) i =
+      (((W M).val * diagonal t * (W M).inv) *ᵥ (↑) ∘ (V *ᵥ y)) i =
         algebraMap BPlus BdRPlus ((V *ᵥ c.extendToBPlus f ∘ y) i) := by
     rw [← coe_inj BdRPlus BdR]
     simp only [Units.inv_eq_val_inv, coe_units_inv, mul_assoc, comp_def, map_mulVec, mulVec_mulVec,

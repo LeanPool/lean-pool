@@ -37,7 +37,7 @@ private theorem signedMeasure_compact_polar_eq_zero {n : ℕ} (P : Problem)
     μ K = 0 := by
   obtain ⟨c, hc⟩ := hμ
   let K' : Set (Fin n → ℝ) := Subtype.val '' K
-  have hK' : IsCompact K' := hK.image continuous_subtype_val
+  have hK' : IsCompact K' := hK.image continuous_subtypeVal
   let U : Set (Fin n → ℝ) := match P with
     | .dirichlet => Ω
     | .neumann => univ
@@ -107,7 +107,7 @@ private theorem signedMeasure_compact_polar_eq_zero {n : ℕ} (P : Problem)
     infer_instance
   have hIlim : Tendsto I atTop (𝓝 (∫ᵛ x, K.indicator (fun _ => (1 : ℝ)) x ∂<•μ)) :=
     VectorMeasure.tendsto_integral_of_dominated_convergence (fun _ => 1)
-      (fun k => ((hψ k).continuous.comp continuous_subtype_val).aestronglyMeasurable)
+      (fun k => ((hψ k).continuous.comp continuous_subtypeVal).aestronglyMeasurable)
       (integrable_const 1)
       (fun k => Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (hψrange k x.val).1]

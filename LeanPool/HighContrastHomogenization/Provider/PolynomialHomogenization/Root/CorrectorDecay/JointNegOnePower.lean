@@ -322,7 +322,7 @@ theorem exists_identityGaugeJointScaledNegOnePowerConstant
         (aIdentity : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aIdentity.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
               CoeffField d)) →
         ∀ (kappa x : ℝ), 0 < kappa → 0 < x →
           ScalarIdentityPowerTail aIdentity (printCertificateOrder g)

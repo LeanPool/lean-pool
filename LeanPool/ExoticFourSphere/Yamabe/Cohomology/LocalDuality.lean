@@ -38,7 +38,7 @@ public structure Duality : Prop where
   d (v) (hv : v ∈ s.subspace ⊤) (a) : B (E.d v) a = B v ((cochainComplex X).d a)
   p (n : ℤ) (v) (hv : v ∈ s.subspace ⊤) (a) : B (E.p n v) a = B v ((cochainComplex X).p (D - n) a)
   locality (U : Opens X) (v) (hv : v ∈ s.subspace U) (a)
-    (ha : cochainComplex.pull (⟨Subtype.val, continuous_subtype_val⟩ : C(↥U, X)) a = 0) :
+    (ha : cochainComplex.pull (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥U, X)) a = 0) :
     B v a = 0
   vanishesAbove (U : Opens X) (n : ℤ) (hn : D < n) (v) (hv : v ∈ s.subspace U)
     (hp : E.HasDegree n v) (hd : E.d v = 0) : ∃ w ∈ s.subspace U, E.d w = v

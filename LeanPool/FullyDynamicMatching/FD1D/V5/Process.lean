@@ -247,7 +247,7 @@ theorem actualLeafStep_countState
     have hleaf :
         C.leaf (C.representative fallback deleted) = deleted :=
       C.representative_leaf fallback deleted h
-    have hpos : 0 < C.countState.1 deleted := by
+    have hpos : 0 < C.countState.val deleted := by
       change 0 < (Finset.univ.filter fun j : Fin m =>
         C.leaf j = deleted).card
       obtain ⟨j, hj⟩ := h
@@ -264,7 +264,7 @@ theorem actualLeafStep_countState
     simpa [hleaf] using
       (leafCount_update C (C.representative fallback deleted) arrived i)
   · rw [actualLeafStep, dite_eq_right h]
-    have hempty : C.countState.1 deleted = 0 := by
+    have hempty : C.countState.val deleted = 0 := by
       change (Finset.univ.filter fun j : Fin m =>
         C.leaf j = deleted).card = 0
       rw [Finset.card_eq_zero]
@@ -275,7 +275,7 @@ theorem actualLeafStep_countState
 /-- The selected concrete slot certifies that its old leaf is occupied. -/
 theorem selectedDeletedLeaf_count_pos
     (a : ℝ) (C : SupplyConfiguration L m) (fallback : Fin m) (u : ℝ) :
-    0 < C.countState.1 (selectedDeletedLeaf a C fallback u) := by
+    0 < C.countState.val (selectedDeletedLeaf a C fallback u) := by
   classical
   change 0 < (Finset.univ.filter fun j : Fin m =>
     C.leaf j = C.leaf (selectedSupplyLabel a C fallback u)).card

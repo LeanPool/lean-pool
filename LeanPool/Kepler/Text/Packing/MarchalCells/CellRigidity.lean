@@ -200,7 +200,7 @@ theorem EXPAND_EDGE_POLYTOPE {f p : Set V3}
     rw [hfeq]; exact haffclosed.inter hpcomp.isClosed
   have hfcomp : IsCompact f :=
     Metric.isCompact_of_isClosed_isBounded hfclosed (hpcomp.isBounded.subset hf.1)
-  obtain ⟨a, ha⟩ := Set.nonempty_iff_ne_empty.mpr hfne
+  obtain ⟨a, ha⟩ := Set.ne_empty_iff_nonempty.mp hfne
   have hab : a ≠ a + d := fun h => hd0 (by
     have h3 := congrArg (fun z : V3 => z - a) h
     rw [sub_self, add_sub_cancel_left] at h3; exact h3.symm)
@@ -212,7 +212,7 @@ theorem EXPAND_EDGE_POLYTOPE {f p : Set V3}
     rw [mem_affineSpan_pair_p7]
     exact ⟨s, by rw [show (a + d) - a = d from by rw [add_sub_cancel_left], hs]; abel⟩
   exact compact_convex_subset_line hfcomp hfconv
-    (Set.nonempty_iff_ne_empty.mpr hfne) hab hsubline
+    (Set.ne_empty_iff_nonempty.mp hfne) hab hsubline
 
 end Kepler.Text
 end
@@ -418,7 +418,7 @@ theorem AJRIPQN (V : Set V3) (ul vl : List V3) (i j : ℕ)
   have hZ0 : volume Z = 0 := (hZ 0 hs hp hbarw).1
   set S5 := S4 \ Z
   have hS5pos : 0 < volume S5 := by rwa [measure_sdiff_null hZ0]
-  obtain ⟨x₀, hx₀⟩ : S5.Nonempty := Set.nonempty_iff_ne_empty.2 fun hE => by
+  obtain ⟨x₀, hx₀⟩ : S5.Nonempty := Set.ne_empty_iff_nonempty.1 fun hE => by
     rw [hE, measure_empty] at hS5pos; exact hS5pos.false
   have hdim : affDim (rogers V wl) = 3 :=
     volPosLtAffDim3 (rogers V wl) (lt_of_lt_of_le hS5pos (measure_mono fun _ h => h.1.2.1.1))
@@ -428,7 +428,7 @@ theorem AJRIPQN (V : Set V3) (ul vl : List V3) (i j : ℕ)
     have hm_in : m ∈ ({0, 1, 2, 3, 4} : Set ℕ) := by simp; omega
     obtain ⟨_, ⟨p, ⟨hpIcc, hpfix⟩, rfl⟩, hx₀R⟩ :=
       Set.mem_sUnion.1 (QZKSYKG2 hs hp hbw hm_in hx₀m)
-    have hnem : mcell m V w ≠ ∅ := Set.nonempty_iff_ne_empty.1 ⟨x₀, hx₀m⟩
+    have hnem : mcell m V w ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨x₀, hx₀m⟩
     have hbarp : barV V 3 (leftActionList p w) := QZKSYKG1 hs hp hbw hm_in hnem hpIcc hpfix rfl
     have hReq : rogers V (leftActionList p w) = rogers V wl := by
       by_contra hneq
@@ -581,7 +581,7 @@ theorem FINITE_MCELL_SET_lemma1 (V : Set V3) (ul : List V3) (i : ℕ) (r : ℝ) 
     p15_barV3ImpFinite2 hp hs hb (HD_IN_SET_OF_LIST ul (by rw [hb.1]; omega))
   have hhd0 : dist (hdV ul) 0 < r + 2 := by
     rcases Nat.eq_zero_or_pos i with rfl | hpos
-    · obtain ⟨s, hsmem⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    · obtain ⟨s, hsmem⟩ := Set.ne_empty_iff_nonempty.mp hne
       have hs0 : dist s 0 < r := hball hsmem
       rw [hX, (MCELL_EXPLICIT 0 V ul).1] at hsmem
       obtain ⟨y, hyV, hyd⟩ := hs s
@@ -760,7 +760,7 @@ private theorem p15_shell_card_bound (p : V3) (k1 k2 ρ : ℝ) (hρ : 0 < ρ)
     have hdist := hsep u v (hfinA.mem_toFinset.mp hu).1.1 (hfinA.mem_toFinset.mp hv).1.1 hne
     rw [Function.onFun, disjoint_iff_inter_eq_empty]
     by_contra hne'
-    obtain ⟨w, hwu, hwv⟩ := Set.nonempty_iff_ne_empty.mpr hne'
+    obtain ⟨w, hwu, hwv⟩ := Set.ne_empty_iff_nonempty.mp hne'
     rw [Metric.mem_ball] at hwu hwv
     linarith [dist_triangle u w v, dist_comm u w]
   have hle := measureReal_mono hshell

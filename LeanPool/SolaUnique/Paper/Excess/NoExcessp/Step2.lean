@@ -119,7 +119,7 @@ private theorem apply_local {w wt : (Fin n → ℝ) → ℝ}
   choose! s t hs ht' h1 h2 using h
   let f := (Subtype.val : ↥(Q : Set (Fin n → ℝ)) → (Fin n → ℝ))
   have hm := Q.isOpen.measurableSet
-  have em := MeasurableEmbedding.subtype_coe hm
+  have em := MeasurableEmbedding.subtypeVal hm
   have hm' {A : Set (Fin n → ℝ)} {μ : Measure (Fin n → ℝ)} (hμ : SinkOn Q p S A μ) :
       μ.comap f Set.univ ≤ ENNReal.ofReal S ∧ NoCharge p (μ.comap f) ∧
       μ.comap f (f ⁻¹' A) = 0 := by
@@ -171,9 +171,9 @@ private theorem sink_on_map {T : Set (Fin n → ℝ)} {s : Measure ↥T} (hT : M
     {A : Set (Fin n → ℝ)} (ha : s (Subtype.val ⁻¹' A) = 0) :
     SinkOn Q p S A (s.map Subtype.val) := by
   refine ⟨?_, map_diffuse hT hd, ?_⟩
-  · rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ, Set.preimage_univ]
+  · rw [Measure.map_apply measurable_subtypeVal MeasurableSet.univ, Set.preimage_univ]
     exact hb
-  · rw [(MeasurableEmbedding.subtype_coe hT).map_apply]
+  · rw [(MeasurableEmbedding.subtypeVal hT).map_apply]
     exact measure_mono_null (Set.preimage_mono Set.inter_subset_right) ha
 
 private theorem TData.trunc_bounds (d : TData P Ω p hp hpn ν Λ hν hνΛ)
@@ -305,10 +305,10 @@ private theorem pull_local {S : Set (Fin n → ℝ)} {μ ν : Measure ↥S}
 private theorem flat_pull {S : Set (Fin n → ℝ)} {μ ν : Measure ↥S}
     (h : LocalConclusion Q p (μ.map Subtype.val) (ν.map Subtype.val)) :
     PatchConclusion p μ ν (Subtype.val ⁻¹' (Q : Set (Fin n → ℝ))) := by
-  refine pull_local h (Q.isOpen.measurableSet.preimage measurable_subtype_coe) Subtype.val
-    measurable_subtype_coe (fun _ hx => hx) (fun _ _ hp =>
+  refine pull_local h (Q.isOpen.measurableSet.preimage measurable_subtypeVal) Subtype.val
+    measurable_subtypeVal (fun _ hx => hx) (fun _ _ hp =>
       isPolar_mono (by rintro _ ⟨x, hx, rfl⟩; exact hx.2) hp) ?_ ?_ <;>
-    intro E hE he <;> rw [Measure.map_apply measurable_subtype_coe hE] at he <;>
+    intro E hE he <;> rw [Measure.map_apply measurable_subtypeVal hE] at he <;>
     exact measure_mono_null Set.inter_subset_right he
 
 private theorem dirichlet_pull {μ ν : Measure ↥(closure (Ω : Set (Fin n → ℝ)))}
@@ -370,7 +370,7 @@ theorem step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -437,8 +437,8 @@ theorem step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (hs.le.trans hr')).trans (Metric.ball_subset_thickening (frontier_subset_closure hx) 1
           |>.trans (by exact le_of_eq Metric.thickening_closure))))
       (fun s hs hsr => (hd s hs hsr).1) u)
-  rw [Measure.map_apply measurable_subtype_coe isClosed_frontier.measurableSet,
-    Measure.map_apply measurable_subtype_coe isClosed_frontier.measurableSet] at hz
+  rw [Measure.map_apply measurable_subtypeVal isClosed_frontier.measurableSet,
+    Measure.map_apply measurable_subtypeVal isClosed_frontier.measurableSet] at hz
   obtain ⟨h1, h2⟩ := dirichlet_pull hsub hl hz.1 hz.2
   exact ⟨h1, h2, hz⟩
 

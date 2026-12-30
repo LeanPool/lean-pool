@@ -1111,8 +1111,8 @@ lemma eventually_d_pow_three_le_exp :
     (Nat.lcmUpto n : ℝ) ^ 3 ≤ (Real.exp ((113 / 100 : ℝ) * (n : ℝ))) ^ 3 := by
       gcongr
     _ = (Real.exp (339 / 100 : ℝ)) ^ n := by
-      rw [← Real.exp_nat_mul ((113 / 100 : ℝ) * (n : ℝ)) 3,
-        ← Real.exp_nat_mul (339 / 100 : ℝ) n]
+      rw [← Real.exp_natCast_mul 3 ((113 / 100 : ℝ) * (n : ℝ)),
+        ← Real.exp_natCast_mul n (339 / 100 : ℝ)]
       congr 1
       ring
 

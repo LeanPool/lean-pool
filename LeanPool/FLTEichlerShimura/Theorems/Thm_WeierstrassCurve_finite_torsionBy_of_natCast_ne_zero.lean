@@ -87,15 +87,15 @@ theorem solution (k : Type*) [Field k] [DecidableEq k] (W : WeierstrassCurve k) 
     Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero 2 hn0)
   let φ : (W.toAffine⁄k).Point →+ (W.toAffine⁄K).Point := Point.baseChange k K
   have hφ : Function.Injective φ := Point.map_injective _
-  have hmem : ∀ P : Submodule.torsionBy ℤ W.toAffine.Point n, φ P.1 ∈ Submodule.torsionBy ℤ
+  have hmem : ∀ P : Submodule.torsionBy ℤ W.toAffine.Point n, φ P.val ∈ Submodule.torsionBy ℤ
     (W⁄K).Point n :=
     by
     intro P
-    have hP := P.2
+    have hP := P.property
     rw [Submodule.mem_torsionBy_iff] at hP ⊢
-    change (n : ℤ) • φ P.1 = 0
-    exact (map_zsmul φ (n : ℤ) P.1).symm.trans ((congrArg φ hP).trans (map_zero φ))
-  refine Finite.of_injective (fun P => (⟨φ P.1, hmem P⟩ : Submodule.torsionBy ℤ (W⁄K).Point n)) ?_
+    change (n : ℤ) • φ P.val = 0
+    exact (map_zsmul φ (n : ℤ) P.val).symm.trans ((congrArg φ hP).trans (map_zero φ))
+  refine Finite.of_injective (fun P => (⟨φ P.val, hmem P⟩ : Submodule.torsionBy ℤ (W⁄K).Point n)) ?_
   intro P Q h
   exact Subtype.ext (hφ (congrArg Subtype.val h))
 

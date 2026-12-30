@@ -94,7 +94,7 @@ theorem map_stoppingSuffix_restrict (W : ProbabilityMeasure 𝓦)
       atTop (𝓝 (∫ q, f q ∂stoppingSuffixKernel W hA y τ hτ hcap p))
     simp_rw [stoppingSuffixKernel_apply, heq]
     have hl := tendsto_movingSuffixLaw_dyadic W hA y (boundedStopTime τ hcap p) p
-    exact (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    exact (ProbabilityMeasure.continuous_integral
       f).continuousAt.tendsto.comp hl
   have hkernelTest : Tendsto (fun n => ∫ p, ∫ q, f q ∂κn n p ∂μ.restrict E)
       atTop (𝓝 (∫ p, ∫ q, f q ∂κ p ∂μ.restrict E)) := by

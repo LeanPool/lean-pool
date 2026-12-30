@@ -278,14 +278,14 @@ theorem act_injective (g : Perm (Fin N)) : Function.Injective (act g) := by
 include hZ in
 /-- The canonical lift of `h ∈ HR r`, as a permutation. -/
 def liftPerm {r : ℕ} {h : Perm (Fin N)} (hh : h ∈ HR N G lev Δ r) : Perm (Fin N) where
-  toFun w := ⟨liftFun N G lev r h w, liftFun_lt hZ hh w.2⟩
-  invFun w := ⟨liftFun N G lev r h⁻¹ w, liftFun_lt hZ (inv_mem hh) w.2⟩
+  toFun w := ⟨liftFun N G lev r h w, liftFun_lt hZ hh w.isLt⟩
+  invFun w := ⟨liftFun N G lev r h⁻¹ w, liftFun_lt hZ (inv_mem hh) w.isLt⟩
   left_inv w := Fin.ext (by
     simp only
-    rw [liftFun_comp hZ (inv_mem hh) hh w.2, inv_mul_cancel, liftFun_one])
+    rw [liftFun_comp hZ (inv_mem hh) hh w.isLt, inv_mul_cancel, liftFun_one])
   right_inv w := Fin.ext (by
     simp only
-    rw [liftFun_comp hZ hh (inv_mem hh) w.2, mul_inv_cancel, liftFun_one])
+    rw [liftFun_comp hZ hh (inv_mem hh) w.isLt, mul_inv_cancel, liftFun_one])
 
 include hZ in
 theorem act_liftPerm {r : ℕ} {h : Perm (Fin N)} (hh : h ∈ HR N G lev Δ r) (w : ℕ) :
@@ -301,7 +301,7 @@ theorem liftPerm_mul {r : ℕ} {g h : Perm (Fin N)} (hg : g ∈ HR N G lev Δ r)
     liftPerm hZ (mul_mem hg hh) = liftPerm hZ hg * liftPerm hZ hh := by
   ext w
   change liftFun N G lev r (g * h) w = liftFun N G lev r g (liftFun N G lev r h w)
-  rw [liftFun_comp hZ hg hh w.2]
+  rw [liftFun_comp hZ hg hh w.isLt]
 
 /-! ### The lift lies in the next layer group -/
 

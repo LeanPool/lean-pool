@@ -42,7 +42,7 @@ def phi43QuadraticSymbolOfIndex (a : Fin 4 →₀ ℕ) : Symbol :=
   else .xMul s(1, 2)
 
 /-- Embedding of the polynomial cutoff 3 into the retained symbol type. -/
-def phi43QuadraticPolyEmb (k : PolyIndex 3) : Symbol := phi43QuadraticSymbolOfIndex k.1
+def phi43QuadraticPolyEmb (k : PolyIndex 3) : Symbol := phi43QuadraticSymbolOfIndex k.val
 
 /-- Polynomial multiindex of an existing polynomial symbol. -/
 def phi43QuadraticSymbolIndex : Symbol → (Fin 4 →₀ ℕ)
@@ -69,29 +69,29 @@ private theorem spatial_mem (b c d : ℕ) (h : b + c + d < 3) :
   interval_cases b <;> interval_cases c <;> interval_cases d
   all_goals first | omega | simp [phi43QuadraticIndices]
 
-theorem phi43QuadraticIndex_mem (k : PolyIndex 3) : k.1 ∈ phi43QuadraticIndices := by
-  have hk := k.2
+theorem phi43QuadraticIndex_mem (k : PolyIndex 3) : k.val ∈ phi43QuadraticIndices := by
+  have hk := k.property
   rw [weight_parabolicWeight] at hk
-  have he : k.1 = Finsupp.single 0 (k.1 0) + Finsupp.single 1 (k.1 1) +
-      Finsupp.single 2 (k.1 2) + Finsupp.single 3 (k.1 3) := by
+  have he : k.val = Finsupp.single 0 (k.val 0) + Finsupp.single 1 (k.val 1) +
+      Finsupp.single 2 (k.val 2) + Finsupp.single 3 (k.val 3) := by
     ext i
     fin_cases i <;> simp
-  by_cases h0 : k.1 0 = 1
-  · have h1 : k.1 1 = 0 := by omega
-    have h2 : k.1 2 = 0 := by omega
-    have h3 : k.1 3 = 0 := by omega
+  by_cases h0 : k.val 0 = 1
+  · have h1 : k.val 1 = 0 := by omega
+    have h2 : k.val 2 = 0 := by omega
+    have h3 : k.val 3 = 0 := by omega
     rw [he]
     simp [h0, h1, h2, h3, phi43QuadraticIndices]
-  · have h00 : k.1 0 = 0 := by omega
+  · have h00 : k.val 0 = 0 := by omega
     rw [he]
     simpa only [h00, Finsupp.single_zero, zero_add] using
-      spatial_mem (k.1 1) (k.1 2) (k.1 3) (by omega)
+      spatial_mem (k.val 1) (k.val 2) (k.val 3) (by omega)
 
 theorem phi43QuadraticSymbolIndex_emb (k : PolyIndex 3) :
-    phi43QuadraticSymbolIndex (phi43QuadraticPolyEmb k) = k.1 := by
+    phi43QuadraticSymbolIndex (phi43QuadraticPolyEmb k) = k.val := by
   have hk := phi43QuadraticIndex_mem k
   simp only [phi43QuadraticIndices, Finset.mem_insert, Finset.mem_singleton] at hk
-  change phi43QuadraticSymbolIndex (phi43QuadraticSymbolOfIndex k.1) = k.1
+  change phi43QuadraticSymbolIndex (phi43QuadraticSymbolOfIndex k.val) = k.val
   rcases hk with hk | hk | hk | hk | hk | hk | hk | hk | hk | hk | hk
   all_goals rw [hk]
   all_goals norm_num [phi43QuadraticSymbolOfIndex, phi43QuadraticSymbolIndex, Finsupp.single_apply]
@@ -106,7 +106,8 @@ theorem phi43QuadraticPolyEmb_deg (κ : Kappa) (k : PolyIndex 3) :
     homogeneity κ (phi43QuadraticPolyEmb k) = polyDeg 3 k := by
   have hk := phi43QuadraticIndex_mem k
   simp only [phi43QuadraticIndices, Finset.mem_insert, Finset.mem_singleton] at hk
-  change homogeneity κ (phi43QuadraticSymbolOfIndex k.1) = (Finsupp.weight parabolicWeight k.1 : ℝ)
+  change homogeneity κ (phi43QuadraticSymbolOfIndex k.val) =
+    (Finsupp.weight parabolicWeight k.val : ℝ)
   rcases hk with hk | hk | hk | hk | hk | hk | hk | hk | hk | hk | hk
   all_goals rw [hk]
   all_goals norm_num [phi43QuadraticSymbolOfIndex, homogeneity, weight_parabolicWeight,

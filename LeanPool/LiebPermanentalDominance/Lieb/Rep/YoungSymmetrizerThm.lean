@@ -56,21 +56,21 @@ namespace YoungTab
 variable {α : Type*} {μ : YoungDiagram} (cell : α ≃ μ.cells)
 
 /-- The row of the cell occupied by `a` in the numbering `cell`. -/
-@[expose] def rowOf (a : α) : ℕ := (cell a).1.1
+@[expose] def rowOf (a : α) : ℕ := (cell a).val.1
 
 /-- The column of the cell occupied by `a` in the numbering `cell`. -/
-@[expose] def colOf (a : α) : ℕ := (cell a).1.2
+@[expose] def colOf (a : α) : ℕ := (cell a).val.2
 
 theorem eq_of_rowOf_colOf {a b : α} (hr : rowOf cell a = rowOf cell b)
     (hc : colOf cell a = colOf cell b) : a = b :=
   cell.injective (Subtype.ext (Prod.ext hr hc))
 
 theorem card_filter_cell [Fintype α] (P : ℕ × ℕ → Prop) [DecidablePred P] :
-    (Finset.univ.filter fun a => P (cell a).1).card = (μ.cells.filter P).card := by
-  refine Finset.card_bij' (fun a _ => (cell a).1)
+    (Finset.univ.filter fun a => P (cell a).val).card = (μ.cells.filter P).card := by
+  refine Finset.card_bij' (fun a _ => (cell a).val)
     (fun x hx => cell.symm ⟨x, (Finset.mem_filter.1 hx).1⟩) ?_ ?_ ?_ ?_
   · intro a ha
-    exact Finset.mem_filter.2 ⟨(cell a).2, (Finset.mem_filter.1 ha).2⟩
+    exact Finset.mem_filter.2 ⟨(cell a).property, (Finset.mem_filter.1 ha).2⟩
   · intro x hx
     simpa using (Finset.mem_filter.1 hx).2
   · intro a _
@@ -178,7 +178,7 @@ theorem exists_decomp (σ : Perm α)
   have hbij : Function.Bijective φ :=
     (Fintype.bijective_iff_injective_and_card φ).2 ⟨hφ, Fintype.card_congr cell⟩
   let τ : Perm α := (Equiv.ofBijective φ hbij).trans cell.symm
-  have hτ : ∀ a, (cell (τ a)).1 = (rowOf cell (σ a), colOf cell a) := by
+  have hτ : ∀ a, (cell (τ a)).val = (rowOf cell (σ a), colOf cell a) := by
     intro a
     simp [τ, φ]
   refine ⟨τ⁻¹, τ * σ⁻¹, ?_, ?_, ?_⟩
@@ -361,8 +361,8 @@ theorem coeff_mul_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant
     {q r : Perm α} (hq : q ∈ colStab cell) (hr : r ∈ rowStab cell) :
     y.coeff (q * r) = ((Perm.sign q : ℤ) : ℂ) * y.coeff 1 := by
   have h := congrArg (fun z => z.coeff (q * 1 * r)) (hy q hq r hr)
-  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, mul_one, coeff_smul,
-    Finsupp.smul_apply, smul_eq_mul] at h
+  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, mul_one,
+    coeff_smul_apply, smul_eq_mul] at h
   rw [h, ← mul_assoc, sign_mul_self_complex, one_mul]
 
 theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y)
@@ -375,8 +375,8 @@ theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invar
     rw [hconj]
     exact swap_mem_rowStab cell hrow
   have h := congrArg (fun z => z.coeff (swap a b * τ * (τ⁻¹ * swap a b * τ))) (hy _ ht _ hr)
-  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul, coeff_smul,
-    Finsupp.smul_apply, smul_eq_mul] at h
+  rw [coeff_mul_single_mul, coeff_single_mul_mul, mul_one, one_mul,
+    coeff_smul_apply, smul_eq_mul] at h
   have he : swap a b * τ * (τ⁻¹ * swap a b * τ) = τ := by
     simp only [mul_assoc, mul_inv_cancel_left, swap_mul_self_mul]
   rw [he, Perm.sign_swap hab] at h
@@ -389,11 +389,12 @@ theorem coeff_eq_zero_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invar
 theorem coeff_ysym (τ : Perm α) :
     (ysym cell).coeff τ = ∑ q ∈ colStab cell, ∑ r ∈ rowStab cell,
       if q * r = τ then ((Perm.sign q : ℤ) : ℂ) else 0 := by
-  rw [ysym, colAntisym, rowSym, Finset.sum_mul_sum, coeff_sum, Finsupp.finsetSum_apply]
+  rw [ysym, colAntisym, rowSym, Finset.sum_mul_sum, coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [single_mul_single, mul_one, coeff_single, Finsupp.single_apply]
+  exact ite_congr (propext eq_comm) (fun _ => rfl) fun _ => rfl
 
 theorem coeff_one_ysym : (ysym cell).coeff 1 = 1 := by
   rw [coeff_ysym, Finset.sum_eq_single (1 : Perm α)]
@@ -420,7 +421,7 @@ Lemma 4.21(3), with products reversed by permutation inversion. The invariance c
 theorem eq_smul_ysym_of_invariant {y : MonoidAlgebra ℂ (Perm α)} (hy : Invariant cell y) :
     y = y.coeff 1 • ysym cell := by
   ext τ
-  rw [coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [coeff_smul_apply, smul_eq_mul]
   by_cases hτ : IsDecomp cell τ
   · obtain ⟨q, r, hq, hr, rfl⟩ := hτ
     have hq' : q ∈ colStab cell := (mem_colStab cell).2 hq
@@ -456,18 +457,18 @@ variable {n : ℕ}
   let e : Fin n ≃o cellsLex :=
     cellsLex.orderIsoOfFin ((Finset.card_map _).trans (YoungDiagram.card_ofPartition p))
   e.toEquiv.trans
-    { toFun := fun x => ⟨ofLex x.1, by
-        obtain ⟨y, hy, hyx⟩ := Finset.mem_map.1 x.2
+    { toFun := fun x => ⟨ofLex x.val, by
+        obtain ⟨y, hy, hyx⟩ := Finset.mem_map.1 x.property
         rw [← hyx]
         exact hy⟩
-      invFun := fun y => ⟨toLex y.1, Finset.mem_map_of_mem _ y.2⟩
+      invFun := fun y => ⟨toLex y.val, Finset.mem_map_of_mem _ y.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
 theorem tabCell_coe (p : Nat.Partition n) (i : Fin n) :
     ((tabCell p i : (YoungDiagram.ofPartition p).cells) : ℕ × ℕ) =
       ofLex ((((YoungDiagram.ofPartition p).cells.map ⟨toLex, toLex.injective⟩).orderIsoOfFin
-        ((Finset.card_map _).trans (YoungDiagram.card_ofPartition p))) i).1 := by
+        ((Finset.card_map _).trans (YoungDiagram.card_ofPartition p))) i).val := by
   simp only [tabCell, Equiv.trans_apply]
   rfl
 
@@ -489,18 +490,18 @@ the representation whose character is `spechtChar p`. -/
   let c : MonoidAlgebra ℂ (Equiv.Perm (Fin n)) := youngSymmetrizer p
   { toFun := fun σ =>
       { toFun := fun v =>
-          ⟨MonoidAlgebra.single σ (1 : ℂ) * v.1,
-            v.2.elim fun x hx =>
+          ⟨MonoidAlgebra.single σ (1 : ℂ) * v.val,
+            v.property.elim fun x hx =>
               ⟨MonoidAlgebra.single σ (1 : ℂ) * x,
                 (mul_assoc (MonoidAlgebra.single σ (1 : ℂ)) x c).trans
                   (congrArg (MonoidAlgebra.single σ (1 : ℂ) * ·) hx)⟩⟩
         map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
         map_smul' := fun r _ => Subtype.ext (mul_smul_comm r _ _) }
     map_one' := LinearMap.ext fun v => Subtype.ext <|
-      (congrArg (· * v.1) (MonoidAlgebra.one_def (R := ℂ) (M := Equiv.Perm (Fin n))).symm).trans
-        (one_mul v.1)
+      (congrArg (· * v.val) (MonoidAlgebra.one_def (R := ℂ) (M := Equiv.Perm (Fin n))).symm).trans
+        (one_mul v.val)
     map_mul' := fun σ τ => LinearMap.ext fun v => Subtype.ext <|
-      (congrArg (· * v.1)
+      (congrArg (· * v.val)
         ((congrArg (MonoidAlgebra.single (σ * τ)) (one_mul (1 : ℂ)).symm).trans
           (MonoidAlgebra.single_mul_single σ τ (1 : ℂ) 1).symm)).trans
         (mul_assoc _ _ _) }
@@ -553,8 +554,8 @@ theorem youngKappa_mul_spechtChar (p : Nat.Partition n) (π : Perm (Fin n)) :
   have hres := LinearMap.trace_restrict_eq_of_forall_mem (spechtSpace p) f hf
   have hrestr : f.restrict (fun x _ => hf x) = youngKappa p • spechtRep p π := by
     refine LinearMap.ext fun v => Subtype.ext ?_
-    obtain ⟨x, hx⟩ := v.2
-    change single π (1 : ℂ) * (v.1 * c) = youngKappa p • (single π (1 : ℂ) * v.1)
+    obtain ⟨x, hx⟩ := v.property
+    change single π (1 : ℂ) * (v.val * c) = youngKappa p • (single π (1 : ℂ) * v.val)
     rw [← hx]
     change single π (1 : ℂ) * (x * c * c) = youngKappa p • (single π (1 : ℂ) * (x * c))
     rw [mul_assoc x c c, hc, youngSymmetrizer_mul_self_eq_kappa, mul_smul_comm, mul_smul_comm]
@@ -632,7 +633,7 @@ theorem embedPerm_apply_of_le (π : Perm (Fin l)) {m : Fin n} (hm : l ≤ m.val)
     embedPerm h π m = m := by
   refine Perm.viaFintypeEmbedding_apply_notMem_range π (Fin.castLEEmb h) ?_
   rintro ⟨i, rfl⟩
-  exact absurd hm (not_le.2 i.2)
+  exact absurd hm (not_le.2 i.isLt)
 
 theorem castLE_mk {m : Fin n} (hm : m.val < l) : Fin.castLE h ⟨m.val, hm⟩ = m := Fin.ext rfl
 
@@ -664,7 +665,7 @@ theorem exists_embedPerm_eq (σ : Perm (Fin n)) (hσ : ∀ m : Fin n, l ≤ m.va
     have h1 := hσ _ hge
     have h2 : σ (Fin.castLE h i) = Fin.castLE h i := σ.injective h1
     rw [h2] at hge
-    exact absurd hge (not_le.2 i.2)
+    exact absurd hge (not_le.2 i.isLt)
   let f : Fin l → Fin l := fun i => ⟨(σ (Fin.castLE h i)).val, hlt i⟩
   have hf : Function.Injective f := by
     intro i j hij
@@ -769,7 +770,7 @@ variable {n l : ℕ} {μ : YoungDiagram} (cell : Fin n ≃ μ.cells) (h : l ≤ 
 
 /-- Compatibility of a function `g : Fin l → μ` with a pair `(σ₁, σ₂)`, as in `compatCount`. -/
 @[expose] def CompatFun (g : Fin l → μ.cells) (σ₁ σ₂ : Perm (Fin l)) : Prop :=
-  (∀ i, (g (σ₁ i)).1.2 = (g i).1.2) ∧ (∀ i, (g (σ₂ i)).1.1 = (g i).1.1)
+  (∀ i, (g (σ₁ i)).val.2 = (g i).val.2) ∧ (∀ i, (g (σ₂ i)).val.1 = (g i).val.1)
 
 instance (σ₁ σ₂ : Perm (Fin l)) : DecidablePred fun g : Fin l → μ.cells => CompatFun g σ₁ σ₂ :=
   fun g => by
@@ -924,7 +925,7 @@ theorem sum_compat_embed (π : Perm (Fin l)) :
   · intro t ht hne
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht
     have hcard : (Finset.univ.filter (Compat cell t.1 t.2)).Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       intro hemp
       apply hne
       rw [hemp]
@@ -956,7 +957,7 @@ section StanleyFormula
 @[expose] noncomputable def injCompatCount (μ : YoungDiagram) {l : ℕ}
     (σ₁ σ₂ : Perm (Fin l)) : ℕ :=
   (Finset.univ.filter fun f : Fin l → μ.cells => Function.Injective f ∧
-    (∀ i, (f (σ₁ i)).1.2 = (f i).1.2) ∧ (∀ i, (f (σ₂ i)).1.1 = (f i).1.1)).card
+    (∀ i, (f (σ₁ i)).val.2 = (f i).val.2) ∧ (∀ i, (f (σ₂ i)).val.1 = (f i).val.1)).card
 
 variable {n : ℕ}
 
@@ -1008,7 +1009,7 @@ variable {μ : YoungDiagram} {l : ℕ}
 
 /-- The compatibility predicate of `compatCount`, for a pair `q = (σ₁, σ₂)`. -/
 @[expose] def CompatPair (f : Fin l → μ.cells) (q : Perm (Fin l) × Perm (Fin l)) : Prop :=
-  (∀ i, (f (q.1 i)).1.2 = (f i).1.2) ∧ (∀ i, (f (q.2 i)).1.1 = (f i).1.1)
+  (∀ i, (f (q.1 i)).val.2 = (f i).val.2) ∧ (∀ i, (f (q.2 i)).val.1 = (f i).val.1)
 
 instance (f : Fin l → μ.cells) : DecidablePred (CompatPair f) := fun q => by
   unfold CompatPair
@@ -1222,9 +1223,9 @@ theorem spechtRep_isIrreducible (p : Nat.Partition n) :
     by_cases hW : ∃ w ∈ W, c * (w : MonoidAlgebra ℂ (Perm (Fin n))) ≠ 0
     · right
       obtain ⟨w, hw, hcw⟩ := hW
-      obtain ⟨x, hx⟩ := w.2
-      have hJ : c * w.1 ∈ subrepIdeal p W := (subrepIdeal p W).smul_mem c ⟨w, hw, rfl⟩
-      have hcx : c * w.1 = (c * x * c).coeff 1 • c := by
+      obtain ⟨x, hx⟩ := w.property
+      have hJ : c * w.val ∈ subrepIdeal p W := (subrepIdeal p W).smul_mem c ⟨w, hw, rfl⟩
+      have hcx : c * w.val = (c * x * c).coeff 1 • c := by
         rw [← hx]
         change c * (x * c) = _
         rw [← mul_assoc]
@@ -1241,7 +1242,7 @@ theorem spechtRep_isIrreducible (p : Nat.Partition n) :
         ext g
         simp [coeff_single_mul_apply, hκ]
       refine eq_top_iff.2 fun v _ => ?_
-      obtain ⟨y, hy⟩ := v.2
+      obtain ⟨y, hy⟩ := v.property
       obtain ⟨v', hv', hv'e⟩ := (subrepIdeal p W).smul_mem y hcJ
       have : v' = v := Subtype.ext (by rw [hv'e, ← hy]; rfl)
       rw [← this]
@@ -1255,19 +1256,19 @@ theorem spechtRep_isIrreducible (p : Nat.Partition n) :
         exact Submodule.mem_top
       obtain ⟨e, he, f, hf, hef⟩ := Submodule.mem_sup.1 h1
       refine eq_bot_iff.2 fun w hw => ?_
-      obtain ⟨x, hx⟩ := w.2
+      obtain ⟨x, hx⟩ := w.property
       obtain ⟨v', hv', hv'e⟩ := he
-      have hwe : w.1 * e = 0 := by
+      have hwe : w.val * e = 0 := by
         rw [← hx, ← hv'e]
-        change x * c * v'.1 = 0
+        change x * c * v'.val = 0
         rw [mul_assoc, hW v' hv', mul_zero]
-      have hw1 : w.1 = w.1 * f := by
-        conv_lhs => rw [← mul_one w.1, ← hef, mul_add, hwe, zero_add]
-      have hwq : w.1 ∈ q := by
+      have hw1 : w.val = w.val * f := by
+        conv_lhs => rw [← mul_one w.val, ← hef, mul_add, hwe, zero_add]
+      have hwq : w.val ∈ q := by
         rw [hw1]
-        exact q.smul_mem w.1 hf
-      have hwJ : w.1 ∈ subrepIdeal p W := ⟨w, hw, rfl⟩
-      have hbot : w.1 ∈ (⊥ : Submodule (MonoidAlgebra ℂ (Perm (Fin n)))
+        exact q.smul_mem w.val hf
+      have hwJ : w.val ∈ subrepIdeal p W := ⟨w, hw, rfl⟩
+      have hbot : w.val ∈ (⊥ : Submodule (MonoidAlgebra ℂ (Perm (Fin n)))
           (MonoidAlgebra ℂ (Perm (Fin n)))) := by
         rw [← hq.inf_eq_bot]
         exact Submodule.mem_inf.2 ⟨hwJ, hwq⟩
@@ -1457,21 +1458,22 @@ theorem mul_mem_spechtSpace (p : Nat.Partition n) (a : MonoidAlgebra ℂ (Perm (
 theorem intertwining_mul {p q : Nat.Partition n}
     (φ : Representation.IntertwiningMap (spechtRep p) (spechtRep q))
     (a : MonoidAlgebra ℂ (Perm (Fin n))) (v : spechtSpace p) :
-    ((φ ⟨a * v.1, mul_mem_spechtSpace p a v.2⟩ : spechtSpace q) :
-      MonoidAlgebra ℂ (Perm (Fin n))) = a * (φ v).1 := by
+    ((φ ⟨a * v.val, mul_mem_spechtSpace p a v.property⟩ : spechtSpace q) :
+      MonoidAlgebra ℂ (Perm (Fin n))) = a * (φ v).val := by
   induction a using MonoidAlgebra.induction_linear with
   | zero =>
-    have : (⟨0 * v.1, mul_mem_spechtSpace p 0 v.2⟩ : spechtSpace p) = 0 :=
+    have : (⟨0 * v.val, mul_mem_spechtSpace p 0 v.property⟩ : spechtSpace p) = 0 :=
       Subtype.ext (zero_mul _)
     rw [this, map_zero, zero_mul]
     rfl
   | add x y hx hy =>
-    have : (⟨(x + y) * v.1, mul_mem_spechtSpace p (x + y) v.2⟩ : spechtSpace p) =
-        ⟨x * v.1, mul_mem_spechtSpace p x v.2⟩ + ⟨y * v.1, mul_mem_spechtSpace p y v.2⟩ :=
+    have : (⟨(x + y) * v.val, mul_mem_spechtSpace p (x + y) v.property⟩ : spechtSpace p) =
+        ⟨x * v.val, mul_mem_spechtSpace p x v.property⟩ + ⟨y * v.val,
+            mul_mem_spechtSpace p y v.property⟩ :=
       Subtype.ext (add_mul _ _ _)
     rw [this, map_add, Submodule.coe_add, hx, hy, add_mul]
   | single g r =>
-    have : (⟨single g r * v.1, mul_mem_spechtSpace p (single g r) v.2⟩ : spechtSpace p) =
+    have : (⟨single g r * v.val, mul_mem_spechtSpace p (single g r) v.property⟩ : spechtSpace p) =
         r • spechtRep p g v := Subtype.ext (by
       rw [Submodule.coe_smul, spechtRep_apply_coe, ← smul_mul_assoc, smul_single, smul_eq_mul,
         mul_one])
@@ -1495,22 +1497,22 @@ theorem intertwining_eq_zero_of_rowsBelow_lt {p q : Nat.Partition n} {K : ℕ}
   set v₀ : spechtSpace p := ⟨c, youngSymmetrizer_mem_spechtSpace p⟩
   have hv₀ : φ v₀ = 0 := by
     have h1 : v₀ = (youngKappa p)⁻¹ •
-        (⟨c * v₀.1, mul_mem_spechtSpace p c v₀.2⟩ : spechtSpace p) := by
+        (⟨c * v₀.val, mul_mem_spechtSpace p c v₀.property⟩ : spechtSpace p) := by
       apply Subtype.ext
       change c = (youngKappa p)⁻¹ • (c * c)
       rw [hc, youngSymmetrizer_mul_self_eq_kappa, smul_smul, inv_mul_cancel₀ (youngKappa_ne_zero p),
         one_smul]
     rw [h1, map_smul]
-    obtain ⟨y, hy⟩ := (φ v₀).2
-    have h2 : (φ ⟨c * v₀.1, mul_mem_spechtSpace p c v₀.2⟩ : spechtSpace q) = 0 := by
+    obtain ⟨y, hy⟩ := (φ v₀).property
+    have h2 : (φ ⟨c * v₀.val, mul_mem_spechtSpace p c v₀.property⟩ : spechtSpace q) = 0 := by
       apply Subtype.ext
       rw [intertwining_mul, ← hy]
       change c * (y * youngSymmetrizer q) = 0
       rw [← mul_assoc]
       exact hzero y
     rw [h2, smul_zero]
-  obtain ⟨y, hy⟩ := v.2
-  have hv : v = ⟨y * v₀.1, mul_mem_spechtSpace p y v₀.2⟩ := Subtype.ext hy.symm
+  obtain ⟨y, hy⟩ := v.property
+  have hv : v = ⟨y * v₀.val, mul_mem_spechtSpace p y v₀.property⟩ := Subtype.ext hy.symm
   rw [hv]
   apply Subtype.ext
   rw [intertwining_mul, hv₀]
@@ -1746,7 +1748,7 @@ theorem trace_spechtAct (p : Nat.Partition n) (y : MonoidAlgebra ℂ (Perm (Fin 
       LinearMap.ext fun v => Subtype.ext (add_mul _ _ _)
     rw [this, map_add, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun g _ => ?_
-    rw [coeff_add, Finsupp.add_apply, add_mul]
+    rw [coeff_add, add_apply, add_mul]
   | single g r =>
     have : spechtAct p (single g r) = r • spechtRep p g := LinearMap.ext fun v => Subtype.ext (by
       rw [spechtAct_apply_coe, LinearMap.smul_apply, Submodule.coe_smul, spechtRep_apply_coe,
@@ -1762,7 +1764,7 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
     (hz : ∀ p : Nat.Partition n, ∀ v ∈ spechtSpace p, z * v = 0) : z = 0 := by
   have hn : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)
   ext g
-  rw [coeff_zero, Finsupp.zero_apply]
+  rw [coeff_zero, zero_apply]
   set y := z * single g⁻¹ (1 : ℂ)
   have hy1 : y.coeff 1 = z.coeff g := by
     simp [y, coeff_mul_single_apply]
@@ -1771,7 +1773,7 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
     rw [← trace_spechtAct]
     have : spechtAct p y = 0 := LinearMap.ext fun v => Subtype.ext (by
       rw [spechtAct_apply_coe, mul_assoc]
-      exact hz p _ (mul_mem_spechtSpace p _ v.2))
+      exact hz p _ (mul_mem_spechtSpace p _ v.property))
     rw [this, map_zero]
   have hsum : ∑ h : Perm (Fin n), y.coeff h * (if h = 1 then (n.factorial : ℂ) else 0) = 0 := by
     simp_rw [regular_eq_sum_spechtChar, Finset.mul_sum]
@@ -1793,11 +1795,11 @@ theorem eq_zero_of_mul_spechtSpace_eq_zero (z : MonoidAlgebra ℂ (Perm (Fin n))
 
 theorem coeff_centralIdempotent (p : Nat.Partition n) (g : Perm (Fin n)) :
     (centralIdempotent p).coeff g = spechtChar p 1 / (n.factorial : ℂ) * spechtChar p g := by
-  rw [centralIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul, coeff_sum,
-    Finsupp.finsetSum_apply, Finset.sum_eq_single g]
-  · rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  rw [centralIdempotent, coeff_smul_apply, smul_eq_mul, coeff_sum,
+    sum_apply, Finset.sum_eq_single g]
+  · rw [coeff_smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intro h _ hh
-    rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
+    rw [coeff_smul_apply, coeff_single, Finsupp.single_eq_of_ne (Ne.symm hh),
       smul_zero]
   · simp
 
@@ -1827,7 +1829,7 @@ theorem exists_smul_of_central (q : Nat.Partition n) (z : MonoidAlgebra ℂ (Per
   set c := youngSymmetrizer q with hc
   have hκ := youngKappa_ne_zero q
   refine ⟨(c * z * c).coeff 1 / youngKappa q, LinearMap.ext fun v => Subtype.ext ?_⟩
-  obtain ⟨x, hx⟩ := v.2
+  obtain ⟨x, hx⟩ := v.property
   rw [spechtAct_apply_coe, LinearMap.smul_apply, LinearMap.id_apply, Submodule.coe_smul, ← hx]
   change z * (x * c) = _ • (x * c)
   have hzc : z * c = ((c * z * c).coeff 1 / youngKappa q) • c := by

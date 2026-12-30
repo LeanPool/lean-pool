@@ -102,7 +102,7 @@ theorem envelopeB_le_single (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ
       _ = _ := by rw [hpow]
 
 private theorem scScale_sq_le_of_strictConvex (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {δ : ℝ} (hδ : 0 < δ) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {δ : ℝ} (hδ : 0 < δ) :
     ∃ s₀ : ℝ, 1 ≤ s₀ ∧ ∀ s : ℝ, s₀ ≤ s → ∀ t : ℝ, |t| ≤ 4 →
       scaleR μ s t ^ 2 ≤ δ * s := by
   obtain ⟨C, hC, hbound⟩ := scScale_unit_sqrt μ
@@ -132,7 +132,7 @@ private theorem scScale_sq_le_of_strictConvex (μ : PtNorm 1)
     (div_nonneg (sq_nonneg _) hs₀.le) h.le
   exact hdiff.not_ge ((hδlow t ht).trans hmono)
 
-theorem envelopeB_le_mul_sqrt (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+theorem envelopeB_le_mul_sqrt (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1 / 2) {ε : ℝ} (hε : 0 < ε) :
     ∃ s₀ : ℝ, 1 ≤ s₀ ∧ ∀ s : ℝ, s₀ ≤ s → ∀ t : ℝ, |t| ≤ 4 →
       scaleR μ s t ^ 2 ≤ ε * s ∧ envelopeB μ ρ 1 s t ≤ ε * Real.sqrt s := by

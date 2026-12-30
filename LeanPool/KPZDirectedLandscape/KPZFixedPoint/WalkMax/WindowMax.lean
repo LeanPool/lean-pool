@@ -103,7 +103,7 @@ private theorem walk_max_fourth_doob (n : ℕ) :
   have h4Z : MemLp Z 4 μ := by
     simpa only [Z, Real.norm_eq_abs] using (geometricWalk_memLp_four n n).norm
   have h3M : MemLp (fun w => M w ^ 3) (ENNReal.ofReal (4 / 3 : ℝ)) μ := by
-    have h := h4M.norm_rpow_div 3
+    have h := h4M.norm_rpow_div (q := 3) (Or.inl (by norm_num)) (by norm_num)
     have he : (4 : ℝ≥0∞) / 3 = ENNReal.ofReal (4 / 3 : ℝ) := by
       rw [ENNReal.ofReal_div_of_pos (by norm_num)]
       norm_num

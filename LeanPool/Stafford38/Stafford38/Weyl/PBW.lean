@@ -191,7 +191,7 @@ theorem phaseExponent_succ (n : ℕ) (a p : Fin (n + 1) → ℕ) :
   cases i with
   | inl i =>
       refine Fin.cases ?_ (fun j => ?_) i
-      · rw [Finsupp.add_apply, Finsupp.add_apply,
+      · rw [add_apply, add_apply,
           Finsupp.mapDomain_of_notMem_range]
         · simp [phaseExponent]
         · rintro ⟨j, hj⟩
@@ -207,7 +207,7 @@ theorem phaseExponent_succ (n : ℕ) (a p : Fin (n + 1) → ℕ) :
           Fin.succ_ne_zero]
   | inr i =>
       refine Fin.cases ?_ (fun j => ?_) i
-      · rw [Finsupp.add_apply, Finsupp.add_apply,
+      · rw [add_apply, add_apply,
           Finsupp.mapDomain_of_notMem_range]
         · simp [phaseExponent]
         · rintro ⟨j, hj⟩

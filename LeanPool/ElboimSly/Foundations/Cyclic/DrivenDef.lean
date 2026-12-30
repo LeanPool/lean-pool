@@ -118,7 +118,7 @@ noncomputable def drivenWalk (x : ℝ≥0 → Fin d → ℤ) (t : ℝ≥0) : Fin
 
 /-- The closing time `inf {kβ : k ≥ 1, p(kβ) = 0}` of a path `p` (`⊤` if there is none). -/
 noncomputable def pathTreg (p : ℝ≥0 → Fin d → ℤ) : ℝ≥0∞ :=
-  ⨅ k : {k : ℕ // 1 ≤ k ∧ p ((k : ℝ≥0) * β) = 0}, (((k.1 : ℝ≥0) * β : ℝ≥0) : ℝ≥0∞)
+  ⨅ k : {k : ℕ // 1 ≤ k ∧ p ((k : ℝ≥0) * β) = 0}, (((k.val : ℝ≥0) * β : ℝ≥0) : ℝ≥0∞)
 
 /-- Walk driven by X: the closing time `treg^x = inf {kβ : k ≥ 1, w^x(kβ) = 0}`. -/
 noncomputable def drivenTreg (x : ℝ≥0 → Fin d → ℤ) : ℝ≥0∞ :=

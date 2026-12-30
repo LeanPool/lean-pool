@@ -25,7 +25,7 @@ namespace RegularityStructures
 theorem ennreal_add_pow_le (x y : ℝ≥0∞) (m : ℕ) : (x + y) ^ m ≤ 2 ^ m * (x ^ m + y ^ m) := by
   have h : x + y ≤ 2 * max x y := by
     rw [two_mul]; exact add_le_add (le_max_left _ _) (le_max_right _ _)
-  calc (x + y) ^ m ≤ (2 * max x y) ^ m := pow_le_pow_left' h m
+  calc (x + y) ^ m ≤ (2 * max x y) ^ m := pow_le_pow_left h m
     _ = 2 ^ m * max x y ^ m := mul_pow _ _ _
     _ ≤ 2 ^ m * (x ^ m + y ^ m) := by
       gcongr

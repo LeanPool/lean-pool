@@ -46,8 +46,8 @@ variable {X : dTopCat} {x y : X} (γ : Dipath x y)
 def MinDirected : D(I × I, I) where
   toFun := fun t => min t.1 t.2
   continuous_toFun :=
-    Continuous.subtype_mk ((continuous_subtype_val.comp continuous_fst).min
-      (continuous_subtype_val.comp continuous_snd)) _
+    Continuous.subtype_mk ((continuous_subtypeVal.comp continuous_fst).min
+      (continuous_subtypeVal.comp continuous_snd)) _
   directed_toFun := fun _ _ _ ⟨h₁, h₂⟩ _ _ hab =>
     le_min (min_le_of_left_le (h₁ hab)) (min_le_of_right_le (h₂ hab))
 
@@ -55,8 +55,8 @@ def MinDirected : D(I × I, I) where
 def MaxDirected : D(I × I, I) where
   toFun := fun t => max t.1 t.2
   continuous_toFun :=
-    Continuous.subtype_mk ((continuous_subtype_val.comp continuous_fst).max
-      (continuous_subtype_val.comp continuous_snd)) _
+    Continuous.subtype_mk ((continuous_subtypeVal.comp continuous_fst).max
+      (continuous_subtypeVal.comp continuous_snd)) _
   directed_toFun := fun _ _ _ ⟨h₁, h₂⟩ _ _ hab =>
     max_le (le_max_of_le_left (h₁ hab)) (le_max_of_le_right (h₂ hab))
 
@@ -69,7 +69,7 @@ def SourceToPath : Dihomotopy (Dipath.refl x).toDirectedMap γ.toDirectedMap whe
     simp_all
   map_one_left := fun t => by
     change γ (min 1 t) = _
-    have : min 1 t = t := min_eq_right t.2.2
+    have : min 1 t = t := min_eq_right t.property.2
     simp_all
 
 lemma sourceToPath_apply (s t : I) : SourceToPath γ (s, t) = γ (min s t) := rfl
@@ -95,7 +95,7 @@ def PathToTarget : Dihomotopy γ.toDirectedMap (Dipath.refl y).toDirectedMap whe
     simp_all
   map_one_left := fun t => by
     change γ (max 1 t) = _
-    have : max 1 t = 1 := max_eq_left t.2.2
+    have : max 1 t = 1 := max_eq_left t.property.2
     simp_all
 
 lemma pathToTarget_apply (s t : I) : PathToTarget γ (s, t) = γ (max s t) := rfl
@@ -152,7 +152,7 @@ def dihomToPathDihom (F : Dihomotopy f g) : Dipath.Dihomotopy
           ext s
           change F ((min s 1), 0) = F (s, 0)
           rw [min_eq_left]
-          exact s.2.2
+          exact s.property.2
         )
       )
       (DirectedMap.Dihomotopy.PathToTarget (F.evalAtRight 1))
@@ -182,7 +182,7 @@ def dihomToPathDihom (F : Dihomotopy f g) : Dipath.Dihomotopy
       change F (max t 1, 1) = g 1
       rw [max_eq_right]
       · simp
-      exact t.2.2
+      exact t.property.2
 
 
 lemma dihom_to_path_dihom_range (F : Dihomotopy f g) :

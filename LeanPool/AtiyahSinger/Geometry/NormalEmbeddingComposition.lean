@@ -391,65 +391,47 @@ theorem exists_normalEmbeddingCompositionSplitting_of_rightInverse
   let Wg := ((g : N → P) *ᵖ (TangentSpace 𝓘(ℝ, G)))
   let Wgf := ((g.comp f : M → P) *ᵖ (TangentSpace 𝓘(ℝ, G)))
   let (x : M) : AddCommGroup (Wf x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let moduleWf : ∀ x : M, Module ℝ (Wf x) := fun x ↦ by
-    change Module ℝ (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change Module ℝ (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let := moduleWf
   let (x : M) : IsTopologicalAddGroup (Wf x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let continuousSMulWf : ∀ x : M, ContinuousSMul ℝ (Wf x) := fun x ↦ by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let := continuousSMulWf
   let (x : N) : AddCommGroup (Wg x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, G) (g x))
-    infer_instance
+    change AddCommGroup (TangentSpace 𝓘(ℝ, G) (g x)); infer_instance
   let (x : N) : Module ℝ (Wg x) := by
-    change Module ℝ (TangentSpace 𝓘(ℝ, G) (g x))
-    infer_instance
+    change Module ℝ (TangentSpace 𝓘(ℝ, G) (g x)); infer_instance
   let (x : N) : IsTopologicalAddGroup (Wg x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, G) (g x))
-    infer_instance
+    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, G) (g x)); infer_instance
   let (x : N) : ContinuousSMul ℝ (Wg x) := by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, G) (g x))
-    infer_instance
+    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, G) (g x)); infer_instance
   let (x : M) : AddCommGroup (Wgf x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, G) ((g.comp f) x))
-    infer_instance
+    change AddCommGroup (TangentSpace 𝓘(ℝ, G) ((g.comp f) x)); infer_instance
   let moduleWgf : ∀ x : M, Module ℝ (Wgf x) := fun x ↦ by
-    change Module ℝ (TangentSpace 𝓘(ℝ, G) ((g.comp f) x))
-    infer_instance
+    change Module ℝ (TangentSpace 𝓘(ℝ, G) ((g.comp f) x)); infer_instance
   let := moduleWgf
   let (x : M) : IsTopologicalAddGroup (Wgf x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, G) ((g.comp f) x))
-    infer_instance
+    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, G) ((g.comp f) x)); infer_instance
   let continuousSMulWgf : ∀ x : M, ContinuousSMul ℝ (Wgf x) := fun x ↦ by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, G) ((g.comp f) x))
-    infer_instance
+    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, G) ((g.comp f) x)); infer_instance
   let := continuousSMulWgf
   let (x : M) : AddCommGroup (νgP x) := by
-    change AddCommGroup (νg (f x))
-    infer_instance
+    change AddCommGroup (νg (f x)); infer_instance
   let moduleνgP : ∀ x : M, Module ℝ (νgP x) := fun x ↦ by
-    change Module ℝ (νg (f x))
-    infer_instance
+    change Module ℝ (νg (f x)); infer_instance
   let := moduleνgP
   let (x : M) : IsTopologicalAddGroup (νgP x) := by
-    change IsTopologicalAddGroup (νg (f x))
-    infer_instance
+    change IsTopologicalAddGroup (νg (f x)); infer_instance
   let continuousSMulνgP : ∀ x : M, ContinuousSMul ℝ (νgP x) := fun x ↦ by
-    change ContinuousSMul ℝ (νg (f x))
-    infer_instance
+    change ContinuousSMul ℝ (νg (f x)); infer_instance
   let := continuousSMulνgP
   let (x : M) : T2Space (νgP x) := by
-    change T2Space (νg (f x))
-    infer_instance
+    change T2Space (νg (f x)); infer_instance
   let (x : M) : @FiniteDimensional ℝ (νgP x) _ _ (moduleνgP x) := by
-    change FiniteDimensional ℝ (νg (f x))
-    infer_instance
+    change FiniteDimensional ℝ (νg (f x)); infer_instance
   have hqf : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, F))
       (𝓘(ℝ, E).prod 𝓘(ℝ, Vf)) ∞
       (fun z : TotalSpace F Wf ↦ (⟨z.proj, qf z.proj z.snd⟩ : TotalSpace Vf νf)) :=

@@ -58,15 +58,15 @@ theorem pullbackInv_pullback (f : Lp ℝ 2 (Probability.translateLaw ν c : Meas
       (Probability.measurePreserving_translate_symm ν c)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving ((fun x ↦ c + x) ∘ fun x ↦ -c + x)
+    f.val.compMeasurePreserving ((fun x ↦ c + x) ∘ fun x ↦ -c + x)
         ((Probability.measurePreserving_translate ν c).comp
           (Probability.measurePreserving_translate_symm ν c)) =
-      f.1
+      f.val
   have hae :
     ((fun x ↦ c + x) ∘ fun x ↦ -c + x) =ᵐ[(Probability.translateLaw ν c : Measure V)] id :=
     Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V)) :
     pullback ν c (pullbackInv ν c f) = f := by
@@ -80,14 +80,14 @@ theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V)) :
       (Probability.measurePreserving_translate ν c)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving ((fun x ↦ -c + x) ∘ fun x ↦ c + x)
+    f.val.compMeasurePreserving ((fun x ↦ -c + x) ∘ fun x ↦ c + x)
         ((Probability.measurePreserving_translate_symm ν c).comp
           (Probability.measurePreserving_translate ν c)) =
-      f.1
+      f.val
   have hae : ((fun x ↦ -c + x) ∘ fun x ↦ c + x) =ᵐ[(ν : Measure V)] id :=
     Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 end TranslationPullbacks
 
@@ -166,14 +166,14 @@ theorem pullbackInv_pullback
       (Probability.measurePreserving_mapLinearIsometryEquiv_symm ν L)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving (⇑L ∘ ⇑L.symm)
+    f.val.compMeasurePreserving (⇑L ∘ ⇑L.symm)
         ((Probability.measurePreserving_mapLinearIsometryEquiv ν L).comp
           (Probability.measurePreserving_mapLinearIsometryEquiv_symm ν L)) =
-      f.1
+      f.val
   have hae : (⇑L ∘ ⇑L.symm) =ᵐ[(Probability.mapLinearIsometryEquiv ν L : Measure V₂)] id :=
     Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V₁)) :
     pullback ν L (pullbackInv ν L f) = f := by
@@ -188,13 +188,13 @@ theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V₁)) :
       (Probability.measurePreserving_mapLinearIsometryEquiv ν L)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving (⇑L.symm ∘ ⇑L)
+    f.val.compMeasurePreserving (⇑L.symm ∘ ⇑L)
         ((Probability.measurePreserving_mapLinearIsometryEquiv_symm ν L).comp
           (Probability.measurePreserving_mapLinearIsometryEquiv ν L)) =
-      f.1
+      f.val
   have hae : (⇑L.symm ∘ ⇑L) =ᵐ[(ν : Measure V₁)] id := Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 /-- Pullback along `L` as a linear isometric equivalence of real `L²` spaces. -/
 def pullbackEquiv :
@@ -270,14 +270,14 @@ theorem pullbackInv_pullback
       (Probability.measurePreserving_mapContinuousLinearEquiv_symm ν T)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving (⇑T ∘ ⇑T.symm)
+    f.val.compMeasurePreserving (⇑T ∘ ⇑T.symm)
         ((Probability.measurePreserving_mapContinuousLinearEquiv ν T).comp
           (Probability.measurePreserving_mapContinuousLinearEquiv_symm ν T)) =
-      f.1
+      f.val
   have hae : (⇑T ∘ ⇑T.symm) =ᵐ[(Probability.mapContinuousLinearEquiv ν T : Measure V₂)] id :=
     Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V₁)) :
     pullback ν T (pullbackInv ν T f) = f := by
@@ -292,13 +292,13 @@ theorem pullback_pullbackInv (f : Lp ℝ 2 (ν : Measure V₁)) :
       (Probability.measurePreserving_mapContinuousLinearEquiv ν T)]
   apply Subtype.ext
   change
-    f.1.compMeasurePreserving (⇑T.symm ∘ ⇑T)
+    f.val.compMeasurePreserving (⇑T.symm ∘ ⇑T)
         ((Probability.measurePreserving_mapContinuousLinearEquiv_symm ν T).comp
           (Probability.measurePreserving_mapContinuousLinearEquiv ν T)) =
-      f.1
+      f.val
   have hae : (⇑T.symm ∘ ⇑T) =ᵐ[(ν : Measure V₁)] id := Eventually.of_forall fun x ↦ by simp
-  rw [AEEqFun.compMeasurePreserving_congr f.1 _ measurable_id hae]
-  exact AEEqFun.compMeasurePreserving_id f.1
+  rw [AEEqFun.compMeasurePreserving_congr f.val _ measurable_id hae]
+  exact AEEqFun.compMeasurePreserving_id f.val
 
 /-- Pullback along `T` as a linear isometric equivalence of real `L²` spaces. -/
 def pullbackEquiv :

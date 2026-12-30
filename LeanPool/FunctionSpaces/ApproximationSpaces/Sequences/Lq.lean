@@ -5,12 +5,14 @@ Authors: Mario Ullrich
 -/
 module
 
+public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -32,13 +34,12 @@ on `ℕ`, so Minkowski's inequality (`MeasureTheory.eLpNorm_add_le`) and monoton
 free from Mathlib.  The alternative, Mathlib's normed space `lp`, would require summability
 proofs for every sequence that enters.
 
-**Sums of powers.** The file opens with the comparison of a sum of powers with the power of the
+**Sums of powers.** Mathlib compares a sum of powers with the power of the
 sum in `[0, ∞]`: `∑_{i ∈ s} f_i^p ≤ (∑_{i ∈ s} f_i)^p` for `p ≥ 1`, the decrease of
 `(∑_{i ∈ s} f_i^p)^(1/p)` in `p`, and `(∑_{i ∈ s} f_i)^p ≤ ∑_{i ∈ s} f_i^p` for `0 < p ≤ 1`
 (`ENNReal.sum_rpow_le_rpow_sum`, `ENNReal.rpow_sum_rpow_le`, `ENNReal.rpow_sum_le_sum_rpow`).
-These three are a copy of Mathlib PR #44783; delete them when the project's Mathlib has it. The
-series form `(∑_i f_i)^p ≤ ∑_i f_i^p` for `0 < p ≤ 1` (`ENNReal.rpow_tsum_le_tsum_rpow`) bounds
-the `q`-th power of an inner series by the series of the `q`-th powers for `q ≤ 1`, so that
+The series form `(∑_i f_i)^p ≤ ∑_i f_i^p` for `0 < p ≤ 1` (`ENNReal.rpow_tsum_le_tsum_rpow`)
+bounds the `q`-th power of an inner series by the series of the `q`-th powers for `q ≤ 1`, so that
 estimates for `ℓ_1` transfer to `ℓ_q` (`ENNReal.lqNorm_le_rpow_mul_of_tsum_rpow_le`); it also
 gives the decrease of `(∑_i f_i^p)^(1/p)` in `p` for series over any index set
 (`ENNReal.rpow_tsum_rpow_le`).
@@ -88,7 +89,8 @@ Hilbert basis.
 For `L_p` norms of functions with values in `[0, ∞]` the file proves the rule for powers inside the
 norm (`MeasureTheory.eLpNorm_fun_rpow`), monotone convergence
 (`MeasureTheory.eLpNorm_iSup_of_directed`) and Minkowski's inequality for series
-(`MeasureTheory.eLpNorm_tsum_le`); the `ℓ_q` versions are their cases for the counting measure.
+(`MeasureTheory.eLpNorm_tsum_le_of_one_le`); the `ℓ_q` versions are their cases for the counting
+measure.
 For a function bounded between step values `a_n` on disjoint pieces of equal measure `c`, the
 `L_q` norm compares with `c^(1/q) ‖a‖_{ℓ_q}` (`MeasureTheory.eLpNorm_le_of_le_on_pieces`,
 `MeasureTheory.le_eLpNorm_of_le_on_pieces`), and `∫ u^r ≤ c^(r-1) ∫ u` for `u ≤ c`
@@ -108,45 +110,6 @@ namespace ENNReal
 section PowerSums
 
 variable {ι : Type*}
-
-/-- **Superadditivity of `x ↦ x^p` for `p ≥ 1`**: `∑_{i ∈ s} f_i^p ≤ (∑_{i ∈ s} f_i)^p` for every
-finite set `s` and every family `f` in `[0, ∞]`, by induction over `s` from the case of two terms
-(Mathlib's `ENNReal.add_rpow_le_rpow_add`). -/
-theorem sum_rpow_le_rpow_sum (s : Finset ι) (f : ι → ℝ≥0∞) {p : ℝ} (hp1 : 1 ≤ p) :
-    ∑ i ∈ s, f i ^ p ≤ (∑ i ∈ s, f i) ^ p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [zero_rpow_of_pos (zero_lt_one.trans_le hp1)]
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact (add_le_add le_rfl ih).trans (add_rpow_le_rpow_add _ _ hp1)
-
-/-- **The finite `ℓ_p` sums decrease in `p`**:
-`(∑_{i ∈ s} f_i^q)^(1/q) ≤ (∑_{i ∈ s} f_i^p)^(1/p)` for `0 < p ≤ q`, every finite set `s` and every
-family `f` in `[0, ∞]`. Write `f_i^q = (f_i^p)^(q/p)` with `q/p ≥ 1` and apply
-`ENNReal.sum_rpow_le_rpow_sum`; this is the finite form of Mathlib's `ENNReal.rpow_add_rpow_le`. -/
-theorem rpow_sum_rpow_le (s : Finset ι) (f : ι → ℝ≥0∞) {p q : ℝ} (hp_pos : 0 < p) (hpq : p ≤ q) :
-    (∑ i ∈ s, f i ^ q) ^ (1 / q) ≤ (∑ i ∈ s, f i ^ p) ^ (1 / p) := by
-  have hq_pos : 0 < q := hp_pos.trans_le hpq
-  have h_rpow : ∀ i ∈ s, f i ^ q = (f i ^ p) ^ (q / p) := fun i _ => by
-    rw [← ENNReal.rpow_mul, mul_div_cancel₀ _ hp_pos.ne']
-  have h_sum : ∑ i ∈ s, (f i ^ p) ^ (q / p) ≤ (∑ i ∈ s, f i ^ p) ^ (q / p) :=
-    sum_rpow_le_rpow_sum s (fun i => f i ^ p) ((one_le_div hp_pos).2 hpq)
-  rw [Finset.sum_congr rfl h_rpow]
-  calc (∑ i ∈ s, (f i ^ p) ^ (q / p)) ^ (1 / q)
-      ≤ ((∑ i ∈ s, f i ^ p) ^ (q / p)) ^ (1 / q) := rpow_le_rpow h_sum (by positivity)
-    _ = (∑ i ∈ s, f i ^ p) ^ (1 / p) := by
-        rw [← ENNReal.rpow_mul]
-        congr 1
-        field_simp
-
-/-- **Subadditivity of `x ↦ x^p` for `0 < p ≤ 1`**: `(∑_{i ∈ s} f_i)^p ≤ ∑_{i ∈ s} f_i^p` for every
-finite set `s` and every family `f` in `[0, ∞]` (Mathlib's `Finset.le_sum_of_subadditive` for the
-case of two terms, `ENNReal.rpow_add_le_add_rpow`). -/
-theorem rpow_sum_le_sum_rpow (s : Finset ι) (f : ι → ℝ≥0∞) {p : ℝ} (hp_pos : 0 < p)
-    (hp1 : p ≤ 1) : (∑ i ∈ s, f i) ^ p ≤ ∑ i ∈ s, f i ^ p :=
-  Finset.le_sum_of_subadditive (fun x : ℝ≥0∞ => x ^ p) (zero_rpow_of_pos hp_pos).le
-    (fun x y => rpow_add_le_add_rpow x y hp_pos.le hp1) s f
 
 /-- **Subadditivity of `x ↦ x^p` for series**, `0 < p ≤ 1`: `(∑_i f_i)^p ≤ ∑_i f_i^p` for every
 family `f` in `[0, ∞]`. A series is the supremum of its finite partial sums
@@ -1129,16 +1092,6 @@ theorem rpow_mul_rpow_ne_top {a b : ℝ≥0∞} (ha0 : a ≠ 0) (ha : a ≠ ∞)
 
 /-! ### The constant of the quasi-triangle inequality -/
 
-/-- Mathlib's constant `LpAddConst q` of the quasi-triangle inequality is at least `1`: it is `1`
-outside `(0, 1)` and `2^(1/q - 1)` with `1/q - 1 > 0` inside. -/
-theorem one_le_LpAddConst (q : ℝ≥0∞) : 1 ≤ LpAddConst q := by
-  rw [LpAddConst]
-  split_ifs with h
-  · refine one_le_two_rpow ?_
-    rw [one_div, sub_nonneg, ← ENNReal.toReal_inv, ← ENNReal.toReal_one]
-    exact ENNReal.toReal_mono (by simpa using h.1.ne') (ENNReal.one_le_inv.2 h.2.le)
-  · exact le_rfl
-
 /-- **`2^(1/q)` and the constant of the quasi-triangle inequality**: `2^(1/q) ≤ 2 C_q` for every
 `q`, with Mathlib's constant `C_q = LpAddConst q` (and `1/0 = 1/∞ = 0` for the real value of
 `q`). For `0 < q < 1` both sides are equal, since `C_q = 2^(1/q - 1)`; otherwise `C_q = 1` and
@@ -1259,7 +1212,8 @@ theorem eLpNorm_iSup_of_directed {β : Type*} [Countable β] {F : β → α → 
 measurable, then `‖g_i‖_p = ∞` and so is the right side. Otherwise the series is the supremum of
 its finite partial sums, and this follows from Mathlib's finite version `eLpNorm_sum_le` by
 monotone convergence (`MeasureTheory.eLpNorm_iSup_of_directed`). -/
-theorem eLpNorm_tsum_le {ι : Type*} [Countable ι] {g : ι → α → ℝ≥0∞} {p : ℝ≥0∞} (hp1 : 1 ≤ p) :
+theorem eLpNorm_tsum_le_of_one_le {ι : Type*} [Countable ι] {g : ι → α → ℝ≥0∞} {p : ℝ≥0∞}
+    (hp1 : 1 ≤ p) :
     eLpNorm (fun x => ∑' i, g i x) p μ ≤ ∑' i, eLpNorm (g i) p μ := by
   by_cases hg : ∀ i, AEMeasurable (g i) μ
   swap

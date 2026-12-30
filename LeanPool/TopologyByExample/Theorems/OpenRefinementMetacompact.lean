@@ -43,7 +43,7 @@ theorem metacompactSpace_of_refinement_on_open_part
     (preimage e '' U) (by
       rintro _ ⟨u, hu, rfl⟩
       exact @IsOpen.preimage D X _ t' e
-        (@continuous_subtype_val X t' (fun x ↦ x ∈ D)) u (hUo u hu)) (by
+        (@continuous_subtypeVal X t' (fun x ↦ x ∈ D)) u (hUo u hu)) (by
       apply eq_univ_of_forall
       intro x
       obtain ⟨u, hu, hxu⟩ := mem_sUnion.mp (hU ▸ mem_univ (e x))

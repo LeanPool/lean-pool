@@ -499,8 +499,8 @@ lemma pass_aux (hc : c ∈ M) (C : Dsk c D r A P h) {W T : Set ℂ} (hW : W ⊆ 
           (fun h => ⟨AD hw.1, h⟩) fun h => ⟨AD hw.1, h⟩)
       (by
         have : ((↑) ⁻¹' (A ∩ r ⁻¹' Wᶜ) : Set Y) = (↑) ⁻¹' A := by ext w; exact ⟨fun h => h.1,
-            fun h => ⟨h, w.2.2⟩⟩
-        rw [this]; exact C.cpt.isClosed.preimage continuous_subtype_val)
+            fun h => ⟨h, w.property.2⟩⟩
+        rw [this]; exact C.cpt.isClosed.preimage continuous_subtypeVal)
       αc (fun τ hτ => ⟨αD hτ, αW τ hτ⟩)
       ⟨⟨hs, αW s ⟨le_rfl, hst.le⟩⟩, αD ⟨le_rfl, hst.le⟩, h1⟩
       ⟨⟨ht, αW t ⟨hst.le, le_rfl⟩⟩, αD ⟨hst.le, le_rfl⟩, h2⟩

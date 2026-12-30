@@ -40,7 +40,7 @@ private theorem sgp_mono {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f :
 constants.** -/
 theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) {B : ℝ}
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) {B : ℝ}
     (hB : 0 ≤ B) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
@@ -54,9 +54,9 @@ theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
             structureGroupMap (gammaFullParam N κ C' (ξ' ω) y x) (basis i) j‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * ((max ε ε') ^ θ + |s - s'|) * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ i - homogeneity κ j + κbar)) ^ q := by
-  have hk0 : 0 < κ.1 := κ.2.1
-  have hk1 : κ.1 < 1 / 16 := κ.2.2
-  have hθκ' : θ ≤ κ.1 := by linarith
+  have hk0 : 0 < κ.val := κ.property.1
+  have hk1 : κ.val < 1 / 16 := κ.property.2
+  have hθκ' : θ ≤ κ.val := by linarith
   have hq2 : 1 ≤ 2 * q := by omega
   obtain ⟨C1, hC1, h1⟩ := gammaFull_cPsi_sub_lintegral_le N hρ hρ' hκb0 hθ hθκ hq (κ := κ)
   obtain ⟨Cg, hCg, hg⟩ := gammaFull_cPsiGrad_sub_lintegral_le N hρ hρ' hκb0 hθ hθκ hq (κ := κ)
@@ -75,7 +75,7 @@ theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
   intro Ω _ P W ε ε' ξ ξ' C C' s s' hs hs' hW hε hε' hξ hξ' hC hC' hgr hgr' i j hi hj x y
   have := hW.isProbabilityMeasure
   have hd0 := parabolicSemigroup.scaleDist_nonneg y x
-  have he : 0 < 1 / 2 - 3 * κ.1 + κbar := by linarith
+  have he : 0 < 1 / 2 - 3 * κ.val + κbar := by linarith
   have hM0 : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
   have hM : 0 ≤ (max ε ε') ^ θ + |s - s'| := add_nonneg hM0 (abs_nonneg _)
   have hle : (max ε ε') ^ θ ≤ (max ε ε') ^ θ + |s - s'| := le_add_of_nonneg_right (abs_nonneg _)
@@ -89,7 +89,7 @@ theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
   · obtain ⟨hn, hf⟩ := h3 hs hs' hW hε hε' hξ hξ' hC hC' hgr hgr' x y
     have := gammaFull_gap_of_near (P := P) (q := q) (M := (max ε ε') ^ θ + |s - s'|)
       (t := parabolicSemigroup.scaleDist y x) (d := parabolicSemigroup.scaleDist y x)
-      (e := 1 / 2 - 3 * κ.1 + κbar) (f := fun ω => (gammaFullParam N κ C (ξ ω) y x).cPsiCube -
+      (e := 1 / 2 - 3 * κ.val + κbar) (f := fun ω => (gammaFullParam N κ C (ξ ω) y x).cPsiCube -
         (gammaFullParam N κ C' (ξ' ω) y x).cPsiCube) hA hA' hM he.le le_rfl hd0 hn hf
     exact this
   · obtain ⟨hn, hf⟩ := h4 hs hs' hW hε hε' hξ hξ' hC hC' hgr hgr' x y
@@ -98,7 +98,7 @@ theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
     have hsum : ∀ (hd1 : parabolicSemigroup.scaleDist y x ≤ 1), ∫⁻ ω,
         ‖(gammaFullParam N κ C (ξ ω) y x).cPsiCube + (gammaFullParam N κ C' (ξ' ω) y x).cPsiCube‖ₑ ^
           (2 * q) ∂P ≤ ENNReal.ofReal ((E1 + E2) * parabolicSemigroup.scaleDist y x ^
-            (1 / 2 - 3 * κ.1 + κbar)) ^ (2 * q) := fun hd1 => by
+            (1 / 2 - 3 * κ.val + κbar)) ^ (2 * q) := fun hd1 => by
       have := lintegral_enorm_pow_add_le hq2 hU.aestronglyMeasurable hU'.aestronglyMeasurable
         (gn hd1) (gn' hd1) (mul_nonneg hE1 (Real.rpow_nonneg hd0 _))
         (mul_nonneg hE2 (Real.rpow_nonneg hd0 _))
@@ -111,7 +111,7 @@ theorem gammaFull_entryShift_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
     have hprod := gammaFull_prod_gap (P := P) (q := q) (hU.sub hU').aemeasurable
       (hU.add hU').aemeasurable (A := F) (A' := F') (B := E1 + E2) (B' := E1' + E2')
       (M := (max ε ε') ^ θ + |s - s'|) (d := parabolicSemigroup.scaleDist y x)
-      (e := 1 / 2 - 3 * κ.1 + κbar) (e' := 1 - 6 * κ.1 + κbar) hF hF' (add_nonneg hE1 hE2) hM
+      (e := 1 / 2 - 3 * κ.val + κbar) (e' := 1 - 6 * κ.val + κbar) hF hF' (add_nonneg hE1 hE2) hM
       hd0 he (by linarith) (by linarith) hn hf hsum hfar
     have e : ∀ ω, ((gammaFullParam N κ C (ξ ω) y x).cPsiCube -
         (gammaFullParam N κ C' (ξ' ω) y x).cPsiCube) *

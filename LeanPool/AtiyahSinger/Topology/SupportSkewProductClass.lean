@@ -227,7 +227,7 @@ private theorem homotopic_of_cylinder_map
     (endpoint : ∀ z, E z →ₗ[ℂ] F z)
     (hend : ∀ z : (b.controlᶜ : Set Z),
       (b.boundary.linearEquiv z).toLinearMap = endpoint z.val) :
-    let i : C((Kᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C((Kᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
     ∀ (R : Hom ((Prod.snd : I × (Kᶜ : Set Z) → _) *ᵖ (i *ᵖ E))
           ((Prod.snd : I × (Kᶜ : Set Z) → _) *ᵖ (i *ᵖ F))),
       (∀ z, Function.Bijective (R.linearMap z)) →
@@ -308,7 +308,7 @@ theorem SupportBundleTriple.compactSupportClass_externalProduct_of_skew
   have hK : IsCompact K := hL.prod hM
   have hkK : k.control ⊆ K := fun z hz ↦
     ⟨hUL (haU (hkcontrol hz).1), hVM (hbV (hkcontrol hz).2)⟩
-  let inc : C((Kᶜ : Set (X × Y)), X × Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C((Kᶜ : Set (X × Y)), X × Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hfamilyBij (z : I × (Kᶜ : Set (X × Y))) :
       Function.Bijective (family.linearMap (z.1, inc z.2)) := by
     have hpositive : 0 < q (z.1, z.2.val.1) + q' (z.1, z.2.val.2) := by

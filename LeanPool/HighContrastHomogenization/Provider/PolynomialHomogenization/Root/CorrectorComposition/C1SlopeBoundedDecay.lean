@@ -138,32 +138,24 @@ private theorem slope_norm_le_twice_base_energy_of_projection
 
 /-- A scalar-identity cube solution admits one infinite-corrector slope which
 works simultaneously on every intermediate centered cube. -/
-theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope
-    (d : ℕ) [NeZero d] (s eta : ℝ)
+theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope (d : ℕ) [NeZero d] (s eta : ℝ)
     (hs : 0 < s) (hs_lt : s < 1 / 2)
     (hetaHalf : 1 / 2 ≤ eta) (heta1 : eta < 1) :
     ∃ C Cslope c : ℝ, 0 < C ∧ 0 < Cslope ∧ c ∈ Set.Ioo (0 : ℝ) 1 ∧
-      ∀ (a : Book.Ch02.TriadicCoeffFamily d) (delta : ℝ) (n0 : ℤ),
-        delta ∈ Set.Ioc (0 : ℝ) c →
+      ∀ (a : Book.Ch02.TriadicCoeffFamily d) (delta : ℝ) (n0 : ℤ), delta ∈ Set.Ioc (0 : ℝ) c →
         ScalarIdentityGoodTail a s delta n0 →
         ∀ (_hCauchy : FiniteAffineCorrectionLocalCauchy a)
           (Phi : Vec d → NormalizedLocalH1Carrier d),
           IsFiniteAffineCorrectionJointLocalEquation a Phi →
           ∀ (n m : ℕ), n0 ≤ (n : ℤ) → n + 2 ≤ m →
-            ∀ u : Book.Ch03.CubeSolution (originCube d (m : ℤ)) a,
-              ∃ e : Vec d,
-                euclideanNorm e ≤ Cslope *
-                  Book.Ch03.h1EnergyNormOnCube
+            ∀ u : Book.Ch03.CubeSolution (originCube d (m : ℤ)) a, ∃ e : Vec d,
+                euclideanNorm e ≤ Cslope * Book.Ch03.h1EnergyNormOnCube
                     (originCube d (m : ℤ)) a u.toH1 ∧
                 ∀ q : ℕ, q ∈ Finset.Icc n m →
-                weightedGradNorm
-                    (a.coeffOn (originCube d (q : ℤ))).toCoeffField
+                weightedGradNorm (a.coeffOn (originCube d (q : ℤ))).toCoeffField
                     (openCubeSet (originCube d (q : ℤ)))
-                    (fun x ↦ u.toH1.grad x -
-                      (e + (Phi e).globalGradientRepresentative x)) ≤
-                  ENNReal.ofReal
-                      (C * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) *
-                    weightedGradNorm
+                    (fun x ↦ u.toH1.grad x - (e + (Phi e).globalGradientRepresentative x)) ≤
+                  ENNReal.ofReal (C * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) * weightedGradNorm
                       (a.coeffOn (originCube d (m : ℤ))).toCoeffField
                       (openCubeSet (originCube d (m : ℤ))) u.toH1.grad := by
   obtain ⟨Cfix, cFix, hCfix, hcFix, hfixed⟩ :=
@@ -245,9 +237,7 @@ theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope
         (a.coeffOn (originCube d (q : ℤ))).toCoeffField
         (openCubeSet (originCube d (q : ℤ)))
         (fun x ↦ uQ.grad x - finiteQ.grad x) ≤
-      ENNReal.ofReal
-          (Cfix * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) *
-        weightedGradNorm
+      ENNReal.ofReal (Cfix * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) * weightedGradNorm
           (a.coeffOn (originCube d (m : ℤ))).toCoeffField
           (openCubeSet (originCube d (m : ℤ))) u.toH1.grad :=
     hfixedQ.trans (mul_le_mul_of_nonneg_left hexcessOuter bot_le)
@@ -279,9 +269,7 @@ theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope
         (a.coeffOn (originCube d (q : ℤ))).toCoeffField
         (openCubeSet (originCube d (q : ℤ)))
         (fun x ↦ jointQ.grad x - finiteQ.grad x) ≤
-      ENNReal.ofReal
-        (Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ)) *
-          euclideanNorm e) := by
+      ENNReal.ofReal (Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ)) * euclideanNorm e) := by
     refine (weightedGradNorm_congr_ae _ _ ?_).trans_le habsRaw
     filter_upwards [hjointField] with x hx
     rw [hx, hfiniteField]
@@ -289,18 +277,14 @@ theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope
         (a.coeffOn (originCube d (q : ℤ))).toCoeffField
         (openCubeSet (originCube d (q : ℤ)))
         (fun x ↦ finiteQ.grad x - jointQ.grad x) ≤
-      ENNReal.ofReal
-        (Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ)) *
-          euclideanNorm e) := by
+      ENNReal.ofReal (Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ)) * euclideanNorm e) := by
     rw [weightedGradNorm_sub_comm_h1 a (q : ℤ) finiteQ jointQ]
     exact habsQ
   have hreverseEnergy : weightedGradNorm
         (a.coeffOn (originCube d (q : ℤ))).toCoeffField
         (openCubeSet (originCube d (q : ℤ)))
         (fun x ↦ finiteQ.grad x - jointQ.grad x) ≤
-      ENNReal.ofReal
-          (2 * K * Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) *
-        weightedGradNorm
+      ENNReal.ofReal (2 * K * Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) * weightedGradNorm
           (a.coeffOn (originCube d (m : ℤ))).toCoeffField
           (openCubeSet (originCube d (m : ℤ))) u.toH1.grad :=
     comparison_error_le_energy_of_slope_bound a m q u finiteQ jointQ
@@ -328,18 +312,14 @@ theorem exists_scalarIdentityInfiniteCorrectorC1ConstantsWithSlope
           (a.coeffOn (originCube d (q : ℤ))).toCoeffField
           (openCubeSet (originCube d (q : ℤ)))
           (fun x ↦ finiteQ.grad x - jointQ.grad x) := htri
-    _ ≤ (ENNReal.ofReal
-          (Cfix * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) +
-        ENNReal.ofReal
+    _ ≤ (ENNReal.ofReal (Cfix * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) + ENNReal.ofReal
           (2 * K * Cabs * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ)))) *
         weightedGradNorm
           (a.coeffOn (originCube d (m : ℤ))).toCoeffField
           (openCubeSet (originCube d (m : ℤ))) u.toH1.grad := by
       rw [add_mul]
       exact add_le_add hfixedEnergy hreverseEnergy
-    _ = ENNReal.ofReal
-          (C * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) *
-        weightedGradNorm
+    _ = ENNReal.ofReal (C * Real.rpow 3 (-eta * ((m - q : ℕ) : ℝ))) * weightedGradNorm
           (a.coeffOn (originCube d (m : ℤ))).toCoeffField
           (openCubeSet (originCube d (m : ℤ))) u.toH1.grad := by
       congr 1

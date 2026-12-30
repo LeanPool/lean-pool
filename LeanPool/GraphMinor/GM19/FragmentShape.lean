@@ -147,7 +147,7 @@ theorem isPreconnected_of_line {T : Type} [TopologicalSpace T] {L : Set T} {a b 
 theorem ends_of_line {T : Type} [TopologicalSpace T] {L : Set T} {a b : T}
   (hl : IsLineWithEnds L a b) : a ∈ L ∧ b ∈ L ∧ a ≠ b := by
   obtain ⟨f, h0, h1⟩ := hl
-  refine ⟨h0 ▸ (f 0).2, h1 ▸ (f 1).2, fun h ↦ ?_⟩
+  refine ⟨h0 ▸ (f 0).property, h1 ▸ (f 1).property, fun h ↦ ?_⟩
   have : (0 : unitInterval) = 1 := f.injective (Subtype.ext (h0.trans (h.trans h1.symm)))
   exact zero_ne_one this
 

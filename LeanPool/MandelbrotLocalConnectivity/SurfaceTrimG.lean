@@ -212,12 +212,12 @@ end Comps
 open scoped Classical in
 /-- the disk that contains `w` -/
 def diskAt (R : Frame F x₀ K n) (w : ℂ) : Option R.Disk :=
-  if h : ∃ Y : R.Disk, w ∈ Y.1.2 then some h.choose else none
+  if h : ∃ Y : R.Disk, w ∈ Y.val.2 then some h.choose else none
 
 omit [NeZero p] in
-lemma diskAt_eq {w : ℂ} {Y : R.Disk} (h1 : w ∈ Y.1.2) : diskAt R w = some Y := by
+lemma diskAt_eq {w : ℂ} {Y : R.Disk} (h1 : w ∈ Y.val.2) : diskAt R w = some Y := by
   classical
-  have h2 : ∃ Y : R.Disk, w ∈ Y.1.2 := ⟨Y, h1⟩
+  have h2 : ∃ Y : R.Disk, w ∈ Y.val.2 := ⟨Y, h1⟩
   rw [diskAt, dite_eq_left h2]; exact congrArg some (disk_unique h2.choose_spec h1)
 
 namespace SegData
@@ -227,7 +227,7 @@ open scoped Classical in
 /-- final disk of a class -/
 def sTgt (s : R.Disk × Option (Set ℂ)) : Option R.Disk :=
   s.2.bind fun O =>
-    if h : ∃ z ∈ O, z ∈ Pre h K P t s.1.1.1 then diskAt R (Z.Q s.1 h.choose) else none
+    if h : ∃ z ∈ O, z ∈ Pre h K P t s.1.val.1 then diskAt R (Z.Q s.1 h.choose) else none
 
 open scoped Classical in
 /--
@@ -238,7 +238,7 @@ def proj (s : R.Disk × Option (Set ℂ)) : Option (Fin D.m × Bool) :=
   s.2.bind fun O =>
     if h :
         ∃ α,
-          D.src α = s.1.1.1 ∧
+          D.src α = s.1.val.1 ∧
             ∃ m : ℤ, O = orb (Z.k s.1) ((fun z : ℂ => z + m) '' CC E t α) then
       some h.choose
     else none
@@ -251,22 +251,22 @@ variable (T : Strips R U h P) (H : Fine R hn U h P t₀ η t)
 include T H
 
 omit T H in
-lemma period' (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.1.1)) (m : ℤ) :
+lemma period' (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.val.1)) (m : ℤ) :
     Z.Q Y (z + Z.k Y * m) = Z.Q Y z :=
   Z.period Y m z hz
 
 /-- `Q` maps a component into one disk -/
-lemma Q_comp {Y Y' : R.Disk} {z w : ℂ} (hz : z ∈ Pre h K P t Y.1.1)
-    (hw : w ∈ Cmp h K P t Y.1.1 z) (h1 : Z.Q Y z ∈ Y'.1.2) : Z.Q Y w ∈ Y'.1.2 :=
+lemma Q_comp {Y Y' : R.Disk} {z w : ℂ} (hz : z ∈ Pre h K P t Y.val.1)
+    (hw : w ∈ Cmp h K P t Y.val.1 z) (h1 : Z.Q Y z ∈ Y'.val.2) : Z.Q Y w ∈ Y'.val.2 :=
   by
-  have hsub : Cmp h K P t Y.1.1 z ⊆ Pre h K P t Y.1.1 := connectedComponentIn_subset _ _
+  have hsub : Cmp h K P t Y.val.1 z ⊆ Pre h K P t Y.val.1 := connectedComponentIn_subset _ _
   have h2t : 2 * t ≤ t₀ := by linarith [H.le_η, H.η_le, H.pos]
   have hWs : ∀ j, Vt K P (2 * t) j ⊆ R.W j := fun j =>
     (Strips.Vt_mono h2t j).trans ((H.thin.sub j).trans inter_subset_left)
   have hVo : ∀ j, IsOpen (Vt K P (2 * t) j) := fun j =>
     (T.cov j).collar.nhd _ (by linarith [H.pos]) (by linarith [H.thin.lt j])
   obtain ⟨j, hj⟩ := hz.2
-  have h3 : P Y.1.1 '' Cmp h K P t Y.1.1 z ⊆ Vt K P (2 * t) j :=
+  have h3 : P Y.val.1 '' Cmp h K P t Y.val.1 z ⊆ Vt K P (2 * t) j :=
     by
     refine
       IsPreconnected.subset_left_of_subset_union (v :=
@@ -275,13 +275,13 @@ lemma Q_comp {Y Y' : R.Disk} {z w : ℂ} (hz : z ∈ Pre h K P t Y.1.1)
         (isPreconnected_connectedComponentIn.image _
           ((T.cov _).holo.continuousOn.mono fun u hu => (hsub hu).1))
     · refine
-        disjoint_iUnion_right.2 fun j' => (R.nbds.disj j j' j'.2.symm).mono (hWs _) (hWs _)
+        disjoint_iUnion_right.2 fun j' => (R.nbds.disj j j' j'.property.symm).mono (hWs _) (hWs _)
     · rintro _ ⟨u, hu, rfl⟩
       obtain ⟨j', hj'⟩ := (hsub hu).2
       by_cases h4 : j' = j
       · exact .inl (h4 ▸ hj')
       · exact .inr (mem_iUnion.2 ⟨⟨j', h4⟩, hj'⟩)
-  have h4 : Y'.1.1 = j := by
+  have h4 : Y'.val.1 = j := by
     by_contra hne
     have h5 := disk_over Y' h1
     rw [Z.g_Q Y z hz.1] at h5
@@ -295,15 +295,15 @@ lemma Q_comp {Y Y' : R.Disk} {z w : ℂ} (hz : z ∈ Pre h K P t Y.1.1)
   rw [mem_preimage, Z.g_Q Y u (hsub hu).1]; exact hWs j (h3 ⟨u, hu, rfl⟩)
 
 /-- **The final disk of a class**, for all classes. -/
-lemma sTgt_orb {Y Y' : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.1.1)
-    (h1 : Z.Q Y z ∈ Y'.1.2) :
-    Z.sTgt (Y, some (orb (Z.k Y) (Cmp h K P t Y.1.1 z))) = some Y' :=
+lemma sTgt_orb {Y Y' : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.val.1)
+    (h1 : Z.Q Y z ∈ Y'.val.2) :
+    Z.sTgt (Y, some (orb (Z.k Y) (Cmp h K P t Y.val.1 z))) = some Y' :=
   by
   classical
-  have h2 : ∃ w ∈ orb (Z.k Y) (Cmp h K P t Y.1.1 z), w ∈ Pre h K P t Y.1.1 :=
+  have h2 : ∃ w ∈ orb (Z.k Y) (Cmp h K P t Y.val.1 z), w ∈ Pre h K P t Y.val.1 :=
     ⟨z, ⟨0, by simpa using mem_connectedComponentIn hz⟩, hz⟩
   change
-    (if h : ∃ w ∈ orb (Z.k Y) (Cmp h K P t Y.1.1 z), w ∈ Pre h K P t Y.1.1 then
+    (if h : ∃ w ∈ orb (Z.k Y) (Cmp h K P t Y.val.1 z), w ∈ Pre h K P t Y.val.1 then
         diskAt R (Z.Q Y h.choose)
       else none) =
       _
@@ -314,8 +314,8 @@ lemma sTgt_orb {Y Y' : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.1.1)
 
 omit T in
 /-- every point over the thin disks is in a disk -/
-lemma exists_disk {Y : R.Disk} {z : ℂ} {j : ZMod p} (hz : z ∈ S (h Y.1.1))
-    (hj : P Y.1.1 z ∈ Vt K P (2 * t) j) : ∃ Y' : R.Disk, Y'.1.1 = j ∧ Z.Q Y z ∈ Y'.1.2 :=
+lemma exists_disk {Y : R.Disk} {z : ℂ} {j : ZMod p} (hz : z ∈ S (h Y.val.1))
+    (hj : P Y.val.1 z ∈ Vt K P (2 * t) j) : ∃ Y' : R.Disk, Y'.val.1 = j ∧ Z.Q Y z ∈ Y'.val.2 :=
   by
   have h2 : F^[n] (Z.Q Y z) ∈ R.W j := by
     rw [Z.g_Q Y z hz]; exact ((H.thin.sub j) (Strips.Vt_mono (by linarith [H.le_η, H.η_le, H.pos])
@@ -325,7 +325,7 @@ lemma exists_disk {Y : R.Disk} {z : ℂ} {j : ZMod p} (hz : z ∈ S (h Y.1.1))
 omit T H in
 lemma proj_spec {s : R.Disk × Option (Set ℂ)} {α : Fin D.m × Bool}
     (h1 : Z.proj s = some α) :
-    D.src α = s.1.1.1 ∧
+    D.src α = s.1.val.1 ∧
       ∃ m : ℤ, s.2 = some (orb (Z.k s.1) ((fun z : ℂ => z + m) '' CC E t α)) :=
   by
   classical
@@ -334,14 +334,14 @@ lemma proj_spec {s : R.Disk × Option (Set ℂ)} {α : Fin D.m × Bool}
   have h2 :
     (if h :
           ∃ α,
-            D.src α = Y.1.1 ∧
+            D.src α = Y.val.1 ∧
               ∃ m : ℤ, O = orb (Z.k Y) ((fun z : ℂ => z + m) '' CC E t α) then
         some h.choose
       else none) =
       some α :=
     h1
   by_cases h3 :
-    ∃ α, D.src α = Y.1.1 ∧ ∃ m : ℤ, O = orb (Z.k Y) ((fun z : ℂ => z + m) '' CC E t α)
+    ∃ α, D.src α = Y.val.1 ∧ ∃ m : ℤ, O = orb (Z.k Y) ((fun z : ℂ => z + m) '' CC E t α)
   · rw [dite_eq_left h3] at h2
     obtain rfl := Option.some.inj h2
     obtain ⟨h4, m, h5⟩ := h3.choose_spec
@@ -365,15 +365,15 @@ lemma Cmp_CC_add {α : Fin D.m × Bool} {i : ZMod p} (hs : D.src α = i) {z : �
     simpa using Cmp_add_sub T h1 m hu
 
 /-- A component that is a translate of `CC α` projects to `α`. -/
-lemma proj_eq {Y : R.Disk} {α : Fin D.m × Bool} (hs : D.src α = Y.1.1) {z : ℂ} {m : ℤ}
+lemma proj_eq {Y : R.Disk} {α : Fin D.m × Bool} (hs : D.src α = Y.val.1) {z : ℂ} {m : ℤ}
     (hz : z - m ∈ CC E t α) :
-    Z.proj (Y, some (orb (Z.k Y) (Cmp h K P t Y.1.1 z))) = some α :=
+    Z.proj (Y, some (orb (Z.k Y) (Cmp h K P t Y.val.1 z))) = some α :=
   by
   classical
   rw [Cmp_CC_add T H (E := E) hs hz]
   have h3 :
     ∃ β,
-      D.src β = Y.1.1 ∧
+      D.src β = Y.val.1 ∧
         ∃ m' : ℤ,
           orb (Z.k Y) ((fun z => z + (m : ℂ)) '' CC E t α) =
             orb (Z.k Y) ((fun z => z + (m' : ℂ)) '' CC E t β) :=
@@ -381,7 +381,7 @@ lemma proj_eq {Y : R.Disk} {α : Fin D.m × Bool} (hs : D.src α = Y.1.1) {z : �
   change
     (if h :
           ∃ β,
-            D.src β = Y.1.1 ∧
+            D.src β = Y.val.1 ∧
               ∃ m' : ℤ,
                 orb (Z.k Y) ((fun z => z + (m : ℂ)) '' CC E t α) =
                   orb (Z.k Y) ((fun z => z + (m' : ℂ)) '' CC E t β) then
@@ -404,13 +404,13 @@ lemma proj_eq {Y : R.Disk} {α : Fin D.m × Bool} (hs : D.src α = Y.1.1) {z : �
 
 omit T H in
 /-- the point of a class with projection `α` -/
-lemma proj_point {Y : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.1.1) {α : Fin D.m × Bool}
-    (h1 : Z.proj (Y, some (orb (Z.k Y) (Cmp h K P t Y.1.1 z))) = some α) :
-    D.src α = Y.1.1 ∧ ∃ m : ℤ, z - m ∈ CC E t α :=
+lemma proj_point {Y : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.val.1) {α : Fin D.m × Bool}
+    (h1 : Z.proj (Y, some (orb (Z.k Y) (Cmp h K P t Y.val.1 z))) = some α) :
+    D.src α = Y.val.1 ∧ ∃ m : ℤ, z - m ∈ CC E t α :=
   by
   obtain ⟨h2, m, h3⟩ := Z.proj_spec h1
   refine ⟨h2, ?_⟩
-  have h4 : z ∈ orb (Z.k Y) (Cmp h K P t Y.1.1 z) :=
+  have h4 : z ∈ orb (Z.k Y) (Cmp h K P t Y.val.1 z) :=
     ⟨0, by simpa using mem_connectedComponentIn hz⟩
   rw [Option.some.inj h3] at h4
   obtain ⟨l, u, hu, h5⟩ := h4
@@ -423,11 +423,11 @@ lemma proj_point {Y : R.Disk} {z : ℂ} (hz : z ∈ Pre h K P t Y.1.1) {α : Fin
 
 omit T H in
 lemma proj_src {s : R.Disk × Option (Set ℂ)} {α : Fin D.m × Bool} (h1 : Z.proj s = some α) :
-    D.src α = s.1.1.1 :=
+    D.src α = s.1.val.1 :=
   (Z.proj_spec h1).1
 
 lemma proj_tgt {s : R.Disk × Option (Set ℂ)} {α : Fin D.m × Bool} (h1 : Z.proj s = some α) :
-    ∃ Y, Z.sTgt s = some Y ∧ Y.1.1 = D.tgt α :=
+    ∃ Y, Z.sTgt s = some Y ∧ Y.val.1 = D.tgt α :=
   by
   obtain ⟨h2, m, h3⟩ := Z.proj_spec h1
   obtain ⟨Y, o⟩ := s
@@ -437,8 +437,8 @@ lemma proj_tgt {s : R.Disk × Option (Set ℂ)} {α : Fin D.m × Bool} (h1 : Z.p
       by simp; linarith⟩
   have h5 := S2 H (D.tgt α) h4
   have h6 : E.M α (t * I) + m - m ∈ CC E t α := by simpa using ⟨_, h4, rfl⟩
-  have h7 : E.M α (t * I) + m ∈ S (h Y.1.1) := h2 ▸ add_S (E.M_mem α h5) m
-  have h8 : P Y.1.1 (E.M α (t * I) + m) ∈ Vt K P (2 * t) (D.tgt α) := by
+  have h7 : E.M α (t * I) + m ∈ S (h Y.val.1) := h2 ▸ add_S (E.M_mem α h5) m
+  have h8 : P Y.val.1 (E.M α (t * I) + m) ∈ Vt K P (2 * t) (D.tgt α) := by
     rw [T.P_int _ (h2 ▸ E.M_mem α h5), ← h2, E.P_M α h5]; exact .inr ⟨_, h4, rfl⟩
   obtain ⟨Y', h9, h10⟩ := Z.exists_disk H h7 h8
   exact
@@ -494,12 +494,12 @@ variable {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {i : ℕ} (hi : i < Z.N ℓ
 include hℓ hi
 
 omit T in
-lemma end_Pre (h1 : (Z.tgt ℓ i).isSome) : Z.lift ℓ i (Z.d ℓ i) ∈ Pre h K P t (Z.src ℓ i).1.1 := by
+lemma end_Pre (h1 : (Z.tgt ℓ i).isSome) : Z.lift ℓ i (Z.d ℓ i) ∈ Pre h K P t (Z.src ℓ i).val.1 := by
   obtain ⟨Y, hY⟩ := Option.isSome_iff_exists.1 h1
   have h2 := Z.tgt_mem ℓ hℓ i hi Y hY
   have h3 := Z.lift_on ℓ hℓ i hi
   have h4 := h3.mem _ (Z.J_end ℓ hℓ i hi h1)
-  refine ⟨h4, Y.1.1, ?_⟩
+  refine ⟨h4, Y.val.1, ?_⟩
   rw [← Z.g_Q _ _ h4, h3.eq _ (Z.J_end ℓ hℓ i hi h1)]
   exact Strips.Vc_sub_Vt (by linarith [H.pos]) _ h2.2
 
@@ -513,7 +513,7 @@ lemma sTgt_cls : Z.sTgt (Z.cls ℓ i) = Z.tgt ℓ i :=
       Z.cls ℓ i =
         (Z.src ℓ i,
           some
-            (orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
+            (orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
       by rw [cls, h1]; rfl
     rw [h4]
     refine Z.sTgt_orb T H (Z.end_Pre H hℓ hi h2) ?_

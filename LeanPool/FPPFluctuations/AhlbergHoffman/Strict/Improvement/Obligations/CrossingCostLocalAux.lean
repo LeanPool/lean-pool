@@ -134,7 +134,7 @@ reindexing (in either order
 of the occurrences). -/
 theorem forwardExcess_shift {p q : ParametrizedWalk} {ω ω' : Config} {A B : ℝ} {κ : ℤ}
     (h : WindowAgree p q ω ω' A B κ) (hh : Plane →L[ℝ] ℝ) (m : ℕ+) {a b : ℝ}
-    (ha : A ≤ p.1.2 a ∧ p.1.2 a < B) (hb : A ≤ p.1.2 b ∧ p.1.2 b < B) :
+    (ha : A ≤ p.val.2 a ∧ p.val.2 a < B) (hb : A ≤ p.val.2 b ∧ p.val.2 b < B) :
     forwardExcess hh m ω' q (a + κ) (b + κ) = forwardExcess hh m ω p a b := by
   have ha1 : cutParameter p A ≤ a := (cutParameter_le_iff p A a).mpr ha.1
   have hb1 : cutParameter p A ≤ b := (cutParameter_le_iff p A b).mpr hb.1
@@ -182,8 +182,8 @@ theorem correctedCost_shift (π : RoadPair P g n) (c : RoadCopy Λ) {lo hi : ℝ
     (hR : ∀ i : ℤ, ⌊lo⌋ ≤ i → i ≤ ⌊hi⌋ + 1 → gaugeWindow g n c i ⊆ R) (x y : World π.U Λ) {κ : ℤ}
     (hκ : WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld R x y)) x.1 (mergeWorld R x y).1
       (lo - 1) (hi + 1 + 1) κ)
-    {u u' : ℝ} (hu1 : lo ≤ (copyWalk π c x).1.2 u) (hu2 : (copyWalk π c x).1.2 u ≤ hi)
-    (hv1 : lo ≤ (copyWalk π c x).1.2 u') (hv2 : (copyWalk π c x).1.2 u' ≤ hi) :
+    {u u' : ℝ} (hu1 : lo ≤ (copyWalk π c x).val.2 u) (hu2 : (copyWalk π c x).val.2 u ≤ hi)
+    (hv1 : lo ≤ (copyWalk π c x).val.2 u') (hv2 : (copyWalk π c x).val.2 u' ≤ hi) :
     correctedCost π c (mergeWorld R x y) (u + κ) (u' + κ) = correctedCost π c x u u' := by
   have hse : signedExcess f.h n (mergeWorld R x y).1 (copyWalk π c (mergeWorld R x y)) (u + κ) (u' +
   κ) =
@@ -252,12 +252,15 @@ theorem gNode_shift (hA : Agree π φ i I w v κG κ0 κ1 lo hi) (hP : Params π
 /-- The clocks of the nodes lie in the windows. -/
 theorem node_clocks (hP : Params π φ i lo hi) {gj wj gj' wj' : ℤ}
     (h : gNode π φ i w = some (gj, wj)) (h' : gNode π φ (i + 1) w = some (gj', wj')) :
-    ((i : ℝ) - 1 ≤ (copyWalk π (longRoad g n) w).1.2 gj ∧ (copyWalk π (longRoad g n) w).1.2 gj < (i
+    ((i : ℝ) - 1 ≤ (copyWalk π (longRoad g n) w).val.2 gj ∧ (copyWalk π (longRoad g n) w).val.2 gj <
+        (i
     : ℝ) + 3) ∧
-    ((i : ℝ) - 1 ≤ (copyWalk π (longRoad g n) w).1.2 gj' ∧ (copyWalk π (longRoad g n) w).1.2 gj' <
+    ((i : ℝ) - 1 ≤ (copyWalk π (longRoad g n) w).val.2 gj' ∧
+        (copyWalk π (longRoad g n) w).val.2 gj' <
     (i : ℝ) + 3) ∧
-    (lo ≤ (copyWalk π (wall g n φ i) w).1.2 wj ∧ (copyWalk π (wall g n φ i) w).1.2 wj ≤ hi) ∧
-    (lo ≤ (copyWalk π (wall g n φ (i + 1)) w).1.2 wj' ∧ (copyWalk π (wall g n φ (i + 1)) w).1.2 wj'
+    (lo ≤ (copyWalk π (wall g n φ i) w).val.2 wj ∧ (copyWalk π (wall g n φ i) w).val.2 wj ≤ hi) ∧
+    (lo ≤ (copyWalk π (wall g n φ (i + 1)) w).val.2 wj' ∧ (copyWalk π (wall g n φ (i +
+        1)) w).val.2 wj'
     ≤ hi) := by
   have h6 := CrossingTripLocal.six_mul_le_one g
   obtain ⟨hk1, hk2⟩ := CrossingTripLocal.crossingIdx_spec (r := (g.s : ℝ) / 1000) h
@@ -287,7 +290,7 @@ theorem wallCenter_shift (hκ : WindowAgree (copyWalk π (wall g n φ i) w) (cop
   exact hκ.cutParameter_eq ⟨by linarith [hk.1], by linarith [hk.2]⟩
 
 theorem clock_wallCenter (c : RoadCopy (Bool × ℤ)) (w' : World π.U (Bool × ℤ)) (t : ℝ) :
-    (copyWalk π c w').1.2 (copyCut π c w' t) = t := by
+    (copyWalk π c w').val.2 (copyCut π c w' t) = t := by
   unfold copyCut
   exact clock_cutParameter _ _
 
@@ -327,10 +330,10 @@ theorem gRow_shift (hA : Agree π φ i I w v κG κ0 κ1 lo hi) (hP : Params π 
     push_cast
     refine correctedCost_shift π (wall g n φ i) hA.gauge0 w v hA.wall0 hw1 hw2 ?_ ?_
     · have := (hP.center0 upper).1
-      change lo ≤ (copyWalk π (wall g n φ i) w).1.2 (copyCut π (wall g n φ i) w _)
+      change lo ≤ (copyWalk π (wall g n φ i) w).val.2 (copyCut π (wall g n φ i) w _)
       rw [clock_wallCenter]; exact this
     · have := (hP.center0 upper).2
-      change (copyWalk π (wall g n φ i) w).1.2 (copyCut π (wall g n φ i) w _) ≤ hi
+      change (copyWalk π (wall g n φ i) w).val.2 (copyCut π (wall g n φ i) w _) ≤ hi
       rw [clock_wallCenter]; exact this
   have hcc1 : correctedCost π (wall g n φ (i + 1)) (mergeWorld I w v)
       (wallCenter π φ (i + 1) (primaryRow i upper) (mergeWorld I w v)) ((wj' + κ1 : ℤ) : ℝ) =
@@ -340,10 +343,10 @@ theorem gRow_shift (hA : Agree π φ i I w v κG κ0 κ1 lo hi) (hP : Params π 
     push_cast
     refine correctedCost_shift π (wall g n φ (i + 1)) hA.gauge1 w v hA.wall1 ?_ ?_ hw1' hw2'
     · have := (hP.center1 upper).1
-      change lo ≤ (copyWalk π (wall g n φ (i + 1)) w).1.2 (copyCut π (wall g n φ (i + 1)) w _)
+      change lo ≤ (copyWalk π (wall g n φ (i + 1)) w).val.2 (copyCut π (wall g n φ (i + 1)) w _)
       rw [clock_wallCenter]; exact this
     · have := (hP.center1 upper).2
-      change (copyWalk π (wall g n φ (i + 1)) w).1.2 (copyCut π (wall g n φ (i + 1)) w _) ≤ hi
+      change (copyWalk π (wall g n φ (i + 1)) w).val.2 (copyCut π (wall g n φ (i + 1)) w _) ≤ hi
       rw [clock_wallCenter]; exact this
   rw [hcc0, hcc1]
 

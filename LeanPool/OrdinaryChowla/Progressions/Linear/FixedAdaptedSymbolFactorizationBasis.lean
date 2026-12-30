@@ -101,7 +101,7 @@ theorem polynomialSymbolBasis_change_coordinate [DecidableEq σ] (w : σ → ℕ
     F.adaptedMonomialBasis_coe, coefficients_monomial]
   by_cases hij : i.val.1 = j.val.1
   · simp only [hij, Finsupp.single_eq_same, ite_true]
-  · simp only [Finsupp.single_eq_of_ne (Ne.symm hij), map_zero, Finsupp.zero_apply,
+  · simp only [Finsupp.single_eq_of_ne (Ne.symm hij), map_zero, zero_apply,
       ite_eq_right hij]
 
 theorem associatedGradedBasis_change_coordinate (i : ι) (j : κ) :
@@ -128,7 +128,7 @@ theorem associatedGradedBasis_projection (k : ℕ) (i : ι) :
     apply (F.associatedGradedBasis c ν hC).repr.injective
     ext j
     simp only [basisGradeProjection_repr, F.associatedGradedBasis_change_coordinate,
-      map_zero, Finsupp.zero_apply]
+      map_zero, zero_apply]
     by_cases hj : ν j = k
     · rw [ite_eq_left hj, ite_eq_right (show ω i ≠ ν j by omega)]
     · rw [ite_eq_right hj]

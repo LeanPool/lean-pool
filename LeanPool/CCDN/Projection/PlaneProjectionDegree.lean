@@ -31,7 +31,7 @@ theorem plane_projection_equation_degree_le {K τ : Type*} [Field K] [Finite τ]
     (ha : ∀ i, (a i).totalDegree ≤ 1) (d : ℕ)
     (hdegree : HasFilteredCurveDegree I d)
     (f : MvPolynomial (Fin 2) K) (hf : f ≠ 0)
-    (hker : RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f}) :
+    (hker : RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f}) :
     f.totalDegree ≤ d := by
   classical
   let := Fintype.ofFinite τ
@@ -59,7 +59,7 @@ theorem exists_plane_projection_equation_degree_le {K τ : Type*} [Field K] [Fin
   refine ⟨f, hf, totalDegree_pos_of_ne_zero_of_not_isUnit hf.ne_zero hf.not_isUnit,
     plane_projection_equation_degree_le I a ha d hdegree f hf.ne_zero hker, ?_⟩
   intro g
-  have hh : aeval a g ∈ I ↔ g ∈ RingHom.ker (projectionCoordinateMap I a) := by
+  have hh : aeval a g ∈ I ↔ g ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom := by
     change _ ↔ (Ideal.Quotient.mk I) (aeval a g) = 0
     exact Ideal.Quotient.eq_zero_iff_mem.symm
   rw [hh, hker, Ideal.mem_span_singleton]

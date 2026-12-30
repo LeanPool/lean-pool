@@ -31,26 +31,26 @@ open DeltaBose Polymer
 private theorem tsum_testedBlockWord_eq_sum_range (ϑ : ℝ) (N : ℕ)
     (s t : ℝ) {h : ℕ} (φ : Fin h → C_c(Plane × Plane, ℝ)) :
     (∑' m : ℕ, ∑ w : CollisionWord h m,
-      testedBlockWord ϑ N s t φ (List.ofFn w.1)) =
+      testedBlockWord ϑ N s t φ (List.ofFn w.val)) =
       ∑ m ∈ Finset.range
         (evenCeil (N * t) - evenCeil (N * s) + 1),
         ∑ w : CollisionWord h m,
-          testedBlockWord ϑ N s t φ (List.ofFn w.1) := by
+          testedBlockWord ϑ N s t φ (List.ofFn w.val) := by
   let n := evenCeil (N * t) - evenCeil (N * s)
   have htail (m : ℕ) (hm : m ∉ Finset.range (n + 1)) :
       (∑ w : CollisionWord h m,
-        testedBlockWord ϑ N s t φ (List.ofFn w.1)) = 0 := by
+        testedBlockWord ϑ N s t φ (List.ofFn w.val)) = 0 := by
     apply Finset.sum_eq_zero
     intro w hw
     have hmn : n < m := by
       simp only [Finset.mem_range, not_lt] at hm
       omega
     have hkernel (x y : Fin h → Site) :
-        blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.1) n x y = 0 := by
+        blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.val) n x y = 0 := by
       apply blockWordKernel_eq_zero_of_length_gt
       simpa using hmn
     have hkernel' (x y : Fin h → Site) :
-        blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.1)
+        blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.val)
           (evenCeil (N * t) - evenCeil (N * s)) x y = 0 := by
       simpa [n] using hkernel x y
     unfold testedBlockWord
@@ -70,7 +70,7 @@ theorem eventually_sum_abs_testedBlockWord_le_flatMoment
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ N : ℕ in atTop,
       ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord h m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ B := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ B := by
   let ψ : Fin h → C_c(Plane × Plane, ℝ) := fun i => compactAbs (φ i)
   have hψ (i : Fin h) (p : Plane × Plane) : 0 ≤ ψ i p := by
     change 0 ≤ |φ i p|
@@ -84,12 +84,12 @@ theorem eventually_sum_abs_testedBlockWord_le_flatMoment
   have hst : s ≤ t := by linarith [hτ, hτst]
   have hEq := integral_prod_pairing_eq_wordSum ϑ N hs hst ψ
   let F : ℕ → ℝ := fun k =>
-    ∑ w : CollisionWord h k, testedBlockWord ϑ N s t ψ (List.ofFn w.1)
+    ∑ w : CollisionWord h k, testedBlockWord ϑ N s t ψ (List.ofFn w.val)
   have hFnonneg (k : ℕ) : 0 ≤ F k := by
     dsimp [F]
     apply Finset.sum_nonneg
     intro w hw
-    exact testedBlockWord_nonneg ϑ N s t ψ hψ (List.ofFn w.1)
+    exact testedBlockWord_nonneg ϑ N s t ψ hψ (List.ofFn w.val)
   have hFfinite : (∑' k : ℕ, F k) =
       ∑ k ∈ Finset.range
         (evenCeil (N * t) - evenCeil (N * s) + 1), F k := by
@@ -124,7 +124,7 @@ theorem eventually_sum_abs_testedBlockWord_le_flatMoment
         apply Finset.sum_eq_zero
         intro w hw
         have hkernel (x y : Fin h → Site) :
-            blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.1)
+            blockWordKernel (sigmaSq (criticalBeta ϑ N)) (List.ofFn w.val)
               (evenCeil (N * t) - evenCeil (N * s)) x y = 0 := by
           apply blockWordKernel_eq_zero_of_length_gt
           simpa using hm'
@@ -139,7 +139,7 @@ theorem eventually_sum_abs_testedBlockWord_le_flatMoment
       apply Finset.sum_le_sum
       intro w hw
       exact abs_testedBlockWord_le_abs_testedBlockWord ϑ N s t φ
-        (List.ofFn w.1)
+        (List.ofFn w.val)
     _ ≤ B := hFbound
 
 end Critical2DKPZ.SHF.Moments

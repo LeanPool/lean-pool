@@ -61,9 +61,9 @@ theorem exists_cross_line (hS : IsClosedSurface T) {Γ : Drawing T} {D₁ D₂ :
   have hlt : t₁ < t₂ := lt_of_le_of_ne htt fun h => disjoint_left.mp hd ht₁ (h ▸ ht₂)
   have hgap : (0 : ℝ) < (t₂ : ℝ) - t₁ := sub_pos.mpr hlt
   let r : I → I := fun σ => ⟨t₁ + σ * ((t₂ : ℝ) - t₁), by
-    have h3 := mul_nonneg σ.2.1 hgap.le
-    have h4 := mul_le_of_le_one_left hgap.le σ.2.2
-    exact ⟨by linarith [t₁.2.1], by linarith [t₂.2.2]⟩⟩
+    have h3 := mul_nonneg σ.property.1 hgap.le
+    have h4 := mul_le_of_le_one_left hgap.le σ.property.2
+    exact ⟨by linarith [t₁.property.1], by linarith [t₂.property.2]⟩⟩
   have hrc : Continuous r := Continuous.subtype_mk (by fun_prop) _
   have hr0 : r 0 = t₁ := Subtype.ext (by simp [r])
   have hr1 : r 1 = t₂ := Subtype.ext (by simp [r])
@@ -94,7 +94,7 @@ theorem exists_cross_line (hS : IsClosedSurface T) {Γ : Drawing T} {D₁ D₂ :
     have h7 : (r σ : ℝ) = t₁ + σ * ((t₂ : ℝ) - t₁) := rfl
     have h8 : (t₁ : ℝ) ≤ r σ := by
       rw [h7]
-      linarith [mul_nonneg σ.2.1 hgap.le]
+      linarith [mul_nonneg σ.property.1 hgap.le]
     have h3 : t₂ ≤ r σ := hlow ⟨h8, h⟩
     have h4 : (t₂ : ℝ) ≤ r σ := h3
     have h5 : (σ : ℝ) < 1 := hσ
@@ -317,16 +317,16 @@ theorem isDiscNest_of_layers {Γ H C₁ C₂ : Drawing T} {D₁ D₂ E₁ E₂ �
           (hN t).2.2.2.2.2⟩
     · omega
   refine ⟨fun j => ?_, fun i j hne => ?_, fun i j hij => ?_, fun _ => ⟨rfl, nestAt_last _ _ _ _⟩⟩
-  · obtain ⟨h1, h2, -, h4, h5⟩ := hprop j j.2
+  · obtain ⟨h1, h2, -, h4, h5⟩ := hprop j j.isLt
     exact ⟨h1, h2, h4 ▸ (Surface.discBd_subset _).trans h5⟩
   · rcases lt_or_gt_of_ne hne with h | h
-    · exact (hlt i j h j.2).1
-    · exact (hlt j i h i.2).1.symm
+    · exact (hlt i j h j.isLt).1
+    · exact (hlt j i h i.isLt).1.symm
   · change GM14.discIns Δ (F i) ⊆ GM14.discIns Δ (F j)
-    rw [hins i i.2, hins j j.2]
+    rw [hins i i.isLt, hins j j.isLt]
     rcases eq_or_lt_of_le (Fin.le_def.mp hij) with h | h
     · rw [h]
-    · exact (hlt i j h j.2).2
+    · exact (hlt i j h j.isLt).2
 
 /-- **(5.8) in the capped cylinder.** -/
 theorem exists_cylinder_grid (hS : IsClosedSurface T) (hsph : IsSphere T) [ConnectedSpace T]
@@ -466,7 +466,7 @@ theorem exists_cylinder_grid (hS : IsClosedSurface T) (hsph : IsSphere T) [Conne
     simp [idx, i₀] at this
   have hidxl : ∀ j, idx j ≠ il := fun j h => by
     have h3 := congrArg Fin.val h
-    have h4 := j.2
+    have h4 := j.isLt
     simp only [idx, il] at h3
     omega
   have hBC₁ : ∀ j, Disjoint (C (idx j)).V C₁.V := fun j => by

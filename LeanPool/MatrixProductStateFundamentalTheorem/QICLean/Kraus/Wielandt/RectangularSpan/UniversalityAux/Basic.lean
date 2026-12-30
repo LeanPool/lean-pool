@@ -65,7 +65,8 @@ theorem vecMulVec_mem_range_mulLeft_of_mem_range_toLin
     (hφ : φ ∈ LinearMap.range (Matrix.toLin' P)) (ψ : Fin D → ℂ) :
     vecMulVec φ ψ ∈ LinearMap.range (LinearMap.mulLeft ℂ P) := by
   obtain ⟨v, rfl⟩ := LinearMap.mem_range.mp hφ
-  simpa only [Matrix.toLin'_apply, LinearMap.mulLeft_apply, mul_vecMulVec] using
+  simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, LinearMap.mulLeft_apply,
+    mul_vecMulVec] using
     LinearMap.mem_range_self (LinearMap.mulLeft ℂ P) (vecMulVec v ψ)
 
 /-- **Rank-one universality from stabilized rectangular span.**
@@ -169,7 +170,7 @@ theorem eigenvector_mem_range_toLin_pow
     Matrix.pow_mulVec_eq_smul_of_mulVec_eq_smul (K i₀) φ μ heig D
   rw [LinearMap.mem_range]
   refine ⟨(μ⁻¹ ^ D) • φ, ?_⟩
-  rw [Matrix.toLin'_apply, Matrix.mulVec_smul, hpow, smul_smul,
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_smul, hpow, smul_smul,
       ← mul_pow, inv_mul_cancel₀ hμ, one_pow, one_smul]
 
 /-- **More general version**: eigenvector lies in the range of any power `k`. -/
@@ -182,7 +183,7 @@ theorem eigenvector_mem_range_toLin_pow'
     Matrix.pow_mulVec_eq_smul_of_mulVec_eq_smul (K i₀) φ μ heig k
   rw [LinearMap.mem_range]
   refine ⟨(μ⁻¹ ^ k) • φ, ?_⟩
-  rw [Matrix.toLin'_apply, Matrix.mulVec_smul, hpow, smul_smul,
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_smul, hpow, smul_smul,
       ← mul_pow, inv_mul_cancel₀ hμ, one_pow, one_smul]
 
 /-! ### Combining eigenvector range data with rectangular span universality -/

@@ -211,7 +211,7 @@ theorem H0_eq_sum_fc_sq (g : (ι → Bool) → ℝ) :
   refine Finset.sum_congr rfl fun S _ => ?_
   by_cases h0 : S = ∅
   · subst h0; simp
-  · have hpos : 0 < S.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr h0)
+  · have hpos : 0 < S.card := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp h0)
     by_cases h1 : S.card = 1
     · simp [h0, h1]
     · have h2 : 2 ≤ S.card := by omega
@@ -235,7 +235,7 @@ theorem Var_add_H0_le_sum_E_secD_sq (g : (ι → Bool) → ℝ) :
   have hsq : 0 ≤ fc g S ^ 2 := sq_nonneg (fc g S)
   by_cases h0 : S = ∅
   · subst h0; simp
-  · have hpos : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.nonempty_iff_ne_empty.mpr h0)
+  · have hpos : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.ne_empty_iff_nonempty.mp h0)
     by_cases h2 : 2 ≤ S.card
     · have hc : (2 : ℝ) ≤ (S.card : ℝ) := by exact_mod_cast h2
       simp only [ite_eq_left h0, ite_eq_left h2]
@@ -368,7 +368,7 @@ theorem isDictator_of_abs_T_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (h
     intro S _
     by_cases h0 : S = ∅
     · subst h0; simp [hfc0]
-    · have h1 : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.nonempty_iff_ne_empty.mpr h0)
+    · have h1 : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.ne_empty_iff_nonempty.mp h0)
       have hpow : (ρ ^ 2) ^ S.card ≤ (ρ ^ 2) ^ 1 :=
         pow_le_pow_of_le_one hρ2_pos.le hρ2_lt.le h1
       rw [pow_one] at hpow
@@ -381,7 +381,7 @@ theorem isDictator_of_abs_T_eq {f : (ι → Bool) → ℝ} (hB : IsBoolean f) (h
     intro S hS
     by_cases h0 : S = ∅
     · subst h0; exact hfc0
-    · have h1 : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.nonempty_iff_ne_empty.mpr h0)
+    · have h1 : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.ne_empty_iff_nonempty.mp h0)
       have h2 : 2 ≤ S.card := by omega
       have hpow : (ρ ^ 2) ^ S.card < (ρ ^ 2) ^ 1 :=
         pow_lt_pow_right_of_lt_one₀ hρ2_pos hρ2_lt (by omega)

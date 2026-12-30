@@ -141,11 +141,11 @@ def annealedProbeFlux (sigma : Observable.PositiveScalar) (E : BlockVec d) :
 
 private theorem sqrt_mul_self_positiveScalar (sigma : Observable.PositiveScalar) :
     Real.sqrt (sigma : ℝ) * Real.sqrt (sigma : ℝ) = (sigma : ℝ) :=
-  Real.mul_self_sqrt sigma.2.le
+  Real.mul_self_sqrt sigma.property.le
 
 private theorem sqrt_pos_positiveScalar (sigma : Observable.PositiveScalar) :
     0 < Real.sqrt (sigma : ℝ) :=
-  Real.sqrt_pos.mpr sigma.2
+  Real.sqrt_pos.mpr sigma.property
 
 /-- The probe pair is dual: its doubled pairing is the squared norm of the
 direction, so the tex normalization `|e| = 1` is exactly `P . Q = 1`. -/
@@ -267,7 +267,7 @@ theorem annealedCubeBlockQuadratic_le_annealedLimitBlockQuadratic
   obtain ⟨s, t, hst⟩ :=
     Provider.Annealed.coefficientCutoffLaw_exists_annealedBlockMatrixAtScale_eq_blockDiag_smul_one
       M L n
-  have hsigma : 0 < ((Annealed.sigmaBar M L : ℝ)) := (Annealed.sigmaBar M L).2
+  have hsigma : 0 < ((Annealed.sigmaBar M L : ℝ)) := (Annealed.sigmaBar M L).property
   have hinv : 0 < ((Annealed.sigmaBar M L : ℝ))⁻¹ := inv_pos.mpr hsigma
   have hcancel : ((Annealed.sigmaBar M L : ℝ)) * ((Annealed.sigmaBar M L : ℝ))⁻¹ = 1 :=
     mul_inv_cancel₀ (ne_of_gt hsigma)

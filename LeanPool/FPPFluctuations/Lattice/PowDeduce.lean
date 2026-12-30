@@ -124,16 +124,16 @@ theorem pow_scaleR_le_rpow_of_tangent (μ : PtNorm 1) (p c : ℝ) (hp : 2 ≤ p)
 
 /-- The support function of the unit ball of `μ`. -/
 @[expose] noncomputable def powDualCost (μ : PtNorm 1) (z : Pt 1) : ℝ :=
-  sSup ((fun v : Pt 1 => inner ℝ z v) '' {v | μ.1 v ≤ 1})
+  sSup ((fun v : Pt 1 => inner ℝ z v) '' {v | μ.val v ≤ 1})
 
 private theorem pow_unit_ball_compact_bounded (μ : PtNorm 1) :
-    ∃ M : ℝ, 0 < M ∧ IsCompact {x : Pt 1 | μ.1 x ≤ 1} ∧
-      ∀ x : Pt 1, μ.1 x ≤ 1 → ‖x‖ ≤ M := by
+    ∃ M : ℝ, 0 < M ∧ IsCompact {x : Pt 1 | μ.val x ≤ 1} ∧
+      ∀ x : Pt 1, μ.val x ≤ 1 → ‖x‖ ≤ M := by
   obtain ⟨lo, _, hlo, _, hμ⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
-  have hb (x : Pt 1) (hx : μ.1 x ≤ 1) : ‖x‖ ≤ 1 / lo :=
+  have hb (x : Pt 1) (hx : μ.val x ≤ 1) : ‖x‖ ≤ 1 / lo :=
     (le_div_iff₀ hlo).mpr (by rw [mul_comm]; exact (hμ x).1.trans hx)
-  have hc : Continuous (fun x => μ.1 x) :=
-    continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+  have hc : Continuous (fun x => μ.val x) :=
+    continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
   refine ⟨1 / lo, by positivity, (isCompact_closedBall (0 : Pt 1) (1 / lo)).of_isClosed_subset
     (isClosed_le hc continuous_const) ?_, hb⟩
   intro x hx
@@ -141,11 +141,11 @@ private theorem pow_unit_ball_compact_bounded (μ : PtNorm 1) :
   exact hb x hx
 
 private theorem pow_support_attained (μ : PtNorm 1)
-    (hK : IsCompact {x : Pt 1 | μ.1 x ≤ 1}) (z : Pt 1) :
-    ∃ v : Pt 1, v ∈ {x : Pt 1 | μ.1 x ≤ 1} ∧
-      IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} v ∧
+    (hK : IsCompact {x : Pt 1 | μ.val x ≤ 1}) (z : Pt 1) :
+    ∃ v : Pt 1, v ∈ {x : Pt 1 | μ.val x ≤ 1} ∧
+      IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} v ∧
       powDualCost μ z = inner ℝ z v := by
-  have hne : ({x : Pt 1 | μ.1 x ≤ 1} : Set (Pt 1)).Nonempty :=
+  have hne : ({x : Pt 1 | μ.val x ≤ 1} : Set (Pt 1)).Nonempty :=
     ⟨0, by simp only [mem_ofPred_eq, map_zero, zero_le_one]⟩
   obtain ⟨v, hv, hmax⟩ := hK.exists_isMaxOn hne (innerSL ℝ z).continuous.continuousOn
   refine ⟨v, hv, hmax, ?_⟩
@@ -155,8 +155,8 @@ private theorem pow_support_attained (μ : PtNorm 1)
     exact isMaxOn_iff.mp hmax x hx⟩
 
 private theorem pow_support_not_interior (μ : PtNorm 1) {z v : Pt 1} (hz : z ≠ 0)
-    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} v) :
-    v ∉ interior {x : Pt 1 | μ.1 x ≤ 1} := by
+    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} v) :
+    v ∉ interior {x : Pt 1 | μ.val x ≤ 1} := by
   intro hv
   have hzero := (hmax.isLocalMax (mem_interior_iff_mem_nhds.mp hv)).hasFDerivAt_eq_zero
     (innerSL ℝ z).hasFDerivAt
@@ -165,9 +165,9 @@ private theorem pow_support_not_interior (μ : PtNorm 1) {z v : Pt 1} (hz : z �
   exact hz (norm_eq_zero.mp hn)
 
 private theorem pow_support_unique (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {z v w : Pt 1} (hz : z ≠ 0)
-    (hv : v ∈ {x : Pt 1 | μ.1 x ≤ 1}) (hw : w ∈ {x : Pt 1 | μ.1 x ≤ 1})
-    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} v)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {z v w : Pt 1} (hz : z ≠ 0)
+    (hv : v ∈ {x : Pt 1 | μ.val x ≤ 1}) (hw : w ∈ {x : Pt 1 | μ.val x ≤ 1})
+    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} v)
     (heq : inner ℝ z w = inner ℝ z v) : w = v := by
   by_contra hne
   have hm := hS.openSegment_subset hw hv hne (midpoint_mem_openSegment (𝕜 := ℝ) w v)
@@ -177,22 +177,22 @@ private theorem pow_support_unique (μ : PtNorm 1)
     change (2 : ℝ)⁻¹ * (inner ℝ z w + inner ℝ z v) = inner ℝ z v
     rw [heq]
     ring
-  have hmmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} (midpoint ℝ w v) :=
+  have hmmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} (midpoint ℝ w v) :=
     isMaxOn_iff.mpr fun x hx => hmid ▸ isMaxOn_iff.mp hmax x hx
   exact pow_support_not_interior μ hz hmmax hm
 
 -- Compactness separates the maximum from the support values of points outside
 -- any ball around its unique maximizer. A small perturbation preserves this gap.
 private theorem pow_support_near (μ : PtNorm 1) {M : ℝ} (hM : 0 < M)
-    (hK : IsCompact {x : Pt 1 | μ.1 x ≤ 1})
-    (hb : ∀ x : Pt 1, μ.1 x ≤ 1 → ‖x‖ ≤ M) {z v : Pt 1}
-    (hv : v ∈ {x : Pt 1 | μ.1 x ≤ 1})
-    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} v)
-    (hun : ∀ w ∈ {x : Pt 1 | μ.1 x ≤ 1}, inner ℝ z w = inner ℝ z v → w = v)
+    (hK : IsCompact {x : Pt 1 | μ.val x ≤ 1})
+    (hb : ∀ x : Pt 1, μ.val x ≤ 1 → ‖x‖ ≤ M) {z v : Pt 1}
+    (hv : v ∈ {x : Pt 1 | μ.val x ≤ 1})
+    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} v)
+    (hun : ∀ w ∈ {x : Pt 1 | μ.val x ≤ 1}, inner ℝ z w = inner ℝ z v → w = v)
     {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ h : Pt 1 in 𝓝 0, ∀ w ∈ {x : Pt 1 | μ.1 x ≤ 1},
-      IsMaxOn (fun x => inner ℝ (z + h) x) {x : Pt 1 | μ.1 x ≤ 1} w → ‖w - v‖ < ε := by
-  let S : Set (Pt 1) := {w | μ.1 w ≤ 1} ∩ {w | ε ≤ ‖w - v‖}
+    ∀ᶠ h : Pt 1 in 𝓝 0, ∀ w ∈ {x : Pt 1 | μ.val x ≤ 1},
+      IsMaxOn (fun x => inner ℝ (z + h) x) {x : Pt 1 | μ.val x ≤ 1} w → ‖w - v‖ < ε := by
+  let S : Set (Pt 1) := {w | μ.val w ≤ 1} ∩ {w | ε ≤ ‖w - v‖}
   have hS : IsCompact S := hK.inter_right
     (isClosed_le continuous_const (continuous_id.sub continuous_const).norm)
   rcases S.eq_empty_or_nonempty with hempty | hne
@@ -200,7 +200,7 @@ private theorem pow_support_near (μ : PtNorm 1) {M : ℝ} (hM : 0 < M)
     by_contra! hdist
     exact (Set.notMem_empty w) (hempty ▸ (show w ∈ S from ⟨hw, hdist⟩))
   obtain ⟨w₀, hw₀, hm⟩ := hS.exists_isMaxOn hne (innerSL ℝ z).continuous.continuousOn
-  have hw₀' : w₀ ∈ {x : Pt 1 | μ.1 x ≤ 1} := hw₀.1
+  have hw₀' : w₀ ∈ {x : Pt 1 | μ.val x ≤ 1} := hw₀.1
   have hgap : 0 < inner ℝ z v - inner ℝ z w₀ := by
     apply sub_pos.mpr
     refine lt_of_le_of_ne (isMaxOn_iff.mp hmax w₀ hw₀') fun heq => ?_
@@ -227,12 +227,12 @@ private theorem pow_support_near (μ : PtNorm 1) {M : ℝ} (hM : 0 < M)
   linarith only [hpert, hmax₀, hdiff, hlt]
 
 private theorem pow_support_hasFDerivAt (μ : PtNorm 1) {M : ℝ} (hM : 0 < M)
-    (hK : IsCompact {x : Pt 1 | μ.1 x ≤ 1})
-    (hb : ∀ x : Pt 1, μ.1 x ≤ 1 → ‖x‖ ≤ M) {z v : Pt 1}
-    (hv : v ∈ {x : Pt 1 | μ.1 x ≤ 1})
-    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.1 x ≤ 1} v)
+    (hK : IsCompact {x : Pt 1 | μ.val x ≤ 1})
+    (hb : ∀ x : Pt 1, μ.val x ≤ 1 → ‖x‖ ≤ M) {z v : Pt 1}
+    (hv : v ∈ {x : Pt 1 | μ.val x ≤ 1})
+    (hmax : IsMaxOn (fun x => inner ℝ z x) {x : Pt 1 | μ.val x ≤ 1} v)
     (hval : powDualCost μ z = inner ℝ z v)
-    (hun : ∀ w ∈ {x : Pt 1 | μ.1 x ≤ 1}, inner ℝ z w = inner ℝ z v → w = v) :
+    (hun : ∀ w ∈ {x : Pt 1 | μ.val x ≤ 1}, inner ℝ z w = inner ℝ z v → w = v) :
     HasFDerivAt (powDualCost μ) (innerSL ℝ v) z := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
   intro ε hε
@@ -257,25 +257,25 @@ private theorem pow_support_hasFDerivAt (μ : PtNorm 1) {M : ℝ} (hM : 0 < M)
 /-- power.tex l.753. The unique supporting point is on the unit sphere and represents the
 derivative.
 -/
-theorem pow_dualCost_hasFDerivAt_of_argmax (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤
+theorem pow_dualCost_hasFDerivAt_of_argmax (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤
   1})
     (z : Pt 1) (hz : z ≠ 0) :
-    ∃! v : Pt 1, μ.1 v = 1 ∧ powDualCost μ z = inner ℝ z v ∧
+    ∃! v : Pt 1, μ.val v = 1 ∧ powDualCost μ z = inner ℝ z v ∧
       HasFDerivAt (powDualCost μ) (innerSL ℝ v) z := by
   obtain ⟨M, hM, hK, hb⟩ := pow_unit_ball_compact_bounded μ
   obtain ⟨v, hv, hmax, hval⟩ := pow_support_attained μ hK z
-  have hun (w : Pt 1) (hw : μ.1 w ≤ 1) (heq : inner ℝ z w = inner ℝ z v) : w = v :=
+  have hun (w : Pt 1) (hw : μ.val w ≤ 1) (heq : inner ℝ z w = inner ℝ z v) : w = v :=
     pow_support_unique μ hS hz hv hw hmax heq
-  have hunit : μ.1 v = 1 := by
+  have hunit : μ.val v = 1 := by
     apply le_antisymm hv
     by_contra! hlt
-    have hc : Continuous (fun x => μ.1 x) :=
-      continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
-    have hopen : IsOpen {x : Pt 1 | μ.1 x < 1} := isOpen_lt hc continuous_const
-    have hsub : {x : Pt 1 | μ.1 x < 1} ⊆ {x : Pt 1 | μ.1 x ≤ 1} :=
-      fun x hx => (show μ.1 x < 1 from hx).le
+    have hc : Continuous (fun x => μ.val x) :=
+      continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
+    have hopen : IsOpen {x : Pt 1 | μ.val x < 1} := isOpen_lt hc continuous_const
+    have hsub : {x : Pt 1 | μ.val x < 1} ⊆ {x : Pt 1 | μ.val x ≤ 1} :=
+      fun x hx => (show μ.val x < 1 from hx).le
     exact pow_support_not_interior μ hz hmax
-      (interior_maximal hsub hopen (show v ∈ {x : Pt 1 | μ.1 x < 1} from hlt))
+      (interior_maximal hsub hopen (show v ∈ {x : Pt 1 | μ.val x < 1} from hlt))
   refine ⟨v, ⟨hunit, hval, pow_support_hasFDerivAt μ hM hK hb hv hmax hval hun⟩, ?_⟩
   rintro w ⟨hw, hval', _⟩
   exact hun w hw.le (hval'.symm.trans hval)

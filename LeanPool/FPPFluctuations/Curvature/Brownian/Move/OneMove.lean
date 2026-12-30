@@ -162,10 +162,10 @@ private theorem move_spatial_estimate (P : Measure (Config 1)) [IsProbabilityMea
     abs_of_pos (div_pos hd hA)]
   exact mul_le_mul_of_nonneg_left he (div_pos hd hA).le
 
-/-- One spatial move (pl:3115–3119) and the corresponding increase of Gaussian variance
-(pl:3123–3126), conditional on the coefficient bounds for the response. -/
-theorem noisyMin_one_move_of_useful_of_inputs
-    (h_response_coeff_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_response_coeff_bounds_of_useful` in
+`noisyMin_one_move_of_useful_of_inputs`. -/
+private abbrev ResponseCoeffBoundsOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
@@ -182,10 +182,11 @@ theorem noisyMin_one_move_of_useful_of_inputs
           κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
               groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
                 scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
-          C * ((k : ℝ) ^ 20) ^ (-θ))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+          C * ((k : ℝ) ^ 20) ^ (-θ)
+
+/-- The conclusion of `noisyMin_one_move_of_useful_of_inputs`. -/
+private abbrev NoisyMinOneMoveOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∃ κ : ℝ, 0 ≤ κ ∧ κ ≤ C ∧
       ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
@@ -205,7 +206,48 @@ theorem noisyMin_one_move_of_useful_of_inputs
         noisyMin P G y u v| ≤
       C * ((respShift μ k t : ℝ) / scaleR μ ((k : ℝ) ^ 20) t * ε ^ (-(2 : ℝ)) *
           ((k : ℝ) ^ 20) ^ (-a₀) +
-        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ))) := by
+        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ)))
+
+private theorem noisyMin_one_move_of_useful_of_inputs_core_hspacing (μ : PtNorm 1) (a θ : ℝ)
+    (kr km : ℕ) :
+    let a₀ : ℝ := min (min a θ) (1 / 200)
+    ∀ (_ha₀a : a₀ ≤ a) (kb : ℕ) (k : ℕ) (_hk : max 1 (max kb (max kr km)) ≤ k) (t : ℝ)
+      (_hk1 : 1 ≤ k) (j : ℕ) (y : Fin (j + 1) → ℤ) (_hy : StrictMono y) (i : Fin (j + 1))
+      (hi : (↑i : ℕ) + 1 < j + 1)
+      (_hgap : ((↑k : ℝ) ^ 20) ^ (-a₀) * scaleW μ ((↑k : ℝ) ^ 20) t + (↑(respShift μ k t) : ℝ) ≤
+          (↑(y ⟨(↑i : ℕ) + 1, hi⟩) : ℝ) - (↑(y i) : ℝ)),
+    let n : ℝ := (↑k : ℝ) ^ 20
+    let W : ℝ := scaleW μ n t
+    let d : ℕ := respShift μ k t
+    let z : Fin (j + 1) → ℤ := fun (l : Fin (j + 1)) ↦ y l + (↑d : ℤ)
+    let IA : Finset ℤ := Finset.image z {l : Fin (j + 1) | l ≤ i}
+    let IB : Finset ℤ := Finset.image y {l : Fin (j + 1) | i < l}
+    let _next : Fin (j + 1) := ⟨(↑i : ℕ) + 1, hi⟩
+    ∀ (_hkR : 1 ≤ (↑k : ℝ)) (_hn : 1 ≤ n) (_hn0 : 0 < n) (_hW : 0 < W),
+    ∀ w ∈ IA, ∀ w' ∈ IB, n ^ (-a) * W ≤ (↑w' : ℝ) - (↑w : ℝ) := by
+  intro a₀ ha₀a kb k hk t hk1 j y hy i hi hgap n W d z IA IB next hkR hn hn0 hW w hw w' hw'
+  obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hw
+  obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hw'
+  have hl' : l ≤ i := (Finset.mem_filter.mp hl).2
+  have hr' : i < r := (Finset.mem_filter.mp hr).2
+  have hnr : next ≤ r := by
+    change i.val + 1 ≤ r.val
+    exact Nat.succ_le_of_lt hr'
+  have hyl : (y l : ℝ) ≤ y i := by exact_mod_cast hy.monotone hl'
+  have hyr : (y next : ℝ) ≤ y r := by exact_mod_cast hy.monotone hnr
+  change n ^ (-a) * W ≤ (y r : ℝ) - ((y l + (d : ℤ) : ℤ) : ℝ)
+  rw [Int.cast_add, Int.cast_natCast]
+  have hpow : n ^ (-a) ≤ n ^ (-a₀) := Real.rpow_le_rpow_of_exponent_le hn (by linarith)
+  linarith [mul_le_mul_of_nonneg_right hpow hW.le]
+
+/-- The proof of `noisyMin_one_move_of_useful_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem noisyMin_one_move_of_useful_of_inputs_core
+    (h_response_coeff_bounds_of_useful : ResponseCoeffBoundsOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    NoisyMinOneMoveOfUsefulOfInputsConclusion P μ := by
+  unfold NoisyMinOneMoveOfUsefulOfInputsConclusion
   obtain ⟨ζ, a, θ, Cr, hζ, hζ', ha, hθ, hCr, kr, hresp⟩ :=
     h_response_coeff_bounds_of_useful F hU P hP μ hμ
   obtain ⟨km, hmoment⟩ := layeredProfile_attain_moments_of_useful F hU P hP μ hμ
@@ -304,20 +346,8 @@ theorem noisyMin_one_move_of_useful_of_inputs
         exact (hwin l).trans (mul_le_mul_of_nonneg_right (by
           linarith [show 0 ≤ n ^ β by positivity]) hW.le)
     have hspacing : ∀ w ∈ IA, ∀ w' ∈ IB, n ^ (-a) * W ≤ (w' : ℝ) - w := by
-      intro w hw w' hw'
-      obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hw
-      obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hw'
-      have hl' : l ≤ i := (Finset.mem_filter.mp hl).2
-      have hr' : i < r := (Finset.mem_filter.mp hr).2
-      have hnr : next ≤ r := by
-        change i.val + 1 ≤ r.val
-        exact Nat.succ_le_of_lt hr'
-      have hyl : (y l : ℝ) ≤ y i := by exact_mod_cast hy.monotone hl'
-      have hyr : (y next : ℝ) ≤ y r := by exact_mod_cast hy.monotone hnr
-      change n ^ (-a) * W ≤ (y r : ℝ) - ((y l + (d : ℤ) : ℤ) : ℝ)
-      rw [Int.cast_add, Int.cast_natCast]
-      have hpow : n ^ (-a) ≤ n ^ (-a₀) := Real.rpow_le_rpow_of_exponent_le hn (by linarith)
-      linarith [mul_le_mul_of_nonneg_right hpow hW.le]
+      exact noisyMin_one_move_of_useful_of_inputs_core_hspacing μ a θ kr km ha₀a kb k hk t hk1 j y
+        hy i hi hgap hkR hn hn0 hW
     let A := ε ^ 2 * Q / B
     have hA : 0 < A := by dsimp [A]; positivity
     let φ := fun s => A * gaussianPDFReal 0 (v i) (Q * s)
@@ -401,5 +431,51 @@ theorem noisyMin_one_move_of_useful_of_inputs
     exact add_le_add
       (mul_le_mul_of_nonneg_right hSC (by positivity))
       (mul_le_mul_of_nonneg_right hBC (by positivity))
+
+/-- One spatial move (pl:3115–3119) and the corresponding increase of Gaussian variance
+(pl:3123–3126), conditional on the coefficient bounds for the response. -/
+theorem noisyMin_one_move_of_useful_of_inputs
+    (h_response_coeff_bounds_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ ζ a θ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a ∧ 0 < θ ∧ 0 < C ∧ ∃ k₀ : ℕ,
+        ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → 1 ≤ respShift μ k t ∧ ∃ κ : ℝ,
+        -(C * ((k : ℝ) ^ 20) ^ (-(min (min a θ) (1 / 200)))) ≤ κ ∧ κ ≤ C ∧
+        ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+        ∀ IA IB : Finset ℤ, IA.Nonempty → IB.Nonempty →
+        (∀ y ∈ IA ∪ IB, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ a * scaleW μ ((k : ℝ) ^ 20) t) →
+        (∀ y ∈ IA, ∀ y' ∈ IB,
+          ((k : ℝ) ^ 20) ^ (-a) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+        ∀ fA fB : ℤ → ℝ, ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
+        |responseFunctional P (k ^ 19) m (respShift μ k t) (respTilt μ k t x)
+            (scaleR μ ((k : ℝ) ^ 20) t) IA IB fA fB φ -
+          κ * ∫ ω, φ ((groupValue (k ^ 19) m (respTilt μ k t x) IA fA 0 ω -
+              groupValue (k ^ 19) m (respTilt μ k t x) IB fB 0 ω) /
+                scaleR μ ((k : ℝ) ^ 20) t) ∂P| ≤
+          C * ((k : ℝ) ^ 20) ^ (-θ))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ ζ a₀ C : ℝ, 0 < ζ ∧ ζ < 1 / 100 ∧ 0 < a₀ ∧ a₀ ≤ 1 / 200 ∧ 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∃ κ : ℝ, 0 ≤ κ ∧ κ ≤ C ∧
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      ∀ ε : ℝ, ((k : ℝ) ^ 20) ^ (-(3 * (a₀ / 20))) ≤ ε → ε ≤ 1 →
+      ∀ (j : ℕ) [NeZero j], (j : ℝ) ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) →
+      ∀ y : Fin j → ℤ, StrictMono y →
+      (∀ l, |(y l : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (a₀ / 20) * scaleW μ ((k : ℝ) ^ 20) t) →
+      ∀ (u : Fin j → ℝ) (v : Fin j → ℝ≥0),
+      (∀ l, (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ 2 ≤ (v l : ℝ)) →
+      ∀ l₀ : Fin j, ∀ hl₀ : (l₀ : ℕ) + 1 < j,
+      (((k : ℝ) ^ 20) ^ (-a₀) * scaleW μ ((k : ℝ) ^ 20) t + respShift μ k t ≤
+        (y ⟨l₀ + 1, hl₀⟩ : ℝ) - y l₀) →
+      let G := fun (ω : Config 1) (y' : ℤ) =>
+        (layeredProfile (k ^ 19) m (respTilt μ k t x) ω y').toReal
+      |noisyMin P G (fun l => if l ≤ l₀ then y l + respShift μ k t else y l) u
+          (fun l => if l = l₀ then v l + Real.toNNReal (2 * κ * respShift μ k t) else v l) -
+        noisyMin P G y u v| ≤
+      C * ((respShift μ k t : ℝ) / scaleR μ ((k : ℝ) ^ 20) t * ε ^ (-(2 : ℝ)) *
+          ((k : ℝ) ^ 20) ^ (-a₀) +
+        (respShift μ k t : ℝ) ^ 2 * (ε * scaleR μ ((k : ℝ) ^ 20) t) ^ (-(3 : ℝ))) :=
+  noisyMin_one_move_of_useful_of_inputs_core h_response_coeff_bounds_of_useful F hU P hP μ hμ
 
 end FPPCurvature

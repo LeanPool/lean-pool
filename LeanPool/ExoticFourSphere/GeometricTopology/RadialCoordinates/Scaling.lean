@@ -86,8 +86,8 @@ theorem continuous_radialExtension_family {f : X → Directions E → ℝ → F}
  have u : Continuous fun p : T => direction (show p.val.2 ≠ 0 from p.prop) := by
    unfold direction; exact Continuous.subtype_mk (by fun_prop (disch :=
      intros t; exact norm_ne_zero_iff.mpr t.prop)) _
- refine (c.comp (continuous_subtype_val.fst.prodMk (u.prodMk
-   continuous_subtype_val.snd.norm))).congr ?_
+ refine (c.comp (continuous_subtypeVal.fst.prodMk (u.prodMk
+   continuous_subtypeVal.snd.norm))).congr ?_
  intro t; symm; unfold Set.domRestrict radialExtension
  exact dite_eq_right (show t.val.2 ≠ 0 from t.prop)
 
@@ -144,7 +144,7 @@ theorem continuous_radialHomeomorph {g : X → Directions E ≃ₜ Directions F}
     (c : Continuous fun z:X×Directions E=>g z.1 z.2):
     Continuous fun z : X×E => radialHomeomorph (g z.1) z.2 :=
  continuous_radialExtension_family (f := fun x => mapDirections (g x))
-  (continuous_snd.snd.smul (continuous_subtype_val.comp (c.comp (continuous_fst.prodMk
+  (continuous_snd.snd.smul (continuous_subtypeVal.comp (c.comp (continuous_fst.prodMk
     continuous_snd.fst))))
   (fun _ _ => zero_smul ..)
 

@@ -254,11 +254,12 @@ variable (L) in
 /-- The clause whose input the Boolean point `y` holds on its input wires. -/
 def clauseOf (y : Fin L.m → Bool) : PcpClause L where
   l₁ := ⟨cubeIndex fun t : Fin (L.ℓ + 1) =>
-    y ⟨t, lt_m_of_lt_nIn (by have := t.2; rw [nIn_eq]; omega)⟩, y (L.sgn 0)⟩
+    y ⟨t, lt_m_of_lt_nIn (by have := t.isLt; rw [nIn_eq]; omega)⟩, y (L.sgn 0)⟩
   l₂ := ⟨cubeIndex fun t : Fin (L.ℓ + 1) =>
-    y ⟨L.ℓ + 1 + t, lt_m_of_lt_nIn (by have := t.2; rw [nIn_eq]; omega)⟩, y (L.sgn 1)⟩
+    y ⟨L.ℓ + 1 + t, lt_m_of_lt_nIn (by have := t.isLt; rw [nIn_eq]; omega)⟩, y (L.sgn 1)⟩
   l₃ := ⟨cubeIndex fun t : Fin (L.oW + 1) =>
-    y ⟨L.ℓ + 1 + (L.ℓ + 1) + t, lt_m_of_lt_nIn (by have := t.2; rw [nIn_eq]; omega)⟩, y (L.sgn 2)⟩
+    y ⟨L.ℓ + 1 + (L.ℓ + 1) + t, lt_m_of_lt_nIn (by have := t.isLt; rw [nIn_eq]; omega)⟩,
+    y (L.sgn 2)⟩
   l₄ := ⟨cubeIndex fun t : Fin L.r => y (L.vW 0 t), y (L.sgn 3)⟩
   l₅ := ⟨cubeIndex fun t : Fin L.r => y (L.vW 1 t), y (L.sgn 4)⟩
   l₆ := ⟨cubeIndex fun t : Fin L.r => y (L.vW 2 t), y (L.sgn 5)⟩
@@ -476,7 +477,7 @@ theorem eval_formulaPoly_eq_zero {Cc : Circuit} (hWF : Cc.WellFormed) (hin : Cc.
   · rw [hTz, h0]; ring
   have hacc : Cc.eval (Cc.inputPart z) = true :=
     (Circuit.eval_iff_exists_finiteArith (F := F) Cc hWF _).2
-      ⟨z, fun i => by simp only [Circuit.inputPart, dite_eq_left i.2], h1⟩
+      ⟨z, fun i => by simp only [Circuit.inputPart, dite_eq_left i.isLt], h1⟩
   have hy : InputsAt y (clauseOf L y) := inputsAt_clauseOf y
   have hc : clauseOf L y ∈ Cc.formula6 (L.ℓ + 1) (L.ℓ + 1) (L.oW + 1) L.r := by
     change Cc.evalBits _ = true
@@ -490,7 +491,7 @@ theorem eval_formulaPoly_eq_zero {Cc : Circuit} (hWF : Cc.WellFormed) (hin : Cc.
   simp only [Clause6.eval, Bool.or_eq_true, lit_eval_eq_true_iff] at hlit
   set c := clauseOf L y
   have hcell : ∀ {k : ℕ} (j : Fin (2 ^ (k + 1))), (j : ℕ) / 2 < 2 ^ k := fun j =>
-    (Nat.div_lt_iff_lt_mul two_pos).2 (lt_of_lt_of_eq j.2 (pow_succ _ _))
+    (Nat.div_lt_iff_lt_mul two_pos).2 (lt_of_lt_of_eq j.isLt (pow_succ _ _))
   have fac : ∀ {a b : Bool}, a = b → (ofBool a : F) - ofBool b = 0 := fun h => by
     rw [h, sub_self]
   rcases hlit with ((((hA | hB) | hC) | h₄) | h₅) | h₆
@@ -517,15 +518,15 @@ theorem eval_formulaPoly_eq_zero {Cc : Circuit} (hWF : Cc.WellFormed) (hin : Cc.
     apply mul_eq_zero_of_right
   · refine Finset.prod_eq_zero (Finset.mem_univ 0) ?_
     rw [map_sub, eval_X, eval_rename, pt_comp_vW hy, pt_sgn hy, encB,
-      eval_bitPt_encTbl (c := wVar c 0) _ c.l₄.var.2]
+      eval_bitPt_encTbl (c := wVar c 0) _ c.l₄.var.isLt]
     exact fac h₄
   · refine Finset.prod_eq_zero (Finset.mem_univ 1) ?_
     rw [map_sub, eval_X, eval_rename, pt_comp_vW hy, pt_sgn hy, encB,
-      eval_bitPt_encTbl (c := wVar c 1) _ c.l₅.var.2]
+      eval_bitPt_encTbl (c := wVar c 1) _ c.l₅.var.isLt]
     exact fac h₅
   · refine Finset.prod_eq_zero (Finset.mem_univ 2) ?_
     rw [map_sub, eval_X, eval_rename, pt_comp_vW hy, pt_sgn hy, encB,
-      eval_bitPt_encTbl (c := wVar c 2) _ c.l₆.var.2]
+      eval_bitPt_encTbl (c := wVar c 2) _ c.l₆.var.isLt]
     exact fac h₆
 
 /-- **The formula check of the honest PCP holds identically** when the window tables satisfy the
@@ -556,7 +557,7 @@ theorem eval_systemPoly_eq_zero (R : RTables) (Lt : LTables)
       (Lt.fL 2)) (x : Fin L.oW → Bool) :
     eval (pt x : Fin L.oW → F) (systemPoly (encB L.oW R.tO) (encZ L.ℓ Lt.fLa) (encZ L.ℓ Lt.fLb)
       fun k => encZ L.dm (Lt.fL k)) = 0 := by
-  have hu : (cubeIndex x : ℕ) < 2 ^ L.oW := (cubeIndex x).2
+  have hu : (cubeIndex x : ℕ) < 2 ^ L.oW := (cubeIndex x).isLt
   rw [pt_eq_bitPt_cubeIndex]
   generalize (cubeIndex x : ℕ) = u at hu
   have hN : 0 < 2 ^ L.ℓ := Nat.two_pow_pos _

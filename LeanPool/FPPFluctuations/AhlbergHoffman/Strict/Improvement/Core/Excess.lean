@@ -51,7 +51,7 @@ to `p.1.1 (k + 1)`, with occurrence label `p.2.1 k`) pays its weight times the l
 `Roads.fractionalOccurrenceCost`. -/
 noncomputable def fractionalOccurrenceCost (ω : Config) (p : ParametrizedWalk) (a b : ℝ) : ℝ :=
   ∑ k ∈ Finset.Icc ⌊a⌋ ⌈b⌉, Roads.occurrenceOverlap a b k *
-    (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)
+    (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)
 
 /-- `Q_n` of the portion of `p` between occurrence coordinates `a ≤ b` (Part V, (3.2)). -/
 noncomputable def forwardExcess (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)

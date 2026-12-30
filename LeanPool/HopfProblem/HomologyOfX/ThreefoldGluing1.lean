@@ -66,7 +66,7 @@ private def
     p :=
     (H (p.1, CuspCentralHomology.actualFibreIntoClosed D.correction D.radius η t htη p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (H.continuous.comp
         (continuous_fst.prodMk
           ((CuspCentralHomology.actualFibreIntoClosed D.correction D.radius η t
@@ -156,7 +156,7 @@ private theorem ThreefoldHomologyCuspFibre.heightParameter_norm (D : SpecialPeri
 private def ThreefoldHomologyCuspFibre.fibreToFull (D : SpecialPeriods.CuspFamily.Data)
     (h : ThreefoldOverlapMappingTorus.Cusp.Height D.radius) :
     C(RealTorus₄, ThreefoldHomologyFinitenessCusp.FullSpace D) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ :
+  (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(CuspUniformization.PuncturedQuotient D.correction D.radius,
           ThreefoldHomologyFinitenessCusp.FullSpace D)).comp
     (ThreefoldOverlapMappingTorus.Cusp.fibreToPunctured D h)
@@ -276,7 +276,7 @@ private def ThreefoldHomologyCuspFibre.heightFibreHomeomorph (D : SpecialPeriods
 private theorem ThreefoldHomologyCuspFibre.heightFibreHomeomorph_inclusion
     (D : SpecialPeriods.CuspFamily.Data) (h : ThreefoldOverlapMappingTorus.Cusp.Height D.radius) :
     (actualFibreInclusion D (heightParameter D h)).comp
-        (heightFibreHomeomorph D h : C(RealTorus₄, _)) =
+        ((heightFibreHomeomorph D h).toContinuousMap : C(RealTorus₄, _)) =
       fibreToFull D h :=
   rfl
 
@@ -291,7 +291,7 @@ private def ThreefoldHomologyCuspFibre.fibreHeightHomotopy (D : SpecialPeriods.C
           MappingTorus.HomologyCover.fibreInclusion ThreefoldOverlapMappingTorus.Cusp.monodromy
             p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       ((ThreefoldOverlapMappingTorus.Cusp.puncturedProductHomeomorph D).symm.continuous.comp
         (((ThreefoldOverlapMappingTorus.Cusp.heightContraction D.radius h₀).continuous.comp
               (continuous_fst.prodMk continuous_const)).prodMk

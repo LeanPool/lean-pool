@@ -54,7 +54,7 @@ lemma pay (h : Fees q b c) (cold : Cool q n) (kill : n • w = 0) :
     exact ⟨0,by simp [kill]⟩
   obtain ⟨a,e,k⟩ := h
   obtain ⟨m,_,im⟩ := Nat.exists_mul_mod_eq_one_of_coprime
-    ((q.2.coprime_iff_not_dvd.mpr cold).pow_left a) lt
+    ((q.property.coprime_iff_not_dvd.mpr cold).pow_left a) lt
   have t := Nat.mod_add_div (q.val ^ a * m) n
   rw [im] at t
   refine ⟨e*m,?_⟩
@@ -67,7 +67,7 @@ private lemma kernel {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
   let K := f.toAddMonoidHom.ker
   let g (x : K × K × K × K) : (GL2.map f).ker := by
     have zero (a : K) : f a = 0 := a.property
-    refine ⟨⟨1+x.1.1, x.2.1.1, x.2.2.1.1, 1+x.2.2.2.1, h _ (by simp [zero])⟩, ?_⟩
+    refine ⟨⟨1+x.1.val, x.2.1.val, x.2.2.1.val, 1+x.2.2.2.val, h _ (by simp [zero])⟩, ?_⟩
     rw [MonoidHom.mem_ker]
     ext <;> simp [zero]
   have bij : Function.Bijective g := by
@@ -130,14 +130,14 @@ variable {j : ℕ}
 
 /-- The element of the fleet given by the level `n` reduction of a reel element lying in `ball q j`.
 -/
-def join (g : Reel q) (m : g.1 ∈ ball q j) : A.Fleet j :=
-  ⟨Kq.res q A.n g.1, by rw [fleet,stopDelta_eq]; exact ⟨g.1,⟨m,g.2⟩,rfl⟩⟩
+def join (g : Reel q) (m : g.val ∈ ball q j) : A.Fleet j :=
+  ⟨Kq.res q A.n g.val, by rw [fleet,stopDelta_eq]; exact ⟨g.val,⟨m,g.property⟩,rfl⟩⟩
 
 namespace Fleet
 
 variable {A} (i : A.Fleet j)
 
-lemma exists_reel : ∃ g : Reel q, g.1 ∈ ball q j ∧ Kq.res q A.n g.1 = i.1 := by
+lemma exists_reel : ∃ g : Reel q, g.val ∈ ball q j ∧ Kq.res q A.n g.val = i.val := by
   rcases i with ⟨i,h⟩
   change i ∈ A.fleet j at h
   rw [fleet,stopDelta_eq] at h
@@ -147,8 +147,8 @@ lemma exists_reel : ∃ g : Reel q, g.1 ∈ ball q j ∧ Kq.res q A.n g.1 = i.1 
 /-- A chosen reel element associated with `i`. -/
 def reel : Reel q := i.exists_reel.choose
 
-lemma deep : i.reel.1 ∈ ball q j := i.exists_reel.choose_spec.1
-lemma res : Kq.res q A.n i.reel.1 = i.1 := i.exists_reel.choose_spec.2
+lemma deep : i.reel.val ∈ ball q j := i.exists_reel.choose_spec.1
+lemma res : Kq.res q A.n i.reel.val = i.val := i.exists_reel.choose_spec.2
 
 end Fleet
 

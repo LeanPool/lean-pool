@@ -76,9 +76,7 @@ theorem
         (Fintype.card (Fin d) : ℝ) * Ccross)
     (hs : 0 < s) (ht : 0 < t) (hst : s + t < 1)
     (hEllCube : IsEllipticFieldOn lam Lam (cubeSet Q) a)
-    (hlarge :
-      (d : ℝ) * (3 : ℝ) ^ ((d : ℝ) + 1) *
-          (geometricDiscount (1 : ℝ) 1)⁻¹ *
+    (hlarge : (d : ℝ) * (3 : ℝ) ^ ((d : ℝ) + 1) * (geometricDiscount (1 : ℝ) 1)⁻¹ *
         (12 * (quantitativeCubeCutoffHessianConst d * cubeScaleFactor Q /
               (cubeRadius Q) ^ (2 : ℕ)) +
           6 * (quantitativeCubeCutoffGradientConst d / cubeRadius Q)) ≤
@@ -230,14 +228,10 @@ theorem
         (by simpa [CeffLocal] using hlarge))
   have hlocal :
       coarseCaccioppoliFluxEnergyExactConstantCoeff R a *
-          (B + cubeBesovScaleWeight 1 R *
-            cubeLpNorm R ∞
-              (scalarCutoffGradientField
+          (B + cubeBesovScaleWeight 1 R * cubeLpNorm R ∞ (scalarCutoffGradientField
                 (coarseCaccioppoliLocalCanonicalFun Q center ρ₁ ρm))) ≤
         coarseCaccioppoliSingleCubeBoundaryConstantBaseCoeff R a CeffLocal kR := by
-    have hlocal' :=
-      coarseCaccioppoliConstantFluxEnergy_le_boundaryCoefficient_of_factorBounds
-        R a
+    have hlocal' := coarseCaccioppoliConstantFluxEnergy_le_boundaryCoefficient_of_factorBounds R a
         (scalarCutoffGradientField (coarseCaccioppoliLocalCanonicalFun Q center ρ₁ ρm))
         j hB_nonneg
         (Ceff := CeffLocal) (kR := kR + (j : ℝ))
@@ -266,9 +260,7 @@ theorem
           hscale_const hj_le_height_add_two)
     simpa [coarseCaccioppoliSingleCubeBoundaryConstantCoeff,
       coarseCaccioppoliSingleCubeBoundaryConstantBaseCoeff] using hsingle
-  exact le_trans
-    (by simpa [ξ, B, K] using hlocal)
-    hbase_le
+  exact le_trans (by simpa [ξ, B, K] using hlocal) hbase_le
 
 /-- All-radii split constant branch of the local-patch exact-to-parent-raw
 coefficient constructor.

@@ -47,7 +47,7 @@ theorem ennreal_two_source_product_le_of_upperBound
       C * a * (C * b) = (C * C) * (a * b) := by ring
       _ ≤ (Cbar * C) * (a * b) := mul_le_mul_of_nonneg_right hCC hab
       _ = Cbar * C * a * b := by ring
-  exact ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
+  exact pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod) p
 
 end RegularityStructures
 

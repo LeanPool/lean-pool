@@ -122,8 +122,8 @@ instance roseQuiver {n : ℕ} (w : Fin n → List (Sum G H)) :
 /-- Reverses an arrow in the rose quiver. -/
 def roseReverseArrow {n : ℕ} {w : Fin n → List (Sum G H)}
     {a b : RoseVertex w} (e : a ⟶ b) : b ⟶ a :=
-  ⟨RoseEdge.flip e.1, by rw [roseEdgeSource_flip, e.2.2],
-    by rw [roseEdgeTarget_flip, e.2.1]⟩
+  ⟨RoseEdge.flip e.val, by rw [roseEdgeSource_flip, e.property.2],
+    by rw [roseEdgeTarget_flip, e.property.1]⟩
 
 instance roseHasReverse {n : ℕ} (w : Fin n → List (Sum G H)) :
     HasInvolutiveReverse (RoseVertex w) where
@@ -131,8 +131,8 @@ instance roseHasReverse {n : ℕ} (w : Fin n → List (Sum G H)) :
   inv' := by
     intro a b e
     apply Subtype.ext
-    change RoseEdge.flip (RoseEdge.flip e.1) = e.1
-    cases e.1 with
+    change RoseEdge.flip (RoseEdge.flip e.val) = e.val
+    cases e.val with
     | mk i k forward =>
         cases forward <;> rfl
 
@@ -168,12 +168,12 @@ theorem rose_allArrow_reverse_ne {n : ℕ}
 /-- Labels the rose by the letters of the prescribed petal words. -/
 def roseLabelling {n : ℕ} (w : Fin n → List (Sum G H)) :
     BinaryLabelling (G := G) (H := H) (V := RoseVertex w) where
-  label := fun e => roseEdgeLabel e.1
+  label := fun e => roseEdgeLabel e.val
   reverse_label := by
     intro a b e
-    change roseEdgeLabel (RoseEdge.flip e.1) =
-      factorWordInv (roseEdgeLabel e.1)
-    cases e.1 with
+    change roseEdgeLabel (RoseEdge.flip e.val) =
+      factorWordInv (roseEdgeLabel e.val)
+    cases e.val with
     | mk i k forward =>
         cases forward
         · simpa [roseEdgeLabel, RoseEdge.flip, factorWordInv] using

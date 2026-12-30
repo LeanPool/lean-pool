@@ -169,7 +169,7 @@ omit [DecidableEq k] [(i : k) → DecidableEq (s i)] in
 theorem Module.Dual.pi.IsFaithfulPosMap.map_star (hψ : ∀ i,
   (ψ i).IsFaithfulPosMap) (x : PiMat ℂ k s) :
     pi ψ (star x) = star (pi ψ x) :=
-  pi.IsPosMap.isReal (fun i => (hψ i).1) x
+  pi.IsPosMap.isReal (fun i => (hψ i).toIsPosMap) x
 
 omit [DecidableEq k] in
 theorem Nontracial.Pi.unit_adjoint_eq [hψ : ∀ i, (ψ i).IsFaithfulPosMap] :
@@ -276,10 +276,8 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.sig (hψ : ∀ i, (ψ i).IsFai
       simp_rw [mul_assoc]
       simp only [← mul_assoc (Pi.PosDef.rpow hQ z) (Pi.PosDef.rpow hQ (-z)),
         Pi.PosDef.rpow_hMul_rpow, add_neg_cancel, Pi.PosDef.rpow_zero, one_mul]
-    commutes' := fun r => by
-      simp only [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one,
-        Pi.PosDef.rpow_hMul_rpow, neg_add_cancel, Pi.PosDef.rpow_zero]
-        }
+    map_smul' := fun r x => by
+      simp only [mul_smul_comm, smul_mul_assoc] }
 
 omit [Fintype k] [DecidableEq k] in
 @[simp]
@@ -561,7 +559,7 @@ theorem Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply [hψ : ∀ i, (ψ i).IsF
 /-- Transpose each matrix block of a product as an algebra equivalence to the opposite algebra. -/
 @[simps]
 def Pi.transposeAlgEquiv (p : Type _) (n : p → Type _)
-    [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] :
+    [∀ i, Fintype (n i)] :
     (PiMat ℂ p n) ≃ₐ[ℂ] (PiMat ℂ p n)ᵐᵒᵖ
     where
   toFun A := MulOpposite.op fun i => (A i)ᵀ
@@ -574,12 +572,9 @@ def Pi.transposeAlgEquiv (p : Type _) (n : p → Type _)
   map_mul' A B := by
     simp only [Pi.mul_apply, transpose_mul, ← MulOpposite.op_mul]
     rfl
-  commutes' c := by
-    simp only [Algebra.algebraMap_eq_smul_one, Pi.smul_apply, Pi.one_apply, transpose_smul,
-      transpose_one]
-    rfl
+  map_smul' _ _ := rfl
 
-omit [Fintype k] [DecidableEq k] in
+omit [Fintype k] [DecidableEq k] [(i : k) → DecidableEq (s i)] in
 theorem Pi.transposeAlgEquiv_symm_op_apply (A : PiMat ℂ k s) :
     (Pi.transposeAlgEquiv k s).symm (MulOpposite.op A) = fun i => (A i)ᵀ :=
   rfl
@@ -626,9 +621,9 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.psiInvFun'
                 a)⟩⟨Module.Dual.pi.IsFaithfulPosMap.sig hψ₂ (-r)
               (star (pi.IsFaithfulPosMap.basis hψ₂ b))|))
   map_add' x y := by
-    simp_rw [LinearEquiv.map_add, Finsupp.add_apply, add_smul, Finset.sum_add_distrib]
+    simp_rw [LinearEquiv.map_add, _root_.add_apply, add_smul, Finset.sum_add_distrib]
   map_smul' r x := by
-    simp_rw [LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
+    simp_rw [LinearEquiv.map_smul, _root_.smul_apply, smul_eq_mul, ← smul_smul, ← Finset.smul_sum,
       RingHom.id_apply]
 
 omit [DecidableEq k] [DecidableEq k₂] in
@@ -660,7 +655,7 @@ theorem Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv [hψ : ∀ i, (ψ i).IsFait
   withPiInnerTac[ψ₂]
   rw [Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply,
     Module.Dual.pi.IsFaithfulPosMap.psiInvFun'_apply]
-  simp_rw [LinearEquiv.coe_coe, op_apply, MulOpposite.unop_op, star_star,
+  simp_rw [LinearEquiv.coe_toLinearMap, op_apply, MulOpposite.unop_op, star_star,
     Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig, neg_add_cancel,
     Module.Dual.pi.IsFaithfulPosMap.sig_zero]
 
@@ -676,7 +671,8 @@ theorem Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv [hψ : ∀ i, (ψ i).IsFai
   withPiInnerTac[ψ₂]
   rw [Module.Dual.pi.IsFaithfulPosMap.psiInvFun'_apply,
     Module.Dual.pi.IsFaithfulPosMap.psiToFun'_apply]
-  simp_rw [LinearEquiv.coe_coe, Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig, add_neg_cancel,
+  simp_rw [LinearEquiv.coe_toLinearMap, Module.Dual.pi.IsFaithfulPosMap.sig_apply_sig,
+      add_neg_cancel,
     Module.Dual.pi.IsFaithfulPosMap.sig_zero, star_star, op_apply, MulOpposite.op_unop]
 
 /-- Linear equivalence between linear maps and tensor products for faithful positive block
@@ -689,15 +685,19 @@ noncomputable def Module.Dual.pi.IsFaithfulPosMap.psi (hψ : ∀ i, (ψ i).IsFai
   { toFun := fun x => Module.Dual.pi.IsFaithfulPosMap.psiToFun' hψ hψ₂ t r x
     invFun := fun x => Module.Dual.pi.IsFaithfulPosMap.psiInvFun' hψ₂ hψ t r x
     left_inv := fun x => by
-      withPiInnerTac[ψ]
-      withPiInnerTac[ψ₂]
-      obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne x
-      simp only [map_sum, Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv]
+      dsimp only
+      obtain ⟨α, β, h⟩ := withPiInner[ψ] (withPiInner[ψ₂] (LinearMap.exists_sum_rankOne x))
+      rw [h, map_sum, map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      exact withPiInner[ψ] (withPiInner[ψ₂]
+        (Module.Dual.pi.IsFaithfulPosMap.Psi_left_inv t r (α i) (β i)))
     right_inv := fun x => by
-      withPiInnerTac[ψ]
-      withPiInnerTac[ψ₂]
+      dsimp only
       obtain ⟨α, β, rfl⟩ := x.eq_span
-      simp only [Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv, map_sum]
+      rw [map_sum, map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      exact withPiInner[ψ] (withPiInner[ψ₂]
+        (Module.Dual.pi.IsFaithfulPosMap.Psi_right_inv t r (α i) (β i)))
     map_add' := fun x y => by simp_rw [map_add]
     map_smul' := fun r x => by
       simp_all }

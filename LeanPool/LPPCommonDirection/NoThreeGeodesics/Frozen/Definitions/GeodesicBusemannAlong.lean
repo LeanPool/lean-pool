@@ -28,7 +28,7 @@ namespace LPP.NoThreeGeodesics
 and a geodesic in the domains of `geodesicBusemann`. -/
 noncomputable abbrev geodesicBusemannAlong {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {hμ : NotAPointMass μ} {hmoment : HasAbsoluteMomentAbove μ 2}
-    (ω : GeodesicBusemannEnvironment μ hμ hmoment) (π : GeodesicBusemannRay ω.1) :
+    (ω : GeodesicBusemannEnvironment μ hμ hmoment) (π : GeodesicBusemannRay ω.val) :
     LatticeField :=
   geodesicBusemann μ hμ hmoment ω π
 

@@ -147,7 +147,7 @@ def SeedStructAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT : ℕ) (nW : 
     (ι : CompIn (Gt'.retained M 1 A.RT).comps ≃ CompIn seed.comps),
     SeedCtx A sXT sZT nW cr CL Cχ kW cP CP cH Cw M D a lawW PW Gw aM tp lawT Gt' seed rootM rootR
       seedKc ι →
-    seed.level = M - 1 ∧ (∀ v : CompIn seed.comps, v.1.births = []) ∧
+    seed.level = M - 1 ∧ (∀ v : CompIn seed.comps, v.val.births = []) ∧
       (∀ v u (γ : seed.fam.Γ v u), ∃ k tag, seed.prov v u γ = .seed k tag) ∧
       seed.fam.HasDepthAtMost A.r0 ∧
       (∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ A.Dt ∧
@@ -235,13 +235,13 @@ def SeedEnvelopeAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT : ℕ) (nW 
     (∀ (P : ProvParams) (freshK : ℕ → KernelSpec), ∀ kk ≤ kS.Ks, ∀ w : CompIn seed.comps → ℝ,
       (w = fun _ => 1) ∨ w = seed.marker law →
       SchurBound (Ce * D.eps (M - 1 - 1) ^ (D.q * A.τe))
-        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.1.root)
-          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.kap seed.level)
+        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.val.root)
+          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.kap seed.level)
           (rhoStar D kS.c₀ seed.level) (fun v => seed.mass law v / w v ^ 2) kk A.Ds
           (tp + D.termH M) (a + A.T₀) kS.cker
           (fun v u γ => (seed.kernelOf P seedKc freshK v u γ).width)
-          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-          (fun v u γ d => seed.physCoeff v u γ d.1))) ∧
+          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
+          (fun v u γ d => seed.physCoeff v u γ d.val))) ∧
     IsSeedPointwiseMolecular law kS seed (tp + D.termH M) (a + A.T₀)
 
 /-- The quiet structure at one level (the untrimmed quiet set), and the carried
@@ -573,26 +573,27 @@ theorem terminalRetained_of_native {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ
     (hG : G.IsContextCertified kI) (hpar : G.IsSlotTransverse) (hnat : G.IsNatural Mn)
     (hshift : G.IsShiftInvariant) (hΛ : 1 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < b) (hε : 0 < D.eps (G.level - 1))
-    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1)
-    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2)
+    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val)
+    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.val ≤ 2)
     (hρ : 0 < D.termRho cr M) (hρε : D.termRho cr M ≤ D.eps (G.level - 1))
     (hSzero : ∀ v u (γ : G.fam.Γ v u), ∀ ϱ : ℝ, 0 < ϱ →
       IsSpatialRegularizerTorus ϱ 0 Dm tp tf cker (G.kernelOf Pt seedKt freshKt v u γ).width
         (G.sysS Pt seedKt freshKt φ₀ hφ₀ v u γ))
     (hschur : ∀ kk ≤ K, SchurBound (1 / 8) (kernelSchurMatrix (ι := CompIn G.comps)
-      (h := fun v => ScalarH v.1.root) (Γ := G.fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+      (h := fun v => ScalarH v.val.root) (Γ := G.fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
       (D.κ (M - 1)) (D.termRho cr M) (fun v => G.mass lawT v) kk Dm tp tf cker
       (fun v u γ => (G.kernelOf Pt seedKt freshKt v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1))) :
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val))) :
     TerminalRetainedClauses lawT Pt seedKt freshKt φ₀ hφ₀ cker M K cr tp tf G := by
   refine ⟨hschur, fun v u γ ϱ hϱ kk _ => ?_, fun v u γ d => ?_⟩
   · exact spatial_regularizer_all_orders ϱ Dm tp tf cker _ _ (hSzero v u γ ϱ hϱ) kk
   · refine ⟨native_physCoeff_joint_measurable_of_context hG hpar hnat hΛ hi hj hb hε tp tf hm hm2
-      v u γ d.1, fun t ht => native_physCoeff_all_order_smooth hG hpar hnat hi hj hb hε tp tf
-      v u γ (hm v) (hm2 v) K d.1 t ht, fun t _ => native_physCoeff_periodic hnat hshift v u γ d.1 t,
+      v u γ d.val, fun t ht => native_physCoeff_all_order_smooth hG hpar hnat hi hj hb hε tp tf
+      v u γ (hm v) (hm2 v) K d.val t ht, fun t _ => native_physCoeff_periodic hnat hshift v
+        u γ d.val t,
       native_physCoeff_all_order_seminorm_finite hG hpar hnat hi hj hb hε tp tf v u γ (hm v)
-      (hm2 v) _ hρ hρε K d.1⟩
+      (hm2 v) _ hρ hρε K d.val⟩
 
 end AVRegularity.EntryTerminal.Route
 end

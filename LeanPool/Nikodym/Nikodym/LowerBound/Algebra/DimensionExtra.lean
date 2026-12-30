@@ -39,20 +39,20 @@ theorem ringKrullDim_quotient_le_of_forall_isPrime (J : Ideal R) (n : ℕ)
     ringKrullDim (R ⧸ J) ≤ n := by
   rw [ringKrullDim_quotient, Order.krullDim]
   refine iSup_le fun l ↦ ?_
-  set p : Ideal R := l.head.1.asIdeal with hp
-  have hJp : J ≤ p := (PrimeSpectrum.mem_zeroLocus _ _).mp l.head.2
-  have hl : ∀ i, (l i).1 ∈ PrimeSpectrum.zeroLocus (R := R) p := fun i ↦
+  set p : Ideal R := l.head.val.asIdeal with hp
+  have hJp : J ≤ p := (PrimeSpectrum.mem_zeroLocus _ _).mp l.head.property
+  have hl : ∀ i, (l i).val ∈ PrimeSpectrum.zeroLocus (R := R) p := fun i ↦
     (PrimeSpectrum.mem_zeroLocus _ _).mpr
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr (Subtype.coe_le_coe.mpr (l.head_le i)))
   let l' : LTSeries (PrimeSpectrum.zeroLocus (R := R) p) :=
     { length := l.length
-      toFun := fun i ↦ ⟨(l i).1, hl i⟩
-      step := fun i ↦ show (l i.castSucc).1 < (l i.succ).1 from l.step i }
+      toFun := fun i ↦ ⟨(l i).val, hl i⟩
+      step := fun i ↦ show (l i.castSucc).val < (l i.succ).val from l.step i }
   calc ((l.length : ℕ∞) : WithBot ℕ∞) = l'.length := rfl
     _ ≤ Order.krullDim (PrimeSpectrum.zeroLocus (R := R) p) :=
         Order.LTSeries.length_le_krullDim l'
     _ = ringKrullDim (R ⧸ p) := (ringKrullDim_quotient p).symm
-    _ ≤ n := h p l.head.1.2 hJp
+    _ ≤ n := h p l.head.val.isPrime hJp
 
 end General
 

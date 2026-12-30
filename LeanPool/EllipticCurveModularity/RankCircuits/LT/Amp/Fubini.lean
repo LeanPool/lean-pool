@@ -26,7 +26,7 @@ variable {A : Amp X} {s : Set X} {F : X → Y → ℂ} {f : X → ℂ} {μ : Mea
 lemma Within.fubini [CompactSpace s] (h : A.Within s)
     (c : ∀ y, Continuous (fun x => F x y))
     (i : Integrable (fun y => (⟨fun x => F x y,
-      (c y).comp continuous_subtype_val⟩ : C(s, ℂ))) μ)
+      (c y).comp continuous_subtypeVal⟩ : C(s, ℂ))) μ)
     (cf : Continuous f) (e : ∀ x ∈ s, f x = ∫ y, F x y ∂μ) :
     Integrable (fun y => A (fun x => F x y)) μ ∧
       A f = ∫ y, A (fun x => F x y) ∂μ := by
@@ -36,7 +36,7 @@ lemma Within.fubini [CompactSpace s] (h : A.Within s)
   rw [L.integral_comp_comm i]
   congr 1
   ext x
-  exact (e x x.2).trans (ContinuousMap.integral_apply i x).symm
+  exact (e x x.property).trans (ContinuousMap.integral_apply i x).symm
 
 variable [TopologicalSpace Y]
 
@@ -87,17 +87,17 @@ lemma integrable_section [CompactSpace s]
     {b : Y → ℝ} (i : Integrable b μ)
     (e : ∀ᵐ y ∂μ, ∀ x ∈ s, ‖F x y‖ ≤ b y) :
     Integrable (fun y => (⟨fun x => F x y,
-      c.comp (continuous_subtype_val.prodMk continuous_const)⟩ : C(s,ℂ))) μ := by
+      c.comp (continuous_subtypeVal.prodMk continuous_const)⟩ : C(s,ℂ))) μ := by
   let g : C(Y, C(s,ℂ)) := ContinuousMap.curry
-    ⟨_, c.comp ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)⟩
+    ⟨_, c.comp ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)⟩
   refine i.norm.mono' g.continuous.aestronglyMeasurable ?_
   filter_upwards [e] with y hy
   exact (ContinuousMap.norm_le _ (norm_nonneg _)).mpr fun x =>
-    (hy x x.2).trans (le_abs_self _)
+    (hy x x.property).trans (le_abs_self _)
 
 lemma Dominated.section_int (h : Dominated μ F) (s : Set X) [CompactSpace s] :
     Integrable (fun y => (⟨fun x => F x y,
-      (h.slice y).comp continuous_subtype_val⟩ : C(s,ℂ))) μ := by
+      (h.slice y).comp continuous_subtypeVal⟩ : C(s,ℂ))) μ := by
   obtain ⟨b,i,e⟩ := h.dom s (isCompact_iff_compactSpace.mpr inferInstance)
   exact integrable_section h.cont i e
 
@@ -142,13 +142,13 @@ lemma Within.hasSum (h : A.Within s) (hs : IsCompact s)
   obtain ⟨L,eL⟩ := h.represent
   simp_rw [← eL f cf, ← eL _ (c _)]
   apply L.hasSum
-  let g (i : ι) : C(s,ℂ) := ⟨_, (c i).comp continuous_subtype_val⟩
+  let g (i : ι) : C(s,ℂ) := ⟨_, (c i).comp continuous_subtypeVal⟩
   have hg : Summable g := hb.norm.of_norm_bounded fun i =>
     (ContinuousMap.norm_le _ (norm_nonneg _)).mpr fun x =>
-      (bd i x x.2).trans (le_abs_self _)
-  have eq : (⟨_,cf.comp continuous_subtype_val⟩ : C(s,ℂ)) = ∑' i, g i := by
+      (bd i x x.property).trans (le_abs_self _)
+  have eq : (⟨_,cf.comp continuous_subtypeVal⟩ : C(s,ℂ)) = ∑' i, g i := by
     ext x
-    exact (e x x.2).trans ((ContinuousMap.evalCLM ℂ x).hasSum hg.hasSum).tsum_eq
+    exact (e x x.property).trans ((ContinuousMap.evalCLM ℂ x).hasSum hg.hasSum).tsum_eq
   exact eq.symm ▸ hg.hasSum
 
 lemma continuous_tsum_of_compact_dom (c : ∀ i, Continuous (u i))

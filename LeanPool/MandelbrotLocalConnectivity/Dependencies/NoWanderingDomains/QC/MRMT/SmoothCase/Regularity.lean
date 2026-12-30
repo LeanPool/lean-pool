@@ -277,9 +277,9 @@ theorem contDiffOne_of_continuous_hasWeakGradient {f gx gy : ℂ → ℂ}
   have hLcont : Continuous (fun z : ℂ =>
       Complex.reCLM.smulRight (gx z) + Complex.imCLM.smulRight (gy z)) := by
     have h1 : Continuous (fun z : ℂ => Complex.reCLM.smulRight (gx z)) :=
-      (ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM).continuous.comp hgx
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM).continuous.comp hgx
     have h2 : Continuous (fun z : ℂ => Complex.imCLM.smulRight (gy z)) :=
-      (ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM).continuous.comp hgy
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM).continuous.comp hgy
     exact h1.add h2
   constructor
   · rw [contDiff_one_iff_fderiv]

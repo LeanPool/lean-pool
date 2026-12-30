@@ -70,7 +70,8 @@ theorem exists_subseq_tendsto_of_memWeakSobolev [Nontrivial V] {f : ℕ → V �
       Tendsto (fun k => eLpNorm (f (φ k) - (u : V → ℂ)) 2 (volume.restrict Ω.carrier)) atTop
         (𝓝 0) := by
   obtain ⟨C, hC, hext⟩ := Ω.exists_extendsSobolev (p := 2) ENNReal.one_lt_two ENNReal.ofNat_ne_top
-  choose F hF hFf G hG hFG using fun n => hext (f n) (g n) (hf n) (hg n) (hfg n)
+  have hextLp := (extendsSobolev_iff_lp two_ne_zero).1 hext
+  choose F hF hFf G hG hFG using fun n => hextLp (f n) (g n) (hf n) (hg n) (hfg n)
   have hK : C * M ≠ ∞ := ENNReal.mul_ne_top hC hM
   obtain ⟨φ, hφ, u, hu⟩ := exists_subseq_tendsto_restr_of_hasWeakLineDeriv Ω.isBounded
     (gridBasis V) hG (M := (C * M).toReal) fun n =>
@@ -93,10 +94,11 @@ theorem exists_norm_le_restrictL2 [Nontrivial V] :
         (toL2 (u : H^{1}(V))) (g i)) →
       ‖u‖ ≤ C * (‖restrictL2 Ω.toOpens u‖ + ∑ i, ‖g i‖) := by
   obtain ⟨C, hC, hext⟩ := Ω.exists_extendsSobolev (p := 2) ENNReal.one_lt_two ENNReal.ofNat_ne_top
+  have hextLp := (extendsSobolev_iff_lp two_ne_zero).1 hext
   refine ⟨C.toReal, fun u g hg => ?_⟩
   have hf : MemLp (toL2 (u : H^{1}(V)) : V → ℂ) 2 (volume.restrict Ω.carrier) :=
     (Lp.memLp _).restrict _
-  obtain ⟨F, hF, hFf, G, hG, hb⟩ := hext _ (fun i => g i) hf (fun i => Lp.memLp (g i)) hg
+  obtain ⟨F, hF, hFf, G, hG, hb⟩ := hextLp _ (fun i => g i) hf (fun i => Lp.memLp (g i)) hg
   have hS := (memSobolev_one_iff F).1 hF
   have hU : toL2 hS.toBesselPotentialSpace = F :=
     toL2_eq_of_toDistr_eq _ hS.toBesselPotentialSpace_toDistr.symm

@@ -275,7 +275,7 @@ private theorem memLp_eightFifths_of_moments {B V X : Omega → ℝ}
     (hBn : eLpNorm B 8 mu ≤ ENNReal.ofReal Cb)
     (hVn : eLpNorm V 4 mu ≤ ENNReal.ofReal Cv) :
     MemLp X (8 / 5 : ℝ≥0∞) mu :=
-  (lt_of_le_of_lt
+  (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt
       (eLpNorm_energy_le_of_moments hB0 hV0 hX0 hdom hXm hBm hVm hCb0 hCv0 hBn hVn)
       ENNReal.ofReal_lt_top)
 
@@ -388,25 +388,25 @@ domain and the cutoff enter the definition independently. -/
 private theorem lambdaSqUpper_eq_cutoffUpperEllipticity (M : ABKModel d) (k L : ℤ)
     {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
     (omega : CutoffSample d) :
-    Ch02.LambdaSq (originCube d k) s q.1
+    Ch02.LambdaSq (originCube d k) s q.val
         (coefficientCutoffTriadicCoeffFamily M L omega) =
       Observable.cutoffUpperEllipticity M k L s hs q omega := by
   let : NeZero d := Algsuperdiff.Section3.Provider.BadEvents.neZeroOfModel M
   rw [congrFun (Observable.cutoffUpperEllipticity_eq_literal M k L s hs q) omega]
-  change _ = Ch04.LambdaSqCoeffField (originCube d k) s q.1
+  change _ = Ch04.LambdaSqCoeffField (originCube d k) s q.val
       (Cutoff.coefficientCutoff M.nu L omega)
   rw [Ch04.LambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M L omega)]
   exact Ch02.LambdaSq_eq_ofAEEq
     (Algsuperdiff.Section3.Provider.Tail.coefficientCutoffFamily_aeeq M L omega)
-    (originCube d k) s q.1
+    (originCube d k) s q.val
 
 /-- The centred inverse lower endpoint, at domain scale `k` and cutoff scale
 `L`. -/
 private theorem lambdaSqLower_inv_eq_cutoffLowerEllipticityInv (M : ABKModel d)
     (k L : ℤ) {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
     (omega : CutoffSample d) :
-    (Ch02.lambdaSq (originCube d k) s q.1
+    (Ch02.lambdaSq (originCube d k) s q.val
         (coefficientCutoffTriadicCoeffFamily M L omega))⁻¹ =
       Observable.cutoffLowerEllipticityInv M k L s hs q omega := by
   rw [congrFun (Observable.cutoffLowerEllipticityInv_eq_literal M k L s hs q) omega,
@@ -423,7 +423,7 @@ two multiscale endpoints. -/
 private theorem coarseEnvelopeCentred_eq_gauge (M : ABKModel d) (k L : ℤ)
     {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
     (sigma : PositiveScalar) (omega : CutoffSample d) :
-    coarseEnvelopeCentred M L sigma k s q.1 omega =
+    coarseEnvelopeCentred M L sigma k s q.val omega =
       2 * (Observable.cutoffUpperEllipticity M k L s hs q omega * (sigma : ℝ)⁻¹ +
         Observable.cutoffLowerEllipticityInv M k L s hs q omega * (sigma : ℝ)) := by
   rw [coarseEnvelopeCentred,
@@ -435,8 +435,8 @@ private theorem coarseEnvelopeCentred_eq_gauge (M : ABKModel d) (k L : ℤ)
 private theorem measurable_coarseEnvelopeCentred (M : ABKModel d) (k L : ℤ)
     {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
     (sigma : PositiveScalar) :
-    Measurable (coarseEnvelopeCentred M L sigma k s q.1) := by
-  have hfun : coarseEnvelopeCentred M L sigma k s q.1 =
+    Measurable (coarseEnvelopeCentred M L sigma k s q.val) := by
+  have hfun : coarseEnvelopeCentred M L sigma k s q.val =
       fun omega =>
         2 * (Observable.cutoffUpperEllipticity M k L s hs q omega * (sigma : ℝ)⁻¹ +
           Observable.cutoffLowerEllipticityInv M k L s hs q omega * (sigma : ℝ)) := by
@@ -451,14 +451,14 @@ private theorem measurable_coarseEnvelopeCentred (M : ABKModel d) (k L : ℤ)
 private theorem coarseEnvelopeCentred_nonneg (M : ABKModel d) (k L : ℤ)
     {s : ℝ} (hs : 0 < s) (q : CoarseEllipticityExponent)
     (sigma : PositiveScalar) (omega : CutoffSample d) :
-    0 ≤ coarseEnvelopeCentred M L sigma k s q.1 omega := by
+    0 ≤ coarseEnvelopeCentred M L sigma k s q.val omega := by
   rw [coarseEnvelopeCentred_eq_gauge M k L hs q sigma omega]
   have hu : 0 ≤ Observable.cutoffUpperEllipticity M k L s hs q omega :=
     Observable.cutoffUpperEllipticity_nonneg M k L s hs q omega
   have hl : 0 ≤ Observable.cutoffLowerEllipticityInv M k L s hs q omega :=
     Observable.cutoffLowerEllipticityInv_nonneg M k L s hs q omega
-  have hs0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.2.le
-  have hsi : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
+  have hs0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.property.le
+  have hsi : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
   have h1 : 0 ≤ Observable.cutoffUpperEllipticity M k L s hs q omega * (sigma : ℝ)⁻¹ :=
     mul_nonneg hu hsi
   have h2 : 0 ≤ Observable.cutoffLowerEllipticityInv M k L s hs q omega * (sigma : ℝ) :=
@@ -485,8 +485,8 @@ private theorem coarseEnvelopeCentred_le_weight_mul [NeZero d] (M : ABKModel d)
     (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) hmem hs hq
   have hLo := Ch02.descendant_lambdaSq_inv_le
     (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) hmem hs hq
-  have hsiginv0 : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
-  have hsig0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.2.le
+  have hsiginv0 : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
+  have hsig0 : (0 : ℝ) ≤ (sigma : ℝ) := sigma.property.le
   have h1 := mul_le_mul_of_nonneg_left hUp hsiginv0
   have h2 := mul_le_mul_of_nonneg_left hLo hsig0
   simp only [coarseEnvelopeCentred]
@@ -519,11 +519,11 @@ private theorem memLp_and_integral_envelope_field (d : ℕ) :
         M.gamma / 2 + Real.exp (-(C⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ M.gamma →
           MemLp
               (coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-                coarseExponentOne.1)
+                coarseExponentOne.val)
               8 (Cutoff.cutoffSampleLaw M).toMeasure ∧
             ∫ omega,
                 (coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-                  coarseExponentOne.1 omega) ^ (8 : ℝ)
+                  coarseExponentOne.val omega) ^ (8 : ℝ)
                 ∂(Cutoff.cutoffSampleLaw M).toMeasure ≤
               (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) ^ (8 : ℝ) := by
   obtain ⟨C, hC0, hgauge⟩ := integral_coarseEllipticityGauge_rpow_eight_le d
@@ -534,7 +534,7 @@ private theorem memLp_and_integral_envelope_field (d : ℕ) :
   obtain ⟨hmemG, hmomG⟩ := hgauge M m E hstate hE hEupper hgap m (by omega)
   have hgauge_eq : ∀ omega : CutoffSample d,
       coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-          coarseExponentOne.1 omega =
+          coarseExponentOne.val omega =
         2 * (Observable.cutoffUpperEllipticity M m m M.gamma
                 M.shellPrefix.gamma_pos coarseExponentOne omega *
               (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ +
@@ -545,7 +545,7 @@ private theorem memLp_and_integral_envelope_field (d : ℕ) :
       (Annealed.sigmaBar M (m - 1)) omega
   have hres := memLp_and_integral_of_le_two_mul
     (B := coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-      coarseExponentOne.1)
+      coarseExponentOne.val)
     (G := fun omega =>
       Observable.cutoffUpperEllipticity M m m M.gamma M.shellPrefix.gamma_pos
           coarseExponentOne omega * (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ +
@@ -616,48 +616,48 @@ private theorem principalComplementEnergy_comparisonBounds1 :
         (_ :
           MemLp
             (coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) m M.gamma
-              coarseExponentOne.1)
+              coarseExponentOne.val)
             (8 : ℝ≥0∞) (↑(cutoffSampleLaw M) : Measure (CutoffSample d)))
         (_ :
           ∫ (omega : CutoffSample d),
               coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) m M.gamma
-                  coarseExponentOne.1 omega ^
+                  coarseExponentOne.val omega ^
                 (8 : ℝ) ∂(↑(cutoffSampleLaw M) : Measure (CutoffSample d)) ≤
             ((2 : ℝ) * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) ^ (8 : ℝ))
         (_ :
           ∀ (omega : CutoffSample d),
             (0 : ℝ) ≤
               coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) m M.gamma
-                coarseExponentOne.1 omega),
+                coarseExponentOne.val omega),
         (∀ (omega : CutoffSample d),
             (0 : ℝ) ≤
               coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) R.scale M.gamma
-                coarseExponentOne.1 omega) ∧
+                coarseExponentOne.val omega) ∧
           MemLp
               (fun (omega : CutoffSample d) =>
                 coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) R.scale M.gamma
-                  coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+                  coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
               (8 : ℝ≥0∞) (↑(cutoffSampleLaw M) : Measure (CutoffSample d)) ∧
             AEStronglyMeasurable
                 (fun (omega : CutoffSample d) =>
                   coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) R.scale M.gamma
-                    coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+                    coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
                 (↑(cutoffSampleLaw M) : Measure (CutoffSample d)) ∧
               ∫ (omega : CutoffSample d),
                   coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - (1 : ℤ))) R.scale M.gamma
-                      coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega) ^
+                      coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega) ^
                     (8 : ℝ) ∂(↑(cutoffSampleLaw M) : Measure (CutoffSample d)) ≤
                 ((3 : ℝ) ^ (22 : ℝ) * ((2 : ℝ) * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) ^ (8 :
                   ℝ) := by
   intro d C M m h _ R ha hRscale hgamma hh _ hgpos hA0 hW0 hRm hGmem hGmom hG0
   have hF0 : ∀ omega : CutoffSample d,
       0 ≤ coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-        coarseExponentOne.1 omega := fun omega =>
+        coarseExponentOne.val omega := fun omega =>
     coarseEnvelopeCentred_nonneg M R.scale m hgpos coarseExponentOne
       (Annealed.sigmaBar M (m - 1)) omega
   have hFm : Measurable
       (coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-        coarseExponentOne.1) :=
+        coarseExponentOne.val) :=
     measurable_coarseEnvelopeCentred M R.scale m hgpos coarseExponentOne
       (Annealed.sigmaBar M (m - 1))
   -- the descendant promotion, at the numeral of the recurrence mesoscale
@@ -667,48 +667,48 @@ private theorem principalComplementEnergy_comparisonBounds1 :
     exact multiscaleDescendantWeight_recurrenceMesoScale_le M m h ha hh hgamma
   have hFle : ∀ omega : CutoffSample d,
       coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 omega ≤
+          coarseExponentOne.val omega ≤
         (3 : ℝ) ^ (22 : ℝ) *
           coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-            coarseExponentOne.1 omega := by
+            coarseExponentOne.val omega := by
     intro omega
     exact (coarseEnvelopeCentred_le_weight_mul M m (Annealed.sigmaBar M (m - 1)) hRm
-      hgpos coarseExponentOne.2 omega).trans
+      hgpos coarseExponentOne.property omega).trans
       (mul_le_mul_of_nonneg_right hweight (hG0 omega))
   have hFmem : MemLp
       (coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-        coarseExponentOne.1) 8 (cutoffSampleLaw M).toMeasure := by
+        coarseExponentOne.val) 8 (cutoffSampleLaw M).toMeasure := by
     refine MemLp.mono (hGmem.const_mul ((3 : ℝ) ^ (22 : ℝ))) hFm.aestronglyMeasurable
       (Filter.Eventually.of_forall fun omega => ?_)
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (hF0 omega)]
     exact (hFle omega).trans (le_abs_self _)
   have hFmom : ∫ omega : CutoffSample d,
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-            coarseExponentOne.1 omega ^ (8 : ℝ) ∂(cutoffSampleLaw M).toMeasure ≤
+            coarseExponentOne.val omega ^ (8 : ℝ) ∂(cutoffSampleLaw M).toMeasure ≤
       ((3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) ^ (8 : ℝ) :=
     integral_rpow_eight_le_of_le_const_mul hW0.le hA0 hF0 hG0 hFle hGmem hGmom
   -- the same two facts at the cube's base point
   have hBmem : MemLp
       (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+          coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
       8 (cutoffSampleLaw M).toMeasure :=
     memLp_comp_translateCutoffSample M (triadicCubeShift R) hFmem
   have hBm : AEStronglyMeasurable
       (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+          coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
       (cutoffSampleLaw M).toMeasure :=
     (hFm.comp (measurable_translateCutoffSample (triadicCubeShift R))).aestronglyMeasurable
   have hBmom : ∫ omega : CutoffSample d,
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-            coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega) ^ (8 : ℝ)
+            coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega) ^ (8 : ℝ)
         ∂(cutoffSampleLaw M).toMeasure ≤
       ((3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) ^ (8 : ℝ) := by
     have hpow : AEStronglyMeasurable
         (fun omega : CutoffSample d =>
           coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-            coarseExponentOne.1 omega ^ (8 : ℝ)) (cutoffSampleLaw M).toMeasure :=
+            coarseExponentOne.val omega ^ (8 : ℝ)) (cutoffSampleLaw M).toMeasure :=
       (((Real.continuous_rpow_const
         (by norm_num : (0 : ℝ) ≤ 8)).measurable).comp hFm).aestronglyMeasurable
     rw [integral_comp_translateCutoffSample M (triadicCubeShift R) hpow]
@@ -827,45 +827,33 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     ∃ Cbase c C : ℝ, 1 ≤ Cbase ∧ (d : ℝ) ^ 6 ≤ Cbase ∧ 0 < c ∧ 0 < C ∧
       ∀ (M : ABKModel d) (E : {E : ℝ // 1 ≤ E}) (m h : ℤ) (a : ℕ)
         (R : TriadicCube d) (P : CutoffSample d → BlockVec d),
-        Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
-        0 < h →
-        a ≤ 32 →
+        Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E → 0 < h → a ≤ 32 →
         R.scale = recurrenceMesoScale a M.gamma m h →
         max (Real.exp (2 * C)) (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
         c⁻¹ * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
         (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
         M.gamma / 2 + Real.exp (-(C⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ M.gamma →
-        M.gamma ≤ 1 / 1089 →
-        (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ →
-        AEStronglyMeasurable
+        M.gamma ≤ 1 / 1089 → (h : ℝ) ≤ 6 * Disorder.cstar M * M.gamma⁻¹ → AEStronglyMeasurable
             (fun omega : CutoffSample d => switchCubeEnergy M m R (P omega) omega)
             (cutoffSampleLaw M).toMeasure →
-        AEStronglyMeasurable
-            (fun omega : CutoffSample d =>
+        AEStronglyMeasurable (fun omega : CutoffSample d =>
               Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
             (cutoffSampleLaw M).toMeasure →
-        Integrable
-            (fun omega : CutoffSample d =>
+        Integrable (fun omega : CutoffSample d =>
               annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) ^ (2 : ℕ))
             (cutoffSampleLaw M).toMeasure →
-          Integrable
-              (fun omega : CutoffSample d =>
+          Integrable (fun omega : CutoffSample d =>
                 switchCubeEnergy M m R (P omega) omega *
-                  (principalBadEvent M (2 * Cbase) R (m - h)).indicator
-                    (fun _ => (1 : ℝ)) omega)
+                  (principalBadEvent M (2 * Cbase) R (m - h)).indicator (fun _ => (1 : ℝ)) omega)
               (cutoffSampleLaw M).toMeasure ∧
-          ∫ omega : CutoffSample d,
-              switchCubeEnergy M m R (P omega) omega *
-                (principalBadEvent M (2 * Cbase) R (m - h)).indicator
-                  (fun _ => (1 : ℝ)) omega
+          ∫ omega : CutoffSample d, switchCubeEnergy M m R (P omega) omega *
+                (principalBadEvent M (2 * Cbase) R (m - h)).indicator (fun _ => (1 : ℝ)) omega
               ∂(cutoffSampleLaw M).toMeasure ≤
-            (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) *
-                Real.sqrt
+            (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) * Real.sqrt
                   (∫ omega : CutoffSample d,
                     annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) ^ (2 : ℕ)
                     ∂(cutoffSampleLaw M).toMeasure) *
-              (Real.exp
-                  (-(c * Disorder.cstar M * M.gamma⁻¹ *
+              (Real.exp (-(c * Disorder.cstar M * M.gamma⁻¹ *
                     (3 : ℝ) ^ (-5 * Provider.BadEvents.scaleGapPos (m - h) R.scale) *
                     (3 : ℝ) ^ Provider.BadEvents.scaleGapPos R.scale (m - h))) +
                 Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ^
@@ -894,8 +882,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     have := mul_le_mul_of_nonneg_left (le_max_right C Kgate) hroot20
     nlinarith [this, hroot2, hKgate0]
   refine ⟨Cbase, c, Cout, hCbase, hCbased, hc, hCout0, ?_⟩
-  intro M E m h a R P hstate hh0 ha hRscale hEexp hEadm hEgamma hwindow hgamma hh
-    hXm hVm hVint
+  intro M E m h a R P hstate hh0 ha hRscale hEexp hEadm hEgamma hwindow hgamma hh hXm hVm hVint
   let : NeZero d := Algsuperdiff.Section3.Provider.BadEvents.neZeroOfModel M
   obtain ⟨hgpos, hcstar0, hginv0, hwindowC, hEexpC, hKgateE, hA0, hW0, hCb0, hRm, hRn⟩ :=
     (show ((0 : ℝ) < M.gamma) ∧ ((0 : ℝ) < Disorder.cstar M) ∧ ((0 : ℝ) < M.gamma⁻¹) ∧ (M.gamma /
@@ -911,31 +898,28 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   obtain ⟨hGmem, hGmom⟩ := henv M m E hstate hEexpC hEgamma hwindowC
   have hG0 : ∀ omega : CutoffSample d,
       0 ≤ coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) m M.gamma
-        coarseExponentOne.1 omega := fun omega =>
-    coarseEnvelopeCentred_nonneg M m m hgpos coarseExponentOne
-      (Annealed.sigmaBar M (m - 1)) omega
-  obtain ⟨hF0, hBmem, hBm, hBmom⟩ :=
-    (show (∀ omega : CutoffSample d,
+        coarseExponentOne.val omega := fun omega =>
+    coarseEnvelopeCentred_nonneg M m m hgpos coarseExponentOne (Annealed.sigmaBar M (m - 1)) omega
+  obtain ⟨hF0, hBmem, hBm, hBmom⟩ := (show (∀ omega : CutoffSample d,
       0 ≤ coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-        coarseExponentOne.1 omega) ∧ (MemLp
+        coarseExponentOne.val omega) ∧ (MemLp
       (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+          coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
       8 (cutoffSampleLaw M).toMeasure) ∧ (AEStronglyMeasurable
       (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+          coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
       (cutoffSampleLaw M).toMeasure) ∧ (∫ omega : CutoffSample d,
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-            coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega) ^ (8 : ℝ)
+            coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega) ^ (8 : ℝ)
         ∂(cutoffSampleLaw M).toMeasure ≤
       ((3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) ^ (8 : ℝ)) from
       @principalComplementEnergy_comparisonBounds1 (d) (C) (M) (m) (h) (a) (R) (ha) (hRscale)
         (hgamma) (hh) (hgpos) (hA0) (hW0) (hRm) (hGmem) (hGmom) (hG0))
-  have hBn : eLpNorm
-      (fun omega : CutoffSample d =>
+  have hBn : eLpNorm (fun omega : CutoffSample d =>
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-          coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+          coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
       8 (cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal
         ((3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹))) :=
     eLpNorm_eight_le_ofReal_of_moment (fun omega => hF0 _) hBmem hCb0 hBmom
@@ -943,8 +927,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   have hN0 : ∀ omega : CutoffSample d,
       0 ≤ annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega) := fun omega =>
     annealedSqrtNormSq_nonneg _ _
-  have hVmem : MemLp
-      (fun omega : CutoffSample d =>
+  have hVmem : MemLp (fun omega : CutoffSample d =>
         Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
       4 (cutoffSampleLaw M).toMeasure :=
     memLp_sqrt_four_of_integrable_sq hN0 hVm hVint
@@ -971,27 +954,23 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
       rw [← Real.rpow_mul hm40]
       norm_num
     rw [hroot, integral_congr_ae (Filter.Eventually.of_forall hV4), ← hm4]
-  have hVn : eLpNorm
-      (fun omega : CutoffSample d =>
+  have hVn : eLpNorm (fun omega : CutoffSample d =>
         Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
       4 (cutoffSampleLaw M).toMeasure ≤ ENNReal.ofReal (m4 ^ ((1 : ℝ) / 4)) :=
     eLpNorm_four_le_ofReal_of_moment (fun omega => Real.sqrt_nonneg _) hVmem hCv0 hVmom
   -- the pointwise domination, the nonnegativity and the event
-  have hdom : ∀ omega : CutoffSample d,
-      switchCubeEnergy M m R (P omega) omega ≤
+  have hdom : ∀ omega : CutoffSample d, switchCubeEnergy M m R (P omega) omega ≤
         coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-            coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega) *
+            coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega) *
           Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)) ^ (2 : ℕ) :=
     fun omega =>
       switchCubeEnergy_le_coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R
-        hgpos coarseExponentOne.2 (P omega) omega
+        hgpos coarseExponentOne.property (P omega) omega
   have hX0 : ∀ omega : CutoffSample d, 0 ≤ switchCubeEnergy M m R (P omega) omega :=
     fun _ => blockVecDot_coarseBlockMatrix_nonneg _ _ _
   have hE : MeasurableSet (principalBadEvent M (2 * Cbase) R (m - h)) :=
     measurableSet_principalBadEvent M (2 * Cbase) R (m - h)
-  set t : ℝ :=
-    Real.exp
-        (-(c * Disorder.cstar M * M.gamma⁻¹ *
+  set t : ℝ := Real.exp (-(c * Disorder.cstar M * M.gamma⁻¹ *
           (3 : ℝ) ^ (-5 * Provider.BadEvents.scaleGapPos (m - h) R.scale) *
           (3 : ℝ) ^ Provider.BadEvents.scaleGapPos R.scale (m - h))) +
       Real.exp (-Real.exp (c * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) with htdef
@@ -1005,7 +984,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     (mu := (cutoffSampleLaw M).toMeasure)
     (B := fun omega : CutoffSample d =>
       coarseEnvelopeCentred M m (Annealed.sigmaBar M (m - 1)) R.scale M.gamma
-        coarseExponentOne.1 (translateCutoffSample (triadicCubeShift R) omega))
+        coarseExponentOne.val (translateCutoffSample (triadicCubeShift R) omega))
     (V := fun omega : CutoffSample d =>
       Real.sqrt (annealedSqrtNormSq (Annealed.sigmaBar M (m - 1)) (P omega)))
     (X := fun omega : CutoffSample d => switchCubeEnergy M m R (P omega) omega)
@@ -1013,8 +992,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
     (fun omega => hF0 _) (fun _ => Real.sqrt_nonneg _) hX0 hdom hXm hBm hVm hCb0
     hCv0 hBn hVn hE htail
   have hsq : (m4 ^ ((1 : ℝ) / 4)) ^ (2 : ℕ) = Real.sqrt m4 := by
-    rw [← Real.rpow_natCast (m4 ^ ((1 : ℝ) / 4)) 2, ← Real.rpow_mul hm40,
-      Real.sqrt_eq_rpow]
+    rw [← Real.rpow_natCast (m4 ^ ((1 : ℝ) / 4)) 2, ← Real.rpow_mul hm40, Real.sqrt_eq_rpow]
     norm_num
   rw [hsq] at hmain
   refine ⟨hint, le_trans hmain ?_⟩
@@ -1024,8 +1002,7 @@ private theorem exists_const_integral_switchCubeEnergy_mul_principalBadEvent_ind
   have ht38 : (0 : ℝ) ≤ t ^ ((3 : ℝ) / 8) := Real.rpow_nonneg ht0 _
   have hS0 : (0 : ℝ) ≤ Real.sqrt m4 := Real.sqrt_nonneg _
   have hab : (0 : ℝ) ≤ (3 : ℝ) ^ (22 : ℝ) * 2 * (Disorder.cstar M)⁻¹ * M.gamma⁻¹ :=
-    mul_nonneg (mul_nonneg (mul_nonneg hW0.le (by norm_num))
-      (inv_pos.2 hcstar0).le) hginv0.le
+    mul_nonneg (mul_nonneg (mul_nonneg hW0.le (by norm_num)) (inv_pos.2 hcstar0).le) hginv0.le
   have hconst : (3 : ℝ) ^ (22 : ℝ) * (2 * (C * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) *
         (2 : ℝ) ^ ((3 : ℝ) / 8) ≤
       (3 : ℝ) ^ (22 : ℝ) * (2 * (Cout * (Disorder.cstar M)⁻¹ * M.gamma⁻¹)) := by

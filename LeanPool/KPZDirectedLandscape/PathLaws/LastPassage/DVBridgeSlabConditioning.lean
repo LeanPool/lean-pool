@@ -38,7 +38,7 @@ def restrictRows {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (r : Fin ℓ) → Fin (2 * k) →
       C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
   fun r i => (f i).comp ⟨fun u => ((cellHomeomorph t ht ℓ hℓ r).symm u).val,
-    continuous_subtype_val.comp (cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
+    continuous_subtypeVal.comp (cellHomeomorph t ht ℓ hℓ r).symm.continuous⟩
 
 /-- Full slab acceptance is the finite intersection of the `gridCellEvent` restrictions. -/
 theorem slabEvent_iff_physicalAcceptance {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)

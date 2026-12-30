@@ -94,7 +94,7 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
       ∃ f : CycSub E₀ N →
           {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
-        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.1 H'.1) ∧
+        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.val H'.val) ∧
         ∀ w : {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
           ((w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)).ord
@@ -105,7 +105,7 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
           HahnSeries ℚ (AlgebraicClosure ℚ) //
         ψ (jBar N) = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : AlgebraicClosure ℚ)},
       ∃ (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (g : ℚ),
-        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.1 x).order)
+        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.val x).order)
     (hPEO : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
       0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀) →
       Nat.card {ψ : modularFunctionFieldBar N →ₐ[AlgebraicClosure ℚ]
@@ -121,7 +121,7 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
   classical
   obtain ⟨E₀, hell, hj, f, hiff, hsize⟩ := hβ
   have hInd : ∀ ψ : Emb N j₀, ∃ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), Induces
-    ψ.1 w :=
+    ψ.val w :=
     by
     intro ψ
     obtain ⟨w, g, hg, hx⟩ := hEP ψ
@@ -138,9 +138,9 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
     intro ψ
     obtain ⟨g, hg, hx⟩ := hwOf ψ
     have h1 := hx (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)
-    have himg : ψ.1 (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀) =
+    have himg : ψ.val (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀) =
         HahnSeries.single (1 : ℚ) (1 : (AlgebraicClosure ℚ)) := by
-      rw [map_sub, ψ.2, AlgHom.commutes, hC]
+      rw [map_sub, ψ.property, AlgHom.commutes, hC]
       ring
     rw [himg, HahnSeries.order_single one_ne_zero] at h1
     have hgne : g ≠ 0 := ne_of_gt hg
@@ -156,7 +156,7 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
   let F : Emb N j₀ → {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
       0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)} :=
     fun ψ => ⟨wOf ψ, habove ψ⟩
-  have hFiff : ∀ (ψ : Emb N j₀) (w), F ψ = w ↔ Induces ψ.1 w.1 := by
+  have hFiff : ∀ (ψ : Emb N j₀) (w), F ψ = w ↔ Induces ψ.val w.val := by
     intro ψ w
     constructor
     · rintro rfl
@@ -164,23 +164,23 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
     · intro h
       exact Subtype.ext (hC535 (hwOf ψ) h)
   have hcardψ : ∀ w, Nat.card {ψ : Emb N j₀ // F ψ = w} =
-      (w.1.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)).toNat
+      (w.val.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)).toNat
         := by
     intro w
-    have e1 : {ψ : Emb N j₀ // F ψ = w} ≃ {ψ : Emb N j₀ // Induces ψ.1 w.1} :=
+    have e1 : {ψ : Emb N j₀ // F ψ = w} ≃ {ψ : Emb N j₀ // Induces ψ.val w.val} :=
       Equiv.subtypeEquivRight fun ψ => hFiff ψ w
-    have e2 : {ψ : Emb N j₀ // Induces ψ.1 w.1} ≃
+    have e2 : {ψ : Emb N j₀ // Induces ψ.val w.val} ≃
         {ψ : ↥(modularFunctionFieldBar N) →ₐ[(AlgebraicClosure ℚ)] HahnSeries ℚ (AlgebraicClosure ℚ)
           //
           ψ (jBar N) = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : (AlgebraicClosure ℚ)) ∧
-          Induces ψ w.1} :=
+          Induces ψ w.val} :=
       Equiv.subtypeSubtypeEquivSubtypeInter
         (fun ψ : ↥(modularFunctionFieldBar N) →ₐ[(AlgebraicClosure ℚ)] HahnSeries ℚ
           (AlgebraicClosure ℚ) =>
           ψ (jBar N) = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : (AlgebraicClosure ℚ)))
-        (fun ψ => Induces ψ w.1)
+        (fun ψ => Induces ψ w.val)
     rw [Nat.card_congr (e1.trans e2)]
-    exact hPEO w.1 w.2
+    exact hPEO w.val w.property
   have : E₀.IsElliptic := hell
   have : Finite (CycSub E₀ N) := hfin E₀
   have hfinH : ∀ w, Finite {H : CycSub E₀ N // f H = w} := fun _ => Subtype.finite
@@ -188,7 +188,7 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
     intro w
     have hne : Nat.card {ψ : Emb N j₀ // F ψ = w} ≠ 0 := by
       rw [hcardψ w]
-      have := w.2
+      have := w.property
       omega
     exact (Nat.card_ne_zero.mp hne).2
   have fibEquiv : ∀ w, {ψ : Emb N j₀ // F ψ = w} ≃ {H : CycSub E₀ N // f H = w} := by
@@ -203,8 +203,8 @@ private theorem emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure
   let Φ : Emb N j₀ ≃ CycSub E₀ N :=
     ((Equiv.sigmaFiberEquiv F).symm.trans
       (Equiv.sigmaCongrRight fibEquiv)).trans (Equiv.sigmaFiberEquiv f)
-  have hfΦ : ∀ ψ, f (Φ ψ) = F ψ := fun ψ => ((fibEquiv (F ψ)) ⟨ψ, rfl⟩).2
-  have hSP : ∀ ψ ψ' : Emb N j₀, SamePlace ψ.1 ψ'.1 ↔ F ψ = F ψ' := by
+  have hfΦ : ∀ ψ, f (Φ ψ) = F ψ := fun ψ => ((fibEquiv (F ψ)) ⟨ψ, rfl⟩).property
+  have hSP : ∀ ψ ψ' : Emb N j₀, SamePlace ψ.val ψ'.val ↔ F ψ = F ψ' := by
     intro ψ ψ'
     constructor
     · rintro ⟨w, h, h'⟩
@@ -228,7 +228,7 @@ theorem solution (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure ℚ))
       ∃ f : CycSub E₀ N →
           {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
-        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.1 H'.1) ∧
+        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.val H'.val) ∧
         ∀ w : {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
           ((w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)).ord
@@ -239,7 +239,7 @@ theorem solution (N : ℕ) [NeZero N] (j₀ : (AlgebraicClosure ℚ))
           HahnSeries ℚ (AlgebraicClosure ℚ) //
         ψ (jBar N) = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : AlgebraicClosure ℚ)},
       ∃ (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (g : ℚ),
-        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.1 x).order)
+        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.val x).order)
     (hPEO : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
       0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀) →
       Nat.card {ψ : modularFunctionFieldBar N →ₐ[AlgebraicClosure ℚ]
@@ -269,7 +269,7 @@ theorem ModularCurve.emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicCl
       ∃ f : CycSub E₀ N →
           {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
-        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.1 H'.1) ∧
+        (∀ H H' : CycSub E₀ N, f H = f H' ↔ SameOrbit E₀ H.val H'.val) ∧
         ∀ w : {w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
             0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)},
           ((w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)).ord
@@ -280,7 +280,7 @@ theorem ModularCurve.emd_of_beta_docks (N : ℕ) [NeZero N] (j₀ : (AlgebraicCl
           HahnSeries ℚ (AlgebraicClosure ℚ) //
         ψ (jBar N) = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : AlgebraicClosure ℚ)},
       ∃ (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (g : ℚ),
-        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.1 x).order)
+        0 < g ∧ ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.val x).order)
     (hPEO : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
       0 < w.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀) →
       Nat.card {ψ : modularFunctionFieldBar N →ₐ[AlgebraicClosure ℚ]

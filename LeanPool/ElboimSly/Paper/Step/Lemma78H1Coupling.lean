@@ -43,8 +43,8 @@ theorem step78_osc_pathbound {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
         ENNReal.ofReal (Real.exp (-(r / 2) ^ 2 / (16 * σ ^ 2 * h))) := by
   obtain ⟨Q, hQ, hlaw, hB, -, hfail⟩ := exists_standardBrownianMotion_of_admitsBMCoupling hc
   set fv : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) → (Set.Icc (0 : ℝ≥0) T' → Fin d → ℤ) :=
-    fun p => p.1.1 with hfv
-  have hfvm : Measurable fv := measurable_subtype_coe.comp measurable_fst
+    fun p => p.1.val with hfv
+  have hfvm : Measurable fv := measurable_subtypeVal.comp measurable_fst
   set A := h1OscBad (d := d) T' c h r with hA
   have h2 : P (F ⁻¹' A) ≤ (P.map F) A := Measure.le_map_apply hFae A
   have h3 : (P.map F) A = Q (fv ⁻¹' A) := by
@@ -53,7 +53,7 @@ theorem step78_osc_pathbound {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
   set B := zeroMod (Prod.snd : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) → _) with hBdef
   set Fl : Set (WalkPath d T' × C(ℝ≥0, Fin d → ℝ)) := {p | ENNReal.ofReal ε ≤
         ⨆ t : Set.Icc (0 : ℝ≥0) T',
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hFl
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hFl
   set Bo : Set (WalkPath d T' × C(ℝ≥0, Fin d → ℝ)) :=
     {p | ∃ s s' : ℝ≥0, s ≤ T' ∧ s' ≤ T' ∧ dist s s' ≤ h.toNNReal ∧
       r / 2 ≤ ‖σ • B s p - σ • B s' p‖} with hBo
@@ -63,36 +63,36 @@ theorem step78_osc_pathbound {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     rw [mem_union, not_or] at hnot
     obtain ⟨hnFl, hnBo⟩ := hnot
     obtain ⟨x, hx, hxr⟩ := mem_iUnion₂.1 hp
-    have hlt : r < ‖p.1.1 x.1 - p.1.1 x.2‖ := hxr
+    have hlt : r < ‖p.1.val x.1 - p.1.val x.2‖ := hxr
     have hall : ∀ t : Set.Icc (0 : ℝ≥0) T',
-        ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
+        ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
       intro t
       have h4 : ¬ ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) T',
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ := hnFl
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ := hnFl
       rw [not_le] at h4
       exact (ENNReal.ofReal_lt_ofReal_iff hε).1
         ((le_iSup (fun t : Set.Icc (0 : ℝ≥0) T' =>
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t).trans_lt h4)
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t).trans_lt h4)
     have hB1 : ‖σ • B (x.1 : ℝ≥0) p - σ • B (x.2 : ℝ≥0) p‖ < r / 2 := by
       by_contra hge
       push Not at hge
-      refine hnBo ⟨(x.1 : ℝ≥0), (x.2 : ℝ≥0), x.1.2.2, x.2.2.2, ?_, hge⟩
+      refine hnBo ⟨(x.1 : ℝ≥0), (x.2 : ℝ≥0), x.1.property.2, x.2.property.2, ?_, hge⟩
       rw [NNReal.dist_eq, Real.coe_toNNReal _ hh.le]
       exact hx.2.2.1
     have e1 := hall x.1
     have e2 := hall x.2
-    have hnorm : ‖p.1.1 x.1 - p.1.1 x.2‖ =
-        ‖(fun i => ((p.1.1 x.1 i : ℤ) : ℝ)) - (fun i => ((p.1.1 x.2 i : ℤ) : ℝ))‖ := by
+    have hnorm : ‖p.1.val x.1 - p.1.val x.2‖ =
+        ‖(fun i => ((p.1.val x.1 i : ℤ) : ℝ)) - (fun i => ((p.1.val x.2 i : ℤ) : ℝ))‖ := by
       rw [← norm_intCast_pi]
       congr 1
       ext i; simp
-    have htri : ‖(fun i => ((p.1.1 x.1 i : ℤ) : ℝ)) - (fun i => ((p.1.1 x.2 i : ℤ) : ℝ))‖ ≤
-        ‖(fun i => ((p.1.1 x.1 i : ℤ) : ℝ)) - σ • B (x.1 : ℝ≥0) p‖ +
+    have htri : ‖(fun i => ((p.1.val x.1 i : ℤ) : ℝ)) - (fun i => ((p.1.val x.2 i : ℤ) : ℝ))‖ ≤
+        ‖(fun i => ((p.1.val x.1 i : ℤ) : ℝ)) - σ • B (x.1 : ℝ≥0) p‖ +
         ‖σ • B (x.1 : ℝ≥0) p - σ • B (x.2 : ℝ≥0) p‖ +
-        ‖σ • B (x.2 : ℝ≥0) p - (fun i => ((p.1.1 x.2 i : ℤ) : ℝ))‖ := by
-      calc _ = ‖((fun i => ((p.1.1 x.1 i : ℤ) : ℝ)) - σ • B (x.1 : ℝ≥0) p) +
+        ‖σ • B (x.2 : ℝ≥0) p - (fun i => ((p.1.val x.2 i : ℤ) : ℝ))‖ := by
+      calc _ = ‖((fun i => ((p.1.val x.1 i : ℤ) : ℝ)) - σ • B (x.1 : ℝ≥0) p) +
             (σ • B (x.1 : ℝ≥0) p - σ • B (x.2 : ℝ≥0) p) +
-            (σ • B (x.2 : ℝ≥0) p - (fun i => ((p.1.1 x.2 i : ℤ) : ℝ)))‖ := by congr 1; abel
+            (σ • B (x.2 : ℝ≥0) p - (fun i => ((p.1.val x.2 i : ℤ) : ℝ)))‖ := by congr 1; abel
         _ ≤ _ := (norm_add₃_le)
     rw [norm_sub_rev (σ • B (x.2 : ℝ≥0) p)] at htri
     linarith

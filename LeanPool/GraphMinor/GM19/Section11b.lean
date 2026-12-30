@@ -455,38 +455,38 @@ theorem theorem_11_2_proof {side : Set S} (hside : side ∈ χ.Φ.longSides) {n 
       rw [hc.b_zero] at h₁
       omega
     have hbk : ∀ i < m, b' (i + 1) ≤ k := fun i hi ↦ (hle (by omega) (by omega)).trans hkb
-    let g : Fin ω.length → Set S := fun i ↦ e (b' (i.1 + 1))
+    let g : Fin ω.length → Set S := fun i ↦ e (b' (i.val + 1))
     refine hno r hr Θ hΘ hrd hsΘ ⟨g, a, b, ⟨hE.head, hE.last, ?_, ?_, ?_⟩, ?_⟩
     · intro i j hij
       by_contra hne
-      rcases lt_or_gt_of_ne (fun h ↦ hne (Fin.ext h) : i.1 ≠ j.1) with h' | h'
-      · exact hE.injOn_edges (hb1 i.1 i.2) (hlt (by omega) (by have := j.2; omega))
-          (hbk j.1 j.2) hij
-      · exact hE.injOn_edges (hb1 j.1 j.2) (hlt (by omega) (by have := i.2; omega))
-          (hbk i.1 i.2) hij.symm
+      rcases lt_or_gt_of_ne (fun h ↦ hne (Fin.ext h) : i.val ≠ j.val) with h' | h'
+      · exact hE.injOn_edges (hb1 i.val i.isLt) (hlt (by omega) (by have := j.isLt; omega))
+          (hbk j.val j.isLt) hij
+      · exact hE.injOn_edges (hb1 j.val j.isLt) (hlt (by omega) (by have := i.isLt; omega))
+          (hbk i.val i.isLt) hij.symm
     · intro i
-      exact ⟨hE.mem _ (Nat.le_succ_of_le (hbk i.1 i.2)),
-        hE.subset_side (hb1 i.1 i.2) (hbk i.1 i.2)⟩
+      exact ⟨hE.mem _ (Nat.le_succ_of_le (hbk i.val i.isLt)),
+        hE.subset_side (hb1 i.val i.isLt) (hbk i.val i.isLt)⟩
     · intro i j hij x hx y hy
-      have hij' : i.1 < j.1 := hij
-      have hj := j.2
-      exact hE.inOrder (hb1 i.1 i.2) (hlt (by omega) (by omega)) (hbk j.1 j.2) hx hy
+      have hij' : i.val < j.val := hij
+      have hj := j.isLt
+      exact hE.inOrder (hb1 i.val i.isLt) (hlt (by omega) (by omega)) (hbk j.val j.isLt) hx hy
     · refine ⟨fun i ↦ ?_, fun i j hij ↦ ?_, fun i s hs hsc ↦ ?_⟩
-      · obtain ⟨_, hh⟩ := hc.label i.1 i.2
+      · obtain ⟨_, hh⟩ := hc.label i.val i.isLt
         exact hh
       · by_contra hnl
-        have hij' : i.1 < j.1 := hij
+        have hij' : i.val < j.val := hij
         obtain ⟨F, hb, h₁, h₂, hcard⟩ := exists_bite_of_dist_le (by omega) (not_lt.1 hnl)
-        have hj' := j.2
-        rcases hbetween hb hcard (hb1 i.1 i.2) (hlt (by omega) (by omega))
-          (hbk j.1 j.2) h₁ h₂ with hc₁ | ⟨-, hc₂⟩
-        · exact hc.far j.1 j.2 (hmono _ _ _ _ (hle (by omega) (by omega))
-            (hstep j.1 j.2).le le_rfl hc₁)
+        have hj' := j.isLt
+        rcases hbetween hb hcard (hb1 i.val i.isLt) (hlt (by omega) (by omega))
+          (hbk j.val j.isLt) h₁ h₂ with hc₁ | ⟨-, hc₂⟩
+        · exact hc.far j.val j.isLt (hmono _ _ _ _ (hle (by omega) (by omega))
+            (hstep j.val j.isLt).le le_rfl hc₁)
         · exact hc.far_end (hmono _ _ _ _ (hle (by omega) le_rfl) (by omega) le_rfl hc₂)
       · by_contra hnl
-        have hi' := i.2
+        have hi' := i.isLt
         obtain ⟨F, hb, h₁, h₂, hcard⟩ := exists_bite_of_dist_le (by omega) (not_lt.1 hnl)
-        rcases hbetween' hb hcard (hb1 i.1 i.2) (hbk i.1 i.2) hs hsc h₁ h₂ with hc₁ | hc₁
+        rcases hbetween' hb hcard (hb1 i.val i.isLt) (hbk i.val i.isLt) hs hsc h₁ h₂ with hc₁ | hc₁
         · exact hc.far_end (hmono _ _ _ _ (hle (by omega) le_rfl) (by omega) le_rfl hc₁)
         · have h₀ := hc.far 0 (by omega)
           rw [hc.b_zero] at h₀

@@ -60,7 +60,7 @@ lemma extend (h : radiusInterval a = radiusInterval b) : ∃ r : IntervalMap I T
  · rw [k x v, k y w]; exact a.strictMonoOn v w h
  · apply continuousOn_iff_continuous_domRestrict.mpr; erw [show I.closedInterval.domRestrict u
    = (fun x => (q.map x).val) by funext x; exact w _ x.prop]
-   exact continuous_subtype_val.comp q.map.continuous
+   exact continuous_subtypeVal.comp q.map.continuous
  rintro x v; let y := q.map.symm ⟨x, v⟩
  exact ⟨y, y.prop, (w y y.prop).trans (congrArg Subtype.val (q.map.apply_symm_apply ⟨x, v⟩))⟩
 

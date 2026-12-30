@@ -28,7 +28,7 @@ open scoped InnerProductSpace
 
 theorem evolvedSpatialSource_mem_ball_of_support_margin {m r R : ℝ}
     (hm : 0 < m) (hr : 0 ≤ r) (x₀ : EuclideanSpace ℝ (Fin 3))
-    (g : SpatialTestFunction) (hg : tsupport g.1 ⊆ Metric.closedBall x₀ r)
+    (g : SpatialTestFunction) (hg : tsupport g.val ⊆ Metric.closedBall x₀ r)
     {t : ℝ} (ht : r + |t| < R) :
     evolvedSpatialSource hm t g ∈ localizedTimeZeroSources (Metric.ball x₀ R) := by
   apply localizedTimeZeroSources_mono (Metric.closedBall_subset_ball ht)
@@ -45,7 +45,7 @@ theorem spatialLaplace_eq_zero_of_local_annihilator {m R : ℝ}
     (ψ : Lp ℂ 2 (oneParticleMeasure m))
     (hψ : ∀ u ∈ localizedTimeZeroSources (Metric.ball x₀ R),
       ⟪ψ, timeZeroL2 hm u⟫_ℂ = 0)
-    (g : SpatialTestFunction) (hg : tsupport g.1 ⊆ Metric.ball x₀ R) :
+    (g : SpatialTestFunction) (hg : tsupport g.val ⊆ Metric.ball x₀ R) :
     ∀ z : ℂ, 0 < z.im →
       positiveEnergyLaplace (oneParticleMeasure m) (dispersion m)
         (spatialLaplaceAmplitude ψ g) z = 0 := by

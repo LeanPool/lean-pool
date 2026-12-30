@@ -245,12 +245,12 @@ theorem existsUnique_associatedSupportBoundary (hP : IsPrincipalBundle G project
         rw [(inducing_pullbackTotalSpaceEmbedding Unit E
           (Subtype.val : (a.controlᶜ : Set Y) → Y)).continuous_iff]
         exact (((continuous_proj (E := E)).comp (continuous_snd.comp
-          continuous_subtype_val)).subtype_mk _).prodMk
-          (continuous_snd.comp continuous_subtype_val)
+          continuous_subtypeVal)).subtype_mk _).prodMk
+          (continuous_snd.comp continuous_subtypeVal)
       have hcq : Continuous
           (Quotient.mk (associatedBundleSetoid G P (TotalSpace Unit F))) := continuous_quot_mk
       have hc := hcq.comp
-        ((continuous_fst.comp continuous_subtype_val).prodMk
+        ((continuous_fst.comp continuous_subtypeVal).prodMk
           ((Pullback.continuous_lift Unit F Subtype.val).comp
             (a.boundary.continuous_total.comp hclift)))
       apply hc.congr

@@ -86,7 +86,7 @@ theorem runs_field_eq_tube
       exact he ⟨j, hjn, hbox⟩
     · have hvertex : ∃ z, z ∈ (e : Sym2 (Vertex 1)) := by
         cases (e : Sym2 (Vertex 1)) using Sym2.ind with
-        | h x y => exact ⟨x, Sym2.mem_mk_left _ _⟩
+        | mk x y => exact ⟨x, Sym2.mem_mk_left _ _⟩
       obtain ⟨z, hz⟩ := hvertex
       have hzs := hbox.2 z hz
       exact T.runs_tubes_disjoint hsep hδ hll (T.runs_box_time (hfit l') hj hzs)

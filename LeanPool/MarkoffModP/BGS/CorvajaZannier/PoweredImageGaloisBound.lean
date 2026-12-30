@@ -47,7 +47,7 @@ private def descendedRootUnit
     (hμ : (primitiveRoots d F).Nonempty)
     (u : Lˣ) (hu : u ^ d = 1) : Fˣ :=
   ((rootsOfUnityEquivOfPrimitiveRoots (algebraMap F L).injective hμ).symm
-    (⟨u, hu⟩ : rootsOfUnity d L)).1
+    (⟨u, hu⟩ : rootsOfUnity d L)).val
 
 private theorem algebraMap_descendedRootUnit
     {F L : Type*} [Field F] [Field L] [Algebra F L]
@@ -514,11 +514,11 @@ theorem finrank_poweredCoordinateImageField_le_twice_bidegree_isAlgClosed
     finite_torusCharacterKernel_of_det_ne_zero a b c d hdet'
   let supportToKernel : planeCurveSupportCharacterStabilizer F f →
       torusCharacterKernel F a b c d := fun z =>
-    ⟨z.1, z.2 r₀ hr₀ s₀ hs₀, z.2 r₀ hr₀ t₀ ht₀⟩
+    ⟨z.val, z.property r₀ hr₀ s₀ hs₀, z.property r₀ hr₀ t₀ ht₀⟩
   have supportToKernel_injective : Function.Injective supportToKernel := by
     intro z w hzw
     apply Subtype.ext
-    exact congrArg (fun u : torusCharacterKernel F a b c d => u.1) hzw
+    exact congrArg (fun u : torusCharacterKernel F a b c d => u.val) hzw
   let : Finite (planeCurveSupportCharacterStabilizer F f) :=
     Finite.of_injective supportToKernel supportToKernel_injective
   have hscale (σ : L ≃ₐ[B] L) :=

@@ -23,7 +23,7 @@ noncomputable section
 variable {U : Set X} {f g : X → ℝ} {u v : F}
 
 lemma interior_ae : ∀ᵐ (x : X) ∂volume, (x:ℝ) ∈ Ioo (0:ℝ) 1 := by
-  apply unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae
+  apply unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae
     (p := fun x => x ∈ Ioo (0:ℝ) 1)
   rw [show unitInterval = Icc (0:ℝ) 1 from rfl, ← Measure.restrict_congr_set Ioo_ae_eq_Icc]
   exact ae_restrict_mem measurableSet_Ioo
@@ -72,7 +72,7 @@ theorem lipschitz_lift {k : ℝ≥0} (hl : LipschitzWith k f) :
   have hb : ∀ᵐ (x : X) ∂volume, ‖deriv p x‖ ≤ (k:ℝ) :=
     (ac_deriv_ae hp).mono fun _ hx => hx.hasDerivAt.le_of_lipschitz hl'
   have hm : MemLp (fun x : X => deriv p x) 2 volume :=
-    MemLp.of_bound ((measurable_deriv p).comp measurable_subtype_coe).aestronglyMeasurable k hb
+    MemLp.of_bound ((measurable_deriv p).comp measurable_subtypeVal).aestronglyMeasurable k hb
   obtain ⟨u,hu,_⟩ := of_ac hp (w := hm.toLp _) hm.coeFn_toLp.symm
   refine ⟨u,hu.mono ?_⟩
   intro x hx

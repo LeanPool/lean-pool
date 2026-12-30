@@ -26,32 +26,13 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_wpphitprefixtransferpackdndv`. -/
+/-- Stage 1 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_n_ne_k` through
+`fresh_y_ne_z`. -/
 @[expose]
-noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class)
-    (I : Class) (L : Class) (q : Var) (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv)
-    (dv_I_q : q ∉ I.fv) (dv_L_q : q ∉ L.fv) (dv_k_q : k ≠ q)
-    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
-    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
-    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
-    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
-    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
-    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
-    (hyp_wpphitprefixtransferpackdndv_7 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G I) (.cv q))))
-            (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec) L))))
-    (hyp_wpphitprefixtransferpackdndv_8 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec) L)
-            (.classEq (synCfv F (synCfv (synCfrec G I) (.cv q)))
-              (synCfv G (synCfv (synCfrec G I) (.cv q))))))) :
-    Nominal.NPrf
-      (.imp (synWa (.classMem (.cv k) (synCnnc))
-          (synWa (.classMem (.cv k) (synCwpphit G I L)) (synWral q (synCnnc)
-              (.imp (.classMem (.cv q) (synCwpphit G I L))
-                (synWbr (.cv k) (synCkqrel (synClefin)) (.cv q))))))
-        (synWa (.classMem (.cv k) (synCwpphit F I L))
-          (.classEq (synCfv (synCfrec G I) (.cv k)) (synCfv (synCfrec F I) (.cv k))))) :=
-  by
+noncomputable def gWpphitprefixtransferpackdndvStage1 (k : Var) (F G I L : Class) (q : Var)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
   let n : Var := freshVar proofSupport 0
@@ -65,6 +46,37 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_y : y ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
+  have fresh_a : a ∉ proofSupport :=
+    by
+    change freshVar proofSupport 3 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 3
+  have fresh_z : z ∉ proofSupport :=
+    by
+    change freshVar proofSupport 4 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 4
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
+  have fresh_y :
+    y ∉ proofSupport :=
+    fresh_y
+  have fresh_a :
+    a ∉ proofSupport :=
+    fresh_a
+  have fresh_z :
+    z ∉ proofSupport :=
+    fresh_z
   have fresh_n_ne_k : n ≠ k := by
     intro h
     exact
@@ -95,10 +107,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
   have fresh_n_ne_q : n ≠ q := by
     intro h
     exact fresh_n (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_ne_k : x ≠ k := by
     intro h
     exact
@@ -123,10 +131,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     exact
       fresh_x
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))
-  have fresh_y : y ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_y_ne_k : y ≠ k := by
     intro h
     exact
@@ -157,11 +161,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
   have fresh_y_ne_q : y ≠ q := by
     intro h
     exact fresh_y (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_q_ne_y : q ≠ y := Ne.symm fresh_y_ne_q
-  have fresh_a : a ∉ proofSupport :=
-    by
-    change freshVar proofSupport 3 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 3
   have fresh_a_ne_k : a ≠ k := by
     intro h
     exact
@@ -169,10 +168,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
               (Finset.mem_union_left _
                 (Finset.mem_union_left _ (Finset.mem_singleton.mpr h))))))
-  have fresh_z : z ∉ proofSupport :=
-    by
-    change freshVar proofSupport 4 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 4
   have fresh_z_ne_k : z ≠ k := by
     intro h
     exact
@@ -184,12 +179,10 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_x_ne_n : x ≠ n := Ne.symm fresh_n_ne_x
   have fresh_x_ne_y : x ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_x_ne_a : x ≠ a :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
@@ -202,22 +195,35 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 1) (j := 5) (by decide)
-  have fresh_r_ne_x : r ≠ x := Ne.symm fresh_x_ne_r
   have fresh_x_ne_b : x ≠ b :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 1) (j := 6) (by decide)
-  have fresh_b_ne_x : b ≠ x := Ne.symm fresh_x_ne_b
   have fresh_y_ne_a : y ≠ a :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
-  have fresh_a_ne_y : a ≠ y := Ne.symm fresh_y_ne_a
   have fresh_y_ne_z : y ≠ z :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
+  exact continuation fresh_n_ne_k fresh_n_not_F fresh_n_not_G fresh_n_not_I fresh_n_not_L
+      fresh_n_ne_q fresh_x_ne_k fresh_x_not_F fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F
+      fresh_y_not_G fresh_y_not_I fresh_y_not_L fresh_y_ne_q fresh_a_ne_k fresh_z_ne_k fresh_n_ne_x
+      fresh_x_ne_y fresh_x_ne_a fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z
+
+/-- Stage 2 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_a_ne_z` through
+`fresh_r_ne_b`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage2 (k : Var) (F G I L : Class) (q : Var)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let proofSupport : Finset Var :=
+    ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
+  let a : Var := freshVar proofSupport 3
+  let z : Var := freshVar proofSupport 4
+  let r : Var := freshVar proofSupport 5
+  let b : Var := freshVar proofSupport 6
   have fresh_a_ne_z : a ≠ z :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
@@ -226,26 +232,47 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 3) (j := 5) (by decide)
-  have fresh_r_ne_a : r ≠ a := Ne.symm fresh_a_ne_r
   have fresh_a_ne_b : a ≠ b :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 3) (j := 6) (by decide)
-  have fresh_b_ne_a : b ≠ a := Ne.symm fresh_a_ne_b
   have fresh_z_ne_r : z ≠ r :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 4) (j := 5) (by decide)
-  have fresh_r_ne_z : r ≠ z := Ne.symm fresh_z_ne_r
   have fresh_z_ne_b : z ≠ b :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 4) (j := 6) (by decide)
-  have fresh_b_ne_z : b ≠ z := Ne.symm fresh_z_ne_b
   have fresh_r_ne_b : r ≠ b :=
     by
     change freshVar proofSupport 5 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 5) (j := 6) (by decide)
+  exact continuation fresh_a_ne_z fresh_a_ne_r fresh_a_ne_b fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b
+
+/-- Stage 3 of the certificate `gWpphitprefixtransferpackdndv`, deriving `fresh_q_ne_y` through
+`dv_cache_0013`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage3 (k : Var) (F G I : Class)
+    (q n x y a z r b : Var) (fresh_x_ne_k : x ≠ k) (fresh_x_not_F : x ∉ F.fv)
+    (fresh_x_not_G : x ∉ G.fv) (fresh_x_not_I : x ∉ I.fv) (fresh_y_ne_q : y ≠ q)
+    (fresh_n_ne_x : n ≠ x) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_r : x ≠ r) (fresh_x_ne_b : x ≠ b)
+    (fresh_y_ne_a : y ≠ a) (fresh_y_ne_z : y ≠ z) (fresh_a_ne_r : a ≠ r) (fresh_a_ne_b : a ≠ b)
+    (fresh_z_ne_r : z ≠ r) (fresh_z_ne_b : z ≠ b) (fresh_r_ne_b : r ≠ b) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_q_ne_y : q ≠ y := Ne.symm fresh_y_ne_q
+  have fresh_x_ne_n : x ≠ n := Ne.symm fresh_n_ne_x
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_r_ne_x : r ≠ x := Ne.symm fresh_x_ne_r
+  have fresh_b_ne_x : b ≠ x := Ne.symm fresh_x_ne_b
+  have fresh_a_ne_y : a ≠ y := Ne.symm fresh_y_ne_a
+  have fresh_z_ne_y : z ≠ y := Ne.symm fresh_y_ne_z
+  have fresh_r_ne_a : r ≠ a := Ne.symm fresh_a_ne_r
+  have fresh_b_ne_a : b ≠ a := Ne.symm fresh_a_ne_b
+  have fresh_r_ne_z : r ≠ z := Ne.symm fresh_z_ne_r
+  have fresh_b_ne_z : b ≠ z := Ne.symm fresh_z_ne_b
   have fresh_b_ne_r : b ≠ r := Ne.symm fresh_r_ne_b
   have dv_cache_0001 : x ∉ ((synCwppfrecprefixeq F G I k)).fv := by
     exact
@@ -259,7 +286,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_x_not_I, fresh_x_ne_k, or_false, not_false_eq_true])
   have dv_cache_0002 : x ∉ ((synC0c)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -270,7 +296,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0003 : x ∉ ((Wff.classMem (synC0c) (synCwppfrecprefixeq F G I k))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -285,7 +310,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0004 : x ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -296,7 +320,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_x_ne_y, not_false_eq_true])
   have dv_cache_0005 : x ∉ ((Wff.classMem (.cv y) (synCwppfrecprefixeq F G I k))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -310,7 +333,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_x_not_G, fresh_x_not_I, fresh_x_ne_k, or_false, not_false_eq_true])
   have dv_cache_0006 : z ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -325,8 +347,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0007 : x ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -341,8 +361,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0008 : a ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -357,8 +375,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0009 : z ∉ ((Class.cv b)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -369,8 +385,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_z_ne_b, not_false_eq_true])
   have dv_cache_0010 : z ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -381,8 +395,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0011 : a ∉ ((Class.cv b)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -393,8 +405,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_a_ne_b, not_false_eq_true])
   have dv_cache_0012 : a ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -405,9 +415,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0013 : x ∉ ((Class.cv b)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -416,11 +423,23 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           cases hmem
         simp only [NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_singleton,
           fresh_x_ne_b, not_false_eq_true])
+  exact continuation fresh_q_ne_y fresh_x_ne_n fresh_y_ne_x fresh_r_ne_x fresh_b_ne_x fresh_a_ne_y
+      fresh_z_ne_y fresh_r_ne_a fresh_b_ne_a fresh_r_ne_z fresh_b_ne_z fresh_b_ne_r dv_cache_0001
+      dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007
+      dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013
+
+/-- Stage 4 of the certificate `gWpphitprefixtransferpackdndv`, deriving `dv_cache_0014` through
+`dv_cache_0034`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage4 (x y a z r b : Var) (fresh_x_ne_a : x ≠ a)
+    (fresh_x_ne_z : x ≠ z) (fresh_r_ne_x : r ≠ x) (fresh_b_ne_x : b ≠ x) (fresh_a_ne_y : a ≠ y)
+    (fresh_z_ne_y : z ≠ y) (fresh_a_ne_z : a ≠ z) (fresh_r_ne_a : r ≠ a) (fresh_b_ne_a : b ≠ a)
+    (fresh_r_ne_z : r ≠ z) (fresh_b_ne_z : b ≠ z) (fresh_r_ne_b : r ≠ b) (fresh_b_ne_r : b ≠ r)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ →
+    _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0014 : x ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -431,77 +450,36 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0015 : b ≠ r :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact (show b ≠ r from (by exact fresh_b_ne_r))
   have dv_cache_0016 : b ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact (show b ≠ x from (by exact fresh_b_ne_x))
   have dv_cache_0017 : b ≠ a :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact (show b ≠ a from (by exact fresh_b_ne_a))
   have dv_cache_0018 : b ≠ z :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact (show b ≠ z from (by exact fresh_b_ne_z))
   have dv_cache_0019 : r ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact (show r ≠ x from (by exact fresh_r_ne_x))
   have dv_cache_0020 : r ≠ a :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact (show r ≠ a from (by exact fresh_r_ne_a))
   have dv_cache_0021 : r ≠ z :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact (show r ≠ z from (by exact fresh_r_ne_z))
   have dv_cache_0022 : x ≠ a :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact (show x ≠ a from (by exact fresh_x_ne_a))
   have dv_cache_0023 : x ≠ z :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact (show x ≠ z from (by exact fresh_x_ne_z))
   have dv_cache_0024 : a ≠ z :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact (show a ≠ z from (by exact fresh_a_ne_z))
   have dv_cache_0025 : r ∉ ((synCkqrel (synClefin))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -513,11 +491,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0026 : b ∉ ((synCkqrel (synClefin))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : b ∉ (∅ : Finset Var) :=
@@ -529,11 +502,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0027 : r ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -544,11 +512,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0028 : b ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : b ∉ (∅ : Finset Var) :=
@@ -564,11 +527,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
                   (synWbr (.cv a) (synCkqrel (synClefin)) (.cv z)))
                 (synWbr (.cv x) (synCkqrel (synClefin)) (.cv z))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -592,11 +550,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
                   (synWbr (.cv a) (synCkqrel (synClefin)) (.cv z)))
                 (synWbr (.cv x) (synCkqrel (synClefin)) (.cv z))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
     exact
       (by
         have compact_fv_not_mem_empty : b ∉ (∅ : Finset Var) :=
@@ -615,21 +568,9 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_b_ne_z, compact_fv_not_mem_empty, or_false, and_false, not_false_eq_true])
   have dv_cache_0031 : r ≠ b :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030
     exact (show r ≠ b from (by exact fresh_r_ne_b))
   have dv_cache_0032 : a ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -640,12 +581,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_a_ne_y, not_false_eq_true])
   have dv_cache_0033 : z ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -656,12 +591,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_z_ne_y, not_false_eq_true])
   have dv_cache_0034 : a ∉ ((synCplc (.cv y) (synC1c))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -673,14 +602,21 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c1c, Finset.mem_union,
           Finset.mem_singleton, fresh_a_ne_y, compact_fv_not_mem_empty, or_false,
           not_false_eq_true])
+  exact continuation dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018
+      dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024
+      dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 dv_cache_0030
+      dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
+
+/-- Stage 5 of the certificate `gWpphitprefixtransferpackdndv`, deriving `dv_cache_0035` through
+`dv_cache_0043`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage5 (k x y a z : Var) (fresh_a_ne_k : a ≠ k)
+    (fresh_z_ne_k : z ≠ k) (fresh_x_ne_y : x ≠ y) (fresh_x_ne_a : x ≠ a) (fresh_x_ne_z : x ≠ z)
+    (fresh_a_ne_y : a ≠ y) (fresh_z_ne_y : z ≠ y) (fresh_a_ne_z : a ≠ z) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0035 : z ∉ ((synCplc (.cv y) (synC1c))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -694,12 +630,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0036 : z ∉ ((Class.cv k)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -714,13 +644,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWbr (.cv a) (synCkqrel (synClefin)) (.cv z)))
           (synWbr (.cv y) (synCkqrel (synClefin)) (.cv z)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -741,13 +664,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv k)))
           (synWbr (.cv y) (synCkqrel (synClefin)) (.cv k)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -770,13 +686,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv z)))
           (synWbr (.cv y) (synCkqrel (synClefin)) (.cv z)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -795,13 +704,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           or_false, not_false_eq_true])
   have dv_cache_0040 : x ∉ ((synCplc (.cv y) (synC1c))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -815,13 +717,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0041 : a ∉ ((Class.cv k)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -836,13 +731,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWbr (.cv a) (synCkqrel (synClefin)) (.cv z)))
           (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv z)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -865,14 +753,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWbr (.cv k) (synCkqrel (synClefin)) (.cv y)))
           (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv y)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042
     exact
       (by
         have compact_fv_not_mem_empty : z ∉ (∅ : Finset Var) :=
@@ -889,20 +769,27 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_clefin, Finset.mem_union,
           Finset.mem_singleton, fresh_z_ne_y, fresh_z_ne_k, compact_fv_not_mem_empty,
           or_false, not_false_eq_true])
+  exact continuation dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039
+      dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043
+
+/-- Stage 6 of the certificate `gWpphitprefixtransferpackdndv`, deriving `dv_cache_0044` through
+`dv_cache_0052`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage6 (k : Var) (F G I L : Class) (q : Var)
+    (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv) (dv_I_q : q ∉ I.fv) (dv_L_q : q ∉ L.fv) (dv_k_q : k ≠ q)
+    (x y a z : Var) (fresh_x_ne_k : x ≠ k) (fresh_x_not_F : x ∉ F.fv) (fresh_x_not_G : x ∉ G.fv)
+    (fresh_x_not_I : x ∉ I.fv) (fresh_y_ne_k : y ≠ k) (fresh_y_not_G : y ∉ G.fv)
+    (fresh_y_not_I : y ∉ I.fv) (fresh_y_not_L : y ∉ L.fv) (fresh_y_ne_q : y ≠ q)
+    (fresh_q_ne_y : q ≠ y) (fresh_a_ne_k : a ≠ k) (fresh_x_ne_y : x ≠ y) (fresh_a_ne_y : a ≠ y)
+    (fresh_a_ne_z : a ≠ z) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0044 :
     a ∉
       ((Wff.imp (synWa (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv k))
             (synWbr (.cv k) (synCkqrel (synClefin)) (.cv z)))
           (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv z)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043
     exact
       (by
         have compact_fv_not_mem_empty : a ∉ (∅ : Finset Var) :=
@@ -921,14 +808,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           compact_fv_not_mem_empty, or_false, not_false_eq_true])
   have dv_cache_0045 : q ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -939,14 +818,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_q_ne_y, not_false_eq_true])
   have dv_cache_0046 : q ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -960,14 +831,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       ((Wff.imp (.classMem (.cv y) (synCwpphit G I L))
           (synWbr (.cv k) (synCkqrel (synClefin)) (.cv y)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -988,14 +851,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       ((Wff.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G I) (.cv y))))
           (synWbr (synCfv (synCfrec G I) (.cv y)) (synClec) L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -1017,15 +872,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           (.classEq (synCfv F (synCfv (synCfrec G I) (.cv y)))
             (synCfv G (synCfv (synCfrec G I) (.cv y)))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -1044,15 +890,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
   have dv_cache_0050 :
     x ∉ ((Wff.classMem (synCplc (.cv y) (synC1c)) (synCwppfrecprefixeq F G I k))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1073,15 +910,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWral q (synCnnc) (.imp (.classMem (.cv q) (synCwpphit G I L))
                 (synWbr (.cv k) (synCkqrel (synClefin)) (.cv q))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1103,15 +931,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           and_false, not_false_eq_true])
   have dv_cache_0052 : y ∉ (synWtru).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1120,18 +939,27 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           cases hmem
         simp only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_wtru,
           compact_fv_not_mem_empty, not_false_eq_true])
+  exact continuation dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048
+      dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052
+
+/-- Stage 7 of the certificate `gWpphitprefixtransferpackdndv`, deriving `dv_cache_0053` through
+`p0015`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage7 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G))) (n x y : Var)
+    (fresh_n_ne_k : n ≠ k) (fresh_n_not_F : n ∉ F.fv) (fresh_n_not_G : n ∉ G.fv)
+    (fresh_n_not_I : n ∉ I.fv) (fresh_n_not_L : n ∉ L.fv) (fresh_n_ne_q : n ≠ q)
+    (fresh_x_ne_k : x ≠ k) (fresh_x_not_F : x ∉ F.fv) (fresh_x_not_G : x ∉ G.fv)
+    (fresh_x_not_I : x ∉ I.fv) (fresh_y_ne_k : y ≠ k) (fresh_y_not_F : y ∉ F.fv)
+    (fresh_y_not_G : y ∉ G.fv) (fresh_y_not_I : y ∉ I.fv) (fresh_x_ne_n : x ≠ n)
+    (fresh_y_ne_x : y ≠ x) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0053 :
     y ∉ ((Class.cab x (.classMem (.cv x) (synCwppfrecprefixeq F G I k)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -1147,15 +975,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           not_false_eq_true])
   have dv_cache_0054 : x ∉ ((Class.cv n)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1166,16 +985,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_x_ne_n, not_false_eq_true])
   have dv_cache_0055 : x ∉ ((Wff.classMem (.cv n) (synCwppfrecprefixeq F G I k))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -1193,16 +1002,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
             (synWral q (synCnnc) (.imp (.classMem (.cv q) (synCwpphit G I L))
                 (synWbr (.cv k) (synCkqrel (synClefin)) (.cv q))))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -1224,16 +1023,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           and_false, not_false_eq_true])
   have dv_cache_0057 : n ∉ ((Class.cv k)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -1244,16 +1033,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           fresh_n_ne_k, not_false_eq_true])
   have dv_cache_0058 : n ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -1267,16 +1046,6 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       ((Wff.imp (synWbr (.cv k) (synCkqrel (synClefin)) (.cv k))
           (.classEq (synCfv (synCfrec F I) (.cv k)) (synCfv (synCfrec G I) (.cv k))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
-      dv_cache_0042 dv_cache_0043 dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047
-      dv_cache_0048 dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 dv_cache_0053
-      dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057 dv_cache_0058
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -1355,6 +1124,25 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
               (synWbr (.cv k) (synCkqrel (synClefin)) (.cv q))))))
       (.classMem (.cv k) (synCnnc)) (synWbr (.cv k) (synCkqrel (synClefin)) (.cv k))
       p0000 p0014
+  exact continuation dv_cache_0053 dv_cache_0054 dv_cache_0055 dv_cache_0056 dv_cache_0057
+      dv_cache_0058 dv_cache_0059 p0000 p0001 p0004 p0008 p0009 p0011 p0015
+
+/-- Stage 8 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0016` through `p0074`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage8 (k : Var) (F G I : Class)
+    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G))) (x y : Var)
+    (dv_cache_0001 : x ∉ ((synCwppfrecprefixeq F G I k)).fv) (dv_cache_0002 : x ∉ ((synC0c)).fv)
+    (dv_cache_0003 : x ∉ ((Wff.classMem (synC0c) (synCwppfrecprefixeq F G I k))).fv)
+    (dv_cache_0004 : x ∉ ((Class.cv y)).fv)
+    (dv_cache_0005 : x ∉ ((Wff.classMem (.cv y) (synCwppfrecprefixeq F G I k))).fv) (p0004 : _)
+    (p0011 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0016 := @gTru
   have p0017 :=
     @gWppfrecprefixeqexndv k F G I hyp_wpphitprefixtransferpackdndv_1
@@ -1520,6 +1308,26 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
         (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv k)))
       (.classMem (.cv y) (synCnnc))
       (synWbr (.cv y) (synCkqrel (synClefin)) (synCplc (.cv y) (synC1c))) p0059 p0073
+  exact continuation p0016 p0022 p0041 p0042 p0045 p0048 p0051 p0054 p0057 p0058 p0059 p0074
+
+/-- Stage 9 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0075` through `p0107`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage9 (k : Var) (G I L : Class)
+    (q x y a z r b : Var) (dv_cache_0006 : z ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv)
+    (dv_cache_0007 : x ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv)
+    (dv_cache_0008 : a ∉ ((Wff.classEq (.cv r) (synCkqrel (synClefin)))).fv)
+    (dv_cache_0009 : z ∉ ((Class.cv b)).fv) (dv_cache_0010 : z ∉ ((synCnnc)).fv)
+    (dv_cache_0011 : a ∉ ((Class.cv b)).fv) (dv_cache_0012 : a ∉ ((synCnnc)).fv)
+    (dv_cache_0013 : x ∉ ((Class.cv b)).fv) (dv_cache_0014 : x ∉ ((synCnnc)).fv)
+    (dv_cache_0015 : b ≠ r) (dv_cache_0016 : b ≠ x) (dv_cache_0017 : b ≠ a) (dv_cache_0018 : b ≠ z)
+    (dv_cache_0019 : r ≠ x) (dv_cache_0020 : r ≠ a) (dv_cache_0021 : r ≠ z) (dv_cache_0022 : x ≠ a)
+    (dv_cache_0023 : x ≠ z) (dv_cache_0024 : a ≠ z)
+    (dv_cache_0025 : r ∉ ((synCkqrel (synClefin))).fv)
+    (dv_cache_0026 : b ∉ ((synCkqrel (synClefin))).fv) (dv_cache_0027 : r ∉ ((synCnnc)).fv)
+    (dv_cache_0028 : b ∉ ((synCnnc)).fv) (dv_cache_0029 : _) (dv_cache_0030 : _)
+    (dv_cache_0031 : r ≠ b) (p0000 : _) (p0009 : _) (p0059 : _) (p0074 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0075 :=
     @gA1d
       (synWa (.classMem (.cv y) (synCnnc))
@@ -1681,6 +1489,21 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (synWa (.classMem (.cv y) (synCnnc))
         (.classMem (synCplc (.cv y) (synC1c)) (synCnnc)))
       (.classMem (.cv k) (synCnnc))
+  exact continuation p0075 p0076 p0083 p0099 p0100 p0103 p0104 p0105 p0106 p0107
+
+/-- Stage 10 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0108` through `p0128`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage10 (k : Var) (G I L : Class) (q x y a z : Var)
+    (dv_cache_0004 : x ∉ ((Class.cv y)).fv) (dv_cache_0010 : z ∉ ((synCnnc)).fv)
+    (dv_cache_0012 : a ∉ ((synCnnc)).fv) (dv_cache_0014 : x ∉ ((synCnnc)).fv)
+    (dv_cache_0022 : x ≠ a) (dv_cache_0023 : x ≠ z) (dv_cache_0024 : a ≠ z)
+    (dv_cache_0032 : a ∉ ((Class.cv y)).fv) (dv_cache_0033 : z ∉ ((Class.cv y)).fv)
+    (dv_cache_0034 : a ∉ ((synCplc (.cv y) (synC1c))).fv)
+    (dv_cache_0035 : z ∉ ((synCplc (.cv y) (synC1c))).fv) (dv_cache_0036 : z ∉ ((Class.cv k)).fv)
+    (dv_cache_0037 : _) (dv_cache_0038 : _) (dv_cache_0039 : _) (p0076 : _) (p0100 : _) (p0105 : _)
+    (p0106 : _) (p0107 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0108 :=
     @gSyl9
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -1845,6 +1668,21 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (synWa (.classMem (.cv y) (synCnnc))
         (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv k)))
       (synWbr (.cv y) (synCkqrel (synClefin)) (.cv k)) p0076 p0127
+  exact continuation p0128
+
+/-- Stage 11 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0129` through `p0147`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage11 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G))) (y : Var)
+    (p0054 : _) (p0057 : _) (p0058 : _) (p0075 : _) (p0128 : _) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
   have p0129 :=
     @gExp4a
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -2009,6 +1847,15 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
     @gEqeq2 (synCfv F (synCfv (synCfrec F I) (.cv y)))
       (synCfv F (synCfv (synCfrec G I) (.cv y)))
       (synCfv (synCfrec F I) (synCplc (.cv y) (synC1c)))
+  exact continuation p0146 p0147
+
+/-- Stage 12 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0148` through `p0202`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage12 (k : Var) (F G I L : Class) (q x y a z : Var)
+    (p0051 : _) (p0058 : _) (p0059 : _) (p0083 : _) (p0099 : _) (p0104 : _) (p0106 : _) (p0146 : _)
+    (p0147 : _) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0148 :=
     @gSyl6
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -2179,6 +2026,21 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (synWa (.classMem (.cv y) (synCnnc))
         (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv k)))
       (.classMem (.cv y) (synCnnc)) p0160 p0059
+  exact continuation p0151 p0157 p0158 p0159 p0163 p0164 p0188 p0199 p0202
+
+/-- Stage 13 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0203` through `p0223`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage13 (k : Var) (G I L : Class) (q x y a z : Var)
+    (dv_cache_0010 : z ∉ ((synCnnc)).fv) (dv_cache_0012 : a ∉ ((synCnnc)).fv)
+    (dv_cache_0014 : x ∉ ((synCnnc)).fv) (dv_cache_0022 : x ≠ a) (dv_cache_0023 : x ≠ z)
+    (dv_cache_0024 : a ≠ z) (dv_cache_0033 : z ∉ ((Class.cv y)).fv)
+    (dv_cache_0034 : a ∉ ((synCplc (.cv y) (synC1c))).fv)
+    (dv_cache_0035 : z ∉ ((synCplc (.cv y) (synC1c))).fv) (dv_cache_0036 : z ∉ ((Class.cv k)).fv)
+    (dv_cache_0040 : x ∉ ((synCplc (.cv y) (synC1c))).fv) (dv_cache_0041 : a ∉ ((Class.cv k)).fv)
+    (dv_cache_0042 : _) (dv_cache_0043 : _) (dv_cache_0044 : _) (p0188 : _) (p0199 : _) (p0202 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0203 :=
     @g_pm3_2
       (synWa (.classMem (synCplc (.cv y) (synC1c)) (synCnnc))
@@ -2340,6 +2202,16 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
           (synWbr (.cv k) (synCkqrel (synClefin)) (.cv y)))
         (synWbr (synCplc (.cv y) (synC1c)) (synCkqrel (synClefin)) (.cv y)))
       p0188 p0222
+  exact continuation p0223
+
+/-- Stage 14 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0224` through `p0253`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage14 (k : Var) (G I L : Class) (q y : Var)
+    (dv_cache_0045 : q ∉ ((Class.cv y)).fv) (dv_cache_0046 : q ∉ ((synCnnc)).fv) (dv_cache_0047 : _)
+    (p0001 : _) (p0004 : _) (p0157 : _) (p0158 : _) (p0159 : _) (p0163 : _) (p0164 : _) (p0223 : _)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0224 :=
     @gSyl7bi
       (synWa (synWbr (.cv k) (synCkqrel (synClefin)) (.cv y))
@@ -2512,6 +2384,18 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (.imp (.classMem (.cv y) (synCwpphit G I L))
         (synWbr (.cv k) (synCkqrel (synClefin)) (.cv y)))
       q (.cv y) (synCnnc) dv_cache_0045 dv_cache_0046 dv_cache_0047 p0252
+  exact continuation p0236 p0237 p0244 p0247 p0248 p0253
+
+/-- Stage 15 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0254` through `p0289`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage15 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_7 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg (synWbr L
+    (synClec) (synCfv (synCfrec G I) (.cv q)))) (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec)
+    L)))) (y : Var) (dv_cache_0045 : q ∉ ((Class.cv y)).fv) (dv_cache_0046 : q ∉ ((synCnnc)).fv)
+    (dv_cache_0048 : _) (p0059 : _) (p0236 : _) (p0237 : _) (p0244 : _) (p0247 : _) (p0248 : _)
+    (p0253 : _) {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0254 :=
     @gSyl5com
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -2676,6 +2560,19 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (synCfv F (synCfv (synCfrec G I) (.cv y)))
       (synCfv G (synCfv (synCfrec G I) (.cv q)))
       (synCfv G (synCfv (synCfrec G I) (.cv y))) p0285 p0288
+  exact continuation p0273 p0278 p0289
+
+/-- Stage 16 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0290` through `p0310`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage16 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_8 : Nominal.NPrf (synWral q (synCnnc) (.imp (synWbr (synCfv
+    (synCfrec G I) (.cv q)) (synClec) L) (.classEq (synCfv F (synCfv (synCfrec G I) (.cv q)))
+    (synCfv G (synCfv (synCfrec G I) (.cv q))))))) (y : Var) (dv_cache_0045 : q ∉ ((Class.cv y)).fv)
+    (dv_cache_0046 : q ∉ ((synCnnc)).fv) (dv_cache_0049 : _) (p0004 : _) (p0048 : _) (p0057 : _)
+    (p0059 : _) (p0151 : _) (p0273 : _) (p0278 : _) (p0289 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0290 :=
     @gImbi12d (.classEq (.cv q) (.cv y))
       (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec) L)
@@ -2846,6 +2743,23 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (.classEq (synCfv (synCfrec F I) (synCplc (.cv y) (synC1c)))
         (synCfv (synCfrec G I) (synCplc (.cv y) (synC1c))))
       p0309
+  exact continuation p0310
+
+/-- Stage 17 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0312` through `p0332`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage17 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G))) (x y : Var)
+    (dv_cache_0040 : x ∉ ((synCplc (.cv y) (synC1c))).fv) (dv_cache_0050 : x ∉ ((Wff.classMem
+    (synCplc (.cv y) (synC1c)) (synCwppfrecprefixeq F G I k))).fv) (dv_cache_0051 : _)
+    (dv_cache_0052 : y ∉ (synWtru).fv) (p0041 : _) (p0042 : _) (p0045 : _) (p0103 : _) (p0310 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0312 :=
     @gWppfrecprefixeqvalndv (synCplc (.cv y) (synC1c)) k F G I
       hyp_wpphitprefixtransferpackdndv_1 hyp_wpphitprefixtransferpackdndv_2
@@ -3009,6 +2923,24 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
               (.classMem (synCplc (.cv y) (synC1c))
                 (.cab x (.classMem (.cv x) (synCwppfrecprefixeq F G I k))))))))
       p0041 p0331
+  exact continuation p0332
+
+/-- Stage 18 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0333` through `p0359`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage18 (k : Var) (F G I L : Class) (q : Var)
+    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G))) (n x y : Var)
+    (dv_cache_0053 : y ∉ ((Class.cab x (.classMem (.cv x) (synCwppfrecprefixeq F G I k)))).fv)
+    (dv_cache_0054 : x ∉ ((Class.cv n)).fv)
+    (dv_cache_0055 : x ∉ ((Wff.classMem (.cv n) (synCwppfrecprefixeq F G I k))).fv)
+    (dv_cache_0056 : _) (dv_cache_0057 : n ∉ ((Class.cv k)).fv) (dv_cache_0058 : n ∉ ((synCnnc)).fv)
+    (dv_cache_0059 : _) (p0016 : _) (p0332 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0333 :=
     @gPm243d
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -3168,6 +3100,15 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (.imp (synWbr (.cv k) (synCkqrel (synClefin)) (.cv k))
         (.classEq (synCfv (synCfrec F I) (.cv k)) (synCfv (synCfrec G I) (.cv k))))
       n (.cv k) (synCnnc) dv_cache_0057 dv_cache_0058 dv_cache_0059 p0358
+  exact continuation p0350 p0359
+
+/-- Stage 19 of the certificate `gWpphitprefixtransferpackdndv`, deriving `p0360` through `p0371`.
+-/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndvStage19 (k : Var) (F G I L : Class) (q n : Var)
+    (p0000 : _) (p0008 : _) (p0015 : _) (p0022 : _) (p0350 : _) (p0359 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0360 :=
     @gSyl5com
       (synWa (.classMem (.cv k) (synCnnc)) (synWa (.classMem (.cv k) (synCwpphit G I L))
@@ -3241,6 +3182,125 @@ noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class
       (.classMem (.cv k) (synCwpphit F I L))
       (.classEq (synCfv (synCfrec G I) (.cv k)) (synCfv (synCfrec F I) (.cv k))) p0370
       p0363
+  exact continuation p0371
+
+/-- Checked nominal proof certificate identified upstream as `g_wpphitprefixtransferpackdndv`. -/
+@[expose]
+noncomputable def gWpphitprefixtransferpackdndv (k : Var) (F : Class) (G : Class)
+    (I : Class) (L : Class) (q : Var) (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv)
+    (dv_I_q : q ∉ I.fv) (dv_L_q : q ∉ L.fv) (dv_k_q : k ≠ q)
+    (hyp_wpphitprefixtransferpackdndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_2 : Nominal.NPrf (.classMem I (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wpphitprefixtransferpackdndv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wpphitprefixtransferpackdndv_5 : Nominal.NPrf (.classMem I (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wpphitprefixtransferpackdndv_7 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G I) (.cv q))))
+            (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec) L))))
+    (hyp_wpphitprefixtransferpackdndv_8 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec G I) (.cv q)) (synClec) L)
+            (.classEq (synCfv F (synCfv (synCfrec G I) (.cv q)))
+              (synCfv G (synCfv (synCfrec G I) (.cv q))))))) :
+    Nominal.NPrf
+      (.imp (synWa (.classMem (.cv k) (synCnnc))
+          (synWa (.classMem (.cv k) (synCwpphit G I L)) (synWral q (synCnnc)
+              (.imp (.classMem (.cv q) (synCwpphit G I L))
+                (synWbr (.cv k) (synCkqrel (synClefin)) (.cv q))))))
+        (synWa (.classMem (.cv k) (synCwpphit F I L))
+          (.classEq (synCfv (synCfrec G I) (.cv k)) (synCfv (synCfrec F I) (.cv k))))) :=
+  by
+  let proofSupport : Finset Var :=
+    ({ k } : Finset Var) ∪ F.fv ∪ G.fv ∪ I.fv ∪ L.fv ∪ ({ q } : Finset Var)
+  let n : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  let y : Var := freshVar proofSupport 2
+  let a : Var := freshVar proofSupport 3
+  let z : Var := freshVar proofSupport 4
+  let r : Var := freshVar proofSupport 5
+  let b : Var := freshVar proofSupport 6
+  refine gWpphitprefixtransferpackdndvStage1 k F G I L q fun fresh_n_ne_k fresh_n_not_F
+      fresh_n_not_G fresh_n_not_I fresh_n_not_L fresh_n_ne_q fresh_x_ne_k fresh_x_not_F
+      fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F fresh_y_not_G fresh_y_not_I
+      fresh_y_not_L fresh_y_ne_q fresh_a_ne_k fresh_z_ne_k fresh_n_ne_x fresh_x_ne_y fresh_x_ne_a
+      fresh_x_ne_z fresh_x_ne_r fresh_x_ne_b fresh_y_ne_a fresh_y_ne_z ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage2 k F G I L q fun fresh_a_ne_z fresh_a_ne_r fresh_a_ne_b
+      fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage3 k F G I q n x y a z r b fresh_x_ne_k fresh_x_not_F
+      fresh_x_not_G fresh_x_not_I fresh_y_ne_q fresh_n_ne_x fresh_x_ne_y fresh_x_ne_r fresh_x_ne_b
+      fresh_y_ne_a fresh_y_ne_z fresh_a_ne_r fresh_a_ne_b fresh_z_ne_r fresh_z_ne_b fresh_r_ne_b fun
+      fresh_q_ne_y fresh_x_ne_n fresh_y_ne_x fresh_r_ne_x fresh_b_ne_x fresh_a_ne_y fresh_z_ne_y
+      fresh_r_ne_a fresh_b_ne_a fresh_r_ne_z fresh_b_ne_z fresh_b_ne_r dv_cache_0001 dv_cache_0002
+      dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage4 x y a z r b fresh_x_ne_a fresh_x_ne_z fresh_r_ne_x
+      fresh_b_ne_x fresh_a_ne_y fresh_z_ne_y fresh_a_ne_z fresh_r_ne_a fresh_b_ne_a fresh_r_ne_z
+      fresh_b_ne_z fresh_r_ne_b fresh_b_ne_r fun dv_cache_0014 dv_cache_0015 dv_cache_0016
+      dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
+      dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
+      dv_cache_0029 dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage5 k x y a z fresh_a_ne_k fresh_z_ne_k fresh_x_ne_y
+      fresh_x_ne_a fresh_x_ne_z fresh_a_ne_y fresh_z_ne_y fresh_a_ne_z fun dv_cache_0035
+      dv_cache_0036 dv_cache_0037 dv_cache_0038 dv_cache_0039 dv_cache_0040 dv_cache_0041
+      dv_cache_0042 dv_cache_0043 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage6 k F G I L q dv_F_q dv_G_q dv_I_q dv_L_q dv_k_q x y a z
+      fresh_x_ne_k fresh_x_not_F fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_G
+      fresh_y_not_I fresh_y_not_L fresh_y_ne_q fresh_q_ne_y fresh_a_ne_k fresh_x_ne_y fresh_a_ne_y
+      fresh_a_ne_z fun dv_cache_0044 dv_cache_0045 dv_cache_0046 dv_cache_0047 dv_cache_0048
+      dv_cache_0049 dv_cache_0050 dv_cache_0051 dv_cache_0052 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage7 k F G I L q hyp_wpphitprefixtransferpackdndv_4
+      hyp_wpphitprefixtransferpackdndv_5 hyp_wpphitprefixtransferpackdndv_6 n x y fresh_n_ne_k
+      fresh_n_not_F fresh_n_not_G fresh_n_not_I fresh_n_not_L fresh_n_ne_q fresh_x_ne_k
+      fresh_x_not_F fresh_x_not_G fresh_x_not_I fresh_y_ne_k fresh_y_not_F fresh_y_not_G
+      fresh_y_not_I fresh_x_ne_n fresh_y_ne_x fun dv_cache_0053 dv_cache_0054 dv_cache_0055
+      dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 p0000 p0001 p0004 p0008 p0009 p0011
+      p0015 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage8 k F G I hyp_wpphitprefixtransferpackdndv_1
+      hyp_wpphitprefixtransferpackdndv_2 hyp_wpphitprefixtransferpackdndv_3
+      hyp_wpphitprefixtransferpackdndv_4 hyp_wpphitprefixtransferpackdndv_5
+      hyp_wpphitprefixtransferpackdndv_6 x y dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
+      dv_cache_0005 p0004 p0011 fun p0016 p0022 p0041 p0042 p0045 p0048 p0051 p0054 p0057 p0058
+      p0059 p0074 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage9 k G I L q x y a z r b dv_cache_0006 dv_cache_0007
+      dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013
+      dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019
+      dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025
+      dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029 dv_cache_0030 dv_cache_0031 p0000
+      p0009 p0059 p0074 fun p0075 p0076 p0083 p0099 p0100 p0103 p0104 p0105 p0106 p0107 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage10 k G I L q x y a z dv_cache_0004 dv_cache_0010
+      dv_cache_0012 dv_cache_0014 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0032
+      dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 dv_cache_0038
+      dv_cache_0039 p0076 p0100 p0105 p0106 p0107 fun p0128 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage11 k F G I L q hyp_wpphitprefixtransferpackdndv_1
+      hyp_wpphitprefixtransferpackdndv_2 hyp_wpphitprefixtransferpackdndv_3
+      hyp_wpphitprefixtransferpackdndv_4 hyp_wpphitprefixtransferpackdndv_5
+      hyp_wpphitprefixtransferpackdndv_6 y p0054 p0057 p0058 p0075 p0128 fun p0146 p0147 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage12 k F G I L q x y a z p0051 p0058 p0059 p0083 p0099
+      p0104 p0106 p0146 p0147 fun p0151 p0157 p0158 p0159 p0163 p0164 p0188 p0199 p0202 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage13 k G I L q x y a z dv_cache_0010 dv_cache_0012
+      dv_cache_0014 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0033 dv_cache_0034
+      dv_cache_0035 dv_cache_0036 dv_cache_0040 dv_cache_0041 dv_cache_0042 dv_cache_0043
+      dv_cache_0044 p0188 p0199 p0202 fun p0223 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage14 k G I L q y dv_cache_0045 dv_cache_0046 dv_cache_0047
+      p0001 p0004 p0157 p0158 p0159 p0163 p0164 p0223 fun p0236 p0237 p0244 p0247 p0248 p0253 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage15 k F G I L q hyp_wpphitprefixtransferpackdndv_7 y
+      dv_cache_0045 dv_cache_0046 dv_cache_0048 p0059 p0236 p0237 p0244 p0247 p0248 p0253 fun p0273
+      p0278 p0289 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage16 k F G I L q hyp_wpphitprefixtransferpackdndv_8 y
+      dv_cache_0045 dv_cache_0046 dv_cache_0049 p0004 p0048 p0057 p0059 p0151 p0273 p0278 p0289 fun
+      p0310 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage17 k F G I L q hyp_wpphitprefixtransferpackdndv_1
+      hyp_wpphitprefixtransferpackdndv_2 hyp_wpphitprefixtransferpackdndv_3
+      hyp_wpphitprefixtransferpackdndv_4 hyp_wpphitprefixtransferpackdndv_5
+      hyp_wpphitprefixtransferpackdndv_6 x y dv_cache_0040 dv_cache_0050 dv_cache_0051 dv_cache_0052
+      p0041 p0042 p0045 p0103 p0310 fun p0332 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage18 k F G I L q hyp_wpphitprefixtransferpackdndv_1
+      hyp_wpphitprefixtransferpackdndv_2 hyp_wpphitprefixtransferpackdndv_3
+      hyp_wpphitprefixtransferpackdndv_4 hyp_wpphitprefixtransferpackdndv_5
+      hyp_wpphitprefixtransferpackdndv_6 n x y dv_cache_0053 dv_cache_0054 dv_cache_0055
+      dv_cache_0056 dv_cache_0057 dv_cache_0058 dv_cache_0059 p0016 p0332 fun p0350 p0359 ↦ ?_
+  refine gWpphitprefixtransferpackdndvStage19 k F G I L q n p0000 p0008 p0015 p0022 p0350 p0359 fun
+      p0371 ↦ ?_
   exact p0371
 
 
@@ -3261,35 +3321,12 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_wppreachprefixbidv`. -/
+/-- Stage 1 of the certificate `gWppreachprefixbidv`, deriving `fresh_n_not_D` through
+`fresh_k_ne_r`. -/
 @[expose]
-noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : Class)
-    (q : Var) (dv_D_q : q ∉ D.fv) (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv)
-    (dv_L_q : q ∉ L.fv)
-    (hyp_wppreachprefixbidv_1 : Nominal.NPrf (.classMem F (synCfuns)))
-    (hyp_wppreachprefixbidv_2 : Nominal.NPrf (.classMem D (synCdm F)))
-    (hyp_wppreachprefixbidv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
-    (hyp_wppreachprefixbidv_4 : Nominal.NPrf (.classMem G (synCfuns)))
-    (hyp_wppreachprefixbidv_5 : Nominal.NPrf (.classMem D (synCdm G)))
-    (hyp_wppreachprefixbidv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
-    (hyp_wppreachprefixbidv_7 : Nominal.NPrf (.classMem L (synCvv)))
-    (hyp_wppreachprefixbidv_8 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec F D) (.cv q))))
-            (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L))))
-    (hyp_wppreachprefixbidv_9 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L)
-            (.classEq (synCfv G (synCfv (synCfrec F D) (.cv q)))
-              (synCfv F (synCfv (synCfrec F D) (.cv q)))))))
-    (hyp_wppreachprefixbidv_10 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G D) (.cv q))))
-            (synWbr (synCfv (synCfrec G D) (.cv q)) (synClec) L))))
-    (hyp_wppreachprefixbidv_11 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec G D) (.cv q)) (synClec) L)
-            (.classEq (synCfv F (synCfv (synCfrec G D) (.cv q)))
-              (synCfv G (synCfv (synCfrec G D) (.cv q))))))) :
-    Nominal.NPrf
-      (synWb (.classMem D (synCwppreach F L)) (.classMem D (synCwppreach G L))) :=
-  by
+noncomputable def gWppreachprefixbidvStage1 (D F G L : Class) (q : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := D.fv ∪ F.fv ∪ G.fv ∪ L.fv ∪ ({ q } : Finset Var)
   let n : Var := freshVar proofSupport 0
   let k : Var := freshVar proofSupport 1
@@ -3298,6 +3335,23 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_k : k ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_r : r ∉ proofSupport :=
+    by
+    change freshVar proofSupport 2 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 2
+  have fresh_n :
+    n ∉ proofSupport :=
+    fresh_n
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
+  have fresh_r :
+    r ∉ proofSupport :=
+    fresh_r
   have fresh_n_not_D : n ∉ D.fv := by
     intro h
     exact
@@ -3318,10 +3372,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have fresh_n_not_L : n ∉ L.fv := by
     intro h
     exact fresh_n (Finset.mem_union_left _ (Finset.mem_union_right _ (h)))
-  have fresh_k : k ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_k_not_D : k ∉ D.fv := by
     intro h
     exact
@@ -3345,10 +3395,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have fresh_k_ne_q : k ≠ q := by
     intro h
     exact fresh_k (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_r : r ∉ proofSupport :=
-    by
-    change freshVar proofSupport 2 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 2
   have fresh_r_not_D : r ∉ D.fv := by
     intro h
     exact
@@ -3372,21 +3418,36 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have fresh_r_ne_q : r ≠ q := by
     intro h
     exact fresh_r (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_q_ne_r : q ≠ r := Ne.symm fresh_r_ne_q
   have fresh_n_ne_k : n ≠ k :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_k_ne_n : k ≠ n := Ne.symm fresh_n_ne_k
   have fresh_n_ne_r : n ≠ r :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_r_ne_n : r ≠ n := Ne.symm fresh_n_ne_r
   have fresh_k_ne_r : k ≠ r :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
+  exact continuation fresh_n_not_D fresh_n_not_F fresh_n_not_G fresh_n_not_L fresh_k_not_D
+      fresh_k_not_F fresh_k_not_G fresh_k_not_L fresh_k_ne_q fresh_r_not_D fresh_r_not_F
+      fresh_r_not_G fresh_r_not_L fresh_r_ne_q fresh_n_ne_k fresh_n_ne_r fresh_k_ne_r
+
+/-- Stage 2 of the certificate `gWppreachprefixbidv`, deriving `fresh_q_ne_r` through
+`dv_cache_0016`. -/
+@[expose]
+noncomputable def gWppreachprefixbidvStage2 (D F L : Class) (q : Var) (dv_D_q : q ∉ D.fv)
+    (dv_F_q : q ∉ F.fv) (dv_L_q : q ∉ L.fv) (n k r : Var) (fresh_n_not_D : n ∉ D.fv)
+    (fresh_n_not_F : n ∉ F.fv) (fresh_n_not_L : n ∉ L.fv) (fresh_k_not_D : k ∉ D.fv)
+    (fresh_k_not_F : k ∉ F.fv) (fresh_k_not_L : k ∉ L.fv) (fresh_r_not_D : r ∉ D.fv)
+    (fresh_r_not_F : r ∉ F.fv) (fresh_r_not_L : r ∉ L.fv) (fresh_r_ne_q : r ≠ q)
+    (fresh_n_ne_k : n ≠ k) (fresh_n_ne_r : n ≠ r) {Result : Type} (continuation : _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_q_ne_r : q ≠ r := Ne.symm fresh_r_ne_q
+  have fresh_k_ne_n : k ≠ n := Ne.symm fresh_n_ne_k
+  have fresh_r_ne_n : r ≠ n := Ne.symm fresh_n_ne_r
   have dv_cache_0001 : n ∉ (L).fv := by
     exact
       (by
@@ -3397,7 +3458,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_n_not_L, not_false_eq_true])
   have dv_cache_0002 : n ∉ (D).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3407,7 +3467,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_n_not_D, not_false_eq_true])
   have dv_cache_0003 : n ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3417,7 +3476,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_n_not_F, not_false_eq_true])
   have dv_cache_0004 : n ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3428,7 +3486,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0005 : r ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3439,7 +3496,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0006 : r ∉ ((Wff.classMem (.cv n) (synCwpphit F D L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3453,8 +3509,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           or_false, not_false_eq_true])
   have dv_cache_0007 : n ∉ ((Wff.classMem (.cv r) (synCwpphit F D L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3469,8 +3523,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have dv_cache_0008 :
     n ∉ ((synWrex r (synCnnc) (.classMem (.cv r) (synCwpphit F D L)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3487,8 +3539,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           not_false_eq_true])
   have dv_cache_0009 : k ∉ (L).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3498,8 +3548,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_k_not_L, not_false_eq_true])
   have dv_cache_0010 : q ∉ (L).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3509,8 +3557,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [dv_L_q, not_false_eq_true])
   have dv_cache_0011 : r ∉ (L).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3520,8 +3566,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_r_not_L, not_false_eq_true])
   have dv_cache_0012 : k ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3531,9 +3575,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_k_not_F, not_false_eq_true])
   have dv_cache_0013 : q ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3543,9 +3584,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [dv_F_q, not_false_eq_true])
   have dv_cache_0014 : r ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3555,9 +3593,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_r_not_F, not_false_eq_true])
   have dv_cache_0015 : k ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3567,9 +3602,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_k_not_D, not_false_eq_true])
   have dv_cache_0016 : q ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3577,11 +3609,24 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           intro hmem
           cases hmem
         simp only [dv_D_q, not_false_eq_true])
+  exact continuation fresh_q_ne_r fresh_k_ne_n fresh_r_ne_n dv_cache_0001 dv_cache_0002
+      dv_cache_0003 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014
+      dv_cache_0015 dv_cache_0016
+
+/-- Stage 3 of the certificate `gWppreachprefixbidv`, deriving `dv_cache_0017` through
+`dv_cache_0031`. -/
+@[expose]
+noncomputable def gWppreachprefixbidvStage3 (D G L : Class) (q : Var) (dv_G_q : q ∉ G.fv)
+    (n k r : Var) (fresh_n_not_D : n ∉ D.fv) (fresh_n_not_G : n ∉ G.fv) (fresh_n_not_L : n ∉ L.fv)
+    (fresh_k_not_D : k ∉ D.fv) (fresh_k_not_G : k ∉ G.fv) (fresh_k_not_L : k ∉ L.fv)
+    (fresh_k_ne_q : k ≠ q) (fresh_r_not_D : r ∉ D.fv) (fresh_r_not_G : r ∉ G.fv)
+    (fresh_r_not_L : r ∉ L.fv) (fresh_q_ne_r : q ≠ r) (fresh_n_ne_k : n ≠ k) (fresh_k_ne_n : k ≠ n)
+    (fresh_n_ne_r : n ≠ r) (fresh_r_ne_n : r ≠ n) (fresh_k_ne_r : k ≠ r) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0017 : r ∉ (D).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3591,9 +3636,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_r_not_D, not_false_eq_true])
   have dv_cache_0018 : k ∉ ((synCkqrel (synClefin))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3605,10 +3647,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0019 : q ∉ ((synCkqrel (synClefin))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3620,10 +3658,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0020 : r ∉ ((synCkqrel (synClefin))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3635,31 +3669,15 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, not_false_eq_true])
   have dv_cache_0021 : k ≠ q :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020
     exact (show k ≠ q from (by exact fresh_k_ne_q))
   have dv_cache_0022 : k ≠ r :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
     exact (show k ≠ r from (by exact fresh_k_ne_r))
   have dv_cache_0023 : q ≠ r :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
     exact (show q ≠ r from (by exact fresh_q_ne_r))
   have dv_cache_0024 : q ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -3669,11 +3687,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [dv_G_q, not_false_eq_true])
   have dv_cache_0025 : k ∉ ((synCnnc)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3685,11 +3698,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have dv_cache_0026 :
     n ∉ ((synWbr L (synClec) (synCfv (synCfrec G D) (.cv k)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3706,11 +3714,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have dv_cache_0027 :
     k ∉ ((synWbr L (synClec) (synCfv (synCfrec G D) (.cv n)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3728,11 +3731,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
     k ∉
       ((synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec G D) (.cv n))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3750,11 +3748,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           compact_fv_not_mem_empty, or_false, and_false, not_false_eq_true])
   have dv_cache_0029 : n ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3764,11 +3757,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_n_not_G, not_false_eq_true])
   have dv_cache_0030 : r ∉ ((Wff.classMem (.cv n) (synCwpphit G D L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3782,12 +3770,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           or_false, not_false_eq_true])
   have dv_cache_0031 : n ∉ ((Wff.classMem (.cv r) (synCwpphit G D L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3799,15 +3781,31 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           NFChoice.Compiler.WPPCompactSyntaxFVExplicit.fv_syn_cwpphit, Finset.mem_union,
           Finset.mem_singleton, fresh_n_ne_r, fresh_n_not_L, fresh_n_not_G, fresh_n_not_D,
           or_false, not_false_eq_true])
+  exact continuation dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
+      dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
+      dv_cache_0028 dv_cache_0029 dv_cache_0030 dv_cache_0031
+
+/-- Stage 4 of the certificate `gWppreachprefixbidv`, deriving `dv_cache_0032` through `p0017`. -/
+@[expose]
+noncomputable def gWppreachprefixbidvStage4 (D F G L : Class)
+    (hyp_wppreachprefixbidv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppreachprefixbidv_2 : Nominal.NPrf (.classMem D (synCdm F)))
+    (hyp_wppreachprefixbidv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppreachprefixbidv_7 : Nominal.NPrf (.classMem L (synCvv))) (n k r : Var)
+    (fresh_n_not_D : n ∉ D.fv) (fresh_n_not_F : n ∉ F.fv) (fresh_n_not_G : n ∉ G.fv)
+    (fresh_n_not_L : n ∉ L.fv) (fresh_k_not_D : k ∉ D.fv) (fresh_k_not_F : k ∉ F.fv)
+    (fresh_k_not_G : k ∉ G.fv) (fresh_k_not_L : k ∉ L.fv) (fresh_r_not_G : r ∉ G.fv)
+    (fresh_n_ne_k : n ≠ k) (fresh_k_ne_n : k ≠ n) (fresh_n_ne_r : n ≠ r)
+    (dv_cache_0001 : n ∉ (L).fv) (dv_cache_0002 : n ∉ (D).fv) (dv_cache_0003 : n ∉ (F).fv)
+    (dv_cache_0004 : n ∉ ((synCnnc)).fv) (dv_cache_0005 : r ∉ ((synCnnc)).fv)
+    (dv_cache_0006 : r ∉ ((Wff.classMem (.cv n) (synCwpphit F D L))).fv)
+    (dv_cache_0007 : n ∉ ((Wff.classMem (.cv r) (synCwpphit F D L))).fv)
+    (dv_cache_0008 : n ∉ ((synWrex r (synCnnc) (.classMem (.cv r) (synCwpphit F D L)))).fv)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0032 :
     n ∉ ((synWrex r (synCnnc) (.classMem (.cv r) (synCwpphit G D L)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3824,12 +3822,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
           not_false_eq_true])
   have dv_cache_0033 : k ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3839,12 +3831,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
         simp only [fresh_k_not_G, not_false_eq_true])
   have dv_cache_0034 : r ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033
     exact
       (by
         have compact_fv_not_mem_empty : r ∉ (∅ : Finset Var) :=
@@ -3855,12 +3841,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have dv_cache_0035 :
     n ∉ ((synWbr L (synClec) (synCfv (synCfrec F D) (.cv k)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034
     exact
       (by
         have compact_fv_not_mem_empty : n ∉ (∅ : Finset Var) :=
@@ -3877,12 +3857,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have dv_cache_0036 :
     k ∉ ((synWbr L (synClec) (synCfv (synCfrec F D) (.cv n)))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3900,13 +3874,6 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
     k ∉
       ((synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec F D) (.cv n))))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 dv_cache_0017
-      dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022 dv_cache_0023
-      dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028 dv_cache_0029
-      dv_cache_0030 dv_cache_0031 dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035
-      dv_cache_0036
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -3996,6 +3963,38 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
     @gRexlimiva (synWbr L (synClec) (synCfv (synCfrec F D) (.cv n)))
       (synWrex r (synCnnc) (.classMem (.cv r) (synCwpphit F D L))) n (synCnnc)
       dv_cache_0008 p0016
+  exact continuation dv_cache_0032 dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036
+      dv_cache_0037 p0000 p0001 p0002 p0003 p0005 p0017
+
+/-- Stage 5 of the certificate `gWppreachprefixbidv`, deriving `p0018` through `p0045`. -/
+@[expose]
+noncomputable def gWppreachprefixbidvStage5 (D F G L : Class) (q : Var)
+    (hyp_wppreachprefixbidv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppreachprefixbidv_2 : Nominal.NPrf (.classMem D (synCdm F)))
+    (hyp_wppreachprefixbidv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppreachprefixbidv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppreachprefixbidv_5 : Nominal.NPrf (.classMem D (synCdm G)))
+    (hyp_wppreachprefixbidv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wppreachprefixbidv_7 : Nominal.NPrf (.classMem L (synCvv))) (hyp_wppreachprefixbidv_8 :
+    Nominal.NPrf (synWral q (synCnnc) (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec F D) (.cv
+    q)))) (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L)))) (hyp_wppreachprefixbidv_9 :
+    Nominal.NPrf (synWral q (synCnnc) (.imp (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L)
+    (.classEq (synCfv G (synCfv (synCfrec F D) (.cv q))) (synCfv F (synCfv (synCfrec F D) (.cv
+    q))))))) (n k r : Var) (dv_cache_0001 : n ∉ (L).fv) (dv_cache_0002 : n ∉ (D).fv)
+    (dv_cache_0004 : n ∉ ((synCnnc)).fv) (dv_cache_0009 : k ∉ (L).fv) (dv_cache_0010 : q ∉ (L).fv)
+    (dv_cache_0011 : r ∉ (L).fv) (dv_cache_0012 : k ∉ (F).fv) (dv_cache_0013 : q ∉ (F).fv)
+    (dv_cache_0014 : r ∉ (F).fv) (dv_cache_0015 : k ∉ (D).fv) (dv_cache_0016 : q ∉ (D).fv)
+    (dv_cache_0017 : r ∉ (D).fv) (dv_cache_0018 : k ∉ ((synCkqrel (synClefin))).fv)
+    (dv_cache_0019 : q ∉ ((synCkqrel (synClefin))).fv)
+    (dv_cache_0020 : r ∉ ((synCkqrel (synClefin))).fv) (dv_cache_0021 : k ≠ q)
+    (dv_cache_0022 : k ≠ r) (dv_cache_0023 : q ≠ r) (dv_cache_0024 : q ∉ (G).fv)
+    (dv_cache_0025 : k ∉ ((synCnnc)).fv)
+    (dv_cache_0026 : n ∉ ((synWbr L (synClec) (synCfv (synCfrec G D) (.cv k)))).fv)
+    (dv_cache_0027 : k ∉ ((synWbr L (synClec) (synCfv (synCfrec G D) (.cv n)))).fv) (dv_cache_0028 :
+    k ∉ ((synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec G D) (.cv n))))).fv)
+    (dv_cache_0029 : n ∉ (G).fv) (p0001 : _) (p0003 : _) (p0017 : _) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   have p0018 :=
     @gJca
       (synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec F D) (.cv n))))
@@ -4147,6 +4146,35 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
     @gSyl (.classMem D (synCwppreach F L))
       (synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec G D) (.cv n))))
       (.classMem D (synCwppreach G L)) p0042 p0044
+  exact continuation p0026 p0043 p0045
+
+/-- Stage 6 of the certificate `gWppreachprefixbidv`, deriving `p0047` through `p0082`. -/
+@[expose]
+noncomputable def gWppreachprefixbidvStage6 (D F G L : Class) (q : Var)
+    (hyp_wppreachprefixbidv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppreachprefixbidv_2 : Nominal.NPrf (.classMem D (synCdm F)))
+    (hyp_wppreachprefixbidv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppreachprefixbidv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppreachprefixbidv_5 : Nominal.NPrf (.classMem D (synCdm G)))
+    (hyp_wppreachprefixbidv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wppreachprefixbidv_10 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg (synWbr L (synClec)
+    (synCfv (synCfrec G D) (.cv q)))) (synWbr (synCfv (synCfrec G D) (.cv q)) (synClec) L))))
+    (hyp_wppreachprefixbidv_11 : Nominal.NPrf (synWral q (synCnnc) (.imp (synWbr (synCfv (synCfrec G
+    D) (.cv q)) (synClec) L) (.classEq (synCfv F (synCfv (synCfrec G D) (.cv q))) (synCfv G (synCfv
+    (synCfrec G D) (.cv q))))))) (n k r : Var) (dv_cache_0004 : n ∉ ((synCnnc)).fv)
+    (dv_cache_0005 : r ∉ ((synCnnc)).fv) (dv_cache_0009 : k ∉ (L).fv) (dv_cache_0010 : q ∉ (L).fv)
+    (dv_cache_0011 : r ∉ (L).fv) (dv_cache_0013 : q ∉ (F).fv) (dv_cache_0015 : k ∉ (D).fv)
+    (dv_cache_0016 : q ∉ (D).fv) (dv_cache_0017 : r ∉ (D).fv)
+    (dv_cache_0018 : k ∉ ((synCkqrel (synClefin))).fv)
+    (dv_cache_0019 : q ∉ ((synCkqrel (synClefin))).fv)
+    (dv_cache_0020 : r ∉ ((synCkqrel (synClefin))).fv) (dv_cache_0021 : k ≠ q)
+    (dv_cache_0022 : k ≠ r) (dv_cache_0023 : q ≠ r) (dv_cache_0024 : q ∉ (G).fv)
+    (dv_cache_0030 : r ∉ ((Wff.classMem (.cv n) (synCwpphit G D L))).fv)
+    (dv_cache_0031 : n ∉ ((Wff.classMem (.cv r) (synCwpphit G D L))).fv)
+    (dv_cache_0032 : n ∉ ((synWrex r (synCnnc) (.classMem (.cv r) (synCwpphit G D L)))).fv)
+    (dv_cache_0033 : k ∉ (G).fv) (dv_cache_0034 : r ∉ (G).fv) (p0002 : _) (p0005 : _) (p0026 : _)
+    (p0043 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0047 :=
     @gBiimpi (.classMem D (synCwppreach G L))
       (synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec G D) (.cv n))))
@@ -4293,6 +4321,20 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have p0082 :=
     @gBreq2d (.classEq (.cv k) (.cv n)) (synCfv (synCfrec F D) (.cv k))
       (synCfv (synCfrec F D) (.cv n)) L (synClec) p0081
+  exact continuation p0047 p0068 p0079 p0082
+
+/-- Stage 7 of the certificate `gWppreachprefixbidv`, deriving `p0083_e00_recanon` through `p0092`.
+-/
+@[expose]
+noncomputable def gWppreachprefixbidvStage7 (D F G L : Class) (q n k : Var)
+    (dv_cache_0004 : n ∉ ((synCnnc)).fv) (dv_cache_0025 : k ∉ ((synCnnc)).fv)
+    (dv_cache_0035 : n ∉ ((synWbr L (synClec) (synCfv (synCfrec F D) (.cv k)))).fv)
+    (dv_cache_0036 : k ∉ ((synWbr L (synClec) (synCfv (synCfrec F D) (.cv n)))).fv) (dv_cache_0037 :
+    k ∉ ((synWrex n (synCnnc) (synWbr L (synClec) (synCfv (synCfrec F D) (.cv n))))).fv) (p0000 : _)
+    (p0045 : _) (p0047 : _) (p0068 : _) (p0079 : _) (p0082 : Nominal.NPrf (.imp (.classEq (.cv k)
+    (.cv n)) (synWb (synWbr L (synClec) (synCfv (synCfrec F D) (.cv k))) (synWbr L (synClec) (synCfv
+    (synCfrec F D) (.cv n)))))) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0083_e00_recanon :
     Nominal.NPrf
       (.imp (.objEq k n) (synWb (synWbr L (synClec) (synCfv (synCfrec F D) (.cv k)))
@@ -4358,6 +4400,82 @@ noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : C
   have p0092 :=
     @gImpbii (.classMem D (synCwppreach F L)) (.classMem D (synCwppreach G L)) p0045
       p0091
+  exact continuation p0092
+
+/-- Checked nominal proof certificate identified upstream as `g_wppreachprefixbidv`. -/
+@[expose]
+noncomputable def gWppreachprefixbidv (D : Class) (F : Class) (G : Class) (L : Class)
+    (q : Var) (dv_D_q : q ∉ D.fv) (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv)
+    (dv_L_q : q ∉ L.fv)
+    (hyp_wppreachprefixbidv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppreachprefixbidv_2 : Nominal.NPrf (.classMem D (synCdm F)))
+    (hyp_wppreachprefixbidv_3 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppreachprefixbidv_4 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppreachprefixbidv_5 : Nominal.NPrf (.classMem D (synCdm G)))
+    (hyp_wppreachprefixbidv_6 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wppreachprefixbidv_7 : Nominal.NPrf (.classMem L (synCvv)))
+    (hyp_wppreachprefixbidv_8 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec F D) (.cv q))))
+            (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L))))
+    (hyp_wppreachprefixbidv_9 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec F D) (.cv q)) (synClec) L)
+            (.classEq (synCfv G (synCfv (synCfrec F D) (.cv q)))
+              (synCfv F (synCfv (synCfrec F D) (.cv q)))))))
+    (hyp_wppreachprefixbidv_10 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G D) (.cv q))))
+            (synWbr (synCfv (synCfrec G D) (.cv q)) (synClec) L))))
+    (hyp_wppreachprefixbidv_11 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec G D) (.cv q)) (synClec) L)
+            (.classEq (synCfv F (synCfv (synCfrec G D) (.cv q)))
+              (synCfv G (synCfv (synCfrec G D) (.cv q))))))) :
+    Nominal.NPrf
+      (synWb (.classMem D (synCwppreach F L)) (.classMem D (synCwppreach G L))) :=
+  by
+  let proofSupport : Finset Var := D.fv ∪ F.fv ∪ G.fv ∪ L.fv ∪ ({ q } : Finset Var)
+  let n : Var := freshVar proofSupport 0
+  let k : Var := freshVar proofSupport 1
+  let r : Var := freshVar proofSupport 2
+  refine gWppreachprefixbidvStage1 D F G L q fun fresh_n_not_D fresh_n_not_F fresh_n_not_G
+      fresh_n_not_L fresh_k_not_D fresh_k_not_F fresh_k_not_G fresh_k_not_L fresh_k_ne_q
+      fresh_r_not_D fresh_r_not_F fresh_r_not_G fresh_r_not_L fresh_r_ne_q fresh_n_ne_k fresh_n_ne_r
+      fresh_k_ne_r ↦ ?_
+  refine gWppreachprefixbidvStage2 D F L q dv_D_q dv_F_q dv_L_q n k r fresh_n_not_D fresh_n_not_F
+      fresh_n_not_L fresh_k_not_D fresh_k_not_F fresh_k_not_L fresh_r_not_D fresh_r_not_F
+      fresh_r_not_L fresh_r_ne_q fresh_n_ne_k fresh_n_ne_r fun fresh_q_ne_r fresh_k_ne_n
+      fresh_r_ne_n dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015 dv_cache_0016 ↦ ?_
+  refine gWppreachprefixbidvStage3 D G L q dv_G_q n k r fresh_n_not_D fresh_n_not_G fresh_n_not_L
+      fresh_k_not_D fresh_k_not_G fresh_k_not_L fresh_k_ne_q fresh_r_not_D fresh_r_not_G
+      fresh_r_not_L fresh_q_ne_r fresh_n_ne_k fresh_k_ne_n fresh_n_ne_r fresh_r_ne_n fresh_k_ne_r
+      fun dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021 dv_cache_0022
+      dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027 dv_cache_0028
+      dv_cache_0029 dv_cache_0030 dv_cache_0031 ↦ ?_
+  refine gWppreachprefixbidvStage4 D F G L hyp_wppreachprefixbidv_1 hyp_wppreachprefixbidv_2
+      hyp_wppreachprefixbidv_3 hyp_wppreachprefixbidv_7 n k r fresh_n_not_D fresh_n_not_F
+      fresh_n_not_G fresh_n_not_L fresh_k_not_D fresh_k_not_F fresh_k_not_G fresh_k_not_L
+      fresh_r_not_G fresh_n_ne_k fresh_k_ne_n fresh_n_ne_r dv_cache_0001 dv_cache_0002 dv_cache_0003
+      dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008 fun dv_cache_0032
+      dv_cache_0033 dv_cache_0034 dv_cache_0035 dv_cache_0036 dv_cache_0037 p0000 p0001 p0002 p0003
+      p0005 p0017 ↦ ?_
+  refine gWppreachprefixbidvStage5 D F G L q hyp_wppreachprefixbidv_1 hyp_wppreachprefixbidv_2
+      hyp_wppreachprefixbidv_3 hyp_wppreachprefixbidv_4 hyp_wppreachprefixbidv_5
+      hyp_wppreachprefixbidv_6 hyp_wppreachprefixbidv_7 hyp_wppreachprefixbidv_8
+      hyp_wppreachprefixbidv_9 n k r dv_cache_0001 dv_cache_0002 dv_cache_0004 dv_cache_0009
+      dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 dv_cache_0015
+      dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020 dv_cache_0021
+      dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0025 dv_cache_0026 dv_cache_0027
+      dv_cache_0028 dv_cache_0029 p0001 p0003 p0017 fun p0026 p0043 p0045 ↦ ?_
+  refine gWppreachprefixbidvStage6 D F G L q hyp_wppreachprefixbidv_1 hyp_wppreachprefixbidv_2
+      hyp_wppreachprefixbidv_3 hyp_wppreachprefixbidv_4 hyp_wppreachprefixbidv_5
+      hyp_wppreachprefixbidv_6 hyp_wppreachprefixbidv_10 hyp_wppreachprefixbidv_11 n k r
+      dv_cache_0004 dv_cache_0005 dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0013
+      dv_cache_0015 dv_cache_0016 dv_cache_0017 dv_cache_0018 dv_cache_0019 dv_cache_0020
+      dv_cache_0021 dv_cache_0022 dv_cache_0023 dv_cache_0024 dv_cache_0030 dv_cache_0031
+      dv_cache_0032 dv_cache_0033 dv_cache_0034 p0002 p0005 p0026 p0043 fun p0047 p0068 p0079
+      p0082 ↦ ?_
+  refine gWppreachprefixbidvStage7 D F G L q n k dv_cache_0004 dv_cache_0025 dv_cache_0035
+      dv_cache_0036 dv_cache_0037 p0000 p0045 p0047 p0068 p0079 p0082 fun p0092 ↦ ?_
   exact p0092
 
 
@@ -4480,55 +4598,21 @@ noncomputable def gWppcandprefixpointbidv (D : Class) (F : Class) (G : Class) (L
       (.classMem D (synCwppcand G L)) p0004 p0006
   exact p0007
 
-/-- Checked nominal proof certificate identified upstream as `g_wppgammaprefixeqpointndv`. -/
+/-- Stage 1 of the certificate `gWppgammaprefixeqpointndv`, deriving `fresh_k_not_F` through
+`fresh_k_not_L`. -/
 @[expose]
-noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) (q : Var)
-    (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv) (dv_L_q : q ∉ L.fv)
-    (hyp_wppgammaprefixeqpointndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
-    (hyp_wppgammaprefixeqpointndv_2 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
-    (hyp_wppgammaprefixeqpointndv_3 : Nominal.NPrf (.classMem G (synCfuns)))
-    (hyp_wppgammaprefixeqpointndv_4 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
-    (hyp_wppgammaprefixeqpointndv_5 : Nominal.NPrf (.classMem L (synChwcards (synCvv))))
-    (hyp_wppgammaprefixeqpointndv_6 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm F)))
-    (hyp_wppgammaprefixeqpointndv_7 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm G)))
-    (hyp_wppgammaprefixeqpointndv_8 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
-              (synWbr L (synClec) (synCfv (synCfrec F (synCwppgamma F L)) (.cv q))))
-            (synWbr (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)) (synClec) L))))
-    (hyp_wppgammaprefixeqpointndv_9 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)) (synClec) L)
-            (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)))
-              (synCfv F (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)))))))
-    (hyp_wppgammaprefixeqpointndv_10 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
-              (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma F L)) (.cv q))))
-            (synWbr (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L))))
-    (hyp_wppgammaprefixeqpointndv_11 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L)
-            (.classEq (synCfv F (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)))
-              (synCfv G (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)))))))
-    (hyp_wppgammaprefixeqpointndv_12 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm F)))
-    (hyp_wppgammaprefixeqpointndv_13 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm G)))
-    (hyp_wppgammaprefixeqpointndv_14 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
-              (synWbr L (synClec) (synCfv (synCfrec F (synCwppgamma G L)) (.cv q))))
-            (synWbr (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)) (synClec) L))))
-    (hyp_wppgammaprefixeqpointndv_15 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)) (synClec) L)
-            (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)))
-              (synCfv F (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)))))))
-    (hyp_wppgammaprefixeqpointndv_16 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
-              (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma G L)) (.cv q))))
-            (synWbr (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L))))
-    (hyp_wppgammaprefixeqpointndv_17 : Nominal.NPrf (synWral q (synCnnc)
-          (.imp (synWbr (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L)
-            (.classEq (synCfv F (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)))
-              (synCfv G (synCfv (synCfrec G (synCwppgamma G L)) (.cv q))))))) :
-    Nominal.NPrf (.classEq (synCwppgamma F L) (synCwppgamma G L)) :=
-  by
+noncomputable def gWppgammaprefixeqpointndvStage1 (F G L : Class) (q : Var) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := F.fv ∪ G.fv ∪ L.fv ∪ ({ q } : Finset Var)
   let k : Var := freshVar proofSupport 0
   have fresh_k : k ∉ proofSupport :=
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_k :
+    k ∉ proofSupport :=
+    fresh_k
   have fresh_k_not_F : k ∉ F.fv := by
     intro h
     exact
@@ -4542,6 +4626,19 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
   have fresh_k_not_L : k ∉ L.fv := by
     intro h
     exact fresh_k (Finset.mem_union_left _ (Finset.mem_union_right _ (h)))
+  exact continuation fresh_k_not_F fresh_k_not_G fresh_k_not_L
+
+/-- Stage 2 of the certificate `gWppgammaprefixeqpointndv`, deriving `dv_cache_0001` through
+`p0015`. -/
+@[expose]
+noncomputable def gWppgammaprefixeqpointndvStage2 (F G L : Class) (q : Var) (dv_F_q : q ∉ F.fv)
+    (dv_G_q : q ∉ G.fv) (dv_L_q : q ∉ L.fv)
+    (hyp_wppgammaprefixeqpointndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_3 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_5 : Nominal.NPrf (.classMem L (synChwcards (synCvv)))) (k : Var)
+    (fresh_k_not_F : k ∉ F.fv) (fresh_k_not_G : k ∉ G.fv) (fresh_k_not_L : k ∉ L.fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0001 : k ∉ (L).fv := by
     exact
       (by
@@ -4552,7 +4649,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [fresh_k_not_L, not_false_eq_true])
   have dv_cache_0002 : k ∉ (F).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4562,7 +4658,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [fresh_k_not_F, not_false_eq_true])
   have dv_cache_0003 : k ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4572,7 +4667,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [fresh_k_not_G, not_false_eq_true])
   have dv_cache_0004 : q ∉ ((synCwppgamma G L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4583,7 +4677,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
           Finset.mem_union, dv_L_q, dv_G_q, or_false, not_false_eq_true])
   have dv_cache_0005 : q ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4593,7 +4686,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [dv_F_q, not_false_eq_true])
   have dv_cache_0006 : q ∉ (G).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4603,8 +4695,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [dv_G_q, not_false_eq_true])
   have dv_cache_0007 : q ∉ (L).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4614,8 +4704,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
         simp only [dv_L_q, not_false_eq_true])
   have dv_cache_0008 : k ∉ ((synCwppgamma G L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4626,8 +4714,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
           Finset.mem_union, fresh_k_not_L, fresh_k_not_G, or_false, not_false_eq_true])
   have dv_cache_0009 : k ∉ ((synCwppcand F L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4639,8 +4725,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
   have dv_cache_0010 :
     k ∉ ((synWbr (synCwppgamma F L) (synClec) (synCwppgamma G L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4654,8 +4738,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
           not_false_eq_true])
   have dv_cache_0011 : q ∉ ((synCwppgamma F L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010
     exact
       (by
         have compact_fv_not_mem_empty : q ∉ (∅ : Finset Var) :=
@@ -4666,8 +4748,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
           Finset.mem_union, dv_L_q, dv_F_q, or_false, not_false_eq_true])
   have dv_cache_0012 : k ∉ ((synCwppgamma F L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4678,9 +4758,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
           Finset.mem_union, fresh_k_not_L, fresh_k_not_F, or_false, not_false_eq_true])
   have dv_cache_0013 : k ∉ ((synCwppcand G L)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4692,9 +4769,6 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
   have dv_cache_0014 :
     k ∉ ((synWbr (synCwppgamma G L) (synClec) (synCwppgamma F L))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
-      dv_cache_0012 dv_cache_0013
     exact
       (by
         have compact_fv_not_mem_empty : k ∉ (∅ : Finset Var) :=
@@ -4730,6 +4804,52 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
   have p0013 := Nominal.mp p0011 p0012
   have p0014 := @gElex L (synChwcards (synCvv))
   have p0015 := Nominal.mp hyp_wppgammaprefixeqpointndv_5 p0014
+  exact continuation dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 p0004
+      p0006 p0011 p0013 p0015
+
+/-- Stage 3 of the certificate `gWppgammaprefixeqpointndv`, deriving `p0016` through `p0082`. -/
+@[expose]
+noncomputable def gWppgammaprefixeqpointndvStage3 (F G L : Class) (q : Var)
+    (hyp_wppgammaprefixeqpointndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_2 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_3 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_4 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_6 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_7 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_8 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg (synWbr L
+    (synClec) (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)))) (synWbr (synCfv (synCfrec F
+    (synCwppgamma F L)) (.cv q)) (synClec) L)))) (hyp_wppgammaprefixeqpointndv_9 : Nominal.NPrf
+    (synWral q (synCnnc) (.imp (synWbr (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)) (synClec) L)
+    (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma F L)) (.cv q))) (synCfv F (synCfv
+    (synCfrec F (synCwppgamma F L)) (.cv q))))))) (hyp_wppgammaprefixeqpointndv_10 : Nominal.NPrf
+    (synWral q (synCnnc) (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma F L))
+    (.cv q)))) (synWbr (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_11 : Nominal.NPrf (synWral q (synCnnc) (.imp (synWbr (synCfv
+    (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L) (.classEq (synCfv F (synCfv (synCfrec G
+    (synCwppgamma F L)) (.cv q))) (synCfv G (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)))))))
+    (hyp_wppgammaprefixeqpointndv_12 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_13 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_14 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg (synWbr L
+    (synClec) (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)))) (synWbr (synCfv (synCfrec F
+    (synCwppgamma G L)) (.cv q)) (synClec) L)))) (hyp_wppgammaprefixeqpointndv_15 : Nominal.NPrf
+    (synWral q (synCnnc) (.imp (synWbr (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)) (synClec) L)
+    (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma G L)) (.cv q))) (synCfv F (synCfv
+    (synCfrec F (synCwppgamma G L)) (.cv q))))))) (hyp_wppgammaprefixeqpointndv_16 : Nominal.NPrf
+    (synWral q (synCnnc) (.imp (.neg (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma G L))
+    (.cv q)))) (synWbr (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_17 : Nominal.NPrf (synWral q (synCnnc) (.imp (synWbr (synCfv
+    (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L) (.classEq (synCfv F (synCfv (synCfrec G
+    (synCwppgamma G L)) (.cv q))) (synCfv G (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)))))))
+    (k : Var) (dv_cache_0004 : q ∉ ((synCwppgamma G L)).fv) (dv_cache_0005 : q ∉ (F).fv)
+    (dv_cache_0006 : q ∉ (G).fv) (dv_cache_0007 : q ∉ (L).fv)
+    (dv_cache_0008 : k ∉ ((synCwppgamma G L)).fv) (dv_cache_0009 : k ∉ ((synCwppcand F L)).fv)
+    (dv_cache_0010 : k ∉ ((synWbr (synCwppgamma F L) (synClec) (synCwppgamma G L))).fv)
+    (dv_cache_0011 : q ∉ ((synCwppgamma F L)).fv) (dv_cache_0012 : k ∉ ((synCwppgamma F L)).fv)
+    (dv_cache_0013 : k ∉ ((synCwppcand G L)).fv)
+    (dv_cache_0014 : k ∉ ((synWbr (synCwppgamma G L) (synClec) (synCwppgamma F L))).fv) (p0004 : _)
+    (p0006 : _) (p0011 : _) (p0013 : _) (p0015 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0016 :=
     @gWppcandprefixpointbidv (synCwppgamma G L) F G L q dv_cache_0004 dv_cache_0005
       dv_cache_0006 dv_cache_0007 hyp_wppgammaprefixeqpointndv_1
@@ -4828,17 +4948,76 @@ noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) 
   have p0080 := @gSbth (synCwppgamma F L) (synCwppgamma G L)
   have p0081 := Nominal.mp p0079 p0080
   have p0082 := Nominal.mp p0046 p0081
+  exact continuation p0082
+
+/-- Checked nominal proof certificate identified upstream as `g_wppgammaprefixeqpointndv`. -/
+@[expose]
+noncomputable def gWppgammaprefixeqpointndv (F : Class) (G : Class) (L : Class) (q : Var)
+    (dv_F_q : q ∉ F.fv) (dv_G_q : q ∉ G.fv) (dv_L_q : q ∉ L.fv)
+    (hyp_wppgammaprefixeqpointndv_1 : Nominal.NPrf (.classMem F (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_2 : Nominal.NPrf (synWss (synCrn F) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_3 : Nominal.NPrf (.classMem G (synCfuns)))
+    (hyp_wppgammaprefixeqpointndv_4 : Nominal.NPrf (synWss (synCrn G) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_5 : Nominal.NPrf (.classMem L (synChwcards (synCvv))))
+    (hyp_wppgammaprefixeqpointndv_6 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_7 : Nominal.NPrf (.classMem (synCwppgamma F L) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_8 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
+              (synWbr L (synClec) (synCfv (synCfrec F (synCwppgamma F L)) (.cv q))))
+            (synWbr (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_9 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)) (synClec) L)
+            (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)))
+              (synCfv F (synCfv (synCfrec F (synCwppgamma F L)) (.cv q)))))))
+    (hyp_wppgammaprefixeqpointndv_10 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
+              (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma F L)) (.cv q))))
+            (synWbr (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_11 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)) (synClec) L)
+            (.classEq (synCfv F (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)))
+              (synCfv G (synCfv (synCfrec G (synCwppgamma F L)) (.cv q)))))))
+    (hyp_wppgammaprefixeqpointndv_12 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm F)))
+    (hyp_wppgammaprefixeqpointndv_13 : Nominal.NPrf (.classMem (synCwppgamma G L) (synCdm G)))
+    (hyp_wppgammaprefixeqpointndv_14 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
+              (synWbr L (synClec) (synCfv (synCfrec F (synCwppgamma G L)) (.cv q))))
+            (synWbr (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_15 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)) (synClec) L)
+            (.classEq (synCfv G (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)))
+              (synCfv F (synCfv (synCfrec F (synCwppgamma G L)) (.cv q)))))))
+    (hyp_wppgammaprefixeqpointndv_16 : Nominal.NPrf (synWral q (synCnnc) (.imp (.neg
+              (synWbr L (synClec) (synCfv (synCfrec G (synCwppgamma G L)) (.cv q))))
+            (synWbr (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L))))
+    (hyp_wppgammaprefixeqpointndv_17 : Nominal.NPrf (synWral q (synCnnc)
+          (.imp (synWbr (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)) (synClec) L)
+            (.classEq (synCfv F (synCfv (synCfrec G (synCwppgamma G L)) (.cv q)))
+              (synCfv G (synCfv (synCfrec G (synCwppgamma G L)) (.cv q))))))) :
+    Nominal.NPrf (.classEq (synCwppgamma F L) (synCwppgamma G L)) :=
+  by
+  let proofSupport : Finset Var := F.fv ∪ G.fv ∪ L.fv ∪ ({ q } : Finset Var)
+  let k : Var := freshVar proofSupport 0
+  refine gWppgammaprefixeqpointndvStage1 F G L q fun fresh_k_not_F fresh_k_not_G fresh_k_not_L ↦ ?_
+  refine gWppgammaprefixeqpointndvStage2 F G L q dv_F_q dv_G_q dv_L_q hyp_wppgammaprefixeqpointndv_1
+      hyp_wppgammaprefixeqpointndv_3 hyp_wppgammaprefixeqpointndv_5 k fresh_k_not_F fresh_k_not_G
+      fresh_k_not_L fun dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007 dv_cache_0008
+      dv_cache_0009 dv_cache_0010 dv_cache_0011 dv_cache_0012 dv_cache_0013 dv_cache_0014 p0004
+      p0006 p0011 p0013 p0015 ↦ ?_
+  refine gWppgammaprefixeqpointndvStage3 F G L q hyp_wppgammaprefixeqpointndv_1
+      hyp_wppgammaprefixeqpointndv_2 hyp_wppgammaprefixeqpointndv_3 hyp_wppgammaprefixeqpointndv_4
+      hyp_wppgammaprefixeqpointndv_6 hyp_wppgammaprefixeqpointndv_7 hyp_wppgammaprefixeqpointndv_8
+      hyp_wppgammaprefixeqpointndv_9 hyp_wppgammaprefixeqpointndv_10 hyp_wppgammaprefixeqpointndv_11
+      hyp_wppgammaprefixeqpointndv_12 hyp_wppgammaprefixeqpointndv_13
+      hyp_wppgammaprefixeqpointndv_14 hyp_wppgammaprefixeqpointndv_15
+      hyp_wppgammaprefixeqpointndv_16 hyp_wppgammaprefixeqpointndv_17 k dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 dv_cache_0011
+      dv_cache_0012 dv_cache_0013 dv_cache_0014 p0004 p0006 p0011 p0013 p0015 fun p0082 ↦ ?_
   exact p0082
 
-/-- Checked nominal proof certificate identified upstream as `g_wecomparisonnclecclndv`. -/
+/-- Stage 1 of the certificate `gWecomparisonnclecclndv`, deriving `fresh_h_not_D` through
+`fresh_h_ne_x`. -/
 @[expose]
-noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E : Class)
-    (hyp_wecomparisonnclecclndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
-    (hyp_wecomparisonnclecclndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
-    Nominal.NPrf
-      (synWo (synWbr (synCnc D) (synClec) (synCnc E))
-        (synWbr (synCnc E) (synClec) (synCnc D))) :=
-  by
+noncomputable def gWecomparisonnclecclndvStage1 (D R S E : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := D.fv ∪ R.fv ∪ S.fv ∪ E.fv
   let h : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
@@ -4846,6 +5025,16 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
+  have fresh_h :
+    h ∉ proofSupport :=
+    fresh_h
+  have fresh_x :
+    x ∉ proofSupport :=
+    fresh_x
   have fresh_h_not_D : h ∉ D.fv := by
     intro h
     exact
@@ -4862,10 +5051,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
   have fresh_h_not_E : h ∉ E.fv := by
     intro h
     exact fresh_h (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_D : x ∉ D.fv := by
     intro h
     exact
@@ -4886,6 +5071,20 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_h_not_D fresh_h_not_R fresh_h_not_S fresh_h_not_E fresh_x_not_D
+      fresh_x_not_R fresh_x_not_S fresh_x_not_E fresh_h_ne_x
+
+/-- Stage 2 of the certificate `gWecomparisonnclecclndv`, deriving `dv_cache_0001` through `p0015`.
+-/
+@[expose]
+noncomputable def gWecomparisonnclecclndvStage2 (D R S E : Class)
+    (hyp_wecomparisonnclecclndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_wecomparisonnclecclndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) (h x : Var)
+    (fresh_h_not_D : h ∉ D.fv) (fresh_h_not_R : h ∉ R.fv) (fresh_h_not_S : h ∉ S.fv)
+    (fresh_h_not_E : h ∉ E.fv) (fresh_x_not_D : x ∉ D.fv) (fresh_x_not_R : x ∉ R.fv)
+    (fresh_x_not_S : x ∉ S.fv) (fresh_x_not_E : x ∉ E.fv) (fresh_h_ne_x : h ≠ x) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
   have dv_cache_0001 : h ∉ (D).fv := by
     exact
       (by
@@ -4896,7 +5095,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_h_not_D, not_false_eq_true])
   have dv_cache_0002 : x ∉ (D).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4906,7 +5104,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_x_not_D, not_false_eq_true])
   have dv_cache_0003 : h ∉ (E).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : h ∉ (∅ : Finset Var) :=
@@ -4916,7 +5113,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_h_not_E, not_false_eq_true])
   have dv_cache_0004 : x ∉ (E).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4926,7 +5122,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_x_not_E, not_false_eq_true])
   have dv_cache_0005 : h ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : h ∉ (∅ : Finset Var) :=
@@ -4936,7 +5131,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_h_not_R, not_false_eq_true])
   have dv_cache_0006 : x ∉ (R).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4946,8 +5140,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_x_not_R, not_false_eq_true])
   have dv_cache_0007 : h ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : h ∉ (∅ : Finset Var) :=
@@ -4957,8 +5149,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_h_not_S, not_false_eq_true])
   have dv_cache_0008 : x ∉ (S).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -4968,8 +5158,6 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
         simp only [fresh_x_not_S, not_false_eq_true])
   have dv_cache_0009 : h ≠ x :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact (show h ≠ x from (by exact fresh_h_ne_x))
   have p0000 :=
     @gWecomparisonterminalfdv x D R S h E dv_cache_0001 dv_cache_0002 dv_cache_0003
@@ -5067,6 +5255,13 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
       (synWo (synWbr (synCnc D) (synClec) (synCnc E))
         (synWbr (synCnc E) (synClec) (synCnc D)))
       p0013 p0014
+  exact continuation p0000 p0005 p0010 p0015
+
+/-- Stage 3 of the certificate `gWecomparisonnclecclndv`, deriving `p0016` through `p0017`. -/
+@[expose]
+noncomputable def gWecomparisonnclecclndvStage3 (D R S E : Class) (h x : Var) (p0000 : _)
+    (p0005 : _) (p0010 : _) (p0015 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0016 :=
     @gN3jaoi (synWex h (synWiso (.cv h) R S D E))
       (synWo (synWbr (synCnc D) (synClec) (synCnc E))
@@ -5081,16 +5276,34 @@ noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E
             (synCin D (synCima (synCcnv (synCdif R (synCid))) (synCsn (.cv x)))))))
       p0005 p0010 p0015
   have p0017 := Nominal.mp p0000 p0016
+  exact continuation p0017
+
+/-- Checked nominal proof certificate identified upstream as `g_wecomparisonnclecclndv`. -/
+@[expose]
+noncomputable def gWecomparisonnclecclndv (D : Class) (R : Class) (S : Class) (E : Class)
+    (hyp_wecomparisonnclecclndv_1 : Nominal.NPrf (synWbr R (synCwe) D))
+    (hyp_wecomparisonnclecclndv_2 : Nominal.NPrf (synWbr S (synCwe) E)) :
+    Nominal.NPrf
+      (synWo (synWbr (synCnc D) (synClec) (synCnc E))
+        (synWbr (synCnc E) (synClec) (synCnc D))) :=
+  by
+  let proofSupport : Finset Var := D.fv ∪ R.fv ∪ S.fv ∪ E.fv
+  let h : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  refine gWecomparisonnclecclndvStage1 D R S E fun fresh_h_not_D fresh_h_not_R fresh_h_not_S
+      fresh_h_not_E fresh_x_not_D fresh_x_not_R fresh_x_not_S fresh_x_not_E fresh_h_ne_x ↦ ?_
+  refine gWecomparisonnclecclndvStage2 D R S E hyp_wecomparisonnclecclndv_1
+      hyp_wecomparisonnclecclndv_2 h x fresh_h_not_D fresh_h_not_R fresh_h_not_S fresh_h_not_E
+      fresh_x_not_D fresh_x_not_R fresh_x_not_S fresh_x_not_E fresh_h_ne_x fun p0000 p0005 p0010
+      p0015 ↦ ?_
+  refine gWecomparisonnclecclndvStage3 D R S E h x p0000 p0005 p0010 p0015 fun p0017 ↦ ?_
   exact p0017
 
-/-- Checked nominal proof certificate identified upstream as `g_wecomparisonnclecandndv`. -/
+/-- Stage 1 of the certificate `gWecomparisonnclecandndv`, deriving `p0000` through `p0033`. -/
 @[expose]
-noncomputable def gWecomparisonnclecandndv (e : Var) (s : Var) (r : Var) (d : Var) :
-    Nominal.NPrf
-      (.imp (synWa (synWbr (.cv r) (synCwe) (.cv d)) (synWbr (.cv s) (synCwe) (.cv e)))
-        (synWo (synWbr (synCnc (.cv d)) (synClec) (synCnc (.cv e)))
-          (synWbr (synCnc (.cv e)) (synClec) (synCnc (.cv d))))) :=
-  by
+noncomputable def gWecomparisonnclecandndvStage1 (e s r d : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 :=
     @gBiid
       (.imp (synWbr (.cv r) (synCwe) (.cv d))
@@ -5266,6 +5479,14 @@ noncomputable def gWecomparisonnclecandndv (e : Var) (s : Var) (r : Var) (d : Va
     @gId
       (.classEq (synCkqrel (synClefin))
         (synCif (synWbr (.cv s) (synCwe) (.cv e)) (.cv s) (synCkqrel (synClefin))))
+  exact continuation p0001 p0009 p0011 p0018 p0027 p0028 p0030 p0032 p0033
+
+/-- Stage 2 of the certificate `gWecomparisonnclecandndv`, deriving `p0034` through `p0042`. -/
+@[expose]
+noncomputable def gWecomparisonnclecandndvStage2 (e s r d : Var) (p0001 : _) (p0009 : _) (p0011 : _)
+    (p0018 : _) (p0027 : _) (p0028 : _) (p0030 : _) (p0032 : _) (p0033 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0034 :=
     @gBreq1d
       (.classEq (synCkqrel (synClefin))
@@ -5332,6 +5553,20 @@ noncomputable def gWecomparisonnclecandndv (e : Var) (s : Var) (r : Var) (d : Va
       (synWo (synWbr (synCnc (.cv d)) (synClec) (synCnc (.cv e)))
         (synWbr (synCnc (.cv e)) (synClec) (synCnc (.cv d))))
       p0041
+  exact continuation p0042
+
+/-- Checked nominal proof certificate identified upstream as `g_wecomparisonnclecandndv`. -/
+@[expose]
+noncomputable def gWecomparisonnclecandndv (e : Var) (s : Var) (r : Var) (d : Var) :
+    Nominal.NPrf
+      (.imp (synWa (synWbr (.cv r) (synCwe) (.cv d)) (synWbr (.cv s) (synCwe) (.cv e)))
+        (synWo (synWbr (synCnc (.cv d)) (synClec) (synCnc (.cv e)))
+          (synWbr (synCnc (.cv e)) (synClec) (synCnc (.cv d))))) :=
+  by
+  refine gWecomparisonnclecandndvStage1 e s r d fun p0001 p0009 p0011 p0018 p0027 p0028 p0030 p0032
+      p0033 ↦ ?_
+  refine gWecomparisonnclecandndvStage2 e s r d p0001 p0009 p0011 p0018 p0027 p0028 p0030 p0032
+      p0033 fun p0042 ↦ ?_
   exact p0042
 
 

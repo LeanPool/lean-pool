@@ -118,8 +118,8 @@ theorem stabilizer_uniform_bornWeight (ψ : Amplitude ι) (hnorm : IsNormalized 
     (diagonalSpace L : Set (Bits ι)) (eigenlabels_diagonal ψ L heig) hX
   have hcard : Nat.card (xProjection L).toAddSubgroup = Nat.card (xProjection L) :=
     Nat.card_congr {
-      toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
+      toFun := fun x => ⟨x.val, x.property⟩
+      invFun := fun x => ⟨x.val, x.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   simpa only [heq, hcard] using h

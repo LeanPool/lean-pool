@@ -59,7 +59,7 @@ theorem asymp_ineq2 {L : ℝ} (hL : 35000 ≤ L) : 44 * Real.log L * (11 * Real.
       have h2 := Real.exp_bound' (x := 0.46) (by norm_num) (by norm_num) (n := 8) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h2
       have e : Real.exp 10.46 = Real.exp 1 ^ 10 * Real.exp 0.46 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
       rw [e]
       have h3 : Real.exp 1 ^ 10 ≤ 2.7182818286 ^ 10 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 10
       have h4 : 0 ≤ Real.exp 1 ^ 10 := by positivity
@@ -77,7 +77,7 @@ theorem asymp_ineq2 {L : ℝ} (hL : 35000 ≤ L) : 44 * Real.log L * (11 * Real.
 
 theorem exp_53_le : Real.exp 53 ≤ 1.05e23 := by
   have h1 := Real.exp_one_lt_d9
-  have : Real.exp 53 = Real.exp 1 ^ 53 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 53 = Real.exp 1 ^ 53 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc Real.exp 1 ^ 53 ≤ 2.7182818286 ^ 53 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 53
     _ ≤ 1.05e23 := by norm_num
@@ -103,7 +103,7 @@ theorem MidB_asymp_le {a δ x : ℝ} (hx : Real.exp 35000 ≤ x) (hδa : δ ^ 2 
       have h2 := Real.exp_bound' (x := 0.46) (by norm_num) (by norm_num) (n := 8) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h2
       have e : Real.exp 10.46 = Real.exp 1 ^ 10 * Real.exp 0.46 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
       rw [e]
       have h3 : Real.exp 1 ^ 10 ≤ 2.7182818286 ^ 10 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 10
       nlinarith [Real.exp_pos 0.46, pow_pos (Real.exp_pos 1) 10]
@@ -129,8 +129,8 @@ theorem MidB_asymp_le {a δ x : ℝ} (hx : Real.exp 35000 ≤ x) (hδa : δ ^ 2 
         rw [ge_iff_le, le_div_iff₀ (by positivity)]; nlinarith
       linarith
     refine (Real.exp_le_exp.2 h3).trans ?_
-    rw [Real.exp_sub, show (11 : ℝ) * ℓ = ((11 : ℕ) : ℝ) * ℓ by norm_num, Real.exp_nat_mul, hℓdef,
-      Real.exp_log hL0]
+    rw [Real.exp_sub, show (11 : ℝ) * ℓ = ((11 : ℕ) : ℝ) * ℓ by norm_num,
+      Real.exp_natCast_mul, hℓdef, Real.exp_log hL0]
     exact div_le_div_of_nonneg_right exp_53_le (by positivity)
   have hK : ((⌊(L ^ 4 / 5 - 3e12) / 4.4⌋₊ : ℕ) : ℝ) + 1 ≤ L ^ 4 / 22 := by
     have := Nat.floor_le (show (0 : ℝ) ≤ (L ^ 4 / 5 - 3e12) / 4.4 by
@@ -201,7 +201,7 @@ theorem log_log_ge {x : ℝ} (hx : Real.exp 35000 ≤ x) : 10.46 ≤ Real.log (R
     have h2 := Real.exp_bound' (x := 0.46) (by norm_num) (by norm_num) (n := 8) (by norm_num)
     norm_num [Finset.sum_range_succ, Nat.factorial] at h2
     have e : Real.exp 10.46 = Real.exp 1 ^ 10 * Real.exp 0.46 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     rw [e]
     have h3 : Real.exp 1 ^ 10 ≤ 2.7182818286 ^ 10 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 10
     nlinarith [Real.exp_pos 0.46, pow_pos (Real.exp_pos 1) 10]
@@ -275,8 +275,8 @@ theorem TailBG_asymp_le {a x : ℝ} (hx : Real.exp 35000 ≤ x)
     rw [e]
     have h1 : -((ℓ + 5) ^ 2 / 2) ≤ -12.5 - 5 * ℓ := by nlinarith [sq_nonneg ℓ]
     refine (Real.exp_le_exp.2 h1).trans ?_
-    rw [Real.exp_sub, show (5 : ℝ) * ℓ = ((5 : ℕ) : ℝ) * ℓ by norm_num, Real.exp_nat_mul, hℓdef,
-      Real.exp_log hL0]
+    rw [Real.exp_sub, show (5 : ℝ) * ℓ = ((5 : ℕ) : ℝ) * ℓ by norm_num,
+      Real.exp_natCast_mul, hℓdef, Real.exp_log hL0]
     exact div_le_div_of_nonneg_right exp_neg_125_le (by positivity)
   -- `Z3g(Γ) ≤ 36ℓ`
   have hZ : Z3g BPz2 Γ ≤ 36 * ℓ := by
@@ -436,8 +436,8 @@ private theorem asymp_parameters {L ℓ δ K : ℝ} (hL : 35000 ≤ L) (hℓ : 1
   have hKt : Real.exp (-(K ^ 2 / 2)) ≤ 3.4e-4 / L ^ 4 := by
     have h1 : -(K ^ 2 / 2) ≤ -8 - 4 * ℓ := by rw [hK]; nlinarith [sq_nonneg ℓ]
     refine (Real.exp_le_exp.2 h1).trans ?_
-    rw [Real.exp_sub, show (4 : ℝ) * ℓ = ((4 : ℕ) : ℝ) * ℓ by norm_num, Real.exp_nat_mul, hℓdef,
-      Real.exp_log hL0]
+    rw [Real.exp_sub, show (4 : ℝ) * ℓ = ((4 : ℕ) : ℝ) * ℓ by norm_num,
+      Real.exp_natCast_mul, hℓdef, Real.exp_log hL0]
     apply div_le_div_of_nonneg_right _ (by positivity)
     rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
     have h := exp_split_ge' 8 (u := 0) le_rfl 1
@@ -641,7 +641,7 @@ theorem MidB0_8_asymp_le {a δ x : ℝ} (hδa : δ ^ 2 / 2 + |a| ≤ 1e-6) (hx :
     linarith
   have hzf : L ^ 3 * Real.exp (-(L / (11 * Real.log 3e10))) ≤ Real.exp (-60) := by
     have hL3 : L ^ 3 = Real.exp (3 * Real.log L) := by
-      rw [show (3 : ℝ) * Real.log L = ((3 : ℕ) : ℝ) * Real.log L by norm_num, Real.exp_nat_mul,
+      rw [show (3 : ℝ) * Real.log L = ((3 : ℕ) : ℝ) * Real.log L by norm_num, Real.exp_natCast_mul,
         Real.exp_log hL0]
     rw [hL3, ← Real.exp_add]
     apply Real.exp_le_exp.2

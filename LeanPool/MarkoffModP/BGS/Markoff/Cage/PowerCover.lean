@@ -108,12 +108,12 @@ def canonicalCagePowerCoverToPulled
     (p : ℕ) [Fact p.Prime] (xi eta : ZMod p) (d : ℕ) :
     canonicalCagePowerCoverSolutions p xi eta d →
       CagePulledRootPair p xi eta d := fun z => by
-  let equations := canonicalCageWitnessToEquations p xi eta z.1.1
-  let parameter := z.1.2
+  let equations := canonicalCageWitnessToEquations p xi eta z.val.1
+  let parameter := z.val.2
   have hmiddle : equations.middle = splitTorusTrace (parameter ^ d) := by
     simpa [equations, parameter, canonicalCageWitnessToEquations,
       cageMiddleWitnessTrace, normalizedCoordinateAt, cageBridgeAxis,
-      normalizedBridgeAxis] using z.2
+      normalizedBridgeAxis] using z.property
   refine
     { parameter := parameter
       firstRoot := (parameter : ZMod p) ^ d * equations.firstRoot
@@ -189,15 +189,16 @@ def canonicalCagePowerCoverEquivPulled
     have hTwo : (2 : ZMod p) ≠ 0 := by
       exact two_ne_zero_zmod
         (lt_of_le_of_ne (Fact.out : p.Prime).two_le (Ne.symm hpTwo))
-    have hxiCoordinate : z.1.1.1.1.u1 = xi := by
-      simpa [normalizedFiberAt] using z.1.1.2.1.2
-    have hetaCoordinate : z.1.1.1.2.u2 = eta := by
-      simpa [normalizedFiberAt] using z.1.1.2.2.1.2
-    have hmiddleFirst : z.1.1.1.1.u3 = splitTorusTrace (z.1.2 ^ d) := by
+    have hxiCoordinate : z.val.1.val.1.u1 = xi := by
+      simpa [normalizedFiberAt] using z.val.1.property.1.2
+    have hetaCoordinate : z.val.1.val.2.u2 = eta := by
+      simpa [normalizedFiberAt] using z.val.1.property.2.1.2
+    have hmiddleFirst : z.val.1.val.1.u3 = splitTorusTrace (z.val.2 ^ d) := by
       simpa [cageMiddleWitnessTrace, normalizedCoordinateAt,
-        cageBridgeAxis, normalizedBridgeAxis] using z.2
-    have hmiddleCommon : z.1.1.1.1.u3 = z.1.1.1.2.u3 := by
-      simpa [normalizedCoordinateAt, cageBridgeAxis, normalizedBridgeAxis] using z.1.1.2.2.2
+        cageBridgeAxis, normalizedBridgeAxis] using z.property
+    have hmiddleCommon : z.val.1.val.1.u3 = z.val.1.val.2.u3 := by
+      simpa [normalizedCoordinateAt, cageBridgeAxis,
+          normalizedBridgeAxis] using z.val.1.property.2.2
     apply Subtype.ext
     apply Prod.ext
     · apply Subtype.ext

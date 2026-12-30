@@ -139,7 +139,7 @@ lemma wid_laws (copyBound : LabelCopyBound) (jc : JointConvexity) (tri : Triangl
     intro P _ h a b ha hb he
     obtain rfl : a = 1-b := by linarith
     rw [wid_image,wid_image,wid_image, ← map_coin, ← map_coin, ← map_coin]
-    have both (x : P) := h x.1 x.2
+    have both (x : P) := h x.val x.property
     have mid (x : P) := hc (both x).1 (both x).2 ha hb he
     apply jc _ _ _ _ _ _ ⟨hb,by linarith⟩
     · intro x

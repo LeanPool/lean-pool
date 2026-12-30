@@ -80,8 +80,7 @@ noncomputable instance instModuleDerivCarrier (d : ℕ) :
 -- itself needs `DistribMulAction`/`Module` on this deriv carrier as an
 -- internal subgoal) gain an extra candidate to explore and the bare `c • H`
 -- notation search for the Hessian type times out at default heartbeats.
--- Kept as a named `def` purely so the explicit `@HasFDerivAt.const_smul`
--- applications below can still pass it in directly.
+-- It stays a named `def` for callers that need to pass it explicitly.
 /-- The distributive scalar action on the shell derivative carrier. -/
 @[instance_reducible] noncomputable def instDistribMulActionDerivCarrier (d : ℕ) :
     DistribMulAction ℝ (Vec d →L[ℝ] Mat d) :=
@@ -196,7 +195,7 @@ private theorem continuous_scaleAmbient (c : ℝ) :
 
 /-- Multiply every matrix value by `c`. -/
 def scale (c : ℝ) (j : ShellField d) : ShellField d :=
-  ⟨scaleAmbient c j.1, by
+  ⟨scaleAmbient c j.val, by
     refine ⟨?_, ?_, ?_⟩
     · intro x
       simpa only [scaleAmbient, valueScaleMap, derivScaleMap,
@@ -204,17 +203,7 @@ def scale (c : ℝ) (j : ShellField d) : ShellField d :=
     · intro x
       have hderiv : HasFDerivAt (⇑(deriv j)) (secondDeriv j x) x :=
         j.deriv_hasFDerivAt x
-      -- `HasFDerivAt.const_smul`'s blind instance search does not resolve
-      -- `DistribMulAction`/`SMulCommClass`/`ContinuousConstSMul` for this
-      -- project carrier under this mathlib version (it leaves them as
-      -- unassigned metavariables no candidate — including our own cache —
-      -- can unify against); passing the three cached instances explicitly
-      -- sidesteps the search entirely.
-      have h :=
-        @HasFDerivAt.const_smul ℝ _ (Vec d) _ _ (Vec d →L[ℝ] Mat d) _ _
-          _ _ _ ℝ _ (instDistribMulActionDerivCarrier d)
-          (instSMulCommClassDerivCarrier d)
-          (instContinuousConstSMulDerivCarrier d) hderiv c
+      have h := hderiv.const_smul c
       simpa only [scaleAmbient, derivScaleMap, secondDerivScaleMap,
         ContinuousMap.comp_apply, ContinuousMap.coe_mk,
         ContinuousMap.coe_comp, Function.comp_def] using! h
@@ -241,8 +230,8 @@ theorem scale_secondDeriv (c : ℝ) (j : ShellField d) (x : Vec d) :
 theorem continuous_scale (c : ℝ) :
     Continuous (scale (d := d) c) :=
   Continuous.subtype_mk
-    ((continuous_scaleAmbient c).comp continuous_subtype_val)
-    (fun j ↦ (scale c j).2)
+    ((continuous_scaleAmbient c).comp continuous_subtypeVal)
+    (fun j ↦ (scale c j).property)
 
 /-! ## Real spatial translations -/
 
@@ -266,7 +255,7 @@ private theorem continuous_translateAmbient (z : Vec d) :
 
 /-- Real translation in the manuscript convention `j(x + z)`. -/
 def translate (z : Vec d) (j : ShellField d) : ShellField d :=
-  ⟨translateAmbient z j.1, by
+  ⟨translateAmbient z j.val, by
     refine ⟨?_, ?_, ?_⟩
     · intro x
       simpa only [translateAmbient, translateMap, ContinuousMap.comp_apply,
@@ -305,8 +294,8 @@ theorem translate_zero (j : ShellField d) :
 theorem continuous_translate (z : Vec d) :
     Continuous (translate (d := d) z) :=
   Continuous.subtype_mk
-    ((continuous_translateAmbient z).comp continuous_subtype_val)
-    (fun j ↦ (translate z j).2)
+    ((continuous_translateAmbient z).comp continuous_subtypeVal)
+    (fun j ↦ (translate z j).property)
 
 theorem measurable_translate (z : Vec d) :
     Measurable (translate (d := d) z) :=
@@ -367,7 +356,7 @@ private theorem continuous_spatialScaleAmbient (r : ℝ) :
 /-- Precompose with `x ↦ r • x`; the derivative carries the chain-rule
 factor `r`. -/
 def spatialScale (r : ℝ) (j : ShellField d) : ShellField d :=
-  ⟨spatialScaleAmbient r j.1, by
+  ⟨spatialScaleAmbient r j.val, by
     refine ⟨?_, ?_, ?_⟩
     · intro x
       have h := (j.hasFDerivAt (r • x)).comp x
@@ -383,10 +372,7 @@ def spatialScale (r : ℝ) (j : ShellField d) : ShellField d :=
     · intro x
       have hinner := (j.deriv_hasFDerivAt (r • x)).comp x
         ((hasFDerivAt_id x).const_smul r)
-      have houter := @HasFDerivAt.const_smul ℝ _ (Vec d) _ _
-        (Vec d →L[ℝ] Mat d) _ _ _ _ _ ℝ _ (instDistribMulActionDerivCarrier d)
-        (instSMulCommClassDerivCarrier d)
-        (instContinuousConstSMulDerivCarrier d) hinner r
+      have houter := hinner.const_smul r
       simpa only [spatialScaleAmbient, spatialMap, derivScaleMap,
         spatialSecondDerivativeContinuousMap, spatialSecondDerivativeMap,
         ContinuousMap.comp_apply, Function.comp_def] using! houter
@@ -413,8 +399,8 @@ theorem spatialScale_secondDeriv (r : ℝ) (j : ShellField d) (x : Vec d) :
 theorem continuous_spatialScale (r : ℝ) :
     Continuous (spatialScale (d := d) r) :=
   Continuous.subtype_mk
-    ((continuous_spatialScaleAmbient r).comp continuous_subtype_val)
-    (fun j ↦ (spatialScale r j).2)
+    ((continuous_spatialScaleAmbient r).comp continuous_subtypeVal)
+    (fun j ↦ (spatialScale r j).property)
 
 theorem measurable_spatialScale (r : ℝ) :
     Measurable (spatialScale (d := d) r) :=
@@ -585,7 +571,7 @@ private theorem continuous_rotateAmbient (R : Mat d) :
 /-- The signed-permutation action `j(x) ↦ Rᵀ j(Rx) R`. -/
 def rotate (R : Mat d) (_hR : IsSignedPermutationMatrix R)
     (j : ShellField d) : ShellField d :=
-  ⟨rotateAmbient R j.1, by
+  ⟨rotateAmbient R j.val, by
     refine ⟨?_, ?_, ?_⟩
     · intro x
       have hinner := (j.hasFDerivAt (matVecMul R x)).comp x
@@ -631,8 +617,8 @@ theorem rotate_apply (R : Mat d) (hR : IsSignedPermutationMatrix R)
 theorem continuous_rotate (R : Mat d) (hR : IsSignedPermutationMatrix R) :
     Continuous (rotate (d := d) R hR) :=
   Continuous.subtype_mk
-    ((continuous_rotateAmbient R).comp continuous_subtype_val)
-    (fun j ↦ (rotate R hR j).2)
+    ((continuous_rotateAmbient R).comp continuous_subtypeVal)
+    (fun j ↦ (rotate R hR j).property)
 
 theorem measurable_rotate (R : Mat d) (hR : IsSignedPermutationMatrix R) :
     Measurable (rotate (d := d) R hR) :=

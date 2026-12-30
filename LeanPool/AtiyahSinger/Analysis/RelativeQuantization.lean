@@ -96,7 +96,7 @@ theorem exists_relative_quantization_pieces
           (e.baseSet ∩ f.baseSet) := by
         apply contMDiffOn_finsetSum
         intro j _
-        exact ((ContinuousLinearMap.smulRightL ℂ V W (EuclideanSpace.proj j)).restrictScalars
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (EuclideanSpace.proj j)).restrictScalars
           ℝ).contMDiff.comp_contMDiffOn (hc e f j)
       apply hsum.congr
       intro x hx

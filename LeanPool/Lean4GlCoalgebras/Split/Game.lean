@@ -54,33 +54,48 @@ def SplitSequent.ruleApps (Γ : SplitSequent) : Finset RuleApp :=
     | Sum.inr (□ ψ) => RuleApp.boxᵣ Γ ψ φ_in
     | _ => none
     else none
-  Finset.filterMap f Γ (by
-    intro φ ψ r φ_f ψ_f
-    let source : RuleApp → SplitFormula := fun
-      | RuleApp.topₗ _ _ => Sum.inl ⊤
-      | RuleApp.topᵣ _ _ => Sum.inr ⊤
-      | RuleApp.axₗₗ _ n _ => Sum.inl (at n)
-      | RuleApp.axₗᵣ _ n _ => Sum.inl (at n)
-      | RuleApp.axᵣₗ _ n _ => Sum.inr (at n)
-      | RuleApp.axᵣᵣ _ n _ => Sum.inr (at n)
-      | RuleApp.andₗ _ A B _ => Sum.inl (A & B)
-      | RuleApp.andᵣ _ A B _ => Sum.inr (A & B)
-      | RuleApp.orₗ _ A B _ => Sum.inl (A v B)
-      | RuleApp.orᵣ _ A B _ => Sum.inr (A v B)
-      | RuleApp.boxₗ _ A _ => Sum.inl (□ A)
-      | RuleApp.boxᵣ _ A _ => Sum.inr (□ A)
-    have source_eq : ∀ {θ : SplitFormula} {R : RuleApp}, f θ = some R → θ = source R := by
-      intro θ R h
-      rcases θ with θ | θ <;> cases θ <;>
-        simp only [Option.dite_none_right_eq_some, Option.some.injEq, dite_eq_ite, ite_self,
-          reduceCtorEq, f] at h
-      all_goals
-        rcases h with ⟨_, hR⟩
-        try split_ifs at hR
-        all_goals
-          cases hR
-          rfl
-    exact (source_eq φ_f).trans (source_eq ψ_f).symm)
+  let source : RuleApp → SplitFormula := fun
+    | RuleApp.topₗ _ _ => Sum.inl ⊤
+    | RuleApp.topᵣ _ _ => Sum.inr ⊤
+    | RuleApp.axₗₗ _ n _ => Sum.inl (at n)
+    | RuleApp.axₗᵣ _ n _ => Sum.inl (at n)
+    | RuleApp.axᵣₗ _ n _ => Sum.inr (at n)
+    | RuleApp.axᵣᵣ _ n _ => Sum.inr (at n)
+    | RuleApp.andₗ _ A B _ => Sum.inl (A & B)
+    | RuleApp.andᵣ _ A B _ => Sum.inr (A & B)
+    | RuleApp.orₗ _ A B _ => Sum.inl (A v B)
+    | RuleApp.orᵣ _ A B _ => Sum.inr (A v B)
+    | RuleApp.boxₗ _ A _ => Sum.inl (□ A)
+    | RuleApp.boxᵣ _ A _ => Sum.inr (□ A)
+  have source_eq (θ : SplitFormula) (R : RuleApp) (h : f θ = some R) : θ = source R :=
+    match θ, Option.dite_none_right_eq_some.mp h with
+    | Sum.inl ⊤, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inr ⊤, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inl (at n), ⟨_, hR⟩ =>
+      if h₁ : Sum.inl (na n) ∈ Γ then
+        congrArg source (Option.some.inj ((dite_eq_left h₁).symm.trans hR))
+      else
+        have ⟨_, hR⟩ := Option.dite_none_right_eq_some.mp ((dite_eq_right h₁).symm.trans hR)
+        congrArg source (Option.some.inj hR)
+    | Sum.inr (at n), ⟨_, hR⟩ =>
+      if h₁ : Sum.inl (na n) ∈ Γ then
+        congrArg source (Option.some.inj ((dite_eq_left h₁).symm.trans hR))
+      else
+        have ⟨_, hR⟩ := Option.dite_none_right_eq_some.mp ((dite_eq_right h₁).symm.trans hR)
+        congrArg source (Option.some.inj hR)
+    | Sum.inl (_ & _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inr (_ & _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inl (_ v _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inr (_ v _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inl (□ _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inr (□ _), ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | Sum.inl ⊥, ⟨_, hR⟩ => nomatch hR
+    | Sum.inr ⊥, ⟨_, hR⟩ => nomatch hR
+    | Sum.inl (na _), ⟨_, hR⟩ => nomatch hR
+    | Sum.inr (na _), ⟨_, hR⟩ => nomatch hR
+    | Sum.inl (◇ _), ⟨_, hR⟩ => nomatch hR
+    | Sum.inr (◇ _), ⟨_, hR⟩ => nomatch hR
+  Finset.filterMap f Γ fun φ ψ R φ_f ψ_f ↦ (source_eq φ R φ_f).trans (source_eq ψ R ψ_f).symm
 
 /-- The sequents possible after a rule application `R`. -/
 def RuleApp.splitSequents (R : RuleApp) : Finset SplitSequent := match R with
@@ -419,6 +434,12 @@ lemma matches_finite : WellFounded (Function.swap Move) := by
     · simp only [g0_def, zero_add, g1_def] at this
       cases this
 
+/-- Different rule applications give different Prover moves. -/
+theorem prover_move_injective (Γ : SplitSequent) (Γs : List SplitSequent) (Rs : List RuleApp) :
+    Function.Injective (fun R ↦ (⟨Sum.inr R, Γ :: Γs, Rs⟩ : GamePos)) := by
+  intro r1 r2
+  simp
+
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 @[reducible]
 def coalgebraGame : Game where
@@ -429,31 +450,24 @@ def coalgebraGame : Game where
   moves
     | ⟨Sum.inl Γ, Γs, Rs⟩ =>
         Finset.map
-          ⟨fun R ↦ ⟨Sum.inr R, Γ :: Γs, Rs⟩, by
-            unfold Function.Injective
-            intro r1 r2
-            simp⟩
+          ⟨fun R ↦ ⟨Sum.inr R, Γ :: Γs, Rs⟩, prover_move_injective Γ Γs Rs⟩
           (SplitSequent.ruleApps Γ)
     | ⟨Sum.inr R, Γs, Rs⟩ =>
         Finset.filterMap
           (fun Γ ↦ if Γ ∈ Γs then none else some ⟨Sum.inl Γ, Γs, R :: Rs⟩)
           R.splitSequents
-          (by grind)
+          (fun _ _ _ h₁ h₂ ↦ Sum.inl.inj (congrArg Prod.fst (Option.some.inj
+            ((Option.ite_none_left_eq_some.mp h₁).2.trans
+              (Option.ite_none_left_eq_some.mp h₂).2.symm))))
   wf := ⟨fun x y ↦ Move y x, matches_finite⟩
-  move_rel := by
-    intro ⟨info, Γs, Rs⟩ ⟨info', Γs', Rs'⟩ hyp
-    rcases info with Γ | R
-    · simp only [Finset.mem_map, Function.Embedding.coeFn_mk, Prod.mk.injEq] at hyp
-      have ⟨R, R_prop, eq1, eq2, eq3⟩ := hyp
-      subst_eqs
-      simp only
-      exact Move.prover R_prop
-    · simp only [Finset.mem_filterMap, Option.ite_none_left_eq_some, Option.some.injEq,
-        Prod.mk.injEq] at hyp
-      have ⟨Γ, Γ_prop, nin, eq1, eq2, eq3⟩ := hyp
-      subst_eqs
-      simp only
-      exact Move.builder Γ_prop nin
+  move_rel
+    | ⟨Sum.inl Γ, Γs, Rs⟩, _, hyp =>
+        have ⟨_, R_prop, eq⟩ := Finset.mem_map.mp hyp
+        Eq.subst (motive := Move ⟨Sum.inl Γ, Γs, Rs⟩) eq (Move.prover R_prop)
+    | ⟨Sum.inr _, _, _⟩, _, hyp =>
+        have ⟨_, Γ_prop, hyp'⟩ := (Finset.mem_filterMap _).mp hyp
+        match Option.ite_none_left_eq_some.mp hyp' with
+        | ⟨nin, rfl⟩ => Move.builder Γ_prop nin
 
 /-- Move relation and being in the set of game moves are equivalent. -/
 theorem move_iff_in_moves {g g' : coalgebraGame.Pos} :

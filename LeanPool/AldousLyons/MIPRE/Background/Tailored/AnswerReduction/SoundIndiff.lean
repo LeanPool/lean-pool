@@ -247,7 +247,7 @@ def maskI {X : Type*} [Zero X] (i : Fin (2 ^ j)) (v : Fin (slotsOf L .oracle).le
 variable (t ht j d L) in
 /-- The constant coefficients of the codewords of an answer at an axis-parallel line. -/
 def kv {B : ℕ} (a : Verifier.Answers B) : Fin (slotsOf L .oracle).length → Fq t ht :=
-  fun c => cw t ht j d .aline a.1 c 0
+  fun c => cw t ht j d .aline a.val c 0
 
 /-- A polynomial whose coefficients of positive degree vanish is its constant coefficient. -/
 theorem linePoly_eval_eq_zero_coef {F : Type*} [Field F] {e : ℕ} (f : LIDT.LinePoly F e)
@@ -279,9 +279,9 @@ theorem kv_eq_pv_of_arDt {y : V.Questions n} {u₀ x : Fin (2 ^ j) → Fq t ht} 
   simp only [maskI]
   split_ifs with hc
   · rfl
-  · change cw t ht j d .aline a.1 c 0 = cw t ht j d .point b.1 c 0
+  · change cw t ht j d .aline a.val c 0 = cw t ht j d .point b.val c 0
     have := h1.2 c
-    rw [linePoly_eval_eq_zero_coef _ (fun k => h3 c hc k k.2)] at this
+    rw [linePoly_eval_eq_zero_coef _ (fun k => h3 c hc k k.isLt)] at this
     exact this
 
 /-- **The low-degree and indifference checks at a point and a line**, the line's answer Bob's. -/
@@ -302,9 +302,9 @@ theorem pv_eq_kv_of_arDt {y : V.Questions n} {u₀ x : Fin (2 ^ j) → Fq t ht} 
   simp only [maskI]
   split_ifs with hc
   · rfl
-  · change cw t ht j d .point a.1 c 0 = cw t ht j d .aline b.1 c 0
+  · change cw t ht j d .point a.val c 0 = cw t ht j d .aline b.val c 0
     have := h1.2 c
-    rw [linePoly_eval_eq_zero_coef _ (fun k => h4 c hc k k.2)] at this
+    rw [linePoly_eval_eq_zero_coef _ (fun k => h4 c hc k k.isLt)] at this
     exact this.symm
 
 end Read

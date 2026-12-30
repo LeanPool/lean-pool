@@ -356,7 +356,7 @@ lemma exact_period (hΨ : Boettcher d Ψ) (hx : f d x = x) (hd : HasDerivAt (f d
     refine tendsto_nhds_unique h2 (h3.congr fun s => ?_)
     rw [show (j : ℝ) * (q * Real.log 2) = q * (j * Real.log 2) by ring]
   obtain ⟨m, hm⟩ :=
-    exp_eq_exp_iff_exists_int.1 (show exp Λ₁ = exp (j * L) by rw [a3, exp_nat_mul, hL])
+    exp_eq_exp_iff_exists_int.1 (show exp Λ₁ = exp (j * L) by rw [a3, exp_natCast_mul, hL])
   have h5 : ((q * m : ℤ) : ℂ) * (2 * π * I) = ((-(j * ν) : ℤ) : ℂ) * (2 * π * I) := by
     rw [hm] at h4; push_cast; linear_combination h4
   have h6 : (q : ℤ) * m = -(j * ν) := by
@@ -514,13 +514,13 @@ lemma yoc_turn (hΨ : Boettcher d Ψ) {l : ℕ} (hl0 : 0 < l) (hx : (f d)^[l] x 
       (fun i => hland _)
       (fun i j ⟨m, hm⟩ => by
         rcases lt_trichotomy (i : ℕ) j with h | h | h
-        · exact absurd ⟨m, hm⟩ (hdis _ _ h j.2)
+        · exact absurd ⟨m, hm⟩ (hdis _ _ h j.isLt)
         · exact Fin.ext h
-        · exact absurd ⟨-m, by push_cast; linarith⟩ (hdis _ _ h i.2))
+        · exact absurd ⟨-m, by push_cast; linarith⟩ (hdis _ _ h i.isLt))
       (A := fun i => A' i) (fun i => b1 _) (fun i s => b2 _ s) (Λ := fun _ =>
       q * L - 2 * π * I * ν) (fun i => b3 _)
       (fun i => by
-        rw [exp_sub, exp_nat_mul, hL, show 2 * π * I * (ν : ℂ) = ν * (2 * π * I) by ring,
+        rw [exp_sub, exp_natCast_mul, hL, show 2 * π * I * (ν : ℂ) = ν * (2 * π * I) by ring,
           exp_int_mul_two_pi_mul_I, div_one])
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, norm_pow,
     Real.log_pow] at h3

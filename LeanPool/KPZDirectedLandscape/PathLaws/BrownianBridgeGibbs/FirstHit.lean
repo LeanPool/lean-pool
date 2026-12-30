@@ -26,14 +26,14 @@ level, censored at a fixed time. A hit at the censoring time is allowed.
 Source: KM-OUTLINE-INT, §2. -/
 noncomputable def firstBarrierHit (T : ℝ≥0) (g : C(ℝ≥0, ℝ)) (r : ℝ)
     (p : C(ℝ≥0, ℝ)) : ℝ≥0 :=
-  hittingBtwn (fun t (w : C(ℝ≥0, ℝ)) => w t - g t) {r} 0 T p
+  Function.hittingBtwn (fun t => p t - g t) {r} 0 T
 
 /-- The moving-barrier hit never exceeds its censoring time, by the
 closed-target hitting-time construction.
 Source: KM-OUTLINE-INT, §2. -/
 theorem firstBarrierHit_le (T : ℝ≥0) (g : C(ℝ≥0, ℝ)) (r : ℝ)
     (p : C(ℝ≥0, ℝ)) : firstBarrierHit T g r p ≤ T :=
-  hittingBtwn_le p
+  Function.hittingBtwn_le _ _ _ _
 
 /-- The first moving-barrier hit is a stopping time in the natural path
 filtration. Subtracting a deterministic continuous barrier reduces this
@@ -63,8 +63,8 @@ theorem measurable_firstBarrierHit (T : ℝ≥0) (r : ℝ) :
     (fun t => ((ContinuousMap.measurable_eval t).comp measurable_fst).sub
       ((ContinuousMap.measurable_eval t).comp measurable_snd))
   have hm := hs.measurable'.untopD 0
-  have hk : Measurable (hittingBtwn
-      (fun t (q : C(ℝ≥0, ℝ) × C(ℝ≥0, ℝ)) => q.1 t - q.2 t) {r} 0 T) := by
+  have hk : Measurable (fun q : C(ℝ≥0, ℝ) × C(ℝ≥0, ℝ) =>
+      Function.hittingBtwn (fun t => q.1 t - q.2 t) {r} 0 T) := by
     simpa only [WithTop.untopD_coe] using hm
   convert hk using 1
   ext q

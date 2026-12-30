@@ -212,7 +212,7 @@ private theorem integrableOn_radialWeight_sq
   refine hscaled.congr_fun ?_ measurableSet_Ioi
   intro r hr
   simp only [Real.rpow_one]
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   change Real.exp (2 * a) * (r * Real.exp (-(2 * a) * r)) =
     r * Real.exp (2 * (-a * (r - 1)))
   rw [show (2 : ℝ) * (-a * (r - 1)) = 2 * a + (-(2 * a) * r) by ring]

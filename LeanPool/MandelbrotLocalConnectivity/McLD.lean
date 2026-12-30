@@ -479,7 +479,8 @@ theorem lands (hΦ : Boettcher c Φ) (h0 : Gr c 0 = 0) {l : ℕ} (hl : 0 < l) {x
     have h1 : exp (t : ℂ) = 2 ^ (l * p) * exp (t₁ : ℂ) := by
       have h2 : exp ((p * a : ℝ) : ℂ) = 2 ^ (l * p) := by
         rw [ha, ← ofReal_exp, show (p : ℝ) * (l * Real.log 2) = ((l * p : ℕ) : ℝ)
-            * Real.log 2 by push_cast; ring, Real.exp_nat_mul, Real.exp_log two_pos]; push_cast; rfl
+            * Real.log 2 by push_cast; ring, Real.exp_natCast_mul, Real.exp_log two_pos]; push_cast;
+                rfl
       rw [← h2, ← Complex.exp_add, ← ofReal_add, ht₁]; congr 2; ring
     have h3 : (2 : ℂ) ^ (l * p) * b (i + p) = b i + m₁ := by exact_mod_cast hm₁
     change (ζ + 2 * Real.pi * I * κ) / 2 ^ (l * p) = exp (t₁ : ℂ) + 2 * Real.pi * I * b (i + p)
@@ -500,7 +501,7 @@ theorem lands (hΦ : Boettcher c Φ) (h0 : Gr c 0 = 0) {l : ℕ} (hl : 0 < l) {x
     hΦ.diff.continuousOn.comp (f := fun z => exp (T^[k] z)) (continuous_exp.comp (hTc.iterate
         k)).continuousOn fun z hz => hexp _ (hTk k z (hPB z hz).1)
   have hEp : ∀ z : ℂ, 0 < z.re → (f c)^[l * p] (Φ (exp (T z))) = Φ (exp z) := fun z hz => by
-    rw [hΦ.iter _ _ (hexp _ (hTre z hz)), ← exp_nat_mul]
+    rw [hΦ.iter _ _ (hexp _ (hTre z hz)), ← exp_natCast_mul]
     congr 1
     refine exp_eq_exp_iff_exists_int.2 ⟨κ, ?_⟩
     simp only [T]; push_cast
@@ -553,7 +554,7 @@ theorem lands (hΦ : Boettcher c Φ) (h0 : Gr c 0 = 0) {l : ℕ} (hl : 0 < l) {x
       fun k => by
     have h2 : exp ((p * a : ℝ) : ℂ) = 2 ^ (l * p) := by
       rw [ha, ← ofReal_exp, show (p : ℝ) * (l * Real.log 2) = ((l * p : ℕ) : ℝ) * Real.log 2 by
-          push_cast; ring, Real.exp_nat_mul, Real.exp_log two_pos]; push_cast; rfl
+          push_cast; ring, Real.exp_natCast_mul, Real.exp_log two_pos]; push_cast; rfl
     induction k with
     | zero => simp [hWe]
     | succ k ih =>

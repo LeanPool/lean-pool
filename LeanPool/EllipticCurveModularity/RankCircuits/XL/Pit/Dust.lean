@@ -95,7 +95,7 @@ def Layer (P : (D.L.H → F p) → Prop) (x : G p → M) : Prop :=
 
 lemma layer_start (hx : D.Fleck x) : D.Layer D.L.Start x := by
   refine ⟨hx, fun b => finds_glow
-    ((hx.locally.comp b).continuous.comp continuous_subtype_val) (fun g h => ?_)⟩
+    ((hx.locally.comp b).continuous.comp continuous_subtypeVal) (fun g h => ?_)⟩
   rw [ray, Subgroup.coe_mul,hx.law,D.level,one_apply_eq_self,map_add,
     D.L.ω_eq g.property,one_mul]
   rfl

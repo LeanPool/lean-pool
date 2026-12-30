@@ -138,8 +138,8 @@ theorem modularFunctionFieldC_eq_restrictScalars :
 
 noncomputable def toFjN : modularFunctionFieldC K N ≃+* FjN K N :=
   (equivOfEq (modularFunctionFieldC_eq_restrictScalars K N)).toRingEquiv.trans
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
+    { toFun := fun x => ⟨x.val, x.property⟩
+      invFun := fun x => ⟨x.val, x.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl

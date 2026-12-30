@@ -342,7 +342,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace (UltrafilterCorkscrewTre
       Tendsto (fun n : ℕ ↦ f (.apex n)) (freeU : Filter ℕ) (𝓝 (f w)) := by
     let g : {z : HalfCorkscrew // ∀ n, z = topPt n → n ∈ (univ : Set ℕ)} → ℝ :=
       fun z ↦ f (copy w z.val)
-    have hg : Continuous g := f.continuous.comp ((continuous_copy w).comp continuous_subtype_val)
+    have hg : Continuous g := f.continuous.comp ((continuous_copy w).comp continuous_subtypeVal)
     have ht := tendsto_topPt_of_continuous Filter.univ_mem hg
     simpa [g] using ht
   exact tendsto_nhds_unique (hlim x) (hlim y)
@@ -409,7 +409,7 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint (UltrafilterCorkscrewTree 
             intro hmem
             exact w.property (parent_mem_ancestors_of_child hmem)⟩
       have hφ : Continuous φ :=
-        ((continuous_copy w.val).comp continuous_subtype_val).subtype_mk _
+        ((continuous_copy w.val).comp continuous_subtypeVal).subtype_mk _
       have ht := tendsto_topPt_of_continuous hD (f.continuous.comp hφ)
       refine (ht.congr fun n ↦ ?_).trans (by
         have : φ ⟨.neg, fun n h ↦ (topPt_ne_neg n h.symm).elim⟩ = w :=
@@ -1936,7 +1936,7 @@ private theorem countablyMetacompactSpace_of_open_disjoint_cover
     let Ui : Set (Set (S i)) := (fun u : Set Y ↦ ((↑) : S i → Y) ⁻¹' u) '' U
     have hUic : Ui.Countable := hUc.image _
     have hUio : ∀ v ∈ Ui, IsOpen v := by
-      rintro _ ⟨u, huU, rfl⟩; exact (hUo u huU).preimage continuous_subtype_val
+      rintro _ ⟨u, huU, rfl⟩; exact (hUo u huU).preimage continuous_subtypeVal
     have hUicov : ⋃₀ Ui = univ := by
       ext x
       simp only [mem_sUnion, Ui, mem_image, mem_univ, iff_true]
@@ -2076,7 +2076,7 @@ theorem countablyMetacompactSpace_closedWedge (d n : ℕ) :
       Set (closedWedge (B := B) d n) :=
     ((↑) : closedWedge (B := B) d n → UltrafilterCorkscrewTree B) ⁻¹' openDesc w.val
   have hbranch_open (w : {w : UltrafilterCorkscrewTree B // w.depth = d}) :
-      IsOpen (branch w) := (isOpen_openDesc w.val).preimage continuous_subtype_val
+      IsOpen (branch w) := (isOpen_openDesc w.val).preimage continuous_subtypeVal
   have hbranch_mem (w : {w : UltrafilterCorkscrewTree B // w.depth = d})
       (z : closedWedge (B := B) d n) :
       z ∈ branch w ↔ ∃ p : HalfCorkscrew.Ord, p.val ∈ slice n Option.none ∧
@@ -2254,7 +2254,7 @@ theorem countablyMetacompactSpace_closedColBand (d k n : ℕ) :
       Set (closedColBand (B := B) d k n) :=
     ((↑) : closedColBand (B := B) d k n → UltrafilterCorkscrewTree B) ⁻¹' openDesc w.val
   refine countablyMetacompactSpace_of_open_disjoint_cover S
-    (fun w ↦ (isOpen_openDesc w.val).preimage continuous_subtype_val) ?_ ?_ ?_
+    (fun w ↦ (isOpen_openDesc w.val).preimage continuous_subtypeVal) ?_ ?_ ?_
   · intro w₁ w₂ hne
     refine disjoint_left.mpr fun z hz₁ hz₂ ↦ ?_
     rcases z.property with ⟨w, hwd, p, _, hEq⟩
@@ -2348,7 +2348,7 @@ theorem countablyMetacompactSpace_closedTopBand (d k : ℕ) :
       Set (closedTopBand (B := B) d k) :=
     ((↑) : closedTopBand (B := B) d k → UltrafilterCorkscrewTree B) ⁻¹' openDesc w.val
   refine countablyMetacompactSpace_of_open_disjoint_cover S
-    (fun w ↦ (isOpen_openDesc w.val).preimage continuous_subtype_val) ?_ ?_ ?_
+    (fun w ↦ (isOpen_openDesc w.val).preimage continuous_subtypeVal) ?_ ?_ ?_
   · intro w₁ w₂ hne
     refine disjoint_left.mpr fun z hz₁ hz₂ ↦ ?_
     rcases z.property with ⟨w, hwd, p, _, hEq⟩

@@ -33,7 +33,7 @@ theorem DiamondRegimeConverse (q : Fin 4 → CircleCoordinates)
     (htwoUnits : ∃ i j : Fin 4,
       i ≠ j ∧ (q i).1 = 1 ∧ (q j).1 = 1) :
     ∃ (r : Fin 3) (g : BandPackingSymmetry) (K : DiamondParameter),
-      1 < K.1 ∧
+      1 < K.val ∧
       BandPackingSymmetryReversesOrientation g = false ∧
       (∃ w : GaussianInt,
         g = .shift w ∨ g = .comp (.shift w) .negate) ∧
@@ -145,9 +145,9 @@ theorem DiamondRegimeConverse (q : Fin 4 → CircleCoordinates)
             ih old ⟨2, 3, by decide, retained.1, retained.2⟩
           have hcurv := (P4840T6ConstructorCovariance g hw).2.1
           have nonunit : ((D K) 3).1 ≠ 1 := by
-            change ((2 * (K.1 - 1) * K.1 : Nat) : Int) ≠ 1
+            change ((2 * (K.val - 1) * K.val : Nat) : Int) ≠ 1
             intro h
-            have h' : 2 * (((K.1 - 1 : Nat) : Int) * (K.1 : Int)) = 1 := by
+            have h' : 2 * (((K.val - 1 : Nat) : Int) * (K.val : Int)) = 1 := by
               simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_assoc] using h
             omega
           fin_cases a
@@ -156,7 +156,7 @@ theorem DiamondRegimeConverse (q : Fin 4 → CircleCoordinates)
             have h := congrArg (fun y => (y 3).1) heq.symm
             simpa [Q, rot, BandPackingSymmetryQuadrupleAction, hg,
               hcurv, retained.2] using h
-          · refine ⟨1, g, ⟨K.1 + 1, by omega⟩, hg, hw, ?_⟩
+          · refine ⟨1, g, ⟨K.val + 1, by omega⟩, hg, hw, ?_⟩
             have action : Q g x = R (R (D K)) := by
               have h : Q g (R x) = D K := by simpa [rot, R] using heq
               rw [rotate_action g hg x] at h
@@ -181,7 +181,7 @@ theorem DiamondRegimeConverse (q : Fin 4 → CircleCoordinates)
   obtain ⟨a, g, K, hg, hw, heq⟩ := main q hq.1 hq htwoUnits
   refine ⟨a, g, K, ?_, hg, hw, heq⟩
   by_contra hk
-  have k1 : K.1 = 1 := by have := K.2; omega
+  have k1 : K.val = 1 := by have := K.property; omega
   have h := congrArg (fun y => (y 3).1) heq
   have hcurv := (P4840T6ConstructorCovariance g hw).2.1
   have line : (q (a + 2).succ).1 = 0 := by

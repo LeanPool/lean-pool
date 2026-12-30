@@ -128,6 +128,8 @@ through its canonical rational-function presentation. -/
       (FunctionFieldNormalClosureConstantBase K F) :=
   (functionFieldNormalClosureConstantBaseRatFuncAlgEquiv K F).toAlgHom.toAlgebra
 
+-- Find scalar actions through the algebra structures first.
+attribute [local instance high] Algebra.toSMul in
 /-- The canonical rational-function presentation of the constant-base field,
 viewed as an equivalence over `C(X)` itself. -/
 noncomputable def
@@ -135,8 +137,8 @@ noncomputable def
     RatFunc (FunctionFieldNormalClosureConstantField K F) ≃ₐ[
         RatFunc (FunctionFieldNormalClosureConstantField K F)]
       FunctionFieldNormalClosureConstantBase K F :=
-  { functionFieldNormalClosureConstantBaseRatFuncAlgEquiv K F with
-    commutes' := fun _ => rfl }
+  AlgEquiv.ofCommutes (functionFieldNormalClosureConstantBaseRatFuncAlgEquiv K F).toRingEquiv
+      fun _ => rfl
 
 /-- The constant-base field is one-dimensional, hence finite, over its
 canonical `C(X)` presentation. -/
@@ -401,6 +403,7 @@ private theorem originalCompositum_separable_constantRatFunc
   let : Field E := exactConstantExtensionField K F C hExact
   let : Algebra (RatFunc C) E :=
     ratFuncExactConstantExtensionAlgebra K C F hExact
+  let : SMul (RatFunc C) E := Algebra.toSMul
   let : Algebra.IsSeparable (RatFunc C) E :=
     isSeparable_over_extendedRatFunc K C F hExact
   let e : E ≃ₐ[RatFunc C] M :=
@@ -751,6 +754,8 @@ theorem functionFieldNormalClosureConstantExtension_finrank
     Module.finrank E_M E_N = Module.finrank M N := by
   exact (normalClosureConstantExtension_properties K F S hExact).2.2.2.1
 
+-- Find scalar actions through the algebra structures first.
+attribute [local instance high] Algebra.toSMul in
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 /-- Consequently the specialized tower Galois group has the same
 cardinality as the normal-closure group over the original compositum. -/
@@ -890,6 +895,7 @@ theorem
   let E := ExactConstantExtension K F C
   let : Field E := exactConstantExtensionField K F C hExact
   let : Algebra (RatFunc C) E := ratFuncExactConstantExtensionAlgebra K C F hExact
+  let : SMul (RatFunc C) E := Algebra.toSMul
   let : Module (RatFunc C) E := Algebra.toModule
   let : FiniteDimensional (RatFunc C) E :=
     finiteDimensional_over_extendedRatFunc K C F hExact

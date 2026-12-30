@@ -500,9 +500,7 @@ private theorem buGaussian_cutoff_localized_interior_late
       hρ hinner j z.2
     have hp' : spatialPartial
         (fun q : ParabolicPoint => ucSpatialCutoff ρ hρ q.1) j z = 0 := by
-      change spatialPartial
-          (fun q : ParabolicPoint => ucSpatialCutoff ρ hρ q.1) j
-            (z.1, z.2) = 0
+      change spatialPartial (fun q : ParabolicPoint => ucSpatialCutoff ρ hρ q.1) j (z.1, z.2) = 0
       exact hp
     rw [hp']
     simp
@@ -529,9 +527,7 @@ private theorem buGaussian_cutoff_localized_interior_late
           abs_of_nonneg (ucFinalTimeCutoff_bounds z.2).1]
   have hmain : ucFinalTimeCutoff z.2 *
       vec3EuclideanNorm (ucWeakHeatVector D2v Dtv z) ≤
-      c₁ * scale *
-        (vec3EuclideanNorm
-            (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
+      c₁ * scale * (vec3EuclideanNorm (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
               (ucInitialTimeCutoff ε) v z) +
           Real.sqrt (spatialGradientSq
             (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
@@ -544,9 +540,7 @@ private theorem buGaussian_cutoff_localized_interior_late
             Real.sqrt (spatialGradientSq v Dv z))) :=
         mul_le_mul_of_nonneg_left hnormL
           (ucFinalTimeCutoff_bounds z.2).1
-      _ = c₁ * scale *
-          (vec3EuclideanNorm
-              (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
+      _ = c₁ * scale * (vec3EuclideanNorm (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                 (ucInitialTimeCutoff ε) v z) +
             Real.sqrt (spatialGradientSq
               (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
@@ -614,9 +608,7 @@ private theorem buGaussian_cutoff_localized_interior_late
   have hsumBase : vec3EuclideanNorm
       (ucCutoffHeat (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
         (ucInitialTimeCutoff ε) v Dv D2v Dtv z) ≤
-      c₁ * scale *
-        (vec3EuclideanNorm
-            (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
+      c₁ * scale * (vec3EuclideanNorm (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
               (ucInitialTimeCutoff ε) v z) +
           3 * Real.sqrt (spatialGradientSq
             (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
@@ -626,9 +618,7 @@ private theorem buGaussian_cutoff_localized_interior_late
       (if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
         32 * vec3EuclideanNorm (v z) else 0) := by
     calc
-      _ ≤ c₁ * scale *
-            (vec3EuclideanNorm
-                (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
+      _ ≤ c₁ * scale * (vec3EuclideanNorm (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                   (ucInitialTimeCutoff ε) v z) +
               Real.sqrt (spatialGradientSq
                 (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
@@ -640,9 +630,7 @@ private theorem buGaussian_cutoff_localized_interior_late
         rw [hformula]
         exact htriangle.trans (add_le_add hmain hfinal')
       _ ≤ _ := by
-        exact add_le_add_left
-          (buGaussian_nonneg_mul_add_le
-            (a := vec3EuclideanNorm
+        exact add_le_add_left (buGaussian_nonneg_mul_add_le (a := vec3EuclideanNorm
               (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                 (ucInitialTimeCutoff ε) v z))
             (mul_nonneg hc₁ hscale) hgradcut)
@@ -679,8 +667,7 @@ private theorem buGaussian_cutoff_localized_interior_late
 /-- The Gaussian cutoff heat operator is bounded separately on the spatial
 transition shell, the final-time strip, and the initial-time strip
 (`lem:bu-gaussian`). -/
-theorem buGaussian_cutoff_operator_localized_ae_bound
-    {ρ ε c₁ scale : ℝ} (hρ : 0 < ρ) (hε : 0 < ε)
+theorem buGaussian_cutoff_operator_localized_ae_bound {ρ ε c₁ scale : ℝ} (hρ : 0 < ρ) (hε : 0 < ε)
     (hεsmall : 2 * ε ≤ 1 / 2)
     (hc₁ : 0 ≤ c₁) (hscale : 0 ≤ scale)
     (v : ParabolicPoint → Vec3)
@@ -688,43 +675,32 @@ theorem buGaussian_cutoff_operator_localized_ae_bound
     (D2v : ParabolicPoint → Fin 3 → Fin 3 → Vec3)
     (Dtv : ParabolicPoint → Vec3)
     (hineq : ∀ᵐ z ∂(volume.restrict (ucCylinder ρ)),
-      vec3EuclideanNorm (ucWeakHeatVector D2v Dtv z) ≤
-        c₁ * scale * (vec3EuclideanNorm (v z) +
+      vec3EuclideanNorm (ucWeakHeatVector D2v Dtv z) ≤ c₁ * scale * (vec3EuclideanNorm (v z) +
           Real.sqrt (spatialGradientSq v Dv z))) :
-    ∀ᵐ z ∂(volume.restrict (ucCylinder ρ)),
-      z ∈ ucCylinder ρ →
-      vec3EuclideanNorm
+    ∀ᵐ z ∂(volume.restrict (ucCylinder ρ)), z ∈ ucCylinder ρ → vec3EuclideanNorm
         (ucCutoffHeat (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
           (ucInitialTimeCutoff ε) v Dv D2v Dtv z) ≤
-        c₁ * scale *
-          (vec3EuclideanNorm
-            (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
+        c₁ * scale * (vec3EuclideanNorm (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
               (ucInitialTimeCutoff ε) v z) +
             3 * Real.sqrt (spatialGradientSq
-              (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
-                (ucInitialTimeCutoff ε) v)
+              (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff (ucInitialTimeCutoff ε) v)
               (ucCutoffDw (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                 (ucInitialTimeCutoff ε) v Dv) z)) +
         (if z.1 ∈ {y : Vec3 | 13 * ρ / 20 ≤ vec3EuclideanNorm y ∧
             vec3EuclideanNorm y ≤ 3 * ρ / 4} then
           (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
-            3 * c₁ * scale * (cutoffGradientConstant / ρ)) *
-              vec3EuclideanNorm (v z) +
-          18 * (cutoffGradientConstant / ρ) *
-            Real.sqrt (spatialGradientSq v Dv z) else 0) +
+            3 * c₁ * scale * (cutoffGradientConstant / ρ)) * vec3EuclideanNorm (v z) +
+          18 * (cutoffGradientConstant / ρ) * Real.sqrt (spatialGradientSq v Dv z) else 0) +
         (if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
           32 * vec3EuclideanNorm (v z) else 0) +
-        (if ε ≤ z.2 ∧ z.2 ≤ 2 * ε then 8 / ε else 0) *
-          vec3EuclideanNorm (v z) := by
+        (if ε ≤ z.2 ∧ z.2 ≤ 2 * ε then 8 / ε else 0) * vec3EuclideanNorm (v z) := by
   classical
-  have hoperator := ucGaussianCutoff_operator_ae_bound hρ hε hc₁ hscale
-    v Dv D2v Dtv hineq
+  have hoperator := ucGaussianCutoff_operator_ae_bound hρ hε hc₁ hscale v Dv D2v Dtv hineq
   filter_upwards [hoperator, hineq] with z hop hheat hz
   have hnorm : 0 ≤ vec3EuclideanNorm (v z) := vec3EuclideanNorm_nonneg _
   have hgrad : 0 ≤ Real.sqrt (spatialGradientSq v Dv z) := Real.sqrt_nonneg _
   have hmainGrad : 0 ≤ Real.sqrt (spatialGradientSq
-      (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
-        (ucInitialTimeCutoff ε) v)
+      (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff (ucInitialTimeCutoff ε) v)
       (ucCutoffDw (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
         (ucInitialTimeCutoff ε) v Dv) z) := Real.sqrt_nonneg _
   have hcoefC₂ : 0 ≤ cutoffSecondDerivativeConstant :=
@@ -748,13 +724,11 @@ theorem buGaussian_cutoff_operator_localized_ae_bound
       simp only [hregion, ↓reduceIte, ite_mul, zero_mul] at hop'
       have hlate : 0 ≤ if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
           32 * vec3EuclideanNorm (v z) else 0 := by positivity
-      let main := c₁ * scale *
-          (vec3EuclideanNorm
+      let main := c₁ * scale * (vec3EuclideanNorm
               (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                 (ucInitialTimeCutoff ε) v z) +
             3 * Real.sqrt (spatialGradientSq
-              (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
-                (ucInitialTimeCutoff ε) v)
+              (ucCutoffField (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff (ucInitialTimeCutoff ε) v)
               (ucCutoffDw (ucSpatialCutoff ρ hρ) ucFinalTimeCutoff
                 (ucInitialTimeCutoff ε) v Dv) z))
       let shell := (32 + 3 * (cutoffSecondDerivativeConstant / ρ ^ 2) +
@@ -777,9 +751,7 @@ theorem buGaussian_cutoff_operator_localized_ae_bound
           (if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
             32 * vec3EuclideanNorm (v z) else 0)) :=
         add_le_add_right hshellLate main
-      have hcore' : (main + shell) + initial ≤
-          (main + (shell +
-            (if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
+      have hcore' : (main + shell) + initial ≤ (main + (shell + (if 3 / 2 ≤ z.2 ∧ z.2 ≤ 7 / 4 then
               32 * vec3EuclideanNorm (v z) else 0))) + initial :=
         add_le_add_left hcore initial
       have hop'' : vec3EuclideanNorm

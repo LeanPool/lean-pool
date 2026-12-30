@@ -51,8 +51,8 @@ theorem continuous_direction :
     (w : ℂ) / ‖(w : ℂ)‖)
   have hnorm : Continuous (fun w : {w : ℂ // w ≠ 0} =>
       (‖(w : ℂ)‖ : ℂ)) :=
-    Complex.continuous_ofReal.comp continuous_subtype_val.norm
-  exact continuous_subtype_val.div₀ hnorm fun w =>
+    Complex.continuous_ofReal.comp continuous_subtypeVal.norm
+  exact continuous_subtypeVal.div₀ hnorm fun w =>
     ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr w.property)
 
 /-- Radially extend a circle homeomorphism to the complex plane, fixing the origin. -/
@@ -129,9 +129,9 @@ theorem continuousAt_radialMap_of_ne (h : Circle ≃ₜ Circle)
     rw [heq]
     have hnorm : Continuous (fun w : {w : ℂ // w ≠ 0} =>
         (‖(w : ℂ)‖ : ℂ)) :=
-      Complex.continuous_ofReal.comp continuous_subtype_val.norm
+      Complex.continuous_ofReal.comp continuous_subtypeVal.norm
     exact hnorm.mul
-      (continuous_subtype_val.comp
+      (continuous_subtypeVal.comp
         (h.continuous.comp continuous_direction))
   have hOn : ContinuousOn (radialMap h) ({0}ᶜ : Set ℂ) := by
     rw [continuousOn_iff_continuous_domRestrict]

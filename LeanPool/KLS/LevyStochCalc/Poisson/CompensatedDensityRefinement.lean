@@ -47,9 +47,9 @@ lemma martingale_norm_submartingale
     {ι : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω} {ℱ : MeasureTheory.Filtration ι mΩ}
     {μ : Measure Ω} {f : ι → Ω → ℝ} (hf : MeasureTheory.Martingale f ℱ μ) :
     MeasureTheory.Submartingale (fun i ω => ‖f i ω‖) ℱ μ := by
-  refine ⟨fun i => (hf.stronglyMeasurable i).norm, fun i j hij => ?_,
+  refine ⟨fun i => (hf.stronglyMeasurable i).norm, fun {i j} hij => ?_,
     fun i => (hf.integrable i).norm⟩
-  have hmg : f i =ᵐ[μ] μ[f j | ℱ i] := (hf.2 i j hij).symm
+  have hmg : f i =ᵐ[μ] μ[f j | ℱ i] := (hf.condExp_ae_eq hij).symm
   filter_upwards [hmg, norm_condExp_le (μ := μ) (m := ℱ i) (f := f j)]
     with ω h1 h2
   rw [h1]; exact h2

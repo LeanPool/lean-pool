@@ -43,9 +43,9 @@ lemma integral_eq_classIntegral_of_isLevel {F} (hF : V.IsAutomorphic F) {K} (o :
   F g ∂V.quotMeasure = (stdLevelIndex K : ℂ)⁻¹ * classIntegral stdRatPoints K (∫ x, F ⟨x, ·⟩) := by
   have ⟨a, b, L, k⟩ := hF; induction i
   simp [inf_of_le_left, integral_quotMeasure_eq_classSum b (by tauto) _ (o :=
-    ⟨inf_le_of_right_le o.1, (isOpen_mono (H₂ := rightStab _) (show ∀ _ ∈ L.1, ∀ _, _ from
-      (by simp [← k · · ⟨_, ·⟩])) L.2).inter o.2⟩) inf_le_left a,
-    classIntegral, ← relIndex_inf_mul_relIndex, Rat.smul_def, o.1, field]
+    ⟨inf_le_of_right_le o.le, (isOpen_mono (H₂ := rightStab _) (show ∀ _ ∈ L.toSubgroup, ∀ _, _ from
+      (by simp [← k · · ⟨_, ·⟩])) L.isOpen').inter o.isOpen⟩) inf_le_left a,
+    classIntegral, ← relIndex_inf_mul_relIndex, Rat.smul_def, o.le, field]
 
 attribute [local simp] dsKernel algFormCoeff_apply realConv typeKernel gramForm_highestVector_self
   mul_assoc schur_orthogonality
@@ -59,14 +59,15 @@ lemma isAutomorphic_algFormCoeff {L} : V.IsAutomorphic (algFormCoeff s L ψ) := 
         MonoidHom.coe_mk, OneHom.coe_mk, MonoidHom.pi_apply, Pi.inv_apply, Pi.coe_evalMonoidHom,
         MonoidHom.comp_apply, Function.eval, Subgroup.coe_subtype]
       fun_prop)
-    (isLocallyConstant_of_eventually_mul (OpenSubgroup.mem_nhds_one ⟨rightStab ψ.1,
-  ψ.2.1⟩)).continuous.snd'), by
-    rintro _ ⟨γ, rfl⟩ g; erw [algFormCoeff_apply, ψ.2.2]; simp [weightRep], ⟨_, ψ.2.1⟩, fun _ ↦
+    (isLocallyConstant_of_eventually_mul (OpenSubgroup.mem_nhds_one ⟨rightStab ψ.val,
+  ψ.property.1⟩)).continuous.snd'), by
+    rintro _ ⟨γ, rfl⟩ g; erw [algFormCoeff_apply, ψ.property.2]; simp [weightRep],
+        ⟨_, ψ.property.1⟩, fun _ ↦
   (by simp [· _])⟩
 
-lemma star_ofAlgForm (h : s = 1) x g : star (ofAlgForm l s φ (x, g)) = gramForm (φ.1 g)
+lemma star_ofAlgForm (h : s = 1) x g : star (ofAlgForm l s φ (x, g)) = gramForm (φ.val g)
     (conjWeylRep κ e x (highestVector κ l)) := by cases h; simp [← gramForm_conjWeylRep (e :=
-  e) x⁻¹ (φ.1 _), conj_gramForm]
+  e) x⁻¹ (φ.val _), conj_gramForm]
 
 include h
 
@@ -76,7 +77,8 @@ L_g(φ(g)) dg, with F_φ = `ofAlgForm` and vol K₀ = 1. -/
 lemma integral_mul_eq_classIntegral K [IsLevel K] {Φ} (hΦ : V.IsAutomorphic Φ) (L : _ →
   _ →ₗ[ℂ] ℂ) (H : ∀ x g, Φ (x, g) = L g (conjWeylRep κ e x (highestVector κ l))) : ∫ g,
   Φ g * ofAlgForm l s φ g ∂V.quotMeasure = (Fintype.card (WeylIndex n κ) * stdLevelIndex K :
-  ℂ)⁻¹ * classIntegral stdRatPoints K fun g ↦ L g (φ.1 g) := by cases i.1; simp [H, h _,
+  ℂ)⁻¹ * classIntegral stdRatPoints K fun g ↦ L g (φ.val g) := by
+  cases i.signs_eq_one; simp [H, h _,
   ↓integral_eq_classIntegral_of_isLevel (hΦ.map₂ (isAutomorphic_algFormCoeff φ) (· * ·)) ‹_›]
 
 lemma isForm_ofAlgForm : V.IsForm (typeKernel l s) (ofAlgForm l s ψ) :=
@@ -89,10 +91,12 @@ lemma isForm_ofAlgForm : V.IsForm (typeKernel l s) (ofAlgForm l s ψ) :=
 noncomputable def toAlgForm (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e l) :
   V.Form (typeKernel l s) ≃ₗ[ℂ] AlgForm n κ e := .symm (.ofBijective ((ofAlgForm ..).codRestrict _
   (isForm_ofAlgForm h)) (by exact i.std_induction ⟨(injective_iff_map_eq_zero _).2 fun φ z ↦ by
-  ext; exact highestVector_cyclic (h · |>.1) e (.proj _) _ (.inl (inv_inv · ▸ congr($z.1 (_, _)))),
+  ext; exact highestVector_cyclic (h · |>.1) e (.proj _) _ (.inl (inv_inv · ▸
+    congr($(z).val (_, _)))),
   fun ⟨y, ⟨c, r, K, k⟩, _, f⟩ ↦
   ⟨⟨fun g ↦ ∫ x, (Fintype.card (WeylIndex n κ) * y (x, g)) • conjWeylRep κ e x (highestVector κ l),
-  isOpen_mono (H₁ := K.1) (H₂ := rightStab _) (fun a b g ↦ by simp [← k a b ⟨_, g⟩]) K.2,
+  isOpen_mono (H₁ := K.toSubgroup) (H₂ := rightStab _) (fun a b g ↦ by
+  simp [← k a b ⟨_, g⟩]) K.isOpen',
   fun γ g ↦ ((MeasureTheory.integral_mul_left_eq_self
   ..).symm.trans (by simp [← r _ ⟨γ, rfl⟩ (_, g)]; rfl)).trans ((weightRep κ e _
   γ).toContinuousLinearMap.integral_comp_comm integrable_of_compactSpace)⟩, Subtype.ext (.trans
@@ -102,7 +106,8 @@ noncomputable def toAlgForm (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e 
     simp [h.prod_formalDegree, h.gramForm_conjWeylRep_eq_dsCoeff, ← Complex.ofReal_prod]; ac_rfl))
   (f integrable_of_compactSpace))⟩⟩))
 
-lemma ofAlgForm_toAlgForm y : ofAlgForm l s (V.toAlgForm h y) = y := congr($((V.toAlgForm h).3 y))
+lemma ofAlgForm_toAlgForm y : ofAlgForm l s (V.toAlgForm h y) = y :=
+    congr($((V.toAlgForm h).left_inv y))
 
 /-- The isomorphism `Space.toAlgForm` from forms of type e_l to smooth algebraic forms of weight
 (κ, e) commutes with right translation by G_f. -/
@@ -121,14 +126,14 @@ noncomputable def algFormEquiv K : levelSpace (algFormRep κ e) K ≃ₗ[ℂ] le
 spherical at w with Hecke polynomial p if and only if its algebraic form, as a function on
 G_f, is. -/
 lemma _root_.GRH.isSphericalWith_toAlgForm_iff {y w p} {u : _ ≠ w} : IsSphericalWith
-  (rightRegular ..) u p (V.toAlgForm h y).1 ↔ IsSphericalWith (V.formRep _) u p y := by
+  (rightRegular ..) u p (V.toAlgForm h y).val ↔ IsSphericalWith (V.formRep _) u p y := by
   simp only [IsSphericalWith, mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall,
     mem_inf, Gf.mem_supportedOn, Set.mem_singleton_iff, and_imp, ← (V.toAlgForm h).apply_eq_iff_eq,
-    AddEquiv.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+    AddEquiv.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, Equiv.coe_fn_mk, toAlgForm_formRep, Subtype.ext_iff,
     smoothFormRep_apply_apply_coe, map_smul, SetLike.val_smul, and_congr_right_iff]
   congr!
-  exact (map_heckePolyOp ((AlgForm ..).subtype ∘ₗ (V.toAlgForm h).1) _ (by simp)).symm
+  exact (map_heckePolyOp ((AlgForm ..).subtype ∘ₗ (V.toAlgForm h).toLinearMap) _ (by simp)).symm
 
 end Space
 

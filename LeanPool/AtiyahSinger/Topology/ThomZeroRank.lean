@@ -84,8 +84,9 @@ private theorem exists_unitTensorSumIso {P Q : X → Type _}
       continuous_total := by
         have h := htensor.prodMk ((continuous_zero_section Z).comp continuous_proj)
         apply continuous_induced_rng.mpr
-        exact h.congr (fun z ↦ by simp only [hl, LinearMap.prod_apply,
-          LinearMap.zero_apply, Function.prod_apply, Function.comp_apply, LinearEquiv.coe_coe]) }
+        exact h.congr (fun z ↦ by
+          simp only [hl, LinearMap.prod_apply, LinearMap.zero_apply, Function.prod_apply,
+            Function.comp_apply, LinearEquiv.coe_toLinearMap]) }
   have hbij (x : X) : Function.Bijective (F.linearMap x) := by
     constructor
     · intro v w h

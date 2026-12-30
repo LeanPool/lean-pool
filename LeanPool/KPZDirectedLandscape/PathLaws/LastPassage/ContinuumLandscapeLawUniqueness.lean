@@ -88,17 +88,17 @@ theorem continuumLandscapeLaw_unique (P Q : ProbabilityMeasure C(X, ℝ))
     obtain ⟨i, j, hij, hi, hj⟩ := hgrid z₀ (Finset.mem_insert_self _ _)
     refine ⟨i, 0, 0, ?_⟩
     simpa [z₀, continuumMetricPoint] using hi
-  have hex (u : F) : ∃ i j, i < j ∧ t i = u.1.1.1 2 ∧ t j = u.1.1.1 3 :=
-    hgrid _ (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨u.1, u.2, rfl⟩))
+  have hex (u : F) : ∃ i j, i < j ∧ t i = u.val.val.val 2 ∧ t j = u.val.val.val 3 :=
+    hgrid _ (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨u.val, u.property, rfl⟩))
   let i : F → Fin (N + 1) := fun u => Classical.choose (hex u)
   let j : F → Fin (N + 1) := fun u => Classical.choose (Classical.choose_spec (hex u))
   have hij (u : F) : i u < j u := (Classical.choose_spec (Classical.choose_spec (hex u))).1
-  have hi (u : F) : t (i u) = u.1.1.1 2 := (Classical.choose_spec (Classical.choose_spec (hex
+  have hi (u : F) : t (i u) = u.val.val.val 2 := (Classical.choose_spec (Classical.choose_spec (hex
     u))).2.1
-  have hj (u : F) : t (j u) = u.1.1.1 3 := (Classical.choose_spec (Classical.choose_spec (hex
+  have hj (u : F) : t (j u) = u.val.val.val 3 := (Classical.choose_spec (Classical.choose_spec (hex
     u))).2.2
   let R : (Fin N → C(ℝ × ℝ, ℝ)) → F → ℝ := fun f u =>
-    continuumFiniteReconstruction (u.1.1.1 0) (u.1.1.1 1)
+    continuumFiniteReconstruction (u.val.val.val 0) (u.val.val.val 1)
       (continuumGridBlockFields (i u) (j u) (hij u) f)
   have hR : Measurable R := Measurable.of_eval fun u =>
     measurable_continuumGridBlockReconstruction (i u) (j u) (hij u) _ _
@@ -121,7 +121,7 @@ theorem continuumLandscapeLaw_unique (P Q : ProbabilityMeasure C(X, ℝ))
       ∃ z : ℝ, g (continuumMetricPoint x z s r hsr) +
         g (continuumMetricPoint z y r u hru) =
         g (continuumMetricPoint x y s u (hsr.trans hru))) :
-      R (continuumAdjacentFields g t ht) = fun u : F => g u.1.1 := by
+      R (continuumAdjacentFields g t ht) = fun u : F => g u.val.val := by
     funext u
     dsimp only [R]
     rw [continuumGridBlockReconstruction_eq_path g hg t ht]
@@ -132,7 +132,7 @@ theorem continuumLandscapeLaw_unique (P Q : ProbabilityMeasure C(X, ℝ))
     fin_cases a <;> simp
   -- Measurable reconstruction agrees almost surely with every evaluation.
   calc
-    P.toMeasure.map (fun g u => g u.1.1) =
+    P.toMeasure.map (fun g u => g u.val.val) =
         P.toMeasure.map (fun g => R (continuumAdjacentFields g t ht)) :=
       Measure.map_congr (hP.mono fun g hg => (hagree g hg).symm)
     _ = (P.toMeasure.map (fun g => continuumAdjacentFields g t ht)).map R :=
@@ -140,7 +140,7 @@ theorem continuumLandscapeLaw_unique (P Q : ProbabilityMeasure C(X, ℝ))
     _ = (Q.toMeasure.map (fun g => continuumAdjacentFields g t ht)).map R := by rw [hlaw]
     _ = Q.toMeasure.map (fun g => R (continuumAdjacentFields g t ht)) :=
       Measure.map_map hR hfields
-    _ = Q.toMeasure.map (fun g u => g u.1.1) :=
+    _ = Q.toMeasure.map (fun g u => g u.val.val) :=
       Measure.map_congr (hQ.mono fun g hg => hagree g hg)
 
 end PathLaws.DL

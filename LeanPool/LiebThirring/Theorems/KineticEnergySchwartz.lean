@@ -56,7 +56,8 @@ theorem kineticEnergy_schwartz (N q : ℕ) (f : 𝓢(Configuration N, SpinAmplit
     _ = ∫⁻ x : Configuration N, ENNReal.ofReal ((2 * Real.pi) ^ 2) *
         (‖x‖₊ : ℝ≥0∞) ^ 2 * (‖(𝓕 f) x‖₊ : ℝ≥0∞) ^ 2 := by
       apply lintegral_congr_ae
-      filter_upwards [(𝓕 f).coeFn_toLp 2 (volume : Measure (Configuration N))] with x hx
+      filter_upwards [(𝓕 f).coeFn_toLp (p := 2) two_ne_zero (volume : Measure (Configuration N))]
+          with x hx
       rw [hx]
     _ = ∫⁻ x : Configuration N, ∑ i : Fin N, ∑ a : Fin 3,
         ENNReal.ofReal ((2 * Real.pi) ^ 2) * ENNReal.ofReal (x (i, a) ^ 2) *

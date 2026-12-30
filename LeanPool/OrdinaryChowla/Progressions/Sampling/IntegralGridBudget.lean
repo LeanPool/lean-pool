@@ -46,7 +46,7 @@ theorem integral_grid_allowance_le_exp (K d H l : ℕ) {p : ℝ} (hp : 0 ≤ p)
       _ ≤ t ^ C := pow_le_pow_right₀ (by linarith) (by dsimp [C]; omega)
   have hK : (K : ℝ) ≤ Real.exp K := by linarith [Real.add_one_le_exp (K : ℝ)]
   have hpow : ((H ^ (d ^ 3) : ℕ) : ℝ) ≤ Real.exp ((d ^ 3 : ℕ) * p) := by
-    rw [Nat.cast_pow, Real.exp_nat_mul]
+    rw [Nat.cast_pow, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Nat.cast_nonneg H) hH _
   calc
     _ ≤ Real.exp K * Real.exp ((d ^ 3 : ℕ) * p) * Real.exp p := by

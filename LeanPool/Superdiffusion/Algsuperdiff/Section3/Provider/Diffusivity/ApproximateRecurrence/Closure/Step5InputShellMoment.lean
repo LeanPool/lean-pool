@@ -206,7 +206,7 @@ theorem measurable_cutoffSample_matrixOperatorNorm_freshShellCubeAverage
       matrixOperatorNorm (freshShellCubeAverage R omega.val n m) :=
   (Algsuperdiff.Frozen.Assumptions.ShellField.continuous_matrixOperatorNorm
       (d := d)).measurable.comp
-    ((measurable_freshShellCubeAverage hR n m).comp measurable_subtype_coe)
+    ((measurable_freshShellCubeAverage hR n m).comp measurable_subtypeVal)
 
 /-- **The weak-Orlicz tail of the averaged fresh shell**, at the amplitude of
 `e.km.kn.Linfty.smallcube` and the entrywise constant `d^2`.  The proved tail

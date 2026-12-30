@@ -59,7 +59,7 @@ lemma disk_log {D : ℂ → ℂ} (hD : DifferentiableOn ℂ D (ball 0 1))
       fun z hz => by rw [exp_add, h2 z hz, exp_log hD0, div_mul_cancel₀ _ hD0]⟩
 
 lemma exp_half (x : ℂ) : (exp (x / 2)) ^ 2 = exp x :=
-  by rw [← exp_nat_mul]; congr 1; push_cast; ring
+  by rw [← exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma sq_near {x : ℂ} (hx : x ≠ 0) : ∃ V, IsOpen V ∧ x ∈ V ∧ InjOn (fun x : ℂ => x ^ 2) V :=
   by

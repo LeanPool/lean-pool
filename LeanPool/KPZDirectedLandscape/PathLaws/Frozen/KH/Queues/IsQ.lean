@@ -23,7 +23,7 @@ namespace PathLaws.Queues
 
 /-- The predicate that `Q` is the workload path for the specified inputs. -/
 def isQ (β : PositiveTemperature) (B Y : PinnedPath) (Q : C(ℝ, ℝ)) : Prop :=
-  ∃ p : QueueInput β, p.1 = (B, Y) ∧ ∀ y : ℝ, Q y = q β p y
+  ∃ p : QueueInput β, p.val = (B, Y) ∧ ∀ y : ℝ, Q y = q β p y
 
 end PathLaws.Queues
 

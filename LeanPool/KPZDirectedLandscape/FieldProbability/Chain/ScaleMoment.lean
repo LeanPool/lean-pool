@@ -178,12 +178,12 @@ theorem exists_fieldProjection_moment_le {K Ω : Type*} [MetricSpace K] [Measura
     (hcover : ∀ r : ℝ≥0, 0 < r → (r : ℝ) ≤ Metric.diam (univ : Set K) →
       ∃ v : Finset K, (v.card : ℝ) ≤ (C₀ : ℝ) * (r : ℝ) ^ (-Q) ∧
         ∀ x : K, ∃ y ∈ v, dist x y ≤ r)
-    (hA : ∀ x y, ∫⁻ ω, (↑(nndist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
-      (↑(A * nndist x y ^ q) : ℝ≥0∞)) :
+    (hA : ∀ x y, ∫⁻ ω, (↑(nnDist (U x ω) (U y ω) ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
+      (↑(A * nnDist x y ^ q) : ℝ≥0∞)) :
     ∃ (v : Finset s) (π : s → s) (P : Ω → ℝ≥0),
       (v.card : ℝ≥0) ≤ C₀ * (δ / 2) ^ (-Q) ∧
       (∀ x, π x ∈ v ∧ dist x (π x) ≤ 2 * (δ : ℝ)) ∧
-      Measurable P ∧ (∀ x ω, nndist (U x ω) (U (π x) ω) ≤ P ω) ∧
+      Measurable P ∧ (∀ x ω, nnDist (U x ω) (U (π x) ω) ≤ P ω) ∧
       ∫⁻ ω, (↑(P ω ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤
         (↑(A * (fieldProjectionFactor C₀ Q p q * δ ^ (q - Q))) : ℝ≥0∞) := by
   obtain ⟨N, v, π, E, hv, hπ, hE, hP⟩ :=
@@ -202,10 +202,10 @@ theorem exists_fieldProjection_moment_le {K Ω : Type*} [MetricSpace K] [Measura
   have he (n : ℕ) (hn : n < N) :
       ∫⁻ ω, (↑(f n ω ^ (p : ℝ)) : ℝ≥0∞) ∂μ ≤ (↑(M * r ^ n) : ℝ≥0∞) := by
     let d := δ * (1 / 2 : ℝ≥0) ^ n
-    have hd (e : s × s) (he : e ∈ E n) : nndist e.1 e.2 ≤ d := by
+    have hd (e : s × s) (he : e ∈ E n) : nnDist e.1 e.2 ≤ d := by
       apply NNReal.coe_le_coe.mp
       simpa only [d, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one,
-        NNReal.coe_two, dist_nndist] using (hE n hn).2 e he
+        NNReal.coe_two, dist_nnDist] using (hE n hn).2 e he
     have hcard : ((E n).card : ℝ≥0) ≤ C₀ * (δ * (1 / 2 : ℝ≥0) ^ (n + 2)) ^ (-Q) := by
       apply NNReal.coe_le_coe.mp
       simpa only [NNReal.coe_natCast, NNReal.coe_mul, NNReal.coe_rpow, NNReal.coe_pow,

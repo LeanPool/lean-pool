@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Star
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Seed.Ascent
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Completed functional equations, using pairs of entire functions

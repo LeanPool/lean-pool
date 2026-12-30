@@ -384,8 +384,8 @@ theorem topologicalClosure_iSup_cyclicSubspace_of_maximal_fixed (hT : IsSelfAdjo
       refine iSup_le fun ξ => ?_
       intro z hz
       rw [mem_conjComap]
-      exact hle (ξ : Eℂ) ξ.2
-        (conjugation_mem_cyclicSubspace hT (hS.prop.conjugation_fixed _ ξ.2) hz)
+      exact hle (ξ : Eℂ) ξ.property
+        (conjugation_mem_cyclicSubspace hT (hS.prop.conjugation_fixed _ ξ.property) hz)
     exact fun z hz => hsub hz
   -- hence so is `Kᗮ`.
   have hperp : ∀ z ∈ Kᗮ, conjugation z ∈ Kᗮ := by
@@ -507,7 +507,7 @@ theorem exists_countable_isHilbertSum_lp_diagMeasure_conjugation_fixed
       ≤ ⨆ n, TauCeti.BorelCalculus.cyclicSubspace hA (e n) := by
     refine iSup_le fun x => ?_
     have := le_iSup (fun n => TauCeti.BorelCalculus.cyclicSubspace hA (e n)) (f (x : Eℂ))
-    rwa [heS (x : Eℂ) x.2] at this
+    rwa [heS (x : Eℂ) x.property] at this
   have htotal := topologicalClosure_iSup_cyclicSubspace_of_maximal_fixed hT hSmax
   refine htotal.trans ((Submodule.topologicalClosure_mono hle).trans ?_)
   simp only [TauCeti.BorelCalculus.range_cyclicIsometry]

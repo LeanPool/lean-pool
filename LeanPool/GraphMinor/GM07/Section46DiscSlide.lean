@@ -35,7 +35,7 @@ open Set Topology GraphMinor.Surface
 /-- A homeomorphism of the boundary of a closed disc extends to the disc. -/
 theorem exists_disc_homeo_of_bd {D : Type} [TopologicalSpace D]
     (hD : IsClosedDisc (univ : Set D)) (B : bd D ≃ₜ bd D) :
-    ∃ b : D ≃ₜ D, ∀ x : bd D, b x.1 = (B x).1 := by
+    ∃ b : D ≃ₜ D, ∀ x : bd D, b x.val = (B x).val := by
   have hb : discBd (univ : Set D) = bd D := image_bd_homeomorph (Homeomorph.Set.univ D)
   obtain ⟨φ₀⟩ := hD.isOArc_discBd
   let C : discBd (univ : Set D) ≃ₜ bd D := Homeomorph.setCongr hb
@@ -61,14 +61,14 @@ theorem exists_disc_homeo_of_bd {D : Type} [TopologicalSpace D]
   obtain ⟨z, hz⟩ : ∃ z, (C (φ₀ z)) = x := ⟨(φ₀.trans C).symm x, by simp⟩
   have ht : Circle.exp (Complex.arg z) = z := Circle.exp_arg z
   set t := Complex.arg z with htdef
-  have h1 : g₀ (eC t) = x.1 := by
+  have h1 : g₀ (eC t) = x.val := by
     rw [he₀, ht, ← hz]
     rfl
   have hball : eC t ∈ Metric.closedBall (0 : ℂ) 1 := by
     simp [eC]
-  have h2 : h₀ x.1 = eC t := by
+  have h2 : h₀ x.val = eC t := by
     rw [← h1, c₀.hg hball]
-  change g₁ (h₀ x.1) = (B x).1
+  change g₁ (h₀ x.val) = (B x).val
   rw [h2, he₁, ht, ← hz]
   simp [φ₁]
   rfl
@@ -223,11 +223,12 @@ theorem Net.exists_disc_slide {S : Type} [TopologicalSpace S] (N : Net S) (i : F
     exact ((hc₁.isCompact.image (N.f i).continuous).isClosed.union
       (hc₂.isCompact.image (N.g i).continuous).isClosed).union (hP₃.inter hA)
   let E : bd N.D ≃ bd N.D :=
-    { toFun := fun x => ⟨bdSlide N i σ x.1, hmaps _ h0 h1 _ x.2⟩
-      invFun := fun x => ⟨bdSlide N i σ.symm x.1, hmaps _ h0' h1' _ x.2⟩
-      left_inv := fun x => Subtype.ext (hinv _ _ h0 h1 h0' h1' (fun r => σ.symm_apply_apply r) x.1)
+    { toFun := fun x => ⟨bdSlide N i σ x.val, hmaps _ h0 h1 _ x.property⟩
+      invFun := fun x => ⟨bdSlide N i σ.symm x.val, hmaps _ h0' h1' _ x.property⟩
+      left_inv := fun x => Subtype.ext (hinv _ _ h0 h1 h0' h1' (fun r => σ.symm_apply_apply r)
+          x.val)
       right_inv := fun x => Subtype.ext (hinv _ _ h0' h1' h0 h1 (fun r
-        => σ.apply_symm_apply r) x.1) }
+        => σ.apply_symm_apply r) x.val) }
   have hEc : Continuous E := by
     rw [continuous_iff_isClosed]
     intro C hC
@@ -236,11 +237,11 @@ theorem Net.exists_disc_slide {S : Type} [TopologicalSpace S] (N : Net S) (i : F
       ext x
       constructor
       · intro hx
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · intro hx
         exact hx.2
     rw [hheq]
-    exact (hcont A hA).preimage continuous_subtype_val
+    exact (hcont A hA).preimage continuous_subtypeVal
   obtain ⟨b, hb⟩ := exists_disc_homeo_of_bd N.isClosedDisc_D (hEc.homeoOfEquivCompactToT2 (f := E))
   refine ⟨b, fun r => ?_, fun r => ?_, fun x hx hf hg => ?_⟩
   · have := hb ⟨N.f i r, hfbd r⟩

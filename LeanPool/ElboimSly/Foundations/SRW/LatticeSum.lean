@@ -96,7 +96,7 @@ theorem lattice_sum_finset (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R)
   have hlat : latConst c d = C0 / (1 - q) := by unfold latConst; rw [hC0]
   set N : ℕ := ⌈R⌉₊ with hN
   have hqN : q ^ N ≤ Real.exp (-c * R / 2) := by
-    rw [hq, ← Real.exp_nat_mul]
+    rw [hq, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.2
     have : R ≤ N := Nat.le_ceil R
     nlinarith
@@ -127,7 +127,7 @@ theorem lattice_sum_finset (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R)
             have := pow_le_exp_mul hc d k
             rw [hC0]; linarith
         _ = C0 * q ^ k := by
-            rw [mul_assoc, ← Real.exp_add, hq, ← Real.exp_nat_mul]
+            rw [mul_assoc, ← Real.exp_add, hq, ← Real.exp_natCast_mul]
             congr 2; ring
     · rw [ite_eq_right hk]
       refine le_of_eq (Finset.sum_eq_zero fun v hv => ?_)

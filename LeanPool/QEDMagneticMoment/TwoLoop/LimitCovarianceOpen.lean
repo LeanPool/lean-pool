@@ -57,7 +57,7 @@ def openSpinEquiv :
     (Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4) ≃
       (FV → Fin 4) × (FV → Fin 4) where
   toFun := fun ⟨a0, b1, a1, b2, a2, b3, a3, b4, a4, b0⟩ =>
-    (fun t => ![a0, a1, a2, a3, a4] t.1, fun t => ![b0, b1, b2, b3, b4] t.1)
+    (fun t => ![a0, a1, a2, a3, a4] t.val, fun t => ![b0, b1, b2, b3, b4] t.val)
   invFun p := (p.1 (fv5 0), p.2 (fv5 1), p.1 (fv5 1), p.2 (fv5 2), p.1 (fv5 2), p.2 (fv5 3),
     p.1 (fv5 3), p.2 (fv5 4), p.1 (fv5 4), p.2 (fv5 0))
   left_inv x := by
@@ -154,7 +154,7 @@ theorem sum_ps5_fun {M : Type*} [AddCommMonoid M] (g : (PS → Fin 4) → M) :
       right_inv := fun lor => by
         funext s
         obtain ⟨j, b⟩ := s
-        have hb : b = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp b.2)
+        have hb : b = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp b.isLt)
         subst hb
         rfl }
   exact (e.sum_comp g).symm
@@ -167,20 +167,21 @@ theorem amplitudeNumerator_eq_chain (P : Params) (C : Contraction 1 1 (gauges 5)
     (αOut βIn μ : Fin 1 → Fin 4) (line : Fin 4 → FermionLine C)
     (hfl : ∀ [Fintype (FermionLine C)] (g : FermionLine C → ℂ),
       ∏ f, g f = g (line 0) * g (line 1) * g (line 2) * g (line 3))
-    (hval : (line 0).1 = fv5 1 ∧ (line 1).1 = fv5 2 ∧ (line 2).1 = fv5 3 ∧ (line 3).1 = fv5 4)
+    (hval : (line 0).val = fv5 1 ∧ (line 1).val = fv5 2 ∧ (line 2).val = fv5 3 ∧ (line 3).val =
+        fv5 4)
     (htail : (line 0).tail = fv5 0 ∧ (line 1).tail = fv5 1 ∧ (line 2).tail = fv5 2 ∧
       (line 3).tail = fv5 3)
     (e a b c d : Fin 5)
     (hph : ∀ [Fintype (PhotonLine C)] (h : PS → PS → ℂ),
-      ∏ g : PhotonLine C, h g.1 g.head = h (ps5 a) (ps5 b) * h (ps5 c) (ps5 d))
-    (hout : ∀ (i : Fin 1) (t : FV), C.1.1 (.inl i) = .inr t ↔ t = fv5 4)
-    (hin : ∀ (t : FV) (i : Fin 1), C.1.1 (.inr t) = .inl i ↔ t = fv5 0)
-    (hA : ∀ (j : Fin 1) (s : PS), C.1.2 (.inl j) = .inr s ↔ s = ps5 e) :
+      ∏ g : PhotonLine C, h g.val g.head = h (ps5 a) (ps5 b) * h (ps5 c) (ps5 d))
+    (hout : ∀ (i : Fin 1) (t : FV), C.val.1 (.inl i) = .inr t ↔ t = fv5 4)
+    (hin : ∀ (t : FV) (i : Fin 1), C.val.1 (.inr t) = .inl i ↔ t = fv5 0)
+    (hA : ∀ (j : Fin 1) (s : PS), C.val.2 (.inl j) = .inr s ↔ s = ps5 e) :
     amplitudeNumerator P C φ pIn kIn k αOut βIn μ =
       (I * P.e) ^ 5 * (1 / I) ^ 4 * ∑ l : Fin 5 → Fin 4,
         kron (μ 0) (l e) * pvEta P (l a) (l b) * pvEta P (l c) (l d) *
           openChain (fun t => gamma (l t))
-            (fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i))))
+            (fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i))))
             (αOut 0) (βIn 0) := by
   classical
   obtain ⟨v0, v1, v2, v3⟩ := hval
@@ -189,7 +190,7 @@ theorem amplitudeNumerator_eq_chain (P : Params) (C : Contraction 1 1 (gauges 5)
   simp only [hout, hin, hA, forall_eq, Fin.forall_fin_one]
   simp only [vertexFactor_gauge5, Fin.prod_univ_five, hfl, v0, v1, v2, v3, t0, t1, t2, t3]
   have hph' : ∀ lor : PS → Fin 4, ∏ g : PhotonLine C,
-      (1 / I * ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)) =
+      (1 / I * ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)) =
         pvEta P (lor (ps5 a)) (lor (ps5 b)) * pvEta P (lor (ps5 c)) (lor (ps5 d)) :=
     fun lor => hph (fun x y => pvEta P (lor x) (lor y))
   simp only [hph']
@@ -201,13 +202,13 @@ theorem amplitudeNumerator_eq_chain (P : Params) (C : Contraction 1 1 (gauges 5)
           (I * P.e * gamma (lor (ps5 2)) (α (fv5 2)) (β (fv5 2))) *
           (I * P.e * gamma (lor (ps5 3)) (α (fv5 3)) (β (fv5 3))) *
           (I * P.e * gamma (lor (ps5 4)) (α (fv5 4)) (β (fv5 4))) *
-          (1 / I * electronNumerator (P.mass (φ.1 (fv5 1))) (k (.inl (line 0)))
+          (1 / I * electronNumerator (P.mass (φ.val (fv5 1))) (k (.inl (line 0)))
               (β (fv5 1)) (α (fv5 0)) *
-            (1 / I * electronNumerator (P.mass (φ.1 (fv5 2))) (k (.inl (line 1)))
+            (1 / I * electronNumerator (P.mass (φ.val (fv5 2))) (k (.inl (line 1)))
               (β (fv5 2)) (α (fv5 1))) *
-            (1 / I * electronNumerator (P.mass (φ.1 (fv5 3))) (k (.inl (line 2)))
+            (1 / I * electronNumerator (P.mass (φ.val (fv5 3))) (k (.inl (line 2)))
               (β (fv5 3)) (α (fv5 2))) *
-            (1 / I * electronNumerator (P.mass (φ.1 (fv5 4))) (k (.inl (line 3)))
+            (1 / I * electronNumerator (P.mass (φ.val (fv5 4))) (k (.inl (line 3)))
               (β (fv5 4)) (α (fv5 3)))) *
           (pvEta P (lor (ps5 a)) (lor (ps5 b)) * pvEta P (lor (ps5 c)) (lor (ps5 d)))) =
       ((if lor (ps5 e) = μ 0 then (1 : ℂ) else 0) * ((I * P.e) ^ 5 * (1 / I) ^ 4 *
@@ -218,13 +219,13 @@ theorem amplitudeNumerator_eq_chain (P : Params) (C : Contraction 1 1 (gauges 5)
             (fun t => gamma (lor (ps5 t))) 2 (α (fv5 2)) (β (fv5 2)) *
             (fun t => gamma (lor (ps5 t))) 3 (α (fv5 3)) (β (fv5 3)) *
             (fun t => gamma (lor (ps5 t))) 4 (α (fv5 4)) (β (fv5 4)) *
-            ((fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i)))) 0
+            ((fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i)))) 0
                 (β (fv5 1)) (α (fv5 0)) *
-              (fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i)))) 1
+              (fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i)))) 1
                 (β (fv5 2)) (α (fv5 1)) *
-              (fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i)))) 2
+              (fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i)))) 2
                 (β (fv5 3)) (α (fv5 2)) *
-              (fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i)))) 3
+              (fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i)))) 3
                 (β (fv5 4)) (α (fv5 3))))) := by
     intro lor α β
     simp only [v0, v1, v2, v3]
@@ -235,7 +236,7 @@ theorem amplitudeNumerator_eq_chain (P : Params) (C : Contraction 1 1 (gauges 5)
   refine Finset.sum_congr rfl fun l _ => ?_
   simp only [ps5]
   rw [openSpinSum (fun t => gamma (l t))
-    (fun i => electronNumerator (P.mass (φ.1 (line i).1)) (k (.inl (line i))))]
+    (fun i => electronNumerator (P.mass (φ.val (line i).val)) (k (.inl (line i))))]
   by_cases h : l e = μ 0 <;> simp only [h, kron, ite_true, ite_false] <;> ring
 
 
@@ -359,14 +360,16 @@ theorem classNumeratorE_eq_chainNum {c : Class5} (π : Equiv.Perm (Fin 5))
     (line : Fin 4 → FermionLine c.rep)
     (hfl : ∀ [Fintype (FermionLine c.rep)] (g : FermionLine c.rep → ℂ),
       ∏ f, g f = g (line 0) * g (line 1) * g (line 2) * g (line 3))
-    (hval : (line 0).1 = fv5 1 ∧ (line 1).1 = fv5 2 ∧ (line 2).1 = fv5 3 ∧ (line 3).1 = fv5 4)
+    (hval : (line 0).val = fv5 1 ∧ (line 1).val = fv5 2 ∧ (line 2).val = fv5 3 ∧ (line 3).val =
+        fv5 4)
     (htail : (line 0).tail = fv5 0 ∧ (line 1).tail = fv5 1 ∧ (line 2).tail = fv5 2 ∧
       (line 3).tail = fv5 3)
     (hph : ∀ [Fintype (PhotonLine c.rep)] (h : PS → PS → ℂ),
-      ∏ g : PhotonLine c.rep, h g.1 g.head = h (ps5 (π 1)) (ps5 (π 2)) * h (ps5 (π 3)) (ps5 (π 4)))
-    (hout : ∀ (i : Fin 1) (t : FV), c.rep.1.1 (.inl i) = .inr t ↔ t = fv5 4)
-    (hin : ∀ (t : FV) (i : Fin 1), c.rep.1.1 (.inr t) = .inl i ↔ t = fv5 0)
-    (hA : ∀ (j : Fin 1) (s : PS), c.rep.1.2 (.inl j) = .inr s ↔ s = ps5 (π 0))
+      ∏ g : PhotonLine c.rep, h g.val g.head = h (ps5 (π 1)) (ps5 (π 2)) *
+          h (ps5 (π 3)) (ps5 (π 4)))
+    (hout : ∀ (i : Fin 1) (t : FV), c.rep.val.1 (.inl i) = .inr t ↔ t = fv5 4)
+    (hin : ∀ (t : FV) (i : Fin 1), c.rep.val.1 (.inr t) = .inl i ↔ t = fv5 0)
+    (hA : ∀ (j : Fin 1) (s : PS), c.rep.val.2 (.inl j) = .inr s ↔ s = ps5 (π 0))
     (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut βIn μ : Fin 1 → Fin 4)
     (ℓ : Fin 2 → Fin 4 → ℝ) :
     classNumeratorE c P pOut pIn kIn αOut βIn μ ℓ = (I * P.e) ^ 5 * (1 / I) ^ 4 *
@@ -458,7 +461,7 @@ theorem chain_L (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut βI
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_L g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_L (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_L (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 
@@ -478,7 +481,7 @@ theorem chain_X (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut βI
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_X g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_X (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_X (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 
@@ -498,7 +501,7 @@ theorem chain_Cp (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut β
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_Cp g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_Cp (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_Cp (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 
@@ -518,7 +521,7 @@ theorem chain_Cm (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut β
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_Cm g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_Cm (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_Cm (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 
@@ -538,7 +541,7 @@ theorem chain_Sp (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut β
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_Sp g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_Sp (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_Sp (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 
@@ -558,7 +561,7 @@ theorem chain_Sm (P : Params) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut β
   · intro inst g
     exact prod_eq_any_fintype inst (prod_fermionLine_Sm g)
   · intro inst h
-    exact (prod_eq_any_fintype inst (prod_photonLine_Sm (fun g => h g.1 g.head))).trans <| by
+    exact (prod_eq_any_fintype inst (prod_photonLine_Sm (fun g => h g.val g.head))).trans <| by
       rw [hhead.1, hhead.2]
       rfl
 

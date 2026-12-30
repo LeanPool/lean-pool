@@ -31,58 +31,39 @@ positive measurable subevent carrying all actual north and east boundary hits on
 sample. The height is fixed before the coordinate is selected. This is the boundary selection
 in Appendix A, (A.9), of arXiv:1510.00860v1, supporting Theorem A.4(b) of arXiv:1908.09040v3. -/
 theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
-    {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω)
-    (B : Lattice → Lattice → Ω → ℝ)
-    (hBmeas : ∀ x y, Measurable (B x y))
-    (hEscape : ∀ᵐ ω ∂P, ∀ x : Lattice,
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (B : Lattice → Lattice → Ω → ℝ)
+    (hBmeas : ∀ x y, Measurable (B x y)) (hEscape : ∀ᵐ ω ∂P, ∀ x : Lattice,
       Tendsto (fun n => (rightmostCocyclePath (fun y z => B y z ω) x n).1) atTop atTop ∧
       Tendsto (fun n => (rightmostCocyclePath (fun y z => B y z ω) x n).2) atTop atTop)
     (m ell M2 : ℕ) (hm : 0 < m) (hmell : m < ell) (hTop : ell < M2)
     (E : Set Ω) (hEmeas : MeasurableSet E) (hEpos : 0 < P E)
-    (hGeometry : ∀ ω ∈ E,
-      (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
+    (hGeometry : ∀ ω ∈ E, (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
         rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) s) ∧
       (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) r ≠
         rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) s) ∧
       rightmostCocycleSuccessor (fun x y => B x y ω) 0 = (1, 0) ∧
-      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (ell : ℤ)) =
-        (1, (ell : ℤ))) :
-    ∃ M1 : ℕ, 0 < M1 ∧ ∃ A : Set Ω, MeasurableSet A ∧ 0 < P A ∧ A ⊆ E ∧
-      ∀ ω ∈ A,
-        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2) =
-          ((M1 : ℤ), (M2 : ℤ)) ∧
-        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2 - 1) =
-          ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
-        ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ),
-          0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) nM =
-            (a2, (M2 : ℤ)) ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nU =
-            (a1, (M2 : ℤ)) ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nEast =
-            ((M1 : ℤ), H) := by
+      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (ell : ℤ)) = (1, (ell : ℤ))) :
+    ∃ M1 : ℕ, 0 < M1 ∧ ∃ A : Set Ω, MeasurableSet A ∧ 0 < P A ∧ A ⊆ E ∧ ∀ ω ∈ A,
+        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
+        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2 - 1) = ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
+        ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ), 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nEast = ((M1 : ℤ), H) := by
   classical
   -- Define events by the finite boundary-hit positions of the three rays.
-  let ray (ω : Ω) (x : Lattice) (n : ℕ) :=
-    rightmostCocyclePath (fun y z => B y z ω) x n
+  let ray (ω : Ω) (x : Lattice) (n : ℕ) := rightmostCocyclePath (fun y z => B y z ω) x n
   have hRayMeas (x : Lattice) (n : ℕ) : Measurable (fun ω => ray ω x n) := by
     exact measurable_rightmostCocyclePath B hBmeas x n
   -- At fixed positions, all three hit conditions are imposed on the same sample.
-  let A (M1 : ℕ) : Set Ω := E ∩ {ω |
-    0 < M1 ∧
-    ray ω 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
+  let A (M1 : ℕ) : Set Ω := E ∩ {ω | 0 < M1 ∧ ray ω 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
     ray ω 0 (M1 + M2 - 1) = ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
-    ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ),
-      0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-      ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
-      ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+    ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ), 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
+      ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧ ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
       ray ω (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)}
-  have hWitnessMeas (M1 : ℕ) (a1 a2 H : ℤ) (nM nU nEast : ℕ) :
-      MeasurableSet {ω : Ω |
+  have hWitnessMeas (M1 : ℕ) (a1 a2 H : ℤ) (nM nU nEast : ℕ) : MeasurableSet {ω : Ω |
         0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
-        ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧ ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
         ray ω (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)} := by
     by_cases hc : 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H
     · have h1 : MeasurableSet {ω : Ω | ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ))} :=
@@ -93,10 +74,8 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
         measurableSet_eq_fun (hRayMeas (0, (ell : ℤ)) nEast) measurable_const
       simpa only [hc.1, hc.2.1, hc.2.2.1, hc.2.2.2, true_and, Set.ofPred_and] using h1.inter
         (h2.inter h3)
-    · have he : {ω : Ω |
-        0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
-        ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+    · have he : {ω : Ω | 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
+        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧ ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
         ray ω (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)} = ∅ := by
         ext ω
         simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
@@ -108,8 +87,7 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
   have hAmeas (M1 : ℕ) : MeasurableSet (A M1) := by
     have hw : MeasurableSet {ω : Ω | ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ),
         0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
-        ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+        ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧ ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
         ray ω (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)} := by
       simp only [Set.ofPred_exists]
       exact MeasurableSet.iUnion fun a1 => MeasurableSet.iUnion fun a2 =>
@@ -121,11 +99,9 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
         measurableSet_eq_fun (hRayMeas 0 (M1 + M2)) measurable_const
       have h2 : MeasurableSet {ω : Ω | ray ω 0 (M1 + M2 - 1) = ((M1 : ℤ), ((M2 : ℤ) - 1))} :=
         measurableSet_eq_fun (hRayMeas 0 (M1 + M2 - 1)) measurable_const
-      have h : MeasurableSet {ω : Ω |
-          0 < M1 ∧ ray ω 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
+      have h : MeasurableSet {ω : Ω | 0 < M1 ∧ ray ω 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
           ray ω 0 (M1 + M2 - 1) = ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
-          ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ),
-            0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
+          ∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ), 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
             ray ω (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
             ray ω (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
             ray ω (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)} := by
@@ -139,8 +115,7 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
       rw [he]
       exact MeasurableSet.empty
   -- Coordinate escape gives finite boundary-hit positions for every sample in E.
-  have hCover : {ω : Ω | ∀ x : Lattice,
-      Tendsto (fun n => (ray ω x n).1) atTop atTop ∧
+  have hCover : {ω : Ω | ∀ x : Lattice, Tendsto (fun n => (ray ω x n).1) atTop atTop ∧
       Tendsto (fun n => (ray ω x n).2) atTop atTop} ∩ E ⊆ ⋃ M1 : ℕ, A M1 := by
     intro ω hω
     obtain ⟨hEsc, hωE⟩ := hω
@@ -151,8 +126,7 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
       simpa only [ray, rightmostCocyclePath, Function.iterate_succ_apply'] using
         rightmostCocycleSuccessor_step C (ray ω x n)
     -- The successor rule gives a diagonal level and monotone coordinates.
-    have hLevel (x : Lattice) (n : ℕ) :
-        (ray ω x n).1 + (ray ω x n).2 = x.1 + x.2 + (n : ℤ) := by
+    have hLevel (x : Lattice) (n : ℕ) : (ray ω x n).1 + (ray ω x n).2 = x.1 + x.2 + (n : ℤ) := by
       induction n with
       | zero => simp [ray, rightmostCocyclePath]
       | succ n ih =>
@@ -250,16 +224,14 @@ theorem exists_positive_three_ray_boundary_event_of_coordinate_escape
       hUpos, hOrder.2.2.2.1, hOrder.2.2.2.2, hH, hMHit, hUHit, hEastHit⟩
     simpa only [hIndex] using hLHit
   -- Almost-sure escape preserves the positive measure of E.
-  have hInter : P ({ω : Ω | ∀ x : Lattice,
-      Tendsto (fun n => (ray ω x n).1) atTop atTop ∧
+  have hInter : P ({ω : Ω | ∀ x : Lattice, Tendsto (fun n => (ray ω x n).1) atTop atTop ∧
       Tendsto (fun n => (ray ω x n).2) atTop atTop} ∩ E) = P E := by
     apply Measure.measure_inter_eq_of_ae
     exact hEscape
   have hUnionPos : 0 < P (⋃ M1 : ℕ, A M1) := by
     rw [← hInter] at hEpos
     exact lt_of_lt_of_le hEpos (measure_mono hCover)
-  obtain ⟨M1, hPositive⟩ :=
-    exists_measure_pos_of_not_measure_iUnion_null (ne_of_gt hUnionPos)
+  obtain ⟨M1, hPositive⟩ := exists_measure_pos_of_not_measure_iUnion_null (ne_of_gt hUnionPos)
   -- Choose a sample from the selected event and return its full witness.
   obtain ⟨ω, hω⟩ := nonempty_of_measure_ne_zero (ne_of_gt hPositive)
   refine ⟨M1, hω.2.1, A M1, hAmeas M1, hPositive, ?_, ?_⟩

@@ -187,7 +187,7 @@ theorem encard_inter_residueDisk_le (hsep : IsUnit (xQ - a))
   have hpar : ∀ P ∈ D, ∃ z, ∃ hz : z ∈ maximalIdeal O,
       diskPointGeneric C.f hb hfa h2 hz = P := fun P hP ↦ by
     obtain ⟨z, hz⟩ := diskPointGeneric_surjective hb hfa h2 (mem_residueDisk.mp hP.2)
-    exact ⟨z.1, z.2, hz⟩
+    exact ⟨z.val, z.property, hz⟩
   choose! ζ hζm hζP using hpar
   -- the `K₀`-coordinates of the points
   have hrat' : ∀ P ∈ D, ∃ x₀ y₀ : K₀,

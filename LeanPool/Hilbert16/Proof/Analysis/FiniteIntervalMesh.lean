@@ -40,7 +40,7 @@ theorem finiteIntervalMesh (a b t₀ r : ℝ) (hab : a ≤ b)
       (∀ i : Fin N, τ i.succ - τ i.castSucc < r) := by
   classical
   obtain ⟨S, hS⟩ := isCompact_Icc.elim_finite_subcover
-    (fun c : Icc a b ↦ Ioo (c.1 - r / 2) (c.1 + r / 2))
+    (fun c : Icc a b ↦ Ioo (c.val - r / 2) (c.val + r / 2))
     (fun _ ↦ isOpen_Ioo) (by
       intro x hx
       exact mem_iUnion.mpr ⟨⟨x, hx⟩, by constructor <;> dsimp <;> linarith⟩)
@@ -55,15 +55,15 @@ theorem finiteIntervalMesh (a b t₀ r : ℝ) (hab : a ≤ b)
     · exact ⟨le_rfl, hab⟩
     · exact ⟨hab, le_rfl⟩
     · exact ht₀
-    · exact c.2
+    · exact c.property
   have hcard : T.card = (T.card - 1) + 1 := by
     have := Finset.card_pos.mpr (show T.Nonempty from ⟨a, ha⟩)
     omega
   let N := T.card - 1
   let e : Fin (N + 1) ≃o T := T.orderIsoOfFin hcard
-  let τ : Fin (N + 1) → ℝ := fun i ↦ (e i).1
+  let τ : Fin (N + 1) → ℝ := fun i ↦ (e i).val
   have hmono : StrictMono τ := fun i j hij ↦ e.strictMono hij
-  have hmem (i) : τ i ∈ Icc a b := hT _ (e i).2
+  have hmem (i) : τ i ∈ Icc a b := hT _ (e i).property
   have hinv (x) (hx : x ∈ T) : τ (e.symm ⟨x, hx⟩) = x :=
     congrArg Subtype.val (e.apply_symm_apply ⟨x, hx⟩)
   refine ⟨N, τ, e.symm ⟨t₀, ht⟩, hmono, ?_, ?_, hinv t₀ ht, hmem, ?_⟩
@@ -79,21 +79,21 @@ theorem finiteIntervalMesh (a b t₀ r : ℝ) (hab : a ≤ b)
         by linarith [(hmem i.castSucc).2, (hmem i.succ).2]⟩
     obtain ⟨c, hc⟩ := mem_iUnion.mp (hS hmid)
     obtain ⟨hcS, hdist⟩ := mem_iUnion.mp hc
-    have hcT : c.1 ∈ T := by
+    have hcT : c.val ∈ T := by
       simp only [T, Finset.mem_insert]
       exact Or.inr (Or.inr (Or.inr (Finset.mem_image.mpr ⟨c, hcS, rfl⟩)))
-    have hleft : τ i.castSucc < τ (e.symm ⟨c.1, hcT⟩) := by
+    have hleft : τ i.castSucc < τ (e.symm ⟨c.val, hcT⟩) := by
       rw [hinv]
       have := hdist.2
       linarith
-    have hright : τ (e.symm ⟨c.1, hcT⟩) < τ i.succ := by
+    have hright : τ (e.symm ⟨c.val, hcT⟩) < τ i.succ := by
       rw [hinv]
       have := hdist.1
       linarith
     have hl := hmono.lt_iff_lt.mp hleft
     have hr' := hmono.lt_iff_lt.mp hright
-    have : i.castSucc.val < (e.symm ⟨c.1, hcT⟩).val := hl
-    have : (e.symm ⟨c.1, hcT⟩).val < i.succ.val := hr'
+    have : i.castSucc.val < (e.symm ⟨c.val, hcT⟩).val := hl
+    have : (e.symm ⟨c.val, hcT⟩).val < i.succ.val := hr'
     simp only [Fin.val_castSucc, Fin.val_succ] at *
     omega
 

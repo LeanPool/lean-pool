@@ -187,11 +187,11 @@ theorem planar (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (T 
   obtain ⟨S, hS, hSc, hS1, hS2⟩ := exists_dirs (T := T) hr.asym
   obtain ⟨R, hR, hRc, hR1, _⟩ := exists_reps (T := T) T.D subset_rfl fun d hd => rho_mem hd
   let K := LinearMap.ker (flow S (I.erase v0))
-  have hcyc : ∀ g : K, Cyc (wt S g.1) := fun g => cyc_flow hr hS (LinearMap.mem_ker.1 g.2)
+  have hcyc : ∀ g : K, Cyc (wt S g.val) := fun g => cyc_flow hr hS (LinearMap.mem_ker.1 g.property)
   let φ : K →ₗ[ℚ] (Pt → ℚ) := ((windL O.p).comp (wt S)).comp K.subtype
-  have hφ : ∀ g : K, φ g = wind O.p (wt S g.1) := fun g => rfl
+  have hφ : ∀ g : K, φ g = wind O.p (wt S g.val) := fun g => rfl
   -- the values on the triangles
-  have h1 : ∀ r : R, ∃ ψ : K →ₗ[ℚ] ℚ, ∀ g, ∀ᶠ y in Al ⊓ 𝓟 (T.op r.1), φ g y = ψ g := by
+  have h1 : ∀ r : R, ∃ ψ : K →ₗ[ℚ] ℚ, ∀ g, ∀ᶠ y in Al ⊓ 𝓟 (T.op r.val), φ g y = ψ g := by
     rintro ⟨r, hr'⟩
     have hrD := hR hr'
     have : (Al ⊓ 𝓟 (T.op r)).NeBot := by
@@ -204,7 +204,7 @@ theorem planar (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (T 
     exact ⟨t, eventually_inf_principal.2 ht⟩
   choose ψ hψ using h1
   -- the values beside the polygons
-  have h2 : ∀ l : (I.image f).erase (f v0), ∃ v ∈ I, f v = l.1 := by
+  have h2 : ∀ l : (I.image f).erase (f v0), ∃ v ∈ I, f v = l.val := by
     rintro ⟨l, hl⟩
     exact Finset.mem_image.1 (Finset.mem_erase.1 hl).2
   choose w hwI hw using h2
@@ -264,8 +264,8 @@ theorem planar (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (T 
   refine hg0 (Subtype.ext (funext fun e => ?_))
   obtain ⟨⟨x, y⟩, he⟩ := e
   have h4 := hv x y
-  have h5 : wt S g.1 y x = 0 := dite_eq_right (hS2 _ he)
-  have h6 : wt S g.1 x y = g.1 ⟨(x, y), he⟩ := dite_eq_left he
+  have h5 : wt S g.val y x = 0 := dite_eq_right (hS2 _ he)
+  have h6 : wt S g.val x y = g.val ⟨(x, y), he⟩ := dite_eq_left he
   rw [net, h5, h6, sub_zero] at h4
   exact h4
 

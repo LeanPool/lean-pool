@@ -340,29 +340,29 @@ theorem exists_gammaTriple_of_mem_gammaSet_cqc {γ : ℝ}
       (isClosed_singleton.preimage L.continuous)
   -- Step 4: the restrictions form a γ-triple.
   let P : Setting → K_sub →L[ℂ] K_sub := fun x ↦
-    { toFun := fun v ↦ ⟨A x v.1, hA_inv x v.1 v.2⟩
-      map_add' := fun u v ↦ Subtype.ext ((A x).map_add u.1 v.1)
-      map_smul' := fun c v ↦ Subtype.ext ((A x).map_smul c v.1)
-      cont := ((A x).continuous.comp continuous_subtype_val).subtype_mk _ }
+    { toFun := fun v ↦ ⟨A x v.val, hA_inv x v.val v.property⟩
+      map_add' := fun u v ↦ Subtype.ext ((A x).map_add u.val v.val)
+      map_smul' := fun c v ↦ Subtype.ext ((A x).map_smul c v.val)
+      cont := ((A x).continuous.comp continuous_subtypeVal).subtype_mk _ }
   have hP_apply : ∀ x (v : K_sub), (P x v : H) = A x v := fun _ _ => rfl
   refine ⟨K_sub, inferInstance, inferInstance, inferInstance, hnt, P, ?_, ?_, ?_⟩
   · intro x
     rw [IsSelfAdjoint, ContinuousLinearMap.star_eq_adjoint]
     ext1 v; apply ext_inner_left ℂ; intro u
     rw [ContinuousLinearMap.adjoint_inner_right]
-    exact inner_selfAdjoint_left (hAsa x) u.1 v.1
+    exact inner_selfAdjoint_left (hAsa x) u.val v.val
   · intro x
     ext1 v
     apply Subtype.ext
-    have h := congrArg (fun S : H →L[ℂ] H => S v.1) (weightedOp_cubic hE x)
+    have h := congrArg (fun S : H →L[ℂ] H => S v.val) (weightedOp_cubic hE x)
     simp only [mul_apply_eq_comp, sub_apply,
       zero_apply] at h ⊢
     simpa [hP_apply, hAdef] using h
   · ext1 v; apply Subtype.ext
-    have hSv : (∑ x, A x v.1) = (γ : ℂ) • v.1 := by
+    have hSv : (∑ x, A x v.val) = (γ : ℂ) • v.val := by
       rw [← sum_apply]
-      exact sub_eq_zero.mp (hL_ker v.1 v.2)
-    have hlhs : ((∑ x, P x) v).1 = ∑ x, A x v.1 := by
+      exact sub_eq_zero.mp (hL_ker v.val v.property)
+    have hlhs : ((∑ x, P x) v).val = ∑ x, A x v.val := by
       rw [Fin.sum_univ_three, Fin.sum_univ_three]; rfl
     exact hlhs.trans hSv
 

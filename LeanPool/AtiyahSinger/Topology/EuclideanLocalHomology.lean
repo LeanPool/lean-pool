@@ -109,7 +109,7 @@ def euclideanLocalSuspensionBoundaryIso (k : ℕ) :
 def euclideanLocalSuspensionInclusion :
     C(euclideanPuncturedHalfSpace E 1, {z : ℝ × E | z ≠ 0}) :=
   ⟨fun z ↦ ⟨z.val, euclideanPuncturedHalfSpace_subset E 1 z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 omit [NormedSpace ℝ E] in
 /-- This actual inclusion is open, as needed for the original excision map. -/
@@ -121,7 +121,7 @@ theorem isOpenEmbedding_euclideanLocalSuspensionInclusion :
 
 /-- Projection to the transverse vector identifies the upper pair with the smaller local pair. -/
 def euclideanLocalSuspensionProjection : C(euclideanPuncturedHalfSpace E 1, E) :=
-  ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩
+  ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩
 
 omit [NormedSpace ℝ E] in
 /-- On the intersection of the two half-axis complements, the transverse vector is nonzero. -/
@@ -150,7 +150,7 @@ theorem isIso_euclideanLocalSuspensionExcision (k : ℕ) :
   let B : Set P := (Subtype.val : P → ℝ × E) ⁻¹' euclideanPuncturedHalfSpace E (-1)
   let f := euclideanLocalSuspensionInclusion E
   have hB : IsOpen B := (isOpen_euclideanPuncturedHalfSpace E (-1)).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
   have hrange : Bᶜ ⊆ Set.range f := by
     intro z hz
     have hy : z.val.2 = 0 := by
@@ -222,7 +222,7 @@ theorem isIso_euclideanLocalSuspensionProjection (k : ℕ) :
     rw [h]
   let fA : C(A, {y : E | y ≠ 0}) :=
     ⟨fun z ↦ ⟨f z.val, euclideanLocalSuspensionProjection_mapsTo E z.property⟩,
-      (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let gA : C({y : E | y ≠ 0}, A) :=
     ⟨fun y ↦ ⟨g y.val, Or.inr y.property⟩, by fun_prop⟩
   have hgfA : (gA.comp fA).Homotopic (ContinuousMap.id A) := by

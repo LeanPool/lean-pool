@@ -238,7 +238,6 @@ private def endEquiv (ι : Type*) [Fintype ι] [DecidableEq ι] :
   AlgEquiv.ofLinearEquiv
     ((Matrix.toLinAlgEquiv' : Matrix ι ι ℝ ≃ₐ[ℝ] _).toLinearEquiv.trans
       LinearMap.toContinuousLinearMap)
-    (by ext v i; simp)
     (by intro A B; ext v i; simp [Matrix.toLinAlgEquiv'_apply, Matrix.mulVec_mulVec])
 
 private lemma end_inverse {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℝ)

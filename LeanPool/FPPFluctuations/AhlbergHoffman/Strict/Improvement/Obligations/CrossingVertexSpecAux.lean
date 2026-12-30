@@ -32,11 +32,11 @@ theorem parameter_nominal (c : RoadCopy Λ) (t : ℝ) :
 
 /-- Only finitely many integer occurrences have clocks in a bounded window. -/
 theorem finite_window (p : ParametrizedWalk) (t R : ℝ) :
-    {k : ℤ | |p.1.2 k - t| ≤ R}.Finite := by
-  apply (p.2.2.2.2.2.1 (t - R) (t + R)).subset
+    {k : ℤ | |p.val.2 k - t| ≤ R}.Finite := by
+  apply (p.property.2.2.2.2.1 (t - R) (t + R)).subset
   intro k hk
-  have h := abs_le.mp (show |p.1.2 k - t| ≤ R from hk)
-  have hm := p.2.2.1 (show (k : ℝ) ≤ ((k + 1 : ℤ) : ℝ) by norm_num)
+  have h := abs_le.mp (show |p.val.2 k - t| ≤ R from hk)
+  have hm := p.property.2.1 (show (k : ℝ) ≤ ((k + 1 : ℤ) : ℝ) by norm_num)
   push_cast at hm
   exact ⟨by linarith only [h.2], by linarith only [h.1, hm]⟩
 
@@ -44,22 +44,22 @@ theorem finite_window (p : ParametrizedWalk) (t R : ℝ) :
 theorem canonical_spec {P : MeasureTheory.Measure Config} [MeasureTheory.IsProbabilityMeasure P]
     (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o : Plane) (x : World π.U Λ)
     (hex : ∃ kA kB : ℤ,
-      (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-      |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) :
+      (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+      |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) :
     ∃ kA kB : ℤ,
       crossingVertex π cA cB o x = some (kA, kB) ∧
-      (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-      |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
+      (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+      |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
   classical
   let pA := copyWalk π cA x
   let pB := copyWalk π cB x
   let tA := copyParameterAt g n cA o
   let tB := copyParameterAt g n cB o
   let R := 6 * ((g.s : ℝ) / 1000)
-  let okB : ℤ → ℤ → Prop := fun a b => pB.1.1 b = pA.1.1 a ∧ |pB.1.2 b - tB| ≤ R
-  let okA : ℤ → Prop := fun a => |pA.1.2 a - tA| ≤ R ∧ ∃ b, okB a b
+  let okB : ℤ → ℤ → Prop := fun a b => pB.val.1 b = pA.val.1 a ∧ |pB.val.2 b - tB| ≤ R
+  let okA : ℤ → Prop := fun a => |pA.val.2 a - tA| ≤ R ∧ ∃ b, okB a b
   have hA : ∃ a, okA a := by
     obtain ⟨a, b, he, ha, hb⟩ := hex
     exact ⟨a, ha, b, he, hb⟩

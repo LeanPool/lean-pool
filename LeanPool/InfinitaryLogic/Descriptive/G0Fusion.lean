@@ -85,7 +85,7 @@ private theorem restr_succ (n : ℕ) (x : ℕ → Bool) :
 
 private theorem restr_eq_restr_of_mem_cylinder {x y : ℕ → Bool} {N : ℕ}
     (h : y ∈ PiNat.cylinder x N) : restr N y = restr N x :=
-  funext fun j => PiNat.mem_cylinder_iff.mp h j j.2
+  funext fun j => PiNat.mem_cylinder_iff.mp h j j.isLt
 
 /-- The canonical word `m` as a level-`n` vertex (positions beyond the word read `false`). -/
 private def cvert (m n : ℕ) : Fin n → Bool := fun j => (canonicalWord m).getD j false

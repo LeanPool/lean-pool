@@ -38,31 +38,35 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
   let γ := (algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom
   let φ {C} (y : killingPlaces z q C) : finiteSubring z y →+* C :=
     .liftOfSurjective _ (rangeRestrict_surjective _) ⟨.domRestrict (snd ..) _, fun v k ↦
-    placeGraph_unique v.2 (y.2 _ ((ker_algebraMap_residueField _).le congr($k.1)))⟩
-  have hφ {C y} v : @φ C y ⟨_, v, rfl⟩ = v.1.2 := liftOfSurjective_comp_apply ..
-  let ς {J} B : (placesFiniteOn z J B.1).toFunctor ⟶ reprBy (quotientFunctor J γ B) :=
-    ⟨fun C ↦ ↾fun x ↦ ⟨ofHom (lift _ ((φ _).comp (B.1.inclusion x.2.2)) (map_le_of_le_comap (K :=
-    ker _) fun a ↦ (hφ ⟨_, baseRingMap_mem_placeGraph a⟩).trans ∘ x.2.1 a))⟩, by
-    intros; ext x; congrm ⟨?_⟩; ext ⟨_, h⟩; obtain ⟨v, rfl⟩ := x.2.2 h
-    exact hφ ⟨(_, _), placeGraph_map (hφ v ▸ v.2)⟩⟩
+    placeGraph_unique v.property (y.property _ ((ker_algebraMap_residueField _).le
+        congr($(k).val)))⟩
+  have hφ {C y} v : @φ C y ⟨_, v, rfl⟩ = v.val.2 := liftOfSurjective_comp_apply ..
+  let ς {J} B : (placesFiniteOn z J B.val).toFunctor ⟶ reprBy (quotientFunctor J γ B) :=
+    ⟨fun C ↦ ↾fun x ↦
+        ⟨ofHom (lift _ ((φ _).comp (B.val.inclusion x.property.2)) (map_le_of_le_comap (K :=
+    ker _) fun a ↦ (hφ ⟨_, baseRingMap_mem_placeGraph a⟩).trans ∘ x.property.1 a))⟩, by
+    intros; ext x; congrm ⟨?_⟩; ext ⟨_, h⟩; obtain ⟨v, rfl⟩ := x.property.2 h
+    exact hφ ⟨(_, _), placeGraph_map (hφ v ▸ v.property)⟩⟩
   let σ {J} B : ((placesFiniteOn ..).whisker testIncl).toFunctor ⟶ _ := mapOnTests (@ς J B)
   have G J [p : IsPrime J] B : IsAcyclicOver (@σ J B) ⟨ZMod ℓ⟩ := by
-    have a : Antitone (placesFiniteOn z J ·.1 : aicSubrings γ → _) := antitone_const.inf (by tauto)
+    have a : Antitone (placesFiniteOn z J ·.val : aicSubrings γ → _) :=
+        antitone_const.inf (by tauto)
     have hκ n {B B'} l x : (HV.antitoneFamily a ..).map l (locConstClass (σ B) n x) =
       locConstClass (σ B') n ((_ ⋙ locConstSpec ⟨ZMod
       ℓ⟩).map l x) := map_locConstClass (by intros; erw [← map_comp_apply]; congr 3 with ⟨⟩; rfl) n
     have V B {Λ} : _ ∨
       IsAcyclicOver (σ B) Λ := let π := ofHom (Ideal.Quotient.mk (extendedIdeal J γ B))
       (em' _).imp (exists_split_mayer_vietoris J γ u B)
-        fun n ↦ let j := ResiduePlace.mk ⟨q, _⟩ ⟨_, n⟩ (B.2.1 ⟨·, rfl⟩)
+        fun n ↦ let j := ResiduePlace.mk ⟨q, _⟩ ⟨_, n⟩ (B.property.1 ⟨·, rfl⟩)
         .of_bijective (.quotient (@isTest_of_preValuationRing j.valSubring _ _ _ _)
           ((Ideal.isRadical_iff_pow_one_lt 2 .refl).2 fun x i ↦
           (exists_map_dvd_of_mem_map i).rec fun i ⟨m, k⟩ ↦ (IsAIC.exists_pow_eq 2 i).rec fun c e ↦
           mem_of_dvd _ (by simpa [← e] using k) (mem_map_of_mem _ (p.isRadical ⟨_, e ▸ m⟩)))) <|
-          have c {C x φ} (e : x.1.1 = ⟨⟦j.projRing ≫ φ⟧⟩) : π ≫ @baseRingMap _ _ (ς B) C x = φ := by
+          have c {C x φ} (e : x.val.val = ⟨⟦j.projRing ≫ φ⟧⟩) : π ≫ @baseRingMap _ _ (ς B) C x =
+              φ := by
             ext ⟨_, h⟩; obtain ⟨v, rfl⟩ :=
-              x.2.2 h; exact hφ ⟨_, e.substr (mem_fractionGraph_projRing ..)⟩
-          Equiv.bijective ⟨_, ((placesFiniteOn ..).toFunctor.map ·.1 ⟨⟨_,
+              x.property.2 h; exact hφ ⟨_, e.substr (mem_fractionGraph_projRing ..)⟩
+          Equiv.bijective ⟨_, ((placesFiniteOn ..).toFunctor.map ·.down ⟨⟨_,
             projRing_mem_killingPlaces j π⟩, fun a i ↦ (placeGraph_unique
           (baseRingMap_mem_placeGraph a) (by apply mem_fractionGraph_projRing)).trans
             (mk_ker.ge (mem_map_of_mem _ i)), q.algebraMap_residueField_surjective.forall.2
@@ -70,23 +74,25 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
           (SetCoe.ext (isProperOver_placeSpace.ext_of_jointly_injective (ofHom <| algebraMap _ <|
             Localization.AtPrime <| MaximalSpectrum.asIdeal ·) (eq_zero_of_localization · fun _
             k ↦ · ⟨_, k⟩) fun _ ↦ let y := (placesFiniteOn ..).toFunctor.map _ x
-            (((finiteSubring_total_and_exists_place y.1.2).2 j.valSubring _ y.2.2).elim fun φ e ↦
+            (((finiteSubring_total_and_exists_place y.val.property).2 j.valSubring _
+            y.property.2).elim fun φ e ↦
               .symm (by rwa [← c e, baseRingMap_map] at e)
-          : _ = y.1.1))), fun φ ↦ down_injective (hom_ext (ringHom_ext congr($(c rfl).1)))⟩
+          : _ = y.val.val))), fun φ ↦ down_injective (hom_ext (ringHom_ext congr($(c rfl).hom')))⟩
     have K n := zorn_injective_and_surjective (G :=
-      quotientFunctor .. ⋙ locConstSpec _) (hκ n) @fun c hc ⟨o⟩ ↦ let φ (a : c) := a.1.1
-      have E (x : ↥(iSup φ)) : ∀ᶠ b in atTop, x.1 ∈ φ b :=
-        mem_atTop_sets.2 (.imp (by tauto) ((mem_iSup_of_directed hc.1).1 x.2))
-      ⟨⟨⟨_, le_iSup_of_le o o.1.2.1, ⟨fun P ↦
+      quotientFunctor .. ⋙ locConstSpec _) (hκ n) @fun c hc ⟨o⟩ ↦ let φ (a : c) := a.val.val
+      have E (x : ↥(iSup φ)) : ∀ᶠ b in atTop, x.val ∈ φ b :=
+        mem_atTop_sets.2 (.imp (by tauto) ((mem_iSup_of_directed hc.directed).1 x.property))
+      ⟨⟨⟨_, le_iSup_of_le o o.val.property.1, ⟨fun P ↦
       (P.coeffs.eventually_all.2 fun y _ ↦ E y).exists.rec fun b k ↦
-        b.1.2.2.exists_root_of_coeffs_subset_range (f := inclusion (le_iSup φ b)) (⟨⟨_, k · ·⟩,
+        b.val.property.2.exists_root_of_coeffs_subset_range (f := inclusion (le_iSup φ b)) (⟨⟨_,
+            k · ·⟩,
         rfl⟩)⟩⟩, .mk (⟨⟨le_iSup φ ·⟩⟩)⟩, isFilteredColimit_locConstSpec (c :=
         (quotientFunctor ..).mapCocone _)
         (Quot.ind (E · |>.exists.imp fun _ ↦ (⟨⟦⟨_, ·⟩⟧, rfl⟩))) (by
       rintro j ⟨⟩ k
       obtain ⟨o, i, f, e⟩ := exists_map_dvd_of_mem_map (eq_zero_iff_mem.1 k)
       exact ((E f).and (mem_atTop j)).exists.imp fun b ⟨h, l⟩ ↦ ⟨l.hom, eq_zero_iff_mem.2
-        (mem_of_dvd _ ⟨⟨_, h⟩, by congrm ⟨$e.1, _⟩⟩ (mem_map_of_mem _ i))⟩),
+        (mem_of_dvd _ ⟨⟨_, h⟩, by congrm ⟨$(e).val, _⟩⟩ (mem_map_of_mem _ i))⟩),
         (isProperOver_placeSpace.isCohomContinuous.of_isRelAffine
       (isRelAffine_killingPlaces _)).isFilteredColimit_antitoneFamily a (fun _ ↦
         isRelAffine_placesFiniteOn) (by simp [placesFiniteOn, forall_and]; tauto)⟩
@@ -95,7 +101,7 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
     rintro ⟨B₁, B₂, C, l₁, l₂, k₁, k₂, u, v, _, k, o⟩
     obtain ⟨⟨x₁, e₁⟩, x₂, e₂⟩ := g _ l₁, g _ l₂
     have t := (HV.mayer_vietoris_injective (a l₁.le) (a l₂.le) (.of_affine_cover
-      (isRelAffine_placesFiniteOn (B := cond · B₁.1 B₂.1) |>.preimage (placesFiniteOn ..).ι)
+      (isRelAffine_placesFiniteOn (B := cond · B₁.val B₂.val) |>.preimage (placesFiniteOn ..).ι)
       fun _ ⟨_, i, j⟩ ↦ (v ⟨_, (finiteSubring_total_and_exists_place _).1⟩ j).elim
         (⟨⊤, by tauto, i, ·⟩) (⟨⊥, by tauto, i, ·⟩)) m (T := placesFiniteOn z J C)
       (by ext; simp [placesFiniteOn, u]; tauto)).1
@@ -127,12 +133,12 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
   have S := γ.rangeRestrict_surjective
   let B : aicSubrings γ := ⟨_, le_rfl, .of_surjective S⟩
   have T (C : CommRingCat) (x : (killingPlaces z q).toFunctor.obj C) :
-      x ∈ placesFiniteOn z ⊥ B.1 C := by
+      x ∈ placesFiniteOn z ⊥ B.val C := by
     refine ⟨?_, fun _ ⟨a, e⟩ ↦ ⟨⟨_, baseRingMap_mem_placeGraph a⟩, e⟩⟩
     intro a zero
     have equal : a = 0 := Ideal.mem_bot.1 zero
     rw [equal, map_zero]
-  let locus (I : Ideal A) := (placesFiniteOn z I B.1).whisker testIncl
+  let locus (I : Ideal A) := (placesFiniteOn z I B.val).whisker testIncl
   have below : locus (maximalIdeal A) ≤ locus ⊥ := fun _ x _ ↦ T _ x
   have primeBot : (extendedIdeal ⊥ γ B).IsPrime := by
     rw [extendedIdeal, Ideal.map_bot]
@@ -151,9 +157,9 @@ private lemma closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ] {A : Type} [C
   · ext C x
     constructor
     · rintro ⟨y, rfl⟩
-      exact ⟨y.1.2, (T _ _).2⟩
+      exact ⟨y.val.property, (T _ _).2⟩
     · rintro ⟨closed, -⟩
-      exact ⟨⟨⟨x.1, closed⟩, x.2⟩, rfl⟩
+      exact ⟨⟨⟨x.val, closed⟩, x.property⟩, rfl⟩
   · rw [← homOfLe_ι below, Functor.map_comp]
     exact cohomBelow.comp_iff.2 cohomTop
 
@@ -169,10 +175,10 @@ private lemma placeSpace_closedFibre {ℓ : ℕ} [ThePrime ℓ] {A : Type} [Comm
     (one_mem _)⟩) (fun e i ↦ .of_affine_cover (isRelAffine_killingPlaces <|
     span {cond · e (1 - e)}) fun _ x ↦ (exists_place_of_isLocalRing x).elim
     fun j ⟨_, _, H⟩ ↦ have := H _ _ le_rfl ▸ projRing_mem_killingPlaces j _; by
-      cases @j.prime.2.2 e (1 - e) (by simp [i]) <;>
+      cases @j.prime.isPrime.mem_or_mem' e (1 - e) (by simp [i]) <;>
         [use ⊤; use ⊥] <;> rw [← span_singleton_le_iff_mem] at * <;> tauto) fun q T g ↦ ?_
   have M := isMaximal_iff.2 ⟨q.ne_top_iff_one.1 T, fun J t ↦ by grind [z.absolutely_flat t,
-    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, IsConcreteLE.le_iff]⟩
+    IsIdempotentElem, mul_mem_right, mul_mem_left, J.sub_mem_iff_left, le_iff_mem_imp_mem]⟩
   exact closedFibre_killingPlaces z u q
 
 private abbrev cechClosedFibreMap {A : Type} [CommRing A] [IsLocalRing A]

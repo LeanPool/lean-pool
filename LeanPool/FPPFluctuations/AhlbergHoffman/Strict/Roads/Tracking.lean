@@ -94,15 +94,15 @@ theorem exists_ae_cut_vertices_mem_box {P : Measure Config} [IsProbabilityMeasur
     (R : AdmissibleRoad P n frame d r U) (t : ℝ) :
     letI := U.sampleMeasurable
     ∃ N : ℕ, ∀ᵐ q ∂(P.prod (Measure.infinitePi U.law)),
-      (R.rule q).1.1 ⌊cutParameter (R.rule q) t⌋ ∈ Calibration.vertexBox N ∧
-      (R.rule q).1.1 (⌊cutParameter (R.rule q) t⌋ + 1) ∈ Calibration.vertexBox N := by
+      (R.rule q).val.1 ⌊cutParameter (R.rule q) t⌋ ∈ Calibration.vertexBox N ∧
+      (R.rule q).val.1 (⌊cutParameter (R.rule q) t⌋ + 1) ∈ Calibration.vertexBox N := by
   let := U.sampleMeasurable
   let C := (n : ℝ) * (‖frame.symm.toContinuousLinearMap‖ * |r| + |t| * ‖d‖) + 1
   obtain ⟨N, hN⟩ := exists_nat_ge C
   dsimp only [C] at hN
   refine ⟨N, ?_⟩
   filter_upwards [ae_roadCut_tracking R] with q hq
-  have hp := endpoint_norm_le_of_mem_segment ((R.rule q).2.1 _)
+  have hp := endpoint_norm_le_of_mem_segment ((R.rule q).property.1 _)
     (walkPoint_mem_segment (R.rule q) (cutParameter (R.rule q) t))
   have hx := norm_le_of_tracking frame d r t (hq t)
   change ‖walkPoint (R.rule q) (cutParameter (R.rule q) t)‖ ≤ _ at hx

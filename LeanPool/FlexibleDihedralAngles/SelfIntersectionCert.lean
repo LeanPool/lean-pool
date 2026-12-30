@@ -704,7 +704,7 @@ private lemma modSteffenEdgeData_sixVol_ok :
 
 /-- Every triangular face of $\mathscr{M}$ has affinely independent vertices in $\mathbb{R}^3$. -/
 theorem affineIndependent_face_modSteffen :
-    ∀ t ∈ modSteffenTriangles, AffineIndependent ℝ (fun v : t ↦ modSteffenPos v.1) := by
+    ∀ t ∈ modSteffenTriangles, AffineIndependent ℝ (fun v : t ↦ modSteffenPos v.val) := by
   intro t ht
   obtain ⟨y₁, y₂, y₃, hy12, hy13, hy23, ht_eq⟩ :=
     Finset.card_eq_three.mp (card_eq_three_of_mem_modSteffenTriangles ht)
@@ -733,7 +733,7 @@ theorem affineIndependent_face_modSteffen :
       exact affineIndependent_triple_of_perm hy12 hy13 hy23 (ht_eq.symm.trans htc) h4'
     · have h4' : AffineIndependent ℝ ![modSteffenPos a, modSteffenPos b, modSteffenPos d] := by
         let f : Fin 3 ↪ Fin 4 :=
-          ⟨fun i ↦ match i.1 with | 0 => 0 | 1 => 1 | _ => 3,
+          ⟨fun i ↦ match i.val with | 0 => 0 | 1 => 1 | _ => 3,
             fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all⟩
         have hc : (![modSteffenPos a, modSteffenPos b, modSteffenPos c, modSteffenPos d] ∘ f) =
             ![modSteffenPos a, modSteffenPos b, modSteffenPos d] := by
@@ -922,19 +922,19 @@ theorem isStep34Certified_polyP :
   · intro t ht y₁ hy₁ y₂ hy₂ y₃ hy₃ ht_eq hy12 hy13 hy23 e he z₁ hz₁ z₂ hz₂ he_eq hz12 hdisj
     obtain ⟨r, hr, k, rfl | htk⟩ := mem_polyPTriangles_iff_orbit.mp ht
     · let inv : Fin 26 ≃ Fin 26 :=
-        { toFun := rotKIdx.symm^[k.1]
-          invFun := rotKIdx^[k.1]
-          left_inv := fun x ↦ rotKIdx_iterate_symm_cancel k.1 x
-          right_inv := fun x ↦ rotKIdx_symm_iterate_cancel k.1 x }
-      have hrinv : (r.image (rotKIdx^[k.1])).image inv = r := by
+        { toFun := rotKIdx.symm^[k.val]
+          invFun := rotKIdx^[k.val]
+          left_inv := fun x ↦ rotKIdx_iterate_symm_cancel k.val x
+          right_inv := fun x ↦ rotKIdx_symm_iterate_cancel k.val x }
+      have hrinv : (r.image (rotKIdx^[k.val])).image inv = r := by
         ext x
         simp only [Finset.mem_image, inv, Equiv.coe_fn_mk]
         constructor
         · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
           rwa [rotKIdx_symm_iterate_cancel]
         · intro hx
-          exact ⟨(rotKIdx^[k.1]) x, ⟨x, hx, rfl⟩, rotKIdx_symm_iterate_cancel k.1 x⟩
-      have heinv : e.image inv ∈ polyPEdges := mem_polyPEdges_image_rotKIdx_iterate_symm k.1 he
+          exact ⟨(rotKIdx^[k.val]) x, ⟨x, hx, rfl⟩, rotKIdx_symm_iterate_cancel k.val x⟩
+      have heinv : e.image inv ∈ polyPEdges := mem_polyPEdges_image_rotKIdx_iterate_symm k.val he
       have hdisj' : Disjoint r (e.image inv) := by
         rw [← hrinv]
         exact disjoint_image_of_injective_aux inv.injective hdisj
@@ -949,35 +949,35 @@ theorem isStep34Certified_polyP :
           sixVol (polyPPos (inv a)) (polyPPos (inv b)) (polyPPos (inv c)) (polyPPos (inv d)) =
           sixVol (polyPPos a) (polyPPos b) (polyPPos c) (polyPPos d) := by
         intro a b c d
-        have ha : polyPPos a = (rotK^[k.1]) (polyPPos (inv a)) := by
+        have ha : polyPPos a = (rotK^[k.val]) (polyPPos (inv a)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hb : polyPPos b = (rotK^[k.1]) (polyPPos (inv b)) := by
+        have hb : polyPPos b = (rotK^[k.val]) (polyPPos (inv b)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hc : polyPPos c = (rotK^[k.1]) (polyPPos (inv c)) := by
+        have hc : polyPPos c = (rotK^[k.val]) (polyPPos (inv c)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hd : polyPPos d = (rotK^[k.1]) (polyPPos (inv d)) := by
+        have hd : polyPPos d = (rotK^[k.val]) (polyPPos (inv d)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
         conv_rhs => rw [ha, hb, hc, hd, sixVol_rotK_iterate]
       simpa only [hvol] using hrep
     · let inv : Fin 26 ≃ Fin 26 :=
-        { toFun := fun x ↦ (rotKIdx.symm^[k.1]) (rotLIdx x)
-          invFun := fun x ↦ rotLIdx ((rotKIdx^[k.1]) x)
+        { toFun := fun x ↦ (rotKIdx.symm^[k.val]) (rotLIdx x)
+          invFun := fun x ↦ rotLIdx ((rotKIdx^[k.val]) x)
           left_inv := fun x ↦ by
             simp only; rw [rotKIdx_iterate_symm_cancel, rotLIdx_apply_self]
           right_inv := fun x ↦ by
             simp only; rw [rotLIdx_apply_self, rotKIdx_symm_iterate_cancel] }
-      have hrinv : ((r.image (rotKIdx^[k.1])).image rotLIdx).image inv = r := by
+      have hrinv : ((r.image (rotKIdx^[k.val])).image rotLIdx).image inv = r := by
         ext x
         simp only [Finset.mem_image, inv, Equiv.coe_fn_mk]
         constructor
         · rintro ⟨_, ⟨_, ⟨y, hy, rfl⟩, rfl⟩, rfl⟩
           rwa [rotLIdx_apply_self, rotKIdx_symm_iterate_cancel]
         · intro hx
-          refine ⟨rotLIdx ((rotKIdx^[k.1]) x), ⟨(rotKIdx^[k.1]) x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
+          refine ⟨rotLIdx ((rotKIdx^[k.val]) x), ⟨(rotKIdx^[k.val]) x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
           rw [rotLIdx_apply_self, rotKIdx_symm_iterate_cancel]
       have htk' : t.image inv = r := by rw [htk]; exact hrinv
       have heinv : e.image inv ∈ polyPEdges :=
-        mem_polyPEdges_image_rotL_rotK_iterate_symm k.1 he
+        mem_polyPEdges_image_rotL_rotK_iterate_symm k.val he
       have hdisj' : Disjoint r (e.image inv) := by
         rw [← htk']
         exact disjoint_image_of_injective_aux inv.injective hdisj
@@ -992,23 +992,23 @@ theorem isStep34Certified_polyP :
           sixVol (polyPPos (inv a)) (polyPPos (inv b)) (polyPPos (inv c)) (polyPPos (inv d)) =
           sixVol (polyPPos a) (polyPPos b) (polyPPos c) (polyPPos d) := by
         intro a b c d
-        have ha : polyPPos a = rotL ((rotK^[k.1]) (polyPPos (inv a))) := by
+        have ha : polyPPos a = rotL ((rotK^[k.val]) (polyPPos (inv a))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hb : polyPPos b = rotL ((rotK^[k.1]) (polyPPos (inv b))) := by
+        have hb : polyPPos b = rotL ((rotK^[k.val]) (polyPPos (inv b))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hc : polyPPos c = rotL ((rotK^[k.1]) (polyPPos (inv c))) := by
+        have hc : polyPPos c = rotL ((rotK^[k.val]) (polyPPos (inv c))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hd : polyPPos d = rotL ((rotK^[k.1]) (polyPPos (inv d))) := by
+        have hd : polyPPos d = rotL ((rotK^[k.val]) (polyPPos (inv d))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
         conv_rhs => rw [ha, hb, hc, hd, sixVol_rotL, sixVol_rotK_iterate]
       simpa only [hvol] using hrep
   · intro t ht y₁ hy₁ y₂ hy₂ y₃ hy₃ ht_eq hy12 hy13 hy23 e he w hw he_eq hy1w hw_not
     obtain ⟨r, hr, k, htk | htk⟩ := mem_polyPTriangles_iff_orbit.mp ht
     · let inv : Fin 26 ≃ Fin 26 :=
-        { toFun := rotKIdx.symm^[k.1]
-          invFun := rotKIdx^[k.1]
-          left_inv := fun x ↦ rotKIdx_iterate_symm_cancel k.1 x
-          right_inv := fun x ↦ rotKIdx_symm_iterate_cancel k.1 x }
+        { toFun := rotKIdx.symm^[k.val]
+          invFun := rotKIdx^[k.val]
+          left_inv := fun x ↦ rotKIdx_iterate_symm_cancel k.val x
+          right_inv := fun x ↦ rotKIdx_symm_iterate_cancel k.val x }
       have hrinv : t.image inv = r := by
         rw [htk]
         ext x
@@ -1017,8 +1017,8 @@ theorem isStep34Certified_polyP :
         · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
           rwa [rotKIdx_symm_iterate_cancel]
         · intro hx
-          exact ⟨(rotKIdx^[k.1]) x, ⟨x, hx, rfl⟩, rotKIdx_symm_iterate_cancel k.1 x⟩
-      have heinv : e.image inv ∈ polyPEdges := mem_polyPEdges_image_rotKIdx_iterate_symm k.1 he
+          exact ⟨(rotKIdx^[k.val]) x, ⟨x, hx, rfl⟩, rotKIdx_symm_iterate_cancel k.val x⟩
+      have heinv : e.image inv ∈ polyPEdges := mem_polyPEdges_image_rotKIdx_iterate_symm k.val he
       have hw_not' : inv w ∉ r := by
         rw [← hrinv]
         intro hmem
@@ -1033,19 +1033,19 @@ theorem isStep34Certified_polyP :
       have hvol : sixVol (polyPPos (inv y₁)) (polyPPos (inv y₂)) (polyPPos (inv y₃))
           (polyPPos (inv w)) =
           sixVol (polyPPos y₁) (polyPPos y₂) (polyPPos y₃) (polyPPos w) := by
-        have ha : polyPPos y₁ = (rotK^[k.1]) (polyPPos (inv y₁)) := by
+        have ha : polyPPos y₁ = (rotK^[k.val]) (polyPPos (inv y₁)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hb : polyPPos y₂ = (rotK^[k.1]) (polyPPos (inv y₂)) := by
+        have hb : polyPPos y₂ = (rotK^[k.val]) (polyPPos (inv y₂)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hc : polyPPos y₃ = (rotK^[k.1]) (polyPPos (inv y₃)) := by
+        have hc : polyPPos y₃ = (rotK^[k.val]) (polyPPos (inv y₃)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hd : polyPPos w = (rotK^[k.1]) (polyPPos (inv w)) := by
+        have hd : polyPPos w = (rotK^[k.val]) (polyPPos (inv w)) := by
           rw [← polyPPos_rotK_iterate]; simp [inv, rotKIdx_iterate_symm_cancel]
         conv_rhs => rw [ha, hb, hc, hd, sixVol_rotK_iterate]
       rwa [← hvol]
     · let inv : Fin 26 ≃ Fin 26 :=
-        { toFun := fun x ↦ (rotKIdx.symm^[k.1]) (rotLIdx x)
-          invFun := fun x ↦ rotLIdx ((rotKIdx^[k.1]) x)
+        { toFun := fun x ↦ (rotKIdx.symm^[k.val]) (rotLIdx x)
+          invFun := fun x ↦ rotLIdx ((rotKIdx^[k.val]) x)
           left_inv := fun x ↦ by
             simp only; rw [rotKIdx_iterate_symm_cancel, rotLIdx_apply_self]
           right_inv := fun x ↦ by
@@ -1058,10 +1058,10 @@ theorem isStep34Certified_polyP :
         · rintro ⟨_, ⟨_, ⟨y, hy, rfl⟩, rfl⟩, rfl⟩
           rwa [rotLIdx_apply_self, rotKIdx_symm_iterate_cancel]
         · intro hx
-          refine ⟨rotLIdx ((rotKIdx^[k.1]) x), ⟨(rotKIdx^[k.1]) x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
+          refine ⟨rotLIdx ((rotKIdx^[k.val]) x), ⟨(rotKIdx^[k.val]) x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
           rw [rotLIdx_apply_self, rotKIdx_symm_iterate_cancel]
       have heinv : e.image inv ∈ polyPEdges :=
-        mem_polyPEdges_image_rotL_rotK_iterate_symm k.1 he
+        mem_polyPEdges_image_rotL_rotK_iterate_symm k.val he
       have hw_not' : inv w ∉ r := by
         rw [← hrinv]
         intro hmem
@@ -1076,13 +1076,13 @@ theorem isStep34Certified_polyP :
       have hvol : sixVol (polyPPos (inv y₁)) (polyPPos (inv y₂)) (polyPPos (inv y₃))
           (polyPPos (inv w)) =
           sixVol (polyPPos y₁) (polyPPos y₂) (polyPPos y₃) (polyPPos w) := by
-        have ha : polyPPos y₁ = rotL ((rotK^[k.1]) (polyPPos (inv y₁))) := by
+        have ha : polyPPos y₁ = rotL ((rotK^[k.val]) (polyPPos (inv y₁))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hb : polyPPos y₂ = rotL ((rotK^[k.1]) (polyPPos (inv y₂))) := by
+        have hb : polyPPos y₂ = rotL ((rotK^[k.val]) (polyPPos (inv y₂))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hc : polyPPos y₃ = rotL ((rotK^[k.1]) (polyPPos (inv y₃))) := by
+        have hc : polyPPos y₃ = rotL ((rotK^[k.val]) (polyPPos (inv y₃))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
-        have hd : polyPPos w = rotL ((rotK^[k.1]) (polyPPos (inv w))) := by
+        have hd : polyPPos w = rotL ((rotK^[k.val]) (polyPPos (inv w))) := by
           rw [← polyPPos_rotK_iterate, rotL_polyPPos]; simp [inv, rotKIdx_iterate_symm_cancel]
         conv_rhs => rw [ha, hb, hc, hd, sixVol_rotL, sixVol_rotK_iterate]
       rwa [← hvol]
@@ -1112,7 +1112,7 @@ theorem sixVol_adj_faces_polyP_ne_zero {a b c d : Fin 26}
 
 /-- Every triangular face of $\mathscr{P}$ has affinely independent vertices in $\mathbb{R}^3$. -/
 theorem affineIndependent_face_polyP :
-    ∀ t ∈ polyPTriangles, AffineIndependent ℝ (fun v : t ↦ polyPPos v.1) := by
+    ∀ t ∈ polyPTriangles, AffineIndependent ℝ (fun v : t ↦ polyPPos v.val) := by
   intro t ht
   obtain ⟨y₁, y₂, y₃, hy12, hy13, hy23, ht_eq⟩ :=
     Finset.card_eq_three.mp (card_eq_three_of_mem_polyPTriangles ht)
@@ -1147,7 +1147,7 @@ theorem affineIndependent_face_polyP :
       exact affineIndependent_triple_of_perm hy12 hy13 hy23 (ht_eq.symm.trans htc) h4'
     · have h4' : AffineIndependent ℝ ![polyPPos a, polyPPos b, polyPPos d] := by
         let f : Fin 3 ↪ Fin 4 :=
-          ⟨fun i ↦ match i.1 with | 0 => 0 | 1 => 1 | _ => 3,
+          ⟨fun i ↦ match i.val with | 0 => 0 | 1 => 1 | _ => 3,
             fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all⟩
         have hc : (![polyPPos a, polyPPos b, polyPPos c, polyPPos d] ∘ f) =
             ![polyPPos a, polyPPos b, polyPPos d] := by

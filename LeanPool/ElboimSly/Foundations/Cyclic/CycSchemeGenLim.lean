@@ -70,14 +70,14 @@ theorem GTraj.stage_form (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
 theorem GTraj.limGood (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
     (hsc : sc = ⊤) {k : ℕ} (hc : P.Cont rl k) : LimGood T.recSeq junk k () := by
   intro M
-  refine ⟨(gpth P rl k).1.cnt (M : ℝ≥0) + 1, ?_⟩
-  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (gpth P rl k).1.jt ((gpth P rl k).1.cnt (M : ℝ≥0) + 1) :=
+  refine ⟨(gpth P rl k).val.cnt (M : ℝ≥0) + 1, ?_⟩
+  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (gpth P rl k).val.jt ((gpth P rl k).val.cnt (M : ℝ≥0) + 1) :=
     lt_jt_cnt_succ _ _
   refine lt_of_lt_of_le (by simpa using h1) (le_iInf fun j => ?_)
   obtain ⟨ρ', -, hρ⟩ := T.stage_form junk hK h0 hsc hc j
   change _ ≤ (stageEntry T.recSeq junk k j ()).path.jt _
   rw [hρ]
-  change _ ≤ ((gpth P rl k).1.cut ρ').jt _
+  change _ ≤ ((gpth P rl k).val.cut ρ').jt _
   rw [CPath.jt_cut]
   split_ifs
   · exact le_rfl
@@ -125,7 +125,7 @@ theorem GTraj.limEntry_eq (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
     change (stageEntry T.recSeq junk k 0 ()).data = gdat P rl k
     rw [hρ0]; rfl) (Subtype.ext (CPath.ext' ?_ (funext fun t => ?_)))
   · -- lengths
-    change (hchain.limPath hgood').len = ((gpth P rl k).1.cut (sInf (gcand P rl k))).len
+    change (hchain.limPath hgood').len = ((gpth P rl k).val.cut (sInf (gcand P rl k))).len
     rw [CPath.IsChain.limPath_len, CPath.cut_len]
     refine le_antisymm (iSup_le fun j => ?_) ?_
     · obtain ⟨ρ', hρ', hj⟩ := T.stage_form junk hK h0 hsc hc j
@@ -145,7 +145,7 @@ theorem GTraj.limEntry_eq (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
         change _ ≤ (stageEntry T.recSeq junk k J ()).len
         rw [hJ J le_rfl, E_eq']
         exact (CPath.cut_len _ _).ge
-  · change (hchain.limPath hgood').fn t = ((gpth P rl k).1.cut (sInf (gcand P rl k))).fn t
+  · change (hchain.limPath hgood').fn t = ((gpth P rl k).val.cut (sInf (gcand P rl k))).fn t
     rw [CPath.IsChain.limPath_fn]
     obtain ⟨J, hJ⟩ := hchain.limFn_spec hgood' t
     rcases hconv with ⟨htop, hM⟩ | ⟨hfin, J1, hJ1⟩
@@ -154,7 +154,7 @@ theorem GTraj.limEntry_eq (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
       rw [hJ (max J J2) (le_max_left _ _) t le_rfl]
       change (stageEntry T.recSeq junk k (max J J2) ()).path.fn t = _
       rw [hj, htop]
-      change ((gpth P rl k).1.cut ρ'').fn t = ((gpth P rl k).1.cut ⊤).fn t
+      change ((gpth P rl k).val.cut ρ'').fn t = ((gpth P rl k).val.cut ⊤).fn t
       rw [CPath.cut_fn, CPath.cut_fn]
       have : min (t : ℝ≥0∞) ρ'' = t := min_eq_left hρ''.le
       simp [this]
@@ -176,7 +176,7 @@ theorem CycRec.ext_nth' {ρ ρ' : CycRec I d} (h : ∀ k, ρ.nth k = ρ'.nth k) 
     subst hn
     congr
     funext i
-    simpa [CycRec.nth, i.2] using h i
+    simpa [CycRec.nth, i.isLt] using h i
   · have := h n
     simp [CycRec.nth] at this
   · have := h n'

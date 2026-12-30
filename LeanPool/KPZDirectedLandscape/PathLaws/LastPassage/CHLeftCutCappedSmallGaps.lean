@@ -30,13 +30,13 @@ private theorem raw_leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T)
     (x y : Fin (n + 1) → ℝ) (f : Interval T → ℝ)
     (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :
     let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
-      (fun i => (q.1 i).1, q.2)
+      (fun i => (q.1 i).val, q.2)
     let Q := {z | (r, z) ∈ raw '' leftCutGraph h x y f}
     (∀ z ∈ Q, StrictAnti z) ∧
       (∀ z ∈ Q, ∀ d, StrictAnti d → (∀ i, 0 < d i) → z + d ∈ Q) := by
   intro raw Q
   classical
-  by_cases hr : ∃ p : Fin (n + 1) → Pieces T h.le, (fun i => (p i).1) = r
+  by_cases hr : ∃ p : Fin (n + 1) → Pieces T h.le, (fun i => (p i).val) = r
   · obtain ⟨p, hp⟩ := hr
     have hQ : Q = {z | (p, z) ∈ leftCutGraph h x y f} := by
       ext z
@@ -105,7 +105,7 @@ theorem ch_raw_leftCut_section_pair_bound (n : ℕ)
       (a : Fin (n + 1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
       (∀ i, |a i| ≤ M) →
       let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
-        (fun i => (q.1 i).1, q.2)
+        (fun i => (q.1 i).val, q.2)
       let G := raw '' leftCutGraph h x y f
       ∀ (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
       MeasurableSet G → ∀ i j : Fin (n + 1), i < j →
@@ -132,7 +132,7 @@ private theorem raw_leftCut_pair_bound (n : ℕ)
       ∀ (μ : Measure (Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)))
         [IsProbabilityMeasure μ],
       let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
-        (fun i => (q.1 i).1, q.2)
+        (fun i => (q.1 i).val, q.2)
       let G := raw '' leftCutGraph h x y f
       MeasurableSet G → ∀ i j : Fin (n + 1), i < j →
       cond (μ.prod (Measure.pi fun i => gaussianReal (a i) v)) G
@@ -157,7 +157,7 @@ private theorem raw_leftCut_pair_bound (n : ℕ)
 private theorem leftCut_observation_measurable {n : ℕ} {T : ℝ≥0}
     (h : (1 : ℝ≥0) < T) (x y : Fin (n + 1) → ℝ) :
     Measurable (fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-      (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+      (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).val,
        fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))) := by
   have h₁ : (1 : ℝ) < T := h
   refine (Measurable.of_eval fun i => ?_).prodMk
@@ -205,7 +205,7 @@ theorem ch_left_cut_capped_small_gaps (n : ℕ) (M ε : ℝ) (hM : 0 ≤ M) (hε
   obtain ⟨_, _, _, _, hG, _, hlaw, _⟩ := left_cut_measurable_floor hT x y hx hy f g hfg hxg hyg
   have hparams := leftCut_gaussian_parameters hT M x y hxm hym
   let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).val,
       fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h x y
   let E : Fin n → Set (Fin (n + 1) → ℝ) := fun j =>
@@ -317,14 +317,14 @@ private theorem leftCut_product_tail_bound {n : ℕ} {T : ℝ≥0}
       (Measure.pi fun i => gaussianReal (x i + (y i - x i) / T)
         (Real.toNNReal (((T : ℝ) - 1) / T)))
     let raw := fun p : (Fin (n + 1) → Pieces T (show (1 : ℝ) < T from h).le) ×
-        (Fin (n + 1) → ℝ) => (fun i => (p.1 i).1, p.2)
+        (Fin (n + 1) → ℝ) => (fun i => (p.1 i).val, p.2)
     let G := raw '' leftCutGraph (show (1 : ℝ) < T from h) x y f
     cond μ A {p | H < p (Fin.last n) (leftCut (show (1 : ℝ) < T from h).le)} ≤ q →
     cond ν G (Prod.snd ⁻¹' {z | M' + (x 0 + (y 0 - x 0) / T) < z 0}) ≤ q := by
   intro h h₀ μ A μ₁ μ₂ ν raw G htail
   obtain ⟨_, _, _, _, _, _, hlaw, _⟩ := left_cut_measurable_floor hT x y hx hy f g hfg hxg hyg
   let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).val,
       fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h x y
   have hE : MeasurableSet {z : Fin (n + 1) → ℝ | M' + (x 0 + (y 0 - x 0) / T) < z 0} :=
@@ -344,7 +344,7 @@ private theorem leftCut_low_section_bound (n : ℕ) (C b : ℝ) (hC : 0 ≤ C) (
       (f : Interval T → ℝ) (a : Fin (n + 1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
       (∀ i, |a i| ≤ C) →
       let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
-        (fun i => (q.1 i).1, q.2)
+        (fun i => (q.1 i).val, q.2)
       let G := raw '' leftCutGraph h x y f
       ∀ (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
       MeasurableSet G → ∀ i j : Fin (n + 1), i < j → ∀ L : ℝ, L ≤ C →
@@ -482,10 +482,10 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
   let μr := Measure.pi fun _ : Fin (n + 1) => μ₁.prod μ₂
   let ν := Measure.pi fun i : Fin (n + 1) => gaussianReal (a i) v
   let raw := fun q : (Fin (n + 1) → Pieces T (show (1 : ℝ) < T from h).le) × (Fin (n + 1) → ℝ) =>
-    (fun i => (q.1 i).1, q.2)
+    (fun i => (q.1 i).val, q.2)
   let G := raw '' leftCutGraph (show (1 : ℝ) < T from h) xt yt (fun s => f s)
   let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n + 1) => (leftCutPieces h (xt i) (yt i) (p i.rev)).1,
+    (fun i : Fin (n + 1) => (leftCutPieces h (xt i) (yt i) (p i.rev)).val,
       fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h xt yt
   let Q : Set (Fin (n + 1) → ℝ) := {z | M' + a 0 < z 0}

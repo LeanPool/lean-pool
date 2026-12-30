@@ -86,11 +86,11 @@ theorem radial_boundary_in_annulus (hS : IsClosedSurface S)
   let ZB := PaintingOrDrawing.regionsIncludingEdge K B
   have hZA : ∀ r ∈ ZA, r ⊆ closure Λ := by
     rintro r ⟨hr, e, heA, heR⟩
-    have heH : e ∈ H.E := hSep.left_le.2 heA
+    have heH : e ∈ H.E := hSep.left_le.edgeSet_subset heA
     exact (radial_region_subset_zone hK hS hΛ hr heH heR (hOuter e heA)).trans subset_closure
   have hZB : ∀ r ∈ ZB, r ⊆ univ \ M := by
     rintro r ⟨hr, e, heB, heR⟩
-    have heH : e ∈ H.E := hSep.right_le.2 heB
+    have heH : e ∈ H.E := hSep.right_le.edgeSet_subset heB
     have heDis : Disjoint e (closure M) := by
       apply disjoint_left.mpr
       intro x hxe hxM

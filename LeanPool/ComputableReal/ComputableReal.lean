@@ -220,7 +220,10 @@ noncomputable def safeInv' : { x : Computableℝ // x ≠ 0 } → { x : Computab
   (nzQuotEquiv.toFun v)
 
 /-- Inverse of a nonzero Computableℝ, safe (terminating) as long as x is nonzero. -/
-noncomputable irreducible_def safeInv (hnz : x ≠ 0) : Computableℝ := safeInv' ⟨x, hnz⟩
+noncomputable def safeInv (hnz : x ≠ 0) : Computableℝ := safeInv' ⟨x, hnz⟩
+
+theorem safeInv_def (hnz : x ≠ 0) : x.safeInv hnz = safeInv' ⟨x, hnz⟩ :=
+  rfl
 
 @[simp]
 theorem safeInv_val (hnz : x ≠ 0) : (x.safeInv hnz).val = x.val⁻¹ := by

@@ -51,8 +51,10 @@ theorem measurePreserving_piEquivPiSubtypeProd_infinitePi (p : ι → Prop) [Dec
       · simpa [e, hi, Equiv.piEquivPiSubtypeProd_symm_apply] using hleft i hi his
       · simpa [e, hi, Equiv.piEquivPiSubtypeProd_symm_apply] using hright i hi his
   rw [e.map_apply, hsplit, Measure.prod_prod,
-    Measure.infinitePi_pi (fun i : Subtype p => ν i) (fun i _ => ht i),
-    Measure.infinitePi_pi (fun i : {i // ¬ p i} => ν i) (fun i _ => ht i),
+    Measure.infinitePi_pi (fun i : Subtype p => ν i) (s := s.subtype p)
+      (fun i hi => ht i (Finset.mem_subtype.mp hi)),
+    Measure.infinitePi_pi (fun i : {i // ¬ p i} => ν i) (s := s.subtype (fun i => ¬ p i))
+      (fun i hi => ht i (Finset.mem_subtype.mp hi)),
     Finset.prod_subtype_eq_prod_filter (fun i => ν i (t i)),
     Finset.prod_subtype_eq_prod_filter (fun i => ν i (t i))]
   exact mul_comm _ _ |>.trans

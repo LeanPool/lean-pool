@@ -107,7 +107,7 @@ theorem traceNorm_neg (T : E →ₗ[𝕜] F) : (-T).traceNorm = T.traceNorm := b
 @[simp]
 theorem traceNorm_smul (c : 𝕜) (T : E →ₗ[𝕜] F) :
     (c • T).traceNorm = ‖c‖ * T.traceNorm := by
-  simp only [traceNorm_eq, singularValues_smul, Finsupp.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [traceNorm_eq, singularValues_smul, smul_apply, smul_eq_mul, Finset.mul_sum]
 
 /-- **Trace norm is invariant under left-composition with a linear isometry.** Direct
 consequence of `singularValues_linearIsometry_comp`: both sums range over the same
@@ -558,11 +558,13 @@ theorem traceNorm_eq_iSup (T : E →L[𝕜] F) :
   have : Nonempty {W : E →L[𝕜] F // ‖W‖ ≤ 1} := ⟨0, by simp⟩
   have hbdd : BddAbove (Set.range
       (fun W : {W : E →L[𝕜] F // ‖W‖ ≤ 1} ↦ RCLike.re (T.hsPairing W.val))) :=
-    ⟨T.traceNorm, by rintro _ ⟨W, rfl⟩; exact T.re_hsPairing_le_traceNorm_of_opNorm_le_one W.2⟩
+    ⟨T.traceNorm, by
+      rintro _ ⟨W, rfl⟩
+      exact T.re_hsPairing_le_traceNorm_of_opNorm_le_one W.property⟩
   refine le_antisymm ?_ ?_
   · rw [← T.re_hsPairing_polarPart_eq_traceNorm]
     exact le_ciSup hbdd ⟨T.polarPart, T.polarPart_opNorm_le_one⟩
-  · exact ciSup_le fun W ↦ T.re_hsPairing_le_traceNorm_of_opNorm_le_one W.2
+  · exact ciSup_le fun W ↦ T.re_hsPairing_le_traceNorm_of_opNorm_le_one W.property
 
 end VariationalCharacterization
 

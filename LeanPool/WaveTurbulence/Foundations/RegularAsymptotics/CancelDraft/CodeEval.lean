@@ -134,6 +134,28 @@ theorem disjoint_chosen_cons {l : Addr × Addr} {L : List (Addr × Addr)}
   simp only [List.map_cons, List.nodup_cons] at h
   simpa [chosenSet] using h.1
 
+/-- If the chosen addresses in `A ∪ B ∪ C` are special and `A`, `B`, `C` are disjoint, then the
+chosen addresses in each part are special for that part. -/
+private theorem special_of_disjoint_union {Z A B C : Finset Addr} {SA SB SC : List Addr}
+    (hsp : ∀ z ∈ Z, z ∈ A ∪ B ∪ C → z ∈ SA ++ SB ++ SC)
+    (hAB : Disjoint A B) (hABC : Disjoint (A ∪ B) C)
+    (hA : ∀ z, z ∈ SA → z ∈ A) (hB : ∀ z, z ∈ SB → z ∈ B) (hC : ∀ z, z ∈ SC → z ∈ C) :
+    (∀ z ∈ Z, z ∈ A → z ∈ SA) ∧ (∀ z ∈ Z, z ∈ B → z ∈ SB) ∧ (∀ z ∈ Z, z ∈ C → z ∈ SC) := by
+  simp only [List.mem_append] at hsp
+  refine ⟨fun z hz h => ?_, fun z hz h => ?_, fun z hz h => ?_⟩
+  · rcases hsp z hz (Finset.mem_union_left _ (Finset.mem_union_left _ h)) with (h' | h') | h'
+    · exact h'
+    · exact absurd (hB z h') (Finset.disjoint_left.1 hAB h)
+    · exact absurd (hC z h') (Finset.disjoint_left.1 hABC (Finset.mem_union_left _ h))
+  · rcases hsp z hz (Finset.mem_union_left _ (Finset.mem_union_right _ h)) with (h' | h') | h'
+    · exact absurd h (Finset.disjoint_left.1 hAB (hA z h'))
+    · exact h'
+    · exact absurd (hC z h') (Finset.disjoint_left.1 hABC (Finset.mem_union_right _ h))
+  · rcases hsp z hz (Finset.mem_union_right _ h) with (h' | h') | h'
+    · exact absurd h (Finset.disjoint_left.1 hABC (Finset.mem_union_left _ (hA z h')))
+    · exact absurd h (Finset.disjoint_left.1 hABC (Finset.mem_union_right _ (hB z h')))
+    · exact h'
+
 mutual
 /-- **DH21 Prop 7.5 (limit form), corrected (F61)**: a dominant code with a special `Z` has limit
 `(-1)^{|Z|} 𝒥ℬ_Q` on the square. -/
@@ -174,43 +196,13 @@ theorem cplJ_eq_JB (Z : Finset Addr) : ∀ (Q : RegCpl) (a b : Addr), Q.dominant
       · exact ha (Finset.mem_union_left _ (Finset.mem_union_right _ (mem_chosenSet_of_cplSpecial
         h)))
       · exact ha (Finset.mem_union_right _ (mem_chosenSet_of_cplSpecial h))
-    have hmem : ∀ z ∈ Z, ∀ (x : Finset Addr), x ⊆ chosenSet L₁ ∪ chosenSet L₂ ∪ chosenSet L₃ →
-        z ∈ x → z ∈ chosenSet ((a, b) :: (L₁ ++ L₂ ++ L₃)) := by
-      intro z _ x hx hz
-      rw [chosenSet_cons, chosenSet_append, chosenSet_append]
-      exact Finset.mem_insert_of_mem (hx hz)
-    have hs1 : ∀ z ∈ Z, z ∈ chosenSet L₁ → z ∈ cplSpecial Q₁ (addrExt a [0]) (addrExt b [c.partner
-      0]) := by
-      intro z hz h1
-      have := hsp z hz (hmem z hz _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_left _
-        h)) h1)
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact h
-      · exact absurd (mem_chosenSet_of_cplSpecial h) (Finset.disjoint_left.1 hd12 h1)
-      · exact absurd (mem_chosenSet_of_cplSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_left _ h1))
-    have hs2 : ∀ z ∈ Z, z ∈ chosenSet L₂ → z ∈ cplSpecial Q₂ (addrExt b [1]) (addrExt a [1]) := by
-      intro z hz h2
-      have := hsp z hz (hmem z hz _ (fun _ h => Finset.mem_union_left _ (Finset.mem_union_right _
-        h)) h2)
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact absurd h2 (Finset.disjoint_left.1 hd12 (mem_chosenSet_of_cplSpecial h))
-      · exact h
-      · exact absurd (mem_chosenSet_of_cplSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_right _ h2))
-    have hs3 : ∀ z ∈ Z, z ∈ chosenSet L₃ → z ∈ cplSpecial Q₃ (addrExt a [2]) (addrExt b [c.partner
-      2]) := by
-      intro z hz h3
-      have := hsp z hz (hmem z hz _ (fun _ h => Finset.mem_union_right _ h) h3)
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_left _ (mem_chosenSet_of_cplSpecial h)))
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_right _ (mem_chosenSet_of_cplSpecial h)))
-      · exact h
+    have hsp' := fun z (hz : z ∈ Z) (h : z ∈ chosenSet L₁ ∪ chosenSet L₂ ∪ chosenSet L₃) =>
+      hsp z hz (by
+        rw [chosenSet_cons, chosenSet_append, chosenSet_append]
+        exact Finset.mem_insert_of_mem h)
+    obtain ⟨hs1, hs2, hs3⟩ := special_of_disjoint_union hsp' hd12 hd123
+      (fun _ h => mem_chosenSet_of_cplSpecial h) (fun _ h => mem_chosenSet_of_cplSpecial h)
+      (fun _ h => mem_chosenSet_of_cplSpecial h)
     have hcard : (Z ∩ chosenSet ((a, b) :: (L₁ ++ L₂ ++ L₃))).card =
         (Z ∩ chosenSet L₁).card + (Z ∩ chosenSet L₂).card + (Z ∩ chosenSet L₃).card := by
       rw [chosenSet_cons, chosenSet_append, chosenSet_append, card_inter_insert ha,
@@ -253,35 +245,11 @@ theorem cplJ_eq_JB (Z : Finset Addr) : ∀ (Q : RegCpl) (a b : Addr), Q.dominant
       rw [← chosenSet_append]; exact disjoint_chosenSet_of_nodup hnd
     have hcs : chosenSet (Lp ++ Lm ++ Ll) = chosenSet Lp ∪ chosenSet Lm ∪ chosenSet Ll := by
       rw [chosenSet_append, chosenSet_append]
-    have hsp1 : ∀ z ∈ Z, z ∈ chosenSet Lp → z ∈ chainSpecial Xp 1 a := by
-      intro z hz h1
-      have := hsp z hz (by rw [hcs]; exact Finset.mem_union_left _ (Finset.mem_union_left _ h1))
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact h
-      · exact absurd (mem_chosenSet_of_chainSpecial h) (Finset.disjoint_left.1 hd12 h1)
-      · exact absurd (mem_chosenSet_of_cplSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_left _ h1))
-    have hsp2 : ∀ z ∈ Z, z ∈ chosenSet Lm → z ∈ chainSpecial Xm (-1) b := by
-      intro z hz h2
-      have := hsp z hz (by rw [hcs]; exact Finset.mem_union_left _ (Finset.mem_union_right _ h2))
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact absurd h2 (Finset.disjoint_left.1 hd12 (mem_chosenSet_of_chainSpecial h))
-      · exact h
-      · exact absurd (mem_chosenSet_of_cplSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_right _ h2))
-    have hsp3 : ∀ z ∈ Z, z ∈ chosenSet Ll → z ∈ cplSpecial Qlp (addrExt a Xp.lonePath)
-        (addrExt b Xm.lonePath) := by
-      intro z hz h3
-      have := hsp z hz (by rw [hcs]; exact Finset.mem_union_right _ h3)
-      simp only [List.mem_append] at this
-      rcases this with (h | h) | h
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_left _ (mem_chosenSet_of_chainSpecial h)))
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_right _ (mem_chosenSet_of_chainSpecial h)))
-      · exact h
+    have hsp' := hsp
+    rw [hcs] at hsp'
+    obtain ⟨hsp1, hsp2, hsp3⟩ := special_of_disjoint_union hsp' hd12 hd123
+      (fun _ h => mem_chosenSet_of_chainSpecial h) (fun _ h => mem_chosenSet_of_chainSpecial h)
+      (fun _ h => mem_chosenSet_of_cplSpecial h)
     have hcard : (Z ∩ chosenSet (Lp ++ Lm ++ Ll)).card =
         (Z ∩ chosenSet Lp).card + (Z ∩ chosenSet Lm).card + (Z ∩ chosenSet Ll).card := by
       rw [hcs, card_inter_union hd123, card_inter_union hd12]
@@ -335,45 +303,12 @@ theorem chainJ_eq_JBchain (Z : Finset Addr) : ∀ (X : RegChain) (ζ : ℤˣ) (a
     have ha' : a ∉ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest := ha
     have hne : ∀ z, z ∈ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest → z ≠ a := by
       intro z hz h; apply ha'; rw [← h]; exact hz
-    have hsp1 : ∀ z ∈ Z, z ∈ chosenSet Lr → z ∈ cplSpecial Qr (redRoots m ζ a .nil).1 (redRoots m ζ
-      a .nil).2 := by
-      intro z hz h1
-      have h1' : z ∈ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest :=
-        Finset.mem_union_left _ (Finset.mem_union_left _ h1)
-      have := hsp z hz (hmem z h1')
-      simp only [List.mem_append, List.mem_singleton] at this
-      rcases this with h | (h | h) | h
-      · exact absurd h (hne z h1')
-      · exact h
-      · exact absurd (mem_chosenSet_of_cplSpecial h) (Finset.disjoint_left.1 hd12 h1)
-      · exact absurd (mem_chosenSet_of_chainSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_left _ h1))
-    have hsp2 : ∀ z ∈ Z, z ∈ chosenSet Lg → z ∈ cplSpecial Qg (greenRoots m ζ a .nil).1 (greenRoots
-      m ζ a .nil).2 := by
-      intro z hz h2
-      have h2' : z ∈ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest :=
-        Finset.mem_union_left _ (Finset.mem_union_right _ h2)
-      have := hsp z hz (hmem z h2')
-      simp only [List.mem_append, List.mem_singleton] at this
-      rcases this with h | (h | h) | h
-      · exact absurd h (hne z h2')
-      · exact absurd h2 (Finset.disjoint_left.1 hd12 (mem_chosenSet_of_cplSpecial h))
-      · exact h
-      · exact absurd (mem_chosenSet_of_chainSpecial h)
-          (Finset.disjoint_left.1 hd123 (Finset.mem_union_right _ h2))
-    have hsp3 : ∀ z ∈ Z, z ∈ chosenSet Lrest → z ∈ chainSpecial r (slotSign (slotSign ζ m.c) m.lone)
-        (addrExt a ([m.c] ++ RegChain.nil.lonePath ++ [m.lone])) := by
-      intro z hz h3
-      have h3' : z ∈ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest := Finset.mem_union_right _ h3
-      have := hsp z hz (hmem z h3')
-      simp only [List.mem_append, List.mem_singleton] at this
-      rcases this with h | (h | h) | h
-      · exact absurd h (hne z h3')
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_left _ (mem_chosenSet_of_cplSpecial h)))
-      · exact absurd h3 (Finset.disjoint_left.1 hd123
-          (Finset.mem_union_right _ (mem_chosenSet_of_cplSpecial h)))
-      · exact h
+    have hsp' := fun z (hz : z ∈ Z) (h : z ∈ chosenSet Lr ∪ chosenSet Lg ∪ chosenSet Lrest) =>
+      (List.mem_append.1 (hsp z hz (hmem z h))).resolve_left
+        fun h' => hne z h (List.mem_singleton.1 h')
+    obtain ⟨hsp1, hsp2, hsp3⟩ := special_of_disjoint_union hsp' hd12 hd123
+      (fun _ h => mem_chosenSet_of_cplSpecial h) (fun _ h => mem_chosenSet_of_cplSpecial h)
+      (fun _ h => mem_chosenSet_of_chainSpecial h)
     have hcard : (Z ∩ chosenSet ((a, addrExt a ([m.c] ++ RegChain.nil.lonePath)) :: (Lr ++ Lg ++
       Lrest))).card =
         (if a ∈ Z then 1 else 0) + ((Z ∩ chosenSet Lr).card + (Z ∩ chosenSet Lg).card +

@@ -306,7 +306,7 @@ private abbrev EvenRotatedSite :=
   {z : Site // z ∈ {z | ∃ i : ℤ, rotatedFirst z = 2 * i}}
 
 private def evenRotatedSiteToPair (z : EvenRotatedSite) : ℤ × ℤ :=
-  (rotatedFirst z.1 / 2, rotatedSecond z.1 / 2)
+  (rotatedFirst z.val / 2, rotatedSecond z.val / 2)
 
 private def evenRotatedPairToSite (p : ℤ × ℤ) : EvenRotatedSite :=
   ⟨![p.1 + p.2, p.1 - p.2], ⟨p.1, by simp [rotatedFirst]; ring⟩⟩
@@ -380,41 +380,43 @@ theorem srwKernel_even_timeVariation_le (m : ℕ) :
     have hn : ¬ ∃ i : ℤ, rotatedFirst z = 2 * i := by simpa [S] using hz
     simp [F, srwKernel_even_zero_of_not_rotated_even (m + 1) hn,
       srwKernel_even_zero_of_not_rotated_even m hn]
-  have hcomp : (∑' z : {z : Site // z ∈ Sᶜ}, F z.1) = 0 := by
+  have hcomp : (∑' z : {z : Site // z ∈ Sᶜ}, F z.val) = 0 := by
     calc
       _ = ∑' _z : {z : Site // z ∈ Sᶜ}, (0 : ℝ) := by
         apply tsum_congr
         intro z
-        have hz' : z.1 ∉ S := by
+        have hz' : z.val ∉ S := by
           intro hs
-          exact z.2 hs
-        exact hzero z.1 hz'
+          exact z.property hs
+        exact hzero z.val hz'
       _ = 0 := by simp
-  have hsubtype : (∑' z : EvenRotatedSite, F z.1) = ∑' z : Site, F z := by
+  have hsubtype : (∑' z : EvenRotatedSite, F z.val) = ∑' z : Site, F z := by
     rw [← hF.tsum_subtype_add_tsum_subtype_compl S, hcomp, add_zero]
-  have hreindex : (∑' z : EvenRotatedSite, F z.1) =
+  have hreindex : (∑' z : EvenRotatedSite, F z.val) =
       ∑' p : ℤ × ℤ,
         |LatticeProb.P1 (m + 1) p.1 * LatticeProb.P1 (m + 1) p.2 -
           LatticeProb.P1 m p.1 * LatticeProb.P1 m p.2| := by
     calc
-      _ = ∑' p : ℤ × ℤ, F (rotatedSiteEquiv.symm p).1 := by
+      _ = ∑' p : ℤ × ℤ, F (rotatedSiteEquiv.symm p).val := by
         simpa only [Equiv.symm_apply_apply] using
-          (Equiv.tsum_eq rotatedSiteEquiv (fun p => F (rotatedSiteEquiv.symm p).1))
+          (Equiv.tsum_eq rotatedSiteEquiv (fun p => F (rotatedSiteEquiv.symm p).val))
       _ = _ := by
         apply tsum_congr
         intro p
-        have hz := (rotatedSiteEquiv.symm p).2
+        have hz := (rotatedSiteEquiv.symm p).property
         have hnew := srwKernel_even_rotated_eq_P1 (m + 1)
-          (rotatedSiteEquiv.symm p).1 hz
+          (rotatedSiteEquiv.symm p).val hz
         have hold := srwKernel_even_rotated_eq_P1 m
-          (rotatedSiteEquiv.symm p).1 hz
+          (rotatedSiteEquiv.symm p).val hz
         have hcoords := rotatedSiteEquiv.apply_symm_apply p
         dsimp [F]
         rw [hnew, hold]
-        rw [show rotatedFirst (rotatedSiteEquiv.symm p).1 / 2 = p.1 from congrArg Prod.fst hcoords,
-          show rotatedSecond (rotatedSiteEquiv.symm p).1 / 2 = p.2 from congrArg Prod.snd hcoords]
+        rw [show rotatedFirst (rotatedSiteEquiv.symm p).val / 2 = p.1
+              from congrArg Prod.fst hcoords,
+          show rotatedSecond (rotatedSiteEquiv.symm p).val / 2 = p.2
+            from congrArg Prod.snd hcoords]
   calc
-    _ = ∑' z : EvenRotatedSite, F z.1 := hsubtype.symm
+    _ = ∑' z : EvenRotatedSite, F z.val := hsubtype.symm
     _ = _ := hreindex
     _ ≤ 2 * LatticeProb.P1 m 0 := p1ProductKernel_timeVariation_le m
 

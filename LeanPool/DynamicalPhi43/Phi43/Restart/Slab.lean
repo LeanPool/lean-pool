@@ -60,22 +60,22 @@ private theorem integration_old_psiCube :
         (SymbolF.old.inj h)) _).symm.symm
 
 theorem extSource_psi (κ : Kappa) : ExtSource κ (.old .psi) :=
-  ⟨.psi, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.2.1]⟩
+  ⟨.psi, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.property.1]⟩
 
 theorem extSource_psiSq (κ : Kappa) : ExtSource κ (.old .psiSq) :=
-  ⟨.psiSq, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.2.1]⟩
+  ⟨.psiSq, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.property.1]⟩
 
 theorem extSource_psiCube (κ : Kappa) : ExtSource κ (.old .psiCube) :=
-  ⟨.psiCube, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.2.1]⟩
+  ⟨.psiCube, rfl, by simp, by simp, by simp only [homogeneity]; linarith [κ.property.1]⟩
 
 /-- A planted symbol of degree `< κ + 2` is the integral of a source in `ExtSource`. -/
 theorem extSource_of_planted (p : Phi43PlantSource)
-    (h : phi43DegreeF κ (.planted p) < κ.1 + 2) : ExtSource κ (.old p.symbol) := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+    (h : phi43DegreeF κ (.planted p) < κ.val + 2) : ExtSource κ (.old p.symbol) := by
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   refine ⟨p.symbol, rfl, phi43PlantDE_ne_noise (phi43PlantSource_symbol_mem p), ?_, ?_⟩
   · cases p <;> simp [Phi43PlantSource.symbol]
-  · change homogeneity κ p.symbol + 2 < κ.1 + 2 at h
+  · change homogeneity κ p.symbol + 2 < κ.val + 2 at h
     linarith
 
 variable {N : ℕ} {M' : Model (phi43RegularityStructureF κ) parabolicSemigroup}
@@ -93,9 +93,9 @@ theorem gammaBoundNearOn_kappa_add_two {E : ℝ} (hE : 0 ≤ E)
       |M'.gammaMap y x (phi43IntegrationF (Pi.single i 1)) j| ≤
         E * parabolicNorm (y - x) ^ (phi43DegreeF κ i + 2 - phi43DegreeF κ j))
     {T' : ℝ} (hT' : T' ≤ 1) :
-    M'.GammaBoundNearOn (κ.1 + 2) (max (oldGammaConst (max 1 E)) E) 1 (timeSlab T') := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+    M'.GammaBoundNearOn (κ.val + 2) (max (oldGammaConst (max 1 E)) E) 1 (timeSlab T') := by
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hsub : timeSlab T' ⊆ timeSlab 1 := fun z hz => ⟨hz.1, hz.2.trans hT'⟩
   have hA : (1 : ℝ) ≤ max 1 E := le_max_left _ _
   have hC0 : 0 ≤ max (oldGammaConst (max 1 E)) E := le_trans hE (le_max_right _ _)

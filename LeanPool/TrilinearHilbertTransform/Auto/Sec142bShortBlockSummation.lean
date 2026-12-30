@@ -334,19 +334,20 @@ theorem integral_fastHaar_eq (f : FastCircle → ℝ) :
 /-- The multiplied fast trigonometric polynomial as a function on the fast circle. -/
 noncomputable def fastCircleMultiplied (s : Finset ℤ) (a : ℤ → ℂ) (c : ℤ) (γ : ℝ)
     (t : FastCircle) : ℂ :=
-  ∑ m ∈ s, a m * ePhase (γ * (m : ℝ) ^ 2 / c) * fourier m t
+  ∑ m ∈ s, a m * ePhase (γ * (m : ℝ) ^ 2 / c) * AddCircle.fourier m t
 
 theorem fastCircleMultiplied_coe (s : Finset ℤ) (a : ℤ → ℂ) (c : ℤ) (γ x : ℝ) :
     fastCircleMultiplied s a c γ (x : FastCircle) = fastMultiplied s a c γ x := by
   unfold fastCircleMultiplied fastMultiplied
   refine Finset.sum_congr rfl fun m _ => ?_
-  rw [fourier_coe_apply, show Complex.exp (2 * Real.pi * Complex.I * m * x / ((16 : ℝ) : ℂ)) =
+  rw [AddCircle.fourier_coe_apply,
+    show Complex.exp (2 * Real.pi * Complex.I * m * x / ((16 : ℝ) : ℂ)) =
     ePhase (m * x / 16) by unfold ePhase; congr 1; push_cast; ring, mul_assoc, ePhase_add]
 
 theorem continuous_fastCircleMultiplied (s : Finset ℤ) (a : ℤ → ℂ) (c : ℤ) (γ : ℝ) :
     Continuous (fastCircleMultiplied s a c γ) := by
   unfold fastCircleMultiplied
-  exact continuous_finsetSum _ fun m _ => continuous_const.mul (fourier m).continuous
+  exact continuous_finsetSum _ fun m _ => continuous_const.mul (AddCircle.fourier m).continuous
 
 /-- Blueprint `eq:fourth-moment` (lines 2318-2322) on the fast circle with normalized Haar
 measure, for finite Fourier sums: `E_γ ∫ |U_γ F|⁴ ≤ 2 ‖F‖₂⁴` with `‖F‖₂² = Σ |a_m|²`. -/
@@ -385,7 +386,7 @@ theorem continuous_fastCircleMultiplied_joint (s : Finset ℤ) (a : ℤ → ℂ)
   refine continuous_finsetSum _ fun m _ => ?_
   have := continuous_ePhase
   exact (continuous_const.mul (this.comp (by fun_prop))).mul
-    ((fourier m).continuous.comp continuous_snd)
+    ((AddCircle.fourier m).continuous.comp continuous_snd)
 
 /-- Unitarity in `ℝ≥0∞` form: `∫⁻ |U_γ F|² = Σ |a_m|²`. -/
 theorem lintegral_fastCircle_sq (s : Finset ℤ) (a : ℤ → ℂ) (c : ℤ) (γ : ℝ) :
@@ -444,8 +445,10 @@ theorem measurable_fastWindow {Ω : Type*} [MeasurableSpace Ω] (s : Finset ℤ)
     intro m
     unfold fastCircleMultiplied
     refine (Finset.measurable_sum _ fun k _ => ?_).eNorm
-    have hc : Continuous fun p : ℝ × FastCircle => ePhase (p.1 * (k : ℝ) ^ 2 / c) * fourier k p.2 :=
-      (continuous_ePhase.comp (by fun_prop)).mul ((fourier k).continuous.comp continuous_snd)
+    have hc : Continuous fun p : ℝ × FastCircle => ePhase (p.1 * (k : ℝ) ^ 2 / c) *
+        AddCircle.fourier k p.2 :=
+      (continuous_ePhase.comp (by fun_prop)).mul
+        ((AddCircle.fourier k).continuous.comp continuous_snd)
     have := ((hA m k).comp (measurable_fst.comp measurable_fst)).mul
       (hc.measurable.comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd))
     convert this using 1
@@ -1188,8 +1191,8 @@ theorem localProgressionForm_rect_split (m : ℕ) (dep : ℝ → ℕ) (hdep : Me
 
 /-- The partial sum, as a function, is the unmultiplied fast trigonometric polynomial. -/
 theorem coeFn_fast_partial_sum (f : Lp ℂ 2 fastHaar) (s : Finset ℤ) :
-    ⇑(∑ m ∈ s, fourierCoeff f m • fourierLp (T := 16) 2 m) =ᵐ[fastHaar]
-      fastCircleMultiplied s (fourierCoeff f) 1 0 := by
+    ⇑(∑ m ∈ s, AddCircle.fourierCoeff f m • AddCircle.fourierLp (T := 16) 2 m) =ᵐ[fastHaar]
+      fastCircleMultiplied s (AddCircle.fourierCoeff f) 1 0 := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -1198,9 +1201,10 @@ theorem coeFn_fast_partial_sum (f : Lp ℂ 2 fastHaar) (s : Finset ℤ) :
     simp [fastCircleMultiplied]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
-    filter_upwards [Lp.coeFn_add (fourierCoeff f a • fourierLp (T := 16) 2 a)
-      (∑ m ∈ s, fourierCoeff f m • fourierLp (T := 16) 2 m),
-      Lp.coeFn_smul (fourierCoeff f a) (fourierLp (T := 16) 2 a), coeFn_fourierLp 2 a, ih]
+    filter_upwards [Lp.coeFn_add (AddCircle.fourierCoeff f a • AddCircle.fourierLp (T := 16) 2 a)
+      (∑ m ∈ s, AddCircle.fourierCoeff f m • AddCircle.fourierLp (T := 16) 2 m),
+      Lp.coeFn_smul (AddCircle.fourierCoeff f a) (AddCircle.fourierLp (T := 16) 2 a),
+      AddCircle.coeFn_fourierLp 2 a, ih]
       with t h1 h2 h3 h4
     rw [h1, Pi.add_apply, h2, Pi.smul_apply, h3, h4]
     simp [fastCircleMultiplied, Finset.sum_insert ha, ePhase_zero]
@@ -1303,14 +1307,14 @@ theorem fast_form_tendsto (g : Fin 4 → FastCircle → ℂ) (gN : ℕ → Fin 4
   simpa using this
 
 theorem fourierCoeff_congr_fast {F G : FastCircle → ℂ} (h : F =ᵐ[fastHaar] G) (m : ℤ) :
-    fourierCoeff F m = fourierCoeff G m := by
-  unfold fourierCoeff
+    AddCircle.fourierCoeff F m = AddCircle.fourierCoeff G m := by
+  unfold AddCircle.fourierCoeff
   exact integral_congr_ae (h.mono fun t ht => by simp only [ht])
 
 /-- The symmetric fast partial sums `S_N F = Σ_{|m| ≤ N} F̂(m) e(m ·/16)` of an `L²` function on
 the fast circle, as functions. -/
 noncomputable def fastPartialSum (N : ℕ) (F : FastCircle → ℂ) : FastCircle → ℂ :=
-  fastCircleMultiplied (Finset.Icc (-(N : ℤ)) N) (fourierCoeff F) 1 0
+  fastCircleMultiplied (Finset.Icc (-(N : ℤ)) N) (AddCircle.fourierCoeff F) 1 0
 
 theorem continuous_fastPartialSum (N : ℕ) (F : FastCircle → ℂ) :
     Continuous (fastPartialSum N F) :=
@@ -1323,7 +1327,7 @@ theorem fastPartialSum_tendsto {F : FastCircle → ℂ} (hF : MemLp F 2 fastHaar
   have h := fast_partial_sums_tendsto (hF.toLp F)
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm (f_lim_ℒp := hF)] at h
   refine h.congr fun N => eLpNorm_congr_ae ?_
-  have hc : fourierCoeff (⇑(hF.toLp F)) = fourierCoeff F :=
+  have hc : AddCircle.fourierCoeff (⇑(hF.toLp F)) = AddCircle.fourierCoeff F :=
     funext fun m => fourierCoeff_congr_fast (MemLp.coeFn_toLp hF) m
   filter_upwards [coeFn_fast_partial_sum (hF.toLp F) (Finset.Icc (-(N : ℤ)) N)] with t ht
   simp only [Pi.sub_apply, fastPartialSum]
@@ -1331,8 +1335,9 @@ theorem fastPartialSum_tendsto {F : FastCircle → ℂ} (hF : MemLp F 2 fastHaar
 
 /-- Bessel's inequality for the Fourier coefficients of a function. -/
 theorem fast_bessel_fn {F : FastCircle → ℂ} (hF : MemLp F 2 fastHaar) (s : Finset ℤ) :
-    ENNReal.ofReal (∑ m ∈ s, ‖fourierCoeff F m‖ ^ 2) ≤ ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar := by
-  have hc : fourierCoeff (⇑(hF.toLp F)) = fourierCoeff F :=
+    ENNReal.ofReal (∑ m ∈ s, ‖AddCircle.fourierCoeff F m‖ ^ 2) ≤
+      ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar := by
+  have hc : AddCircle.fourierCoeff (⇑(hF.toLp F)) = AddCircle.fourierCoeff F :=
     funext fun m => fourierCoeff_congr_fast (MemLp.coeFn_toLp hF) m
   have hb := fast_bessel (hF.toLp F) s
   rw [hc] at hb
@@ -1673,7 +1678,7 @@ theorem measurable_multiplied_slotLift {Ω : Type*} [MeasurableSpace Ω] {δ : �
     {z : Fin 4 → Ω → ℝ → ℂ} (hz : ∀ j, Measurable (Function.uncurry (z j))) (j : Fin 4) (m : ℤ)
     (s : Finset ℤ) (c : ℤ) (g : Ω → ℤ → ℂ) (hg : Measurable fun p : Ω × ℤ => g p.1 p.2) :
     Measurable fun p : (Ω × ℝ) × FastCircle =>
-      fastCircleMultiplied s (fun k => g p.1.1 m * fourierCoeff
+      fastCircleMultiplied s (fun k => g p.1.1 m * AddCircle.fourierCoeff
         (slotLift δ (fun i => z i p.1.1) j m) k) c p.1.2 p.2 := by
   unfold fastCircleMultiplied
   refine Finset.measurable_sum _ fun k _ => ?_
@@ -1683,8 +1688,8 @@ theorem measurable_multiplied_slotLift {Ω : Type*} [MeasurableSpace Ω] {δ : �
     (measurable_fst.comp measurable_fst : Measurable fun p : (Ω × ℝ) × FastCircle => p.1.1)
   have h3 : Measurable fun p : (Ω × ℝ) × FastCircle => ePhase (p.1.2 * (k : ℝ) ^ 2 / c) :=
     continuous_ePhase.measurable.comp (by fun_prop)
-  have h4 : Measurable fun p : (Ω × ℝ) × FastCircle => fourier k p.2 :=
-    (fourier k).continuous.measurable.comp measurable_snd
+  have h4 : Measurable fun p : (Ω × ℝ) × FastCircle => AddCircle.fourier k p.2 :=
+    (AddCircle.fourier k).continuous.measurable.comp measurable_snd
   exact ((h1.mul h2).mul h3).mul h4
 
 namespace BlockData
@@ -1719,7 +1724,7 @@ theorem ae_memLp (P : Measure Ω) [IsProbabilityMeasure P] {C4 : ℝ}
     exact (((D.z_meas j).eNorm.pow_const _).lintegral_prod_right').pow_const _
   have hm := hm0.pow_const (4 : ℝ)
   filter_upwards [ae_lt_top hm hlt.ne] with σ hσ
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   change eLpNorm (D.z j σ) 2 volume < ⊤
   by_contra hc
   rw [not_lt, top_le_iff] at hc
@@ -1753,7 +1758,7 @@ theorem measurable_fastFormAt_partial (N : ℕ) (n : ℤ × ℤ) :
       unfold fastPartialSum fastCircleMultiplied
       refine Finset.measurable_sum _ fun k _ => ?_
       exact (((measurable_fourierCoeff_slotLift (δ := D.δ) D.z_meas j _ k).comp
-        measurable_fst).mul measurable_const).mul ((fourier k).continuous.measurable.comp
+        measurable_fst).mul measurable_const).mul ((AddCircle.fourier k).continuous.measurable.comp
           ((continuous_fastCoord _).measurable.comp measurable_snd))
   exact ((Finset.measurable_prod _ fun j _ => hj j).stronglyMeasurable.integral_prod_right'
     (ν := fastHaar.prod fastHaar)).measurable
@@ -1842,7 +1847,7 @@ variable {κ : LocalKernelClass} {Ω : Type*} [MeasurableSpace Ω] (D : BlockDat
 noncomputable def multWith (N : ℕ) (w : Fin 4 → ℤ → ℂ) (γ : ℝ) (σ : Ω) :
     Fin 4 → ℤ → FastCircle → ℂ :=
   fun j m => fastCircleMultiplied (Finset.Icc (-(N : ℤ)) N)
-    (fun k => w j m * fourierCoeff (slotLift D.δ (D.inp σ) j m) k) (fastSlotC j) γ
+    (fun k => w j m * AddCircle.fourierCoeff (slotLift D.δ (D.inp σ) j m) k) (fastSlotC j) γ
 
 theorem continuous_multWith (N : ℕ) (w : Fin 4 → ℤ → ℂ) (γ : ℝ) (σ : Ω) (j : Fin 4)
     (m : ℤ) :
@@ -1895,10 +1900,11 @@ end BlockData
 
 /-- Bessel's inequality in `ℝ≥0∞` for any measurable function on the fast circle. -/
 theorem fast_bessel_enorm {F : FastCircle → ℂ} (hF : Measurable F) (s : Finset ℤ) :
-    ENNReal.ofReal (∑ m ∈ s, ‖fourierCoeff F m‖ ^ 2) ≤ ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar := by
+    ENNReal.ofReal (∑ m ∈ s, ‖AddCircle.fourierCoeff F m‖ ^ 2) ≤
+      ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar := by
   by_cases hfin : ∫⁻ t, ‖F t‖ₑ ^ (2 : ℝ) ∂fastHaar < ⊤
   · have hL : MemLp F 2 fastHaar := by
-      rw [memLp_iff, eLpNorm_two_eq hF.aestronglyMeasurable]
+      rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_two_eq hF.aestronglyMeasurable]
       exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne
     exact fast_bessel_fn hL s
   · rw [not_lt, top_le_iff] at hfin
@@ -2067,11 +2073,12 @@ theorem card_slow_le {I : ℤ × ℤ} (hI : I ∈ D.cells) (j : Fin 4) :
 a cell. -/
 noncomputable def cellCoef (w : Fin 4 → ℤ → ℂ) (I : ℤ × ℤ) (j : Fin 4) (σ : Ω) (m k : ℤ) : ℂ := by
   classical
-  exact if m ∈ D.slow I j then w j m * fourierCoeff (slotLift D.δ (D.inp σ) j m) k else 0
+  exact if m ∈ D.slow I j then w j m * AddCircle.fourierCoeff (slotLift D.δ (D.inp σ) j m) k else 0
 
 theorem cellCoef_of_mem (w : Fin 4 → ℤ → ℂ) {I : ℤ × ℤ} {j : Fin 4} (σ : Ω) {m : ℤ}
     (hm : m ∈ D.slow I j) :
-    D.cellCoef w I j σ m = fun k => w j m * fourierCoeff (slotLift D.δ (D.inp σ) j m) k := by
+    D.cellCoef w I j σ m =
+      fun k => w j m * AddCircle.fourierCoeff (slotLift D.δ (D.inp σ) j m) k := by
   classical
   funext k; simp [cellCoef, hm]
 
@@ -2519,7 +2526,7 @@ end BlockData
 
 theorem fastRep_mem (j : Fin 4) (t : FastCircle) :
     fastRep j t ∈ Set.Ico (fastLiftLeft j) (fastLiftLeft j + 16) :=
-  (AddCircle.equivIco 16 (fastLiftLeft j) t).2
+  (AddCircle.equivIco 16 (fastLiftLeft j) t).property
 
 /-- The rounded-center kernel of a kernel with local progression support on `[a, a + r]` has
 local progression support on `[a - 3δ, a + r + 3δ]`. -/
@@ -2595,7 +2602,7 @@ theorem slotLift_eq_zero {m : ℤ} (hm : m ∉ D.T) (σ : Ω) (j : Fin 4) :
 theorem multWith_eq_zero (N : ℕ) (w : Fin 4 → ℤ → ℂ) (γ : ℝ) (σ : Ω) (j : Fin 4) {m : ℤ}
     (hm : m ∉ D.T) : D.multWith N w γ σ j m = 0 := by
   funext t
-  simp [multWith, fastCircleMultiplied, D.slotLift_eq_zero hm, fourierCoeff]
+  simp [multWith, fastCircleMultiplied, D.slotLift_eq_zero hm, AddCircle.fourierCoeff]
 
 /-- The interval inputs of the comparison at the fast point `x ∈ T₀²` (blueprint line 2346), with
 `c = 1/8`. -/
@@ -2708,9 +2715,6 @@ theorem cell_lattice_eq_interval (N : ℕ) (w : Fin 4 → ℤ → ℂ) (γ : ℝ
     integral_const_mul]
   push_cast
   field_simp
-  have hne : ((D.len I : ℂ) * D.δ) ≠ 0 :=
-    mul_ne_zero (by exact_mod_cast hr.ne') (by exact_mod_cast hδ.ne')
-  rw [mul_div_mul_left _ _ hne]
 
 theorem round_form_eq (I : ℤ × ℤ) (hI : I ∈ D.cells) (f : Fin 4 → ℝ → ℂ)
     (hf : ∀ j, Measurable (f j)) (hL : ∀ j, MemLp (f j) 2 volume) :
@@ -2828,14 +2832,14 @@ theorem multWith_fourth (P : Measure Ω) [IsProbabilityMeasure P] {C4 : ℝ}
       2 * ‖w j m‖ₑ ^ 4 * D.slotMass σ j m ^ (2 : ℝ) := by
     intro σ
     have h4 := lintegral_fastCircle_fourth (Finset.Icc (-(N : ℤ)) N)
-      (fun k => w j m * fourierCoeff (slotLift D.δ (D.inp σ) j m) k)
+      (fun k => w j m * AddCircle.fourierCoeff (slotLift D.δ (D.inp σ) j m) k)
       (fastSlotC_ne_zero j) (fastSlotC_dvd j)
     refine h4.trans ?_
     have hb := fast_bessel_enorm (measurable_slotLift (δ := D.δ) (D.measurable_inp σ) j m)
       (Finset.Icc (-(N : ℤ)) N)
     simp only [norm_mul, mul_pow, ← Finset.mul_sum]
     have hS : 0 ≤ ∑ i ∈ Finset.Icc (-(N : ℤ)) N,
-        ‖fourierCoeff (slotLift D.δ (D.inp σ) j m) i‖ ^ 2 :=
+        ‖AddCircle.fourierCoeff (slotLift D.δ (D.inp σ) j m) i‖ ^ 2 :=
       Finset.sum_nonneg fun _ _ => by positivity
     have e1 : ENNReal.ofReal ((‖w j m‖ ^ 2) ^ 2) = ‖w j m‖ₑ ^ 4 := by
       rw [← pow_mul, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
@@ -3518,7 +3522,7 @@ theorem measurable_fastFormAt_mult (N : ℕ) (w : Fin 4 → ℤ → ℂ) (n : �
     unfold multWith fastCircleMultiplied
     refine Finset.measurable_sum _ fun k _ => ?_
     have h1 : Measurable fun s : (Ω × ℝ) × (FastCircle × FastCircle) =>
-        fourierCoeff (slotLift D.δ (D.inp s.1.1) j (latticeCoord j n)) k :=
+        AddCircle.fourierCoeff (slotLift D.δ (D.inp s.1.1) j (latticeCoord j n)) k :=
       (measurable_fourierCoeff_slotLift (δ := D.δ) D.z_meas j (latticeCoord j n) k).comp
         (measurable_fst.comp measurable_fst)
     have h2 : Measurable fun s : (Ω × ℝ) × (FastCircle × FastCircle) =>
@@ -3526,8 +3530,8 @@ theorem measurable_fastFormAt_mult (N : ℕ) (w : Fin 4 → ℤ → ℂ) (n : �
       continuous_ePhase.measurable.comp
         (((measurable_snd.comp measurable_fst).mul_const _).div_const _)
     have h3 : Measurable fun s : (Ω × ℝ) × (FastCircle × FastCircle) =>
-        fourier k (fastCoord j s.2) :=
-      (fourier k).continuous.measurable.comp
+        AddCircle.fourier k (fastCoord j s.2) :=
+      (AddCircle.fourier k).continuous.measurable.comp
         ((continuous_fastCoord _).measurable.comp measurable_snd)
     exact ((measurable_const.mul h1).mul h2).mul h3
   exact ((Finset.measurable_prod _ fun j _ => hj j).stronglyMeasurable.integral_prod_right'
@@ -4775,7 +4779,7 @@ theorem ae_memLp_root (hL : T.LeafBound z) (P : Measure Ω) [IsProbabilityMeasur
     rw [this]
     exact (((hzσ j).eNorm.pow_const _).lintegral_prod_right').pow_const _
   filter_upwards [ae_lt_top (hm0.pow_const (4 : ℝ)) hlt.ne] with σ hσ
-  rw [memLp_iff, eLpNorm_indicator_eq_eLpNorm_restrict
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_indicator_eq_eLpNorm_restrict
     (dyadicGridCell_measurable G _ _).nullMeasurableSet]
   by_contra hc
   rw [not_lt, top_le_iff] at hc

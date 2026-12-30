@@ -30,7 +30,7 @@ def kernel (t : ℝ) (x y : X) := ∑' n, term n t x y
 
 lemma decay_bound (n : ℕ) {a t : ℝ} (ha : 0 < a) (ht : a ≤ t) :
     decay n t ≤ exp (-a) ^ n := by
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   apply exp_le_exp.mpr
   have hn : (n : ℝ) ≤ rate n := by
     have h : (n:ℝ) ≤ (n:ℝ)^2 := by exact_mod_cast Nat.le_self_pow (by decide : 2 ≠ 0) n

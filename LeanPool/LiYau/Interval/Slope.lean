@@ -41,8 +41,8 @@ lemma ac_lip {p : ℝ → ℝ} (hp : AbsolutelyContinuousOnInterval p 0 1)
         measurableSet_le (measurable_deriv p).norm measurable_const
       exact (measurableInterval.compl.union measurableDerivativeBound).congr
         (by ext; simp [imp_iff_not_or])
-    rw [← unitInterval.measurePreserving_coe.map_eq,
-      ae_map_iff measurable_subtype_coe.aemeasurable measurableBound]
+    rw [← unitInterval.measurePreserving_subtypeVal.map_eq,
+      ae_map_iff measurable_subtypeVal.aemeasurable measurableBound]
     rw [ae_restrict_iff' isOpen_ball.measurableSet] at hb
     exact hb.mono fun _ hz hm => hz (ht (uIoc_subset_uIcc hm))
   have h := intervalIntegral.norm_integral_le_of_norm_le_const_ae he

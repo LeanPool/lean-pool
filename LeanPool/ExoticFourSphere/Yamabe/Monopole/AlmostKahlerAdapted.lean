@@ -137,7 +137,7 @@ private theorem omega_test (hθ : θ.IsInvertible) (t : Spin4) (c : ℝ) (hc : |
   have hval : (Sp1.ad t.1 Z) 0 = c := by
     have htest := DFunLike.congr_fun h
       ![θ.inverse (quat.symm 1), θ.inverse (quat.symm (ImaginaryQuaternion.quat Z))]
-    rw [omega_quat, rotated_quat, ContinuousAlternatingMap.smul_apply, omega_quat,
+    rw [omega_quat, rotated_quat, smul_apply, omega_quat,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero,
       hθ.self_apply_inverse, hθ.self_apply_inverse, quat.apply_symm_apply, quat.apply_symm_apply,
       star_one, one_mul, ← Sp1.quat_ad] at htest
@@ -162,7 +162,7 @@ theorem rotate_diag (t : Spin4) (z : Circle) (ht : t.1 = Sp1.diag z) :
     simp
     linear_combination q.imI * hz
   · ext v : 1
-    rw [beta_quat, ContinuousAlternatingMap.smul_apply, beta_quat, rotated_quat, ht]
+    rw [beta_quat, smul_apply, beta_quat, rotated_quat, ht]
     generalize star _ * quat _ = q
     apply Complex.ext <;> simp [sq] <;> ring
 
@@ -173,12 +173,12 @@ theorem rotate_conj (t : Spin4) (z : Circle) (ht : t.1 = Sp1.diag z * Sp1.j) :
     rw [pow_two, pow_two, ← Complex.normSq_apply, Complex.normSq_eq_norm_sq]; simp
   constructor
   · ext v
-    rw [omega_quat, ContinuousAlternatingMap.neg_apply, omega_quat, rotated_quat, ht]
+    rw [omega_quat, neg_apply, omega_quat, rotated_quat, ht]
     generalize star _ * quat _ = q
     simp [ImaginaryQuaternion.Y]
     linear_combination (-q.imI) * hz
   · ext v : 1
-    rw [beta_quat, ContinuousAlternatingMap.smul_apply, bar_apply, beta_quat, rotated_quat, ht]
+    rw [beta_quat, smul_apply, bar_apply, beta_quat, rotated_quat, ht]
     generalize star _ * quat _ = q
     apply Complex.ext <;> simp [sq, ImaginaryQuaternion.Y] <;> ring
 

@@ -39,19 +39,16 @@ theorem continuous_slice_sum {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
       shortExitBulkValue p 0 t zero_le gp := by
     have h := lastPassage_prefix_readout p (fun i => B i ω) ℓ 0 A (A + t)
       (le_add_of_nonneg_right t.coe_nonneg)
-    have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t
-      := by
-      apply Subtype.ext
-      simp
+    have he : (⟨A + (t : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right t.coe_nonneg)⟩ : ℝ≥0) = t :=
+      NNReal.eq (add_sub_cancel_left A (t : ℝ))
     rw [he] at h
     exact h
   have hq (t : ℝ≥0) : suffixSliceValue B q j C t ω =
       shortExitBulkValue q 0 t zero_le gq := by
     have h := lastPassage_suffix_readout q (fun i => B i ω) j 0 C (C - t)
       (sub_le_self C t.coe_nonneg)
-    have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t := by
-      apply Subtype.ext
-      simp
+    have he : (⟨C - (C - (t : ℝ)), sub_nonneg.mpr (sub_le_self C t.coe_nonneg)⟩ : ℝ≥0) = t :=
+      NNReal.eq (sub_sub_cancel C (t : ℝ))
     rw [he] at h
     exact h
   -- Compose continuous bulk endpoints with the two continuous durations.

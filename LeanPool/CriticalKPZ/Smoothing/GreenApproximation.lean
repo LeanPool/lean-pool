@@ -987,17 +987,14 @@ a sampled continuum heat sum, and the integrated local-CLT remainder. The
 integrand on the left is integrable by the first conjunct. -/
 theorem integral_truncatedGreen_latticePoint_split_le :
     ∃ C : ℝ, 0 < C ∧ ∀ (N L R : ℕ), 0 < N → R ≤ L →
-      ∀ (φ : Plane → ℝ), Measurable φ → Integrable φ →
-        ∀ B : ℝ, (∀ x, |φ x| ≤ B) →
+      ∀ (φ : Plane → ℝ), Measurable φ → Integrable φ → ∀ B : ℝ, (∀ x, |φ x| ≤ B) →
           Integrable (fun p : Plane × Plane => |φ p.1| * |φ p.2| *
             MomentBounds.truncatedGreen L (latticePoint N p.2 - latticePoint N p.1))
             (volume.prod volume) ∧
           (∫ p : Plane × Plane, |φ p.1| * |φ p.2| *
             MomentBounds.truncatedGreen L (latticePoint N p.2 - latticePoint N p.1)) ≤
-            (4 * (R : ℝ) / N) * B * (∫ x : Plane, |φ x|) +
-              (4 / N) * (∑ r ∈ Finset.Icc (R + 1) L,
-                ∫ p : Plane × Plane, |φ p.1| * |φ p.2| *
-                  heatKernel (((2 * r : ℕ) : ℝ) / N)
+            (4 * (R : ℝ) / N) * B * (∫ x : Plane, |φ x|) + (4 / N) * (∑ r ∈ Finset.Icc (R + 1) L,
+                ∫ p : Plane × Plane, |φ p.1| * |φ p.2| * heatKernel (((2 * r : ℕ) : ℝ) / N)
                     (cellSample N p.2 - cellSample N p.1)) +
               (∑ r ∈ Finset.Icc (R + 1) L,
                 C / ((2 * (r : ℝ)) ^ 2) * (∫ x : Plane, |φ x|) ^ 2) := by
@@ -1014,14 +1011,11 @@ theorem integral_truncatedGreen_latticePoint_split_le :
   let Heat (r : ℕ) : Plane × Plane → ℝ := fun p =>
     F p * heatKernel (((2 * r : ℕ) : ℝ) / N) (d p)
   let Error (r : ℕ) : Plane × Plane → ℝ := fun p =>
-    F p * |srwKernel (2 * r) (z p) -
-      2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p))|
+    F p * |srwKernel (2 * r) (z p) - 2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p))|
   have hFInt : Integrable F (volume.prod volume) := by
     simpa only [F, Real.norm_eq_abs] using hint.norm.mul_prod hint.norm
-  have hFnonneg (p : Plane × Plane) : 0 ≤ F p :=
-    mul_nonneg (abs_nonneg _) (abs_nonneg _)
-  have hFmeas : Measurable F :=
-    (continuous_abs.measurable.comp (hφ.comp measurable_fst)).mul
+  have hFnonneg (p : Plane × Plane) : 0 ≤ F p := mul_nonneg (abs_nonneg _) (abs_nonneg _)
+  have hFmeas : Measurable F := (continuous_abs.measurable.comp (hφ.comp measurable_fst)).mul
       (continuous_abs.measurable.comp (hφ.comp measurable_snd))
   have hzmeas : Measurable z := by
     dsimp [z]
@@ -1032,16 +1026,13 @@ theorem integral_truncatedGreen_latticePoint_split_le :
     exact (measurable_cellSample N).comp measurable_snd |>.sub
       ((measurable_cellSample N).comp measurable_fst)
   have hLowInt : Integrable Low (volume.prod volume) := by
-    simpa [Low, F, z] using
-      integrable_truncatedGreen_latticePoint_of R N φ hφ hint
-  have hrowEq : ∀ p : Plane × Plane,
-      latticeRepresentative N (z p) = d p := by
+    simpa [Low, F, z] using integrable_truncatedGreen_latticePoint_of R N φ hφ hint
+  have hrowEq : ∀ p : Plane × Plane, latticeRepresentative N (z p) = d p := by
     intro p
     dsimp [z, d, latticeRepresentative, cellSample]
     rw [Critical2DKPZ.Collision.siteToPlane_sub]
     exact smul_sub _ _ _
-  have htime (r : ℕ) (hr : r ∈ I) :
-      0 < (((2 * r : ℕ) : ℝ) / N) := by
+  have htime (r : ℕ) (hr : r ∈ I) : 0 < (((2 * r : ℕ) : ℝ) / N) := by
     have hr1 : 1 ≤ r := by
       change r ∈ Finset.Icc (R + 1) L at hr
       have h := (Finset.mem_Icc.mp hr).1
@@ -1052,8 +1043,7 @@ theorem integral_truncatedGreen_latticePoint_split_le :
   have hHeatMeas (r : ℕ) : Measurable (Heat r) := by
     dsimp [Heat]
     exact hFmeas.mul ((measurable_heatKernel _).comp hdmeas)
-  have hHeatInt (r : ℕ) (hr : r ∈ I) :
-      Integrable (Heat r) (volume.prod volume) := by
+  have hHeatInt (r : ℕ) (hr : r ∈ I) : Integrable (Heat r) (volume.prod volume) := by
     let t : ℝ := ((2 * r : ℕ) : ℝ) / N
     have ht : 0 < t := by simpa [t] using htime r hr
     have hmajor : Integrable (fun p : Plane × Plane =>
@@ -1062,12 +1052,9 @@ theorem integral_truncatedGreen_latticePoint_split_le :
     apply hmajor.mono' (hHeatMeas r).aestronglyMeasurable
     filter_upwards [] with p
     dsimp [Heat, t]
-    rw [abs_mul, abs_of_nonneg (hFnonneg p),
-      abs_of_nonneg (heatKernel_nonneg ht.le _)]
-    exact mul_le_mul_of_nonneg_left
-      (heatKernel_le_at_zero ht.le _) (hFnonneg p)
-  have hErrorInt (r : ℕ) (hr : r ∈ I) :
-      Integrable (Error r) (volume.prod volume) := by
+    rw [abs_mul, abs_of_nonneg (hFnonneg p), abs_of_nonneg (heatKernel_nonneg ht.le _)]
+    exact mul_le_mul_of_nonneg_left (heatKernel_le_at_zero ht.le _) (hFnonneg p)
+  have hErrorInt (r : ℕ) (hr : r ∈ I) : Integrable (Error r) (volume.prod volume) := by
     have hr1 : 1 ≤ r := by
       change r ∈ Finset.Icc (R + 1) L at hr
       have h := (Finset.mem_Icc.mp hr).1
@@ -1075,8 +1062,7 @@ theorem integral_truncatedGreen_latticePoint_split_le :
     have hEven : Even (2 * r) := ⟨r, by omega⟩
     have h := hErrorAll N (2 * r) (by omega) hEven φ hint
     simpa [Error, F, z] using h.1
-  have hErrorLe (r : ℕ) (hr : r ∈ I) :
-      (∫ p : Plane × Plane, Error r p) ≤
+  have hErrorLe (r : ℕ) (hr : r ∈ I) : (∫ p : Plane × Plane, Error r p) ≤
         C / ((2 * (r : ℝ)) ^ 2) * (∫ x : Plane, |φ x|) ^ 2 := by
     have hr1 : 1 ≤ r := by
       change r ∈ Finset.Icc (R + 1) L at hr
@@ -1084,8 +1070,7 @@ theorem integral_truncatedGreen_latticePoint_split_le :
       omega
     have hEven : Even (2 * r) := ⟨r, by omega⟩
     have h := hErrorAll N (2 * r) (by omega) hEven φ hint
-    simpa [Error, F, z, Nat.cast_mul, Nat.cast_ofNat,
-      mul_div_cancel_left₀] using h.2
+    simpa [Error, F, z, Nat.cast_mul, Nat.cast_ofNat, mul_div_cancel_left₀] using h.2
   have hTermInt (r : ℕ) (hr : r ∈ I) :
       Integrable (fun p : Plane × Plane => (4 / (N : ℝ)) * Heat r p + Error r p)
         (volume.prod volume) :=
@@ -1099,22 +1084,19 @@ theorem integral_truncatedGreen_latticePoint_split_le :
   have hLhsInt : Integrable (fun p : Plane × Plane =>
       F p * MomentBounds.truncatedGreen L (z p)) (volume.prod volume) := by
     simpa [F, z] using integrable_truncatedGreen_latticePoint_of L N φ hφ hint
-  have hsplit (w : Site) :
-      MomentBounds.truncatedGreen L w = MomentBounds.truncatedGreen R w +
+  have hsplit (w : Site) : MomentBounds.truncatedGreen L w = MomentBounds.truncatedGreen R w +
         ∑ r ∈ I, srwKernel (2 * r) w := truncatedGreen_split_at hRL w
   have hscaled (r : ℕ) (p : Plane × Plane) :
       2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p)) =
         (4 / (N : ℝ)) * heatKernel (((2 * r : ℕ) : ℝ) / N) (d p) := by
     rw [← hrowEq]
     exact heatKernel_scaled_latticeRepresentative hN r (z p)
-  have hkernel (r : ℕ) (p : Plane × Plane) :
-      srwKernel (2 * r) (z p) ≤
+  have hkernel (r : ℕ) (p : Plane × Plane) : srwKernel (2 * r) (z p) ≤
         (4 / (N : ℝ)) * heatKernel (((2 * r : ℕ) : ℝ) / N) (d p) +
           |srwKernel (2 * r) (z p) -
             2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p))| := by
     calc
-      srwKernel (2 * r) (z p) =
-          (srwKernel (2 * r) (z p) -
+      srwKernel (2 * r) (z p) = (srwKernel (2 * r) (z p) -
             2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p))) +
             2 * heatKernel (((2 * r : ℕ) : ℝ) / 2) (siteToPlane (z p)) := by ring
       _ ≤ |srwKernel (2 * r) (z p) -

@@ -50,7 +50,7 @@ successor-cofinal supremum over the ladder stages. -/
 private theorem beth_omega1_le_Lomega1omegaHanfNumber :
     Cardinal.beth (Ordinal.omega 1) ≤ Lomega1omegaHanfNumber := by
   rw [← FirstOrder.HanfLadder.iSup_beth_add_one_omega1]
-  exact ciSup_le' fun α => (beth_add_one_lt_Lomega1omegaHanfNumber α.2).le
+  exact ciSup_le' fun α => (beth_add_one_lt_Lomega1omegaHanfNumber α.property).le
 
 /-- **The Hanf number of `L_{ω₁ω}` is exactly `ℶ_{ω₁}`** (Morley; Marker, Theorem 5.4): the
 Morley–Hanf upper bound `morley_hanf` is sharp. -/

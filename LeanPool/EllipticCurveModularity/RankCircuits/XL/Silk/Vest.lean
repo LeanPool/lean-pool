@@ -153,7 +153,7 @@ lemma saturate_vest (hn : 0 < n) (hf : f ∈ K) (hx : x ∈ K)
 lemma dimension (ne : m ≠ 0) (hx : x ∈ m) :
     ∃ y ∈ m, ∀ n : ℕ, y ^ n ∉ R * ⌜x⌝ := by
   by_contra! q
-  obtain ⟨z,hz,nz⟩ := IsConcreteLE.not_le_iff_exists.mp (show ¬m ≤ 0 by silk)
+  obtain ⟨z,hz,nz⟩ := not_le_iff_exists_mem_notMem.mp (show ¬m ≤ 0 by silk)
   obtain ⟨_,w⟩ := q z hz
   have u : UnitAt R x := by
     refine s.cuts.unit_iff.mpr ⟨by silk,by silk [s.point,s.cuts.le],fun v hv => ?_⟩

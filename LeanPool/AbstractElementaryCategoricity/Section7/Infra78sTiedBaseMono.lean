@@ -66,7 +66,7 @@ theorem infra_78s_tied_base_mono {K : AbstractElementaryClass.{u}} {S : SystemSh
         obtain ⟨Y0, hY0⟩ := infra_610s_ta_move hW g hg le_rfl sX Y (hY.trans_lt hτμ)
         have ht := hc sX Y Y0 hκX hY (hY.trans_lt hτμ) hY0
         refine le_trans ?_ (sX.few_exceptions Y0 hY)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -74,7 +74,7 @@ theorem infra_78s_tied_base_mono {K : AbstractElementaryClass.{u}} {S : SystemSh
             exact this)
         have e1 := W.diagram_symm _ _ _ _ ht
         have e2 := W.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := W.diagram_trans _ _ _ _ _ _ e2 (hY0 j.1)
+        have e3 := W.diagram_trans _ _ _ _ _ _ e2 (hY0 j.val)
         exact infra_613s_diagramEq_of_eq e3 (fun t => by cases t <;> rfl) (fun t => rfl) }
   have hιX : #ι ≤ sX.τ := hτlo
   obtain ⟨Z1, hZ1a, hZ1b⟩ := infra_613s_common_move hW f hf seq b Z hιμ

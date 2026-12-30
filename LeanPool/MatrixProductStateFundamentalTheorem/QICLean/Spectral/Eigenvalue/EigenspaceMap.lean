@@ -91,7 +91,7 @@ theorem exists_eigenvector_mem_ker_of_commute
   obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue (f.restrict hmaps)
   obtain ⟨y, hy_eig, hy_ne⟩ := hμ.exists_hasEigenvector
   rw [Module.End.mem_eigenspace_iff] at hy_eig
-  refine ⟨μ, y, ?_, y.2, ?_⟩
+  refine ⟨μ, y, ?_, y.property, ?_⟩
   · intro hy_zero
     exact hy_ne (Subtype.ext hy_zero)
   · exact congrArg Subtype.val hy_eig

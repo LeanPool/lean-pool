@@ -259,7 +259,8 @@ theorem coeff_monomial (N i j m : ℕ) (hN : m + 1 ≤ N) :
   rw [←map_pow,←map_pow,←map_mul,←map_mul,TruncatedFree.coefficient_quotient,
     ite_eq_left (by simpa using hN)]
   simp only [atom,MonoidAlgebra.single_pow,one_pow,MonoidAlgebra.single_mul_single,one_mul]
-  simp only [MonoidAlgebra.coeff_single,Finsupp.single_apply,middle_power_match]
+  simp only [MonoidAlgebra.coeff_single,Finsupp.single_apply]
+  exact if_congr (eq_comm.trans (middle_power_match i j m)) rfl rfl
 
 theorem coeff_Y_prefix (N i m : ℕ) (hN : m + 1 ≤ N) (hm : 0 < m) (p : Q R N) :
     coeff N (GenericIhara.depthOneWord m) (gen N true^i*p)=

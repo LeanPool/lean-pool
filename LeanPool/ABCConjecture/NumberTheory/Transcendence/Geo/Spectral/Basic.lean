@@ -193,7 +193,7 @@ theorem isSpectralMap_of_basis {f : X → Y} {B : Set (Set Y)} (hB : IsTopologic
     obtain ⟨F, hF, rfl⟩ := eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open
       (Subtype.val : B → Set Y) (by simpa) t hc ho
     rw [preimage_iUnion₂]
-    exact hF.isCompact_biUnion fun s _ => (h _ s.2).2⟩
+    exact hF.isCompact_biUnion fun s _ => (h _ s.property).2⟩
 
 theorem isSpectralMap_of_subbasis [CompactSpace X] [QuasiSeparatedSpace X]
     {f : X → Y} {B : Set (Set Y)} (hB : ‹TopologicalSpace Y› = generateFrom B)

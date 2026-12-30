@@ -2285,7 +2285,7 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.exists_minimum_disk_subleve
     ∃ ρ > (0 : ℝ),
       f p + ρ ^ 2 < b ∧
         ∃ e : Smale.MorseHandle.UnitDisk c.PositiveCoordinates ≃ₜ { x : M // f x ≤ f p + ρ ^ 2 },
-          ∀ v, f (e v).1 = f p + ρ ^ 2 * ‖(v : c.PositiveCoordinates)‖ ^ 2 := by
+          ∀ v, f (e v).val = f p + ρ ^ 2 * ‖(v : c.PositiveCoordinates)‖ ^ 2 := by
   have hglobal : ∀ x, f p ≤ f x := by
     intro x
     by_contra! h
@@ -2331,19 +2331,19 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.exists_minimum_disk_subleve
     exact congrArg Prod.snd heq
   have hsurj : Function.Surjective h := by
     intro y
-    have hyS : y.1 ∈ c.splitChart.source :=
+    have hyS : y.val ∈ c.splitChart.source :=
       hsublevel
-        (show f y.1 ≤ f p + ε from by
-          have hy := y.2
+        (show f y.val ≤ f p + ε from by
+          have hy := y.property
           linarith only [hsqε, hy])
     have heq := c.splitChart_equation hyS
-    have hnegative : (c.splitChart y.1).1 = 0 := Subsingleton.elim _ _
+    have hnegative : (c.splitChart y.val).1 = 0 := Subsingleton.elim _ _
     rw [hnegative, norm_zero] at heq
-    have hypos : ‖(c.splitChart y.1).2‖ ≤ ρ := by
-      have hy := y.2
-      nlinarith only [hρ, heq, hy, norm_nonneg (c.splitChart y.1).2]
-    have hylower : f p - ρ ^ 2 ≤ f y.1 := by
-      have hy := hglobal y.1
+    have hypos : ‖(c.splitChart y.val).2‖ ≤ ρ := by
+      have hy := y.property
+      nlinarith only [hρ, heq, hy, norm_nonneg (c.splitChart y.val).2]
+    have hylower : f p - ρ ^ 2 ≤ f y.val := by
+      have hy := hglobal y.val
       linarith only [hy, sq_nonneg ρ]
     obtain ⟨⟨u, v⟩, huv⟩ :=
       (c.mem_range_attachingHandleMap_iff_inequalities ρ hρ hblock hyS).mpr ⟨hypos, hylower⟩
@@ -2625,13 +2625,13 @@ private def Smale.TwoDiskDecomposition.homeomorphSphere {n : ℕ} {M : Type*} [T
 private structure
     Smale.SublevelDisk (n : ℕ) {M : Type*} [TopologicalSpace M] (f : M → ℝ) (a : ℝ) where
   homeomorph : Hemisphere.Ball n ≃ₜ { x : M // f x ≤ a }
-  boundary_iff : ∀ v, f (homeomorph v).1 = a ↔ ‖(v : Hemisphere.Ambient n)‖ = 1
+  boundary_iff : ∀ v, f (homeomorph v).val = a ↔ ‖(v : Hemisphere.Ambient n)‖ = 1
 
 private def Smale.SublevelDisk.map {n : ℕ} {M : Type*} [TopologicalSpace M] {f : M → ℝ} {a : ℝ}
     (d : Smale.SublevelDisk n f a) : C(Smale.Hemisphere.Ball n, M)
     where
-  toFun v := (d.homeomorph v).1
-  continuous_toFun := continuous_subtype_val.comp d.homeomorph.continuous
+  toFun v := (d.homeomorph v).val
+  continuous_toFun := continuous_subtypeVal.comp d.homeomorph.continuous
 
 private theorem
     Smale.SublevelDisk.map_injective {n : ℕ} {M : Type*} [TopologicalSpace M] {f : M → ℝ}
@@ -2648,18 +2648,18 @@ private def
     z :=
     ⟨d.map (Smale.DiskDouble.boundary _ z),
       (d.boundary_iff _).mpr
-        (by simpa only [Smale.DiskDouble.boundary, mem_sphere_zero_iff_norm] using z.2)⟩
+        (by simpa only [Smale.DiskDouble.boundary, mem_sphere_zero_iff_norm] using z.property)⟩
   continuous_toFun :=
     (d.map.continuous.comp
-          (continuous_subtype_val.subtype_mk
-            (fun z => Metric.sphere_subset_closedBall z.2))).subtype_mk
+          (continuous_subtypeVal.subtype_mk
+            (fun z => Metric.sphere_subset_closedBall z.property))).subtype_mk
       _
 
 private theorem Smale.SublevelDisk.boundaryMap_injective {n : ℕ} {M : Type*} [TopologicalSpace M]
     {f : M → ℝ} {a : ℝ} (d : Smale.SublevelDisk n f a) : Function.Injective d.boundaryMap := by
   intro z w h
   have heq : d.map (Smale.DiskDouble.boundary _ z) = d.map (Smale.DiskDouble.boundary _ w) :=
-    congrArg (fun y : { x : M // f x = a } => y.1) h
+    congrArg (fun y : { x : M // f x = a } => y.val) h
   have h' := d.map_injective heq
   apply Subtype.ext
   exact congrArg (fun v : Smale.Hemisphere.Ball n => (v : Smale.Hemisphere.Ambient n)) h'
@@ -2667,13 +2667,13 @@ private theorem Smale.SublevelDisk.boundaryMap_injective {n : ℕ} {M : Type*} [
 private theorem Smale.SublevelDisk.boundaryMap_surjective {n : ℕ} {M : Type*} [TopologicalSpace M]
     {f : M → ℝ} {a : ℝ} (d : Smale.SublevelDisk n f a) : Function.Surjective d.boundaryMap := by
   intro y
-  let v := d.homeomorph.symm ⟨y.1, y.2.le⟩
-  have hv : (d.homeomorph v).1 = y.1 :=
-    congrArg Subtype.val (d.homeomorph.apply_symm_apply ⟨y.1, y.2.le⟩)
+  let v := d.homeomorph.symm ⟨y.val, y.property.le⟩
+  have hv : (d.homeomorph v).val = y.val :=
+    congrArg Subtype.val (d.homeomorph.apply_symm_apply ⟨y.val, y.property.le⟩)
   have hnorm : ‖(v : Smale.Hemisphere.Ambient n)‖ = 1 :=
-    (d.boundary_iff v).mp (by rw [hv]; exact y.2)
+    (d.boundary_iff v).mp (by rw [hv]; exact y.property)
   let z : Smale.DiskDouble.Boundary (Smale.Hemisphere.Ambient n) :=
-    ⟨v.1, mem_sphere_zero_iff_norm.mpr hnorm⟩
+    ⟨v.val, mem_sphere_zero_iff_norm.mpr hnorm⟩
   refine ⟨z, Subtype.ext ?_⟩
   exact hv
 
@@ -2701,8 +2701,8 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.exists_minimumSublevelDisk 
   obtain ⟨ρ, hρ, hab, e, he⟩ := exists_minimum_disk_sublevel_with_height c hf hunique hb
   let d := (c.minimumDiskHomeomorph hmin).symm.trans e
   have hd (v : Smale.Hemisphere.Ball (Module.finrank ℝ E)) :
-    f (d v).1 = f p + ρ ^ 2 * ‖(v : Smale.Hemisphere.Ambient (Module.finrank ℝ E))‖ ^ 2 := by
-    change f (e ((c.minimumDiskHomeomorph hmin).symm v)).1 = _
+    f (d v).val = f p + ρ ^ 2 * ‖(v : Smale.Hemisphere.Ambient (Module.finrank ℝ E))‖ ^ 2 := by
+    change f (e ((c.minimumDiskHomeomorph hmin).symm v)).val = _
     rw [he, c.norm_minimumDiskHomeomorph_symm]
   refine ⟨f p + ρ ^ 2, ⟨by linarith only [hρ, sq_pos_of_pos hρ], hab⟩, ⟨⟨d, ?_⟩⟩⟩
   intro v
@@ -2852,24 +2852,26 @@ private def Smale.FlowConstruction.regularSublevelHomeomorphOfFlow {X : Type*} [
     { x : X // f x ≤ a } ≃ₜ { x : X // f x ≤ b }
     where
   toFun
-    x := ⟨stretchFlow F f c ((b - c) / (a - c)) x.1, stretchFlow_le_target F hF hca hcb ha hb x.2⟩
+    x := ⟨stretchFlow F f c ((b - c) / (a - c)) x.val,
+        stretchFlow_le_target F hF hca hcb ha hb x.property⟩
   invFun
-    x := ⟨stretchFlow F f c ((a - c) / (b - c)) x.1, stretchFlow_le_target F hF hcb hca hb ha x.2⟩
-  left_inv x := Subtype.ext (stretchFlow_inverse F hF hca hcb ha hb x.2)
-  right_inv x := Subtype.ext (stretchFlow_inverse F hF hcb hca hb ha x.2)
+    x := ⟨stretchFlow F f c ((a - c) / (b - c)) x.val,
+        stretchFlow_le_target F hF hcb hca hb ha x.property⟩
+  left_inv x := Subtype.ext (stretchFlow_inverse F hF hca hcb ha hb x.property)
+  right_inv x := Subtype.ext (stretchFlow_inverse F hF hcb hca hb ha x.property)
   continuous_toFun :=
-    ((continuous_stretchFlow F f hf c _).comp continuous_subtype_val).subtype_mk _
+    ((continuous_stretchFlow F f hf c _).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((continuous_stretchFlow F f hf c _).comp continuous_subtype_val).subtype_mk _
+    ((continuous_stretchFlow F f hf c _).comp continuous_subtypeVal).subtype_mk _
 
 private theorem Smale.FlowConstruction.regularSublevelHomeomorphOfFlow_level_iff {X : Type*}
     [TopologicalSpace X] (F : Flow ℝ X) {f : X → ℝ} {c d a b : ℝ}
     (hF : ∀ x t, f x ∈ Set.Icc c d → f x + t ∈ Set.Icc c d → f (F t x) = f x + t)
     (hf : Continuous f) (hca : c < a) (hcb : c < b) (ha : a ≤ d) (hb : b ≤ d)
     (x : { x : X // f x ≤ a }) :
-    f ((regularSublevelHomeomorphOfFlow F hF hf hca hcb ha hb) x).1 = b ↔ f x.1 = a := by
-  change f (stretchFlow F f c ((b - c) / (a - c)) x.1) = b ↔ _
-  rw [stretchFlow_height F hF hca hcb ha hb x.2]
+    f ((regularSublevelHomeomorphOfFlow F hF hf hca hcb ha hb) x).val = b ↔ f x.val = a := by
+  change f (stretchFlow F f c ((b - c) / (a - c)) x.val) = b ↔ _
+  rw [stretchFlow_height F hF hca hcb ha hb x.property]
   exact stretchHeight_endpoint_iff hca hcb
 
 private theorem Smale.FlowConstruction.exists_regularSublevelHomeomorph_with_level {E M : Type*}
@@ -2877,7 +2879,7 @@ private theorem Smale.FlowConstruction.exists_regularSublevelHomeomorph_with_lev
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [CompactSpace M] {f : M → ℝ}
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f) {c a b : ℝ} (hca : c < a) (hcb : c < b)
     (hband : ∀ x, f x ∈ Set.Icc c (Max.max a b) → x ∉ Smale.ManifoldMorse.criticalPoints E f) :
-    ∃ e : { x : M // f x ≤ a } ≃ₜ { x : M // f x ≤ b }, ∀ x, f (e x).1 = b ↔ f x.1 = a := by
+    ∃ e : { x : M // f x ≤ a } ≃ₜ { x : M // f x ≤ b }, ∀ x, f (e x).val = b ↔ f x.val = a := by
   obtain ⟨F, hF⟩ := exists_heightTranslatingFlow hf hband
   refine
     ⟨regularSublevelHomeomorphOfFlow F hF hf.continuous hca hcb (le_max_left a b)
@@ -2890,7 +2892,7 @@ private theorem Smale.FlowConstruction.exists_regularSublevelHomeomorph_with_lev
 private def
     Smale.SublevelDisk.transport {M : Type*} [TopologicalSpace M] {n : ℕ} {f : M → ℝ} {a b : ℝ}
     (d : Smale.SublevelDisk n f a) (e : { x : M // f x ≤ a } ≃ₜ { x : M // f x ≤ b })
-    (he : ∀ x, f (e x).1 = b ↔ f x.1 = a) : Smale.SublevelDisk n f b
+    (he : ∀ x, f (e x).val = b ↔ f x.val = a) : Smale.SublevelDisk n f b
     where
   homeomorph := d.homeomorph.trans e
   boundary_iff v := (he (d.homeomorph v)).trans (d.boundary_iff v)
@@ -3077,8 +3079,8 @@ private theorem Smale.ManifoldMorse.SurgeryWindows.nonempty_firstSublevelDisk {E
 private def Smale.FlowConstruction.sublevelInclusion {M : Type*} [TopologicalSpace M] {f : M → ℝ}
     {a b : ℝ} (hab : a ≤ b) : C({ x : M // f x ≤ a }, { x : M // f x ≤ b })
     where
-  toFun x := ⟨x.1, x.2.trans hab⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun x := ⟨x.val, x.property.trans hab⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem Smale.FlowConstruction.sublevel_deformation_height {M : Type*} [TopologicalSpace M]
     {f : M → ℝ} {a b : ℝ} (F : Flow ℝ M)
@@ -3118,10 +3120,10 @@ private def Smale.FlowConstruction.sublevelRetraction {M : Type*} [TopologicalSp
     (hF : ∀ x t, f x ∈ Set.Icc a b → f x + t ∈ Set.Icc a b → f (F t x) = f x + t)
     (hf : Continuous f) : C({ x : M // f x ≤ b }, { x : M // f x ≤ a })
     where
-  toFun x := ⟨F (Min.min 0 (a - f x.1)) x.1, sublevel_retraction_mem F hF x.2⟩
+  toFun x := ⟨F (Min.min 0 (a - f x.val)) x.val, sublevel_retraction_mem F hF x.property⟩
   continuous_toFun :=
-    (F.continuous (continuous_const.min (continuous_const.sub (hf.comp continuous_subtype_val)))
-          continuous_subtype_val).subtype_mk
+    (F.continuous (continuous_const.min (continuous_const.sub (hf.comp continuous_subtypeVal)))
+          continuous_subtypeVal).subtype_mk
       _
 
 private theorem Smale.FlowConstruction.sublevelRetraction_inclusion {M : Type*} [TopologicalSpace M]
@@ -3130,39 +3132,40 @@ private theorem Smale.FlowConstruction.sublevelRetraction_inclusion {M : Type*} 
     (hf : Continuous f) (hab : a ≤ b) (x : { x : M // f x ≤ a }) :
     sublevelRetraction F hF hf (sublevelInclusion hab x) = x := by
   apply Subtype.ext
-  change F (Min.min 0 (a - f x.1)) x.1 = x.1
-  rw [min_eq_left (sub_nonneg.mpr x.2), F.map_zero_apply]
+  change F (Min.min 0 (a - f x.val)) x.val = x.val
+  rw [min_eq_left (sub_nonneg.mpr x.property), F.map_zero_apply]
 
 private def Smale.FlowConstruction.sublevelDeformation {M : Type*} [TopologicalSpace M] {f : M → ℝ}
     {a b : ℝ} (F : Flow ℝ M)
     (hF : ∀ x t, f x ∈ Set.Icc a b → f x + t ∈ Set.Icc a b → f (F t x) = f x + t)
     (hf : Continuous f) (hab : a ≤ b) :
     (ContinuousMap.id { x : M // f x ≤ b }).HomotopyRel
-      ((sublevelInclusion hab).comp (sublevelRetraction F hF hf)) {x | f x.1 ≤ a}
+      ((sublevelInclusion hab).comp (sublevelRetraction F hF hf)) {x | f x.val ≤ a}
     where
   toFun
-    p := ⟨F (p.1.1 * Min.min 0 (a - f p.2.1)) p.2.1, sublevel_deformation_mem F hF p.2.2 p.1.2⟩
+    p := ⟨F (p.1.val * Min.min 0 (a - f p.2.val)) p.2.val,
+        sublevel_deformation_mem F hF p.2.property p.1.property⟩
   continuous_toFun :=
     (F.continuous
-          ((continuous_subtype_val.comp continuous_fst).mul
+          ((continuous_subtypeVal.comp continuous_fst).mul
             (continuous_const.min
-              (continuous_const.sub (hf.comp (continuous_subtype_val.comp continuous_snd)))))
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk
+              (continuous_const.sub (hf.comp (continuous_subtypeVal.comp continuous_snd)))))
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _
   map_zero_left
     x := by
     apply Subtype.ext
-    change F ((0 : ℝ) * Min.min 0 (a - f x.1)) x.1 = x.1
+    change F ((0 : ℝ) * Min.min 0 (a - f x.val)) x.val = x.val
     rw [MulZeroClass.zero_mul, F.map_zero_apply]
   map_one_left
     x := by
     apply Subtype.ext
-    change F ((1 : ℝ) * Min.min 0 (a - f x.1)) x.1 = F (Min.min 0 (a - f x.1)) x.1
+    change F ((1 : ℝ) * Min.min 0 (a - f x.val)) x.val = F (Min.min 0 (a - f x.val)) x.val
     rw [one_mul]
   prop' u x
     hx := by
     apply Subtype.ext
-    change F (u.1 * Min.min 0 (a - f x.1)) x.1 = x.1
+    change F (u.val * Min.min 0 (a - f x.val)) x.val = x.val
     rw [min_eq_left (sub_nonneg.mpr hx), MulZeroClass.mul_zero, F.map_zero_apply]
 
 private def
@@ -3188,7 +3191,7 @@ private theorem Smale.FlowConstruction.exists_regularSublevelHomotopyEquiv {E M 
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [CompactSpace M] {f : M → ℝ}
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f) {a b : ℝ} (hab : a ≤ b)
     (hband : ∀ x, f x ∈ Set.Icc a b → x ∉ Smale.ManifoldMorse.criticalPoints E f) :
-    ∃ e : { x : M // f x ≤ a } ≃ₕ { x : M // f x ≤ b }, ∀ x, (e x).1 = x.1 := by
+    ∃ e : { x : M // f x ≤ a } ≃ₕ { x : M // f x ≤ b }, ∀ x, (e x).val = x.val := by
   obtain ⟨F, hF⟩ := exists_heightTranslatingFlow hf hband
   exact ⟨regularSublevelHomotopyEquivOfFlow F hF hf.continuous hab, fun _ => rfl⟩
 
@@ -3323,8 +3326,8 @@ private def Smale.FlowConstruction.regularLevelHomeomorphOfFlow {M : Type*} [Top
       invFun := fun y => ⟨F (a - b) y, hdown y⟩
       left_inv := ?_
       right_inv := ?_
-      continuous_toFun := (F.continuous continuous_const continuous_subtype_val).subtype_mk _
-      continuous_invFun := (F.continuous continuous_const continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (F.continuous continuous_const continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (F.continuous continuous_const continuous_subtypeVal).subtype_mk _ }
   · intro x
     apply Subtype.ext
     change F (a - b) (F (b - a) x) = x
@@ -5008,17 +5011,17 @@ private theorem Smale.SphereBoundary.exists_extension_immersive_on_sphere {E G H
     [TopologicalSpace H] {J : ModelWithCorners ℝ G H} [J.Boundaryless]
     [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] {f : E → N}
     (hf : ContMDiff 𝓘(ℝ, E) J ∞ f) {γ : Metric.sphere (0 : E) 1 → N}
-    (hext : ∀ x : Metric.sphere (0 : E) 1, f x.1 = γ x)
+    (hext : ∀ x : Metric.sphere (0 : E) 1, f x.val = γ x)
     (hγ : ∀ x, Function.Injective (mfderiv (𝓡 n) J γ x))
     (hdim : n + Module.finrank ℝ E < Module.finrank ℝ G) :
     ∃ g : C(E, N),
       ContMDiff 𝓘(ℝ, E) J ∞ g ∧
-        (∀ x : Metric.sphere (0 : E) 1, g x.1 = γ x) ∧
-          ∀ x : Metric.sphere (0 : E) 1, Function.Injective (mfderiv 𝓘(ℝ, E) J g x.1) := by
+        (∀ x : Metric.sphere (0 : E) 1, g x.val = γ x) ∧
+          ∀ x : Metric.sphere (0 : E) 1, Function.Injective (mfderiv 𝓘(ℝ, E) J g x.val) := by
   have hb : ContMDiff (𝓡 n) 𝓘(ℝ, E) ∞ (Subtype.val : Metric.sphere (0 : E) 1 → E) :=
     contMDiff_coe_sphere
-  have hzero (x : Metric.sphere (0 : E) 1) : definingFunction x.1 = 0 :=
-    (definingFunction_eq_zero_iff x.1).mpr x.property
+  have hzero (x : Metric.sphere (0 : E) 1) : definingFunction x.val = 0 :=
+    (definingFunction_eq_zero_iff x.val).mpr x.property
   have hd :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) + Module.finrank ℝ E < Module.finrank ℝ G := by
     simpa only [finrank_euclideanSpace_fin] using hdim
@@ -5030,21 +5033,21 @@ private theorem Smale.SphereBoundary.exists_extension_immersive_on_sphere {E G H
   · intro x
     exact (hhom.fst_eq_snd (hzero x)).symm.trans (hext x)
   · intro x
-    exact hderiv x.1 ⟨x, rfl⟩
+    exact hderiv x.val ⟨x, rfl⟩
 
 private theorem Smale.exists_embedded_disk_extension_of_smooth_extension {G H N : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [TopologicalSpace H]
     {J : ModelWithCorners ℝ G H} [J.Boundaryless] [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold J ∞ N] [T2Space N] {f : Hemisphere.Ambient 2 → N}
     (hf : ContMDiff 𝓘(ℝ, Hemisphere.Ambient 2) J ∞ f) {γ : Hemisphere.Sphere 1 → N}
-    (hext : ∀ x : Hemisphere.Sphere 1, f x.1 = γ x) (hγinj : Function.Injective γ)
+    (hext : ∀ x : Hemisphere.Sphere 1, f x.val = γ x) (hγinj : Function.Injective γ)
     (hγderiv : ∀ x, Function.Injective (mfderiv (𝓡 1) J γ x)) (hdim : 5 ≤ Module.finrank ℝ G) :
     ∃ g : C(Hemisphere.Ambient 2, N),
       ContMDiff 𝓘(ℝ, Hemisphere.Ambient 2) J ∞ g ∧
-        (∀ x : Hemisphere.Sphere 1, g x.1 = γ x) ∧
-          Topology.IsClosedEmbedding (fun x : Hemisphere.Ball 2 => g x.1) ∧
+        (∀ x : Hemisphere.Sphere 1, g x.val = γ x) ∧
+          Topology.IsClosedEmbedding (fun x : Hemisphere.Ball 2 => g x.val) ∧
             ∀ x : Hemisphere.Ball 2,
-              Function.Injective (mfderiv 𝓘(ℝ, Hemisphere.Ambient 2) J g x.1) := by
+              Function.Injective (mfderiv 𝓘(ℝ, Hemisphere.Ambient 2) J g x.val) := by
   let : Fact (Module.finrank ℝ (Hemisphere.Ambient 2) = 1 + 1) :=
     ⟨by simp only [Hemisphere.Ambient, finrank_euclideanSpace_fin]⟩
   have hd : 1 + Module.finrank ℝ (Hemisphere.Ambient 2) < Module.finrank ℝ G := by
@@ -5067,7 +5070,7 @@ private theorem Smale.exists_embedded_disk_extension_of_smooth_extension {G H N 
   obtain ⟨g, hg, hhom, hemb, hderivg⟩ :=
     ManifoldImmersion.exists_relative_compact_embedding_twoDimensional f₁ hf₁
       (by simp only [Hemisphere.Ambient, finrank_euclideanSpace_fin]) hdim hK hC hfixed hderiv
-  refine ⟨g, hg, ?_, hemb, fun x => hderivg x.1 x.property⟩
+  refine ⟨g, hg, ?_, hemb, fun x => hderivg x.val x.property⟩
   intro x
   exact (hhom.fst_eq_snd x.property).symm.trans (hboundary₁ x)
 
@@ -5087,9 +5090,9 @@ private theorem Smale.RadialFilling.direction_coe {n : ℕ} (b : Smale.Hemispher
 
 private theorem
     Smale.RadialFilling.direction_of_mem_sphere {n : ℕ} (b v : Smale.Hemisphere.Sphere n) :
-    direction b v.1 = v := by
-  have hn : ‖v.1‖ = 1 := mem_sphere_zero_iff_norm.mp v.2
-  have hv : v.1 ≠ 0 := by intro h; simp only [h, norm_zero, zero_ne_one] at hn
+    direction b v.val = v := by
+  have hn : ‖v.val‖ = 1 := mem_sphere_zero_iff_norm.mp v.property
+  have hv : v.val ≠ 0 := by intro h; simp only [h, norm_zero, zero_ne_one] at hn
   apply Subtype.ext
   rw [direction_coe b hv, NormedSpace.normalize_eq_self_of_norm_eq_one hn]
 
@@ -5103,17 +5106,17 @@ private theorem Smale.RadialFilling.contMDiffAt_direction {n : ℕ} (b : Smale.H
   have hnorm :
     ContMDiff 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) ∞
       (fun w : V => NormedSpace.normalize (w : Smale.Hemisphere.Ambient (n + 1))) :=
-    NoExotic.contMDiff_normalize contMDiff_subtype_val (fun w => w.2)
+    NoExotic.contMDiff_normalize contMDiff_subtypeVal (fun w => w.property)
   have hmem (w : V) :
     NormedSpace.normalize (w : Smale.Hemisphere.Ambient (n + 1)) ∈
       Metric.sphere (0 : Smale.Hemisphere.Ambient (n + 1)) 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize w.2
+    simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize w.property
   have hsphere := hnorm.codRestrict_sphere (n := n) hmem
   have hs :
-    ContMDiff 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) (𝓡 n) ∞ (fun w : V => direction b w.1) := by
+    ContMDiff 𝓘(ℝ, Smale.Hemisphere.Ambient (n + 1)) (𝓡 n) ∞ (fun w : V => direction b w.val) := by
     apply hsphere.congr
     intro w
-    exact Subtype.ext (direction_coe b w.2)
+    exact Subtype.ext (direction_coe b w.property)
   exact (contMDiffAt_subtype_iff (U := V) (f := direction b) (x := ⟨v, hv⟩)).mp (hs ⟨v, hv⟩)
 
 private def Smale.RadialFilling.radialTime {n : ℕ} (v : Smale.Hemisphere.Ambient (n + 1)) :
@@ -5174,8 +5177,8 @@ private theorem Smale.RadialFilling.filling_on_sphere {n : ℕ} {M : Type*} [Top
     {f : C(Smale.Hemisphere.Sphere n, M)} {c : M} (H : f.Homotopy (ContinuousMap.const _ c))
     (b : Smale.Hemisphere.Sphere n)
     (hbottom : ∀ t : unitInterval, ∀ x, (t : ℝ) ≤ 1 / 4 → H (t, x) = f x)
-    (v : Smale.Hemisphere.Sphere n) : filling H b v.1 = f v := by
-  have hn : ‖v.1‖ = 1 := mem_sphere_zero_iff_norm.mp v.2
+    (v : Smale.Hemisphere.Sphere n) : filling H b v.val = f v := by
+  have hn : ‖v.val‖ = 1 := mem_sphere_zero_iff_norm.mp v.property
   rw [filling_eq_boundary H b hbottom (by rw [hn]; norm_num), direction_of_mem_sphere]
 
 private theorem Smale.RadialFilling.contMDiff_filling {n : ℕ} {G K M : Type*} [NormedAddCommGroup G]
@@ -5230,7 +5233,7 @@ private theorem Smale.exists_smooth_disk_extension_of_homotopySixSphere {G M : T
     (f : C(Hemisphere.Sphere n, M)) (hf : ContMDiff (𝓡 n) 𝓘(ℝ, G) ∞ f) :
     ∃ (c : M) (F : Hemisphere.Ambient (n + 1) → M),
       ContMDiff 𝓘(ℝ, Hemisphere.Ambient (n + 1)) 𝓘(ℝ, G) ∞ F ∧
-        (∀ v : Hemisphere.Sphere n, F v.1 = f v) ∧ ∀ v, ‖v‖ ≤ 1 / 4 → F v = c := by
+        (∀ v : Hemisphere.Sphere n, F v.val = f v) ∧ ∀ v, ‖v‖ ≤ 1 / 4 → F v = c := by
   have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) < 6 := by
     simpa only [finrank_euclideanSpace_fin] using hn
   obtain ⟨c, H, hH, hlo, hhi⟩ := exists_smooth_nullhomotopy_of_homotopySixSphere e hd f hf
@@ -5249,10 +5252,10 @@ private theorem Smale.exists_embedded_disk_of_homotopySixSphere {G M : Type*} [N
     (hγderiv : ∀ x, Function.Injective (mfderiv (𝓡 1) 𝓘(ℝ, G) γ x)) :
     ∃ g : C(Hemisphere.Ambient 2, M),
       ContMDiff 𝓘(ℝ, Hemisphere.Ambient 2) 𝓘(ℝ, G) ∞ g ∧
-        (∀ x : Hemisphere.Sphere 1, g x.1 = γ x) ∧
-          Topology.IsClosedEmbedding (fun x : Hemisphere.Ball 2 => g x.1) ∧
+        (∀ x : Hemisphere.Sphere 1, g x.val = γ x) ∧
+          Topology.IsClosedEmbedding (fun x : Hemisphere.Ball 2 => g x.val) ∧
             ∀ x : Hemisphere.Ball 2,
-              Function.Injective (mfderiv 𝓘(ℝ, Hemisphere.Ambient 2) 𝓘(ℝ, G) g x.1) := by
+              Function.Injective (mfderiv 𝓘(ℝ, Hemisphere.Ambient 2) 𝓘(ℝ, G) g x.val) := by
   obtain ⟨-, f, hf, hext, -⟩ :=
     exists_smooth_disk_extension_of_homotopySixSphere e (n := 1) (by decide) γ hγ
   exact exists_embedded_disk_extension_of_smooth_extension hf hext hγinj hγderiv (by omega)
@@ -5329,7 +5332,7 @@ private theorem MorseCancel.exists_actual_regular_level_disk_of_index_cut {E M :
     Degree.FlowCancellation.exists_native_level_flow_cylinder hf hreg S.smooth S.flow S.integral
       (fun y hy => S.descent y (hreg y hy)) z₀
   have hcont : Continuous (fun z : Smale.Hemisphere.Ball 2 => Φ.symm (g z.val)) :=
-    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (g.continuous.comp continuous_subtype_val)
+    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (g.continuous.comp continuous_subtypeVal)
       (fun z => htarget.symm ▸ hbasin z)
   let D : C(Smale.Hemisphere.Ball 2, { y : M // f y = a }) :=
     ⟨fun z => (Φ.symm (g z.val)).1, continuous_fst.comp hcont⟩
@@ -5471,7 +5474,7 @@ private theorem
         (∀ z, Function.Injective (mfderiv (𝓡 1) 𝓘(ℝ, Smale.RegularLevel.Model E) γ z)) → _
   intro hγ hγi hγd
   let γM : C(Smale.Hemisphere.Sphere 1, M) :=
-    ⟨Subtype.val ∘ γ, continuous_subtype_val.comp γ.continuous⟩
+    ⟨Subtype.val ∘ γ, continuous_subtypeVal.comp γ.continuous⟩
   have hγM : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ γM :=
     (Smale.RegularLevel.contMDiff_inclusion hf hreg).comp hγ
   have hγMi : Function.Injective γM := Subtype.val_injective.comp hγi

@@ -12,6 +12,8 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.FuturePressureBounds
 import LeanPool.NavierStokesAndEuler.NavierStokes.TransportPrimitive
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The actual outgoing tail and its cone estimates
@@ -127,7 +129,7 @@ theorem corrected_square_comparison {d : TailData} {K : ℝ}
 
 theorem baseE_square_ratio (lam amp t r : ℝ) :
     baseE lam amp t ^ 2 = baseE lam amp r ^ 2 * Real.exp ((1 + 2 * lam) * (r - t)) := by
-  simp only [baseE, mul_pow, ← Real.exp_nat_mul]
+  simp only [baseE, mul_pow, ← Real.exp_natCast_mul]
   rw [mul_assoc, ← Real.exp_add]
   congr 2
   ring

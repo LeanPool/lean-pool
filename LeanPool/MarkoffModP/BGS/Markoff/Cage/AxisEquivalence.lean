@@ -149,19 +149,19 @@ def cageMiddleWitnessToCanonical
     CageMiddleWitnessPair p axis other xi eta →
       CageMiddleWitnessPair p .first .second xi eta := fun z => by
   let firstPoint :=
-    (cageFirstPointCanonicalEquiv (ZMod p) axis other) z.1.1
+    (cageFirstPointCanonicalEquiv (ZMod p) axis other) z.val.1
   let secondPoint :=
-    (cageSecondPointCanonicalEquiv (ZMod p) axis other) z.1.2
+    (cageSecondPointCanonicalEquiv (ZMod p) axis other) z.val.2
   have hFirst := cageFirstPointCanonical_mem axis other xi
-    (normalizedCoordinateAt (cageBridgeAxis axis other) z.1.1)
-    z.2.1 rfl
+    (normalizedCoordinateAt (cageBridgeAxis axis other) z.val.1)
+    z.property.1 rfl
   have hSecondMiddle :
-      normalizedCoordinateAt (cageBridgeAxis axis other) z.1.2 =
-        normalizedCoordinateAt (cageBridgeAxis axis other) z.1.1 :=
-    z.2.2.2.symm
+      normalizedCoordinateAt (cageBridgeAxis axis other) z.val.2 =
+        normalizedCoordinateAt (cageBridgeAxis axis other) z.val.1 :=
+    z.property.2.2.symm
   have hSecond := cageSecondPointCanonical_mem axis other eta
-    (normalizedCoordinateAt (cageBridgeAxis axis other) z.1.1)
-    z.2.2.1 hSecondMiddle
+    (normalizedCoordinateAt (cageBridgeAxis axis other) z.val.1)
+    z.property.2.1 hSecondMiddle
   exact ⟨(firstPoint, secondPoint), hFirst.1, hSecond.1,
     hFirst.2.trans hSecond.2.symm⟩
 
@@ -193,9 +193,9 @@ def canonicalCageMiddleWitnessToAxes
     CageMiddleWitnessPair p .first .second xi eta →
       CageMiddleWitnessPair p axis other xi eta := fun z => by
   let firstPoint :=
-    (cageFirstPointCanonicalEquiv (ZMod p) axis other).symm z.1.1
+    (cageFirstPointCanonicalEquiv (ZMod p) axis other).symm z.val.1
   let secondPoint :=
-    (cageSecondPointCanonicalEquiv (ZMod p) axis other).symm z.1.2
+    (cageSecondPointCanonicalEquiv (ZMod p) axis other).symm z.val.2
   refine ⟨(firstPoint, secondPoint), ?_⟩
   cases axis <;> cases other <;>
     simp only [normalizedFiberAt, cageFirstPointCanonicalEquiv, normalizedSwap23Equiv,
@@ -204,7 +204,7 @@ def canonicalCageMiddleWitnessToAxes
       Equiv.symm_trans, Equiv.trans_apply, normalizedSwap12, firstPoint, secondPoint,
       Equiv.refl_symm, Equiv.refl_apply] at z ⊢
   all_goals
-    rcases z.2 with ⟨⟨hFirstSurface, hxi⟩,
+    rcases z.property with ⟨⟨hFirstSurface, hxi⟩,
       ⟨⟨hSecondSurface, heta⟩, hmiddle⟩⟩
     exact ⟨⟨by
       dsimp [IsNormalizedMarkoff, normalizedPolynomial,
@@ -254,32 +254,32 @@ def cageMiddleWitnessPowerRangeEquivCanonical
     (axis other : NormalizedCoordinateAxis) (xi eta : ZMod p) (d : ℕ) :
     cageMiddleWitnessPowerRangeSolutions p axis other xi eta d ≃
       cageMiddleWitnessPowerRangeSolutions p .first .second xi eta d where
-  toFun z := ⟨(cageMiddleWitnessEquivCanonical p axis other xi eta z.1.1, z.1.2), by
-    simpa using z.2⟩
-  invFun z := ⟨((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.1.1,
-      z.1.2), by
+  toFun z := ⟨(cageMiddleWitnessEquivCanonical p axis other xi eta z.val.1, z.val.2), by
+    simpa using z.property⟩
+  invFun z := ⟨((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.val.1,
+      z.val.2), by
     have htrace := cageMiddleWitnessEquivCanonical_trace
       p axis other xi eta
-      ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.1.1)
+      ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.val.1)
     calc
       cageMiddleWitnessTrace
-          ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.1.1) =
+          ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.val.1) =
           cageMiddleWitnessTrace
             (cageMiddleWitnessEquivCanonical p axis other xi eta
-              ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.1.1)) :=
+              ((cageMiddleWitnessEquivCanonical p axis other xi eta).symm z.val.1)) :=
         htrace.symm
-      _ = cageMiddleWitnessTrace z.1.1 := by
+      _ = cageMiddleWitnessTrace z.val.1 := by
         rw [(cageMiddleWitnessEquivCanonical p axis other xi eta).apply_symm_apply]
-      _ = splitTorusTrace z.1.2 := z.2⟩
+      _ = splitTorusTrace z.val.2 := z.property⟩
   left_inv z := by
     apply Subtype.ext
     apply Prod.ext
-    · exact (cageMiddleWitnessEquivCanonical p axis other xi eta).left_inv z.1.1
+    · exact (cageMiddleWitnessEquivCanonical p axis other xi eta).left_inv z.val.1
     · rfl
   right_inv z := by
     apply Subtype.ext
     apply Prod.ext
-    · exact (cageMiddleWitnessEquivCanonical p axis other xi eta).right_inv z.1.1
+    · exact (cageMiddleWitnessEquivCanonical p axis other xi eta).right_inv z.val.1
     · rfl
 
 /-- The witness-bearing cage count is independent of the chosen ordered pair

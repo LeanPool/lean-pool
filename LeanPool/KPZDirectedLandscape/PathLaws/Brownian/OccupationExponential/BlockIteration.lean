@@ -33,16 +33,17 @@ private theorem blockEndpoint_mono (T α : ℝ≥0) : Monotone (occupationBlockE
   exact min_le_min_right T (mul_le_mul (by exact_mod_cast hkl) le_rfl (by positivity) (by
     positivity))
 
-private theorem blockEndpoint_zero (T α : ℝ≥0) : occupationBlockEndpoint T α 0 = ⟨0, T.2⟩ := by
+private theorem blockEndpoint_zero (T α : ℝ≥0) : occupationBlockEndpoint T α 0 = ⟨0,
+    T.val_nonneg⟩ := by
   apply Subtype.ext
   dsimp only [occupationBlockEndpoint]
   rw [Nat.cast_zero, zero_mul, min_eq_left (show (0 : ℝ≥0) ≤ T from bot_le)]
 
 private theorem blockEndpoint_step_le (T α : ℝ≥0) (k : ℕ) :
-    (occupationBlockEndpoint T α (k + 1)).1 - (occupationBlockEndpoint T α k).1
+    (occupationBlockEndpoint T α (k + 1)).val - (occupationBlockEndpoint T α k).val
       ≤ occupationBlockLength α := by
   apply (tsub_le_iff_right).mpr
-  rw [add_comm (occupationBlockLength α) (occupationBlockEndpoint T α k).1]
+  rw [add_comm (occupationBlockLength α) (occupationBlockEndpoint T α k).val]
   dsimp only [occupationBlockEndpoint]
   change min (((k + 1 : ℕ) : ℝ≥0) * occupationBlockLength α) T ≤
     min ((k : ℝ≥0) * occupationBlockLength α) T + occupationBlockLength α
@@ -66,7 +67,7 @@ private theorem small_of_le_blockLength (α δ : ℝ≥0) (hδ : δ ≤ occupati
     apply (div_le_iff₀ Real.pi_pos).mpr
     have hmul : 4 * (α : ℝ) ^ 2 * (δ : ℝ) ≤ Real.pi := by
       calc
-        _ ≤ (δ : ℝ) + 4 * (α : ℝ) ^ 2 * (δ : ℝ) := le_add_of_nonneg_left δ.2
+        _ ≤ (δ : ℝ) + 4 * (α : ℝ) ^ 2 * (δ : ℝ) := le_add_of_nonneg_left δ.val_nonneg
         _ = (δ : ℝ) * (1 + 4 * (α : ℝ) ^ 2) := by ring
         _ ≤ _ := hx
     calc
@@ -116,7 +117,7 @@ theorem brownian_exponential_blocks_continuous
     | succ k ih =>
       have hst := blockEndpoint_mono T α (Nat.le_succ k)
       have hs := small_of_le_blockLength α
-        ((occupationBlockEndpoint T α (k + 1)).1 - (occupationBlockEndpoint T α k).1)
+        ((occupationBlockEndpoint T α (k + 1)).val - (occupationBlockEndpoint T α k).val)
         (blockEndpoint_step_le T α k)
       calc
         _ ≤ 2 * ∫⁻ ω, prefixExponential α V B d (occupationBlockEndpoint T α k) ω ∂P :=
@@ -145,9 +146,9 @@ theorem brownian_exponential_blocks
       ENNReal.ofReal (occupationExponentialBound T α) := by
   obtain ⟨S, hfull, hS, hsub⟩ := Filter.IsMeasurablyGenerated.exists_measurable_subset hB.continuous
   obtain ⟨F, _, hmp, hgood⟩ := brownian_on_full_event hB S hS hfull
-  have hc : ∀ ω : S, Continuous (fun u => B u ω) := fun ω => hsub ω.2
+  have hc : ∀ ω : S, Continuous (fun u => B u ω) := fun ω => hsub ω.property
   have hb := brownian_exponential_blocks_continuous hgood hc V hV hmass d α
-  exact (hmp.lintegral_comp_emb (MeasurableEmbedding.subtype_coe hS)
+  exact (hmp.lintegral_comp_emb (MeasurableEmbedding.subtypeVal hS)
     (fun ω => potentialOccupationExponential α V (fun u => d + B u ω 0))).symm.trans_le hb
 
 end PathLaws.OccupationExponential

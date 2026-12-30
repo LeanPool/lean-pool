@@ -149,9 +149,7 @@ private theorem exists_retained_over_adjoin
       rw [← IsScalarTower.algebraMap_apply E R L]
       exact (e.commutes a).symm
   let : IsScalarTower E R F := towerERF
-  let eR : L ≃ₐ[R] F :=
-    { e.toRingEquiv with
-      commutes' := fun _ => rfl }
+  let eR : L ≃ₐ[R] F := .ofCommutes e.toRingEquiv fun _ => rfl
   let : IsFractionRing R F :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors R) eR
   let algRK : Algebra R K :=

@@ -95,7 +95,7 @@ theorem isClosed_tailStepPairGood (ρ s t y b b₂ : ℝ) :
       (z - q.2) ^ 2 / (t - s) + 2 * (ρ * tailStepErr (t - s) (|z| + |(q.2 : ℝ)|))}
     have hS : IsClosed S := by
       have hw : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc (-b₂) b₂ => (q.2 : ℝ) :=
-        continuous_subtype_val.comp continuous_snd
+        continuous_subtypeVal.comp continuous_snd
       have hg : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc (-b₂) b₂ => q.1.2 (q.2 : ℝ) :=
         (continuous_snd.comp continuous_fst).eval hw
       have hA : Continuous fun q : (C(ℝ, ℝ) × C(ℝ, ℝ)) × Icc (-b₂) b₂ => q.1.1 z :=
@@ -109,7 +109,7 @@ theorem isClosed_tailStepPairGood (ρ s t y b b₂ : ℝ) :
       · rintro ⟨w, hw, h⟩
         exact ⟨(p, ⟨w, hw⟩), h, rfl⟩
       · rintro ⟨⟨_, w⟩, h, rfl⟩
-        exact ⟨w, w.2, h⟩
+        exact ⟨w, w.property, h⟩
     rw [e]
     exact isClosedMap_fst_of_compactSpace S hS
   exact h1.inter (h2.inter (h3.inter h4))

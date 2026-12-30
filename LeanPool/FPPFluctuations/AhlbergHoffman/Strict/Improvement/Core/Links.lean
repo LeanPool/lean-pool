@@ -123,8 +123,8 @@ of `W_{j+1}` (Part V, (8.2)): `C_j(c_{j,k}, a) + Q_n(γ) - ψ_{j+1}(a') + ψ_j(a
 physical weights `x.1` paying for `γ`. -/
 noncomputable def linkCost {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (φ : ℝ) (j k : ℤ)
     (x : World π.U (Bool × ℤ)) (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')) : ℝ :=
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')) : ℝ :=
   correctedCost π (gridRoad g n φ (true, j)) x (wallCenter π φ j k x) (a : ℝ) +
     walkExcess f.h n x.1 γ -
     gaugeAt π (gridRoad g n φ (true, j + 1)) x (a' : ℝ) +
@@ -139,15 +139,15 @@ minimization has value `+∞`, Part V, Section 4.3). -/
 noncomputable def link {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (φ : ℝ) (j k : ℤ)
     (x : World π.U (Bool × ℤ)) : EReal :=
   ⨅ (a : ℤ) (a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a'))
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a'))
     (_ : IsAdmissibleCrossing g n φ j k γ), (linkCost π φ j k x a a' γ : EReal)
 
 /-- The link is at most the cost of any admissible crossing. -/
 theorem link_le_linkCost {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (φ : ℝ) (j k : ℤ)
     (x : World π.U (Bool × ℤ)) (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a'))
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a'))
     (hγ : IsAdmissibleCrossing g n φ j k γ) :
     link π φ j k x ≤ (linkCost π φ j k x a a' γ : EReal) :=
   (iInf_le _ a).trans <| (iInf_le _ a').trans <| (iInf_le _ γ).trans <| iInf_le _ hγ
@@ -156,8 +156,8 @@ theorem link_le_linkCost {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (
 theorem link_eq_top_of_forall_not_admissible {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n)
     (φ : ℝ) (j k : ℤ) (x : World π.U (Bool × ℤ))
     (h : ∀ (a a' : ℤ)
-      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-        ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')),
+      (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+        ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')),
       ¬ IsAdmissibleCrossing g n φ j k γ) :
     link π φ j k x = ⊤ := by
   simp [link, h]

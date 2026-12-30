@@ -150,7 +150,7 @@ noncomputable def QuantumGraph.outDegree {A : Type*} [starAlgebra A] [QuantumSet
 theorem QuantumGraph.outDegree_eq {A : Type*} [starAlgebra A] [QuantumSet A] {f : A →ₗ[ℂ] A} :
   QuantumGraph.outDegree f = lmul (f 1) := by
   ext a
-  simp only [outDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [outDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
     Algebra.algebraMap_eq_smul_one, one_smul,
     lmul_apply, LinearMap.mul'_apply]
@@ -170,7 +170,7 @@ noncomputable def QuantumGraph.inDegree {A : Type*} [starAlgebra A] [QuantumSet 
 theorem QuantumGraph.inDegree_eq {A : Type*} [starAlgebra A] [QuantumSet A] {f : A →ₗ[ℂ] A} :
   QuantumGraph.inDegree f = rmul (LinearMap.adjoint f 1) := by
   ext a
-  simp only [inDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [inDegree_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, Algebra.linearMap_apply,
     Algebra.algebraMap_eq_smul_one, one_smul,
     rmul_apply, LinearMap.mul'_apply]
@@ -191,7 +191,7 @@ theorem QuantumGraph.outDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A] {f
   QuantumGraph.outDegree f =
     (TensorProduct.lid ℂ _).toLinearMap
       ∘ₗ (LinearMap.rTensor _ Coalgebra.counit)
-      ∘ₗ (PhiMap f).1
+      ∘ₗ (PhiMap f).val
       ∘ₗ (LinearMap.rTensor _ (Algebra.linearMap ℂ _))
       ∘ₗ (TensorProduct.lid ℂ _).symm.toLinearMap := by
   obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne f
@@ -199,7 +199,7 @@ theorem QuantumGraph.outDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A] {f
   congr
   ext
   simp only [PhiMap_rankOne, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply,
     LinearMap.rTensor_tmul, TensorProduct.map_tmul,
     TensorProduct.lid_tmul, outDegree_eq, lmul_apply,
     ContinuousLinearMap.coe_coe, rankOne_apply, Algebra.linearMap_apply,
@@ -211,7 +211,7 @@ theorem QuantumGraph.inDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A]
   QuantumGraph.inDegree f =
     (TensorProduct.rid ℂ _).toLinearMap
       ∘ₗ (LinearMap.lTensor _ Coalgebra.counit)
-      ∘ₗ (PhiMap (LinearMap.real f)).1
+      ∘ₗ (PhiMap (LinearMap.real f)).val
       ∘ₗ (LinearMap.lTensor _ (Algebra.linearMap ℂ _))
       ∘ₗ (TensorProduct.rid ℂ _).symm.toLinearMap := by
   obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne f
@@ -220,7 +220,7 @@ theorem QuantumGraph.inDegree_eq' {A : Type*} [starAlgebra A] [QuantumSet A]
   congr
   ext
   simp only [rankOne_real, PhiMap_rankOne, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.rid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_symm_apply,
     LinearMap.lTensor_tmul, TensorProduct.map_tmul,
     TensorProduct.rid_tmul, inDegree_eq, lmul_apply,
     ContinuousLinearMap.coe_coe, rankOne_apply, Algebra.linearMap_apply,
@@ -297,7 +297,7 @@ lemma QuantumGraph.degree_is_real_of_real
 open scoped TensorProduct
 lemma PhiMap_apply_one_one
   {A B : Type*} [starAlgebra B] [starAlgebra A] [QuantumSet A] [QuantumSet B] :
-  (PhiMap (rankOne ℂ (1 : B) (1 : A))).1 = (1 : A ⊗[ℂ] B →ₗ[ℂ] _) := by
+  (PhiMap (rankOne ℂ (1 : B) (1 : A))).val = (1 : A ⊗[ℂ] B →ₗ[ℂ] _) := by
   simp_rw [PhiMap_apply, Upsilon_apply_one_one]
   exact rmulMapLmul_one
 
@@ -342,7 +342,7 @@ theorem isOrthogonalProjection_le_one {E : Type*} [NormedAddCommGroup E]
 lemma QuantumGraph.Real.gns_le_one
   {A : Type*} [starAlgebra A] [QuantumSet A] {f : A →ₗ[ℂ] A}
   (hf : QuantumGraph.Real A f) (gns : k A = 0) :
-    LinearMap.toContinuousLinearMap (PhiMap f).1 ≤ 1 :=
+    LinearMap.toContinuousLinearMap (PhiMap f).val ≤ 1 :=
 isOrthogonalProjection_le_one
   ((quantumGraphReal_iff_Upsilon_toBimodule_orthogonalProjection gns).mp hf)
 
@@ -358,13 +358,13 @@ theorem QuantumGraph.Real.innerOne_map_one_le_norm_one_pow_four_of_gns
   have iPM := schurProjection.isPosMap h₁ sP
   calc ⟪1, f 1⟫_ℂ = Complex.re ⟪1, f 1⟫_ℂ :=
       QuantumSet.innerOne_map_one_isReal_ofReal h.isReal
-    _ = Complex.re ⟪1, (PhiMap f).1 1⟫_ℂ := by rw [← oneInner_map_one_eq_oneInner_PhiMap_map_one]
-    _ = (RCLike.re ⟪1, LinearMap.toContinuousLinearMap (PhiMap f).1 1⟫_ℂ) := rfl
+    _ = Complex.re ⟪1, (PhiMap f).val 1⟫_ℂ := by rw [← oneInner_map_one_eq_oneInner_PhiMap_map_one]
+    _ = (RCLike.re ⟪1, LinearMap.toContinuousLinearMap (PhiMap f).val 1⟫_ℂ) := rfl
     _ ≤ RCLike.re ⟪(1 : A ⊗[ℂ] A), (1 : (A ⊗[ℂ] A) →L[ℂ] (A ⊗[ℂ] A)) 1⟫_ℂ := by
           rw [Complex.real_le_real]
           exact
             ((RCLike.le_def.mp ((ContinuousLinearMap.le_iff_complex_inner_le
-                (p := LinearMap.toContinuousLinearMap (PhiMap f).1)
+                (p := LinearMap.toContinuousLinearMap (PhiMap f).val)
                 (q := 1)).mp
               (QuantumGraph.Real.gns_le_one h gns) 1)).1)
     _ = (‖(1 : A)‖ ^ 2) ^ 2 := by

@@ -78,8 +78,8 @@ namespace Model
 @[instance_reducible] def toFOStructure (M : Model S) :
     (relLanguage S).Structure M.carrier where
   RelMap := fun {n} r xs =>
-    let ys : Fin (S.arity r.1 + 1) → M.carrier := fun i => xs (Fin.cast r.2 i)
-    ys 0 ∈ M.interp r.1 (fun i => ys i.succ)
+    let ys : Fin (S.arity r.val + 1) → M.carrier := fun i => xs (Fin.cast r.property i)
+    ys 0 ∈ M.interp r.val (fun i => ys i.succ)
 
 /-- Recover a matching-logic model from a structure in the constants-expanded
 relational language. -/
@@ -345,7 +345,7 @@ theorem localCons_compact {Delta : Set (Pattern S Var)} {phi : Pattern S Var}
   let Piece : Option {delta // delta ∈ Delta} →
       (relLanguage S)[[Option Var]].Theory
     | none => {(MatchingLogic.EntryIII.Pattern.toFOSentence phi).not}
-    | some delta => {MatchingLogic.EntryIII.Pattern.toFOSentence delta.1}
+    | some delta => {MatchingLogic.EntryIII.Pattern.toFOSentence delta.val}
   have hcounter : counterTheory Delta phi = ⋃ i, Piece i := by
     ext theta
     constructor
@@ -365,9 +365,9 @@ theorem localCons_compact {Delta : Set (Pattern S Var)} {phi : Pattern S Var}
           exact Set.mem_union_right _ (by simpa [Piece] using hi)
       | some delta =>
           apply Set.mem_union_left
-          have heq : theta = MatchingLogic.EntryIII.Pattern.toFOSentence delta.1 := by
+          have heq : theta = MatchingLogic.EntryIII.Pattern.toFOSentence delta.val := by
             simpa [Piece] using hi
-          exact ⟨delta.1, delta.2, heq.symm⟩
+          exact ⟨delta.val, delta.property, heq.symm⟩
   have hUnionUnsat : ¬ FirstOrder.Language.Theory.IsSatisfiable (⋃ i, Piece i) := by
     rw [← hcounter]
     exact (localCons_iff_not_counterTheory_isSatisfiable.mp hlocal)
@@ -383,7 +383,7 @@ theorem localCons_compact {Delta : Set (Pattern S Var)} {phi : Pattern S Var}
   let l : List (Pattern S Var) :=
     s.toList.filterMap (fun
       | none => none
-      | some delta => some delta.1)
+      | some delta => some delta.val)
   refine ⟨l, ?_, ?_⟩
   · intro delta hdelta
     simp only [l, List.mem_filterMap] at hdelta
@@ -393,7 +393,7 @@ theorem localCons_compact {Delta : Set (Pattern S Var)} {phi : Pattern S Var}
     | some d =>
         simp only [Option.some.injEq] at himap
         subst delta
-        exact d.2
+        exact d.property
   · apply localCons_iff_not_counterTheory_isSatisfiable.mpr
     intro hbig
     apply hs
@@ -406,12 +406,12 @@ theorem localCons_compact {Delta : Set (Pattern S Var)} {phi : Pattern S Var}
         exact Set.mem_union_right _ (by simpa [Piece] using hpiece)
     | some d =>
         apply Set.mem_union_left
-        have hdlist : d.1 ∈ l := by
+        have hdlist : d.val ∈ l := by
           simp only [l, List.mem_filterMap]
           exact ⟨some d, by simpa using hi, rfl⟩
-        have heq : theta = MatchingLogic.EntryIII.Pattern.toFOSentence d.1 := by
+        have heq : theta = MatchingLogic.EntryIII.Pattern.toFOSentence d.val := by
           simpa [Piece] using hpiece
-        exact ⟨d.1, hdlist, heq.symm⟩
+        exact ⟨d.val, hdlist, heq.symm⟩
 
 end MatchingLogic.EntryIII
 

@@ -101,7 +101,7 @@ theorem exists_phaseOperator (U : Operator H) (hU : U ∈ unitary (Operator H)) 
         · congr 1
           simp only [c, Complex.ofReal_mul]
           ring
-      simpa only [expMap, ContinuousMap.coe_mk, ContinuousMap.smul_apply,
+      simpa only [expMap, ContinuousMap.coe_mk, smul_apply,
         smul_eq_mul, Function.comp_def, he, g, ContinuousMap.restrict_apply,
         ContinuousMap.id_apply] using hz
     have hexpU := tendsto_calculus U (fun n => expMap (c • f n)) g 1 zero_le_one hgb hgt

@@ -409,7 +409,7 @@ theorem physical_sum_jet_bound {h a b Z r0 P B eBase : ℝ}
   · rw [iteratedFDeriv_eq_of_eventuallyEq hg m]
     exact hcopy I hregion k
   · rw [iteratedFDeriv_eq_of_eventuallyEq hg m]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     positivity
 
 /-! ## Deriving local smoothness from padded native patches -/

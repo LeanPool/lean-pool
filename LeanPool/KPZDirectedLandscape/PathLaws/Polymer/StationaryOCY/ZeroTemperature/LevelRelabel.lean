@@ -147,7 +147,7 @@ theorem measurable_dropModel (n : ℕ) :
     Measurable (dropModel : R.Model 1 (n + 1) → R.Model 1 n) := by
   apply Measurable.subtype_mk
   exact Measurable.of_eval fun i =>
-    (measurable_pi_apply i.succ).comp measurable_subtype_coe
+    (measurable_pi_apply i.succ).comp measurable_subtypeVal
 
 /-- Relabeling preserves the free-energy profile at every upper level;
 Z, `eq:Z` and `eq:shifted-zero-temperature-limit`. -/
@@ -197,7 +197,7 @@ coordinate; Z, `eq:shifted-zero-temperature-limit`. -/
 theorem joint_environment_law_drop {n : ℕ} (P : Measure (R.Model 1 (n + 1))) :
     (P.map dropModel).map Subtype.val =
       P.map (fun M i => M.val i.succ) := by
-  rw [Measure.map_map measurable_subtype_coe (measurable_dropModel n)]
+  rw [Measure.map_map measurable_subtypeVal (measurable_dropModel n)]
   rfl
 
 /-- Each retained path remains Brownian under the relabeled law;
@@ -208,11 +208,11 @@ theorem brownian_drop {n : ℕ} (P : Measure (R.Model 1 (n + 1)))
       (P.map dropModel) := by
   intro i
   have he : Measurable (fun M : R.Model 1 n => M.val i) :=
-    (measurable_pi_apply i).comp measurable_subtype_coe
+    (measurable_pi_apply i).comp measurable_subtypeVal
   have hid : IdentDistrib (fun M : R.Model 1 (n + 1) => M.val i.succ)
       (fun M : R.Model 1 n => M.val i) P (P.map dropModel) := by
-    refine ⟨((measurable_pi_apply i.succ).comp measurable_subtype_coe).aemeasurable,
-      ((measurable_pi_apply i).comp measurable_subtype_coe).aemeasurable, ?_⟩
+    refine ⟨((measurable_pi_apply i.succ).comp measurable_subtypeVal).aemeasurable,
+      ((measurable_pi_apply i).comp measurable_subtypeVal).aemeasurable, ?_⟩
     rw [Measure.map_map he (measurable_dropModel n)]
     rfl
   -- Transport the continuous-path law, not just separate time marginals.
@@ -230,13 +230,13 @@ theorem independent_drop {n : ℕ} (P : Measure (R.Model 1 (n + 1)))
   have hi := hind.precomp (g := Fin.succ) (Fin.succ_injective _)
   have hm := measurable_dropModel n
   have he (i : Fin (n + 1)) : Measurable (fun M : R.Model 1 n => M.val i) :=
-    (measurable_pi_apply i).comp measurable_subtype_coe
+    (measurable_pi_apply i).comp measurable_subtypeVal
   apply (iIndepFun_iff_map_fun_eq_pi_map (fun i => (he i).aemeasurable)).mpr
   rw [Measure.map_map (show Measurable (fun M : R.Model 1 n => fun i => M.val i)
     from Measurable.of_eval he) hm]
   simp_rw [Measure.map_map (he _) hm]
   exact hi.map_fun_eq_pi_map (fun i =>
-    ((measurable_pi_apply i.succ).comp measurable_subtype_coe).aemeasurable)
+    ((measurable_pi_apply i.succ).comp measurable_subtypeVal).aemeasurable)
 
 end PathLaws.StationaryOCY.R.LevelRelabel
 

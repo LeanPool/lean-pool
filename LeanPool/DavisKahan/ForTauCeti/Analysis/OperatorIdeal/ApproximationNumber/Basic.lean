@@ -129,7 +129,7 @@ private instance approximationNumberIndexNonempty (n : ℕ) :
 Scaffolding for the conditionally-complete-lattice infimum API on `ℝ`. -/
 private theorem bddBelow_norm_sub_range (T : E →L[𝕜] F) (n : ℕ) :
     BddBelow (Set.range fun R : {R : E →L[𝕜] F // R.rank ≤ (n : Cardinal)} =>
-      ‖T - R.1‖) := by
+      ‖T - R.val‖) := by
   refine ⟨0, ?_⟩
   rintro _ ⟨R, rfl⟩
   exact norm_nonneg _
@@ -144,7 +144,7 @@ literature (Pietsch), for which `s₁(T) = ‖T‖`; the translation is
 `sₙ = a_{n-1}`.  The zero-based form is the one used throughout this
 development: see the module docstring for why. -/
 noncomputable def approximationNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ :=
-  ⨅ R : {R : E →L[𝕜] F // R.rank ≤ (n : Cardinal)}, ‖T - R.1‖
+  ⨅ R : {R : E →L[𝕜] F // R.rank ≤ (n : Cardinal)}, ‖T - R.val‖
 
 /-- The defining infimum.  Stated for proofs that genuinely need the
 construction; it is deliberately not a `simp` lemma, since a `ciInf` over a
@@ -153,7 +153,7 @@ subtype is not a useful normal form for a norm-like quantity.  Prefer
 `ContinuousLinearMap.le_approximationNumber_iff`. -/
 theorem approximationNumber_eq_iInf (T : E →L[𝕜] F) (n : ℕ) :
     T.approximationNumber n =
-      ⨅ R : {R : E →L[𝕜] F // R.rank ≤ (n : Cardinal)}, ‖T - R.1‖ := (rfl)
+      ⨅ R : {R : E →L[𝕜] F // R.rank ≤ (n : Cardinal)}, ‖T - R.val‖ := (rfl)
 /-- Every admissible approximation of rank at most `n` bounds `aₙ(T)` above. -/
 theorem approximationNumber_le_norm_sub (T : E →L[𝕜] F) {n : ℕ}
     {R : E →L[𝕜] F} (hR : R.rank ≤ (n : Cardinal)) :

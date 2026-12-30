@@ -380,7 +380,7 @@ noncomputable def emptyParamWitnesses {J : Type u} [LinearOrder J] (color : J �
 noncomputable def paramWitnesses {J : Type u} [LinearOrder J] (color : J → ℕ)
     {τ : Type u} (Tstar : τ → J) (χ : Cardinal.{u}) (S : Set J) : Set J :=
   ⋃ (r : ChiType χ → ↥S), ⋃ c : PatternCode (ChiType χ) (ChiType χ) τ,
-    witnessRange color Tstar (fun i => (r i).1) c
+    witnessRange color Tstar (fun i => (r i).val) c
 
 /-- Adjoin the selected witnesses to the current supporting set. -/
 noncomputable def enrich {J : Type u} [LinearOrder J] (color : J → ℕ)
@@ -421,7 +421,7 @@ lemma paramWitnesses_card {J : Type u} [LinearOrder J] (color : J → ℕ)
   have hχκ : χ ≤ κ := hlam.trans (le_of_lt (cantor lam))
   refine (mk_iUnion_le (α := J) (ι := ChiType χ → ↥S)
     (fun r => ⋃ c : PatternCode (ChiType χ) (ChiType χ) τ,
-      witnessRange color Tstar (fun i => (r i).1) c)).trans ?_
+      witnessRange color Tstar (fun i => (r i).val) c)).trans ?_
   have hidx : #(ChiType χ → ↥S) ≤ κ := by
     rw [← power_def, mk_chiType]
     exact (power_le_power_right hS).trans_eq hpow
@@ -498,25 +498,25 @@ lemma enrich_realizes {J : Type u} [LinearOrder J] (color : J → ℕ)
           let eι : ι ↪ ChiType χ := Classical.choice (lift_mk_le'.mp heι)
           let r : ChiType χ → ↥S :=
             Function.extend eι (fun i => ⟨p i, hp i⟩) (fun _ => ⟨p i0, hp i0⟩)
-          have hr : ∀ i, (r (eι i)).1 = p i := by
+          have hr : ∀ i, (r (eι i)).val = p i := by
             intro i
             change (Function.extend eι (fun i => (⟨p i, hp i⟩ : ↥S))
-              (fun _ => (⟨p i0, hp i0⟩ : ↥S)) (eι i)).1 = p i
+              (fun _ => (⟨p i0, hp i0⟩ : ↥S)) (eι i)).val = p i
             rw [eι.injective.extend_apply]
           obtain ⟨Q', hQ'mem, hcode⟩ :=
-            exists_chosen_witness color Tstar (fun i => (r i).1) Q
-          have hfull := sameDiagram_of_patternCode color Tstar (fun i => (r i).1) Q Q' hcode.symm
+            exists_chosen_witness color Tstar (fun i => (r i).val) Q
+          have hfull := sameDiagram_of_patternCode color Tstar (fun i => (r i).val) Q Q' hcode.symm
           let q' : ρ → J := fun i => Q' (eρ i)
           refine ⟨q', ?_, ?_, ?_⟩
           · intro i
             exact Or.inr (mem_iUnion.mpr ⟨r, mem_iUnion.mpr ⟨patternCode color Tstar
-              (fun k => (r k).1) Q, hQ'mem (eρ i)⟩⟩)
+              (fun k => (r k).val) Q, hQ'mem (eρ i)⟩⟩)
           · have hrestQ := sameDiagram_restrict_query eρ
-              (Sum.elim (fun i => (r i).1) Tstar) Q Q' hfull.1
+              (Sum.elim (fun i => (r i).val) Tstar) Q Q' hfull.1
             have hQe : Q ∘ eρ = q := funext hQ
             rw [hQe] at hrestQ
-            have hrest := sameDiagram_restrict_param eι (fun i => (r i).1) Tstar q q' hrestQ
-            have hr' : (fun i => (r i).1) ∘ eι = p := funext hr
+            have hrest := sameDiagram_restrict_param eι (fun i => (r i).val) Tstar q q' hrestQ
+            have hr' : (fun i => (r i).val) ∘ eι = p := funext hr
             simpa [hr'] using hrest
           · intro i
             have hcol := hfull.2 (eρ i)
@@ -527,10 +527,10 @@ noncomputable def closureStage {J : Type u} [LinearOrder J] (color : J → ℕ)
     {τ : Type u} (Tstar : τ → J) (χ : Cardinal.{u}) (S : Set J)
     (i : (Order.succ χ).ord.ToType) : Set J :=
   enrich color Tstar χ
-    (S ∪ ⋃ j : {j : (Order.succ χ).ord.ToType // j < i}, closureStage color Tstar χ S j.1)
+    (S ∪ ⋃ j : {j : (Order.succ χ).ord.ToType // j < i}, closureStage color Tstar χ S j.val)
 termination_by i
 decreasing_by
-  exact j.2
+  exact j.property
 
 lemma closureStage_card {J : Type u} [LinearOrder J] (color : J → ℕ)
     {τ : Type u} (Tstar : τ → J) (χ lam : Cardinal.{u})
@@ -548,11 +548,11 @@ lemma closureStage_card {J : Type u} [LinearOrder J] (color : J → ℕ)
   apply enrich_card color Tstar χ lam hχ hlam hτ
   have hprev :
       #(⋃ j : {j : (Order.succ χ).ord.ToType // j < i},
-        closureStage color Tstar χ S j.1) ≤ κ := by
+        closureStage color Tstar χ S j.val) ≤ κ := by
     refine (mk_iUnion_le _).trans ?_
     refine (mul_le_mul'
       ((mk_le_of_injective Subtype.val_injective).trans (by rw [mk_ord_toType]))
-      (ciSup_le' fun j : {j : (Order.succ χ).ord.ToType // j < i} => ih j.1 j.2)).trans ?_
+      (ciSup_le' fun j : {j : (Order.succ χ).ord.ToType // j < i} => ih j.val j.property)).trans ?_
     exact (mul_le_mul' hsucc le_rfl).trans (by rw [mul_eq_self hκ])
   exact (mk_union_le _ _).trans
     ((add_le_add hS hprev).trans (by rw [add_eq_self hκ]))
@@ -574,7 +574,7 @@ lemma closureSet_card {J : Type u} [LinearOrder J] (color : J → ℕ)
 
 lemma toType_lt_of_ordinal_lt {o : _root_.Ordinal.{u}} {x : o.ToType}
     {a : _root_.Ordinal.{u}} (ha : a < o)
-    (hx : (Ordinal.ToType.toOrd x).1 < a) :
+    (hx : (Ordinal.ToType.toOrd x).val < a) :
     x < Ordinal.ToType.mk ⟨a, ha⟩ := by
   have hsub : Ordinal.ToType.toOrd x < ⟨a, ha⟩ := Subtype.mk_lt_mk.mpr hx
   have hmap := (Ordinal.ToType.mk.lt_iff_lt).mpr hsub
@@ -627,21 +627,21 @@ theorem lemma_6_14_proof {J : Type u} [LinearOrder J] (color : J → ℕ)
   have hidx : #ι < Ordinal.cof (Order.succ χ).ord := by
     rw [hreg]
     exact hι.trans_lt (Order.lt_succ χ)
-  have hsup : (⨆ i, (Ordinal.ToType.toOrd (j i)).1) < (Order.succ χ).ord :=
-    Ordinal.iSup_lt_of_lt_cof hidx (fun i => (Ordinal.ToType.toOrd (j i)).2)
-  have h1 : (⨆ i, (Ordinal.ToType.toOrd (j i)).1) + 1 < (Order.succ χ).ord :=
+  have hsup : (⨆ i, (Ordinal.ToType.toOrd (j i)).val) < (Order.succ χ).ord :=
+    Ordinal.iSup_lt_of_lt_cof hidx (fun i => (Ordinal.ToType.toOrd (j i)).property)
+  have h1 : (⨆ i, (Ordinal.ToType.toOrd (j i)).val) + 1 < (Order.succ χ).ord :=
     (isSuccLimit_ord (hχ.trans (Order.le_succ χ))).succ_lt hsup
   let i1 : (Order.succ χ).ord.ToType :=
-    Ordinal.ToType.mk ⟨(⨆ i, (Ordinal.ToType.toOrd (j i)).1) + 1, h1⟩
+    Ordinal.ToType.mk ⟨(⨆ i, (Ordinal.ToType.toOrd (j i)).val) + 1, h1⟩
   have hjlt : ∀ i, j i < i1 := by
     intro i
     refine toType_lt_of_ordinal_lt h1 ?_
     exact lt_of_le_of_lt
-      (Ordinal.le_iSup (fun k => (Ordinal.ToType.toOrd (j k)).1) i)
+      (Ordinal.le_iSup (fun k => (Ordinal.ToType.toOrd (j k)).val) i)
       (lt_add_of_pos_right _ zero_lt_one)
   let R : Set J :=
     Sbase ∪ ⋃ k : {k : (Order.succ χ).ord.ToType // k < i1},
-      closureStage color Tstar χ Sbase k.1
+      closureStage color Tstar χ Sbase k.val
   have hpR : ∀ i, p i ∈ R := by
     intro i
     exact Or.inr (mem_iUnion.mpr ⟨⟨j i, hjlt i⟩, hj i⟩)

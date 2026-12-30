@@ -69,7 +69,7 @@ def detChar : Hall k := fun c ↦ χ ((-1) ^ c.dim * c.charpoly.coeff 0)
 /-- The element ∑ χ(det h)⁻¹ h of ℂ[GL_n(k)], summed over the invertible h of the form 1 + u lᵀ,
 u a column vector. -/
 def reflectionSum l := groupAlgElem fun h : GL n k ↦
-  ite (∃ u, h.1 = 1 + .vecMulVec u l) (χ⁻¹ h.1.det) 0
+  ite (∃ u, h.val = 1 + .vecMulVec u l) (χ⁻¹ h.val.det) 0
 
 /-- The element e_c = ∑ (Ξ_c(1)/|G|)·conj Ξ_c(g)·g of ℂ[G], G = GL_n(k), Ξ_c formed with
 `faithfulChar`, if c is a label of degree |n|; zero otherwise. -/

@@ -87,7 +87,7 @@ theorem lem_compact.reference_norm {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n
     have hw : H j - G ∈ zeroTraceSubspace Ω p := (Submodule.Quotient.eq _).1 hG.symm
     have hwgrad : ‖(H j - G).grad‖ ≤ A + 2 * T := by
       change ‖(H j).grad - G.grad‖ ≤ _
-      exact (norm_sub_le _ _).trans (add_le_add hGj ((WithLp.norm_snd_le _ G.1).trans hGT))
+      exact (norm_sub_le _ _).trans (add_le_add hGj ((WithLp.norm_snd_le _ G.val).trans hGT))
     calc
       ‖H j‖ = ‖(H j - G) + G‖ := by rw [sub_add_cancel]
       _ ≤ ‖H j - G‖ + ‖G‖ := norm_add_le _ _

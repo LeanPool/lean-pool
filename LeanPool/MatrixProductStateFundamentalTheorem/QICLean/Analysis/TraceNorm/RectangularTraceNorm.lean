@@ -139,7 +139,7 @@ theorem norm_trace_conjTranspose_mul_le_rectangularTraceNorm
   classical
   let hH := posSemidef_conjTranspose_mul_self A
   let V : Matrix n n ℂ := hH.isHermitian.eigenvectorUnitary
-  have hV : V ∈ unitaryGroup n ℂ := hH.isHermitian.eigenvectorUnitary.2
+  have hV : V ∈ unitaryGroup n ℂ := hH.isHermitian.eigenvectorUnitary.property
   have hVV : V * Vᴴ = 1 := by
     simpa only [star_eq_conjTranspose] using mem_unitaryGroup_iff.mp hV
   have htr : ((A * V)ᴴ * (U * V)).trace = (Aᴴ * U).trace := by
@@ -187,7 +187,7 @@ theorem exists_contraction_trace_conjTranspose_mul_eq
   let d : n → ℂ := fun i ↦ ((Real.sqrt (lam i))⁻¹ : ℝ)
   let B := A * V
   let F := B * diagonal d
-  have hV : V ∈ unitaryGroup n ℂ := hH.isHermitian.eigenvectorUnitary.2
+  have hV : V ∈ unitaryGroup n ℂ := hH.isHermitian.eigenvectorUnitary.property
   have hVV : V * Vᴴ = 1 := by
     simpa only [star_eq_conjTranspose] using mem_unitaryGroup_iff.mp hV
   have hgram : Bᴴ * B = diagonal fun i ↦ (lam i : ℂ) := by

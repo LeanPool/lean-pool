@@ -83,7 +83,8 @@ theorem dir_submodule_sup_eq_top {F : Type*} [Field F] {d₁ d₂ : PG1 F} (hne 
       have hw_eq : w = p.1 • v₁ + p.2 • v₂ := by
         have hLw : L p = w := L.apply_symm_apply w
         rw [← hLw]
-        ext <;> simp [L, linearEquivOfBasis2]
+        change (p.1 * v₁.1 + p.2 * v₂.1, p.1 * v₁.2 + p.2 * v₂.2) = _
+        rfl
       rw [hw_eq]
       refine Submodule.add_mem_sup ?_ ?_
       · rw [Projectivization.submodule_mk, Submodule.mem_span_singleton]
@@ -119,26 +120,29 @@ theorem linearEquiv_image_dir_submodule {F : Type*} [Field F] (L : (F × F) ≃�
 @[simp]
 theorem mem_pInfty_submodule {F : Type*} [Field F] (p : F × F) :
     p ∈ (pInfty F).submodule ↔ p.1 = 0 := by
-  rw [pInfty, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  change p ∈ (Projectivization.mk F (0, 1) (by simp)).submodule ↔ p.1 = 0
+  rw [Projectivization.submodule_mk, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, rfl⟩; simp
-  · intro h1; refine ⟨p.2, ?_⟩; ext <;> simp [h1]
+  · intro h; exact ⟨p.2, by ext <;> simp [h]⟩
 
 @[simp]
 theorem mem_pZero_submodule {F : Type*} [Field F] (p : F × F) :
     p ∈ (pZero F).submodule ↔ p.2 = 0 := by
-  rw [pZero, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  change p ∈ (Projectivization.mk F (1, 0) (by simp)).submodule ↔ p.2 = 0
+  rw [Projectivization.submodule_mk, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, rfl⟩; simp
-  · intro h2; refine ⟨p.1, ?_⟩; ext <;> simp [h2]
+  · intro h; exact ⟨p.1, by ext <;> simp [h]⟩
 
 @[simp]
 theorem mem_pOne_submodule {F : Type*} [Field F] (p : F × F) :
     p ∈ (pOne F).submodule ↔ p.1 = p.2 := by
-  rw [pOne, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  change p ∈ (Projectivization.mk F (1, 1) (by simp)).submodule ↔ p.1 = p.2
+  rw [Projectivization.submodule_mk, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, rfl⟩; simp
-  · intro h12; refine ⟨p.1, ?_⟩; ext <;> simp [h12]
+  · intro h; exact ⟨p.1, by ext <;> simp [h]⟩
 
 /-- Slope embedding `t ↦ [(1, t)]` into `PG1 F \ {pInfty F}`. -/
 def slopeDir {F : Type*} [Field F] (t : F) : PG1 F :=
@@ -163,7 +167,8 @@ theorem eq_pInfty_or_exists_slopeDir {F : Type*} [Field F] (d : PG1 F) :
     by_cases hv1 : v.1 = 0
     · left
       have hv2 : v.2 ≠ 0 := fun hv2 => hv (Prod.ext hv1 hv2)
-      rw [pInfty, Projectivization.mk_eq_mk_iff]
+      change Projectivization.mk F v hv = Projectivization.mk F (0, 1) (by simp)
+      rw [Projectivization.mk_eq_mk_iff]
       refine ⟨Units.mk0 v.2 hv2, ?_⟩
       rw [Units.smul_def]
       ext <;> simp [hv1]
@@ -275,7 +280,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
     have hsub : (a₁ : V) - (a₁' : V) = (a₂' : V) - (a₂ : V) :=
       sub_eq_sub_iff_add_eq_add.mpr (by rw [heq, add_comm])
     have hmem : (a₁ : V) - (a₁' : V) ∈ U₁ ⊓ U₂ :=
-      ⟨U₁.sub_mem a₁.2 a₁'.2, hsub ▸ U₂.sub_mem a₂'.2 a₂.2⟩
+      ⟨U₁.sub_mem a₁.property a₁'.property, hsub ▸ U₂.sub_mem a₂'.property a₂.property⟩
     rw [h12_inf, AddSubgroup.mem_bot] at hmem
     have ha1_eq : (a₁ : V) = (a₁' : V) := sub_eq_zero.mp hmem
     have ha2_eq : (a₂ : V) = (a₂' : V) := by
@@ -306,7 +311,8 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
           eq_neg_of_add_eq_zero_left (by rw [← hp1_add, neg_add_cancel, hp1_0])
         rw [sub_eq_add_neg, hp1_add, hneg, heq, add_neg_cancel]
       rw [AddSubgroup.coe_sub, hp1_sub0, AddSubgroup.coe_zero, zero_add] at hsub
-      have hmem : ((w₁ : V) - (w₂ : V)) ∈ U₂ ⊓ U₃ := ⟨hsub ▸ (p₂ _).2, U₃.sub_mem w₁.2 w₂.2⟩
+      have hmem : ((w₁ : V) - (w₂ : V)) ∈ U₂ ⊓ U₃ := ⟨hsub ▸ (p₂ _).property,
+          U₃.sub_mem w₁.property w₂.property⟩
       rw [h23_inf, AddSubgroup.mem_bot] at hmem
       exact Subtype.ext (sub_eq_zero.mp hmem)
     · have hv : (u₁ : V) ∈ U₂ ⊔ U₃ := by rw [h23_sup]; trivial
@@ -315,7 +321,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
       refine ⟨⟨c, hc⟩, ?_⟩
       have heq : (p₁ c : V) + ((p₂ c : V) + b) = (u₁ : V) + 0 := by
         rw [← add_assoc, hp12 c, add_comm c b, hbc, add_zero]
-      exact (hunq12 (a₁ := p₁ c) (a₁' := u₁) (a₂ := ⟨(p₂ c : V) + b, U₂.add_mem (p₂ c).2 hb⟩)
+      exact (hunq12 (a₁ := p₁ c) (a₁' := u₁) (a₂ := ⟨(p₂ c : V) + b, U₂.add_mem (p₂ c).property hb⟩)
         (a₂' := 0) heq).1
   have hbij2 : Function.Bijective (fun w : U₃ => p₂ (w : V)) := by
     refine ⟨fun w₁ w₂ heq => ?_, fun u₂ => ?_⟩
@@ -327,7 +333,8 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
           eq_neg_of_add_eq_zero_left (by rw [← hp2_add, neg_add_cancel, hp2_0])
         rw [sub_eq_add_neg, hp2_add, hneg, heq, add_neg_cancel]
       rw [AddSubgroup.coe_sub, hp2_sub0, AddSubgroup.coe_zero, add_zero] at hsub
-      have hmem : ((w₁ : V) - (w₂ : V)) ∈ U₁ ⊓ U₃ := ⟨hsub ▸ (p₁ _).2, U₃.sub_mem w₁.2 w₂.2⟩
+      have hmem : ((w₁ : V) - (w₂ : V)) ∈ U₁ ⊓ U₃ := ⟨hsub ▸ (p₁ _).property,
+          U₃.sub_mem w₁.property w₂.property⟩
       rw [h13_inf, AddSubgroup.mem_bot] at hmem
       exact Subtype.ext (sub_eq_zero.mp hmem)
     · have hv : (u₂ : V) ∈ U₁ ⊔ U₃ := by rw [h13_sup]; trivial
@@ -336,7 +343,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
       refine ⟨⟨c, hc⟩, ?_⟩
       have heq : (a + (p₁ c : V)) + (p₂ c : V) = 0 + (u₂ : V) := by
         rw [add_assoc, hp12 c, hac, zero_add]
-      exact (hunq12 (a₁ := ⟨a + (p₁ c : V), U₁.add_mem ha (p₁ c).2⟩) (a₁' := 0)
+      exact (hunq12 (a₁ := ⟨a + (p₁ c : V), U₁.add_mem ha (p₁ c).property⟩) (a₁' := 0)
         (a₂ := p₂ c) (a₂' := u₂) heq).2
   let e₁ : U₃ ≃ U₁ := Equiv.ofBijective _ hbij1
   let e₂ : U₃ ≃ U₂ := Equiv.ofBijective _ hbij2
@@ -374,7 +381,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
       have hv_eq := hp12 v
       rw [hp2v, AddSubgroup.coe_zero, add_zero] at hv_eq
       rw [← hv_eq]
-      exact (p₁ v).2
+      exact (p₁ v).property
   · intro v
     change v ∈ U₂ ↔ e₁.symm (p₁ v) = 0
     constructor
@@ -389,7 +396,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
       have hv_eq := hp12 v
       rw [hp1v, AddSubgroup.coe_zero, zero_add] at hv_eq
       rw [← hv_eq]
-      exact (p₂ v).2
+      exact (p₂ v).property
   · intro v
     change v ∈ U₃ ↔ e₁.symm (p₁ v) = e₂.symm (p₂ v)
     constructor
@@ -408,7 +415,7 @@ private theorem exists_threeAddSubgroupsCoord {V : Type*} [AddCommGroup V]
           _ = (p₁ (w : V) : V) + (p₂ (w : V) : V) := rfl
           _ = (w : V) := hp12 (w : V)
       rw [hv_eq]
-      exact w.2
+      exact w.property
 
 /-- **Additive-group generalization of the claim in MPY (2026), Section 3.**
 The source uses a bijection of finite prime-field vector spaces mapping cosets onto cosets.
@@ -590,11 +597,11 @@ private theorem exists_ringEquivProd_of_norm_net_iso {F : Type*} [Field F] [Fini
         rw [neg_mul, u₁.map_neg, u₁.map_neg, ht x, neg_mul] }
   let K : Subfield F := subfieldOfSubring R
   let σ : K →+* F :=
-    { toFun := fun t => u₁ t.1
+    { toFun := fun t => u₁ t.val
       map_one' := hu1_1
-      map_mul' := fun s t => by simpa using s.2 t.1
+      map_mul' := fun s t => by simpa using s.property t.val
       map_zero' := u₁.map_zero
-      map_add' := fun s t => u₁.map_add s.1 t.1 }
+      map_add' := fun s t => u₁.map_add s.val t.val }
   let _ : Algebra (ZMod (ringChar F)) F := ZMod.algebra F (ringChar F)
   obtain ⟨deg, hq_pow⟩ : ∃ deg : ℕ, Nat.card F = ringChar F ^ deg :=
     ⟨Module.finrank (ZMod (ringChar F)) F, natCard_eq_ringChar_pow_finrank F⟩
@@ -858,17 +865,12 @@ If `2 * D.ncard ≤ Fintype.card F + 1` and `S` is a `q`-clique containing `0`, 
 2. either `S = (d.submodule : Set (F × F))` for some `d ∈ D` (an `F`-line), OR there exists a
    proper subfield `K : Subfield F` (`2 < Nat.card K` and `Nat.card K < Fintype.card F`) such that
    `∀ c ∈ K, ∀ u ∈ S, c • u ∈ S` AND `Fintype.card F / Nat.card K + 1 ≤ (dirOfSet S).ncard`. -/
-theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F]
-    {D : Set (PG1 F)} (h2D : 2 * D.ncard ≤ Fintype.card F + 1)
-    {S : Set (F × F)} (h0S : (0 : F × F) ∈ S) (hcardS : S.ncard = Fintype.card F)
-    (hclq : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → (directionGraph F D).Adj x y) :
-    (∀ u ∈ S, ∀ v ∈ S, u - v ∈ S) ∧
-    ((∃ d ∈ D, S = (d.submodule : Set (F × F))) ∨
-      ∃ K : Subfield F,
-        2 < Nat.card K ∧
-        Nat.card K < Fintype.card F ∧
-        (∀ c ∈ K, ∀ u ∈ S, c • u ∈ S) ∧
-        Fintype.card F / Nat.card K + 1 ≤ (dirOfSet S).ncard) := by
+theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F] {D : Set (PG1 F)} (h2D : 2 *
+    D.ncard ≤ Fintype.card F + 1) {S : Set (F × F)} (h0S : (0 : F × F) ∈ S) (hcardS : S.ncard =
+    Fintype.card F) (hclq : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → (directionGraph F D).Adj x y) : (∀ u ∈ S, ∀
+    v ∈ S, u - v ∈ S) ∧ ((∃ d ∈ D, S = (d.submodule : Set (F × F))) ∨ ∃ K : Subfield F, 2 <
+    Nat.card K ∧ Nat.card K < Fintype.card F ∧ (∀ c ∈ K, ∀ u ∈ S, c • u ∈ S) ∧ Fintype.card F /
+    Nat.card K + 1 ≤ (dirOfSet S).ncard) := by
   classical
   set q := Fintype.card F
   have hq2 : 2 ≤ q := Fintype.one_lt_card
@@ -981,9 +983,8 @@ theorem q_clique_zero_structure {F : Type*} [Field F] [Fintype F]
     have hs2 : 2 < ringChar F ^ e := by
       by_contra hs_le2
       have hs_eq2 : ringChar F ^ e = 2 := by omega
-      obtain ⟨hdeg, hq_pow⟩ : ∃ hdeg : ℕ, q = ringChar F ^ hdeg :=
-        ⟨Module.finrank (ZMod (ringChar F)) F,
-          hq_nat.symm.trans (natCard_eq_ringChar_pow_finrank F)⟩
+      obtain ⟨hdeg, hq_pow⟩ : ∃ hdeg : ℕ, q = ringChar F ^ hdeg := ⟨Module.finrank (ZMod (ringChar
+        F)) F, hq_nat.symm.trans (natCard_eq_ringChar_pow_finrank F)⟩
       have hp : (ringChar F).Prime := CharP.char_is_prime F (ringChar F)
       have he1 : e = 1 := by
         by_contra hne1
@@ -1120,14 +1121,14 @@ private theorem addSubgroup_sup_eq_top_of_ncard_eq {F : Type*} [Field F] [Fintyp
     rw [← Nat.card_eq_fintype_card, ← h1]; rfl
   have hc2 : Fintype.card U₂ = Fintype.card F := by
     rw [← Nat.card_eq_fintype_card, ← h2]; rfl
-  let φ : U₁ × U₂ → F × F := fun p => p.1.1 + p.2.1
+  let φ : U₁ × U₂ → F × F := fun p => p.1.val + p.2.val
   have hinj : Function.Injective φ := by
     rintro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩ heq
     dsimp [φ] at heq
-    have hsub : a₁.1 - a₂.1 = b₂.1 - b₁.1 :=
+    have hsub : a₁.val - a₂.val = b₂.val - b₁.val :=
       sub_eq_sub_iff_add_eq_add.mpr (by rw [heq, add_comm])
-    have hmem : a₁.1 - a₂.1 ∈ U₁ ⊓ U₂ :=
-      ⟨U₁.sub_mem a₁.2 a₂.2, hsub ▸ U₂.sub_mem b₂.2 b₁.2⟩
+    have hmem : a₁.val - a₂.val ∈ U₁ ⊓ U₂ :=
+      ⟨U₁.sub_mem a₁.property a₂.property, hsub ▸ U₂.sub_mem b₂.property b₁.property⟩
     rw [hinf, AddSubgroup.mem_bot] at hmem
     have ha : a₁ = a₂ := Subtype.ext (sub_eq_zero.mp hmem)
     have hb : b₁ = b₂ := Subtype.ext (sub_eq_zero.mp (hsub ▸ hmem)).symm
@@ -1139,7 +1140,7 @@ private theorem addSubgroup_sup_eq_top_of_ncard_eq {F : Type*} [Field F] [Fintyp
   rw [eq_top_iff]
   intro v _
   obtain ⟨⟨a, b⟩, rfl⟩ := hsurj v
-  exact AddSubgroup.add_mem_sup a.2 b.2
+  exact AddSubgroup.add_mem_sup a.property b.property
 
 /-- **Normalized existence consequence of MPY (2026), Theorem 4.1.**
 Assume that the direction sets have equal size, `3 ≤ D.ncard`, and
@@ -1158,8 +1159,8 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
   let tr : Equiv.Perm (F × F) := affHomothety 1 (-iso₀ 0)
   have htr_inv : (directionGraph F D').comap tr.symm = directionGraph F D' :=
     directionGraph_isGInvariant F D' tr (affHomothety_mem 1 (-iso₀ 0))
-  let iso : directionGraph F D ≃g directionGraph F D' :=
-    { toEquiv := iso₀.toEquiv.trans tr
+  let iso : directionGraph F D ≃g directionGraph F D' := {
+      toEquiv := iso₀.toEquiv.trans tr
       map_rel_iff' := @fun a b => by
         simp only [Equiv.trans_apply]
         have h : (directionGraph F D').Adj (tr (iso₀ a)) (tr (iso₀ b)) ↔
@@ -1178,8 +1179,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     have hsub_ne : a - b ≠ 0 := sub_ne_zero.mpr hab
     have hmem : a - b ∈ d'.submodule := d'.submodule.sub_mem ha hb
     exact ⟨hsub_ne, (mem_submodule_iff_mk_eq hsub_ne).mp hmem ▸ hd'⟩
-  have hpre_sub : ∀ d' ∈ D',
-      ∃ U : AddSubgroup (F × F),
+  have hpre_sub : ∀ d' ∈ D', ∃ U : AddSubgroup (F × F),
         (U : Set (F × F)) = iso.symm '' (d'.submodule : Set (F × F)) ∧
         (U : Set (F × F)).ncard = Fintype.card F ∧
         (∀ x : F × F, ∀ u ∈ U, iso (x + u) - iso x ∈ d'.submodule) := by
@@ -1196,8 +1196,8 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
       rw [iso.apply_symm_apply, iso.apply_symm_apply]
       exact hline_clq' d' hd' a ha b hb hab
     have hsubS := (q_clique_zero_structure h2D h0S hcardS hclqS).1
-    let U : AddSubgroup (F × F) :=
-      { carrier := S
+    let U : AddSubgroup (F × F) := {
+        carrier := S
         add_mem' := @fun a b ha hb => by
           have hneg : -b ∈ S := by simpa using hsubS 0 h0S b hb
           simpa [sub_neg_eq_add] using hsubS a ha (-b) hneg
@@ -1317,8 +1317,7 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
     intro a b hab
     apply addSubgroup_sup_eq_top_of_ncard_eq _ _ (ncard_dir_submodule a) (ncard_dir_submodule b)
       (hL_inf hab)
-  have hU_inf : ∀ {U V : AddSubgroup (F × F)} {a b : PG1 F},
-      a ≠ b →
+  have hU_inf : ∀ {U V : AddSubgroup (F × F)} {a b : PG1 F}, a ≠ b →
       (U : Set (F × F)) = iso.symm '' (a.submodule : Set (F × F)) →
       (V : Set (F × F)) = iso.symm '' (b.submodule : Set (F × F)) →
       U ⊓ V = ⊥ := by
@@ -1345,12 +1344,11 @@ theorem exists_addEquiv_connSet_of_iso {F : Type*} [Field F] [Fintype F]
   have hU13s := addSubgroup_sup_eq_top_of_ncard_eq U₁ U₃ hU₁_card hU₃_card hU13i
   have hU23s := addSubgroup_sup_eq_top_of_ncard_eq U₂ U₃ hU₂_card hU₃_card hU23i
   have hiso_add : ∀ x y : F × F, iso (x + y) = iso x + iso y :=
-    map_add_of_three_cosets U₁ U₂ U₃ L₁ L₂ L₃
-      hU12i hU12s hU13i hU13s hU23i hU23s
+    map_add_of_three_cosets U₁ U₂ U₃ L₁ L₂ L₃ hU12i hU12s hU13i hU13s hU23i hU23s
       (hL_inf h12) (hL_sup h12) (hL_inf h13) (hL_sup h13) (hL_inf h23) (hL_sup h23)
       iso hiso0 hcos₁ hcos₂ hcos₃
-  let M : (F × F) ≃+ (F × F) :=
-    { toEquiv := iso.toEquiv
+  let M : (F × F) ≃+ (F × F) := {
+      toEquiv := iso.toEquiv
       map_add' := hiso_add }
   refine ⟨M, fun w => ?_⟩
   rw [← directionGraph_adj_zero_iff, ← directionGraph_adj_zero_iff]

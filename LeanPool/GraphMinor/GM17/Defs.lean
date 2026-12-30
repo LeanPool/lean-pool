@@ -228,8 +228,8 @@ def IsRedundant (𝒯 : Set (Hypergraph α β × Hypergraph α β)) (θ z : ℕ)
 number of internal cells `c` with `|cTilde| = 4 - i` for `i ≤ 4`, `τ₅ = |N(Γ) - bd(Σ)|` and
 `τ₆ = |N(Γ) ∩ bd(Σ)|`. -/
 noncomputable def truth : Fin 6 → ℕ := fun i ↦
-  if i.1 < 4 then {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.1}.ncard
-  else if i.1 = 4 then (π.Γ.N \ bd π.S).ncard else (π.Γ.N ∩ bd π.S).ncard
+  if i.val < 4 then {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - i.val}.ncard
+  else if i.val = 4 then (π.Γ.N \ bd π.S).ncard else (π.Γ.N ∩ bd π.S).ncard
 
 /-- `π` is truer than `π'`: its truth is lexicographically smaller (Graph Minors XVII, Section 8,
 page 181). -/

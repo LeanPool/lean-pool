@@ -106,7 +106,7 @@ omit [MeasurableSpace I] [Countable I] [MeasurableSingletonClass I] [Fact (0 < �
 theorem ringSet_subset_region (ρ : CycRec I d) : ρ.ringSet β ⊆ ρ.region β := by
   rintro x ⟨e, he, r, hr0, hrl, hne, h1, h2, h3⟩
   refine ⟨e, he, r, hr0, hrl, h1, h2, ?_⟩
-  change (e.path.left r) ∈ x.2.1.1
+  change (e.path.left r) ∈ x.2.1.val
   rw [h3]; exact Sym2.mem_mk_left _ _
 
 omit [Countable I] in
@@ -170,11 +170,11 @@ theorem EnvAt.finite_clocks (h : EnvAt P ν k r ρ) :
   refine finite_clock_ringSet _ (fun i => ?_)
   refine Fin.lastCases ?_ (fun j => ?_) i
   · simp only [CycRec.snoc, Fin.snoc_last]
-    change ((pth P ν k).1.cut (r : ℝ≥0∞)).len ≠ ⊤
+    change ((pth P ν k).val.cut (r : ℝ≥0∞)).len ≠ ⊤
     rw [CPath.cut_len]; exact ENNReal.coe_ne_top
   · simp only [CycRec.snoc, Fin.snoc_castSucc]
     rw [P.ideal_apply]
-    have := h.allFin j j.2
+    have := h.allFin j j.isLt
     exact this.ne
 
 omit [Countable I] in

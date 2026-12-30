@@ -81,7 +81,7 @@ theorem exists_lt_eq_left {V : Type*}
 omit [Fact (0 < β)] in
 theorem disjoint_region (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m < escIstar n (escJ n))
     (δ : CycData ℕ (k + 2)) (pF : CycPath (k + 2)) (r : ℝ≥0)
-    (hA : ∀ s : ℝ≥0, s ≤ r → pF.1.fn s ∉ escVisNbr n u b hlog ν m) :
+    (hA : ∀ s : ℝ≥0, s ≤ r → pF.val.fn s ∉ escVisNbr n u b hlog ν m) :
     Disjoint (CycEntry.region β ((δ, pF.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2)))
       ((CycRec.trunc (((planA n β u b hlog).envFinal ν).cum m).toNNReal
         ((planA n β u b hlog).envFinal ν)).region β) := by
@@ -95,11 +95,11 @@ theorem disjoint_region (ν : Measure (CycS ℕ (k + 2) β)) {m : ℕ} (hm : m <
     exact_mod_cast this
   -- the left limit of the fresh path at `r'`
   have ha : ((CycEntry.path ((δ, pF.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2))).left r') =
-      pF.1.left r' := by
+      pF.val.left r' := by
     unfold CycEntry.path CycPath.cut
-    exact CPath.left_cut pF.1 (r : ℝ≥0∞) hr'0 (by exact_mod_cast hr'r)
+    exact CPath.left_cut pF.val (r : ℝ≥0∞) hr'0 (by exact_mod_cast hr'r)
   rw [ha] at hmem1
-  obtain ⟨s1, hs1lt, hs1⟩ := exists_lt_eq_left pF.1 hr'0
+  obtain ⟨s1, hs1lt, hs1⟩ := exists_lt_eq_left pF.val hr'0
   obtain ⟨s2, hs2lt, hs2⟩ := exists_lt_eq_left (escEntry n u b hlog ν j).path hr''0
   have hnorm := norm_le_one_of_mem_edge hmem1 hmem2
   rw [← hs1, ← hs2] at hnorm

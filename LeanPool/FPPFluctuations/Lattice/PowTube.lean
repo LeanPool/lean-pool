@@ -36,8 +36,8 @@ private theorem pow_tube_triangle_excess (μ : PtNorm 1) {ω : Config 1}
     {u v x : Vertex 1} (γ : (latticeGraph 1).Walk u v)
     (hcost : walkCost ω γ = passageTime ω u v) (hx : x ∈ γ.support) {E : ℝ}
     (hfit : ∀ a ∈ γ.support, ∀ b ∈ γ.support,
-      |(passageTime ω a b : ℝ) - μ.1 (point b - point a)| ≤ E) :
-    μ.1 (point x - point u) + μ.1 (point v - point x) - μ.1 (point v - point u) ≤
+      |(passageTime ω a b : ℝ) - μ.val (point b - point a)| ≤ E) :
+    μ.val (point x - point u) + μ.val (point v - point x) - μ.val (point v - point u) ≤
       3 * E := by
   have ht := CurvatureVariance.Paper.Localization.Radius.passageTime_add_le_walkCost ω γ hx
   simp only [CurvatureVariance.Paper.passageTimeReal, hcost] at ht
@@ -48,18 +48,18 @@ private theorem pow_tube_triangle_excess (μ : PtNorm 1) {ω : Config 1}
 
 private theorem pow_tube_unit_support_gap (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {p q w : Pt 1} (hw : p + q = w) (hp : 0 < ‖p‖) (hw₀ : 0 < ‖w‖)
-    {E : ℝ} (hexcess : μ.1 p + μ.1 q - μ.1 w ≤ E) :
-    μ.1 (‖p‖⁻¹ • p) -
-        fderiv ℝ (fun z => μ.1 z) (‖w‖⁻¹ • w) (‖p‖⁻¹ • p) ≤ E / ‖p‖ := by
-  let L := fderiv ℝ (fun z => μ.1 z) w
+    {E : ℝ} (hexcess : μ.val p + μ.val q - μ.val w ≤ E) :
+    μ.val (‖p‖⁻¹ • p) -
+        fderiv ℝ (fun z => μ.val z) (‖w‖⁻¹ • w) (‖p‖⁻¹ • p) ≤ E / ‖p‖ := by
+  let L := fderiv ℝ (fun z => μ.val z) w
   have hne := norm_pos_iff.mp hw₀
   have hd := hC1.1 w hne
-  have heuler : L w = μ.1 w := fderiv_apply_self μ hne hd
-  have hsupport : L q ≤ μ.1 q := fderiv_apply_le_norm μ hne hd q
+  have heuler : L w = μ.val w := fderiv_apply_self μ hne hd
+  have hsupport : L q ≤ μ.val q := fderiv_apply_le_norm μ hne hd q
   have hadd : L p + L q = L w := by rw [← map_add, hw]
-  have hgap : μ.1 p - L p ≤ E := by linarith only [hexcess, heuler, hsupport, hadd]
+  have hgap : μ.val p - L p ≤ E := by linarith only [hexcess, heuler, hsupport, hadd]
   rw [fderiv_smul_eq μ (inv_pos.mpr hw₀)]
-  change μ.1 (‖p‖⁻¹ • p) - L (‖p‖⁻¹ • p) ≤ _
+  change μ.val (‖p‖⁻¹ • p) - L (‖p‖⁻¹ • p) ≤ _
   rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr hp.le),
     map_smul, smul_eq_mul, ← mul_sub, mul_comm, ← div_eq_mul_inv]
   exact div_le_div_of_nonneg_right hgap hp.le
@@ -112,14 +112,14 @@ theorem pow_walk_straight_in_tube_of_log_direction
     (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (hdir : ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
     ∀ M : ℝ, 0 < M → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
       ∀ (ω : Config 1) (u v : Vertex 1) (γ : (latticeGraph 1).Walk u v),
         walkCost ω γ = passageTime ω u v →
         (s : ℝ) ≤ ‖point v - point u‖ → ‖point v - point u‖ ≤ (s : ℝ) + 1 →
         (∀ i : ℕ, i < γ.length → ‖point (γ.getVert i) - point u‖ ≤ s) →
         (∀ x ∈ γ.support, ∀ y ∈ γ.support,
-          |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
+          |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
         ∀ x ∈ γ.support, ∃ d ∈ segment ℝ (point u) (point v),
           ‖point x - d‖ ≤ (s : ℝ) / Real.log s ^ M := by
   intro M hM
@@ -150,8 +150,8 @@ theorem pow_walk_straight_in_tube_of_log_direction
   have hexcess := pow_tube_triangle_excess μ γ hcost hx hfit
   have hw : p + (point v - point x) = w := by dsimp only [p, w]; abel
   have hgap := pow_tube_unit_support_gap μ hC1 hw hp₀ hw₀ hexcess
-  have hnormalGap : μ.1 (‖p‖⁻¹ • p) -
-      fderiv ℝ (fun z => μ.1 z) (‖w‖⁻¹ • w) (‖p‖⁻¹ • p) ≤
+  have hnormalGap : μ.val (‖p‖⁻¹ • p) -
+      fderiv ℝ (fun z => μ.val z) (‖w‖⁻¹ • w) (‖p‖⁻¹ • p) ≤
         (s : ℝ) ^ (-(1 / 10) : ℝ) :=
     hgap.trans ((div_le_div_of_nonneg_left (by positivity)
       (Real.rpow_pos_of_pos hs₀ _) hpl).trans hscale)

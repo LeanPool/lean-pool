@@ -40,7 +40,7 @@ theorem slopeCost_power_of_useful
       Differentiable ℝ (slopeCost μ) ∧
       (∀ t : ℝ, |t| ≤ 1 → ∀ u : ℝ, |u| ≤ 1 →
         c * |u| ^ Pw ≤ slopeCost μ (t + u) - slopeCost μ t - deriv (slopeCost μ) t * u) ∧
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} ∧
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} ∧
       IsC1HolderOnCircle μ α ∧
       (∀ z : Pt 1, z ≠ 0 → DifferentiableAt ℝ (powDualCost μ) z) ∧
       (∀ z z' : Pt 1, ‖z‖ = 1 → ‖z'‖ = 1 →

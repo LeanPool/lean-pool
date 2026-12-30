@@ -164,9 +164,8 @@ theorem twoPi_mul_cubeEnergy_le_localEnergy {Λ : Set ℂ} {E : ℂ → ℂ} (hE
   -- the key inequality for a fixed small `η`
   have hkey : ∀ η : ℝ, 0 < η → η < ρ → η ≤ 1 / 4 → (∀ p ∈ T, η ≤ cubeRadius Λ ℓ p) →
       punctureFunctional Λ E χ η = ((punctureFunctional Λ E χ η).toReal : EReal) ∧
-      ((2 * Real.pi : ℝ) : EReal) * cubeEnergy Λ Et ℓ ≤
-        (((punctureFunctional Λ E χ η).toReal + M ^ 2 * S.card * (Real.pi * η ^ 2) / 2 +
-          mcConst L * S'.card : ℝ) : EReal) := by
+      ((2 * Real.pi : ℝ) : EReal) * cubeEnergy Λ Et ℓ ≤ (((punctureFunctional Λ E χ η).toReal + M
+      ^ 2 * S.card * (Real.pi * η ^ 2) / 2 + mcConst L * S'.card : ℝ) : EReal) := by
     intro η hη hηρ hη4 hηT
     have hηr : ∀ p ∈ Λ, p ∈ cube (ℓ + 1) → η ≤ cubeRadius Λ ℓ p := fun p hp hpc =>
       hηT p ((Set.Finite.mem_toFinset _).2 ⟨hp, hpc⟩)
@@ -188,8 +187,7 @@ theorem twoPi_mul_cubeEnergy_le_localEnergy {Λ : Set ℂ} {E : ℂ → ℂ} (hE
         ∑ᶠ p ∈ Λ ∩ {x | t < χ x}, tauM 1 ((fun _ => η) p) = tauM 1 η * b t := by
       intro t ht
       exact finsum_layer_const
-        (fun p => (Set.Finite.mem_toFinset hfinK).trans (mem_inter_iff _ _ _))
-        (hAK t ht)
+        (fun p => (Set.Finite.mem_toFinset hfinK).trans (mem_inter_iff _ _ _)) (hAK t ht)
     have hb0 : ∀ t, 0 ≤ b t := fun t =>
       Finset.sum_nonneg fun p _ => indicator_nonneg (fun _ _ => zero_le_one) _
     have htauη : tauM 1 η ≤ Real.pi * Real.log η := by
@@ -204,19 +202,17 @@ theorem twoPi_mul_cubeEnergy_le_localEnergy {Λ : Set ℂ} {E : ℂ → ℂ} (hE
       unfold locEnergy
       rw [htau t ht.1.le]
       obtain ⟨h1, h2⟩ := hcmp t ht.1.le
-      have hX : (((∫⁻ x in {x | t < χ x},
-          ENNReal.ofReal (‖truncField Λ (fun _ => η) Et x‖ ^ 2)) : ℝ≥0∞) : EReal) ≤
-          ((a t + ε : ℝ) : EReal) := by
+      have hX : (((∫⁻ x in {x | t < χ x}, ENNReal.ofReal (‖truncField Λ (fun _ => η) Et x‖ ^ 2)) :
+          ℝ≥0∞) : EReal) ≤ ((a t + ε : ℝ) : EReal) := by
         rw [← Screening.coe_ennreal_ofReal_of_nonneg (by positivity : (0 : ℝ) ≤ a t + ε)]
         refine EReal.coe_ennreal_le_coe_ennreal_iff.2 (h1.trans (le_of_eq ?_))
         rw [ENNReal.ofReal_add ENNReal.toReal_nonneg hε0, ENNReal.ofReal_toReal h2]
       have hτ : tauM 1 η * b t ≤ Real.pi * Real.log η * b t :=
         mul_le_mul_of_nonneg_right htauη (hb0 t)
-      calc ((1 / 2 : ℝ) : EReal) * (((∫⁻ x in {x | t < χ x},
-              ENNReal.ofReal (‖truncField Λ (fun _ => η) Et x‖ ^ 2)) : ℝ≥0∞) : EReal) +
-            ((tauM 1 η * b t : ℝ) : EReal)
-          ≤ ((1 / 2 : ℝ) : EReal) * ((a t + ε : ℝ) : EReal) +
-            ((Real.pi * Real.log η * b t : ℝ) : EReal) := by
+      calc ((1 / 2 : ℝ) : EReal) *
+          (((∫⁻ x in {x | t < χ x}, ENNReal.ofReal (‖truncField Λ (fun _ => η) Et x‖ ^ 2)) : ℝ≥0∞)
+          : EReal) + ((tauM 1 η * b t : ℝ) : EReal) ≤ ((1 / 2 : ℝ) : EReal) *
+          ((a t + ε : ℝ) : EReal) + ((Real.pi * Real.log η * b t : ℝ) : EReal) := by
             gcongr
         _ = ((a t / 2 + ε / 2 + Real.pi * Real.log η * b t : ℝ) : EReal) := by
             rw [← EReal.coe_mul, ← EReal.coe_add]; congr 1; ring
@@ -237,8 +233,7 @@ theorem twoPi_mul_cubeEnergy_le_localEnergy {Λ : Set ℂ} {E : ℂ → ℂ} (hE
       rw [hFeq, ← EReal.coe_add, EReal.coe_le_coe_iff] at this
       linarith
     -- integrability in `t`
-    have hφint : IntegrableOn φ (Ioo (0 : ℝ) 1) :=
-      integrable_finsetSum S' fun p _ =>
+    have hφint : IntegrableOn φ (Ioo (0 : ℝ) 1) := integrable_finsetSum S' fun p _ =>
         (integral_logLayer_le cQuarter_one_pos.le hL (hχ0 p) (hχ1 p)).1
     have hbint : IntegrableOn b (Ioo (0 : ℝ) 1) :=
       integrable_finsetSum SK fun p _ => integrableOn_Ioo_indicator_Iio_one (χ p)
@@ -287,17 +282,15 @@ theorem twoPi_mul_cubeEnergy_le_localEnergy {Λ : Set ℂ} {E : ℂ → ℂ} (hE
         (hE.2.1.aestronglyMeasurable.norm.pow 2).aemeasurable.ennreal_ofReal
       have hpos : (∫⁻ x in Ω, ENNReal.ofReal (χ x * ‖E x‖ ^ 2)) =
           ENNReal.ofReal (∫ t in Ioo (0 : ℝ) 1, a t) := by
-        calc (∫⁻ x in Ω, ENNReal.ofReal (χ x * ‖E x‖ ^ 2))
-            = ∫⁻ x in Ω, ENNReal.ofReal (χ x) * ENNReal.ofReal (‖E x‖ ^ 2) :=
-              lintegral_congr fun x => ENNReal.ofReal_mul (hχ0 x)
+        calc (∫⁻ x in Ω, ENNReal.ofReal (χ x * ‖E x‖ ^ 2)) = ∫⁻ x in Ω, ENNReal.ofReal (χ x) *
+            ENNReal.ofReal (‖E x‖ ^ 2) := lintegral_congr fun x => ENNReal.ofReal_mul (hχ0 x)
           _ = ∫⁻ t in Ioo (0 : ℝ) 1, ∫⁻ x in {x | t < χ x} ∩ Ω, ENNReal.ofReal (‖E x‖ ^ 2) :=
               lintegral_ofReal_mul_eq_lintegral_layers hχcont hχ1 hEm (measurableSet_punctured Λ η)
           _ = ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (a t) :=
               setLIntegral_congr_fun measurableSet_Ioo fun t ht =>
                 (ENNReal.ofReal_toReal (hcmp t ht.1.le).2).symm
-          _ = ENNReal.ofReal (∫ t in Ioo (0 : ℝ) 1, a t) :=
-              (ofReal_integral_eq_lintegral_ofReal haint
-                (Eventually.of_forall fun _ => ENNReal.toReal_nonneg)).symm
+          _ = ENNReal.ofReal (∫ t in Ioo (0 : ℝ) 1, a t) := (ofReal_integral_eq_lintegral_ofReal
+              haint (Eventually.of_forall fun _ => ENNReal.toReal_nonneg)).symm
       unfold punctureFunctional
       have hΩ' : (⋃ p ∈ Λ, ball p η)ᶜ = Ω := rfl
       simp only [hneg0, lintegral_zero]

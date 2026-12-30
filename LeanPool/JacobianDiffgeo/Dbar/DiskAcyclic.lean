@@ -87,7 +87,7 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
   have hUiUj_source : ∀ i j, ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X) ⊆ e.source := fun i j =>
     (Set.inter_subset_left).trans (hUisub i)
   have hWo : ∀ i, IsOpen (W i) := fun i =>
-    e.isOpen_image_of_subset_source (𝒱.U i).2 (hUisub i)
+    e.isOpen_image_of_subset_source (𝒱.U i).is_open' (hUisub i)
   have hWinter : ∀ i j, W i ∩ W j = ⇑e '' ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X) := by
     intro i j
     apply Set.Subset.antisymm
@@ -111,20 +111,20 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
   have hF_ord : ∀ i j, ∀ x ∈ (𝒱.U i ⊓ 𝒱.U j : Opens X),
       0 ≤ (f (i, j) : MeroGermOn X ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X)).ord x := by
     intro i j x hx
-    have := (mem_linSysOn_iff_of_isOpen (𝒱.U i ⊓ 𝒱.U j).2).1 (f (i, j)).2 x hx
+    have := (mem_linSysOn_iff_of_isOpen (𝒱.U i ⊓ 𝒱.U j).is_open').1 (f (i, j)).property x hx
     simpa using this
   set F : Fin 𝒱.n → Fin 𝒱.n → X → ℂ :=
     fun i j => (f (i, j) : MeroGermOn X ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X)).holoRepr
     with hF_def
   have hF_cd : ∀ i j, ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω (F i j) ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X) :=
-    fun i j => MeroGermOn.holoRepr_contMDiffOn (𝒱.U i ⊓ 𝒱.U j).2 (hF_ord i j)
+    fun i j => MeroGermOn.holoRepr_contMDiffOn (𝒱.U i ⊓ 𝒱.U j).is_open' (hF_ord i j)
   -- Step 2: planar transport of the representatives.
   set φ : Fin 𝒱.n → Fin 𝒱.n → ℂ → ℂ := fun i j => F i j ∘ e.symm with hφ_def
   have hφ_diff : ∀ i j, DifferentiableOn ℂ (φ i j) (W i ∩ W j) := by
     intro i j
     rw [hWinter]
     have := (contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x₀)
-      (hUiUj_source i j) (𝒱.U i ⊓ 𝒱.U j).2).1 (hF_cd i j)
+      (hUiUj_source i j) (𝒱.U i ⊓ 𝒱.U j).is_open').1 (hF_cd i j)
     exact this.differentiableOn
   -- Step 3: pointwise cocycle identity for `φ`, from `Z1.rel_res`.
   have hcoc : ∀ i j k, ∀ z ∈ W i ∩ W j ∩ W k, φ i k z = φ i j z + φ j k z := by
@@ -168,17 +168,18 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
     rw [restrictL_apply_coe, restrictL_apply_coe, restrictL_apply_coe] at hsum
     have hordjk_r : 0 ≤ (MeroGermOn.restrict hbc
         (f (j, k) : MeroGermOn X ((𝒱.U j ⊓ 𝒱.U k : Opens X) : Set X))).ord p := by
-      rw [MeroGermOn.ord_restrict hbc (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 (𝒱.U j ⊓ 𝒱.U k).2 hp]
+      rw [MeroGermOn.ord_restrict hbc (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' (𝒱.U j ⊓ 𝒱.U k).is_open' hp]
       exact hordjk
     have hordij_r : 0 ≤ (MeroGermOn.restrict hab
         (f (i, j) : MeroGermOn X ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X))).ord p := by
-      rw [MeroGermOn.ord_restrict hab (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 (𝒱.U i ⊓ 𝒱.U j).2 hp]
+      rw [MeroGermOn.ord_restrict hab (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' (𝒱.U i ⊓ 𝒱.U j).is_open' hp]
       exact hordij
     have heval := congrArg (fun g => MeroGermOn.evalAt g p) hsum
-    rw [MeroGermOn.evalAt_add (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 hp hordjk_r hordij_r] at heval
-    rw [MeroGermOn.evalAt_restrict hbc (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 (𝒱.U j ⊓ 𝒱.U k).2 hp,
-      MeroGermOn.evalAt_restrict hab (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 (𝒱.U i ⊓ 𝒱.U j).2 hp,
-      MeroGermOn.evalAt_restrict hac (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).2 (𝒱.U i ⊓ 𝒱.U k).2 hp] at heval
+    rw [MeroGermOn.evalAt_add (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' hp hordjk_r hordij_r] at heval
+    rw [MeroGermOn.evalAt_restrict hbc (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' (𝒱.U j ⊓ 𝒱.U k).is_open' hp,
+      MeroGermOn.evalAt_restrict hab (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' (𝒱.U i ⊓ 𝒱.U j).is_open' hp,
+      MeroGermOn.evalAt_restrict hac (𝒱.U i ⊓ 𝒱.U j ⊓ 𝒱.U k).is_open' (𝒱.U i ⊓ 𝒱.U k).is_open' hp]
+          at heval
     change F i k (e.symm (e p)) = F i j (e.symm (e p)) + F j k (e.symm (e p))
     rw [e.left_inv (hUisub i hp.1.1)]
     show F i k p = F i j p + F j k p
@@ -197,7 +198,7 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
   have hv_cd : ∀ i, ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω (v i) (𝒱.U i : Set X) := by
     intro i
     apply (contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x₀)
-      (hUisub i) (𝒱.U i).2).2
+      (hUisub i) (𝒱.U i).is_open').2
     rw [show (⇑e '' (𝒱.U i : Set X)) = W i from rfl]
     apply AnalyticOnNhd.congr (hWo i) ((hu_diff i).analyticOnNhd (hWo i))
     rintro z ⟨q, hq, rfl⟩
@@ -205,8 +206,8 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
     rw [e.left_inv (hUisub i hq)]
     rfl
   set h : C0 (0 : Divisor X) 𝒱 := fun i =>
-    ⟨MeroGermOn.mk (v i) (meromorphicOnX_of_contMDiffOn_omega (𝒱.U i).2 (hv_cd i)),
-      mk_mem_linSysOn_zero (𝒱.U i).2 (hv_cd i)⟩ with hh_def
+    ⟨MeroGermOn.mk (v i) (meromorphicOnX_of_contMDiffOn_omega (𝒱.U i).is_open' (hv_cd i)),
+      mk_mem_linSysOn_zero (𝒱.U i).is_open' (hv_cd i)⟩ with hh_def
   have hpointwise : ∀ i j, ∀ p ∈ ((𝒱.U i ⊓ 𝒱.U j : Opens X) : Set X), F i j p = v j p - v i p := by
     intro i j p hp
     have hpi : p ∈ (𝒱.U i : Set X) := hp.1
@@ -230,12 +231,12 @@ theorem subsingleton_h1Cover_zero_of_isChartDisk {V : Opens X} (hV : IsChartDisk
         MeroGermOn X ((𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2 : Opens X) : Set X)) =
       (f (i, j) : MeroGermOn X ((𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2 : Opens X) : Set X))
     change MeroGermOn.restrict inf_le_right (MeroGermOn.mk (v j)
-        (meromorphicOnX_of_contMDiffOn_omega (𝒱.U j).2 (hv_cd j))) -
+        (meromorphicOnX_of_contMDiffOn_omega (𝒱.U j).is_open' (hv_cd j))) -
       MeroGermOn.restrict inf_le_left (MeroGermOn.mk (v i)
-        (meromorphicOnX_of_contMDiffOn_omega (𝒱.U i).2 (hv_cd i))) =
+        (meromorphicOnX_of_contMDiffOn_omega (𝒱.U i).is_open' (hv_cd i))) =
       (f (i, j) : MeroGermOn X ((𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2 : Opens X) : Set X))
     rw [MeroGermOn.restrict_mk, MeroGermOn.restrict_mk,
-      ← MeroGermOn.mk_holoRepr (𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2).2
+      ← MeroGermOn.mk_holoRepr (𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2).is_open'
         (f (i, j) : MeroGermOn X ((𝒱.U (i, j).1 ⊓ 𝒱.U (i, j).2 : Opens X) : Set X)),
       ]
     -- `rw` cannot instantiate the proof-valued arguments of `mk`; `refine` matches up to defeq
@@ -277,18 +278,19 @@ private theorem mul_restrict_mem_linSysOn {V : Opens X} {D : Divisor X} {𝒱 : 
           (f p : RS.MeroGermOn X ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X) : Set X)) ∈
         RS.LinSysOn (0 : Divisor X) ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X) : Set X) := by
   intro p
-  refine (mem_linSysOn_iff_of_isOpen ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).2).2 ?_
+  refine (mem_linSysOn_iff_of_isOpen ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).is_open').2 ?_
   intro x hx
   have hordmul : (RS.MeroGermOn.restrict (hWleV p) t *
       (f p : RS.MeroGermOn X ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X) : Set X))).ord x =
       (RS.MeroGermOn.restrict (hWleV p) t).ord x +
         (f p : RS.MeroGermOn X ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X) : Set X)).ord x :=
-    RS.MeroGermOn.ord_mul ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).2 hx _ _
-  rw [hordmul, RS.MeroGermOn.ord_restrict (hWleV p) ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).2 V.2 hx,
+    RS.MeroGermOn.ord_mul ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).is_open' hx _ _
+  rw [hordmul, RS.MeroGermOn.ord_restrict (hWleV p) ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).is_open'
+      V.is_open' hx,
     hord_t (hWleV p hx)]
   have hfp : ((-(D x) : ℤ) : WithTop ℤ) ≤
       (f p : RS.MeroGermOn X ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X) : Set X)).ord x :=
-    (mem_linSysOn_iff_of_isOpen ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).2).1 (f p).2 x hx
+    (mem_linSysOn_iff_of_isOpen ((𝒱.U p.1 ⊓ 𝒱.U p.2 : Opens X)).is_open').1 (f p).property x hx
   have hz0 : ((-(0 : Divisor X) x : ℤ) : WithTop ℤ) = 0 := by simp
   have hcancel : ((D x : ℤ) : WithTop ℤ) + ((-(D x) : ℤ) : WithTop ℤ) = 0 := by
     rw [← WithTop.coe_add, add_neg_cancel, WithTop.coe_zero]
@@ -353,7 +355,7 @@ theorem subsingleton_h1Cover_of_isChartDisk {V : Opens X} (hV : IsChartDisk V) (
   -- The order of `t` on `V`: `ord t x = D x`.
   have hord_t : ∀ {x : X}, x ∈ (V : Set X) → t.ord x = (D x : WithTop ℤ) := by
     intro x hx
-    rw [ht_def, MeroGermOn.ord_mk V.2 hx, ordAtX_eq_of_mem_source heatlas (hVs hx)]
+    rw [ht_def, MeroGermOn.ord_mk V.is_open' hx, ordAtX_eq_of_mem_source heatlas (hVs hx)]
     have hcong : meromorphicOrderAt ((q ∘ e) ∘ e.symm) (e x) = meromorphicOrderAt q (e x) :=
       meromorphicOrderAt_congr ((hEq hx).filter_mono nhdsWithin_le_nhds)
     rw [hcong, hq_eq]
@@ -372,11 +374,11 @@ theorem subsingleton_h1Cover_of_isChartDisk {V : Opens X} (hV : IsChartDisk V) (
   have ht_mul_inv : t * t⁻¹ = 1 := by
     rw [ht_def, MeroGermOn.mk_inv, MeroGermOn.mk_mul, ← MeroGermOn.mk_one (U := (V : Set X))]
     apply MeroGermOn.mk_eq_mk.2
-    refine (eventuallyEq_codiscreteWithin_iff_of_isOpen V.2).2 ?_
+    refine (eventuallyEq_codiscreteWithin_iff_of_isOpen V.is_open').2 ?_
     intro x hxV
     have hclosed : IsClosed ((S.erase x : Finset X) : Set X) := (S.erase x).isClosed
     have hnbhd : (V : Set X) ∩ ((S.erase x : Finset X) : Set X)ᶜ ∈ nhds x :=
-      IsOpen.mem_nhds (V.2.inter hclosed.isOpen_compl) ⟨hxV, Finset.notMem_erase x S⟩
+      IsOpen.mem_nhds (V.is_open'.inter hclosed.isOpen_compl) ⟨hxV, Finset.notMem_erase x S⟩
     have hpunct : (V : Set X) ∩ ((S.erase x : Finset X) : Set X)ᶜ ∈ nhdsWithin x {x}ᶜ :=
       mem_nhdsWithin_of_mem_nhds hnbhd
     filter_upwards [hpunct, self_mem_nhdsWithin] with y hy hyne
@@ -450,17 +452,17 @@ theorem subsingleton_h1Cover_of_isChartDisk {V : Opens X} (hV : IsChartDisk V) (
       (RS.MeroGermOn.restrict (hUiV i) t⁻¹) * (h i : RS.MeroGermOn X (𝒱.U i : Set X)) ∈
         RS.LinSysOn D (𝒱.U i : Set X) := by
     intro i
-    refine (mem_linSysOn_iff_of_isOpen (𝒱.U i).2).2 ?_
+    refine (mem_linSysOn_iff_of_isOpen (𝒱.U i).is_open').2 ?_
     intro x hx
     have hordmul : (RS.MeroGermOn.restrict (hUiV i) t⁻¹ *
         (h i : RS.MeroGermOn X (𝒱.U i : Set X))).ord x =
         (RS.MeroGermOn.restrict (hUiV i) t⁻¹).ord x +
           (h i : RS.MeroGermOn X (𝒱.U i : Set X)).ord x :=
-      RS.MeroGermOn.ord_mul (𝒱.U i).2 hx _ _
-    rw [hordmul, RS.MeroGermOn.ord_restrict (hUiV i) (𝒱.U i).2 V.2 hx,
-      RS.MeroGermOn.ord_inv V.2 (hUiV i hx) t, hord_t (hUiV i hx)]
+      RS.MeroGermOn.ord_mul (𝒱.U i).is_open' hx _ _
+    rw [hordmul, RS.MeroGermOn.ord_restrict (hUiV i) (𝒱.U i).is_open' V.is_open' hx,
+      RS.MeroGermOn.ord_inv V.is_open' (hUiV i hx) t, hord_t (hUiV i hx)]
     have hhi : (0 : WithTop ℤ) ≤ (h i : RS.MeroGermOn X (𝒱.U i : Set X)).ord x := by
-      have hmem := (mem_linSysOn_iff_of_isOpen (𝒱.U i).2).1 (h i).2 x hx
+      have hmem := (mem_linSysOn_iff_of_isOpen (𝒱.U i).is_open').1 (h i).property x hx
       simpa using hmem
     exact le_add_of_nonneg_right hhi
   set h' : C0 D 𝒱 := fun i =>

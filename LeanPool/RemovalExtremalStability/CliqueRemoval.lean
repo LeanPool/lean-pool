@@ -120,7 +120,7 @@ theorem card_cliqueFinset_ge_of_mem_reduced {r B : ℕ} {ε η d : ℝ} (hη : 0
   let v : Fin r → α := fun i ↦ (e.symm (Fin.cast ht.card_eq.symm i) : α)
   have hv : ∀ i j, i ≠ j → (G.regularityReduced P η (ε / 4)).Adj (v i) (v j) := by
     intro i j hij
-    refine ht.isClique (e.symm _).2 (e.symm _).2 ?_
+    refine ht.isClique (e.symm _).property (e.symm _).property ?_
     intro h
     apply hij
     have := e.symm.injective (Subtype.ext h)

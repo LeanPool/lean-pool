@@ -124,7 +124,7 @@ theorem lTensor_map_tensorTensorTensorComm {V W : Type*} [AddCommMonoid V] [Modu
         (TensorProduct.tensorTensorTensorComm R M C N D (p ⊗ₜ q)) =
       TensorProduct.tensorTensorTensorComm R M V N W (s.lTensor M p ⊗ₜ t.lTensor N q) := by
   simpa only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.lTensor_def,
-    TensorProduct.map_id, LinearEquiv.coe_coe] using
+    TensorProduct.map_id, LinearEquiv.coe_toLinearMap] using
     (LinearMap.congr_fun (TensorProduct.tensorTensorTensorComm_comp_map R
       (LinearMap.id : M →ₗ[R] M) s (LinearMap.id : N →ₗ[R] N) t) (p ⊗ₜ q)).symm
 
@@ -160,7 +160,7 @@ def externalTensor : Comodule R (C ⊗[R] D) (M ⊗[R] N) where
   coact := externalCoact R C D M N
   coassoc := by
     refine TensorProduct.ext' fun m n => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [externalCoact_tmul, assoc_rTensor_externalCoact, coassoc_apply, coassoc_apply,
       ← lTensor_map_tensorTensorTensorComm, ← LinearMap.lTensor_comp_apply]
     rfl

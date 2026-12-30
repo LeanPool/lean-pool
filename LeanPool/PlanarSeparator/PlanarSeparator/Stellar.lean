@@ -132,10 +132,8 @@ lemma stσ_down_pow (n : ℕ) (d : D) :
     rw [pow_succ', Equiv.Perm.mul_apply, ih, pow_succ', Equiv.Perm.mul_apply]
     rfl
 
-variable [Finite D]
-
 /-- The stellar subdivision of a map. -/
-def stellar : Map (StDart D) (P ⊕ M.Face) where
+def stellar [Finite D] : Map (StDart D) (P ⊕ M.Face) where
   α := M.stα
   σ := M.stσ
   vert := M.stVert
@@ -171,6 +169,8 @@ def stellar : Map (StDart D) (P ⊕ M.Face) where
         have h : M.face d = M.face e := by simpa [stVert] using hxy
         obtain ⟨n, hn⟩ := (Equiv.Perm.sameCycle_inv.2 (M.face_eq_face_iff.1 h)).exists_pow_eq'
         exact ⟨(n : ℤ), by rw [zpow_natCast, M.stσ_down_pow, hn.2]⟩
+
+variable [Finite D]
 
 @[simp] lemma stellar_α (x : StDart D) : M.stellar.α x = M.stα x := rfl
 @[simp] lemma stellar_σ (x : StDart D) : M.stellar.σ x = M.stσ x := rfl

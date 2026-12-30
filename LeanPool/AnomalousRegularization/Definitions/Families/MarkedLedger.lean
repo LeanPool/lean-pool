@@ -356,17 +356,17 @@ def ofFiber (edge : ConstituentEdges D h) : ChartedFamily ι h D Unit (fun _ => 
   identity v u γ :=
     { map := ((edge v u γ.1).get γ.2).map
       record := ((edge v u γ.1).get γ.2).record
-      maxOrder := γ.1.1
-      two_le := (Finset.mem_Icc.1 γ.1.2).1
-      le_D := (Finset.mem_Icc.1 γ.1.2).2
+      maxOrder := γ.1.val
+      two_le := (Finset.mem_Icc.1 γ.1.property).1
+      le_D := (Finset.mem_Icc.1 γ.1.property).2
       le_birth := ((edge v u γ.1).get γ.2).birthExcess_ge }
   piece _ := ChartPiece.trivial
   flux _ _ v u γ d I :=
-    if hd : d = γ.1.1 then ((edge v u γ.1).get γ.2).coeff (by subst hd; exact I)
+    if hd : d = γ.1.val then ((edge v u γ.1).get γ.2).coeff (by subst hd; exact I)
     else fun _ _ _ => 0
   flux_periodic := by
     intro p c v u γ d I t X
-    by_cases hd : d = γ.1.1
+    by_cases hd : d = γ.1.val
     · subst hd
       simpa using ((edge v u γ.1).get γ.2).periodic I t X
     · simp only [hd, dite_false]
@@ -374,7 +374,7 @@ def ofFiber (edge : ConstituentEdges D h) : ChartedFamily ι h D Unit (fun _ => 
       rfl
   flux_zero := by
     intro p c v u γ d I hd
-    have : d ≠ γ.1.1 := fun h' => hd ⟨h' ▸ (Finset.mem_Icc.1 γ.1.2).1, h'.le⟩
+    have : d ≠ γ.1.val := fun h' => hd ⟨h' ▸ (Finset.mem_Icc.1 γ.1.property).1, h'.le⟩
     simp [this]
   weight _ _ := 1
   weight_nonneg _ _ := zero_le_one

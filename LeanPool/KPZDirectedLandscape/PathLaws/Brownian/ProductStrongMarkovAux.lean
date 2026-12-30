@@ -38,14 +38,14 @@ theorem identDistrib_finite {Ω J E : Type*} [mΩ : MeasurableSpace Ω]
   | empty =>
     have he : (fun ω (t : (∅ : Finset J)) => X t ω) = (fun ω (t : (∅ : Finset J)) => Y t ω) := by
       funext ω t
-      exact False.elim (Finset.notMem_empty t.1 t.2)
+      exact False.elim (Finset.notMem_empty t.val t.property)
     rw [he]
     exact IdentDistrib.refl (Measurable.of_eval fun t : (∅ : Finset J) => (hmY t).mono (G.le t)
       le_rfl).aemeasurable
   | insert a I ha ih =>
     let s : J := I.sup id
     have hsa : s ≤ a := Finset.sup_le fun t ht => (ha t ht).le
-    have hts (t : I) : t.1 ≤ s := Finset.le_sup (f := id) t.2
+    have hts (t : I) : t.val ≤ s := Finset.le_sup (f := id) t.property
     let eX : Ω → (Option I → E) := fun ω t => match t with
       | none => X s ω
       | some t => X t ω
@@ -70,13 +70,13 @@ theorem identDistrib_finite {Ω J E : Type*} [mΩ : MeasurableSpace Ω]
           funext t
           cases t with
           | none => simpa only [eX, hs, Pi.zero_apply] using hω
-          | some t => exact False.elim (Finset.notMem_empty t.1 (hI' ▸ t.2))
+          | some t => exact False.elim (Finset.notMem_empty t.val (hI' ▸ t.property))
         have heY : eY =ᵐ[P] (fun _ _ => (0 : E)) := by
           filter_upwards [hzY] with ω hω
           funext t
           cases t with
           | none => simpa only [eY, hs, Pi.zero_apply] using hω
-          | some t => exact False.elim (Finset.notMem_empty t.1 (hI' ▸ t.2))
+          | some t => exact False.elim (Finset.notMem_empty t.val (hI' ▸ t.property))
         exact (IdentDistrib.of_ae_eq measurable_const.aemeasurable heX.symm).symm.trans
           (IdentDistrib.of_ae_eq measurable_const.aemeasurable heY.symm)
     have hmex : Measurable[F s] eX := by
@@ -100,8 +100,8 @@ theorem identDistrib_finite {Ω J E : Type*} [mΩ : MeasurableSpace Ω]
     -- Append the independent last increment, then reconstruct the last value.
     have hp := hprefix.prodMk (hl s a hsa) hx hy
     let e : (Option I → E) × E → (↑(insert a I) → E) := fun z t =>
-      if h : t.1 = a then z.1 none + z.2
-      else z.1 (some ⟨t.1, (Finset.mem_insert.mp t.2).resolve_left h⟩)
+      if h : t.val = a then z.1 none + z.2
+      else z.1 (some ⟨t.val, (Finset.mem_insert.mp t.property).resolve_left h⟩)
     have he : Measurable e := Measurable.of_eval fun t => by
       dsimp only [e]
       split_ifs
@@ -126,14 +126,17 @@ theorem identDistrib_shift {Ω ι : Type*} [mΩ : MeasurableSpace Ω]
     (B : Set.Iic (T + L) → Ω → EuclideanSpace ℝ ι) (P : Measure Ω)
     (hB : IsBrownianVectorOn ℱ a (T + L) B P) (r : ℝ≥0) (hr : r ≤ T) :
     IdentDistrib
-      (fun ω (u : Set.Iic L) => B ⟨r + u.1, add_le_add hr u.2⟩ ω - B ⟨r, hr.trans (le_self_add)⟩ ω)
-      (fun ω (u : Set.Iic L) => B ⟨u.1, u.2.trans (show L ≤ T + L from le_add_self)⟩ ω) P P := by
+      (fun ω (u : Set.Iic L) => B ⟨r + u.val, add_le_add hr u.property⟩ ω - B ⟨r,
+          hr.trans (le_self_add)⟩ ω)
+      (fun ω (u : Set.Iic L) => B ⟨u.val,
+          u.property.trans (show L ≤ T + L from le_add_self)⟩ ω) P P := by
   let : IsProbabilityMeasure P := hB.probability
   let F (q : ℝ≥0) : Filtration (Set.Iic L) mΩ :=
-    ⟨fun u => ℱ (q + u.1), fun _ _ h => ℱ.mono (add_le_add (le_refl q) (show (_ : ℝ≥0) ≤ _ from h)),
+    ⟨fun u => ℱ (q + u.val),
+        fun _ _ h => ℱ.mono (add_le_add (le_refl q) (show (_ : ℝ≥0) ≤ _ from h)),
       fun u => ℱ.le _⟩
   let Z (q : ℝ≥0) (hq : q ≤ T) (u : Set.Iic L) (ω : Ω) : EuclideanSpace ℝ ι :=
-    B ⟨q + u.1, add_le_add hq u.2⟩ ω - B ⟨q, hq.trans le_self_add⟩ ω
+    B ⟨q + u.val, add_le_add hq u.property⟩ ω - B ⟨q, hq.trans le_self_add⟩ ω
   have hm (q : ℝ≥0) (hq : q ≤ T) (u : Set.Iic L) : Measurable[F q u] (Z q hq u) :=
     (hB.adapted _).sub ((hB.adapted _).mono (ℱ.mono le_self_add) le_rfl)
   have hz (q : ℝ≥0) (hq : q ≤ T) : Z q hq ⊥ =ᵐ[P] 0 := by
@@ -143,26 +146,30 @@ theorem identDistrib_shift {Ω ι : Type*} [mΩ : MeasurableSpace Ω]
     simp only [add_zero, sub_self]
   have he (q : ℝ≥0) (hq : q ≤ T) (s t : Set.Iic L) :
       (fun ω => Z q hq t ω - Z q hq s ω) =
-        (fun ω => B ⟨q + t.1, add_le_add hq t.2⟩ ω - B ⟨q + s.1, add_le_add hq s.2⟩ ω) := by
+        (fun ω => B ⟨q + t.val, add_le_add hq t.property⟩ ω - B ⟨q + s.val,
+            add_le_add hq s.property⟩ ω) := by
     funext ω
     dsimp only [Z]
     abel
   have hi (q : ℝ≥0) (hq : q ≤ T) (s t : Set.Iic L) (hst : s ≤ t) :
       Indep (.comap (fun ω => Z q hq t ω - Z q hq s ω) inferInstance) (F q s) P := by
     rw [he q hq]
-    exact hB.indep_past _ _ (add_le_add (le_refl q) (show s.1 ≤ t.1 from hst))
+    exact hB.indep_past _ _ (add_le_add (le_refl q) (show s.val ≤ t.val from hst))
   have hl (s t : Set.Iic L) (hst : s ≤ t) :
       IdentDistrib (fun ω => Z r hr t ω - Z r hr s ω)
         (fun ω => Z 0 (show (0 : ℝ≥0) ≤ T from zero_le) t ω - Z 0 (show (0 : ℝ≥0) ≤ T from zero_le)
           s ω) P P := by
     rw [he r hr, he 0 (show (0 : ℝ≥0) ≤ T from zero_le)]
-    have h₁ := hB.hasLaw_sub ⟨r + s.1, add_le_add hr s.2⟩ ⟨r + t.1, add_le_add hr t.2⟩ (add_le_add
-      (le_refl r) (show s.1 ≤ t.1 from hst))
-    have h₂ := hB.hasLaw_sub ⟨0 + s.1, add_le_add (show (0 : ℝ≥0) ≤ T from zero_le) s.2⟩ ⟨0 + t.1,
-      add_le_add (show (0 : ℝ≥0) ≤ T from zero_le) t.2⟩ (add_le_add (le_refl (0 : ℝ≥0)) (show s.1
-      ≤ t.1 from hst))
-    have hv : ((r + t.1 : ℝ≥0) : ℝ) - ((r + s.1 : ℝ≥0) : ℝ) =
-        ((0 + t.1 : ℝ≥0) : ℝ) - ((0 + s.1 : ℝ≥0) : ℝ) := by push_cast; ring
+    have h₁ := hB.hasLaw_sub ⟨r + s.val, add_le_add hr s.property⟩ ⟨r + t.val,
+        add_le_add hr t.property⟩ (add_le_add
+      (le_refl r) (show s.val ≤ t.val from hst))
+    have h₂ := hB.hasLaw_sub ⟨0 + s.val,
+        add_le_add (show (0 : ℝ≥0) ≤ T from zero_le) s.property⟩ ⟨0 + t.val,
+      add_le_add (show (0 : ℝ≥0) ≤ T from zero_le) t.property⟩ (add_le_add (le_refl (0 : ℝ≥0))
+          (show s.val
+      ≤ t.val from hst))
+    have hv : ((r + t.val : ℝ≥0) : ℝ) - ((r + s.val : ℝ≥0) : ℝ) =
+        ((0 + t.val : ℝ≥0) : ℝ) - ((0 + s.val : ℝ≥0) : ℝ) := by push_cast; ring
     exact ⟨h₁.aemeasurable, h₂.aemeasurable, h₁.map_eq.trans ((congrArg (fun v : ℝ
       => multivariateGaussian 0 (v • a)) hv).trans h₂.map_eq.symm)⟩
   have hid : IdentDistrib (fun ω u => Z r hr u ω) (fun ω u => Z 0 (show (0 : ℝ≥0) ≤ T from zero_le)
@@ -176,7 +183,8 @@ theorem identDistrib_shift {Ω ι : Type*} [mΩ : MeasurableSpace Ω]
       (hm r hr) (hm 0 (show (0 : ℝ≥0) ≤ T from zero_le)) (hz r hr) (hz 0 (show (0 : ℝ≥0) ≤ T from
         zero_le)) (hi r hr) (hi 0 (show (0 : ℝ≥0) ≤ T from zero_le)) hl I
   have hezero : (fun ω u => Z 0 (show (0 : ℝ≥0) ≤ T from zero_le) u ω) =ᵐ[P]
-      (fun ω (u : Set.Iic L) => B ⟨u.1, u.2.trans (show L ≤ T + L from le_add_self)⟩ ω) := by
+      (fun ω (u : Set.Iic L) => B ⟨u.val, u.property.trans (show L ≤ T + L from le_add_self)⟩ ω) :=
+          by
     filter_upwards [hB.zero] with ω hω
     funext u
     simp only [Z, zero_add, hω, sub_zero]

@@ -80,7 +80,7 @@ theorem pv_pressure_memLp_threeHalves_slab {T : ℝ} {p : ParabolicPoint → ℝ
     refine lt_of_le_of_lt hbound (ENNReal.mul_lt_top ?_ hPMixed)
     rw [Real.volume_Ioo]
     exact ENNReal.ofReal_lt_top
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num) (by norm_num) hp]
   rw [ENNReal.toReal_ofReal (by norm_num : 0 ≤ (3 / 2 : ℝ))]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne

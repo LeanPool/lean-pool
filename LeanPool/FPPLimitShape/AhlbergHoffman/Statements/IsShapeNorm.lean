@@ -27,7 +27,7 @@ namespace AhlbergHoffman
 
 /-- `μ` is the norm of the limit shape: almost surely `T(0, z) = μ(z) + o(|z|)` as `|z| → ∞`. -/
 def IsShapeNorm (P : Measure Config) (μ : PlaneNorm) : Prop :=
-  ∀ᵐ ω ∂P, Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| / ‖toPlane z‖)
+  ∀ᵐ ω ∂P, Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| / ‖toPlane z‖)
     cofinite (𝓝 0)
 
 end AhlbergHoffman

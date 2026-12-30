@@ -185,7 +185,7 @@ theorem memH10_of_forall_eq_zero {Ω : Set (Vec d)} (hΩ : MeasurableSet Ω)
   have hzeroLp : MemLp (fun _ : Vec d => (0 : ℝ)) 2 (volume.restrict Ω) := by
     have hz : eLpNorm (fun _ : Vec d => (0 : ℝ)) 2 (volume.restrict Ω) = 0 := by
       exact eLpNorm_fun_zero
-    rw [memLp_iff, hz]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, hz]
     exact ENNReal.zero_lt_top
   have hmemL2 : MemL2On Ω f := hzeroLp.ae_eq hae.symm
   have htsupp0 : tsupport (fun _ : Vec d => (0 : ℝ)) = (∅ : Set (Vec d)) := by

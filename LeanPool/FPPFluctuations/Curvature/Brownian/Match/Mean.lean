@@ -96,7 +96,7 @@ theorem linearExit_mean_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   refine ⟨C, hC, fun t ht s hs => ?_⟩
   let q := deriv (slopeCost μ) t
   have hqs := hgap t ht
-  have hq : |q| < μ.1 (pt2 0 1) := hqs.trans_lt (sub_lt_self _ hκ)
+  have hq : |q| < μ.val (pt2 0 1) := hqs.trans_lt (sub_lt_self _ hκ)
   obtain ⟨tp, htp, _, hd, _⟩ := dualSlopeCost_hasDerivAt_of_useful F hU P hP μ hμ q hq
   rw [← (htp t).mp rfl] at hd
   let f := fun ω => (regFlat μ t q 0 s 0 ω).toReal

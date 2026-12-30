@@ -1499,21 +1499,15 @@ private lemma cycle_return_derivatives {c : ℂ} {p : ℕ} [NeZero p] (B : Cycle
 /-- **A.3, "The two smallest moduli are comparable".** For stationary cycles with multipliers
 tending to `1` the ratio
 `L` does not tend to infinity. `T` is a constant that only depends on `A`. -/
-theorem stepA (_hU : Cusp.Uniformization) {A T₀ : ℝ} (hA : 0 < A)
-    (hmodel : ∀ (T : ℝ) (c : ℂ) (p : ℕ) (b : ℕ → ℂ), T₀ ≤ T →
-      Crit.Big T c p b → ∀ i, 1 ≤ i → i ≤ p → ∃ κ : ℂ, (‖κ‖ = ‖Cusp.mult p b‖ / 2 ∨ ‖κ‖ =
-          ‖Cusp.mult p b‖ ^ 2 / 4) ∧
-      ∀ w : ℂ, ‖w‖ ≤ 1 → ‖((fun z => z ^ 2 + c)^[p] (b i + Crit.ell c p b i * w) - b i)
-          / Crit.ell c p b i -
-        (Cusp.mult p b * w + κ * w ^ 2)‖ ≤ A / T)
-    {c : ℕ → ℂ} {p : ℕ → ℕ} [∀ n, NeZero (p n)] (B : ∀ n, Cycle (c n) (p n))
-    (hb : ∀ n, ‖(B n).b 0‖ = (B n).rad) (hμ : Tendsto (fun n => (B n).mult) atTop (𝓝 1))
-        (hμ1 : ∀ n, (B n).mult ≠ 1)
-    (hμ' : ∀ n, ‖(B n).mult - 1‖ ≤ 1 / 2)
-    (hd : ∀ n, (B n).dmult = 0) {T : ℝ} (hT₀ : T₀ ≤ T) (hT20 : 20 ≤ T) (hTA : 128 * A ≤ T)
-    (hBig : ∀ n, Crit.Big T (c n) (p n) (Crit.seqc (B n) 0))
-    (hBig' : ∀ T : ℝ, 1 ≤ T → ∀ᶠ n in atTop, Crit.Big T (c n) (p n) (Crit.seqc (B n) 0))
-        : False := by
+theorem stepA (_hU : Cusp.Uniformization) {A T₀ : ℝ} (hA : 0 < A) (hmodel : ∀ (T : ℝ) (c : ℂ) (p :
+    ℕ) (b : ℕ → ℂ), T₀ ≤ T → Crit.Big T c p b → ∀ i, 1 ≤ i → i ≤ p → ∃ κ : ℂ, (‖κ‖ = ‖Cusp.mult p
+    b‖ / 2 ∨ ‖κ‖ = ‖Cusp.mult p b‖ ^ 2 / 4) ∧ ∀ w : ℂ, ‖w‖ ≤ 1 → ‖((fun z => z ^ 2 + c)^[p] (b i +
+    Crit.ell c p b i * w) - b i) / Crit.ell c p b i - (Cusp.mult p b * w + κ * w ^ 2)‖ ≤ A / T) {c
+    : ℕ → ℂ} {p : ℕ → ℕ} [∀ n, NeZero (p n)] (B : ∀ n, Cycle (c n) (p n)) (hb : ∀ n, ‖(B n).b 0‖ =
+    (B n).rad) (hμ : Tendsto (fun n => (B n).mult) atTop (𝓝 1)) (hμ1 : ∀ n, (B n).mult ≠ 1) (hμ' :
+    ∀ n, ‖(B n).mult - 1‖ ≤ 1 / 2) (hd : ∀ n, (B n).dmult = 0) {T : ℝ} (hT₀ : T₀ ≤ T) (hT20 : 20 ≤
+    T) (hTA : 128 * A ≤ T) (hBig : ∀ n, Crit.Big T (c n) (p n) (Crit.seqc (B n) 0)) (hBig' : ∀ T :
+    ℝ, 1 ≤ T → ∀ᶠ n in atTop, Crit.Big T (c n) (p n) (Crit.seqc (B n) 0)) : False := by
   have hlow : ∀ n, 1 / 2 ≤ ‖(B n).mult‖ := fun n => by
     have := norm_sub_norm_le (1 : ℂ) (B n).mult; rw [norm_one, norm_sub_rev] at this; linarith
         [hμ' n]
@@ -1593,11 +1587,9 @@ theorem stepA (_hU : Cusp.Uniformization) {A T₀ : ℝ} (hA : 0 < A)
     linarith [(hret2 n (j n)).1, hup n]
   -- branches
   have hbr : ∀ n (i : ZMod (p n)) (k : ℕ), k ≤ p n → ∃ G : ℂ → ℂ, DifferentiableOn ℂ G (ball ((B
-      n).b i) (1 / 2048 * (B n).unit i)) ∧
-      (∀ z ∈ ball ((B n).b i) (1 / 2048 * (B n).unit i), (f (c n))^[k] (G z) = z) ∧ G ((B n).b i)
-          = (B n).b (i - k) ∧
-      MapsTo G (ball ((B n).b i) (1 / 2048 * (B n).unit i)) (ball ((B n).b (i - k))
-          ((B n).unit (i - k))) := by
+      n).b i) (1 / 2048 * (B n).unit i)) ∧ (∀ z ∈ ball ((B n).b i) (1 / 2048 * (B n).unit i), (f
+      (c n))^[k] (G z) = z) ∧ G ((B n).b i) = (B n).b (i - k) ∧ MapsTo G (ball ((B n).b i) (1 /
+      2048 * (B n).unit i)) (ball ((B n).b (i - k)) ((B n).unit (i - k))) := by
     intro n i k hk
     obtain ⟨h1, h2, h3⟩ := Crit.idx_spec i
     obtain ⟨m, hj1, hj, hjk, G, g1, g2, g3, g4, g5⟩ := (hBig n).branch hT20 h1 h2 hk
@@ -6038,7 +6030,7 @@ lemma no_sine {v : ℂ → ℂ} (hv : Differentiable ℂ v) (hv1 : ∀ x ∈ ZZ,
   have hEne : ∀ x, E x ≠ 0 := fun x => Complex.exp_ne_zero _
   have hEW : ∀ x, WW x = E x ^ 2 := fun x => by
     simp only [E]
-    rw [WW, ← Complex.exp_nat_mul]
+    rw [WW, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

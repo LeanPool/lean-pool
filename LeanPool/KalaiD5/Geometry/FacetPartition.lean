@@ -60,12 +60,12 @@ private theorem two_le_of_natCard_facets (hX : PolytopeSet X)
   by_contra h
   interval_cases d
   · have : Subsingleton {G : Face X // G.rank = 0} := ⟨fun G G' ↦ Subtype.ext
-      (SetLike.coe_injective (((Face.rank_eq_zero_iff _).1 G.2).trans
-        ((Face.rank_eq_zero_iff _).1 G'.2).symm))⟩
+      (SetLike.coe_injective (((Face.rank_eq_zero_iff _).1 G.property).trans
+        ((Face.rank_eq_zero_iff _).1 G'.property).symm))⟩
     have := Finite.card_le_one_iff_subsingleton.2 this
     omega
   · have hne : X.Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       rintro rfl
       rw [vectorSpan_empty, finrank_bot] at hd
       omega
@@ -95,18 +95,18 @@ lies in exactly `d` of the `d + 2` facets. -/
 private theorem ncard_facets_notMem (hX : PolytopeSet X) (hd : finrank ℝ (vectorSpan ℝ X) = d)
     (hq : Nat.card {G : Face X // G.rank = d} = d + 2)
     (hnp : ∀ (R : Set E) (a : E), ¬ IsPyramid X R a) {v : E} (hv : v ∈ extremePoints ℝ X) :
-    {G : {G : Face X // G.rank = d} | v ∉ (G.1 : Set E)}.ncard = 2 := by
+    {G : {G : Face X // G.rank = d} | v ∉ (G.val : Set E)}.ncard = 2 := by
   have := hX.finite_face
   have h := hX.natCard_facets_mem_eq_of_forall_not_isPyramid hd hq (fun R ↦ hnp R v) hv
-  have h1 : {G : {G : Face X // G.rank = d} | v ∈ (G.1 : Set E)}.ncard = d := by
+  have h1 : {G : {G : Face X // G.rank = d} | v ∈ (G.val : Set E)}.ncard = d := by
     rw [← Nat.card_coe_set_eq]
     refine Eq.trans ?_ h
     exact Nat.card_congr ((Equiv.subtypeEquivRight fun _ ↦ Iff.rfl).trans
       (Equiv.subtypeSubtypeEquivSubtypeInter (fun G : Face X ↦ G.rank = d)
         (fun G ↦ v ∈ (G : Set E))))
-  have hc := ncard_add_ncard_compl {G : {G : Face X // G.rank = d} | v ∈ (G.1 : Set E)}
-  have hcompl : {G : {G : Face X // G.rank = d} | v ∈ (G.1 : Set E)}ᶜ =
-      {G : {G : Face X // G.rank = d} | v ∉ (G.1 : Set E)} := Set.ext fun _ ↦ Iff.rfl
+  have hc := ncard_add_ncard_compl {G : {G : Face X // G.rank = d} | v ∈ (G.val : Set E)}
+  have hcompl : {G : {G : Face X // G.rank = d} | v ∈ (G.val : Set E)}ᶜ =
+      {G : {G : Face X // G.rank = d} | v ∉ (G.val : Set E)} := Set.ext fun _ ↦ Iff.rfl
   rw [hcompl, h1, hq] at hc
   omega
 
@@ -119,14 +119,14 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     (hnp : ∀ (R : Set E) (a : E), ¬ IsPyramid X R a) :
     ∃ s : Set {G : Face X // G.rank = d}, 2 ≤ s.ncard ∧ 2 ≤ sᶜ.ncard ∧
       (∀ v ∈ extremePoints ℝ X, ∃ G₁ ∈ s, ∃ G₂ ∈ sᶜ, ∀ G : {G : Face X // G.rank = d},
-        v ∉ (G.1 : Set E) ↔ G = G₁ ∨ G = G₂) ∧
-      ∀ G₁ ∈ s, ∀ G₂ ∈ sᶜ, ∃! v : E, v ∈ extremePoints ℝ X ∧ v ∉ (G₁.1 : Set E) ∧
-        v ∉ (G₂.1 : Set E) := by
+        v ∉ (G.val : Set E) ↔ G = G₁ ∨ G = G₂) ∧
+      ∀ G₁ ∈ s, ∀ G₂ ∈ sᶜ, ∃! v : E, v ∈ extremePoints ℝ X ∧ v ∉ (G₁.val : Set E) ∧
+        v ∉ (G₂.val : Set E) := by
   classical
   have := hX.finite_face
   have h2 := two_le_of_natCard_facets hX hd hq
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -134,11 +134,11 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     hX.natCard_facets_mem_eq_of_forall_not_isPyramid hd hq (fun R ↦ hnp R v) hv
   obtain ⟨k, rfl⟩ : ∃ k, d = k + 2 := ⟨d - 2, by omega⟩
   -- the facets avoiding a vertex `v`
-  let avoid : E → Set {G : Face X // G.rank = k + 2} := fun v ↦ {G | v ∉ (G.1 : Set E)}
+  let avoid : E → Set {G : Face X // G.rank = k + 2} := fun v ↦ {G | v ∉ (G.val : Set E)}
   have havoid : ∀ v ∈ extremePoints ℝ X, (avoid v).ncard = 2 := fun v hv ↦
     ncard_facets_notMem hX hd hq hnp hv
   have hpair : ∀ v ∈ extremePoints ℝ X, ∀ a b : {G : Face X // G.rank = k + 2}, a ≠ b →
-      v ∉ (a.1 : Set E) → v ∉ (b.1 : Set E) → avoid v = {a, b} := fun v hv a b hab ha hb ↦ by
+      v ∉ (a.val : Set E) → v ∉ (b.val : Set E) → avoid v = {a, b} := fun v hv a b hab ha hb ↦ by
     refine (eq_of_subset_of_ncard_le ?_ ?_ (toFinite _)).symm
     · rintro G (rfl | rfl)
       · exact ha
@@ -146,8 +146,8 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     · rw [havoid v hv, ncard_pair hab]
   -- a vertex is determined by two facets avoiding it
   have hinj : ∀ v ∈ extremePoints ℝ X, ∀ w ∈ extremePoints ℝ X,
-      ∀ a b : {G : Face X // G.rank = k + 2}, a ≠ b → v ∉ (a.1 : Set E) → v ∉ (b.1 : Set E) →
-        w ∉ (a.1 : Set E) → w ∉ (b.1 : Set E) → w = v := by
+      ∀ a b : {G : Face X // G.rank = k + 2}, a ≠ b → v ∉ (a.val : Set E) → v ∉ (b.val : Set E) →
+        w ∉ (a.val : Set E) → w ∉ (b.val : Set E) → w = v := by
     intro v hv w hw a b hab hva hvb hwa hwb
     let V : Face X := ⟨{v}, convex_singleton v, isExtreme_singleton.2 hv⟩
     have hVX : (V : Set E) ≠ X := fun h ↦ by
@@ -168,13 +168,13 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     exact hwV
   -- the graph of avoided pairs
   let H : SimpleGraph {G : Face X // G.rank = k + 2} :=
-    { Adj := fun a b ↦ a ≠ b ∧ ∃ v ∈ extremePoints ℝ X, v ∉ (a.1 : Set E) ∧ v ∉ (b.1 : Set E)
+    { Adj := fun a b ↦ a ≠ b ∧ ∃ v ∈ extremePoints ℝ X, v ∉ (a.val : Set E) ∧ v ∉ (b.val : Set E)
       symm := ⟨fun _ _ ⟨hab, v, hv, ha, hb⟩ ↦ ⟨hab.symm, v, hv, hb, ha⟩⟩
       loopless := ⟨fun _ h ↦ h.1 rfl⟩ }
   have htriple : ∀ a b c, H.Adj a b → c ≠ a → c ≠ b → (H.Adj a c ↔ ¬ H.Adj b c) := by
     rintro a b c ⟨hab, v, hv, hva, hvb⟩ hca hcb
     have hav := hpair v hv a b hab hva hvb
-    have hvc : v ∈ (c.1 : Set E) := by
+    have hvc : v ∈ (c.val : Set E) := by
       by_contra h
       have : c ∈ avoid v := h
       rw [hav] at this
@@ -182,25 +182,25 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
       · exact hca h
       · exact hcb h
     set W := {w ∈ extremePoints ℝ X | ∀ G : Face X, G.rank = k + 2 → v ∈ (G : Set E) →
-      G ≠ c.1 → w ∈ (G : Set E)}
+      G ≠ c.val → w ∈ (G : Set E)}
     have hW : W.ncard = 2 :=
-      hX.ncard_extremePoints_mem_facets_ne hd hv (hsimple v hv) c.2 hvc
+      hX.ncard_extremePoints_mem_facets_ne hd hv (hsimple v hv) c.property hvc
     have hWfin : W.Finite := hX.extremePoints_finite.subset (sep_subset _ _)
     -- the vertices of `W` avoid only facets among `a`, `b`, `c`
     have hWiff : ∀ w ∈ extremePoints ℝ X, w ∈ W ↔
-        ∀ G : {G : Face X // G.rank = k + 2}, w ∉ (G.1 : Set E) → G = a ∨ G = b ∨ G = c := by
+        ∀ G : {G : Face X // G.rank = k + 2}, w ∉ (G.val : Set E) → G = a ∨ G = b ∨ G = c := by
       intro w hw
       refine ⟨fun hwW G hwG ↦ ?_, fun h ↦ ⟨hw, fun G hG hvG hGc ↦ ?_⟩⟩
       · by_contra hG
         simp only [not_or] at hG
-        have hvG : v ∈ (G.1 : Set E) := by
+        have hvG : v ∈ (G.val : Set E) := by
           by_contra hvG
           have : G ∈ avoid v := hvG
           rw [hav] at this
           rcases this with h | h
           · exact hG.1 h
           · exact hG.2.1 h
-        exact hwG (hwW.2 G.1 G.2 hvG fun h ↦ hG.2.2 (Subtype.ext h))
+        exact hwG (hwW.2 G.val G.property hvG fun h ↦ hG.2.2 (Subtype.ext h))
       · by_contra hwG
         rcases h ⟨G, hG⟩ hwG with h | h | h
         · exact hva (h ▸ hvG)
@@ -236,7 +236,7 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
       obtain ⟨w, hwW, hwv⟩ := exists_ne_of_one_lt_ncard (by omega : 1 < W.ncard) v
       have hw := hwW.1
       have hWw := (hWiff w hw).1 hwW
-      have hwc : w ∉ (c.1 : Set E) := fun hwc ↦ hwv <| by
+      have hwc : w ∉ (c.val : Set E) := fun hwc ↦ hwv <| by
         have hsub : avoid w ⊆ {a, b} := fun G hG ↦ by
           rcases hWw G hG with h | h | h
           · exact Or.inl h
@@ -261,13 +261,13 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     exact ⟨x, y, hxy, v, hv, hx, hy⟩
   have hcover : ∀ a, ∃ b c, H.Adj b c ∧ a ≠ b ∧ a ≠ c := by
     intro a
-    have hane : (a.1 : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty]
+    have hane : (a.val : Set E).Nonempty := by
+      rw [← ne_empty_iff_nonempty]
       intro h
-      have := (Face.rank_eq_zero_iff a.1).2 h
+      have := (Face.rank_eq_zero_iff a.val).2 h
       omega
-    obtain ⟨v, hv⟩ := (a.1.isFaceOf.polytopeSet hX).extremePoints_nonempty hane
-    have hva : v ∈ (a.1 : Set E) ∩ extremePoints ℝ X := a.1.isFaceOf.extremePoints_eq ▸ hv
+    obtain ⟨v, hv⟩ := (a.val.isFaceOf.polytopeSet hX).extremePoints_nonempty hane
+    have hva : v ∈ (a.val : Set E) ∩ extremePoints ℝ X := a.val.isFaceOf.extremePoints_eq ▸ hv
     obtain ⟨x, y, hxy, hxyv⟩ := ncard_eq_two.1 (havoid v hva.2)
     have hx : x ∈ avoid v := hxyv ▸ Or.inl rfl
     have hy : y ∈ avoid v := hxyv ▸ Or.inr rfl
@@ -278,7 +278,7 @@ theorem exists_partition_facets {X : Set E} {d : ℕ} (hX : PolytopeSet X)
     have hx : x ∈ avoid v := hxyv ▸ Or.inl rfl
     have hy : y ∈ avoid v := hxyv ▸ Or.inr rfl
     have hxys := (hsH x y).1 ⟨hxy, v, hv, hx, hy⟩
-    have hmem : ∀ G : {G : Face X // G.rank = k + 2}, v ∉ (G.1 : Set E) ↔ G = x ∨ G = y :=
+    have hmem : ∀ G : {G : Face X // G.rank = k + 2}, v ∉ (G.val : Set E) ↔ G = x ∨ G = y :=
       fun G ↦ by
         change G ∈ avoid v ↔ _
         rw [hxyv]

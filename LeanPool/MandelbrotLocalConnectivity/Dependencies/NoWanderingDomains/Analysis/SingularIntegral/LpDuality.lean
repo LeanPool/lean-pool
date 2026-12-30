@@ -165,7 +165,8 @@ theorem eLpNorm_le_iSup_integral_mul {α : Type*} [MeasurableSpace α] {μ : Mea
           hlint_g₀,
         ENNReal.one_rpow]
     -- `g₀` is in `Lᵖ'`.
-    have hg₀_memLp : MemLp g₀ p' μ := lt_of_le_of_lt hg₀_eLp (by norm_num)
+    have hg₀_memLp : MemLp g₀ p' μ :=
+      (memLp_iff_eLpNorm_of_ne_zero hp'0).2 (lt_of_le_of_lt hg₀_eLp (by norm_num))
     -- The pairing integral equals `M`.
     have hint_eq : ∫ x, h x * g₀ x ∂μ = (M : ℂ) := by
       have hpair' : ∀ x, h x * g₀ x = (((‖h x‖ ^ q / M ^ (q - 1)) : ℝ) : ℂ) := by

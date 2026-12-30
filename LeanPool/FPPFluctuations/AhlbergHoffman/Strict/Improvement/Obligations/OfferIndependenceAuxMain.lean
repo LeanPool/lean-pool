@@ -81,7 +81,7 @@ theorem independence_main (P : Measure Config) [IsProbabilityMeasure P]
   let A : Set (Edge ⊕ (BlockLabel × (π.U.Index ⊕ Edge))) :=
     offerSites π L m c (endWindows g n L m c)
   have hdisj : Disjoint A B :=
-    Set.disjoint_iUnion_right.2 fun i => disjoint_offerSites_colSites π hL m c i.2
+    Set.disjoint_iUnion_right.2 fun i => disjoint_offerSites_colSites π hL m c i.property
   -- `U` is invariant under the mixing along `A`
   have hUinv : ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ᵐ y ∂(worldLaw P π.U BlockLabel),
       offerCost π L φ m c (mixWorld A x y) = offerCost π L φ m c x := by

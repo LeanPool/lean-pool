@@ -70,7 +70,7 @@ theorem Transducer.config_congr {b ℓ : ℕ} (M : Transducer b ℓ)
             calc
               _ = M.config x (t+1) := by simp [Transducer.config,hd]
               _ = _ := hc
-          cases hs : M.step d.state (fun i => x i.1 (d.pos i.1)) with
+          cases hs : M.step d.state (fun i => x i.val (d.pos i.val)) with
           | none =>
               have H : M.next x d = none := by
                 unfold Transducer.next
@@ -98,11 +98,11 @@ theorem Transducer.config_congr {b ℓ : ℕ} (M : Transducer b ℓ)
               have hd' : M.config x' t=some d :=
                 ih d hd (fun j i hi => hagree j i (hi.trans_le (hmono j)))
               have hletters :
-                  (fun i : ↥(M.mask d.state) => x' i.1 (d.pos i.1)) =
-                    fun i => x i.1 (d.pos i.1) := by
+                  (fun i : ↥(M.mask d.state) => x' i.val (d.pos i.val)) =
+                    fun i => x i.val (d.pos i.val) := by
                 funext i
                 symm
-                apply hagree i.1 (d.pos i.1)
+                apply hagree i.val (d.pos i.val)
                 rw [hpos,ite_eq_left i.property]
                 exact Nat.lt_succ_self _
               have hn' : M.next x' d=M.next x d := by
@@ -243,20 +243,20 @@ private theorem oracleLift_next {b : ℕ} (M : Transducer b 1)
       (M.next (input1 x) c).map (oracleConfig M) := by
   have htable :
       (oracleLift M).step (oracleConfig M c).state
-        (fun i => input2 x y i.1 ((oracleConfig M c).pos i.1)) =
-      M.step c.state (fun i => input1 x i.1 (c.pos i.1)) := by
+        (fun i => input2 x y i.val ((oracleConfig M c).pos i.val)) =
+      M.step c.state (fun i => input1 x i.val (c.pos i.val)) := by
     change M.step c.state (fun _ : ↥(M.mask c.state) => x (c.pos 0)) =
-      M.step c.state (fun i => x (c.pos i.1))
+      M.step c.state (fun i => x (c.pos i.val))
     apply congrArg (M.step c.state)
     funext i
-    exact congrArg (fun j : Fin 1 => x (c.pos j)) (Subsingleton.elim 0 i.1)
+    exact congrArg (fun j : Fin 1 => x (c.pos j)) (Subsingleton.elim 0 i.val)
   unfold Transducer.next
   rw [htable]
-  cases hs : M.step c.state (fun i => input1 x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => input1 x i.val (c.pos i.val)) with
   | none => rfl
   | some r =>
       obtain ⟨i,hi⟩ := M.mask_nonempty c.state
-        (fun i => input1 x i.1 (c.pos i.1)) (by simp [hs])
+        (fun i => input1 x i.val (c.pos i.val)) (by simp [hs])
       have hzero : (0 : Fin 1) ∈ M.mask c.state :=
         unaryMask_zero M c.state ⟨i,hi⟩
       change some (⟨r.1,fun j : Fin 2 =>

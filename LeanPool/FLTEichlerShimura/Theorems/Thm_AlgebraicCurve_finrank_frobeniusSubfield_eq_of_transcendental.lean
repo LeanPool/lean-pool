@@ -213,7 +213,7 @@ private theorem genT_not_pow (t : M) (htr : Transcendental K t) (a : ↥K⟮t⟯
   have ha' : t = (↑a : M) ^ p := by
     have := congrArg (fun z : ↥K⟮t⟯ ↦ (z : M)) ha
     push_cast at this; simpa using this.symm
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp a.2
+  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp a.property
   have hkey : aeval t (X * s ^ p - r ^ p) = 0 := by
     simp only [map_sub, map_mul, aeval_X, map_pow]
     rw [hrs, div_pow] at ha'
@@ -252,7 +252,7 @@ private theorem adjoin_genT_over_frobeniusSubfield [PerfectField K] (t : M) :
     expChar_of_injective_algebraMap (algebraMap K _).injective p
   rw [eq_top_iff]
   intro x _
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp x.2
+  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp x.property
   have hrs' : x = aeval (genT t) r / aeval (genT t) s := by
     apply Subtype.ext
     rw [hrs]

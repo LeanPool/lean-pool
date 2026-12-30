@@ -324,7 +324,7 @@ theorem PR1_mk_grad {p : ℝ} {v : (Fin n → ℝ) → ℝ}
 theorem PR1_jet {p : ℝ}
     (a : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) (⇑a.value)
-      (fun x i => a.grad x i) := a.2
+      (fun x i => a.grad x i) := a.property
 
 theorem PR1_restrict_top :
     (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))) = volume := by
@@ -336,9 +336,9 @@ theorem PR1_norm_rpow {p : ℝ} [Fact (1 ≤ p)]
     ‖a‖ ^ p = ‖a.value‖ ^ p + ‖a.grad‖ ^ p := by
   have hp : 0 < p := lt_of_lt_of_le zero_lt_one (Fact.out : 1 ≤ p)
   have hpr : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal hp.le
-  have h := WithLp.prod_norm_eq_add (by rw [hpr]; exact hp) a.1
+  have h := WithLp.prod_norm_eq_add (by rw [hpr]; exact hp) a.val
   rw [hpr] at h
-  change ‖a.1‖ ^ p = _
+  change ‖a.val‖ ^ p = _
   rw [h, ← Real.rpow_mul (by positivity), one_div_mul_cancel hp.ne', Real.rpow_one]
   rfl
 
@@ -549,7 +549,7 @@ theorem PR1_weak11 [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
         rw [PR1_volume_ball_smul _ (by norm_num : (0 : ℝ) ≤ 3)]
         simp [B]
     _ ≤ ∑' b : u, 3 ^ n * ((ENNReal.ofReal s)⁻¹ * ∫⁻ y in B b, ENNReal.ofReal (h y)) :=
-        tsum_le_tsum fun b => by gcongr; exact hball b b.2
+        tsum_le_tsum fun b => by gcongr; exact hball b b.property
     _ = 3 ^ n * (ENNReal.ofReal s)⁻¹ * ∑' b : u, ∫⁻ y in B b, ENNReal.ofReal (h y) := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left, mul_assoc]
     _ = 3 ^ n * (ENNReal.ofReal s)⁻¹ * ∫⁻ y in ⋃ b : u, B b, ENNReal.ofReal (h y) := by
@@ -686,7 +686,7 @@ theorem PR1_strong [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
 theorem PR1_memLp_of_lintegral {p : ℝ} (hp : 0 < p) {g : (Fin n → ℝ) → ℝ} (hg0 : ∀ y, 0 ≤ g y)
     (hgm : AEStronglyMeasurable g volume) (h : ∫⁻ y, ENNReal.ofReal (g y ^ p) < ⊤) :
     MemLp g (ENNReal.ofReal p) volume := by
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by simpa using hp)
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by simpa using hp)
     ENNReal.ofReal_ne_top hgm, ENNReal.toReal_ofReal hp.le]
   have e : ∀ y, ‖g y‖ₑ ^ p = ENNReal.ofReal (g y ^ p) := fun y => by
     rw [Real.eNorm_eq_ofReal (hg0 y), ENNReal.ofReal_rpow_of_nonneg (hg0 y) hp.le]

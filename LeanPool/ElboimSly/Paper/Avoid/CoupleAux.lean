@@ -34,7 +34,8 @@ theorem isRCPath_avoidPath {Ω : Type*} {X : Ω → Measure (CycS ℕ d β)} {ω
     (hX : CycGood (X ω)) : IsRCPath (avoidPath X ω) := by
   intro t
   obtain ⟨ε, hε, hc⟩ :=
-    regenWalk_rlc (ν := avoidEnv X ω) (fun k => by rw [avoidEnv_eq_cycSlice]; exact hX k) t.2
+    regenWalk_rlc (ν := avoidEnv X ω)
+      (fun k => by rw [avoidEnv_eq_cycSlice]; exact hX k) t.val_nonneg
   rw [Filter.Eventually, mem_nhdsGE_iff_exists_Ico_subset]
   refine ⟨t + ε.toNNReal, ?_, fun s hs => ?_⟩
   · exact lt_add_of_pos_right _ (Real.toNNReal_pos.2 hε)

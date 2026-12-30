@@ -47,31 +47,31 @@ lattice points of bounded oblique norm (at scale `n`): the nominal level of such
 proper. -/
 theorem finite_index_of_tracking (g : RoadGeometry f) (n : ℕ+) (p : ParametrizedWalk) (z : Plane) (r
 M : ℝ)
-    (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - z - p.1.2 u • directionB g)‖ ≤ r)
+    (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - z - p.val.2 u • directionB g)‖ ≤ r)
     (V : Set (ℤ × ℤ)) (hV : ∀ v ∈ V, ‖g.frame ((1 / (n : ℝ)) • toPlane v)‖ ≤ M) :
-    {i : ℤ | p.1.1 i ∈ V}.Finite := by
+    {i : ℤ | p.val.1 i ∈ V}.Finite := by
   set T : ℝ := M + ‖g.frame z‖ + r with hT
-  refine (p.2.2.2.2.2.1 (-T) T).subset ?_
+  refine (p.property.2.2.2.2.1 (-T) T).subset ?_
   intro i hi
-  have hi' : p.1.1 i ∈ V := hi
+  have hi' : p.val.1 i ∈ V := hi
   have h1 := htrack (i : ℝ)
   rw [WallStripAux.walkPoint_intCast] at h1
   have h2 := norm_le_pi_norm
-    (g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 i) - z - p.1.2 (i : ℝ) • directionB g)) 1
+    (g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 i) - z - p.val.2 (i : ℝ) • directionB g)) 1
   rw [Real.norm_eq_abs] at h2
   have hB1 : g.frame (directionB g) 1 = 1 := by simp [WallStripAux.frame_directionB]
-  have h3 : g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 i) - z - p.1.2 (i : ℝ) • directionB g) 1 =
-      g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 i)) 1 - g.frame z 1 - p.1.2 (i : ℝ) := by
+  have h3 : g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 i) - z - p.val.2 (i : ℝ) • directionB g) 1 =
+      g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 i)) 1 - g.frame z 1 - p.val.2 (i : ℝ) := by
     simp only [map_sub, map_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hB1, mul_one]
   rw [h3] at h2
-  have h4 : |g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 i)) 1| ≤ M := by
-    have := norm_le_pi_norm (g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 i))) 1
+  have h4 : |g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 i)) 1| ≤ M := by
+    have := norm_le_pi_norm (g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 i))) 1
     rw [Real.norm_eq_abs] at this
     exact this.trans (hV _ hi')
   have h5 : |g.frame z 1| ≤ ‖g.frame z‖ := by
     have := norm_le_pi_norm (g.frame z) 1
     rwa [Real.norm_eq_abs] at this
-  have h6 : |p.1.2 (i : ℝ)| ≤ T := by
+  have h6 : |p.val.2 (i : ℝ)| ≤ T := by
     obtain ⟨h2a, h2b⟩ := abs_le.1 (h2.trans h1)
     obtain ⟨h4a, h4b⟩ := abs_le.1 h4
     obtain ⟨h5a, h5b⟩ := abs_le.1 h5
@@ -79,7 +79,7 @@ M : ℝ)
     constructor <;> linarith
   obtain ⟨h6a, h6b⟩ := abs_le.1 h6
   refine ⟨h6b, ?_⟩
-  have hmono : p.1.2 (i : ℝ) ≤ p.1.2 ((i : ℝ) + 1) := p.2.2.1 (by linarith)
+  have hmono : p.val.2 (i : ℝ) ≤ p.val.2 ((i : ℝ) + 1) := p.property.2.1 (by linarith)
   linarith
 
 /-- The simple paths between two vertices inside a finite set of vertices form a finite set. -/
@@ -114,11 +114,11 @@ finite.
 theorem crossingSet_finite (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : World π.U (Bool × ℤ)) (r : ℝ)
     (h0 : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n φ (true, j)) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j)).shift -
-        (copyWalk π (gridRoad g n φ (true, j)) x).1.2 u • directionB g)‖ ≤ r)
+        (copyWalk π (gridRoad g n φ (true, j)) x).val.2 u • directionB g)‖ ≤ r)
     (h1 : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n φ (true, j + 1)) x)
     u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j + 1)).shift -
-        (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 u • directionB g)‖ ≤ r) :
+        (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 u • directionB g)‖ ≤ r) :
     (crossingSet π φ j k x).Finite := by
   set M := regionBound g j k with hM
   set V : Set (ℤ × ℤ) := {v | ‖g.frame ((1 / (n : ℝ)) • toPlane v)‖ ≤ M} with hV
@@ -143,18 +143,19 @@ theorem exists_minimizer (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : World
     (hlink : link π φ j k x < ⊤)
     (h0 : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n φ (true, j)) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j)).shift -
-        (copyWalk π (gridRoad g n φ (true, j)) x).1.2 u • directionB g)‖ ≤ r)
+        (copyWalk π (gridRoad g n φ (true, j)) x).val.2 u • directionB g)‖ ≤ r)
     (h1 : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n φ (true, j + 1)) x)
     u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j + 1)).shift -
-        (copyWalk π (gridRoad g n φ (true, j + 1)) x).1.2 u • directionB g)‖ ≤ r) :
+        (copyWalk π (gridRoad g n φ (true, j + 1)) x).val.2 u • directionB g)‖ ≤ r) :
     ∃ t : CrossingTriple π φ j x, crossingMinimizer π φ j k x = some t ∧
       link π φ j k x = (linkCost π φ j k x t.1 t.2.1 t.2.2 : EReal) := by
   classical
   have hfin := crossingSet_finite π φ j k x r h0 h1
-  obtain ⟨a, a', γ, hγ⟩ : ∃ (a a' : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1
+  obtain ⟨a, a', γ, hγ⟩ : ∃ (a a' : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ
+      (true, j)) x).val.1
   a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')), IsAdmissibleCrossing g n φ j k γ :=
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')), IsAdmissibleCrossing g n φ j k γ :=
       by
     by_contra hno
     exact hlink.ne (link_eq_top_of_forall_not_admissible π φ j k x fun a a' γ hγ => hno ⟨a, a', γ,

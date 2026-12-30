@@ -60,30 +60,31 @@ lemma Hom.wittMap_mem_frobKisinAinf : x ∈ L.frobKisinAinf l → F.wittMap x �
 
 @[simp] lemma letterOp_pow_mk n a t : (L.letterOp i ^ n) (no_index (.mk a t)) =
   k.letterTeich i⁻¹ ^ n • .mk a
-  (O.ζ.1 ^ n • t) := by induction n <;> simp_all [letterOp, pow_succ', mulZeta, smul_smul, mul_comm]
+  (O.ζ.val ^ n • t) := by induction n <;> simp_all [letterOp, pow_succ', mulZeta, smul_smul,
+      mul_comm]
 
 lemma mem_letterPart_iff_mulZeta : x ∈ letterPart i ↔ L.mulZeta.wittMap x = k.letterTeich i • x :=
   sub_eq_zero.trans (inv_smul_eq_iff (g := k.letterTeich.toHomUnits i))
 
-lemma S_smul (s : k.S) : s • x = s.1 • x := rfl
+lemma S_smul (s : k.S) : s • x = s.val • x := rfl
 
 @[simp] lemma Hom.wittMap_letterProj : ∀ x, F.wittMap (L.letterProj i x) =
   L'.letterProj i (F.wittMap x) := diagTensor_induction (by simp [letterProj])
 
-lemma smul_letterProj {m : FrobGroup Γ} (h : m • (k.letterTeich i⁻¹).1 = k.letterTeich i'⁻¹) :
+lemma smul_letterProj {m : FrobGroup Γ} (h : m • (k.letterTeich i⁻¹).val = k.letterTeich i'⁻¹) :
     ∀ x, m • L.letterProj i x = L.letterProj i' (m • x) :=
   diagTensor_induction (by simp_all [letterProj, smul_comm m, smul_sum, S_smul])
 
-lemma gal_smul_letterProj : ∀ x, g.1 • L.letterProj i x = L.letterProj i (g.1 • x) :=
-  smul_letterProj (g.2.choose_spec ▸ (fixes _).1 _)
+lemma gal_smul_letterProj : ∀ x, g.val • L.letterProj i x = L.letterProj i (g.val • x) :=
+  smul_letterProj (g.property.choose_spec ▸ (fixes _).1 _)
 
-lemma phi_pow_smul_letterTeich : φ ^ l • (letterTeich i⁻¹).1 =
+lemma phi_pow_smul_letterTeich : φ ^ l • (letterTeich i⁻¹).val =
   letterTeich ((letterFrob ^ l) i)⁻¹ := by erw [phi_pow_smul, k.letterFrob.coe_pow,
   pow_iterate, map_pow, k.S.coe_pow, Subtype.coe_mk, map_teichmuller]; simp
 
 lemma letterProj_mem_letterPart : L.letterProj i x ∈ letterPart i :=
   (diagTensor_induction (by simp [letterProj, mul_geom_sum, ← map_pow, by
-  simpa using O.ζ.2, map_one]) : ∀ x, ((_ - 1) * L.letterProj i) x = 0) x
+  simpa using O.ζ.property, map_one]) : ∀ x, ((_ - 1) * L.letterProj i) x = 0) x
 
 lemma mem_letterPart_iff_letterProj : x ∈ letterPart i ↔ L.letterProj i x = x :=
   ⟨by simp_all [letterProj, pow_apply_eq_iterate, letterPart, Function.iterate_fixed],
@@ -100,15 +101,16 @@ lemma phi_pow_smul_mem_letterPart_iff : φ ^ a • x ∈ letterPart i ↔
 lemma frobKisinAinf_zero : L.frobKisinAinf 0 = kisinAinf := Submodule.ext (by simp [frobKisinAinf])
 
 lemma frobEUnit_pow_smul n : k.frobEUnit a ^ n • x =
-  (k.frobE a).1 ^ n • x := by simp [Units.smul_def, frobEUnit, ← map_pow]
+  (k.frobE a).val ^ n • x := by simp [Units.smul_def, frobEUnit, ← map_pow]
 
 lemma finrank_wittFq [ThePrime b] {f} : finrank ℤ_[b] (WittFq f) = f := by
   simpa [Nat.pow_right_inj Fact.out] using (congrArg (·.index) (AddSubgroup.ext (H := pPowMultiples
-    (WittFq f) 1) (by simp [mem_span_singleton, mul_comm]))).trans (Nat.card_congr quotientPEquiv.1)
+    (WittFq f) 1) (by simp [mem_span_singleton, mul_comm]))).trans
+    (Nat.card_congr quotientPEquiv.toEquiv)
 
 lemma zTauUnit_smul : k.zTauUnit • x = k.zTau • x := (rfl)
 
-@[simp] lemma frobEUnit_smul : k.frobEUnit a • x = (k.frobE a).1 • x := (rfl)
+@[simp] lemma frobEUnit_smul : k.frobEUnit a • x = (k.frobE a).val • x := (rfl)
 
 /-- The B_dR-linear map sending μ: W(C^♭) ⊗ L → B_dR to the vector of its values μ(1 ⊗ e_l) on a
 chosen Z_p-basis (e_l) of L. -/
@@ -164,7 +166,7 @@ lemma sum_letterProj x : ∑ i, L.letterProj i x = x := by
   rw [sum_comm, sum_eq_single 0 fun n a b ↦ by erw [← sum_smul, sum_hom_units_eq_zero
     (k.letterTeich.comp invMonoidHom ^ n) fun e ↦ (exists_pow_ne_one_of_isCyclic b (by aesop)).rec
     fun x : Letter ↦ (· (Units.ext (by simpa [letterTeich, RingHom.algebraMap_toAlgebra,
-    ← map_pow] using! congr(($e x⁻¹).1.1 0)))), zero_smul]] <;> simp
+    ← map_pow] using! congr(($e x⁻¹).val.coeff 0)))), zero_smul]] <;> simp
 
 /-- Let O be a domain and L potentially crystalline. The forms of type u at the letter i
 (`Lift.KummerChart.JumpLattice.formsOfType`) are spanned over QBar_p, modulo those of type u − 1, by
@@ -174,26 +176,29 @@ Known result: Kisin modules: Galois action trivial modulo the variable, Hodge–
 off. -/
 lemma exists_span_formsOfType_mod_pred i u : ∃ r ≤ L.jumpMultiplicity i u, ∃ ν : Fin r →
   L.formsOfType i u, ∀ μ ∈ L.formsOfType i u, ∃ c :
-  _ → PadicAlgCl p, μ - ∑ m, c m • (ν m).1 ∈ formsOfType i (u - 1) := by
-  choose a ha using fun μ : L.formsOfType i u ↦ (mem_span_singleton.1 <| μ.2.2 ·)
+  _ → PadicAlgCl p, μ - ∑ m, c m • (ν m).val ∈ formsOfType i (u - 1) := by
+  choose a ha using fun μ : L.formsOfType i u ↦ (mem_span_singleton.1 <| μ.property.2 ·)
   have A {μ t z y} h (e : thetaBdR y = z := by simp +zetaDelta [smul_def']) :=
     (congrArg _ ((smul_left_inj NeZero.out).1 ((ha μ t).trans h))).trans e
   let f μ : L.Carrier →ₛₗ[(ofId ℤ_[p] ℂ_[p] : ℤ_[p] →+* ℂ_[p])] _ := ⟨⟨thetaBdR ∘ a μ, fun _
     _ ↦ A (by simp [add_smul, ← ha]) (map_add ..)⟩, fun c t ↦ A (y := c • a μ t) (by simp [← ha])⟩
-  have G μ t (g : k.Γ') : f μ (L.ρ g t) = (χ g ^ (-u)).1 • toGp g • f μ t :=
-    A (by erw [comp_letterProj_mem_forms μ.2.1, ← ha, smul_distrib_smul, smul_tUnit_zpow, smul_comm,
+  have G μ t (g : k.Γ') : f μ (L.ρ g t) = (χ g ^ (-u)).val • toGp g • f μ t :=
+    A (by erw [comp_letterProj_mem_forms μ.property.1, ← ha, smul_distrib_smul, smul_tUnit_zpow,
+        smul_comm,
     ← smul_assoc])
   choose _ ν hs' li using exists_fun_fin_finrank_span_eq ℂ_[p] (.range f)
   choose ν eν using ν
   refine ⟨_, L.inClass.isPotCrys.sum_jump_eq_jump_overZp.2 _ _ _ _ (forall_mem_range.2 fun μ ↦
     ⟨(nearOne_le <| G μ ·), fun t ↦ A (by erw [← mulZeta.wittMap_letterProj (.mk 1 t),
-    mem_letterPart_iff_mulZeta.1 letterProj_mem_letterPart, μ.1.map_smul, ← ha, ← smul_assoc])⟩), ν,
+    mem_letterPart_iff_mulZeta.1 letterProj_mem_letterPart, μ.val.map_smul, ← ha, ← smul_assoc])⟩),
+    ν,
     SetCoe.forall'.2 fun μ ↦ ?_⟩
   obtain ⟨c, hc⟩ := (mem_span_range_iff_exists_fun _).1 (hs'.ge (subset_span ⟨μ, rfl⟩))
   choose c' K e' using fun m ↦ (forall_smul_eq_iff_mem_localFieldOf k.Γ').1 fun g ↦
     (li.eq_coords_of_eq (g := toGp g • c) (LinearMap.ext ((L.ρ.apply_bijective g).2.forall.2 (by
     simpa [← hc, ← eν, G, smul_sum] using G μ · g))) m).symm
-  use c', fun t g ↦ by simp_all [μ.2.1 t, (ν _).2.1 t, smul_sub, smul_sum, smul_def'], fun t ↦ by
+  use c', fun t g ↦ by simp_all [μ.property.1 t, (ν _).property.1 t, smul_sub, smul_sum, smul_def'],
+      fun t ↦ by
     simpa [← ha, ↓← smul_def', sub_smul, sum_smul] using! mul_mem_hodgeFil (n := -u)
       (algebraMap_mem_hodgeFil_one_iff (y := a μ t - ∑ m,
       c' m • a _ t).2 (by simpa [← eν, e', smul_def'] using! congr($hc.symm t))) (subset_span rfl)

@@ -54,7 +54,8 @@ def line (e : Edge V φ) : C(I, Nerve V) := by
     obtain ⟨x, hi, hj⟩ := e.property.2
     refine ⟨?_, ?_, x, ?_⟩
     · intro k
-      exact add_nonneg (ite_nonneg (sub_nonneg.mpr t.2.2) le_rfl) (ite_nonneg t.2.1 le_rfl)
+      exact add_nonneg (ite_nonneg (sub_nonneg.mpr t.property.2) le_rfl)
+          (ite_nonneg t.property.1 le_rfl)
     · simp [d, Finset.sum_add_distrib]
     · intro k hk
       by_cases h : k = e.val.1

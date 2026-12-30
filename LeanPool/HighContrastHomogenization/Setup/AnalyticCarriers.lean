@@ -72,7 +72,7 @@ def smoothGrad (f : Vec d → ℝ) (x : Vec d) : Vec d :=
 /-- The rescaled sample coefficient `a^ε(x) = a(x/ε)`. -/
 @[expose]
 def scaledCoeff (ε : ℝ) (a : CoeffSpace d) : CoeffField d :=
-  fun x => a.1 (ε⁻¹ • x)
+  fun x => a.val (ε⁻¹ • x)
 
 /-- A vector-valued test function on `U`: smooth, compactly supported inside
 `U`. -/
@@ -150,14 +150,14 @@ def dualPairing (V : Set (Vec d)) (F ψ : Vec d → Vec d) : ℝ≥0∞ :=
 @[expose]
 def negSobolevNorm (V : Set (Vec d)) (s : ℝ) (F : Vec d → Vec d) : ℝ≥0∞ :=
   ⨆ ψ : {ψ : Vec d → Vec d // IsLocalVecTest V ψ ∧ hsNormSq V s ψ ≤ 1},
-    dualPairing V F ψ.1
+    dualPairing V F ψ.val
 
 /-- The dual norm `‖F‖_{H_underlined^{-1}(V)}` (the `s = 1` display of
 the volume-normalized function spaces). -/
 @[expose]
 def negOneNorm (V : Set (Vec d)) (F : Vec d → Vec d) : ℝ≥0∞ :=
   ⨆ ψ : {ψ : Vec d → Vec d // IsLocalVecTest V ψ ∧ h1NormSq V ψ ≤ 1},
-    dualPairing V F ψ.1
+    dualPairing V F ψ.val
 
 /-! ## Coefficient-weighted Sobolev classes
 (the coefficient Sobolev space) -/
@@ -194,7 +194,7 @@ def skewFluxDualNorm (b : CoeffField d) (V : Set (Vec d)) (F : Vec d → Vec d) 
     ℝ≥0∞ :=
   ⨆ φ : {φ : Vec d → ℝ //
       IsLocalTest V φ ∧ h1sNormSqOn b V φ (smoothGrad φ) ≤ 1},
-    skewFluxPairing b V F φ.1
+    skewFluxPairing b V F φ.val
 
 /-- A function and a candidate gradient field for it, both measurable.
 

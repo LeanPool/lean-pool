@@ -227,7 +227,7 @@ private theorem diamondRight :
             V - TileCentroid U + GaussianRealPoint d) → ((t.1-r.1 = q.1-p.1+(a.re : ℝ)) →
             ((t.2-r.2 = q.2-p.2+(a.im : ℝ)) → ((∃ b : ℤ, ∀ x : GaussianInt, x ∈ f.domain → x-d ∈
             g.domain → g.value (x-d)+a.re*x.re+a.im*x.im-f.value x=b) → (OdometerCompatibility h
-            k))))))))))))))) → (∀ (K : DiamondParameter), (1 < K.1) → (∀ (i : Fin 3), ∀ (e :
+            k))))))))))))))) → (∀ (K : DiamondParameter), (1 < K.val) → (∀ (i : Fin 3), ∀ (e :
             Bool), ∀ (T : ProtoTile), ∀ (S : ProtoTile), ∀ (h : PartialOdometer), ∀ (k :
             PartialOdometer), ∀ (p : ℝ × ℝ), ∀ (q : ℝ × ℝ), (TileOdometer
             (DiamondRecursiveQuadruple K 0) T h) → ((TileOdometer (DiamondRecursiveQuadruple K 0)
@@ -243,7 +243,7 @@ private theorem diamondRight :
   classical
   intro compare K hK i e T S h k p q hh hk hp hq hc ha hb
   let A := P5352T2Sources K hK 0
-  let M := (P5352T2PlacementData K.1 i).1
+  let M := (P5352T2PlacementData K.val i).1
   let d := if e then M.1 else -M.1
   let a := if e then M.2 else -M.2
   obtain ⟨hpos,hcent,f,hf,hd,hv,hs⟩ := P5352T2SourceCertificates K hK 0
@@ -282,7 +282,7 @@ private theorem diamondParent :
             V - TileCentroid U + GaussianRealPoint d) → ((t.1-r.1 = q.1-p.1+(a.re : ℝ)) →
             ((t.2-r.2 = q.2-p.2+(a.im : ℝ)) → ((∃ b : ℤ, ∀ x : GaussianInt, x ∈ f.domain → x-d ∈
             g.domain → g.value (x-d)+a.re*x.re+a.im*x.im-f.value x=b) → (OdometerCompatibility h
-            k))))))))))))))) → (∀ (K : DiamondParameter), (1 < K.1) → (∀ (i : Fin 3), ∀ (s : Fin
+            k))))))))))))))) → (∀ (K : DiamondParameter), (1 < K.val) → (∀ (i : Fin 3), ∀ (s : Fin
             4), ∀ (T : ProtoTile), ∀ (S : ProtoTile), ∀ (h : PartialOdometer), ∀ (k :
             PartialOdometer), ∀ (p : ℝ × ℝ), ∀ (q : ℝ × ℝ), (TileOdometer
             (DiamondRecursiveQuadruple K 0) T h) → ((TileOdometer (DiamondRecursiveQuadruple K
@@ -304,7 +304,7 @@ private theorem diamondParent :
   intro compare K hK i s T S h k p q hh hk hp hq hc ha hb
   let A := P5352T2Sources K hK 0
   let D := P5352T2Sources K hK i.succ
-  let M := (P5352T2PlacementData K.1 i).2 s
+  let M := (P5352T2PlacementData K.val i).2 s
   obtain ⟨hpos,hcent,f,hf,hd,hv,hs⟩ := P5352T2SourceCertificates K hK 0
   obtain ⟨hpos',hcent',g,hg,hd',hv',hs'⟩ := P5352T2SourceCertificates K hK i.succ
   obtain ⟨_,_,vc,va,_⟩ := P5352T2VectorPlacements K hK i s
@@ -351,21 +351,21 @@ theorem OdometerAdjacencyInduction :
     (∀ (C : BandCircle),
       (¬ ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C.1.1) ∨
+                (FordCircleCoordinate P.p P.q) = C.val.val) ∨
             (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C.1.1))) →
+                (DiamondRecursiveQuadruple K 0) = C.val.val))) →
       (∀ (T T₀ : ProtoTile) (h h₀ : PartialOdometer),
         RightLatticeAdjacent C T T₀ h h₀ →
         ∀ (C' : BandCircle) (T' : ProtoTile) (h' : PartialOdometer),
-          TileSubodometer C.1.1 C'.1.1 T T' h h' →
+          TileSubodometer C.val.val C'.val.val T T' h h' →
           (FootprintEdges T' ∩ FootprintEdges T₀).Nonempty →
           SubtileLatticeAdjacent C C' T₀ T' h₀ h') ∧
       (∀ (Cᵢ : BandCircle) (T T₀ : ProtoTile)
           (h h₀ : PartialOdometer),
         SubtileLatticeAdjacent C Cᵢ T₀ T h₀ h →
         ∀ (C' : BandCircle) (T' : ProtoTile) (h' : PartialOdometer),
-          TileSubodometer C.1.1 C'.1.1 T₀ T' h₀ h' →
+          TileSubodometer C.val.val C'.val.val T₀ T' h₀ h' →
           (∃ x, x ∈ h'.domain ∧ x ∈ h.domain) →
           (((h'.domain : Set GaussianInt) ∩
               (h.domain : Set GaussianInt)).Subsingleton ∨
@@ -375,10 +375,10 @@ theorem OdometerAdjacencyInduction :
     (∀ (C : BandCircle),
       ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C.1.1) ∨
+                (FordCircleCoordinate P.p P.q) = C.val.val) ∨
             (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C.1.1)) →
+                (DiamondRecursiveQuadruple K 0) = C.val.val)) →
       (∀ (T T' : ProtoTile) (h h' : PartialOdometer),
         RightLatticeAdjacent C T T' h h' →
         OdometerCompatibility h h') ∧
@@ -441,7 +441,7 @@ theorem OdometerAdjacencyInduction :
            BandVectors.2 (FordRecursiveQuadruple P 0) (FordRecursiveQuadruple P i.succ)))).2) :
       OdometerCompatibility h k := AdjacencyInductionGeometry.fordParent compare P hP i s T S h k
           p q hpos hh hk hp hq hc ha hb
-  have diamondRight (K : DiamondParameter) (hK : 1 < K.1)
+  have diamondRight (K : DiamondParameter) (hK : 1 < K.val)
       (i : Fin 3) (e : Bool) (T S : ProtoTile) (h k : PartialOdometer)
       (p q : ℝ × ℝ)
       (hh : TileOdometer (DiamondRecursiveQuadruple K 0) T h)
@@ -457,7 +457,7 @@ theorem OdometerAdjacencyInduction :
         (BandVectors.2 (DiamondRecursiveQuadruple K 0) (DiamondRecursiveQuadruple K i.succ)).im) :
       OdometerCompatibility h k := AdjacencyInductionGeometry.diamondRight compare K hK i e T S h
           k p q hh hk hp hq hc ha hb
-  have diamondParent (K : DiamondParameter) (hK : 1 < K.1)
+  have diamondParent (K : DiamondParameter) (hK : 1 < K.val)
       (i : Fin 3) (s : Fin 4) (T S : ProtoTile) (h k : PartialOdometer)
       (p q : ℝ × ℝ)
       (hh : TileOdometer (DiamondRecursiveQuadruple K 0) T h)
@@ -501,7 +501,7 @@ theorem OdometerAdjacencyInduction :
       exact diamondRight K hK j _ _ _ _ _ r t hh' hk' hr ht hc' ha' hb'
   · intro D T S h k hadj
     obtain ⟨hh,hk,p,q,hp,hq,Q,i,s,hQ,hchild,hparent,hc,ha,hb⟩ := hadj
-    have hpos : 0 < (Q i.succ).1 := by rw [hparent]; exact D.2
+    have hpos : 0 < (Q i.succ).1 := by rw [hparent]; exact D.property
     rw [← hchild] at hh he
     rw [← hparent] at hk
     obtain ⟨g,hcanon⟩ := P5491T1ExceptionalPresentation Q hQ he

@@ -106,7 +106,7 @@ theorem tileOf_posMap (e : Embedding d d') (p : d.Pos) : d'.tileOf (e.posMap p) 
 
 /-- The induced embedding `I_s ↪ I'_s` of the suborders retained in vertex `s`. -/
 def vertexMap (e : Embedding d d') (s : Finset (Fin n)) : d.Vertex s ↪o d'.Vertex s where
-  toFun p := ⟨e.posMap p.1, fun i hi => p.2 i (by rwa [tileOf_posMap] at hi)⟩
+  toFun p := ⟨e.posMap p.val, fun i hi => p.property i (by rwa [tileOf_posMap] at hi)⟩
   inj' p q hpq := Subtype.ext (e.posMap.injective (by simpa using congrArg Subtype.val hpq))
   map_rel_iff' := e.posMap.le_iff_le
 

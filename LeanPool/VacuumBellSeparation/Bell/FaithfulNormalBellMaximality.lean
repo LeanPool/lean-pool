@@ -35,21 +35,21 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 The topology is the inherited full continuous-dual norm on NormalStateSpace. -/
 theorem normalState_mem_closure_dominated_of_faithful
     (M : VonNeumannAlgebra H) (ω : NormalStateSpace M)
-    (hf : ∀ a : M.toStarSubalgebra, ω.1 (star a * a) = 0 → a = 0)
+    (hf : ∀ a : M.toStarSubalgebra, ω.val (star a * a) = 0 → a = 0)
     (ψ : NormalStateSpace M) :
     ψ ∈ closure {ρ : NormalStateSpace M |
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ X : M.toStarSubalgebra,
-        0 ≤ X → t • ρ.1 X ≤ ω.1 X} := by
-  obtain ⟨φ, _, hφ⟩ := ω.2.1
+        0 ≤ X → t • ρ.val X ≤ ω.val X} := by
+  obtain ⟨φ, _, hφ⟩ := ω.property.1
   have hnφ : IsNormalFunctional M φ := by
-    simpa only [IsNormalFunctional, hφ] using ω.2.2
+    simpa only [IsNormalFunctional, hφ] using ω.property.2
   have hfφ : ∀ a : M.toStarSubalgebra, φ (star a * a) = 0 → a = 0 := by
     intro a ha
     exact hf a (by simpa only [hφ] using ha)
-  obtain ⟨p, _, hp⟩ := ψ.2.1
+  obtain ⟨p, _, hp⟩ := ψ.property.1
   have hnp : IsNormalFunctional M p := by
-    simpa only [IsNormalFunctional, hp] using ψ.2.2
-  have hep : (PositiveContinuousLinearMap.ofClass p).toContinuousLinearMap = ψ.1 :=
+    simpa only [IsNormalFunctional, hp] using ψ.property.2
+  have hep : (PositiveContinuousLinearMap.ofClass p).toContinuousLinearMap = ψ.val :=
     ContinuousLinearMap.ext hp
   have hc := normalFunctional_mem_closure_dominated_of_faithful_normal M φ p hnφ hfφ hnp
   rw [hep] at hc
@@ -64,10 +64,10 @@ theorem jointBellCorrelation_all_normal_maximal_of_faithful
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (ω : NormalStateSpace (jointAlgebra A B))
     (hf : ∀ a : (jointAlgebra A B).toStarSubalgebra,
-      ω.1 (star a * a) = 0 → a = 0)
-    (hmax : jointBellCorrelation A B ω.1 = Real.sqrt 2)
+      ω.val (star a * a) = 0 → a = 0)
+    (hmax : jointBellCorrelation A B ω.val = Real.sqrt 2)
     (ψ : NormalStateSpace (jointAlgebra A B)) :
-    jointBellCorrelation A B ψ.1 = Real.sqrt 2 :=
+    jointBellCorrelation A B ψ.val = Real.sqrt 2 :=
   jointBellCorrelation_maximal_of_mem_closure_dominated A B hcomm ω hmax
     (normalState_mem_closure_dominated_of_faithful (jointAlgebra A B) ω hf ψ)
 
@@ -77,13 +77,13 @@ theorem jointSignedBellCorrelation_all_normal_maximal_of_faithful
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B)
     (ω : NormalStateSpace (jointAlgebra A B))
     (hf : ∀ a : (jointAlgebra A B).toStarSubalgebra,
-      ω.1 (star a * a) = 0 → a = 0)
-    (hmax : jointSignedBellCorrelation A B ω.1 = Real.sqrt 2)
+      ω.val (star a * a) = 0 → a = 0)
+    (hmax : jointSignedBellCorrelation A B ω.val = Real.sqrt 2)
     (ψ : NormalStateSpace (jointAlgebra A B)) :
-    jointSignedBellCorrelation A B ψ.1 = Real.sqrt 2 := by
-  rw [jointSignedBellCorrelation_eq A B hcomm ⟨ψ.1, ψ.2.1⟩]
+    jointSignedBellCorrelation A B ψ.val = Real.sqrt 2 := by
+  rw [jointSignedBellCorrelation_eq A B hcomm ⟨ψ.val, ψ.property.1⟩]
   apply jointBellCorrelation_all_normal_maximal_of_faithful A B hcomm ω hf
-  rwa [jointSignedBellCorrelation_eq A B hcomm ⟨ω.1, ω.2.1⟩] at hmax
+  rwa [jointSignedBellCorrelation_eq A B hcomm ⟨ω.val, ω.property.1⟩] at hmax
 
 end SW88
 end VacuumBellSeparation.Bipartite

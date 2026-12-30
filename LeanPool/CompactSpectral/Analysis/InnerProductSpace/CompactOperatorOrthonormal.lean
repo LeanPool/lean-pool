@@ -62,10 +62,15 @@ lemma tendsto_zero_weakSpace_of_orthonormal {e : ℕ → E} (he : Orthonormal �
     Tendsto (let ew : ℕ → WeakSpace 𝕜 E := fun n => e n; ew) atTop (𝓝 (0 : WeakSpace 𝕜 E)) := by
   let ew : ℕ → WeakSpace 𝕜 E := fun n => e n
   change Tendsto ew atTop (𝓝 (0 : WeakSpace 𝕜 E))
-  have hinj : Function.Injective (topDualPairing 𝕜 E).flip :=
+  have hinj_top : Function.Injective (topDualPairing 𝕜 E).flip :=
     injective_topDualPairing_flip (𝕜 := 𝕜) (E := E)
+  have hinj : Function.Injective (WeakSpace.pairing 𝕜 E) := by
+    intro x y hxy
+    apply (toWeakSpace 𝕜 E).injective
+    apply hinj_top
+    exact hxy
   have hiff :=
-    (WeakBilin.tendsto_iff_forall_eval_tendsto (B := (topDualPairing 𝕜 E).flip) (f := ew)
+    (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto (B := WeakSpace.pairing 𝕜 E) (f := ew)
       (x := (0 : WeakSpace 𝕜 E)) (l := atTop) hinj)
   refine hiff.2 ?_
   intro l
@@ -98,7 +103,7 @@ lemma tendsto_zero_weakSpace_of_orthonormal {e : ℕ → E} (he : Orthonormal �
     simpa [hl] using hinner
   -- `flip_apply`/`topDualPairing_apply` are definitional, but `simp` cannot match them through
   -- the `WeakSpace 𝕜 E` synonym, so discharge this by defeq instead.
-  have h0 : ((topDualPairing 𝕜 E).flip (0 : WeakSpace 𝕜 E)) l = 0 := map_zero l
+  have h0 : (WeakSpace.pairing 𝕜 E (0 : WeakSpace 𝕜 E)) l = 0 := map_zero l
   rw [h0]
   exact this
 

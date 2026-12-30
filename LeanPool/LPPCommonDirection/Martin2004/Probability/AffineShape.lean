@@ -81,7 +81,7 @@ theorem tendsto_expected_rate_affine_image
         ∂environmentLaw ν) / (n : ℝ)) atTop
       (𝓝 (a * G + b * ((x.1 : ℝ) + (x.2 : ℝ)))) := by
   -- Normalized site count of the floored displacement tends to `x.1 + x.2`.
-  have hlen := tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.2 x.2.2
+  have hlen := tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg
   have hlim := (hG.const_mul a).add (hlen.const_mul b)
   refine hlim.congr' ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn

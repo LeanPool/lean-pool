@@ -197,7 +197,7 @@ theorem inclQbar_injective : Function.Injective (inclQbar K) := (inclQbar K).inj
 /-- Identification with the algebraic part. -/
 def equivQPart : K ≃ₐ[ℚ] qPart K where
   __ := (inclQbar K).codRestrict (qPart K).toSubalgebra (fun x => x.prop)
-  invFun x := ⟨x.1.1, x.prop⟩
+  invFun x := ⟨x.val.val, x.prop⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

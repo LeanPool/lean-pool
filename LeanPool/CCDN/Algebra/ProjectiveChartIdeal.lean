@@ -27,8 +27,9 @@ theorem affineChart_mem_coordinate_kernel_iff {K F : Type*} [Field K] [Field F]
     (q : (MvPolynomial (Fin (n + 1)) K ⧸ I) →ₐ[K] F) (hq : Function.Injective q)
     (h0 : q ((Ideal.Quotient.mk I) (X 0)) ≠ 0)
     (f : MvPolynomial (Fin (n + 1)) K) (hf : f.IsHomogeneous M) :
-    affineChart n f ∈ RingHom.ker (projectiveChartCoordinateMap I q) ↔ f ∈ I := by
-  rw [RingHom.mem_ker, projectiveChartCoordinateMap_chart I q h0 f hf,
+    affineChart n f ∈ RingHom.ker (projectiveChartCoordinateMap I q).toRingHom ↔ f ∈ I := by
+  change projectiveChartCoordinateMap I q (affineChart n f) = 0 ↔ f ∈ I
+  rw [projectiveChartCoordinateMap_chart I q h0 f hf,
     mul_eq_zero_iff_left (pow_ne_zero _ (inv_ne_zero h0))]
   rw [show q ((Ideal.Quotient.mk I) f) = 0 ↔ (Ideal.Quotient.mk I) f = 0 from
     ⟨fun h => hq (by simpa using h), fun h => by rw [h, map_zero]⟩]
@@ -42,7 +43,7 @@ theorem coordinate_kernel_mem_iff_homogenize {K F : Type*} [Field K] [Field F]
     (q : (MvPolynomial (Fin (n + 1)) K ⧸ I) →ₐ[K] F) (hq : Function.Injective q)
     (h0 : q ((Ideal.Quotient.mk I) (X 0)) ≠ 0)
     (f : MvPolynomial (Fin n) K) (hf : f.totalDegree ≤ M) :
-    f ∈ RingHom.ker (projectiveChartCoordinateMap I q) ↔ scaledHomogenize M 1 f ∈ I := by
+    f ∈ RingHom.ker (projectiveChartCoordinateMap I q).toRingHom ↔ scaledHomogenize M 1 f ∈ I := by
   have h := affineChart_mem_coordinate_kernel_iff I q hq h0 (scaledHomogenize M 1 f)
     (scaledHomogenize_homogeneous 1 f hf)
   rwa [affineChart_scaledHomogenize_one] at h
@@ -53,7 +54,7 @@ private theorem projective_point_chart_vanishes {K F : Type*} [Field K] [Field F
     (h0 : q ((Ideal.Quotient.mk I) (X 0)) ≠ 0)
     (x : Projectivization K (Fin (n + 1) → K))
     (hx : x ∈ projectiveIdealZeroLocus I) (hx0 : x.rep 0 ≠ 0) :
-    ∀ f ∈ RingHom.ker (projectiveChartCoordinateMap I q),
+      ∀ f ∈ RingHom.ker (projectiveChartCoordinateMap I q).toRingHom,
       eval (projectiveAffineCoordinates x) f = 0 := by
   intro f hf
   have hh := (coordinate_kernel_mem_iff_homogenize I q hq h0 f le_rfl).mp hf
@@ -69,12 +70,15 @@ def projectiveChartIdeal {K : Type*} [Field K] {n : ℕ}
     Ideal (MvPolynomial (Fin n) K) :=
   RingHom.ker (projectiveChartCoordinateMap I
     (IsScalarTower.toAlgHom K (MvPolynomial (Fin (n + 1)) K ⧸ I)
-      (FractionRing (MvPolynomial (Fin (n + 1)) K ⧸ I))))
+      (FractionRing (MvPolynomial (Fin (n + 1)) K ⧸ I)))).toRingHom
 
 instance projectiveChartIdeal_isPrime {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin (n + 1)) K)) [I.IsPrime] :
     (projectiveChartIdeal I).IsPrime :=
-  RingHom.ker_isPrime _
+    RingHom.ker_isPrime
+      (projectiveChartCoordinateMap I
+        (IsScalarTower.toAlgHom K (MvPolynomial (Fin (n + 1)) K ⧸ I)
+          (FractionRing (MvPolynomial (Fin (n + 1)) K ⧸ I)))).toRingHom
 
 /-- If a prime ideal `I` not containing `X 0` defines a projective curve of degree `d`, then its
 standard affine chart ideal defines an affine curve of degree `d`. -/

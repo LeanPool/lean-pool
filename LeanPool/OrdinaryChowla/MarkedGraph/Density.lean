@@ -55,7 +55,7 @@ theorem scene_thresholds (hb : 0 < b) (k l : ℕ) (hk : 1 ≤ k) (hl : k + 3 ≤
     log_rad_tendsto.eventually_ge_atTop 80] with D hu ht hr
   have hr' : 1 ≤ log (R D.x) := by linarith
   apply graph_numbers ht _ hu
-  · rw [rate, ← Real.exp_nat_mul, Real.exp_le_exp]
+  · rw [rate, ← Real.exp_natCast_mul, Real.exp_le_exp]
     push_cast
     have ht' := pow_le_pow_right₀ hr' (show k + 1 ≤ l by omega)
     rw [pow_succ] at ht'

@@ -533,7 +533,7 @@ theorem aestronglyMeasurable_recentDifferenceEnergy_alignedIndex {q : Mat d}
         blockVecDot
           (Response.diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
             Response.diagonalWeakState hq t (a.subSkew g hg) p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑(a.subSkew g hg).1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑(a.subSkew g hg).val : CoeffField d) x))
             (Response.diagonalWeakChildState hq s w (a.subSkew g hg) p r x -
               Response.diagonalWeakState hq t (a.subSkew g hg) p r x)))) P := by
   have hVvol : 0 < (volume (adaptedCellAt q s w)).toReal :=
@@ -564,7 +564,7 @@ theorem aestronglyMeasurable_adjointRecentDifferenceEnergy_alignedIndex
           (Response.diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
             Response.diagonalWeakState hq t (a.subSkew g hg).transpose p r x)
           (blockMatVecMul (blockMatrixOfCoeff
-              ((⇑(a.subSkew g hg).transpose.1 : CoeffField d) x))
+              ((⇑(a.subSkew g hg).transpose.val : CoeffField d) x))
             (Response.diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r x -
               Response.diagonalWeakState hq t (a.subSkew g hg).transpose p r x)))) P := by
   have hVvol : 0 < (volume (adaptedCellAt q s w)).toReal :=

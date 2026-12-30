@@ -559,8 +559,8 @@ private theorem linearlyOrderable_of_clopen_union [CompactSpace X]
           · rw [dite_eq_right_of_eq_false (eq_false hy)]
             exact ⟨fun _ ↦ Or.inr (hmem₂ y.property hy), fun _ ↦ trivial⟩
         rw [hEq]
-        exact ((hK₁.isOpen.isOpenMap_subtype_val _ isOpen_Ioi).union hK₂.isOpen).preimage
-          continuous_subtype_val
+        exact ((hK₁.isOpen.isOpenMap_subtypeVal _ isOpen_Ioi).union hK₂.isOpen).preimage
+          continuous_subtypeVal
       | inr b =>
         have hEq : e ⁻¹' Ioi (SumOrder.inr b : SumOrder K₁ K₂) =
             Subtype.val ⁻¹' (Subtype.val '' (Ioi b : Set K₂)) := by
@@ -581,7 +581,7 @@ private theorem linearlyOrderable_of_clopen_union [CompactSpace X]
               change b < ⟨y.val, hmem₂ y.property hy⟩
               simpa only [this] using hb'
         rw [hEq]
-        exact (hK₂.isOpen.isOpenMap_subtype_val _ isOpen_Ioi).preimage continuous_subtype_val
+        exact (hK₂.isOpen.isOpenMap_subtypeVal _ isOpen_Ioi).preimage continuous_subtypeVal
     · cases t with
       | inl a =>
         have hEq : e ⁻¹' Iio (SumOrder.inl a : SumOrder K₁ K₂) =
@@ -603,7 +603,7 @@ private theorem linearlyOrderable_of_clopen_union [CompactSpace X]
             · rintro ⟨a', _, ha'y⟩
               exact (hy (ha'y ▸ a'.property)).elim
         rw [hEq]
-        exact (hK₁.isOpen.isOpenMap_subtype_val _ isOpen_Iio).preimage continuous_subtype_val
+        exact (hK₁.isOpen.isOpenMap_subtypeVal _ isOpen_Iio).preimage continuous_subtypeVal
       | inr b =>
         have hEq : e ⁻¹' Iio (SumOrder.inr b : SumOrder K₁ K₂) =
             Subtype.val ⁻¹' (K₁ ∪ Subtype.val '' (Iio b : Set K₂)) := by
@@ -622,8 +622,8 @@ private theorem linearlyOrderable_of_clopen_union [CompactSpace X]
               change (⟨y.val, hmem₂ y.property hy⟩ : K₂) < b
               simpa only [this] using hb'
         rw [hEq]
-        exact (hK₁.isOpen.union (hK₂.isOpen.isOpenMap_subtype_val _ isOpen_Iio)).preimage
-          continuous_subtype_val
+        exact (hK₁.isOpen.union (hK₂.isOpen.isOpenMap_subtypeVal _ isOpen_Iio)).preimage
+          continuous_subtypeVal
   let hhomeo : K ≃ₜ SumOrder K₁ K₂ := Continuous.homeoOfEquivCompactToT2 (f := e) he_cont
   exact (Homeomorph.linearlyOrderable_iff hhomeo).2 ⟨inferInstance, inferInstance⟩
 
@@ -745,7 +745,7 @@ private theorem linearlyOrderable_of_clopen_shells [CompactSpace X] [T2Space X]
                 simpa only [this] using hs'
         rw [hEq]
         exact ((hVclop (n + 1)).isOpen.union
-          ((hSclop n).isOpen.isOpenMap_subtype_val _ isOpen_Ioi)).preimage continuous_subtype_val
+          ((hSclop n).isOpen.isOpenMap_subtypeVal _ isOpen_Ioi)).preimage continuous_subtypeVal
     · cases t with
       | top =>
         have hEq : e ⁻¹' Iio (ShellOrder.top : ShellOrder (fun n ↦ ↥(S n))) =
@@ -758,7 +758,7 @@ private theorem linearlyOrderable_of_clopen_shells [CompactSpace X] [T2Space X]
           · rw [dite_eq_right_of_eq_false (eq_false hyx)]
             exact ⟨fun _ ↦ hyx, fun _ ↦ trivial⟩
         rw [hEq]
-        exact isClosed_singleton.isOpen_compl.preimage continuous_subtype_val
+        exact isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal
       | elt n s =>
         have hEq : e ⁻¹' Iio (ShellOrder.elt n s : ShellOrder (fun n ↦ ↥(S n))) =
             Subtype.val ⁻¹' ((⋃ m < n, S m) ∪ Subtype.val '' (Iio s : Set ↥(S n))) := by
@@ -789,7 +789,7 @@ private theorem linearlyOrderable_of_clopen_shells [CompactSpace X] [T2Space X]
                 simpa only [this] using hs'
         rw [hEq]
         exact ((isOpen_iUnion fun m ↦ isOpen_iUnion fun _ ↦ (hSclop m).isOpen).union
-          ((hSclop n).isOpen.isOpenMap_subtype_val _ isOpen_Iio)).preimage continuous_subtype_val
+          ((hSclop n).isOpen.isOpenMap_subtypeVal _ isOpen_Iio)).preimage continuous_subtypeVal
   let hhomeo : K ≃ₜ ShellOrder (fun n ↦ ↥(S n)) :=
     Continuous.homeoOfEquivCompactToT2 (f := e) he_cont
   exact (Homeomorph.linearlyOrderable_iff hhomeo).2 ⟨inferInstance, inferInstance⟩
@@ -899,7 +899,7 @@ private theorem exists_lt_inter_succ_eq_empty [CompactSpace X]
     intro hlim
     have hnonempty : ∀ γ : Iio α₀, (K ∩ iteratedDerivedSet (Set.univ : Set X) γ.val).Nonempty := by
       intro γ
-      refine Set.nonempty_iff_ne_empty.2 fun hemp ↦ ?_
+      refine Set.ne_empty_iff_nonempty.1 fun hemp ↦ ?_
       exact wellFounded_lt.not_lt_min S hemp γ.property
     have h0lt : (0 : Ordinal.{u}) < α₀ := pos_iff_ne_zero.2 hα₀_ne
     have : Nonempty (Iio α₀) := ⟨⟨0, h0lt⟩⟩

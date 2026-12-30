@@ -47,7 +47,7 @@ def cmConj := (exists_isComplexConj Gal(Ω/ℚ) Rat.isReal_infinitePlace).choose
 lemma isComplexConj_cmConj : IsComplexConj cmConj := .choose_spec _
 
 /-- For a natural number N, the set of finite places of E whose prime ideal contains N. -/
-def placesDividing (N : ℕ) := {v : FinPlace E | ↑N ∈ v.1}
+def placesDividing (N : ℕ) := {v : FinPlace E | ↑N ∈ v.asIdeal}
 
 instance : Fintype (placesDividing E ℓ) := (finite_natCast_mem ℓ).fintype
 
@@ -63,20 +63,21 @@ conjugation of E. -/
 /-- The endomorphism g ↦ g^c = cgc of the Galois group of Ω over E, c the chosen complex
 conjugation. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
-  .mk' ({cmConj * ·.restrictScalars ℚ * cmConj with commutes' := by simp}) (by aesop)
+  .mk' (fun g ↦ .ofCommutes (cmConj * g.restrictScalars ℚ * cmConj : Gal(Ω/ℚ)).toRingEquiv
+    (by simp)) (by aesop)
 
 /-- χ is locally constant and χ(Art x) = η(x/xBar), where the finite idele character η is trivial
 on E^× and on ideles that off S ∪ SBar are units and ≡ 1 at the places of I outside S ∪ SBar. -/
 structure IsFromU1 S I (χ : Gal(Ω/E) →* C) where
   isLocallyConstant : IsLocallyConstant χ
   exists_ideleChar : ∃ η : _ →* C, (∀ x, η (principalIdele x) = 1) ∧ (∀ a ∈ idelesUnitOff
-    (.conjClosure S), (∀ w ∈ I \ S.conjClosure, Valued.v ((ideleAt w a).1 - 1) < 1) → η a = 1) ∧
+    (.conjClosure S), (∀ w ∈ I \ S.conjClosure, Valued.v ((ideleAt w a).val - 1) < 1) → η a = 1) ∧
     ∀ x (g : Gal(Ω/E)), artinMap Gal(Ω/E) x = g → χ g = η (x / star x)
 
 /-- Given a ring map e:O→O', a character ψ:G→O' and a matrix representation ρ over O, the
 representation g ↦ ψ(g)·e(ρ(g)) over O'. -/
 def twistRep (e : O →+* O') (ψ : G →* O') (ρ : G →* Matrix n n O) :=
-  smulMonoidHom.comp (ψ.prod (e.mapMatrix.1.comp ρ))
+  smulMonoidHom.comp (ψ.prod (e.mapMatrix.toMonoidHom.comp ρ))
 
 variable (ρ : Gal(Ω/E) → Matrix n n O) (S L B) [AddCommGroup B] [Module O B]
 
@@ -98,7 +99,7 @@ def cycInv := (Units.coeHom _).comp (cycCharIn (Γ := Gal(Ω/E)) Λ Ω ℓ)⁻¹
 
 /-- The rank-one representation Λ(−e): the character cyc^{−e} with values in Λ, as 1 × 1
 matrices. -/
-def tateTwist := (Matrix.scalar Unit).1.comp (cycInv ℓ E Λ ^ e)
+def tateTwist := (Matrix.scalar Unit).toMonoidHom.comp (cycInv ℓ E Λ ^ e)
 
 /-- The union over places above ℓ of the inertia groups if e = 0, and of the kernels of cyc in
 the decomposition groups if e ≠ 0. -/

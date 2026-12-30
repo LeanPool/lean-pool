@@ -31,14 +31,14 @@ theorem brownianChamberEntranceCoverFamilyLaw_marginal (n : ℕ)
   -- Project the singleton and identify its restriction from the largest window.
   let F : Finset ℕ := {k}
   let ik : F := ⟨k, by simp [F]⟩
-  let e := fun z : ∀ j : F, Fin n → C(brownianChamberEntranceCover j.1, ℝ) => z ik
+  let e := fun z : ∀ j : F, Fin n → C(brownianChamberEntranceCover j.val, ℝ) => z ik
   have he : Measurable e := measurable_pi_apply ik
   have h := congrArg (Measure.map e) (hμ F)
   rw [Measure.map_map he (Finset.measurable_restrict F)] at h
   change μ.map (fun ω => ω k) = (brownianChamberEntranceFiniteCoverLaw n F).map e at h
   unfold brownianChamberEntranceFiniteCoverLaw at h
   rw [Measure.map_map he (measurable_brownianChamberEntranceFiniteCovers F)] at h
-  have hk : k ≤ F.sup id := Finset.le_sup (f := id) ik.2
+  have hk : k ≤ F.sup id := Finset.le_sup (f := id) ik.property
   have hmap : e ∘ brownianChamberEntranceFiniteCovers (n := n) F =
       brownianChamberEntranceCoverRestrict k (F.sup id) hk := by
     funext X
@@ -52,7 +52,7 @@ theorem exists_brownianChamberEntranceCoverContinuousLaw (n : ℕ) :
     ∃ P : ProbabilityMeasure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)),
       ∀ k, (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
         (fun (X : Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) i => (X i).comp ⟨Subtype.val,
-          continuous_subtype_val⟩) =
+          continuous_subtypeVal⟩) =
           brownianChamberEntranceCoverLaw n k := by
   classical
   let : ∀ k, CompactSpace (brownianChamberEntranceCover k) := fun k =>
@@ -65,9 +65,9 @@ theorem exists_brownianChamberEntranceCoverContinuousLaw (n : ℕ) :
   have hEae : ∀ᵐ ω ∂μ, ω ∈ E := brownianChamberEntranceCoverFamilyLaw_compatible_ae n μ hμ
   let μE := μ.comap (Subtype.val : E → _)
   have hraw : μE.map (Subtype.val : E → _) = μ := by
-    exact (map_comap_subtype_coe hEm μ).trans (Measure.restrict_eq_self_of_ae_mem hEae)
+    exact (map_comap_subtypeVal hEm μ).trans (Measure.restrict_eq_self_of_ae_mem hEae)
   have hEprob : IsProbabilityMeasure μE :=
-    (MeasurableEmbedding.subtype_coe hEm).isProbabilityMeasure_comap
+    (MeasurableEmbedding.subtypeVal hEm).isProbabilityMeasure_comap
       (by simpa only [Subtype.range_coe] using hEae)
   -- Push the compatible family forward by the rowwise gluing map.
   obtain ⟨H, hHm, hH⟩ := exists_brownianChamberEntranceCoverGlue (n := n)
@@ -76,23 +76,23 @@ theorem exists_brownianChamberEntranceCoverContinuousLaw (n : ℕ) :
   refine ⟨P, fun k => ?_⟩
   let R : (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) →
       Fin n → C(brownianChamberEntranceCover k, ℝ) :=
-    fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩
+    fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩
   have hRm : Measurable R := by
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
-    exact (ContinuousMap.measurable_eval t.1).comp (measurable_pi_apply i)
+    exact (ContinuousMap.measurable_eval t.val).comp (measurable_pi_apply i)
   change (μE.map H).map R = _
   rw [Measure.map_map hRm hHm]
   -- Gluing recovers each original cover coordinate.
-  have he : R ∘ H = (fun ω : E => ω.1 k) := by
+  have he : R ∘ H = (fun ω : E => ω.val k) := by
     funext ω i
     ext t
     exact hH ω k i t
   rw [he]
-  have he' : (fun ω : E => ω.1 k) = (fun ω => ω k) ∘ Subtype.val := rfl
-  rw [he', ← Measure.map_map (measurable_pi_apply k) measurable_subtype_coe,
+  have he' : (fun ω : E => ω.val k) = (fun ω => ω k) ∘ Subtype.val := rfl
+  rw [he', ← Measure.map_map (measurable_pi_apply k) measurable_subtypeVal,
     hraw, brownianChamberEntranceCoverFamilyLaw_marginal n μ hμ]
 
 /-- The cover restrictions determine the positive-time continuous path law,
@@ -100,11 +100,11 @@ by `eq_of_finset_eval_map_eq_on_dense` (DOV SS:brownian). -/
 theorem brownianChamberEntranceCoverContinuousLaw_unique {n : ℕ}
     (P Q : ProbabilityMeasure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)))
     (h : ∀ k, (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
-      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩ :
+      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩ :
         (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) →
           Fin n → C(brownianChamberEntranceCover k, ℝ)) =
       (Q : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
-      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩)) : P = Q := by
+      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩)) : P = Q := by
   classical
   let I := {t : ℝ≥0 // 0 < t}
   let : LocallyCompactSpace I := isOpen_Ioi.locallyCompactSpace
@@ -127,29 +127,29 @@ theorem brownianChamberEntranceCoverContinuousLaw_unique {n : ℕ}
   have hpack : (P : Measure _).map pack = (Q : Measure _).map pack := by
     apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set I) dense_univ
     intro F
-    choose k hk using fun u : F => brownianChamberEntranceCover_interior_cover u.1.1
+    choose k hk using fun u : F => brownianChamberEntranceCover_interior_cover u.val.val
     let K := F.attach.sup k
-    have ht (u : F) : u.1.1 ∈ brownianChamberEntranceCover K :=
+    have ht (u : F) : u.val.val ∈ brownianChamberEntranceCover K :=
       brownianChamberEntranceCover_mono (Finset.le_sup (f := k) (Finset.mem_attach F u))
         (interior_subset (hk u))
     let : CompactSpace (brownianChamberEntranceCover K) :=
       isCompact_iff_compactSpace.mp (isCompact_brownianChamberEntranceCover K)
     let e := fun X : Fin n → C(brownianChamberEntranceCover K, ℝ) =>
-      fun u : F => fun i => X i ⟨u.1.1, ht u⟩
+      fun u : F => fun i => X i ⟨u.val.val, ht u⟩
     have he : Measurable e := Measurable.of_eval fun u => Measurable.of_eval fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
     have hR : Measurable (fun X : Fin n → C(I, ℝ) =>
-        fun i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩ :
+        fun i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩ :
           (Fin n → C(I, ℝ)) → Fin n → C(brownianChamberEntranceCover K, ℝ)) := by
       apply Measurable.of_eval
       intro i
       apply ContinuousMap.measurable_iff_eval.mpr
       intro t
-      exact (ContinuousMap.measurable_eval t.1).comp (measurable_pi_apply i)
+      exact (ContinuousMap.measurable_eval t.val).comp (measurable_pi_apply i)
     have hl := congrArg (Measure.map e) (h K)
     rw [Measure.map_map he hR, Measure.map_map he hR] at hl
-    have heval : Measurable (fun f : C(I, Fin n → ℝ) => fun u : F => f u.1.1) :=
-      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.1.1
+    have heval : Measurable (fun f : C(I, Fin n → ℝ) => fun u : F => f u.val.val) :=
+      Measurable.of_eval fun u => ContinuousMap.measurable_eval u.val.val
     rw [Measure.map_map heval hp, Measure.map_map heval hp]
     exact hl
   -- Unpacking is a measurable left inverse of the path transposition.
@@ -167,7 +167,7 @@ by `brownianChamberEntranceWindow_nested` (DOV SS:brownian). -/
 theorem brownianChamberEntranceCoverContinuousLaw_window (n : ℕ)
     (P : ProbabilityMeasure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)))
     (hP : ∀ k, (P : Measure (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ))).map
-      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩ :
+      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩ :
         (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) →
           Fin n → C(brownianChamberEntranceCover k, ℝ)) =
       brownianChamberEntranceCoverLaw n k)
@@ -203,20 +203,21 @@ theorem brownianChamberEntranceCoverContinuousLaw_window (n : ℕ)
       _ = d - b := tsub_add_tsub_cancel had (hba.trans hab)
   let R : (Fin n → C(brownianChamberEntranceCover k, ℝ)) →
       Fin n → C(Set.Icc (0 : ℝ) (q : ℝ), ℝ) := fun X i =>
-    (X i).comp ⟨fun t => ⟨⟨⟨(a : ℝ) + t.1, add_nonneg a.2 t.2.1⟩,
-        by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) < a by exact_mod_cast ha) t.2.1)⟩,
+    (X i).comp ⟨fun t => ⟨⟨⟨(a : ℝ) + t.val, add_nonneg a.val_nonneg t.property.1⟩,
+        by exact_mod_cast (add_pos_of_pos_of_nonneg (show (0 : ℝ) <
+             a by exact_mod_cast ha) t.property.1)⟩,
       ⟨by
-        change (1 : ℝ) / (k + 1) ≤ (a : ℝ) + t.1
+        change (1 : ℝ) / (k + 1) ≤ (a : ℝ) + t.val
         have hb : (1 : ℝ) / (k + 1) ≤ (a : ℝ) := by
           simpa [b, brownianChamberEntranceCoverStart] using (show (b : ℝ) ≤ a by exact_mod_cast
             hba)
-        linarith [t.2.1],
+        linarith [t.property.1],
        by
-        change (a : ℝ) + t.1 ≤ (k + 1 : ℝ)
+        change (a : ℝ) + t.val ≤ (k + 1 : ℝ)
         have hd' : (a : ℝ) + (q : ℝ) ≤ (k + 1 : ℝ) := by
           simpa [d, brownianChamberEntranceCoverEnd] using (show ((a + q : ℝ≥0) : ℝ) ≤ d by
             exact_mod_cast had)
-        linarith [t.2.2]⟩⟩, by fun_prop⟩
+        linarith [t.property.2]⟩⟩, by fun_prop⟩
   let : CompactSpace (brownianChamberEntranceCover k) :=
     isCompact_iff_compactSpace.mp (isCompact_brownianChamberEntranceCover k)
   have hR : Measurable R := by
@@ -228,13 +229,13 @@ theorem brownianChamberEntranceCoverContinuousLaw_window (n : ℕ)
     exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   let G : (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) →
       Fin n → C(brownianChamberEntranceCover k, ℝ) :=
-    fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩
+    fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩
   have hG : Measurable G := by
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
-    exact (ContinuousMap.measurable_eval t.1).comp (measurable_pi_apply i)
+    exact (ContinuousMap.measurable_eval t.val).comp (measurable_pi_apply i)
   have hRG : R ∘ G = brownianChamberEntranceGlobalRestrict a q ha := by
     funext X i
     ext t
@@ -252,7 +253,7 @@ theorem brownianChamberEntranceCoverContinuousLaw_window (n : ℕ)
       ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     apply congrArg (X i)
     apply Subtype.ext
-    change (a : ℝ) + t.1 - (b : ℝ) = (s : ℝ) + t.1
+    change (a : ℝ) + t.val - (b : ℝ) = (s : ℝ) + t.val
     rw [show (s : ℝ) = (a : ℝ) - (b : ℝ) from NNReal.coe_sub hba]
     ring
   rw [← hRG, ← Measure.map_map hR hG, hP k]
@@ -279,7 +280,7 @@ theorem brownianChamberEntranceContinuousLaw_unique {n : ℕ}
   -- Translating a relative cover window recovers its literal restriction.
   have hmaps : brownianChamberEntranceCoverTranslate (n := n) k ∘
       brownianChamberEntranceGlobalRestrict a q ha =
-      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtype_val⟩ :
+      (fun X i => (X i).comp ⟨Subtype.val, continuous_subtypeVal⟩ :
         (Fin n → C({t : ℝ≥0 // 0 < t}, ℝ)) →
           Fin n → C(brownianChamberEntranceCover k, ℝ)) := by
     funext X i
@@ -288,8 +289,8 @@ theorem brownianChamberEntranceContinuousLaw_unique {n : ℕ}
       brownianChamberEntranceGlobalRestrict, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     apply congrArg (X i)
     apply Subtype.ext
-    apply Subtype.ext
-    change (a : ℝ) + ((t.1.1 : ℝ) - (a : ℝ)) = (t.1.1 : ℝ)
+    apply NNReal.eq
+    change (a : ℝ) + ((t.val.val : ℝ) - (a : ℝ)) = (t.val.val : ℝ)
     ring
   have hm := congrArg (Measure.map (brownianChamberEntranceCoverTranslate (n := n) k)) (h a q ha)
   rw [Measure.map_map (measurable_brownianChamberEntranceCoverTranslate k)
@@ -349,12 +350,12 @@ theorem brownianChamberEntranceContinuousLaw_ordered {n : ℕ}
   have hkt := interior_subset hk
   let a := brownianChamberEntranceCoverStart k
   let d := brownianChamberEntranceCoverEnd k
-  have hat : (a : ℝ) ≤ (t.1 : ℝ) := by
+  have hat : (a : ℝ) ≤ (t.val : ℝ) := by
     simpa [a, brownianChamberEntranceCoverStart] using hkt.1
-  have htd : (t.1 : ℝ) ≤ d := by
+  have htd : (t.val : ℝ) ≤ d := by
     simpa [d, brownianChamberEntranceCoverEnd] using hkt.2
   let u : Set.Icc (0 : ℝ) ((d - a : ℝ≥0) : ℝ) :=
-    ⟨(t.1 : ℝ) - a, sub_nonneg.mpr hat, by
+    ⟨(t.val : ℝ) - a, sub_nonneg.mpr hat, by
       rw [NNReal.coe_sub (brownianChamberEntranceCoverStart_le_end k)]
       linarith⟩
   have h := hX k u
@@ -364,8 +365,8 @@ theorem brownianChamberEntranceContinuousLaw_ordered {n : ℕ}
     change X i _ = X i t
     apply congrArg (X i)
     apply Subtype.ext
-    apply Subtype.ext
-    change (a : ℝ) + ((t.1 : ℝ) - a) = (t.1 : ℝ)
+    apply NNReal.eq
+    change (a : ℝ) + ((t.val : ℝ) - a) = (t.val : ℝ)
     ring
   change StrictMono (fun i => brownianChamberEntranceGlobalRestrict a (d - a)
     (brownianChamberEntranceCoverStart_pos k) X i u) at h

@@ -34,7 +34,7 @@ reduce a positive directed family to finitely many coordinates. -/
 def gaoMinimalDominators (ξ γ : Ordinal.{u})
     (b : C(GaoCompactSpace ξ, ℝ)) : Set (GaoIndex ξ) :=
   {μ | μ ∈ gaoDominators ξ γ b ∧
-    ∀ η ∈ gaoDominators ξ γ b, cnfExtensionLE η.1 μ.1 → η = μ}
+    ∀ η ∈ gaoDominators ξ γ b, cnfExtensionLE η.val μ.val → η = μ}
 
 /-- Extracts a coordinate projection dominating a positive Gao-stage element;
 this starts the finite-minimal-dominator reduction. -/
@@ -51,17 +51,17 @@ dominating coordinates by a finite canonical family. -/
 theorem gaoDominator_above_minimal
     (ξ γ : Ordinal.{u}) {b : C(GaoCompactSpace ξ, ℝ)}
     {ζ : GaoIndex ξ} (hζ : ζ ∈ gaoDominators ξ γ b) :
-    ∃ μ ∈ gaoMinimalDominators ξ γ b, cnfExtensionLE μ.1 ζ.1 := by
+    ∃ μ ∈ gaoMinimalDominators ξ γ b, cnfExtensionLE μ.val ζ.val := by
   classical
   let P : GaoIndex ξ → Prop := fun η ↦
-    η ∈ gaoDominators ξ γ b ∧ cnfExtensionLE η.1 ζ.1
+    η ∈ gaoDominators ξ γ b ∧ cnfExtensionLE η.val ζ.val
   obtain ⟨μ, hμP, hμmin⟩ := exists_minimalFor_of_wellFoundedLT P
-    (fun η : GaoIndex ξ ↦ η.1) ⟨ζ, hζ, Or.inl rfl⟩
+    (fun η : GaoIndex ξ ↦ η.val) ⟨ζ, hζ, Or.inl rfl⟩
   refine ⟨μ, ⟨hμP.1, ?_⟩, hμP.2⟩
   intro η hη hημ
   have hηP : P η := ⟨hη,
     cnfExtensionLE_partialOrder_and_subrelation.1.trans
-      η.1 μ.1 ζ.1 hημ hμP.2⟩
+      η.val μ.val ζ.val hημ hμP.2⟩
   have hηleμ := cnfExtensionLE_partialOrder_and_subrelation.2 hημ
   exact Subtype.ext (le_antisymm hηleμ (hμmin hηP hηleμ))
 
@@ -70,7 +70,7 @@ incomparable-projection infimum theorem. -/
 theorem gaoMinimalDominators_pairwise
     (ξ γ : Ordinal.{u}) (b : C(GaoCompactSpace ξ, ℝ)) :
     (gaoMinimalDominators ξ γ b).Pairwise
-      (fun μ ν ↦ ¬ cnfExtensionLE μ.1 ν.1) := by
+      (fun μ ν ↦ ¬ cnfExtensionLE μ.val ν.val) := by
   intro μ hμ ν hν hne hμν
   exact hne (hν.2 μ hμ.1 hμν)
 
@@ -98,8 +98,8 @@ family; this is the main input to the forward adherence inclusion. -/
 theorem directedPositive_gaoStage_dominated
     (ξ γ : Ordinal.{u}) {z : C(GaoCompactSpace ξ, ℝ)}
     (hz : z ∈ directedPositiveAdherence (GaoStageSet ξ γ)) :
-    ∃ α : GaoIndex ξ, α.1 ≤ Ordinal.omega0 ^ ξ ∧
-      leastCNFExponent α.1 ≤ γ ∧ z ≤ ordinalProjection ξ α := by
+    ∃ α : GaoIndex ξ, α.val ≤ Ordinal.omega0 ^ ξ ∧
+      leastCNFExponent α.val ≤ γ ∧ z ≤ ordinalProjection ξ α := by
   classical
   rcases hz with ⟨hz0, B, hBstage, hBne, hBdir, hBlub⟩
   by_cases hzero : z = 0
@@ -107,7 +107,7 @@ theorem directedPositive_gaoStage_dominated
     refine ⟨α, by simp [α], by simp [α, leastCNFExponent], ?_⟩
     rw [hzero]
     intro x
-    simp only [ordinalProjection]
+    change (0 : ℝ) ≤ if x.val α then 1 else 0
     split_ifs <;> norm_num
   have hbne : ∃ b ∈ B, b ≠ 0 := by
     by_contra h
@@ -131,12 +131,12 @@ theorem directedPositive_gaoStage_dominated
   let : IsDirectedOrder B := hBdir.isDirectedOrder
   let b₀B : B := ⟨b₀, hb₀B⟩
   let D : M → Set B := fun μ ↦
-    {b | b₀ ≤ b.1 ∧ ∃ ζ ∈ gaoDominators ξ γ b.1,
-      cnfExtensionLE μ.1.1 ζ.1}
-  have hcover : ∀ b : B, b₀ ≤ b.1 → ∃ μ : M, b ∈ D μ := by
+    {b | b₀ ≤ b.val ∧ ∃ ζ ∈ gaoDominators ξ γ b.val,
+      cnfExtensionLE μ.val.val ζ.val}
+  have hcover : ∀ b : B, b₀ ≤ b.val → ∃ μ : M, b ∈ D μ := by
     intro b hb₀b
-    have hb0 : 0 ≤ b.1 := (hBstage b.2).2
-    obtain ⟨ζ, hζ⟩ := gaoDominators_nonempty ξ γ hb0 (hBstage b.2).1
+    have hb0 : 0 ≤ b.val := (hBstage b.property).2
+    obtain ⟨ζ, hζ⟩ := gaoDominators_nonempty ξ γ hb0 (hBstage b.property).1
     have hζ₀ : ζ ∈ gaoDominators ξ γ b₀ := ⟨hζ.1, hb₀b.trans hζ.2⟩
     obtain ⟨μ, hμ, hμζ⟩ := gaoDominator_above_minimal ξ γ hζ₀
     exact ⟨⟨μ, hμ⟩, hb₀b, ζ, hζ, hμζ⟩
@@ -157,27 +157,27 @@ theorem directedPositive_gaoStage_dominated
   have hDne : (D μ).Nonempty := by
     obtain ⟨c, hcD, _⟩ := hμcofinal b₀B
     exact ⟨c, hcD⟩
-  let ζfun : D μ → GaoIndex ξ := fun b ↦ Classical.choose b.2.2
+  let ζfun : D μ → GaoIndex ξ := fun b ↦ Classical.choose b.property.2
   have hζfun : ∀ b : D μ,
-      ζfun b ∈ gaoDominators ξ γ b.1.1 ∧
-        cnfExtensionLE μ.1.1 (ζfun b).1 := fun b ↦
-    ⟨Classical.choose_spec b.2.2 |>.1,
-      Classical.choose_spec b.2.2 |>.2⟩
+      ζfun b ∈ gaoDominators ξ γ b.val.val ∧
+        cnfExtensionLE μ.val.val (ζfun b).val := fun b ↦
+    ⟨Classical.choose_spec b.property.2 |>.1,
+      Classical.choose_spec b.property.2 |>.2⟩
   let Z : Set (GaoIndex ξ) := Set.range ζfun
   have hZne : Z.Nonempty := by
     obtain ⟨b, hb⟩ := hDne
     exact ⟨ζfun ⟨b, hb⟩, ⟨⟨b, hb⟩, rfl⟩⟩
   have hZchain : ∀ ⦃ζ⦄, ζ ∈ Z → ∀ ⦃ζ'⦄, ζ' ∈ Z →
-      cnfExtensionLE ζ.1 ζ'.1 ∨ cnfExtensionLE ζ'.1 ζ.1 := by
+      cnfExtensionLE ζ.val ζ'.val ∨ cnfExtensionLE ζ'.val ζ.val := by
     rintro _ ⟨b, rfl⟩ _ ⟨c, rfl⟩
-    exact cnfExtensionLE_linear_above μ.1.1 (hζfun b).2 (hζfun c).2
-  let a : Ordinal.{u} := sSup ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z)
-  have hvalsne : ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z).Nonempty := hZne.image _
-  have hvalsBdd : BddAbove ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z) := by
+    exact cnfExtensionLE_linear_above μ.val.val (hζfun b).2 (hζfun c).2
+  let a : Ordinal.{u} := sSup ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z)
+  have hvalsne : ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z).Nonempty := hZne.image _
+  have hvalsBdd : BddAbove ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z) := by
     refine ⟨Ordinal.omega0 ^ ξ, ?_⟩
     rintro _ ⟨_, ⟨b, rfl⟩, rfl⟩
     exact (hζfun b).1.1.1
-  have haLUB : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z) a :=
+  have haLUB : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z) a :=
     isLUB_csSup hvalsne hvalsBdd
   have hale : a ≤ Ordinal.omega0 ^ ξ := by
     apply haLUB.2
@@ -192,10 +192,10 @@ theorem directedPositive_gaoStage_dominated
     obtain ⟨c, hcD, hbc⟩ := hμcofinal ⟨b, hbB⟩
     let cD : D μ := ⟨c, hcD⟩
     calc
-      b ≤ c.1 := hbc
+      b ≤ c.val := hbc
       _ ≤ ordinalProjection ξ (ζfun cD) := (hζfun cD).1.2
       _ ≤ ordinalProjection ξ α := hprojLUB.1 ⟨ζfun cD, ⟨cD, rfl⟩, rfl⟩)
-  have hleast : leastCNFExponent α.1 ≤ γ := by
+  have hleast : leastCNFExponent α.val ≤ γ := by
     apply leastCNFExponent_chain_lub_le ξ γ Z α hZne hZchain haLUB
     rintro _ ⟨b, rfl⟩
     exact (hζfun b).1.1.2
@@ -366,28 +366,28 @@ theorem cnfValue_add_singleton_below
 converge to a prescribed next-stage projection. -/
 theorem gaoIndex_approximation
     (ξ γ : Ordinal.{u}) (hγ : γ ≠ 0) (ζ : GaoIndex ξ)
-    (hζbound : ζ.1 ≤ Ordinal.omega0 ^ ξ)
-    (hζleast : leastCNFExponent ζ.1 = γ) :
+    (hζbound : ζ.val ≤ Ordinal.omega0 ^ ξ)
+    (hζleast : leastCNFExponent ζ.val = γ) :
     ∃ Z : Set (GaoIndex ξ), Z.Nonempty ∧
       (∀ η ∈ Z, η ∈ GaoStageIndices ξ γ) ∧
       (∀ ⦃η⦄, η ∈ Z → ∀ ⦃η'⦄, η' ∈ Z →
-        cnfExtensionLE η.1 η'.1 ∨ cnfExtensionLE η'.1 η.1) ∧
-      IsLUB ((fun η : GaoIndex ξ ↦ η.1) '' Z) ζ.1 := by
+        cnfExtensionLE η.val η'.val ∨ cnfExtensionLE η'.val η.val) ∧
+      IsLUB ((fun η : GaoIndex ξ ↦ η.val) '' Z) ζ.val := by
   classical
-  have hζ0 : ζ.1 ≠ 0 := by
+  have hζ0 : ζ.val ≠ 0 := by
     intro hzero
     have : γ = 0 := by
       rw [← hζleast, hzero]
       simp [leastCNFExponent]
     exact hγ this
-  let pre := (Ordinal.CNF Ordinal.omega0 ζ.1).dropLast
-  have hcnfne : Ordinal.CNF Ordinal.omega0 ζ.1 ≠ [] := by
+  let pre := (Ordinal.CNF Ordinal.omega0 ζ.val).dropLast
+  have hcnfne : Ordinal.CNF Ordinal.omega0 ζ.val ≠ [] := by
     intro h
-    have hfold := Ordinal.CNF.foldr Ordinal.omega0 ζ.1
+    have hfold := Ordinal.CNF.foldr Ordinal.omega0 ζ.val
     rw [h] at hfold
     exact hζ0 hfold.symm
-  let p := (Ordinal.CNF Ordinal.omega0 ζ.1).getLast hcnfne
-  have hpcnf : Ordinal.CNF Ordinal.omega0 ζ.1 = pre ++ [p] := by
+  let p := (Ordinal.CNF Ordinal.omega0 ζ.val).getLast hcnfne
+  have hpcnf : Ordinal.CNF Ordinal.omega0 ζ.val = pre ++ [p] := by
     simpa only [pre, p] using (List.dropLast_append_getLast hcnfne).symm
   have hpγ : p.1 = γ := by
     have := hζleast
@@ -397,7 +397,7 @@ theorem gaoIndex_approximation
     simpa using this
   let c := p.2
   have hpeq : p = (γ, c) := Prod.ext hpγ rfl
-  have hζcnf : Ordinal.CNF Ordinal.omega0 ζ.1 = pre ++ [(γ, c)] := by
+  have hζcnf : Ordinal.CNF Ordinal.omega0 ζ.val = pre ++ [(γ, c)] := by
     rw [hpcnf, hpeq]
   have hcpos : 0 < c := by
     apply Ordinal.CNF.snd_pos (x := (γ, c))
@@ -412,8 +412,8 @@ theorem gaoIndex_approximation
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hmpos)
   let ρ : Ordinal.{u} := cnfValue pre
   let base : Ordinal.{u} := ρ + Ordinal.omega0 ^ γ * (n : Ordinal)
-  have hζeq : ζ.1 = base + Ordinal.omega0 ^ γ := by
-    rw [← Ordinal.CNF.foldr Ordinal.omega0 ζ.1, hζcnf, hm]
+  have hζeq : ζ.val = base + Ordinal.omega0 ^ γ := by
+    rw [← Ordinal.CNF.foldr Ordinal.omega0 ζ.val, hζcnf, hm]
     change cnfValue (pre ++ [(γ, ((n + 1 : ℕ) : Ordinal))]) =
       base + Ordinal.omega0 ^ γ
     rw [cnfValue_append]
@@ -434,20 +434,20 @@ theorem gaoIndex_approximation
     simpa using Ordinal.CNF.opow_mul_add (b := Ordinal.omega0)
       (e := 0) (x := 1) (y := 0) Ordinal.one_lt_omega0 one_ne_zero
       Ordinal.one_lt_omega0 (Ordinal.opow_pos 0 Ordinal.omega0_pos)
-  let ηval : Q → Ordinal.{u} := fun q ↦ base + q.1
-  have hηlt : ∀ q : Q, ηval q < ζ.1 := by
+  let ηval : Q → Ordinal.{u} := fun q ↦ base + q.val
+  have hηlt : ∀ q : Q, ηval q < ζ.val := by
     intro q
-    obtain ⟨δ, d, hqcnf, hqpow⟩ := q.2
+    obtain ⟨δ, d, hqcnf, hqpow⟩ := q.property
     rw [hζeq]
     exact (add_lt_add_iff_left base).2 hqpow
   let η : Q → GaoIndex ξ := fun q ↦
     ⟨ηval q, (hηlt q).le.trans hζbound |>.trans le_self_add⟩
   have hpreSorted : (pre.map Prod.fst).Pairwise (fun x y ↦ y < x) := by
-    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 ζ.1).pairwise
+    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 ζ.val).pairwise
     rw [hζcnf, List.map_append, List.pairwise_append] at h
     exact h.1
   have hpreAbove : ∀ x ∈ pre, γ < x.1 := by
-    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 ζ.1).pairwise
+    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 ζ.val).pairwise
     rw [hζcnf, List.map_append, List.pairwise_append] at h
     intro x hx
     exact h.2.2 x.1 (by exact List.mem_map.mpr ⟨x, hx, rfl⟩)
@@ -461,12 +461,12 @@ theorem gaoIndex_approximation
       rw [hζcnf]
       exact List.mem_append_left _ hx)
   have hηcnf : ∀ q : Q, ∃ δ d,
-      Ordinal.CNF Ordinal.omega0 q.1 = [(δ, d)] ∧ δ < γ ∧
-      Ordinal.CNF Ordinal.omega0 (η q).1 =
+      Ordinal.CNF Ordinal.omega0 q.val = [(δ, d)] ∧ δ < γ ∧
+      Ordinal.CNF Ordinal.omega0 (η q).val =
         if n = 0 then pre ++ [(δ, d)]
         else pre ++ (γ, (n : Ordinal)) :: [(δ, d)] := by
     intro q
-    exact cnfValue_add_singleton_below pre γ n hpreSorted hpreAbove hprePos hpreLt q.1 q.2
+    exact cnfValue_add_singleton_below pre γ n hpreSorted hpreAbove hprePos hpreLt q.val q.property
   have hηstage : ∀ q : Q, η q ∈ GaoStageIndices ξ γ := by
     intro q
     obtain ⟨δ, d, hqcnf, hδγ, hcnf⟩ := hηcnf q
@@ -479,8 +479,8 @@ theorem gaoIndex_approximation
   have hZstage : ∀ η' ∈ Z, η' ∈ GaoStageIndices ξ γ := by
     rintro _ ⟨q, rfl⟩
     exact hηstage q
-  have hηchainLT : ∀ q r : Q, q.1 < r.1 →
-      cnfExtensionLT (η q).1 (η r).1 := by
+  have hηchainLT : ∀ q r : Q, q.val < r.val →
+      cnfExtensionLT (η q).val (η r).val := by
     intro q r hqr
     obtain ⟨δ, d, hqcnf, hδγ, hqηcnf⟩ := hηcnf q
     obtain ⟨ε, e, hrcnf, hεγ, hrηcnf⟩ := hηcnf r
@@ -512,24 +512,24 @@ theorem gaoIndex_approximation
         · exact Or.inr ⟨hexp, Or.inr ⟨γ, (n : Ordinal), by
             simp [common], hεγ⟩⟩
   have hZchain : ∀ ⦃η₁⦄, η₁ ∈ Z → ∀ ⦃η₂⦄, η₂ ∈ Z →
-      cnfExtensionLE η₁.1 η₂.1 ∨ cnfExtensionLE η₂.1 η₁.1 := by
+      cnfExtensionLE η₁.val η₂.val ∨ cnfExtensionLE η₂.val η₁.val := by
     rintro _ ⟨q, rfl⟩ _ ⟨r, rfl⟩
-    rcases lt_trichotomy q.1 r.1 with hlt | heq | hgt
+    rcases lt_trichotomy q.val r.val with hlt | heq | hgt
     · exact Or.inl (Or.inr (hηchainLT q r hlt))
     · have hsub : q = r := Subtype.ext heq
       subst r
       exact Or.inl (Or.inl rfl)
     · exact Or.inr (Or.inr (hηchainLT r q hgt))
-  have hvalLUB : IsLUB ((fun η' : GaoIndex ξ ↦ η'.1) '' Z) ζ.1 := by
+  have hvalLUB : IsLUB ((fun η' : GaoIndex ξ ↦ η'.val) '' Z) ζ.val := by
     have hmap := (Ordinal.isNormal_add_right base).leftOrdContinuous hQne
       (singletonCNFBelow_isLUB γ hγ)
     rw [hζeq]
-    have hsets : ((fun η' : GaoIndex ξ ↦ η'.1) '' Z) =
+    have hsets : ((fun η' : GaoIndex ξ ↦ η'.val) '' Z) =
         (fun q : Ordinal.{u} ↦ base + q) '' Q := by
       ext x
       constructor
       · rintro ⟨_, ⟨q, rfl⟩, rfl⟩
-        exact ⟨q.1, q.2, rfl⟩
+        exact ⟨q.val, q.property, rfl⟩
       · rintro ⟨q, hq, rfl⟩
         exact ⟨η ⟨q, hq⟩, ⟨⟨q, hq⟩, rfl⟩, rfl⟩
     rw [hsets]
@@ -544,23 +544,23 @@ theorem gaoStage_succ_subset_orderAdherence
   classical
   intro f hf
   obtain ⟨ζ, hζstage, hfζ⟩ := hf
-  by_cases hleast : leastCNFExponent ζ.1 < γ
+  by_cases hleast : leastCNFExponent ζ.val < γ
   · exact subset_orderAdherence (GaoStageSet ξ γ)
       ⟨ζ, ⟨hζstage.1, hleast⟩, hfζ⟩
-  have hleastLe : leastCNFExponent ζ.1 ≤ γ := by
+  have hleastLe : leastCNFExponent ζ.val ≤ γ := by
     rw [← Order.succ_eq_add_one] at hζstage
     exact Order.lt_succ_iff.mp hζstage.2
-  have hleastEq : leastCNFExponent ζ.1 = γ :=
+  have hleastEq : leastCNFExponent ζ.val = γ :=
     le_antisymm hleastLe (le_of_not_gt hleast)
   obtain ⟨Z, hZne, hZstage, hZchain, hvalLUB⟩ :=
     gaoIndex_approximation ξ γ hγ ζ hζstage.1 hleastEq
   have hprojLUB := ordinalProjection_chain_iSup ξ Z ζ hZne hZchain hvalLUB
   let : Nonempty Z := hZne.to_subtype
-  let p : Z → C(GaoCompactSpace ξ, ℝ) := fun η ↦ ordinalProjection ξ η.1
+  let p : Z → C(GaoCompactSpace ξ, ℝ) := fun η ↦ ordinalProjection ξ η.val
   have hpmono : Monotone p := by
     intro η θ hηθ
-    apply (ordinalProjection_le_iff ξ η.1 θ.1).2
-    rcases hZchain η.2 θ.2 with h | h
+    apply (ordinalProjection_le_iff ξ η.val θ.val).2
+    rcases hZchain η.property θ.property with h | h
     · exact h
     · have hOrd := cnfExtensionLE_partialOrder_and_subrelation.2 h
       exact Or.inl (le_antisymm hηθ hOrd)
@@ -569,7 +569,7 @@ theorem gaoStage_succ_subset_orderAdherence
       ext g
       constructor
       · rintro ⟨η, rfl⟩
-        exact ⟨η.1, η.2, rfl⟩
+        exact ⟨η.val, η.property, rfl⟩
       · rintro ⟨η, hηZ, rfl⟩
         exact ⟨⟨η, hηZ⟩, rfl⟩
     rw [hsets]
@@ -578,16 +578,16 @@ theorem gaoStage_succ_subset_orderAdherence
     refine ⟨Z, inferInstance, inferInstance, inferInstance, p, ?_,
       orderConvergesTo_of_monotone_isLUB hpmono hpLUB⟩
     intro η
-    refine ⟨η.1, hZstage η.1 η.2, ?_⟩
-    have hnonneg : 0 ≤ ordinalProjection ξ η.1 := by
+    refine ⟨η.val, hZstage η.val η.property, ?_⟩
+    have hnonneg : 0 ≤ ordinalProjection ξ η.val := by
       intro x
-      simp only [ordinalProjection]
+      change (0 : ℝ) ≤ if x.val η.val then 1 else 0
       split_ifs <;> norm_num
     rw [abs_of_nonneg hnonneg]
   apply isSolid_orderAdherence (isSolid_gaoStageSet ξ γ) hprojAdh
   have hnonneg : 0 ≤ ordinalProjection ξ ζ := by
     intro x
-    simp only [ordinalProjection]
+    change (0 : ℝ) ≤ if x.val ζ then 1 else 0
     split_ifs <;> norm_num
   simpa only [abs_of_nonneg hnonneg] using hfζ
 
@@ -626,9 +626,9 @@ theorem gao_orderAdherence_stage_formula
       constructor
       · intro hf
         rcases Set.mem_iUnion.mp hf with ⟨η, hfη⟩
-        obtain ⟨δ, hδη⟩ := Ordinal.mem_range_lift_of_le η.2.le
+        obtain ⟨δ, hδη⟩ := Ordinal.mem_range_lift_of_le η.property.le
         have hδβ : δ < β := by
-          have h := η.2
+          have h := η.property
           rw [← hδη] at h
           exact Ordinal.lift_lt.mp h
         have hδξ : δ ≤ ξ := hδβ.le.trans hβξ
@@ -659,12 +659,12 @@ theorem ordinalProjection_strict_stage
     Ordinal.opow_le_opow_right Ordinal.omega0_pos hγ
   let ζ : GaoIndex ξ := ⟨Ordinal.omega0 ^ γ,
     hpow.trans le_self_add⟩
-  have hcnf : Ordinal.CNF Ordinal.omega0 ζ.1 = [(γ, 1)] := by
+  have hcnf : Ordinal.CNF Ordinal.omega0 ζ.val = [(γ, 1)] := by
     dsimp [ζ]
     simpa using Ordinal.CNF.opow_mul_add (b := Ordinal.omega0)
       (e := γ) (x := 1) (y := 0) Ordinal.one_lt_omega0 one_ne_zero
       Ordinal.one_lt_omega0 (Ordinal.opow_pos γ Ordinal.omega0_pos)
-  have hleast : leastCNFExponent ζ.1 = γ := by
+  have hleast : leastCNFExponent ζ.val = γ := by
     simp [leastCNFExponent, hcnf]
   refine ⟨ζ, ?_, ?_⟩
   · refine ⟨ζ, ⟨hpow, ?_⟩, ?_⟩
@@ -673,18 +673,18 @@ theorem ordinalProjection_strict_stage
       exact ⟨0, zero_lt_one, by simp⟩
     · have hnonneg : 0 ≤ ordinalProjection ξ ζ := by
         intro x
-        simp only [ordinalProjection]
+        change (0 : ℝ) ≤ if x.val ζ then 1 else 0
         split_ifs <;> norm_num
       rw [abs_of_nonneg hnonneg]
   · rintro ⟨η, hη, hdom⟩
     have hnonneg : 0 ≤ ordinalProjection ξ ζ := by
       intro x
-      simp only [ordinalProjection]
+      change (0 : ℝ) ≤ if x.val ζ then 1 else 0
       split_ifs <;> norm_num
     rw [abs_of_nonneg hnonneg] at hdom
     have hrel := (ordinalProjection_le_iff ξ ζ η).mp hdom
     rcases hrel with heq | hrel
-    · have : leastCNFExponent η.1 = γ := by
+    · have : leastCNFExponent η.val = γ := by
         rw [← heq]
         exact hleast
       exact (lt_irrefl γ) (by simpa only [this] using hη.2)
@@ -702,7 +702,7 @@ theorem ordinalProjection_strict_stage
             rcases hstep with ⟨rfl, _⟩ | ⟨hγδ, _⟩
             · exact le_rfl
             · exact hγδ.le
-          have hleastη : leastCNFExponent η.1 = δ := by
+          have hleastη : leastCNFExponent η.val = δ := by
             simp [leastCNFExponent, hηcnf]
           exact (not_lt_of_ge (hleastη.symm ▸ hγδ)) hη.2
       | cons p pre =>

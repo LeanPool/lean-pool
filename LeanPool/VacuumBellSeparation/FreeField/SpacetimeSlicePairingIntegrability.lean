@@ -26,7 +26,7 @@ open scoped ComplexConjugate
 theorem exists_spacetimeEvolvedFourier_timeSupport (m : ℝ) (F : RealTestFunction) :
     ∃ T : ℝ, 0 < T ∧ ∀ t ∉ Icc (-T) T, ∀ p,
       spacetimeEvolvedFourier m F t p = 0 := by
-  obtain ⟨T, hT, hs⟩ := (F.2.2.image continuous_fst).isBounded.subset_closedBall_lt 0 (0 : ℝ)
+  obtain ⟨T, hT, hs⟩ := (F.property.2.image continuous_fst).isBounded.subset_closedBall_lt 0 (0 : ℝ)
   refine ⟨T, hT, ?_⟩
   intro t ht p
   have hz : spacetimeSpatialSlice F t = 0 := by

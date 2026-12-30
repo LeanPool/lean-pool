@@ -37,7 +37,7 @@ private theorem edge {u : Set X} (hu : IsSimplyConnected u)
   }
   apply Path.Homotopic.Quotient.eq.mpr
   exact (SimplyConnectedSpace.paths_homotopic (lift p hp) (lift q hq)).map ⟨_,
-    continuous_subtype_val⟩
+    continuous_subtypeVal⟩
 
 private def Short {b : X} (s : ∀ x, Path b x) {x y : X} (p : Path x y) : Prop :=
   (mk (s x)).trans (mk p) = mk (s y)
@@ -160,7 +160,7 @@ public theorem sphere_simplyConnected (hd : 3 ≤ Module.finrank ℝ E) :
       · rintro ⟨m,t⟩
         exact ⟨⟨x,m⟩,fun k ↦ t (congrArg Subtype.val k),rfl⟩
     rw [← eq]
-    exact pc.image continuous_subtype_val
+    exact pc.image continuous_subtypeVal
   · exact eq_univ_of_forall fun x ↦ (em (x = p)).elim
       (fun hx ↦ Or.inr (hx.symm ▸ hpq)) Or.inl
 

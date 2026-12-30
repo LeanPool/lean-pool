@@ -588,7 +588,7 @@ def QuietSource.finer (D : OCData) (Dm m : ℕ) (src : QuietSource) (n : ℕ) : 
 open scoped Classical in
 /-- The time-independent transition from the labels of `q` to those of `p`. -/
 def renewalTransition (D : OCData) (m : ℕ) (p q : OddSlot) (Y : Vec 2) : Vec 2 :=
-  D.flowOf (m - 1) (D.slotAnchor m p.1) Y (D.slotAnchor m q.1)
+  D.flowOf (m - 1) (D.slotAnchor m p.val) Y (D.slotAnchor m q.val)
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
@@ -601,9 +601,9 @@ structure QuietPresentation (G : GenStage D hr Dm b j₀) where
   represents : ∀ p (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u)
       d (I : DerivativeWord2 (d - 1)) t Y z, 2 ≤ d →
     G.fam.flux p c v u γ d I t Y z =
-      if IsAdmissibleChain D b j₀ G.level p.1 (c.1.recenter D (D.eps (G.level - 1) • Y)) then
-        (source v u γ).array D Dm b j₀ G.level p.1 t
-          (c.1.recenter D (D.eps (G.level - 1) • Y)) z d I
+      if IsAdmissibleChain D b j₀ G.level p.val (c.val.recenter D (D.eps (G.level - 1) • Y)) then
+        (source v u γ).array D Dm b j₀ G.level p.val t
+          (c.val.recenter D (D.eps (G.level - 1) • Y)) z d I
       else 0
 
 open scoped Classical in
@@ -611,26 +611,26 @@ open scoped Classical in
 The contexts, including all their earlier parameters, are fixed. -/
 def QuietPhaseBlind (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (U : Set ℝ) : Prop :=
   ∀ v u (γ : G.fam.Γ v u) p (ch : StageCtx D b j₀ G.level p) t,
-    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
     ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
     ∀ n ∈ (P.source v u γ).degrees, ∀ z z' : Vec 2, ∀ f : Vec 2 → ℝ,
-      (P.source v u γ).finer D Dm G.level n k t (ch.1.appendChild D k t z) f =ᶠ[𝓝 0]
-        (P.source v u γ).finer D Dm G.level n k t (ch.1.appendChild D k t z') f
+      (P.source v u γ).finer D Dm G.level n k t (ch.val.appendChild D k t z) f =ᶠ[𝓝 0]
+        (P.source v u γ).finer D Dm G.level n k t (ch.val.appendChild D k t z') f
 
 open scoped Classical in
 /-- QC2: the actual child in the two renewal descriptions gives the same finer operator germ.
 The fast variable is fixed; it is never passed through the slow transition. -/
 def QuietReanchors (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (U : Set ℝ) : Prop :=
   ∀ v u (γ : G.fam.Γ v u) (p q : OddSlot), p ≠ q → ∀ t,
-    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-    t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1 →
+    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+    t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val →
     ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
     ∀ n ∈ (P.source v u γ).degrees, ∀ Y z : Vec 2, ∀ f : Vec 2 → ℝ,
       (P.source v u γ).finer D Dm G.level n k t
-        (((nativeChain G.level p.1).recenter D (renewalTransition D G.level p q Y)).appendChild
+        (((nativeChain G.level p.val).recenter D (renewalTransition D G.level p q Y)).appendChild
           D k t z) f =ᶠ[𝓝 0]
       (P.source v u γ).finer D Dm G.level n k t
-        (((nativeChain G.level q.1).recenter D Y).appendChild D k t z) f
+        (((nativeChain G.level q.val).recenter D Y).appendChild D k t z) f
 
 open scoped Classical in
 /-- The remaining source phase algebra, before a chart representative and its off-carrier
@@ -640,10 +640,10 @@ def QuietSourcePhaseStatement : Prop :=
   ∀ (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (Mtop : ℕ) (U : Set ℝ),
     1 ≤ D.Λ → IsFastProfile D.ζ → IsHistoryQuiet D Mtop G.level U → QuietPhaseBlind G P U →
     ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)), 2 ≤ d → ∀ z z' : Vec 2,
-        (P.source v u γ).array D Dm b j₀ G.level p.1 t ch.1 z d I =
-          (P.source v u γ).array D Dm b j₀ G.level p.1 t ch.1 z' d I
+        (P.source v u γ).array D Dm b j₀ G.level p.val t ch.val z d I =
+          (P.source v u γ).array D Dm b j₀ G.level p.val t ch.val z' d I
 
 open scoped Classical in
 /-- The phase-transfer layer: QC1 of the finer outputs gives phase blindness of the produced
@@ -652,7 +652,7 @@ def QuietPhaseTransferStatement : Prop :=
   ∀ (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (Mtop : ℕ) (U : Set ℝ),
     1 ≤ D.Λ → IsFastProfile D.ζ → IsHistoryQuiet D Mtop G.level U → QuietPhaseBlind G P U →
     ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (Y z z' : Vec 2),
         G.fam.flux p ch v u γ d I t Y z = G.fam.flux p ch v u γ d I t Y z'
 
@@ -663,10 +663,10 @@ def FinerHistoryInvariant (G : GenStage D hr Dm b j₀) (P : QuietPresentation G
     (Mtop : ℕ) : Prop :=
   ∀ v u (γ : G.fam.Γ v u) n, n ∈ (P.source v u γ).degrees →
     ∀ (k : OddSlot) (ch ch' : StageCtx D b j₀ (G.level + 1) k),
-      SameHistoryGeometry D Mtop (G.level + 1) k.1 ch.1 ch'.1 →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ (G.level + 1) k.1, ∀ f : Vec 2 → ℝ,
-        (P.source v u γ).finer D Dm G.level n k.1 t ch.1 f =ᶠ[𝓝 0]
-          (P.source v u γ).finer D Dm G.level n k.1 t ch'.1 f
+      SameHistoryGeometry D Mtop (G.level + 1) k.val ch.val ch'.val →
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ (G.level + 1) k.val, ∀ f : Vec 2 → ℝ,
+        (P.source v u γ).finer D Dm G.level n k.val t ch.val f =ᶠ[𝓝 0]
+          (P.source v u γ).finer D Dm G.level n k.val t ch'.val f
 
 end AVRegularity.Providers.QuietAtlas
 end
@@ -722,7 +722,7 @@ def naturalQuietTransition (G : GenStage D hr Dm b j₀) {Mtop : ℕ}
     rw [(hnat.1 q).2.2.2.2 t, (hnat.1 p).2.2.2.2 t]
     exact (Infra.Flow.flow_group_law _ (D.hΦ (G.level - 1)).vel_lipschitz
       (flow_isFlow _ (D.hΦ (G.level - 1)).vel_continuous (D.hΦ (G.level - 1)).vel_lipschitz)
-      Y (D.slotAnchor G.level q.1) (D.slotAnchor G.level p.1) t).symm
+      Y (D.slotAnchor G.level q.val) (D.slotAnchor G.level p.val) t).symm
   overlap := {tY | tY.1 ∈ ocQuietTimes D.α D.q D.Λ D.ζ G.level ∩ W ∩
     (G.fam.piece p).output ∩ (G.fam.piece q).output}
 

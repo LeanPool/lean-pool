@@ -146,15 +146,15 @@ def normalCoeffNth (D : OreDivisionDerivation B) (n : ℕ) :
     change ((normalPolyEquiv D).symm (x + y)).coeff n = _
     rw [(normalPolyEquiv D).symm.map_add, Polynomial.coeff_add]
   map_smul' b z := by
-    let p := (normalPolyEquiv D).symm z.1
+    let p := (normalPolyEquiv D).symm z.val
     have hp : p.degree ≤ (n : WithBot ℕ) := by
-      change ((normalPolyEquiv D).symm z.1).degree ≤ _
-      exact z.2
-    have hz : normalForm D p = z.1 := by
-      change (normalPolyEquiv D) p = z.1
-      exact (normalPolyEquiv D).apply_symm_apply z.1
-    change ((normalPolyEquiv D).symm (b • z.1)).coeff n =
-      b • ((normalPolyEquiv D).symm z.1).coeff n
+      change ((normalPolyEquiv D).symm z.val).degree ≤ _
+      exact z.property
+    have hz : normalForm D p = z.val := by
+      change (normalPolyEquiv D) p = z.val
+      exact (normalPolyEquiv D).apply_symm_apply z.val
+    change ((normalPolyEquiv D).symm (b • z.val)).coeff n =
+      b • ((normalPolyEquiv D).symm z.val).coeff n
     rw [← hz]
     rw [normalOre_op_smul_def, ← normalForm_C, ← normalForm_mul]
     change ((normalPolyEquiv D).symm
@@ -177,7 +177,7 @@ def leadingCoeffNth (D : OreDivisionDerivation B)
     Submodule Bᵐᵒᵖ B :=
   let J := rightIdealDegreeLE D I n
   let incl : J →ₗ[Bᵐᵒᵖ] normalDegreeLE D n :=
-    { toFun := fun z => ⟨z.1, z.2.1⟩
+    { toFun := fun z => ⟨z.val, z.property.1⟩
       map_add' := by intro x y; rfl
       map_smul' := by intro b x; rfl }
   let f : J →ₗ[Bᵐᵒᵖ] B := (normalCoeffNth D n).comp incl
@@ -193,15 +193,15 @@ lemma mem_leadingCoeffNth (D : OreDivisionDerivation B)
     change c ∈ Submodule.map _ (⊤ : Submodule Bᵐᵒᵖ (rightIdealDegreeLE D I n)) at hc
     rw [Submodule.mem_map] at hc
     rcases hc with ⟨z, hz, rfl⟩
-    let p := (normalPolyEquiv D).symm z.1
+    let p := (normalPolyEquiv D).symm z.val
     refine ⟨p, ?_, ?_, ?_⟩
-    · have hpz : normalForm D p = z.1 := by
-        change (normalPolyEquiv D) p = z.1
-        exact (normalPolyEquiv D).apply_symm_apply z.1
+    · have hpz : normalForm D p = z.val := by
+        change (normalPolyEquiv D) p = z.val
+        exact (normalPolyEquiv D).apply_symm_apply z.val
       rw [hpz]
-      simpa [rightIdealAsCoeffSubmodule] using z.2.2
-    · exact z.2.1
-    · change ((normalPolyEquiv D).symm z.1).coeff n = _
+      simpa [rightIdealAsCoeffSubmodule] using z.property.2
+    · exact z.property.1
+    · change ((normalPolyEquiv D).symm z.val).coeff n = _
       rfl
   · rintro ⟨p, hpI, hpdeg, hpc⟩
     let z : rightIdealDegreeLE D I n :=
@@ -320,7 +320,7 @@ lemma normalDegreeLE_le_window (D : OreDivisionDerivation B) (n : ℕ) :
 /-- The degree window embedded in the finite coefficient window. -/
 def normalDegreeLEToWindow (D : OreDivisionDerivation B) (n : ℕ) :
     normalDegreeLE D n →ₗ[Bᵐᵒᵖ] rightCoefficientWindow D (n + 1) where
-  toFun z := ⟨z.1, normalDegreeLE_le_window D n z.2⟩
+  toFun z := ⟨z.val, normalDegreeLE_le_window D n z.property⟩
   map_add' x y := by rfl
   map_smul' b x := by rfl
 
@@ -329,7 +329,7 @@ def normalDegreeIncl (D : OreDivisionDerivation B) (n : ℕ)
     (J : Submodule Bᵐᵒᵖ (NormalOre D))
     (hJ : J ≤ normalDegreeLE D n) :
     J →ₗ[Bᵐᵒᵖ] normalDegreeLE D n where
-  toFun z := ⟨z.1, hJ z.2⟩
+  toFun z := ⟨z.val, hJ z.property⟩
   map_add' x y := by rfl
   map_smul' b x := by rfl
 

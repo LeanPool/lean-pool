@@ -654,7 +654,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
               left_inv := fun x ↦ Subtype.ext (WedgeAt.inl_injective (hpre _).choose_spec.2)
               right_inv := fun z ↦ Subtype.ext (hpre z).choose_spec.2
               continuous_toFun :=
-                (WedgeAt.continuous_inl.comp continuous_subtype_val).subtype_mk _
+                (WedgeAt.continuous_inl.comp continuous_subtypeVal).subtype_mk _
               continuous_invFun := by
                 rw [continuous_induced_rng, hclL.isEmbedding.continuous_iff]
                 have hcomp : WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ∘
@@ -663,7 +663,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
                 change Continuous (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ∘
                   fun z : C (k + 1) ↦ (hpre z).choose)
                 rw [hcomp]
-                exact continuous_subtype_val }
+                exact continuous_subtypeVal }
           exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
         · have hCeq : C (k + 1) = WedgeAt.inr '' B (k / 2) := by simp [C, heven]
           have _ : ZeroDimensionalSpace (B (k / 2)) := hBzd (k / 2)
@@ -675,7 +675,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
               left_inv := fun y ↦ Subtype.ext (WedgeAt.inr_injective (hpre _).choose_spec.2)
               right_inv := fun z ↦ Subtype.ext (hpre z).choose_spec.2
               continuous_toFun :=
-                (WedgeAt.continuous_inr.comp continuous_subtype_val).subtype_mk _
+                (WedgeAt.continuous_inr.comp continuous_subtypeVal).subtype_mk _
               continuous_invFun := by
                 rw [continuous_induced_rng, hclR.isEmbedding.continuous_iff]
                 have hcomp : WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ∘
@@ -684,7 +684,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
                 change Continuous (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ∘
                   fun z : C (k + 1) ↦ (hpre z).choose)
                 rw [hcomp]
-                exact continuous_subtype_val }
+                exact continuous_subtypeVal }
           exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
 
 /-- Helper gluing separators on `X` and `Y` into a separator on `WedgeAt X Y x₀ y₀`. -/
@@ -1742,7 +1742,7 @@ theorem sequentialInverseLimit_coveringDimLe {Y : ℕ → Type*} [∀ n, Topolog
   have hKdim : CoveringDimLe K d :=
     coveringDimLe_of_isClosedEmbedding hKc.isClosedEmbedding_subtypeVal (hdim N)
   obtain ⟨VK, hVKo, hVKsub, hVKcov, hVKord⟩ :=
-    hKdim m (fun i ↦ Subtype.val ⁻¹' O i) (fun i ↦ (hOo i).preimage continuous_subtype_val) hKcov
+    hKdim m (fun i ↦ Subtype.val ⁻¹' O i) (fun i ↦ (hOo i).preimage continuous_subtypeVal) hKcov
   let q : Limit f → K := fun z ↦ ⟨projection f N z, ⟨z, rfl⟩⟩
   have hq : Continuous q := (projection f N).continuous.subtype_mk _
   refine ⟨fun i ↦ q ⁻¹' VK i, fun i ↦ (hVKo i).preimage hq, fun i z hz ↦ hOsub i (hVKsub i hz),
@@ -1764,8 +1764,8 @@ private theorem extend_closedPair_zd {X : Type u} [TopologicalSpace X] [NormalSp
   let U : Fin 2 → Set D := ![Subtype.val ⁻¹' p.rightᶜ, Subtype.val ⁻¹' p.leftᶜ]
   have hUo : ∀ i, IsOpen (U i) := by
     intro i; fin_cases i
-    · exact p.closed_right.isOpen_compl.preimage continuous_subtype_val
-    · exact p.closed_left.isOpen_compl.preimage continuous_subtype_val
+    · exact p.closed_right.isOpen_compl.preimage continuous_subtypeVal
+    · exact p.closed_left.isOpen_compl.preimage continuous_subtypeVal
   have hUcov : (⋃ i, U i) = univ := eq_univ_of_forall fun y ↦ by
     by_cases hy : y.val ∈ p.right
     · exact mem_iUnion.2 ⟨1, fun hyL ↦ Set.disjoint_left.1 p.disjoint hyL hy⟩
@@ -1895,7 +1895,7 @@ private theorem metric_open_disjoint_cover_of_zd_subset {X : Type u} [MetricSpac
     obtain ⟨i, hi⟩ := mem_iUnion.1 (hSU y.property)
     exact mem_iUnion.2 ⟨i, hi⟩
   obtain ⟨W', hW'o, hW'sub, hW'cov, hW'ord⟩ := zeroDimensional_lindelof_coveringDimLe_zero (X := S)
-    m (fun i ↦ Subtype.val ⁻¹' U i) (fun i ↦ (hUo i).preimage continuous_subtype_val) hcovS
+    m (fun i ↦ Subtype.val ⁻¹' U i) (fun i ↦ (hUo i).preimage continuous_subtypeVal) hcovS
   have hW'disj : Pairwise (Disjoint on W') := by
     intro i₁ i₂ hne
     refine Set.disjoint_left.2 fun y hy₁ hy₂ ↦ ?_
@@ -2027,7 +2027,7 @@ theorem exists_two_zeroDimensional_cover_of_ind_le_one {X : Type u} [MetricSpace
         exact this
       obtain ⟨U, hUB₀, hzU, hUO⟩ := hB₀bas.exists_subset_of_mem_open hzO hOo
       have hUo : IsOpen U := hB₀bas.isOpen hUB₀
-      refine ⟨Subtype.val ⁻¹' U, ⟨?_, hUo.preimage continuous_subtype_val⟩, hzU,
+      refine ⟨Subtype.val ⁻¹' U, ⟨?_, hUo.preimage continuous_subtypeVal⟩, hzU,
         fun y hy ↦ hOpre ▸ hUO hy⟩
       have heq : (Subtype.val ⁻¹' U : Set Z) = Subtype.val ⁻¹' (closure U) := by
         ext y
@@ -2037,7 +2037,7 @@ theorem exists_two_zeroDimensional_cover_of_ind_le_one {X : Type u} [MetricSpace
         have hfr : y.val ∈ frontier U := ⟨hy, by rwa [hUo.interior_eq]⟩
         exact y.property (mem_iUnion₂.2 ⟨U, hUB₀, hfr⟩)
       rw [heq]
-      exact isClosed_closure.preimage continuous_subtype_val
+      exact isClosed_closure.preimage continuous_subtypeVal
     have hFzd : ZeroDimensionalSpace F := by
       rcases B₀.eq_empty_or_nonempty with hB₀e | hB₀ne
       · have hFe : F = ∅ := by simp [F, hB₀e]
@@ -2046,7 +2046,7 @@ theorem exists_two_zeroDimensional_cover_of_ind_le_one {X : Type u} [MetricSpace
       · obtain ⟨enum, henum⟩ := hB₀c.exists_eq_range hB₀ne
         let D : ℕ → Set F := fun n ↦ Subtype.val ⁻¹' frontier (enum n)
         refine zeroDimensionalSpace_of_countable_isClosed_union D
-          (fun n ↦ isClosed_frontier.preimage continuous_subtype_val) ?_ fun n ↦ ?_
+          (fun n ↦ isClosed_frontier.preimage continuous_subtypeVal) ?_ fun n ↦ ?_
         · refine eq_univ_of_forall fun y ↦ ?_
           obtain ⟨U, hUB₀, hyU⟩ := mem_iUnion₂.1 y.property
           rw [henum] at hUB₀
@@ -2104,8 +2104,8 @@ theorem exists_two_zeroDimensional_cover_insert_point {X : Type u} [MetricSpace 
       | k + 1 => {y : T₁ | (1 : ℝ) / ((k : ℝ) + 1) ≤ dist y.val p}
     refine zeroDimensionalSpace_of_countable_isClosed_union D (fun n ↦ ?_) ?_ fun n ↦ ?_
     · cases n with
-      | zero => exact isClosed_eq continuous_subtype_val continuous_const
-      | succ k => exact isClosed_le continuous_const (continuous_subtype_val.dist continuous_const)
+      | zero => exact isClosed_eq continuous_subtypeVal continuous_const
+      | succ k => exact isClosed_le continuous_const (continuous_subtypeVal.dist continuous_const)
     · refine eq_univ_of_forall fun y ↦ ?_
       by_cases hyp : y.val = p
       · exact mem_iUnion.2 ⟨0, hyp⟩
@@ -2158,10 +2158,10 @@ theorem exists_two_zeroDimensional_cover_union_two_isClosed {X : Type u} [Metric
         | k + 1 => {y : S | (1 : ℝ) / ((k : ℝ) + 1) ≤ Metric.infDist y.val B}
       refine zeroDimensionalSpace_of_countable_isClosed_union D (fun n ↦ ?_) ?_ fun n ↦ ?_
       · cases n with
-        | zero => exact hBc.preimage continuous_subtype_val
+        | zero => exact hBc.preimage continuous_subtypeVal
         | succ k =>
           exact isClosed_le continuous_const
-            (Metric.continuous_infDist_pt B |>.comp continuous_subtype_val)
+            (Metric.continuous_infDist_pt B |>.comp continuous_subtypeVal)
       · refine eq_univ_of_forall fun y ↦ ?_
         by_cases hyB : y.val ∈ B
         · exact mem_iUnion.2 ⟨0, hyB⟩
@@ -2422,14 +2422,14 @@ private theorem isPreconnected_compl_ofErdos (a : CompleteErdosSpace) :
     obtain ⟨W, hWcl, hxW, haW⟩ := exists_isClopen_of_totally_separated hxa
     have hq_open : IsOpen ({q}ᶜ : Set CompleteErdosInfinity) := isClosed_singleton.isOpen_compl
     have hVimg_open : IsOpen (Subtype.val '' V) :=
-      hq_open.isOpenMap_subtype_val V hV.isOpen
+      hq_open.isOpenMap_subtypeVal V hV.isOpen
     have hpt_not_Vimg : CompleteErdosInfinity.point ∉ Subtype.val '' V := by
       rintro ⟨z, hzV, hzEq⟩
       exact hptV (by convert hzV using 1; exact Subtype.ext hzEq.symm)
     have hVimg_nhds : (Subtype.val '' V)ᶜ ∈ 𝓝 CompleteErdosInfinity.point := by
       have hopen : IsOpen ((Subtype.val '' V)ᶜ \ {q}) := by
         have hcomp_open : IsOpen (Subtype.val '' (Vᶜ)) :=
-          hq_open.isOpenMap_subtype_val Vᶜ hV.isClosed.isOpen_compl
+          hq_open.isOpenMap_subtypeVal Vᶜ hV.isClosed.isOpen_compl
         have heq : (Subtype.val '' V)ᶜ \ {q} = Subtype.val '' (Vᶜ) := by
           ext z
           simp only [Set.mem_sdiff, mem_compl_iff, mem_image, mem_singleton_iff]
@@ -2551,8 +2551,8 @@ theorem dispersionDouble_dimAtMostOne : DimAtMostOneSpace DispersionDouble.Space
         invFun := fun y ↦ ⟨f.symm y.val, hmem y⟩
         left_inv := fun x ↦ Subtype.ext (f.symm_apply_apply x.val)
         right_inv := fun y ↦ Subtype.ext (f.apply_symm_apply y.val)
-        continuous_toFun := (f.continuous.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (f.symm.continuous.comp continuous_subtype_val).subtype_mk hmem }
+        continuous_toFun := (f.continuous.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (f.symm.continuous.comp continuous_subtypeVal).subtype_mk hmem }
     exact (Homeomorph.zeroDimensionalSpace_iff ef).1 inferInstance
   obtain ⟨D₁, D₂, hDcov, hD1, hD2⟩ :=
     exists_two_zeroDimensional_cover_union_two_isClosed
@@ -2589,11 +2589,11 @@ theorem dispersionDouble_not_rigid : ¬RigidSpace DispersionDouble.Space := by
       left_inv := fun z ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
       right_inv := fun z ↦ Subtype.ext (Prod.ext rfl (neg_neg _))
       continuous_toFun :=
-        ((continuous_fst.comp continuous_subtype_val).prodMk
-          (continuous_snd.comp continuous_subtype_val).neg).subtype_mk hflip_mem
+        ((continuous_fst.comp continuous_subtypeVal).prodMk
+          (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk hflip_mem
       continuous_invFun :=
-        ((continuous_fst.comp continuous_subtype_val).prodMk
-          (continuous_snd.comp continuous_subtype_val).neg).subtype_mk hflip_mem }
+        ((continuous_fst.comp continuous_subtypeVal).prodMk
+          (continuous_snd.comp continuous_subtypeVal).neg).subtype_mk hflip_mem }
   let x₁ : CompleteErdosSpace := ⟨lp.single 2 0 1, fun n ↦ by
     rw [lp.coeFn_single]
     by_cases hn : n = 0
@@ -2798,9 +2798,9 @@ private theorem extendedSineCurve_exists_circle_retract :
   let Ftop : Set ExtendedTopologistsSineCurve := {p | p.val.2 = 1}
   let Fbot : Set ExtendedTopologistsSineCurve := {p | p.val ∈ SineCurves.closedSineCurve}
   have hFtop_cl : IsClosed Ftop :=
-    isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+    isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
   have hFbot_cl : IsClosed Fbot :=
-    SineCurves.isClosed_closedSineCurve.preimage continuous_subtype_val
+    SineCurves.isClosed_closedSineCurve.preimage continuous_subtypeVal
   have hFcov : Ftop ∪ Fbot = univ := eq_univ_of_forall fun p ↦ by
     rcases p.property with h | ⟨_, h2⟩
     · exact Or.inr h
@@ -2809,10 +2809,10 @@ private theorem extendedSineCurve_exists_circle_retract :
   let rBot : ExtendedTopologistsSineCurve → Circle := fun p ↦ Circle.exp (-Real.pi * τ p.val.1)
   have hrTop_cont : Continuous rTop :=
     Circle.exp.continuous.comp (continuous_const.mul
-      (hτ_cont.comp (continuous_fst.comp continuous_subtype_val)))
+      (hτ_cont.comp (continuous_fst.comp continuous_subtypeVal)))
   have hrBot_cont : Continuous rBot :=
     Circle.exp.continuous.comp (continuous_const.mul
-      (hτ_cont.comp (continuous_fst.comp continuous_subtype_val)))
+      (hτ_cont.comp (continuous_fst.comp continuous_subtypeVal)))
   have hagree_r : ∀ p ∈ Ftop ∩ Fbot, rTop p = rBot p := by
     rintro p ⟨hp2, hpcl⟩
     have hcases : p.val.1 ≤ x₁ ∨ x₀ ≤ p.val.1 := by
@@ -2865,9 +2865,9 @@ private theorem extendedSineCurve_exists_circle_retract :
   let Ctop : Set Circle := {z | 0 ≤ (z : ℂ).im}
   let Cbot : Set Circle := {z | (z : ℂ).im ≤ 0}
   have hCtop_cl : IsClosed Ctop :=
-    isClosed_le continuous_const (Complex.continuous_im.comp continuous_subtype_val)
+    isClosed_le continuous_const (Complex.continuous_im.comp continuous_subtypeVal)
   have hCbot_cl : IsClosed Cbot :=
-    isClosed_le (Complex.continuous_im.comp continuous_subtype_val) continuous_const
+    isClosed_le (Complex.continuous_im.comp continuous_subtypeVal) continuous_const
   have hagree_i : ∀ z ∈ Ctop ∩ Cbot, iTop z = iBot z := by
     rintro z ⟨h1, h2⟩
     rcases DyadicSolenoid.eq_one_or_neg_one_of_im_zero (le_antisymm h2 h1) with rfl | rfl
@@ -2994,7 +2994,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
   obtain ⟨c₀, ⟨H⟩⟩ := hnull
   obtain ⟨θ₀, hθ₀⟩ := Circle.exp_surjective c₀
   have hHc : Continuous (fun p : unitInterval × X ↦ ((H p : Circle) : ℂ)) :=
-    continuous_subtype_val.comp H.continuous
+    continuous_subtypeVal.comp H.continuous
   have hunif : UniformContinuous (fun p : unitInterval × X ↦ ((H p : Circle) : ℂ)) :=
     CompactSpace.uniformContinuous_of_continuous hHc
   obtain ⟨δ, hδpos, hδ⟩ := Metric.uniformContinuous_iff.1 hunif 1 zero_lt_one
@@ -3044,7 +3044,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [MetricSpace X] [
     refine continuous_iff_continuousAt.2 fun x ↦ ?_
     have hmap : Continuous fun y : X ↦
         (((H (pt k.val k.isLt.le, y) / H (pt (k.val + 1) k.isLt, y) : Circle) : ℂ)) :=
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         ((H.continuous.comp (continuous_const.prodMk continuous_id)).div'
           (H.continuous.comp (continuous_const.prodMk continuous_id)))
     have hslit : (((H (pt k.val k.isLt.le, x) / H (pt (k.val + 1) k.isLt, x) : Circle) : ℂ)) ∈
@@ -3114,20 +3114,20 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
   have hθarc_cont : Continuous θarc := by dsimp only [θarc]; fun_prop
   let Fcl : Set WarsawCircle := {p | p.val ∈ SineCurves.closedSineCurve}
   let Farc : Set WarsawCircle := {p | p.val ∈ SineCurves.warsawArc}
-  have hFcl_cl : IsClosed Fcl := SineCurves.isClosed_closedSineCurve.preimage continuous_subtype_val
+  have hFcl_cl : IsClosed Fcl := SineCurves.isClosed_closedSineCurve.preimage continuous_subtypeVal
   have hFarc_cl : IsClosed Farc := by
     have hwa : IsClosed SineCurves.warsawArc := by
       unfold SineCurves.warsawArc
       exact ((isClosed_singleton.prod isClosed_Icc).union
         (isClosed_Icc.prod isClosed_singleton)).union (isClosed_singleton.prod isClosed_Icc)
-    exact hwa.preimage continuous_subtype_val
+    exact hwa.preimage continuous_subtypeVal
   have hFcov : Fcl ∪ Farc = univ := eq_univ_of_forall fun p ↦ p.property
   let gCl : WarsawCircle → Circle := fun p ↦ Circle.exp (Real.pi * p.val.1)
   let gArc : WarsawCircle → Circle := fun p ↦ Circle.exp (θarc p.val)
   have hgCl_cont : Continuous gCl :=
-    Circle.exp.continuous.comp (continuous_const.mul (continuous_fst.comp continuous_subtype_val))
+    Circle.exp.continuous.comp (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))
   have hgArc_cont : Continuous gArc :=
-    Circle.exp.continuous.comp (hθarc_cont.comp continuous_subtype_val)
+    Circle.exp.continuous.comp (hθarc_cont.comp continuous_subtypeVal)
   have hagree : ∀ p ∈ Fcl ∩ Farc, gCl p = gArc p := by
     rintro p ⟨hcl, harc⟩
     rcases hcl with hgr | ⟨hp1, hp2⟩
@@ -3236,13 +3236,13 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
     exact h12.union ((1 : ℝ), (-2 : ℝ))
       (Or.inr ⟨⟨zero_le_one, le_rfl⟩, rfl⟩) ⟨rfl, le_rfl, by linarith [Real.neg_one_le_sin 1]⟩ h3
   have heq_cl := hconst_of_exp hFcl_conn (fun p ↦ G p - Real.pi * p.val.1)
-    (G.continuous.sub (continuous_const.mul (continuous_fst.comp continuous_subtype_val)))
+    (G.continuous.sub (continuous_const.mul (continuous_fst.comp continuous_subtypeVal)))
     (fun p hp ↦ by
       rw [Circle.exp_sub, hGlift p]
       change gFun p / gCl p = 1
       simp only [gFun, hp, ↓reduceIte, div_self']) p₀ hp₀_cl p₁ hp₁_cl
   have heq_arc := hconst_of_exp hFarc_conn (fun p ↦ G p - θarc p.val)
-    (G.continuous.sub (hθarc_cont.comp continuous_subtype_val))
+    (G.continuous.sub (hθarc_cont.comp continuous_subtypeVal))
     (fun p hp ↦ by
       rw [Circle.exp_sub, hGlift p]
       change gFun p / gArc p = 1
@@ -3288,7 +3288,7 @@ private theorem fixedPointProperty_of_union_isClosed_inter_singleton
     exact isCompact_range hs_cont
   let φ : WedgeAt A B a₀ b₀ → X := WedgeAt.paste Subtype.val Subtype.val
   have hφ_cont : Continuous φ :=
-    WedgeAt.continuous_paste continuous_subtype_val continuous_subtype_val rfl
+    WedgeAt.continuous_paste continuous_subtypeVal continuous_subtypeVal rfl
   have hφ_inj : Function.Injective φ := by
     intro w₁ w₂ hEq
     have hmem : ∀ a : A, ∀ b : B, a.val = b.val → a = a₀ ∧ b = b₀ := by
@@ -3352,7 +3352,7 @@ private theorem warsawCircle_path_misses_tail (γ : C(unitInterval, WarsawCircle
   obtain ⟨t₀, -, φ, hφ_mono, hφ_lim⟩ :=
     isCompact_univ.tendsto_subseq (x := t) (fun _ ↦ trivial)
   have hγ_lim : Tendsto (fun k ↦ (γ (t (φ k))).val) atTop (𝓝 (γ t₀).val) :=
-    (continuous_subtype_val.comp γ.continuous).continuousAt.tendsto.comp hφ_lim
+    (continuous_subtypeVal.comp γ.continuous).continuousAt.tendsto.comp hφ_lim
   have hfst_lim : Tendsto (fun k ↦ (γ (t (φ k))).val.1) atTop (𝓝 0) := by
     refine squeeze_zero (fun k ↦ (ht (φ k)).1.le) (fun k ↦ (ht (φ k)).2.1.le) ?_
     have h0 : Tendsto (fun n : ℕ ↦ (1 : ℝ) / ((n : ℝ) + 3)) atTop (𝓝 0) :=
@@ -3378,7 +3378,7 @@ private theorem warsawCircle_path_misses_tail (γ : C(unitInterval, WarsawCircle
     (isOpen_lt continuous_fst continuous_const).inter (isOpen_lt continuous_const continuous_snd)
   have ht₀_mem : (γ t₀).val ∈ Ubox := ⟨by linarith, by linarith⟩
   have hpre_nhds : (fun s : unitInterval ↦ (γ s).val) ⁻¹' Ubox ∈ 𝓝 t₀ :=
-    (hUbox_open.preimage (continuous_subtype_val.comp γ.continuous)).mem_nhds ht₀_mem
+    (hUbox_open.preimage (continuous_subtypeVal.comp γ.continuous)).mem_nhds ht₀_mem
   obtain ⟨r, hrpos, hrball⟩ := Metric.mem_nhds_iff.1 hpre_nhds
   obtain ⟨k, hkN⟩ := Metric.tendsto_atTop.1 hφ_lim r hrpos
   have hk : t (φ k) ∈ Metric.ball t₀ r := hkN k le_rfl
@@ -3413,7 +3413,7 @@ private theorem warsawCircle_path_misses_tail (γ : C(unitInterval, WarsawCircle
     exact hqJ
   have hjoined : JoinedIn (SineCurves.warsawCircle ∩ Ubox) (γ t₀).val (γ (t (φ k))).val := by
     obtain ⟨p, hp⟩ := hJ_conn.joinedIn t₀ (Metric.mem_ball_self hrpos) (t (φ k)) hk
-    refine ⟨p.map (continuous_subtype_val.comp γ.continuous), fun s ↦ ⟨(γ (p s)).property, ?_⟩⟩
+    refine ⟨p.map (continuous_subtypeVal.comp γ.continuous), fun s ↦ ⟨(γ (p s)).property, ?_⟩⟩
     exact hrball (hp s)
   have hX0 : ∀ p ∈ SineCurves.warsawCircle ∩ Ubox, 0 ≤ p.1 := by
     rintro p ⟨hpW, _⟩
@@ -3456,7 +3456,7 @@ private def warsawLowerArcParam : C(unitInterval, ℝ × ℝ) :=
     have hle : (1 / 3 : ℝ) ≤ 2 / 3 := by norm_num
     simp only [hle, ↓reduceIte]
     apply Prod.ext <;> ring
-  ⟨fun t ↦ f (t : ℝ), hf_cont.comp continuous_subtype_val⟩
+  ⟨fun t ↦ f (t : ℝ), hf_cont.comp continuous_subtypeVal⟩
 
 /-- `warsawLowerArcParam` is injective on `[0, 1]`. -/
 private theorem warsawLowerArcParam_injective : Function.Injective warsawLowerArcParam := by
@@ -3609,7 +3609,7 @@ private theorem warsawCircle_compl_tail_image_I {δ : ℝ} (hδ0 : 0 < δ) (hδ1
     simp only [hle, ↓reduceIte, seg1, seg2, harg, hlow0]
     apply Prod.ext <;> norm_num
   let α : C(unitInterval, WarsawCircle) :=
-    ⟨fun t ↦ ⟨raw (t : ℝ), hraw_mem t⟩, (hraw_cont.comp continuous_subtype_val).subtype_mk hraw_mem⟩
+    ⟨fun t ↦ ⟨raw (t : ℝ), hraw_mem t⟩, (hraw_cont.comp continuous_subtypeVal).subtype_mk hraw_mem⟩
   refine ⟨α, fun p hp ↦ ?_⟩
   rcases p.property with (hgr | ⟨h0, hy1, hy2⟩) | ((⟨h0, hy1, hy2⟩ | hbot) | hright)
   · obtain ⟨⟨hx0, hx1⟩, hy⟩ := SineCurves.of_mem_graph hgr
@@ -3805,9 +3805,9 @@ private theorem warsawCircle_period_scaled_fpp (k : ℕ) :
         exact ⟨rfl, hy⟩⟩
   have hφ_cont : Continuous φ := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-    refine Continuous.prodMk ?_ (continuous_snd.comp continuous_subtype_val)
-    refine (continuous_fst.comp continuous_subtype_val).div
-      (continuous_const.add (continuous_const.mul (continuous_fst.comp continuous_subtype_val))) ?_
+    refine Continuous.prodMk ?_ (continuous_snd.comp continuous_subtypeVal)
+    refine (continuous_fst.comp continuous_subtypeVal).div
+      (continuous_const.add (continuous_const.mul (continuous_fst.comp continuous_subtypeVal))) ?_
     intro p
     have hx0 : 0 ≤ p.val.1 := hfst_nonneg p
     nlinarith
@@ -3886,8 +3886,8 @@ private theorem warsawCircle_scaled_closedSineCurve_fpp {b : ℝ} (hb0 : 0 < b) 
         · exact Or.inr ⟨hgr, hle⟩
         · exact Or.inl hl
     rw [hEq]
-    exact (SineCurves.isClosed_closedSineCurve.preimage continuous_subtype_val).inter
-      (isClosed_le (continuous_fst.comp continuous_subtype_val) continuous_const)
+    exact (SineCurves.isClosed_closedSineCurve.preimage continuous_subtypeVal).inter
+      (isClosed_le (continuous_fst.comp continuous_subtypeVal) continuous_const)
   obtain ⟨k, hk⟩ := exists_nat_gt (b⁻¹)
   let a : ℝ := (1 + 2 * (k : ℝ) * Real.pi)⁻¹
   have ha0 : 0 < a := inv_pos.2 (by positivity)
@@ -3900,10 +3900,10 @@ private theorem warsawCircle_scaled_closedSineCurve_fpp {b : ℝ} (hb0 : 0 < b) 
   have _ : CompactSpace (S b) := isCompact_iff_compactSpace.mp (hS_closed b hb0.le).isCompact
   let A : Set (S b) := {z | z.val ∈ S a}
   let B : Set (S b) := {z | a ≤ z.val.val.1}
-  have hAc : IsClosed A := (hS_closed a ha0.le).preimage continuous_subtype_val
+  have hAc : IsClosed A := (hS_closed a ha0.le).preimage continuous_subtypeVal
   have hBc : IsClosed B :=
     isClosed_le continuous_const
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val))
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal))
   have hcov : A ∪ B = univ := eq_univ_of_forall fun z ↦ by
     by_cases hle : z.val.val.1 ≤ a
     · left
@@ -3939,8 +3939,8 @@ private theorem warsawCircle_scaled_closedSineCurve_fpp {b : ℝ} (hb0 : 0 < b) 
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
         continuous_toFun :=
-          (continuous_subtype_val.subtype_mk (fun z : S a ↦ hsub z.property)).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+          (continuous_subtypeVal.subtype_mk (fun z : S a ↦ hsub z.property)).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     exact (Homeomorph.fixedPointProperty_iff eA).1 (warsawCircle_period_scaled_fpp k)
   have hBF : FixedPointProperty B := by
     let ψ : unitInterval → B := fun t ↦
@@ -3993,9 +3993,9 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
     ∀ t, 0 < (γ t).val.1 ∧ (γ t).val.1 < x₀ ∧ -3 / 2 < (γ t).val.2 := by
   let P₁ : Set WarsawCircle := {p | 0 < p.val.1 ∧ p.val.1 < x₀ ∧ -3 / 2 < p.val.2}
   have hP₁_open : IsOpen P₁ :=
-    (isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)))
+    (isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)))
   obtain ⟨t₁, ht₁⟩ := hmeet
   let T : Set unitInterval := γ ⁻¹' P₁
   have hTo : IsOpen T := hP₁_open.preimage γ.continuous
@@ -4004,7 +4004,7 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
     intro t ht
     obtain ⟨s, hsT, hslim⟩ := mem_closure_iff_seq_limit.1 ht
     have hγ_lim : Tendsto (fun n ↦ (γ (s n)).val) atTop (𝓝 (γ t).val) :=
-      (continuous_subtype_val.comp γ.continuous).continuousAt.tendsto.comp hslim
+      (continuous_subtypeVal.comp γ.continuous).continuousAt.tendsto.comp hslim
     have hx_ge : 0 ≤ (γ t).val.1 := isClosed_Ici.mem_of_tendsto
       (continuous_fst.continuousAt.tendsto.comp hγ_lim)
       (Filter.Eventually.of_forall fun n ↦ (hsT n).1.le)
@@ -4031,7 +4031,7 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
         (isOpen_lt continuous_fst continuous_const).inter
           (isOpen_lt continuous_const continuous_snd)
       have hpre : (fun u : unitInterval ↦ (γ u).val) ⁻¹' Ubox ∈ 𝓝 t :=
-        (hUbox_open.preimage (continuous_subtype_val.comp γ.continuous)).mem_nhds
+        (hUbox_open.preimage (continuous_subtypeVal.comp γ.continuous)).mem_nhds
           ⟨by change (γ t).val.1 < 1 / 2; rw [hEq]; norm_num,
             by change -3 / 2 < (γ t).val.2; linarith⟩
       obtain ⟨r, hrpos, hrball⟩ := Metric.mem_nhds_iff.1 hpre
@@ -4053,7 +4053,7 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
         { toFun := fun u ↦ (γ ⟨(1 - (u : ℝ)) * (t : ℝ) + (u : ℝ) * (s n : ℝ),
             by nlinarith [u.property.1, u.property.2, t.property.1, (s n).property.1],
             by nlinarith [u.property.1, u.property.2, t.property.2, (s n).property.2]⟩).val
-          continuous_toFun := (continuous_subtype_val.comp γ.continuous).comp
+          continuous_toFun := (continuous_subtypeVal.comp γ.continuous).comp
             (Continuous.subtype_mk (by fun_prop) _)
           source' := by simp
           target' := by simp }
@@ -4080,7 +4080,7 @@ private theorem warsawCircle_tail_pathComponent {x₀ : ℝ} (hx₀0 : 0 < x₀)
       exact (hsT n).1.ne' (SineCurves.fst_eq_zero_of_joinedIn hX0 hXgr hjoined hEq)
     exact ⟨lt_of_le_of_ne hx_ge (Ne.symm hne_0), lt_of_le_of_ne hx_le hne_x₀, by linarith⟩
   have hTuniv : T = univ :=
-    (isClopen_iff.1 ⟨hTc, hTo⟩).resolve_left (Set.nonempty_iff_ne_empty.1 ⟨t₁, ht₁⟩)
+    (isClopen_iff.1 ⟨hTc, hTo⟩).resolve_left (Set.ne_empty_iff_nonempty.2 ⟨t₁, ht₁⟩)
   intro t
   have : t ∈ T := hTuniv.symm ▸ mem_univ t
   exact this
@@ -4098,7 +4098,7 @@ private theorem warsawCircle_fixedPoint_of_maps_limitSegment (f : C(WarsawCircle
       max_le (by norm_num) (min_le_left _ _)⟩)⟩).val.2 - y
   have hg_cont : Continuous g := by
     have hclamp : Continuous fun y : ℝ ↦ max (-1 : ℝ) (min 1 y) := by fun_prop
-    exact ((continuous_snd.comp continuous_subtype_val).comp
+    exact ((continuous_snd.comp continuous_subtypeVal).comp
       (f.continuous.comp ((continuous_const.prodMk hclamp).subtype_mk _))).sub continuous_id
   have hg_neg1 : 0 ≤ g (-1) := by
     have hcl : max (-1 : ℝ) (min 1 (-1)) = -1 := by norm_num
@@ -4180,7 +4180,7 @@ private theorem warsawCircle_surj_fixedPoint (f : C(WarsawCircle, WarsawCircle))
           (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)).comp hφ_mono.tendsto_atTop
     have hp₀_fst : p₀.val.1 = 0 :=
       tendsto_nhds_unique
-        ((continuous_fst.comp continuous_subtype_val).continuousAt.tendsto.comp hφ_lim) hfst_lim
+        ((continuous_fst.comp continuous_subtypeVal).continuousAt.tendsto.comp hφ_lim) hfst_lim
     have hfp₀ : f p₀ = q :=
       tendsto_nhds_unique (f.continuous.continuousAt.tendsto.comp hφ_lim)
         (by
@@ -4294,7 +4294,7 @@ private theorem warsawCircle_surj_fixedPoint (f : C(WarsawCircle, WarsawCircle))
       (image_closure_subset_closure_image f.continuous (mem_image_of_mem f hp_cl))
   obtain ⟨s, hsP₁, hslim⟩ := mem_closure_iff_seq_limit.1 hfp_cl
   have hval_lim : Tendsto (fun n ↦ (s n).val) atTop (𝓝 (f p).val) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hslim
+    continuous_subtypeVal.continuousAt.tendsto.comp hslim
   have hfst_ge : 0 ≤ (f p).val.1 := isClosed_Ici.mem_of_tendsto
     (continuous_fst.continuousAt.tendsto.comp hval_lim)
     (Filter.Eventually.of_forall fun n ↦ (hsP₁ n).1.le)
@@ -4340,7 +4340,7 @@ private theorem fixedPointProperty_image_Icc_of_injective {X : Type*} [Topologic
   have hψ_cont : Continuous ψ := by
     have hu_cont : Continuous u :=
       Continuous.subtype_mk
-        (continuous_const.add (continuous_subtype_val.mul continuous_const)) _
+        (continuous_const.add (continuous_subtypeVal.mul continuous_const)) _
     exact (g.continuous.comp hu_cont).subtype_mk _
   have hψ_inj : Function.Injective ψ := fun s₁ s₂ hEq ↦ by
     have h1 := congrArg Subtype.val (hg (congrArg Subtype.val hEq))
@@ -4383,13 +4383,13 @@ private theorem warsawCircle_lowerArc_union_graphTail_fpp {c : ℝ} (hc0 : 0 < c
       rcases hcl with hgr | ⟨h0, _⟩
       · exact ⟨hgr, hle⟩
       · have : z.val.1 = 0 := h0; linarith
-    rw [hEq]; exact (h1.union h2).preimage continuous_subtype_val
+    rw [hEq]; exact (h1.union h2).preimage continuous_subtypeVal
   have _ : CompactSpace S := isCompact_iff_compactSpace.mp hS_closed.isCompact
   let B₁ : Set S := {z | z.val.val ∈ range warsawLowerArcParam}
   let B₂ : Set S := {z | z.val.val ∈ SineCurves.graph ∧ c ≤ z.val.val.1}
   have hB₁c : IsClosed B₁ :=
     (isCompact_range warsawLowerArcParam.continuous).isClosed.preimage
-      (continuous_subtype_val.comp continuous_subtype_val)
+      (continuous_subtypeVal.comp continuous_subtypeVal)
   have hB₂c : IsClosed B₂ := by
     have hEq : B₂ = (fun z : S ↦ z.val.val) ⁻¹'
         {p : ℝ × ℝ | p ∈ SineCurves.closedSineCurve ∧ c ≤ p.1} := by
@@ -4401,7 +4401,7 @@ private theorem warsawCircle_lowerArc_union_graphTail_fpp {c : ℝ} (hc0 : 0 < c
     rw [hEq]
     exact (SineCurves.isClosed_closedSineCurve.inter
       (isClosed_le continuous_const continuous_fst)).preimage
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
   have hBcov : B₁ ∪ B₂ = univ := eq_univ_of_forall fun z ↦ z.property
   let p₁W : WarsawCircle := ⟨(1, Real.sin 1),
     Or.inl (Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
@@ -4490,9 +4490,9 @@ private theorem warsawCircle_fixedPoint_of_miss_graph_interval (f : C(WarsawCirc
     ∃ p : WarsawCircle, f p = p := by
   let M : Set WarsawCircle := {p | ¬(b < p.val.1 ∧ p.val.1 < c ∧ -3 / 2 < p.val.2)}
   have hM_closed : IsClosed M :=
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).inter
-      ((isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const).inter
-        (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)))).isClosed_compl
+    ((isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).inter
+      ((isOpen_lt (continuous_fst.comp continuous_subtypeVal) continuous_const).inter
+        (isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)))).isClosed_compl
   have hrange_sub : range f ⊆ M := by rintro _ ⟨p, rfl⟩; exact hmiss p
   have _ : CompactSpace M := isCompact_iff_compactSpace.mp hM_closed.isCompact
   let A : Set M :=
@@ -4511,8 +4511,8 @@ private theorem warsawCircle_fixedPoint_of_miss_graph_interval (f : C(WarsawCirc
         · exact Or.inl hl
     rw [hEq]
     exact (SineCurves.isClosed_closedSineCurve.preimage
-      (continuous_subtype_val.comp continuous_subtype_val)).inter
-      (isClosed_le (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val))
+      (continuous_subtypeVal.comp continuous_subtypeVal)).inter
+      (isClosed_le (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal))
         continuous_const)
   have hBc : IsClosed B := by
     have h1 : IsClosed (range warsawLowerArcParam) :=
@@ -4528,7 +4528,7 @@ private theorem warsawCircle_fixedPoint_of_miss_graph_interval (f : C(WarsawCirc
       · exact ⟨hgr, hle⟩
       · have : z.val.val.1 = 0 := h0; linarith
     rw [hEq]
-    exact (h1.union h2).preimage (continuous_subtype_val.comp continuous_subtype_val)
+    exact (h1.union h2).preimage (continuous_subtypeVal.comp continuous_subtypeVal)
   have hcov : A ∪ B = univ := eq_univ_of_forall fun z ↦ by
     rcases z.val.property with (hgr | hl) | ((⟨h0, hy1, hy2⟩ | hbot) | hright)
     · by_cases hle : z.val.val.1 ≤ b
@@ -4588,8 +4588,8 @@ private theorem warsawCircle_fixedPoint_of_miss_graph_interval (f : C(WarsawCirc
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
         continuous_toFun :=
-          (continuous_subtype_val.subtype_mk (fun z : S ↦ hSsub z.property)).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+          (continuous_subtypeVal.subtype_mk (fun z : S ↦ hSsub z.property)).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     exact (Homeomorph.fixedPointProperty_iff eA).1
       (warsawCircle_scaled_closedSineCurve_fpp hb0 (hbc.le.trans hc1.le))
   have hBF : FixedPointProperty B := by
@@ -4609,14 +4609,14 @@ private theorem warsawCircle_fixedPoint_of_miss_graph_interval (f : C(WarsawCirc
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
         continuous_toFun :=
-          (continuous_subtype_val.subtype_mk (fun z : S ↦ hSsub z.property)).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+          (continuous_subtypeVal.subtype_mk (fun z : S ↦ hSsub z.property)).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     exact (Homeomorph.fixedPointProperty_iff eB).1
       (warsawCircle_lowerArc_union_graphTail_fpp (hb0.trans hbc) hc1)
   have hMF : FixedPointProperty M :=
     fixedPointProperty_of_union_isClosed_inter_singleton hAc hBc hcov hp₀A hp₀B hinter hAF hBF
   let fM : M → M := fun z ↦ ⟨f z.val, hrange_sub (mem_range_self z.val)⟩
-  obtain ⟨z, hz⟩ := hMF.out fM ((f.continuous.comp continuous_subtype_val).subtype_mk _)
+  obtain ⟨z, hz⟩ := hMF.out fM ((f.continuous.comp continuous_subtypeVal).subtype_mk _)
   exact ⟨z.val, congrArg Subtype.val hz⟩
 
 /-- A self-map of the Warsaw circle missing an open subarc `lowW '' (t₁, t₂)` of the lower closing
@@ -4635,7 +4635,7 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
   let M : Set WarsawCircle :=
     {p | p.val ∈ SineCurves.closedSineCurve} ∪ (lowW '' Icc 0 t₁) ∪ (lowW '' Icc t₂ 1)
   have hM_closed : IsClosed M :=
-    ((SineCurves.isClosed_closedSineCurve.preimage continuous_subtype_val).union
+    ((SineCurves.isClosed_closedSineCurve.preimage continuous_subtypeVal).union
       ((isCompact_Icc.image lowW.continuous).isClosed)).union
       ((isCompact_Icc.image lowW.continuous).isClosed)
   have hrange_sub : range f ⊆ M := by
@@ -4687,10 +4687,10 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
   let M₁ : Set M := {z | z.val.val ∈ SineCurves.closedSineCurve ∨ z.val ∈ lowW '' Icc 0 t₁}
   let M₂ : Set M := {z | z.val ∈ lowW '' Icc t₂ 1}
   have hM₁c : IsClosed M₁ :=
-    ((SineCurves.isClosed_closedSineCurve.preimage continuous_subtype_val).union
-      (isCompact_Icc.image lowW.continuous).isClosed).preimage continuous_subtype_val
+    ((SineCurves.isClosed_closedSineCurve.preimage continuous_subtypeVal).union
+      (isCompact_Icc.image lowW.continuous).isClosed).preimage continuous_subtypeVal
   have hM₂c : IsClosed M₂ :=
-    (isCompact_Icc.image lowW.continuous).isClosed.preimage continuous_subtype_val
+    (isCompact_Icc.image lowW.continuous).isClosed.preimage continuous_subtypeVal
   have hMcov : M₁ ∪ M₂ = univ := eq_univ_of_forall fun z ↦ z.property
   let p₁ : M := ⟨lowW 1, Or.inr ⟨1, ⟨le_top, le_rfl⟩, rfl⟩⟩
   have hp₁M₁ : p₁ ∈ M₁ := Or.inl (by
@@ -4717,10 +4717,10 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
     let B : Set M₁ := {z | z.val.val ∈ lowW '' Icc 0 t₁}
     have hAc : IsClosed A :=
       SineCurves.isClosed_closedSineCurve.preimage
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_subtypeVal))
     have hBc : IsClosed B :=
       (isCompact_Icc.image lowW.continuous).isClosed.preimage
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
     have hcov : A ∪ B = univ := eq_univ_of_forall fun z ↦ z.property
     let q₀ : M₁ := ⟨⟨lowW 0, Or.inl (Or.inr ⟨0, ⟨le_rfl, bot_le⟩, rfl⟩)⟩,
       Or.inr ⟨0, ⟨le_rfl, bot_le⟩, rfl⟩⟩
@@ -4744,10 +4744,10 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
           left_inv := fun _ ↦ rfl
           right_inv := fun _ ↦ rfl
           continuous_toFun :=
-            (((continuous_subtype_val.subtype_mk _).subtype_mk _).subtype_mk _).subtype_mk _
+            (((continuous_subtypeVal.subtype_mk _).subtype_mk _).subtype_mk _).subtype_mk _
           continuous_invFun :=
-            (continuous_subtype_val.comp (continuous_subtype_val.comp
-              (continuous_subtype_val.comp continuous_subtype_val))).subtype_mk _ }
+            (continuous_subtypeVal.comp (continuous_subtypeVal.comp
+              (continuous_subtypeVal.comp continuous_subtypeVal))).subtype_mk _ }
       exact (Homeomorph.fixedPointProperty_iff eA).1 closedSineCurve_fixedPointProperty
     have hBF : FixedPointProperty B := by
       let eB : (lowW '' Icc 0 t₁ : Set WarsawCircle) ≃ₜ B :=
@@ -4756,10 +4756,10 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
           left_inv := fun _ ↦ rfl
           right_inv := fun _ ↦ rfl
           continuous_toFun :=
-            ((continuous_subtype_val.subtype_mk _).subtype_mk _).subtype_mk _
+            ((continuous_subtypeVal.subtype_mk _).subtype_mk _).subtype_mk _
           continuous_invFun :=
-            (continuous_subtype_val.comp (continuous_subtype_val.comp
-              continuous_subtype_val)).subtype_mk _ }
+            (continuous_subtypeVal.comp (continuous_subtypeVal.comp
+              continuous_subtypeVal)).subtype_mk _ }
       exact (Homeomorph.fixedPointProperty_iff eB).1
         (fixedPointProperty_image_Icc_of_injective lowW hlow_inj ht₁0)
     exact fixedPointProperty_of_union_isClosed_inter_singleton hAc hBc hcov hq₀A hq₀B hinter
@@ -4770,15 +4770,15 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
         invFun := fun z ↦ ⟨z.val.val, z.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
-        continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     exact (Homeomorph.fixedPointProperty_iff e₂).1
       (fixedPointProperty_image_Icc_of_injective lowW hlow_inj ht₂1)
   have hMF : FixedPointProperty M :=
     fixedPointProperty_of_union_isClosed_inter_singleton hM₁c hM₂c hMcov hp₁M₁ hp₁M₂ hMinter
       hM₁F hM₂F
   let fM : M → M := fun z ↦ ⟨f z.val, hrange_sub (mem_range_self z.val)⟩
-  obtain ⟨z, hz⟩ := hMF.out fM ((f.continuous.comp continuous_subtype_val).subtype_mk _)
+  obtain ⟨z, hz⟩ := hMF.out fM ((f.continuous.comp continuous_subtypeVal).subtype_mk _)
   exact ⟨z.val, congrArg Subtype.val hz⟩
 
 /-- Every non-surjective continuous self-map of the Warsaw circle has a fixed point: its image lies
@@ -4998,17 +4998,17 @@ private def arcAttachment_homeomorph_wedgeAt {X : Type*} [TopologicalSpace X] [T
     let F₁ : Set (DendriteTheory.ArcAttachment.Space p) := {z | z.val.2 = 0}
     let F₂ : Set (DendriteTheory.ArcAttachment.Space p) := {z | z.val.1 = p}
     have hF₁c : IsClosed F₁ :=
-      isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+      isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
     have hF₂c : IsClosed F₂ :=
-      isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+      isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
     let f₁ : DendriteTheory.ArcAttachment.Space p → WedgeAt X unitInterval p 0 :=
       fun z ↦ WedgeAt.inl z.val.1
     let f₂ : DendriteTheory.ArcAttachment.Space p → WedgeAt X unitInterval p 0 :=
       fun z ↦ WedgeAt.inr z.val.2
     have hf₁c : Continuous f₁ :=
-      WedgeAt.continuous_inl.comp (continuous_fst.comp continuous_subtype_val)
+      WedgeAt.continuous_inl.comp (continuous_fst.comp continuous_subtypeVal)
     have hf₂c : Continuous f₂ :=
-      WedgeAt.continuous_inr.comp (continuous_snd.comp continuous_subtype_val)
+      WedgeAt.continuous_inr.comp (continuous_snd.comp continuous_subtypeVal)
     have hagree : ∀ z ∈ F₁ ∩ F₂, f₁ z = f₂ z := by
       rintro z ⟨h2, h1⟩
       change WedgeAt.inl z.val.1 = WedgeAt.inr z.val.2
@@ -5140,9 +5140,9 @@ private def universalDendriteStageHomotopyAux :
        continuous_toFun := by
         refine Continuous.subtype_mk ?_ _
         have h1 : Continuous fun p : unitInterval × unitInterval ↦ (p.1 : ℝ) :=
-          continuous_subtype_val.comp continuous_fst
+          continuous_subtypeVal.comp continuous_fst
         have h2 : Continuous fun p : unitInterval × unitInterval ↦ (p.2 : ℝ) :=
-          continuous_subtype_val.comp continuous_snd
+          continuous_subtypeVal.comp continuous_snd
         exact (continuous_const.min (continuous_const.sub (continuous_const.mul h1))).mul h2 },
      fun t x ht ↦ by
       let x' : unitInterval := x
@@ -5162,7 +5162,7 @@ private def universalDendriteStageHomotopyAux :
     have hscale_cont : Continuous scale := by
       dsimp only [scale]
       exact continuous_const.max (continuous_const.min
-        (continuous_const.sub (continuous_const.mul continuous_subtype_val)))
+        (continuous_const.sub (continuous_const.mul continuous_subtypeVal)))
     ⟨{ toFun := fun p ↦
         ⟨(Hn (p.1, p.2.val.1),
           ⟨scale p.1 * (p.2.val.2 : ℝ),
@@ -5200,11 +5200,11 @@ private def universalDendriteStageHomotopyAux :
        continuous_toFun := by
         refine Continuous.subtype_mk ?_ _
         refine (Hn.continuous.comp (continuous_fst.prodMk
-          (continuous_fst.comp (continuous_subtype_val.comp continuous_snd)))).prodMk ?_
+          (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)))).prodMk ?_
         refine Continuous.subtype_mk ?_ _
         exact (hscale_cont.comp continuous_fst).mul
-          (continuous_subtype_val.comp (continuous_snd.comp
-            (continuous_subtype_val.comp continuous_snd))) },
+          (continuous_subtypeVal.comp (continuous_snd.comp
+            (continuous_subtypeVal.comp continuous_snd))) },
      fun t z ht ↦ by
       apply Subtype.ext
       apply Prod.ext
@@ -5329,8 +5329,8 @@ private def punctureComponentsEquiv {X Y : Type*} [TopologicalSpace X] [Topologi
         rwa [e.apply_symm_apply] at this)⟩
       left_inv := fun x ↦ Subtype.ext (e.symm_apply_apply x.val)
       right_inv := fun y ↦ Subtype.ext (e.apply_symm_apply y.val)
-      continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (e.continuous.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk _ }
   { toFun := e'.continuous.connectedComponentsMap
     invFun := e'.symm.continuous.connectedComponentsMap
     left_inv := fun c ↦ by
@@ -5441,7 +5441,7 @@ theorem universalDendrite_not_countableDenseHomogeneous :
       intro x hx
       have hxcl : (⟨x, hx⟩ : (UniversalDendriteConstruction.retainedPortsᶜ :
           Set UniversalDendriteConstruction.Space)) ∈ closure S := hSd _
-      exact image_closure_subset_closure_image continuous_subtype_val (mem_image_of_mem _ hxcl)
+      exact image_closure_subset_closure_image continuous_subtypeVal (mem_image_of_mem _ hxcl)
     exact eq_univ_of_univ_subset (hcompl_dense.closure_eq ▸ closure_minimal h1 isClosed_closure)
   let p : UniversalDendriteConstruction.Space :=
     UniversalDendriteConstruction.retained 0 ((UniversalDendriteConstruction.stage 0).port 0)

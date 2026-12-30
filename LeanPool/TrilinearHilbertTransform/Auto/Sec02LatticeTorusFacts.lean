@@ -350,7 +350,7 @@ noncomputable def coordinateTorusTailEquiv (d r : ℕ) :
 
 theorem continuous_coordinateTorusTailEquiv (d r : ℕ) :
     Continuous (coordinateTorusTailEquiv d r) := by
-  exact continuous_pi fun i => (continuous_apply i.val).comp continuous_subtype_val
+  exact continuous_pi fun i => (continuous_apply i.val).comp continuous_subtypeVal
 
 theorem continuous_coordinateTorusTailEquiv_symm (d r : ℕ) :
     Continuous (coordinateTorusTailEquiv d r).symm := by
@@ -393,9 +393,9 @@ noncomputable def torusAnnihilatorCoordinateHomeomorph {d r : ℕ}
     (hb : Submodule.span ℤ (b '' {i | i.val < r}) = L) :
     torusAnnihilator L ≃ₜ coordinateTorus d r where
   toEquiv := (torusAnnihilatorCoordinateEquiv L b hb).toEquiv
-  continuous_toFun := ((continuous_torusBasisEquiv b).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_torusBasisEquiv b).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((continuous_torusBasisEquiv_symm b).comp continuous_subtype_val).subtype_mk _
+    ((continuous_torusBasisEquiv_symm b).comp continuous_subtypeVal).subtype_mk _
 
 /-- Blueprint `lem:torus-annihilator`: every saturated annihilator is
 isomorphic and homeomorphic to a finite product of circles. -/
@@ -443,7 +443,7 @@ instance torusAnnihilatorHaar_probability {d : ℕ} (L : Submodule ℤ (Fin d �
 
 /-- The character `exp(2πi n·x)` on the standard torus. -/
 noncomputable def torusCharacter {d : ℕ} (n : Fin d → ℤ) (x : StandardTorus d) : ℂ :=
-  fourier 1 (torusPairing n x)
+  AddCircle.fourier 1 (torusPairing n x)
 
 theorem torusPairing_basis_inverse {d : ℕ} (b : Module.Basis (Fin d) ℤ (Fin d → ℤ))
     (n : Fin d → ℤ) (y : StandardTorus d) :
@@ -493,7 +493,7 @@ theorem torusCharacter_add_half_period {d : ℕ} (n : Fin d → ℤ) {a : Standa
   change torusPairing n (x + a) = torusPairing n x + torusPairing n a at hpair
   rw [torusCharacter, hpair, ha]
   simpa only [Int.cast_one, div_one, torusCharacter] using
-    fourier_add_half_inv_index (T := (1 : ℝ)) (n := (1 : ℤ))
+    AddCircle.fourier_add_half_inv_index (T := (1 : ℝ)) (n := (1 : ℤ))
       one_ne_zero zero_lt_one (torusPairing n x)
 
 open scoped Classical in
@@ -530,7 +530,7 @@ theorem saturatedAnnihilator_zsmul_surjective {d : ℕ} (L : Submodule ℤ (Fin 
     Function.Surjective (fun x : torusAnnihilator L => k • x) := by
   obtain ⟨r, _, ⟨e⟩, _⟩ := saturatedAnnihilator_is_torus L hL
   intro y
-  obtain ⟨x, hx⟩ := DivisibleBy.surjective_smul
+  obtain ⟨x, hx⟩ := IsDivisibleBy.surjective_smul
     ({i : Fin d // r ≤ i.val} → AddCircle (1 : ℝ)) ℤ hk (e y)
   refine ⟨e.symm x, ?_⟩
   apply e.injective

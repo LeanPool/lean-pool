@@ -53,7 +53,7 @@ theorem exists_linear_frequency_splitting
     · intro i
       exact realifyFunctional_zero (a i)
     · intro i j
-      simp only [Pi.zero_apply, map_zero, Finsupp.zero_apply, abs_zero]
+      simp only [Pi.zero_apply, map_zero, zero_apply, abs_zero]
       positivity
     · refine ⟨0, ?_⟩
       ext z
@@ -121,7 +121,7 @@ theorem exists_frequency_kernel_basis_logHeight
     calc
       _ = 2 * (H : ℝ) ^ 2 := by push_cast; rfl
       _ ≤ Real.exp 2 * (Real.exp (p + 1)) ^ 2 := by gcongr
-      _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; ring
   have hheight (z) (i j) : rationalLogHeight (b.repr (gen z i) j) ≤ 2 * p + 4 := by
     apply rationalLogHeight_le_of_height (H := 2 * H ^ 2) _ hHe
     cases z with

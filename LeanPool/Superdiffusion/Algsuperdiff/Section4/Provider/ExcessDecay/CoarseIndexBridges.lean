@@ -139,7 +139,7 @@ theorem ae_coveringCubeRatioCap_le_gapThree (d : ℕ) [NeZero d] :
   intro M s hsrange hregime hsmall hs L m n hmL hnm z t hst ht hstab
   have hs1 : s ≤ 1 := hsrange.2
   have ht0 : (0 : ℝ) < t := by linarith only [hs, hst]
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).property
   filter_upwards [hC M s hsrange hregime hsmall hs n z,
     ae_coveringCubeError_le_representative_gapThree M L n m z hs hst ht]
     with omega hcap herr
@@ -195,7 +195,7 @@ theorem ae_coveringCubeRatioCap_le_gapThree (d : ℕ) [NeZero d] :
   have hratio := max_ellipticityRatio_le_homogenizationError (d := d)
     (originCube d (n + 2))
     (parentRebasedFamily M L (n + 3) (wellPlacedCentre x m (n + 2)) z omega) ht0
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   rw [show isotropicComparatorMatrix (d := d) (Annealed.sigmaBar M (n + 3)) =
     scalarMatrix (d := d) ((Annealed.sigmaBar M (n + 3) : ℝ)) from rfl] at hE hEnn
   have hmax := hratio.trans (two_mul_dim_mul_sq_add_one_le_of_le hEnn hE)

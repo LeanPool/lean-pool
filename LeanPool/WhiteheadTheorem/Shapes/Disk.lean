@@ -22,9 +22,9 @@ namespace TopCat
 def diskBoundaryIncl (n : ℕ) : diskBoundary.{u} n ⟶ disk.{u} n :=
   ofHom
     { toFun := fun ⟨p, hp⟩ ↦ ⟨p, le_of_eq hp⟩
-      continuous_toFun := ⟨fun t ⟨s, ⟨r, hro, hrs⟩, hst⟩ ↦ by
-        rw [isOpen_induced_iff, ← hst, ← hrs]
-        tauto⟩ }
+      continuous_toFun :=
+        continuous_uliftUp.comp
+          (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_uliftDown) _) }
 
 instance isEmpty_diskBoundary_zero : IsEmpty (diskBoundary.{u} 0) := by
   unfold diskBoundary

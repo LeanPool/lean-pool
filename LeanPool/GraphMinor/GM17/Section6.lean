@@ -649,13 +649,13 @@ noncomputable def Portrayal.restrictQuotient {α : Type u} {β : Type v} {G : Hy
   have hQB_le : ∀ c ∈ π.Γ.C, QB c ≤ quotientVertices G Z := by
     intro c hc
     refine quotientVertices_mono ?_ Z
-    exact ⟨inter_subset_left.trans (π.cellGraph_le c hc).1,
-      inter_subset_left.trans (π.cellGraph_le c hc).2,
+    exact ⟨inter_subset_left.trans (π.cellGraph_le c hc).vertexSet_subset,
+      inter_subset_left.trans (π.cellGraph_le c hc).edgeSet_subset,
       fun e he => by
         ext v
         simp only [ends, Inter.inter, mem_ofPred_eq]
-        have h1 := congrArg (v ∈ ·) ((π.cellGraph_le c hc).3 e he.1)
-        have h2 := congrArg (v ∈ ·) (hsep.right_le.3 e he.2)
+        have h1 := congrArg (v ∈ ·) ((π.cellGraph_le c hc).ends_eq e he.1)
+        have h2 := congrArg (v ∈ ·) (hsep.right_le.ends_eq e he.2)
         dsimp [ends] at h1 h2
         exact ⟨fun h => ⟨h1.mp h, h2.mp h⟩, fun h => h1.mpr h.1⟩⟩
   have hQA_le : QA ≤ quotientVertices G Z := quotientVertices_mono hsep.left_le Z
@@ -672,12 +672,12 @@ noncomputable def Portrayal.restrictQuotient {α : Type u} {β : Type v} {G : Hy
         · exact hvc
         · exact (hvA hvA').elim
       · intro hvc
-        have hB := (hnotA_iff ((π.cellGraph_le c hc).1 hvc)).mp hvA
+        have hB := (hnotA_iff ((π.cellGraph_le c hc).vertexSet_subset hvc)).mp hvA
         exact Or.inl ⟨⟨hvc, hB.1⟩, hB.2⟩
     · constructor
       · exact fun ⟨⟨hvc, _⟩, _⟩ => hvc
       · intro hvc
-        have hB := (hnotA_iff ((π.cellGraph_le c hc).1 hvc)).mp hvA
+        have hB := (hnotA_iff ((π.cellGraph_le c hc).vertexSet_subset hvc)).mp hvA
         exact ⟨⟨hvc, hB.1⟩, hB.2⟩
   have hα'_other : ∀ {c₁ c₂ : Set π.S}, c₁ ∈ π.Γ.C → c₂ ∈ π.Γ.C → c₁ ≠ c₂ →
       ∀ {v : α}, v ∈ (α' c₁).vertexSet → v ∈ (α' c₂).vertexSet →
@@ -825,7 +825,7 @@ theorem Portrayal.restrictQuotient_isCentral {α : Type u} {β : Type v} {G : Hy
   classical
   set Z := A.vertexSet ∩ B.vertexSet
   have hsep := h𝒯.isSeparation hAB
-  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.1
+  have hZ_sub : Z ⊆ G.vertexSet := inter_subset_left.trans hsep.left_le.vertexSet_subset
   have hTangle' : IsTangle (quotientVertices G Z) (θ - Z.ncard) (quotientTangle G 𝒯 Z) :=
     theorem_4_2_proof h𝒯 hZ_sub (by omega)
   obtain ⟨hT_quot, _⟩ := theorem_6_2_proof h𝒯 π hT hwarp hZ_sub hZ_lt
@@ -894,22 +894,22 @@ theorem lemma_6_6_claim_1 {α : Type u} {β : Type v} {G : Hypergraph α β}
     i₁ = i₂ := by
   by_contra hne
   have hk : 2 ≤ k := E.two_le
-  have v12 : i₁.1 ≠ i₂.1 := fun h => hne (Fin.ext h)
-  have b1 := i₁.2
-  have b2 := i₂.2
+  have v12 : i₁.val ≠ i₂.val := fun h => hne (Fin.ext h)
+  have b1 := i₁.isLt
+  have b2 := i₂.isLt
   have hcyc : cyclicDist i₁ (nextIdx hk i₁) + cyclicDist (nextIdx hk i₁) i₂ +
       cyclicDist i₂ (nextIdx hk i₂) ≤ k := by
-    have hnext1 : (nextIdx hk i₁).1 = if i₁.1 + 1 < k then i₁.1 + 1 else 0 := by
+    have hnext1 : (nextIdx hk i₁).val = if i₁.val + 1 < k then i₁.val + 1 else 0 := by
       dsimp [nextIdx, cyclicSucc]
       split_ifs with h
       · exact Nat.mod_eq_of_lt h
-      · have : i₁.1 + 1 = k := by omega
+      · have : i₁.val + 1 = k := by omega
         rw [this, Nat.mod_self]
-    have hnext2 : (nextIdx hk i₂).1 = if i₂.1 + 1 < k then i₂.1 + 1 else 0 := by
+    have hnext2 : (nextIdx hk i₂).val = if i₂.val + 1 < k then i₂.val + 1 else 0 := by
       dsimp [nextIdx, cyclicSucc]
       split_ifs with h
       · exact Nat.mod_eq_of_lt h
-      · have : i₂.1 + 1 = k := by omega
+      · have : i₂.val + 1 = k := by omega
         rw [this, Nat.mod_self]
     simp only [cyclicDist_eq_ite, hnext1, hnext2]
     split_ifs <;> omega

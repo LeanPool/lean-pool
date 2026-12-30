@@ -73,7 +73,7 @@ def negativeShift (e : ℕ) : degreeLT R e →ₗ[R] degreeLT R (e + 1) :=
   ((LinearMap.mulLeft R (-X : R[X])).domRestrict (degreeLT R e)).codRestrict
     (degreeLT R (e + 1)) (fun q => mem_degreeLT.mpr <| by
       simpa only [LinearMap.domRestrict_apply, LinearMap.mulLeft_apply, neg_mul] using
-        degree_neg_X_mul_lt (mem_degreeLT.mp q.2))
+        degree_neg_X_mul_lt (mem_degreeLT.mp q.property))
 
 /-- Increase the allowed degree bound by one. -/
 def widen (e : ℕ) : degreeLT R e →ₗ[R] degreeLT R (e + 1) :=
@@ -116,11 +116,11 @@ theorem toKernel_bijective (e : ℕ) : Function.Bijective (toKernel (R := R) e) 
   · intro p q h
     apply Subtype.ext
     have hc := congrArg (fun z : LinearMap.ker (diagonal (R := R) e) =>
-      (z.1.2 : R[X])) h
+      (z.val.2 : R[X])) h
     simpa only [toKernel_coe, determinant_snd] using hc
   · rintro ⟨p, hp⟩
     let q : degreeLT R e := ⟨(p.2 : R[X]), mem_degreeLT.mpr <|
-      degree_lt_of_diagonal_eq_zero (mem_degreeLT.mp p.1.2) hp⟩
+      degree_lt_of_diagonal_eq_zero (mem_degreeLT.mp p.1.property) hp⟩
     refine ⟨q, Subtype.ext ?_⟩
     change determinant (R := R) e q = p
     apply Prod.ext
@@ -147,10 +147,10 @@ theorem degree_diagonal_lt (e : ℕ) (p : BoundedPair R e) :
     (diagonal e p).degree < (e + 2 : ℕ) := by
   change ((p.1 : R[X]) + X * (p.2 : R[X])).degree < ((e + 2 : ℕ) : WithBot ℕ)
   refine (degree_add_le _ _).trans_lt (max_lt ?_ ?_)
-  · refine (mem_degreeLT.mp p.1.2).trans_le ?_
+  · refine (mem_degreeLT.mp p.1.property).trans_le ?_
     exact_mod_cast (show e + 1 ≤ e + 2 by omega)
   · simpa only [degree_neg, Nat.add_assoc] using
-      degree_neg_X_mul_lt (mem_degreeLT.mp p.2.2)
+      degree_neg_X_mul_lt (mem_degreeLT.mp p.2.property)
 
 /-- Diagonal substitution with both the domain and codomain degree bounded. -/
 def diagonalToDegreeLT (e : ℕ) : BoundedPair R e →ₗ[R] degreeLT R (e + 2) :=
@@ -175,7 +175,7 @@ theorem diagonalToDegreeLT_surjective (e : ℕ) :
   let A : degreeLT R (e + 1) := ⟨C ((p : R[X]).coeff 0), mem_degreeLT.mpr <|
     degree_C_lt.trans_le (by exact_mod_cast (show 1 ≤ e + 1 by omega))⟩
   let B : degreeLT R (e + 1) := ⟨(p : R[X]).divX, mem_degreeLT.mpr <|
-    degree_divX_lt (by simpa only [Nat.add_assoc] using mem_degreeLT.mp p.2)⟩
+    degree_divX_lt (by simpa only [Nat.add_assoc] using mem_degreeLT.mp p.property)⟩
   refine ⟨(A, B), ?_⟩
   apply Subtype.ext
   change C ((p : R[X]).coeff 0) + X * (p : R[X]).divX = (p : R[X])

@@ -27,7 +27,7 @@ open scoped NNReal ENNReal BigOperators
 private theorem scForce_measurableSet_heavyGeodesicEdge (v : ℝ≥0) (z : Vertex 1) (e : Edge 1) :
     MeasurableSet (scHeavyGeodesicEdge v z e) := by
   let paths (γ : (latticeGraph 1).Walk 0 z) : Set (Config 1) :=
-    {ω | γ.IsPath} ∩ {ω | walkCost ω γ = passageTime ω 0 z} ∩ {ω | e.1 ∈ γ.edges}
+    {ω | γ.IsPath} ∩ {ω | walkCost ω γ = passageTime ω 0 z} ∩ {ω | e.val ∈ γ.edges}
   have heq : scHeavyGeodesicEdge v z e = {ω | v ≤ ω e} ∩ ⋃ γ, paths γ := by
     ext ω
     simp only [scHeavyGeodesicEdge, mem_ofPred_eq, mem_inter_iff, mem_iUnion, paths, and_assoc]

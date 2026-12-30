@@ -125,7 +125,7 @@ theorem pcls (S : Co g ψ φ χ p W X R ρ) {U V : Set ℂ} (hQ : QL g U V) (hs 
   have h0 := r1 hy.1
   obtain ⟨K, hK⟩ := e1 h2
   obtain ⟨h, y', C, L⟩ := hK p R (S.pair.mono h1 h2 le_rfl S.pair.one_lt) (S.zero h0)
-  have h3 : Cls y' g U := (cls_res hQ S.ql hs).2 (S.cls h0 y'.2 (C.mono h1) L)
+  have h3 : Cls y' g U := (cls_res hQ S.ql hs).2 (S.cls h0 y'.property (C.mono h1) L)
   have h4 : y' = y := strUnique _ _ _ _ _ hQ h3 hy
   exact ⟨K, h, h4 ▸ C, L⟩
 
@@ -133,7 +133,7 @@ lemma fn_sub {U : Set ℂ} (h h' : Tan U) {z : ℂ} (hz : z ∈ closure U) :
     ‖fn h z - fn h' z‖ ≤ ‖h - h'‖ :=
   by
   rw [HC.fn_of h hz, HC.fn_of h' hz, add_sub_add_right_eq_sub]
-  exact (h - h').1.norm_coe_le_norm ⟨z, hz⟩
+  exact (h - h').val.norm_coe_le_norm ⟨z, hz⟩
 
 /-- a preconnected compact subset of the source stays in the source -/
 lemma stay {U Q Z : Set ℂ} {h₀ : Tan U} (hQ : IsOpen Q) (hZ : IsCompact Z)
@@ -261,7 +261,7 @@ theorem lyClose : Ly.Close := by
         linarith
       have e3 : L * ‖h - h'‖ ≤ (L + 1) * ‖h' - h‖ := by rw [norm_sub_rev]; nlinarith
       obtain ⟨D, b, b1, b2, b3, -, b5, b6⟩ :=
-        hcl q q' x x.2 n1.pair.diff n1'.pair.diff
+        hcl q q' x x.property n1.pair.diff n1'.pair.diff
           (fun w hw => (n5 w hw).1.trans (min_le_left _ _))
           (fun w hw => (n5 w hw).2.trans (min_le_left _ _))
           (pcls K q1 (n3.trans q2) hx (by linarith) (by linarith))

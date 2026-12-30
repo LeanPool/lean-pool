@@ -14,6 +14,7 @@ public import LeanPool.MandelbrotLocalConnectivity.Passage
 public import LeanPool.MandelbrotLocalConnectivity.SiblingAngles
 public import LeanPool.MandelbrotLocalConnectivity.Koebe
 public import LeanPool.MandelbrotLocalConnectivity.FirstStep
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Sections 19 and 20 of [Jas26b]: angles and passages along the sibling ray
@@ -3586,19 +3587,13 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
     (hOn : ∀ᶠ i in U, On (S i) (η i) (ρ i) (v i) (τ i))
     (hP : ∀ᶠ i in U, Pair (S i).q ε (δ i) (ρ i) (a i) (s i)) :
     Tendsto (fun i => mt (S i).q ε (a i)) U atTop ∧
-      (∀ᶠ i in U, ‖((mt (S i).q ε (a i) : ℕ) : ℂ) * v i‖ ≤ 2 * π - π * ε / 4) ∧
-        (∃ R : ℝ,
-            ∀ᶠ i in U,
-              ‖pos (S i).comp (mt (S i).q ε (a i)) (v i) ((S i).w (v i) (s i))‖ ≤ R) ∧
-          Tendsto
-              (fun i =>
+      (∀ᶠ i in U, ‖((mt (S i).q ε (a i) : ℕ) : ℂ) * v i‖ ≤ 2 * π - π * ε / 4) ∧ (∃ R : ℝ,
+            ∀ᶠ i in U, ‖pos (S i).comp (mt (S i).q ε (a i)) (v i) ((S i).w (v i) (s i))‖ ≤ R) ∧
+          Tendsto (fun i =>
                 ‖(S i).ze (v i) 0 (s i) + (S i).w (v i) (s i)‖ /
                   ‖(S i).comp.e (mt (S i).q ε (a i)) (v i)‖)
               U (𝓝 0) ∧
-            (Tendsto η U (𝓝 0) →
-              Tendsto δ U (𝓝 0) →
-                Tendsto
-                  (fun i =>
+            (Tendsto η U (𝓝 0) → Tendsto δ U (𝓝 0) → Tendsto (fun i =>
                     pos (S i).comp (mt (S i).q ε (a i)) (v i) ((S i).w (v i) (s i)) -
                       pos (S i).comp (mt (S i).q ε (a i)) (v i) ((S i).w (v i) (a i)))
                   U (𝓝 0)) :=
@@ -3615,8 +3610,7 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
   have hMlt : π * (2 - ε / 4) < 2 * π := by
     rw [hM]; have : 0 < π * ε / 4 := by positivity
     linarith
-  have hs0 : ∀ᶠ i in U, 0 ≤ s i :=
-    hP.mono fun i h => (Nat.cast_nonneg _).trans (h.1.trans h.2.1)
+  have hs0 : ∀ᶠ i in U, 0 ≤ s i := hP.mono fun i h => (Nat.cast_nonneg _).trans (h.1.trans h.2.1)
   rcases U.em (fun i => a i ≤ (1 - ε / 2) * (S i).q) with hA | hB
   · -- the first range
     have hmt : ∀ᶠ i in U, mt (S i).q ε (a i) = ⌊a i⌋₊ := hA.mono fun i h => ite_eq_left h
@@ -3639,22 +3633,19 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
     have hc2 : ∀ᶠ i in U, ‖((mt (S i).q ε (a i) : ℕ) : ℂ) * v i‖ ≤ 2 * π - π * ε / 4 := by
       filter_upwards [c2, hmt] with i a1 a2; rw [a2, ← hM]; exact a1
     obtain ⟨C', hC', hCb⟩ := pos_bdd (σ₀ := 1 / 2) (σ₁ := 3) (by norm_num) hMlt
-    have hbd :
-      ∀ᶠ i in U,
+    have hbd : ∀ᶠ i in U,
         ‖pos (S i).comp (mt (S i).q ε (a i)) (v i) ((S i).w (v i) (s i))‖ ≤ C' + 1 :=
       by
       filter_upwards [d1, Metric.tendsto_nhds.1 d3 1 one_pos, hmt] with i a1 a2 a3
       rw [dist_zero_right] at a2
       rw [a3]
-      have :=
-        norm_le_norm_add_norm_sub' (pos (S i).comp ⌊a i⌋₊ (v i) ((S i).w (v i) (s i)))
+      have := norm_le_norm_add_norm_sub' (pos (S i).comp ⌊a i⌋₊ (v i) ((S i).w (v i) (s i)))
           (posW (s i / ⌊a i⌋₊) (⌊a i⌋₊ * v i))
       have b4 := (hCb _ a1).1
       simp only at b4
       linarith
     refine ⟨hc1, hc2, ⟨_, hbd⟩, ?_, fun hη0 hδ0 => ?_⟩
-    · refine
-        opp_small H hL (ε := π * ε / 4) (by positivity) hsmall le_rfl hc1 hOn1 hc2 hbd (c :=
+    · refine opp_small H hL (ε := π * ε / 4) (by positivity) hsmall le_rfl hc1 hOn1 hc2 hbd (c :=
           ε / 8) (by positivity) (by linarith) hs0 ?_
           (hP.mono fun i h => by linarith [h.2.2.1])
       filter_upwards [hP', hmt, ha0,
@@ -3683,8 +3674,7 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
     have hmt : ∀ᶠ i in U, mt (S i).q ε (a i) = ⌈(S i).q - a i⌉₊ :=
       hB.mono fun i h => ite_eq_right h
     have hP' := (hP.and hB').mono fun i h => h.1.second_range h.2
-    obtain ⟨c1, c2, c3⟩ :=
-      pkgB H hL h0 h1 h203 hη hOn
+    obtain ⟨c1, c2, c3⟩ := pkgB H hL h0 h1 h203 hη hOn
         (hP'.and hB' |>.mono fun i h => ⟨h.2, by linarith [h.1.1, h.1.2.1]⟩)
     set m : ι → ℕ := fun i => ⌈(S i).q - a i⌉₊ with hm
     have hc1 : Tendsto (fun i => mt (S i).q ε (a i)) U atTop :=
@@ -3699,9 +3689,7 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
       exact
         ⟨Nat.le_ceil _, Nat.ceil_lt_add_one (by linarith [a1.1, a1.2.1])⟩
           -- the general point
-    have hgen :
-      ∀ t : ι → ℝ,
-        (∀ᶠ i in U,
+    have hgen : ∀ t : ι → ℝ, (∀ᶠ i in U,
             a i ≤ t i ∧ t i ≤ (S i).q - ρ i ∧ (S i).q - a i ≤ (1 + δ i) * ((S i).q - t i)) →
           (∃ R : ℝ, ∀ᶠ i in U, ‖pos (S i).comp (m i) (v i) ((S i).w (v i) (t i))‖ ≤ R) ∧
             (Tendsto η U (𝓝 0) →
@@ -3717,10 +3705,7 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
         filter_upwards [ht, hρ0] with i a1 a2
         exact ⟨Nat.le_ceil _, Nat.ceil_lt_add_one (by linarith [a1.2.1])⟩
       have hpt : ∀ i, (S i).q - (y i : ℝ) + x i = t i := fun i => by simp only [hx]; ring
-      have hrange :
-        ∀ᶠ i in U,
-          x i ∈ Icc (0 : ℝ) 1 ∧
-            ρ i / 2 ≤ y i ∧
+      have hrange : ∀ᶠ i in U, x i ∈ Icc (0 : ℝ) 1 ∧ ρ i / 2 ≤ y i ∧
               (y i : ℝ) ≤ ε * (S i).q ∧ 1 / 3 * (m i : ℝ) ≤ y i ∧ (y i : ℝ) ≤ 3 * m i :=
         by
         filter_upwards [ht, hρ0, hyb, hmb, hB', hδ,
@@ -3785,10 +3770,7 @@ lemma pair_lim (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
       have b2 : (S i).q - a i ≤ 2 * ((S i).q - s i) := by nlinarith [a1.2.2, a5.2]
       simp only [hm] at a3 a4 ⊢
       linarith [a3.2]
-    · have f :=
-        (g2 hη0 hδ0).sub
-          ((hgen a
-                (by
+    · have f := (g2 hη0 hδ0).sub ((hgen a (by
                   filter_upwards [hP', hρ0, hδ] with i a1 a2 a3
                   exact ⟨le_rfl, a1.1.trans a1.2.1, by nlinarith [a1.1, a1.2.1, a3.1]⟩)).2
             hη0 hδ0)
@@ -4265,8 +4247,8 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
   have hGc : ContinuousOn G (ball b R) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hGe _ y.2]; rfl
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
+    rw [domRestrict_apply, hGe _ y.property]; rfl
   have hGa : G z₀ = Z α := by rw [hGe z₀ hz, hg0]
   have hder : ∀ y ∈ ball b R, HasDerivAt G (P.derivative.eval (G y))⁻¹ y := fun y h =>
     by
@@ -4283,8 +4265,8 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
   have hlift : ∀ t ∈ Icc α β, Z t = G (P.eval (Z t)) :=
     by
     have : PreconnectedSpace (Icc α β) := Subtype.preconnectedSpace isPreconnected_Icc
-    let g₁ : Icc α β → P.eval ⁻¹' ball b R := fun t => ⟨Z t, hsub (hb t t.2)⟩
-    let g₂ : Icc α β → P.eval ⁻¹' ball b R := fun t => g ⟨P.eval (Z t), hsub (hb t t.2)⟩
+    let g₁ : Icc α β → P.eval ⁻¹' ball b R := fun t => ⟨Z t, hsub (hb t t.property)⟩
+    let g₂ : Icc α β → P.eval ⁻¹' ball b R := fun t => g ⟨P.eval (Z t), hsub (hb t t.property)⟩
     have hZ' : Continuous fun t : Icc α β => Z t :=
       continuousOn_iff_continuous_domRestrict.1 hZ
     have c1 : Continuous g₁ := hZ'.subtype_mk _
@@ -4293,7 +4275,7 @@ lemma lift_disk (P : Polynomial ℂ) {b : ℂ} {R : ℝ} (hR : 0 < R)
       (ball b R).restrictPreimage P.eval ∘ g₁ = (ball b R).restrictPreimage P.eval ∘ g₂ :=
       by
       funext t
-      have := congrFun hg ⟨P.eval (Z t), hsub (hb t t.2)⟩
+      have := congrFun hg ⟨P.eval (Z t), hsub (hb t t.property)⟩
       exact this.symm
     have := hcov.eq_of_comp_eq c1 c2 he ⟨α, hα⟩ hg0.symm
     intro t ht
@@ -4754,21 +4736,29 @@ private lemma direction_limit_div_ceil (U : Ultrafilter ι) {B : ι → ℂ} {j1
   have a4 : (j1 i : ℂ) ≠ 0 := by exact_mod_cast a2.ne'
   simp only [Function.comp]; push_cast; field_simp
 
+/-- The bounds of `g 0` and of its derivative on the disk of radius `R`. -/
+private lemma norm_g_zero_le_and_norm_deriv_le {R Cg : ℝ} (hCg : Cg = Real.exp (2 * π * R) + 1)
+    {y : ℂ} (hy : ‖y‖ ≤ R) : ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg := by
+  have hπ := Real.pi_gt_three
+  have hCg1 : 1 ≤ Cg := by have := Real.exp_pos (2 * π * R); linarith
+  have h2 : ‖exp (2 * π * I * y)‖ ≤ Real.exp (2 * π * R) := by
+    refine (norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_)
+    rw [norm_mul, Passage.norm_tpi]; gcongr
+  rw [(g0_deriv y).deriv, g0_eq, norm_div, norm_neg, Passage.norm_tpi]
+  constructor
+  · rw [div_le_iff₀ (by positivity)]; nlinarith [norm_nonneg (exp (2 * π * I * y))]
+  · linarith
+
 /-- The direction step in the proof of Lemma 20.5, along an ultrafilter. -/
-lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0 : 0 < ε)
-    (h1 : ε ≤ 1 / 1000)
-    (h203 : ∀ᶠ i in U, C203 (S i) ε C) {ρ s : ι → ℝ} {v τ : ι → ℂ}
-    (hOn : ∀ᶠ i in U, On (S i) (1 / 1000) (ρ i) (v i) (τ i))
-    (hs : ∀ᶠ i in U, (ls (S i).q : ℝ) ≤ s i ∧ s i ≤ (S i).q - ρ i)
-    (hZ : ∀ᶠ i in U, pos (S i).comp (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i))
-        ∈ ball (-1 / 2 : ℂ) (1 / 50))
-    (hB1 : ∀ᶠ i in U, (ls (S i).q : ℝ) ≤ ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i)
-        (ll (S i).q) (s i))‖)
-    (hB2 : Tendsto (fun i => ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i))‖
-      / (ll (S i).q : ℝ)) U (𝓝 0))
-    {δ : ℝ} (hδ : 0 < δ)
-    (hdir : ∀ᶠ i in U, δ ≤ ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i))
-      / ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i))‖ + 1‖) : False := by
+lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1
+    / 1000) (h203 : ∀ᶠ i in U, C203 (S i) ε C) {ρ s : ι → ℝ} {v τ : ι → ℂ} (hOn : ∀ᶠ i in U, On (S
+    i) (1 / 1000) (ρ i) (v i) (τ i)) (hs : ∀ᶠ i in U, (ls (S i).q : ℝ) ≤ s i ∧ s i ≤ (S i).q - ρ
+    i) (hZ : ∀ᶠ i in U, pos (S i).comp (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i)) ∈
+    ball (-1 / 2 : ℂ) (1 / 50)) (hB1 : ∀ᶠ i in U, (ls (S i).q : ℝ) ≤ ‖(S i).comp.b (ll (S i).q) (v
+    i) ((S i).ze (v i) (ll (S i).q) (s i))‖) (hB2 : Tendsto (fun i => ‖(S i).comp.b (ll (S i).q)
+    (v i) ((S i).ze (v i) (ll (S i).q) (s i))‖ / (ll (S i).q : ℝ)) U (𝓝 0)) {δ : ℝ} (hδ : 0 < δ)
+    (hdir : ∀ᶠ i in U, δ ≤ ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i)) /
+    ‖(S i).comp.b (ll (S i).q) (v i) ((S i).ze (v i) (ll (S i).q) (s i))‖ + 1‖) : False := by
   set l : ι → ℕ := fun i => ll (S i).q with hl
   set B : ι → ℂ := fun i => (S i).comp.b (l i) (v i) ((S i).ze (v i) (l i) (s i)) with hBdef
   have hk := hL.k_top H
@@ -4778,10 +4768,9 @@ lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
   have hlr : Tendsto (fun i => ((l i : ℕ) : ℝ)) U atTop := tendsto_natCast_atTop_atTop.comp hlt
   have hlv : Tendsto (fun i => (l i : ℝ) * ‖v i‖) U (𝓝 0) :=
     On.lv H hL (Eventually.of_forall fun _ => by norm_num) hOn
-  have hBt : Tendsto (fun i => ‖B i‖) U atTop :=
-    tendsto_atTop_mono' (U : Filter ι) (f₁ := fun i => ((ls (S i).q : ℕ) : ℝ)) (f₂ :=
-        fun i => ‖B i‖) hB1
-      (tendsto_natCast_atTop_atTop.comp hL.ls_top)
+  have hBt : Tendsto (fun i => ‖B i‖) U atTop := tendsto_atTop_mono' (U : Filter ι) (f₁ := fun i
+    => ((ls (S i).q : ℕ) : ℝ)) (f₂ := fun i => ‖B i‖) hB1 (tendsto_natCast_atTop_atTop.comp
+    hL.ls_top)
   obtain ⟨υ, hυ, hυn, hυ2⟩ := normalized_direction_of_norm_tendsto_atTop hBt hδ hdir
   -- the turn `j₁ = ⌈800|b|⌉`
   set j1 : ι → ℕ := fun i => ⌈800 * ‖B i‖⌉₊ with hj1
@@ -4875,15 +4864,8 @@ lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
     rintro y ⟨t, ht, hy⟩
     have := norm_le_norm_add_norm_sub' y (Lw (W0 + t))
     linarith [hR0 t ht]
-  have hgb : ∀ y : ℂ, ‖y‖ ≤ R0 + 2 → ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg := by
-    intro y hy
-    have h2 : ‖exp (2 * π * I * y)‖ ≤ Real.exp (2 * π * (R0 + 2)) := by
-      refine (norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_)
-      rw [norm_mul, Passage.norm_tpi]; gcongr
-    rw [(g0_deriv y).deriv, g0_eq, norm_div, norm_neg, Passage.norm_tpi]
-    constructor
-    · rw [div_le_iff₀ (by positivity)]; nlinarith [norm_nonneg (exp (2 * π * I * y))]
-    · linarith
+  have hgb : ∀ y : ℂ, ‖y‖ ≤ R0 + 2 → ‖g 0 y‖ ≤ Cg ∧ ‖deriv (g 0) y‖ ≤ Cg :=
+    fun _ hy => norm_g_zero_le_and_norm_deriv_le hCg hy
   obtain ⟨εg, hεg, hgc⟩ := g_close (R := R0 + 2) (half_pos hηf0)
   obtain ⟨k₃, J₃, -, h165⟩ := Passage.prop_16_5a H.pass (ε := π) Real.pi_pos (by linarith)
       (R0 + 2) (half_pos hηf0)
@@ -4893,8 +4875,7 @@ lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
   have hflow : ∀ᶠ i in U, ‖pos (S i).comp (j1 i) (v i) ((S i).ze (v i) 0 (s i))‖ ≤ R0 + 1 := by
     filter_upwards [hk.eventually_ge_atTop k₃, hj1t.eventually_ge_atTop J₃, hjv, hj1l,
       hlv.eventually (gt_mem_nhds hεg), hj1r.eventually_ge_atTop (Cg ^ 2 / ηf + 1), hy0d, hdown,
-          hdom]
-      with i a1 a2 a3 a4 a5 a6 a7 a8 a9
+      hdom] with i a1 a2 a3 a4 a5 a6 a7 a8 a9
     obtain ⟨T, a10, a11⟩ := a9
     have hjv1 := a3 (j1 i) (by omega)
     have hj : (1 : ℝ) ≤ j1 i := by
@@ -4926,13 +4907,11 @@ lemma dir_core (H : Fam S r) (U : Ultrafilter ι) (hL : Lg S U) {ε C : ℝ} (h0
       have c3 : Real.exp Cg * (‖y0 i - Lw (W0 + ((0 : ℝ) : ℂ))‖ + ηf + Cg ^ 2 / (j1 i : ℝ))
           ≤ Real.exp Cg * (ηf + ηf + ηf) := by gcongr
       linarith
-    have L1 := Passage.lemma_16_1a (x := fun t : ℝ => Lw (W0 + t)) (g := g 0)
-      (G := fun y => y + (S i).comp.D (j1 i) (v i) y) (s₁ := 1) (ϱ := 1) (Cg := Cg) (η := ηf)
-      (N := (j1 i : ℝ)) (U := univ) isOpen_univ le_rfl hj hxd (subset_univ _)
-      (fun y _ => (g0_deriv y).differentiableAt.differentiableWithinAt) hCg1
-      (fun y hy => (hgb y (hpn y hy)).1) (fun y hy => (hgb y (hpn y hy)).2) hηf0.le hG le_rfl
-          hsmall (j1 i)
-      (by rw [mul_one])
+    have L1 := Passage.lemma_16_1a (x := fun t : ℝ => Lw (W0 + t)) (g := g 0) (G := fun y => y +
+      (S i).comp.D (j1 i) (v i) y) (s₁ := 1) (ϱ := 1) (Cg := Cg) (η := ηf) (N := (j1 i : ℝ)) (U :=
+      univ) isOpen_univ le_rfl hj hxd (subset_univ _) (fun y _ => (g0_deriv
+      y).differentiableAt.differentiableWithinAt) hCg1 (fun y hy => (hgb y (hpn y hy)).1) (fun y
+      hy => (hgb y (hpn y hy)).2) hηf0.le hG le_rfl hsmall (j1 i) (by rw [mul_one])
     rw [div_self hj0.ne', ← pos_iter a8.1] at L1
     have hit : ((S i).comp.F (v i))^[j1 i] ((S i).ze (v i) (j1 i) (s i)) = (S i).ze (v i) 0 (s i)
         := by
@@ -5305,7 +5284,7 @@ private lemma chain_growth_bound {A δ C₃ : ℝ} {N q : ℕ} (hA : 0 ≤ A)
   have h1 : (1 + A * δ) ^ N ≤ Real.exp (Real.log (2 * q) / 100) := by
     calc (1 + A * δ) ^ N ≤ Real.exp (A * δ) ^ N := by
           gcongr; linarith only [Real.add_one_le_exp (A * δ)]
-      _ = Real.exp (N * (A * δ)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (N * (A * δ)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (Real.log (2 * q) / 100) := by
           refine Real.exp_le_exp.2 ?_
           have hlog : (0 : ℝ) ≤ Real.log (2 * q) := Real.log_nonneg (by

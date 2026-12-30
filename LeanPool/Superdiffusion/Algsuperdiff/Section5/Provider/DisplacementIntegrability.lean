@@ -57,7 +57,7 @@ theorem exists_ae_integrable_streamProcess_norm_rpow
   intro p hp
   exact (integral_norm_onePointRetract_streamProcess_rpow_le_of_triadic_sq_tail
     M omega t.toNNReal
-    (zpow_pos (by norm_num : (0 : ℝ) < 3) (confinementScale S L omega.1))
+    (zpow_pos (by norm_num : (0 : ℝ) < 3) (confinementScale S L omega.val))
     hcbar hcbar1 hp homega).1
 
 /-- The first and second displacement observables have finite Bochner integrals. -/

@@ -32,11 +32,10 @@ public import LeanPool.Freely290.GeneratedOneTwoThreeCrossNeighborFourteenUpgrad
 
 namespace Freely290
 
-/-- Look up the coefficient code by its representative index. -/
-def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes :
-    Fin 242 → OneTwoThreeCrossNeighborFourteenUpgradeCode :=
+/-- Chunk 0 of the table `oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes`. -/
+def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodesChunk0 :
+    Fin 121 → OneTwoThreeCrossNeighborFourteenUpgradeCode :=
   Fin.append
-    (Fin.append
       (Fin.append
         (Fin.append
           (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative000Code,
@@ -163,8 +162,12 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes :
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative117Code,
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative118Code,
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative119Code,
-            oneTwoThreeCrossNeighborFourteenUpgradeRepresentative120Code]))))
-    (Fin.append
+            oneTwoThreeCrossNeighborFourteenUpgradeRepresentative120Code])))
+
+/-- Chunk 1 of the table `oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes`. -/
+def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodesChunk1 :
+    Fin 121 → OneTwoThreeCrossNeighborFourteenUpgradeCode :=
+  Fin.append
       (Fin.append
         (Fin.append
           (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative121Code,
@@ -291,7 +294,13 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes :
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative238Code,
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative239Code,
             oneTwoThreeCrossNeighborFourteenUpgradeRepresentative240Code,
-            oneTwoThreeCrossNeighborFourteenUpgradeRepresentative241Code]))))
+            oneTwoThreeCrossNeighborFourteenUpgradeRepresentative241Code])))
+
+/-- Look up the coefficient code by its representative index. -/
+def oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodes :
+    Fin 242 → OneTwoThreeCrossNeighborFourteenUpgradeCode :=
+  Fin.append oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodesChunk0
+    oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCodesChunk1
 
 private theorem oneTwoThreeCrossNeighborFourteenUpgradeRepresentativeCasesLeft (i : Fin 121) :
     Universal

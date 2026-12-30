@@ -49,7 +49,7 @@ def Carrier (d : ℕ) :=
       ∀ x, x ∈ euclideanBall R → IsEllipticMatrix ε ε⁻¹ (a x)}
 
 instance instCoeFunCarrier (d : ℕ) : CoeFun (Carrier d) (fun _ => CoeffField d) where
-  coe a := a.1
+  coe a := a.val
 
 /-- The Lebesgue integral of the coefficient pairing `e'·a e` against a scalar probe. -/
 @[expose]
@@ -192,10 +192,10 @@ def Carrier.translate {d : ℕ} (z : Fin d → ℤ) (a : Carrier d) : Carrier d 
   property := by
     constructor
     · intro i j
-      exact (a.2.1 i j).comp (measurable_id.add measurable_const)
+      exact (a.property.1 i j).comp (measurable_id.add measurable_const)
     · intro R hR
       obtain ⟨ε, hε, hεone, hEll⟩ :=
-        a.2.2 (R + euclideanNorm (intVecToRealVec z) + 1) (by
+        a.property.2 (R + euclideanNorm (intVecToRealVec z) + 1) (by
           have hnonneg : 0 ≤ euclideanNorm (intVecToRealVec z) :=
             euclideanNorm_nonneg _
           linarith)
@@ -224,9 +224,9 @@ def Carrier.adjoint {d : ℕ} (a : Carrier d) : Carrier d where
   property := by
     constructor
     · intro i j
-      simpa [matTranspose] using a.2.1 j i
+      simpa [matTranspose] using a.property.1 j i
     · intro R hR
-      obtain ⟨ε, hε, hεone, hEll⟩ := a.2.2 R hR
+      obtain ⟨ε, hε, hεone, hEll⟩ := a.property.2 R hR
       exact ⟨ε, hε, hεone, fun x hx => isEllipticMatrix_transpose (hEll x hx)⟩
 
 @[simp] theorem Carrier.adjoint_apply {d : ℕ} (a : Carrier d) (x : Vec d) :
@@ -250,12 +250,12 @@ def Carrier.rotate {d : ℕ} (R : Mat d) (hR : IsSignedPermutationMatrix R)
             (matTranspose R) i k * (a (matVecMul R x) k l * R l j)) ?_
         intro k _
         have hEval : Measurable (fun x : Vec d => a (matVecMul R x) k l) :=
-          (a.2.1 k l).comp (signedPermutationHomeomorph R hR).continuous_toFun.measurable
+          (a.property.1 k l).comp (signedPermutationHomeomorph R hR).continuous_toFun.measurable
         exact measurable_const.mul (hEval.mul measurable_const)
       simpa [f, Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul, mul_assoc] using
         (Finset.measurable_sum (s := Finset.univ) (f := f) hf)
     · intro r hr
-      obtain ⟨ε, hε, hεone, hEll⟩ := a.2.2 r hr
+      obtain ⟨ε, hε, hεone, hEll⟩ := a.property.2 r hr
       refine ⟨ε, hε, hεone, ?_⟩
       intro x hx
       apply isEllipticMatrix_rotate hR

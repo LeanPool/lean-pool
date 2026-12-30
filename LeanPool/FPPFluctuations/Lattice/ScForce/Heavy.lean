@@ -38,7 +38,7 @@ private theorem scForce_heavyCount_le_sum {u y z : Vertex 1}
     (γ : (latticeGraph 1).Walk 0 z) (q : (latticeGraph 1).Walk u y)
     (hq : q.IsSubwalk γ) (hp : γ.IsPath) {ω : Config 1}
     (hc : walkCost ω γ = passageTime ω 0 z) (v : ℝ≥0) (E : Finset (Edge 1))
-    (hE : ∀ e : Edge 1, (∀ x ∈ e.1, x ∈ q.support) → e ∈ E) :
+    (hE : ∀ e : Edge 1, (∀ x ∈ e.val, x ∈ q.support) → e ∈ E) :
     (heavyCount v ω q : ℝ) ≤
       ∑ e ∈ E, (scHeavyGeodesicEdge v z e).indicator (fun _ => (1 : ℝ)) ω := by
   classical
@@ -53,7 +53,7 @@ private theorem scForce_heavyCount_le_sum {u y z : Vertex 1}
   have hsum : (heavyCount v ω q : ℝ) =
       ∑ e ∈ walkEdgeFinset q, (if v ≤ ω e then 1 else 0 : ℝ) := by linarith only [hh]
   rw [hsum]
-  have hmem {e : Edge 1} (he' : e ∈ walkEdgeFinset q) : e.1 ∈ q.edges := by
+  have hmem {e : Edge 1} (he' : e ∈ walkEdgeFinset q) : e.val ∈ q.edges := by
     rw [walkEdgeFinset, List.mem_toFinset, List.mem_map] at he'
     obtain ⟨d, hd, rfl⟩ := he'
     exact List.mem_map.mpr ⟨d, hd, rfl⟩
@@ -62,7 +62,7 @@ private theorem scForce_heavyCount_le_sum {u y z : Vertex 1}
     apply hE e
     intro x hx
     exact SimpleGraph.Walk.mem_support_iff_exists_mem_edges.mpr
-      (Or.inr ⟨e.1, hmem he', hx⟩)
+      (Or.inr ⟨e.val, hmem he', hx⟩)
   calc
     _ ≤ ∑ e ∈ walkEdgeFinset q, (scHeavyGeodesicEdge v z e).indicator (fun _ => (1 : ℝ)) ω := by
       apply Finset.sum_le_sum

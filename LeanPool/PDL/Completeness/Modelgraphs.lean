@@ -31,7 +31,7 @@ but using membership to interpret the test operator. -/
 def Q {W : Finset (Finset Formula)} (R : Nat → W → W → Prop)
   : Program → W → W → Prop
 | ·c     => R c
-| ?'τ    => fun v w => v = w ∧ τ ∈ v.1
+| ?'τ    => fun v w => v = w ∧ τ ∈ v.val
 | α ⋓ β  => fun v w => Q R α v w ∨ Q R β v w
 | α;' β => Relation.Comp (Q R α) (Q R β)
 | ∗ α    => Relation.ReflTransGen (Q R α)
@@ -68,9 +68,9 @@ theorem loadClaimHelper {Worlds : Finset (Finset Formula)}
     {l : List { x // x ∈ Worlds }}
     (length_def : l.length + 1 = δ.length)
     (δφ_in_X : (⌈⌈δ⌉⌉φ) ∈ X.val)
-    (lchain : List.IsChain (pairRel MG.1) (List.zip ((?'⊤) :: δ) (X :: l ++ [Y])))
+    (lchain : List.IsChain (pairRel MG.val) (List.zip ((?'⊤) :: δ) (X :: l ++ [Y])))
     (IHδ : ∀ d ∈ δ, ∀ (X' Y' : { x // x ∈ Worlds }) φ',
-            (⌈d⌉φ') ∈ X'.1 → relate (MG.1) d X' Y' → φ' ∈ Y'.1)
+            (⌈d⌉φ') ∈ X'.val → relate (MG.val) d X' Y' → φ' ∈ Y'.val)
     (i : Fin (List.length (X :: l ++ [Y])))
     :
     (⌈⌈δ.drop i⌉⌉φ) ∈ ((X :: l ++ [Y]).get i).val := by
@@ -113,6 +113,140 @@ theorem loadClaimHelper {Worlds : Finset (Finset Formula)}
         List.getElem_zip] at lchain
       convert lchain
       apply get_eq_getzip
+
+/-- The case `∗β` of `loadedTruthLemmaProg`. The hypotheses `IHtests` and `IHprog` are the
+recursive calls to `loadedTruthLemma` and `loadedTruthLemmaProg` on smaller arguments. -/
+private theorem loadedTruth_star {Worlds : Finset (Finset Formula)} (MG : ModelGraph Worlds)
+    (β : Program)
+    (IHtests : ∀ (X : Worlds) ψ, lengthOfFormula ψ < lengthOfProgram (∗β) →
+      ψ ∈ X.val → evaluate MG.val X ψ)
+    (IHprog : ∀ d, lengthOfProgram d < lengthOfProgram (∗β) → ∀ (X' Y' : Worlds) φ',
+      (⌈d⌉φ') ∈ X'.val → relate MG.val d X' Y' → φ' ∈ Y'.val)
+    (X Y : Worlds) (φ : Formula) (boxP_in_X : (⌈∗β⌉φ) ∈ X.val)
+    (X_rel_Y : relate MG.val (∗β) X Y) : φ ∈ Y.val := by
+  simp only [relate] at X_rel_Y
+  rw [ReflTransGen.iff_finitelyManySteps] at X_rel_Y
+  rcases X_rel_Y with ⟨n, claim⟩
+  induction n generalizing X φ -- not generalizing Y, but φ to be replaced φ with ⌈∗β⌉φ below!
+  · clear IHtests IHprog
+    rcases claim with ⟨YS, X_def, Y_def, _⟩
+    have : YS.head = YS.last := by
+      clear * -YS
+      have := List.Vector.exists_eq_cons YS
+      aesop (rule_sets := [-default])
+    rw [this] at X_def
+    subst X_def Y_def
+    have := ((MG.property.1 (YS.last)).1 φ φ (∗β)).right.right.right.left boxP_in_X
+    rcases this with ⟨ℓ, mysat⟩
+    simp_all [Bset, F, P]
+  case succ m innerIH => -- Z U X_β_Z Z_βS_U IH_φ_in_Z =>
+    rcases claim with ⟨YS, X_def, Y_def, relSteps⟩
+    let Z := YS.get 1
+    have X_β_Z : relate MG.val β X Z := by
+      clear * -relSteps X_def
+      specialize relSteps 0
+      unfold Z
+      convert relSteps <;> aesop (rule_sets := [-default])
+    have := ((MG.property.1 X).1 φ φ (∗β)).right.right.right.left boxP_in_X
+    rcases this with ⟨ℓ, mysat⟩
+    simp only [Bset, List.all_append, List.all_map, Bool.and_eq_true, List.all_eq_true,
+      decide_eq_true_eq, Function.comp_apply] at mysat
+    -- Now we use the outer IH for C2 on all formulas in F(β,ℓ):
+    have X_ConF : evaluate MG.val X (con <| F β ℓ) := by
+      rw [conEval]
+      intro ψ ψ_in
+      have ψ_lt : lengthOfFormula ψ < lengthOfProgram (∗β) := by
+        apply @F_goes_down _ ℓ
+        simp only [F]
+        exact ψ_in
+      apply IHtests X ψ ψ_lt
+      apply mysat.1; simp only [F]; assumption
+    -- now use Lemma 34:
+    have := existsBoxFP β X_β_Z ℓ X_ConF
+    rcases this with ⟨δ, δ_in_P, X_δ_Z⟩
+    clear IHtests
+    -- Notes use δ ≠ [] from X ≠ Z, but ReflTransGen.iff_finitelyManySteps does not provide that.
+    cases em (δ = [])
+    case inl hyp =>
+      subst hyp
+      simp only [relateSeq] at X_δ_Z
+      apply innerIH X φ boxP_in_X
+      clear IHprog
+      -- rest here is similar to same part in the other case below.
+      refine ⟨YS.tail, ?_, ?_, ?_⟩
+      · rw [← List.Vector.get_zero]
+        rw [List.Vector.get_tail_succ]
+        aesop (rule_sets := [-default])
+      · rw [List.Vector.last_def]
+        rw [List.Vector.get_tail_succ]
+        aesop (rule_sets := [-default])
+      · intro i
+        clear * -relSteps
+        specialize relSteps i.succ
+        have : ((List.Vector.tail YS).get i.castSucc) = (YS.get ((Fin.succ i).castSucc)) := by
+          aesop (rule_sets := [-default])
+        rw [this]; clear this
+        have : ((List.Vector.tail YS).get i.succ) = (YS.get ((Fin.succ i).succ)) := by
+          aesop (rule_sets := [-default])
+        rw [this]; clear this
+        exact relSteps
+    case inr δ_notEmpty =>
+      have : (δ ++ [∗β]) ∈ P (∗β) ℓ := by
+        clear IHprog
+        simp [P]
+        simp_all
+      have δβSφ_in_X : (⌈⌈δ⌉⌉⌈∗β⌉φ) ∈ X.val := by
+        clear IHprog
+        have := mysat.2 _ this
+        simp_all [boxes_append]
+      have : (⌈∗β⌉φ) ∈ Z.val := by
+        clear innerIH
+        -- Now we apply IH of C4 loadedTruthLemmaProg to all elements in δ
+        have IHδ : ∀ d ∈ δ, ∀ (X' Y' : Worlds),
+            ∀ φ', (⌈d⌉φ') ∈ X'.val → relate MG.val d X' Y' → φ' ∈ Y'.val := by
+          intro d d_in_δ
+          apply IHprog d
+          have hd := PgoesDown d_in_δ δ_in_P
+          split at hd
+          · subst d
+            simp only [lengthOfProgram]
+            omega
+          · split at hd <;> simp only [lengthOfProgram] <;> omega
+        have := relateSeq_toChain' X_δ_Z δ_notEmpty
+        rcases this with ⟨l, length_def, lchain⟩
+        -- now combine lchain with IHδ
+        suffices loadClaim : ∀ i : Fin (X :: l ++ [Z]).length,
+            (⌈⌈δ.drop i⌉⌉⌈∗β⌉φ) ∈ ((X :: l ++ [Z]).get i).val by
+          specialize loadClaim (Fin.last _)
+          simp only [List.cons_append, List.append_eq, List.get_eq_getElem, List.length_cons,
+            Fin.val_last, List.length_append, List.length_nil, zero_add, length_def,
+            List.drop_length, boxes_nil] at loadClaim
+          convert loadClaim
+          simp [← length_def]
+        intro i
+        exact loadClaimHelper length_def δβSφ_in_X lchain IHδ i
+      -- lastly, apply innerIH on Z and Y:
+      apply innerIH Z _ this
+      clear innerIH IHprog
+      simp_all only [Nat.succ_eq_add_one]
+      refine ⟨YS.tail, ?_, ?_, ?_⟩
+      · unfold Z
+        rw [← List.Vector.get_zero]
+        rw [List.Vector.get_tail_succ]
+        rfl
+      · rw [List.Vector.last_def, List.Vector.last_def]
+        rw [List.Vector.get_tail_succ]
+        rfl
+      · intro i
+        clear * -relSteps
+        specialize relSteps i.succ
+        have : ((List.Vector.tail YS).get i.castSucc) = (YS.get i.succ.castSucc) := by
+          aesop (rule_sets := [-default])
+        rw [this]; clear this
+        have : ((List.Vector.tail YS).get i.succ) = (YS.get i.succ.succ) := by
+          aesop (rule_sets := [-default])
+        rw [this]; clear this
+        exact relSteps
 
 -- Three mutually recursive theorems with long proofs.
 
@@ -248,127 +382,11 @@ theorem loadedTruthLemmaProg {Worlds} (MG : ModelGraph Worlds) α :
     exact iii X Y _ _ X_rel_Y boxP_in_X
   case star β =>
     subst α_def
-    simp only [relate] at X_rel_Y
-    rw [ReflTransGen.iff_finitelyManySteps] at X_rel_Y
-    rcases X_rel_Y with ⟨n, claim⟩
-    induction n generalizing X φ -- not generalizing Y, but φ to be replaced φ with ⌈∗β⌉φ below!
-    · rcases claim with ⟨YS, X_def, Y_def, _⟩
-      have : YS.head = YS.last := by
-        clear * -YS
-        have := List.Vector.exists_eq_cons YS
-        aesop (rule_sets := [-default])
-      rw [this] at X_def
-      subst X_def Y_def
-      have := ((MG.2.1 (YS.last)).1 φ φ (∗β)).right.right.right.left boxP_in_X
-      rcases this with ⟨ℓ, mysat⟩
-      simp_all [Bset, F, P]
-    case succ m innerIH => -- Z U X_β_Z Z_βS_U IH_φ_in_Z =>
-      rcases claim with ⟨YS, X_def, Y_def, relSteps⟩
-      let Z := YS.get 1
-      have X_β_Z : relate MG.1 β X Z := by
-        clear * -relSteps X_def
-        specialize relSteps 0
-        unfold Z
-        convert relSteps <;> aesop (rule_sets := [-default])
-      have := ((MG.2.1 X).1 φ φ (∗β)).right.right.right.left boxP_in_X
-      rcases this with ⟨ℓ, mysat⟩
-      simp only [Bset, List.all_append, List.all_map, Bool.and_eq_true, List.all_eq_true,
-        decide_eq_true_eq, Function.comp_apply] at mysat
-      have TP_eq : TP (∗β) = TP β := by simp [TP,testsOfProgram]
-      -- Now we use the outer IH for C2 on all formulas in F(β,ℓ):
-      have X_ConF : evaluate MG.1 X (con <| F β ℓ) := by
-        rw [conEval]
-        intro ψ ψ_in
-        -- termination here will need F_goes_down when moving this into the above?
-        have _forTermination : lengthOfFormula ψ < lengthOfProgram (∗β) := by
-          apply @F_goes_down _ ℓ
-          simp only [F]
-          exact ψ_in
-        apply (loadedTruthLemma MG X ψ).1
-        apply mysat.1; simp only [F]; assumption
-      -- now use Lemma 34:
-      have := existsBoxFP β X_β_Z ℓ X_ConF
-      rcases this with ⟨δ, δ_in_P, X_δ_Z⟩
-      -- Notes use δ ≠ [] from X ≠ Z, but ReflTransGen.iff_finitelyManySteps does not provide that.
-      cases em (δ = [])
-      case inl hyp =>
-        subst hyp
-        simp only [relateSeq] at X_δ_Z
-        apply innerIH X φ boxP_in_X
-        -- rest here is similar to same part in all_goals below.
-        refine ⟨YS.tail, ?_, ?_, ?_⟩
-        · rw [← List.Vector.get_zero]
-          rw [List.Vector.get_tail_succ]
-          aesop (rule_sets := [-default])
-        · rw [List.Vector.last_def]
-          rw [List.Vector.get_tail_succ]
-          aesop (rule_sets := [-default])
-        · intro i
-          clear * -relSteps
-          specialize relSteps i.succ
-          have : ((List.Vector.tail YS).get i.castSucc) = (YS.get ((Fin.succ i).castSucc)) := by
-            aesop (rule_sets := [-default])
-          rw [this]; clear this
-          have : ((List.Vector.tail YS).get i.succ) = (YS.get ((Fin.succ i).succ)) := by
-            aesop (rule_sets := [-default])
-          rw [this]; clear this
-          exact relSteps
-      case inr δ_notEmpty =>
-        have : (δ ++ [∗β]) ∈ P (∗β) ℓ := by
-          simp [P]
-          simp_all
-        have δβSφ_in_X : (⌈⌈δ⌉⌉⌈∗β⌉φ) ∈ X.1 := by
-          have := mysat.2 _ this
-          simp_all [boxes_append]
-        have : (⌈∗β⌉φ) ∈ Z.1 := by
-          clear innerIH
-          -- Now we apply IH of C4 loadedTruthLemmaProg to all elements in δ
-          have IHδ : ∀ d ∈ δ, ∀ (X' Y' : Worlds),
-              ∀ φ', (⌈d⌉φ') ∈ X'.val → relate MG.val d X' Y' → φ' ∈ Y'.val := by
-            intro d d_in_δ X' Y' φ' dφ_in_X' X'_d_Y'
-            have _forTermination : lengthOfProgram d < lengthOfProgram (∗β) := by
-              have hd := PgoesDown d_in_δ δ_in_P
-              split at hd
-              · subst d
-                simp only [lengthOfProgram]
-                omega
-              · split at hd <;> simp only [lengthOfProgram] <;> omega
-            exact loadedTruthLemmaProg MG d X' φ' dφ_in_X' Y' X'_d_Y'
-          have := relateSeq_toChain' X_δ_Z δ_notEmpty
-          rcases this with ⟨l, length_def, lchain⟩
-          -- now combine lchain with IHδ
-          suffices loadClaim : ∀ i : Fin (X :: l ++ [Z]).length,
-              (⌈⌈δ.drop i⌉⌉⌈∗β⌉φ) ∈ ((X :: l ++ [Z]).get i).val by
-            specialize loadClaim (Fin.last _)
-            simp only [List.cons_append, List.append_eq, List.get_eq_getElem, List.length_cons,
-              Fin.val_last, List.length_append, List.length_nil, zero_add, length_def,
-              List.drop_length, boxes_nil] at loadClaim
-            convert loadClaim
-            simp [← length_def]
-          intro i
-          exact loadClaimHelper length_def δβSφ_in_X lchain IHδ i
-        -- lastly, apply innerIH on Z and Y:
-        apply innerIH Z _ this
-        clear innerIH
-        simp_all only [Nat.succ_eq_add_one]
-        refine ⟨YS.tail, ?_, ?_, ?_⟩
-        · unfold Z
-          rw [← List.Vector.get_zero]
-          rw [List.Vector.get_tail_succ]
-          rfl
-        · rw [List.Vector.last_def, List.Vector.last_def]
-          rw [List.Vector.get_tail_succ]
-          rfl
-        · intro i
-          clear * -relSteps
-          specialize relSteps i.succ
-          have : ((List.Vector.tail YS).get i.castSucc) = (YS.get i.succ.castSucc) := by
-            aesop (rule_sets := [-default])
-          rw [this]; clear this
-          have : ((List.Vector.tail YS).get i.succ) = (YS.get i.succ.succ) := by
-            aesop (rule_sets := [-default])
-          rw [this]; clear this
-          exact relSteps
+    exact loadedTruth_star MG β
+      (fun X' ψ _forTermination => (loadedTruthLemma MG X' ψ).1)
+      (fun d _forTermination X' Y' φ' dφ_in_X' X'_d_Y' =>
+        loadedTruthLemmaProg MG d X' φ' dφ_in_X' Y' X'_d_Y')
+      X Y φ boxP_in_X X_rel_Y
   -- remaining cases: sequence, union, test
   all_goals -- sic!
     have satX := (MG.prop.1 X).left

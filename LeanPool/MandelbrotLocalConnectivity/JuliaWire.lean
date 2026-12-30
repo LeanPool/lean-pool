@@ -98,7 +98,7 @@ lemma rot_eq {T : TuningData} {rot : T.P → ℝ} (L : SatLink T rot) {i : T.P}
   have hq := T.two_le_period i
   have hq0 : (T.period i : ℝ) ≠ 0 := by exact_mod_cast (show T.period i ≠ 0 by omega)
   have h := (L.prim i hi).pow_eq_one
-  rw [Chart.e, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff] at h
+  rw [Chart.e, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff] at h
   obtain ⟨a, ha⟩ := h
   have h1 : (T.period i : ℂ) * rot i = a :=
     by
@@ -138,7 +138,7 @@ lemma exists_angle {ξ : ℂ} {k : ℕ} (hk : 2 ≤ k) (h : IsPrimitiveRoot ξ k
     congr 1; push_cast; field_simp
   refine ⟨arg ξ / (2 * π), h2, ?_, ?_⟩
   · have h3 := h.pow_eq_one
-    rw [h2, Bound.e, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff] at h3
+    rw [h2, Bound.e, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff] at h3
     obtain ⟨a, ha⟩ := h3
     set t := arg ξ / (2 * π)
     have h4 : (k : ℂ) * (t : ℂ) = a :=

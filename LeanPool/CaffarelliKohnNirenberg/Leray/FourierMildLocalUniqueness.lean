@@ -34,17 +34,17 @@ private theorem regularizedMildStokesIntegral_zero
 def regularizedMildPathRestrict {T : ℝ}
     (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (τ : RegularizedMildTimeInterval T) :
-    C(RegularizedMildTimeInterval τ.1, RealVectorL2) :=
-  ⟨fun s => u ⟨s.1, s.2.1, le_trans s.2.2 τ.2.2⟩,
-    u.continuous.comp (continuous_subtype_val.subtype_mk fun s =>
-      ⟨s.2.1, le_trans s.2.2 τ.2.2⟩)⟩
+    C(RegularizedMildTimeInterval τ.val, RealVectorL2) :=
+  ⟨fun s => u ⟨s.val, s.property.1, le_trans s.property.2 τ.property.2⟩,
+    u.continuous.comp (continuous_subtypeVal.subtype_mk fun s =>
+      ⟨s.property.1, le_trans s.property.2 τ.property.2⟩)⟩
 
 private theorem regularizedMildPathRestrict_apply {T : ℝ}
     (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (τ : RegularizedMildTimeInterval T)
-    (s : RegularizedMildTimeInterval τ.1) :
+    (s : RegularizedMildTimeInterval τ.val) :
     regularizedMildPathRestrict u τ s =
-      u ⟨s.1, s.2.1, le_trans s.2.2 τ.2.2⟩ := rfl
+      u ⟨s.val, s.property.1, le_trans s.property.2 τ.property.2⟩ := rfl
 
 private theorem regularizedMildTrajectory_initial_norm_le
     (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
@@ -65,7 +65,7 @@ private theorem regularizedMildFirstCrossing
     (hexceed : ∃ t : RegularizedMildTimeInterval T, R < ‖u t‖) :
     ∃ τ : RegularizedMildTimeInterval T,
       ‖u τ‖ = R ∧
-      ∀ s : RegularizedMildTimeInterval τ.1,
+      ∀ s : RegularizedMildTimeInterval τ.val,
         ‖regularizedMildPathRestrict u τ s‖ ≤ R := by
   let g : ℝ → ℝ := fun s => ‖u (regularizedMildTimeClamp T hT s)‖
   have hg : Continuous g :=
@@ -77,8 +77,8 @@ private theorem regularizedMildFirstCrossing
     isCompact_Icc.inter_right ((isClosed_Ici.preimage hg))
   obtain ⟨t, ht⟩ := hexceed
   have hSn : S.Nonempty := by
-    refine ⟨t.1, t.2, ?_⟩
-    simpa [g, regularizedMildTimeClamp_eq_of_mem T hT t.2] using le_of_lt ht
+    refine ⟨t.val, t.property, ?_⟩
+    simpa [g, regularizedMildTimeClamp_eq_of_mem T hT t.property] using le_of_lt ht
   obtain ⟨τ, hτS, hτmin⟩ := hScompact.exists_isMinOn hSn continuous_id.continuousOn
   have hτI : τ ∈ Set.Icc 0 T := hτS.1
   have hτR : R ≤ g τ := hτS.2
@@ -100,15 +100,15 @@ private theorem regularizedMildFirstCrossing
   · intro s
     by_contra hnot
     have hstrict : R < ‖regularizedMildPathRestrict u τ' s‖ := lt_of_not_ge hnot
-    have hsS : s.1 ∈ S := by
-      refine ⟨⟨s.2.1, le_trans s.2.2 hτI.2⟩, ?_⟩
+    have hsS : s.val ∈ S := by
+      refine ⟨⟨s.property.1, le_trans s.property.2 hτI.2⟩, ?_⟩
       simpa [g, regularizedMildPathRestrict_apply,
         regularizedMildTimeClamp_eq_of_mem T hT
-          ⟨s.2.1, le_trans s.2.2 hτI.2⟩] using le_of_lt hstrict
-    have hτle := hmin s.1 hsS
-    have hsEq : s.1 = τ := le_antisymm s.2.2 hτle
+          ⟨s.property.1, le_trans s.property.2 hτI.2⟩] using le_of_lt hstrict
+    have hτle := hmin s.val hsS
+    have hsEq : s.val = τ := le_antisymm s.property.2 hτle
     have hvalue : ‖regularizedMildPathRestrict u τ' s‖ = R := by
-      have hpoint : (⟨s.1, s.2.1, le_trans s.2.2 hτI.2⟩ :
+      have hpoint : (⟨s.val, s.property.1, le_trans s.property.2 hτI.2⟩ :
           RegularizedMildTimeInterval T) = τ' := Subtype.ext hsEq
       rw [regularizedMildPathRestrict_apply, hpoint]
       simpa [g, τ', regularizedMildTimeClamp_eq_of_mem T hT hτI] using hτeq
@@ -120,18 +120,18 @@ private theorem regularizedMildPathRestrict_mild_endpoint
     (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (hu : IsRegularizedMildTrajectory ρ ε hε b T u)
     (τ : RegularizedMildTimeInterval T) :
-    u τ = regularizedMildLocalMap ρ ε hε b τ.1 τ.2.1
-      (regularizedMildPathRestrict u τ) ⟨τ.1, τ.2.1, le_refl _⟩ := by
+    u τ = regularizedMildLocalMap ρ ε hε b τ.val τ.property.1
+      (regularizedMildPathRestrict u τ) ⟨τ.val, τ.property.1, le_refl _⟩ := by
   rw [hu τ, regularizedMildLocalMap_eq_rightHandSide]
   unfold regularizedMildRightHandSide
   congr 1
   unfold regularizedMildStokesIntegral
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-  by_cases hst : s < τ.1
+  by_cases hst : s < τ.val
   · have hsT : s ∈ RegularizedMildTimeInterval T :=
-      ⟨hs.1, le_trans hs.2 τ.2.2⟩
-    have hsτ : s ∈ RegularizedMildTimeInterval τ.1 := hs
+      ⟨hs.1, le_trans hs.2 τ.property.2⟩
+    have hsτ : s ∈ RegularizedMildTimeInterval τ.val := hs
     simp [regularizedMildStokesIntegrand, hst, hsT, hsτ,
       regularizedMildPathRestrict_apply]
   · simp [regularizedMildStokesIntegrand, hst]
@@ -160,30 +160,30 @@ theorem regularizedMildTrajectory_norm_le_local
   obtain ⟨τ, hτeq, hτbound⟩ :=
     regularizedMildFirstCrossing T (2 * M) hT u hzero hnot
   let w := regularizedMildPathRestrict u τ
-  let F := regularizedMildClampedTensorTrajectory ρ ε hε τ.1 τ.2.1 w
+  let F := regularizedMildClampedTensorTrajectory ρ ε hε τ.val τ.property.1 w
   let C := regularizedMildMollifierConstant ρ ε * (2 * M) ^ 2
   have hMnonneg : 0 ≤ M := by dsimp [M, regularizedMildLocalM]; positivity
   have hR : 0 ≤ 2 * M := mul_nonneg (by norm_num) hMnonneg
   have hFC : ∀ s, ‖F s‖ ≤ C := by
     simpa [F, C, w] using
-      regularizedMildClampedTensorTrajectory_norm_le ρ ε hε τ.1 τ.2.1 w
+      regularizedMildClampedTensorTrajectory_norm_le ρ ε hε τ.val τ.property.1 w
         (2 * M) hR hτbound
   have hC : 0 ≤ C :=
     mul_nonneg ENNReal.toReal_nonneg (sq_nonneg (2 * M))
   have hI :
-      ‖∫ q in (0 : ℝ)..τ.1, mildShiftedStokesIntegrand F τ.1 q‖ ≤ M / 2 := by
+      ‖∫ q in (0 : ℝ)..τ.val, mildShiftedStokesIntegrand F τ.val q‖ ≤ M / 2 := by
     calc
-      ‖∫ q in (0 : ℝ)..τ.1, mildShiftedStokesIntegrand F τ.1 q‖ ≤
-          2 * (C / Real.sqrt (2 * Real.exp 1)) * Real.sqrt τ.1 :=
-        mildShiftedStokesIntegral_norm_le F C hFC hC τ.1 τ.1 τ.2.1
+      ‖∫ q in (0 : ℝ)..τ.val, mildShiftedStokesIntegrand F τ.val q‖ ≤
+          2 * (C / Real.sqrt (2 * Real.exp 1)) * Real.sqrt τ.val :=
+        mildShiftedStokesIntegral_norm_le F C hFC hC τ.val τ.val τ.property.1
       _ ≤ 2 * (C / Real.sqrt (2 * Real.exp 1)) * Real.sqrt T := by
         gcongr
-        exact τ.2.2
+        exact τ.property.2
       _ = M / 2 := by
         simpa [C, M] using regularizedMildBallAbelBalance ρ ε hε b
   have hendpoint := regularizedMildPathRestrict_mild_endpoint ρ ε hε b T u hu τ
   rw [regularizedMildLocalMap_eq_shifted] at hendpoint
-  have hheat := realHeatOperator_norm_le τ.1 τ.2.1 b
+  have hheat := realHeatOperator_norm_le τ.val τ.property.1 b
   have hnorm : ‖u τ‖ ≤ ‖b‖ + M / 2 := by
     rw [hendpoint]
     exact (norm_sub_le _ _).trans (add_le_add hheat hI)

@@ -64,7 +64,7 @@ private theorem half_bracket (G : Type*) [Group G] [TopologicalSpace G] [Space G
     (a : E →L[ℝ] Lie G) (v w : E) :
     ((2⁻¹ : ℝ) • Alternating.wedge (Lie.ad G) (Alternating.of1 a) (Alternating.of1 a)) ![v, w] =
       Lie.ad G (a v) (a w) := by
-  rw [ContinuousAlternatingMap.smul_apply, Alternating.wedge_one_one]
+  rw [_root_.smul_apply (F := Alternating E (Lie G) 2), Alternating.wedge_one_one]
   change (2⁻¹ : ℝ) • (Lie.ad G (a v) (a w) - Lie.ad G (a w) (a v)) = _
   rw [Lie.ad_skew G (a w), sub_neg_eq_add, ← two_smul ℝ, inv_smul_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]
 
@@ -73,8 +73,8 @@ theorem curvatureWithin_frame_apply (h : P.frame x x = 1) (v w : E) :
       exteriorDerivativeWithin (fun y => Alternating.of1 (P.potentialWithin (P.frame x) A s y))
         s x ![v, w] +
         Lie.ad G (A x v) (A x w) := by
-  simp only [curvatureWithin, ContinuousAlternatingMap.add_apply, potentialWithin_frame_self h,
-    half_bracket]
+  simp only [curvatureWithin, _root_.add_apply (F := Alternating E (Lie G) 2),
+    potentialWithin_frame_self h, half_bracket]
 
 theorem one_curvatureWithin :
     (1 : Bundle X G).curvatureWithin A s x =
@@ -94,7 +94,7 @@ theorem one_curvatureWithin_apply (v w : E) :
     (1 : Bundle X G).curvatureWithin A s x ![v, w] =
       exteriorDerivativeWithin (fun y => Alternating.of1 (A y)) s x ![v, w]
         + Lie.ad G (A x v) (A x w) := by
-  rw [one_curvatureWithin, ContinuousAlternatingMap.add_apply, half_bracket]
+  rw [one_curvatureWithin, _root_.add_apply (F := Alternating E (Lie G) 2), half_bracket]
 
 omit [RegularModel X 2] in
 @[simp] theorem curvatureWithin_zero_one :
@@ -162,9 +162,9 @@ theorem one_curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
     f x (exteriorDerivativeWithin a s x ![v, w] + Lie.ad G (A x v) (A x w))
   rw [exteriorDerivativeWithin_add hx hs (ha.alternatingTensors_map_one hf)
     hb.alternatingTensors_of1, exteriorDerivativeWithin_map hx hs hf ha,
-      ContinuousAlternatingMap.add_apply, Lie.exteriorDerivativeWithin_logDerivativeWithin hx hs
-        hu',
-      Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply,
+      _root_.add_apply (F := Alternating E (Lie G) 2),
+      Lie.exteriorDerivativeWithin_logDerivativeWithin hx hs hu',
+      Alternating.castDegree_rfl, _root_.add_apply (F := Alternating E (Lie G) 2),
       Alternating.wedge_one_one, Alternating.map_apply]
   change _ + (diffWithin f s x v (A x w) - diffWithin f s x w (A x v))
       + -Lie.ad G (b x v) (b x w) + _ = _
@@ -237,11 +237,11 @@ theorem curvatureWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     rw [potentialWithin_add, Lie.Ad_inv]
     rfl
   refine extTwo fun v w => ?_
-  rw [curvatureWithin_frame_apply hP.self, ContinuousAlternatingMap.add_apply,
-    ContinuousAlternatingMap.add_apply, curvatureWithin_frame_apply hP.self,
+  rw [curvatureWithin_frame_apply hP.self, _root_.add_apply (F := Alternating E (Lie G) 2),
+    _root_.add_apply (F := Alternating E (Lie G) 2), curvatureWithin_frame_apply hP.self,
     heq, exteriorDerivativeWithin_add hx hs (SmoothSectionWithin.alternatingTensors_of1 hA) hb,
       half_bracket, covariantExteriorWithin]
-  simp only [ContinuousAlternatingMap.add_apply, Alternating.castDegree_rfl,
+  simp only [Alternating.castDegree_rfl,
     Alternating.wedge_one_one, Pi.add_apply,
     add_apply, map_add]
   change _ = _ + (exteriorDerivativeWithin b s x ![v, w] +

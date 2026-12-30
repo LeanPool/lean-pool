@@ -838,8 +838,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       intro k1 k2 y; dsimp only
       rw [gamma4fgcy_tetPerm k2 (fun i => y (restDihPerm k1 i)), gamma4fgcy_tetPerm k1 y]
     have hdih_c : ∀ (k : Nat), dihYPerm 1 (fun i => x (restDihPerm k i)) = dihYPerm (restDihPerm k
-      1).val x :=
-      fun k => dihYPerm_comp k 1 x
+      1).val x := fun k => dihYPerm_comp k 1 x
     have hdih_comp2 : ∀ (k1 k2 : Nat),
         dihYPerm 1 (fun i => x (restDihPerm k1 (restDihPerm k2 i))) =
           dihYPerm (restDihPerm k1 (restDihPerm k2 1)).val x := fun k1 k2 => by
@@ -858,8 +857,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       rw [hdih_c 2, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c5]
       simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, Kepler.Nli.Engines.OxCompact.qrVal,
-        Int.cast_zero, Nat.cast_zero, zero_add, zero_div,
-        restDihPerm, vec6, Fin.isValue,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, restDihPerm, vec6, Fin.isValue,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
         show ((2 : Fin 6) : Nat) = 2 from rfl,
         show ((4 : Fin 6) : Nat) = 4 from rfl, show ((5 : Fin 6) : Nat) = 5 from rfl]
@@ -874,8 +872,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       rw [hdih_c 0, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c5]
       simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, Kepler.Nli.Engines.OxCompact.qrVal,
-        Int.cast_zero, Nat.cast_zero, zero_add, zero_div,
-        restDihPerm, vec6, Fin.isValue,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, restDihPerm, vec6, Fin.isValue,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
         show ((2 : Fin 6) : Nat) = 2 from rfl, show ((3 : Fin 6) : Nat) = 3 from rfl,
         show ((5 : Fin 6) : Nat) = 5 from rfl, hu1]
@@ -891,8 +888,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       rw [hdih_c 1, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c5]
       simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, Kepler.Nli.Engines.OxCompact.qrVal,
-        Int.cast_zero, Nat.cast_zero, zero_add, zero_div,
-        restDihPerm, vec6, Fin.isValue,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, restDihPerm, vec6, Fin.isValue,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
         show ((2 : Fin 6) : Nat) = 2 from rfl, show ((3 : Fin 6) : Nat) = 3 from rfl,
         show ((4 : Fin 6) : Nat) = 4 from rfl, hu3, hu5]
@@ -908,8 +904,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       rw [hD']; dsimp only [p]; rw [hdih_comp2 3 2]
       simp only [hcoef, hdx2_0, hdx2_1, hdx2_2, hdx2_3, hdx2_5]
       simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, Kepler.Nli.Engines.OxCompact.qrVal,
-        Int.cast_zero, Nat.cast_zero, zero_add, zero_div,
-        restDihPerm, vec6, Fin.isValue,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, restDihPerm, vec6, Fin.isValue,
         show ((1 : Fin 6) : Nat) = 1 from rfl, show ((2 : Fin 6) : Nat) = 2 from rfl,
         show ((3 : Fin 6) : Nat) = 3 from rfl, show ((4 : Fin 6) : Nat) = 4 from rfl,
         show ((5 : Fin 6) : Nat) = 5 from rfl, hu6]

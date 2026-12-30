@@ -156,9 +156,9 @@ theorem pvSlabPressure_memLp_fiveThirds {σ : ℝ} {U : ParabolicPoint → Vec3}
   have h103 := pvSlab_holderTriple_tenThirds
   have h4 := pvSlab_holderTriple_four
   have hT2 (i j : Fin 3) : MemLp (pvSlabTensor σ U U i j) (ENNReal.ofReal 2) volume :=
-    pvSlabTensor_memLp hU4 hU4 i j
+    pvSlabTensor_memLp_of_memLp hU4 hU4 i j
   have hT53 (i j : Fin 3) : MemLp (pvSlabTensor σ U U i j) (ENNReal.ofReal (5 / 3)) volume :=
-    pvSlabTensor_memLp hU103 hU103 i j
+    pvSlabTensor_memLp_of_memLp hU103 hU103 i j
   exact (pvSlabPressure_memLp (by norm_num : (1 : ℝ) < 5 / 3) hT2 hT53).restrict _
 
 end ESS

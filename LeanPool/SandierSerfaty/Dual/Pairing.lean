@@ -59,7 +59,7 @@ theorem Bper_le_one (hε : 0 < ε) (hsep : ∀ i, ∀ q ∈ chargeSet Γ a, q �
       have hlt : ‖(γ : ℂ) + x - a i‖ < 2 * ε := by
         by_contra h; exact hnz (cutBump_eq_zero hε (not_lt.1 h))
       have hP : a i + ((γ₀ : ℂ) - γ) ∈ chargeSet Γ a :=
-        ⟨i, by simpa using Γ.sub_mem γ₀.2 γ.2⟩
+        ⟨i, by simpa using Γ.sub_mem γ₀.property γ.property⟩
       have hclose : ‖a i + ((γ₀ : ℂ) - γ) - a i₀‖ < 4 * ε := by
         have : a i + ((γ₀ : ℂ) - γ) - a i₀ = ((γ₀ : ℂ) + x - a i₀) - ((γ : ℂ) + x - a i) := by ring
         rw [this]
@@ -72,7 +72,7 @@ theorem Bper_le_one (hε : 0 < ε) (hsep : ∀ i, ∀ q ∈ chargeSet Γ a, q �
         linarith
       have hmem : a i - a i₀ ∈ Γ := by
         have : a i - a i₀ = (γ : ℂ) - γ₀ := by linear_combination heq
-        rw [this]; exact Γ.sub_mem γ.2 γ₀.2
+        rw [this]; exact Γ.sub_mem γ.property γ₀.property
       have hii : i = i₀ := ha i i₀ hmem
       subst hii
       have hγ : (γ : ℂ) = γ₀ := by linear_combination -heq
@@ -185,9 +185,9 @@ theorem integral_cell_w_gradDot_Bper (_hΓ : ZLattice.covolume Γ = N) (hε : 0 
   have hper_eq : ∀ x, w x * gradDot (Bper Γ ε a) u x = ∑' γ : Γ, g ((γ : ℂ) + x) := by
     intro x
     have hpu : ∀ (γ : Γ) (v : ℂ), fderiv ℝ u ((γ : ℂ) + x) v = fderiv ℝ u x v := fun γ v => by
-      rw [add_comm, fderiv_periodic Γ (fun δ hδ y => greenSum_add_period hδ y) γ.2]
+      rw [add_comm, fderiv_periodic Γ (fun δ hδ y => greenSum_add_period hδ y) γ.property]
     have hwp : ∀ γ : Γ, w ((γ : ℂ) + x) = w x := fun γ => by
-      rw [add_comm]; exact hwper γ γ.2 x
+      rw [add_comm]; exact hwper γ γ.property x
     have hterm : ∀ γ : Γ, g ((γ : ℂ) + x) = w x * (fderiv ℝ u x 1 * fderiv ℝ (Bsum ε a) ((γ : ℂ) +
       x) 1 +
         fderiv ℝ u x Complex.I * fderiv ℝ (Bsum ε a) ((γ : ℂ) + x) Complex.I) := fun γ => by

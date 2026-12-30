@@ -57,7 +57,7 @@ theorem DL1_measurable_clamp {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     {U : (Fin n → ℝ) → EReal} (hU : Measurable U) (m : ℝ) :
     Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) =>
       (max ((-m : ℝ) : EReal) (min (m : EReal) (U (x : Fin n → ℝ)))).toReal) :=
-  (measurable_const.max (measurable_const.min (hU.comp measurable_subtype_coe))).ereal_toReal
+  (measurable_const.max (measurable_const.min (hU.comp measurable_subtypeVal))).ereal_toReal
 
 /-- Bounded convergence for a finite signed measure. -/
 theorem DL1_tendsto_vint {X : Type*} [MeasurableSpace X] (ν : SignedMeasure X)
@@ -406,7 +406,7 @@ theorem DL1_inner_restrict {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens
     refine DL1_tendsto_vint ν' (fun j => ?_) (C := Cψ) (fun j x => ?_) (fun x => ?_)
     · obtain ⟨K, hK⟩ := DL1_lipschitz_inner (k := k) (hε0 j)
       exact (hK.continuous.measurable.comp (DL1_measurable_clamp hU k)).mul
-        (hψ.continuous.measurable.comp measurable_subtype_coe)
+        (hψ.continuous.measurable.comp measurable_subtypeVal)
     · rw [abs_mul, abs_of_nonneg (DL1_inner_nonneg (hε0 j) (hεk j) _)]
       exact (mul_le_of_le_one_left (abs_nonneg _) (DL1_inner_le_one _)).trans (hψC x)
     · have := DL1_lim_inner hk (U (x : Fin n → ℝ)) (ψ x)
@@ -482,7 +482,7 @@ theorem DL1_outer_vanish {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (
     refine DL1_tendsto_vint α (fun j => ?_) (C := 2 * Cψ) (fun j x => ?_) (fun x => ?_)
     · obtain ⟨K, hK⟩ := DL1_lipschitz_outer (k := k) (hε0 j)
       exact (hK.continuous.measurable.comp (DL1_measurable_clamp hU (k + 1))).mul
-        (hψ.continuous.measurable.comp measurable_subtype_coe)
+        (hψ.continuous.measurable.comp measurable_subtypeVal)
     · rw [abs_mul]
       have h1 : |dl1Outer k (1 / ((j : ℝ) + 2)) ((max ((-(k + 1) : ℝ) : EReal)
           (min ((k + 1 : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal)| ≤ 2 := by

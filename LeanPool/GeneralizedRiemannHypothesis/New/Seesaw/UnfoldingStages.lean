@@ -66,11 +66,12 @@ private lemma unfoldStage_pair_of_previous i (h : 2 * i < 2 * D.ϱ + 1) {X q s}
     exact isThetaLift_thetaKernel (by simp)
   refine .imp (fun _ H o φ y b g ↦
     .trans ?_ (H o ..)) (integral_theta_eq_lift₂ (@L (2 * i)) L (z • ?v) t)
-  on_goal 1 => simp_rw [evaluatedDatum, e, R.arrowTensor_finEval]
-  conv =>
-    simp +instances [unfoldStage, Grading.unfoldStep, hu, hz, isGeneric_unfoldStage, constTermAtT,
-      ← integral_mul_const, ← mk_mul_mk, arrowProduct,
-      pairWeil_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
+  on_goal 1 =>
+    simp_rw [evaluatedDatum, e, R.arrowTensor_finEval]
+    conv =>
+      simp +instances [unfoldStage, Grading.unfoldStep, hu, hz, isGeneric_unfoldStage,
+        constTermAtT, ← integral_mul_const, ← mk_mul_mk, arrowProduct,
+        pairWeil_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
   refine .trans congr(∫ g, $(previous o φ y b g) * _ ∂_) (by rfl)
 
 /-- Let i ≤ ϱ, R a pair of steps with evaluation `Data.pairEvalY` i, and ξ, x real points. Some
@@ -91,13 +92,13 @@ lemma unfoldStage_even i (h : 2 * i < 2 * D.ϱ + 1) {X q s} [Fintype X] [Fintype
           algFormCoeff 1 t (chain₂ (D.liftKernel ϑ) (evaluatedDatum ϑ y) i φ) g := by
       cases i with
       | zero =>
-        exact ⟨(dotProductBilin ℂ ℂ).flip _ ∘ₗ D.filling_fits.weylBesselEquiv.1.1,
+        exact ⟨(dotProductBilin ℂ ℂ).flip _ ∘ₗ D.filling_fits.weylBesselEquiv.val.toLinearMap,
           fun ϑ φ y a g ↦ by
             simpa [simpleRootSum_eq_zero_of_mem_besselH] using!
               (D.filling_fits.poincare_bessel_normal_form
                 (D.centralRep (D.latticeScale 0) φ) (one_mem _) g (x := (_, _)) a).trans
-                congr(_ * D.filling_fits.weylBesselEquiv.1 (conjWeylRep _ _ _
-                  (φ.1.1 $(inv_mul_cancel_right ..))) ⬝ᵥ _)⟩
+                congr(_ * D.filling_fits.weylBesselEquiv.val (conjWeylRep _ _ _
+                  (φ.val.val $(inv_mul_cancel_right ..))) ⬝ᵥ _)⟩
       | succ i =>
         exact H i i.lt_succ_self (by omega) _ (dite_eq_left (by omega)) _
     obtain ⟨t, previous⟩ := previous
@@ -109,8 +110,20 @@ lemma evaluatedDatum_out : evaluatedDatum ϑ (fun k ↦ (y k : _ ⧸ levelY ϑ k
   funext k
   conv_lhs => simp [evaluatedDatum, translatedUpsilon, e, ← mk_mul_mk]
   conv_rhs => simp [evaluatedDatum, translatedUpsilon, e, ← mk_mul_mk]
-  congr! <;> simp [thetaKernelY_omega_upsilonY ϑ _ (mem_levelOf.1 (u _).2).2
-    (mem_levelOf.1 (u _).2).2 fun _ ↦ (@Matrix.mul_one _ _ _ _ _ (_) _).symm]
+  congr! <;> simp [thetaKernelY_omega_upsilonY ϑ _ (mem_levelOf.1 (u _).property).2
+    (mem_levelOf.1 (u _).property).2 fun _ ↦ (@Matrix.mul_one _ _ _ _ _ (_) _).symm]
+
+private lemma multiplicity_prod_Q (ϑ : D.TameChar)
+    (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers D.E)) :
+    multiplicity w.asIdeal (∏ i ∈ ϑ.Q, i.asIdeal) =
+      Multiset.count w.asIdeal (ϑ.Q.val.map fun i ↦ i.asIdeal) := by
+  rw [← Ideal.count_normalizedFactors_eq_multiplicity]
+  simp only [Finset.prod]
+  rw [normalizedFactors_prod_of_prime]
+  · intro p hp
+    rw [Multiset.mem_map] at hp
+    obtain ⟨i, -, rfl⟩ := hp
+    exact i.prime
 
 /-- Let φ be a ramified column and y₀ of principal level above g. If the stage-k function is
 non-zero at a point of U(Y_k), the lines of its lattice move at most k steps above Q and not
@@ -130,28 +143,46 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
       (right_ne_zero_of_mul l) 𝔪.generator (fun w ↦ ?_)
       (fun x o ↦ ?_) (·.ideleLogVal_add_rev_nonpos D.piIdele_spec fun o n m w H ↦ e ?_)
     · erw [ideleLogVal, ideleLogVal, 𝔪.valued_generator,
-        multiplicity_mul w.prime (.of_prime_left w.prime 𝔪.2), ← span_piGBar,
-        ← count_normalizedFactors_eq_multiplicity (right_ne_zero_of_mul 𝔪.2), ϑ.Q.prod_coe_sort,
-        Finset.prod, normalizedFactors_prod_of_prime] <;>
-        simp [ideleA, chosenIdele, valued_generator, prime, count_map_eq_count', asIdeal_injective,
-          count_eq_of_nodup ϑ.Q.2]
-    · obtain ⟨z, a, d⟩ : IsAdmissibleComb _ _ 1 _ _ 0 (upsilonY ϑ k).1 :=
+        multiplicity_mul w.prime (.of_prime_left w.prime 𝔪.ne_bot), ← span_piGBar,
+        ← Ideal.count_normalizedFactors_eq_multiplicity,
+        ϑ.Q.prod_coe_sort,
+        Finset.prod]
+      simp only [star_div, pow_one, Ideal.count_normalizedFactors_eq_multiplicity, ↓reduceIte,
+        Finset.prod_map_val, Nat.cast_add, neg_add_rev, WithZero.exp_add, ne_eq,
+        WithZero.exp_ne_zero, not_false_eq_true, WithZero.log_mul, WithZero.log_exp]
+      rw [multiplicity_prod_Q ϑ w]
+      have hnodup : (ϑ.Q.val.map fun i ↦ i.asIdeal).Nodup :=
+        ϑ.Q.nodup.map (fun _ _ h ↦ asIdeal_injective h)
+      rw [Multiset.count_eq_of_nodup hnodup]
+      by_cases hw : w ∈ ϑ.Q
+      · have hmem : w.asIdeal ∈ ϑ.Q.val.map (fun i ↦ i.asIdeal) :=
+          Multiset.mem_map.mpr ⟨w, hw, rfl⟩
+        simp [ideleA, chosenIdele, valued_generator, hmem, hw]
+      · have hnot : w.asIdeal ∉ ϑ.Q.val.map (fun i ↦ i.asIdeal) := by
+          intro hmem
+          obtain ⟨x, hx, hEq⟩ := Multiset.mem_map.mp hmem
+          apply hw
+          exact asIdeal_injective hEq ▸ hx
+        simp [ideleA, chosenIdele, valued_generator, hnot, hw]
+    · obtain ⟨z, a, d⟩ : IsAdmissibleComb _ _ 1 _ _ 0 (upsilonY ϑ k).val :=
         isAdmissibleComb_name _ _ (g := 0) (by simp) (by simp
         [ite_mem]) id (projOn_vacElem _) ⟨⟨_, 𝔪.generator_spec.1⟩, by simp [𝔪, generator_spec]⟩
       rw [d, map_finsuppSum, Finsupp.sum_congr fun t e ↦ ?_]
       simp [finHeisOp_comm, finHeisOp_vacElem
         (smul_mem_stdLattice 𝔪.generator_spec.1 o), by simpa using (mem_stdLattice_iff_psi₀.1
-        o (star 𝔪.generator.1 • t) fun i ↦ mem_Ô.2 (a.1 t e i · (mod_cast Ideal.one_notMem _)))]
+        o (star 𝔪.generator.val • t) fun i ↦ mem_Ô.2 (a.support_subset t e i ·
+            (mod_cast Ideal.one_notMem _)))]
     obtain ⟨⟨j, rfl⟩ : Odd k, ⟨u, hu, a, d⟩, ψ, f⟩ := ⟨k / 2, o.elim (by omega)⟩,
-      exists_unipotent_mul_inclX _ (inv_mem (x := (1, n)) m), D.exists_eq_sub_centralGen w φ.2
+      exists_unipotent_mul_inclX _ (inv_mem (x := (1, n)) m),
+          D.exists_eq_sub_centralGen w φ.property
     choose t ht using unfoldStage_even (update ξ _ g.1) j _ _ (dite_eq_left (by omega)) g.1
     replace ht := by simpa only [unfoldStage_update, update_self, le_rfl,
       ← evaluatedDatum_out _ (update _ _ _),
       (apply_update fun _ ↦ QuotientGroup.mk)] using fun ψ x ↦ ht ϑ ψ (update y (2 * j + 2) x) y₀
     have := by simpa [twoKernelAction, liftKernel_ω, pairWeilFinite_scalarFin,
       (D.charUnramifiedAt_rankTwist_of_N_mem _ _ _ _ (D.isSplitLevel_piPlaces.natCast_mem _
-      w.2)).det_maxCompactAt_eq_one (D.isSplitLevel_piPlaces.star_notMem
-      _ w.2 <| ·.symm ▸ w.2) (D.scalarFin_centralGen_mem ..)] using
+      w.property)).det_maxCompactAt_eq_one (D.isSplitLevel_piPlaces.star_notMem
+      _ w.property <| ·.symm ▸ w.property) (D.scalarFin_centralGen_mem ..)] using
       chain₂_equivariant (liftKernel ϑ) fun _ ↦ scalarFin _ (D.centralGen w)
     rw [← inv_mul_cancel_left _ g, d, mul_assoc,
       (isGeneric_unfoldStage ..).unipotent_mul _ u hu (hasDegreeGe_two_of_odd _ o hu)]

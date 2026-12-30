@@ -209,7 +209,7 @@ theorem measurePreserving_matVecMul_signedPermutation {d : ℕ} {R : Mat d}
       ENNReal.ofReal |(Matrix.det R)⁻¹| = 1 := by
     rw [abs_inv, hR.abs_det_eq_one]
     norm_num
-  change MeasureTheory.Measure.map (Matrix.toLin' R) MeasureTheory.volume = MeasureTheory.volume
+  change MeasureTheory.Measure.map (Matrix.mulVecLin R) MeasureTheory.volume = MeasureTheory.volume
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hR.det_ne_zero, hscale, one_smul]
 
 end HCPolySupport

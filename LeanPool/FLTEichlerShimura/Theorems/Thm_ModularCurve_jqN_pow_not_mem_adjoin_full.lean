@@ -400,7 +400,7 @@ private theorem chain_extend (p e s : ℕ) [hpp : Fact (Nat.Prime p)] [NeZero e]
     intro hmem
     obtain ⟨w, hw⟩ := hmem
     rw [← hw] at hx_not
-    exact hx_not w.2
+    exact hx_not w.property
   have hm_nodup : (((minpoly F (jqN (d * p))).map (algebraMap F (LaurentSeries K))).roots).Nodup :=
     Multiset.nodup_of_le hm_roots_le hPmap_nodup
   have hroot_trans : ∀ y ∈ ((minpoly F (jqN (d * p))).map (algebraMap F (LaurentSeries K))).roots,
@@ -455,18 +455,18 @@ private theorem chain_extend (p e s : ℕ) [hpp : Fact (Nat.Prime p)] [NeZero e]
     | inv x hx ihx => exact inv_mem ihx
     | mul x y hx hy ihx ihy => exact mul_mem ihx ihy
   refine ⟨{
-    toFun := fun z => ψ ⟨z.1, hle z.2⟩
+    toFun := fun z => ψ ⟨z.val, hle z.property⟩
     map_one' := (congrArg ψ (Subtype.ext rfl)).trans (map_one ψ)
     map_mul' := fun z w => by
-      have h1 : (⟨(z * w).1, hle (z * w).2⟩ :
+      have h1 : (⟨(z * w).val, hle (z * w).property⟩ :
           IntermediateField.adjoin F ({jqN (d * p)} : Set (LaurentSeries ℚ)))
-          = ⟨z.1, hle z.2⟩ * ⟨w.1, hle w.2⟩ := Subtype.ext rfl
+          = ⟨z.val, hle z.property⟩ * ⟨w.val, hle w.property⟩ := Subtype.ext rfl
       rw [h1, map_mul]
     map_zero' := (congrArg ψ (Subtype.ext rfl)).trans (map_zero ψ)
     map_add' := fun z w => by
-      have h1 : (⟨(z + w).1, hle (z + w).2⟩ :
+      have h1 : (⟨(z + w).val, hle (z + w).property⟩ :
           IntermediateField.adjoin F ({jqN (d * p)} : Set (LaurentSeries ℚ)))
-          = ⟨z.1, hle z.2⟩ + ⟨w.1, hle w.2⟩ := Subtype.ext rfl
+          = ⟨z.val, hle z.property⟩ + ⟨w.val, hle w.property⟩ := Subtype.ext rfl
       rw [h1, map_add] }, t + c * s, ?_, ?_, ?_⟩
   · intro z hz
     change ψ ⟨(z : LaurentSeries ℚ), _⟩ = σ z
@@ -486,9 +486,9 @@ private theorem chain_extend (p e s : ℕ) [hpp : Fact (Nat.Prime p)] [NeZero e]
       ring
     rw [h1, hψ_gen, hu]
   · intro z
-    change ψ ⟨z.1, hle z.2⟩ ∈ (qExpand K e).range
+    change ψ ⟨z.val, hle z.property⟩ ∈ (qExpand K e).range
     obtain ⟨g, hg⟩ := (IntermediateField.adjoin.powerBasis hint).exists_eq_aeval'
-      (⟨z.1, hle z.2⟩ : IntermediateField.adjoin F ({jqN (d * p)} : Set (LaurentSeries ℚ)))
+      (⟨z.val, hle z.property⟩ : IntermediateField.adjoin F ({jqN (d * p)} : Set (LaurentSeries ℚ)))
     rw [IntermediateField.adjoin.powerBasis_gen] at hg
     rw [hg, ← Polynomial.aeval_algHom_apply, hψ_gen, Polynomial.aeval_def,
       Polynomial.eval₂_eq_sum_range]

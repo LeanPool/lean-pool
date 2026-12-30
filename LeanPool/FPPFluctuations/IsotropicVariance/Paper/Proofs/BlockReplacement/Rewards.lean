@@ -55,7 +55,7 @@ theorem aemeasurable_Y (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) {s W : 
       simp only [Setting.Y, hadm, ↓reduceIte, sqGain]
     rw [h]
     refine AEMeasurable.tsum fun z => ?_
-    have hcpl := fam.isBlockCoupling z.1 z.2
+    have hcpl := fam.isBlockCoupling z.val z.property
     exact aemeasurable_sqGain X hb hs hW Qn i j k hcpl.measurePreserving_old
       hcpl.measurePreserving_new
   · have h : X.Y b s W Qn i j k blocks fam.old fam.new = 0 := by
@@ -84,7 +84,7 @@ theorem exists_condReward (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) {s W
             ∫⁻ ω in fam.old ⁻¹' A, sqGain X b s W Qn i j k (fam.old ω) (fam.new z ω) ∂fam.P') := by
     intro z j k
     by_cases hadm : W * zNorm (k - j) ≤ s / 2
-    · have hcpl := fam.isBlockCoupling z.1 z.2
+    · have hcpl := fam.isBlockCoupling z.val z.property
       have hle : ∀ ω, sqGain X b s W Qn i j k (fam.old ω) (fam.new z ω) ≤
           X.Y b s W Qn i j k {z | IsBlockIndex L o z} fam.old fam.new ω := fun ω => by
         simp only [Setting.Y, hadm, ↓reduceIte]
@@ -117,8 +117,8 @@ theorem exists_condReward (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) {s W
           (fun ω => sqGain X b s W Qn i j k (fam.old ω) (fam.new z ω))
           (fam.P'.restrict (fam.old ⁻¹' A)) := fun z =>
         (aemeasurable_sqGain X hb hs hW Qn i j k
-          (fam.isBlockCoupling z.1 z.2).measurePreserving_old
-          (fam.isBlockCoupling z.1 z.2).measurePreserving_new).restrict
+          (fam.isBlockCoupling z.val z.property).measurePreserving_old
+          (fam.isBlockCoupling z.val z.property).measurePreserving_new).restrict
       have e1 := lintegral_tsum hφ'
       have e2 := lintegral_tsum hg'
       simp only [hadm, ↓reduceIte, hY]

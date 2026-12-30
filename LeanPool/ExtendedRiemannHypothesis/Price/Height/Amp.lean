@@ -119,7 +119,7 @@ private lemma arch_part (w : InfinitePlace K)
       · exact hE
       · exact hZ
     · simpa using (exp_pos _).le
-  · rw [add_comm, mul_add, exp_add, exp_nat_mul (log 2), exp_log (by norm_num)]
+  · rw [add_comm, mul_add, exp_add, exp_natCast_mul _ (log 2), exp_log (by norm_num)]
     simp
 
 /-- Similarly at infinity, paying an extra bit per factor for the sum. -/

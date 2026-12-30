@@ -178,7 +178,7 @@ private theorem sum_absDoubleAngleTangent_le_of_ne_zero
   let e := S.orderIsoOfFin rfl
   have hSprop : ∀ j : Fin S.card,
       T.singularValues ((e j : Fin (finrank 𝕜 E)) : ℕ) ≠ 0 :=
-    fun j => hSne _ (e j).2
+    fun j => hSne _ (e j).property
   have hecoe_inj : Function.Injective
       (fun j : Fin S.card => (e j : Fin (finrank 𝕜 E))) :=
     fun x y h => e.injective (Subtype.ext h)

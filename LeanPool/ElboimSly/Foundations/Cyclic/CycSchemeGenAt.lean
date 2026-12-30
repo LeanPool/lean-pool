@@ -46,12 +46,12 @@ noncomputable def gpth (k : ℕ) : CycPath d := rl k (P.ideal rl k)
 
 /-- The set whose infimum is the stopping length of walk `k`. -/
 def gcand (k : ℕ) : Set ℝ≥0∞ :=
-  {t | ∃ a : ℕ, 1 ≤ a ∧ (gpth P rl k).1.jt a < ⊤ ∧
+  {t | ∃ a : ℕ, 1 ≤ a ∧ (gpth P rl k).val.jt a < ⊤ ∧
       P.st k (P.hatRec k (P.ideal rl k) (gpth P rl k) a) = true ∧
-        t = (gpth P rl k).1.jt a} ∪
-    {t | ∃ a : ℕ, (gpth P rl k).1.jt a < ⊤ ∧
-      t = (gpth P rl k).1.jt a + P.dl k (P.hatRec k (P.ideal rl k) (gpth P rl k) a) ∧
-        t < (gpth P rl k).1.jt (a + 1)}
+        t = (gpth P rl k).val.jt a} ∪
+    {t | ∃ a : ℕ, (gpth P rl k).val.jt a < ⊤ ∧
+      t = (gpth P rl k).val.jt a + P.dl k (P.hatRec k (P.ideal rl k) (gpth P rl k) a) ∧
+        t < (gpth P rl k).val.jt (a + 1)}
 
 omit [Fact (0 < β)] in
 /-- The world-line `E k`: the full path of walk `k`, cut at its stopping length. -/
@@ -149,11 +149,11 @@ theorem GAt.time {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ)
 
 omit [Fact (0 < β)] in
 theorem GAt.pos {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ) (b : Bool) :
-    (CycScheme.cur P (ρ, b)).pos = (gpth P rl k).1.fn r := by
+    (CycScheme.cur P (ρ, b)).pos = (gpth P rl k).val.fn r := by
   unfold CycEntry.pos
   rw [h.time]
   rw [h.cur]
-  change ((gpth P rl k).1.cut (r : ℝ≥0∞)).fn r = _
+  change ((gpth P rl k).val.cut (r : ℝ≥0∞)).fn r = _
   rw [CPath.cut_fn]
   simp
 
@@ -164,34 +164,35 @@ theorem GAt.data {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ)
 
 omit [Fact (0 < β)] in
 theorem GAt.lastJump {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ) (b : Bool) :
-    (CycScheme.cur P (ρ, b)).lastJump = (gpth P rl k).1.jt ((gpth P rl k).1.cnt r) := by
+    (CycScheme.cur P (ρ, b)).lastJump = (gpth P rl k).val.jt ((gpth P rl k).val.cnt r) := by
   unfold CycEntry.lastJump
   rw [h.time, h.cur]
-  change ((gpth P rl k).1.cut (r : ℝ≥0∞)).jt (((gpth P rl k).1.cut (r : ℝ≥0∞)).cnt r) = _
+  change ((gpth P rl k).val.cut (r : ℝ≥0∞)).jt (((gpth P rl k).val.cut (r : ℝ≥0∞)).cnt r) = _
   rw [cnt_cut_eq _ le_rfl, jt_cut_eq _ le_rfl]
 
 omit [Fact (0 < β)] in
 theorem GAt.dlOf_restrict {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ) :
-    P.dlOf (CycRec.restrictLast ((gpth P rl k).1.jt ((gpth P rl k).1.cnt r)).toNNReal ρ) =
-      P.dl k (P.hatRec k (P.ideal (rl) k) (gpth P rl k) ((gpth P rl k).1.cnt r)) := by
-  have hle : (gpth P rl k).1.jt ((gpth P rl k).1.cnt r) ≤ r :=
-    ((gpth P rl k).1.jt_le_iff _ r).2 le_rfl
-  have hfin : (gpth P rl k).1.jt ((gpth P rl k).1.cnt r) ≠ ⊤ :=
+    P.dlOf (CycRec.restrictLast ((gpth P rl k).val.jt ((gpth P rl k).val.cnt r)).toNNReal ρ) =
+      P.dl k (P.hatRec k (P.ideal (rl) k) (gpth P rl k) ((gpth P rl k).val.cnt r)) := by
+  have hle : (gpth P rl k).val.jt ((gpth P rl k).val.cnt r) ≤ r :=
+    ((gpth P rl k).val.jt_le_iff _ r).2 le_rfl
+  have hfin : (gpth P rl k).val.jt ((gpth P rl k).val.cnt r) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.coe_ne_top hle
   rw [h.rec_eq, restrictLast_snoc]
   change P.dl k _ = _
   unfold CycPlan.hatRec
   congr 1
   refine congrArg (CycRec.snoc _) (Prod.ext rfl (Subtype.ext ?_))
-  change ((gpth P rl k).1.cut (r : ℝ≥0∞)).cut ((((gpth P rl k).1.jt ((gpth P rl k).1.cnt
-    r)).toNNReal : ℝ≥0) : ℝ≥0∞) = (gpth P rl k).1.cut ((gpth P rl k).1.jt ((gpth P rl k).1.cnt r))
+  change ((gpth P rl k).val.cut (r : ℝ≥0∞)).cut
+      ((((gpth P rl k).val.jt ((gpth P rl k).val.cnt r)).toNNReal : ℝ≥0) : ℝ≥0∞) =
+    (gpth P rl k).val.cut ((gpth P rl k).val.jt ((gpth P rl k).val.cnt r))
   rw [CPath.cut_cut _ (by rw [ENNReal.coe_toNNReal hfin]; exact hle), ENNReal.coe_toNNReal hfin]
 
 omit [Fact (0 < β)] in
 theorem GAt.hDl {k : ℕ} {r : ℝ≥0} {ρ : CycRec I d} (h : GAt P rl k r ρ) :
     CycScheme.hDl P ρ (CycScheme.cur P (ρ, false)) =
-      (gpth P rl k).1.jt ((gpth P rl k).1.cnt r) +
-        P.dl k (P.hatRec k (P.ideal (rl) k) (gpth P rl k) ((gpth P rl k).1.cnt r)) - r := by
+      (gpth P rl k).val.jt ((gpth P rl k).val.cnt r) +
+        P.dl k (P.hatRec k (P.ideal (rl) k) (gpth P rl k) ((gpth P rl k).val.cnt r)) - r := by
   unfold CycScheme.hDl
   rw [h.lastJump, h.time, h.dlOf_restrict]
 

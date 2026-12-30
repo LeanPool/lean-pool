@@ -126,29 +126,29 @@ theorem FordTileGeometry (q : Nat) (hq : 0 < q) :
     have realization_eq := squareRealization q hq
     let forward : (Metric.closedBall (0 : Real × Real) 1 : Set (Real × Real)) →
         Set.Icc (0, 0) ((q : Real), (q : Real)) := fun p =>
-      ⟨((q : Real) * (p.1.1 / 2 + 1 / 2),
-        (q : Real) * (p.1.2 / 2 + 1 / 2)), by
-        have hp := Metric.mem_closedBall.mp p.2
+      ⟨((q : Real) * (p.val.1 / 2 + 1 / 2),
+        (q : Real) * (p.val.2 / 2 + 1 / 2)), by
+        have hp := Metric.mem_closedBall.mp p.property
         simp only [Prod.dist_eq, Prod.fst_zero, Real.dist_eq, sub_zero, Prod.snd_zero,
             sup_le_iff] at hp
         rcases abs_le.mp hp.1 with ⟨hx1, hx2⟩
         rcases abs_le.mp hp.2 with ⟨hy1, hy2⟩
         have hqreal : (0 : Real) < q := by exact_mod_cast hq
         change (0, 0) ≤
-            ((q : Real) * (p.1.1 / 2 + 1 / 2),
-              (q : Real) * (p.1.2 / 2 + 1 / 2)) ∧
-          ((q : Real) * (p.1.1 / 2 + 1 / 2),
-              (q : Real) * (p.1.2 / 2 + 1 / 2)) ≤ ((q : Real), (q : Real))
+            ((q : Real) * (p.val.1 / 2 + 1 / 2),
+              (q : Real) * (p.val.2 / 2 + 1 / 2)) ∧
+          ((q : Real) * (p.val.1 / 2 + 1 / 2),
+              (q : Real) * (p.val.2 / 2 + 1 / 2)) ≤ ((q : Real), (q : Real))
         constructor <;> constructor <;> nlinarith⟩
     let backward : Set.Icc (0, 0) ((q : Real), (q : Real)) →
         (Metric.closedBall (0 : Real × Real) 1 : Set (Real × Real)) := fun p =>
-      ⟨(2 * (p.1.1 / q - 1 / 2), 2 * (p.1.2 / q - 1 / 2)), by
+      ⟨(2 * (p.val.1 / q - 1 / 2), 2 * (p.val.2 / q - 1 / 2)), by
         simp only [one_div, Metric.mem_closedBall, Prod.dist_eq, Prod.fst_zero, Real.dist_eq,
             sub_zero, abs_mul, Nat.abs_ofNat, Prod.snd_zero, sup_le_iff]
         have hqreal : (0 : Real) < q := by exact_mod_cast hq
-        rcases p.2 with ⟨⟨hx1, hy1⟩, ⟨hx2, hy2⟩⟩
-        have hx : -(1 / 2 : Real) ≤ (p.1.1 / q - 1 / 2) ∧
-            p.1.1 / q - 1 / 2 ≤ 1 / 2 := by
+        rcases p.property with ⟨⟨hx1, hy1⟩, ⟨hx2, hy2⟩⟩
+        have hx : -(1 / 2 : Real) ≤ (p.val.1 / q - 1 / 2) ∧
+            p.val.1 / q - 1 / 2 ≤ 1 / 2 := by
           constructor
           · apply (le_sub_iff_add_le).2
             apply (le_div_iff₀ hqreal).2
@@ -156,8 +156,8 @@ theorem FordTileGeometry (q : Nat) (hq : 0 < q) :
           · apply (sub_le_iff_le_add).2
             apply (div_le_iff₀ hqreal).2
             nlinarith
-        have hy : -(1 / 2 : Real) ≤ (p.1.2 / q - 1 / 2) ∧
-            p.1.2 / q - 1 / 2 ≤ 1 / 2 := by
+        have hy : -(1 / 2 : Real) ≤ (p.val.2 / q - 1 / 2) ∧
+            p.val.2 / q - 1 / 2 ≤ 1 / 2 := by
           constructor
           · apply (le_sub_iff_add_le).2
             apply (le_div_iff₀ hqreal).2
@@ -168,14 +168,14 @@ theorem FordTileGeometry (q : Nat) (hq : 0 < q) :
         constructor
         · have ha := abs_le.mpr hx
           calc
-            2 * |p.1.1 / q - 2⁻¹| ≤ 2 * (1 / 2) := by
+            2 * |p.val.1 / q - 2⁻¹| ≤ 2 * (1 / 2) := by
               apply mul_le_mul_of_nonneg_left
               · simpa only [one_div] using ha
               · norm_num
             _ = 1 := by norm_num
         · have ha := abs_le.mpr hy
           calc
-            2 * |p.1.2 / q - 2⁻¹| ≤ 2 * (1 / 2) := by
+            2 * |p.val.2 / q - 2⁻¹| ≤ 2 * (1 / 2) := by
               apply mul_le_mul_of_nonneg_left
               · simpa only [one_div] using ha
               · norm_num

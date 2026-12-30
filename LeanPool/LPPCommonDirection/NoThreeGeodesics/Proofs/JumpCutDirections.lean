@@ -47,12 +47,12 @@ private theorem jumpCutDirection_eq_closedDirection_of_sides
       else forwardIncrement ζ y (y + e₂) ω < (q : ℝ)}
   let A : Set ℝ := insert 0 S
   have hξpos : 0 < directionCoordinate ξ := by
-    change (0 : ℝ) < (ξ.1.1 : ℝ)
-    exact_mod_cast ξ.2.1
+    change (0 : ℝ) < (ξ.val.1 : ℝ)
+    exact_mod_cast ξ.property.1
   have hξlt1 : directionCoordinate ξ < 1 := by
-    change (ξ.1.1 : ℝ) < 1
-    have hNorth : 0 < (ξ.1.2 : ℝ) := by exact_mod_cast ξ.2.2.1
-    have hSum := ξ.2.2.2
+    change (ξ.val.1 : ℝ) < 1
+    have hNorth : 0 < (ξ.val.2 : ℝ) := by exact_mod_cast ξ.property.2.1
+    have hSum := ξ.property.2.2
     linarith
   -- The forward sign conditions bound every coordinate satisfying the cut condition by ξ.
   have hUpperSet : ∀ t ∈ S, t ≤ directionCoordinate ξ := by
@@ -83,13 +83,13 @@ private theorem jumpCutDirection_eq_closedDirection_of_sides
     have hrlt1 : r < 1 := hrξ.trans hξlt1
     let u : Set.Icc (0 : ℝ) 1 := ⟨r, hrpos.le, hrlt1.le⟩
     let closed : ClosedDirection := closedDirectionOfUnitCoordinate u
-    let θ : Direction := ⟨closed.1, by
+    let θ : Direction := ⟨closed.val, by
       constructor
-      · change (0 : ℝ) < (closed.1.1 : ℝ)
+      · change (0 : ℝ) < (closed.val.1 : ℝ)
         dsimp [closed, closedDirectionOfUnitCoordinate]
         exact hrpos
       · constructor
-        · change (0 : ℝ) < (closed.1.2 : ℝ)
+        · change (0 : ℝ) < (closed.val.2 : ℝ)
           dsimp [closed, closedDirectionOfUnitCoordinate]
           exact sub_pos.mpr hrlt1
         · dsimp [closed, closedDirectionOfUnitCoordinate]
@@ -130,11 +130,11 @@ private theorem jumpCutDirection_eq_closedDirection_of_sides
     rw [hSup]
     simp [hξpos.le, hξlt1.le]
   · apply NNReal.coe_injective
-    change 1 - max 0 (min 1 (sSup A)) = (ξ.1.2 : ℝ)
+    change 1 - max 0 (min 1 (sSup A)) = (ξ.val.2 : ℝ)
     rw [hSup]
-    have hSecond : 1 - directionCoordinate ξ = (ξ.1.2 : ℝ) := by
-      change 1 - (ξ.1.1 : ℝ) = (ξ.1.2 : ℝ)
-      linarith [ξ.2.2.2]
+    have hSecond : 1 - directionCoordinate ξ = (ξ.val.2 : ℝ) := by
+      change 1 - (ξ.val.1 : ℝ) = (ξ.val.2 : ℝ)
+      linarith [ξ.property.2.2]
     simpa [hξpos.le, hξlt1.le] using hSecond
 
 private theorem exists_jump_cut_full_event
@@ -142,7 +142,7 @@ private theorem exists_jump_cut_full_event
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) :
     ∃ E : Set WeightEnvironment,
@@ -210,7 +210,7 @@ theorem Proof.jump_cut_directions_spec
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
     (∀ (y : Lattice) (east : Bool) (q : ℚ),
@@ -238,18 +238,18 @@ theorem Proof.jump_cut_directions_spec
       ⟨B⁻[P, ξ] ω, hCocycles.1, hCocycles.2.1⟩
     let Bplus : RecoveringCocycle ω :=
       ⟨B⁺[P, ξ] ω, hCocycles.2.2.1, hCocycles.2.2.2⟩
-    have hFieldNe : Bminus.1 ≠ Bplus.1 := by
+    have hFieldNe : Bminus.val ≠ Bplus.val := by
       change B⁻[P, ξ] ω ≠ B⁺[P, ξ] ω
       exact hξ
     have hFutureEdge : ∃ y : Lattice, ∃ east : Bool,
         m ≤ antidiagonalLevel y ∧
-          Bminus.1 y (y + stepVector east) ≠
-            Bplus.1 y (y + stepVector east) := by
+          Bminus.val y (y + stepVector east) ≠
+            Bplus.val y (y + stepVector east) := by
       by_contra hNoEdge
       have hAgreement : ∀ y : Lattice, m ≤ antidiagonalLevel y →
           ∀ east : Bool,
-            Bminus.1 y (y + stepVector east) =
-              Bplus.1 y (y + stepVector east) := by
+            Bminus.val y (y + stepVector east) =
+              Bplus.val y (y + stepVector east) := by
         intro y hy east
         by_contra hNe
         exact hNoEdge ⟨y, east, hy, hNe⟩

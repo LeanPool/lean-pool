@@ -36,9 +36,9 @@ def Inj (i : Omega1.{u}) : Type u :=
 
 /-- Restriction of an injection to a smaller initial segment. -/
 def res {a b : Omega1.{u}} (h : a ≤ b) (f : Inj b) : Inj a :=
-  ⟨fun ξ => f.1 ⟨ξ.1, lt_of_lt_of_le ξ.2 h⟩,
-    fun ξ η hξη => Subtype.ext (Subtype.mk.inj (f.2.1 hξη)),
-    f.2.2.mono (Set.compl_subset_compl.mpr (by rintro _ ⟨ξ, rfl⟩; exact ⟨_, rfl⟩))⟩
+  ⟨fun ξ => f.val ⟨ξ.val, lt_of_lt_of_le ξ.property h⟩,
+    fun ξ η hξη => Subtype.ext (Subtype.mk.inj (f.property.1 hξη)),
+    f.property.2.mono (Set.compl_subset_compl.mpr (by rintro _ ⟨ξ, rfl⟩; exact ⟨_, rfl⟩))⟩
 
 /-- The inverse system of Example 4.2. -/
 def system : (Omega1.{u})ᵒᵖ ⥤ Type u where
@@ -55,25 +55,25 @@ lemma system_map_surjective {a b : Omega1.{u}} (h : a ≤ b) :
     Function.Surjective (system.map (homOfLE h).op) := by
   classical
   intro f
-  let φ := Set.Infinite.natEmbedding _ f.2.2
+  let φ := Set.Infinite.natEmbedding _ f.property.2
   have := (countable_Iio b).to_subtype
   obtain ⟨ι, hι⟩ := Countable.exists_injective_nat (Set.Iio b)
   let g : Set.Iio b → ℕ := fun ξ =>
-    if hξ : ξ.1 < a then f.1 ⟨ξ.1, hξ⟩ else (φ (2 * ι ξ) : ℕ)
-  have hφ : ∀ n, (φ n : ℕ) ∉ Set.range f.1 := fun n => (φ n).2
+    if hξ : ξ.val < a then f.val ⟨ξ.val, hξ⟩ else (φ (2 * ι ξ) : ℕ)
+  have hφ : ∀ n, (φ n : ℕ) ∉ Set.range f.val := fun n => (φ n).property
   have hφinj : ∀ m n, (φ m : ℕ) = φ n → m = n := fun m n hmn =>
     φ.injective (Subtype.ext hmn)
   have hginj : Function.Injective g := by
     intro ξ η hξη
-    by_cases hξ : ξ.1 < a <;> by_cases hη : η.1 < a <;>
+    by_cases hξ : ξ.val < a <;> by_cases hη : η.val < a <;>
       simp only [g, hξ, hη, ↓reduceDIte] at hξη
-    · exact Subtype.ext (Subtype.mk.inj (f.2.1 hξη))
+    · exact Subtype.ext (Subtype.mk.inj (f.property.1 hξη))
     · exact absurd ⟨_, hξη⟩ (hφ _)
     · exact absurd ⟨_, hξη.symm⟩ (hφ _)
     · exact hι (by have := hφinj _ _ hξη; omega)
   have hodd : Set.range (fun n => (φ (2 * n + 1) : ℕ)) ⊆ (Set.range g)ᶜ := by
     rintro _ ⟨n, rfl⟩ ⟨ξ, hξ⟩
-    by_cases hξa : ξ.1 < a <;> simp only [g, hξa, ↓reduceDIte] at hξ
+    by_cases hξa : ξ.val < a <;> simp only [g, hξa, ↓reduceDIte] at hξ
     · exact hφ _ ⟨_, hξ⟩
     · have := hφinj _ _ hξ
       omega
@@ -82,7 +82,7 @@ lemma system_map_surjective {a b : Omega1.{u}} (h : a ≤ b) :
       have := hφinj _ _ hmn
       omega).mono hodd
   refine ⟨⟨g, hginj, hinf⟩, Subtype.ext (funext fun ξ => ?_)⟩
-  exact dite_eq_left (show ξ.1 < a from ξ.2)
+  exact dite_eq_left (show ξ.val < a from ξ.property)
 
 /-- A compatible family of injections would give an injection `ω₁ ↪ ℕ`. -/
 theorem system_no_branch :
@@ -91,11 +91,11 @@ theorem system_no_branch :
   rintro ⟨s, hs⟩
   choose up hup using Omega1.exists_gt.{u}
   have hval : ∀ {a b : Omega1.{u}} (h : a ≤ b) (ξ : Omega1.{u}) (hξ : ξ < a),
-      (s b).1 ⟨ξ, lt_of_lt_of_le hξ h⟩ = (s a).1 ⟨ξ, hξ⟩ := fun h ξ hξ => by
+      (s b).val ⟨ξ, lt_of_lt_of_le hξ h⟩ = (s a).val ⟨ξ, hξ⟩ := fun h ξ hξ => by
     rw [← hs h]
     rfl
-  let B : Omega1.{u} → ℕ := fun ξ => (s (up ξ)).1 ⟨ξ, hup ξ⟩
-  have hB : ∀ ξ α (hξ : ξ < α), (s α).1 ⟨ξ, hξ⟩ = B ξ := fun ξ α hξ => by
+  let B : Omega1.{u} → ℕ := fun ξ => (s (up ξ)).val ⟨ξ, hup ξ⟩
+  have hB : ∀ ξ α (hξ : ξ < α), (s α).val ⟨ξ, hξ⟩ = B ξ := fun ξ α hξ => by
     rw [← hval (le_sup_left : α ≤ α ⊔ up ξ) ξ hξ,
       hval (le_sup_right : up ξ ≤ α ⊔ up ξ) ξ (hup ξ)]
   have hinj : Function.Injective B := fun ξ η hξη => by
@@ -103,7 +103,7 @@ theorem system_no_branch :
     have hξ : ξ < α := lt_of_lt_of_le (hup ξ) le_sup_left
     have hη : η < α := lt_of_lt_of_le (hup η) le_sup_right
     rw [← hB ξ α hξ, ← hB η α hη] at hξη
-    exact congrArg Subtype.val ((s α).2.1 hξη)
+    exact congrArg Subtype.val ((s α).property.1 hξη)
   exact Omega1.not_countable hinj.countable
 
 /-- The least countable ordinal. -/

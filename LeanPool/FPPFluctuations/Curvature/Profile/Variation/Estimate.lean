@@ -190,7 +190,7 @@ theorem crossing_variation_of_useful_of_inputs
         (k + (k + D - d * B) * m - d * ∑ j : Fin m, |((u.2 j : ℤ) : ℝ)|)) := by
     have hmark := variation_measure_le_exp_of_lintegral P (havg u).1 (havg u).2
       (E := E' u) (fun _ he => he)
-    rw [← hkexp, ← Real.exp_nat_mul, ← Real.exp_add] at hmark
+    rw [← hkexp, ← Real.exp_natCast_mul, ← Real.exp_add] at hmark
     convert hmark using 4
     dsimp only [H]
     push_cast

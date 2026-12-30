@@ -484,14 +484,14 @@ noncomputable instance regularTupleFintype (S : EveryBaseSeed) (n : Nat) :
 /-- Orbit equivalence on regular tuples. -/
 def regularTupleSetoid (S : EveryBaseSeed) (n : Nat) :
     Setoid (RegularTuple S n) where
-  r x y := SameTupleOrbit S.H x.1 y.1
+  r x y := SameTupleOrbit S.H x.val y.val
   iseqv := {
-    refl := fun x ↦ ⟨1, fun j ↦ one_smul S.H (x.1 j)⟩
+    refl := fun x ↦ ⟨1, fun j ↦ one_smul S.H (x.val j)⟩
     symm := by
       rintro x y ⟨h, hh⟩
       refine ⟨h⁻¹, fun j ↦ ?_⟩
       rw [← hh j]
-      exact inv_smul_smul h (x.1 j)
+      exact inv_smul_smul h (x.val j)
     trans := by
       rintro x y z ⟨h, hh⟩ ⟨k, hk⟩
       refine ⟨k * h, fun j ↦ ?_⟩
@@ -551,9 +551,9 @@ theorem regularTupleColour_hits (S : EveryBaseSeed) (n : Nat)
       Saxl.IsBaseTuple S.H S.V x ∧ regularTupleColour S n x = c := by
   refine Quotient.inductionOn c ?_
   intro x
-  refine ⟨x.1, x.2, ?_⟩
+  refine ⟨x.val, x.property, ?_⟩
   rw [regularTupleColour]
-  simp only [dite_eq_left x.2]
+  simp only [dite_eq_left x.property]
 
 /-- The canonical orbit code for regular tuples of length `n + 1`. -/
 noncomputable def regularTupleCode (S : EveryBaseSeed) (n : Nat) :
@@ -612,7 +612,7 @@ noncomputable def firstVectorOrbitColour (S : EveryBaseSeed) (tail : Nat) :
     RegularTupleColour S tail → VectorOrbitColour S :=
   Quotient.lift
     (fun x : RegularTuple S tail ↦
-      Quotient.mk (vectorOrbitSetoid S) (x.1 0 : S.V))
+      Quotient.mk (vectorOrbitSetoid S) (x.val 0 : S.V))
     (by
       intro x y hxy
       apply Quotient.sound

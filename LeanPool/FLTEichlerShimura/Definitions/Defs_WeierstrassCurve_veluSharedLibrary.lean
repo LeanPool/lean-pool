@@ -33,6 +33,7 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Henselian
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Logic.Equiv.PartialEquiv
+import Mathlib.RingTheory.Finiteness.Nakayama
 
 /-!
 # Shared library for the odd-order Vélu construction
@@ -342,17 +343,17 @@ theorem deg_ofHeightOneSpectrum_eq_one (w : HeightOneSpectrum R)
   obtain ⟨n, d, hd, hnd⟩ : ∃ (n d : R) (_ : d ∈ w.asIdeal.primeCompl),
       (a : F) * algebraMap R F d = algebraMap R F n := by
     obtain ⟨n, d, hcase | hcase⟩ := w.exists_primeCompl_mul_eq_or_mul_eq (K := F) (a : F)
-    · exact ⟨n, d, d.2, hcase⟩
+    · exact ⟨n, d, d.property, hcase⟩
     · refine ⟨(d : R), n, ?_, hcase⟩
       intro hn
-      refine d.2 ?_
+      refine d.property ?_
       replace hn : n ∈ w.asIdeal := hn
       change (d : R) ∈ w.asIdeal
       rw [← w.valuation_lt_one_iff_mem (K := F)] at hn ⊢
       calc w.valuation F (algebraMap R F (d : R))
           = w.valuation F (a : F) * w.valuation F (algebraMap R F n) := by
             rw [← map_mul, hcase]
-        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.2 _
+        _ ≤ 1 * w.valuation F (algebraMap R F n) := mul_le_mul_left a.property _
         _ = w.valuation F (algebraMap R F n) := one_mul _
         _ < 1 := hn
   obtain ⟨cn, hcn⟩ := hw n
@@ -2029,7 +2030,7 @@ theorem slope_mem_intermediateField {K : IntermediateField F W.FunctionField}
     {x₁ x₂ y₁ y₂ : W.FunctionField}
     (hx₁ : x₁ ∈ K) (hx₂ : x₂ ∈ K) (hy₁ : y₁ ∈ K) (hy₂ : y₂ ∈ K) :
     (W.map ι).slope x₁ x₂ y₁ y₂ ∈ K := by
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hN : ∀ n : ℕ, (n : W.FunctionField) ∈ K := fun n => natCast_mem K n
   unfold Affine.slope
   split
@@ -2051,7 +2052,7 @@ theorem polyToFunctionField_X_mem_adjoin_addFun :
   rw [← addFun_neg_cancel_X hΔ hA]
   have hX' : W.addXFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inl rfl)
   have hY' : W.addYFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inr rfl)
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hslope := slope_mem_intermediateField (W := W) hX' (hF a) hY' (hF (W.negY a b))
   change (W.map ι).addX (W.addXFun a b) (ι a) _ ∈ K
   rw [Affine.addX]
@@ -2067,7 +2068,7 @@ theorem yGen_mem_adjoin_addFun :
   rw [← addFun_neg_cancel_Y hΔ hA]
   have hX' : W.addXFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inl rfl)
   have hY' : W.addYFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inr rfl)
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hslope := slope_mem_intermediateField (W := W) hX' (hF a) hY' (hF (W.negY a b))
   have haddX : (W.map ι).addX (W.addXFun a b) (ι a)
       ((W.map ι).slope (W.addXFun a b) (ι a) (W.addYFun a b) (ι (W.negY a b))) ∈ K := by
@@ -2096,7 +2097,7 @@ theorem adjoin_addFun_eq_top :
     | add g h hg hh => rw [map_add]; exact add_mem hg hh
     | monomial n c =>
         rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, polyToFunctionField_C]
-        exact mul_mem (algebraMap F K c).2 (pow_mem hX n)
+        exact mul_mem (algebraMap F K c).property (pow_mem hX n)
   have hcr : ∀ r : W.CoordinateRing,
       algebraMap W.CoordinateRing W.FunctionField r ∈ K := by
     intro r

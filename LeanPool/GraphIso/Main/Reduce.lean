@@ -360,7 +360,7 @@ theorem mr_permutes_singletons {N : ℕ} {H : Subgroup (Perm (Fin N))} {B : List
     rw [show u = ⟨p, hpN⟩ from Fin.ext hu]
   · refine ⟨[p], List.mem_map.2 ⟨p, hp, rfl⟩, fun u hu => ?_⟩
     rw [List.mem_singleton] at hu
-    exact absurd (hu ▸ u.2) hpN
+    exact absurd (hu ▸ u.isLt) hpN
 
 theorem mr_flatten_singletons (B : List ℕ) : (B.map fun p => [p]).flatten = B := by
   induction B with
@@ -393,7 +393,7 @@ theorem mr_blockStab_maps {n N : ℕ} {G : Subgroup (Perm (Fin N))} (hG : IsInva
     rw [← hh']
     exact Finset.smul_mem_smul_finset hγ
   rw [mem_baseBlockSet] at hmem
-  change (h.1 u).val ∈ B
+  change (h.val u).val ∈ B
   rw [hu', ← baseHom_apply]
   exact hmem
 
@@ -583,7 +583,7 @@ theorem mr_lab_mem_iff {gs : GensData} {w : WinData} {L : LabelData} (hL : HintV
       rw [← he]; exact hmem
     obtain ⟨x, hx, hxj⟩ := Finset.mem_smul_finset.1 hmem'
     have hb := baseHom_apply (hG := hL.base_inv) ⟨g, hg⟩ x
-    refine ⟨x.val, mem_labOf.1 hx, by have := x.2; omega, ?_⟩
+    refine ⟨x.val, mem_labOf.1 hx, by have := x.isLt; omega, ?_⟩
     have := congrArg Fin.val hb
     rw [show baseHom (GensData.denote N gs) n hL.base_inv ⟨g, hg⟩ x = ⟨j, hjm⟩ from hxj] at this
     exact this.symm
@@ -591,7 +591,7 @@ theorem mr_lab_mem_iff {gs : GensData} {w : WinData} {L : LabelData} (hL : HintV
     have hj'm : j' < N - n := by omega
     have hx : (⟨j', hj'm⟩ : Fin (N - n)) ∈ labOf n N L ⟨i, hw.lt i hi⟩ := mem_labOf.2 hj'
     have hb := congrArg Fin.val (baseHom_apply (hG := hL.base_inv) ⟨g, hg⟩ ⟨j', hj'm⟩)
-    have hjm : j < N - n := by have := (g ⟨n + j', hlt⟩).2; omega
+    have hjm : j < N - n := by have := (g ⟨n + j', hlt⟩).isLt; omega
     have hval : (baseHom (GensData.denote N gs) n hL.base_inv ⟨g, hg⟩ ⟨j', hj'm⟩) =
         ⟨j, hjm⟩ := by
       apply Fin.ext
@@ -633,7 +633,7 @@ theorem mr_pAt_rebase_ge {B : List ℕ} {H : Subgroup (Perm (Fin N))} (hn : n �
     (hHs : IsInvariant H (strSet n N)) (hw : (WinData.ofPoints N B).Valid N)
     (hGb : PermutesBlocks H (B.map fun p => [p])) (h : ↥H) {y : ℕ} (hy : y < B.length) :
     mrPAt (rebaseHom hn hHs hw mr_isBlockList_singletons hGb h) (n + y) - n =
-      blockMap N (B.map fun p => [p]) h.1 y := by
+      blockMap N (B.map fun p => [p]) h.val y := by
   rw [mr_pAt_of_lt _ (by simp; omega), rebaseHom_ge hn hHs hw mr_isBlockList_singletons hGb h
     (x := ⟨n + y, by simp; omega⟩) (show n ≤ n + y by omega)]
   simp
@@ -750,11 +750,11 @@ theorem m2b_hintValid {gs : GensData} {w : WinData} {L : LabelData}
     obtain ⟨h, rfl⟩ := hπ
     have hiw := hwO i hi
     have hin : i < n := hL.win_lt i hiw
-    have hhG : h.1 ∈ GensData.denote N gs := hHG h.2
+    have hhG : h.val ∈ GensData.denote N gs := hHG h.property
     rw [mr_pAt_of_lt _ (show i < n + (B.map fun p => [p]).length by omega),
       rebaseHom_lt hL.le (isInvariant_strSet hHb) hw' mr_isBlockList_singletons hGb h
         (x := ⟨i, by omega⟩) hin]
-    have hgi : (h.1 ⟨i, hw.lt i hiw⟩).val ∈ w.1 := hinv h.1 hhG ⟨i, hw.lt i hiw⟩ hiw
+    have hgi : (h.val ⟨i, hw.lt i hiw⟩).val ∈ w.1 := hinv h.val hhG ⟨i, hw.lt i hiw⟩ hiw
     rw [hlab _ hgi, hlab i hiw]
     ext x
     simp only [List.mem_toFinset, List.mem_map]
@@ -766,14 +766,14 @@ theorem m2b_hintValid {gs : GensData} {w : WinData} {L : LabelData}
       obtain ⟨j', hj', hlt, hgj⟩ := hmem
       rw [hPget x hx] at hgj
       have hBx := hBr _ (List.getElem_mem hxB)
-      have hgjB : (h.1 ⟨n + j', hlt⟩).val ∈ B := by
+      have hgjB : (h.val ⟨n + j', hlt⟩).val ∈ B := by
         rw [hgj, show n + (B[x] - n) = B[x] by omega]
         exact List.getElem_mem hxB
       have hjB : n + j' ∈ B := by
-        have := mr_maps_of_singletons hGb (H.inv_mem h.2) (u := h.1 ⟨n + j', hlt⟩) hgjB
+        have := mr_maps_of_singletons hGb (H.inv_mem h.property) (u := h.val ⟨n + j', hlt⟩) hgjB
         rwa [← Perm.mul_apply, inv_mul_cancel, Perm.one_apply] at this
       obtain ⟨y, hyB, hyv⟩ := List.getElem_of_mem hjB
-      obtain ⟨hy', hyN, himg⟩ := mr_blockMap_single hw' hGb h.2 hyB
+      obtain ⟨hy', hyN, himg⟩ := mr_blockMap_single hw' hGb h.property hyB
       refine ⟨y, (mem_interLab hpos hmask _ y).2 ⟨hPl ▸ hyB, ?_⟩, ?_⟩
       · rw [hPget y (hPl ▸ hyB), hyv, show n + j' - n = j' by omega]
         exact hj'
@@ -787,7 +787,7 @@ theorem m2b_hintValid {gs : GensData} {w : WinData} {L : LabelData}
       obtain ⟨hyP, hPy⟩ := (mem_interLab hpos hmask _ y).1 hy
       have hyB : y < B.length := hPl ▸ hyP
       rw [mr_pAt_rebase_ge hL.le (isInvariant_strSet hHb) hw' hGb h hyB]
-      obtain ⟨hy', hyN, himg⟩ := mr_blockMap_single hw' hGb h.2 hyB
+      obtain ⟨hy', hyN, himg⟩ := mr_blockMap_single hw' hGb h.property hyB
       refine ⟨hPl ▸ hy', ?_⟩
       rw [mr_lab_mem_iff hL hgs hw hinv hhG hiw]
       have hBy := hBr _ (List.getElem_mem hyB)
@@ -812,7 +812,7 @@ theorem m2b_hintValid {gs : GensData} {w : WinData} {L : LabelData}
       rw [mem_winFinset] at hu ⊢
       have hgH : ((g : ↥(GensData.denote N gs)) : Perm (Fin N)) ∈ H := by
         rw [hH]
-        exact Subgroup.mem_map.2 ⟨g.1, g.2, rfl⟩
+        exact Subgroup.mem_map.2 ⟨g.val, g.property, rfl⟩
       exact hOinv _ hgH u hu
     obtain ⟨u, hu, v, hv, hne⟩ :=
       (hint_blockStab hΨ htr hT hh (mem_winFinset.2 hu₀) heq hB₀ hO hOne hOinv').nonconst

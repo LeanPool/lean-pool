@@ -28,14 +28,14 @@ theorem exists_coarse_sameComponent_maximalRotation_of_large_firstCoordinate
     {p : ℕ} [Fact p.Prime] [Invertible (3 : ZMod p)]
     (hp : 2 ^ 756 < p)
     (x : NormalizedMarkoffSurface (ZMod p))
-    (hlarge : (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u1) :
+    (hlarge : (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u1) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
-      SameNormalizedComponent x y ∧ rotationOrder y.1.u2 = p - 1 := by
-  let xf : ↑(normalizedFiber1 x.1.u1) := ⟨x.1, x.property, rfl⟩
+      SameNormalizedComponent x y ∧ rotationOrder y.val.u2 = p - 1 := by
+  let xf : ↑(normalizedFiber1 x.val.u1) := ⟨x.val, x.property, rfl⟩
   obtain ⟨n, hrotation⟩ :=
     exists_iterate_point_with_maximal_secondRotation_of_explicitInequalities
       p ((by norm_num : 5 ≤ 7).trans (seven_le_of_twoPow756_lt hp))
-      x.1.u1 xf
+      x.val.u1 xf
       (fun orbitExponent orbitOrder hmul horder ↦
         coarse_endgamePrimitiveTrace_explicitInequality_of_card_sub_one
           hp hmul horder (by norm_num))
@@ -45,7 +45,7 @@ theorem exists_coarse_sameComponent_maximalRotation_of_large_firstCoordinate
       (coarse_four_lt_rpow_five_div_six hp) hlarge
   let y := (normalizedRotate1Surface^[n]) x
   refine ⟨y, sameNormalizedComponent_iterate_normalizedRotate1Surface x n, ?_⟩
-  rw [show y.1 = (normalizedRotate1^[n]) x.1 by
+  rw [show y.val = (normalizedRotate1^[n]) x.val by
     exact coe_iterate_normalizedRotate1Surface x n]
   exact hrotation
 
@@ -54,7 +54,7 @@ theorem exists_coarse_sameComponent_splitCage_of_large_firstCoordinate
     {p : ℕ} [Fact p.Prime] [Invertible (3 : ZMod p)]
     (hp : 2 ^ 756 < p)
     (x : NormalizedMarkoffSurface (ZMod p))
-    (hlarge : (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u1) :
+    (hlarge : (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u1) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
       SameNormalizedComponent x y ∧ IsInSplitCage p y := by
   obtain ⟨y, hxy, hyOrder⟩ :=
@@ -68,9 +68,9 @@ theorem exists_coarse_sameComponent_splitCage_of_some_largeCoordinate
     (hp : 2 ^ 756 < p)
     (x : NormalizedMarkoffSurface (ZMod p))
     (hlarge :
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u1 ∨
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u2 ∨
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u3) :
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u1 ∨
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u2 ∨
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u3) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
       SameNormalizedComponent x y ∧ IsInSplitCage p y := by
   rcases hlarge with hfirst | hsecond | hthird
@@ -81,7 +81,7 @@ theorem exists_coarse_sameComponent_splitCage_of_some_largeCoordinate
     have hx' : SameNormalizedComponent x x' :=
       sameNormalizedComponent_swap12Surface x
     have hlarge' :
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x'.1.u1 := by
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x'.val.u1 := by
       simpa [x', normalizedSwap12, coe_normalizedSwap12Surface] using hsecond
     obtain ⟨y, hy, hyOrder⟩ :=
       exists_coarse_sameComponent_maximalRotation_of_large_firstCoordinate
@@ -93,7 +93,7 @@ theorem exists_coarse_sameComponent_splitCage_of_some_largeCoordinate
     have hx12 : SameNormalizedComponent (normalizedSwap23Surface x) x' :=
       sameNormalizedComponent_swap12Surface (normalizedSwap23Surface x)
     have hlarge' :
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x'.1.u1 := by
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x'.val.u1 := by
       simpa [x', normalizedSwap12, normalizedSwap23,
         coe_normalizedSwap12Surface, coe_normalizedSwap23Surface] using hthird
     obtain ⟨y, hy, hyOrder⟩ :=
@@ -121,9 +121,9 @@ theorem coarse_sameNormalizedComponent_of_largeOrder_to_splitCage
     (base x : NormalizedMarkoffSurface (ZMod p))
     (hbase : IsInSplitCage p base)
     (hlarge :
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u1 ∨
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u2 ∨
-      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.1.u3) :
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u1 ∨
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u2 ∨
+      (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder x.val.u3) :
     SameNormalizedComponent base x := by
   obtain ⟨y, hxy, hy⟩ :=
     exists_coarse_sameComponent_splitCage_of_some_largeCoordinate

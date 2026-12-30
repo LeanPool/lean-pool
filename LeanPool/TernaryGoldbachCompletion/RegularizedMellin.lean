@@ -7,6 +7,7 @@ Authors: Elliot Glazer and contributors
 
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import LeanPool.TernaryGoldbachCompletion.ComplexRate
 public import LeanPool.TernaryGoldbachCompletion.RegularizedWave
 public import LeanPool.TernaryGoldbachCompletion.CriticalGamma

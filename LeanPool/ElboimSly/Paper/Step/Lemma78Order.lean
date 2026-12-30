@@ -111,7 +111,7 @@ theorem cover_path {W1 : ℝ → Fin d → ℤ} {J : ℕ} (hJ : 1 ≤ J)
     exact Real.coe_toNNReal _ (by positivity)
   rw [← hgap]
   refine step78_cover (z := fun i => toR (D.zeta i ω)) (zp := fun i => toR (D.zp i ω))
-    (T := (D.T : ℝ)) (D.gap.2) ?_ ?_ ?_ hJ ?_ ?_ ?_
+    (T := (D.T : ℝ)) (D.gap.val_nonneg) ?_ ?_ ?_ hJ ?_ ?_ ?_
   · rfl
   · exact fun i => toR_mono (D.zeta_le_T ω _) (D.zp_le_zeta_succ ω i)
   · exact fun i _ => toR_mono (D.zp_le_T ω _) (D.zeta_le_zp ω i)
@@ -121,7 +121,7 @@ theorem cover_path {W1 : ℝ → Fin d → ℤ} {J : ℕ} (hJ : 1 ≤ J)
   · intro i hi _ r hr1 hr2 hrP
     obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
     have hz0 : 0 ≤ toR (D.zeta (j + 1) ω) := NNReal.coe_nonneg _
-    have hr0 : 0 ≤ r := by linarith [D.gap.2]
+    have hr0 : 0 ≤ r := by linarith [D.gap.val_nonneg]
     set r' : ℝ≥0 := r.toNNReal with hr'
     have hrr : (r' : ℝ) = r := Real.coe_toNNReal _ hr0
     have hzfin := D.zeta_le_T ω (j + 1)

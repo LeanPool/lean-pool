@@ -91,7 +91,7 @@ theorem pow_exists_predictableCopy_of_readTrace
               label j (FPPFluctuations.Explore.readPrefix R (stripRestrict 0 n ω) j) =
                 edgeLabel 0 n ω (I₁.image (vtx 0)) (fun x => g₁ (x.2 0))
                   (I₂.image (vtx 0)) (fun x => g₂ (x.2 0) + lag)
-                  (FPPFluctuations.Explore.readIndex R (stripRestrict 0 n ω) j).1)) :
+                  (FPPFluctuations.Explore.readIndex R (stripRestrict 0 n ω) j).val)) :
     ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
       ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
         ∃ copy : Config 1 → Edge 1 → Option (Edge 1),

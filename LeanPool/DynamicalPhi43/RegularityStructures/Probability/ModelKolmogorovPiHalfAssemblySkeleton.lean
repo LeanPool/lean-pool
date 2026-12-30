@@ -145,7 +145,7 @@ theorem piHalf_moment_le_of_dyadic_cells_of_hyps (𝒯 : RegularityStructure ι)
       ≤ ∫⁻ ω, 2 ^ p * (ENNReal.ofReal C ^ p +
           ENNReal.ofReal W ^ p * ((1 + G ω) ^ p * V ω ^ p)) ∂P :=
         lintegral_mono_ae <| hpiBound.mono fun ω hω => by
-          refine (pow_le_pow_left' hω p).trans ?_
+          refine (pow_le_pow_left hω p).trans ?_
           refine (ennreal_add_pow_le _ _ p).trans (le_of_eq ?_)
           rw [mul_pow, mul_pow]
     _ = 2 ^ p * (ENNReal.ofReal C ^ p +

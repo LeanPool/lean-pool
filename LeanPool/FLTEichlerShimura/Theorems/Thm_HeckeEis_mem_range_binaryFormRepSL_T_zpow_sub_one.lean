@@ -148,7 +148,8 @@ theorem solution {K : Type*} [Field K] [CharZero K] (n : ℕ) {h : ℤ}
     (hP : AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) K) (Finsupp.single 1 n) = 0) :
     P ∈ LinearMap.range (HeckeEis.binaryFormRepSL K n (ModularGroup.T ^ h) - 1) := by
   classical
-  have hhom : (P : MvPolynomial (Fin 2) K).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
+  have hhom : (P : MvPolynomial (Fin 2) K).IsHomogeneous n :=
+      (mem_homogeneousSubmodule n _).mp P.property
   have hdeg : ∀ d ∈ (P : MvPolynomial (Fin 2) K).support, d 0 + d 1 = n ∧ d 1 < n := by
     intro d hd
     have hne := mem_support_iff.mp hd

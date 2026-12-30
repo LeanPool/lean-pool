@@ -609,14 +609,7 @@ private theorem richCensusEndpoint_bounds
       omega
   exact ⟨hTail, hHead⟩
 
-/-- **The rich leaf's script reaches its plan's vertex, at any multiplicity.**
-
-The body of this lemma used to sit inline inside `richLeaf_sound`, specialised
-to one chip.  It is stated for `mult` chips because a legged rich leaf needs
-exactly the same argument at the doubled anchor: `mult = 1` is a rank anchor,
-`mult = m` is the `(comp x …)` plan certifying `D − m·1_x` winnable.  Nothing
-in the argument cared how many chips were withdrawn — only that W5 stays
-nonnegative after withdrawing them, which is the `hW5m` hypothesis. -/
+/-- The rich leaf's script reaches its plan's vertex at any multiplicity. -/
 theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
     (w : RichWitness) (Γ : Context) (hn : 0 < n)
     (x : List ℤ) (hx : Γ.Holds x)
@@ -649,8 +642,7 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
     if d.length e = 0 then -(w.block anchor.val e.val 0).hi
     else w.rawChipMassAt x e.val (d.length e) -
       Utilities.Certificate.DegenerateSpec.DegSpec.blockSlope data.blockAt data.blockEnd
-        data.blockRise e
-        (d.length e - 1)
+        data.blockRise e (d.length e - 1)
   have hEndpointBounds := richCensusEndpoint_bounds core w Γ hn x hx hW1 hW2 hW3
     ℓ hCoord hForest hNotLoopy anchor
   change (∀ e, w.tailContribution anchor.val e.val ≤ tail e) ∧
@@ -666,8 +658,7 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
       have hChip : (mult • oneChip (G := d.graph) (d.coreVertex anchor))
           (d.coreVertex c.val) =
           (if d.rep anchor = d.rep c.val then mult else 0) := by
-        unfold oneChip
-        rw [Pi.smul_apply]
+        unfold oneChip; rw [Pi.smul_apply]
         by_cases hr : d.rep anchor = d.rep c.val
         · rw [ite_eq_left ((d.coreVertex_eq_iff c.val anchor).mpr hr.symm), ite_eq_left hr]
           simp
@@ -725,8 +716,7 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
               rw [← hRep]
               exact hclass
             rw [ite_eq_left hclass, ite_eq_left hclassH]
-            simp
-            omega
+            simp; omega
           · have hclassH : d.rep (d.core.head e) ≠ d.rep c.val := by
               rwa [← hRep]
             rw [ite_eq_right hclass, ite_eq_right hclassH]
@@ -754,18 +744,16 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
       simp only [ge_iff_le, Pi.add_apply, Pi.sub_apply]
       unfold richDivisor
       rw [Pi.add_apply, w.richCoreDivisor_coreVertex d c.val,
-        w.rawChipDivisor_coreVertex_eq d core Γ x hW1 hW3 hx hCoord anchor fallback
-          c.val, hChip, hPrin]
-      rw [Finset.sum_add_distrib] at hEndpointSum
-      rw [Finset.sum_add_distrib] at hEndpointSum
+        w.rawChipDivisor_coreVertex_eq d core Γ x hW1 hW3 hx hCoord anchor fallback c.val,
+        hChip, hPrin]
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at hEndpointSum
       rw [Finset.sum_add_distrib] at hActual
       omega
     · rcases interior with ⟨e, o⟩
       simp only [ge_iff_le, Pi.add_apply, Pi.sub_apply]
       have hChip : (mult • oneChip (G := d.graph) (d.coreVertex anchor))
           (d.interiorVertex e o) = 0 := by
-        unfold oneChip
-        rw [Pi.smul_apply, ite_eq_right]
+        unfold oneChip; rw [Pi.smul_apply, ite_eq_right]
         · simp
         · exact fun h => interiorVertex_ne_coreVertex d e o anchor h
       unfold richDivisor
@@ -786,8 +774,7 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
               e o.val := by
         simpa [script, data, richCensusPiecewiseScript] using
           (d.prin_piecewiseScript_interiorVertex hInv e o)
-      rw [hPrin]
-      let b := w.richBlockEnds d core Γ x hW1 hx hCoord anchor e
+      rw [hPrin]; let b := w.richBlockEnds d core Γ x hW1 hx hCoord anchor e
       have hmono : b.blockAt o.val ≤ b.blockAt (o.val + 1) :=
         b.blockAt_mono (by omega) (by omega) (by omega)
       by_cases hSame : b.blockAt (o.val + 1) = b.blockAt o.val
@@ -820,13 +807,9 @@ theorem richDivisor_winnable_sub_smul (core : ExplicitPotential.Core n p)
             Utilities.Certificate.DegenerateSpec.DegSpec.decodePiecewiseData, b] using hOutgoing)
         have hRaw := w.rawChipMassAt_selectorChange d core Γ x hW1 hW3 hx hCoord
           anchor e o (by simpa [b] using hChange)
-        rw [hRaw]
-        unfold w4Actual at hW4actual
-        omega
+        rw [hRaw]; unfold w4Actual at hW4actual; omega
   · exact StrongSeparator.linearEquiv_add_prin
       (w.richDivisor d fallback x - mult • oneChip (d.coreVertex anchor)) script
-
-
 theorem richLeaf_sound (core : ExplicitPotential.Core n p) (w : RichWitness)
     (Γ : Context) (degree : ℤ) (hp : p ≤ m) (hn : 0 < n)
     (hchk : w.richLeafChecks m core Γ degree = true)

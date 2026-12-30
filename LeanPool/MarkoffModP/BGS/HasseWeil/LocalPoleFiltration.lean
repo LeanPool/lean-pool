@@ -78,9 +78,9 @@ omit [IsDedekindDomain R] [IsDiscreteValuationRing R] [IsFractionRing R L] in
 private theorem localPoleSpace_regular
     (π : R) (n : ℕ) :
     ∀ x : localPoleSpace (K := K) (L := L) π n,
-      ∃ r : R, algebraMap R L (π ^ n) * x.1 = algebraMap R L r := by
+      ∃ r : R, algebraMap R L (π ^ n) * x.val = algebraMap R L r := by
   intro x
-  exact x.2
+  exact x.property
 
 /-- The leading-residue map on the `n`th local pole space. -/
 def localPoleLeadingResidueMap (π : R) (n : ℕ) :
@@ -95,7 +95,7 @@ omit [IsDedekindDomain R] [IsDiscreteValuationRing R] in
 private theorem localPoleNormalizedLift_eq
     (π : R) (n : ℕ)
     (x : localPoleSpace (K := K) (L := L) π n) (r : R)
-    (hr : algebraMap R L (π ^ n) * x.1 = algebraMap R L r) :
+    (hr : algebraMap R L (π ^ n) * x.val = algebraMap R L r) :
     localNormalizedLift
         (localPoleSpace (K := K) (L := L) π n)
         (algebraMap R L (π ^ n))
@@ -168,8 +168,8 @@ theorem localPoleLeadingResidueMap_ker
       by simpa using (IsFractionRing.injective R L).ne hπ
     apply mul_left_cancel₀ hπL
     calc
-      algebraMap R L π * (algebraMap R L (π ^ n) * x.1) =
-          algebraMap R L (π ^ (n + 1)) * x.1 := by
+      algebraMap R L π * (algebraMap R L (π ^ n) * x.val) =
+          algebraMap R L (π ^ (n + 1)) * x.val := by
         rw [pow_succ, map_mul]
         ring
       _ = algebraMap R L (π * s) := hlift
@@ -181,8 +181,8 @@ theorem localPoleLeadingResidueMap_ker
         (localPoleSpace_regular (K := K) (L := L) π (n + 1)) x = π * s := by
       apply localPoleNormalizedLift_eq
       calc
-        algebraMap R L (π ^ (n + 1)) * x.1 =
-            algebraMap R L π * (algebraMap R L (π ^ n) * x.1) := by
+        algebraMap R L (π ^ (n + 1)) * x.val =
+            algebraMap R L π * (algebraMap R L (π ^ n) * x.val) := by
           rw [pow_succ, map_mul]
           ring
         _ = algebraMap R L π * algebraMap R L s := congrArg _ hs

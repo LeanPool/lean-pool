@@ -39,7 +39,7 @@ private theorem globalWindowFourierMode_eq_exp_smoothVersionCharacterPhase
     globalWindowFourierMode L k (p.1, torusProj p.2) =
       Complex.exp (smoothVersionCharacterPhase L k p * Complex.I) := by
   unfold globalWindowFourierMode smoothVersionCharacterPhase
-  simp only [torusProj, fourier_coe_apply]
+  simp only [torusProj, AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   rw [← Complex.exp_add]
   congr 1

@@ -26,12 +26,12 @@ theorem PresentColors.card_le_degree {V E : Type*} [Fintype E]
     (PresentColors G phi v).card ≤ Degree G v := by
   classical
   have chooseEdge (c : {c : Fin k // c ∈ PresentColors G phi v}) :
-      ∃ edge, Incident G v edge ∧ phi edge = some c.1 := by
+      ∃ edge, Incident G v edge ∧ phi edge = some c.val := by
     simpa [PresentColors] using c.property
   let select : {c : Fin k // c ∈ PresentColors G phi v} →
       {edge : E // Incident G v edge} := fun c =>
     ⟨Classical.choose (chooseEdge c), (Classical.choose_spec (chooseEdge c)).1⟩
-  have selectColor : ∀ c, phi (select c).1 = some c.1 := by
+  have selectColor : ∀ c, phi (select c).val = some c.val := by
     intro c
     exact (Classical.choose_spec (chooseEdge c)).2
   have injective : Function.Injective select := by
@@ -39,8 +39,8 @@ theorem PresentColors.card_le_degree {V E : Type*} [Fintype E]
     apply Subtype.ext
     apply Option.some.inj
     calc
-      some (a : Fin k) = phi (select a).1 := (selectColor a).symm
-      _ = phi (select b).1 := by rw [equal]
+      some (a : Fin k) = phi (select a).val := (selectColor a).symm
+      _ = phi (select b).val := by rw [equal]
       _ = some (b : Fin k) := selectColor b
   have bound := Fintype.card_le_of_injective select injective
   simpa [Degree, Fintype.card_subtype] using bound

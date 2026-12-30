@@ -76,10 +76,10 @@ lemma psi_add (b : ℝ) (m : ℤ) (w : ℂ) : psi Φ (b + m) w = psi Φ b w := b
 lemma psi_step (hΦ : Boettcher c Φ) (l : ℕ) (b : ℝ) {w : ℂ} (h : w ∈ Str) :
     (f c)^[l] (psi Φ b w) = psi Φ (2 ^ l * b) (w + ((l * Real.log 2 : ℝ) : ℂ)) :=
   by
-  rw [psi, psi, hΦ.iter l _ (one_lt_arg b h), ← exp_nat_mul]
+  rw [psi, psi, hΦ.iter l _ (one_lt_arg b h), ← exp_natCast_mul]
   congr 2
   have h2 : exp ((l * Real.log 2 : ℝ) : ℂ) = 2 ^ l := by
-    rw [← ofReal_exp, Real.exp_nat_mul, Real.exp_log two_pos]; push_cast; rfl
+    rw [← ofReal_exp, Real.exp_natCast_mul, Real.exp_log two_pos]; push_cast; rfl
   rw [exp_add, h2]; push_cast; ring
 
 lemma psi_eq (hΦ : Boettcher c Φ) {b b' : ℝ} {w w' : ℂ} (h : w ∈ Str) (h' : w' ∈ Str)

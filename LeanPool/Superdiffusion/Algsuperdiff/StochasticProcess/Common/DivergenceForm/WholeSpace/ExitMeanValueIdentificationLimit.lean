@@ -54,7 +54,7 @@ variable {d : ℕ} [NeZero d]
 def cubeDatumL2 (v : ℕ) {f : Vec d → ℝ} (hf : Measurable f) {D : ℝ}
     (hfD : ∀ x, |f x| ≤ D) : ScalarL2 (wholeSpaceCube d v) :=
   boundedMeasurableToScalarL2 (isOpenBoundedConvexDomain_wholeSpaceCube d v)
-    (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+    (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
 
 end
 

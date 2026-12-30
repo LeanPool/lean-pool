@@ -210,7 +210,7 @@ theorem eventually_uniform_vec3_ball_averages
     (u : ℕ → ParabolicPoint → Vec3) (χ : Vec3 → ℝ)
     (hχone : ∀ x ∈ B, χ x = 1)
     (hmem : ∀ n (t : I), MemLp
-       (fun x => χ x • WithLp.toLp 2 (u n (x, t.1)))
+       (fun x => χ x • WithLp.toLp 2 (u n (x, t.val)))
       2 (volume : Measure Vec3))
     (V : I → Lp L2Vec3 2 (volume : Measure Vec3))
     (huniform : ∀ x ε, 0 < ε → ∀ᶠ n in atTop, ∀ t, (ht : t ∈ J) →
@@ -231,15 +231,15 @@ theorem eventually_uniform_vec3_ball_averages
     indicatorConstLp (2 : ℝ≥0∞) hB hBfinite.ne
       (WithLp.toLp 2 (Pi.single i (1 : ℝ)))
   let F : ℕ → J → Lp L2Vec3 2 (volume : Measure Vec3) := fun n t =>
-    (hmem n ⟨t.1, hJI t.property⟩).toLp
-      (fun y => χ y • WithLp.toLp 2 (u n (y,t.1)))
+    (hmem n ⟨t.val, hJI t.property⟩).toLp
+      (fun y => χ y • WithLp.toLp 2 (u n (y,t.val)))
   let W : J → Lp L2Vec3 2 (volume : Measure Vec3) :=
-    fun t => V ⟨t.1, hJI t.property⟩
+    fun t => V ⟨t.val, hJI t.property⟩
   have hpair (i : Fin 3) (ε : ℝ) (hε : 0 < ε) :
       ∀ᶠ n in atTop, ∀ t : J,
         dist (inner ℝ (F n t) (ψ i)) (inner ℝ (W t) (ψ i)) < ε := by
     filter_upwards [huniform (ψ i) ε hε] with n hn t
-    exact hn t.1 t.property
+    exact hn t.val t.property
   have hvec := eventually_uniform_vec3_of_uniform_pairings F W ψ c hc hpair
   intro ε hε
   filter_upwards [hvec ε hε] with n hn t ht

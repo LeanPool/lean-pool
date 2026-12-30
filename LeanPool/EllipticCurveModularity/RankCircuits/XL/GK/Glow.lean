@@ -61,7 +61,7 @@ lemma Glow.pow (hg : Glow N g A) (n : ℕ) : Glow N (g^n) (n*A) := by
     rw [coe_pow]
     exact (hf τ).pow (q_ne _ _) n
   · intro τ ht
-    rw [norm_pow,Real.exp_nat_mul]
+    rw [norm_pow,Real.exp_natCast_mul]
     gcongr
     exact hb τ ht
 

@@ -157,7 +157,7 @@ theorem finiteExtensionPrincipalDivisor_ratFuncX_inr_eq_neg_ramificationIdx
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionPrincipalDivisor K L
         (algebraMap (RatFunc K) L RatFunc.X) (.inr P) =
-      -(P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
+      -(P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
   classical
   let q := primeOverHeightOne (ratFuncInfinityPlace K) P
   let pi := ratFuncInfinityUniformizer K
@@ -173,7 +173,7 @@ theorem finiteExtensionPrincipalDivisor_ratFuncX_inr_eq_neg_ramificationIdx
       (algebraMap (RatFuncInfinityIntegralClosure K L) L
         (algebraMap (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L) pi)) =
-      (P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
+      (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
     exact finitePlaceOrder_algebraMap_uniformizer_eq_ramificationIdx
       (ratFuncInfinityPlace K) q pi hpi0
         (ratFuncInfinityPlace_span_uniformizer K)
@@ -201,7 +201,7 @@ theorem finiteExtensionPoleDivisor_ratFuncX_inl_eq_zero
     finiteExtensionPoleDivisor K L
       (algebraMap (RatFunc K) L RatFunc.X) (.inl q) = 0 := by
   classical
-  simp only [finiteExtensionPoleDivisor, Finsupp.neg_apply,
+  simp only [finiteExtensionPoleDivisor, neg_apply,
     Finsupp.filter_apply]
   rw [ite_eq_right (not_lt_of_ge
     (finiteExtensionPrincipalDivisor_ratFuncX_inl_nonnegative K L q))]
@@ -214,11 +214,11 @@ theorem finiteExtensionPoleDivisor_ratFuncX_inr_eq_ramificationIdx
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionPoleDivisor K L
         (algebraMap (RatFunc K) L RatFunc.X) (.inr P) =
-      (P.1.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
+      (P.val.ramificationIdx (RatFuncInfinityIntegers K) : ℤ) := by
   classical
-  have he : 0 < P.1.ramificationIdx (RatFuncInfinityIntegers K) :=
-    P.1.ramificationIdx_pos (RatFuncInfinityIntegers K)
-  simp only [finiteExtensionPoleDivisor, Finsupp.neg_apply,
+  have he : 0 < P.val.ramificationIdx (RatFuncInfinityIntegers K) :=
+    P.val.ramificationIdx_pos (RatFuncInfinityIntegers K)
+  simp only [finiteExtensionPoleDivisor, neg_apply,
     Finsupp.filter_apply,
     finiteExtensionPrincipalDivisor_ratFuncX_inr_eq_neg_ramificationIdx,
     neg_lt_zero]
@@ -235,7 +235,7 @@ theorem finiteExtensionPoleDivisor_ratFuncX_apply
         (algebraMap (RatFunc K) L RatFunc.X) v =
       match v with
       | .inl _ => 0
-      | .inr P => (P.1.ramificationIdx
+      | .inr P => (P.val.ramificationIdx
           (RatFuncInfinityIntegers K) : ℤ) := by
   classical
   cases v with
@@ -259,8 +259,8 @@ theorem finiteExtensionPoleDivisor_ratFuncX_support :
       rw [Finsupp.mem_support_iff, finiteExtensionPoleDivisor_ratFuncX_inl_eq_zero]
       simp
   | inr P =>
-      have he : 0 < P.1.ramificationIdx (RatFuncInfinityIntegers K) :=
-        P.1.ramificationIdx_pos (RatFuncInfinityIntegers K)
+      have he : 0 < P.val.ramificationIdx (RatFuncInfinityIntegers K) :=
+        P.val.ramificationIdx_pos (RatFuncInfinityIntegers K)
       rw [Finsupp.mem_support_iff, finiteExtensionPoleDivisor_ratFuncX_inr_eq_ramificationIdx]
       simp [Nat.ne_of_gt he]
 
@@ -288,8 +288,8 @@ theorem finiteExtensionPrincipalDivisor_ratFuncX_negativeSupport :
       · intro hv
         simp at hv
   | inr P =>
-      have he : 0 < P.1.ramificationIdx (RatFuncInfinityIntegers K) :=
-        P.1.ramificationIdx_pos (RatFuncInfinityIntegers K)
+      have he : 0 < P.val.ramificationIdx (RatFuncInfinityIntegers K) :=
+        P.val.ramificationIdx_pos (RatFuncInfinityIntegers K)
       constructor
       · intro _
         simp

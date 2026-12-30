@@ -23,7 +23,7 @@ namespace VacuumBellSeparation
 open MeasureTheory Filter Topology
 
 theorem wedgeWaveL2_eq_boost_imaginary {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (ζ : ℂ) (hζ : ζ ∈ closedRapidityStrip) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (ζ : ℂ) (hζ : ζ ∈ closedRapidityStrip) :
     wedgeWaveL2 hm F hF ζ hζ = oneParticleBoostIsometry hm (-ζ.re)
       (wedgeWaveL2 hm F hF ((ζ.im : ℂ) * Complex.I) (by simpa [closedRapidityStrip] using hζ)) := by
   apply Lp.ext
@@ -39,16 +39,16 @@ theorem wedgeWaveL2_eq_boost_imaginary {m : ℝ} (hm : 0 < m) (F : RealTestFunct
   exact (wedgeWave_eq_imaginary_boost m F ζ p).trans himag.symm
 
 theorem continuousOn_wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (hF : tsupport F.val ⊆ leftWedge 0) :
     ContinuousOn (wedgeWaveExtendedL2 hm F hF) closedRapidityStrip := by
   rw [continuousOn_iff_continuous_domRestrict]
   convert continuous_wedgeWaveClosedStripL2 hm F hF using 1
   funext ζ
-  simp only [Set.domRestrict_apply, wedgeWaveExtendedL2, dite_eq_left ζ.2,
+  simp only [Set.domRestrict_apply, wedgeWaveExtendedL2, dite_eq_left ζ.property,
     wedgeWaveClosedStripL2]
 
 theorem exists_uniform_norm_wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0) :
     ∃ M : ℝ, ∀ ζ ∈ closedRapidityStrip, ‖wedgeWaveExtendedL2 hm F hF ζ‖ ≤ M := by
   let γ : ℝ → ℂ := fun θ => (θ : ℂ) * Complex.I
   have hcγ : Continuous γ := Complex.continuous_ofReal.mul continuous_const
@@ -68,7 +68,7 @@ theorem exists_uniform_norm_wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m)
   exact h
 
 theorem diffContOnCl_wedgeWaveExtendedL2 {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0) :
     DiffContOnCl ℂ (wedgeWaveExtendedL2 hm F hF) openRapidityStrip := by
   refine ⟨differentiableOn_wedgeWaveExtendedL2 hm F hF, ?_⟩
   have he : closure openRapidityStrip = closedRapidityStrip := by

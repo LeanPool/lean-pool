@@ -135,7 +135,7 @@ theorem profileE_profileK_bounds_of_useful_of_inputs
     (fun t ht => ((hchart t (hchart' t ht)).1 U hU₀ le_rfl).1)
   let A := max 1 C
   have hA : 1 ≤ A := le_max_left ..
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let D := max (2 * A) (2 * V * (U / m * A))
   have hD₁ : 2 * A ≤ D := le_max_left ..
   have hD₂ : 2 * V * (U / m * A) ≤ D := le_max_right ..
@@ -196,7 +196,7 @@ theorem profileE_profileK_bounds_of_useful_of_inputs
           (fun huU => ((hpowers u U hu huU le_rfl).2).trans (by gcongr))
         have hd' := secondDiff_le_mul_abs μ t r
         rw [abs_of_nonneg hr] at hd'
-        have hV : 0 ≤ V := apply_nonneg μ.1 _
+        have hV : 0 ≤ V := apply_nonneg μ.val _
         calc
           _ ≤ 2 * secondDiff μ t r := he
           _ ≤ 2 * V * r := by linarith only [hd']

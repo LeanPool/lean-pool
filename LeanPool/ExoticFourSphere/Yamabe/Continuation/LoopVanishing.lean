@@ -41,7 +41,7 @@ theorem slc {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     have := he.stronglyLocallyContractibleSpace
     let u : U := ⟨x, mem_of_mem_nhds hU⟩
     have eq : map Subtype.val (𝓝 u) = 𝓝 x :=
-      (map_nhds_subtype_val u).trans (nhdsWithin_eq_nhds.mpr hU)
+      (map_nhds_subtypeVal u).trans (nhdsWithin_eq_nhds.mpr hU)
     rw [← eq, mem_map] at ht
     obtain ⟨s, ⟨hs, hc⟩, hst⟩ := (contractible_basis u).mem_iff.mp ht
     refine ⟨Subtype.val '' s, ?_, (IsEmbedding.subtypeVal.homeomorphImage
@@ -96,12 +96,12 @@ theorem charts (p : E →ₜ* G) (hp : HasLocalSections p)
     let W := p ⁻¹' U
     have hW : IsOpen W := hU.preimage p.continuous
     let u (y : W) : U := ⟨p y, y.property⟩
-    have cu : Continuous u := (p.continuous.comp continuous_subtype_val).subtype_mk _
+    have cu : Continuous u := (p.continuous.comp continuous_subtypeVal).subtype_mk _
     let d (y : W) : p.ker := ⟨(s (u y))⁻¹ * y.val, by
       change p _ = 1
       rw [map_mul, map_inv, hs]
       exact inv_mul_cancel _⟩
-    have cd : Continuous d := ((s.continuous.comp cu).inv.mul continuous_subtype_val).subtype_mk _
+    have cd : Continuous d := ((s.continuous.comp cu).inv.mul continuous_subtypeVal).subtype_mk _
     let T := d ⁻¹' {k : p.ker | q k = 1}
     have mem (y : W) : y ∈ T ↔ q (s (u y)) = q y := by
       change q ((s (u y))⁻¹ * y.val) = 1 ↔ _
@@ -114,7 +114,7 @@ theorem charts (p : E →ₜ* G) (hp : HasLocalSections p)
       · rintro _ ⟨y, hy, rfl⟩
         exact ⟨_, (mem y).mp hy⟩
     rw [eq]
-    exact (qo.comp hW.isOpenMap_subtype_val) T (openKer.preimage cd)
+    exact (qo.comp hW.isOpenMap_subtypeVal) T (openKer.preimage cd)
   -- register inverse chart
   have fmap : MapsTo f V U := by
     rintro _ ⟨u, rfl⟩
@@ -129,7 +129,7 @@ theorem charts (p : E →ₜ* G) (hp : HasLocalSections p)
       refine Subtype.ext (congrArg q (congrArg s (Subtype.ext ?_)))
       exact (comp _).trans (hs u)
     right_inv u := Subtype.ext ((comp _).trans (hs u))
-    continuous_toFun := (f.continuous.comp continuous_subtype_val).subtype_mk _
+    continuous_toFun := (f.continuous.comp continuous_subtypeVal).subtype_mk _
     continuous_invFun := (q.continuous.comp s.continuous).subtype_mk _
   }
   exact ⟨V, hV, ⟨_, congrArg q hsx⟩,
@@ -151,7 +151,7 @@ theorem factor [MetrizableSpace E] [PathConnectedSpace E] [T1Space G]
     exact k.property
   have : IsClosed (N : Set E) := by
     have cl : IsClosed (K : Set E) := isClosed_singleton.preimage p.continuous
-    exact cl.isClosedMap_subtype_val _ isClosed_connectedComponent
+    exact cl.isClosedMap_subtypeVal _ isClosed_connectedComponent
   have : N.Normal := by
     constructor
     rintro _ ⟨k, hk, rfl⟩ x
@@ -159,7 +159,7 @@ theorem factor [MetrizableSpace E] [PathConnectedSpace E] [T1Space G]
       change p _ = 1
       rw [map_mul, map_mul, show p k = 1 from k.property, mul_one, map_inv, mul_inv_cancel]⟩
     have cc : Continuous c :=
-      ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
+      ((continuous_const.mul continuous_subtypeVal).mul continuous_const).subtype_mk _
     have c1 : c 1 = 1 := Subtype.ext (by change x*1*x⁻¹ = 1; rw [mul_one, mul_inv_cancel])
     have hck := cc.mapsTo_connectedComponent 1 hk
     rw [c1] at hck

@@ -30,8 +30,9 @@ private def candidate12Delta393PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate12Delta393PackedStep : List Bool :=
   [false, false, false, false, true, false, false, true, true]
 
-private def candidate12Delta393PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB000`. -/
+private def candidate12Delta393PackedB000Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x3d2e5caabbfefefbffffd2da5e86f73ed3b26ff88757becb9,
       0x6e977d5f91dd5dad7bfbbfbfdbf33fdbf765ffadf1d5b7beb7bf7fbd246ebe6e,
       0xefdcf3bcce04040806490a101184004020000c10019088200e5fdfdebfffff7d,
@@ -120,8 +121,11 @@ private def candidate12Delta393PackedB000 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000008000004000000000000000000000000,
               0x0000080000000000400000000000000000200010000000000000400000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB000`. -/
+private def candidate12Delta393PackedB000Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x80000000001000020000000000000000000000000000000,
           0x0000000002400000000002100000000000003010000200000000000000000440,
           0x00200000021a4f97bdb281ea6e7f42be0da580a4a79db3d3e000004808a91020,
@@ -216,8 +220,11 @@ private def candidate12Delta393PackedB000 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000610060000000000000010000000000000000000000000000000400,
               0x0000000000000008000002000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB000`. -/
+private def candidate12Delta393PackedB000Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x800000000000000000000000000,
           0x0000000001000000000000008000000000000000000000010000000000000000
         ],
@@ -256,7 +263,11 @@ private def candidate12Delta393PackedB000 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x100000000000000000000000000000000000000000,
               0x0000080000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB000 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB000Chunk0, candidate12Delta393PackedB000Chunk1,
+    candidate12Delta393PackedB000Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x80001000000000000000040000800010000200000000080,
@@ -578,8 +589,9 @@ private theorem candidate12Delta393PackedB001_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB002 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB002`. -/
+private def candidate12Delta393PackedB002Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1fb59db5396dbf7e6f47ee19bae4ef174fd7cdeb1fb2bb7b28b7ad4d9,
       0xfdea22f6f7c33db5cef1b513d5b778f5371cc657dd5ddc61ae529af2f3de9f25,
       0xf5adf97eea1f6bde5bedd813ef4ee2576ffaffc8afd0c13ff559bf70dbfa3f33,
@@ -684,8 +696,11 @@ private def candidate12Delta393PackedB002 : BitPlane.InitialBatch :=
               0x40000000000080100000001000000000020000000000000000000,
               0x0000000000000000000000000000000200000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB002`. -/
+private def candidate12Delta393PackedB002Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x800000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000010000200000000000000000000000000008,
           0x0000000000000400000000000000000000000000000000000000000000000000,
@@ -792,8 +807,11 @@ private def candidate12Delta393PackedB002 : BitPlane.InitialBatch :=
               0x1010100380088082082a80043800006048050911000800143900000004002431,
               0x08040800403000a0000000d00002200000000000000000020000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB002`. -/
+private def candidate12Delta393PackedB002Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x20000400000000000002000,
           0x0000000000000000000000000000010000200000000000001000000000000008,
           0x0000000000000400000000000000000000000000000000000000000000000000,
@@ -840,7 +858,11 @@ private def candidate12Delta393PackedB002 : BitPlane.InitialBatch :=
               0x0000000000000000000000000800000000000000000080000000000000400000,
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000040000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB002 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB002Chunk0, candidate12Delta393PackedB002Chunk1,
+    candidate12Delta393PackedB002Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x800000000000200000000000001000020000400008000000002000,
@@ -948,8 +970,9 @@ private theorem candidate12Delta393PackedB002_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB003 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB003`. -/
+private def candidate12Delta393PackedB003Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x17e7f,
       0xcfdf9ff5e7fdfabbc55e1d73fa95ecbe58fa577e436dfe059dc97e8f97fb83d5,
       0xfca68bb97c6fefd65bfdde7c0420010109ff3f7fff5eb755fdfddf33d753be8f,
@@ -1033,8 +1056,11 @@ private def candidate12Delta393PackedB003 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x200000000020000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB003`. -/
+private def candidate12Delta393PackedB003Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x53,
           0x0000000000000000000000000008000100000000000000000000000000004000,
           0x00000000000000000000000269da6b6430040034000000000000000000080000,
@@ -1120,8 +1146,11 @@ private def candidate12Delta393PackedB003 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x4514a6401020100000026002400002040002000080000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB003`. -/
+private def candidate12Delta393PackedB003Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x8000000000000000000000010000000004000,
           0x0000000000000000000000000000000100000000000000000000000000000000,
           0x0000000400000000000000000000000001000000000000000000000000000000
@@ -1161,7 +1190,11 @@ private def candidate12Delta393PackedB003 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x200000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB003 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB003Chunk0, candidate12Delta393PackedB003Chunk1,
+    candidate12Delta393PackedB003Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x80000000000000000000000008000100002000040000000010000000004000,
@@ -1277,8 +1310,9 @@ private theorem candidate12Delta393PackedB003_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB004 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB004`. -/
+private def candidate12Delta393PackedB004Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x2beae7d7d7fff7ffbdffb7dba7ffeeabbbef9fffef9e7fef737fffc,
       0x6fff7ebed3be3eea760666b753eb759feeffb566b64fef4fefaff567ff5de1a3,
       0xf3ef7eefe9deb75fffffcffdefe7f17af339adf7b767feea759190fd7f9dfdcd,
@@ -1363,8 +1397,11 @@ private def candidate12Delta393PackedB004 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000020000400000000000000000000000200000,
               0x0000000000000000000000000000000000000008000000002000000000000000
             ],
-          0x1000000000000000000000000000000000000000000000]⟩,
-      ⟨[freelyPackedNat%[
+          0x1000000000000000000000000000000000000000000000]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB004`. -/
+private def candidate12Delta393PackedB004Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1600000000001100100048050011020008800052800008000,
           0x02a0008400002000200002260000000000c40000000000000000000000800000,
           0x0000000000000000000000200002800000000000080000000022860800000000,
@@ -1458,8 +1495,11 @@ private def candidate12Delta393PackedB004 : BitPlane.InitialBatch :=
               0x0000020000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000094040000004002000030000200000100040000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB004`. -/
+private def candidate12Delta393PackedB004Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x10000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000100000000000,
           0x0000000000000000000000000000400000000000000000000000000000000000
@@ -1500,7 +1540,11 @@ private def candidate12Delta393PackedB004 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000400000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB004 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB004Chunk0, candidate12Delta393PackedB004Chunk1,
+    candidate12Delta393PackedB004Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x80800000000400040000800010000200000000080000000020,
@@ -1623,8 +1667,9 @@ private theorem candidate12Delta393PackedB004_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB005 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB005`. -/
+private def candidate12Delta393PackedB005Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1ff3ef8effaf986ee3541d57f6bffda6bf5d7a79f1b7cff19feb77cf2,
       0xddfccdae95a2482bf3dedcdf3beb9ece7f9c79bf05eff5ffe0e13f118e754953,
       0xcbdaf5f39fdd6c7f3e1b9ddbffd87ebcb37f3a59cddbb6b46dadf773f4eb7eb9,
@@ -1729,8 +1774,11 @@ private def candidate12Delta393PackedB005 : BitPlane.InitialBatch :=
               0x20000004000080000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000800000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB005`. -/
+private def candidate12Delta393PackedB005Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x40000000000000010000000000000080000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000200000000000000000000000000000000000000000000000000000000
@@ -1836,8 +1884,11 @@ private def candidate12Delta393PackedB005 : BitPlane.InitialBatch :=
               0x222200040c00d0000000000444140002800080000000040400404000090c0200,
               0x0020000410000000000020000000000040800020000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB005`. -/
+private def candidate12Delta393PackedB005Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x10000200000000080000000000000000000000000,
           0x0000000000008000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -1888,7 +1939,11 @@ private def candidate12Delta393PackedB005 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000080000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB005 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB005Chunk0, candidate12Delta393PackedB005Chunk1,
+    candidate12Delta393PackedB005Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x40000800010000200000000080000000020000000000000000,
@@ -2203,8 +2258,9 @@ private theorem candidate12Delta393PackedB006_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB007 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB007`. -/
+private def candidate12Delta393PackedB007Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x17dabfeff0be624cbffb9e35f7c62e72b45fc26aeffec2f7eeb9c7737effa7,
       0x9af517d794fbeb2b72dbdbf356ba15c77e5fb75173f18cc4604ffec947bfd9fd,
       0x33daa2e9d33fa84ff2ed3b6dde1ed3f697969f8561d3f9ff7db7f9bf64377f3d,
@@ -2308,8 +2364,11 @@ private def candidate12Delta393PackedB007 : BitPlane.InitialBatch :=
               0x10004000000000000000008000000000000000000000000,
               0x0000000002000000002000000000000000000800000000000400000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB007`. -/
+private def candidate12Delta393PackedB007Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x8080100000000000000000000080000000020000000000000000000000040,
           0x0000000000000000000000000000000000000000080001000000000400000000,
           0x0000000000000000000000002000040000000000000000000000000001000000,
@@ -2416,8 +2475,11 @@ private def candidate12Delta393PackedB007 : BitPlane.InitialBatch :=
               0x4048404000000010041818000804090201004200802000010be4580006002010,
               0x414048006400040c000084020800000020000010100200000000008000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB007`. -/
+private def candidate12Delta393PackedB007Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x400000000,
           0x0000000000000000000000000000000000000000000000000000000001000000,
           0x0000000080000000000000000008000000000000000000000000000000000000
@@ -2458,7 +2520,11 @@ private def candidate12Delta393PackedB007 : BitPlane.InitialBatch :=
               0x0000000000002000000000000000000000000000000000000020000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000001000000000400000000000002000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB007 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB007Chunk0, candidate12Delta393PackedB007Chunk1,
+    candidate12Delta393PackedB007Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x8000000000010000200000000080000000020000000000000000000000040,
@@ -2566,8 +2632,9 @@ private theorem candidate12Delta393PackedB007_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB008 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB008`. -/
+private def candidate12Delta393PackedB008Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x26d7efbf639bf7cc7dbfea,
       0xfffcdffafdaedead95a3dec3a41fed964fbf60f4b4febdbfdecbffb6dff393e3,
       0x7ff4defbab97efd3dff772746bf5ebff7edde1d7ef403efd7ca9fbff2fefdeef,
@@ -2655,8 +2722,11 @@ private def candidate12Delta393PackedB008 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000010000000000000000000000000000000000000000000000000000000000
             ],
-          0x10000000000000500000000000000000000000000000000000000000000]⟩,
-      ⟨[freelyPackedNat%[
+          0x10000000000000500000000000000000000000000000000000000000000]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB008`. -/
+private def candidate12Delta393PackedB008Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x8000000000000,
           0x0900000000000000000000001000000000000000000000024800004000000000,
           0x000000800000000000000000000001000000000000e78c0000000000808104a1,
@@ -2749,8 +2819,11 @@ private def candidate12Delta393PackedB008 : BitPlane.InitialBatch :=
               0xc002112000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000064000,
               0x0000200000400000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB008`. -/
+private def candidate12Delta393PackedB008Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1000000000000008000000000000000000000000,
           0x0001000000000000000000000000000000000000000000000000000000000000,
           0x0000020000000000000000000000000000000010000200000000000000000000
@@ -2794,7 +2867,11 @@ private def candidate12Delta393PackedB008 : BitPlane.InitialBatch :=
               0x8,
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000040000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB008 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB008Chunk0, candidate12Delta393PackedB008Chunk1,
+    candidate12Delta393PackedB008Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x400008000000000040,
@@ -2911,8 +2988,9 @@ private theorem candidate12Delta393PackedB008_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB009 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB009`. -/
+private def candidate12Delta393PackedB009Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1df56bffffa0004700015cf9dfb97fffff27b9c776f96aff675ef2fae6ecf9fe,
       0xbb7dff9c5d39c7af7eb521b6539a3e4b3ad99f7bedebfed4ccff7b7a2cbd8bc6,
       0xaebba7abb5c9afe5956bbd2de7fa69fecafea0bb71dfcdb355ff7fdf7e7bf3da,
@@ -3005,8 +3083,11 @@ private def candidate12Delta393PackedB009 : BitPlane.InitialBatch :=
               0x400000000,
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000800000000000000000000080000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB009`. -/
+private def candidate12Delta393PackedB009Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0xcdacc493000040000800020000000000000100000000000000000,
           0x0100000000000000101100100000000010000000001000000000000000000000,
           0x0000000000000000000000000004000000000000020000000408000000000240,
@@ -3099,8 +3180,11 @@ private def candidate12Delta393PackedB009 : BitPlane.InitialBatch :=
               0x20400000000000000000000000000000000000802092900c78,
               0x0003090220040002002004008880011000000000000000000000000000000000,
               0x0000420000080182002008008000402000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB009`. -/
+private def candidate12Delta393PackedB009Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x100000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000040000000010,
           0x0000000000000000000000000000000000000000020000000000000000000000,
@@ -3139,7 +3223,11 @@ private def candidate12Delta393PackedB009 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x40000000000000000000000000001000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB009 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB009Chunk0, candidate12Delta393PackedB009Chunk1,
+    candidate12Delta393PackedB009Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x40000800000100000000000008080000000000000,
@@ -3258,8 +3346,9 @@ private theorem candidate12Delta393PackedB009_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB010 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB010`. -/
+private def candidate12Delta393PackedB010Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x33d57efb8d9dd7f851d7a4efd6adeb7c17f9f1f93e6fb87df3b958fafe5,
       0xade1658ae65ae7b624d3673ff3743d6be3cdb7c65ec5bf7a1f9f3bfcf7efcff4,
       0xb5750138fdf1d7d9ffd546e8fc3dabffe4a7696bdd45ff57c878ff469743ef7d,
@@ -3365,8 +3454,11 @@ private def candidate12Delta393PackedB010 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000040000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB010`. -/
+private def candidate12Delta393PackedB010Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1000000000000000000000002,
           0x0000000000000000000000000000000010000000000000000000000020000000,
           0x0000000000000000000000000000000000000000000000000000000000000240
@@ -3472,8 +3564,11 @@ private def candidate12Delta393PackedB010 : BitPlane.InitialBatch :=
               0x2402000408c42000880918454800a0400c000010000020080000000010100008,
               0x000030400a000002404200000080000000000001000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB010`. -/
+private def candidate12Delta393PackedB010Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x200000000000000000000000400000000000000000000000000,
           0x0000000000040000800010000000000000000000000000000000000000000000,
           0x0000000000000000002000000000000000000000000000000000000000000000,
@@ -3520,7 +3615,11 @@ private def candidate12Delta393PackedB010 : BitPlane.InitialBatch :=
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000400000000000000000000000000000000000000000000000
             ],
-          0x800000000000000000000000]⟩,
+          0x800000000000000000000000]⟩
+
+private def candidate12Delta393PackedB010 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB010Chunk0, candidate12Delta393PackedB010Chunk1,
+    candidate12Delta393PackedB010Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x200000000000000000000000400008000000000000040000000,
@@ -3635,8 +3734,9 @@ private theorem candidate12Delta393PackedB010_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB011 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB011`. -/
+private def candidate12Delta393PackedB011Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x2fb35b98bff7efadd50db1cd5f37de5d673b7fcfe8b5328b28be7df14cdcebf,
       0xef29f74557b1de8d93b5faaaf7844cb5ffdad2fbfeb46ec6e3f7ebff1c78fbff,
       0xd7a37b277792bd79cf403fb94ffdf78a1efef7f3ffcf4a7fd2bd8e73fdeff7d2,
@@ -3729,8 +3829,11 @@ private def candidate12Delta393PackedB011 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x60000000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB011`. -/
+private def candidate12Delta393PackedB011Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x8000000,
           0x0000000000000000000000000000000800010000000000000000800000020000,
           0x0020000000000610008000000400005302400000000000040200000210010012,
@@ -3833,8 +3936,11 @@ private def candidate12Delta393PackedB011 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x4011000000000000000000000000000000000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB011`. -/
+private def candidate12Delta393PackedB011Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x10000000000000000000000000000000008000100,
           0x0000000000000000000000000000000800010000000000000000000000020000,
           0x0000000000000000008000000000000000000000000000000000000000000000,
@@ -3879,7 +3985,11 @@ private def candidate12Delta393PackedB011 : BitPlane.InitialBatch :=
               0x200000000000000000000000000000000000,
               0x0000000000000000100002000000000000000000000000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB011 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB011Chunk0, candidate12Delta393PackedB011Chunk1,
+    candidate12Delta393PackedB011Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x40000000010000000004000000000000000000000008000100,
@@ -4212,8 +4322,9 @@ private theorem candidate12Delta393PackedB012_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB013 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB013`. -/
+private def candidate12Delta393PackedB013Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x1b7ddefcbfbcf3eb97ce7b6bf7953bfe3b6e9ff302b43bcdd795b7b3435b5,
       0xe6dcf0a472b7bdc3dbf7b3f5cef539d88e19c6a678ec5ad5fffa5dfd43a9b87f,
       0xdd96c7ee982fa26bbe7c76729da673b2e6ecde15bffb795f327e5819cf323edd,
@@ -4317,8 +4428,11 @@ private def candidate12Delta393PackedB013 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000008040000,
               0x0000000000800000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB013`. -/
+private def candidate12Delta393PackedB013Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x40000000000000000000000000000000000000004000000000000020000,
           0x0000000001000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000001000000000400000000000000000000000000000000,
@@ -4425,8 +4539,11 @@ private def candidate12Delta393PackedB013 : BitPlane.InitialBatch :=
               0x0c21083a40225a10200404008008000500029002102800260820010404002040,
               0x0000302100000005000020088000000800000000400000000040100000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB013`. -/
+private def candidate12Delta393PackedB013Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x40000800000000000004000000000000020000,
           0x0000080001000000000000000000000000000000000000000000200004000000,
           0x0000000000000000000001000000000400000000000002000000000000000000,
@@ -4474,7 +4591,11 @@ private def candidate12Delta393PackedB013 : BitPlane.InitialBatch :=
               0x0000000000000000080000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000080000000000000000000000000000000000
             ],
-          0x40000000000000000000000000000000000000000000000000000000000]⟩,
+          0x40000000000000000000000000000000000000000000000000000000000]⟩
+
+private def candidate12Delta393PackedB013 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB013Chunk0, candidate12Delta393PackedB013Chunk1,
+    candidate12Delta393PackedB013Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x4000000000000000040000800000000000004000000000000020000,
@@ -4582,8 +4703,9 @@ private theorem candidate12Delta393PackedB013_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB014 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB014`. -/
+private def candidate12Delta393PackedB014Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x1bb5d0000480a089fff7fff7eff49dffdae0f6ffbbff9,
       0xe9ddd9fedfdebcbfd9ebfdbb05c96fbcbf7fffbf6bdffcf6bfbe7cfebebfa7ff
     ],
@@ -4720,8 +4842,11 @@ private def candidate12Delta393PackedB014 : BitPlane.InitialBatch :=
         [freelyPackedNat%[
             0x40800010000000000080000000000000010000000000,
             0x0000020020000000000000000000100000008000100002000040000000000000
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB014`. -/
+private def candidate12Delta393PackedB014Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x1ffff8000000000ffffffffffffffffffffffffffffff,
         0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
       ],
@@ -4777,7 +4902,10 @@ private def candidate12Delta393PackedB014 : BitPlane.InitialBatch :=
           0x7ffff00000007ffff00000007ffff00000007fff,
           0xf0000000003ffff80000003ffff8000001fffff00000fffff800007ffff00000
         ],
-      0x1ffffffffff00000000000000000000, 0x7e000000000000000000000000000000],
+      0x1ffffffffff00000000000000000000, 0x7e000000000000000000000000000000]
+
+private def candidate12Delta393PackedB014 : BitPlane.InitialBatch :=
+  ⟨candidate12Delta393PackedB014Chunk0, candidate12Delta393PackedB014Chunk1,
     freelyPackedNat%[
         0xff7fbfffffffff7fbfffffffff7fbfffffffff7fbfff,
         0xffffff7fbfdfffffffffbfdfffffffffbfffffffffffffffffffffbfffffffff
@@ -4790,8 +4918,9 @@ private theorem candidate12Delta393PackedB014_checked :
       true :=
   by decide +kernel
 
-private def candidate12Delta393PackedB015 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate12Delta393PackedB015`. -/
+private def candidate12Delta393PackedB015Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x7ff4bffdf3ee5e9ee7f3b56bdbe9f5f6db94f1ea79ccbd4b7d2d2a6b,
       0xbf72ef5d6cb7376e9d4ec6a95f7cbe9ac9c5a3aeb57ade37378fd4cf639b365b,
       0xab43e4fed9f56a761ffb55de6eb15fb7834e5ec9fbd8e77ee5b938e672de6fc7,
@@ -4897,8 +5026,11 @@ private def candidate12Delta393PackedB015 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000080000000,
               0x0400000000000000000000000000000008000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate12Delta393PackedB015`. -/
+private def candidate12Delta393PackedB015Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x40000000040000000000000000000000000000000020000000008000,
           0x0000000000000000000100000000000000000000000000000000000000000000,
           0x0000000000001000000000000000000000000000000000000000000000000000,
@@ -5005,8 +5137,11 @@ private def candidate12Delta393PackedB015 : BitPlane.InitialBatch :=
               0x401a20020244c000c00009101024400122421582024081004801001800509408,
               0x100a080880008000000000000100100400800000000010000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate12Delta393PackedB015`. -/
+private def candidate12Delta393PackedB015Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x400008000,
           0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000001000000000000008000000002000000000000000000000000000,
@@ -5051,7 +5186,11 @@ private def candidate12Delta393PackedB015 : BitPlane.InitialBatch :=
               0x1000000,
               0x0000000000000000000000000000000000000000040000000000000000000000,
               0x0000000000000000000000000000020000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate12Delta393PackedB015 : BitPlane.InitialBatch :=
+  ⟨⟨candidate12Delta393PackedB015Chunk0, candidate12Delta393PackedB015Chunk1,
+    candidate12Delta393PackedB015Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x40000800000000000004000000000000020000400008000,

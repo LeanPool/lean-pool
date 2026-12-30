@@ -296,7 +296,7 @@ private lemma filter_apply_eq_zero_subset [DecidableEq (V →ₗ[ZMod p] W)]
   have hAz : A z = 0 := by simpa [hAx, hAy] using congr(A $hsum)
   rw [mem_union, or_iff_not_imp_left]
   intro hgood
-  obtain ⟨⟨x', y', z'⟩, ht'⟩ := nonempty_iff_ne_empty.2
+  obtain ⟨⟨x', y', z'⟩, ht'⟩ := ne_empty_iff_nonempty.1
     (by simpa [hx, hy, hz, hsum, hAx, hAy, hAz] using hgood)
   simp only [mem_biUnion, mem_filter, mem_univ, true_and]
   refine ⟨(x', y', z'), adjacentTriangles_mono (filter_subset _ _) (filter_subset _ _)

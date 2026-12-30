@@ -97,8 +97,7 @@ private theorem summable_normalizedFlux_weightedProfile :
 theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
     (hd : 2 ≤ d) {Clow : ℝ} (hClow : 0 < Clow)
     (haux : profileAuxiliaryConst d ≤ Clow)
-    (hbudgetChoice : superposedFluxLtTwoBudgetConst d + 6 ≤
-      (superposedFluxBfaRate d / 2) * Clow)
+    (hbudgetChoice : superposedFluxLtTwoBudgetConst d + 6 ≤ (superposedFluxBfaRate d / 2) * Clow)
     (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E})
     (hstate : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     (sigma : ℝ) (hsigma : sigma ∈ Set.Ioc 0 (1 / 2))
@@ -106,28 +105,21 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
     (hE2 : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)))
     (r : {r : ℝ // 1 ≤ r}) (hr : (r : ℝ) < 2)
     (s : ℝ)
-    (hsWindow : s ∈ Set.Icc
-      (M.gamma / 2 + Real.exp
+    (hsWindow : s ∈ Set.Icc (M.gamma / 2 + Real.exp
         (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1) :
-    ∃ (V : ℕ → CutoffSample d → ℝ) (a : ℕ → ℝ),
-      (∀ n omega, 0 ≤ V n omega) ∧
+    ∃ (V : ℕ → CutoffSample d → ℝ) (a : ℕ → ℝ), (∀ n omega, 0 ≤ V n omega) ∧
       (∀ n, Measurable (V n)) ∧
       (∀ n, 0 < a n) ∧
       (Summable fun n : ℕ =>
-        Book.Ch02.geometricWeight s (r : ℝ) n *
-          a n ^ ((r : ℝ) / 2)) ∧
+        Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2)) ∧
       (∀ omega, Summable fun n : ℕ =>
-        Book.Ch02.geometricWeight s (r : ℝ) n *
-          a n ^ ((r : ℝ) / 2) * V n omega) ∧
-      (∀ n, IsBigOWith (cutoffSampleLaw M).toMeasure
-        (gammaSigma ((1 - sigma) / 2)) (V n) 1) ∧
-      ((2 * (∑' n : ℕ,
-          Book.Ch02.geometricWeight s (r : ℝ) n *
+        Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2) * V n omega) ∧
+      (∀ n, IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 2)) (V n) 1) ∧
+      ((2 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
             a n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
           gammaTriangleConst ((1 - sigma) / 2) ≤
         Real.exp (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ∧
-      (∀ omega, ∀ L : ℤ, m - 1 ≤ L → ∀ n : ℕ,
-        (Annealed.sigmaBar M (m - 1) : ℝ) *
+      (∀ omega, ∀ L : ℤ, m - 1 ≤ L → ∀ n : ℕ, (Annealed.sigmaBar M (m - 1) : ℝ) *
             Book.Ch04.maxDescendantSigmaStarInvMatrixNormCoeffFieldAtScale
               (originCube d m) (m - (n : ℤ))
               (coefficientCutoff M.nu L omega) ≤
@@ -138,12 +130,9 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
     linarith [M.shellPrefix.gamma_pos, hsWindow.1, Real.exp_pos
       (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))]
   have hgap : 0 < 2 * s - M.gamma := by
-    linarith [hsWindow.1, Real.exp_pos
-      (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))]
-  have hExpClow : Real.exp (Clow / sigma) ≤ (E : ℝ) :=
-    (le_max_left _ _).trans hE1
-  have hExpAux : Real.exp (profileAuxiliaryConst d / sigma) ≤
-      Real.exp (Clow / sigma) :=
+    linarith [hsWindow.1, Real.exp_pos (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))]
+  have hExpClow : Real.exp (Clow / sigma) ≤ (E : ℝ) := (le_max_left _ _).trans hE1
+  have hExpAux : Real.exp (profileAuxiliaryConst d / sigma) ≤ Real.exp (Clow / sigma) :=
     Real.exp_le_exp.mpr (div_le_div_of_nonneg_right haux hsigma.1.le)
   have hmaxAux : max (Real.exp (profileAuxiliaryConst d / sigma))
       (Disorder.cstar M)⁻¹ ≤ (E : ℝ) :=
@@ -156,8 +145,7 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
   let H : ℝ := superposedFluxCutoffCap M m
   let X : ℝ := ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹
   let Ahalf : ℝ := Real.exp (-(superposedFluxBfaRate d / 2 * X))
-  let a0 : ℝ := superposedFluxDepthAmpConst d *
-    Real.exp (-(superposedFluxBfaRate d * X))
+  let a0 : ℝ := superposedFluxDepthAmpConst d * Real.exp (-(superposedFluxBfaRate d * X))
   have ha : ∀ n, 0 < a n := fun n => superposedFluxDepthAmpProfile_pos hd M E n
   have hVnonneg : ∀ n omega, 0 ≤ V n omega := by
     intro n omega
@@ -180,17 +168,13 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
       apply one_le_pow₀
       linarith
     have hG : (1 : ℝ) ≤ (3 : ℝ) ^ (M.gamma * (n : ℝ)) :=
-      Real.one_le_rpow (by norm_num) (mul_nonneg M.shellPrefix.gamma_pos.le
-        (Nat.cast_nonneg n))
-    have hPG : (1 : ℝ) ≤
-        ((n : ℝ) + 1) ^ (4 : ℕ) *
-          (3 : ℝ) ^ (M.gamma * (n : ℝ)) := by
+      Real.one_le_rpow (by norm_num) (mul_nonneg M.shellPrefix.gamma_pos.le (Nat.cast_nonneg n))
+    have hPG : (1 : ℝ) ≤ ((n : ℝ) + 1) ^ (4 : ℕ) * (3 : ℝ) ^ (M.gamma * (n : ℝ)) := by
       nlinarith [mul_le_mul hP hG (by norm_num : (0 : ℝ) ≤ 1) (by positivity)]
     calc
       a0 = (superposedFluxDepthAmpConst d * 1) *
           Real.exp (-(superposedFluxBfaRate d * X)) := by simp [a0]
-      _ ≤ (superposedFluxDepthAmpConst d *
-          (((n : ℝ) + 1) ^ (4 : ℕ) *
+      _ ≤ (superposedFluxDepthAmpConst d * (((n : ℝ) + 1) ^ (4 : ℕ) *
             (3 : ℝ) ^ (M.gamma * (n : ℝ)))) *
           Real.exp (-(superposedFluxBfaRate d * X)) :=
         mul_le_mul_of_nonneg_right
@@ -205,17 +189,14 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
       (gammaSigma ((1 - sigma) / 2)) (V n) 1 := by
     intro n
     have hscaled := (hUOraw n).mono_scale
-      (superposedFluxSharpDepthAmp_le_profile hd M m E hsigma.1 hsigma.2
-        hmaxAux hE2 n)
+      (superposedFluxSharpDepthAmp_le_profile hd M m E hsigma.1 hsigma.2 hmaxAux hE2 n)
     have hnorm := hscaled.const_mul (inv_nonneg.mpr (ha n).le)
     simpa [V, a, inv_mul_cancel₀ (ha n).ne'] using hnorm
-  let rare : ℝ := Real.exp
-    (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))
+  let rare : ℝ := Real.exp (-(Clow⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))
   let K : ℝ := superposedFluxLtTwoBudgetConst d
   have hrare : 0 < rare := Real.exp_pos _
   have hrareOne : rare ≤ 1 := by
-    simpa [rare, X, mul_assoc] using
-      exp_neg_frozen_le_one (Clow := Clow) (E := (E : ℝ))
+    simpa [rare, X, mul_assoc] using exp_neg_frozen_le_one (Clow := Clow) (E := (E : ℝ))
         (gamma := M.gamma) hClow M.shellPrefix.gamma_pos
   have hgammaZ : M.gamma ≤ (E : ℝ) ^ (-5 : ℤ) :=
     gamma_le_zpow_neg_five_of_frozenGate E.property M.shellPrefix.gamma_pos hE2
@@ -223,12 +204,9 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
     simpa [X] using outputConst_le_invSq_mul_gammaInv_of_gate M hClow.le
       hsigma.1 hsigma.2 E.property hExpClow hgammaZ
   have hgate : K * Ahalf ≤ rare ^ (6 : ℕ) := by
-    simpa [K, Ahalf, rare, X, mul_assoc] using
-      prefactor_mul_exp_le_frozenRare_pow
+    simpa [K, Ahalf, rare, X, mul_assoc] using prefactor_mul_exp_le_frozenRare_pow
         (superposedFluxLtTwoBudgetConst_pos d).le hClow hXlarge hbudgetChoice
-  have hseries :
-      (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
-        a n ^ ((r : ℝ) / 2)) ≤
+  have hseries : (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2)) ≤
         superposedFluxLtTwoSeriesConst d * Ahalf * rare⁻¹ ^ (5 : ℕ) := by
     simpa [a, Ahalf, rare, X, mul_assoc] using
       tsum_geometricWeight_mul_depthAmp_rpow_lt_two_le hd M (E : ℝ)
@@ -238,25 +216,20 @@ theorem exists_superposedFluxFiniteQPresplit_lt_two [NeZero d]
     gammaTriangleConst_le_superposedFluxTriangleConst (by linarith [hsigma.2])
   have htriOne : (1 : ℝ) ≤ superposedFluxTriangleConst := by
     unfold superposedFluxTriangleConst
-    have hp : (1 : ℝ) ≤ (625 : ℝ) ^ (12 : ℝ) :=
-      Real.one_le_rpow (by norm_num) (by norm_num)
+    have hp : (1 : ℝ) ≤ (625 : ℝ) ^ (12 : ℝ) := Real.one_le_rpow (by norm_num) (by norm_num)
     nlinarith
-  let S : ℝ := ∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
-    a n ^ ((r : ℝ) / 2)
+  let S : ℝ := ∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n * a n ^ ((r : ℝ) / 2)
   have hS0 : 0 ≤ S := by
     dsimp [S]
     exact tsum_nonneg fun n => mul_nonneg
       (HCPolySupport.geometricWeight_nonneg n (mul_pos hs hr0).le)
       (Real.rpow_nonneg (ha n).le _)
   have hSTrare : (2 * S) * superposedFluxTriangleConst ≤ rare := by
-    have hright0 : 0 ≤ superposedFluxLtTwoSeriesConst d *
-        Ahalf * rare⁻¹ ^ (5 : ℕ) := by
-      exact mul_nonneg
-        (mul_nonneg (superposedFluxLtTwoSeriesConst_pos d).le
+    have hright0 : 0 ≤ superposedFluxLtTwoSeriesConst d * Ahalf * rare⁻¹ ^ (5 : ℕ) := by
+      exact mul_nonneg (mul_nonneg (superposedFluxLtTwoSeriesConst_pos d).le
           (by dsimp [Ahalf]; exact (Real.exp_pos _).le))
         (by positivity)
-    have hfirst : (2 * S) * superposedFluxTriangleConst ≤
-        K * Ahalf * rare⁻¹ ^ (5 : ℕ) := by
+    have hfirst : (2 * S) * superposedFluxTriangleConst ≤ K * Ahalf * rare⁻¹ ^ (5 : ℕ) := by
       calc
         _ ≤ (2 * (superposedFluxLtTwoSeriesConst d * Ahalf *
               rare⁻¹ ^ (5 : ℕ))) * superposedFluxTriangleConst :=

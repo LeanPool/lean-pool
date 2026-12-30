@@ -72,7 +72,7 @@ theorem badDiscriminant_factorization (p : ℕ) :
         if q = p then P.discriminant.factorization q else 0 := by
     intro q hq
     rw [(Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hq).1).factorization_pow]
-    simp [Finsupp.single_apply]
+    simp [Finsupp.single_apply, eq_comm]
   rw [Finset.sum_congr rfl hlocal]
   by_cases hp : p ∈ P.discriminant.primeFactors
   · by_cases hρ : rootCount P.total p = 0 <;> simp [hp, hρ]

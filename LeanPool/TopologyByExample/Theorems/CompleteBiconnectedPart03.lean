@@ -180,13 +180,13 @@ theorem exists_fresh_point_avoiding_saturated {ι : Type*} [Countable ι]
   · obtain ⟨z, hz⟩ := exists_cantor_between_left hx hqx
     apply exists_fresh_point_over_window_saturated hJb hAp
       (fun z hz ↦ (hRB hz).1) hRy
-      (isOpen_Ioo.preimage continuous_subtype_val) ⟨z, hz⟩
+      (isOpen_Ioo.preimage continuous_subtypeVal) ⟨z, hz⟩
     intro z hz
     exact hi.out (mem_image_of_mem _ hqR) hxR ⟨hz.1.le, hz.2.le⟩
   · obtain ⟨z, hz⟩ := exists_cantor_between_right hx hxq
     apply exists_fresh_point_over_window_saturated hJb hAp
       (fun z hz ↦ (hRB hz).1) hRy
-      (isOpen_Ioo.preimage continuous_subtype_val) ⟨z, hz⟩
+      (isOpen_Ioo.preimage continuous_subtypeVal) ⟨z, hz⟩
     intro z hz
     exact hi.out hxR (mem_image_of_mem _ hqR) ⟨hz.1.le, hz.2.le⟩
 
@@ -372,7 +372,7 @@ theorem exists_locallyDense_of_dense_partition {D : Set carrier} (hD : Dense D)
     rw [← closure_union, union_sdiff_cancel hD₁, hD.closure_eq]
   let W : Set carrier := {p : carrier | p.val.2 ∈ Ioo (-1 : ℝ) 1}
   have hWopen : IsOpen W :=
-    isOpen_Ioo.preimage (continuous_snd.comp continuous_subtype_val)
+    isOpen_Ioo.preimage (continuous_snd.comp continuous_subtypeVal)
   by_cases hW : W ⊆ closure D₁
   · left
     refine ⟨⟨0, zero_mem_cantorSet⟩, -1, 1, -1, 1, by norm_num, by norm_num, by norm_num,
@@ -507,7 +507,7 @@ theorem ComposantIndependent.union_of_saturation {E C : Set carrier}
 /-- A local graph curve has a closed trace on the carrier. -/
 theorem isClosed_curveTrace {Δ : Set (ℝ × ℝ)} (J : LocalCurve Δ) :
     IsClosed ((Subtype.val : carrier → ℝ × ℝ) ⁻¹' J.curve) :=
-  J.isCompact_curve.isClosed.preimage continuous_subtype_val
+  J.isCompact_curve.isClosed.preimage continuous_subtypeVal
 
 /-- The trace of a local graph curve is nowhere dense in the carrier. -/
 theorem isNowhereDense_curveTrace {Δ : Set (ℝ × ℝ)} (J : LocalCurve Δ) :
@@ -557,7 +557,7 @@ theorem isNowhereDense_verticalSection {S : Set carrier} (hSc : IsCompact S)
   let F := {y : ℝ | ((x : ℝ), y) ∈
     ((Subtype.val : carrier → ℝ × ℝ) '' S) ∩ (univ ×ˢ Icc (-1 : ℝ) 1)}
   have hFc : IsClosed F :=
-    ((hSc.image continuous_subtype_val).isClosed.inter (isClosed_univ.prod isClosed_Icc)).preimage
+    ((hSc.image continuous_subtypeVal).isClosed.inter (isClosed_univ.prod isClosed_Icc)).preimage
       (continuous_const.prodMk continuous_id)
   have hFs : F.Subsingleton := by
     intro y hy z hz
@@ -816,7 +816,7 @@ theorem exists_stage {ι : Type*} [Countable ι] (D : Core) (c : Coloring D.poin
   let K : ℕ → Set (ℝ × ℝ) := fun n ↦
     ((Subtype.val : carrier → ℝ × ℝ) '' (allC (e n)).points) ∩ (univ ×ˢ Icc (-1 : ℝ) 1)
   have hKc (n : ℕ) : IsClosed (K n) :=
-    ((allC (e n)).compact.image continuous_subtype_val).isClosed.inter
+    ((allC (e n)).compact.image continuous_subtypeVal).isClosed.inter
       (isClosed_univ.prod isClosed_Icc)
   have hKK (n : ℕ) : K n ⊆ carrier := by
     rintro x ⟨⟨y, _, rfl⟩, _⟩
@@ -1222,8 +1222,8 @@ theorem subtype_connected_sets_intersect_core (D : Core)
     exact hTn fun x hx y hy ↦ Subtype.ext (h (mem_image_of_mem _ hx) (mem_image_of_mem _ hy))
   obtain ⟨p, ⟨⟨x, hx, hxp⟩, ⟨y, hy, hyp⟩⟩, hpD⟩ :=
     connected_sets_intersect_core D colors traces htraces hSm hTm
-      (hS.image Subtype.val continuous_subtype_val.continuousOn)
-      (hT.image Subtype.val continuous_subtype_val.continuousOn) hSi hTi
+      (hS.image Subtype.val continuous_subtypeVal.continuousOn)
+      (hT.image Subtype.val continuous_subtypeVal.continuousOn) hSi hTi
   have hxy : x = y := Subtype.ext (hxp.trans hyp.symm)
   refine ⟨x, ⟨hx, hxy ▸ hy⟩, ?_⟩
   change x.val ∈ D.points
@@ -1259,7 +1259,7 @@ instance : PerfectSpace C.points := by
   intro x _ U hU
   obtain ⟨V, hV, hVU⟩ := (mem_nhds_subtype C.points x U).mp hU
   obtain ⟨y, ⟨hyV, hyC⟩, hyx⟩ :=
-    preperfect_iff_nhds.mp C.perfect.acc x.val x.property V hV
+    preperfect_iff_nhds.mp C.perfect.preperfect x.val x.property V hV
   exact ⟨⟨y, hyC⟩, ⟨hVU hyV, mem_univ _⟩, fun he ↦ hyx (congrArg Subtype.val he)⟩
 
 /-- The core points within the Cantor piece. -/

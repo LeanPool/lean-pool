@@ -94,7 +94,7 @@ theorem bad_mass (q : ℕ) (hq : 0 < q) {N : ℝ} (hN : 1 ≤ N) :
     rw [sum_range_succ']; simp only [hz, zero_mul, add_zero]
     unfold weighted at h
     calc _ = ∑ i ∈ range k, badLambda q (i + 1) * Real.exp (-(1 / N)) ^ (i + 1) := by
-           apply sum_congr rfl; intro i _; rw [← Real.exp_nat_mul]; congr 2; push_cast; ring
+           apply sum_congr rfl; intro i _; rw [← Real.exp_natCast_mul]; congr 2; push_cast; ring
          _ ≤ _ := h
          _ = _ := by change C / N / (1 / N) + C * Real.log N = C * (1 + Real.log N); field_simp
 

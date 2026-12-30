@@ -83,7 +83,7 @@ theorem exactConstantExtensionFunctionAutHomToConstantKernel_surjective
     Function.Surjective
       (exactConstantExtensionFunctionAutHomToConstantKernel C L N S hExact) := by
   intro fieldModel algebraModel x
-  have hx : x.1 ∈ (exactConstantExtensionFunctionAutHom C L N S).range := by
+  have hx : x.val ∈ (exactConstantExtensionFunctionAutHom C L N S).range := by
     rw [← exactConstantExtensionConstantQuotient_ker C L N S hExact]
     exact x.property
   obtain ⟨g, hg⟩ := hx

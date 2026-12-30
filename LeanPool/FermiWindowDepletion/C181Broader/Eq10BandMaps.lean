@@ -65,7 +65,7 @@ private theorem eq10TorusCoeff_apply {d : ℕ} (k : Fin d → ℤ) (v : UnitCell
 
 /-- The actual finite torus band, with precisely the normalized Haar Fourier modes in K. -/
 def eq10TorusBand {d : ℕ} (K : Finset (Fin d → ℤ)) : Submodule ℂ (UnitCellL2 d) :=
-  ⨅ k : {k // k ∉ K}, (eq10TorusCoeff k.1).ker
+  ⨅ k : {k // k ∉ K}, (eq10TorusCoeff k.val).ker
 
 theorem eq10TorusBand_iff {d : ℕ} (K : Finset (Fin d → ℤ)) (v : UnitCellL2 d) :
     v ∈ eq10TorusBand K ↔ ∀ k ∉ K, UnitAddTorus.mFourierCoeff v k = 0 := by
@@ -75,15 +75,15 @@ theorem eq10TorusBand_iff {d : ℕ} (K : Finset (Fin d → ℤ)) (v : UnitCellL2
     have hz : eq10TorusCoeff k v = 0 := hv ⟨k, hk⟩
     exact (eq10TorusCoeff_apply k v).symm.trans hz
   · intro hv k
-    exact (eq10TorusCoeff_apply k.1 v).trans (hv k.1 k.2)
+    exact (eq10TorusCoeff_apply k.val v).trans (hv k.val k.property)
 
 instance {d : ℕ} (K : Finset (Fin d → ℤ)) : CompleteSpace (eq10TorusBand K) := by
   have h : IsClosed (eq10TorusBand K : Set (UnitCellL2 d)) := by
     have hSet : (eq10TorusBand K : Set (UnitCellL2 d)) =
-        ⋂ k : {k // k ∉ K}, ((eq10TorusCoeff k.1).ker : Set (UnitCellL2 d)) := by
+        ⋂ k : {k // k ∉ K}, ((eq10TorusCoeff k.val).ker : Set (UnitCellL2 d)) := by
       exact Submodule.coe_iInf _
     rw [hSet]
-    exact isClosed_iInter (fun k => (eq10TorusCoeff k.1).isClosed_ker)
+    exact isClosed_iInter (fun k => (eq10TorusCoeff k.val).isClosed_ker)
   exact h.completeSpace_coe
 
 theorem eq10TorusBand_source {d : ℕ} {K : Finset (Fin d → ℤ)} (v : eq10TorusBand K) :

@@ -66,7 +66,7 @@ theorem idealOfPrimeFactors_idealPrimeFactors (I : NonzeroIdeal K) :
           _ = Multiset.map id (normalizedFactors (I : Ideal (𝓞 K))) :=
                 Multiset.pmap_eq_map _ _ _ _
           _ = normalizedFactors (I : Ideal (𝓞 K)) := Multiset.map_id _]
-  simpa only [normalize_eq] using prod_normalizedFactors_eq I.2
+  simpa only [normalize_eq] using prod_normalizedFactors_eq I.property
 
 theorem idealPrimeFactors_idealOfPrimeFactors
     (m : Multiset (HeightOneSpectrum (𝓞 K))) :

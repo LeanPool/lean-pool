@@ -101,16 +101,16 @@ abbrev LoopFermion (C : Contraction nf nA κ) : Type :=
   {f : FermionLine C // edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true}
 
 /-- A fermion line on a loop as a parametric line on a loop. -/
-def LoopFermion.toLoopLine (f : LoopFermion C) : LoopLine C := ⟨.inl f.1, f.2⟩
+def LoopFermion.toLoopLine (f : LoopFermion C) : LoopLine C := ⟨.inl f.val, f.property⟩
 
 /-- The loop matrix of the parametric lines on a loop, numbered by `ι`. -/
 def pMat {m : ℕ} (ι : LoopLine C ≃ Fin (m + 1)) : Fin (m + 1) → Fin 2 → ℤ :=
-  fun i s => loopCoeff C (ι.symm i).1.line s
+  fun i s => loopCoeff C (ι.symm i).val.line s
 
 theorem label_lt_iff (l : Line C) : (edgeOf l).1 < N ↔ l.isLeft := by
   rcases l with f | g
   · simp only [edgeOf, Line.label, Sum.isLeft_inl, iff_true]
-    exact f.1.1.2
+    exact f.val.val.isLt
   · simp [edgeOf, Line.label]
 
 theorem sum_line_weight (F : Line C → ℕ) :
@@ -125,7 +125,7 @@ theorem sum_line_weight (F : Line C → ℕ) :
 
 theorem sum_loopLine' (F : FermionLine C → ℕ)
     (hF : ∀ f, F f ≠ 0 → edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true) :
-    ∑ f : LoopFermion C, F f.1 = ∑ f : FermionLine C, F f := by
+    ∑ f : LoopFermion C, F f.val = ∑ f : FermionLine C, F f := by
   classical
   rw [← Finset.sum_subtype (Finset.univ.filter fun f : FermionLine C =>
     edgeLoop (lineData C) (edgeOf (.inl f : Line C)) = true) (by simp) F, Finset.sum_filter]
@@ -137,7 +137,7 @@ theorem sum_loopLine' (F : FermionLine C → ℕ)
 
 theorem sum_loopLine (F : PLine C → ℕ)
     (hF : ∀ q, F q ≠ 0 → edgeLoop (lineData C) (edgeOf q.line) = true) :
-    ∑ q : LoopLine C, F q.1 = ∑ q : PLine C, F q := by
+    ∑ q : LoopLine C, F q.val = ∑ q : PLine C, F q := by
   classical
   rw [← Finset.sum_subtype (Finset.univ.filter fun q : PLine C =>
     edgeLoop (lineData C) (edgeOf q.line) = true) (by simp) F, Finset.sum_filter]
@@ -155,17 +155,17 @@ theorem noSubdivergenceRefined_pMat_of_edgeCrit {m : ℕ} (ι : LoopLine C ≃ F
   classical
   rw [noSubdivergenceRefined_castLoopMatrix_iff]
   intro i
-  set l₀ := (ι.symm i).1.line
+  set l₀ := (ι.symm i).val.line
   have hdet : ∀ j, intPairDet (pMat ι) i j =
-      edgeDet (lineData C) (edgeOf l₀) (edgeOf (ι.symm j).1.line) := fun j => rfl
-  have hx := h (edgeOf l₀) (mem_lineData.mpr ⟨l₀, rfl⟩) (ι.symm i).2
+      edgeDet (lineData C) (edgeOf l₀) (edgeOf (ι.symm j).val.line) := fun j => rfl
+  have hx := h (edgeOf l₀) (mem_lineData.mpr ⟨l₀, rfl⟩) (ι.symm i).property
   rw [sum_lineData, sum_lineData] at hx
   have hR : (Finset.univ.filter fun j => intPairDet (pMat ι) i j ≠ 0).card =
       ∑ l : Line C, if edgeDet (lineData C) (edgeOf l₀) (edgeOf l) ≠ 0 then
         edgeWeight N (edgeOf l) else 0 := by
     rw [Finset.card_filter]
     simp only [hdet]
-    rw [← Fintype.sum_equiv ι (fun q => if edgeDet (lineData C) (edgeOf l₀) (edgeOf q.1.line) ≠ 0
+    rw [← Fintype.sum_equiv ι (fun q => if edgeDet (lineData C) (edgeOf l₀) (edgeOf q.val.line) ≠ 0
       then 1 else 0) _ (fun q => by simp)]
     rw [sum_loopLine (fun q => if edgeDet (lineData C) (edgeOf l₀) (edgeOf q.line) ≠ 0
       then 1 else 0) (fun q hq => edgeLoop_of_edgeDet_ne_zero (by simpa using hq))]

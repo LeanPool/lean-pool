@@ -55,7 +55,7 @@ open scoped ContDiff
 namespace GinibrePoincare
 noncomputable section
 
-/-- The Wirtinger derivative `∂̄_i f = (∂_{x_i} f + i ∂_{y_i} f) / 2` in the `i`-th complex
+/-- The Wirtinger derivative `∂bar_i f = (∂_{x_i} f + i ∂_{y_i} f) / 2` in the `i`-th complex
 coordinate. -/
 def piComplexDbar {d : ℕ} (i : Fin d) (f : Configuration d → ℂ) (x : Configuration d) : ℂ :=
   finiteComplexDbar (Pi.single i 1) (Pi.single i Complex.I) f x

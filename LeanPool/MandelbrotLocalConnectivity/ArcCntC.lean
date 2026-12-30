@@ -53,7 +53,8 @@ lemma per_z (C : Col Y) (s : ℝ) (r : Ico (0 : ℝ) 1) (m : ℤ) : C.E (s + m, 
 
 /-- multiplication in `[0, 1)` -/
 def sml (d : I) (r : Ico (0 : ℝ) 1) : Ico (0 : ℝ) 1 :=
-  ⟨d * r, mul_nonneg d.2.1 r.2.1, (mul_le_of_le_one_left r.2.1 d.2.2).trans_lt r.2.2⟩
+  ⟨d * r, mul_nonneg d.property.1 r.property.1,
+      (mul_le_of_le_one_left r.property.1 d.property.2).trans_lt r.property.2⟩
 
 /-- a thinner collar -/
 def shrink (C : Col Y) (d : I) (hd : 0 < (d : ℝ)) : Col Y
@@ -74,12 +75,12 @@ def shrink (C : Col Y) (d : I) (hd : 0 < (d : ℝ)) : Col Y
         exact ⟨by change (d * r : ℝ) / d ∈ U; rw [e]; exact hr, by
           change (d * r : ℝ) / d < 1
           rw [e]
-          exact r.2.2⟩
+          exact r.property.2⟩
       · exact fun hx =>
-          ⟨⟨x / d, div_nonneg x.2.1 hd.le, hx.2⟩, hx.1,
+          ⟨⟨x / d, div_nonneg x.property.1 hd.le, hx.2⟩, hx.1,
             Subtype.ext (by change (d : ℝ) * (x / d) = x; field_simp)⟩
     rw [h]
-    exact ((hU.inter isOpen_Iio).preimage (by fun_prop)).preimage continuous_subtype_val
+    exact ((hU.inter isOpen_Iio).preimage (by fun_prop)).preimage continuous_subtypeVal
   per s r := C.per s _
   inj s s' r r'
     h := by
@@ -106,8 +107,8 @@ lemma exists_thin (C : Col Y) {U : Set Y} (hU : IsOpen U) (h : range C.c ⊆ U) 
   refine huv ⟨hu ⟨Int.fract_nonneg s, (Int.fract_lt_one s).le⟩, hb ?_⟩
   rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
   change |min ε 1 * (r : ℝ) - 0| < ε
-  rw [sub_zero, abs_of_nonneg (mul_nonneg hd.le r.2.1)]
-  exact (mul_lt_of_lt_one_right hd r.2.2).trans_le (min_le_left _ _)
+  rw [sub_zero, abs_of_nonneg (mul_nonneg hd.le r.property.1)]
+  exact (mul_lt_of_lt_one_right hd r.property.2).trans_le (min_le_left _ _)
 
 lemma c_range_compact (C : Col Y) : IsCompact (range C.c) := by
   have : range C.c = C.c '' Icc 0 1 := by
@@ -131,8 +132,8 @@ lemma exists_disj [T2Space Y] (C C' : Col Y) (h : Disjoint (range C.c) (range C'
 
 /-- the profiles on `[0, 1)` -/
 def pI (t : I) (r : Ico (0 : ℝ) 1) : Ico (0 : ℝ) 1 :=
-  ⟨pf t r, r.2.1.trans (le_pf t.2.1 r),
-    (pf_maps t.2.1 t.2.2 ⟨by linarith [r.2.1], r.2.2⟩).2⟩
+  ⟨pf t r, r.property.1.trans (le_pf t.property.1 r),
+    (pf_maps t.property.1 t.property.2 ⟨by linarith [r.property.1], r.property.2⟩).2⟩
 
 lemma pI_cont : Continuous fun z : I × Ico (0 : ℝ) 1 => pI z.1 z.2 :=
   (pf_cont.comp
@@ -191,7 +192,7 @@ lemma exists_push1 [T2Space Y] (C : Col Y) :
         rw [Subtype.isCompact_iff]
         convert isCompact_Icc (a := (0 : ℝ)) (b := 1 / 2)
         ext x; constructor
-        · rintro ⟨r, hr, rfl⟩; exact ⟨r.2.1, hr⟩
+        · rintro ⟨r, hr, rfl⟩; exact ⟨r.property.1, hr⟩
         · exact fun hx => ⟨⟨x, hx.1, by linarith [hx.2]⟩, hx.2, rfl⟩
       have k2 : IsClosed K := ((isCompact_Icc.prod k1).image C.cont).isClosed
       have k3 : ∀ z : I × Y, z.2 ∉ K → Φ z = z.2 := fun ⟨t, y⟩ hz =>
@@ -209,7 +210,7 @@ lemma exists_push1 [T2Space Y] (C : Col Y) :
           rw [h1];
           exact
             congrArg (fun r => C.E (s, r))
-              (Subtype.ext (pf_out t r (by rw [abs_of_nonneg r.2.1]; exact k4.le)))
+              (Subtype.ext (pf_out t r (by rw [abs_of_nonneg r.property.1]; exact k4.le)))
         · exact h2 _ _ h
       refine continuousAt_snd.congr ?_
       have k5 : (t, y) ∈ (Prod.snd : I × Y → Y) ⁻¹' Kᶜ := fun h =>
@@ -222,7 +223,8 @@ lemma exists_push1 [T2Space Y] (C : Col Y) :
       obtain ⟨⟨s', r'⟩, rfl⟩ := hy'
       rw [h1, h1] at h
       obtain ⟨k1, m, rfl⟩ := C.inj _ _ _ _ h
-      rw [per_z, Subtype.ext ((pf_mono t.2.1 t.2.2).injective (congrArg Subtype.val k1))]
+      rw [per_z, Subtype.ext ((pf_mono t.property.1 t.property.2).injective
+          (congrArg Subtype.val k1))]
     · obtain ⟨⟨s, r⟩, rfl⟩ := hy
       rw [h1, h2 _ _ hy'] at h; exact absurd ⟨_, h⟩ hy'
     · obtain ⟨⟨s, r⟩, rfl⟩ := hy'
@@ -259,7 +261,7 @@ lemma exists_push2 [T2Space Y] (C C' : Col Y) (hd : Disjoint (range C.E) (range 
     by
     have h : (pI 1 r : ℝ) = r + 1 * max 0 (1 / 4 - |(r : ℝ)| / 2) := rfl
     have h1 := le_max_right 0 (1 / 4 - |(r : ℝ)| / 2)
-    have h2 := r.2.1
+    have h2 := r.property.1
     rw [abs_of_nonneg h2] at h h1
     refine ⟨by linarith, fun h3 => Subtype.ext (show (r : ℝ) = 0 by linarith)⟩
   refine
@@ -325,11 +327,11 @@ lemma sand (l : Path x y) (m : Path y z) (d : Path z w) {B B' : Set Y} (hl : ∀
   let f : I × I → I := fun q =>
     ⟨(1 - (q.1 : ℝ)) * q.2 + q.1 * (1 / 4 + q.2 / 4),
       by
-      have := q.1.2.1; have := q.1.2.2; have := q.2.2.1; have := q.2.2.2
+      have := q.1.property.1; have := q.1.property.2; have := q.2.property.1; have := q.2.property.2
       exact
-        ⟨by nlinarith [mul_nonneg (sub_nonneg.2 q.1.2.2) q.2.2.1], by
-          nlinarith [mul_nonneg (sub_nonneg.2 q.1.2.2) (sub_nonneg.2 q.2.2.2),
-            mul_nonneg q.1.2.1 (sub_nonneg.2 q.2.2.2)]⟩⟩
+        ⟨by nlinarith [mul_nonneg (sub_nonneg.2 q.1.property.2) q.2.property.1], by
+          nlinarith [mul_nonneg (sub_nonneg.2 q.1.property.2) (sub_nonneg.2 q.2.property.2),
+            mul_nonneg q.1.property.1 (sub_nonneg.2 q.2.property.2)]⟩⟩
   have hf : Continuous f := by unfold f; fun_prop
   have :=
     Hom.of_map (S := univ) (B := B) (B' := B') (H := fun q => ((l.trans m).trans d) (f q))
@@ -340,12 +342,14 @@ lemma sand (l : Path x y) (m : Path y z) (d : Path z w) {B B' : Set Y} (hl : ∀
       by
       have h : (f (1, t) : ℝ) = 1 / 4 + t / 4 := by simp [f]
       rcases pieces l m d (f (1, t)) with ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩
-      · obtain rfl : u = 1 := Subtype.ext (by change (u : ℝ) = 1; linarith [u.2.2, t.2.1])
+      · obtain rfl : u = 1 := Subtype.ext (by change (u : ℝ) = 1; linarith [u.property.2,
+                                                t.property.1])
         obtain rfl : t = 0 :=
           Subtype.ext (by change (t : ℝ) = 0; have : ((1 : I) : ℝ) = 1 := rfl; linarith)
         rw [h1, l.target, m.source]
       · rw [h1]; exact congrArg m (Subtype.ext (by linarith))
-      · obtain rfl : u = 0 := Subtype.ext (by change (u : ℝ) = 0; linarith [u.2.1, t.2.2])
+      · obtain rfl : u = 0 := Subtype.ext (by change (u : ℝ) = 0; linarith [u.property.1,
+                                                t.property.2])
         obtain rfl : t = 1 :=
           Subtype.ext (by change (t : ℝ) = 1; have : ((0 : I) : ℝ) = 0 := rfl; linarith)
         rw [h1, d.source, m.target]
@@ -353,13 +357,15 @@ lemma sand (l : Path x y) (m : Path y z) (d : Path z w) {B B' : Set Y} (hl : ∀
   · have h : (f (s, 0) : ℝ) = s / 4 := by simp [f]; ring
     rcases pieces l m d (f (s, 0)) with ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩
     · change _ ∈ B; rw [h1]; exact hl u
-    · obtain rfl : u = 0 := Subtype.ext (by change (u : ℝ) = 0; linarith [u.2.1, s.2.2])
+    · obtain rfl : u = 0 := Subtype.ext (by change (u : ℝ) = 0; linarith [u.property.1,
+                                              s.property.2])
       change _ ∈ B; rw [h1, m.source, ← l.target]; exact hl 1
-    · linarith [u.2.1, s.2.2]
+    · linarith [u.property.1, s.property.2]
   · have h : (f (s, 1) : ℝ) = 1 - s / 2 := by simp [f]; ring
     rcases pieces l m d (f (s, 1)) with ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩ | ⟨u, h1, h2⟩
-    · linarith [u.2.2, s.2.2]
-    · obtain rfl : u = 1 := Subtype.ext (by change (u : ℝ) = 1; linarith [u.2.2, s.2.2])
+    · linarith [u.property.2, s.property.2]
+    · obtain rfl : u = 1 := Subtype.ext (by change (u : ℝ) = 1; linarith [u.property.2,
+                                              s.property.2])
       change _ ∈ B'; rw [h1, m.target, ← d.source]; exact hd 0
     · change _ ∈ B'; rw [h1]; exact hd u
 
@@ -373,7 +379,7 @@ lemma strip_path (C : Col Y) (α : Path x y) (hα : ∀ s, α s ∈ strip C) (hx
     refine
       .of_continuous_injective_isOpenMap (C.cont.comp (by fun_prop)) (fun z z' h => ?_)
         (C.opn.comp (isOpen_Ioo.isOpenEmbedding_subtypeVal.isOpenMap.prodMap IsOpenMap.id))
-    obtain ⟨h1, h2⟩ := strip_inj C z.1.2 z'.1.2 h
+    obtain ⟨h1, h2⟩ := strip_inj C z.1.property z'.1.property h
     exact Prod.ext (Subtype.ext h1) h2
   have h : ∀ s, ∃ q, e q = α s := fun s => by
     obtain ⟨⟨u, r⟩, ⟨hu, -⟩, h⟩ := hα s
@@ -385,7 +391,7 @@ lemma strip_path (C : Col Y) (α : Path x y) (hα : ∀ s, α s ∈ strip C) (hx
   have hz : ∀ s, α s ∈ C.o → (q s).2 = z0 := fun s hs =>
     by
     obtain ⟨u, hu, h⟩ := hs
-    rw [← hq] at h; exact (strip_inj C hu (q s).1.2 h).2.symm
+    rw [← hq] at h; exact (strip_inj C hu (q s).1.property h).2.symm
   have h0 : (q 0).2 = z0 := hz 0 (by rw [α.source]; exact hx)
   have h1 : (q 1).2 = z0 := hz 1 (by rw [α.target]; exact hy)
   have hs0 : ∀ d, sml d z0 = z0 := fun d => Subtype.ext (by simp [sml, z0])
@@ -411,7 +417,7 @@ lemma strip_path (C : Col Y) (α : Path x y) (hα : ∀ s, α s ∈ strip C) (hx
   · rintro t s (rfl | rfl)
     · exact (f2 t).trans α.source.symm
     · exact (f3 t).trans α.target.symm
-  · change F (1, s) ∈ _; rw [f1]; exact ⟨_, (q s).1.2, rfl⟩
+  · change F (1, s) ∈ _; rw [f1]; exact ⟨_, (q s).1.property, rfl⟩
 
 /-- **Ends in the strips can be moved to the circles.** -/
 theorem slide {C C' : Col Y} {a b : I → Y} (h : Hom univ (strip C) (strip C') a b)

@@ -160,7 +160,7 @@ theorem sigmaBar_le_rpow_mul_sigmaBar_of_inductionState {M : ABKModel d} {m0 : �
     (nu := M.nu) (cstar := Disorder.cstar M) hgamma hjm
   rw [hexp, Real.rpow_add (by norm_num : (0 : ℝ) < 3)] at hcomp
   simp only [ShomContinuityCore.diffMax] at hcomp
-  exact le_four_mul_of_sq_le (Annealed.sigmaBar M m).2.le (Annealed.sigmaBar M j).2 ht
+  exact le_four_mul_of_sq_le (Annealed.sigmaBar M m).property.le (Annealed.sigmaBar M j).property ht
     hup hcomp hlo
 
 /-! ## 4. The scale comparison in the weighted form Step 5 consumes -/
@@ -183,7 +183,8 @@ theorem three_rpow_half_mul_inv_sigmaBar_le_of_inductionState {M : ABKModel d}
   have hinv : ((Annealed.sigmaBar M j : ℝ))⁻¹ ≤
       4 * (3 : ℝ) ^ (M.gamma * ((m : ℝ) - (j : ℝ))) *
         ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-    inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M j).2 (Annealed.sigmaBar M m).2 hgrowth
+    inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M j).property (Annealed.sigmaBar M m).property
+        hgrowth
   have hexp : (j : ℝ) / 2 + M.gamma * ((m : ℝ) - (j : ℝ))
       = -(1 / 2 - M.gamma) * (((m - j : ℤ)) : ℝ) + (m : ℝ) / 2 := by
     push_cast

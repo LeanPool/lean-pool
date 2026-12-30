@@ -319,8 +319,8 @@ private theorem transformed_band :
         let u : GaussianInt := cbase + wr + ws
         (TileString C orientation (TileTranslation (TileHalfTurn base) u) (TileTranslation
             (TileHalfTurn R) u) (TileTranslation (TileHalfTurn S) u) (List.map (fun (T :
-            ProtoTile) => TileTranslation (TileHalfTurn T) u) tiles)) → ((BandPrototile C.1.1
-            (TileTranslation (TileHalfTurn base) u)) → (∀ U, U ∈ tiles → BandPrototile C.1.1
+            ProtoTile) => TileTranslation (TileHalfTurn T) u) tiles)) → ((BandPrototile C.val.val
+            (TileTranslation (TileHalfTurn base) u)) → (∀ U, U ∈ tiles → BandPrototile C.val.val
             (TileTranslation (TileHalfTurn U) u))) ) := by
   classical
   intro C orientation base R S tiles a b r s cbase wr ws u rawString rawBase U hU
@@ -330,7 +330,7 @@ private theorem transformed_band :
   have hm := rawString.2.2.2.2.1 _ hU'
   rcases hm with ⟨v, hv, he⟩
   rw [he]
-  exact BandPrototileTranslation C.1.1
+  exact BandPrototileTranslation C.val.val
     (TileTranslation (TileHalfTurn base) u) v rawBase
 
 private theorem translated_band :
@@ -339,12 +339,12 @@ private theorem translated_band :
       exact
         ∀ (C : BandCircle),
           ∀ (base : ProtoTile),
-            BandPrototile C.1.1 base →
-              ∀ v : GaussianInt, BandPrototile C.1.1 (TileTranslation base v)
+            BandPrototile C.val.val base →
+              ∀ v : GaussianInt, BandPrototile C.val.val (TileTranslation base v)
     ) := by
   classical
   intro C base hbase v
-  exact BandPrototileTranslation C.1.1 base v hbase
+  exact BandPrototileTranslation C.val.val base v hbase
 
 private theorem centroid_transform :
     (by
@@ -377,8 +377,8 @@ private theorem cell_transport :
         let wr : GaussianInt := (r.1 : GaussianInt) * a + (r.2 : GaussianInt) * b
         let ws : GaussianInt := (s.1 : GaussianInt) * a + (s.2 : GaussianInt) * b
         let u : GaussianInt := cbase + wr + ws
-        (∀ U, U ∈ tiles → BandPrototile C.1.1 (TileTranslation (TileHalfTurn U) u)) → ((∀ v :
-            GaussianInt, v ∈ TilingLattice C → BandPrototile C.1.1 (TileTranslation base v)) →
+        (∀ U, U ∈ tiles → BandPrototile C.val.val (TileTranslation (TileHalfTurn U) u)) → ((∀ v :
+            GaussianInt, v ∈ TilingLattice C → BandPrototile C.val.val (TileTranslation base v)) →
             ((∀ U : ProtoTile, TileCentroid (TileTranslation (TileHalfTurn U) u) = (-
             (TileCentroid U).1 + (u.re : Int), - (TileCentroid U).2 + (u.im : Int))) → (∀ U, ∀ z,
             U ∈ tiles → U = tileAt z → (TileTranslation (TileHalfTurn U) u).cells = (tileAt
@@ -391,7 +391,7 @@ private theorem cell_transport :
     apply (TilingLattice C).add_mem
     · simpa using (TilingLattice C).zsmul_mem ha (reflect z).1
     · simpa using (TilingLattice C).zsmul_mem hb (reflect z).2
-  have hVband : BandPrototile C.1.1 (tileAt (reflect z)) := by
+  have hVband : BandPrototile C.val.val (tileAt (reflect z)) := by
     dsimp [tileAt]
     exact translated_band _ hVz
   have hUzcent : TileCentroid U = TileCentroid base +
@@ -465,7 +465,7 @@ private theorem cell_transport :
       simp only [real_part_cast, imag_part_cast] at ⊢
       ring_nf at ⊢
       nlinarith [hcb_im]
-  exact (BandPrototileCentroidUnique C.1.1 _ _
+  exact (BandPrototileCentroidUnique C.val.val _ _
     (transformed_band U hUm) hVband hcent).1
 
 private theorem endpoint_R :
@@ -600,18 +600,18 @@ theorem TileStringRegularFamilyCentralCovariance
       (RegularStringCentralGeometry.reverse_corr base a b r s coordinates)
   obtain ⟨cbase, hcbase⟩ : ∃ cbase : GaussianInt,
       GaussianRealPoint cbase = TileCentroid base + TileCentroid base := by
-    exact (RegularStringCentralGeometry.center_integral) C.1.1 base hbase
+    exact (RegularStringCentralGeometry.center_integral) C.val.val base hbase
   let wr : GaussianInt := (r.1 : GaussianInt) * a + (r.2 : GaussianInt) * b
   let ws : GaussianInt := (s.1 : GaussianInt) * a + (s.2 : GaussianInt) * b
   let u : GaussianInt := cbase + wr + ws
   have rawString := TileStringCentralCovariance C orientation base R S tiles u
     original_string
-  have rawBase : BandPrototile C.1.1
+  have rawBase : BandPrototile C.val.val
       (TileTranslation (TileHalfTurn base) u) := rawString.1
   have cell_transport := RegularStringCentralGeometry.cell_transport C base tiles a b ha hb r s
       cbase hcbase (RegularStringCentralGeometry.transformed_band C orientation base R S tiles a
       b r s cbase rawString rawBase) ((show
-          ∀ v : GaussianInt, v ∈ TilingLattice C → BandPrototile C.1.1
+          ∀ v : GaussianInt, v ∈ TilingLattice C → BandPrototile C.val.val
           (TileTranslation base v)
         from by
           intro v hv

@@ -106,7 +106,7 @@ lemma mertonSpot_eq_spot_exp {k T : ℝ} (S_0 : ℝ) (hT : 0 < T) (hk : -1 < k)
   rw [show (r - k * (Λ : ℝ) / T + ↑n * Real.log (1 + k) / T - r) * T
       = -(k * (Λ : ℝ)) + ↑n * Real.log (1 + k) from by
         field_simp [hT.ne']; ring,
-    Real.exp_add, Real.exp_nat_mul, Real.exp_log h1k]
+    Real.exp_add, Real.exp_natCast_mul, Real.exp_log h1k]
   ring
 
 /-- **Per-term classic form**: each Merton term regroups as the compensated
@@ -124,7 +124,7 @@ theorem mertonCallTerm_eq_classic {S_0 K k T : ℝ} (r σ δ : ℝ) (Λ : ℝ≥
     show (mertonRate r k T Λ n - r) * T
       = -(k * (Λ : ℝ)) + ↑n * Real.log (1 + k) from by
         unfold mertonRate; field_simp [hT.ne']; ring,
-    Real.exp_add, Real.exp_nat_mul, Real.exp_log h1k]
+    Real.exp_add, Real.exp_natCast_mul, Real.exp_log h1k]
 
 /-- **The classic Merton (1976) display**: regrouping the jump factor
 `(1+k)^n` into the Poisson weight gives the textbook series — weights at

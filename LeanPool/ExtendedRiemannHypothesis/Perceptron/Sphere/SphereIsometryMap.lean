@@ -37,7 +37,7 @@ def sphereIsometryMap (e : E ≃ₗᵢ[ℝ] E) (x : Metric.sphere (0 : E) 1) :
 
 omit [FiniteDimensional ℝ E] in
 lemma sphereIsometryMap_measurable (e : E ≃ₗᵢ[ℝ] E) : Measurable (sphereIsometryMap e) :=
-  (e.continuous.comp continuous_subtype_val).subtype_mk _ |>.measurable
+  (e.continuous.comp continuous_subtypeVal).subtype_mk _ |>.measurable
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma sphereIsometryMap_preimage_cone (e : E ≃ₗᵢ[ℝ] E) (s : Set (Metric.sphere (0 : E) 1)) :
@@ -78,7 +78,7 @@ lemma sphereLaw_isometry_preserving {N : ℕ} (e : Spin N ≃ₗᵢ[ℝ] Spin N)
     MeasurePreserving e (sphereLaw N) (sphereLaw N) := by
   refine ⟨e.continuous.measurable,?_⟩
   have hm : Measurable (fun x : Metric.sphere (0 : Spin N) 1 => Real.sqrt (N:ℝ) • x.val) :=
-    (continuous_subtype_val.const_smul (Real.sqrt (N:ℝ))).measurable
+    (continuous_subtypeVal.const_smul (Real.sqrt (N:ℝ))).measurable
   rw [sphereLaw,Measure.map_map e.continuous.measurable hm]
   have hc : (e ∘ fun x : Metric.sphere (0 : Spin N) 1 => Real.sqrt (N:ℝ) • x.val) =
       (fun x : Metric.sphere (0 : Spin N) 1 => Real.sqrt (N:ℝ) • x.val) ∘ sphereIsometryMap e := by
@@ -259,7 +259,7 @@ lemma invariant_tangent_integral (μ : Measure E) [IsFiniteMeasure μ] {R : ℝ}
 end RotationCalculus
 lemma sphereLaw_ae_norm (N : ℕ) : ∀ᵐ x ∂sphereLaw N, ‖x‖ = Real.sqrt (N:ℝ) := by
   have hm : Measurable (fun x : Metric.sphere (0 : Spin N) 1 => Real.sqrt (N:ℝ) • x.val) :=
-    (continuous_subtype_val.const_smul (Real.sqrt (N:ℝ))).measurable
+    (continuous_subtypeVal.const_smul (Real.sqrt (N:ℝ))).measurable
   rw [sphereLaw, ae_map_iff hm.aemeasurable
     (measurableSet_eq_fun continuous_norm.measurable measurable_const)]
   exact Filter.Eventually.of_forall fun x => by

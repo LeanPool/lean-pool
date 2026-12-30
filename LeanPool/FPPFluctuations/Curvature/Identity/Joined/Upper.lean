@@ -46,7 +46,7 @@ theorem joined_cut_upper (μ : PtNorm 1) (t h : ℝ) {K L : ℕ} (hL : 1 ≤ L)
           2 * (profileH μ t h s x v + 4) * (s / joinedPieceLength L a b I)) ∧
       cutReduced μ t L ω (i₀ + a) (i₀ + b) y w ≤
         ((((1 + ε) * profileK μ t l (lineOffset t 0 (v - x)) +
-          (4 * μ.1 (pt2 0 1)) * (joinedShellPieces K a b).card +
+          (4 * μ.val (pt2 0 1)) * (joinedShellPieces K a b).card +
           (∑ I ∈ joinedShellPieces K a b,
             joinedPieceError μ t h L p lam Z r a b I (u I) (v' I))) : ℝ) : EReal) := by
   dsimp only
@@ -55,7 +55,7 @@ theorem joined_cut_upper (μ : PtNorm 1) (t h : ℝ) {K L : ℕ} (hL : 1 ≤ L)
   let x := cutSite L (i₀ + a) y
   let v := cutSite L (i₀ + b) w
   let W := lineOffset t 0 (v - x)
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let S := joinedShellPieces K a b
   let B := joinedPieceLength L a b
   have hL₁ : (1 : ℝ) ≤ L := by exact_mod_cast hL

@@ -41,7 +41,7 @@ theorem layerOne_basis_transport_height_le_exp (a m J : ℕ) (C p : ℝ)
         mul_le_mul hheight hJ (Nat.cast_nonneg J) (Real.exp_nonneg _)
       _ = _ := by rw [← Real.exp_add]; congr 1; ring
   have hpow := pow_le_pow_left₀ (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg J)) hHJ a
-  rw [← Real.exp_nat_mul] at hpow
+  rw [← Real.exp_natCast_mul] at hpow
   rw [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_pow, Nat.cast_mul]
   calc
     _ ≤ Real.exp a * Real.exp ((a : ℝ) * (3 * p + 1)) :=

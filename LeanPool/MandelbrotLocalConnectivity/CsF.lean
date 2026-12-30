@@ -310,23 +310,23 @@ lemma P_open [NeZero p] (i : ZMod p) {O : Set ℂ} (hO : IsOpen O) (hOS : O ⊆ 
     IsOpen (P i '' O) := by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   have h1 : IsOpen (hm.restrict '' (Subtype.val ⁻¹' O)) :=
-    hc.isOpenMap _ (hO.preimage continuous_subtype_val)
+    hc.isOpenMap _ (hO.preimage continuous_subtypeVal)
   have h2 : P i '' O = Subtype.val '' (hm.restrict '' (Subtype.val ⁻¹' O)) :=
     by
     ext y; constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨_, ⟨⟨z, hOS hz⟩, hz, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨z, hz, rfl⟩
-  rw [h2]; exact T.isOpen_base.isOpenMap_subtype_val _ h1
+  rw [h2]; exact T.isOpen_base.isOpenMap_subtypeVal _ h1
 
 lemma P_deriv (i : ZMod p) {z : ℂ} (hz : z ∈ S (h i)) : deriv (P i) z ≠ 0 :=
   by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   obtain ⟨e, he, h1⟩ := hc.isLocalHomeomorph ⟨z, hz⟩
   have h2 : IsOpen (Subtype.val '' e.source) :=
-    (isOpen_S _).isOpenMap_subtype_val _ e.open_source
+    (isOpen_S _).isOpenMap_subtypeVal _ e.open_source
   refine
     Koebe.deriv_ne_zero_of_injOn h2
-      ((T.cov i).holo.mono (by rintro _ ⟨w, -, rfl⟩; exact w.2)) ?_ ⟨_, he, rfl⟩
+      ((T.cov i).holo.mono (by rintro _ ⟨w, -, rfl⟩; exact w.property)) ?_ ⟨_, he, rfl⟩
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
   exact congrArg _ (e.injOn ha hb (by rw [← h1]; exact Subtype.ext hab))
 
@@ -336,22 +336,25 @@ to
 the annulus in `Y` around the continuum, and `Q` has a period `k` at most the degree of `g` on
 `Y`. -/
 theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinS R U h P t₀) (Y : R.Disk) :
-    ∃ Q : ℂ → ℂ, ContinuousOn Q (S (h Y.1.1)) ∧ (∀ z ∈ S (h Y.1.1), ft F 0 n (Q z) = P Y.1.1 z) ∧
-      (∀ t, 0 < t → t ≤ t₀ → Q '' S t = (Y.1.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t Y.1.1) \ TnS F K n) ∧
-      ∃ k : ℕ, 0 < k ∧ k ≤ R.deg Y ∧ (∀ (m : ℤ), ∀ z ∈ S (h Y.1.1), Q (z + k * m) = Q z) ∧
+    ∃ Q : ℂ → ℂ, ContinuousOn Q (S (h Y.val.1)) ∧ (∀ z ∈ S (h Y.val.1), ft F 0 n (Q z) =
+        P Y.val.1 z) ∧
+      (∀ t, 0 < t → t ≤ t₀ → Q '' S t = (Y.val.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t Y.val.1) \ TnS F K n) ∧
+      ∃ k : ℕ, 0 < k ∧ k ≤ R.deg Y ∧ (∀ (m : ℤ), ∀ z ∈ S (h Y.val.1), Q (z + k * m) = Q z) ∧
         ∀ z ∈ S t₀, ∀ w ∈ S t₀, Q z = Q w → ∃ m : ℤ, w = z + k * m := by
   classical
-  set i := Y.1.1 with hi
+  set i := Y.val.1 with hi
   have hS0 : S t₀ ⊆ S (h i) := S_mono (by have := T.pos i; linarith [H.lt i])
   have hg : Continuous (ft F 0 n) := ft_cont' R.dbl 0 n
   have N := T.nb hDC H H.pos le_rfl
   have hW : ∀ j, Vt (K 0) P t₀ j ⊆ R.W j := fun j => (H.sub j).trans inter_subset_left
-  have hYc : ∀ y ∈ Y.1.2, ft F 0 n y ∈ R.W i := fun y hy => by
-    obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1] at hy; exact (connectedComponentIn_subset _ _ hy : y ∈ ft
+  have hYc : ∀ y ∈ Y.val.2, ft F 0 n y ∈ R.W i := fun y hy => by
+    obtain ⟨u, hu, h1⟩ :=
+        Y.property; rw [← h1] at hy; exact (connectedComponentIn_subset _ _ hy : y ∈ ft
         F 0 n ⁻¹' R.W i)
-  have hYcomp : ∀ y ∈ Y.1.2, connectedComponentIn (ft F 0 n ⁻¹' R.W i) y = Y.1.2 := fun y hy => by
-    obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1] at hy ⊢; exact (connectedComponentIn_eq hy).symm
-  set Yt := Y.1.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t₀ i with hYt
+  have hYcomp : ∀ y ∈ Y.val.2, connectedComponentIn (ft F 0 n ⁻¹' R.W i) y = Y.val.2 :=
+      fun y hy => by
+    obtain ⟨u, hu, h1⟩ := Y.property; rw [← h1] at hy ⊢; exact (connectedComponentIn_eq hy).symm
+  set Yt := Y.val.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t₀ i with hYt
   obtain ⟨⟨z₀, hz₀, hz₀'⟩, huniq⟩ := R.disk_indep N hW Y
   have hYtc : Yt = connectedComponentIn (ft F 0 n ⁻¹' Vt (K 0) P t₀ i) z₀ := by
     ext y; constructor
@@ -376,11 +379,11 @@ theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinS R U
     fun x hx z hz h1 => exists_lift (cov' R) (convex_S _) (isOpen_S _) (T.cov i).holo.continuousOn
         (fun w hw => (T.maps i hw).2) (hS0 hz) h1.symm
   have himg : ∀ Q : ℂ → ℂ, ContinuousOn Q (S (h i)) → (∀ w ∈ S (h i), ft F 0 n (Q w) = P i w)
-      → (∃ z ∈ S t₀, Q z ∈ Y.1.2) → Q '' S t₀ ⊆ Yt \ TnS F K n := by
+      → (∃ z ∈ S t₀, Q z ∈ Y.val.2) → Q '' S t₀ ⊆ Yt \ TnS F K n := by
     intro Q hQ hQP ⟨z, hz, hzY⟩
     have h1 : ∀ w ∈ S t₀, ft F 0 n (Q w) ∈ Vt (K 0) P t₀ i :=
         fun w hw => by rw [hQP w (hS0 hw)]; exact .inr ⟨w, hw, rfl⟩
-    have h2 : Q '' S t₀ ⊆ Y.1.2 := by
+    have h2 : Q '' S t₀ ⊆ Y.val.2 := by
       rw [← hYcomp _ hzY]
       refine ((convex_S t₀).isPreconnected.image Q (hQ.mono hS0)).subset_connectedComponentIn ⟨z,
           hz, rfl⟩ ?_
@@ -462,7 +465,7 @@ theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinS R U
   · -- the period
     have hfin := (Y.fib R (P i z₁)).1
     have hz₁m : ∀ m : ℤ, z₁ + m ∈ S t₀ := fun m => by simpa [S] using hz₁
-    have hmem : ∀ m : ℤ, Q (z₁ + m) ∈ Y.1.2 ∩ ft F 0 n ⁻¹' {P i z₁} := fun m =>
+    have hmem : ∀ m : ℤ, Q (z₁ + m) ∈ Y.val.2 ∩ ft F 0 n ⁻¹' {P i z₁} := fun m =>
       ⟨(hsub ⟨_, hz₁m m, rfl⟩).1.1, by rw [mem_preimage,
         hQP _ (hS0 (hz₁m m)), T.P_int i (hS0 hz₁)]; rfl⟩
     have hex : ∃ k : ℕ, 0 < k ∧ Q (z₁ + k) = Q z₁ := by

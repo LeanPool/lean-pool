@@ -30,7 +30,7 @@ variable {m : ℝ} (hm : 0 < m)
 def wedgeSpacetimeTomitaTestGraph (ℓ : ℝ) :
     Set (Lp ℂ 2 (oneParticleMeasure m) × Lp ℂ 2 (oneParticleMeasure m)) :=
   {p | ∃ F G : RealTestFunction,
-    tsupport F.1 ⊆ leftWedge ℓ ∧ tsupport G.1 ⊆ leftWedge ℓ ∧
+    tsupport F.val ⊆ leftWedge ℓ ∧ tsupport G.val ⊆ leftWedge ℓ ∧
       p = (oneParticleL2 hm F + Complex.I • oneParticleL2 hm G,
         oneParticleL2 hm F - Complex.I • oneParticleL2 hm G)}
 
@@ -53,9 +53,9 @@ theorem sourceTomitaTestGraph_subset_wedgeSpacetime (ℓ : ℝ) :
     sourceTomitaTestGraph hm (leftWedgeTimeZero ℓ) ⊆ wedgeSpacetimeTomitaTestGraph hm ℓ := by
   rintro _ ⟨u, v, rfl⟩
   obtain ⟨F, hF, heqF⟩ := exists_spacetimeSourceL2_of_timeZeroSource_leftWedge
-    hm ℓ u.1 u.2.1 u.2.2
+    hm ℓ u.val u.property.1 u.property.2
   obtain ⟨G, hG, heqG⟩ := exists_spacetimeSourceL2_of_timeZeroSource_leftWedge
-    hm ℓ v.1 v.2.1 v.2.2
+    hm ℓ v.val v.property.1 v.property.2
   exact ⟨F, G, hF, hG, by rw [heqF, heqG]⟩
 
 theorem closure_wedgeSpacetimeTomitaTestGraph (ℓ : ℝ) :
@@ -78,8 +78,8 @@ theorem oneParticleBoostIsometry_oneParticleL2 (η : ℝ) (F : RealTestFunction)
   exact hU.trans (hF.trans (hboost.trans (oneParticle_boost m (-η) F p)).symm)
 
 theorem tsupport_compCLE_boost_subset_leftWedge_zero (η : ℝ) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) :
-    tsupport (F.compCLE (boost η)).1 ⊆ leftWedge 0 := by
+    (hF : tsupport F.val ⊆ leftWedge 0) :
+    tsupport (F.compCLE (boost η)).val ⊆ leftWedge 0 := by
   rw [RealTestFunction.tsupport_compCLE]
   intro x hx
   exact (boost_mem_leftWedge_zero_iff η x).mp (hF hx)

@@ -247,7 +247,7 @@ theorem exists_windowedPriceAtTranslatedCubeWitness (d : ℕ) [NeZero d] :
           ENNReal.ofReal (coefficientEnergyDensity bTrans uGrad x)) ≤
         ENNReal.ofReal (pref * N) ^ (2 : ℕ) := by
     rw [hLHS]
-    exact pow_le_pow_left' hEnergyNorm 2
+    exact pow_le_pow_left hEnergyNorm 2
   have hRHSeq :
       hsNormSq (translateSet z (openCubeSet Q)) s FTrans =
         hsNormSq (openCubeSet Q) s F := by

@@ -88,7 +88,7 @@ theorem AdaptedCyclic.measurableSet_badV2 (h : AdaptedCyclic f W) (hβ : 0 < β)
       have hU : 0 ≤ min tk (t - x) := le_min htk (by linarith)
       rcases hu with h1 | ⟨q, hq⟩
       · exact ⟨min tk (t - x), ⟨hU, le_rfl⟩, h1⟩
-      · exact ⟨q, ⟨q.2.1.le, q.2.2.le⟩, hq⟩
+      · exact ⟨q, ⟨q.property.1.le, q.property.2.le⟩, hq⟩
   rw [hset]
   refine MeasurableSet.biUnion (cycIntTimes_inter_Icc_finite hβ _).countable fun x hx => ?_
   have hxt : x ≤ t := hx.2.2
@@ -96,7 +96,7 @@ theorem AdaptedCyclic.measurableSet_badV2 (h : AdaptedCyclic f W) (hβ : 0 < β)
   refine (h.measurableSet_mem hx.1.1 hxt _).inter ?_
   refine (h.measurableSet_norm_lt (by linarith [hx.1.1, le_min htk (by linarith : 0 ≤ t - x)])
     hx.1.1 (by linarith) hxt r).union (MeasurableSet.iUnion fun q => ?_)
-  exact h.measurableSet_norm_lt (by linarith [hx.1.1, q.2.1]) hx.1.1
-    (by linarith [q.2.2, hU]) hxt r
+  exact h.measurableSet_norm_lt (by linarith [hx.1.1, q.property.1]) hx.1.1
+    (by linarith [q.property.2, hU]) hxt r
 
 end ElboimSly.Paper

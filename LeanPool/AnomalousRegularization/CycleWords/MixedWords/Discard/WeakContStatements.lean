@@ -129,7 +129,7 @@ def WeakContStepDualityStatement : Prop :=
           2 volume ≤
         ENNReal.ofReal (C * ∑ u, ‖Uw (j.castSucc, u) r‖)) →
   ∀ (B : ∀ x, OrthonormalBasis (Fin (Module.finrank ℝ (h x))) ℝ (h x)) (m d : ℕ)
-    (hd : 1 ≤ d), (∀ x u (o : Finset.Icc 2 D), d < o.1 → (letters j).edge x u o = []) →
+    (hd : 1 ≤ d), (∀ x u (o : Finset.Icc 2 D), d < o.val → (letters j).edge x u o = []) →
   ∀ (Φ : ∀ x, PlaneHk Set.univ (m + d) (h x))
     (ψ : ∀ x, Fin (Module.finrank ℝ (h x)) → ∀ (_ : Fin 1) (_ : Unit), ℝ →
       PlaneHk Set.univ (m + d) ℝ)

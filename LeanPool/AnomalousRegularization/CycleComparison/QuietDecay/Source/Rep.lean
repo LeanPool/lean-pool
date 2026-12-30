@@ -409,7 +409,7 @@ theorem JCont.mulX {sX sZ : ℕ} {G : Vec 2 → Vec 2 → E} (hG : IsBoxSmooth s
   have hK : IsSlowSmooth p (fun X z => iteratedFDeriv ℝ q (G X) z) :=
     ((isBoxSmooth_iff.mp hG).2 q hq).mono hp
   have hc := IsSlowSmooth.clm_comp (G := ℝ →L[ℝ] (Vec 2 [×q]→L[ℝ] E)) hK
-    (ContinuousLinearMap.smulRightL ℝ ℝ (Vec 2 [×q]→L[ℝ] E) (ContinuousLinearMap.id ℝ ℝ))
+    (StrongDual.smulRightL ℝ ℝ (Vec 2 [×q]→L[ℝ] E) (ContinuousLinearMap.id ℝ ℝ))
   have hs := hc.clm_apply ha
   have hcont := hs.2 p le_rfl
   have hG' : RegBox sX sZ G := IsBoxSmooth.regBox hG
@@ -417,7 +417,7 @@ theorem JCont.mulX {sX sZ : ℕ} {G : Vec 2 → Vec 2 → E} (hG : IsBoxSmooth s
   have : (fun z => iteratedFDeriv ℝ p
       (fun X' => iteratedFDeriv ℝ q (fun z' => a X' • G X' z') z) X) =
       fun z => iteratedFDeriv ℝ p
-        (fun X' => (ContinuousLinearMap.smulRightL ℝ ℝ (Vec 2 [×q]→L[ℝ] E)
+        (fun X' => (StrongDual.smulRightL ℝ ℝ (Vec 2 [×q]→L[ℝ] E)
           (ContinuousLinearMap.id ℝ ℝ) (iteratedFDeriv ℝ q (G X') z)) (a X')) X := by
     funext z
     congr 1

@@ -41,7 +41,7 @@ theorem discComplement_cuffs_eq {S ι : Type*} [TopologicalSpace S] [T2Space S] 
   have hQO : ∀ i, IsOArc (Q i) := fun i => isOArc_subtype_preimage
     (disc_boundary_subset_discComplement hS Δ hΔ hdisj i) (hΔ i).isOArc_discBd
   have hclosed : ∀ i, IsClosed (Q i) := fun i =>
-    (hΔ i).isOArc_discBd.isCompact.isClosed.preimage continuous_subtype_val
+    (hΔ i).isOArc_discBd.isCompact.isClosed.preimage continuous_subtypeVal
   have hconn : ∀ i, IsPreconnected (Q i) := fun i => (hQO i).isPreconnected
   have hne : ∀ i, (Q i).Nonempty := by
     intro i

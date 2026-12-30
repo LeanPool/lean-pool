@@ -126,13 +126,9 @@ theorem annealedBlock_adaptedCell_le_scaled [NeZero d]
     {sK : ℤ} (hsK : growthBar K ≤ (3 : ℝ) ^ sK)
     {k : ℤ} {w : Fin d → ℤ} (t : ℤ) {G : ℕ}
     (hDelta : 0 ≤ t + (G : ℤ) - 1 - sK)
-    (hsub : adaptedCellAt (roundedGrid l n) k w ⊆
-      centeredCube d (t + (G : ℤ)))
-    (hint : HasIntegrableCoarseBlock P
-      (adaptedCellAt (roundedGrid l n) k w)) :
-    BlockMatLoewnerLE
-      (annealedBlock P (adaptedCellAt (roundedGrid l n) k w))
-      (blockScale
+    (hsub : adaptedCellAt (roundedGrid l n) k w ⊆ centeredCube d (t + (G : ℤ)))
+    (hint : HasIntegrableCoarseBlock P (adaptedCellAt (roundedGrid l n) k w)) :
+    BlockMatLoewnerLE (annealedBlock P (adaptedCellAt (roundedGrid l n) k w)) (blockScale
         (sourceMomentOne K * boundaryConst Cd g n *
           (3 : ℝ) ^ (g * (((t + (G : ℤ) : ℤ) : ℝ) - (k : ℝ)))) E) := by
   classical
@@ -141,15 +137,11 @@ theorem annealedBlock_adaptedCell_le_scaled [NeZero d]
     Transport.zero_lt_boundaryConst (by linarith only [hCd1]) hg.2 hn
   set c0 : ℝ := boundaryConst Cd g n *
     (3 : ℝ) ^ (g * (((t + (G : ℤ) : ℤ) : ℝ) - (k : ℝ))) with hc0
-  have hc00 : 0 ≤ c0 :=
-    mul_nonneg hbC0.le (Real.rpow_nonneg (by norm_num) _)
+  have hc00 : 0 ≤ c0 := mul_nonneg hbC0.le (Real.rpow_nonneg (by norm_num) _)
   -- the pathwise scalar envelope
-  have hscalar : ∀ᵐ a ∂P,
-      ∀ X : BlockVec d,
-        blockVecDot X (blockMatVecMul
+  have hscalar : ∀ᵐ a ∂P, ∀ X : BlockVec d, blockVecDot X (blockMatVecMul
           (coarseBlock (adaptedCellAt (roundedGrid l n) k w) a) X) ≤
-        c0 * normalizedSourceScale S sK a *
-          blockVecDot X (blockMatVecMul E X) := by
+        c0 * normalizedSourceScale S sK a * blockVecDot X (blockMatVecMul E X) := by
     filter_upwards [coarseBlock_adaptedCell_scaled_le_of_source_burned
       hd hg hdag hl hCd hn] with a henv
     intro X
@@ -166,8 +158,7 @@ theorem annealedBlock_adaptedCell_le_scaled [NeZero d]
       have hc0' : 0 ≤ boundaryConst Cd g n *
           (3 : ℝ) ^ (g * (((t + (G : ℤ) : ℤ) : ℝ) - (k : ℝ))) :=
         mul_nonneg hbC0.le (Real.rpow_nonneg (by norm_num) _)
-      have hprod : 0 ≤ (normalizedSourceScale S sK a - 1) *
-          (boundaryConst Cd g n *
+      have hprod : 0 ≤ (normalizedSourceScale S sK a - 1) * (boundaryConst Cd g n *
             (3 : ℝ) ^ (g * (((t + (G : ℤ) : ℤ) : ℝ) - (k : ℝ))) *
             blockVecDot X (blockMatVecMul E X)) :=
         mul_nonneg (by linarith only [hVS1]) (mul_nonneg hc0' hquad)
@@ -200,8 +191,7 @@ theorem annealedBlock_adaptedCell_le_scaled [NeZero d]
         · exact (hdag.refBlock_posDef X hX).le
       have hcell : blockVecDot X (blockMatVecMul
           (coarseBlock (adaptedCellAt (roundedGrid l n) k w) a) X) ≤
-          boundaryConst Cd g n *
-            (3 : ℝ) ^ (g * ((m : ℝ) - (k : ℝ))) *
+          boundaryConst Cd g n * (3 : ℝ) ^ (g * ((m : ℝ) - (k : ℝ))) *
             blockVecDot X (blockMatVecMul E X) := by
         linarith only [hcell2]
       refine le_trans hcell ?_

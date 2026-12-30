@@ -36,7 +36,7 @@ namespace SupportDetection
 variable {X : Type*} [TopologicalSpace X] {K L : Set X} {U V : Opens X}
 
 private abbrev E (X : Type*) [TopologicalSpace X] := Module.Dual ℚ (cochainComplex X)
-private abbrev inc (K : Set X) : C(K, X) := ⟨Subtype.val, continuous_subtype_val⟩
+private abbrev inc (K : Set X) : C(K, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 private def Carried (ℓ : E X) (K : Set X) : Prop :=
   ∀ a : cochainComplex X, cochainComplex.pull (inc K) a = 0 → ℓ a = 0
 
@@ -108,7 +108,7 @@ private lemma cut_mem (h : Carried ℓ K) (hK : IsCompact K)
   intro x hx
   obtain ⟨hx₁,hx₂⟩ := supp_mul _ _ hx
   have : (⟨x,hT hx₁⟩ : T) ∈ supp (cochainComplex.pull (inc T) (cochainComplex.pull (inc K) a)) := by
-    rw [supp_pull_of_open oT.isOpenMap_subtype_val]
+    rw [supp_pull_of_open oT.isOpenMap_subtypeVal]
     exact hx₂
   rwa [h0,supp_zero] at this
 

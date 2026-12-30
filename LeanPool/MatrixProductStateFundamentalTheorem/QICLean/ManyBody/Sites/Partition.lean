@@ -46,16 +46,16 @@ structure IsComplPartition (D : Finset V) (r : B → Finset V) (blk : {v // v �
   /-- Every block is disjoint from `D`. -/
   disjoint : ∀ b, Disjoint (r b) D
   /-- Every site outside `D` lies in its block. -/
-  mem : ∀ v, v.1 ∈ r (blk v)
+  mem : ∀ v, v.val ∈ r (blk v)
   /-- A site lies only in its own block. -/
-  eq_of_mem : ∀ v b, v.1 ∈ r b → blk v = b
+  eq_of_mem : ∀ v b, v.val ∈ r b → blk v = b
 
 variable {D : Finset V} {r : B → Finset V} {blk : {v // v ∉ D} → B}
 
 /-- The restriction of a configuration outside `D` to a block disjoint from `D`. -/
 def complRestrict (h : ∀ b, Disjoint (r b) D) (w : ComplConfig X D) (b : B) :
     RegionConfig X (r b) :=
-  fun v ↦ w ⟨v, Finset.disjoint_left.mp (h b) v.2⟩
+  fun v ↦ w ⟨v, Finset.disjoint_left.mp (h b) v.property⟩
 
 /-- Configurations outside `D` are families of configurations of the blocks. -/
 def complPartitionEquiv (h : IsComplPartition D r blk) :
@@ -73,7 +73,7 @@ def complPartitionEquiv (h : IsComplPartition D r blk) :
 /-- The configurations outside the empty region are the configurations. -/
 def complEmptyEquiv (X : V → Type*) : ComplConfig X ∅ ≃ Config X where
   toFun w v := w ⟨v, Finset.notMem_empty v⟩
-  invFun σ v := σ v.1
+  invFun σ v := σ v.val
   left_inv _ := rfl
   right_inv _ := rfl
 

@@ -48,7 +48,7 @@ lemma zero_r : (0 : Momentum).r = 0 := zero_coord _
   Subtype.ext (funext h)
 
 @[fun_prop] lemma continuous_coord (u : Plane) : Continuous (fun P : Momentum => P.coord u) :=
-  (continuous_apply u).comp continuous_subtype_val
+  (continuous_apply u).comp continuous_subtypeVal
 
 @[fun_prop] lemma continuous_s : Continuous s := continuous_coord _
 @[fun_prop] lemma continuous_r : Continuous r := continuous_coord _
@@ -61,7 +61,7 @@ lemma denseRange_of : DenseRange of := fun P => by
   apply closure_subtype.mpr
   change P.coord ∈ closure (coord '' range of)
   rw [← range_comp]
-  exact P.2
+  exact P.property
 
 lemma of_injective : Function.Injective of := by
   intro x y h

@@ -789,8 +789,9 @@ theorem norm_iteratedFDeriv_solution_le_polynomial {a b : ℝ} (hab : a ≤ b) (
     rate W (div_nonneg (by positivity) (zero_le_one.trans hS)) hW hdW
     _ hExp hS hK hw hslot m N hAj hxj hfj n hn v
   intro t z
-  rw [hreference t t.2]
-  exact d.energy_bound (p, t) hj (hlam t t.2) (hν t t.2) (hνerr t t.2) (herr t t.2) z
+  rw [hreference t t.property]
+  exact d.energy_bound (p, t) hj (hlam t t.property) (hν t t.property) (hνerr t t.property)
+    (herr t t.property) z
 
 end ParameterJets
 
@@ -926,8 +927,8 @@ theorem initialEnvelope_contDiffOn {a b : ℝ} (hab : a ≤ b)
       ∫ s in a..(midpoint : ℝ), rate (p, s) := by
     apply intervalIntegral.integral_congr
     intro s hs
-    rw [uIcc_of_le midpoint.2.1] at hs
-    have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans midpoint.2.2⟩
+    rw [uIcc_of_le midpoint.property.1] at hs
+    have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans midpoint.property.2⟩
     rw [ParametricODE.extend, projIcc_of_mem hab hs']
     exact SmoothPathFamily.pathFamily_apply rate p hslice ⟨s, hs'⟩
   change Real.exp (∫ s in (midpoint : ℝ)..a, rate (p, s)) =
@@ -1001,7 +1002,7 @@ theorem ambientSolution_contDiffOn {a b : ℝ} (hab : a ≤ b) (d : FrameData Q)
     (PiLp.proj 2 (fun _ : Fin 2 => ℝ) 0)).comp_contDiffOn hz
   have hz1 := (ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞)
     (PiLp.proj 2 (fun _ : Fin 2 => ℝ) 1)).comp_contDiffOn hz
-  have hs : MapsTo (fun q : Q => (q, (v : ℝ))) U (U ×ˢ V) := fun _ hq => ⟨hq, hI v.2⟩
+  have hs : MapsTo (fun q : Q => (q, (v : ℝ))) U (U ×ˢ V) := fun _ hq => ⟨hq, hI v.property⟩
   have hc : ContDiffOn ℝ ∞ (fun q : Q => (q, (v : ℝ))) U :=
     contDiffOn_id.prodMk contDiffOn_const
   have hr := hd.rho.comp hc hs

@@ -169,7 +169,7 @@ theorem lem_super.step3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (
     obtain ⟨V, hφV, hVc, hVQ⟩ := exists_open_between_compact_and_open hφc hφQ
     obtain ⟨hFj, hF, ht⟩ := hflux V hVc hVQ
     have hP := flux_pairing_limit (subset_closure.trans hVQ) hFj hF ht hφ hφc hφV
-    let ψ : C_c(Q, ℝ) := ⟨⟨fun x => φ x, hφ.continuous.comp continuous_subtype_val⟩,
+    let ψ : C_c(Q, ℝ) := ⟨⟨fun x => φ x, hφ.continuous.comp continuous_subtypeVal⟩,
       hasCompactSupport_comp_val hφc hφQ⟩
     have hvague := hm i ψ
     refine tendsto_nhds_unique hP (hvague.congr fun j => ?_)
@@ -199,7 +199,7 @@ theorem lem_super.step3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (
     refine Positive.measure_ext_of_smoothTests Q m.pos (ν + m.neg) inferInstance inferInstance
       (fun φ hφ hφc hφQ => ?_)
     have hi (ρ : Measure Q) [IsLocallyFiniteMeasure ρ] : Integrable (fun x : Q => φ x) ρ :=
-      (hφ.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+      (hφ.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
         (hasCompactSupport_comp_val hφc hφQ)
     have h1 := (hEquation φ hφ hφc hφQ).2
     have h2 := hνeq φ hφ hφc hφQ

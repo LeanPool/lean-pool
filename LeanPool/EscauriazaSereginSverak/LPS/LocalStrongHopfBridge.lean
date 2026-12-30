@@ -102,12 +102,12 @@ theorem lps_strong_solution_is_leray_hopf
     have h1 : (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 (T - t₀)),
         ‖u (z.1, t₀ + z.2)‖ₑ ^ (2 : ℝ)) < ⊤ := by
       have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (p := (2 : ℝ≥0∞))
-        (by norm_num) (by norm_num) hU2
+        (by norm_num) (by norm_num) hU2.eLpNorm_lt_top
       simpa using this
     have h2 : (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 (T - t₀)),
         ‖(fun i => Du (z.1, t₀ + z.2) i : Fin 3 → Vec3)‖ₑ ^ (2 : ℝ)) < ⊤ := by
       have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (p := (2 : ℝ≥0∞))
-        (by norm_num) (by norm_num) hDU2
+        (by norm_num) (by norm_num) hDU2.eLpNorm_lt_top
       simpa using this
     rw [lintegral_add_left' (hU2.aestronglyMeasurable.eNorm.pow_const _)]
     exact ENNReal.add_lt_top.2 ⟨h1, h2⟩

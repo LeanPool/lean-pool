@@ -89,7 +89,7 @@ theorem IsNullHomotopicOArc.image_homeo {X Y : Type*} [TopologicalSpace X] [Topo
   obtain ⟨c, -, ψ, -, h0, h1⟩ := hφ
   refine ⟨e c, mem_univ _, ⟨⟨fun p => e (ψ p), by fun_prop⟩, fun _ => mem_univ _, fun x => ?_,
     fun x => ?_⟩⟩
-  · change e (ψ (x, 0)) = e (φ x).1
+  · change e (ψ (x, 0)) = e (φ x).val
     rw [h0]
     rfl
   · change e (ψ (x, 1)) = e c
@@ -124,7 +124,7 @@ private theorem discBd_image_homeo {X Y : Type*} [TopologicalSpace X] [Topologic
   · rintro ⟨w, hw, rfl⟩
     rw [← GM19.image_bd (e.image Δ)] at hw
     obtain ⟨x, hx, rfl⟩ := hw
-    exact ⟨x.1, ⟨x, hx, rfl⟩, rfl⟩
+    exact ⟨x.val, ⟨x, hx, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     exact ⟨e.image Δ x, by
       rw [← GM19.image_bd (e.image Δ)]

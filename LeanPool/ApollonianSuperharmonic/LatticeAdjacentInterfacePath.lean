@@ -75,8 +75,8 @@ private theorem touching_path :
     · rcases hgood with ⟨_, _, hd, hp⟩
       exact ⟨hd, hp⟩
     · rcases hbad with hleft | hright
-      · exact (Finset.nonempty_iff_ne_empty.mp hU hleft.1).elim
-      · exact (Finset.nonempty_iff_ne_empty.mp hV hright.1).elim
+      · exact (Finset.ne_empty_iff_nonempty.symm.mp hU hleft.1).elim
+      · exact (Finset.ne_empty_iff_nonempty.symm.mp hV hright.1).elim
   rcases hdata with ⟨hd, hp⟩
   have hv_eq : FootprintVertices U ∩ FootprintVertices V =
       BoundaryFootprintVertices U ∩ BoundaryFootprintVertices V := by
@@ -617,8 +617,8 @@ theorem LatticeAdjacentInterfacePath :
   · intro C T T' h h' hadj
     rcases hadj with ⟨ho, ho', ⟨p, p', hp, hp', q, i, e, hq, hq0,
       hcent, _, _⟩⟩
-    have hT := band_of_odometer (C.1.1) T h ho
-    have hT' := band_of_odometer (C.1.1) T' h' ho'
+    have hT := band_of_odometer (C.val.val) T h ho
+    have hT' := band_of_odometer (C.val.val) T' h' ho'
     have hTq : BandPrototile (q 0) T := by simpa [hq0] using hT
     have hT'q : BandPrototile (q 0) T' := by simpa [hq0] using hT'
     have hs := ProperBandCurvatureStructure q hq
@@ -661,13 +661,13 @@ theorem LatticeAdjacentInterfacePath :
   · intro C0 Ci T0 Ti h0 hi hadj
     rcases hadj with ⟨ho0, hoi, ⟨p0, pi, hp0, hpi, q, i, s, hq,
       hq0, hqi, hcent, _, _⟩⟩
-    have hT0 := band_of_odometer (C0.1.1) T0 h0 ho0
-    have hTi := band_of_odometer (Ci.1.1) Ti hi hoi
+    have hT0 := band_of_odometer (C0.val.val) T0 h0 ho0
+    have hTi := band_of_odometer (Ci.val.val) Ti hi hoi
     have hT0q : BandPrototile (q 0) T0 := by simpa [hq0] using hT0
     have hTiq : BandPrototile (q i.succ) Ti := by simpa [hqi] using hTi
     have hrootPos := ProperBandCurvatureStructure q hq
     have hnonempty0 := positive_nonempty (q 0) T0 hT0q hrootPos.1
-    have hchildPos : 0 < (q i.succ).1 := by rw [hqi]; exact Ci.2
+    have hchildPos : 0 < (q i.succ).1 := by rw [hqi]; exact Ci.property
     have hnonemptyi := positive_nonempty (q i.succ) Ti hTiq hchildPos
     have hT2 : ∀ (D : CircleCoordinates) (X : ProtoTile),
         BandPrototile D X → QuarterTurnSymmetric X := LatticeInterfacePathGeometry.hT2

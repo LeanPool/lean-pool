@@ -59,8 +59,8 @@ private theorem upper_coordShift_add (a b : Vertex 1) (c : RCoord) :
   apply Prod.ext
   · rfl
   · apply Subtype.ext
-    change Sym2.map (fun x : Vertex 1 => x + b) (Sym2.map (fun x : Vertex 1 => x + a) c.2.1) =
-      Sym2.map (fun x : Vertex 1 => x + (a + b)) c.2.1
+    change Sym2.map (fun x : Vertex 1 => x + b) (Sym2.map (fun x : Vertex 1 => x + a) c.2.val) =
+      Sym2.map (fun x : Vertex 1 => x + (a + b)) c.2.val
     rw [Sym2.map_map]
     congr 1
     funext x
@@ -70,7 +70,7 @@ private theorem upper_coordShift_zero (c : RCoord) : coordShift 0 c = c := by
   apply Prod.ext
   · rfl
   · apply Subtype.ext
-    change Sym2.map (fun x : Vertex 1 => x + 0) c.2.1 = c.2.1
+    change Sym2.map (fun x : Vertex 1 => x + 0) c.2.val = c.2.val
     simp only [add_zero, Sym2.map_id', id]
 
 /-- Pulling a coordinate of the assignment back from sample `e` to sample `f` reads the latter's

@@ -272,8 +272,8 @@ theorem uniserial (hj : IsInjectiveHull jh) (hR : IsFGCRing R) (A B : Submodule 
   by_contra hcon
   push Not at hcon
   obtain ⟨hAB, hBA⟩ := hcon
-  obtain ⟨x, hxA, hxB⟩ := IsConcreteLE.not_le_iff_exists.mp hAB
-  obtain ⟨y, hyB, hyA⟩ := IsConcreteLE.not_le_iff_exists.mp hBA
+  obtain ⟨x, hxA, hxB⟩ := not_le_iff_exists_mem_notMem.mp hAB
+  obtain ⟨y, hyB, hyA⟩ := not_le_iff_exists_mem_notMem.mp hBA
   rcases span_singleton_total hj hR x y with h | h
   · exact hxB (h (Submodule.mem_span_singleton_self x) |> fun hm =>
       (Submodule.span_singleton_le_iff_mem _ _).mpr hyB hm)

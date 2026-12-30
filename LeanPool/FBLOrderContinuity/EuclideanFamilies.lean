@@ -231,7 +231,8 @@ theorem dual_euclidean_family {E : Type*} [NormedAddCommGroup E] [NormedSpace �
       (mul_le_of_le_one_right (Real.sqrt_nonneg _) hx))
   have hsqrt : Real.sqrt (∑ i, (φ i x) ^ 2) ≤ 1 := by
     nlinarith [Real.sq_sqrt hnonneg]
-  simpa [scalarPSum, Exponent.two, Real.sqrt_eq_rpow, sq_abs] using hsqrt
+  have htwo : Exponent.two.val = 2 := rfl
+  simpa [scalarPSum, htwo, Real.sqrt_eq_rpow, sq_abs] using hsqrt
 
 end EuclideanFamilies
 end FBLOrderContinuousLH

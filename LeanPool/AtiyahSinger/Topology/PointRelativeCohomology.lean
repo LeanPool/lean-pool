@@ -123,7 +123,7 @@ theorem pointRelativeCohomologyToReduced_bijective (x₀ : X) (n : ℕ) :
   have hir : i ≫ r = 𝟙 _ := by
     change (singularChainsFunctor R).map _ ≫ (singularChainsFunctor R).map _ = _
     rw [← Functor.map_comp]
-    have htop : TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ :
+    have htop : TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(({x₀} : Set X), X)) ≫
         TopCat.ofHom (ContinuousMap.const X
           (⟨x₀, Set.mem_singleton x₀⟩ : ({x₀} : Set X))) =

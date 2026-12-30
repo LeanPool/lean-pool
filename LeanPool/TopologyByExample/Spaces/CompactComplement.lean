@@ -265,7 +265,7 @@ theorem joinedIn_of_forall_ge {U : Set CompactComplement} {x : CompactComplement
       refine ContinuousAt.congr ?_ this
       exact continuous_ofReal.continuousAt.comp
         (continuousAt_const.add (continuousAt_inv₀ hs.ne'))
-  refine ⟨⟨⟨fun t ↦ g t, hg.comp continuous_subtype_val⟩, by simp [g], by simp [g]⟩,
+  refine ⟨⟨⟨fun t ↦ g t, hg.comp continuous_subtypeVal⟩, by simp [g], by simp [g]⟩,
     fun t ↦ ?_⟩
   change g t ∈ U
   by_cases ht : (t : ℝ) ≤ 0

@@ -48,9 +48,9 @@ theorem central_closure_disjoint_old_vertices {S : Type*} [TopologicalSpace S] [
   obtain ⟨e, rfl⟩ := hf
   apply disjoint_left.mpr
   intro x hx hxV
-  have hxE := central_closure_subset_old_edge hγ e.2.1
+  have hxE := central_closure_subset_old_edge hγ e.property.1
     (hcuts e).1 (hcuts e).2.1 (hcuts e).2.2 hx
-  exact (e.2.1.2.1 hxE).2 hxV
+  exact (e.property.1.2.1 hxE).2 hxV
 
 /-- Each linking edge has an old seam vertex as an end, in VII (4.6),
 page 226. -/
@@ -62,12 +62,12 @@ theorem linking_closure_meets_old_vertices {S : Type*} [TopologicalSpace S] [T2S
     (closure f ∩ J.V).Nonempty := by
   rcases hf with ⟨e, rfl⟩ | ⟨e, rfl⟩
   · have hs := (hcuts e).1
-    refine ⟨γ e.1 0, ?_, hγ.zero e.1 e.2.1⟩
-    rw [closure_image_Ioo_eq_Icc hγ e.2.1 hs.1 (.inr hs.2)]
+    refine ⟨γ e.val 0, ?_, hγ.zero e.val e.property.1⟩
+    rw [closure_image_Ioo_eq_Icc hγ e.property.1 hs.1 (.inr hs.2)]
     exact ⟨0, ⟨le_rfl, hs.1.le⟩, rfl⟩
   · have ht := (hcuts e).2.1
-    refine ⟨γ e.1 1, ?_, hγ.one e.1 e.2.1⟩
-    rw [closure_image_Ioo_eq_Icc hγ e.2.1 ht.2 (.inl ht.1)]
+    refine ⟨γ e.val 1, ?_, hγ.one e.val e.property.1⟩
+    rw [closure_image_Ioo_eq_Icc hγ e.property.1 ht.2 (.inl ht.1)]
     exact ⟨1, ⟨ht.2.le, le_rfl⟩, rfl⟩
 
 end GraphMinor.GM07

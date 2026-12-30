@@ -85,36 +85,36 @@ inductive Symbol where
 Here `Ψ = I(Ξ)`, `|Ξ| = -5/2-κ`, `|X₀|=2`, and `|Xᵢ|=1`. -/
 def homogeneity (κ : Kappa) : Symbol → ℝ
   | .one => 0
-  | .noise => -5 / 2 - κ.1
+  | .noise => -5 / 2 - κ.val
   | .x0 => 2
   | .x _ => 1
   | .xMul _ => 2
-  | .psi => -1 / 2 - κ.1
-  | .iPsi => 3 / 2 - κ.1
-  | .psiSq => -1 - 2 * κ.1
-  | .psiCube => -3 / 2 - 3 * κ.1
-  | .psiX _ => 1 / 2 - κ.1
-  | .psiSqX _ => -2 * κ.1
-  | .iPsiSq => 1 - 2 * κ.1
-  | .iPsiCube => 1 / 2 - 3 * κ.1
-  | .iPsiPsi => 1 - 2 * κ.1
-  | .iPsiPsiSq => 1 / 2 - 3 * κ.1
-  | .iPsiSqPsi => 1 / 2 - 3 * κ.1
-  | .iPsiSqPsiSq => -4 * κ.1
-  | .iPsiCubePsi => -4 * κ.1
-  | .iPsiCubePsiSq => -1 / 2 - 5 * κ.1
-  | .iPsiCubeSq => 1 - 6 * κ.1
+  | .psi => -1 / 2 - κ.val
+  | .iPsi => 3 / 2 - κ.val
+  | .psiSq => -1 - 2 * κ.val
+  | .psiCube => -3 / 2 - 3 * κ.val
+  | .psiX _ => 1 / 2 - κ.val
+  | .psiSqX _ => -2 * κ.val
+  | .iPsiSq => 1 - 2 * κ.val
+  | .iPsiCube => 1 / 2 - 3 * κ.val
+  | .iPsiPsi => 1 - 2 * κ.val
+  | .iPsiPsiSq => 1 / 2 - 3 * κ.val
+  | .iPsiSqPsi => 1 / 2 - 3 * κ.val
+  | .iPsiSqPsiSq => -4 * κ.val
+  | .iPsiCubePsi => -4 * κ.val
+  | .iPsiCubePsiSq => -1 / 2 - 5 * κ.val
+  | .iPsiCubeSq => 1 - 6 * κ.val
 
 /-- Hairer's fixed-point cutoff, chosen just above the required threshold. -/
-def gamma (κ : Kappa) : ℝ := 1 + 3 * κ.1
+def gamma (κ : Kappa) : ℝ := 1 + 3 * κ.val
 
-theorem kappa_pos (κ : Kappa) : 0 < κ.1 := κ.2.1
+theorem kappa_pos (κ : Kappa) : 0 < κ.val := κ.property.1
 
-theorem kappa_lt_kappa₀ (κ : Kappa) : κ.1 < kappa₀ := by
-  simpa [kappa₀] using κ.2.2
+theorem kappa_lt_kappa₀ (κ : Kappa) : κ.val < kappa₀ := by
+  simpa [kappa₀] using κ.property.2
 
-theorem gamma_lt_iPsi (κ : Kappa) : gamma κ < 3 / 2 - κ.1 := by
-  have hk₀ : κ.1 < 1 / 16 := kappa_lt_kappa₀ κ
+theorem gamma_lt_iPsi (κ : Kappa) : gamma κ < 3 / 2 - κ.val := by
+  have hk₀ : κ.val < 1 / 16 := kappa_lt_kappa₀ κ
   dsimp [gamma]
   linarith
 
@@ -186,8 +186,8 @@ theorem mem_fMinus_iff_isFMinus (τ : Symbol) : τ ∈ fMinus ↔ isFMinus τ :=
 
 theorem homogeneity_neg_iff_isFMinus (κ : Kappa) (τ : Symbol) :
     homogeneity κ τ < 0 ↔ isFMinus τ := by
-  have hk : 0 < κ.1 := kappa_pos κ
-  have hk₀ : κ.1 < 1 / 16 := kappa_lt_kappa₀ κ
+  have hk : 0 < κ.val := kappa_pos κ
+  have hk₀ : κ.val < 1 / 16 := kappa_lt_kappa₀ κ
   cases τ <;> simp [homogeneity, isFMinus]
   all_goals linarith
 

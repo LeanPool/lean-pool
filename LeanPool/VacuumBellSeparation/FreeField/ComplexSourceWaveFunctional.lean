@@ -25,20 +25,21 @@ open MeasureTheory Gaussian Gaussian.HilbertComplexification
 
 theorem integrable_complexSpatialFourier (f : SpatialTestFunction) (z : Fin 3 → ℂ) :
     Integrable (fun x : EuclideanSpace ℝ (Fin 3) =>
-      Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) * (f.1 x : ℂ)) := by
+      Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) * (f.val x : ℂ)) := by
   have hc : Continuous (fun x : EuclideanSpace ℝ (Fin 3) =>
       Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ))))) := by
     unfold spatialDot
     fun_prop
-  exact (hc.mul (Complex.continuous_ofReal.comp f.2.1.continuous)).integrable_of_hasCompactSupport
-    ((f.2.2.comp_left Complex.ofReal_zero).mul_left)
+  exact (hc.mul
+    (Complex.continuous_ofReal.comp f.property.1.continuous)).integrable_of_hasCompactSupport
+      ((f.property.2.comp_left Complex.ofReal_zero).mul_left)
 
 theorem complexSpatialFourier_add (f g : SpatialTestFunction) (z : Fin 3 → ℂ) :
     complexSpatialFourier (f + g) z = complexSpatialFourier f z + complexSpatialFourier g z := by
   unfold complexSpatialFourier
   change (∫ x : EuclideanSpace ℝ (Fin 3),
     Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) *
-      ((f.1 x + g.1 x : ℝ) : ℂ)) = _
+      ((f.val x + g.val x : ℝ) : ℂ)) = _
   simp only [Complex.ofReal_add, mul_add]
   exact integral_add (integrable_complexSpatialFourier f z) (integrable_complexSpatialFourier g z)
 
@@ -49,8 +50,8 @@ theorem complexSpatialFourier_smul (a : ℝ) (f : SpatialTestFunction) (z : Fin 
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
   change Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) *
-    ((a * f.1 x : ℝ) : ℂ) = a •
-      (Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) * (f.1 x : ℂ))
+    ((a * f.val x : ℝ) : ℂ) = a •
+      (Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) * (f.val x : ℂ))
   rw [Complex.real_smul, Complex.ofReal_mul]
   ring
 
@@ -80,7 +81,7 @@ theorem complexSourceTestWave_apply {m : ℝ} (hm : 0 < m)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (z : ComplexSpacetime)
     (x : ComplexSourceTestSpace hm U) :
     complexSourceTestWave hm U z x =
-      complexSourceWave x.re.1 z + Complex.I * complexSourceWave x.im.1 z := rfl
+      complexSourceWave x.re.val z + Complex.I * complexSourceWave x.im.val z := rfl
 
 theorem complexSourceTestInclusion_decompose {m : ℝ} (hm : 0 < m)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (x : ComplexSourceTestSpace hm U) :

@@ -64,12 +64,12 @@ theorem continuous_starMap {ρ : Circle → ℝ} (hρ : Continuous ρ) : Continu
     refine ContinuousOn.continuousAt ?_ hmem
     rw [continuousOn_iff_continuous_domRestrict]
     have heq : ({z : ℂ | z ≠ 0}).domRestrict (starMap ρ) = fun x : {z : ℂ // z ≠ 0} => (ρ
-      (unitOf x.1 x.2) : ℂ) * x.1 := by
+      (unitOf x.val x.property) : ℂ) * x.val := by
       funext x
-      change starMap ρ x.1 = _
-      simp only [starMap, dite_eq_right x.2]
+      change starMap ρ x.val = _
+      simp only [starMap, dite_eq_right x.property]
     rw [heq]
-    exact (Complex.continuous_ofReal.comp (hρ.comp continuous_unitOf)).mul continuous_subtype_val
+    exact (Complex.continuous_ofReal.comp (hρ.comp continuous_unitOf)).mul continuous_subtypeVal
 
 theorem starMap_form (ρ : Circle → ℝ) {z : ℂ} (hz : z ≠ 0) : starMap ρ z = ((ρ
   (unitOf z hz) * ‖z‖ : ℝ) : ℂ) * unitOf z hz := by

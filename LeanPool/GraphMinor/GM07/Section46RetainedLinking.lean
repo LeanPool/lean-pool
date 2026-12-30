@@ -36,7 +36,7 @@ theorem linking_edge_mem_forestSeamEdges {S : Type*} [TopologicalSpace S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hsmall : (G.V ∩ bd S).ncard < 2 * μ + w + 2)
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     {f : Set S} (hf : f ∈ linkingEdges G J μ w γ s t) :
@@ -44,13 +44,13 @@ theorem linking_edge_mem_forestSeamEdges {S : Type*} [TopologicalSpace S]
   have : T2Space S := hS.2.1
   have hcpos : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e :=
     fun e => ⟨(hcuts e).1, (hcuts e).2.1, (hcuts e).2.2.1⟩
-  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.1 := by
+  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.val := by
     intro e x hx
     rw [(hcuts e).2.2.2] at hx
     rcases hx with rfl | rfl
-    · exact (congrArg (fun A => γ e.1 (s e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (s e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨s e, (hcuts e).1, rfl⟩
-    · exact (congrArg (fun A => γ e.1 (t e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (t e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨t e, (hcuts e).2.1, rfl⟩
   have hnotcentral : f ∉ centralEdges G J μ w γ s t := by
     intro hc
@@ -60,18 +60,19 @@ theorem linking_edge_mem_forestSeamEdges {S : Type*} [TopologicalSpace S]
     rcases hf with ⟨e, rfl⟩ | ⟨e, rfl⟩
     · have hc := hcuts e
       have hm := long_edge_pieces_mem_J_plus hγ W hW hU hV e hc.1 hc.2.1 hc.2.2.1 hc.2.2.2
-      have hsub : γ e.1 '' Ioo 0 (s e) ⊆ e.1 := by
+      have hsub : γ e.val '' Ioo 0 (s e) ⊆ e.val := by
         rintro x ⟨u, hu, rfl⟩
-        exact (congrArg (fun A => γ e.1 u ∈ A) (hγ.image e.1 e.2.1)).mp
+        exact (congrArg (fun A => γ e.val u ∈ A) (hγ.image e.val e.property.1)).mp
           ⟨u, ⟨hu.1, hu.2.trans hc.1.2⟩, rfl⟩
-      exact ⟨hm.1, (longSeamEdge_disjoint_bd_of_ncard_lt hS N hJ hsmall e.2).mono_left hsub⟩
+      exact ⟨hm.1, (longSeamEdge_disjoint_bd_of_ncard_lt hS N hJ hsmall e.property).mono_left hsub⟩
     · have hc := hcuts e
       have hm := long_edge_pieces_mem_J_plus hγ W hW hU hV e hc.1 hc.2.1 hc.2.2.1 hc.2.2.2
-      have hsub : γ e.1 '' Ioo (t e) 1 ⊆ e.1 := by
+      have hsub : γ e.val '' Ioo (t e) 1 ⊆ e.val := by
         rintro x ⟨u, hu, rfl⟩
-        exact (congrArg (fun A => γ e.1 u ∈ A) (hγ.image e.1 e.2.1)).mp
+        exact (congrArg (fun A => γ e.val u ∈ A) (hγ.image e.val e.property.1)).mp
           ⟨u, ⟨hc.2.1.1.trans hu.1, hu.2⟩, rfl⟩
-      exact ⟨hm.2.2, (longSeamEdge_disjoint_bd_of_ncard_lt hS N hJ hsmall e.2).mono_left hsub⟩
+      exact ⟨hm.2.2, (longSeamEdge_disjoint_bd_of_ncard_lt hS N hJ hsmall e.property).mono_left
+          hsub⟩
   refine ⟨hnew.1, hnotcentral, ?_⟩
   intro hsub
   obtain ⟨x, hx⟩ := hnew.1.1

@@ -210,7 +210,7 @@ theorem integral_mul_hP'_sq_le : ∫ t in (0 : ℝ)..2, t * hP' t ^ 2 ≤ 19.5 :
     (hc.intervalIntegrable _ _)]
   have he1 : Real.exp 1 ≤ 2.7182818286 := Real.exp_one_lt_d9.le
   have he3 : Real.exp 3 ≤ 20.1 := by
-    have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this]; calc Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 := by gcongr
       _ ≤ 20.1 := by norm_num
   have h1 := integral_mul_hP'_sq_le_piece (a := 0) (b := 1) (c := Real.exp 1) (by norm_num) le_rfl

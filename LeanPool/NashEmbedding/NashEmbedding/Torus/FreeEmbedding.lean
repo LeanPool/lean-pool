@@ -50,8 +50,8 @@ abbrev FreeIdx (n : ℕ) :=
 def freeEmb₀ (n : ℕ) (x : Fin n → ℝ) : FreeIdx n → ℝ
   | Sum.inl i => Real.cos (x i)
   | Sum.inr (Sum.inl i) => Real.sin (x i)
-  | Sum.inr (Sum.inr (Sum.inl p)) => Real.cos (x p.1.1 + x p.1.2)
-  | Sum.inr (Sum.inr (Sum.inr p)) => Real.sin (x p.1.1 + x p.1.2)
+  | Sum.inr (Sum.inr (Sum.inl p)) => Real.cos (x p.val.1 + x p.val.2)
+  | Sum.inr (Sum.inr (Sum.inr p)) => Real.sin (x p.val.1 + x p.val.2)
 
 /-- The dimension `N = |FreeIdx n|`. -/
 def freeDim (n : ℕ) : ℕ := Fintype.card (FreeIdx n)
@@ -66,9 +66,9 @@ lemma freeEmb₀_contDiff (n : ℕ) (k : FreeIdx n) : ContDiff ℝ ∞ (fun x =>
   · exact Real.contDiff_cos.comp (contDiff_apply ℝ (fun _ => ℝ) i)
   · exact Real.contDiff_sin.comp (contDiff_apply ℝ (fun _ => ℝ) i)
   · exact Real.contDiff_cos.comp
-      ((contDiff_apply ℝ (fun _ => ℝ) p.1.1).add (contDiff_apply ℝ (fun _ => ℝ) p.1.2))
+      ((contDiff_apply ℝ (fun _ => ℝ) p.val.1).add (contDiff_apply ℝ (fun _ => ℝ) p.val.2))
   · exact Real.contDiff_sin.comp
-      ((contDiff_apply ℝ (fun _ => ℝ) p.1.1).add (contDiff_apply ℝ (fun _ => ℝ) p.1.2))
+      ((contDiff_apply ℝ (fun _ => ℝ) p.val.1).add (contDiff_apply ℝ (fun _ => ℝ) p.val.2))
 
 /-- Each component of `freeEmb₀` is `2πℤⁿ`-periodic. -/
 lemma freeEmb₀_periodic (n : ℕ) (k : FreeIdx n) : IsPeriodic2Pi (fun x => freeEmb₀ n x k) := by
@@ -79,12 +79,16 @@ lemma freeEmb₀_periodic (n : ℕ) (k : FreeIdx n) : IsPeriodic2Pi (fun x => fr
   · simp only [freeEmb₀, hshift]; exact Real.cos_add_int_mul_two_pi _ _
   · simp only [freeEmb₀, hshift]; exact Real.sin_add_int_mul_two_pi _ _
   · simp only [freeEmb₀, hshift]
-    rw [show x p.1.1 + (m p.1.1 : ℝ) * (2 * Real.pi) + (x p.1.2 + (m p.1.2 : ℝ) * (2 * Real.pi))
-        = (x p.1.1 + x p.1.2) + ((m p.1.1 + m p.1.2 : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring]
+    rw [show x p.val.1 + (m p.val.1 : ℝ) * (2 * Real.pi) + (x p.val.2 + (m p.val.2 : ℝ) *
+        (2 * Real.pi))
+        = (x p.val.1 + x p.val.2) + ((m p.val.1 + m p.val.2 : ℤ) : ℝ) * (2 * Real.pi) by
+            push_cast; ring]
     exact Real.cos_add_int_mul_two_pi _ _
   · simp only [freeEmb₀, hshift]
-    rw [show x p.1.1 + (m p.1.1 : ℝ) * (2 * Real.pi) + (x p.1.2 + (m p.1.2 : ℝ) * (2 * Real.pi))
-        = (x p.1.1 + x p.1.2) + ((m p.1.1 + m p.1.2 : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring]
+    rw [show x p.val.1 + (m p.val.1 : ℝ) * (2 * Real.pi) + (x p.val.2 + (m p.val.2 : ℝ) *
+        (2 * Real.pi))
+        = (x p.val.1 + x p.val.2) + ((m p.val.1 + m p.val.2 : ℤ) : ℝ) * (2 * Real.pi) by
+            push_cast; ring]
     exact Real.sin_add_int_mul_two_pi _ _
 
 theorem freeEmb_smoothPeriodic (n : ℕ) : SmoothPeriodic (freeEmb n) := by
@@ -196,17 +200,19 @@ lemma pderiv_freeEmb₀ (n : ℕ) (a : Fin n) (x : Fin n → ℝ) :
       | Sum.inl i => -(if a = i then 1 else 0) * Real.sin (x i)
       | Sum.inr (Sum.inl i) => (if a = i then 1 else 0) * Real.cos (x i)
       | Sum.inr (Sum.inr (Sum.inl p)) =>
-          -((if a = p.1.1 then 1 else 0) + (if a = p.1.2 then 1 else 0)) * Real.sin (x p.1.1 + x
-              p.1.2)
+          -((if a = p.val.1 then 1 else 0) + (if a = p.val.2 then 1 else 0)) * Real.sin (x p.val.1 +
+              x
+              p.val.2)
       | Sum.inr (Sum.inr (Sum.inr p)) =>
-          ((if a = p.1.1 then 1 else 0) + (if a = p.1.2 then 1 else 0)) * Real.cos (x p.1.1 + x
-              p.1.2) := by
+          ((if a = p.val.1 then 1 else 0) + (if a = p.val.2 then 1 else 0)) * Real.cos (x p.val.1 +
+              x
+              p.val.2) := by
   funext k
   rcases k with i | i | p | p
   · exact pderiv_cos_coord a i x
   · exact pderiv_sin_coord a i x
-  · exact pderiv_cos_coord_add a p.1.1 p.1.2 x
-  · exact pderiv_sin_coord_add a p.1.1 p.1.2 x
+  · exact pderiv_cos_coord_add a p.val.1 p.val.2 x
+  · exact pderiv_sin_coord_add a p.val.1 p.val.2 x
 
 /-- Second partials of the components. -/
 lemma pderiv_pderiv_freeEmb₀ (n : ℕ) (a b : Fin n) (x : Fin n → ℝ) :
@@ -215,13 +221,15 @@ lemma pderiv_pderiv_freeEmb₀ (n : ℕ) (a b : Fin n) (x : Fin n → ℝ) :
       | Sum.inl i => -(if a = i then 1 else 0) * (if b = i then 1 else 0) * Real.cos (x i)
       | Sum.inr (Sum.inl i) => -(if a = i then 1 else 0) * (if b = i then 1 else 0) * Real.sin (x i)
       | Sum.inr (Sum.inr (Sum.inl p)) =>
-          -((if a = p.1.1 then 1 else 0) + (if a = p.1.2 then 1 else 0))
-            * ((if b = p.1.1 then 1 else 0) + (if b = p.1.2 then 1 else 0)) * Real.cos (x p.1.1
-                + x p.1.2)
+          -((if a = p.val.1 then 1 else 0) + (if a = p.val.2 then 1 else 0))
+            * ((if b = p.val.1 then 1 else 0) + (if b = p.val.2 then 1 else 0)) *
+                Real.cos (x p.val.1
+                + x p.val.2)
       | Sum.inr (Sum.inr (Sum.inr p)) =>
-          -((if a = p.1.1 then 1 else 0) + (if a = p.1.2 then 1 else 0))
-            * ((if b = p.1.1 then 1 else 0) + (if b = p.1.2 then 1 else 0)) * Real.sin (x p.1.1
-                + x p.1.2) := by
+          -((if a = p.val.1 then 1 else 0) + (if a = p.val.2 then 1 else 0))
+            * ((if b = p.val.1 then 1 else 0) + (if b = p.val.2 then 1 else 0)) *
+                Real.sin (x p.val.1
+                + x p.val.2) := by
   funext k
   rcases k with i | i | p | p
   · have h : pderiv b (fun y : Fin n → ℝ => Real.cos (y i))
@@ -236,19 +244,19 @@ lemma pderiv_pderiv_freeEmb₀ (n : ℕ) (a b : Fin n) (x : Fin n → ℝ) :
     change pderiv a (pderiv b (fun y : Fin n → ℝ => Real.sin (y i))) x = _
     rw [h, pderiv_const_mul _ (hasFDerivAt_cos_coord i x) a, pderiv_cos_coord]
     ring
-  · have h : pderiv b (fun y : Fin n → ℝ => Real.cos (y p.1.1 + y p.1.2))
-        = fun y => -((if b = p.1.1 then 1 else 0) + (if b = p.1.2 then 1 else 0))
-            * Real.sin (y p.1.1 + y p.1.2) :=
-      funext fun y => pderiv_cos_coord_add b p.1.1 p.1.2 y
-    change pderiv a (pderiv b (fun y : Fin n → ℝ => Real.cos (y p.1.1 + y p.1.2))) x = _
-    rw [h, pderiv_const_mul _ (hasFDerivAt_sin_coord_add p.1.1 p.1.2 x) a, pderiv_sin_coord_add]
+  · have h : pderiv b (fun y : Fin n → ℝ => Real.cos (y p.val.1 + y p.val.2))
+        = fun y => -((if b = p.val.1 then 1 else 0) + (if b = p.val.2 then 1 else 0))
+            * Real.sin (y p.val.1 + y p.val.2) :=
+      funext fun y => pderiv_cos_coord_add b p.val.1 p.val.2 y
+    change pderiv a (pderiv b (fun y : Fin n → ℝ => Real.cos (y p.val.1 + y p.val.2))) x = _
+    rw [h, pderiv_const_mul _ (hasFDerivAt_sin_coord_add p.val.1 p.val.2 x) a, pderiv_sin_coord_add]
     ring
-  · have h : pderiv b (fun y : Fin n → ℝ => Real.sin (y p.1.1 + y p.1.2))
-        = fun y => ((if b = p.1.1 then 1 else 0) + (if b = p.1.2 then 1 else 0))
-            * Real.cos (y p.1.1 + y p.1.2) :=
-      funext fun y => pderiv_sin_coord_add b p.1.1 p.1.2 y
-    change pderiv a (pderiv b (fun y : Fin n → ℝ => Real.sin (y p.1.1 + y p.1.2))) x = _
-    rw [h, pderiv_const_mul _ (hasFDerivAt_cos_coord_add p.1.1 p.1.2 x) a, pderiv_cos_coord_add]
+  · have h : pderiv b (fun y : Fin n → ℝ => Real.sin (y p.val.1 + y p.val.2))
+        = fun y => ((if b = p.val.1 then 1 else 0) + (if b = p.val.2 then 1 else 0))
+            * Real.cos (y p.val.1 + y p.val.2) :=
+      funext fun y => pderiv_sin_coord_add b p.val.1 p.val.2 y
+    change pderiv a (pderiv b (fun y : Fin n → ℝ => Real.sin (y p.val.1 + y p.val.2))) x = _
+    rw [h, pderiv_const_mul _ (hasFDerivAt_cos_coord_add p.val.1 p.val.2 x) a, pderiv_cos_coord_add]
     ring
 
 /-! ### The individual components -/
@@ -300,13 +308,13 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
     LinearIndependent ℝ (fun k : FrameIdx n =>
       match k with
       | Sum.inl a => fun i => pderiv a (fun y => freeEmb₀ n y i) x
-      | Sum.inr pq => fun i => pderiv pq.1.1 (pderiv pq.1.2 (fun y => freeEmb₀ n y i)) x) := by
+      | Sum.inr pq => fun i => pderiv pq.val.1 (pderiv pq.val.2 (fun y => freeEmb₀ n y i)) x) := by
   rw [Fintype.linearIndependent_iff]
   intro c hc
   have key : ∀ m : FreeIdx n,
       (∑ a : Fin n, c (Sum.inl a) * pderiv a (fun y => freeEmb₀ n y m) x)
         + ∑ pq : {pq : Fin n × Fin n // pq.1 ≤ pq.2},
-            c (Sum.inr pq) * pderiv pq.1.1 (pderiv pq.1.2 (fun y => freeEmb₀ n y m)) x = 0 := by
+            c (Sum.inr pq) * pderiv pq.val.1 (pderiv pq.val.2 (fun y => freeEmb₀ n y m)) x = 0 := by
     intro m
     have h := congrFun hc m
     simpa [Fintype.sum_sum_type, Finset.sum_apply, smul_eq_mul] using h
@@ -329,15 +337,15 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
         simp [hterm]
       have e2 : (∑ pq : {pq : Fin n × Fin n // pq.1 ≤ pq.2},
             c (Sum.inr pq)
-              * pderiv pq.1.1 (pderiv pq.1.2 (fun y => freeEmb₀ n y (Sum.inl i))) x)
+              * pderiv pq.val.1 (pderiv pq.val.2 (fun y => freeEmb₀ n y (Sum.inl i))) x)
           = -(c (Sum.inr ⟨(i, i), le_rfl⟩) * Real.cos (x i)) := by
         rw [Finset.sum_eq_single (⟨(i, i), le_rfl⟩ :
             {pq : Fin n × Fin n // pq.1 ≤ pq.2})]
         · rw [pderiv_pderiv_freeEmb₀_cos]; simp
         · intro pq _ hne
           rw [pderiv_pderiv_freeEmb₀_cos]
-          by_cases hp : pq.1.1 = i
-          · by_cases hq : pq.1.2 = i
+          by_cases hp : pq.val.1 = i
+          · by_cases hq : pq.val.2 = i
             · exact absurd (Subtype.ext (Prod.ext hp hq)) hne
             · simp [hq]
           · simp [hp]
@@ -360,7 +368,7 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
         simp [hterm]
       have e2 : (∑ pq : {pq : Fin n × Fin n // pq.1 ≤ pq.2},
             c (Sum.inr pq)
-              * pderiv pq.1.1 (pderiv pq.1.2
+              * pderiv pq.val.1 (pderiv pq.val.2
                   (fun y => freeEmb₀ n y (Sum.inr (Sum.inl i)))) x)
           = -(c (Sum.inr ⟨(i, i), le_rfl⟩) * Real.sin (x i)) := by
         rw [Finset.sum_eq_single (⟨(i, i), le_rfl⟩ :
@@ -368,8 +376,8 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
         · rw [pderiv_pderiv_freeEmb₀_sin]; simp
         · intro pq _ hne
           rw [pderiv_pderiv_freeEmb₀_sin]
-          by_cases hp : pq.1.1 = i
-          · by_cases hq : pq.1.2 = i
+          by_cases hp : pq.val.1 = i
+          · by_cases hq : pq.val.2 = i
             · exact absurd (Subtype.ext (Prod.ext hp hq)) hne
             · simp [hq]
           · simp [hp]
@@ -393,7 +401,7 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
           = -((if a = j then 1 else 0) + (if a = k then 1 else 0))
               * ((if b = j then 1 else 0) + (if b = k then 1 else 0)) * C) →
         (∑ pq : {pq : Fin n × Fin n // pq.1 ≤ pq.2},
-            c (Sum.inr pq) * pderiv pq.1.1 (pderiv pq.1.2 (fun y => freeEmb₀ n y m)) x)
+            c (Sum.inr pq) * pderiv pq.val.1 (pderiv pq.val.2 (fun y => freeEmb₀ n y m)) x)
           = -(c (Sum.inr ⟨(j, k), hjk.le⟩) * C) := by
       intro m C hform
       rw [Finset.sum_eq_single (⟨(j, k), hjk.le⟩ : {pq : Fin n × Fin n // pq.1 ≤ pq.2})]
@@ -401,19 +409,19 @@ theorem freeEmb₀_linearIndependent (n : ℕ) (x : Fin n → ℝ) :
         simp [hjne, hjne.symm]
       · intro pq _ hne
         rw [hform]
-        by_cases hp : pq.1.1 = j
-        · by_cases hq : pq.1.2 = j
+        by_cases hp : pq.val.1 = j
+        · by_cases hq : pq.val.2 = j
           · have hpq : pq = ⟨(j, j), le_rfl⟩ := Subtype.ext (Prod.ext hp hq)
             rw [hpq, (hdiag j).2]; ring
-          · by_cases hq' : pq.1.2 = k
+          · by_cases hq' : pq.val.2 = k
             · exact absurd (Subtype.ext (Prod.ext hp hq') : pq = ⟨(j, k), hjk.le⟩) hne
             · simp [hq, hq']
-        · by_cases hp' : pq.1.1 = k
-          · by_cases hq : pq.1.2 = k
+        · by_cases hp' : pq.val.1 = k
+          · by_cases hq : pq.val.2 = k
             · have hpq : pq = ⟨(k, k), le_rfl⟩ := Subtype.ext (Prod.ext hp' hq)
               rw [hpq, (hdiag k).2]; ring
-            · by_cases hq' : pq.1.2 = j
-              · have hle := pq.2
+            · by_cases hq' : pq.val.2 = j
+              · have hle := pq.property
                 rw [hp', hq'] at hle
                 exact absurd hle (not_le.mpr hjk)
               · simp [hq, hq']
@@ -489,10 +497,10 @@ theorem freeEmb_isFree (n : ℕ) : IsFree (freeEmb n) := by
     rw [pderiv_freeEmb_apply]
     exact congrArg (fun j => g (Sum.inl a) * pderiv a (fun y => freeEmb₀ n y j) x)
       (e.symm_apply_apply m).symm
-  · change _ = g (Sum.inr pq) * pderiv pq.1.1 (pderiv pq.1.2 (freeEmb n)) x _
+  · change _ = g (Sum.inr pq) * pderiv pq.val.1 (pderiv pq.val.2 (freeEmb n)) x _
     rw [pderiv_pderiv_freeEmb_apply]
     exact congrArg (fun j => g (Sum.inr pq) *
-      pderiv pq.1.1 (pderiv pq.1.2 (fun y => freeEmb₀ n y j)) x)
+      pderiv pq.val.1 (pderiv pq.val.2 (fun y => freeEmb₀ n y j)) x)
       (e.symm_apply_apply m).symm
 
 end NashEmbedding

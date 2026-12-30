@@ -85,7 +85,7 @@ theorem step_second_moment_of_ae {n₁ n : ℕ} {t₀ : ℝ} (hR : StepRegime d 
       have hmem : F ω ∈ A' := by
         intro q _
         have hq : ((q : ℝ≥0) : ℝ) ∈ Set.Icc (0 : ℝ) h :=
-          ⟨NNReal.coe_nonneg _, by rw [← hTc]; exact_mod_cast q.2.2⟩
+          ⟨NNReal.coe_nonneg _, by rw [← hTc]; exact_mod_cast q.property.2⟩
         have := (le_iSup (fun r : Set.Icc (0 : ℝ) h =>
           ENNReal.ofReal ‖regenWalk (fun k => copyEnv (N ω) k) (r : ℝ)‖) ⟨_, hq⟩).trans hω
         exact (ENNReal.ofReal_le_ofReal_iff hK).1 this
@@ -96,51 +96,51 @@ theorem step_second_moment_of_ae {n₁ n : ℕ} {t₀ : ℝ} (hR : StepRegime d 
     · rw [Set.indicator_of_notMem hω]; exact zero_le
   refine hstep1.trans ?_
   -- Step 2: transfer to Q
-  have hmeasfst : Measurable (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1) :=
-    measurable_subtype_coe.comp measurable_fst
-  have hstep2 : ∫⁻ ω, G (F ω) ∂P = ∫⁻ p, G p.1.1 ∂Q := by
+  have hmeasfst : Measurable (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val) :=
+    measurable_subtypeVal.comp measurable_fst
+  have hstep2 : ∫⁻ ω, G (F ω) ∂P = ∫⁻ p, G p.1.val ∂Q := by
     calc ∫⁻ ω, G (F ω) ∂P = ∫⁻ x, G x ∂(P.map F) := (lintegral_map' hGm.aemeasurable hFae).symm
-      _ = ∫⁻ x, G x ∂(Q.map (fun p => p.1.1)) := by rw [hQmap]
-      _ = ∫⁻ p, G p.1.1 ∂Q := lintegral_map hGm hmeasfst
+      _ = ∫⁻ x, G x ∂(Q.map (fun p => p.1.val)) := by rw [hQmap]
+      _ = ∫⁻ p, G p.1.val ∂Q := lintegral_map hGm hmeasfst
   rw [hstep2]
   -- Step 3: pointwise bound on Q
   let Fl : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) := {p | ENNReal.ofReal ε ≤
     ⨆ t : Set.Icc (0 : ℝ≥0) T,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖}
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖}
   have hσ0 : 0 ≤ σ := by linarith
-  have hpt : ∀ p : WalkPath d T × C(ℝ≥0, Fin d → ℝ), G p.1.1 ≤
+  have hpt : ∀ p : WalkPath d T × C(ℝ≥0, Fin d → ℝ), G p.1.val ≤
       ENNReal.ofReal (2 * σ ^ 2) * ENNReal.ofReal (‖p.2 T‖ ^ 2) +
         (ENNReal.ofReal (2 * ε ^ 2) + Fl.indicator (fun _ => ENNReal.ofReal (K ^ 2)) p) := by
     intro p
     by_cases hp : p ∈ Fl
     · rw [Set.indicator_of_mem hp]
       refine le_trans ?_ (le_add_of_le_right (le_add_of_le_right le_rfl))
-      by_cases hA : p.1.1 ∈ A'
+      by_cases hA : p.1.val ∈ A'
       · simp only [G, Set.indicator_of_mem hA]
         refine ENNReal.ofReal_le_ofReal ?_
         have := hA (walkTop T) (walkTop_mem T)
-        have h0 := norm_nonneg (p.1.1 (walkTop T))
+        have h0 := norm_nonneg (p.1.val (walkTop T))
         nlinarith
       · simp only [G, Set.indicator_of_notMem hA]; exact zero_le
     · rw [Set.indicator_of_notMem hp, add_zero]
       refine (Set.indicator_le_self _ _ _).trans ?_
       have hlt : ¬ ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖ := hp
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖ := hp
       rw [not_le] at hlt
       have h3 := (le_iSup (fun t : Set.Icc (0 : ℝ≥0) T =>
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖)
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖)
           (walkTop T)).trans_lt hlt
-      have h4 : ‖(fun i => ((p.1.1 (walkTop T) i : ℤ) : ℝ)) - σ • p.2 T‖ < ε :=
+      have h4 : ‖(fun i => ((p.1.val (walkTop T) i : ℤ) : ℝ)) - σ • p.2 T‖ < ε :=
         (ENNReal.ofReal_lt_ofReal_iff hε0).1 h3
-      have h5 : ‖p.1.1 (walkTop T)‖ ≤ σ * ‖p.2 T‖ + ε := by
+      have h5 : ‖p.1.val (walkTop T)‖ ≤ σ * ‖p.2 T‖ + ε := by
         rw [← norm_intCast_pi]
-        have := norm_le_norm_add_norm_sub' (fun i => ((p.1.1 (walkTop T) i : ℤ) : ℝ)) (σ • p.2 T)
+        have := norm_le_norm_add_norm_sub' (fun i => ((p.1.val (walkTop T) i : ℤ) : ℝ)) (σ • p.2 T)
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hσ0] at this
         linarith
       rw [← ENNReal.ofReal_mul (by positivity),
         ← ENNReal.ofReal_add (by positivity) (by positivity)]
       refine ENNReal.ofReal_le_ofReal ?_
-      have h0 := norm_nonneg (p.1.1 (walkTop T))
+      have h0 := norm_nonneg (p.1.val (walkTop T))
       have h6 := norm_nonneg (p.2 T)
       nlinarith [sq_nonneg (σ * ‖p.2 T‖ - ε)]
   -- Step 4: integrate
@@ -161,7 +161,7 @@ theorem step_second_moment_of_ae {n₁ n : ℕ} {t₀ : ℝ} (hR : StepRegime d 
   have hint3 : ∫⁻ p, Fl.indicator (fun _ => ENNReal.ofReal (K ^ 2)) p ∂Q ≤
       ENNReal.ofReal (K ^ 2) * ENNReal.ofReal η :=
     (lintegral_indicator_const_le _ _).trans (by gcongr)
-  calc ∫⁻ p, G p.1.1 ∂Q
+  calc ∫⁻ p, G p.1.val ∂Q
       ≤ ∫⁻ p : WalkPath d T × C(ℝ≥0, Fin d → ℝ),
         (ENNReal.ofReal (2 * σ ^ 2) * ENNReal.ofReal (‖p.2 T‖ ^ 2) +
         (ENNReal.ofReal (2 * ε ^ 2) + Fl.indicator (fun _ => ENNReal.ofReal (K ^ 2)) p)) ∂Q :=

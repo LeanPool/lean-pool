@@ -37,7 +37,7 @@ noncomputable def treeInt : TTree → (TTree.Path → ℝ) → ℝ → ℂ
 
 /-- The phase `∏_{p} e^{πiβ_p τ_p}` of node times. -/
 noncomputable def treePhase (T : TTree) (β : TTree.Path → ℝ) (τ : TB T → ℝ) : ℂ :=
-  ∏ p : TB T, cexp (π * I * (β p.1 * τ p))
+  ∏ p : TB T, cexp (π * I * (β p.val * τ p))
 
 /-- The time of the root and the times of the three subtrees of a node tree. -/
 def tRoot {l m r : TTree} (τ : TB (.node l m r) → ℝ) : ℝ := τ ((tbNodeEquiv l m r).symm (.inl ()))

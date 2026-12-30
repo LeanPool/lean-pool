@@ -613,9 +613,6 @@ private theorem yesLanguage_iff_original (bits : List Bool) :
     yesLanguage bits ↔
       integerTargetGapCVP400Promise.yes
           bits := by
-  simp only [yesLanguage, hasIntegerTarget, gapYES400, wellFormed,
-    integerTargetGapCVP400Promise, HasIntegerTarget,
-    GapCVP.gapYES400, GapCVP.gapCVPWellFormed]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginal_ofOriginal).exists]
@@ -627,9 +624,6 @@ private theorem noLanguage_iff_original (bits : List Bool) :
     noLanguage bits ↔
       integerTargetGapCVP400Promise.no
           bits := by
-  simp only [noLanguage, hasIntegerTarget, gapNO400, wellFormed,
-    integerTargetGapCVP400Promise, HasIntegerTarget,
-    GapCVP.gapNO400, GapCVP.gapCVPWellFormed]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginal_ofOriginal).exists]
@@ -640,8 +634,6 @@ private theorem noLanguage_iff_original (bits : List Bool) :
 private theorem binaryNearestCodeword_yes_iff_original (bits : List Bool) :
     binaryNearestCodewordPromise.yes bits ↔
       GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise.yes bits := by
-  simp only [binaryNearestCodewordPromise,
-    GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginalNearest_ofOriginalNearest).exists]
@@ -653,8 +645,6 @@ private theorem binaryNearestCodeword_yes_iff_original (bits : List Bool) :
 private theorem binaryNearestCodeword_no_iff_original (bits : List Bool) :
     binaryNearestCodewordPromise.no bits ↔
       GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise.no bits := by
-  simp only [binaryNearestCodewordPromise,
-    GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginalNearest_ofOriginalNearest).exists]
@@ -666,8 +656,6 @@ private theorem binaryNearestCodeword_no_iff_original (bits : List Bool) :
 private theorem binarySyndromeDecoding_yes_iff_original (bits : List Bool) :
     binarySyndromeDecodingPromise.yes bits ↔
       GapCVP.Factor400BinaryDecodingPromiseHardness.binarySyndromeDecodingPromise.yes bits := by
-  simp only [binarySyndromeDecodingPromise,
-    GapCVP.Factor400BinaryDecodingPromiseHardness.binarySyndromeDecodingPromise]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginalSyndrome_ofOriginalSyndrome).exists]
@@ -679,8 +667,6 @@ private theorem binarySyndromeDecoding_yes_iff_original (bits : List Bool) :
 private theorem binarySyndromeDecoding_no_iff_original (bits : List Bool) :
     binarySyndromeDecodingPromise.no bits ↔
       GapCVP.Factor400BinaryDecodingPromiseHardness.binarySyndromeDecodingPromise.no bits := by
-  simp only [binarySyndromeDecodingPromise,
-    GapCVP.Factor400BinaryDecodingPromiseHardness.binarySyndromeDecodingPromise]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginalSyndrome_ofOriginalSyndrome).exists]
@@ -693,9 +679,6 @@ private theorem finiteP_yes_iff_original (p : ℚ) (hp : 1 ≤ p)
     (bits : List Bool) :
     (finitePGapCVPPromise p hp).yes bits ↔
       (GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise p hp).yes bits := by
-  simp only [finitePGapCVPPromise, wellFormed,
-    GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise,
-    GapCVP.gapCVPWellFormed]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginal_ofOriginal).exists]
@@ -707,9 +690,6 @@ private theorem finiteP_no_iff_original (p : ℚ) (hp : 1 ≤ p)
     (bits : List Bool) :
     (finitePGapCVPPromise p hp).no bits ↔
       (GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise p hp).no bits := by
-  simp only [finitePGapCVPPromise, wellFormed,
-    GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise,
-    GapCVP.gapCVPWellFormed]
   apply classicalDecide_congr
   change (∃ _, _) ↔ ∃ _, _
   rw [(Function.RightInverse.surjective toOriginal_ofOriginal).exists]

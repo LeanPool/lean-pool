@@ -94,9 +94,9 @@ lemma measurable_zBase : Measurable fun xy : Rand × Rand => zBase xy.1 xy.2 := 
   classical
   -- `zBase` is piecewise defined using comparisons against constants and projections.
   have mx : Measurable fun xy : Rand × Rand => (xy.1 : ℝ) := by
-    exact measurable_subtype_coe.comp measurable_fst
+    exact measurable_subtypeVal.comp measurable_fst
   have my : Measurable fun xy : Rand × Rand => (xy.2 : ℝ) := by
-    exact measurable_subtype_coe.comp measurable_snd
+    exact measurable_subtypeVal.comp measurable_snd
   have mxy : Measurable fun xy : Rand × Rand => ((xy.1 : ℝ), (xy.2 : ℝ)) := mx.prodMk my
   let leSet : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ≤ p.2}
   have hxy_le : MeasurableSet {xy : Rand × Rand | ((xy.1 : ℝ), (xy.2 : ℝ)) ∈ leSet} := by
@@ -120,9 +120,9 @@ lemma measurable_zBase : Measurable fun xy : Rand × Rand => zBase xy.1 xy.2 := 
 lemma measurable_z0 : Measurable fun xy : Rand × Rand => z0 xy.1 xy.2 := by
   classical
   have mx : Measurable fun xy : Rand × Rand => (xy.1 : ℝ) := by
-    exact measurable_subtype_coe.comp measurable_fst
+    exact measurable_subtypeVal.comp measurable_fst
   have my : Measurable fun xy : Rand × Rand => (xy.2 : ℝ) := by
-    exact measurable_subtype_coe.comp measurable_snd
+    exact measurable_subtypeVal.comp measurable_snd
   have mxy : Measurable fun xy : Rand × Rand => ((xy.1 : ℝ), (xy.2 : ℝ)) := mx.prodMk my
   let leSet : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ≤ p.2}
   have hxy_le : MeasurableSet {xy : Rand × Rand | ((xy.1 : ℝ), (xy.2 : ℝ)) ∈ leSet} := by
@@ -163,7 +163,7 @@ lemma measurable_z0 : Measurable fun xy : Rand × Rand => z0 xy.1 xy.2 := by
 lemma measurable_g : Measurable fun xyz : Rand × Rand × Rand => g xyz.1 xyz.2.1 xyz.2.2 := by
   classical
   have mz : Measurable fun xyz : Rand × Rand × Rand => (xyz.2.2 : ℝ) := by
-    exact measurable_subtype_coe.comp (measurable_snd.comp measurable_snd)
+    exact measurable_subtypeVal.comp (measurable_snd.comp measurable_snd)
   let xy : Rand × Rand × Rand → Rand × Rand := fun xyz => (xyz.1, xyz.2.1)
   have mxy : Measurable xy := by exact measurable_fst.prodMk (measurable_fst.comp measurable_snd)
   have mcut : Measurable fun xyz : Rand × Rand × Rand => z0 (xy xyz).1 (xy xyz).2 := by

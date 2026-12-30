@@ -23,4 +23,4 @@ noncomputable instance instMeasureSpaceNNRealLeanPool : MeasureSpace ℝ≥0 whe
 theorem NNReal.volume_def : (volume : Measure ℝ≥0) = .comap (↑) (volume : Measure ℝ) := rfl
 
 -- TODO: should we have this instance? I'm not sure.
-instance : SigmaFinite (volume : Measure ℝ≥0) := .comap _ (by fun_prop)
+instance : SigmaFinite (volume : Measure ℝ≥0) := .comap_of_measurable _ (by fun_prop)

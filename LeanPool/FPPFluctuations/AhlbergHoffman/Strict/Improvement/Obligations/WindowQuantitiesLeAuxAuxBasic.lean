@@ -80,7 +80,7 @@ theorem interp_eq_of_lineMap_eq (φ : ℤ × ℤ → ℝ≥0∞) {a b c d : ℤ 
 theorem occurrencePotential_eq_of_walkPoint_eq (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config)
     (p p' : ParametrizedWalk) (u u' : ℝ) (hu : walkPoint p u = walkPoint p' u') :
     occurrencePotential h n ω p u = occurrencePotential h n ω p' u' := by
-  have key := interp_eq_of_lineMap_eq (potential h n ω) (p.2.1 ⌊u⌋) (p'.2.1 ⌊u'⌋)
+  have key := interp_eq_of_lineMap_eq (potential h n ω) (p.property.1 ⌊u⌋) (p'.property.1 ⌊u'⌋)
     (α := u - ⌊u⌋) (β := u' - ⌊u'⌋)
     (by rw [Int.self_sub_floor]; exact Int.fract_nonneg u)
     (by rw [Int.self_sub_floor]; exact Int.fract_lt_one u)

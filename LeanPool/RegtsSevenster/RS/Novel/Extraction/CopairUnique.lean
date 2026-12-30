@@ -67,7 +67,7 @@ theorem contractionMap_injective {M N : Type*} [AddCommGroup M]
         (LinearEquiv.refl ℂ N)).toLinearMap := by
     apply TensorProduct.ext'
     intro m n
-    rw [TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    rw [TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
       TensorProduct.congr_tmul]
     exact congrArg (fun f : Module.Dual ℂ M => f ⊗ₜ[ℂ] n)
       (LinearMap.ext fun y => (toDual_def hB.flip).symm)

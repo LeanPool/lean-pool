@@ -52,14 +52,14 @@ theorem IsMinorModel.restrict_simpleGraph_copy
   have hEdges : ∀ e ∈ H.edgeSet, Sym2.map f e ∈ K.edgeSet := by
     intro e he
     induction e with
-    | h a b => exact hAdj a b he
+    | mk a b => exact hAdj a b he
   have hInc (e : Sym2 ν) (he : e ∈ H.edgeSet) (a : ν) :
       (Graph.ofSimpleGraph H).Inc e a ↔
         (Graph.ofSimpleGraph K).Inc (Sym2.map f e) (f a) := by
     rw [simple_inc, simple_inc]
     have hMem : f a ∈ Sym2.map f e ↔ a ∈ e := by
       induction e with
-      | h b c => simp only [Sym2.map_mk, Sym2.mem_iff, hf.eq_iff]
+      | mk b c => simp only [Sym2.map_mk, Sym2.mem_iff, hf.eq_iff]
     rw [hMem]
     exact and_congr (iff_of_true he (hEdges e he)) Iff.rfl
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

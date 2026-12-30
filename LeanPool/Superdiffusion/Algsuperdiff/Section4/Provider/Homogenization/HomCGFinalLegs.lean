@@ -80,27 +80,27 @@ theorem weakNegDualBounds_of_smoothDualDisplay {m : ℤ}
     {a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain (originCube d m))} {sigma0 : ℝ}
     (hsigma0 : 0 < sigma0) {u v : H1Function (openCubeSet (originCube d m))}
     (s' s : FractionalOrder) (p : FiniteLpExponent)
-    (hlo : 0 < (s.1 - s'.1) * p.conjugate.exponent.toReal)
-    (hhi : (s.1 - s'.1) * p.conjugate.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (s.val - s'.val) * p.conjugate.exponent.toReal)
+    (hhi : (s.val - s'.val) * p.conjugate.exponent.toReal < (d : ℝ))
     {R : ℝ≥0∞} (hRtop : R ≠ ⊤)
-    (hdisp : ENNReal.ofReal (Real.rpow 3 (-s'.1 * (m : ℝ))) *
+    (hdisp : ENNReal.ofReal (Real.rpow 3 (-s'.val * (m : ℝ))) *
         centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s' p ≤ R) :
-    WeakNegDualBoundOn (originCube d m) s.1
-        (cgTestConst d (originCube d m) s.1 s'.1 p.conjugate.exponent.toReal *
-          (sigma0⁻¹ * (Real.rpow 3 (s'.1 * (m : ℝ)) * R.toReal)))
+    WeakNegDualBoundOn (originCube d m) s.val
+        (cgTestConst d (originCube d m) s.val s'.val p.conjugate.exponent.toReal *
+          (sigma0⁻¹ * (Real.rpow 3 (s'.val * (m : ℝ)) * R.toReal)))
         (centeredCubeGradientDifferenceL2Field m u v).toField ∧
-      WeakNegDualBoundOn (originCube d m) s.1
-        (cgTestConst d (originCube d m) s.1 s'.1 p.conjugate.exponent.toReal *
-          (Real.rpow 3 (s'.1 * (m : ℝ)) * R.toReal))
+      WeakNegDualBoundOn (originCube d m) s.val
+        (cgTestConst d (originCube d m) s.val s'.val p.conjugate.exponent.toReal *
+          (Real.rpow 3 (s'.val * (m : ℝ)) * R.toReal))
         (centeredCubeFluxDifferenceL2Field m a sigma0 u v).toField := by
   obtain ⟨hgradRaw, hfluxRaw⟩ := smoothDual_legs_of_display hdisp
-  have hweight := ofReal_three_rpow_mul_toReal (t := s'.1 * (m : ℝ)) hRtop
-  have hDnn : (0 : ℝ) ≤ Real.rpow 3 (s'.1 * (m : ℝ)) * R.toReal :=
+  have hweight := ofReal_three_rpow_mul_toReal (t := s'.val * (m : ℝ)) hRtop
+  have hDnn : (0 : ℝ) ≤ Real.rpow 3 (s'.val * (m : ℝ)) * R.toReal :=
     three_rpow_mul_toReal_nonneg R
   /- the flux l -/
   have hflux : cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s' p
       (centeredCubeFluxDifferenceL2Field m a sigma0 u v) ≤
-      ENNReal.ofReal (Real.rpow 3 (s'.1 * (m : ℝ)) * R.toReal) := by
+      ENNReal.ofReal (Real.rpow 3 (s'.val * (m : ℝ)) * R.toReal) := by
     rwa [hweight] at hfluxRaw
   /- the gradient leg: strip the printed `σ₀` weig -/
   have hs0ne : ENNReal.ofReal sigma0 ≠ 0 := (ENNReal.ofReal_pos.mpr hsigma0).ne'
@@ -109,7 +109,7 @@ theorem weakNegDualBounds_of_smoothDualDisplay {m : ℤ}
   rw [← mul_assoc, ENNReal.inv_mul_cancel hs0ne hs0top, one_mul, hweight,
     ← ENNReal.ofReal_inv_of_pos hsigma0,
     ← ENNReal.ofReal_mul (le_of_lt (inv_pos.mpr hsigma0))] at hstrip
-  have hgradnn : (0 : ℝ) ≤ sigma0⁻¹ * (Real.rpow 3 (s'.1 * (m : ℝ)) * R.toReal) :=
+  have hgradnn : (0 : ℝ) ≤ sigma0⁻¹ * (Real.rpow 3 (s'.val * (m : ℝ)) * R.toReal) :=
     mul_nonneg (le_of_lt (inv_pos.mpr hsigma0)) hDnn
   exact ⟨weakNegDualBoundOn_of_smoothDualLevel s' s p hlo hhi hgradnn hstrip,
     weakNegDualBoundOn_of_smoothDualLevel s' s p hlo hhi hDnn hflux⟩

@@ -76,8 +76,8 @@ theorem envFn_eq_of_agree {ν ν' : Measure (I × RingSpace d β)} {δ : CycData
     ∀ s : ℝ≥0, s ≤ r → envFn ν' δ s = envFn ν δ s := by
   refine forwardPath_eq_of_agree (envFn_spec h).1 (envFn_spec h').1
     (((envFn_spec h).2).trans ((envFn_spec h').2).symm) fun s hs0 hsr z hz e he => ?_
-  have hz' : z = (envPath ν δ).1.left s := by
-    have := (envPath ν δ).1.eventually_left hs0
+  have hz' : z = (envPath ν δ).val.left s := by
+    have := (envPath ν δ).val.eventually_left hs0
     rw [(envPath_len h).2] at this
     have : (𝓝[<] s).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hs0⟩
     obtain ⟨u, hu1, hu2⟩ := (hz.and ‹∀ᶠ u in 𝓝[<] s, envFn ν δ u = _›).exists

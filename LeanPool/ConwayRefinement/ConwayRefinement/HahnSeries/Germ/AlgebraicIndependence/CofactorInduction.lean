@@ -475,8 +475,7 @@ variable {κ : Type x} {ι : Type w} {κ' : Type w}
 
 /-- Lift a homogeneous ideal expression to a correction lowering the series degree. -/
 private theorem exists_degree_correction_of_componentsGE_mem [Fintype κ']
-    {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K}
-    (xg : ι → (ν).AssociatedGraded)
+    {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K} (xg : ι → (ν).AssociatedGraded)
     (hV : ∀ i, Represents (V i) (wt i) (xg i)) {α : NatOrdinal.{u}}
     (hinj : ∀ (β : NatOrdinal.{u}) (F : MvPolynomial ι K), β < α →
       IsWeightedHomogeneous wt F β → aeval xg F = 0 → F = 0)
@@ -519,7 +518,7 @@ private theorem exists_degree_correction_of_componentsGE_mem [Fintype κ']
   have hrest : ∀ d ∈ (F - Fβ).support, (Finsupp.weight wt) d < β := by
     intro d hd
     have hne := MvPolynomial.mem_support_iff.mp hd
-    rw [MvPolynomial.coeff_sub, hFβ_def, coeff_weightedHomogeneousComponent] at hne
+    rw [AddMonoidAlgebra.coeff_sub_apply, coeff_weightedHomogeneousComponent] at hne
     by_cases hdw : (Finsupp.weight wt) d = β
     · rw [ite_eq_left hdw, sub_self] at hne
       exact absurd rfl hne
@@ -1012,31 +1011,24 @@ private theorem cofactor_degree_lt {J : Type*}
     exact h2
   exact lt_of_add_lt_add_right h
 
+private theorem subtype_univ_isPWO {X : Type*} [LinearOrder X] {S : Set X}
+    (hS : S.IsPWO) : (Set.univ : Set S).IsPWO := by
+  rw [Set.isPWO_iff_exists_monotone_subseq]
+  intro f _
+  obtain ⟨g, hg⟩ := hS.exists_monotone_subseq fun n ↦ (f n).property
+  exact ⟨g, fun a b hab ↦ Subtype.coe_le_coe.mp (hg hab)⟩
+
 open Classical in
-/-- **Cofactors by well-founded induction.** Fix representatives of homogeneous classes generating
-the associated graded ring below `α`, each satisfying its assigned degree and proper-truncation
-bounds, with graded evaluation injective below `α`, finitely many weighted homogeneous ideal
-generators, and natural-sum separation data for their degrees.
-If every translated truncation of `u` has degree at most `β ≤ μ` and, at every nonpositive
-cutoff, the truncation agrees below every negative bound with an evaluated polynomial whose part
-at or above `τ` lies in the polynomial ideal, then there are global cofactors, with the
-prescribed pointwise degree bounds, whose combination with the evaluated generators corrects every
-translated truncation of `u` to degree at most `τ`. The recursion covers each residual support by
-disjoint convex pieces on a nested convex subgroup base and combines the local cofactors, so no
-countability or cofinality hypothesis enters. -/
 theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
     [DenselyOrdered G] [NoMinOrder G] [NoMaxOrder G]
     [LinearOrder κ] [WellFoundedLT κ] [Fintype κ']
-    (U : κ → AddSubgroup G)
-    (hUmono : ∀ {i j : κ}, i ≤ j → (U j : Set G) ⊆ (U i : Set G))
-    (hUopen : ∀ i, IsOpen (U i : Set G))
-    (hUconv : ∀ i, (U i : Set G).OrdConnected)
+    (U : κ → AddSubgroup G) (hUmono : ∀ {i j : κ}, i ≤ j → (U j : Set G) ⊆ (U i : Set G))
+    (hUopen : ∀ i, IsOpen (U i : Set G)) (hUconv : ∀ i, (U i : Set G).OrdConnected)
     (hUbase : ∀ ε : G, 0 < ε → ∃ i, (U i : Set G) ⊆ Ioo (-ε) ε)
     {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K}
     (xg : ι → (ν).AssociatedGraded)
     (hV : ∀ i, Represents (V i) (wt i) (xg i))
-    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i))
-    (α : NatOrdinal.{u})
+    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i)) (α : NatOrdinal.{u})
     (hgen : ∀ β : NatOrdinal.{u}, β < α → ∀ y ∈ DirectSum.rangeLof K (ν).Component β,
       ∃ F : MvPolynomial ι K, IsWeightedHomogeneous wt F β ∧ aeval xg F = y)
     (hinj : ∀ (β : NatOrdinal.{u}) (F : MvPolynomial ι K), β < α →
@@ -1044,11 +1036,9 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
     (Q : κ' → MvPolynomial ι K) (σQ : κ' → NatOrdinal.{u})
     (hQ : ∀ j, IsWeightedHomogeneous wt (Q j) (σQ j))
     (τ μ : NatOrdinal.{u}) (hτμ : τ < μ) (hμα : μ < α)
-    (P : κ' → NatOrdinal.{u} → NatOrdinal.{u})
-    (hP : ∀ j β, τ < β → β ≤ μ → P j β + σQ j = β)
+    (P : κ' → NatOrdinal.{u} → NatOrdinal.{u}) (hP : ∀ j β, τ < β → β ≤ μ → P j β + σQ j = β)
     (hPsep : ∀ j θ, θ < σQ j → P j μ + θ < τ)
-    (β : NatOrdinal.{u}) (hβμ : β ≤ μ)
-    (u : Nonpositive G K)
+    (β : NatOrdinal.{u}) (hβμ : β ≤ μ) (u : Nonpositive G K)
     (hu : ∀ y : G, y ≤ 0 → ν (translatedTruncLE y u) ≤ β)
     (hp : ∀ y : G, y ≤ 0 → ∃ F : MvPolynomial ι K,
       (∀ d ∈ F.support, (Finsupp.weight wt) d < α) ∧
@@ -1065,43 +1055,33 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
     (∀ j, ∀ y : G, y ≤ 0 → ν (translatedTruncLE y (c j)) ≤ P j β) ∧
     (β ≤ τ → ∀ j, c j = 0) ∧
     ∀ y : G, y ≤ 0 → ν (translatedTruncLE y (u - ∑ j, c j * q j)) ≤ τ
-  -- Global data used at every stage of the induction.
   have hW : ∀ j, HasLowerTruncationDegree (q j) (σQ j) := fun j ↦
     hasLowerTruncationDegree_aeval hVbounds (hQ j)
   have hPle : ∀ j β', τ < β' → β' ≤ μ → P j β' ≤ μ := by
-    intro j β' h1 h2
-    exact (NatOrdinal.le_add_right.trans_eq (hP j β' h1 h2)).trans h2
+    intro j β' h1 h2; exact (NatOrdinal.le_add_right.trans_eq (hP j β' h1 h2)).trans h2
   have hPmono := cofactor_degree_mono P σQ hP
   have hPlt := cofactor_degree_lt P σQ hP
   have hPsep' : ∀ j β', τ < β' → β' ≤ μ → ∀ θ, θ < σQ j → P j β' + θ < τ := by
     intro j β' h1 h2 θ hθ
     exact (add_le_add (hPmono j β' μ h1 h2 le_rfl) le_rfl).trans_lt (hPsep j θ hθ)
-  -- The induction over the stage.
   induction β using WellFoundedLT.induction generalizing u with
   | _ β ih =>
   by_cases hβτ : β ≤ τ
   · -- Base: the truncations are already at the floor.
     refine ⟨fun _ ↦ 0, ?_, fun _ j ↦ rfl, ?_⟩
-    · intro j y hy
-      rw [map_zero, (ν).map_zero]
-      exact bot_le
-    · intro y hy
-      have hz : (∑ j, (0 : Nonpositive G K) * q j) = 0 := by
+    · intro j y hy; rw [map_zero, (ν).map_zero]; exact bot_le
+    · intro y hy; have hz : (∑ j, (0 : Nonpositive G K) * q j) = 0 := by
         simp
-      rw [hz, sub_zero]
-      exact (hu y hy).trans (WithBot.coe_le_coe.mpr hβτ)
-  -- Main case: correct the top rank level, then partition and recurse.
+      rw [hz, sub_zero]; exact (hu y hy).trans (WithBot.coe_le_coe.mpr hβτ)
   · have hτβ : τ < β := lt_of_not_ge hβτ
     have hβα : β < α := lt_of_le_of_lt hβμ hμα
-    -- Step A: choose local cofactors at every exact rank-`β` cutoff.
     have hlocal : ∀ i : {x // x ∈ (u : HahnSeries G K).closedSupport ∧
         (u : HahnSeries G K).closedSupport.cantorBendixsonRank
           (u : HahnSeries G K).closedSupport_isPWO x = β.val},
         ∃ w : κ' → Nonpositive G K, (∀ j, ν (w j) ≤ P j β) ∧
           ν (translatedTruncLE (i : G) u - ∑ j, w j * q j) <
             (β : WithBot NatOrdinal) := by
-      rintro ⟨z, hzs, hzr⟩
-      have hz0 : z ≤ 0 := closure_minimal u.property isClosed_Iic
+      rintro ⟨z, hzs, hzr⟩; have hz0 : z ≤ 0 := closure_minimal u.property isClosed_Iic
         ((mem_closedSupport _ _).mp hzs)
       obtain ⟨F, hFw, hFbot, hFGE⟩ := hp z hz0
       have hνT : ν (translatedTruncLE z u) = (β : WithBot NatOrdinal) := by
@@ -1115,9 +1095,7 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
         (fun j ↦ P j β) σQ (fun j ↦ (hP j β hτβ hβμ).le) (fun j ↦ (hW j).degree_le)
         (fun j x hx ↦ (hW j).degree_translatedTruncLE_lt hx) u hu wA hwAb hwAcorr
     set R : Nonpositive G K := u - ∑ j, ctop j * q j with hR_def
-    have hτα : τ < α := hτμ.trans hμα
-    -- Step B: the local ideal condition passes to the corrected residual.
-    have hpR : ∀ y : G, y ≤ 0 → ∃ F : MvPolynomial ι K,
+    have hτα : τ < α := hτμ.trans hμα; have hpR : ∀ y : G, y ≤ 0 → ∃ F : MvPolynomial ι K,
         (∀ d ∈ F.support, (Finsupp.weight wt) d < α) ∧
         ν (translatedTruncLE y R - aeval V F) = ⊥ ∧
         MvPolynomial.componentsGE wt τ F ∈ Ideal.span (Set.range Q) := by
@@ -1125,20 +1103,15 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
         (fun j ↦ P j β) (fun j ↦ hP j β hτβ hβμ)
         (fun j ↦ (hPle j β hτβ hβμ).trans_lt hμα) hW
         (fun j ↦ hPsep' j β hτβ hβμ) u ctop hctopb hp
-    -- Step C: cover the residual support by disjoint convex pieces and recurse.
     obtain ⟨Xset, C, hXs, hCmem, hCopen, hCconv, hCdisj, hCord, hCcov, hCmax, hCrank, hXdisc⟩ :=
       TopologicalSpace.Closeds.exists_disjoint_convex_cover_with_rank_lt_center
         (R : HahnSeries G K).closedSupport (R : HahnSeries G K).closedSupport_isPWO
         U hUmono hUopen hUconv hUbase
     have hXpieces : Xset ⊆ ⋃ x : ↥Xset, C x := hXs.trans hCcov
     have hX0 : ∀ x : ↥Xset, (x : G) ≤ 0 := fun x ↦
-      closure_minimal R.property isClosed_Iic ((mem_closedSupport _ _).mp (hXs x.2))
+      closure_minimal R.property isClosed_Iic ((mem_closedSupport _ _).mp (hXs x.property))
     have hXset_pwo : Xset.IsPWO := (R : HahnSeries G K).closedSupport_isPWO.mono hXs
-    have hXpwo : (Set.univ : Set ↥Xset).IsPWO := by
-      rw [Set.isPWO_iff_exists_monotone_subseq]
-      intro f _
-      obtain ⟨g, hg⟩ := hXset_pwo.exists_monotone_subseq fun n ↦ (f n).2
-      exact ⟨g, fun a b hab ↦ Subtype.coe_le_coe.mp (hg hab)⟩
+    have hXpwo := subtype_univ_isPWO hXset_pwo
     let fx : ↥Xset → HahnSeries G K := fun x ↦ setRestrict (C x) (R : HahnSeries G K)
     have hfxC : ∀ x, (fx x).support ⊆ C x := by
       intro x
@@ -1151,12 +1124,8 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
           support_setRestrict] at hp
       exact hCmax x p ⟨(mem_closedSupport _ _).mpr (subset_closure hp'.1), hp'.2⟩
     have hfx_shift : ∀ x : ↥Xset, (translate (-(x : G)) (fx x)).support ⊆ Iic 0 := by
-      intro x
-      rw [support_translate]
-      rintro g ⟨p, hp, rfl⟩
-      have hpx := hfxle x p hp
-      exact mem_Iic.mpr (by
-        simpa only [sub_eq_add_neg, add_comm] using (sub_nonpos.mpr hpx))
+      intro x; rw [support_translate]; rintro g ⟨p, hp, rfl⟩; have hpx := hfxle x p hp
+      exact mem_Iic.mpr (by simpa only [sub_eq_add_neg, add_comm] using (sub_nonpos.mpr hpx))
     let ux : ↥Xset → Nonpositive G K := fun x ↦ ⟨translate (-(x : G)) (fx x), hfx_shift x⟩
     let bx : ↥Xset → NatOrdinal.{u} := fun x ↦
       NatOrdinal.of ((R : HahnSeries G K).cantorBendixsonRank (x : G))
@@ -1169,11 +1138,9 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
     have hux_prof := fun x ↦ (hpieceData x).2.2.1
     have hpux := fun x ↦ (hpieceData x).2.2.2
     have hbx_lt : ∀ x : ↥Xset, bx x < β := by
-      intro x
-      have h1 := hRdrop (x : G) (hX0 x)
-      have hm : (x : G) ∈ (R : HahnSeries G K).closedSupport := hXs x.2
-      rw [degree_translatedTruncLE_eq, ite_eq_left hm] at h1
-      exact WithBot.coe_lt_coe.mp h1
+      intro x; have h1 := hRdrop (x : G) (hX0 x)
+      have hm : (x : G) ∈ (R : HahnSeries G K).closedSupport := hXs x.property
+      rw [degree_translatedTruncLE_eq, ite_eq_left hm] at h1; exact WithBot.coe_lt_coe.mp h1
     have hpiece : ∀ x : ↥Xset, ∃ cp : κ' → Nonpositive G K,
         (∀ j, ∀ s : G, s ≤ 0 → ν (translatedTruncLE s (cp j)) ≤ P j (bx x)) ∧
         (bx x ≤ τ → ∀ j, cp j = 0) ∧
@@ -1181,22 +1148,16 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
           ν (translatedTruncLE s (ux x - ∑ j, cp j * q j)) ≤ τ :=
       fun x ↦ ih (bx x) (hbx_lt x) ((hbx_lt x).le.trans hβμ) (ux x) (hux_prof x) (hpux x)
     choose cp hcpb hcp0 hcpres using hpiece
-    -- Step D: translate the piece cofactors back and sum them.
     obtain ⟨placed, hplaced⟩ : ∃ placed : κ' → ↥Xset → K⟦G⟧, ∀ j x,
         placed j x = setRestrict (C x)
           (translate (x : G) ((cp x j : Nonpositive G K) : HahnSeries G K)) :=
       ⟨fun j x ↦ setRestrict (C x)
         (translate (x : G) ((cp x j : Nonpositive G K) : HahnSeries G K)), fun _ _ ↦ rfl⟩
     have hplC : ∀ j x, (placed j x).support ⊆ C x := by
-      intro j x
-      rw [hplaced j x, support_setRestrict]
-      exact inter_subset_right
+      intro j x; rw [hplaced j x, support_setRestrict]; exact inter_subset_right
     have hplle : ∀ j (x : ↥Xset), ∀ p ∈ (placed j x).support, p ≤ (x : G) := by
-      intro j x p hp
-      rw [hplaced j x, support_setRestrict] at hp
-      obtain ⟨hp1, -⟩ := hp
-      rw [support_translate] at hp1
-      obtain ⟨q, hq, rfl⟩ := hp1
+      intro j x p hp; rw [hplaced j x, support_setRestrict] at hp
+      obtain ⟨hp1, -⟩ := hp; rw [support_translate] at hp1; obtain ⟨q, hq, rfl⟩ := hp1
       have hq0 : q ≤ 0 := (cp x j).property hq
       calc (x : G) + q ≤ (x : G) + 0 := add_le_add le_rfl hq0
         _ = (x : G) := add_zero _
@@ -1204,9 +1165,7 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
         ∀ p ∈ (placed j a).support, ∀ q ∈ (placed j b).support, p < q :=
       fun j a b hab p hp q hq ↦ hCord a b hab p (hplC j a hp) q (hplC j b hq)
     have hcPnonpos : ∀ j, (separatedHsum hXpwo (placed j) (hsepP j)).support ⊆ Iic 0 := by
-      intro j g hg
-      rw [support_separatedHsum, Set.mem_iUnion] at hg
-      obtain ⟨x, hgx⟩ := hg
+      intro j g hg; rw [support_separatedHsum, Set.mem_iUnion] at hg; obtain ⟨x, hgx⟩ := hg
       exact (hplle j x g hgx).trans (hX0 x)
     obtain ⟨cP, hcP_coe⟩ : ∃ cP : κ' → Nonpositive G K, ∀ j,
         ((cP j : Nonpositive G K) : HahnSeries G K) =
@@ -1228,33 +1187,26 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
         sum := cP
         coe_sum := hcP_coe }
     have hcPb : ∀ j y, y ≤ 0 → ν (translatedTruncLE y (cP j)) ≤ P j β := by
-      intro j y _
-      exact pieceFamily.degree_le_of_discrete_centers cp τ (fun j ↦ P j β) bx
+      intro j y _; exact pieceFamily.degree_le_of_discrete_centers cp τ (fun j ↦ P j β) bx
         (fun x j ↦ P j (bx x)) hplaced hcp0 hcpb
         (fun x j h ↦ hPlt j (bx x) β h (hbx_lt x) hβμ)
         (fun z ↦ by simpa only [pieceFamily, Subtype.range_coe] using hXdisc z) j y
-    -- Step E: the final cofactors correct every truncation to the floor.
     refine ⟨fun j ↦ ctop j + cP j, ?_, ?_, ?_⟩
     · intro j y hy
-      rw [map_add]
-      exact ((ν).map_add_le_max _ _).trans (max_le (hctopb j y hy) (hcPb j y hy))
-    · intro habs
-      exact (hβτ habs).elim
-    · intro y hy
-      have hres_eq : u - ∑ j, (ctop j + cP j) * q j =
+      rw [map_add]; exact ((ν).map_add_le_max _ _).trans (max_le (hctopb j y hy) (hcPb j y hy))
+    · intro habs; exact (hβτ habs).elim
+    · intro y hy; have hres_eq : u - ∑ j, (ctop j + cP j) * q j =
           R - ∑ j, cP j * q j := by
         rw [hR_def, Finset.sum_congr rfl fun j _ ↦ add_mul (ctop j) (cP j) (q j),
           Finset.sum_add_distrib]
         ring
-      rw [hres_eq]
-      exact pieceFamily.degree_residual_le R ux cp q τ (fun j ↦ P j β) σQ bx
+      rw [hres_eq]; exact pieceFamily.degree_residual_le R ux cp q τ (fun j ↦ P j β) σQ bx
         (fun x j ↦ P j (bx x)) hplaced hcp0 hcpb hcpres hcPb hW
         (fun j ↦ hPsep' j β hτβ hβμ)
         (fun x h j ↦ hPsep' j (bx x) h ((hbx_lt x).le.trans hβμ)) hloc y (by
         intro hyC
         have hyR := degree_translatedTruncLE_eq_bot_of_notMem_closedSupport (b := R) (by
-          intro hm
-          exact hyC (Set.mem_iUnion.mp (hCcov hm)))
+          intro hm; exact hyC (Set.mem_iUnion.mp (hCcov hm)))
         have hXclosed : closure Xset = Xset :=
           (isClosed_iff_accPt.mpr fun z hz ↦ (hXdisc z hz).elim).closure_eq
         have hyPieces : ∀ x : ↥Xset, y ∉ C x := fun x hyx ↦ hyC ⟨x, hyx⟩
@@ -1264,14 +1216,7 @@ theorem exists_cofactors_degree_translatedTruncLE_le_of_locallyIdeal
         have hycP :=
           pieceFamily.degree_translatedTruncLE_eq_bot_of_notMem hyPieces hyCenters
         exact ⟨hyR, by simpa only [pieceFamily] using hycP⟩)
-
-
-
 open Classical in
-/-- **The graded conclusion of the cofactor construction.** Under the hypotheses at the top degree
-`μ`, the homogeneous class of `u` in degree `μ` lies in the ideal of the associated graded ring
-generated by the classes of the evaluated generators. The cofactors exhibit this membership, and
-the resulting residual has degree at most `τ < μ`, hence represents zero in degree `μ`. -/
 theorem homogeneousClass_mem_span_of_locallyIdeal
     [DenselyOrdered G] [NoMinOrder G] [NoMaxOrder G]
     [LinearOrder κ] [WellFoundedLT κ] [Finite κ']
@@ -1283,8 +1228,7 @@ theorem homogeneousClass_mem_span_of_locallyIdeal
     {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K}
     (xg : ι → (ν).AssociatedGraded)
     (hV : ∀ i, Represents (V i) (wt i) (xg i))
-    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i))
-    (α : NatOrdinal.{u})
+    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i)) (α : NatOrdinal.{u})
     (hgen : ∀ β : NatOrdinal.{u}, β < α → ∀ y ∈ DirectSum.rangeLof K (ν).Component β,
       ∃ F : MvPolynomial ι K, IsWeightedHomogeneous wt F β ∧ aeval xg F = y)
     (hinj : ∀ (β : NatOrdinal.{u}) (F : MvPolynomial ι K), β < α →
@@ -1323,17 +1267,14 @@ theorem homogeneousClass_mem_span_of_locallyIdeal
   have hzero : Represents (u - ∑ j, c j * aeval V (Q j)) μ 0 := by
     apply represents_of_degree_lt
     have hle := hres 0 le_rfl
-    rw [translatedTruncLE_zero] at hle
-    exact hle.trans_lt (WithBot.coe_lt_coe.mpr hτμ)
+    rw [translatedTruncLE_zero] at hle; exact hle.trans_lt (WithBot.coe_lt_coe.mpr hτμ)
   have hsplit : u = (u - ∑ j, c j * aeval V (Q j)) + ∑ j, c j * aeval V (Q j) := by abel
   have hurep : Represents u μ (0 + ∑ j, (ν).homogeneousMk (P j μ)
       ⟨c j, ((ν).mem_filtrationLE_iff (P j μ) (c j)).mpr
         (by simpa only [translatedTruncLE_zero] using hcb j 0 le_rfl)⟩ * aeval xg (Q j)) := by
-    rw [hsplit]
-    exact hzero.add hsumrep
+    rw [hsplit]; exact hzero.add hsumrep
   rw [heu.unique hurep, zero_add]
   exact Ideal.sum_mem _ fun j _ ↦ Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, rfl⟩)
-
 open Classical in
 /-- **Ideal membership from proper translated truncations.** Suppose `ν u ≤ μ` and every
 translated truncation at a strictly negative cutoff has degree below `μ`. If those truncations are
@@ -1360,7 +1301,6 @@ cofactors combine with strict local stages, so the resulting cofactors keep thei
     \]
     Assume homogeneous evaluation at $(x_i)$ is generating and injective below
     $\alpha$.
-
     Let $Q_j$ be finitely many weighted-homogeneous polynomials of degrees
     $\sigma_j$.  Fix $\tau<\mu<\alpha$ and ordinals $P_j(\beta)$ satisfying
     \[
@@ -1401,16 +1341,12 @@ cofactors combine with strict local stages, so the resulting cofactors keep thei
 theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
     [DenselyOrdered G] [NoMinOrder G] [NoMaxOrder G]
     [LinearOrder κ] [WellFoundedLT κ] [Fintype κ']
-    (U : κ → AddSubgroup G)
-    (hUmono : ∀ {i j : κ}, i ≤ j → (U j : Set G) ⊆ (U i : Set G))
-    (hUopen : ∀ i, IsOpen (U i : Set G))
-    (hUconv : ∀ i, (U i : Set G).OrdConnected)
+    (U : κ → AddSubgroup G) (hUmono : ∀ {i j : κ}, i ≤ j → (U j : Set G) ⊆ (U i : Set G))
+    (hUopen : ∀ i, IsOpen (U i : Set G)) (hUconv : ∀ i, (U i : Set G).OrdConnected)
     (hUbase : ∀ ε : G, 0 < ε → ∃ i, (U i : Set G) ⊆ Ioo (-ε) ε)
-    {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K}
-    (xg : ι → (ν).AssociatedGraded)
+    {wt : ι → NatOrdinal.{u}} {V : ι → Nonpositive G K} (xg : ι → (ν).AssociatedGraded)
     (hV : ∀ i, Represents (V i) (wt i) (xg i))
-    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i))
-    (α : NatOrdinal.{u})
+    (hVbounds : ∀ i, HasLowerTruncationDegree (V i) (wt i)) (α : NatOrdinal.{u})
     (hgen : ∀ β : NatOrdinal.{u}, β < α → ∀ y ∈ DirectSum.rangeLof K (ν).Component β,
       ∃ F : MvPolynomial ι K, IsWeightedHomogeneous wt F β ∧ aeval xg F = y)
     (hinj : ∀ (β : NatOrdinal.{u}) (F : MvPolynomial ι K), β < α →
@@ -1437,37 +1373,25 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
   have hPsep' : ∀ j β', τ < β' → β' ≤ μ → ∀ θ, θ < σQ j → P j β' + θ < τ := by
     intro j β' h1 h2 θ hθ
     exact (add_le_add (hPmono j β' μ h1 h2 le_rfl) le_rfl).trans_lt (hPsep j θ hθ)
-  -- Partition the closed support inside the strictly negative region.
   obtain ⟨Xset, C, hXs, hCmem, hCopen, hCconv, hCW, hCdisj, hCord, hCcov, hCmax, hCrank,
       hXdisc⟩ :=
     TopologicalSpace.Closeds.exists_disjoint_convex_cover_with_rank_lt_center_within
       (u : HahnSeries G K).closedSupport (u : HahnSeries G K).closedSupport_isPWO
       (Iio 0) isOpen_Iio U hUmono hUopen hUconv hUbase
-  have hXneg : ∀ x : ↥Xset, (x : G) < 0 := fun x ↦ (hXs x.2).2
+  have hXneg : ∀ x : ↥Xset, (x : G) < 0 := fun x ↦ (hXs x.property).2
   have hXset_pwo : Xset.IsPWO :=
     (u : HahnSeries G K).closedSupport_isPWO.mono fun p hp ↦ (hXs hp).1
-  have hXpwo : (Set.univ : Set ↥Xset).IsPWO := by
-    rw [Set.isPWO_iff_exists_monotone_subseq]
-    intro f _
-    obtain ⟨g, hg⟩ := hXset_pwo.exists_monotone_subseq fun n ↦ (f n).2
-    exact ⟨g, fun a b hab ↦ Subtype.coe_le_coe.mp (hg hab)⟩
-  -- Pieces of the source and their local data.
+  have hXpwo := subtype_univ_isPWO hXset_pwo
   obtain ⟨fx, hfx⟩ : ∃ fx : ↥Xset → K⟦G⟧, ∀ x,
       fx x = setRestrict (C x) ((u : Nonpositive G K) : HahnSeries G K) :=
     ⟨fun x ↦ setRestrict (C x) ((u : Nonpositive G K) : HahnSeries G K), fun _ ↦ rfl⟩
   have hfxC : ∀ x, (fx x).support ⊆ C x := by
-    intro x
-    rw [hfx x, support_setRestrict]
-    exact inter_subset_right
+    intro x; rw [hfx x, support_setRestrict]; exact inter_subset_right
   have hfxle : ∀ x : ↥Xset, ∀ p ∈ (fx x).support, p ≤ (x : G) := by
-    intro x p hp
-    rw [hfx x, support_setRestrict] at hp
+    intro x p hp; rw [hfx x, support_setRestrict] at hp
     exact hCmax x p ⟨(mem_closedSupport _ _).mpr (subset_closure hp.1), hp.2⟩
   have hfx_shift : ∀ x : ↥Xset, (translate (-(x : G)) (fx x)).support ⊆ Iic 0 := by
-    intro x
-    rw [support_translate]
-    rintro g ⟨p, hp, rfl⟩
-    have hpx := hfxle x p hp
+    intro x; rw [support_translate]; rintro g ⟨p, hp, rfl⟩; have hpx := hfxle x p hp
     have h3 : -(x : G) + p ≤ 0 := by
       have h2 : -(x : G) + p ≤ -(x : G) + (x : G) := add_le_add le_rfl hpx
       rwa [neg_add_cancel] at h2
@@ -1480,13 +1404,10 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
     ⟨fun x ↦ NatOrdinal.of (((u : Nonpositive G K) : HahnSeries G K).cantorBendixsonRank (x : G)),
       fun _ ↦ rfl⟩
   have hbx_lt : ∀ x : ↥Xset, bx x < μ := by
-    intro x
-    have h1 := htruncationBounds.degree_translatedTruncLE_lt (hXneg x)
-    have hm : (x : G) ∈ ((u : Nonpositive G K) : HahnSeries G K).closedSupport := (hXs x.2).1
-    rw [degree_translatedTruncLE_eq, ite_eq_left hm] at h1
-    rw [hbx x]
+    intro x; have h1 := htruncationBounds.degree_translatedTruncLE_lt (hXneg x)
+    have hm : (x : G) ∈ ((u : Nonpositive G K) : HahnSeries G K).closedSupport := (hXs x.property).1
+    rw [degree_translatedTruncLE_eq, ite_eq_left hm] at h1; rw [hbx x]
     exact WithBot.coe_lt_coe.mp h1
-  -- Locality of truncations inside a piece.
   have hpieceData (x : ↥Xset) := translated_convex_piece_local_data Q α τ u (ux x)
     (x : G) (C x) (fx x) (hfx x) (hux x) (hCopen x) (hCconv x) (hCmem x)
     (fun y hy hne ↦ by
@@ -1495,7 +1416,6 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
   have hloc := fun x ↦ (hpieceData x).2.1
   have hux_prof := fun x ↦ (hpieceData x).2.2.1
   have hpux := fun x ↦ (hpieceData x).2.2.2
-  -- Construct cofactors on every piece by well-founded induction at its smaller rank.
   have hpiece : ∀ x : ↥Xset, ∃ cp : κ' → Nonpositive G K,
       (∀ j, ∀ s : G, s ≤ 0 → ν (translatedTruncLE s (cp j)) ≤ P j (bx x)) ∧
       (bx x ≤ τ → ∀ j, cp j = 0) ∧
@@ -1505,32 +1425,24 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
       U hUmono hUopen hUconv hUbase xg hV hVbounds α hgen hinj Q σQ hQ τ μ hτμ hμα P hP hPsep
       (bx x) (hbx_lt x).le (ux x) (hux_prof x) (hpux x)
   choose cp hcpb hcp0 hcpres using hpiece
-  -- Translate the piece cofactors and sum them.
   obtain ⟨placed, hplaced⟩ : ∃ placed : κ' → ↥Xset → K⟦G⟧, ∀ j x,
       placed j x = setRestrict (C x)
         (translate (x : G) ((cp x j : Nonpositive G K) : HahnSeries G K)) :=
     ⟨fun j x ↦ setRestrict (C x)
       (translate (x : G) ((cp x j : Nonpositive G K) : HahnSeries G K)), fun _ _ ↦ rfl⟩
   have hplC : ∀ j x, (placed j x).support ⊆ C x := by
-    intro j x
-    rw [hplaced j x, support_setRestrict]
-    exact inter_subset_right
+    intro j x; rw [hplaced j x, support_setRestrict]; exact inter_subset_right
   have hplle : ∀ j (x : ↥Xset), ∀ p ∈ (placed j x).support, p ≤ (x : G) := by
-    intro j x p hp
-    rw [hplaced j x, support_setRestrict] at hp
-    obtain ⟨hp1, -⟩ := hp
-    rw [support_translate] at hp1
-    obtain ⟨q, hq, rfl⟩ := hp1
-    have hq0 : q ≤ 0 := (cp x j).property hq
+    intro j x p hp; rw [hplaced j x, support_setRestrict] at hp
+    obtain ⟨hp1, -⟩ := hp; rw [support_translate] at hp1
+    obtain ⟨q, hq, rfl⟩ := hp1; have hq0 : q ≤ 0 := (cp x j).property hq
     calc (x : G) + q ≤ (x : G) + 0 := add_le_add le_rfl hq0
       _ = (x : G) := add_zero _
   have hsepP : ∀ j, ∀ a b : ↥Xset, a < b →
       ∀ p ∈ (placed j a).support, ∀ q ∈ (placed j b).support, p < q :=
     fun j a b hab p hp q hq ↦ hCord a b hab p (hplC j a hp) q (hplC j b hq)
   have hcPnonpos : ∀ j, (separatedHsum hXpwo (placed j) (hsepP j)).support ⊆ Iic 0 := by
-    intro j g hg
-    rw [support_separatedHsum, Set.mem_iUnion] at hg
-    obtain ⟨x, hgx⟩ := hg
+    intro j g hg; rw [support_separatedHsum, Set.mem_iUnion] at hg; obtain ⟨x, hgx⟩ := hg
     exact (hplle j x g hgx).trans (hXneg x).le
   obtain ⟨cP, hcP_coe⟩ : ∃ cP : κ' → Nonpositive G K, ∀ j,
       ((cP j : Nonpositive G K) : HahnSeries G K) =
@@ -1551,11 +1463,9 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
       separated := hsepP
       sum := cP
       coe_sum := hcP_coe }
-  -- The translated pieces have an empty stage at the target degree, so summing costs no successor.
   have hstageP : ∀ j (x : ↥Xset),
       (((placed j x).closedSupport).cantorBendixson (P j μ).val : Set G) = ∅ := by
-    intro j x
-    rw [hplaced j x]
+    intro j x; rw [hplaced j x]
     exact cantorBendixson_restricted_translate_eq_empty (C x) (x : G) (cp x j) (P j μ) (by
       by_cases h : bx x ≤ τ
       · exact Or.inl (hcp0 x h j)
@@ -1563,11 +1473,9 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
           hcpb x j⟩)
   have hclcen : closure (Set.range (fun x : ↥Xset ↦ (x : G))) ⊆
       Set.range (fun x : ↥Xset ↦ (x : G)) ∪ {0} := by
-    intro z hz
-    have hz0 : z ≤ 0 := by
+    intro z hz; have hz0 : z ≤ 0 := by
       apply closure_minimal _ isClosed_Iic hz
-      rintro p ⟨x, rfl⟩
-      exact (hXneg x).le
+      rintro p ⟨x, rfl⟩; exact (hXneg x).le
     rcases eq_or_lt_of_le hz0 with hz0' | hzneg
     · exact Or.inr (Set.mem_singleton_iff.mpr hz0')
     · refine Or.inl ?_
@@ -1579,8 +1487,7 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
         rw [hrange] at h
         exact hXdisc z hzneg (mem_derivedSet.mp h)
   have hcPbt : ∀ j, ∀ z : G, ν (translatedTruncLE z (cP j)) ≤ (P j μ : WithBot NatOrdinal) := by
-    intro j z
-    have hbounds := cantorBendixsonRank_separatedHsum_le_of_stage_empty hXpwo C
+    intro j z; have hbounds := cantorBendixsonRank_separatedHsum_le_of_stage_empty hXpwo C
       (fun x ↦ (x : G)) (placed j) (hplC j) (hplle j) hCmem hCopen hCdisj hCord (hsepP j)
       (P j μ).val (hstageP j) 0 hclcen
     rw [degree_translatedTruncLE_eq]
@@ -1605,15 +1512,13 @@ theorem exists_cofactors_degree_le_add_one_of_properly_locallyIdeal
   -- The residual is at most the floor at every proper cutoff.
   have hres : ∀ y : G, y < 0 →
       ν (translatedTruncLE y (u - ∑ j, cP j * aeval V (Q j))) ≤ (τ : WithBot NatOrdinal) := by
-    intro y hy
-    exact pieceFamily.degree_residual_le u ux cp (fun j ↦ aeval V (Q j)) τ
+    intro y hy; exact pieceFamily.degree_residual_le u ux cp (fun j ↦ aeval V (Q j)) τ
       (fun j ↦ P j μ) σQ bx (fun x j ↦ P j (bx x)) hplaced hcp0 hcpb hcpres
       (fun j s _ ↦ hcPbt j s) hW (fun j ↦ hPsep' j μ hτμ le_rfl)
       (fun x h j ↦ hPsep' j (bx x) h (hbx_lt x).le) hloc y (by
       intro hyC
       have hyu := degree_translatedTruncLE_eq_bot_of_notMem_closedSupport (b := u) (by
-        intro hm
-        exact hyC (Set.mem_iUnion.mp (hCcov ⟨hm, hy⟩)))
+        intro hm; exact hyC (Set.mem_iUnion.mp (hCcov ⟨hm, hy⟩)))
       have hyPieces : ∀ x : ↥Xset, y ∉ C x := fun x hyx ↦ hyC ⟨x, hyx⟩
       have hyCenters : y ∉ closure (Set.range (fun x : ↥Xset ↦ (x : G))) := by
         intro h

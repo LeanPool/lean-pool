@@ -153,17 +153,20 @@ theorem seedKernel : SeedKernelPart := by
   obtain ⟨hprov, hker, -, hrecd, -, -⟩ := hdata v₀ u₀ γ₀
   have hK : seed.kernelOf P seedKc freshK (ι v₀) (ι u₀) (e v₀ u₀ γ₀) =
       Gt'.kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW) (A.Kn_ D M cr)
-        ⟨v₀.1, Finset.filter_subset _ _ v₀.2⟩ ⟨u₀.1, Finset.filter_subset _ _ u₀.2⟩ γ₀ := by
+        ⟨v₀.val, Finset.filter_subset _ _ v₀.property⟩
+          ⟨u₀.val, Finset.filter_subset _ _ u₀.property⟩ γ₀ := by
     unfold GenStage.kernelOf
     rw [hprov]
     exact hker
   have hsys : seed.sysS P seedKc freshK A.φ₀ A.hφ₀ (ι v₀) (ι u₀) (e v₀ u₀ γ₀) =
       (Gt'.kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW) (A.Kn_ D M cr)
-        ⟨v₀.1, Finset.filter_subset _ _ v₀.2⟩ ⟨u₀.1, Finset.filter_subset _ _ u₀.2⟩ γ₀).op
+        ⟨v₀.val, Finset.filter_subset _ _ v₀.property⟩
+          ⟨u₀.val, Finset.filter_subset _ _ u₀.property⟩ γ₀).op
           A.φ₀ A.hφ₀ := by
     unfold GenStage.sysS
     rw [hK]
-  have hwid := hGt' ⟨v₀.1, Finset.filter_subset _ _ v₀.2⟩ ⟨u₀.1, Finset.filter_subset _ _ u₀.2⟩ γ₀
+  have hwid := hGt' ⟨v₀.val, Finset.filter_subset _ _ v₀.property⟩
+    ⟨u₀.val, Finset.filter_subset _ _ u₀.property⟩ γ₀
   rw [hsys, hK, hrecd, hslev]
   change _ ∧ _ = (Gt'.fam.identity _ _ γ₀).record.width ∧
     (Gt'.fam.identity _ _ γ₀).record.width ≤ _ ∧ (Gt'.fam.identity _ _ γ₀).record.width ≤ _ ∧ _
@@ -200,7 +203,8 @@ theorem seedKernel : SeedKernelPart := by
     simp only [OCData.termRNew, OCData.termRho, OCData.termB, OCData.termH, OCData.eps, hDα, hDq,
       hDΛ]
     exact mul_pos (mul_pos hcr (Real.sqrt_pos.mpr (mul_pos hκ1 hτ0))) (Real.rpow_pos_of_pos hE _)
-  rcases hcls ⟨v₀.1, Finset.filter_subset _ _ v₀.2⟩ ⟨u₀.1, Finset.filter_subset _ _ u₀.2⟩ γ₀
+  rcases hcls ⟨v₀.val, Finset.filter_subset _ _ v₀.property⟩
+    ⟨u₀.val, Finset.filter_subset _ _ u₀.property⟩ γ₀
     with hk | hk <;> rw [hk]
   · -- the weak paired kernel
     refine ⟨kernelSpec_admissible_mono (WeakEntryProofs.isoPairedKernel_isAdmissible rW nW kS.Lker

@@ -42,7 +42,7 @@ theorem exists_squarefree_coefficient_basis (a : SquarefreeIndex (ReplicatedInde
     intro j k
     have hz : (Module.finBasis ℚ (⊥ : Submodule ℚ L) j).val = 0 :=
       (Module.finBasis ℚ (⊥ : Submodule ℚ L) j).property
-    rw [hz, map_zero, Finsupp.zero_apply]
+    rw [hz, map_zero, zero_apply]
     exact rationalHeightLE_zero (one_le_ceil_exp p)
   · have hU : M.filtration.squarefreeCoefficientLayer (fun j : ReplicatedIndex bound => j.1) a =
         M.filtration.layer (blockDegree (fun j : ReplicatedIndex bound => j.1) a.val) := by

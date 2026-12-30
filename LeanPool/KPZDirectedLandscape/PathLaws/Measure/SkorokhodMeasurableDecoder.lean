@@ -36,11 +36,11 @@ theorem exists_measurable_code_decoder
   let : StandardBorelSpace A := hA.standardBorel
   let : Nonempty A := hAn.to_subtype
   let f : A → Y := fun x => encode x
-  have hf : Measurable f := he.comp measurable_subtype_coe
+  have hf : Measurable f := he.comp measurable_subtypeVal
   have hfi : Function.Injective f := fun x y h => Subtype.ext (hi x.property y.property h)
   have emb : MeasurableEmbedding f := hf.measurableEmbedding hfi
   let decode : Y → X := fun y => (emb.invFun y : A)
-  have hd : Measurable decode := measurable_subtype_coe.comp emb.measurable_invFun
+  have hd : Measurable decode := measurable_subtypeVal.comp emb.measurable_invFun
   have left : ∀ x ∈ A, decode (encode x) = x := by
     intro x hx
     exact congrArg Subtype.val (emb.leftInverse_invFun ⟨x, hx⟩)

@@ -34,7 +34,7 @@ theorem emb_phi43OneIdx (κ : Kappa) : (phi43PolynomialSectorF κ).emb phi43OneI
   norm_num [phi43QuadraticPolyEmb, phi43QuadraticSymbolOfIndex, phi43OneIdx]
 
 private theorem gamma_alpha_alpha' (κ : Kappa) :
-    gamma κ + phi43Alpha κ + phi43Alpha κ = κ.1 := by
+    gamma κ + phi43Alpha κ + phi43Alpha κ = κ.val := by
   simp only [gamma, phi43Alpha]; ring
 
 variable {κ : Kappa} {N : ℕ} {M : Model (phi43RegularityStructureF κ) parabolicSemigroup}
@@ -49,7 +49,7 @@ open MeasureTheory in
 /-- **Unit coefficient of the solution**. -/
 theorem phi43_unit_coeff
     (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hN : 3 ≤ N)
-    (hη₁ : -2 / 3 < η) (hκη : κ.1 < -1 / 2 - η)
+    (hη₁ : -2 / 3 < η) (hκη : κ.val < -1 / 2 - η)
     (noise : CanonicalNoise) (C : RenormalisationConstants) (a : ParabolicSpace)
     (gF : ParabolicSpace → SymbolF → ParabolicSpace → ℝ)
     (hgF : M.IsSmoothFunctionModelBelow gF (gamma κ + phi43Alpha κ + phi43Alpha κ))
@@ -124,7 +124,7 @@ theorem phi43_unit_coeff
       key.trans hint
     rw [key']
     ring
-  · have hk : 0 < κ.1 := κ.2.1
+  · have hk : 0 < κ.val := κ.property.1
     change (0 : ℝ) < gamma κ
     simp only [gamma]
     linarith

@@ -255,8 +255,8 @@ theorem exists_thin_family (hT : IsClosedSurface T) {κ : Type} [Finite κ] {Z :
     have hi₀L := hsub i₀ (Finset.mem_insert_self _ _)
     have hZ₀ : Z' i₀ = Z i₀ := h3 i₀ hi₀
     obtain ⟨a, ha, hr, ha0, ha1⟩ := (hL i₀ hi₀L).exists_arc
-    let B : Set T := V ∪ ⋃ j : {j // j ≠ i₀}, Z' j.1
-    have hB : IsClosed B := hV.union (isClosed_iUnion_of_finite fun j => h1 j.1)
+    let B : Set T := V ∪ ⋃ j : {j // j ≠ i₀}, Z' j.val
+    have hB : IsClosed B := hV.union (isClosed_iUnion_of_finite fun j => h1 j.val)
     have hends : ({u i₀, w i₀} : Set T) ⊆ V := by
       rw [← hLV i₀ hi₀L]
       exact inter_subset_right
@@ -268,7 +268,7 @@ theorem exists_thin_family (hT : IsClosedSurface T) {κ : Type} [Finite κ] {Z :
       rcases hxB with h | h
       · exact h
       · obtain ⟨j, hj⟩ := mem_iUnion.mp h
-        have := h2 i₀ j.1 j.2.symm
+        have := h2 i₀ j.val j.property.symm
         rw [hZ₀] at this
         exact this ⟨hxa, hj⟩
     obtain ⟨D, hD, hDB, hbd, hrange⟩ :=

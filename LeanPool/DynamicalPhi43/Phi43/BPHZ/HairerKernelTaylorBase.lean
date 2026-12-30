@@ -67,7 +67,7 @@ private theorem ktay_euclid_lip {g : ParabolicSpace → ℝ} (hg : ContDiff ℝ 
     (hs : ∀ z, 1 < parabolicNorm z → g z = 0) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ w k : ParabolicSpace, |g (w + k) - g w| ≤ K * ‖k‖ := by
   obtain ⟨K, hK⟩ := hg.lipschitzWith_of_hasCompactSupport (ktay_hasCompactSupport hs) (by simp)
-  refine ⟨K, K.2, fun w k => ?_⟩
+  refine ⟨K, K.val_nonneg, fun w k => ?_⟩
   have h1 := hK.dist_le_mul (w + k) w
   rwa [Real.dist_eq, dist_eq_norm, add_sub_cancel_left] at h1
 
@@ -121,7 +121,7 @@ private theorem ktay_second_order {g : ParabolicSpace → ℝ} (hg : ContDiff �
   have hc := ktay_hasCompactSupport hs
   have hd : ContDiff ℝ ∞ (fderiv ℝ g) := hg.fderiv_right (m := ∞) (by simp)
   obtain ⟨K, hK⟩ := hd.lipschitzWith_of_hasCompactSupport (hc.fderiv ℝ) (by simp)
-  refine ⟨K, K.2, fun w v => ?_⟩
+  refine ⟨K, K.val_nonneg, fun w v => ?_⟩
   set φ : ℝ → ℝ := fun r => g (w + r • v) - r * fderiv ℝ g w v with hφ
   have hline : ∀ r : ℝ, HasDerivAt (fun r : ℝ => w + r • v) v r := fun r => by
     simpa only [one_smul, id_eq] using! ((hasDerivAt_id r).smul_const v).const_add w
@@ -145,7 +145,7 @@ private theorem ktay_second_order {g : ParabolicSpace → ℝ} (hg : ContDiff �
         = ‖(fderiv ℝ g (w + r • v) - fderiv ℝ g w) v‖ := by rw [sub_apply]
       _ ≤ ‖fderiv ℝ g (w + r • v) - fderiv ℝ g w‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ K * ‖v‖ * ‖v‖ := by
-        have := mul_le_mul_of_nonneg_left h2 K.2
+        have := mul_le_mul_of_nonneg_left h2 K.val_nonneg
         exact mul_le_mul (h1.trans this) le_rfl (norm_nonneg _) (by positivity)
       _ = K * ‖v‖ ^ 2 := by ring
   have key := (convex_Icc (0 : ℝ) 1).norm_image_sub_le_of_norm_hasDerivWithin_le

@@ -311,7 +311,7 @@ theorem assemble_smoothing_and_numerics
           (show 0 ≤ (n : ℝ) / 2 by positivity)
         nlinarith
       _ = Real.exp (ε / 4) ^ n := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
   have hbase :

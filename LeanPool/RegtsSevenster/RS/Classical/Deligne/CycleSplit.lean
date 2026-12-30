@@ -174,9 +174,9 @@ theorem cycleOrbit_eq_singleton [Fintype α] [DecidableEq α]
 /-- The orbit of a moved point is the support of its cycle. -/
 theorem cycleOrbit_eq_support_cycleOf [Fintype α] [DecidableEq α]
     {π : Equiv.Perm α} {x : α}
-    (hx : π x ≠ x) : cycleOrbit π x = (π.cycleOf x).support := by
+    (hx : π x ≠ x) : cycleOrbit π x = (π.cycleOf x).supportFinset := by
   ext y
-  rw [mem_cycleOrbit, Equiv.Perm.mem_support_cycleOf_iff' hx]
+  rw [mem_cycleOrbit, Equiv.Perm.mem_supportFinset_cycleOf_iff' hx]
 
 /-- The set of orbits of a permutation, singleton orbits
 included. -/
@@ -217,7 +217,7 @@ theorem nonempty_of_mem_cycleOrbits [Fintype α] [DecidableEq α]
 theorem filter_card_one_cycleOrbits [Fintype α] [DecidableEq α]
     (π : Equiv.Perm α) :
     (cycleOrbits π).filter (fun O => O.card = 1) =
-      π.supportᶜ.image (fun x => {x}) := by
+      π.supportFinsetᶜ.image (fun x => {x}) := by
   ext O
   rw [Finset.mem_filter, Finset.mem_image]
   constructor
@@ -232,11 +232,11 @@ theorem filter_card_one_cycleOrbits [Fintype α] [DecidableEq α]
       rw [Finset.mem_singleton] at h1
       rw [h1, hxa]
     exact ⟨x, Finset.mem_compl.mpr fun hs =>
-        Equiv.Perm.mem_support.mp hs hfix,
+        Equiv.Perm.mem_supportFinset_iff.mp hs hfix,
       (cycleOrbit_eq_singleton hfix).symm⟩
   · rintro ⟨x, hx, rfl⟩
     have hfix : π x = x :=
-      Equiv.Perm.notMem_support.mp (Finset.mem_compl.mp hx)
+      Equiv.Perm.notMem_supportFinset_iff.mp (Finset.mem_compl.mp hx)
     exact ⟨cycleOrbit_eq_singleton hfix ▸
       cycleOrbit_mem_cycleOrbits π x, Finset.card_singleton x⟩
 
@@ -245,7 +245,7 @@ factors. -/
 theorem filter_card_ne_one_cycleOrbits [Fintype α] [DecidableEq α]
     (π : Equiv.Perm α) :
     (cycleOrbits π).filter (fun O => ¬O.card = 1) =
-      π.cycleFactorsFinset.image Equiv.Perm.support := by
+      π.cycleFactorsFinset.image Equiv.Perm.supportFinset := by
   ext O
   rw [Finset.mem_filter, Finset.mem_image]
   constructor
@@ -255,20 +255,20 @@ theorem filter_card_ne_one_cycleOrbits [Fintype α] [DecidableEq α]
       (by rw [cycleOrbit_eq_singleton hfix, Finset.card_singleton])
     exact ⟨π.cycleOf x,
       Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr
-        (Equiv.Perm.mem_support.mpr hx),
+        (Equiv.Perm.mem_supportFinset_iff.mpr hx),
       (cycleOrbit_eq_support_cycleOf hx).symm⟩
   · rintro ⟨c, hc, rfl⟩
     have hcyc : c.IsCycle :=
       (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1
-    obtain ⟨a, ha⟩ := hcyc.nonempty_support
+    obtain ⟨a, ha⟩ := hcyc.nonempty_supportFinset
     have hπa : π a ≠ a := by
       rw [← (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).2 a ha]
-      exact Equiv.Perm.mem_support.mp ha
+      exact Equiv.Perm.mem_supportFinset_iff.mp ha
     have hcc : c = π.cycleOf a := Equiv.Perm.cycle_is_cycleOf ha hc
     refine ⟨?_, ?_⟩
     · rw [hcc, ← cycleOrbit_eq_support_cycleOf hπa]
       exact cycleOrbit_mem_cycleOrbits π a
-    · have h2 := hcyc.two_le_card_support
+    · have h2 := hcyc.two_le_card_supportFinset
       omega
 
 /-- **The completed cycle product is the orbit product**: the
@@ -286,17 +286,17 @@ theorem cycleFunG_eq_prod_cycleOrbits [Fintype α] [DecidableEq α]
   rw [Finset.prod_image (fun c hc c' hc' h => by
     have hcyc : Equiv.Perm.IsCycle c :=
       (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1
-    obtain ⟨a, ha⟩ := hcyc.nonempty_support
-    have ha' : a ∈ c'.support := h ▸ ha
+    obtain ⟨a, ha⟩ := hcyc.nonempty_supportFinset
+    have ha' : a ∈ c'.supportFinset := h ▸ ha
     rw [Equiv.Perm.cycle_is_cycleOf ha hc,
       Equiv.Perm.cycle_is_cycleOf ha' hc'])]
-  have hsing : ∏ x ∈ π.supportᶜ, t ({x} : Finset α).card =
+  have hsing : ∏ x ∈ π.supportFinsetᶜ, t ({x} : Finset α).card =
       (t 1) ^ (Fintype.card α - π.cycleType.sum) := by
     rw [Finset.prod_congr rfl fun x _ => by
       rw [Finset.card_singleton]]
     rw [Finset.prod_const, Finset.card_compl,
       Equiv.Perm.sum_cycleType]
-  have hbig : ∏ c ∈ π.cycleFactorsFinset, t c.support.card =
+  have hbig : ∏ c ∈ π.cycleFactorsFinset, t c.supportFinset.card =
       (π.cycleType.map t).prod := by
     rw [Equiv.Perm.cycleType_def, Multiset.map_map]
     rfl
@@ -329,7 +329,7 @@ theorem cycleOrbit_subtypePerm [Fintype α] [DecidableEq α]
       (Equiv.Perm.sameCycle_subtypePerm.mp (mem_cycleOrbit.mp hy'))
   · intro hy
     have hsc := mem_cycleOrbit.mp hy
-    have hys : y ∈ s := cycleOrbit_subset_of_invariant h x.2 hy
+    have hys : y ∈ s := cycleOrbit_subset_of_invariant h x.property hy
     exact ⟨⟨y, hys⟩, mem_cycleOrbit.mpr
       (Equiv.Perm.sameCycle_subtypePerm.mpr hsc), rfl⟩
 
@@ -348,7 +348,7 @@ theorem cycleFunG_subtypePerm [Fintype α] [DecidableEq α]
     obtain ⟨x, rfl⟩ := mem_cycleOrbits.mp hO
     rw [cycleOrbit_subtypePerm h x, Finset.mem_filter]
     exact ⟨cycleOrbit_mem_cycleOrbits π ↑x,
-      cycleOrbit_subset_of_invariant h x.2⟩
+      cycleOrbit_subset_of_invariant h x.property⟩
   · intro O hO
     rw [Finset.mem_filter] at hO
     obtain ⟨x, rfl⟩ := mem_cycleOrbits.mp hO.1

@@ -102,7 +102,7 @@ theorem source_exponential_geometric_majorant
     have hh := mul_le_mul_of_nonpos_left (hn.trans hd) (neg_nonpos.mpr hb.le)
     nlinarith only [hh]
   have hh := exp_le_exp.mpr he
-  simpa only [exp_add, exp_nat_mul] using hh
+  simpa only [exp_add, exp_natCast_mul] using hh
 
 /-- The full exponential-cost sum has an explicit upper bound tending
 to zero as the initial scale increases. This makes the uniform small-sum

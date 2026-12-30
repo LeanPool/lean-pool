@@ -47,7 +47,7 @@ variable {K : Type v} [Field K]
 namespace FormalExpression
 
 /-- The Hessenberg product of the ordinal values of the factors. -/
-def valueProd (w : FormalExpression K) : NatOrdinal := (w.map fun x ↦ ordinalValue x.1).prod
+def valueProd (w : FormalExpression K) : NatOrdinal := (w.map fun x ↦ ordinalValue x.val).prod
 
 theorem valueProd_zero : valueProd (0 : FormalExpression K) = 1 := (rfl)
 
@@ -56,14 +56,14 @@ theorem valueProd_add (w w' : FormalExpression K) :
   rw [valueProd, valueProd, valueProd, Multiset.map_add, Multiset.prod_add]
 
 theorem valueProd_replicate (n : ℕ) (x : SeriesWithOrdinalValueAboveOne K) :
-    valueProd (Multiset.replicate n x) = ordinalValue x.1 ^ n := by
+    valueProd (Multiset.replicate n x) = ordinalValue x.val ^ n := by
   rw [valueProd, Multiset.map_replicate, Multiset.prod_replicate]
 
 theorem eval_add (w w' : FormalExpression K) : eval (w + w') = eval w * eval w' := by
   rw [eval_eq, eval_eq, eval_eq, Multiset.map_add, Multiset.prod_add]
 
 theorem eval_replicate (n : ℕ) (x : SeriesWithOrdinalValueAboveOne K) :
-    eval (Multiset.replicate n x) = x.1 ^ n := by
+    eval (Multiset.replicate n x) = x.val ^ n := by
   rw [eval_eq, Multiset.map_replicate, Multiset.prod_replicate]
 
 theorem one_le_valueProd (w : FormalExpression K) : 1 ≤ valueProd w := by
@@ -72,15 +72,15 @@ theorem one_le_valueProd (w : FormalExpression K) : 1 ≤ valueProd w := by
   | cons a s ih =>
     rw [valueProd, Multiset.map_cons, Multiset.prod_cons, ← valueProd]
     calc (1 : NatOrdinal) = 1 * 1 := (one_mul 1).symm
-      _ ≤ ordinalValue a.1 * valueProd s := mul_le_mul' a.2.le ih
+      _ ≤ ordinalValue a.val * valueProd s := mul_le_mul' a.property.le ih
 
 theorem one_lt_valueProd {w : FormalExpression K} (hw : w ≠ 0) : 1 < valueProd w := by
   obtain ⟨a, ha⟩ := Multiset.exists_mem_of_ne_zero hw
   obtain ⟨s, rfl⟩ := Multiset.exists_cons_of_mem ha
   rw [valueProd, Multiset.map_cons, Multiset.prod_cons, ← valueProd]
-  calc (1 : NatOrdinal) < ordinalValue a.1 := a.2
-    _ = ordinalValue a.1 * 1 := (mul_one _).symm
-    _ ≤ ordinalValue a.1 * valueProd s := mul_le_mul' le_rfl (one_le_valueProd s)
+  calc (1 : NatOrdinal) < ordinalValue a.val := a.property
+    _ = ordinalValue a.val * 1 := (mul_one _).symm
+    _ ≤ ordinalValue a.val * valueProd s := mul_le_mul' le_rfl (one_le_valueProd s)
 
 open Classical in
 /-- Splitting an expression at its selected factor. -/
@@ -124,35 +124,35 @@ theorem ordinalValue_eval [CharZero K] (w : FormalExpression K) :
     ⟨selectedExponent w hw - 1, by have := one_le_selectedExponent w hw; omega⟩
   have hdecomp : w = Multiset.replicate (m + 1) x + r := by
     rw [hrdef, hx, ← hm, replicate_selectedExponent_add_unselected]
-  have heval : eval w = x.1 ^ (m + 1) * eval r := by
+  have heval : eval w = x.val ^ (m + 1) * eval r := by
     conv_lhs => rw [hdecomp]
     rw [eval_add, eval_replicate]
-  have hvp : valueProd w = ordinalValue x.1 ^ (m + 1) * valueProd r := by
+  have hvp : valueProd w = ordinalValue x.val ^ (m + 1) * valueProd r := by
     conv_lhs => rw [hdecomp]
     rw [valueProd_add, valueProd_replicate]
   have hr : ordinalValue (eval r) = valueProd r :=
     IH r fun hr0 ↦ complexityLT_unselected hw hr0
   -- the induction hypothesis at the reduced expression, for any admissible truncation factors
-  have hIHred : ∀ t : FormalExpression K, (∀ u ∈ t, ordinalValue u.1 < ordinalValue x.1) →
+  have hIHred : ∀ t : FormalExpression K, (∀ u ∈ t, ordinalValue u.val < ordinalValue x.val) →
       (∀ u ∈ t, x.principalValue ≤ u.principalValue) →
-      ordinalValue (eval t * x.1 ^ m * (eval r * eval r))
-        = valueProd t * ordinalValue x.1 ^ m * (valueProd r * valueProd r) := by
+      ordinalValue (eval t * x.val ^ m * (eval r * eval r))
+        = valueProd t * ordinalValue x.val ^ m * (valueProd r * valueProd r) := by
     intro t ht htp
     have hred := IH (reduced w hw t) fun hne ↦ complexityLT_reduced w hw t ht htp hne
     rw [reduced_eq, hm, Nat.add_sub_cancel] at hred
     simpa only [eval_add, eval_replicate, valueProd_add, valueProd_replicate] using hred
   -- the eventual hypothesis of Lemma 8.2
   have hkey : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet x →
-      ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ * x.1 ^ m * (eval r * eval r))
-        = ordinalValue x.1 ^ m * ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ)
+      ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ * x.val ^ m * (eval r * eval r))
+        = ordinalValue x.val ^ m * ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ)
             * valueProd r * valueProd r := by
     obtain ⟨η, hη, hlt⟩ := exists_ordinalValue_translatedTruncation_lt x
     rw [eventually_nhdsLT_iff_exists]
     refine ⟨η, hη, fun γ hlow hhigh hγ ↦ ?_⟩
-    have hgv : ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ) < ordinalValue x.1 := hlt γ hlow
-        hhigh
-    by_cases hg1 : 1 < ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ)
-    · have h := hIHred {⟨translatedTruncation (x.1 : K⟦ℝ⟧) γ, hg1⟩}
+    have hgv : ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ) <
+        ordinalValue x.val := hlt γ hlow hhigh
+    by_cases hg1 : 1 < ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ)
+    · have h := hIHred {⟨translatedTruncation (x.val : K⟦ℝ⟧) γ, hg1⟩}
         (fun u hu ↦ by rw [Multiset.mem_singleton.mp hu]; exact hgv)
         (fun u hu ↦ by
           rw [Multiset.mem_singleton.mp hu]
@@ -161,8 +161,8 @@ theorem ordinalValue_eval [CharZero K] (w : FormalExpression K) :
         Multiset.prod_singleton, Multiset.prod_singleton] at h
       rw [h]
       ac_rfl
-    · have hone : ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ) = 1 := by
-        have hne : ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ) ≠ 0 := by
+    · have hone : ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ) = 1 := by
+        have hne : ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ) ≠ 0 := by
           rw [(mem_residualPointSet_iff.mp hγ).2]
           exact x.residualValue_ne_zero
         rcases eq_or_lt_of_le (Order.one_le_iff_pos.mpr (pos_iff_ne_zero.mpr hne)) with h | h
@@ -182,15 +182,15 @@ theorem ordinalValue_eval [CharZero K] (w : FormalExpression K) :
   · -- at least one other factor: the general form
     have hc1 : 1 < ordinalValue (eval r) := hr ▸ one_lt_valueProd hr0
     set c : SeriesWithOrdinalValueAboveOne K := ⟨eval r, hc1⟩ with hcdef
-    have hce : c.1 = eval r := rfl
+    have hce : c.val = eval r := rfl
     have hp' : x.principalValue ≤ c.principalValue :=
       principalValue_le_of_forall_mem x c r
         (fun y hy ↦ (isSelected_selected w hw).min_principalValue y (mem_unselected.mp hy).1)
         (by rw [hce]; exact hr)
     have hev : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet x →
-        ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ * x.1 ^ m * c.1 ^ 2)
-          = ordinalValue x.1 ^ m * ordinalValue (translatedTruncation (x.1 : K⟦ℝ⟧) γ)
-              * ordinalValue c.1 * ordinalValue c.1 := by
+        ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ * x.val ^ m * c.val ^ 2)
+          = ordinalValue x.val ^ m * ordinalValue (translatedTruncation (x.val : K⟦ℝ⟧) γ)
+              * ordinalValue c.val * ordinalValue c.val := by
       refine hkey.mono fun γ hγ hmem ↦ ?_
       rw [hce, sq, hr]
       exact hγ hmem

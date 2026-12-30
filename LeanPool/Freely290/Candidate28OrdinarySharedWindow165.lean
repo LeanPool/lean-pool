@@ -23,7 +23,8 @@ Finite checks and representation data for escalation candidate 28.
 @[expose] public section
 namespace Freely290
 
-private def candidate28OrdinarySharedWindow165Rows : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate28OrdinarySharedWindow165Rows`. -/
+private def candidate28OrdinarySharedWindow165RowsChunk0 : List ShiftMaskRow :=
   [⟨0,
       freelyPackedNat%[
           0x6aeec2eca8ea4ae6,
@@ -158,8 +159,11 @@ private def candidate28OrdinarySharedWindow165Rows : List ShiftMaskRow :=
           0x0200000000000400000000000008040200200000000000000000000000000400,
           0x2000400000002400000080000000000000000000000006000080080000000400,
           0x0000000000000400000800000000044800000020000000000000000000004400
-        ]⟩,
-    ⟨3,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate28OrdinarySharedWindow165Rows`. -/
+private def candidate28OrdinarySharedWindow165RowsChunk1 : List ShiftMaskRow :=
+  [⟨3,
       freelyPackedNat%[
           0x40000000000040000000000000000000000000000000000000000000000,
           0x0400000000000400000000040000000000000000000000000000000000000400,
@@ -246,8 +250,11 @@ private def candidate28OrdinarySharedWindow165Rows : List ShiftMaskRow :=
           0x0000200000000000000200040000000000000000000000000000008000000000,
           0x0000080000000000000000080000000400000080000000400000000000000000,
           0x4000000020000004000000020004000000000000020000000000000020000000
-        ]⟩,
-    ⟨5,
+        ]⟩]
+
+/-- Chunk 2 of the table `candidate28OrdinarySharedWindow165Rows`. -/
+private def candidate28OrdinarySharedWindow165RowsChunk2 : List ShiftMaskRow :=
+  [⟨5,
       freelyPackedNat%[
           0x400000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000004000000000000000000000000000000000000000000,
@@ -369,6 +376,10 @@ private def candidate28OrdinarySharedWindow165Rows : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000004000000000000,
           6 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate28OrdinarySharedWindow165Rows : List ShiftMaskRow :=
+  candidate28OrdinarySharedWindow165RowsChunk0 ++ candidate28OrdinarySharedWindow165RowsChunk1 ++
+    candidate28OrdinarySharedWindow165RowsChunk2
 private def candidate28OrdinarySharedWindow165Cost (z : ℕ) :=
   8930 * z ^ 2
 private theorem candidate28OrdinarySharedWindow165Cover :

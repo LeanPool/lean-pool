@@ -221,9 +221,9 @@ theorem profileCost_measure_raw (F : Measure ℝ≥0) [IsProbabilityMeasure F] (
     simp only [Tst, ite_eq_left hxy, mem_ofPred_eq]
     exact hfail
   have hnorm := profileCost_K_eq_norm_sub μ t x y hlZ
-  change K = μ.1 (point y - point x) - tangentLine μ t _ (y - x) at hnorm
+  change K = μ.val (point y - point x) - tangentLine μ t _ (y - x) at hnorm
   obtain ⟨hmlo, hmhi⟩ := hmean P hP μ hμ x y hxy
-  change μ.1 (point y - point x) ≤ Mean x y at hmlo
+  change μ.val (point y - point x) ≤ Mean x y at hmlo
   change Mean x y ≤ _ at hmhi
   have herr₁ : B₁ * v ≤ C * Q ^ p' * scaleR μ s t :=
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hB₂.le) hv₀).trans hbound₁

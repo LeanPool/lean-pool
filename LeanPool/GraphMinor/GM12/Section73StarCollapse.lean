@@ -84,7 +84,7 @@ theorem exists_star_collapse
       · exact (hcap ⟨hAxy.1, hx⟩).trans (hcap ⟨hAxy.2, hy⟩).symm
     obtain ⟨u, p, hp0, hp1⟩ := hlines i (Or.inl rfl)
     let a : unitInterval → S := fun t => f (p t).val
-    have ha : IsArcMap a := ⟨f.continuous.comp (continuous_subtype_val.comp p.continuous),
+    have ha : IsArcMap a := ⟨f.continuous.comp (continuous_subtypeVal.comp p.continuous),
       fun _ _ h => p.injective (Subtype.ext (hinj (p _).property (p _).property h))⟩
     have hrange : range a = f '' L i := by
       ext x

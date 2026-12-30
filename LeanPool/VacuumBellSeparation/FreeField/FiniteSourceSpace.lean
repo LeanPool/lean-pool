@@ -63,17 +63,17 @@ noncomputable def finiteSourceIsometry :
   norm_map' _ := rfl
 
 theorem finiteSourceSpace_norm_sq (u : FiniteSourceSpace hm S) :
-    ‖u‖ ^ 2 = timeZeroFourierCovariance m u.1 u.1 :=
-  norm_timeZeroL2_sq hm u.1
+    ‖u‖ ^ 2 = timeZeroFourierCovariance m u.val u.val :=
+  norm_timeZeroL2_sq hm u.val
 
 theorem finiteSourceSpace_inner (u v : FiniteSourceSpace hm S) :
-    ⟪u, v⟫_ℝ = timeZeroFourierCovariance m u.1 v.1 := by
+    ⟪u, v⟫_ℝ = timeZeroFourierCovariance m u.val v.val := by
   have hr := norm_add_sq_real u v
   have hc := norm_add_sq (𝕜 := ℂ) (finiteSourceMap hm S u) (finiteSourceMap hm S v)
   rw [← map_add] at hc
   change ‖u + v‖ ^ 2 = ‖u‖ ^ 2 +
-    2 * (⟪timeZeroL2 hm u.1, timeZeroL2 hm v.1⟫_ℂ).re + ‖v‖ ^ 2 at hc
-  have he : ⟪u, v⟫_ℝ = (⟪timeZeroL2 hm u.1, timeZeroL2 hm v.1⟫_ℂ).re := by
+    2 * (⟪timeZeroL2 hm u.val, timeZeroL2 hm v.val⟫_ℂ).re + ‖v‖ ^ 2 at hc
+  have he : ⟪u, v⟫_ℝ = (⟪timeZeroL2 hm u.val, timeZeroL2 hm v.val⟫_ℂ).re := by
     linarith
   rw [he]
   rw [inner_timeZeroL2_gram]
@@ -87,9 +87,9 @@ noncomputable def finiteSourceCommutation :
   realCommutation (finiteSourceIsometry hm S)
 
 theorem finiteSourceCommutation_symplectic (u v : FiniteSourceSpace hm S) :
-    ⟪u, finiteSourceCommutation hm S v⟫_ℝ = timeZeroSymplectic u.1 v.1 := by
+    ⟪u, finiteSourceCommutation hm S v⟫_ℝ = timeZeroSymplectic u.val v.val := by
   erw [finiteSourceCommutation, inner_realCommutation]
-  change 2 * (⟪timeZeroL2 hm u.1, timeZeroL2 hm v.1⟫_ℂ).im = _
+  change 2 * (⟪timeZeroL2 hm u.val, timeZeroL2 hm v.val⟫_ℂ).im = _
   rw [inner_timeZeroL2_gram]
   simp [Complex.mul_im]
 
@@ -107,7 +107,7 @@ theorem finiteSourceCommutation_injective
   apply LinearMap.ker_eq_bot'.mpr
   intro u hu
   apply Subtype.ext
-  apply hnd u.1 u.2
+  apply hnd u.val u.property
   intro v hv
   erw [← finiteSourceCommutation_symplectic hm S u (⟨v, hv⟩ : FiniteSourceSpace hm S)]
   have h := realCommutation_skew_inner (finiteSourceIsometry hm S) u ⟨v, hv⟩

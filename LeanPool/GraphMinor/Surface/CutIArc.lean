@@ -68,13 +68,13 @@ theorem presents_disc (k : ℕ) (e : Bool) : Presents (sW [(k, e)]) discMap := b
       simp
   refine ⟨?_, ?_, ?_⟩
   · refine continuousOn_iff_continuous_domRestrict.mpr ?_
-    refine Continuous.subtype_mk (f := fun a : Dsk (sW [(k, e)]) => a.1.2) (by fun_prop) (fun a
-      => by simpa using ((hD _).mp a.2).2) |>.congr ?_
+    refine Continuous.subtype_mk (f := fun a : Dsk (sW [(k, e)]) => a.val.2) (by fun_prop) (fun a
+      => by simpa using ((hD _).mp a.property).2) |>.congr ?_
     rintro ⟨a, ha⟩
     simp [discMap, ((hD _).mp ha).2, domRestrict_apply]
   · refine eq_univ_of_forall fun z => ?_
-    have hz : ‖z.1‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2
-    exact ⟨(0, z.1), (hD _).mpr ⟨rfl, hz⟩, by simp [discMap, hz]⟩
+    have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
+    exact ⟨(0, z.val), (hD _).mpr ⟨rfl, hz⟩, by simp [discMap, hz]⟩
   · intro a ha b hb
     refine ⟨fun he => ?_, fun hp => by rw [prel_one hp]⟩
     obtain ⟨h1, h2⟩ := (hD _).mp ha
@@ -149,10 +149,11 @@ theorem same_of_cuff (hψ : IsCutting ψ F) (hF : IsClosed F) (L : ArcLift ψ F 
   have hlt := lift_lt_add_one hmc (inj_of_lift hmξ hix)
   have m0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have m1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  have hc : ContinuousOn (fun u => (φ (ee (lin (m 1) (m 0 + 1) u))).1) (Icc 0 1) := by
-    refine continuous_subtype_val.comp_continuousOn (φ.continuous.comp_continuousOn ?_)
+  have hc : ContinuousOn (fun u => (φ (ee (lin (m 1) (m 0 + 1) u))).val) (Icc 0 1) := by
+    refine continuous_subtypeVal.comp_continuousOn (φ.continuous.comp_continuousOn ?_)
     exact continuous_ee.comp_continuousOn (continuousOn_lin _ _)
-  have key := same_cuff_of_curve hψ hF hc (fun u _ => hCb (φ _).2) (fun u hu' hmem => ?_) ?_ ?_
+  have key := same_cuff_of_curve hψ hF hc (fun u _ => hCb (φ _).property)
+      (fun u hu' hmem => ?_) ?_ ?_
   · simp only [lin_zero, lin_one, ee_add_one] at key
     rw [hmξ 1 m1, L'.hξ 1 m1] at key
     rw [hmξ 0 m0, L'.hξ 0 m0] at key
@@ -162,7 +163,7 @@ theorem same_of_cuff (hψ : IsCutting ψ F) (hF : IsClosed F) (L : ArcLift ψ F 
     · rw [← h2, ← h3]
       exact key
   · have hv : lin (m 1) (m 0 + 1) u ∈ Ioo (m 1) (m 0 + 1) := lin_mem hu' hlt
-    have hm' : (φ (ee (lin (m 1) (m 0 + 1) u))).1 ∈ ψ ⁻¹' F := hmem
+    have hm' : (φ (ee (lin (m 1) (m 0 + 1) u))).val ∈ ψ ⁻¹' F := hmem
     rw [hu, ← hxim, ← heim] at hm'
     rcases hm' with ⟨v, hv1, hv2⟩ | ⟨v, hv1, hv2⟩
     · have h7 : φ (ee (m v)) = φ (ee (lin (m 1) (m 0 + 1) u)) := Subtype.ext ((hmξ v hv1).trans hv2)
@@ -173,7 +174,7 @@ theorem same_of_cuff (hψ : IsCutting ψ F) (hF : IsClosed F) (L : ArcLift ψ F 
         (by linarith [hv.2]) h8
     · have h7 : η' v ∈ η '' Icc 0 1 := heim ▸ ⟨v, hv1, rfl⟩
       obtain ⟨w, hw, hw'⟩ := h7
-      exact hη w hw (by rw [hw', hv2]; exact (φ _).2)
+      exact hη w hw (by rw [hw', hv2]; exact (φ _).property)
   · simp only [lin_zero]
     rw [hmξ 1 m1, L'.hξ 1 m1]
     rcases ha' with ⟨-, h3⟩ | ⟨-, h3⟩ <;> rw [h3] <;> assumption
@@ -185,15 +186,15 @@ omit [T2Space Y] in
 /-- A part of a cuff that avoids the preimage of `F` joins its ends in the boundary. -/
 theorem same_of_gap (hψ : IsCutting ψ F) (hF : IsClosed F) {C : Set Y} (hCb : C ⊆ bd Y)
   (φ : Circle ≃ₜ C) {p q : ℝ} (hpq : p < q)
-    (hv : ∀ v ∈ Ioo p q, ψ (φ (ee v)).1 ∉ F) (h0 : ψ (φ (ee p)).1 ∈ bd S) (h1 : ψ (φ
-      (ee q)).1 ∈ bd S) :
-    connectedComponentIn (bd S) (ψ (φ (ee p)).1) = connectedComponentIn (bd S) (ψ (φ (ee q)).1)
+    (hv : ∀ v ∈ Ioo p q, ψ (φ (ee v)).val ∉ F) (h0 : ψ (φ (ee p)).val ∈ bd S) (h1 : ψ (φ
+      (ee q)).val ∈ bd S) :
+    connectedComponentIn (bd S) (ψ (φ (ee p)).val) = connectedComponentIn (bd S) (ψ (φ (ee q)).val)
       := by
-  have hc : ContinuousOn (fun u => (φ (ee (lin p q u))).1) (Icc 0 1) := by
-    refine continuous_subtype_val.comp_continuousOn (φ.continuous.comp_continuousOn ?_)
+  have hc : ContinuousOn (fun u => (φ (ee (lin p q u))).val) (Icc 0 1) := by
+    refine continuous_subtypeVal.comp_continuousOn (φ.continuous.comp_continuousOn ?_)
     exact continuous_ee.comp_continuousOn (continuousOn_lin _ _)
-  have key := same_cuff_of_curve (γ := fun u => (φ (ee (lin p q u))).1) hψ hF hc (fun u _ => hCb
-    (φ _).2)
+  have key := same_cuff_of_curve (γ := fun u => (φ (ee (lin p q u))).val) hψ hF hc (fun u _ => hCb
+    (φ _).property)
     (fun u hu => hv _ (lin_mem hu hpq)) (by simpa only [lin_zero] using h0)
       (by simpa only [lin_one] using h1)
   simpa only [lin_zero, lin_one] using key
@@ -281,14 +282,14 @@ theorem connected_cut_arc_models {S Y : Type u} [TopologicalSpace S] [Topologica
       obtain ⟨e'⟩ := homeo_of_nf hp h5 h6
       rw [hlen, show c - 1 + 1 = c by omega] at e'
       have h0 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-      have hb1 : ψ (φ (ee p)).1 = a' 1 := by rw [e1, L'.hξ 1 h0]
-      have hb2 : ψ (φ (ee q)).1 = a' 0 := by
+      have hb1 : ψ (φ (ee p)).val = a' 1 := by rw [e1, L'.hξ 1 h0]
+      have hb2 : ψ (φ (ee q)).val = a' 0 := by
         rw [e2, ofs_true, L'.hη 0 hex]
       have hends : a' 0 ∈ bd S ∧ a' 1 ∈ bd S := by
         rcases ha' with ⟨h2, h3⟩ | ⟨h2, h3⟩ <;> rw [h2, h3, ha0, ha1]
           <;> exact ⟨by assumption, by assumption⟩
       have key := same_of_gap hψ hFc (hdc hC) φ hpq (fun v hv hF' => by
-        have hm' : (φ (ee v)).1 ∈ ψ ⁻¹' F := hF'
+        have hm' : (φ (ee v)).val ∈ ψ ⁻¹' F := hF'
         rw [hub'] at hm'
         rcases hm' with ⟨u, hu, hu'⟩ | ⟨u, hu, hu'⟩
         · exact (e3 v hv u hu).1 hu'.symm

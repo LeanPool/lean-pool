@@ -10,6 +10,10 @@ public import Mathlib.Algebra.Group.Commutator
 import TauCeti.GroupTheory.FreeGroup.Centralizer
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Group
+import Mathlib.GroupTheory.FreeGroup.Center
+import TauCeti.Algebra.Group.ProperPower
+import TauCeti.GroupTheory.FreeGroup.ProperPower.Basic
+import TauCeti.GroupTheory.ProperPower
 
 /-!
 # The automorphisms of the free group of rank two and the commutator of the generators
@@ -105,11 +109,11 @@ theorem exists_apply_commutator (φ : AutF₂) :
       ← zpow_mul, detAut_mul_self]
     group
 
-private lemma not_isProperPower : ¬ Group.IsProperPower commutator :=
+private lemma not_isProperPower : ¬ TauCeti.IsProperPower commutator :=
   FreeGroup.not_isProperPower_commutator (a := (0 : Fin 2)) (b := 1) (by decide)
 
 private lemma commutator_ne_one : commutator ≠ 1 :=
-  Group.ne_one_of_not_isProperPower not_isProperPower
+  TauCeti.ne_one_of_not_isProperPower not_isProperPower
 
 /-- The centraliser of `[x, y]` is the cyclic subgroup which it generates. -/
 lemma centralizer_commutator :
@@ -136,7 +140,7 @@ private lemma conj_commutator_ne_inv (w : FreeGroup (Fin 2)) :
     by_cases hw : w ^ 2 = 1
     · rw [(pow_eq_one_iff_left two_ne_zero).1 hw]
       exact Commute.one_right _
-    · exact IsFreeGroup.commute_of_commute hw h2 ((Commute.refl w).pow_left 2)
+    · exact IsFreeGroup.commute_trans h2 ((Commute.refl w).pow_left 2) hw
   rw [← h3.eq, mul_inv_cancel_right] at h
   have h4 := zpow_commutator_injective (a₁ := 1) (a₂ := -1) (by simpa using h)
   exact absurd h4 (by decide)
@@ -238,9 +242,8 @@ theorem zpow_conj_commutator_injective :
     group
   by_contra hkl
   have h3 : Commute commutator (of 0) :=
-    IsFreeGroup.commute_of_commute
+    IsFreeGroup.commute_trans ((Commute.refl commutator).zpow_right _) h2
       (fun h0 => sub_ne_zero.2 hkl (zpow_commutator_injective (h0.trans (zpow_zero _).symm)))
-      ((Commute.refl commutator).zpow_right _) h2
   exact absurd h3.eq (by rw [commutator_eq]; decide)
 
 /-- An automorphism `φ` of `commutatorStabilizer` acts by `det φ` on the kernel. -/

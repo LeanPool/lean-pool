@@ -71,7 +71,7 @@ theorem exp_neg_one_lt_sharpConstant {n : ℕ} (hn : 1 ≤ n) :
     · positivity
     · exact hn0
   have hexp : (Real.exp ((1 : ℝ) / n)) ^ n = Real.exp 1 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     field_simp
   rw [sharpConstant_eq_inv n hn0, Real.exp_neg]

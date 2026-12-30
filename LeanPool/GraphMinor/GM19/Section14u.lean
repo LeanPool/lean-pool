@@ -115,7 +115,7 @@ theorem Stair.exists_top {Wa Wb : Set Shat} {a : WheelFrame Da Wa} {b : WheelFra
     omega
 
 /-- The hypotheses of the outline, for two sequences of wheels. -/
-structure OutlineData (fa : ∀ W : ↥𝒲a, WheelFrame Da W.1) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.1)
+structure OutlineData (fa : ∀ W : ↥𝒲a, WheelFrame Da W.val) (fb : ∀ W : ↥𝒲b, WheelFrame Db W.val)
   (p : ↥𝒲a → ↥𝒲b) (Out : Shat → Shat → Prop) (Sym : ↥𝒲a → ℕ → ℕ → Prop) {β : Type*}
     (Ω : QuasiOrder β)
     (ξa : Arm Da.P.Γ → β) (ξb : Arm Db.P.Γ → β) : Prop where
@@ -126,14 +126,14 @@ structure OutlineData (fa : ∀ W : ↥𝒲a, WheelFrame Da W.1) (fb : ∀ W : �
   hub : ∀ W (hc : (fa W).H.V.ncard ≠ 1), ∃ hc' : (fb (p W)).H.V.ncard ≠ 1, Ω.le (ξa
     ((fa W).hubArm hc)) (ξb ((fb (p W)).hubArm hc'))
   out_hat : ∀ {y x}, Out y x → y ∈ Db.P.Γ.hatV cap ∧ x ∈ Da.P.Γ.hatV cap
-  out_off_b : ∀ {y x}, Out y x → ∀ W : ↥𝒲b, y ∉ discInt W.1
-  out_off_a : ∀ {y x}, Out y x → ∀ W : ↥𝒲a, x ∉ discInt W.1
-  out_ne : ∀ x ∈ Da.P.Γ.hatV cap, (∀ W : ↥𝒲a, x ∉ discInt W.1) → ∃ y, Out y x
+  out_off_b : ∀ {y x}, Out y x → ∀ W : ↥𝒲b, y ∉ discInt W.val
+  out_off_a : ∀ {y x}, Out y x → ∀ W : ↥𝒲a, x ∉ discInt W.val
+  out_ne : ∀ x ∈ Da.P.Γ.hatV cap, (∀ W : ↥𝒲a, x ∉ discInt W.val) → ∃ y, Out y x
   out_conn : ∀ {y y' x}, Out y x → Out y' x → Relation.ReflTransGen (OutStep fb Out x) y y'
 
 /-- **The outline of (14.1).** -/
-theorem OutlineData.exists_outline {fa : ∀ W : ↥𝒲a, WheelFrame Da W.1} {fb : ∀ W : ↥𝒲b, WheelFrame
-  Db W.1} {p : ↥𝒲a → ↥𝒲b} {Out : Shat → Shat → Prop} {Sym : ↥𝒲a → ℕ → ℕ
+theorem OutlineData.exists_outline {fa : ∀ W : ↥𝒲a, WheelFrame Da W.val} {fb : ∀ W : ↥𝒲b, WheelFrame
+  Db W.val} {p : ↥𝒲a → ↥𝒲b} {Out : Shat → Shat → Prop} {Sym : ↥𝒲a → ℕ → ℕ
     → Prop} {β : Type*} {Ω : QuasiOrder β}
     {ξa : Arm Da.P.Γ → β} {ξb : Arm Db.P.Γ → β} (h : OutlineData fa fb p Out Sym Ω ξa ξb)
       (hd : χ.IsDisjoint) (hfa : 𝒲a.Finite) (hda : 𝒲a.PairwiseDisjoint id) (hfb : 𝒲b.Finite)

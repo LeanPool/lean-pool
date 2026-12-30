@@ -63,7 +63,7 @@ theorem abs_density_le_of_orderUnit {k : ℕ} {T : LocalProductCurrent n U k} (h
   obtain ⟨Cf, -, hCf⟩ := hT.exists_abs_density_le γ
   set σU := hT.traceMeasureOn
   have hfm : Measurable (fun x : U => hT.density γ x) :=
-    (hT.measurable_density γ).comp measurable_subtype_coe
+    (hT.measurable_density γ).comp measurable_subtypeVal
   have key : ∀ (s : ℝ),
       C • formPower (standardHermitianTwoForm n) k + s • (γ : RealForm n (2 * k)) ∈ spCone k →
       ∀ᵐ x : U ∂σU, 0 ≤ C + s * hT.density γ (x : E) := by
@@ -149,7 +149,7 @@ theorem exists_mass_ddcMul_le {K L : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (
       C • formPower (standardHermitianTwoForm n) (m + 1) - (γ a b : RealForm n (2 * (m + 1))) ∈
         spCone (m + 1) ∧
       C • formPower (standardHermitianTwoForm n) (m + 1) + (γ a b : RealForm n (2 * (m + 1))) ∈
-        spCone (m + 1) := fun a b => exists_orderUnit (γ a b).2
+        spCone (m + 1) := fun a b => exists_orderUnit (γ a b).property
   choose Cγ hCγ0 hCγ1 hCγ2 using hord
   refine ⟨(1 / (4 * Real.pi)) * ∑ a, ∑ b, Cψ a b * Cγ a b, ?_, ?_⟩
   · refine mul_nonneg (by positivity) (Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ =>

@@ -246,18 +246,18 @@ theorem blackBlock_measurable_stationary_independent (ν : Measure ℝ) [IsProba
     ∀ T : Finset (ℕ × ℕ),
       (∀ u ∈ T, ∀ v ∈ T, u ≠ v → 2 < Nat.dist u.1 v.1 ∨ 2 < Nat.dist u.2 v.2) →
       iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} =>
-        {ω : Environment | IsBlackBlock (topSites ω) N c₁ ((v.1.1 : ℤ), (v.1.2 : ℤ))})
+        {ω : Environment | IsBlackBlock (topSites ω) N c₁ ((v.val.1 : ℤ), (v.val.2 : ℤ))})
         (environmentLaw ν) := by
   refine ⟨fun z => measurableSet_blackBlock N c₁ z, fun z => blackBlock_real_eq ν N c₁ z, ?_⟩
   intro T hT
   refine iIndepSet_environment_of_disjoint_supports ν
     (fun v : {u : ℕ × ℕ // u ∈ T} =>
-      {ω : Environment | IsBlackBlock (topSites ω) N c₁ ((v.1.1 : ℤ), (v.1.2 : ℤ))})
-    (fun v : {u : ℕ × ℕ // u ∈ T} => blockSupport N ((v.1.1 : ℤ), (v.1.2 : ℤ)))
+      {ω : Environment | IsBlackBlock (topSites ω) N c₁ ((v.val.1 : ℤ), (v.val.2 : ℤ))})
+    (fun v : {u : ℕ × ℕ // u ∈ T} => blockSupport N ((v.val.1 : ℤ), (v.val.2 : ℤ)))
     (fun v => measurableSet_blackBlock N c₁ _)
     (fun v ω ω' h => isBlackBlock_iff_of_agree N c₁ _ h) ?_
   intro v w hvw
-  have hd := hT v.1 v.2 w.1 w.2 (fun h => hvw (Subtype.ext h))
+  have hd := hT v.val v.property w.val w.property (fun h => hvw (Subtype.ext h))
   rw [Finset.disjoint_left]
   intro x hx hx'
   simp only [blockSupport, Finset.mem_filter, Finset.mem_Icc, Prod.le_def] at hx hx'
@@ -266,8 +266,8 @@ theorem blackBlock_measurable_stationary_independent (ν : Measure ℝ) [IsProba
     rw [hN0] at hx
     omega
   · have hN' : 1 ≤ N := hN
-    have hd' : ((v.1.1 : ℤ) + 3 ≤ (w.1.1 : ℤ) ∨ (w.1.1 : ℤ) + 3 ≤ (v.1.1 : ℤ)) ∨
-        ((v.1.2 : ℤ) + 3 ≤ (w.1.2 : ℤ) ∨ (w.1.2 : ℤ) + 3 ≤ (v.1.2 : ℤ)) := by
+    have hd' : ((v.val.1 : ℤ) + 3 ≤ (w.val.1 : ℤ) ∨ (w.val.1 : ℤ) + 3 ≤ (v.val.1 : ℤ)) ∨
+        ((v.val.2 : ℤ) + 3 ≤ (w.val.2 : ℤ) ∨ (w.val.2 : ℤ) + 3 ≤ (v.val.2 : ℤ)) := by
       unfold Nat.dist at hd
       omega
     rcases hd' with (h | h) | (h | h)

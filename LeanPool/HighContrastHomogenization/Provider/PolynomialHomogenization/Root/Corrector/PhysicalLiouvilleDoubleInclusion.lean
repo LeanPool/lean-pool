@@ -58,7 +58,7 @@ private theorem linear_quasiMeasurePreserving
   refine ⟨(continuous_matVecMul L).measurable.aemeasurable, ?_⟩
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi
     (M := L) hL.ne_zero
-  change Measure.map (Matrix.toLin' L) volume ≪ volume
+  change Measure.map (Matrix.mulVecLin L) volume ≪ volume
   rw [hmap]
   exact Measure.smul_absolutelyContinuous
 
@@ -88,11 +88,11 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     (a : CoeffSpace d) (x : ℝ) (hgood : GoodScale abar a x) :
     ∀ theta : ℝ, theta ∈ Set.Ioo (0 : ℝ) 1 →
       (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-        MemLiouvilleClass (fun y ↦ a.1 y) theta v Dv →
+        MemLiouvilleClass (fun y ↦ a.val y) theta v Dv →
         ∃ (e : Vec d) (c : ℝ),
           v =ᵐ[volume] fun y ↦ vecDot e y + Phi e a y + c) ∧
       ∀ (e : Vec d) (c : ℝ),
-        MemLiouvilleClass (fun y ↦ a.1 y) theta
+        MemLiouvilleClass (fun y ↦ a.val y) theta
           (fun y ↦ vecDot e y + Phi e a y + c)
           (fun y ↦ e + gradPhi e a y) := by
   intro theta htheta
@@ -104,13 +104,13 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     (normalizedRoot_posDef_of_posDef hS).isUnit
   let normalized := normalizedCenteredCoeff a abar hS
   let pulled := affinePullbackCoeffSpace L hL normalized
-  let b : CoeffField d := (⇑pulled.1 : CoeffField d)
-  have hb : IsAELocallyUniformlyElliptic b := pulled.2
+  let b : CoeffField d := (⇑pulled.val : CoeffField d)
+  have hb : IsAELocallyUniformlyElliptic b := pulled.property
   have hpulledAffine :
-      (⇑pulled.1 : CoeffField d) =ᵐ[volume]
-        affineCoefficient L hL ⇑normalized.1 := by
+      (⇑pulled.val : CoeffField d) =ᵐ[volume]
+        affineCoefficient L hL ⇑normalized.val := by
     simpa only [pulled] using affinePullbackCoeffSpace_ae L hL normalized
-  have haffineB : affineCoefficient L hL ⇑normalized.1 =ᵐ[volume] b :=
+  have haffineB : affineCoefficient L hL ⇑normalized.val =ᵐ[volume] b :=
     hpulledAffine.symm
   have hcoeff : ∀ q : ℕ,
       Book.Ch03.publicCoeffField (originCube d (q : ℤ)) aRef
@@ -121,7 +121,7 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
     have hlocalAffine :
         (aRef.coeffOn (originCube d (q : ℤ))).toCoeffField
           =ᵐ[volumeMeasureOn (localGradientCube d q)]
-            affineCoefficient L hL ⇑normalized.1 := by
+            affineCoefficient L hL ⇑normalized.val := by
       exact _root_.Filter.Eventually.of_forall fun y ↦ by
         simpa only [L, hL, normalized] using
           congrFun (haRef (originCube d (q : ℤ))) y
@@ -140,7 +140,7 @@ theorem CanonicalPullbackCorrectorFamily.physicalLiouvilleDoubleInclusion
   have hLT : matTranspose L = L := by
     simpa only [L] using normalizedRoot_transpose_eq hS
   have htransport : ∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-      MemLiouvilleClass (fun y ↦ a.1 y) theta v Dv ↔
+      MemLiouvilleClass (fun y ↦ a.val y) theta v Dv ↔
         MemLiouvilleClass b theta
           (fun y ↦ v (matVecMul L y))
           (fun y ↦ matVecMul (matTranspose L) (Dv (matVecMul L y))) := by

@@ -88,7 +88,7 @@ theorem ae_upperGradBounded (M : ABKModel d) (n : ℤ) (y : Vec d) :
     (mu := (cutoffSampleLaw M).toMeasure) (sigma := 2)
     (X := fun (r : ℕ) (omega : CutoffSample d) =>
       Section4.Support.shellW1InfGradNorm n
-        (ShellField.translate y (omega.1 (n + (r : ℤ)))))
+        (ShellField.translate y (omega.val (n + (r : ℤ)))))
     (a := fun r : ℕ =>
       ((3 : ℝ) ^ (-n) * Real.rpow 3 ((M.gamma - 1) * (n : ℝ))) *
         Real.rpow 3 (M.gamma - 1) ^ r)
@@ -102,7 +102,7 @@ theorem ae_upperGradBounded (M : ABKModel d) (n : ℤ) (y : Vec d) :
       rwa [ascendingScale_eq M n r] at h)
   filter_upwards [hae] with omega hsum
   obtain ⟨C, hC⟩ := exists_nat_ge (∑' r : ℕ,
-    Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 (n + (r : ℤ)))))
+    Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val (n + (r : ℤ)))))
   refine ⟨C, fun q => ?_⟩
   refine le_trans ?_ hC
   exact hsum.sum_le_tsum (Finset.range q)

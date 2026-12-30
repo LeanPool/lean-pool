@@ -204,7 +204,7 @@ theorem far_support_sum_le {p : ℕ} [NeZero p] (hp1 : 1 ≤ p) (hn3 : 3 ≤ n)
           mul_le_mul_of_nonneg_right hM1 (by positivity)
       _ = X ^ (p * p + 1) := by ring
       _ = Real.exp (((p * p + 1 : ℕ) : ℝ) * Real.log X) := by
-          rw [Real.exp_nat_mul, Real.exp_log hX0]
+          rw [Real.exp_natCast_mul, Real.exp_log hX0]
       _ ≤ Real.exp (c0 / 2 * n) := by
           rw [Real.exp_le_exp]
           have hlogX : Real.log X ≤ Real.log (80 * (n : ℝ) ^ 2) := Real.log_le_log hX0 hXle

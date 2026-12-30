@@ -120,23 +120,19 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u})
   let cz : ∀ t, Language.Embedding K.τ D.M0.carrier (Z.vertex t).carrier :=
     fun t => (Z.le (hsubU t)).comp copy0
   have hczC : ∀ s, (a s).toEmbedding.comp (PX.copy s) = cz (castUp n s) := by
-    intro s
-    ext c
+    intro s; ext c
     have h1 := hZle (Finset.empty_subset s) (PX.copy ∅ c)
     have h2 : X.le (Finset.empty_subset s) (PX.copy ∅ c) = PX.copy s c :=
       DFunLike.congr_fun (PX.copy_comm (Finset.empty_subset s)) c
-    rw [h2] at h1
-    exact h1
+    rw [h2] at h1; exact h1
   have hczL : ∀ s, (b s).toEmbedding.comp (PY.copy s) = cz (withLast n s) := by
-    intro s
-    ext c
+    intro s; ext c
     have h1 : PY.copy s c = f.onVertex s (PX.copy s c) :=
       (DFunLike.congr_fun (hfP s) c).symm
     have h2 := hZlay s (PX.copy s c)
     have h3 : a s (PX.copy s c) = cz (castUp n s) c := DFunLike.congr_fun (hczC s) c
     change b s (PY.copy s c) = Z.le (hsubU (withLast n s)) (copy0 c)
-    rw [h1, h2, h3]
-    exact LL _ _ _ _
+    rw [h1, h2, h3]; exact LL _ _ _ _
   have hv : ∀ t, Z.inP t = {x | InPointSet D (Z.vertex t) (cz t) x} ∧
       ∀ S, Z.indep t S ↔ pointIndep D (Z.vertex t) (cz t) S := by
     intro t
@@ -159,20 +155,17 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u})
     have h1 : b Finset.univ (PY.copy Finset.univ c) = cz (withLast n Finset.univ) c :=
       DFunLike.congr_fun (hczL Finset.univ) c
     change Z.le _ (b Finset.univ (PY.copy Finset.univ c)) = Z.le (hsubU _) (copy0 c)
-    rw [h1]
-    exact LL _ _ _ _
+    rw [h1]; exact LL _ _ _ _
   have hmapψ := pointIndep_map_iff K D hD (Y.vertex Finset.univ) _ (PY.copy Finset.univ)
     (cz Finset.univ) ψ (Y.inK _) (Z.inK _) (PY.copy_strong _) hψS hψc (hcB _) hls0
   have M2 : ∀ s y, ψ (Y.le (Finset.subset_univ s) y) =
       Z.le (Finset.subset_univ (withLast n s)) (b s y) := by
-    intro s y
-    change Z.le _ (b Finset.univ (Y.le (Finset.subset_univ s) y)) = _
+    intro s y; change Z.le _ (b Finset.univ (Y.le (Finset.subset_univ s) y)) = _
     rw [hZleY (Finset.subset_univ s) y]
     exact LL _ _ _ _
   have M1 : ∀ s x, ψ (Y.le (Finset.subset_univ s) (f.onVertex s x)) =
       Z.le (Finset.subset_univ (castUp n s)) (a s x) := by
-    intro s x
-    rw [M2]
+    intro s x; rw [M2]
     have h := hZlay s x
     change b s (f.onVertex s x) = Z.le (castUp_subset_withLast s) (a s x) at h
     rw [h]
@@ -202,10 +195,8 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u})
     fun s hs x hx => by rw [hYP s hs]; exact Or.inl ⟨x, hx, rfl⟩
   have hYc : ∀ s (hs : s ∈ L) c, c ∈ C s hs → c ∈ Y.piece s hs :=
     fun s hs c hc => by rw [hYP s hs]; exact Or.inr hc
-  have hcu : ∀ {s t : Finset (Fin n)}, castUp n s ≠ castUp n t → s ≠ t :=
-    fun h e => h (e ▸ rfl)
-  have hwl : ∀ {s t : Finset (Fin n)}, withLast n s ≠ withLast n t → s ≠ t :=
-    fun h e => h (e ▸ rfl)
+  have hcu : ∀ {s t : Finset (Fin n)}, castUp n s ≠ castUp n t → s ≠ t := fun h e => h (e ▸ rfl)
+  have hwl : ∀ {s t : Finset (Fin n)}, withLast n s ≠ withLast n t → s ≠ t := fun h e => h (e ▸ rfl)
   refine ⟨{ copy := cz
             copy_strong := fun t => K.strong_trans _ _ hcopy0S (Z.le_strong _)
             copy_delta := fun t => D.Delta_strong _ _ copy0 (Z.le (hsubU t)) (Z.inK _) (Z.inK _)
@@ -220,8 +211,7 @@ theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u})
             piece_disjoint := ?_
             piece_indep := ?_ }, fun s c => DFunLike.congr_fun (hczC s) c⟩
   · intro u hu w hw huw
-    rw [Set.disjoint_left]
-    rintro v ⟨z, hz, rfl⟩ ⟨z', hz', hzz⟩
+    rw [Set.disjoint_left]; rintro v ⟨z, hz, rfl⟩ ⟨z', hz', hzz⟩
     rcases mem_extendFamily.mp hu with ⟨s, hs, rfl⟩ | ⟨s, hq, rfl⟩ <;>
       rcases mem_extendFamily.mp hw with ⟨t, ht, rfl⟩ | ⟨t, hq', rfl⟩
     · obtain ⟨x, hx, hz1⟩ := repC s hs z hz

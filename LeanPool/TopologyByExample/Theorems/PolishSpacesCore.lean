@@ -523,7 +523,7 @@ theorem completelyMetrizable_countable_scattered [IsCompletelyMetrizableSpace X]
     ScatteredSpace X := by
   refine ⟨fun S hSpp ↦ ?_⟩
   by_contra hSne
-  obtain ⟨s₀, hs₀⟩ := (nonempty_iff_ne_empty.symm).1 hSne
+  obtain ⟨s₀, hs₀⟩ := (ne_empty_iff_nonempty).1 hSne
   have _ : IsCompletelyMetrizableSpace (closure S) :=
     isClosed_closure.isCompletelyMetrizableSpace
   have _ : BaireSpace (closure S) := inferInstance
@@ -531,7 +531,7 @@ theorem completelyMetrizable_countable_scattered [IsCompletelyMetrizableSpace X]
   have hnowhere : ∀ x : closure S, interior ({x} : Set (closure S)) = ∅ := by
     intro x
     by_contra hne
-    obtain ⟨y, hy⟩ := (nonempty_iff_ne_empty.symm).1 hne
+    obtain ⟨y, hy⟩ := (ne_empty_iff_nonempty).1 hne
     have hyx : y = x := interior_subset hy
     subst hyx
     have hopen : IsOpen ({y} : Set (closure S)) :=
@@ -980,7 +980,7 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
       have : x ∈ ⋃ i ∈ T, C i := hTcov trivial
       simp [hTe] at this⟩
     exact coveringDimLe_of_isEmpty 0 m U hUo hUcov
-  · obtain ⟨t₀, ht₀⟩ := (nonempty_iff_ne_empty.symm).1 hTe
+  · obtain ⟨t₀, ht₀⟩ := (ne_empty_iff_nonempty).1 hTe
     obtain ⟨g, hg⟩ := hTc.exists_eq_range ⟨t₀, ht₀⟩
     let D : ℕ → Set X := fun n ↦ C (g n) \ ⋃ k < n, C (g k)
     have hDcl : ∀ n, IsClopen (D n) := fun n ↦ by
@@ -1313,8 +1313,8 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
       invFun := fun y ↦ ⟨ψ y.val, hψ_mem y.val y.property⟩
       left_inv := fun y ↦ Subtype.ext (hψφ y.val)
       right_inv := fun y ↦ Subtype.ext (hφψ y.val)
-      continuous_toFun := (hφ_cont.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (hψ_cont.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (hφ_cont.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (hψ_cont.comp continuous_subtypeVal).subtype_mk _ }
   let h : X ≃ₜ X := eR.trans (gR.trans eR.symm)
   obtain ⟨xm, hxm⟩ := hsub (show m ∈ Icc a b by constructor <;> linarith)
   have hrid := RigidSpace.out h
@@ -1397,8 +1397,8 @@ theorem exists_partitionBetween_disjoint_of_zeroDimensional
   let SB : Set Z := Subtype.val ⁻¹' closure V₁
   obtain ⟨P', Q', hP'o, hQ'o, hP'Q', hSAP', hSBQ', hPQ'⟩ :=
     exists_clopen_sep_of_zeroDimensional_lindelof (X := Z)
-      (isClosed_closure.preimage continuous_subtype_val)
-      (isClosed_closure.preimage continuous_subtype_val)
+      (isClosed_closure.preimage continuous_subtypeVal)
+      (isClosed_closure.preimage continuous_subtypeVal)
       (hcl_disj.preimage Subtype.val)
   let P : Set X := Subtype.val '' P'
   let Q : Set X := Subtype.val '' Q'
@@ -1640,7 +1640,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
         rw [mem_closure_iff]
         intro W hWo hzW
         obtain ⟨⟨w, hwO⟩, hwW, hwD₁⟩ :=
-          hD₁d.inter_open_nonempty (Subtype.val ⁻¹' W) (hWo.preimage continuous_subtype_val)
+          hD₁d.inter_open_nonempty (Subtype.val ⁻¹' W) (hWo.preimage continuous_subtypeVal)
             ⟨⟨z, hz⟩, hzW⟩
         exact ⟨w, hwW, ⟨w, hwO⟩, hwD₁, rfl⟩
       exact closure_minimal hOsub isClosed_closure
@@ -1649,7 +1649,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
       rw [mem_closure_iff]
       intro W hWo hzW
       obtain ⟨⟨w, hwc⟩, hwW, hwD₂⟩ :=
-        hD₂d.inter_open_nonempty (Subtype.val ⁻¹' W) (hWo.preimage continuous_subtype_val)
+        hD₂d.inter_open_nonempty (Subtype.val ⁻¹' W) (hWo.preimage continuous_subtypeVal)
           ⟨⟨z, hz⟩, hzW⟩
       exact ⟨w, hwW, ⟨w, hwc⟩, hwD₂, rfl⟩
     rw [closure_union]
@@ -2131,9 +2131,9 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         right_inv := fun y ↦ Subtype.ext (by
           have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'
           field_simp [hba]; ring)
-        continuous_toFun := ((continuous_subtype_val.sub continuous_const).div_const _).subtype_mk _
+        continuous_toFun := ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _
         continuous_invFun :=
-          (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _ }
+          (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _ }
     let e3 : Ioo (0 : ℝ) 1 ≃ₜ ℝ :=
       { toFun := fun y ↦ Real.log (y.val / (1 - y.val))
         invFun := fun t ↦ ⟨Real.exp t / (1 + Real.exp t),
@@ -2156,8 +2156,8 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
           have h2 : (Real.exp t / (1 + Real.exp t)) / (1 / (1 + Real.exp t)) = Real.exp t := by
             field_simp [show 1 + Real.exp t ≠ 0 by linarith]
           rw [h2, Real.log_exp]
-        continuous_toFun := (continuous_subtype_val.div
-          (continuous_const.sub continuous_subtype_val)
+        continuous_toFun := (continuous_subtypeVal.div
+          (continuous_const.sub continuous_subtypeVal)
           (fun z : Ioo (0 : ℝ) 1 ↦ (sub_pos.2 z.property.2).ne')).log
           (fun z : Ioo (0 : ℝ) 1 ↦ (div_pos z.property.1 (sub_pos.2 z.property.2)).ne')
         continuous_invFun := (Real.continuous_exp.div (continuous_const.add Real.continuous_exp)
@@ -2188,7 +2188,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
         right_inv := fun t ↦ by simp [Real.log_exp]
-        continuous_toFun := (continuous_subtype_val.sub continuous_const).log
+        continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
           (fun x : Ioi a ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk
           (fun t ↦ by change a < a + Real.exp t; linarith [Real.exp_pos t]) }
@@ -2218,7 +2218,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
         right_inv := fun t ↦ by simp [Real.log_exp]
-        continuous_toFun := (continuous_const.sub continuous_subtype_val).log
+        continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
           (fun x : Iio b ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk
           (fun t ↦ by change b - Real.exp t < b; linarith [Real.exp_pos t]) }
@@ -2253,7 +2253,7 @@ theorem embeddableInRealLine_dimAtMostOne [EmbeddableInRealLine X] : DimAtMostOn
     obtain ⟨e⟩ := nonempty_homeomorph_real_of_isOpen_isPreconnected hCo hCc hCne
     let U' : Fin m → Set ℝ := fun i ↦ e.symm ⁻¹' (Subtype.val ⁻¹' W i)
     have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
-      ((hWo i).preimage continuous_subtype_val).preimage e.symm.continuous
+      ((hWo i).preimage continuous_subtypeVal).preimage e.symm.continuous
     have hU'cov : (⋃ i, U' i) = univ := by
       ext r
       simp only [mem_iUnion, mem_univ, iff_true, U', mem_preimage]
@@ -2263,7 +2263,7 @@ theorem embeddableInRealLine_dimAtMostOne [EmbeddableInRealLine X] : DimAtMostOn
     let V : Fin m → Set ℝ := fun i ↦ Subtype.val '' (e ⁻¹' V' i)
     refine ⟨V, ?_, ?_, ?_, ?_⟩
     · intro i
-      exact hCo.isOpenMap_subtype_val _ ((hV'o i).preimage e.continuous)
+      exact hCo.isOpenMap_subtypeVal _ ((hV'o i).preimage e.continuous)
     · intro i x hx
       obtain ⟨y, hy, rfl⟩ := hx
       have hy' : y.val ∈ W i := by

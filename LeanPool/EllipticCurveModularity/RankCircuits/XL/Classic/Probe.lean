@@ -97,7 +97,7 @@ theorem estimate {u} (hu : u ≡ 1 [MOD N]) (n : ℕ) :
     rw [mul_comm, ← zsmul_eq_mul, map_sub, map_zsmul, map_sum,
       ← Divs.coin, P.quad]
     simp only [map_zsmul, P.raw_reduce hu, sub_self]
-  have hp : (p:ℚ_[p]) ≠ 0 := by exact_mod_cast p.2.ne_zero
+  have hp : (p:ℚ_[p]) ≠ 0 := by exact_mod_cast p.property.ne_zero
   have he : (p:ℚ_[p]) ^ r * x = Double a n - (p:ℚ_[p]) ^ r * P.aggregate u n := by
     unfold x
     rw [mul_sub, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero r hp), one_mul]

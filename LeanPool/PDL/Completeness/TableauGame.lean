@@ -802,15 +802,15 @@ noncomputable def Sequent.allSubseteqFL (Y : Sequent) :
   let XR  ← ((Y.R ∪ Y.O.R).FL).powerset.attach
   let XOR ← ((Y.R ∪ Y.O.R).FL).powerset.attach
   -- Now we still need to generate all possible `XO : Olf` from `XOL` and `XOR`.
-  let OLs : Finset Olf:= XOL.1.sup (fun φ => φ.allNegLoads.toFinset.image (some ∘ Sum.inl))
-  let ORs : Finset Olf:= XOR.1.sup (fun φ => φ.allNegLoads.toFinset.image (some ∘ Sum.inr))
+  let OLs : Finset Olf:= XOL.val.sup (fun φ => φ.allNegLoads.toFinset.image (some ∘ Sum.inl))
+  let ORs : Finset Olf:= XOR.val.sup (fun φ => φ.allNegLoads.toFinset.image (some ∘ Sum.inr))
   let XO ← ({(none : Olf)} ∪ OLs ∪ ORs).attach
-  let X : Sequent := ⟨XL.1, XR.1, XO.1⟩
+  let X : Sequent := ⟨XL.val, XR.val, XO.val⟩
   have h : X.subseteqFL Y := by
     unfold X
     rcases Y with ⟨L',R',O'⟩
     refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [Finset.singleton_union, L_eq, O_eq, R_eq]
-    · have := XL.2
+    · have := XL.property
       simp only [Finset.mem_powerset, Sequent.L_eq, Sequent.O_eq] at this
       exact this
     · simp only [Olf.L]
@@ -825,10 +825,10 @@ noncomputable def Sequent.allSubseteqFL (Y : Sequent) :
       simp only [negUnload] at this
       rw [this]
       suffices φ ∈ (L' ∪ O'.L).FL by aesop
-      have := XOL.2
+      have := XOL.property
       simp only [Finset.mem_powerset, L_eq, O_eq] at this
       exact this φ_in
-    · have := XR.2
+    · have := XR.property
       simp only [Finset.mem_powerset, R_eq, O_eq] at this
       exact this
     · simp only [Olf.R]
@@ -843,7 +843,7 @@ noncomputable def Sequent.allSubseteqFL (Y : Sequent) :
       simp only [negUnload] at this
       rw [this]
       suffices φ ∈ (R' ∪ O'.R).FL by aesop
-      have := XOR.2
+      have := XOR.property
       simp only [Finset.mem_powerset, R_eq, O_eq] at this
       exact this φ_in
   return ⟨X, h⟩
@@ -889,7 +889,7 @@ noncomputable instance Sequent.subseteqFLFintype {X : Sequent} :
 
 /-- The finite set of sequents contained in the Fischer-Ladner closure of a sequent. -/
 noncomputable def Sequent.allSeqtSubseteqFL (X : Sequent) : Finset Sequent :=
-  (X.allSubseteqFL.image (fun x => x.1))
+  (X.allSubseteqFL.image (fun x => x.val))
 
 /-! ## New stuff, now about Sequent instead of Seqt -/
 
@@ -1179,7 +1179,7 @@ def tableauGame : Game where
        | ⟨_, _, .inr _⟩ => Builder
   moves := theMoves
   wf := ⟨fun x y => move y x, matchesFinite⟩
-  move_rel := by grind [move_of_mem_theMoves]
+  move_rel := fun _ _ next_in => move_of_mem_theMoves next_in
 
 /-- This helps to pick up the derived instance `DecidableEq GamePos` above. -/
 instance instDecidableEqPos : DecidableEq tableauGame.Pos := by
@@ -1199,20 +1199,51 @@ lemma tableauGame_turn_Builder {Hist X lpr} :
   unfold Game.turn tableauGame
   simp
 
+/-- Without moves at `p` no other position can be reached from `p`. -/
+private lemma eq_of_inMyCone_of_no_moves {i} {g : Game} {s : Strategy g i} {p r : g.Pos}
+    (no_moves : g.moves p = ∅) (r_in : inMyCone s p r) : r = p := by
+  induction r_in with
+  | nil => rfl
+  | myStep _ has_moves _ ih =>
+    subst ih
+    exact absurd no_moves has_moves.ne_empty
+  | oStep _ _ r_in ih =>
+    subst ih
+    rw [no_moves] at r_in
+    exact absurd r_in (Finset.notMem_empty _)
+
+/-- A player whose turn it is loses when there are no moves. -/
+private lemma winner_of_no_moves {i} {g : Game} {sI : Strategy g i} {sJ : Strategy g (other i)}
+    {p : g.Pos} (no_moves : g.moves p = ∅) : winner sI sJ p = other (g.turn p) := by
+  by_cases turn : g.turn p = i
+  · have lost : winner sI sJ p ≠ i := fun won => by
+      have wins : winning sI p := fun sJ' =>
+        (same_winner_of_same_in_cone (sJ := sJ') (sJ' := sJ) fun r r_in => by
+          obtain rfl := eq_of_inMyCone_of_no_moves no_moves r_in
+          funext _ has_moves
+          exact absurd no_moves has_moves.ne_empty).trans won
+      exact (winning_has_moves turn wins).ne_empty no_moves
+    rw [turn]
+    exact Player.not_eq_i_eq_other.mp lost
+  · have wins : winning sI p := surviving_is_winning fun q q_in q_turn =>
+      absurd (eq_of_inMyCone_of_no_moves no_moves q_in ▸ q_turn) turn
+    rw [Player.not_eq_i_eq_other.mp turn, other_other]
+    exact wins sJ
+
 @[simp]
 lemma tableauGame_winner_nlpRep_eq_Builder {Hist X} {h : rep Hist X ∧ X.isFree}
     {sI : Strategy tableauGame i} {sJ : Strategy tableauGame (other i)} :
     @winner i tableauGame sI sJ ⟨Hist, X, .inl (.frep h)⟩ = Builder := by
   have hm : tableauGame.moves ⟨Hist, X, .inl (.frep h)⟩ = ∅ := rfl
-  rw [winner]
-  simp [hm]
+  rw [winner_of_no_moves hm]
+  simp
 
 @[simp]
 lemma tableauGame_winner_lpr_eq_Prover {Hist lpr sI sJ} :
     @winner i tableauGame sI sJ ⟨Hist, X, .inr (.lpr lpr)⟩ = Prover := by
   have hm : tableauGame.moves ⟨Hist, X, .inr (.lpr lpr)⟩ = ∅ := rfl
-  rw [winner]
-  simp [hm]
+  rw [winner_of_no_moves hm]
+  simp
 
 /-! ## From Prover winning strategies to tableau -/
 /-- A game position is *uniform* if any local tableau in it is the canonical one. -/
@@ -1268,11 +1299,11 @@ theorem gameP_general Hist (X : Sequent) (sP : Strategy tableauGame Prover) (pos
       -- Ask `sP` say which move to make / what rule to apply.
       let the_move := sP ⟨_ ,_, pos⟩ ?_ ?_
       case refine_1 => rw [pos_def]; unfold Game.turn tableauGame; simp
-      case refine_2 => by_contra hyp; exfalso; unfold winning winner at h; simp_all
+      case refine_2 => rw [pos_def]; exact winning_has_moves tableauGame_turn_Prover h
       -- Using lemma that if sP is winning here then sP is still winning after sP moves.
       have still_winning : winning sP the_move := winning_of_winning_move P_turn (pos_def ▸ h)
       -- Now use IH to get the remaining tableau.
-      have IH := gameP_general _ _ sP _ (theMoves_isUni the_move.2) still_winning -- okay ??
+      have IH := gameP_general _ _ sP _ (theMoves_isUni the_move.property) still_winning -- okay ??
       rcases the_move with ⟨⟨newHist, newX, newPos⟩, nextPosIn⟩
       simp only at IH
       obtain ⟨new_tab_from_IH, new_uni⟩ := IH
@@ -1388,11 +1419,11 @@ theorem gameP_general Hist (X : Sequent) (sP : Strategy tableauGame Prover) (pos
       -- Ask `sP` say which move to make / what rule to apply.
       let the_move := sP ⟨_ ,_, pos⟩ ?_ ?_
       case refine_1 => rw [pos_def]; unfold Game.turn tableauGame; simp
-      case refine_2 => by_contra hyp; exfalso; unfold winning winner at h; simp_all
+      case refine_2 => rw [pos_def]; exact winning_has_moves tableauGame_turn_Prover h
       -- Using lemma that if sP is winning here then sP is still winning after sP moves.
       have still_winning : winning sP the_move := winning_of_winning_move P_turn (pos_def ▸ h)
       -- Now use IH to get the remaining tableau.
-      have IH := gameP_general _ _ sP _ (theMoves_isUni the_move.2) still_winning -- okay ??
+      have IH := gameP_general _ _ sP _ (theMoves_isUni the_move.property) still_winning -- okay ??
       rcases the_move with ⟨⟨newHist, newX, newPos⟩, nextPosIn⟩
       simp only at IH
       simp only [Game.Pos.moves, pos_def, Game.moves] at nextPosIn
@@ -1424,7 +1455,7 @@ theorem gameP_general Hist (X : Sequent) (sP : Strategy tableauGame Prover) (pos
       choose next next_uni using next'
       exact ⟨Tableau.loc nrep nbas (uniLocalTab X) next, uniLocalTab_isUni X, next_uni⟩
 termination_by
-  tableauGame.wf.2.wrap ⟨Hist, X, pos⟩ -- note `pos`, not `posOf` here.
+  tableauGame.wf.wf.wrap ⟨Hist, X, pos⟩ -- note `pos`, not `posOf` here.
 decreasing_by
   all_goals
     apply tableauGame.move_rel

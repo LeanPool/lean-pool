@@ -184,7 +184,7 @@ theorem IsNaturalOrderFrom.reverse {ν : α → S} {Ω : CyclicPerm α} {F : Set
     IsNaturalOrderFrom ν Ω⁻¹ F := by
   obtain ⟨hF, φ, hm, hc⟩ := h
   let φ' : Circle ≃ₜ F := (Homeomorph.inv Circle).trans φ
-  have hφ' : ∀ w : Circle, (φ' w).1 = (φ w⁻¹).1 := fun _ => rfl
+  have hφ' : ∀ w : Circle, (φ' w).val = (φ w⁻¹).val := fun _ => rfl
   refine ⟨hF, φ', fun v hv => hm v hv, fun v₁ v₂ v₃ hcw => ?_⟩
   rw [isClockwise3_reverse_iff] at hcw
   obtain ⟨t₁, t₃, t₂, ht13, ht32, ht21, e₁, e₃, e₂⟩ := hc v₁ v₃ v₂ hcw
@@ -205,7 +205,7 @@ theorem drawingAgreesWithOArcHomeo_inv {G : Graph α β} {Γ : GraphDrawing G Eu
     (h : DrawingAgreesWithOArcHomeo Γ Ω C φ) :
     DrawingAgreesWithOArcHomeo Γ Ω⁻¹ C ((Homeomorph.inv Circle).trans φ) := by
   let φ' : Circle ≃ₜ C := (Homeomorph.inv Circle).trans φ
-  have hφ' : ∀ w : Circle, (φ' w).1 = (φ w⁻¹).1 := fun _ => rfl
+  have hφ' : ∀ w : Circle, (φ' w).val = (φ w⁻¹).val := fun _ => rfl
   refine ⟨fun v hv => h.1 v hv, fun v₁ v₂ v₃ hcw => ?_⟩
   rw [isClockwise3_reverse_iff] at hcw
   obtain ⟨t₁, t₃, t₂, ht13, ht32, ht21, e₁, e₃, e₂⟩ := h.2 v₁ v₃ v₂ hcw
@@ -233,7 +233,7 @@ theorem exists_clockwise_plane_disc_coordinates {D : Set S} (hD : IsClosedDisc D
     ∃ (f : S → EuclideanPlane) (g : EuclideanPlane → S) (φ' : Circle ≃ₜ subBd (f '' D)),
       Continuous f ∧ InjOn f D ∧ ContinuousOn g (f '' D) ∧ LeftInvOn g f D ∧
       (∀ E ⊆ D, IsClosedDisc E → IsClosedDisc (f '' E) ∧ subBd (f '' E) = f '' discBd E) ∧
-      IsClockwiseDiscHomeo (f '' D) φ' ∧ ∀ t : Circle, (φ' t).1 = f (φ t).1 := by
+      IsClockwiseDiscHomeo (f '' D) φ' ∧ ∀ t : Circle, (φ' t).val = f (φ t).val := by
   classical
   obtain ⟨f₀, g₀, hf₀, hi₀, hg₀, hgf₀, hdisc₀⟩ := exists_plane_disc_coordinates hD
   obtain ⟨hΔ₀_disc, hbd₀⟩ := hdisc₀ D Subset.rfl hD
@@ -265,9 +265,9 @@ theorem exists_clockwise_plane_disc_coordinates {D : Set S} (hD : IsClosedDisc D
       intro x hx
       rw [himg] at hx
       have h1 := hcw_conj x hx
-      have hfun : (fun w : Circle => complexPlane.symm (φ' w).1) =
+      have hfun : (fun w : Circle => complexPlane.symm (φ' w).val) =
           (fun w : Circle => complexPlane.symm
-            ((φ'₀.trans (conjPlane.toHomeomorph.image (subBd (f₀ '' D)))) w).1) := by
+            ((φ'₀.trans (conjPlane.toHomeomorph.image (subBd (f₀ '' D)))) w).val) := by
         ext w
         exact congrArg complexPlane.symm ((hφ' w).trans (congrArg conjPlane (hφ'₀ w).symm))
       rwa [hfun]
@@ -285,7 +285,7 @@ theorem exists_presentation_of_drawing {D D₀ : Set S} (hD : IsClosedDisc D) (h
       ∀ (N : Neighborhood α β) (Y : GraphDrawing N.G S),
         N.Ω = Ω → N.Ω₀ = Ω₀' →
         Y.drawing.U ⊆ D \ discInt D₀ →
-        (∀ v : V(N.G), (Y.iso.vertexEquiv v).1 = ν v.1) →
+        (∀ v : V(N.G), (Y.iso.vertexEquiv v).val = ν v.val) →
         (∀ v ∈ V(N.G), ν v ∈ discBd D ↔ v ∈ N.Ω.bar) →
         (∀ v ∈ V(N.G), ν v ∈ discBd D₀ ↔ v ∈ N.Ω₀.bar) →
         ∃ (P : Presentation N) (f : S → EuclideanPlane), Continuous f ∧ InjOn f D ∧
@@ -319,7 +319,7 @@ theorem exists_presentation_of_drawing {D D₀ : Set S} (hD : IsClosedDisc D) (h
   have hvss : ∀ v (hv' : v ∈ V(N.G)), graphDrawingVertexSet Γ v = {f (ν v)} := fun v hv' => by
     rw [graphDrawingVertexSet_eq_singleton Γ hv', hv ⟨v, hv'⟩, hν ⟨v, hv'⟩]
   have hνD : ∀ v ∈ V(N.G), ν v ∈ D := fun v hv' => by
-    have := Y.drawing.V_subset_U (Y.iso.vertexEquiv ⟨v, hv'⟩).2
+    have := Y.drawing.V_subset_U (Y.iso.vertexEquiv ⟨v, hv'⟩).property
     rw [hν ⟨v, hv'⟩] at this
     exact hUD this
   have hagree_of : ∀ {E : Set S} {Ω_E : CyclicPerm α} {φ_E : Circle ≃ₜ discBd E}
@@ -328,10 +328,10 @@ theorem exists_presentation_of_drawing {D D₀ : Set S} (hD : IsClosedDisc D) (h
       (∀ v ∈ Ω_E.bar, ν v ∈ discBd E) →
       (∀ v₁ v₂ v₃ : α, Ω_E.IsClockwise3 v₁ v₂ v₃ →
         ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₁ + 2 * Real.pi ∧
-          (φ_E (Circle.exp t₁)).1 = ν v₁ ∧
-          (φ_E (Circle.exp t₂)).1 = ν v₂ ∧
-          (φ_E (Circle.exp t₃)).1 = ν v₃) →
-      (∀ t : Circle, (φ'_E t).1 = f (φ_E t).1) →
+          (φ_E (Circle.exp t₁)).val = ν v₁ ∧
+          (φ_E (Circle.exp t₂)).val = ν v₂ ∧
+          (φ_E (Circle.exp t₃)).val = ν v₃) →
+      (∀ t : Circle, (φ'_E t).val = f (φ_E t).val) →
       DrawingAgreesWithOArcHomeo Γ Ω_E (subBd (f '' E)) φ'_E := by
     intro E Ω_E φ_E φ'_E _ hb hΩ_sub hm_E hc_E hφ'_E
     refine ⟨fun v hv' => ?_, fun v₁ v₂ v₃ h₃ => ?_⟩

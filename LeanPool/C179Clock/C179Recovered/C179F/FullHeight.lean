@@ -52,7 +52,7 @@ theorem physical_all (u : ℍ) (w : Cell → ℍ) (hw : Function.Injective w)
     (show IsPrimitiveRoot (F.subtype z) q from Complex.isPrimitiveRoot_exp q
       hq.ne').of_map_of_injective F.subtype_injective
   apply full_root F (u.im:ℂ) (Complex.ofReal_ne_zero.mpr u.im_ne_zero) tr _ h l c cn
-    (factor_physical u w) (fun b => (ae b).2) D dn dt physical hq (algebraMap F B z)
+    (factor_physical u w) (fun b => (ae b).property) D dn dt physical hq (algebraMap F B z)
     (prim.map_of_injective (algebraMap F B).injective)
 end
 end C179F

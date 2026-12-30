@@ -330,19 +330,19 @@ noncomputable def gBad (z₀ : Z) (x : ↥(Icc assetFloor assetCap)) : ↥(Icc a
 
 omit [MeasurableSpace Z] [BorelSpace Z] in
 theorem gBad_mono (z₀ : Z) : Monotone (P.gBad z₀) := fun x y hxy =>
-  P.policy_mono x.2 y.2 hxy
+  P.policy_mono x.property y.property hxy
 
 /-- The richest state. -/
 def topState : ↥(Icc assetFloor assetCap) := ⟨assetCap, ⟨P.assetFloor_le_assetCap, le_rfl⟩⟩
 
 omit [MeasurableSpace Z] [BorelSpace Z] in
-theorem le_topState (x : ↥(Icc assetFloor assetCap)) : x ≤ P.topState := x.2.2
+theorem le_topState (x : ↥(Icc assetFloor assetCap)) : x ≤ P.topState := x.property.2
 
 /-- The bottom state: the borrowing constraint. -/
 def botState : ↥(Icc assetFloor assetCap) := ⟨assetFloor, ⟨le_rfl, P.assetFloor_le_assetCap⟩⟩
 
 omit [MeasurableSpace Z] [BorelSpace Z] in
-theorem botState_le (x : ↥(Icc assetFloor assetCap)) : P.botState ≤ x := x.2.1
+theorem botState_le (x : ↥(Icc assetFloor assetCap)) : P.botState ≤ x := x.property.1
 
 omit [MeasurableSpace Z] [BorelSpace Z] in
 /-- **Monotonicity reduces exhaustion to the worst case.** -/
@@ -526,17 +526,17 @@ theorem exists_exhaust_of_decline {z₀ : Z} {a₀ : ℝ} (ha₀ : assetFloor < 
         rcases ih with h | h
         · -- already at or below the threshold: the next step is exactly zero
           left
-          rw [hval, hzero _ ⟨((P.gBad z₀)^[k] P.topState).2.1, h⟩]
+          rw [hval, hzero _ ⟨((P.gBad z₀)^[k] P.topState).property.1, h⟩]
           exact ha₀.le
         · rcases le_total (((P.gBad z₀)^[k] P.topState : ↥(Icc assetFloor assetCap)) : ℝ) a₀
             with hlow | hhigh
           · left
-            rw [hval, hzero _ ⟨((P.gBad z₀)^[k] P.topState).2.1, hlow⟩]
+            rw [hval, hzero _ ⟨((P.gBad z₀)^[k] P.topState).property.1, hlow⟩]
             exact ha₀.le
           · right
             rw [hval]
             have hmem : (((P.gBad z₀)^[k] P.topState : ↥(Icc assetFloor assetCap)) : ℝ)
-                ∈ Icc a₀ assetCap := ⟨hhigh, ((P.gBad z₀)^[k] P.topState).2.2⟩
+                ∈ Icc a₀ assetCap := ⟨hhigh, ((P.gBad z₀)^[k] P.topState).property.2⟩
             have hdec := hstep _ hmem
             push_cast
             rw [show assetCap - ((k : ℝ) + 1) * Δ = (assetCap - (k : ℝ) * Δ) - Δ by ring]
@@ -553,7 +553,7 @@ theorem exists_exhaust_of_decline {z₀ : Z} {a₀ : ℝ} (ha₀ : assetFloor < 
   rw [Function.iterate_succ_apply']
   change P.policy ((((P.gBad z₀)^[N] P.topState : ↥(Icc assetFloor assetCap)) : ℝ), z₀)
     = assetFloor
-  exact hzero _ ⟨((P.gBad z₀)^[N] P.topState).2.1, hNle⟩
+  exact hzero _ ⟨((P.gBad z₀)^[N] P.topState).property.1, hNle⟩
 
 end IncomeFluctuation
 

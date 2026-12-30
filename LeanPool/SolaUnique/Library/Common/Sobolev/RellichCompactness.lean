@@ -123,7 +123,7 @@ theorem discretize_L1_of_compactSupport {n : ℕ} {V : ℕ → (Fin n → ℝ) �
   set γ := c / 2 with hγ_def
   have hγ : 0 < γ := by positivity
   set δ := c / (4 * (L * A + 1)) with hδ_def
-  have hLA : 0 ≤ (L : ℝ) * A := mul_nonneg L.2 hA0
+  have hLA : 0 ≤ (L : ℝ) * A := mul_nonneg L.val_nonneg hA0
   have hδ : 0 < δ := by positivity
   have hδc : 2 * ((L : ℝ) * A * δ) ≤ c / 2 := by
     have h4 : 0 < 4 * ((L : ℝ) * A + 1) := by positivity

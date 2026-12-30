@@ -10,6 +10,7 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import LeanPool.MandelbrotLocalConnectivity.Dependencies.NoWanderingDomains.QC.MRMT.SmoothCase.Solution
 
 /-!

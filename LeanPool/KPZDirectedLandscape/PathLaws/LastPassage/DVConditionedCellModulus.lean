@@ -100,8 +100,8 @@ theorem brownianMelonLaw_unit_chamber_marginal (n : ℕ) :
     funext w i
     change (w i.rev) ⟨(1 : ℝ) + 0, by positivity⟩ = (w i.rev) 1
     congr 1
-    apply Subtype.ext
-    norm_num
+    apply NNReal.eq
+    exact add_zero (1 : ℝ)
   rw [hread] at h
   simpa only [add_zero] using h
 
@@ -119,7 +119,7 @@ theorem brownianChamber_unit_top_law (n : ℕ) :
     :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.rev)
   rw [Measure.map_map (measurable_pi_apply _) hm,
-    Measure.map_map (measurable_pi_apply _) measurable_subtype_coe] at h
+    Measure.map_map (measurable_pi_apply _) measurable_subtypeVal] at h
   -- The melon is the pushforward of independent Wiener rows.
   rw [brownianMelonLaw, ProbabilityMeasure.toMeasure_map] at h
   simp only [Function.comp_def, Fin.rev_last] at h
@@ -200,7 +200,7 @@ theorem brownianChamber_unit_top_upper_tail (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
   have he := congrArg (fun μ : Measure ℝ => μ.real S)
     (rectangle_bulk_unit_chamber_top_law n P hP hPi)
   have hc : Measurable (fun z : BrownianChamber (n + 1) => z.val (Fin.last n)) :=
-    (measurable_pi_apply _).comp measurable_subtype_coe
+    (measurable_pi_apply _).comp measurable_subtypeVal
   rw [measureReal_def, measureReal_def,
     Measure.map_apply (measurable_shortExitBulkValue ⟨n + 1, Nat.succ_pos n⟩ 0 1 zero_le) hS,
     Measure.map_apply hc hS] at he
@@ -265,7 +265,7 @@ theorem brownianChamber_unit_top_sum_tail (k l : ℕ) (A B h a : ℝ)
     (hBh : B ≤ Real.sqrt h) (ha : 0 ≤ a) :
     ((brownianChamberEntranceMeasure (k + 1) 1).prod
       (brownianChamberEntranceMeasure (l + 1) 1)).real
-      {p | a * Real.sqrt h < A * p.1.1 (Fin.last k) + B * p.2.1 (Fin.last l)} ≤
+      {p | a * Real.sqrt h < A * p.1.val (Fin.last k) + B * p.2.val (Fin.last l)} ≤
       Real.exp (2 * (k + 1 : ℝ) - (a / 2) ^ 2 / 4) +
         Real.exp (2 * (l + 1 : ℝ) - (a / 2) ^ 2 / 4) := by
   let μ := brownianChamberEntranceMeasure (k + 1) 1
@@ -274,17 +274,17 @@ theorem brownianChamber_unit_top_sum_tail (k l : ℕ) (A B h a : ℝ)
     norm_num)
   let : IsProbabilityMeasure ν := brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by
     norm_num)
-  let S : Set (BrownianChamber (k + 1)) := {z | a / 2 ≤ z.1 (Fin.last k)}
-  let U : Set (BrownianChamber (l + 1)) := {z | a / 2 ≤ z.1 (Fin.last l)}
+  let S : Set (BrownianChamber (k + 1)) := {z | a / 2 ≤ z.val (Fin.last k)}
+  let U : Set (BrownianChamber (l + 1)) := {z | a / 2 ≤ z.val (Fin.last l)}
   have hsub : {p : BrownianChamber (k + 1) × BrownianChamber (l + 1) |
-      a * Real.sqrt h < A * p.1.1 (Fin.last k) + B * p.2.1 (Fin.last l)} ⊆
+      a * Real.sqrt h < A * p.1.val (Fin.last k) + B * p.2.val (Fin.last l)} ⊆
       (S ×ˢ Set.univ) ∪ (Set.univ ×ˢ U) := by
     intro p hp
     by_contra hn
-    have h₁ : p.1.1 (Fin.last k) ≤ a / 2 := by
+    have h₁ : p.1.val (Fin.last k) ≤ a / 2 := by
       by_contra ht
       exact hn (Or.inl ⟨le_of_lt (lt_of_not_ge ht), Set.mem_univ _⟩)
-    have h₂ : p.2.1 (Fin.last l) ≤ a / 2 := by
+    have h₂ : p.2.val (Fin.last l) ≤ a / 2 := by
       by_contra ht
       exact hn (Or.inr ⟨Set.mem_univ _, le_of_lt (lt_of_not_ge ht)⟩)
     have h₃ := mul_le_mul_of_nonneg_left h₁ hA
@@ -362,16 +362,16 @@ private theorem unit_top_sum_map_tail (k l n : ℕ) (hk : k ≤ n) (hl : l ≤ n
     (hBh : B ≤ Real.sqrt h) (ha : 0 ≤ a) :
     (((brownianChamberEntranceMeasure (k + 1) 1).prod
       (brownianChamberEntranceMeasure (l + 1) 1)).map
-      (fun p => A * p.1.1 (Fin.last k) + B * p.2.1 (Fin.last l))) (Ioi (a * Real.sqrt h)) ≤
+      (fun p => A * p.1.val (Fin.last k) + B * p.2.val (Fin.last l))) (Ioi (a * Real.sqrt h)) ≤
       ENNReal.ofReal (2 * Real.exp (2 * (n + 1 : ℝ) - a ^ 2 / 16)) := by
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure (k + 1) 1) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure (l + 1) 1) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by norm_num)
-  have htop (j : ℕ) : Measurable (fun z : BrownianChamber (j + 1) => z.1 (Fin.last j)) :=
-    (measurable_pi_apply _).comp measurable_subtype_coe
+  have htop (j : ℕ) : Measurable (fun z : BrownianChamber (j + 1) => z.val (Fin.last j)) :=
+    (measurable_pi_apply _).comp measurable_subtypeVal
   have hm : Measurable (fun p : BrownianChamber (k + 1) × BrownianChamber (l + 1) =>
-      A * p.1.1 (Fin.last k) + B * p.2.1 (Fin.last l)) :=
+      A * p.1.val (Fin.last k) + B * p.2.val (Fin.last l)) :=
     (measurable_const.mul ((htop k).comp measurable_fst)).add
       (measurable_const.mul ((htop l).comp measurable_snd))
   rw [Measure.map_apply hm measurableSet_Ioi]
@@ -456,20 +456,20 @@ private theorem initial_comparator_map_tail (k n : ℕ) (hk : k ≤ n) (T : ℝ�
   let : IsProbabilityMeasure μ := brownianChamberEntranceMeasure_isProbabilityMeasure _ _ (by
     norm_num)
   let B := Real.sqrt ((t : ℝ) * (T - t) / T)
-  have hmap : (C : Measure ℝ) = μ.map (fun z => B * z.1 (Fin.last k)) :=
+  have hmap : (C : Measure ℝ) = μ.map (fun z => B * z.val (Fin.last k)) :=
     dvCoalescedBridge_signed_eval_map_all k T hT t upper
-  have hm : Measurable (fun z : BrownianChamber (k + 1) => B * z.1 (Fin.last k)) :=
-    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtype_coe)
+  have hm : Measurable (fun z : BrownianChamber (k + 1) => B * z.val (Fin.last k)) :=
+    measurable_const.mul ((measurable_pi_apply _).comp measurable_subtypeVal)
   rw [hmap, Measure.map_apply hm measurableSet_Ioi]
   -- The single bridge coefficient is bounded by the elapsed-time scale, including at the pins.
   have hB : B ≤ Real.sqrt t := by
     apply Real.sqrt_le_sqrt
     apply (div_le_iff₀ hT).2
     nlinarith [sq_nonneg (t : ℝ)]
-  have hsub : (fun z : BrownianChamber (k + 1) => B * z.1 (Fin.last k)) ⁻¹'
-      Ioi (a * Real.sqrt t) ⊆ {z | a ≤ z.1 (Fin.last k)} := by
+  have hsub : (fun z : BrownianChamber (k + 1) => B * z.val (Fin.last k)) ⁻¹'
+      Ioi (a * Real.sqrt t) ⊆ {z | a ≤ z.val (Fin.last k)} := by
     intro z hz
-    change a * Real.sqrt t < B * z.1 (Fin.last k) at hz
+    change a * Real.sqrt t < B * z.val (Fin.last k) at hz
     exact le_of_lt (lt_of_not_ge fun hle =>
       (not_lt_of_ge ((mul_le_mul_of_nonneg_left hle (Real.sqrt_nonneg _)).trans
         (mul_le_mul_of_nonneg_right hB ha))) (by simpa only [mul_comm a] using hz))
@@ -518,15 +518,15 @@ theorem dv_varianceTwo_signed_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : 
     let h : ℝ := (v : ℝ) - u
     let σ : ℝ := if upper then 1 else -1
     varianceTwoBridgeLaw T hT x y
-      {X | a * Real.sqrt h < σ * (X r v - X r u - (y.1 r - x.1 r) * h / T)} ≤
+      {X | a * Real.sqrt h < σ * (X r v - X r u - (y.val r - x.val r) * h / T)} ≤
       ENNReal.ofReal (2 * Real.exp (2 * (n + 1 : ℝ) - a ^ 2 / 32)) := by
   intro h σ
   let c := Real.sqrt 2
   have hc : 0 < c := Real.sqrt_pos.2 (by norm_num)
-  let x' := fun i => x.1 i / c
-  let y' := fun i => y.1 i / c
-  have hx' : StrictMono x' := fun _ _ hij => div_lt_div_of_pos_right (x.2 hij) hc
-  have hy' : StrictMono y' := fun _ _ hij => div_lt_div_of_pos_right (y.2 hij) hc
+  let x' := fun i => x.val i / c
+  let y' := fun i => y.val i / c
+  have hx' : StrictMono x' := fun _ _ hij => div_lt_div_of_pos_right (x.property hij) hc
+  have hy' : StrictMono y' := fun _ _ hij => div_lt_div_of_pos_right (y.property hij) hc
   let μ := orderedBrownianBridgeKernel T hT x' ⟨y', hy'⟩
   have hm : Measurable (fun X : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => c • X i) :=
@@ -538,23 +538,24 @@ theorem dv_varianceTwo_signed_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : 
   have hmap : varianceTwoBridgeLaw T hT x y = μ.map (fun X i => c • X i) :=
     varianceTwoBridgeLaw_eq_map_orderedBrownianBridgeKernel T hT x y
   have hE : MeasurableSet
-      {X : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) | a * Real.sqrt h < σ * (X r v - X r u - (y.1 r -
-        x.1 r) * h / T)} :=
+      {X : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) | a * Real.sqrt h < σ *
+          (X r v - X r u - (y.val r -
+        x.val r) * h / T)} :=
     measurableSet_lt measurable_const
       (measurable_const.mul (((he v).sub (he u)).sub measurable_const))
   rw [hmap, Measure.map_apply hm hE]
   have hevent : (fun X : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ) => fun i => c • X i) ⁻¹'
-      {X | a * Real.sqrt h < σ * (X r v - X r u - (y.1 r - x.1 r) * h / T)} =
+      {X | a * Real.sqrt h < σ * (X r v - X r u - (y.val r - x.val r) * h / T)} =
       {X | (a / c) * Real.sqrt h < σ * (X r v - X r u - (y' r - x' r) * h / T)} := by
     ext X
-    simp only [mem_preimage, mem_ofPred_eq, ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [mem_preimage, mem_ofPred_eq, smul_apply, smul_eq_mul]
     conv_rhs => rw [← mul_lt_mul_iff_right₀ hc]
-    have hchord : c * ((y' r - x' r) * h / T) = (y.1 r - x.1 r) * h / T := by
+    have hchord : c * ((y' r - x' r) * h / T) = (y.val r - x.val r) * h / T := by
       dsimp [x', y']
       field_simp [hc.ne']
     rw [show c * (a / c * Real.sqrt h) = a * Real.sqrt h by field_simp [hc.ne']]
     rw [show c * (σ * (X r v - X r u - (y' r - x' r) * h / T)) =
-      σ * (c * X r v - c * X r u - (y.1 r - x.1 r) * h / T) by
+      σ * (c * X r v - c * X r u - (y.val r - x.val r) * h / T) by
         rw [mul_left_comm c σ, mul_sub c, mul_sub c, hchord]]
   rw [hevent]
   have ha' : 0 ≤ a / c := div_nonneg ha hc.le
@@ -576,12 +577,12 @@ theorem dv_varianceTwo_signed_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : 
     rw [hmass]
     exact dv_conditioned_initial_increment_tail T hT x' y' hx' hy' r v upper (a / c) ha'
   · -- An interior start uses the independent sum bound, also at the right pin.
-    let s : ℝ≥0 := ⟨u, u.2.1⟩
-    have hs : (0 : ℝ) < s := lt_of_le_of_ne u.2.1 (Ne.symm hu)
-    have hsT : s < T := by exact_mod_cast (lt_of_lt_of_le huv v.2.2 : (s : ℝ) < T)
+    let s : ℝ≥0 := ⟨u, u.property.1⟩
+    have hs : (0 : ℝ) < s := lt_of_le_of_ne u.property.1 (Ne.symm hu)
+    have hsT : s < T := by exact_mod_cast (lt_of_lt_of_le huv v.property.2 : (s : ℝ) < T)
     have hh : 0 < h := sub_pos.mpr huv
     have hadd : (s : ℝ) + h = v := by change (u : ℝ) + ((v : ℝ) - u) = v; ring
-    have ht : (s : ℝ) + h ≤ T := hadd.trans_le v.2.2
+    have ht : (s : ℝ) + h ≤ T := hadd.trans_le v.property.2
     have hv' : (⟨(s : ℝ) + h, by positivity, ht⟩ : Icc (0 : ℝ) (T : ℝ)) = v :=
       Subtype.ext hadd
     have hb := dv_conditioned_signed_increment_tail T s hT hs hsT h hh ht x' y' hx' hy'
@@ -598,7 +599,7 @@ theorem dv_varianceTwo_abs_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
     (r : Fin (n + 1)) (a : ℝ) (ha : 0 ≤ a) :
     let h : ℝ := (v : ℝ) - u
     varianceTwoBridgeLaw T hT x y
-      {X | a * Real.sqrt h < |X r v - X r u - (y.1 r - x.1 r) * h / T|} ≤
+      {X | a * Real.sqrt h < |X r v - X r u - (y.val r - x.val r) * h / T|} ≤
       ENNReal.ofReal (4 * Real.exp (2 * (n + 1 : ℝ) - a ^ 2 / 32)) := by
   intro h
   -- The two upper rays cover the absolute-value event.

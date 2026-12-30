@@ -59,7 +59,7 @@ theorem infra_78s_eb_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hμκ : μ < κ := hμρ.trans ((Order.lt_succ_of_not_isMax (not_isMax ρ)).trans hρκ)
   have hpμ : #p.idx < μ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite _).trans_le hμ0
+    · exact (Cardinal.mk_lt_aleph0 _).trans_le hμ0
     · exact hle.trans_lt hθμ
   obtain ⟨Xu, Yu, lX, lY, ju, hlX, hlY, hju, hlXc, hlYc, hsq, hcX, hcY⟩ :=
     infra_78s_el_cocone hW hρ hρκ hk C

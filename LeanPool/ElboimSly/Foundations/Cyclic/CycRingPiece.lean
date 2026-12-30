@@ -102,7 +102,7 @@ theorem CycEntry.mem_ringSet_iff (e0 : Edge d) (E : CycEntry I d) (x : I × Ring
     have hfin : E.path.jt (a + 1) < ⊤ := hra ▸ ENNReal.coe_lt_top
     have hr' : (E.path.jt (a + 1)).toNNReal = r := by rw [← hra]; simp
     have hadj : LatticeAdj d (E.path.jv a) (E.path.jv (a + 1)) := by
-      obtain ⟨u, v, huv, hadj⟩ := x.2.1.2
+      obtain ⟨u, v, huv, hadj⟩ := x.2.1.property
       rw [h3, hl, hf] at huv
       rcases Sym2.eq_iff.mp huv with ⟨h5, h6⟩ | ⟨h5, h6⟩
       · rw [h5, h6]; exact hadj
@@ -112,7 +112,7 @@ theorem CycEntry.mem_ringSet_iff (e0 : Edge d) (E : CycEntry I d) (x : I × Ring
     · unfold ringPt edgeOf
       rw [dite_eq_left hadj, hr']
       refine Prod.ext h1 (Prod.ext (Subtype.ext ?_) h2)
-      change x.2.1.1 = s(E.path.jv a, E.path.jv (a + 1))
+      change x.2.1.val = s(E.path.jv a, E.path.jv (a + 1))
       rw [h3, hl, hf]
   · rintro ⟨a, ⟨hfin, hle, hne, hadj⟩, rfl⟩
     obtain ⟨hpos, hl, hf⟩ := E.path.left_fn_jt_succ hfin

@@ -29,8 +29,8 @@ every weak solution `h` (a sub- and a supersolution with the same gradient `G`) 
 of a structural equation has finite essential extrema on every `B(x, t)`, `t < R`, and
 `ω(r) ≤ C (r/s)^β ω(s)` for `0 < r ≤ s < R`, where `ω(ρ) = ess sup_{B(x,ρ)} h - ess inf_{B(x,ρ)} h`.
 
-* Finite extrema: the closed ball `B̄(x, t)` is compact and is covered by finitely many balls
-  `B(z, (R - t)/4)`, `z ∈ B̄(x, t)`, whose closed doubles lie in `B(x, R)`; the local subsolution
+* Finite extrema: the closed ball `B‾(x, t)` is compact and is covered by finitely many balls
+  `B(z, (R - t)/4)`, `z ∈ B‾(x, t)`, whose closed doubles lie in `B(x, R)`; the local subsolution
   bound
   bounds `h` above on each of them. The same applied to `-h`, a subsolution for the reflected field
   `b⁻(y, ξ) = -b(y, -ξ)` (which satisfies the same structure conditions), bounds `h` below.
@@ -134,7 +134,7 @@ theorem HD1_essInf_ne_top {α : Type*} [MeasurableSpace α] {μ : Measure α} (h
   exact EReal.coe_ne_top (f y) (top_le_iff.1 hy)
 
 /-- A bound on every small ball whose closed double lies in `B(x, R)` gives a bound on
-`B(x, t)`, `t < R`, through a finite cover of the compact `B̄(x, t)`. -/
+`B(x, t)`, `t < R`, through a finite cover of the compact `B‾(x, t)`. -/
 theorem HD1_ae_le_of_cover {n : ℕ} {v : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} {R t : ℝ}
     (htR : t < R)
     (hloc : ∀ (z : Fin n → ℝ) (r : ℝ), 0 < r →
@@ -319,33 +319,22 @@ namespace PLaplace.Positive
 finite essential extrema on each `B(x, t)`, `t < R`, and
 `osc_{B(x,r)} h ≤ C (r/s)^β osc_{B(x,s)} h` for `0 < r ≤ s < R` (local boundedness of both signs,
 weak Harnack at `q = 1` for the two shifts, dyadic iteration). -/
-theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) :
-    ∃ C β : ℝ, 1 ≤ C ∧ 0 < β ∧ β < 1 ∧
-      ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-        (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-        StructureOn Q p ν (κ * ν) b →
-        ∀ (x : Fin n → ℝ) (R : ℝ), 0 < R → euclidBall x R ≤ Q →
-        ∀ (h : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-          IsSubsolution (euclidBall x R) p b h G → IsSupersolution (euclidBall x R) p b h G →
-          (∀ t : ℝ, 0 < t → t < R →
-            (essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
-              essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧
-            (essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
-              essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤)) ∧
-          ∀ r s : ℝ, 0 < r → r ≤ s → s < R →
-            (essSup (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal -
-              (essInf (fun y => (h y : EReal))
-                (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal ≤
-            C * (r / s) ^ β *
-              ((essSup (fun y => (h y : EReal))
-                  (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal -
-                (essInf (fun y => (h y : EReal))
-                  (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal) := by
+theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) : ∃ C β : ℝ,
+    1 ≤ C ∧ 0 < β ∧ β < 1 ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀
+    (x : Fin n → ℝ) (R : ℝ), 0 < R → euclidBall x R ≤ Q → ∀ (h : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution (euclidBall x R) p b h G → IsSupersolution
+    (euclidBall x R) p b h G → (∀ t : ℝ, 0 < t → t < R → (essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧ essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧ (essInf (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧ essInf (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤)) ∧ ∀ r s : ℝ, 0 < r → r ≤ s → s < R
+    → (essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal - (essInf
+    (fun y => (h y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ)))).toReal ≤ C *
+    (r / s) ^ β * ((essSup (fun y => (h y : EReal))
+    (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal - (essInf
+    (fun y => (h y : EReal)) (volume.restrict (euclidBall x s : Set (Fin n → ℝ)))).toReal) := by
   obtain ⟨hp2, hpn⟩ := hp
   have hn : (0 : ℝ) < n := by linarith
   have hnp : (0 : ℝ) < n - p := by linarith
@@ -387,13 +376,11 @@ theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)
     exact (le_max_left _ _).trans (EReal.coe_le_coe_iff.1 (hy.trans hle))
   have hup := hbound b h G hSR hsub
   have hlow := hbound _ (fun y => -h y) (fun y => -G y) hSRn (HD1_isSubsolution_neg hsup)
-  have hfin : ∀ t : ℝ, 0 < t → t < R →
-      (essSup (fun y => (h y : EReal))
+  have hfin : ∀ t : ℝ, 0 < t → t < R → (essSup (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
         essSup (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) ∧
-      (essInf (fun y => (h y : EReal))
-          (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
+      (essInf (fun y => (h y : EReal)) (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊥ ∧
         essInf (fun y => (h y : EReal))
           (volume.restrict (euclidBall x t : Set (Fin n → ℝ))) ≠ ⊤) := by
     intro t ht0 htR
@@ -526,8 +513,7 @@ theorem osc_le_rpow_mul_osc (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)
     have hdiv : (M s - m s) / CH ≤ (M s - m s) - (M (s / 2) - m (s / 2)) := by
       rw [div_le_iff₀ hCH0]
       linarith
-    have hdD : (M s - m s) / D ≤ (M s - m s) / CH :=
-      div_le_div_of_nonneg_left ha hCH0 hCHD
+    have hdD : (M s - m s) / D ≤ (M s - m s) / CH := div_le_div_of_nonneg_left ha hCH0 hCHD
     have hθa : θ * (M s - m s) = (M s - m s) - (M s - m s) / D := by
       rw [hθ]
       ring

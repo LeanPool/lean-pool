@@ -33,7 +33,8 @@ of the diagonal) is, near each diagonal field point, the symbol [df/f], where f_
 Known result: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
 symbols). -/
 lemma exists_diagonal_class {k} [Field k] {X d} : @HasAtlas k _ d X → ∃ δ : HodgeH
-  (relFreeAb (offDiagonal X)) d, ∀ K z, IsField K.1 → ∃ a O, IsOpenSub (X := X ⊗ X) O ∧ (z, z) ∈ O
+  (relFreeAb (offDiagonal X)) d, ∀ K z, IsField K.carrier → ∃ a O, IsOpenSub (X := X ⊗ X) O ∧
+      (z, z) ∈ O
   K ∧ ∀ B, ∀ p ∈ O B, ∃ φ ψ, X.map φ (point a) = p.1 ∧ X.map ψ a.point = p.2 ∧ IsLocalSymbol δ p
   (fun _ x ↦ x.1 = x.2) (fun i ↦ φ (a.coordinate i) - ψ (a.coordinate i)) 1 := fun ⟨_, a, ha⟩ ↦ by
   choose e h using exists_eq_iff_coordinate_eq ∘' a
@@ -43,7 +44,8 @@ lemma exists_diagonal_class {k} [Field k] {X d} : @HasAtlas k _ d X → ∃ δ :
     (V.comap W.ι ⟨_, e ▸ V.point_mem_locus⟩ rfl).isOpenSub (e ▸ by rintro _ _ ⟨_, _, ⟨⟩⟩; tauto) rfl
   choose x E using fun i ↦
     ((Q rfl d).2 _).imp (q := (IsLocalSymbol (X := (V i).locus.toFunctor) · ⟨_, point_mem_locus _⟩
-    (fun _ x ↦ x.1.1 = x.1.2) _ 1)) fun _ ↦ (⟨fun C α ↦ by simpa [span_le, -map_sub] using! ((h i _
+    (fun _ x ↦ x.val.1 = x.val.2) _ 1)) fun _ ↦ (⟨fun C α ↦ by
+    simpa [span_le, -map_sub] using! ((h i _
     (l ≫ α)).trans (and_iff_right ((CommAlg.exists_toAway_comp_iff ..).1 ⟨α, rfl⟩))).symm, _, ·⟩)
   have G {i B p χ} h : IsLocalSymbol (R := B) (x i) ⟨p, χ, h⟩ .. := h.rec ((E i).map _)
   have N {K} k z : ∃ i, (z, z) ∈ (V i).locus _ := (ha K k z).imp fun i m ↦
@@ -55,7 +57,7 @@ lemma exists_diagonal_class {k} [Field k] {X d} : @HasAtlas k _ d X → ∃ δ :
     e ↦ ⟨fun _ _ ↦ ((c.isCohomEquiv_univPoint.choose_spec.2 ((G e).1.preimage_fieldLocus_not.trans
     (by simp [EtaleChart.restrict, Pi.sub_def, away, EtaleChart.prod, ← map_sub]
         rfl))).2.comp_iff.2 (Q rfl) _).1 ((hodge_vanishing_along_diagonal (EtaleChart.restrict _ e
-    c.injective c.isOpenSub).etale n).1 ..)⟩) _ (⟨·, _, rfl, le_rfl⟩)
+    c.injective c.isOpenSub).etale n).allEq ..)⟩) _ (⟨·, _, rfl, le_rfl⟩)
     (hasZariskiDescent_hodgeCoeff (isLocallyEverything_of_open_cover fun _ k ⟨z, _⟩ ↦ by_cases
     (· ▸ (N k z).elim (⟨_, isOpenSub <| V ·, ·, le_sup_of_le_left (le_sSup ⟨_, rfl⟩)⟩)) (⟨_,
     isOpenSub_offDiagonal, mem_offDiagonal_of_ne k ·, le_sup_right⟩))) x fun i j ↦

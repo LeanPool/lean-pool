@@ -142,7 +142,7 @@ theorem CWComplex_induced_map_injective
         refine Continuous.if_le
           ((Hom.hom g₀).continuous.comp continuous_snd)
           ((Hom.hom g₁).continuous.comp continuous_snd)
-          (continuous_subtype_val.comp continuous_fst) continuous_const ?_
+          (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
         simp_all }
   have sq : CommSq G₀₁ X.zeroOneProdInclIProd (MapCyl.domIncl f) G := ⟨by
     ext ⟨⟨tval, tprop⟩, x⟩

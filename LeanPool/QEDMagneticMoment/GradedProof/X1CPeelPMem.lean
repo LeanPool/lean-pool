@@ -46,10 +46,10 @@ variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ 
 section Glue
 
 variable (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
-  {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.1.2 (.inl 1) = .inr w₂)
+  {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
+  {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.val.2 (.inl 1) = .inr w₂)
   (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
-  (hbl : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+  (hbl : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
 include hw he hbl
 
 /-! ### Fermion cuts -/
@@ -127,7 +127,7 @@ theorem peelP_not_redOut (hV₂ : VerticesConnected C₂) (h₂ : ∀ f₂ : Fer
 /-- The ends of a photon line of the vertex piece in the glue. -/
 theorem peelP_left_photon_ends (p₁ : PhotonLine C₁) {g : PhotonLine (glueP e C₁ C₂)}
     (hg : (lineSplitP C₁ C₂ hw he hbl).equiv (.inl (.inr p₁)) = .inr g) {w : Fin N} :
-    (w = g.1.1 ∨ w = g.head.1) ↔ ∃ w₁, (w₁ = p₁.1.1 ∨ w₁ = p₁.head.1) ∧ w = e (.inl w₁) := by
+    (w = g.val.1 ∨ w = g.head.1) ↔ ∃ w₁, (w₁ = p₁.val.1 ∨ w₁ = p₁.head.1) ∧ w = e (.inl w₁) := by
   have hends := (lineSplitP C₁ C₂ hw he hbl).ends_left (.inr p₁)
   rw [hg] at hends
   simp only [Line.ends, Prod.mk.injEq] at hends

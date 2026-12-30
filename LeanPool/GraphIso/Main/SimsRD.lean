@@ -143,8 +143,8 @@ theorem ss_m1_child (hgs : GensData.AllValid N gs)
     intro u hu v hv
     change n ≤ u.val at hu
     change n ≤ v.val at hv
-    have hu' : u.val - n < Ob.length := by have := u.2; omega
-    have hv' : v.val - n < Ob.length := by have := v.2; omega
+    have hu' : u.val - n < Ob.length := by have := u.isLt; omega
+    have hv' : v.val - n < Ob.length := by have := v.isLt; omega
     obtain ⟨h1, h2, g, hg, e⟩ := (horb _ (List.getElem_mem hu') Ob[v.val - n]).1
       (List.getElem_mem hv')
     refine ⟨_, ⟨⟨g, hg⟩, rfl⟩, ?_⟩
@@ -206,7 +206,7 @@ theorem ss_mbD_facts {n N₁ : ℕ} {gs₁ : GensData} (hgs : GensData.AllValid 
     refine ⟨[n], List.mem_singleton_self _, fun u hu => ?_⟩
     simp only [List.mem_singleton] at hu ⊢
     have hgu := hinv g hg u (show n ≤ u.val by omega)
-    have := (g u).2
+    have := (g u).isLt
     change n ≤ (g u).val at hgu
     omega
 

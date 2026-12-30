@@ -143,9 +143,9 @@ relativized domain has
 exactly the elements below `a` as its points, with the inherited order. -/
 def relIso (a : V.Element) : (relSystem a).Element ≃o {x : V.Element // x ≤ a} where
   toFun g := ⟨embed a g, embed_le a g⟩
-  invFun x := restrict a x.1 x.2
+  invFun x := restrict a x.val x.property
   left_inv g := restrict_embed a g
-  right_inv x := Subtype.ext (embed_restrict a x.1 x.2)
+  right_inv x := Subtype.ext (embed_restrict a x.val x.property)
   map_rel_iff' := by
     intro g₁ g₂
     constructor

@@ -176,19 +176,19 @@ theorem exists_unitary_comp_of_comp_adjoint_eq {K H : Type*}
     rwa [map_sub, sub_eq_zero] at hz
   -- The linear isometry `L : range S† →ₗᵢ K`, `S† y ↦ T† y`.
   set P : Submodule 𝕜 K := LinearMap.range (adjoint S : H →ₗ[𝕜] K) with hPdef
-  have hspec : ∀ v : ↥P, (adjoint S) (Classical.choose v.2) = (v : K) :=
-    fun v => Classical.choose_spec v.2
+  have hspec : ∀ v : ↥P, (adjoint S) (Classical.choose v.property) = (v : K) :=
+    fun v => Classical.choose_spec v.property
   let L₀ : ↥P →ₗ[𝕜] K :=
-    { toFun := fun v => (adjoint T) (Classical.choose v.2)
+    { toFun := fun v => (adjoint T) (Classical.choose v.property)
       map_add' := fun v w => by
-        have hkey : (adjoint T) (Classical.choose (v + w).2)
-            = (adjoint T) (Classical.choose v.2 + Classical.choose w.2) := by
+        have hkey : (adjoint T) (Classical.choose (v + w).property)
+            = (adjoint T) (Classical.choose v.property + Classical.choose w.property) := by
           refine hwd _ _ ?_
           rw [map_add, hspec (v + w), hspec v, hspec w, Submodule.coe_add]
         rw [hkey, map_add]
       map_smul' := fun c v => by
-        have hkey : (adjoint T) (Classical.choose (c • v).2)
-            = (adjoint T) (c • Classical.choose v.2) := by
+        have hkey : (adjoint T) (Classical.choose (c • v).property)
+            = (adjoint T) (c • Classical.choose v.property) := by
           refine hwd _ _ ?_
           rw [map_smul, hspec (c • v), hspec v, Submodule.coe_smul]
         rw [hkey, map_smul]
@@ -196,7 +196,7 @@ theorem exists_unitary_comp_of_comp_adjoint_eq {K H : Type*}
   let L : ↥P →ₗᵢ[𝕜] K :=
     { toLinearMap := L₀
       norm_map' := fun v => by
-        change ‖(adjoint T) (Classical.choose v.2)‖ = ‖(v : K)‖
+        change ‖(adjoint T) (Classical.choose v.property)‖ = ‖(v : K)‖
         rw [hnorm, hspec v] }
   -- Extend to a unitary `V` on `K` with `V (S† y) = T† y`.
   set V : K ≃ₗᵢ[𝕜] K := (L.extend).toLinearIsometryEquiv rfl with hVdef
@@ -217,7 +217,7 @@ theorem exists_unitary_comp_of_comp_adjoint_eq {K H : Type*}
     exact hVspec y
   refine ⟨adjoint (Vu : K →L[𝕜] K), ?_, ?_⟩
   · rw [← star_eq_adjoint]
-    exact Unitary.star_mem Vu.2
+    exact Unitary.star_mem Vu.property
   · have hadj := congrArg adjoint hcomp
     rw [adjoint_comp, adjoint_adjoint, adjoint_adjoint] at hadj
     exact hadj.symm

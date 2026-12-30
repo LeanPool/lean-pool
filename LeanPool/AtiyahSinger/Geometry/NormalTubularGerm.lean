@@ -292,7 +292,7 @@ theorem exists_normalTubeGerm_of_normalizedMap (he : IsEmbedding f) (hp : IsProp
         rfl
       right_inv := fun _ ↦ rfl
       continuous_toFun := (FiberBundle.continuous_proj G V).comp
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
       continuous_invFun := (hzcont.subtype_mk hzeroW).subtype_mk (fun _ ↦ rfl) }
   have hfclosed : IsClosedEmbedding (f : M → N) := ⟨he, hp.isClosedMap.isClosed_range⟩
   have hrestricted : IsClosedEmbedding (fun p : Z ↦ g p.val.val) := by
@@ -305,13 +305,13 @@ theorem exists_normalTubeGerm_of_normalizedMap (he : IsEmbedding f) (hp : IsProp
     rw [hfun]
     exact hfclosed.comp e.isClosedEmbedding
   have hgW : Continuous (fun p : W ↦ g p.val) :=
-    hg.continuousOn.comp_continuous continuous_subtype_val (fun p ↦ hWΩ p.property)
+    hg.continuousOn.comp_continuous continuous_subtypeVal (fun p ↦ hWΩ p.property)
   have hloc : ∀ p ∈ Z, ∃ u : Set W, IsOpen u ∧ p ∈ u ∧
       InjOn (fun q : W ↦ g q.val) u := by
     intro p hp
     obtain ⟨x, hx⟩ := mem_iUnion.mp p.property
     refine ⟨Subtype.val ⁻¹' (Ψ x).source,
-      (Ψ x).open_source.preimage continuous_subtype_val, hx, ?_⟩
+      (Ψ x).open_source.preimage continuous_subtypeVal, hx, ?_⟩
     intro q hq r hr hqr
     apply Subtype.ext
     apply (Ψ x).toPartialEquiv.injOn hq hr
@@ -319,7 +319,7 @@ theorem exists_normalTubeGerm_of_normalizedMap (he : IsEmbedding f) (hp : IsProp
   obtain ⟨u, hu, hZu, hinu⟩ :=
     exists_isOpen_superset_injOn_of_isClosedEmbedding hgW hrestricted hloc
   let U : Set NB := Subtype.val '' u
-  have hU : IsOpen U := W.2.isOpenEmbedding_subtypeVal.isOpenMap _ hu
+  have hU : IsOpen U := W.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _ hu
   have hUW : U ⊆ W := by
     rintro p ⟨q, hq, rfl⟩
     exact q.property

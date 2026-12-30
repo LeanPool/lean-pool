@@ -73,7 +73,7 @@ def localHomologySuspensionBoundaryIso (k : ℕ) :
         ((Subtype.val : ({(0, x)}ᶜ : Set (ℝ × X)) → ℝ × X) ⁻¹'
           localHomologyHalfAxisComplement x (-1)) k := by
   let L := localHomologyHalfAxisComplement x (-1)
-  let i : C(L, ℝ × X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(L, ℝ × X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let g : C(ℝ × X, L) := ⟨fun z ↦ ⟨(-1, z.2), Or.inl (by norm_num)⟩, by fun_prop⟩
   -- Move only the real coordinate. Non-distinguished transverse points stay in L,
   -- and negative real coordinates remain negative throughout this straight homotopy.
@@ -127,7 +127,7 @@ def localHomologySuspensionBoundaryIso (k : ℕ) :
 def localHomologySuspensionInclusion :
     C(localHomologyHalfAxisComplement x 1, ({(0, x)}ᶜ : Set (ℝ × X))) :=
   ⟨fun z ↦ ⟨z.val, localHomologyHalfAxisComplement_subset x 1 z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Open excision on the two original half-axis complements gives this specified map. -/
 theorem isIso_localHomologySuspensionExcision (k : ℕ) :
@@ -145,7 +145,7 @@ theorem isIso_localHomologySuspensionExcision (k : ℕ) :
       (isClosed_singleton.isOpen_compl.isOpenEmbedding_subtypeVal)
     exact isOpen_localHomologyHalfAxisComplement x 1 |>.isOpenEmbedding_subtypeVal
   have hB : IsOpen B := (isOpen_localHomologyHalfAxisComplement x (-1)).preimage
-    continuous_subtype_val
+    continuous_subtypeVal
   have hrange : Bᶜ ⊆ Set.range f := by
     intro z hz
     have hy : z.val.2 = x := by
@@ -178,7 +178,7 @@ theorem isIso_localHomologySuspensionExcision (k : ℕ) :
 
 /-- Projection from the upper half-axis complement to the original transverse space. -/
 def localHomologySuspensionProjection : C(localHomologyHalfAxisComplement x 1, X) :=
-  ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩
+  ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩
 
 omit [T2Space X] in
 /-- The common part of the half-axis complements projects away from the specified point. -/
@@ -236,7 +236,7 @@ theorem isIso_localHomologySuspensionProjection (k : ℕ) :
     rw [h]
   let fA : C(A, ({x}ᶜ : Set X)) :=
     ⟨fun z ↦ ⟨f z.val, localHomologySuspensionProjection_mapsTo x z.property⟩,
-      (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let gA : C(({x}ᶜ : Set X), A) := ⟨fun y ↦ ⟨g y.val, Or.inr y.property⟩, by fun_prop⟩
   have hgfA : (gA.comp fA).Homotopic (ContinuousMap.id A) := by
     refine ⟨{ toFun p := ⟨⟨((1 - (p.1 : ℝ)) + (p.1 : ℝ) * p.2.val.val.1,
@@ -309,11 +309,11 @@ theorem localHomologySuspensionIso_naturality
       exact hf h (congrArg Prod.snd heq)
   let gP : C(({(0, x)}ᶜ : Set (ℝ × X)), ({(0, y)}ᶜ : Set (ℝ × Y))) :=
     ⟨fun z ↦ ⟨g z.val, hgP z.property⟩,
-      (g.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (g.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let gU : C(localHomologyHalfAxisComplement x 1,
       localHomologyHalfAxisComplement y 1) :=
     ⟨fun z ↦ ⟨g z.val, hgL 1 z.property⟩,
-      (g.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (g.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let S := localHomologySuspensionTriple R x
   let T := localHomologySuspensionTriple R y
   -- Naturality of the boundary is obtained on the same triple of chain quotients.
@@ -599,7 +599,7 @@ theorem localHomologySuspensionIso_chart
       (localHomologySuspensionIso ℤ x k).hom ≫
         ModuleCat.ofHom (localHomologyChartEquiv e x hx k).toLinearMap := by
   let xS : e.source := ⟨x, hx⟩
-  let j : C(e.source, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(e.source, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p : C(e.source, Y) := ⟨fun z ↦ e z.val, e.continuousOn.domRestrict⟩
   have hj : Set.MapsTo j ({xS}ᶜ : Set e.source) ({x}ᶜ : Set X) :=
     fun z hz heq ↦ hz (Subtype.ext heq)

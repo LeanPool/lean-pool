@@ -197,16 +197,16 @@ theorem sameGalois_vertex_commonDomain {K : AbstractElementaryClass.{u}} {S : Sy
     (v : S.Vertex) :
     CommonDomain K.τ
       (Set.range fun i : {k : ι // (xs k).1 = v} =>
-        (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) i.2) (xs i.1).2,
+        (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) i.property) (xs i.val).2,
          cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
-            ((sameGalois_vertex incl hincl incl₂ hincl₂ xs ys h i.1).symm.trans i.2))
-          (ys i.1).2)) := by
+            ((sameGalois_vertex incl hincl incl₂ hincl₂ xs ys h i.val).symm.trans i.property))
+          (ys i.val).2)) := by
   classical
   have hG := h
   obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := h
   apply commonDomain_of_identified (f1.onVertex v) (f2.onVertex v)
   intro i
-  have hv := hval i.1
+  have hv := hval i.val
   obtain ⟨hv1, hv2⟩ := Sigma.ext_iff.mp hv
   have castL (w : S.Vertex) (hw : w = v)
       (x : ((W.asSystem hμ Y).obj w).carrier) :
@@ -224,14 +224,14 @@ theorem sameGalois_vertex_commonDomain {K : AbstractElementaryClass.{u}} {S : Sy
           ((f2.onVertex w) x) := by
     cases hw
     rfl
-  have hys : (ys i.1).1 = v :=
-    (sameGalois_vertex incl hincl incl₂ hincl₂ xs ys hG i.1).symm.trans i.2
-  have hL := castL (xs i.1).1 i.2 (xs i.1).2
-  have hR := castR (ys i.1).1 hys (ys i.1).2
-  have htop : cast (congrArg (fun u => ((W.asSystem hρ top).obj u).carrier) i.2)
-        ((f1.onVertex (xs i.1).1) (xs i.1).2) =
+  have hys : (ys i.val).1 = v :=
+    (sameGalois_vertex incl hincl incl₂ hincl₂ xs ys hG i.val).symm.trans i.property
+  have hL := castL (xs i.val).1 i.property (xs i.val).2
+  have hR := castR (ys i.val).1 hys (ys i.val).2
+  have htop : cast (congrArg (fun u => ((W.asSystem hρ top).obj u).carrier) i.property)
+        ((f1.onVertex (xs i.val).1) (xs i.val).2) =
       cast (congrArg (fun u => ((W.asSystem hρ top).obj u).carrier) hys)
-        ((f2.onVertex (ys i.1).1) (ys i.1).2) := by
+        ((f2.onVertex (ys i.val).1) (ys i.val).2) := by
     apply eq_of_heq
     exact (cast_heq _ _).trans (hv2.trans (cast_heq _ _).symm)
   exact hL.trans (htop.trans hR.symm)
@@ -293,12 +293,12 @@ def MatchSchedule.pairs {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ �
     (v : S.Vertex) (n : ℕ) :
     Set (((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier) :=
   Set.range fun i : {k : bIdx ⊕ M.γ n // (seqJoint b (M.c n) k).1 = v} =>
-    (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) i.2)
-        (seqJoint b (M.c n) i.1).2,
+    (cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) i.property)
+        (seqJoint b (M.c n) i.val).2,
      cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
         ((sameGalois_vertex incl hincl incl₂ hincl₂
-          (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) i.1).symm.trans i.2))
-        (seqJoint b₂ (M.c₂ n) i.1).2)
+          (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) i.val).symm.trans i.property))
+        (seqJoint b₂ (M.c₂ n) i.val).2)
 
 /-- Turn the compatible matches into a covered chain of comparison graphs. -/
 noncomputable def MatchSchedule.toCoveredChain {W : WorkingScheme K S}
@@ -317,9 +317,9 @@ noncomputable def MatchSchedule.toCoveredChain {W : WorkingScheme K S}
   mono := by
     intro v n p hp
     rcases hp with ⟨i, rfl⟩
-    obtain ⟨k', hk, hk₂⟩ := M.preserve n i.1
+    obtain ⟨k', hk, hk₂⟩ := M.preserve n i.val
     have hv' : (seqJoint b (M.c (n + 1)) k').1 = v := by
-      rw [hk]; exact i.2
+      rw [hk]; exact i.property
     refine ⟨⟨k', hv'⟩, ?_⟩
     apply Prod.ext
     · obtain ⟨h1, h2⟩ := Sigma.ext_iff.mp hk
@@ -386,18 +386,18 @@ noncomputable def MatchSchedule.toCoveredChain {W : WorkingScheme K S}
     intro i j hs x y hex
     rcases hex with ⟨n, hn⟩
     rcases hn with ⟨k, hk⟩
-    obtain ⟨k', hY, hY₂⟩ := M.edge n k.1 hs k.2
+    obtain ⟨k', hY, hY₂⟩ := M.edge n k.val hs k.property
     have hv : (seqJoint b (M.c (n + 1)) k').1 = j := by
       rw [hY]
     have hx : x =
-        cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) k.2)
-          (seqJoint b (M.c n) k.1).2 := by
+        cast (congrArg (fun w => ((W.asSystem hμ Y).obj w).carrier) k.property)
+          (seqJoint b (M.c n) k.val).2 := by
       simpa using (congrArg Prod.fst hk).symm
     have hy : y =
         cast (congrArg (fun w => ((W.asSystem hμ Y₂).obj w).carrier)
           ((sameGalois_vertex incl hincl incl₂ hincl₂
-            (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) k.1).symm.trans k.2))
-          (seqJoint b₂ (M.c₂ n) k.1).2 := by
+            (seqJoint b (M.c n)) (seqJoint b₂ (M.c₂ n)) (M.gal n) k.val).symm.trans k.property))
+          (seqJoint b₂ (M.c₂ n) k.val).2 := by
       simpa using (congrArg Prod.snd hk).symm
     refine ⟨n + 1, ⟨⟨k', hv⟩, ?_⟩⟩
     apply Prod.ext

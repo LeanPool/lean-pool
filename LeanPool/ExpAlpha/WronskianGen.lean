@@ -56,7 +56,7 @@ omit [Fintype ι] [CharZero K] in
 theorem extL_apply_mem {d : ℕ} (s : Finset ι) (σ : Fin d ≃ s) (lam : Fin d → K) (j : Fin d) :
     extL s σ lam (σ j) = lam j := by
   classical
-  have h : ((σ j : s) : ι) ∈ s := (σ j).2
+  have h : ((σ j : s) : ι) ∈ s := (σ j).property
   change (if h : ((σ j : s) : ι) ∈ s then lam (σ.symm ⟨_, h⟩) else 0) = lam j
   rw [dite_eq_left h]
   exact congrArg lam (σ.symm_apply_apply j)

@@ -111,10 +111,11 @@ theorem projection_rank {J : Matrix ι ι ℝ} (h : J.IsHermitian) (D : ℕ) :
   simp [retained, Fintype.card_subtype]
 
 open Classical in
-omit [DecidableEq ι] in
-theorem rank_sum (A B : Matrix ι ι ℝ) : (A + B).rank ≤ A.rank + B.rank := by
-  unfold Matrix.rank
-  rw [mulVecLin_add]
+omit [Fintype ι] [DecidableEq ι] in
+theorem rank_sum [Finite ι] (A B : Matrix ι ι ℝ) : (A + B).rank ≤ A.rank + B.rank := by
+  let := Fintype.ofFinite ι
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+    mulVecLin_add]
   apply le_trans _ (Submodule.finrank_add_le_finrank_add_finrank _ _)
   apply Submodule.finrank_mono
   rintro _ ⟨x, rfl⟩

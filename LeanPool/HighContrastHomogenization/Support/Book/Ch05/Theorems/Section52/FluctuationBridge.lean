@@ -133,11 +133,11 @@ theorem upperLargeScaleRaw_sum_le_base_add_positiveExcess_sum
           (originCube d (m : ℤ)) n a) ≤
       base +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -203,13 +203,13 @@ theorem upperLargeScaleRaw_sum_le_base_add_positiveExcess_sum
       simpa [raw, hraw_zero, hbase] using hexcess_nonneg
   have hsum :
       ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 * max (raw n.1 - base) 0) ≤
+          section52LargeScaleWeight s m n.val * max (raw n.val - base) 0) ≤
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 * excess n.1 n.2) := by
+          section52LargeScaleWeight s m n.val * excess n.val n.property) := by
     refine Finset.sum_le_sum ?_
     intro n hn
-    exact mul_le_mul_of_nonneg_left (hterm n.1 n.2)
-      (section52LargeScaleWeight_nonneg m hs.le n.1)
+    exact mul_le_mul_of_nonneg_left (hterm n.val n.property)
+      (section52LargeScaleWeight_nonneg m hs.le n.val)
   calc
     (∑ n ∈ section52LargeScaleSet m,
       section52LargeScaleWeight s m n *
@@ -222,12 +222,12 @@ theorem upperLargeScaleRaw_sum_le_base_add_positiveExcess_sum
             section52LargeScaleWeight s m n * max (raw n - base) 0 := hweighted
     _ ≤ base +
           ((section52LargeScaleSet m).attach.sum fun n =>
-            section52LargeScaleWeight s m n.1 * excess n.1 n.2) := by
+            section52LargeScaleWeight s m n.val * excess n.val n.property) := by
           have hleft :
               (∑ n ∈ section52LargeScaleSet m,
                 section52LargeScaleWeight s m n * max (raw n - base) 0) =
                 ((section52LargeScaleSet m).attach.sum fun n =>
-                  section52LargeScaleWeight s m n.1 * max (raw n.1 - base) 0) := by
+                  section52LargeScaleWeight s m n.val * max (raw n.val - base) 0) := by
             exact (Finset.sum_attach (section52LargeScaleSet m)
               (fun n => section52LargeScaleWeight s m n * max (raw n - base) 0)).symm
           rw [hleft]
@@ -236,11 +236,11 @@ theorem upperLargeScaleRaw_sum_le_base_add_positiveExcess_sum
     _ =
       base +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -258,11 +258,11 @@ theorem upperPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
       upperSmallSqrtTailCoeffField (d := d) m s a ^ 2 /
           section52SmallTailWeight s m +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -280,11 +280,11 @@ theorem upperPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
           (originCube d (m : ℤ)) n a
   let largeExcess : ℝ :=
     (section52LargeScaleSet m).attach.sum fun n =>
-      section52LargeScaleWeight s m n.1 *
-        (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+      section52LargeScaleWeight s m n.val *
+        (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
          let hparents : parents.Nonempty :=
           descendantsAtScale_nonempty (originCube d (m : ℤ))
-            (section52LargeScaleSet_mem_le_m n.2)
+            (section52LargeScaleSet_mem_le_m n.property)
          parents.sup' hparents
           (fun Q =>
             max
@@ -299,11 +299,11 @@ theorem upperPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
     dsimp [largeExcess]
     refine Finset.sum_nonneg ?_
     intro n _hn
-    refine mul_nonneg (section52LargeScaleWeight_nonneg m hs.le n.1) ?_
-    let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+    refine mul_nonneg (section52LargeScaleWeight_nonneg m hs.le n.val) ?_
+    let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
     let hparents : parents.Nonempty :=
       descendantsAtScale_nonempty (originCube d (m : ℤ))
-        (section52LargeScaleSet_mem_le_m n.2)
+        (section52LargeScaleSet_mem_le_m n.property)
     rcases hparents with ⟨Q0, hQ0⟩
     exact (le_max_right
         (Ch02.matrixNorm (coarseBlockMatrix (cubeSet Q0) a.toFun).upperLeft -
@@ -342,11 +342,11 @@ theorem lowerLargeScaleRaw_sum_le_base_add_positiveExcess_sum
           (originCube d (m : ℤ)) n a) ≤
       base +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -412,13 +412,13 @@ theorem lowerLargeScaleRaw_sum_le_base_add_positiveExcess_sum
       simpa [raw, hraw_zero, hbase] using hexcess_nonneg
   have hsum :
       ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 * max (raw n.1 - base) 0) ≤
+          section52LargeScaleWeight s m n.val * max (raw n.val - base) 0) ≤
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 * excess n.1 n.2) := by
+          section52LargeScaleWeight s m n.val * excess n.val n.property) := by
     refine Finset.sum_le_sum ?_
     intro n hn
-    exact mul_le_mul_of_nonneg_left (hterm n.1 n.2)
-      (section52LargeScaleWeight_nonneg m hs.le n.1)
+    exact mul_le_mul_of_nonneg_left (hterm n.val n.property)
+      (section52LargeScaleWeight_nonneg m hs.le n.val)
   calc
     (∑ n ∈ section52LargeScaleSet m,
       section52LargeScaleWeight s m n *
@@ -431,12 +431,12 @@ theorem lowerLargeScaleRaw_sum_le_base_add_positiveExcess_sum
             section52LargeScaleWeight s m n * max (raw n - base) 0 := hweighted
     _ ≤ base +
           ((section52LargeScaleSet m).attach.sum fun n =>
-            section52LargeScaleWeight s m n.1 * excess n.1 n.2) := by
+            section52LargeScaleWeight s m n.val * excess n.val n.property) := by
           have hleft :
               (∑ n ∈ section52LargeScaleSet m,
                 section52LargeScaleWeight s m n * max (raw n - base) 0) =
                 ((section52LargeScaleSet m).attach.sum fun n =>
-                  section52LargeScaleWeight s m n.1 * max (raw n.1 - base) 0) := by
+                  section52LargeScaleWeight s m n.val * max (raw n.val - base) 0) := by
             exact (Finset.sum_attach (section52LargeScaleSet m)
               (fun n => section52LargeScaleWeight s m n * max (raw n - base) 0)).symm
           rw [hleft]
@@ -445,11 +445,11 @@ theorem lowerLargeScaleRaw_sum_le_base_add_positiveExcess_sum
     _ =
       base +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -467,11 +467,11 @@ theorem lowerPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
       lowerSmallSqrtTailCoeffField (d := d) m s a ^ 2 /
           section52SmallTailWeight s m +
         ((section52LargeScaleSet m).attach.sum fun n =>
-          section52LargeScaleWeight s m n.1 *
-            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+          section52LargeScaleWeight s m n.val *
+            (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
              let hparents : parents.Nonempty :=
               descendantsAtScale_nonempty (originCube d (m : ℤ))
-                (section52LargeScaleSet_mem_le_m n.2)
+                (section52LargeScaleSet_mem_le_m n.property)
              parents.sup' hparents
               (fun Q =>
                 max
@@ -489,11 +489,11 @@ theorem lowerPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
           (originCube d (m : ℤ)) n a
   let largeExcess : ℝ :=
     (section52LargeScaleSet m).attach.sum fun n =>
-      section52LargeScaleWeight s m n.1 *
-        (let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+      section52LargeScaleWeight s m n.val *
+        (let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
          let hparents : parents.Nonempty :=
           descendantsAtScale_nonempty (originCube d (m : ℤ))
-            (section52LargeScaleSet_mem_le_m n.2)
+            (section52LargeScaleSet_mem_le_m n.property)
          parents.sup' hparents
           (fun Q =>
             max
@@ -508,11 +508,11 @@ theorem lowerPositiveExcess_pointwise_le_smallTail_add_largeScalePositiveExcess
     dsimp [largeExcess]
     refine Finset.sum_nonneg ?_
     intro n _hn
-    refine mul_nonneg (section52LargeScaleWeight_nonneg m hs.le n.1) ?_
-    let parents := descendantsAtScale (originCube d (m : ℤ)) n.1
+    refine mul_nonneg (section52LargeScaleWeight_nonneg m hs.le n.val) ?_
+    let parents := descendantsAtScale (originCube d (m : ℤ)) n.val
     let hparents : parents.Nonempty :=
       descendantsAtScale_nonempty (originCube d (m : ℤ))
-        (section52LargeScaleSet_mem_le_m n.2)
+        (section52LargeScaleSet_mem_le_m n.property)
     rcases hparents with ⟨Q0, hQ0⟩
     exact (le_max_right
         (Ch02.matrixNorm (coarseBlockMatrix (cubeSet Q0) a.toFun).lowerRight -

@@ -86,7 +86,7 @@ theorem pvStokes_scalar_heat_unique {τ : ℝ} (hτ : 0 < τ) {w : Vec3 × ℝ �
     rw [continuousOn_iff_continuous_domRestrict]
     have h : (Icc 0 τ).domRestrict e = fun t => ‖Z t‖ ^ 2 := by
       funext t
-      exact he t.1 t.2
+      exact he t.val t.property
     rw [h]
     exact (hZc.norm).pow 2
   have he0 (t : ℝ) (ht : t ∈ Icc 0 τ) : 0 ≤ e t := by

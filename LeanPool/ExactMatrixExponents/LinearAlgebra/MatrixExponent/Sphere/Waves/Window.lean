@@ -95,7 +95,7 @@ open scoped Classical in
 theorem mem_roots (i : Fin q) (v : V) : v ∈ Set.range (π.roots i) ↔ π.mark v = i := by
   constructor
   · rintro ⟨j, rfl⟩
-    exact ((Fintype.equivFin (π.group i)).symm j).2
+    exact ((Fintype.equivFin (π.group i)).symm j).property
   · intro h
     exact ⟨Fintype.equivFin (π.group i) ⟨v, h⟩, by simp [roots]⟩
 

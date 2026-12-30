@@ -74,8 +74,8 @@ def nativeProfilePhysicalColor {n : ℕ} {H : ℝ} (α κ T : ℝ) (t : Fin n �
     (c : Color) (l q : Fin n × Bool) : ℝ :=
   let a : Fin 2 := if l.2 then 1 else 0
   let b : Fin 2 := if q.2 then 1 else 0
-  let p := Call38.temporal T (Call38.darkRate α κ true) (t l.1).1 (t q.1).1 a b
-  let m := Call38.temporal T (Call38.darkRate α κ false) (t l.1).1 (t q.1).1 a b
+  let p := Call38.temporal T (Call38.darkRate α κ true) (t l.1).val (t q.1).val a b
+  let m := Call38.temporal T (Call38.darkRate α κ false) (t l.1).val (t q.1).val a b
   match c with
   | .identity => (p + m)/2
   | .adjacency => (p-m)/4
@@ -90,7 +90,7 @@ def nativeProfilePhysicalMean {n : ℕ} {H : ℝ} (α : ℝ) (y : Call34.BrightP
 private theorem conditional_cov_IAJ (G : PairGraph) {n : ℕ} {H : ℝ} (α κ T : ℝ)
     (t : Fin n → Horizon H) (f : Fin n → Nat) (hf : f ∈ nativeSites n)
     (l q : Fin n × Bool) :
-    Call38.darkCovEntry G α κ T (t l.1).1 (t q.1).1 (if l.2 then 1 else 0)
+    Call38.darkCovEntry G α κ T (t l.1).val (t q.1).val (if l.2 then 1 else 0)
       (if q.2 then 1 else 0) (natSite (f l.1)) (natSite (f q.1)) =
       nativeProfileTaggedCov (StaticEq30.adjacency G) f (nativeProfilePhysicalColor α κ T t)
         .identity l q +
@@ -161,7 +161,7 @@ theorem nativeProfile_actual_tuple_eq_tagged {Ω : Type*} [MeasurableSpace Ω]
   have hCov := funext (fun l : Fin n × Bool ↦ funext fun q : Fin n × Bool ↦
     conditional_cov_IAJ G α κ T t f hf l q)
   change Call17.wickFuel (nativeProfilePhysicalMean α y t)
-    (fun l q ↦ Call38.darkCovEntry G α κ T (t l.1).1 (t q.1).1
+    (fun l q ↦ Call38.darkCovEntry G α κ T (t l.1).val (t q.1).val
       (if l.2 then 1 else 0) (if q.2 then 1 else 0) (natSite (f l.1)) (natSite (f q.1)))
     (tupleLegs kind).length (tupleLegs kind) = _
   rw [hCov]

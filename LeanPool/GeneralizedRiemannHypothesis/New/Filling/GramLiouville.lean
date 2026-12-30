@@ -61,28 +61,28 @@ variable [StablyUnram E] {L : Matrix σ P (𝔸f E)} {H : Matrix P σ (𝔸f E)}
 Hm primitive over Ô. -/
 @[irreducible] noncomputable def sublatticeBasis (hs : finrank E V = s := by rfl) :
     {m // IsPrimitiveMatrix (Ô E) (H * m) ∧ ∃ (y : Matrix _ (Fin s) E), ∃ (a : GL (Fin s) (𝔸f E)),
-  HasLeftInv y ∧ colSpan y = V ∧ m = finAdeleMat y * a.1} :=
+  HasLeftInv y ∧ colSpan y = V ∧ m = finAdeleMat y * a.val} :=
   Nonempty.some ((hs ▸ exists_basis_matrix V).elim fun y ⟨i@⟨l, _⟩, e⟩ ↦
   (exists_preimageLattice_eq_colLattice ⟨finAdeleMat l * L, by simp [← L.mul_assoc, *,
-  ← Matrix.map_mul]⟩).elim fun a ⟨_, h⟩ ↦ ⟨_, H.mul_assoc _ a.1 ▸ h, y, a, i, e, rfl⟩)
+  ← Matrix.map_mul]⟩).elim fun a ⟨_, h⟩ ↦ ⟨_, H.mul_assoc _ a.val ▸ h, y, a, i, e, rfl⟩)
 
 /-- The discriminant √[det mᴴm] of the lattice of adelic points of V that H makes integral, for
 its basis m = `Filling.sublatticeBasis`, with [·] the generalised index `genIndex`. -/
 noncomputable def sublatticeDisc := √(genIndex
-  ((sublatticeBasis u V (s := finrank E V)).1ᴴ * (sublatticeBasis u V).1).det)
+  ((sublatticeBasis u V (s := finrank E V)).valᴴ * (sublatticeBasis u V).val).det)
 
 /-- Let n have dim V columns, adelic combinations of vectors of V, with Hn integral, D = [det
 nᴴn] ≠ 0 and the columns of YHn in K. Let i be the index of K in the Ô-span of the columns of YHm,
 m = `Filling.sublatticeBasis`, d = `Filling.sublatticeDisc`. Then (d·i)² ≤ D, d > 0 and i ≥ 1. -/
 lemma sublatticeDisc_mul_index_sq_le (c : s = finrank E V) (e : colSpan x ≤
-  V) (w : GL (Fin s) (𝔸f E)) (d : genIndex (finAdeleMat (xᴴ * x)).det * genIndex w.1.det ^ 2 =
-  D) (h : D ≠ 0) : let n := H * (finAdeleMat x * w.1); IsIntMatrix (Ô E) n → (∀ j, (Y * n).col j ∈
-    K) → let i := submoduleIndex K (colLattice (Ô E) (Y * (H * (sublatticeBasis u V).1)))
+  V) (w : GL (Fin s) (𝔸f E)) (d : genIndex (finAdeleMat (xᴴ * x)).det * genIndex w.val.det ^ 2 =
+  D) (h : D ≠ 0) : let n := H * (finAdeleMat x * w.val); IsIntMatrix (Ô E) n → (∀ j, (Y * n).col j ∈
+    K) → let i := submoduleIndex K (colLattice (Ô E) (Y * (H * (sublatticeBasis u V).val)))
     (sublatticeDisc u V * i) ^ 2 ≤ D ∧ 0 < sublatticeDisc u V ∧ 1 ≤ i := by
   subst c d; rw [sublatticeDisc]; obtain ⟨b, ⟨-, l, j, o⟩, y, a, -, t, g⟩ := sublatticeBasis u V
   obtain ⟨B, rfl⟩ := exists_mul_eq_of_col_mem_range (t.ge <| e ⟨_, x.mulVec_single_one ·⟩)
-  obtain ⟨A, f⟩ : ∃ A, finAdeleMat (y * B) * w.1 = b * A := ⟨a⁻¹ * finAdeleMat B * w, by simp [*]⟩
-  rw [← genIndex_det_conj, show w.1ᴴ * _ * _ = Aᴴ * (bᴴ * b) *
+  obtain ⟨A, f⟩ : ∃ A, finAdeleMat (y * B) * w.val = b * A := ⟨a⁻¹ * finAdeleMat B * w, by simp [*]⟩
+  rw [← genIndex_det_conj, show w.valᴴ * _ * _ = Aᴴ * (bᴴ * b) *
     A by simpa [finAdeleMat_conjTranspose] using congr($fᴴ * $f), genIndex_det_conj, f] at *
   simp only [Real.sqrt_pos, ← Matrix.mul_assoc]
   intro i k

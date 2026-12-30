@@ -53,7 +53,7 @@ theorem gaussian_radial_polynomial_exp_integrable {E : Type*}
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ (by positivity) (by simpa only [add_comm] using Real.add_one_le_exp r) n)
         (Real.exp_pos _).le
-    _ = Real.exp (b*r) := by rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; unfold b; ring
+    _ = Real.exp (b*r) := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; unfold b; ring
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       apply (mul_le_mul_iff_left₀ (show 0 < 4*c by positivity)).mp

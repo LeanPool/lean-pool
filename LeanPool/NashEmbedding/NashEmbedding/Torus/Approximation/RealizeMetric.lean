@@ -914,7 +914,7 @@ theorem realizable_approx (hn : 0 < n) {g : (Fin n → ℝ) → Matrix (Fin n) (
     contDiff_pi.mp (contDiff_pi.mp hg.smoothPeriodic.smooth i) j
   have hf_cd : ∀ k : Fin n → Fin M, ContDiff ℝ ∞ (f k) := fun k => (hf_sp k).smooth
   have hU_k_pd_cd : ∀ k i, ContDiff ℝ ∞ (partialDeriv i (U_k k)) := fun k i =>
-    ((hU_sp k).1.fderiv_right NashEmbedding.Sobolev.infty_add_one_le).clm_apply contDiff_const
+    ((hU_sp k).smooth.fderiv_right NashEmbedding.Sobolev.infty_add_one_le).clm_apply contDiff_const
   have hU_k_pd_dot_cd : ∀ k i j,
       ContDiff ℝ ∞ (fun x => partialDeriv i (U_k k) x ⬝ᵥ partialDeriv j (U_k k) x) := by
     intro k i j
@@ -937,7 +937,7 @@ theorem realizable_approx (hn : 0 < n) {g : (Fin n → ℝ) → Matrix (Fin n) (
               ((∑ k : Fin n → Fin M, f k x * B k i j) - g x i j) : ℝ) : ℂ) := by
       intro x
       congr 1
-      have hconcat := concat_dotProduct_partialDeriv (fun k => (hU_sp k).1) e i j x
+      have hconcat := concat_dotProduct_partialDeriv (fun k => (hU_sp k).smooth) e i j x
       rw [hconcat]
       rw [Finset.sum_sub_distrib]
       ring
@@ -1019,10 +1019,10 @@ theorem realizable_approx (hn : 0 < n) {g : (Fin n → ℝ) → Matrix (Fin n) (
   refine ⟨N', u, ?_, ?_, ?_⟩
   · refine ⟨?_, ?_⟩
     · refine contDiff_pi.mpr fun m => ?_
-      exact contDiff_pi.mp (hU_sp (e.symm m).1).1 (e.symm m).2
+      exact contDiff_pi.mp (hU_sp (e.symm m).1).smooth (e.symm m).2
     · intro x l
       funext m
-      exact congrFun ((hU_sp (e.symm m).1).2 x l) (e.symm m).2
+      exact congrFun ((hU_sp (e.symm m).1).periodic x l) (e.symm m).2
   · intro i j
     rw [hsplit i j]
     exact memSobolevDistrib_add (hsum_D_mem i j) (hR_mem i j)

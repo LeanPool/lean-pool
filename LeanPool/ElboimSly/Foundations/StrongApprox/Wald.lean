@@ -35,10 +35,10 @@ open ElboimSly.Brownian
 abbrev C0 := {w : ℝ≥0 → ℝ // IsC0 w}
 
 /-- The coordinate process on `C0`. -/
-def coordC0 : ℝ≥0 → C0 → ℝ := fun s w => w.1 s
+def coordC0 : ℝ≥0 → C0 → ℝ := fun s w => w.val s
 
 lemma isProcess_coordC0 : IsProcess coordC0 :=
-  ⟨fun w => w.2, fun s => (measurable_pi_apply s).comp measurable_subtype_coe⟩
+  ⟨fun w => w.property, fun s => (measurable_pi_apply s).comp measurable_subtypeVal⟩
 
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {β : ℝ≥0 → Ω → ℝ}
 
@@ -100,7 +100,8 @@ theorem wald_stopped [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P) {ρ 
         MeasurableSpace.comap (fun ω s => procShift ρ β s ω) inferInstance := by
       exact MeasurableSpace.comap_comp (f := Subtype.val) (g := Y)
     exact this.le
-  set φ : ℝ × ℝ≥0 → C0 → ℝ≥0∞ := fun x y => ENNReal.ofReal ((x.1 + y.1 (K - x.2)) ^ 2) with hφ
+  set φ : ℝ × ℝ≥0 → C0 → ℝ≥0∞ :=
+    fun x y => ENNReal.ofReal ((x.1 + y.val (K - x.2)) ^ 2) with hφ
   have hφm : Measurable (Function.uncurry φ) := by
     have h1 : Measurable fun p : (ℝ × ℝ≥0) × C0 => coordC0 (K - p.1.2) p.2 :=
       isProcess_coordC0.measurable_uncurry.comp

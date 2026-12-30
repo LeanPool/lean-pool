@@ -38,7 +38,7 @@ same weak tuples, with drift adjusted on row zero (`eq:BDPstatcoupling`). -/
 noncomputable def rectangleHorizontalValue (n : ℕ+) (a : ℝ) (T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) : ℝ :=
   lastPassage (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-    (horizontalInterval T T.2)
+    (horizontalInterval T T.val_nonneg)
 
 /-- The vertical maximum uses exactly the nonempty set of accepted forward
 prefix branches and positive-row profiles (`eq:BDPstatcoupling`). -/
@@ -46,7 +46,7 @@ noncomputable def rectangleVerticalValue (n : ℕ+) (b : ℝ) (_hb : 0 < b) (T :
     (eg : (Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ))) : ℝ :=
   sSup (Set.range fun q : {q : Fin (n.val + 1) // q < Fin.last n.val} =>
     (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩ / b) +
-      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.2))
+      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.val_nonneg))
 
 /-- The actual two-rate rectangle on the common rate-one input
 (Brownian tail route, Step 3). -/
@@ -91,7 +91,7 @@ theorem measurable_rectangleVerticalValue (n : ℕ+) (b : ℝ) (hb : 0 < b) (T :
   let f := fun (q : {q : Fin (n.val + 1) // q < Fin.last n.val})
     (eg : (Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ))) =>
       (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩ / b) +
-        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.2)
+        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.val_nonneg)
   have hf (q) : Measurable (f q) := by
     have hv : Continuous (fun g => rateOneVerticalProfiles n g q.val) := by
       apply continuous_pi
@@ -148,7 +148,7 @@ theorem coupledRectangleValue_eq_max (n : ℕ+) (a b : ℝ) (hb : 0 < b) (T : �
   exact csSup_insert (Set.finite_range _).bddAbove (Set.range_nonempty _)
 
 private theorem endpoint_nonneg {k : ℕ} (T : ℝ≥0)
-    (γ : jumpSimplex k (horizontalInterval T T.2)) (j : Fin (k + 2)) :
+    (γ : jumpSimplex k (horizontalInterval T T.val_nonneg)) (j : Fin (k + 2)) :
     0 ≤ Simplex.withEndpoints k 0 (T : ℝ) γ.val j := by
   refine Fin.cases ?_ (fun i => ?_) j
   · simp only [Simplex.withEndpoints, Fin.cons_zero, le_refl]
@@ -164,11 +164,11 @@ theorem rectangleHorizontalValue_mono (n : ℕ+) (T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) {a c : ℝ} (hac : a ≤ c) :
     rectangleHorizontalValue n a T g ≤ rectangleHorizontalValue n c T g := by
   -- Compare each path on the same weak tuple, without selecting a maximizer.
-  have hl (γ : jumpSimplex n.val (horizontalInterval T T.2)) :
+  have hl (γ : jumpSimplex n.val (horizontalInterval T T.val_nonneg)) :
       pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-        (horizontalInterval T T.2) γ ≤
+        (horizontalInterval T T.val_nonneg) γ ≤
       pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n c g))
-        (horizontalInterval T T.2) γ := by
+        (horizontalInterval T T.val_nonneg) γ := by
     apply Finset.sum_le_sum
     intro j _
     change (rateOneHorizontalProfiles n (rectangleDriftInputs n a g) j
@@ -180,7 +180,7 @@ theorem rectangleHorizontalValue_mono (n : ℕ+) (T : ℝ≥0)
       rateOneHorizontalProfiles n (rectangleDriftInputs n c g) j
       (Simplex.withEndpoints n.val 0 (T : ℝ) γ.val j.castSucc))
     simp only [rateOneHorizontalProfiles, rectangleDriftInputs,
-      ContinuousMap.add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
+      add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
     by_cases hj : j = 0
     · subst j
       simp only [ite_true, ContinuousMap.coe_mk, ContinuousMap.id_apply,
@@ -190,7 +190,7 @@ theorem rectangleHorizontalValue_mono (n : ℕ+) (T : ℝ≥0)
       simp only [Simplex.withEndpoints] at ht
       rw [Real.coe_toNNReal _ ht]
       nlinarith only [mul_nonneg (sub_nonneg.mpr hac) ht]
-    · simp only [hj, ite_false, ContinuousMap.zero_apply, add_zero, le_refl]
+    · simp only [hj, ite_false, zero_apply, add_zero, le_refl]
   -- Compactness bounds both ranges, so their real suprema preserve this order.
   exact csSup_le (pathLength_range_compact_bounded_ordinary _ _).1 (by
     rintro _ ⟨γ, rfl⟩
@@ -209,7 +209,7 @@ theorem rectangleVerticalValue_antitone (n : ℕ+) (T : ℝ≥0)
   rintro _ ⟨q, rfl⟩
   apply le_trans (b := (∑ i : Fin (n.val - q.val.val),
     eg.1 ⟨i.val, by omega⟩ / b) +
-      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.2))
+      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.val_nonneg))
   · exact add_le_add (Finset.sum_le_sum (fun i _ =>
       div_le_div_of_nonneg_left (he _) hb hbc)) le_rfl
   · exact le_csSup (Set.finite_range _).bddAbove (Set.mem_range_self q)

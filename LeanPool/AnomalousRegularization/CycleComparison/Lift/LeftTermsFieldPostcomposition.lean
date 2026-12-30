@@ -176,7 +176,7 @@ theorem sourceCoeff_zero_independent (edge : ConstituentEdges D h) (η t : ℝ)
   rw [sourceOp_independent_expand edge η 0 t f hf hfast hslow X z]
   apply Finset.sum_eq_zero
   intro d _
-  have hd := (Finset.mem_Icc.mp d.2).1
+  have hd := (Finset.mem_Icc.mp d.property).1
   simp [zero_pow (by omega : d.val - 1 ≠ 0), zero_pow (by omega : d.val ≠ 0)]
 end
 
@@ -219,22 +219,22 @@ theorem sourceCoeff_one_independent (edge : ConstituentEdges D h) (η t : ℝ)
     (hslow : ∀ v u d, ∀ γ ∈ edge v u d, ∀ α z,
       ContDiff ℝ 1 (fun X => γ.coeff α t X z)) (X z : Vec 2) :
     sourceCoeff edge η 1 t (fun X _ => f X) X z =
-      ∑ d : Finset.Icc 2 D, (if d.1 = 2 then
+      ∑ d : Finset.Icc 2 D, (if d.val = 2 then
         ∑ q : Fin 2, fastPartial q (slowSourceFluxOrder edge η t f d q) X z else 0) := by
   have he := funext (fun ε => sourceOp_independent_expand edge η ε t f hf hfast hslow X z)
   have hh : HasDerivAt (fun ε : ℝ => sourceOp edge η ε t (fun X _ => f X) X z)
-      (∑ d : Finset.Icc 2 D, (if d.1 = 2 then
+      (∑ d : Finset.Icc 2 D, (if d.val = 2 then
         ∑ q : Fin 2, fastPartial q (slowSourceFluxOrder edge η t f d q) X z else 0)) 0 := by
     rw [he]
     apply HasDerivAt.fun_sum
     intro d _
-    have hd : 2 ≤ d.1 := (Finset.mem_Icc.mp d.2).1
-    have hfirst := hasDerivAt_power_smul_zero (d.1 - 1) (by omega)
+    have hd : 2 ≤ d.val := (Finset.mem_Icc.mp d.property).1
+    have hfirst := hasDerivAt_power_smul_zero (d.val - 1) (by omega)
       (∑ q : Fin 2, fastPartial q (slowSourceFluxOrder edge η t f d q) X z)
-    have hsecond := hasDerivAt_power_smul_zero d.1 (by omega)
+    have hsecond := hasDerivAt_power_smul_zero d.val (by omega)
       (Real.sqrt η • ∑ q : Fin 2, slowPartial q (slowSourceFluxOrder edge η t f d q) X z)
-    have hnot : d.1 ≠ 1 := by omega
-    have hiff : d.1 - 1 = 1 ↔ d.1 = 2 := by omega
+    have hnot : d.val ≠ 1 := by omega
+    have hiff : d.val - 1 = 1 ↔ d.val = 2 := by omega
     simpa only [ite_eq_right hnot, add_zero, hiff] using hfirst.fun_add hsecond
   simpa only [sourceCoeff, Nat.factorial_one, Nat.cast_one, inv_one, one_smul,
     iteratedDeriv_one] using hh.deriv
@@ -289,7 +289,7 @@ theorem clamped_linear_profile_slow_reserve (p q j : ℕ) (hj : j ≤ q)
       (fun y => ((l (f (Set.projIcc a b hab t) X (y • basisVec k)) : ℝ) : ℂ)) x) := by
   exact linear_profile_iteratedDeriv_slow_contDiff p q j hj
     (fun X z => ((l (f (Set.projIcc a b hab t) X z) : ℝ) : ℂ))
-    (((hf _ (Set.projIcc a b hab t).2).clm_comp l).clm_comp Complex.ofRealCLM)
+    (((hf _ (Set.projIcc a b hab t).property).clm_comp l).clm_comp Complex.ofRealCLM)
     ((ContinuousLinearMap.id ℝ ℝ).smulRight (basisVec k)) x
 
 theorem clamped_linear_profile_mixed_bound (p q r j δ : ℕ)
@@ -305,12 +305,12 @@ theorem clamped_linear_profile_mixed_bound (p q r j δ : ℕ)
       (fun y => ((l (f (Set.projIcc a b hab t) Y (y • basisVec k)) : ℝ) : ℂ)) x) X‖ ≤
       (S * ‖l‖) * lam ^ (δ + r) := by
   have h := norm_mixed_complexified_linear_profile_le p q r j hr hj
-    (f (Set.projIcc a b hab t)) (hf _ (Set.projIcc a b hab t).2)
+    (f (Set.projIcc a b hab t)) (hf _ (Set.projIcc a b hab t).property)
     ((ContinuousLinearMap.id ℝ ℝ).smulRight (basisVec k)) l X x
   rw [cell_coordinate_line_norm, one_pow, mul_one] at h
   apply h.trans
   have hh := mul_le_mul_of_nonneg_left
-    (hb _ (Set.projIcc a b hab t).2 X (x • basisVec k)) (norm_nonneg l)
+    (hb _ (Set.projIcc a b hab t).property X (x • basisVec k)) (norm_nonneg l)
   simpa only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply,
     mul_assoc, mul_comm S ‖l‖] using hh
 end
@@ -485,7 +485,7 @@ theorem clamped_linear_profile_fast_reserve (p q : ℕ)
     ContDiff ℝ (q : ℕ∞)
       (fun y : ℝ => ((l (f (Set.projIcc a b hab t) X (y • basisVec k)) : ℝ) : ℂ)) := by
   exact Complex.ofRealCLM.contDiff.comp (l.contDiff.comp
-    (((hf _ (Set.projIcc a b hab t).2).1 X).comp
+    (((hf _ (Set.projIcc a b hab t).property).1 X).comp
       ((ContinuousLinearMap.id ℝ ℝ).smulRight (basisVec k)).contDiff))
 
 theorem clamped_linear_profile_joint_measurable (p q : ℕ)
@@ -496,7 +496,7 @@ theorem clamped_linear_profile_joint_measurable (p q : ℕ)
     (l : E →L[ℝ] ℝ) (X : Vec 2) :
     Measurable (fun tx : ℝ × ℝ =>
       ((l (f (Set.projIcc a b hab tx.1) X (tx.2 • basisVec k)) : ℝ) : ℂ)) := by
-  have hp := (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtype_val
+  have hp := (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtypeVal
   have hm' : ∀ x : ℝ, Measurable (fun t =>
       ((l (f (Set.projIcc a b hab t) X (x • basisVec k)) : ℝ) : ℂ)) := by
     intro x
@@ -537,7 +537,7 @@ theorem norm_mixed_slow_exponential_le (p : ℕ) (A : Vec 2 →L[ℝ] ℝ)
       rw [iteratedFDeriv_succ_const]
       rfl
     rw [he]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     positivity
 
 end AVRegularity.CycleComparison.Lift
@@ -702,15 +702,15 @@ theorem profileCellResponse_iteratedDeriv_joint_continuousOn
       (by simpa only [uIcc_of_le hab] using hz) n).2
     simpa only [uIcc_of_le hab] using ha.continuousOn
   have hc' (n : ℤ) : ContinuousOn (fun p : ℝ × ℝ =>
-      fourier n (p.2 : AddCircle (1 : ℝ)) *
+      AddCircle.fourier n (p.2 : AddCircle (1 : ℝ)) *
         (profileFourierFrequency n ^ j * profileModeResponse g f a p.1 n))
       (Icc a b ×ˢ (Set.univ : Set ℝ)) := by
-    apply ((((fourier n).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).comp
+    apply ((((AddCircle.fourier n).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).comp
       continuous_snd).continuousOn).mul
     exact continuousOn_const.mul ((hc n).comp continuous_fst.continuousOn (fun _ hp => hp.1))
   have hs := continuousOn_tsum hc' (profileJetMajorant_summable (C j / κ) (C 0 * (b - a)))
     (fun n p hp => by
-      simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul]
+      simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       simpa only [norm_mul] using hb j hjq n p.1 hp.1)
   apply hs.congr
   intro p hp
@@ -751,13 +751,13 @@ theorem profileCellResponse_iteratedDeriv_time_continuousOn
       (by simpa only [uIcc_of_le hab] using hz) n).2
     simpa only [uIcc_of_le hab] using ha.continuousOn
   have hs := boundedTimeSeries_continuousOn
-    (fun n t => fourier n (x : AddCircle (1 : ℝ)) *
+    (fun n t => AddCircle.fourier n (x : AddCircle (1 : ℝ)) *
       (profileFourierFrequency n ^ j * profileModeResponse g f a t n))
     (profileJetMajorant (C j / κ) (C 0 * (b - a)))
     (profileJetMajorant_summable _ _) a b
     (fun n => continuousOn_const.mul (continuousOn_const.mul (hc n)))
     (fun n t ht => by
-      simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul]
+      simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       simpa only [norm_mul] using hb j hjq n t ht)
   apply hs.congr
   intro t ht

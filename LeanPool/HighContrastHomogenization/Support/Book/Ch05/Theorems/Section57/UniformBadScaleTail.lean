@@ -41,10 +41,7 @@ theorem measureReal_shiftedHighTopBadScaleProbability_le_weighted_kernel_gammaIn
     {d : ℕ} [NeZero d] {Cfluct Centry a : ℝ}
     (params : QuantitativeCoarseGrainedEllipticityParams d)
     (hCfluct : 0 < Cfluct) (_hCentry : 0 < Centry) (ha : 0 < a)
-    (hraw :
-      ∀ {t αbad : ℝ},
-      ∀ {P : Ch04.RestrictionCoeffLaw d}
-        (hP : Ch04.RestrictionLawCarrier P)
+    (hraw : ∀ {t αbad : ℝ}, ∀ {P : Ch04.RestrictionCoeffLaw d} (hP : Ch04.RestrictionLawCarrier P)
         (hStruct : Ch04.RestrictionStructuralLaw P)
         (hΓ : GammaSigmaCoarseGrainedEllipticity P hP hStruct),
         hΓ.sigma = (2 : ℝ) → hΓ.params = params →
@@ -52,10 +49,7 @@ theorem measureReal_shiftedHighTopBadScaleProbability_le_weighted_kernel_gammaIn
         let K : ℝ := quenchedProbeEnvelopeConst d
         let x : ℝ :=
           αbad * ((m - q : ℕ) : ℝ) - t * ((m - n : ℕ) : ℝ)
-        let ell : ℕ :=
-          Nat.ceil
-            ((a * Real.log 3)⁻¹ *
-              (Real.log (max (2 * K) 1) + x * Real.log 3))
+        let ell : ℕ := Nat.ceil ((a * Real.log 3)⁻¹ * (Real.log (max (2 * K) 1) + x * Real.log 3))
         let N0 : ℕ :=
           annealedAlgebraicEntryScale P
             hΓ.toQuantitativeCoarseGrainedEllipticity Centry
@@ -68,10 +62,7 @@ theorem measureReal_shiftedHighTopBadScaleProbability_le_weighted_kernel_gammaIn
             (((N0 + n : ℕ) : ℤ))
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let tau : ℝ := min (2 : ℝ) 2
-        let scale : ℝ :=
-          Cfluct *
-            (3 : ℝ) ^
-              ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
+        let scale : ℝ := Cfluct * (3 : ℝ) ^ ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
             hΓ.thetaHat ^ (2 : ℕ)
         let T : ℝ := Real.rpow (3 : ℝ) (-x)
         let lam : ℝ := T / (2 * K * scale)
@@ -95,10 +86,7 @@ theorem measureReal_shiftedHighTopBadScaleProbability_le_weighted_kernel_gammaIn
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-        let ctop : ℝ :=
-          min (t - αbad)
-            (min (b - αbad)
-              (min ((t - αbad) * (1 + b / a))
+        let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
                 (b - αbad * (1 + b / a))))
         let η : ℝ := ((d : ℕ) : ℝ)
         let w : ℝ := ((3 ^ d : ℕ) : ℝ)

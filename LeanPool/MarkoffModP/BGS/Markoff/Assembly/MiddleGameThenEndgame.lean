@@ -48,19 +48,19 @@ theorem exists_sameNormalizedComponent_firstRotation_eq_maximal
     (x : NormalizedMarkoffSurface R) :
     ∃ y : NormalizedMarkoffSurface R,
       SameNormalizedComponent x y ∧
-        rotationOrder y.1.u1 = maximalCoordinateRotationOrder x.1 := by
-  by_cases hfirst : rotationOrder x.1.u2 ≤ rotationOrder x.1.u1 ∧
-      rotationOrder x.1.u3 ≤ rotationOrder x.1.u1
+        rotationOrder y.val.u1 = maximalCoordinateRotationOrder x.val := by
+  by_cases hfirst : rotationOrder x.val.u2 ≤ rotationOrder x.val.u1 ∧
+      rotationOrder x.val.u3 ≤ rotationOrder x.val.u1
   · refine ⟨x, sameNormalizedComponent_refl x, ?_⟩
     simp [maximalCoordinateRotationOrder, hfirst.1, hfirst.2]
-  · by_cases hsecond : rotationOrder x.1.u1 ≤ rotationOrder x.1.u2 ∧
-        rotationOrder x.1.u3 ≤ rotationOrder x.1.u2
+  · by_cases hsecond : rotationOrder x.val.u1 ≤ rotationOrder x.val.u2 ∧
+        rotationOrder x.val.u3 ≤ rotationOrder x.val.u2
     · let y := normalizedSwap12Surface x
       refine ⟨y, sameNormalizedComponent_swap12Surface x, ?_⟩
       simp [y, normalizedSwap12, maximalCoordinateRotationOrder,
         hsecond.1, hsecond.2]
-    · have hthirdFirst : rotationOrder x.1.u1 ≤ rotationOrder x.1.u3 := by omega
-      have hthirdSecond : rotationOrder x.1.u2 ≤ rotationOrder x.1.u3 := by omega
+    · have hthirdFirst : rotationOrder x.val.u1 ≤ rotationOrder x.val.u3 := by omega
+      have hthirdSecond : rotationOrder x.val.u2 ≤ rotationOrder x.val.u3 := by omega
       let y := normalizedSwap12Surface (normalizedSwap23Surface x)
       have hcomp := sameNormalizedComponent_trans
         (sameNormalizedComponent_swap23Surface x)
@@ -84,33 +84,33 @@ theorem exists_sameNormalizedComponent_maximalOrder_increase_of_middleRange
         ((p - 1).divisors.card + (p + 1).divisors.card) * currentOrder < p)
     (hBound : WeightedTraceTorsionIntersectionBound p (quadraticFiniteField p))
     (x : NormalizedMarkoffSurface (ZMod p))
-    (hlower : (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.1)
-    (hbelow : (maximalCoordinateRotationOrder x.1 : ℝ) <
+    (hlower : (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.val)
+    (hbelow : (maximalCoordinateRotationOrder x.val : ℝ) <
       (p : ℝ) ^ ((1 : ℝ) / 2 + δ)) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
       SameNormalizedComponent x y ∧
-        maximalCoordinateRotationOrder x.1 < maximalCoordinateRotationOrder y.1 := by
+        maximalCoordinateRotationOrder x.val < maximalCoordinateRotationOrder y.val := by
   obtain ⟨x', hxx', hx'Order⟩ :=
     exists_sameNormalizedComponent_firstRotation_eq_maximal x
   have hpOne : (1 : ℝ) ≤ p := by
     exact_mod_cast (show 1 ≤ p by exact (Fact.out : p.Prime).one_le)
-  have hx'Lower : (p : ℝ) ^ δ < rotationOrder x'.1.u1 := by
+  have hx'Lower : (p : ℝ) ^ δ < rotationOrder x'.val.u1 := by
     simpa [hx'Order] using hlower
-  have hx'Below : (rotationOrder x'.1.u1 : ℝ) <
+  have hx'Below : (rotationOrder x'.val.u1 : ℝ) <
       (p : ℝ) ^ ((1 : ℝ) / 2 + δ) := by
     simpa [hx'Order] using hbelow
-  have hx'0 : x'.1.u1 ≠ 0 := by
+  have hx'0 : x'.val.u1 ≠ 0 := by
     intro hzero
     have hle := rotationOrder_zero_le_four p
     rw [hzero] at hx'Lower
     have : (rotationOrder (0 : ZMod p) : ℝ) ≤ 4 := by exact_mod_cast hle
     linarith
-  have hx'Nonparabolic : x'.1.u1 ^ 2 ≠ 4 := by
+  have hx'Nonparabolic : x'.val.u1 ^ 2 ≠ 4 := by
     intro hparabolic
-    have hcases : x'.1.u1 = 2 ∨ x'.1.u1 = -2 := by
+    have hcases : x'.val.u1 = 2 ∨ x'.val.u1 = -2 := by
       apply (sq_eq_sq_iff_eq_or_eq_neg).mp
       calc
-        x'.1.u1 ^ 2 = 4 := hparabolic
+        x'.val.u1 ^ 2 = 4 := hparabolic
         _ = (2 : ZMod p) ^ 2 := by norm_num
     have hexponentLe : (1 : ℝ) / 2 + δ ≤ 1 := by linarith
     have hrpowLe : (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ (p : ℝ) := by
@@ -126,28 +126,28 @@ theorem exists_sameNormalizedComponent_maximalOrder_increase_of_middleRange
   have hupperExponent : (1 : ℝ) / 2 + δ ≤ 1 - δ := by linarith
   have hupperPower : (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ (p : ℝ) ^ (1 - δ) :=
     Real.rpow_le_rpow_of_exponent_le hpOne hupperExponent
-  have hx'Upper : (rotationOrder x'.1.u1 : ℝ) < (p : ℝ) ^ (1 - δ) :=
+  have hx'Upper : (rotationOrder x'.val.u1 : ℝ) < (p : ℝ) ^ (1 - δ) :=
     hx'Below.trans_le hupperPower
-  obtain ⟨hcube, hlinear⟩ := hsize (rotationOrder x'.1.u1) hx'Lower hx'Upper
+  obtain ⟨hcube, hlinear⟩ := hsize (rotationOrder x'.val.u1) hx'Lower hx'Upper
   obtain ⟨n, hnIncrease⟩ :=
     exists_iterate_with_larger_secondRotationOrder_of_weightedTraceBound
-      p hpTwo δ (by linarith) x'.1 x'.property
+      p hpTwo δ (by linarith) x'.val x'.property
       hx'0 hx'Nonparabolic hx'Below hcube hlinear hBound
   let y := (normalizedRotate1Surface^[n]) x'
-  have hcoe : y.1 = (normalizedRotate1^[n]) x'.1 :=
+  have hcoe : y.val = (normalizedRotate1^[n]) x'.val :=
     coe_iterate_normalizedRotate1Surface x' n
   refine ⟨y, sameNormalizedComponent_trans hxx'
     (sameNormalizedComponent_iterate_normalizedRotate1Surface x' n), ?_⟩
   rw [← hx'Order]
   exact hnIncrease.trans_le <| by
-    have hmeasureEq : maximalCoordinateRotationOrder y.1 =
-        maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.1) :=
+    have hmeasureEq : maximalCoordinateRotationOrder y.val =
+        maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.val) :=
       congrArg maximalCoordinateRotationOrder hcoe
     calc
-      rotationOrder ((normalizedRotate1^[n]) x'.1).u2 ≤
-          maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.1) :=
+      rotationOrder ((normalizedRotate1^[n]) x'.val).u2 ≤
+          maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.val) :=
         rotationOrder_second_le_maximalCoordinateRotationOrder _
-      _ = maximalCoordinateRotationOrder y.1 := hmeasureEq.symm
+      _ = maximalCoordinateRotationOrder y.val := hmeasureEq.symm
 
 /-- One middle-game step strictly increases the maximum coordinate order when the two
 Corvaja--Zannier size inequalities are supplied directly.  Unlike
@@ -159,30 +159,30 @@ theorem exists_sameNormalizedComponent_maximalOrder_increase_of_directBounds
     {δ : ℝ} (hδ : δ ≤ (1 : ℝ) / 2)
     (hBound : WeightedTraceTorsionIntersectionBound p (quadraticFiniteField p))
     (x : NormalizedMarkoffSurface (ZMod p))
-    (hbelow : (maximalCoordinateRotationOrder x.1 : ℝ) <
+    (hbelow : (maximalCoordinateRotationOrder x.val : ℝ) <
       (p : ℝ) ^ ((1 : ℝ) / 2 + δ))
     (hcube :
       (corvajaZannierCorollaryTwoSafeCoefficient *
           ((p - 1).divisors.card + (p + 1).divisors.card)) ^ 3 <
-        maximalCoordinateRotationOrder x.1)
+        maximalCoordinateRotationOrder x.val)
     (hlinear :
       corvajaZannierCorollaryTwoSafeCoefficient *
           ((p - 1).divisors.card + (p + 1).divisors.card) *
-        maximalCoordinateRotationOrder x.1 < p) :
+        maximalCoordinateRotationOrder x.val < p) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
       SameNormalizedComponent x y ∧
-        maximalCoordinateRotationOrder x.1 < maximalCoordinateRotationOrder y.1 := by
+        maximalCoordinateRotationOrder x.val < maximalCoordinateRotationOrder y.val := by
   obtain ⟨x', hxx', hx'Order⟩ :=
     exists_sameNormalizedComponent_firstRotation_eq_maximal x
   have hx'Cube :
       (corvajaZannierCorollaryTwoSafeCoefficient *
           ((p - 1).divisors.card + (p + 1).divisors.card)) ^ 3 <
-        rotationOrder x'.1.u1 := by
+        rotationOrder x'.val.u1 := by
     simpa [hx'Order] using hcube
   have hx'Linear :
       corvajaZannierCorollaryTwoSafeCoefficient *
           ((p - 1).divisors.card + (p + 1).divisors.card) *
-        rotationOrder x'.1.u1 < p := by
+        rotationOrder x'.val.u1 < p := by
     simpa [hx'Order] using hlinear
   have hsumPos :
       0 < (p - 1).divisors.card + (p + 1).divisors.card := by
@@ -204,21 +204,21 @@ theorem exists_sameNormalizedComponent_maximalOrder_increase_of_directBounds
       _ ≤ (corvajaZannierCorollaryTwoSafeCoefficient *
           ((p - 1).divisors.card + (p + 1).divisors.card)) ^ 3 :=
         Nat.pow_le_pow_left hcoeff 3
-  have hx'AboveFour : 4 < rotationOrder x'.1.u1 := hbase.trans hx'Cube
-  have hx'Below : (rotationOrder x'.1.u1 : ℝ) <
+  have hx'AboveFour : 4 < rotationOrder x'.val.u1 := hbase.trans hx'Cube
+  have hx'Below : (rotationOrder x'.val.u1 : ℝ) <
       (p : ℝ) ^ ((1 : ℝ) / 2 + δ) := by
     simpa [hx'Order] using hbelow
-  have hx'0 : x'.1.u1 ≠ 0 := by
+  have hx'0 : x'.val.u1 ≠ 0 := by
     intro hzero
     have hle := rotationOrder_zero_le_four p
     rw [hzero] at hx'AboveFour
     omega
-  have hx'Nonparabolic : x'.1.u1 ^ 2 ≠ 4 := by
+  have hx'Nonparabolic : x'.val.u1 ^ 2 ≠ 4 := by
     intro hparabolic
-    have hcases : x'.1.u1 = 2 ∨ x'.1.u1 = -2 := by
+    have hcases : x'.val.u1 = 2 ∨ x'.val.u1 = -2 := by
       apply (sq_eq_sq_iff_eq_or_eq_neg).mp
       calc
-        x'.1.u1 ^ 2 = 4 := hparabolic
+        x'.val.u1 ^ 2 = 4 := hparabolic
         _ = (2 : ZMod p) ^ 2 := by norm_num
     have hpOne : (1 : ℝ) ≤ p := by
       exact_mod_cast (show 1 ≤ p by exact (Fact.out : p.Prime).one_le)
@@ -235,23 +235,23 @@ theorem exists_sameNormalizedComponent_maximalOrder_increase_of_directBounds
       linarith
   obtain ⟨n, hnIncrease⟩ :=
     exists_iterate_with_larger_secondRotationOrder_of_weightedTraceBound
-      p hpTwo δ hδ x'.1 x'.property hx'0 hx'Nonparabolic hx'Below
+      p hpTwo δ hδ x'.val x'.property hx'0 hx'Nonparabolic hx'Below
       hx'Cube hx'Linear hBound
   let y := (normalizedRotate1Surface^[n]) x'
-  have hcoe : y.1 = (normalizedRotate1^[n]) x'.1 :=
+  have hcoe : y.val = (normalizedRotate1^[n]) x'.val :=
     coe_iterate_normalizedRotate1Surface x' n
   refine ⟨y, sameNormalizedComponent_trans hxx'
     (sameNormalizedComponent_iterate_normalizedRotate1Surface x' n), ?_⟩
   rw [← hx'Order]
   exact hnIncrease.trans_le <| by
-    have hmeasureEq : maximalCoordinateRotationOrder y.1 =
-        maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.1) :=
+    have hmeasureEq : maximalCoordinateRotationOrder y.val =
+        maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.val) :=
       congrArg maximalCoordinateRotationOrder hcoe
     calc
-      rotationOrder ((normalizedRotate1^[n]) x'.1).u2 ≤
-          maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.1) :=
+      rotationOrder ((normalizedRotate1^[n]) x'.val).u2 ≤
+          maximalCoordinateRotationOrder ((normalizedRotate1^[n]) x'.val) :=
         rotationOrder_second_le_maximalCoordinateRotationOrder _
-      _ = maximalCoordinateRotationOrder y.1 := hmeasureEq.symm
+      _ = maximalCoordinateRotationOrder y.val := hmeasureEq.symm
 
 /-- Repeated weighted-trace escape steps reach the real endgame threshold. -/
 theorem exists_threshold_middleGame_reaches_endgame
@@ -262,11 +262,11 @@ theorem exists_threshold_middleGame_reaches_endgame
       letI : Invertible (3 : ZMod p) :=
         invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
       ∀ x : NormalizedMarkoffSurface (ZMod p),
-        (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.1 →
+        (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.val →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
           SameNormalizedComponent x y ∧
             (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤
-              maximalCoordinateRotationOrder y.1 := by
+              maximalCoordinateRotationOrder y.val := by
   obtain ⟨sizeThreshold, hsizeThreshold⟩ :=
     eventually_atTop.mp (eventually_middleGame_corvajaZannier_sizeBounds hδ)
   have hfourEventually :
@@ -293,34 +293,34 @@ theorem exists_threshold_middleGame_reaches_endgame
   let endgameReal : ℝ := (p : ℝ) ^ ((1 : ℝ) / 2 + δ)
   let target : ℕ := Nat.ceil endgameReal
   let MiddleState := {q : NormalizedMarkoffSurface (ZMod p) //
-    (p : ℝ) ^ δ < maximalCoordinateRotationOrder q.1}
+    (p : ℝ) ^ δ < maximalCoordinateRotationOrder q.val}
   let start : MiddleState := ⟨x, hxLower⟩
   let r : MiddleState → MiddleState → Prop := fun q z =>
-    SameNormalizedComponent q.1 z.1
-  let measure : MiddleState → ℕ := fun q => maximalCoordinateRotationOrder q.1.1
+    SameNormalizedComponent q.val z.val
+  let measure : MiddleState → ℕ := fun q => maximalCoordinateRotationOrder q.val.val
   have hstep : ∀ q : MiddleState, measure q < target →
       ∃ z : MiddleState, r q z ∧ measure q < measure z := by
     intro q hqTarget
-    have hqBelow : (maximalCoordinateRotationOrder q.1.1 : ℝ) < endgameReal := by
+    have hqBelow : (maximalCoordinateRotationOrder q.val.val : ℝ) < endgameReal := by
       exact (Nat.lt_ceil.mp hqTarget)
     obtain ⟨z, hqz, hincrease⟩ :=
       exists_sameNormalizedComponent_maximalOrder_increase_of_middleRange
-        p (by omega) hδ hδQuarter hfour hsize (hBound p) q.1 q.2 hqBelow
-    exact ⟨⟨z, q.2.trans_le (by exact_mod_cast hincrease.le)⟩, hqz, hincrease⟩
+        p (by omega) hδ hδQuarter hfour hsize (hBound p) q.val q.property hqBelow
+    exact ⟨⟨z, q.property.trans_le (by exact_mod_cast hincrease.le)⟩, hqz, hincrease⟩
   obtain ⟨finish, hchain, htarget⟩ :=
     BGS.exists_reflTransGen_measure_ge r measure target hstep start
-  have hcomponent : SameNormalizedComponent x finish.1 := by
+  have hcomponent : SameNormalizedComponent x finish.val := by
     have hchainComponent : ∀ {q z : MiddleState}, Relation.ReflTransGen r q z →
-        SameNormalizedComponent q.1 z.1 := by
+        SameNormalizedComponent q.val z.val := by
       intro q z hqz
       induction hqz with
-      | refl => exact sameNormalizedComponent_refl q.1
+      | refl => exact sameNormalizedComponent_refl q.val
       | tail hqa hab ih =>
           exact sameNormalizedComponent_trans ih hab
     exact hchainComponent hchain
-  have hendgame : endgameReal ≤ (maximalCoordinateRotationOrder finish.1.1 : ℝ) := by
+  have hendgame : endgameReal ≤ (maximalCoordinateRotationOrder finish.val.val : ℝ) := by
     exact (Nat.ceil_le.mp htarget)
-  exact ⟨finish.1, hcomponent, hendgame⟩
+  exact ⟨finish.val, hcomponent, hendgame⟩
 
 /-- The weighted-trace middle-game bound, followed by the completed endgame,
 lands every point above the opening threshold in the selected split cage. -/
@@ -336,7 +336,7 @@ theorem exists_threshold_middleGame_to_splitCage
       letI : Invertible (3 : ZMod p) :=
         invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
       ∀ x : NormalizedMarkoffSurface (ZMod p),
-        (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.1 →
+        (p : ℝ) ^ δ < maximalCoordinateRotationOrder x.val →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
           SameNormalizedComponent x y ∧ IsInSplitCage p y := by
   obtain ⟨middleThreshold, hmiddle⟩ :=
@@ -354,7 +354,7 @@ theorem exists_threshold_middleGame_to_splitCage
   obtain ⟨z, hxz, hzLarge⟩ := hmiddle p hpMiddle hpThree x hxLarge
   obtain ⟨z', hzz', hz'First⟩ :=
     exists_sameNormalizedComponent_firstRotation_eq_maximal z
-  have hz'Large : (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder z'.1.u1 := by
+  have hz'Large : (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder z'.val.u1 := by
     simpa [hz'First] using hzLarge
   obtain ⟨y, hz'y, hyCage⟩ := hendgame p hpEndgame hpThree z' (Or.inl hz'Large)
   exact ⟨y, sameNormalizedComponent_trans hxz

@@ -67,7 +67,7 @@ def planarComplexWeightedValue (n : ℕ) (V : ℂ → ℝ) :
   map_smul' c f := by ext z; simp only [Pi.smul_apply, Submodule.coe_smul, smul_eq_mul,
                         RingHom.id_apply]; exact mul_assoc _ _ _
 
-/-- The complex-linear map `f ↦ ∂̄f * exp (-n V / 2)`, the Wirtinger derivative `planarDbar`
+/-- The complex-linear map `f ↦ ∂bar f * exp (-n V / 2)`, the Wirtinger derivative `planarDbar`
 multiplied by the half weight `planarPotentialHalfWeight n V`. -/
 def planarComplexWeightedDbar (n : ℕ) (V : ℂ → ℝ) :
     PlanarComplexCompactTest →ₗ[ℂ] (ℂ → ℂ) where
@@ -108,7 +108,7 @@ def planarComplexWeightedValueL2 (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
   planarComplexTestLpLift (planarComplexWeightedValue n V)
     (fun f => planarWeightedTestMap_memLp n V hV (planarComplexTestReal f))
 
-/-- The weighted `∂̄` map `f ↦ ∂̄f * exp (-n V / 2)` on complex tests, with values in
+/-- The weighted `∂bar` map `f ↦ ∂bar f * exp (-n V / 2)` on complex tests, with values in
 `PlanarLebesgueL2`. -/
 def planarComplexWeightedDbarL2 (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
     PlanarComplexCompactTest →ₗ[ℂ] PlanarLebesgueL2 :=

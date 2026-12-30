@@ -33,7 +33,7 @@ theorem family_degree {m : ℕ} (hm : 0 < m) (α : ℂ) :
     have h0 : exponent m 0 ≠ exponent (m + 1) 1 := by simp [exponent_eq_iff]
     have h1 : exponent 0 m ≠ exponent (m + 1) 1 := by simp [exponent_eq_iff]
     have h2 : exponent 1 (m + 1) ≠ exponent (m + 1) 1 := by simp [exponent_eq_iff]; omega
-    simp [coeff_monomial, h0, h1, h2]
+    simp [coeff_monomial, Ne.symm h0, Ne.symm h1, Ne.symm h2]
   have hlo := support_degree (mem_support_iff.mpr (by rw [hc]; exact one_ne_zero))
   simp only [exponent_zero, exponent_one] at hlo
   let A : BPoly := monomial (exponent m 0) α

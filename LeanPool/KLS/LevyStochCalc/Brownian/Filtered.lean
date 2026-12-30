@@ -121,7 +121,7 @@ theorem IsBrownianFiltration.rightCont {W : BrownianMotion P} {ℱ : Filtration 
       le_antisymm
         (iSup₂_le fun t ht => le_iSup (fun t : Set.Ioi s =>
           MeasurableSpace.comap (fun ω => W.W (t : ℝ) ω - W.W s ω) inferInstance) ⟨t, ht⟩)
-        (iSup_le fun t => le_iSup₂_of_le (t : ℝ) t.2 le_rfl)
+        (iSup_le fun t => le_iSup₂_of_le (t : ℝ) t.property le_rfl)
     rw [hsup]
     refine (Probability.indep_iSup_of_finset
       (m := fun t : Set.Ioi s =>
@@ -129,8 +129,8 @@ theorem IsBrownianFiltration.rightCont {W : BrownianMotion P} {ℱ : Filtration 
       (fun t => ((W.measurable_eval (t : ℝ)).sub (W.measurable_eval s)).comap_le)
       (ℱ.rightCont.le s) fun S => ?_).symm
     exact indep_of_indep_of_le_left
-      (hfin S.card (fun i => ((S.equivFin.symm i).1 : ℝ))
-        (fun i => (S.equivFin.symm i).1.2)).symm
+      (hfin S.card (fun i => ((S.equivFin.symm i).val : ℝ))
+        (fun i => (S.equivFin.symm i).val.property)).symm
       (iSup₂_le fun t ht => le_iSup_of_le (S.equivFin ⟨t, ht⟩) (by simp))
 
 namespace IsBrownianFiltration

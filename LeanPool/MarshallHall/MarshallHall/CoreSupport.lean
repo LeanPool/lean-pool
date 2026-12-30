@@ -52,13 +52,13 @@ def basisSupport {T : WideSubquiver (Symmetrify (IsFreeGroupoid.Generators G))}
     (P : Set (Quiver.Total (IsFreeGroupoid.Generators G))) :
     Set ((wideSubquiverEquivSetTotal (wideSubquiverSymmetrify T))ᶜ :
       Set (Quiver.Total (IsFreeGroupoid.Generators G))) :=
-  {e | e.1 ∈ P}
+  {e | e.val ∈ P}
 
 /-- View a path in a wide subquiver as a path in the ambient quiver. -/
 def forgetSubquiverPath {V : Type u} [Quiver V] {P : WideSubquiver V}
     {a b : P} : @Path P P.quiver a b → @Path V inferInstance (a : V) (b : V)
   | Path.nil => Path.nil
-  | Path.cons p e => Path.cons (forgetSubquiverPath p) e.1
+  | Path.cons p e => Path.cons (forgetSubquiverPath p) e.val
 
 @[simp]
 theorem forgetSubquiverPath_nil {V : Type u} [Quiver V]
@@ -69,7 +69,7 @@ theorem forgetSubquiverPath_nil {V : Type u} [Quiver V]
 theorem forgetSubquiverPath_cons {V : Type u} [Quiver V]
     {P : WideSubquiver V} {a b c : P}
     (p : @Path P P.quiver a b) (e : b ⟶ c) :
-    forgetSubquiverPath (p.cons e) = (forgetSubquiverPath p).cons e.1 := rfl
+    forgetSubquiverPath (p.cons e) = (forgetSubquiverPath p).cons e.val := rfl
 
 theorem symPathHom_forget_cast_apply
     {G : Type u} [Groupoid G] [IsFreeGroupoid G]

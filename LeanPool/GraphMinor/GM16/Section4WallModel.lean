@@ -51,7 +51,7 @@ theorem sphereWallGridEdge_ends (θ : ℕ) (e : Sym2 (Fin θ × Fin θ)) :
       e = s(u,v) ∧ sphereWallGridEdge θ e =
         s(sphereWallPairVertex θ u b, sphereWallPairVertex θ v c) := by
   induction e with
-  | h u v =>
+  | mk u v =>
     rw [sphereWallGridEdge_mk]
     unfold sphereWallEdgePair
     split_ifs

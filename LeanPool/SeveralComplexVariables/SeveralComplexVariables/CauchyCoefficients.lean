@@ -8,6 +8,7 @@ module
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.CauchySeries
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Derivatives
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ParametricIntegral
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Mixed Cauchy coefficients

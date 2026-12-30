@@ -79,8 +79,8 @@ theorem approxTensorCorrelations_subset_commutingOperatorCorrelations
   choose H hng hips hcs E F ξ hE hF hcomm hξ hu_eq using fun n ↦
     finiteTensorCorrelations_subset_commutingOperatorCorrelations X Y A B (hu_mem n)
   let Hsum : Type := lp (fun n : ℕ ↦ H n) 2
-  have hE_norm (x : X) (a : A) (n : ℕ) : ‖E n x a‖ ≤ 1 := ((hE n).1 x a).norm_le _
-  have hF_norm (y : Y) (b : B) (n : ℕ) : ‖F n y b‖ ≤ 1 := ((hF n).1 y b).norm_le _
+  have hE_norm (x : X) (a : A) (n : ℕ) : ‖E n x a‖ ≤ 1 := ((hE n).1 x a).norm_le
+  have hF_norm (y : Y) (b : B) (n : ℕ) : ‖F n y b‖ ≤ 1 := ((hF n).1 y b).norm_le
   let Esum : X → A → Hsum →L[ℂ] Hsum :=
     fun x a ↦ lp.mapCLM 2 (fun n ↦ E n x a) zero_le_one (hE_norm x a)
   let Fsum : Y → B → Hsum →L[ℂ] Hsum :=
@@ -123,7 +123,7 @@ theorem approxTensorCorrelations_subset_commutingOperatorCorrelations
   have hlp_sum {ι : Type} (s : Finset ι) (g : ι → Hsum) (n : ℕ) :
       (∑ i ∈ s, g i) n = ∑ i ∈ s, g i n :=
     Finset.induction_on s (by simp) fun a t hat ih ↦ by
-      rw [Finset.sum_insert hat, Finset.sum_insert hat, lp.coeFn_add, Pi.add_apply, ih]
+      rw [Finset.sum_insert hat, Finset.sum_insert hat, FunLike.coe_add, Pi.add_apply, ih]
   have hmap_pvm {Z C : Type} [Fintype C] (P : (n : ℕ) → Z → C → H n →L[ℂ] H n)
       (hP : ∀ n, IsCompletePVMSystem (H n) (P n)) (hPn : ∀ z c n, ‖P n z c‖ ≤ 1) :
       IsCompletePVMSystem Hsum (fun z c ↦ lp.mapCLM 2 (fun n ↦ P n z c) zero_le_one (hPn z c)) := by

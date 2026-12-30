@@ -47,7 +47,7 @@ theorem hasDerivAt_spatialHeatMassWeight (m : ℝ) {t : ℝ} (ht : 0 < t) :
 
 theorem integrableOn_spatialHeat_weight_derivative_pairing {m d : ℝ}
     (hm : 0 < m) (hd : 0 < d) (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     IntegrableOn (fun t : ℝ => spatialHeatMassWeightDerivative m t *
       spatialHeatFourierPairing f g t) (Ioi 0) := by
   have h1 := (integrableOn_spatialHeat_three_halves hm hd f g hsep).const_mul
@@ -61,7 +61,7 @@ theorem integrableOn_spatialHeat_weight_derivative_pairing {m d : ℝ}
 
 theorem spatialHeat_weighted_derivative_integral {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     (∫ t in Ioi (0 : ℝ), spatialHeatMassWeight m t * spatialHeatFourierDerivative f g t) =
       (1 / 2 : ℂ) * (∫ t in Ioi (0 : ℝ),
         ((t ^ (-(3 / 2 : ℝ)) * Real.exp (-(m ^ 2) * t) : ℝ) : ℂ) *
@@ -95,7 +95,7 @@ theorem spatialHeat_weighted_derivative_integral {m d : ℝ} (hm : 0 < m) (hd : 
 
 theorem spatialHeat_time_integration_by_parts {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     (∫ t in Ioi (0 : ℝ), spatialHeatMassWeight m t *
       (((m ^ 2 : ℝ) : ℂ) * spatialHeatFourierPairing f g t -
         spatialHeatFourierDerivative f g t)) =

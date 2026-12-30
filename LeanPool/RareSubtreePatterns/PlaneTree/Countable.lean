@@ -25,10 +25,10 @@ namespace PoissonDeclumping.PlaneTree
 
 /-- Injective numerical code of a plane tree: encode the list of child codes. -/
 def code : PlaneTree → ℕ
-  | .node ts => Encodable.encode (ts.attach.map fun U => code U.1)
+  | .node ts => Encodable.encode (ts.attach.map fun U => code U.val)
 termination_by T => sizeOf T
 decreasing_by
-  have h := List.sizeOf_lt_of_mem U.2
+  have h := List.sizeOf_lt_of_mem U.property
   simp only [PlaneTree.node.sizeOf_spec]
   omega
 

@@ -178,9 +178,9 @@ theorem eq_of_le_facets (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X
 private theorem exists_facet_ne (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
     {C : Face X} (hC : C.rank = 3) (R : Face X) : ∃ G : Face X, C ≤ G ∧ G.rank = 4 ∧ G ≠ R := by
   obtain ⟨G₁, G₂, hne, -⟩ := Nat.card_eq_two_iff.1 (hX.natCard_facets_ge_ridge (k := 2) h4 C hC)
-  by_cases h : G₁.1 = R
-  · exact ⟨G₂.1, G₂.2.1, G₂.2.2, fun h' ↦ hne (Subtype.ext (h.trans h'.symm))⟩
-  · exact ⟨G₁.1, G₁.2.1, G₁.2.2, h⟩
+  by_cases h : G₁.val = R
+  · exact ⟨G₂.val, G₂.property.1, G₂.property.2, fun h' ↦ hne (Subtype.ext (h.trans h'.symm))⟩
+  · exact ⟨G₁.val, G₁.property.1, G₁.property.2, h⟩
 
 /-- The face `G ∩ R` of `X`. -/
 private def interFace (G R : Face X) : Face X :=
@@ -198,9 +198,9 @@ theorem natCard_polygonNeighbours (hX : PolytopeSet X) (h4 : finrank ℝ (vector
       interFace G R = C := fun hG hGR hC hCR hCG ↦ SetLike.coe_injective
     (Face.coe_inter_eq_of_rank_eq_add_one hX hCG hCR (by omega) (by omega) hGR)
   rw [Face.natCard_rank_eq R 3]
-  refine Nat.card_congr (Equiv.ofBijective (fun G ↦ ⟨interFace G.1 R, inter_subset_right, ?_⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun G ↦ ⟨interFace G.val R, inter_subset_right, ?_⟩)
     ⟨?_, ?_⟩)
-  · obtain ⟨hG, hGR, C, hC, hCR, hCG⟩ := G.2
+  · obtain ⟨hG, hGR, C, hC, hCR, hCG⟩ := G.property
     rw [hinter hG hGR hC hCR hCG, hC]
   · rintro ⟨G, hG, hGR, C, hC, hCR, hCG⟩ ⟨G', hG', hG'R, C', hC', hC'R, hC'G'⟩ h
     have hGC := hinter hG hGR hC hCR hCG
@@ -378,21 +378,22 @@ theorem natCard_remote_mem_le_two (hX : PolytopeSet X) (h4 : finrank ℝ (vector
   -- `x`, `y` and `a` are vertices of each `Gᵢ`
   have hmem : ∀ G : {G : Face X // (G.rank = 4 ∧ G ≠ R ∧
       ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ G) ∧ a ∈ (G : Set E)},
-      ({x, y, a} : Set E) ⊆ extremePoints ℝ (G.1 : Set E) := by
+      ({x, y, a} : Set E) ⊆ extremePoints ℝ (G.val : Set E) := by
     rintro ⟨G, ⟨hG, hGR, hrem⟩, haG⟩
     obtain ⟨hxG, hyG, -, hV⟩ := remote_spec hX h4 hR hxy hext hG hGR hrem
     rintro c (rfl | rfl | rfl)
     · rw [hV]; exact Or.inl rfl
     · rw [hV]; exact Or.inr (Or.inl rfl)
     · exact mem_extremePoints_face.2 ⟨haG, haX⟩
-  have h3 := ncard_extremePoints_inter_inter_le_two hX h4 G₁.2.1.1 G₂.2.1.1 G₃.2.1.1
+  have h3 := ncard_extremePoints_inter_inter_le_two hX h4 G₁.property.1.1 G₂.property.1.1
+      G₃.property.1.1
     (fun h ↦ h12 (Subtype.ext h)) (fun h ↦ h13 (Subtype.ext h)) (fun h ↦ h23 (Subtype.ext h))
-  have hsub : ({x, y, a} : Set E) ⊆ extremePoints ℝ (G₁.1 : Set E) ∩
-      extremePoints ℝ (G₂.1 : Set E) ∩ extremePoints ℝ (G₃.1 : Set E) :=
+  have hsub : ({x, y, a} : Set E) ⊆ extremePoints ℝ (G₁.val : Set E) ∩
+      extremePoints ℝ (G₂.val : Set E) ∩ extremePoints ℝ (G₃.val : Set E) :=
     subset_inter (subset_inter (hmem G₁) (hmem G₂)) (hmem G₃)
-  have hfin : (extremePoints ℝ (G₁.1 : Set E) ∩ extremePoints ℝ (G₂.1 : Set E) ∩
-      extremePoints ℝ (G₃.1 : Set E)).Finite :=
-    ((G₁.1.isFaceOf.polytopeSet hX).extremePoints_finite.inter_of_left _).inter_of_left _
+  have hfin : (extremePoints ℝ (G₁.val : Set E) ∩ extremePoints ℝ (G₂.val : Set E) ∩
+      extremePoints ℝ (G₃.val : Set E)).Finite :=
+    ((G₁.val.isFaceOf.polytopeSet hX).extremePoints_finite.inter_of_left _).inter_of_left _
   have h3' := ncard_le_ncard hsub hfin
   rw [ncard_eq_three.2 ⟨x, y, a, hxy, fun h ↦ hxR (h ▸ haR), fun h ↦ hyR (h ▸ haR), rfl⟩] at h3'
   omega

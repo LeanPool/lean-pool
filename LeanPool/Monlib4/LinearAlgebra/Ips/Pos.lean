@@ -476,7 +476,7 @@ theorem _root_.LinearMap.IsPositive'.smulNNReal {𝕜 E : Type _} [RCLike 𝕜]
     [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} (hT : T.IsPositive') (r : NNReal) :
     (((r : ℝ) : 𝕜) • T).IsPositive' :=
-hT.smulNonneg r.2
+hT.smulNonneg r.val_nonneg
 
 end FiniteDimensional
 

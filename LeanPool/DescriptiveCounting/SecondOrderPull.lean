@@ -156,8 +156,8 @@ variable {Tag : Type} {d : ℕ} [L₂.IsRelational] [Finite Tag]
 variable of the original block and a tuple of tags. -/
 def SOBlock.pullSym (B : SOBlock) (Tag : Type) [Finite Tag] (d : ℕ) {n : ℕ}
     (r : B.lang.Relations n) (τ : Fin n → Tag) :
-    (B.pull Tag d).lang.Relations (B.arity r.1 * d) :=
-  ⟨⟨r.1, fun k => τ (Fin.cast r.2 k)⟩, rfl⟩
+    (B.pull Tag d).lang.Relations (B.arity r.val * d) :=
+  ⟨⟨r.val, fun k => τ (Fin.cast r.property k)⟩, rfl⟩
 
 /-- Extension of an interpretation along a second-order quantifier block: an
 interpretation of the target language expanded by the block in the source
@@ -173,7 +173,7 @@ def FOInterpretation.extendSO (I : FOInterpretation L₁ L₂ Tag d) (B : SOBloc
     | Sum.inr r =>
         Relations.formula (Sum.inr (B.pullSym Tag d r τ))
           fun m => Term.var
-            (Fin.cast r.2 (finProdFinEquiv.symm m).1, (finProdFinEquiv.symm m).2)
+            (Fin.cast r.property (finProdFinEquiv.symm m).1, (finProdFinEquiv.symm m).2)
 
 variable (I : FOInterpretation L₁ L₂ Tag d) (B : SOBlock) (A : Type)
 variable [instA : L₁.Structure A]
@@ -198,12 +198,12 @@ def FOInterpretation.extendSOEquiv (ρ : B.Assignment (I.Map A)) :
         exact (LHom.realize_onFormula LHom.sumInl
           (I.relFormula r fun i => (x i).1)).symm
       | inr r =>
-        change ρ r.1 (fun j => x (Fin.cast r.2 j)) ↔
-          ρ r.1 (fun k => ((x (Fin.cast r.2 k)).1,
-            fun j => (x (Fin.cast r.2
+        change ρ r.val (fun j => x (Fin.cast r.property j)) ↔
+          ρ r.val (fun k => ((x (Fin.cast r.property k)).1,
+            fun j => (x (Fin.cast r.property
                 (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1)).2
               (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2))
-        refine iff_of_eq (congrArg (ρ r.1) (funext fun k => ?_))
+        refine iff_of_eq (congrArg (ρ r.val) (funext fun k => ?_))
         simp only [Equiv.symm_apply_apply]
         exact rfl }
 

@@ -255,7 +255,7 @@ by
     intro h
     obtain ⟨a, ha⟩ := h
     exists a
-    apply add_cancel_right.mp
+    apply (add_cancel_right (z := z)).mp
     conv at ha => rw [idelta0.add_assoc]; lhs; rhs; rw [idelta0.add_comm]
     rwa [idelta0.add_assoc]
 

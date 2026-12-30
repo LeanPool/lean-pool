@@ -91,8 +91,8 @@ theorem orderFinding_good_units_card_ge {N : ℕ} [NeZero N] (hN : Odd N) (hN1 :
   have hN0 : N ≠ 0 := NeZero.ne N
   -- Per-prime arithmetic facts: each `p ∈ N.primeFactors` is an odd prime with `α_p ≥ 1`.
   have hp : ∀ p : N.primeFactors, Nat.Prime (p : ℕ) := fun p =>
-    Nat.prime_of_mem_primeFactors p.2
-  have hdvd : ∀ p : N.primeFactors, (p : ℕ) ∣ N := fun p => Nat.dvd_of_mem_primeFactors p.2
+    Nat.prime_of_mem_primeFactors p.property
+  have hdvd : ∀ p : N.primeFactors, (p : ℕ) ∣ N := fun p => Nat.dvd_of_mem_primeFactors p.property
   have hp2 : ∀ p : N.primeFactors, (p : ℕ) ≠ 2 := by
     intro p h
     have hd := hdvd p

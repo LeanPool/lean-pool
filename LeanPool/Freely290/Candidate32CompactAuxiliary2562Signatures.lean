@@ -363,6 +363,6 @@ theorem candidate32CompactAuxiliary2562Matches :
             candidate32CompactAuxiliary2562Q7Code (r.val % 7),
             candidate32CompactAuxiliary2562Q61Code (r.val % 61)) =
           candidate32CompactAuxiliary2562Sigs (candidate32CompactAuxiliary2562Sig r) :=
-  by decide +kernel
+  forall_fin_of_balanced_decide 12 (by decide) (by decide +kernel)
 
 end Freely290

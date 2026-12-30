@@ -149,7 +149,7 @@ theorem cubeEuclideanWspKernel_comp_diagonalConvexApproxSample {d : ℕ}
     (x0 z : Vec d) (r ε : ℝ) (hε : ε < 1) (xy : Vec d × Vec d) :
     cubeEuclideanWspKernel s p
         (fun x => F (convexApproxSample x0 z r ε x)) xy =
-      ((1 - ε) ^ (s.1 + (d : ℝ) / p.exponent.toReal)) •
+      ((1 - ε) ^ (s.val + (d : ℝ) / p.exponent.toReal)) •
         cubeEuclideanWspKernel s p F
           (diagonalConvexApproxSample x0 z r ε xy) := by
   rcases xy with ⟨x, y⟩
@@ -158,8 +158,8 @@ theorem cubeEuclideanWspKernel_comp_diagonalConvexApproxSample {d : ℕ}
   rw [euclideanDist_convexApproxSample x0 z r ε hε x y,
     Real.mul_rpow hscale.le (euclideanDist_nonneg x y), smul_smul]
   have hpow :
-      (1 - ε) ^ (s.1 + (d : ℝ) / p.exponent.toReal) *
-        (1 - ε) ^ (-(s.1 + (d : ℝ) / p.exponent.toReal)) = 1 := by
+      (1 - ε) ^ (s.val + (d : ℝ) / p.exponent.toReal) *
+        (1 - ε) ^ (-(s.val + (d : ℝ) / p.exponent.toReal)) = 1 := by
     rw [← Real.rpow_add hscale]
     ring_nf
     rw [Real.rpow_zero]

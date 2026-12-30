@@ -117,7 +117,7 @@ theorem coverFacetPairs_le_natCard_isStrictlyAntipodal_of_combEquiv_polar
       ∀ G, pt R ∈ ((e G : Face X'') : Set (vectorSpan ℝ X')) ∨
         pt S ∈ ((e G : Face X'') : Set (vectorSpan ℝ X')) := by
     intro R S hR hS hRS G
-    have hG : (G : Face X'').rank = 4 := G.2.trans hd
+    have hG : (G : Face X'').rank = 4 := G.property.trans hd
     have h1 : (Θ G).rank = 1 := by
       have := hΘrank G
       omega
@@ -153,7 +153,7 @@ theorem coverFacetPairs_le_natCard_isStrictlyAntipodal_of_combEquiv_polar
   unfold coverFacetPairs
   have hmap : ∀ q : {p : Face H × Face H // p.1.rank = 4 ∧ p.2.rank = 4 ∧
       ∀ w ∈ extremePoints ℝ H, w ∈ (p.1 : Set W) ∨ w ∈ (p.2 : Set W)},
-      A (pt q.1.1, pt q.1.2) := by
+      A (pt q.val.1, pt q.val.2) := by
     rintro ⟨⟨R, S⟩, hR, hS, hRS⟩
     have hne : pt R ≠ pt S := by
       intro h
@@ -165,7 +165,7 @@ theorem coverFacetPairs_le_natCard_isStrictlyAntipodal_of_combEquiv_polar
       (hpt S hS) hne (hcov R S hR hS hRS)
     exact ⟨hpt R hR, hpt S hS, hne, (PolytopeSet.isStrictlyAntipodal_iff_exists_mem_depBody e hX''
       hcore (hpt R hR) (hpt S hS) hne).1 hst⟩
-  refine Nat.card_le_card_of_injective (fun q ↦ ⟨(pt q.1.1, pt q.1.2), hmap q⟩) ?_
+  refine Nat.card_le_card_of_injective (fun q ↦ ⟨(pt q.val.1, pt q.val.2), hmap q⟩) ?_
   rintro ⟨⟨R, S⟩, hR, hS, hRS⟩ ⟨⟨R', S'⟩, hR', hS', hRS'⟩ h
   simp only [Subtype.mk.injEq, Prod.mk.injEq] at h
   obtain ⟨h1, h2⟩ := h

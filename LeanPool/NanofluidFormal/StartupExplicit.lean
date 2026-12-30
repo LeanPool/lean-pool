@@ -64,7 +64,7 @@ lemma tau_mono (hε : 0 < ε) {s t : ℝ} (h : s ≤ t) : tau ε s ≤ tau ε t 
 lemma hasDerivAt_tau (hε : 0 < ε) (t : ℝ) : HasDerivAt (tau ε) (exp (ε * t) ^ 2) t := by
   have h := ((((hasDerivAt_id t).const_mul (2 * ε)).exp).sub_const 1).div_const (2 * ε)
   have hε' : (2 * ε) ≠ 0 := by positivity
-  have e : exp (ε * t) ^ 2 = exp (2 * ε * t) := by rw [← exp_nat_mul]; ring_nf
+  have e : exp (ε * t) ^ 2 = exp (2 * ε * t) := by rw [← exp_natCast_mul]; ring_nf
   refine h.congr_deriv ?_
   rw [e]
   simp only [id]
@@ -413,7 +413,7 @@ lemma tau_est (hε : 0 < ε) {t : ℝ} (ht : log 2 / (2 * ε) ≤ t) :
   have ht0 : 0 < t := lt_of_lt_of_le (by have := log_pos one_lt_two; positivity) ht
   set e := exp (ε * t) with he
   have he0 : 0 < e := exp_pos _
-  have he2 : exp (2 * ε * t) = e ^ 2 := by rw [he, ← exp_nat_mul]; ring_nf
+  have he2 : exp (2 * ε * t) = e ^ 2 := by rw [he, ← exp_natCast_mul]; ring_nf
   have h2 : 2 ≤ e ^ 2 := by
     have := (div_le_iff₀ (by positivity : (0 : ℝ) < 2 * ε)).mp ht
     rw [← he2]
@@ -434,7 +434,7 @@ lemma tau_est (hε : 0 < ε) {t : ℝ} (ht : log 2 / (2 * ε) ≤ t) :
 
 lemma exp_rate (ε μ t : ℝ) :
     exp (-(2 * ε - ε * μ) * t) = exp (ε * μ * t) / exp (ε * t) ^ 2 := by
-  rw [← exp_nat_mul, ← exp_sub]; ring_nf
+  rw [← exp_natCast_mul, ← exp_sub]; ring_nf
 
 /-- **Prop. 4(1) and Prop. 5(2) on the half-line, `F = ξ`: rate of convergence.** With `q = εμ`
 and `q₁ = 2ε`, for `t ≥ ln 2/(2ε)` and `ξ ≥ 0`,
@@ -520,7 +520,7 @@ lemma tendsto_ratio (hε : 0 < ε) {ξ : ℝ} (hξ : 0 < ξ) :
   rw [← sqrt_sq hpos, div_pow, sq_sqrt hτ.le]
   congr 1
   have hE : exp (-(2 * ε * t)) * exp (2 * ε * t) = 1 := by rw [← exp_add]; simp
-  have he2 : exp (ε * t) ^ 2 = exp (2 * ε * t) := by rw [← exp_nat_mul]; ring_nf
+  have he2 : exp (ε * t) ^ 2 = exp (2 * ε * t) := by rw [← exp_natCast_mul]; ring_nf
   have h1 : 1 < exp (2 * ε * t) := by
     have := add_one_lt_exp (by positivity : 2 * ε * t ≠ 0); nlinarith [mul_pos hε ht]
   have h2 : exp (-(2 * ε * t)) < 1 := by rw [exp_neg]; exact inv_lt_one_of_one_lt₀ h1
@@ -566,7 +566,7 @@ theorem startup_asymp (hε : 0 < ε) (hμ2 : μ ≠ 2) (hHs : IsSol (fun ξ => �
   have he := exp_pos (ε * t)
   have hX : 0 < ξ * exp (ε * t) := by positivity
   have hexp : exp ((2 * ε - ε * μ) * t) * exp (ε * μ * t) = exp (ε * t) ^ 2 := by
-    rw [← exp_add, ← exp_nat_mul]; ring_nf
+    rw [← exp_add, ← exp_natCast_mul]; ring_nf
   simp only [Hst, add_sub_cancel_left, U]
   rw [← mul_assoc, hexp]
   generalize heatDir (gsel Hs) (tau ε t) (ξ * exp (ε * t)) = hv
@@ -647,7 +647,7 @@ lemma sq_le_X_ratio (hε : 0 < ε) {a : ℝ} (ha : 0 ≤ a) (ha2 : 2 * a ≤ ε)
     have : 0 ≤ 2 * a / ε := by positivity
     nlinarith
   have hpos : 0 < 1 + 4 * a * tau ε t := by positivity
-  rw [le_div_iff₀ hpos, mul_pow, ← exp_nat_mul]
+  rw [le_div_iff₀ hpos, mul_pow, ← exp_natCast_mul]
   have e : ((2 : ℕ):ℝ) * (ε * t) = 2 * ε * t := by push_cast; ring
   rw [e]
   exact mul_le_mul_of_nonneg_left hden (sq_nonneg ξ)
@@ -742,7 +742,7 @@ theorem startup_L2 (hε : 0 < ε) (hHs : IsSol (fun ξ => ξ + 0) ε μ Hs Hs')
           mul_le_mul_of_nonneg_left hsq hρ.le
       _ = C₁ ^ 2 * k ^ 2 * (ξ ^ 2 * exp (-ξ ^ 2 / (16 / ε))) := by
           have e1 : exp (-(9 * ε / 32 * ξ ^ 2)) ^ 2 = exp (-(9 * ε / 16 * ξ ^ 2)) := by
-            rw [← exp_nat_mul]; ring_nf
+            rw [← exp_natCast_mul]; ring_nf
           have e2 : exp (ε / 2 * ξ ^ 2) * exp (-(9 * ε / 16 * ξ ^ 2)) =
               exp (-ξ ^ 2 / (16 / ε)) := by
             rw [← exp_add]; congr 1; field_simp; ring
@@ -767,7 +767,7 @@ theorem startup_L2 (hε : 0 < ε) (hHs : IsSol (fun ξ => ξ + 0) ε μ Hs Hs')
         setIntegral_mono_on hint (hgi.const_mul _) measurableSet_Ioi fun ξ hξ =>
           (le_abs_self _).trans (by rw [← Real.norm_eq_abs]; exact hbound ξ hξ)
     _ = C₁ ^ 2 * J * exp (-(2 * (2 * ε - ε * μ)) * t) := by
-        rw [integral_const_mul, hk, ← exp_nat_mul]
+        rw [integral_const_mul, hk, ← exp_natCast_mul]
         have : ((2 : ℕ):ℝ) * (-(2 * ε - ε * μ) * t) = -(2 * (2 * ε - ε * μ)) * t := by
           push_cast; ring
         rw [this]; ring
@@ -854,7 +854,7 @@ theorem startup_L2_lower (hε : 0 < ε) (hμ2 : μ ≠ 2) (hHs : IsSol (fun ξ =
     simp only [hf]
     rw [intervalIntegral.integral_of_le zero_le_one, ← integral_const_mul]
     congr 1; funext ξ
-    rw [mul_pow, ← exp_nat_mul]
+    rw [mul_pow, ← exp_natCast_mul]
     have : ((2 : ℕ):ℝ) * (r * t) = 2 * r * t := by push_cast; ring
     rw [this]; ring
   have he := exp_pos (2 * r * t)

@@ -146,14 +146,14 @@ theorem map_shellSumValuePath_cutoffSampleLaw (M : ABKModel d) (n m : ℤ) :
         (cutoffSampleLaw M).toMeasure
       = (shellSumValuePathLaw M.P n m).toMeasure := by
   rw [shellSumValuePathLaw_toMeasure, ← map_cutoffSampleLaw_val M,
-    Measure.map_map (measurable_shellSumValuePath n m) measurable_subtype_coe]
+    Measure.map_map (measurable_shellSumValuePath n m) measurable_subtypeVal]
   rfl
 
 /-- The measure-preserving form of the law transport. -/
 theorem measurePreserving_shellSumValuePath_cutoffSample (M : ABKModel d) (n m : ℤ) :
     MeasurePreserving (fun omega : CutoffSample d => shellSumValuePath n m omega.val)
       (cutoffSampleLaw M).toMeasure (shellSumValuePathLaw M.P n m).toMeasure :=
-  ⟨(measurable_shellSumValuePath n m).comp measurable_subtype_coe,
+  ⟨(measurable_shellSumValuePath n m).comp measurable_subtypeVal,
     map_shellSumValuePath_cutoffSampleLaw M n m⟩
 
 /-- Integrals of pullbacks along the increment path are computed at the
@@ -166,7 +166,7 @@ theorem integral_cutoffSample_comp_shellSumValuePath (M : ABKModel d) (n m : ℤ
       = ∫ f, G f ∂(shellSumValuePathLaw M.P n m).toMeasure := by
   rw [← map_shellSumValuePath_cutoffSampleLaw M n m] at hG ⊢
   exact (integral_map
-    ((measurable_shellSumValuePath n m).comp measurable_subtype_coe).aemeasurable hG).symm
+    ((measurable_shellSumValuePath n m).comp measurable_subtypeVal).aemeasurable hG).symm
 
 /-! ### The corrector limit at the consumer's carrier -/
 

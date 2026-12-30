@@ -39,7 +39,7 @@ theorem integral_abs_stripTime_sub_tangent_le
     (c₀ C₀ κ T : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) (hT : 0 < T) :
     ∃ C : ℝ, 0 < C ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
       |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
       |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
       |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
       ∀ i a : ℤ, |(i : ℝ)| ≤ w / 8 → |(a : ℝ) - n * t| ≤ w / 8 →

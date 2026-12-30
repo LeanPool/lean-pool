@@ -152,7 +152,7 @@ theorem Ultrafilter.cauchy_of_add {s t : Set G}
 Cauchy complete. -/
 theorem Set.IsPWO.isProperMap_add [CompleteSpace G] {s t : Set G}
     (hs : s.IsPWO) (ht : t.IsPWO) (hsc : IsClosed s) (htc : IsClosed t) :
-    IsProperMap (fun p : s ×ˢ t ↦ p.1.1 + p.1.2) := by
+    IsProperMap (fun p : s ×ˢ t ↦ p.val.1 + p.val.2) := by
   let : CompleteSpace (s ×ˢ t) := (hsc.prod htc).isComplete.completeSpace_coe
   refine isProperMap_iff_ultrafilter_of_t2.mpr ⟨by fun_prop, ?_⟩
   intro 𝒰 y hy
@@ -160,38 +160,38 @@ theorem Set.IsPWO.isProperMap_add [CompleteSpace G] {s t : Set G}
       (𝒰.map Subtype.val : Filter (G × G))) := by
     simpa only [Ultrafilter.coe_map, Filter.map_map, Function.comp_def] using hy.cauchy_map
   have hm : s ×ˢ t ∈ 𝒰.map Subtype.val := by
-    change {p : s ×ˢ t | p.1 ∈ s ×ˢ t} ∈ (𝒰 : Filter (s ×ˢ t))
-    exact Filter.Eventually.of_forall fun p ↦ p.2
+    change {p : s ×ˢ t | p.val ∈ s ×ˢ t} ∈ (𝒰 : Filter (s ×ˢ t))
+    exact Filter.Eventually.of_forall fun p ↦ p.property
   have hu := (𝒰.map Subtype.val).cauchy_of_add hs ht hm hc
   have hcU : Cauchy (𝒰 : Filter (s ×ˢ t)) :=
-    isUniformEmbedding_subtype_val.isUniformInducing.cauchy_map_iff.mp hu
+    isUniformEmbedding_subtypeVal.isUniformInducing.cauchy_map_iff.mp hu
   exact cauchy_iff_exists_le_nhds.mp hcU
 
 /-- Addition on two closed well-ordered supports is a closed map. -/
 theorem Set.IsPWO.isClosedMap_add [CompleteSpace G] {s t : Set G}
     (hs : s.IsPWO) (ht : t.IsPWO) (hsc : IsClosed s) (htc : IsClosed t) :
-    IsClosedMap (fun p : s ×ˢ t ↦ p.1.1 + p.1.2) :=
+    IsClosedMap (fun p : s ×ˢ t ↦ p.val.1 + p.val.2) :=
   (hs.isProperMap_add ht hsc htc).isClosedMap
 
 omit [UniformSpace G] [IsUniformAddGroup G] [OrderTopology G] [Nontrivial G] in
 /-- Every fiber of addition on the subtype of two well-ordered supports is finite. -/
 theorem Set.IsPWO.finite_subtype_add_fiber {s t : Set G}
     (hs : s.IsPWO) (ht : t.IsPWO) (z : G) :
-    ((fun p : s ×ˢ t ↦ p.1.1 + p.1.2) ⁻¹' {z}).Finite := by
+    ((fun p : s ×ˢ t ↦ p.val.1 + p.val.2) ⁻¹' {z}).Finite := by
   have hf := (hs.finite_add_fiber ht z).preimage
     (f := (Subtype.val : s ×ˢ t → G × G)) Subtype.val_injective.injOn
-  change {p : s ×ˢ t | p.1.1 + p.1.2 = z}.Finite
+  change {p : s ×ˢ t | p.val.1 + p.val.2 = z}.Finite
   simpa only [Set.preimage_ofPred_eq, Subtype.coe_prop, true_and] using hf
 
 /-- The sum of two closed well-ordered supports is closed. -/
 theorem Set.IsPWO.isClosed_add [CompleteSpace G] {s t : Set G}
     (hs : s.IsPWO) (ht : t.IsPWO) (hsc : IsClosed s) (htc : IsClosed t) :
     IsClosed (s + t) := by
-  have he : Set.range (fun p : s ×ˢ t ↦ p.1.1 + p.1.2) = s + t := by
+  have he : Set.range (fun p : s ×ˢ t ↦ p.val.1 + p.val.2) = s + t := by
     ext z
     constructor
     · rintro ⟨p, rfl⟩
-      exact Set.add_mem_add p.2.1 p.2.2
+      exact Set.add_mem_add p.property.1 p.property.2
     · rintro ⟨x, hx, y, hy, rfl⟩
       exact ⟨⟨(x, y), hx, hy⟩, rfl⟩
   rw [← he]

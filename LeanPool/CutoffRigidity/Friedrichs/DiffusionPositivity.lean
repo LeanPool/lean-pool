@@ -155,7 +155,7 @@ theorem normalContraction_stable (θ : ℝ → ℝ) (hθ : ContDiff ℝ ∞ θ) 
 
 /-- The test function `τ ∘ a`. -/
 def compTest {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (h0 : τ 0 = 0) (a : testSub F M) : testSub F M :=
-  ⟨τ ∘ (a : M → ℝ), ⟨hτ.contMDiff.comp a.2.1, a.2.2.comp_left h0⟩⟩
+  ⟨τ ∘ (a : M → ℝ), ⟨hτ.contMDiff.comp a.property.1, a.property.2.comp_left h0⟩⟩
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] [IsManifold 𝓘(ℝ, F) ∞ M]
   [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
@@ -195,7 +195,7 @@ theorem liftLp_en_le {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (h0 : τ 0 =
       ∫ x, carre F (a : M → ℝ) (a : M → ℝ) x ∂μ := by
     refine integral_mono (integrable_carre F (μ := μ) (compTest F hτ h0 a) (compTest F hτ h0 a))
       (integrable_carre F (μ := μ) a a) (fun x => ?_)
-    have := (normalContraction_stable F τ hτ h0 h1 (a : M → ℝ) a.2).2 x
+    have := (normalContraction_stable F τ hτ h0 h1 (a : M → ℝ) a.property).2 x
     exact this
   subst g
   exact e1.le.trans (e3.trans e2.ge)

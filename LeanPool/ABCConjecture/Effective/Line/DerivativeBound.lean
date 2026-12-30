@@ -9,6 +9,7 @@ module
 
 public import LeanPool.BealConjecture.ABC.Witt.Defs
 public import LeanPool.ABCConjecture.RingTheory.LogValuation.Basic
+public import Mathlib.FieldTheory.Perfect
 
 /-!
 # From valued estimate to invariant derivative

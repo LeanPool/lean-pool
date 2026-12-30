@@ -90,7 +90,7 @@ theorem pressureSlice_memLp_ae
       (by norm_num) hp.aestronglyMeasurable
     have htop : eLpNorm (fun z : Vec3 × ℝ => p (z.1,z.2))
         (3 / 2 : ℝ≥0∞) (μx.prod μt) ^ (3 / 2 : ℝ) < ⊤ := by
-      exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hp.ne
+      exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hp.eLpNorm_ne_top
     norm_num at h
     have heq : (∫⁻ z, ENNReal.ofReal |p z| ^ (3 / 2 : ℝ)
         ∂(μx.prod μt)) = eLpNorm (fun z : Vec3 × ℝ => p (z.1,z.2))
@@ -126,7 +126,8 @@ theorem pressureSlice_memLp_ae
     simpa only [μx, Real.eNorm_eq_ofReal_abs] using h
   have hnormPow : eLpNorm (fun x : Vec3 => p (x,t))
       (3 / 2 : ℝ≥0∞) μx ^ (3 / 2 : ℝ) < ⊤ := heq.trans_lt hfin
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 3 / 2)).mp hnormPow
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+    ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 3 / 2)).mp hnormPow)
 
 /-- Integrable harmonic pressure slices have an interior time-integrated
 supremum bound. -/
@@ -201,7 +202,7 @@ theorem blowupHarmonicPressure_global_sup_integrable
       (3 / 2 : ℝ≥0∞)
       ((volume.restrict (CKN.euclideanBall 0 1)).prod
         (volume.restrict (Ioo (-1 : ℝ) 0))) ^ (3 / 2 : ℝ) < ⊤ :=
-    ENNReal.rpow_lt_top_of_nonneg (by norm_num) hp₂.ne
+    ENNReal.rpow_lt_top_of_nonneg (by norm_num) hp₂.eLpNorm_ne_top
   have htime : (∫⁻ t in Ioo (-1 : ℝ) 0,
       eLpNorm (fun x : Vec3 => p₂ (x,t)) ⊤
         (volume.restrict (CKN.euclideanBall 0 (3 / 4 : ℝ))) ^

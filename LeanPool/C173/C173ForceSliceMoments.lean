@@ -142,7 +142,7 @@ theorem gibbsBrownian_uniformRadiusMoments {μ : Measure Ω} [IsProbabilityMeasu
   intro p hp
   obtain ⟨M, hm⟩ := gibbsBrownian_stateEnergy_uniform hW g h K hg hT y hStart hp hNoise hState hPath
   exact ⟨max M 0, le_max_right _ _, fun t =>
-    ⟨(hm t t.2).1, (hm t t.2).2.trans (le_max_left _ _)⟩⟩
+    ⟨(hm t t.property).1, (hm t t.property).2.trans (le_max_left _ _)⟩⟩
 
 /-- The Gibbs-started literal path has uniform force moments on its legal time interval. -/
 theorem gibbsBrownian_forceMoments_uniform {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -161,7 +161,7 @@ theorem gibbsBrownian_forceMoments_uniform {μ : Measure Ω} [IsProbabilityMeasu
         (∫ w, ‖quarticForce K g h (y w t + additiveNoise W T w t)‖ ^ q ∂μ) ≤ M := by
   have hXm := gibbsBrownian_uniformRadiusMoments hW g h K hg hT y hStart hNoise hState hPath
   obtain ⟨M, hM, hi⟩ := uniform_quarticForce_moments
-    (fun t : Icc (0 : ℝ) H => hState t t.2) hXm K g h hq
+    (fun t : Icc (0 : ℝ) H => hState t t.property) hXm K g h hq
   exact ⟨M, hM, fun t ht => hi ⟨t, ht⟩⟩
 
 end C173

@@ -118,7 +118,7 @@ theorem genericHalmosCosineSq_add_sineSq
     genericHalmosCosineSq, genericHalmosSineSq, DavisKahan.Sylvester.compressOperator,
     ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
   simp only [Submodule.coe_add, Submodule.coe_orthogonalProjectionOnto_apply]
-  rw [← map_add, hsum, Submodule.starProjection_eq_self_iff.mpr x.2]
+  rw [← map_add, hsum, Submodule.starProjection_eq_self_iff.mpr x.property]
 
 end UnitaryGeometry
 

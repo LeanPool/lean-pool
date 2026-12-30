@@ -123,7 +123,7 @@ theorem bddBelow_infConv_family {n : ℝ≥0} {s : Set α} {f : α → ℝ} {c :
   refine ⟨c, ?_⟩
   rintro w ⟨z, rfl⟩
   have : (0 : ℝ) ≤ n * dist y z := by positivity
-  have := hc z z.2
+  have := hc z z.property
   linarith
 
 /-- `infConv n s f` is `n`-Lipschitz (globally), provided `f` is bounded below on the nonempty
@@ -140,7 +140,7 @@ theorem lipschitzWith_infConv {n : ℝ≥0} {s : Set α} {f : α → ℝ} {c : �
         ciInf_le (bddBelow_infConv_family hc x) z
     _ ≤ f z + n * dist y z + n * dist x y := by
         have htri : dist x (z : α) ≤ dist x y + dist y z := dist_triangle x y z
-        have hn : (0 : ℝ) ≤ n := n.2
+        have hn : (0 : ℝ) ≤ n := n.val_nonneg
         nlinarith [htri, hn]
 
 /-- `infConv n s f` lies below `f` on `s` (take `z = y` in the infimum). -/
@@ -159,7 +159,7 @@ theorem le_infConv_of_lowerControl {n : ℝ≥0} {s : Set α} {f : α → ℝ} {
     f x₀ ≤ infConv n s f x₀ := by
   have : Nonempty s := hs.to_subtype
   refine le_ciInf fun z => ?_
-  have hz := hctrl z z.2
+  have hz := hctrl z z.property
   linarith
 
 /-- The sup-convolution: the **smallest** `n`-Lipschitz function lying above `f` on `s`. Defined as
@@ -235,7 +235,7 @@ theorem ae_differentiableAt_real_of_ae_isLittleO {f : ℂ → ℝ}
     intro j
     by_cases hg : good j
     · obtain ⟨⟨cl, hcl⟩, ⟨cu, hcu⟩⟩ := hg
-      have hUne : (U j).Nonempty := ⟨(j.1 : ℂ), mem_ball_self (by exact_mod_cast j.2.1.2)⟩
+      have hUne : (U j).Nonempty := ⟨(j.1 : ℂ), mem_ball_self (by exact_mod_cast j.2.1.property)⟩
       have hLa : LipschitzWith (N j) (a j) := lipschitzWith_infConv hUne hcl
       have hLb : LipschitzWith (N j) (b j) := lipschitzWith_supConv hUne hcu
       filter_upwards [hLa.ae_differentiableAt, hLb.ae_differentiableAt]

@@ -113,42 +113,23 @@ powered
 recurrence at `j-h ∈ [n+1,m]`, use additivity
 `Δ^q_{j,m+h} + Δ^q_{j-h,j} = Δ^q_{j-h,m+h} ≤ Δ̂^q_h(m)` and
 `e^{QΔ^q_{j,m+h}}(e^{QΔ^q_{j-h,j}} - 1) ≤ e^{QΔ̂^q_h(m)} - 1`, then sum. -/
-theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
-    (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧
-      ∃ C : ℝ, 0 < C ∧
-        ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
-          (S : CoeffSpace d → ℝ),
-          IsProbabilityMeasure P →
-          IsStationaryLaw P →
-          IsUnitRangeLaw P →
-          CoarseEllipticityDagger P γ E Ψ K S →
-          ∀ (h : ℕ), 2 * bigQ d γ ≤ h →
-            ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar →
-              ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-                ∀ (metric : Mat d), metric.PosDef →
-                  ∀ n m : ℤ, (jStar : ℤ) ≤ n → n + (h : ℤ) ≤ m →
-                    ∑ j ∈ Finset.Icc (m + 1) (m + (h : ℤ)),
-                        (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) *
-                            Real.exp ((bigQ d γ : ℝ) *
-                              detIncrement P (Geometry.explicitRoundedGrid jStar metric)
-                                j (m + (h : ℤ))) *
-                          ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-                              (normalizedFluctuationSelf P
-                                (Geometry.explicitRoundedGrid jStar metric) j a) ^ bigQ d γ ∂P ≤
-                      (2 : ℝ) ^ (bigQ d γ - 1) * ((3 : ℝ) ^ d * (bigQ d γ : ℝ)) ^ bigQ d γ *
-                            (3 : ℝ) ^ (-((bigQ d γ : ℝ) * (d : ℝ) / 2) * (h : ℝ)) *
-                            Real.exp ((bigQ d γ : ℝ) *
-                              synchCharge P
-                                (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) *
-                            profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                          C * (Real.exp ((bigQ d γ : ℝ) *
-                            synchCharge P
-                              (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1) := by
+theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) : ∃ Csrc
+    : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ)
+    (K : ℝ) (S : CoeffSpace d → ℝ), IsProbabilityMeasure P → IsStationaryLaw P → IsUnitRangeLaw P
+    → CoarseEllipticityDagger P γ E Ψ K S → ∀ (h : ℕ), 2 * bigQ d γ ≤ h → ∀ (jStar : ℕ), 2 * d ≤ 3
+    ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀ (metric : Mat d), metric.PosDef → ∀ n
+    m : ℤ, (jStar : ℤ) ≤ n → n + (h : ℤ) ≤ m → ∑ j ∈ Finset.Icc (m + 1) (m + (h : ℤ)), (3 : ℝ) ^
+    (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) * Real.exp ((bigQ d γ : ℝ) *
+    detIncrement P (Geometry.explicitRoundedGrid jStar metric) j (m + (h : ℤ))) * ∫ a,
+    absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf P (Geometry.explicitRoundedGrid
+    jStar metric) j a) ^ bigQ d γ ∂P ≤ (2 : ℝ) ^ (bigQ d γ - 1) * ((3 : ℝ) ^ d * (bigQ d γ : ℝ)) ^
+    bigQ d γ * (3 : ℝ) ^ (-((bigQ d γ : ℝ) * (d : ℝ) / 2) * (h : ℝ)) * Real.exp ((bigQ d γ : ℝ) *
+    synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) * profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + C * (Real.exp ((bigQ d γ : ℝ) *
+    synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1) := by
   obtain ⟨Csrc, hCsrc, hpow⟩ := parent_child_powered d hd γ hγ
   have hQ2 : 2 ≤ bigQ d γ := bigQ_two_le d γ hγ
-  let Bc : ℝ := (2 : ℝ) ^ (2 * bigQ d γ - 1) *
-    (1 + (d : ℝ) ^ (1 - (bigQ d γ : ℝ)⁻¹)) ^ bigQ d γ
+  let Bc : ℝ := (2 : ℝ) ^ (2 * bigQ d γ - 1) * (1 + (d : ℝ) ^ (1 - (bigQ d γ : ℝ)⁻¹)) ^ bigQ d γ
   let G : ℝ := (1 - (3 : ℝ) ^ (-((1 - γ) / 4))) ⁻¹
   have hGpos : 0 < G := by
     apply inv_pos.mpr
@@ -189,15 +170,13 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
       Ah * ehat * ((3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) *
           ∫ a, absSchattenNorm (bigQ d γ : ℝ)
             (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P) +
-        Bc * (ehat - 1) *
-          (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) := by
+        Bc * (ehat - 1) * (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) := by
     intro j hj
     simp only [Finset.mem_Icc] at hj
     obtain ⟨hj1, hj2⟩ := hj
     have hjhge : (jStar : ℤ) ≤ j - (h : ℤ) := by omega
     have hp : ∫ a, absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf P q j a) ^ bigQ d γ
-      ∂P ≤
-        Ah * Real.exp ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) j) *
+      ∂P ≤ Ah * Real.exp ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) j) *
             (∫ a, absSchattenNorm (bigQ d γ : ℝ)
               (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P) +
           Bc * (Real.exp ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) j) - 1) := by
@@ -217,20 +196,15 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
         Real.exp ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) (m + (h : ℤ))) := by
       rw [← Real.exp_add, ← mul_add,
         add_comm (detIncrement P q j (m + (h : ℤ))) (detIncrement P q (j - (h : ℤ)) j), hadd]
-    have hle1 : Real.exp ((bigQ d γ : ℝ) *
-        detIncrement P q (j - (h : ℤ)) (m + (h : ℤ))) ≤ ehat :=
+    have hle1 : Real.exp ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) (m + (h : ℤ))) ≤ ehat :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hsync hQnn)
     have hnn0 : 0 ≤ (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) := hw _
-    exact weighted_exp_product_bound Ah Bc
-      (∫ a, absSchattenNorm (bigQ d γ : ℝ)
-        (normalizedFluctuationSelf P q j a) ^ bigQ d γ ∂P)
-      (∫ a, absSchattenNorm (bigQ d γ : ℝ)
-        (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P)
-      ((3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))))
-      ((bigQ d γ : ℝ) * detIncrement P q j (m + (h : ℤ)))
-      ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) j)
-      ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) (m + (h : ℤ))) ehat
-      hAhnn hBcnn (hVnn (j - (h : ℤ))) hnn0 hp hexpeq hle1 he1
+    exact weighted_exp_product_bound Ah Bc (∫ a, absSchattenNorm (bigQ d γ : ℝ)
+      (normalizedFluctuationSelf P q j a) ^ bigQ d γ ∂P) (∫ a, absSchattenNorm (bigQ d γ : ℝ)
+      (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P) ((3 : ℝ) ^ (-((1 - γ) / 4) *
+      (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ)))) ((bigQ d γ : ℝ) * detIncrement P q j (m + (h : ℤ)))
+      ((bigQ d γ : ℝ) * detIncrement P q (j - (h : ℤ)) j) ((bigQ d γ : ℝ) * detIncrement P q (j -
+      (h : ℤ)) (m + (h : ℤ))) ehat hAhnn hBcnn (hVnn (j - (h : ℤ))) hnn0 hp hexpeq hle1 he1
   -- group 2: geometric weight sum
   have hsum2 : ∑ j ∈ Finset.Icc (m + 1) (m + (h : ℤ)),
       (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) ≤ G :=
@@ -245,8 +219,7 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
         ((3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) *
           ∫ a, absSchattenNorm (bigQ d γ : ℝ)
             (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P) =
-        ∑ i ∈ Finset.Icc (m + 1 - (h : ℤ)) m,
-          ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
+        ∑ i ∈ Finset.Icc (m + 1 - (h : ℤ)) m, ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
             ∫ a, absSchattenNorm (bigQ d γ : ℝ)
               (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) := by
       apply Finset.sum_nbij' (fun j => j - (h : ℤ)) (fun i => i + (h : ℤ))
@@ -272,22 +245,17 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
       exact Annealed.logDetLoss_nonneg d hd P γ E Ψ K S hstat hdag jStar hjStar metric hmetric
         i m (by omega) (by omega)
     have hstep : ∑ i ∈ Finset.Icc (m + 1 - (h : ℤ)) m,
-        ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
-          ∫ a, absSchattenNorm (bigQ d γ : ℝ)
+        ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) * ∫ a, absSchattenNorm (bigQ d γ : ℝ)
             (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) ≤
-        ∑ i ∈ Finset.Icc (n + 1) m,
-          ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
+        ∑ i ∈ Finset.Icc (n + 1) m, ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
               Real.exp ((bigQ d γ : ℝ) * detIncrement P q i m) *
             ∫ a, absSchattenNorm (bigQ d γ : ℝ)
               (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) := by
-      exact weighted_sum_le_expanded_sum_of_subset
-        (Finset.Icc (m + 1 - (h : ℤ)) m) (Finset.Icc (n + 1) m)
-        (fun i => (3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))))
-        (fun i => ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-          (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P)
-        (fun i => Real.exp ((bigQ d γ : ℝ) * detIncrement P q i m))
-        (Finset.Icc_subset_Icc (by omega) le_rfl)
-        (fun i _ => hw _) (fun i _ => hVnn i) hie1 (fun i _ => Real.exp_nonneg _)
+      exact weighted_sum_le_expanded_sum_of_subset (Finset.Icc (m + 1 - (h : ℤ)) m) (Finset.Icc (n
+        + 1) m) (fun i => (3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ)))) (fun i => ∫ a,
+        absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) (fun i
+        => Real.exp ((bigQ d γ : ℝ) * detIncrement P q i m)) (Finset.Icc_subset_Icc (by omega)
+        le_rfl) (fun i _ => hw _) (fun i _ => hVnn i) hie1 (fun i _ => Real.exp_nonneg _)
     have hprofnn : 0 ≤ (3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (n : ℝ))) *
           (1 + meanPenalty (bigQ d γ) (relMean P q n m)) * history P γ q jStar n +
         meanHistory P γ q n m := by
@@ -317,8 +285,7 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     have hcombine : ∑ i ∈ Finset.Icc (n + 1) m,
         ((3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (i : ℝ))) *
             Real.exp ((bigQ d γ : ℝ) * detIncrement P q i m) *
-          ∫ a, absSchattenNorm (bigQ d γ : ℝ)
-            (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) ≤
+          ∫ a, absSchattenNorm (bigQ d γ : ℝ) (normalizedFluctuationSelf P q i a) ^ bigQ d γ ∂P) ≤
         profile P γ q jStar n m := by
       unfold profile
       exact le_add_of_nonneg_left hprofnn
@@ -333,8 +300,7 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
           (Ah * ehat * ((3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) *
               ∫ a, absSchattenNorm (bigQ d γ : ℝ)
                 (normalizedFluctuationSelf P q (j - (h : ℤ)) a) ^ bigQ d γ ∂P) +
-            Bc * (ehat - 1) *
-              (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ)))) :=
+            Bc * (ehat - 1) * (3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ)))) :=
         Finset.sum_le_sum hterm
     _ = Ah * ehat * (∑ j ∈ Finset.Icc (m + 1) (m + (h : ℤ)),
             ((3 : ℝ) ^ (-((1 - γ) / 4) * (((m + (h : ℤ) : ℤ) : ℝ) - (j : ℝ))) *
@@ -345,8 +311,7 @@ theorem new_fluctuation_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
     _ ≤ Ah * ehat * profile P γ q jStar n m + Bc * (ehat - 1) * G :=
         add_le_add (mul_le_mul_of_nonneg_left hsum1 (mul_nonneg hAhnn (by linarith only [hehat1])))
-          (mul_le_mul_of_nonneg_left hsum2
-            (mul_nonneg hBcnn (by linarith only [hehat1])))
+          (mul_le_mul_of_nonneg_left hsum2 (mul_nonneg hBcnn (by linarith only [hehat1])))
     _ = Ah * ehat * profile P γ q jStar n m + Bc * G * (ehat - 1) := by ring
 
 /-- Transport of the mean-history terms across a synchronized step

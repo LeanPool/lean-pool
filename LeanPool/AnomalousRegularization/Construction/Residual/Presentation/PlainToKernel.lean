@@ -46,31 +46,31 @@ theorem order_term_eq (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (k : ℕ) (K : CompIn G.comps → ℕ) (hdesc : G.fam.IsDescending K)
-    (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.1.root)
+    (v j : CompIn G.comps) (α : G.fam.Γ v j) (s : ℝ) (uhj : Vec 2 → hr j.val.root)
     (hc : ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) uhj) (hp : IsZ2Periodic uhj)
-    (Yj : TorusHk (k + Dm - 1) (hr j.1.root)) (x : Vec 2)
+    (Yj : TorusHk (k + Dm - 1) (hr j.val.root)) (x : Vec 2)
     (hY : ∀ (n : ℕ) (hn : n ≤ K j + 1 ∧ n + 1 ≤ Dm) (word : DerivativeWord2 n),
       Yj.toFunction.jet ⟨⟨n, by omega⟩, word⟩ x =
         orderedDerivative word
           ((G.kernelOf P seedK freshK v j α).applyClassical φ₀ s uhj) x)
-    (d : ↥(Finset.Icc 2 Dm)) (pf₁ : d.1 - 1 < k + Dm - 1 + 1) :
-    G.physCoeff v j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    (d : ↥(Finset.Icc 2 Dm)) (pf₁ : d.val - 1 < k + Dm - 1 + 1) :
+    G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word uhj x) =
-      G.physCoeff v j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Yj.toFunction.jet ⟨⟨d.1 - 1, pf₁⟩, word⟩ x) +
-      G.physCoeff v j α d.1 s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Yj.toFunction.jet ⟨⟨d.val - 1, pf₁⟩, word⟩ x) +
+      G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => uhj y -
           (G.kernelOf P seedK freshK v j α).applyClassical φ₀ s uhj y) x) := by
-  by_cases hd : d.1 ∈ admissibleOrders K Dm v j
+  by_cases hd : d.val ∈ admissibleOrders K Dm v j
   · have hd' := Finset.mem_filter.1 hd
     have hd2 := Finset.mem_Icc.1 hd'.1
     rw [← map_add]
     congr 1
     refine PiLp.ext fun word => ?_
     simp only [PiLp.add_apply]
-    rw [hY (d.1 - 1) ⟨by omega, by omega⟩ word]
+    rw [hY (d.val - 1) ⟨by omega, by omega⟩ word]
     exact classical_split_word G P seedK freshK φ₀ hφs hφsupp v j α s uhj hc hp (by omega) word x
-  · rw [physCoeff_zero_of_not_admissible G K hdesc v j α d.1 d.2 hd]
+  · rw [physCoeff_zero_of_not_admissible G K hdesc v j α d.val d.property hd]
     simp
 
 
@@ -79,10 +79,10 @@ theorem plain_flux_eq_kernel_add_fine (G : GenStage D hr Dm b j₀) (hD : 2 ≤ 
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (k : ℕ) (K : CompIn G.comps → ℕ) (hdesc : G.fam.IsDescending K)
-    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (v : CompIn G.comps) (s : ℝ) (ff : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
+    (v : CompIn G.comps) (s : ℝ) (ff : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (hsm : ∀ j, ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) (fun x => uh s x j) ∧ IsZ2Periodic (fun x => uh s x
       j))
     (hv : ∀ j, (wK j s).toFunction.jet (valueIndex2 (K j + 1)) =ᵐ[volume.restrict
@@ -130,9 +130,9 @@ theorem plain_flux_eq_kernel_add_fine (G : GenStage D hr Dm b j₀) (hD : 2 ≤ 
     (fun a => orderedDerivative a.2 (fun y => uh s y j) x)
     (fun a => (wK j s).toFunction.jet a x)
     (fun n h₁ h₂ word => (hxW j n ⟨by omega, by omega⟩ word).symm)
-    (fun d => by have := Finset.mem_Icc.1 d.2; omega)
+    (fun d => by have := Finset.mem_Icc.1 d.property; omega)
     (fun d => by
-      have h := Finset.mem_filter.1 d.2
+      have h := Finset.mem_filter.1 d.property
       have := Finset.mem_Icc.1 h.1
       omega)
   refine key.symm.trans (Finset.sum_congr rfl fun d _ => ?_)
@@ -168,11 +168,11 @@ theorem good_rhs_ae (G : GenStage D hr Dm b j₀) (hD : 2 ≤ Dm) (P : ProvParam
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (k : ℕ) (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v) (hdesc : G.fam.IsDescending K)
-    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (v : CompIn G.comps) (s : ℝ)
     (hsm : ∀ j, ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) (fun x => uh s x j) ∧
       IsZ2Periodic (fun x => uh s x j))
@@ -221,29 +221,29 @@ variable (G : GenStage D hr Dm b j₀) (hD : 2 ≤ Dm) (P : ProvParams)
   (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
   (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀) (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall)
   (m k : ℕ) (π : CompIn G.comps → ℝ) (tp tf rs Xr : ℝ)
-  (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (K : CompIn G.comps → ℕ)
+  (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (K : CompIn G.comps → ℕ)
   (hK : ∀ v, k ≤ K v)
-  (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-  (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-  (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-  (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
+  (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+  (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+  (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+  (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
   (hsm : ∀ v, ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) (fun x => uh t x v) ∧
     IsZ2Periodic (fun x => uh t x v))
   (hrec : IsStageRecon G m k π tp tf rs uh Xr K hK uK wK RK qK)
-  (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-  (hFf : IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (Set.Icc tp tf)
+  (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+  (hFf : IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (Set.Icc tp tf)
     (fineFluxF P seedK freshK φ₀ G uh) Ff)
   (hΦ : IsAdmissibleStream (D.Φ m))
   (N : Set ℝ)
   (hgoodN : ∀ s ∉ N, ∀ i, truncateTorusHk (Nat.le_succ (K i)) (wK i s) = uK i s)
-  (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+  (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
   (hY0 : ∀ s ∈ N, ∀ v u (γ : G.fam.Γ v u), Y v u γ s = 0)
   (hYval : ∀ s ∈ Set.Icc tp tf, s ∉ N → ∀ v u (γ : G.fam.Γ v u),
     (Y v u γ s).val (valueIndex2 (k + Dm - 1)) =
       G.sysS P seedK freshK φ₀ hφ₀ v u γ s ((wK u s).val (valueIndex2 (K u + 1))))
 
 /-- The right-hand side of the kernel identity. -/
-def kerRhs (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) : ℝ → Vec 2 → ℝ :=
+def kerRhs (i : CompIn G.comps) (φ : TorusHk 1 (hr i.val.root)) : ℝ → Vec 2 → ℝ :=
   EntryTerminal.Ingredients.cwiRhs (D.κ m) (streamVel (D.Φ m))
     (φ.toFunction.jet (valueIndex2 1))
     (fun m' => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m'⟩)
@@ -254,7 +254,7 @@ def kerRhs (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) : ℝ → Vec 2 �
     (fun s => (truncateTorusHk (hK i) (qK i s)).toFunction.jet (valueIndex2 k))
 
 /-- The right-hand side of the plain identity. -/
-def plainRhs (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) : ℝ → Vec 2 → ℝ :=
+def plainRhs (i : CompIn G.comps) (φ : TorusHk 1 (hr i.val.root)) : ℝ → Vec 2 → ℝ :=
   EntryTerminal.Ingredients.cwiRhs (D.κ m) (streamVel (D.Φ m))
     (φ.toFunction.jet (valueIndex2 1))
     (fun m' => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m'⟩)
@@ -268,7 +268,7 @@ variable {G} {P} {seedK freshK} {φ₀} {hφ₀} {m k} {π} {tp tf rs Xr} {uh} {
 
 include hD hφs hφsupp hsm hrec hFf hgoodN hYval in
 /-- At a good time of the window the two right-hand sides agree a.e. in space. -/
-theorem good_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) (s : ℝ)
+theorem good_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.val.root)) (s : ℝ)
     (hs : s ∈ Set.Icc tp tf) (hsN : s ∉ N) :
     kerRhs G m k K hK wK RK qK Ff Y i φ s =ᵐ[volume.restrict AVenhance.unitCube]
       plainRhs G m K wK RK qK i φ s := by
@@ -300,7 +300,7 @@ include hΦ hY0 in
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
   MeasurableSpace (hr r)] in
 /-- At a time of the null set the kernel right-hand side is integrable. -/
-theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) (s : ℝ)
+theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.val.root)) (s : ℝ)
     (hs : s ∈ Set.Icc tp tf) (hsN : s ∈ N) :
     Integrable (kerRhs G m k K hK wK RK qK Ff Y i φ s)
       (volume.restrict AVenhance.unitCube) := by
@@ -309,7 +309,7 @@ theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) (s : ℝ)
     (volume.restrict AVenhance.unitCube)
   have hz : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (j : CompIn G.comps)
       (α : G.fam.Γ i j) (a : JetIndex2 (k + Dm - 1)),
-      (0 : TorusHk (k + Dm - 1) (hr j.1.root)).toFunction.jet a x = 0 :=
+      (0 : TorusHk (k + Dm - 1) (hr j.val.root)).toFunction.jet a x = 0 :=
     ae_all_iff.2 fun j => ae_all_iff.2 fun α => ae_all_iff.2 fun a => torusHk_zero_jet_ae a
   have hflux : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), kernelFlux G k Y i s x = 0 := by
     filter_upwards [hz] with x hx
@@ -317,9 +317,9 @@ theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) (s : ℝ)
     simp only [hY0']
     refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun α _ =>
       Finset.sum_eq_zero fun d _ => ?_
-    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        (0 : TorusHk (k + Dm - 1) (hr j.1.root)).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) = 0 :=
+    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        (0 : TorusHk (k + Dm - 1) (hr j.val.root)).toFunction.jet
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) = 0 :=
       PiLp.ext fun word => hx j α _
     rw [h0, map_zero]
   unfold kerRhs
@@ -335,7 +335,7 @@ theorem bad_cwi (i : CompIn G.comps) (φ : TorusHk 1 (hr i.1.root)) (s : ℝ)
 include hD hφs hφsupp hsm hrec hFf hΦ hgoodN hY0 hYval in
 /-- **The weak identity of the kernel system** at one component and one time. -/
 theorem weak_clause (hNae : ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)), s ∉ N)
-    (i : CompIn G.comps) (t : ℝ) (ht : t ∈ Set.Icc tp tf) (φ : TorusHk 1 (hr i.1.root)) :
+    (i : CompIn G.comps) (t : ℝ) (ht : t ∈ Set.Icc tp tf) (φ : TorusHk 1 (hr i.val.root)) :
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ m) tp t (streamVel (D.Φ m))
       ((truncateTorusHk (hK i) (uK i t)).toFunction.jet (valueIndex2 k))
       ((truncateTorusHk (hK i) (uK i tp)).toFunction.jet (valueIndex2 k))
@@ -511,15 +511,15 @@ realization of the fine tail, square integrable in time (the plain-to-kernel ste
 the residual clause at the order `0` with the bill `C·𝔅·A_in`, `𝔅 = succBill`. -/
 def FrameResidualBoundAt (c₀ cr c σ₀ : ℝ) (Lc Lf Acl : ℕ) (θ₁ θ₂ Ain C : ℝ) : Prop :=
   ∃ (K : CompIn F.G.comps → ℕ) (hK : ∀ v, 0 ≤ K v)
-    (uK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (Ff : ∀ v : CompIn F.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (uK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (Ff : ∀ v : CompIn F.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Xr : ℝ),
     IsStageRecon F.G F.m 0 (F.G.mass law) F.tp F.tf (rhoStar D c₀ F.m)
       (menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep) Xr K hK uK wK RK qK ∧
-    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) 0
+    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) 0
       (Set.Icc F.tp F.tf)
       (fineFluxF F.P F.seedK F.freshK F.φ₀ F.G
         (menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep)) Ff ∧
@@ -877,20 +877,20 @@ def PlainToKernelStatementR : Prop :=
     IsStageInvariant law P seedK freshK φ₀ hφ₀ Mnat kI tA tB S θK G → G.level = m →
     D.kap G.level = D.κ m → k ≤ kI.Ks →
     ∀ (π : CompIn G.comps → ℝ) (tp tf rs Xr : ℝ), tA ≤ tp → tf ≤ tB →
-    ∀ (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (K : CompIn G.comps → ℕ)
+    ∀ (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (K : CompIn G.comps → ℕ)
       (hK : ∀ v, k ≤ K v)
-      (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-      (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-      (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-      (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)),
+      (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+      (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+      (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+      (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)),
       (∀ v, ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) (fun x => uh t x v) ∧
         IsZ2Periodic (fun x => uh t x v)) →
       IsStageRecon G m k π tp tf rs uh Xr K hK uK wK RK qK →
-    ∀ (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))),
-      IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (Set.Icc tp tf)
+    ∀ (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))),
+      IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (Set.Icc tp tf)
         (fineFluxF P seedK freshK φ₀ G uh) Ff →
       (∀ v, MemLp (Ff v) 2 (volume.restrict (Set.Icc tp tf))) →
-    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root),
+    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root),
       G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) k tp tf
         (fun v => truncateTorusHk (hK v) (uK v tp))
         (fun v t => truncateTorusHk (hK v) (RK v t) + Ff v t)
@@ -939,7 +939,7 @@ theorem kernelWeak_of_empty {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i j α, CompleteSpace (G i j α)]
     (ν t₀ t₁ : ℝ) (htf : ¬ t₀ ≤ t₁) (v : ℝ → Vec 2 → Vec 2) (k D : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -1019,12 +1019,12 @@ end Carrier
 section PlainClauses
 
 variable {G : GenStage D hr Dm b j₀} {m k : ℕ} {π : CompIn G.comps → ℝ}
-  {tp tf rs Xr : ℝ} {uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root}
+  {tp tf rs Xr : ℝ} {uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root}
   {K : CompIn G.comps → ℕ} {hK : ∀ v, k ≤ K v}
-  {uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)}
-  {wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root)}
-  {RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-  {qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)}
+  {uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)}
+  {wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root)}
+  {RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+  {qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)}
 
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
   MeasurableSpace (hr r)] in
@@ -1073,12 +1073,12 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem regSolution_of_clauses (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (m k : ℕ)
     (tp tf : ℝ) (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (c1 : ∀ i, ContinuousOn (fun t => truncateTorusHk (hK i) (uK i t)) (Set.Icc tp tf))
     (c2 : ∀ i, MemLp (fun t => truncateTorusHk (Nat.succ_le_succ (hK i)) (wK i t)) 2
       (volume.restrict (Set.Icc tp tf)))
@@ -1089,9 +1089,9 @@ theorem regSolution_of_clauses (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (c6 : ∀ i j (α : G.fam.Γ i j), ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)),
       (Y i j α s).val (valueIndex2 (k + Dm - 1)) =
         G.sysS P seedK freshK φ₀ hφ₀ i j α s
-          ((ContinuousLinearMap.id ℝ (hr j.1.root)).compLp
+          ((ContinuousLinearMap.id ℝ (hr j.val.root)).compLp
             ((truncateTorusHk (Nat.succ_le_succ (hK j)) (wK j s)).val (valueIndex2 (k + 1)))))
-    (c7 : ∀ i, ∀ t ∈ Set.Icc tp tf, ∀ φ : TorusHk 1 (hr i.1.root),
+    (c7 : ∀ i, ∀ t ∈ Set.Icc tp tf, ∀ φ : TorusHk 1 (hr i.val.root),
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ m) tp t (streamVel (D.Φ m))
       ((truncateTorusHk (hK i) (uK i t)).toFunction.jet (valueIndex2 k))
       ((truncateTorusHk (hK i) (uK i tp)).toFunction.jet (valueIndex2 k))
@@ -1117,19 +1117,19 @@ theorem plain_to_kernel_main (G : GenStage D hr Dm b j₀) (hD : 2 ≤ Dm) (P : 
     (m k : ℕ) (π : CompIn G.comps → ℝ) (tp tf rs Xr : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hreg : ∀ v u (γ : G.fam.Γ v u), IsSpatialRegularizerTorus 1 k Dm tp tf c
       (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ))
-    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (K : CompIn G.comps → ℕ)
+    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (K : CompIn G.comps → ℕ)
     (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
     (hsm : ∀ v, ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((Dm - 1 : ℕ) : ℕ∞) (fun x => uh t x v) ∧
       IsZ2Periodic (fun x => uh t x v))
     (hrec : IsStageRecon G m k π tp tf rs uh Xr K hK uK wK RK qK)
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (hFf : IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (Set.Icc tp tf)
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (hFf : IsFluxRealization (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (Set.Icc tp tf)
       (fineFluxF P seedK freshK φ₀ G uh) Ff) :
-    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root),
+    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root),
       G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) k tp tf
         (fun v => truncateTorusHk (hK v) (uK v tp))
         (fun v t => truncateTorusHk (hK v) (RK v t) + Ff v t)
@@ -1146,7 +1146,7 @@ theorem plain_to_kernel_main (G : GenStage D hr Dm b j₀) (hD : 2 ≤ Dm) (P : 
       W' u s = truncateTorusHk (Nat.succ_le_succ (hK u)) (wK u s) := fun u => by
     filter_upwards [hNae] with s hs
     exact kerCarrier_of_notMem hK wK N u hs
-  have hW'mem := kerCarrier_memLp (ι := CompIn G.comps) (h := fun v => hr v.1.root) hK wK N
+  have hW'mem := kerCarrier_memLp (ι := CompIn G.comps) (h := fun v => hr v.val.root) hK wK N
     (Set.Icc tp tf) hNae hmem
   have hY0 : ∀ s ∈ N, ∀ v u (γ : G.fam.Γ v u),
       kerInput G P seedK freshK φ₀ hφ₀ k hD tp tf htf c hreg W' v u γ s = 0 := fun s hs v u γ => by
@@ -1177,12 +1177,12 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem plain_to_kernel_empty (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (m k : ℕ)
     (tp tf : ℝ) (htf : ¬ tp ≤ tf) (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) :
-    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root),
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) :
+    ∃ yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root),
       G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) k tp tf
         (fun v => truncateTorusHk (hK v) (uK v tp))
         (fun v t => truncateTorusHk (hK v) (RK v t) + Ff v t)

@@ -382,13 +382,13 @@ private theorem addY_numerator_bound
         ring
       refine Valuation.map_add_le _ (Valuation.map_add_le _ ?_ ?_) ?_
       · rw [map_pow]
-        exact le_trans (pow_le_one' hx₁ 3)
+        exact le_trans (pow_le_one hx₁ 3)
           (le_of_lt (by rw [← WithZero.exp_zero]; exact WithZero.exp_lt_exp.mpr (by omega)))
       · rw [Valuation.map_neg, map_mul, map_mul, map_pow]
         calc valuation K (maximalIdeal R) (3 : K)
               * (valuation K (maximalIdeal R) x₁ ^ 2 * valuation K (maximalIdeal R) x₂)
             ≤ 1 * (1 * WithZero.exp (2 * (s : ℤ))) :=
-              mul_le_mul' h3le (mul_le_mul' (pow_le_one' hx₁ 2) (le_of_eq hvx₂))
+              mul_le_mul' h3le (mul_le_mul' (pow_le_one hx₁ 2) (le_of_eq hvx₂))
           _ = WithZero.exp (2 * (s : ℤ)) := by rw [one_mul, one_mul]
           _ ≤ WithZero.exp (4 * (s : ℤ)) := WithZero.exp_le_exp.mpr (by omega)
       · rw [map_mul, map_mul]

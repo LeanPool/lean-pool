@@ -65,7 +65,7 @@ theorem isClosed_old_trace_of_eventually_disjoint {F : Set X} {k : ℕ}
     IsClosed {z : {z | D.height hx hj z < k} | z.val ∈ D.old '' F} := by
   rw [← isOpen_compl_iff]
   have h := (D.isOpen_height_sdiff_old_image hx hj hcompl hpiece havoid).preimage
-    (continuous_subtype_val : Continuous (Subtype.val : {z | D.height hx hj z < k} → D.Model))
+    (continuous_subtypeVal : Continuous (Subtype.val : {z | D.height hx hj z < k} → D.Model))
   convert h using 1
   ext z
   simp only [mem_compl_iff, mem_ofPred_eq, mem_preimage]
@@ -78,6 +78,6 @@ theorem isClopen_old_trace_of_eventually_disjoint {F : Set X} {k : ℕ}
     (havoid : ∀ j, hj j < k → ∃ m, ∀ n, m ≤ n → Disjoint F (D.piece (j, n))) :
     IsClopen {z : {z | D.height hx hj z < k} | z.val ∈ D.old '' F} :=
   ⟨D.isClosed_old_trace_of_eventually_disjoint hx hj hcompl hpiece havoid,
-    (D.isOpenEmbedding_old.isOpenMap _ hFo).preimage continuous_subtype_val⟩
+    (D.isOpenEmbedding_old.isOpenMap _ hFo).preimage continuous_subtypeVal⟩
 
 end TopologyByExample.DiscreteCompactExtension.Data

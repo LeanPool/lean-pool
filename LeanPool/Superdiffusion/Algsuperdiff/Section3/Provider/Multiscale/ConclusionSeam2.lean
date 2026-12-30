@@ -181,7 +181,9 @@ theorem sum_cubeMassRatio_mul_cubeAverage_le_streamIncrementLpMass {p : ℝ}
   have hmass : streamIncrementLpMass p m n1 n2 omega
       = (((3 : ℝ) ^ d) ^ j)⁻¹ * ∑ R ∈ descendantsAtDepth (originCube d m) j, F R := by
     rw [streamIncrementLpMass_eq_descendantsAverage hp m n1 n2 j omega,
-      descendantsAverage, hcard]
+      descendantsAverage]
+    dsimp only
+    rw [hcard]
   have hleft : ∑ Q ∈ S, cubeMassRatio (originCube d m) Q * F Q
       = (((3 : ℝ) ^ d) ^ j)⁻¹ * ∑ Q ∈ S, F Q := by
     rw [Finset.mul_sum]

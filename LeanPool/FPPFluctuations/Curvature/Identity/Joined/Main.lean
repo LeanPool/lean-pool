@@ -104,6 +104,73 @@ private theorem joined_cut_parameters {L : ℕ} {i₀ i j R : ℤ}
   have hw : ((b : ℝ) - a) * L ≤ 3 * l := by rw [← hlag]; linarith
   exact ⟨hai, hbj, ha, hb, hab, hlag, hl, hw⟩
 
+private theorem joined_error_bounds {A s r l p γ Q M η R C : ℝ}
+    (hA : 1 ≤ A) (hs : 0 < s) (hr : 0 < r) (hl : 0 < l) (hp : 0 ≤ p) (hγ : 0 ≤ γ)
+    (hQ : 0 ≤ Q) (hCM : M + η + R ≤ C) (hCp : 2 * p ≤ C) (hC : 0 ≤ C) :
+    let X := chiRatio s r * (1 + s / l)
+    let E := A ^ (2 * p) * X ^ γ * Q
+    Q ≤ E ∧ (M + η + R) * E ≤ C * A ^ C * chiRatio s r ^ γ * (1 + s / l) ^ γ * Q := by
+  intro X E
+  have hχ := joined_one_le_chiRatio hs hr
+  have hsplit : 1 ≤ 1 + s / l := le_add_of_nonneg_right (div_nonneg hs.le hl.le)
+  have hX : 1 ≤ X := one_le_mul_of_one_le_of_one_le hχ hsplit
+  have hE := one_le_mul_of_one_le_of_one_le (Real.one_le_rpow hA (by positivity : 0 ≤ 2 * p))
+    (Real.one_le_rpow hX hγ)
+  refine ⟨by simpa only [one_mul] using mul_le_mul_of_nonneg_right hE hQ, ?_⟩
+  unfold E X
+  rw [Real.mul_rpow (zero_le_one.trans hχ) (zero_le_one.trans hsplit)]
+  calc
+    _ = ((M + η + R) * A ^ (2 * p)) * (chiRatio s r ^ γ * (1 + s / l) ^ γ * Q) := by ring
+    _ ≤ (C * A ^ C) * (chiRatio s r ^ γ * (1 + s / l) ^ γ * Q) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul hCM (Real.rpow_le_rpow_of_exponent_le hA hCp)
+          (Real.rpow_nonneg (zero_le_one.trans hA) _) hC)
+        (mul_nonneg (mul_nonneg (Real.rpow_nonneg (zero_le_one.trans hχ) _)
+          (Real.rpow_nonneg (zero_le_one.trans hsplit) _)) hQ)
+    _ = _ := by ring
+
+private theorem joined_large_scale {c u : ℝ} (hu : 0 < u) {k₀ k : ℕ} (hk : k₀ ≤ k)
+    (hk₀ : max 1 (max (2 / u) (c⁻¹ ^ (4 : ℕ))) < (k₀ : ℝ)) :
+    let L : ℕ := k ^ 19
+    1 ≤ (L : ℝ) ∧ 1 ≤ u / 2 * L ∧ c⁻¹ ^ (4 : ℕ) ≤ (L : ℝ) := by
+  intro L
+  have hk' : (k₀ : ℝ) ≤ k := by exact_mod_cast hk
+  have hsmall := hk₀.le.trans hk'
+  have hk₁ : (1 : ℝ) ≤ k := (le_max_left ..).trans hsmall
+  have hLk : (k : ℝ) ≤ L := by
+    simpa only [L, Nat.cast_pow] using le_self_pow₀ hk₁ (by decide : 19 ≠ 0)
+  have hmax := hsmall.trans hLk
+  have hround : 2 / u ≤ (L : ℝ) := (le_max_left ..).trans ((le_max_right ..).trans hmax)
+  exact ⟨hk₁.trans hLk, by linarith only [(div_le_iff₀ hu).mp hround],
+    (le_max_right ..).trans ((le_max_right ..).trans hmax)⟩
+
+private theorem joined_rounding_budget {V G c p M η : ℝ}
+    (hV : 0 ≤ V) (hG : 0 < G) (hc : 0 < c) (hp : 0 ≤ p) :
+    let R₀ := 4 * V * (G / c) *
+      (4 + 2 * ((2 : ℝ) ^ (1 / 10 : ℝ) / ((2 : ℝ) ^ (1 / 10 : ℝ) - 1)))
+    let C := 1 + max (2 * p) (M + η + R₀)
+    0 ≤ R₀ ∧ 0 < C ∧ 2 * p ≤ C ∧ M + η + R₀ ≤ C := by
+  intro R₀ C
+  have hh : 0 < (2 : ℝ) ^ (1 / 10 : ℝ) - 1 :=
+    sub_pos.mpr (Real.one_lt_rpow (by norm_num) (by norm_num))
+  have hR₀ : 0 ≤ R₀ := by dsimp [R₀]; positivity
+  have hCp : 2 * p ≤ max (2 * p) (M + η + R₀) := le_max_left ..
+  have hCM : M + η + R₀ ≤ max (2 * p) (M + η + R₀) := le_max_right ..
+  exact ⟨hR₀, by dsimp [C]; linarith, by dsimp [C]; linarith, by dsimp [C]; linarith⟩
+
+private theorem joined_lower_linear_budget {lin Y T Q θ : ℝ}
+    (hlin : 0 < lin) (hQ : 0 < Q) (hT : 0 ≤ T) (hθ : θ ≤ 1)
+    (hdisp : Y ≤ T * Q ^ 2) :
+    (lin / 2) * Y / Q + θ * lin / 2 * T * Q ≤ lin * T * Q := by
+  have hlin' : (lin / 2) * Y / Q ≤ (lin / 2) * T * Q := by
+    apply (div_le_iff₀ hQ).mpr
+    simpa only [pow_two, mul_assoc] using
+      mul_le_mul_of_nonneg_left hdisp (by positivity : 0 ≤ lin / 2)
+  have hη : θ * lin / 2 ≤ lin / 2 := by
+    linarith only [mul_le_mul_of_nonneg_right hθ hlin.le]
+  have hη' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hη hT) hQ.le
+  linarith only [hlin', hη']
+
 /-- (CG-JOINED) **Lemma l:joined** (pl:3605–3641), deterministic on `Z_r ≤ Z`,
 conditional on the scale growth and profile bounds. -/
 theorem joinedTests_of_shellZ_le_of_inputs
@@ -162,19 +229,12 @@ theorem joinedTests_of_shellZ_le_of_inputs
   obtain ⟨d, M, hd, hd₁, hM, hbudget⟩ := joined_sum_error_budget μ hc hp hγ hγ' hη
   refine ⟨d, hd, ?_⟩
   intro lam hlam hld
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let R₀ := 4 * V * (G / c) *
     (4 + 2 * ((2 : ℝ) ^ (1 / 10 : ℝ) / ((2 : ℝ) ^ (1 / 10 : ℝ) - 1)))
-  have hR₀ : 0 ≤ R₀ := by
-    have hh : 0 < (2 : ℝ) ^ (1 / 10 : ℝ) - 1 := sub_pos.mpr (Real.one_lt_rpow (by norm_num) (by
-    norm_num))
-    dsimp [R₀]
-    positivity
   let C := 1 + max (2 * p) (M + η + R₀)
-  have hC : 0 < C := by dsimp [C]; have := le_max_left (2 * p) (M + η + R₀); linarith
-  have hCp : 2 * p ≤ C := by dsimp [C]; linarith only [le_max_left (2 * p) (M + η + R₀)]
-  have hCM : M + η + R₀ ≤ C := by dsimp [C]; linarith only [le_max_right (2 * p) (M + η + R₀)]
+  obtain ⟨hR₀, hC, hCp, hCM⟩ := joined_rounding_budget (M := M) (η := η) hV hG hc hp.le
   obtain ⟨k₀, hk₀⟩ := exists_nat_gt (max 1 (max (2 / uStar) (c⁻¹ ^ (4 : ℕ))))
   refine ⟨lin / 2, C, by positivity, hC, k₀, ?_⟩
   intro k hk t ht i₀ y₀ ω r Z hLr hrN hZ hz s hLs hsN
@@ -191,23 +251,12 @@ theorem joinedTests_of_shellZ_le_of_inputs
   change r ≤ N at hrN
   change s ≤ N at hsN
   change shellZ μ t h L N c₁ uStar ε p lam i₀ r ω ≤ ENNReal.ofReal Z at hz
-  have hk' : (k₀ : ℝ) ≤ k := by exact_mod_cast hk
-  have hsmall : max 1 (max (2 / uStar) (c⁻¹ ^ (4 : ℕ))) ≤ (k : ℝ) := hk₀.le.trans hk'
-  have hk₁ : (1 : ℝ) ≤ k := (le_max_left ..).trans hsmall
-  have hLk : (k : ℝ) ≤ L := hkL ▸ le_self_pow₀ hk₁ (by decide : 19 ≠ 0)
-  have hL : (1 : ℝ) ≤ L := hk₁.trans hLk
+  obtain ⟨hL, hround, hcL⟩ := joined_large_scale hu hk hk₀
   have hL₁ : 1 ≤ L := by exact_mod_cast hL
   have hL₀ : (0 : ℝ) < L := by linarith
   have hs := hL₀.trans_le hLs
   have hr := hL₀.trans_le hLr
-  have hround : 1 ≤ uStar / 2 * L := by
-    have hh : 2 / uStar ≤ (L : ℝ) :=
-      (le_max_left ..).trans ((le_max_right ..).trans (hsmall.trans hLk))
-    have hh' := (div_le_iff₀ hu).mp hh
-    linarith only [hh']
-  have hWs := joined_scaleW_lower hc
-    ((le_max_right ..).trans ((le_max_right ..).trans (hsmall.trans (hLk.trans hLs))))
-    (hg t ht s s (hL.trans hLs) le_rfl).2.2
+  have hWs := joined_scaleW_lower hc (hcL.trans hLs) (hg t ht s s (hL.trans hLs) le_rfl).2.2
   have hR : R ≤ (2 : ℤ) ^ J := joined_floor_le_shell_extent hL₀ hLs hsN
   have hg' := hg t ht
   have hTests (I : ℤ × ℤ) (hI : I ∈ shellIntervals J) :=
@@ -220,30 +269,12 @@ theorem joinedTests_of_shellZ_le_of_inputs
   have hA (x y : Vertex 1) : 1 ≤ A x y :=
     joined_one_le_error_base μ t h L N c₁ uStar ε p lam i₀ ω hL₀ hLr hrN hlam.le
       (hld.trans hd₁) hZ hz x y
-  have hX (l : ℝ) (hl : 0 < l) : 1 ≤ X l :=
-    one_le_mul_of_one_le_of_one_le (joined_one_le_chiRatio hs hr)
-      (le_add_of_nonneg_right (div_nonneg hs.le hl.le))
   have hQ (l : ℝ) : 0 ≤ Q l := Real.sSup_nonneg fun _ hx => hx.1.le
-  have hE (l : ℝ) (hl : 0 < l) (x y : Vertex 1) : Q l ≤ E l x y := by
-    have hh := one_le_mul_of_one_le_of_one_le (Real.one_le_rpow (hA x y) (by positivity : 0 ≤ 2 *
-    p))
-      (Real.one_le_rpow (hX l hl) hγ.le)
-    simpa only [one_mul] using mul_le_mul_of_nonneg_right hh (hQ l)
-  have hErr (l : ℝ) (hl : 0 < l) (x y : Vertex 1) :
-      (M + η + R₀) * E l x y ≤ Err l x y := by
-    unfold E Err X
-    rw [Real.mul_rpow (zero_le_one.trans (joined_one_le_chiRatio hs hr))
-      (show 0 ≤ 1 + s / l by positivity)]
-    calc
-      _ = ((M + η + R₀) * A x y ^ (2 * p)) *
-          (chiRatio s r ^ γ * (1 + s / l) ^ γ * Q l) := by ring
-      _ ≤ (C * A x y ^ C) * (chiRatio s r ^ γ * (1 + s / l) ^ γ * Q l) := by
-        have hχ := zero_le_one.trans (joined_one_le_chiRatio hs hr)
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul hCM (Real.rpow_le_rpow_of_exponent_le (hA x y) hCp)
-            (Real.rpow_nonneg (zero_le_one.trans (hA x y)) _) hC.le)
-          (mul_nonneg (mul_nonneg (Real.rpow_nonneg hχ _) (by positivity)) (hQ l))
-      _ = _ := by ring
+  have herrors (l : ℝ) (hl : 0 < l) (x y : Vertex 1) :
+      Q l ≤ E l x y ∧ (M + η + R₀) * E l x y ≤ Err l x y :=
+    joined_error_bounds (hA x y) hs hr hl hp.le hγ.le (hQ l) hCM hCp hC.le
+  have hE (l : ℝ) (hl : 0 < l) (x y : Vertex 1) := (herrors l hl x y).1
+  have hErr (l : ℝ) (hl : 0 < l) (x y : Vertex 1) := (herrors l hl x y).2
   have hlocalBudget {a b : ℤ} {l T : ℝ} {x y : Vertex 1}
       (hl : (L : ℝ) ≤ l) (hls : l ≤ 2 * s) (ha : -R ≤ a) (hb : b ≤ R)
       (hw : ((b : ℝ) - a) * L ≤ 3 * l) (hT : 0 ≤ T) (u v : (ℤ × ℤ) → Vertex 1)
@@ -266,18 +297,13 @@ theorem joinedTests_of_shellZ_le_of_inputs
     have hbudget' := hlocalBudget hl hls ha hb hw hT u v hf
     have hQ₀ : 0 < Q l := (mul_pos hc (Real.rpow_pos_of_pos hl₀ _)).trans_le
       (hg' l l (hL.trans hl) le_rfl).2.2
-    have hlin' : (lin / 2) * |lineOffset t 0 (y - x)| / Q l ≤ (lin / 2) * T * Q l := by
-      apply (div_le_iff₀ hQ₀).mpr
-      simpa only [Q, scaleW, pow_two, mul_assoc] using
-        mul_le_mul_of_nonneg_left hdisp (by positivity : 0 ≤ lin / 2)
-    have hη' : η ≤ lin / 2 := by
-      dsimp [η]
-      nlinarith only [mul_le_mul_of_nonneg_right hθ₁.le hlin.le]
-    have hsmall' := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hη' hT) (hQ l)
+    have hlinear := joined_lower_linear_budget (θ := θ) hlin hQ₀ hT hθ₁.le
+      (by simpa only [Q, scaleW] using hdisp)
     have hlarge := (mul_le_mul_of_nonneg_right
       (show M ≤ M + η + R₀ by linarith) ((hQ l).trans (hE l hl₀ x y))).trans (hErr l hl₀ x y)
     change lin * T * Q l - _ ≤ _ at hcost
-    linarith only [hlin', hsmall', hlarge, hcost, hbudget']
+    dsimp only [η] at hbudget'
+    linarith only [hlinear, hlarge, hcost, hbudget']
   · intro i j hi hij hj hjl y w
     let a := i - i₀
     let b := j - i₀

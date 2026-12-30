@@ -57,7 +57,7 @@ theorem exists_canonical_ordinary_geodesic_event
             Tendsto
               (fun n : ℕ =>
                 (((π n).1 : ℝ) / (n : ℝ), ((π n).2 : ℝ) / (n : ℝ)))
-              atTop (𝓝 (quadrantInclusion ζ.1))) := by
+              atTop (𝓝 (quadrantInclusion ζ.val))) := by
   classical
   -- Identify the given shape as the expected-rate shape.
   have hExpected :=
@@ -112,20 +112,20 @@ theorem exists_canonical_ordinary_geodesic_event
       · simpa [quadrantInclusion] using (hAll η hη).symm
     · rcases hInteriorCluster η hη with ⟨ηI, hCoords, hFace⟩
       let ζI : {q : Quadrant // q ∈ closedUnitDirections} :=
-        ⟨ξ.1, ξ.2.2.2⟩
+        ⟨ξ.val, ξ.property.2.2⟩
       have hζI : ζI = ζ' := Subtype.ext hξ
       have hSupportFacesUnion : ηI ∈ supportFacesUnion g
           (oneSidedSupportTilt μ g hShape ξ false)
           (oneSidedSupportTilt μ g hShape ξ true) := by
         simpa only [hLeftEq, hRightEq] using hFace
-      have hηIDir : ηI.1 ∈ directionSupportFaces μ g hShape ζI := by
-        have hInterior : 0 < ζI.1.1 ∧ 0 < ζI.1.2 := by
-          exact ⟨ξ.2.1, ξ.2.2.1⟩
+      have hηIDir : ηI.val ∈ directionSupportFaces μ g hShape ζI := by
+        have hInterior : 0 < ζI.val.1 ∧ 0 < ζI.val.2 := by
+          exact ⟨ξ.property.1, ξ.property.2.1⟩
         simp only [directionSupportFaces, dite_eq_left hInterior]
         exact ⟨ηI, hSupportFacesUnion, rfl⟩
-      have hηDir : ηI.1 ∈ directionSupportFaces μ g hShape ζ' := by
+      have hηDir : ηI.val ∈ directionSupportFaces μ g hShape ζ' := by
         simpa only [hζI] using hηIDir
-      refine ⟨ηI.1, hηDir, ?_⟩
+      refine ⟨ηI.val, hηDir, ?_⟩
       simpa [quadrantInclusion] using hCoords
   refine ⟨E, hEMeas, hEprob, hEinv, hOrdinary, ?_⟩
   intro hStrict ω hω x π hπ

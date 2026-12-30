@@ -287,7 +287,7 @@ private theorem ModularCurve.finrank_adjoin_jqN_prime_of_not_mem
         apply iota_injective (K := K) p
         change ι f = coeffEmb K (qExpand ℚ p (jqN p))
         rw [hf, iota_jqN]
-      exact hpF (this ▸ f.2)
+      exact hpF (this ▸ f.property)
   have hmin : P = minpoly F (jqN p) := minpoly.eq_of_irreducible_of_monic hirr hProot hPmonic
   rw [IntermediateField.adjoin.finrank hα, ← hmin, hPdeg]
 

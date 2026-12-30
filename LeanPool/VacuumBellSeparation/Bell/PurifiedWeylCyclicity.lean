@@ -44,7 +44,7 @@ theorem amplifiedWeyl_closedOrbit_invariant (ι : Type*)
           hilbertAmplification ι (multiOscillatorWeyl (z + w)) v := by
     apply lp.ext
     funext i
-    simpa only [hilbertAmplification_apply, smul_apply, lp.coeFn_smul, Pi.smul_apply,
+    simpa only [hilbertAmplification_apply, smul_apply, FunLike.coe_smul, Pi.smul_apply,
       mul_apply_eq_comp] using
         congrArg (fun A : MultiModeOscillatorSpace n →L[ℂ] MultiModeOscillatorSpace n => A (v i))
           (multiOscillatorWeyl_mul z w)

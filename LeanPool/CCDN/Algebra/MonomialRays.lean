@@ -70,7 +70,7 @@ private theorem standard_square_le_filtered {K σ : Type*} [Field K] [Finite σ]
     have hval := congrArg Subtype.val h
     have h1 := congrArg (fun a : σ →₀ ℕ => a i) hval
     have h2 := congrArg (fun a : σ →₀ ℕ => a j) hval
-    simp only [f, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+    simp only [f, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same,
       Finsupp.single_eq_of_ne hij, Finsupp.single_eq_of_ne hij.symm, add_zero, zero_add] at h1 h2
     exact Prod.ext (Fin.ext h1) (Fin.ext h2)
   have hc := Nat.card_le_card_of_injective f hinj

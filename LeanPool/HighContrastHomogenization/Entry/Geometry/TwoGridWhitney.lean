@@ -68,25 +68,25 @@ theorem hasSum_maximalAdaptedCell_row_volumes [NeZero d]
     {q : Mat d} (hq : IsUnit q) {W : Set (Vec d)} (hW : volume W ≠ ⊤) (n : ℤ)
     (hfin : ∀ r : ℤ, r ≤ n → (maximalAdaptedCellCenters W q n r).Finite) :
     HasSum (fun r : {r : ℤ // r ≤ n} =>
-      ∑ _z ∈ (hfin r.1 r.2).toFinset, (volume (adaptedCell q r.1)).toReal)
+      ∑ _z ∈ (hfin r.val r.property).toFinset, (volume (adaptedCell q r.val)).toReal)
       (volume (⋃ p ∈ {p : ℤ × (Fin d → ℤ) | IsMaximalAdaptedCellIn W q n p.1 p.2},
         adaptedCellAtCenter q p.1 p.2)).toReal := by
   let B (r : {r : ℤ // r ≤ n}) :=
-    ⋃ w ∈ maximalAdaptedCellIndices W q n r.1, adaptedCellAtCenter q r.1 w
+    ⋃ w ∈ maximalAdaptedCellIndices W q n r.val, adaptedCellAtCenter q r.val w
   have hBsub (r : {r : ℤ // r ≤ n}) : B r ⊆ W := by
     rintro x hx
     obtain ⟨w, hw, hxw⟩ := Set.mem_iUnion₂.mp hx
     exact hw.1.2 hxw
   have hBmeas (r : {r : ℤ // r ≤ n}) : MeasurableSet (B r) :=
     (isOpen_iUnion fun w => isOpen_iUnion fun _ =>
-      isOpen_adaptedCellTranslate hq r.1 (adaptedCellCenter q r.1 w)).measurableSet
+      isOpen_adaptedCellTranslate hq r.val (adaptedCellCenter q r.val w)).measurableSet
   have hBdis : Pairwise (fun r s => Disjoint (B r) (B s)) := by
     intro r s hrs
     refine Set.disjoint_left.mpr ?_
     intro x hxr hxs
     obtain ⟨w, hw, hxw⟩ := Set.mem_iUnion₂.mp hxr
     obtain ⟨v, hv, hxv⟩ := Set.mem_iUnion₂.mp hxs
-    have hpne : (r.1, w) ≠ (s.1, v) := by
+    have hpne : (r.val, w) ≠ (s.val, v) := by
       intro h
       exact hrs (Subtype.ext (congrArg Prod.fst h))
     exact Set.disjoint_left.mp (IsMaximalAdaptedCellIn.disjoint hq hw hv hpne) hxw hxv
@@ -98,7 +98,7 @@ theorem hasSum_maximalAdaptedCell_row_volumes [NeZero d]
     · intro hx
       obtain ⟨r, hxr⟩ := Set.mem_iUnion.mp hx
       obtain ⟨w, hw, hxw⟩ := Set.mem_iUnion₂.mp hxr
-      exact Set.mem_iUnion₂.mpr ⟨(r.1, w), hw, hxw⟩
+      exact Set.mem_iUnion₂.mpr ⟨(r.val, w), hw, hxw⟩
     · intro hx
       obtain ⟨p, hp, hxp⟩ := Set.mem_iUnion₂.mp hx
       exact Set.mem_iUnion.mpr ⟨⟨p.1, hp.1.1⟩,
@@ -111,8 +111,8 @@ theorem hasSum_maximalAdaptedCell_row_volumes [NeZero d]
   rw [← ENNReal.tsum_toReal_eq (fun r =>
     ne_top_of_le_ne_top hW (measure_mono (hBsub r))), ← hvolume, hUnion] at hsum
   have hrow (r : {r : ℤ // r ≤ n}) : (volume (B r)).toReal =
-      ∑ _z ∈ (hfin r.1 r.2).toFinset, (volume (adaptedCell q r.1)).toReal :=
-    volume_maximalAdaptedCell_row_toReal hq W n r.1 (hfin r.1 r.2)
+      ∑ _z ∈ (hfin r.val r.property).toFinset, (volume (adaptedCell q r.val)).toReal :=
+    volume_maximalAdaptedCell_row_toReal hq W n r.val (hfin r.val r.property)
   simp_rw [hrow] at hsum
   exact hsum
 
@@ -123,8 +123,8 @@ theorem hasSum_maximalAdaptedCell_relVolumes [NeZero d]
     (hW0 : volume W ≠ 0) (hW : volume W ≠ ⊤) (n : ℤ)
     (hfin : ∀ r : ℤ, r ≤ n → (maximalAdaptedCellCenters W q n r).Finite) :
     HasSum (fun r : {r : ℤ // r ≤ n} =>
-      ∑ _z ∈ (hfin r.1 r.2).toFinset,
-        (volume (adaptedCell q r.1)).toReal / (volume W).toReal) 1 := by
+      ∑ _z ∈ (hfin r.val r.property).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) 1 := by
   have hmass := (hasSum_maximalAdaptedCell_row_volumes hq hW n hfin).div_const
     (volume W).toReal
   have hUnion : volume (⋃ p ∈ {p : ℤ × (Fin d → ℤ) |
@@ -174,8 +174,8 @@ theorem two_grid_whitney_part_one (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ) (hK₀ :
         (∀ (r : ℤ) (hr : r < j - ℓ), ((hfin r hr.le).toFinset.card : ℝ) ≤
           C * (3 : ℝ) ^ (((d : ℝ) - 1) * ((j : ℝ) - (r : ℝ)))) ∧
         (∑' r : {r : ℤ // r ≤ j - ℓ},
-          ∑ _z ∈ (hfin r.1 r.2).toFinset,
-            (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1 ∧
+          ∑ _z ∈ (hfin r.val r.property).toFinset,
+            (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1 ∧
         (∀ (r : ℤ) (hr : r < j - ℓ),
           ∑ _z ∈ (hfin r hr.le).toFinset,
             (volume (adaptedCell q r)).toReal / (volume W).toReal ≤

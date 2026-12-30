@@ -42,14 +42,14 @@ structure Proposition31FiniteClaims (q : PrimePowerIndex) (k : ℕ) : Prop where
     Nat.card ((Proposition31Graph (PrimePowerField q) k).neighborSet P) =
       proposition31PrimePowerDegree k q
   /-- Equation (6), before taking natural-number division. -/
-  order_mul : proposition31PrimePowerOrder k q * (q.1 + 1) ^ k =
-    qFactorial q.1 (2 * k + 1)
+  order_mul : proposition31PrimePowerOrder k q * (q.val + 1) ^ k =
+    qFactorial q.val (2 * k + 1)
   /-- Equation (6), in the displayed natural-division form. -/
   order_eq : proposition31PrimePowerOrder k q =
-    qFactorial q.1 (2 * k + 1) / (q.1 + 1) ^ k
+    qFactorial q.val (2 * k + 1) / (q.val + 1) ^ k
   /-- Equation (7), with the actual degree on the left. -/
   degree_le_cap :
-    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.1 k
+    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.val k
   /-- Equation (8), as equality of extended diameters. -/
   ediam_eq :
     (Proposition31Graph (PrimePowerField q) k).ediam = (k : ℕ∞)
@@ -79,7 +79,7 @@ theorem proposition_3_1 (k : ℕ) (hk : 0 < k) :
     Tendsto
       (fun q : PrimePowerIndex ↦
         (proposition31PrimePowerDegree k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ))
+          (proposition31DegreeCap q.val k : ℝ))
       atTop (nhds 1) ∧
     Tendsto
       (fun q : PrimePowerIndex ↦
@@ -103,7 +103,7 @@ theorem proposition31_order_div_cap_pow_tendsto_one_from_proposition_3_1
     Tendsto
       (fun q : PrimePowerIndex ↦
         (proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ) ^ k)
+          (proposition31DegreeCap q.val k : ℝ) ^ k)
       atTop (nhds 1) := by
   have hP31 := proposition_3_1 k hk
   have hdegree := hP31.2.1
@@ -114,16 +114,16 @@ theorem proposition31_order_div_cap_pow_tendsto_one_from_proposition_3_1
           (proposition31PrimePowerOrder k q : ℝ) /
               (proposition31PrimePowerDegree k q : ℝ) ^ k *
             ((proposition31PrimePowerDegree k q : ℝ) /
-              (proposition31DegreeCap q.1 k : ℝ)) ^ k)
+              (proposition31DegreeCap q.val k : ℝ)) ^ k)
         atTop (nhds 1) := by
     simpa only [one_pow, one_mul] using horder.mul (hdegree.pow k)
   have hdegreePos : ∀ᶠ q : PrimePowerIndex in atTop,
       0 < (proposition31PrimePowerDegree k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) :=
+        (proposition31DegreeCap q.val k : ℝ) :=
     hdegree.eventually (Ioi_mem_nhds zero_lt_one)
   refine hproduct.congr' ?_
   filter_upwards [hdegreePos] with q hratioPos
-  have hcap : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+  have hcap : (proposition31DegreeCap q.val k : ℝ) ≠ 0 := by
     intro hzero
     rw [hzero, div_zero] at hratioPos
     exact (lt_irrefl 0) hratioPos

@@ -74,7 +74,7 @@ theorem PeriodicQuadraticRemainder (C : BandCircle)
       v ∈ TilingLattice C ∧
       ∀ w : TilingLattice C, ∃! mn : Int × Int,
         (mn.1 : GaussianInt) * u + (mn.2 : GaussianInt) * v = (w : GaussianInt) := by
-    by_cases hc : C.1.1.1 = 1
+    by_cases hc : C.val.val.1 = 1
     · refine ⟨1, ⟨0, 1⟩, ?_, ?_, ?_⟩
       · simp [TilingLattice, hc]
       · simp [TilingLattice, hc]
@@ -88,8 +88,8 @@ theorem PeriodicQuadraticRemainder (C : BandCircle)
               Zsqrtd.re_intCast, add_zero, Zsqrtd.im_add, Zsqrtd.im_intCast, zero_add]
               at hr hi
           exact Prod.ext (by exact_mod_cast hr) (by exact_mod_cast hi)
-    · have hpos := C.2
-      have hgt : 1 < C.1.1.1 := by omega
+    · have hpos := C.property
+      have hgt : 1 < C.val.val.1 := by omega
       obtain ⟨q, T, h, g0, hq, hC, hrest⟩ :=
         PositiveCurvatureGeneratorCocycles C hgt
       obtain ⟨hu, hv, hcoord, hleft, hright, hlast⟩ :=

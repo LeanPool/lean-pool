@@ -91,21 +91,21 @@ namespace OmnificInteger
 
 /-- Multiplication transported from formal Hahn multiplication through Conway normal forms. -/
 def normalFormProduct (x y : OmnificInteger.{u}) : OmnificInteger.{u} :=
-  ⟨(x.1.toHahnSeries * y.1.toHahnSeries).toSurreal,
+  ⟨(x.val.toHahnSeries * y.val.toHahnSeries).toSurreal,
     (mem_omnificIntegers.mpr
-      ((mem_omnificIntegers.mp x.2).toHahnSeries_mul_toSurreal
-        (mem_omnificIntegers.mp y.2)))⟩
+      ((mem_omnificIntegers.mp x.property).toHahnSeries_mul_toSurreal
+        (mem_omnificIntegers.mp y.property)))⟩
 
 /-- The surreal underlying the transported normal-form product. -/
 theorem coe_normalFormProduct (x y : OmnificInteger.{u}) :
     (normalFormProduct x y : Surreal) =
-      (x.1.toHahnSeries * y.1.toHahnSeries).toSurreal :=
+      (x.val.toHahnSeries * y.val.toHahnSeries).toSurreal :=
   (rfl)
 
 /-- The Conway normal form of the transported product is the formal Hahn product. -/
 theorem toHahnSeries_normalFormProduct (x y : OmnificInteger.{u}) :
     (normalFormProduct x y : Surreal).toHahnSeries =
-      x.1.toHahnSeries * y.1.toHahnSeries := by
+      x.val.toHahnSeries * y.val.toHahnSeries := by
   rw [coe_normalFormProduct, SurrealHahnSeries.toHahnSeries_toSurreal]
 
 /-- Multiplication transported through Conway normal forms is ordinary omnific-integer
@@ -114,7 +114,7 @@ multiplication. -/
 theorem normalFormProduct_eq_mul (x y : OmnificInteger.{u}) :
     normalFormProduct x y = x * y := by
   apply Subtype.ext
-  change (x.1.toHahnSeries * y.1.toHahnSeries).toSurreal = x.1 * y.1
+  change (x.val.toHahnSeries * y.val.toHahnSeries).toSurreal = x.val * y.val
   rw [SurrealHahnSeries.toSurreal_mul, Surreal.toSurreal_toHahnSeries,
     Surreal.toSurreal_toHahnSeries]
 

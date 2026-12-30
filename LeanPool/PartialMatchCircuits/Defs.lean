@@ -60,19 +60,19 @@ abbrev ExactZCircuit (n : ℕ) : Type :=
     c.2.1 * c.2.2 = partialMatchKron n}
 
 /-- Number `m` of middle gates of an `EXACT_ℤ` circuit `C`. -/
-abbrev ExactZCircuit.m {n : ℕ} (C : ExactZCircuit n) : ℕ := C.1.1
+abbrev ExactZCircuit.m {n : ℕ} (C : ExactZCircuit n) : ℕ := C.val.1
 
 /-- Left factor matrix `L ∈ ℤ^{{0, 1}^n × [m]}` of `C`. -/
 abbrev ExactZCircuit.L {n : ℕ} (C : ExactZCircuit n) :
-    Matrix (BinStr n) (Fin C.1.1) ℤ := C.1.2.1
+    Matrix (BinStr n) (Fin C.val.1) ℤ := C.val.2.1
 
 /-- Right factor matrix `R ∈ ℤ^{[m] × {0, 1, *}^n}` of `C`. -/
 abbrev ExactZCircuit.R {n : ℕ} (C : ExactZCircuit n) :
-    Matrix (Fin C.1.1) (Query n) ℤ := C.1.2.2
+    Matrix (Fin C.val.1) (Query n) ℤ := C.val.2.2
 
 /-- Exact factorization identity `L * R = P₁^{\otimes n}` of `C`. -/
 theorem ExactZCircuit.mul_eq {n : ℕ} (C : ExactZCircuit n) :
-    C.1.2.1 * C.1.2.2 = partialMatchKron n := C.2
+    C.val.2.1 * C.val.2.2 = partialMatchKron n := C.property
 
 namespace CircuitDegree
 

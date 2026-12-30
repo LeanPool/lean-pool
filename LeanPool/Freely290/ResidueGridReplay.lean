@@ -39,8 +39,8 @@ theorem gridCheck_eq_true {d count denominator : ℕ}
   simp only [gridCheck, Array.getElem_ofFn, List.all_map, Function.comp_apply, Fin.eta,
     List.all_eq_true, List.mem_finRange, true_implies, Bool.or_eq_true, Bool.not_eq_true',
     Bool.eq_false_iff, or_iff_not_imp_left, not_not, beq_iff_eq, residueDivisibilityCheck,
-    decide_eq_true_eq, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
-    Int.dvd_iff_emod_eq_zero]
+    decide_eq_true_eq, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec,
+    dotProduct, Fin.sum_univ_four, Int.dvd_iff_emod_eq_zero]
   rfl
 
 /-- The direct test is equivalent to the original periodic block test. -/

@@ -33,42 +33,42 @@ section
 
 /-- Center of the canonical half-open stopping interval. -/
 def stoppingCenter {f : ℝ → ℂ} (c : stoppingCell f) : ℝ :=
-  ((c.1.index : ℝ) + 1 / 2) * dyadicLength (rootLength f) c.1.depth
+  ((c.val.index : ℝ) + 1 / 2) * dyadicLength (rootLength f) c.val.depth
 
 /-- Length of the canonical half-open stopping interval. -/
 def stoppingLength {f : ℝ → ℂ} (c : stoppingCell f) : ℝ :=
-  dyadicLength (rootLength f) c.1.depth
+  dyadicLength (rootLength f) c.val.depth
 
 theorem stoppingLength_pos {f : ℝ → ℂ} (c : stoppingCell f) :
     0 < stoppingLength c :=
-  dyadicLength_pos rootLength_pos c.1.depth
+  dyadicLength_pos rootLength_pos c.val.depth
 
 /-- The centered representative has the same half-open endpoints as the
 stopping cell. -/
 theorem centeredInterval_stopping_eq_Ico {f : ℝ → ℂ} (c : stoppingCell f) :
     centeredInterval (stoppingCenter c) (stoppingLength c) =
-      Ico ((c.1.index : ℝ) * stoppingLength c)
-        (((c.1.index : ℝ) + 1) * stoppingLength c) := by
+      Ico ((c.val.index : ℝ) * stoppingLength c)
+        (((c.val.index : ℝ) + 1) * stoppingLength c) := by
   unfold centeredInterval stoppingCenter stoppingLength
   congr 1 <;> ring
 
 theorem stoppingInterval_eq_Ico {f : ℝ → ℂ} (c : stoppingCell f) :
-    c.1.interval (rootLength f) =
-      Ico ((c.1.index : ℝ) * stoppingLength c)
-        (((c.1.index : ℝ) + 1) * stoppingLength c) := by
+    c.val.interval (rootLength f) =
+      Ico ((c.val.index : ℝ) * stoppingLength c)
+        (((c.val.index : ℝ) + 1) * stoppingLength c) := by
   rfl
 
 /-- Exact conversion from a canonical cell to its center/length form. -/
 theorem centeredInterval_eq_stoppingInterval {f : ℝ → ℂ}
     (c : stoppingCell f) :
     centeredInterval (stoppingCenter c) (stoppingLength c) =
-      c.1.interval (rootLength f) := by
+      c.val.interval (rootLength f) := by
   rw [centeredInterval_stopping_eq_Ico, stoppingInterval_eq_Ico]
 
 theorem centeredInterval_ae_eq_stoppingInterval {f : ℝ → ℂ}
     (c : stoppingCell f) :
     centeredInterval (stoppingCenter c) (stoppingLength c) =ᵐ[volume]
-      c.1.interval (rootLength f) :=
+      c.val.interval (rootLength f) :=
   Filter.Eventually.of_forall fun x ↦ Set.ext_iff.mp
     (centeredInterval_eq_stoppingInterval c) x
 
@@ -92,7 +92,7 @@ cell agree. -/
 theorem setIntegral_centeredStopping_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → ℂ} (c : stoppingCell f) (g : ℝ → E) :
     (∫ x in centeredInterval (stoppingCenter c) (stoppingLength c), g x) =
-      ∫ x in c.1.interval (rootLength f), g x := by
+      ∫ x in c.val.interval (rootLength f), g x := by
   rw [centeredInterval_eq_stoppingInterval]
 
 /-- The centered interval has exactly the stopping-cell length. -/

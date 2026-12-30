@@ -90,9 +90,7 @@ theorem entryAppendRestoreTM_hoareTime_frame_internal
       (entryAppendRestoreTime address newValue) := by
   intro inp work out hpre
   rcases hpre with ⟨hinp, hwork, hout⟩
-  subst inp
-  subst work
-  subst out
+  subst inp work out
   have hqueryHead : 1 ≤ (readyWork tapes.entry.query).head ∧
       (readyWork tapes.entry.query).head ≤ 1 := by
     rw [hready.query.1]
@@ -172,12 +170,10 @@ theorem entryAppendRestoreTM_hoareTime_frame_internal
     rw [hqueryFrame tapes.replacement
       (tapes.replacement_ne 7)]
     exact hreplacementEncodedHead'
-  have hqueryInputParked : TM.Parked queryRewound.input := by
-    rw [hqueryInput]
-    exact hencodedInputParked
-  have hqueryOutputParked : TM.Parked queryRewound.output := by
-    rw [hqueryOutput]
-    exact hencodedOutputParked
+  have hqueryInputParked : TM.Parked queryRewound.input :=
+    hqueryInput.symm ▸ hencodedInputParked
+  have hqueryOutputParked : TM.Parked queryRewound.output :=
+    hqueryOutput.symm ▸ hencodedOutputParked
   have hqueryWorkParked : ∀ i, TM.Parked (queryRewound.work i) := by
     intro i
     by_cases hiq : i = tapes.entry.query

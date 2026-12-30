@@ -61,23 +61,19 @@ theorem eventually_slabAdjacentTensorMass_sq_bound (ϑ : ℝ)
     (hFlatSixthMomentInput : FlatSixthMomentBound ϑ) {s t u : ℝ}
     (hs : 0 ≤ s) (hst : s < t) (htu : t < u)
     (g g' : C_c(Plane, ℝ)) (hg : ∀ x, 0 ≤ g x) (hg' : ∀ x, 0 ≤ g' x) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
-      Integrable (fun ω =>
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, Integrable (fun ω =>
         (∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω) ^ 2 *
         (∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N t u ω) ^ 2) disorderLaw ∧
-      ∫ ω,
-        (∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω) ^ 2 *
+      ∫ ω, (∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω) ^ 2 *
         (∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N t u ω) ^ 2
         ∂disorderLaw ≤ C := by
   classical
   let ψ : C_c(Plane × Plane, ℝ) := compactTensorTest g g'
   let A : ℕ → Disorder → ℝ := fun N ω => ∫ p, ψ p ∂polymerMeasure ϑ N s t ω
   let B : ℕ → Disorder → ℝ := fun N ω => ∫ p, ψ p ∂polymerMeasure ϑ N t u ω
-  have hAeq (N : ℕ) (ω : Disorder) : A N ω =
-      ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω := by
+  have hAeq (N : ℕ) (ω : Disorder) : A N ω = ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω := by
     simp [A, ψ, compactTensorTest_apply]
-  have hBeq (N : ℕ) (ω : Disorder) : B N ω =
-      ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N t u ω := by
+  have hBeq (N : ℕ) (ω : Disorder) : B N ω = ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N t u ω := by
     simp [B, ψ, compactTensorTest_apply]
   have hAnonneg (N : ℕ) (ω : Disorder) : 0 ≤ A N ω := by
     rw [hAeq]
@@ -91,21 +87,18 @@ theorem eventually_slabAdjacentTensorMass_sq_bound (ϑ : ℝ)
     1 (by norm_num) (by norm_num) hs hst (fun _ : Fin 1 => g) (fun _ => g')
   obtain ⟨CB, hCB⟩ := eventually_compactTensor_product_rpow_bound ϑ hFlatSixthMomentInput
     1 (by norm_num) (by norm_num) (by linarith) htu (fun _ : Fin 1 => g) (fun _ => g')
-  have hA6 : ∀ᶠ N : ℕ in atTop,
-      Integrable (fun ω => |A N ω| ^ 6) disorderLaw ∧
+  have hA6 : ∀ᶠ N : ℕ in atTop, Integrable (fun ω => |A N ω| ^ 6) disorderLaw ∧
         ∫ ω, |A N ω| ^ 6 ∂disorderLaw ≤ CA := by
     filter_upwards [hCA] with N hN
     have heq (ω : Disorder) :
         |∏ i : Fin 1, ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω| ^
           ((6 : ℝ) / ((1 : ℕ) : ℝ)) = |A N ω| ^ 6 := by
-      have hbase : (∏ i : Fin 1,
-          ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω) = A N ω := by
+      have hbase : (∏ i : Fin 1, ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω) = A N ω := by
         simp [hAeq]
       rw [hbase]
       norm_num [Real.rpow_natCast]
     refine ⟨hN.1.congr (Eventually.of_forall fun ω => heq ω), ?_⟩
-    have hIntEq : ∫ ω, |A N ω| ^ 6 ∂disorderLaw =
-        ∫ ω, |∏ i : Fin 1,
+    have hIntEq : ∫ ω, |A N ω| ^ 6 ∂disorderLaw = ∫ ω, |∏ i : Fin 1,
           ∫ p, g p.1 * g' p.2 ∂polymerMeasure ϑ N s t ω| ^
             ((6 : ℝ) / ((1 : ℕ) : ℝ)) ∂disorderLaw := by
       apply integral_congr_ae

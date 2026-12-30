@@ -89,7 +89,7 @@ theorem exists_balanced_walk {S₁ S₂ : Finset ι} (hdisj : Disjoint S₁ S₂
       · rw [e, sum_insert hqRA]
         linarith [hy q]
     · -- remove a piece of `S₁`
-      obtain ⟨p, hp⟩ := nonempty_iff_ne_empty.2 hR0
+      obtain ⟨p, hp⟩ := ne_empty_iff_nonempty.mp hR0
       have hpA : p ∉ A := fun h => disjoint_left.1 hRA hp h
       have e : R.erase p ∪ A = (R ∪ A).erase p := by
         ext i

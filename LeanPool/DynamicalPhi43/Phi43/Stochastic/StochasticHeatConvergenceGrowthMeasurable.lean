@@ -202,17 +202,17 @@ theorem regularisedNoise_hasPhi43NoiseGrowth_measurable_ae
     exact continuous_norm.comp happly
   have hineq (n q : ℕ) (k : Fin 5) : MeasurableSet
       {w | ∀ a : ParabolicSpace × (Fin k → ParabolicSpace),
-        ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖ ≤
+        ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖ ≤
           (n : ℝ) * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖} := by
-    let A := ParabolicSpace × (Fin k.1 → ParabolicSpace)
+    let A := ParabolicSpace × (Fin k.val → ParabolicSpace)
     have hm : ∀ a : A, Measurable (fun w : Ω =>
-        ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖) := by
+        ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖) := by
       intro a
-      exact hscalar k.1 a.2 a.1
+      exact hscalar k.val a.2 a.1
     have hf : ∀ w, Continuous (fun a : A =>
-        ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖) := by
+        ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖) := by
       intro w
-      exact hcontinuous k.1 w
+      exact hcontinuous k.val w
     have hg : Continuous (fun a : A =>
         (n : ℝ) * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖) := by
       have hp : Continuous (fun a : A => parabolicNorm a.1) :=
@@ -223,8 +223,8 @@ theorem regularisedNoise_hasPhi43NoiseGrowth_measurable_ae
       exact continuous_const.mul ((continuous_const.add hp).pow q) |>.mul hprod
     exact measurableSet_forall_le_continuous hm hf hg
   let E : Set Ω := ⋃ n : ℕ, ⋃ q : ℕ, ⋂ k : Fin 5,
-    {w | ∀ a : ParabolicSpace × (Fin k.1 → ParabolicSpace),
-      ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖ ≤
+    {w | ∀ a : ParabolicSpace × (Fin k.val → ParabolicSpace),
+      ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖ ≤
         (n : ℝ) * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖}
   have hEmeas : MeasurableSet E := by
     dsimp [E]
@@ -245,8 +245,8 @@ theorem regularisedNoise_hasPhi43NoiseGrowth_measurable_ae
       apply (ContinuousMultilinearMap.opNorm_le_iff hC).2
       intro m
       have hw' : ∀ k : Fin 5, w ∈
-          {w | ∀ a : ParabolicSpace × (Fin k.1 → ParabolicSpace),
-            ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖ ≤
+          {w | ∀ a : ParabolicSpace × (Fin k.val → ParabolicSpace),
+            ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖ ≤
               (n : ℝ) * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖} := by
         simpa only [mem_iInter] using hw
       exact hw' k (z, m)
@@ -255,14 +255,14 @@ theorem regularisedNoise_hasPhi43NoiseGrowth_measurable_ae
       refine mem_iUnion.2 ⟨n, mem_iUnion.2 ⟨q, ?_⟩⟩
       simp only [mem_iInter, mem_ofPred_eq]
       intro k a
-      have hbound := hCg k.1 (by omega) a.1
+      have hbound := hCg k.val (by omega) a.1
       have heval :=
         (ContinuousMultilinearMap.le_of_opNorm_le hbound a.2)
       have hw : 0 ≤ (1 + parabolicNorm a.1) ^ q := by
         exact pow_nonneg (by linarith [parabolicNorm_nonneg a.1]) _
       have hp : 0 ≤ ∏ i, ‖a.2 i‖ := Finset.prod_nonneg fun _ _ => norm_nonneg _
       calc
-        ‖iteratedFDeriv ℝ k.1 (f w) a.1 a.2‖ ≤
+        ‖iteratedFDeriv ℝ k.val (f w) a.1 a.2‖ ≤
             Cg * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖ := heval
         _ ≤ (n : ℝ) * (1 + parabolicNorm a.1) ^ q * ∏ i, ‖a.2 i‖ := by
           gcongr

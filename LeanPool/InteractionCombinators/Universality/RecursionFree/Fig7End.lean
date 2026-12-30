@@ -58,7 +58,7 @@ theorem coe_zipWith_ofFn
     (f : Fin a → Term sig ℕ) :
     -- the equations `ts[p] = f p`, read off the list or indexed by `Fin a`
     ((List.zipWith (fun t u => s(t, u)) ts (List.ofFn f) : List _) : CNet)
-      = Finset.univ.val.map fun p : Fin a => s(ts[(p : ℕ)]'(hts ▸ p.2), f p) := by
+      = Finset.univ.val.map fun p : Fin a => s(ts[(p : ℕ)]'(hts ▸ p.isLt), f p) := by
   subst hts
   rw [Fin.univ_val_map]
   congr 1
@@ -91,7 +91,7 @@ theorem mux_gamma_loop
     Red (s(mux (ts ++ [var ℓ]), gamma Φ φ σ hσ k₀) ::ₘ Δ)
       (s(var ℓ, transpositorPerm σ hσ (fun j => gammaPort Φ φ k₀ (.inr j)))
         ::ₘ ((Finset.univ.val.map fun p : Fin a =>
-              s(ts[(p : ℕ)]'(hts ▸ p.2), gammaPort Φ φ k₀ (.inl p)))
+              s(ts[(p : ℕ)]'(hts ▸ p.isLt), gammaPort Φ φ k₀ (.inl p)))
             + Δ)) := by
   have hlen : (ts ++ [var ℓ]).length =
       (List.ofFn (fun i => gammaPort Φ φ k₀ (.inl i)) ++
@@ -152,18 +152,18 @@ theorem mux_gamma_mux_gamma
       -- middle port `σ l` of `[ψ]`, and `Δ`
       Equiv M
         ((Finset.univ.val.map fun p : Fin a =>
-            s(ts[(p : ℕ)]'(hts ▸ p.2), gammaPort Φ φ k₀ (.inl p)))
+            s(ts[(p : ℕ)]'(hts ▸ p.isLt), gammaPort Φ φ k₀ (.inl p)))
           + (Finset.univ.val.map fun q : Fin b =>
-            s(us[(q : ℕ)]'(hus ▸ q.2), gammaPort Φ ψ k₁ (.inl q)))
+            s(us[(q : ℕ)]'(hus ▸ q.isLt), gammaPort Φ ψ k₁ (.inl q)))
           + (Finset.univ.val.map fun l : Fin k =>
             s(gammaPort Φ φ k₀ (.inr l), gammaPort Φ ψ k₁ (.inr (σ l))))
           + Δ) := by
   set Tφ := transpositorPerm σ hσ (fun j => gammaPort Φ φ k₀ (.inr j)) with hTφ
   set Tψ := transpositorPerm σ hσ (fun j => gammaPort Φ ψ k₁ (.inr j)) with hTψ
   set Xφ : CNet := Finset.univ.val.map fun p : Fin a =>
-    s(ts[(p : ℕ)]'(hts ▸ p.2), gammaPort Φ φ k₀ (.inl p)) with hXφ
+    s(ts[(p : ℕ)]'(hts ▸ p.isLt), gammaPort Φ φ k₀ (.inl p)) with hXφ
   set Xψ : CNet := Finset.univ.val.map fun q : Fin b =>
-    s(us[(q : ℕ)]'(hus ▸ q.2), gammaPort Φ ψ k₁ (.inl q)) with hXψ
+    s(us[(q : ℕ)]'(hus ▸ q.isLt), gammaPort Φ ψ k₁ (.inl q)) with hXψ
   set Y : CNet := Finset.univ.val.map fun l : Fin k =>
     s(gammaPort Φ φ k₀ (.inr l), gammaPort Φ ψ k₁ (.inr (σ l))) with hY
   -- the first multiplexor meets its dual
@@ -240,9 +240,9 @@ theorem cellSkel_gamma_cellSkel_gamma
       -- middle port `σ l` of `[ψ]`, and `Δ`
       Equiv M
         ((Finset.univ.val.map fun p : Fin a =>
-            s(ts[(p : ℕ)]'(hts ▸ p.2), gammaPort Φ φ k₀ (.inl p)))
+            s(ts[(p : ℕ)]'(hts ▸ p.isLt), gammaPort Φ φ k₀ (.inl p)))
           + (Finset.univ.val.map fun q : Fin b =>
-            s(us[(q : ℕ)]'(hus ▸ q.2), gammaPort Φ ψ k₁ (.inl q)))
+            s(us[(q : ℕ)]'(hus ▸ q.isLt), gammaPort Φ ψ k₁ (.inl q)))
           + (Finset.univ.val.map fun l : Fin k =>
             s(gammaPort Φ φ k₀ (.inr l), gammaPort Φ ψ k₁ (.inr (σ l))))
           + Δ) := by

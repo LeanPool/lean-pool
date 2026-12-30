@@ -644,7 +644,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
             (x-⟨(P.q₁ : Int), (P.q₁ : Int)⟩)) := by
 -- BODY
   classical
-  have squareCoordinates (q : Nat) (x : GaussianInt) := FordInteriorSquareCoordinates.membership q x
+  have squareCoordinates := FordInteriorSquareCoordinates.membership
   have hsum : P.q = P.q₁ + P.q₂ := P.sum_q
   have hcrossdet := OverlapDescentDetails.hcrossdet P
   have hpos₁ := OverlapDescentDetails.hpos₁ P P₁ hP hq₁ hsum
@@ -657,24 +657,9 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
   rcases hrec with ⟨hrec₀, hrec₁, hrec₂, hrec₃⟩
   have hrec₀' := OverlapDescentDetails.hrec₀' P P₁ hrec₀
   have hrec₂' := OverlapDescentDetails.hrec₂' P P₂ hrec₂
-  have hlapAffine (f f' : GaussianInt → Int) (x t : GaussianInt)
-      (A B C : Int)
-      (h0 : f x = f' (x - t) + A * x.re + B * x.im + C)
-      (hm : f (x - 1) = f' ((x - t) - 1) + A * (x - 1).re +
-        B * (x - 1).im + C)
-      (hp : f (x + 1) = f' ((x - t) + 1) + A * (x + 1).re +
-        B * (x + 1).im + C)
-      (hmi : f (x - ⟨0, 1⟩) = f' ((x - t) - ⟨0, 1⟩) +
-        A * (x - ⟨0, 1⟩).re + B * (x - ⟨0, 1⟩).im + C)
-      (hpi : f (x + ⟨0, 1⟩) = f' ((x - t) + ⟨0, 1⟩) +
-        A * (x + ⟨0, 1⟩).re + B * (x + ⟨0, 1⟩).im + C) :=
-          FourNeighborLaplacianProperties.affineTranslate f f' x t A B C h0 hm hp hmi hpi
-  have hrec0Member (z : GaussianInt)
-      (a : 0 ≤ z.re) (b : z.re ≤ (P.q₁ : Int))
-      (c : 0 ≤ z.im) (d : z.im ≤ (P.q₁ : Int)) := OverlapDescentDetails.hrec0Member P z a b c d
-  have hrec2Member (z : GaussianInt)
-      (a : (P.q₁ : Int) ≤ z.re) (b : z.re ≤ (P.q : Int))
-      (c : 0 ≤ z.im) (d : z.im ≤ (P.q₂ : Int)) := OverlapDescentDetails.hrec2Member P z a b c d
+  have hlapAffine := FourNeighborLaplacianProperties.affineTranslate
+  have hrec0Member := OverlapDescentDetails.hrec0Member P
+  have hrec2Member := OverlapDescentDetails.hrec2Member P
   intro hr
   have hA0 : hr 0 = P4062T1InteriorSquare P.q₁ := by rfl
   have hA1 : hr 1 = (P4062T1InteriorSquare P.q₁).image
@@ -687,8 +672,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
   · intro horder
     have hdiff : 0 < P.q₁ - P.q₂ := by omega
     have hdlt : P.q₁ - P.q₂ < P.q := by omega
-    have hdetdiff := OverlapDescentDetails.hdetdiffAt260 P
-            hcrossdet horder
+    have hdetdiff := OverlapDescentDetails.hdetdiffAt260 P hcrossdet horder
     have hcop := OverlapDescentDetails.hcopAt264 P hcrossdet horder
     obtain ⟨H, ⟨hHp,hHq⟩, _⟩ :=
       FordFareyParentsExist (P.p₁-P.p₂) (P.q₁-P.q₂) hdiff hcop
@@ -721,8 +705,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
       (hp₂.trans hparP.2.2.1.symm) (hq₂.trans hparP.2.2.2.symm)
     rcases hchildRec with ⟨hch₀, hch₁, _, _⟩
     have hch₁' := OverlapDescentDetails.hch₁' P₁ H hch₁
-    have hcoords (x : GaussianInt) (hx : x ∈ hr 0 ∩ hr 1) := OverlapDescentDetails.hcoordsAt312
-        P squareCoordinates hr hA0 hA1 x hx
+    have hcoords := OverlapDescentDetails.hcoordsAt312 P squareCoordinates hr hA0 hA1
     have htarget := OverlapDescentDetails.htargetAt327 P P₁ hq₁
                 hsum hcrossdet hpos₁ hpos₂ hrec₀' hlapAffine hrec0Member hr
                 horder hdlt hdetdiff H hHq hredParent hpar hparP hch₁' hcoords
@@ -762,8 +745,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
   · intro horder
     have hdiff : 0 < P.q₂ - P.q₁ := by omega
     have hdlt : P.q₂ - P.q₁ < P.q := by omega
-    have hdetdiff := OverlapDescentDetails.hdetdiffAt465 P
-            hcrossdet horder
+    have hdetdiff := OverlapDescentDetails.hdetdiffAt465 P hcrossdet horder
     have hcop := OverlapDescentDetails.hcopAt469 P hcrossdet horder
     obtain ⟨H, ⟨hHp,hHq⟩, _⟩ :=
       FordFareyParentsExist (P.p₂-P.p₁) (P.q₂-P.q₁) hdiff hcop
@@ -795,8 +777,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
       (hHp.trans hpar.2.2.1.symm) (hHq.trans hpar.2.2.2.symm)
     rcases hchildRec with ⟨_, _, hch₂, hch₃⟩
     have hch₃' := OverlapDescentDetails.hch₃' P₂ H hch₃
-    have hcoords (x : GaussianInt) (hx : x ∈ hr 2 ∩ hr 3) := OverlapDescentDetails.hcoordsAt511 P
-        squareCoordinates hr hA2 hA3 x hx
+    have hcoords := OverlapDescentDetails.hcoordsAt511 P squareCoordinates hr hA2 hA3
     have htarget := OverlapDescentDetails.htargetAt542 P P₂ hq₂
                 hsum hlt₂ hrec₂' hlapAffine hrec2Member hr horder H R hR hpar hch₃' hcoords
     refine ⟨H, hHp, hHq, by simpa [hHq] using hdlt,
@@ -806,8 +787,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
     · intro hx
       have hc := hcoords x hx
       let y : GaussianInt := x-⟨(P.q₁ : Int),(P.q₁ : Int)⟩
-      have hy := OverlapDescentDetails.hyAt644 P P₂
-          squareCoordinates horder R hR hpar x hc
+      have hy := OverlapDescentDetails.hyAt644 P P₂ squareCoordinates horder R hR hpar x hc
       refine Finset.mem_image.mpr ⟨y, ?_, ?_⟩
       · simpa [hHq] using hy
       · dsimp [y]
@@ -815,8 +795,7 @@ theorem P4062T1OverlapDescent (P P₁ P₂ : FordFareyParameter)
     · intro hx
       obtain ⟨y, hy, hxy⟩ := Finset.mem_image.mp hx
       have hyc := (squareCoordinates H.q y).mp hy
-      have hcast := OverlapDescentDetails.hcastAt656 P P₂
-          horder H hHq R hR hpar
+      have hcast := OverlapDescentDetails.hcastAt656 P P₂ horder H hHq R hR hpar
       have hsmall := hyc
       rw [hcast] at hsmall
       have hu :=

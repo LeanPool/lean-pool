@@ -94,7 +94,7 @@ theorem support_closedClassRestrict_subset (c : FiniteArchimedeanClass G)
 /-- Restriction at an Archimedean class met by the support is nonzero. -/
 theorem closedClassRestrict_ne_zero_of_mem_image_mk_support
     (c : FiniteArchimedeanClass G) (b : Nonpositive G R)
-    (hc : c.1 ∈ ArchimedeanClass.mk '' (b : HahnSeries G R).support) :
+    (hc : c.val ∈ ArchimedeanClass.mk '' (b : HahnSeries G R).support) :
     closedClassRestrict c b ≠ 0 := by
   classical
   obtain ⟨g, hg, hgc⟩ := hc
@@ -104,7 +104,7 @@ theorem closedClassRestrict_ne_zero_of_mem_image_mk_support
   · exact (HahnSeries.mem_support _ _).mp hg hcoeff
   · apply (FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff).mpr
     intro hg0
-    change c.1 ≤ ArchimedeanClass.mk g
+    change c.val ≤ ArchimedeanClass.mk g
     rw [hgc]
 
 /-- Restriction to a closed Archimedean ball preserves subtraction. -/
@@ -153,11 +153,11 @@ theorem closedClassRestrict_mul (c : FiniteArchimedeanClass G) (a b : Nonpositiv
     change z ∈ FiniteArchimedeanClass.closedBallAddSubgroup c
     rw [FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff] at hx hy ⊢
     intro hz0
-    have hx' : c.1 ≤ ArchimedeanClass.mk x := by
+    have hx' : c.val ≤ ArchimedeanClass.mk x := by
       by_cases hx0 : x = 0
       · simp [hx0]
       · exact hx hx0
-    have hy' : c.1 ≤ ArchimedeanClass.mk y := by
+    have hy' : c.val ≤ ArchimedeanClass.mk y := by
       by_cases hy0 : y = 0
       · simp [hy0]
       · exact hy hy0
@@ -228,7 +228,7 @@ theorem exists_closedClassRestrict_eq_zero_of_finset
     ∃ c ∈ T, ∀ b ∈ s, closedClassRestrict c b = 0 := by
   classical
   let f : s → FiniteArchimedeanClass G := fun b ↦
-    FiniteArchimedeanClass.mk (e b) (he b b.2).ne
+    FiniteArchimedeanClass.mk (e b) (he b b.property).ne
   obtain ⟨a, ha⟩ := Finset.exists_le (Finset.univ.image f)
   obtain ⟨a', haa'⟩ := exists_gt a
   obtain ⟨d, hdT, ha'd⟩ := hT a'
@@ -250,7 +250,7 @@ theorem exists_closedClassRestrict_eq_zero_of_finset_mem_supp
     ∃ c ∈ T, ∀ b ∈ s, closedClassRestrict c b = 0 := by
   classical
   choose e he hbe using fun b : s ↦
-    (mem_cantorBendixsonValuation_supp (b : Nonpositive G R)).mp (hs b.1 b.2)
+    (mem_cantorBendixsonValuation_supp (b : Nonpositive G R)).mp (hs b.val b.property)
   let f : s → FiniteArchimedeanClass G := fun b ↦
     FiniteArchimedeanClass.mk (e b) (he b).ne
   obtain ⟨a, ha⟩ := Finset.exists_le (Finset.univ.image f)

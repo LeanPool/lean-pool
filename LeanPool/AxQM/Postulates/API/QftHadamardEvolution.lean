@@ -40,9 +40,10 @@ matches it through the tensor multilinearity of the tower product state.
 
   The single-qubit-gate analogue of the permutation bridge
   `quditGate_permGate_evolvePure_quditBasis` (`QftSwapEvolution`): from the column action of
-  `Matrix.toEuclideanCLM` on a standard basis vector (`Matrix.toEuclideanCLM_apply_single`) and the
-  entry form of `singleQubitOnWire` (`singleQubitOnWire_apply`) — the `enc f`-column of the gate
-  is supported on exactly the two rows `enc (Function.update f t z)`, `z : Fin 2`, with value
+  `Matrix.toEuclideanCLM` on a standard basis vector
+  (`Matrix.toEuclideanCLM_apply_single_eq_sum`) and the entry form of `singleQubitOnWire`
+  (`singleQubitOnWire_apply`) — the `enc f`-column of the gate is supported on exactly the
+  two rows `enc (Function.update f t z)`, `z : Fin 2`, with value
   `G z (f t)`. Reused by every Figure 5.1 single-qubit wire gate — here the Hadamard layer
   `qftHadamardEvolution`.
 * `qftHadamardEvolution n t` — the **Figure 5.1 Hadamard on wire `t` as an `Evolution`** on
@@ -79,9 +80,9 @@ ket `|enc f⟩` to `∑_{z : Fin 2} G z (f t) · |enc (Function.update f t z)⟩
 basis states that agree with `f` off wire `t`, through the column `(G · , f t)` of `G`. The
 single-qubit analogue of the permutation bridge `quditGate_permGate_evolvePure_quditBasis`: proved
 from the column action of `Matrix.toEuclideanCLM` on a standard basis vector
-(`Matrix.toEuclideanCLM_apply_single`) and the entry form `singleQubitOnWire_apply` — the `enc
-f`-column is supported on exactly the two rows `enc (Function.update f t z)` (`z : Fin 2`), with
-value `G z (f t)`. Reused by every Figure 5.1 single-qubit wire gate. -/
+(`Matrix.toEuclideanCLM_apply_single_eq_sum`) and the entry form `singleQubitOnWire_apply` —
+the `enc f`-column is supported on exactly the two rows `enc (Function.update f t z)`
+(`z : Fin 2`), with value `G z (f t)`. Reused by every Figure 5.1 single-qubit wire gate. -/
 theorem quditGate_singleQubitOnWire_evolvePure_quditBasis {m d : ℕ}
     (enc : (Fin m → Fin 2) ≃ Fin d) (t : Fin m) {G : Matrix (Fin 2) (Fin 2) ℂ}
     (hG : G ∈ Matrix.unitaryGroup (Fin 2) ℂ) (f : Fin m → Fin 2) :
@@ -89,7 +90,7 @@ theorem quditGate_singleQubitOnWire_evolvePure_quditBasis {m d : ℕ}
         (quditBasis (enc f))).vec
       = ∑ z : Fin 2, G z (f t) • (quditBasis (enc (Function.update f t z))).vec := by
   rw [Evolution.evolvePure_vec, quditGate_op, quditBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single (singleQubitOnWire enc t G) (enc f)).trans ?_
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum (singleQubitOnWire enc t G) (enc f)).trans ?_
   simp only [quditBasis_vec]
   -- The `enc f`-column of `singleQubitOnWire enc t G` vanishes off the two rows
   -- `enc (update f t z)`, `z : Fin 2`; restrict the full sum to that image, then simplify entries.
@@ -147,7 +148,8 @@ theorem qftHadamardEvolution_evolvePure_quditBasis (n : ℕ) (t : Fin n) (f : Fi
 
 /-- **The qubit Hadamard acts as its matrix column.** On a computational-basis state `|z⟩` the
 one-qubit Hadamard gate `hadamardGate` produces the superposition `∑_w hadamardC w z · |w⟩`, i.e.
-`|±⟩` for `z = 0, 1`. The `d = 2` case of the column action `Matrix.toEuclideanCLM_apply_single`,
+`|±⟩` for `z = 0, 1`. The `d = 2` case of the column action
+`Matrix.toEuclideanCLM_apply_single_eq_sum`,
 read through `hadamardGate_op` and `qubitBasis_vec`. This is the single-wire factor the tower
 re-expression of the Figure 5.1 Hadamard (`Core/QftTowerHadamard`) matches the register two-term
 superposition `qftHadamardEvolution_evolvePure_quditBasis` against. -/
@@ -155,7 +157,8 @@ theorem hadamardGate_evolvePure_qubitBasis_sum (z : Fin 2) :
     (hadamardGate.evolvePure (qubitBasis z)).vec
       = ∑ w : Fin 2, hadamardC w z • (qubitBasis w).vec := by
   rw [Evolution.evolvePure_vec, hadamardGate_op, qubitBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single hadamardC z).trans (Finset.sum_congr rfl fun w _ => ?_)
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum hadamardC z).trans
+    (Finset.sum_congr rfl fun w _ => ?_)
   exact congrArg (hadamardC w z • ·) (qubitBasis_vec w).symm
 
 end

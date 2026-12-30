@@ -50,12 +50,12 @@ private theorem escaping_ray_has_interior_face
         ∀ n, γ n = u + ((n : ℤ), (0 : ℤ)))) :
     let v : ℕ → ℝ × ℝ := fun n => (((γ n).1 : ℝ) / (n : ℝ), ((γ n).2 : ℝ) / (n : ℝ))
     let AllClusters (ξ : InteriorDirection) := ∀ η : ℝ × ℝ, MapClusterPt η atTop v →
-      ∃ ηI : InteriorDirection, (((ηI.1.1 : ℝ), (ηI.1.2 : ℝ)) : ℝ × ℝ) = η ∧
+      ∃ ηI : InteriorDirection, (((ηI.val.1 : ℝ), (ηI.val.2 : ℝ)) : ℝ × ℝ) = η ∧
         ηI ∈ supportFacesUnion g (hL ξ) (hR ξ)
     (∃ ξ : Quadrant, ξ ∈ closedUnitDirections ∧
       ((ξ = ((0 : ℝ≥0), (1 : ℝ≥0)) ∧ ∀ η, MapClusterPt η atTop v → η = (0, 1)) ∨
         (ξ = ((1 : ℝ≥0), (0 : ℝ≥0)) ∧ ∀ η, MapClusterPt η atTop v → η = (1, 0)) ∨
-        ∃ ξI : InteriorDirection, ξI.1 = ξ ∧ AllClusters ξI) ) →
+        ∃ ξI : InteriorDirection, ξI.val = ξ ∧ AllClusters ξI) ) →
       ∃ ξI : InteriorDirection, AllClusters ξI := by
   intro v AllClusters hDirections
   obtain ⟨ξ, _hξ, hCases⟩ := hDirections
@@ -92,7 +92,7 @@ private theorem ordinary_ray_bracketed_by_separated_barriers
       ρSE n = u + (((dSE n).1 : ℤ), ((dSE n).2 : ℤ)))
     (hNWFace : approachesFaceInterval dNW leftNW rightNW)
     (hSEFace : approachesFaceInterval dSE leftSE rightSE)
-    (hSepNW : (rightNW.1.1 : ℝ) < lower) (hSepSE : upper < (leftSE.1.1 : ℝ)) :
+    (hSepNW : (rightNW.val.1 : ℝ) < lower) (hSepSE : upper < (leftSE.val.1 : ℝ)) :
     let a : ℕ → ℝ := fun n => (((γ n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)
     (∀ n, 0 ≤ a n ∧ a n ≤ 1) →
     (∀ z, MapClusterPt z atTop a → lower ≤ z ∧ z ≤ upper) →
@@ -116,7 +116,7 @@ private theorem ordinary_ray_bracketed_by_separated_barriers
   have hBetween : ∀ᶠ n : ℕ in atTop, qNW n < a n ∧ a n < qSE n := by
     apply eventually_between_separated_barrier_ratios a qNW qSE
       lower upper
-      ((rightNW).1.1 : ℝ) ((leftSE).1.1 : ℝ)
+      ((rightNW).val.1 : ℝ) ((leftSE).val.1 : ℝ)
       hABounds
       (hRatioBounds dNW (fun n => (hNWEnd n).1))
       (hRatioBounds dSE (fun n => (hSEEnd n).1))
@@ -165,30 +165,20 @@ the barrier comparison used in Strong Existence g602/g609/g619, lines
 theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
-    ∃ A : Set LPPDifferentiability.Environment,
-      MeasurableSet A ∧ environmentLaw μ A = 1 ∧
-      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice,
-        γ 0 = u →
-        (∀ n : ℕ,
-          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨
-            γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞) :
+    ∃ A : Set LPPDifferentiability.Environment, MeasurableSet A ∧ environmentLaw μ A = 1 ∧
+      ∀ ω ∈ A, ∀ u : Lattice, ∀ γ : ℕ → Lattice, γ 0 = u → (∀ n : ℕ,
+          γ (n + 1) = γ n + ((1 : ℤ), (0 : ℤ)) ∨ γ (n + 1) = γ n + ((0 : ℤ), (1 : ℤ))) →
         LPPDifferentiability.hasMaximizingSegments ω γ →
         Tendsto (fun n : ℕ => (γ n).1) atTop atTop →
         Tendsto (fun n : ℕ => (γ n).2) atTop atTop →
-        ∀ x : Lattice, ∃ (N : ℕ) (K : ℝ),
-          x ≤ γ N ∧
-          x + ((1 : ℤ), (0 : ℤ)) ≤ γ N ∧
+        ∀ x : Lattice, ∃ (N : ℕ) (K : ℝ), x ≤ γ N ∧ x + ((1 : ℤ), (0 : ℤ)) ≤ γ N ∧
           x + ((0 : ℤ), (1 : ℤ)) ≤ γ N ∧
-          ∀ n : ℕ,
-            (lastPassage ω x
-                (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
+          ∀ n : ℕ, (lastPassage ω x (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
               lastPassage ω (x + ((1 : ℤ), (0 : ℤ)))
                 (((γ (N + n)).1 - (x + ((1 : ℤ), (0 : ℤ))).1).toNat,
                  ((γ (N + n)).2 - (x + ((1 : ℤ), (0 : ℤ))).2).toNat) ≤ K) ∧
-            (lastPassage ω x
-                (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
+            (lastPassage ω x (((γ (N + n)).1 - x.1).toNat, ((γ (N + n)).2 - x.2).toNat) -
               lastPassage ω (x + ((0 : ℤ), (1 : ℤ)))
                 (((γ (N + n)).1 - (x + ((0 : ℤ), (1 : ℤ))).1).toNat,
                  ((γ (N + n)).2 - (x + ((0 : ℤ), (1 : ℤ))).2).toNat) ≤ K) := by
@@ -223,9 +213,7 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     rintro ⟨c, hc⟩
     exact (ne_of_lt (hμ c))
       ((mem_ae_iff_prob_eq_one (measurableSet_singleton c)).mp hc)
-  have hGaps (n : ℕ) :
-      g (1, 0) < -(hL (D n)).1.1 ∧
-      g (0, 1) < -(hL (D n)).1.2 :=
+  have hGaps (n : ℕ) : g (1, 0) < -(hL (D n)).val.1 ∧ g (0, 1) < -(hL (D n)).val.2 :=
     support_tilt_strict_axis_gaps_of_absolute_moment
       μ hMomentSource hNonconstant g hg (hL (D n))
   let : IsProbabilityMeasure P := (isProbabilityMeasure_iff).mpr hNative.1
@@ -292,12 +280,12 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     have hABounds : ∀ n, 0 ≤ a n ∧ a n ≤ 1 :=
       (ordinary_ray_normalized_cluster_bounds u γ hstart hsteps).1
     have hScalarCluster (z : ℝ) (hz : MapClusterPt z atTop a) :
-        ((left ξI).1.1 : ℝ) ≤ z ∧ z ≤ ((right ξI).1.1 : ℝ) := by
+        ((left ξI).val.1 : ℝ) ≤ z ∧ z ≤ ((right ξI).val.1 : ℝ) := by
       have hv := normalized_ray_cluster_of_horizontal_ratio_cluster
         u γ hstart hsteps z hz
       obtain ⟨ηI, hη, hFace⟩ := hClusterI (z, 1 - z) hv
       have hFaceBounds := ((hEndpoints ξI).2.2 ηI).mp hFace
-      have hCoord : (ηI.1.1 : ℝ) = z := congrArg Prod.fst hη
+      have hCoord : (ηI.val.1 : ℝ) = z := congrArg Prod.fst hη
       rw [← hCoord]
       exact ⟨by exact_mod_cast hFaceBounds.1,
         by exact_mod_cast hFaceBounds.2⟩
@@ -315,23 +303,19 @@ theorem exists_full_event_geodesic_neighbor_increment_upper_bounds
     change IsLocallyRightmostGeodesic (processEnvironment s) u ρNW ∧
       (∀ j, Bplus (hL (D kNW)) (ρNW j) (ρNW (j + 1)) s =
         processEnvironment s (ρNW j)) ∧
-      ∃ d : ℕ → ℕ × ℕ,
-        (∀ j, (d j).1 + (d j).2 = j ∧
-          ρNW j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
+      ∃ d : ℕ → ℕ × ℕ, (∀ j, (d j).1 + (d j).2 = j ∧ ρNW j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
         approachesFaceInterval d (left (D kNW)) (right (D kNW)) at hNWData
     change IsLocallyRightmostGeodesic (processEnvironment s) u ρSE ∧
       (∀ j, Bplus (hL (D kSE)) (ρSE j) (ρSE (j + 1)) s =
         processEnvironment s (ρSE j)) ∧
-      ∃ d : ℕ → ℕ × ℕ,
-        (∀ j, (d j).1 + (d j).2 = j ∧
-          ρSE j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
+      ∃ d : ℕ → ℕ × ℕ, (∀ j, (d j).1 + (d j).2 = j ∧ ρSE j = u + (((d j).1 : ℤ), ((d j).2 : ℤ))) ∧
         approachesFaceInterval d (left (D kSE)) (right (D kSE)) at hSEData
     obtain ⟨hNWLocal, _, dNW, hNWEnd, hNWFace⟩ := hNWData
     obtain ⟨hSELocal, _, dSE, hSEEnd, hSEFace⟩ := hSEData
     obtain ⟨hOrderNW, hOrderSE⟩ :=
       ordinary_ray_bracketed_by_separated_barriers u γ ρNW ρSE dNW dSE
         (left (D kNW)) (right (D kNW)) (left (D kSE)) (right (D kSE))
-        ((left ξI).1.1 : ℝ) ((right ξI).1.1 : ℝ)
+        ((left ξI).val.1 : ℝ) ((right ξI).val.1 : ℝ)
         hNWEnd hSEEnd hNWFace hSEFace hSepNW hSepSE hABounds hScalarCluster
     intro x
     have hBound := eventually_neighbor_upper_bounds_between_face_barriers

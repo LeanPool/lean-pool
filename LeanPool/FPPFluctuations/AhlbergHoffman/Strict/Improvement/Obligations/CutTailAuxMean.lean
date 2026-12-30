@@ -202,14 +202,15 @@ variable {π S rObs K H aₙ b ℓ}
 
 theorem cutControl_le_majorant {V : World π.U (Bool × ℤ) → ℝ≥0∞}
     (hV : ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
-      (∀ u : ℝ, (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤ (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u →
-        (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
+      (∀ u : ℝ, (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤ (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u →
+        (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
         ENNReal.ofReal |gaugeAt π (gridRoad g n 0 ℓ) x u| ≤ V x) ∧
-      (∀ u u' : ℝ, (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤ (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u
+      (∀ u u' : ℝ, (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤
+          (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u
       →
-        (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
-        (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤ (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u' →
-        (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u' ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
+        (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
+        (longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6 ≤ (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u' →
+        (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u' ≤ (longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6 →
         ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π (gridRoad g n 0 ℓ) x) u u'| ≤ V x)) :
     ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
       cutControl π S rObs K H aₙ b ℓ x ≤ majorant π S rObs K aₙ b ℓ V x := by

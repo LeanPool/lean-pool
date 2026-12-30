@@ -27,7 +27,7 @@ lemma exists_end (hf : IsCoveringMap f) (y : Y) (g : FundamentalGroup X (f y)) :
   by
   obtain ⟨g⟩ := g
   obtain ⟨γ, rfl⟩ := cl_surj g
-  obtain ⟨Γ, h1, h2⟩ := hf.exists_path_lifts γ y γ.source
+  obtain ⟨Γ, h1, h2⟩ := hf.exists_path_lifts γ.toContinuousMap y γ.source
   exact ⟨Γ 1, γ, ⟨Γ, h2, rfl⟩, (congrFun h1 1).trans γ.target, congrFun h1, rfl⟩
 
 /-- two loops whose lifts have the same end point differ by the image of a loop -/

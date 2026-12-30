@@ -79,7 +79,7 @@ theorem X8_lipschitzOnWith {n : ℕ} {f : (Fin n → ℝ) → (Fin n → ℝ)} {
   rw [dist_eq_norm, dist_eq_norm]
   calc ‖f x - f y‖ ≤ len (f x - f y) := norm_le_len _
     _ ≤ L * len (x - y) := h x hx y hy
-    _ ≤ L * (n * ‖x - y‖) := mul_le_mul_of_nonneg_left (len_le _) L.2
+    _ ≤ L * (n * ‖x - y‖) := mul_le_mul_of_nonneg_left (len_le _) L.val_nonneg
     _ = ((L * n : ℝ≥0) : ℝ) * ‖x - y‖ := by push_cast; ring
 
 /-- A map Lipschitz for the Euclidean length on `S` sends null subsets of `S` to null sets. -/

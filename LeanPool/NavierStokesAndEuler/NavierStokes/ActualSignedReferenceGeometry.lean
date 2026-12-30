@@ -863,7 +863,6 @@ theorem radial_jets_zero_outside {f : ℕ → FullPoint → E} {α : ℝ}
       filter_upwards [hΩ.mem_nhds hx, hρ (isClosed_Icc.isOpen_compl.mem_nhds hc)] with y hy hout
       exact hz n y hy (fun h => hout ⟨h.1.le, h.2.le⟩)
     rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq hg m, iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply]
 
 theorem radial_class_bounded_jets {f : ℕ → FullPoint → E} {α : ℝ}
     (hf : MemClass ActualSignedStageControls.fullStrip
@@ -1192,7 +1191,7 @@ theorem zero_native_smooth_and_flat :
       ∀ y ∈ ActualSignedPhysicalData.nativePast, nativeQ y = 1/2 ∨ nativeQ y = 2 → ∀ m,
         iteratedFDeriv ℝ m (fun _ : Native => (0 : E)) y = 0 := by
   refine ⟨contDiffOn_const, fun _ _ _ _ => ?_⟩
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  simp only [iteratedFDeriv_fun_zero]
 
 variable {β : ℝ}
   (hR : ∀ q, PeriodizedWaveBounds.UniformLocalJets ActualSignedStageControls.fullStrip

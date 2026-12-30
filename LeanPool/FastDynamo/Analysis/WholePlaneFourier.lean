@@ -237,7 +237,7 @@ theorem fibreTempered_l2 (L : F →L[ℂ] G) (f : WholePlaneL2 F) :
   have hint : Integrable (fun x : WholePlane ↦ phi x • ((f : WholePlane → F) x)) volume :=
     memLp_one_iff_integrable.mp <|
       (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] F →L[ℂ] F).memLp_of_bilin
-        1 (phi.memLp 2 volume) (Lp.memLp f)
+        1 (phi.memLp 2 (by norm_num) volume) (Lp.memLp f)
   calc
     fibreTempered L (wholePlaneL2ToTempered F f) phi =
         L ((wholePlaneL2ToTempered F f) phi) := rfl

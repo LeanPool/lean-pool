@@ -89,7 +89,7 @@ theorem dense_domain_of_surjective_add_I (A : H →ₗ.[ℂ] H) (hsym : A.IsForm
   intro x hx
   obtain ⟨ψ, hψ⟩ := hplus x
   -- `x` is orthogonal to the domain, and `ψ` lies in it.
-  have hx0 : ⟪(ψ : H), x⟫_ℂ = 0 := (Submodule.mem_orthogonal _ x).mp hx (ψ : H) ψ.2
+  have hx0 : ⟪(ψ : H), x⟫_ℂ = 0 := (Submodule.mem_orthogonal _ x).mp hx (ψ : H) ψ.property
   -- Symmetry makes the diagonal form real.
   have hreal : ((starRingEnd ℂ) ⟪(ψ : H), A ψ⟫_ℂ) = ⟪(ψ : H), A ψ⟫_ℂ := by
     rw [inner_conj_symm]; exact hsym ψ ψ

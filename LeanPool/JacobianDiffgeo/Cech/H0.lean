@@ -67,37 +67,37 @@ theorem toC0'_injective : Function.Injective (toC0' D 𝒰) := by
   apply Subtype.ext
   let e := MeroGermOn.congrSet (iUnion_U_eq 𝒰).symm
   apply e.injective
-  apply RS.MeroGermOn.glue_unique (fun i => (𝒰.U i).2)
+  apply RS.MeroGermOn.glue_unique (fun i => (𝒰.U i).is_open')
   intro i
   change RS.MeroGermOn.restrict _ (RS.MeroGermOn.restrict _ _) =
     RS.MeroGermOn.restrict _ (RS.MeroGermOn.restrict _ _)
   rw [RS.MeroGermOn.restrict_restrict, RS.MeroGermOn.restrict_restrict]
-  exact congrArg (fun z : LinearMap.ker (d0 D 𝒰) => (z.1 i).val) heq
+  exact congrArg (fun z : LinearMap.ker (d0 D 𝒰) => (z.val i).val) heq
 
 theorem toC0'_surjective : Function.Surjective (toC0' D 𝒰) := by
   intro f
   let g : ∀ i, RS.MeroGermOn X (𝒰.U i : Set X) :=
-    fun i => (f.1 i : RS.MeroGermOn X (𝒰.U i : Set X))
+    fun i => (f.val i : RS.MeroGermOn X (𝒰.U i : Set X))
   have hcompat : ∀ i j, RS.MeroGermOn.restrict
       (Set.inter_subset_left : (𝒰.U i : Set X) ∩ 𝒰.U j ⊆ 𝒰.U i)
       (g i) = RS.MeroGermOn.restrict (Set.inter_subset_right : (𝒰.U i : Set X) ∩ 𝒰.U j ⊆ 𝒰.U j)
           (g j) := by
     intro i j
-    have hcomp : LinSysOn.restrictL D inf_le_right (f.1 j) =
-        LinSysOn.restrictL D inf_le_left (f.1 i) := sub_eq_zero.mp (congrFun f.2 (i, j))
+    have hcomp : LinSysOn.restrictL D inf_le_right (f.val j) =
+        LinSysOn.restrictL D inf_le_left (f.val i) := sub_eq_zero.mp (congrFun f.property (i, j))
     exact (congrArg Subtype.val hcomp).symm
-  obtain ⟨Φ, hΦ⟩ := RS.MeroGermOn.exists_glue (fun i => (𝒰.U i).2) g hcompat
+  obtain ⟨Φ, hΦ⟩ := RS.MeroGermOn.exists_glue (fun i => (𝒰.U i).is_open') g hcompat
   let e := MeroGermOn.congrSet (iUnion_U_eq 𝒰)
   have hrestr (i : Fin 𝒰.n) : RS.MeroGermOn.restrict (𝒰.le_base i) (e Φ) = g i :=
     (RS.MeroGermOn.restrict_restrict _ _ Φ).trans (hΦ i)
   have hΦmem : e Φ ∈ RS.LinSysOn D (Ω : Set X) := by
-    apply (RS.mem_linSysOn_iff_of_isOpen Ω.2).2
+    apply (RS.mem_linSysOn_iff_of_isOpen Ω.is_open').2
     intro x hx
     obtain ⟨i, hi⟩ := 𝒰.covers x hx
-    have hord := RS.MeroGermOn.ord_restrict (𝒰.le_base i) (𝒰.U i).2 Ω.2 hi (e Φ)
+    have hord := RS.MeroGermOn.ord_restrict (𝒰.le_base i) (𝒰.U i).is_open' Ω.is_open' hi (e Φ)
     rw [hrestr i] at hord
     rw [← hord]
-    exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).2).1 (f.1 i).2 x hi
+    exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).is_open').1 (f.val i).property x hi
   refine ⟨⟨e Φ, hΦmem⟩, ?_⟩
   apply Subtype.ext
   funext i

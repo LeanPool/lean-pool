@@ -42,7 +42,7 @@ theorem exists_ordered_circle_port_intervals {n : ℕ} (c : Fin n → ℝ)
       ∀ i j, i < j → v i < u j := by
   let U : Fin n → Set ℝ := fun i => Ioo 0 1 ∩ (fun t : ℝ => (ee t : ℂ)) ⁻¹' O i
   have hU : ∀ i, IsOpen (U i) := fun i =>
-    isOpen_Ioo.inter ((hO i).preimage continuous_ee.subtype_val)
+    isOpen_Ioo.inter ((hO i).preimage continuous_ee.subtypeVal)
   have hcU : ∀ i, c i ∈ U i := fun i => ⟨hc01 i, hcO i⟩
   obtain ⟨u, v, huv, horder⟩ := exists_ordered_port_intervals c hc U hU hcU
   refine ⟨u, v, ?_, horder⟩

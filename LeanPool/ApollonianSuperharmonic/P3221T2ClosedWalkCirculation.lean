@@ -221,7 +221,7 @@ private theorem divergence :
       rw [sub_self] at ht
       intro z
       have hv := congrArg (fun f : GaussianInt →₀ ℤ => f z) ht
-      simpa only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.zero_apply,
+      simpa only [sub_apply, add_apply, zero_apply,
         translation] using hv
 
 private theorem Qadd :
@@ -366,7 +366,7 @@ private theorem absent :
       | cons b l =>
           obtain ⟨he, ht⟩ := List.isChain_cons_cons.mp hchain
           simpa only [List.tail_cons, List.zip_cons_cons, List.map_cons,
-            List.sum_cons, Finsupp.add_apply, stepzero a b he, zero_add] using ih ht
+            List.sum_cons, add_apply, stepzero a b he, zero_add] using ih ht
 
 private theorem boundary :
     (by
@@ -395,10 +395,10 @@ private theorem boundary :
   intro S H V translation Q Qsub Qtranslation c D p hH hV
   have hHf : H p = c - c.mapDomain (fun z => z + ⟨0, 1⟩) := by
     ext z
-    simp only [Finsupp.sub_apply, translation, hH]
+    simp only [sub_apply, translation, hH]
   have hVf : V p = c.mapDomain (fun z => z + 1) - c := by
     ext z
-    simp only [Finsupp.sub_apply, translation, hV]
+    simp only [sub_apply, translation, hV]
   rw [hHf, hVf, Qsub, Qsub, Qtranslation, Qtranslation]
   simp only [Q, Finsupp.sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl

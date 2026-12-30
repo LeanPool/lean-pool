@@ -67,7 +67,7 @@ theorem wall_crossing (T : Plane ≃L[ℝ] (Fin 2 → ℝ)) (t t' : Fin 2) (htt 
     {a b : ℤ × ℤ} (γ : grid.Walk a b)
     (hbox : ∀ y ∈ γ.support, sLo < T (toPlane y) t' ∧ T (toPlane y) t' < sHi)
     (hleft : T (toPlane a) t < w - ρ) (hright : w + ρ < T (toPlane b) t) :
-    ∃ y ∈ γ.support, ∃ j : ℤ, p.1.1 j = y := by
+    ∃ y ∈ γ.support, ∃ j : ℤ, p.val.1 j = y := by
   exact WallCrossingAux.wall_crossing_aux T t t' htt w ρ sLo sHi p hstrip hspan γ hbox hleft hright
 
 end AhlbergHoffman.Strict.Improvement

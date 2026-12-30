@@ -61,19 +61,19 @@ theorem hooleyPrimeDirichletTerm_eq (Q : ℤ[X]) (t : ℝ) (q : ℕ) (σ : ℝ)
 
 theorem summable_hooleyPrimeDirichletTerm {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {t σ : ℝ} (ht : 0 ≤ t) {q : ℕ} (hq : 0 < q) (hσ : 1 < σ) :
-    Summable (fun x : Nat.Primes × ℕ+ => hooleyPrimeDirichletTerm Q t q σ x.1.1 x.2.1) := by
+    Summable (fun x : Nat.Primes × ℕ+ => hooleyPrimeDirichletTerm Q t q σ x.1.val x.2.val) := by
   have H := summable_squarefree_prime_cofactors
     (fun n => hooleyMomentCoefficient Q t q n * (n : ℝ) ^ (-σ))
     (fun n => mul_nonneg (hooleyMomentCoefficient_nonneg Q t q n)
       (Real.rpow_nonneg (Nat.cast_nonneg _) _))
     (fun n hn => by simp [hooleyMomentCoefficient, hn])
     (by simpa only [mul_right_comm] using summable_log_hooleyDirichlet hQ ht hq hσ)
-  exact H.congr (fun x => hooleyPrimeDirichletTerm_eq Q t q σ x.1.2 x.2.1)
+  exact H.congr (fun x => hooleyPrimeDirichletTerm_eq Q t q σ x.1.property x.2.val)
 
 theorem neg_deriv_hooleyDirichlet_eq_prime_sum {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {t σ : ℝ} (ht : 0 ≤ t) {q : ℕ} (hq : 0 < q) (hσ : 1 < σ) :
     -deriv (hooleyDirichlet Q t q) σ =
-      ∑' p : Nat.Primes, ∑' m : ℕ, hooleyPrimeDirichletTerm Q t q σ p.1 m := by
+      ∑' p : Nat.Primes, ∑' m : ℕ, hooleyPrimeDirichletTerm Q t q σ p.val m := by
   rw [deriv_hooleyDirichlet hQ ht hq hσ, neg_neg]
   have H := tsum_squarefree_log_eq_prime_cofactors
     (fun n => hooleyMomentCoefficient Q t q n * (n : ℝ) ^ (-σ))
@@ -89,28 +89,29 @@ theorem neg_deriv_hooleyDirichlet_eq_prime_sum {Q : ℤ[X]} (hQ : NoFixedPrimeDi
     _ = _ := H.trans (by
       apply tsum_congr
       intro p
-      rw [← tsum_pnat_eq_tsum_of_eq_zero (hooleyPrimeDirichletTerm_zero Q t q σ p.1)]
+      rw [← tsum_pnat_eq_tsum_of_eq_zero (hooleyPrimeDirichletTerm_zero Q t q σ p.val)]
       apply tsum_congr
       intro m
-      exact hooleyPrimeDirichletTerm_eq Q t q σ p.2 m.1)
+      exact hooleyPrimeDirichletTerm_eq Q t q σ p.property m.val)
 
 theorem summable_hooleyPrimeDirichletTerm_nat {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {t σ : ℝ} (ht : 0 ≤ t) {q : ℕ} (hq : 0 < q) (hσ : 1 < σ) :
-    Summable (fun x : Nat.Primes × ℕ => hooleyPrimeDirichletTerm Q t q σ x.1.1 x.2) := by
+    Summable (fun x : Nat.Primes × ℕ => hooleyPrimeDirichletTerm Q t q σ x.1.val x.2) := by
   have H := summable_hooleyPrimeDirichletTerm hQ ht hq hσ
-  apply (summable_prod_of_nonneg (fun x => hooleyPrimeDirichletTerm_nonneg Q t q σ x.1.2 x.2)).mpr
+  apply (summable_prod_of_nonneg (fun x =>
+    hooleyPrimeDirichletTerm_nonneg Q t q σ x.1.property x.2)).mpr
   refine ⟨fun p => summable_pnat_iff_summable_nat.mp (H.prod_factor p), ?_⟩
   convert H.prod using 1
   ext p
-  exact (tsum_pnat_eq_tsum_of_eq_zero (hooleyPrimeDirichletTerm_zero Q t q σ p.1)).symm
+  exact (tsum_pnat_eq_tsum_of_eq_zero (hooleyPrimeDirichletTerm_zero Q t q σ p.val)).symm
 
 theorem neg_deriv_hooleyDirichlet_eq_cofactor_sum {Q : ℤ[X]} (hQ : NoFixedPrimeDivisor Q)
     {t σ : ℝ} (ht : 0 ≤ t) {q : ℕ} (hq : 0 < q) (hσ : 1 < σ) :
     -deriv (hooleyDirichlet Q t q) σ =
-      ∑' n : ℕ, ∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.1 n := by
+      ∑' n : ℕ, ∑' p : Nat.Primes, hooleyPrimeDirichletTerm Q t q σ p.val n := by
   rw [neg_deriv_hooleyDirichlet_eq_prime_sum hQ ht hq hσ]
   exact (Summable.tsum_comm
-    (f := fun (p : Nat.Primes) (n : ℕ) => hooleyPrimeDirichletTerm Q t q σ p.1 n)
+    (f := fun (p : Nat.Primes) (n : ℕ) => hooleyPrimeDirichletTerm Q t q σ p.val n)
     (summable_hooleyPrimeDirichletTerm_nat hQ ht hq hσ)).symm
 
 end NairTenenbaum

@@ -82,7 +82,7 @@ theorem blpp_limit_slab_independent {Ω : Type*} [MeasurableSpace Ω]
     (blpp_block_limit_of_limit μ W Q φ hlim)
   have hfinite : ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → XD)
       (a b : ι → ℝ),
-      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, a i ≤ (z i j).val 2) → (∀ i j, (z i j).val 3 ≤ b i) →
       (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
       Q.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => Q.toMeasure.map (fun g j => g (z i j))) :=

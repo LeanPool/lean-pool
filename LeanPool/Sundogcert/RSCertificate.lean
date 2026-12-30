@@ -93,9 +93,9 @@ theorem rs_unique {p q : F[X]} {s : Finset (Fin S.n)} (hp : p.natDegree < S.k)
     (hq : q.natDegree < S.k) (hk : S.k ≤ s.card)
     (hagree : ∀ i ∈ s, p.eval (S.nodes i) = q.eval (S.nodes i)) : p = q := by
   refine Polynomial.eq_of_natDegree_lt_card_of_eval_eq p q
-    (f := fun i : {x // x ∈ s} => S.nodes i.1) ?_ ?_ ?_
+    (f := fun i : {x // x ∈ s} => S.nodes i.val) ?_ ?_ ?_
   · intro a b hab; exact Subtype.ext (S.hnodes hab)
-  · intro i; exact hagree i.1 i.2
+  · intro i; exact hagree i.val i.property
   · rw [Fintype.card_coe]; exact lt_of_lt_of_le (max_lt hp hq) hk
 
 omit [DecidableEq F] in

@@ -180,8 +180,7 @@ private theorem memLp_volume_of_memLp_restrict_of_support_q_local
     (hmeas : AEStronglyMeasurable h volume) (hsupp : Function.support h ⊆ s)
     (hh : MemLp h (ENNReal.ofReal q) (volume.restrict s)) :
     MemLp h (ENNReal.ofReal q) volume := by
-  rw [memLp_iff] at hh ⊢
-  rwa [eLpNorm_restrict_eq_of_support_subset hmeas hsupp] at hh
+  exact CKN.Foundation.Measure.memLp_volume_of_memLp_restrict_of_support hmeas hsupp hh
 
 /-- The two families of sources `η fⱼ` and `(∂ⱼ η) fⱼ` built from a smooth cutoff supported
 in a ball and a slice of the force are `L^q`, for `6/5 ≤ q`. -/
@@ -211,7 +210,8 @@ private theorem force_sources_memLp_of_slice_data_local
           (x := x₀) (r := ρ))⟩
   have hF : MemLp (fun y : Vec3 => f (y, s))
       (ENNReal.ofReal q) (volume.restrict B) := by
-    rw [memLp_iff, eLpNorm_eq_eLpNorm' (ENNReal.ofReal_pos.mpr hq0).ne'
+    rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr hq0).ne',
+      eLpNorm_eq_eLpNorm' (ENNReal.ofReal_pos.mpr hq0).ne'
       ENNReal.ofReal_ne_top hf, eLpNorm'_eq_lintegral_eNorm]
     have hI' : (∫⁻ y in B, ‖f (y, s)‖ₑ ^ (ENNReal.ofReal q).toReal) < ⊤ := by
       simpa only [B, ENNReal.toReal_ofReal hq0.le] using hI

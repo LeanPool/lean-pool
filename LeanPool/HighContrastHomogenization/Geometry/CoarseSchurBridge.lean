@@ -65,8 +65,8 @@ theorem CoeffSpace.exists_ellipticity_on_domain (a : CoeffSpace d)
     (U : Book.Ch02.Domain d) :
     ∃ lam Lam : ℝ, 0 < lam ∧ lam ≤ Lam ∧
       ∀ᵐ x ∂volume, x ∈ (U : Set (Vec d)) →
-        IsEllipticMatrix lam Lam ((⇑a.1 : CoeffField d) x) :=
-  a.2.exists_ae_isEllipticMatrix_of_isBounded U.isDomain.isBoundedDomain.isBounded
+        IsEllipticMatrix lam Lam ((⇑a.val : CoeffField d) x) :=
+  a.property.exists_ae_isEllipticMatrix_of_isBounded U.isDomain.isBoundedDomain.isBounded
 
 /-- A field of the coefficient space, viewed as a coefficient object on a
 nonempty bounded open convex domain: the ellipticity constants are the ones the
@@ -74,16 +74,16 @@ field carries on that domain, and the representative is unchanged. -/
 @[expose]
 def CoeffSpace.coeffOn (a : CoeffSpace d) (U : Book.Ch02.Domain d) :
     Book.Ch02.CoeffOn U where
-  toCoeffField := ⇑a.1
+  toCoeffField := ⇑a.val
   lam := (a.exists_ellipticity_on_domain U).choose
   Lam := (a.exists_ellipticity_on_domain U).choose_spec.choose
   lam_pos := (a.exists_ellipticity_on_domain U).choose_spec.choose_spec.1
   lam_le_Lam := (a.exists_ellipticity_on_domain U).choose_spec.choose_spec.2.1
   aeStronglyMeasurable := by
     intro i j
-    have hbase : AEStronglyMeasurable (fun x : Vec d => (⇑a.1 : Vec d → Mat d) x i j)
+    have hbase : AEStronglyMeasurable (fun x : Vec d => (⇑a.val : Vec d → Mat d) x i j)
         volume :=
-      (continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.1.aestronglyMeasurable
+      (continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.val.aestronglyMeasurable
     refine (hbase.restrict (s := (U : Set (Vec d)))).congr ?_
     filter_upwards [ae_restrict_mem U.measurableSet] with x hx
     simp [restrictCoeffField, hx]
@@ -95,7 +95,7 @@ def CoeffSpace.coeffOn (a : CoeffSpace d) (U : Book.Ch02.Domain d) :
     exact hx hxU
 
 @[simp] theorem CoeffSpace.coeffOn_toCoeffField (a : CoeffSpace d)
-    (U : Book.Ch02.Domain d) : (a.coeffOn U).toCoeffField = ⇑a.1 := rfl
+    (U : Book.Ch02.Domain d) : (a.coeffOn U).toCoeffField = ⇑a.val := rfl
 
 /-! ## The two readings of the coarse block agree -/
 
@@ -105,7 +105,7 @@ theorem coarseBlock_eq_coarseBlockMatrix (a : CoeffSpace d) (U : Book.Ch02.Domai
     coarseBlock (U : Set (Vec d)) a = Book.Ch02.coarseBlockMatrix U (a.coeffOn U) := by
   refine (eq_coarseBlockMatrix_of_isCoarseBlockMatrix ?_).symm
   refine ⟨Book.Ch02.isSymmetricBlockMat_coarseBlockMatrix U (a.coeffOn U), fun P => ?_⟩
-  have hmu : Book.Ch02.doubledMu U (a.coeffOn U) P = Mu (U : Set (Vec d)) P ⇑a.1 :=
+  have hmu : Book.Ch02.doubledMu U (a.coeffOn U) P = Mu (U : Set (Vec d)) P ⇑a.val :=
     Book.Ch02.doubledMu_eq_Mu U (a.coeffOn U) P
   have hquad := (Book.Ch02.doubledMuTheory U (a.coeffOn U)).mu_quadratic P
   rw [← hmu, hquad]
@@ -198,7 +198,7 @@ of `e.reference.aspect.ratio` applies to it with no further hypothesis. -/
 theorem one_le_aspectRatio_coarseBlock_centeredCube [NeZero d] (m : ℤ)
     (a : CoeffSpace d) : 1 ≤ aspectRatio (coarseBlock (centeredCube d m) a) :=
   one_le_aspectRatio_of_schurSigmaStar_le
-    (isSymmetricBlockMat_coarseBlockMatrix (centeredCube d m) ⇑a.1)
+    (isSymmetricBlockMat_coarseBlockMatrix (centeredCube d m) ⇑a.val)
     (blockPosDef_coarseBlock m a)
     (matLoewnerLE_schurSigmaStar_schurSigma_coarseBlock_centeredCube m a)
 

@@ -253,7 +253,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
             let N := intNomeetLength n h
             let p := intNomeetTilt μ n t γ
             let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-            2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             |p - deriv (slopeCost μ) t| ≤ η ∧
             (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
             PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)
@@ -265,7 +265,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ+) (t γ h ξ M : ℝ) (m : ℕ) (I J Y : Set ℝ)
         (_hN : 2 ≤ intNomeetLength n h) (_hM : 0 ≤ M)
-        (_hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1)),
+        (_hb : |intNomeetTilt μ n t γ| < μ.val (pt2 0 1)),
         let N := intNomeetLength n h
         let K := intNomeetCompetition μ n t γ h ξ M 0 I J Y
         let K' := intNomeetCompetition μ n t γ h ξ M m I J Y
@@ -370,7 +370,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
     exact mul_le_mul_of_nonneg_left hmassLower (mul_pos (by norm_num) hp₀).le
   · have hℓFin : ∀ᵐ c ∂volume, ℓ c < ∞ :=
       ae_lt_top hℓ (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hbudget)
-    have htiltStrict : |p| < μ.1 (pt2 0 1) := by linarith only [htilt, hκ]
+    have htiltStrict : |p| < μ.val (pt2 0 1) := by linarith only [htilt, hκ]
     have hM₀ : 0 ≤ M := by linarith only [hM]
     have hdomain := h_int_nomeet_minima_integrable F hexp hatom P hP μ hμ n t γ h ξ M m
       (Icc a b) (Icc d e) (Icc u v) hN hM₀ htiltStrict

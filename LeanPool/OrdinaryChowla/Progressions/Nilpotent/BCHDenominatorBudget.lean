@@ -93,7 +93,7 @@ theorem lieCoordinateHeight_le_exp (d H n : ℕ) {p : ℝ} (hp : 0 ≤ p)
     _ ≤ (Real.exp ((p + 2) ^ 2)) ^ ((2 * d ^ 2 + 2) ^ n) :=
       pow_le_pow_left₀ (by positivity) hbase _
     _ = Real.exp ((((2 * d ^ 2 + 2) ^ n : ℕ) : ℝ) * (p + 2) ^ 2) :=
-      (Real.exp_nat_mul _ _).symm
+      (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp ((p + 2) ^ (3 * n) * (p + 2) ^ 2) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hexponent (by positivity))
     _ = _ := by rw [pow_add]

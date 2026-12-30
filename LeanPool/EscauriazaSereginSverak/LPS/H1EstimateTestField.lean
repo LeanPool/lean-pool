@@ -33,13 +33,10 @@ noncomputable section
 
 namespace ESS
 
-/-- A square-integrable field on the slab is square integrable on the product
-space with the product slab measure. -/
-theorem lps_memLp_slab_to_prod {a b : ℝ} {E : Type} [NormedAddCommGroup E]
-    {F : ParabolicPoint → E} {p : ℝ≥0∞}
-    (hF : MemLp F p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b)))) :
-    MemLp (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q)) p
-      ((volume : Measure Vec3).prod (volume.restrict (Ioo a b))) := by
+private theorem lps_slab_to_prod_measurePreserving {a b : ℝ} :
+    MeasurePreserving parabolicHomeomorph.symm
+      ((volume : Measure Vec3).prod (volume.restrict (Ioo a b)))
+      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) := by
   have hSmeas : MeasurableSet (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b)) :=
     MeasurableSet.univ.prod measurableSet_Ioo
   have hpre : parabolicHomeomorph.symm ⁻¹' spaceTimeSet (Set.univ : Set Vec3) (Ioo a b) =
@@ -51,8 +48,28 @@ theorem lps_memLp_slab_to_prod {a b : ℝ} {E : Type} [NormedAddCommGroup E]
   have hslab : (volume : Measure (Vec3 × ℝ)).restrict ((Set.univ : Set Vec3) ×ˢ Ioo a b) =
       (volume : Measure Vec3).prod (volume.restrict (Ioo a b)) := by
     rw [Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
-  rw [← hslab]
-  exact hF.comp_measurePreserving hmp
+  rwa [← hslab]
+
+/-- Finite-seminorm membership transfers from the slab to its product coordinates. -/
+theorem lps_memLp_slab_to_prod {a b : ℝ} {E : Type} [NormedAddCommGroup E]
+    {F : ParabolicPoint → E} {p : ℝ≥0∞}
+    (hF : AEStronglyMeasurable F
+      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) ∧
+      eLpNorm F p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b))) < ⊤) :
+    AEStronglyMeasurable (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q))
+      ((volume : Measure Vec3).prod (volume.restrict (Ioo a b))) ∧
+    eLpNorm (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q)) p
+      ((volume : Measure Vec3).prod (volume.restrict (Ioo a b))) < ⊤ := by
+  have hmp := lps_slab_to_prod_measurePreserving (a := a) (b := b)
+  exact ⟨hF.1.comp_measurePreserving hmp, (eLpNorm_comp_measurePreserving hF.1 hmp).trans_lt hF.2⟩
+
+/-- Mathlib's `MemLp` also transfers from the slab to its product coordinates. -/
+theorem lps_memLp_slab_to_prod_of_memLp {a b : ℝ} {E : Type} [NormedAddCommGroup E]
+    {F : ParabolicPoint → E} {p : ℝ≥0∞}
+    (hF : MemLp F p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo a b)))) :
+    MemLp (fun q : Vec3 × ℝ => F (parabolicHomeomorph.symm q)) p
+      ((volume : Measure Vec3).prod (volume.restrict (Ioo a b))) :=
+  hF.comp_measurePreserving lps_slab_to_prod_measurePreserving
 
 /-- The slab integral of a field equals the product-space integral of its
 coordinate representative. -/

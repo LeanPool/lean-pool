@@ -127,7 +127,7 @@ instance instAdd : Add (SmoothRealForm n M k) where
     { coeff := fun e z => a.coeff e z + b.coeff e z
       smooth := fun e => (a.smooth e).add (b.smooth e)
       compatible := fun e f z hz v => by
-        simp only [ContinuousAlternatingMap.add_apply, a.compatible e f z hz v,
+        simp only [add_apply, a.compatible e f z hz v,
           b.compatible e f z hz v] }
 
 instance instSMul : SMul ℝ (SmoothRealForm n M k) where
@@ -135,21 +135,21 @@ instance instSMul : SMul ℝ (SmoothRealForm n M k) where
     { coeff := fun e z => c • a.coeff e z
       smooth := fun e => (a.smooth e).const_smul c
       compatible := fun e f z hz v => by
-        simp only [ContinuousAlternatingMap.smul_apply, a.compatible e f z hz v] }
+        simp only [smul_apply, a.compatible e f z hz v] }
 
 instance instNeg : Neg (SmoothRealForm n M k) where
   neg a :=
     { coeff := fun e z => -a.coeff e z
       smooth := fun e => (a.smooth e).neg
       compatible := fun e f z hz v => by
-        simp only [ContinuousAlternatingMap.neg_apply, a.compatible e f z hz v] }
+        simp only [neg_apply, a.compatible e f z hz v] }
 
 instance instSub : Sub (SmoothRealForm n M k) where
   sub a b :=
     { coeff := fun e z => a.coeff e z - b.coeff e z
       smooth := fun e => (a.smooth e).sub (b.smooth e)
       compatible := fun e f z hz v => by
-        simp only [ContinuousAlternatingMap.sub_apply, a.compatible e f z hz v,
+        simp only [sub_apply, a.compatible e f z hz v,
           b.compatible e f z hz v] }
 
 instance instNSMul : SMul ℕ (SmoothRealForm n M k) := ⟨fun m a => (m : ℝ) • a⟩
@@ -217,7 +217,7 @@ def smulFun (h : M → ℝ) (hh : ChartSmooth (n := n) h) (a : SmoothRealForm n 
     have hsymm : f.val.symm (chartTransition e f z) = e.val.symm z := by
       change f.val.symm (f.val (e.val.symm z)) = e.val.symm z
       exact f.val.left_inv hz.2
-    simp only [ContinuousAlternatingMap.smul_apply, a.compatible e f z hz v, hsymm]
+    simp only [smul_apply, a.compatible e f z hz v, hsymm]
 
 @[simp] theorem smulFun_coeff (h : M → ℝ) (hh : ChartSmooth (n := n) h)
     (a : SmoothRealForm n M k) (e : ComplexChart n M) (z : ComplexModel n) :
@@ -452,21 +452,21 @@ theorem exists_pointwiseOrderBound {w : SmoothRealForm n M 2} (hw : w.IsHermitia
       have hβz : IsOneOne (β.coeff e z) := hβ e z hz
       have hK₁ : IsSemipositiveOneOne ((A₁ + A₂) • w.coeff e z - β.coeff e z) := by
         refine ⟨fun u v => ?_, fun v => ?_⟩
-        · simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+        · simp only [sub_apply, smul_apply,
             hwz.1 u v, hβz u v]
         · have h₂v := h₂ e z hz v
           have hw0 := hwz.2 v
-          simp only [coeff_neg, ContinuousAlternatingMap.neg_apply] at h₂v
-          simp only [ContinuousAlternatingMap.sub_apply, ContinuousAlternatingMap.smul_apply,
+          simp only [coeff_neg, neg_apply] at h₂v
+          simp only [sub_apply, smul_apply,
             smul_eq_mul]
           nlinarith
       have hK₂ : IsSemipositiveOneOne ((A₁ + A₂) • w.coeff e z + β.coeff e z) := by
         refine ⟨fun u v => ?_, fun v => ?_⟩
-        · simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+        · simp only [add_apply, smul_apply,
             hwz.1 u v, hβz u v]
         · have h₁v := h₁ e z hz v
           have hw0 := hwz.2 v
-          simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+          simp only [add_apply, smul_apply,
             smul_eq_mul]
           nlinarith
       obtain ⟨hPc₁, hPc₂⟩ := hPc e z hz
@@ -489,7 +489,7 @@ theorem exists_orderUnit_bound {w : SmoothRealForm n M 2} (hw : w.IsHermitian) (
         testSpace n M q) - φ ∈ positiveCone n M q ∧
       c • (⟨formPow w q, formPow_mem_testSpace (fun e z hz => (hw e z hz).1) q⟩ :
         testSpace n M q) + φ ∈ positiveCone n M q := by
-  obtain ⟨c, hc, hb⟩ := exists_pointwiseOrderBound hw q φ.2
+  obtain ⟨c, hc, hb⟩ := exists_pointwiseOrderBound hw q φ.property
   refine ⟨c, hc, fun e z hz => ?_, fun e z hz => ?_⟩
   · change (c • formPow w q - (φ : SmoothRealForm n M (2 * q))).coeff e z ∈ spCone q
     simpa only [coeff_sub, coeff_smul, formPow_coeff] using (hb e z hz).1
@@ -614,7 +614,7 @@ omit hf in
 /-- Pullback of test forms along a holomorphic map, as a linear map. -/
 def pullbackTestLM (hf' : ContMDiff 𝓘(ℂ, ComplexModel k) 𝓘(ℂ, ComplexModel n) ∞ f) (q : ℕ) :
     testSpace n M q →ₗ[ℝ] testSpace k V q where
-  toFun φ := ⟨SmoothRealForm.pullback hf' φ, pullback_mem_testSpace hf' q φ.2⟩
+  toFun φ := ⟨SmoothRealForm.pullback hf' φ, pullback_mem_testSpace hf' q φ.property⟩
   map_add' φ ψ := Subtype.ext (pullback_add hf' (φ : SmoothRealForm n M (2 * q)) ψ)
   map_smul' c φ := by
     ext1

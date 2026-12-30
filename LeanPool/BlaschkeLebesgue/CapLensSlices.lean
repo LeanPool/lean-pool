@@ -96,7 +96,7 @@ theorem integral_capLens_height {a c : ℝ} (ha : a ∈ Icc (-1 : ℝ) 1)
     rfl
   have hi0 : Integrable (fun u : UnitSphere ↦ g ⟪coordinatePole, (u : Space)⟫_ℝ)
       sphereMeasure :=
-    (hg.comp (continuous_const.inner continuous_subtype_val)).integrable_of_hasCompactSupport
+    (hg.comp (continuous_const.inner continuous_subtypeVal)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hi : Integrable (fun u : UnitSphere ↦ f (u : Space)) sphereMeasure := by
     simpa only [hf] using hi0.indicator (measurableSet_sphereCap (latitudeCapAxis c) b)

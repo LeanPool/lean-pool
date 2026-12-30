@@ -489,10 +489,10 @@ def ce (hm : 3 ≤ m) (j : Fin m) : (cycle m hm).Edge :=
     simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
     exact cycleAdj_next (by omega) j⟩
 
-theorem ce_val (hm : 3 ≤ m) (j : Fin m) : (ce hm j).1 = s(j, cycleNext j) := rfl
+theorem ce_val (hm : 3 ≤ m) (j : Fin m) : (ce hm j).val = s(j, cycleNext j) := rfl
 
 theorem mem_ce (hm : 3 ≤ m) (j v : Fin m) :
-    v ∈ (ce hm j).1 ↔ (v = j ∨ v = cycleNext j) := Sym2.mem_iff
+    v ∈ (ce hm j).val ↔ (v = j ∨ v = cycleNext j) := Sym2.mem_iff
 
 theorem ce_injective (hm : 3 ≤ m) : Function.Injective (ce hm) := by
   intro j k h
@@ -523,7 +523,7 @@ theorem ce_surjective (hm : 3 ≤ m) (e : (cycle m hm).Edge) : ∃ j, e = ce hm 
       exact Sym2.eq_swap
 
 theorem mem_inc_iff {Γ : PairGraph} (v : Γ.V) (e : Γ.Edge) :
-    e ∈ Γ.inc v ↔ v ∈ (e.1 : Sym2 Γ.V) := by
+    e ∈ Γ.inc v ↔ v ∈ (e.val : Sym2 Γ.V) := by
   simp [PairGraph.inc]
 
 theorem mem_inc_ce (hm : 3 ≤ m) (v j : Fin m) :
@@ -554,7 +554,7 @@ theorem univ_inc_cycle (hm : 3 ≤ m) (v : Fin m) :
     (Finset.univ : Finset ((cycle m hm).inc v)) = {incPrev hm v, incSelf hm v} := by
   ext e
   simp only [Finset.mem_univ, true_iff, Finset.mem_insert, Finset.mem_singleton]
-  rcases (mem_inc_cycle hm v e.1).1 e.2 with h | h
+  rcases (mem_inc_cycle hm v e.val).1 e.property with h | h
   · exact Or.inl (Subtype.ext h)
   · exact Or.inr (Subtype.ext h)
 
@@ -567,9 +567,9 @@ theorem mem_gAncestors_copyObs (hm : 3 ≤ m) {t : ℕ} (ι : (cycle m hm).Edge 
   · rintro ⟨e, -, he⟩
     simp only [Prod.mk.injEq] at he
     obtain ⟨h1, h2⟩ := he
-    have hval : (copyObs ι v).2 e = ι e.1 := rfl
+    have hval : (copyObs ι v).2 e = ι e.val := rfl
     refine ⟨by rw [← h2, hval, h1], ?_⟩
-    rcases (mem_inc_cycle hm v e.1).1 e.2 with h | h
+    rcases (mem_inc_cycle hm v e.val).1 e.property with h | h
     · left
       have hj : cyclePrev v = j := ce_injective hm (by rw [← h, h1])
       rw [← hj, cycleNext_cyclePrev]
@@ -577,17 +577,17 @@ theorem mem_gAncestors_copyObs (hm : 3 ≤ m) {t : ℕ} (ι : (cycle m hm).Edge 
       exact (ce_injective hm (by rw [← h, h1])).symm
   · rintro ⟨hr, hv | hv⟩
     · refine ⟨incPrev hm v, Finset.mem_univ _, ?_⟩
-      have hfst : (incPrev hm v).1 = ce hm j := by
+      have hfst : (incPrev hm v).val = ce hm j := by
         change ce hm (cyclePrev v) = ce hm j
         rw [hv, cyclePrev_cycleNext]
-      have hval : (copyObs ι v).2 (incPrev hm v) = ι (incPrev hm v).1 := rfl
+      have hval : (copyObs ι v).2 (incPrev hm v) = ι (incPrev hm v).val := rfl
       rw [Prod.ext_iff]
       exact ⟨hfst, by rw [hval, hfst, hr]⟩
     · refine ⟨incSelf hm v, Finset.mem_univ _, ?_⟩
-      have hfst : (incSelf hm v).1 = ce hm j := by
+      have hfst : (incSelf hm v).val = ce hm j := by
         change ce hm v = ce hm j
         rw [hv]
-      have hval : (copyObs ι v).2 (incSelf hm v) = ι (incSelf hm v).1 := rfl
+      have hval : (copyObs ι v).2 (incSelf hm v) = ι (incSelf hm v).val := rfl
       rw [Prod.ext_iff]
       exact ⟨hfst, by rw [hval, hfst, hr]⟩
 
@@ -788,19 +788,19 @@ theorem cycleTarget_moment' (hm : 3 ≤ m) (q : ℝ) (F : Finset (Fin m)) :
       = (-q) ^ ((cycleBoundary m F).card / 2) := cycleTarget_moment m q F
 
 theorem vertSet_image (hm : 3 ≤ m) {S : Finset (GObs (cycle m hm) t)} (B : Finset ↥S) :
-    vertSet hm (B.image (fun p : ↥S => p.1)) = B.image (fun p : ↥S => vtx hm p.1.1) := by
+    vertSet hm (B.image (fun p : ↥S => p.val)) = B.image (fun p : ↥S => vtx hm p.val.1) := by
   rw [vertSet, Finset.image_image]
   rfl
 
 theorem image_val_subset (hm : 3 ≤ m) {S : Finset (GObs (cycle m hm) t)} (B : Finset ↥S) :
-    B.image (fun p : ↥S => p.1) ⊆ S := by
+    B.image (fun p : ↥S => p.val) ⊆ S := by
   intro o ho
   obtain ⟨p, -, hp⟩ := Finset.mem_image.1 ho
   rw [← hp]
-  exact p.2
+  exact p.property
 
 theorem val_inj_on {hm : 3 ≤ m} {S : Finset (GObs (cycle m hm) t)} (B : Finset ↥S) :
-    ∀ _x ∈ B, ∀ _y ∈ B, (_x : ↥S).1 = (_y : ↥S).1 → _x = _y :=
+    ∀ _x ∈ B, ∀ _y ∈ B, (_x : ↥S).val = (_y : ↥S).val → _x = _y :=
   fun _ _ _ _ h => Subtype.ext h
 
 /-- The target moment of a Walsh character of an injectable block. -/
@@ -808,17 +808,17 @@ theorem target_block_moment (hm : 3 ≤ m) (q : ℝ) {S : Finset (GObs (cycle m 
     (hS : GInjectable S) (B : Finset ↥S) :
     (∑ ψ : ↥S → Bool, pushforward (α := (cycle m hm).V → Bool) (cycleTarget m q)
         (gPartyRead S) ψ * ∏ y ∈ B, sgn (ψ y))
-      = (-q) ^ ((cycleBoundary m (B.image (fun p : ↥S => vtx hm p.1.1))).card / 2) := by
+      = (-q) ^ ((cycleBoundary m (B.image (fun p : ↥S => vtx hm p.val.1))).card / 2) := by
   obtain ⟨ι, hι⟩ := hS
   have hSinj : Set.InjOn (fun o : GObs (cycle m hm) t => vtx hm o.1) ↑S := fst_injOn hm hι
   have hinj2 : ∀ x ∈ B, ∀ y ∈ B,
-      vtx hm (x : ↥S).1.1 = vtx hm (y : ↥S).1.1 → x = y :=
-    fun x _ y _ h => Subtype.ext (hSinj x.2 y.2 h)
+      vtx hm (x : ↥S).val.1 = vtx hm (y : ↥S).val.1 → x = y :=
+    fun x _ y _ h => Subtype.ext (hSinj x.property y.property h)
   have h1 : (∑ ψ : ↥S → Bool, pushforward (α := (cycle m hm).V → Bool) (cycleTarget m q)
         (gPartyRead S) ψ * ∏ y ∈ B, sgn (ψ y))
       = ∑ w : (cycle m hm).V → Bool, cycleTarget m q w * ∏ y ∈ B, sgn (gPartyRead S w y) :=
     (Sound.sum_mul_comp (α := (cycle m hm).V → Bool) _ _ _).symm
-  rw [h1, ← cycleTarget_moment' hm q (B.image (fun p : ↥S => vtx hm p.1.1))]
+  rw [h1, ← cycleTarget_moment' hm q (B.image (fun p : ↥S => vtx hm p.val.1))]
   refine Finset.sum_congr rfl fun w _ => ?_
   congr 1
   rw [Finset.prod_image hinj2]
@@ -829,9 +829,9 @@ theorem wit_block_moment (hm : 3 ≤ m) (q : ℝ) {S : Finset (GObs (cycle m hm)
     (hS : GInjectable S) (B : Finset ↥S) :
     (∑ φ : ↥S → Bool,
         pushforward (parWit (cycle m hm) t q) (gRestrict S) φ * ∏ y ∈ B, sgn (φ y))
-      = (-q) ^ ((cycleBoundary m (B.image (fun p : ↥S => vtx hm p.1.1))).card / 2) := by
+      = (-q) ^ ((cycleBoundary m (B.image (fun p : ↥S => vtx hm p.val.1))).card / 2) := by
   obtain ⟨ι, hι⟩ := hS
-  have hAS : B.image (fun p : ↥S => p.1) ⊆ copySet ι :=
+  have hAS : B.image (fun p : ↥S => p.val) ⊆ copySet ι :=
     (image_val_subset hm B).trans hι
   rw [← vertSet_image hm B, ← parWit_block_moment hm q ι hAS, ← Sound.sum_mul_comp]
   refine Finset.sum_congr rfl fun ω _ => ?_
@@ -868,7 +868,7 @@ theorem parWit_ai (hm : 3 ≤ m) (q : ℝ) :
     ext x
     simp [hBfdef, Finset.mem_sigma]
   set A : Fin n → Finset (GObs (cycle m hm) t) :=
-    fun k => (Bf k).image (fun y : ↥(S k) => y.1) with hAdef
+    fun k => (Bf k).image (fun y : ↥(S k) => y.val) with hAdef
   have hAsub : ∀ k, A k ⊆ S k := fun k => image_val_subset hm (Bf k)
   have hAcopy : ∀ k, A k ⊆ copySet (ιf k) := fun k => (hAsub k).trans (hιf k)
   have hAai : ∀ k k', k ≠ k' → Disjoint (gAncestorsOf (A k)) (gAncestorsOf (A k')) := by
@@ -878,7 +878,7 @@ theorem parWit_ai (hm : 3 ≤ m) (q : ℝ) :
   have hAdisj : ∀ k ∈ (Finset.univ : Finset (Fin n)), ∀ k' ∈ (Finset.univ : Finset (Fin n)),
       k ≠ k' → Disjoint (A k) (A k') :=
     fun k _ k' _ h => Sound.disjoint_of_gAI (hAai k k' h)
-  have hvert : ∀ k, vertSet hm (A k) = (Bf k).image (fun p : ↥(S k) => vtx hm p.1.1) :=
+  have hvert : ∀ k, vertSet hm (A k) = (Bf k).image (fun p : ↥(S k) => vtx hm p.val.1) :=
     fun k => vertSet_image hm (Bf k)
   have hL : (∑ φ : (k : Fin n) → ↥(S k) → Bool,
         pushforward (parWit (cycle m hm) t q) (fun ω k => gRestrict (S k) ω) φ

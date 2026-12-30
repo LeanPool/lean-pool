@@ -92,11 +92,11 @@ theorem wedgeAddDivisor_one_chip_right
         simp [wedgeRightVertex, oneChip, hv, hyv]
   | inr q =>
       rw [wedgeAddDivisor_right]
-      change oneChip v q.1 = if (Sum.inr q : Sum G.V {q : H.V // q ≠ y}) =
+      change oneChip v q.val = if (Sum.inr q : Sum G.V {q : H.V // q ≠ y}) =
         wedgeRightVertex G H x y v then 1 else 0
       by_cases hv : v = y
       · subst v
-        simp [wedgeRightVertex, oneChip, q.2]
+        simp [wedgeRightVertex, oneChip, q.property]
       · rw [wedgeRightVertex_unmarked G H x y v hv]
         simp only [Sum.inr.injEq]
         simp [oneChip, Subtype.ext_iff]

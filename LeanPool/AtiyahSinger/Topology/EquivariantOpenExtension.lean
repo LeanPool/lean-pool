@@ -915,6 +915,42 @@ private abbrev invariantSubsetAction (L : Set X)
   one_smul x := Subtype.ext (one_smul G x.val)
   mul_smul g h x := Subtype.ext (mul_smul g h x.val)
 
+omit hGC hGT hLX hTX hLY hTY in
+private def windowExtensionDatum (f : C(X, Y)) (K : Set X) (hK : IsCompact K)
+    (κF : FiniteContinuousRepresentation G) (Z : FiniteBundle Y)
+    (m : Hom Z.Fiber (Bundle.Trivial Y (Fin κF.dimension → ℂ)))
+    (n : Hom (Bundle.Trivial Y (Fin κF.dimension → ℂ)) Z.Fiber)
+    (hmn : ∀ y ∉ f '' K, ∀ v, m.linearMap y (n.linearMap y v) = v)
+    (hnm : ∀ y ∉ f '' K, ∀ v, n.linearMap y (m.linearMap y v) = v) :
+    CompactSupportTriple Z.Fiber (Bundle.Trivial Y (Fin κF.dimension → ℂ)) where
+  control := f '' K
+  isCompact_control := hK.image f.continuous
+  boundary :=
+    let k : C(((f '' K)ᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
+    (m.pullback k).toIso (fun y ↦ by
+      constructor
+      · intro v w hvw
+        exact (hnm y y.property v).symm.trans
+          ((congrArg (n.linearMap y) hvw).trans (hnm y y.property w))
+      · intro v
+        exact ⟨n.linearMap y v, hmn y y.property v⟩)
+
+omit [ContinuousSMul G X] hGC hGT hLX hTX hLY hTY in
+private theorem windowExtensionDatum_equivariant
+    (f : C(X, Y)) (heq : ∀ (g : G) (x : X), f (g • x) = g • f x)
+    (K : Set X) (hK : IsCompact K) (hKinv : ∀ (g : G) (x : X), g • x ∈ K ↔ x ∈ K)
+    (κF : FiniteContinuousRepresentation G) (Z : FiniteBundle Y)
+    (ζ : EquivariantStructure G Z.Fiber)
+    (m : Hom Z.Fiber (Bundle.Trivial Y (Fin κF.dimension → ℂ)))
+    (n : Hom (Bundle.Trivial Y (Fin κF.dimension → ℂ)) Z.Fiber)
+    (hmn : ∀ y ∉ f '' K, ∀ v, m.linearMap y (n.linearMap y v) = v)
+    (hnm : ∀ y ∉ f '' K, ∀ v, n.linearMap y (m.linearMap y v) = v)
+    (hmeq : m.IsEquivariant ζ (.ofFiniteRepresentation κF)) :
+    (windowExtensionDatum f K hK κF Z m n hmn hnm).IsEquivariant ζ
+      (.ofFiniteRepresentation κF) where
+  invariant_control := equivariant_image_invariant f heq hKinv
+  boundary_intertwines g y v := hmeq g y v
+
 omit hGC hGT hLX hLY hTY in
 private theorem exists_stable_extension_of_window_square
     (a : EquivariantSupportBundleTriple G X) (f : C(X, Y)) (hf : IsOpenEmbedding f)
@@ -937,8 +973,8 @@ private theorem exists_stable_extension_of_window_square
     (hLinv : ∀ (g : G) (x : X), g • x ∈ L ↔ x ∈ L) :
     letI := invariantSubsetAction L hLinv
     letI : ContinuousSMul G L := ⟨
-      (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
-    let j : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+      (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
+    let j : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let EL := a.1.source.pullback j
     let FL := a.1.target.pullback j
     let ZL := Z.pullback (f.comp j)
@@ -955,7 +991,7 @@ private theorem exists_stable_extension_of_window_square
         (b.openRestrict f hf heq hc).IsStablyIsomorphic a := by
   let := invariantSubsetAction L hLinv
   let : ContinuousSMul G L := ⟨
-    (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+    (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
   intro j EL FL ZL σL τL ζL TF σF square hsquareEq hsqout'
   let E := a.1.source.Fiber
   let F := a.1.target.Fiber
@@ -965,24 +1001,8 @@ private theorem exists_stable_extension_of_window_square
   have hfxout (x : X) (hx : x ∉ K) : f x ∉ f '' K := by
     rintro ⟨y, hy, hyx⟩
     exact hx ((hf.injective hyx) ▸ hy)
-  let KY := f '' K
-  have hKYinv (g : G) (y : Y) : g • y ∈ KY ↔ y ∈ KY :=
-    equivariant_image_invariant f heq hKinv g y
-  let k : C((KYᶜ : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
-  let β : RelativeTriple Z.Fiber FY KYᶜ := (m.pullback k).toIso (fun y ↦ by
-    constructor
-    · intro v w hvw
-      exact (hnm y y.property v).symm.trans
-        ((congrArg (n.linearMap y) hvw).trans (hnm y y.property w))
-    · intro v
-      exact ⟨n.linearMap y v, hmn y y.property v⟩)
-  let d : CompactSupportTriple Z.Fiber FY := {
-    control := KY
-    isCompact_control := hK.image f.continuous
-    boundary := β }
-  have hd : d.IsEquivariant ζ (.ofFiniteRepresentation κF) := {
-    invariant_control := hKYinv
-    boundary_intertwines g y v := hmeq g y v }
+  let d := windowExtensionDatum f K hK κF Z m n hmn hnm
+  have hd := windowExtensionDatum_equivariant f heq K hK hKinv κF Z ζ m n hmn hnm hmeq
   let ambient : EquivariantSupportBundleTriple G Y :=
     .ofBoundary Z (FiniteBundle.trivial Y κF.dimension) d ζ (.ofFiniteRepresentation κF) hd
   have hambient : ambient.1.datum.control ⊆ Set.range f := by
@@ -1013,10 +1033,9 @@ private theorem exists_stable_extension_of_window_square
     change ((cZ.linearEquiv x).symm w.1, w.2) = w
     rw [hcZ]
     rfl
-  obtain ⟨nativeSquare, hnative⟩ : ∃ nativeSquare : RelativeTriple A₀ A₁ L,
-      ∀ (x : L) (w : A₀ x), nativeSquare.linearEquiv x w = square.linearEquiv x w := by
-    refine ⟨c₀.trans (square.trans c₁), ?_⟩
-    intro x w
+  let nativeSquare : RelativeTriple A₀ A₁ L := c₀.trans (square.trans c₁)
+  have hnative (x : L) (w : A₀ x) :
+      nativeSquare.linearEquiv x w = square.linearEquiv x w := by
     change c₁.linearEquiv x (square.linearEquiv x (c₀.linearEquiv x w)) = _
     rw [hc₀, hc₁]
   let inside : RelativeTriple A₀ A₁ U := nativeSquare.restrictTo hUL
@@ -1036,24 +1055,13 @@ private theorem exists_stable_extension_of_window_square
     apply (tF.linearEquiv x).injective
     rw [LinearEquiv.apply_symm_apply, htF]
   let mX : Hom ZX.Fiber RX.Fiber := tF.toHom.comp (m.pullback f)
-  let nX : Hom RX.Fiber ZX.Fiber := (n.pullback f).comp tF.symm.toHom
-  have hmX (x : X) (w : ZX.Fiber x) : mX.linearMap x w = m.linearMap (f x) w := by
-    change tF.linearEquiv x (m.linearMap (f x) w) = _
-    rw [htF]
-  have hnX (x : X) (w : RX.Fiber x) : nX.linearMap x w = n.linearMap (f x) w := by
-    change n.linearMap (f x) ((tF.linearEquiv x).symm w) = _
-    rw [htFi]
-  let kX : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let outZ : RelativeTriple ZX.Fiber RX.Fiber Kᶜ := (mX.pullback kX).toIso (fun x ↦ by
-    constructor
-    · intro w₁ w₂ h
-      have h' : m.linearMap (f x) w₁ = m.linearMap (f x) w₂ :=
-        (hmX x w₁).symm.trans (h.trans (hmX x w₂))
-      exact (hnm (f x) (hfxout x x.property) w₁).symm.trans
-        ((congrArg (n.linearMap (f x)) h').trans (hnm (f x) (hfxout x x.property) w₂))
-    · intro w
-      refine ⟨n.linearMap (f x) w, ?_⟩
-      exact (hmX x _).trans (hmn (f x) (hfxout x x.property) w))
+  have hmX (x : X) (w : ZX.Fiber x) : mX.linearMap x w = m.linearMap (f x) w :=
+    htF x _
+  let kX : C((Kᶜ : Set X), X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let outZ : RelativeTriple ZX.Fiber RX.Fiber Kᶜ := (mX.pullback kX).toIso (fun x ↦
+    Function.bijective_iff_has_inverse.mpr ⟨fun w ↦ n.linearMap (f x) w,
+      fun v ↦ (congrArg (n.linearMap (f x)) (hmX x v)).trans (hnm (f x) (hfxout x x.property) v),
+      fun w ↦ (hmX x _).trans (hmn (f x) (hfxout x x.property) w)⟩)
   have houtZ (x : (Kᶜ : Set X)) (w : ZX.Fiber x) :
       outZ.linearEquiv x w = m.linearMap (f x) w := hmX x w
   have houtZi (x : (Kᶜ : Set X)) (w : RX.Fiber x) :
@@ -1089,12 +1097,8 @@ private theorem exists_stable_extension_of_window_square
       Prod.ext rfl (hδout ⟨x, hxK⟩ w.1)
     exact (hinside ⟨x, hxU⟩ w).trans
       ((hsqout' ⟨x, hUL hxU⟩ hxK w).trans (hpair.trans (houtside ⟨x, hxK⟩ w).symm))
-  have hcover : U ∪ Kᶜ = Set.univ := by
-    apply Set.eq_univ_of_forall
-    intro x
-    by_cases hx : x ∈ K
-    · exact Or.inl (hKU hx)
-    · exact Or.inr hx
+  have hcover : U ∪ Kᶜ = Set.univ := Set.eq_univ_of_forall fun x ↦
+    (em (x ∈ K)).elim (fun hx ↦ Or.inl (hKU hx)) Or.inr
   have hKcinv (g : G) (x : X) : g • x ∈ Kᶜ ↔ x ∈ Kᶜ := not_congr (hKinv g x)
   obtain ⟨uG, huG, _, huGout⟩ := Iso.exists_equivariant_gluing σ₀ σ₁ U Kᶜ hU
     hK.isClosed.isOpen_compl hcover hUinv hKcinv inside outside hagree hinsideEq houtsideEq
@@ -1115,9 +1119,7 @@ private theorem exists_stable_extension_of_window_square
     exact Set.union_subset haK (Set.empty_subset _)
   have hbControl : (ar.sum (.identity a.1.target τ)).1.datum.control ⊆ K := by
     change f ⁻¹' (f '' K) ∪ ∅ ⊆ K
-    apply Set.union_subset _ (Set.empty_subset _)
-    rintro x ⟨y, hy, hyx⟩
-    exact (hf.injective hyx) ▸ hy
+    rw [Set.union_empty, Set.preimage_image_eq _ hf.injective]
   -- The two global maps now witness the original identity-stable relation on one control.
   have hstable : a.IsStablyIsomorphic ar := by
     refine ⟨RX, a.1.target, σRX, τ, K, hK, hKinv, haControl, hbControl,
@@ -1142,19 +1144,14 @@ private theorem exists_stable_extension_of_window_square
     change vG.linearEquiv x
       (((a.sum (.identity RX σRX)).1.datum.enlarge K hK haControl).boundary.linearEquiv x w) = _
     let M : ZX.Fiber x × F x → RX.Fiber x × F x := fun t ↦ (m.linearMap (f x) t.1, t.2)
-    have hback : M (n.linearMap (f x) w.2, α.linearEquiv x w.1) =
-        (w.2, α.linearEquiv x w.1) :=
-      Prod.ext (hmn (f x) (hfxout x x.property) w.2) rfl
-    have hpair : (w.2, α.linearEquiv x w.1) = M (uG.linearEquiv x w) :=
-      hback.symm.trans (congrArg M hug.symm)
+    have hback : (w.2, α.linearEquiv x w.1) = M (n.linearMap (f x) w.2, α.linearEquiv x w.1) :=
+      Prod.ext (hmn (f x) (hfxout x x.property) w.2).symm rfl
     exact (congrArg (vG.linearEquiv x) hleft).trans
       ((hvG x (α.linearEquiv x w.1, w.2)).trans
-        (hpair.trans (hright (uG.linearEquiv x w)).symm))
-  have hdone : ∃ b : EquivariantSupportBundleTriple G Y,
-      ∃ hc : b.1.datum.control ⊆ Set.range f,
-        (b.openRestrict f hf heq hc).IsStablyIsomorphic a :=
-    ⟨ambient, hambient, EquivariantSupportBundleTriple.isStablyIsomorphic_properties.1.symm hstable⟩
-  exact hdone
+        (hback.trans ((congrArg M hug.symm).trans (hright (uG.linearEquiv x w)).symm)))
+  exact ⟨ambient, hambient,
+    EquivariantSupportBundleTriple.isStablyIsomorphic_properties.1.symm hstable⟩
+
 
 omit hLY in
 /-- A source triple extends stably with compact control inside the actual open image. -/
@@ -1178,8 +1175,8 @@ theorem EquivariantSupportBundleTriple.exists_openExtension
   let : CompactSpace L := isCompact_iff_compactSpace.mp hL
   let := invariantSubsetAction L hLinv
   let : ContinuousSMul G L := ⟨
-    (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
-  let j : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
+  let j : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let EL := a.1.source.pullback j
   let FL := a.1.target.pullback j
   let σL := σ.pullback j (fun _ _ ↦ rfl)
@@ -1452,8 +1449,8 @@ theorem EquivariantSupportBundleTriple.kZeroClass_eq_zero_of_openRestrict
     one_smul x := Subtype.ext (one_smul G x.val)
     mul_smul g h x := Subtype.ext (mul_smul g h x.val) }
   let : ContinuousSMul G L := ⟨
-    (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
-  let j : C(L, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
+  let j : C(L, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let fL := f.comp j
   let CL := C.pullback j
   let σCL := σC.pullback j (fun _ _ ↦ rfl)
@@ -1927,11 +1924,11 @@ theorem equivariantSupportTripleKZeroOpenPushforward_smul
       P.comp (μX (finiteRepresentationClass ρ)) =
         (μY (finiteRepresentationClass ρ)).comp P := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen ρ
   have h : P.comp (μX.flip a) = μY.flip (P a) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     exact DFunLike.congr_fun (hρ ρ) a
   exact DFunLike.congr_fun h r

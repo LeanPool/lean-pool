@@ -25,14 +25,14 @@ namespace LeanPool.Besicovitch
 theorem IsPreconnected.preimage_subtype_of_subset {X : Type*} [TopologicalSpace X]
     {A Q : Set X} (hA : IsPreconnected A) (hAQ : A ⊆ Q) :
     IsPreconnected ((↑) ⁻¹' A : Set Q) := by
-  let inclusion : A → Q := fun x ↦ ⟨x, hAQ x.2⟩
+  let inclusion : A → Q := fun x ↦ ⟨x, hAQ x.property⟩
   have hinclusion : Topology.IsInducing inclusion :=
-    Topology.IsInducing.subtypeVal.codRestrict fun x : A ↦ hAQ x.2
+    Topology.IsInducing.subtypeVal.codRestrict fun x : A ↦ hAQ x.property
   have himage : inclusion '' (univ : Set A) = (↑) ⁻¹' A := by
     ext x
     constructor
     · rintro ⟨y, -, rfl⟩
-      exact y.2
+      exact y.property
     · intro hx
       exact ⟨⟨x, hx⟩, mem_univ _, rfl⟩
   rw [← himage, hinclusion.isPreconnected_image]
@@ -45,7 +45,7 @@ theorem isCompact_connectedComponentIn {X : Type*} [TopologicalSpace X]
   by_cases hx : x ∈ K
   · rw [connectedComponentIn_eq_image hx]
     let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-    exact isClosed_connectedComponent.isCompact.image continuous_subtype_val
+    exact isClosed_connectedComponent.isCompact.image continuous_subtypeVal
   · rw [connectedComponentIn_eq_empty hx]
     exact isCompact_empty
 
@@ -57,12 +57,12 @@ theorem exists_isClopen_between_connectedComponent {X : Type*} [TopologicalSpace
     ∃ H : Set X, IsClopen H ∧ connectedComponent x ⊆ H ∧ H ⊆ U := by
   rw [connectedComponent_eq_iInter_isClopen] at hcomponent
   have hfinite := hU.isClosed_compl.isCompact.inter_iInter_nonempty
-    (fun s : {s : Set X // IsClopen s ∧ x ∈ s} ↦ s) fun s ↦ s.2.1.1
+    (fun s : {s : Set X // IsClopen s ∧ x ∈ s} ↦ s) fun s ↦ s.property.1.1
   rw [← not_disjoint_iff_nonempty_inter, imp_not_comm, not_forall] at hfinite
   obtain ⟨sets, hsets⟩ :=
     hfinite (disjoint_compl_left_iff_subset.2 hcomponent)
   refine ⟨⋂ s ∈ sets, Subtype.val s, ?_, ?_, ?_⟩
-  · exact isClopen_biInter_finset fun s _ ↦ s.2.1
+  · exact isClopen_biInter_finset fun s _ ↦ s.property.1
   · rw [connectedComponent_eq_iInter_isClopen]
     intro y hy
     exact mem_iInter₂.2 fun s _ ↦ mem_iInter.1 hy s
@@ -85,7 +85,7 @@ theorem exists_isClopenWithin_between_connectedComponentIn_closedBall
     ⟨hzQ, Metric.mem_closedBall_self (le_of_lt (hR.trans_lt hRrho))⟩
   let zK : K := ⟨z, hzK⟩
   let U : Set K := (↑) ⁻¹' Metric.ball z R
-  have hU : IsOpen U := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hU : IsOpen U := Metric.isOpen_ball.preimage continuous_subtypeVal
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   have hcomponent_subtype : connectedComponent zK ⊆ U := by
     intro x hx
@@ -100,19 +100,19 @@ theorem exists_isClopenWithin_between_connectedComponentIn_closedBall
     exact image_mono hcomponent_H
   have hHplane_subset : Hplane ⊆ Q ∩ Metric.ball z R := by
     rintro x ⟨y, hyH, rfl⟩
-    exact ⟨y.2.1, hH_U hyH⟩
+    exact ⟨y.property.1, hH_U hyH⟩
   have hHplane_compact : IsCompact Hplane :=
-    hH_clopen.isClosed.isCompact.image continuous_subtype_val
+    hH_clopen.isClosed.isCompact.image continuous_subtypeVal
   refine ⟨Hplane, hHplane_component, hHplane_subset, ?_, hHplane_compact⟩
   constructor
-  · exact hHplane_compact.isClosed.preimage continuous_subtype_val
+  · exact hHplane_compact.isClosed.preimage continuous_subtypeVal
   · rcases isOpen_induced_iff.mp hH_clopen.isOpen with ⟨O, hO, hpreimage⟩
     apply isOpen_induced_iff.mpr
     refine ⟨O ∩ Metric.ball z rho, hO.inter Metric.isOpen_ball, ?_⟩
     ext x
     constructor
     · rintro ⟨hxO, hxrho⟩
-      let y : K := ⟨x, x.2, Metric.ball_subset_closedBall hxrho⟩
+      let y : K := ⟨x, x.property, Metric.ball_subset_closedBall hxrho⟩
       have hyH : y ∈ H := by
         rw [← hpreimage]
         exact hxO

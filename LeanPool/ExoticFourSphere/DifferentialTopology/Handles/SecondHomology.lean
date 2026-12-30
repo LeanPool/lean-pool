@@ -92,7 +92,7 @@ def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) 
  have v : Continuous (fun x : T => radialDirection x.val) :=
    continuous_iff_continuousAt.mpr fun x =>
     (SmoothAt.radialDirection_smoothAt (x.prop : x.val ≠ 0)).continuousAt.comp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
  let r (z : timeParameter × T) := (1 - z.1.val) + z.1.val * ‖z.2.val‖
  let g (z : timeParameter × T) : T :=
    ⟨r z • (radialDirection z.2.val).val,
@@ -108,7 +108,7 @@ def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) 
     ⟨{toFun := g, continuous_toFun :=?_, map_zero_left :=?_, map_one_left :=?_}⟩,?_⟩
  · unfold g
    refine Continuous.subtype_mk ((show Continuous r from by unfold r T Punct; fun_prop).smul
-       (continuous_subtype_val.comp (v.comp continuous_snd))) _
+       (continuous_subtypeVal.comp (v.comp continuous_snd))) _
  · intro x; simp [g, r]
  · intro x; apply Subtype.ext; simp [g, r, scale_radialDirection]
  · apply Eq.mp _ (ContinuousMap.Homotopic.refl (ContinuousMap.id twoSphere))

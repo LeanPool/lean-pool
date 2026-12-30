@@ -94,7 +94,7 @@ theorem mul_target_one_zero :
   rw [add_mul]
   simp only [Fin.isValue, monomial_mul, Finset.union_insert, Finset.insert_union,
     Finset.singleton_union, Finset.mem_insert, Fin.reduceEq, Finset.mem_singleton,
-    or_self, or_false, Finset.insert_eq_of_mem, Finset.union_idempotent, add_left_inj]
+    or_self, or_false, Finset.insert_eq_of_mem, Finset.union_self, add_left_inj]
   congr 1
   decide
 

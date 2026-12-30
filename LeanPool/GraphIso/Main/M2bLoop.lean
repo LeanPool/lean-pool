@@ -186,26 +186,26 @@ section Facts
 theorem ml_inv_iff {N₁ N' n : ℕ} {R : Subgroup (Perm (Fin N₁))} {R' : Subgroup (Perm (Fin N'))}
     (θ : ↥R ≃* ↥R')
     (hθ : ∀ (g : ↥R) (j : ℕ) (hj : j < N₁) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     (hn₁ : n ≤ N₁) (hn' : n ≤ N') {S : List ℕ} (hS : ∀ i ∈ S, i < n) :
     IsInvariant R (ptsSet N₁ S) ↔ IsInvariant R' (ptsSet N' S) := by
   constructor
   · intro h g' hg' u hu
     have hun : u.val < n := hS _ hu
     set g := θ.symm ⟨g', hg'⟩ with hg
-    have e := hθ g u.val (by omega) u.2 hun
+    have e := hθ g u.val (by omega) u.isLt hun
     rw [hg, MulEquiv.apply_symm_apply] at e
     change (g' u).val ∈ S
-    have : (g' ⟨u.val, u.2⟩).val = (g' u).val := rfl
+    have : (g' ⟨u.val, u.isLt⟩).val = (g' u).val := rfl
     rw [← this, e]
-    exact h g.1 g.2 ⟨u.val, by omega⟩ hu
+    exact h g.val g.property ⟨u.val, by omega⟩ hu
   · intro h g hg u hu
     have hun : u.val < n := hS _ hu
-    have e := hθ ⟨g, hg⟩ u.val u.2 (by omega) hun
+    have e := hθ ⟨g, hg⟩ u.val u.isLt (by omega) hun
     change (g u).val ∈ S
-    have : (g ⟨u.val, u.2⟩).val = (g u).val := rfl
+    have : (g ⟨u.val, u.isLt⟩).val = (g u).val := rfl
     rw [← this, ← e]
-    exact h _ (θ ⟨g, hg⟩).2 ⟨u.val, by omega⟩ hu
+    exact h _ (θ ⟨g, hg⟩).property ⟨u.val, by omega⟩ hu
 
 /-- A duplicate-free sublist is no longer than the list. -/
 theorem ml_length_le {l l' : List ℕ} (hnd : l.Nodup) (hsub : ∀ i ∈ l, i ∈ l') :
@@ -274,7 +274,7 @@ theorem ml_handle {sub : HInstData D → Prog (groupSig D) (a, b) Ty.denote (Ty.
   have hORinv : IsInvariant (GensData.denote Nd gsR') (ptsSet Nd OR) := by
     intro g hg u hu
     obtain ⟨huO, hsame⟩ := (hmemOR u.val).1 hu
-    refine (hmemOR _).2 ⟨?_, hsame.trans ⟨u.2, (g u).2, g, hg, rfl⟩⟩
+    refine (hmemOR _).2 ⟨?_, hsame.trans ⟨u.isLt, (g u).isLt, g, hg, rfl⟩⟩
     exact hc.inv g hg u huO
   have hORne : OR ≠ [] := List.ne_nil_of_mem (hsubOR i₀ hi₀)
   have hORv : (WinData.ofPoints Nd OR).Valid Nd := WinData.valid_ofPoints hORnd hORlt
@@ -559,7 +559,7 @@ theorem ml_isLeftCover_map {M : ℕ} {G K : Subgroup (Perm (Fin M))} {rs : List 
       (rs.map (PermData.denote M)).get i := by
   refine ⟨fun i => ?_, fun g hg => ?_⟩
   · rw [List.get_eq_getElem, List.getElem_map]
-    exact h.mem ⟨i, by simpa using i.2⟩
+    exact h.mem ⟨i, by simpa using i.isLt⟩
   · obtain ⟨i, hi⟩ := h.cover g hg
     refine ⟨⟨i, by simp⟩, ?_⟩
     rw [List.get_eq_getElem, List.getElem_map]

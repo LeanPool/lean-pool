@@ -1523,14 +1523,14 @@ def rowPairEndpoints {n : ℕ} (q : RowPair n) : Fin n × Fin n :=
   (rowPairRow q 0, rowPairRow q 1)
 
 theorem rowPair_eq_pair_rows {n : ℕ} (q : RowPair n) :
-    q.1 = {rowPairRow q 0, rowPairRow q 1} := by
+    q.val = {rowPairRow q 0, rowPairRow q 1} := by
   apply Finset.eq_of_subset_of_card_le
   · intro x hx
-    obtain ⟨k, hk⟩ := (q.1.orderIsoOfFin q.2).surjective ⟨x, hx⟩
+    obtain ⟨k, hk⟩ := (q.val.orderIsoOfFin q.property).surjective ⟨x, hx⟩
     have hxrow : x = rowPairRow q k := by
       exact congrArg Subtype.val hk.symm
     fin_cases k <;> simp [hxrow]
-  · simp [q.2, rowPairRow_ne q]
+  · simp [q.property, rowPairRow_ne q]
 
 @[simp] theorem rowPairEndpoints_rowPairOfLT {n : ℕ}
     (i j : Fin n) (hij : i < j) :
@@ -1540,7 +1540,7 @@ theorem rowPair_eq_pair_rows {n : ℕ} (q : RowPair n) :
 theorem orderedPairsConflict_map_endpoints_eq_false_iff {n : ℕ}
     (i j : Fin n) (hij : i < j) (selected : List (RowPair n)) :
     orderedPairsConflict i j (selected.map rowPairEndpoints) = false ↔
-      ∀ q ∈ selected, Disjoint (rowPairOfLT i j hij).1 q.1 := by
+      ∀ q ∈ selected, Disjoint (rowPairOfLT i j hij).val q.val := by
   induction selected with
   | nil => simp [orderedPairsConflict]
   | cons q selected ih =>
@@ -1582,7 +1582,7 @@ def certifiedGreedyTypedStep {n : ℕ}
     let q := rowPairOfLT i j hij
     if HasCertifiedCorePair (explicitRegularizationScale n) X explicitKappa
           (directedPairCostPrecision n) q ∧
-        ∀ r ∈ selected, Disjoint q.1 r.1 then
+        ∀ r ∈ selected, Disjoint q.val r.val then
       q :: selected
     else selected
   else selected
@@ -1602,14 +1602,14 @@ theorem certifiedGreedyOrderedStep_map_endpoints {n : ℕ}
         orderedPairsConflict i j (selected.map rowPairEndpoints) = false
     · have htyped : HasCertifiedCorePair (explicitRegularizationScale n) X
           explicitKappa (directedPairCostPrecision n) (rowPairOfLT i j hij) ∧
-          ∀ r ∈ selected, Disjoint (rowPairOfLT i j hij).1 r.1 :=
+          ∀ r ∈ selected, Disjoint (rowPairOfLT i j hij).val r.val :=
         ⟨h.1, hiff.mp h.2⟩
       rw [ite_eq_left h, ite_eq_left htyped, List.map_cons,
         rowPairEndpoints_rowPairOfLT]
     · have htyped : ¬(HasCertifiedCorePair
           (explicitRegularizationScale n) X explicitKappa
             (directedPairCostPrecision n) (rowPairOfLT i j hij) ∧
-          ∀ r ∈ selected, Disjoint (rowPairOfLT i j hij).1 r.1) := by
+          ∀ r ∈ selected, Disjoint (rowPairOfLT i j hij).val r.val) := by
         intro ht
         exact h ⟨ht.1, hiff.mpr ht.2⟩
       rw [ite_eq_right h, ite_eq_right htyped]
@@ -1678,7 +1678,7 @@ def certifiedRowPairEligibleBit {n : ℕ}
 /-- Prepends a row pair when it is disjoint from every pair already selected. -/
 def greedyRowListStep {n : ℕ}
     (selected : List (RowPair n)) (q : RowPair n) : List (RowPair n) :=
-  if ∀ r ∈ selected, Disjoint q.1 r.1 then q :: selected else selected
+  if ∀ r ∈ selected, Disjoint q.val r.val then q :: selected else selected
 
 /-- Adds a certified eligible row pair to the greedy list when disjointness permits. -/
 def certifiedGreedyEdgeStep {n : ℕ}
@@ -1719,7 +1719,7 @@ theorem certifiedGreedyTypedInnerScan_eq_filterMap_fold {n : ℕ}
         (explicitRegularizationScale n) X explicitKappa
           (directedPairCostPrecision n) (rowPairOfLT i j hij)
     · by_cases hdisjoint : ∀ r ∈ acc,
-          Disjoint (rowPairOfLT i j hij).1 r.1
+          Disjoint (rowPairOfLT i j hij).val r.val
       · simp [certifiedGreedyTypedStep, canonicalRowPairCandidate,
           certifiedGreedyEdgeStep, certifiedRowPairEligibleBit,
           greedyRowListStep, hij, heligible]
@@ -1791,19 +1791,19 @@ theorem explicitThresholdRowPairsList_eq_certifiedFilter {n : ℕ}
 /-- Inserts a row pair into a finite matching when it is disjoint from every selected pair. -/
 def greedyRowFinsetStep {n : ℕ}
     (selected : Finset (RowPair n)) (q : RowPair n) : Finset (RowPair n) :=
-  if ∀ r ∈ selected, Disjoint q.1 r.1 then insert q selected else selected
+  if ∀ r ∈ selected, Disjoint q.val r.val then insert q selected else selected
 
 @[simp] theorem greedyRowListStep_toFinset {n : ℕ}
     (selected : List (RowPair n)) (q : RowPair n) :
     (greedyRowListStep selected q).toFinset =
       greedyRowFinsetStep selected.toFinset q := by
-  by_cases h : ∀ r ∈ selected, Disjoint q.1 r.1
-  · have hfin : ∀ r ∈ selected.toFinset, Disjoint q.1 r.1 := by
+  by_cases h : ∀ r ∈ selected, Disjoint q.val r.val
+  · have hfin : ∀ r ∈ selected.toFinset, Disjoint q.val r.val := by
       simpa using! h
     rw [greedyRowListStep, ite_eq_left h,
       greedyRowFinsetStep, ite_eq_left hfin]
     simp
-  · have hfin : ¬(∀ r ∈ selected.toFinset, Disjoint q.1 r.1) := by
+  · have hfin : ¬(∀ r ∈ selected.toFinset, Disjoint q.val r.val) := by
       simpa using! h
     rw [greedyRowListStep, ite_eq_right h,
       greedyRowFinsetStep, ite_eq_right hfin]
@@ -1845,7 +1845,7 @@ theorem certifiedGreedyTypedOuterScan_toFinset {n : ℕ}
   rfl
 
 theorem rowPair_not_disjoint_self {n : ℕ} (q : RowPair n) :
-    ¬Disjoint q.1 q.1 := by
+    ¬Disjoint q.val q.val := by
   apply Finset.not_disjoint_iff.mpr
   exact ⟨rowPairRow q 0, rowPairRow_mem q 0, rowPairRow_mem q 0⟩
 

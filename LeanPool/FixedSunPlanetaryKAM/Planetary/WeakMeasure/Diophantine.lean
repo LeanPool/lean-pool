@@ -128,7 +128,7 @@ theorem diophantine_measure {n m rho mu : ℕ} {P : P11Patch n}
   -- x k := psi k / |k|
   let x : {k : Fin m → ℤ // k ≠ 0} → ℝ := fun k => psi k / p11euclid (fun i => ((k.val i) : ℝ))
   have hx : ∀ k, 0 < x k := fun k =>
-    div_pos (hp k k.2) (p11euclid_int_pos k.2)
+    div_pos (hp k k.property) (p11euclid_int_pos k.property)
   let S : {k : Fin m → ℤ // k ≠ 0} → Set (P11Vec n) := fun k =>
     {y ∈ P.K | |p11dot ((p11euclid (fun i => (k.val i : ℝ)))⁻¹ • (fun i => (k.val i : ℝ)))
       (wt k.val y) ^ rho| ≤ (x k) ^ rho}
@@ -151,8 +151,8 @@ theorem diophantine_measure {n m rho mu : ℕ} {P : P11Patch n}
       ENNReal.ofReal (p11Csub n mu (Metric.diam P.K) P.v (M/beta) * beta^(-((mu : ℝ)⁻¹))) *
         ENNReal.ofReal ((x k) ^ ((rho : ℝ)/mu)) := by
     intro k
-    have h1 := sublevel (eps := (x k) ^ rho) (p11_dm_onek_hyp H k.2) (pow_pos (hx k) rho)
-      (hsmall k.1 k.2)
+    have h1 := sublevel (eps := (x k) ^ rho) (p11_dm_onek_hyp H k.property) (pow_pos (hx k) rho)
+      (hsmall k.val k.property)
     refine h1.trans (le_of_eq ?_)
     rw [← ENNReal.ofReal_mul hAb]
     congr 1

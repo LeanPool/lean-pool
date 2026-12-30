@@ -190,11 +190,24 @@ private theorem Z4_gradient_norm_bound {n : ℕ} {p κ q δ : ℝ}
         rw [Real.mul_rpow (by positivity) hI, ← Real.rpow_mul (by positivity),
           mul_one_div_cancel hp0.ne', Real.rpow_one]
 
-/-- One reverse Hölder step for negative powers between the radii `r₁ < r₀`: with a cutoff `η`
-between `B_{r₁}` and `B_{(r₀ + r₁)/2}` and `w = V^{-q/p}`, `V = max v (-δ/2) + δ`, the Sobolev
-inequality for `η w`, the Caccioppoli inequality `Z4_cacc` and `q ≤ p - 1 + q` give
-`‖V^{-q/p}‖_{L^{p*}(B_{r₁})} ≤ CS (1 + 2κ) (2M / (r₀ - r₁)) ‖V^{-q/p}‖_{Lᵖ(B_{r₀})}`. -/
-theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ}
+private theorem Z4_constant_eq {c d p : ℝ} (hc : 0 < c) (hd : 0 < d) :
+    c * (d / c) ^ (1 - p) / d = (c / d) ^ p := by
+  have hcpos : 0 < c / d := div_pos hc hd
+  have e1 : (d / c) ^ (1 - p) = (c / d) ^ (p - 1) := by
+    rw [show d / c = (c / d)⁻¹ from (inv_div _ _).symm,
+      Real.inv_rpow hcpos.le, ← Real.rpow_neg hcpos.le, neg_sub]
+  calc c * (d / c) ^ (1 - p) / d = (c / d) * (c / d) ^ (p - 1) := by
+        rw [e1]
+        ring
+    _ = (c / d) ^ ((1 : ℝ) + (p - 1)) := by
+        rw [Real.rpow_add hcpos, Real.rpow_one]
+    _ = _ := by
+        congr 1
+        ring
+
+section Z4Step
+
+variable {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ}
     (hCS : 0 < CS) (hM : 0 < M) {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     (hS : ∀ (w : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → (Fin n → ℝ)),
       MemSobolevLoc Q p hp1.le w H →
@@ -213,6 +226,14 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {ν : ℝ} (hν : 0 < ν)
     (hstruct : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ : Fin n → ℝ,
       ν * len ξ ^ p ≤ dot (b x ξ) ξ ∧ len (b x ξ) ≤ κ * ν * len ξ ^ (p - 1))
+
+include hp1 hκ0 hCS hM hS hcut hν hstruct
+
+/-- One reverse Hölder step for negative powers between the radii `r₁ < r₀`: with a cutoff `η`
+between `B_{r₁}` and `B_{(r₀ + r₁)/2}` and `w = V^{-q/p}`, `V = max v (-δ/2) + δ`, the Sobolev
+inequality for `η w`, the Caccioppoli inequality `Z4_cacc` and `q ≤ p - 1 + q` give
+`‖V^{-q/p}‖_{L^{p*}(B_{r₁})} ≤ CS (1 + 2κ) (2M / (r₀ - r₁)) ‖V^{-q/p}‖_{Lᵖ(B_{r₀})}`. -/
+theorem Z4_step
     {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hsup : IsSupersolution Q p b v G)
     (hv0 : ∀ᵐ y ∂(volume.restrict (Q : Set (Fin n → ℝ))), 0 ≤ v y) {δ : ℝ} (hδ : 0 < δ)
@@ -316,19 +337,7 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
   have hC := Z4_cacc hp1 hκ0 hq hs0 hps hν hstruct hsup hv0 hδ hη hηc hηQ hη0
   have hcpos : 0 < 2 * p * κ / (p - 1 + q) := div_pos hpk ha
   have hcst : 2 * p * κ * ((p - 1 + q) / (2 * p * κ)) ^ (1 - p) / (p - 1 + q) =
-      (2 * p * κ / (p - 1 + q)) ^ p := by
-    have e1 : ((p - 1 + q) / (2 * p * κ)) ^ (1 - p) = (2 * p * κ / (p - 1 + q)) ^ (p - 1) := by
-      rw [show (p - 1 + q) / (2 * p * κ) = (2 * p * κ / (p - 1 + q))⁻¹ from (inv_div _ _).symm,
-        Real.inv_rpow hcpos.le, ← Real.rpow_neg hcpos.le, neg_sub]
-    calc 2 * p * κ * ((p - 1 + q) / (2 * p * κ)) ^ (1 - p) / (p - 1 + q)
-        = (2 * p * κ / (p - 1 + q)) * (2 * p * κ / (p - 1 + q)) ^ (p - 1) := by
-          rw [e1]
-          ring
-      _ = (2 * p * κ / (p - 1 + q)) ^ ((1 : ℝ) + (p - 1)) := by
-          rw [Real.rpow_add hcpos, Real.rpow_one]
-      _ = _ := by
-          congr 1
-          ring
+      (2 * p * κ / (p - 1 + q)) ^ p := Z4_constant_eq hpk ha
   rw [hcst] at hC
   have hXY := Z4_gradient_norm_bound hp1 hκ0 hq hδ hv0 hη0 hH hHd hX hY
     hX0 hY0 hXQ hYQ hC
@@ -429,6 +438,8 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
             (volume.restrict B0) := by
         rw [e, ← hHv]
         ring
+
+end Z4Step
 
 /-- The `L^P` norm of `V^{-t}`, `V = max v (-δ/2) + δ ≥ δ/2`, on a finite measure, through the
 integral of `V^{-tP}`. -/

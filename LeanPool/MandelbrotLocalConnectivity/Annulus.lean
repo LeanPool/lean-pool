@@ -1485,7 +1485,7 @@ theorem RayFan.raysCcw {F Θ φ A : ℂ → ℂ} {K U : Set ℂ} {z lam : ℂ} {
   have hE0 : 0 < E := mul_pos hp0 Q.e_pos
   set ν : ℂ := p * Λ - 2 * π * I * a with hν
   have hexpν : exp ν = κ := by
-    rw [hν, exp_sub, exp_nat_mul, hΛ, show (2 * π * I * a : ℂ) = a * (2 * π * I) by ring,
+    rw [hν, exp_sub, exp_natCast_mul, hΛ, show (2 * π * I * a : ℂ) = a * (2 * π * I) by ring,
         exp_int_mul_two_pi_mul_I, div_one]
   have hνre : 0 < ν.re := by
     have := congrArg norm hexpν
@@ -1517,7 +1517,7 @@ theorem RayFan.raysCcw {F Θ φ A : ℂ → ℂ} {K U : Set ℂ} {z lam : ℂ} {
   have hTψ : ∀ s ≤ S, exp (T s) = ψ (P 0 s) := fun s hs => by
     rw [hTS s hs, hH.eq _ (hS s hs).2, Q.L_exp, add_sub_cancel, sub_zero]
   have hTexp : ∀ s, ∀ k : ℕ, exp (T (s - k * E)) = κ⁻¹ ^ k * exp (T s) := fun s k => by
-    rw [hTk, exp_sub, exp_nat_mul, hexpν, inv_pow]; field_simp
+    rw [hTk, exp_sub, exp_natCast_mul, hexpν, inv_pow]; field_simp
   have hback : ∀ s, Tendsto (fun k : ℕ => s - k * E) atTop atBot := fun s => by
     have : Tendsto (fun k : ℕ => (k : ℝ) * E) atTop atTop :=
         tendsto_natCast_atTop_atTop.atTop_mul_const hE0
@@ -1781,7 +1781,7 @@ theorem fan_of_rays {N p : ℕ} {a : ℤ} {z lam : ℂ} {th : ℤ → ℝ} (hp :
       congr 1
       obtain ⟨m, hm⟩ := hR.rot r
       simp only [hW]
-      rw [← exp_nat_mul, exp_eq_exp_iff_exists_int, exp_shift]
+      rw [← exp_natCast_mul, exp_eq_exp_iff_exists_int, exp_shift]
       have hm' : (2 : ℂ) ^ N * th r = th (r + a) + m := by exact_mod_cast hm
       exact ⟨m, by push_cast; linear_combination (2 * π * I : ℂ) * hm'⟩
     far := fun s₀ => (far_of hΦ hC s₀).mono fun u hu r s h => hu _ s h

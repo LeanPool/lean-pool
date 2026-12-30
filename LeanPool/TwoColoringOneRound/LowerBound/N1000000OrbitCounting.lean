@@ -56,30 +56,30 @@ private lemma card_outside : Fintype.card AvailFrom3 = n - 3 := by
   simpa using (card_availFrom (s := 3))
 
 private lemma ge_three_of_ne_base (x : SymN)
-    (h0 : x ≠ (baseVertex.1 ⟨0, by decide⟩))
-    (h1 : x ≠ (baseVertex.1 ⟨1, by decide⟩))
-    (h2 : x ≠ (baseVertex.1 ⟨2, by decide⟩)) : 3 ≤ x.1 := by
+    (h0 : x ≠ (baseVertex.val ⟨0, by decide⟩))
+    (h1 : x ≠ (baseVertex.val ⟨1, by decide⟩))
+    (h2 : x ≠ (baseVertex.val ⟨2, by decide⟩)) : 3 ≤ x.val := by
   by_contra hge
-  have hlt : x.1 < 3 := Nat.lt_of_not_ge hge
-  cases hx0 : x.1 with
+  have hlt : x.val < 3 := Nat.lt_of_not_ge hge
+  cases hx0 : x.val with
   | zero =>
-      have : x = (baseVertex.1 ⟨0, by decide⟩) := by
+      have : x = (baseVertex.val ⟨0, by decide⟩) := by
         apply Fin.ext
         simp [baseVertex, baseTuple, hx0]
       exact h0 this
   | succ m =>
       cases hm0 : m with
       | zero =>
-          have hx1 : x.1 = 1 := by simp [hx0, hm0]
-          have : x = (baseVertex.1 ⟨1, by decide⟩) := by
+          have hx1 : x.val = 1 := by simp [hx0, hm0]
+          have : x = (baseVertex.val ⟨1, by decide⟩) := by
             apply Fin.ext
             simp [baseVertex, baseTuple, hx1, n, N1000000Data.n]
           exact h1 this
       | succ m2 =>
           cases hm1 : m2 with
           | zero =>
-              have hx2 : x.1 = 2 := by simp [hx0, hm0, hm1]
-              have : x = (baseVertex.1 ⟨2, by decide⟩) := by
+              have hx2 : x.val = 2 := by simp [hx0, hm0, hm1]
+              have : x = (baseVertex.val ⟨2, by decide⟩) := by
                 apply Fin.ext
                 simp [baseVertex, baseTuple, hx2]
               exact h2 this
@@ -121,58 +121,61 @@ noncomputable instance (k : DirIdx) : Fintype (BaseOrbit k) := by
   infer_instance
 
 theorem baseOrbit_freeCoord_outside {k : DirIdx} (u : BaseOrbit k) (j : FreeCol k) :
-    3 ≤ (u.1.1 j.1).1 := by
-  have hcolNone : colMatch (maskAt k) j.1 = none := j.2
+    3 ≤ (u.val.val j.val).val := by
+  have hcolNone : colMatch (maskAt k) j.val = none := j.property
   -- For each base index `i`, the `(i,j)` bit is `false`, hence `base_i ≠ u_j`.
-  have hne : ∀ i : Fin 3, u.1.1 j.1 ≠ baseVertex.1 i := by
+  have hne : ∀ i : Fin 3, u.val.val j.val ≠ baseVertex.val i := by
     intro i
     have hm :
-        (maskAt k).testBit (i.1 * 3 + j.1.1) = decide (colMatch (maskAt k) j.1 = some i) := by
-      exact maskAt_testBit_eq_decide_colMatch (d := k) (i := i) (j := j.1)
-    have hmFalse : (maskAt k).testBit (i.1 * 3 + j.1.1) = false := by
+        (maskAt k).testBit (i.val * 3 + j.val.val) = decide (colMatch (maskAt k) j.val =
+            some i) := by
+      exact maskAt_testBit_eq_decide_colMatch (d := k) (i := i) (j := j.val)
+    have hmFalse : (maskAt k).testBit (i.val * 3 + j.val.val) = false := by
       -- `colMatch = none`, so it cannot be `some i`.
       simp_all
-    have hdFalse : (dirMask baseVertex u.1).testBit (i.1 * 3 + j.1.1) = false := by
-      simpa [u.2] using hmFalse
+    have hdFalse : (dirMask baseVertex u.val).testBit (i.val * 3 + j.val.val) = false := by
+      simpa [u.property] using hmFalse
     have hb :
-        (dirMask baseVertex u.1).testBit (i.1 * 3 + j.1.1) =
-          decide (baseVertex.1 i = u.1.1 j.1) := by
-      exact dirMask_testBit (u := baseVertex) (v := u.1) (i := i) (j := j.1)
-    have hDecFalse : decide (baseVertex.1 i = u.1.1 j.1) = false := by simpa [hb] using hdFalse
-    have : ¬ baseVertex.1 i = u.1.1 j.1 := of_decide_eq_false hDecFalse
+        (dirMask baseVertex u.val).testBit (i.val * 3 + j.val.val) =
+          decide (baseVertex.val i = u.val.val j.val) := by
+      exact dirMask_testBit (u := baseVertex) (v := u.val) (i := i) (j := j.val)
+    have hDecFalse : decide (baseVertex.val i = u.val.val j.val) = false := by
+        simpa [hb] using hdFalse
+    have : ¬ baseVertex.val i = u.val.val j.val := of_decide_eq_false hDecFalse
     simpa [eq_comm] using this
   exact
-    ge_three_of_ne_base (x := u.1.1 j.1)
+    ge_three_of_ne_base (x := u.val.val j.val)
       (h0 := hne ⟨0, by decide⟩) (h1 := hne ⟨1, by decide⟩) (h2 := hne ⟨2, by decide⟩)
 
 /-- Encode the free coordinates of a base orbit as an embedding into available symbols. -/
 def encodeBaseOrbit (k : DirIdx) (u : BaseOrbit k) : FreeCol k ↪ AvailFrom3 :=
-  ⟨fun j => ⟨u.1.1 j.1, baseOrbit_freeCoord_outside (u := u) (j := j)⟩, by
+  ⟨fun j => ⟨u.val.val j.val, baseOrbit_freeCoord_outside (u := u) (j := j)⟩, by
     intro j₁ j₂ hEq
-    have : u.1.1 j₁.1 = u.1.1 j₂.1 := by
+    have : u.val.val j₁.val = u.val.val j₂.val := by
       -- strip subtypes
       exact congrArg Subtype.val hEq
-    exact Subtype.ext (u.1.2 this)⟩
+    exact Subtype.ext (u.val.property this)⟩
 
-private theorem base_val_lt_three (i : Fin 3) : (baseVertex.1 i).1 < 3 := by fin_cases i <;> decide
+private theorem base_val_lt_three (i : Fin 3) : (baseVertex.val i).val < 3 := by
+    fin_cases i <;> decide
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def decodeTuple (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) : Tuple 3 n :=
   fun j =>
     if hc : colMatch (maskAt k) j = none then
-      (g ⟨j, hc⟩).1
+      (g ⟨j, hc⟩).val
     else
       -- `colMatch ≠ none`, so it must be `some i` for a unique `i`.
-      baseVertex.1 (Classical.choose ((Option.ne_none_iff_exists').1 hc))
+      baseVertex.val (Classical.choose ((Option.ne_none_iff_exists').1 hc))
 
 theorem decodeTuple_of_colMatch_none (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) (j : Fin 3)
     (hc : colMatch (maskAt k) j = none) :
-    decodeTuple (k := k) g j = (g ⟨j, hc⟩).1 := by
+    decodeTuple (k := k) g j = (g ⟨j, hc⟩).val := by
   simp [decodeTuple, hc]
 
 theorem decodeTuple_of_colMatch_some (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) (j i : Fin 3)
     (hc : colMatch (maskAt k) j = some i) :
-    decodeTuple (k := k) g j = baseVertex.1 i := by
+    decodeTuple (k := k) g j = baseVertex.val i := by
   classical
   simp [decodeTuple, hc]
 
@@ -182,11 +185,11 @@ private theorem decodeTuple_injective (k : DirIdx) (g : FreeCol k ↪ AvailFrom3
   intro j₁ j₂ hEq
   by_cases h₁ : colMatch (maskAt k) j₁ = none <;> by_cases h₂ : colMatch (maskAt k) j₂ = none
   · -- both free
-    have hDec₁ : decodeTuple (k := k) g j₁ = (g ⟨j₁, h₁⟩).1 :=
+    have hDec₁ : decodeTuple (k := k) g j₁ = (g ⟨j₁, h₁⟩).val :=
       decodeTuple_of_colMatch_none (k := k) (g := g) (j := j₁) h₁
-    have hDec₂ : decodeTuple (k := k) g j₂ = (g ⟨j₂, h₂⟩).1 :=
+    have hDec₂ : decodeTuple (k := k) g j₂ = (g ⟨j₂, h₂⟩).val :=
       decodeTuple_of_colMatch_none (k := k) (g := g) (j := j₂) h₂
-    have : (g ⟨j₁, h₁⟩).1 = (g ⟨j₂, h₂⟩).1 := by simpa [hDec₁, hDec₂] using hEq
+    have : (g ⟨j₁, h₁⟩).val = (g ⟨j₂, h₂⟩).val := by simpa [hDec₁, hDec₂] using hEq
     have hg : (g ⟨j₁, h₁⟩) = (g ⟨j₂, h₂⟩) := by
       apply Subtype.ext
       exact this
@@ -194,73 +197,74 @@ private theorem decodeTuple_injective (k : DirIdx) (g : FreeCol k ↪ AvailFrom3
     simpa using congrArg Subtype.val this
   · -- free vs fixed
     rcases (Option.ne_none_iff_exists').1 h₂ with ⟨i₂, hi₂⟩
-    have hDec₁ : decodeTuple (k := k) g j₁ = (g ⟨j₁, h₁⟩).1 :=
+    have hDec₁ : decodeTuple (k := k) g j₁ = (g ⟨j₁, h₁⟩).val :=
       decodeTuple_of_colMatch_none (k := k) (g := g) (j := j₁) h₁
-    have hDec₂ : decodeTuple (k := k) g j₂ = baseVertex.1 i₂ :=
+    have hDec₂ : decodeTuple (k := k) g j₂ = baseVertex.val i₂ :=
       decodeTuple_of_colMatch_some (k := k) (g := g) (j := j₂) (i := i₂) hi₂
-    have hval : (g ⟨j₁, h₁⟩).1 = baseVertex.1 i₂ := by simpa [hDec₁, hDec₂] using hEq
-    have hge : 3 ≤ (g ⟨j₁, h₁⟩).1.1 := (g ⟨j₁, h₁⟩).2
-    have hlt : (baseVertex.1 i₂).1 < 3 := base_val_lt_three (i := i₂)
+    have hval : (g ⟨j₁, h₁⟩).val = baseVertex.val i₂ := by simpa [hDec₁, hDec₂] using hEq
+    have hge : 3 ≤ (g ⟨j₁, h₁⟩).val.val := (g ⟨j₁, h₁⟩).property
+    have hlt : (baseVertex.val i₂).val < 3 := base_val_lt_three (i := i₂)
     exact (Nat.not_lt_of_ge hge (by simpa [hval] using hlt)).elim
   · -- fixed vs free
     rcases (Option.ne_none_iff_exists').1 h₁ with ⟨i₁, hi₁⟩
-    have hDec₁ : decodeTuple (k := k) g j₁ = baseVertex.1 i₁ :=
+    have hDec₁ : decodeTuple (k := k) g j₁ = baseVertex.val i₁ :=
       decodeTuple_of_colMatch_some (k := k) (g := g) (j := j₁) (i := i₁) hi₁
-    have hDec₂ : decodeTuple (k := k) g j₂ = (g ⟨j₂, h₂⟩).1 :=
+    have hDec₂ : decodeTuple (k := k) g j₂ = (g ⟨j₂, h₂⟩).val :=
       decodeTuple_of_colMatch_none (k := k) (g := g) (j := j₂) h₂
-    have hval : baseVertex.1 i₁ = (g ⟨j₂, h₂⟩).1 := by simpa [hDec₁, hDec₂] using hEq
-    have hge : 3 ≤ (g ⟨j₂, h₂⟩).1.1 := (g ⟨j₂, h₂⟩).2
-    have hlt : (baseVertex.1 i₁).1 < 3 := base_val_lt_three (i := i₁)
+    have hval : baseVertex.val i₁ = (g ⟨j₂, h₂⟩).val := by simpa [hDec₁, hDec₂] using hEq
+    have hge : 3 ≤ (g ⟨j₂, h₂⟩).val.val := (g ⟨j₂, h₂⟩).property
+    have hlt : (baseVertex.val i₁).val < 3 := base_val_lt_three (i := i₁)
     exact (Nat.not_lt_of_ge hge (by simpa [hval] using hlt)).elim
   · -- both fixed
     rcases (Option.ne_none_iff_exists').1 h₁ with ⟨i₁, hi₁⟩
     rcases (Option.ne_none_iff_exists').1 h₂ with ⟨i₂, hi₂⟩
-    have hDec₁ : decodeTuple (k := k) g j₁ = baseVertex.1 i₁ :=
+    have hDec₁ : decodeTuple (k := k) g j₁ = baseVertex.val i₁ :=
       decodeTuple_of_colMatch_some (k := k) (g := g) (j := j₁) (i := i₁) hi₁
-    have hDec₂ : decodeTuple (k := k) g j₂ = baseVertex.1 i₂ :=
+    have hDec₂ : decodeTuple (k := k) g j₂ = baseVertex.val i₂ :=
       decodeTuple_of_colMatch_some (k := k) (g := g) (j := j₂) (i := i₂) hi₂
-    have : baseVertex.1 i₁ = baseVertex.1 i₂ := by simpa [hDec₁, hDec₂] using hEq
-    have : i₁ = i₂ := baseVertex.2 this
+    have : baseVertex.val i₁ = baseVertex.val i₂ := by simpa [hDec₁, hDec₂] using hEq
+    have : i₁ = i₂ := baseVertex.property this
     have : j₁ = j₂ :=
       colMatch_unique (k := k) (j₁ := j₁) (j₂ := j₂) (i := i₁) hi₁ (by simpa [this] using hi₂)
     simp [this]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def decodeVertex (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) : V :=
-  ⟨decodeTuple (k := k) g, by exact decodeTuple_injective (k := k) g⟩
+  ⟨decodeTuple (k := k) g, private_decl% (decodeTuple_injective (k := k) g)⟩
 
 private lemma decide_base_eq_decodeVertex_eq_decide_colMatch (k : DirIdx)
     (g : FreeCol k ↪ AvailFrom3)
     (i j : Fin 3) :
-    decide (baseVertex.1 i = (decodeVertex (k := k) g).1 j) =
+    decide (baseVertex.val i = (decodeVertex (k := k) g).val j) =
       decide (colMatch (maskAt k) j = some i) := by
   classical
   cases hc : colMatch (maskAt k) j with
   | none =>
-      have hv : (decodeVertex (k := k) g).1 j = (g ⟨j, hc⟩).1 := by
-        have h0 : (decodeVertex (k := k) g).1 j = decodeTuple (k := k) g j := rfl
-        have h1 : decodeTuple (k := k) g j = (g ⟨j, hc⟩).1 :=
+      have hv : (decodeVertex (k := k) g).val j = (g ⟨j, hc⟩).val := by
+        have h0 : (decodeVertex (k := k) g).val j = decodeTuple (k := k) g j := rfl
+        have h1 : decodeTuple (k := k) g j = (g ⟨j, hc⟩).val :=
           decodeTuple_of_colMatch_none (k := k) (g := g) (j := j) hc
         simpa [h0] using h1
-      have hge : 3 ≤ ((decodeVertex (k := k) g).1 j).1 := by simpa [hv] using (g ⟨j, hc⟩).2
-      have hlt : (baseVertex.1 i).1 < 3 := base_val_lt_three (i := i)
-      have hne : baseVertex.1 i ≠ (decodeVertex (k := k) g).1 j := by
+      have hge : 3 ≤ ((decodeVertex (k := k) g).val j).val := by simpa [hv] using (g ⟨j,
+                                                                   hc⟩).property
+      have hlt : (baseVertex.val i).val < 3 := base_val_lt_three (i := i)
+      have hne : baseVertex.val i ≠ (decodeVertex (k := k) g).val j := by
         intro hEqSym
-        have : (baseVertex.1 i).1 = ((decodeVertex (k := k) g).1 j).1 := by
+        have : (baseVertex.val i).val = ((decodeVertex (k := k) g).val j).val := by
           simpa using congrArg Fin.val hEqSym
         exact (Nat.not_lt_of_ge hge (by simpa [this] using hlt)).elim
       simp [hne]
   | some i0 =>
-      have hv : (decodeVertex (k := k) g).1 j = baseVertex.1 i0 := by
-        have h0 : (decodeVertex (k := k) g).1 j = decodeTuple (k := k) g j := rfl
-        have h1 : decodeTuple (k := k) g j = baseVertex.1 i0 :=
+      have hv : (decodeVertex (k := k) g).val j = baseVertex.val i0 := by
+        have h0 : (decodeVertex (k := k) g).val j = decodeTuple (k := k) g j := rfl
+        have h1 : decodeTuple (k := k) g j = baseVertex.val i0 :=
           decodeTuple_of_colMatch_some (k := k) (g := g) (j := j) (i := i0) hc
         simpa [h0] using h1
       by_cases hEq : i = i0
       · simp_all
-      · have hne : baseVertex.1 i ≠ baseVertex.1 i0 := by
+      · have hne : baseVertex.val i ≠ baseVertex.val i0 := by
           intro hEqSym
-          exact hEq (baseVertex.2 hEqSym)
+          exact hEq (baseVertex.property hEqSym)
         have hEq' : i0 ≠ i := by simpa [eq_comm] using hEq
         simp [hv, hne, hEq']
 
@@ -282,12 +286,12 @@ theorem decodeVertex_mask (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) :
       simpa [jNat] using (Nat.mod_lt t (y := 3) this)
     let i : Fin 3 := ⟨iNat, hi⟩
     let j : Fin 3 := ⟨jNat, hj⟩
-    have htDecomp : i.1 * 3 + j.1 = t := by
+    have htDecomp : i.val * 3 + j.val = t := by
       -- `Nat.div_add_mod` is `3*(t/3) + t%3 = t`.
       simpa [iNat, jNat, Nat.mul_comm] using (Nat.div_add_mod t 3)
     have :
-        Nat.testBit (dirMask baseVertex (decodeVertex (k := k) g)) (i.1 * 3 + j.1) =
-          Nat.testBit (maskAt k) (i.1 * 3 + j.1) := by
+        Nat.testBit (dirMask baseVertex (decodeVertex (k := k) g)) (i.val * 3 + j.val) =
+          Nat.testBit (maskAt k) (i.val * 3 + j.val) := by
       simp [dirMask_testBit, maskAt_testBit_eq_decide_colMatch,
         decide_base_eq_decodeVertex_eq_decide_colMatch (k := k) (g := g) (i := i) (j := j)]
     simpa [htDecomp] using this
@@ -310,16 +314,18 @@ noncomputable def decodeBaseOrbit (k : DirIdx) (g : FreeCol k ↪ AvailFrom3) : 
   ⟨decodeVertex (k := k) g, decodeVertex_mask (k := k) g⟩
 
 theorem base_eq_of_colMatch {k : DirIdx} (u : BaseOrbit k) {j i : Fin 3}
-    (h : colMatch (maskAt k) j = some i) : u.1.1 j = baseVertex.1 i := by
+    (h : colMatch (maskAt k) j = some i) : u.val.val j = baseVertex.val i := by
   -- Compare the `(i,j)` bit in the mask equality.
   have hm :
-      (maskAt k).testBit (i.1 * 3 + j.1) = decide (colMatch (maskAt k) j = some i) := by
+      (maskAt k).testBit (i.val * 3 + j.val) = decide (colMatch (maskAt k) j = some i) := by
     exact maskAt_testBit_eq_decide_colMatch (d := k) (i := i) (j := j)
-  have hm' : (maskAt k).testBit (i.1 * 3 + j.1) = true := by simp [hm, h]
-  have hd' : (dirMask baseVertex u.1).testBit (i.1 * 3 + j.1) = true := by simpa [u.2] using hm'
+  have hm' : (maskAt k).testBit (i.val * 3 + j.val) = true := by simp [hm, h]
+  have hd' : (dirMask baseVertex u.val).testBit (i.val * 3 + j.val) = true := by
+      simpa [u.property] using hm'
   have hb :
-      (dirMask baseVertex u.1).testBit (i.1 * 3 + j.1) = decide (baseVertex.1 i = u.1.1 j) := by
-    exact dirMask_testBit (u := baseVertex) (v := u.1) (i := i) (j := j)
+      (dirMask baseVertex u.val).testBit (i.val * 3 + j.val) = decide (baseVertex.val i =
+          u.val.val j) := by
+    exact dirMask_testBit (u := baseVertex) (v := u.val) (i := i) (j := j)
   simp_all
 
 private theorem decode_encode_id (k : DirIdx) :
@@ -334,25 +340,25 @@ private theorem decode_encode_id (k : DirIdx) :
       -- free coordinate
       have hcol' : colMatch (maskAt k) j = none := by simp [hcol]
       have h0 :
-          (decodeBaseOrbit k (encodeBaseOrbit k u)).1.1 j
+          (decodeBaseOrbit k (encodeBaseOrbit k u)).val.val j
             = decodeTuple (k := k) (encodeBaseOrbit k u) j := rfl
       have h1 :
-          decodeTuple (k := k) (encodeBaseOrbit k u) j = (encodeBaseOrbit k u ⟨j, hcol'⟩).1 := by
+          decodeTuple (k := k) (encodeBaseOrbit k u) j = (encodeBaseOrbit k u ⟨j, hcol'⟩).val := by
         simpa using
           (decodeTuple_of_colMatch_none (k := k) (g := encodeBaseOrbit k u) (j := j) hcol')
       have hDec :
-          (decodeBaseOrbit k (encodeBaseOrbit k u)).1.1 j
-            = (encodeBaseOrbit k u ⟨j, hcol'⟩).1 := by
+          (decodeBaseOrbit k (encodeBaseOrbit k u)).val.val j
+            = (encodeBaseOrbit k u ⟨j, hcol'⟩).val := by
         simpa [h0] using h1
       exact hDec.trans (by rfl)
   | some i =>
       -- fixed coordinate
       have hi : colMatch (maskAt k) j = some i := by simp [hcol]
-      have hUi : u.1.1 j = baseVertex.1 i := base_eq_of_colMatch (u := u) (j := j) (i := i) hi
+      have hUi : u.val.val j = baseVertex.val i := base_eq_of_colMatch (u := u) (j := j) (i := i) hi
       have h0 :
-          (decodeBaseOrbit k (encodeBaseOrbit k u)).1.1 j
+          (decodeBaseOrbit k (encodeBaseOrbit k u)).val.val j
             = decodeTuple (k := k) (encodeBaseOrbit k u) j := rfl
-      have h1 : decodeTuple (k := k) (encodeBaseOrbit k u) j = baseVertex.1 i := by
+      have h1 : decodeTuple (k := k) (encodeBaseOrbit k u) j = baseVertex.val i := by
         simpa using
           (decodeTuple_of_colMatch_some (k := k) (g := encodeBaseOrbit k u) (j := j) (i := i) hi)
       simp_all
@@ -364,12 +370,12 @@ private theorem encode_decode_id (k : DirIdx) :
   intro j
   apply Subtype.ext
   -- Both sides are equal as elements of `Fin n`.
-  have h0 : (decodeBaseOrbit k g).1.1 j.1 = decodeTuple (k := k) g j.1 := rfl
-  have h1 : decodeTuple (k := k) g j.1 = (g ⟨j.1, j.2⟩).1 :=
-    decodeTuple_of_colMatch_none (k := k) (g := g) (j := j.1) j.2
-  have hj : (⟨j.1, j.2⟩ : FreeCol k) = j := Subtype.ext rfl
+  have h0 : (decodeBaseOrbit k g).val.val j.val = decodeTuple (k := k) g j.val := rfl
+  have h1 : decodeTuple (k := k) g j.val = (g ⟨j.val, j.property⟩).val :=
+    decodeTuple_of_colMatch_none (k := k) (g := g) (j := j.val) j.property
+  have hj : (⟨j.val, j.property⟩ : FreeCol k) = j := Subtype.ext rfl
   rw [hj] at h1
-  change (decodeBaseOrbit k g).1.1 j.1 = (g j).1
+  change (decodeBaseOrbit k g).val.val j.val = (g j).val
   rw [h0]
   exact h1
 

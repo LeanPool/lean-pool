@@ -140,7 +140,9 @@ def atom : D K := Finsupp.single v 1
 
 open scoped Classical in
 omit [NumberField K] in
-lemma atom_apply (w : V K) : v.atom w = if v = w then 1 else 0 := Finsupp.single_apply
+lemma atom_apply (w : V K) : v.atom w = if v = w then 1 else 0 := by
+  rw [atom, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 open scoped Classical in
 omit [NumberField K] in
@@ -263,7 +265,7 @@ local instance : MulRightMono (FI K) :=
 open scoped Classical in
 lemma fi_int {I : D K} (h : 0 ≤ I) : I.fi ≤ 1 :=
   pos_ind (motive := fun J ↦ J.fi ≤ 1) h (by simp)
-    (by intros; rw [fi_add]; exact mul_le_one' (by assumption) (by assumption))
+    (by intros; rw [fi_add]; exact mul_le_one (by assumption) (by assumption))
     (fun v _ ↦ by rw [fi_atom]; exact v.atomFI_le)
 
 open scoped Classical in

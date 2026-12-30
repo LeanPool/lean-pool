@@ -195,6 +195,6 @@ theorem strUnique : Lit.StrUnique :=
   have hm : MapsTo g (Kf g U) (Kf g U) := fun z hz n => by
     rw [← Function.iterate_succ_apply]; exact hz (n + 1)
   obtain ⟨Ω, T, H, A⟩ := transit hQ.isCompact_Kf hg hm k₁ k₂
-  exact Subtype.ext (A.eq y.2 y'.2)
+  exact Subtype.ext (A.eq y.property y'.property)
 
 end MLC.Str

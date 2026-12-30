@@ -79,7 +79,7 @@ lemma shawm_support {S : Set (GL2 v.F)} (k : IsCompact S) :
   have := isCompact_iff_compactSpace.mp k
   have fin : (F '' S).Finite := by
     rw [← Set.range_domRestrict]
-    exact (law.lc.comp_continuous continuous_subtype_val).range_finite
+    exact (law.lc.comp_continuous continuous_subtypeVal).range_finite
   refine ⟨_,fin.isCompact_biUnion (f:=tsupport) ?_, fun g hg x hx => ?_⟩
   · rintro _ ⟨g,-,rfl⟩; exact (law.reed g).supp
   · exact Set.mem_biUnion (Set.mem_image_of_mem F hg) (subset_tsupport (F g) hx)

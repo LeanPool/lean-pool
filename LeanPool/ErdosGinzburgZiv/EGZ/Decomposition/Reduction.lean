@@ -32,7 +32,7 @@ theorem exists_mem_convexHull_base_sup' {F : ConvexFlag} {S : Set F.Point}
   classical
   let I := {x // x ∈ s}
   let : Nonempty I := ⟨⟨hs.choose, hs.choose_spec⟩⟩
-  have hpoints (i : I) : ∃ q ∈ S, q.base = i.1 := hS i.1 i.2
+  have hpoints (i : I) : ∃ q ∈ S, q.base = i.val := hS i.val i.property
   choose points hmem hbase using hpoints
   let weight : I → ℝ := fun _ ↦ (Fintype.card I : ℝ)⁻¹
   have hcard : (0 : ℝ) < Fintype.card I := by
@@ -49,7 +49,7 @@ theorem exists_mem_convexHull_base_sup' {F : ConvexFlag} {S : Set F.Point}
   · apply hq.base_isLUB.2
     intro i _
     rw [hbase i]
-    exact Finset.le_sup' id i.2
+    exact Finset.le_sup' id i.property
   · apply Finset.sup'_le
     intro x hx
     exact (hbase ⟨x, hx⟩).symm.trans_le

@@ -114,15 +114,15 @@ private theorem euclideanWspSmoothDualBesovBound_estimate1 :
   intro d Q s p h i _ hhmemReal hpconj_toReal_one_le n _ _ hpartial
   calc
     ENNReal.ofReal
-        (cubeBesovPartialNorm Q s.1 p.conjugate.exponent p.conjugate.exponent
+        (cubeBesovPartialNorm Q s.val p.conjugate.exponent p.conjugate.exponent
           n (fun x => h.toField x i)) ≤
         ENNReal.ofReal ((3 : ℝ) ^ ((d : ℝ) / p.conjugate.exponent.toReal) *
-          cubeBesovOverlapPartialNorm Q s.1 p.conjugate.exponent
+          cubeBesovOverlapPartialNorm Q s.val p.conjugate.exponent
             p.conjugate.exponent n (fun x => h.toField x i)) :=
       ENNReal.ofReal_le_ofReal hpartial
     _ = (3 : ℝ≥0∞) ^ ((d : ℝ) / p.conjugate.exponent.toReal) *
           ENNReal.ofReal
-            (cubeBesovOverlapPartialNorm Q s.1 p.conjugate.exponent
+            (cubeBesovOverlapPartialNorm Q s.val p.conjugate.exponent
               p.conjugate.exponent n (fun x => h.toField x i)) := by
       rw [ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
         ← ENNReal.ofReal_rpow_of_nonneg (by norm_num : 0 ≤ (3 : ℝ))
@@ -187,24 +187,24 @@ private theorem euclideanWspSmoothDualBesovBound_estimate2 :
             (cubeProjection Q (n + 1) (fun x => F.toField x i))| := by
           congr 2
           simp only [cubeBesovPairing, mul_comm]
-    _ ≤ ENNReal.ofReal (max 1 ((3 : ℝ) ^ s.1) *
-          cubeBesovPartialNorm Q s.1 p.conjugate.exponent
+    _ ≤ ENNReal.ofReal (max 1 ((3 : ℝ) ^ s.val) *
+          cubeBesovPartialNorm Q s.val p.conjugate.exponent
             p.conjugate.exponent n (fun x => h.toField x i) *
-          cubeBesovCircPartialNorm Q s.1
+          cubeBesovCircPartialNorm Q s.val
             (cubeBesovConjExponent p.conjugate.exponent)
             (cubeBesovConjExponent p.conjugate.exponent) (n + 1)
             (fun x => F.toField x i)) := ENNReal.ofReal_le_ofReal hpair
-    _ = max 1 ((3 : ℝ≥0∞) ^ s.1) *
-          ENNReal.ofReal (cubeBesovPartialNorm Q s.1 p.conjugate.exponent
+    _ = max 1 ((3 : ℝ≥0∞) ^ s.val) *
+          ENNReal.ofReal (cubeBesovPartialNorm Q s.val p.conjugate.exponent
             p.conjugate.exponent n (fun x => h.toField x i)) *
-          ENNReal.ofReal (cubeBesovCircPartialNorm Q s.1
+          ENNReal.ofReal (cubeBesovCircPartialNorm Q s.val
             (cubeBesovConjExponent p.conjugate.exponent)
             (cubeBesovConjExponent p.conjugate.exponent) (n + 1)
             (fun x => F.toField x i)) := by
           rw [ENNReal.ofReal_mul (mul_nonneg hKnonneg hpartial_nonneg),
             ENNReal.ofReal_mul hKnonneg, ENNReal.ofReal_max,
             ← ENNReal.ofReal_rpow_of_nonneg (by norm_num : 0 ≤ (3 : ℝ))
-              s.2.1.le]
+              s.property.1.le]
           norm_num
 
 /-- A scalar-coordinate source-negative Besov bound for the smooth fractional-Sobolev dual pairing.
@@ -277,14 +277,14 @@ theorem cubeBesovCoordinatePairing_le_negativeBesov_mul_fullSobolevNorm
         Q p.exponent.toReal (fun x => F.toField x i) (j + 1) j R hR
     have hpair :=
       abs_cubeBesovPairing_projection_le_max_mul_cubeBesovPartialNorm_cubeBesovCircPartialNorm
-        Q s.1 p.conjugate.exponent p.conjugate.exponent
+        Q s.val p.conjugate.exponent p.conjugate.exponent
         (fun x => h.toField x i) (fun x => F.toField x i) n hFint
         p.conjugate.one_lt.le p.conjugate.lt_top.ne
         (by rw [hconj]; exact p.lt_top.ne)
         p.conjugate.one_lt.le p.conjugate.lt_top.ne
         (by rw [hconj]; exact p.lt_top.ne) hFluct hProj
     have hover : ENNReal.ofReal
-        (cubeBesovOverlapPartialNorm Q s.1 p.conjugate.exponent p.conjugate.exponent
+        (cubeBesovOverlapPartialNorm Q s.val p.conjugate.exponent p.conjugate.exponent
           n (fun x => h.toField x i)) ≤
         exactOverlapFiniteNorm (exactOverlapScalarPParameters s p.conjugate) Q
           (fun x => h.toField x i)
@@ -306,17 +306,17 @@ theorem cubeBesovCoordinatePairing_le_negativeBesov_mul_fullSobolevNorm
             cubeEuclideanWspFullENorm Q s p.conjugate h.toField := by
       simpa [hWsp] using hfull
     have hpartial :
-        cubeBesovPartialNorm Q s.1 p.conjugate.exponent p.conjugate.exponent
+        cubeBesovPartialNorm Q s.val p.conjugate.exponent p.conjugate.exponent
           n (fun x => h.toField x i) ≤
           (3 : ℝ) ^ ((d : ℝ) / p.conjugate.exponent.toReal) *
-            cubeBesovOverlapPartialNorm Q s.1 p.conjugate.exponent
+            cubeBesovOverlapPartialNorm Q s.val p.conjugate.exponent
               p.conjugate.exponent n (fun x => h.toField x i) :=
-      cubeBesovPartialNorm_le_three_rpow_mul_overlapPartialNorm Q s.1
+      cubeBesovPartialNorm_le_three_rpow_mul_overlapPartialNorm Q s.val
         (ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.conjugate.one_lt))
           p.conjugate.lt_top.ne)
         hpconj_toReal_one_le n _
     have hpartialENN : ENNReal.ofReal
-        (cubeBesovPartialNorm Q s.1 p.conjugate.exponent p.conjugate.exponent
+        (cubeBesovPartialNorm Q s.val p.conjugate.exponent p.conjugate.exponent
           n (fun x => h.toField x i)) ≤
           (3 : ℝ≥0∞) ^ ((d : ℝ) / p.conjugate.exponent.toReal) *
             cubeEuclideanWspExactOverlapFullControlConstant d *
@@ -324,7 +324,7 @@ theorem cubeBesovCoordinatePairing_le_negativeBesov_mul_fullSobolevNorm
                 @euclideanWspSmoothDualBesovBound_estimate1 (d) (Q) (s) (p) (h) (i) (hd)
                   (hhmemReal) (hpconj_toReal_one_le) (n) (hover) (hfull') (hpartial)
     have hcirc : ENNReal.ofReal
-        (cubeBesovCircPartialNorm Q s.1
+        (cubeBesovCircPartialNorm Q s.val
           (cubeBesovConjExponent p.conjugate.exponent)
           (cubeBesovConjExponent p.conjugate.exponent) (n + 1)
           (fun x => F.toField x i)) ≤
@@ -332,43 +332,43 @@ theorem cubeBesovCoordinatePairing_le_negativeBesov_mul_fullSobolevNorm
       simpa only [hconj] using
         ennreal_ofReal_cubeBesovCircPartialNorm_le_cubeEuclideanNegativeBesovESeminorm
           Q s p F i (n + 1)
-    have hKnonneg : 0 ≤ max 1 ((3 : ℝ) ^ s.1) :=
+    have hKnonneg : 0 ≤ max 1 ((3 : ℝ) ^ s.val) :=
       zero_le_one.trans (le_max_left _ _)
-    have hpartial_nonneg : 0 ≤ cubeBesovPartialNorm Q s.1
+    have hpartial_nonneg : 0 ≤ cubeBesovPartialNorm Q s.val
         p.conjugate.exponent p.conjugate.exponent n (fun x => h.toField x i) :=
-      cubeBesovPartialNorm_nonneg Q s.1 p.conjugate.exponent p.conjugate.exponent n _
+      cubeBesovPartialNorm_nonneg Q s.val p.conjugate.exponent p.conjugate.exponent n _
     have hpairENN : ENNReal.ofReal
         |cubeBesovPairing Q (cubeProjection Q (n + 1) (fun x => F.toField x i))
           (fun x => h.toField x i)| ≤
-        max 1 ((3 : ℝ≥0∞) ^ s.1) *
-          ENNReal.ofReal (cubeBesovPartialNorm Q s.1 p.conjugate.exponent
+        max 1 ((3 : ℝ≥0∞) ^ s.val) *
+          ENNReal.ofReal (cubeBesovPartialNorm Q s.val p.conjugate.exponent
             p.conjugate.exponent n (fun x => h.toField x i)) *
-          ENNReal.ofReal (cubeBesovCircPartialNorm Q s.1
+          ENNReal.ofReal (cubeBesovCircPartialNorm Q s.val
             (cubeBesovConjExponent p.conjugate.exponent)
             (cubeBesovConjExponent p.conjugate.exponent) (n + 1)
             (fun x => F.toField x i))  := @euclideanWspSmoothDualBesovBound_estimate2 (d) (Q) (s)
               (p) (F) (h) (i) (n) (hpair) (hKnonneg) (hpartial_nonneg)
-    have hloss := exactCircLossCoefficientENNReal_rpow_le_source d s.1
-      p.conjugate.exponent.toReal s.2.1.le hpconj_toReal_one_le
-    have hpower : (3 : ℝ≥0∞) ^ ((d : ℝ) + s.1) ≤
+    have hloss := exactCircLossCoefficientENNReal_rpow_le_source d s.val
+      p.conjugate.exponent.toReal s.property.1.le hpconj_toReal_one_le
+    have hpower : (3 : ℝ≥0∞) ^ ((d : ℝ) + s.val) ≤
         (3 : ℝ≥0∞) ^ ((d : ℝ) + 1) :=
-      ENNReal.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith [s.2.2])
+      ENNReal.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith [s.property.2])
     calc
       ENNReal.ofReal
           |cubeBesovPairing Q (cubeProjection Q (n + 1) (fun x => F.toField x i))
             (fun x => h.toField x i)| ≤
-          max 1 ((3 : ℝ≥0∞) ^ s.1) *
+          max 1 ((3 : ℝ≥0∞) ^ s.val) *
             ((3 : ℝ≥0∞) ^ ((d : ℝ) / p.conjugate.exponent.toReal) *
               cubeEuclideanWspExactOverlapFullControlConstant d *
                 cubeEuclideanWspFullENorm Q s p.conjugate h.toField) *
             cubeEuclideanNegativeBesovESeminorm Q s p F :=
         hpairENN.trans (mul_le_mul' (mul_le_mul_right hpartialENN _) hcirc)
-      _ = (max 1 ((3 : ℝ≥0∞) ^ s.1) *
+      _ = (max 1 ((3 : ℝ≥0∞) ^ s.val) *
             (3 : ℝ≥0∞) ^ ((d : ℝ) / p.conjugate.exponent.toReal)) *
           (cubeEuclideanWspExactOverlapFullControlConstant d *
             cubeEuclideanWspFullENorm Q s p.conjugate h.toField *
               cubeEuclideanNegativeBesovESeminorm Q s p F) := by ac_rfl
-      _ ≤ (3 : ℝ≥0∞) ^ ((d : ℝ) + s.1) *
+      _ ≤ (3 : ℝ≥0∞) ^ ((d : ℝ) + s.val) *
           (cubeEuclideanWspExactOverlapFullControlConstant d *
             cubeEuclideanWspFullENorm Q s p.conjugate h.toField *
               cubeEuclideanNegativeBesovESeminorm Q s p F) := mul_le_mul_left hloss _
@@ -463,15 +463,15 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_cubeEuclideanNegativeBesovESe
   apply iSup_le
   intro h
   calc
-    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.1| ≤
+    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.val| ≤
         cubeEuclideanNegativeWspSmoothDualBesovConstant d *
           cubeEuclideanNegativeBesovESeminorm Q s p F *
-            cubeEuclideanWspFullENorm Q s p.conjugate h.1.toField :=
-      normalizedSmoothPairing_le_negativeBesov_mul_fullSobolevNorm Q s p F h.1
+            cubeEuclideanWspFullENorm Q s p.conjugate h.val.toField :=
+      normalizedSmoothPairing_le_negativeBesov_mul_fullSobolevNorm Q s p F h.val
     _ ≤ cubeEuclideanNegativeWspSmoothDualBesovConstant d *
           cubeEuclideanNegativeBesovESeminorm Q s p F * 1 := by
       gcongr
-      exact h.2
+      exact h.property
     _ = cubeEuclideanNegativeWspSmoothDualBesovConstant d *
           cubeEuclideanNegativeBesovESeminorm Q s p F := by rw [mul_one]
 

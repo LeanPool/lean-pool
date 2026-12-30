@@ -117,7 +117,7 @@ private theorem sine_second {t : ℝ} (ht : t ∈ Ioo (1 / 2 : ℝ) 1) :
 
 /-- The fundamental cosine coordinate has no singular part under Haar measure. -/
 theorem cosine_phase_map_ac : (volume : Measure UnitAddCircle).map qcos ≪ volume := by
-  have hc : Continuous qcos := Complex.continuous_re.comp (fourier 1).continuous
+  have hc : Continuous qcos := Complex.continuous_re.comp (AddCircle.fourier 1).continuous
   let d (t : ℝ) := -(2 * Real.pi * Real.sin (2 * Real.pi * t))
   have hd : Continuous d := by unfold d; fun_prop
   have he : (fun t : ℝ => qcos t) = fun t => Real.cos (2 * Real.pi * t) := funext qcos_lift
@@ -139,7 +139,7 @@ private theorem slice_coeff_ne_ae :
   have hm : MeasurePreserving e (volume : Measure (UnitAddCircle × (Fin 1 → UnitAddCircle)))
       (volume : Measure Slice) :=
     (volume_preserving_piFinSuccAbove (fun _ : Fin 2 => UnitAddCircle) 0).symm _
-  have hc : Continuous qcos := Complex.continuous_re.comp (fourier 1).continuous
+  have hc : Continuous qcos := Complex.continuous_re.comp (AddCircle.fourier 1).continuous
   have hC : Continuous sliceCoefficient := by
     unfold sliceCoefficient
     fun_prop

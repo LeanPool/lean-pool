@@ -45,11 +45,11 @@ theorem BandOrderedGeneralSubtileRoutingCertificateExists
     exact SimpleGridPathVertexIncidentEdge _ _
       ⟨p, hp, hlen, hvertices, hsteps, hedges⟩
       normalization.normalizedPoint interface.normalized_point_on_start_path
-  have hrootBand : BandPrototile normalization.normalizedCircle.1.1
+  have hrootBand : BandPrototile normalization.normalizedCircle.val.val
       normalization.normalizedRoot := by
     rw [← normalization.normalized_circle_eq]
     exact normalization.root_band
-  have hfixedBand : BandPrototile normalization.normalizedFixedCircle.1.1
+  have hfixedBand : BandPrototile normalization.normalizedFixedCircle.val.val
       normalization.normalizedFixed :=
     TileOdometerBandPrototile _ _ _ normalization.normalized_fixed_odometer
   have hrootRegular := LatticeEdgeRegularity normalization.normalizedCircle

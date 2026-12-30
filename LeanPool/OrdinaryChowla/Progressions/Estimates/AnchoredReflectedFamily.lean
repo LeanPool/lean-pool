@@ -111,7 +111,7 @@ theorem exists_mixed_reflected_exp_correlation (n : ℕ)
   refine ⟨z, b, hb, ?_⟩
   have hpower : Real.exp (-((2 ^ (n + 1) : ℕ) : ℝ) * p) =
       Real.exp (-p) ^ (2 ^ (n + 1)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [hpower]

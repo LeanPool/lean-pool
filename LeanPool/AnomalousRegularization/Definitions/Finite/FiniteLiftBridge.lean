@@ -300,7 +300,7 @@ theorem compReindex_norm_le {S S' : Finset Comp} (e : CompIn S ≃ CompIn S') :
 
 theorem compReindex_compField {S S' : Finset Comp} (e : CompIn S ≃ CompIn S')
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ : ∀ v, π' (e v) = π v)
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (x : Vec 2) :
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (x : Vec 2) :
     compReindex e (compField π a x) = compField π' (fun y v' => a y (e.symm v')) x := by
   refine (WithLp.ofLp_injective 2).eq_iff.mp ?_
   funext v'
@@ -340,7 +340,7 @@ theorem compReadoutCLM_norm_le {S : Finset Comp} (π ω : CompIn S → ℝ) :
   rwa [Real.norm_eq_abs] at this
 
 theorem compReadoutCLM_compField {S : Finset Comp} (π ω : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (x : Vec 2) :
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (x : Vec 2) :
     compReadoutCLM π ω (compField π a x) = ∑ v, ω v * a x v := by
   rw [compReadoutCLM_apply]
   refine Finset.sum_congr rfl fun v _ => ?_

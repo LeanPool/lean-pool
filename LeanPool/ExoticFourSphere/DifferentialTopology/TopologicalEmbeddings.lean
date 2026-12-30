@@ -103,7 +103,7 @@ lemma exists_partialHomeomorph [Nonempty X] (k : IsOpen K) :
  intro S v
  change IsOpen ((f ∘ (Subtype.val : K → X)) '' S)
  erw [Set.image_comp]
- exact (a.mono (image_subset_iff.mpr (fun {x : K} _ => x.prop))).image (k.isOpenMap_subtype_val S v)
+ exact (a.mono (image_subset_iff.mpr (fun {x : K} _ => x.prop))).image (k.isOpenMap_subtypeVal S v)
 
 end HomeoOn
 

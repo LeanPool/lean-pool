@@ -395,415 +395,138 @@ noncomputable abbrev helperReplacementChoice5196.{u_1, u_2} :=
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperBranch5026Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq
-        E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
-        e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma : PartialEdgeColoring E
-        k) (_ : TreeSequence G e0),
-    let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ),
-    by
-     have := GoldbergSeymour.TreeSequence.positive T
-     omega
-    ⟩ : Fin ett.rounds); StableColoring (ett.series.data.tree q.succ.castSucc)
-        (TashkinovStoredColors ett.series.data q.succ) (ett.series.data.coloring q.succ) sigma →
-    ∀ (gamma : Fin k) (secondStable : PartialEdgeColoring E k), IsProperEdgeColoring G
-        secondStable → IsOneEdgeUncolored secondStable e0 →
-    ∀ (choice : MaximumDefectiveChoice G e0 (ett.series.data.tree q.succ.castSucc)
-        (TashkinovStoredColors ett.series.data q.castSucc) (ett.series.data.coloring q.castSucc)),
-        StableColoring (ett.series.data.tree q.succ.castSucc) (insert choice.color
-        (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) choice.selected
-        secondStable → ett.series.data.coloring q.succ = TwoColorComponentSwap G secondStable
-        gamma choice.color (Sum.inl choice.vertex) → (
-    ∀ (w : V), gamma ∈ MissingColors G secondStable w ∨ choice.color ∈ MissingColors G
-        secondStable w → @SimpleGraph.degree (Sum V E) (@TwoColorIncidenceGraph V E G k
-        secondStable gamma (@MaximumDefectiveChoice.color V E inst inst_1 G k e0
-        (@TashkinovSeriesData.tree V E G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G
-        k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (@Fin.succ
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q)))
-        (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) q)) (@TashkinovSeriesData.coloring V E G k (@ExtendedTashkinovTree.rounds
-        V E inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) q)) choice)) (@Sum.inl V E w) (@Subtype.fintype (Sum
-        V E) (@Membership.mem (Sum V E) (Set (Sum V E)) (@Set.instMembership (Sum V E))
-        (@SimpleGraph.neighborSet (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) (@Sum.inl V E w))) (fun (a : Sum V E) ↦ @SimpleGraph.neighborSet.memDecidable
-        (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) (@Sum.inl V E w) (fun (a b : Sum V E) ↦ Classical.propDecidable (@SimpleGraph.Adj
-        (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) a b)) a) (@instFintypeSum V E inst inst_1)) ≤ (1 : ℕ)) →
-    ∀ (u : V) (path : (TwoColorIncidenceGraph G secondStable gamma choice.color).Walk (Sum.inl u)
-        (Sum.inl choice.vertex)), (
-    ∀ (x : V ⊕ E), @SimpleGraph.degree (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable
-        gamma (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E
-        G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E
-        inst inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series
-        V E inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat
-        Nat (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) x (@Fintype.ofFinite (@Set.Elem (Sum V E) (@SimpleGraph.neighborSet (Sum V E)
-        (@TwoColorIncidenceGraph V E G k secondStable gamma (@MaximumDefectiveChoice.color V E
-        inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k (@ExtendedTashkinovTree.rounds V E
-        inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (@Fin.succ
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q)))
-        (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) q)) (@TashkinovSeriesData.coloring V E G k (@ExtendedTashkinovTree.rounds
-        V E inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) q)) choice)) x)) (@Subtype.finite (Sum V E)
-        (@Finite.instSum V E (@Finite.of_fintype V inst) (@Finite.of_fintype E inst_1))
-        (@Membership.mem (Sum V E) (Set (Sum V E)) (@Set.instMembership (Sum V E))
-        (@SimpleGraph.neighborSet (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) x)))) ≤ (2 : ℕ)) → (
-    ∀ x ∈ path.support,
-    ∀ (y : V ⊕ E), (TwoColorIncidenceGraph G secondStable gamma choice.color).Adj x y → y ∈
-        path.support) → (
-    ∀ y ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex), y ∈
-        path.support) → (
-    ∀ (e : E), Sum.inr e ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl
-        choice.vertex) → secondStable e = some gamma ∨ secondStable e = some choice.color) →
-        secondStable choice.edge = some choice.color → (
-    ∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
-        TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex) → e =
-        choice.edge) → (
-    ∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
-        TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) → e = choice.edge) →
-    let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
-        (Sum.inl choice.vertex); TreeMissingColors secondStable (ett.series.data.tree
-        q.succ.castSucc) = TreeMissingColors choice.selected (ett.series.data.tree
-        q.succ.castSucc) → (
-    ∀ (e : E), Sum.inr e ∈ TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) →
-        sigma e = some gamma ∨ sigma e = some choice.color) → choice.color ∈ MissingColors G sigma
-        choice.vertex → (
-    ∀ c ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
-        choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), c ∈
-        TreeMissingColors (ett.series.data.coloring q.succ) (ett.series.data.tree q.succ.castSucc)
-        ∪ TashkinovStoredColors ett.series.data q.succ) → gamma ∈ TreeMissingColors
-        choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert choice.color
-        (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) →
-    ∀ (f : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) f → (
-    ∃ c ∈ TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) ∪ (insert
-        choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)),
-        secondStable f = some c) → undone f = secondStable f
+  open scoped Classical in
+  ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds)
+    (sigma : PartialEdgeColoring E k) (_ : TreeSequence G e0),
+  let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds);
+  StableColoring (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
+    q.succ) (ett.series.data.coloring q.succ) sigma →
+  ∀ (gamma : Fin k) (secondStable : PartialEdgeColoring E k),
+  IsProperEdgeColoring G secondStable →
+  IsOneEdgeUncolored secondStable e0 →
+  ∀ (choice : MaximumDefectiveChoice G e0 (ett.series.data.tree q.succ.castSucc)
+      (TashkinovStoredColors ett.series.data q.castSucc) (ett.series.data.coloring q.castSucc)),
+  StableColoring (ett.series.data.tree q.succ.castSucc) (insert choice.color
+    (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) choice.selected
+    secondStable →
+  ett.series.data.coloring q.succ = TwoColorComponentSwap G secondStable gamma choice.color
+    (Sum.inl choice.vertex) →
+  (∀ (w : V), gamma ∈ MissingColors G secondStable w ∨ choice.color ∈ MissingColors G secondStable
+    w → @SimpleGraph.degree (Sum V E) (TwoColorIncidenceGraph G secondStable gamma choice.color)
+    (Sum.inl w) (@Subtype.fintype (Sum V E) (· ∈ ((TwoColorIncidenceGraph G secondStable gamma
+    choice.color).neighborSet (Sum.inl w))) (fun (a : Sum V E) ↦
+    @SimpleGraph.neighborSet.memDecidable (Sum V E) (TwoColorIncidenceGraph G secondStable gamma
+    choice.color) (Sum.inl w) (fun (a b : Sum V E) ↦ Classical.propDecidable
+    ((TwoColorIncidenceGraph G secondStable gamma choice.color).Adj a b)) a) (instFintypeSum V E))
+    ≤ (1 : ℕ)) →
+  ∀ (u : V)
+    (path : (TwoColorIncidenceGraph G secondStable gamma choice.color).Walk (Sum.inl u) (Sum.inl
+      choice.vertex)),
+  (∀ (x : V ⊕ E), @SimpleGraph.degree (Sum V E) (TwoColorIncidenceGraph G secondStable gamma
+    choice.color) x (Fintype.ofFinite _) ≤ (2 : ℕ)) →
+  (∀ x ∈ path.support, ∀ (y : V ⊕ E), (TwoColorIncidenceGraph G secondStable gamma
+    choice.color).Adj x y → y ∈ path.support) →
+  (∀ y ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex), y ∈
+    path.support) →
+  (∀ (e : E), Sum.inr e ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl
+    choice.vertex) → secondStable e = some gamma ∨ secondStable e = some choice.color) →
+  secondStable choice.edge = some choice.color →
+  (∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
+    TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex) → e = choice.edge)
+    →
+  (∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
+    TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) → e = choice.edge) →
+  let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
+    (Sum.inl choice.vertex);
+  TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) = TreeMissingColors
+    choice.selected (ett.series.data.tree q.succ.castSucc) →
+  (∀ (e : E), Sum.inr e ∈ TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) →
+    sigma e = some gamma ∨ sigma e = some choice.color) →
+  choice.color ∈ MissingColors G sigma choice.vertex →
+  (∀ c ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), c ∈
+    TreeMissingColors (ett.series.data.coloring q.succ) (ett.series.data.tree q.succ.castSucc) ∪
+    TashkinovStoredColors ett.series.data q.succ) →
+  gamma ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) →
+  ∀ (f : E),
+  TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) f →
+  (∃ c ∈ TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)),
+    secondStable f = some c) →
+  undone f = secondStable f
 
 /-- Dependent contract shared by the terminal series reconstruction proof modules.
 
 Keeping this interface separate avoids repeating its dependent hypotheses and data.
 -/
 abbrev helperBranch5085Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq
-        E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
-        e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds) (sigma : PartialEdgeColoring E
-        k), IsProperEdgeColoring G sigma → IsOneEdgeUncolored sigma e0 →
-    ∀ (_ : TreeSequence G e0),
-    let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ),
-    by
-     have := GoldbergSeymour.TreeSequence.positive T
-     omega
-    ⟩ : Fin ett.rounds); StableColoring (ett.series.data.tree q.succ.castSucc)
-        (TashkinovStoredColors ett.series.data q.succ) (ett.series.data.coloring q.succ) sigma →
-    ∀ (gamma : Fin k) (secondStable : PartialEdgeColoring E k) (choice : MaximumDefectiveChoice G
-        e0 (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
-        q.castSucc) (ett.series.data.coloring q.castSucc)), ett.series.data.coloring q.succ =
-        TwoColorComponentSwap G secondStable gamma choice.color (Sum.inl choice.vertex) →
-        IsProperEdgeColoring G (ett.series.data.coloring q.succ) → IsOneEdgeUncolored
-        (ett.series.data.coloring q.succ) e0 → (
-    ∀ (w : V), gamma ∈ MissingColors G secondStable w ∨ choice.color ∈ MissingColors G
-        secondStable w → @SimpleGraph.degree (Sum V E) (@TwoColorIncidenceGraph V E G k
-        secondStable gamma (@MaximumDefectiveChoice.color V E inst inst_1 G k e0
-        (@TashkinovSeriesData.tree V E G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G
-        k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (@Fin.succ
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q)))
-        (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) q)) (@TashkinovSeriesData.coloring V E G k (@ExtendedTashkinovTree.rounds
-        V E inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) q)) choice)) (@Sum.inl V E w) (@Subtype.fintype (Sum
-        V E) (@Membership.mem (Sum V E) (Set (Sum V E)) (@Set.instMembership (Sum V E))
-        (@SimpleGraph.neighborSet (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) (@Sum.inl V E w))) (fun (a : Sum V E) ↦ @SimpleGraph.neighborSet.memDecidable
-        (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) (@Sum.inl V E w) (fun (a b : Sum V E) ↦ Classical.propDecidable (@SimpleGraph.Adj
-        (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) a b)) a) (@instFintypeSum V E inst inst_1)) ≤ (1 : ℕ)) →
-    ∀ (u : V) (path : (TwoColorIncidenceGraph G secondStable gamma choice.color).Walk (Sum.inl u)
-        (Sum.inl choice.vertex)), (
-    ∀ (x : V ⊕ E), @SimpleGraph.degree (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable
-        gamma (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E
-        G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E
-        inst inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series
-        V E inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat
-        Nat (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) x (@Fintype.ofFinite (@Set.Elem (Sum V E) (@SimpleGraph.neighborSet (Sum V E)
-        (@TwoColorIncidenceGraph V E G k secondStable gamma (@MaximumDefectiveChoice.color V E
-        inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k (@ExtendedTashkinovTree.rounds V E
-        inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett)
-        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (@Fin.succ
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q)))
-        (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1 inst_2 G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T generating
-        ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) q)) (@TashkinovSeriesData.coloring V E G k (@ExtendedTashkinovTree.rounds
-        V E inst inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst
-        inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T
-        generating ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0
-        input T generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1
-        inst_2 G k e0 input T generating ett) q)) choice)) x)) (@Subtype.finite (Sum V E)
-        (@Finite.instSum V E (@Finite.of_fintype V inst) (@Finite.of_fintype E inst_1))
-        (@Membership.mem (Sum V E) (Set (Sum V E)) (@Set.instMembership (Sum V E))
-        (@SimpleGraph.neighborSet (Sum V E) (@TwoColorIncidenceGraph V E G k secondStable gamma
-        (@MaximumDefectiveChoice.color V E inst inst_1 G k e0 (@TashkinovSeriesData.tree V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc (@HAdd.hAdd Nat Nat Nat
-        (@instHAdd Nat instAddNat) (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0
-        input T generating ett) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
-        (@Fin.succ (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) q))) (@TashkinovStoredColors V E inst_1 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 (@TashkinovSeries.data V E inst inst_1
-        inst_2 G k (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating
-        ett) e0 input (@ExtendedTashkinovTree.series V E inst inst_1 inst_2 G k e0 input T
-        generating ett)) (@Fin.castSucc (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k
-        e0 input T generating ett) q)) (@TashkinovSeriesData.coloring V E G k
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) e0
-        (@TashkinovSeries.data V E inst inst_1 inst_2 G k (@ExtendedTashkinovTree.rounds V E inst
-        inst_1 inst_2 G k e0 input T generating ett) e0 input (@ExtendedTashkinovTree.series V E
-        inst inst_1 inst_2 G k e0 input T generating ett)) (@Fin.castSucc
-        (@ExtendedTashkinovTree.rounds V E inst inst_1 inst_2 G k e0 input T generating ett) q))
-        choice)) x)))) ≤ (2 : ℕ)) → (
-    ∀ x ∈ path.support,
-    ∀ (y : V ⊕ E), (TwoColorIncidenceGraph G secondStable gamma choice.color).Adj x y → y ∈
-        path.support) → (
-    ∀ y ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex), y ∈
-        path.support) → (
-    ∀ (e : E), Sum.inr e ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl
-        choice.vertex) → secondStable e = some gamma ∨ secondStable e = some choice.color) →
-        secondStable choice.edge = some choice.color → (
-    ∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
-        TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex) → e =
-        choice.edge) → (
-    ∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
-        TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) → e = choice.edge) →
-    let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
-        (Sum.inl choice.vertex); TreeMissingColors secondStable (ett.series.data.tree
-        q.succ.castSucc) = TreeMissingColors choice.selected (ett.series.data.tree
-        q.succ.castSucc) → (
-    ∀ (e : E), Sum.inr e ∈ TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) →
-        sigma e = some gamma ∨ sigma e = some choice.color) → choice.color ∈ MissingColors G sigma
-        choice.vertex → (
-    ∀ c ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
-        choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), c ∈
-        TreeMissingColors (ett.series.data.coloring q.succ) (ett.series.data.tree q.succ.castSucc)
-        ∪ TashkinovStoredColors ett.series.data q.succ) → gamma ∈ TreeMissingColors
-        choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert choice.color
-        (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) →
-    ∀ (f : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) f → (
-    ∃ c ∈ TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) ∪ (insert
-        choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), undone
-        f = some c) → undone f = secondStable f
+  open scoped Classical in
+  ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds)
+    (sigma : PartialEdgeColoring E k),
+  IsProperEdgeColoring G sigma →
+  IsOneEdgeUncolored sigma e0 →
+  ∀ (_ : TreeSequence G e0),
+  let q : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds);
+  StableColoring (ett.series.data.tree q.succ.castSucc) (TashkinovStoredColors ett.series.data
+    q.succ) (ett.series.data.coloring q.succ) sigma →
+  ∀ (gamma : Fin k) (secondStable : PartialEdgeColoring E k)
+    (choice : MaximumDefectiveChoice G e0 (ett.series.data.tree q.succ.castSucc)
+      (TashkinovStoredColors ett.series.data q.castSucc) (ett.series.data.coloring q.castSucc)),
+  ett.series.data.coloring q.succ = TwoColorComponentSwap G secondStable gamma choice.color
+    (Sum.inl choice.vertex) →
+  IsProperEdgeColoring G (ett.series.data.coloring q.succ) →
+  IsOneEdgeUncolored (ett.series.data.coloring q.succ) e0 →
+  (∀ (w : V), gamma ∈ MissingColors G secondStable w ∨ choice.color ∈ MissingColors G secondStable
+    w → @SimpleGraph.degree (Sum V E) (TwoColorIncidenceGraph G secondStable gamma choice.color)
+    (Sum.inl w) (@Subtype.fintype (Sum V E) (· ∈ ((TwoColorIncidenceGraph G secondStable gamma
+    choice.color).neighborSet (Sum.inl w))) (fun (a : Sum V E) ↦
+    @SimpleGraph.neighborSet.memDecidable (Sum V E) (TwoColorIncidenceGraph G secondStable gamma
+    choice.color) (Sum.inl w) (fun (a b : Sum V E) ↦ Classical.propDecidable
+    ((TwoColorIncidenceGraph G secondStable gamma choice.color).Adj a b)) a) (instFintypeSum V E))
+    ≤ (1 : ℕ)) →
+  ∀ (u : V)
+    (path : (TwoColorIncidenceGraph G secondStable gamma choice.color).Walk (Sum.inl u) (Sum.inl
+      choice.vertex)),
+  (∀ (x : V ⊕ E), @SimpleGraph.degree (Sum V E) (TwoColorIncidenceGraph G secondStable gamma
+    choice.color) x (Fintype.ofFinite _) ≤ (2 : ℕ)) →
+  (∀ x ∈ path.support, ∀ (y : V ⊕ E), (TwoColorIncidenceGraph G secondStable gamma
+    choice.color).Adj x y → y ∈ path.support) →
+  (∀ y ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex), y ∈
+    path.support) →
+  (∀ (e : E), Sum.inr e ∈ TwoColorComponent G secondStable gamma choice.color (Sum.inl
+    choice.vertex) → secondStable e = some gamma ∨ secondStable e = some choice.color) →
+  secondStable choice.edge = some choice.color →
+  (∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
+    TwoColorComponent G secondStable gamma choice.color (Sum.inl choice.vertex) → e = choice.edge)
+    →
+  (∀ (e : E), TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) e → Sum.inr e ∈
+    TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) → e = choice.edge) →
+  let undone : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
+    (Sum.inl choice.vertex);
+  TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) = TreeMissingColors
+    choice.selected (ett.series.data.tree q.succ.castSucc) →
+  (∀ (e : E), Sum.inr e ∈ TwoColorComponent G sigma gamma choice.color (Sum.inl choice.vertex) →
+    sigma e = some gamma ∨ sigma e = some choice.color) →
+  choice.color ∈ MissingColors G sigma choice.vertex →
+  (∀ c ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), c ∈
+    TreeMissingColors (ett.series.data.coloring q.succ) (ett.series.data.tree q.succ.castSucc) ∪
+    TashkinovStoredColors ett.series.data q.succ) →
+  gamma ∈ TreeMissingColors choice.selected (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)) →
+  ∀ (f : E),
+  TreeIncidentEdge (ett.series.data.tree q.succ.castSucc) f →
+  (∃ c ∈ TreeMissingColors secondStable (ett.series.data.tree q.succ.castSucc) ∪ (insert
+    choice.color (TashkinovStoredColors ett.series.data q.castSucc) : Finset (Fin k)), undone f =
+    some c) →
+  undone f = secondStable f
 
 /-- Dependent contract shared by the terminal series reconstruction proof modules.
 

@@ -252,11 +252,11 @@ private def ThreefoldOverlapMappingTorus.Cusp.logBaseHeightHomeomorph (r : ℝ) 
       exact logPoint_im r hr p.2 p.1
     · exact logPoint_re r hr p.2 p.1
   continuous_toFun :=
-    ((Complex.continuous_im.comp continuous_subtype_val).subtype_mk _).prodMk
-      (Complex.continuous_re.comp continuous_subtype_val)
+    ((Complex.continuous_im.comp continuous_subtypeVal).subtype_mk _).prodMk
+      (Complex.continuous_re.comp continuous_subtypeVal)
   continuous_invFun :=
     ((Complex.continuous_ofReal.comp continuous_snd).add
-          ((Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)).mul
+          ((Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)).mul
             continuous_const)).subtype_mk
       _
 
@@ -444,13 +444,13 @@ private def MappingTorus.intervalParam {X : Type*} [TopologicalSpace X] (f : X �
 private theorem MappingTorus.intervalParam_continuous {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     (a : ℝ) : Continuous (intervalParam f a) :=
   ((mk_continuous f).comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)).subtype_mk
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)).subtype_mk
     _
 
 private theorem
     MappingTorus.intervalParam_open {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X) (a : ℝ) :
     IsOpenMap (intervalParam f a) :=
-  ((mk_open f).comp (isOpen_Ioo.isOpenMap_subtype_val.prodMap IsOpenMap.id)).subtype_mk _
+  ((mk_open f).comp (isOpen_Ioo.isOpenMap_subtypeVal.prodMap IsOpenMap.id)).subtype_mk _
 
 private theorem MappingTorus.intervalParam_injective {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     (a : ℝ) : Function.Injective (intervalParam f a) := by
@@ -536,9 +536,9 @@ private def MappingTorus.HomologyCover.firstPredicateHomeomorph (A X : Type*) [T
   invFun z := ⟨(z.1.val, z.2), z.1.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.fst.subtype_mk _).prodMk continuous_subtype_val.snd
+  continuous_toFun := (continuous_subtypeVal.fst.subtype_mk _).prodMk continuous_subtypeVal.snd
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _
 
 private def
     MappingTorus.HomologyCover.intervalIntersectionHomeomorph (X : Type*) [TopologicalSpace X] :
@@ -666,11 +666,11 @@ private theorem MappingTorus.HomologyCover.intersectionHomeomorph_symm_inr_coe {
 
 private def MappingTorus.HomologyCover.inclusionU {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     C(U f, MappingTorus.Torus f) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def MappingTorus.HomologyCover.inclusionV {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     C(V f, MappingTorus.Torus f) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def
     MappingTorus.HomologyCover.intersectionToU {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
@@ -728,7 +728,7 @@ private def MappingTorus.HomologyCover.liftContraction {X : Type} [TopologicalSp
   toFun p := MappingTorus.mk f ((1 - (p.1 : ℝ)) * (l p.2).1, (l p.2).2)
   continuous_toFun :=
     (MappingTorus.mk_continuous f).comp
-      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
             (l.continuous.fst.comp continuous_snd)).prodMk
         (l.continuous.snd.comp continuous_snd))
   map_zero_left s := by simpa using hl s
@@ -737,12 +737,12 @@ private def MappingTorus.HomologyCover.liftContraction {X : Type} [TopologicalSp
 private def MappingTorus.HomologyCover.liftU {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     C(U f, ℝ × X) :=
   ⟨fun q => (((chartU f q).1 : ℝ), (chartU f q).2),
-    (continuous_subtype_val.comp (chartU f).continuous.fst).prodMk (chartU f).continuous.snd⟩
+    (continuous_subtypeVal.comp (chartU f).continuous.fst).prodMk (chartU f).continuous.snd⟩
 
 private def MappingTorus.HomologyCover.liftV {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     C(V f, ℝ × X) :=
   ⟨fun q => (((chartV f q).1 : ℝ), (chartV f q).2),
-    (continuous_subtype_val.comp (chartV f).continuous.fst).prodMk (chartV f).continuous.snd⟩
+    (continuous_subtypeVal.comp (chartV f).continuous.fst).prodMk (chartV f).continuous.snd⟩
 
 private def MappingTorus.HomologyCover.homotopyEquivU {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     U f ≃ₕ X := by
@@ -837,7 +837,7 @@ private theorem
     MappingTorus.HomologyCover.intersectionToV_twistedFold {X : Type} [TopologicalSpace X]
     (f : X ≃ₜ X) :
     (homotopyEquivV f).toFun.comp (intersectionToV f) =
-      (PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))).comp
+      (PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f.toContinuousMap : C(X, X))).comp
         (intersectionHomotopyEquiv f).toFun := by
   apply ContinuousMap.ext
   intro q
@@ -847,7 +847,7 @@ private theorem
     p =>
     change
       (chartV f (intersectionToV f _)).2 =
-        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))
+        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) f.toContinuousMap
           (intersectionHomotopyEquiv f _)
     rw [intersectionHomotopyEquiv_inl, chartV_intersection_inl]
     rfl
@@ -855,7 +855,7 @@ private theorem
     p =>
     change
       (chartV f (intersectionToV f _)).2 =
-        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) (f : C(X, X))
+        PeriodTorusHigherHomology.sumElimMap (ContinuousMap.id X) f.toContinuousMap
           (intersectionHomotopyEquiv f _)
     rw [intersectionHomotopyEquiv_inr, chartV_intersection_inr]
     rfl
@@ -869,10 +869,10 @@ private def ThreefoldOverlapMappingTorus.Cusp.heightContraction (r : ℝ) (h : H
       (convex_Ioi (heightThreshold r)) h.property p.2.property (sub_nonneg.mpr p.1.property.2)
         p.1.property.1 (sub_add_cancel 1 (p.1 : ℝ))⟩
   continuous_toFun :=
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
               continuous_const).add
-          ((continuous_subtype_val.comp continuous_fst).mul
-            (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_fst).mul
+            (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
   map_zero_left
     x := by

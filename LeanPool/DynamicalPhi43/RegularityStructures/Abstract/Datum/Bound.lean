@@ -172,13 +172,13 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
       liftConst N Kc * A * ρ₀ ^ (η - γ₀) * parabolicNorm (y - x) ^ (γ₀ - polyDeg N l) := by
   set c := parabolicCoords (y - x) with hc
   set r := parabolicNorm (y - x) with hr_def
-  set μ : ℝ := γ₀ - (wt ⇑l.1 : ℝ) with hμ
-  have hlw : (0 : ℝ) ≤ (wt ⇑l.1 : ℝ) := Nat.cast_nonneg _
+  set μ : ℝ := γ₀ - (wt ⇑l.val : ℝ) with hμ
+  have hlw : (0 : ℝ) ≤ (wt ⇑l.val : ℝ) := Nat.cast_nonneg _
   have hμpos : 0 < μ := by
     rw [polyDeg_eq_wt] at hl
     linarith
   have hr0 : 0 ≤ r := parabolicNorm_nonneg _
-  set G := D ⇑l.1 F with hG
+  set G := D ⇑l.val F with hG
   have hGs : SmoothPos G := hF.smooth.D _
   have hy_eq : y = x + stOfCoords c := by
     rw [hc, stOfCoords_parabolicCoords]
@@ -194,7 +194,7 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
     · rw [← h0]; simpa using hx0
     · have : 0 < s * y.1 := mul_pos h0 hy0
       nlinarith [hs.2, hx0]
-  set B : (Fin 4 → ℕ) → ℝ := fun k => Kc (k + ⇑l.1) * A * ρ₀ ^ (η - (wt (k + ⇑l.1) : ℝ)) with hB
+  set B : (Fin 4 → ℕ) → ℝ := fun k => Kc (k + ⇑l.val) * A * ρ₀ ^ (η - (wt (k + ⇑l.val) : ℝ)) with hB
   have hBd : ∀ (k : Fin 4 → ℕ) (w : ParabolicSpace),
       (∃ s ∈ Icc (0 : ℝ) 1, w.1 = x.1 + s * c 0) → |D k G w| ≤ B k := by
     rintro k w ⟨s, hs, hw⟩
@@ -206,8 +206,8 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
     have hhi : w.1 ≤ 1 := by
       rw [hw']
       nlinarith [hs.1, hs.2]
-    rw [hG, ← D_add hF.smooth k ⇑l.1]
-    exact hF.bound_rho hη hρ (k + ⇑l.1) hlo hhi (mul_nonneg (hKc _) hA)
+    rw [hG, ← D_add hF.smooth k ⇑l.val]
+    exact hF.bound_rho hη hρ (k + ⇑l.val) hlo hhi (mul_nonneg (hKc _) hA)
   have hTay := seq_taylor hGs x c hpos N B hBd
   rw [← hy_eq] at hTay
   set θ : ℝ := (∑ k ∈ box (2 * N), Kc k) * A * ρ₀ ^ (η - γ₀) * r ^ μ with hθ
@@ -215,26 +215,26 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
   have hterm : ∀ k : Fin 4 → ℕ, (∀ i, k i ≤ N) → μ ≤ (wt k : ℝ) →
       (∏ i, |c i| ^ k i) * B k ≤ θ := by
     intro k hk hμk
-    have hmem : k + ⇑l.1 ∈ box (2 * N) := by
+    have hmem : k + ⇑l.val ∈ box (2 * N) := by
       rw [mem_box]
       intro i
-      have := coord_lt_of_weight_lt l.2 i
+      have := coord_lt_of_weight_lt l.property i
       have h1 := hk i
       simp only [Pi.add_apply]
       omega
-    have hKle : Kc (k + ⇑l.1) ≤ ∑ k ∈ box (2 * N), Kc k :=
+    have hKle : Kc (k + ⇑l.val) ≤ ∑ k ∈ box (2 * N), Kc k :=
       Finset.single_le_sum (f := Kc) (fun k _ => hKc k) hmem
-    have hexp : η - (wt (k + ⇑l.1) : ℝ) = (η - (wt ⇑l.1 : ℝ)) - (wt k : ℝ) := by
+    have hexp : η - (wt (k + ⇑l.val) : ℝ) = (η - (wt ⇑l.val : ℝ)) - (wt k : ℝ) := by
       rw [wt_add]; push_cast; ring
     have h := monomial_mul_bound_le (c := c) (w := y - x) hc hr_def hρ hr (le_of_lt hμpos) k hμk
-      (α := η - (wt ⇑l.1 : ℝ)) (mul_nonneg (hKc (k + ⇑l.1)) hA)
-    have hexp2 : η - (wt ⇑l.1 : ℝ) - μ = η - γ₀ := by rw [hμ]; ring
+      (α := η - (wt ⇑l.val : ℝ)) (mul_nonneg (hKc (k + ⇑l.val)) hA)
+    have hexp2 : η - (wt ⇑l.val : ℝ) - μ = η - γ₀ := by rw [hμ]; ring
     rw [hexp2] at h
-    have hBk : B k = Kc (k + ⇑l.1) * A * ρ₀ ^ ((η - (wt ⇑l.1 : ℝ)) - (wt k : ℝ)) := by
+    have hBk : B k = Kc (k + ⇑l.val) * A * ρ₀ ^ ((η - (wt ⇑l.val : ℝ)) - (wt k : ℝ)) := by
       rw [hB]; simp only; rw [hexp]
     rw [hBk]
     refine h.trans ?_
-    calc Kc (k + ⇑l.1) * A * (ρ₀ ^ (η - γ₀) * r ^ μ)
+    calc Kc (k + ⇑l.val) * A * (ρ₀ ^ (η - γ₀) * r ^ μ)
         ≤ (∑ k ∈ box (2 * N), Kc k) * A * (ρ₀ ^ (η - γ₀) * r ^ μ) := by
           gcongr
       _ = θ := by rw [hθ]; ring
@@ -292,24 +292,24 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
           (∏ i, c i ^ a i) / multiFactorial a * D a G x :=
     (Finset.sum_filter_add_sum_filter_not (box N) (fun a => (wt a : ℝ) < μ) _).symm
   have hpoly : polyTranslate c (liftCoeff N γ₀ F x) l =
-      (1 / multiFactorial ⇑l.1) *
+      (1 / multiFactorial ⇑l.val) *
         ∑ a ∈ taylorIdx N μ, (∏ i, c i ^ a i) / multiFactorial a * D a G x := by
     rw [polyTranslate_liftCoeff hF.smooth hγN c x l, Finset.mul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
     have h1 : multiFactorial a ≠ 0 := (multiFactorial_pos a).ne'
-    have h2 : multiFactorial ⇑l.1 ≠ 0 := (multiFactorial_pos _).ne'
+    have h2 : multiFactorial ⇑l.val ≠ 0 := (multiFactorial_pos _).ne'
     rw [hG]
     field_simp
-  have hycoeff : liftCoeff N γ₀ F y l = G y / multiFactorial ⇑l.1 := by
+  have hycoeff : liftCoeff N γ₀ F y l = G y / multiFactorial ⇑l.val := by
     simp [liftCoeff, hl, hG]
-  have hmf1 := one_le_multiFactorial ⇑l.1
-  have hmfpos := multiFactorial_pos ⇑l.1
+  have hmf1 := one_le_multiFactorial ⇑l.val
+  have hmfpos := multiFactorial_pos ⇑l.val
   rw [hpoly, hycoeff]
-  have e1 : G y / multiFactorial ⇑l.1 - 1 / multiFactorial ⇑l.1 *
+  have e1 : G y / multiFactorial ⇑l.val - 1 / multiFactorial ⇑l.val *
       ∑ a ∈ taylorIdx N μ, (∏ i, c i ^ a i) / multiFactorial a * D a G x =
-      (1 / multiFactorial ⇑l.1) * (G y - ∑ a ∈ taylorIdx N μ,
+      (1 / multiFactorial ⇑l.val) * (G y - ∑ a ∈ taylorIdx N μ,
         (∏ i, c i ^ a i) / multiFactorial a * D a G x) := by ring
-  rw [e1, abs_mul, abs_of_pos (by positivity : 0 < 1 / multiFactorial ⇑l.1)]
+  rw [e1, abs_mul, abs_of_pos (by positivity : 0 < 1 / multiFactorial ⇑l.val)]
   have e2 : G y - ∑ a ∈ taylorIdx N μ, (∏ i, c i ^ a i) / multiFactorial a * D a G x =
       (G y - ∑ a ∈ box N, (∏ i, c i ^ a i) / multiFactorial a * D a G x) +
         ∑ a ∈ (box N).filter (fun a => ¬ (wt a : ℝ) < μ),
@@ -322,9 +322,9 @@ theorem coeff_increment_le {η A : ℝ} {Kc : (Fin 4 → ℕ) → ℝ} {F : Para
     rw [hmain] at hTay
     have := hTay.trans hRem
     linarith [this, hHigh]
-  have hle : 1 / multiFactorial ⇑l.1 ≤ 1 := by
+  have hle : 1 / multiFactorial ⇑l.val ≤ 1 := by
     rw [div_le_one hmfpos]; exact hmf1
-  calc 1 / multiFactorial ⇑l.1 * |G y - ∑ a ∈ taylorIdx N μ,
+  calc 1 / multiFactorial ⇑l.val * |G y - ∑ a ∈ taylorIdx N μ,
         (∏ i, c i ^ a i) / multiFactorial a * D a G x|
       ≤ 1 * |G y - ∑ a ∈ taylorIdx N μ, (∏ i, c i ^ a i) / multiFactorial a * D a G x| :=
         mul_le_mul_of_nonneg_right hle (abs_nonneg _)

@@ -34,7 +34,7 @@ flavor `0`, and `inr t` is the field of vertex `t`, of flavor `φ t`. -/
 def fermionFlavor {nf N : ℕ} {κ : Fin N → Wick.VertexKind} (φ : Flavoring κ) :
     Fin nf ⊕ Wick.FermionVertex κ → Fin 3
   | .inl _ => 0
-  | .inr t => φ.1 t
+  | .inr t => φ.val t
 
 end QED.WickModel
 

@@ -145,13 +145,13 @@ theorem continuousOn_cutoffCFCHeat (R : H →L[ℂ] H) (hR : IsSelfAdjoint R) :
   rw [continuousOn_iff_continuous_domRestrict]
   let F (t : Ioi (0 : ℝ)) : C(spectrum ℝ R, ℝ) :=
     ⟨fun r => cutoffHeatSymbol t r,
-      (continuous_cutoffHeatSymbol t.property).comp continuous_subtype_val⟩
+      (continuous_cutoffHeatSymbol t.property).comp continuous_subtypeVal⟩
   have hF : Continuous F := by
     apply ContinuousMap.continuous_of_continuous_uncurry
     apply continuousOn_univ.mp
     exact continuousOn_cutoffHeatSymbol.comp
-      (continuous_subtype_val.comp continuous_fst |>.prodMk
-        (continuous_subtype_val.comp continuous_snd)).continuousOn
+      (continuous_subtypeVal.comp continuous_fst |>.prodMk
+        (continuous_subtypeVal.comp continuous_snd)).continuousOn
       (fun p _ => ⟨p.1.property, mem_univ _⟩)
   have h := (cfcL hR).continuous.comp hF
   have heq : (Ioi (0 : ℝ)).domRestrict (cutoffCFCHeat R) =

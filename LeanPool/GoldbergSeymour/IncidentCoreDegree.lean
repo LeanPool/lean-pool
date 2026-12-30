@@ -23,7 +23,7 @@ namespace GoldbergSeymour
 
 theorem IncidentCoreDegree {V E : Type*} [Finite V] [Fintype E]
     (G : LooplessMultigraph V E) (x : IncidentVertex G) :
-    Degree (IncidentCore G) x = Degree G x.1 := by
+    Degree (IncidentCore G) x = Degree G x.val := by
   classical
   let _ := Fintype.ofFinite V
   unfold Degree

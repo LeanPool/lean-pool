@@ -900,7 +900,7 @@ theorem cofiniteNat_compactOpenHomeoGroup : CompactOpenHomeoGroup (CofiniteTopol
           have : (fun p : Y ↦ (φ p).asContinuousMap) ⁻¹' {f | MapsTo f ∅ ∅} = univ := by
             ext p; simp [MapsTo]
           rw [this]; exact isOpen_univ
-        · obtain ⟨x₀, hx₀⟩ := Set.nonempty_iff_ne_empty.2 hKemp
+        · obtain ⟨x₀, hx₀⟩ := Set.ne_empty_iff_nonempty.1 hKemp
           have : (fun p : Y ↦ (φ p).asContinuousMap) ⁻¹' {f | MapsTo f K ∅} = ∅ := by
             ext p; simp only [mem_preimage, mem_ofPred_eq, mem_empty_iff_false, iff_false]
             intro hm; exact hm hx₀
@@ -1890,8 +1890,8 @@ theorem unitInterval_finitelyManyOrbits : FinitelyManyOrbitsSpace unitInterval :
                   simp only [f, g, ht, h1, ↓reduceIte]
                   have h1x : 1 - x.val ≠ 0 := (sub_pos.2 hx1).ne'
                   field_simp [h1x]; ring) }
-          continuous_toFun := (hcf.comp continuous_subtype_val).subtype_mk _
-          continuous_invFun := (hcg.comp continuous_subtype_val).subtype_mk _ }, ?_⟩
+          continuous_toFun := (hcf.comp continuous_subtypeVal).subtype_mk _
+          continuous_invFun := (hcg.comp continuous_subtypeVal).subtype_mk _ }, ?_⟩
       ext
       change f (1 / 2) = x.val
       simp only [f, le_rfl, ↓reduceIte]
@@ -1941,8 +1941,8 @@ theorem unitInterval_not_openOrbits : ¬OpenOrbitsSpace unitInterval := by
     himg ▸ hconn.image h h.continuous.continuousOn
   let U : Set unitInterval := {t | t.val < 1 / 2}
   let V : Set unitInterval := {t | 1 / 2 < t.val}
-  have hUo : IsOpen U := isOpen_lt continuous_subtype_val continuous_const
-  have hVo : IsOpen V := isOpen_lt continuous_const continuous_subtype_val
+  have hUo : IsOpen U := isOpen_lt continuous_subtypeVal continuous_const
+  have hVo : IsOpen V := isOpen_lt continuous_const continuous_subtypeVal
   have hcov : ({⟨1 / 2, by norm_num, by norm_num⟩}ᶜ : Set unitInterval) ⊆ U ∪ V := fun t ht ↦ by
     rcases lt_trichotomy t.val (1 / 2) with h | h | h
     · exact Or.inl h
@@ -1963,9 +1963,9 @@ def unitIntervalPow (c : ℝ) (hc : 0 < c) : unitInterval ≃ₜ unitInterval wh
       left_inv := fun t ↦ Subtype.ext (Real.rpow_rpow_inv t.property.1 hc.ne')
       right_inv := fun t ↦ Subtype.ext (Real.rpow_inv_rpow t.property.1 hc.ne') }
   continuous_toFun :=
-    (continuous_subtype_val.rpow_const fun _ ↦ Or.inr hc.le).subtype_mk _
+    (continuous_subtypeVal.rpow_const fun _ ↦ Or.inr hc.le).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.rpow_const fun _ ↦ Or.inr (inv_pos.2 hc).le).subtype_mk _
+    (continuous_subtypeVal.rpow_const fun _ ↦ Or.inr (inv_pos.2 hc).le).subtype_mk _
 
 theorem unitInterval_not_countableHomeo : ¬CountableHomeomorphismGroup unitInterval := by
   intro hcnt
@@ -2074,8 +2074,8 @@ theorem halfOpenInterval_fixes_zero (h : Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ico (0 :
     himg ▸ hconn.image h h.continuous.continuousOn
   let U : Set (Set.Ico (0 : ℝ) 1) := {t | t.val < q.val}
   let V : Set (Set.Ico (0 : ℝ) 1) := {t | q.val < t.val}
-  have hUo : IsOpen U := isOpen_lt continuous_subtype_val continuous_const
-  have hVo : IsOpen V := isOpen_lt continuous_const continuous_subtype_val
+  have hUo : IsOpen U := isOpen_lt continuous_subtypeVal continuous_const
+  have hVo : IsOpen V := isOpen_lt continuous_const continuous_subtypeVal
   have hcov : ({q}ᶜ : Set (Set.Ico (0 : ℝ) 1)) ⊆ U ∪ V := fun t ht ↦ by
     rcases lt_trichotomy t.val q.val with hlt | heq | hgt
     · exact Or.inl hlt
@@ -2156,8 +2156,8 @@ theorem halfOpenInterval_finitelyManyOrbits : FinitelyManyOrbitsSpace (Set.Ico (
                 simp only [f, g, ht, h1, ↓reduceIte]
                 have h1x : 1 - x.val ≠ 0 := (sub_pos.2 hx1).ne'
                 field_simp [h1x]; ring) }
-        continuous_toFun := (hcf.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (hcg.comp continuous_subtype_val).subtype_mk _ }, ?_⟩
+        continuous_toFun := (hcf.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (hcg.comp continuous_subtypeVal).subtype_mk _ }, ?_⟩
     ext; change f (1 / 2) = x.val; simp only [f, le_rfl, ↓reduceIte]; ring
 
 /-- `[0, 1)` does not have open orbits. -/

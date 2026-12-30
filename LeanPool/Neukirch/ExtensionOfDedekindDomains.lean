@@ -5,7 +5,7 @@ Authors: Hu Yongle
 -/
 module
 
-public import Mathlib.NumberTheory.RamificationInertia.Ramification
+public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import Mathlib.NumberTheory.RamificationInertia.Inertia
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Combinatorics.Matroid.Init
@@ -29,15 +29,43 @@ namespace Ideal
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 variable [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
 
+/-- In a Dedekind domain, the largest exponent `n` with `I ≤ P ^ n` is the multiplicity of the
+prime `P` in `I`. -/
+theorem sSup_le_pow_eq_multiplicity [IsDedekindDomain S] {I P : Ideal S} [hP : P.IsPrime]
+    (hP0 : P ≠ ⊥) (hI : I ≠ ⊥) : sSup {n : ℕ | I ≤ P ^ n} = multiplicity P I := by
+  have hfinite : FiniteMultiplicity P I :=
+    FiniteMultiplicity.of_prime_left (prime_of_isPrime hP0 hP) hI
+  simp_rw [← dvd_iff_le, hfinite.pow_dvd_iff_le_multiplicity]
+  exact csSup_Iic
+
+/-- Multiplicativity of `Ideal.ramificationIdx` in a tower of Dedekind domains, for primes lying
+over each other. -/
+theorem ramificationIdx_algebra_tower_of_liesOver [IsDedekindDomain S] [IsDedekindDomain T]
+    (p : Ideal R) (P : Ideal S) (Q : Ideal T) [P.IsPrime] [Q.IsPrime] [P.LiesOver p]
+    [Q.LiesOver P] (hf0 : map (algebraMap R S) p ≠ ⊥) (hfg : map (algebraMap R T) p ≠ ⊥) :
+    Q.ramificationIdx R = P.ramificationIdx R * Q.ramificationIdx S := by
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  have hQ0 : Q ≠ ⊥ := ne_bot_of_le_ne_bot hfg (map_le_of_le_comap (Q.over_def p).le)
+  rw [ramificationIdx_eq_multiplicity p Q hfg, IsScalarTower.algebraMap_eq R S T, ← map_map,
+    multiplicity_map_eq_ramificationIdx_mul P Q hQ0, ← ramificationIdx_eq_multiplicity p P hf0,
+    mul_comm]
+
 /-- Multiplicativity of the ramification index in a tower of Dedekind domains, stated with the
-hypotheses used by the Hilbert ramification development. -/
+hypotheses used by the Hilbert ramification development. The ideal `p` need not lie under `P`, so
+the ramification index of `P` over `p` is written as the largest `n` with `p S ≤ P ^ n`. -/
 theorem ramificationIdx_algebra_tower_of_eq [IsDedekindDomain S] [IsDedekindDomain T]
     {p : Ideal R} {P : Ideal S} {Q : Ideal T} [hpm : IsPrime P] [hqm : IsPrime Q]
-    (_hf0 : map (algebraMap R S) p ≠ ⊥) (hg0 : map (algebraMap S T) P ≠ ⊥)
-    (hfg : map (algebraMap R T) p ≠ ⊥) (_hp0 : P ≠ ⊥) (_hq0 : Q ≠ 0)
-    (hg : P = comap (algebraMap S T) Q) : ramificationIdx' p Q =
-    ramificationIdx' p P * ramificationIdx' P Q :=
-  ramificationIdx'_algebra_tower hg0 hfg (map_le_iff_le_comap.mpr (le_of_eq hg))
+    (hf0 : map (algebraMap R S) p ≠ ⊥) (hg0 : map (algebraMap S T) P ≠ ⊥)
+    (hfg : map (algebraMap R T) p ≠ ⊥) (hp0 : P ≠ ⊥) (hq0 : Q ≠ 0)
+    (hg : P = comap (algebraMap S T) Q) :
+    sSup {n : ℕ | map (algebraMap R T) p ≤ Q ^ n} =
+      sSup {n : ℕ | map (algebraMap R S) p ≤ P ^ n} *
+        sSup {n : ℕ | map (algebraMap S T) P ≤ Q ^ n} := by
+  have : Q.LiesOver P := ⟨hg⟩
+  rw [sSup_le_pow_eq_multiplicity hq0 hfg, sSup_le_pow_eq_multiplicity hp0 hf0,
+    sSup_le_pow_eq_multiplicity hq0 hg0, IsScalarTower.algebraMap_eq R S T, ← map_map,
+    multiplicity_map_eq_ramificationIdx_mul P Q hq0, ← ramificationIdx_eq_multiplicity P Q hg0,
+    mul_comm]
 
 /-- The quotient-dimension tower law retains the former inertia-degree formula even when the
 ideal upstairs is not prime, where the residue-field inertia degree is zero. -/

@@ -69,8 +69,8 @@ abbrev OptionsLayerWalk (L : ℕ) (i j y w : ℤ) :=
 
 theorem options_walk_iInf {α : Type*} [CompleteLattice α] {L : ℕ} {i j y w : ℤ}
     (f : (latticeGraph 1).Walk (cutSite L i y) (cutSite L j w) → α) :
-    (⨅ p : OptionsLayerWalk L i j y w, f p.1) = ⨅ (p) (_ : IsLayeredWalk L i j p), f p :=
-  iInf_subtype (f := fun p : OptionsLayerWalk L i j y w => f p.1)
+    (⨅ p : OptionsLayerWalk L i j y w, f p.val) = ⨅ (p) (_ : IsLayeredWalk L i j p), f p :=
+  iInf_subtype (f := fun p : OptionsLayerWalk L i j y w => f p.val)
 
 private theorem options_coe_ennreal_iInf {α : Type*} (f : α → ℝ≥0∞) :
     ((⨅ x, f x : ℝ≥0∞) : EReal) = ⨅ x, (f x : EReal) := by
@@ -94,7 +94,7 @@ theorem options_kernelPrice_cutSite (μ : PtNorm 1) (t : ℝ) (L : ℕ) (i j y w
 theorem options_layerKernel_eq (μ : PtNorm 1) (t : ℝ) (L : ℕ) (i : ℤ)
     (ω : Config 1) (y w : ℤ) :
     layerKernel μ t L i ω y w =
-      ⨅ p : OptionsLayerWalk L i (i + 1) y w, (kernelCost μ t ω p.1 : EReal) := by
+      ⨅ p : OptionsLayerWalk L i (i + 1) y w, (kernelCost μ t ω p.val : EReal) := by
   have he : cutSite L (i + 1) w - cutSite L i y = vtx L (w - y) := by
     apply Prod.ext
     · change (i + 1) * (L : ℤ) - i * L = L
@@ -132,7 +132,7 @@ theorem options_layerWalk_same_cut {L : ℕ} {i : ℤ} {u v : Vertex 1}
 theorem options_layerWalk_split {L : ℕ} {i j k y w : ℤ} (hij : i ≤ j) (hjk : j ≤ k)
     (p : OptionsLayerWalk L i k y w) :
     ∃ (x : ℤ) (a : OptionsLayerWalk L i j y x) (b : OptionsLayerWalk L j k x w),
-      p.1 = a.1.append b.1 := by
+      p.val = a.val.append b.val := by
   rcases Nat.eq_zero_or_pos L with rfl | hL
   · have hcut (a b : ℤ) : cutSite 0 a b = vtx 0 b := by
       change vtx (a * (0 : ℤ)) b = _
@@ -144,9 +144,9 @@ theorem options_layerWalk_split {L : ℕ} {i j k y w : ℤ} (hij : i ≤ j) (hjk
       have hu : u = cutSite 0 i y := he.symm.trans ((hcut j y).trans (hcut i y).symm)
       clear he
       subst u
-      refine ⟨⟨.nil, options_layerWalk_nil_range i j _⟩, ⟨p.1, ⟨?_, p.2.2⟩⟩, rfl⟩
+      refine ⟨⟨.nil, options_layerWalk_nil_range i j _⟩, ⟨p.val, ⟨?_, p.property.2⟩⟩, rfl⟩
       intro d hd
-      have hh := p.2.1 d hd
+      have hh := p.property.1 d hd
       exact ⟨hh.1, by simpa only [layerOf, Nat.cast_zero, Int.ediv_zero] using hj, hh.2.2⟩
     · refine ⟨w, ?_⟩
       unfold OptionsLayerWalk
@@ -154,13 +154,13 @@ theorem options_layerWalk_split {L : ℕ} {i j k y w : ℤ} (hij : i ≤ j) (hjk
       have hu : u = cutSite 0 k w := he.symm.trans ((hcut j w).trans (hcut k w).symm)
       clear he
       subst u
-      refine ⟨⟨p.1, ⟨?_, p.2.2⟩⟩, ⟨.nil, options_layerWalk_nil_range j k _⟩, ?_⟩
+      refine ⟨⟨p.val, ⟨?_, p.property.2⟩⟩, ⟨.nil, options_layerWalk_nil_range j k _⟩, ?_⟩
       · intro d hd
-        have hh := p.2.1 d hd
+        have hh := p.property.1 d hd
         refine ⟨hh.1, hh.2.1, ?_⟩
         simpa only [layerOf, Nat.cast_zero, Int.ediv_zero] using lt_of_not_ge hj
       · rw [Walk.append_nil]
-  · obtain ⟨a, b, hab, ha, hb⟩ := exists_append_walkCutHeight hL hij hjk p.1 p.2
+  · obtain ⟨a, b, hab, ha, hb⟩ := exists_append_walkCutHeight hL hij hjk p.val p.property
     exact ⟨_, ⟨a, ha⟩, ⟨b, hb⟩, hab⟩
 
 theorem options_layerWalk_nonempty {L : ℕ} (hL : 2 ≤ L) (i y w : ℤ) :

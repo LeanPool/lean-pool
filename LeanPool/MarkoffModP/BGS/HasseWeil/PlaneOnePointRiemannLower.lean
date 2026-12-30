@@ -71,7 +71,7 @@ theorem planeMonomialPoleLevel_eq (x y : L) (n b : ℕ)
   have hx := finiteExtensionPoleDivisor_effective K L x P
   have hy := finiteExtensionPoleDivisor_effective K L y P
   simp only [planeMonomialPoleLevel, planeMonomialPoleBudget,
-    Finsupp.add_apply, Finsupp.nsmul_apply, nsmul_eq_mul]
+    add_apply, smul_apply, nsmul_eq_mul]
   rw [Int.toNat_add
       (mul_nonneg (Int.natCast_nonneg n) hx)
       (mul_nonneg (Int.natCast_nonneg (b - 1)) hy),
@@ -261,7 +261,7 @@ theorem planeCurveMonomialPoleBudget_finrank_lower
       (n • finiteExtensionPoleDivisor K L x +
         (b - 1) • finiteExtensionPoleDivisor K L y) v := by
     intro v
-    simp only [Finsupp.add_apply, Finsupp.nsmul_apply]
+    simp only [add_apply, smul_apply]
     exact add_nonneg
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L x v) n)
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L y v) (b - 1))
@@ -350,8 +350,8 @@ private theorem exists_planeCurve_onePointRiemannSpace_progression_lower_bound_i
   have hD : ∀ v, 0 ≤ D v := by
     intro v
     dsimp only [D]
-    simp only [planeMonomialPoleBudget, Finsupp.add_apply,
-      Finsupp.nsmul_apply]
+    simp only [planeMonomialPoleBudget, add_apply,
+      smul_apply]
     exact add_nonneg
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L x v) n)
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L y v) (b - 1))
@@ -628,7 +628,7 @@ theorem exists_planeCurve_onePointRiemannSpace_progression_strictLevels_lower_bo
       ext v
       by_cases hv : v = Q
       · subst v
-        simp only [Dk, Finsupp.add_apply, Finsupp.single_eq_same]
+        simp only [Dk, add_apply, Finsupp.single_eq_same]
         push_cast
         ring
       · simp [Dk, Finsupp.single_eq_of_ne hv]

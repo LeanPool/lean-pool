@@ -45,7 +45,7 @@ theorem coarseBlock_translateSet_real (z : Vec d) (U : Set (Vec d))
       coarseBlock U (realTranslateCoeff z a) := by
   rw [coarseBlock_eq_of_ae_eq (U := U) (realTranslateCoeff z a)
     (realTranslateCoeff_ae z a)]
-  exact coarseBlockMatrix_translateSet_eq_translateCoeffField z U (⇑a.1)
+  exact coarseBlockMatrix_translateSet_eq_translateCoeffField z U (⇑a.val)
 
 /-- The coefficient-space doubled response is covariant under arbitrary real
 translations. -/

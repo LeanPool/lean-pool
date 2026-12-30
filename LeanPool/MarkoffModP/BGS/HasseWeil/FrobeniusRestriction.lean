@@ -158,7 +158,7 @@ theorem finiteExtensionPrincipalDivisor_powCardLinearMap_apply
         finiteExtensionPrincipalDivisor K L x v := by
   classical
   rw [finiteExtensionPrincipalDivisor_powCardLinearMap K L x hx n]
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [smul_apply, nsmul_eq_mul]
 
 omit [DecidableEq K] in
 /-- The pole divisor is scaled by the same power of the constant-field
@@ -171,7 +171,7 @@ theorem finiteExtensionPoleDivisor_powCardLinearMap
   ext v
   rw [finiteExtensionPoleDivisor_apply,
     finiteExtensionPrincipalDivisor_powCardLinearMap_apply K L x hx n v]
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [smul_apply, nsmul_eq_mul]
   rw [finiteExtensionPoleDivisor_apply]
   have hs : (0 : ℤ) < (Fintype.card K ^ n : ℕ) := by
     exact_mod_cast pow_pos Fintype.card_pos n

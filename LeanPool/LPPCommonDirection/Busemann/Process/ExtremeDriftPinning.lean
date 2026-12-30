@@ -33,42 +33,42 @@ theorem ae_drift_eq_of_extreme_support_mean
     (u : Fin 2 → ProcessSample → ℝ)
     (hInt : ∀ i : Fin 2, Integrable (u i) P)
     (eta : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g eta h.1)
-    (hext : (∀ k : SupportTilt g, SupportsAt g eta k.1 → h.1.1 ≤ k.1.1) ∨
-      (∀ k : SupportTilt g, SupportsAt g eta k.1 → k.1.1 ≤ h.1.1))
-    (hMean : ∀ i : Fin 2, (∫ s, u i s ∂P) = -finiteTiltCoordinate h.1 i)
+    (hh : SupportsAt g eta h.val)
+    (hext : (∀ k : SupportTilt g, SupportsAt g eta k.val → h.val.1 ≤ k.val.1) ∨
+      (∀ k : SupportTilt g, SupportsAt g eta k.val → k.val.1 ≤ h.val.1))
+    (hMean : ∀ i : Fin 2, (∫ s, u i s ∂P) = -finiteTiltCoordinate h.val i)
     (hMajorant : ∀ᵐ s ∂P, ∀ z : Quadrant,
       g z ≤ u 0 s * (z.1 : ℝ) + u 1 s * (z.2 : ℝ)) :
     ∀ᵐ s ∂P, SupportsAt g eta (-u 0 s, -u 1 s) ∧
-      ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.1 i := by
+      ∀ i : Fin 2, u i s = -finiteTiltCoordinate h.val i := by
   classical
-  let eta₁ : ℝ := (eta.1.1 : ℝ)
-  let eta₂ : ℝ := (eta.1.2 : ℝ)
+  let eta₁ : ℝ := (eta.val.1 : ℝ)
+  let eta₂ : ℝ := (eta.val.2 : ℝ)
   let gap : ProcessSample → ℝ := fun s =>
-    eta₁ * u 0 s + eta₂ * u 1 s - g eta.1
+    eta₁ * u 0 s + eta₂ * u 1 s - g eta.val
   have hlinearInt : Integrable (fun s => eta₁ * u 0 s + eta₂ * u 1 s) P :=
     (hInt 0).const_mul eta₁ |>.add ((hInt 1).const_mul eta₂)
   have hgapInt : Integrable gap P := by
-    change Integrable (fun s => eta₁ * u 0 s + eta₂ * u 1 s - g eta.1) P
+    change Integrable (fun s => eta₁ * u 0 s + eta₂ * u 1 s - g eta.val) P
     exact hlinearInt.sub (integrable_const _)
   have hgapNonneg : 0 ≤ᵐ[P] gap := by
     filter_upwards [hMajorant] with s hs
-    have hsη := hs eta.1
+    have hsη := hs eta.val
     dsimp [gap]
     nlinarith [hsη]
   have hhh :=
-    (supportsAt_iff_through_origin_majorant_and_contact g eta h.1 hhom).mp hh
+    (supportsAt_iff_through_origin_majorant_and_contact g eta h.val hhom).mp hh
   have hgapIntegral : (∫ s, gap s ∂P) = 0 := by
     calc
       (∫ s, gap s ∂P) =
           (∫ s, eta₁ * u 0 s + eta₂ * u 1 s ∂P) -
-            ∫ s, (fun _ : ProcessSample => g eta.1) s ∂P := by
+            ∫ s, (fun _ : ProcessSample => g eta.val) s ∂P := by
               rw [show gap =
-                fun s => eta₁ * u 0 s + eta₂ * u 1 s - g eta.1 by
+                fun s => eta₁ * u 0 s + eta₂ * u 1 s - g eta.val by
                   funext s
                   rfl]
               exact integral_sub hlinearInt (integrable_const _)
-      _ = eta₁ * (∫ s, u 0 s ∂P) + eta₂ * (∫ s, u 1 s ∂P) - g eta.1 := by
+      _ = eta₁ * (∫ s, u 0 s ∂P) + eta₂ * (∫ s, u 1 s ∂P) - g eta.val := by
             rw [integral_add ((hInt 0).const_mul eta₁) ((hInt 1).const_mul eta₂),
               integral_const_mul, integral_const_mul]
             simp
@@ -83,8 +83,8 @@ theorem ae_drift_eq_of_extreme_support_mean
   have hsupportAE : ∀ᵐ s ∂P, SupportsAt g eta (-u 0 s, -u 1 s) := by
     filter_upwards [hMajorant, hgapZero] with s hs hz
     have hcontact :
-        g eta.1 = eta₁ * u 0 s + eta₂ * u 1 s := by
-      have hz' : eta₁ * u 0 s + eta₂ * u 1 s - g eta.1 = 0 := by
+        g eta.val = eta₁ * u 0 s + eta₂ * u 1 s := by
+      have hz' : eta₁ * u 0 s + eta₂ * u 1 s - g eta.val = 0 := by
         simpa [gap] using hz
       linarith
     apply (supportsAt_iff_through_origin_majorant_and_contact g eta
@@ -92,49 +92,49 @@ theorem ae_drift_eq_of_extreme_support_mean
     refine ⟨?_, ?_⟩
     · intro z
       simpa only [neg_neg] using hs z
-    · change g eta.1 =
-        -(-u 0 s) * (eta.1.1 : ℝ) + -(-u 1 s) * (eta.1.2 : ℝ)
+    · change g eta.val =
+        -(-u 0 s) * (eta.val.1 : ℝ) + -(-u 1 s) * (eta.val.2 : ℝ)
       simpa only [neg_neg, eta₁, eta₂, mul_comm] using hcontact
-  have hconstInt : Integrable (fun _ : ProcessSample => -h.1.1) P :=
+  have hconstInt : Integrable (fun _ : ProcessSample => -h.val.1) P :=
     integrable_const _
   have hfirstMean :
-      (∫ s, u 0 s ∂P) = ∫ s, (fun _ : ProcessSample => -h.1.1) s ∂P := by
+      (∫ s, u 0 s ∂P) = ∫ s, (fun _ : ProcessSample => -h.val.1) s ∂P := by
     rw [hMean 0]
     simp [finiteTiltCoordinate]
-  have hfirstPinned : u 0 =ᵐ[P] fun _ => -h.1.1 := by
+  have hfirstPinned : u 0 =ᵐ[P] fun _ => -h.val.1 := by
     rcases hext with hmin | hmax
-    · have horder : u 0 ≤ᵐ[P] fun _ => -h.1.1 := by
+    · have horder : u 0 ≤ᵐ[P] fun _ => -h.val.1 := by
         filter_upwards [hsupportAE] with s hs
         let k : SupportTilt g := ⟨(-u 0 s, -u 1 s), ⟨eta, hs⟩⟩
-        have hkSupport : SupportsAt g eta k.1 := by simpa [k] using hs
+        have hkSupport : SupportsAt g eta k.val := by simpa [k] using hs
         have hk := hmin k hkSupport
         dsimp [k] at hk
         linarith
       exact (integral_eq_iff_of_ae_le (hInt 0) hconstInt horder).mp hfirstMean
-    · have horder : (fun _ => -h.1.1) ≤ᵐ[P] u 0 := by
+    · have horder : (fun _ => -h.val.1) ≤ᵐ[P] u 0 := by
         filter_upwards [hsupportAE] with s hs
         let k : SupportTilt g := ⟨(-u 0 s, -u 1 s), ⟨eta, hs⟩⟩
-        have hkSupport : SupportsAt g eta k.1 := by simpa [k] using hs
+        have hkSupport : SupportsAt g eta k.val := by simpa [k] using hs
         have hk := hmax k hkSupport
         dsimp [k] at hk
         linarith
       exact ((integral_eq_iff_of_ae_le hconstInt (hInt 0) horder).mp
         hfirstMean.symm).symm
   filter_upwards [hsupportAE, hfirstPinned] with s hsupp hpin
-  have hpin' : u 0 s = -h.1.1 := by simpa using hpin
+  have hpin' : u 0 s = -h.val.1 := by simpa using hpin
   let k : SupportTilt g := ⟨(-u 0 s, -u 1 s), ⟨eta, hsupp⟩⟩
-  have hkSupport : SupportsAt g eta k.1 := by simpa [k] using hsupp
-  have hfirst : k.1.1 = h.1.1 := by
+  have hkSupport : SupportsAt g eta k.val := by simpa [k] using hsupp
+  have hfirst : k.val.1 = h.val.1 := by
     dsimp [k]
     linarith
-  have hpair := supporting_tilts_eq_of_first_coord_eq g eta k.1 h.1 hhom
+  have hpair := supporting_tilts_eq_of_first_coord_eq g eta k.val h.val hhom
     hkSupport hh hfirst
   refine ⟨hsupp, ?_⟩
   intro i
   fin_cases i
   · simpa [finiteTiltCoordinate] using hpin'
-  · have hsecond : -u 1 s = h.1.2 := congrArg Prod.snd hpair
-    have hu1 : u 1 s = -h.1.2 := by linarith
+  · have hsecond : -u 1 s = h.val.2 := congrArg Prod.snd hpair
+    have hu1 : u 1 s = -h.val.2 := by linarith
     simpa [finiteTiltCoordinate] using hu1
 
 end LPP.Busemann

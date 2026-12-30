@@ -30,26 +30,26 @@ theorem IsContinuousBrownianIntegral.tendsto_restricted_leftEndpointSum
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (H : Set.Iic T → Ω → ℝ)
-    (hadapted : ∀ v, Measurable[ℱ v.1] (H v))
+    (hadapted : ∀ v, Measurable[ℱ v.val] (H v))
     (hcontinuous : ∀ᵐ ω ∂P, Continuous (fun v => H v ω))
     (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ᵐ ω ∂P, ∀ v, |H v ω| ≤ C)
     (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-      f.1 z = H ⟨z.1, hz⟩ z.2)
-    (u : Set.Iic T) (p : ℕ → TimePartition u.1)
+      f.val z = H ⟨z.1, hz⟩ z.2)
+    (u : Set.Iic T) (p : ℕ → TimePartition u.val)
     (hmesh : Tendsto (fun n => (p n).mesh) atTop (𝓝 0)) :
-    let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
+    let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
     TendstoInMeasure P (fun n ω => ∑ k : Fin (p n).count,
       H (inc ((p n).point k.castSucc)) ω *
         (B (inc ((p n).point k.succ)) ω i - B (inc ((p n).point k.castSucc)) ω i))
       atTop (I u) := by
   have : IsProbabilityMeasure P := hB.probability
-  let inc := fun v : Set.Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Set.Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
-  have hf' : ∀ᵐ z ∂timeProbabilityMeasure u.1 P, ∀ hz : z.1 ≤ u.1,
-      (restrictClosedElementaryDomain u f).1 z = H (inc ⟨z.1, hz⟩) z.2 := by
+  let inc := fun v : Set.Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Set.Iic T)
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
+  have hf' : ∀ᵐ z ∂timeProbabilityMeasure u.val P, ∀ hz : z.1 ≤ u.val,
+      (restrictClosedElementaryDomain u f).val z = H (inc ⟨z.1, hz⟩) z.2 := by
     filter_upwards [restrictElementaryDomain_ae u f,
-      ae_mono (timeProbabilityMeasure_mono (P := P) u.2) hf] with z hz hfz
-    exact fun hzu => hz.trans (hfz (hzu.trans u.2))
+      ae_mono (timeProbabilityMeasure_mono (P := P) u.property) hf] with z hz hfz
+    exact fun hzu => hz.trans (hfz (hzu.trans u.property))
   exact (hI.restrictHorizon u).tendsto_leftEndpointSum
     (fun v => H (inc v)) (fun v => hadapted (inc v))
     (hcontinuous.mono (fun ω hc => hc.comp hi)) C hC
@@ -68,19 +68,19 @@ theorem IsContinuousBrownianIntegral.pathwise_locality_bounded
     (hI : IsContinuousBrownianIntegral hB i f I)
     (hJ : IsContinuousBrownianIntegral hB i g J)
     (H K : Set.Iic T → Ω → ℝ)
-    (hHa : ∀ v, Measurable[ℱ v.1] (H v))
-    (hKa : ∀ v, Measurable[ℱ v.1] (K v))
+    (hHa : ∀ v, Measurable[ℱ v.val] (H v))
+    (hKa : ∀ v, Measurable[ℱ v.val] (K v))
     (hHc : ∀ᵐ ω ∂P, Continuous (fun v => H v ω))
     (hKc : ∀ᵐ ω ∂P, Continuous (fun v => K v ω))
     (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D)
     (hHb : ∀ᵐ ω ∂P, ∀ v, |H v ω| ≤ C)
     (hKb : ∀ᵐ ω ∂P, ∀ v, |K v ω| ≤ D)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2)
-    (hg : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.1 z = K ⟨z.1, hz⟩ z.2) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2)
+    (hg : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.val z = K ⟨z.1, hz⟩ z.2) :
     ∀ᵐ ω ∂P, (∀ v, H v ω = K v ω) → ∀ v, I v ω = J v ω := by
   have hfixed (u : Set.Iic T) : ∀ᵐ ω ∂P, (∀ v, H v ω = K v ω) → I u ω = J u ω := by
-    let p := TimePartition.uniform u.1
-    have hp := TimePartition.tendsto_mesh_uniform u.1
+    let p := TimePartition.uniform u.val
+    have hp := TimePartition.tendsto_mesh_uniform u.val
     have hlimI := hI.tendsto_restricted_leftEndpointSum H hHa hHc C hC hHb hf u p hp
     have hlimJ := hJ.tendsto_restricted_leftEndpointSum K hKa hKc D hD hKb hg u p hp
     obtain ⟨r, hr, hIr⟩ := hlimI.exists_seq_tendsto_ae
@@ -88,19 +88,19 @@ theorem IsContinuousBrownianIntegral.pathwise_locality_bounded
     filter_upwards [hIr, hJq] with ω hi hj he
     have heq (n : ℕ) :
         (∑ k : Fin (p (r (q n))).count,
-          H ⟨((p (r (q n))).point k.castSucc).1,
-              ((p (r (q n))).point k.castSucc).2.trans u.2⟩ ω *
-            (B ⟨((p (r (q n))).point k.succ).1,
-                ((p (r (q n))).point k.succ).2.trans u.2⟩ ω i -
-              B ⟨((p (r (q n))).point k.castSucc).1,
-                ((p (r (q n))).point k.castSucc).2.trans u.2⟩ ω i)) =
+          H ⟨((p (r (q n))).point k.castSucc).val,
+              ((p (r (q n))).point k.castSucc).property.trans u.property⟩ ω *
+            (B ⟨((p (r (q n))).point k.succ).val,
+                ((p (r (q n))).point k.succ).property.trans u.property⟩ ω i -
+              B ⟨((p (r (q n))).point k.castSucc).val,
+                ((p (r (q n))).point k.castSucc).property.trans u.property⟩ ω i)) =
         (∑ k : Fin (p (r (q n))).count,
-          K ⟨((p (r (q n))).point k.castSucc).1,
-              ((p (r (q n))).point k.castSucc).2.trans u.2⟩ ω *
-            (B ⟨((p (r (q n))).point k.succ).1,
-                ((p (r (q n))).point k.succ).2.trans u.2⟩ ω i -
-              B ⟨((p (r (q n))).point k.castSucc).1,
-                ((p (r (q n))).point k.castSucc).2.trans u.2⟩ ω i)) := by
+          K ⟨((p (r (q n))).point k.castSucc).val,
+              ((p (r (q n))).point k.castSucc).property.trans u.property⟩ ω *
+            (B ⟨((p (r (q n))).point k.succ).val,
+                ((p (r (q n))).point k.succ).property.trans u.property⟩ ω i -
+              B ⟨((p (r (q n))).point k.castSucc).val,
+                ((p (r (q n))).point k.castSucc).property.trans u.property⟩ ω i)) := by
       apply Finset.sum_congr rfl
       intro k _
       rw [he]
@@ -165,19 +165,19 @@ theorem IsLocalBrownianIntegral.pathwise_locality_bounded
     {H I K J : Set.Iic T → Ω → ℝ} {g : elementaryIntegralDomain ℱ T P}
     (hI : IsLocalBrownianIntegral hB i H I)
     (hJ : IsContinuousBrownianIntegral hB i g J)
-    (hHa : ∀ v, Measurable[ℱ v.1] (H v))
-    (hKa : ∀ v, Measurable[ℱ v.1] (K v))
+    (hHa : ∀ v, Measurable[ℱ v.val] (H v))
+    (hKa : ∀ v, Measurable[ℱ v.val] (K v))
     (hHc : ∀ᵐ ω ∂P, Continuous (fun v => H v ω))
     (hKc : ∀ᵐ ω ∂P, Continuous (fun v => K v ω))
     (D : ℝ) (hD : 0 ≤ D) (hKb : ∀ᵐ ω ∂P, ∀ v, |K v ω| ≤ D)
-    (hg : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.1 z = K ⟨z.1, hz⟩ z.2) :
+    (hg : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.val z = K ⟨z.1, hz⟩ z.2) :
     ∀ᵐ ω ∂P, (∀ v, H v ω = K v ω) → ∀ v, I v ω = J v ω := by
   classical
   have : IsProbabilityMeasure P := hB.probability
   let μ := timeProbabilityMeasure T P
   have : IsFiniteMeasure μ := by unfold μ timeProbabilityMeasure; infer_instance
   let HM := fun (m : ℕ) v ω => max (-(m + 1 : ℝ)) (min (H v ω) (m + 1 : ℝ))
-  have hMa m v : Measurable[ℱ v.1] (HM m v) := measurable_const.max ((hHa v).min measurable_const)
+  have hMa m v : Measurable[ℱ v.val] (HM m v) := measurable_const.max ((hHa v).min measurable_const)
   have hMc m : ∀ᵐ ω ∂P, Continuous (fun v => HM m v ω) := by
     filter_upwards [hHc] with ω hc
     exact continuous_const.max (hc.min continuous_const)
@@ -194,15 +194,15 @@ theorem IsLocalBrownianIntegral.pathwise_locality_bounded
   obtain ⟨ρ, hρ, _, htop, hlocal⟩ := hI.2.2
   choose f U hf hU hUI using hlocal
   choose q V hq hV hVM using fun n m => (hM m).stopped_interval_provider
-    (fun _ => ⟨0, T.2⟩) (ρ n) (isStoppingTime_const ℱ 0) (hρ n)
-    (fun ω => show (0 : ℝ≥0) ≤ (ρ n ω).1 from zero_le)
+    (fun _ => ⟨0, T.val_nonneg⟩) (ρ n) (isStoppingTime_const ℱ 0) (hρ n)
+    (fun ω => show (0 : ℝ≥0) ≤ (ρ n ω).val from zero_le)
   have hVeq n m : ∀ᵐ ω ∂P, ∀ u, V n m u ω = M m (min u (ρ n ω)) ω := by
     filter_upwards [hVM n m, hMzero m] with ω he hz u
-    have hzero : min u (⟨0, T.2⟩ : Set.Iic T) = ⟨0, T.2⟩ :=
-      min_eq_right (show (0 : ℝ≥0) ≤ u.1 from zero_le)
+    have hzero : min u (⟨0, T.val_nonneg⟩ : Set.Iic T) = ⟨0, T.val_nonneg⟩ :=
+      min_eq_right (show (0 : ℝ≥0) ≤ u.val from zero_le)
     simpa only [hzero, hz, sub_zero] using he u
   -- The stopped clipped inputs are dominated by the actual localized input.
-  have hqn n : Tendsto (fun m => (q n m).1) atTop (𝓝 (f n).1) := by
+  have hqn n : Tendsto (fun m => (q n m).val) atTop (𝓝 (f n).val) := by
     apply tendsto_L2_of_dominated_ae
     · intro m
       filter_upwards [hf n, hq n m, hfm m, ae_timeProbabilityMeasure_mem_Ioc T P]
@@ -217,7 +217,7 @@ theorem IsLocalBrownianIntegral.pathwise_locality_bounded
       · exact le_rfl
     · filter_upwards [hf n, ae_all_iff.2 (hq n), ae_all_iff.2 hfm,
         ae_timeProbabilityMeasure_mem_Ioc T P] with z hfz hqz hfmz hzt
-      have heq : ∀ᶠ m in atTop, (q n m).1 z = (f n).1 z := by
+      have heq : ∀ᶠ m in atTop, (q n m).val z = (f n).val z := by
         filter_upwards [eventually_symmetric_clip_eq (H ⟨z.1, hzt.2⟩ z.2)] with m hm
         rw [hqz m]
         dsimp only [stoppedIntervalIntegrand]
@@ -263,7 +263,7 @@ theorem IsLocalBrownianIntegral.pathwise_locality_bounded
     hd.equalizer (huc n) (hjc.comp (continuous_id.min continuous_const))
       (funext (fun k => he n k hpath))
   have h := (hu n u).symm.trans (congrFun heall u)
-  simpa only [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.2)] using h
+  simpa only [hn, min_eq_left (show u ≤ (⟨T, le_rfl⟩ : Set.Iic T) from u.property)] using h
 
 end PathLaws
 

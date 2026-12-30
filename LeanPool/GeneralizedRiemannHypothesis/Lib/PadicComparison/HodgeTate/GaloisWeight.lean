@@ -27,7 +27,7 @@ variable {p k E} [Field k] [EmbeddedInQpBar p k] {g : Gp p} [Field E] [Algebra E
 same image under `restrictToPairs`. -/
 theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : HodgeH N q} {t ξ} (hξ :
   hodgeTateMap h x.baseChange = restrictToPairs ξ)
-  (ht : algebraMap k (PadicAlgCl p) t = algebraMap _ _ (cyclotomicGp g⁻¹).1) :
+  (ht : algebraMap k (PadicAlgCl p) t = algebraMap _ _ (cyclotomicGp g⁻¹).val) :
   let τ : genericOver ⋙ restrictAlg E k ⟶ PadicTest.twist g ⋙ genericOver ⋙ restrictAlg E k :=
     .mk fun c ↦ CommAlg.homOfRingHom (.id c.GenericRing)
     fun z ↦ by symm; erw [c.structMap_twist, smul_coe_Cp, hg]; rfl
@@ -39,15 +39,17 @@ theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : Hodge
     toHodgeTest.whiskerLeft (HodgeTest.scaleModule t φ) ≫ .mk (⟨τ ·.test, .id⟩)
   let S := whiskerRight σ HodgeTest.sqZeroExt
   obtain ⟨T, hT⟩ : ∃ T : pairAlg ⋙ restrictAlg E k ⟶ HodgeTatePair.galTwist g ⋙ pairAlg ⋙
-    restrictAlg .., ∀ X x, (T X x).1.2 = S X x.1.2 := ⟨⟨fun X ↦ CommAlg.homOfRingHom
-    ((RingHom.prodMap (.id _) (S X).1.1).restrict _ _ (by tauto)) fun z ↦ Subtype.ext
-    (Prod.ext ((congrArg _ (hg z).symm).trans congr($((PadicTest.twist g X.test).uniqueLift.2
-    ⟨X.test.uniqueLift.1.1.1.comp (.restrictScalars _ g.toAlgHom), fun _ ↦ (X.test.uniqueLift.1.1.2
-    _).trans (smul_coe_Cp g _ ▸ X.test.structMap_twist ..).symm⟩).1 _)) ((S X).1.2 z)), fun X Y
+    restrictAlg .., ∀ X x, (T X x).val.2 = S X x.val.2 := ⟨⟨fun X ↦ CommAlg.homOfRingHom
+    ((RingHom.prodMap (.id _) (S X).hom'.toRingHom).restrict _ _ (by tauto)) fun z ↦ Subtype.ext
+    (Prod.ext ((congrArg _ (hg z).symm).trans congr($((PadicTest.twist g X.test).uniqueLift.uniq
+    ⟨X.test.uniqueLift.toInhabited.default.val.comp (.restrictScalars _ g.toAlgHom),
+    fun _ ↦ (X.test.uniqueLift.toInhabited.default.property
+    _).trans (smul_coe_Cp g _ ▸ X.test.structMap_twist ..).symm⟩).val _)) ((S X).hom'.commutes' z)),
+    fun X Y
     f ↦ by ext; exact Subtype.ext (Prod.ext (congrArg (_ + ·) ((thickeningOver.mulMu_twist g Y.test
     _).trans (congrArg _ (show _ = (f.2 (t • _)).1 by
     erw [← ht, ← algebraMap_smul X.GenericRing, map_smulₛₗ, RingHom.coe_coe, AlgHom.commutes]
-    rfl)))) congr($(S.2 f) _))⟩, by tauto⟩
+    rfl)))) congr($(S.naturality f) _))⟩, by tauto⟩
   rw [restrictToPairs.map_smul]; erw [← hξ, ← comp_smul, ← scaleModule_comp_contractionPow,
     ← contractionPow_galTwist g, homClass_comp_homClass_comp]
   refine .trans ?_ ((congrArg _ ((TotalH.map_comp_assoc (restrictAlong _) _).symm.trans

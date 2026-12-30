@@ -65,7 +65,7 @@ theorem tiny_eq_divergence_add_nondivergence (hΦ : IsStreamSeq I Φ)
   have hzero (k : ℤ) (hk : ¬ Odd k) : f k = 0 := by
     simp [f, hEven k hk, vecDot]
   have hTsum : (∑' k : ℤ, f k) =
-      ∑' k : {k : ℤ // Odd k}, f k.1 := by
+      ∑' k : {k : ℤ // Odd k}, f k.val := by
     have hindicator : Set.indicator {k : ℤ | Odd k} f = f := by
       funext k
       by_cases hk : Odd k
@@ -75,7 +75,7 @@ theorem tiny_eq_divergence_add_nondivergence (hΦ : IsStreamSeq I Φ)
       (∑' k : ℤ, f k) =
           ∑' k : ℤ, Set.indicator {k : ℤ | Odd k} f k := by
         exact congrArg (fun g : ℤ → ℝ => ∑' k : ℤ, g k) hindicator.symm
-      _ = ∑' k : {k : ℤ // Odd k}, f k.1 := (tsum_subtype _ _).symm
+      _ = ∑' k : {k : ℤ // Odd k}, f k.val := (tsum_subtype _ _).symm
   simp only [tiny, tinyNondivergencePart]
   rw [← hTsum]
 

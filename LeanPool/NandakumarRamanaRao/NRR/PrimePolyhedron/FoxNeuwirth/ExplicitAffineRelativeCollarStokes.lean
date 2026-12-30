@@ -493,11 +493,11 @@ structure HorizontalVertexFixed
       A₀.toRegularApproximation.level A₁.toRegularApproximation.level M L)
     (a : Assignment hp C.cells) : Prop where
   lowerValue : ∀ s : C.cells.VertexSlot,
-    (C.cells.slotPoint s).time.1 = 0 →
+    (C.cells.slotPoint s).time.val = 0 →
       vectorValue hp C.cells a (sampleVertex hp C.cells s) =
         A₀.toRegularApproximation.map (C.cells.slotPoint s).spatial
   upperValue : ∀ s : C.cells.VertexSlot,
-    (C.cells.slotPoint s).time.1 = 1 →
+    (C.cells.slotPoint s).time.val = 1 →
       vectorValue hp C.cells a (sampleVertex hp C.cells s) =
         A₁.toRegularApproximation.map (C.cells.slotPoint s).spatial
 

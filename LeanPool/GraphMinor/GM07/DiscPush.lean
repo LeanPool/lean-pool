@@ -155,20 +155,20 @@ theorem exists_radial_push [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ → 
     apply h0
     rw [← h1, cc.gh hyD]
     exact hy
-  let B : 𝕀 → ℂ → ℂ := fun t z => (((1 - t.1 : ℝ) : ℂ) + (t.1 : ℂ) / (‖z‖ : ℂ)) * z
+  let B : 𝕀 → ℂ → ℂ := fun t z => (((1 - t.val : ℝ) : ℂ) + (t.val : ℂ) / (‖z‖ : ℂ)) * z
   have hBb : ∀ t, ∀ z : ℂ, ‖z‖ ≤ 1 → z ≠ 0 → ‖B t z‖ ≤ 1 := fun t z hz h0' => by
-    have h1 : B t z = ((1 - t.1 : ℝ) : ℂ) * z + (t.1 : ℂ) * (z / (‖z‖ : ℂ)) := by
+    have h1 : B t z = ((1 - t.val : ℝ) : ℂ) * z + (t.val : ℂ) * (z / (‖z‖ : ℂ)) := by
       simp only [B]
       ring
-    have ht0 := t.2.1
-    have ht1 := t.2.2
+    have ht0 := t.property.1
+    have ht1 := t.property.2
     have h2 : ‖z / (‖z‖ : ℂ)‖ = 1 := by
       have : ‖z‖ ≠ 0 := by simpa using h0'
       simp [this]
-    calc ‖B t z‖ ≤ ‖((1 - t.1 : ℝ) : ℂ) * z‖ + ‖(t.1 : ℂ) * (z / (‖z‖ : ℂ))‖ := by
+    calc ‖B t z‖ ≤ ‖((1 - t.val : ℝ) : ℂ) * z‖ + ‖(t.val : ℂ) * (z / (‖z‖ : ℂ))‖ := by
           rw [h1]
           exact norm_add_le _ _
-      _ = (1 - t.1) * ‖z‖ + t.1 := by
+      _ = (1 - t.val) * ‖z‖ + t.val := by
         rw [norm_mul, norm_mul, h2, Complex.norm_real, Complex.norm_real,
           Real.norm_of_nonneg (by linarith),
           Real.norm_of_nonneg ht0, mul_one]
@@ -202,10 +202,10 @@ theorem exists_radial_push [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ → 
         cc.hc.comp continuousOn_snd fun q hq => hq.2.2
       have hnorm : ContinuousOn (fun q : 𝕀 × S => ((‖h q.2‖ : ℝ) : ℂ)) (univ ×ˢ (K ∩ D)) :=
         Complex.continuous_ofReal.comp_continuousOn hhc.norm
-      have ht : Continuous fun q : 𝕀 × S => ((q.1.1 : ℝ) : ℂ) :=
-        Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)
-      have ht' : Continuous fun q : 𝕀 × S => ((1 - q.1.1 : ℝ) : ℂ) :=
-        Complex.continuous_ofReal.comp (continuous_const.sub (continuous_subtype_val.comp
+      have ht : Continuous fun q : 𝕀 × S => ((q.1.val : ℝ) : ℂ) :=
+        Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)
+      have ht' : Continuous fun q : 𝕀 × S => ((1 - q.1.val : ℝ) : ℂ) :=
+        Complex.continuous_ofReal.comp (continuous_const.sub (continuous_subtypeVal.comp
           continuous_fst))
       have hb : ContinuousOn (fun q : 𝕀 × S => B q.1 (h q.2)) (univ ×ˢ (K ∩ D)) :=
         (ht'.continuousOn.add (ht.continuousOn.div hnorm fun q hq => by
@@ -231,7 +231,7 @@ theorem exists_radial_push [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ → 
   · intro y hy hyD
     refine ⟨hne y hy hyD, ?_⟩
     by_cases hi : y ∈ discInt D
-    · have h1 : (((1 - (1 : 𝕀).1 : ℝ) : ℂ) + ((1 : 𝕀).1 : ℂ) / (‖h y‖ : ℂ)) * h y = h y /
+    · have h1 : (((1 - (1 : 𝕀).val : ℝ) : ℂ) + ((1 : 𝕀).val : ℂ) / (‖h y‖ : ℂ)) * h y = h y /
         (‖h y‖ : ℂ) := by
         simp
         ring

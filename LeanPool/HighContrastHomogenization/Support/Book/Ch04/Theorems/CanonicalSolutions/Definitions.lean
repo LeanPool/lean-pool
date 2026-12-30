@@ -398,7 +398,7 @@ theorem exists_isBlockMuAdmissible_cube_and_hilbert_eq_canonicalAEEMuHilbertMini
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice (cubeSet Q) k a})
     (P0 : BlockVec d) (aQ : Ch02.CoeffOn (Ch02.cubeDomain Q))
-    (haQ : aQ.toCoeffField = a.1) {X : Ch02.DoubledField d}
+    (haQ : aQ.toCoeffField = a.val) {X : Ch02.DoubledField d}
     (hX : Ch02.IsDoubledMuMinimizer (Ch02.cubeDomain Q) aQ P0 X) :
     ∃ hAdm :
         IsBlockMuAdmissible (cubeSet Q) P0
@@ -413,16 +413,16 @@ theorem exists_isBlockMuAdmissible_cube_and_hilbert_eq_canonicalAEEMuHilbertMini
   have hCube : IsBlockMuAdmissible (cubeSet Q) P0 Xold :=
     (isBlockMuAdmissible_cubeSet_triadicCube_iff_openCubeSet (Q := Q)).2 hOpen
   refine ⟨hCube, ?_⟩
-  let system : AEEMuOperatorSystemData (cubeSet Q) a.1 :=
+  let system : AEEMuOperatorSystemData (cubeSet Q) a.val :=
     canonicalAEEMuOperatorSystemData Q k a
-  let H : MuHilbertRealization (cubeSet Q) a.1 := system.toMuHilbertRealization
+  let H : MuHilbertRealization (cubeSet Q) a.val := system.toMuHilbertRealization
   let HX : HilbertBlockL2 (cubeSet Q) :=
     toHilbertBlockL2OfBlockField (U := cubeSet Q) hCube.memBlockL2_eval
   have hEnergyOpen :
-      blockEnergyAverage (openCubeSet Q) a.1 Xold =
-        Mu (openCubeSet Q) P0 a.1 := by
+      blockEnergyAverage (openCubeSet Q) a.val Xold =
+        Mu (openCubeSet Q) P0 a.val := by
     calc
-      blockEnergyAverage (openCubeSet Q) a.1 Xold =
+      blockEnergyAverage (openCubeSet Q) a.val Xold =
           blockEnergyAverage (openCubeSet Q) aQ.toCoeffField Xold := by
             simp [haQ]
       _ = Ch02.doubledMuValue (Ch02.cubeDomain Q) aQ X := by
@@ -432,20 +432,20 @@ theorem exists_isBlockMuAdmissible_cube_and_hilbert_eq_canonicalAEEMuHilbertMini
       _ = Mu (openCubeSet Q) P0 aQ.toCoeffField := by
             rw [Ch02.doubledMu_eq_Mu]
             simp [Ch02.cubeDomain_coe]
-      _ = Mu (openCubeSet Q) P0 a.1 := by
+      _ = Mu (openCubeSet Q) P0 a.val := by
             simp [haQ]
   have hEnergyCube :
-      blockEnergyAverage (cubeSet Q) a.1 Xold =
-        Mu (cubeSet Q) P0 a.1 := by
+      blockEnergyAverage (cubeSet Q) a.val Xold =
+        Mu (cubeSet Q) P0 a.val := by
     calc
-      blockEnergyAverage (cubeSet Q) a.1 Xold =
-          blockEnergyAverage (openCubeSet Q) a.1 Xold :=
+      blockEnergyAverage (cubeSet Q) a.val Xold =
+          blockEnergyAverage (openCubeSet Q) a.val Xold :=
             ScalarCanonicalMaximizer.volumeAverage_cubeSet_eq_openCubeSet_of_triadicCube
-              Q (blockEnergyDensity a.1 Xold)
-      _ = Mu (openCubeSet Q) P0 a.1 := hEnergyOpen
-      _ = Mu (cubeSet Q) P0 a.1 := by
+              Q (blockEnergyDensity a.val Xold)
+      _ = Mu (openCubeSet Q) P0 a.val := hEnergyOpen
+      _ = Mu (cubeSet Q) P0 a.val := by
             exact (Mu_cubeSet_eq_openCubeSet_of_triadicCube
-              (Q := Q) (P := P0) (a := a.1)).symm
+              (Q := Q) (P := P0) (a := a.val)).symm
   have hcorr :
       HX - H.constantField P0 ∈ H.correctionSpace.correctionSpace := by
     have hsplit := hCube.toHilbertBlockL2OfBlockField_eq_blockVecToHilbertBlockL2Const_add
@@ -459,7 +459,7 @@ theorem exists_isBlockMuAdmissible_cube_and_hilbert_eq_canonicalAEEMuHilbertMini
       sub_eq_add_neg, add_assoc, add_comm] using hmem
   have hQuadEq :
       quadraticEnergy H.energyBilin HX =
-        blockEnergyAverage (cubeSet Q) a.1 Xold := by
+        blockEnergyAverage (cubeSet Q) a.val Xold := by
     simpa [H, system, HX, Xold, AEEMuOperatorSystemData.toMuHilbertRealization,
       MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
       system.toMuOperatorRealization.quadraticEnergy_eq_blockEnergyAverage_of_blockState
@@ -468,8 +468,8 @@ theorem exists_isBlockMuAdmissible_cube_and_hilbert_eq_canonicalAEEMuHilbertMini
     exact le_of_eq <| by
       calc
         quadraticEnergy H.energyBilin HX =
-            blockEnergyAverage (cubeSet Q) a.1 Xold := hQuadEq
-        _ = Mu (cubeSet Q) P0 a.1 := hEnergyCube
+            blockEnergyAverage (cubeSet Q) a.val Xold := hQuadEq
+        _ = Mu (cubeSet Q) P0 a.val := hEnergyCube
         _ = H.muCandidate P0 := by
               simpa [H, system] using mu_eq_canonicalAEEMuCandidate Q k a P0
   have hEq : HX = H.minimizerMap P0 :=

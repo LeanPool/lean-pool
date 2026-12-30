@@ -116,7 +116,7 @@ theorem continuous_character_evaluation (a : A) :
   -- Expose the continuous homomorphism carrier used by `continuous_eval_const`.
   change Continuous (fun χ : Multiplicative A →ₜ* Circle ↦
     ((χ (Multiplicative.ofAdd a) : Circle) : ℂ))
-  exact continuous_subtype_val.comp
+  exact continuous_subtypeVal.comp
     (continuous_eval_const (Multiplicative.ofAdd a))
 
 omit [MeasurableSpace (DiscreteCharacterSpace A)]

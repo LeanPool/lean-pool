@@ -329,7 +329,7 @@ theorem tensorPath_ae (g : K → Vector3 → Vector3)
   have hsum := Lp.coeFn_finsetSum Finset.univ (fun c : OrderedFinpartition n =>
     partitionPath Y hmp u D hD hJ hB c t)
   filter_upwards [hterms,hsum] with x hx hs
-  simp only [tensorPath,ContinuousMap.sum_apply]
+  simp only [tensorPath,sum_apply]
   rw [hs]
   simp only [Finset.sum_apply]
   rw [iteratedFDeriv_comp (i := n) ((hg t).contDiffAt.of_le (show (n : ℕ∞ω) ≤ ∞ by simp))

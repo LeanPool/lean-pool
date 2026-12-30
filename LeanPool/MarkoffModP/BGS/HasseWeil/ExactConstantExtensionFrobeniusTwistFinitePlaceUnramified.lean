@@ -123,7 +123,7 @@ theorem exactConstantExtensionFrobeniusTwistOverFixedField_zpowers_eq_top
   apply (Subgroup.eq_top_iff' _).mpr
   intro tau
   let h : H := e.symm tau
-  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.2
+  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.property
   apply Subgroup.mem_zpowers_iff.mpr
   refine ⟨k, ?_⟩
   calc
@@ -219,22 +219,22 @@ theorem rationalFinitePlace_lift_degree_eq_finrank_of_finrank_dvd_degree
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inl Q))
     (P : FiniteExtensionRationalFinitePlace K M)
     (Q : FiniteExtensionFinitePlace K T)
-    (hQ : finitePlaceUnder K M T Q = P.1) :
+    (hQ : finitePlaceUnder K M T Q = P.val) :
     finiteExtensionPlaceDegree K T (.inl Q) = Module.finrank M T := by
-  let Q₀ : FinitePlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
+  let Q₀ : FinitePlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
   have htower :=
     finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M T Q
   have hrelative : finitePlaceRelativeInertiaDeg K M T Q =
       finiteExtensionPlaceDegree K T (.inl Q) := by
     rw [hQ] at htower
-    simpa only [P.2, one_mul] using htower.symm
+    simpa only [P.property, one_mul] using htower.symm
   have hm_dvd_f : Module.finrank M T ∣
       finitePlaceRelativeInertiaDeg K M T Q := by
     rw [hrelative]
     exact hdegree Q
   have hfundamental :=
     finitePlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field_finrank
-      K M T P.1 Q₀
+      K M T P.val Q₀
   dsimp [Q₀] at hfundamental
   have hf_dvd_m : finitePlaceRelativeInertiaDeg K M T Q ∣
       Module.finrank M T := by
@@ -270,14 +270,14 @@ noncomputable def rationalFinitePlaceEquivGeneratorFixedPlace
   refine
     { toFun := fun P => by
         let x := e P
-        exact ⟨x.2.1,
+        exact ⟨x.2.val,
           rationalFinitePlace_lift_degree_eq_finrank_of_finrank_dvd_degree
-            K M T hdegree x.1 x.2.1 x.2.2,
+            K M T hdegree x.1 x.2.val x.2.property,
           rationalFinitePlaceLift_fixed K M T hdegree sigma x⟩
       invFun := fun Q =>
-        ⟨finitePlaceUnder K M T Q.1,
+        ⟨finitePlaceUnder K M T Q.val,
           finitePlaceUnder_degree_eq_one_of_generator_fixed K M T sigma
-            hgen Q.1 Q.2.2 (hunramified Q.1) Q.2.1⟩
+            hgen Q.val Q.property.2 (hunramified Q.val) Q.property.1⟩
       left_inv := ?_
       right_inv := ?_ }
   · intro P
@@ -286,26 +286,26 @@ noncomputable def rationalFinitePlaceEquivGeneratorFixedPlace
     have hx1 : x.1 = P := by
       change e.symm (e P) = P
       exact e.symm_apply_apply P
-    exact x.2.2.trans (congrArg Subtype.val hx1)
+    exact x.2.property.trans (congrArg Subtype.val hx1)
   · intro Q
     apply Subtype.ext
     let P : FiniteExtensionRationalFinitePlace K M :=
-      ⟨finitePlaceUnder K M T Q.1,
+      ⟨finitePlaceUnder K M T Q.val,
         finitePlaceUnder_degree_eq_one_of_generator_fixed K M T sigma
-          hgen Q.1 Q.2.2 (hunramified Q.1) Q.2.1⟩
+          hgen Q.val Q.property.2 (hunramified Q.val) Q.property.1⟩
     let x := e P
     have hx1 : x.1 = P := by
       change e.symm (e P) = P
       exact e.symm_apply_apply P
-    let xFiber : FinitePlaceUnderFiber K M T P.1 :=
-      ⟨x.2.1, x.2.2.trans (congrArg Subtype.val hx1)⟩
-    let qFiber : FinitePlaceUnderFiber K M T P.1 := ⟨Q.1, rfl⟩
+    let xFiber : FinitePlaceUnderFiber K M T P.val :=
+      ⟨x.2.val, x.2.property.trans (congrArg Subtype.val hx1)⟩
+    let qFiber : FinitePlaceUnderFiber K M T P.val := ⟨Q.val, rfl⟩
     have hcard :=
       rationalFinitePlace_fiber_card_eq_one_of_finrank_dvd_degree
         K M T hdegree P
     obtain ⟨z, hz⟩ := Fintype.card_eq_one_iff.mp hcard
     have hxy : xFiber = qFiber := (hz xFiber).trans (hz qFiber).symm
-    change x.2.1 = Q.1
+    change x.2.val = Q.val
     exact congrArg Subtype.val hxy
 
 /-- Relative automorphisms over two intermediate fields induce the same
@@ -521,16 +521,16 @@ theorem frobeniusTwistField_finitePlace_ramificationIdx_eq_one
         C (RatFunc C) N S g
       let e := IntermediateField.subgroupEquivAlgEquiv H
       let h : H := e.symm tau
-      have he_apply (z : H) (x : T) : e z x = z.1 x := by
-        change z.1.toEquiv x = z.1 x
+      have he_apply (z : H) (x : T) : e z x = z.val x := by
+        change z.val.toEquiv x = z.val x
         rfl
-      have htau_apply (x : T) : tau x = h.1 x := by
+      have htau_apply (x : T) : tau x = h.val x := by
         calc
           tau x = e h x := by
             exact congrArg (fun z : T ≃ₐ[F] T => z x)
               (e.apply_symm_apply tau).symm
-          _ = h.1 x := he_apply h x
-      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.2
+          _ = h.val x := he_apply h x
+      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.property
       let frob := FiniteField.frobeniusAlgEquivOfAlgebraic C S
       have hfrob_apply (s : S) : (frob ^ k) s = s := by
         let a : A := algebraMap S A s
@@ -541,10 +541,10 @@ theorem frobeniusTwistField_finitePlace_ramificationIdx_eq_one
               change algebraMap A T ((galRestrict AF F T A tau) a) =
                 tau (algebraMap A T a)
               exact algebraMap_galRestrict_apply AF tau a
-            _ = h.1 (a : T) := htau_apply (a : T)
-            _ = h.1 (Algebra.TensorProduct.includeLeft
+            _ = h.val (a : T) := htau_apply (a : T)
+            _ = h.val (Algebra.TensorProduct.includeLeft
                 (R := C) (S := C) (A := S) (B := N) s) := by
-              exact congrArg h.1
+              exact congrArg h.val
                 (exactConstantExtensionFiniteIntegralClosure_algebraMap_val
                   C N S hExact s)
             _ = (sigma ^ k) (Algebra.TensorProduct.includeLeft
@@ -593,9 +593,9 @@ theorem frobeniusTwistField_finitePlace_ramificationIdx_eq_one
           orderOf_exactConstantExtensionFrobeniusTwist
             C (RatFunc C) N S hExact g hdiv]
         exact hkdiv
-      have hambient : (h.1 : T ≃ₐ[RatFunc C] T) = 1 := by
+      have hambient : (h.val : T ≃ₐ[RatFunc C] T) = 1 := by
         calc
-          (h.1 : T ≃ₐ[RatFunc C] T) = sigma ^ k := hk.symm
+          (h.val : T ≃ₐ[RatFunc C] T) = sigma ^ k := hk.symm
           _ = 1 := hsigma
       have hh : h = 1 := Subtype.ext hambient
       exact (e.apply_symm_apply tau).symm.trans
@@ -993,14 +993,14 @@ noncomputable def
           finitePlaceGalSmul C (RatFunc C) T
             (exactConstantExtensionFrobeniusTwist
               C (RatFunc C) N S g) Q = Q} :=
-    { toFun := fun Q => ⟨Q.1,
-        Q.2.1.trans hfinrank,
+    { toFun := fun Q => ⟨Q.val,
+        Q.property.1.trans hfinrank,
         (exactConstantExtensionFrobeniusTwist_finitePlaceGalSmul_eq_overFixedField
-          C N S hExact g Q.1).symm.trans Q.2.2⟩
-      invFun := fun Q => ⟨Q.1,
-        Q.2.1.trans hfinrank.symm,
+          C N S hExact g Q.val).symm.trans Q.property.2⟩
+      invFun := fun Q => ⟨Q.val,
+        Q.property.1.trans hfinrank.symm,
         (exactConstantExtensionFrobeniusTwist_finitePlaceGalSmul_eq_overFixedField
-          C N S hExact g Q.1).trans Q.2.2⟩
+          C N S hExact g Q.val).trans Q.property.2⟩
       left_inv := fun Q => Subtype.ext rfl
       right_inv := fun Q => Subtype.ext rfl }
   exact eFixed.trans eCompare

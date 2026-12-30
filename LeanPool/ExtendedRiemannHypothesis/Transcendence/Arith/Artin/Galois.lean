@@ -23,7 +23,7 @@ variable {k : Type} [Field k] {K L : IntermediateField ℚ ℂ}
 
 theorem isOpenMap_inclusion_GK [NumberField L] (h : K ≤ L) :
     IsOpenMap (Subgroup.inclusion (GK_antitone h)) :=
-  (isOpen_GK L).isOpenMap_subtype_val.subtype_mk _
+  (isOpen_GK L).isOpenMap_subtypeVal.subtype_mk _
 
 namespace Artin
 
@@ -31,7 +31,7 @@ variable (A : Artin k (GK K))
 
 /-- Restriction to larger field. -/
 @[implicit_reducible] def res (h : K ≤ L) : Artin k (GK L) :=
-  A.comp (Subgroup.inclusion (GK_antitone h)) (continuous_subtype_val.subtype_mk _)
+  A.comp (Subgroup.inclusion (GK_antitone h)) (continuous_subtypeVal.subtype_mk _)
 
 @[simp] theorem character_res (h : K ≤ L) (g : GK L) :
     (A.res h).character g = A.character (Subgroup.inclusion (GK_antitone h) g) := rfl

@@ -128,7 +128,7 @@ theorem span_image_algebraMap_fractionRing_eq_top {T : Set R} (hT : T.Finite)
     obtain ⟨w, hw⟩ := hfield.mul_inv_cancel hxA
     have hw' : algebraMap R (FractionRing R) x * (w : FractionRing R) = 1 := congrArg Subtype.val hw
     rw [← eq_inv_of_mul_eq_one_right hw']
-    exact w.2
+    exact w.property
   rw [eq_top_iff]
   rintro z -
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective R z
@@ -323,13 +323,13 @@ theorem exists_homogeneous_fraction_basis [J.IsPrime]
         ∀ i, b i = algebraMap (MvPolynomial (Fin n) K ⧸ J) _ (r i) := by
   obtain ⟨gens, hgens, hspan⟩ := span_image_mk_eq_top_of_pow_idealOfVars_le hJh hy hN halg
   choose u hu using hgens
-  set v : gens → MvPolynomial (Fin n) K ⧸ J := fun g ↦ Ideal.Quotient.mk J g.1 with hv
+  set v : gens → MvPolynomial (Fin n) K ⧸ J := fun g ↦ Ideal.Quotient.mk J g.val with hv
   have hspan' : Submodule.span (MvPolynomial (Fin s) K) (Set.range v) = ⊤ := by
     rw [← hspan, Set.image_eq_range]
     rfl
   obtain ⟨Δ, a, hli, b, hb⟩ := exists_basis_fractionRing_of_span_eq_top hspan'
-  exact ⟨Δ, v ∘ a, fun i ↦ u (a i).1 (a i).2, fun i ↦ isHomogeneousElem_mk J (hu _ _).2, hli,
-    b, hb⟩
+  exact ⟨Δ, v ∘ a, fun i ↦ u (a i).val (a i).property, fun i ↦ isHomogeneousElem_mk J (hu _ _).2,
+    hli, b, hb⟩
 
 -- synthesizing `Module (MvPolynomial (Fin s) K) (MvPolynomial (Fin n) K ⧸ J)` from the `Algebra`
 -- instance first explores `Submodule.Quotient.module'` and needs about `40000` heartbeats; the

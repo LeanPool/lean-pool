@@ -44,8 +44,8 @@ theorem integral_comp_plane {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
       |p * s - q * r|⁻¹ • ∫ z : ℝ × ℝ, g z := by
   set M := planeMatrix p q r s
   have hM : M.det ≠ 0 := by rw [planeMatrix_det]; exact hdet
-  set! f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := Matrix.toLin' M
-  have hf : LinearMap.det f ≠ 0 := by rw [LinearMap.det_toLin']; exact hM
+  set! f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := M.mulVecLin
+  have hf : LinearMap.det f ≠ 0 := by rw [Matrix.det_mulVecLin]; exact hM
   have hmap := MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
     (μ := (volume : Measure (Fin 2 → ℝ))) hf
   set e := MeasurableEquiv.finTwoArrow (α := ℝ)
@@ -55,7 +55,7 @@ theorem integral_comp_plane {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
       ∫ v : Fin 2 → ℝ, g (e (f v)) := by
     rw [← he.integral_comp' (g := fun z : ℝ × ℝ => g (p * z.1 + q * z.2, r * z.1 + s * z.2))]
     congr 1; funext v
-    simp [e, f, M, planeMatrix, Matrix.toLin'_apply, dotProduct, Fin.sum_univ_two,
+    simp [e, f, M, planeMatrix, dotProduct, Fin.sum_univ_two,
       MeasurableEquiv.finTwoArrow]
   have hinj : Function.Injective f := by
     have hu : IsUnit M := (Matrix.isUnit_iff_isUnit_det M).mpr (isUnit_iff_ne_zero.mpr hM)
@@ -66,7 +66,7 @@ theorem integral_comp_plane {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   have h2 : ∫ v : Fin 2 → ℝ, g (e (f v)) = ∫ v, (g ∘ e) v ∂(Measure.map f volume) :=
     (hemb.integral_map (g ∘ e)).symm
   have h3 : ∫ x, (g ∘ e) x = ∫ z, g z := he.integral_comp' g
-  rw [h1, h2, hmap, integral_smul_measure, h3, LinearMap.det_toLin', planeMatrix_det]
+  rw [h1, h2, hmap, integral_smul_measure, h3, Matrix.det_mulVecLin, planeMatrix_det]
   congr 1
   rw [ENNReal.toReal_ofReal (abs_nonneg _), abs_inv]
 
@@ -75,8 +75,8 @@ theorem integrable_comp_plane {E : Type*} [NormedAddCommGroup E]
     Integrable (fun z : ℝ × ℝ => g (p * z.1 + q * z.2, r * z.1 + s * z.2)) := by
   set M := planeMatrix p q r s
   have hM : M.det ≠ 0 := by rw [planeMatrix_det]; exact hdet
-  set! f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := Matrix.toLin' M
-  have hf : LinearMap.det f ≠ 0 := by rw [LinearMap.det_toLin']; exact hM
+  set! f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := M.mulVecLin
+  have hf : LinearMap.det f ≠ 0 := by rw [Matrix.det_mulVecLin]; exact hM
   have hmap := MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
     (μ := (volume : Measure (Fin 2 → ℝ))) hf
   set e := MeasurableEquiv.finTwoArrow (α := ℝ)
@@ -97,7 +97,7 @@ theorem integrable_comp_plane {E : Type*} [NormedAddCommGroup E]
   have h2 : (fun z : ℝ × ℝ => g (p * z.1 + q * z.2, r * z.1 + s * z.2)) =
       (fun v => (g ∘ e) (f v)) ∘ e.symm := by
     funext z
-    simp [e, f, M, planeMatrix, Matrix.toLin'_apply, dotProduct, Fin.sum_univ_two,
+    simp [e, f, M, planeMatrix, dotProduct, Fin.sum_univ_two,
       MeasurableEquiv.finTwoArrow]
   rw [h2]
   exact (he.symm.integrable_comp_emb e.symm.measurableEmbedding).mpr h1

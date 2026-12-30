@@ -33,8 +33,8 @@ namespace QED.WickModel
 of their `Ψ`) before photon lines (by key). Distinct lines have distinct labels. -/
 def Line.label {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ} :
     Line C → ℕ
-  | .inl f => f.1.1.val
-  | .inr g => N + Wick.photonKey g.1
+  | .inl f => f.val.val.val
+  | .inr g => N + Wick.photonKey g.val
 
 end QED.WickModel
 

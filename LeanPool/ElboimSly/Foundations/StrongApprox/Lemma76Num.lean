@@ -76,7 +76,7 @@ theorem log_ell_le (hn : 10 ^ 4 ≤ n) (ht2 : t ≤ 4 ^ (n + 1)) (ht0 : 0 < t)
 
 theorem exp_nine_ge : (8100 : ℝ) ≤ Real.exp 9 := by
   have h := Real.exp_one_gt_d9
-  have : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc (8100 : ℝ) ≤ 2.7182818283 ^ 9 := by norm_num
     _ ≤ Real.exp 1 ^ 9 := pow_le_pow_left₀ (by norm_num) h.le 9
@@ -195,7 +195,7 @@ theorem ell_ge_threshold {d : ℕ} (hd : 1 ≤ d) (hn : nX d ≤ n) (ht1 : (4 : 
     have h12 : (12 : ℝ) ≤ Real.log ℓ := by linarith
     have he : (10 : ℝ) ^ 5 ≤ Real.exp 12 := by
       have h := Real.exp_one_gt_d9
-      have : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_nat_mul]; norm_num
+      have : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [this]
       calc (10 : ℝ) ^ 5 ≤ 2.7182818283 ^ 12 := by norm_num
         _ ≤ Real.exp 1 ^ 12 := pow_le_pow_left₀ (by norm_num) h.le 12

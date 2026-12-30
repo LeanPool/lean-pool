@@ -110,9 +110,10 @@ theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_fourteen [FiniteDimensional
     intro σ
     induction σ using Quotient.inductionOn with
     | h G =>
-      exact ⟨two_mul_vertexSurplus_le_charge_add_one_of_ncard_eq_fourteen hX hfull hc h5 h14 G.2
+      exact ⟨two_mul_vertexSurplus_le_charge_add_one_of_ncard_eq_fourteen hX hfull hc h5 h14
+          G.property
           h239,
-        vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen hX hfull hc h5 h14 G.2
+        vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen hX hfull hc h5 h14 G.property
           h239⟩
   simp only [chargeSum, finsum_eq_sum_of_fintype, Nat.card_eq_fintype_card]
   refine ⟨?_, ?_⟩
@@ -356,7 +357,7 @@ theorem finsum_pairLift_vertexSurplus_add_le_of_ncard_eq_fourteen [FiniteDimensi
     induction σ using Quotient.inductionOn with
     | h G =>
       exact two_mul_vertexSurplus_add_toricG2_le_facetSurplus_add_one_of_ncard_eq_fourteen hX
-        hfull hc h5 h14 G.2 h239 h20
+        hfull hc h5 h14 G.property h239 h20
   simp only [finsum_eq_sum_of_fintype, Nat.card_eq_fintype_card]
   have h := Finset.sum_le_sum fun σ (_ : σ ∈ Finset.univ) ↦ hσ σ
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at h

@@ -89,7 +89,7 @@ theorem joint_of_weak
   let fK (z : U) : K := ⟨f z, hmem _ _ z.property.2⟩
   let encode (x : K) (i : ι) := L i (x : E)
   have hc : Continuous encode := continuous_pi (fun i =>
-    (L i).continuous.comp continuous_subtype_val)
+    (L i).continuous.comp continuous_subtypeVal)
   have hi : Function.Injective encode := fun x y h =>
     Subtype.ext (sep _ _ (fun i => congrFun h i))
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -98,7 +98,7 @@ theorem joint_of_weak
     hind.continuous_iff.mpr (continuous_pi (fun i =>
       continuousOn_iff_continuous_domRestrict.mp (weak i)))
   exact continuousOn_iff_continuous_domRestrict.mpr
-    (continuous_subtype_val.comp hfk)
+    (continuous_subtypeVal.comp hfk)
 
 /-- Upgrade weak vertical derivatives at dense parameters to genuine
 derivatives at all parameters when both sides are jointly continuous. -/
@@ -118,7 +118,7 @@ theorem derivative_of_weak [CompleteSpace E]
   have hgc : Continuous (Function.uncurry g') :=
     hg.comp_continuous
       (continuous_fst.prodMk
-        ((continuous_subtype_val.comp continuous_projIcc).comp continuous_snd))
+        ((continuous_subtypeVal.comp continuous_projIcc).comp continuous_snd))
       (fun z => ⟨mem_univ _, (projIcc a b hab z.2).property⟩)
   have hfh (x) (hx : x ∈ Icc a b) : Continuous (fun q => f (q, x)) :=
     hf.comp_continuous (continuous_id.prodMk continuous_const)
@@ -178,7 +178,7 @@ private theorem derivative_cf [CompleteSpace E] [Fintype ι]
         (fun _ => ⟨sub (projIcc a c hac s).property, mem_univ _⟩)⟩
     refine ⟨V, ContinuousMap.continuous_of_continuous_uncurry _ ?_, ?_⟩
     · exact hv.comp_continuous
-        (((continuous_subtype_val.comp (continuous_projIcc (h := hac))).comp
+        (((continuous_subtypeVal.comp (continuous_projIcc (h := hac))).comp
           continuous_fst).prodMk continuous_snd)
         (fun z => ⟨sub (projIcc a c hac z.1).property, mem_univ _⟩)
     · intro s hs

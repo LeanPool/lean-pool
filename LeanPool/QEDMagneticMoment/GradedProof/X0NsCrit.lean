@@ -99,7 +99,7 @@ def rowOf (C : Contraction 1 nA κ) (l : Line C) : Fin 2 → ℤ :=
 
 /-- The line is a fermion line of the closed loop `zOf C`. -/
 def isZL (C : Contraction 1 nA κ) : Line C → Bool
-  | .inl f => decide (zOf C f.1)
+  | .inl f => decide (zOf C f.val)
   | .inr _ => false
 
 /-- The line carries no loop momentum. -/

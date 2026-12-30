@@ -59,7 +59,7 @@ theorem exists_uniform_annulus_of_bounded_image
     (harea'.trans_lt hbound)
   refine ⟨ρ, hρ, ?_⟩
   by_contra h
-  exact (not_le.mpr hlen) (pow_le_pow_left' (not_lt.mp h) 2)
+  exact (not_le.mpr hlen) (pow_le_pow_left (not_lt.mp h) 2)
 
 /-- A length bound controls every point of a right semicircular crosscut from
 its midpoint. Endpoints on the domain boundary need not be included. -/

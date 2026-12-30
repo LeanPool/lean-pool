@@ -130,7 +130,7 @@ theorem smoothIntervalInverse (P : Polynomial ℝ) (a b : ℝ) (hab : a < b)
     intro x hx
     exact ⟨hmono.monotoneOn ha hx hx.1, hmono.monotoneOn hx hb hx.2⟩
   let F : Set.Icc a b → Set.Icc (P.eval a) (P.eval b) := fun x ↦ ⟨f x, hmap x.property⟩
-  have hF : Continuous F := (hsmooth.continuous.comp continuous_subtype_val).subtype_mk _
+  have hF : Continuous F := (hsmooth.continuous.comp continuous_subtypeVal).subtype_mk _
   have hbij : Function.Bijective F := by
     constructor
     · intro x y hxy
@@ -181,7 +181,7 @@ theorem smoothIntervalInverse (P : Polynomial ℝ) (a b : ℝ) (hab : a < b)
     rw [hqu]
     exact hxO
   have hk : Continuous (fun v : Set.Icc (P.eval a) (P.eval b) ↦ (e.symm v : ℝ)) :=
-    continuous_subtype_val.comp e.symm.continuous
+    continuous_subtypeVal.comp e.symm.continuous
   have hpre : IsOpen {v : Set.Icc (P.eval a) (P.eval b) | (e.symm v : ℝ) ∈ O} :=
     hO.preimage hk
   obtain ⟨W, hW, hWeq⟩ := isOpen_induced_iff.mp hpre

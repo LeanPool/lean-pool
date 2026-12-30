@@ -30,7 +30,7 @@ namespace RegularityStructures
 
 /-- The prescribed moments `∫ z^k heatShell 0 / (1 - 2^{-2-|k|_𝔰})` of the correcting bump. -/
 def annMoment {N : ℕ} (k : PolyIndex N) : ℝ :=
-  (∫ z, momentMono k.1 z * heatShell 0 z) / (1 - (((2 : ℝ) ^ (2 + multiDeg k.1)))⁻¹)
+  (∫ z, momentMono k.val z * heatShell 0 z) / (1 - (((2 : ℝ) ^ (2 + multiDeg k.val)))⁻¹)
 
 end RegularityStructures
 

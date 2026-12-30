@@ -153,7 +153,7 @@ theorem brownianChamberEntranceHistoryLaw_one_gap (n : ℕ) (t : ℕ → ℝ≥0
     (ht : 0 < t 0) (a : ℝ) :
     (∀ i j : Fin n, IntegrableOn (fun x => hermiteMode i x * hermiteMode j x) (Set.Iic a)) ∧
     ((brownianChamberEntranceHistoryLaw n t 1).map
-      (fun Y i => (Y 0).1 i / Real.sqrt (t 0 : ℝ))) {x | ∀ i, x i ≤ a} =
+      (fun Y i => (Y 0).val i / Real.sqrt (t 0 : ℝ))) {x | ∀ i, x i ≤ a} =
       ENNReal.ofReal ((Matrix.of fun i j : Fin n =>
         ∫ x in Set.Iic a, hermiteMode i x * hermiteMode j x).det) := by
   classical
@@ -267,7 +267,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_endpoint_density (n k : ℕ)
     (t : ℕ → ℝ≥0) (ht : 0 < t 0)
     (hs : StrictMono (fun i : Fin (k + 1) => t i)) :
     (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-      (fun Y (j : Fin (k + 1)) i => (Y j).1 i / Real.sqrt (t j : ℝ)) =
+      (fun Y (j : Fin (k + 1)) i => (Y j).val i / Real.sqrt (t j : ℝ)) =
     (volume.restrict {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
       (fun z => ENNReal.ofReal
         (((∏ i : Fin n, ProbabilityTheory.gaussianPDFReal 0 1 (z 0 i)) *
@@ -369,7 +369,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_polynomial_density (n k : ℕ)
     (t : ℕ → ℝ≥0) (ht : 0 < t 0)
     (hs : StrictMono (fun i : Fin (k + 1) => t i)) :
     (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-      (fun Y (j : Fin (k + 1)) i => (Y j).1 i / Real.sqrt (t j : ℝ)) =
+      (fun Y (j : Fin (k + 1)) i => (Y j).val i / Real.sqrt (t j : ℝ)) =
     (volume.restrict {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
       (fun z => ENNReal.ofReal
         ((∏ l : Fin (k + 1), ∏ j : Fin n, gaussianPDFReal 0 1 (z l j)) *
@@ -451,7 +451,7 @@ theorem brownianChamberEntranceHistoryLaw_one_gaussian_gap (n : ℕ) (t : ℕ �
     (∀ i j : Fin n, IntegrableOn (fun x => hermitePolynomialMode i x * hermitePolynomialMode j x)
       (Set.Iic a) (gaussianReal 0 1)) ∧
     ((brownianChamberEntranceHistoryLaw n t 1).map
-      (fun Y i => (Y 0).1 i / Real.sqrt (t 0 : ℝ))) {x | ∀ i, x i ≤ a} =
+      (fun Y i => (Y 0).val i / Real.sqrt (t 0 : ℝ))) {x | ∀ i, x i ≤ a} =
       ENNReal.ofReal ((Matrix.of fun i j : Fin n =>
         ∫ x in Set.Iic a, hermitePolynomialMode i x * hermitePolynomialMode j x
           ∂gaussianReal 0 1).det) := by

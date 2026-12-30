@@ -320,7 +320,7 @@ private theorem exists_path_from_dup_of_circle (α : unitInterval → Circle) (h
         · exact ⟨fun h ↦ (hdW h).elim, fun ⟨h, _⟩ ↦ (h.ne' h0).elim⟩
         · exact ⟨fun h ↦ ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0), h⟩, fun ⟨_, h⟩ ↦ h⟩
       rw [hpre]
-      exact (isOpen_lt continuous_const continuous_subtype_val).inter (hW.1.preimage hα)
+      exact (isOpen_lt continuous_const continuous_subtypeVal).inter (hW.1.preimage hα)
   have hg_inj : Function.Injective g := by
     intro t₁ t₂ h
     by_cases h1 : t₁.val = 0 <;> by_cases h2 : t₂.val = 0
@@ -341,7 +341,7 @@ private theorem exists_path_dup_of_neg_one :
     ∃ p : Path dup (of (-1)), Function.Injective p := by
   let α : unitInterval → Circle := fun t ↦ Circle.exp (π + 2 * π * t.val)
   have hα : Continuous α :=
-    Circle.exp.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtype_val))
+    Circle.exp.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtypeVal))
   have hα0 : α 0 = -1 := by
     change Circle.exp (π + 2 * π * 0) = -1
     simpa using circle_exp_pi
@@ -374,7 +374,7 @@ private theorem exists_path_dup_of_neg_one :
         · exact ⟨fun h ↦ (hdW h).elim, fun ⟨h, _⟩ ↦ (h.ne' h0).elim⟩
         · exact ⟨fun h ↦ ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0), h⟩, fun ⟨_, h⟩ ↦ h⟩
       rw [hpre]
-      exact (isOpen_lt continuous_const continuous_subtype_val).inter (hW.1.preimage hα)
+      exact (isOpen_lt continuous_const continuous_subtypeVal).inter (hW.1.preimage hα)
   have hg_inj : Function.Injective g := by
     intro t₁ t₂ h
     by_cases h1 : t₁.val = 0 <;> by_cases h2 : t₂.val = 0
@@ -440,7 +440,7 @@ private theorem circle_exists_injective_path (z₁ z₂ : Circle) (hne : z₁ �
     simpa [θ] using hEq
   let f : unitInterval → Circle := fun t ↦ z₁ * Circle.exp (t.val * θ)
   have hf_cont : Continuous f :=
-    continuous_const.mul (Circle.exp.continuous.comp (continuous_subtype_val.mul continuous_const))
+    continuous_const.mul (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const))
   have hf_inj : Function.Injective f := by
     intro t₁ t₂ h
     have hEq : Circle.exp (t₁.val * θ) = Circle.exp (t₂.val * θ) := mul_left_cancel h
@@ -575,7 +575,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace SierpinskiCirc
   intro hLAC
   let S : Set Circle := { c : Circle | (c : ℂ).re < 0 }
   have hSopen : IsOpen S :=
-    isOpen_lt (Complex.continuous_re.comp continuous_subtype_val) continuous_const
+    isOpen_lt (Complex.continuous_re.comp continuous_subtypeVal) continuous_const
   have hm1S : (-1 : Circle) ∈ S := by change ((-1 : ℂ).re < 0); norm_num
   let W : Set SierpinskiCircle := retract ⁻¹' S
   have hWopen : IsOpen W := hSopen.preimage continuous_retract
@@ -583,7 +583,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace SierpinskiCirc
   have hm1V : of (-1) ∈ V := hVopen.2 hdV
   obtain ⟨p, hp⟩ := hVarc.exists_injective_path ⟨dup, hdV⟩ ⟨of (-1), hm1V⟩
     (fun h ↦ dup_ne_of (-1) (congrArg Subtype.val h))
-  let γ : Path dup (of (-1)) := p.map continuous_subtype_val
+  let γ : Path dup (of (-1)) := p.map continuous_subtypeVal
   have hγ_inj : Function.Injective γ := Subtype.val_injective.comp hp
   have hγS : ∀ t : unitInterval, ((retract (γ t) : Circle) : ℂ).re < 0 := fun t ↦
     hVW (p t).property
@@ -591,7 +591,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace SierpinskiCirc
     ((retract (γ (projIcc 0 1 zero_le_one x)) : Circle) : ℂ).im
   have hf_cont : Continuous f :=
     Complex.continuous_im.comp
-      (continuous_subtype_val.comp (continuous_retract.comp (γ.continuous.comp continuous_projIcc)))
+      (continuous_subtypeVal.comp (continuous_retract.comp (γ.continuous.comp continuous_projIcc)))
   have hf0 : f 0 = 0 := by simp [f, γ.source]
   have hf1 : f 1 = 0 := by simp [f, γ.target]
   let mid : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
@@ -659,7 +659,7 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace SierpinskiCircle :
   intro h
   let f : C(SierpinskiCircle, ℝ) :=
     ⟨fun w ↦ ((retract w : Circle) : ℂ).re,
-      Complex.continuous_re.comp (continuous_subtype_val.comp continuous_retract)⟩
+      Complex.continuous_re.comp (continuous_subtypeVal.comp continuous_retract)⟩
   have heq := h.apply_eq_apply f dup (of 1)
   have h1 : f dup = -1 := by simp [f]
   have h2 : f (of 1) = 1 := by simp [f]

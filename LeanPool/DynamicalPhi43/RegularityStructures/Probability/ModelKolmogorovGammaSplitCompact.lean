@@ -69,8 +69,8 @@ private theorem gammaSplitCompact_pullback_continuous
       ((f.symm z.1 : S) : ParabolicSpace))
   have hg : Continuous g := by
     exact
-      ((continuous_subtype_val.comp (f.symm.continuous.comp continuous_snd)).prodMk
-        (continuous_subtype_val.comp (f.symm.continuous.comp continuous_fst)))
+      ((continuous_subtypeVal.comp (f.symm.continuous.comp continuous_snd)).prodMk
+        (continuous_subtypeVal.comp (f.symm.continuous.comp continuous_fst)))
   have hmaps : Set.MapsTo g Set.univ (S ×ˢ S) := by
     intro z hz
     exact ⟨(f.symm z.2).property, (f.symm z.1).property⟩
@@ -371,7 +371,7 @@ private theorem gammaSplitCompact_coordinate_envelope
     have hscaled := gammaSplitCompact_scale_source L C A
       (𝒯.deg a - 𝒯.deg b + κ) (parabolicSemigroup.scaleDist y x)
       hLone hC (hAβκ a b hb) (parabolicSemigroup.scaleDist_nonneg _ _)
-    have hpow := pow_le_pow_left'
+    have hpow := pow_le_pow_left
       (ENNReal.ofReal_le_ofReal hscaled) q
     simpa only [M', gammaSplitCompact_pullbackModel_gammaMap, C₀] using
       hs.trans hpow
@@ -642,6 +642,27 @@ private theorem gamma_abs_bound_of_coordinate_envelopes
       intro hi hj
       exact (hij ⟨hi, hj⟩).elim
 
+private theorem gammaSplitCompact_toNNReal_moment
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {B : Ω → ℝ≥0∞} {U : ℝ≥0∞} {p r : ℕ}
+    (hB : AEMeasurable B P) (hp : 1 ≤ p) (hpr : p ≤ r) (hr : 1 ≤ r)
+    (hU : U ≠ ∞) (hmoment : ∫⁻ ω, B ω ^ r ∂P ≤ U ^ r) :
+    (∀ᵐ ω ∂P, B ω ≠ ∞) ∧
+      ∫⁻ ω, ((B ω).toNNReal : ℝ≥0∞) ^ p ∂P ≤ U ^ p := by
+  have htop : ∀ᵐ ω ∂P, B ω ≠ ∞ := by
+    filter_upwards [ae_lt_top' (hB.pow_const r)
+      (ne_top_of_le_ne_top (ENNReal.pow_ne_top hU) hmoment)] with ω hω
+    by_contra h
+    rw [h] at hω
+    simp [Nat.ne_of_gt hr] at hω
+  refine ⟨htop, ?_⟩
+  calc
+    _ = ∫⁻ ω, B ω ^ p ∂P := by
+      apply lintegral_congr_ae
+      filter_upwards [htop] with ω hω
+      rw [ENNReal.coe_toNNReal hω]
+    _ ≤ U ^ p := gammaSplitCompact_lower_ennreal_moment B hB hp hpr hmoment
+
 theorem randomModel_gammaNormOn_moment
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ)
@@ -704,7 +725,7 @@ theorem randomModel_gammaNormOn_moment
       change 1 ≤ 1 + gammaSplitUnitProfile 𝒯 DΓ i j κbar
         (max 1 (Cbar * Lpow)) δ r
       exact le_add_of_nonneg_right (by positivity)
-    simpa only [pow_one] using (pow_le_pow_right' hone hr)
+    simpa only [pow_one] using (pow_le_pow_right hone hr)
   let KENN : ℝ≥0∞ :=
     (Fintype.card (ι × ι) : ℝ≥0∞) ^ ((p : ℝ) - 1) *
       ∑ ij : ι × ι, V ij.1 ij.2 ^ p
@@ -807,30 +828,12 @@ theorem randomModel_gammaNormOn_moment
       (fun ω => (Acoord ω i j : ℝ≥0∞)) P := by
     intro i j
     simpa [Acoord] using (hBmeas i j).ennreal_toNNReal.coe_nnreal_ennreal
-  have hBtop : ∀ i j, ∀ᵐ ω ∂P, Bcoord i j ω ≠ ∞ := by
-    intro i j
-    have hUtop : U i j ^ r ≠ ∞ := by
-      exact ENNReal.pow_ne_top (ENNReal.mul_ne_top (hVtop i j)
-        ENNReal.ofReal_ne_top)
-    filter_upwards [ae_lt_top' ((hBmeas i j).pow_const r)
-      (ne_top_of_le_ne_top hUtop (hBmoment i j))] with ω hω
-    by_contra htop
-    rw [htop] at hω
-    simp [Nat.ne_of_gt hr] at hω
-  have hAmoment : ∀ i j, ∫⁻ ω, (Acoord ω i j : ℝ≥0∞) ^ p ∂P ≤ U i j ^ p := by
-    intro i j
-    have hlow : ∫⁻ ω, Bcoord i j ω ^ p ∂P ≤ U i j ^ p :=
-      gammaSplitCompact_lower_ennreal_moment (Bcoord i j) (hBmeas i j)
-        hp hpr (hBmoment i j)
-    have heq : ∀ᵐ ω ∂P, (Acoord ω i j : ℝ≥0∞) = Bcoord i j ω := by
-      filter_upwards [hBtop i j] with ω hω
-      simp [Acoord, hω]
-    calc
-      ∫⁻ ω, (Acoord ω i j : ℝ≥0∞) ^ p ∂P =
-          ∫⁻ ω, Bcoord i j ω ^ p ∂P := by
-            apply lintegral_congr_ae
-            exact heq.mono fun ω hω => congrArg (fun z : ℝ≥0∞ => z ^ p) hω
-      _ ≤ U i j ^ p := hlow
+  have hconverted (i j : ι) :=
+    gammaSplitCompact_toNNReal_moment (hBmeas i j) hp hpr hr
+      (ENNReal.mul_ne_top (hVtop i j) ENNReal.ofReal_ne_top) (hBmoment i j)
+  have hBtop (i j : ι) := (hconverted i j).1
+  have hAmoment (i j : ι) : ∫⁻ ω, (Acoord ω i j : ℝ≥0∞) ^ p ∂P ≤ U i j ^ p :=
+    (hconverted i j).2
   have hApoint := gamma_abs_bound_of_coordinate_envelopes hBtop
     (fun i j hi hj => (hcoordSpec i j hi hj).2.2)
   have hgamma := gammaSplitCompact_gammaNormOn_moment_le_of_ae_coordinate_envelopes
@@ -849,16 +852,13 @@ theorem randomModel_gammaNormOn_moment
     dsimp [KENN]
     rw [hsum]
     ac_rfl
-  have hfinalENN : ∫⁻ ω, (Z ω).gammaNormOn γ S ^ p ∂P ≤
-      KENN * (ENNReal.ofReal C) ^ p := by
-    exact hgamma.trans_eq hrewrite
   have hCpow : (ENNReal.ofReal C) ^ p = ENNReal.ofReal (C ^ p) := by
     exact (ENNReal.ofReal_pow hC p).symm
   constructor
   · exact randomModel_gammaNormOn_aemeasurable_of_continuousWithFields hZ γ
   · calc
       ∫⁻ ω, (Z ω).gammaNormOn γ S ^ p ∂P ≤
-          KENN * ENNReal.ofReal (C ^ p) := by simpa [hCpow] using hfinalENN
+          KENN * ENNReal.ofReal (C ^ p) := by simpa [hCpow] using hgamma.trans_eq hrewrite
       _ = ENNReal.ofReal (KENN.toReal * C ^ p) := by
         rw [ENNReal.ofReal_mul (ENNReal.toReal_nonneg)]
         rw [ENNReal.ofReal_toReal hKENNtop]

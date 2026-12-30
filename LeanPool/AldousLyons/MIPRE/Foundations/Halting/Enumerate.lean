@@ -146,15 +146,15 @@ strings that already fit). -/
 def toAnswer (T : ℕ) (l : BitStr) : Answers T :=
   ⟨l.take T, by rw [List.length_take]; exact Nat.min_le_left _ _⟩
 
-@[simp] theorem toAnswer_val (T : ℕ) (a : Answers T) : toAnswer T a.1 = a :=
-  Subtype.ext (List.take_of_length_le a.2)
+@[simp] theorem toAnswer_val (T : ℕ) (a : Answers T) : toAnswer T a.val = a :=
+  Subtype.ext (List.take_of_length_le a.property)
 
 /-- The answers of length at most `T`, enumerated. -/
 def answerList (T : ℕ) : List (Answers T) := (bitStrsLE T).map (toAnswer T)
 
 @[simp] theorem mem_answerList (T : ℕ) (a : Answers T) : a ∈ answerList T := by
   rw [answerList, List.mem_map]
-  exact ⟨a.1, (mem_bitStrsLE T a.1).2 a.2, toAnswer_val T a⟩
+  exact ⟨a.val, (mem_bitStrsLE T a.val).2 a.property, toAnswer_val T a⟩
 
 theorem nodup_answerList (T : ℕ) : (answerList T).Nodup := by
   refine (nodup_bitStrsLE T).map_on fun l hl l' hl' h => ?_
@@ -203,7 +203,7 @@ theorem isSynchronousAt_of_game_matches {ℓ : ℕ} (V : Verifier ℓ) (n T : �
     (eX : Fin (g.nX + 1) ≃ V.Questions n) (eA : Fin (g.nA + 1) ≃ Answers T)
     (hD : ∀ i j k l, g.game.D i j k l = (V.game n T).D (eX i) (eX j) (eA k) (eA l))
     (q : V.Questions n) (a b : Answers T) (hab : a ≠ b) :
-    ¬ V.decider.Accepts n (CL.toBits q) (CL.toBits q) a.1 b.1 := by
+    ¬ V.decider.Accepts n (CL.toBits q) (CL.toBits q) a.val b.val := by
   have h := hD (eX.symm q) (eX.symm q) (eA.symm a) (eA.symm b)
   rw [GameData.game_D] at h
   simp only [Equiv.apply_symm_apply] at h

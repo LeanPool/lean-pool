@@ -56,15 +56,15 @@ def planarProductWeightedValue (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
   l2ProductTensorMap.comp (TensorProduct.map (planarComplexWeightedValueL2 n V hV)
     (planarComplexWeightedValueL2 n V hV))
 
-/-- The weighted left `∂̄` on tensors of tests, `f ⊗ g ↦ (∂̄f w) ⊗ (g w)` in `L²(ℂ × ℂ)`, where
-`w = exp (-n V / 2)`. -/
+/-- The weighted left `∂bar` on tensors of tests, `f ⊗ g ↦ (∂bar f w) ⊗ (g w)` in `L²(ℂ × ℂ)`,
+where `w = exp (-n V / 2)`. -/
 def planarProductWeightedDbarLeft (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
     PlanarProductCompactTensor →ₗ[ℂ] PlanarProductLebesgueL2 :=
   l2ProductTensorMap.comp (TensorProduct.map (planarComplexWeightedDbarL2 n V hV)
     (planarComplexWeightedValueL2 n V hV))
 
-/-- The weighted right `∂̄` on tensors of tests, `f ⊗ g ↦ (f w) ⊗ (∂̄g w)` in `L²(ℂ × ℂ)`, where
-`w = exp (-n V / 2)`. -/
+/-- The weighted right `∂bar` on tensors of tests, `f ⊗ g ↦ (f w) ⊗ (∂bar g w)` in `L²(ℂ × ℂ)`,
+where `w = exp (-n V / 2)`. -/
 def planarProductWeightedDbarRight (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V) :
     PlanarProductCompactTensor →ₗ[ℂ] PlanarProductLebesgueL2 :=
   l2ProductTensorMap.comp (TensorProduct.map (planarComplexWeightedValueL2 n V hV)

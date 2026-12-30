@@ -46,7 +46,7 @@ theorem coeff_componentsGE (τ : NatOrdinal) (P : MvPolynomial σ R) (d : σ →
   · rw [Finset.sum_eq_single d]
     · rw [ite_eq_left rfl]
     · intro d' _ hd'
-      rw [ite_eq_right hd']
+      rw [ite_eq_right (Ne.symm hd')]
     · intro hd
       rw [ite_eq_left rfl]
       by_contra h
@@ -60,7 +60,7 @@ theorem componentsGE_add (τ : NatOrdinal) (P Q : MvPolynomial σ R) :
     componentsGE wt τ (P + Q) = componentsGE wt τ P + componentsGE wt τ Q := by
   classical
   ext d
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_componentsGE]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply, coeff_componentsGE]
   split_ifs <;> simp
 
 theorem componentsGE_neg (τ : NatOrdinal) (P : MvPolynomial σ R) :

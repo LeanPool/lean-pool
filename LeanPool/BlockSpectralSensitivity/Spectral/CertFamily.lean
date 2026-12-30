@@ -121,14 +121,14 @@ lemma sat_unique {i j : ι} {x : Input V} (hi : (F.P i).Sat x) (hj : (F.P j).Sat
 
 /-- The *owner* of a positive input: the unique index whose certificate contains it
 (Section 4). -/
-noncomputable def owner (x : Ones F.ind) : ι := (F.ind_eq_true_iff.1 x.2).choose
+noncomputable def owner (x : Ones F.ind) : ι := (F.ind_eq_true_iff.1 x.property).choose
 
 /-- The owner's certificate does contain the point. -/
-lemma owner_sat (x : Ones F.ind) : (F.P (F.owner x)).Sat x.1 :=
-  (F.ind_eq_true_iff.1 x.2).choose_spec
+lemma owner_sat (x : Ones F.ind) : (F.P (F.owner x)).Sat x.val :=
+  (F.ind_eq_true_iff.1 x.property).choose_spec
 
 /-- The owner is the only index whose certificate contains the point. -/
-lemma owner_eq {x : Ones F.ind} {i : ι} (h : (F.P i).Sat x.1) : F.owner x = i :=
+lemma owner_eq {x : Ones F.ind} {i : ι} (h : (F.P i).Sat x.val) : F.owner x = i :=
   F.sat_unique (F.owner_sat x) h
 
 /-- Only the `c` coordinates fixed by a containing certificate can be sensitive, so every

@@ -197,7 +197,7 @@ theorem radialShearProfile_le_radialShearBound_of_norm_le {w : WholePlane}
 /-- The radial shear bound is nonnegative: the origin lies in the ball and contributes `0`. -/
 theorem radialShearBound_nonneg : 0 ≤ radialShearBound h := by
   have hmem : ‖(0 : WholePlane)‖ ≤ 1 + (h : ℝ) := by
-    simpa only [norm_zero] using by linarith [h.2.1]
+    simpa only [norm_zero] using by linarith [h.property.1]
   have h0 := radialShearProfile_le_radialShearBound_of_norm_le h hmem
   rw [radialShearProfile] at h0
   simpa using h0

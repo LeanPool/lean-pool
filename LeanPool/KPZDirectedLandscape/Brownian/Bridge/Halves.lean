@@ -343,8 +343,8 @@ private theorem split_increment {d : ℝ≥0} (hd : 0 < d) (m s t : ℝ) (f : C(
     split_height hd m t f - split_height hd m s f
 
 private theorem split_length {s t : ℝ} (hst : s ≤ t) :
-    nndist (Real.toNNReal t : ℝ) (Real.toNNReal s : ℝ) +
-        nndist (Real.toNNReal (-s) : ℝ) (Real.toNNReal (-t) : ℝ) =
+    nnDist (Real.toNNReal t : ℝ) (Real.toNNReal s : ℝ) +
+        nnDist (Real.toNNReal (-s) : ℝ) (Real.toNNReal (-t) : ℝ) =
       Real.toNNReal (t - s) := by
   apply NNReal.eq
   change |(Real.toNNReal t : ℝ) - (Real.toNNReal s : ℝ)| +
@@ -448,8 +448,8 @@ theorem is_two_sided_brownian_iff_standardized_halves
   dsimp only
   constructor
   · intro hW
-    refine ⟨half_isBrownian hd hW _ continuous_subtype_val (.inl NNReal.coe_mono) ?_,
-      half_isBrownian hd hW _ continuous_subtype_val.neg (.inr fun _ _ h => neg_le_neg h) ?_,
+    refine ⟨half_isBrownian hd hW _ NNReal.continuous_coe (.inl NNReal.coe_mono) ?_,
+      half_isBrownian hd hW _ NNReal.continuous_coe.neg (.inr fun _ _ h => neg_le_neg h) ?_,
       halves_independent hW⟩
     · exact fun u => abs_of_nonneg u.coe_nonneg
     · exact fun u => (abs_neg _).trans (abs_of_nonneg u.coe_nonneg)

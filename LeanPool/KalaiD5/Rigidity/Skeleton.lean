@@ -101,7 +101,7 @@ theorem ApexChoice.nonempty {P : Set E} (hP : PolytopeSet P) : Nonempty (ApexCho
   classical
   have hv : ∀ C : Face P, C.rank = 3 → (Set.extremePoints ℝ (C : Set E)).Nonempty := fun C hC ↦
     (C.isFaceOf.polytopeSet hP).extremePoints_nonempty
-      (nonempty_iff_ne_empty.2 fun h ↦ by rw [(Face.rank_eq_zero_iff C).2 h] at hC; omega)
+      (ne_empty_iff_nonempty.1 fun h ↦ by rw [(Face.rank_eq_zero_iff C).2 h] at hC; omega)
   exact ⟨⟨fun C ↦ if h : C.rank = 3 then (hv C h).some else 0,
     fun C hC ↦ by simpa only [hC, dite_true] using (hv C hC).some_mem⟩⟩
 

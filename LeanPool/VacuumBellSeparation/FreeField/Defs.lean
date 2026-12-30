@@ -54,7 +54,7 @@ def RealTestFunction : Type :=
   {F : Spacetime → ℝ // ContDiff ℝ (⊤ : ℕ∞) F ∧ HasCompactSupport F}
 
 instance : Add RealTestFunction where
-  add F G := ⟨F.1 + G.1, F.2.1.add G.2.1, F.2.2.add G.2.2⟩
+  add F G := ⟨F.val + G.val, F.property.1.add G.property.1, F.property.2.add G.property.2⟩
 
 /-- The relativistic energy `ω_m(𝐩) = √(m² + |𝐩|²)`. -/
 noncomputable def dispersion (m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) : ℝ :=
@@ -64,7 +64,7 @@ noncomputable def dispersion (m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) : ℝ :=
 noncomputable def oneParticle (m : ℝ) (F : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) : ℂ :=
   ∫ x : Spacetime,
-    Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * (F.1 x : ℂ)
+    Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * (F.val x : ℂ)
 
 /-- The one-particle inner product `⟨κ_m F, κ_m G⟩ = ∫ conj(κ_m F) κ_m G d𝔪_m` with the
 Lorentz-invariant measure `d𝔪_m = d³p / (2(2π)³ ω_m(𝐩))`. -/
@@ -108,7 +108,7 @@ noncomputable def generatedVNA (S : Set (H →L[ℂ] H)) : VonNeumannAlgebra H :
 functions supported in `O`. -/
 noncomputable def localAlgebra {m : ℝ} (V : FreeFieldVacuum m H) (O : Set Spacetime) :
     VonNeumannAlgebra H :=
-  generatedVNA {T | ∃ F : RealTestFunction, tsupport F.1 ⊆ O ∧ T = V.weyl F}
+  generatedVNA {T | ∃ F : RealTestFunction, tsupport F.val ⊆ O ∧ T = V.weyl F}
 
 /-- The double cone `D_R + a = {x : |x⁰ - a⁰| + |𝐱 - 𝐚| < R}`. -/
 def doubleCone (a : Spacetime) (R : ℝ) : Set Spacetime :=

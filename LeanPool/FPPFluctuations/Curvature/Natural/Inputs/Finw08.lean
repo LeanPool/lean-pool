@@ -41,7 +41,7 @@ theorem strictConvex_timeConstant_input_of_useful
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} := by
   exact @strictConvex_timeConstant_input_of_useful_of_inputs
     @strictConvex_timeConstant_of_useful
     F _ _hexp hU P _ hP μ hμ
@@ -209,7 +209,7 @@ theorem pow_common_endpoint_input_of_useful
       ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

@@ -36,7 +36,7 @@ theorem cosineRoot_primitive {m : ℕ} (hm : 0 < m) : IsPrimitiveRoot (cosineRoo
 
 theorem cosineHalfRoot_pow {m : ℕ} (hm : 0 < m) : cosineHalfRoot m ^ m = -1 := by
   have hm0 : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
-  rw [cosineHalfRoot, ← Complex.exp_nat_mul]
+  rw [cosineHalfRoot, ← Complex.exp_natCast_mul]
   calc
     _ = Complex.exp (Real.pi * Complex.I) := by
       congr 1
@@ -45,7 +45,7 @@ theorem cosineHalfRoot_pow {m : ℕ} (hm : 0 < m) : cosineHalfRoot m ^ m = -1 :=
     _ = -1 := Complex.exp_pi_mul_I
 
 theorem cosineRoot_pow_re (m j : ℕ) : (cosineRoot m ^ j).re = chebyshevNode m (2 * j) := by
-  rw [cosineRoot, ← Complex.exp_nat_mul]
+  rw [cosineRoot, ← Complex.exp_natCast_mul]
   have he : (j : ℂ) * (((2 * Real.pi / m : ℝ) : ℂ) * Complex.I) =
       ((((2 * j : ℕ) : ℝ) * Real.pi / m : ℝ) : ℂ) * Complex.I := by
     push_cast
@@ -55,7 +55,7 @@ theorem cosineRoot_pow_re (m j : ℕ) : (cosineRoot m ^ j).re = chebyshevNode m 
 
 theorem cosineHalfRoot_mul_pow_re (m j : ℕ) :
     (cosineHalfRoot m * cosineRoot m ^ j).re = chebyshevNode m (2 * j + 1) := by
-  rw [cosineHalfRoot, cosineRoot, ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [cosineHalfRoot, cosineRoot, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   have he : (((Real.pi / m : ℝ) : ℂ) * Complex.I) +
       (j : ℂ) * (((2 * Real.pi / m : ℝ) : ℂ) * Complex.I) =
         ((((2 * j + 1 : ℕ) : ℝ) * Real.pi / m : ℝ) : ℂ) * Complex.I := by

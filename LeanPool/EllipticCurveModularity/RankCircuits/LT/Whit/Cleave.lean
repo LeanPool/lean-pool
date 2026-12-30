@@ -85,7 +85,7 @@ lemma Gleam.fixed {M F} (h : Gleam M F) (hd : 3 ∣ M) :
   have one : (γ 1 1 : ZMod 3) = 1 := by
     simpa only [map_intCast, map_one] using congrArg (ZMod.castHom hd (ZMod 3)) d
   change F ∣[(1:ℤ)] γ = F
-  rw [h γ (Gamma1_in_Gamma0 _ hm), one, map_one, one_smul]
+  rw [h γ (Gamma1_le_Gamma0 _ hm), one, map_one, one_smul]
 
 private lemma Shine.zero {M F} (h : Shine f F) (bd : ∃ C, ∀ g, ‖f g‖ ≤ C)
     {c} (hc : IsCusp c (Gamma1 M)) : c.IsZeroAt F 1 := by

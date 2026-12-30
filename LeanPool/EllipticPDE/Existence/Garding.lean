@@ -370,7 +370,7 @@ theorem fullBilin_coercive_const_of_nonneg_zeroth (Ω : Set (EuclideanSpace ℝ 
   have hnorm : ‖U‖ ^ 2 = ‖(U : H1amb Ω) 0‖ ^ 2 + S := by
     rw [show ‖U‖ = ‖(U : H1amb Ω)‖ from rfl, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_succ]
   have hpoin : ‖(U : H1amb Ω) 0‖ ^ 2 ≤ CP * S :=
-    EllipticPdes.Poincare.poincare_H01 CP hbase U.2
+    EllipticPdes.Poincare.poincare_H01 CP hbase U.property
   have hSnonneg : 0 ≤ S := Finset.sum_nonneg (fun i _ => sq_nonneg _)
   have hkey : ‖U‖ * ‖U‖ ≤ (CP + 1) * S := by
     rw [← sq, hnorm, add_mul, one_mul]

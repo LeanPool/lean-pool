@@ -66,7 +66,7 @@ theorem bakryBrownianDyadicPartialPath_finite (N : ℕ) (sample : BakryBrownianD
       sample none*t.val + ∑ n : Fin N, (1/Real.sqrt 2)^n.val *
         ∑ k : Fin (2^n.val), sample (some ⟨n.val, k⟩)*bakryBrownianDyadicTent n.val k t := by
   simp only [bakryBrownianDyadicPartialPath, bakryBrownianDyadicLevel,
-    ContinuousMap.add_apply, ContinuousMap.smul_apply, ContinuousMap.sum_apply,
+    add_apply, smul_apply, sum_apply,
     bakryBrownianDyadicLinearPath, ContinuousMap.coe_mk, smul_eq_mul]
   congr 1
   exact (Fin.sum_univ_eq_sum_range (fun n : ℕ => (1/Real.sqrt 2)^n *

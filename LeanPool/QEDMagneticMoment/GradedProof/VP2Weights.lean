@@ -119,10 +119,10 @@ theorem eq_one_of_grading_ne_zero {N : ℕ} {κ : Fin N → Wick.VertexKind} {g 
   have hle : ∑ s, (κ s).order ≤ 2 := by omega
   have hN := QED.ChainProof.Quick.le_sum_order κ
   obtain _ | _ | _ | N := N
-  · exact t.1.elim0
+  · exact t.val.elim0
   · rfl
   · obtain rfl := QED.WickModel.eq_gauge2_of_sum_order_le hle
-    exact (t.2 rfl).elim
+    exact (t.property rfl).elim
   · omega
 
 /-- The single vertex is a `photonCt` vertex. -/
@@ -191,7 +191,7 @@ theorem treeSum_eq (P : Params) {F : Type} [Fintype F] [DecidableEq F] (Φ : Lep
                 ![μ, ν] := by
           intro C hC
           have hR : QED.Lepton.Proof.Reaches C := fun t =>
-            (t.2 (by simp [QED.WickModel.oneVertex])).elim
+            (t.property (by simp [QED.WickModel.oneVertex])).elim
           rw [contractionValue_eq_of_grading P (treeParamsP P Φ D) Φ D C (ctReaches_of_reaches hR)
             gOne rfl rfl rfl rfl
             (fun t h => absurd h (by simp [QED.WickModel.oneVertex]))

@@ -263,30 +263,30 @@ theorem biUnion_finset {d : ℕ} {ι : Type*} {lam Lam : ℝ}
         ∀ i : {i // i ∈ s},
           MeasureTheory.AEStronglyMeasurable
             (fun x : Vec d => restrictCoeffField V a x p q)
-            (MeasureTheory.volume.restrict (U i.1)) := by
+            (MeasureTheory.volume.restrict (U i.val)) := by
       intro i
       have hAEM :
           MeasureTheory.AEStronglyMeasurable
-            (fun x : Vec d => restrictCoeffField (U i.1) a x p q)
-            (MeasureTheory.volume.restrict (U i.1)) := by
+            (fun x : Vec d => restrictCoeffField (U i.val) a x p q)
+            (MeasureTheory.volume.restrict (U i.val)) := by
         simpa [volumeMeasureOn] using
-          (h i.1 i.2).aestronglyMeasurable_restrictCoeffField_apply p q
+          (h i.val i.property).aestronglyMeasurable_restrictCoeffField_apply p q
       refine hAEM.congr ?_
-      filter_upwards [MeasureTheory.ae_restrict_mem (h i.1 i.2).measurableSet] with x hx
+      filter_upwards [MeasureTheory.ae_restrict_mem (h i.val i.property).measurableSet] with x hx
       have hxV : x ∈ V := by
-        exact Set.mem_iUnion.mpr ⟨i.1, Set.mem_iUnion.mpr ⟨i.2, hx⟩⟩
+        exact Set.mem_iUnion.mpr ⟨i.val, Set.mem_iUnion.mpr ⟨i.property, hx⟩⟩
       simp [restrictCoeffField, hx, hxV]
     have hUnion :
         MeasureTheory.AEStronglyMeasurable
           (fun x : Vec d => restrictCoeffField V a x p q)
-          (MeasureTheory.volume.restrict (⋃ i : {i // i ∈ s}, U i.1)) :=
+          (MeasureTheory.volume.restrict (⋃ i : {i // i ∈ s}, U i.val)) :=
       MeasureTheory.AEStronglyMeasurable.iUnion hEach
-    have hSet : (⋃ i : {i // i ∈ s}, U i.1) = V := by
+    have hSet : (⋃ i : {i // i ∈ s}, U i.val) = V := by
       ext x
       constructor
       · intro hx
         rcases Set.mem_iUnion.mp hx with ⟨i, hxU⟩
-        exact Set.mem_iUnion.mpr ⟨i.1, Set.mem_iUnion.mpr ⟨i.2, hxU⟩⟩
+        exact Set.mem_iUnion.mpr ⟨i.val, Set.mem_iUnion.mpr ⟨i.property, hxU⟩⟩
       · intro hx
         rcases Set.mem_iUnion.mp hx with ⟨i, hxi⟩
         rcases Set.mem_iUnion.mp hxi with ⟨hi, hxU⟩
@@ -321,18 +321,18 @@ theorem exists_biUnion_finset {d : ℕ} {ι : Type*} (s : Finset ι)
   classical
   let t : Finset {i // i ∈ s} := s.attach
   have ht : t.Nonempty := hs.attach
-  let lamOf : {i // i ∈ s} → ℝ := fun i => Classical.choose (h i.1 i.2)
+  let lamOf : {i // i ∈ s} → ℝ := fun i => Classical.choose (h i.val i.property)
   let LamOf : {i // i ∈ s} → ℝ := fun i =>
-    Classical.choose (Classical.choose_spec (h i.1 i.2))
+    Classical.choose (Classical.choose_spec (h i.val i.property))
   let lam : ℝ := t.inf' ht lamOf
   let Lam : ℝ := t.sup' ht LamOf
   have hdata :
       ∀ i : {i // i ∈ s},
         0 < lamOf i ∧ lamOf i ≤ LamOf i ∧
-          IsAEEllipticFieldOn (lamOf i) (LamOf i) (U i.1) a := by
+          IsAEEllipticFieldOn (lamOf i) (LamOf i) (U i.val) a := by
     intro i
     simpa [lamOf, LamOf] using
-      Classical.choose_spec (Classical.choose_spec (h i.1 i.2))
+      Classical.choose_spec (Classical.choose_spec (h i.val i.property))
   have hlam_pos : 0 < lam := by
     refine (Finset.lt_inf'_iff (s := t) (H := ht) (f := lamOf)).2 ?_
     intro i _hi
@@ -599,7 +599,7 @@ noncomputable def toMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     MeasureTheory.Lp (Fin d → Fin d → ℝ) 2 (volumeMeasureOn U) :=
-  a.2.memLp_restrictCoeffField.toLp (fun x i j => restrictCoeffField U a.1 x i j)
+  a.property.memLp_restrictCoeffField.toLp (fun x i j => restrictCoeffField U a.val x i j)
 
 theorem memLp_hilbertMatrix_restrictCoeffField {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     {a : CoeffField d} [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
@@ -617,8 +617,8 @@ noncomputable def toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     MeasureTheory.Lp (HilbertMat d) 2 (volumeMeasureOn U) :=
-  a.2.memLp_hilbertMatrix_restrictCoeffField.toLp
-    (fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x))
+  a.property.memLp_hilbertMatrix_restrictCoeffField.toLp
+    (fun x => HilbertMat.ofMat (restrictCoeffField U a.val x))
 
 /-- Strong Borel measurability of the coefficient-field `L²` realization follows from a
 countable probe family that both separates the Hilbert norm and has measurable scalar
@@ -673,15 +673,15 @@ theorem measurable_toHilbertMatrixL2_of_dense_inner {d : ℕ} {U : Set (Vec d)}
 theorem coeFn_toMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
-    toMatrixL2 a =ᵐ[volumeMeasureOn U] fun x i j => restrictCoeffField U a.1 x i j :=
-  MeasureTheory.MemLp.coeFn_toLp a.2.memLp_restrictCoeffField
+    toMatrixL2 a =ᵐ[volumeMeasureOn U] fun x i j => restrictCoeffField U a.val x i j :=
+  MeasureTheory.MemLp.coeFn_toLp a.property.memLp_restrictCoeffField
 
 theorem coeFn_toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     toHilbertMatrixL2 a =ᵐ[volumeMeasureOn U]
-      fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x) :=
-  MeasureTheory.MemLp.coeFn_toLp a.2.memLp_hilbertMatrix_restrictCoeffField
+      fun x => HilbertMat.ofMat (restrictCoeffField U a.val x) :=
+  MeasureTheory.MemLp.coeFn_toLp a.property.memLp_hilbertMatrix_restrictCoeffField
 
 /-- The continuous linear extraction of matrix entry `(i, j)` from a matrix-valued L² class. -/
 @[expose]
@@ -703,7 +703,7 @@ theorem coeFn_matrixL2Entry_toMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (i j : Fin d) (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     matrixL2Entry (U := U) i j (toMatrixL2 a) =ᵐ[volumeMeasureOn U]
-      fun x => restrictCoeffField U a.1 x i j := by
+      fun x => restrictCoeffField U a.val x i j := by
   let row : (Fin d → Fin d → ℝ) →L[ℝ] (Fin d → ℝ) :=
     ContinuousLinearMap.proj (R := ℝ) i
   let entry : (Fin d → ℝ) →L[ℝ] ℝ :=
@@ -725,7 +725,7 @@ theorem coeFn_hilbertMatrixL2Entry_toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)}
     {k : ℕ} [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (i j : Fin d) (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     hilbertMatrixL2Entry (U := U) i j (toHilbertMatrixL2 a) =ᵐ[volumeMeasureOn U]
-      fun x => restrictCoeffField U a.1 x i j := by
+      fun x => restrictCoeffField U a.val x i j := by
   have hcomp :
       hilbertMatrixL2Entry (U := U) i j (toHilbertMatrixL2 a) =ᵐ[volumeMeasureOn U]
         fun x => HilbertMat.entryL i j (toHilbertMatrixL2 a x) := by
@@ -744,21 +744,21 @@ theorem inner_toScalarL2_matrixL2Entry_toMatrixL2_eq_setIntegral {d : ℕ}
     {w : Vec d → ℝ} (hw : MemScalarL2 U w) (i j : Fin d)
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     inner ℝ (toScalarL2 hw) (matrixL2Entry (U := U) i j (toMatrixL2 a)) =
-      ∫ x in U, w x * a.1 x i j ∂MeasureTheory.volume := by
+      ∫ x in U, w x * a.val x i j ∂MeasureTheory.volume := by
   rw [MeasureTheory.L2.inner_def]
-  trans ∫ x, w x * restrictCoeffField U a.1 x i j ∂volumeMeasureOn U
+  trans ∫ x, w x * restrictCoeffField U a.val x i j ∂volumeMeasureOn U
   · refine MeasureTheory.integral_congr_ae ?_
     filter_upwards
         [coeFn_toScalarL2 hw,
          coeFn_matrixL2Entry_toMatrixL2 i j a]
       with x hweight hcoeff
     rw [hweight, hcoeff]
-    change restrictCoeffField U a.1 x i j * w x = w x * restrictCoeffField U a.1 x i j
+    change restrictCoeffField U a.val x i j * w x = w x * restrictCoeffField U a.val x i j
     ring
   · unfold volumeMeasureOn
     refine MeasureTheory.integral_congr_ae ?_
     filter_upwards [MeasureTheory.ae_restrict_mem
-      (measurableSet_of_isEllipticFieldOn a.2)] with x hx
+      (measurableSet_of_isEllipticFieldOn a.property)] with x hx
     simp [restrictCoeffField, hx]
 
 theorem inner_scalarL2_matrixEntry_eq_setIntegral {d : ℕ}
@@ -766,21 +766,21 @@ theorem inner_scalarL2_matrixEntry_eq_setIntegral {d : ℕ}
     {w : Vec d → ℝ} (hw : MemScalarL2 U w) (i j : Fin d)
     (a : {a : CoeffField d // QuantitativeEllipticSlice U k a}) :
     inner ℝ (toScalarL2 hw) (hilbertMatrixL2Entry (U := U) i j (toHilbertMatrixL2 a)) =
-      ∫ x in U, w x * a.1 x i j ∂MeasureTheory.volume := by
+      ∫ x in U, w x * a.val x i j ∂MeasureTheory.volume := by
   rw [MeasureTheory.L2.inner_def]
-  trans ∫ x, w x * restrictCoeffField U a.1 x i j ∂volumeMeasureOn U
+  trans ∫ x, w x * restrictCoeffField U a.val x i j ∂volumeMeasureOn U
   · refine MeasureTheory.integral_congr_ae ?_
     filter_upwards
         [coeFn_toScalarL2 hw,
          coeFn_hilbertMatrixL2Entry_toHilbertMatrixL2 i j a]
       with x hweight hcoeff
     rw [hweight, hcoeff]
-    change restrictCoeffField U a.1 x i j * w x = w x * restrictCoeffField U a.1 x i j
+    change restrictCoeffField U a.val x i j * w x = w x * restrictCoeffField U a.val x i j
     ring
   · unfold volumeMeasureOn
     refine MeasureTheory.integral_congr_ae ?_
     filter_upwards [MeasureTheory.ae_restrict_mem
-      (measurableSet_of_isEllipticFieldOn a.2)] with x hx
+      (measurableSet_of_isEllipticFieldOn a.property)] with x hx
     simp [restrictCoeffField, hx]
 
 theorem memScalarL2_hilbertMatrix_entry_of_memLp {d : ℕ} {U : Set (Vec d)}
@@ -956,15 +956,15 @@ noncomputable def toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // EssentialQuantitativeEllipticSlice U k a}) :
     MeasureTheory.Lp (HilbertMat d) 2 (volumeMeasureOn U) :=
-  a.2.memLp_hilbertMatrix_restrictCoeffField.toLp
-    (fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x))
+  a.property.memLp_hilbertMatrix_restrictCoeffField.toLp
+    (fun x => HilbertMat.ofMat (restrictCoeffField U a.val x))
 
 theorem coeFn_toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // EssentialQuantitativeEllipticSlice U k a}) :
     toHilbertMatrixL2 a =ᵐ[volumeMeasureOn U]
-      fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x) :=
-  MeasureTheory.MemLp.coeFn_toLp a.2.memLp_hilbertMatrix_restrictCoeffField
+      fun x => HilbertMat.ofMat (restrictCoeffField U a.val x) :=
+  MeasureTheory.MemLp.coeFn_toLp a.property.memLp_hilbertMatrix_restrictCoeffField
 
 /-- Any positive essential ellipticity constants can be relaxed to one of the
 countable essential natural-number slices. -/
@@ -1090,15 +1090,15 @@ noncomputable def toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
     MeasureTheory.Lp (HilbertMat d) 2 (volumeMeasureOn U) :=
-  a.2.memLp_hilbertMatrix_restrictCoeffField.toLp
-    (fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x))
+  a.property.memLp_hilbertMatrix_restrictCoeffField.toLp
+    (fun x => HilbertMat.ofMat (restrictCoeffField U a.val x))
 
 theorem coeFn_toHilbertMatrixL2 {d : ℕ} {U : Set (Vec d)} {k : ℕ}
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
     toHilbertMatrixL2 a =ᵐ[volumeMeasureOn U]
-      fun x => HilbertMat.ofMat (restrictCoeffField U a.1 x) :=
-  MeasureTheory.MemLp.coeFn_toLp a.2.memLp_hilbertMatrix_restrictCoeffField
+      fun x => HilbertMat.ofMat (restrictCoeffField U a.val x) :=
+  MeasureTheory.MemLp.coeFn_toLp a.property.memLp_hilbertMatrix_restrictCoeffField
 
 /-- Any positive spatial-a.e. ellipticity constants can be relaxed to one of
 the countable AEE quantitative slices. -/

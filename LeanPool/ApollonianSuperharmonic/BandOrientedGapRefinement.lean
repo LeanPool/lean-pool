@@ -117,7 +117,7 @@ structure BandOrientedGapRefinement where
       1 ≤ dist z ((1 + 2 * a : GaussianInt) : Complex) ∧
       1 ≤ dist z ((1 + 2 * a + 2 * ⟨0, 1⟩ : GaussianInt) : Complex)}
   proper : ∀ ι, ProperBandQuadruple (presentation ι)
-  presented_circle : ∀ ι, (circle ι).1.1 = presentation ι 0
+  presented_circle : ∀ ι, (circle ι).val.val = presentation ι 0
   root_oriented_lines : ∀ a side,
     let q := presentation (a, side, [])
     ((side = false ∧ q 0 = (4, 1 + 8 * a + 4 * ⟨0, 1⟩) ∧
@@ -177,17 +177,17 @@ structure BandOrientedGapRefinement where
             (BandCircleEuclideanData C).radius) ∧
         (gap ι ∩ Metric.sphere (BandCircleEuclideanData C).center
           (BandCircleEuclideanData C).radius).Nonempty ∧
-        ∃ j : Fin 3, presentation ι j.succ = C.1.1
+        ∃ j : Fin 3, presentation ι j.succ = C.val.val
   incident_arc_step : ∀ (C : BandCircle)
       (ι : GaussianInt × Bool × List (Fin 3)) (p : Complex),
-    (∃ j : Fin 3, presentation ι j.succ = C.1.1) →
+    (∃ j : Fin 3, presentation ι j.succ = C.val.val) →
     p ∈ gap ι ∩ Metric.sphere (BandCircleEuclideanData C).center
       (BandCircleEuclideanData C).radius →
     ∃ (t : Complex) (keep : Finset (Fin 3)) (b : Fin 3),
       keep.card = 2 ∧ b ∈ keep ∧
       (∀ c : Fin 3, c ∈ keep ↔
         ∃ j : Fin 3,
-          presentation (ι.1, ι.2.1, ι.2.2 ++ [c]) j.succ = C.1.1) ∧
+          presentation (ι.1, ι.2.1, ι.2.2 ++ [c]) j.succ = C.val.val) ∧
       gap ι ∩ Metric.sphere (BandCircleEuclideanData C).center
           (BandCircleEuclideanData C).radius =
         ⋃ c ∈ keep,

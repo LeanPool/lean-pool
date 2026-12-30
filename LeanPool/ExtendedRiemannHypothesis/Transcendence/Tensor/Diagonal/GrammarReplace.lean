@@ -175,21 +175,21 @@ attribute [local instance] HasOpenLift.assemblyStep
 theorem realize {V : Type} [Finite V] {f : V → L.R}
     (hv : L.Valid x (Multiset.tab f)) (i : L.Id)
     (hi : ∃ v, L.part (f v) = i) :
-    ∃ d : L.Desc, d.rows = Multiset.tab (fun v : {v // L.part (f v) = i} => f v.1) := by
+    ∃ d : L.Desc, d.rows = Multiset.tab (fun v : {v // L.part (f v) = i} => f v.val) := by
   obtain ⟨G,hm⟩ := hv.exists_match rfl
   have hp := (hv.sound rfl hm).2
   have cut := (L.guarantee hv hm).2
   let p (v : V) := L.part (f v) = i
   let H := G.induce p
   have conn : H.Preconn := cut.part i
-  let g (v : Subtype p) := f v.1
+  let g (v : Subtype p) := f v.val
   let S (d : Dart (Subtype p)) := ¬ p (G.flip (d.1,d.2)).1
   have fixed (d) (hd : S d) : H.flip d = d := G.induce_flip_of_neg _ _ hd
   obtain ⟨k,stub,inj,range,lift⟩ := HasOpenLift.order H conn S fixed
   have sep (v : Subtype p) (ht : L.terminal (g v) ≠ none) :
       p (G.flip (v,0)).1 := by
-    rw [hp.stub v.1 ht]
-    exact v.2
+    rw [hp.stub v.val ht]
+    exact v.property
   obtain ⟨v,hv⟩ := hi
   let W : Window b k := {
     V := Subtype p
@@ -204,7 +204,7 @@ theorem realize {V : Type} [Finite V] {f : V → L.R}
     term_fixed := by
       intro u ht
       rw [show H = G.induce p from rfl, G.induce_flip_of_pos _ _ (sep u ht)]
-      simp [hp.stub u.1 ht]
+      simp [hp.stub u.val ht]
     sep := fun u ht h => (range _).mp h (sep u ht)
   }
   refine ⟨⟨Multiset.tab g, ⟨{
@@ -212,7 +212,7 @@ theorem realize {V : Type} [Finite V] {f : V → L.R}
     W := W
     row := g
     id := i
-    part := fun u => u.2
+    part := fun u => u.property
     leader := ?_
     term := fun _ => rfl
     small := cut.small i
@@ -230,10 +230,10 @@ theorem realize {V : Type} [Finite V] {f : V → L.R}
     rw [hu]
     exact ne_comm
   · rintro ⟨u,j⟩ hd
-    have hn : p (G.flip (u.1,j)).1 := not_not.mp (fun h => hd ((range _).mpr h))
+    have hn : p (G.flip (u.val,j)).1 := not_not.mp (fun h => hd ((range _).mpr h))
     dsimp only [W, H]
     rw [G.induce_flip_of_pos _ _ hn]
-    exact hm (u.1,j)
+    exact hm (u.val,j)
   · intro he
     by_contra hk
     have all (w : V) : p w := (hp.preconn v w).induct hv (by
@@ -253,9 +253,9 @@ theorem cover (c : L.Cfg x) :
   obtain ⟨V,_,f,rfl⟩ := Multiset.exists_tab m
   let pid (v : V) := L.part (f v)
   let I := Set.range pid
-  choose d hd using fun i : I => realize hv i i.2
+  choose d hd using fun i : I => realize hv i i.property
   let e : ((i : I) × {v // pid v = i}) ≃ V := {
-    toFun p := p.2.1
+    toFun p := p.2.val
     invFun v := ⟨⟨pid v, v,rfl⟩,⟨v,rfl⟩⟩
     left_inv := by
       rintro ⟨⟨i,_⟩,⟨v,h⟩⟩
@@ -725,9 +725,9 @@ theorem injective : Injective (C.expand P) := by
 def equiv : C.Choices P ≃ {u // C.back u = c} :=
   Equiv.ofBijective (fun j => ⟨C.expand P j,C.back_expand P j⟩) ⟨
     fun _ _ h => C.injective P (congrArg Subtype.val h),
-    fun u => (C.surj P u.1 u.2).imp fun _ h => Subtype.ext h⟩
+    fun u => (C.surj P u.val u.property).imp fun _ h => Subtype.ext h⟩
 
-theorem equiv_apply (j : C.Choices P) : (C.equiv P j).1 = C.expand P j := rfl
+theorem equiv_apply (j : C.Choices P) : (C.equiv P j).val = C.expand P j := rfl
 
 end
 

@@ -46,7 +46,7 @@ def RJZk (k : ℕ) (v : S.Vertex) (ρ : ((W.template.present (G Hc 0 k)).obj v).
 abbrev GLk (k : ℕ) : Type u := G Hc 0 k ⊕ₗ G Hc 2 k
 
 /-- The hull element of a position of `J + W`. -/
-def qv {k : ℕ} (x : GLk Hc k) : HullK Hc k := Sum.elim (fun y => y.1) (fun y => y.1) (ofLex x)
+def qv {k : ℕ} (x : GLk Hc k) : HullK Hc k := Sum.elim (fun y => y.val) (fun y => y.val) (ofLex x)
 
 theorem hvL_eq {k : ℕ} (x : GLk Hc k) : hvL Hc x = Hull83.hullVal (wit Hc k).v (qv Hc x) := by
   induction x using Lex.rec with | _ x => ?_
@@ -136,15 +136,13 @@ theorem level_emb2 (k : ℕ) :
   obtain ⟨μ, -, Sm, occ, hocc, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0,
     l1, l2,
     ev0, ev1, -, -, rZ, rL⟩, -⟩ := SL.expands _ (wit Hc k).mem
-  -- the chart orders of the hull sit in the sample orders
-  have hj : ∀ g : G Hc 0 k, ∃ j, cJ j = hv Hc g := fun g => (c0 _).1 g.2.1
-  have hz : ∀ g : G Hc 1 k, ∃ z, cZ z = hv Hc g := fun g => (c1 _).1 g.2.1
+  have hj : ∀ g : G Hc 0 k, ∃ j, cJ j = hv Hc g := fun g => (c0 _).1 g.property.1
+  have hz : ∀ g : G Hc 1 k, ∃ z, cZ z = hv Hc g := fun g => (c1 _).1 g.property.1
   have hw : ∀ g : G Hc 2 k, ∃ w, cL (toLex (Sum.inr w)) = hv Hc g := by
-    intro g
-    obtain ⟨z, hz⟩ := (c2 _).1 g.2.1
+    intro g; obtain ⟨z, hz⟩ := (c2 _).1 g.property.1
     induction z using Lex.rec with | _ z => ?_
     rcases z with j | w
-    · exact absurd ((c0 _).2 ⟨j, (hLJ j).symm.trans hz⟩) (g.2.2 rfl)
+    · exact absurd ((c0 _).2 ⟨j, (hLJ j).symm.trans hz⟩) (g.property.2 rfl)
     · exact ⟨w, hz⟩
   choose j hj using hj
   choose z hz using hz
@@ -170,28 +168,20 @@ theorem level_emb2 (k : ℕ) :
       ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.L).obj v).carrier)
   have eφ : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
       φv j ((F.present (G Hc 0 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.M.Y).edge h (φv i ρ) := by
-    intro i j h ρ
-    change Sm.M.incl.onVertex j (Sm.eJ j ((F.onOrder e0).onVertex j _)) = _
-    rw [chartArrowComm, ← Sm.eJ_edge, chartArrowComm]
-    rfl
+    intro i j h ρ; change Sm.M.incl.onVertex j (Sm.eJ j ((F.onOrder e0).onVertex j _)) = _
+    rw [chartArrowComm, ← Sm.eJ_edge, chartArrowComm]; rfl
   have eψ : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
       ψv j ((F.present (G Hc 1 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.M.Y).edge h (ψv i ρ) := by
-    intro i j h ρ
-    change Sm.eZ j ((F.onOrder e1).onVertex j _) = _
-    rw [chartArrowComm, ← Sm.eZ_edge]
-    rfl
+    intro i j h ρ; change Sm.eZ j ((F.onOrder e1).onVertex j _) = _
+    rw [chartArrowComm, ← Sm.eZ_edge]; rfl
   have eψL : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
       ψLv j ((F.present (GLk Hc k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.L).edge h (ψLv i ρ) := by
-    intro i j h ρ
-    change Sm.eL j ((F.onOrder e02).onVertex j _) = _
-    rw [chartArrowComm, ← Sm.eL_edge]
-    rfl
+    intro i j h ρ; change Sm.eL j ((F.onOrder e02).onVertex j _) = _
+    rw [chartArrowComm, ← Sm.eL_edge]; rfl
   have eφL : ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
       φLv j ((F.present (G Hc 1 k)).edge h ρ) = (W.asSystem Sm.M.hμ Sm.L).edge h (φLv i ρ) := by
-    intro i j h ρ
-    change Sm.toL.onVertex j (ψv j _) = _
-    rw [eψ, chartArrowComm]
-    rfl
+    intro i j h ρ; change Sm.toL.onVertex j (ψv j _) = _
+    rw [eψ, chartArrowComm]; rfl
   have perv : ∀ v, (∃ θ : ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
         ((W.template.present (G Hc 1 k)).obj v).carrier,
       K.Strong θ ∧ (∀ ρ, RJZk Hc k v ρ (θ ρ)) ∧ (∀ ρ ρ', RJZk Hc k v ρ ρ' → θ ρ = ρ') ∧
@@ -200,11 +190,8 @@ theorem level_emb2 (k : ℕ) :
         ((W.template.present (GLk Hc k)).obj v).carrier,
       K.Strong θ ∧ (∀ ρ, RZLk Hc k v ρ (θ ρ)) ∧ (∀ ρ σ, RZLk Hc k v ρ σ → θ ρ = σ) ∧
         ∀ ρ, ψLv v (θ ρ) = φLv v ρ) := by
-   intro v
-   let φ := φv v
-   let ψ := ψv v
-   let ψL := ψLv v
-   let φL := φLv v
+   intro v; let φ := φv v; let ψ := ψv v
+   let ψL := ψLv v; let φL := φLv v
    have F0 : ∀ l (g : Fin (SL.fs.arity v l) → G Hc 0 k) (hg : StrictMono g),
        Language.Structure.funMap (SL.evalFn 0 v l) (fun a => hv Hc (g a)) =
          occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
@@ -222,12 +209,9 @@ theorem level_emb2 (k : ℕ) :
      change _ = occ ⟨v, Sm.eZ v ((F.onOrder e1).onVertex v _)⟩
      rw [SL.fs.realize_map]
    have occv : ∀ {a b}, occ ⟨v, a⟩ = occ ⟨v, b⟩ → a = b := fun h => by
-     have := hocc h
-     simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
-     exact this
+     have := hocc h; simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this; exact this
    refine ⟨?_, ?_⟩
-   · -- `ι_k`
-     have hchar : ∀ ρ ρ', RJZk Hc k v ρ ρ' → ψ ρ' = φ ρ := by
+   · have hchar : ∀ ρ ρ', RJZk Hc k v ρ ρ' → ψ ρ' = φ ρ := by
        rintro _ _ ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩
        rw [F0 l g hg, F1 l' g' hg'] at he
        exact occv he
@@ -235,7 +219,7 @@ theorem level_emb2 (k : ℕ) :
        intro ρ
        obtain ⟨⟨l, g, hg⟩, rfl⟩ := SL.fs.realize_surjective v ρ
        obtain ⟨t, -, hco, -, hreal⟩ := rZ v (φ (SL.fs.realize v ⟨l, g, hg⟩))
-       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 0 v l) (fun a => (g a).1)
+       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 0 v l) (fun a => (g a).val)
        have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, φ (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
          rw [hullVal_funMap, ← F0]
        have hd : ∀ a : Fin (SL.fs.arity v t.label), Hull83.hullVal (wit Hc k).v
@@ -262,8 +246,7 @@ theorem level_emb2 (k : ℕ) :
        ((F.onOrder e0).onVertex_strong v)) (Sm.M.incl.onVertex_strong v)
      have hψs : K.Strong ψ := K.transport_strong _ _ ((F.onOrder e1).onVertex_strong v)
      exact strongEmbOfTotalRelation φ ψ hφs hψs _ hex hchar
-   · -- `λ_k`
-     have hchar : ∀ ρ σ, RZLk Hc k v ρ σ → ψL σ = φL ρ := by
+   · have hchar : ∀ ρ σ, RZLk Hc k v ρ σ → ψL σ = φL ρ := by
        rintro _ _ ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩
        rw [F1 l' g' hg'] at htag hco
        obtain ⟨t, -, huniq, hco', -, hreal⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
@@ -281,7 +264,7 @@ theorem level_emb2 (k : ℕ) :
        intro ρ
        obtain ⟨⟨l', g', hg'⟩, rfl⟩ := SL.fs.realize_surjective v ρ
        obtain ⟨t, htag, -, hco, -, -⟩ := rL v (ψ (SL.fs.realize v ⟨l', g', hg'⟩))
-       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).1)
+       let Th : HullK Hc k := Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).val)
        have hTh : Hull83.hullVal (wit Hc k).v Th = occ ⟨v, ψ (SL.fs.realize v ⟨l', g', hg'⟩)⟩ := by
          rw [hullVal_funMap, ← F1]
        let d : Fin (SL.fs.arity v t.label) → HullK Hc k := fun a =>
@@ -323,8 +306,7 @@ theorem level_emb2 (k : ℕ) :
     rw [(hθ0 v).2.2.2]
     change Sm.toL.onVertex v (Sm.M.incl.onVertex v (Sm.eJ v ((F.onOrder e0).onVertex v ρ))) =
       Sm.eL v ((F.onOrder e02).onVertex v _)
-    rw [Sm.overX, ← F.onOrder_comp, ← F.onOrder_comp]
-    rfl
+    rw [Sm.overX, ← F.onOrder_comp, ← F.onOrder_comp]; rfl
   · intro i j h ρ
     apply (ψv j).injective
     rw [(hθ0 j).2.2.2, eφ, eψ, (hθ0 i).2.2.2]
@@ -351,7 +333,7 @@ theorem level_emb (k : ℕ) :
   exact ⟨⟨θ0, h0⟩, ⟨θ1, h1⟩⟩
 
 theorem hv_hG {t : Fin 3} {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (x : G Hc t k) :
-    hv Hc (hG Hc t e x) = hm Hc e x.1 := rfl
+    hv Hc (hG Hc t e x) = hm Hc e x.val := rfl
 
 theorem fun_hm {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) {n : ℕ} (f : SL.L.Functions n)
     (xs : Fin n → HullK Hc k) :
@@ -412,16 +394,14 @@ theorem RZLk_map {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (v : S.Vertex) �
     rw [fun_hm]
     refine (emb_rel1 (hm Hc e) _ _).2 ?_
     refine (emb_rel1 (Hull83.hullEmb (wit Hc k).v) _ _).1 ?_
-    rw [Hull83.hullEmb_apply, ← fun_hv]
-    exact htag
+    rw [Hull83.hullEmb_apply, ← fun_hv]; exact htag
   · intro a
     simp only [Function.comp_apply, hv_hG]
     rw [fun_hm, fun1, qv_hGL]
     congr 1
     apply Hull83.hullVal_injective (wit Hc k).v
     refine ((fun1 (Hull83.hullEmb (L := SL.L) (wit Hc k).v) _ _).symm.trans ?_)
-    rw [Hull83.hullEmb_apply, ← fun_hv, ← hvL_eq]
-    exact hco a
+    rw [Hull83.hullEmb_apply, ← fun_hv, ← hvL_eq]; exact hco a
 
 end Level
 

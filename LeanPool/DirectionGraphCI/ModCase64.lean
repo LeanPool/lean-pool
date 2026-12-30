@@ -133,7 +133,7 @@ private theorem reduce_to_KLinear_of_conj_scalars {F : Type*} [Field F] [Finite 
   classical
   let _ := Fintype.ofFinite F
   have hsc' : ∀ x : K, ∃ β : F, ∀ w : F × F, M.symm ((x : F) • M w) = β • w :=
-    fun x => hK_sc x.1 x.2
+    fun x => hK_sc x.val x.property
   choose σ_fn hσ_fn using hsc'
   have heq10 : ∀ {a b : F}, a • ((1 : F), (0 : F)) = b • ((1 : F), (0 : F)) → a = b := by
     intro a b h
@@ -181,7 +181,7 @@ private theorem reduce_to_KLinear_of_conj_scalars {F : Type*} [Field F] [Finite 
       have hτ_eq : ringEquivProd τ v =
           ((Units.map τ.toMonoidHom a : Fˣ) : F) • ringEquivProd τ u := by
         rw [← ha]
-        ext <;> simp [ringEquivProd]
+        exact ringEquivProd_smul τ a u
       rw [hτ_eq] at hτv
       exact (smul_mem_connSet_iff (Units.map τ.toMonoidHom a) (ringEquivProd τ u)).mp hτv
     · intro hτu
@@ -239,7 +239,7 @@ private theorem k_linearity_dichotomy_64 {F : Type*} [Field F] [Fintype F]
         change L p ∈ (d.submodule : Set (F × F))
         rw [← hLd, ← linearEquiv_image_dir_submodule L d₀]
         exact ⟨p, hp, rfl⟩
-      have hT := hS_inv d hdS x.1 x.2 (L p) hLp
+      have hT := hS_inv d hdS x.val x.property (L p) hLp
       change L.symm (M.symm ((x : F) • M (L p))) ∈ (d₀.submodule : Set (F × F))
       have hsymm : pg1Map L.symm d = d₀ := by
         rw [← hLd]; induction d₀ using Projectivization.ind with | h v hv => simp [pg1Map_mk]
@@ -389,7 +389,7 @@ private theorem baer_subline_of_bad_K8 {F : Type*} [Field F] [Fintype F]
         intro c a ha
         rcases ha with ⟨_, ⟨u, hu, rfl⟩, rfl⟩
         refine ⟨(c : F) • M u,
-          ⟨M.symm ((c : F) • M u), hd_K8 c.1 c.2 u hu, M.apply_symm_apply _⟩, ?_⟩
+          ⟨M.symm ((c : F) • M u), hd_K8 c.val c.property u hu, M.apply_symm_apply _⟩, ?_⟩
         exact L.symm.map_smul (c : F) (M u) }
   have hU_card : (U : Set (F × F)).ncard = Nat.card K₈ ^ 2 := by
     change (L.symm '' S).ncard = _
@@ -454,7 +454,7 @@ private theorem normalized_line_image_eq_baerSet {F : Type*} [Field F] [Fintype 
         intro c a ha
         rcases ha with ⟨_, ⟨u, hu, rfl⟩, rfl⟩
         exact ⟨(c : F) • M u,
-          ⟨M.symm ((c : F) • M u), hK8 c.1 c.2 u hu, M.apply_symm_apply _⟩,
+          ⟨M.symm ((c : F) • M u), hK8 c.val c.property u hu, M.apply_symm_apply _⟩,
           L₀.symm.map_smul (c : F) (M u)⟩ }
   have hV_card : (V_d : Set (F × F)).ncard = Nat.card K₈ ^ 2 := by
     change (L₀.symm '' (M '' (d.submodule : Set (F × F)))).ncard = _
@@ -532,14 +532,14 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
     rw [ha0, mul_zero, zero_add] at hz₃_eq
     have hrat : (z₃ : F) * (z₂ : F)⁻¹ ∈ K₈ := by
       rw [← hz₃_eq, mul_comm (z₂ : F) (b₃ : F), mul_inv_cancel_right₀ (Units.ne_zero z₂)]
-      exact b₃.2
+      exact b₃.property
     exact hb23 ((baerSet_eq_iff K₈ z₃ z₂).mpr hrat).symm
   have hb₃_ne0 : (b₃ : F) ≠ 0 := by
     intro hb0
     rw [hb0, mul_zero, add_zero] at hz₃_eq
     have hrat : (z₃ : F) * (z₁ : F)⁻¹ ∈ K₈ := by
       rw [← hz₃_eq, mul_comm (z₁ : F) (a₃ : F), mul_inv_cancel_right₀ (Units.ne_zero z₁)]
-      exact a₃.2
+      exact a₃.property
     exact hb13 ((baerSet_eq_iff K₈ z₃ z₁).mpr hrat).symm
   let e₁ : Fˣ := z₁ * Units.mk0 (a₃ : F) ha₃_ne0
   let e₂ : Fˣ := z₂ * Units.mk0 (b₃ : F) hb₃_ne0
@@ -548,12 +548,12 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
     rw [baerSet_eq_iff]
     change ((z₁ : F) * (a₃ : F)) * (z₁ : F)⁻¹ ∈ K₈
     rw [mul_comm (z₁ : F) (a₃ : F), mul_inv_cancel_right₀ (Units.ne_zero z₁)]
-    exact a₃.2
+    exact a₃.property
   have he₂_baer : baerSet K₈ e₂ = baerSet K₈ z₂ := by
     rw [baerSet_eq_iff]
     change ((z₂ : F) * (b₃ : F)) * (z₂ : F)⁻¹ ∈ K₈
     rw [mul_comm (z₂ : F) (b₃ : F), mul_inv_cancel_right₀ (Units.ne_zero z₂)]
-    exact b₃.2
+    exact b₃.property
   have he₁₂_sum : (e₁₂ : F) = (e₁ : F) + (e₂ : F) := hz₃_eq.symm
   have hnotK_e : (e₂ : F) * (e₁ : F)⁻¹ ∉ K₈ := by
     intro hm
@@ -569,7 +569,7 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
     rw [ha0, mul_zero, zero_add] at hz₄_eq
     have hrat : (z₄ : F) * (e₂ : F)⁻¹ ∈ K₈ := by
       rw [← hz₄_eq, mul_comm (e₂ : F) (b₄ : F), mul_inv_cancel_right₀ (Units.ne_zero e₂)]
-      exact b₄.2
+      exact b₄.property
     have heq := (baerSet_eq_iff K₈ z₄ e₂).mpr hrat
     rw [he₂_baer] at heq
     exact hb24 heq.symm
@@ -578,7 +578,7 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
     rw [hb0, mul_zero, add_zero] at hz₄_eq
     have hrat : (z₄ : F) * (e₁ : F)⁻¹ ∈ K₈ := by
       rw [← hz₄_eq, mul_comm (e₁ : F) (a₄ : F), mul_inv_cancel_right₀ (Units.ne_zero e₁)]
-      exact a₄.2
+      exact a₄.property
     have heq := (baerSet_eq_iff K₈ z₄ e₁).mpr hrat
     rw [he₁_baer] at heq
     exact hb14 heq.symm
@@ -595,14 +595,14 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
       rw [← hz₄_eq, hba, he₁₂_sum]; ring
     have hrat : (z₄ : F) * (e₁₂ : F)⁻¹ ∈ K₈ := by
       rw [hz₄_sum, mul_comm (e₁₂ : F) (a₄ : F), mul_inv_cancel_right₀ (Units.ne_zero e₁₂)]
-      exact a₄.2
+      exact a₄.property
     exact hb34 ((baerSet_eq_iff K₈ z₄ e₁₂).mpr hrat).symm
   let e₄ : Fˣ := z₄ * (Units.mk0 (a₄ : F) ha₄_ne0)⁻¹
   have he₄_baer : baerSet K₈ e₄ = baerSet K₈ z₄ := by
     rw [baerSet_eq_iff]
     change ((z₄ : F) * (a₄ : F)⁻¹) * (z₄ : F)⁻¹ ∈ K₈
     rw [mul_comm (z₄ : F) (a₄ : F)⁻¹, mul_inv_cancel_right₀ (Units.ne_zero z₄)]
-    exact K₈.inv_mem a₄.2
+    exact K₈.inv_mem a₄.property
   have he₄_expr : (e₄ : F) = (e₁ : F) + (e₂ : F) * (α : F) := by
     change (z₄ : F) * (a₄ : F)⁻¹ = (e₁ : F) + (e₂ : F) * ((b₄ : F) * (a₄ : F)⁻¹)
     rw [← hz₄_eq, add_mul, mul_inv_cancel_right₀ ha₄_ne0, mul_assoc]
@@ -622,7 +622,7 @@ private theorem four_in_opposite_regulus_implies_conj_FLinear {F : Type*} [Field
       rw [h1, h2]
     · intro hw₂
       rw [hw₂]
-      refine ⟨((w₁.1 : F), (w₁.2 : F)), ⟨w₁.1.2, w₁.2.2⟩, ?_⟩
+      refine ⟨((w₁.1 : F), (w₁.2 : F)), ⟨w₁.1.property, w₁.2.property⟩, ?_⟩
       ext <;> dsimp [Ψ] <;> rw [he₄_expr] <;> ring
   intro c
   let T_c : (F × F) ≃+ (F × F) :=
@@ -694,7 +694,7 @@ private theorem ncard_non_affine_directions_eq {F : Type*} [Field F] [Finite F]
   let E : Set (PG1 F) :=
     {y ∈ D' | ¬ ∃ d : PG1 F, (y.submodule : Set (F × F)) = M '' (d.submodule : Set (F × F))}
   have hex_y : ∀ d : {d // d ∈ D \ F_bad},
-      ∃ y : PG1 F, M '' (d.1.submodule : Set (F × F)) = (y.submodule : Set (F × F)) := by
+      ∃ y : PG1 F, M '' (d.val.submodule : Set (F × F)) = (y.submodule : Set (F × F)) := by
     rintro ⟨d, hdD, hdnot⟩
     by_contra hno
     exact hdnot ⟨hdD, hno⟩
@@ -850,15 +850,11 @@ private theorem no_three_baer_sublines {F : Type*} [Field F] [Finite F]
 The direction sets have the same size, between `4` and `32`. Given an additive equivalence
 carrying `connSet F D` onto `connSet F D'`, a semilinear equivalence carries the same sets
 onto each other. -/
-theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
-    {D D' : Set (PG1 F)}
-    (hp2 : ringChar F = 2) (hq64 : Fintype.card F = 64)
-    (hD4 : 4 ≤ D.ncard) (hcard_eq : D'.ncard = D.ncard)
-    (h2D : 2 * D.ncard ≤ Fintype.card F + 1)
-    (M : (F × F) ≃+ (F × F))
-    (hM : ∀ w : F × F, w ∈ connSet F D ↔ M w ∈ connSet F D') :
-    ∃ g : (F × F) ≃+ (F × F),
-      IsSemilinearPerm g ∧ ∀ w : F × F, w ∈ connSet F D ↔ g w ∈ connSet F D' := by
+theorem case64_semilinear {F : Type*} [Field F] [Fintype F] {D D' : Set (PG1 F)} (hp2 : ringChar F
+    = 2) (hq64 : Fintype.card F = 64) (hD4 : 4 ≤ D.ncard) (hcard_eq : D'.ncard = D.ncard) (h2D : 2
+    * D.ncard ≤ Fintype.card F + 1) (M : (F × F) ≃+ (F × F)) (hM : ∀ w : F × F, w ∈ connSet F D ↔
+    M w ∈ connSet F D') : ∃ g : (F × F) ≃+ (F × F), IsSemilinearPerm g ∧ ∀ w : F × F, w ∈ connSet
+    F D ↔ g w ∈ connSet F D' := by
   classical
   have hq_p : Nat.card F = ringChar F ^ 6 := by
     rw [Nat.card_eq_fintype_card, hq64, hp2]
@@ -898,8 +894,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
       have hMv_im : M v ∈ M '' (d₁.submodule : Set (F × F)) := hd₁_eq ▸ hMvy
       obtain ⟨u, hud₁, hu_eq⟩ := hMv_im
       have huv : u = v := M.injective hu_eq
-      have hd_eq : d₁ = d :=
-        Eq.trans ((mem_submodule_iff_mk_eq hv0).mp (huv ▸ hud₁)).symm
+      have hd_eq : d₁ = d := Eq.trans ((mem_submodule_iff_mk_eq hv0).mp (huv ▸ hud₁)).symm
           ((mem_submodule_iff_mk_eq hv0).mp hvd)
       exact hd.2 ⟨y, hd_eq ▸ hd₁_eq.symm⟩
     have hbad_struct : ∀ d ∈ F_bad,
@@ -943,7 +938,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
             4 ≤ { d ∈ F_K K₈ | meetsM d = pg1Map L₀ '' pg1Subfield K₈ }.ncard := by
           by_cases hsub8 : F_bad ⊆ F_K K₈
           · -- Subcase 3a: `F_bad = F_K K₈`, `|E| = |F_K K₈| = 9`, all share `E`
-            obtain ⟨d₀, hd₀_bad⟩ := Set.nonempty_iff_ne_empty.mpr hF_empty
+            obtain ⟨d₀, hd₀_bad⟩ := Set.ne_empty_iff_nonempty.mp hF_empty
             have hd₀_8 : d₀ ∈ F_K K₈ := hsub8 hd₀_bad
             obtain ⟨hc9_0, L₀, hL₀_eq⟩ :=
               baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM hd₀_bad.1 hd₀_bad.2 hd₀_8.2
@@ -986,8 +981,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
             -- Union bound: no 3 pairwise distinct `K₈`-Baer sublines can fit inside `E` (`21 > 18`)
             have hno_three_sublines := no_three_baer_sublines K₈ hc8 E hE_le18
             -- 2-bucket pigeonhole on `F_K K₈` (`8 ≤ (F_K K₈).ncard`)
-            obtain ⟨a₁, ha₁⟩ : (F_K K₈).Nonempty :=
-              (Set.ncard_pos (Set.toFinite _)).mp (by omega)
+            obtain ⟨a₁, ha₁⟩ : (F_K K₈).Nonempty := (Set.ncard_pos (Set.toFinite _)).mp (by omega)
             obtain ⟨_, L₁, hL₁⟩ :=
               baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM ha₁.1.1 ha₁.1.2 ha₁.2
             let B₁ := { d ∈ F_K K₈ | meetsM d = pg1Map L₁ '' pg1Subfield K₈ }
@@ -998,8 +992,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
                 have := Set.ncard_sdiff_add_ncard_of_subset (show B₁ ⊆ F_K K₈ from fun _ h => h.1)
                 dsimp only [Rest]
                 omega
-              obtain ⟨a₂, ha₂⟩ : Rest.Nonempty :=
-                (Set.ncard_pos (Set.toFinite _)).mp (by omega)
+              obtain ⟨a₂, ha₂⟩ : Rest.Nonempty := (Set.ncard_pos (Set.toFinite _)).mp (by omega)
               obtain ⟨_, L₂, hL₂⟩ :=
                 baer_subline_of_bad_K8 hq64 K₈ hc8 hcard_eq h2D M hM ha₂.1.1.1 ha₂.1.1.2 ha₂.1.2
               have hne12 : pg1Map L₁ '' pg1Subfield K₈ ≠ pg1Map L₂ '' pg1Subfield K₈ := by
@@ -1017,11 +1010,8 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
                   exact hd.2 ⟨hd.1, hL₃.trans heq.symm⟩
                 have hne23 : pg1Map L₂ '' pg1Subfield K₈ ≠ pg1Map L₃ '' pg1Subfield K₈ :=
                   fun heq => hne23' (hL₃.trans heq.symm)
-                exact hno_three_sublines L₁ L₂ L₃
-                  (hL₁ ▸ hmeets_sub_E a₁ ha₁.1)
-                  (hL₂ ▸ hmeets_sub_E a₂ ha₂.1.1)
-                  (hL₃ ▸ hmeets_sub_E d hd.1.1)
-                  hne12 hne13 hne23
+                exact hno_three_sublines L₁ L₂ L₃ (hL₁ ▸ hmeets_sub_E a₁ ha₁.1)
+                  (hL₂ ▸ hmeets_sub_E a₂ ha₂.1.1) (hL₃ ▸ hmeets_sub_E d hd.1.1) hne12 hne13 hne23
               have hB₂_ge5 : 5 ≤ B₂.ncard :=
                 hRest_ge5.trans (Set.ncard_le_ncard hRest_sub_B₂ (Set.toFinite _))
               exact ⟨L₂, by dsimp only [B₂] at hB₂_ge5; omega⟩
@@ -1040,8 +1030,7 @@ theorem case64_semilinear {F : Type*} [Field F] [Fintype F]
         have h13 : d₁ ≠ d₃ := Ne.symm (Set.mem_singleton_iff.not.mp hd₃_s.2)
         have h14 : d₁ ≠ d₄ := Ne.symm (Set.mem_singleton_iff.not.mp hd₄_s.2)
         have hFlin := four_in_opposite_regulus_implies_conj_FLinear hq64 K₈ hc8 M L₀
-          h12 h13 h14 h23 h24 h34
-          (by
+          h12 h13 h14 h23 h24 h34 (by
             rintro d (rfl | rfl | rfl | rfl)
             · exact hd₁B.1.2
             · exact hd₂_s.1.1.2

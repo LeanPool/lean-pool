@@ -158,7 +158,7 @@ theorem measureReal_upperTailEvent_finset_sum_le_momentBoostedColoredBernstein
     [IsProbabilityMeasure mu] [DecidableEq kappa]
     {X : iota → Omega → ℝ} {s : Finset iota} {color : iota → kappa} {a : ℝ}
     (h_indep : ∀ b ∈ s.image color,
-      iIndepFun (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.1) mu)
+      iIndepFun (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.val) mu)
     (h_meas : ∀ i, Measurable (X i)) (ha : 0 ≤ a)
     (hX : ∀ i ∈ s, IsBigO mu (gammaSigma 1) (X i) 1)
     (hmean : ∀ i ∈ s, ∫ omega, X i omega ∂mu = 0) :
@@ -187,12 +187,12 @@ theorem measureReal_upperTailEvent_finset_sum_le_momentBoostedColoredBernstein
       obtain ⟨i, hi, hci⟩ := Finset.mem_image.mp hb
       exact ⟨i, Finset.mem_filter.mpr ⟨hi, hci⟩⟩
     have hraw := measureReal_upperTailEvent_finset_sum_le_momentBoostedBernstein
-      (mu := mu) (X := fun i : {i // i ∈ sb} => X i.1) (s := sb.attach) (a := a)
-      (h_indep b hb) (fun i => h_meas i.1)
+      (mu := mu) (X := fun i : {i // i ∈ sb} => X i.val) (s := sb.attach) (a := a)
+      (h_indep b hb) (fun i => h_meas i.val)
       (Finset.attach_nonempty_iff.mpr hsb) ha
-      (fun i _ => hX i.1 (Finset.mem_of_mem_filter i.1 i.2))
-      (fun i _ => hmean i.1 (Finset.mem_of_mem_filter i.1 i.2))
-    have hfun : (fun omega => ∑ i ∈ sb.attach, X i.1 omega) = Y b := by
+      (fun i _ => hX i.val (Finset.mem_of_mem_filter i.val i.property))
+      (fun i _ => hmean i.val (Finset.mem_of_mem_filter i.val i.property))
+    have hfun : (fun omega => ∑ i ∈ sb.attach, X i.val omega) = Y b := by
       funext omega
       simpa only [Y, sb] using Finset.sum_attach (s := sb) (f := fun i => X i omega)
     have hcard : ((sb.attach.card : ℕ) : ℝ) ≤ (s.card : ℝ) := by
@@ -359,7 +359,7 @@ theorem sub_rpow_isBigOWith_gammaSigma_of_momentBoostedColoredBernstein
     {Y Z : Omega → ℝ} {r H K : ℝ}
     (hs : s.Nonempty)
     (h_indep : ∀ b ∈ s.image color,
-      iIndepFun (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.1) mu)
+      iIndepFun (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.val) mu)
     (h_meas : ∀ i, Measurable (X i))
     (hX : ∀ i ∈ s, IsBigO mu (gammaSigma 1) (X i) 1)
     (hmean : ∀ i ∈ s, ∫ omega, X i omega ∂mu = 0)

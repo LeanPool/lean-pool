@@ -47,14 +47,14 @@ theorem not_image_ball_subset_arc [T2Space S] {γ : 𝕀 → S} (hγ : IsArcMap 
   refine not_image_ball_subset_oArc hcirc (w := w) hρ (g := g') ?_ ?_ (subset_univ _)
   · have h1 : ContinuousOn (fun z => k (g z)) (ball w ρ) := hk1.comp hgc fun z hz
     => hsub ⟨z, hz, rfl⟩
-    exact Circle.exp.continuous.comp_continuousOn (continuous_subtype_val.comp_continuousOn h1)
+    exact Circle.exp.continuous.comp_continuousOn (continuous_subtypeVal.comp_continuousOn h1)
   · intro z hz z' hz' he
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp he
     have hpi := Real.pi_gt_three
-    have b0 := (k (g z)).2.1
-    have b1 := (k (g z)).2.2
-    have b2 := (k (g z')).2.1
-    have b3 := (k (g z')).2.2
+    have b0 := (k (g z)).property.1
+    have b1 := (k (g z)).property.2
+    have b2 := (k (g z')).property.1
+    have b3 := (k (g z')).property.2
     have hm0 : m = 0 := by
       by_contra hne
       have h6 : (1 : ℝ) ≤ |(m : ℝ)| := by exact_mod_cast Int.one_le_abs hne

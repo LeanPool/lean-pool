@@ -171,7 +171,7 @@ theorem finite_staircase_representation
               exact hB.false ⟨y, hy⟩
             simp [hx, hy])).elim
       · let : Nonempty B := not_isEmpty_iff.mp hB
-        let PB : B → B → Prop := fun x y ↦ P x.1 y.1
+        let PB : B → B → Prop := fun x y ↦ P x.val y.val
         have hcardB : Fintype.card B < n := by
           have hc : Fintype.card B = Fintype.card A - 1 := by
             simp [B]
@@ -183,8 +183,8 @@ theorem finite_staircase_representation
             (fun h ↦ hforward h)
             (fun hxx' hyy' h ↦ hmono hxx' hyy' h)
             (by simp only [Fintype.card_eq_nat_card])
-        let nonpref : Finset B := Finset.univ.filter fun x ↦ ¬P m x.1
-        let score : B → ℝ := fun x ↦ if P m x.1 then g x + 1 else g x
+        let nonpref : Finset B := Finset.univ.filter fun x ↦ ¬P m x.val
+        let score : B → ℝ := fun x ↦ if P m x.val then g x + 1 else g x
         obtain ⟨b, -, hb⟩ :=
           Finset.exists_max_image (Finset.univ : Finset B) score Finset.univ_nonempty
         let top : ℝ :=
@@ -192,7 +192,7 @@ theorem finite_staircase_representation
             let j := nonpref.min' hn
             (score b + (g j + 1)) / 2
           else score b + 1
-        have hscore_lt {j : B} (hj : ¬P m j.1) :
+        have hscore_lt {j : B} (hj : ¬P m j.val) :
             score b < g j + 1 := by
           apply lt_of_le_of_lt (hb b (Finset.mem_univ b))
           dsimp [score]
@@ -204,8 +204,8 @@ theorem finite_staircase_representation
             linarith [gmono hbj]
           · have hnot : ¬PB b j := by
               intro hbj
-              have hbm : b.1 ≤ m :=
-                Finset.le_max' Finset.univ b.1 (Finset.mem_univ b.1)
+              have hbm : b.val ≤ m :=
+                Finset.le_max' Finset.univ b.val (Finset.mem_univ b.val)
               exact hj (hmono hbm le_rfl hbj)
             have hlt := not_le.mp (mt (hg b j).mpr hnot)
             linarith
@@ -213,14 +213,14 @@ theorem finite_staircase_representation
           dsimp [top]
           split_ifs with hn
           · let j := nonpref.min' hn
-            have hj : ¬P m j.1 := by
+            have hj : ¬P m j.val := by
               have hjmem := nonpref.min'_mem hn
               simpa [nonpref, j] using hjmem
             have hs := hscore_lt hj
             dsimp [j] at hs ⊢
             linarith
           · linarith
-        have htop_nonpref {j : B} (hj : ¬P m j.1) :
+        have htop_nonpref {j : B} (hj : ¬P m j.val) :
             top < g j + 1 := by
           dsimp [top]
           split_ifs with hn
@@ -231,7 +231,7 @@ theorem finite_staircase_representation
               rcases hkj.eq_or_lt with rfl | hlt
               · exact le_rfl
               · exact (gmono hlt).le
-            have hk : ¬P m k.1 := by simpa [nonpref] using hk_mem
+            have hk : ¬P m k.val := by simpa [nonpref] using hk_mem
             have hs := hscore_lt hk
             dsimp [k] at hs hgkj ⊢
             linarith

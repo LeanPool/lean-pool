@@ -34,8 +34,8 @@ noncomputable def boxDeficit (μ : PlaneNorm) (n : ℕ+) (B : ℝ) (ω : Config)
   ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
     (∀ i : Fin 2, |xy.1.val i - (0 : Plane) i| ≤ B * (n : ℝ)) ∧
     (∀ i : Fin 2, |xy.2.val i - (0 : Plane) i| ≤ B * (n : ℝ))},
-    ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) -
-      (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ))
+    ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+      (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ))
 
 theorem measurable_boxDeficit (B : ℝ) : Measurable (boxDeficit μ n B) := by
   unfold boxDeficit
@@ -93,10 +93,10 @@ theorem reference_box (π : RoadPair P g n) (b : Bool) (hg : NearFaceEndpoints 1
     (x : World π.U Unit)
     (hx : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (referenceCopy b) x) u -
       (1 / (n : ℝ)) • toPlane (referenceCopy b).shift -
-      (copyWalk π (referenceCopy b) x).1.2 u • copyDirection g (referenceCopy b))‖ ≤
+      (copyWalk π (referenceCopy b) x).val.2 u • copyDirection g (referenceCopy b))‖ ≤
         (g.s : ℝ) / 1000) :
-    ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy b) x).1.2 u →
-      (copyWalk π (referenceCopy b) x).1.2 u ≤ 1 →
+    ∀ u : ℝ, -1 ≤ (copyWalk π (referenceCopy b) x).val.2 u →
+      (copyWalk π (referenceCopy b) x).val.2 u ≤ 1 →
       ∀ i : Fin 2, |walkPoint (copyWalk π (referenceCopy b) x) u i - (0 : Plane) i| ≤
         (3 * (‖f.a‖ + ‖f.b‖ + 2)) * (n : ℝ) := by
   intro u hlo hhi i
@@ -118,7 +118,7 @@ theorem reference_box (π : RoadPair P g n) (b : Bool) (hg : NearFaceEndpoints 1
         Pi.single_apply, smul_eq_mul]
     all_goals norm_num
     all_goals simpa only [Rat.norm_cast_real] using hsr
-  have ht : |(copyWalk π (referenceCopy b) x).1.2 u| ≤ 1 := abs_le.mpr ⟨hlo, hhi⟩
+  have ht : |(copyWalk π (referenceCopy b) x).val.2 u| ≤ 1 := abs_le.mpr ⟨hlo, hhi⟩
   have he := hx u
   have hz : toPlane (referenceCopy b).shift = 0 := by
     ext j; fin_cases j <;> norm_num [referenceCopy, toPlane]
@@ -126,9 +126,9 @@ theorem reference_box (π : RoadPair P g n) (b : Bool) (hg : NearFaceEndpoints 1
   have hy : ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (referenceCopy b) x) u)‖ ≤ 3 := by
     have hnorm := norm_le_insert' (g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (referenceCopy b)
       x) u))
-      (g.frame ((copyWalk π (referenceCopy b) x).1.2 u • copyDirection g (referenceCopy b)))
+      (g.frame ((copyWalk π (referenceCopy b) x).val.2 u • copyDirection g (referenceCopy b)))
     rw [← map_sub] at hnorm
-    have ht' : ‖g.frame ((copyWalk π (referenceCopy b) x).1.2 u • copyDirection g (referenceCopy
+    have ht' : ‖g.frame ((copyWalk π (referenceCopy b) x).val.2 u • copyDirection g (referenceCopy
       b))‖ ≤ 1 := by
       rw [map_smul, norm_smul, Real.norm_eq_abs]
       exact (mul_le_mul ht hd (norm_nonneg _) (by norm_num)).trans_eq (one_mul 1)

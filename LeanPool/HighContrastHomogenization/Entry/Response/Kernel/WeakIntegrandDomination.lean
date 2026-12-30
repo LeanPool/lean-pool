@@ -171,8 +171,7 @@ private theorem ae_besovSeminorm_sq_le_envelope_of_recentring {d : ℕ} [NeZero 
         = blockCongr G (coarseBlock (adaptedCellAtCenter (respGrid jStar F) j w) a))
     (u : (a : CoeffSpace d) → AHarmonicFunction (c a) (respCell jStar F t))
     (hu : ∀ a, IsResponseMaximizer (respCell jStar F t) p q' (c a) (u a)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ᵐ a ∂P,
-      besovSeminorm t (fun n z => blockMatVecMul (blockSqrt (respM0 F))
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᵐ a ∂P, besovSeminorm t (fun n z => blockMatVecMul (blockSqrt (respM0 F))
           (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
             (optimizerField (c a) (u a)) - Y)) ^ 2
         ≤ C * ((1 + respAllScaleMax P γ jStar F t a) *
@@ -200,8 +199,7 @@ private theorem ae_besovSeminorm_sq_le_envelope_of_recentring {d : ℕ} [NeZero 
   have hGbound : ∀ X : BlockVec d,
       blockVecDot (blockMatVecMul G X) (blockMatVecMul G X) ≤ kG * blockVecDot X X := by
     intro X; exact qform_blockMatVecMul_self_le_opNorm_sq_mul_self G X
-  have hSbound : ∀ X : BlockVec d,
-      blockVecDot (blockMatVecMul (blockSqrt (respM0 F)) X)
+  have hSbound : ∀ X : BlockVec d, blockVecDot (blockMatVecMul (blockSqrt (respM0 F)) X)
           (blockMatVecMul (blockSqrt (respM0 F)) X) ≤ kS * blockVecDot X X := by
     intro X; exact qform_blockMatVecMul_self_le_opNorm_sq_mul_self (blockSqrt (respM0 F)) X
   -- the final constant: the pathwise gain, the metric bound, and the envelope coefficients
@@ -249,8 +247,7 @@ private theorem ae_besovSeminorm_sq_le_envelope_of_recentring {d : ℕ} [NeZero 
       (fun x => vecDot (optimizerField f v x).1 (optimizerField f v x).2) := by
     rw [volumeAverage_vecDot_optimizerField_eq (respCell jStar F t) f v]
     exact hEnn
-  have hsq : weakOptimizerEnergy (respCell jStar F t) f v ^ 2 =
-      volumeAverage (respCell jStar F t)
+  have hsq : weakOptimizerEnergy (respCell jStar F t) f v ^ 2 = volumeAverage (respCell jStar F t)
         (fun x => vecDot (optimizerField f v x).1 (optimizerField f v x).2) := by
     unfold weakOptimizerEnergy
     exact Real.sq_sqrt hvec_nn
@@ -294,14 +291,12 @@ private theorem ae_besovSeminorm_sq_le_envelope_of_recentring {d : ℕ} [NeZero 
     have hqA : ∀ X : BlockVec d, blockVecDot X (blockMatVecMul
         (coarseBlock (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w) a) X)
         ≤ ((1 + (3 : ℝ) ^ (Quenched.contrastRho γ * (n : ℝ)) * respAllScaleMax P γ jStar F t a)
-          * kE)
-            * blockVecDot X X :=
+          * kE) * blockVecDot X X :=
       qform_le_of_loewner hc hLo' hEbound
     have hqcon : ∀ X : BlockVec d, blockVecDot X (blockMatVecMul
         (blockCongr G (coarseBlock (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w) a)) X)
         ≤ (((1 + (3 : ℝ) ^ (Quenched.contrastRho γ * (n : ℝ)) * respAllScaleMax P γ jStar F t a)
-          * kE) * kG)
-            * blockVecDot X X :=
+          * kE) * kG) * blockVecDot X X :=
       qform_blockCongr_le G (coarseBlock (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w) a)
         ((1 + (3 : ℝ) ^ (Quenched.contrastRho γ * (n : ℝ)) * respAllScaleMax P γ jStar F t a) *
           kE) kG

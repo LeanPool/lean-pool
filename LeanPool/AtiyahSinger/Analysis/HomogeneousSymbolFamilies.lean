@@ -707,7 +707,7 @@ theorem exists_regularization_seminorm_bound
     have hd := iteratedMixedDerivative_congr_of_eventuallyEq b (fun _ _ ↦ (0 : V)) x ξ heq i j
     change symbolDerivative b i j x ξ = _ at hd
     rw [hd]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, zero_div]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, zero_div]
     exact mul_nonneg hB hS
   by_cases hlarge : radius < ‖ξ‖
   · -- Positive homogeneity transfers the entire high-frequency jet to the same unit sphere.

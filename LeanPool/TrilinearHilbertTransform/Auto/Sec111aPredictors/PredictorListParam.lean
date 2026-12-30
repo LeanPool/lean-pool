@@ -1344,7 +1344,7 @@ theorem qple_pow_var {Y a : ℝ} {K m j n : ℕ} (hY : 1 ≤ Y) (ha0 : 0 ≤ a) 
     (hn : (n : ℝ) ≤ m * Y ^ j) : QPLe Y (m * K + K + j) (a ^ n) := by
   unfold QPLe at *
   refine (pow_le_pow_left₀ ha0 ha n).trans ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have hY0 : 0 ≤ Y := by linarith
   have hKY : 0 ≤ (K : ℝ) * Y ^ K := mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hY0 _)

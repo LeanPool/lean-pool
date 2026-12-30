@@ -37,9 +37,9 @@ theorem P5435T1WebGeometry (K : DiamondParameter) :
 -- BODY
   classical
   dsimp only
-  let k : Int := K.1
-  let a : GaussianInt := ⟨0, -(2*K.1 : Int)⟩
-  let b : GaussianInt := ⟨(K.1+1 : Int), (K.1 : Int)⟩
+  let k : Int := K.val
+  let a : GaussianInt := ⟨0, -(2*K.val : Int)⟩
+  let b : GaussianInt := ⟨(K.val+1 : Int), (K.val : Int)⟩
   let L := DiamondExceptionalLattice K
   let D := DiamondVertexDomains K true
   let S := DiamondVertexDomains K false \ D
@@ -122,7 +122,7 @@ theorem P5435T1WebGeometry (K : DiamondParameter) :
     intro v hv
     rcases hv with rfl | rfl
     · refine ⟨ha, genReach a ha 0 hs0 ?_⟩
-      have he : (0 : GaussianInt)-a = ⟨0, (2*K.1 : Int)⟩ := by
+      have he : (0 : GaussianInt)-a = ⟨0, (2*K.val : Int)⟩ := by
         ext <;> simp [a]
       rw [he]
       exact hA.2
@@ -163,10 +163,10 @@ theorem P5435T1WebGeometry (K : DiamondParameter) :
       exact hx ⟨v, hv, he ▸ ⟨hp.1.1, he ▸ hn⟩⟩
     have inner (x : GaussianInt) (hx : x ∈ D) :
         |x.re| + |x.im-k| ≤ k-1 := by
-      change x.re.natAbs + (x.im-k).natAbs ≤ K.1-1 at hx
+      change x.re.natAbs + (x.im-k).natAbs ≤ K.val-1 at hx
       have ha := Int.natCast_natAbs x.re
       have hb := Int.natCast_natAbs (x.im-k)
-      have hk := K.2
+      have hk := K.property
       dsimp only [k] at hx ha hb ⊢
       omega
     have adjacentOwner (x y v v' : GaussianInt)

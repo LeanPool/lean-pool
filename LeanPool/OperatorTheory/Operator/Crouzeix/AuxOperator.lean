@@ -13,6 +13,8 @@ public import LeanPool.OperatorTheory.Operator.NumericalRange.Bounded
 public import LeanPool.OperatorTheory.Operator.SpectralSet.SpectrumInNR
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
 /-!
 # The Crouzeix--Palencia auxiliary operator (L4.2c)
 

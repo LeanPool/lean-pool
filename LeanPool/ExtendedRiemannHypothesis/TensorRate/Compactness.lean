@@ -28,7 +28,7 @@ variable {K S : Type} [Field K]
 
 open scoped Classical in
 lemma continuous_eval (x) : Continuous (fun p : Point K S => p x) :=
-  (continuous_apply x).comp continuous_subtype_val
+  (continuous_apply x).comp continuous_subtypeVal
 
 open scoped Classical in
 lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Point K S}

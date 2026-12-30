@@ -23,12 +23,9 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
     (t : {v : ℝ // v ∈ S}) (ht : t ∈ D)
     (minus isTop poleFirst : Bool)
     (U : Set (SqueezedState J × SqueezedState J)) (hU : IsOpen U) :
-    @MeasurableSet (PairedSkorokhodPath S J)
-      (MeasurableSpace.generateFrom
-        {A : Set (PairedSkorokhodPath S J) |
-          ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
-            ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧
-              (A = {f | evalMinus f s j ∈ V} ∨
+    @MeasurableSet (PairedSkorokhodPath S J) (MeasurableSpace.generateFrom
+        {A : Set (PairedSkorokhodPath S J) | ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
+            ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧ (A = {f | evalMinus f s j ∈ V} ∨
                A = {f | evalPlus f s j ∈ V})})
       {f : PairedSkorokhodPath S J |
         let sample : SqueezedState J :=
@@ -39,10 +36,8 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
         z ∈ pairedPathOrderGraph S J f ∧ z ∈ U} := by
   classical
   -- Keep the exact parent sampled-evaluation sigma algebra on the path type.
-  let : MeasurableSpace (PairedSkorokhodPath S J) :=
-    MeasurableSpace.generateFrom
-      {A : Set (PairedSkorokhodPath S J) |
-        ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
+  let : MeasurableSpace (PairedSkorokhodPath S J) := MeasurableSpace.generateFrom
+      {A : Set (PairedSkorokhodPath S J) | ∃ s : {v : ℝ // v ∈ S}, s ∈ D ∧
           ∃ j : J, ∃ V : Set ℝ, IsOpen V ∧
             (A = {f | evalMinus f s j ∈ V} ∨
              A = {f | evalPlus f s j ∈ V})}
@@ -51,16 +46,16 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
   let pole : SqueezedState J := if isTop then .top else .bottom
   -- The sampled finite state is one of the two traces in the graph.
   have hSampleGraph (f : PairedSkorokhodPath S J) :
-      sample f ∈ pairedTraceGraph S f.1 := by
+      sample f ∈ pairedTraceGraph S f.val := by
     cases minus
-    · change SqueezedState.finite (evalPlus f t) t.val ∈ pairedTraceGraph S f.1
+    · change SqueezedState.finite (evalPlus f t) t.val ∈ pairedTraceGraph S f.val
       simp only [pairedTraceGraph, Set.mem_ofPred_eq]
       exact Or.inr (Or.inr ⟨t, Or.inr rfl⟩)
-    · change SqueezedState.finite (evalMinus f t) t.val ∈ pairedTraceGraph S f.1
+    · change SqueezedState.finite (evalMinus f t) t.val ∈ pairedTraceGraph S f.val
       simp only [pairedTraceGraph, Set.mem_ofPred_eq]
       exact Or.inr (Or.inr ⟨t, Or.inl rfl⟩)
   have hPoleGraph (f : PairedSkorokhodPath S J) :
-      pole ∈ pairedTraceGraph S f.1 := by
+      pole ∈ pairedTraceGraph S f.val := by
     cases isTop <;> simp [pole, pairedTraceGraph]
   -- Reduce finite-state open hits to the public diagonal pair result.
   have hSampleOpen (V : Set (SqueezedState J)) (hV : IsOpen V) :
@@ -80,13 +75,11 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
         S J hS D t t ht ht minus minus pairOpen hPairOpen
     have hDiagonalGraph (f : PairedSkorokhodPath S J) :
         (sample f, sample f) ∈ pairedPathOrderGraph S J f := by
-      change sample f ∈ pairedTraceGraph S f.1 ∧
-        sample f ∈ pairedTraceGraph S f.1 ∧
-        pairedTraceLE S f.1 (sample f) (sample f)
+      change sample f ∈ pairedTraceGraph S f.val ∧
+        sample f ∈ pairedTraceGraph S f.val ∧
+        pairedTraceLE S f.val (sample f) (sample f)
       exact ⟨hSampleGraph f, hSampleGraph f, Or.inl rfl⟩
-    have hEventEq :
-        {f : PairedSkorokhodPath S J | sample f ∈ V} =
-          {f : PairedSkorokhodPath S J |
+    have hEventEq : {f : PairedSkorokhodPath S J | sample f ∈ V} = {f : PairedSkorokhodPath S J |
             let z : SqueezedState J × SqueezedState J := (sample f, sample f)
             z ∈ pairedPathOrderGraph S J f ∧ z ∈ pairOpen} := by
       ext f
@@ -122,32 +115,32 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
     rw [hOpenHitEq]
     exact hSampleOpen V hV
   have hFirstGraph (f : PairedSkorokhodPath S J) :
-      (z f).1 ∈ pairedTraceGraph S f.1 := by
+      (z f).1 ∈ pairedTraceGraph S f.val := by
     cases poleFirst
-    · change sample f ∈ pairedTraceGraph S f.1
+    · change sample f ∈ pairedTraceGraph S f.val
       exact hSampleGraph f
-    · change pole ∈ pairedTraceGraph S f.1
+    · change pole ∈ pairedTraceGraph S f.val
       exact hPoleGraph f
   have hSecondGraph (f : PairedSkorokhodPath S J) :
-      (z f).2 ∈ pairedTraceGraph S f.1 := by
+      (z f).2 ∈ pairedTraceGraph S f.val := by
     cases poleFirst
-    · change pole ∈ pairedTraceGraph S f.1
+    · change pole ∈ pairedTraceGraph S f.val
       exact hPoleGraph f
-    · change sample f ∈ pairedTraceGraph S f.1
+    · change sample f ∈ pairedTraceGraph S f.val
       exact hSampleGraph f
   have hGraphIff (f : PairedSkorokhodPath S J) :
       z f ∈ pairedPathOrderGraph S J f ↔
-        pairedTraceLE S f.1 (z f).1 (z f).2 := by
-    change (z f).1 ∈ pairedTraceGraph S f.1 ∧
-      (z f).2 ∈ pairedTraceGraph S f.1 ∧
-      pairedTraceLE S f.1 (z f).1 (z f).2 ↔ _
+        pairedTraceLE S f.val (z f).1 (z f).2 := by
+    change (z f).1 ∈ pairedTraceGraph S f.val ∧
+      (z f).2 ∈ pairedTraceGraph S f.val ∧
+      pairedTraceLE S f.val (z f).1 (z f).2 ↔ _
     constructor
     · exact fun h => h.2.2
     · intro hOrder
       exact ⟨hFirstGraph f, hSecondGraph f, hOrder⟩
   have hGraphSetOfOrder
       (hOrder : ∀ f : PairedSkorokhodPath S J,
-        pairedTraceLE S f.1 (z f).1 (z f).2) :
+        pairedTraceLE S f.val (z f).1 (z f).2) :
       graphHit = Set.univ := by
     ext f
     change z f ∈ pairedPathOrderGraph S J f ↔ True
@@ -158,7 +151,7 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
       exact (hGraphIff f).mpr (hOrder f)
   have hGraphSetOfNoOrder
       (hNoOrder : ∀ f : PairedSkorokhodPath S J,
-        ¬ pairedTraceLE S f.1 (z f).1 (z f).2) :
+        ¬ pairedTraceLE S f.val (z f).1 (z f).2) :
       graphHit = ∅ := by
     ext f
     change z f ∈ pairedPathOrderGraph S J f ↔ False
@@ -169,7 +162,7 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
   -- The literal order clauses accept bottom-first and top-second, and reject
   -- top-first and bottom-second for a finite sample.
   have hTopFirstImpossible (f : PairedSkorokhodPath S J) :
-      ¬ pairedTraceLE S f.1 .top (sample f) := by
+      ¬ pairedTraceLE S f.val .top (sample f) := by
     intro hOrder
     rcases hOrder with hEqual | hBottom | hTop | hStrict | hJump
     · cases hEqual
@@ -180,7 +173,7 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
     · rcases hJump with ⟨s, hFirst, _⟩
       cases hFirst
   have hFiniteBottomImpossible (f : PairedSkorokhodPath S J) :
-      ¬ pairedTraceLE S f.1 (sample f) .bottom := by
+      ¬ pairedTraceLE S f.val (sample f) .bottom := by
     intro hOrder
     rcases hOrder with hEqual | hBottom | hTop | hStrict | hJump
     · cases hEqual
@@ -194,33 +187,33 @@ theorem measurableSet_squeezedFinitePoleSampleGraphPair_hit_open
     cases isTop <;> cases poleFirst
     · -- Finite then bottom is forbidden by the order.
       have hNoOrder : ∀ f : PairedSkorokhodPath S J,
-          ¬ pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          ¬ pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f hOrder
-        change pairedTraceLE S f.1 (sample f) .bottom at hOrder
+        change pairedTraceLE S f.val (sample f) .bottom at hOrder
         exact hFiniteBottomImpossible f hOrder
       rw [hGraphSetOfNoOrder hNoOrder]
       exact MeasurableSet.empty
     · -- Bottom then finite is always ordered.
       have hOrder : ∀ f : PairedSkorokhodPath S J,
-          pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f
-        change pairedTraceLE S f.1 .bottom (sample f)
+        change pairedTraceLE S f.val .bottom (sample f)
         exact Or.inr (Or.inl rfl)
       rw [hGraphSetOfOrder hOrder]
       exact MeasurableSet.univ
     · -- Finite then top is always ordered.
       have hOrder : ∀ f : PairedSkorokhodPath S J,
-          pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f
-        change pairedTraceLE S f.1 (sample f) .top
+        change pairedTraceLE S f.val (sample f) .top
         exact Or.inr (Or.inr (Or.inl rfl))
       rw [hGraphSetOfOrder hOrder]
       exact MeasurableSet.univ
     · -- Top then finite is forbidden by the order.
       have hNoOrder : ∀ f : PairedSkorokhodPath S J,
-          ¬ pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          ¬ pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f hOrder
-        change pairedTraceLE S f.1 .top (sample f) at hOrder
+        change pairedTraceLE S f.val .top (sample f) at hOrder
         exact hTopFirstImpossible f hOrder
       rw [hGraphSetOfNoOrder hNoOrder]
       exact MeasurableSet.empty

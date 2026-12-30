@@ -54,16 +54,16 @@ theorem lerayLimit_everyTime_pairing_tendsto_of_local_energy
     (hlocal : ∀ t : Set.Ioi (0 : ℝ), ∀ C : Set Vec3, IsCompact C →
       C ⊆ (Set.univ : Set Vec3) →
       ∃ hs : ∀ k, MemLp
-        (fun x : Vec3 => (WithLp.toLp 2 (G (σ k) (x, t.1)) : L2Vec3))
+        (fun x : Vec3 => (WithLp.toLp 2 (G (σ k) (x, t.val)) : L2Vec3))
         2 (volume.restrict C),
       ∃ hl : MemLp
-        (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))
+        (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))
         2 (volume.restrict C),
       ∀ w : Lp L2Vec3 2 (volume.restrict C),
         Tendsto (fun k => inner ℝ ((hs k).toLp
-          (fun x => (WithLp.toLp 2 (G (σ k) (x, t.1)) : L2Vec3))) w)
+          (fun x => (WithLp.toLp 2 (G (σ k) (x, t.val)) : L2Vec3))) w)
           atTop (nhds (inner ℝ (hl.toLp
-            (fun x => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))) w)))
+            (fun x => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))) w)))
     (hSliceBound : ∀ C : Set Vec3, IsCompact C → C ⊆ (Set.univ : Set Vec3) →
       ∀ b₁ b₂ : ℝ, Icc b₁ b₂ ⊆ Ioi (0 : ℝ) →
       ∀ M : ℝ≥0∞, M < ⊤ →
@@ -340,7 +340,7 @@ theorem forcedLerayLimit_everyTimePairings
     (fun n => forcedRegVelocity ρ a ha f hf (εseq n))
     (fun n z => forcedRegVelocity ρ a ha f hf (εseq n) z) σ v u
     (fun n t _ => hmeas n t) hv (fun _ _ _ _ => rfl) huv henergy
-    (fun t C hC _ => hlocal t.1 t.2 C hC)
+    (fun t C hC _ => hlocal t.val t.property C hC)
     (fun C hC _ b₁ b₂ hI M hM hsrc => hSliceBound C hC b₁ b₂ hI M hM hsrc)
 
 end CKN.Leray

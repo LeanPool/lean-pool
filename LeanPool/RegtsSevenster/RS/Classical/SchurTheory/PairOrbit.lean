@@ -42,7 +42,7 @@ theorem pairFibre_eq_count (p : Fin n → Fin k × Fin k)
 
 /-- Content of the transported colouring. -/
 theorem content_comp_equiv (p : Fin n → Fin k × Fin k) :
-    (content (finProdFinEquiv ∘ p)).1 =
+    (content (finProdFinEquiv ∘ p)).val =
       (pairContent p).map finProdFinEquiv := by
   rw [content, pairContent]
   change Finset.univ.val.map (finProdFinEquiv ∘ p) = _
@@ -60,7 +60,7 @@ theorem pair_orbit_stab (p₀ : Fin n → Fin k × Fin k) :
   have h := orbit_stab (finProdFinEquiv ∘ p₀)
     (card_fixing_perms (finProdFinEquiv ∘ p₀))
   have hkey : ∀ g : Fin n → Fin (k * k),
-      (content g).1 =
+      (content g).val =
         (pairContent (fun i => finProdFinEquiv.symm (g i))).map
           finProdFinEquiv := by
     intro g
@@ -101,11 +101,11 @@ theorem pair_orbit_stab (p₀ : Fin n → Fin k × Fin k) :
       finProdFinEquiv.injective _
   have hprodeq :
       (∏ j : Fin (k * k),
-        ((content (finProdFinEquiv ∘ p₀)).1.count j).factorial) =
+        ((content (finProdFinEquiv ∘ p₀)).val.count j).factorial) =
       ∏ c : Fin k × Fin k,
         ((pairContent p₀).count c).factorial := by
     rw [show (∏ j : Fin (k * k),
-        ((content (finProdFinEquiv ∘ p₀)).1.count j).factorial) =
+        ((content (finProdFinEquiv ∘ p₀)).val.count j).factorial) =
       ∏ j : Fin (k * k),
         (((pairContent p₀).map finProdFinEquiv).count
           j).factorial from by rw [content_comp_equiv]]

@@ -99,8 +99,7 @@ theorem BandPrototileCentroidUnique (C : CircleCoordinates) (T U : ProtoTile)
           simp only [TileCentroid, Finset.singleton_nonempty, ↓reduceIte, Int.reduceNeg,
               Finset.sum_singleton, GaussianInt.intCast_re, Finset.card_singleton,
               Nat.cast_one, div_one, one_div, GaussianInt.intCast_im, Prod.mk.injEq,
-              add_left_inj, Finset.singleton_inj, Finset.singleton_ne_empty,
-              IsEmpty.forall_iff, and_true] at hcent ⊢
+              add_left_inj, Finset.singleton_inj] at hcent ⊢
           have equal : x = y := by
             apply GaussianInt.toComplex_injective
             apply Complex.ext

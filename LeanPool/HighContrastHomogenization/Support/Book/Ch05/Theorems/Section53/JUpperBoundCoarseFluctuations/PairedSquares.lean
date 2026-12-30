@@ -1271,10 +1271,7 @@ theorem integral_paired_mismatchTermSquares_special_le_coarseFluctuationTerms_un
                   σ⁻¹ *
                     (WeakNormsMaximizer.fluxMismatchTermAtScale
                       (m : ℤ) (k : ℤ) t t' p_e q_e a) ^ 2) ∂P
-              ≤
-                C *
-                  ((β ^ 2)⁻¹ *
-                      coarseFluctuationScalarWeightAtScale hP hStruct m *
+              ≤ C * ((β ^ 2)⁻¹ * coarseFluctuationScalarWeightAtScale hP hStruct m *
                         coarseFluctuationTauSumAtScale hP hStruct hP4 k m e +
                     (hP4.xi : ℝ) * (β ^ 3)⁻¹ *
                       Real.rpow (3 : ℝ) (-β * (m : ℝ)) *
@@ -1320,10 +1317,7 @@ theorem integral_paired_mismatchTermSquares_special_le_coarseFluctuationTerms_un
         0
   let upperExcess : RegCoeffField d → ℝ :=
     fun a =>
-      max
-        (Ch04.LambdaSqCoeffField Q t' (.finite 1) a -
-          hP.barSigmaAtScale hStruct 0)
-        0
+      max (Ch04.LambdaSqCoeffField Q t' (.finite 1) a - hP.barSigmaAtScale hStruct 0) 0
   let X : RegCoeffField d → ℝ :=
     fun a =>
       σ *

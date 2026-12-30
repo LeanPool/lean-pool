@@ -61,7 +61,8 @@ private theorem memLp_inwardMollification
       (measurable_scaledConvexApproxKernel hρ.continuous (ε * r))
       hg.aemeasurable
   have hmollified_mem : MemLp mollified p volume :=
-    hmollified_norm.trans_lt hg.eLpNorm_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp1).ne').mpr
+      (hmollified_norm.trans_lt hg.eLpNorm_lt_top)
   have hcomp := MemLp.comp_globalAffineExpansion hmollified_mem x0 hε.le
   simpa only [inwardMollification, mollified, globalAffineExpansion] using! hcomp
 
@@ -120,7 +121,8 @@ theorem tendsto_eLpNorm_inwardMollification_sub_zero
         (measurable_scaledConvexApproxKernel hρ.continuous (ε n * r))
         hg.aemeasurable
     have hmollified_mem : MemLp (mollified n) p volume :=
-      hmollified_norm.trans_lt hg.eLpNorm_lt_top
+      (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp1).ne').mpr
+        (hmollified_norm.trans_lt hg.eLpNorm_lt_top)
     have hdiff_mem : MemLp (mollified n - g) p volume :=
       hmollified_mem.sub hg
     have hdiff_comp_mem :

@@ -18,6 +18,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # Certified $H^6(\mathbb{D})$ and $H^4(\mathbb{D})$ Backward-Shift Upper Bounds (`Upper.lean`)
@@ -46,7 +47,7 @@ lemma circleAverage_re_sub_one_pow_eq_zero {g : ℂ → ℂ} {r : ℝ} {k : ℕ}
     Real.circleAverage (fun z => ((g z - 1) ^ k).re) 0 r = 0 := by
   have hsub : closedBall (0 : ℂ) r ⊆ Metric.ball 0 1 := closedBall_subset_ball hr1
   have hd : DifferentiableOn ℂ (fun z => (g z - 1) ^ k) (Metric.ball 0 1) :=
-    (hg.sub (differentiableOn_const 1)).pow k
+    DifferentiableOn.fun_pow (hg.fun_sub (differentiableOn_const 1)) k
   have hdiff : DiffContOnCl ℂ (fun z => (g z - 1) ^ k) (Metric.ball 0 |r|) := by
     rw [abs_of_nonneg hr0]
     exact ⟨hd.mono (ball_subset_ball hr1.le),
@@ -70,7 +71,7 @@ private lemma circleIntegrable_and_circleAverage_h6HarmonicPoly {g : ℂ → ℂ
   have hint_pow : ∀ k : ℕ, CircleIntegrable (fun z => ((g z - 1) ^ k).re) 0 r := fun k => by
     refine ContinuousOn.circleIntegrable hr0 ?_
     have hc : ContinuousOn (fun z => (g z - 1) ^ k) (Metric.sphere 0 r) :=
-      ((hg.sub (differentiableOn_const 1)).pow k).continuousOn.mono
+      (DifferentiableOn.fun_pow (hg.fun_sub (differentiableOn_const 1)) k).continuousOn.mono
         (sphere_subset_closedBall.trans hsub)
     exact Complex.continuous_re.comp_continuousOn hc
   have hzero : ∀ k : ℕ, 1 ≤ k →

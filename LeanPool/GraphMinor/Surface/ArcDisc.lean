@@ -448,7 +448,7 @@ theorem disc_step (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArcMap a) {�
     (by rw [hJ0]; exact hbI))
   obtain ⟨u, hu, hus⟩ := exists_Ico_subset_of_mem_nhds hV ⟨1, zero_lt_one⟩
   obtain ⟨r₀, hr0, hr1⟩ := exists_between hu
-  have hr01 : r₀ < 1 := hr1.trans_le u.2.2
+  have hr01 : r₀ < 1 := hr1.trans_le u.property.2
   set x := θ r₀ with hx
   have hαx : α < x := hθm hr0
   have hxβ : x < β := hθm hr01
@@ -474,11 +474,11 @@ theorem disc_step (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArcMap a) {�
     rw [(hθ r).2]
     rintro ⟨t, ht, he⟩
     have h1 : t = lerpI τb τ₁ r := ha.2 he
-    have hrpos : (0 : ℝ) < r.1 := hr0.trans_le hr.1
-    have hb3 : τb.1 < τ₁.1 := hb2
-    have h2 : t.1 ≤ τb.1 := ht
+    have hrpos : (0 : ℝ) < r.val := hr0.trans_le hr.1
+    have hb3 : τb.val < τ₁.val := hb2
+    have h2 : t.val ≤ τb.val := ht
     rw [h1] at h2
-    change (1 - r.1) * τb.1 + r.1 * τ₁.1 ≤ τb.1 at h2
+    change (1 - r.val) * τb.val + r.val * τ₁.val ≤ τb.val at h2
     nlinarith [mul_pos hrpos (sub_pos.mpr hb3)]
   obtain ⟨η₁, hη₁, ht₁⟩ := ((isCompact_Icc.image continuous_ofReal).exists_cthickening_subset_open
     hW₁ hS₁)
@@ -558,9 +558,9 @@ theorem disc_step (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArcMap a) {�
         exact this
       have hJr' : a t = K (θ r) := by rw [(hθ r).2, ← hr]; rfl
       have hIcc : θ r ∈ Icc (α - δ) (β + δ) := ⟨by
-        have : α ≤ θ r := hθm.monotone r.2.1
+        have : α ≤ θ r := hθm.monotone r.property.1
         linarith, by
-        have : θ r ≤ β := hθm.monotone r.2.2
+        have : θ r ≤ β := hθm.monotone r.property.2
         linarith⟩
       rw [hJr', he2 _ hIcc]
       have hψlower : α - δ ≤ ψ (θ r) := by
@@ -571,7 +571,7 @@ theorem disc_step (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArcMap a) {�
       have hψR : ((ψ (θ r) : ℝ) : ℂ) ∈ R :=
         mem_reProdIm.mpr ⟨by simpa using hψmem, by simp [hδpos.le]⟩
       refine (inW₁ _ hψR ?_).2
-      have h2 : θ r ≤ β := hθm.monotone r.2.2
+      have h2 : θ r ≤ β := hθm.monotone r.property.2
       have h3 := hψm.monotone h2
       rw [hψβ] at h3
       simpa using h3
@@ -593,7 +593,7 @@ theorem exists_disc_of_arc (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArc
     obtain ⟨D, hD, hy⟩ := exists_disc_at hT (a 0)
     refine ⟨D, hD, ?_⟩
     rintro _ ⟨t, ht, rfl⟩
-    have : t = 0 := le_antisymm ht t.2.1
+    have : t = 0 := le_antisymm ht t.property.1
     rwa [this]
   have hsup : sSup B ∈ B := by
     by_cases hz : sSup B = 0
@@ -606,7 +606,7 @@ theorem exists_disc_of_arc (hT : IsClosedSurface T) {a : 𝕀 → T} (ha : IsArc
   · refine ⟨D, hD, ?_⟩
     rw [h1] at hs
     rintro _ ⟨t, rfl⟩
-    exact hs ⟨t, t.2.2, rfl⟩
+    exact hs ⟨t, t.property.2, rfl⟩
   · exfalso
     have hlt : sSup B < 1 := lt_of_le_of_ne (le_top) h1
     have hV : a ⁻¹' discInt D ∈ 𝓝 (sSup B) := ha.1.continuousAt.preimage_mem_nhds

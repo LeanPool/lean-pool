@@ -90,7 +90,7 @@ theorem prob_gamUp_canonical {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     exact congrArg ENNReal.toReal this
   have hpo : ∀ (v : Dir 1) (n : ℕ), P.real {ω | cntN N r v ω = n} = po r n := by
     intro v n
-    have h := map_cntN hN (t := r) r.2 v
+    have h := map_cntN hN (t := r) r.val_nonneg v
     have : P {ω | cntN N r v ω = n} = poissonMeasure ((r : ℝ).toNNReal) {n} := by
       rw [← h, Measure.map_apply (measurable_cntN hN r v) (measurableSet_singleton n)]
       rfl

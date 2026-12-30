@@ -34,9 +34,9 @@ theorem tc_xi_tsum_continuousOn {g : {k : ℤ // Odd k} → ℝ → Vec 2 → �
     (hg : ∀ k, ContinuousOn (fun p : ℝ × Vec 2 => g k p.1 p.2) tcU) :
     ContinuousOn (fun p : ℝ × Vec 2 =>
       ∑' k : {k : ℤ // Odd k}, I.xiMK m k p.1 * g k p.1 p.2) tcU := by
-  refine tc_odd_continuousOn_tsum I m (g := fun k p => I.xiMK m k.1 p.1 * g k p.1 p.2) ?_ ?_
+  refine tc_odd_continuousOn_tsum I m (g := fun k p => I.xiMK m k.val p.1 * g k p.1 p.2) ?_ ?_
   · intro k
-    exact ((Integration.contDiff_xiMK I m k.1).continuous.comp continuous_fst).continuousOn.mul
+    exact ((Integration.contDiff_xiMK I m k.val).continuous.comp continuous_fst).continuousOn.mul
       (hg k)
   · intro k t h x
     simp [h.self_of_nhds]
@@ -87,16 +87,16 @@ theorem tc_cutoff1_continuousOn (κm : ℝ) {T : ℝ → Vec 2 → ℝ}
     ContinuousOn (fun p : ℝ × Vec 2 => cutoff1 I hΦ m κm T p.1 p.2) tcU := by
   unfold cutoff1
   refine tc_odd_continuousOn_tsum I m (g := fun k p =>
-    deriv (I.xiMK m k.1) p.1 *
-      vecDot (I.chiTilde hΦ m κm k.1 p.1 p.2) (G I hΦ m T (lIdx β I.Λ m k.1) p.1 p.2)) ?_ ?_
+    deriv (I.xiMK m k.val) p.1 *
+      vecDot (I.chiTilde hΦ m κm k.val p.1 p.2) (G I hΦ m T (lIdx β I.Λ m k.val) p.1 p.2)) ?_ ?_
   · intro k
-    have hxi : Continuous (fun p : ℝ × Vec 2 => deriv (I.xiMK m k.1) p.1) :=
-      ((Integration.contDiff_xiMK I m k.1).continuous_deriv (by simp)).comp continuous_fst
+    have hxi : Continuous (fun p : ℝ × Vec 2 => deriv (I.xiMK m k.val) p.1) :=
+      ((Integration.contDiff_xiMK I m k.val).continuous_deriv (by simp)).comp continuous_fst
     exact hxi.continuousOn.mul (tc_vecDot_continuousOn
-      (fun i => tc_chiTilde_continuousOn I hΦ m κm k.1 i)
-      (fun i => tc_G_continuousOn I hΦ m (lIdx β I.Λ m k.1) hT i))
+      (fun i => tc_chiTilde_continuousOn I hΦ m κm k.val i)
+      (fun i => tc_G_continuousOn I hΦ m (lIdx β I.Λ m k.val) hT i))
   · intro k t h x
-    simp [tc_deriv_xiMK_eq_zero I m k.1 h]
+    simp [tc_deriv_xiMK_eq_zero I m k.val h]
 
 /-! ### Matrix-vector helper -/
 
@@ -142,12 +142,12 @@ theorem tc_twistie1_continuousOn (hm : 1 ≤ m) {κm : ℝ} (hκm : 0 < κm) {T 
         p.1 p.2 j) tcU := fun j =>
     (tc_gradDiv_contDiffOn (m := 0) (n := ∞) (by simp) hV j).continuousOn
   refine tc_xi_tsum_continuousOn I m (g := fun k t x =>
-    vecDot (I.chiTilde hΦ m κm k.1 t x)
-      ((flowGradK I hΦ m k.1 t x).mulVec
+    vecDot (I.chiTilde hΦ m κm k.val t x)
+      ((flowGradK I hΦ m k.val t x).mulVec
         (gradDiv (fun s y => (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
           (spaceGrad (T s) y)) t x))) fun k => ?_
-  exact tc_vecDot_mulVec_continuousOn (fun i => tc_chiTilde_continuousOn I hΦ m κm k.1 i)
-    (fun i j => tc_flowGradK_continuousOn I hΦ m k.1 i j) hgd
+  exact tc_vecDot_mulVec_continuousOn (fun i => tc_chiTilde_continuousOn I hΦ m κm k.val i)
+    (fun i j => tc_flowGradK_continuousOn I hΦ m k.val i j) hgd
 
 /-! ### Divergence-form fluxes of `twistie4`, `twistie5` -/
 
@@ -159,9 +159,9 @@ theorem tc_xi_tsum_vec_contDiffOn {n : WithTop ℕ∞} (hn : n ≤ ∞) {g : {k 
     ContDiffOn ℝ n (fun p : ℝ × Vec 2 =>
       (∑' k : {k : ℤ // Odd k}, I.xiMK m k p.1 • g k p.1 p.2) i) tcU := by
   have h := tc_odd_contDiffOn_tsum I m (n := n)
-    (g := fun k p => I.xiMK m k.1 p.1 • g k p.1 p.2) (fun k => contDiffOn_pi.2 fun j => by
+    (g := fun k p => I.xiMK m k.val p.1 • g k p.1 p.2) (fun k => contDiffOn_pi.2 fun j => by
       simp only [Pi.smul_apply, smul_eq_mul]
-      exact (((Integration.contDiff_xiMK I m k.1).of_le hn).comp
+      exact (((Integration.contDiff_xiMK I m k.val).of_le hn).comp
         contDiff_fst).contDiffOn.mul (hg k j)) (by
       intro k t h x
       simp [h.self_of_nhds])
@@ -191,18 +191,18 @@ theorem tc_twistie4Flux_contDiffOn (κm : ℝ) {T : ℝ → Vec 2 → ℝ}
         (G I hΦ m T (lIdx β I.Λ m k) p.1 p.2)) i) tcU :=
   tc_xi_tsum_vec_contDiffOn I m (n := 1) (by simp)
     (g := fun k t y => (κm •
-        ((gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t z) y - 1) *
-          gradMatrix (fun z => I.chiMK κm m k.1 t z)
-            (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y))).mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t y))
+        ((gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t z) y - 1) *
+          gradMatrix (fun z => I.chiMK κm m k.val t z)
+            (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y))).mulVec
+        (G I hΦ m T (lIdx β I.Λ m k.val) t y))
     (fun k j => tc_mulVec_contDiffOn (n := 1)
       (A := fun t y => κm •
-        ((gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t z) y - 1) *
-          gradMatrix (fun z => I.chiMK κm m k.1 t z)
-            (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y)))
-      (v := fun t y => G I hΦ m T (lIdx β I.Λ m k.1) t y)
-      (fun a b => tc_twistie4Field_contDiffOn I hΦ m κm k.1 a b)
-      (fun b => (tc_G_contDiffOn I hΦ m (lIdx β I.Λ m k.1) hT b).of_le (by simp)) j) i
+        ((gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t z) y - 1) *
+          gradMatrix (fun z => I.chiMK κm m k.val t z)
+            (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y)))
+      (v := fun t y => G I hΦ m T (lIdx β I.Λ m k.val) t y)
+      (fun a b => tc_twistie4Field_contDiffOn I hΦ m κm k.val a b)
+      (fun b => (tc_G_contDiffOn I hΦ m (lIdx β I.Λ m k.val) hT b).of_le (by simp)) j) i
 
 /-- `twistie4` of a smooth `T` is jointly continuous on the open half space. -/
 theorem tc_twistie4_continuousOn (κm : ℝ) {T : ℝ → Vec 2 → ℝ}
@@ -247,21 +247,21 @@ theorem tc_twistie5Flux_contDiffOn (κm : ℝ) {T : ℝ → Vec 2 → ℝ}
             (I.xFlowInv hΦ m (lIdx β I.Λ m k) p.1 p.2))).mulVec
         (G I hΦ m T (lIdx β I.Λ m k) p.1 p.2)) i) tcU :=
   tc_xi_tsum_vec_contDiffOn I m (n := 1) (by simp)
-    (g := fun k t y => ((1 - (flowGradK I hΦ m k.1 t y).transpose) *
-        ((I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-            psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y)) • sigmaMat +
-          κm • gradMatrix (fun z => I.chiMK κm m k.1 t z)
-            (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y))).mulVec
-        (G I hΦ m T (lIdx β I.Λ m k.1) t y))
+    (g := fun k t y => ((1 - (flowGradK I hΦ m k.val t y).transpose) *
+        ((I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+            psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y)) • sigmaMat +
+          κm • gradMatrix (fun z => I.chiMK κm m k.val t z)
+            (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y))).mulVec
+        (G I hΦ m T (lIdx β I.Λ m k.val) t y))
     (fun k j => tc_mulVec_contDiffOn (n := 1)
-      (A := fun t y => (1 - (flowGradK I hΦ m k.1 t y).transpose) *
-        ((I.hatZetaML m (lIdx β I.Λ m k.1) t * I.zetaMK m k.1 t *
-            psi β I.Λ m k.1 (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y)) • sigmaMat +
-          κm • gradMatrix (fun z => I.chiMK κm m k.1 t z)
-            (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t y)))
-      (v := fun t y => G I hΦ m T (lIdx β I.Λ m k.1) t y)
-      (fun a b => tc_twistie5Field_contDiffOn I hΦ m κm k.1 a b)
-      (fun b => (tc_G_contDiffOn I hΦ m (lIdx β I.Λ m k.1) hT b).of_le (by simp)) j) i
+      (A := fun t y => (1 - (flowGradK I hΦ m k.val t y).transpose) *
+        ((I.hatZetaML m (lIdx β I.Λ m k.val) t * I.zetaMK m k.val t *
+            psi β I.Λ m k.val (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y)) • sigmaMat +
+          κm • gradMatrix (fun z => I.chiMK κm m k.val t z)
+            (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t y)))
+      (v := fun t y => G I hΦ m T (lIdx β I.Λ m k.val) t y)
+      (fun a b => tc_twistie5Field_contDiffOn I hΦ m κm k.val a b)
+      (fun b => (tc_G_contDiffOn I hΦ m (lIdx β I.Λ m k.val) hT b).of_le (by simp)) j) i
 
 /-- `twistie5` of a smooth `T` is jointly continuous on the open half space. -/
 theorem tc_twistie5_continuousOn (κm : ℝ) {T : ℝ → Vec 2 → ℝ}
@@ -300,15 +300,15 @@ theorem tc_normie3_continuousOn (hm : 1 ≤ m) (κm : ℝ) {T : ℝ → Vec 2 �
     ContinuousOn (fun p : ℝ × Vec 2 => normie3 I hΦ m κm T p.1 p.2) tcU := by
   unfold normie3
   refine tc_xi_tsum_continuousOn I m (g := fun k t x =>
-    frob ((flowGradK I hΦ m k.1 t x).transpose * (I.flux κm m t - cellFlux I hΦ m κm k.1 t x))
-      (gradG I hΦ m T (lIdx β I.Λ m k.1) t x)) fun k => ?_
+    frob ((flowGradK I hΦ m k.val t x).transpose * (I.flux κm m t - cellFlux I hΦ m κm k.val t x))
+      (gradG I hΦ m T (lIdx β I.Λ m k.val) t x)) fun k => ?_
   simp only [frob, Matrix.mul_apply, Matrix.sub_apply, Matrix.transpose_apply]
   refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
   refine ContinuousOn.mul (continuousOn_finsetSum _ fun a _ => ContinuousOn.mul ?_
       (ContinuousOn.sub ?_ ?_)) ?_
-  · exact tc_flowGradK_continuousOn I hΦ m k.1 a i
+  · exact tc_flowGradK_continuousOn I hΦ m k.val a i
   · exact ((Infra.Section3.flux_entry_time_continuous I hm κm a j).comp continuous_fst).continuousOn
-  · exact tc_cellFlux_continuousOn I hΦ m κm k.1 a j
-  · exact (tc_gradG_contDiffOn I hΦ m (lIdx β I.Λ m k.1) hT i j).continuousOn
+  · exact tc_cellFlux_continuousOn I hΦ m κm k.val a j
+  · exact (tc_gradG_contDiffOn I hΦ m (lIdx β I.Λ m k.val) hT i j).continuousOn
 
 end AVenhance.Infra.Section5.Contracts

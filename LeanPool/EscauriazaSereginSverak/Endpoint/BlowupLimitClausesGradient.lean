@@ -43,8 +43,9 @@ theorem blowupLimitClauses_weak_restrict_subset
   have hrestr : (volume.restrict K).restrict S = volume.restrict S := by
     rw [Measure.restrict_restrict hS, Set.inter_eq_left.mpr hSK]
   have hwK : MemLp (S.indicator w) 2 (volume.restrict K) := by
-    rw [memLp_iff, eLpNorm_indicator_eq_eLpNorm_restrict hS.nullMeasurableSet, hrestr]
-    exact hw
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+      eLpNorm_indicator_eq_eLpNorm_restrict hS.nullMeasurableSet, hrestr]
+    exact hw.eLpNorm_lt_top
   have hpair : ∀ f : Vec3 × ℝ → ℝ,
       ∫ z in K, f z * S.indicator w z = ∫ z in S, f z * w z := by
     intro f
@@ -187,7 +188,7 @@ theorem blowupLimitClauses_gradient_weak_to_top
       exact h2.trans hrow
     have hfin : (ENNReal.ofReal C) ^ (1 / 2 : ℝ) < ⊤ :=
       ENNReal.rpow_lt_top_of_nonneg (by norm_num) ENNReal.ofReal_ne_top
-    refine ⟨memLp_iff.2 (hcomp.trans_lt hfin), ?_⟩
+    refine ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hcomp.trans_lt hfin), ?_⟩
     calc
       (eLpNorm (fun z : Vec3 × ℝ => blowupGradient x₀ t₀ (r (φ k)) Dm z i j) 2
           (volume.restrict Q)).toReal ≤ ((ENNReal.ofReal C) ^ (1 / 2 : ℝ)).toReal :=

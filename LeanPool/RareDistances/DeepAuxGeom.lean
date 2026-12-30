@@ -103,7 +103,7 @@ theorem exists_injective_fin {α : Type*} {s : Finset α} {n : ℕ} (h : n ≤ #
   obtain ⟨t, hts, htn⟩ := exists_subset_card_eq h
   have e : ↥t ≃ Fin n := Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, htn])
   exact ⟨fun k => (e.symm k : α), Subtype.val_injective.comp e.symm.injective,
-    fun k => hts (e.symm k).2⟩
+    fun k => hts (e.symm k).property⟩
 
 open scoped Classical in
 /-- A deep vertex `p` of high degree has five neighbours `q 0, …, q 4` in the core and

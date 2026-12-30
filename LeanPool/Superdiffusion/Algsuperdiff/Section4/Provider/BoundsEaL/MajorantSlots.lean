@@ -198,7 +198,8 @@ theorem step3DisplayAt_mono [NeZero d] {C : ℝ} (hC : 0 ≤ C) (M : ABKModel d)
     step3DisplayAt C M m R omega s grad val ≤ step3DisplayAt C M m R omega s grad' val' := by
   have hgam0 : 0 < M.gamma := M.shellPrefix.gamma_pos
   obtain ⟨he1, he2⟩ := step3_exponents_nonneg hgam0 hgam hs
-  exact displayAt_core_mono hC (Annealed.sigmaBar M m).2 (Annealed.sigmaBar M (R.scale - 2)).2
+  exact displayAt_core_mono hC (Annealed.sigmaBar M m).property (Annealed.sigmaBar M
+      (R.scale - 2)).property
     (Algsuperdiff.Section24.Sensitivity.Provider.LambdaUnconditional.unitCubeLambda_inv_nonneg
       (unitRescaledCutoffCoeff M R (R.scale - 2) omega) (by linarith only [hgam0])
       Algsuperdiff.Section24.Sensitivity.Provider.LambdaUnconditional.isAdmissible_finite_two)

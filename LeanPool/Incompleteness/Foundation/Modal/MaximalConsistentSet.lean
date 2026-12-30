@@ -343,17 +343,17 @@ namespace MaximalConsistentSet
 variable {Ω Ω₁ Ω₂ : MaximalConsistentSet 𝓢}
 variable {φ : Formula α}
 
-instance : Membership (Formula α) (MaximalConsistentSet 𝓢) := ⟨fun Ω φ => φ ∈ Ω.1⟩
+instance : Membership (Formula α) (MaximalConsistentSet 𝓢) := ⟨fun Ω φ => φ ∈ Ω.val⟩
 
-lemma consistent (Ω : MaximalConsistentSet 𝓢) : Consistent 𝓢 Ω.1 := Ω.2.1
+lemma consistent (Ω : MaximalConsistentSet 𝓢) : Consistent 𝓢 Ω.val := Ω.property.1
 
-lemma maximal (Ω : MaximalConsistentSet 𝓢) : Ω.1 ⊂ U → Inconsistent 𝓢 U := Ω.2.2
+lemma maximal (Ω : MaximalConsistentSet 𝓢) : Ω.val ⊂ U → Inconsistent 𝓢 U := Ω.property.2
 
 lemma maximal' (Ω : MaximalConsistentSet 𝓢) {φ : Formula α} (hp : φ ∉ Ω) :
-    Inconsistent 𝓢 (insert φ Ω.1) :=
+    Inconsistent 𝓢 (insert φ Ω.val) :=
   Ω.maximal (Set.ssubset_insert hp)
 
-lemma equality_def : Ω₁ = Ω₂ ↔ Ω₁.1 = Ω₂.1 := by
+lemma equality_def : Ω₁ = Ω₂ ↔ Ω₁.val = Ω₂.val := by
   constructor;
   · intro h; cases h; rfl;
   · intro h; cases Ω₁; cases Ω₂; simp_all;
@@ -362,7 +362,7 @@ variable [DecidableEq α]
 
 omit [DecidableEq α] in
 lemma exists_of_consistent (consisT : Consistent 𝓢 T) : ∃ Ω :
-    MaximalConsistentSet 𝓢, (T ⊆ Ω.1) := by classical
+    MaximalConsistentSet 𝓢, (T ⊆ Ω.val) := by classical
   have ⟨Ω, hΩ₁, hΩ₂, hΩ₃⟩ := FormulaSet.lindenbaum consisT;
   use ⟨Ω, ?_, ?_⟩;
   · assumption;
@@ -391,15 +391,15 @@ lemma either_mem (Ω : MaximalConsistentSet 𝓢) (φ) : φ ∈ Ω ∨ ∼φ ∈
   · have := Ω.maximal (Set.ssubset_insert hC.2); contradiction;
 
 omit [DecidableEq α] in
-lemma membership_iff : (φ ∈ Ω) ↔ (Ω.1 *⊢[𝓢]! φ) := by classical
+lemma membership_iff : (φ ∈ Ω) ↔ (Ω.val *⊢[𝓢]! φ) := by classical
   constructor;
   · intro h; exact Context.by_axm! h;
   · intro hp;
-    suffices ∼φ ∉ Ω.1 by apply or_iff_not_imp_right.mp <| (either_mem Ω φ); assumption;
+    suffices ∼φ ∉ Ω.val by apply or_iff_not_imp_right.mp <| (either_mem Ω φ); assumption;
     by_contra hC;
-    have hnp : Ω.1 *⊢[𝓢]! ∼φ := Context.by_axm! hC;
-    have : Ω.1 *⊢[𝓢]! ⊥ := negMdp! hnp hp;
-    have : Ω.1 *⊬[𝓢] ⊥ := Ω.consistent;
+    have hnp : Ω.val *⊢[𝓢]! ∼φ := Context.by_axm! hC;
+    have : Ω.val *⊢[𝓢]! ⊥ := negMdp! hnp hp;
+    have : Ω.val *⊬[𝓢] ⊥ := Ω.consistent;
     contradiction;
 
 omit [DecidableEq α] in
@@ -421,17 +421,17 @@ lemma iff_mem_neg : (∼φ ∈ Ω) ↔ (φ ∉ Ω) := by classical
     by_contra hp;
     replace hp := membership_iff.mp hp;
     replace hnp := membership_iff.mp hnp;
-    have : Ω.1 *⊢[𝓢]! ⊥ := negMdp! hnp hp;
-    have : Ω.1 *⊬[𝓢] ⊥ := Ω.consistent;
+    have : Ω.val *⊢[𝓢]! ⊥ := negMdp! hnp hp;
+    have : Ω.val *⊬[𝓢] ⊥ := Ω.consistent;
     contradiction;
   · intro hp;
-    have : Consistent 𝓢 (insert (∼φ) Ω.1) := by
+    have : Consistent 𝓢 (insert (∼φ) Ω.val) := by
       have := provable_iff_insert_neg_not_consistent.not.mpr <| membership_iff.not.mp hp;
       unfold FormulaSet.Inconsistent at this;
       push Not at this;
       exact this;
-    have := not_imp_not.mpr (@maximal (Ω := Ω) (U := insert (∼φ) Ω.1)) (by simpa);
-    have : insert (∼φ) Ω.1 ⊆ Ω.1 := by simpa [Set.ssubset_def] using this;
+    have := not_imp_not.mpr (@maximal (Ω := Ω) (U := insert (∼φ) Ω.val)) (by simpa);
+    have : insert (∼φ) Ω.val ⊆ Ω.val := by simpa [Set.ssubset_def] using this;
     apply this;
     tauto_set;
 
@@ -449,7 +449,7 @@ lemma iff_mem_imp : ((φ ==> ψ) ∈ Ω) ↔ (φ ∈ Ω) → (ψ ∈ Ω) := by c
     apply membership_iff.mpr;
     exact dpq ⨀ dp;
   · intro h;
-    replace h : φ ∉ Ω.1 ∨ ψ ∈ Ω := or_iff_not_imp_left.mpr (fun hnn => h (not_not.mp hnn));
+    replace h : φ ∉ Ω.val ∨ ψ ∈ Ω := or_iff_not_imp_left.mpr (fun hnn => h (not_not.mp hnn));
     cases h with
     | inl h =>
       apply membership_iff.mpr;
@@ -485,8 +485,8 @@ lemma iff_mem_or : ((φ ⋎ ψ) ∈ Ω) ↔ (φ ∈ Ω) ∨ (ψ ∈ Ω) := by cl
     have ⟨hp, hq⟩ := hC;
     replace hp := membership_iff.mp <| iff_mem_neg.mpr hp;
     replace hq := membership_iff.mp <| iff_mem_neg.mpr hq;
-    have : Ω.1 *⊢[𝓢]! ⊥ := or₃'''! (negEquiv'!.mp hp) (negEquiv'!.mp hq) hpq;
-    have : Ω.1 *⊬[𝓢] ⊥ := Ω.consistent;
+    have : Ω.val *⊢[𝓢]! ⊥ := or₃'''! (negEquiv'!.mp hp) (negEquiv'!.mp hq) hpq;
+    have : Ω.val *⊬[𝓢] ⊥ := Ω.consistent;
     contradiction;
   · rintro (hp | hq);
     · apply membership_iff.mpr;
@@ -495,7 +495,7 @@ lemma iff_mem_or : ((φ ⋎ ψ) ∈ Ω) ↔ (φ ∈ Ω) ∨ (ψ ∈ Ω) := by cl
       exact or₂'! (membership_iff.mp hq);
 
 omit [DecidableEq α] in
-lemma iff_congr : (Ω.1 *⊢[𝓢]! (φ <=> ψ)) → ((φ ∈ Ω) ↔ (ψ ∈ Ω)) := by classical
+lemma iff_congr : (Ω.val *⊢[𝓢]! (φ <=> ψ)) → ((φ ∈ Ω) ↔ (ψ ∈ Ω)) := by classical
   intro hpq;
   constructor;
   · intro hp; exact iff_mem_imp.mp (membership_iff.mpr <| and₁'! hpq) hp;
@@ -503,7 +503,7 @@ lemma iff_congr : (Ω.1 *⊢[𝓢]! (φ <=> ψ)) → ((φ ∈ Ω) ↔ (ψ ∈ Ω
 
 
 omit [DecidableEq α] in
-lemma intro_equality {h : ∀ φ, φ ∈ Ω₁.1 → φ ∈ Ω₂.1} : Ω₁ = Ω₂ := by classical
+lemma intro_equality {h : ∀ φ, φ ∈ Ω₁.val → φ ∈ Ω₂.val} : Ω₁ = Ω₂ := by classical
   exact equality_def.mpr <| Set.eq_of_subset_of_subset
     (by intro φ hp; exact h φ hp)
     (by
@@ -536,13 +536,13 @@ variable [Entailment.K 𝓢]
 
 omit [DecidableEq α] in
 lemma iff_mem_multibox : (□^[n]φ ∈ Ω) ↔ (∀ {Ω' :
-    MaximalConsistentSet 𝓢}, (□''⁻¹^[n]Ω.1 ⊆ Ω'.1) → (φ ∈ Ω')) := by classical
+    MaximalConsistentSet 𝓢}, (□''⁻¹^[n]Ω.val ⊆ Ω'.val) → (φ ∈ Ω')) := by classical
   constructor;
   · intro hp Ω' hΩ'; apply hΩ'; simpa;
   · contrapose;
     push Not;
     intro hp;
-    obtain ⟨Ω', hΩ'⟩ := lindenbaum (𝓢 := 𝓢) (T := insert (∼φ) (□''⁻¹^[n]Ω.1)) (by
+    obtain ⟨Ω', hΩ'⟩ := lindenbaum (𝓢 := 𝓢) (T := insert (∼φ) (□''⁻¹^[n]Ω.val)) (by
       apply unprovable_iff_insert_neg_consistent.mpr;
       by_contra hC;
       obtain ⟨Γ, hΓ₁, hΓ₂⟩ := Context.provable_iff.mp hC;
@@ -567,7 +567,7 @@ lemma iff_mem_multibox : (□^[n]φ ∈ Ω) ↔ (∀ {Ω' :
 
 omit [DecidableEq α] in
 lemma iff_mem_box : (□φ ∈ Ω) ↔ (∀ {Ω' :
-    MaximalConsistentSet 𝓢}, (□''⁻¹Ω.1 ⊆ Ω'.1) → (φ ∈ Ω')) :=
+    MaximalConsistentSet 𝓢}, (□''⁻¹Ω.val ⊆ Ω'.val) → (φ ∈ Ω')) :=
   iff_mem_multibox (n := 1)
 
 
@@ -616,17 +616,17 @@ lemma mem_dia_dual : ◇φ ∈ Ω ↔ (∼(□(∼φ)) ∈ Ω) := by classical
 
 omit [DecidableEq α] in
 lemma iff_mem_multidia : (◇^[n]φ ∈ Ω) ↔ (∃ Ω' :
-    MaximalConsistentSet 𝓢, (□''⁻¹^[n]Ω.1 ⊆ Ω'.1) ∧ (φ ∈ Ω'.1)) := by classical
+    MaximalConsistentSet 𝓢, (□''⁻¹^[n]Ω.val ⊆ Ω'.val) ∧ (φ ∈ Ω'.val)) := by classical
   simp only [mem_multidia_dual, iff_mem_neg, iff_mem_multibox, not_forall, not_not, exists_prop]
   rfl
 omit [DecidableEq α] in
 lemma iff_mem_dia : (◇φ ∈ Ω) ↔ (∃ Ω' :
-    MaximalConsistentSet 𝓢, (□''⁻¹Ω.1 ⊆ Ω'.1) ∧ (φ ∈ Ω'.1)) :=
+    MaximalConsistentSet 𝓢, (□''⁻¹Ω.val ⊆ Ω'.val) ∧ (φ ∈ Ω'.val)) :=
   iff_mem_multidia (n := 1)
 
 omit [DecidableEq α] in
-lemma multibox_multidia : (∀ {φ : Formula α}, (□^[n]φ ∈ Ω₁.1 → φ ∈ Ω₂.1)) ↔ (∀ {φ :
-    Formula α}, (φ ∈ Ω₂.1 → ◇^[n]φ ∈ Ω₁.1)) := by classical
+lemma multibox_multidia : (∀ {φ : Formula α}, (□^[n]φ ∈ Ω₁.val → φ ∈ Ω₂.val)) ↔ (∀ {φ :
+    Formula α}, (φ ∈ Ω₂.val → ◇^[n]φ ∈ Ω₁.val)) := by classical
   constructor;
   · intro h φ;
     contrapose;

@@ -80,7 +80,7 @@ noncomputable def centeredCubeEuclideanHsIntegrand {d : ℕ} {m : ℤ}
     Vec d × Vec d → ℝ≥0∞ :=
   fun z => ENNReal.ofReal
     (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-      Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+      Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
 
 /-- The squared physical Euclidean fractional quantity. -/
 @[expose]
@@ -109,7 +109,7 @@ theorem centeredCubeEuclideanHsEnergy_eq_lintegral {d : ℕ} {m : ℤ}
     centeredCubeEuclideanHsEnergy s F =
       ∫⁻ z, ENNReal.ofReal
         (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂centeredCubeEuclideanHsProductMeasure d m :=
   rfl
 
@@ -119,7 +119,7 @@ theorem centeredCubeEuclideanHsESeminorm_eq_lintegral {d : ℕ} {m : ℤ}
     centeredCubeEuclideanHsESeminorm s F =
       (∫⁻ z, ENNReal.ofReal
         (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂centeredCubeEuclideanHsProductMeasure d m) ^ ((2 : ℝ)⁻¹) :=
   rfl
 
@@ -196,7 +196,7 @@ private theorem measurable_centeredCubeEuclideanHsIntegrand_of_measurable {d : �
   · exact ((HilbertVec.ofVecL d).continuous.measurable.comp
       ((hF.comp measurable_fst).sub (hF.comp measurable_snd))).norm.pow measurable_const
   · change Measurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1))
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val))
     exact (measurable_euclideanDist_pair d).pow measurable_const
 
 /-- The physical Euclidean integrand is a.e.-measurable for every stored
@@ -286,12 +286,12 @@ private theorem centeredCubeEuclideanHsIntegrand_dilation {d : ℕ} {m : ℤ}
     (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m)
     (z : Vec d × Vec d) :
     centeredCubeEuclideanHsIntegrand s F (centeredCubePairDilation m z) =
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.1)) *
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.val)) *
         euclideanHsIntegrand s F.pullbackToUnit z := by
   let r : ℝ := centeredCubeScale m
   let N : ℝ := ‖HilbertVec.ofVec (F (r • z.1) - F (r • z.2))‖ ^ 2
   let D : ℝ := euclideanDist z.1 z.2
-  let a : ℝ := (d : ℝ) + 2 * s.1
+  let a : ℝ := (d : ℝ) + 2 * s.val
   have hr : 0 < r := centeredCubeScale_pos m
   have hD : 0 ≤ D := euclideanDist_nonneg _ _
   have hquot :
@@ -317,8 +317,8 @@ private theorem centeredCubeEuclideanHsIntegrand_dilation {d : ℕ} {m : ℤ}
 private theorem centeredCubeHsScaleFactors_mul {d : ℕ} (m : ℤ)
     (s : FractionalOrder) :
     (ENNReal.ofReal (centeredCubeScale m)) ^ d *
-        (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.1)) =
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.1) := by
+        (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.val)) =
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.val) := by
   rw [← ENNReal.rpow_natCast]
   rw [← ENNReal.rpow_add _ _
     (ENNReal.ofReal_ne_zero_iff.mpr (centeredCubeScale_pos m)) ENNReal.ofReal_ne_top]
@@ -336,7 +336,7 @@ private theorem centeredCubeScale_rpow_ne_top (m : ℤ) (a : ℝ) :
 theorem centeredCubeEuclideanHsEnergy_eq_scale_mul_pullbackToUnit {d : ℕ}
     {m : ℤ} (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) :
     centeredCubeEuclideanHsEnergy s F =
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.1) *
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.val) *
         euclideanHsEnergy s F.pullbackToUnit := by
   unfold centeredCubeEuclideanHsEnergy euclideanHsEnergy
   rw [centeredCubeEuclideanHsProductMeasure_eq_smul_map]
@@ -353,13 +353,13 @@ theorem centeredCubeEuclideanHsEnergy_eq_scale_mul_pullbackToUnit {d : ℕ}
     congrFun hT z
   simp_rw [hT_apply, centeredCubeEuclideanHsIntegrand_dilation]
   have hk_top :
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.1)) ≠ ∞ :=
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.val)) ≠ ∞ :=
     centeredCubeScale_rpow_ne_top m _
   rw [lintegral_const_mul'
-    ((ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.1))) _
+    ((ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.val))) _
     hk_top]
   change ENNReal.ofReal ((centeredCubeScale m) ^ d) *
-      ((ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.1)) *
+      ((ENNReal.ofReal (centeredCubeScale m)) ^ (-((d : ℝ) + 2 * s.val)) *
         ∫⁻ z, euclideanHsIntegrand s F.pullbackToUnit z
           ∂euclideanHsProductMeasure d) = _
   rw [← mul_assoc, ENNReal.ofReal_pow (centeredCubeScale_pos m).le,
@@ -369,7 +369,7 @@ theorem centeredCubeEuclideanHsEnergy_eq_scale_mul_pullbackToUnit {d : ℕ}
 theorem centeredCubeEuclideanHsESeminorm_eq_scale_mul_pullbackToUnit {d : ℕ}
     {m : ℤ} (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) :
     centeredCubeEuclideanHsESeminorm s F =
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) *
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) *
         euclideanHsESeminorm s F.pullbackToUnit := by
   unfold centeredCubeEuclideanHsESeminorm euclideanHsESeminorm
   rw [centeredCubeEuclideanHsEnergy_eq_scale_mul_pullbackToUnit]
@@ -386,7 +386,7 @@ theorem memCenteredCubeEuclideanHs_iff_pullbackToUnit {d : ℕ} {m : ℤ}
   rw [memCenteredCubeEuclideanHs_iff_energy_lt_top,
     memEuclideanHs_iff_energy_lt_top,
     centeredCubeEuclideanHsEnergy_eq_scale_mul_pullbackToUnit]
-  let c : ℝ≥0∞ := (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.1)
+  let c : ℝ≥0∞ := (ENNReal.ofReal (centeredCubeScale m)) ^ (-2 * s.val)
   have hc_pos : 0 < c := ENNReal.rpow_pos
     (ENNReal.ofReal_pos.mpr (centeredCubeScale_pos m)) ENNReal.ofReal_ne_top
   have hc_top : c < ∞ := by

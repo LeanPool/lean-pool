@@ -133,7 +133,7 @@ theorem exists_injective_of_isLinearlyCompact (h : IsLinearlyCompact R R) {A : �
     (hlt : ∀ n, A (n + 1) < A n) : ∃ f : (ℕ → Bool) → R, Function.Injective f := by
   classical
   have hA : Antitone A := antitone_nat_of_succ_le fun n => (hlt n).le
-  choose a ha hna using fun n => IsConcreteLE.exists_of_lt (hlt n)
+  choose a ha hna using fun n => exists_mem_notMem_of_lt (hlt n)
   refine exists_injective_of_chain_solvable hna fun b => ?_
   refine h.system (ι := ℕ) A (fun n => congruenceCentre a b n) fun s => ?_
   refine ⟨congruenceCentre a b (s.sup id), fun i hi => ?_⟩
@@ -144,7 +144,7 @@ theorem exists_injective_of_congruenceSolvable (h : CongruenceSolvable R) {A : �
     (hlt : ∀ n, A (n + 1) < A n) : ∃ f : (ℕ → Bool) → R, Function.Injective f := by
   classical
   have hA : Antitone A := antitone_nat_of_succ_le fun n => (hlt n).le
-  choose a ha hna using fun n => IsConcreteLE.exists_of_lt (hlt n)
+  choose a ha hna using fun n => exists_mem_notMem_of_lt (hlt n)
   refine exists_injective_of_chain_solvable hna fun b => ?_
   have hpair : ∀ i j : ULift.{u} ℕ, ∃ x : R,
       x - congruenceCentre a b i.down ∈ A i.down ∧

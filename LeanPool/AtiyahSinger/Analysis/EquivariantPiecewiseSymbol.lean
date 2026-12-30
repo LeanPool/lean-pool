@@ -238,7 +238,7 @@ private theorem exists_equivariant_smooth_symbol_triple_on_open
         (original.pullback j (cotangentOpenInclusion_smul 𝓘(ℝ, VG) U heq)
           (isProperMap_cotangentOpenInclusion U hclosed)).kZeroClass = b.kZeroClass := by
   intro _ _ _ _ pM j a ha hControl _
-  let ι : C(U, M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let ι : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p := cotangentProjection (n := n) (M := U)
   have hj := cotangentOpenInclusion_smul (n := n) 𝓘(ℝ, VG) U heq
   have hjproper := isProperMap_cotangentOpenInclusion (n := n) U hclosed

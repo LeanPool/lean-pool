@@ -26,7 +26,7 @@ open scoped SchwartzMap
 
 theorem jointUnitCutoffTest_zero_other (a b x : EuclideanSpace ℝ (Fin 3))
     (hab : 5 ≤ dist a b) (hx : x ∈ closedBall a 1) :
-    (jointUnitCutoffTest b).1 x = 0 := by
+    (jointUnitCutoffTest b).val x = 0 := by
   apply (jointUnitBump b).zero_of_le_dist
   change 2 ≤ dist x b
   have hax : dist a x ≤ 1 := by simpa only [mem_closedBall, dist_comm] using hx
@@ -35,7 +35,7 @@ theorem jointUnitCutoffTest_zero_other (a b x : EuclideanSpace ℝ (Fin 3))
 theorem jointUnitCutoffTest_sum_eq_one (c : Fin 2 → EuclideanSpace ℝ (Fin 3))
     (hc : 5 ≤ dist (c 0) (c 1)) (x : EuclideanSpace ℝ (Fin 3))
     (hx : x ∈ closedBall (c 0) 1 ∪ closedBall (c 1) 1) :
-    (∑ i : Fin 2, ((jointUnitCutoffTest (c i)).1 x : ℂ)) = 1 := by
+    (∑ i : Fin 2, ((jointUnitCutoffTest (c i)).val x : ℂ)) = 1 := by
   rw [Fin.sum_univ_two]
   rcases hx with hx | hx
   · rw [jointUnitCutoffTest_eq_one _ _ hx, jointUnitCutoffTest_zero_other _ _ _ hc hx]
@@ -47,7 +47,7 @@ theorem jointUnitCutoffTest_sum_eq_one (c : Fin 2 → EuclideanSpace ℝ (Fin 3)
 theorem jointUnitCutoffTest_nonzero_locates (c : Fin 2 → EuclideanSpace ℝ (Fin 3))
     (hc : 5 ≤ dist (c 0) (c 1)) (x : EuclideanSpace ℝ (Fin 3))
     (hx : x ∈ closedBall (c 0) 1 ∪ closedBall (c 1) 1)
-    (i : Fin 2) (hi : (jointUnitCutoffTest (c i)).1 x ≠ 0) :
+    (i : Fin 2) (hi : (jointUnitCutoffTest (c i)).val x ≠ 0) :
     x ∈ closedBall (c i) 1 := by
   fin_cases i
   · rcases hx with hx | hx
@@ -75,20 +75,20 @@ theorem jointLocalKernel_four_patches_eq (c : Fin 2 → EuclideanSpace ℝ (Fin 
   simp only [cutOffJointLocalKernel_apply, jointSmoothCutoff_apply]
   calc
     _ = ∑ i : Fin 2, ∑ j : Fin 2,
-        (((jointUnitCutoffTest (c i)).1 x.fst : ℂ) *
-          ((jointUnitCutoffTest (c j)).1 x.snd : ℂ)) * F x := by
+        (((jointUnitCutoffTest (c i)).val x.fst : ℂ) *
+          ((jointUnitCutoffTest (c j)).val x.snd : ℂ)) * F x := by
       apply Finset.sum_congr rfl
       intro i hi
       apply Finset.sum_congr rfl
       intro j hj
-      by_cases hi0 : (jointUnitCutoffTest (c i)).1 x.fst = 0
+      by_cases hi0 : (jointUnitCutoffTest (c i)).val x.fst = 0
       · simp only [hi0, Complex.ofReal_zero, zero_mul]
-      by_cases hj0 : (jointUnitCutoffTest (c j)).1 x.snd = 0
+      by_cases hj0 : (jointUnitCutoffTest (c j)).val x.snd = 0
       · simp only [hj0, Complex.ofReal_zero, mul_zero, zero_mul]
       rw [hF i j x (jointUnitCutoffTest_nonzero_locates c hc x.fst hx i hi0)
         (jointUnitCutoffTest_nonzero_locates c hc x.snd hy j hj0)]
-    _ = ((∑ i : Fin 2, ((jointUnitCutoffTest (c i)).1 x.fst : ℂ)) *
-        (∑ j : Fin 2, ((jointUnitCutoffTest (c j)).1 x.snd : ℂ))) * F x := by
+    _ = ((∑ i : Fin 2, ((jointUnitCutoffTest (c i)).val x.fst : ℂ)) *
+        (∑ j : Fin 2, ((jointUnitCutoffTest (c j)).val x.snd : ℂ))) * F x := by
       rw [Fintype.sum_mul_sum]
       simp only [Finset.sum_mul]
     _ = F x := by rw [jointUnitCutoffTest_sum_eq_one c hc _ hx,

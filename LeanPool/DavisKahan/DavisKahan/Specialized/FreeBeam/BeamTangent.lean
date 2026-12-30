@@ -81,7 +81,7 @@ theorem beamRitzCompression_isSelfAdjoint (ε : ℝ) :
       ⟪beamTrial.starProjection u, (z : BeamL2)⟫_ℂ = ⟪u, (z : BeamL2)⟫_ℂ := by
     intro u z
     rw [Submodule.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.2 z.2]
+      Submodule.starProjection_eq_self_iff.2 z.property]
   have hx : ⟪(beamRitzCompression ε x : beamTrial), y⟫_ℂ
       = ⟪beamResidual ε x, (y : BeamL2)⟫_ℂ := by
     rw [Submodule.coe_inner, beamRitzCompression_coe, hproj]
@@ -107,19 +107,19 @@ noncomputable def beamTrialBlock (ε : ℝ) : BoundedCompressionTrialBlock
   operator_apply x := by
     rw [beamRitzCompression_coe]
     congr 1
-    have hker : beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.2⟩ = 0 :=
-      beamOperator_apply_trial x.2 _
+    have hker : beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.property⟩ = 0 :=
+      beamOperator_apply_trial x.property _
     change beamResidual ε x = _
-    rw [show (beamPerturbed ε) ⟨(x : BeamL2), beamTrial_le_domain x.2⟩
-        = beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.2⟩
+    rw [show (beamPerturbed ε) ⟨(x : BeamL2), beamTrial_le_domain x.property⟩
+        = beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.property⟩
           + beamPerturbation ε (x : BeamL2) from rfl, hker, zero_add]
     rfl
   residual := beamResidual ε - beamTrialIncl ∘L beamRitzCompression ε
   residual_apply x := by
-    have hker : beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.2⟩ = 0 :=
-      beamOperator_apply_trial x.2 _
-    rw [show (beamPerturbed ε) ⟨(x : BeamL2), beamTrial_le_domain x.2⟩
-        = beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.2⟩
+    have hker : beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.property⟩ = 0 :=
+      beamOperator_apply_trial x.property _
+    rw [show (beamPerturbed ε) ⟨(x : BeamL2), beamTrial_le_domain x.property⟩
+        = beamOperator ⟨(x : BeamL2), beamTrial_le_domain x.property⟩
           + beamPerturbation ε (x : BeamL2) from rfl, hker, zero_add]
     rfl
 
@@ -145,7 +145,7 @@ theorem beamTrialBlock_compression_form_le (ε : ℝ) (hε : 0 ≤ ε) (z : beam
     rw [Submodule.coe_inner]
     change ⟪beamTrial.starProjection (beamResidual ε z), (z : BeamL2)⟫_ℂ = _
     rw [Submodule.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.2 z.2]
+      Submodule.starProjection_eq_self_iff.2 z.property]
   rw [hz]
   exact beamRitz_form_le ε hε z
 
@@ -386,7 +386,7 @@ energy and the perturbation's symbol is `ε t ≥ 0`. -/
 theorem beamPerturbed_form_nonneg (ε : ℝ) (hε : 0 ≤ ε)
     (x : (beamPerturbed ε).domain) :
     0 ≤ (⟪(beamPerturbed ε) x, (x : BeamL2)⟫_ℂ).re := by
-  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.property
   have hsplit : (beamPerturbed ε) x
       = beamOperator ⟨(x : BeamL2), hxdom⟩ + beamPerturbation ε (x : BeamL2) :=
     rfl
@@ -612,9 +612,9 @@ noncomputable def beamColumnBlock (ε : ℝ) (v : BeamL2) (hv : v ∈ beamTrial)
       rfl
     exact h1.smul h2
   operator_apply := fun x => by
-    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 x.2
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 x.property
     have hxv : (x : BeamL2) = c • v := hc.symm
-    have hmem : (x : BeamL2) ∈ beamTrial := span_singleton_le_beamTrial hv x.2
+    have hmem : (x : BeamL2) ∈ beamTrial := span_singleton_le_beamTrial hv x.property
     change ((a : ℝ) : ℂ) • (x : BeamL2) = _
     rw [beamPerturbed_apply_of_mem_beamTrial ε hmem,
       Submodule.starProjection_unit_singleton ℂ hvnorm, hxv, map_smul,
@@ -622,7 +622,7 @@ noncomputable def beamColumnBlock (ε : ℝ) (v : BeamL2) (hv : v ∈ beamTrial)
     module
   residual := beamPerturbation ε ∘L (ℂ ∙ v).subtypeL - ((a : ℝ) : ℂ) • (ℂ ∙ v).subtypeL
   residual_apply := fun x => by
-    have hmem : (x : BeamL2) ∈ beamTrial := span_singleton_le_beamTrial hv x.2
+    have hmem : (x : BeamL2) ∈ beamTrial := span_singleton_le_beamTrial hv x.property
     change beamPerturbation ε (x : BeamL2) - ((a : ℝ) : ℂ) • (x : BeamL2) = _
     rw [beamPerturbed_apply_of_mem_beamTrial ε hmem]
     rfl
@@ -648,7 +648,7 @@ theorem norm_beamColumnBlock_residual_le (ε : ℝ) (v : BeamL2) (hv : v ∈ bea
   · unfold orthogonalResidualColumnNorm
     positivity
   · intro x
-    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 x.2
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 x.property
     have hxv : (x : BeamL2) = c • v := hc.symm
     have hres : (beamColumnBlock ε v hv hvnorm a hform).residual x
         = c • (beamPerturbation ε v - ((a : ℝ) : ℂ) • v) := by

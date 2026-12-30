@@ -135,7 +135,7 @@ theorem measurable_meshOscillationCell_closureDirichlet_cutoffSample [NeZero d]
       (originCube d (K : ℤ)) (hL8 omega) k).mono_set hsub)
     (fun omega k => (integrableOn_openCubeSet_coord_sq_of_memLp_eight
       (originCube d (K : ℤ)) (hL8 omega) k).mono_set hsub)
-  exact hbase.comp measurable_subtype_coe
+  exact hbase.comp measurable_subtypeVal
 
 /-- **The flux leg's oscillation cell is measurable on the cutoff-sample
 carrier.**

@@ -184,7 +184,8 @@ theorem memLp_withDensityRoot_smul_iff
     MemLp (fun x ↦ withDensityRoot w p x • f x)
         (ENNReal.ofReal p) μ ↔
       MemLp f (ENNReal.ofReal p) (μ.withDensity w) := by
-  rw [memLp_iff, memLp_iff, eLpNorm_withDensityRoot_smul hw hw_top hp f]
+  simp only [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp),
+    eLpNorm_withDensityRoot_smul hw hw_top hp f]
 
 /-- Rescaling a representative of an `Lᵖ ν` class by the density root gives
 an `Lᵖ μ` function when `ν = μ.withDensity w`. -/

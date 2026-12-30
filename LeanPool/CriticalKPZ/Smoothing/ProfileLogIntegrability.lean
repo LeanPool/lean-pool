@@ -38,16 +38,16 @@ theorem memLp_log_profileP2Fun_of_bounded_terminal (β : ℝ) (a b : ℕ)
     MemLp (fun ω => Real.log (profileP2Fun β a b ν f ω)) 2 disorderLaw := by
   classical
   let Starts := {w // w ∈ A}
-  let start : Starts → Site := fun w => w.1
+  let start : Starts → Site := fun w => w.val
   let coeff : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   have hνpos : ∃ w ∈ A, 0 < ν w := by
     have hsum : 0 < ∑ w ∈ A, ν w := by rw [hν1]; norm_num
     exact (Finset.sum_pos_iff_of_nonneg (fun w hw => hν0 w)).mp hsum
   have hcoeff0 : ∀ p, 0 ≤ coeff p := by
     intro p
     dsimp [coeff]
-    exact mul_nonneg (hν0 p.1.1) (by positivity)
+    exact mul_nonneg (hν0 p.1.val) (by positivity)
   have hcoeffpos : ∃ p, 0 < coeff p := by
     obtain ⟨w, hwA, hw⟩ := hνpos
     refine ⟨(⟨w, hwA⟩, fun _ => 0), ?_⟩

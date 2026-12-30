@@ -71,13 +71,13 @@ private theorem contMDiffOn_bundleMap_matrix {r q : ℕ}
   have hsum : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) ∞
       (fun y ↦ ∑ k : Fin r,
-        ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+        ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
           (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) k)
           ((f ⟨y, a y (e.symmL ℂ y (EuclideanSpace.single k 1))⟩).2))
       (e.baseSet ∩ f.baseSet) := by
     apply contMDiffOn_finsetSum
     intro k _
-    exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
       (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) k)).restrictScalars
         ℝ).contMDiff.comp_contMDiffOn (ha e f k)
   -- The finite basis identifies this sum with the same coordinate operator.
@@ -227,7 +227,7 @@ private theorem isSmoothBundleMap_of_open_cover {r q : ℕ}
         rfl)
     have hm := hactual.contMDiffAt
       (((e.open_baseSet.inter f.open_baseSet).preimage
-        continuous_subtype_val).mem_nhds (show (⟨x, hxO⟩ : O).val ∈
+        continuous_subtypeVal).mem_nhds (show (⟨x, hxO⟩ : O).val ∈
           e.baseSet ∩ f.baseSet from hx))
     exact (contMDiffAt_subtype_iff (U := O) (x := ⟨x, hxO⟩)).mp hm
   rcases hcover x with hxU | hxW
@@ -316,6 +316,38 @@ private theorem exists_smoothHermitianMetric_transport {r q : ℕ}
   change h.pairing x ((e x).symm (e x v)) ((e x).symm (e x w)) = _
   rw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
+private theorem isSmoothBundleMap_postcomp_trivial {r q s : ℕ}
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+    {E : X → Type} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    (a : ∀ x, E x →ₗ[ℂ] EuclideanSpace ℂ (Fin q))
+    (ha : IsSmoothBundleMap (n := n) (r := r) (q := q) (E := E)
+      (F := Bundle.Trivial X (EuclideanSpace ℂ (Fin q))) a)
+    (L : EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin s)) :
+    IsSmoothBundleMap (n := n) (r := r) (q := s) (E := E)
+      (F := Bundle.Trivial X (EuclideanSpace ℂ (Fin s))) (fun x ↦ L.toLinearMap.comp (a x)) :=
+  isSmoothBundleMap_comp_nativeColumns (X := X) (E := E)
+    (F := Bundle.Trivial X (EuclideanSpace ℂ (Fin q)))
+    (G := Bundle.Trivial X (EuclideanSpace ℂ (Fin s))) a ha
+    (fun _ ↦ L.toLinearMap) (isSmoothBundleMap_trivial_constant (X := X) L)
+
+private theorem isSmoothBundleMap_congr_columns {r q : ℕ}
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+    {E F : X → Type}
+    [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin r)) E)]
+    [FiberBundle (EuclideanSpace ℂ (Fin r)) E] [VectorBundle ℂ (EuclideanSpace ℂ (Fin r)) E]
+    [∀ x, NormedAddCommGroup (F x)] [∀ x, NormedSpace ℂ (F x)]
+    [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin q)) F)]
+    [FiberBundle (EuclideanSpace ℂ (Fin q)) F]
+    {a b : ∀ x, E x →ₗ[ℂ] F x} (ha : IsSmoothBundleMap (n := n) (r := r) (q := q) a)
+    (h : ∀ x v, b x v = a x v) : IsSmoothBundleMap (n := n) (r := r) (q := q) b := by
+  intro e he f hf j
+  let := he
+  let := hf
+  exact (@ha e he f hf j).congr (fun y _ ↦ congrArg (fun v ↦ (f ⟨y, v⟩).2) (h y _))
+
 include hM hT hSC hBorel
 
 /-- Extend an exterior identity and retain the given local geometry in the same witnesses. -/
@@ -330,7 +362,7 @@ theorem exists_relative_excision_data
     (hc : IsSmoothBundleMap (n := n) (r := E.rank) (q := F.rank)
       (fun x ↦ (c x).toLinearMap)) :
     let V : Opens U := ⟨(Subtype.val : U → M) ⁻¹' Kᶜ,
-      hK.isClosed.isOpen_compl.preimage continuous_subtype_val⟩
+      hK.isClosed.isOpen_compl.preimage continuous_subtypeVal⟩
     let W : Opens M := ⟨Kᶜ, hK.isClosed.isOpen_compl⟩
     ∀ (τE : ∀ x : V, E.Fiber x.val ≃ₗ[ℂ] EuclideanSpace ℂ (Fin E.rank))
       (τF : ∀ x : V, F.Fiber x.val ≃ₗ[ℂ] EuclideanSpace ℂ (Fin E.rank)),
@@ -410,7 +442,7 @@ theorem exists_relative_excision_data
   choice. Unequal ranks are deliberately excluded, even if the exterior is empty. -/
   classical
   let V : Opens U := ⟨(Subtype.val : U → M) ⁻¹' Kᶜ,
-    hK.isClosed.isOpen_compl.preimage continuous_subtype_val⟩
+    hK.isClosed.isOpen_compl.preimage continuous_subtypeVal⟩
   let W : Opens M := ⟨Kᶜ, hK.isClosed.isOpen_compl⟩
   dsimp only
   intro τE τF hτE hτF hidentity
@@ -418,17 +450,9 @@ theorem exists_relative_excision_data
   let A : EuclideanSpace ℂ (Fin E.rank) ≃L[ℂ] EuclideanSpace ℂ (Fin F.rank) :=
     (LinearIsometryEquiv.piLpCongrLeft 2 ℂ ℂ (finCongr hEF)).toContinuousLinearEquiv
   let τF' (x : V) := (τF x).trans A.toLinearEquiv
-  have hτF' : IsSmoothBundleMap (n := n) (r := F.rank) (q := F.rank) (M := V)
-      (E := ((ContinuousMap.subtypeVal (V : Set U) : V → U) *ᵖ F.Fiber))
-      (F := Bundle.Trivial V (EuclideanSpace ℂ (Fin F.rank)))
-      (fun x ↦ (τF' x).toLinearMap) :=
-    isSmoothBundleMap_comp_nativeColumns (X := V)
-      (E := ((ContinuousMap.subtypeVal (V : Set U) : V → U) *ᵖ F.Fiber))
-      (F := Bundle.Trivial V (EuclideanSpace ℂ (Fin E.rank)))
-      (G := Bundle.Trivial V (EuclideanSpace ℂ (Fin F.rank)))
-      (fun x ↦ (τF x).toLinearMap) hτF
-      (fun _ ↦ A.toLinearMap)
-      (isSmoothBundleMap_trivial_constant (X := V) A.toContinuousLinearMap)
+  have hτF' := isSmoothBundleMap_postcomp_trivial (X := V)
+    (E := ((ContinuousMap.subtypeVal (V : Set U) : V → U) *ᵖ F.Fiber))
+    (fun x ↦ (τF x).toLinearMap) hτF A.toContinuousLinearMap
   obtain ⟨G, hG, eE, heE, σE, hσE, hσEeq⟩ :=
     exists_smoothBundle_extension_of_exterior_trivialization U K hK
       (hKL.trans hLU) E τE hτE
@@ -436,17 +460,9 @@ theorem exists_relative_excision_data
     exists_smoothBundle_extension_of_exterior_trivialization U K hK
       (hKL.trans hLU) F τF' hτF'
   let σF (x : W) := (σF' x).trans A.symm.toLinearEquiv
-  have hσF : IsSmoothBundleMap (n := n) (r := H.rank) (q := E.rank) (M := W)
-      (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
-      (F := Bundle.Trivial W (EuclideanSpace ℂ (Fin E.rank)))
-      (fun x ↦ (σF x).toLinearMap) :=
-    isSmoothBundleMap_comp_nativeColumns (X := W)
-      (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
-      (F := Bundle.Trivial W (EuclideanSpace ℂ (Fin F.rank)))
-      (G := Bundle.Trivial W (EuclideanSpace ℂ (Fin E.rank)))
-      (fun x ↦ (σF' x).toLinearMap) hσF'
-      (fun _ ↦ A.symm.toLinearMap)
-      (isSmoothBundleMap_trivial_constant (X := W) A.symm.toContinuousLinearMap)
+  have hσF := isSmoothBundleMap_postcomp_trivial (X := W)
+    (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
+    (fun x ↦ (σF' x).toLinearMap) hσF' A.symm.toContinuousLinearMap
   have hσFeq (x : V) (v : F.Fiber x.val) :
       σF ⟨x.val.val, x.property⟩ (eF x.val v) = τF x v := by
     dsimp only [σF, LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
@@ -479,72 +495,55 @@ theorem exists_relative_excision_data
     · dsimp only [d]
       rw [dite_eq_right hxU]
       rfl
-  have hdUsmooth : IsSmoothBundleMap (n := n) (r := G.rank) (q := H.rank) (M := U)
-      (E := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ G.Fiber))
-      (F := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ H.Fiber))
-      (fun x ↦ (d x.val).toLinearMap) := by
+  let inclU : C(U, M) := ContinuousMap.subtypeVal (U : Set M)
+  let inclW : C(W, M) := ContinuousMap.subtypeVal (W : Set M)
+  let hdUsmooth := by
     have ha := isSmoothBundleMap_comp_nativeColumns (X := U)
-      (E := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ G.Fiber))
+      (E := ((inclU : U → M) *ᵖ G.Fiber))
       (F := E.Fiber) (G := F.Fiber) (fun x ↦ (eE x).symm.toLinearMap)
       (IsSmoothBundleMap.symm (M := U) (E := E.Fiber)
-        (F := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ G.Fiber)) eE heE)
+        (F := ((inclU : U → M) *ᵖ G.Fiber)) eE heE)
       (fun x ↦ (c x).toLinearMap) hc
     have hb := isSmoothBundleMap_comp_nativeColumns (X := U)
-      (E := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ G.Fiber))
+      (E := ((inclU : U → M) *ᵖ G.Fiber))
       (F := F.Fiber)
-      (G := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ H.Fiber))
+      (G := ((inclU : U → M) *ᵖ H.Fiber))
       _ ha (fun x ↦ (eF x).toLinearMap) heF
-    intro e he f hf j
-    let := he
-    let := hf
-    exact (@hb e he f hf j).congr (fun y _ ↦ congrArg
-      (fun v ↦ (f ⟨y, v⟩).2) (hdU y _))
-  have hdWsmooth : IsSmoothBundleMap (n := n) (r := G.rank) (q := H.rank) (M := W)
-      (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ G.Fiber))
-      (F := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
-      (fun x ↦ (d x.val).toLinearMap) := by
+    exact isSmoothBundleMap_congr_columns (E := ((inclU : U → M) *ᵖ G.Fiber))
+      (F := ((inclU : U → M) *ᵖ H.Fiber)) hb (b := fun x ↦ (d x.val).toLinearMap) hdU
+  let hdWsmooth := by
     have ha := isSmoothBundleMap_comp_nativeColumns (X := W)
-      (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ G.Fiber))
+      (E := ((inclW : W → M) *ᵖ G.Fiber))
       (F := Bundle.Trivial W (EuclideanSpace ℂ (Fin E.rank)))
-      (G := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
+      (G := ((inclW : W → M) *ᵖ H.Fiber))
       (fun x ↦ (σE x).toLinearMap) hσE
       (fun x ↦ (σF x).symm.toLinearMap)
       (IsSmoothBundleMap.symm (M := W)
-        (E := ((ContinuousMap.subtypeVal (W : Set M) : W → M) *ᵖ H.Fiber))
+        (E := ((inclW : W → M) *ᵖ H.Fiber))
         (F := Bundle.Trivial W (EuclideanSpace ℂ (Fin E.rank))) σF hσF)
-    intro e he f hf j
-    let := he
-    let := hf
-    exact (@ha e he f hf j).congr (fun y _ ↦ congrArg
-      (fun v ↦ (f ⟨y, v⟩).2) (hdW y _))
+    exact isSmoothBundleMap_congr_columns (E := ((inclW : W → M) *ᵖ G.Fiber))
+      (F := ((inclW : W → M) *ᵖ H.Fiber)) ha (b := fun x ↦ (d x.val).toLinearMap) hdW
   have hdsmooth : IsSmoothBundleMap (n := n) (r := G.rank) (q := H.rank)
       (fun x ↦ (d x).toLinearMap) :=
-    isSmoothBundleMap_of_open_cover (E := G.Fiber) (F := H.Fiber) U W (fun x ↦ by
-      by_cases hx : x ∈ U
-      · exact Or.inl hx
-      · exact Or.inr (fun hxK ↦ hx (hLU (hKL hxK))))
+    isSmoothBundleMap_of_open_cover (E := G.Fiber) (F := H.Fiber) U W
+      (fun x ↦ (em (x ∈ U)).elim Or.inl (fun hx ↦ Or.inr (fun hxK ↦ hx (hLU (hKL hxK)))))
       (fun x ↦ (d x).toLinearMap) hdUsmooth hdWsmooth
   -- Restrict the original G and H atlases once along the same inclusion from U to M.
-  let inclU : C(U, M) := ContinuousMap.subtypeVal (U : Set M)
   let hGpullback : IsSmoothComplexBundle (n := n) (r := G.rank) (M := U)
       ((inclU : U → M) *ᵖ G.Fiber) :=
     isSmoothComplexBundle_pullback (n := n) (m := n) (M := M) (N := U)
-      G.Fiber inclU (contMDiff_subtype_val (U := U))
+      G.Fiber inclU (contMDiff_subtypeVal (U := U))
   let hHpullback : IsSmoothComplexBundle (n := n) (r := H.rank) (M := U)
       ((inclU : U → M) *ᵖ H.Fiber) :=
     isSmoothComplexBundle_pullback (n := n) (m := n) (M := M) (N := U)
-      H.Fiber inclU (contMDiff_subtype_val (U := U))
+      H.Fiber inclU (contMDiff_subtypeVal (U := U))
   -- Pass each same-atlas proof explicitly with the fixed source and target model ranks.
   obtain ⟨hGlocal, hGlocalEq⟩ :=
     exists_smoothHermitianMetric_transport (r := E.rank) (q := G.rank) (X := U)
-      (E := E.Fiber)
-      (F := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ G.Fiber))
-      (hSmoothF := hGpullback) h eE heE
+      (E := E.Fiber) (F := ((inclU : U → M) *ᵖ G.Fiber)) (hSmoothF := hGpullback) h eE heE
   obtain ⟨hHlocal, hHlocalEq⟩ :=
     exists_smoothHermitianMetric_transport (r := F.rank) (q := H.rank) (X := U)
-      (E := F.Fiber)
-      (F := ((ContinuousMap.subtypeVal (U : Set M) : U → M) *ᵖ H.Fiber))
-      (hSmoothF := hHpullback) k eF heF
+      (E := F.Fiber) (F := ((inclU : U → M) *ᵖ H.Fiber)) (hSmoothF := hHpullback) k eF heF
   obtain ⟨g, Og, hLOg, hOgU, hg⟩ :=
     exists_smoothHermitianMetric_extension G.Fiber U L hL hLU hGlocal
   obtain ⟨l, Ol, hLOl, hOlU, hl⟩ :=
@@ -564,16 +563,14 @@ theorem exists_relative_excision_data
         (fun v ↦ (σF ⟨x, hx⟩).symm (σE ⟨x, hx⟩ v)) := funext (hdW ⟨x, hx⟩)
     rw [heq]
     exact (σF ⟨x, hx⟩).symm.bijective.comp (σE ⟨x, hx⟩).bijective
-  · intro x hx
-    exact ⟨⟨hLOg hx, hLOl hx⟩, hLOμ hx⟩
-  · intro x hx
-    exact hOgU hx.1.1
+  · exact fun _ hx ↦ ⟨⟨hLOg hx, hLOl hx⟩, hLOμ hx⟩
+  · exact fun _ hx ↦ hOgU hx.1.1
   · intro x hx v w
     exact (hg x hx.1.1 _ _).trans (hGlocalEq x v w)
   · intro x hx v w
     exact (hl x hx.1.2 _ _).trans (hHlocalEq x v w)
   · have hOmeas : MeasurableSet ((Subtype.val : U → M) ⁻¹' (O : Set M)) :=
-      O.isOpen.measurableSet.preimage measurable_subtype_coe
+      O.isOpen.measurableSet.preimage measurable_subtypeVal
     have hsmall : ((Subtype.val : U → M) ⁻¹' (O : Set M)) ⊆
         ((Subtype.val : U → M) ⁻¹' (Oμ : Set M)) := fun _ hx ↦ hx.2
     have hrestrict := congrArg

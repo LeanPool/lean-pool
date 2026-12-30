@@ -120,15 +120,15 @@ private theorem exists_homotopic_dense {U : Set E} (ho : IsOpen U) (hne : Uᶜ.N
       ⟨(x : E), mem_ball_self (hr x)⟩
     refine ⟨c, ?_⟩
     have : IsOpen {y : U | dist c (y : E) < infDist (y : E) Uᶜ} :=
-      isOpen_lt (continuous_const.dist continuous_subtype_val)
-        ((continuous_infDist_pt _).comp continuous_subtype_val)
+      isOpen_lt (continuous_const.dist continuous_subtypeVal)
+        ((continuous_infDist_pt _).comp continuous_subtypeVal)
     exact (this.eventually_mem hc').mono fun _ hy => ⟨hc, hy⟩
   obtain ⟨g, hg⟩ := exists_continuous_forall_mem_convex_of_local_const hconv hloc
   have hgU (x) : g x ∈ U := ball_infDist_compl_subset (hg x).2
   let f : C(U, U) := ⟨fun x => ⟨g x, hgU x⟩, by fun_prop⟩
   refine ⟨f, linear_homotopic _ _ (fun x t => ?_), fun x => (hg x).1⟩
   exact ball_infDist_compl_subset ((convex_ball _ _)
-    (mem_ball_self (hr x)) (hg x).2 (sub_nonneg.mpr t.2.2) t.2.1 (sub_add_cancel _ _))
+    (mem_ball_self (hr x)) (hg x).2 (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel _ _))
 
 /-- The complement of countably many subspaces, each of infinite
 codimension (witnessed by continuous tests), is contractible if it is open. -/

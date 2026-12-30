@@ -65,17 +65,17 @@ theorem region_visit_homotopic_to_edge_paths
   obtain ⟨α, β, _, _, hαrange, hβrange, _, _, hhom⟩ :=
     region_path_homotopic_to_spokes (hK.1.2 r hr) (subset_univ _) (mem_univ u) (mem_univ v)
       hw huE hwE huw hvE' hwE' hvw hf hac hfa hfc hfr hleave henter P (fun _ => rfl)
-  have hhomS := hhom.map (⟨Subtype.val, continuous_subtype_val⟩ : C((univ : Set S), S))
-  change γ.Homotopic ((α.trans β.symm).map continuous_subtype_val) at hhomS
+  have hhomS := hhom.map (⟨Subtype.val, continuous_subtypeVal⟩ : C((univ : Set S), S))
+  change γ.Homotopic ((α.trans β.symm).map continuous_subtypeVal) at hhomS
   rw [Path.map_trans, ← Path.map_symm] at hhomS
-  have hα : (α.map continuous_subtype_val).Homotopic (q e u w h₁) := by
+  have hα : (α.map continuous_subtypeVal).Homotopic (q e u w h₁) := by
     obtain ⟨p, _, _⟩ := isLine_closure h₁.1 huw h₁.2.2.2
     apply GM11.IsSimplyConnectedSet.flat (GM11.IsLine.isSimplyConnected (L := closure e) ⟨p⟩)
     · intro t
       exact hαrange.subset (mem_range_self t)
     · intro t
       exact hq e u w h₁ (mem_range_self t)
-  have hβ : (β.map continuous_subtype_val).symm.Homotopic (q e' w v h₂) := by
+  have hβ : (β.map continuous_subtypeVal).symm.Homotopic (q e' w v h₂) := by
     obtain ⟨p, _, _⟩ := isLine_closure h₂.1 hvw.symm h₂.2.2.2
     apply GM11.IsSimplyConnectedSet.flat (GM11.IsLine.isSimplyConnected (L := closure e') ⟨p⟩)
     · intro t

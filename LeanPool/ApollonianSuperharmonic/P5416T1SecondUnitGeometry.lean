@@ -24,28 +24,28 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem P5416T1SecondUnitGeometry (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5416T1SecondUnitGeometry (K : DiamondParameter) (hk : 1 < K.val)
     (s : Fin 4) (z : GaussianInt) :
-    let d := ((P5352T2PlacementData K.1 1).2 s).1
-    let r := ((P5352T2PlacementData K.1 1).2 s).2.2
-    z ∈ FootprintVertices (DiamondTile K.1) →
+    let d := ((P5352T2PlacementData K.val 1).2 s).1
+    let r := ((P5352T2PlacementData K.val 1).2 s).2.2
+    z ∈ FootprintVertices (DiamondTile K.val) →
     z - d ∈ FootprintVertices (P5352T2Sources K hk 2).1 →
     (∀ y, y = z ∨ y = z + 1 ∨ y = z - 1 ∨
           y = z + ⟨0, 1⟩ ∨ y = z - ⟨0, 1⟩ →
-      y ∈ FootprintVertices (DiamondTile K.1) ∨
+      y ∈ FootprintVertices (DiamondTile K.val) ∨
         y - d ∈ FootprintVertices (P5352T2Sources K hk 2).1) →
-    z = ![⟨-(K.1 : Int), (K.1 : Int)⟩, ⟨0, 0⟩,
-      ⟨(K.1 : Int), (K.1 : Int)⟩, ⟨0, 2*(K.1 : Int)⟩] s ∧
-    (z - r ∈ FootprintVertices (DiamondTile K.1) ↔ s = 1 ∨ s = 3) := by
+    z = ![⟨-(K.val : Int), (K.val : Int)⟩, ⟨0, 0⟩,
+      ⟨(K.val : Int), (K.val : Int)⟩, ⟨0, 2*(K.val : Int)⟩] s ∧
+    (z - r ∈ FootprintVertices (DiamondTile K.val) ↔ s = 1 ∨ s = 3) := by
 -- BODY
   classical
-  let k : Int := K.1
+  let k : Int := K.val
   let C (p q : Int) : Prop :=
     0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
       -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
   let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
   have cmem (x : GaussianInt) :
-      x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im :=
+      x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im :=
     (P5352T2DomainRows K x).1
   have umem (x : GaussianInt) :
       x ∈ FootprintVertices (P5352T2Sources K hk 2).1 ↔ U x.re x.im := by
@@ -59,7 +59,7 @@ theorem P5416T1SecondUnitGeometry (K : DiamondParameter) (hk : 1 < K.1)
   intro hzA hzP hcov
   have center := (cmem z).mp hzA
   have unitCenter := (umem _).mp hzP
-  let d := ((P5352T2PlacementData K.1 1).2 s).1
+  let d := ((P5352T2PlacementData K.val 1).2 s).1
   have covered (p q : Int)
       (h : (⟨p,q⟩ : GaussianInt) = z ∨ ⟨p,q⟩ = z+1 ∨ ⟨p,q⟩ = z-1 ∨
         ⟨p,q⟩ = z+⟨0,1⟩ ∨ ⟨p,q⟩ = z-⟨0,1⟩) :

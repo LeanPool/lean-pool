@@ -89,10 +89,11 @@ theorem pow_direct_triangle_of_passageTime_bounds {n : ℕ} {ω : Config 1} {f :
     (pre : (latticeGraph 1).Walk (vtx 0 k) a) (left : (latticeGraph 1).Walk a b)
     (right : (latticeGraph 1).Walk b c) (post : (latticeGraph 1).Walk c (vtx n y))
     (hnear : PowNearTerminal n ω f k y ((pre.append (left.append right)).append post) h)
-    (hle₁ : μ.1 (point b - point a) ≤ (passageTime ω a b : ℝ) + E)
-    (hle₂ : μ.1 (point c - point b) ≤ (passageTime ω b c : ℝ) + E)
-    (hle₃ : (stripTime 0 n ω a c).toReal ≤ μ.1 (point c - point a) + E) :
-    μ.1 (point b - point a) + μ.1 (point c - point b) - μ.1 (point c - point a) ≤ 3 * E + h := by
+    (hle₁ : μ.val (point b - point a) ≤ (passageTime ω a b : ℝ) + E)
+    (hle₂ : μ.val (point c - point b) ≤ (passageTime ω b c : ℝ) + E)
+    (hle₃ : (stripTime 0 n ω a c).toReal ≤ μ.val (point c - point a) + E) :
+    μ.val (point b - point a) + μ.val (point c - point b) - μ.val (point c - point a) ≤ 3 * E +
+        h := by
   have h₁ : (passageTime ω a b : ℝ) ≤ walkCost ω left := by
     exact_mod_cast CurvatureVariance.Infra.FPP.passageTime_le_walkCost ω left
   have h₂ : (passageTime ω b c : ℝ) ≤ walkCost ω right := by
@@ -127,15 +128,15 @@ theorem pow_direct_triangle_of_passageTime_bounds_at_indices
     {n : ℕ} {ω : Config 1} {f : ℤ → ℝ} {a b : ℤ} {h E : ℝ} (μ : PtNorm 1)
     (γ : (latticeGraph 1).Walk (vtx 0 a) (vtx n b))
     (hnear : PowNearTerminal n ω f a b γ h) (i j k : ℕ) (hij : i ≤ j) (hjk : j ≤ k)
-    (hle₁ : μ.1 (point (γ.getVert j) - point (γ.getVert i)) ≤
+    (hle₁ : μ.val (point (γ.getVert j) - point (γ.getVert i)) ≤
       (passageTime ω (γ.getVert i) (γ.getVert j) : ℝ) + E)
-    (hle₂ : μ.1 (point (γ.getVert k) - point (γ.getVert j)) ≤
+    (hle₂ : μ.val (point (γ.getVert k) - point (γ.getVert j)) ≤
       (passageTime ω (γ.getVert j) (γ.getVert k) : ℝ) + E)
     (hle₃ : (stripTime 0 n ω (γ.getVert i) (γ.getVert k)).toReal ≤
-      μ.1 (point (γ.getVert k) - point (γ.getVert i)) + E) :
-    μ.1 (point (γ.getVert j) - point (γ.getVert i)) +
-      μ.1 (point (γ.getVert k) - point (γ.getVert j)) -
-      μ.1 (point (γ.getVert k) - point (γ.getVert i)) ≤ 3 * E + h := by
+      μ.val (point (γ.getVert k) - point (γ.getVert i)) + E) :
+    μ.val (point (γ.getVert j) - point (γ.getVert i)) +
+      μ.val (point (γ.getVert k) - point (γ.getVert j)) -
+      μ.val (point (γ.getVert k) - point (γ.getVert i)) ≤ 3 * E + h := by
   obtain ⟨pre, left, right, post, hcuts⟩ := pow_direct_exists_walk_cuts γ i j k hij hjk
   rw [← hcuts] at hnear
   exact pow_direct_triangle_of_passageTime_bounds μ pre left right post hnear hle₁ hle₂ hle₃

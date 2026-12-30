@@ -42,13 +42,13 @@ theorem mem_closure_sdiff_finite {T : Type} [TopologicalSpace T] {F W : Set T}
   rw [mem_closure_iff]
   intro O hO hvO
   by_contra hne
-  have hsub : ∀ z : Circle, (φ z).1 ∈ O → (φ z).1 ∈ W := fun z hz ↦ by
+  have hsub : ∀ z : Circle, (φ z).val ∈ O → (φ z).val ∈ W := fun z hz ↦ by
     by_contra hn
-    exact hne ⟨_, hz, (φ z).2, hn⟩
-  let V : Set Circle := {z | (φ z).1 ∈ O}
-  have hVo : IsOpen V := hO.preimage (continuous_subtype_val.comp φ.continuous)
+    exact hne ⟨_, hz, (φ z).property, hn⟩
+  let V : Set Circle := {z | (φ z).val ∈ O}
+  have hVo : IsOpen V := hO.preimage (continuous_subtypeVal.comp φ.continuous)
   have hVf : V.Finite := by
-    refine Set.Finite.of_finite_image (f := fun z ↦ (φ z).1) (hW.subset ?_) ?_
+    refine Set.Finite.of_finite_image (f := fun z ↦ (φ z).val) (hW.subset ?_) ?_
     · rintro _ ⟨z, hz, rfl⟩
       exact hsub z hz
     · exact fun a _ b _ h ↦ φ.injective (Subtype.ext h)
@@ -284,7 +284,7 @@ theorem vertex_step (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected)
     rw [(cap.isClosedEmbedding hS).closure_image_eq] at h
     obtain ⟨x, hx, hxe⟩ := h
     exact cap.isEmbedding.injective hxe ▸ hx
-  have hk : ∀ k : GM11.halfEdges D γ (cap.emb v₀), ∃ f c, cap.emb '' f = k.1.1 ∧
+  have hk : ∀ k : GM11.halfEdges D γ (cap.emb v₀), ∃ f c, cap.emb '' f = k.val.1 ∧
       Γ.IsSkEdgeIn f c ∧ v₀ ∈ tilde f := by
     rintro ⟨⟨E, b⟩, hE, hb⟩
     obtain ⟨f, hf, rfl⟩ := hD.edge_iff.mp hE
@@ -326,8 +326,8 @@ theorem vertex_step (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected)
         rw [hgg] at h₁
         rw [h₁.unique (hgc (next k))]
       have hrD := hsec.corners.region k
-      have hk₁ : (next k).1.1 ⊆ closure (ρ k) := hsec.corners.left k
-      have hk₂ : k.1.1 ⊆ closure (ρ k) := by
+      have hk₁ : (next k).val.1 ⊆ closure (ρ k) := hsec.corners.left k
+      have hk₂ : k.val.1 ⊆ closure (ρ k) := by
         obtain ⟨k', rfl⟩ := hsurj k
         exact hsec.corners.right k'
       rcases hD.region_cases hrD with hhat | ⟨c₀, hc₀, h₃₀, hsubr⟩
@@ -344,12 +344,12 @@ theorem vertex_step (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected)
           change connectedComponentIn (Γ.hatU cap)ᶜ w = ρ k
           rw [← hyr] at hwr ⊢
           exact (connectedComponentIn_eq hwr).symm
-        have hfr : ∀ j, j.1.1 ⊆ closure (ρ k) → cap.emb '' g j ⊆ frontier (rad.regionOf w) := by
+        have hfr : ∀ j, j.val.1 ⊆ closure (ρ k) → cap.emb '' g j ⊆ frontier (rad.regionOf w) := by
           intro j hj
           rw [hgi, hreg, (GM11.region_isOpen hrD).frontier_eq]
           intro x hx
           refine ⟨hj hx, fun hxr ↦ GM11.region_subset hrD hxr ?_⟩
-          exact D.closure_subset_U j.2.1 (subset_closure hx)
+          exact D.closure_subset_U j.property.1 (subset_closure hx)
         have hcl : cap.emb v₀ ∈ closure (rad.regionOf w) := by
           rw [hreg]
           refine closure_minimal ?_ isClosed_closure (image_closure_subset_closure_image
@@ -362,7 +362,7 @@ theorem vertex_step (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected)
       · have hC : IsClosed (cap.emb '' closure c₀) :=
           (cap.isClosedEmbedding hS).isClosedMap _ isClosed_closure
         have hcl : closure (ρ k) ⊆ cap.emb '' closure c₀ := closure_minimal hsubr hC
-        have hcell : ∀ j, j.1.1 ⊆ closure (ρ k) → cl j = c₀ := by
+        have hcell : ∀ j, j.val.1 ⊆ closure (ρ k) → cl j = c₀ := by
           intro j hj
           have hm := hgc j
           obtain ⟨x, hx⟩ := hm.mem.1

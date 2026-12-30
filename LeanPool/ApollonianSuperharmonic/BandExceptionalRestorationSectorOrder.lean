@@ -872,6 +872,112 @@ end RestorationSectorGeometry
 
 namespace RestorationSectorCertificate
 
+private theorem opposite_segment_cells (Q S C O : ProtoTile) (left : List GaussianInt)
+    (cut marked : GaussianInt)
+    (marked_incident : ∃ j : Fin 4, LatticeVertexIncidentCell marked j ∈ C.cells)
+    (cut_incident : O.cells.Nonempty → ∃ j : Fin 4, LatticeVertexIncidentCell cut j ∈ O.cells)
+    (interior : ∀ x ∈ left, x ≠ marked → x ≠ cut →
+      ∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ Q.cells ∧
+        LatticeVertexIncidentCell x (j + 2) ∈ S.cells) :
+    ∀ x ∈ left, O.cells.Nonempty ∨ x ≠ cut →
+      (∀ j : Fin 4, LatticeVertexIncidentCell x j ∉ C.cells) →
+      (∀ j : Fin 4, LatticeVertexIncidentCell x j ∉ O.cells) →
+      ∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ Q.cells ∧
+        LatticeVertexIncidentCell x (j + 2) ∈ S.cells := by
+  intro x hx guard hNoC hNoO
+  by_cases hp : x = marked
+  · subst x
+    obtain ⟨j, hj⟩ := marked_incident
+    exact (hNoC j hj).elim
+  by_cases ha : x = cut
+  · subst x
+    rcases guard with hOne | hne
+    · obtain ⟨j, hj⟩ := cut_incident hOne
+      exact (hNoO j hj).elim
+    · exact (hne rfl).elim
+  · exact interior x hx hp ha
+
+private theorem segment_cell_owners (Q S C O : ProtoTile) (left : List GaussianInt)
+    (cut marked : GaussianInt)
+    (marked_cover : ∀ j : Fin 4, LatticeVertexIncidentCell marked j ∈ Q.cells ∨
+      LatticeVertexIncidentCell marked j ∈ S.cells ∨ LatticeVertexIncidentCell marked j ∈ C.cells)
+    (cut_cover : O.cells.Nonempty → ∀ j : Fin 4, LatticeVertexIncidentCell cut j ∈ Q.cells ∨
+      LatticeVertexIncidentCell cut j ∈ S.cells ∨ LatticeVertexIncidentCell cut j ∈ O.cells)
+    (interior : ∀ x ∈ left, x ≠ marked → x ≠ cut → ∀ j : Fin 4,
+      LatticeVertexIncidentCell x j ∈ Q.cells ∨ LatticeVertexIncidentCell x j ∈ S.cells) :
+    ∀ x ∈ left, O.cells.Nonempty ∨ x ≠ cut → ∀ j : Fin 4,
+      LatticeVertexIncidentCell x j ∈ Q.cells ∨ LatticeVertexIncidentCell x j ∈ S.cells ∨
+        (x = marked ∧ LatticeVertexIncidentCell x j ∈ C.cells) ∨
+        (x = cut ∧ LatticeVertexIncidentCell x j ∈ O.cells) := by
+  intro x hx guard j
+  by_cases hp : x = marked
+  · subst x
+    rcases marked_cover j with hQ | hS | hC
+    · exact Or.inl hQ
+    · exact Or.inr (Or.inl hS)
+    · exact Or.inr (Or.inr (Or.inl ⟨rfl, hC⟩))
+  by_cases ha : x = cut
+  · subst x
+    rcases guard with hOne | hne
+    · rcases cut_cover hOne j with hQ | hS | hO
+      · exact Or.inl hQ
+      · exact Or.inr (Or.inl hS)
+      · exact Or.inr (Or.inr (Or.inr ⟨rfl, hO⟩))
+    · exact (hne rfl).elim
+  · rcases interior x hx hp ha j with hQ | hS
+    · exact Or.inl hQ
+    · exact Or.inr (Or.inl hS)
+
+private theorem segment_companion_cells (Q S C O : ProtoTile) (left : List GaussianInt)
+    (cut marked : GaussianInt) (hQC : Disjoint Q.cells C.cells) (hSC : Disjoint S.cells C.cells)
+    (marked_incident : ∃ j : Fin 4, LatticeVertexIncidentCell marked j ∈ C.cells)
+    (cut_absent : O.cells.Nonempty → ∀ j : Fin 4, LatticeVertexIncidentCell cut j ∉ C.cells)
+    (interior : ∀ x ∈ left, x ≠ marked → x ≠ cut → ∀ j : Fin 4,
+      LatticeVertexIncidentCell x j ∈ Q.cells ∨ LatticeVertexIncidentCell x j ∈ S.cells) :
+    ∀ x ∈ left, O.cells.Nonempty ∨ x ≠ cut →
+      ((∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ C.cells) ↔ x = marked) := by
+  intro x hx guard
+  constructor
+  · rintro ⟨j, hc⟩
+    by_contra hp
+    by_cases ha : x = cut
+    · subst x
+      rcases guard with hOne | hne
+      · exact cut_absent hOne j hc
+      · exact hne rfl
+    · rcases interior x hx hp ha j with hq | hs
+      · exact Finset.disjoint_left.mp hQC hq hc
+      · exact Finset.disjoint_left.mp hSC hs hc
+  · rintro rfl
+    exact marked_incident
+
+private theorem segment_precursor_cells (Q S O : ProtoTile) (left : List GaussianInt)
+    (cut : GaussianInt) (hQne : Q.cells.Nonempty) (hSne : S.cells.Nonempty)
+    (hQS : Disjoint Q.cells S.cells) (hQO : O.cells.Nonempty → Disjoint Q.cells O.cells)
+    (footprint_incident : ∀ U : ProtoTile, U.cells.Nonempty →
+      ∀ x ∈ FootprintVertices U, ∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ U.cells)
+    (vertices : ∀ x ∈ left, x ∈ FootprintVertices Q ∧ x ∈ FootprintVertices S)
+    (unique : ∀ x, (x ∈ BoundaryFootprintVertices Q ∧ x ∈ BoundaryFootprintVertices S ∧
+      x ∈ BoundaryFootprintVertices O) ↔ x = cut)
+    (cut_incident : O.cells.Nonempty → ∃ j : Fin 4, LatticeVertexIncidentCell cut j ∈ O.cells) :
+    O.cells.Nonempty → ∀ x ∈ left,
+      (∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ O.cells) ↔ x = cut := by
+  intro hOne x hx
+  constructor
+  · intro hOinc
+    obtain ⟨xQ, xS⟩ := vertices x hx
+    obtain ⟨j, hj⟩ := footprint_incident Q hQne x xQ
+    obtain ⟨k, hk⟩ := footprint_incident S hSne x xS
+    have hbQ := P3161T2IncidentBoundary Q x ⟨j, hj⟩
+      ⟨k, fun hq => Finset.disjoint_left.mp hQS hq hk⟩
+    have hbS := P3161T2IncidentBoundary S x ⟨k, hk⟩
+      ⟨j, fun hs => Finset.disjoint_left.mp hQS hj hs⟩
+    have hbO := P3161T2IncidentBoundary O x hOinc
+      ⟨j, fun ho => Finset.disjoint_left.mp (hQO hOne) hj ho⟩
+    exact (unique x).mp ⟨hbQ, hbS, hbO⟩
+  · rintro rfl
+    exact cut_incident hOne
+
 private theorem sectorOrderCertificate :
     (by
       classical
@@ -991,146 +1097,22 @@ private theorem sectorOrderCertificate :
       rightInternal middleRestored middleWalkEdge
   let seg := cert.exceptionalSegments
   refine {
-    left_opposite := by
-      intro x hx guard hNoC hNoO
-      by_cases hp : x = p1
-      · subst x
-        exact (hNoC hmark1C.choose hmark1C.choose_spec).elim
-      by_cases ha : x = seg.a
-      · subst x
-        rcases guard with hOne | hne
-        · exact (hNoO (cutData hOne).2.1.choose
-            (cutData hOne).2.1.choose_spec).elim
-        · exact (hne rfl).elim
-      · exact (leftInternal x hx hp ha).2
-    right_opposite := by
-      intro x hx guard hNoD hNoO
-      by_cases hp : x = p2
-      · subst x
-        exact (hNoD hmark2D.choose hmark2D.choose_spec).elim
-      by_cases hb : x = seg.b
-      · subst x
-        rcases guard with hOne | hne
-        · exact (hNoO (cutDataR hOne).2.1.choose
-            (cutDataR hOne).2.1.choose_spec).elim
-        · exact (hne rfl).elim
-      · exact (rightInternal x hx hb hp).2
-    left_owners := by
-      intro x hx guard j
-      by_cases hp : x = p1
-      · subst x
-        rcases hmark1cover j with hQcell | hScell | hCcell
-        · exact Or.inl hQcell
-        · exact Or.inr (Or.inl hScell)
-        · exact Or.inr (Or.inr (Or.inl ⟨rfl, hCcell⟩))
-      by_cases ha : x = seg.a
-      · subst x
-        rcases guard with hOne | hne
-        · rcases (cutData hOne).1 j with hQcell | hScell | hOcell
-          · exact Or.inl hQcell
-          · exact Or.inr (Or.inl hScell)
-          · exact Or.inr (Or.inr (Or.inr ⟨rfl, hOcell⟩))
-        · exact (hne rfl).elim
-      · rcases (leftInternal x hx hp ha).1 j with hQcell | hScell
-        · exact Or.inl hQcell
-        · exact Or.inr (Or.inl hScell)
-    right_owners := by
-      intro x hx guard j
-      by_cases hp : x = p2
-      · subst x
-        rcases hmark2cover j with hRcell | hVcell | hDcell
-        · exact Or.inl hRcell
-        · exact Or.inr (Or.inl hVcell)
-        · exact Or.inr (Or.inr (Or.inl ⟨rfl, hDcell⟩))
-      by_cases hb : x = seg.b
-      · subst x
-        rcases guard with hOne | hne
-        · rcases (cutDataR hOne).1 j with hRcell | hVcell | hOcell
-          · exact Or.inl hRcell
-          · exact Or.inr (Or.inl hVcell)
-          · exact Or.inr (Or.inr (Or.inr ⟨rfl, hOcell⟩))
-        · exact (hne rfl).elim
-      · rcases (rightInternal x hx hb hp).1 j with hRcell | hVcell
-        · exact Or.inl hRcell
-        · exact Or.inr (Or.inl hVcell)
-    left_companion := by
-      intro x hx guard
-      constructor
-      · rintro ⟨j, hc⟩
-        by_contra hp
-        by_cases ha : x = seg.a
-        · subst x
-          rcases guard with hOne | hne
-          · exact cutNoC hOne j hc
-          · exact hne rfl
-        · rcases (leftInternal x hx hp ha).1 j with hq | hs
-          · exact Finset.disjoint_left.mp hQC hq hc
-          · exact Finset.disjoint_left.mp hSC hs hc
-      · intro hp
-        subst x
-        exact hmark1C
-    right_companion := by
-      intro x hx guard
-      constructor
-      · rintro ⟨j, hd⟩
-        by_contra hp
-        by_cases hb : x = seg.b
-        · subst x
-          rcases guard with hOne | hne
-          · exact cutNoD hOne j hd
-          · exact hne rfl
-        · rcases (rightInternal x hx hb hp).1 j with hr | hv
-          · exact Finset.disjoint_left.mp hRD hr hd
-          · exact Finset.disjoint_left.mp hVD hv hd
-      · intro hp
-        subst x
-        exact hmark2D
-    positive_left_precursor := by
-      intro hOne x hx
-      constructor
-      · intro hOinc
-        have hQS := seg.left_vertices x hx
-        have hQinc := footprint_incident Q hQne x hQS.1
-        have hSinc := footprint_incident S hSne x hQS.2
-        have hQmissS : ∃ j, LatticeVertexIncidentCell x j ∉ Q.cells :=
-          ⟨hSinc.choose, fun hq =>
-            Finset.disjoint_left.mp hQSC hq hSinc.choose_spec⟩
-        have hSmissQ : ∃ j, LatticeVertexIncidentCell x j ∉ S.cells :=
-          ⟨hQinc.choose, fun hs =>
-            Finset.disjoint_left.mp hQSC hQinc.choose_spec hs⟩
-        have hbQ := P3161T2IncidentBoundary Q x hQinc hQmissS
-        have hbS := P3161T2IncidentBoundary S x hSinc hSmissQ
-        have hOmissO : ∃ j, LatticeVertexIncidentCell x j ∉ O.cells :=
-          ⟨hQinc.choose, fun ho =>
-            Finset.disjoint_left.mp (hQO hOne) hQinc.choose_spec ho⟩
-        have hbO := P3161T2IncidentBoundary O x hOinc hOmissO
-        exact (seg.first_cut_unique x).mp ⟨hbQ, hbS, hbO⟩
-      · intro hxa
-        subst x
-        exact (cutData hOne).2.1
-    positive_right_precursor := by
-      intro hOne x hx
-      constructor
-      · intro hOinc
-        have hRV := seg.right_vertices x hx
-        have hRinc := footprint_incident R hRne x hRV.1
-        have hVinc := footprint_incident V hVne x hRV.2
-        have hRmissV : ∃ j, LatticeVertexIncidentCell x j ∉ R.cells :=
-          ⟨hVinc.choose, fun hr =>
-            Finset.disjoint_left.mp hRVD hr hVinc.choose_spec⟩
-        have hVmissR : ∃ j, LatticeVertexIncidentCell x j ∉ V.cells :=
-          ⟨hRinc.choose, fun hv =>
-            Finset.disjoint_left.mp hRVD hRinc.choose_spec hv⟩
-        have hbR := P3161T2IncidentBoundary R x hRinc hRmissV
-        have hbV := P3161T2IncidentBoundary V x hVinc hVmissR
-        have hOmissO : ∃ j, LatticeVertexIncidentCell x j ∉ O.cells :=
-          ⟨hRinc.choose, fun ho =>
-            Finset.disjoint_left.mp (hRO hOne) hRinc.choose_spec ho⟩
-        have hbO := P3161T2IncidentBoundary O x hOinc hOmissO
-        exact (seg.second_cut_unique x).mp ⟨hbR, hbV, hbO⟩
-      · intro hxb
-        subst x
-        exact (cutDataR hOne).2.1
+    left_opposite := opposite_segment_cells Q S C O seg.left seg.a p1 hmark1C
+      (fun h => (cutData h).2.1) (fun x hx hp ha => (leftInternal x hx hp ha).2)
+    right_opposite := opposite_segment_cells R V D O seg.right seg.b p2 hmark2D
+      (fun h => (cutDataR h).2.1) (fun x hx hp hb => (rightInternal x hx hb hp).2)
+    left_owners := segment_cell_owners Q S C O seg.left seg.a p1 hmark1cover
+      (fun h => (cutData h).1) (fun x hx hp ha => (leftInternal x hx hp ha).1)
+    right_owners := segment_cell_owners R V D O seg.right seg.b p2 hmark2cover
+      (fun h => (cutDataR h).1) (fun x hx hp hb => (rightInternal x hx hb hp).1)
+    left_companion := segment_companion_cells Q S C O seg.left seg.a p1 hQC hSC hmark1C cutNoC
+      (fun x hx hp ha => (leftInternal x hx hp ha).1)
+    right_companion := segment_companion_cells R V D O seg.right seg.b p2 hRD hVD hmark2D cutNoD
+      (fun x hx hp hb => (rightInternal x hx hb hp).1)
+    positive_left_precursor := segment_precursor_cells Q S O seg.left seg.a hQne hSne hQSC hQO
+      footprint_incident seg.left_vertices seg.first_cut_unique (fun h => (cutData h).2.1)
+    positive_right_precursor := segment_precursor_cells R V O seg.right seg.b hRne hVne hRVD hRO
+      footprint_incident seg.right_vertices seg.second_cut_unique (fun h => (cutDataR h).2.1)
     positive_cut_separation := cuts_ne_marked
     positive_first_cut_no_companion := fun h j => cutNoC h j
     positive_second_cut_no_companion := fun h j => cutNoD h j

@@ -54,7 +54,7 @@ private theorem finiteProduct_transpose {I J E : Type*} [Fintype I] [Fintype J]
 
 /-- The elapsed time of interval j, written as the distance between its endpoints. -/
 noncomputable def brownianClockGap {n : ℕ} (clock : Fin (n + 1) → ℝ≥0) (j : Fin n) : ℝ≥0 :=
-  nndist (clock j.succ : ℝ) (clock j.castSucc : ℝ)
+  nnDist (clock j.succ : ℝ) (clock j.castSucc : ℝ)
 
 /-- The increments of each coordinate path across successive clock times. -/
 noncomputable def axisClockIncrements {L n : ℕ} (clock : Fin (n + 1) → ℝ≥0)

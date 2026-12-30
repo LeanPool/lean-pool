@@ -74,7 +74,7 @@ theorem NullNeighborhoods.attachment {J : Type*} {n : ℕ} (a : Attachment X J n
     have hv : IsOpen V := hu.preimage a.retractMap.continuous
     let r : C(V,U) :=
       ⟨fun v => ⟨a.retractMap v.val, v.property⟩,
-        (a.retractMap.continuous.comp continuous_subtype_val).subtype_mk _⟩
+        (a.retractMap.continuous.comp continuous_subtypeVal).subtype_mk _⟩
     have hh : (incl V).Homotopic (a.sectionMap.comp ((incl U).comp r)) :=
       (show (ContinuousMap.id a.outer).Homotopic (a.sectionMap.comp a.retractMap)
         from ⟨a.collarHomotopy⟩).comp (.refl (incl V))

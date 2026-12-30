@@ -194,7 +194,7 @@ theorem KT3_integral_transfer {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n →
       ∫ x in (D : Set (Fin n → ℝ)), f x ∂(σ.map (Subtype.val : Q → Fin n → ℝ)) :=
     integral_subtype_comap D.isOpen.measurableSet f
   have hemb : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   rw [h1, ← integral_indicator D.isOpen.measurableSet, hemb.integral_map]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   by_cases hy : (y : Fin n → ℝ) ∈ (D : Set (Fin n → ℝ))
@@ -210,9 +210,9 @@ theorem KT3_isFiniteMeasure_transfer {n : ℕ} {Q D : TopologicalSpace.Opens (Fi
       (σ.map (Subtype.val : Q → Fin n → ℝ))) := by
   constructor
   have hemb : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe D.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   rw [hemb.comap_apply, Set.image_univ,
-    Subtype.range_coe, Measure.map_apply measurable_subtype_coe D.isOpen.measurableSet]
+    Subtype.range_coe, Measure.map_apply measurable_subtypeVal D.isOpen.measurableSet]
   exact (measure_mono (Set.preimage_mono subset_closure)).trans_lt
     (KT3_measure_preimage_lt_top σ hDc hDQ)
 
@@ -251,7 +251,8 @@ theorem KT3_flux_memLp {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p
     PLaplace.continuous_len.comp_aestronglyMeasurable hAm
   have hpow : MemLp (fun x => ‖len (Gv x)‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (D : Set (Fin n → ℝ))) := by
-    have h := (PLaplace.memLp_len hG).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (PLaplace.memLp_len hG).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   refine (hpow.const_mul Λ).of_le hlenm ?_
@@ -415,7 +416,7 @@ theorem KT3_flux_test {n : ℕ} (hn : 0 < n) {Q : TopologicalSpace.Opens (Fin n 
         capacity p {x | x ∈ (Q : Set (Fin n → ℝ)) ∧ ¬ zF x = w x} :=
       Capacity.wholeCap_mono hp (by
         rintro _ ⟨x, hx, rfl⟩
-        exact ⟨hDQ x.2, hx⟩)
+        exact ⟨hDQ x.property, hx⟩)
     have h0 : capacity p {x | x ∈ (Q : Set (Fin n → ℝ)) ∧ ¬ zF x = w x} = 0 := hzw
     exact le_antisymm (hle.trans h0.le) bot_le
   have hae := Capacity.ae_of_qe_of_diffuse hp (D : Set (Fin n → ℝ)) D.isOpen.measurableSet

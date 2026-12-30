@@ -211,11 +211,11 @@ theorem exponentialShape_le_of_exitGridBound (g : Quadrant → ℝ) {x y : ℝ�
   have hmax := (hgrid K hKpos).trans (le_of_eq hi.symm)
   rcases le_max_iff.1 hmax with hA | hB
   · rw [h1ρ, hγ] at hA
-    have := hK₁ K hKK₁ (i : ℕ) i.2 hA
+    have := hK₁ K hKK₁ (i : ℕ) i.isLt hA
     rw [hγ]
     exact this
   · rw [hρ, hγ, add_comm (Real.sqrt (x : ℝ)) (Real.sqrt (y : ℝ))] at hB
-    have := hK₂ K hKK₂ (i : ℕ) i.2 hB
+    have := hK₂ K hKK₂ (i : ℕ) i.isLt hB
     have hsq : (Real.sqrt (x : ℝ) + Real.sqrt (y : ℝ)) ^ 2 =
         (Real.sqrt (y : ℝ) + Real.sqrt (x : ℝ)) ^ 2 := by ring
     rw [hγ]

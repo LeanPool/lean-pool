@@ -126,7 +126,7 @@ theorem int_nomeet_competition_offers (μ : PtNorm 1) (n : ℕ+)
     (t γ h ξ M κ η : ℝ) (Y : Set ℝ) (a b d e : ℝ)
     (hab : a ≤ b) (hbd : b < d) (hde : d ≤ e) (hM : 0 ≤ M)
     (hq : 0 < scaleR μ (n : ℕ) t)
-    (hp : |intNomeetTilt μ n t γ| ≤ μ.1 (pt2 0 1) - 4 * κ)
+    (hp : |intNomeetTilt μ n t γ| ≤ μ.val (pt2 0 1) - 4 * κ)
     (hη : M / scaleR μ (n : ℕ) t ≤ η)
     (hsmall : M / scaleR μ (n : ℕ) t + intNomeetPerturbation n ≤ 3 * κ) :
     let p := intNomeetTilt μ n t γ
@@ -141,7 +141,7 @@ theorem int_nomeet_competition_offers (μ : PtNorm 1) (n : ℕ+)
   let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
   have hn : (0 : ℝ) < (n : ℕ) := by exact_mod_cast n.pos
   have hε : 0 < ε := inv_pos.mpr (pow_pos hn 4)
-  have hc : |p| + M / q + ε ≤ μ.1 (pt2 0 1) - κ := by
+  have hc : |p| + M / q + ε ≤ μ.val (pt2 0 1) - κ := by
     linarith only [hp, hsmall]
   have hres (i j : ℤ) :
       |(K.F i + p * i) - (K.F j + p * j)| ≤ (M / q) * |(i : ℝ) - j| := by
@@ -171,7 +171,7 @@ theorem int_nomeet_competition_offers (μ : PtNorm 1) (n : ℕ+)
       _ ≤ (M / q + |p|) * |(i : ℝ) - j| := by
         rw [add_mul, abs_mul]
         exact add_le_add (hres i j) le_rfl
-      _ ≤ (μ.1 (pt2 0 1) - κ) * |(i : ℝ) - j| :=
+      _ ≤ (μ.val (pt2 0 1) - κ) * |(i : ℝ) - j| :=
         mul_le_mul_of_nonneg_right (by linarith only [hc, hε]) (abs_nonneg _)
   · have hA : 0 ≤ A := Int.natCast_nonneg _
     exact (neg_nonpos.mpr hA).trans hA

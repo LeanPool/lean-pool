@@ -32,7 +32,7 @@ public
 lemma continuous_probabilityMeasure_apply_of_isClopen [OpensMeasurableSpace X]
     {s : Set X} (s_clopen : IsClopen s) :
     Continuous fun μ : ProbabilityMeasure X ↦ (μ : Measure X).real s := by
-  convert ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  convert ProbabilityMeasure.continuous_integral
     (BoundedContinuousFunction.indicator s s_clopen)
   have s_mble : MeasurableSet s := s_clopen.isOpen.measurableSet
   simp [integral_indicator, s_mble, Measure.real]

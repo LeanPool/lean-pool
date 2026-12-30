@@ -17,10 +17,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Record radii (`eq:record`)
 
 Subsection "Record radii": for
-`x₀ ∈ Q`, an admissible radius `R₀ > 0` (`B̄_{3R₀}(x₀) ⊂ Q`), `ϰ > n - p` and `0 < θ < 1/4`, put
+`x₀ ∈ Q`, an admissible radius `R₀ > 0` (`B‾_{3R₀}(x₀) ⊂ Q`), `ϰ > n - p` and `0 < θ < 1/4`, put
 `R_k := θ^k R₀`; "a record radius is a radius `r = R_k`, with `k ≥ 1`, at which the density ratio
-`ϱ ↦ ϱ^{-ϰ} m(B̄_ϱ(x₀))` strictly exceeds its values at all the preceding radii", i.e.
-`R_k^{-ϰ} m(B̄_{R_k}(x₀)) > R_l^{-ϰ} m(B̄_{R_l}(x₀))` for all `0 ≤ l < k`.
+`ϱ ↦ ϱ^{-ϰ} m(B‾_ϱ(x₀))` strictly exceeds its values at all the preceding radii", i.e.
+`R_k^{-ϰ} m(B‾_{R_k}(x₀)) > R_l^{-ϰ} m(B‾_{R_l}(x₀))` for all `0 ≤ l < k`.
 
 The record property is a predicate of the grid index `k`. The measure is the section's `m`, "a
 signed Radon measure on `Q`, the same for all `i`": a locally finite signed Radon
@@ -29,7 +29,7 @@ common-radii lemma, `radilem`, specializes to `m_{i,j} ≥ 0`; such a datum has 
 part). The balls are the relative closed Euclidean balls `closedBallIn Q x₀ ϱ` of the library helper
 `PLaplace.Library.Measure.BallDifferentiation.Defs`; admissibility makes every grid ball a closed
 ball of `ℝⁿ` compactly inside `Q`, so both Jordan masses of it are finite and the signed mass
-`m⁺(B̄) - m⁻(B̄)` is read through `Measure.real`. The weights `ϱ^{-ϰ}` are positive reals. The range
+`m⁺(B‾) - m⁻(B‾)` is read through `Measure.real`. The weights `ϱ^{-ϰ}` are positive reals. The range
 conditions on `R₀`, `ϰ`, `θ` and the standing range of `p` restrict the definition to the source
 carrier and do not enter the body.
 -/
@@ -41,8 +41,8 @@ open MeasureTheory
 namespace PLaplace.Paper
 
 /-- `eq:record`: `R_k = θ^k R₀` is a record radius of the signed datum `m`
-at `x₀`: `k ≥ 1` and `R_k^{-ϰ} m(B̄_{R_k}(x₀)) > R_l^{-ϰ} m(B̄_{R_l}(x₀))` for every `0 ≤ l < k`,
-with `m(B̄) = m⁺(B̄) - m⁻(B̄)`. -/
+at `x₀`: `k ≥ 1` and `R_k^{-ϰ} m(B‾_{R_k}(x₀)) > R_l^{-ϰ} m(B‾_{R_l}(x₀))` for every `0 ≤ l < k`,
+with `m(B‾) = m⁺(B‾) - m⁻(B‾)`. -/
 def IsRecordRadius {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (m : Radon.LocalSigned Q)
     (p : ℝ) (_hp : 2 < p) (_hpn : p < n) (x₀ : Q) (R₀ : ℝ)
     (_hR₀ : 0 < R₀) (_hadm : {y | len (y - (x₀ : Fin n → ℝ)) ≤ 3 * R₀} ⊆ (Q : Set (Fin n → ℝ)))

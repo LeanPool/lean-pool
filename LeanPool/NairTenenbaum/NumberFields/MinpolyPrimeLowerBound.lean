@@ -21,13 +21,13 @@ open Real Polynomial NumberField
 variable {K : Type*} [Field K] [NumberField K]
 
 theorem summable_monic_rootPrimePower {Q : ℤ[X]} (hQ : Q.Monic) {σ : ℝ} (hσ : 1 < σ) :
-    Summable (fun p : Nat.Primes => (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ)) := by
+    Summable (fun p : Nat.Primes => (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ)) := by
   have H := ((Real.summable_nat_rpow.mpr (by
     linarith : -σ < -1)).subtype Nat.Prime).mul_left (Q.natDegree : ℝ)
   apply Summable.of_nonneg_of_le (fun p => mul_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg
       (Nat.cast_nonneg _) _)) _ H
   intro p
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast rootCount_le_degree_of_monic hQ p.2)
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast rootCount_le_degree_of_monic hQ p.property)
     (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 theorem exists_minpoly_rootPrimePowerSum_lower_bound (θ : 𝓞 K)

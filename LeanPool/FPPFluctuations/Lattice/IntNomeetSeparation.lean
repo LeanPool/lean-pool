@@ -324,7 +324,7 @@ theorem int_nomeet_switch_of_atom_lt_half_of_inputs
           let N := intNomeetLength n h
           let p := intNomeetTilt μ n t γ
           let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-          2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           |p - deriv (slopeCost μ) t| ≤ η ∧
           (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
           PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)

@@ -522,7 +522,7 @@ theorem enorm_higherDiff_dual_le_indicator (L : ℕ) {i j : ℕ} (hij : i ≤ j)
     refine (b.enorm_higherDiff_dual_le_mul L i h y).trans ?_
     have hhL : ‖h‖ₑ ^ L ≤ dyadicWeight (-(L : ℝ)) j := by
       rw [ENNReal.dyadicWeight_neg_natCast]
-      exact pow_le_pow_left' (enorm_le_inv_two_pow_of_mem_ball hh) L
+      exact pow_le_pow_left (enorm_le_inv_two_pow_of_mem_ball hh) L
     calc ENNReal.ofReal (b.dualDerivConst L L) * 2 ^ (i * finrank ℝ V) * dyadicWeight (L : ℝ) i *
           ‖h‖ₑ ^ L
         ≤ ENNReal.ofReal (b.dualDerivConst L L) * 2 ^ (i * finrank ℝ V) *

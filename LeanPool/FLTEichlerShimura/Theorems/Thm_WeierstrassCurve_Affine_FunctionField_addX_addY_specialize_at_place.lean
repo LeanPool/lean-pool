@@ -1701,6 +1701,27 @@ theorem es1a10_ncVertical_nonsingular_certificate {c d : F}
     simp only [negY] at h2tor'
     linear_combination h2tor'
 
+private theorem es1a10_ncVertical_tangentNumerator_reducesTo
+    (v : AlgebraicCurve.Place F W.FunctionField) {x y : W.FunctionField} {c d : F}
+    (hx : es1a10_ncVertical_reducesTo v x c) (hy : es1a10_ncVertical_reducesTo v y d) :
+    es1a10_ncVertical_reducesTo v
+      (3 * x ^ 2 + 2 * algebraMap F W.FunctionField W.a₂ * x
+        + algebraMap F W.FunctionField W.a₄ - algebraMap F W.FunctionField W.a₁ * y)
+      (3 * c ^ 2 + 2 * W.a₂ * c + W.a₄ - W.a₁ * d) :=
+  es1a10_ncVertical_reducesTo_sub v
+    (es1a10_ncVertical_reducesTo_add v
+      (es1a10_ncVertical_reducesTo_add v
+        (es1a10_ncVertical_reducesTo_mul v
+          (es1a10_ncVertical_reducesTo_ofNat v 3)
+          (es1a10_ncVertical_reducesTo_sq v hx))
+        (es1a10_ncVertical_reducesTo_mul v
+          (es1a10_ncVertical_reducesTo_mul v
+            (es1a10_ncVertical_reducesTo_ofNat v 2)
+            (es1a10_ncVertical_reducesTo_algebraMap v W.a₂)) hx))
+      (es1a10_ncVertical_reducesTo_algebraMap v W.a₄))
+    (es1a10_ncVertical_reducesTo_mul v
+      (es1a10_ncVertical_reducesTo_algebraMap v W.a₁) hy)
+
 variable (φ₁ φ₂ : W.FunctionField →ₐ[F] W.FunctionField)
 
 theorem es1a10_ncVertical_slope_ord_neg (v : AlgebraicCurve.Place F W.FunctionField)
@@ -1771,19 +1792,7 @@ theorem es1a10_ncVertical_slope_ord_neg (v : AlgebraicCurve.Place F W.FunctionFi
             + algebraMap F W.FunctionField W.a₄
             - algebraMap F W.FunctionField W.a₁ * φ₁ (yGen W))
           (3 * c ^ 2 + 2 * W.a₂ * c + W.a₄ - W.a₁ * d₁) :=
-        es1a10_ncVertical_reducesTo_sub v
-          (es1a10_ncVertical_reducesTo_add v
-            (es1a10_ncVertical_reducesTo_add v
-              (es1a10_ncVertical_reducesTo_mul v
-                (es1a10_ncVertical_reducesTo_ofNat v 3)
-                (es1a10_ncVertical_reducesTo_sq v hrx₁))
-              (es1a10_ncVertical_reducesTo_mul v
-                (es1a10_ncVertical_reducesTo_mul v
-                  (es1a10_ncVertical_reducesTo_ofNat v 2)
-                  (es1a10_ncVertical_reducesTo_algebraMap v W.a₂)) hrx₁))
-            (es1a10_ncVertical_reducesTo_algebraMap v W.a₄))
-          (es1a10_ncVertical_reducesTo_mul v
-            (es1a10_ncVertical_reducesTo_algebraMap v W.a₁) hry₁)
+        es1a10_ncVertical_tangentNumerator_reducesTo v hrx₁ hry₁
       obtain ⟨hN0, hNord⟩ := es1a10_ncVertical_reducesTo_ord_eq_zero v hNred hNconst
       rw [slope_of_Y_ne hξ hyne]
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₄]

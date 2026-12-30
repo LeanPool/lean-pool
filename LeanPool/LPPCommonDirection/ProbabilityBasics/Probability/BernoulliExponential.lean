@@ -84,24 +84,24 @@ sum and index set may both be empty. -/
 theorem integrable_exp_finset_sum_of_ae_zero_or_one {Ω V : Type*}
     [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (U : Finset V) (X : V → Ω → ℝ)
-    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.1))
-    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.1 ω = 0 ∨ X v.1 ω = 1) :
-    Integrable (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.1 ω)) μ := by
+    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.val))
+    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.val ω = 0 ∨ X v.val ω = 1) :
+    Integrable (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.val ω)) μ := by
   classical
   have hmeas : Measurable
-      (fun ω => ∑ v : {x // x ∈ U}, X v.1 ω) := by
+      (fun ω => ∑ v : {x // x ∈ U}, X v.val ω) := by
     apply Finset.measurable_fun_sum
     intro v _
     exact hX v
   have hsm : AEStronglyMeasurable
-      (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.1 ω)) μ :=
+      (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.val ω)) μ :=
     (Real.measurable_exp.comp hmeas).aestronglyMeasurable
   apply Integrable.of_bound hsm (Real.exp (Fintype.card {x // x ∈ U}))
   filter_upwards [ae_all_iff.2 (fun v : {x // x ∈ U} => h01 v)] with ω hω
-  have hsum_le : (∑ v : {x // x ∈ U}, X v.1 ω) ≤
+  have hsum_le : (∑ v : {x // x ∈ U}, X v.val ω) ≤
       (Fintype.card {x // x ∈ U} : ℝ) := by
     calc
-      (∑ v : {x // x ∈ U}, X v.1 ω) ≤ ∑ _v : {x // x ∈ U}, (1 : ℝ) := by
+      (∑ v : {x // x ∈ U}, X v.val ω) ≤ ∑ _v : {x // x ∈ U}, (1 : ℝ) := by
         apply Finset.sum_le_sum
         intro v hv
         rcases hω v with hzero | hone
@@ -109,8 +109,8 @@ theorem integrable_exp_finset_sum_of_ae_zero_or_one {Ω V : Type*}
           norm_num
         · rw [hone]
       _ = (Fintype.card {x // x ∈ U} : ℝ) := by simp
-  have hnorm : ‖Real.exp (∑ v : {x // x ∈ U}, X v.1 ω)‖ =
-      Real.exp (∑ v : {x // x ∈ U}, X v.1 ω) := by
+  have hnorm : ‖Real.exp (∑ v : {x // x ∈ U}, X v.val ω)‖ =
+      Real.exp (∑ v : {x // x ∈ U}, X v.val ω) := by
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _)]
   rw [hnorm]
   exact Real.exp_le_exp.mpr hsum_le
@@ -121,34 +121,34 @@ statement does not count a site more than once. -/
 theorem integral_exp_finset_sum_eq_pow {Ω V : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (U : Finset V)
     (X : V → Ω → ℝ) (p : ℝ)
-    (hInd : iIndepFun (fun v : {x // x ∈ U} => X v.1) μ)
-    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.1))
-    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.1 ω = 0 ∨ X v.1 ω = 1)
-    (hp : ∀ v : {x // x ∈ U}, μ.real {ω | X v.1 ω = 1} = p) :
-    ∫ ω, Real.exp (∑ v : {x // x ∈ U}, X v.1 ω) ∂μ =
+    (hInd : iIndepFun (fun v : {x // x ∈ U} => X v.val) μ)
+    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.val))
+    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.val ω = 0 ∨ X v.val ω = 1)
+    (hp : ∀ v : {x // x ∈ U}, μ.real {ω | X v.val ω = 1} = p) :
+    ∫ ω, Real.exp (∑ v : {x // x ∈ U}, X v.val ω) ∂μ =
       (1 - p + p * Real.exp 1) ^ U.card := by
   classical
   have hIndExp : iIndepFun
-      (fun v : {x // x ∈ U} => fun ω => Real.exp (X v.1 ω)) μ :=
+      (fun v : {x // x ∈ U} => fun ω => Real.exp (X v.val ω)) μ :=
     hInd.comp (fun _ => Real.exp) (fun _ => Real.measurable_exp)
   have hXexp : ∀ v : {x // x ∈ U},
-      AEStronglyMeasurable (fun ω => Real.exp (X v.1 ω)) μ := by
+      AEStronglyMeasurable (fun ω => Real.exp (X v.val ω)) μ := by
     intro v
     exact (Real.measurable_exp.comp (hX v)).aestronglyMeasurable
   have hOne : ∀ v : {x // x ∈ U},
-      ∫ ω, Real.exp (X v.1 ω) ∂μ = 1 - p + p * Real.exp 1 := by
+      ∫ ω, Real.exp (X v.val ω) ∂μ = 1 - p + p * Real.exp 1 := by
     intro v
-    rw [integral_exp_of_ae_zero_or_one μ (X v.1) (hX v) (h01 v)]
+    rw [integral_exp_of_ae_zero_or_one μ (X v.val) (hX v) (h01 v)]
     rw [hp v]
-  have hsum : (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.1 ω)) =
-      (fun ω => ∏ v : {x // x ∈ U}, Real.exp (X v.1 ω)) := by
+  have hsum : (fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.val ω)) =
+      (fun ω => ∏ v : {x // x ∈ U}, Real.exp (X v.val ω)) := by
     funext ω
     rw [Real.exp_sum]
   calc
-    ∫ ω, Real.exp (∑ v : {x // x ∈ U}, X v.1 ω) ∂μ =
-        ∫ ω, ∏ v : {x // x ∈ U}, Real.exp (X v.1 ω) ∂μ := by
+    ∫ ω, Real.exp (∑ v : {x // x ∈ U}, X v.val ω) ∂μ =
+        ∫ ω, ∏ v : {x // x ∈ U}, Real.exp (X v.val ω) ∂μ := by
       rw [hsum]
-    _ = ∏ v : {x // x ∈ U}, ∫ ω, Real.exp (X v.1 ω) ∂μ :=
+    _ = ∏ v : {x // x ∈ U}, ∫ ω, Real.exp (X v.val ω) ∂μ :=
       hIndExp.integral_fun_prod_eq_prod_integral hXexp
     _ = (1 - p + p * Real.exp 1) ^ U.card := by
       simp only [hOne, Finset.prod_const, Finset.card_univ, Fintype.card_coe]
@@ -158,20 +158,20 @@ sites. The empty set is allowed; for `t > 0` its sum is zero. -/
 theorem measureReal_finset_sum_ge_le_exp {Ω V : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (U : Finset V)
     (X : V → Ω → ℝ) (p t : ℝ)
-    (hInd : iIndepFun (fun v : {x // x ∈ U} => X v.1) μ)
-    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.1))
-    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.1 ω = 0 ∨ X v.1 ω = 1)
-    (hp : ∀ v : {x // x ∈ U}, μ.real {ω | X v.1 ω = 1} = p) (ht : 0 < t) :
-    μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.1 ω} ≤
+    (hInd : iIndepFun (fun v : {x // x ∈ U} => X v.val) μ)
+    (hX : ∀ v : {x // x ∈ U}, Measurable (X v.val))
+    (h01 : ∀ v : {x // x ∈ U}, ∀ᵐ ω ∂μ, X v.val ω = 0 ∨ X v.val ω = 1)
+    (hp : ∀ v : {x // x ∈ U}, μ.real {ω | X v.val ω = 1} = p) (ht : 0 < t) :
+    μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.val ω} ≤
       Real.exp (-t) * (1 - p + p * Real.exp 1) ^ U.card := by
   have hIntegrable := integrable_exp_finset_sum_of_ae_zero_or_one μ U X hX h01
   have hMarkov := mul_meas_ge_le_integral_of_nonneg
-    (f := fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.1 ω))
+    (f := fun ω => Real.exp (∑ v : {x // x ∈ U}, X v.val ω))
     (Filter.Eventually.of_forall fun ω => Real.exp_nonneg _)
     hIntegrable (Real.exp t)
   have hEvent : {ω | Real.exp t ≤
-      Real.exp (∑ v : {x // x ∈ U}, X v.1 ω)} =
-      {ω | t ≤ ∑ v : {x // x ∈ U}, X v.1 ω} := by
+      Real.exp (∑ v : {x // x ∈ U}, X v.val ω)} =
+      {ω | t ≤ ∑ v : {x // x ∈ U}, X v.val ω} := by
     ext ω
     exact Real.exp_le_exp
   rw [hEvent, integral_exp_finset_sum_eq_pow μ U X p hInd hX h01 hp] at hMarkov
@@ -179,12 +179,12 @@ theorem measureReal_finset_sum_ge_le_exp {Ω V : Type*} [MeasurableSpace Ω]
     calc
       1 = Real.exp 0 := Real.exp_zero.symm
       _ < Real.exp t := Real.exp_lt_exp.mpr ht
-  have hdiv : μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.1 ω} ≤
+  have hdiv : μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.val ω} ≤
       (1 - p + p * Real.exp 1) ^ U.card / Real.exp t := by
     apply (le_div_iff₀ (lt_trans (by norm_num) hExpGtOne)).2
     simpa [mul_comm] using hMarkov
   calc
-    μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.1 ω} ≤
+    μ.real {ω | t ≤ ∑ v : {x // x ∈ U}, X v.val ω} ≤
         (1 - p + p * Real.exp 1) ^ U.card / Real.exp t := hdiv
     _ = Real.exp (-t) * (1 - p + p * Real.exp 1) ^ U.card := by
       rw [Real.exp_neg, div_eq_mul_inv]

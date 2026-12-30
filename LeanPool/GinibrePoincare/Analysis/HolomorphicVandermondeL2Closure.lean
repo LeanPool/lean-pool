@@ -344,19 +344,19 @@ theorem gaussianAlternatingZeroModeClosedSpan_eq_hermiteZeroMode_comap
   apply le_antisymm
   · exact gaussianAlternatingZeroModeClosedSpan_le_hermiteZeroMode n hn
   · intro v hv
-    change v.1 ∈ (hermiteAntiDegreeSpan n hn 0).topologicalClosure at hv
-    have himage : gaussianAlternationOperator n v.1 ∈
+    change v.val ∈ (hermiteAntiDegreeSpan n hn 0).topologicalClosure at hv
+    have himage : gaussianAlternationOperator n v.val ∈
         closure (gaussianAlternationOperator n ''
           (hermiteAntiDegreeSpan n hn 0 :
             Set (Lp ℂ 2 (complexGaussianMeasure n)))) :=
       image_closure_subset_closure_image
-        (gaussianAlternationOperator n).continuous ⟨v.1, hv, rfl⟩
-    rw [gaussianAlternationOperator_eq_self_of_mem v.2] at himage
+        (gaussianAlternationOperator n).continuous ⟨v.val, hv, rfl⟩
+    rw [gaussianAlternationOperator_eq_self_of_mem v.property] at himage
     have hsubset :
         gaussianAlternationOperator n ''
             (hermiteAntiDegreeSpan n hn 0 :
               Set (Lp ℂ 2 (complexGaussianMeasure n))) ⊆
-          ((fun w : gaussianAlternatingL2 n ↦ w.1) ''
+          ((fun w : gaussianAlternatingL2 n ↦ w.val) ''
             (gaussianAlternatingFiniteZeroModeSpan n hn :
               Set (gaussianAlternatingL2 n))) := by
       rintro _ ⟨u, hu, rfl⟩
@@ -367,7 +367,7 @@ theorem gaussianAlternatingZeroModeClosedSpan_eq_hermiteZeroMode_comap
       exact gaussianAlternationOperator_mem_hermiteAntiDegreeSpan n hn 0 hu
     have hclosure := closure_mono hsubset himage
     have hclosedEmbedding : Topology.IsClosedEmbedding
-        (fun w : gaussianAlternatingL2 n ↦ w.1) :=
+        (fun w : gaussianAlternatingL2 n ↦ w.val) :=
       (isClosed_gaussianAlternatingL2 n).isClosedEmbedding_subtypeVal
     rw [hclosedEmbedding.closure_image_eq] at hclosure
     obtain ⟨w, hw, hwv⟩ := hclosure
@@ -432,7 +432,7 @@ theorem transform_ginibreSymmetricHolomorphicPart_eq_gaussianZeroMode
 closed span. -/
 theorem gaussianZeroModeOfGinibre_mem_hermiteZeroMode
     (n : ℕ) (hn : 0 < n) (u : ginibreSymmetricL2 n) :
-    (gaussianZeroModeOfGinibre n hn u).1 ∈
+    (gaussianZeroModeOfGinibre n hn u).val ∈
       hermiteAntiDegreeClosedSpan n hn 0 := by
   have hmem : gaussianZeroModeOfGinibre n hn u ∈
       (ginibreSymmetricHolomorphicPolynomialClosedSpan n hn).toSubmodule.map

@@ -266,17 +266,13 @@ private theorem cell_label_bounds {𝓕 : Set (Set X)} (hd : IsDissection V E �
 
 /-- **Words of a dissection.** Each letter of the word names an edge, and each side runs along its
 edge. -/
-theorem exists_family_edges [Nonempty X] (hman : ∀ x : X, IsManifoldPoint x) {𝓕 : Set (Set X)}
-  (hd : IsDissection V E 𝓕)
-    (hne : 𝓕.Nonempty) :
-    ∃ (W : ℕ → List Letter) (f : ℕ × ℂ → X) (S : Finset ℕ) (A : Set X → 𝕀 → X) (lab : Set X
-      → ℕ), FinW W ∧ W 0 ≠ [] ∧
-      Presents W f ∧ (∀ i, W i ≠ [] → 2 ≤ (W i).length) ∧ (∀ i, i ∉ S → W i = []) ∧
-        (∀ c, ∑ i ∈ S, cnt (W i) c ≤ 2) ∧
-      (∀ e ∈ E, IsArcMap (A e) ∧ range (A e) = e ∧ e ∩ V = {A e 0, A e 1}) ∧ InjOn lab E ∧
-      (∀ i p k e', (W i)[p]? = some (k, e') → ∃ e ∈ E, lab e = k ∧ ∀ u ∈ Icc (0 : ℝ) 1,
-        f (spt W i p u) = extI (A e) (ofs e' u)) ∧ (∀ a ∈ Dsk W, f a ∈ ⋃₀ E → ‖a.2‖ = 1)
-          ∧ IsPaired W := by
+theorem exists_family_edges [Nonempty X] (hman : ∀ x : X, IsManifoldPoint x) {𝓕 : Set (Set X)} (hd
+  : IsDissection V E 𝓕) (hne : 𝓕.Nonempty) : ∃ (W : ℕ → List Letter) (f : ℕ × ℂ → X) (S : Finset
+  ℕ) (A : Set X → 𝕀 → X) (lab : Set X → ℕ), FinW W ∧ W 0 ≠ [] ∧ Presents W f ∧ (∀ i, W i ≠ [] → 2
+  ≤ (W i).length) ∧ (∀ i, i ∉ S → W i = []) ∧ (∀ c, ∑ i ∈ S, cnt (W i) c ≤ 2) ∧ (∀ e ∈ E, IsArcMap
+  (A e) ∧ range (A e) = e ∧ e ∩ V = {A e 0, A e 1}) ∧ InjOn lab E ∧ (∀ i p k e', (W i)[p]? = some
+  (k, e') → ∃ e ∈ E, lab e = k ∧ ∀ u ∈ Icc (0 : ℝ) 1, f (spt W i p u) = extI (A e) (ofs e' u)) ∧
+  (∀ a ∈ Dsk W, f a ∈ ⋃₀ E → ‖a.2‖ = 1) ∧ IsPaired W := by
   classical
   have hg := hd.graph
   have harcs : ∀ e, ∃ a : 𝕀 → X, e ∈ E → IsArcMap a ∧ range a = e ∧ e ∩ V = {a 0, a 1} := by
@@ -343,9 +339,8 @@ theorem exists_family_edges [Nonempty X] (hman : ∀ x : X, IsManifoldPoint x) {
     have hi : idx Φ ∈ D := ⟨Φ, hΦ, rfl⟩
     refine ⟨(idx Φ, z), ⟨(hWne _).mpr hi, by simpa using hz⟩, ?_⟩
     simp only [f, hcld Φ hΦ]
-  have hsval : ∀ i ∈ D, ∀ p < m (cl i), ∀ t ∈ Icc (0 : ℝ) 1,
-      f (i, sdPt (W i).length p (ε (cl i) p) t) = extI (A (s (cl i) p)) t := fun i hi p hp t ht
-        => by
+  have hsval : ∀ i ∈ D, ∀ p < m (cl i), ∀ t ∈ Icc (0 : ℝ) 1, f (i, sdPt (W i).length p (ε (cl i)
+      p) t) = extI (A (s (cl i) p)) t := fun i hi p hp t ht => by
     simp only [f, hlen i hi]
     exact hΨs _ (hclm i hi) p hp t ht
   have hst : ∀ a b, Stp W a b → f a = f b := by
@@ -423,8 +418,7 @@ theorem exists_family_edges [Nonempty X] (hman : ∀ x : X, IsManifoldPoint x) {
           rw [this]
           exact .refl _
         · refine .rel _ _ ⟨a.1, b.1, p, q, lab (s (cl a.1) p), ε (cl a.1) p, ε (cl b.1) q, t,
-            hget _ hi p hp, ?_, hpq, ht,
-            e1, e3⟩
+            hget _ hi p hp, ?_, hpq, ht, e1, e3⟩
           rw [hes]
           exact hget _ hj q hq
       · rw [hint b hb a ha hnb hf.symm]
@@ -469,9 +463,8 @@ theorem exists_family_edges [Nonempty X] (hman : ∀ x : X, IsManifoldPoint x) {
   · intro a ha hfa
     by_contra hn
     have hi := (hmemD ha).1
-    have h1 : f a ∈ discInt (cl a.1) :=
-      ⟨(hΨr _ (hclm _ hi)) ▸ mem_image_of_mem _ (hmemD ha).2, fun h => hn ((hΨb _ (hclm _ hi) a.2
-        (hmemD ha).2).mp h)⟩
+    have h1 : f a ∈ discInt (cl a.1) := ⟨(hΨr _ (hclm _ hi)) ▸ mem_image_of_mem _ (hmemD ha).2,
+      fun h => hn ((hΨb _ (hclm _ hi) a.2 (hmemD ha).2).mp h)⟩
     exact Set.disjoint_left.mp (hd.int _ (hclm _ hi)) h1 hfa
 
 /-- **Words of a dissection.** -/

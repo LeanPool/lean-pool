@@ -62,7 +62,7 @@ theorem assemblyTau_window
     (hExists : ∃ q : ℚ, ∃ L : ℕ, assemblyPathEvent q L x hcont ω)
     {T : ℝ} (hT : 0 ≤ T) (hτ : ENNReal.ofReal T < assemblyTau x hcont ω) :
     CauchySeq (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n ω).mono Icc_subset_Ici_self))) := by
   obtain ⟨q, L, hTq, hA⟩ :=
@@ -80,8 +80,8 @@ theorem assemblyTau_window
   have hbig_nm := hN n hn
   have hpoint := (ContinuousMap.dist_le (C := ε / 2) (by linarith)).mp
     (le_of_lt hbig_nm)
-    (⟨t.1, t.2.1, t.2.2.trans (le_of_lt hTq)⟩ : Icc (0 : ℝ) (q : ℝ))
-  change dist (x n ω t.1) (x N ω t.1) ≤ ε / 2
+    (⟨t.val, t.property.1, t.property.2.trans (le_of_lt hTq)⟩ : Icc (0 : ℝ) (q : ℝ))
+  change dist (x n ω t.val) (x N ω t.val) ≤ ε / 2
   rw [assemblyPathRestriction_eval, assemblyPathRestriction_eval] at hpoint
   exact hpoint
 

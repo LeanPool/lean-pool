@@ -80,16 +80,16 @@ theorem localLift_centeredLift_ne_zero (hp : Odd p) (x : Φ.flag.Node)
 open Classical in
 /-- The flag point associated with a local atom through its centered integral lift. -/
 def localAtomPoint (hp : Odd p) (a : Φ.LocalAtom) : Φ.flag.Point where
-  base := a.1.1
-  val := (FpCoord.centeredLift (Φ.representation.map a.1.1 a.1.2)).real
+  base := a.val.1
+  val := (FpCoord.centeredLift (Φ.representation.map a.val.1 a.val.2)).real
   val_mem := Φ.mem_polytope_of_localLift_ne_zero _ _
-    (Φ.localLift_centeredLift_ne_zero hp _ _ a.2)
+    (Φ.localLift_centeredLift_ne_zero hp _ _ a.property)
 
 open Classical in
 theorem localAtomPoint_proper (hp : Odd p) (a : Φ.LocalAtom) :
     Φ.localAtomPoint hp a ∈ Φ.properPoints :=
   ConvexFlag.subset_convexHull Φ.flag Φ.omegaZero
-    ⟨_, rfl, Φ.localLift_centeredLift_ne_zero hp _ _ a.2⟩
+    ⟨_, rfl, Φ.localLift_centeredLift_ne_zero hp _ _ a.property⟩
 
 open Classical in
 theorem localAtomPoint_integral (hp : Odd p) (a : Φ.LocalAtom) :
@@ -97,12 +97,13 @@ theorem localAtomPoint_integral (hp : Odd p) (a : Φ.LocalAtom) :
   (Φ.representation.lattice_eq_standard _ _).mpr ⟨_, rfl⟩
 
 open Classical in
-theorem sum_localAtom_weight : (∑ a : Φ.LocalAtom, Φ.localWeight a.1.1 a.1.2) = Φ.retainedMass := by
+theorem sum_localAtom_weight :
+    (∑ a : Φ.LocalAtom, Φ.localWeight a.val.1 a.val.2) = Φ.retainedMass := by
   have hz : (∑ a : {a : Φ.flag.Node × FpCoord p d // ¬ Φ.localWeight a.1 a.2 ≠ 0},
-      Φ.localWeight a.1.1 a.1.2) = 0 := by
+      Φ.localWeight a.val.1 a.val.2) = 0 := by
     apply Finset.sum_eq_zero
     intro a _
-    exact not_ne_iff.mp a.2
+    exact not_ne_iff.mp a.property
   have hs := Fintype.sum_subtype_add_sum_subtype
     (fun a : Φ.flag.Node × FpCoord p d ↦ Φ.localWeight a.1 a.2 ≠ 0)
     (fun a ↦ Φ.localWeight a.1 a.2)
@@ -113,15 +114,15 @@ theorem sum_localAtom_weight : (∑ a : Φ.LocalAtom, Φ.localWeight a.1.1 a.1.2
 
 open Classical in
 theorem localAtomPoint_coord (hp : Odd p) (a : Φ.LocalAtom) {x : Φ.flag.Node}
-    (h : a.1.1 ≤ x) :
+    (h : a.val.1 ≤ x) :
     (Φ.localAtomPoint hp a).coord h =
-      (FpCoord.centeredLift (Φ.representation.map x a.1.2)).real := by
-  let z := FpCoord.centeredLift (Φ.representation.map a.1.1 a.1.2)
+      (FpCoord.centeredLift (Φ.representation.map x a.val.2)).real := by
+  let z := FpCoord.centeredLift (Φ.representation.map a.val.1 a.val.2)
   have hc := Φ.isCenteredLift_transition_of_localLift h z
-    (Φ.localLift_centeredLift_ne_zero hp _ _ a.2)
-  have hm : ((Φ.flag.transition h).integer z).mod p = Φ.representation.map x a.1.2 := by
+    (Φ.localLift_centeredLift_ne_zero hp _ _ a.property)
+  have hm : ((Φ.flag.transition h).integer z).mod p = Φ.representation.map x a.val.2 := by
     rw [← (Φ.flag.transition h).mod_integer, FpCoord.mod_centeredLift]
-    exact (Φ.representation.compatible h (Φ.local_supported _ _ a.2)).symm
+    exact (Φ.representation.compatible h (Φ.local_supported _ _ a.property)).symm
   change (Φ.flag.transition h).real z.real = _
   rw [(Φ.flag.transition h).real_integer, ← FpCoord.centeredLift_mod hc, hm]
 
@@ -130,9 +131,9 @@ open Classical in
 lifted mass on any set of real coordinates. -/
 theorem sum_localAtom_on (hp : Odd p) (x : Φ.flag.Node)
     (S : Set (RealCoord (Φ.flag.rank x))) :
-    (∑ a : Φ.LocalAtom, if a.1.1 ≤ x ∧
-      (FpCoord.centeredLift (Φ.representation.map x a.1.2)).real ∈ S
-      then Φ.localWeight a.1.1 a.1.2 else 0) = Φ.liftedMassOn x S := by
+    (∑ a : Φ.LocalAtom, if a.val.1 ≤ x ∧
+      (FpCoord.centeredLift (Φ.representation.map x a.val.2)).real ∈ S
+      then Φ.localWeight a.val.1 a.val.2 else 0) = Φ.liftedMassOn x S := by
   let w (a : Φ.flag.Node × FpCoord p d) :=
     if a.1 ≤ x ∧ (FpCoord.centeredLift (Φ.representation.map x a.2)).real ∈ S
       then Φ.localWeight a.1 a.2 else 0
@@ -140,7 +141,7 @@ theorem sum_localAtom_on (hp : Odd p) (x : Φ.flag.Node)
       w a) = 0 := by
     apply Finset.sum_eq_zero
     intro a _
-    simp only [w, not_ne_iff.mp a.2, ite_self]
+    simp only [w, not_ne_iff.mp a.property, ite_self]
   have hs := Fintype.sum_subtype_add_sum_subtype
     (fun a : Φ.flag.Node × FpCoord p d ↦ Φ.localWeight a.1 a.2 ≠ 0) w
   rw [hz, add_zero] at hs
@@ -163,34 +164,34 @@ theorem exists_cumulative_centerpoint_helly (hp : Odd p) :
       ∀ ξ : RealCoord (Φ.flag.rank q.base) →ᵃ[ℝ] ℝ,
         (Φ.retainedMass : ℝ) / (ConvexFlag.hellyConstant Φ.properPoints : ℝ) ≤
           (Φ.liftedMassOn q.base {z | ξ q.val ≤ ξ z} : ℝ) := by
-  have hsum : (∑ a : Φ.LocalAtom, (Φ.localWeight a.1.1 a.1.2 : ℝ)) = Φ.retainedMass := by
+  have hsum : (∑ a : Φ.LocalAtom, (Φ.localWeight a.val.1 a.val.2 : ℝ)) = Φ.retainedMass := by
     exact_mod_cast Φ.sum_localAtom_weight
-  have hpos : 0 < ∑ a : Φ.LocalAtom, (Φ.localWeight a.1.1 a.1.2 : ℝ) := by
+  have hpos : 0 < ∑ a : Φ.LocalAtom, (Φ.localWeight a.val.1 a.val.2 : ℝ) := by
     rw [hsum]
     exact_mod_cast Φ.retainedMass_pos hp
   obtain ⟨q, hq, hint, hcentral⟩ := ConvexFlag.flagCenterpoint_fintype Φ.properPoints
     (Φ.localAtomPoint hp) (Φ.localAtomPoint_proper hp) (Φ.localAtomPoint_integral hp)
-    (fun a ↦ (Φ.localWeight a.1.1 a.1.2 : ℝ)) (fun _ ↦ Nat.cast_nonneg _) hpos
+    (fun a ↦ (Φ.localWeight a.val.1 a.val.2 : ℝ)) (fun _ ↦ Nat.cast_nonneg _) hpos
   refine ⟨q, hq, hint, fun ξ ↦ ?_⟩
   have h := hcentral ⟨q.base, ξ⟩ le_rfl
   rw [hsum] at h
   have hpred (a : Φ.LocalAtom) :
-      (∃ ha : a.1.1 ≤ q.base, ξ q.val ≤ ξ ((Φ.localAtomPoint hp a).coord ha)) ↔
-        a.1.1 ≤ q.base ∧
-          ξ q.val ≤ ξ (FpCoord.centeredLift (Φ.representation.map q.base a.1.2)).real := by
+      (∃ ha : a.val.1 ≤ q.base, ξ q.val ≤ ξ ((Φ.localAtomPoint hp a).coord ha)) ↔
+        a.val.1 ≤ q.base ∧
+          ξ q.val ≤ ξ (FpCoord.centeredLift (Φ.representation.map q.base a.val.2)).real := by
     constructor
     · rintro ⟨ha, hh⟩
       exact ⟨ha, by simpa only [Φ.localAtomPoint_coord hp a ha] using hh⟩
     · rintro ⟨ha, hh⟩
       exact ⟨ha, by simpa only [Φ.localAtomPoint_coord hp a ha] using hh⟩
   change (Φ.retainedMass : ℝ) / _ ≤ ∑ a : Φ.LocalAtom,
-    if ∃ ha : a.1.1 ≤ q.base, ξ (q.coord le_rfl) ≤ ξ ((Φ.localAtomPoint hp a).coord ha)
-      then (Φ.localWeight a.1.1 a.1.2 : ℝ) else 0 at h
+    if ∃ ha : a.val.1 ≤ q.base, ξ (q.coord le_rfl) ≤ ξ ((Φ.localAtomPoint hp a).coord ha)
+      then (Φ.localWeight a.val.1 a.val.2 : ℝ) else 0 at h
   simp only [ConvexFlag.Point.coord_base, hpred] at h
   have hmass := Φ.sum_localAtom_on hp q.base {z | ξ q.val ≤ ξ z}
-  have hmassR : (∑ a : Φ.LocalAtom, if a.1.1 ≤ q.base ∧
-      ξ q.val ≤ ξ (FpCoord.centeredLift (Φ.representation.map q.base a.1.2)).real
-      then (Φ.localWeight a.1.1 a.1.2 : ℝ) else 0) =
+  have hmassR : (∑ a : Φ.LocalAtom, if a.val.1 ≤ q.base ∧
+      ξ q.val ≤ ξ (FpCoord.centeredLift (Φ.representation.map q.base a.val.2)).real
+      then (Φ.localWeight a.val.1 a.val.2 : ℝ) else 0) =
       (Φ.liftedMassOn q.base {z | ξ q.val ≤ ξ z} : ℝ) := by
     exact_mod_cast hmass
   exact h.trans_eq hmassR

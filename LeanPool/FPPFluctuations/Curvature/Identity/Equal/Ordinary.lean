@@ -115,9 +115,9 @@ theorem equal_levelMin_eq_cut (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerPro
     levelMin μ t L pr J ω =
       ⨅ y : ℤ, arrival μ t L pr J ω c y + continuation μ t L pr ω c y := by
   let P (y : ℤ) (p : (x : ℤ) × OptionsLayerWalk L 0 c x y) :=
-    arrival μ t L pr J ω 0 p.1 + (kernelCost μ t ω p.2.1 : EReal)
+    arrival μ t L pr J ω 0 p.1 + (kernelCost μ t ω p.2.val : EReal)
   let Q (y : ℤ) (q : (w : ℤ) × OptionsLayerWalk L c pr.m y w) :=
-    (kernelCost μ t ω q.2.1 : EReal) + ((-((pr.q - deriv (slopeCost μ) t) * q.1) : ℝ) : EReal)
+    (kernelCost μ t ω q.2.val : EReal) + ((-((pr.q - deriv (slopeCost μ) t) * q.1) : ℝ) : EReal)
   have hP (y : ℤ) : arrival μ t L pr J ω c y = ⨅ p, P y p := by
     rw [arrival_eq_iInf_layeredWalk, iInf_sigma]
     exact iInf_congr fun _ => (options_walk_iInf _).symm
@@ -138,13 +138,13 @@ theorem equal_levelMin_eq_cut (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerPro
   have hcm : (c : ℤ) ≤ pr.m := by exact_mod_cast hc
   apply le_antisymm
   · refine le_iInf fun y => le_iInf fun ⟨x, p⟩ => le_iInf fun ⟨w, q⟩ => ?_
-    let W : FullWalk L pr.m := ⟨x, w, p.1.append q.1, p.2.append hc₀ hcm q.2⟩
+    let W : FullWalk L pr.m := ⟨x, w, p.val.append q.val, p.property.append hc₀ hcm q.property⟩
     simpa only [W, fullValue, P, Q, options_kernelCost_append, EReal.coe_add, add_assoc]
       using iInf_le (fun W => fullValue μ t L pr J ω W) W
   · refine le_iInf fun W => ?_
     obtain ⟨y, p, q, h⟩ := options_layerWalk_split hc₀ hcm ⟨W.walk, W.layered⟩
     refine (iInf_le _ y).trans ((iInf₂_le ⟨W.y₀, p⟩ ⟨W.y₁, q⟩).trans_eq ?_)
-    change W.walk = p.1.append q.1 at h
+    change W.walk = p.val.append q.val at h
     simp only [fullValue, P, Q, h, options_kernelCost_append, EReal.coe_add, add_assoc]
 
 theorem equal_arrival_ne_top (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 2 ≤ L)

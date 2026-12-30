@@ -84,21 +84,22 @@ def fromUnion : Hom (T.complex.directSum L.complex) (T.plus L).complex :=
 lemma fromUnionVal (x : (T.complex.directSum L.complex).M n) : (T.plus L).inclusion.f
     ((T.fromUnion L).f x) =
     T.inclusion.f ((directSum.π₁ _ _).f x)-L.inclusion.f ((directSum.π₂ _ _).f x)
-      := by change (x.1).1+(0 - x.2.1) = x.1.1 -x.2.1; abel
+      := by change (x.1).val+(0 - x.2.val) = x.1.val -x.2.val; abel
 
 lemma unionSeq : ShortExact (T.diagonal L) (T.fromUnion L) := by
   refine ⟨fun n x y h => Subtype.ext ?_, fun n y => ?_, fun n x => ?_⟩
-  · exact congrArg (fun x : (T.complex.directSum L.complex).M _ => x.1.1) h
-  · obtain ⟨x, hx, z, hz, e⟩ := (T.mem_plus L).1 y.2
+  · exact congrArg (fun x : (T.complex.directSum L.complex).M _ => x.1.val) h
+  · obtain ⟨x, hx, z, hz, e⟩ := (T.mem_plus L).1 y.property
     refine ⟨(⟨x, hx⟩, ⟨-z, L.S.neg_mem hz⟩), Subtype.ext ?_⟩
-    refine (T.fromUnionVal L _).trans ?_; change x - -z = y.1; rwa [sub_neg_eq_add]
+    refine (T.fromUnionVal L _).trans ?_; change x - -z = y.val; rwa [sub_neg_eq_add]
   constructor
   · intro h
-    have W : x.1.1 = x.2.1 := sub_eq_zero.mp ((T.fromUnionVal L _).symm.trans (by rw [h, map_zero]))
-    have a : x.1.1∈L.S := W.symm ▸ x.2.2
-    exact ⟨(T.inter L).term x.1.1 ⟨x.1.2, a⟩, Prod.ext rfl (Subtype.ext W)⟩
+    have W : x.1.val = x.2.val := sub_eq_zero.mp ((T.fromUnionVal L _).symm.trans (by rw [h,
+        map_zero]))
+    have a : x.1.val∈L.S := W.symm ▸ x.2.property
+    exact ⟨(T.inter L).term x.1.val ⟨x.1.property, a⟩, Prod.ext rfl (Subtype.ext W)⟩
   rintro ⟨y, rfl⟩; apply (T.plus L).shortExact.inj n; rw [fromUnionVal,
-    map_zero]; exact sub_self y.1
+    map_zero]; exact sub_self y.val
 end Subcomplex
 end AlgebraicTopology.AugmentedComplex
 

@@ -109,7 +109,7 @@ theorem fejer_large {m : ℕ} {a : ℝ} (ha : (m : ℝ) * |a| ≤ 64) :
 theorem wave_geom (m : ℕ) (a : ℝ) :
     wave m a = ∑ k ∈ range m, osc (1 / 128) a ^ k := by
   refine sum_congr rfl fun k _ => ?_
-  rw [osc, osc, ← Complex.exp_nat_mul]
+  rw [osc, osc, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

@@ -628,7 +628,7 @@ lemma edge_segment_of_tight [Finite ι] (hb : Bornology.IsBounded (sol a b))
     intro w hw
     obtain ⟨c, hc⟩ := hd ⟨w, hw⟩
     exact ⟨c, (congrArg Subtype.val hc).symm⟩
-  exact tightSet_eq_segment hb hx hd0' d.2 hspan
+  exact tightSet_eq_segment hb hx hd0' d.property hspan
 
 private lemma normalized_facets_of_tight [Finite ι]
     (interior_nonempty : (interior (sol a b)).Nonempty) {A : Set ι} {x u v : E}

@@ -124,8 +124,8 @@ theorem integral_pow_compactRenewalLaw (ϑ : ℝ) (a : {a : ℝ // 0 < a}) (N : 
     apply Integrable.mono' (integrable_const (1 : ℝ)) (measurable_of_countable
       _).aestronglyMeasurable
     exact Filter.Eventually.of_forall fun n => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (compactifyTime _).2.1 _)]
-      exact pow_le_one₀ (compactifyTime _).2.1 (compactifyTime _).2.2
+      rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (compactifyTime _).property.1 _)]
+      exact pow_le_one₀ (compactifyTime _).property.1 (compactifyTime _).property.2
   rw [compactRenewalLaw, ProbabilityMeasure.toMeasure_map,
     integral_map (measurable_compactRenewalLaw_map N).aemeasurable (by fun_prop)]
   change (∫ n, f n ∂p.toMeasure) = _
@@ -135,7 +135,7 @@ theorem integral_pow_compactRenewalLaw (ϑ : ℝ) (a : {a : ℝ // 0 < a}) (N : 
   have ht : 0 ≤ (n : ℝ) / (N + 1) := by positivity
   simp only [p, tiltedRenewalPMF_apply, ENNReal.toReal_ofReal
     (tiltedRenewalWeight_nonneg ϑ a N hσ hgap n), smul_eq_mul,
-    f, compactifyTime_coe ht, ← Real.exp_nat_mul]
+    f, compactifyTime_coe ht, ← Real.exp_natCast_mul]
   have he : Real.exp (-a * n / (N + 1)) * Real.exp ((k : ℝ) * -((n : ℝ) / (N + 1))) =
       Real.exp (-((a : ℝ) + k) * n / (N + 1)) := by
     rw [← Real.exp_add]

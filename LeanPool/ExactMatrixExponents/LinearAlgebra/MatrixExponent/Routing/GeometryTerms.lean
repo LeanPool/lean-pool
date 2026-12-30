@@ -67,7 +67,7 @@ variable {Y : Type*} [PseudoMetricSpace Y] {u : Fraction} {x y m x' y' m' : Y}
 
 /-- The quantity computed by `⟨1 - u.val, sub_nonneg.mpr u.2.2, sub_le_self _ u.2.1⟩`. -/
 def Fraction.rev (u : Fraction) : Fraction :=
-  ⟨1 - u.val, sub_nonneg.mpr u.2.2, sub_le_self _ u.2.1⟩
+  ⟨1 - u.val, sub_nonneg.mpr u.property.2, sub_le_self _ u.property.1⟩
 
 theorem Along.rev (h : Along u x y m) : Along u.rev y x m := by
   intro z
@@ -79,7 +79,7 @@ theorem Along.rev (h : Along u x y m) : Along u.rev y x m := by
 private theorem Along.dist_le (h : Along u x y m) : dist x m ≤ u.val * dist x y := by
   have hh := h x
   rw [dist_self, dist_comm m x, dist_comm y x] at hh
-  apply (sq_le_sq₀ dist_nonneg (mul_nonneg u.2.1 dist_nonneg)).mp
+  apply (sq_le_sq₀ dist_nonneg (mul_nonneg u.property.1 dist_nonneg)).mp
   linarith only [hh]
 
 theorem Along.start (h : Along u x y m) : dist x m = u.val * dist x y := by
@@ -92,9 +92,9 @@ theorem Along.dist_right (h : Along u x y m) (h' : Along u x y' m') :
     dist m m' ≤ u.val * dist y y' := by
   have h₁ := h m'
   rw [h'.start, dist_comm y m'] at h₁
-  have h₂ := mul_le_mul_of_nonneg_left (h' y) u.2.1
+  have h₂ := mul_le_mul_of_nonneg_left (h' y) u.property.1
   rw [dist_comm y' y] at h₂
-  apply (sq_le_sq₀ dist_nonneg (mul_nonneg u.2.1 dist_nonneg)).mp
+  apply (sq_le_sq₀ dist_nonneg (mul_nonneg u.property.1 dist_nonneg)).mp
   linarith only [h₁, h₂]
 
 theorem uniformContinuous_along (f : Y → Y → Y) (hf : ∀ x y, Along u x y (f x y)) :
@@ -104,8 +104,8 @@ theorem uniformContinuous_along (f : Y → Y → Y) (hf : ∀ x y, Along u x y (
   rintro ⟨x, y⟩ ⟨z, w⟩
   have h₁ := (hf x y).rev.dist_right (hf z y).rev
   have h₂ := (hf z y).dist_right (hf z w)
-  have h₃ := mul_le_mul_of_nonneg_left (le_max_left (dist x z) (dist y w)) u.rev.2.1
-  have h₄ := mul_le_mul_of_nonneg_left (le_max_right (dist x z) (dist y w)) u.2.1
+  have h₃ := mul_le_mul_of_nonneg_left (le_max_left (dist x z) (dist y w)) u.rev.property.1
+  have h₄ := mul_le_mul_of_nonneg_left (le_max_right (dist x z) (dist y w)) u.property.1
   change dist (f x y) (f z w) ≤ 1 * max (dist x z) (dist y w)
   dsimp only [Fraction.rev] at h₁ h₃
   linarith only [h₁, h₂, h₃, h₄, dist_triangle (f x y) (f z y) (f z w)]
@@ -114,10 +114,10 @@ end
 variable {Y : Type*} [MetricSpace Y] (C : Comparison Y)
 
 /-- The value specified by `(C x y u u.2.1 u.2.2).choose`. -/
-def Comparison.seg (u : Fraction) (x y : Y) : Y := (C x y u u.2.1 u.2.2).choose
+def Comparison.seg (u : Fraction) (x y : Y) : Y := (C x y u u.property.1 u.property.2).choose
 
 theorem Comparison.along (u : Fraction) (x y : Y) : Along u x y (C.seg u x y) :=
-  (C x y u u.2.1 u.2.2).choose_spec.2
+  (C x y u u.property.1 u.property.2).choose_spec.2
 
 theorem Along.unique {u : Fraction} {x y m m' : Y}
     (h : Along u x y m) (h' : Along u x y m') : m = m' := by

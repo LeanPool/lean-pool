@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Auto.Line
+import Mathlib.Algebra.Order.Field.Basic
 
 /-! # Arcs on the projective line of cusps -/
 

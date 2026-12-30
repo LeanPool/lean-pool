@@ -11,6 +11,7 @@ public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Arch.Matrices
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Arch.Rough
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Entrywise regularity
@@ -78,7 +79,7 @@ private lemma Glossy.local_estimate (hf : Glossy f) (g : GL2 𝕜) :
   have h : ContDiffAt ℝ 1 (s ∘ cross) (entries 1, entries g) :=
     ContDiffAt.comp _ (by rw [← entries_mul, one_mul]; exact hs) cross_contDiff.contDiffAt
   obtain ⟨C,U,hU,L⟩ := h.exists_lipschitzOnWith
-  refine ⟨C, C.2, ?_⟩
+  refine ⟨C, C.val_nonneg, ?_⟩
   have hx : Tendsto Prod.snd (𝓝 ((1:GL2 𝕜),g)) (𝓝 g) := continuous_snd.continuousAt
   have hy : Tendsto (fun p ↦ p.1⁻¹ * p.2) (𝓝 ((1:GL2 𝕜),g)) (𝓝 g) := by
     simpa using! (continuous_fst.inv.mul continuous_snd).tendsto ((1:GL2 𝕜),g)
@@ -92,7 +93,7 @@ private lemma Glossy.local_estimate (hf : Glossy f) (g : GL2 𝕜) :
   simp only [Function.comp_apply, ← entries_mul, one_mul, mul_inv_cancel_left,
     Prod.dist_eq, dist_self, max_eq_left dist_nonneg] at b
   rw [ey, ex, ← dist_eq_norm]
-  exact b.trans (mul_le_mul_of_nonneg_left ((dist_comm _ _).trans_le (entries_dist u)) C.2)
+  exact b.trans (mul_le_mul_of_nonneg_left ((dist_comm _ _).trans_le (entries_dist u)) C.val_nonneg)
 
 lemma Glossy.estimate (hf : Glossy f) {K : Set (GL2 𝕜)} (hK : IsCompact K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ u in 𝓝 (1:GL2 𝕜), ∀ x ∈ K,

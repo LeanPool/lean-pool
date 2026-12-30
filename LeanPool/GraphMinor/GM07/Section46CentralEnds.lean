@@ -32,20 +32,20 @@ open Set GraphMinor.Surface GraphMinor.GM11
 in VII (4.6), pages 225–226. -/
 theorem central_edge_ends {S : Type*} [TopologicalSpace S] [T2Space S]
     {G J J' : Drawing S} {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
-    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.1)
+    {μ w : ℕ} (W : longSeamEdges G J μ w → Set S) (hW : ∀ f, W f ⊆ f.val)
     (hV : J'.V = J.V ∪ ⋃ f, W f) (e : longSeamEdges G J μ w)
     {s t : unitInterval} (hs : s ∈ Ioo 0 1) (ht : t ∈ Ioo 0 1) (hst : s < t)
-    (hWe : W e = {γ e.1 s, γ e.1 t}) :
-    closure (γ e.1 '' Ioo s t) ∩ J'.V = W e := by
-  rw [closure_image_Ioo_eq_Icc hγ e.2.1 hst (.inl hs.1), hV]
+    (hWe : W e = {γ e.val s, γ e.val t}) :
+    closure (γ e.val '' Ioo s t) ∩ J'.V = W e := by
+  rw [closure_image_Ioo_eq_Icc hγ e.property.1 hst (.inl hs.1), hV]
   apply Subset.antisymm
   · rintro x ⟨⟨u, hu, rfl⟩, hxV⟩
     have hu' : u ∈ Ioo (0 : unitInterval) 1 := ⟨hs.1.trans_le hu.1, hu.2.trans_lt ht.2⟩
-    have hxE : γ e.1 u ∈ e.1 :=
-      (congrArg (fun A => γ e.1 u ∈ A) (hγ.image e.1 e.2.1)).mp ⟨u, hu', rfl⟩
+    have hxE : γ e.val u ∈ e.val :=
+      (congrArg (fun A => γ e.val u ∈ A) (hγ.image e.val e.property.1)).mp ⟨u, hu', rfl⟩
     rcases hxV with hxold | hxW
-    · exact ((e.2.1.2.1 hxE).2 hxold).elim
-    · have hx : γ e.1 u ∈ (⋃ f, W f) ∩ closure e.1 := ⟨hxW, subset_closure hxE⟩
+    · exact ((e.property.1.2.1 hxE).2 hxold).elim
+    · have hx : γ e.val u ∈ (⋃ f, W f) ∩ closure e.val := ⟨hxW, subset_closure hxE⟩
       exact (W_inter_closed_long_edge W hW e) ▸ hx
   · intro x hx
     have hxW : x ∈ ⋃ f, W f := mem_iUnion.mpr ⟨e, hx⟩

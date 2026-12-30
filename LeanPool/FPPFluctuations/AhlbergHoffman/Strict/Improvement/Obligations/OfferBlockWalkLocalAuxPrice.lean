@@ -44,7 +44,7 @@ variable {π : RoadPair P g n} {L : ℕ} {φ : ℝ} {t u : ℤ} {R : Set Plane} 
 
 /-- The clock of the row center on the wall `W_j` is its nominal level. -/
 theorem clock_wc (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (w : World π.U (Bool × ℤ)) :
-    (copyWalk π (wall g n φ j) w).1.2 (wallCenter π φ j k w) = wallLevel g φ j k :=
+    (copyWalk π (wall g n φ j) w).val.2 (wallCenter π φ j k w) = wallLevel g φ j k :=
   CrossingCostLocalAux.clock_wallCenter (wall g n φ j) w _
 
 /-- The row centers of the merged world are those of the world, shifted. -/
@@ -61,7 +61,8 @@ occurrence.
 -/
 theorem WallData.gauge_merge (hD : WallData π L φ t u R w v κw) {j : ℤ} (hj1 : t + 1 ≤
   j) (hj2 : j ≤ u - 1)
-    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).1.2 a ∧ (copyWalk π (wall g n φ j) w).1.2
+    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).val.2 a ∧
+        (copyWalk π (wall g n φ j) w).val.2
       a ≤ 2) :
     gaugeAt π (wall g n φ j) (mergeWorld R w v) ((a + κw j : ℤ) : ℝ) = gaugeAt π (wall g n φ j) w
       (a : ℝ) := by
@@ -87,7 +88,8 @@ theorem WallData.cc_center (hD : WallData π L φ t u R w v κw) {j : ℤ} (hj1 
 /-- The corrected cost from a node of the wall to a row center is the same in the merged world. -/
 theorem WallData.cc_node_center (hD : WallData π L φ t u R w v κw) {j : ℤ} (hj1 : t + 1 ≤
   j) (hj2 : j ≤ u - 1)
-    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).1.2 a ∧ (copyWalk π (wall g n φ j) w).1.2
+    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).val.2 a ∧
+        (copyWalk π (wall g n φ j) w).val.2
       a ≤ 2)
     {k : ℤ} (hk : winLo L ≤ wallLevel g φ j k ∧ wallLevel g φ j k ≤ 2) :
     correctedCost π (wall g n φ j) (mergeWorld R w v) ((a + κw j : ℤ) : ℝ) (wallCenter π φ j k
@@ -103,7 +105,8 @@ theorem WallData.cc_node_center (hD : WallData π L φ t u R w v κw) {j : ℤ} 
 /-- The corrected cost from a row center to a node of the wall is the same in the merged world. -/
 theorem WallData.cc_center_node (hD : WallData π L φ t u R w v κw) {j : ℤ} (hj1 : t + 1 ≤
   j) (hj2 : j ≤ u - 1)
-    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).1.2 a ∧ (copyWalk π (wall g n φ j) w).1.2
+    {a : ℤ} (ha : winLo L ≤ (copyWalk π (wall g n φ j) w).val.2 a ∧
+        (copyWalk π (wall g n φ j) w).val.2
       a ≤ 2)
     {k : ℤ} (hk : winLo L ≤ wallLevel g φ j k ∧ wallLevel g φ j k ≤ 2) :
     correctedCost π (wall g n φ j) (mergeWorld R w v) (wallCenter π φ j k (mergeWorld R w v)) ((a +
@@ -138,8 +141,8 @@ theorem offerNode_clock (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (c 
     (hex : ∀ (j : ℤ) (i : Fin 2), ∃ z : ℤ, ((n : ℝ) • ((j : ℝ) • directionA g + φ • directionB g))
       i = z)
     {j a b : ℤ} (h : offerNode π L φ m c j x = some (a, b)) :
-    -2 ≤ (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).1.2 b ∧
-      (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).1.2 b ≤ 2 := by
+    -2 ≤ (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).val.2 b ∧
+      (copyWalk π (wall g n φ j) (completionWorld π L (.offer m c) x)).val.2 b ≤ 2 := by
   have h6 := CrossingTripLocal.six_mul_le_one g
   obtain ⟨-, hk⟩ := OfferCostLocalAux.crossingVertex_clocks π _ _ _ h
   rw [CrossingCostLocalAux.wall_param φ j (hex j)] at hk
@@ -198,13 +201,13 @@ theorem offerPrice_merge (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (c
   have hwl := offerNode_clock π L φ m c x hφ0 hφ1 hex hnl
   have hwk := offerNode_clock π L φ m c x hφ0 hφ1 hex hnk
   have hwl' : winLo L ≤ (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1)) (completionWorld π L
-    (.offer m c) x)).1.2 wl ∧
-      (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1)) (completionWorld π L (.offer m c) x)).1.2
+    (.offer m c) x)).val.2 wl ∧
+      (copyWalk π (wall g n φ ((pairEnds L m c).1 + 1)) (completionWorld π L (.offer m c) x)).val.2
         wl ≤ 2 :=
     ⟨by linarith [hwl.1], hwl.2⟩
   have hwk' : winLo L ≤ (copyWalk π (wall g n φ ((pairEnds L m c).2 - 1)) (completionWorld π L
-    (.offer m c) x)).1.2 wk ∧
-      (copyWalk π (wall g n φ ((pairEnds L m c).2 - 1)) (completionWorld π L (.offer m c) x)).1.2
+    (.offer m c) x)).val.2 wk ∧
+      (copyWalk π (wall g n φ ((pairEnds L m c).2 - 1)) (completionWorld π L (.offer m c) x)).val.2
         wk ≤ 2 :=
     ⟨by linarith [hwk.1], hwk.2⟩
   -- the wall terms

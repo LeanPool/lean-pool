@@ -131,7 +131,7 @@ theorem pow_slopeCost_deriv_holder (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ 
 
 /-- The derivative of the strictly convex norm is strictly increasing in the slope chart. -/
 theorem pow_slopeCost_deriv_strictMono (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hd : Differentiable ℝ (slopeCost μ)) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hd : Differentiable ℝ (slopeCost μ)) :
     StrictMono (deriv (slopeCost μ)) := by
   intro x y hxy
   let u := (y - x) / 2

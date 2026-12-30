@@ -676,7 +676,7 @@ theorem exists_nested_neighborhood_composition {S_comp S₀ : Society α β}
   have hKfin : V(C last).Finite := N.finite_V.subset hKG.vertexSet_mono
   obtain ⟨φ, hφ_cw⟩ := exists_isClockwiseDiscHomeo (hDd last).1
   let ν : α → EuclideanPlane := fun v =>
-    if h : v ∈ V(N.G) then (Γ.iso.vertexEquiv ⟨v, h⟩).1 else 0
+    if h : v ∈ V(N.G) then (Γ.iso.vertexEquiv ⟨v, h⟩).val else 0
   have hν : ∀ v (h : v ∈ V(N.G)), graphDrawingVertexSet Γ v = {ν v} := by
     intro v h
     rw [graphDrawingVertexSet_eq_singleton Γ h]

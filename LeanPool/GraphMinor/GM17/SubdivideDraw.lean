@@ -35,12 +35,12 @@ omit [T2Space S] in
 theorem exists_path_of_line {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : ∃ c : I
   → S, IsEdgePath c ∧ c 0 = u ∧ c 1 = v ∧ range c = L := by
   obtain ⟨f, h0, h1⟩ := h
-  refine ⟨fun t => (f t).1, ⟨continuous_subtype_val.comp f.continuous,
+  refine ⟨fun t => (f t).val, ⟨continuous_subtypeVal.comp f.continuous,
     fun s t he => Or.inl (f.injective (Subtype.ext he))⟩, h0, h1, ?_⟩
   ext x
   constructor
   · rintro ⟨t, rfl⟩
-    exact (f t).2
+    exact (f t).property
   · intro hx
     exact ⟨f.symm ⟨x, hx⟩, by simp⟩
 
@@ -50,19 +50,20 @@ theorem exists_path_of_oArc {L : Set S} {u : S} (h : IsOArc L) (hu : u ∈ L) : 
   obtain ⟨g⟩ := h
   have hpi := Real.pi_pos
   let w₀ : Circle := g.symm ⟨u, hu⟩
-  have hval : (g w₀).1 = u := by simp [w₀]
-  refine ⟨fun t => (g (w₀ * Circle.exp (2 * Real.pi * t.1))).1, ⟨?_, fun s t he => ?_⟩, ?_, ?_, ?_⟩
-  · refine continuous_subtype_val.comp (g.continuous.comp ?_)
+  have hval : (g w₀).val = u := by simp [w₀]
+  refine ⟨fun t => (g (w₀ * Circle.exp (2 * Real.pi * t.val))).val, ⟨?_, fun s t he => ?_⟩, ?_, ?_,
+      ?_⟩
+  · refine continuous_subtypeVal.comp (g.continuous.comp ?_)
     exact continuous_const.mul (Circle.exp.continuous.comp (by fun_prop))
   · have h1 := g.injective (Subtype.ext he)
     have h2 := mul_left_cancel h1
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp h2
-    have h3 : (s.1 : ℝ) - t.1 = m := by
-      have : 2 * Real.pi * ((s.1 : ℝ) - t.1 - m) = 0 := by linear_combination hm
+    have h3 : (s.val : ℝ) - t.val = m := by
+      have : 2 * Real.pi * ((s.val : ℝ) - t.val - m) = 0 := by linear_combination hm
       have h4 := (mul_eq_zero.mp this).resolve_left (by positivity)
       linarith
-    have hs := s.2
-    have ht := t.2
+    have hs := s.property
+    have ht := t.property
     have h5 : (m : ℝ) ≤ 1 := by linarith [hs.2, ht.1]
     have h6 : (-1 : ℝ) ≤ m := by linarith [hs.1, ht.2]
     have h7 : m ≤ 1 := by exact_mod_cast h5
@@ -71,22 +72,22 @@ theorem exists_path_of_oArc {L : Set S} {u : S} (h : IsOArc L) (hu : u ∈ L) : 
     rcases hcases with rfl | rfl | rfl
     · right; left
       push_cast at h3
-      exact ⟨Subtype.ext (show (s.1 : ℝ) = 0 by linarith [hs.1, ht.2]),
-        Subtype.ext (show (t.1 : ℝ) = 1 by linarith [hs.1, ht.2])⟩
+      exact ⟨Subtype.ext (show (s.val : ℝ) = 0 by linarith [hs.1, ht.2]),
+        Subtype.ext (show (t.val : ℝ) = 1 by linarith [hs.1, ht.2])⟩
     · left
       push_cast at h3
       exact Subtype.ext (by linarith)
     · right; right
       push_cast at h3
-      exact ⟨Subtype.ext (show (s.1 : ℝ) = 1 by linarith [hs.2, ht.1]),
-        Subtype.ext (show (t.1 : ℝ) = 0 by linarith [hs.2, ht.1])⟩
+      exact ⟨Subtype.ext (show (s.val : ℝ) = 1 by linarith [hs.2, ht.1]),
+        Subtype.ext (show (t.val : ℝ) = 0 by linarith [hs.2, ht.1])⟩
   · simp [hval]
   · have : Circle.exp (2 * Real.pi) = 1 := Circle.exp_two_pi
     simp [this, hval]
   · ext x
     constructor
     · rintro ⟨t, rfl⟩
-      exact (g _).2
+      exact (g _).property
     · intro hx
       obtain ⟨θ, hθ, he⟩ := exists_angle_mem 0 (w₀⁻¹ * g.symm ⟨x, hx⟩)
       have h1 : 0 ≤ θ / (2 * Real.pi) := div_nonneg hθ.1 (by positivity)
@@ -94,32 +95,35 @@ theorem exists_path_of_oArc {L : Set S} {u : S} (h : IsOArc L) (hu : u ∈ L) : 
         rw [div_le_one (by positivity)]
         linarith [hθ.2]
       refine ⟨⟨θ / (2 * Real.pi), h1, h2⟩, ?_⟩
-      change (g (w₀ * Circle.exp (2 * Real.pi * (θ / (2 * Real.pi))))).1 = x
+      change (g (w₀ * Circle.exp (2 * Real.pi * (θ / (2 * Real.pi))))).val = x
       rw [show 2 * Real.pi * (θ / (2 * Real.pi)) = θ by field_simp, he, mul_inv_cancel_left,
         g.apply_symm_apply]
 
 /-- A piece of the unit interval. -/
-def pc (x y : ℝ) : Set I := {t | x ≤ t.1 ∧ t.1 ≤ y}
+def pc (x y : ℝ) : Set I := {t | x ≤ t.val ∧ t.val ≤ y}
 
-theorem IsEdgePath.line {c : I → S} (hc : IsEdgePath c) {x y : I} (hxy : x.1 < y.1) (hne : ¬ (x = 0
-  ∧ y = 1)) : IsLineWithEnds (c '' pc x.1 y.1) (c x) (c y) := by
-  have hx := x.2
-  have hy := y.2
-  let φ : I → I := fun t => ⟨x.1 + t.1 * (y.1 - x.1), by nlinarith [t.2.1, t.2.2, hx.1], by
-    nlinarith [t.2.1, t.2.2, hy.2]⟩
+theorem IsEdgePath.line {c : I → S} (hc : IsEdgePath c) {x y : I} (hxy : x.val <
+    y.val) (hne : ¬ (x = 0
+  ∧ y = 1)) : IsLineWithEnds (c '' pc x.val y.val) (c x) (c y) := by
+  have hx := x.property
+  have hy := y.property
+  let φ : I → I := fun t => ⟨x.val + t.val * (y.val - x.val), by nlinarith [t.property.1,
+      t.property.2, hx.1], by
+    nlinarith [t.property.1, t.property.2, hy.2]⟩
   let e : I → S := fun t => c (φ t)
   have hφ : Continuous φ := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hec : Continuous e := hc.1.comp hφ
   have hφi : Function.Injective φ := fun s t he => by
-    have h1 : x.1 + s.1 * (y.1 - x.1) = x.1 + t.1 * (y.1 - x.1) := congrArg Subtype.val he
-    have h2 : (s.1 - t.1) * (y.1 - x.1) = 0 := by linarith
+    have h1 : x.val + s.val * (y.val - x.val) = x.val + t.val * (y.val - x.val) :=
+        congrArg Subtype.val he
+    have h2 : (s.val - t.val) * (y.val - x.val) = 0 := by linarith
     have h3 := (mul_eq_zero.mp h2).resolve_right (by linarith)
     exact Subtype.ext (by linarith)
-  have hbd : ∀ t, x.1 ≤ (φ t).1 ∧ (φ t).1 ≤ y.1 := fun t => by
-    change x.1 ≤ x.1 + t.1 * (y.1 - x.1) ∧ x.1 + t.1 * (y.1 - x.1) ≤ y.1
-    constructor <;> nlinarith [t.2.1, t.2.2]
+  have hbd : ∀ t, x.val ≤ (φ t).val ∧ (φ t).val ≤ y.val := fun t => by
+    change x.val ≤ x.val + t.val * (y.val - x.val) ∧ x.val + t.val * (y.val - x.val) ≤ y.val
+    constructor <;> nlinarith [t.property.1, t.property.2]
   have hei : Function.Injective e := fun s t he => by
     rcases hc.2 _ _ he with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact hφi h
@@ -137,20 +141,20 @@ theorem IsEdgePath.line {c : I → S} (hc : IsEdgePath c) {x y : I} (hxy : x.1 <
       rw [h1] at h3
       rw [h2] at h4
       exact ⟨Subtype.ext (le_antisymm h4.1 hx.1), Subtype.ext (le_antisymm hy.2 h3.2)⟩
-  have hr : range e = c '' pc x.1 y.1 := by
+  have hr : range e = c '' pc x.val y.val := by
     ext z
     constructor
     · rintro ⟨t, rfl⟩
       exact ⟨φ t, hbd t, rfl⟩
     · rintro ⟨t, ⟨h1, h2⟩, rfl⟩
-      have hd : 0 < y.1 - x.1 := by linarith
-      refine ⟨⟨(t.1 - x.1) / (y.1 - x.1), div_nonneg (by linarith) hd.le, ?_⟩, ?_⟩
+      have hd : 0 < y.val - x.val := by linarith
+      refine ⟨⟨(t.val - x.val) / (y.val - x.val), div_nonneg (by linarith) hd.le, ?_⟩, ?_⟩
       · rw [div_le_one hd]
         linarith
       change c (φ _) = c t
       congr 1
       apply Subtype.ext
-      change x.1 + (t.1 - x.1) / (y.1 - x.1) * (y.1 - x.1) = t.1
+      change x.val + (t.val - x.val) / (y.val - x.val) * (y.val - x.val) = t.val
       field_simp
       ring
   have hem := hec.isClosedEmbedding hei
@@ -199,7 +203,7 @@ theorem t₁_ne_t₂ : t₁ ≠ t₂ := fun h => by
   norm_num [t₁, t₂] at this
 
 /-- The piece of the unit interval with index `i`. -/
-abbrev piece (i : Fin 3) : Set I := pc (pts i).1.1 (pts i).2.1
+abbrev piece (i : Fin 3) : Set I := pc (pts i).1.val (pts i).2.val
 
 theorem mem_piece_of_ne {i j : Fin 3} (hij : i ≠ j) {t : I} (hi : t ∈ piece i)
   (hj : t ∈ piece j) : t = t₁ ∨ t = t₂ := by
@@ -269,33 +273,33 @@ variable {α' β' : Type} {H : Hypergraph α' β'} {a b : ↥H.edgeSet → α'}
 
 /-- A drawing of `H` gives a drawing of its double subdivision. We cut each edge at the points at
 one third and two thirds of its path. -/
-theorem canBeDrawnIn_subdiv (hab : ∀ e : ↥H.edgeSet, H.ends e.1 = {a e, b e})
+theorem canBeDrawnIn_subdiv (hab : ∀ e : ↥H.edgeSet, H.ends e.val = {a e, b e})
   (ha : ∀ e, a e ∈ H.vertexSet) (hb : ∀ e, b e ∈ H.vertexSet) (h : CanBeDrawn S H) :
     GM16.CanBeDrawnIn S (subdiv H a b ha hb) := by
   classical
   obtain ⟨ν, F, h1, h2, h3, h4, h5⟩ := h
   have hpath : ∀ e : ↥H.edgeSet, ∃ c : I → S, IsEdgePath c ∧ c 0 = ν (a e) ∧ c 1 = ν (b e)
-    ∧ range c = F e.1 := by
+    ∧ range c = F e.val := by
     intro e
-    have hia : H.Inc e.1 (a e) := by
-      change a e ∈ H.ends e.1
+    have hia : H.Inc e.val (a e) := by
+      change a e ∈ H.ends e.val
       rw [hab]
       exact Or.inl rfl
-    have hib : H.Inc e.1 (b e) := by
-      change b e ∈ H.ends e.1
+    have hib : H.Inc e.val (b e) := by
+      change b e ∈ H.ends e.val
       rw [hab]
       exact Or.inr rfl
     by_cases hne : a e = b e
-    · have hend : H.ends e.1 = {a e} := by rw [hab, ← hne]; simp
-      obtain ⟨ho, hm⟩ := h3 e.1 e.2 _ hend
+    · have hend : H.ends e.val = {a e} := by rw [hab, ← hne]; simp
+      obtain ⟨ho, hm⟩ := h3 e.val e.property _ hend
       obtain ⟨c, hc, h0, h1', hr⟩ := exists_path_of_oArc ho hm
       exact ⟨c, hc, h0, by rw [h1', hne], hr⟩
-    · exact exists_path_of_line (h2 e.1 e.2 _ _ hia hib hne)
+    · exact exists_path_of_line (h2 e.val e.property _ _ hia hib hne)
   choose c hc hc0 hc1 hcr using hpath
-  have hmemF : ∀ e t, c e t ∈ F e.1 := fun e t => hcr e ▸ mem_range_self t
+  have hmemF : ∀ e t, c e t ∈ F e.val := fun e t => hcr e ▸ mem_range_self t
   have hint : ∀ e t, t ≠ 0 → t ≠ 1 → ∀ v ∈ H.vertexSet, c e t ≠ ν v := by
     intro e t ht0 ht1 v hv he
-    have hi : v ∈ H.ends e.1 := h5 e.1 e.2 v hv (he ▸ hmemF e t)
+    have hi : v ∈ H.ends e.val := h5 e.val e.property v hv (he ▸ hmemF e t)
     rw [hab] at hi
     rcases hi with rfl | rfl
     · rcases (hc e).2 t 0 (he.trans (hc0 e).symm) with h' | ⟨h', -⟩ | ⟨h', -⟩
@@ -309,7 +313,8 @@ theorem canBeDrawnIn_subdiv (hab : ∀ e : ↥H.edgeSet, H.ends e.1 = {a e, b e}
   have hcross : ∀ {e e' : ↥H.edgeSet}, e ≠ e' → ∀ {t t'}, c e t = c e' t'
     → ∃ v ∈ H.vertexSet, c e t = ν v := by
     intro e e' hne t t' he
-    obtain ⟨v, hv, hx⟩ := h4 e.1 e.2 e'.1 e'.2 (fun h => hne (Subtype.ext h)) ⟨hmemF e t, he ▸
+    obtain ⟨v, hv, hx⟩ := h4 e.val e.property e'.val e'.property (fun h => hne (Subtype.ext h))
+        ⟨hmemF e t, he ▸
       hmemF e' t'⟩
     exact ⟨v, hv, hx.symm⟩
   let ν' : SV H → S := fun w => match w with

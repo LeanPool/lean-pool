@@ -151,12 +151,12 @@ theorem ae_isConfinementScale_confinementScale_fullSample (M : ABKModel d)
     (hmom : ∀ k : ℤ, (∫⁻ omega, ENNReal.ofReal (S k omega) ^ p
         ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal C ^ p) :
     ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-      IsConfinementScale (fun n => widenedScale (fun k => S k omega.1) n) L
-        (confinementScale S L omega.1) := by
+      IsConfinementScale (fun n => widenedScale (fun k => S k omega.val) n) L
+        (confinementScale S L omega.val) := by
   have hcut := ae_isConfinementScale_confinementScale
     (Cutoff.cutoffSampleLaw M).toMeasure hmeas hC hp hL hmom
   rw [← map_fullSampleLaw_val M] at hcut
-  exact ae_of_ae_map measurable_subtype_coe.aemeasurable hcut
+  exact ae_of_ae_map measurable_subtypeVal.aemeasurable hcut
 
 /-! ## 3. The diffusivity profile at the confinement scale -/
 
@@ -200,13 +200,13 @@ theorem abs_mul_intrinsicScale_sq_sub_mul_le_confinementScale (M : ABKModel d)
         effectiveDiffusivity M.nu cstar M.gamma ((3 : ℝ) ^ n)| ≤
       C * Real.sqrt M.gamma * |Real.log M.gamma| * sigmaBar n)
     (hconf : ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
-      IsConfinementScale (fun n => widenedScale (fun k => S k omega.1) n) L
-        (confinementScale S L omega.1)) :
+      IsConfinementScale (fun n => widenedScale (fun k => S k omega.val) n) L
+        (confinementScale S L omega.val)) :
     ∀ᵐ omega ∂(fullSampleLaw M).toMeasure,
       |(d : ℝ) * intrinsicScale M.nu cstar M.gamma t ^ 2 -
-          (d : ℝ) * (sigmaBar (confinementScale S L omega.1) * t)| ≤
+          (d : ℝ) * (sigmaBar (confinementScale S L omega.val) * t)| ≤
         ((d : ℝ) * (1 + 2 * C)) * Real.sqrt M.gamma * |Real.log M.gamma| *
-          ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) := by
+          ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) := by
   subst hL
   filter_upwards [hconf] with omega hmconf
   exact abs_mul_intrinsicScale_sq_sub_mul_le_of_isConfinementScale d M.nu_pos hcstar

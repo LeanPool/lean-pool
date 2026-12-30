@@ -379,11 +379,14 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
         hdistinct borrow rhs emitted inp₀ work₀ out₀ hlhs hrhs hresult
         hresultStart hinput hother houtput
     | cons lhsBit lhsTail =>
+      have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
+        rw [hlhs.read_cons]
+        cases lhsBit <;> rfl
+      have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
+        rw [hlhs.read_cons]
+        cases lhsBit <;> decide
       cases rhs with
       | nil =>
-          have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> rfl
           have hrhsBit : decide ((work₀ rhsIdx).read = Γ.one) = false := by
             rw [hrhs.read_nil]
             decide
@@ -391,14 +394,6 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
           let nextBorrow := BinaryRippleSub.borrowBit borrow lhsBit false
           let work₁ := binaryRippleSubScanAdvanceWork lhsIdx rhsIdx resultIdx
             diff work₀
-          have hactive : ¬((work₀ lhsIdx).read = Γ.blank ∧
-              (work₀ rhsIdx).read = Γ.blank) := by
-            intro hblank
-            rw [hlhs.read_cons] at hblank
-            cases lhsBit <;> simp [Γ.ofBool] at hblank
-          have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> decide
           have hstep :
               (binaryRippleSubCoreTM lhsIdx rhsIdx resultIdx).step
                 { state := .scan borrow, input := inp₀, work := work₀,
@@ -410,7 +405,7 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
                     output := out₀ } := by
             simpa [hlhsBit, hrhsBit, diff, nextBorrow, work₁] using
               binaryRippleSubCoreTM_step_active lhsIdx rhsIdx resultIdx borrow
-                inp₀ work₀ out₀ hactive hinput hlhs.read_ne_start
+                inp₀ work₀ out₀ (fun h ↦ hlhsNotBlank h.1) hinput hlhs.read_ne_start
                 hrhs.read_ne_start hother houtput
           have hlhs₁ : (work₁ lhsIdx).HasBinarySuffix lhsTail := by
             simpa [work₁, binaryRippleSubScanAdvanceWork,
@@ -463,9 +458,6 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
             rw [hfinalOther i hil hir hires]
             simp [work₁, binaryRippleSubScanAdvanceWork, hil, hir, hires]
       | cons rhsBit rhsTail =>
-          have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> rfl
           have hrhsBit : decide ((work₀ rhsIdx).read = Γ.one) = rhsBit := by
             rw [hrhs.read_cons]
             cases rhsBit <;> rfl
@@ -473,14 +465,6 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
           let nextBorrow := BinaryRippleSub.borrowBit borrow lhsBit rhsBit
           let work₁ := binaryRippleSubScanAdvanceWork lhsIdx rhsIdx resultIdx
             diff work₀
-          have hactive : ¬((work₀ lhsIdx).read = Γ.blank ∧
-              (work₀ rhsIdx).read = Γ.blank) := by
-            intro hblank
-            rw [hlhs.read_cons] at hblank
-            cases lhsBit <;> simp [Γ.ofBool] at hblank
-          have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> decide
           have hrhsNotBlank : (work₀ rhsIdx).read ≠ Γ.blank := by
             rw [hrhs.read_cons]
             cases rhsBit <;> decide
@@ -495,7 +479,7 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
                     output := out₀ } := by
             simpa [hlhsBit, hrhsBit, diff, nextBorrow, work₁] using
               binaryRippleSubCoreTM_step_active lhsIdx rhsIdx resultIdx borrow
-                inp₀ work₀ out₀ hactive hinput hlhs.read_ne_start
+                inp₀ work₀ out₀ (fun h ↦ hlhsNotBlank h.1) hinput hlhs.read_ne_start
                 hrhs.read_ne_start hother houtput
           have hlhs₁ : (work₁ lhsIdx).HasBinarySuffix lhsTail := by
             simpa [work₁, binaryRippleSubScanAdvanceWork,

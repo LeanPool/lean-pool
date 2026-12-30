@@ -36,21 +36,22 @@ theorem exists_chain (P : ℕ → ℕ → Prop) {A₀ : Set ℕ} (hA₀ : A₀.I
     ∃ e : ℕ → ℕ, (∀ n, e n ∈ A₀) ∧ ∀ n m, n < m → P (e n) (e m) := by
   classical
   let T := {A : Set ℕ // A ⊆ A₀ ∧ A.Infinite}
-  have hstep : ∀ A : T, ∃ a ∈ A.1, {b ∈ A.1 | P a b}.Infinite := fun A ↦ h _ A.2.1 A.2.2
+  have hstep : ∀ A : T, ∃ a ∈ A.val, {b ∈ A.val | P a b}.Infinite :=
+      fun A ↦ h _ A.property.1 A.property.2
   choose f hf hf' using hstep
-  let next : T → T := fun A ↦ ⟨{b ∈ A.1 | P (f A) b}, fun x hx ↦ A.2.1 hx.1, hf' A⟩
+  let next : T → T := fun A ↦ ⟨{b ∈ A.val | P (f A) b}, fun x hx ↦ A.property.1 hx.1, hf' A⟩
   let B : ℕ → T := fun n ↦ next^[n] ⟨A₀, Subset.rfl, hA₀⟩
   have hB : ∀ n, B (n + 1) = next (B n) := fun n ↦ Function.iterate_succ_apply' _ _ _
-  have hanti : ∀ n k, (B (n + k)).1 ⊆ (B n).1 := by
+  have hanti : ∀ n k, (B (n + k)).val ⊆ (B n).val := by
     intro n k
     induction k with
     | zero => exact Subset.rfl
     | succ k ih =>
       rw [← add_assoc, hB]
-      exact Subset.trans (fun x hx ↦ hx.1 : (next (B (n + k))).1 ⊆ (B (n + k)).1) ih
-  refine ⟨fun n ↦ f (B n), fun n ↦ (B n).2.1 (hf _), fun n m hnm ↦ ?_⟩
+      exact Subset.trans (fun x hx ↦ hx.1 : (next (B (n + k))).val ⊆ (B (n + k)).val) ih
+  refine ⟨fun n ↦ f (B n), fun n ↦ (B n).property.1 (hf _), fun n m hnm ↦ ?_⟩
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hnm
-  have h₁ : f (B (n + k + 1)) ∈ (B (n + 1 + k)).1 := by
+  have h₁ : f (B (n + k + 1)) ∈ (B (n + 1 + k)).val := by
     have : n + k + 1 = n + 1 + k := by omega
     rw [this]
     exact hf _
@@ -194,7 +195,7 @@ private theorem theorem_5_5_zero :
     obtain ⟨T, hT⟩ := isCompact_univ.elim_finite_subcover (fun x : Y ↦ connectedComponent x)
       (fun x ↦ isOpen_connectedComponent) (fun x _ ↦ mem_iUnion.mpr ⟨x,
         mem_connectedComponent⟩)
-    refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.1 : ConnectedComponents Y))
+    refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.val : ConnectedComponents Y))
       fun c ↦ ?_
     obtain ⟨z, rfl⟩ := ConnectedComponents.surjective_coe c
     obtain ⟨t, ht, hzt⟩ := mem_iUnion₂.mp (hT (mem_univ z))
@@ -203,7 +204,7 @@ private theorem theorem_5_5_zero :
   have hy : ∀ c, (ConnectedComponents.mk (y c) : ConnectedComponents Y) = c :=
     fun c ↦ (ConnectedComponents.surjective_coe c).choose_spec
   let Z : ConnectedComponents Y → Type := fun c ↦ connectedComponent (y c)
-  let ψ₁ : ∀ c, Z c → S := fun c x ↦ ψ x.1
+  let ψ₁ : ∀ c, Z c → S := fun c x ↦ ψ x.val
   have : ∀ c, Nonempty (Z c) := fun c ↦ ⟨⟨y c, mem_connectedComponent⟩⟩
   have D : ∀ c m, FrameData χ.Φ (R m).Γ Kc (ψ₁ c) := fun c m ↦
     frameData_of_cut hS (R m).fits (hinter (e₂ m)) hcross.lines hY hψ hsheet (y c)
@@ -239,12 +240,12 @@ private theorem theorem_5_5_zero :
     · obtain ⟨z, rfl⟩ := hψ.2.1 x
       refine ⟨(z : ConnectedComponents Y), ⟨z, ?_⟩, rfl⟩
       exact ConnectedComponents.coe_eq_coe'.1 (hy _).symm |> fun h ↦ h
-    · have heq : x.1 = x'.1 := hψ.2.2.1 hoff (fun hK' ↦ hoff (hxy ▸ hK')) hxy
+    · have heq : x.val = x'.val := hψ.2.2.1 hoff (fun hK' ↦ hoff (hxy ▸ hK')) hxy
       have hc : c = c' := by
-        have h₁ : (ConnectedComponents.mk x.1 : ConnectedComponents Y) = c :=
-          (ConnectedComponents.coe_eq_coe'.2 x.2).trans (hy c)
-        have h₂ : (ConnectedComponents.mk x'.1 : ConnectedComponents Y) = c' :=
-          (ConnectedComponents.coe_eq_coe'.2 x'.2).trans (hy c')
+        have h₁ : (ConnectedComponents.mk x.val : ConnectedComponents Y) = c :=
+          (ConnectedComponents.coe_eq_coe'.2 x.property).trans (hy c)
+        have h₂ : (ConnectedComponents.mk x'.val : ConnectedComponents Y) = c' :=
+          (ConnectedComponents.coe_eq_coe'.2 x'.property).trans (hy c')
         rw [← h₁, ← h₂, heq]
       subst hc
       exact congrArg (Sigma.mk c) (Subtype.ext heq)

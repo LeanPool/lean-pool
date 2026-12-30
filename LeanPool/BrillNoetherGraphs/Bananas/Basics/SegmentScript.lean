@@ -129,7 +129,7 @@ theorem segSlope_zero (hlo : lo < target) (hhi : target < hi) :
   rw [segSlope_star]
   by_cases hz : lo = 0
   · rw [ite_eq_left (by omega : lo ≤ 0 ∧ 0 < hi), ite_eq_left hz, hz]
-    simp only [slope]
+    simp only [Utilities.SegmentReflection.slope]
     rw [ite_eq_left (by omega : 0 - 0 < min (target - 0) (hi - 0 - (target - 0)))]
   · rw [ite_eq_right (by omega : ¬ (lo ≤ 0 ∧ 0 < hi)), ite_eq_right hz]
 
@@ -142,7 +142,7 @@ theorem segSlope_last (hlo : lo < target) (hhi : target < hi)
   by_cases heq : hi = spec.length star
   · rw [ite_eq_left (by omega : lo ≤ spec.length star - 1 ∧
       spec.length star - 1 < hi), ite_eq_left heq]
-    simp only [slope]
+    simp only [Utilities.SegmentReflection.slope]
     rw [ite_eq_right (by omega : ¬ (spec.length star - 1 - lo <
         min (target - lo) (hi - lo - (target - lo)))),
       ite_eq_left (by omega : max (target - lo) (hi - lo - (target - lo)) ≤
@@ -168,7 +168,7 @@ theorem segSlope_diff (hlo : lo < target) (hhi : target < hi) (k : ℕ)
         ite_eq_right (by omega : ¬ (k = target)),
         ite_eq_right (by omega : ¬ (k = lo + hi - target)),
         (by omega : k - lo = 0)]
-      simp only [slope]
+      simp only [Utilities.SegmentReflection.slope]
       rw [ite_eq_left (by omega : 0 < min (target - lo) (hi - lo - (target - lo)))]
       ring
     · rcases Nat.lt_or_ge hi k with hcase3 | hcase3

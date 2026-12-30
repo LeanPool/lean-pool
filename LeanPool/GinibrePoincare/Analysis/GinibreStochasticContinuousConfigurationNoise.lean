@@ -51,13 +51,13 @@ noncomputable section
 def ginibreConfigurationNoiseRestriction (n : ℕ)
     (N : C(Icc (-1 : ℝ) 1, Configuration n)) : C(Icc (0 : ℝ) 1, Configuration n) :=
   ⟨fun t => N ⟨t, ⟨by linarith [t.property.1], t.property.2⟩⟩-N ⟨0, by norm_num⟩,
-    (N.continuous.comp (continuous_subtype_val.subtype_mk _)).sub continuous_const⟩
+    (N.continuous.comp (continuous_subtypeVal.subtype_mk _)).sub continuous_const⟩
 
 theorem ginibreConfigurationNoiseRestriction_continuous (n : ℕ) : Continuous
     (ginibreConfigurationNoiseRestriction n) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   exact (continuous_eval.comp (continuous_fst.prodMk
-    ((continuous_subtype_val.comp continuous_snd).subtype_mk _))).sub
+    ((continuous_subtypeVal.comp continuous_snd).subtype_mk _))).sub
       ((continuous_eval_const _).comp continuous_fst)
 
 /-- The continuous configuration noise of the sample `ω` at time `t`, obtained from the

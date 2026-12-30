@@ -38,11 +38,11 @@ def MatSmall [Norm K] (h : ℝ) (A : Matrix m n K) : Prop :=
   ∀ i j, ‖A i j‖ ≤ Real.exp h
 
 /-- Absolute rank bound as a real number. -/
-def LowRank [Fintype n] [Field K] (r : ℝ) (A : Matrix m n K) : Prop :=
+def LowRank [Field K] (r : ℝ) (A : Matrix m n K) : Prop :=
   (A.rank : ℝ) ≤ r
 
 /-- Near up to an arbitrary low-rank error. -/
-def Near [Fintype n] [NormedField K] (r h : ℝ) (A B : Matrix m n K) : Prop :=
+def Near [NormedField K] (r h : ℝ) (A B : Matrix m n K) : Prop :=
   ∃ X, LowRank r X ∧ MatSmall h (A - B - X)
 
 /-- A change of coordinates carrying columns indexed by `n` to columns indexed by `m`. -/

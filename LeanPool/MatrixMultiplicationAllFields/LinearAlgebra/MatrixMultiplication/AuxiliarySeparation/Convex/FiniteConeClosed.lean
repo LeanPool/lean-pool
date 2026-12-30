@@ -34,7 +34,7 @@ theorem mem_pointedCone_hull_range_iff {I E : Type*} [Fintype I]
   rw [PointedCone.hull, Submodule.mem_span_range_iff_exists_fun]
   constructor
   · rintro ⟨c, hc⟩
-    exact ⟨fun i ↦ (c i : ℝ), fun i ↦ (c i).2, hc⟩
+    exact ⟨fun i ↦ (c i : ℝ), fun i ↦ (c i).val_nonneg, hc⟩
   · rintro ⟨c, hc, hcx⟩
     exact ⟨fun i ↦ ⟨c i, hc i⟩, hcx⟩
 
@@ -72,7 +72,7 @@ theorem isClosed_pointedCone_hull_range
   let : Fintype I := Fintype.ofFinite I
   let S := {s : Finset I // LinearIndependent ℝ (fun i : s ↦ A i)}
   have heq : (PointedCone.hull ℝ (Set.range A) : Set E) =
-      ⋃ s : S, (PointedCone.hull ℝ (Set.range (fun i : s.1 ↦ A i)) : Set E) := by
+      ⋃ s : S, (PointedCone.hull ℝ (Set.range (fun i : s.val ↦ A i)) : Set E) := by
     ext x
     constructor
     · intro hx
@@ -82,10 +82,10 @@ theorem isClosed_pointedCone_hull_range
       obtain ⟨s, hs⟩ := Set.mem_iUnion.mp hx
       apply Submodule.span_mono _ hs
       rintro _ ⟨i, rfl⟩
-      exact ⟨i.1, rfl⟩
+      exact ⟨i.val, rfl⟩
   rw [heq]
   exact isClosed_iUnion_of_finite fun s : S ↦
-    isClosed_pointedCone_hull_range_of_linearIndependent _ s.2
+    isClosed_pointedCone_hull_range_of_linearIndependent _ s.property
 
 end MatrixMultiplication.AuxiliarySeparation
 

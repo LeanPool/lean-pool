@@ -101,8 +101,9 @@ theorem parentRingInteraction_term_mul_self (A : MPTensor α (Fin D)) (L N : ℕ
   by_cases hLN : L ≤ N
   · refine Matrix.toLin'.injective (LinearMap.ext fun ψ ↦ ?_)
     ext σ
-    rw [Matrix.toLin'_apply, ← Matrix.mulVec_mulVec,
-      parentRingInteraction_term_mulVec_apply_of_le A L N hLN i _ σ, Matrix.toLin'_apply,
+    rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec,
+      parentRingInteraction_term_mulVec_apply_of_le A L N hLN i _ σ, Matrix.toLin'_apply',
+      Matrix.mulVecLin_apply,
       parentRingInteraction_term_mulVec_apply_of_le A L N hLN i ψ σ]
     let f : NSiteSpace α L := fun τ => ψ (replaceWindow L hLN i σ τ)
     have hwindow :

@@ -21,7 +21,7 @@ namespace PathLaws.Queues
 
 /-- The centered residual queue path obtained by subtracting the workload increment. -/
 noncomputable def r (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) : ℝ :=
-  p.1.1 y + q β p 0 - q β p y
+  p.val.1 y + q β p 0 - q β p y
 
 end PathLaws.Queues
 

@@ -25,7 +25,7 @@ theorem rank_pair_density_loss (p : ℝ) :
     Real.exp (-(11 * p + 7)) ≤ Real.exp (-p) / 4 *
       (Real.exp (-(8 * p + 1)) * (Real.exp (-p) / 4) ^ 2) := by
   have he : Real.exp (-(8 * p + 1)) * Real.exp (-p) ^ 3 = Real.exp (-(11 * p + 1)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   have hright : Real.exp (-p) / 4 *

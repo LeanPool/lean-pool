@@ -27,7 +27,7 @@ shared by `Composition.restart_fixedPoint_diff`.
 
 namespace RegularityStructures.Phi43.Composition
 
-variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - η)
+variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - η)
   (N : ℕ) (hN : 3 ≤ N)
 
 /-- The constant of the one-model window fixed point. -/

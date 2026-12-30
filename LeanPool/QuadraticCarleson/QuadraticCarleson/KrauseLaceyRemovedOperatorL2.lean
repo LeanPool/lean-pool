@@ -167,7 +167,7 @@ theorem eLpNorm_removed_badLengthTailMaximal_sq_le_of_geometry
           f I₀ k₀ s scale hlam R hR x),
           ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (badPieceUniformBound_nonneg f I₀)]
         exact ENNReal.ofReal_le_ofReal hpoint
-      simpa only [mul_pow] using pow_le_pow_left' he 2
+      simpa only [mul_pow] using pow_le_pow_left he 2
     _ = ENNReal.ofReal (badPieceUniformBound f I₀) ^ 2 *
         (∫⁻ x, (overlapCount R x : ℝ≥0∞) ^ 2) := by
       rw [lintegral_const_mul _ ((measurable_overlapCount_cast R).pow_const 2)]

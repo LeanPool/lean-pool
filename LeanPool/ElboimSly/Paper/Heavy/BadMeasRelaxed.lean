@@ -51,7 +51,7 @@ theorem AdaptedCyclic.measurable_clipPath (h : AdaptedCyclic f W) (t : ℝ≥0) 
   let : MeasurableSpace Ω := f t
   have hprog := Base.isStronglyProgressive_of_rc f (fun (s : ℝ≥0) ω => W ω (s : ℝ))
     h.adapted (fun ω s => by
-      have := (h.path ω).rc s s.2
+      have := (h.path ω).rc s s.val_nonneg
       have ht : Tendsto (fun u : ℝ≥0 => (u : ℝ)) (𝓝[≥] s) (𝓝[≥] (s : ℝ)) := by
         refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
         · exact (NNReal.continuous_coe.tendsto s).mono_left nhdsWithin_le_nhds

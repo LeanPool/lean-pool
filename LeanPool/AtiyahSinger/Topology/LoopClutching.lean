@@ -109,10 +109,10 @@ theorem diskBoundary_continuity (p : FiniteMatrixLoop C(X, ℂ)) :
       (hprod.comp (Pullback.continuous_lift Unit F
         (Subtype.val : D → X × Complex.UnitClosedDisc)))
   have hx : Continuous (fun z : Z ↦ z.proj.val.1) :=
-    continuous_fst.comp (continuous_subtype_val.comp hbase)
+    continuous_fst.comp (continuous_subtypeVal.comp hbase)
   let boundaryPoint : D → complexDiskBoundary := fun z ↦ ⟨z.val.2, z.property⟩
   have hboundary : Continuous boundaryPoint :=
-    (continuous_snd.comp continuous_subtype_val).subtype_mk _
+    (continuous_snd.comp continuous_subtypeVal).subtype_mk _
   let c : Z → (Matrix (Fin p.size) (Fin p.size) C(X, ℂ))ˣ := fun z ↦
     p.circleMap (complexDiskBoundaryHomeomorph (boundaryPoint z.proj))
   have hc : Continuous c :=
@@ -135,7 +135,7 @@ theorem diskBoundary_continuity (p : FiniteMatrixLoop C(X, ℂ)) :
     rw [(inducing_pullbackTotalSpaceEmbedding Unit F
       (Subtype.val : D → X × Complex.UnitClosedDisc)).continuous_iff]
     exact hbase.prodMk (continuous_induced_rng.mpr
-      ((continuous_subtype_val.comp hbase).prodMk hf))
+      ((continuous_subtypeVal.comp hbase).prodMk hf))
   constructor
   · apply htotal
     change Continuous (fun z : Z ↦ (fun i j ↦ (c z).val i j z.proj.val.1) *ᵥ z.snd)
@@ -284,7 +284,7 @@ private theorem diskBoundary_block (p q : FiniteMatrixLoop C(X, ℂ)) (z : DiskB
     funext i
     simp
   dsimp only [joinTrivialCoordinates]
-  simp only [LinearEquiv.trans_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearEquiv.trans_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [hcancel]
   apply congrArg (LinearEquiv.funCongrLeft ℂ ℂ finSumFinEquiv.symm)
   simp only [Matrix.mulVecLin_apply, Matrix.fromBlocks_mulVec]
@@ -378,7 +378,7 @@ private theorem diskRelativeClass_of_homotopy {n : ℕ}
   have hc : Continuous c := H.continuous.comp
     (continuous_fst.prodMk
       (complexDiskBoundaryHomeomorph.continuous.comp
-        ((continuous_snd.comp (continuous_subtype_val.comp continuous_snd)).subtype_mk _)))
+        ((continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)).subtype_mk _)))
   have hbase : Continuous (fun z : Z ↦ z.proj) :=
     Pullback.continuous_proj Unit R projTime
   have hcoord : Continuous (fun z : TotalSpace Unit (DiskTrivial n).Fiber ↦
@@ -387,7 +387,7 @@ private theorem diskRelativeClass_of_homotopy {n : ℕ}
     ((Pullback.continuous_lift Unit (DiskTrivial n).Fiber
       (Subtype.val : DiskBoundary → DiskBase)).comp (Pullback.continuous_lift Unit R projTime))
   have hx : Continuous (fun z : Z ↦ z.proj.2.val.1) :=
-    continuous_fst.comp (continuous_subtype_val.comp hbase.snd)
+    continuous_fst.comp (continuous_subtypeVal.comp hbase.snd)
   have hmatrix (f : Z → Matrix (Fin n) (Fin n) C(X, ℂ)) (hf : Continuous f) :
       Continuous (fun z : Z ↦ fun i j ↦ f z i j z.proj.2.val.1) := by
     apply continuous_pi
@@ -406,7 +406,7 @@ private theorem diskRelativeClass_of_homotopy {n : ℕ}
     rw [(inducing_pullbackTotalSpaceEmbedding Unit (DiskTrivial n).Fiber
       (Subtype.val : DiskBoundary → DiskBase)).continuous_iff]
     exact hbase.snd.prodMk (continuous_induced_rng.mpr
-      ((continuous_subtype_val.comp hbase.snd).prodMk hf))
+      ((continuous_subtypeVal.comp hbase.snd).prodMk hf))
   let K : IsoHomotopy r.diskTriple.boundary s.diskTriple.boundary :=
     { iso :=
         { linearEquiv z := (Matrix.GeneralLinearGroup.toLin
@@ -509,7 +509,7 @@ private theorem stablyHomotopic_of_diskBoundarySquare {n m : ℕ} (hnm : n = m)
   let w : C(I, Complex.UnitClosedDisc) :=
     ⟨fun t ↦ (complexDiskBoundaryHomeomorph.symm
       (Circle.exp (2 * Real.pi * (t : ℝ)))).val,
-      continuous_subtype_val.comp (complexDiskBoundaryHomeomorph.symm.continuous.comp
+      continuous_subtypeVal.comp (complexDiskBoundaryHomeomorph.symm.continuous.comp
         (by fun_prop))⟩
   have hw0 : w 0 = 1 := by
     apply Subtype.ext
@@ -531,8 +531,8 @@ private theorem stablyHomotopic_of_diskBoundarySquare {n m : ℕ} (hnm : n = m)
         _ ≤ 1 := by nlinarith [(w t).norm_le_one, s.property.1, s.property.2])
   have hdisk : Continuous (fun st : I × I ↦ disk st.1 st.2) := by
     apply Continuous.subtype_mk
-    exact ((continuous_const.sub continuous_fst.subtype_val).smul continuous_const).add
-      (continuous_fst.subtype_val.smul (Complex.UnitClosedDisc.continuous_coe.comp
+    exact ((continuous_const.sub continuous_fst.subtypeVal).smul continuous_const).add
+      (continuous_fst.subtypeVal.smul (Complex.UnitClosedDisc.continuous_coe.comp
         (w.continuous.comp continuous_snd)))
   have hdisk0 (t : I) : disk 0 t = 1 := by
     apply Subtype.ext
@@ -870,7 +870,7 @@ private theorem exists_diskBoundaryFrames (a : BundleTriple (complexDiskBoundary
   let proj : C(D, X) := ContinuousMap.fst
   let z : C(X, D) :=
     ⟨fun x ↦ (x, 1), continuous_id.prodMk continuous_const⟩
-  let i : C(A, D) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, D) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hj (x : X) : z x ∈ A := by
     change ‖(1 : ℂ)‖ = 1
     exact norm_one
@@ -891,9 +891,9 @@ private theorem exists_diskBoundaryFrames (a : BundleTriple (complexDiskBoundary
               nlinarith [tw.2.2.norm_le_one, tw.1.property.1, tw.1.property.2]) )
       continuous_toFun := continuous_snd.fst.prodMk (by
         apply Continuous.subtype_mk
-        exact ((continuous_const.sub continuous_fst.subtype_val).smul
+        exact ((continuous_const.sub continuous_fst.subtypeVal).smul
           (Complex.UnitClosedDisc.continuous_coe.comp continuous_snd.snd)).add
-            (continuous_fst.subtype_val.smul continuous_const))
+            (continuous_fst.subtypeVal.smul continuous_const))
       map_zero_left := by
         intro w
         refine Prod.ext ?_ ?_
@@ -981,7 +981,7 @@ theorem diskRelativeClass_surjective :
   let proj : C(D, X) := ContinuousMap.fst
   let z : C(X, D) :=
     ⟨fun x ↦ (x, 1), continuous_id.prodMk continuous_const⟩
-  let i : C(A, D) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, D) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hj (x : X) : z x ∈ A := by
     change ‖(1 : ℂ)‖ = 1
     exact norm_one
@@ -1002,7 +1002,7 @@ theorem diskRelativeClass_surjective :
   let w : C(I, Complex.UnitClosedDisc) :=
     ⟨fun t ↦ (complexDiskBoundaryHomeomorph.symm
       (Circle.exp (2 * Real.pi * (t : ℝ)))).val,
-      continuous_subtype_val.comp (complexDiskBoundaryHomeomorph.symm.continuous.comp
+      continuous_subtypeVal.comp (complexDiskBoundaryHomeomorph.symm.continuous.comp
         (by fun_prop))⟩
   let r (t : I) : C(X, A) :=
     ⟨fun x ↦ ⟨(x, w t), (complexDiskBoundaryHomeomorph.symm

@@ -158,7 +158,7 @@ theorem numerics {p m : ℕ} (hp : 2 ≤ p) {l : Fin m → ℝ} (hl : ∀ i, 2 <
   have key : ∀ i : Fin m, 3 * p ≤ (i : ℕ) → l i ≤ √(14 * p) / π * (1 / √((i : ℝ) + 1 - (3 * p :
       ℕ))) := fun i hi => by
     have hi' : (3 * p : ℝ) ≤ i := by exact_mod_cast hi
-    have him : (i : ℝ) + 1 ≤ m := by exact_mod_cast i.2
+    have him : (i : ℝ) + 1 ≤ m := by exact_mod_cast i.isLt
     set x := 2 / (Real.exp (π * l i) - 1) with hx
     have hx0 : 0 < x := (ang_aux (hl i)).1
     have h3 : ((i : ℝ) + 1) * (2 * (π / 3 - √3 / 2 * x)) ≤ ∑ j, 2 * ang (l j) := by

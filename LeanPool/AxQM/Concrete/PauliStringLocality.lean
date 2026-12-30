@@ -173,7 +173,7 @@ theorem card_filter_pauliStringSupport_eq_le (S : Finset (Fin n)) :
   classical
   calc (Finset.univ.filter (fun g : Fin n → Fin 4 => pauliStringSupport g = S)).card
       ≤ (Finset.univ : Finset (S → Fin 4)).card := by
-        refine Finset.card_le_card_of_injOn (fun g => fun i : S => g i.1)
+        refine Finset.card_le_card_of_injOn (fun g => fun i : S => g i.val)
           (fun g _ => Finset.mem_univ _) ?_
         intro g₁ hg₁ g₂ hg₂ heq
         simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hg₁ hg₂

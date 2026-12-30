@@ -296,8 +296,7 @@ private theorem fold_shiftedDihTail (acc coreOut : List ((Fin 6 → ℝ) → ℝ
 /-- **One compositional lemma for all 6 dihedrals and both `plain`/`shift_lo` modes.** -/
 theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
     (k : Nat) (hk : k < 6) (shifted : Bool) (acc : List ((Fin 6 → ℝ) → ℝ))
-    (hinv : PreludeInv acc) :
-    ∃ (f_dih : (Fin 6 → ℝ) → ℝ) (more : List ((Fin 6 → ℝ) → ℝ)),
+    (hinv : PreludeInv acc) : ∃ (f_dih : (Fin 6 → ℝ) → ℝ) (more : List ((Fin 6 → ℝ) → ℝ)),
       FoldI evalOxFun6I (dihNodes k shifted acc.length) acc = some (f_dih :: more ++ acc) ∧
       (f_dih :: more).length = (dihNodes k shifted acc.length).length ∧
       (∀ x, root.mem x → f_dih x = dihYPerm k x) := by
@@ -381,8 +380,7 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
         get_m n5 [n4, n3, n2, n1, n0]
       have hb : OxI.idxGetG ([n5, n4, n3, n2, n1, n0] ++ acc) (base + 3) = some n3 := by
         rw [show [n5, n4, n3, n2, n1, n0] ++ acc = [n5, n4] ++ (n3 :: ([n2, n1, n0] ++ acc)) from
-          rfl,
-            idxGetI_append [n5, n4] _ _ (by simp [base])]
+          rfl, idxGetI_append [n5, n4] _ _ (by simp [base])]
         exact get_m n3 [n2, n1, n0]
       dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, hb]; rfl
     have step7 : evalOxFun6I ([n6, n5, n4, n3, n2, n1, n0] ++ acc) (mk2 4 (6 + i1) (base + 6)) =
@@ -395,8 +393,7 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
       = some n8 := by
       have ha : OxI.idxGetG ([n7, n6, n5, n4, n3, n2, n1, n0] ++ acc) (base + 2) = some n2 := by
         rw [show [n7, n6, n5, n4, n3, n2, n1, n0] ++ acc = [n7, n6, n5, n4, n3] ++ (n2 :: ([n1, n0]
-          ++ acc)) from rfl,
-            idxGetI_append [n7, n6, n5, n4, n3] _ _ (by simp [base])]
+          ++ acc)) from rfl, idxGetI_append [n7, n6, n5, n4, n3] _ _ (by simp [base])]
         exact get_m n2 [n1, n0]
       have hb : OxI.idxGetG ([n7, n6, n5, n4, n3, n2, n1, n0] ++ acc) (base + 7) = some n7 :=
         get_m n7 [n6, n5, n4, n3, n2, n1, n0]
@@ -427,8 +424,7 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
             idxGetI_append [n11, n10] _ _ (by simp [base])]
         exact get_m n9 [n8, n7, n6, n5, n4, n3, n2, n1, n0]
       have hb : OxI.idxGetG ([n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0] ++ acc) (base + 11)
-        = some n11 :=
-        get_m n11 [n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
+        = some n11 := get_m n11 [n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
       dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, hb]; rfl
     exact fold_cons_eq step0 (fold_cons_eq step1 (fold_cons_eq step2 (fold_cons_eq step3
       (fold_cons_eq step4 (fold_cons_eq step5 (fold_cons_eq step6 (fold_cons_eq step7
@@ -474,8 +470,7 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
       have ha : OxI.idxGetG (n13 :: (coreOut ++ acc)) 43 = some (fun _ => Real.pi / 2) := by
         rw [show n13 :: (coreOut ++ acc) = (n13 :: coreOut) ++ acc from rfl,
             get_old _ 43 (by omega)]; exact hinv.hPi2
-      have hb : OxI.idxGetG (n13 :: (coreOut ++ acc)) (base + 13) = some n13 :=
-        get_m n13 coreOut
+      have hb : OxI.idxGetG (n13 :: (coreOut ++ acc)) (base + 13) = some n13 := get_m n13 coreOut
       dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, hb]; rfl
     refine ⟨n14, n13 :: coreOut, fold_cons_eq s13 (fold_cons_eq s14 rfl), rfl, fun x hx => hplain_eq
       x hx⟩
@@ -493,8 +488,7 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
       rw [hperm] at hlt1; dsimp only at hlt1
       simp only [dite_eq_left h1, dite_eq_left h2, dite_eq_left h3, dite_eq_left h4,
         dite_eq_left h5, dite_eq_left h6] at hlt1
-      have ht_eq : n12 x =
-          (-(deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x))) *
+      have ht_eq : n12 x = (-(deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x))) *
             (2 * x ⟨i1, h1⟩ * Real.sqrt (deltaXY x))⁻¹ := by
         simp only [n12, n9, n11, n10, hn8_eq x, zero_sub]
         congr 1; congr 1; ring
@@ -1146,8 +1140,7 @@ private theorem oxNode_weight {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCo
 and ANY `sqrt(Delta)` bracket `(s0,s1,s2,s3)`, the real-function fold of `mkOxNodes` equals
 `oxGenFCfg cfg` pointwise on `root`. Replaces ALL 30 `ShapeG*` + 30 `BridgeG*` per debt! -/
 theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
-    (sig : Nat) (s0 s1 s2 s3 : OxI.QR) :
-    ∃ (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ)),
+    (sig : Nat) (s0 s1 s2 s3 : OxI.QR) : ∃ (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ)),
       FoldI evalOxFun6I (mkOxNodes cfg sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
       (∀ x, root.mem x → ff x = oxGenFCfg cfg x) := by
   obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_prelude s0 s1 s2 s3
@@ -1227,8 +1220,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenKeepA0 : accH.length ≤ accA0.length := by
     simp only [accA0, List.length_append]
     omega
-  have hkeepA0 (j : ℕ) (hj : j < accH.length) :
-      OxI.idxGetG accA0 j = OxI.idxGetG accH j :=
+  have hkeepA0 (j : ℕ) (hj : j < accH.length) : OxI.idxGetG accA0 j = OxI.idxGetG accH j :=
     (idxGetI_append (fa0 :: ma0) accH j (by omega))
   obtain ⟨fa1, ma1, hfa1, hla1, heqa1⟩ :=
     fold_dihAccBlock (cfg.lmMask 1) false 1 (by omega) (base + 5) (base + 6)
@@ -1244,8 +1236,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenKeepA1 : accH.length ≤ accA1.length := by
     simp only [accA1, List.length_append]
     omega
-  have hkeepA1 (j : ℕ) (hj : j < accH.length) :
-      OxI.idxGetG accA1 j = OxI.idxGetG accH j :=
+  have hkeepA1 (j : ℕ) (hj : j < accH.length) : OxI.idxGetG accA1 j = OxI.idxGetG accH j :=
     (idxGetI_append (fa1 :: ma1) accA0 j (by omega)).trans (hkeepA0 j hj)
   obtain ⟨fa2, ma2, hfa2, hla2, heqa2⟩ :=
     fold_dihAccBlock (cfg.lmMask 2) false 2 (by omega) (base + 5) (base + 6)
@@ -1261,8 +1252,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenKeepA2 : accH.length ≤ accA2.length := by
     simp only [accA2, List.length_append]
     omega
-  have hkeepA2 (j : ℕ) (hj : j < accH.length) :
-      OxI.idxGetG accA2 j = OxI.idxGetG accH j :=
+  have hkeepA2 (j : ℕ) (hj : j < accH.length) : OxI.idxGetG accA2 j = OxI.idxGetG accH j :=
     (idxGetI_append (fa2 :: ma2) accA1 j (by omega)).trans (hkeepA1 j hj)
   obtain ⟨fa3, ma3, hfa3, hla3, heqa3⟩ :=
     fold_dihAccBlock (cfg.lmMask 3) false 3 (by omega) (base + 5) (base + 6)
@@ -1278,8 +1268,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenKeepA3 : accH.length ≤ accA3.length := by
     simp only [accA3, List.length_append]
     omega
-  have hkeepA3 (j : ℕ) (hj : j < accH.length) :
-      OxI.idxGetG accA3 j = OxI.idxGetG accH j :=
+  have hkeepA3 (j : ℕ) (hj : j < accH.length) : OxI.idxGetG accA3 j = OxI.idxGetG accH j :=
     (idxGetI_append (fa3 :: ma3) accA2 j (by omega)).trans (hkeepA2 j hj)
   obtain ⟨fa4, ma4, hfa4, hla4, heqa4⟩ :=
     fold_dihAccBlock (cfg.lmMask 4) false 4 (by omega) (base + 5) (base + 6)
@@ -1295,8 +1284,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenKeepA4 : accH.length ≤ accA4.length := by
     simp only [accA4, List.length_append]
     omega
-  have hkeepA4 (j : ℕ) (hj : j < accH.length) :
-      OxI.idxGetG accA4 j = OxI.idxGetG accH j :=
+  have hkeepA4 (j : ℕ) (hj : j < accH.length) : OxI.idxGetG accA4 j = OxI.idxGetG accH j :=
     (idxGetI_append (fa4 :: ma4) accA3 j (by omega)).trans (hkeepA3 j hj)
   obtain ⟨fa5, ma5, hfa5, hla5, heqa5⟩ :=
     fold_dihAccBlock (cfg.lmMask 5) false 5 (by omega) (base + 5) (base + 6)
@@ -1344,8 +1332,7 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   refine ⟨ff, fs, hfoldAll, ?_⟩
   intro x hx
   have hwt := oxNode_weight hroot x hx gR
-  simp only [hff x, heqb x, heqa5 x, heqa4 x, heqa3 x, heqa2 x, heqa1 x,
-    heqa0 x,
+  simp only [hff x, heqb x, heqa5 x, heqa4 x, heqa3 x, heqa2 x, heqa1 x, heqa0 x,
              hth4 x, heq0 x hx, heq1 x hx, heq2 x hx, heq3 x hx, heq4 x hx, heq5 x hx,
              fin6_mk0, fin6_mk1, fin6_mk2, fin6_mk3, fin6_mk4, fin6_mk5]
   rw [hwt 0, hwt 1, hwt 2, hwt 3, hwt 4, hwt 5]

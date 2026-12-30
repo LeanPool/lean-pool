@@ -42,7 +42,7 @@ lemma compact_tag {p : ℕ} {D : Set Momentum} (hD : IsCompact D) {g : Momentum 
   refine (isCompact_univ.elim_directed_cover U ?_ ?_ ?_).elim fun f hf =>
     ⟨_, f.property, fun P hp => hf (mem_univ (⟨P, hp⟩ : D))⟩
   · exact fun f => isOpen_lt (continuous_coe_real_ereal.comp hg.domRestrict)
-      (f.val.continuous_eval.comp continuous_subtype_val)
+      (f.val.continuous_eval.comp continuous_subtypeVal)
   · intro P _
     obtain ⟨f, hf, hlt⟩ := h P.val P.property
     exact mem_iUnion.mpr ⟨⟨f, hf⟩, hlt⟩
@@ -157,7 +157,7 @@ of the failure. -/
 lemma first_tag (hy : T.Taps y 0) (hp : P ∈ g.spec i (x * y)) :
     ∃ a < i, g.spec a x = ∅ ∧ (g.spec (a + 1) x).Nonempty := by
   have hex : ∃ j ≤ i, (g.spec j x).Nonempty :=
-    ⟨i, le_rfl, nonempty_iff_ne_empty.mpr (fun h => (g.empty_mul h hy).subset hp)⟩
+    ⟨i, le_rfl, ne_empty_iff_nonempty.mp (fun h => (g.empty_mul h hy).subset hp)⟩
   classical
   obtain ⟨j, ⟨hji, hj⟩, hmin⟩ := Nat.findX hex
   cases j with

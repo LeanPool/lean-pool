@@ -48,7 +48,7 @@ theorem regularisedBesselLocalGlobalRepresentation
           regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
             (by positivity) (u t) =
             complexifyVectorL2
-              (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1) := by
+              (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val) := by
   obtain ⟨u, hfix, hu⟩ := regularisedBesselLocalRealFixedPoint
     ρ ε hε k b b₀ hb
   exact ⟨u, hfix, hu.1, fun t =>

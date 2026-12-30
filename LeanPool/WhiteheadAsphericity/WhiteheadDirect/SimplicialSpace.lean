@@ -69,7 +69,7 @@ theorem continuous_chart (t : T) : Continuous (D.chart t) :=
   D.quotient.continuous.comp continuous_sigmaMk
 
 theorem continuous_val : Continuous (fun y : D.Space => y.val) :=
-  D.quotient.continuous_iff.mpr (continuous_sigma_iff.mpr fun _ => continuous_subtype_val)
+  D.quotient.continuous_iff.mpr (continuous_sigma_iff.mpr fun _ => continuous_subtypeVal)
 
 instance localPath : LocallyPathConnectedSpace D.Space := by
   let (t : T) : LocallyPathConnectedSpace (D.simplex t) := (D.convex t).locallyPathConnectedSpace _

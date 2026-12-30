@@ -57,14 +57,14 @@ theorem hasGaussianLaw_brownianBridgePath_eval
     let X := fun (w : C(ℝ≥0, ℝ)) (i : ι) => brownianBridgePath h y x w (τ i)
     HasGaussianLaw X P ∧
       (∀ i, MemLp (fun w => X w i) 2 P ∧
-        (∫ w, X w i ∂P) = y + ((τ i).1 - s) / (t - s) * (x - y)) ∧
+        (∫ w, X w i ∂P) = y + ((τ i).val - s) / (t - s) * (x - y)) ∧
       ∀ i j, cov[fun w => X w i, fun w => X w j; P] =
-        min ((τ i).1 - s) ((τ j).1 - s) - ((τ i).1 - s) * ((τ j).1 - s) / (t - s) := by
+        min ((τ i).val - s) ((τ j).val - s) - ((τ i).val - s) * ((τ j).val - s) / (t - s) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   dsimp only
   let L : ℝ≥0 := ⟨t - s, sub_nonneg.mpr h.le⟩
-  let r (i : ι) : ℝ≥0 := ⟨(τ i).1 - s, sub_nonneg.mpr (τ i).2.1⟩
+  let r (i : ι) : ℝ≥0 := ⟨(τ i).val - s, sub_nonneg.mpr (τ i).property.1⟩
   let a (i : ι) : ℝ := (r i : ℝ) / L
   let I := insert L (Finset.univ.image r)
   let proj (v : I) : (I → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj v
@@ -85,7 +85,7 @@ theorem hasGaussianLaw_brownianBridgePath_eval
   have hLp (u : ℝ≥0) := (hBM.isGaussianProcess.hasGaussianLaw_eval u).memLp_two
   have hResidual (i : ι) : MemLp (fun w : C(ℝ≥0, ℝ) => w (r i) - a i * w L) 2 P :=
     (hLp (r i)).sub ((hLp L).const_mul (a i))
-  have hLe (i : ι) : r i ≤ L := sub_le_sub_right (τ i).2.2 s
+  have hLe (i : ι) : r i ≤ L := sub_le_sub_right (τ i).property.2 s
   have := hGaussian.isProbabilityMeasure
   refine ⟨hGaussian, fun i => ⟨(hGaussian.eval i).memLp_two, ?_⟩, fun i j => ?_⟩
   · -- The two Brownian evaluations are centered, leaving only the interpolant.

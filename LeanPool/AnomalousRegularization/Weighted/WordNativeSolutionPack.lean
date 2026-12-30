@@ -59,7 +59,7 @@ theorem exists_finite_weighted_scalar_level (π : ι → ℝ) (hπ : ∀ i, 0 < 
     intro i
     simpa only [Real.norm_eq_abs] using CycleEvolution.cellDrift_entry_bound hM t x i
   have hmmap : Measurable (fun p : Set.Icc ta (ta + S) × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   obtain ⟨C, _, hgate⟩ := Providers.weighted_energy_plane n Kmax (fun _ => 0) Cw
   have hresult := hgate π hπ κ hκ ta (ta + S) (by linarith) ρ 0 hρ (by norm_num)
     (by simp) v hb (hv.1.comp hmmap) (fun t _ => hvs t)

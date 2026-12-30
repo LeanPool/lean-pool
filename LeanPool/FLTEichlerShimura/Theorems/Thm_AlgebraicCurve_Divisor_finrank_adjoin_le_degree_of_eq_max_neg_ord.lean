@@ -100,7 +100,7 @@ theorem solution
   have hfrac : IsFractionRing A E := by
     refine IsFractionRing.of_field A E fun z => ?_
     obtain ⟨r, s, hzrs⟩ :=
-      (IntermediateField.mem_adjoin_simple_iff K (x := (z : F))).mp z.2
+      (IntermediateField.mem_adjoin_simple_iff K (x := (z : F))).mp z.property
     have hrA : Polynomial.aeval xE r ∈ A := by
       rw [hA, Algebra.adjoin_singleton_eq_range_aeval]; exact ⟨r, rfl⟩
     have hsA : Polynomial.aeval xE s ∈ A := by
@@ -132,7 +132,7 @@ theorem solution
         rw [AlgHom.map_adjoin, Set.image_singleton]; rfl
       have ha : algebraMap A F a = (IsScalarTower.toAlgHom K E F) (a : E) := rfl
       rw [ha, ← hmap]
-      exact ⟨(a : E), hA ▸ a.2, rfl⟩
+      exact ⟨(a : E), hA ▸ a.property, rfl⟩
     let φ : A →+* Algebra.adjoin K ({x} : Set F) :=
       (algebraMap A F).codRestrict _ hrange
     have hcomp : (algebraMap (Algebra.adjoin K ({x} : Set F)) F).comp φ = algebraMap A F := by
@@ -160,7 +160,7 @@ theorem solution
     rcases eq_or_ne (u i) 0 with h0 | h0
     · exact Or.inl h0
     refine Or.inr fun v => ?_
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul]
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul]
     rcases le_or_gt 0 (v.ord x) with hvx | hvx
     · have hDv0 : D v = 0 := by rw [hD]; exact max_eq_left (by omega)
       rw [hDv0, mul_zero, neg_zero]
@@ -199,9 +199,9 @@ theorem solution
     have hxj0 : (x : F) ^ j ≠ 0 := pow_ne_zero j hx0
     rw [v.ord_mul hxj0 hui0, show ((x : F) ^ j) = x ^ (j : ℤ) from (zpow_natCast x j).symm,
       v.ord_zpow]
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul]
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul]
     have huiL := (mem_lSpace_iff_ord.mp (hc i)).resolve_left hui0 v
-    simp only [Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul] at huiL
+    simp only [FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul] at huiL
     rcases le_or_gt 0 (v.ord x) with hvx | hvx
     · have hDv0 : D v = 0 := by rw [hD]; exact max_eq_left (by omega)
       rw [hDv0, mul_zero, neg_zero]

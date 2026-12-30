@@ -39,14 +39,14 @@ face is within `Λ S`), some `v` minimizing `ν_q · v` on the `2θ`-approximate
 `{q · v = 1, μ v ≤ 1 + 2θ}` (the finite-scale form of the extreme vector of the limiting face,
 pl:1475) has its band in the strip and of strict type 2. -/
 theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (K : ℕ) (A₀ a κ β : ℝ) (hA₀ : 0 < A₀) (ha : 0 < a) (_hκ : 0 < κ) (hβ : 0 < β) :
     ∃ R Λ : ℝ, 1 ≤ R ∧ 2 ≤ Λ ∧ ∀ Cr : ℝ, 0 < Cr → ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
     ∃ A₁ : ℝ, 2 ≤ A₁ ∧ ∀ A : ℝ, A₁ ≤ A →
     ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ θ : ℝ, 0 < θ → θ ≤ θ₀ →
     ∃ η S₀ D₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ 1 ≤ D₀ ∧ ∀ S : ℝ, S₀ ≤ S →
     ∀ (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p lag : ℝ) (ψ : ℤ → ℝ),
-      2 ≤ n → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      2 ≤ n → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -57,13 +57,13 @@ theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
       let z := Q.getVert r
       D₀ * S ≤ (z.1 : ℝ) →
       (∀ x ∈ stripCompareBox z 1, PowRegularFrom μ n x K A₀ a (Real.sqrt S) ω) →
-      ∀ q : Pt 1, (∀ v : Pt 1, inner ℝ q v ≤ μ.1 v) →
+      ∀ q : Pt 1, (∀ v : Pt 1, inner ℝ q v ≤ μ.val v) →
       ((n : ℝ) - (z.1 : ℝ) ≤ Λ * S → β ≤ q.fst) → ‖q‖ ≤ 1 / β →
       (∀ k : ℕ, k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ A * S →
-        μ.1 (point z - point (Q.getVert k)) - inner ℝ q (point z - point (Q.getVert k)) ≤
+        μ.val (point z - point (Q.getVert k)) - inner ℝ q (point z - point (Q.getVert k)) ≤
           θ * S) →
       (∀ k : ℕ, k ≤ γ'.length → ‖point (γ'.getVert k) - point z‖ ≤ A * S →
-        μ.1 (point (γ'.getVert k) - point z) - inner ℝ q (point (γ'.getVert k) - point z) ≤
+        μ.val (point (γ'.getVert k) - point z) - inner ℝ q (point (γ'.getVert k) - point z) ≤
           θ * S) →
       (∃ k₂ : ℕ, k₂ ≤ r ∧ (A - 1) * S ≤ ‖point (Q.getVert k₂) - point z‖ ∧
         (∀ k : ℕ, k₂ ≤ k → k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ (A + 1) * S) ∧
@@ -71,8 +71,8 @@ theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
           (stripTime 0 n ω (Q.getVert k₂) x).toReal ≤
             (stripTime 0 n ω (Q.getVert k₂) z).toReal + inner ℝ q (point x - point z) +
               (Cr * A ^ (-(1 : ℝ) / 4) + θ) * S) →
-      ∃ v : Pt 1, μ.1 v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1 ∧
-        (∀ v' : Pt 1, μ.1 v' ≤ 1 + 2 * θ → inner ℝ q v' = 1 →
+      ∃ v : Pt 1, μ.val v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1 ∧
+        (∀ v' : Pt 1, μ.val v' ≤ 1 + 2 * θ → inner ℝ q v' = 1 →
           inner ℝ (ccwNormal q) v ≤ inner ℝ (ccwNormal q) v') ∧
         ∀ x ∈ detourBand z q v S δ, InStrip 0 n x ∧ PowStrictSecond n I₁ I₂ g₁ g₂ lag ω x := by
   obtain ⟨lo, L, hlo, hL, hμ⟩ := PtNorm.exists_bounds μ
@@ -185,7 +185,7 @@ theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
     rw [Nat.add_sub_of_le (by omega : r + 1 ≤ m)] at he
     have hh := houtgoing _ hidx (he.symm ▸ hmA)
     rw [he] at hh
-    linarith only [hh, apply_nonneg μ.1 (point (Q.getVert m) - point z)]
+    linarith only [hh, apply_nonneg μ.val (point (Q.getVert m) - point z)]
   have hearly : ∀ m < k, 20 * B * S < ‖point (Q.getVert m) - point z‖ :=
     hnoearly hMS hnS hkr hreg hQnear hkfar hkA
   refine ⟨v, hμv, hv, hmin, ?_⟩
@@ -208,7 +208,7 @@ theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
       · rwa [← he]
       · exact (hklast m hlt hmr).le.trans (by linarith only [hSp])
     let W := point (Q.getVert m) - point z
-    have hgap : μ.1 (-W) - inner ℝ q (-W) ≤ θ * S := by
+    have hgap : μ.val (-W) - inner ℝ q (-W) ≤ θ * S := by
       rw [show -W = point z - point (Q.getVert m) by dsimp only [W]; abel]
       exact hincoming m hmr hmA
     have hξ₁ : inner ℝ q W ≤ -(S / 2) := by
@@ -217,7 +217,7 @@ theorem detourBand_strictSecond (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
     have hξ₂ : -(5 / 2) * S ≤ inner ℝ q W := by
       change |inner ℝ q W - inner ℝ q (point x - point z)| ≤ 2 * C at hξ
       linarith only [(abs_le.mp hξ).1, hξx.1, hCs]
-    have hμW : μ.1 W ≤ 3 * S := by
+    have hμW : μ.val W ≤ 3 * S := by
       rw [inner_neg_right, map_neg_eq_map] at hgap
       linarith only [hgap, hθS, hξ₂, hS]
     refine ⟨le_of_mul_le_mul_left ?_ hlo, side_incoming_below hθ.le hSp hξ₁ hgap hmin⟩

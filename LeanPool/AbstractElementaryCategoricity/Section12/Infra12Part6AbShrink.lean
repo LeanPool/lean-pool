@@ -38,7 +38,7 @@ theorem infra_12_6_ab_shrink {lab : Type u} {arity : lab → ℕ} {J Jstar : Typ
   · have h1 : #↥(Set.range incl) ≤ μ := hJ ▸ Cardinal.mk_range_le
     have hfin : ∀ a, #↥(termSupport (zStar a)) ≤ aleph0 := fun a => by
       unfold termSupport
-      exact (Set.finite_range _).lt_aleph0.le
+      exact (Set.finite_range _).mk_lt_aleph0.le
     have h2 : #↥(tupleSupport zStar) ≤ μ := by
       unfold tupleSupport
       refine (Cardinal.mk_iUnion_le _).trans ?_

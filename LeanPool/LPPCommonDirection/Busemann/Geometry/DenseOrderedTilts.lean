@@ -51,28 +51,28 @@ private theorem exists_increasing_dense_approximants
   let A : Type := {i : ℕ // f (D i) < f x}
   let initial : A := ⟨i₀, hi₀side⟩
   have hstep (n : ℕ) (i : A) :
-      ∃ j : A, dist (D j.1) x < 1 / ((n : ℝ) + 2) ∧ f (D i.1) < f (D j.1) := by
+      ∃ j : A, dist (D j.val) x < 1 / ((n : ℝ) + 2) ∧ f (D i.val) < f (D j.val) := by
     obtain ⟨j, hjdist, hjlower, hjside⟩ :=
-      hselect (f (D i.1)) i.2 (1 / ((n : ℝ) + 2)) (by positivity)
+      hselect (f (D i.val)) i.property (1 / ((n : ℝ) + 2)) (by positivity)
     exact ⟨⟨j, hjside⟩, hjdist, hjlower⟩
   choose next hnext using hstep
   let u : ℕ → A := Nat.rec initial (fun n i => next n i)
-  have hmono : StrictMono (fun n => f (D (u n).1)) := by
+  have hmono : StrictMono (fun n => f (D (u n).val)) := by
     apply strictMono_nat_of_lt_succ
     intro n
     exact (hnext n (u n)).2
-  have hdist (n : ℕ) : dist (D (u n).1) x < 1 / ((n : ℝ) + 1) := by
+  have hdist (n : ℕ) : dist (D (u n).val) x < 1 / ((n : ℝ) + 1) := by
     cases n with
     | zero =>
       dsimp only [u, initial]
       rw [Nat.rec_zero]
       simpa only [Nat.cast_zero, zero_add, div_one] using hi₀dist
     | succ n =>
-      change dist (D (next n (u n)).1) x < 1 / (((n + 1 : ℕ) : ℝ) + 1)
+      change dist (D (next n (u n)).val) x < 1 / (((n + 1 : ℕ) : ℝ) + 1)
       have hcast : (((n + 1 : ℕ) : ℝ) + 1) = (n : ℝ) + 2 := by push_cast; ring
       rw [hcast]
       exact (hnext n (u n)).1
-  have hconv : Tendsto (fun n => D (u n).1) atTop (𝓝 x) := by
+  have hconv : Tendsto (fun n => D (u n).val) atTop (𝓝 x) := by
     apply Metric.tendsto_atTop.mpr
     intro ε hε
     have hradius : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
@@ -81,7 +81,7 @@ private theorem exists_increasing_dense_approximants
       hradius.eventually (Iio_mem_nhds hε)
     obtain ⟨N, hN⟩ := eventually_atTop.1 hevent
     exact ⟨N, fun n hn => (hdist n).trans (hN n hn)⟩
-  exact ⟨fun n => (u n).1, hmono, fun n => (u n).2, hconv⟩
+  exact ⟨fun n => (u n).val, hmono, fun n => (u n).property, hconv⟩
 
 /-- Under the original nonconstant absolute moment above two, one countable dense
 family of actual support tilts approximates every tilt strictly from both sides
@@ -94,14 +94,14 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
     (hg : IsExpectedRateShape μ g) :
     ∃ D : ℕ → SupportTilt g, DenseRange D ∧
       ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-        StrictMono (fun n => (D (a n)).1.1) ∧
-        StrictAnti (fun n => (D (b n)).1.1) ∧
-        (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-        Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-        Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1) ∧
-        StrictAnti (fun n => (D (a n)).1.2) ∧
-        StrictMono (fun n => (D (b n)).1.2) ∧
-        (∀ n, h.1.2 < (D (a n)).1.2 ∧ (D (b n)).1.2 < h.1.2) := by
+        StrictMono (fun n => (D (a n)).val.1) ∧
+        StrictAnti (fun n => (D (b n)).val.1) ∧
+        (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+        Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+        Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) ∧
+        StrictAnti (fun n => (D (a n)).val.2) ∧
+        StrictMono (fun n => (D (b n)).val.2) ∧
+        (∀ n, h.val.2 < (D (a n)).val.2 ∧ (D (b n)).val.2 < h.val.2) := by
   classical
   obtain ⟨_, hhom', hconc'⟩ := expected_rate_shape_geometry_of_absolute_moment μ g hmoment hg
   have hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z := hhom'
@@ -115,20 +115,20 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   obtain ⟨D, hD⟩ := TopologicalSpace.exists_dense_seq (SupportTilt g)
   refine ⟨D, hD, ?_⟩
   intro h
-  let f : SupportTilt g → ℝ := fun k => k.1.1
-  have hf : Continuous f := continuous_fst.comp continuous_subtype_val
+  let f : SupportTilt g → ℝ := fun k => k.val.1
+  have hf : Continuous f := continuous_fst.comp continuous_subtypeVal
   -- Nearby native supports witness the nonempty relative open slices.
   have hbelow : ∀ l : ℝ, l < f h → ∀ r : ℝ, 0 < r →
       ∃ y : SupportTilt g, dist y h < r ∧ l < f y ∧ f y < f h := by
     intro l hl r hr
-    have hgap : 0 < h.1.1 - l := sub_pos.mpr hl
-    let ρ := min r (h.1.1 - l) / 2
+    have hgap : 0 < h.val.1 - l := sub_pos.mpr hl
+    let ρ := min r (h.val.1 - l) / 2
     have hρ : 0 < ρ := by dsimp only [ρ]; positivity
     have hρr : ρ < r := by
-      have hle := min_le_left r (h.1.1 - l)
+      have hle := min_le_left r (h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hr]
-    have hρgap : ρ < h.1.1 - l := by
-      have hle := min_le_right r (h.1.1 - l)
+    have hρgap : ρ < h.val.1 - l := by
+      have hle := min_le_right r (h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hgap]
     obtain ⟨y, _, hy₁, hy₂, _, _, hyside, _, _, _⟩ :=
       exists_nearby_support_tilts_of_absolute_moment μ hmoment hμ g hg h ρ hρ
@@ -143,14 +143,14 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
   have habove : ∀ l : ℝ, l < -f h → ∀ r : ℝ, 0 < r →
       ∃ y : SupportTilt g, dist y h < r ∧ l < -f y ∧ -f y < -f h := by
     intro l hl r hr
-    have hgap : 0 < -h.1.1 - l := sub_pos.mpr hl
-    let ρ := min r (-h.1.1 - l) / 2
+    have hgap : 0 < -h.val.1 - l := sub_pos.mpr hl
+    let ρ := min r (-h.val.1 - l) / 2
     have hρ : 0 < ρ := by dsimp only [ρ]; positivity
     have hρr : ρ < r := by
-      have hle := min_le_left r (-h.1.1 - l)
+      have hle := min_le_left r (-h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hr]
-    have hρgap : ρ < -h.1.1 - l := by
-      have hle := min_le_right r (-h.1.1 - l)
+    have hρgap : ρ < -h.val.1 - l := by
+      have hle := min_le_right r (-h.val.1 - l)
       dsimp only [ρ]; linarith only [hle, hgap]
     obtain ⟨_, y, _, _, hy₁, hy₂, _, hyside, _, _⟩ :=
       exists_nearby_support_tilts_of_absolute_moment μ hmoment hμ g hg h ρ hρ
@@ -166,24 +166,24 @@ theorem exists_dense_ordered_support_family_of_absolute_moment
     exists_increasing_dense_approximants f hf D hD h hbelow
   obtain ⟨b, hbNegMono, hbNegSide, hbConv⟩ :=
     exists_increasing_dense_approximants (fun k => -f k) hf.neg D hD h habove
-  have hbAnti : StrictAnti (fun n => (D (b n)).1.1) := by
+  have hbAnti : StrictAnti (fun n => (D (b n)).val.1) := by
     intro m n hmn
     exact neg_lt_neg_iff.mp (hbNegMono hmn)
-  have hbSide (n : ℕ) : h.1.1 < (D (b n)).1.1 := neg_lt_neg_iff.mp (hbNegSide n)
-  have haSecond : StrictAnti (fun n => (D (a n)).1.2) := by
+  have hbSide (n : ℕ) : h.val.1 < (D (b n)).val.1 := neg_lt_neg_iff.mp (hbNegSide n)
+  have haSecond : StrictAnti (fun n => (D (a n)).val.2) := by
     intro m n hmn
     exact ((supportTilt_coordinate_order g hhom (D (a m)) (D (a n))).1
       (haMono hmn)).1
-  have hbSecond : StrictMono (fun n => (D (b n)).1.2) := by
+  have hbSecond : StrictMono (fun n => (D (b n)).val.2) := by
     intro m n hmn
     exact ((supportTilt_coordinate_order g hhom (D (b n)) (D (b m))).1
       (hbAnti hmn)).1
-  have hsecondSides (n : ℕ) : h.1.2 < (D (a n)).1.2 ∧ (D (b n)).1.2 < h.1.2 :=
+  have hsecondSides (n : ℕ) : h.val.2 < (D (a n)).val.2 ∧ (D (b n)).val.2 < h.val.2 :=
     ⟨((supportTilt_coordinate_order g hhom (D (a n)) h).1 (haSide n)).1,
       ((supportTilt_coordinate_order g hhom h (D (b n))).1 (hbSide n)).1⟩
   exact ⟨a, b, haMono, hbAnti, fun n => ⟨haSide n, hbSide n⟩,
-    continuous_subtype_val.continuousAt.tendsto.comp haConv,
-    continuous_subtype_val.continuousAt.tendsto.comp hbConv,
+    continuous_subtypeVal.continuousAt.tendsto.comp haConv,
+    continuous_subtypeVal.continuousAt.tendsto.comp hbConv,
     haSecond, hbSecond, hsecondSides⟩
 
 end LPP.Busemann

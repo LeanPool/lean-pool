@@ -359,7 +359,7 @@ theorem Module.Basis.mem_smul_top_iff {ι : Type*} [Finite ι] (b : Module.Basis
   · refine Submodule.smul_induction_on hx (fun k hk m _ ↦ ?_) (fun y z hy hz ↦ ?_)
     · rw [map_smul]
       exact K.mul_mem_right _ hk
-    · rw [map_add, Finsupp.add_apply]
+    · rw [map_add, add_apply]
       exact K.add_mem hy hz
   · rw [← b.sum_repr x]
     exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem_smul (h i) Submodule.mem_top
@@ -385,7 +385,7 @@ theorem Module.Basis.isAdicComplete {I : Ideal R} {ι : Type*} [Finite ι]
         fun {m n} hmn ↦ ?_
       have hmem := hf hmn
       rw [SModEq.sub_mem] at hmem ⊢
-      rw [Ideal.smul_top_eq_self, ← Finsupp.sub_apply, ← map_sub]
+      rw [Ideal.smul_top_eq_self, ← sub_apply, ← map_sub]
       exact (b.mem_smul_top_iff _ _).mp hmem i
     choose L hL using hcoord
     refine ⟨∑ i, L i • b i, fun n ↦ ?_⟩
@@ -395,11 +395,11 @@ theorem Module.Basis.isAdicComplete {I : Ideal R} {ι : Type*} [Finite ι]
     rw [SModEq.sub_mem, Ideal.smul_top_eq_self] at hLn
     have hrepr : b.repr (∑ j, L j • b j) i = L i := by
       simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul,
-        mul_one, Finsupp.finsetSum_apply]
+        mul_one, sum_apply]
       exact (Finset.sum_eq_single (f := fun c ↦ (Finsupp.single c (L c)) i) i
         (fun c _ hc ↦ Finsupp.single_eq_of_ne hc.symm)
         (fun h ↦ absurd (Finset.mem_univ i) h)).trans Finsupp.single_eq_same
-    rwa [map_sub, Finsupp.sub_apply, hrepr]
+    rwa [map_sub, sub_apply, hrepr]
 
 end AdicBasis
 

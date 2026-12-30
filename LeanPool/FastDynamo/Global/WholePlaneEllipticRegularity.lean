@@ -109,7 +109,7 @@ theorem inner_schwartzConjH1_eq_tempered_apply
     MeasureTheory.L2.inner_def, wholePlaneL2ToTempered_apply,
     MeasureTheory.Lp.toTemperedDistribution_apply]
   apply integral_congr_ae
-  filter_upwards [(wholePlaneSchwartzConj f).coeFn_toLp 2 volume]
+  filter_upwards [(wholePlaneSchwartzConj f).coeFn_toLp (p := 2) (by norm_num) volume]
     with x hx
   rw [hx, wholePlaneSchwartzConj_apply]
   simp [RCLike.inner_apply]
@@ -146,7 +146,7 @@ theorem gradientPair_schwartzConjH1_eq_neg_laplacian_apply
             (wholePlaneH1FirstDerivative ℂ j g) a := by
     apply integral_congr_ae
     filter_upwards [
-      (∂_{wholePlaneBasis j} (wholePlaneSchwartzConj f)).coeFn_toLp 2 volume]
+      (∂_{wholePlaneBasis j} (wholePlaneSchwartzConj f)).coeFn_toLp (p := 2) (by norm_num) volume]
       with x hx
     rw [hx, lineDeriv_wholePlaneSchwartzConj]
     simp [RCLike.inner_apply]

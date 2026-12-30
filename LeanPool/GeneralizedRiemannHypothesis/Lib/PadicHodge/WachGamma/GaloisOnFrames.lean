@@ -25,19 +25,19 @@ variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {L 
 namespace Lift.KummerChart.JumpLattice
 
 lemma pow_smul_gal_sub_mem_span_of_dvd {g : Gp p} {d m x} (o : ∀ {y}, y ∈ k.bicommutant →
-  d ∣ g • y - y) : (∃ s ∈ k.bicommutant, k.E.1 ^ m • x = algebraMap _ BdR s) → k.E.1 ^ (2 * m) •
+  d ∣ g • y - y) : (∃ s ∈ k.bicommutant, k.E.val ^ m • x = algebraMap _ BdR s) → k.E.val ^ (2 * m) •
   (g • x - x) ∈ BPlus ∙ algebraMap _ _ d := fun ⟨s, f, e⟩ ↦ Submodule.mem_span_singleton.2 (by
   obtain ⟨_, ⟨v, _⟩, ⟨r, _⟩, t, _⟩ := congr(g • $e), pow_dvd_pow_of_dvd (k.associated_smul_E g).dvd'
     m, o (k.ainfToBPlus_mem_bicommutant (k.E ^ m)), o f
   apply_fun algebraMap _ BdR at *
-  use v • (k.E.1 ^ m • t - r * s)
+  use v • (k.E.val ^ m • t - r * s)
   simp [Algebra.smul_def, ← IsScalarTower.algebraMap_apply, pow_mul'] at *
   grind)
 
 include hg
 
 lemma conjForm_mem_forms (h : μ ∈ L.forms) : conjForm μ g ∈ L.forms := fun t s ↦ by
-  simpa [mul_smul, inv_smul_eq_iff] using h (L.ρ g t) ⟨_, hg _ s.2⟩
+  simpa [mul_smul, inv_smul_eq_iff] using h (L.ρ g t) ⟨_, hg _ s.property⟩
 
 /-- If g in Γ satisfies gΓ'g⁻¹ ⊂ Γ', then g maps the module `Lift.KummerChart.JumpLattice.kisinAinf`
 of L into itself. -/

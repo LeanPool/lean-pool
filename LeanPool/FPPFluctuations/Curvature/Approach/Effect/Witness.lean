@@ -28,7 +28,7 @@ open CurvatureVariance FPPLattice SimpleGraph Set
 private theorem approach_column_of_layered {L : ℕ} (hL : 1 ≤ L) {i j : ℤ} {u v : Vertex 1}
     {p : (latticeGraph 1).Walk u v} (hp : IsLayeredWalk L i j p)
     {e : Edge 1} (he : e ∈ walkEdgeSet p) : i * L ≤ edgeColumn e := by
-  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.1 ∈ p.darts.map Dart.edge from he)
+  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.val ∈ p.darts.map Dart.edge from he)
   have he' : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e := Subtype.ext heq
   rw [← he']
   exact (mul_le_mul_of_nonneg_right (hp.1 d hd).2.1 (Int.natCast_nonneg L)).trans

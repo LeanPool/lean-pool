@@ -210,7 +210,7 @@ theorem localDistribution_sobolevToCk (k : ℕ) (s : ℝ) (hs : (n : ℝ) / 2 + 
     (PointwiseConvergenceCLM.evalCLM (RingHom.id ℂ) _ φ).comp
       ((besselRealization n (A.rank (L.frameIndex j)) s).comp (PiLp.proj 2 _ j))
   have hleft : Continuous (fun w : L.SobolevSpace s ↦ L.localDistribution s j w φ) :=
-    T.continuous.comp continuous_subtype_val
+    T.continuous.comp continuous_subtypeVal
   refine (L.denseRange_smoothToSobolev s).induction_on u
     (isClosed_eq hleft (htest'.comp (L.sobolevToCk k s hs).continuous)) ?_
   -- The dense smooth formula identifies the two continuous extensions.

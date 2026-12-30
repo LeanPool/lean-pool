@@ -89,7 +89,7 @@ theorem sum_support_eq (p : Nat.Partition n) (hk : k ≤ n) (hl : l ≤ k) :
 theorem moment_eq_sum_supportMass (p : Nat.Partition n) (hk : k ≤ n) :
     moment p hk = ∑ i : Fin (k + 1), (k.descFactorial i : ℝ) *
       supportMass p ((Nat.le_of_lt_succ i.isLt).trans hk) := by
-  let f : Perm (Fin k) → Fin (k + 1) := fun σ => ⟨σ.support.card,
+  let f : Perm (Fin k) → Fin (k + 1) := fun σ => ⟨σ.supportFinset.card,
     Nat.lt_succ_of_le ((Finset.card_le_univ _).trans_eq (Fintype.card_fin k))⟩
   unfold moment
   rw [← Finset.sum_fiberwise_of_maps_to (g := f) (t := univ) (fun _ _ => mem_univ _)]

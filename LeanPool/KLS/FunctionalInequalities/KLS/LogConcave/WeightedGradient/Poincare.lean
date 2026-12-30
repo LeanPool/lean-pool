@@ -69,7 +69,7 @@ theorem closedWeightedOperator_id_gap_of_literature_le (C : NNReal)
     rw [Energy.Functional.coe_finiteValue]
     calc
       Q (u : Lp ℝ 2 (ν : Measure V)) = PreEnergy.normSqEnergy T u :=
-        congrArg (fun F : Energy.Functional (Lp ℝ 2 (ν : Measure V)) => F u.1) hQ.symm
+        congrArg (fun F : Energy.Functional (Lp ℝ 2 (ν : Measure V)) => F u.val) hQ.symm
       _ = _ := PreEnergy.normSqEnergy_of_mem T u
   rw [hvalue] at hform
   exact_mod_cast hform

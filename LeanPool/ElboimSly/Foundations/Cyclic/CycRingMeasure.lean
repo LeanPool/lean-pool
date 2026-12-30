@@ -122,7 +122,7 @@ theorem entry_ringSet_eq {ν : Measure (I × RingSpace d β)} (hν : CycGood ν)
     simp only [CycEntry.path, CycPath.cut] at hne h3
     rw [CPath.left_cut _ _ hr0 hrl', CPath.cut_fn_of_le _ _ hrl'] at hne h3
     have hsw := envPath_swap hg hr0
-    have hex : ∃ e : Edge d, Edge.Mem ((envPath ν δ).1.left r) e ∧
+    have hex : ∃ e : Edge d, Edge.Mem ((envPath ν δ).val.left r) e ∧
         1 ≤ ν {(δ.copy, (e, δ.clock β r))} := by
       by_contra hno
       exact hne (hsw.2 hno).symm
@@ -133,7 +133,7 @@ theorem entry_ringSet_eq {ν : Measure (I × RingSpace d β)} (hν : CycGood ν)
     refine ⟨⟨r, hr0, hrl, h1, h2, ?_⟩, ?_⟩
     · simp only [CycEntry.path, CycPath.cut]
       rw [CPath.left_cut _ _ hr0 hrl']
-      change (envPath ν δ).1.left r ∈ x.2.1.1
+      change (envPath ν δ).val.left r ∈ x.2.1.val
       rw [h3]; exact Sym2.mem_mk_left _ _
     · change ν {x} ≠ 0
       rw [hx]
@@ -158,7 +158,7 @@ theorem entry_ringSet_eq {ν : Measure (I × RingSpace d β)} (hν : CycGood ν)
     have hsw := envPath_swap hg hr0
     have heq := hsw.1 x.2.1 h3 hone
     have hadj := latticeAdj_of_edge x.2.1 heq
-    have hne : (envPath ν δ).1.left r ≠ (envPath ν δ).1.fn r := by
+    have hne : (envPath ν δ).val.left r ≠ (envPath ν δ).val.fn r := by
       intro hh
       rw [← hh] at hadj
       simp at hadj

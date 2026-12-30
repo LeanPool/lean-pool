@@ -166,9 +166,9 @@ theorem rootClauseB_display_wellPlaced_of_hgrad (d : ℕ) [NeZero d] :
     hsol hgL2 hgW hKhol hKh hKd hCB hCg hCdel hCdM hCWH hdataH0 hdataM0 hC1
     halpha0 halpha1 hdelta hbudget hlam hdataB hdataM hWH hgrad hCest
   -- the σ facts
-  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigmaPos : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hsigmaCoarse : (0 : ℝ) < (Annealed.sigmaBar M (kc + 1) : ℝ) :=
-    (Annealed.sigmaBar M (kc + 1)).2
+    (Annealed.sigmaBar M (kc + 1)).property
   have htrShom : ((Annealed.sigmaBar M (kc + 1) : ℝ))⁻¹ ≤
       rootClauseBTopKs M.gamma m (kc + 1) * ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
     rootClauseBTop_htrShom hS (by omega) hmm0

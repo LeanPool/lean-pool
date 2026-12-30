@@ -39,7 +39,7 @@ def upper (x : X) : Space f := ⟨(x,f x), Or.inr rfl⟩
 /-- Projection onto the domain of the function. -/
 def proj (z : Space f) : X := z.val.1
 
-theorem continuous_proj : Continuous (proj f) := continuous_fst.comp continuous_subtype_val
+theorem continuous_proj : Continuous (proj f) := continuous_fst.comp continuous_subtypeVal
 
 theorem continuous_lower : Continuous (lower f) :=
   (continuous_id.prodMk continuous_const).subtype_mk _
@@ -61,7 +61,7 @@ theorem isClosedEmbedding_lower : IsClosedEmbedding (lower f) := by
     · intro hz
       exact ⟨proj f z, Subtype.ext (Prod.ext rfl (Eq.symm hz))⟩
   rw [e]
-  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
 
 theorem isClosedEmbedding_upper : IsClosedEmbedding (upper f) := by
   refine ⟨Function.LeftInverse.isEmbedding
@@ -75,7 +75,7 @@ theorem isClosedEmbedding_upper : IsClosedEmbedding (upper f) := by
     · intro hz
       exact ⟨proj f z, Subtype.ext (Prod.ext rfl (Eq.symm hz))⟩
   rw [e]
-  exact isClosed_eq (continuous_snd.comp continuous_subtype_val) (f.continuous.comp
+  exact isClosed_eq (continuous_snd.comp continuous_subtypeVal) (f.continuous.comp
     (continuous_proj f))
 
 instance [T1Space X] [ScatteredSpace X] : ScatteredSpace (Space f) :=

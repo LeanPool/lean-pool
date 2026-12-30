@@ -76,7 +76,7 @@ theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u})
   have hs : (s : Set M.carrier) = H := hHfin.coe_toFinset
   have hpre : ∀ z : s, ∃ a, InPointSet D A fA a ∧ g a = (z : M.carrier) := by
     intro z
-    have hz : (z : M.carrier) ∈ g '' {a | InPointSet D A fA a} := hHsub (hs ▸ (z.2))
+    have hz : (z : M.carrier) ∈ g '' {a | InPointSet D A fA a} := hHsub (hs ▸ (z.property))
     obtain ⟨a, ha, hga⟩ := hz
     exact ⟨a, ha, hga⟩
   choose pre hpreP hpreG using hpre
@@ -96,7 +96,7 @@ theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u})
         #(Set.range (⇑fA)) ≤ #(D.M0.carrier) := Cardinal.mk_range_le
         _ = Model.card D.M0 := by simp [Model.card]
         _ = D.lam0 := D.card_eq
-    · exact (le_of_lt (Set.Finite.lt_aleph0 hFfin)).trans hinf
+    · exact (le_of_lt (Set.Finite.mk_lt_aleph0 hFfin)).trans hinf
   obtain ⟨D0, iA, hD0, hiA, hcardD0, hcovA⟩ :=
     exists_strong_hull_exact_card K D.lam0 hls0 hinf A hA hAcard base hbase
   have himgA : ∀ a, ∃ b, iA b = fA a := fun a => hcovA (fA a) (Or.inl ⟨a, rfl⟩)
@@ -113,7 +113,8 @@ theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u})
         #(g '' Set.range iA) ≤ #(D0.carrier) := (Cardinal.mk_image_le).trans Cardinal.mk_range_le
         _ = Model.card D0 := by simp [Model.card]
         _ = D.lam0 := hcardD0
-    · have : #({x} : Set M.carrier) ≤ ℵ₀ := le_of_lt (Set.Finite.lt_aleph0 (Set.finite_singleton x))
+    · have : #({x} : Set M.carrier) ≤ ℵ₀ :=
+        le_of_lt (Set.Finite.mk_lt_aleph0 (Set.finite_singleton x))
       exact this.trans hinf
   obtain ⟨E, e, hE, he, hcardE, hcovE⟩ :=
     exists_strong_hull_exact_card K D.lam0 hls0 hinf M hM hMcard pictured hpic

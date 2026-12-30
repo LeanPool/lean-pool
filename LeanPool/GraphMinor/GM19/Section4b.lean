@@ -250,7 +250,7 @@ theorem IsColouredLinearInflation.of_orient {χ : ColourScheme S α} {P P' : Col
     · have hint : Painting.IsInternal e := by
         by_contra hn
         have hb : Painting.IsBorder e := by
-          rw [Painting.IsBorder, Set.nonempty_iff_ne_empty]
+          rw [Painting.IsBorder, ← Set.ne_empty_iff_nonempty]
           intro hem
           exact hn (Set.disjoint_iff_inter_eq_empty.2 hem)
         have := P.Γ.ncard_of_border he hb

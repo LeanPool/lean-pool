@@ -129,7 +129,7 @@ private def weightedEulerDecompositionToMarked
     have hsplit := x.split_eq
     omega
   have htD : t - 1 < D x.place := by
-    simp only [D, Finsupp.add_apply, Finsupp.single_eq_same]
+    simp only [D, add_apply, Finsupp.single_eq_same]
     omega
   exact {
     divisor := D
@@ -194,19 +194,19 @@ private def weightedMarkedEffectiveDivisorEquivSigma
     (w : I → ℕ) (n : ℕ) :
     WeightedMarkedEffectiveDivisor w n ≃
       Σ D : WeightedEffectiveDivisor w n,
-        Σ P : I, Fin (D.1 P) × Fin (w P) where
+        Σ P : I, Fin (D.val P) × Fin (w P) where
   toFun x :=
     ⟨⟨x.divisor, x.weight_eq⟩, x.place,
       ⟨x.occurrence, x.occurrence_lt⟩,
       ⟨x.label, x.label_lt⟩⟩
   invFun x := {
-    divisor := x.1.1
+    divisor := x.1.val
     place := x.2.1
-    occurrence := x.2.2.1.1
-    label := x.2.2.2.1
-    weight_eq := x.1.2
-    occurrence_lt := x.2.2.1.2
-    label_lt := x.2.2.2.2 }
+    occurrence := x.2.2.1.val
+    label := x.2.2.2.val
+    weight_eq := x.1.property
+    occurrence_lt := x.2.2.1.isLt
+    label_lt := x.2.2.2.isLt }
   left_inv := by intro x; ext <;> rfl
   right_inv := by intro x; rcases x with ⟨D, P, k, l⟩; rfl
 
@@ -234,14 +234,14 @@ private theorem weightedMarkedEffectiveDivisor_card
   rw [Fintype.card_sigma]
   simp only [Fintype.card_sigma, Fintype.card_prod, Fintype.card_fin]
   simp_rw [show ∀ D : WeightedEffectiveDivisor w n,
-      ∑ P : I, D.1 P * w P = n by
+      ∑ P : I, D.val P * w P = n by
     intro D
     calc
-      ∑ P : I, D.1 P * w P = Finsupp.weight w D.1 := by
+      ∑ P : I, D.val P * w P = Finsupp.weight w D.val := by
         rw [Finsupp.weight_apply]
         simpa using
-          (Finsupp.sum_fintype D.1 (fun i c => c • w i) (by simp)).symm
-      _ = n := D.2]
+          (Finsupp.sum_fintype D.val (fun i c => c • w i) (by simp)).symm
+      _ = n := D.property]
   simp [weightedEffectiveDivisorCount]
 
 private def weightedEulerDecompositionEquivSigma
@@ -249,24 +249,24 @@ private def weightedEulerDecompositionEquivSigma
     WeightedEulerDecomposition w n ≃
       Σ ij : {ij : ℕ × ℕ //
           ij ∈ Finset.HasAntidiagonal.antidiagonal n},
-        WeightedEffectiveDivisor w ij.1.1 ×
-          Σ P : {P : I // w P ∣ ij.1.2 + 1}, Fin (w P.1) where
+        WeightedEffectiveDivisor w ij.val.1 ×
+          Σ P : {P : I // w P ∣ ij.val.2 + 1}, Fin (w P.val) where
   toFun x :=
     ⟨⟨(x.leftDegree, x.rightDegree), by
         simpa only [Finset.HasAntidiagonal.mem_antidiagonal] using x.split_eq⟩,
       ⟨⟨x.divisor, x.divisor_weight⟩,
         ⟨⟨x.place, x.divides⟩, ⟨x.label, x.label_lt⟩⟩⟩⟩
   invFun x := {
-    leftDegree := x.1.1.1
-    rightDegree := x.1.1.2
+    leftDegree := x.1.val.1
+    rightDegree := x.1.val.2
     split_eq := by
-      simpa only [Finset.HasAntidiagonal.mem_antidiagonal] using x.1.2
-    divisor := x.2.1.1
-    divisor_weight := x.2.1.2
-    place := x.2.2.1.1
-    divides := x.2.2.1.2
-    label := x.2.2.2.1
-    label_lt := x.2.2.2.2 }
+      simpa only [Finset.HasAntidiagonal.mem_antidiagonal] using x.1.property
+    divisor := x.2.1.val
+    divisor_weight := x.2.1.property
+    place := x.2.2.1.val
+    divides := x.2.2.1.property
+    label := x.2.2.2.val
+    label_lt := x.2.2.2.isLt }
   left_inv := by intro x; ext <;> rfl
   right_inv := by intro x; rcases x with ⟨ij, D, P, l⟩; rfl
 
@@ -295,10 +295,10 @@ private theorem weightedEulerDecomposition_card
   simp only [Fintype.card_prod, Fintype.card_sigma, Fintype.card_fin]
   simp only [weightedEffectiveDivisorCount]
   have hplace (r : ℕ) :
-      (∑ P : {P : I // w P ∣ r}, w P.1) =
+      (∑ P : {P : I // w P ∣ r}, w P.val) =
         ∑ P : I, if w P ∣ r then w P else 0 := by
     calc
-      (∑ P : {P : I // w P ∣ r}, w P.1) =
+      (∑ P : {P : I // w P ∣ r}, w P.val) =
           ∑ P ∈ Finset.univ.filter (fun P : I => w P ∣ r), w P := by
             symm
             exact Finset.sum_subtype _ (by simp) _
@@ -351,15 +351,15 @@ omit [DecidableEq J] in
 private theorem weightedEffectiveDivisor_support_subset_degreeLE
     (w : J → ℕ) (n bound : ℕ) (hn : n ≤ bound)
     (D : WeightedEffectiveDivisor w n) :
-    (D.1.support : Set J) ⊆
+    (D.val.support : Set J) ⊆
       Set.range (Function.Embedding.subtype fun P : J => w P ≤ bound) := by
   intro P hP
-  have hne : D.1 P ≠ 0 := Finsupp.mem_support_iff.mp hP
+  have hne : D.val P ≠ 0 := Finsupp.mem_support_iff.mp hP
   have hle : w P ≤ bound := by
     calc
-      w P ≤ Finsupp.weight w D.1 :=
+      w P ≤ Finsupp.weight w D.val :=
         Finsupp.le_weight_of_ne_zero' w hne
-      _ = n := D.2
+      _ = n := D.property
       _ ≤ bound := hn
   exact ⟨⟨P, hle⟩, rfl⟩
 
@@ -370,7 +370,7 @@ private theorem weightedEffectiveDivisor_embDomain_weight
     Finsupp.weight w
         (Finsupp.embDomain
           (Function.Embedding.subtype fun P : J => w P ≤ bound) E) =
-      Finsupp.weight (fun P : {P : J // w P ≤ bound} => w P.1) E := by
+      Finsupp.weight (fun P : {P : J // w P ≤ bound} => w P.val) E := by
   rw [Finsupp.weight_apply, Finsupp.sum_embDomain,
     Finsupp.weight_apply]
   apply Finsupp.sum_congr
@@ -381,21 +381,21 @@ private def weightedEffectiveDivisorRestrictEquiv
     (w : J → ℕ) (n bound : ℕ) (hn : n ≤ bound) :
     WeightedEffectiveDivisor w n ≃
       WeightedEffectiveDivisor
-        (fun P : {P : J // w P ≤ bound} => w P.1) n where
+        (fun P : {P : J // w P ≤ bound} => w P.val) n where
   toFun D := by
     let e := Function.Embedding.subtype fun P : J => w P ≤ bound
-    let E := Finsupp.comapDomain e D.1 e.injective.injOn
-    have hrecover : Finsupp.embDomain e E = D.1 :=
+    let E := Finsupp.comapDomain e D.val e.injective.injOn
+    have hrecover : Finsupp.embDomain e E = D.val :=
       Finsupp.embDomain_comapDomain
         (weightedEffectiveDivisor_support_subset_degreeLE w n bound hn D)
     exact ⟨E, by
       rw [← weightedEffectiveDivisor_embDomain_weight w bound E,
         hrecover]
-      exact D.2⟩
+      exact D.property⟩
   invFun E := by
     let e := Function.Embedding.subtype fun P : J => w P ≤ bound
-    exact ⟨Finsupp.embDomain e E.1,
-      (weightedEffectiveDivisor_embDomain_weight w bound E.1).trans E.2⟩
+    exact ⟨Finsupp.embDomain e E.val,
+      (weightedEffectiveDivisor_embDomain_weight w bound E.val).trans E.property⟩
   left_inv D := by
     apply Subtype.ext
     dsimp
@@ -404,7 +404,7 @@ private def weightedEffectiveDivisorRestrictEquiv
   right_inv E := by
     apply Subtype.ext
     exact Finsupp.comapDomain_embDomain
-      (Function.Embedding.subtype fun P : J => w P ≤ bound) E.1
+      (Function.Embedding.subtype fun P : J => w P ≤ bound) E.val
 
 end LocalRestriction
 
@@ -435,10 +435,10 @@ private def finiteExtensionEffectiveDivisorWeightEquiv (n : ℕ) :
     {D : FiniteExtensionEffectiveDivisor K L //
       finiteExtensionEffectiveDivisorDegree K L D = n} ≃
       WeightedEffectiveDivisor (finiteExtensionPlaceDegree K L) n where
-  toFun D := ⟨D.1,
-    (finiteExtensionEffectiveDivisorDegree_eq_weight K L D.1).symm.trans D.2⟩
-  invFun D := ⟨D.1,
-    (finiteExtensionEffectiveDivisorDegree_eq_weight K L D.1).trans D.2⟩
+  toFun D := ⟨D.val,
+    (finiteExtensionEffectiveDivisorDegree_eq_weight K L D.val).symm.trans D.property⟩
+  invFun D := ⟨D.val,
+    (finiteExtensionEffectiveDivisorDegree_eq_weight K L D.val).trans D.property⟩
   left_inv D := by apply Subtype.ext; rfl
   right_inv D := by apply Subtype.ext; rfl
 
@@ -449,7 +449,7 @@ private def finiteExtensionEffectiveDivisorRestrictEquiv
       WeightedEffectiveDivisor
         (fun P : {P : FiniteExtensionPlace K L //
             finiteExtensionPlaceDegree K L P ≤ bound} =>
-          finiteExtensionPlaceDegree K L P.1) n := by
+          finiteExtensionPlaceDegree K L P.val) n := by
   classical
   exact (finiteExtensionEffectiveDivisorWeightEquiv K L n).trans
     (weightedEffectiveDivisorRestrictEquiv
@@ -461,15 +461,15 @@ private theorem weightedEffectiveDivisorCount_degreeLE_eq_finiteExtensionCount
     weightedEffectiveDivisorCount
         (fun P : {P : FiniteExtensionPlace K L //
             finiteExtensionPlaceDegree K L P ≤ bound} =>
-          finiteExtensionPlaceDegree K L P.1)
-        (fun P => (finiteExtensionPlaceDegree_pos K L P.1).ne') n =
+          finiteExtensionPlaceDegree K L P.val)
+        (fun P => (finiteExtensionPlaceDegree_pos K L P.val).ne') n =
       finiteExtensionEffectiveDivisorCount K L n := by
   let := finiteExtensionPlaceDegreeLEFintype K L bound
   let := weightedEffectiveDivisorFintype
     (fun P : {P : FiniteExtensionPlace K L //
         finiteExtensionPlaceDegree K L P ≤ bound} =>
-      finiteExtensionPlaceDegree K L P.1)
-    (fun P => (finiteExtensionPlaceDegree_pos K L P.1).ne') n
+      finiteExtensionPlaceDegree K L P.val)
+    (fun P => (finiteExtensionPlaceDegree_pos K L P.val).ne') n
   exact Fintype.card_congr
     (finiteExtensionEffectiveDivisorRestrictEquiv K L n bound hn).symm
 
@@ -479,8 +479,8 @@ noncomputable def finiteExtensionClosedPlaceExtensionCount (r : ℕ) : ℕ := by
   letI := finiteExtensionPlaceDegreeLEFintype K L r
   exact ∑ P : {P : FiniteExtensionPlace K L //
       finiteExtensionPlaceDegree K L P ≤ r},
-    if finiteExtensionPlaceDegree K L P.1 ∣ r then
-      finiteExtensionPlaceDegree K L P.1 else 0
+    if finiteExtensionPlaceDegree K L P.val ∣ r then
+      finiteExtensionPlaceDegree K L P.val else 0
 
 /-- The closed-place extension count is equivalently the sum of the degrees
 over the bounded subtype of places whose degrees divide the level. -/
@@ -490,24 +490,24 @@ theorem finiteExtensionClosedPlaceExtensionCount_eq_sum_degree_dvd
       letI := finiteExtensionPlaceDegreeLEFintype K L r
       ∑ P : {P : {P : FiniteExtensionPlace K L //
           finiteExtensionPlaceDegree K L P ≤ r} //
-        finiteExtensionPlaceDegree K L P.1 ∣ r},
-        finiteExtensionPlaceDegree K L P.1.1 := by
+        finiteExtensionPlaceDegree K L P.val ∣ r},
+        finiteExtensionPlaceDegree K L P.val.val := by
   let := finiteExtensionPlaceDegreeLEFintype K L r
   let PlaceLE := {P : FiniteExtensionPlace K L //
     finiteExtensionPlaceDegree K L P ≤ r}
   let PlaceDvd := {P : PlaceLE //
-    finiteExtensionPlaceDegree K L P.1 ∣ r}
+    finiteExtensionPlaceDegree K L P.val ∣ r}
   let degree : PlaceLE → ℕ := fun P =>
-    finiteExtensionPlaceDegree K L P.1
+    finiteExtensionPlaceDegree K L P.val
   change (∑ P : PlaceLE, if degree P ∣ r then degree P else 0) =
-    ∑ P : PlaceDvd, degree P.1
+    ∑ P : PlaceDvd, degree P.val
   calc
     (∑ P : PlaceLE, if degree P ∣ r then degree P else 0) =
         ∑ P ∈ Finset.univ.filter (fun P : PlaceLE => degree P ∣ r),
           degree P := by
       symm
       exact Finset.sum_filter _ _
-    _ = ∑ P : PlaceDvd, degree P.1 := by
+    _ = ∑ P : PlaceDvd, degree P.val := by
       exact Finset.sum_subtype _ (by intro P; simp [degree]) degree
 
 @[simp]
@@ -516,8 +516,8 @@ theorem finiteExtensionClosedPlaceExtensionCount_zero :
   rw [finiteExtensionClosedPlaceExtensionCount_eq_sum_degree_dvd]
   apply Finset.sum_eq_zero
   intro P _
-  have hpos := finiteExtensionPlaceDegree_pos K L P.1.1
-  have hle := P.1.2
+  have hpos := finiteExtensionPlaceDegree_pos K L P.val.val
+  have hle := P.val.property
   omega
 
 private theorem weightedClosedPlaceExtensionCount_degreeLE_eq_finiteExtensionCount
@@ -526,7 +526,7 @@ private theorem weightedClosedPlaceExtensionCount_degreeLE_eq_finiteExtensionCou
     weightedClosedPlaceExtensionCount
         (fun P : {P : FiniteExtensionPlace K L //
             finiteExtensionPlaceDegree K L P ≤ bound} =>
-          finiteExtensionPlaceDegree K L P.1) r =
+          finiteExtensionPlaceDegree K L P.val) r =
       finiteExtensionClosedPlaceExtensionCount K L r := by
   let := finiteExtensionPlaceDegreeLEFintype K L bound
   let := finiteExtensionPlaceDegreeLEFintype K L r
@@ -535,39 +535,39 @@ private theorem weightedClosedPlaceExtensionCount_degreeLE_eq_finiteExtensionCou
   let Small := {P : FiniteExtensionPlace K L //
     finiteExtensionPlaceDegree K L P ≤ r}
   let SmallInBig := {P : Big //
-    finiteExtensionPlaceDegree K L P.1 ≤ r}
+    finiteExtensionPlaceDegree K L P.val ≤ r}
   let e : SmallInBig ≃ Small := {
-    toFun := fun P => ⟨P.1.1, P.2⟩
-    invFun := fun P => ⟨⟨P.1, P.2.trans hrb⟩, P.2⟩
+    toFun := fun P => ⟨P.val.val, P.property⟩
+    invFun := fun P => ⟨⟨P.val, P.property.trans hrb⟩, P.property⟩
     left_inv := by intro P; rcases P with ⟨⟨P, hPb⟩, hPr⟩; rfl
     right_inv := by intro P; rcases P with ⟨P, hPr⟩; rfl }
   let f : Big → ℕ := fun P =>
-    if finiteExtensionPlaceDegree K L P.1 ∣ r then
-      finiteExtensionPlaceDegree K L P.1 else 0
+    if finiteExtensionPlaceDegree K L P.val ∣ r then
+      finiteExtensionPlaceDegree K L P.val else 0
   let g : Small → ℕ := fun P =>
-    if finiteExtensionPlaceDegree K L P.1 ∣ r then
-      finiteExtensionPlaceDegree K L P.1 else 0
+    if finiteExtensionPlaceDegree K L P.val ∣ r then
+      finiteExtensionPlaceDegree K L P.val else 0
   change (∑ P : Big, f P) = ∑ P : Small, g P
   calc
     (∑ P : Big, f P) =
         ∑ P : Big,
-          if finiteExtensionPlaceDegree K L P.1 ≤ r then f P else 0 := by
+          if finiteExtensionPlaceDegree K L P.val ≤ r then f P else 0 := by
       apply Finset.sum_congr rfl
       intro P _
-      by_cases hle : finiteExtensionPlaceDegree K L P.1 ≤ r
+      by_cases hle : finiteExtensionPlaceDegree K L P.val ≤ r
       · simp [hle]
-      · have hndiv : ¬ finiteExtensionPlaceDegree K L P.1 ∣ r := by
+      · have hndiv : ¬ finiteExtensionPlaceDegree K L P.val ∣ r := by
           intro hdiv
           exact hle (Nat.le_of_dvd hr hdiv)
         simp [f, hle, hndiv]
     _ = ∑ P ∈ Finset.univ.filter
-          (fun P : Big => finiteExtensionPlaceDegree K L P.1 ≤ r), f P := by
+          (fun P : Big => finiteExtensionPlaceDegree K L P.val ≤ r), f P := by
       symm
       exact Finset.sum_filter _ _
-    _ = ∑ P : SmallInBig, f P.1 := by
+    _ = ∑ P : SmallInBig, f P.val := by
       exact Finset.sum_subtype _ (by simp) f
     _ = ∑ P : Small, g P := by
-      exact Fintype.sum_equiv e (fun P : SmallInBig => f P.1) g (by
+      exact Fintype.sum_equiv e (fun P : SmallInBig => f P.val) g (by
         intro P
         rfl)
 
@@ -581,10 +581,10 @@ theorem finiteExtensionEffectiveDivisorPointCountRecurrence :
   intro n
   let PlaceLE := {P : FiniteExtensionPlace K L //
     finiteExtensionPlaceDegree K L P ≤ n + 1}
-  let w : PlaceLE → ℕ := fun P => finiteExtensionPlaceDegree K L P.1
+  let w : PlaceLE → ℕ := fun P => finiteExtensionPlaceDegree K L P.val
   let := finiteExtensionPlaceDegreeLEFintype K L (n + 1)
   have hw : ∀ P : PlaceLE, 0 < w P := fun P =>
-    finiteExtensionPlaceDegree_pos K L P.1
+    finiteExtensionPlaceDegree_pos K L P.val
   have hlocal := weightedEffectiveDivisorPointCountRecurrence w hw n
   calc
     finiteExtensionEffectiveDivisorCount K L (n + 1) * (n + 1) =

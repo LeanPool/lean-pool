@@ -23,10 +23,10 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-/-- Actual complete signed windows and their two policies determine the same
-winner bit. The tied case uses the actual singleton diagrams and their common
-middle to identify cap displacement; no equality of selected cores is used. -/
-theorem rank_winner_choices_eq_of_matching_guarded_window (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (s : ℕ) (hs : 2 ≤ s)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -113,7 +113,20 @@ theorem rank_winner_choices_eq_of_matching_guarded_window (m n : ℕ) (hm : 2 �
           H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++
             (List.replicate 15 c.toWord).flatten).length))
     (hAllowed : ∀ bit, (allowedLeft (f j) bit ↔ otherAllowedLeft (g j) bit) ∧
-      (allowedRight (f j) bit ↔ otherAllowedRight (g j) bit)) :
+      (allowedRight (f j) bit ↔ otherAllowedRight (g j) bit))
+
+include m n hm hn hbound s hs triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun f g oldBase newBase hF hG j hPrevious hNext b c H H' R R' hCube hAllowed in
+/-- Actual complete signed windows and their two policies determine the same
+winner bit. The tied case uses the actual singleton diagrams and their common
+middle to identify cap displacement; no equality of selected cores is used. -/
+theorem rank_winner_choices_eq_of_matching_guarded_window :
     choice (f j).val = otherChoice (g j).val := by
   classical
   have hcore : ∀ i, i ≤ s - 1 → RankCoreHypotheses m n i triangles :=
@@ -240,5 +253,7 @@ theorem rank_winner_choices_eq_of_matching_guarded_window (m n : ℕ) (hm : 2 �
     remF capF rightF midF pF d₁F d₂F d₃F eF tailF hDiagramF hremF hcapF hbodyF hlongF
     remG capG rightG midG pG d₁G d₂G d₃G eG tailG hDiagramG hremG hcapG hbodyG hlongG
     hBaselineDisplacement htie
+
+end
 
 end BurnsideX.Proof

@@ -9,6 +9,7 @@ module
 
 public import LeanPool.WaveTurbulence.Foundations.ClassJR.Chain
 public import LeanPool.WaveTurbulence.Foundations.ClassJR.Lemma58
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # DH21 Lemma 5.10: the expansion of `I_{β₁+λ₁} ⋯ I_{β_{2m}+λ_{2m}}`

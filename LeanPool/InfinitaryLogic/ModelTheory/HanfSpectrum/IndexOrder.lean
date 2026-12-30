@@ -37,10 +37,10 @@ variable {α : Ordinal.{0}}
 
 /-- The ordinal value of a ladder index (the inverse of `ToType.mk`). -/
 noncomputable def idxVal (i : Index α) : Ordinal.{0} :=
-  (ToType.mk.symm i : Set.Iio (α + 2)).1
+  (ToType.mk.symm i : Set.Iio (α + 2)).val
 
 theorem idxVal_lt (i : Index α) : idxVal i < α + 2 :=
-  (ToType.mk.symm i).2
+  (ToType.mk.symm i).property
 
 /-- The ladder index with a given ordinal value. -/
 noncomputable def idxOf (β : Ordinal.{0}) (h : β < α + 2) : Index α :=

@@ -1541,25 +1541,22 @@ theorem P4055T1PlacementNormalization
   have hU' : BandPrototile (qg 0) (BandPackingSymmetryTileAction g' U) := by
     simpa [qg, q, BandPackingSymmetryQuadrupleAction] using
       (htileCov.2.1 (r 0) U).mp hU
-  have hWlabel := PlacementNormalizationProof.hWlabel r i
-      a g'
-  have cyclicIndex (j₀ : Fin 3) := PlacementNormalizationProof.cyclicIndex r a j₀
+  have hWlabel := PlacementNormalizationProof.hWlabel r i a g'
+  have cyclicIndex := PlacementNormalizationProof.cyclicIndex r a
   have cyclicCancel (x y : Fin 3) : x + (y - x) = y := by
     fin_cases x <;> fin_cases y <;> decide +kernel
-  have actionParent (j₀ : Fin 3) := PlacementNormalizationProof.actionParent r a g' j₀
+  have actionParent := PlacementNormalizationProof.actionParent r a g'
   have hrootLabel : qg 0 = BandPackingSymmetryCircleAction g' (r 0) := by
     simp [qg, q, BandPackingSymmetryQuadrupleAction]
   have hW' := (htileCov.2.1 (r i.succ) W).mp hW
   rw [← hWlabel] at hW'
   let sigma : Fin 3 → Fin 3 := fun m =>
     if BandPackingSymmetryReversesOrientation g' then -m else m
-  have hparent (m : Fin 3) := PlacementNormalizationProof.hparent r a g' cyclicIndex actionParent m
-  have hparentAction (m : Fin 3) := hparent m
-  have hrootAction := hrootLabel
+  have hparent := PlacementNormalizationProof.hparent r a g' cyclicIndex actionParent
   have hphaseForward (m : Fin 3) := PlacementNormalizationProof.hphaseForward r a g' hfalse
-      cyclicIndex hrootLabel hparent hparentAction hrootAction m
+      cyclicIndex hrootLabel hparent hparent hrootLabel m
   have hphaseBackward (m : Fin 3) := PlacementNormalizationProof.hphaseBackward r a g' hfalse
-      cyclicIndex hrootLabel hparent hparentAction hrootAction m
+      cyclicIndex hrootLabel hparent hparent hrootLabel m
   have hk : sigma (i - a) = k := by rfl
   have hvectorForward :
       BandVectors.1 (qg k.succ) (qg 0) =
@@ -1572,41 +1569,35 @@ theorem P4055T1PlacementNormalization
   have evenTwo : Even 2 := ⟨1, by decide⟩
   have notEvenOne := PlacementNormalizationProof.notEvenOne
   have notEvenThree := PlacementNormalizationProof.notEvenThree
-  have hnegVal (s₀ : Fin 4) := PlacementNormalizationProof.hnegVal s₀
+  have hnegVal := PlacementNormalizationProof.hnegVal
   let ii : GaussianInt := ⟨0, 1⟩
   have iiSq : ii ^ 2 = -1 := by decide +kernel
   have iiMul : ii * ii = -1 := by simpa [pow_two] using iiSq
-  have iiSquareMul (x : GaussianInt) := PlacementNormalizationProof.iiSquareMul iiMul x
-  have iiNegSquareMul (x : GaussianInt) := PlacementNormalizationProof.iiNegSquareMul iiSquareMul x
-  have iiCaseA' (x : GaussianInt) := PlacementNormalizationProof.iiCaseA' iiNegSquareMul x
-  have iiCaseB' (x : GaussianInt) := PlacementNormalizationProof.iiCaseB' iiNegSquareMul x
-  have iiCaseC' (x : GaussianInt) := PlacementNormalizationProof.iiCaseC' iiSquareMul x
-  have iiCaseD' (x : GaussianInt) := PlacementNormalizationProof.iiCaseD' iiSquareMul x
-  have iiZCaseA (x : GaussianInt) := PlacementNormalizationProof.iiZCaseA iiNegSquareMul x
-  have iiZCaseB (x : GaussianInt) := PlacementNormalizationProof.iiZCaseB iiNegSquareMul x
-  have iiZCaseC (x : GaussianInt) := PlacementNormalizationProof.iiZCaseC iiSquareMul x
-  have iiZCaseD (x : GaussianInt) := PlacementNormalizationProof.iiZCaseD iiSquareMul x
+  have iiSquareMul := PlacementNormalizationProof.iiSquareMul iiMul
+  have iiNegSquareMul := PlacementNormalizationProof.iiNegSquareMul iiSquareMul
+  have iiCaseA' := PlacementNormalizationProof.iiCaseA' iiNegSquareMul
+  have iiCaseB' := PlacementNormalizationProof.iiCaseB' iiNegSquareMul
+  have iiCaseC' := PlacementNormalizationProof.iiCaseC' iiSquareMul
+  have iiCaseD' := PlacementNormalizationProof.iiCaseD' iiSquareMul
+  have iiZCaseA := PlacementNormalizationProof.iiZCaseA iiNegSquareMul
+  have iiZCaseB := PlacementNormalizationProof.iiZCaseB iiNegSquareMul
+  have iiZCaseC := PlacementNormalizationProof.iiZCaseC iiSquareMul
+  have iiZCaseD := PlacementNormalizationProof.iiZCaseD iiSquareMul
   have iiCube := PlacementNormalizationProof.iiCube iiSq
   have negIiSq := PlacementNormalizationProof.negIiSq iiMul
   have negIiCube := PlacementNormalizationProof.negIiCube negIiSq
-  have ladd (g₀ : BandPackingSymmetry) (x y : GaussianInt) := PlacementNormalizationProof.ladd g₀
-      x y
-  have lneg (g₀ : BandPackingSymmetry) (x : GaussianInt) := PlacementNormalizationProof.lneg g₀ x
-  have lquarter (g₀ : BandPackingSymmetry) (x : GaussianInt) :=
-      PlacementNormalizationProof.lquarter lneg g₀ x
-  have lpow (g₀ : BandPackingSymmetry) (n : Nat) (x : GaussianInt) :=
-      PlacementNormalizationProof.lpow lquarter g₀ n x
+  have ladd := PlacementNormalizationProof.ladd
+  have lneg := PlacementNormalizationProof.lneg
+  have lquarter := PlacementNormalizationProof.lquarter lneg
+  have lpow := PlacementNormalizationProof.lpow lquarter
   have hflip : BandVectors.1 (r 0) (r i.succ) =
       ii * BandVectors.1 (r i.succ) (r 0) :=
     ((VectorRecursionLaws r hproper.1).2.2.2.2 hproper i).1
-  have hbackEqual : BandVectors.1 (qg 0) (qg k.succ) =
-      ii * BandVectors.1 (qg k.succ) (qg 0) := PlacementNormalizationProof.hbackEqual r i a g'
-          hvectorForward hvectorBackward lquarter hflip
   let vR := BandVectors.1 (r i.succ) (r 0)
   let vR' := BandVectors.1 (qg k.succ) (qg 0)
   let vL' := BandVectors.1 (qg 0) (qg k.succ)
-  have hbackEq' : vL' = ii * vR' := by
-    simpa [vR', vL'] using hbackEqual
+  have hbackEq' : vL' = ii * vR' :=
+    PlacementNormalizationProof.hbackEqual r i a g' hvectorForward hvectorBackward lquarter hflip
   let t : Fin 4 := if BandPackingSymmetryReversesOrientation g'
     then -s - 1 else s
   have hdispW := PlacementNormalizationProof.hdispW r i s hZpos a g'
@@ -1614,10 +1605,8 @@ theorem P4055T1PlacementNormalization
       negIiSq negIiCube ladd lpow hbackEq'
   have quarterParity (s₀ : Fin 4) := PlacementNormalizationProof.quarterParity evenZero evenTwo
       notEvenOne notEvenThree s₀
-  have reversedAdjacent (a₀ i₀ : Fin 3) (s₀ : Fin 4) :=
-      PlacementNormalizationProof.reversedAdjacent quarterParity a₀ i₀ s₀
-  have normalizedAdjacent (rev : Bool) (a₀ i₀ : Fin 3) (s₀ : Fin 4) :=
-      PlacementNormalizationProof.normalizedAdjacent reversedAdjacent rev a₀ i₀ s₀
+  have reversedAdjacent := PlacementNormalizationProof.reversedAdjacent quarterParity
+  have normalizedAdjacent := PlacementNormalizationProof.normalizedAdjacent reversedAdjacent
   have hZindex := normalizedAdjacent (BandPackingSymmetryReversesOrientation g') a i s
   let j : Fin 3 := if Even t.val then k - 1 else k + 1
   have hZparentIndex := PlacementNormalizationProof.hZparentIndex i s a g' hZindex
@@ -1626,12 +1615,7 @@ theorem P4055T1PlacementNormalization
   have hZlabel := PlacementNormalizationProof.hZlabel r i s a g' actionParent hZcircle
   let adj : Fin 3 := if Even s.val then i - 1 else i + 1
   let mZ : Fin 3 := adj - a
-  have hZrel := hZparentIndex
-  have hZsigma :
-      (if BandPackingSymmetryReversesOrientation g' then -mZ else mZ) = j :=
-          PlacementNormalizationProof.hZsigma i s a g' hZrel
-  have hZsigma' : sigma mZ = j := by
-    simpa [sigma] using hZsigma
+  have hZsigma' : sigma mZ = j := PlacementNormalizationProof.hZsigma i s a g' hZparentIndex
   have hZphaseForward := PlacementNormalizationProof.hZphaseForward r i s a g' cyclicCancel
       hphaseForward hZsigma'
   have hZphaseBackward := PlacementNormalizationProof.hZphaseBackward r i s a g' cyclicCancel
@@ -1650,29 +1634,22 @@ theorem P4055T1PlacementNormalization
   have hZ' := (htileCov.2.1
     (r ((if Even s.val then i - 1 else i + 1).succ)) Z).mp hZ
   rw [← hZlabel] at hZ'
-  have hUpos' : 0 < (qg 0).1 := by
-    rw [hrootLabel, htileCov.1]
-    exact hUpos
+  have hUpos' : 0 < (qg 0).1 := by simpa only [hrootLabel, htileCov.1] using hUpos
   have hWpos' : 0 < (qg k.succ).1 := by
     exact lt_of_lt_of_eq hWpos
       ((congrArg Prod.fst hWlabel).trans (htileCov.1 _)).symm
   have hZpos' : 0 < (qg j.succ).1 := by
     exact lt_of_lt_of_eq hZpos
       ((congrArg Prod.fst hZlabel).trans (htileCov.1 _)).symm
-  have rsub (g₀ : BandPackingSymmetry) (p q₀ : Real × Real) := PlacementNormalizationProof.rsub
-      g₀ p q₀
-  have rsmul (g₀ : BandPackingSymmetry) (c : Real) (p : Real × Real) :=
-      PlacementNormalizationProof.rsmul g₀ c p
-  have rpoint (g₀ : BandPackingSymmetry) (v : GaussianInt) := PlacementNormalizationProof.rpoint
-      g₀ v
-  have rcentroid (g₀ : BandPackingSymmetry) (T₀ : ProtoTile) :=
-      PlacementNormalizationProof.rcentroid g₀ T₀
+  have rsub := PlacementNormalizationProof.rsub
+  have rsmul := PlacementNormalizationProof.rsmul
+  have rpoint := PlacementNormalizationProof.rpoint
+  have rcentroid := PlacementNormalizationProof.rcentroid
   have hWcent' := PlacementNormalizationProof.hWcent' r i s U W hWcent g' rsub rsmul rpoint
       rcentroid
   have hZcent' := PlacementNormalizationProof.hZcent' r i s U Z hZcent g' rsub rsmul rpoint
       rcentroid
-  have hWvec := hdispW
-  have hWcentNorm := PlacementNormalizationProof.hWcentNorm r i s U W a g' hWcent' hWvec
+  have hWcentNorm := PlacementNormalizationProof.hWcentNorm r i s U W a g' hWcent' hdispW
   have hZcentNorm := PlacementNormalizationProof.hZcentNorm r i s U Z a g' hZvec hZcent'
   have hvR : BandPackingSymmetryVectorAction g' vR = vR' := by
     simpa [vR, vR'] using hvectorForward.symm

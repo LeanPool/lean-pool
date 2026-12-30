@@ -46,7 +46,7 @@ lemma le_iSup_slabPair {X : Setting.{u} m} {b : ℝ} (hb : X.IsUpperBound b) (sl
     (z : Pt m) (hw : 0 ≤ sl.width) (ω : X.Ω) {x y : Pt m} (h : Contracts.IsSlabPair sl z x y) :
     X.slabTime b sl ω x y - X.passTime ω x y ≤
       ⨆ q : {q : Pt m × Pt m // Contracts.IsSlabPair sl z q.1 q.2},
-        (X.slabTime b sl ω q.1.1 q.1.2 - X.passTime ω q.1.1 q.1.2) := by
+        (X.slabTime b sl ω q.val.1 q.val.2 - X.passTime ω q.val.1 q.val.2) := by
   have hb0 : 0 ≤ b := upperBound_nonneg X hb ω
   have hface₀ : sl.face₀ ⊆ sl.set := by
     rintro _ ⟨u, hu, rfl⟩
@@ -59,7 +59,7 @@ lemma le_iSup_slabPair {X : Setting.{u} m} {b : ℝ} (hb : X.IsUpperBound b) (sl
     · exact ⟨hface₀ h'.1, hface₁ h'.2⟩
     · exact ⟨hface₁ h'.1, hface₀ h'.2⟩
   have hbdd : BddAbove (range fun q : {q : Pt m × Pt m // Contracts.IsSlabPair sl z q.1 q.2} =>
-      X.slabTime b sl ω q.1.1 q.1.2 - X.passTime ω q.1.1 q.1.2) := by
+      X.slabTime b sl ω q.val.1 q.val.2 - X.passTime ω q.val.1 q.val.2) := by
     refine ⟨b * (Real.sqrt 5 * sl.width), ?_⟩
     rintro _ ⟨⟨q, hq⟩, rfl⟩
     obtain ⟨h1, h2⟩ := hmem hq
@@ -84,7 +84,7 @@ theorem profile_bounds_of (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound b) 
         0 ≤ X.slabTime b sl ω x y - X.passTime ω x y) ∧
       Cited.IsOs X.P 1 (CS * Real.log (2 + sl.width) ^ 2) (fun ω =>
         ⨆ p : {p : Pt m × Pt m // Contracts.IsSlabPair sl z p.1 p.2},
-          (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2)))
+          (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2)))
     {K : ℕ} (hK : 10 ≤ K) {A : ℝ} (hA : 1 ≤ A) {Ct Cl s : ℝ} (hs : 256 ≤ s) (hCt : 0 < Ct)
     (hCl : 0 < Cl) (hW : 4 * Real.sqrt m * W K A s ≤ s / 128)
     (hlog : CS * Real.log (2 + s) ^ 2 ≤ Q K A s)

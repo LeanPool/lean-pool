@@ -97,15 +97,15 @@ theorem tuple_encode_injective {k : ℕ} {f g : Fin k → BitStr}
 `T` past the length of an encoded tuple. -/
 noncomputable def tupleEmbed (k B T : ℕ) (hT : k * (4 * B + 2) + 1 ≤ T) :
     (Fin k → Answers B) ↪ Answers T where
-  toFun aa := ⟨(list (List.ofFn fun i => encode (aa i).1)).toBitsPost,
-    (length_toBitsPost_list_le k B _ fun i => (aa i).2).trans hT⟩
+  toFun aa := ⟨(list (List.ofFn fun i => encode (aa i).val)).toBitsPost,
+    (length_toBitsPost_list_le k B _ fun i => (aa i).property).trans hT⟩
   inj' aa bb h := by
     have := tuple_encode_injective (congrArg Subtype.val h)
     funext i
     exact Subtype.ext (congrFun this i)
 
 theorem tupleEmbed_val (k B T : ℕ) (hT : k * (4 * B + 2) + 1 ≤ T) (aa : Fin k → Answers B) :
-    (tupleEmbed k B T hT aa).1 = (list (List.ofFn fun i => encode (aa i).1)).toBitsPost := rfl
+    (tupleEmbed k B T hT aa).val = (list (List.ofFn fun i => encode (aa i).val)).toBitsPost := rfl
 
 /-! ## The game of the output is the repeated game -/
 
@@ -143,7 +143,7 @@ theorem game_D_tuple (T : ℕ) (hT : Repetition.reps lam tau n *
       (tupleEmbed _ _ T hT bb) = (midGame V lam tau beta n).D x y aa bb := by
   classical
   have key := repDecider_accepts_iff V.sampler V.decider lam tau beta n (toBits x) (toBits y)
-    (tupleEmbed _ _ T hT aa).1 (tupleEmbed _ _ T hT bb).1
+    (tupleEmbed _ _ T hT aa).val (tupleEmbed _ _ T hT bb).val
   simp only [Verifier.game, midGame, Game.reindex, Game.repeat, tupleEmbed_val, questionsEquiv,
     blockEquiv, Equiv.coe_fn_mk]
   apply decide_eq_decide.mpr
@@ -160,8 +160,8 @@ theorem game_D_tuple (T : ℕ) (hT : Repetition.reps lam tau n *
       toBits_block y i
     exact decide_eq_true (by erw [hx, hy]; exact (hall i).2.2)
   · intro h
-    refine ⟨(length_toBits x).trans rfl, (length_toBits y).trans rfl, fun i => (aa i).1,
-      fun i => (bb i).1, rfl, rfl, fun i => ⟨(aa i).2, (bb i).2, ?_⟩⟩
+    refine ⟨(length_toBits x).trans rfl, (length_toBits y).trans rfl, fun i => (aa i).val,
+      fun i => (bb i).val, rfl, rfl, fun i => ⟨(aa i).property, (bb i).property, ?_⟩⟩
     have hx : toBits (block finProdFinEquiv i x) = chunk (V.sampler.dim n) i (toBits x) :=
       toBits_block x i
     have hy : toBits (block finProdFinEquiv i y) = chunk (V.sampler.dim n) i (toBits y) :=

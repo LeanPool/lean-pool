@@ -45,8 +45,8 @@ private theorem orient_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnC
       (∀ a b : ℤ, |f a - f b + deriv (slopeCost μ) t * ((a : ℝ) - b)| ≤ 2 * η * |(a : ℝ) - b|) →
       PowNearTerminal n ω f i y q 3 →
       (walkCost ω (q.drop r) : ℝ) -
-        fderiv ℝ (fun w => μ.1 w) (pt2 1 t) (point (vtx n y) - point (q.getVert r)) ≤
-        μ.1 (pt2 0 1) + (21 + 15 * T) * A * d * S + (2 * η) * ((B + (15 * T + 1)) * S) + 3 := by
+        fderiv ℝ (fun w => μ.val w) (pt2 1 t) (point (vtx n y) - point (q.getVert r)) ≤
+        μ.val (pt2 0 1) + (21 + 15 * T) * A * d * S + (2 * η) * ((B + (15 * T + 1)) * S) + 3 := by
   obtain ⟨M, hM, hlocal⟩ := powPatch_local_estimates A a d hA ha hd
   refine ⟨M, hM, ?_⟩
   intro n K z l S t η ω f i y q r hn hz hreg hMS hl hface hnear ht hη hnwidth hy hpen hroute
@@ -54,7 +54,7 @@ private theorem orient_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnC
   let W := (n : ℝ) - x.1
   let b := round (W * t + (x.2 0 : ℝ))
   let e := (b : ℝ) - (x.2 0 : ℝ) - W * t
-  let D := fderiv ℝ (fun w => μ.1 w) (pt2 1 t)
+  let D := fderiv ℝ (fun w => μ.val w) (pt2 1 t)
   have hS : 1 ≤ S := hM.trans hMS
   have hx : InStrip 0 n x := contact_support_inStrip q hroute.1
     ⟨le_rfl, Int.natCast_nonneg n⟩ (Walk.getVert_mem_support q r)
@@ -104,13 +104,14 @@ private theorem orient_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnC
     change D _ - D _ = _ at h
     rw [sub_sub_sub_cancel_right] at h
     exact h
-  have hround : μ.1 (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ μ.1 (pt2 0 1) :=
+  have hround : μ.val (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤
+      μ.val (pt2 0 1) :=
   by
     have h := powPatch_support_gap_of_rounding μ hC1 t W e hW₀
     have he' : W * t + e = (b : ℝ) - x.2 0 := by dsimp [e]; ring
     rw [he', ← hdistB] at h
-    have hm := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ 2 * μ.1 (pt2 0 1))
-    change μ.1 _ - D _ ≤ _ at h
+    have hm := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ 2 * μ.val (pt2 0 1))
+    change μ.val _ - D _ ≤ _ at h
     linarith only [h, hm]
   have hyb : |(y : ℝ) - b| ≤ (B + (15 * T + 1)) * S := by
     rw [show (y : ℝ) - b = ((y : ℝ) - x.2 0) - ((b : ℝ) - x.2 0) by ring]
@@ -136,12 +137,12 @@ theorem orient_exists_macroscopic_gap (μ : PtNorm 1)
       (∀ i : ℕ, ‖point (γ.getVert i) - point (γ.getVert j)‖ ≤ B * n) →
       ∀ i : ℕ,
         let v := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-        μ.1 v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t) v ≤ δ * n := by
+        μ.val v - fderiv ℝ (fun w => μ.val w) (pt2 1 t) v ≤ δ * n := by
   let Q := 21 + 15 * T
   let V := 18 + 15 * T
   let d := min (1 / (10 * Q * B)) (δ / (4 * (Q + 3) * A * B))
   let η := δ / (8 * V * B)
-  let C := μ.1 (pt2 0 1) + 3
+  let C := μ.val (pt2 0 1) + 3
   have hB₀ : 0 < B := zero_lt_one.trans_le hB
   have hQ : 0 < Q := by dsimp [Q]; positivity
   have hV : 0 < V := by dsimp [V]; positivity
@@ -154,7 +155,7 @@ theorem orient_exists_macroscopic_gap (μ : PtNorm 1)
   intro n K l t ω f k y γ j hn hMn hl hreg ht hpen hnear hbox i
   let x := γ.getVert j
   let S := B * (n : ℝ)
-  let L := fderiv ℝ (fun w => μ.1 w) (pt2 1 t)
+  let L := fderiv ℝ (fun w => μ.val w) (pt2 1 t)
   have hN : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
   have hNS : (n : ℝ) ≤ S := le_mul_of_one_le_left hN hB
   have hs : InStrip 0 n (vtx 0 k) := ⟨le_rfl, Int.natCast_nonneg n⟩
@@ -197,9 +198,9 @@ theorem orient_exists_macroscopic_gap (μ : PtNorm 1)
     have h := congrArg (fun w : Pt 1 => w.fst) ht'
     change (1 : ℝ) = 0 at h
     exact one_ne_zero h
-  have hL : ∀ w, L w ≤ μ.1 w := fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀)
+  have hL : ∀ w, L w ≤ μ.val w := fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀)
   have hf {u v : Vertex 1} (hu : ‖point u - point x‖ ≤ S) (hv : ‖point v - point x‖ ≤ S) :
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ A * d * S :=
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ A * d * S :=
     (hlocal hx hreg hM₂S hlS hu hv).1
   let q := min i j
   let r := max i j
@@ -239,10 +240,10 @@ theorem orient_exists_macroscopic_gap (μ : PtNorm 1)
 
 /-- The gap to the vertical slope bounds the Lipschitz constant of the terminal price. -/
 theorem orient_terminal_lipschitz (μ : PtNorm 1) {κ η p : ℝ} (hη : η ≤ κ)
-    (hp : |p| ≤ μ.1 (pt2 0 1) - 2 * κ) (ψ : ℤ → ℝ)
+    (hp : |p| ≤ μ.val (pt2 0 1) - 2 * κ) (ψ : ℤ → ℝ)
     (hψ : ∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) :
     ∀ a b : ℤ, |(-p * a + ψ a) - (-p * b + ψ b)| ≤
-      (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b| := by
+      (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b| := by
   intro a b
   rw [show -p * (a : ℝ) + ψ a - (-p * b + ψ b) =
     -p * ((a : ℝ) - b) + (ψ a - ψ b) by ring]
@@ -257,9 +258,9 @@ theorem orient_terminal_lipschitz (μ : PtNorm 1) {κ η p : ℝ} (hη : η ≤ 
 theorem orient_mul_norm_le_fst (μ : PtNorm 1) {β t : ℝ} {v : Pt 1}
     (hv : 0 < ‖v‖)
     (hforward : ∀ e : Pt 1, ‖e‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) (pt2 1 t)‖ ≤ β →
+      ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) (pt2 1 t)‖ ≤ β →
       β ≤ e.fst)
-    (hclose : ‖fderiv ℝ (fun z => μ.1 z) v - fderiv ℝ (fun z => μ.1 z) (pt2 1 t)‖ ≤ β) :
+    (hclose : ‖fderiv ℝ (fun z => μ.val z) v - fderiv ℝ (fun z => μ.val z) (pt2 1 t)‖ ≤ β) :
     β * ‖v‖ ≤ v.fst := by
   have h := hforward (‖v‖⁻¹ • v)
     (norm_smul_inv_norm (𝕜 := ℝ) (norm_pos_iff.mp hv))

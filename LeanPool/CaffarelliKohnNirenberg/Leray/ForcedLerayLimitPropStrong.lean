@@ -244,6 +244,43 @@ private theorem forcedLerayLimitStrong_indicator_enorm_sq
   · simp only [Set.indicator_of_notMem hz, WithLp.toLp_zero, eNorm_zero]
     exact ENNReal.zero_rpow_of_pos (by norm_num)
 
+private theorem forcedLerayLimitStrong_tenThirds_bound
+    (ρ : RegMollifierProfile) (a : Vec3 → Vec3) (ha : IsInJ a)
+    (f : ParabolicPoint → Vec3) (hf : IsLocallySquareIntegrableForce f)
+    (ε : ℕ → ℝ) (hε : ∀ n, 0 < ε n) (T : ℝ) (hT : 0 < T) :
+    ∃ B : ℝ≥0∞, B < ⊤ ∧ ∀ n,
+      eLpNorm (forcedRegVelocity ρ a ha f hf (ε n)) (ENNReal.ofReal (10 / 3 : ℝ))
+        (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) ≤ B := by
+  let μ : Measure ParabolicPoint := volume.restrict (spaceTimeSet Set.univ (Ioo 0 T))
+  let U : ℕ → ParabolicPoint → Vec3 := fun n => forcedRegVelocity ρ a ha f hf (ε n)
+  have hUslab (n : ℕ) := forcedRegVelocity_memLp_slab ρ a ha f hf (ε n) (hε n) T hT
+  let E : ℝ := Real.exp T * ((∑ i : Fin 3, ∫ x : Vec3, a x i ^ 2) +
+    ∑ i : Fin 3, ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), f z i ^ 2)
+  let G : ℝ := ((∑ i : Fin 3, ∫ x : Vec3, a x i ^ 2) +
+    (∑ i : Fin 3, ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), f z i ^ 2) +
+    T * E) / 2
+  let Cst : ℝ≥0∞ := (CKN.gagliardoNirenbergSobolevConstant ^ (3 / 5 : ℝ)) ^ (10 / 3 : ℝ) *
+    ENNReal.ofReal (Real.sqrt E) ^ (4 / 3 : ℝ) * ENNReal.ofReal G
+  have hCst : Cst < ⊤ := by
+    have hGN : (CKN.gagliardoNirenbergSobolevConstant ^ (3 / 5 : ℝ)) ^ (10 / 3 : ℝ) < ⊤ :=
+      ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.rpow_lt_top_of_nonneg
+        (by norm_num) gagliardoNirenbergSobolevConstant_ne_top).ne
+    exact ENNReal.mul_lt_top (ENNReal.mul_lt_top hGN
+      (ENNReal.rpow_lt_top_of_nonneg (by norm_num) ENNReal.ofReal_ne_top))
+      ENNReal.ofReal_lt_top
+  have hcomp : ∀ n (i : Fin 3), eLpNorm (fun z : ParabolicPoint => U n z i)
+      (ENNReal.ofReal (10 / 3 : ℝ)) μ ≤ Cst ^ (3 / 10 : ℝ) := by
+    intro n i
+    have h := (hUslab n).2.2.2 i
+    have h' := ENNReal.rpow_le_rpow h (by norm_num : (0 : ℝ) ≤ 3 / 10)
+    rw [← ENNReal.rpow_mul] at h'
+    norm_num at h'
+    exact h'
+  have hvec := lerayLimit_vector_tenThirds_of_component_bounds μ U (Cst ^ (3 / 10 : ℝ))
+    (fun n i => ((hUslab n).2.1).eval i) hcomp
+  refine ⟨3 * Cst ^ (3 / 10 : ℝ), ENNReal.mul_lt_top (by norm_num)
+    (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hCst.ne), fun n => (hvec n).2⟩
+
 /-- The strong convergence clauses of `prop:forced-limit` on one slab
 `ℝ³ × (0,T)`. The hypotheses are the local strong convergence and the limit
 slice bound of `CKN.Leray.forcedLerayLimit_local_compactness` (its second and
@@ -434,59 +471,24 @@ theorem forcedLerayLimit_strong_clauses
       _ ?_ (S m) (A ^ (2 : ℕ)) (fun t ht => hStailV m t ht) (fun t ht => hVslice t ht)
     exact ((PiLp.continuous_toLp 2 _).measurable.comp hv).eNorm.pow_const _
   -- the energy-space and `L^{10/3}` bounds
-  have hEnergy : ∀ n, MemLp (U n) (ENNReal.ofReal 2)
-      ((volume : Measure ParabolicPoint).restrict (spaceTimeSet Set.univ (Ioo 0 T))) := by
-    intro n
-    rw [ENNReal.ofReal_ofNat]
-    exact hU2 n
-  have hTenThirds : ∃ B : ℝ≥0∞, B < ⊤ ∧ ∀ n,
-      eLpNorm (U n) (ENNReal.ofReal (10 / 3 : ℝ))
-        ((volume : Measure ParabolicPoint).restrict
-          (spaceTimeSet Set.univ (Ioo 0 T))) ≤ B := by
-    let E : ℝ := Real.exp T * ((∑ i : Fin 3, ∫ x : Vec3, a x i ^ 2) +
-      ∑ i : Fin 3, ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), f z i ^ 2)
-    let G : ℝ := ((∑ i : Fin 3, ∫ x : Vec3, a x i ^ 2) +
-      (∑ i : Fin 3, ∫ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), f z i ^ 2) +
-      T * E) / 2
-    let Cst : ℝ≥0∞ := (CKN.gagliardoNirenbergSobolevConstant ^ (3 / 5 : ℝ)) ^ (10 / 3 : ℝ) *
-      ENNReal.ofReal (Real.sqrt E) ^ (4 / 3 : ℝ) * ENNReal.ofReal G
-    have hCst : Cst < ⊤ := by
-      have hGN : (CKN.gagliardoNirenbergSobolevConstant ^ (3 / 5 : ℝ)) ^ (10 / 3 : ℝ) < ⊤ :=
-        ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.rpow_lt_top_of_nonneg
-          (by norm_num) gagliardoNirenbergSobolevConstant_ne_top).ne
-      exact ENNReal.mul_lt_top (ENNReal.mul_lt_top hGN
-        (ENNReal.rpow_lt_top_of_nonneg (by norm_num) ENNReal.ofReal_ne_top))
-        ENNReal.ofReal_lt_top
-    have hcomp : ∀ n (i : Fin 3), eLpNorm (fun z : ParabolicPoint => U n z i)
-        (ENNReal.ofReal (10 / 3 : ℝ)) μ ≤ Cst ^ (3 / 10 : ℝ) := by
-      intro n i
-      have h := (hUslab n).2.2.2 i
-      have h' := ENNReal.rpow_le_rpow h (by norm_num : (0 : ℝ) ≤ 3 / 10)
-      rw [← ENNReal.rpow_mul] at h'
-      norm_num at h'
-      exact h'
-    have hvec := lerayLimit_vector_tenThirds_of_component_bounds μ U (Cst ^ (3 / 10 : ℝ))
-      (fun n i => ((hUslab n).2.1).eval i) hcomp
-    refine ⟨3 * Cst ^ (3 / 10 : ℝ), ENNReal.mul_lt_top (by norm_num)
-      (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hCst.ne), fun n => (hvec n).2⟩
+  have hEnergy : ∀ n, MemLp (U n) (ENNReal.ofReal 2) μ := by
+    simpa only [ENNReal.ofReal_ofNat] using hU2
+  have hTenThirds :=
+    forcedLerayLimitStrong_tenThirds_bound ρ a ha f hf (fun n => εseq (σ n))
+      (fun n => (hseq (σ n)).1) T hT
   -- the whole-slab strong convergence
   have hLq := lerayLimit_spaceTime_strongLp_of_local_compactness_and_tails
     T U u K hKmeas hlocal hFtail huTail hEnergy hTenThirds
   have hL2 : Tendsto (fun n => eLpNorm (U n - u) 2 μ) atTop (𝓝 0) := by
-    have h := hLq 2 le_rfl (by norm_num)
-    rwa [ENNReal.ofReal_ofNat] at h
+    simpa only [ENNReal.ofReal_ofNat] using hLq 2 le_rfl (by norm_num)
   have hL3 : Tendsto (fun n => eLpNorm (U n - u) (ENNReal.ofReal (3 : ℝ)) μ)
       atTop (𝓝 0) := hLq 3 (by norm_num) (by norm_num)
   have hu2 : MemLp u 2 μ := by
     obtain ⟨n, hn⟩ := ((ENNReal.tendsto_nhds_zero.mp hL2) (1 / 2 : ℝ≥0∞)
       (by norm_num)).exists
-    have hdiff : MemLp (U n - u) 2 μ := lt_of_le_of_lt hn (by norm_num)
-    have heq : u = U n - (U n - u) := by
-      funext z
-      change u z = U n z - (U n z - u z)
-      abel
-    rw [heq]
-    exact (hU2 n).sub hdiff
+    have hdiff : MemLp (U n - u) 2 μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hn.trans_lt (by norm_num))
+    simpa only [sub_sub_cancel] using (hU2 n).sub hdiff
   -- the mollified transport fields
   have hUslice : ∀ n, ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => U n (x, t)) 2 volume := by
     intro n t ht

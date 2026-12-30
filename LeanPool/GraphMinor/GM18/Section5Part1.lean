@@ -233,49 +233,49 @@ theorem lemma_5_1_claim_1 {P₁ P₂ : GM04.Patchwork Ω α β}
   -- if `u ∈ V(G₀)`, then `ConnectedIn (H₀ ⊔ H₂') u y`; if `u ∈ V(G₁')`, and `z ∈ V(G₀) ∩ V(G₁')`
   -- is connected to `u` in `H₁'`, then `ConnectedIn (H₀ ⊔ H₂') z y`.
   suffices hwalk : ∀ (u v : (H₀ ⊔ H₁').verts) (p : (H₀ ⊔ H₁').coe.Walk u v),
-      v.1 ∈ G₀.vertexSet →
-      (u.1 ∈ G₀.vertexSet → ConnectedIn (H₀ ⊔ H₂') u.1 v.1) ∧
-      (∀ z ∈ G₁'.rootSet, ConnectedIn H₁' z u.1 → ConnectedIn (H₀ ⊔ H₂') z v.1) from
+      v.val ∈ G₀.vertexSet →
+      (u.val ∈ G₀.vertexSet → ConnectedIn (H₀ ⊔ H₂') u.val v.val) ∧
+      (∀ z ∈ G₁'.rootSet, ConnectedIn H₁' z u.val → ConnectedIn (H₀ ⊔ H₂') z v.val) from
     (hwalk ⟨x, hx₁⟩ ⟨y, hy₁⟩ w hy).1 hx
   intro u v p
   induction p with
   | @nil a =>
     intro ha₀
-    have ha_H₂ : a.1 ∈ (H₀ ⊔ H₂').verts := hH₂_verts.symm ▸ Or.inl ha₀
+    have ha_H₂ : a.val ∈ (H₀ ⊔ H₂').verts := hH₂_verts.symm ▸ Or.inl ha₀
     refine ⟨fun _ ↦ ConnectedIn.refl ha_H₂, fun z hz hzu ↦ ?_⟩
-    have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ hzu.verts_right
-    have ha_root : a.1 ∈ G₁'.rootSet := by
+    have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ hzu.verts_right
+    have ha_root : a.val ∈ G₁'.rootSet := by
       rw [hsep₁.rootSet_left]
       exact ⟨ha₁', ha₀⟩
-    exact ((hconn' z hz a.1 ha_root).1 hzu).mono le_sup_right
+    exact ((hconn' z hz a.val ha_root).1 hzu).mono le_sup_right
   | @cons a b c hab q ih =>
     intro hc₀
     have ⟨ih_G₀, ih_root⟩ := ih hc₀
-    have hab' : H₀.Adj a.1 b.1 ∨ H₁'.Adj a.1 b.1 := Subgraph.sup_adj.1 hab
+    have hab' : H₀.Adj a.val b.val ∨ H₁'.Adj a.val b.val := Subgraph.sup_adj.1 hab
     rcases hab' with hab₀ | hab₁'
     · -- The step from `a` to `b` is an edge of `H₀`, so both `a` and `b` lie in `V(G₀)`.
-      have ha₀ : a.1 ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀
-      have hb₀ : b.1 ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀.symm
-      have hab_H₂ : ConnectedIn (H₀ ⊔ H₂') a.1 b.1 :=
+      have ha₀ : a.val ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀
+      have hb₀ : b.val ∈ G₀.vertexSet := hV₀ ▸ H₀.edge_vert hab₀.symm
+      have hab_H₂ : ConnectedIn (H₀ ⊔ H₂') a.val b.val :=
         (connectedIn_of_adj hab₀).mono le_sup_left
-      have hbc_H₂ : ConnectedIn (H₀ ⊔ H₂') b.1 c.1 := ih_G₀ hb₀
-      have hac_H₂ : ConnectedIn (H₀ ⊔ H₂') a.1 c.1 := hab_H₂.trans hbc_H₂
+      have hbc_H₂ : ConnectedIn (H₀ ⊔ H₂') b.val c.val := ih_G₀ hb₀
+      have hac_H₂ : ConnectedIn (H₀ ⊔ H₂') a.val c.val := hab_H₂.trans hbc_H₂
       refine ⟨fun _ ↦ hac_H₂, fun z hz hza ↦ ?_⟩
-      have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ hza.verts_right
-      have ha_root : a.1 ∈ G₁'.rootSet := by
+      have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ hza.verts_right
+      have ha_root : a.val ∈ G₁'.rootSet := by
         rw [hsep₁.rootSet_left]
         exact ⟨ha₁', ha₀⟩
-      have hza_H₂ : ConnectedIn (H₀ ⊔ H₂') z a.1 :=
-        ((hconn' z hz a.1 ha_root).1 hza).mono le_sup_right
+      have hza_H₂ : ConnectedIn (H₀ ⊔ H₂') z a.val :=
+        ((hconn' z hz a.val ha_root).1 hza).mono le_sup_right
       exact hza_H₂.trans hac_H₂
     · -- The step from `a` to `b` is an edge of `H₁'`.
-      have ha₁' : a.1 ∈ G₁'.vertexSet := hV₁' ▸ H₁'.edge_vert hab₁'
-      have hab_conn : ConnectedIn H₁' a.1 b.1 := connectedIn_of_adj hab₁'
+      have ha₁' : a.val ∈ G₁'.vertexSet := hV₁' ▸ H₁'.edge_vert hab₁'
+      have hab_conn : ConnectedIn H₁' a.val b.val := connectedIn_of_adj hab₁'
       refine ⟨fun ha₀ ↦ ?_, fun z hz hza ↦ ih_root z hz (hza.trans hab_conn)⟩
-      have ha_root : a.1 ∈ G₁'.rootSet := by
+      have ha_root : a.val ∈ G₁'.rootSet := by
         rw [hsep₁.rootSet_left]
         exact ⟨ha₁', ha₀⟩
-      exact ih_root a.1 ha_root hab_conn
+      exact ih_root a.val ha_root hab_conn
 
 /-- **Graph Minors XVIII, (5.1)** (page 91):
 "For $i = 1, 2$ let $P_i = (G_i, \mu_i, \Delta_i)$ be a patchwork, and let $(G_i', G_0)$ be a
@@ -452,8 +452,7 @@ domains agree, the markings `μ` agree at each marked edge, and the patches `Δ`
 edge. For each edge of `G₀`, the label in `P₁` is bounded above by the label in `P₂`. -/
 theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     {P : GM04.Patchwork Ω α₀ β₀} {P₁ P₂ : GM04.Patchwork Ω α β}
-    {G₁' G₂' G₀ : RootedHypergraph α β}
-    (hsep₁ : P₁.G.IsSeparation G₁' G₀)
+    {G₁' G₂' G₀ : RootedHypergraph α β} (hsep₁ : P₁.G.IsSeparation G₁' G₀)
     (hsep₂ : P₂.G.IsSeparation G₂' G₀)
     (hroots : G₁'.roots = G₂'.roots)
     (hG₀_dom : ∀ e ∈ G₀.edgeSet, e ∈ P₁.dom ↔ e ∈ P₂.dom)
@@ -466,8 +465,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     (hη₁ : GM04.IsRealizableExpansion P P₁ η₁v η₁e)
     (he_G₀ : ∀ e ∈ P.G.edgeSet, η₁e e ∈ G₀.edgeSet)
     (hv_G₀ : ∀ v ∈ P.G.vertexSet, (η₁v v ∩ G₀.vertexSet).Nonempty) :
-    ∃ η₂v : α₀ → Set α,
-      GM04.IsRealizableExpansion P P₂ η₂v η₁e ∧
+    ∃ η₂v : α₀ → Set α, GM04.IsRealizableExpansion P P₂ η₂v η₁e ∧
       ∀ v ∈ P.G.vertexSet, η₂v v ∩ G₀.vertexSet = η₁v v ∩ G₀.vertexSet := by
   classical
   obtain ⟨hexp₁, H₁, hreal₁, hcomp₁⟩ := hη₁
@@ -490,8 +488,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     rw [(P₁.deleteEdges F).restrict_Δ hsep₁_del.isSeparation.right_le he,
       (P₂.deleteEdges F).restrict_Δ hsep₂_del.isSeparation.right_le he]
     exact hG₀_Δ e he.1
-  have hgr_del :
-      (feasibleGroupings ((P₁.deleteEdges F).restrict G₁')).groupings ⊆
+  have hgr_del : (feasibleGroupings ((P₁.deleteEdges F).restrict G₁')).groupings ⊆
         (feasibleGroupings ((P₂.deleteEdges F).restrict G₂')).groupings := by
     have hreal_iff : ∀ (P' : GM04.Patchwork Ω α β) (G' : RootedHypergraph α β)
         (hle' : G'.toHypergraph ≤ P'.G.toHypergraph)
@@ -499,8 +496,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
         (H : (⊤ : SimpleGraph α).Subgraph),
         ((P'.deleteEdges F).restrict G').IsRealization H ↔ (P'.restrict G').IsRealization H := by
       intro P' G' hle' hle'_del H
-      refine ⟨fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩,
-        fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩⟩
+      refine ⟨fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩, fun ⟨δ, hδ, hH⟩ ↦ ⟨δ, fun e he ↦ ?_, hH⟩⟩
       · have h := hδ e he
         change δ e ∈ ((P'.deleteEdges F).restrict G').Δ e at h
         rw [(P'.deleteEdges F).restrict_Δ hle'_del he] at h
@@ -534,8 +530,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
       have hw₀_H₂ : w₀ ∈ H₂.verts := hH₂_verts.symm ▸ hle₀₂.vertexSet_subset hw₀_G₀
       (GM04.component H₂ ⟨w₀, hw₀_H₂⟩).verts
     else ∅
-  have hη₂_comp : ∀ v ∈ P.G.vertexSet,
-      (∃ D, GM04.IsComponent H₂ D ∧ D.verts = η₂v v) ∧
+  have hη₂_comp : ∀ v ∈ P.G.vertexSet, (∃ D, GM04.IsComponent H₂ D ∧ D.verts = η₂v v) ∧
       η₂v v ∩ G₀.vertexSet = η₁v v ∩ G₀.vertexSet := by
     intro v hv
     let w₀ := (hv_G₀ v hv).choose
@@ -552,8 +547,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
     simp only [Set.mem_inter_iff, GM04.component_verts, GM04.mem_componentVerts_iff]
     constructor
     · rintro ⟨⟨hx_H₂, hreach₂⟩, hx_G₀⟩
-      have hconn₂ : ConnectedIn H₂ w₀ x :=
-        connectedIn_iff.2 ⟨hw₀_H₂, hx_H₂, hreach₂⟩
+      have hconn₂ : ConnectedIn H₂ w₀ x := connectedIn_iff.2 ⟨hw₀_H₂, hx_H₂, hreach₂⟩
       have hconn₁ : ConnectedIn H₁ w₀ x := (hconn_G₀ w₀ hw₀_G₀ x hx_G₀).2 hconn₂
       obtain ⟨D₁', hD₁', hw₀_D₁', hx_D₁'⟩ := hconn₁
       have hD_eq : D₁' = D₁ := hD₁'.eq_of_mem hD₁ hw₀_D₁' (hD₁_verts ▸ hw₀_η₁)
@@ -589,8 +583,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
         rw [(hη₂_comp v₂ hv₂).2] at hw_D₂
         exact Set.disjoint_left.1 (hexp₁.vertex_disjoint v₁ hv₁ v₂ hv₂ hne) hw₁ hw_D₂.1
       edge_injOn := hexp₁.edge_injOn
-      mem_dom_iff := fun e he ↦
-        (hexp₁.mem_dom_iff e he).trans (hG₀_dom (η₁e e) (he_G₀ e he))
+      mem_dom_iff := fun e he ↦ (hexp₁.mem_dom_iff e he).trans (hG₀_dom (η₁e e) (he_G₀ e he))
       ends_nonempty := fun e he hnd v hinc ↦ by
         obtain ⟨v', hv', hinc₁⟩ := hexp₁.ends_nonempty e he hnd v hinc
         have he₀ : η₁e e ∈ G₀.edgeSet := he_G₀ e he
@@ -633,8 +626,7 @@ theorem theorem_5_3_proof [Preorder Ω] {α₀ β₀ : Type*}
       roots_length := by
         rw [hexp₁.roots_length, ← hsep₁.roots_right, hsep₂.roots_right]
       roots_mem := fun i hi hi₂ ↦ by
-        have hroots₁₂ : P₁.G.roots = P₂.G.roots :=
-          hsep₁.roots_right.symm.trans hsep₂.roots_right
+        have hroots₁₂ : P₁.G.roots = P₂.G.roots := hsep₁.roots_right.symm.trans hsep₂.roots_right
         have hi₁ : i < P₁.G.roots.length := hroots₁₂.symm ▸ hi₂
         have hmem₁ : P₁.G.roots[i] ∈ η₁v P.G.roots[i] := hexp₁.roots_mem i hi hi₁
         have hv'_G₀ : P₁.G.roots[i] ∈ G₀.vertexSet := by
@@ -743,14 +735,14 @@ theorem IsRootedLocation.finite {G : RootedHypergraph α β}
         l.length ≤ Fintype.card G.vertexSet := by
       intro l hnodup hsub
       let emb : Fin l.length ↪ G.vertexSet :=
-        ⟨fun i ↦ ⟨l[i.1], hsub (List.getElem_mem i.2)⟩,
+        ⟨fun i ↦ ⟨l[i.val], hsub (List.getElem_mem i.isLt)⟩,
           fun i j hij ↦ Fin.ext ((hnodup.getElem_inj_iff).1 (congrArg Subtype.val hij))⟩
       have hle := Fintype.card_le_of_embedding emb
       rwa [Fintype.card_fin] at hle
     let g : {l : List α // l.Nodup ∧ {x | x ∈ l} ⊆ G.vertexSet} →
         Fin (Fintype.card G.vertexSet) → Option G.vertexSet :=
       fun ⟨l, _, hsub⟩ i ↦
-        if hi : i.1 < l.length then some ⟨l[i.1], hsub (List.getElem_mem hi)⟩ else none
+        if hi : i.val < l.length then some ⟨l[i.val], hsub (List.getElem_mem hi)⟩ else none
     have hg_inj : Function.Injective g := by
       rintro ⟨l₁, hnodup₁, hsub₁⟩ ⟨l₂, hnodup₂, hsub₂⟩ hEq
       have hlen₁ := hlen_le l₁ hnodup₁ hsub₁

@@ -131,16 +131,16 @@ theorem blockRule_tracking
                   (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length :
                     ℤ) + ((W m).length : ℤ)) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-                    (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
+                    (Rw x).val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
                       m).start).getVert i) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-                    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
+                    (Rw x).val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
                       ℤ) + k) = (W m).2.2.getVert i) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length :
                     ℝ) →
-                    (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+                    (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-                    (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
+                    (Rw x).val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
                       ℤ) : ℝ) + y) = θ m y / (D : ℝ)))
               (_hy₀ : ∀ m : ℤ, ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
                 selectedEnd π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) =
@@ -150,7 +150,8 @@ theorem blockRule_tracking
                 blockWalk π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) = blockWalk π L
                   ((a : ℝ) * rowSpacing g) m x),
               ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ u : ℝ,
-                ‖g.frame ((1 / ((D * n : ℕ+) : ℝ)) • walkPoint (Rw x) u - (Rw x).1.2 u • directionA
+                ‖g.frame ((1 / ((D * n : ℕ+) : ℝ)) • walkPoint (Rw x) u -
+                    (Rw x).val.2 u • directionA
                   g)‖ ≤
                   (g.s : ℝ) / 1000 := by
   obtain ⟨δt, hδt, Lt, hLt, htr⟩ := blockWalk_tracking P F hPF p hp hMoment hAtom μ hμ f
@@ -192,11 +193,11 @@ theorem blockRule_tracking
       (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) * rowSpacing
         g) m x) x =
           some (gm, wm) →
-        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
       (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) * rowSpacing
         g) (m + 1) x) x =
           some (gm, wm) →
-        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) := by
+        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) := by
     intro m
     obtain ⟨w, hw, hwlen, hst, hfin⟩ := hxc.1 m
     obtain ⟨hcont, hmono, h0, h1, htrk⟩ := hxt m w hw
@@ -224,11 +225,11 @@ theorem blockRule_tracking
   have hidx' : ∀ m : ℤ, idx (m + 1) = idx m + ((W m).length : ℤ) := fun m => by
     rw [hidx m, hclen m]; simp
   have hvert : ∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-      (Rw x).1.1 (idx m + (i : ℤ) + k) = (W m).2.2.getVert i := fun m i hi => by
+      (Rw x).val.1 (idx m + (i : ℤ) + k) = (W m).2.2.getVert i := fun m i hi => by
     have h := hvW m i hi
     rwa [hclen m, Nat.cast_zero, add_zero] at h
   have hclock : ∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-      (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = θ m y / (D : ℝ) := fun m y h0 h1 => by
+      (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) = θ m y / (D : ℝ) := fun m y h0 h1 => by
     have h := hcW m y h0 h1
     rwa [hclen m, Nat.cast_zero, add_zero] at h
   have htrack : ∀ (m : ℤ), ∀ y ∈ Icc (0 : ℝ) ((W m).length : ℝ),

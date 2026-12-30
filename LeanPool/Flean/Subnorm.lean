@@ -215,7 +215,7 @@ lemma subnormal_exp_small {q : ℚ} (q_nonneg : q ≠ 0)
 /-- A subnormal rounding map is valid if it never overflows the precision on
 inputs below the smallest normal magnitude. -/
 def ValidSubnormalRounding (f : ℚ → SubnormRep C) : Prop :=
-  ∀ q : ℚ, q ≠ 0 → Int.log 2 |q| < C.emin → (f q).2 ≤ C.prec
+  ∀ q : ℚ, q ≠ 0 → Int.log 2 |q| < C.emin → (f q).m ≤ C.prec
 
 lemma subnormal_round_valid (r : IntRounder) [rh : ValidRounder r] :
   ValidSubnormalRounding (subnormalRound r : ℚ → SubnormRep C) := by

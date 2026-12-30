@@ -290,11 +290,11 @@ lemma pow_le_exp (A δ θ : ℝ) {Λ t : ℝ} (hΛt : 0 ≤ Λ * t) :
   have hN : (⌈Λ * t⌉₊ : ℝ) < Λ * t + 1 := Nat.ceil_lt_add_one hΛt
   have h1 : c ^ (⌈Λ * t⌉₊ + 1) ≤ c ^ 2 * Real.exp (Real.log c * (Λ * t)) := by
     have e1 : c ^ (⌈Λ * t⌉₊ + 1) = Real.exp (((⌈Λ * t⌉₊ + 1 : ℕ) : ℝ) * Real.log c) := by
-      rw [Real.exp_nat_mul, Real.exp_log hc0]
+      rw [Real.exp_natCast_mul, Real.exp_log hc0]
     have e2 : c ^ 2 * Real.exp (Real.log c * (Λ * t)) = Real.exp ((Λ * t + 2) * Real.log c) := by
       rw [show (Λ * t + 2) * Real.log c = 2 * Real.log c + Real.log c * (Λ * t) by ring,
         Real.exp_add, show (2 : ℝ) * Real.log c = ((2 : ℕ) : ℝ) * Real.log c by norm_num,
-        Real.exp_nat_mul, Real.exp_log hc0]
+        Real.exp_natCast_mul, Real.exp_log hc0]
     rw [e1, e2]
     refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ hlog)
     push_cast; linarith
@@ -303,7 +303,7 @@ lemma pow_le_exp (A δ θ : ℝ) {Λ t : ℝ} (hΛt : 0 ≤ Λ * t) :
   have h2 : c ^ 2 * Real.exp (Real.log c * (Λ * t)) ≤ CB A δ θ * Real.exp (CB A δ θ * (Λ * t)) :=
     mul_le_mul hC1 (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hC2 hΛt))
       (Real.exp_pos _).le (by nlinarith)
-  calc KB0 A δ θ ^ (⌈Λ * t⌉₊ + 1) ≤ ENNReal.ofReal c ^ (⌈Λ * t⌉₊ + 1) := pow_le_pow_left' hK _
+  calc KB0 A δ θ ^ (⌈Λ * t⌉₊ + 1) ≤ ENNReal.ofReal c ^ (⌈Λ * t⌉₊ + 1) := pow_le_pow_left hK _
     _ = ENNReal.ofReal (c ^ (⌈Λ * t⌉₊ + 1)) := (ENNReal.ofReal_pow hc0.le _).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal (h1.trans h2)
 

@@ -930,7 +930,7 @@ theorem assemble_components (wa wb : α → ℕ) (n m : ℕ)
   apply Finsupp.ext
   intro w
   change (∑ r : Fin (m+1), WordGrading.piece wb r.val (embed p.val)).coeff w=(embed p.val).coeff w
-  simp only [MonoidAlgebra.coeff_sum,Finsupp.finsetSum_apply,WordGrading.piece,project_coeff]
+  simp only [MonoidAlgebra.coeff_sum,sum_apply,WordGrading.piece,project_coeff]
   by_cases hw : degree wa w=n
   · have hb := hbound w hw
     exact Finset.sum_eq_single (⟨degree wb w,by omega⟩ : Fin (m+1))

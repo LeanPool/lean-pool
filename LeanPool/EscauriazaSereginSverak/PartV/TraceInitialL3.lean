@@ -192,6 +192,7 @@ theorem lerayHopf_initialTrace_memLp_three
         apply eLpNorm_mono_ae_real hJ.1.aestronglyMeasurable
         exact Filter.Eventually.of_forall fun x => norm_le_vec3EuclideanNorm (a x)
       _ ≤ M := hLimitBound
-  exact ⟨memLp_iff.mpr (lt_of_le_of_lt hVecBound hM), hLimitBound⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (p := ENNReal.ofReal 3) (by positivity)).2
+    (lt_of_le_of_lt hVecBound hM), hLimitBound⟩
 
 end ESS

@@ -109,7 +109,7 @@ def specialiseTorsion (E : WeierstrassCurve H) (hE : IntegralCoeffs E)
     Submodule.torsionBy ℤ E.toAffine.Point (N : ℤ) →
       Submodule.torsionBy ℤ (specialFibre E).toAffine.Point (N : ℤ) :=
   fun P => ⟨specialise E hE hΔ P, by
-    have hP := P.2
+    have hP := P.property
     rw [Submodule.mem_torsionBy_iff] at hP ⊢
     rw [← map_zsmul, hP, map_zero]⟩
 
@@ -128,8 +128,8 @@ theorem specialiseTorsion_injective (E : WeierstrassCurve H) (hE : IntegralCoeff
   classical
   intro P Q h
   apply Subtype.ext
-  exact specialise_injOn_nsmul_eq_zero E hE hΔ hN (nsmul_eq_zero_of_mem_torsionBy P.2)
-    (nsmul_eq_zero_of_mem_torsionBy Q.2) (congrArg Subtype.val h)
+  exact specialise_injOn_nsmul_eq_zero E hE hΔ hN (nsmul_eq_zero_of_mem_torsionBy P.property)
+    (nsmul_eq_zero_of_mem_torsionBy Q.property) (congrArg Subtype.val h)
 
 theorem specialiseTorsion_bijective (E : WeierstrassCurve H) (hE : IntegralCoeffs E)
     (hΔ : (specialFibre E).Δ ≠ 0) {N : ℕ} (hN : N ≠ 0) :
@@ -160,7 +160,8 @@ theorem solution (E : WeierstrassCurve H) (hE : IntegralCoeffs E)
     rw [← map_nsmul, show N • P = 0 from hP, map_zero]
   · obtain ⟨P, hP⟩ := (ModularCurve.HahnSpecialise.specialiseTorsion_bijective E hE hΔ hN).2
       ⟨Q, ModularCurve.HahnSpecialise.mem_torsionBy_of_nsmul_eq_zero hQ⟩
-    exact ⟨P, ModularCurve.HahnSpecialise.nsmul_eq_zero_of_mem_torsionBy P.2, congrArg Subtype.val
+    exact ⟨P, ModularCurve.HahnSpecialise.nsmul_eq_zero_of_mem_torsionBy P.property,
+        congrArg Subtype.val
       hP⟩
 
 end

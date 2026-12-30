@@ -55,6 +55,18 @@ private theorem lerayLimitFinal_fiber_enorm_sq (A : Fin 3 → Vec3) :
     Real.rpow_two]
   exact congrArg ENNReal.ofReal h
 
+private theorem lerayLimitFinal_fiber_energy_slab_le (T : ℝ)
+    (D : ParabolicPoint → Fin 3 → Vec3) {B : ℝ≥0∞}
+    (hD : 2 * (∫⁻ z, ENNReal.ofReal (spatialGradientSq 0 D z)
+      ∂regUniformPositiveTimeMeasure) ≤ B) :
+    (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T),
+      ‖toCompactnessGradientFiber (D z)‖ₑ ^ (2 : ℝ)) ≤ B := by
+  simp_rw [lerayLimitFinal_fiber_enorm_sq]
+  have hsub : spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T) ⊆
+      spaceTimeSet (Set.univ : Set Vec3) (Ioi 0) := Set.prod_mono subset_rfl Ioo_subset_Ioi_self
+  refine (lintegral_mono_set hsub).trans ?_
+  exact le_trans (le_self_add.trans_eq (two_mul _).symm) hD
+
 /-- The iterated mollified limit at a point depends only on the slices of the
 sequence at the time of that point. -/
 private theorem lerayLimitFinal_mollifiedLimit_congr_slice
@@ -244,7 +256,7 @@ theorem lerayLimit_prop_of_regularised_tails
     exact hcoord.continuousLinearMap_comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap
   let A : ℝ≥0∞ := eLpNorm (regUniformSpatialField a) 2 volume
-  have hA : A < ⊤ := haL2
+  have hA : A < ⊤ := haL2.eLpNorm_lt_top
   have hA2 : A ^ (2 : ℕ) < ⊤ := ENNReal.pow_lt_top hA
   have hSliceGlobal : ∀ n (t : ℝ), 0 ≤ t →
       (∫⁻ x : Vec3, ‖(WithLp.toLp 2 (uε a ha (εseq n) (x, t)) : L2Vec3)‖ₑ ^ (2 : ℝ)) ≤
@@ -337,33 +349,7 @@ theorem lerayLimit_prop_of_regularised_tails
         (hseq (σ n)).1 (uε a ha (εseq (σ n)))
         (fun z i j => spatialPartial (fun y => uε a ha (εseq (σ n)) y i) j z)
         (hUcont (σ n)) (hDcont (σ n)) (hdata (σ n)).2.2.2
-      let ubarE : ParabolicPoint → Vec3 := lerayLimitPiecewise P (uε a ha (εseq (σ n)))
-        (fun z => regUniformMollifiedInitial ρ (εseq (σ n)) (hseq (σ n)).1 a z.1)
-      let DbarE : ParabolicPoint → Fin 3 → Vec3 := lerayLimitPiecewise P
-        (fun z i j => spatialPartial (fun y => uε a ha (εseq (σ n)) y i) j z) (fun _ => 0)
-      have hdiss' : 2 * (∫⁻ z, ENNReal.ofReal (spatialGradientSq ubarE DbarE z)
-          ∂regUniformPositiveTimeMeasure) ≤ A ^ (2 : ℕ) := hdiss
-      have hpt : ∀ z ∈ spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T),
-          ‖toCompactnessGradientFiber (Dbar (σ n) z)‖ₑ ^ (2 : ℝ) =
-            ENNReal.ofReal (spatialGradientSq ubarE DbarE z) := by
-        intro z _
-        rw [lerayLimitFinal_fiber_enorm_sq]
-        rfl
-      calc (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T),
-            ‖toCompactnessGradientFiber (Dbar (σ n) z)‖ₑ ^ (2 : ℝ))
-          = ∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T),
-              ENNReal.ofReal (spatialGradientSq ubarE DbarE z) :=
-            setLIntegral_congr_fun hslabMeas hpt
-        _ ≤ ∫⁻ z, ENNReal.ofReal (spatialGradientSq ubarE DbarE z)
-              ∂regUniformPositiveTimeMeasure :=
-            lintegral_mono_set (fun z hz => ⟨hz.1, hz.2.1⟩)
-        _ ≤ (∫⁻ z, ENNReal.ofReal (spatialGradientSq ubarE DbarE z)
-              ∂regUniformPositiveTimeMeasure) +
-            ∫⁻ z, ENNReal.ofReal (spatialGradientSq ubarE DbarE z)
-              ∂regUniformPositiveTimeMeasure := le_self_add
-        _ = 2 * ∫⁻ z, ENNReal.ofReal (spatialGradientSq ubarE DbarE z)
-              ∂regUniformPositiveTimeMeasure := (two_mul _).symm
-        _ ≤ A ^ (2 : ℕ) := hdiss'
+      exact lerayLimitFinal_fiber_energy_slab_le T (Dbar (σ n)) hdiss
     have hmain := forcedLerayLimit_globalGradient_outputs T (fun n z => Dbar (σ n) z) g
       (lerayLimitFinalCylinder T) (lerayLimitFinalCylinder_subset hT)
       (lerayLimitFinalCylinder_aecover T) (A ^ (2 : ℕ)) hA2 hDenergy

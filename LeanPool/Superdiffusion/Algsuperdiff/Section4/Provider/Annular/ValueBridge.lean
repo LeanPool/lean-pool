@@ -109,7 +109,7 @@ is the almost-everywhere form, which is what the frozen carrier supports. -/
 theorem valueL2_le_of_ae_bound (h : UnitCubeSkewW2Infinity d) {B : ℝ} (hB : 0 ≤ B)
     (hbd : ∀ᵐ x ∂(volumeMeasureOn
         ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))),
-      matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x) ≤ B) :
+      matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x) ≤ B) :
     h.valueL2 ≤ B := by
   let := isFiniteMeasure_unitCubeCarrier d
   have hsq : h.valueL2 ^ 2 ≤ B ^ 2 := by
@@ -182,7 +182,7 @@ private theorem integrableOn_cubeSet_shell_entry (R : TriadicCube d)
     (g : ShellField d) (i j : Fin d) :
     IntegrableOn (fun x : Vec d => g x i j) (cubeSet R) volume := by
   have hcont : Continuous fun x : Vec d => g x i j := by
-    have hmat : Continuous fun x : Vec d => g x := g.1.1.continuous
+    have hmat : Continuous fun x : Vec d => g x := g.val.1.continuous
     exact (continuous_apply j).comp ((continuous_apply i).comp hmat)
   exact ((hcont.locallyIntegrable).integrableOn_isCompact
       (isCompact_closedBall (cubeCenter R) (cubeRadius R))).mono_set
@@ -295,17 +295,17 @@ theorem matrixNorm_sub_cubeAverageMat_originCube_le (m : ℤ)
 theorem fluxIncrementAverage_eq_cubeAverageMat (M : ABKModel d) {L m : ℤ}
     (hml : m ≤ L) (Q : TriadicCube d) (omega : Cutoff.CutoffSample d) :
     Support.fluxIncrementAverage M L m Q omega =
-      cubeAverageMat Q fun x => Provider.Stream.shellIncrement omega.1 m L x := by
+      cubeAverageMat Q fun x => Provider.Stream.shellIncrement omega.val m L x := by
   have hvol : (volume (openCubeSet Q)).toReal = cubeVolume Q := by
     rw [volume_openCubeSet_eq_volume_cubeSet, volume_cubeSet_toReal]
   ext i j
   change volumeAverage (openCubeSet Q)
       (fun x => Cutoff.coefficientCutoff M.nu L omega x i j -
         Cutoff.coefficientCutoff M.nu m omega x i j) =
-    cubeAverage Q fun x : Vec d => Provider.Stream.shellIncrement omega.1 m L x i j
+    cubeAverage Q fun x : Vec d => Provider.Stream.shellIncrement omega.val m L x i j
   have hfun : (fun x : Vec d => Cutoff.coefficientCutoff M.nu L omega x i j -
       Cutoff.coefficientCutoff M.nu m omega x i j) =
-      fun x : Vec d => Provider.Stream.shellIncrement omega.1 m L x i j := by
+      fun x : Vec d => Provider.Stream.shellIncrement omega.val m L x i j := by
     funext x
     have hx := Support.coefficientCutoff_sub_coefficientCutoff M L m omega x
     have hxij := congrFun (congrFun hx i) j
@@ -334,22 +334,22 @@ theorem valueL2_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
     (hnm : n ≤ m) (hml : m ≤ L) (hle : n - 2 ≤ L) {v : Fin d → ℤ}
     (hv : v ∈ Support.latticeCubeSet d n m) (omega : Cutoff.CutoffSample d)
     (hC : matTranspose (cubeAverageMat (originCube d m)
-        fun y => Provider.Stream.shellIncrement omega.1 m L y) =
+        fun y => Provider.Stream.shellIncrement omega.val m L y) =
       -cubeAverageMat (originCube d m)
-        fun y => Provider.Stream.shellIncrement omega.1 m L y) :
+        fun y => Provider.Stream.shellIncrement omega.val m L y) :
     (centeredShellUnitCube M (⟨n, v⟩ : TriadicCube d) hle omega
         (cubeAverageMat (originCube d m)
-          fun y => Provider.Stream.shellIncrement omega.1 m L y) hC).valueL2 ≤
+          fun y => Provider.Stream.shellIncrement omega.val m L y) hC).valueL2 ≤
       Cutoff.localCubeControl n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))
         + centeringConst d *
           ((3 : ℝ) ^ (2 * m) *
             Support.shellW1InfGradNorm m
-              (Provider.Stream.shellIncrement omega.1 m L)) := by
+              (Provider.Stream.shellIncrement omega.val m L)) := by
   classical
-  set gA : ShellField d := Provider.Stream.shellIncrement omega.1 (n - 2) m with hgA
-  set gB : ShellField d := Provider.Stream.shellIncrement omega.1 m L with hgB
+  set gA : ShellField d := Provider.Stream.shellIncrement omega.val (n - 2) m with hgA
+  set gB : ShellField d := Provider.Stream.shellIncrement omega.val m L with hgB
   set Cbar : Mat d := cubeAverageMat (originCube d m) fun y => gB y with hCbar
   set z : Vec d := Support.triadicLatticePoint n v with hz
   have hnL : n - 2 ≤ m := by omega
@@ -367,8 +367,8 @@ theorem valueL2_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
     ae_restrict_mem (measurableSet_openCubeSet (originCube d 0))] with y hy hyopen
   -- the value field of the centered shell is a.e. the literal centered shell
   have hval : (centeredShellUnitCube M (⟨n, v⟩ : TriadicCube d) hle omega Cbar
-      hC).toLInfSkewMatrixFieldOn.1.1 y =
-      Provider.Stream.shellIncrement omega.1 (n - 2) L
+      hC).toLInfSkewMatrixFieldOn.val.val y =
+      Provider.Stream.shellIncrement omega.val (n - 2) L
           (((3 : ℝ) ^ (n : ℤ)) • y + z) - Cbar := by
     have hcb : cubeBasePoint (⟨n, v⟩ : TriadicCube d) = z := Support.cubeBasePoint_mk n v
     have hstep := hy
@@ -384,7 +384,7 @@ theorem valueL2_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
       refine ⟨y, hyopen, ?_⟩
       rw [cubeScaleFactor_originCube]
     exact translate_openCubeSet_originCube_subset hnm hv hyn
-  have hsplit : Provider.Stream.shellIncrement omega.1 (n - 2) L x - Cbar =
+  have hsplit : Provider.Stream.shellIncrement omega.val (n - 2) L x - Cbar =
       gA x + (gB x - Cbar) := by
     rw [Provider.Stream.shellIncrement_apply_eq_cutoff_sub omega (by omega : n - 2 ≤ L),
       hgA, Provider.Stream.shellIncrement_apply_eq_cutoff_sub omega hnL,
@@ -411,9 +411,9 @@ the cube-average spelling this module uses. -/
 theorem matTranspose_cubeAverageMat_shellIncrement (M : ABKModel d) {L m : ℤ}
     (hml : m ≤ L) (omega : Cutoff.CutoffSample d) :
     matTranspose (cubeAverageMat (originCube d m)
-        fun y => Provider.Stream.shellIncrement omega.1 m L y) =
+        fun y => Provider.Stream.shellIncrement omega.val m L y) =
       -cubeAverageMat (originCube d m)
-        fun y => Provider.Stream.shellIncrement omega.1 m L y := by
+        fun y => Provider.Stream.shellIncrement omega.val m L y := by
   rw [← fluxIncrementAverage_eq_cubeAverageMat M hml (originCube d m) omega]
   exact matTranspose_fluxIncrementAverage M L m (originCube d m) omega
 
@@ -443,17 +443,17 @@ theorem valueL2_sq_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
           omega)).valueL2 ^ 2 ≤
       2 * (Cutoff.localCubeControl n
             (ShellField.translate (Support.triadicLatticePoint n v)
-              (Provider.Stream.shellIncrement omega.1 (n - 2) m))) ^ 2
+              (Provider.Stream.shellIncrement omega.val (n - 2) m))) ^ 2
         + 2 * (centeringConst d *
             ((3 : ℝ) ^ (2 * m) *
               Support.shellW1InfGradNorm m
-                (Provider.Stream.shellIncrement omega.1 m L))) ^ 2 := by
+                (Provider.Stream.shellIncrement omega.val m L))) ^ 2 := by
   have hCeq := fluxIncrementAverage_eq_cubeAverageMat M hml (originCube d m) omega
   have hkey := valueL2_centeredShellUnitCube_le M hnm hml hle hv omega
     (matTranspose_cubeAverageMat_shellIncrement M hml omega)
   have hBnn : (0 : ℝ) ≤ centeringConst d *
       ((3 : ℝ) ^ (2 * m) *
-        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L)) := by
+        Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L)) := by
     have hcc : (0 : ℝ) ≤ centeringConst d := by
       rw [centeringConst]; positivity
     exact mul_nonneg hcc (mul_nonneg (by positivity)
@@ -463,7 +463,7 @@ theorem valueL2_sq_centeredShellUnitCube_le (M : ABKModel d) {n m L : ℤ}
     (matTranspose_cubeAverageMat_shellIncrement M hml omega) hCeq]
   exact poincareSplit (Cp := centeringConst d)
     (Y := (3 : ℝ) ^ (2 * m) *
-      Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.1 m L))
+      Support.shellW1InfGradNorm m (Provider.Stream.shellIncrement omega.val m L))
     (valueL2_nonneg _) hBnn hkey le_rfl
 
 end

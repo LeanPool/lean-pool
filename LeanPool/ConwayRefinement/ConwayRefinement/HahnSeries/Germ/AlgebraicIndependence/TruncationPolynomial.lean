@@ -114,7 +114,7 @@ theorem pol_eq_of_degree_sub_aeval_eq_bot {α : NatOrdinal.{u}}
   apply eq_zero_of_forall_weight_lt_of_degree_aeval_eq_bot xg σ.represents
     (fun β P hβα hP hP0 ↦ hinj' β hβα P hP hP0) (fun d hd ↦ by
       have hdne : (σ.pol hx α u - F).coeff d ≠ 0 := mem_support_iff.mp hd
-      rw [MvPolynomial.coeff_sub ι] at hdne
+      rw [AddMonoidAlgebra.coeff_sub_apply] at hdne
       by_cases hdpol : d ∈ (σ.pol hx α u).support
       · exact σ.pol_weight_lt hx α u d hdpol
       · have hdpol0 := notMem_support_iff.mp hdpol
@@ -159,7 +159,7 @@ theorem pol_add {α : NatOrdinal.{u}}
   apply σ.pol_eq_of_degree_sub_aeval_eq_bot hx hinj huv (fun d hd ↦ by
     have hdne : (σ.pol hx α u + σ.pol hx α v).coeff d ≠ 0 :=
       mem_support_iff.mp hd
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at hdne
+    rw [AddMonoidAlgebra.coeff_add, add_apply] at hdne
     by_cases hdu : d ∈ (σ.pol hx α u).support
     · exact σ.pol_weight_lt hx α u d hdu
     · have hdu0 := notMem_support_iff.mp hdu
@@ -207,7 +207,7 @@ theorem pol_smul {α : NatOrdinal.{u}}
   · intro d hd
     have hdne : (k • σ.pol hx α u).coeff d ≠ 0 :=
       mem_support_iff.mp hd
-    rw [MvPolynomial.coeff_smul] at hdne
+    rw [AddMonoidAlgebra.coeff_smul_apply] at hdne
     exact σ.pol_weight_lt hx α u d
       (mem_support_iff.mpr fun hzero ↦ hdne (by rw [hzero, smul_zero]))
   · rw [map_smul]

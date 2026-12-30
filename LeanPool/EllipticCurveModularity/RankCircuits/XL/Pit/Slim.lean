@@ -23,7 +23,7 @@ open Module
 variable {m n : ℕ} {X Y : Type}
 
 lemma thin_mono (h : Thin p m X) (le : m ≤ n) : Thin p n X :=
-  ⟨h.1,h.2.trans (Nat.pow_le_pow_right p.2.pos le)⟩
+  ⟨h.1,h.2.trans (Nat.pow_le_pow_right p.property.pos le)⟩
 
 lemma thin_module (p : Nat.Primes) (V : Type) [AddCommGroup V] [Module (F p) V] [Finite V] :
     Thin p (finrank (F p) V) V := ⟨inferInstance,(Thin.card_module p _).le⟩

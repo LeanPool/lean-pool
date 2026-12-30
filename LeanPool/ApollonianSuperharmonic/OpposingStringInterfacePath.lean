@@ -62,10 +62,10 @@ private theorem hnadjCoord :
       classical
       exact
         ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), ∀ (R : ProtoTile), ∀ (S
-            : ProtoTile), (¬if C.1.1.1 = (1 : ℤ) then ∃ (v : GaussianInt), UnitTriangularStep
+            : ProtoTile), (¬if C.val.val.1 = (1 : ℤ) then ∃ (v : GaussianInt), UnitTriangularStep
             orientation v ∧ TileCentroid S - TileCentroid R = GaussianRealPoint v else
             TileTouching R S) → (∀ (a : GaussianInt), ∀ (b : GaussianInt), (∀ (x : ℤ × ℤ), ∀ (y :
-            ℤ × ℤ), (fun (T U : ProtoTile) => if C.1.1.1 = (1 : ℤ) then ∃ (v : GaussianInt),
+            ℤ × ℤ), (fun (T U : ProtoTile) => if C.val.val.1 = (1 : ℤ) then ∃ (v : GaussianInt),
             UnitTriangularStep orientation v ∧ TileCentroid U - TileCentroid T =
             GaussianRealPoint v else TileTouching T U) ((fun (z : ℤ × ℤ) => TileTranslation base
             ((↑z.1 : GaussianInt) * a + (↑z.2 : GaussianInt) * b)) x) ((fun (z : ℤ × ℤ) =>
@@ -1078,7 +1078,7 @@ end OpposingUnitInterface
 theorem OpposingStringInterfacePath
     (C : BandCircle) (orientation : Bool) (base R S : ProtoTile)
     (hRS : R ≠ S)
-    (hnadj : ¬ (if C.1.1.1 = 1 then
+    (hnadj : ¬ (if C.val.val.1 = 1 then
       ∃ v : GaussianInt,
         UnitTriangularStep orientation v ∧
         TileCentroid S - TileCentroid R = GaussianRealPoint v
@@ -1128,47 +1128,19 @@ theorem OpposingStringInterfacePath
   have hrs := OpposingInterfaceGeometry.hrs base R S hRS a b r s hR hS
   have hnadjCoord := OpposingInterfaceGeometry.hnadjCoord C orientation base R S hnadj a b hadj r
       s hR hS
-  have forall₂_dropLast {α β : Type} {Rel : α → β → Prop}
-      {xs : List α} {ys : List β} (hall : List.Forall₂ Rel xs ys) :=
-          OpposingInterfaceGeometry.forall₂_dropLast (α := α) (β := β) (Rel := Rel) (xs := xs)
-          (ys := ys) hall
   have forall₂_interior :=
-    forall₂_dropLast (List.forall₂_drop 1 hFtiles)
+    OpposingInterfaceGeometry.forall₂_dropLast (List.forall₂_drop 1 hFtiles)
   have rfor₂_interior :=
-    forall₂_dropLast (List.forall₂_drop 1 hGtiles)
-  have forall₂_mem {α β : Type} {Rel : α → β → Prop}
-      {xs : List α} {ys : List β} (hall : List.Forall₂ Rel xs ys) :=
-          OpposingInterfaceGeometry.forall₂_mem (α := α) (β := β) (Rel := Rel) (xs := xs) (ys :=
-          ys) hall
-  have forwardInterior := forall₂_mem forall₂_interior
-  have reverseInterior := forall₂_mem rfor₂_interior
+    OpposingInterfaceGeometry.forall₂_dropLast (List.forall₂_drop 1 hGtiles)
+  have forwardInterior := OpposingInterfaceGeometry.forall₂_mem forall₂_interior
+  have reverseInterior := OpposingInterfaceGeometry.forall₂_mem rfor₂_interior
   rcases hcertificate with hunit | hnonunit
   · rcases hunit with ⟨hcurv, horient⟩
     obtain ⟨x, hcells⟩ :=
       CurvatureOneBandPrototileSingleton C base hcurv hbase
     rcases horient with ⟨horient, ha1, hb1⟩ | ⟨horient, haI, hbM⟩
-    · have unrotatedInterface :
-        ∃ p : List GaussianInt,
-              (∃ x, p.head? = some x ∧ x ∈ FootprintVertices R) ∧
-              (∃ y, p.getLast? = some y ∧ y ∈ FootprintVertices S) ∧
-              p.IsChain (fun x y =>
-                y = x + 1 ∨ y = x - 1 ∨
-                y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩) ∧
-              (∀ x, x ∈ p →
-                (∃ a ∈ (forward.drop 1).dropLast,
-                  x ∈ FootprintVertices a) ∧
-                (∃ b ∈ (reverse.drop 1).dropLast,
-                  x ∈ FootprintVertices b)) ∧
-              ∀ x y : GaussianInt, ∀ l₁ l₂ : List GaussianInt,
-                p = l₁ ++ x :: y :: l₂ →
-                  (∃ a ∈ (forward.drop 1).dropLast,
-                    {x, y} ∈ FootprintEdges a) ∧
-                  (∃ b ∈ (reverse.drop 1).dropLast,
-                    {x, y} ∈ FootprintEdges b) :=
-                      OpposingUnitInterface.unitInterface base R S forward reverse a b
-                        r s hR hS F G hFstrip hGstrip hrs hnadjCoord
-                        forwardInterior reverseInterior x hcells ha1 hb1
-      exact unrotatedInterface
+    · exact OpposingUnitInterface.unitInterface base R S forward reverse a b r s hR hS F G
+        hFstrip hGstrip hrs hnadjCoord forwardInterior reverseInterior x hcells ha1 hb1
     · subst a
       subst b
       let x0 : GaussianInt := ⟨x.im, -x.re - 1⟩

@@ -73,32 +73,32 @@ theorem distinguished_ne_zero {x : ContinuumRationalGroup} (hx : x ≠ 0) :
 
 /-- The generic scheduling recursion instantiated on the rational local group. -/
 def scheduledCertificate (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    ScheduledRunCertificate (fresh x.1) (distinguished x.1) :=
+    ScheduledRunCertificate (fresh x.val) (distinguished x.val) :=
   Classical.choice <| exists_scheduledRunCertificate
-    (fresh x.1) (localEnumeration x.1) (distinguished x.1)
-    (distinguished_ne_zero x.2)
-    (localActiveBlock_card_le blockSize blockSize_pos independenceBound x.1)
-    (localActiveBlock_boundedIndependent blockSize blockSize_pos independenceBound x.1)
-    (countableFinsuppEnumeration_surjective (localCarrier x.1)
-      (closure_countable blockSize blockSize_pos independenceBound x.1))
+    (fresh x.val) (localEnumeration x.val) (distinguished x.val)
+    (distinguished_ne_zero x.property)
+    (localActiveBlock_card_le blockSize blockSize_pos independenceBound x.val)
+    (localActiveBlock_boundedIndependent blockSize blockSize_pos independenceBound x.val)
+    (countableFinsuppEnumeration_surjective (localCarrier x.val)
+      (closure_countable blockSize blockSize_pos independenceBound x.val))
 
 /-- The certified fusion run attached to a nonzero rational vector. -/
 abbrev run (x : {x : ContinuumRationalGroup // x ≠ 0}) :
-    FusionRun (LocalGroup x.1) := (scheduledCertificate x).run
+    FusionRun (LocalGroup x.val) := (scheduledCertificate x).run
 
 /-- Positions discarded from the block assigned to a relevant code. -/
 def deletedPositions (x : {x : ContinuumRationalGroup // x ≠ 0})
-    (a : RelevantCode blockSize blockSize_pos independenceBound x.1) (l : ℕ) :
+    (a : RelevantCode blockSize blockSize_pos independenceBound x.val) (l : ℕ) :
     Finset ℕ :=
   (TriangularPreprocess.blockPositions blockSize blockSize_pos l).filter fun n ↦
-    localDifference blockSize blockSize_pos independenceBound x.1 a n ∉ (run x).retained l
+    localDifference blockSize blockSize_pos independenceBound x.val a n ∉ (run x).retained l
 
 private theorem image_deletedPositions
     (x : {x : ContinuumRationalGroup // x ≠ 0})
-    (a : RelevantCode blockSize blockSize_pos independenceBound x.1) (l : ℕ) :
+    (a : RelevantCode blockSize blockSize_pos independenceBound x.val) (l : ℕ) :
     (deletedPositions x a l).image
-        (localDifference blockSize blockSize_pos independenceBound x.1 a) =
-      localDifferenceBlock blockSize blockSize_pos independenceBound x.1 a l \
+        (localDifference blockSize blockSize_pos independenceBound x.val a) =
+      localDifferenceBlock blockSize blockSize_pos independenceBound x.val a l \
         (run x).retained l := by
   classical
   ext g
@@ -116,38 +116,38 @@ private theorem image_deletedPositions
 
 theorem deletedPositions_card_le
     (x : {x : ContinuumRationalGroup // x ≠ 0})
-    (a : RelevantCode blockSize blockSize_pos independenceBound x.1) (l : ℕ)
-    (hl : l ∈ refinedLabel blockSize blockSize_pos independenceBound x.1 a) :
+    (a : RelevantCode blockSize blockSize_pos independenceBound x.val) (l : ℕ)
+    (hl : l ∈ refinedLabel blockSize blockSize_pos independenceBound x.val a) :
     (deletedPositions x a l).card ≤ FusionSchedule.protectedBound l := by
   classical
-  let f := localDifference blockSize blockSize_pos independenceBound x.1 a
+  let f := localDifference blockSize blockSize_pos independenceBound x.val a
   have hinj : Function.Injective f :=
-    localDifference_injective blockSize blockSize_pos independenceBound x.1 a
+    localDifference_injective blockSize blockSize_pos independenceBound x.val a
   calc
     (deletedPositions x a l).card = ((deletedPositions x a l).image f).card := by
       exact (Finset.card_image_of_injective _ hinj).symm
-    _ = (localDifferenceBlock blockSize blockSize_pos independenceBound x.1 a l \
+    _ = (localDifferenceBlock blockSize blockSize_pos independenceBound x.val a l \
           (run x).retained l).card := by rw [image_deletedPositions]
-    _ = (fresh x.1 l \ (run x).retained l).card := by
-      change (localDifferenceBlock blockSize blockSize_pos independenceBound x.1 a l \
+    _ = (fresh x.val l \ (run x).retained l).card := by
+      change (localDifferenceBlock blockSize blockSize_pos independenceBound x.val a l \
           (run x).retained l).card =
-        (localActiveBlock blockSize blockSize_pos independenceBound x.1 l \
+        (localActiveBlock blockSize blockSize_pos independenceBound x.val l \
           (run x).retained l).card
-      rw [localActiveBlock_eq_of_mem blockSize blockSize_pos independenceBound x.1 l a hl]
+      rw [localActiveBlock_eq_of_mem blockSize blockSize_pos independenceBound x.val l a hl]
     _ ≤ ((run x).guardSet l).card := (scheduledCertificate x).deleted_card_le l
     _ ≤ FusionSchedule.protectedBound l := (scheduledCertificate x).guard_card_le l
 
 theorem retainedPositions_mem_ultrafilter
     (x : {x : ContinuumRationalGroup // x ≠ 0})
-    (a : RelevantCode blockSize blockSize_pos independenceBound x.1) :
+    (a : RelevantCode blockSize blockSize_pos independenceBound x.val) :
     (BlockSystem.ofBlockPositions blockSize blockSize_pos).retainedBlocks
-        (refinedLabel blockSize blockSize_pos independenceBound x.1 a)
-        (deletedPositions x a) ∈ ultrafilter blockSize blockSize_pos a.1 := by
-  apply ultrafilter_le_density blockSize blockSize_pos a.1
+        (refinedLabel blockSize blockSize_pos independenceBound x.val a)
+        (deletedPositions x a) ∈ ultrafilter blockSize blockSize_pos a.val := by
+  apply ultrafilter_le_density blockSize blockSize_pos a.val
   apply BlockSystem.retainedBlocks_mem_densityFilter_ofBlockPositions
       blockSize blockSize_pos (deletedPositions x a) FusionSchedule.protectedBound
   · exact label_diff_refinedLabel_finite
-      blockSize blockSize_pos independenceBound x.1 a
+      blockSize blockSize_pos independenceBound x.val a
   · exact deletedPositions_card_le x a
   · exact FusionSchedule.tendsto_protectedBound_div_blockSize
 
@@ -157,7 +157,7 @@ theorem retainedPositions_mem_ultrafilter
 abbrev RationalCodeBlocks
     (x : ContinuumRationalGroup) (R : FusionRun (LocalGroup x))
     (a : RelevantCode blockSize blockSize_pos independenceBound x) :=
-  R.PreparedCodeBlocks (ultrafilter blockSize blockSize_pos a.1)
+  R.PreparedCodeBlocks (ultrafilter blockSize blockSize_pos a.val)
     (TriangularPreprocess.blockPositions blockSize blockSize_pos)
     (localDifference blockSize blockSize_pos independenceBound x a)
 
@@ -170,24 +170,24 @@ theorem tendsto_prepared
     Tendsto
       (fun n ↦ R.limitCharacter
         (Finsupp.subtypeDomain (· ∈ localCarrier x)
-          (prepared blockSize blockSize_pos independenceBound a.1 n)))
-      (ultrafilter blockSize blockSize_pos a.1)
-      (nhds (R.limitCharacter (Finsupp.single ⟨codeIndex a.1, a.2⟩ 1))) := by
+          (prepared blockSize blockSize_pos independenceBound a.val n)))
+      (ultrafilter blockSize blockSize_pos a.val)
+      (nhds (R.limitCharacter (Finsupp.single ⟨codeIndex a.val, a.property⟩ 1))) := by
   apply FusionRun.PreparedCodeBlocks.tendsto_prepared C blockSize blockSize_pos
-  · exact ultrafilter_free blockSize blockSize_pos a.1
+  · exact ultrafilter_free blockSize blockSize_pos a.val
   · exact fun _ ↦ rfl
   · intro n
     simp only [localDifference]
     ext i
-    change prepared blockSize blockSize_pos independenceBound a.1 n i.val -
-        codeBasisVector a.1 i.val =
-      prepared blockSize blockSize_pos independenceBound a.1 n i.val -
-        Finsupp.single ⟨codeIndex a.1, a.2⟩ 1 i
-    by_cases hi : i.val = codeIndex a.1
-    · have hisub : i = ⟨codeIndex a.1, a.2⟩ := Subtype.ext hi
+    change prepared blockSize blockSize_pos independenceBound a.val n i.val -
+        codeBasisVector a.val i.val =
+      prepared blockSize blockSize_pos independenceBound a.val n i.val -
+        Finsupp.single ⟨codeIndex a.val, a.property⟩ 1 i
+    by_cases hi : i.val = codeIndex a.val
+    · have hisub : i = ⟨codeIndex a.val, a.property⟩ := Subtype.ext hi
       subst i
       simp [codeBasisVector]
-    · have hisub : i ≠ ⟨codeIndex a.1, a.2⟩ := by
+    · have hisub : i ≠ ⟨codeIndex a.val, a.property⟩ := by
         intro heq
         exact hi (congrArg Subtype.val heq)
       simp [codeBasisVector, hi, hisub]
@@ -197,30 +197,30 @@ end RationalCodeBlocks
 /-- Complete local fusion output for one nonzero rational vector. -/
 structure LocalRunCertificate (x : {x : ContinuumRationalGroup // x ≠ 0}) where
   /-- The fusion run on the countable local group generated by `x`. -/
-  run : FusionRun (LocalGroup x.1)
-  self_ne_zero : run.limitCharacter (Finsupp.subtypeDomain (· ∈ localCarrier x.1) x.1) ≠ 0
+  run : FusionRun (LocalGroup x.val)
+  self_ne_zero : run.limitCharacter (Finsupp.subtypeDomain (· ∈ localCarrier x.val) x.val) ≠ 0
   /-- A retained-block certificate for every locally relevant code. -/
-  codeBlocks : ∀ a : RelevantCode blockSize blockSize_pos independenceBound x.1,
-    RationalCodeBlocks x.1 run a
+  codeBlocks : ∀ a : RelevantCode blockSize blockSize_pos independenceBound x.val,
+    RationalCodeBlocks x.val run a
 
 theorem LocalRunCertificate.locallyAdmissible
     {x : {x : ContinuumRationalGroup // x ≠ 0}} (C : LocalRunCertificate x) :
     RationalTransfiniteExtension.LocallyAdmissible
       (transfiniteData blockSize blockSize_pos independenceBound)
-      (localCarrier x.1) C.run.limitCharacter := by
+      (localCarrier x.val) C.run.limitCharacter := by
   intro a ha
   exact (C.codeBlocks ⟨a, ha⟩).tendsto_prepared
 
 /-- The retained-block certificate associated with one relevant sequence code. -/
 def codeBlocks (x : {x : ContinuumRationalGroup // x ≠ 0})
-    (a : RelevantCode blockSize blockSize_pos independenceBound x.1) :
-    RationalCodeBlocks x.1 (run x) a where
+    (a : RelevantCode blockSize blockSize_pos independenceBound x.val) :
+    RationalCodeBlocks x.val (run x) a where
   blocks := {
-    p := ultrafilter blockSize blockSize_pos a.1
+    p := ultrafilter blockSize blockSize_pos a.val
     block := TriangularPreprocess.blockPositions blockSize blockSize_pos
-    labels := refinedLabel blockSize blockSize_pos independenceBound x.1 a
+    labels := refinedLabel blockSize blockSize_pos independenceBound x.val a
     deletions := deletedPositions x a
-    difference := localDifference blockSize blockSize_pos independenceBound x.1 a
+    difference := localDifference blockSize blockSize_pos independenceBound x.val a
     retained_mem := by
       simpa only [BlockSystem.retainedBlocks, BlockSystem.ofBlockPositions_block] using
         retainedPositions_mem_ultrafilter x a

@@ -172,11 +172,11 @@ theorem card_components (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.
   let K := {B // B ∈ T.pieces}
   let _ : TopologicalSpace K := ⊥
   have : DiscreteTopology K := ⟨rfl⟩
-  have h1 : ∀ x : T.fill T.D, ∃ B : K, x.1 ∈ T.fill B.1 := by
+  have h1 : ∀ x : T.fill T.D, ∃ B : K, x.val ∈ T.fill B.val := by
     rintro ⟨x, hx⟩
     obtain ⟨d, hd, h⟩ := Set.mem_iUnion₂.1 hx
     exact ⟨⟨_, mem_pieces.2 ⟨d, hd, rfl⟩⟩, Set.mem_iUnion₂.2 ⟨d, self_comp hd, h⟩⟩
-  have huniq : ∀ (B B' : K) (x : Pt), x ∈ T.fill B.1 → x ∈ T.fill B'.1 → B = B' := by
+  have huniq : ∀ (B B' : K) (x : Pt), x ∈ T.fill B.val → x ∈ T.fill B'.val → B = B' := by
     rintro ⟨B, hB⟩ ⟨B', hB'⟩ x hx hx'
     obtain ⟨d, hd, rfl⟩ := mem_pieces.1 hB
     obtain ⟨d', hd', rfl⟩ := mem_pieces.1 hB'
@@ -186,16 +186,16 @@ theorem card_components (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.
   have hc : Continuous φ := by
     rw [continuous_iff_isClosed]
     intro s _
-    have : φ ⁻¹' s = ⋃ B ∈ s, Subtype.val ⁻¹' T.fill B.1 := by
+    have : φ ⁻¹' s = ⋃ B ∈ s, Subtype.val ⁻¹' T.fill B.val := by
       ext x
       simp only [Set.mem_preimage, Set.mem_iUnion, exists_prop]
       exact ⟨fun h => ⟨_, h, hφ x⟩, fun ⟨B, hB, h⟩ => by rw [huniq _ _ _ (hφ x) h]; exact hB⟩
     rw [this]
-    exact s.toFinite.isClosed_biUnion fun B _ => (T.isClosed_fill B.1).preimage
-      continuous_subtype_val
-  have hsub : ∀ B : K, T.fill B.1 ⊆ T.fill T.D := fun B x hx => by
+    exact s.toFinite.isClosed_biUnion fun B _ => (T.isClosed_fill B.val).preimage
+      continuous_subtypeVal
+  have hsub : ∀ B : K, T.fill B.val ⊆ T.fill T.D := fun B x hx => by
     obtain ⟨d, hd, h⟩ := Set.mem_iUnion₂.1 hx
-    exact Set.mem_iUnion₂.2 ⟨d, (piece_part B.2).sub hd, h⟩
+    exact Set.mem_iUnion₂.2 ⟨d, (piece_part B.property).sub hd, h⟩
   have hb : Function.Bijective hc.connectedComponentsLift := by
     constructor
     · intro a b
@@ -203,19 +203,19 @@ theorem card_components (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.
       induction b using Quotient.inductionOn with | _ y
       intro h
       have h : φ x = φ y := h
-      have hp : IsPreconnected (Subtype.val ⁻¹' T.fill (φ x).1 : Set (T.fill T.D)) := by
-        have h2 : IsPreconnected (T.fill (φ x).1) := by
-          obtain ⟨d, hd, e⟩ := mem_pieces.1 (φ x).2
+      have hp : IsPreconnected (Subtype.val ⁻¹' T.fill (φ x).val : Set (T.fill T.D)) := by
+        have h2 : IsPreconnected (T.fill (φ x).val) := by
+          obtain ⟨d, hd, e⟩ := mem_pieces.1 (φ x).property
           rw [← e]; exact fill_conn
         refine Topology.IsInducing.subtypeVal.isPreconnected_image.1 ?_
         rw [Subtype.image_preimage_coe, Set.inter_eq_right.2 (hsub _)]; exact h2
       have h3 := hp.subset_connectedComponent (x := y) (by
-        change y.1 ∈ T.fill (φ x).1; rw [h]; exact hφ y) (hφ x)
+        change y.val ∈ T.fill (φ x).val; rw [h]; exact hφ y) (hφ x)
       exact ConnectedComponents.coe_eq_coe'.2 h3
     · intro B
-      obtain ⟨d, hd⟩ := piece_ne B.2
-      have hdD := (piece_part B.2).sub hd
-      have hx : O.p d.1 ∈ T.fill B.1 := Set.mem_iUnion₂.2 ⟨d, hd, left_mem_cTri (T.pos d hdD)⟩
+      obtain ⟨d, hd⟩ := piece_ne B.property
+      have hdD := (piece_part B.property).sub hd
+      have hx : O.p d.1 ∈ T.fill B.val := Set.mem_iUnion₂.2 ⟨d, hd, left_mem_cTri (T.pos d hdD)⟩
       exact ⟨ConnectedComponents.mk ⟨_, hsub B hx⟩, huniq _ _ _ (hφ _) hx⟩
   rw [Nat.card_congr (Equiv.ofBijective _ hb), Nat.card_eq_fintype_card, Fintype.card_coe]
 

@@ -51,7 +51,7 @@ open MeasureTheory Filter Topology
 namespace PLaplace.Paper
 
 private theorem separated_adapted_subsequence {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded Ω.1)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded Ω.carrier)
     (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b)

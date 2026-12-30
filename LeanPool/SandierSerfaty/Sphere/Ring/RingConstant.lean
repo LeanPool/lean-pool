@@ -110,7 +110,7 @@ theorem abs_ringLogTerm_le {x : ℝ} (hx : 0 < x) {m : ℕ} (hm : 1 ≤ m) :
 
 theorem exp_neg_succ_mul (x : ℝ) (m : ℕ) :
     Real.exp (-(((m + 1 : ℕ) : ℝ) * x)) = Real.exp (-x) * Real.exp (-x) ^ m := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf
 
 theorem summable_exp_neg_succ {x : ℝ} (hx : 0 < x) :
     Summable fun m : ℕ => Real.exp (-(((m + 1 : ℕ) : ℝ) * x)) := by
@@ -138,7 +138,7 @@ theorem abs_tsum_ringLogTerm_tail_le {x : ℝ} (hx : 0 < x) (d : ℕ) :
   have hb : ∀ m : ℕ, |ringLogTerm x (m + d + 1)| ≤ r ^ (d + 1) * r ^ m / (1 - r) := fun m => by
     have h := abs_ringLogTerm_le hx (m := m + d + 1) (by omega)
     have e : Real.exp (-(((m + d + 1 : ℕ) : ℝ) * x)) = r ^ (d + 1) * r ^ m := by
-      simp only [r]; rw [← pow_add, ← Real.exp_nat_mul]; push_cast; ring_nf
+      simp only [r]; rw [← pow_add, ← Real.exp_natCast_mul]; push_cast; ring_nf
     rwa [e] at h
   have hsg : Summable fun m : ℕ => r ^ (d + 1) * r ^ m / (1 - r) :=
     ((summable_geometric_of_lt_one hr0 he1).mul_left _).div_const _
@@ -154,7 +154,7 @@ theorem abs_tsum_ringLogTerm_tail_le {x : ℝ} (hx : 0 < x) (d : ℕ) :
   refine h3.trans (le_of_eq ?_)
   rw [tsum_div_const, tsum_mul_left, tsum_geometric_of_lt_one hr0 he1]
   have e : Real.exp (-(((d + 1 : ℕ) : ℝ) * x)) = r ^ (d + 1) := by
-    simp only [r]; rw [← Real.exp_nat_mul]; push_cast; ring_nf
+    simp only [r]; rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   rw [e]
   field_simp
 
@@ -194,7 +194,7 @@ theorem summable_succ_mul_exp {a : ℝ} (ha : 0 < a) :
   have h' := (summable_nat_add_iff 1).2 h
   refine h'.congr fun m => ?_
   simp only [pow_one]
-  rw [← Real.exp_nat_mul]; push_cast; ring_nf
+  rw [← Real.exp_natCast_mul]; push_cast; ring_nf
 
 /-- **`e` is Lipschitz on `[a, ∞)`**: `|e(x) - e(y)| ≤ ringLip a · |x - y|` for `x, y ≥ a > 0`. -/
 theorem abs_ringAspectEnergy_sub_le {a x y : ℝ} (ha : 0 < a) (hx : a ≤ x) (hy : a ≤ y) :

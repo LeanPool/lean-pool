@@ -183,7 +183,7 @@ private theorem exists_perturbed_sweep {ι : Type*} [Finite ι] {n N : ℕ}
       _ ≤ (R + 1) * (γ / (4 * (R + 1))) := mul_le_mul_of_nonneg_left (min_le_right _ _) hR0.le
       _ = γ / 4 := by field_simp
   have hrN : ∀ r : Fin N, (0 : ℝ) ≤ (r : ℕ) ∧ ((r : ℕ) : ℝ) ≤ N :=
-    fun r => ⟨Nat.cast_nonneg _, by exact_mod_cast r.2.le⟩
+    fun r => ⟨Nat.cast_nonneg _, by exact_mod_cast r.isLt.le⟩
   have hxinj : Function.Injective fun r : Fin N => T.x (π r) + ε * ((r : ℕ) : ℝ) := by
     intro r r' h
     simp only at h
@@ -319,7 +319,7 @@ private theorem sysAux_sweep {ι : Type*} [Fintype ι] {n : ℕ} (T : TSys ι n)
   obtain ⟨hh, hhpos, hjh⟩ : ∃ hh : ℝ, 0 < hh ∧
       ∀ j : Fin l, (2 * ((j : ℕ) : ℝ) + 2) * hh ≤ η := by
     refine ⟨η / (2 * l + 2), by positivity, fun j => ?_⟩
-    have hj : ((j : ℕ) : ℝ) + 1 ≤ l := by exact_mod_cast j.2
+    have hj : ((j : ℕ) : ℝ) + 1 ≤ l := by exact_mod_cast j.isLt
     rw [mul_div_assoc', div_le_iff₀ (by positivity)]
     nlinarith
   have hsmono := hv.hs.monotone

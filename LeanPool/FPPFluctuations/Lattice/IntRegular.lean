@@ -146,11 +146,11 @@ private theorem intRegular_secondDiff_algebra {c u d : ℝ} (hc : 0 < c) (hu : 0
   exact (le_div_iff₀ (pow_pos hc 2)).2 hroot
 
 private theorem intRegular_secondDiff (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {c : ℝ} (hc : 0 < c)
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {c : ℝ} (hc : 0 < c)
     (hgrowth : ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s → c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ u : ℝ, 0 < u → u ≤ δ →
       secondDiff μ t u ≤ (1 / c ^ 2) * u ^ (3 / 2 : ℝ) := by
-  let L : ℝ := max 1 (μ.1 (pt2 0 1))
+  let L : ℝ := max 1 (μ.val (pt2 0 1))
   have hL : 0 < L := zero_lt_one.trans_le (le_max_left _ _)
   refine ⟨1 / L ^ 2, one_div_pos.mpr (pow_pos hL 2), ?_⟩
   intro t ht u hu huδ
@@ -158,7 +158,7 @@ private theorem intRegular_secondDiff (μ : PtNorm 1)
   have hd : 0 < d := secondDiff_pos_of_strictConvex μ hstrict t hu.ne'
   have hLip : d ≤ L * u := by
     simpa only [abs_of_pos hu] using (secondDiff_le_mul_abs μ t u).trans
-      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.1 (pt2 0 1))) (abs_nonneg u))
+      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.val (pt2 0 1))) (abs_nonneg u))
   have huL := (le_div_iff₀ (pow_pos hL 2)).1 huδ
   have hs : 1 ≤ u / d ^ 2 := by
     rw [le_div_iff₀ (pow_pos hd 2), one_mul]
@@ -174,7 +174,7 @@ private theorem intRegular_secondDiff (μ : PtNorm 1)
   exact intRegular_secondDiff_algebra hc hu hd h
 
 private theorem intRegular_abs_deriv_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   apply norm_deriv_le_of_lip' (apply_nonneg _ _)
   filter_upwards with s
@@ -187,7 +187,7 @@ private theorem intRegular_deriv_holder (μ : PtNorm 1)
       secondDiff μ t u ≤ A * u ^ (3 / 2 : ℝ)) :
     ∃ C : ℝ, ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ (1 / 2 : ℝ) := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   let M := max (4 * A) (2 * L / δ ^ (1 / 2 : ℝ))
   have hL : 0 ≤ L := apply_nonneg _ _
   have hM : 0 ≤ M :=
@@ -238,7 +238,7 @@ theorem int_scaleR_growth_and_isC1HolderOnCircle_of_envelope_comparison_of_input
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_scaleR_mul_envelopeB_pow_three_ge_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)

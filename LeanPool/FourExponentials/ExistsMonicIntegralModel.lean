@@ -77,7 +77,7 @@ lemma phi_injective {ω : ℂ} (hω : Transcendental ℚ ω) : Function.Injectiv
 /-- Every element of `ℚ(ω)` is `r(ω)/s(ω)` with `r, s ∈ ℤ[X]`. -/
 lemma int_frac {ω : ℂ} (y : IntermediateField.adjoin ℚ ({ω} : Set ℂ)) :
     ∃ r s : ℤ[X], phiω ω s ≠ 0 ∧ y * phiω ω s = phiω ω r := by
-  have hy := y.2
+  have hy := y.property
   rw [IntermediateField.mem_adjoin_simple_iff] at hy
   obtain ⟨r, s, hrs⟩ := hy
   obtain ⟨n₁, hn₁, q₁, e₁⟩ := exists_int_scaled r

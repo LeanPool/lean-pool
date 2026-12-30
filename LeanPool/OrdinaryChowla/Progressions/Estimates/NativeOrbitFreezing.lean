@@ -225,7 +225,7 @@ theorem exists_anchored_factor_freezing (s a : ℕ) :
             (pow_le_pow_left₀ (by positivity) hn1 _) (by positivity) (Real.exp_nonneg _))
           (Real.exp_nonneg _)
       _ = Real.exp ((s : ℝ) * (p + 1) + (p + 2) ^ a) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
         congr 1
         ring
       _ ≤ _ := Real.exp_le_exp.mpr hcoord

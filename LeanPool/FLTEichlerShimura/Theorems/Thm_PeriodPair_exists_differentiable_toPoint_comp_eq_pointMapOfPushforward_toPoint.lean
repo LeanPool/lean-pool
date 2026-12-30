@@ -28,7 +28,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.Henselian
-
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import LeanPool.FLTEichlerShimura.Definitions.Defs_IsogenyEndDatum_sharedLibrary
 import LeanPool.FLTEichlerShimura.Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 import LeanPool.FLTEichlerShimura.Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
@@ -923,6 +923,15 @@ theorem kw_surgehgf4_hH2f_finite_geomMorphBC_preimage (t : E'.Point) :
 end GeomMorphBCAtoms
 
 open WeierstrassCurve.Affine.CoordinateRing in
+private theorem yGen_ne_zero (W' : WeierstrassCurve.Affine ℂ) : yGen W' ≠ 0 := by
+  have hmkY : (CoordinateRing.mk W' (Polynomial.X : Polynomial ℂ[X]) :
+      W'.CoordinateRing) ≠ 0 := fun h => one_ne_zero
+    (CoordinateRing.smul_basis_eq_zero
+    (show (0 : ℂ[X]) • (1 : W'.CoordinateRing) + (1 : ℂ[X]) • CoordinateRing.mk W' _ = 0 by
+      rw [zero_smul, one_smul, zero_add]; exact h)).2
+  exact (map_ne_zero_iff _ (IsFractionRing.injective W'.CoordinateRing W'.FunctionField)).mpr hmkY
+
+open WeierstrassCurve.Affine.CoordinateRing in
 theorem kw_surgehgf4_hH2f_betweenCurvesCocountableAffineHoloCoordsWeak :
     KwD5BetweenCurvesCocountableAffineHoloCoordsWeak := by
   intro L L' _ _ _ _ _ _ _ _ ι'' hι'' hfin''
@@ -1005,14 +1014,7 @@ theorem kw_surgehgf4_hH2f_betweenCurvesCocountableAffineHoloCoordsWeak :
     have hιinj : Function.Injective ι'' := RingHom.injective ι''.toRingHom
     have hξne : ξ ≠ 0 := fun h => polyToFunctionField_ne_zero (W := W') X_ne_zero
       (hιinj (h.trans (_root_.map_zero _).symm))
-    have hyGen_ne : yGen W' ≠ 0 := by
-      have hmkY : (CoordinateRing.mk W' (Polynomial.X : Polynomial ℂ[X]) :
-          W'.CoordinateRing) ≠ 0 := fun h => one_ne_zero
-        (CoordinateRing.smul_basis_eq_zero
-        (show (0 : ℂ[X]) • (1 : W'.CoordinateRing) + (1 : ℂ[X]) • CoordinateRing.mk W' _ = 0 by
-          rw [zero_smul, one_smul, zero_add]; exact h)).2
-      exact (map_ne_zero_iff _ (IsFractionRing.injective W'.CoordinateRing W'.FunctionField)).mpr
-        hmkY
+    have hyGen_ne : yGen W' ≠ 0 := yGen_ne_zero W'
     have hηne : η ≠ 0 := fun h => hyGen_ne (hιinj (h.trans (_root_.map_zero _).symm))
     have hpξ0 : algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W pξ') ≠ 0 :=
       fun h => hξne (hξeq ▸ by rw [h, zero_div])

@@ -71,7 +71,7 @@ lemma mem_C1c_translate {f : E → ℝ} (hf : f ∈ C1c (E := E)) (a : E) :
 
 /-- Translation as a linear endomorphism of `C¹_c`. -/
 noncomputable def translateC1c (a : E) : ↥(C1c (E := E)) →ₗ[ℝ] ↥(C1c (E := E)) where
-  toFun f := ⟨translate (E := E) a f.1, mem_C1c_translate (E := E) (f := f.1) f.2 a⟩
+  toFun f := ⟨translate (E := E) a f.val, mem_C1c_translate (E := E) (f := f.val) f.property a⟩
   map_add' f g := by
     ext x
     simp [translate]
@@ -122,11 +122,11 @@ lemma translateL2_toL2 (a : E) (f : ↥(C1c (E := E))) :
   apply Lp.ext
   have h₁ :
       (translateL2 (μ := μ) (F := ℝ) a (toL2 (μ := μ) (E := E) f) : E → ℝ) =ᵐ[μ]
-        fun x => f.1 (x + a) := by
-    have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.1 :=
-      (memLp_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
+        fun x => f.val (x + a) := by
+    have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.val :=
+      (memLp_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
     have hf' :
-        (fun x => (toL2 (μ := μ) (E := E) f : E → ℝ) (x + a)) =ᵐ[μ] fun x => f.1 (x + a) := by
+        (fun x => (toL2 (μ := μ) (E := E) f : E → ℝ) (x + a)) =ᵐ[μ] fun x => f.val (x + a) := by
       -- Move the a.e. equality through a measure-preserving map.
       exact
         (QuasiMeasurePreserving.ae_eq_comp
@@ -134,10 +134,10 @@ lemma translateL2_toL2 (a : E) (f : ↥(C1c (E := E))) :
     exact (translateL2_ae_eq (μ := μ) (F := ℝ) a (toL2 (μ := μ) (E := E) f)).trans hf'
   have h₂ :
       (toL2 (μ := μ) (E := E) (translateC1c (E := E) a f) : E → ℝ) =ᵐ[μ]
-        fun x => f.1 (x + a) := by
+        fun x => f.val (x + a) := by
     -- `toL2` agrees a.e. with the underlying translated function.
     exact
-      (memLp_of_mem_C1c (μ := μ) (E := E) (translateC1c (E := E) a f).2).coeFn_toLp
+      (memLp_of_mem_C1c (μ := μ) (E := E) (translateC1c (E := E) a f).property).coeFn_toLp
   exact h₁.trans h₂.symm
 
 lemma translateL2_toL2Grad (a : E) (f : ↥(C1c (E := E))) :
@@ -146,13 +146,13 @@ lemma translateL2_toL2Grad (a : E) (f : ↥(C1c (E := E))) :
   apply Lp.ext
   have h₁ :
       (translateL2 (μ := μ) (F := E) a (toL2Grad (μ := μ) (E := E) f) : E → E) =ᵐ[μ]
-        fun x => grad (E := E) f.1 (x + a) := by
+        fun x => grad (E := E) f.val (x + a) := by
     have hf :
-        (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.1 :=
-      (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
+        (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.val :=
+      (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
     have hf' :
         (fun x => (toL2Grad (μ := μ) (E := E) f : E → E) (x + a)) =ᵐ[μ]
-          fun x => grad (E := E) f.1 (x + a) := by
+          fun x => grad (E := E) f.val (x + a) := by
       exact
         (QuasiMeasurePreserving.ae_eq_comp
           (MeasureTheory.measurePreserving_add_right μ a).quasiMeasurePreserving hf)
@@ -160,15 +160,15 @@ lemma translateL2_toL2Grad (a : E) (f : ↥(C1c (E := E))) :
       (translateL2_ae_eq (μ := μ) (F := E) a (toL2Grad (μ := μ) (E := E) f)).trans hf'
   have h₂ :
       (toL2Grad (μ := μ) (E := E) (translateC1c (E := E) a f) : E → E) =ᵐ[μ]
-        fun x => grad (E := E) f.1 (x + a) := by
+        fun x => grad (E := E) f.val (x + a) := by
     have hTo :
         (toL2Grad (μ := μ) (E := E) (translateC1c (E := E) a f) : E → E) =ᵐ[μ]
-          grad (E := E) (translate (E := E) a f.1) :=
-      (memLp_grad_of_mem_C1c (μ := μ) (E := E) (translateC1c (E := E) a f).2).coeFn_toLp
+          grad (E := E) (translate (E := E) a f.val) :=
+      (memLp_grad_of_mem_C1c (μ := μ) (E := E) (translateC1c (E := E) a f).property).coeFn_toLp
     have hGrad :
-        grad (E := E) (translate (E := E) a f.1) = fun x => grad (E := E) f.1 (x + a) := by
+        grad (E := E) (translate (E := E) a f.val) = fun x => grad (E := E) f.val (x + a) := by
       funext x
-      simpa [translate] using grad_translate (E := E) a f.1 x
+      simpa [translate] using grad_translate (E := E) a f.val x
     exact hTo.trans (by simp [hGrad])
   exact h₁.trans h₂.symm
 

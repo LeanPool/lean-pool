@@ -120,10 +120,10 @@ theorem hasSum_gaussianHermiteMode {n : ℕ} (hn : 0 < n)
   have hsigma : HasSum (F ∘ e) g := (e.hasSum_iff).2 hF
   apply hsigma.sigma
   intro d
-  have hsub : Summable (F ∘ fun pq : {pq // totalAntiDegree pq = d} ↦ pq.1) :=
+  have hsub : Summable (F ∘ fun pq : {pq // totalAntiDegree pq = d} ↦ pq.val) :=
     hF.summable.subtype (fun pq ↦ totalAntiDegree pq = d)
   have hmode : gaussianHermiteMode hn d g =
-      ∑' pq : {pq // totalAntiDegree pq = d}, F pq.1 := by
+      ∑' pq : {pq // totalAntiDegree pq = d}, F pq.val := by
     rw [gaussianHermiteMode]
     calc
       (∑' pq, gaussianHermiteModeTerm hn g d pq) =
@@ -131,7 +131,7 @@ theorem hasSum_gaussianHermiteMode {n : ℕ} (hn : 0 < n)
             apply tsum_congr
             intro pq
             simp [gaussianHermiteModeTerm, F, Set.indicator]
-      _ = ∑' pq : {pq // totalAntiDegree pq = d}, F pq.1 :=
+      _ = ∑' pq : {pq // totalAntiDegree pq = d}, F pq.val :=
         (tsum_subtype {pq | totalAntiDegree pq = d} F).symm
   rw [hmode]
   apply hsub.hasSum.congr_fun

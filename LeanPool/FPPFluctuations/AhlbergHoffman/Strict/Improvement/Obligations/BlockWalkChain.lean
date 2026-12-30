@@ -79,11 +79,11 @@ theorem blockWalk_chain
               (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) *
                 rowSpacing g) m x) x =
                   some (gm, wm) →
-                w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+                w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
               (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) *
                 rowSpacing g) (m + 1) x) x =
                   some (gm, wm) →
-                w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm)) ∧
+                w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm)) ∧
             (∀ (m : ℤ) (w : AnyWalk), primaryBlockWalk π L ((a : ℝ) * rowSpacing g) m x = some w →
               ∀ d ∈ w.2.2.darts, (completionWorld π L .primary x).1 ⟨d.edge, d.edge_mem⟩ =
                 x.1 ⟨d.edge, d.edge_mem⟩) ∧

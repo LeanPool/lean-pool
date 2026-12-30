@@ -40,7 +40,7 @@ theorem preconnected_closed {α : Type} {G : SimpleGraph α} {X : Set α} (h :
   obtain ⟨a, ha⟩ := hne
   refine Subset.antisymm hY fun b hb => ?_
   obtain ⟨p⟩ := h ⟨a, hY ha⟩ ⟨b, hb⟩
-  have key : ∀ {x y : X}, (G.induce X).Walk x y → x.1 ∈ Y → y.1 ∈ Y := by
+  have key : ∀ {x y : X}, (G.induce X).Walk x y → x.val ∈ Y → y.val ∈ Y := by
     intro x y p
     induction p with
     | nil => exact id

@@ -431,7 +431,7 @@ theorem paracompactSpace_iff : ParacompactSpace (PathlessCone X) ↔ Paracompact
       exact (Homeomorph.paracompactSpace_iff he).1 hPprod
     obtain ⟨VS, hVSo, hVScov, hVSlf, hVSref⟩ := paracompactSpace_iff_sets.1 hPS
       (preimage (Subtype.val : S → PathlessCone X) '' U)
-      (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_subtype_val)
+      (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_subtypeVal)
       (by rw [sUnion_image, ← preimage_iUnion₂, ← sUnion_eq_biUnion, hU, preimage_univ])
     let φ (v : Set S) : Set (PathlessCone X) := Subtype.val '' v ∩ O
     let strip : Set (PathlessCone X) := {z | height z < ε}
@@ -536,7 +536,7 @@ theorem paracompactSpace_iff : ParacompactSpace (UniformCone X) ↔ ParacompactS
       exact (Homeomorph.paracompactSpace_iff he).1 hPprod
     obtain ⟨VS, hVSo, hVScov, hVSlf, hVSref⟩ := paracompactSpace_iff_sets.1 hPS
       (preimage (Subtype.val : S → UniformCone X) '' U)
-      (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_subtype_val)
+      (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_subtypeVal)
       (by rw [sUnion_image, ← preimage_iUnion₂, ← sUnion_eq_biUnion, hU, preimage_univ])
     let φ (v : Set S) : Set (UniformCone X) := Subtype.val '' v ∩ O
     let strip : Set (UniformCone X) := {z | height z < ε}
@@ -609,9 +609,9 @@ private theorem separate_of_apex_notMem_right
         (Homeomorph.setCongr (range_slabMap (X := X) δ hδ0))
     exact (Homeomorph.normalSpace_iff he).1 hNprod
   have hAS : IsClosed ((Subtype.val : S → UniformCone X) ⁻¹' A) :=
-    hA.preimage continuous_subtype_val
+    hA.preimage continuous_subtypeVal
   have hBS : IsClosed ((Subtype.val : S → UniformCone X) ⁻¹' B) :=
-    hB.preimage continuous_subtype_val
+    hB.preimage continuous_subtypeVal
   have hdisS : Disjoint ((Subtype.val : S → UniformCone X) ⁻¹' A)
       ((Subtype.val : S → UniformCone X) ⁻¹' B) := hAB.preimage Subtype.val
   obtain ⟨US, VS, hUSo, hVSo, hAUS, hBVS, hUVS⟩ := normal_separation hAS hBS hdisS

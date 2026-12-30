@@ -53,7 +53,7 @@ lemma Rb_gr (hc : c ∈ M) (θ : ℝ) (ht : 0 < t) : Gr c (Rb c θ t) = t := by
 lemma Rb_step (hc : c ∈ M) (θ : ℝ) (ht : 0 < t) : f c (Rb c θ t) = Rb c (2 * θ) (2 * t) := by
   obtain ⟨h1, h2⟩ := ray_arg θ ht
   have h3 := boe.dyn (exp ((t : ℂ) + 2 * π * I * θ)) c h1 (by rw [Gr_M hc, h2]; exact ht)
-  rw [Rb, rayG, h3, rayG, ← exp_nat_mul]
+  rw [Rb, rayG, h3, rayG, ← exp_natCast_mul]
   congr 2; push_cast; ring
 
 lemma Rb_per (c : ℂ) (θ t : ℝ) : Rb c (θ + 1) t = Rb c θ t := by

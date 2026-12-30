@@ -52,9 +52,10 @@ lemma shorten_le {C L K : ℝ} (hC : 1 ≤ C) (hL : 1 ≤ L) (hK : (2 * C) ^ 4 *
   have h1 : (1 : ℝ) ≤ (2 * C) ^ 4 := one_le_pow₀ (by linarith)
   have hK0 : 0 < K := by nlinarith
   have hq0 : 0 < q := Real.exp_pos _
-  have h4 : q ^ 4 = K := by rw [hq, ← Real.exp_nat_mul]; push_cast; ring_nf; rw [Real.exp_log hK0]
+  have h4 : q ^ 4 = K := by rw [hq,
+      ← Real.exp_natCast_mul]; push_cast; ring_nf; rw [Real.exp_log hK0]
   have h3 : Real.exp (3 / 4 * Real.log K) = q ^ 3 := by
-    rw [hq, ← Real.exp_nat_mul]
+    rw [hq, ← Real.exp_natCast_mul]
     push_cast
     ring_nf
   have h2 : Real.sqrt K = q ^ 2 := by rw [← h4, show q ^ 4 = (q ^ 2) ^ 2 by ring,
@@ -450,7 +451,7 @@ lemma HomIn.of_segment {γ γ' : Path x y} (h : ∀ t, segment ℝ (γ t) (γ' t
       (fun t => by simp) (fun t => by simp)
     (fun s => by simp only [γ.source, γ'.source, ← add_smul, sub_add_cancel, one_smul])
     (fun s => by simp only [γ.target, γ'.target, ← add_smul, sub_add_cancel, one_smul]) fun p => ?_
-  exact h p.2 ⟨1 - p.1, p.1, by linarith [p.1.2.2], p.1.2.1, by ring, rfl⟩
+  exact h p.2 ⟨1 - p.1, p.1, by linarith [p.1.property.2], p.1.property.1, by ring, rfl⟩
 
 /-! ## Short representatives -/
 
@@ -505,7 +506,7 @@ lemma len_affine (ρ : ℂ → ℝ) (γ : ℝ → ℂ) (b c d : ℝ) :
     len ρ (fun t => γ (2 * t + b)) c d = len ρ γ (2 * c + b) (2 * d + b) := by
   unfold len
   have himg : (fun t : ℝ => 2 * t + b) '' Icc c d = Icc (2 * c + b) (2 * d + b) := by
-    have h1 := image_affine_Icc' (show (0 : ℝ) < 2 by norm_num) b c d
+    have h1 := image_affine_Icc (show (0 : ℝ) < 2 by norm_num) b c d
     exact h1
   rw [← himg, lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Icc (f' := fun _ => 2)
     (fun t _ => by simpa using (((hasDerivAt_id t).const_mul 2).add_const b).hasDerivWithinAt)
@@ -752,8 +753,8 @@ lemma short_of_balls (γ : Path x y) {t : ℕ → ℝ} {N : ℕ} (ht : Monotone 
       · rw [min_eq_right h5.le, max_eq_right h4.le, hpe _ ⟨h4.le, h5.le⟩]
     rw [h2]
     exact (poly_lip g t N).comp ((LocallyLipschitz.id.const_min 1).const_max 0)
-  · obtain ⟨j, hj, hs, h2⟩ := hseg s s.2
-    have h3 : γ s = g s := by rw [hg, Path.extend_apply _ s.2]
+  · obtain ⟨j, hj, hs, h2⟩ := hseg s s.property
+    have h3 : γ s = g s := by rw [hg, Path.extend_apply _ s.property]
     rw [h3]
     exact ((convex_ball _ _).segment_subset (hγ j hj s hs) (hball j hj h2)).trans (hU j hj)
   · have h2 : len ρ p.extend 0 1 = len ρ (poly g t N) (t 0) (t N) :=
@@ -1080,10 +1081,11 @@ theorem lemma_10_5_b (hQ : QSmall) (hM : MotionExt) : ∃ C : ℝ, 1 ≤ C ∧ �
       (fun s => ?_) (by simp) (by rwa [e1])
     G hG hGx hGy hGe ℓ hℓ
   · rwa [e1] at this
-  · rw [mem_ball_iff_norm, add_sub_cancel_left, norm_mul, norm_real, Real.norm_of_nonneg s.2.1]
-    have := s.2.2
+  · rw [mem_ball_iff_norm, add_sub_cancel_left, norm_mul, norm_real,
+        Real.norm_of_nonneg s.property.1]
+    have := s.property.2
     have := norm_nonneg (μ₁ - μ₀)
-    nlinarith [s.2.1]
+    nlinarith [s.property.1]
 
 end MLC.Centers
 end
@@ -1130,7 +1132,7 @@ lemma root_dist {k : ℕ} {ξ : ℂ} (hξ : IsPrimitiveRoot ξ k) {j : ℕ} (hj 
   obtain ⟨a, ha, h3⟩ := (Complex.isPrimitiveRoot_exp k hk.ne').eq_pow_of_pow_eq_one h1
   have ha0 : a ≠ 0 := by rintro rfl; exact h2 (by rw [← h3, pow_zero])
   have h4 : ξ ^ j = exp (Complex.I * ((2 * (π * a / k) : ℝ) : ℂ)) := by
-    rw [← h3, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← h3, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hpi := Real.pi_pos
   have ha1 : (1 : ℝ) ≤ a := by exact_mod_cast Nat.one_le_iff_ne_zero.2 ha0
   have ha2 : (a : ℝ) + 1 ≤ k := by exact_mod_cast ha
@@ -2146,9 +2148,9 @@ def res (γ : Path x y) (h : ∀ t, γ t ∈ U) : Path (⟨x, γ.source ▸ h 0�
   ⟨⟨fun t => ⟨γ t, h t⟩, by fun_prop⟩, by simp, by simp⟩
 
 lemma homIn_of_sub {x y : U} {α β : Path x y} (h : α.Homotopic β) :
-    HomIn U (α.map continuous_subtype_val) (β.map continuous_subtype_val) := by
+    HomIn U (α.map continuous_subtypeVal) (β.map continuous_subtypeVal) := by
   obtain ⟨F⟩ := h
-  exact ⟨F.map ⟨_, continuous_subtype_val⟩, fun p => (F p).2⟩
+  exact ⟨F.map ⟨_, continuous_subtypeVal⟩, fun p => (F p).property⟩
 
 /-- `(α κ) (κ⁻¹ β) ~ α β` in `U` -/
 lemma homIn_insert {α : Path x y} {β : Path y z} {κ : Path y x'} (h₁ : ∀ t, α t ∈ U) (h₂ : ∀ t,
@@ -2336,7 +2338,7 @@ theorem disk_short {Ψ : ℂ → ℂ} (hc : ContinuousOn Ψ (closedBall 0 1))
         exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
       have h3 := hκη s w hwP
       have h4 := hmv s
-      rw [Path.extend_apply _ s.2, Path.extend_apply _ s.2] at h4
+      rw [Path.extend_apply _ s.property, Path.extend_apply _ s.property] at h4
       rw [norm_sub_rev] at h2
       change η ≤ _ at h3
       have h5 : ‖κ' s - κ s‖ ≤ η / 2 := h4
@@ -2525,7 +2527,7 @@ lemma rd_norm {q : ℝ} (hq : 0 ≤ q) (hq1 : q ≤ 1) {u : ℂ} (hu : ‖u‖ =
 
 lemma rd_mem {q : ℝ} (hq : 0 ≤ q) (hq1 : q ≤ 1) {u : ℂ} (hu : ‖u‖ = 1) (t : I) : rd q u t ∈
     closedBall (0 : ℂ) 1 :=
-  mem_closedBall_zero_iff.2 (rd_norm hq hq1 hu t.2).2
+  mem_closedBall_zero_iff.2 (rd_norm hq hq1 hu t.property).2
 
 lemma rd_sub {q : ℝ} (hq : 0 ≤ q) (hq1 : q ≤ 1) {u : ℂ} (hu : ‖u‖ = 1) (s s' : ℝ)
     : ‖rd q u s - rd q u s'‖ ≤ |s - s'| := by
@@ -2634,12 +2636,13 @@ theorem core_10_6 (hQ : QSmall) (hD : QcDisk) : ∃ C : ℝ, 1 ≤ C ∧ ∀ h :
     · rw [hκ₁]
       refine ⟨?_, rd_mem hq0 hq1 hu' _⟩
       have h2 := (rd_norm hq0 hq1 hu' (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff two_pos).2
-          ⟨t.2.1, h1⟩⟩ : I).2).1
+          ⟨t.property.1, h1⟩⟩ : I).property).1
       have h3 := norm_sub_norm_le (rd (1 / 2) u' (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff
-          two_pos).2 ⟨t.2.1, h1⟩⟩ : I)) p'
+          two_pos).2 ⟨t.property.1, h1⟩⟩ : I)) p'
       linarith
     · rw [symm_ap, hκ₂]
-      exact ⟨hfar _ (rd_mem hq0 hq1 hu _) (rd_norm hq0 hq1 hu (σ _).2).1, hgm _ (rd_mem hq0 hq1 hu
+      exact ⟨hfar _ (rd_mem hq0 hq1 hu _) (rd_norm hq0 hq1 hu (σ _).property).1,
+          hgm _ (rd_mem hq0 hq1 hu
           _)⟩
   have hκm' : ∀ t, (κ₁.trans κ₂.symm) t ∈ closedBall (0 : ℂ) 1 \ {p'} := fun t => ⟨(hκm t).2,
       fun h1 => by
@@ -2734,11 +2737,11 @@ theorem core_10_6 (hQ : QSmall) (hD : QcDisk) : ∃ C : ℝ, 1 ≤ C ∧ ∀ h :
     refine short_of_eq hmap ((h105 h hh E hEf ⟨_, hpE⟩ _ _ ϖ h1 h2.right ℓ hℓ h3).congr ?_)
     exact h2.image h.continuous.continuousOn hmaps (fun t => rfl) fun t => rfl
   have hav1 : ∀ t : I, Ψ (rd (1 / 2) u t) ∉ E := fun t => hE _ (rd_mem hq0 hq1 hu t) fun h1 => by
-    have := (rd_norm hq0 hq1 hu t.2).1; rw [h1] at this; linarith
+    have := (rd_norm hq0 hq1 hu t.property).1; rw [h1] at this; linarith
   refine (key2.change key3 (by positivity) (by positivity) (fun t => ?_) (fun t => hmaps (hav1 t))
       fun t => ?_).mono ?_
   · refine hEE _ (rd_mem hq0 hq1 hu' t) fun h1 => ?_
-    have := (rd_norm hq0 hq1 hu' t.2).1; rw [h1] at this; linarith
+    have := (rd_norm hq0 hq1 hu' t.property).1; rw [h1] at this; linarith
   · rw [hR]; exact hmaps (hRE t)
   · nlinarith
 
@@ -2965,18 +2968,20 @@ theorem lemma_10_6 (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) : ∃ C : ℝ, 1
       · exact he i
       · intro μ hμ
         have h2 : DifferentiableAt ℂ ψ μ := hψ.differentiableAt (isOpen_ball.mem_nhds (hsub hμ))
-        exact ((hY.diff v (ψ μ) v.2 (hlog μ hμ v v.2)).comp μ h2).differentiableWithinAt)
+        exact ((hY.diff v (ψ μ) v.property (hlog μ hμ v v.property)).comp μ
+            h2).differentiableWithinAt)
     (by
       have key : ∀ μ ∈ ball μ₁ (1 - ‖μ₁‖), ∀ i, ∀ v : {v : ℂ // 1 < ‖v‖}, e i μ ≠ Y v (ψ μ) :=
           fun μ hμ i v h => by
         have h2 : Gr (ψ μ) (e i μ) = 0 := interior_subset (heK μ hμ i)
-        rw [h, hY.gr _ _ v.2 (hlog μ hμ v v.2)] at h2
-        linarith [Real.log_pos v.2]
+        rw [h, hY.gr _ _ v.property (hlog μ hμ v v.property)] at h2
+        linarith [Real.log_pos v.property]
       rintro μ hμ (i | v) (j | v') h
       · rw [hei μ hμ h]
       · exact absurd h (key μ hμ i v')
       · exact absurd h.symm (key μ hμ j v)
-      · rw [Subtype.ext (hY.inj v v' (ψ μ) v.2 (hlog μ hμ v v.2) v'.2 (hlog μ hμ v' v'.2) h)])
+      · rw [Subtype.ext (hY.inj v v' (ψ μ) v.property (hlog μ hμ v v.property) v'.property
+            (hlog μ hμ v' v'.property) h)])
   have hHe : ∀ i, H μ₂ (e i μ₁) = e i μ₂ := fun i => hH (Sum.inl i) μ₂ hm2
   have hHv : ∀ v : ℂ, 1 < ‖v‖ → H μ₂ (Y v (ψ μ₁)) = Y v (ψ μ₂) := fun v hv => hH (Sum.inr ⟨v, hv⟩)
       μ₂ hm2
@@ -3088,7 +3093,7 @@ lemma continuousOn_rfun (hY : Ext Y) (h0 : Gr c 0 = 0) (hx : Lands Y c ϑ x) (d 
 noncomputable def rpath (hY : Ext Y) (h0 : Gr c 0 = 0) (hx : Lands Y c ϑ x) (d : ℝ)
     : Path x (ray Y c ϑ d) :=
   ⟨⟨fun t => rfun Y c ϑ d x t, (continuousOn_rfun hY h0 hx d).comp_continuous (by fun_prop)
-      fun t => t.2.1⟩, by simp [rfun], by simp [rfun]⟩
+      fun t => t.property.1⟩, by simp [rfun], by simp [rfun]⟩
 
 /-- the Böttcher coordinate along the ray path -/
 noncomputable def wt (ϑ d : ℝ) (t : I) : ℂ := wd ϑ (d + (1 / (t : ℝ) - 1))
@@ -3274,12 +3279,12 @@ theorem stage_B (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) :
     by
     rcases eq_or_ne μ 0 with rfl | h0
     · have h1 : cy ψ a n i 0 ∈ basin (ψ 0) i := by
-        rw [cy, hB.a_zero, ← hB₀.zero i i.2, ← hB₀.img i i.2];
+        rw [cy, hB.a_zero, ← hB₀.zero i i.isLt, ← hB₀.img i i.isLt];
         exact mem_image_of_mem _ (mem_ball_self one_pos)
       exact connectedComponentIn_subset _ _ h1
     · have h0 := norm_pos_iff.2 h0
       have h1 : cy ψ a n i μ ∈ basin (ψ μ) i := by
-        rw [cy, ← hB.zero μ h0 hμ i i.2, ← hB.img μ h0 hμ i i.2];
+        rw [cy, ← hB.zero μ h0 hμ i i.isLt, ← hB.img μ h0 hμ i i.isLt];
         exact mem_image_of_mem _ (mem_ball_self one_pos)
       exact connectedComponentIn_subset _ _ h1
   have hinj : ∀ μ : ℂ, ‖μ‖ < 1 → Function.Injective fun i => cy ψ a n i μ :=
@@ -3287,7 +3292,7 @@ theorem stage_B (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) :
     have h1 := hB.a_cycle μ hμ
     have h2 := Function.iterate_injOn_Iio_minimalPeriod (f := f (ψ μ)) (x := a μ)
     rw [h1.per] at h2
-    exact Fin.ext (h2 i.2 j.2 hij)
+    exact Fin.ext (h2 i.isLt j.isLt hij)
   have hLay :
     ∀ ρ : ℝ,
       0 ≤ ρ →
@@ -3316,9 +3321,9 @@ theorem stage_B (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) :
         by_cases hi : (i : ℕ) = 0
         · rw [show i = 0 from Fin.ext hi]; exact e3
         · exfalso
-          refine disjoint_left.1 (hB₀.disj i i.2 0 hn hi) ?_ (by rw [hB₀.img 0 hn]; exact h)
+          refine disjoint_left.1 (hB₀.disj i i.isLt 0 hn hi) ?_ (by rw [hB₀.img 0 hn]; exact h)
           exact
-            ⟨0, mem_ball_self one_pos, by rw [hB₀.zero i i.2]; simp only [cy, hB.a_zero]⟩
+            ⟨0, mem_ball_self one_pos, by rw [hB₀.zero i i.isLt]; simp only [cy, hB.a_zero]⟩
     · have h0 : 0 < ‖(ρ : ℂ) * ξ‖ := by rw [hnr ρ hρ]; exact hρ0
       have e1 : Ψ ρ = B (ρ * ξ) 0 := ite_eq_right (not_le.2 hρ0)
       have e2 : v ρ = u ρ := ite_eq_right (not_le.2 hρ0)
@@ -3336,9 +3341,9 @@ theorem stage_B (hQ : QSmall) (hM : MotionExt) (hD : QcDisk) :
         · rw [show i = 0 from Fin.ext hi]; exact e3
         · exfalso
           refine
-            disjoint_left.1 (hB.disj _ h0 hμ i i.2 0 hn hi) ?_
+            disjoint_left.1 (hB.disj _ h0 hμ i i.isLt 0 hn hi) ?_
               (by rw [hB.img _ h0 hμ 0 hn]; exact h)
-          exact ⟨0, mem_ball_self one_pos, by rw [hB.zero _ h0 hμ i i.2]; rfl⟩
+          exact ⟨0, mem_ball_self one_pos, by rw [hB.zero _ h0 hμ i i.isLt]; rfl⟩
   have key :=
     steps (C := C) (T := 1) hC (P := fun ρ ℓ =>
       Cls (pts (cy ψ a n) (ρ * ξ))ᶜ (ed (pts (cy ψ a n) (ρ * ξ)))
@@ -3749,7 +3754,7 @@ lemma marks_neg (hB : Charts ψ m a B) {ξ : ℂ} (hξ : ‖ξ‖ = 1) {q : ℝ}
   have hμ0 : 0 < ‖(rs q : ℂ) * ξ‖ := by rw [hn]; exact hr0
   have hμ1 : ‖(rs q : ℂ) * ξ‖ < 1 := by rw [hn]; exact hr1
   have hdec : ∀ j : Fin (k * m), ∃ i < m, ∃ l < k, (j : ℕ) = i + l * m := fun j =>
-    ⟨j % m, Nat.mod_lt _ hm, j / m, (Nat.div_lt_iff_lt_mul hm).2 j.2, (Nat.mod_add_div' (j : ℕ)
+    ⟨j % m, Nat.mod_lt _ hm, j / m, (Nat.div_lt_iff_lt_mul hm).2 j.isLt, (Nat.mod_add_div' (j : ℕ)
         m).symm⟩
   constructor
   · rintro _ ⟨j, rfl⟩
@@ -3821,7 +3826,7 @@ lemma leg_far {L₀ : ℂ} (h1 : ‖exp L₀ - 1 / 3‖ ≤ 1 / 50) (h2 : |L₀.
   have hpi := Real.pi_pos
   rcases le_total (2 * t) (2 / 3) with h | h
   · have h6 : ‖exp (ell L₀ θ t)‖ ^ 3 ≤ (72 / 100) ^ 3 := by
-      rw [norm_exp, ← Real.exp_nat_mul, hre]
+      rw [norm_exp, ← Real.exp_natCast_mul, hre]
       have : Real.exp (((3 : ℕ) : ℝ) * (L₀.re * (1 - 2 * t))) ≤ Real.exp L₀.re :=
           Real.exp_le_exp.2 (by push_cast; nlinarith)
       rw [← norm_exp] at this
@@ -3889,7 +3894,7 @@ noncomputable def kapP {q : ℝ} (h0 : 0 < q) (h1 : q ≤ 1) {L₀ : ℂ} (hL : 
     have hk : ∀ s t : I, dist (kap q L₀ θ s) (kap q L₀ θ t) ≤ ((2 * ‖π * Complex.I - L₀‖ + 2 * |θ
         - π|) / q).toNNReal * dist s t := fun s t => by
       rw [dist_eq_norm, Real.coe_toNNReal _ (by positivity)]
-      exact kap_sub h0 h1 hL s.2.1 t.2.1
+      exact kap_sub h0 h1 hL s.property.1 t.property.1
     exact (LipschitzWith.of_dist_le_mul hk).continuous⟩,
     by simp [kap, ell_zero, hbL, chi_chi h0 h1 hb], by simp [kap, ell_one, hθ, chi_chi h0 h1 hu]⟩
 
@@ -3921,7 +3926,7 @@ lemma radP_norm {ρ : ℝ} (h1 : ρ ≤ 1) (h2 : 1 / 2 ≤ ρ) {u : ℂ} (hu : �
     : ρ ≤ ‖radP h1 h2 u t‖ ∧ ‖radP h1 h2 u t‖ ≤ 1 := by
   have h3 : ρ ≤ max ρ (1 / 2 + (t : ℝ) / 2) := le_max_left _ _
   rw [radP_apply, norm_mul, hu, mul_one, norm_real, Real.norm_of_nonneg (by linarith)]
-  exact ⟨h3, max_le h1 (by linarith [t.2.2])⟩
+  exact ⟨h3, max_le h1 (by linarith [t.property.2])⟩
 
 lemma radP_sub {ρ : ℝ} (h1 : ρ ≤ 1) (h2 : 1 / 2 ≤ ρ) {u : ℂ} (hu : ‖u‖ = 1) (s t : I) :
     ‖radP h1 h2 u s - radP h1 h2 u t‖ ≤ |(s : ℝ) - t| := by
@@ -4002,7 +4007,7 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
   have hΨ := hB.chart μ hμ0 hμ1 0 hm
   have hW : pts (cy ψ a m) μ = Sys.marks m (B μ) := by
     ext e; constructor
-    · rintro ⟨i, rfl⟩; exact ⟨i, i.2, (hB.zero μ hμ0 hμ1 i i.2).symm⟩
+    · rintro ⟨i, rfl⟩; exact ⟨i, i.isLt, (hB.zero μ hμ0 hμ1 i i.isLt).symm⟩
     · rintro ⟨i, hi, rfl⟩; exact ⟨⟨i, hi⟩, (hB.zero μ hμ0 hμ1 i hi).symm⟩
   rw [hW] at hS
   have hEn : E.Nonempty := ⟨_, ⟨0, by positivity⟩, rfl⟩
@@ -4060,7 +4065,7 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
     have h2 := abs_le.1 hθ'
     have : |θ - π| ≤ 14 := by rw [abs_le]; constructor <;> linarith
     gcongr; linarith
-  have hκn : ∀ t : I, ‖kap q L₀ θ t‖ ≤ 1 := fun t => kap_norm h0 h1.le hLre t.2.1
+  have hκn : ∀ t : I, ‖kap q L₀ θ t‖ ≤ 1 := fun t => kap_norm h0 h1.le hLre t.property.1
   have key := swap hΨ hEn (P := P) hEdisk (kapP h0 h1.le hLre (by linarith) hu.le hL₀ hθ)
       (radP hq3 hq2 u) (η := q / 4) (Λ := 44 / q) (by positivity)
     (by linarith) (by positivity) (fun t => mem_closedBall_zero_iff.2 (hκn t)) (fun t =>
@@ -4069,13 +4074,13 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
       rintro t _ ⟨j, hj, rfl⟩
       change q / 4 ≤ ‖kap q L₀ θ t - _‖
       rcases Nat.eq_zero_or_pos j with rfl | hj0
-      · have := kap_far_zero h0 h1 hLre hL1 (θ := θ) t.2.1
+      · have := kap_far_zero h0 h1 hLre hL1 (θ := θ) t.property.1
         rw [bs]; linarith
       · rcases le_total (t : ℝ) (1 / 2) with ht | ht
-        · have h2 := leg_far (θ := θ) (by rw [hL₀]; exact hchik) hLim t.2.1 ht
+        · have h2 := leg_far (θ := θ) (by rw [hL₀]; exact hchik) hLim t.property.1 ht
           have h3 := hchij j hj0 hj
           have h4 := chi_dist h0 h1.le (hκn t) (bs_lt hξ1 h0 h1 j).le
-          rw [kap, chi_chi h0 h1.le (norm_exp_le (ell_re hLre t.2.1).2), ← kap] at h4
+          rw [kap, chi_chi h0 h1.le (norm_exp_le (ell_re hLre t.property.1).2), ← kap] at h4
           have h5 := norm_sub_le_norm_sub_add_norm_sub (exp (ell L₀ θ t)) (chi q (bs ξ q j)) 1
           have h6 : 1 / 4 ≤ ‖exp (ell L₀ θ t) - chi q (bs ξ q j)‖ := by linarith
           nlinarith
@@ -4092,7 +4097,7 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
       have h4 := hPn p hp
       linarith)
     (by linarith) (by rw [norm_mul, hu, norm_real, Real.norm_of_nonneg (by linarith)]; linarith)
-    (fun s t => (kap_sub h0 h1.le hLre s.2.1 t.2.1).trans (by gcongr))
+    (fun s t => (kap_sub h0 h1.le hLre s.property.1 t.property.1).trans (by gcongr))
     (fun s t => (radP_sub hq3 hq2 hu s t).trans (le_mul_of_one_le_left (abs_nonneg _)
         (by rw [le_div_iff₀ h0]; linarith)))
     (R := rpath hY hG hl d) hrE (ℓ := 512 / (q / 2) ^ 4 * ℓ) (by positivity) (by
@@ -4103,21 +4108,23 @@ theorem stage_C : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y : ℂ → ℂ → ℂ), Ext Y 
       · rcases ht.eq_or_lt with ht' | ht'
         · have e : rd (1 / 2) u (2 * (t : ℝ)) = u := by rw [ht', show 2 * (1 / 2 : ℝ) =
             1 by norm_num, rd_one]
-          have e' : (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t.2.1, ht⟩⟩ : I) =
+          have e' : (⟨2 * (t : ℝ), (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t.property.1,
+              ht⟩⟩ : I) =
               1 := by
             ext; simp only [ht']; norm_num
           rw [e, e', Path.target, hRr, Sys.R_out]
           intro i hi b hb
           have := hray 0 i hi b (by linarith)
           rwa [Path.source] at this
-        · rw [hRr, hS'.R_chart hq3 hm ?_, cout_rd (by linarith) hu (by linarith [t.2.1])]
+        · rw [hRr, hS'.R_chart hq3 hm ?_, cout_rd (by linarith) hu (by linarith [t.property.1])]
           · rfl
-          · rw [rd, norm_mul, hu, mul_one, norm_real, Real.norm_of_nonneg (by linarith [t.2.1])];
+          · rw [rd, norm_mul, hu, mul_one, norm_real,
+                Real.norm_of_nonneg (by linarith [t.property.1])];
               linarith
       · rw [hRr, Sys.R_out]
         · rfl
         · intro i hi b hb
-          exact hray ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.2.2, not_le.1 ht]⟩
+          exact hray ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2, not_le.1 ht]⟩
               i hi b (by linarith))
   refine (cls_iff (g := gf Y c ϑ d (B μ 0) q L₀ θ u) _ fun t => ?_).2 (key.mono ?_)
   · rw [Path.trans_apply, gf]
@@ -4205,12 +4212,13 @@ lemma arm_step (hQ : QSmall) (hM : MotionExt) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y 
     linarith
   set m : I → ℂ := fun s => ((ρ + (s : ℝ) * (ρ' - ρ) : ℝ) : ℂ) with hm
   have hms : ∀ s : I, ρ + (s : ℝ) * (ρ' - ρ) ∈ Icc r₀ 1 := fun s =>
-    ⟨by nlinarith [s.2.1], by nlinarith [s.2.2, s.2.1]⟩
+    ⟨by nlinarith [s.property.1], by nlinarith [s.property.2, s.property.1]⟩
   have hmb : ∀ s, m s ∈ ball (ρ : ℂ) R := fun s => by
     rw [mem_ball_iff_norm, hm]; simp only
-    rw [← ofReal_sub, add_sub_cancel_left, norm_real, Real.norm_of_nonneg (mul_nonneg s.2.1 (by
+    rw [← ofReal_sub, add_sub_cancel_left, norm_real,
+        Real.norm_of_nonneg (mul_nonneg s.property.1 (by
         linarith))]
-    nlinarith [s.2.2, s.2.1]
+    nlinarith [s.property.2, s.property.1]
   have hEs : ∀ μ, pts (fun (i : Fin n) μ => (f (φ μ))^[i] 0) μ = Es (φ μ) n := fun μ => rfl
   have e0 : m 0 = (ρ : ℂ) := by simp [hm]
   have e1 : m 1 = (ρ' : ℂ) := by simp [hm]
@@ -4226,12 +4234,12 @@ lemma arm_step (hQ : QSmall) (hM : MotionExt) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (Y 
     (fun μ hμ => ((hY.diff _ _ (one_lt_wd ϑ d) (hG0 μ hμ)).comp μ (hφ μ hμ)).differentiableWithinAt)
     (fun μ hμ => by
       have hi := A.inj μ (hmem μ hμ).1 (hmem μ hμ).2
-      refine ⟨fun i j hij => Fin.ext (hi (mem_Iic.2 i.2.le) (mem_Iic.2 j.2.le) hij), ?_, ?_,
+      refine ⟨fun i j hij => Fin.ext (hi (mem_Iic.2 i.isLt.le) (mem_Iic.2 j.isLt.le) hij), ?_, ?_,
           hyE μ hμ n le_rfl⟩
       · rintro ⟨i, h⟩
-        have := hi (mem_Iic.2 i.2.le) (mem_Iic.2 le_rfl) h
-        exact absurd this i.2.ne
-      · rintro ⟨i, h⟩; exact hyE μ hμ i i.2.le h)
+        have := hi (mem_Iic.2 i.isLt.le) (mem_Iic.2 le_rfl) h
+        exact absurd this i.isLt.ne
+      · rintro ⟨i, h⟩; exact hyE μ hμ i i.isLt.le h)
     m (by rw [hm]; fun_prop) hmb e0 (by
       rw [e1, ← ofReal_sub, norm_real, Real.norm_of_nonneg (by linarith)]; exact h4)
     (fun q => F (ρ + (q.1 : ℝ) * (ρ' - ρ)) q.2) hcG (fun s => A.start _ (hms s)) (fun s => A.stop
@@ -4797,21 +4805,21 @@ lemma glue_cont {j g : ℝ → ℝ → ℂ} {A : ℝ} (hj : ContinuousOn (fun p 
     ContinuousOn (fun p : ℝ × I => if (p.2 : ℝ) ≤ 1 / 2 then j p.1 (2 * p.2) else g p.1 (2 * p.2 -
         1)) (Icc 0 A ×ˢ univ) := by
   have e1 : Continuous fun p : ℝ × I => (p.1, 2 * (p.2 : ℝ)) :=
-    continuous_fst.prodMk (continuous_const.mul (continuous_subtype_val.comp continuous_snd))
+    continuous_fst.prodMk (continuous_const.mul (continuous_subtypeVal.comp continuous_snd))
   have e2 : Continuous fun p : ℝ × I => (p.1, 2 * (p.2 : ℝ) - 1) :=
-    continuous_fst.prodMk ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub
+    continuous_fst.prodMk ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).sub
         continuous_const)
   have h1 : ContinuousOn (fun p : ℝ × I => j p.1 (2 * (p.2 : ℝ))) (Icc 0 A ×ˢ {t : I | (t : ℝ)
       ≤ 1 / 2}) :=
     ContinuousOn.comp (g := fun p : ℝ × ℝ => j p.1 p.2) hj e1.continuousOn fun p hp => by
       have h3 : (p.2 : ℝ) ≤ 1 / 2 := hp.2
-      have h4 := p.2.2.1
+      have h4 := p.2.property.1
       exact ⟨hp.1, by change 0 ≤ 2 * (p.2 : ℝ); linarith, by change 2 * (p.2 : ℝ) ≤ 1; linarith⟩
   have h2 : ContinuousOn (fun p : ℝ × I => g p.1 (2 * (p.2 : ℝ) - 1)) (Icc 0 A ×ˢ {t : I | 1 / 2 ≤
       (t : ℝ)}) :=
     ContinuousOn.comp (g := fun p : ℝ × ℝ => g p.1 p.2) hg e2.continuousOn fun p hp => by
       have h3 : 1 / 2 ≤ (p.2 : ℝ) := hp.2
-      have h4 := p.2.2.2
+      have h4 := p.2.property.2
       exact ⟨hp.1, by change 0 ≤ 2 * (p.2 : ℝ) - 1; linarith,
         by change 2 * (p.2 : ℝ) - 1 ≤ 1; linarith⟩
   have h1' := h1.congr (g := fun p : ℝ × I => if (p.2 : ℝ) ≤ 1 / 2 then j p.1 (2 * p.2)
@@ -4826,10 +4834,10 @@ lemma glue_cont {j g : ℝ → ℝ → ℂ} {A : ℝ} (hj : ContinuousOn (fun p 
     · have h4 : (p.2 : ℝ) = 1 / 2 := le_antisymm h h3
       rw [h4, show 2 * (1 / 2 : ℝ) = 1 by norm_num, sub_self]; exact hjg _ hp.1
     · rfl
-  have hc1 : IsClosed {t : I | (t : ℝ) ≤ 1 / 2} := isClosed_le continuous_subtype_val
+  have hc1 : IsClosed {t : I | (t : ℝ) ≤ 1 / 2} := isClosed_le continuous_subtypeVal
       continuous_const
   have hc2 : IsClosed {t : I | 1 / 2 ≤ (t : ℝ)} := isClosed_le continuous_const
-      continuous_subtype_val
+      continuous_subtypeVal
   have := h1'.union_of_isClosed h2' (isClosed_Icc.prod hc1) (isClosed_Icc.prod hc2)
   refine this.mono fun p hp => ?_
   rcases le_total (p.2 : ℝ) (1 / 2) with h | h
@@ -4869,8 +4877,8 @@ theorem Side.arm (S : Side Y c n ϑ d q₁ δ Ψ Φ L₀ θ ϖ u x) {φ : ℂ �
     norm_num
   · rw [hcq ρ hρ, Ff]
     split_ifs with h
-    · exact S.J_avoid (hq ρ hρ) ⟨by linarith [t.2.1], by linarith⟩
-    · exact S.ray_avoid _ (hq ρ hρ) _ ⟨by linarith [not_le.1 h], by linarith [t.2.2]⟩
+    · exact S.J_avoid (hq ρ hρ) ⟨by linarith [t.property.1], by linarith⟩
+    · exact S.ray_avoid _ (hq ρ hρ) _ ⟨by linarith [not_le.1 h], by linarith [t.property.2]⟩
 
 lemma Side.F_end (S : Side Y c n ϑ d q₁ δ Ψ Φ L₀ θ ϖ u x) :
     Ff Y c ϑ d δ Ψ Φ L₀ θ ϖ x q₁ = gf Y (c q₁) ϑ d (Ψ q₁) q₁ (L₀ q₁) (θ q₁) (u q₁) := by
@@ -4961,7 +4969,7 @@ lemma leg_far' {L₀ : ℂ} (h3 : L₀.re ≤ 0) (h5 : ‖exp L₀‖ ≤ 36 / 1
   have hpi := Real.pi_pos
   rcases le_total (2 * t) (2 / 3) with h | h
   · have h6 : ‖exp (ell L₀ θ t)‖ ^ 3 ≤ (72 / 100) ^ 3 := by
-      rw [norm_exp, ← Real.exp_nat_mul, hre]
+      rw [norm_exp, ← Real.exp_natCast_mul, hre]
       have : Real.exp (((3 : ℕ) : ℝ) * (L₀.re * (1 - 2 * t))) ≤ Real.exp L₀.re :=
           Real.exp_le_exp.2 (by push_cast; nlinarith)
       rw [← norm_exp] at this
@@ -5720,7 +5728,7 @@ lemma root_avoid (F : Follow Y ψp ψ nm k ξ Bp B ϑ x Φ₀ vs) (v : ℂ) (hv 
   rcases Nat.eq_zero_or_pos (j : ℕ) with h | h
   · rw [h, Function.iterate_zero, id, ← F.Φ_I] at hj
     exact hI (F.Φ_inj (by simp : Complex.I ∈ {v : ℂ | 0 < v.im}) hv hj).symm
-  · exact F.phases j h j.2 (hj ▸ h1)
+  · exact F.phases j h j.isLt (hj ▸ h1)
 
 lemma root_start (F : Follow Y ψp ψ nm k ξ Bp B ϑ x Φ₀ vs) : Φ₀ (cinv (1 / 3)) = (f (cc ψp ψ ξ
     0))^[k * nm] 0 := by

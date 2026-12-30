@@ -54,7 +54,7 @@ theorem faceVertexEmbedding_eq_cyclic (f : T.Triangle) (i : Fin 3) :
 to face vertex `i+1`. -/
 theorem faceCellHomeomorph_side (f : T.Triangle) (i : Fin 3)
     (r : unitInterval) :
-    ((T.faceCellHomeomorph f) (PolygonCell.side i r)).1.1 =
+    ((T.faceCellHomeomorph f) (PolygonCell.side i r)).val.val =
       AffineMap.lineMap (k := ℝ)
         (Pi.single (T.toIntrinsic.faceVertexEmbedding f i) (1 : ℝ) :
           T.toIntrinsic.Vertex → ℝ)
@@ -106,12 +106,12 @@ noncomputable abbrev polygonFaceHomeomorph
 /-- The facewise map on the disjoint union of cyclic polygon cells. -/
 noncomputable def polygonalPreMap :
     T.toFiniteCyclicPresentation.PolygonalPreRealization → T.realization :=
-  fun x => (T.polygonFaceHomeomorph x.1 x.2).1
+  fun x => (T.polygonFaceHomeomorph x.1 x.2).val
 
 theorem continuous_polygonalPreMap : Continuous T.polygonalPreMap := by
   apply continuous_sigma
   intro f
-  exact continuous_subtype_val.comp (T.polygonFaceHomeomorph f).continuous
+  exact continuous_subtypeVal.comp (T.polygonFaceHomeomorph f).continuous
 
 /-- The original oriented geometric edge stored at an enumerated boundary occurrence. -/
 noncomputable abbrev cyclicOrientedEdge
@@ -193,7 +193,7 @@ theorem polygonFaceHomeomorph_side
     (f : T.toFiniteCyclicPresentation.Face)
     (i : Fin (T.toFiniteCyclicPresentation.boundary f).length)
     (r : unitInterval) :
-    ((T.polygonFaceHomeomorph f) (PolygonCell.side i r)).1.1 =
+    ((T.polygonFaceHomeomorph f) (PolygonCell.side i r)).val.val =
       AffineMap.lineMap (k := ℝ)
         (Pi.single
           (T.toIntrinsic.faceVertexEmbedding (T.cyclicFace f)
@@ -211,7 +211,7 @@ oriented geometric edge. -/
 theorem polygonFaceHomeomorph_side_oriented
     (o : T.toFiniteCyclicPresentation.BoundaryOccurrence)
     (r : unitInterval) :
-    ((T.polygonFaceHomeomorph o.1) (PolygonCell.side o.2 r)).1.1 =
+    ((T.polygonFaceHomeomorph o.1) (PolygonCell.side o.2 r)).val.val =
       AffineMap.lineMap (k := ℝ)
         (Pi.single (T.orientedEdgeSource (T.cyclicOrientedEdge o)) (1 : ℝ) :
           T.Vertex → ℝ)
@@ -232,14 +232,14 @@ theorem polygonFaceHomeomorph_side_oriented
 orientation of that edge. -/
 theorem exists_orientedEdgeParameter
     (d : OrientedEdge T.Edge) (x : T.realization)
-    (hx : x ∈ T.toIntrinsic.faceCarrier d.edge.1) :
+    (hx : x ∈ T.toIntrinsic.faceCarrier d.edge.val) :
     ∃ r : unitInterval,
-      x.1 = AffineMap.lineMap (k := ℝ)
+      x.val = AffineMap.lineMap (k := ℝ)
         (Pi.single (T.orientedEdgeSource d) (1 : ℝ) : T.Vertex → ℝ)
         (Pi.single (T.orientedEdgeTarget d) (1 : ℝ) : T.Vertex → ℝ) r := by
   let a := T.orientedEdgeSource d
   let b := T.orientedEdgeTarget d
-  have hab : d.edge.1 = {a, b} := by
+  have hab : d.edge.val = {a, b} := by
     cases d with
     | pos e => exact T.edge_eq_pair e
     | neg e =>
@@ -250,15 +250,15 @@ theorem exists_orientedEdgeParameter
     | pos e => exact T.edgeSource_ne_edgeTarget e
     | neg e => exact (T.edgeSource_ne_edgeTarget e).symm
   let r : unitInterval :=
-    ⟨x.1 b, mem_Icc_of_mem_stdSimplex x.2.1 b⟩
-  have hsum : x.1 a + x.1 b = 1 := by
+    ⟨x.val b, mem_Icc_of_mem_stdSimplex x.property.1 b⟩
+  have hsum : x.val a + x.val b = 1 := by
     calc
-      x.1 a + x.1 b = ∑ v ∈ d.edge.1, x.1 v := by
+      x.val a + x.val b = ∑ v ∈ d.edge.val, x.val v := by
         rw [hab]
         simp [hne]
-      _ = ∑ v, x.1 v := Finset.sum_subset (Finset.subset_univ d.edge.1)
+      _ = ∑ v, x.val v := Finset.sum_subset (Finset.subset_univ d.edge.val)
         (fun v _ hv => hx v hv)
-      _ = 1 := x.2.1.2
+      _ = 1 := x.property.1.2
   refine ⟨r, ?_⟩
   funext v
   rw [AffineMap.lineMap_apply_module]
@@ -269,7 +269,7 @@ theorem exists_orientedEdgeParameter
   · by_cases hvb : v = b
     · subst v
       simp [a, b, r, hne]
-    · have hv : v ∉ d.edge.1 := by
+    · have hv : v ∉ d.edge.val := by
         rw [hab]
         simp [hva, hvb]
       rw [hx v hv]
@@ -287,10 +287,10 @@ theorem polygonalPreMap_pairing_eq
   apply Subtype.ext
   change
     ((T.polygonFaceHomeomorph pairing.source.1)
-      (PolygonCell.side pairing.source.2 r)).1.1 =
+      (PolygonCell.side pairing.source.2 r)).val.val =
     ((T.polygonFaceHomeomorph pairing.target.1)
       (PolygonCell.side pairing.target.2
-        (pairing.direction.homeomorph r))).1.1
+        (pairing.direction.homeomorph r))).val.val
   rw [T.polygonFaceHomeomorph_side_oriented,
     T.polygonFaceHomeomorph_side_oriented]
   cases hdirection : pairing.direction with
@@ -361,7 +361,7 @@ theorem continuous_polygonalRealizationMap
 theorem surjective_polygonalPreMap :
     Function.Surjective T.polygonalPreMap := by
   intro x
-  have hxall : x ∈ ⋃ f : T.Triangle, T.toIntrinsic.faceCarrier f.1 := by
+  have hxall : x ∈ ⋃ f : T.Triangle, T.toIntrinsic.faceCarrier f.val := by
     rw [← T.toIntrinsic.realization_eq_iUnion_faceCarrier]
     trivial
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hxall
@@ -372,7 +372,7 @@ theorem surjective_polygonalPreMap :
     ⟨x, hface ▸ hxf⟩
   let z := (T.polygonFaceHomeomorph pf).symm xf
   refine ⟨⟨pf, z⟩, ?_⟩
-  change ((T.polygonFaceHomeomorph pf) z).1 = x
+  change ((T.polygonFaceHomeomorph pf) z).val = x
   rw [Homeomorph.apply_symm_apply]
 
 theorem surjective_polygonalRealizationMap
@@ -492,7 +492,7 @@ noncomputable def closedFaceCastHomeomorph
 theorem closedFaceCastHomeomorph_val
     {f g : T.Triangle} (h : f = g)
     (x : T.toIntrinsic.ClosedFace f) :
-    (T.closedFaceCastHomeomorph h x).1 = x.1 := by
+    (T.closedFaceCastHomeomorph h x).val = x.val := by
   subst g
   rfl
 
@@ -510,7 +510,7 @@ theorem faceQuotientMap_congr
     {f g : T.toFiniteCyclicPresentation.Face} (hfg : f = g)
     (x : T.toIntrinsic.ClosedFace (T.cyclicFace f))
     (y : T.toIntrinsic.ClosedFace (T.cyclicFace g))
-    (hxy : x.1 = y.1) :
+    (hxy : x.val = y.val) :
     T.faceQuotientMap valid f x = T.faceQuotientMap valid g y := by
   subst g
   have hxy' : x = y := Subtype.ext hxy
@@ -529,21 +529,21 @@ theorem faceQuotientMap_faceHomeomorph
 theorem faceQuotientMap_eq_of_inter_card_two
     (valid : T.toFiniteCyclicPresentation.IsSurfaceValid)
     {f g : T.toFiniteCyclicPresentation.Face} (hfg : f ≠ g)
-    (hcard : ((T.cyclicFace f).1 ∩ (T.cyclicFace g).1).card = 2)
+    (hcard : ((T.cyclicFace f).val ∩ (T.cyclicFace g).val).card = 2)
     (x : T.realization)
-    (hxf : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace f).1)
-    (hxg : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace g).1) :
+    (hxf : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace f).val)
+    (hxg : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace g).val) :
     T.faceQuotientMap valid f ⟨x, hxf⟩ =
       T.faceQuotientMap valid g ⟨x, hxg⟩ := by
   let e : T.Edge :=
-    ⟨(T.cyclicFace f).1 ∩ (T.cyclicFace g).1, by
-      change (T.cyclicFace f).1 ∩ (T.cyclicFace g).1 ∈
+    ⟨(T.cyclicFace f).val ∩ (T.cyclicFace g).val, by
+      change (T.cyclicFace f).val ∩ (T.cyclicFace g).val ∈
         T.faces.biUnion fun t => t.powersetCard 2
       apply Finset.mem_biUnion.mpr
-      exact ⟨(T.cyclicFace f).1, (T.cyclicFace f).2,
+      exact ⟨(T.cyclicFace f).val, (T.cyclicFace f).property,
         Finset.mem_powersetCard.mpr ⟨Finset.inter_subset_left, hcard⟩⟩⟩
-  have hef : e.1 ⊆ (T.cyclicFace f).1 := Finset.inter_subset_left
-  have heg : e.1 ⊆ (T.cyclicFace g).1 := Finset.inter_subset_right
+  have hef : e.val ⊆ (T.cyclicFace f).val := Finset.inter_subset_left
+  have heg : e.val ⊆ (T.cyclicFace g).val := Finset.inter_subset_right
   obtain ⟨i, hi⟩ :=
     T.toIntrinsic.exists_faceEdge_eq_of_subset (T.cyclicFace f) e hef
   obtain ⟨j, hj⟩ :=
@@ -560,7 +560,7 @@ theorem faceQuotientMap_eq_of_inter_card_two
     rw [cyclicOrientedEdge_cyclicOccurrence, T.orientedFaceEdge_edge]
     rw [(ZMod.finEquiv 3).apply_symm_apply j]
     exact hj
-  have hxedge : x ∈ T.toIntrinsic.faceCarrier e.1 := by
+  have hxedge : x ∈ T.toIntrinsic.faceCarrier e.val := by
     rw [← T.toIntrinsic.faceCarrier_inter]
     exact ⟨hxf, hxg⟩
   obtain ⟨r, hxr⟩ :=
@@ -640,22 +640,22 @@ private theorem card_inter_eq_two_of_faceAdjacentAtVertex_of_ne
     {v : T.Vertex} {f g : T.Triangle}
     (hfg : f ≠ g)
     (hadj : TriangleFamily.FaceAdjacentAtVertex T.faces v f g) :
-    (f.1 ∩ g.1).card = 2 := by
+    (f.val ∩ g.val).card = 2 := by
   rcases hadj with ⟨e, hecard, _hve, hef, heg⟩
-  have heinter : e ⊆ f.1 ∩ g.1 := by
+  have heinter : e ⊆ f.val ∩ g.val := by
     intro w hw
     exact Finset.mem_inter.mpr ⟨hef hw, heg hw⟩
-  have hlower : 2 ≤ (f.1 ∩ g.1).card := by
+  have hlower : 2 ≤ (f.val ∩ g.val).card := by
     rw [← hecard]
     exact Finset.card_le_card heinter
-  have hupper : (f.1 ∩ g.1).card ≤ 2 := by
+  have hupper : (f.val ∩ g.val).card ≤ 2 := by
     by_contra hnot
-    have hthree : 3 ≤ (f.1 ∩ g.1).card := by omega
-    have hinterf : f.1 ∩ g.1 = f.1 :=
+    have hthree : 3 ≤ (f.val ∩ g.val).card := by omega
+    have hinterf : f.val ∩ g.val = f.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
         rw [T.triangle_card f]
         exact hthree)
-    have hinterg : f.1 ∩ g.1 = g.1 :=
+    have hinterg : f.val ∩ g.val = g.val :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by
         rw [T.triangle_card g]
         exact hthree)
@@ -664,14 +664,14 @@ private theorem card_inter_eq_two_of_faceAdjacentAtVertex_of_ne
 
 private theorem card_inter_le_two_of_ne
     {f g : T.Triangle} (hfg : f ≠ g) :
-    (f.1 ∩ g.1).card ≤ 2 := by
+    (f.val ∩ g.val).card ≤ 2 := by
   by_contra hnot
-  have hthree : 3 ≤ (f.1 ∩ g.1).card := by omega
-  have hinterf : f.1 ∩ g.1 = f.1 :=
+  have hthree : 3 ≤ (f.val ∩ g.val).card := by omega
+  have hinterf : f.val ∩ g.val = f.val :=
     Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by
       rw [T.triangle_card f]
       exact hthree)
-  have hinterg : f.1 ∩ g.1 = g.1 :=
+  have hinterg : f.val ∩ g.val = g.val :=
     Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by
       rw [T.triangle_card g]
       exact hthree)
@@ -681,8 +681,8 @@ private theorem card_inter_le_two_of_ne
 theorem faceQuotientMap_eq_vertexPoint_of_faceAdjacentAtVertex
     (valid : T.toFiniteCyclicPresentation.IsSurfaceValid)
     (v : T.toIntrinsic.UsedVertex) {f g : T.Triangle}
-    (hvf : v.1 ∈ f.1) (hvg : v.1 ∈ g.1)
-    (hadj : TriangleFamily.FaceAdjacentAtVertex T.faces v.1 f g) :
+    (hvf : v.val ∈ f.val) (hvg : v.val ∈ g.val)
+    (hadj : TriangleFamily.FaceAdjacentAtVertex T.faces v.val f g) :
     T.faceQuotientMap valid
         (T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv f)
         ⟨T.toIntrinsic.vertexPoint v,
@@ -721,7 +721,7 @@ theorem faceQuotientMap_eq_vertexPoint
     (valid : T.toFiniteCyclicPresentation.IsSurfaceValid)
     (hstar : TriangleFamily.IsStrongVertexStarConnected T.faces)
     (v : T.toIntrinsic.UsedVertex) (f g : T.Triangle)
-    (hvf : v.1 ∈ f.1) (hvg : v.1 ∈ g.1) :
+    (hvf : v.val ∈ f.val) (hvg : v.val ∈ g.val) :
     T.faceQuotientMap valid
         (T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv f)
         ⟨T.toIntrinsic.vertexPoint v,
@@ -736,15 +736,15 @@ theorem faceQuotientMap_eq_vertexPoint
             rw [T.cyclicFace_finiteCyclicFaceEquiv,
               T.toIntrinsic.vertexPoint_mem_faceCarrier_iff]
             exact hvg⟩ := by
-  have hpath := hstar v.1 f g hvf hvg
+  have hpath := hstar v.val f g hvf hvg
   induction hpath with
   | refl => rfl
   | tail hpath hstep ih =>
       have hvleft :
-          v.1 ∈ _ :=
+          v.val ∈ _ :=
         TriangleFamily.mem_of_reflTransGen_faceAdjacentAtVertex hvf hpath
       have hvright :
-          v.1 ∈ _ :=
+          v.val ∈ _ :=
         TriangleFamily.mem_right_of_faceAdjacentAtVertex hstep
       exact (ih hvleft).trans
         (T.faceQuotientMap_eq_vertexPoint_of_faceAdjacentAtVertex
@@ -755,8 +755,8 @@ theorem faceQuotientMap_eq_of_mem
     (valid : T.toFiniteCyclicPresentation.IsSurfaceValid)
     (hstar : TriangleFamily.IsStrongVertexStarConnected T.faces)
     (f g : T.toFiniteCyclicPresentation.Face) (x : T.realization)
-    (hxf : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace f).1)
-    (hxg : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace g).1) :
+    (hxf : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace f).val)
+    (hxg : x ∈ T.toIntrinsic.faceCarrier (T.cyclicFace g).val) :
     T.faceQuotientMap valid f ⟨x, hxf⟩ =
       T.faceQuotientMap valid g ⟨x, hxg⟩ := by
   by_cases hfg : f = g
@@ -771,25 +771,25 @@ theorem faceQuotientMap_eq_of_mem
       _ = T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv
           (T.cyclicFace g) := congrArg _ h
       _ = g := T.finiteCyclicFaceEquiv_cyclicFace g
-  by_cases htwo : ((T.cyclicFace f).1 ∩ (T.cyclicFace g).1).card = 2
+  by_cases htwo : ((T.cyclicFace f).val ∩ (T.cyclicFace g).val).card = 2
   · exact T.faceQuotientMap_eq_of_inter_card_two valid hfg htwo x hxf hxg
-  have hle : ((T.cyclicFace f).1 ∩ (T.cyclicFace g).1).card ≤ 1 := by
+  have hle : ((T.cyclicFace f).val ∩ (T.cyclicFace g).val).card ≤ 1 := by
     have :=
       T.card_inter_le_two_of_ne hcyclic
     omega
   have hxinter :
       x ∈ T.toIntrinsic.faceCarrier
-        ((T.cyclicFace f).1 ∩ (T.cyclicFace g).1) := by
+        ((T.cyclicFace f).val ∩ (T.cyclicFace g).val) := by
     rw [← T.toIntrinsic.faceCarrier_inter]
     exact ⟨hxf, hxg⟩
   obtain ⟨v, hxv⟩ :=
     T.toIntrinsic.exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
       (T.cyclicFace f) Finset.inter_subset_left hle hxinter
-  have hvf : v.1 ∈ (T.cyclicFace f).1 := by
+  have hvf : v.val ∈ (T.cyclicFace f).val := by
     apply (T.toIntrinsic.vertexPoint_mem_faceCarrier_iff v _).mp
     rw [← hxv]
     exact hxf
-  have hvg : v.1 ∈ (T.cyclicFace g).1 := by
+  have hvg : v.val ∈ (T.cyclicFace g).val := by
     apply (T.toIntrinsic.vertexPoint_mem_faceCarrier_iff v _).mp
     rw [← hxv]
     exact hxg
@@ -845,7 +845,7 @@ theorem realizationInverse_eqOn_face
     (valid : T.toFiniteCyclicPresentation.IsSurfaceValid)
     (hstar : TriangleFamily.IsStrongVertexStarConnected T.faces)
     (f : T.Triangle) (x : T.realization)
-    (hxf : x ∈ T.toIntrinsic.faceCarrier f.1) :
+    (hxf : x ∈ T.toIntrinsic.faceCarrier f.val) :
     T.realizationInverse valid x =
       T.faceQuotientMap valid
         (T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv f)
@@ -860,16 +860,16 @@ theorem continuous_realizationInverse
     (hstar : TriangleFamily.IsStrongVertexStarConnected T.faces) :
     Continuous (T.realizationInverse valid) := by
   let carriers : T.Triangle → Set T.realization :=
-    fun f => T.toIntrinsic.faceCarrier f.1
+    fun f => T.toIntrinsic.faceCarrier f.val
   have hfinite : LocallyFinite carriers := locallyFinite_of_finite carriers
   have hclosed : ∀ f : T.Triangle, IsClosed (carriers f) :=
-    fun f => T.toIntrinsic.faceCarrier_closed f.1
+    fun f => T.toIntrinsic.faceCarrier_closed f.val
   have hlocal : ∀ f : T.Triangle,
       ContinuousOn (T.realizationInverse valid) (carriers f) := by
     intro f
     rw [continuousOn_iff_continuous_domRestrict]
     change Continuous (fun x : T.toIntrinsic.ClosedFace f =>
-      T.realizationInverse valid x.1)
+      T.realizationInverse valid x.val)
     let pf := T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv f
     have hface : T.cyclicFace pf = f :=
       T.cyclicFace_finiteCyclicFaceEquiv f
@@ -881,7 +881,7 @@ theorem continuous_realizationInverse
     apply hc.congr
     intro x
     symm
-    refine (T.realizationInverse_eqOn_face valid hstar f x.1 x.2).trans ?_
+    refine (T.realizationInverse_eqOn_face valid hstar f x.val x.property).trans ?_
     apply T.faceQuotientMap_congr valid rfl
     exact (T.closedFaceCastHomeomorph_val hface.symm x).symm
   exact hfinite.continuous
@@ -898,7 +898,7 @@ theorem polygonalRealizationMap_realizationInverse
         (T.toIntrinsic.containingFace x)))
       ((T.polygonFaceHomeomorph
         (T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv
-          (T.toIntrinsic.containingFace x))).symm ⟨x, _⟩)).1 = x
+          (T.toIntrinsic.containingFace x))).symm ⟨x, _⟩)).val = x
   rw [Homeomorph.apply_symm_apply]
 
 theorem realizationInverse_polygonalRealizationMap
@@ -910,15 +910,15 @@ theorem realizationInverse_polygonalRealizationMap
   | _ z =>
       rcases z with ⟨f, z⟩
       have hz :=
-        (T.polygonFaceHomeomorph f z).2
-      change T.realizationInverse valid (T.polygonFaceHomeomorph f z).1 = _
+        (T.polygonFaceHomeomorph f z).property
+      change T.realizationInverse valid (T.polygonFaceHomeomorph f z).val = _
       rw [T.realizationInverse_eqOn_face valid hstar (T.cyclicFace f)
-        (T.polygonFaceHomeomorph f z).1 hz]
+        (T.polygonFaceHomeomorph f z).val hz]
       calc
         T.faceQuotientMap valid
             (T.toFiniteSurfaceTriangulation.finiteCyclicFaceEquiv
               (T.cyclicFace f))
-            ⟨(T.polygonFaceHomeomorph f z).1, _⟩ =
+            ⟨(T.polygonFaceHomeomorph f z).val, _⟩ =
             T.faceQuotientMap valid f (T.polygonFaceHomeomorph f z) := by
           apply T.faceQuotientMap_congr valid
             (T.finiteCyclicFaceEquiv_cyclicFace f)

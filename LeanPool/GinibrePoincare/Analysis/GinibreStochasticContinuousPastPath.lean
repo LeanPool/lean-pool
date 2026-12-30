@@ -63,7 +63,7 @@ theorem ginibreConfigurationBrownianPastContinuousPath_ae {Ω : Type*} [Measurab
   intro t
   have hc : Continuous (fun t : Icc (-1 : ℝ) 1 => ginibreConfigurationBrownianNoise n B α ω (min (t
       : ℝ) (s : ℝ))) :=
-    hω.1.comp (continuous_subtype_val.min continuous_const)
+    hω.1.comp (continuous_subtypeVal.min continuous_const)
   simp [ginibreConfigurationBrownianPastContinuousPath, ContinuousMap.mkD, hc]
 
 theorem ginibreConfigurationBrownianPastContinuousPath_measurable {Ω : Type*} [mAmbient :

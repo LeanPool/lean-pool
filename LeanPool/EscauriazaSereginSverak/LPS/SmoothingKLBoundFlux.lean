@@ -267,8 +267,8 @@ theorem lps_flux_memLp {t₀ T h K : ℝ} {M : ℝ → ℝ} (hh : 0 < h) (hhT : 
   have hac : t₀ ≤ t₀ + h := by linarith only [hh]
   have hdb : T - h + h ≤ T := (sub_add_cancel T h).le
   have hdb' : T - h ≤ T := by linarith only [hh]
-  have hus := LPS.lps_memLp_forwardShift hac hdb hu
-  have hum := LPS.lps_memLp_slab_mono le_rfl hdb' hu
+  have hus := LPS.lps_memLp_forwardShift_of_memLp hac hdb hu
+  have hum := LPS.lps_memLp_slab_mono_of_memLp le_rfl hdb' hu
   have hmeas : AEStronglyMeasurable (fun z : ParabolicPoint => (1 / h) *
       (u ((z.1, z.2 + h) : ParabolicPoint) i * u ((z.1, z.2 + h) : ParabolicPoint) j -
         u z i * u z j)) (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo t₀ (T - h)))) :=

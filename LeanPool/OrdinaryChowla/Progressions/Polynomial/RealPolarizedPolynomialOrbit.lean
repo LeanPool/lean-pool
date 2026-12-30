@@ -31,7 +31,7 @@ noncomputable def squarefreePolynomialLift (f : SquarefreeIndex ι → V) : Vect
 theorem squarefreePolynomialLift_coefficient (f : SquarefreeIndex ι → V) (a : SquarefreeIndex ι) :
     coefficients (squarefreePolynomialLift f) a.val = f a := by
   classical
-  simp only [squarefreePolynomialLift, map_sum, Finsupp.finsetSum_apply]
+  simp only [squarefreePolynomialLift, map_sum, sum_apply]
   rw [Finset.sum_eq_single a]
   · simp only [coefficients_monomial, Finsupp.single_eq_same]
   · intro b _ hb
@@ -43,7 +43,7 @@ theorem squarefreePolynomialLift_coefficient_nonsquarefree (f : SquarefreeIndex 
     (a : ι →₀ ℕ) (ha : ¬SquarefreeExponent a) : coefficients (squarefreePolynomialLift f) a =
       0 := by
   classical
-  simp only [squarefreePolynomialLift, map_sum, Finsupp.finsetSum_apply]
+  simp only [squarefreePolynomialLift, map_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro b _
   rw [coefficients_monomial]

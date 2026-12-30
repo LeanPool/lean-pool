@@ -689,35 +689,21 @@ private theorem helper_branch_261.{u_1, u_2} :
     exact (trace.deltaField (pos a)).symm.trans (by
       rw [hposSlot]
       exact hdelta a)
-  have hslotInjective : Function.Injective trace.slot := by
+  have hslotAnti : StrictAnti trace.slot := by
     intro a b hab
-    apply Fin.ext
-    by_contra hval
-    rcases lt_or_gt_of_ne hval with hlt | hgt
-    · have hdesc := trace.strictlyDescending a b hlt
-      rw [hab] at hdesc
-      exact (Nat.lt_irrefl _ hdesc)
-    · have hdesc := trace.strictlyDescending b a hgt
-      rw [hab] at hdesc
-      exact (Nat.lt_irrefl _ hdesc)
+    exact trace.strictlyDescending a b hab
+  have hslotInjective := hslotAnti.injective
   have hposReverse (a b : Fin (p + 1)) (hab : a.val < b.val) :
       (pos b).val < (pos a).val := by
     exact @helper_hposReverse_329 V E inferInstance inferInstance inferInstance G k e0 input T
         generating ett terminalSupport hterminalSupport sigmaN trace p indices hincreasing
         hpositionExists hposSlot a b hab
+  have hposAnti : StrictAnti pos := by
+    intro a b hab
+    exact hposReverse a b hab
   have hposOrder (a b : Fin (p + 1)) :
-      (pos b).val < (pos a).val ↔ a.val < b.val := by
-    constructor
-    · intro hba
-      by_contra hnot
-      have hle : b.val ≤ a.val := Nat.le_of_not_gt hnot
-      rcases lt_or_eq_of_le hle with hlt | heq
-      · have hrev := hposReverse b a hlt
-        omega
-      · have hab : a = b := Fin.ext heq.symm
-        subst b
-        exact (Nat.lt_irrefl _ hba)
-    · exact hposReverse a b
+      (pos b).val < (pos a).val ↔ a.val < b.val :=
+    hposAnti.lt_iff_gt (a := b) (b := a)
   have hsupportPosition (s : Fin trace.steps) :
       trace.support s = v ↔ ∃ a : Fin (p + 1), pos a = s := by
     exact @helper_hsupportPosition_356 V E inferInstance inferInstance

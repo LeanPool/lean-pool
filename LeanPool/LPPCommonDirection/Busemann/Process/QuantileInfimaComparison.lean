@@ -41,6 +41,18 @@ private theorem southeast_antisymm_same_root
   exact Prod.ext (le_antisymm (hf n).1 (hb n).1)
     (le_antisymm (hb n).2 (hf n).2)
 
+private theorem isClosed_southeast_pointwise_upper_cone (q : ℕ → Lattice) :
+    IsClosed {b : ℕ → Lattice | ∀ k : ℕ, (q k).1 ≤ (b k).1 ∧ (b k).2 ≤ (q k).2} := by
+  rw [Set.ofPred_forall]
+  apply isClosed_iInter
+  intro k
+  have hfirst : Continuous (fun b : ℕ → Lattice => (b k).1) :=
+    continuous_fst.comp (continuous_apply k)
+  have hsecond : Continuous (fun b : ℕ → Lattice => (b k).2) :=
+    continuous_snd.comp (continuous_apply k)
+  exact (isClosed_le continuous_const hfirst).inter
+    (isClosed_le hsecond continuous_const)
+
 /-- For rational thresholds, the right-isolated quantile infimum is the
 infimum over all qualifying locally rightmost geodesics. This is the
 identification after the full-infimum mass bound in Strong Existence,
@@ -231,18 +243,7 @@ theorem rational_right_isolated_infimum_eq_full_geodesic_infimum
     obtain ⟨j, hj, hjMass⟩ := hρRI N
     rw [hj]
     exact hqR.2.1 j hjMass
-  have hClosed : IsClosed
-      {b : ℕ → Lattice |
-        ∀ k : ℕ, (qR k).1 ≤ (b k).1 ∧ (b k).2 ≤ (qR k).2} := by
-    rw [Set.ofPred_forall]
-    apply isClosed_iInter
-    intro k
-    have hfirst : Continuous (fun b : ℕ → Lattice => (b k).1) :=
-      continuous_fst.comp (continuous_apply k)
-    have hsecond : Continuous (fun b : ℕ → Lattice => (b k).2) :=
-      continuous_snd.comp (continuous_apply k)
-    exact (isClosed_le continuous_const hfirst).inter
-      (isClosed_le hsecond continuous_const)
+  have hClosed := isClosed_southeast_pointwise_upper_cone qR
   have hRleF : pathSoutheastLE qR qF := by
     apply (pathSoutheastLE_iff_all_times_of_same_root qR qF
       (hqR.1.1.trans hqF.1.1.symm)).mpr

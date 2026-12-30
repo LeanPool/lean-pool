@@ -617,11 +617,9 @@ private theorem normalizedQuadraticProbeAverageRootBound_sq_le_card_inv_mul_smal
     rw [normalizedQuadraticProbeAverageRootBound]
     rw [rosenthalDescendantsAtScaleLpConst_natCast_eq_zero d 2 child,
       rosenthalDescendantsAtScaleSqrtConst_natCast_eq_zero d 2 child]
-    rw [← Real.sqrt_eq_rpow N]
-    simp [X, I, K, N, L, S, mul_comm, mul_assoc, add_mul]
+    simp [X, I, K, N, L, S, Real.sqrt_eq_rpow, mul_comm, mul_assoc, add_mul]
     ring_nf
-    left
-    trivial
+    exact Or.inl trivial
   have hroot_sq_eq :
       (normalizedQuadraticProbeAverageRootBound hP hStruct child parent q) ^ (2 : ℕ) =
         N⁻¹ * ((L + S) ^ (2 : ℕ) * K ^ (2 : ℕ)) := by

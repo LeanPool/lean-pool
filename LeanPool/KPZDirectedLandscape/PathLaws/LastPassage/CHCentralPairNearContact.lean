@@ -126,7 +126,7 @@ theorem ch_central_pair_order_mass_pinned (T : ℝ≥0) (hT : (0 : ℝ) < T)
   have hpre : F ⁻¹' {X | ∀ t, StrictMono (fun i => X i t)} =
       {X | ∀ t, StrictMono (fun i => X i t)} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, ContinuousMap.sub_apply]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, F, sub_apply]
     constructor <;> intro h t i j hij
     · have q := h t hij
       linarith
@@ -293,7 +293,7 @@ theorem ch_central_pair_near_contact (T : ℝ≥0) (hT : (0 : ℝ) < T)
       fun_prop
     convert hm.preimage hd using 1
     ext X
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, G, ContinuousMap.sub_apply]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, G, sub_apply]
     constructor <;> intro h t <;> have := h t <;> linarith
   have hEeq : E = {X | ∀ t, StrictMono (fun i => X i t)} := by
     ext X

@@ -184,27 +184,19 @@ private theorem threshold_exit_coordinate_bound {N : ℕ} {Φ : Type} (F : FlagS
   exact (δs_spec F.toStepSys x0 y0 (e f)).2.app (hexe f) (hzf ▸ hz f hf)
 
 open Classical in
-theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
-    (h5 : Lemma62.Hyp_lemma2_2 p) :
-    ∃ c2 : ℝ, 0 < c2 ∧ ∀ α : ℝ, 0 < α → α ≤ 1 → ∃ c3 : ℝ, 0 < c3 ∧
-    ∀ q : ℝ, p < q → q ≤ p + 1 → ∃ K : ℝ, ∀ u0 : ℝ, 0 ≤ u0 →
-    ∀ {N : ℕ} (F : FlagSetup N) (I : Set ℝ) (U : Finset (Fin N)) {n : ℕ} (Jc : Fin n → Set ℝ)
-      {Φ : Type} [Fintype Φ] (ν : Φ → ℝ) (fl : Φ → ℕ × Fin N) (cell : Φ → Fin n)
-      (Fs : Finset Φ) (x0 y0 : ℝ),
-      I.OrdConnected → (∀ J, (Jc J).OrdConnected) → (∀ J, Jc J ⊆ I) →
-      (∀ J J', J < J' → ∀ s ∈ Jc J, ∀ s' ∈ Jc J', s < s') →
-      (∀ f, fl f ∈ F.flags) → (∀ f, F.flagSlope (fl f) ∈ Jc (cell f)) → (∀ f, (fl f).2 ∈ U) →
-      (∀ J, ∃ f, cell f = J) → (∀ f, 0 ≤ ν f) → ∑ f, ν f = 1 →
-      (∀ f ∈ Fs, F.aS (fl f) - F.flagSlope (fl f) * x0 + y0 ≠ 0) → α ≤ ∑ f ∈ Fs, ν f →
-      (∀ (pos : Bool) (i : ℤ),
-        ∑ f ∈ Fs with LowerBound.SDyadicRange pos i (F.aS (fl f) - F.flagSlope (fl f) * x0 + y0),
-            ν f ≤
-          (2 : ℝ) ^ (-u0)) →
-      ∑ J ∈ univ.filter (fun J => (2 : ℝ) ^ (-(c2 * u0)) < ∑ f with cell f = J, ν f),
-          (∑ f with cell f = J, ν f) ≤ α / 4 →
-      (1 / q) * ∑ J, (∑ f with cell f = J, ν f) * (-Real.logb 2 (∑ f with cell f = J, ν f))
-          + c3 * u0 - K ≤
-        ∑ J, (∑ f with cell f = J, ν f) * Real.logb 2 (F.r I U / F.r (Jc J) U) := by
+theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p) (h5 : Lemma62.Hyp_lemma2_2
+    p) : ∃ c2 : ℝ, 0 < c2 ∧ ∀ α : ℝ, 0 < α → α ≤ 1 → ∃ c3 : ℝ, 0 < c3 ∧ ∀ q : ℝ, p < q → q ≤ p + 1
+    → ∃ K : ℝ, ∀ u0 : ℝ, 0 ≤ u0 → ∀ {N : ℕ} (F : FlagSetup N) (I : Set ℝ) (U : Finset (Fin N)) {n
+    : ℕ} (Jc : Fin n → Set ℝ) {Φ : Type} [Fintype Φ] (ν : Φ → ℝ) (fl : Φ → ℕ × Fin N) (cell : Φ →
+    Fin n) (Fs : Finset Φ) (x0 y0 : ℝ), I.OrdConnected → (∀ J, (Jc J).OrdConnected) → (∀ J, Jc J ⊆
+    I) → (∀ J J', J < J' → ∀ s ∈ Jc J, ∀ s' ∈ Jc J', s < s') → (∀ f, fl f ∈ F.flags) → (∀ f,
+    F.flagSlope (fl f) ∈ Jc (cell f)) → (∀ f, (fl f).2 ∈ U) → (∀ J, ∃ f, cell f = J) → (∀ f, 0 ≤ ν
+    f) → ∑ f, ν f = 1 → (∀ f ∈ Fs, F.aS (fl f) - F.flagSlope (fl f) * x0 + y0 ≠ 0) → α ≤ ∑ f ∈ Fs,
+    ν f → (∀ (pos : Bool) (i : ℤ), ∑ f ∈ Fs with LowerBound.SDyadicRange pos i (F.aS (fl f) -
+    F.flagSlope (fl f) * x0 + y0), ν f ≤ (2 : ℝ) ^ (-u0)) → ∑ J ∈ univ.filter (fun J => (2 : ℝ) ^
+    (-(c2 * u0)) < ∑ f with cell f = J, ν f), (∑ f with cell f = J, ν f) ≤ α / 4 → (1 / q) * ∑ J,
+    (∑ f with cell f = J, ν f) * (-Real.logb 2 (∑ f with cell f = J, ν f)) + c3 * u0 - K ≤ ∑ J, (∑
+    f with cell f = J, ν f) * Real.logb 2 (F.r I U / F.r (Jc J) U) := by
   obtain ⟨c2, hc2, hrest⟩ := Chains.lemma6_2 p hp h4 h5
   refine ⟨c2, hc2, fun α hα hα1 => ?_⟩
   obtain ⟨c3, hc3, hrest⟩ := hrest α hα hα1
@@ -213,8 +205,7 @@ theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
   obtain ⟨K, hK⟩ := hrest q hpq hq1 C10
   refine ⟨K, fun u0 hu0 => ?_⟩
   intro N F I U n Jc Φ _ ν fl cell Fs x0 y0 hI hJ hJI hord hfl hS hP hcell hν hν1 hz hFs
-      hdyadicRange
-    h57
+    hdyadicRange h57
   have hex : ∀ f, F.IsEx (F.exit (fl f).1 (fl f).2) ∧
       (fl f).2 = F.out (F.exit (fl f).1 (fl f).2) := by
     intro f
@@ -288,8 +279,7 @@ theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
   have hlt : ∀ {J J' : Fin n}, J < J' → ∀ {j j' : ℕ}, j ∈ S'.exSteps (Jc J) →
       j' ∈ S'.exSteps (Jc J') → j < j' := fun h _ _ hj hj' => ex_lt S' (hord _ _ h) hj hj'
   have hloeq : ∀ J, S'.lo (Jc J) (hJne J) = (S'.exSteps (Jc J)).min' (hJne J) := fun J => rfl
-  have hhieq : ∀ J, S'.hi (Jc J) (hJne J) = (S'.exSteps (Jc J)).max' (hJne J) + 1 :=
-    fun J => rfl
+  have hhieq : ∀ J, S'.hi (Jc J) (hJne J) = (S'.exSteps (Jc J)).max' (hJne J) + 1 := fun J => rfl
   have hst : ∀ f f', cell f < cell f' → st f < st f' := by
     intro f f' h
     have h1 := hlt h (he' f) (he' f')
@@ -362,17 +352,15 @@ theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
       have := div_nonneg (F.Xc_nonneg I U) (Nat.cast_nonneg N)
       linarith
     exact mul_le_mul_of_nonneg_left (h1.trans h2) hNr.le
-  have hdyadicRange' : ∀ D : Bool × ℤ, ∑ f ∈ Fs.filter
-      (fun f => Lemma62.dyadicRange (F.aS (fl f) - F.flagSlope (fl f) * x0 + y0) = D), ν f ≤
-      (2 : ℝ) ^ (-u0) := by
+  have hdyadicRange' : ∀ D : Bool × ℤ, ∑ f ∈ Fs.filter (fun f => Lemma62.dyadicRange (F.aS (fl f)
+      - F.flagSlope (fl f) * x0 + y0) = D), ν f ≤ (2 : ℝ) ^ (-u0) := by
     intro D
     refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun f _ _ => hν f))
         (hdyadicRange D.1 D.2)
     intro f hf
     rw [Finset.mem_filter] at hf ⊢
     exact ⟨hf.1, dyadicRange_sdyadicRange (hz f hf.1) hf.2⟩
-  have hrI : 0 < (N : ℝ) * F.r I U :=
-    hrpos' I f0 (F.exSteps_mono (hJI _) (heJ f0))
+  have hrI : 0 < (N : ℝ) * F.r I U := hrpos' I f0 (F.exSteps_mono (hJI _) (heJ f0))
   have hrpos : ∀ J, 0 < ∑ f with cell f = J, ν f → 0 < (N : ℝ) * F.r (Jc J) U := by
     intro J _
     obtain ⟨f, rfl⟩ := hcell J
@@ -380,12 +368,9 @@ theorem lemma6_2_flags {p : ℝ} (hp : 1 < p) (h4 : Lemma62.Hyp_eq2_1 p)
   have key := hK u0 hu0 n (fun J => ∑ f with cell f = J, ν f) (fun J => (N : ℝ) * F.r (Jc J) U)
     (fun J => (F.Xc (Jc J) U : ℝ)) (fun J => (N : ℝ) * F.B' (Jc J) U) ((N : ℝ) * F.r I U) Φ ν cell
     (fun f => F.aS (fl f) - F.flagSlope (fl f) * x0 + y0) Fs (S'.AuxPt U' I)
-    (S'.hi I hE - S'.lo I hE + 1) T st sJ0 sJ1 x0 y0
-    (fun J => Finset.sum_nonneg fun f _ => hν f)
-    (by rw [Finset.sum_fiberwise univ cell ν]; exact hν1)
-    (fun J => rfl) hν hrI hrpos
-    (fun J => mul_nonneg hNr.le (F.B'_nonneg _ _))
-    (fun J => by
+    (S'.hi I hE - S'.lo I hE + 1) T st sJ0 sJ1 x0 y0 (fun J => Finset.sum_nonneg fun f _ => hν f)
+    (by rw [Finset.sum_fiberwise univ cell ν]; exact hν1) (fun J => rfl) hν hrI hrpos
+    (fun J => mul_nonneg hNr.le (F.B'_nonneg _ _)) (fun J => by
       show (F.Xc (Jc J) U : ℝ) ≤ (N : ℝ) * F.r (Jc J) U
       rw [Nr_eq F hN]
       have := mul_nonneg hNr.le (F.B'_nonneg (Jc J) U)

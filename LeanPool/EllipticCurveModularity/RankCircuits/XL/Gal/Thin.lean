@@ -36,10 +36,10 @@ lemma cancel [Nonempty Y] (h : Thin p n (X × Y)) (hy : (p : ℕ) ^ m ≤ Nat.ca
   have := h.1
   refine ⟨Finite.of_injective (fun x => (x, (Classical.ofNonempty : Y)))
     (fun _ _ e => congrArg Prod.fst e), ?_⟩
-  apply le_of_mul_le_mul_right _ (pow_pos p.2.pos m)
+  apply le_of_mul_le_mul_right _ (pow_pos p.property.pos m)
   rw [← pow_add]
   exact (Nat.mul_le_mul_left _ hy).trans ((Nat.card_prod X Y).ge.trans
-    (h.2.trans (Nat.pow_le_pow_right p.2.pos hn)))
+    (h.2.trans (Nat.pow_le_pow_right p.property.pos hn)))
 
 lemma card_p : Nat.card (ZMod p) = (p : ℕ) := by
   rw [Nat.card_eq_fintype_card, ZMod.card]

@@ -74,7 +74,7 @@ def rev : EmbeddedArc U b a := by
 /-- The identity parametrization of the unit interval as an embedded arc. -/
 def unitInterval : EmbeddedArc (univ : Set I) 0 1 := by
   let q := CompactGraph.ofInjection (show IsCompact (univ : Set I) from isCompact_univ)
-    Subtype.val continuous_subtype_val.continuousOn (show Subtype.val '' (univ : Set I)
+    Subtype.val continuous_subtypeVal.continuousOn (show Subtype.val '' (univ : Set I)
       = timeSet from by
     change Subtype.val '' (univ : Set ↥timeSet) = _; rw [image_univ,
       Subtype.range_coe]) Subtype.val_injective.injOn

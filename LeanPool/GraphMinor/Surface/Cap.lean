@@ -177,10 +177,10 @@ noncomputable def angleArc (g : ℂ → S) (α β : ℝ) : Set S := (fun θ => g
 theorem IsChart.isLine_angleArc [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ → S} (c : IsChart D h g)
     {α β : ℝ} (hα : -Real.pi < α) (hαβ : α < β) (hβ : β < Real.pi) :
     IsLineWithEnds (angleArc g α β) (g (cis' α)) (g (cis' β)) := by
-  let a : unitInterval → S := fun t => g (cis' (α + t.1 * (β - α)))
-  have hsub : ∀ t : unitInterval, α + t.1 * (β - α) ∈ Icc α β := fun t => by
-    have h1 := t.2.1
-    have h2 := t.2.2
+  let a : unitInterval → S := fun t => g (cis' (α + t.val * (β - α)))
+  have hsub : ∀ t : unitInterval, α + t.val * (β - α) ∈ Icc α β := fun t => by
+    have h1 := t.property.1
+    have h2 := t.property.2
     constructor <;> nlinarith
   have ha : IsArcMap a := by
     refine ⟨c.gc.comp_continuous (continuous_cis'.comp (by fun_prop)) fun t
@@ -189,7 +189,7 @@ theorem IsChart.isLine_angleArc [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ
     have h1 := c.injOn (cis'_mem_closedBall _) (cis'_mem_closedBall _) he
     have h2 := cis'_injOn ⟨hα.trans_le (hsub s).1, (hsub s).2.trans_lt hβ⟩
       ⟨hα.trans_le (hsub t).1, (hsub t).2.trans_lt hβ⟩ h1
-    have h3 : s.1 * (β - α) = t.1 * (β - α) := by linarith
+    have h3 : s.val * (β - α) = t.val * (β - α) := by linarith
     exact Subtype.ext (mul_right_cancel₀ (sub_pos.mpr hαβ).ne' h3)
   have hr : range a = angleArc g α β := by
     ext x

@@ -86,11 +86,11 @@ theorem ginibreContinuousMartingale_global_of_horizon_limits
     filter_upwards [hcompat] with ω hω
     exact hω (idx t) n t (le_min (hidx t).le ht)
   have hJM : Martingale J F P := by
-    refine ⟨fun t => (hM (idx t)).1 t,?_⟩
+    refine ⟨fun t => (hM (idx t)).stronglyAdapted t,?_⟩
     intro s t hst
     have ht := heq t (idx t) (hidx t).le
     have hs := heq s (idx t) (hst.trans (hidx t).le)
-    exact (condExp_congr_ae ht).trans (((hM (idx t)).2 s t hst).trans hs.symm)
+    exact (condExp_congr_ae ht).trans (((hM (idx t)).condExp_ae_eq hst).trans hs.symm)
   have hJC : ∀ᵐ ω ∂P, Continuous (fun t => J t ω) := by
     filter_upwards [hcompat] with ω hω
     apply continuous_iff_continuousAt.mpr

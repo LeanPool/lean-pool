@@ -91,7 +91,7 @@ def innerEdges (o : V) (n : ℕ) : Set (Sym2 V) := {e | ∃ x ∈ e, G.dist o x 
 
 /-- Finitely many edges have an endpoint at distance `< n`. -/
 theorem finite_innerEdges [G.LocallyFinite] (hG : G.Connected) (o : V) (n : ℕ) :
-    {e : G.edgeSet | e.1 ∈ innerEdges G o n}.Finite := by
+    {e : G.edgeSet | e.val ∈ innerEdges G o n}.Finite := by
   have hS : (⋃ x ∈ {v | G.dist o v < n}, G.incidenceSet x).Finite := by
     refine ((finite_setOf_dist_le hG o n).subset
       (fun _ hv => (Nat.le_of_lt hv : _ ≤ n))).biUnion fun x _ => ?_
@@ -99,7 +99,7 @@ theorem finite_innerEdges [G.LocallyFinite] (hG : G.Connected) (o : V) (n : ℕ)
     exact (G.incidenceSet x).toFinite
   refine (hS.preimage Subtype.val_injective.injOn).subset fun e he => ?_
   obtain ⟨x, hx, hxn⟩ := he
-  exact Set.mem_biUnion hxn ⟨e.2, hx⟩
+  exact Set.mem_biUnion hxn ⟨e.property, hx⟩
 
 end Balls
 
@@ -141,7 +141,7 @@ theorem armEvent_eq (hG : G.Connected) (o : V) (n : ℕ) :
     exact ⟨w, hw.ge, hc.mono_edges (Set.subset_univ _)⟩
 
 theorem dependsOn_armEvent (hG : G.Connected) (o : V) (n : ℕ) :
-    DependsOn (· ∈ armEvent G o n) {e : G.edgeSet | e.1 ∈ innerEdges G o n} := by
+    DependsOn (· ∈ armEvent G o n) {e : G.edgeSet | e.val ∈ innerEdges G o n} := by
   rw [show (· ∈ armEvent G o n) = fun ω : G.edgeSet → Bool =>
       ∃ w ∈ {w | G.dist o w = n}, OpenConnected G ω (innerEdges G o n) o w by
     ext ω; rw [armEvent_eq hG]; rfl]

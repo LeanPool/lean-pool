@@ -119,7 +119,7 @@ private theorem exists_valuationSubring_of_transcendental
       have := congrArg Subtype.val hg
       simpa using this
     obtain ⟨q, hq⟩ : ∃ q : Polynomial k, Polynomial.aeval x q = (g : K) := by
-      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.2
+      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.property
       rw [Algebra.adjoin_singleton_eq_range_aeval] at hmem
       exact (AlgHom.mem_range _).1 hmem
     apply hx
@@ -214,7 +214,7 @@ theorem stage2_exists_chart_normalization
   let er : A ≃+* A₀ := RingEquiv.subringCongr hsub
   let : Algebra C₀ A :=
     (er.symm.toRingHom.comp (algebraMap C₀ A₀)).toAlgebra
-  let ea : A₀ ≃ₐ[C₀] A := AlgEquiv.ofRingEquiv (f := er.symm) (fun _ => rfl)
+  let ea := AlgEquiv.ofCommutes (R := ↥C₀) er.symm (fun _ => rfl)
   let : IsScalarTower k C₀ A := IsScalarTower.of_algebraMap_eq fun _ => by
     apply Subtype.ext
     rfl
@@ -229,12 +229,12 @@ theorem stage2_exists_chart_normalization
     exact isIntegral_trans (R := C₀) (A := A) x hx
   have hAfr : IsFractionRing A K := IsFractionRing.of_field A K fun z => by
     obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective C₀ z
-    refine ⟨⟨a, hC₀A a.2⟩, ⟨b, hC₀A b.2⟩, ?_⟩
+    refine ⟨⟨a, hC₀A a.property⟩, ⟨b, hC₀A b.property⟩, ?_⟩
     change z = (a : K) / (b : K)
     exact hab.symm
   refine ⟨j, s, A, hs, hjs, hnormA, hyA, hAft, hAic, hAfr, ?_, hinvA⟩
   intro a
-  exact a.2
+  exact a.property
 
 
 end Stafford38.Geometry.DivisorialVisibleFrameStage2

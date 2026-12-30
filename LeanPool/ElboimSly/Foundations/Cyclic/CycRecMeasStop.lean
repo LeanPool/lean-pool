@@ -40,7 +40,7 @@ theorem measurable_cpath_cut {V : Type*} [MeasurableSpace V] [Countable V]
 theorem measurable_cycPath_cut :
     Measurable (fun q : CycPath d × ℝ≥0∞ => q.1.cut q.2) := by
   refine Measurable.subtype_mk ?_
-  exact measurable_cpath_cut.comp ((measurable_subtype_coe.comp measurable_fst).prodMk
+  exact measurable_cpath_cut.comp ((measurable_subtypeVal.comp measurable_fst).prodMk
     measurable_snd)
 
 theorem measurable_snoc {k : ℕ} :
@@ -64,13 +64,13 @@ theorem measurable_hatRec (k : ℕ) (a : ℕ) :
   refine measurable_snoc.comp (measurable_fst.prodMk ?_)
   refine ((P.measurable_start k).comp measurable_fst).prodMk ?_
   refine measurable_cycPath_cut.comp (measurable_snd.prodMk ?_)
-  exact (CPath.measurable_jt a).comp (measurable_subtype_coe.comp measurable_snd)
+  exact (CPath.measurable_jt a).comp (measurable_subtypeVal.comp measurable_snd)
 
 /-- Measurability of record functionals (c). The stopping length is measurable in `(ρ, p)`. -/
 theorem measurable_stopLen (k : ℕ) :
     Measurable (fun q : CycRecN I d k × CycPath d => P.stopLen k q.1 q.2) := by
-  have hjt : ∀ a, Measurable fun q : CycRecN I d k × CycPath d => q.2.1.jt a := fun a =>
-    (CPath.measurable_jt a).comp (measurable_subtype_coe.comp measurable_snd)
+  have hjt : ∀ a, Measurable fun q : CycRecN I d k × CycPath d => q.2.val.jt a := fun a =>
+    (CPath.measurable_jt a).comp (measurable_subtypeVal.comp measurable_snd)
   have hst : ∀ a, MeasurableSet {q : CycRecN I d k × CycPath d | P.st k (P.hatRec k q.1 q.2 a)
     = true} :=
     fun a => (P.measurable_st k).comp (P.measurable_hatRec k a) (measurableSet_singleton true)
@@ -78,30 +78,31 @@ theorem measurable_stopLen (k : ℕ) :
     fun a => (P.measurable_dl k).comp (P.measurable_hatRec k a)
   let f1 : ℕ → CycRecN I d k × CycPath d → ℝ≥0∞ := fun a q =>
     open scoped Classical in
-    if 1 ≤ a ∧ q.2.1.jt a < ⊤ ∧ P.st k (P.hatRec k q.1 q.2 a) = true then q.2.1.jt a else ⊤
+    if 1 ≤ a ∧ q.2.val.jt a < ⊤ ∧ P.st k (P.hatRec k q.1 q.2 a) = true then q.2.val.jt a else ⊤
   let f2 : ℕ → CycRecN I d k × CycPath d → ℝ≥0∞ := fun a q =>
     open scoped Classical in
-    if q.2.1.jt a < ⊤ ∧ q.2.1.jt a + P.dl k (P.hatRec k q.1 q.2 a) < q.2.1.jt (a + 1)
-    then q.2.1.jt a + P.dl k (P.hatRec k q.1 q.2 a) else ⊤
+    if q.2.val.jt a < ⊤ ∧ q.2.val.jt a + P.dl k (P.hatRec k q.1 q.2 a) < q.2.val.jt (a + 1)
+    then q.2.val.jt a + P.dl k (P.hatRec k q.1 q.2 a) else ⊤
   have heq : (fun q : CycRecN I d k × CycPath d => P.stopLen k q.1 q.2) =
       fun q => ⨅ a, (f1 a q ⊓ f2 a q) := by
     funext q
     unfold CycPlan.stopLen
     apply le_antisymm
     · refine le_iInf fun a => le_inf ?_ ?_
-      · by_cases h : 1 ≤ a ∧ q.2.1.jt a < ⊤ ∧ P.st k (P.hatRec k q.1 q.2 a) = true
+      · by_cases h : 1 ≤ a ∧ q.2.val.jt a < ⊤ ∧ P.st k (P.hatRec k q.1 q.2 a) = true
         · simp only [f1, ite_eq_left h]
           exact sInf_le (Or.inl ⟨a, h.1, h.2.1, h.2.2, rfl⟩)
         · simp only [f1, ite_eq_right h]; exact le_top
-      · by_cases h : q.2.1.jt a < ⊤ ∧ q.2.1.jt a + P.dl k (P.hatRec k q.1 q.2 a) < q.2.1.jt (a + 1)
+      · by_cases h : q.2.val.jt a < ⊤ ∧
+            q.2.val.jt a + P.dl k (P.hatRec k q.1 q.2 a) < q.2.val.jt (a + 1)
         · simp only [f2, ite_eq_left h]
           exact sInf_le (Or.inr ⟨a, h.1, rfl, h.2⟩)
         · simp only [f2, ite_eq_right h]; exact le_top
     · refine le_sInf ?_
       rintro t (⟨a, ha, hj, hs, rfl⟩ | ⟨a, hj, rfl, hlt⟩)
-      · have hf : f1 a q = q.2.1.jt a := ite_eq_left ⟨ha, hj, hs⟩
+      · have hf : f1 a q = q.2.val.jt a := ite_eq_left ⟨ha, hj, hs⟩
         exact (iInf_le _ a).trans (inf_le_left.trans hf.le)
-      · have hf : f2 a q = q.2.1.jt a + P.dl k (P.hatRec k q.1 q.2 a) := ite_eq_left ⟨hj, hlt⟩
+      · have hf : f2 a q = q.2.val.jt a + P.dl k (P.hatRec k q.1 q.2 a) := ite_eq_left ⟨hj, hlt⟩
         exact (iInf_le _ a).trans (inf_le_right.trans hf.le)
   rw [heq]
   refine Measurable.iInf fun a => Measurable.inf ?_ ?_

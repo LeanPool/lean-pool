@@ -47,7 +47,7 @@ open PathLaws PathLaws.DL PathLaws.DL.Draft PathLaws.BrownianBridgeGibbs
 
 /-- The drift path `u ↦ σ u` on `[0, ℓ]`. -/
 @[expose] def u7mDrift (ℓ : ℝ≥0) (σ : ℝ) : C(Icc (0 : ℝ) (ℓ : ℝ), ℝ) :=
-  ⟨fun u => σ * u.1, by fun_prop⟩
+  ⟨fun u => σ * u.val, by fun_prop⟩
 
 /-- Rate-2 Brownian motion on `[0, ℓ]` started at `0` (variance `2u` at time `u`). -/
 @[expose] noncomputable def wienerWindowLaw (ℓ : ℝ≥0) : Measure C(Icc (0 : ℝ) (ℓ : ℝ), ℝ) :=
@@ -62,18 +62,19 @@ open PathLaws PathLaws.DL PathLaws.DL.Draft PathLaws.BrownianBridgeGibbs
 /-- The increments `u ↦ L₀(a + u) - L₀(a)` of the top line on `[0, ℓ]`. -/
 @[expose] def airyIncrementWindow (ℓ : ℝ≥0) (a : ℝ) (L : LineEnsemble) :
     C(Icc (0 : ℝ) (ℓ : ℝ), ℝ) :=
-  ⟨fun u => L 0 (a + u.1) - L 0 a, by fun_prop⟩
+  ⟨fun u => L 0 (a + u.val) - L 0 a, by fun_prop⟩
 
 theorem measurable_airyIncrementWindow (ℓ : ℝ≥0) (a : ℝ) :
     Measurable (airyIncrementWindow ℓ a) :=
   ContinuousMap.measurable_iff_eval.mpr fun u =>
-    (((continuous_eval_const (a + u.1)).measurable).comp (measurable_pi_apply 0)).sub
+    (((continuous_eval_const (a + u.val)).measurable).comp (measurable_pi_apply 0)).sub
       (((continuous_eval_const a).measurable).comp (measurable_pi_apply 0))
 
 theorem measurable_driftedWienerPath (ℓ : ℝ≥0) (σ : ℝ) :
     Measurable (fun w : C(ℝ≥0, ℝ) => brownianSegment ℓ 0 w + u7mDrift ℓ σ) :=
   (ContinuousMap.measurable_iff_eval.mpr fun u =>
-    measurable_const.add (continuous_eval_const (⟨u.1, u.2.1⟩ : ℝ≥0)).measurable).add_const _
+    measurable_const.add
+      (continuous_eval_const (⟨u.val, u.property.1⟩ : ℝ≥0)).measurable).add_const _
 
 instance (ℓ : ℝ≥0) (σ : ℝ) : IsProbabilityMeasure (driftedWienerWindowLaw ℓ σ) :=
   by unfold driftedWienerWindowLaw; infer_instance
@@ -83,7 +84,7 @@ theorem measurable_driftedWienerWindowLaw_apply (ℓ : ℝ≥0) {U : Set C(Icc (
     (hU : MeasurableSet U) : Measurable fun σ : ℝ => driftedWienerWindowLaw ℓ σ U := by
   have hj : Measurable fun p : ℝ × C(ℝ≥0, ℝ) => brownianSegment ℓ 0 p.2 + u7mDrift ℓ p.1 := by
     refine ContinuousMap.measurable_iff_eval.mpr fun u => ?_
-    change Measurable fun p : ℝ × C(ℝ≥0, ℝ) => (0 + p.2 ⟨u.1, u.2.1⟩) + p.1 * u.1
+    change Measurable fun p : ℝ × C(ℝ≥0, ℝ) => (0 + p.2 ⟨u.val, u.property.1⟩) + p.1 * u.val
     fun_prop
   have h := measurable_measure_prodMk_left (ν := (scaledPathLaw 2 standardWienerPathLaw :
     Measure C(ℝ≥0, ℝ))) (hj hU)

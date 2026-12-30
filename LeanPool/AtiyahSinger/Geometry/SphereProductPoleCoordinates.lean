@@ -116,7 +116,7 @@ def orthogonalSphereProductPoleDiffeomorph (p q : ℕ) (atInfinity : Bool) :
     contMDiff_invFun := by
       intro x
       exact ((hb' x x.property).contMDiffAt (U.isOpen.mem_nhds x.property)).comp x
-        (contMDiff_subtype_val (n := ∞) x) }
+        (contMDiff_subtypeVal (n := ∞) x) }
 
 open scoped Matrix Matrix.Norms.L2Operator in
 /-- The actual block subgroup intertwines the common-open chart with the separate sphere actions. -/

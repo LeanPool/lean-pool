@@ -54,7 +54,7 @@ lemma notch_pos (N) : 0 < notch N := Real.exp_pos _
 variable [NeZero b] [NeZero N]
 
 lemma notch_step (d : b ∣ N) : notch N ^ (N/b) = notch b := by
-  rw [notch,notch,← Real.exp_nat_mul,Nat.cast_div d (by simp [NeZero.ne])]
+  rw [notch,notch,← Real.exp_natCast_mul,Nat.cast_div d (by simp [NeZero.ne])]
   congr 1
   field_simp [NeZero.ne]
 

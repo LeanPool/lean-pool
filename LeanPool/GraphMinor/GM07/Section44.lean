@@ -164,12 +164,12 @@ private theorem split_forest_edge_near_boundary_vertex
       · obtain rfl : z = v := h
         exact ⟨u, hline.symm⟩
     obtain ⟨f, hf0, -⟩ := hline'
-    let a : unitInterval → S := fun t => (f t).1
+    let a : unitInterval → S := fun t => (f t).val
     have hac : Continuous a := by fun_prop
     have hai : Function.Injective a := fun s t h => f.injective (Subtype.ext h)
     have hr : range a = closure e := by
       ext q
-      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
+      exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hq => ⟨f.symm ⟨q, hq⟩, by simp [a]⟩⟩
     have ha0 : a 0 = z := hf0
     obtain ⟨t, ht0, -, htN⟩ := exists_initial hac (hF z hz).2.2.1
       (show a 0 ∈ F z by rw [ha0]; exact (hF z hz).2.1)
@@ -181,7 +181,7 @@ private theorem split_forest_edge_near_boundary_vertex
     · rintro ⟨s, hs, he'⟩
       have h1 : s = 0 := hai (he'.trans ha0.symm)
       rw [h1] at hs
-      exact absurd (show t.1 ≤ 0 from hs) (not_le.mpr ht0)
+      exact absurd (show t.val ≤ 0 from hs) (not_le.mpr ht0)
   · exact ⟨closure e, ∅, isClosed_closure, by simp, empty_subset _, isPreconnected_empty,
       by simp, hze⟩
 
@@ -253,6 +253,29 @@ private theorem move_boundary_components_into_local_neighbourhoods
   have hmain := hconn.subset_left_of_subset_union (hNo z hzY) hvOpen hd' hsub
     ⟨z, ⟨z, hcmpM z hzU, hGb z hz.1.2⟩, hyN z hzY⟩
   exact fun q hq => hmain (mem_image_of_mem G hq)
+
+private theorem theorem_4_4_proof_aux (L H₀ : Drawing S) (Rall : Set S) (hRU : Rall ⊆ L.U)
+    (H₁ : Drawing S) (hH₁ : IsSurfaceForest H₁) (hX : H₁.V ∩ bd S = H₀.V ∩ bd S)
+    (hoff1 : ∀ r ∈ Rall, r ∉ bd S → r ∉ H₁.U) (base N : S → Set S) (y : S) :
+    let Z : Set S := H₀.V ∩ bd S ∩ L.U
+    let Y₁ : Set S := Rall ∪ Z
+    (∀ y ∈ Y₁, y ∈ base y) →
+    (∀ y ∉ Z, N y = base y ∩ H₁.Uᶜ) →
+    y ∈ Y₁ →
+    y ∉ Z →
+    y ∈ N y := by
+  classical
+  intro Z Y₁ hybase hNn hy hyZ
+  rw [hNn y hyZ]
+  refine ⟨hybase y hy, fun hU => ?_⟩
+  have hyR : y ∈ Rall := by
+    rcases hy with h | h
+    · exact h
+    · exact (hyZ h).elim
+  by_cases hb : y ∈ bd S
+  · have h1 : y ∈ H₁.V ∩ bd S := ⟨hH₁.1 ⟨hb, hU⟩, hb⟩
+    exact hyZ ⟨hX ▸ h1, hRU hyR⟩
+  · exact hoff1 y hyR hb hU
 
 /-- **(4.4) of Graph Minors VII** (page 223). Let `L` be a proper graph with no isolated vertices in
 `Σ`, such that no subset of `U(L)` is an `O`-arc or an `I`-arc, and let `φ` be the map of the cut
@@ -339,16 +362,7 @@ theorem theorem_4_4_proof (hS : IsSurface S) (L : Drawing S) (φ : S' → S)
     by_cases hyZ : y ∈ Z
     · rw [hNZ y hyZ]
       exact ⟨(hF y hyZ).2.1, hzCz y hyZ⟩
-    · rw [hNn y hyZ]
-      refine ⟨hybase y hy, fun hU => ?_⟩
-      have hyR : y ∈ Rall := by
-        rcases hy with h | h
-        · exact h
-        · exact (hyZ h).elim
-      by_cases hb : y ∈ bd S
-      · have h1 : y ∈ H₁.V ∩ bd S := ⟨hH₁.1 ⟨hb, hU⟩, hb⟩
-        exact hyZ ⟨hX ▸ h1, hRU hyR⟩
-      · exact hoff1 y hyR hb hU
+    · exact theorem_4_4_proof_aux L H₀ Rall hRU H₁ hH₁ hX hoff1 base N y hybase hNn hy hyZ
   have hNb : ∀ y, y ∈ Y₁ → N y ⊆ base y := fun y hy q hq => by
     by_cases hyZ : y ∈ Z
     · rw [hNZ y hyZ] at hq

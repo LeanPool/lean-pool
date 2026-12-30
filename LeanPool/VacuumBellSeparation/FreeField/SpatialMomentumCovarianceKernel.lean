@@ -35,22 +35,22 @@ theorem spatialMomentumHeat_scalar_normalization (A B : ℂ) :
 
 theorem integrable_spatialMomentumKernel_pairing {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     Integrable (fun xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
       (spatialMomentumBesselKernel m (xy.1 - xy.2) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ)) (volume.prod volume) := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ)) (volume.prod volume) := by
   have h := (integrable_separatedMomentumHeatPairing hm hd f g hsep).integral_prod_right
   simpa only [integral_separatedMomentumHeatPairing_time hm hd f g hsep,
     spatialMomentumBesselKernel] using h
 
 theorem spatialFourier_momentum_covariance_kernel {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     ((1 / (2 * (2 * Real.pi) ^ 3) : ℝ) : ℂ) *
       (∫ p : EuclideanSpace ℝ (Fin 3), (dispersion m p : ℂ) *
         (conj (spatialFourier f p) * spatialFourier g p)) =
       ∫ xy, (spatialMomentumBesselKernel m (xy.1 - xy.2) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume := by
   have hj := integrable_separatedMomentumHeatPairing hm hd f g hsep
   rw [spatialFourier_momentum_negative_heat hm hd f g hsep,
     ← mul_assoc, ← integral_const_mul]
@@ -73,11 +73,11 @@ theorem spatialFourier_momentum_covariance_kernel {m d : ℝ} (hm : 0 < m) (hd :
 
 theorem spatialFourier_momentum_covariance_real_kernel {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     (((1 / (2 * (2 * Real.pi) ^ 3) : ℝ) : ℂ) *
       (∫ p : EuclideanSpace ℝ (Fin 3), (dispersion m p : ℂ) *
         (conj (spatialFourier f p) * spatialFourier g p))).re =
-      ∫ xy, spatialMomentumBesselKernel m (xy.1 - xy.2) * f.1 xy.1 * g.1 xy.2
+      ∫ xy, spatialMomentumBesselKernel m (xy.1 - xy.2) * f.val xy.1 * g.val xy.2
         ∂volume.prod volume := by
   rw [spatialFourier_momentum_covariance_kernel hm hd f g hsep, ← RCLike.re_eq_complex_re,
     ← integral_re (integrable_spatialMomentumKernel_pairing hm hd f g hsep)]

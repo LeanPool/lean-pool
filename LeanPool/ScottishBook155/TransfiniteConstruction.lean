@@ -105,11 +105,11 @@ noncomputable def pointOfScheduledRequirement {j : RI}
     (P : ProtectedPrefix j)
     (q : {p : RI × RI // bookkeepingSchedule p = j}) :
     P.topStage.target := by
-  have hqj : q.1.1 ≤ j :=
-    (bookkeepingSchedule_gt q.1).le.trans q.2.le
+  have hqj : q.val.1 ≤ j :=
+    (bookkeepingSchedule_gt q.val).le.trans q.property.le
   exact P.chain.targetSystem.embed
-    ⟨q.1.1, hqj⟩ ⟨j, show j ≤ j from le_rfl⟩ hqj
-    (P.enumerate ⟨q.1.1, hqj⟩ q.1.2)
+    ⟨q.val.1, hqj⟩ ⟨j, show j ≤ j from le_rfl⟩ hqj
+    (P.enumerate ⟨q.val.1, hqj⟩ q.val.2)
 
 /-- The target point processed at the transition out of `j`. -/
 noncomputable def scheduledPoint (j : RI) (P : ProtectedPrefix j) :
@@ -139,7 +139,7 @@ theorem scheduledPoint_of_schedule (p : RI × RI)
     have hqp : qh = ph := by
       apply Subtype.ext
       exact bookkeepingSchedule_injective
-        (qh.2.trans ph.2.symm)
+        (qh.property.trans ph.property.symm)
     change P.pointOfScheduledRequirement qh =
       P.pointOfScheduledRequirement ph
     rw [hqp]
@@ -296,13 +296,13 @@ theorem CompatiblePrefixFamily.openChain_source_mk_le {j : RI}
     (F : CompatiblePrefixFamily j) (i : Set.Iio j) :
     Cardinal.mk (F.openChain.stage i).source ≤ stageCardinal := by
   exact (F.item i).source_mk_le
-    ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩
+    ⟨i.val, show i.val ≤ i.val from le_rfl⟩
 
 theorem CompatiblePrefixFamily.openChain_target_mk_le {j : RI}
     (F : CompatiblePrefixFamily j) (i : Set.Iio j) :
     Cardinal.mk (F.openChain.stage i).target ≤ stageCardinal := by
   exact (F.item i).target_mk_le
-    ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩
+    ⟨i.val, show i.val ≤ i.val from le_rfl⟩
 
 /-- The completed prefix attached to a compatible section at a limit index. -/
 noncomputable def limitPrefix (j : RI) (hj : Order.IsSuccLimit j)
@@ -398,8 +398,8 @@ variable (G : CompatiblePrefixSequence)
 
 /-- Restrict a global prefix sequence to indices below `j`. -/
 noncomputable def below (j : RI) : CompatiblePrefixFamily j where
-  item i := G.item i.1
-  coherent i k hik := G.coherent i.1 k.1 hik
+  item i := G.item i.val
+  coherent i k hik := G.coherent i.val k.val hik
 
 /-- The top protected stage of the prefix at the specified recursion index. -/
 abbrev stage (i : RI) : ProtectedStage.{0} ((1 : ℝ) / 2) :=
@@ -412,7 +412,7 @@ noncomputable def link (i j : RI) (hij : i ≤ j) :
   (G.item i).linkOfRestriction (G.item j) hij (G.coherent i j hij)
 
 theorem below_link (j : RI) (i k : Set.Iio j) (hik : i ≤ k) :
-    (G.below j).link i k hik = G.link i.1 k.1 hik := by
+    (G.below j).link i k hik = G.link i.val k.val hik := by
   rfl
 
 theorem sourceEmbedding_refl (i : RI) (x : (G.stage i).source) :
@@ -446,9 +446,9 @@ theorem sourceEmbedding_trans (i k m : RI) (hik : i ≤ k) (hkm : k ≤ m)
   let mm : Set.Iio (Order.succ m) :=
     ⟨m, Order.lt_succ_of_not_isMax (not_isMax m)⟩
   let kk : Set.Iio (Order.succ m) :=
-    ⟨k, hkm.trans_lt mm.2⟩
+    ⟨k, hkm.trans_lt mm.property⟩
   let ii : Set.Iio (Order.succ m) :=
-    ⟨i, (hik.trans hkm).trans_lt mm.2⟩
+    ⟨i, (hik.trans hkm).trans_lt mm.property⟩
   have h := F.openChain.sourceSystem.embed_trans ii kk mm hik hkm x
   change (F.link kk mm hkm).sourceEmbedding
       ((F.link ii kk hik).sourceEmbedding x) =
@@ -467,9 +467,9 @@ theorem targetEmbedding_trans (i k m : RI) (hik : i ≤ k) (hkm : k ≤ m)
   let mm : Set.Iio (Order.succ m) :=
     ⟨m, Order.lt_succ_of_not_isMax (not_isMax m)⟩
   let kk : Set.Iio (Order.succ m) :=
-    ⟨k, hkm.trans_lt mm.2⟩
+    ⟨k, hkm.trans_lt mm.property⟩
   let ii : Set.Iio (Order.succ m) :=
-    ⟨i, (hik.trans hkm).trans_lt mm.2⟩
+    ⟨i, (hik.trans hkm).trans_lt mm.property⟩
   have h := F.openChain.targetSystem.embed_trans ii kk mm hik hkm x
   change (F.link kk mm hkm).targetEmbedding
       ((F.link ii kk hik).targetEmbedding x) =
@@ -487,9 +487,9 @@ theorem sourceProjection_embed (a i j : RI) (hai : a ≤ i) (hij : i ≤ j)
   let F := G.below (Order.succ j)
   let jj : Set.Iio (Order.succ j) :=
     ⟨j, Order.lt_succ_of_not_isMax (not_isMax j)⟩
-  let ii : Set.Iio (Order.succ j) := ⟨i, hij.trans_lt jj.2⟩
+  let ii : Set.Iio (Order.succ j) := ⟨i, hij.trans_lt jj.property⟩
   let aa : Set.Iio (Order.succ j) :=
-    ⟨a, (hai.trans hij).trans_lt jj.2⟩
+    ⟨a, (hai.trans hij).trans_lt jj.property⟩
   have h := F.openChain.sourceSystem.project_embed aa ii jj hai hij x
   change (F.link aa jj (hai.trans hij)).sourceProjection
       ((F.link ii jj hij).sourceEmbedding x) =
@@ -507,9 +507,9 @@ theorem targetProjection_embed (a i j : RI) (hai : a ≤ i) (hij : i ≤ j)
   let F := G.below (Order.succ j)
   let jj : Set.Iio (Order.succ j) :=
     ⟨j, Order.lt_succ_of_not_isMax (not_isMax j)⟩
-  let ii : Set.Iio (Order.succ j) := ⟨i, hij.trans_lt jj.2⟩
+  let ii : Set.Iio (Order.succ j) := ⟨i, hij.trans_lt jj.property⟩
   let aa : Set.Iio (Order.succ j) :=
-    ⟨a, (hai.trans hij).trans_lt jj.2⟩
+    ⟨a, (hai.trans hij).trans_lt jj.property⟩
   have h := F.openChain.targetSystem.project_embed aa ii jj hai hij x
   change (F.link aa jj (hai.trans hij)).targetProjection
       ((F.link ii jj hij).targetEmbedding x) =

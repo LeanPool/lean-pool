@@ -31,7 +31,7 @@ theorem stronglyMeasurable_timeFourier_family {r : ℕ} {U : Type*} [MeasurableS
   let P : (((Fin r → ℝ) × U) × (Fin r → ℝ)) → ℂ :=
     fun z => Real.fourierChar (-Fourier.timePairing r z.2 z.1.1)
   have hP : Measurable P := by
-    apply continuous_subtype_val.measurable.comp
+    apply continuous_subtypeVal.measurable.comp
     apply Real.continuous_fourierChar.measurable.comp
     change Measurable (fun z : (((Fin r → ℝ) × U) × (Fin r → ℝ)) => -(∑ j, z.2 j * z.1.1 j))
     apply Measurable.neg

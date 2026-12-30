@@ -314,7 +314,7 @@ theorem thin_of_side [ConnectedSpace S] (f : Frame H J Δ a) (r : Rad J Γ') (hw
       exact hnoW hv hnX (hendsW (hE₂split hg₂ (by rw [hA]; exact notMem_empty _)) hi)
     by_cases hemp : E(G₂) = ∅
     · exact Or.inl ⟨hV₂, hemp⟩
-    obtain ⟨g, hg⟩ := nonempty_iff_ne_empty.mpr hemp
+    obtain ⟨g, hg⟩ := ne_empty_iff_nonempty.mp hemp
     obtain ⟨u, v, huv⟩ := (G₂.edge_mem_iff_exists_isLink g).mp hg
     have huv' : J.toGraph.IsLink g u v := hl₂.isLink_mono huv
     have hne : u ≠ v := fun h₃ => hJl g v (h₃ ▸ huv')
@@ -349,7 +349,7 @@ theorem thin_of_side [ConnectedSpace S] (f : Frame H J Δ a) (r : Rad J Γ') (hw
     simpa using (encard_mono hsing).trans (by simp : ({g} : Set (Set S)).encard ≤ _)
   -- Some edges of `H` are on the side of `G₂`, and they form a path.
   obtain ⟨x, y, P, hxy, hbd, hPs, hpath, hPE, hin⟩ :=
-    exists_thread f r hS hsph hAH hbc hbfin (nonempty_iff_ne_empty.mpr hA)
+    exists_thread f r hS hsph hAH hbc hbfin (ne_empty_iff_nonempty.mp hA)
   have hxX : x ∈ X := hbX (hbd ▸ Or.inl rfl)
   have hyX : y ∈ X := hbX (hbd ▸ Or.inr rfl)
   have hXeq : X = {x, y} := by

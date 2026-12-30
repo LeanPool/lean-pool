@@ -113,7 +113,7 @@ lemma disk_eq {i : ZMod p} {z w : ℂ} (hz : ft F 0 n z ∈ R.W i) (hw : ft F 0 
     have h1 :
       connectedComponentIn (ft F 0 n ⁻¹' R.W i) z =
         connectedComponentIn (ft F 0 n ⁻¹' R.W i) w :=
-      congrArg (fun q : R.Disk => q.1.2) h
+      congrArg (fun q : R.Disk => q.val.2) h
     rw [h1]; exact mem_connectedComponentIn hw
   · exact fun h => Subtype.ext (congrArg (Prod.mk i) (connectedComponentIn_eq h))
 
@@ -178,7 +178,7 @@ theorem dk_eq (i : ZMod p) (x y : R.Sheet) :
       exact h2.symm
 
 /-- Every disk contains a sheet. -/
-theorem dk_surj (Y : R.Disk) : ∃ x, R.dk Y.1.1 x = Y :=
+theorem dk_surj (Y : R.Disk) : ∃ x, R.dk Y.val.1 x = Y :=
   by
   obtain ⟨⟨i, D⟩, z, hz, h⟩ := Y
   simp only at hz h

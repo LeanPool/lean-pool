@@ -89,20 +89,20 @@ theorem treeParamFun_map (φ : V →+ W) (ζ : ℤˣ) (θ : Fin (X.treeLinks ζ)
 theorem tree_node_linear (hX : X.DecodesTree G) (a : GNode G.tree) :
     ∃ A B : Fin (X.treeLinks (G.sig 0)).length → ℤ, ∀ (V : Type) [AddCommGroup V] (r : V)
       (θ : Fin (X.treeLinks (G.sig 0)).length → V × V),
-      (treeDecOfParams hX r θ).1 a = r + ∑ j, (A j • (θ j).1 + B j • (θ j).2) := by
+      (treeDecOfParams hX r θ).val a = r + ∑ j, (A j • (θ j).1 + B j • (θ j).2) := by
   refine ⟨fun j => chainVal (treeParamFun X (G.sig 0) (Pi.single j ((1 : ℤ), (0 : ℤ)))) X
-      (G.sig 0) (0, []) 0 (fun _ => 0) a.1,
+      (G.sig 0) (0, []) 0 (fun _ => 0) a.val,
     fun j => chainVal (treeParamFun X (G.sig 0) (Pi.single j ((0 : ℤ), (1 : ℤ)))) X
-      (G.sig 0) (0, []) 0 (fun _ => 0) a.1,
+      (G.sig 0) (0, []) 0 (fun _ => 0) a.val,
     fun V _ r θ => ?_⟩
-  have ha := (tree_mem_nodes_iff hX a.1).1 a.2
+  have ha := (tree_mem_nodes_iff hX a.val).1 a.property
   rw [Finset.mem_union, Finset.mem_singleton] at ha
-  change chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) r (fun _ => r) a.1 = _
+  change chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) r (fun _ => r) a.val = _
   have e1 := chainVal_add (treeParamFun X (G.sig 0) θ) 0 X (G.sig 0) ((0 : Fin 1), ([] : Path))
-    0 r (fun _ => 0) (fun _ => r) a.1
+    0 r (fun _ => 0) (fun _ => r) a.val
   rw [add_zero, zero_add, fun_zero_add_const] at e1
-  have hc : chainVal (0 : Fin 1 × Path → V × V) X (G.sig 0) (0, []) r (fun _ => r) a.1 = r := by
-    refine chainVal_const X _ _ r a.1 ?_
+  have hc : chainVal (0 : Fin 1 × Path → V × V) X (G.sig 0) (0, []) r (fun _ => r) a.val = r := by
+    refine chainVal_const X _ _ r a.val ?_
     rcases ha with ha | ha
     · exact Or.inl ha
     · right; rw [ha]; exact lone_under X
@@ -113,8 +113,8 @@ theorem tree_node_linear (hX : X.DecodesTree G) (a : GNode G.tree) :
     rw [← Finset.univ_sum_single θ]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← Pi.single_add]; simp
-  have key : chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) 0 (fun _ => 0) a.1 =
-      chainValHom X (G.sig 0) (0, []) a.1 (treeParamFunHom X (G.sig 0) θ) := rfl
+  have key : chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) 0 (fun _ => 0) a.val =
+      chainValHom X (G.sig 0) (0, []) a.val (treeParamFunHom X (G.sig 0) θ) := rfl
   rw [key]
   conv_lhs => rw [hθ]
   rw [map_sum, map_sum]
@@ -122,10 +122,10 @@ theorem tree_node_linear (hX : X.DecodesTree G) (a : GNode G.tree) :
   rw [map_add, map_add]
   have c1 := chainVal_map (zmultiplesHom V (θ j).1)
     (treeParamFun X (G.sig 0) (Pi.single j ((1 : ℤ), (0 : ℤ)))) X (G.sig 0) (0, []) 0
-    (fun _ => 0) a.1
+    (fun _ => 0) a.val
   have c2 := chainVal_map (zmultiplesHom V (θ j).2)
     (treeParamFun X (G.sig 0) (Pi.single j ((0 : ℤ), (1 : ℤ)))) X (G.sig 0) (0, []) 0
-    (fun _ => 0) a.1
+    (fun _ => 0) a.val
   have p1 : (fun x => ((zmultiplesHom V (θ j).1)
       (treeParamFun X (G.sig 0) (Pi.single j ((1 : ℤ), (0 : ℤ))) x).1,
       (zmultiplesHom V (θ j).1) (treeParamFun X (G.sig 0) (Pi.single j ((1 : ℤ), (0 : ℤ))) x).2)) =
@@ -154,9 +154,9 @@ theorem tree_node_linear (hX : X.DecodesTree G) (a : GNode G.tree) :
   rw [p1] at c1
   rw [p2] at c2
   change chainVal (treeParamFunHom X (G.sig 0) (Pi.single j ((θ j).1, 0))) X (G.sig 0) (0, []) 0
-      (fun _ => 0) a.1 +
+      (fun _ => 0) a.val +
     chainVal (treeParamFunHom X (G.sig 0) (Pi.single j (0, (θ j).2))) X (G.sig 0) (0, []) 0
-      (fun _ => 0) a.1 = _
+      (fun _ => 0) a.val = _
   rw [← c1, ← c2]
   simp [zmultiplesHom_apply]
 
@@ -174,7 +174,7 @@ abbrev TLinkCoord (X : RegChain) (ζ : ℤˣ) : Type := Option (Fin (X.treeLinks
 theorem card_gleaf {w : ℕ} (tree : Fin w → TTree) :
     Fintype.card (GLeaf tree) = ∑ j, (tree j).leaves.card := by
   rw [Fintype.card_eq_sum_ones]
-  have : ∀ ℓ : GLeaf tree, (1 : ℕ) = ∑ j, if ℓ.1.1 = j then 1 else 0 := fun ℓ => by
+  have : ∀ ℓ : GLeaf tree, (1 : ℕ) = ∑ j, if ℓ.val.1 = j then 1 else 0 := fun ℓ => by
     rw [Finset.sum_ite_eq]; simp
   rw [Finset.sum_congr rfl fun ℓ _ => this ℓ, Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_

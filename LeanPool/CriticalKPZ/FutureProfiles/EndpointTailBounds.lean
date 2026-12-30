@@ -373,8 +373,7 @@ theorem integral_smoothedEndpointTailMass_le
   let ν : Site → ℝ := fun w => srwKernel m (w - 0)
   let S : Finset Site := Polymer.endpoints 0 m
   let D : Disorder → ℝ := smoothedP2Plane β m n 0
-  let Z : Disorder → ℝ := profileP2Fun β m n ν
-    (endpointTailWeight R N (N - n))
+  let Z : Disorder → ℝ := profileP2Fun β m n ν (endpointTailWeight R N (N - n))
   let Support : Finset Site := S.biUnion (fun y => Polymer.endpoints y (n - m))
   let OutSupport : Finset Site := Support.biUnion (fun w => Polymer.endpoints w (N - n))
   let B : Set Site := {y : Site | R * Real.sqrt N < ‖siteToPlane y‖}
@@ -410,23 +409,18 @@ theorem integral_smoothedEndpointTailMass_le
   have hZint : Integrable Z disorderLaw := memLp_one_iff_integrable.mp hZmem
   have hZnonneg (ω : Disorder) : 0 ≤ Z ω := by
     dsimp [Z]
-    rw [Polymer.profileP2Fun_eq_sum β m n ν (endpointTailWeight R N (N - n))
-      S hνzero ω]
+    rw [Polymer.profileP2Fun_eq_sum β m n ν (endpointTailWeight R N (N - n)) S hνzero ω]
     apply Finset.sum_nonneg
     intro w hw
     apply mul_nonneg (hνnonneg w)
     apply tsum_nonneg
     intro y
-    exact mul_nonneg (Polymer.pointToPoint_nonneg β m (n - m) w y ω)
-      (hKnonneg y)
-  have hZexpand (ω : Disorder) :
-      Z ω = ∑ w ∈ S, ν w *
+    exact mul_nonneg (Polymer.pointToPoint_nonneg β m (n - m) w y ω) (hKnonneg y)
+  have hZexpand (ω : Disorder) : Z ω = ∑ w ∈ S, ν w *
         ∑' z, pointToPoint β m (n - m) w z ω * endpointTailWeight R N (N - n) z := by
     dsimp [Z]
-    exact Polymer.profileP2Fun_eq_sum β m n ν (endpointTailWeight R N (N - n))
-      S hνzero ω
-  have hDexpand (ω : Disorder) : D ω =
-      ∑ w ∈ S, ν w * pointToPlane β m (n - m) w ω := by
+    exact Polymer.profileP2Fun_eq_sum β m n ν (endpointTailWeight R N (N - n)) S hνzero ω
+  have hDexpand (ω : Disorder) : D ω = ∑ w ∈ S, ν w * pointToPlane β m (n - m) w ω := by
     have hflat : profileP2Fun β m n ν (fun _ => 1) ω = D ω := by
       dsimp [ν, D]
       exact Polymer.profileP2Fun_srw_flat β m n 0 ω
@@ -447,8 +441,7 @@ theorem integral_smoothedEndpointTailMass_le
     intro w hw
     exact mul_le_mul_of_nonneg_left (htermLe w ω) (hνnonneg w)
   have hInv := integral_inv_smoothedP2Plane_le_sq β hβ m n
-  have hCS := integral_div_le_sqrt_mul_sqrt Z D hZmeas hDmeas hZint hInv.1
-    hZnonneg hDpos hZD
+  have hCS := integral_div_le_sqrt_mul_sqrt Z D hZmeas hDmeas hZint hInv.1 hZnonneg hDpos hZD
   have hmuSupport (ω : Disorder) (w : Site) (hw : w ∉ Support) :
       smoothedEndpointDist β m n 0 ω w = 0 := by
     dsimp [Support] at *
@@ -474,8 +467,7 @@ theorem integral_smoothedEndpointTailMass_le
     let F : Site → Site → ℝ := fun w y =>
       μω w * (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w))
     calc
-      _ = ∑' y, ∑' w, μω w *
-          (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w)) := by
+      _ = ∑' y, ∑' w, μω w * (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w)) := by
         unfold smoothedEndpointTailMass
         apply tsum_congr
         intro y
@@ -483,8 +475,7 @@ theorem integral_smoothedEndpointTailMass_le
         apply tsum_congr
         intro w
         ring
-      _ = ∑' w, ∑' y, μω w *
-          (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w)) :=
+      _ = ∑' w, ∑' y, μω w * (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w)) :=
         (Summable.tsum_comm (f := fun w y =>
           μω w * (B.indicator (fun _ => (1 : ℝ)) y * srwKernel (N - n) (y - w)))
             (hdouble ω))
@@ -513,9 +504,7 @@ theorem integral_smoothedEndpointTailMass_le
       smoothedEndpointTailMass β m n N R ω = Z ω / D ω := by
     rw [hIprofile ω, hCK ω]
     field_simp [ne_of_gt (hDpos ω)]
-  have hZmean :
-      (∫ ω, Z ω ∂disorderLaw) =
-        ∑ w ∈ S, ν w *
+  have hZmean : (∫ ω, Z ω ∂disorderLaw) = ∑ w ∈ S, ν w *
           ∑' z, srwKernel (n - m) (z - w) * endpointTailWeight R N (N - n) z := by
     dsimp [Z]
     exact Polymer.integral_profileP2Fun_finset β m n ν

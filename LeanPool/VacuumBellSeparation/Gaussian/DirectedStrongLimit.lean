@@ -60,7 +60,7 @@ theorem cauchy_map_apply_of_monotone_nonneg_bounded
     have hq : 0 ≤ q i - q N := sub_nonneg.mpr (hqmono hi)
     have hsmall : q i - q N < (ε / 2) ^ 2 / K := by linarith [hqle i]
     have he : (inner ℂ x ((A i - A N) x)).re = q i - q N := by
-      simp [q]
+      simp [q, inner_sub_right]
     have hsq : ‖(A i - A N) x‖ ^ 2 < (ε / 2) ^ 2 := calc
       _ ≤ ‖A i - A N‖ * (q i - q N) := by
         simpa only [he] using norm_apply_sq_le_norm_mul_inner hD x

@@ -185,13 +185,13 @@ variable {M : ℕ} (e : Fin s ↪ Fin M)
 /-- The stub of `Fin M × Fin 3` named by a local target. -/
 def tgtStub : LocTgt (Ext M e) s → Fin M × Fin 3
   | Sum.inl (i, k) => (e i, k)
-  | Sum.inr (v, k) => (v.1, k)
+  | Sum.inr (v, k) => (v.val, k)
 
 theorem tgtStub_injective : Function.Injective (tgtStub e) := by
   rintro (⟨i, k⟩ | ⟨v, k⟩) (⟨i', k'⟩ | ⟨v', k'⟩) h <;> simp only [tgtStub, Prod.mk.injEq] at h
   · rw [e.injective h.1, h.2]
-  · exact absurd ⟨i, h.1⟩ v'.2
-  · exact absurd ⟨i', h.1.symm⟩ v.2
+  · exact absurd ⟨i, h.1⟩ v'.property
+  · exact absurd ⟨i', h.1.symm⟩ v.property
   · rw [Subtype.ext h.1, h.2]
 
 /-- `tgtStub` as an embedding. -/

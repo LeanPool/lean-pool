@@ -42,9 +42,9 @@ def mix (s t : I) : I :=
 
 theorem continuous_mix {Y : Type*} [TopologicalSpace Y] {s t : Y → I}
     (hs : Continuous s) (ht : Continuous t) : Continuous (fun x => mix g (s x) (t x)) := by
-  have ht' := continuous_subtype_val.comp ht
-  exact (((continuous_const.sub ht').mul (continuous_subtype_val.comp (g.continuous.comp hs))).add
-    (ht'.mul (continuous_subtype_val.comp hs))).subtype_mk _
+  have ht' := continuous_subtypeVal.comp ht
+  exact (((continuous_const.sub ht').mul (continuous_subtypeVal.comp (g.continuous.comp hs))).add
+    (ht'.mul (continuous_subtypeVal.comp hs))).subtype_mk _
 
 theorem mix_zero (h0 : g 0 = 0) (t : I) : mix g 0 t = 0 := by
   apply Subtype.ext

@@ -30,9 +30,9 @@ vertex whose photon field is contracted with `A(z)`, and minus the outgoing elec
 `p'` at the vertex whose `Ψ_bar` is contracted with `Ψ(x)` (rules 1, 2, 5, p. 348; (62.39)). -/
 noncomputable def externalMomentum {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ)
     (p' p : Fin 4 → ℝ) (v : Fin N) : Fin 4 → ℝ :=
-  (if ∃ t : FermionVertex κ, t.1 = v ∧ C.1.1 (some t) = none then p else 0)
-    + (if ∃ a : PhotonSlot κ, a.1 = v ∧ C.1.2 none = some a then p' - p else 0)
-    - (if ∃ t : FermionVertex κ, t.1 = v ∧ C.1.1 none = some t then p' else 0)
+  (if ∃ t : FermionVertex κ, t.val = v ∧ C.val.1 (some t) = none then p else 0)
+    + (if ∃ a : PhotonSlot κ, a.1 = v ∧ C.val.2 none = some a then p' - p else 0)
+    - (if ∃ t : FermionVertex κ, t.val = v ∧ C.val.1 none = some t then p' else 0)
 
 end QED.Wick
 

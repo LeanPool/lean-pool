@@ -89,7 +89,7 @@ theorem exterior_heat {p : ℝ → X → X → ℝ} (_K : h.Kernel p)
     rw [mul_pow]
     apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
     unfold E
-    rw [← Real.exp_nat_mul,Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul,Real.exp_le_exp]
     push_cast
     rw [show 2 * (-R^2 / (4*T)) = -R^2 / (2*T) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]

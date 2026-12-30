@@ -14,6 +14,7 @@ public import Mathlib.Topology.LocalAtTarget
 public import LeanPool.MandelbrotLocalConnectivity.Passage
 public import LeanPool.MandelbrotLocalConnectivity.FirstStep
 public import LeanPool.MandelbrotLocalConnectivity.Chains
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! # The incoming coordinate and the outgoing function at the root
 
@@ -406,13 +407,13 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
     (hp : F p ∈ V') (hloc : IsLocalHomeomorphOn F (connectedComponentIn (F ⁻¹' V') p)) :
     IsCoveringMap
       (fun x : connectedComponentIn (F ⁻¹' V') p =>
-        (⟨F x, connectedComponentIn_subset (F ⁻¹' V') p x.2⟩ : V')) :=
+        (⟨F x, connectedComponentIn_subset (F ⁻¹' V') p x.property⟩ : V')) :=
   by
   set V := connectedComponentIn (F ⁻¹' V') p with hV
   have hVo : IsOpen V := (hV'.preimage hFc).connectedComponentIn
   have hVs : V ⊆ F ⁻¹' V' := connectedComponentIn_subset _ _
-  set q : V → V' := fun x => ⟨F x, hVs x.2⟩ with hq
-  have hqc : Continuous q := (hFc.comp continuous_subtype_val).subtype_mk _
+  set q : V → V' := fun x => ⟨F x, hVs x.property⟩ with hq
+  have hqc : Continuous q := (hFc.comp continuous_subtypeVal).subtype_mk _
   have hclosed : IsClosedMap q :=
     by
     have h1 : IsClosedMap (V'.restrictPreimage F) := hcl.restrictPreimage V'
@@ -426,7 +427,7 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
         rw [hV, connectedComponentIn_eq_image (show p ∈ F ⁻¹' V' from hp)]
         simp only [mem_ofPred_eq, mem_image, Subtype.exists, exists_and_right,
           exists_eq_right]
-        exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.2, h⟩⟩
+        exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨x.property, h⟩⟩
       rw [this]; exact isClosed_connectedComponent
     exact h1.comp h2
   have hf : ∀ x ∈ (univ : Set V'), (q ⁻¹' { x }).Finite := fun x _ =>
@@ -440,7 +441,7 @@ lemma comp_covering {F : ℂ → ℂ} (hFc : Continuous F) (hcl : IsClosedMap F)
     have h2 :=
       hloc.comp (f := ((↑) : V → ℂ)) (s := univ)
         hVo.isOpenEmbedding_subtypeVal.isLocalHomeomorph.isLocalHomeomorphOn
-        (fun x _ => x.2)
+        (fun x _ => x.property)
     exact isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.2 h2
   exact
     isCoveringMap_iff_isCoveringMapOn_univ.2
@@ -465,7 +466,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
   have hVo : IsOpen V := hpre.connectedComponentIn
   have hVs : V ⊆ P.eval ⁻¹' V' := connectedComponentIn_subset _ _
   have hpV : p ∈ V := mem_connectedComponentIn hp
-  let q : V → V' := fun x => ⟨P.eval x, hVs x.2⟩
+  let q : V → V' := fun x => ⟨P.eval x, hVs x.property⟩
   have hcov : IsCoveringMap q :=
     comp_covering hPc P.isClosedMap_eval (fiber_finite P hP) hφ.isOpen hp fun x hx =>
       ⟨((P.hasStrictDerivAt x).hasStrictFDerivAt_equiv (hne x hx)).toOpenPartialHomeomorph
@@ -477,7 +478,7 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
   have : ContractibleSpace Hp := convex_Hp.contractibleSpace ⟨I, I_mem⟩
   have : LocallyPathConnectedSpace Hp := isOpen_Hp.locallyPathConnectedSpace
   let g : C(Hp, V') :=
-    ⟨fun w => ⟨φ w, hφ.mem w.2⟩,
+    ⟨fun w => ⟨φ w, hφ.mem w.property⟩,
       (continuousOn_iff_continuous_domRestrict.1 hφ.diff.continuousOn).subtype_mk _⟩
   have ha : Conf.inv φ (P.eval p) ∈ Hp := hφ.inv_mem hp
   obtain ⟨Λ, ⟨hΛ0, hΛ⟩, -⟩ :=
@@ -485,15 +486,15 @@ theorem lift_component (P : Polynomial ℂ) (hP : P.natDegree ≠ 0) {φ : ℂ �
       (Subtype.ext (hφ.map_inv hp).symm)
   let ψ : ℂ → ℂ := fun w => if h : w ∈ Hp then (Λ ⟨w, h⟩ : ℂ) else 0
   have hψ : ∀ w (h : w ∈ Hp), ψ w = Λ ⟨w, h⟩ := fun w h => dite_eq_left h
-  have hψV : ∀ w ∈ Hp, ψ w ∈ V := fun w h => by rw [hψ w h]; exact (Λ ⟨w, h⟩).2
+  have hψV : ∀ w ∈ Hp, ψ w ∈ V := fun w h => by rw [hψ w h]; exact (Λ ⟨w, h⟩).property
   have hPψ : ∀ w ∈ Hp, P.eval (ψ w) = φ w := fun w h => by
     rw [hψ w h]
     exact congrArg Subtype.val (congrFun hΛ ⟨w, h⟩)
   have hψc : ContinuousOn ψ Hp :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp Λ.continuous).congr fun y => ?_
-    rw [domRestrict_apply, hψ _ y.2]; rfl
+    refine (continuous_subtypeVal.comp Λ.continuous).congr fun y => ?_
+    rw [domRestrict_apply, hψ _ y.property]; rfl
   have hψi : InjOn ψ Hp := fun a ha b hb h => hφ.inj ha hb (by rw [← hPψ a ha, h, hPψ b hb])
   have hψd : DifferentiableOn ℂ ψ Hp := fun w hw => by
     -- `P ∘ ψ = φ` with `P' ≠ 0`
@@ -585,7 +586,7 @@ theorem lift_branch (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {φ : ℂ → 
   have hκ2 : ∀ w ∈ ball (0 : ℂ) 1, κ w ^ 2 = f (w ^ 2) := fun w hw => by
     rw [hfg, hκ]; dsimp only
     have h1 : Complex.exp (l (w ^ 2) / 2) ^ 2 = g (w ^ 2) / g 0 := by
-      rw [← hlg _ (hsq w hw), ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← hlg _ (hsq w hw), ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
     rw [mul_pow, mul_pow, h1, hs₀, mul_div_cancel₀ _ (hg0 0 hb0)]
   have hκd : DifferentiableOn ℂ κ (ball 0 1) :=
     differentiableOn_id.mul ((((hl.comp (differentiableOn_pow 2) hsq).div_const 2).cexp).const_mul
@@ -1022,27 +1023,44 @@ private lemma hypDist_triangle_and_comm {D : Set ℂ} {φ : ℂ → ℂ} (hφ : 
   rw [← e1, ← e2, ← e3, hφ.hypDist_eq, hφ.hypDist_eq, hφ.hypDist_eq, hφ.hypDist_eq]
   exact ⟨dist_triangle _ _ _, dist_comm _ _⟩
 
+/-- If `ϕ ∘ φ₀ = a + (m + 1/2) χ` in the chart `φ₀` of `Ω`, then the points of `Ω` with
+`|ϕ - a| ≤ m` come from the hyperbolic ball of radius `log (4m + 1)` about `i`. -/
+private lemma exists_dist_I_le_log {Ω : Set ℂ} {ϕ φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) {a m : ℕ}
+    (hφ₀ϕ : ∀ w ∈ Hp, ϕ (φ₀ w) = a + (m + 1 / 2) * chi w) {z : ℂ} (hzΩ : z ∈ Ω)
+    (hz : ‖ϕ z - a‖ ≤ m) :
+    ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) := by
+  have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  refine ⟨⟨_, hφ₀.inv_mem hzΩ⟩, hφ₀.map_inv hzΩ, ?_⟩
+  set w : ℍ := ⟨_, hφ₀.inv_mem hzΩ⟩
+  have h1 := hz
+  rw [← hφ₀.map_inv hzΩ, hφ₀ϕ _ (hφ₀.inv_mem hzΩ), add_sub_cancel_left, norm_mul] at h1
+  have e : ‖(m + 1 / 2 : ℂ)‖ = m + 1 / 2 := by
+    have : (m + 1 / 2 : ℂ) = ((m + 1 / 2 : ℝ) : ℂ) := by push_cast; ring
+    rw [this, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+  rw [e] at h1
+  change (m + 1 / 2) * ‖chi w‖ ≤ m at h1
+  have h2 := norm_nonneg (chi w)
+  have h3 : ‖chi w‖ < 1 := by simpa using chi_mem (coe_mem w)
+  rw [dist_I]
+  refine Real.log_le_log (div_pos (by linarith) (by linarith)) ?_
+  rw [div_le_iff₀ (by linarith)]; nlinarith
+
 /-- **Proposition 18.8**, the geometric statement. `F(z) = Q(z²)` maps `D` into itself, no
 critical point of `F` other
 than `0` is ever mapped into `D`, `Φ` is the Riemann map of `D` with `Φ(i) = 0`, `Φ(2i) = F(0)`,
 and `|ϕ| < CB` on the
 hyperbolic ball of radius `log 4` about `0`. -/
 theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ → ℂ} (hFQ : ∀ z, F z =
-    Q.eval (z ^ 2))
-    {D : Set ℂ} {ϕ Φ : ℂ → ℂ} (hΦ : Conf Φ D) (hΦI : Φ I = 0) (hΦ2 : Φ (2 * I) = F 0)
-        (hFD : MapsTo F D D)
-    (hcrit : ∀ z, Q.derivative.eval (z ^ 2) = 0 → ∀ i, F^[i + 1] z ∉ D)
-    (hϕ : ∀ z ∈ D, ϕ (F z) = ϕ z + 1) (hϕ0 : ϕ 0 = 0) {CB : ℕ}
-    (hCB : ∀ ζ : ℍ, dist ζ UpperHalfPlane.I < Real.log 4 → ‖ϕ (Φ ζ)‖ < CB)
-    {a m : ℕ} (hma : m < a) {Ω : Set ℂ}
-    (hΩ : Ω = connectedComponentIn {z | z ∈ D ∧ ϕ z ∈ ball (a : ℂ) (m + 1 / 2)} (F^[a] 0))
-    (hu : ∀ j : ℕ, ‖(j : ℂ) - a‖ < m + 1 / 2 → F^[j] 0 ∈ Ω)
-    {φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) (hφ₀ϕ : ∀ w ∈ Hp, ϕ (φ₀ w) = a + (m + 1 / 2) * chi w)
-    (L : ℕ) {p : ℂ} (hp : F^[L] p ∈ Ω) :
-    (∃ φ, Conf φ (connectedComponentIn (F^[L] ⁻¹' Ω) p)) ∧
-      ∀ z ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p, ∀ w ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p,
-        ‖ϕ (F^[L] z) - a‖ ≤ m → ‖ϕ (F^[L] w) - a‖ ≤ m →
-          hypDist (connectedComponentIn (F^[L] ⁻¹' Ω) p) z w ≤ COm CB * (m + 1) := by
+    Q.eval (z ^ 2)) {D : Set ℂ} {ϕ Φ : ℂ → ℂ} (hΦ : Conf Φ D) (hΦI : Φ I = 0) (hΦ2 : Φ (2 * I) = F
+    0) (hFD : MapsTo F D D) (hcrit : ∀ z, Q.derivative.eval (z ^ 2) = 0 → ∀ i, F^[i + 1] z ∉ D)
+    (hϕ : ∀ z ∈ D, ϕ (F z) = ϕ z + 1) (hϕ0 : ϕ 0 = 0) {CB : ℕ} (hCB : ∀ ζ : ℍ, dist ζ
+    UpperHalfPlane.I < Real.log 4 → ‖ϕ (Φ ζ)‖ < CB) {a m : ℕ} (hma : m < a) {Ω : Set ℂ} (hΩ : Ω =
+    connectedComponentIn {z | z ∈ D ∧ ϕ z ∈ ball (a : ℂ) (m + 1 / 2)} (F^[a] 0)) (hu : ∀ j : ℕ,
+    ‖(j : ℂ) - a‖ < m + 1 / 2 → F^[j] 0 ∈ Ω) {φ₀ : ℂ → ℂ} (hφ₀ : Conf φ₀ Ω) (hφ₀ϕ : ∀ w ∈ Hp, ϕ
+    (φ₀ w) = a + (m + 1 / 2) * chi w) (L : ℕ) {p : ℂ} (hp : F^[L] p ∈ Ω) : (∃ φ, Conf φ
+    (connectedComponentIn (F^[L] ⁻¹' Ω) p)) ∧ ∀ z ∈ connectedComponentIn (F^[L] ⁻¹' Ω) p, ∀ w ∈
+    connectedComponentIn (F^[L] ⁻¹' Ω) p, ‖ϕ (F^[L] z) - a‖ ≤ m → ‖ϕ (F^[L] w) - a‖ ≤ m → hypDist
+    (connectedComponentIn (F^[L] ⁻¹' Ω) p) z w ≤ COm CB * (m + 1) := by
   have hFc : Continuous F := by
     have : F = fun z => Q.eval (z ^ 2) := funext hFQ
     rw [this]; exact Q.continuous.comp (continuous_pow 2)
@@ -1115,9 +1133,8 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     have h3 := hint' _ h2.1 h2.2
     refine ⟨h2, hVF j hj 0 h0, ?_⟩
     rw [← Function.iterate_succ_apply, hϕu]; exact h3
-  have tri : ∀ j ≤ L, ∀ x ∈ V j, ∀ y ∈ V j, ∀ z ∈ V j,
-      hypDist (V j) x z ≤ hypDist (V j) x y + hypDist (V j) y z ∧ hypDist (V j) x y =
-          hypDist (V j) y x := by
+  have tri : ∀ j ≤ L, ∀ x ∈ V j, ∀ y ∈ V j, ∀ z ∈ V j, hypDist (V j) x z ≤ hypDist (V j) x y +
+      hypDist (V j) y z ∧ hypDist (V j) x y = hypDist (V j) y x := by
     intro j hj x hx y hy z hz
     obtain ⟨φ, hφ⟩ := hconf j hj
     exact hypDist_triangle_and_comm hφ hx hy hz
@@ -1177,12 +1194,10 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     rwa [hι5] at h
   -- assemble
   refine ⟨by have := hconf L le_rfl; simpa [hV, hx] using this, ?_⟩
-  have main := recursion (CB := CB) (L := L) hma (D := fun j X => ∀ z ∈ K j, ∀ w ∈ K j,
-      hypDist (V j) z w ≤ X)
-    (R := fun j X => ∀ z ∈ K j, hypDist (V j) 0 z ≤ X) (br := fun j => (0 : ℂ) ∈ V j)
+  have main := recursion (CB := CB) (L := L) hma (D := fun j X => ∀ z ∈ K j, ∀ w ∈ K j, hypDist (V
+    j) z w ≤ X) (R := fun j X => ∀ z ∈ K j, hypDist (V j) 0 z ≤ X) (br := fun j => (0 : ℂ) ∈ V j)
     (fun j X Y h hXY z hz w hw => (h z hz w hw).trans hXY) (fun j X Y h hXY z hz => (h z hz).trans
-        hXY)
-    ?_ ?_ ?_ ?_ ?_ L le_rfl
+    hXY) ?_ ?_ ?_ ?_ ?_ L le_rfl
   · intro z hz w hw hz' hw'
     have h1 : V L = connectedComponentIn (F^[L] ⁻¹' Ω) p := by simp [hV, hx]
     rw [← h1] at hz hw ⊢
@@ -1198,25 +1213,8 @@ theorem inverse_diameter (Q : Polynomial ℂ) (hQ : Q.natDegree ≠ 0) {F : ℂ 
     have l7 : 0 < Real.log 7 := Real.log_pos (by norm_num)
     nlinarith [mul_nonneg hm0 l2.le]
   · -- the diameter of `K_a(m)` in `Ω`
-    have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-    have key : ∀ z ∈ K 0, ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) := by
-      intro z hz
-      have hzΩ : z ∈ Ω := by have := hz.1; rwa [hV0] at this
-      refine ⟨⟨_, hφ₀.inv_mem hzΩ⟩, hφ₀.map_inv hzΩ, ?_⟩
-      set w : ℍ := ⟨_, hφ₀.inv_mem hzΩ⟩
-      have h1 := hz.2
-      rw [Function.iterate_zero, id, ← hφ₀.map_inv hzΩ, hφ₀ϕ _ (hφ₀.inv_mem hzΩ),
-          add_sub_cancel_left, norm_mul] at h1
-      have e : ‖(m + 1 / 2 : ℂ)‖ = m + 1 / 2 := by
-        have : (m + 1 / 2 : ℂ) = ((m + 1 / 2 : ℝ) : ℂ) := by push_cast; ring
-        rw [this, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
-      rw [e] at h1
-      change (m + 1 / 2) * ‖chi w‖ ≤ m at h1
-      have h2 := norm_nonneg (chi w)
-      have h3 : ‖chi w‖ < 1 := by simpa using chi_mem (coe_mem w)
-      rw [dist_I]
-      refine Real.log_le_log (div_pos (by linarith) (by linarith)) ?_
-      rw [div_le_iff₀ (by linarith)]; nlinarith
+    have key : ∀ z ∈ K 0, ∃ w : ℍ, φ₀ w = z ∧ dist w UpperHalfPlane.I ≤ Real.log (4 * m + 1) :=
+      fun z hz => exists_dist_I_le_log hφ₀ hφ₀ϕ (by have := hz.1; rwa [hV0] at this) hz.2
     intro z hz w hw
     obtain ⟨z', rfl, h1⟩ := key z hz
     obtain ⟨w', rfl, h2⟩ := key w hw
@@ -1519,7 +1517,7 @@ PROVED where used (`RootActual.rootHyp`); the labels give the origin. -/
 structure RootHyp {ι : Type*} (R : ι → Root) (S : ι → ℕ → Comp) (r : ℝ) : Prop where
   h_pos : ∀ i, 0 < (R i).h
   h_lt : ∀ i, (R i).h < (R i).n
-  passage : PassageHyp (fun p : {p : ι × ℕ // p.2 < (R p.1).n} => S p.1.1 p.1.2) r
+  passage : PassageHyp (fun p : {p : ι × ℕ // p.2 < (R p.1).n} => S p.val.1 p.val.2) r
   k_eq : ∀ i m, (S i m).k = (R i).k
   F_root : ∀ i m, (S i m).F 0 = (R i).F
   z0_root : ∀ i m, (S i m).z0 0 = (R i).z m
@@ -2124,12 +2122,7 @@ The estimate of the orbits of `g` in the proof of Proposition 18.2(a): the orbit
 the hyperbolic
 distance `b` of `i` satisfies `|ζ_j - i y_j| ≤ W/y_j` with `i y_j = g^j(i)` and `y_j² ≥ 1 + 2j`.
 -/
-theorem g_orbit (b : ℝ) :
-    ∃ W : ℝ,
-      0 < W ∧
-        ∀ ζ : ℍ,
-          dist ζ UpperHalfPlane.I ≤ b →
-            ∀ j : ℕ,
+theorem g_orbit (b : ℝ) : ∃ W : ℝ, 0 < W ∧ ∀ ζ : ℍ, dist ζ UpperHalfPlane.I ≤ b → ∀ j : ℕ,
               gm^[j] ζ ∈ Hp ∧
                 ∃ y : ℝ,
                   0 < y ∧
@@ -2262,12 +2255,7 @@ theorem g_orbit (b : ℝ) :
         mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)
       linarith
   -- the orbit of `i`, and the comparison
-  have main :
-    ∀ j : ℕ,
-      ∃ y : ℝ,
-        0 < y ∧
-          gm^[j] I = y * I ∧
-            1 + 2 * (j : ℝ) ≤ y ^ 2 ∧
+  have main : ∀ j : ℕ, ∃ y : ℝ, 0 < y ∧ gm^[j] I = y * I ∧ 1 + 2 * (j : ℝ) ≤ y ^ 2 ∧
               ‖s j ^ 2 + y ^ 2‖ ≤ M * Real.exp (2 * D - 2 * D / (j + 1)) :=
     by
     intro j
@@ -4371,7 +4359,7 @@ lemma path_norm {w : ℂ} (h1 : 1 / 12000 ≤ |w.im|) (h2 : ‖w‖ ≤ 4) :
     have he : (12000 : ℝ) ≤ Real.exp 12 :=
       by
       have a1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-      have a2 : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_nat_mul]; norm_num
+      have a2 : Real.exp 12 = Real.exp 1 ^ 12 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [a2]; exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) a1 12)
     constructor
     · rw [Real.le_log_iff_exp_le (by linarith), Real.exp_neg,
@@ -4585,13 +4573,11 @@ private lemma im_shift_bound {ϖ β y : ℂ} {l : ℕ} (hl0 : (0 : ℝ) < l)
 /-- **Proposition 18.7**, with `E` and `G` written out: `y ∈ E` if `F_*^j(Ψ(y)) ∈ D₀` for some
 `j`, and
 `G(y) = y + ϕ(F_*^j(Ψ(y))) - j`. The constants `Y` and `C₇` do not depend on the component. -/
-theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C₇ ∧ C₇ ≤ Y ∧ ∀ (R : Root)
-    (c : Comp), Loc R c C j₀ →
-    Fine c δ7 J →
-    (∀ y : ℂ, Y < y.im → ∀ j : ℕ, R.F^[j] (c.psi y) ∉ R.D 0) ∧
-    ∀ y : ℂ, y.im < -Y → (∃ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0) ∧
-      ∀ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0 → ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ C₇ / |y.im| ∧
-        ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ 1 := by
+theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C₇ ∧ C₇ ≤ Y ∧ ∀ (R : Root) (c :
+    Comp), Loc R c C j₀ → Fine c δ7 J → (∀ y : ℂ, Y < y.im → ∀ j : ℕ, R.F^[j] (c.psi y) ∉ R.D 0) ∧
+    ∀ y : ℂ, y.im < -Y → (∃ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0) ∧ ∀ j : ℕ, R.F^[j] (c.psi y) ∈ R.D 0
+    → ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ C₇ / |y.im| ∧ ‖y + c.phi (R.F^[j] (c.psi y)) - j‖ ≤ 1
+    := by
   obtain ⟨K, hK, hsum⟩ := sum_steps
   have hCg := Cg7_ge
   set l₁ : ℝ := 1000 * Real.exp Cg7 * Cg7 ^ 2 with hl₁
@@ -4757,8 +4743,7 @@ theorem prop_18_7 (C : ℝ) (j₀ J : ℕ) : ∃ Y C₇ : ℝ, 1 ≤ Y ∧ 0 < C
     have hyp : 0 < |y.im| := abs_pos.2 hy0.ne
     -- the function `w + ϕ(Ψ(w))` is invariant
     have inv : ∀ (w : ℂ) (a : ℕ), c.psi w ∈ R.D 0 → c.psi (w - a) ∈ R.D 0 ∧ (w - a)
-        + c.phi (c.psi (w - a))
-        = w + c.phi (c.psi w) := fun w a hw => by
+        + c.phi (c.psi (w - a)) = w + c.phi (c.psi w) := fun w a hw => by
       have := L.mapsD.iterate a hw
       rw [back] at this
       refine ⟨this, ?_⟩
@@ -5313,10 +5298,10 @@ lemma Conf.isSimplyConnected {φ : ℂ → ℂ} {V : Set ℂ} (h : Conf φ V) : 
     have : ContractibleSpace Hp := convex_Hp.contractibleSpace ⟨I, I_mem⟩
     exact (inferInstance : SimplyConnectedSpace Hp)
   have h2 : Hp ≃ₜ V :=
-    { toFun := fun z => ⟨φ z, h.mem z.2⟩
-      invFun := fun z => ⟨Conf.inv φ z, h.inv_mem z.2⟩
-      left_inv := fun z => Subtype.ext (h.inv_map z.2)
-      right_inv := fun z => Subtype.ext (h.map_inv z.2)
+    { toFun := fun z => ⟨φ z, h.mem z.property⟩
+      invFun := fun z => ⟨Conf.inv φ z, h.inv_mem z.property⟩
+      left_inv := fun z => Subtype.ext (h.inv_map z.property)
+      right_inv := fun z => Subtype.ext (h.map_inv z.property)
       continuous_toFun := (h.diff.continuousOn.domRestrict).subtype_mk _
       continuous_invFun := (h.inv_diff.continuousOn.domRestrict).subtype_mk _ }
   exact (h2.toHomotopyEquiv.simplyConnectedSpace_iff).1 h1

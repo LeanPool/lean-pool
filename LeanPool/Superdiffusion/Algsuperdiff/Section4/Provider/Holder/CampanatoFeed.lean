@@ -266,7 +266,7 @@ theorem hasClipGridOscillationDecay_zeroDatum (d : ℕ) [NeZero d] (hd : d ≠ 0
   set D : ℝ := (3 : ℝ) ^ (-m) * (ballVolumePrice 2 d * S) + Cdata * leg with hDdef
   have hSnn : (0 : ℝ) ≤ S := normalizedL2On_nonneg _ _
   have hlegnn : (0 : ℝ) ≤ leg :=
-    mul_nonneg (mul_nonneg (inv_nonneg.mpr (Annealed.sigmaBar M m).2.le)
+    mul_nonneg (mul_nonneg (inv_nonneg.mpr (Annealed.sigmaBar M m).property.le)
       (Real.rpow_nonneg (by norm_num) _)) hKg
   have hDnn : (0 : ℝ) ≤ D := by
     have h1 : (0 : ℝ) ≤ (3 : ℝ) ^ (-m) * (ballVolumePrice 2 d * S) :=

@@ -53,17 +53,18 @@ lemma Data.norm_detCharAt_diagN_le {i} (hi : i ≤ 2 * D.m) k j S : ‖ιₚ (de
       (embedGL_mem_supportedOn _), mul_right_comm, rpow_mul_natCast (by simp), ← Finset.prod_const]
     gcongr
     erw [G.det_snd, ← star_star (det _), adeleExtension_star, ← det_conjTranspose,
-      ← U.inv_val_eq_conjTranspose, RingHom.map_det, congr($(adeleExtension_map_diagN ..)⁻¹.1.det)]
+      ← U.inv_val_eq_conjTranspose, RingHom.map_det,
+      congr($(adeleExtension_map_diagN ..)⁻¹.val.det)]
     split <;> grw [← D.w_le_two_mul_b hi τ] <;> simp [norm_p_eq_inv, NeZero.one_le, one_le_pow₀]
 
 omit [IsSplitLevel D.nonInducedPlaces D.N] in
 private lemma good_induced_integer :
     ∃ δ : 𝓞 P.K, 1 ≤ ‖ιₚ (star ↑δ * P.d)‖ ∧
-      ∀ τ : D.Φ, algebraMap (𝓞 P.K) (𝓞 D.E) δ ∈ (D.inducedPlace τ).1 := by
-  let q : 𝓞 P.K →+* 𝓞 D.E ⧸ (D.inducedPlace 1).1 := algebraMap _ _
+      ∀ τ : D.Φ, algebraMap (𝓞 P.K) (𝓞 D.E) δ ∈ (D.inducedPlace τ).asIdeal := by
+  let q : 𝓞 P.K →+* 𝓞 D.E ⧸ (D.inducedPlace 1).asIdeal := algebraMap _ _
   have kernel (x : 𝓞 P.K) : q x = 0 ↔ ‖ιₚ x‖ < 1 :=
     phi_algebraMap .. ▸ eq_zero_iff_mem.trans (mem_placeOfEmb ..)
-  have cardResidue : Nat.card (𝓞 D.E ⧸ (D.inducedPlace 1).1) = D.N := by
+  have cardResidue : Nat.card (𝓞 D.E ⧸ (D.inducedPlace 1).asIdeal) = D.N := by
     rw [← Ideal.absNorm_eq_natCard]
     exact q_eq_of_modEq_one D.N_modEq_one (D.p_mem_inducedPlace 1)
   obtain ⟨c, hc⟩ : ∃ c : ℕ, c • 1 = q (c₀ P.d) :=
@@ -73,7 +74,7 @@ private lemma good_induced_integer :
   · have nonzero : q (star δ * P.d) ≠ 0 := by
       suffices 1 - q (c₀ P.d) - c ≠ 0 ∧ q P.d ≠ 0 by simpa [δ] using this
       grind [two_mul, map_natCast, map_sqrtNegDInt_sq q,
-        (FinPlace.charP_quotient _ (D.p_mem_inducedPlace 1)).1,
+        (FinPlace.charP_quotient _ (D.p_mem_inducedPlace 1)).cast_eq_zero_iff,
         not_dvd_N₁_mul_d_of_modEq_one D.N_modEq_one]
     simpa using (kernel _).2.mt nonzero
   · erw [mem_placeOfEmb, ιₚ.comp_apply, phi_algebraMap, ← kernel]
@@ -81,14 +82,14 @@ private lemma good_induced_integer :
 
 private lemma projected_translate_standardData (x : D.Translations) (j : ℕ) (δ : 𝓞 P.K)
     {𝔪 : Modulus D.E} (places : 𝔪.places = Set.range ((↑) : D.nonInducedPlaces → FinPlace D.E)) :
-    (D.homX j).projOn 𝔪.places (D.translateDatum x j).1 ∈
+    (D.homX j).projOn 𝔪.places (D.translateDatum x j).val ∈
       Parameters.standardData (p := D.N) (D.homX j) δ := by
   erw [Space.projOn_finHeisOp _ (by simp [intVacuum]), boxIndicator_apply]
   split_ifs with box
   · rw [one_smul]
     refine Submodule.subset_span ⟨_, fun i w hw ↦ ?_, rfl⟩
     have localPlace : w ∈ 𝔪.places.conjClosure := by
-      simp_all [l.4]
+      simp_all [l.natCast_mem_iff]
     have integral : idem 𝔪.places.conjClosure * x j i ∈ Ô D.E := by tauto
     exact mul_mem (w.coe_algebraMap_mem _ _ (algebraMap (𝓞 P.K) (𝓞 D.E) δ))
       (idem_mul_mem_Ô.1 integral w localPlace)
@@ -103,7 +104,7 @@ lemma Data.name_lastColDatum_mem_raises x {j} (hj : j < D.m) :
   obtain ⟨δ, normLower, inInduced⟩ := good_induced_integer D
   obtain ⟨𝔪, places, contains⟩ : ∃ 𝔪 : Modulus D.E,
       𝔪.places = Set.range ((↑) : D.nonInducedPlaces → FinPlace D.E) ∧
-      (univ.inf fun w : D.nonInducedPlaces ↦ w.1.asIdeal) ≤ 𝔪.ideal :=
+      (univ.inf fun w : D.nonInducedPlaces ↦ w.val.asIdeal) ≤ 𝔪.ideal :=
     exists_modulus_places_eq (by simp [star_notMem])
   let weight : ℕ := absNorm (span {(D.N : 𝓞 D.E)}) ^ Fintype.card (D.X (j + 1) × D.X j)
   let Θ : (D.homX j).finitePart := IsSplitLevel.name (P := D.nonInducedPlaces)
@@ -113,13 +114,13 @@ lemma Data.name_lastColDatum_mem_raises x {j} (hj : j < D.m) :
     contains (by simpa using IsSplitLevel.natCast_mem)
   have conjugateMem : conjugate ∈ 𝔪.ideal := by
     apply contains
-    suffices ∀ w ∈ D.nonInducedPlaces, conjugate ∈ w.1 from by simpa
+    suffices ∀ w ∈ D.nonInducedPlaces, conjugate ∈ w.asIdeal from by simpa
     simpa [conjugate, nonInducedPlaces] using inInduced
   let test (T : D.X (j + 1) × D.X j → 𝔪.ResRing) : ℂ :=
     if (fun a w ↦ residueEquiv (w : D.nonInducedPlaces)
       (modulusResidue 𝔪 (places.ge ⟨w, rfl⟩) (vecToMat T a (.inr ())))) = lastBasisVector
       then 1 else 0
-  have equals : (D.homX j).name 𝔪.places (𝔪.liftFn test) (D.translateDatum x j).1 = Θ.1 := by
+  have equals : (D.homX j).name 𝔪.places (𝔪.liftFn test) (D.translateDatum x j).val = Θ.val := by
     simp [Θ, IsSplitLevel.name, lastColDatum, test, IsSplitLevel.liftFn_eq_residueDatum,
       ← GRH.liftFn_eq_residueDatum places, places]
     rfl
@@ -129,11 +130,11 @@ lemma Data.name_lastColDatum_mem_raises x {j} (hj : j < D.m) :
     exacts [one_mem _, zero_mem _]
   have translate (z : D.X (j + 1) × D.X j → 𝔸f D.E)
       (hz : z ∈ (translations _ 1 (star (conjugate : 𝔸f D.E))).carrier) :
-      (D.homX j).finHeisOp z ((D.homX j).projOn 𝔪.places (D.translateDatum x j).1) ∈
+      (D.homX j).finHeisOp z ((D.homX j).projOn 𝔪.places (D.translateDatum x j).val) ∈
         Parameters.standardData (p := D.N) (D.homX j) δ :=
     finHeisOp_mem_standardData (fun i w _ ↦ by simpa [conjugate, one_notMem] using! hz i w)
       (projected_translate_standardData D x j δ places)
-  have standard : (weight : ℂ) • Θ.1 ∈ Parameters.standardData (p := D.N) (D.homX j) δ := by
+  have standard : (weight : ℂ) • Θ.val ∈ Parameters.standardData (p := D.N) (D.homX j) δ := by
     rw [← equals]
     exact (isAdmissibleComb_name _ 𝔪 (B := 0) natMem integral id rfl
       ⟨algebraMap _ _ conjugate, by simpa using eq_zero_iff_mem.2 conjugateMem⟩).smul_mem
@@ -239,8 +240,8 @@ private lemma named_omega_commute {P} (D : Data P) [PadicPlace D.N]
     pairWeil_name_of_mem disjoint_star (hΨ := by
     simpa only [onHom_snd_inv_mulVec, vecToMat_matToVec, Matrix.map_mul, comp_def] using!
       (l.isSchwartzBruhat_liftFn _).comp_mulVec
-      (G.onHom (s := 1) (s' := 1) ((1, _), 1, _)).2⁻¹.1)
-    (levelOf_le_Kf a.2.1) (levelOf_le_Kf b.2.1)]
+      (G.onHom (s := 1) (s' := 1) ((1, _), 1, _)).2⁻¹.val)
+    (levelOf_le_Kf a.property.1) (levelOf_le_Kf b.property.1)]
   congr! 3; convert liftIntegralFn_mul l.reduction _ A B using 2 <;> simp [*, Matrix.mul_assoc,
     mul_apply_eq_vecMul, vecMul_transpose, -val_map_apply, show _ᵀ _ = _ from (mulVec_single_one ..
     ).symm.trans r, (mulVec_injective_of_isUnit (Units.isUnit _)).eq_iff' s] <;> norm_cast
@@ -253,7 +254,7 @@ lemma Data.gaugeLe_Bmu_at_N {P} (D : Data P) [PadicPlace D.N] (l := D.isSplitLev
   (D.ϱ + 1)) φ ∈ integralFormsAt D.Column (D.diagPointN 0)) : GaugeLe 1 (D.N ^ (3 * D.m
   * D.f * D.b)) (Bμ ϑ Ψ φ) := (D.chain₂_pairTranslates_eq_smul_chain ϑ).rec fun t h ↦
   GaugeLe.restrictToY_of_diag D (D.adeleExtension_map_diagN _ _) fun g ↦ by
-  have b := H.gaugeLe_chain ϑ.1.7.coprime_mul_left (fun j ↦ (D.liftKernel ϑ j).ω (_,
+  have b := H.gaugeLe_chain ϑ.toTameChar.coprime.coprime_mul_left (fun j ↦ (D.liftKernel ϑ j).ω (_,
     _) ∘ₗ IsSplitLevel.name (P := D.nonInducedPlaces) (lastColDatum lastBasisVector))
     (fun j x _ a b hb ↦ named_omega_commute D l ϑ _ x a ⟨b, hb⟩) _ (φ := ⟨_, hφ.1⟩)
     (fun x _ _ h _ _ _ ↦ by
@@ -272,12 +273,12 @@ private lemma letterMatrix_of_unitary {E : Type} [Field E] [CMType E]
     (q : n ≃ Fin k) (s : ZMod N) (φ : E →+* ℂ)
     (hι : ∀ x : w, (T.ι s x : ℂ) = (if T.isEven s then φ else φ.comp conj) x)
     (γ : U (stdSpace E n).J) (g β : GL (Fin k) w)
-    (hγ : γ.1 =
+    (hγ : γ.val =
       (GeneralLinearGroup.map w.subtype ∘ reindexGL q.symm) β *
         diagGL (if q · < r then Units.mk0 (p : E) (by exact_mod_cast NeZero.ne p) else 1) *
         (GeneralLinearGroup.map w.subtype ∘ reindexGL q.symm) g) :
     (if T.isEven s then (p : ℂ) else 1) •
-      (γ.1.1.map (φ.comp conj))ᵀ.submatrix q.symm q.symm =
+      (γ.val.val.map (φ.comp conj))ᵀ.submatrix q.symm q.symm =
       (T.letterMatrix s g⁻¹ * diagonal (fun i : Fin k ↦
         (T.p : embValRing) ^ T.deepIndicator r (i, s)) *
         T.letterMatrix s β⁻¹).map embValRing.subtype := by
@@ -288,44 +289,44 @@ private lemma letterMatrix_of_unitary {E : Type} [Field E] [CMType E]
     (GeneralLinearGroup.map w.subtype).comp (reindexGL q.symm).toMonoidHom
   let d : GL n E := diagGL (if q · < r then Units.mk0 (p : E)
     (by exact_mod_cast NeZero.ne p) else 1)
-  change γ.1 = lift β * d * lift g at hγ
-  have liftMap (x : GL (Fin k) w) : F (lift x).1 = (x.1.map (T.ι s)).map embValRing.subtype :=
+  change γ.val = lift β * d * lift g at hγ
+  have liftMap (x : GL (Fin k) w) : F (lift x).val = (x.val.map (T.ι s)).map embValRing.subtype :=
     Matrix.ext fun i j ↦ by simp [F, ψ, lift, hι]
   have diagonalMap (v : n → E) :
       F (diagonal v) = diagonal fun i ↦ ψ (v (q.symm i)) :=
     Matrix.ext fun i j ↦ by simp [F, diagonal_apply]
   rw [Matrix.map_mul, Matrix.map_mul]
   cases parity : T.isEven s
-  · have depth : (F d.1)ᵀ =
+  · have depth : (F d.val)ᵀ =
         (diagonal fun i ↦ (T.p : embValRing) ^ T.deepIndicator r (i, s)).map
           embValRing.subtype := by
-      rw [show d.1 = diagonal _ from coe_diagGL _, diagonalMap, diagonal_transpose,
+      rw [show d.val = diagonal _ from coe_diagGL _, diagonalMap, diagonal_transpose,
         diagonal_map (map_zero _)]
       congr with i
       by_cases h : i < r <;> simp [deepIndicator, parity, e, h, ψ]
-    have letter (x : GL (Fin k) w) : (F (lift x).1)ᵀ =
+    have letter (x : GL (Fin k) w) : (F (lift x).val)ᵀ =
         (T.letterMatrix s x⁻¹).map embValRing.subtype := by
       simp [liftMap, letterMatrix, parity, transpose_map, -map_inv]
     calc
-      _ = (F γ.1.1)ᵀ := Matrix.ext fun i j ↦ by simp [F, ψ, parity]
+      _ = (F γ.val.val)ᵀ := Matrix.ext fun i j ↦ by simp [F, ψ, parity]
       _ = _ := by
         simp only [hγ, Units.val_mul, map_mul, transpose_mul, depth, letter, Matrix.mul_assoc]
-  · have inverse : γ.1⁻¹ = lift g⁻¹ * d⁻¹ * lift β⁻¹ := by
+  · have inverse : γ.val⁻¹ = lift g⁻¹ * d⁻¹ * lift β⁻¹ := by
       rw [hγ]
       simp only [_root_.mul_inv_rev, map_inv, mul_assoc]
-    have depth : (p : ℂ) • F d⁻¹.1 =
+    have depth : (p : ℂ) • F d⁻¹.val =
         (diagonal fun i ↦ (T.p : embValRing) ^ T.deepIndicator r (i, s)).map
           embValRing.subtype := by
-      rw [show d⁻¹.1 = diagonal _ by rfl, diagonalMap, ← diagonal_smul,
+      rw [show d⁻¹.val = diagonal _ by rfl, diagonalMap, ← diagonal_smul,
         diagonal_map (map_zero _)]
       congr with i
       by_cases h : i < r <;>
         simp [deepIndicator, parity, e, h, ψ, apply_ite, NeZero.ne p, ← not_lt]
-    have letter (x : GL (Fin k) w) : F (lift x).1 =
+    have letter (x : GL (Fin k) w) : F (lift x).val =
         (T.letterMatrix s x).map embValRing.subtype := by simp [liftMap, letterMatrix, parity]
     calc
-      _ = (p : ℂ) • F γ.1⁻¹.1 := by
-        have unitary : γ.1⁻¹.1 = γ.1.1ᴴ := U.inv_val_eq_conjTranspose γ
+      _ = (p : ℂ) • F γ.val⁻¹.val := by
+        have unitary : γ.val⁻¹.val = γ.val.valᴴ := U.inv_val_eq_conjTranspose γ
         simp only [unitary, F, ψ, parity, ite_true]
         rfl
       _ = _ := by
@@ -345,7 +346,7 @@ private lemma parahoric_conj_local_iff {E n : Type} [Field E] [CMType E] [Fintyp
   intro W ϖ d jw j
   let P := parahoric W (twoBlock k r)
   change _ ↔ β ∈ P
-  have hM {x} : j x ∈ Kw n l ↔ x ∈ intGL _ (l.valuation E).valuationSubring.1 := by
+  have hM {x} : j x ∈ Kw n l ↔ x ∈ intGL _ (l.valuation E).valuationSubring.toSubring := by
     simp [j, mem_intGL, ← v_algebraMap_eq_valuation, -coe_units_inv]
     rfl
   have entries (β : GL (Fin k) W) : β ∈ P ↔
@@ -374,7 +375,7 @@ private lemma parahoric_conj_local_iff {E n : Type} [Field E] [CMType E] [Fintyp
       rw [left, right, mul_diagonal, diagonal_mul, middle]
       simp [ϖ, hl, apply_ite Units.val, apply_ite (l.valuation E)]
     rw [entry, Valuation.mem_maximalIdeal_iff]
-    have integral : l.valuation E (β (q i) (q j)) ≤ 1 := (β (q i) (q j)).2
+    have integral : l.valuation E (β (q i) (q j)) ≤ 1 := (β (q i) (q j)).property
     split_ifs with hi hj hj
     · simp [mul_right_comm, ← WithZero.exp_add, hj.not_ge, integral]
     · rw [mul_one, ← le_inv_mul_iff₀ WithZero.exp_pos, ← WithZero.exp_neg,
@@ -382,21 +383,21 @@ private lemma parahoric_conj_local_iff {E n : Type} [Field E] [CMType E] [Fintyp
       simp [hi, not_lt.1 hj, ← WithZero.exp_add]
     · have small : WithZero.exp (-1 : ℤ) ≤ 1 :=
         WithZero.exp_le_exp.2 (by norm_num)
-      simp [hi, mul_le_one' integral small]
+      simp [hi, mul_le_one integral small]
     · simp [hi, integral]
   have inverse : (d⁻¹ * jw β * d)⁻¹ = d⁻¹ * jw β⁻¹ * d := by simp [mul_assoc]
   rw [hM, mem_intGL, inverse]
   exact and_congr (H β) (H β⁻¹) |>.trans (by simp)
 
 private lemma marked_cosets_cover {E n : Type} [Field E] [CMType E] [Fintype n]
-    {k r p : ℕ} [Fact p.Prime] {l : FinPlace E} (hl : star l ≠ l) (hpl : (p : 𝓞 E) ∈ l.1)
+    {k r p : ℕ} [Fact p.Prime] {l : FinPlace E} (hl : star l ≠ l) (hpl : (p : 𝓞 E) ∈ l.asIdeal)
     (ρ : Gf E n) (hρ : ρ.atPlace l ∈ Kw n l) (d : GL n E)
     (jw : GL (Fin k) (l.valuation E).valuationSubring →* GL n E)
     (image : ∀ {x}, GeneralLinearGroup.map (algebraMap E (LocField l)) x ∈ Kw n l ↔
       x ∈ jw.range)
     (dMem : GeneralLinearGroup.map (algebraMap E (LocField l)) d ∈ basicDoubleCoset n l r)
     (hη : ∀ η : U (stdSpace E n).J, ((stdSpace E n).embFin η).atPlace l =
-      GeneralLinearGroup.map (algebraMap E (LocField l)) η.1)
+      GeneralLinearGroup.map (algebraMap E (LocField l)) η.val)
     (z : GL n (LocField l)) (hz : (basicDoubleCoset n l r).indicator 1 z ≠ (0 : ℂ)) :
     ∃ β : GL (Fin k) (l.valuation E).valuationSubring,
       ((ρ.atPlace l)⁻¹ * (GeneralLinearGroup.map (algebraMap E (LocField l)) (jw β) *
@@ -408,11 +409,11 @@ private lemma marked_cosets_cover {E n : Type} [Field E] [CMType E] [Fintype n]
   obtain ⟨η, atFirst, atSecond⟩ := exists_mul_mem_integralAbove p (ρ * atSplit hl k₁)
     (atSplit hl (j d)⁻¹)
   have source : ρ.atPlace l * k₁ ∈ Kw n l := mul_mem hρ hk₁
-  have ηintegral : j η.1 ∈ Kw n l := (mul_mem_cancel_right source).1 (by
+  have ηintegral : j η.val ∈ Kw n l := (mul_mem_cancel_right source).1 (by
     simpa only [map_mul, atPlace_atSplit, hη] using atFirst l hpl)
   obtain ⟨β, eq⟩ := image.1 ηintegral
   refine ⟨β⁻¹, QuotientGroup.eq.2 ?_⟩
-  have localIntegral : (j d)⁻¹ * j η.1 * ρ.atPlace l * k₁ * j d ∈ Kw n l := by
+  have localIntegral : (j d)⁻¹ * j η.val * ρ.atPlace l * k₁ * j d ∈ Kw n l := by
     simpa [hη, mul_assoc] using atSecond l hpl
   have equal : z = k₁ * j d * k₂ := hz'
   change ((ρ.atPlace l)⁻¹ * (j (jw β⁻¹) * j d))⁻¹ * z ∈ Kw n l
@@ -428,7 +429,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   Q} [NeZero N] (L : D.IsMarked Λ) (a : l ∈ Λ) (hW : W = (l.valuation D.E).valuationSubring)
   (T : TwistingData N W embValRing) (hp : ¬IsUnit (T.p : embValRing)) (e : T.p = p) (t : _ ≃ Subtype
   Q) (hS : ∀ σ, Q σ ↔ σ ∈ D.tops ∧ (inducedPlace σ = l ∨ inducedPlace σ = star l)) (hc : ∀ s x,
-  T.ι s x = ite (T.isEven s) (Φ (t s).1) ((Φ (t s)).comp conj) x) (hA : markExponent l = D.a * #{s
+  T.ι s x = ite (T.isEven s) (Φ (t s).val) ((Φ (t s)).comp conj) x) (hA : markExponent l = D.a * #{s
   | T.isEven s}) (big : HeckeSizes T.P T.o₀ N D.k D.a (D.ceilLogM p) ℓ x y z) s : HasType ↑T.p
   D.integralColumns s (L.markOperator ⟨l, a⟩) ((z + x * s + y) * Module.finrank ℂ D.Column) := by
   have q : D.X 0 ≃ Fin D.k := equivFinOfCardEq (by simp [↓card_X, n])
@@ -437,13 +438,12 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   let d := diagGL (if q · < D.ceilLogM p then ϖ else 1)
   let jw := (GeneralLinearGroup.map W.subtype).comp (reindexGL q.symm).toMonoidHom
   let j v := GeneralLinearGroup.map (n := D.X 0) (algebraMap D.E (@LocField D.E _ _ v))
-  have hM {v x} : j v x ∈ Kw .. ↔ x ∈ intGL _ (v.valuation D.E).valuationSubring.1 := by
+  have hM {v x} : j v x ∈ Kw .. ↔ x ∈ intGL _ (v.valuation D.E).valuationSubring.toSubring := by
     simp [mem_intGL, ← v_algebraMap_eq_valuation, -coe_units_inv]; rfl
   obtain ⟨rfl, _, ⟨ρ, hρ, hρ'⟩, hl, hv, hpl, hl', ⟨⟩⟩ := hW, T.finite_residueField,
     exists_reps_integralAbove (K := D.columnLevel 0) p, L.star_ne a,
     L.maxCompactAt_le_columnLevel a, L.p_mem a, L.valuation_p a, id big
-  have hP {β} : j l (d⁻¹ * jw β * d) ∈ Kw .. ↔ β ∈ P :=
-    parahoric_conj_local_iff q hl' β
+  have hP {β} : j l (d⁻¹ * jw β * d) ∈ Kw .. ↔ β ∈ P := parahoric_conj_local_iff q hl' β
   choose ψ hψ using fun {τ b} (h : ite (τ ∈ D.tops) D.a 0 = b) ↦ schur_one_row_eq_symPowMatrix (k :=
     D.κ τ) (a := b) q.symm (by simp [↓card_X, n]; omega) (by grind only [card_X, κ, n])
   have hj v γ : ((stdSpace ..).embFin γ).atPlace v =
@@ -454,7 +454,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     (Iio ⟨D.ceilLogM p, by omega⟩))).1 <;> simp [Units.ext_iff, j, d, Fin.lt_def, apply_ite,
       Equiv.finsetCongr]
   obtain ⟨_, r1, hKw⟩ := ofFinite (_ ⧸ P), (hρ' · ·), fun k : D.columnLevel 0 ↦
-    mem_Kf_iff.1 (IsLevel.le k.2)
+    mem_Kf_iff.1 (IsLevel.le k.property)
   let δ x β := ((ρ x).atPlace l)⁻¹ * (j l (jw β) * j l d)
   choose o γ u G using fun b : _ × _ ⧸ P ↦
     exists_eq_map_mul_rep_mul _ _ hρ (ρ b.1 * atSplit hl (δ b.1 b.2.out))
@@ -467,12 +467,13 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   choose g hg using fun b ↦ (@hw' ((jw b.2.out * d)⁻¹ * γ b)).1 (localAtMark b)
   have hγ b := eq_mul_of_inv_mul_eq (hg b).symm
   let ε : D.Column ≃ₗ[ℂ] _ := freeLevelEquiv _ _ 1 D.classAut_columnLevel_eq_bot hρ
-  let f := ε.symm.1.restrictScalars _ ∘ₗ ((Algebra.linearMap embValRing ℂ).compLeft _).compLeft _
+  let f := ε.symm.toLinearMap.restrictScalars _ ∘ₗ ((Algebra.linearMap embValRing ℂ).compLeft
+      _).compLeft _
   let c := embValRing.subtype
-  have hε F y : (f F).1.1 _ = c ∘ F y := congrFun (ε.4 _) y
-  have integralAway b (v : FinPlace D.E) (hpv : (p : 𝓞 D.E) ∈ v.1)
+  have hε F y : (f F).val.val _ = c ∘ F y := congrFun (ε.right_inv _) y
+  have integralAway b (v : FinPlace D.E) (hpv : (p : 𝓞 D.E) ∈ v.asIdeal)
       (hv₁ : v ≠ l) (hv₂ : star v ≠ l) :
-      j v (γ b).1 ∈ Kw (D.X 0) v := by
+      j v (γ b).val ∈ Kw (D.X 0) v := by
     have supported : (atSplit hl (δ b.1 b.2.out)).atPlace v = 1 :=
       Gf.mem_supportedOn.1 (show atSplit hl (δ b.1 b.2.out) ∈
         supportedOn (D.X 0) {l} from atSplit_mem_supportedOn hl (δ b.1 b.2.out)) v
@@ -481,13 +482,13 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     rw [← hj v (γ b), H b]
     simp only [map_mul, map_inv, supported, mul_one]
     exact mul_mem (mul_mem (r1 _ v hpv) (inv_mem (hKw (u b) v))) (inv_mem (r1 _ v hpv))
-  have integralOtherWeight b (τ : Subtype (¬Q ·)) (top : ↑τ ∈ D.tops) :
-      (γ b).1 ∈
-        intGL _ ((placeOfEmb (weightEmbedding ιₚ (τ.1 : D.Φ))).valuation D.E).valuationSubring.1 :=
+  have integralOtherWeight b (τ : Subtype (¬Q ·)) (top : ↑τ ∈ D.tops) : (γ b).val ∈
+        intGL _ ((placeOfEmb (weightEmbedding ιₚ (τ.val : D.Φ))).valuation
+            D.E).valuationSubring.toSubring :=
       by
-    let v := placeOfEmb (weightEmbedding ιₚ (τ.1 : D.Φ))
+    let v := placeOfEmb (weightEmbedding ιₚ (τ.val : D.Φ))
     have avoid (h : inducedPlace (↑τ : D.Φ) = l ∨ inducedPlace (↑τ : D.Φ) = star l) : False :=
-      τ.2 ((hS (↑τ)).2 ⟨top, h⟩)
+      τ.property ((hS (↑τ)).2 ⟨top, h⟩)
     have induced : v = star (inducedPlace (↑τ : D.Φ)) := by
       simp [v, placeOfEmb_comp_star, inducedPlace]
     apply hM.1
@@ -499,23 +500,23 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     (integralOtherWeight b τ h).elim (⟨.map
       (.restrict ((Φ τ).comp conj) _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2) ·, · ▸
       rfl⟩) else ⟨1, Matrix.ext (by simp [by simpa using hψ (ite_eq_right h) 0])⟩ :
-    ∃ m : GL _ _, schur (fun () ↦ D.κ τ) (fun _ ↦ (γ b).1.1.map (Φ τ ∘ conj)) =
-      schur _ fun _ ↦ m.1.map c)
+    ∃ m : GL _ _, schur (fun () ↦ D.κ τ) (fun _ ↦ (γ b).val.val.map (Φ τ ∘ conj)) =
+      schur _ fun _ ↦ m.val.map c)
   convert T.hasType_twisted_hecke hp big f o g⁻¹ ((weylRep _ 0).toHomUnits ∘ m) (.trans
     (.piEquivPiSubtypeProd Q _) (.prodCongr (t.piCongr fun s ↦ (ψ (ite_eq_left ((hS _).1 (t
-    s).2).1)).symm.trans (.piUnique _)).symm (.refl _))) ?_ (fun F ↦ eq_of_eq_on_class_reps hρ ?_) _
+    s).property).1)).symm.trans (.piUnique _)).symm (.refl _))) ?_ (fun F ↦
+    eq_of_eq_on_class_reps hρ ?_) _
   · refine le_antisymm (fun φ H ↦ ⟨fun c ↦ (⟨_, (weylGauge_le_one_iff _ (r1 c)).1
-      (by simpa using H.2 _) ·⟩), ε.3 φ⟩) fun | _, ⟨F, rfl⟩ => ⟨by simp, fun g ↦ ?_⟩
+      (by simpa using H.2 _) ·⟩), ε.left_inv φ⟩) fun | _, ⟨F, rfl⟩ => ⟨by simp, fun g ↦ ?_⟩
     choose c γ k _ using exists_eq_map_mul_rep_mul _ _ hρ g
     simp only [mul_one, LinearMap.coe_restrictScalars, Submodule.subtype_apply,
-      levelSpace_smoothFormRep_apply (f F).2, MonoidHom.one_apply, one_smul, mem_localLevel,
+      levelSpace_smoothFormRep_apply (f F).property, MonoidHom.one_apply, one_smul, mem_localLevel,
       Set.mem_ofPred_eq, implies_true, weylGauge_mul, ↓weylGauge_embFin, weylGauge_le_one_iff,
       Function.comp_apply, *]
-    exact fun i ↦ (F c i).2
+    exact fun i ↦ (F c i).property
   · simp [finrank_levelSpace_smoothFormRep D.classAut_columnLevel_eq_bot]
   · simp_intro b b' h
-    have coset : transposeGL (g b)⁻¹ * (transposeGL (g b')⁻¹)⁻¹ ∈ P :=
-      QuotientGroup.eq.1 h.2
+    have coset : transposeGL (g b)⁻¹ * (transposeGL (g b')⁻¹)⁻¹ ∈ P := QuotientGroup.eq.1 h.2
     have transpose (u : GL (Fin D.k) _) : invTransposeGL (jw (transposeGL u⁻¹)) = jw u := by
       ext i j
       rfl
@@ -525,12 +526,11 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       have inverse := (invTransposeGL_mem_intGL _).2 (hM.1 member)
       apply hM.2
       simpa only [map_mul, map_inv, diagonal, inv_inv, transpose] using inverse
-    have localImage (β : GL (Fin D.k) _) : j l (jw β) ∈ Kw (D.X 0) l :=
-      hw'.2 ⟨β, rfl⟩
-    have marked : j l ((γ b * (γ b')⁻¹).1) ∈ Kw (D.X 0) l := by
-      have product : (γ b * (γ b')⁻¹).1 =
+    have localImage (β : GL (Fin D.k) _) : j l (jw β) ∈ Kw (D.X 0) l := hw'.2 ⟨β, rfl⟩
+    have marked : j l ((γ b * (γ b')⁻¹).val) ∈ Kw (D.X 0) l := by
+      have product : (γ b * (γ b')⁻¹).val =
           jw b.2.out * (d * jw (g b * (g b')⁻¹) * d⁻¹) * jw b'.2.out⁻¹ := by
-        change (γ b).1 * (γ b').1⁻¹ = _
+        change (γ b).val * (γ b').val⁻¹ = _
         rw [hγ b, hγ b']
         simp only [map_mul, map_inv, _root_.mul_inv_rev, mul_assoc]
       simpa only [product, map_mul] using
@@ -541,7 +541,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       change ((ρ b.1)⁻¹ * (stdSpace ..).embFin (γ b * (γ b')⁻¹) * ρ b'.1 *
         transition).atPlace l ∈ _
       simp only [map_mul, map_inv, hj]
-      have mark : j l (γ b).1 * (j l (γ b').1)⁻¹ ∈ Kw (D.X 0) l := by
+      have mark : j l (γ b).val * (j l (γ b').val)⁻¹ ∈ Kw (D.X 0) l := by
         simpa only [Subgroup.coe_mul, InvMemClass.coe_inv, map_mul, map_inv] using marked
       exact mul_mem (mul_mem (mul_mem (inv_mem (r1 b.1 l hpl)) mark) (r1 b'.1 l hpl))
         (hKw transition l)
@@ -554,8 +554,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       simp only [Subgroup.coe_mul, InvMemClass.coe_inv, map_mul, map_inv, H b, H b',
         trivial, mul_one, h.1]
       group
-    have belonging : product ∈ D.columnLevel 0 :=
-      (mul_mem_cancel_right transition.2).1
+    have belonging : product ∈ D.columnLevel 0 := (mul_mem_cancel_right transition.property).1
         (hv ⟨(mem_Kf_iff_of_supportedOn support).2 (by simpa using integral), support⟩)
     obtain ⟨sameClass, samePart⟩ :=
       eq_and_eq_one_of_doubleCoset_rep hρ (fun η hη ↦ (map_eq_one_iff _ Fact.out).1 <|
@@ -572,13 +571,13 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     d jw hw' hD (hj l)
   change (p : ℂ) ^ markExponent l •
     ((heckeFun ((algFormRep D.κ (D.lastEntry 0)).comp (atSplit hl)) (Kw (D.X 0) l)
-      ((basicDoubleCoset (D.X 0) l (D.ceilLogM p)).indicator 1) (f F).1).1 (ρ x)) = _
+      ((basicDoubleCoset (D.X 0) l (D.ceilLogM p)).indicator 1) (f F).val).val (ρ x)) = _
   have invariant : ∀ (g : GL (D.X 0) (LocField l)) (k : Kw (D.X 0) l),
       (basicDoubleCoset (D.X 0) l (D.ceilLogM p)).indicator
           (1 : GL (D.X 0) (LocField l) → ℂ) (g * k) =
         (basicDoubleCoset (D.X 0) l (D.ceilLogM p)).indicator 1 g := by
     rw [basicDoubleCoset_eq hD]
-    exact fun g k ↦ ((isBiInvariant_doubleCoset (A := ℂ) (isOpen_Kw ..) (j l d)).2 g k k.2).1
+    exact fun g k ↦ ((isBiInvariant_doubleCoset (A := ℂ) (isOpen_Kw ..) (j l d)).2 g k k.property).1
   have support : ∀ b, (basicDoubleCoset (D.X 0) l (D.ceilLogM p)).indicator
       (1 : GL (D.X 0) (LocField l) → ℂ) (δ x (b : _ ⧸ P).out) = 1 := by
     intro b
@@ -586,21 +585,20 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     simpa only [δ, mul_one, mul_assoc] using mul_mul_mem_basicDoubleCoset hD
       (mul_mem (inv_mem (r1 x l hpl)) (hw'.2 ⟨b.out, rfl⟩)) (one_mem _)
   have enumeration := (heckeFun_eq_sum_pullback (J := P) invariant
-    ((mem_sphericalAt_iff hl).1 (levelSpace_anti hv (f F).2)) univ (δ x) covers
+    ((mem_sphericalAt_iff hl).1 (levelSpace_anti hv (f F).property)) univ (δ x) covers
     (by simp [δ, ← hP, mul_assoc]) (fun b hb ↦ (hb (Finset.mem_univ b)).elim)).2
   rw [enumeration]
-  change _ = (f _).1.1 (ρ x)
+  change _ = (f _).val.val (ρ x)
   rw [hε]
   ext i : 1
   simp only [support, one_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
     Function.comp_apply, Submodule.coe_sum, mul_sum, map_sum, map_mul]
   refine Finset.sum_congr rfl fun b _ ↦ ?_
-  change (p : ℂ) ^ markExponent l *
-    (f F).1.1 (ρ x * atSplit hl (δ x b.out)) i = _
+  change (p : ℂ) ^ markExponent l * (f F).val.val (ρ x * atSplit hl (δ x b.out)) i = _
   have translate : ρ x * atSplit hl (δ x b.out) =
       (stdSpace ..).embFin (γ (x, b)) * ρ (o (x, b)) * u (x, b) := G (x, b)
   rw [translate]
-  simp only [levelSpace_smoothFormRep_apply (f F).2, MonoidHom.one_apply, hε,
+  simp only [levelSpace_smoothFormRep_apply (f F).property, MonoidHom.one_apply, hε,
     stdSpace_weightRep_apply, weylRep, lastEntry, ↓reduceIte, zpow_ofNat, pow_zero,
     prod_const_one, one_smul, map_comp, map_comp_apply, MonoidHom.coe_mk, OneHom.coe_mk,
     val_map_apply, Matrix.map_map, Pi.smul_apply, mulVec, dotProduct, Function.comp_apply,
@@ -619,7 +617,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     diagonal_pow_depth, map_prod]
   simp_rw [letterRep_apply, ← kroneckerPi_mul, ← map_mul, ← prod_mul_distrib, kroneckerPi, of_apply,
     map_prod]
-  have matrix s := letterMatrix_of_unitary T e q s (Φ (t s).1) (hc s)
+  have matrix s := letterMatrix_of_unitary T e q s (Φ (t s).val) (hc s)
     (γ (x, b)) (g (x, b)) b.out (hγ (x, b))
   refine congr((∏ τ, $((hm ..).trans (schur_map .refl ..)) _ _) * ∏ s, $((hψ ..).trans
     (congrFun₂ ((congrArg _ (matrix s)).trans (symPowMatrix_map c _)) ..)))

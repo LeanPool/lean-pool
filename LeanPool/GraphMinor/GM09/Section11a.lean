@@ -850,8 +850,8 @@ theorem exists_transaction_of_core_transaction {S : Society α β}
     rcases Sym2.eq_iff.mp hlink.2.1.symm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact ⟨hu_p, hv_p, hJG, hJC⟩
     · exact ⟨hv_p, hu_p, hJG.symm, by rw [hJC, pair_comm]⟩
-  choose p_of J_of hp_of hJ_le hJ_spec using fun (e : E(C)) => hex_jump e.1 e.2
-  have hJ_disj : ∀ (e₁ e₂ : E(C)) {x₁ y₁ x₂ y₂ : α}, C.IsLink e₁.1 x₁ y₁ → C.IsLink e₂.1 x₂ y₂ →
+  choose p_of J_of hp_of hJ_le hJ_spec using fun (e : E(C)) => hex_jump e.val e.property
+  have hJ_disj : ∀ (e₁ e₂ : E(C)) {x₁ y₁ x₂ y₂ : α}, C.IsLink e₁.val x₁ y₁ → C.IsLink e₂.val x₂ y₂ →
       Disjoint ({x₁, y₁} : Set α) {x₂, y₂} → Disjoint V(J_of e₁) V(J_of e₂) := by
     intro e₁ e₂ x₁ y₁ x₂ y₂ hl₁ hl₂ hdisj_ends
     obtain ⟨hx₁_p, hy₁_p, _, hJ₁_C⟩ := hJ_spec e₁ x₁ y₁ hl₁
@@ -867,7 +867,7 @@ theorem exists_transaction_of_core_transaction {S : Society α β}
     have hz_ends₂ : z ∈ ({x₂, y₂} : Set α) := hJ₂_C ▸ ⟨hz₂, hzC⟩
     exact disjoint_left.mp hdisj_ends hz_ends₁ hz_ends₂
   have hlift_walk : ∀ {a b : α} (W : GraphWalk C a b), ∃ W_G : GraphWalk S.G a b, ∀ z ∈ W_G.support,
-          z ∈ {x | x ∈ W.support} ∪ ⋃ (e : E(C)) (_ : e.1 ∈ W.edges), V(J_of e) := by
+          z ∈ {x | x ∈ W.support} ∪ ⋃ (e : E(C)) (_ : e.val ∈ W.edges), V(J_of e) := by
     intro a b W; induction W with
     | @nil u hu =>
       refine ⟨.nil (vertexSet_consolidationCore_subset S D_set hu), fun z hz => ?_⟩
@@ -888,7 +888,8 @@ theorem exists_transaction_of_core_transaction {S : Society α β}
   rcases hQ_trans with ⟨A_f, B_f, hQ_disj, hfence, hQ_ends⟩
   have hex_P : ∀ Q : Graph α (Sym2 α), Q ∈ Q_set → ∃ P : Graph α β,
         (∃ a ∈ A_f, ∃ b ∈ B_f, CS.IsOmegaPathWithEnds Q a b ∧ S.IsOmegaPathWithEnds P a b) ∧
-        pathEnds S.G P = pathEnds C Q ∧ V(P) ⊆ V(Q) ∪ ⋃ (e : E(C)) (_ : e.1 ∈ E(Q)), V(J_of e) := by
+        pathEnds S.G P = pathEnds C Q ∧ V(P) ⊆ V(Q) ∪ ⋃ (e : E(C)) (_ : e.val ∈ E(Q)), V(J_of e) :=
+            by
     intro Q hQ_in; obtain ⟨a, haA, b, hbB, hQ_ab⟩ := hQ_ends Q hQ_in
     have hQ_path_C : IsGraphPathWithEnds C Q a b := hQ_ab.1; rcases hQ_ab.1 with ⟨hQC, W_Q, _, hVQ,
       hEQ⟩
@@ -901,33 +902,35 @@ theorem exists_transaction_of_core_transaction {S : Society α β}
     · left; rw [hVQ, mem_ofPred_eq, ← hs_C]; exact hz_supp
     · right; obtain ⟨e, heW, hzJ⟩ := mem_iUnion₂.mp hz_edges
       rw [he_C] at heW; exact mem_iUnion₂.mpr ⟨e, by rw [hEQ]; exact heW, hzJ⟩
-  choose g_map hg_ends hg_pattern hg_sub using fun (Q : Q_set) => hex_P Q.1 Q.2; let P_set : Set
+  choose g_map hg_ends hg_pattern hg_sub using fun (Q : Q_set) => hex_P Q.val Q.property; let P_set
+      : Set
     (Graph α β) := range g_map
   have hdisj_envelopes : ∀ (Q₁ Q₂ : Q_set), Q₁ ≠ Q₂ →
-      Disjoint (V(Q₁.1) ∪ ⋃ (e : E(C)) (_ : e.1 ∈ E(Q₁.1)), V(J_of e))
-        (V(Q₂.1) ∪ ⋃ (e : E(C)) (_ : e.1 ∈ E(Q₂.1)), V(J_of e)) := by
-    intro Q₁ Q₂ hne; have hVQ_disj : Disjoint V(Q₁.1) V(Q₂.1) := hQ_disj.2 Q₁.2 Q₂.2
+      Disjoint (V(Q₁.val) ∪ ⋃ (e : E(C)) (_ : e.val ∈ E(Q₁.val)), V(J_of e))
+        (V(Q₂.val) ∪ ⋃ (e : E(C)) (_ : e.val ∈ E(Q₂.val)), V(J_of e)) := by
+    intro Q₁ Q₂ hne; have hVQ_disj : Disjoint V(Q₁.val) V(Q₂.val) :=
+        hQ_disj.2 Q₁.property Q₂.property
       (Subtype.ext_iff.not.mp hne)
     obtain ⟨_, _, _, _, hQ₁_ab, _⟩ := hg_ends Q₁; obtain ⟨_, _, _, _, hQ₂_ab, _⟩ := hg_ends Q₂
-    have hQ₁C : Q₁.1 ≤ C := hQ₁_ab.1.le; have hQ₂C : Q₂.1 ≤ C := hQ₂_ab.1.le
+    have hQ₁C : Q₁.val ≤ C := hQ₁_ab.1.le; have hQ₂C : Q₂.val ≤ C := hQ₂_ab.1.le
     rw [disjoint_union_left, disjoint_union_right, disjoint_union_right]
     refine ⟨⟨hVQ_disj, disjoint_iUnion₂_right.mpr fun e₂ he₂ => ?_⟩,
       ⟨disjoint_iUnion₂_left.mpr fun e₁ he₁ => ?_,
         disjoint_iUnion₂_left.mpr fun e₁ he₁ => disjoint_iUnion₂_right.mpr fun e₂ he₂ => ?_⟩⟩
-    · obtain ⟨x₂, y₂, hxy₂⟩ := Q₂.1.exists_isLink_of_mem_edgeSet he₂
+    · obtain ⟨x₂, y₂, hxy₂⟩ := Q₂.val.exists_isLink_of_mem_edgeSet he₂
       obtain ⟨_, _, _, hJ₂_C⟩ := hJ_spec e₂ x₂ y₂ (hxy₂.mono hQ₂C)
       refine disjoint_left.mpr fun z hzQ₁ hzJ₂ => disjoint_left.mp hVQ_disj hzQ₁ ?_
       rcases (hJ₂_C ▸ ⟨hzJ₂, hQ₁C.vertexSet_mono hzQ₁⟩ : z ∈ ({x₂, y₂} : Set α)) with rfl | rfl
       · exact hxy₂.left_mem
       · exact hxy₂.right_mem
-    · obtain ⟨x₁, y₁, hxy₁⟩ := Q₁.1.exists_isLink_of_mem_edgeSet he₁
+    · obtain ⟨x₁, y₁, hxy₁⟩ := Q₁.val.exists_isLink_of_mem_edgeSet he₁
       obtain ⟨_, _, _, hJ₁_C⟩ := hJ_spec e₁ x₁ y₁ (hxy₁.mono hQ₁C)
       refine disjoint_left.mpr fun z hzJ₁ hzQ₂ => disjoint_left.mp hVQ_disj ?_ hzQ₂
       rcases (hJ₁_C ▸ ⟨hzJ₁, hQ₂C.vertexSet_mono hzQ₂⟩ : z ∈ ({x₁, y₁} : Set α)) with rfl | rfl
       · exact hxy₁.left_mem
       · exact hxy₁.right_mem
-    · obtain ⟨x₁, y₁, hxy₁⟩ := Q₁.1.exists_isLink_of_mem_edgeSet he₁
-      obtain ⟨x₂, y₂, hxy₂⟩ := Q₂.1.exists_isLink_of_mem_edgeSet he₂
+    · obtain ⟨x₁, y₁, hxy₁⟩ := Q₁.val.exists_isLink_of_mem_edgeSet he₁
+      obtain ⟨x₂, y₂, hxy₂⟩ := Q₂.val.exists_isLink_of_mem_edgeSet he₂
       exact hJ_disj e₁ e₂ (hxy₁.mono hQ₁C) (hxy₂.mono hQ₂C) (hVQ_disj.mono
           (by rintro z (rfl | rfl); exacts [hxy₁.left_mem, hxy₁.right_mem])
           (by rintro z (rfl | rfl); exacts [hxy₂.left_mem, hxy₂.right_mem]))
@@ -937,7 +940,7 @@ theorem exists_transaction_of_core_transaction {S : Society α β}
     exact (hdisj_envelopes Q₁ Q₂ (fun h => hne (congrArg g_map h))).mono (hg_sub Q₁) (hg_sub Q₂)
   · rintro P ⟨Q, rfl⟩; obtain ⟨a, haA, b, hbB, _, hP_ab⟩ := hg_ends Q; exact ⟨a, haA, b, hbB, hP_ab⟩
   · ext X; simp only [Society.transactionPattern, P_set, mem_image, mem_range, exists_exists_eq_and]
-    exact ⟨by rintro ⟨Q, rfl⟩; exact ⟨Q.1, Q.2, (hg_pattern Q).symm⟩,
+    exact ⟨by rintro ⟨Q, rfl⟩; exact ⟨Q.val, Q.property, (hg_pattern Q).symm⟩,
       by rintro ⟨Q, hQ, rfl⟩; exact ⟨⟨Q, hQ⟩, hg_pattern ⟨Q, hQ⟩⟩⟩
 
 /-- **Graph Minors IX, (11.10)** (page 73):
@@ -954,9 +957,9 @@ theorem theorem_11_10_proof (S : Society α β) (D_set : Set (Graph α β × Gra
   let CS := consolidationCoreSociety S D_set hD; let C := consolidationCore S D_set; constructor
   · rintro ⟨P_set, ⟨A_f, B_f, hP_disj, hfence, hP_ends⟩, rfl⟩
     have hex_Q : ∀ P : P_set, ∃ Q : Graph α (Sym2 α),
-          (∃ a ∈ A_f, ∃ b ∈ B_f, S.IsOmegaPathWithEnds P.1 a b ∧ CS.IsOmegaPathWithEnds Q a b) ∧
-          pathEnds C Q = pathEnds S.G P.1 ∧ V(Q) ⊆ V(P.1) := by
-      intro P; obtain ⟨a, haA, b, hbB, hP_ab⟩ := hP_ends P.1 P.2
+          (∃ a ∈ A_f, ∃ b ∈ B_f, S.IsOmegaPathWithEnds P.val a b ∧ CS.IsOmegaPathWithEnds Q a b) ∧
+          pathEnds C Q = pathEnds S.G P.val ∧ V(Q) ⊆ V(P.val) := by
+      intro P; obtain ⟨a, haA, b, hbB, hP_ab⟩ := hP_ends P.val P.property
       obtain ⟨Q, hQ, hVQ⟩ := exists_core_path_of_path hD hP_ab.1
         (hD.bar_subset_consolidationCore hP_ab.2.2.1) (hD.bar_subset_consolidationCore hP_ab.2.2.2)
       exact ⟨Q, ⟨a, haA, b, hbB, hP_ab, ⟨hQ, hP_ab.2⟩⟩, by rw [hQ.pathEnds_eq, hP_ab.1.pathEnds_eq],
@@ -966,13 +969,14 @@ theorem theorem_11_10_proof (S : Society α β) (D_set : Set (Graph α β × Gra
     refine ⟨Q_set, ⟨A_f, B_f, ⟨?_, ?_⟩, hfence, ?_⟩, ?_⟩
     · rintro Q ⟨P, rfl⟩; obtain ⟨a, _, b, _, _, hQ_ab⟩ := hf_ends P; exact ⟨a, b, hQ_ab⟩
     · rintro Q₁ ⟨P₁, rfl⟩ Q₂ ⟨P₂, rfl⟩ hne
-      exact (hP_disj.2 P₁.2 P₂.2 (fun h => hne (congrArg f_map (Subtype.ext h)))).mono (hf_sub P₁)
+      exact (hP_disj.2 P₁.property P₂.property (fun h => hne (congrArg f_map (Subtype.ext h)))).mono
+          (hf_sub P₁)
         (hf_sub P₂)
     · rintro Q ⟨P, rfl⟩; obtain ⟨a, haA, b, hbB, _, hQ_ab⟩ := hf_ends P; exact ⟨a, haA, b, hbB,
       hQ_ab⟩
     · ext X; simp only [Society.transactionPattern, Q_set, mem_image, mem_range,
       exists_exists_eq_and]
-      exact ⟨by rintro ⟨P, rfl⟩; exact ⟨P.1, P.2, (hf_pattern P).symm⟩,
+      exact ⟨by rintro ⟨P, rfl⟩; exact ⟨P.val, P.property, (hf_pattern P).symm⟩,
         by rintro ⟨P, hP, rfl⟩; exact ⟨⟨P, hP⟩, hf_pattern ⟨P, hP⟩⟩⟩
   · rintro ⟨Q_set, hQ_trans, rfl⟩; exact exists_transaction_of_core_transaction hD hQ_trans
 

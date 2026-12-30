@@ -39,7 +39,7 @@ private theorem interval_bound_of_modulus (s t : ℝ) (h : s ≤ t) (M δ ε : �
   refine ⟨M + (N : ℝ) * ε, ?_⟩
   intro f hf hmod u
   let d : ℝ := ((u : ℝ) - s) / N
-  have hd : 0 ≤ d := div_nonneg (sub_nonneg.mpr u.2.1) hNpos.le
+  have hd : 0 ≤ d := div_nonneg (sub_nonneg.mpr u.property.1) hNpos.le
   have hNd : (N : ℝ) * d = (u : ℝ) - s := by
     dsimp only [d]
     exact mul_div_cancel₀ _ (ne_of_gt hNpos)
@@ -47,7 +47,7 @@ private theorem interval_bound_of_modulus (s t : ℝ) (h : s ≤ t) (M δ ε : �
     apply (mul_le_mul_iff_right₀ hNpos).mp
     calc
       (N : ℝ) * d = (u : ℝ) - s := hNd
-      _ ≤ t - s := sub_le_sub_right u.2.2 s
+      _ ≤ t - s := sub_le_sub_right u.property.2 s
       _ ≤ (N : ℝ) * δ := hlength
   let p (i : ℕ) (hi : i ≤ N) : Icc s t :=
     ⟨s + (i : ℝ) * d, by
@@ -55,7 +55,7 @@ private theorem interval_bound_of_modulus (s t : ℝ) (h : s ≤ t) (M δ ε : �
       · exact le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg i) hd)
       · have hi' : (i : ℝ) ≤ N := Nat.cast_le.mpr hi
         have := mul_le_mul_of_nonneg_right hi' hd
-        linarith only [this, hNd, u.2.2]⟩
+        linarith only [this, hNd, u.property.2]⟩
   have hp0 : p 0 (Nat.zero_le N) = ⟨s, le_rfl, h⟩ := by
     apply Subtype.ext
     simp only [p, Nat.cast_zero, zero_mul, add_zero]
@@ -121,11 +121,11 @@ theorem isCompact_interval_modulus_set :
   have hbound (f : C(Icc s t, ℝ)) (hf : f ∈ K) (u : Icc s t) : |f u| ≤ B :=
     hB f hf.1 (fun u v huv => hmod f hf 0 u v huv) u
   -- The vanishing bounds at all scales give uniform equicontinuity.
-  have hequi : UniformEquicontinuous (fun f : K => (f.1 : Icc s t → ℝ)) := by
+  have hequi : UniformEquicontinuous (fun f : K => (f.val : Icc s t → ℝ)) := by
     rw [Metric.uniformEquicontinuous_iff]
     intro η hη
     obtain ⟨n, hn⟩ := (hε.eventually (gt_mem_nhds hη)).exists
-    exact ⟨δ n, hδ n, fun u v huv f => (hmod f.1 f.2 n u v huv.le).trans_lt hn⟩
+    exact ⟨δ n, hδ n, fun u v huv f => (hmod f.val f.property n u v huv.le).trans_lt hn⟩
   -- Transfer to bounded continuous functions and apply Arzelà–Ascoli.
   let A : Set (Icc s t →ᵇ ℝ) := BoundedContinuousFunction.toContinuousMap ⁻¹' K
   have hto : Continuous (BoundedContinuousFunction.toContinuousMap :
@@ -133,7 +133,7 @@ theorem isCompact_interval_modulus_set :
     (ContinuousMap.isometryEquivBoundedOfCompact (Icc s t) ℝ).symm.continuous
   have hAclosed : IsClosed A := hKclosed.preimage hto
   have hAequi : Equicontinuous ((↑) : A → Icc s t → ℝ) :=
-    hequi.equicontinuous.comp (fun f : A => (⟨f.1.toContinuousMap, f.2⟩ : K))
+    hequi.equicontinuous.comp (fun f : A => (⟨f.val.toContinuousMap, f.property⟩ : K))
   have hAcompact : IsCompact A :=
     BoundedContinuousFunction.arzela_ascoli₂ (Icc (-B) B) isCompact_Icc A hAclosed
       (fun f u hf => abs_le.mp (hbound f.toContinuousMap hf u)) hAequi

@@ -342,7 +342,7 @@ theorem KT3_integral_test_of_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
   obtain ⟨Cφ, hCφ⟩ := hφ.continuous.bounded_above_of_compact_support hφc
   have hCφ0 : 0 ≤ Cφ := (norm_nonneg _).trans (hCφ 0)
   have hφm : Measurable (fun y : Q => φ y) :=
-    (hφ.continuous.comp continuous_subtype_val).measurable
+    (hφ.continuous.comp continuous_subtypeVal).measurable
   have hφ0 : ∀ y : Q, y ∉ (Subtype.val ⁻¹' tsupport φ : Set Q) → φ y = 0 :=
     fun y hy => image_eq_zero_of_notMem_tsupport hy
   have hφB : ∀ y : Q, |φ y| ≤ Cφ := fun y => by
@@ -371,10 +371,10 @@ theorem KT3_integral_test_of_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
       Q.isOpen.measurableSet.diff hNA
     refine ⟨hμs, fun A hAQ hA hAp => ?_, Subtype.val '' N, Subtype.coe_image_subset _ _,
       hNA, hNpol, ?_⟩
-    · rw [Measure.map_apply measurable_subtype_coe hA]
-      refine hdiff _ (measurable_subtype_coe hA) ?_
+    · rw [Measure.map_apply measurable_subtypeVal hA]
+      refine hdiff _ (measurable_subtypeVal hA) ?_
       rwa [Set.image_preimage_eq_of_subset (fun x hx => ⟨⟨x, hAQ hx⟩, rfl⟩)]
-    · rw [Measure.map_apply measurable_subtype_coe hQN]
+    · rw [Measure.map_apply measurable_subtypeVal hQN]
       refine measure_mono_null (fun y hy => ?_) hNc
       intro hyN
       exact hy.2 ⟨y, hyN, rfl⟩
@@ -394,7 +394,7 @@ theorem KT3_integral_test_of_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
       ext x
       constructor
       · rintro ⟨y, hy, rfl⟩
-        exact ⟨y.2, hy⟩
+        exact ⟨y.property, hy⟩
       · rintro ⟨hxQ, hx⟩
         exact ⟨⟨x, hxQ⟩, hx, rfl⟩
     rw [e]
@@ -509,7 +509,7 @@ theorem KT3_core_of_cap {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
   have : IsLocallyFiniteMeasure μ := hlf
   obtain ⟨Cφ, hCφ⟩ := hφ.continuous.bounded_above_of_compact_support hφc
   have hφm : Measurable (fun y : Q => φ y) :=
-    (hφ.continuous.comp continuous_subtype_val).measurable
+    (hφ.continuous.comp continuous_subtypeVal).measurable
   have hφ0 : ∀ y : Q, y ∉ (Subtype.val ⁻¹' tsupport φ : Set Q) → φ y = 0 :=
     fun y hy => image_eq_zero_of_notMem_tsupport hy
   have hφB : ∀ y : Q, |φ y| ≤ Cφ := fun y => by
@@ -538,7 +538,7 @@ theorem KT3_core_of_cap {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
         cPlus * ∫ y : Q, φ y ∂μ := by
     rw [← integral_const_mul, ← integral_add hvμ (hφμ.const_mul cPlus)]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    have hyb : u y ≠ ⊥ := hbot y y.2
+    have hyb : u y ≠ ⊥ := hbot y y.property
     by_cases hyt : u y = ⊤
     · simp only [hyt, ↓reduceIte, min_eq_right (le_top : ((M + 1 : ℝ) : EReal) ≤ ⊤),
         EReal.toReal_coe, hcp, sub_self, zero_mul, zero_add]

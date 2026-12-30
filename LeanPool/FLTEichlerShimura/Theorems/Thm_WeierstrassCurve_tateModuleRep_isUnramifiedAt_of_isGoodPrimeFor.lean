@@ -92,7 +92,7 @@ abbrev Zq : Type := Localization.AtPrime (Ideal.span {(q : ℤ)})
 
 theorem primeCompl_isUnit (y : (Ideal.span {(q : ℤ)}).primeCompl) :
     IsUnit (algebraMap ℤ ℚ y) := by
-  have hy : (y : ℤ) ≠ 0 := fun h => y.2 (h ▸ (Ideal.span {(q : ℤ)}).zero_mem)
+  have hy : (y : ℤ) ≠ 0 := fun h => y.property (h ▸ (Ideal.span {(q : ℤ)}).zero_mem)
   simpa using IsUnit.mk0 ((y : ℤ) : ℚ) (by exact_mod_cast hy)
 
 scoped instance instAlgebraZqRat : Algebra (Zq q) ℚ :=
@@ -159,7 +159,7 @@ theorem hasGoodReduction_map (W : WeierstrassCurve ℤ) (hgood : ¬ (q : ℤ) �
   have hMin : IsMinimal (Zq q) E := by
     refine ⟨⟨by simpa using hInt, ?_⟩⟩
     intro C hC _
-    have hle := (valuation_Δ_aux (Zq q) (C • E)).2
+    have hle := (valuation_Δ_aux (Zq q) (C • E)).property
     have heq : ((valuation_Δ_aux (Zq q) ((1 : VariableChange ℚ) • E)) :
         WithZero (Multiplicative ℤ)) = 1 := by
       rw [one_smul, valuation_Δ_aux_eq_of_isIntegral (Zq q) E]

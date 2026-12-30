@@ -99,12 +99,12 @@ theorem add_misereGE_add_right [ClosedUnderAdd A] {k : G} (hk : A k) {g h : G}
 instance instAdd [ClosedUnderAdd A] : Add (MisereQuotient A) where
   add x y :=
     Quotient.liftOn₂ x y
-      (fun g h => mk ⟨(g : G) + (h : G), ClosedUnderAdd.has_add _ _ g.2 h.2⟩)
-      fun _ b a' _ hg hh => sound (add_misereEQ_add b.2 a'.2 hg hh)
+      (fun g h => mk ⟨(g : G) + (h : G), ClosedUnderAdd.has_add _ _ g.property h.property⟩)
+      fun _ b a' _ hg hh => sound (add_misereEQ_add b.property a'.property hg hh)
 
 @[simp]
 theorem mk_add_mk [ClosedUnderAdd A] (g h : {g : G // A g}) :
-    mk g + mk h = mk ⟨(g : G) + (h : G), ClosedUnderAdd.has_add _ _ g.2 h.2⟩ :=
+    mk g + mk h = mk ⟨(g : G) + (h : G), ClosedUnderAdd.has_add _ _ g.property h.property⟩ :=
   rfl
 
 instance instAddCommSemigroup [ClosedUnderAdd A] : AddCommSemigroup (MisereQuotient A) where
@@ -190,7 +190,7 @@ instance instIsOrderedAddMonoid [HasZero A] [ClosedUnderAdd A] :
     induction y using Quotient.inductionOn
     induction z using Quotient.inductionOn with | h z =>
     change MisereGE A (_ + _) (_ + _)
-    exact add_misereGE_add_right z.2 hxy
+    exact add_misereGE_add_right z.property hxy
 
 end Form.MisereQuotient
 

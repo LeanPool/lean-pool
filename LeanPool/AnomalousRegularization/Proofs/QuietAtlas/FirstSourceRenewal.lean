@@ -162,7 +162,7 @@ theorem diagMeanFluxCtx_germ (hΛ : 1 ≤ D.Λ) {b : ℝ} {j₀ Dm m : ℕ} {ρ 
       (fun x => diagMeanFluxCtx D b j₀ Dm m ρ Cc0 t ch z' n g x) := by
   have hF := CycleReference.ocCutoff_support_finite (α := D.α) (q := D.q) (Λ := D.Λ) (m := m)
     hΛ (t := t)
-  have hev := (Filter.eventually_all_finite hF).2 fun k hk => hterm k.1 k.2 hk
+  have hev := (Filter.eventually_all_finite hF).2 fun k hk => hterm k.val k.property hk
   filter_upwards [hev] with x hx
   unfold diagMeanFluxCtx
   refine finsum_congr fun k => finsum_congr fun hk => ?_
@@ -197,15 +197,15 @@ theorem quietSourcePhase :
     QuietSourcePhaseStatement (hr := hr) (D := D) (Dm := Dm) (b := b) (j₀ := j₀) := by
   intro G P Mtop U hΛ hζ hU hQC p ch t ht htp v u γ d I _ z z'
   have hq := hQC v u γ p ch t ht htp
-  obtain ⟨h1, -, h3, h4, -, -, -⟩ := ch.2
-  have hl : ch.1.WellSlotted := h3
-  have hctx : ch.1.ctxLevel = G.level := h1
-  have hslot : ch.1.slot = p.1 := h4
+  obtain ⟨h1, -, h3, h4, -, -, -⟩ := ch.property
+  have hl : ch.val.WellSlotted := h3
+  have hctx : ch.val.ctxLevel = G.level := h1
+  have hslot : ch.val.slot = p.val := h4
   -- no displacement on the history of an active child
   have hz : ∀ k, ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 → ∀ u r,
       u ∈ availInterval D Mtop (G.level + 1) k → r ∈ availInterval D Mtop (G.level + 1) k →
-      ∀ θ, D.relDisp G.level p.1 u r θ = 0 :=
-    fun k hkt u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.2 hu hr θ
+      ∀ θ, D.relDisp G.level p.val u r θ = 0 :=
+    fun k hkt u r hu hr θ => relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt p.property hu hr θ
   have hsk : ∀ k, D.slotAnchor (G.level + 1) k ∈ availInterval D Mtop (G.level + 1) k :=
     fun k => slotAnchor_mem_availInterval D Mtop (G.level + 1) k
   have htk : ∀ k, ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
@@ -213,10 +213,10 @@ theorem quietSourcePhase :
     fun k hkt => mem_availInterval_of_ocCutoff D hΛ hkt
   -- the same, for every recentered chain
   have hzc : ∀ (h : Vec 2) k, ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
-      (∀ θ, D.relDisp (ch.1.recenter D h).ctxLevel (ch.1.recenter D h).slot
-        (D.slotAnchor ((ch.1.recenter D h).ctxLevel + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp (ch.1.recenter D h).ctxLevel (ch.1.recenter D h).slot t
-        (D.slotAnchor ((ch.1.recenter D h).ctxLevel + 1) k) θ = 0) := by
+      (∀ θ, D.relDisp (ch.val.recenter D h).ctxLevel (ch.val.recenter D h).slot
+        (D.slotAnchor ((ch.val.recenter D h).ctxLevel + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp (ch.val.recenter D h).ctxLevel (ch.val.recenter D h).slot t
+        (D.slotAnchor ((ch.val.recenter D h).ctxLevel + 1) k) θ = 0) := by
     intro h k hkt
     rw [recenter_ctxLevel, recenter_slot, hctx, hslot]
     exact ⟨hz k hkt _ _ (hsk k) (htk k hkt), hz k hkt _ _ (htk k hkt) (hsk k)⟩
@@ -230,17 +230,17 @@ theorem quietSourcePhase :
     refine finsum_congr fun k => finsum_congr fun hk => ?_
     by_cases hkt : ocCutoff D.α D.q D.Λ (G.level + 1) k t = 0
     · rw [hkt, zero_smul, zero_smul]
-    have hK : (fun h => (childTransition D k t (ch.1.recenter D h)
+    have hK : (fun h => (childTransition D k t (ch.val.recenter D h)
           (z + (D.eps (G.level + 1 - 1))⁻¹ • h))⁻¹) =
-        (fun h => (childTransition D k t (ch.1.recenter D h)
+        (fun h => (childTransition D k t (ch.val.recenter D h)
           (z' + (D.eps (G.level + 1 - 1))⁻¹ • h))⁻¹) := by
       funext h
       obtain ⟨h0h, huh⟩ := hzc h k hkt
       unfold childTransition
-      rw [appendChild_famJac_phase D (ch.1.recenter D h) (recenter_wellSlotted D hl h) k t _ _
+      rw [appendChild_famJac_phase D (ch.val.recenter D h) (recenter_wellSlotted D hl h) k t _ _
         h0h huh]
-    have hB : (fun d I => fluxCoeff (fop k t (ch.1.appendChild D k t z)) d I 0) =
-        (fun d I => fluxCoeff (fop k t (ch.1.appendChild D k t z')) d I 0) := by
+    have hB : (fun d I => fluxCoeff (fop k t (ch.val.appendChild D k t z)) d I 0) =
+        (fun d I => fluxCoeff (fop k t (ch.val.appendChild D k t z')) d I 0) := by
       funext d' I'
       unfold fluxCoeff
       rw [(hq k hk.1 hkt 0 rfl z z' _).eq_of_nhds]
@@ -251,18 +251,20 @@ theorem quietSourcePhase :
     refine congrArg (HSMul.hSMul _) ?_
     unfold fluxCoeff
     refine congrArg (HSMul.hSMul _) ?_
-    have hshear : labelShear D (G.level + 1 - 1) ch.1.slot t = 0 := by
+    have hshear : labelShear D (G.level + 1 - 1) ch.val.slot t = 0 := by
       rw [Nat.add_sub_cancel, hslot]
-      exact labelShear_eq_zero_of_quiet D hΛ hζ p.2 (hU.1 ht)
+      exact labelShear_eq_zero_of_quiet D hΛ hζ p.property (hU.1 ht)
     have h0 : ∀ k, ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
-        (∀ θ, D.relDisp ch.1.ctxLevel ch.1.slot (D.slotAnchor (ch.1.ctxLevel + 1) k) t θ = 0) ∧
-        (∀ θ, D.relDisp ch.1.ctxLevel ch.1.slot t (D.slotAnchor (ch.1.ctxLevel + 1) k) θ = 0) := by
+        (∀ θ, D.relDisp ch.val.ctxLevel ch.val.slot (D.slotAnchor (ch.val.ctxLevel + 1) k) t θ
+          = 0) ∧
+        (∀ θ, D.relDisp ch.val.ctxLevel ch.val.slot t (D.slotAnchor (ch.val.ctxLevel + 1) k) θ
+          = 0) := by
       intro k hkt
       rw [hctx, hslot]
       exact ⟨hz k hkt _ _ (hsk k) (htk k hkt), hz k hkt _ _ (htk k hkt) (hsk k)⟩
     have hmean : ∀ n ∈ insert 2 (Set.Icc 3 (N + 1)), ∀ g : Vec 2 → ℝ,
-        (fun x => diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.1 z n g x) =ᶠ[𝓝 0]
-          (fun x => diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.1 z' n g x) := by
+        (fun x => diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.val z n g x) =ᶠ[𝓝 0]
+          (fun x => diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.val z' n g x) := by
       intro n hn g
       refine diagMeanFluxCtx_germ D hΛ g fun k hk hkt => ?_
       exact diagTerm_germ D hζ hl (h0 k hkt).1 (h0 k hkt).2
@@ -270,8 +272,8 @@ theorem quietSourcePhase :
     refine firstSourceFlux_phase D (contextStrain_of_labelShear_zero D hshear) (fun g => ?_) _
     have h2 := hmean 2 (Set.mem_insert _ _) g
     have hrest : ∀ᶠ x in 𝓝 (0 : Vec 2), ∀ n ∈ Finset.Icc 3 (N + 1),
-        diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.1 z n g x =
-          diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.1 z' n g x :=
+        diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.val z n g x =
+          diagMeanFluxCtx D b j₀ Dm (G.level + 1) ρ Cc0 t ch.val z' n g x :=
       (Finset.eventually_all _).2 fun n hn =>
         hmean n (Set.mem_insert_of_mem _ (by simpa using hn)) g
     filter_upwards [h2, hrest] with x hx2 hxn
@@ -377,11 +379,11 @@ theorem finsum_sched_eq_sum (hΛ : 1 ≤ D.Λ) {m : ℕ} {c : ℤ} {t : ℝ}
     (htc : t ∈ ocPulseWindow D.α D.q D.Λ m c) {E : Type*} [AddCommMonoid E] [Module ℝ E]
     (X : ℤ → E) :
     ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D m k c), ocCutoff D.α D.q D.Λ (m + 1) k t • X k =
-      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t • X k.1 := by
+      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t • X k.val := by
   classical
   have hP : ∀ k : {k : ℤ // Odd k}, k ∈ activeSlots D hΛ m t →
-      Odd k.1 ∧ IsScheduledIn D m k.1 c := fun k hk => by
-    refine ⟨k.2, t, ?_, htc⟩
+      Odd k.val ∧ IsScheduledIn D m k.val c := fun k hk => by
+    refine ⟨k.property, t, ?_, htc⟩
     simpa [activeSlots] using hk
   simp only [finsum_eq_if]
   rw [finsum_eq_sum_of_support_subset _ (s := (activeSlots D hΛ m t).map
@@ -404,10 +406,10 @@ theorem dim_transferAt (hΛ : 1 ≤ D.Λ) {m : ℕ} (hκ : D.kap m ≠ 0) {c : �
     (htc : t ∈ ocPulseWindow D.α D.q D.Λ m c) (lam : ℝ) (order : ℕ) (fop : FamFluxOp)
     (ch : RealChain) (z : Vec 2) (d : ℕ) (I : DerivativeWord2 (d - 1)) :
     (D.kap m * D.eps m ^ (d - 2)) • transferAt D (m + 1) c lam order fop t ch z d I =
-      lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
+      lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
         transportedCoeff
-          (fun h => (childTransition D k.1 t (ch.recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) order
-          (fun d I => fluxCoeff (fop k.1 t (ch.appendChild D k.1 t z)) d I 0) (d - 1) I 0 := by
+          (fun h => (childTransition D k.val t (ch.recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) order
+          (fun d I => fluxCoeff (fop k.val t (ch.appendChild D k.val t z)) d I 0) (d - 1) I 0 := by
   have hε : D.eps m ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
   unfold transferAt
   simp only [Nat.add_sub_cancel]
@@ -417,20 +419,21 @@ theorem dim_transferAt (hΛ : 1 ≤ D.Λ) {m : ℕ} (hκ : D.kap m ≠ 0) {c : �
 /-- **One active finer slot**: on a quiet history, the transported finer coefficients in the
 renewal description `q` are the Piola transport of those in the description `p`. -/
 theorem slot_piola {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) {k : ℤ} {t : ℝ} (Y z : Vec 2)
-    (hp0 : ∀ θ, D.relDisp m p.1 (D.slotAnchor (m + 1) k) t θ = 0)
-    (hp1 : ∀ θ, D.relDisp m p.1 t (D.slotAnchor (m + 1) k) θ = 0)
-    (hq0 : ∀ θ, D.relDisp m q.1 (D.slotAnchor (m + 1) k) t θ = 0)
-    (hq1 : ∀ θ, D.relDisp m q.1 t (D.slotAnchor (m + 1) k) θ = 0) (order : ℕ)
+    (hp0 : ∀ θ, D.relDisp m p.val (D.slotAnchor (m + 1) k) t θ = 0)
+    (hp1 : ∀ θ, D.relDisp m p.val t (D.slotAnchor (m + 1) k) θ = 0)
+    (hq0 : ∀ θ, D.relDisp m q.val (D.slotAnchor (m + 1) k) t θ = 0)
+    (hq1 : ∀ θ, D.relDisp m q.val t (D.slotAnchor (m + 1) k) θ = 0) (order : ℕ)
     (B : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2) (r : ℕ) (A : DerivativeWord2 r) :
     transportedCoeff (fun h => (childTransition D k t
-        (((nativeChain m q.1).recenter D Y).recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) order B r A 0 =
+        (((nativeChain m q.val).recenter D Y).recenter D h) (z +
+          (D.eps m)⁻¹ • h))⁻¹) order B r A 0 =
       transportedCoeff (chartInvJacobian (renewalTransition D m p q)) order
         (fun e J => transportedCoeff (fun h => (childTransition D k t
-          (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).recenter D h)
+          (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).recenter D h)
             (z + (D.eps m)⁻¹ • h))⁻¹) order B (e - 1) J 0) r A Y := by
   set sk := D.slotAnchor (m + 1) k
-  set sp := D.slotAnchor m p.1
-  set sq := D.slotAnchor m q.1
+  set sp := D.slotAnchor m p.val
+  set sq := D.slotAnchor m q.val
   set Υ := renewalTransition D m p q with hΥ
   have hΥf : Υ = fun y => D.flowOf (m - 1) sp y sq := rfl
   set Υi : Vec 2 → Vec 2 := fun y => D.flowOf (m - 1) sq y sp
@@ -465,11 +468,11 @@ theorem slot_piola {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) {k : ℤ} {t : ℝ} 
     rw [flowOf_group, hself]
   -- the two transfer Jacobians
   have hKq : (fun h => (childTransition D k t
-      (((nativeChain m q.1).recenter D Y).recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) =
+      (((nativeChain m q.val).recenter D Y).recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) =
       fun h => chartInvJacobian φq (0 + Y + h) :=
     funext fun h => childTransition_inv_native D hm (0 + Y + h) _ hq0 hq1
   have hKp : (fun h => (childTransition D k t
-      (((nativeChain m p.1).recenter D (Υ Y)).recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) =
+      (((nativeChain m p.val).recenter D (Υ Y)).recenter D h) (z + (D.eps m)⁻¹ • h))⁻¹) =
       fun h => chartInvJacobian φp (0 + Υ Y + h) :=
     funext fun h => childTransition_inv_native D hm (0 + Υ Y + h) _ hp0 hp1
   have hcomp : (fun h => chartInvJacobian φq (0 + Y + h)) =
@@ -510,7 +513,7 @@ theorem flux_native_transfer (hΛ : 1 ≤ D.Λ) {G : GenStage D hr Dm b j₀} (P
     (hsrc : P.source v u γ = .transfer lam order fop) (c : OddSlot) (X : Vec 2) (t : ℝ)
     (z : Vec 2) (d : ℕ) (I : DerivativeWord2 (d - 1)) (hd : 2 ≤ d) :
     G.fam.flux c (G.actual c) v u γ d I t ((D.eps (G.level - 1))⁻¹ • X) z =
-      transferAt D (G.level + 1) c.1 lam order fop t ((nativeChain G.level c.1).recenter D X)
+      transferAt D (G.level + 1) c.val lam order fop t ((nativeChain G.level c.val).recenter D X)
         z d I := by
   have hε : D.eps (G.level - 1) ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
   rw [P.represents c (G.actual c) v u γ d I t _ z hd, hsrc, hnat.2.2.1 c, smul_smul,
@@ -527,8 +530,8 @@ theorem quietReanchor_transfer_edge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
     {v u : CompIn G.comps} {γ : G.fam.Γ v u} {lam : ℝ} {order : ℕ} {fop : FamFluxOp}
     (hsrc : P.source v u γ = .transfer lam order fop)
     (p q : OddSlot) (hpq : p ≠ q) (t : ℝ) (ht : t ∈ U)
-    (htp : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1)
-    (htq : t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1) (Y z : Vec 2) (r : ℕ)
+    (htp : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val)
+    (htq : t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val) (Y z : Vec 2) (r : ℕ)
     (A : DerivativeWord2 r) :
     (D.kap G.level * D.eps G.level ^ (r - 1)) •
         G.fam.flux q (G.actual q) v u γ (r + 1) A t ((D.eps (G.level - 1))⁻¹ • Y) z =
@@ -560,13 +563,13 @@ theorem quietReanchor_transfer_edge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
   set Ty := activeSlots D hΛ m t
   set Υ := renewalTransition D m p q
   set Kc : OddSlot → Vec 2 → ℤ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ := fun c X k h =>
-    (childTransition D k t (((nativeChain m c.1).recenter D X).recenter D h)
+    (childTransition D k t (((nativeChain m c.val).recenter D X).recenter D h)
       (z + (D.eps m)⁻¹ • h))⁻¹
   set Bf : OddSlot → Vec 2 → ℤ → ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 := fun c X k d I =>
-    fluxCoeff (fop k t (((nativeChain m c.1).recenter D X).appendChild D k t z)) d I 0
+    fluxCoeff (fop k t (((nativeChain m c.val).recenter D X).appendChild D k t z)) d I 0
   set Sp : ∀ d : ℕ, DerivativeWord2 (d - 1) → Vec 2 := fun d I =>
-    ∑ k ∈ Ty, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-      transportedCoeff (Kc p (Υ Y) k.1) order (Bf p (Υ Y) k.1) (d - 1) I 0
+    ∑ k ∈ Ty, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+      transportedCoeff (Kc p (Υ Y) k.val) order (Bf p (Υ Y) k.val) (d - 1) I 0
   -- the dimensional arrays of the description `p`
   have hBp : ∀ d, 2 ≤ d → ∀ I : DerivativeWord2 (d - 1),
       G.fam.dimFlux (D.kap m) (D.eps m) (D.eps (m - 1)) p (G.actual p) v u γ d I t (Υ Y) z =
@@ -583,15 +586,15 @@ theorem quietReanchor_transfer_edge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
   have hSp_order : ∀ d, order < d → ∀ I : DerivativeWord2 (d - 1), Sp d I = 0 := by
     intro d hd I
     refine Finset.sum_eq_zero fun k _ => ?_
-    have : transportedCoeff (Kc p (Υ Y) k.1) order (Bf p (Υ Y) k.1) (d - 1) I 0 = 0 := by
+    have : transportedCoeff (Kc p (Υ Y) k.val) order (Bf p (Υ Y) k.val) (d - 1) I 0 = 0 := by
       funext a₀
       exact CycleComparison.Reconstruction.transportedCoeff_eq_zero_of_lt _ _ _ I 0 a₀ (by omega)
     rw [this, smul_zero]
   -- the left side
   have hL : (D.kap m * D.eps m ^ (r - 1)) •
       G.fam.flux q (G.actual q) v u γ (r + 1) A t ((D.eps (m - 1))⁻¹ • Y) z =
-      lam • ∑ k ∈ Ty, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-        transportedCoeff (Kc q Y k.1) order (Bf q Y k.1) r A 0 := by
+      lam • ∑ k ∈ Ty, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+        transportedCoeff (Kc q Y k.val) order (Bf q Y k.val) r A 0 := by
     rw [flux_native_transfer hΛ P hi hj hnat hsrc q Y t z (r + 1) A (by omega),
       show r - 1 = r + 1 - 2 by omega]
     exact dim_transferAt D hΛ hκ htq lam order fop _ z (r + 1) A
@@ -611,24 +614,24 @@ theorem quietReanchor_transfer_edge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
   refine Finset.sum_congr rfl fun k hk => ?_
   congr 1
   -- one active slot
-  have hkt : ocCutoff D.α D.q D.Λ (m + 1) k.1 t ≠ 0 := by simpa [Ty, activeSlots] using hk
-  have hsk : D.slotAnchor (m + 1) k.1 ∈ availInterval D Mtop (m + 1) k.1 :=
-    slotAnchor_mem_availInterval D Mtop (m + 1) k.1
-  have htk : t ∈ availInterval D Mtop (m + 1) k.1 := mem_availInterval_of_ocCutoff D hΛ hkt
-  have hz : ∀ c : OddSlot, (∀ θ, D.relDisp m c.1 (D.slotAnchor (m + 1) k.1) t θ = 0) ∧
-      (∀ θ, D.relDisp m c.1 t (D.slotAnchor (m + 1) k.1) θ = 0) := fun c =>
-    ⟨relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.2 hsk htk,
-      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.2 htk hsk⟩
-  have hB : Bf p (Υ Y) k.1 = Bf q Y k.1 := by
+  have hkt : ocCutoff D.α D.q D.Λ (m + 1) k.val t ≠ 0 := by simpa [Ty, activeSlots] using hk
+  have hsk : D.slotAnchor (m + 1) k.val ∈ availInterval D Mtop (m + 1) k.val :=
+    slotAnchor_mem_availInterval D Mtop (m + 1) k.val
+  have htk : t ∈ availInterval D Mtop (m + 1) k.val := mem_availInterval_of_ocCutoff D hΛ hkt
+  have hz : ∀ c : OddSlot, (∀ θ, D.relDisp m c.val (D.slotAnchor (m + 1) k.val) t θ = 0) ∧
+      (∀ θ, D.relDisp m c.val t (D.slotAnchor (m + 1) k.val) θ = 0) := fun c =>
+    ⟨relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.property hsk htk,
+      relDisp_eq_zero_of_historyQuiet D hΛ hζ hU ht hkt c.property htk hsk⟩
+  have hB : Bf p (Υ Y) k.val = Bf q Y k.val := by
     funext d I
-    have h2 := hQC2 v u γ p q hpq t ht htp htq k.1 k.2 hkt 0 (by rw [hsrc]; rfl) Y z
+    have h2 := hQC2 v u γ p q hpq t ht htp htq k.val k.property hkt 0 (by rw [hsrc]; rfl) Y z
       (fun Y' => ∏ j, (Y' - 0) (I j))
     rw [hsrc] at h2
     simp only [QuietSource.finer] at h2
     simp only [Bf, fluxCoeff]
     rw [h2.eq_of_nhds]
   rw [← hB]
-  exact slot_piola D hi p q Y z (hz p).1 (hz p).2 (hz q).1 (hz q).2 order (Bf p (Υ Y) k.1) r A
+  exact slot_piola D hi p q Y z (hz p).1 (hz p).2 (hz q).1 (hz q).2 order (Bf p (Υ Y) k.val) r A
 
 /-- **The Piola leaf for transfer presentations**: the transported identity of the renewal
 transitions for a presentation whose sources are all transfers (the clause `QuietPhaseBlind` is
@@ -639,8 +642,8 @@ theorem quietReanchorTransfer_of_allTransfer (hΛ : 1 ≤ D.Λ) (hζ : IsFastPro
     (hU : IsHistoryQuiet D Mtop G.level U) (hQC2 : QuietReanchors G P U)
     (hall : P.AllTransfer) :
     ∀ (p q : OddSlot), p ≠ q → ∀ t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level q.val →
       ∀ Y z : Vec 2, ∀ v u (γ : G.fam.Γ v u) r (A : DerivativeWord2 r),
         (D.kap G.level * D.eps G.level ^ (r - 1)) •
             G.fam.flux q (G.actual q) v u γ (r + 1) A t ((D.eps (G.level - 1))⁻¹ • Y) z =
@@ -684,8 +687,8 @@ theorem flowOf_self (k : ℕ) (s : ℝ) (x : Vec 2) : D.flowOf k s x s = x := by
 
 /-- **The centered maps of the two renewal descriptions.** -/
 theorem famMap_native_renewal {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2) (t : ℝ) :
-    ((nativeChain m q.1).recenter D Y).famMap D t =
-      ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).famMap D t ∘
+    ((nativeChain m q.val).recenter D Y).famMap D t =
+      ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).famMap D t ∘
         fun h => renewalTransition D m p q (Y + h) - renewalTransition D m p q Y := by
   funext h
   simp only [RealChain.famMap, geom_nativeChain_recenter D hm, zero_add, Function.comp_apply,
@@ -693,10 +696,10 @@ theorem famMap_native_renewal {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 
   rw [flowOf_group, flowOf_group]
 
 theorem famMapInv_native_renewal {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2) (t : ℝ) :
-    ((nativeChain m q.1).recenter D Y).famMapInv D t =
-      (fun h => D.flowOf (m - 1) (D.slotAnchor m q.1)
-          (renewalTransition D m p q Y + h) (D.slotAnchor m p.1) - Y) ∘
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).famMapInv D t := by
+    ((nativeChain m q.val).recenter D Y).famMapInv D t =
+      (fun h => D.flowOf (m - 1) (D.slotAnchor m q.val)
+          (renewalTransition D m p q Y + h) (D.slotAnchor m p.val) - Y) ∘
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).famMapInv D t := by
   funext w
   simp only [RealChain.famMapInv, geom_nativeChain_recenter D hm, zero_add, Function.comp_apply,
     add_sub_cancel, renewalTransition]
@@ -704,15 +707,15 @@ theorem famMapInv_native_renewal {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : V
 
 /-- **The strains of the two renewal descriptions agree.** -/
 theorem famStrain_native_renewal {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2) (t : ℝ) :
-    ((nativeChain m q.1).recenter D Y).famStrain D t =
-      ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).famStrain D t := by
+    ((nativeChain m q.val).recenter D Y).famStrain D t =
+      ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).famStrain D t := by
   simp only [RealChain.famStrain, RealChain.famJac, geom_nativeChain_recenter D hm, zero_add]
   rw [show D.flowOf (m - 1) = streamFlow (D.Φ (m - 1)) (D.hΦ (m - 1)) from rfl,
     StrainPhysical.famStrain_eq (D.hΦ (m - 1)), StrainPhysical.famStrain_eq (D.hΦ (m - 1))]
   congr 1
-  change D.flowOf (m - 1) t Y (D.slotAnchor m q.1) =
-    D.flowOf (m - 1) t (D.flowOf (m - 1) (D.slotAnchor m p.1) Y (D.slotAnchor m q.1))
-      (D.slotAnchor m p.1)
+  change D.flowOf (m - 1) t Y (D.slotAnchor m q.val) =
+    D.flowOf (m - 1) t (D.flowOf (m - 1) (D.slotAnchor m p.val) Y (D.slotAnchor m q.val))
+      (D.slotAnchor m p.val)
   rw [flowOf_group]
 
 /-- Recentering a recentered native chain adds the offsets. -/
@@ -725,9 +728,9 @@ theorem nativeChain_recenter_recenter (m : ℕ) (c : ℤ) (Y h : Vec 2) :
 description `p`. -/
 theorem renewal_famMapInv_point {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2) (t : ℝ)
     (x : Vec 2) :
-    renewalTransition D m p q (Y + ((nativeChain m q.1).recenter D Y).famMapInv D t x) =
+    renewalTransition D m p q (Y + ((nativeChain m q.val).recenter D Y).famMapInv D t x) =
       renewalTransition D m p q Y +
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).famMapInv D t x := by
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).famMapInv D t x := by
   rw [famMapInv_native_renewal D hm p q Y t]
   simp only [Function.comp_apply, add_sub_cancel]
   unfold renewalTransition
@@ -736,10 +739,11 @@ theorem renewal_famMapInv_point {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Ve
 /-- **The strains at the recentered points of the two descriptions agree.** -/
 theorem famStrain_native_renewal_point {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2) (t : ℝ)
     (x : Vec 2) :
-    (((nativeChain m q.1).recenter D Y).recenter D
-        (((nativeChain m q.1).recenter D Y).famMapInv D t x)).famStrain D t =
-      (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).recenter D
-        (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).famMapInv D t x)).famStrain
+    (((nativeChain m q.val).recenter D Y).recenter D
+        (((nativeChain m q.val).recenter D Y).famMapInv D t x)).famStrain D t =
+      (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).recenter D
+        (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).famMapInv D t
+          x)).famStrain
           D t := by
   rw [nativeChain_recenter_recenter, nativeChain_recenter_recenter,
     famStrain_native_renewal D hm p q _ t, renewal_famMapInv_point D hm p q Y t x]
@@ -766,40 +770,41 @@ theorem appendChild_native_geom {m : ℕ} (hm : 1 ≤ m) (c : ℤ) (Y : Vec 2) (
 displacement between the time and the finer anchor. -/
 theorem appendChild_native_renewal_famMap {m : ℕ} (hm : 1 ≤ m) (p q : OddSlot) (Y : Vec 2)
     (k : ℤ) (t : ℝ) (z : Vec 2)
-    (hp0 : ∀ θ, D.relDisp m p.1 (D.slotAnchor (m + 1) k) t θ = 0)
-    (hp1 : ∀ θ, D.relDisp m p.1 t (D.slotAnchor (m + 1) k) θ = 0)
-    (hq0 : ∀ θ, D.relDisp m q.1 (D.slotAnchor (m + 1) k) t θ = 0)
-    (hq1 : ∀ θ, D.relDisp m q.1 t (D.slotAnchor (m + 1) k) θ = 0) :
-    (((nativeChain m q.1).recenter D Y).appendChild D k t z).famMap D t =
-        (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t z).famMap
+    (hp0 : ∀ θ, D.relDisp m p.val (D.slotAnchor (m + 1) k) t θ = 0)
+    (hp1 : ∀ θ, D.relDisp m p.val t (D.slotAnchor (m + 1) k) θ = 0)
+    (hq0 : ∀ θ, D.relDisp m q.val (D.slotAnchor (m + 1) k) t θ = 0)
+    (hq1 : ∀ θ, D.relDisp m q.val t (D.slotAnchor (m + 1) k) θ = 0) :
+    (((nativeChain m q.val).recenter D Y).appendChild D k t z).famMap D t =
+        (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
+          z).famMap
           D t ∧
-      (((nativeChain m q.1).recenter D Y).appendChild D k t z).famMapInv D t =
-        (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+      (((nativeChain m q.val).recenter D Y).appendChild D k t z).famMapInv D t =
+        (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
           z).famMapInv
           D t := by
-  have gq := appendChild_native_geom D hm q.1 Y k t z hq0
-  have gp := appendChild_native_geom D hm p.1 (renewalTransition D m p q Y) k t z hp0
-  have h2 : ((((nativeChain m q.1).recenter D Y).appendChild D k t z).geom D).2 =
-      ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+  have gq := appendChild_native_geom D hm q.val Y k t z hq0
+  have gp := appendChild_native_geom D hm p.val (renewalTransition D m p q Y) k t z hp0
+  have h2 : ((((nativeChain m q.val).recenter D Y).appendChild D k t z).geom D).2 =
+      ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
         z).geom D).2 := by
     rw [gq, gp]
     simp only [OCData.childGeom, zero_add, add_zero, renewalTransition]
     rw [flowOf_group]
-  have h1 : ∀ y, ((((nativeChain m q.1).recenter D Y).appendChild D k t z).geom D).1 t y
-        ((((nativeChain m q.1).recenter D Y).appendChild D k t z).geom D).2.2 =
-      ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+  have h1 : ∀ y, ((((nativeChain m q.val).recenter D Y).appendChild D k t z).geom D).1 t y
+        ((((nativeChain m q.val).recenter D Y).appendChild D k t z).geom D).2.2 =
+      ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
         z).geom D).1 t y
-        ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+        ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
           z).geom D).2.2 := by
     intro y
     rw [gq, gp]
     simp only [OCData.childGeom, hq1, hp1, smul_zero, add_zero]
     rw [flowOf_group, flowOf_group]
-  have h1' : ∀ y, ((((nativeChain m q.1).recenter D Y).appendChild D k t z).geom D).1
-        ((((nativeChain m q.1).recenter D Y).appendChild D k t z).geom D).2.2 y t =
-      ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+  have h1' : ∀ y, ((((nativeChain m q.val).recenter D Y).appendChild D k t z).geom D).1
+        ((((nativeChain m q.val).recenter D Y).appendChild D k t z).geom D).2.2 y t =
+      ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
         z).geom D).1
-        ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t
+        ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t
           z).geom D).2.2 y t := by
     intro y
     rw [gq, gp]
@@ -854,8 +859,8 @@ theorem renewal_centered_differentiableAt (m : ℕ) (p q : OddSlot) (Y : Vec 2) 
     DifferentiableAt ℝ (fun h => renewalTransition D m p q (Y + h) - renewalTransition D m p q Y)
       0 := by
   unfold renewalTransition
-  have hd : Differentiable ℝ (fun y => D.flowOf (m - 1) (D.slotAnchor m p.1) y (D.slotAnchor m
-    q.1)) :=
+  have hd : Differentiable ℝ (fun y => D.flowOf (m - 1) (D.slotAnchor m p.val) y (D.slotAnchor m
+    q.val)) :=
     (flowOf_contDiff D (m - 1) _ _).differentiable (by simp)
   exact ((hd.comp ((differentiable_const Y).add differentiable_id)).sub
     (differentiable_const _)).differentiableAt
@@ -866,22 +871,22 @@ theorem renewal_centered_differentiableAt (m : ℕ) (p q : OddSlot) (Y : Vec 2) 
 theorem firstSourceFlux_native_renewal {b : ℝ} {j₀ Dm m : ℕ} {ρ : ℝ} {N pc : ℕ} {s₀ : ℝ}
     {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)} (hm : 1 ≤ m)
     (p q : OddSlot) (Y z : Vec 2) (t : ℝ)
-    (hSq : ∀ ch' w, contextStrain D m q.1 t ch' w = ch'.famStrain D t)
-    (hSp : ∀ ch' w, contextStrain D m p.1 t ch' w = ch'.famStrain D t)
+    (hSq : ∀ ch' w, contextStrain D m q.val t ch' w = ch'.famStrain D t)
+    (hSp : ∀ ch' w, contextStrain D m p.val t ch' w = ch'.famStrain D t)
     (hdiag : ∀ g, (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t
-        ((nativeChain m q.1).recenter D Y) z g x) =ᶠ[𝓝 0]
+        ((nativeChain m q.val).recenter D Y) z g x) =ᶠ[𝓝 0]
       (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t
-        ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z g x))
+        ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z g x))
     (f : Vec 2 → ℝ) :
-    firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t ((nativeChain m q.1).recenter D Y) z f 0 =
+    firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t ((nativeChain m q.val).recenter D Y) z f 0 =
       ((jacMatrix (fun h => renewalTransition D m p q (Y + h) - renewalTransition D m p q Y)
           0)⁻¹).mulVec
         (firstSourceFlux D b j₀ Dm (m + 1) ρ N pc s₀ Cc0 t
-          ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z
-          (f ∘ fun w => D.flowOf (m - 1) (D.slotAnchor m q.1) (renewalTransition D m p q Y + w)
-            (D.slotAnchor m p.1) - Y) 0) := by
-  have hslq : ((nativeChain m q.1).recenter D Y).slot = q.1 := rfl
-  have hslp : ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).slot = p.1 := rfl
+          ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z
+          (f ∘ fun w => D.flowOf (m - 1) (D.slotAnchor m q.val) (renewalTransition D m p q Y + w)
+            (D.slotAnchor m p.val) - Y) 0) := by
+  have hslq : ((nativeChain m q.val).recenter D Y).slot = q.val := rfl
+  have hslp : ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).slot = p.val := rfl
   unfold firstSourceFlux
   simp only [Nat.add_sub_cancel, hslq, hslp, hSq, hSp, famStrain_native_renewal_point D hm p q Y t]
   refine pullFlux_renewal (famMap_native_renewal D hm p q Y t) (famMapInv_native_renewal D hm p q Y
@@ -901,7 +906,7 @@ theorem finsum_sched_ite_eq_sum (hΛ : 1 ≤ D.Λ) {m : ℕ} {c : ℤ} {t : ℝ}
     ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D m k c),
         (if P k then ocCutoff D.α D.q D.Λ (m + 1) k t • X k else 0) =
       ∑ k ∈ activeSlots D hΛ m t,
-        ocCutoff D.α D.q D.Λ (m + 1) k.1 t • (if P k.1 then X k.1 else 0) := by
+        ocCutoff D.α D.q D.Λ (m + 1) k.val t • (if P k.val then X k.val else 0) := by
   have e : ∀ k, (if P k then ocCutoff D.α D.q D.Λ (m + 1) k t • X k else 0) =
       ocCutoff D.α D.q D.Λ (m + 1) k t • (if P k then X k else 0) := fun k => by
     split_ifs <;> simp
@@ -915,76 +920,81 @@ theorem diagMeanFluxCtx_native_renewal (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D
     (hb : 0 < b) {j₀ Dm m : ℕ} {ρ : ℝ}
     {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)} (hm : 1 ≤ m) (hj : j₀ ≤ m)
     (p q : OddSlot) (Y z : Vec 2) (t : ℝ)
-    (htp : t ∈ ocPulseWindow D.α D.q D.Λ m p.1) (htq : t ∈ ocPulseWindow D.α D.q D.Λ m q.1)
+    (htp : t ∈ ocPulseWindow D.α D.q D.Λ m p.val) (htq : t ∈ ocPulseWindow D.α D.q D.Λ m q.val)
     (hrel : ∀ k : ℤ, ocCutoff D.α D.q D.Λ (m + 1) k t ≠ 0 →
-      (∀ θ, D.relDisp m p.1 (D.slotAnchor (m + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp m p.1 t (D.slotAnchor (m + 1) k) θ = 0) ∧
-      (∀ θ, D.relDisp m q.1 (D.slotAnchor (m + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp m q.1 t (D.slotAnchor (m + 1) k) θ = 0))
+      (∀ θ, D.relDisp m p.val (D.slotAnchor (m + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp m p.val t (D.slotAnchor (m + 1) k) θ = 0) ∧
+      (∀ θ, D.relDisp m q.val (D.slotAnchor (m + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp m q.val t (D.slotAnchor (m + 1) k) θ = 0))
     (n : ℕ)
     (hL : ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ (m + 1) k t ≠ 0 → ∀ f,
       diagLabelFlux D Dm (m + 1) ρ Cc0 k
-          (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t z) n t f
+          (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k
+            t z) n t f
         =ᶠ[𝓝 0]
       diagLabelFlux D Dm (m + 1) ρ Cc0 k
-          (((nativeChain m q.1).recenter D Y).appendChild D k t z) n t f)
+          (((nativeChain m q.val).recenter D Y).appendChild D k t z) n t f)
     (g : Vec 2 → ℝ) :
-    (fun x => diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t ((nativeChain m q.1).recenter D Y) z n g x)
+    (fun x => diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t
+      ((nativeChain m q.val).recenter D Y) z n g x)
       =ᶠ[𝓝 0]
     (fun x => diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t
-      ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z n g x) := by
-  have hslq : ((nativeChain m q.1).recenter D Y).slot = q.1 := rfl
-  have hslp : ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).slot = p.1 := rfl
+      ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z n g x) := by
+  have hslq : ((nativeChain m q.val).recenter D Y).slot = q.val := rfl
+  have hslp : ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).slot = p.val := rfl
   unfold diagMeanFluxCtx
   simp only [Nat.add_sub_cancel, hslq, hslp, finsum_sched_ite_eq_sum D hΛ htq,
     finsum_sched_ite_eq_sum D hΛ htp]
   have hadm : ∀ (c : OddSlot) (X : Vec 2) (k : {k : ℤ // Odd k}),
-      ocCutoff D.α D.q D.Λ (m + 1) k.1 t ≠ 0 → t ∈ ocPulseWindow D.α D.q D.Λ m c.1 →
-      (∀ θ, D.relDisp m c.1 (D.slotAnchor (m + 1) k.1) t θ = 0) →
-      IsAdmissibleChain D b j₀ (m + 1) k.1 (((nativeChain m c.1).recenter D X).appendChild D k.1 t
+      ocCutoff D.α D.q D.Λ (m + 1) k.val t ≠ 0 → t ∈ ocPulseWindow D.α D.q D.Λ m c.val →
+      (∀ θ, D.relDisp m c.val (D.slotAnchor (m + 1) k.val) t θ = 0) →
+      IsAdmissibleChain D b j₀ (m + 1) k.val (((nativeChain m c.val).recenter D
+        X).appendChild D k.val t
         z) :=
     fun c X k hkt htc h0 => isAdmissibleChain_appendChild hb hΛ
-      (isAdmissibleChain_nativeChain_recenter hm hj c X) k.2 hkt htc z (by
-        change ∀ θ, D.relDisp (m - 1 + 0 + 1) c.1 (D.slotAnchor (m - 1 + 0 + 1 + 1) k.1) t θ = 0
+      (isAdmissibleChain_nativeChain_recenter hm hj c X) k.property hkt htc z (by
+        change ∀ θ, D.relDisp (m - 1 + 0 + 1) c.val (D.slotAnchor (m - 1 + 0 + 1 + 1) k.val) t θ = 0
         rw [Nat.add_zero, Nat.sub_add_cancel hm]
         exact h0)
   have hterm : ∀ k ∈ activeSlots D hΛ m t,
-      (fun x => if IsAdmissibleChain D b j₀ (m + 1) k.1
-          (((nativeChain m q.1).recenter D Y).appendChild D k.1 t z) then
-          pushFlux ((((nativeChain m q.1).recenter D Y).appendChild D k.1 t z).famMap D t)
-            ((((nativeChain m q.1).recenter D Y).appendChild D k.1 t z).famMapInv D t)
-            (diagLabelFlux D Dm (m + 1) ρ Cc0 k.1
-              (((nativeChain m q.1).recenter D Y).appendChild D k.1 t z) n t) g x else 0)
+      (fun x => if IsAdmissibleChain D b j₀ (m + 1) k.val
+          (((nativeChain m q.val).recenter D Y).appendChild D k.val t z) then
+          pushFlux ((((nativeChain m q.val).recenter D Y).appendChild D k.val t z).famMap D t)
+            ((((nativeChain m q.val).recenter D Y).appendChild D k.val t z).famMapInv D t)
+            (diagLabelFlux D Dm (m + 1) ρ Cc0 k.val
+              (((nativeChain m q.val).recenter D Y).appendChild D k.val t z) n t) g x else 0)
         =ᶠ[𝓝 0]
-      (fun x => if IsAdmissibleChain D b j₀ (m + 1) k.1
-          (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k.1 t z)
+      (fun x => if IsAdmissibleChain D b j₀ (m + 1) k.val
+          (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k.val t z)
             then
-          pushFlux ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D
-            k.1
+          pushFlux ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D
+            k.val
               t z).famMap D t)
-            ((((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k.1 t
+            ((((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k.val t
               z).famMapInv D t)
-            (diagLabelFlux D Dm (m + 1) ρ Cc0 k.1
-              (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k.1 t z)
+            (diagLabelFlux D Dm (m + 1) ρ Cc0 k.val
+              (((nativeChain m p.val).recenter D
+                (renewalTransition D m p q Y)).appendChild D k.val t z)
               n t) g x else 0) := by
     intro k hk
-    have hkt : ocCutoff D.α D.q D.Λ (m + 1) k.1 t ≠ 0 := by simpa [activeSlots] using hk
-    obtain ⟨hp0, hp1, hq0, hq1⟩ := hrel k.1 hkt
+    have hkt : ocCutoff D.α D.q D.Λ (m + 1) k.val t ≠ 0 := by simpa [activeSlots] using hk
+    obtain ⟨hp0, hp1, hq0, hq1⟩ := hrel k.val hkt
     simp only [ite_eq_left (hadm q Y k hkt htq hq0),
       ite_eq_left (hadm p (renewalTransition D m p q Y) k hkt htp hp0)]
-    obtain ⟨hmap, hinv⟩ := appendChild_native_renewal_famMap D hm p q Y k.1 t z hp0 hp1 hq0 hq1
+    obtain ⟨hmap, hinv⟩ := appendChild_native_renewal_famMap D hm p q Y k.val t z hp0 hp1 hq0 hq1
     rw [hmap, hinv]
     unfold pushFlux
-    set Ψ := (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k.1 t
+    set Ψ := (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k.val t
       z).famMap D t
-    set Ψi := (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k.1 t
+    set Ψi := (((nativeChain m p.val).recenter D
+      (renewalTransition D m p q Y)).appendChild D k.val t
       z).famMapInv D t with hΨi
     have htend : Tendsto Ψi (𝓝 0) (𝓝 0) := by
       have h0 : Ψi 0 = 0 := GenSem.famMapInv_zero hζ _ t
-      have hc := (GenSem.contDiff_famMapInv (D := D) (((nativeChain m p.1).recenter D
-        (renewalTransition D m p q Y)).appendChild D k.1 t z) t).continuous.tendsto 0
+      have hc := (GenSem.contDiff_famMapInv (D := D) (((nativeChain m p.val).recenter D
+        (renewalTransition D m p q Y)).appendChild D k.val t z) t).continuous.tendsto 0
       rwa [← hΨi, h0] at hc
-    have hg := ((hL k.1 k.2 hkt (g ∘ Ψ)).symm).comp_tendsto htend
+    have hg := ((hL k.val k.property hkt (g ∘ Ψ)).symm).comp_tendsto htend
     filter_upwards [hg] with x hx
     simp only [Function.comp_apply] at hx
     rw [hx]
@@ -997,32 +1007,33 @@ theorem diagFluxCtx_native_renewal (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hb : 0 < b) {j₀ Dm m : ℕ} {ρ : ℝ} {N : ℕ}
     {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)} (hm : 1 ≤ m) (hj : j₀ ≤ m)
     (p q : OddSlot) (Y z : Vec 2) (t : ℝ)
-    (htp : t ∈ ocPulseWindow D.α D.q D.Λ m p.1) (htq : t ∈ ocPulseWindow D.α D.q D.Λ m q.1)
+    (htp : t ∈ ocPulseWindow D.α D.q D.Λ m p.val) (htq : t ∈ ocPulseWindow D.α D.q D.Λ m q.val)
     (hrel : ∀ k : ℤ, ocCutoff D.α D.q D.Λ (m + 1) k t ≠ 0 →
-      (∀ θ, D.relDisp m p.1 (D.slotAnchor (m + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp m p.1 t (D.slotAnchor (m + 1) k) θ = 0) ∧
-      (∀ θ, D.relDisp m q.1 (D.slotAnchor (m + 1) k) t θ = 0) ∧
-      (∀ θ, D.relDisp m q.1 t (D.slotAnchor (m + 1) k) θ = 0))
+      (∀ θ, D.relDisp m p.val (D.slotAnchor (m + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp m p.val t (D.slotAnchor (m + 1) k) θ = 0) ∧
+      (∀ θ, D.relDisp m q.val (D.slotAnchor (m + 1) k) t θ = 0) ∧
+      (∀ θ, D.relDisp m q.val t (D.slotAnchor (m + 1) k) θ = 0))
     (hL : ∀ n ∈ insert 2 (Set.Icc 3 (N + 1)), ∀ k : ℤ, Odd k →
       ocCutoff D.α D.q D.Λ (m + 1) k t ≠ 0 → ∀ f,
       diagLabelFlux D Dm (m + 1) ρ Cc0 k
-          (((nativeChain m p.1).recenter D (renewalTransition D m p q Y)).appendChild D k t z) n t f
+          (((nativeChain m p.val).recenter D (renewalTransition D m p q Y)).appendChild D k t z)
+            n t f
         =ᶠ[𝓝 0]
       diagLabelFlux D Dm (m + 1) ρ Cc0 k
-          (((nativeChain m q.1).recenter D Y).appendChild D k t z) n t f)
+          (((nativeChain m q.val).recenter D Y).appendChild D k t z) n t f)
     (g : Vec 2 → ℝ) :
-    (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t ((nativeChain m q.1).recenter D Y) z g x)
+    (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t ((nativeChain m q.val).recenter D Y) z g x)
       =ᶠ[𝓝 0]
     (fun x => diagFluxCtx D b j₀ Dm (m + 1) ρ N Cc0 t
-      ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z g x) := by
+      ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z g x) := by
   have hn : ∀ n ∈ insert 2 (Set.Icc 3 (N + 1)), _ := fun n hn =>
     diagMeanFluxCtx_native_renewal D hΛ hζ hb (ρ := ρ) (Cc0 := Cc0) (Dm := Dm) hm hj p q Y z t
       htp htq hrel n (hL n hn) g
   have h2 := hn 2 (Set.mem_insert _ _)
   have hs : ∀ᶠ x in 𝓝 0, ∀ n ∈ Finset.Icc 3 (N + 1),
-      diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t ((nativeChain m q.1).recenter D Y) z n g x =
+      diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t ((nativeChain m q.val).recenter D Y) z n g x =
         diagMeanFluxCtx D b j₀ Dm (m + 1) ρ Cc0 t
-          ((nativeChain m p.1).recenter D (renewalTransition D m p q Y)) z n g x :=
+          ((nativeChain m p.val).recenter D (renewalTransition D m p q Y)) z n g x :=
     (Filter.eventually_all_finset _).2 fun n hnI =>
       hn n (Set.mem_insert_of_mem _ (by simpa using hnI))
   filter_upwards [h2, hs] with x hx2 hxs

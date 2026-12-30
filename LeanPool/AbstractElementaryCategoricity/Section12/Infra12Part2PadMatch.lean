@@ -48,15 +48,15 @@ theorem infra_12_2_pad_match (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     {α β : Type u} (a : α → (X.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier)
     (repX : (X.vertex Finset.univ).carrier → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrepX : ∀ x, Tm.E.realize (repX x) = pX.iso Finset.univ x)
-    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α →
+    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) ⊕ α →
       SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrep : ∀ o, Tm.E.realize (rep (Sum.inl o)) =
-      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
+      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)))
     (μ : Cardinal.{u}) {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar]
     (incl : d.Vertex Finset.univ ↪o Jstar)
     (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar) (κ : Cardinal.{u})
     (H : ∀ {γ : Type u} (occ : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier)), #γ ≤ κ → #((α ⊕ β) ⊕ γ) < μ →
+      (X.vertex s.val).carrier)), #γ ≤ κ → #((α ⊕ β) ⊕ γ) < μ →
       Tm.E.NatDiagAll SD
         (Sum.elim zStar (fun j => SupportTerm.along incl (rep (Sum.inl (occ j)))))
         (Sum.elim (fun i => repX (Sum.elim a v i))

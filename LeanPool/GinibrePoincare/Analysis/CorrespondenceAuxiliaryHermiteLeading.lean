@@ -79,7 +79,7 @@ theorem raw_leading_coefficient (ρ : ℝ) (p q : ℕ) :
       have h := congrArg (fun a : Fin 2 →₀ ℕ => a 0) he
       simp at h
       omega
-    exact ite_eq_right hne
+    exact ite_eq_right (Ne.symm hne)
   · simp
 
 /-- Exact leading coefficient of the paper's normalized complex Hermite

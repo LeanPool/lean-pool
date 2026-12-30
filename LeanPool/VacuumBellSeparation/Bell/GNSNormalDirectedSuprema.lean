@@ -100,7 +100,7 @@ theorem gns_real_diagonal_tendsto_on_cyclic_orbit (M : VonNeumannAlgebra H)
     (hp : ∀ T ∈ s, 0 ≤ T) {X : M.toStarSubalgebra} (hX : IsLUB s X)
     (a : M.toStarSubalgebra) :
     Tendsto (fun i : s => (inner ℂ (φ.gnsStarAlgHom a (gnsUnitVector φ))
-      (φ.gnsStarAlgHom i.1 (φ.gnsStarAlgHom a (gnsUnitVector φ)))).re) atTop
+      (φ.gnsStarAlgHom i.val (φ.gnsStarAlgHom a (gnsUnitVector φ)))).re) atTop
       (𝓝 (inner ℂ (φ.gnsStarAlgHom a (gnsUnitVector φ))
         (φ.gnsStarAlgHom X (φ.gnsStarAlgHom a (gnsUnitVector φ)))).re) := by
   simp only [gns_matrix_coefficient]
@@ -114,16 +114,16 @@ theorem gns_strong_tendsto_of_isLUB_positive (M : VonNeumannAlgebra H)
     {s : Set M.toStarSubalgebra} (hs : s.Nonempty) (hd : DirectedOn (· ≤ ·) s)
     (hp : ∀ T ∈ s, 0 ≤ T) {X : M.toStarSubalgebra} (hX : IsLUB s X)
     (x : φ.GNS) :
-    Tendsto (fun i : s => φ.gnsStarAlgHom i.1 x) atTop (𝓝 (φ.gnsStarAlgHom X x)) := by
+    Tendsto (fun i : s => φ.gnsStarAlgHom i.val x) atTop (𝓝 (φ.gnsStarAlgHom X x)) := by
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hd.isDirectedOrder
-  let A : s → φ.GNS →L[ℂ] φ.GNS := fun i => φ.gnsStarAlgHom i.1
+  let A : s → φ.GNS →L[ℂ] φ.GNS := fun i => φ.gnsStarAlgHom i.val
   let Y : φ.GNS →L[ℂ] φ.GNS := φ.gnsStarAlgHom X
   let orbit (a : M.toStarSubalgebra) : φ.GNS := φ.gnsStarAlgHom a (gnsUnitVector φ)
   exact strong_tendsto_of_monotone_of_dense_diagonal A Y orbit (gnsUnitVector_dense_orbit φ)
     (fun _ _ h => gnsStarAlgHom_monotone φ h)
-    (fun i => gnsStarAlgHom_nonneg φ (hp i.1 i.2))
-    (fun i => gnsStarAlgHom_monotone φ (hX.1 i.2))
+    (fun i => gnsStarAlgHom_nonneg φ (hp i.val i.property))
+    (fun i => gnsStarAlgHom_monotone φ (hX.1 i.property))
     (gns_real_diagonal_tendsto_on_cyclic_orbit M φ hn hs hd hp hX) x
 
 /-- Supremum preservation holds in the full bounded-operator order, not only
@@ -142,7 +142,7 @@ theorem gns_isLUB_image_positive (M : VonNeumannAlgebra H)
     exact Gaussian.operator_le_of_strong_tendsto
       (gns_strong_tendsto_of_isLUB_positive M φ hn hs hd hp hX)
       (fun _ => tendsto_const_nhds)
-      (Eventually.of_forall fun i : s => hY ⟨i.1, i.2, rfl⟩)
+      (Eventually.of_forall fun i : s => hY ⟨i.val, i.property, rfl⟩)
 
 /-- Every vector functional pulled back through this actual GNS representation
 is order-normal for arbitrary positive directed suprema. -/
@@ -152,7 +152,7 @@ theorem gns_vectorFunctional_isNormal (M : VonNeumannAlgebra H)
   intro s hs hd hp X hX
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hd.isDirectedOrder
-  have ht : Tendsto (fun i : s => (inner ℂ x (φ.gnsStarAlgHom i.1 x)).re) atTop
+  have ht : Tendsto (fun i : s => (inner ℂ x (φ.gnsStarAlgHom i.val x)).re) atTop
       (𝓝 (inner ℂ x (φ.gnsStarAlgHom X x)).re) :=
     Complex.continuous_re.continuousAt.tendsto.comp
       (tendsto_const_nhds.inner (gns_strong_tendsto_of_isLUB_positive M φ hn hs hd hp hX x))
@@ -162,7 +162,7 @@ theorem gns_vectorFunctional_isNormal (M : VonNeumannAlgebra H)
       (gnsStarAlgHom_monotone φ (hX.1 hY))).re_inner_nonneg_right x
     simpa [inner_sub_right, sub_nonneg] using h
   · intro r hr
-    exact le_of_tendsto ht (Eventually.of_forall fun i : s => hr ⟨i.1, i.2, rfl⟩)
+    exact le_of_tendsto ht (Eventually.of_forall fun i : s => hr ⟨i.val, i.property, rfl⟩)
 
 /-- GNS vector positive linear map obtained from `representationVectorPositiveLinearMap`. -/
 def gnsVectorPositiveLinearMap (M : VonNeumannAlgebra H)

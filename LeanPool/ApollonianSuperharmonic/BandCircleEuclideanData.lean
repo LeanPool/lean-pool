@@ -35,9 +35,9 @@ recursion.
 -/
 noncomputable def BandCircleEuclideanData (C : BandCircle) : EuclideanCircleData :=
 -- BODY
-  { center := (C.1.1.2 : Complex) / (C.1.1.1 : Real)
-    radius := 1 / (C.1.1.1 : Real)
-    radius_pos := one_div_pos.mpr (by exact_mod_cast C.2) }
+  { center := (C.val.val.2 : Complex) / (C.val.val.1 : Real)
+    radius := 1 / (C.val.val.1 : Real)
+    radius_pos := one_div_pos.mpr (by exact_mod_cast C.property) }
 
 end ApollonianSuperharmonic
 

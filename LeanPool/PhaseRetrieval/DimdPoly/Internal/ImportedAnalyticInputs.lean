@@ -95,20 +95,20 @@ def arcSet (I : CircleArc) : Set Circle :=
 
 /-- `carrierArc`: carrier Arc. -/
 noncomputable def carrierArc (N : Nat) (k : Fin N) : CircleArc where
-  left := (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ)
-  right := (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ)
+  left := (2 * Real.pi) * (k.val : ℝ) / (N : ℝ)
+  right := (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ)
   left_le_right := by
     have hN : 0 <= (N : ℝ) := by exact_mod_cast Nat.le_of_lt k.pos
     apply div_le_div_of_nonneg_right ?_ hN
     gcongr
-    exact_mod_cast Nat.le_succ k.1
+    exact_mod_cast Nat.le_succ k.val
   width_le_period := by
     have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast k.pos
     have hNge : (1 : ℝ) <= (N : ℝ) := by exact_mod_cast k.pos
     have hpi_nonneg : 0 <= (2 * Real.pi : ℝ) := by positivity
     have hwidth :
-        (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ) -
-          (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ) =
+        (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ) -
+          (2 * Real.pi) * (k.val : ℝ) / (N : ℝ) =
         (2 * Real.pi) / (N : ℝ) := by
       field_simp [ne_of_gt hNpos]
       norm_num
@@ -137,10 +137,10 @@ theorem carrierArc_right_le_period {N : Nat} (k : Fin N) :
     (carrierArc N k).right <= 2 * Real.pi := by
   unfold carrierArc
   have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast k.pos
-  have hle : ((k.1 + 1 : Nat) : ℝ) <= (N : ℝ) := by exact_mod_cast k.2
+  have hle : ((k.val + 1 : Nat) : ℝ) <= (N : ℝ) := by exact_mod_cast k.isLt
   have hT_nonneg : 0 <= (2 * Real.pi : ℝ) := by positivity
   calc
-    (2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ)
+    (2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ)
         <= (2 * Real.pi) * (N : ℝ) / (N : ℝ) := by
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hle hT_nonneg)
         (le_of_lt hNpos)
@@ -509,20 +509,20 @@ theorem circleChar_mk (n : Nat) (theta : ℝ) :
   simp only [circleChar, zeta, AddCircle.toCircle, ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero,
     Real.pi_ne_zero, or_self, not_false_eq_true, div_self, one_mul, Function.Periodic.lift_coe,
     Circle.coe_exp]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   ac_rfl
 
 theorem circleChar_eq_fourier_nat (n : Nat) (x : Circle) :
-    circleChar n x = fourier (n : Int) x := by
+    circleChar n x = AddCircle.fourier (n : Int) x := by
   induction n with
   | zero =>
       simp [circleChar]
   | succ n ih =>
       rw [circleChar_eq_zeta_pow, pow_succ]
-      change circleChar n x * zeta x = fourier ((n + 1 : Nat) : Int) x
+      change circleChar n x * zeta x = AddCircle.fourier ((n + 1 : Nat) : Int) x
       rw [ih]
-      simp only [fourier_apply, Nat.cast_add, Nat.cast_one]
+      simp only [AddCircle.fourier_apply, Nat.cast_add, Nat.cast_one]
       rw [show ((↑n + 1 : ℤ) • x : AddCircle (2 * Real.pi)) =
           (n : ℤ) • x + x by
         rw [add_zsmul, one_zsmul]]
@@ -530,7 +530,7 @@ theorem circleChar_eq_fourier_nat (n : Nat) (x : Circle) :
       rfl
 
 private theorem rotational_averaging_bound_complex (q : ℂ) :
-    ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+    ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
         ∂AddCircle.haarAddCircle ≥
       ‖q‖ ^ 2 / 8 := by
   by_cases hq : q = 0
@@ -543,12 +543,12 @@ private theorem rotational_averaging_bound_complex (q : ℂ) :
         abs_of_pos hr_pos]
       exact inv_mul_cancel₀ (ne_of_gt hr_pos)
     have h_rw : ∀ t : Circle,
-        (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2 =
-        (FockSPR.rho ((r : ℂ) * ((fourier (1 : ℤ) t : ℂ) * α))) ^ 2 := by
+        (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2 =
+        (FockSPR.rho ((r : ℂ) * ((AddCircle.fourier (1 : ℤ) t : ℂ) * α))) ^ 2 := by
       intro t
       congr 2
-      show (fourier (1 : ℤ) t : ℂ) * q =
-        ↑r * ((fourier (1 : ℤ) t : ℂ) * α)
+      show (AddCircle.fourier (1 : ℤ) t : ℂ) * q =
+        ↑r * ((AddCircle.fourier (1 : ℤ) t : ℂ) * α)
       simp only [α]
       have hr_ne' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hr_pos)
       field_simp
@@ -560,17 +560,17 @@ private theorem rotational_averaging_bound_complex (q : ℂ) :
           Metric.mem_sphere, dist_zero_right]
         exact hα_norm⟩
     rw [AddCircle.homeomorphCircle_apply] at hs
-    have hα_eq : (fourier (1 : ℤ) s : ℂ) = α := by
-      simp only [fourier_apply, one_zsmul]
+    have hα_eq : (AddCircle.fourier (1 : ℤ) s : ℂ) = α := by
+      simp only [AddCircle.fourier_apply, one_zsmul]
       exact congr_arg Subtype.val hs
     have h_shift : ∀ t : Circle,
-        (fourier (1 : ℤ) t : ℂ) * α = fourier (1 : ℤ) (t + s) := by
+        (AddCircle.fourier (1 : ℤ) t : ℂ) * α = AddCircle.fourier (1 : ℤ) (t + s) := by
       intro t
       rw [← hα_eq]
-      simp only [fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
+      simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
     simp_rw [h_shift]
     set F : Circle → ℝ :=
-      fun u => (FockSPR.rho ((r : ℂ) * fourier (1 : ℤ) u)) ^ 2
+      fun u => (FockSPR.rho ((r : ℂ) * AddCircle.fourier (1 : ℤ) u)) ^ 2
     change ∫ t, F (t + s) ∂AddCircle.haarAddCircle ≥ r ^ 2 / 8
     simp_rw [show ∀ t : Circle, t + s = s + t from fun t => add_comm t s]
     rw [MeasureTheory.integral_add_left_eq_self]
@@ -581,7 +581,7 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
     ∫ t in (carrierArc N k).left..(carrierArc N k).right,
         (FockSPR.rho (circleChar N (QuotientAddGroup.mk t : Circle) * q)) ^ 2 =
       (N : ℝ)⁻¹ * ((2 * Real.pi) *
-        ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+        ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
           ∂AddCircle.haarAddCircle) := by
   have hT_pos : (0 : ℝ) < 2 * Real.pi := by positivity
   have hT_ne : (2 * Real.pi : ℝ) ≠ 0 := ne_of_gt hT_pos
@@ -589,10 +589,10 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
   have hN_ne : (↑N : ℝ) ≠ 0 := ne_of_gt hN_pos
   have fourier_rescale : ∀ s : ℝ,
       circleChar N (QuotientAddGroup.mk (s / ↑N) : Circle) =
-      fourier (1 : ℤ) (QuotientAddGroup.mk s : Circle) := by
+      AddCircle.fourier (1 : ℤ) (QuotientAddGroup.mk s : Circle) := by
     intro s
     rw [circleChar_eq_fourier_nat]
-    simp only [fourier_coe_apply]
+    simp only [AddCircle.fourier_coe_apply]
     congr 1
     have hN_complex : (↑N : ℂ) ≠ 0 := by exact_mod_cast hN_ne
     have hT_complex : (↑(2 * Real.pi) : ℂ) ≠ 0 := by exact_mod_cast hT_ne
@@ -603,7 +603,7 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
   have h_eq_haar_int :
       ∫ t in (carrierArc N k).left..(carrierArc N k).right, g t =
         (↑N : ℝ)⁻¹ * ((2 * Real.pi) *
-          ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+          ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle) := by
     have key := intervalIntegral.integral_comp_mul_left
       (fun s => g (s / ↑N)) hN_ne
@@ -630,35 +630,35 @@ private theorem carrierArc_interval_rho_sq_eq_full_circle
         ∀ s ∈ Set.uIcc ((2 * Real.pi) * ↑k.val)
             ((2 * Real.pi) * (↑k.val + 1)),
           g (s / ↑N) =
-            (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2 := by
+            (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2 := by
       intro s _
       change (FockSPR.rho (circleChar N (↑(s / ↑N) : Circle) * q)) ^ 2 = _
       rw [fourier_rescale]
     rw [intervalIntegral.integral_congr h_congr]
     set g₁ : ℝ → ℝ := fun s =>
-      (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
+      (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
     have hg₁_periodic : Function.Periodic g₁ (2 * Real.pi) := by
       intro s
       change (FockSPR.rho
-          ((fourier (1 : ℤ) (↑(s + 2 * Real.pi) : Circle) : ℂ) * q)) ^ 2 =
-        (FockSPR.rho ((fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
+          ((AddCircle.fourier (1 : ℤ) (↑(s + 2 * Real.pi) : Circle) : ℂ) * q)) ^ 2 =
+        (FockSPR.rho ((AddCircle.fourier (1 : ℤ) (↑s : Circle) : ℂ) * q)) ^ 2
       simp only [QuotientAddGroup.mk_add_of_mem _
         (AddSubgroup.mem_zmultiples (2 * Real.pi))]
     rw [show (2 * Real.pi) * (↑k.val + 1) =
         (2 * Real.pi) * ↑k.val + (2 * Real.pi) by ring]
     rw [hg₁_periodic.intervalIntegral_add_eq ((2 * Real.pi) * ↑k.val) 0]
     have h_preimage := AddCircle.intervalIntegral_preimage (2 * Real.pi) 0
-      (fun t : Circle => (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
+      (fun t : Circle => (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
     have h_haar := @AddCircle.integral_haarAddCircle (2 * Real.pi) _ ℝ _ _
-      (fun t : Circle => (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
+      (fun t : Circle => (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2)
     calc ∫ x in (0 : ℝ)..(0 + 2 * Real.pi), g₁ x
-        = ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2 :=
+        = ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2 :=
           h_preimage
       _ = (2 * Real.pi) *
-          ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+          ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle := by
         rw [h_haar, smul_eq_mul]
-        set V := ∫ t : Circle, (FockSPR.rho ((fourier (1 : ℤ) t : ℂ) * q)) ^ 2
+        set V := ∫ t : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) t : ℂ) * q)) ^ 2
         rw [mul_comm (2 * Real.pi) ((2 * Real.pi)⁻¹ * V), mul_assoc,
           mul_comm V (2 * Real.pi), ← mul_assoc, inv_mul_cancel₀ hT_ne, one_mul]
   exact h_eq_haar_int
@@ -678,7 +678,7 @@ private theorem carrierArc_interval_rho_sq_lower
           field_simp [hN_ne]
     _ <= (N : ℝ)⁻¹ *
         ((2 * Real.pi) *
-          ∫ y : Circle, (FockSPR.rho ((fourier (1 : ℤ) y : ℂ) * q)) ^ 2
+          ∫ y : Circle, (FockSPR.rho ((AddCircle.fourier (1 : ℤ) y : ℂ) * q)) ^ 2
             ∂AddCircle.haarAddCircle) := by
       refine mul_le_mul_of_nonneg_left ?_ (le_of_lt (inv_pos.mpr hN_pos))
       exact mul_le_mul_of_nonneg_left (rotational_averaging_bound_complex q).le (by positivity)
@@ -745,21 +745,21 @@ theorem circleChar_carrierArc_arcParam {N : Nat} (k : Fin N) (t : ℝ) :
   have hNreal : (N : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt k.pos)
   have harg :
       Complex.I * (N : ℂ) *
-          ↑((2 * Real.pi) * (k.1 : ℝ) / (N : ℝ) +
-            t * ((2 * Real.pi) * ((k.1 + 1 : Nat) : ℝ) / (N : ℝ) -
-              (2 * Real.pi) * (k.1 : ℝ) / (N : ℝ))) =
-        Complex.I * (2 * Real.pi * (k.1 : ℝ)) +
+          ↑((2 * Real.pi) * (k.val : ℝ) / (N : ℝ) +
+            t * ((2 * Real.pi) * ((k.val + 1 : Nat) : ℝ) / (N : ℝ) -
+              (2 * Real.pi) * (k.val : ℝ) / (N : ℝ))) =
+        Complex.I * (2 * Real.pi * (k.val : ℝ)) +
           Complex.I * (2 * Real.pi * t) := by
     push_cast
     field_simp [hN, hNreal]
     ring
   rw [harg, Complex.exp_add]
-  have hint : Complex.exp (Complex.I * (2 * Real.pi * (k.1 : ℝ))) = 1 := by
-    rw [show Complex.I * (2 * Real.pi * (k.1 : ℝ)) =
-        (k.1 : ℂ) * (2 * Real.pi * Complex.I) by
+  have hint : Complex.exp (Complex.I * (2 * Real.pi * (k.val : ℝ))) = 1 := by
+    rw [show Complex.I * (2 * Real.pi * (k.val : ℝ)) =
+        (k.val : ℂ) * (2 * Real.pi * Complex.I) by
       push_cast
       ring]
-    exact Complex.exp_nat_mul_two_pi_mul_I k.1
+    exact Complex.exp_nat_mul_two_pi_mul_I k.val
   rw [hint, one_mul]
 
 theorem circleIntegral_union_finset
@@ -1056,7 +1056,7 @@ private theorem exists_schwartz_lpNorm_sub_le_realVec {d : Nat}
       (by norm_num : (2 : ENNReal) ≠ ⊤) (by norm_num : 1 ≤ (2 : ENNReal)) hf hε
   let s : SchwartzMap (RealVec d) ℂ := hg₁.toSchwartzMap hg₂
   have hs : MeasureTheory.MemLp (f - (s : RealVec d -> ℂ)) 2 μ :=
-    hf.sub (s.memLp 2 μ)
+    hf.sub (s.memLp 2 two_ne_zero μ)
   have hg₃' :
       MeasureTheory.eLpNorm (f - (s : RealVec d -> ℂ)) 2 μ ≤ ENNReal.ofReal ε := hg₃
   refine ⟨s, ?_⟩
@@ -1095,7 +1095,7 @@ private theorem schwartzApproxRealVec_lpNorm_le {d : Nat}
         (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) + 1 / ((n : ℝ) + 1) := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   have hs : MeasureTheory.MemLp (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ :=
-    (schwartzApproxRealVec hf n).memLp 2 μ
+    (schwartzApproxRealVec hf n).memLp 2 two_ne_zero μ
   calc
     MeasureTheory.lpNorm (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ
         = MeasureTheory.lpNorm (f - (f - (schwartzApproxRealVec hf n : RealVec d -> ℂ)))
@@ -1153,7 +1153,7 @@ private theorem schwartzApproxRealVec_tendsto_lpNorm {d : Nat}
             MeasureTheory.lpNorm f 2 μ| ≤ 1 / ((n : ℝ) + 1) := by
     intro n
     have hs : MeasureTheory.MemLp (schwartzApproxRealVec hf n : RealVec d -> ℂ) 2 μ :=
-      (schwartzApproxRealVec hf n).memLp 2 μ
+      (schwartzApproxRealVec hf n).memLp 2 two_ne_zero μ
     have h₁ :=
       schwartzApproxRealVec_lpNorm_le hf n
     have h₂ :
@@ -1198,14 +1198,15 @@ private theorem schwartzApproxRealVec_toLp_tendsto {d : Nat} (f : L2Real d) :
             ((schwartzApproxRealVec hf n : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ := by
     intro n
     let s : SchwartzMap (RealVec d) ℂ := schwartzApproxRealVec hf n
-    have hs : MeasureTheory.MemLp (s : RealVec d -> ℂ) 2 μ := s.memLp 2 μ
+    have hs : MeasureTheory.MemLp (s : RealVec d -> ℂ) 2 μ := s.memLp 2 two_ne_zero μ
     have hsub : MeasureTheory.MemLp ((s : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ :=
       hs.sub hf
     calc
       dist (s.toLp 2 μ) f
           = (edist (s.toLp 2 μ) f).toReal := by rw [MeasureTheory.Lp.dist_edist]
-      _ = (edist ((s.memLp 2 μ).toLp (s : RealVec d -> ℂ)) f).toReal := by rfl
-      _ = (edist ((s.memLp 2 μ).toLp (s : RealVec d -> ℂ)) (hf.toLp f)).toReal := by
+      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) f).toReal := by
+            rw [SchwartzMap.toLp_of_ne_zero s (p := 2) (μ := μ) two_ne_zero]
+      _ = (edist ((s.memLp 2 two_ne_zero μ).toLp (s : RealVec d -> ℂ)) (hf.toLp f)).toReal := by
             rw [MeasureTheory.Lp.toLp_coeFn]
       _ = (MeasureTheory.eLpNorm
             ((s : RealVec d -> ℂ) - (f : RealVec d -> ℂ)) 2 μ).toReal := by
@@ -1407,7 +1408,8 @@ private theorem stftRep_schwartz_eq_fourier_apply {d : Nat}
   have hf_ae :
       (f.toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) : RealVec d -> ℂ)
         =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure (RealVec d))] f :=
-    f.coeFn_toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
+    f.coeFn_toLp (p := 2) two_ne_zero
+      (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
   have hh_ae :
       (fun t : RealVec d =>
         (h.toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) : RealVec d -> ℂ)
@@ -1417,7 +1419,8 @@ private theorem stftRep_schwartz_eq_fourier_apply {d : Nat}
       (MeasureTheory.measurePreserving_sub_right
           (MeasureTheory.volume : MeasureTheory.Measure (RealVec d))
           x).quasiMeasurePreserving.ae_eq_comp
-        (h.coeFn_toLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
+        (h.coeFn_toLp (p := 2) two_ne_zero
+          (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
   filter_upwards [hf_ae, hh_ae] with t hft hht
   rw [hft, hht]
   simp only [Real.fourierChar_apply, Circle.smul_def, stftSliceSchwartz_apply,
@@ -1472,7 +1475,7 @@ private theorem integrable_norm_sq_schwartz_realVec {d : Nat}
     (MeasureTheory.memLp_two_iff_integrable_sq_norm
       (μ := (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
       (f := (f : RealVec d -> ℂ)) f.continuous.aestronglyMeasurable).mp
-      (f.memLp 2 (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
+      (f.memLp 2 two_ne_zero (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
 
 private theorem reflected_memLp_schwartz_realVec {d : Nat}
     (h : SchwartzMap (RealVec d) ℂ) :
@@ -1480,7 +1483,7 @@ private theorem reflected_memLp_schwartz_realVec {d : Nat}
       (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   simpa only [Function.comp_def, μ] using
-    (h.memLp 2 μ).comp_measurePreserving (Measure.measurePreserving_neg μ)
+    (h.memLp 2 two_ne_zero μ).comp_measurePreserving (Measure.measurePreserving_neg μ)
 
 private theorem integrable_norm_sq_translate_sub_schwartz_realVec {d : Nat}
     (h : SchwartzMap (RealVec d) ℂ) (t : RealVec d) :
@@ -1621,7 +1624,8 @@ private theorem ambiguityRep_schwartz_eq_integral {d : ℕ}
     ambiguityRep (f.toLp 2 volume) (g.toLp 2 volume) ξ = ∫ t : RealVec d,
       f (t + (1 / 2 : ℝ) • ξ.1) * star (g (t - (1 / 2 : ℝ) • ξ.1)) *
         modulationPhase ξ.2 t :=
-  ambiguityRep_eq_integral_of_ae_eq (f.coeFn_toLp 2 volume) (g.coeFn_toLp 2 volume) ξ
+  ambiguityRep_eq_integral_of_ae_eq (f.coeFn_toLp (p := 2) two_ne_zero volume)
+    (g.coeFn_toLp (p := 2) two_ne_zero volume) ξ
 
 private theorem integral_signal_autocorr_phase_schwartz_realVec {d : Nat}
     (f : SchwartzMap (RealVec d) ℂ) (x ω : RealVec d) :
@@ -1655,9 +1659,9 @@ private theorem signal_autocorr_integrable_schwartz_realVec {d : Nat}
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
   have hshift : MemLp (fun t : RealVec d => f (t + x)) 2 μ := by
     simpa only [Function.comp_def, μ] using
-      (f.memLp 2 μ).comp_measurePreserving
+      (f.memLp 2 two_ne_zero μ).comp_measurePreserving
         (MeasureTheory.measurePreserving_add_right μ x)
-  have hmul := (f.memLp 2 μ).star.integrable_mul hshift
+  have hmul := (f.memLp 2 two_ne_zero μ).star.integrable_mul hshift
   refine hmul.congr ?_
   filter_upwards with t
   simp only [Pi.mul_apply, Pi.star_apply]
@@ -1986,7 +1990,7 @@ private theorem modulation_eLpNorm_tendsto_zero {d : Nat} (f : L2Real d) (ω0 : 
         (p := (2 : ℝ≥0∞))
         (μ := (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)))
         (f := fun t : RealVec d => (2 : ℂ) * (f : RealVec d -> ℂ) t)
-        (by norm_num) (by norm_num) hmul_mem).ne
+        (by norm_num) (by norm_num) hmul_mem.eLpNorm_lt_top).ne
     · exact Filter.Eventually.of_forall fun t => by
         have hphase : Tendsto (fun ω : RealVec d => modulationPhase ω t) (𝓝 ω0)
             (𝓝 (modulationPhase ω0 t)) := by
@@ -2367,7 +2371,7 @@ private theorem integral_norm_sq_schwartz_eq_lpNorm_sq_realVec {d : Nat}
       MeasureTheory.lpNorm (f : RealVec d -> ℂ) 2
           (MeasureTheory.volume : MeasureTheory.Measure (RealVec d)) ^ 2 := by
   let μ : MeasureTheory.Measure (RealVec d) := MeasureTheory.volume
-  have hf : MeasureTheory.MemLp (f : RealVec d -> ℂ) 2 μ := f.memLp 2 μ
+  have hf : MeasureTheory.MemLp (f : RealVec d -> ℂ) 2 μ := f.memLp 2 two_ne_zero μ
   have hnorm :
       MeasureTheory.lpNorm (f : RealVec d -> ℂ) 2 μ =
         (∫ x : RealVec d, ‖f x‖ ^ (2 : ℝ) ∂μ) ^ (1 / (2 : ℝ)) := by
@@ -2654,7 +2658,8 @@ private theorem stftRep_sq_integrable {d : Nat} (h f : L2Real d) :
     ENNReal.ofReal_lt_top
   have hfin : MeasureTheory.eLpNorm (stftRep h f) 2 μP < ⊤ :=
     lt_of_le_of_lt (eLpNorm_stftRep_le h f) hfinite_rhs
-  have hmem : MeasureTheory.MemLp (stftRep h f) 2 μP := hfin
+  have hmem : MeasureTheory.MemLp (stftRep h f) 2 μP :=
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).mpr hfin
   exact (MeasureTheory.memLp_two_iff_integrable_sq_norm
     (stftRep_aestronglyMeasurable h f)).mp hmem
 

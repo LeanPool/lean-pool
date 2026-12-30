@@ -187,7 +187,7 @@ theorem sgDiv_wreath_subsingleton_base (A B : Type u) [Monoid A] [Monoid B]
     SgDiv A (WreathProduct A B B) := by
   -- Embed `A` as `a ↦ ⟨fun _ => a, 1⟩`, with the top subsemigroup mapped back by
   -- evaluating the decoration at the (unique) point `1`.
-  refine ⟨⊤, ⟨fun w => w.1.func 1, ?_⟩, ?_⟩
+  refine ⟨⊤, ⟨fun w => w.val.func 1, ?_⟩, ?_⟩
   · -- multiplicativity of the readout on the whole wreath:
     -- `(p * q).func 1 = p.func (q.base • 1) * q.func 1`, and `q.base • 1 = 1`
     -- since the base type is a subsingleton.
@@ -367,7 +367,7 @@ theorem sgDiv_wreath_decoration_mono (A A' B X : Type u) [Monoid A]
         rintro a b ha hb x
         rw [WreathProduct.mul_func]
         exact U'.mul_mem (ha _) (hb _) }
-  refine ⟨U, ⟨fun w => ⟨fun x => φ' ⟨w.1.func x, w.2 x⟩, w.1.base⟩, ?_⟩, ?_⟩
+  refine ⟨U, ⟨fun w => ⟨fun x => φ' ⟨w.val.func x, w.property x⟩, w.val.base⟩, ?_⟩, ?_⟩
   · rintro ⟨p, hp⟩ ⟨q, hq⟩
     apply WreathProduct.ext
     · funext x
@@ -376,7 +376,7 @@ theorem sgDiv_wreath_decoration_mono (A A' B X : Type u) [Monoid A]
     · rfl
   · intro w
     choose g hg using fun x => hφ' (w.func x)
-    refine ⟨⟨⟨fun x => (g x : A'), w.base⟩, fun x => (g x).2⟩, ?_⟩
+    refine ⟨⟨⟨fun x => (g x : A'), w.base⟩, fun x => (g x).property⟩, ?_⟩
     apply WreathProduct.ext
     · funext x
       change φ' ⟨(g x : A'), _⟩ = w.func x
@@ -402,7 +402,7 @@ theorem subsingleton_of_sgDiv_punit (A : Type u) [Monoid A]
 theorem sgDiv_wreath_of_subsingleton_decoration (A B X : Type u) [Monoid A]
     [Monoid B] [MulAction B X] [Subsingleton A] :
     SgDiv (WreathProduct A B X) B := by
-  refine ⟨⊤, ⟨fun b => ⟨fun _ => 1, b.1⟩, ?_⟩, ?_⟩
+  refine ⟨⊤, ⟨fun b => ⟨fun _ => 1, b.val⟩, ?_⟩, ?_⟩
   · rintro ⟨a, -⟩ ⟨b, -⟩
     apply WreathProduct.ext
     · funext x; exact Subsingleton.elim _ _

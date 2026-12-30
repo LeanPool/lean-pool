@@ -185,9 +185,7 @@ theorem entryReplaceCleanupTM_hoareTime_frame_internal
         initialWork matchedWork) := by
   intro inp work out hpre
   rcases hpre with ⟨hinp, hwork, hout⟩
-  subst inp
-  subst work
-  subst out
+  subst inp work out
   let readyWork := entryReplaceReadyWork tapes entry matchedWork
   have hencode := rewindEntryEncodeTM_hoareTime_frame tapes.encodeTapes
     (entry.1, newValue)
@@ -217,19 +215,14 @@ theorem entryReplaceCleanupTM_hoareTime_frame_internal
     parked_of_two_binary_suffixes tapes.entry.address tapes.replacement
       matchedWork encoded.work _ _ haddressSuffix hreplacementSuffix
       hencodedFrame hmatch.parked
+  have hreplacementCells' : (encoded.work tapes.replacement).cells =
+      (matchedWork tapes.replacement).cells := by simpa using! hreplacementCells
   have hreplacementContent :
       (encoded.work tapes.replacement).HasBinaryContent newValue.bits := by
-    have hcells : (encoded.work tapes.replacement).cells =
-        (matchedWork tapes.replacement).cells := by
-      simpa using! hreplacementCells
-    simpa only [Tape.HasBinaryContent, hcells] using!
+    simpa only [Tape.HasBinaryContent, hreplacementCells'] using!
       hreplacement.2.hasBinaryContent
-  have hreplacementStart :
-      (encoded.work tapes.replacement).cells 0 = Γ.start := by
-    have hcells : (encoded.work tapes.replacement).cells =
-        (matchedWork tapes.replacement).cells := by
-      simpa using! hreplacementCells
-    rw [hcells]
+  have hreplacementStart : (encoded.work tapes.replacement).cells 0 = Γ.start := by
+    rw [hreplacementCells']
     exact hreplacement.1
   have hreplacementHead' : (encoded.work tapes.replacement).head =
       newValue.bits.length + 1 := by
@@ -250,37 +243,30 @@ theorem entryReplaceCleanupTM_hoareTime_frame_internal
   have hreplacementRestored :
       rewound.work tapes.replacement = matchedWork tapes.replacement :=
     hrewoundReplacement.trans hmatchedReplacement.symm
+  have hrewoundAddress := hrewoundFrame tapes.entry.address
+    (Ne.symm (tapes.replacement_ne 1))
+  have haddressCells' : (rewound.work tapes.entry.address).cells =
+      (matchedWork tapes.entry.address).cells := by
+    rw [hrewoundAddress]
+    simpa using! haddressCells
+  have hrewoundFrame' (i : Fin n) (hia : i ≠ tapes.entry.address) :
+      rewound.work i = matchedWork i := by
+    by_cases hir : i = tapes.replacement
+    · subst i
+      exact hreplacementRestored
+    · exact (hrewoundFrame i hir).trans (hencodedFrame i hia hir)
   have hreadyWorkEq : rewound.work = readyWork := by
     apply entryReplaceReadyWork_eq tapes entry matchedWork rewound.work
-    · rw [hrewoundFrame tapes.entry.address
-        (Ne.symm (tapes.replacement_ne 1))]
-      simpa using! haddressCells
-    · rw [hrewoundFrame tapes.entry.address
-        (Ne.symm (tapes.replacement_ne 1))]
+    · exact haddressCells'
+    · rw [hrewoundAddress]
       simpa using! haddressHead
-    · intro i hia
-      by_cases hir : i = tapes.replacement
-      · subst i
-        exact hreplacementRestored
-      · exact (hrewoundFrame i hir).trans (hencodedFrame i hia hir)
+    · exact hrewoundFrame'
   have hmatchSelf : ReadableEntryMatch tapes.entry entry rest queryBits
       readyWork readyWork := by
     have hmatchReady := readableEntryMatch_rebase_after_address_emit tapes
       entry rest queryBits initialWork matchedWork rewound.work hmatch
-      (by
-        rw [hrewoundFrame tapes.entry.address
-          (Ne.symm (tapes.replacement_ne 1))]
-        simpa using! haddressSuffix)
-      (by
-        rw [hrewoundFrame tapes.entry.address
-          (Ne.symm (tapes.replacement_ne 1))]
-        simpa using! haddressCells)
-      (by
-        intro i hia
-        by_cases hir : i = tapes.replacement
-        · subst i
-          exact hreplacementRestored
-        · exact (hrewoundFrame i hir).trans (hencodedFrame i hia hir))
+      (by rw [hrewoundAddress]; simpa using! haddressSuffix)
+      haddressCells' hrewoundFrame'
     simpa [hreadyWorkEq] using! hmatchReady
   have hrewoundInputParked : TM.Parked rewound.input := by
     rw [hrewoundInput, hencodedInput]

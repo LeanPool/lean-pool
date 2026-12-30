@@ -97,7 +97,8 @@ private theorem covarianceComparison_periodise_convolution_lpNorm_le
     hconv_ae hf
   have hTmem : MemLp (spaceTimeConvolution (periodise ρ ε) f)
       (ENNReal.ofReal p) := by
-    exact memLp_iff.mpr (lt_of_le_of_lt hbound (by finiteness))
+    exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (zero_lt_one.trans hpq.lt))).mpr
+      (hbound.trans_lt (by finiteness))
   have hreal := ENNReal.toReal_mono (by finiteness) hbound
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hmass.le] at hreal
   rw [← covarianceComparison_lpNorm_eq_toReal_eLpNorm_uniform hpq.lt hTmem] at hreal
@@ -122,7 +123,8 @@ private theorem covarianceComparison_periodise_convolution_memLp_uniform
     (k := periodise ρ ε) (f := f) (p := p) (q := q) hpq
     (measurable_periodise ρ hρ) (integrable_periodise ρ hρ hε) hfmeas hmass
     hconv_ae hf
-  exact memLp_iff.mpr (lt_of_le_of_lt hbound (by finiteness))
+  exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (zero_lt_one.trans hpq.lt))).mpr
+    (hbound.trans_lt (by finiteness))
 
 private theorem covarianceComparison_R_mollified_memLp_uniform
     (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : IsMollifier ρ)

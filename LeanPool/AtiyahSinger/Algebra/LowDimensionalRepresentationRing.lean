@@ -145,7 +145,7 @@ theorem existsUnique_orthogonalLineRepresentation_decomposition
         change (((g.val * h.val).det : ℝ) : ℂ) = _
         rw [Matrix.det_mul, Complex.ofReal_mul] }
   have hdet : Continuous det :=
-    Complex.continuous_ofReal.comp continuous_subtype_val.matrix_det
+    Complex.continuous_ofReal.comp continuous_subtypeVal.matrix_det
   have htriv : finiteRepresentationClass (scalar 1 continuous_const 1) =
       (1 : RepresentationGrothendieckGroup G) := by
     apply finiteRepresentationClass_eq_of_isEquivalent
@@ -252,7 +252,7 @@ theorem existsUnique_orthogonalLineRepresentation_decomposition
     intro z
     change ∃ p : ℤ × ℤ, QuotientAddGroup.mk' (representationRelations G) z =
       p.1 • (1 : RepresentationGrothendieckGroup G) + p.2 • ξ
-    induction z using FreeAbelianGroup.induction_on with
+    induction z using FreeAddCommGroup.induction_on with
     | zero => exact ⟨(0, 0), by simp⟩
     | of ρ =>
       obtain ⟨m, n, h⟩ := hfinite ρ

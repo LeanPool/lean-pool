@@ -419,7 +419,7 @@ inside-square variant cannot dominate the fifth `pre.zero` term. -/
 def gradTailSq (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSample d) : ℝ :=
   (∑' k : {k : ℤ // m ≤ k},
     (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-      * Support.shellW1InfGradNorm m (omega.1 k.1)) ^ 2
+      * Support.shellW1InfGradNorm m (omega.val k.val)) ^ 2
 
 theorem gradTailSq_nonneg (M : ABKModel d) (m : ℤ) (omega : Cutoff.CutoffSample d) :
     0 ≤ gradTailSq M m omega :=

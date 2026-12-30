@@ -195,7 +195,7 @@ lemma BI.ab {A B : ℝ} {G G' : ℂ → ℂ} (H : BI A B G G') {a b : ℝ} (ha :
   have h5 : ENNReal.ofReal ((a * b) ^ 2) ≤ ENNReal.ofReal (b * a) :=
     by
     rw [ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_mul hb.le]
-    exact (pow_le_pow_left' h1 2).trans (h2.trans (mul_le_mul' h3 h4))
+    exact (pow_le_pow_left h1 2).trans (h2.trans (mul_le_mul' h3 h4))
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h5
   have : 0 < a * b := by positivity
   nlinarith

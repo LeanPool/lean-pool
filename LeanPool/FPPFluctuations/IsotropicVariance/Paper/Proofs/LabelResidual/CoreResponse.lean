@@ -55,7 +55,7 @@ theorem lintegral_coreResponse_pow_le_of_label_eq {Λ : X.LabelFamily} {b A ℓ 
   apply (lintegral_mono_ae ?_).trans (lintegral_profileError_pair_pow_le_of_measurePreserving (z :=
     z) hε h hi hold hnew)
   filter_upwards [heq] with ω hω
-  exact pow_le_pow_left' (coreResponse_le_profileError_pair hω) _
+  exact pow_le_pow_left (coreResponse_le_profileError_pair hω) _
 
 /-- A grid-cube pair inside a block core has positive response bounded by the core response. -/
 theorem ofReal_blockGain_div_le_coreResponse {b A ℓ : ℝ} {K L i : ℕ} {z j k : Fin m → ℤ}
@@ -76,7 +76,7 @@ theorem ofReal_blockGain_div_le_coreResponse {b A ℓ : ℝ} {K L i : ℕ} {z j 
     have hh : ENNReal.ofReal |(X.slabTime b (chainSlab (ℓ / K) 0 i) new u v -
         X.slabTime b (chainSlab (ℓ / K) 0 i) old u v) / Q K A (ℓ / K)| ≤
         coreResponse b K A ℓ L i z old new :=
-      le_iSup_of_le ⟨u, hj u.2⟩ (le_iSup_of_le ⟨v, hk v.2⟩ le_rfl)
+      le_iSup_of_le ⟨u, hj u.property⟩ (le_iSup_of_le ⟨v, hk v.property⟩ le_rfl)
     have hr := ENNReal.toReal_mono hfin hh
     rw [ENNReal.toReal_ofReal (abs_nonneg _)] at hr
     apply max_le _ (by positivity)

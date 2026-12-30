@@ -48,12 +48,12 @@ theorem tfast_pair {ν : ℕ → Measure (RingSpace d β)} {L t : ℝ} (hL : 0 <
   obtain ⟨u', hu't, hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.1 (hrc t')
   have hu'r : t < (u' : ℝ) := by rw [← ht'c]; exact_mod_cast hu't
   have hlt : ElboimSly.cycTfast ν L < ENNReal.ofReal (u' : ℝ) :=
-    lt_of_le_of_lt h ((ENNReal.ofReal_lt_ofReal_iff (by linarith [u'.2])).2 hu'r)
+    lt_of_le_of_lt h ((ENNReal.ofReal_lt_ofReal_iff (by linarith [u'.val_nonneg])).2 hu'r)
   unfold ElboimSly.cycTfast at hlt
   obtain ⟨t1, hlt1⟩ := iInf_lt_iff.1 hlt
   obtain ⟨hmem, hlt2⟩ := iInf_lt_iff.1 hlt1
   obtain ⟨ht1pos, s, hs1, hs2, hnorm⟩ := hmem
-  have ht1u : t1 < (u' : ℝ) := (ENNReal.ofReal_lt_ofReal_iff (by linarith [u'.2])).1 hlt2
+  have ht1u : t1 < (u' : ℝ) := (ENNReal.ofReal_lt_ofReal_iff (by linarith [u'.val_nonneg])).1 hlt2
   set s1 : ℝ := max s 0 with hs1def
   have hs1nn : 0 ≤ s1 := le_max_right _ _
   have hs1t1 : s1 ≤ t1 := max_le hs2 ht1pos.le

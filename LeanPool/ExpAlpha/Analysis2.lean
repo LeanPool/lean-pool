@@ -70,7 +70,7 @@ theorem EB.exp_T (T : ℕ → ℕ) (t : ℝ) (hT : ∀ H, 1 ≤ H → (T H : ℝ
     have := Real.add_one_le_exp (1 : ℝ)
     linarith) t T hT
   refine EB.mono h (fun H => (Real.exp_pos _).le) (fun H _ => le_of_eq ?_)
-  rw [← Real.exp_nat_mul, mul_one]
+  rw [← Real.exp_natCast_mul, mul_one]
 
 theorem EB.rpow {F : ℕ → ℝ} (hF : EB F) (hF1 : ∀ H, 1 ≤ H → 1 ≤ F H) (κ : ℝ) (hκ : 0 ≤ κ)
     (k : ℕ → ℝ) (hk : ∀ H, 1 ≤ H → k H ≤ κ) : EB (fun H => (F H) ^ (k H)) := by

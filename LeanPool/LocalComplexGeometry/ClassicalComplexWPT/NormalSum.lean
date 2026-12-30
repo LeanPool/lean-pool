@@ -50,7 +50,7 @@ lemma seriesTsum_apply (p : I → FormalMultilinearSeries 𝕜 E F) (n : ℕ)
     seriesTsum p n (fun _ ↦ y) = ∑' i, p i n (fun _ ↦ y) := by
   have hsum : Summable (fun i ↦ p i n) := Summable.of_norm hcoeff
   change (∑' i, p i n) (fun _ : Fin n ↦ y) = ∑' i, p i n (fun _ : Fin n ↦ y)
-  exact ContinuousMultilinearMap.tsum_eval hsum (fun _ : Fin n ↦ y)
+  exact tsum_apply hsum (fun _ : Fin n ↦ y)
 
 /--
 A common-radius normal-convergence criterion for summing an arbitrary family of
@@ -63,10 +63,10 @@ theorem hasFPowerSeriesOnBall_sumTsum
     HasFPowerSeriesOnBall (sumTsum p) (seriesTsum p) 0 r := by
   have hrad : (r : ℝ≥0∞) ≤ (seriesTsum p).radius := by
     apply (seriesTsum p).le_radius_of_summable
-    refine hmajor.of_nonneg_of_le (fun _ ↦ mul_nonneg (norm_nonneg _) (pow_nonneg r.2 _))
+    refine hmajor.of_nonneg_of_le (fun _ ↦ mul_nonneg (norm_nonneg _) (pow_nonneg r.val_nonneg _))
       (fun n ↦ ?_)
     exact mul_le_mul_of_nonneg_right (norm_seriesTsum_le p hcoeff n)
-      (pow_nonneg r.2 n)
+      (pow_nonneg r.val_nonneg n)
   refine ⟨hrad, by exact_mod_cast hr, ?_⟩
   intro y hy
   simp only [zero_add]

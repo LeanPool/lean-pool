@@ -120,7 +120,7 @@ theorem duhamel_principle (ha : PerSmooth a) {g : ParabolicSpace → ℝ} (hg : 
       rw [hF] at hsub
       convert hsub using 1
       rw [torusLap_sub]
-      simp only [ContinuousMap.sub_apply, hD2lap, ← hag (r, y)]
+      simp only [sub_apply, hD2lap, ← hag (r, y)]
       ring)
   have := key t ⟨ht, by linarith⟩
   exact sub_eq_zero.1 this

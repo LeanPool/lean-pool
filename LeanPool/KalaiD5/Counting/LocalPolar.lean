@@ -175,7 +175,7 @@ vector space. The intrinsic copy `Y = T ⁻¹' X` in `vectorSpan ℝ X` has the 
 `e(X) = e(Y) = v(Y°) ≥ 0` for `Y° = polar ((fun y ↦ y - c) '' Y)`. -/
 theorem facetSurplus_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     0 ≤ facetSurplus X := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     omega
   obtain ⟨T, hT, himage, hY, hfull⟩ := hX.exists_injective_fullDim_preimage hne

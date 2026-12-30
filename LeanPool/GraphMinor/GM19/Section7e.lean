@@ -39,7 +39,7 @@ variable {S Shat : Type} [TopologicalSpace S] [T2Space S] [TopologicalSpace Shat
 theorem isOArc_nonempty {T : Type} [TopologicalSpace T] {F : Set T} (hF : IsOArc F) : F.Nonempty
   := by
   obtain ⟨φ⟩ := hF
-  exact ⟨(φ 1).1, (φ 1).2⟩
+  exact ⟨(φ 1).val, (φ 1).property⟩
 
 namespace TangleDatum
 
@@ -353,7 +353,7 @@ theorem theorem_7_1_proof (D : TangleDatum cap χ) {z : Set Shat} (hz : z ∈ D.
     obtain ⟨ψ⟩ := id hO
     refine ⟨ψ, (hsc _ (by omega)).2 _ ?_⟩
     rintro _ ⟨x, rfl⟩
-    exact hUL (ψ x).2
+    exact hUL (ψ x).property
   obtain ⟨Δ₁, hΔ₁L, hd₁, hb₁⟩ := GM11.theorem_7_2_proof hT hO hUL hnull
   have hb₁' : discBd Δ₁ = C.U := by
     rw [← IsClosedDisc.frontier_eq_discBd hT hd₁, ← subBd_eq_frontier, hb₁]

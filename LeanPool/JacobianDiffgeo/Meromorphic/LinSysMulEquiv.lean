@@ -52,21 +52,21 @@ noncomputable def linSysMulEquiv [ConnectedSpace X] {φ : ℳ X} (hφ : φ ≠ 0
     apply (zero_ne_one (α := ℳ X))
     rw [← hφφinv, h, mul_zero]
   refine LinearEquiv.ofLinearMap
-    { toFun := fun ψ => ⟨φ * ψ.1, mul_mem_linSys_sub_divisor hφ ψ.2⟩
-      map_add' := fun ψ1 ψ2 => Subtype.ext (mul_add φ ψ1.1 ψ2.1)
-      map_smul' := fun c ψ => Subtype.ext (mul_smul_comm c φ ψ.1) }
-    { toFun := fun χ => ⟨φ⁻¹ * χ.1, by
-        have hmem := mul_mem_linSys_sub_divisor hφinv χ.2
+    { toFun := fun ψ => ⟨φ * ψ.val, mul_mem_linSys_sub_divisor hφ ψ.property⟩
+      map_add' := fun ψ1 ψ2 => Subtype.ext (mul_add φ ψ1.val ψ2.val)
+      map_smul' := fun c ψ => Subtype.ext (mul_smul_comm c φ ψ.val) }
+    { toFun := fun χ => ⟨φ⁻¹ * χ.val, by
+        have hmem := mul_mem_linSys_sub_divisor hφinv χ.property
         rwa [divisor_inv, hDeq] at hmem⟩
-      map_add' := fun χ1 χ2 => Subtype.ext (mul_add φ⁻¹ χ1.1 χ2.1)
-      map_smul' := fun c χ => Subtype.ext (mul_smul_comm c φ⁻¹ χ.1) } ?_ ?_
+      map_add' := fun χ1 χ2 => Subtype.ext (mul_add φ⁻¹ χ1.val χ2.val)
+      map_smul' := fun c χ => Subtype.ext (mul_smul_comm c φ⁻¹ χ.val) } ?_ ?_
   · apply LinearMap.ext; intro χ
     apply Subtype.ext
-    change φ * (φ⁻¹ * χ.1) = χ.1
+    change φ * (φ⁻¹ * χ.val) = χ.val
     rw [← mul_assoc, hφφinv, one_mul]
   · apply LinearMap.ext; intro ψ
     apply Subtype.ext
-    change φ⁻¹ * (φ * ψ.1) = ψ.1
+    change φ⁻¹ * (φ * ψ.val) = ψ.val
     rw [← mul_assoc, hφinvφ, one_mul]
 
 end RS

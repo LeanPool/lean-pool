@@ -515,7 +515,7 @@ theorem first_root_free_free :
       linarith
     have hy : (4.73 : ℝ) ≤ 3 * π / 2 + 1 / 50 := by linarith
     have h4 : exp 1 ^ 4 * exp 0.73 = exp 4.73 := by
-      rw [← exp_nat_mul, ← exp_add]; norm_num
+      rw [← exp_natCast_mul, ← exp_add]; norm_num
     have hq := quadratic_le_exp_of_nonneg (show (0 : ℝ) ≤ 0.73 by norm_num)
     have hpow : (2.7182818283 : ℝ) ^ 4 ≤ exp 1 ^ 4 :=
       pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 4
@@ -630,7 +630,7 @@ theorem germain_geom_form (n : ℕ) (l ω : ℝ) (hl : (n : ℝ) * l = 1) :
         (1 - exp (2 * ((1 - l) * ω))) * (exp (2 * (l * ω)) - 1) * sin ω) := by
   have hgeom := geom_sum_mul (exp (2 * (l * ω))) n
   have hpow : exp (2 * (l * ω)) ^ n = exp (2 * ω) := by
-    rw [← exp_nat_mul]; congr 1; linear_combination (2 * ω) * hl
+    rw [← exp_natCast_mul]; congr 1; linear_combination (2 * ω) * hl
   rw [hpow] at hgeom
   linear_combination (2 * sin (l * ω) * sin ((1 - l) * ω)) * hgeom
 

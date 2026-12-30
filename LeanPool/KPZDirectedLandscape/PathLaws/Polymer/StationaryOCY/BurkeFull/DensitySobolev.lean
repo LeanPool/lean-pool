@@ -124,7 +124,7 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
       ring
   have hsm : Continuous (fun M : PolyModel β n => (smoothedModel M φ ε).val) :=
     (continuous_mollifiedEnvironment_input φ.toFun (mollifier_domain φ)
-      ⟨ε.val, ε.property.1.le⟩).comp (continuous_subtype_val.comp continuous_subtype_val)
+      ⟨ε.val, ε.property.1.le⟩).comp (continuous_subtypeVal.comp continuous_subtypeVal)
   have hHmeas : Continuous (fun z : JumpTimes (n - k.val) × PolyModel β n => H₀ z.1 z.2) :=
     (continuous_H_joint k).comp
       (((hsm.comp continuous_snd).prodMk (continuous_const (y := u.val))).prodMk continuous_fst)

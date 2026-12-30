@@ -265,7 +265,7 @@ theorem antichain_card_le_of_indexed_chain_cover {ι : Type*}
     A.card ≤ I.card := by
   have hex : ∀ x : Perm, x ∈ A → ∃ i ∈ I, x ∈ C i := fun x hx => hcover x (hsub hx)
   classical
-  choose f hfI hfC using fun (x : { x // x ∈ A }) => hex x.1 x.2
+  choose f hfI hfC using fun (x : { x // x ∈ A }) => hex x.val x.property
   by_cases hA : A.Nonempty
   · have hI_ne : Nonempty ι := by
       rcases hA with ⟨a, ha⟩
@@ -329,14 +329,14 @@ def subseqPerm (τ : Perm) (S : Finset (Fin τ.len)) : Perm where
     have hV : V.card = S.card := Finset.card_image_of_injective S τ.perm.injective
     let eVal : Fin S.card ≃o V := V.orderIsoOfFin hV
     let eRestrict : S ≃ V :=
-      { toFun := fun x => ⟨τ.perm x.1, Finset.mem_image_of_mem τ.perm x.2⟩
+      { toFun := fun x => ⟨τ.perm x.val, Finset.mem_image_of_mem τ.perm x.property⟩
         invFun := fun y =>
-          ⟨τ.perm.symm y.1, by
-            rcases Finset.mem_image.mp y.2 with ⟨x, hx, hxy⟩
-            have : τ.perm.symm y.1 = x := by rw [← hxy]; exact τ.perm.symm_apply_apply x
+          ⟨τ.perm.symm y.val, by
+            rcases Finset.mem_image.mp y.property with ⟨x, hx, hxy⟩
+            have : τ.perm.symm y.val = x := by rw [← hxy]; exact τ.perm.symm_apply_apply x
             exact this ▸ hx⟩
-        left_inv := fun x => Subtype.ext (τ.perm.symm_apply_apply x.1)
-        right_inv := fun y => Subtype.ext (τ.perm.apply_symm_apply y.1) }
+        left_inv := fun x => Subtype.ext (τ.perm.symm_apply_apply x.val)
+        right_inv := fun y => Subtype.ext (τ.perm.apply_symm_apply y.val) }
     (ePos.toEquiv.trans eRestrict).trans eVal.toEquiv.symm
 
 /-- Every subsequence pattern `subseqPerm τ S` is contained in `τ`. -/
@@ -348,8 +348,8 @@ theorem subseqPerm_le (τ : Perm) (S : Finset (Fin τ.len)) : subseqPerm τ S �
   let eVal : Fin S.card ≃o V := V.orderIsoOfFin hV
   refine ⟨ePos.toOrderEmbedding.trans (OrderEmbedding.subtype _), ?_⟩
   intro i j
-  change (eVal.symm ⟨τ.perm (ePos i).1, _⟩) < (eVal.symm ⟨τ.perm (ePos j).1, _⟩) ↔
-    τ.perm (ePos i).1 < τ.perm (ePos j).1
+  change (eVal.symm ⟨τ.perm (ePos i).val, _⟩) < (eVal.symm ⟨τ.perm (ePos j).val, _⟩) ↔
+    τ.perm (ePos i).val < τ.perm (ePos j).val
   exact eVal.symm.lt_iff_lt
 
 /-- If `σ ≤ τ` via `f`, then `σ = subseqPerm τ (Finset.univ.image f)`. -/
@@ -364,7 +364,7 @@ theorem eq_subseqPerm_of_le {σ τ : Perm} (f : Fin σ.len ↪o Fin τ.len)
   let V : Finset (Fin τ.len) := S.image τ.perm
   have hV : V.card = S.card := Finset.card_image_of_injective S τ.perm.injective
   let eVal : Fin S.card ≃o V := V.orderIsoOfFin hV
-  have hpos_eq : ∀ i : Fin σ.len, (ePos (Fin.cast hcard i)).1 = f i := by
+  have hpos_eq : ∀ i : Fin σ.len, (ePos (Fin.cast hcard i)).val = f i := by
     have hsm : StrictMono (fun i : Fin σ.len =>
         Fin.cast hcard.symm
           (ePos.symm ⟨f i, Finset.mem_image_of_mem f (Finset.mem_univ i)⟩)) := by
@@ -388,11 +388,11 @@ theorem eq_subseqPerm_of_le {σ τ : Perm} (f : Fin σ.len ↪o Fin τ.len)
   intro i j
   rw [hf i j]
   change τ.perm (f i) < τ.perm (f j) ↔
-    eVal.symm ⟨τ.perm (ePos (Fin.cast hcard i)).1, _⟩ <
-    eVal.symm ⟨τ.perm (ePos (Fin.cast hcard j)).1, _⟩
+    eVal.symm ⟨τ.perm (ePos (Fin.cast hcard i)).val, _⟩ <
+    eVal.symm ⟨τ.perm (ePos (Fin.cast hcard j)).val, _⟩
   rw [eVal.symm.lt_iff_lt]
   change τ.perm (f i) < τ.perm (f j) ↔
-    τ.perm (ePos (Fin.cast hcard i)).1 < τ.perm (ePos (Fin.cast hcard j)).1
+    τ.perm (ePos (Fin.cast hcard i)).val < τ.perm (ePos (Fin.cast hcard j)).val
   rw [hpos_eq i, hpos_eq j]
 
 /-- The principal downset `[∅, τ]` of `τ` in the permutation pattern poset:

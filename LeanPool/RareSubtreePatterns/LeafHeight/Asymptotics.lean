@@ -392,7 +392,7 @@ theorem tendsto_piSeq_div_leafD :
   have h := (tendsto_logD_error hc h1 h0).neg.rexp
   rw [neg_zero, Real.exp_zero] at h
   refine h.congr fun k => ?_
-  rw [leafD_eq_exp_logD hc h1 h0, Real.rpow_def_of_pos ha, ← Real.exp_nat_mul, Nat.cast_pow,
+  rw [leafD_eq_exp_logD hc h1 h0, Real.rpow_def_of_pos ha, ← Real.exp_natCast_mul, Nat.cast_pow,
     ← Real.exp_add]
   conv_rhs => rw [← Real.exp_log (piSeq_pos hc h1 k), ← Real.exp_sub]
   congr 1

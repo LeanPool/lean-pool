@@ -9,6 +9,7 @@ module
 public import LeanPool.NavierStokesAndEuler.NavierStokes.NaturalEntrance
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ReferencePath
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Ordered jet bounds for the actual reference path

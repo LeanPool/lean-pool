@@ -161,24 +161,24 @@ theorem exists_isSetHomeoOn_modelCurve {C : Set Plane} (hC : IsJordanCurve C) :
   · rw [continuousOn_iff_continuous_domRestrict]
     have : (C.domRestrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
         fun p : ↥C => (h p : Plane) := by
-      funext p; simp [Set.domRestrict, p.2]
+      funext p; simp [Set.domRestrict, p.property]
     rw [this]
-    exact continuous_subtype_val.comp h.continuous
+    exact continuous_subtypeVal.comp h.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
     have : (modelCurve.domRestrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
         else 0) = fun q : ↥modelCurve => (h.symm q : Plane) := by
-      funext q; simp [Set.domRestrict, q.2]
+      funext q; simp [Set.domRestrict, q.property]
     rw [this]
-    exact continuous_subtype_val.comp h.symm.continuous
-  · intro p hp; simp only [dite_eq_left hp]; exact (h ⟨p, hp⟩).2
-  · intro q hq; simp only [dite_eq_left hq]; exact (h.symm ⟨q, hq⟩).2
+    exact continuous_subtypeVal.comp h.symm.continuous
+  · intro p hp; simp only [dite_eq_left hp]; exact (h ⟨p, hp⟩).property
+  · intro q hq; simp only [dite_eq_left hq]; exact (h.symm ⟨q, hq⟩).property
   · intro p hp
-    have hmem : (h ⟨p, hp⟩ : Plane) ∈ modelCurve := (h ⟨p, hp⟩).2
+    have hmem : (h ⟨p, hp⟩ : Plane) ∈ modelCurve := (h ⟨p, hp⟩).property
     simp only [dite_eq_left hp, dite_eq_left hmem]
     have : (⟨(h ⟨p, hp⟩ : Plane), hmem⟩ : ↥modelCurve) = h ⟨p, hp⟩ := rfl
     rw [this, h.symm_apply_apply]
   · intro q hq
-    have hmem : (h.symm ⟨q, hq⟩ : Plane) ∈ C := (h.symm ⟨q, hq⟩).2
+    have hmem : (h.symm ⟨q, hq⟩ : Plane) ∈ C := (h.symm ⟨q, hq⟩).property
     simp only [dite_eq_left hq, dite_eq_left hmem]
     have : (⟨(h.symm ⟨q, hq⟩ : Plane), hmem⟩ : ↥C) = h.symm ⟨q, hq⟩ := rfl
     rw [this, h.apply_symm_apply]

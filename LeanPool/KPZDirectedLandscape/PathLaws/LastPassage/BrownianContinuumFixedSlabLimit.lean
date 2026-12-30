@@ -146,6 +146,10 @@ theorem brownian_fixed_slab_pair_deterministic
     · rfl
     · exact (continuous_id.prodMk continuous_const).measurable.aemeasurable
     · exact hU.aemeasurable_limit
+  change Tendsto (fun n => ProbabilityMeasure.prod
+    (⟨μ.map (U n), inferInstance⟩ : ProbabilityMeasure E) (diracProba (p n))) atTop
+    (𝓝 (ProbabilityMeasure.prod
+      (⟨ν.map V, inferInstance⟩ : ProbabilityMeasure E) (diracProba q))) at hprod
   rw [hu, ← hv] at hprod
   exact hprod
 

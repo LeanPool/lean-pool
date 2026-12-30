@@ -62,14 +62,14 @@ theorem IsArcConnected.isPreconnected {Z : Set S} (hZ : IsArcConnected Z) : IsPr
         rw [f.surjective.range_eq]
         simp
       rw [← hEq, ← range_comp, ← image_univ]
-      exact isPreconnected_univ.image _ (continuous_subtype_val.comp f.continuous).continuousOn
-    exact ⟨L, hLZ, hf0 ▸ (f 0).2, hf1 ▸ (f 1).2, hLconn⟩
+      exact isPreconnected_univ.image _ (continuous_subtypeVal.comp f.continuous).continuousOn
+    exact ⟨L, hLZ, hf0 ▸ (f 0).property, hf1 ▸ (f 1).property, hLconn⟩
 
 /-- A closed disc `D ⊆ S` is nonempty and preconnected. -/
 theorem IsClosedDisc.nonempty {D : Set S} (hD : IsClosedDisc D) : D.Nonempty := by
   obtain ⟨f⟩ := hD
   have h0 : (0 : EuclideanPlane) ∈ ClosedUnitDisc := by simp [ClosedUnitDisc]
-  exact ⟨(f ⟨0, h0⟩).1, (f ⟨0, h0⟩).2⟩
+  exact ⟨(f ⟨0, h0⟩).val, (f ⟨0, h0⟩).property⟩
 
 theorem IsClosedDisc.isPreconnected {D : Set S} (hD : IsClosedDisc D) : IsPreconnected D := by
   obtain ⟨f⟩ := hD
@@ -83,7 +83,7 @@ theorem IsClosedDisc.isPreconnected {D : Set S} (hD : IsClosedDisc D) : IsPrecon
     rw [f.surjective.range_eq]
     simp
   rw [← hEq, ← range_comp, ← image_univ]
-  exact isPreconnected_univ.image _ (continuous_subtype_val.comp f.continuous).continuousOn
+  exact isPreconnected_univ.image _ (continuous_subtypeVal.comp f.continuous).continuousOn
 
 /-- In a drawing `H` on a connected closed surface `S`, every point of `S` lies in the closure of
 some region of `H`. -/
@@ -200,7 +200,7 @@ theorem theorem_5_1_proof [ConnectedSpace S] (hS : IsClosedSurface S)
     exact (discIns_spec hΔ hC (hCs.U_subset.trans hNU)).1.1
   have hcompl_ne : Δᶜ.Nonempty := by
     obtain ⟨f⟩ := hΔ.isOArc_discBd
-    have hbd_ne : (discBd Δ).Nonempty := ⟨(f 1).1, (f 1).2⟩
+    have hbd_ne : (discBd Δ).Nonempty := ⟨(f 1).val, (f 1).property⟩
     obtain ⟨w, hw⟩ := hbd_ne
     rw [← IsClosedDisc.frontier_eq_discBd hS hΔ] at hw
     by_contra hemp
@@ -490,7 +490,7 @@ private theorem exists_regionChain [ConnectedSpace S] (hS : IsClosedSurface S)
     · rw [← isClosed_compl_iff, hReach_compl]
       exact (hfinR.subset sdiff_subset).isClosed_biUnion fun _ _ => isClosed_closure
   have hReach_univ : Reach = univ :=
-    (isClopen_iff.mp hClopen).resolve_left (nonempty_iff_ne_empty.mp ⟨x₀, hx₀_reach⟩)
+    (isClopen_iff.mp hClopen).resolve_left (ne_empty_iff_nonempty.mpr ⟨x₀, hx₀_reach⟩)
   obtain ⟨y₀, hy₀⟩ := hY
   have hy₀_reach : y₀ ∈ Reach := hReach_univ ▸ mem_univ y₀
   obtain ⟨k, v_seq, r_seq, hv0, hvlast, hsteps⟩ := hy₀_reach
@@ -614,7 +614,7 @@ theorem theorem_5_3_of_isPreconnected [ConnectedSpace S] (hS : IsClosedSurface S
     theorem_5_2_full hS H hΔ hZne hZconn hsub
   have hcompl_ne : (univ \ Δ).Nonempty := by
     obtain ⟨f⟩ := hΔ.isOArc_discBd
-    have hbd_ne : (discBd Δ).Nonempty := ⟨(f 1).1, (f 1).2⟩
+    have hbd_ne : (discBd Δ).Nonempty := ⟨(f 1).val, (f 1).property⟩
     obtain ⟨w, hw⟩ := hbd_ne
     rw [← IsClosedDisc.frontier_eq_discBd hS hΔ] at hw
     by_contra hemp
@@ -790,7 +790,7 @@ theorem theorem_5_5_step_of_isPreconnected [ConnectedSpace S] (hS : IsClosedSurf
   have hbd_ne : (subBd Δ).Nonempty := by
     rw [IsClosedDisc.subBd_eq_discBd hS hΔ]
     obtain ⟨f⟩ := hΔ.isOArc_discBd
-    exact ⟨(f 1).1, (f 1).2⟩
+    exact ⟨(f 1).val, (f 1).property⟩
   have hdisj : Disjoint (closure Λ) (subBd Δ) :=
     disjoint_left.mpr fun _ hx hxbd => (hclΛ_int hx).2 hxbd
   have hdist' := regionalDistance_closure_disc_ge hS hCH hC hclΛ_disc hbd_clΛ

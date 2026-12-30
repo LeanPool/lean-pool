@@ -70,7 +70,7 @@ theorem lintegral_sq_indIoc_lt_top (P : Measure Ω) [IsProbabilityMeasure P] (a 
     have : (‖indIoc Ω a b ω s‖₊ : ℝ≥0∞) ≤ 1 := by
       rw [← ENNReal.coe_one, ENNReal.coe_le_coe, ← NNReal.coe_le_coe]
       simpa using hx
-    simpa using pow_le_pow_left' this 2
+    simpa using pow_le_pow_left this 2
   calc ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T, (‖indIoc Ω a b ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P
       ≤ ∫⁻ _ : Ω, ∫⁻ _ in Set.Icc (0 : ℝ) T, (1 : ℝ≥0∞) ∂volume ∂P :=
         lintegral_mono fun ω => lintegral_mono fun s => hpt ω s

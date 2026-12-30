@@ -141,7 +141,7 @@ theorem varianceMoment_eq_half_derivative (a : LiftTangent) {t : ℝ} (ht : 0 < 
       gaussianMeasure 0 ⟨t, ht.le⟩ := by
     have h := gaussianReal_map_const_mul (μ := 0) (v := (1 : ℝ≥0)) (Real.sqrt t)
     have he : NNReal.mk (Real.sqrt t ^ 2) (sq_nonneg _) * 1 = (⟨t, ht.le⟩ : ℝ≥0) := by
-      apply Subtype.ext
+      apply NNReal.eq
       change Real.sqrt t ^ 2 * 1 = t
       rw [mul_one, Real.sq_sqrt ht.le]
     rw [mul_zero, he] at h
@@ -693,7 +693,7 @@ theorem heat_value_lipschitz {q : ℕ} (hq : 2 ≤ q) (u : SobolevSpace period q
     linarith
   have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
     (fun t ht => realHeat_value_hasDerivWithinAt period hq u t ht) hb (convex_Ici (0 : ℝ))
-    (show (w : ℝ) ∈ Set.Ici 0 from w.property) (show (v : ℝ) ∈ Set.Ici 0 from v.property)
+    (show (w : ℝ) ∈ Set.Ici 0 from w.coe_nonneg) (show (v : ℝ) ∈ Set.Ici 0 from v.coe_nonneg)
   change dist (cylinderHeat period v (value period u)) (cylinderHeat period w (value period u)) ≤
     (Real.nnabs (2 * ‖u‖) : ℝ) * dist (v : ℝ) (w : ℝ)
   simpa only [realCylinderHeat, Real.toNNReal_coe, dist_eq_norm, Real.coe_nnabs,

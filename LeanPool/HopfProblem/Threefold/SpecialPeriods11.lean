@@ -1980,7 +1980,7 @@ private theorem SpecialPeriods.Threefold.VerticalAction.Cusp.tubeFlow_joint_holo
   exact
     he.mp
       (toricFlow_joint_holomorphic.comp
-        (contMDiff_snd.prodMk (contMDiff_subtype_val.comp contMDiff_fst)) p)
+        (contMDiff_snd.prodMk (contMDiff_subtypeVal.comp contMDiff_fst)) p)
 
 private def
     SpecialPeriods.Threefold.VerticalAction.Cusp.flow (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -2828,7 +2828,7 @@ attribute [local instance] SpecialPeriods.EllipticFilling.specialFullFillingChar
 private def SpecialPeriods.Threefold.HolomorphicForms.EllipticCover.rootDomain (j : Elliptic.Kind) :
     TopologicalSpace.Opens SpecialPeriods.Disc :=
   ⟨{z | ‖(z : ℂ) ^ j.order‖ < SpecialPeriods.Threefold.specialBaseCover.radius (Option.some j)},
-    isOpen_lt (continuous_subtype_val.pow j.order).norm continuous_const⟩
+    isOpen_lt (continuous_subtypeVal.pow j.order).norm continuous_const⟩
 
 attribute [local instance] SpecialPeriods.EllipticFilling.specialFullFillingChartedSpace
     SpecialPeriods.Threefold.specialEllipticPieceChartedSpace
@@ -2956,7 +2956,7 @@ private theorem SpecialPeriods.Threefold.VerticalAction.Elliptic.specialFlow_joi
       (((modelWithCornersSelf ℂ Elliptic.FamilyModel)).prod (modelWithCornersSelf ℂ ℂ)) ω
       (fun x : SpecialPeriods.Threefold.EllipticGeometry.LocalSpace j × ℂ =>
         ((x.1 : SpecialPeriods.EllipticFilling.SpecialFullFilling j), x.2)) :=
-    (contMDiff_subtype_val.comp contMDiff_fst).prodMk contMDiff_snd
+    (contMDiff_subtypeVal.comp contMDiff_fst).prodMk contMDiff_snd
   have h := (specialFullFlow_joint_holomorphic j).comp hi
   intro x
   have he :

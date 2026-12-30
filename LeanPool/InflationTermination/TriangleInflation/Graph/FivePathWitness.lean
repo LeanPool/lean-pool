@@ -168,7 +168,7 @@ structure CModel (Γ : PairGraph) where
   /-- The complex weight of each source. -/
   μ : ∀ e, L e → ℂ
   /-- The complex weight of the outcome `false` at `v`. -/
-  resp : ∀ v : Γ.V, ((e : Γ.inc v) → L e.1) → ℂ
+  resp : ∀ v : Γ.V, ((e : Γ.inc v) → L e.val) → ℂ
 
 attribute [instance] CModel.fintypeL
 
@@ -178,7 +178,7 @@ def CModel.Valid (M : CModel Γ) : Prop := ∀ e, ∑ a, M.μ e a = 1
 /-- The observed complex law of a complex model. -/
 def CModel.law (M : CModel Γ) : (Γ.V → Bool) → ℂ := fun w =>
   ∑ x : (∀ e : Γ.Edge, M.L e),
-    (∏ e : Γ.Edge, M.μ e (x e)) * ∏ v : Γ.V, crespMass (M.resp v (fun e => x e.1)) (w v)
+    (∏ e : Γ.Edge, M.μ e (x e)) * ∏ v : Γ.V, crespMass (M.resp v (fun e => x e.val)) (w v)
 
 section Model
 
@@ -191,7 +191,7 @@ abbrev CCfg (M : CModel Γ) (t : ℕ) := (l : GLatent Γ t) → M.L l.1
 abbrev CMCfg (M : CModel Γ) := (e : Γ.Edge) → M.L e
 
 /-- The response weight of a copied observation under a copied latent configuration. -/
-def cObsResp (o : GObs Γ t) (x : CCfg M t) : ℂ := M.resp o.1 (fun e => x (e.1, o.2 e))
+def cObsResp (o : GObs Γ t) (x : CCfg M t) : ℂ := M.resp o.1 (fun e => x (e.val, o.2 e))
 
 /-- The conditional per-observation weights of the inflated model. -/
 def cInflCond (x : CCfg M t) : GObs Γ t → Bool → ℂ := fun o b => crespMass (cObsResp M o x) b
@@ -304,7 +304,7 @@ theorem csymmetric_cInflLaw (M : CModel Γ) (t : ℕ) (π : Γ.Edge → Equiv.Pe
 /-- The marginal of the complex witness on a block of copied observations. -/
 theorem cInflLaw_block (S : Finset (GObs Γ t)) (φ : S → Bool) :
     cpush (cInflLaw M t) (gRestrict S) φ
-      = ∑ x : CCfg M t, ccfgW M t x * ∏ o : S, crespMass (cObsResp M o.1 x) (φ o) := by
+      = ∑ x : CCfg M t, ccfgW M t x * ∏ o : S, crespMass (cObsResp M o.val x) (φ o) := by
   rw [cpush_cInflLaw]
   refine Finset.sum_congr rfl fun x _ => ?_
   have h2 : cpush (cprodLaw (cInflCond M x)) (gRestrict S)
@@ -320,10 +320,11 @@ theorem cInflLaw_injectable (hM : M.Valid) {S : Finset (GObs Γ t)} (hS : GInjec
   obtain ⟨ι, hι⟩ := hS
   funext φ
   set F : CMCfg M → ℂ :=
-    fun y => ∏ o : S, crespMass (M.resp o.1.1 (fun e => y e.1)) (φ o) with hF
+    fun y => ∏ o : S, crespMass (M.resp o.val.1 (fun e => y e.val)) (φ o) with hF
   have hresp : ∀ (x : CCfg M t) (o : S),
-      cObsResp M o.1 x = M.resp o.1.1 (fun e => x (e.1, ι e.1)) :=
-    fun x o => congrArg (M.resp o.1.1) (funext fun e => by rw [Sound.copySet_snd (hι o.2) e])
+      cObsResp M o.val x = M.resp o.val.1 (fun e => x (e.val, ι e.val)) :=
+    fun x o => congrArg (M.resp o.val.1) (funext fun e => by rw [Sound.copySet_snd
+                                                               (hι o.property) e])
   have hL : cpush (cInflLaw M t) (gRestrict S) φ = ∑ y : CMCfg M, cmcfgW M y * F y := by
     rw [cInflLaw_block S φ, ← clatent_marginal hM ι F]
     refine Finset.sum_congr rfl fun x _ => ?_
@@ -331,12 +332,12 @@ theorem cInflLaw_injectable (hM : M.Valid) {S : Finset (GObs Γ t)} (hS : GInjec
     exact Finset.prod_congr rfl fun o _ => by rw [hresp x o]
   have hR : cpush M.law (gPartyRead S) φ = ∑ y : CMCfg M, cmcfgW M y * F y := by
     rw [show M.law = fun w => ∑ y : CMCfg M,
-        cmcfgW M y * cprodLaw (fun v b => crespMass (M.resp v (fun e => y e.1)) b) w from rfl,
+        cmcfgW M y * cprodLaw (fun v b => crespMass (M.resp v (fun e => y e.val)) b) w from rfl,
       cpush_mix]
     refine Finset.sum_congr rfl fun y _ => ?_
-    have h2 : cpush (cprodLaw (fun v b => crespMass (M.resp v (fun e => y e.1)) b))
+    have h2 : cpush (cprodLaw (fun v b => crespMass (M.resp v (fun e => y e.val)) b))
         (gPartyRead S)
-        = cprodLaw (fun k : S => (fun v b => crespMass (M.resp v (fun e => y e.1)) b) k.1.1) :=
+        = cprodLaw (fun k : S => (fun v b => crespMass (M.resp v (fun e => y e.val)) b) k.val.1) :=
       cpush_prodLaw_sel (ν := fun k : S => (k : GObs Γ t).1)
         (fun v => crespMass_sum _) (Sound.vertex_injective ⟨ι, hι⟩)
     rw [h2]
@@ -362,7 +363,7 @@ theorem cInflLaw_ai (hM : M.Valid) (n : ℕ) (S : Fin n → Finset (GObs Γ t))
       cpush (cprodLaw (cInflCond M x))
           (fun (ω : GAssign Γ t) (p : Σ m : Fin n, ↥(S m)) => ω (p.2 : GObs Γ t))
           ((Sound.sigCurry S).symm φ)
-        = ∏ m : Fin n, ∏ o : ↥(S m), crespMass (cObsResp M o.1 x) (φ m o) := by
+        = ∏ m : Fin n, ∏ o : ↥(S m), crespMass (cObsResp M o.val x) (φ m o) := by
     intro x
     rw [cpush_prodLaw_sel (ν := fun p : Σ m : Fin n, ↥(S m) => (p.2 : GObs Γ t))
       (fun o => cInflCond_sum x o) (Sound.sigma_val_injective hdisj)]
@@ -370,17 +371,17 @@ theorem cInflLaw_ai (hM : M.Valid) (n : ℕ) (S : Fin n → Finset (GObs Γ t))
       (fun p : Σ m : Fin n, ↥(S m) => crespMass (cObsResp M (p.2 : GObs Γ t) x) (φ p.1 p.2))
   have hdep : ∀ (m : Fin n) (x y : CCfg M t),
       (∀ l ∈ gAncestorsOf (S m), x l = y l) →
-        (∏ o : ↥(S m), crespMass (cObsResp M o.1 x) (φ m o))
-          = ∏ o : ↥(S m), crespMass (cObsResp M o.1 y) (φ m o) := by
+        (∏ o : ↥(S m), crespMass (cObsResp M o.val x) (φ m o))
+          = ∏ o : ↥(S m), crespMass (cObsResp M o.val y) (φ m o) := by
     intro m x y hxy
     refine Finset.prod_congr rfl fun o _ => ?_
     congr 1
-    exact congrArg (M.resp o.1.1)
-      (funext fun e => hxy (e.1, o.1.2 e) (Sound.mem_gAncestorsOf o.2 e))
+    exact congrArg (M.resp o.val.1)
+      (funext fun e => hxy (e.val, o.val.2 e) (Sound.mem_gAncestorsOf o.property e))
   have h3 : ∑ x : CCfg M t,
-        ccfgW M t x * ∏ m : Fin n, ∏ o : ↥(S m), crespMass (cObsResp M o.1 x) (φ m o)
+        ccfgW M t x * ∏ m : Fin n, ∏ o : ↥(S m), crespMass (cObsResp M o.val x) (φ m o)
       = ∏ m : Fin n, ∑ x : CCfg M t,
-          ccfgW M t x * ∏ o : ↥(S m), crespMass (cObsResp M o.1 x) (φ m o) :=
+          ccfgW M t x * ∏ o : ↥(S m), crespMass (cObsResp M o.val x) (φ m o) :=
     sum_dprod_prod (fun l => hM l.1) (fun m => gAncestorsOf (S m)) _
       (fun m m' hmm => hai m m' hmm) hdep
   rw [h1, cpush_cInflLaw]
@@ -410,7 +411,7 @@ theorem cInflLaw_diag (_hM : M.Valid) :
       cpush (cprodLaw (cInflCond M x))
           (fun (ω : GAssign Γ t) (p : Fin t × Γ.V) => ω (Sound.diagObs Γ t p))
           (fun p => w p.1 p.2)
-        = ∏ r : Fin t, ∏ v : Γ.V, crespMass (M.resp v (fun e => x (e.1, r))) (w r v) := by
+        = ∏ r : Fin t, ∏ v : Γ.V, crespMass (M.resp v (fun e => x (e.val, r))) (w r v) := by
     intro x
     rw [cpush_prodLaw_sel (ν := Sound.diagObs Γ t) (fun o => cInflCond_sum x o)
       (Sound.diagObs_injective Γ t)]
@@ -420,9 +421,9 @@ theorem cInflLaw_diag (_hM : M.Valid) :
     { toFun := fun x r e => x (e, r), invFun := fun z l => z l.2 l.1,
       left_inv := fun _ => rfl, right_inv := fun _ => rfl } with hE2
   have h3 : ∑ x : CCfg M t,
-        ccfgW M t x * ∏ r : Fin t, ∏ v : Γ.V, crespMass (M.resp v (fun e => x (e.1, r))) (w r v)
+        ccfgW M t x * ∏ r : Fin t, ∏ v : Γ.V, crespMass (M.resp v (fun e => x (e.val, r))) (w r v)
       = ∑ z : Fin t → CMCfg M, ∏ r : Fin t,
-          (cmcfgW M (z r) * ∏ v : Γ.V, crespMass (M.resp v (fun e => z r e.1)) (w r v)) := by
+          (cmcfgW M (z r) * ∏ v : Γ.V, crespMass (M.resp v (fun e => z r e.val)) (w r v)) := by
     refine Fintype.sum_equiv E2 _ _ fun x => ?_
     rw [Finset.prod_mul_distrib]
     congr 1
@@ -432,7 +433,7 @@ theorem cInflLaw_diag (_hM : M.Valid) :
   rw [h1, cpush_cInflLaw]
   simp only [h2]
   rw [h3, sum_pi_prod (fun (r : Fin t) (y : CMCfg M) =>
-    cmcfgW M y * ∏ v : Γ.V, crespMass (M.resp v (fun e => y e.1)) (w r v))]
+    cmcfgW M y * ∏ v : Γ.V, crespMass (M.resp v (fun e => y e.val)) (w r v))]
   rfl
 
 end Witness
@@ -563,27 +564,27 @@ noncomputable def PM (γ : ℝ) : CModel fivePathGraph where
 theorem PM_valid (γ : ℝ) : (PM γ).Valid := fun e => pmu_sum γ e
 
 theorem presp0 (x : fivePathGraph.Edge → Bool × Bool) :
-    prespR (0 : Fin 5) (fun e : fivePathGraph.inc (0 : Fin 5) => x e.1)
+    prespR (0 : Fin 5) (fun e : fivePathGraph.inc (0 : Fin 5) => x e.val)
       = (if (x E01).1 then 0 else 1) := by
   simp [prespR, pfR, rdE, memE01_0]
 
 theorem presp1 (x : fivePathGraph.Edge → Bool × Bool) :
-    prespR (1 : Fin 5) (fun e : fivePathGraph.inc (1 : Fin 5) => x e.1)
+    prespR (1 : Fin 5) (fun e : fivePathGraph.inc (1 : Fin 5) => x e.val)
       = (if xor (x E12).1 ((x E01).1 && (x E12).2) then 0 else 1) := by
   simp [prespR, pfR, rdE, memE01_1, memE12_1]
 
 theorem presp2 (x : fivePathGraph.Edge → Bool × Bool) :
-    prespR (2 : Fin 5) (fun e : fivePathGraph.inc (2 : Fin 5) => x e.1)
+    prespR (2 : Fin 5) (fun e : fivePathGraph.inc (2 : Fin 5) => x e.val)
       = (if (x E12).2 = (x E23).2 then (if xor (x E12).1 (x E23).1 then 0 else 1) else 1 / 2) := by
   simp [prespR, pfR, rdE, memE12_2, memE23_2]
 
 theorem presp3 (x : fivePathGraph.Edge → Bool × Bool) :
-    prespR (3 : Fin 5) (fun e : fivePathGraph.inc (3 : Fin 5) => x e.1)
+    prespR (3 : Fin 5) (fun e : fivePathGraph.inc (3 : Fin 5) => x e.val)
       = (if xor (x E23).1 ((x E34).1 && (x E23).2) then 0 else 1) := by
   simp [prespR, pfR, rdE, memE23_3, memE34_3]
 
 theorem presp4 (x : fivePathGraph.Edge → Bool × Bool) :
-    prespR (4 : Fin 5) (fun e : fivePathGraph.inc (4 : Fin 5) => x e.1)
+    prespR (4 : Fin 5) (fun e : fivePathGraph.inc (4 : Fin 5) => x e.val)
       = (if (x E34).1 then 0 else 1) := by
   simp [prespR, pfR, rdE, memE34_4]
 
@@ -631,7 +632,7 @@ noncomputable def lawSummand (γ : ℝ) (w : Fin 5 → Bool) (X L R Z : Bool × 
 theorem law_summand_eq (γ : ℝ) (w : fivePathGraph.V → Bool)
     (x : fivePathGraph.Edge → Bool × Bool) :
     (∏ e : fivePathGraph.Edge, pmu γ e (x e))
-        * ∏ v : fivePathGraph.V, crespMass ((PM γ).resp v (fun e => x e.1)) (w v)
+        * ∏ v : fivePathGraph.V, crespMass ((PM γ).resp v (fun e => x e.val)) (w v)
       = lawSummand γ w (x E01) (x E12) (x E23) (x E34) := by
   rw [prod_edge (fun e => pmu γ e (x e)), prod_vert]
   unfold lawSummand
@@ -1037,7 +1038,7 @@ theorem PM_law (γ : ℝ) : (PM γ).law = fun w => ((fivePathTarget (γ ^ 2) w :
   funext w
   rw [show (PM γ).law w = ∑ x : fivePathGraph.Edge → Bool × Bool,
       (∏ e : fivePathGraph.Edge, pmu γ e (x e))
-        * ∏ v : fivePathGraph.V, crespMass ((PM γ).resp v (fun e => x e.1)) (w v) from rfl,
+        * ∏ v : fivePathGraph.V, crespMass ((PM γ).resp v (fun e => x e.val)) (w v) from rfl,
     Finset.sum_congr rfl (fun x _ => law_summand_eq γ w x),
     ← Equiv.sum_comp eTup.symm (fun x : fivePathGraph.Edge → Bool × Bool =>
       lawSummand γ w (x E01) (x E12) (x E23) (x E34))]
@@ -1221,17 +1222,17 @@ theorem PM_respV (γ : ℝ) (v : fivePathGraph.V) (c : (e : fivePathGraph.inc v)
 
 theorem cInflCond_PM (γ : ℝ) (t : ℕ) (x : CCfg (PM γ) t) (o : GObs fivePathGraph t) (b : Bool) :
     cInflCond (PM γ) x o b
-      = ((respMass (prespR o.1 (fun e => x (e.1, o.2 e))) b : ℝ) : ℂ) := by
+      = ((respMass (prespR o.1 (fun e => x (e.val, o.2 e))) b : ℝ) : ℂ) := by
   rw [show cInflCond (PM γ) x o b
-      = crespMass (((prespR o.1 (fun e => x (e.1, o.2 e)) : ℝ)) : ℂ) b from rfl,
+      = crespMass (((prespR o.1 (fun e => x (e.val, o.2 e)) : ℝ)) : ℂ) b from rfl,
     crespMass_ofReal]
 
 theorem cprodLaw_PM (γ : ℝ) (t : ℕ) (x : CCfg (PM γ) t) (ω : GAssign fivePathGraph t) :
     ∃ c : ℝ, 0 ≤ c ∧ cprodLaw (cInflCond (PM γ) x) ω = ((c : ℝ) : ℂ) := by
   refine ⟨∏ o : GObs fivePathGraph t,
-    respMass (prespR o.1 (fun e => x (e.1, o.2 e))) (ω o), ?_, ?_⟩
+    respMass (prespR o.1 (fun e => x (e.val, o.2 e))) (ω o), ?_, ?_⟩
   · refine Finset.prod_nonneg fun o _ => ?_
-    have hb := prespR_mem o.1 (fun e => x (e.1, o.2 e))
+    have hb := prespR_mem o.1 (fun e => x (e.val, o.2 e))
     cases hω : ω o <;> simp [respMass] <;> linarith [hb.1, hb.2]
   · rw [show cprodLaw (cInflCond (PM γ) x) ω
         = ∏ o : GObs fivePathGraph t, cInflCond (PM γ) x o (ω o) from rfl,

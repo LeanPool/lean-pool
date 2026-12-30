@@ -78,8 +78,8 @@ theorem continuous_linearImage :
     exact ContinuousLinearMap.ext hzero
   -- The same fixed vector remains a nonzero image on a neighborhood of z₀.
   have hx : Continuous (fun z : D ↦ z.val.1 (z.val.2.val v)) :=
-    (continuous_fst.comp continuous_subtype_val).clm_apply
-      ((continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).clm_apply
+    (continuous_fst.comp continuous_subtypeVal).clm_apply
+      ((continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)).clm_apply
         continuous_const)
   have hn : ∀ᶠ z : D in nhds z₀, z.val.1 (z.val.2.val v) ≠ 0 :=
     (isOpen_ne_fun hx continuous_const).mem_nhds hv
@@ -89,7 +89,7 @@ theorem continuous_linearImage :
   have hformula : ContinuousAt (fun z : D ↦
       (innerSL ℂ (‖z.val.1 (z.val.2.val v)‖⁻¹ • z.val.1 (z.val.2.val v))).smulRight
         (‖z.val.1 (z.val.2.val v)‖⁻¹ • z.val.1 (z.val.2.val v))) z₀ :=
-    ((ContinuousLinearMap.smulRightL ℂ W W).continuous.continuousAt.comp
+    ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ W W).continuous.continuousAt.comp
       ((innerSL ℂ).continuous.continuousAt.comp hw)).clm_apply hw
   have hin : Topology.IsInducing
       (Subtype.val : HermitianProjectiveSpace W InnerProductSpace.toCore → (W →L[ℂ] W)) :=

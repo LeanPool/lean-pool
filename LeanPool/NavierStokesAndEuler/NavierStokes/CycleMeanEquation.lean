@@ -142,7 +142,7 @@ theorem block_divergence_zero {s : WeightedClasses.StripData D} {c : Context D}
       exact hsingle j θ
     have he := coefficient_eq_of_field_eq_at _ 0 (b.frequency n) (b.phase n) (hk n) j x.1 hfield
     simpa only [AddMonoidAlgebra.coeff_single, AddMonoidAlgebra.coeff_zero, Finsupp.single_eq_same,
-        Finsupp.zero_apply, Pi.zero_apply] using he
+        zero_apply, Pi.zero_apply] using he
   have hfield : HarmonicResidual.vectorField (blockAmplitude b n)
       (b.frequency n) (b.phase n) (b.angularFrequency n) =
       fun y i => (b.oscillation n y i : ℂ) := by

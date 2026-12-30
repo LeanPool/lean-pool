@@ -75,7 +75,7 @@ theorem half_pow_spectralIterations_mul_exp_le {epsilon p : ℝ} (hepsilon : 0 <
     exact_mod_cast Nat.le_succ _
   have hmul := (div_le_iff₀ htwo).mp hq
   have hpow : (1 / 2 : ℝ) ^ q = Real.exp (-((q : ℝ) * Real.log 2)) := by
-    rw [Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+    rw [Real.exp_neg, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
     simp [one_div, inv_pow]
   calc
     (1 / 2 : ℝ) ^ q * Real.exp p = Real.exp (-((q : ℝ) * Real.log 2) + p) := by
@@ -100,7 +100,7 @@ theorem log_sixteen_div_le {epsilon A : ℝ} (hepsilon : 0 < epsilon)
     calc
       16 = (2 : ℝ) ^ 4 := by norm_num
       _ ≤ (Real.exp 1) ^ 4 := pow_le_pow_left₀ (by norm_num) htwo 4
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have hb : 16 / epsilon ≤ Real.exp (A + 4) := by
     calc
       _ = 16 * epsilon⁻¹ := div_eq_mul_inv _ _

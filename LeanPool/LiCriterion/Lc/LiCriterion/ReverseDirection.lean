@@ -119,7 +119,7 @@ private lemma phi_min_zero {z₁ : ℂ} (hz₁ : φ z₁ = 0) (hz₁' : ‖z₁�
       exact lt_of_le_of_lt hzle hr₁
     have hφ : AnalyticAt ℂ φ (z : ℂ) := phi_analytic xi_entire hz
     exact ContinuousAt.comp (x := z)
-      (f := fun w : K' => (w : ℂ)) (g := φ) hφ.continuousAt continuous_subtype_val.continuousAt
+      (f := fun w : K' => (w : ℂ)) (g := φ) hφ.continuousAt continuous_subtypeVal.continuousAt
   have hZ_closed : IsClosed Z := by
     have : Z = (fun z : K' => φ (z : ℂ)) ⁻¹' {0} := by
       ext z
@@ -128,7 +128,7 @@ private lemma phi_min_zero {z₁ : ℂ} (hz₁ : φ z₁ = 0) (hz₁' : ‖z₁�
     simpa using (isClosed_singleton.preimage hφ_cont)
   have hZ_comp : IsCompact Z := hZ_closed.isCompact
   have hnorm_cont : Continuous (fun z : K' => ‖(z : ℂ)‖) := by
-    exact continuous_norm.comp continuous_subtype_val
+    exact continuous_norm.comp continuous_subtypeVal
   rcases hZ_comp.exists_isMinOn hZ_ne hnorm_cont.continuousOn with ⟨z₀', hz₀Z, hz₀min⟩
   refine ⟨(z₀' : ℂ), ?_, ?_, ?_⟩
   · simpa [Z] using hz₀Z

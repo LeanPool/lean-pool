@@ -36,27 +36,27 @@ theorem support_left_at_right_endpoint_of_extreme_face
     (hL hR : InteriorDirection → SupportTilt g)
     (leftEndpoint rightEndpoint : InteriorDirection → InteriorDirection)
     (hExtreme : ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (hL ξ).1 ∧ SupportsAt g ξ (hR ξ).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (hL ξ).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (hR ξ).1.1)
+      SupportsAt g ξ (hL ξ).val ∧ SupportsAt g ξ (hR ξ).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (hL ξ).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (hR ξ).val.1)
     (hInterval : ∀ ξ η : InteriorDirection,
       η ∈ supportFacesUnion g (hL ξ) (hR ξ) ↔
-        (leftEndpoint ξ).1.1 ≤ η.1.1 ∧
-          η.1.1 ≤ (rightEndpoint ξ).1.1)
+        (leftEndpoint ξ).val.1 ≤ η.val.1 ∧
+          η.val.1 ≤ (rightEndpoint ξ).val.1)
     (β : InteriorDirection) :
-    SupportsAt g β (hL (rightEndpoint β)).1 := by
+    SupportsAt g β (hL (rightEndpoint β)).val := by
   let ξ := rightEndpoint β
-  have hβB : (leftEndpoint β).1.1 ≤ β.1.1 ∧
-      β.1.1 ≤ ξ.1.1 :=
+  have hβB : (leftEndpoint β).val.1 ≤ β.val.1 ∧
+      β.val.1 ≤ ξ.val.1 :=
     (hInterval β β).mp (Or.inl (hExtreme β).1)
   have hξMem : ξ ∈ supportFacesUnion g (hL β) (hR β) :=
     (hInterval β ξ).mpr ⟨hβB.1.trans hβB.2, le_rfl⟩
   by_cases heq : β = ξ
-  · change SupportsAt g β (hL ξ).1
+  · change SupportsAt g β (hL ξ).val
     rw [← heq]
     exact (hExtreme β).1
-  have hStrict : (β.1.1 : ℝ) < (ξ.1.1 : ℝ) := by
-    have hle : (β.1.1 : ℝ) ≤ (ξ.1.1 : ℝ) := by exact_mod_cast hβB.2
+  have hStrict : (β.val.1 : ℝ) < (ξ.val.1 : ℝ) := by
+    have hle : (β.val.1 : ℝ) ≤ (ξ.val.1 : ℝ) := by exact_mod_cast hβB.2
     apply lt_of_le_of_ne hle
     intro hcoord
     apply heq
@@ -64,8 +64,8 @@ theorem support_left_at_right_endpoint_of_extreme_face
     apply Prod.ext
     · exact NNReal.coe_injective hcoord
     · apply NNReal.coe_injective
-      linarith only [β.2.2.2, ξ.2.2.2, hcoord]
-  have hRξ : SupportsAt g ξ (hR β).1 := by
+      linarith only [β.property.2.2, ξ.property.2.2, hcoord]
+  have hRξ : SupportsAt g ξ (hR β).val := by
     rcases hξMem with hLeft | hRight
     · have hRle := support_first_coord_le_of_direction_lt g hhom β ξ
         (hR β) (hL β) hStrict (hExtreme β).2.1 hLeft
@@ -92,7 +92,7 @@ theorem exists_dense_directions_from_right
     (D : ℕ → InteriorDirection) (hDense : DenseRange D)
     (ξ : InteriorDirection) :
     ∃ i : ℕ → ℕ,
-      (∀ n, ξ.1.1 < (D (i n)).1.1) ∧
+      (∀ n, ξ.val.1 < (D (i n)).val.1) ∧
       Tendsto (fun n => D (i n)) atTop (𝓝 ξ) := by
   obtain ⟨_, r, hside, _, hr⟩ := exists_strict_left_right_direction_sequences ξ
   let radius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
@@ -103,8 +103,8 @@ theorem exists_dense_directions_from_right
     simpa only [radius] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
   let U (n : ℕ) : Set InteriorDirection :=
-    {ζ | ξ.1.1 < ζ.1.1} ∩ Metric.ball (r n) (radius n)
-  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.1.1) := by fun_prop
+    {ζ | ξ.val.1 < ζ.val.1} ∩ Metric.ball (r n) (radius n)
+  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.val.1) := by fun_prop
   have hOpen (n : ℕ) : IsOpen (U n) :=
     (isOpen_Ioi.preimage hcoord).inter Metric.isOpen_ball
   have hNonempty (n : ℕ) : (U n).Nonempty := by

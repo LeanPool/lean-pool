@@ -86,7 +86,7 @@ theorem bakryEmeryBrownianNoisePath_actual [Finite ι] (T : ℝ) (B : ι → ℝ
   filter_upwards [bakryEmeryBrownianNoiseReal_actual B P hB] with ω hω
   intro t
   have hc : Continuous (fun t : Icc 0 T => bakryEmeryBrownianNoiseReal B ω t.val) :=
-    hω.1.comp continuous_subtype_val
+    hω.1.comp continuous_subtypeVal
   simp [bakryEmeryBrownianNoisePath, ContinuousMap.mkD, hc]
 
 omit [Fintype ι] in

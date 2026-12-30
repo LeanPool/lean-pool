@@ -44,8 +44,9 @@ variable {D : TangleDatum cap χ} {θ : ℕ} {𝓟 : Set (Set S × Set S)}
 
 /-- The arm of a member of the family. -/
 noncomputable def IsLinkedFamily.arm (h : IsLinkedFamily D θ 𝓟) (p : 𝓟) : Arm D.P.Γ :=
-  have hf := (D.P.Γ.restrict p.1.1 ∩ D.P.Γ.restrict p.1.2).vertexSet_finite
-  restrictArm D.P.Γ p.1.1 p.1.2 (D.isTangle.isSeparation (h.linked p.1 p.2).1) hf.toFinset.toList
+  have hf := (D.P.Γ.restrict p.val.1 ∩ D.P.Γ.restrict p.val.2).vertexSet_finite
+  restrictArm D.P.Γ p.val.1 p.val.2 (D.isTangle.isSeparation (h.linked p.val p.property).1)
+      hf.toFinset.toList
     (Finset.nodup_toList _) (by ext v; simp)
 
 /-- The rooted location of the family. -/
@@ -56,7 +57,8 @@ noncomputable def IsLinkedFamily.location (h : IsLinkedFamily D θ 𝓟) : Roote
     exact finite_range _
   disjoint_arms := by
     rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ hne
-    exact h.disjoint p.1 p.2 q.1 q.2 fun heq ↦ hne (congrArg h.arm (Subtype.ext heq))
+    exact h.disjoint p.val p.property q.val q.property fun heq ↦ hne (congrArg h.arm
+        (Subtype.ext heq))
 
 omit [T2Space S] [T2Space Shat] in
 theorem IsLinkedFamily.M_V (h : IsLinkedFamily D θ 𝓟) :
@@ -69,7 +71,7 @@ theorem IsLinkedFamily.M_V (h : IsLinkedFamily D θ 𝓟) :
   · rintro ⟨hv, ha⟩
     refine ⟨hv, ?_⟩
     rintro _ ⟨p, rfl⟩
-    exact ⟨hv, ha p.1 p.2⟩
+    exact ⟨hv, ha p.val p.property⟩
 
 omit [T2Space S] [T2Space Shat] in
 theorem IsLinkedFamily.M_E (h : IsLinkedFamily D θ 𝓟) :
@@ -82,7 +84,8 @@ theorem IsLinkedFamily.M_E (h : IsLinkedFamily D θ 𝓟) :
   · rintro ⟨he, ha⟩
     refine ⟨he, ?_⟩
     rintro _ ⟨p, rfl⟩
-    exact ⟨he, ha p.1 p.2, fun x hx ↦ closure_minimal (ha p.1 p.2) (h.closed p.1 p.2) hx.1.1⟩
+    exact ⟨he, ha p.val p.property,
+        fun x hx ↦ closure_minimal (ha p.val p.property) (h.closed p.val p.property) hx.1.1⟩
 
 omit [T2Space Shat] in
 /-- The location isolates `𝒯`, by (8.8). -/
@@ -91,18 +94,18 @@ theorem IsLinkedFamily.isolates (h : IsLinkedFamily D θ 𝓟) (hS : IsSurface S
     h.location.Isolates D.tb θ D.ord D.𝒯 := by
   refine theorem_8_8_proof D.tb hS D.P.fits.internally_three_connected D.isTangle ⟨?_, ?_⟩ ?_ hle
   · rintro _ ⟨_, ⟨p, rfl⟩, rfl⟩
-    exact (h.linked p.1 p.2).1
+    exact (h.linked p.val p.property).1
   · rintro _ ⟨p, rfl⟩
-    exact h.linked p.1 p.2
+    exact h.linked p.val p.property
   · rcases (h.location.arms).eq_empty_or_nonempty with he | hne
     · change sSup (Arm.order '' _) < θ
-      rw [he, image_empty, csSup_empty]
+      rw [he, image_empty, sSup_empty]
       exact hθ
     · have hb : BddAbove (Arm.order '' h.location.arms) := (h.location.finite_arms.image _).bddAbove
       obtain ⟨_, ⟨p, rfl⟩, hA⟩ := Nat.sSup_mem (hne.image _) hb
       change sSup (Arm.order '' _) < θ
       rw [← hA]
-      exact h.order p.1 p.2
+      exact h.order p.val p.property
 
 variable {K : Drawing S} {Z : Type} [TopologicalSpace Z] {ψ : Z → S}
 
@@ -121,8 +124,9 @@ theorem IsLinkedFamily.exists_place (h : IsLinkedFamily D θ 𝓟) (hd : χ.IsDi
       := by
   refine exists_cut_place hd hf I h.location h.M_V h.M_E hrange hinter han hl hr ?_ ?_
   · rintro _ ⟨p, rfl⟩ v hv
-    have hv' : v ∈ (D.P.Γ.restrict p.1.1 ∩ D.P.Γ.restrict p.1.2).vertexSet := (h.arm p).π_set ▸ hv
-    exact hπ p.1 p.2 v hv'.1.1 hv'.1.2 hv'.2.2
+    have hv' : v ∈ (D.P.Γ.restrict p.val.1 ∩ D.P.Γ.restrict p.val.2).vertexSet :=
+        (h.arm p).π_set ▸ hv
+    exact hπ p.val p.property v hv'.1.1 hv'.1.2 hv'.2.2
   · have := h.finite.to_subtype
     have h₁ : h.location.arms.ncard ≤ (univ : Set 𝓟).ncard := by
       change (range h.arm).ncard ≤ _

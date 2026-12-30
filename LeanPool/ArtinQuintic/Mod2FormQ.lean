@@ -67,7 +67,7 @@ noncomputable def formQ : MvPolynomial (Fin 5) ℤ :=
 theorem formQ_isHomogeneous : formQ.IsHomogeneous 5 := by
   unfold formQ
   refine MvPolynomial.IsHomogeneous.sum _ _ _ fun S hS => ?_
-  have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
+  have hne : S.Nonempty := Finset.ne_empty_iff_nonempty.mp (Finset.ne_of_mem_erase hS)
   rw [dite_eq_left hne]
   exact qTerm_isHomogeneous S hne
 
@@ -100,7 +100,7 @@ theorem eval_formQ_zmod2 (z : Fin 5 → ℤ) :
       ∑ S ∈ (Finset.univ : Finset (Fin 5)).powerset.erase ∅,
         ∏ i ∈ S, (z i : ZMod 2) := by
     refine Finset.sum_congr rfl fun S hS => ?_
-    have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
+    have hne : S.Nonempty := Finset.ne_empty_iff_nonempty.mp (Finset.ne_of_mem_erase hS)
     rw [dite_eq_left hne]
     exact eval_qTerm_zmod2 z S hne
   rw [hsum]

@@ -45,14 +45,14 @@ theorem injective_oArcMap {S : Type u} [TopologicalSpace S] {C : Set S} (φ : Ci
 @[simp]
 theorem oArcMap_mem {S : Type u} [TopologicalSpace S] {C : Set S} (φ : Circle ≃ₜ C) (z : Circle) :
     oArcMap φ z ∈ C :=
-  (φ z).2
+  (φ z).property
 
 @[simp]
 theorem range_oArcMap {S : Type u} [TopologicalSpace S] {C : Set S} (φ : Circle ≃ₜ C) :
     range (oArcMap φ) = C := by
   ext x
   simp only [oArcMap, mem_range, comp_apply]
-  exact ⟨fun ⟨z, hz⟩ => hz ▸ (φ z).2, fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩⟩
+  exact ⟨fun ⟨z, hz⟩ => hz ▸ (φ z).property, fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩⟩
 
 theorem diff_image_oArcMap {S : Type u} [TopologicalSpace S] {C : Set S} (φ : Circle ≃ₜ C)
     (s : Set Circle) : C \ (oArcMap φ '' s) = oArcMap φ '' sᶜ := by
@@ -400,10 +400,10 @@ theorem isDualPointSet_univ_symm {V U : Set Circle} (hV : V.Finite)
   refine ⟨?_, ?_⟩
   · intro hU_emp
     by_contra hV_ne
-    obtain ⟨v, hv⟩ := nonempty_iff_ne_empty.mpr hV_ne
+    obtain ⟨v, hv⟩ := ne_empty_iff_nonempty.mp hV_ne
     obtain ⟨u, hu⟩ := exists_unique_mem_nextSegment_of_isDualPointSet hV hU hv
     rw [hU_emp, empty_inter] at hu
-    exact singleton_ne_empty u hu.symm
+    exact (singleton_nonempty u).ne_empty hu.symm
   · intro hU_ne
     have hV_ne : V.Nonempty := by
       by_contra hV_emp

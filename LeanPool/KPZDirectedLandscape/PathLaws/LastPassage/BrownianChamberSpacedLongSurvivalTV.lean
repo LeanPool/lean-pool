@@ -26,21 +26,21 @@ vanishing signed variation on the positive-survival domain, by
 theorem tendsto_spaced_conditioned_prefix_totalVariation {n : ℕ}
     (s : ℝ≥0) (hs : 0 < s) :
     let E := {ε : {ε : ℝ // 0 < ε} //
-      s < (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹ ∧
-      0 < brownianChamberKernel n (⟨ε.1, ε.2.le⟩ : ℝ≥0)⁻¹
-        (fun i : Fin n => ε.1 * (i : ℝ)) Set.univ}
-    let x := fun ε : E => (⟨fun i : Fin n => ε.1.1 * (i : ℝ),
-      strictMono_spaced_start ε.1.2⟩ : BrownianChamber n)
-    let T : E → ℝ≥0 := fun ε => (⟨ε.1.1, ε.1.2.le⟩ : ℝ≥0)⁻¹
+      s < (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹ ∧
+      0 < brownianChamberKernel n (⟨ε.val, ε.property.le⟩ : ℝ≥0)⁻¹
+        (fun i : Fin n => ε.val * (i : ℝ)) Set.univ}
+    let x := fun ε : E => (⟨fun i : Fin n => ε.val.val * (i : ℝ),
+      strictMono_spaced_start ε.val.property⟩ : BrownianChamber n)
+    let T : E → ℝ≥0 := fun ε => (⟨ε.val.val, ε.val.property.le⟩ : ℝ≥0)⁻¹
     let P : E → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun ε =>
-      ⟨(brownianChamberKernel n (s + (T ε - s)) (x ε).1 Set.univ)⁻¹ •
-        (((brownianChamberPathsKernel n (s + (T ε - s)) (x ε).1).restrict
+      ⟨(brownianChamberKernel n (s + (T ε - s)) (x ε).val Set.univ)⁻¹ •
+        (((brownianChamberPathsKernel n (s + (T ε - s)) (x ε).val).restrict
           (brownianChamberSurvival (s + (T ε - s)))).map
             (brownianChamberPathRestrict s (T ε - s))),
-        ⟨(brownianChamber_conditioned_prefix_density s (T ε - s) (x ε).1 (by
+        ⟨(brownianChamber_conditioned_prefix_density s (T ε - s) (x ε).val (by
           have ht : s + (T ε - s) = T ε := by
-            rw [add_comm]; exact tsub_add_cancel_of_le ε.2.1.le
-          rw [ht]; exact ε.2.2)).1⟩⟩
+            rw [add_comm]; exact tsub_add_cancel_of_le ε.property.1.le
+          rw [ht]; exact ε.property.2)).1⟩⟩
     let Q : E → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ)) := fun ε =>
       ⟨brownianChamberDoobPathLaw s (x ε), ⟨brownianChamberDoobPathLaw_mass s (x ε)⟩⟩
     Tendsto (fun ε => (((P ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))).toSignedMeasure -
@@ -50,24 +50,24 @@ theorem tendsto_spaced_conditioned_prefix_totalVariation {n : ℕ}
   let f := fun (ε : E) X =>
       ((brownianChamberKernel n (T ε - s) (brownianChamberEndpoint s X) Set.univ).toReal /
         (Matrix.vandermonde (brownianChamberEndpoint s X)).det) /
-      ((brownianChamberKernel n (T ε) (x ε).1 Set.univ).toReal /
-        (Matrix.vandermonde (x ε).1).det)
+      ((brownianChamberKernel n (T ε) (x ε).val Set.univ).toReal /
+        (Matrix.vandermonde (x ε).val).det)
   -- The actual prefix is the Doob law with the accepted endpoint density.
   have hd (ε : E) : (P ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))) = (Q ε : Measure (Fin n
     → C(Set.Icc (0 : ℝ) s, ℝ))).withDensity
       (fun X => ENNReal.ofReal (f ε X)) := by
     have ht : s + (T ε - s) = T ε := by
-      rw [add_comm]; exact tsub_add_cancel_of_le ε.2.1.le
-    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).1 Set.univ := by
-      rw [ht]; exact ε.2.2
+      rw [add_comm]; exact tsub_add_cancel_of_le ε.property.1.le
+    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).val Set.univ := by
+      rw [ht]; exact ε.property.2
     have h := brownianChamber_conditioned_prefix_doob_density s (T ε - s) (x ε) hp
     conv at h => rhs; rw [ht]
     exact h
   have hi (ε : E) : Integrable (f ε) (Q ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))) := by
     have ht : s + (T ε - s) = T ε := by
-      rw [add_comm]; exact tsub_add_cancel_of_le ε.2.1.le
-    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).1 Set.univ := by
-      rw [ht]; exact ε.2.2
+      rw [add_comm]; exact tsub_add_cancel_of_le ε.property.1.le
+    have hp : 0 < brownianChamberKernel n (s + (T ε - s)) (x ε).val Set.univ := by
+      rw [ht]; exact ε.property.2
     have h := (brownianChamber_conditioned_prefix_doob_density_mean s (T ε - s) (x ε) hp).1
     rw [ht] at h
     exact h
@@ -75,11 +75,11 @@ theorem tendsto_spaced_conditioned_prefix_totalVariation {n : ℕ}
     have hsupport : ∀ᵐ X ∂(Q ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))),
       StrictMono (brownianChamberEndpoint s X) := by
       apply (withDensity_absolutelyContinuous _ _).ae_le
-      exact brownianChamber_killed_prefix_endpoint_ae s (x ε).1
+      exact brownianChamber_killed_prefix_endpoint_ae s (x ε).val
     filter_upwards [hsupport] with X hX
     exact div_nonneg (div_nonneg ENNReal.toReal_nonneg
       (vandermonde_det_pos_of_strictMono _ hX).le)
-      (div_nonneg ENNReal.toReal_nonneg (vandermonde_det_pos_of_strictMono _ (x ε).2).le)
+      (div_nonneg ENNReal.toReal_nonneg (vandermonde_det_pos_of_strictMono _ (x ε).property).le)
   -- The signed variation is the L¹ distance of the density from one.
   have hv (ε : E) : (((P ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))).toSignedMeasure -
       (Q ε : Measure (Fin n → C(Set.Icc (0 : ℝ) s, ℝ))).toSignedMeasure).totalVariation Set.univ) =

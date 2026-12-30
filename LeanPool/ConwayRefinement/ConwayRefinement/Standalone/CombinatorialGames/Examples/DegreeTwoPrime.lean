@@ -53,12 +53,12 @@ def IsDisplayedExponent (i : Surreal.{u}) : Prop :=
 /-- The named omnific integer is exactly the normal form displayed above: its coefficients are
 one at zero and at the row-column exponents, and zero everywhere else. -/
 def HasDisplayedCoefficients : Prop :=
-  (∀ i : Surreal.{u}, IsDisplayedExponent i → degreeTwoOz.{u}.1.coeff i = 1) ∧
-    ∀ i : Surreal.{u}, ¬ IsDisplayedExponent i → degreeTwoOz.{u}.1.coeff i = 0
+  (∀ i : Surreal.{u}, IsDisplayedExponent i → degreeTwoOz.{u}.val.coeff i = 1) ∧
+    ∀ i : Surreal.{u}, ¬ IsDisplayedExponent i → degreeTwoOz.{u}.val.coeff i = 0
 
 /-- The displayed normal form has exact support order type `ω ^ 2 + 1`. -/
 def HasExactSupportOrderType : Prop :=
-  degreeTwoOz.{u}.1.length = ω ^ (2 : Ordinal) + 1
+  degreeTwoOz.{u}.val.length = ω ^ (2 : Ordinal) + 1
 
 /-- The displayed omnific integer is prime. -/
 def IsPrime : Prop :=
@@ -66,7 +66,7 @@ def IsPrime : Prop :=
 
 /-- The coefficient-doubled foil still has exact support order type `ω ^ 2 + 1`. -/
 def FoilHasExactSupportOrderType : Prop :=
-  degreeTwoFoil.{u}.1.length = ω ^ (2 : Ordinal) + 1
+  degreeTwoFoil.{u}.val.length = ω ^ (2 : Ordinal) + 1
 
 /-- The comparison element is literally twice the displayed prime. -/
 def FoilIsCoefficientDouble : Prop :=

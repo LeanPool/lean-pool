@@ -842,18 +842,18 @@ private theorem hconstOn :
   have hf : IsLocallyConstant f := by
     rw [IsLocallyConstant.iff_exists_open]
     intro z
-    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.1 (hSC z.1 z.2)
-    let V : Set S := Subtype.val ⁻¹' Metric.ball z.1 ρ
-    refine ⟨V, Metric.isOpen_ball.preimage continuous_subtype_val,
+    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.val (hSC z.val z.property)
+    let V : Set S := Subtype.val ⁻¹' Metric.ball z.val ρ
+    refine ⟨V, Metric.isOpen_ball.preimage continuous_subtypeVal,
       Metric.mem_ball_self hρ, ?_⟩
     intro z' hz'
-    have hzball : (z' : Real × Real) ∈ Metric.ball z.1 ρ := hz'
-    have heq : decide ((z' : Real × Real) ∈ O) = decide (z.1 ∈ O) := by
+    have hzball : (z' : Real × Real) ∈ Metric.ball z.val ρ := hz'
+    have heq : decide ((z' : Real × Real) ∈ O) = decide (z.val ∈ O) := by
       rcases hstable with hsub | hdis
-      · have hzO : z.1 ∈ O := hsub (Metric.mem_ball_self hρ)
+      · have hzO : z.val ∈ O := hsub (Metric.mem_ball_self hρ)
         have hz'O : (z' : Real × Real) ∈ O := hsub hzball
         simp [hzO, hz'O]
-      · have hzO : z.1 ∉ O := by
+      · have hzO : z.val ∉ O := by
           intro hmem
           exact (Set.disjoint_left.mp hdis (Metric.mem_ball_self hρ)) hmem
         have hz'O : (z' : Real × Real) ∉ O := by
@@ -2611,51 +2611,31 @@ private theorem hLocalCone :
   intro n p v b hprev B a c u w cross hdet O rK r hcarrierLocal hsegParam hcrossLinear hswap U V
       hconeUV hconstOn N hNpc hcover hWeven σ hσ x0 rS sbit hrule S qside hcrossUq hcrossWq η hη
       yp ym hypS hymS hyplus hyminus hcrossUplus hcrossUminus hdetSide
-  exact ExposedCornerGeometry.hLocalCone n p b rK hconeUV hcover hWeven
-              ((show
-                  ∀ x, x ∈ N → x ∈ O
-                from by
-                  classical
-                  obtain ⟨z, hzN, hzO⟩ := ((ExposedCornerGeometry.hNanchor n p b hdet rK hswap
-                      hWeven hσ rS
-                                hcrossUq η hη hypS hymS hcrossUplus hcrossUminus ((show
-                                    cross w (yp-B) = σ * cross w u
-                                  from by
-                                    classical
-                                    change (∀ z, IsLinearMap ℝ (cross z)) at hcrossLinear
-                                    change cross w qside = 0 at hcrossWq
-                                    rw [hyplus, (hcrossLinear w).map_add, (hcrossLinear w).map_smul,
-                                      (hcrossLinear w).map_smul, hcrossWq]
-                                    simp only [smul_eq_mul, mul_zero, add_zero])) ((show
-                                        cross w (ym-B) = σ * cross w u
-                                      from by
-                                        classical
-                                        change (∀ z : Real × Real, IsLinearMap Real (cross z))
-                                            at hcrossLinear
-                                        change cross w qside = 0 at hcrossWq
-                                        rw [hyminus, (hcrossLinear w).map_sub, (hcrossLinear
-                                            w).map_smul,
-                                          (hcrossLinear w).map_smul, hcrossWq]
-                                        simp only [smul_eq_mul, mul_zero, sub_zero]))
-                                            (ExposedCornerGeometry.hOpp n p b hprev rK rS
-                                sbit hrule η hypS hymS ((show
-                                    P3381T1TriangleDeterminant ![a, B, yp] < 0
-                                  from by
-                                    classical
-                                    rw [hdetSide, hcrossUplus]
-                                    exact neg_neg_of_pos (mul_pos hη hcrossUq))) ((show
-                                        0 < P3381T1TriangleDeterminant ![a, B, ym]
-                                      from by
-                                        classical
-                                        rw [hdetSide, hcrossUminus]
-                                        exact neg_pos.mpr (neg_neg_of_pos (mul_pos hη
-                                            hcrossUq)))))))
-                  intro x hx
-                  have hsame := hconstOn N hNpc.isConnected ((ExposedCornerGeometry.hNoff n
-                                p b rK (ExposedCornerGeometry.hcarrierCross n p b rK
-                                    hcarrierLocal hsegParam
-                                hcrossLinear))) x hx z hzN
-                  exact hsame.mpr hzO))
+  change (∀ z : Real × Real, IsLinearMap ℝ (cross z)) at hcrossLinear
+  change cross w qside = 0 at hcrossWq
+  have hyplusW : cross w (yp - B) = σ * cross w u := by
+    rw [hyplus, (hcrossLinear w).map_add, (hcrossLinear w).map_smul,
+      (hcrossLinear w).map_smul, hcrossWq]
+    simp only [smul_eq_mul, mul_zero, add_zero]
+  have hyminusW : cross w (ym - B) = σ * cross w u := by
+    rw [hyminus, (hcrossLinear w).map_sub, (hcrossLinear w).map_smul,
+      (hcrossLinear w).map_smul, hcrossWq]
+    simp only [smul_eq_mul, mul_zero, sub_zero]
+  have hdetPlus : P3381T1TriangleDeterminant ![a, B, yp] < 0 := by
+    rw [hdetSide, hcrossUplus]
+    exact neg_neg_of_pos (mul_pos hη hcrossUq)
+  have hdetMinus : 0 < P3381T1TriangleDeterminant ![a, B, ym] := by
+    rw [hdetSide, hcrossUminus]
+    exact neg_pos.mpr (neg_neg_of_pos (mul_pos hη hcrossUq))
+  have hopposite := ExposedCornerGeometry.hOpp n p b hprev rK rS sbit hrule η
+    hypS hymS hdetPlus hdetMinus
+  obtain ⟨z, hzN, hzO⟩ := ExposedCornerGeometry.hNanchor n p b hdet rK hswap hWeven hσ rS
+    hcrossUq η hη hypS hymS hcrossUplus hcrossUminus hyplusW hyminusW hopposite
+  apply ExposedCornerGeometry.hLocalCone n p b rK hconeUV hcover hWeven
+  intro x hx
+  have hoff := ExposedCornerGeometry.hNoff n p b rK
+    (ExposedCornerGeometry.hcarrierCross n p b rK hcarrierLocal hsegParam hcrossLinear)
+  exact (hconstOn N hNpc.isConnected hoff x hx z hzN).mpr hzO
 
 end ExposedCornerAssembly
 
@@ -2695,8 +2675,7 @@ theorem P3650T1ExposedCornerExists {n : Nat} (p : P3381T1PolygonBoundary n) :
   let cross (x y : Real × Real) : Real := x.1 * y.2 - x.2 * y.1
   have hdet := ExposedCornerGeometry.hdetAt218 n p hqexists b hprev hprevne hu hw hellu hellw
       hlineMap (ExposedCornerGeometry.hcrosszero)
-  have htriangle : P3381T1TriangleDeterminant ![a, B, c] ≠ 0 := ExposedCornerGeometry.htriangle
-      n p b hdet
+  have htriangle := ExposedCornerGeometry.htriangle n p b hdet
   let D := cross (c - a) (B - a)
   let L : (Real × Real) →ₗ[Real] Real :=
     { toFun := fun x => cross (c - a) x * D⁻¹

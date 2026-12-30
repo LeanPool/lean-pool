@@ -53,13 +53,13 @@ theorem card_fermionLine_add_eq {C : Contraction nf nA κ} (hA : ExternalsAttach
     Nat.card (FermionLine C) + nf = Nat.card (Wick.FermionVertex κ) := by
   refine le_antisymm (card_fermionLine_add_le hA) ?_
   let F : FermionLine C ⊕ Fin nf → Wick.FermionVertex κ
-    | .inl f => f.1
+    | .inl f => f.val
     | .inr i => fermionExt hA i
   have hF : Function.Surjective F := by
     intro t
-    rcases h : C.1.1 (.inr t) with i | s
+    rcases h : C.val.1 (.inr t) with i | s
     · exact ⟨.inr i,
-        Sum.inr_injective (C.1.1.injective ((apply_inr_fermionExt hA i).trans h.symm))⟩
+        Sum.inr_injective (C.val.1.injective ((apply_inr_fermionExt hA i).trans h.symm))⟩
     · exact ⟨.inl ⟨t, by rw [h]; rfl⟩, rfl⟩
   have := Nat.card_le_card_of_surjective F hF
   rwa [Nat.card_sum, Nat.card_fin] at this
@@ -70,20 +70,20 @@ theorem two_mul_card_photonLine_add_eq {C : Contraction nf nA κ} (hA : External
     2 * Nat.card (PhotonLine C) + nA = Nat.card (Wick.PhotonSlot κ) := by
   refine le_antisymm (two_mul_card_photonLine_add_le hA) ?_
   let F : PhotonLine C ⊕ PhotonLine C ⊕ Fin nA → Wick.PhotonSlot κ
-    | .inl g => g.1
+    | .inl g => g.val
     | .inr (.inl g) => g.head
     | .inr (.inr j) => photonExt hA j
   have hF : Function.Surjective F := by
     intro a
-    rcases h : C.1.2 (.inr a) with j | b
+    rcases h : C.val.2 (.inr a) with j | b
     · exact ⟨.inr (.inr j),
-        Sum.inr_injective (C.1.2.injective ((apply_inr_photonExt hA j).trans h.symm))⟩
-    · have hab : a ≠ b := fun hab => (C.2 (.inr a)).2 (by rw [h, hab])
+        Sum.inr_injective (C.val.2.injective ((apply_inr_photonExt hA j).trans h.symm))⟩
+    · have hab : a ≠ b := fun hab => (C.property (.inr a)).2 (by rw [h, hab])
       have hk : Wick.photonKey a ≠ Wick.photonKey b := fun hk =>
         hab (Chord.photonKey_injective hk)
       rcases lt_or_gt_of_ne hk with hk | hk
       · exact ⟨.inl ⟨a, b, h, hk⟩, rfl⟩
-      · have hb : C.1.2 (.inr b) = .inr a := by rw [← h, (C.2 _).1]
+      · have hb : C.val.2 (.inr b) = .inr a := by rw [← h, (C.property _).1]
         exact ⟨.inr (.inl ⟨b, a, hb, hk⟩),
           Sum.inr_injective ((apply_inr_photonLine (C := C) ⟨b, a, hb, hk⟩).symm.trans hb)⟩
   have := Nat.card_le_card_of_surjective F hF

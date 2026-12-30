@@ -144,7 +144,7 @@ theorem recipe_eq (x y : View) (f : G.E → Option α)
     exact forall₂_congr fun e hi => by rw [h e (he _ hi)]
   have he : ((p.reads v).map q).filterMap (fun c => c.read x y) = (p.reads v).filterMap f := by
     rw [List.filterMap_map]
-    exact List.filterMap_congr fun i hi => h i (p.incident _ _ hi)
+    exact List.filterMap_congr rfl fun i hi => h i (p.incident _ _ hi)
   change render _ _ _ x y = _
   unfold render localValue
   have hc := ag (checks v) (fun i hi => .inl (mem_filter.mp (mem_toList.mp hi)).2)
@@ -585,7 +585,7 @@ theorem operation_congr (p : Program F α) (xs : List A) (x y : List Bool)
     operation p xs x y f = operation p xs x y g := by
   have ht : (∀ i ∈ xs, f i ≠ none) ↔ ∀ i ∈ xs, g i ≠ none :=
     forall₂_congr fun i hi => by rw [h i hi]
-  simp only [operation, ht, List.filterMap_congr h]
+  simp only [operation, ht, List.filterMap_congr rfl h]
 
 open Classical in
 private theorem test_cons (a b : α) (l : List α) (x y : List Bool) :

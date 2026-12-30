@@ -57,7 +57,7 @@ theorem dyadic_primeBand_decay {a : ℝ} (ha : 0 < a) (ha₁ : a ≤ 1) (j : ℕ
   have H : (j : ℝ) ≤ 2 ^ (j + 1) / a :=
     (le_div_iff₀ ha).mpr ((mul_le_mul_of_nonneg_left ha₁ (Nat.cast_nonneg j)).trans (by
       simpa using hj))
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   have heq : -1 / (a / 2 ^ (j + 1)) = -(2 ^ (j + 1) / a) := by
     rw [div_div_eq_mul_div]

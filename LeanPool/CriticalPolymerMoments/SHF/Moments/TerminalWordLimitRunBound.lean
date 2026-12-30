@@ -29,18 +29,18 @@ theorem scaled_collisionWordUndampedPairRunFactor_eq (ϑ : ℝ) {h N : ℕ}
     (α : CollisionPair h) (r : ℕ) (u v : LatticeConfiguration h)
     (hσ : sigmaSq (criticalBeta ϑ N) = criticalSigmaSq ϑ N)
     (hlog : Real.log (N : ℝ) ≠ 0)
-    (hu : u α.1.1 = u α.1.2) (hv : v α.1.1 = v α.1.2) :
+    (hu : u α.val.1 = u α.val.2) (hv : v α.val.1 = v α.val.2) :
     4 * (N : ℝ) * ((N : ℝ) / 4) ^ (h - 1) *
         collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v =
       4 * (criticalSigmaSq ϑ N * Real.log N) *
         (((N : ℝ) / 4) * (N / Real.log N) *
-          Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.1.1 - u α.1.1)) *
-        ∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.1 - u i.1) := by
+          Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.val.1 - u α.val.1)) *
+        ∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.val - u i.val) := by
   classical
-  have hh : 2 ≤ h := by have ha := α.2; omega
+  have hh : 2 ≤ h := by have ha := α.property; omega
   have hfactor : collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v =
       criticalSigmaSq ϑ N * Collision.spatialRenewal (criticalSigmaSq ϑ N) r
-        (v α.1.1 - u α.1.1) * ∏ i : Spectator α, srwKernel r (v i.1 - u i.1) := by
+        (v α.val.1 - u α.val.1) * ∏ i : Spectator α, srwKernel r (v i.val - u i.val) := by
     rw [pairRunFactor_eq_pairTwo_mul_spectators]
     simp [collisionWordUndampedPairRunFactor, pairTwo, pairRestrict, hu, hv, hσ]
   rw [hfactor, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, card_spectator]
@@ -54,9 +54,9 @@ theorem eventually_scaled_pairRun_interior_bound (ϑ a T R : ℝ)
     (ha : 0 < a) (haT : a ≤ T) {h : ℕ} (α : CollisionPair h) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ r : ℕ,
       a * N ≤ (r : ℝ) → (r : ℝ) ≤ T * N → ∀ u v : LatticeConfiguration h,
-      u α.1.1 = u α.1.2 → v α.1.1 = v α.1.2 →
-      Even ((r : ℤ) + (v α.1.1 - u α.1.1) 0 + (v α.1.1 - u α.1.1) 1) →
-      ‖siteToPlane (v α.1.1 - u α.1.1)‖ ≤ R * Real.sqrt (N : ℝ) →
+      u α.val.1 = u α.val.2 → v α.val.1 = v α.val.2 →
+      Even ((r : ℤ) + (v α.val.1 - u α.val.1) 0 + (v α.val.1 - u α.val.1) 1) →
+      ‖siteToPlane (v α.val.1 - u α.val.1)‖ ≤ R * Real.sqrt (N : ℝ) →
       |4 * (N : ℝ) * ((N : ℝ) / 4) ^ (h - 1) *
         collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r u v| ≤ C := by
   obtain ⟨B, hB, hrenewal⟩ := eventually_scaled_spatialRenewal_interior_bound ϑ a T R ha haT
@@ -71,10 +71,11 @@ theorem eventually_scaled_pairRun_interior_bound (ϑ a T R : ℝ)
   intro r hrlo hrhi u v hu hv hphase hspace
   rw [scaled_collisionWordUndampedPairRunFactor_eq ϑ α r u v hσ
     (Real.log_pos (by exact_mod_cast hN)).ne' hu hv]
-  have hprod : |∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.1 - u i.1)| ≤ Q ^ (h - 2) := by
+  have hprod :
+      |∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.val - u i.val)| ≤ Q ^ (h - 2) := by
     rw [Finset.abs_prod]
     calc
-      (∏ i : Spectator α, |((N : ℝ) / 4) * srwKernel r (v i.1 - u i.1)|) ≤
+      (∏ i : Spectator α, |((N : ℝ) / 4) * srwKernel r (v i.val - u i.val)|) ≤
           ∏ _i : Spectator α, Q := by
         apply Finset.prod_le_prod₀
         · intro i hi; exact abs_nonneg _

@@ -41,12 +41,12 @@ theorem exists_unique_left_face_endpoint
     (ξ : InteriorDirection) :
     ∃! left : InteriorDirection,
       ∃ hMinus hPlus : SupportTilt g,
-        SupportsAt g ξ hMinus.1 ∧ SupportsAt g ξ hPlus.1 ∧
-        (∀ k : SupportTilt g, SupportsAt g ξ k.1 →
-          hMinus.1.1 ≤ k.1.1 ∧ k.1.1 ≤ hPlus.1.1) ∧
+        SupportsAt g ξ hMinus.val ∧ SupportsAt g ξ hPlus.val ∧
+        (∀ k : SupportTilt g, SupportsAt g ξ k.val →
+          hMinus.val.1 ≤ k.val.1 ∧ k.val.1 ≤ hPlus.val.1) ∧
         left ∈ supportFacesUnion g hMinus hPlus ∧
         ∀ ζ ∈ supportFacesUnion g hMinus hPlus,
-          (left.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+          (left.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
   exact LPP.Busemann.Proof.exists_unique_left_face_endpoint μ hmoment hnonconstant g hg ξ
 
 end LPP.Busemann

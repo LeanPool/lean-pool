@@ -59,7 +59,7 @@ theorem lemma76_eventually (d : ℕ) {c : ℝ} (hc : 0 < c) :
     filter_upwards [this] with n hn
     have h4 : (4 : ℝ) ^ (43 * n) = Real.exp (43 * Real.log 4 * n) := by
       rw [pow_mul', four_pow_eq_exp]
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [h4]
     have h1 : (16 * (n : ℝ) ^ 2) ^ 400 = 16 ^ 400 * (n : ℝ) ^ 800 := by
       rw [mul_pow, ← pow_mul]

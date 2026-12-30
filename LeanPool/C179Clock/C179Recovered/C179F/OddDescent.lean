@@ -72,7 +72,7 @@ theorem rigid_adjoin_quad (S : Subfield ℂ) (x : ℂ) (hx : x ∈ S) {p : ℕ} 
   have cv : x^(v*(n:ℤ))=((Algebra.norm S bE:S):ℂ)^p := by
     rw [zpow_mul,zpow_natCast]
     exact congrArg Subtype.val nh
-  exact ((Nat.prime_iff_prime_int.mp hp).dvd_mul.mp (hold _ _ (Algebra.norm S bE).2
+  exact ((Nat.prime_iff_prime_int.mp hp).dvd_mul.mp (hold _ _ (Algebra.norm S bE).property
     cv)).resolve_right pn
 end
 end C179F

@@ -54,7 +54,7 @@ noncomputable def tol (g : RoadGeometry f) : ℝ := 3 * ((g.s : ℝ) / 1000)
 of its nominal point.
 -/
 noncomputable def hgt (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × ℤ)) (u : ℝ) : ℝ :=
-  φ + (copyWalk π (wall g n φ j) y).1.2 u
+  φ + (copyWalk π (wall g n φ j) y).val.2 u
 
 /-- The wall `W_j` in the world `y` has `ξ₁ ≈ j` and `ξ₂ ≈ height` within `tol`. -/
 def WallOK (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × ℤ)) : Prop :=
@@ -67,7 +67,7 @@ def WallOK (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × �
 def LongOK (π : RoadPair P g n) (y : World π.U (Bool × ℤ)) : Prop :=
   ∀ u : ℝ,
     |abCoord g ((1 / (n : ℝ)) • walkPoint (copyWalk π (longRoad g n) y) u) 0 -
-      (copyWalk π (longRoad g n) y).1.2 u| ≤ tol g ∧
+      (copyWalk π (longRoad g n) y).val.2 u| ≤ tol g ∧
     |abCoord g ((1 / (n : ℝ)) • walkPoint (copyWalk π (longRoad g n) y) u) 1| ≤ tol g
 
 theorem tol_pos (g : RoadGeometry f) : 0 < tol g := by
@@ -79,7 +79,7 @@ theorem toPlane_zero_zero : toPlane ((0 : ℤ), (0 : ℤ)) = 0 := by
 /-- The tracking of `G` gives `LongOK`. -/
 theorem longOK_of_tracking (π : RoadPair P g n) (y : World π.U (Bool × ℤ))
     (htr : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (longRoad g n) y) u -
-      (1 / (n : ℝ)) • toPlane (longRoad g n).shift - (copyWalk π (longRoad g n) y).1.2 u •
+      (1 / (n : ℝ)) • toPlane (longRoad g n).shift - (copyWalk π (longRoad g n) y).val.2 u •
         copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000) : LongOK π y := by
   intro u
   have hsh : (longRoad g n).shift = (0, 0) := by simp [longRoad, gridRoad, latticeFloor]
@@ -88,7 +88,7 @@ theorem longOK_of_tracking (π : RoadPair P g n) (y : World π.U (Bool × ℤ))
   have h := htr u
   rw [hsh, hdir, toPlane_zero_zero, smul_zero, sub_zero] at h
   set Z := (1 / (n : ℝ)) • walkPoint (copyWalk π (longRoad g n) y) u
-  set c := (copyWalk π (longRoad g n) y).1.2 u
+  set c := (copyWalk π (longRoad g n) y).val.2 u
   have hs := s_pos_real g
   have hZ : abCoord g Z = abCoord g (Z - c • directionA g) + c • ![1, 0] := by
     rw [abCoord_sub, abCoord_smul g c (directionA g), abCoord_directionA]; abel
@@ -109,7 +109,7 @@ origin is below `r`).
 theorem wallOK_of_tracking (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × ℤ))
     (hn : 4 * (‖(g.frame : Plane →L[ℝ] (Fin 2 → ℝ))‖ + 1) / ((g.s : ℝ) / 1000) ≤ (n : ℝ))
     (htr : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (wall g n φ j) y) u -
-      (1 / (n : ℝ)) • toPlane (wall g n φ j).shift - (copyWalk π (wall g n φ j) y).1.2 u •
+      (1 / (n : ℝ)) • toPlane (wall g n φ j).shift - (copyWalk π (wall g n φ j) y).val.2 u •
         copyDirection g (wall g n φ j))‖ ≤ (g.s : ℝ) / 1000) : WallOK π φ j y := by
   intro u
   have hs := s_pos_real g
@@ -125,7 +125,7 @@ theorem wallOK_of_tracking (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World
   have h := htr u
   rw [hdir] at h
   set Z : Plane := (1 / (n : ℝ)) • walkPoint (copyWalk π (wall g n φ j) y) u with hZdef
-  set c : ℝ := (copyWalk π (wall g n φ j) y).1.2 u with hcdef
+  set c : ℝ := (copyWalk π (wall g n φ j) y).val.2 u with hcdef
   set e : Plane := Z - (1 / (n : ℝ)) • toPlane (wall g n φ j).shift - c • directionB g with he
   set w : Plane := (1 / (n : ℝ)) • toPlane (wall g n φ j).shift -
     ((j : ℝ) • directionA g + φ • directionB g) with hw
@@ -178,8 +178,9 @@ theorem node_bounds (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (
     (hG : LongOK π y) (hW : WallOK π φ j y) {gj wj : ℤ}
     (h : crossingVertex π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g) y = some (gj, wj))
     :
-    (copyWalk π (wall g n φ j) y).1.1 wj = (copyWalk π (longRoad g n) y).1.1 gj ∧
-    |(copyWalk π (longRoad g n) y).1.2 (gj : ℝ) - j| ≤ 2 * tol g ∧ |hgt π φ j y (wj : ℝ)| ≤ 2 * tol
+    (copyWalk π (wall g n φ j) y).val.1 wj = (copyWalk π (longRoad g n) y).val.1 gj ∧
+    |(copyWalk π (longRoad g n) y).val.2 (gj : ℝ) - j| ≤ 2 * tol g ∧ |hgt π φ j y (wj : ℝ)| ≤ 2 *
+        tol
     g := by
   have hv := crossingVertex_props π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g) y h
   refine ⟨hv, ?_⟩
@@ -211,7 +212,7 @@ E u)
 theorem DartsIn.of_darts_sub {E : Set Edge} {u w : AnyWalk} (hu : DartsIn E u)
     (h : ∀ d ∈ w.2.2.darts, d ∈ u.2.2.darts) : DartsIn E w := fun d hd => hu d (h d hd)
 
-theorem edgeMidpoint_eq' {e : Edge} {a b : ℤ × ℤ} (h : e.1 = s(a, b)) :
+theorem edgeMidpoint_eq' {e : Edge} {a b : ℤ × ℤ} (h : e.val = s(a, b)) :
     edgeMidpoint e = midpoint ℝ (toPlane a) (toPlane b) := by
   unfold edgeMidpoint
   rw [h, Sym2.lift_mk]
@@ -231,7 +232,8 @@ theorem occSegment_dartsIn (E : Set Edge) (p : ParametrizedWalk) {a b : ℤ} {w 
   rw [this]
   exact hE i h1 h2
 
-theorem clock_mono (p : ParametrizedWalk) {x y : ℝ} (h : x ≤ y) : p.1.2 x ≤ p.1.2 y := p.2.2.1 h
+theorem clock_mono (p : ParametrizedWalk) {x y : ℝ} (h : x ≤ y) : p.val.2 x ≤ p.val.2 y :=
+    p.property.2.1 h
 
 /-- An edge of the primary completion's band. -/
 theorem mem_retained_primary_iff (L : ℕ) (e : Edge) :
@@ -307,8 +309,8 @@ theorem longSeg_dartsIn_offer_end (π : RoadPair P g n) (y : World π.U (Bool ×
     (m : ℤ) (c : Fin 4) (hG : LongOK π y) {a b : ℤ} {w : AnyWalk}
     (h : occSegment (copyWalk π (longRoad g n) y) a b = some w) {e : ℤ}
     (he : e = (pairEnds L m c).1 ∨ e = (pairEnds L m c).2)
-    (ha : (e : ℝ) - L + tol g ≤ (copyWalk π (longRoad g n) y).1.2 (a : ℝ))
-    (hb : (copyWalk π (longRoad g n) y).1.2 (b : ℝ) ≤ (e : ℝ) + L - tol g) :
+    (ha : (e : ℝ) - L + tol g ≤ (copyWalk π (longRoad g n) y).val.2 (a : ℝ))
+    (hb : (copyWalk π (longRoad g n) y).val.2 (b : ℝ) ≤ (e : ℝ) + L - tol g) :
     DartsIn (retainedEdges g n L (.offer m c)) w := by
   refine occSegment_dartsIn _ _ h fun i hai hib => ?_
   have h1 := (hG ((i : ℝ) + 1 / 2)).1
@@ -518,7 +520,8 @@ theorem idx_le_of_hgt_lt (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World �
 
 /-- A lower clock is an earlier occurrence of `G`. -/
 theorem idx_le_of_clock_lt (π : RoadPair P g n) (y : World π.U (Bool × ℤ)) {a b : ℤ}
-    (h : (copyWalk π (longRoad g n) y).1.2 (a : ℝ) < (copyWalk π (longRoad g n) y).1.2 (b : ℝ)) : a
+    (h : (copyWalk π (longRoad g n) y).val.2 (a : ℝ) < (copyWalk π (longRoad g n) y).val.2
+        (b : ℝ)) : a
     ≤ b := by
   by_contra hba
   rw [not_le] at hba
@@ -543,10 +546,10 @@ theorem crossing_endpoint_heights (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (
   have w0 := hW0 (t.1 : ℝ)
   have w1 := hW1 (t.2.1 : ℝ)
   rw [walkPoint_intCast] at w0 w1
-  have e0 : (copyWalk π (gridRoad g n φ (true, j)) y).1.1 t.1 =
-      (copyWalk π (wall g n φ j) y).1.1 t.1 := rfl
-  have e1 : (copyWalk π (gridRoad g n φ (true, j + 1)) y).1.1 t.2.1 =
-      (copyWalk π (wall g n φ (j + 1)) y).1.1 t.2.1 := rfl
+  have e0 : (copyWalk π (gridRoad g n φ (true, j)) y).val.1 t.1 =
+      (copyWalk π (wall g n φ j) y).val.1 t.1 := rfl
+  have e1 : (copyWalk π (gridRoad g n φ (true, j + 1)) y).val.1 t.2.1 =
+      (copyWalk π (wall g n φ (j + 1)) y).val.1 t.2.1 := rfl
   rw [e0] at b0
   rw [e1] at b1
   obtain ⟨b00, b01, b02⟩ := b0

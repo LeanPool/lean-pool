@@ -217,18 +217,18 @@ theorem exists_shell_of_pos_lt {z w : ParabolicPoint} {R : ℝ}
 private lemma pairwise_disjoint_parabolicRieszShells {R : ℝ} (hR : 0 < R)
     (z : ParabolicPoint) :
     Pairwise (Function.onFun Disjoint (fun k : {k : ℤ // k < 0} =>
-      parabolicRieszShell R k.1 z)) := by
+      parabolicRieszShell R k.val z)) := by
   intro k l hkl
-  change Disjoint (parabolicRieszShell R k.1 z) (parabolicRieszShell R l.1 z)
+  change Disjoint (parabolicRieszShell R k.val z) (parabolicRieszShell R l.val z)
   rw [Set.disjoint_left]
   intro w hwk hwl
   rcases lt_or_gt_of_ne hkl with hlt | hgt
-  · have hpow : (2 : ℝ) ^ ((k.1 : ℝ) + 1) ≤ (2 : ℝ) ^ (l.1 : ℝ) := by
+  · have hpow : (2 : ℝ) ^ ((k.val : ℝ) + 1) ≤ (2 : ℝ) ^ (l.val : ℝ) := by
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
       exact_mod_cast (Int.add_one_le_iff.mpr hlt)
     exact (not_lt_of_ge ((mul_le_mul_of_nonneg_right hpow hR.le).trans
       hwl.1)) hwk.2
-  · have hpow : (2 : ℝ) ^ ((l.1 : ℝ) + 1) ≤ (2 : ℝ) ^ (k.1 : ℝ) := by
+  · have hpow : (2 : ℝ) ^ ((l.val : ℝ) + 1) ≤ (2 : ℝ) ^ (k.val : ℝ) := by
       apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
       exact_mod_cast (Int.add_one_le_iff.mpr hgt)
     exact (not_lt_of_ge ((mul_le_mul_of_nonneg_right hpow hR.le).trans
@@ -262,7 +262,7 @@ theorem parabolicRho₂_zero_subset_singleton (z : ParabolicPoint) :
 private lemma local_shell_cover {z : ParabolicPoint} {R : ℝ} (hR : 0 < R) :
     {w | parabolicRho₂ z w < R} ⊆
       {w | parabolicRho₂ z w = 0} ∪
-        ⋃ k : {k : ℤ // k < 0}, parabolicRieszShell R k.1 z := by
+        ⋃ k : {k : ℤ // k < 0}, parabolicRieszShell R k.val z := by
   intro w hw
   by_cases hzero : parabolicRho₂ z w = 0
   · exact Or.inl hzero

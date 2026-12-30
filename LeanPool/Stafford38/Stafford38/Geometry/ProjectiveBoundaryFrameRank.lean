@@ -50,7 +50,7 @@ abbrev ChartAffineIndex (ι : Type v) (chart : ι) := {i : ι // i ≠ chart}
 /-- Differential of `q_i / q_chart` in the projective direction `w`. -/
 def chartDehomogenizedTangentColumn {ι : Type v} (chart : ι)
     (q w : ι → K) : ChartAffineIndex ι chart → K :=
-  fun i ↦ (w i.1 * q chart - q i.1 * w chart) / q chart ^ 2
+  fun i ↦ (w i.val * q chart - q i.val * w chart) / q chart ^ 2
 
 /-- Adjoin the projective position column to a family of tangent columns. -/
 def augmentedProjectiveMatrix {ι : Type v} {κ : Type w}

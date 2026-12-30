@@ -47,7 +47,7 @@ private theorem determinant_zero (T : Frame D) (hm : 0 < m) (hd : 0 < deg D) (w 
     rw [map_add, map_nsmul, deg_divs, add_zero, nsmul_eq_mul]
     exact mul_pos (by exact_mod_cast hm) hd)
   refine ⟨P, ?_⟩
-  rw [Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul, divs_apply] at pos
+  rw [add_apply, smul_apply, nsmul_eq_mul, divs_apply] at pos
   by_contra ne
   obtain ⟨nz, ord⟩ := P.res_ne_zero_iff.mp ne
   obtain ⟨u0, w0⟩ := mul_ne_zero_iff.mp nz
@@ -97,7 +97,7 @@ private theorem move_live (hm : 0 < m) (hd : deg D = m)
   refine ⟨P, x, x0, ?_⟩
   symm
   apply eq_of_le_of_deg_eq _ (by simp [hd])
-  rw [single_le_divisor ((mem_space_divs x0).mp x.property), Finsupp.add_apply,
+  rw [single_le_divisor ((mem_space_divs x0).mp x.property), add_apply,
     divs_apply, add_comm, ← T.ord_mul P x0]
   apply (live P).vanishing (T.reg P x.property) (mul_ne_zero (T.ne P) x0)
   simpa only [x, Submodule.coe_sum, Submodule.coe_smul_of_tower,

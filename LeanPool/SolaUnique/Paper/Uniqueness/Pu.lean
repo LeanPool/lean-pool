@@ -89,7 +89,7 @@ private theorem boundedFlux_pairing {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
       volume.real (Ω : Set (Fin n → ℝ)) ^ (1 / (p / (p - 1))) * ‖φ.grad‖ := by
     rw [hgNorm] at hHolder
     simpa [integral_const, μ, measureReal_def, Measure.restrict_apply_univ] using hHolder
-  have hg_le : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.1)
+  have hg_le : ‖φ.grad‖ ≤ ‖φ‖ := WithLp.norm_snd_le (x := φ.val)
   refine ⟨(hI.const_mul M).mono' hmeas hpoint, ?_⟩
   calc
     ‖∫ x, dot (B x) (WithLp.ofLp (φ.grad x)) ∂μ‖ ≤ ∫ x, M * ‖φ.grad x‖ ∂μ :=

@@ -316,7 +316,8 @@ theorem measurableEmbedding_pairOfSum : MeasurableEmbedding pairOfSum :=
 theorem integral_comp_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι] {N : Matrix ι ι ℝ}
     (hN : N.det ≠ 0) (g : (ι → ℝ) → ℂ) :
     ∫ u, g (N *ᵥ u) = (|N.det|⁻¹ : ℝ) • ∫ u, g u := by
-  have h0 : LinearMap.det (Matrix.toLin' N) ≠ 0 := by rwa [LinearMap.det_toLin']
+  have h0 : LinearMap.det (Matrix.toLin' N) ≠ 0 := by
+    rwa [Matrix.toLin'_apply', Matrix.det_mulVecLin]
   let e : (ι → ℝ) ≃L[ℝ] (ι → ℝ) :=
     ((Matrix.toLin' N).equivOfDetNeZero h0).toContinuousLinearEquiv
   have he : (e : (ι → ℝ) → (ι → ℝ)) = Matrix.toLin' N := rfl
@@ -326,15 +327,16 @@ theorem integral_comp_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι] {N : Mat
     rw [he]
     exact Measure.map_linearMap_addHaar_eq_smul_addHaar volume h0
   have := hemb.integral_map (μ := volume) g
-  rw [hmap, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), LinearMap.det_toLin',
-    abs_inv] at this
+  rw [hmap, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _),
+    Matrix.toLin'_apply', Matrix.det_mulVecLin, abs_inv] at this
   rw [this]
   rfl
 
 theorem integrable_comp_mulVec_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {N : Matrix ι ι ℝ}
     (hN : N.det ≠ 0) {g : (ι → ℝ) → ℂ} :
     Integrable (fun u => g (N *ᵥ u)) ↔ Integrable g := by
-  have h0 : LinearMap.det (Matrix.toLin' N) ≠ 0 := by rwa [LinearMap.det_toLin']
+  have h0 : LinearMap.det (Matrix.toLin' N) ≠ 0 := by
+    rwa [Matrix.toLin'_apply', Matrix.det_mulVecLin]
   let e : (ι → ℝ) ≃L[ℝ] (ι → ℝ) :=
     ((Matrix.toLin' N).equivOfDetNeZero h0).toContinuousLinearEquiv
   have he : (e : (ι → ℝ) → (ι → ℝ)) = Matrix.toLin' N := rfl

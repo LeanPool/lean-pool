@@ -184,25 +184,20 @@ include hC0 hCH in
 /-- **A frozen-weight Riemann sum converges in `L¹` at rate `√(T/m)`.** For a bounded
 `L`-Lipschitz `φ` on the state space and a bounded time density `wgt`, the sum of `φ(X_{tᵢ})`
 against the cell integrals of `wgt` approximates `∫_0^T φ(X_s)·wgt_s ds`. -/
-theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
-    (h : IsVectorItoVersion W ℱ hcoord H hHm hHp hHs X₀ bdrift X)
-    (hbm : ∀ m, Measurable (Function.uncurry (bdrift m))) {B : ℝ} (hB0 : 0 ≤ B)
-    (hB : ∀ (m : Fin n) (ω : Ω) (s : ℝ), |bdrift m ω s| ≤ B)
-    (wgt : Ω → ℝ → ℝ) (hwm : Measurable (Function.uncurry wgt))
-    {A : ℝ} (hA0 : 0 ≤ A) (hA : ∀ (ω : Ω) (s : ℝ), |wgt ω s| ≤ A)
-    {φ : (Fin n → ℝ) → ℝ} (hφc : Continuous φ) {Kφ : ℝ} (hφbd : ∀ x, |φ x| ≤ Kφ)
-    {Mφ L : ℝ} (hMφ0 : 0 ≤ Mφ) (hL0 : 0 ≤ L)
-    (hφaff : ∀ x y : Fin n → ℝ, |φ x - φ y| ≤ Mφ + L * ‖x - y‖)
-    {T : ℝ} (hT : 0 < T) {m : ℕ} (hm0 : m ≠ 0) :
-    Integrable (fun ω : Ω =>
+theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le (h : IsVectorItoVersion W ℱ hcoord H
+    hHm hHp hHs X₀ bdrift X) (hbm : ∀ m, Measurable (Function.uncurry (bdrift m))) {B : ℝ} (hB0 :
+    0 ≤ B) (hB : ∀ (m : Fin n) (ω : Ω) (s : ℝ), |bdrift m ω s| ≤ B) (wgt : Ω → ℝ → ℝ) (hwm :
+    Measurable (Function.uncurry wgt)) {A : ℝ} (hA0 : 0 ≤ A) (hA : ∀ (ω : Ω) (s : ℝ), |wgt ω s| ≤
+    A) {φ : (Fin n → ℝ) → ℝ} (hφc : Continuous φ) {Kφ : ℝ} (hφbd : ∀ x, |φ x| ≤ Kφ) {Mφ L : ℝ}
+    (hMφ0 : 0 ≤ Mφ) (hL0 : 0 ≤ L) (hφaff : ∀ x y : Fin n → ℝ, |φ x - φ y| ≤ Mφ + L * ‖x - y‖) {T :
+    ℝ} (hT : 0 < T) {m : ℕ} (hm0 : m ≠ 0) : Integrable (fun ω : Ω =>
         (∑ i ∈ Finset.range m, φ (X (unifGrid T m i) ω)
             * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
           - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume) P
-      ∧ ∫ ω, |(∑ i ∈ Finset.range m, φ (X (unifGrid T m i) ω)
-            * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
-          - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume| ∂P
-        ≤ Mφ * A * T + L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
-          + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ)))))) := by
+      ∧ ∫ ω, |(∑ i ∈ Finset.range m, φ (X (unifGrid T m i) ω) * ∫ s in Set.Ioc (unifGrid T m i)
+        (unifGrid T m (i + 1)), wgt ω s ∂volume) - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s
+        ∂volume| ∂P ≤ Mφ * A * T + L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ)) + (d : ℝ) * (C *
+        Real.sqrt (T / (m : ℝ)))))) := by
   classical
   have hm' : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hm0)
   have hTm0 : (0 : ℝ) ≤ T / (m : ℝ) := (div_pos hT hm').le
@@ -221,23 +216,19 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
   have hcellb : ∀ (ω : Ω) (i : ℕ), IntegrableOn (wgt ω)
       (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := fun ω i =>
     integrableOn_of_bounded_of_measurable (hwmeas ω) (hA ω) (hcellT i)
-  have hcellg : ∀ (ω : Ω) (i : ℕ),
-      IntegrableOn (fun s => φ (X s ω) * wgt ω s)
+  have hcellg : ∀ (ω : Ω) (i : ℕ), IntegrableOn (fun s => φ (X s ω) * wgt ω s)
         (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := fun ω i =>
     integrableOn_of_bounded_of_measurable (hgmeas ω) (hgbd ω) (hcellT i)
-  have hcelld : ∀ (ω : Ω) (i : ℕ),
-      IntegrableOn (fun s => (φ (X (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s)
-        (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := by
+  have hcelld : ∀ (ω : Ω) (i : ℕ), IntegrableOn (fun s => (φ (X (unifGrid T m i) ω) - φ (X s ω)) *
+      wgt ω s) (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := by
     intro ω i
-    refine integrableOn_of_bounded_of_measurable (B := (Kφ + Kφ) * A)
-      (f := fun s => (φ (X (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s)
-      (((measurable_const).sub (hφc.measurable.comp (hXmeas ω))).mul (hwmeas ω))
-      (fun s => ?_) (hcellT i)
+    refine integrableOn_of_bounded_of_measurable (B := (Kφ + Kφ) * A) (f := fun s => (φ (X
+      (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s) (((measurable_const).sub (hφc.measurable.comp
+      (hXmeas ω))).mul (hwmeas ω)) (fun s => ?_) (hcellT i)
     rw [abs_mul]
     exact mul_le_mul ((abs_sub_le_abs_add_abs _ _).trans (add_le_add (hφbd _) (hφbd _)))
       (hA ω s) (abs_nonneg _) (by linarith)
-  have hcellL : ∀ (ω : Ω) (i : ℕ),
-      IntegrableOn (fun s => L * A * ‖X (unifGrid T m i) ω - X s ω‖)
+  have hcellL : ∀ (ω : Ω) (i : ℕ), IntegrableOn (fun s => L * A * ‖X (unifGrid T m i) ω - X s ω‖)
         (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := by
     intro ω i
     refine MeasureTheory.IntegrableOn.mono_set ?_ Set.Ioc_subset_Icc_self
@@ -248,22 +239,18 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
     intro i
     refine MeasureTheory.IntegrableOn.mono_set ?_ Set.Ioc_subset_Icc_self
     exact Continuous.integrableOn_Icc continuous_const
-  have hcellLM : ∀ (ω : Ω) (i : ℕ),
-      IntegrableOn (fun s => Mφ * A + L * A * ‖X (unifGrid T m i) ω - X s ω‖)
-        (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := fun ω i =>
+  have hcellLM : ∀ (ω : Ω) (i : ℕ), IntegrableOn (fun s => Mφ * A + L * A * ‖X (unifGrid T m i) ω
+      - X s ω‖) (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1))) volume := fun ω i =>
     (hcellC i).add (hcellL ω i)
-  have hpart : ∀ ω : Ω,
-      ∑ i ∈ Finset.range m, ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
-          φ (X s ω) * wgt ω s ∂volume
-        = ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume := fun ω =>
+  have hpart : ∀ ω : Ω, ∑ i ∈ Finset.range m, ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i +
+      1)), φ (X s ω) * wgt ω s ∂volume = ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume :=
+      fun ω =>
     sum_setIntegral_unifGrid hT hm0 (hgmeas ω) (hgbd ω)
-  have hcell : ∀ (ω : Ω) (i : ℕ),
-      φ (X (unifGrid T m i) ω)
-          * (∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
-        - ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), φ (X s ω) * wgt ω s ∂volume
-      = ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
-          (φ (X (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s ∂volume :=
-    fun ω i => mul_setIntegral_sub_eq _ measurableSet_Ioc (hcellb ω i) (hcellg ω i)
+  have hcell : ∀ (ω : Ω) (i : ℕ), φ (X (unifGrid T m i) ω) * (∫ s in Set.Ioc (unifGrid T m i)
+    (unifGrid T m (i + 1)), wgt ω s ∂volume) - ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i +
+    1)), φ (X s ω) * wgt ω s ∂volume = ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), (φ
+    (X (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s ∂volume := fun ω i => mul_setIntegral_sub_eq _
+    measurableSet_Ioc (hcellb ω i) (hcellg ω i)
   have hcellvol : ∀ i : ℕ,
       (volume : Measure ℝ).real (Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)))
         = T / (m : ℝ) := by
@@ -272,8 +259,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
   have hcellle : ∀ (ω : Ω) (i : ℕ),
       |∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
           (φ (X (unifGrid T m i) ω) - φ (X s ω)) * wgt ω s ∂volume|
-      ≤ Mφ * A * (T / (m : ℝ))
-        + ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
+      ≤ Mφ * A * (T / (m : ℝ)) + ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
             L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume := by
     intro ω i
     refine (MeasureTheory.abs_integral_le_integral_abs).trans ?_
@@ -285,8 +271,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
       rw [abs_mul]
       calc |φ (X (unifGrid T m i) ω) - φ (X s ω)| * |wgt ω s|
           ≤ (Mφ + L * ‖X (unifGrid T m i) ω - X s ω‖) * A :=
-            mul_le_mul (hφaff _ _) (hA ω s) (abs_nonneg _)
-              (by positivity)
+            mul_le_mul (hφaff _ _) (hA ω s) (abs_nonneg _) (by positivity)
         _ = Mφ * A + L * A * ‖X (unifGrid T m i) ω - X s ω‖ := by ring
     refine hstep.trans (le_of_eq ?_)
     rw [MeasureTheory.integral_add (hcellC i) (hcellL ω i),
@@ -296,8 +281,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
       |(∑ i ∈ Finset.range m, φ (X (unifGrid T m i) ω)
             * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
           - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume|
-      ≤ Mφ * A * T
-        + ∑ i ∈ Finset.range m, ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
+      ≤ Mφ * A * T + ∑ i ∈ Finset.range m, ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
             L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume := by
     intro ω
     rw [← hpart ω, ← Finset.sum_sub_distrib]
@@ -305,8 +289,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
     have hsum : ∑ i ∈ Finset.range m,
         |φ (X (unifGrid T m i) ω)
               * (∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
-            - ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
-                φ (X s ω) * wgt ω s ∂volume|
+            - ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), φ (X s ω) * wgt ω s ∂volume|
         ≤ ∑ i ∈ Finset.range m, (Mφ * A * (T / (m : ℝ))
             + ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
                 L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume) := by
@@ -340,15 +323,13 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
           - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume) P := by
     refine (MeasureTheory.integrable_const (2 * (Kφ * A * T))).mono
       hZmeas.aestronglyMeasurable (Filter.Eventually.of_forall fun ω => ?_)
-    rw [Real.norm_eq_abs, Real.norm_eq_abs,
-      abs_of_nonneg (le_trans (abs_nonneg _) (hZbd ω))]
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (le_trans (abs_nonneg _) (hZbd ω))]
     exact hZbd ω
   have hRHS0 : (0 : ℝ) ≤ Mφ * A * T + L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
       + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ)))))) := by
     have hT0 : (0 : ℝ) ≤ T := hT.le
     positivity
-  refine ⟨hZint, integral_le_of_lintegral_ofReal_le hZint.abs (fun ω => abs_nonneg _)
-    hRHS0 ?_⟩
+  refine ⟨hZint, integral_le_of_lintegral_ofReal_le hZint.abs (fun ω => abs_nonneg _) hRHS0 ?_⟩
   have hwin : ∀ i : ℕ, ∫⁻ ω, ∫⁻ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
         ENNReal.ofReal ‖X (unifGrid T m i) ω - X s ω‖ ∂volume ∂P
       ≤ ENNReal.ofReal ((T / (m : ℝ)) * ((n : ℝ) * (B * (T / (m : ℝ))
@@ -367,11 +348,9 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
     refine ENNReal.measurable_ofReal.comp (measurable_setIntegral ?_ _)
     exact measurable_const.mul
       ((((h.measurable (unifGrid T m i)).comp measurable_fst).sub h.measurable_uncurry).norm)
-  have hYle : ∫⁻ ω, ∑ i ∈ Finset.range m, ENNReal.ofReal
-        (∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
-          L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume) ∂P
-      ≤ ENNReal.ofReal (L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
-        + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ))))))) :=
+  have hYle : ∫⁻ ω, ∑ i ∈ Finset.range m, ENNReal.ofReal (∫ s in Set.Ioc (unifGrid T m i)
+    (unifGrid T m (i + 1)), L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume) ∂P ≤ ENNReal.ofReal (L
+    * A * (T * ((n : ℝ) * (B * (T / (m : ℝ)) + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ))))))) :=
     lintegral_vectorTime_mesh_error_le hm0 hT hB0 hC0 hLA0 hcellL hwin hmeasCell
   have hMAT0 : (0 : ℝ) ≤ Mφ * A * T := by positivity
   have hLAT0 : (0 : ℝ) ≤ L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
@@ -382,8 +361,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
         |(∑ i ∈ Finset.range m, φ (X (unifGrid T m i) ω)
               * ∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)), wgt ω s ∂volume)
             - ∫ s in Set.Ioc (0 : ℝ) T, φ (X s ω) * wgt ω s ∂volume| ∂P
-      ≤ ∫⁻ _ω : Ω, ENNReal.ofReal (Mφ * A * T) ∂P
-        + ∫⁻ ω, ∑ i ∈ Finset.range m, ENNReal.ofReal
+      ≤ ∫⁻ _ω : Ω, ENNReal.ofReal (Mφ * A * T) ∂P + ∫⁻ ω, ∑ i ∈ Finset.range m, ENNReal.ofReal
             (∫ s in Set.Ioc (unifGrid T m i) (unifGrid T m (i + 1)),
               L * A * ‖X (unifGrid T m i) ω - X s ω‖ ∂volume) ∂P := by
         rw [← MeasureTheory.lintegral_add_left measurable_const]
@@ -395,8 +373,7 @@ theorem IsVectorItoVersion.integral_abs_frozenRiemann_sub_le
         rw [ENNReal.ofReal_sum_of_nonneg]
         intro i _
         exact MeasureTheory.integral_nonneg fun s => by positivity
-    _ ≤ ENNReal.ofReal (Mφ * A * T)
-        + ENNReal.ofReal (L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
+    _ ≤ ENNReal.ofReal (Mφ * A * T) + ENNReal.ofReal (L * A * (T * ((n : ℝ) * (B * (T / (m : ℝ))
           + (d : ℝ) * (C * Real.sqrt (T / (m : ℝ))))))) := by
         rw [MeasureTheory.lintegral_const, measure_univ, mul_one]
         exact add_le_add le_rfl hYle

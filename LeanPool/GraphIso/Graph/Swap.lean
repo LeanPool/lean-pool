@@ -187,10 +187,10 @@ theorem swapFun_swapFun (φ : Perm (Fin n)) {v : ℕ} (hv : v < 2 * n) :
 
 /-- The automorphism of the union exchanging the sides by `φ`. -/
 def swapPerm (n : ℕ) (φ : Perm (Fin n)) : Perm (Fin (2 * n)) where
-  toFun v := ⟨swapFun n φ v, swapFun_lt φ v.2⟩
-  invFun v := ⟨swapFun n φ v, swapFun_lt φ v.2⟩
-  left_inv v := Fin.ext (swapFun_swapFun φ v.2)
-  right_inv v := Fin.ext (swapFun_swapFun φ v.2)
+  toFun v := ⟨swapFun n φ v, swapFun_lt φ v.isLt⟩
+  invFun v := ⟨swapFun n φ v, swapFun_lt φ v.isLt⟩
+  left_inv v := Fin.ext (swapFun_swapFun φ v.isLt)
+  right_inv v := Fin.ext (swapFun_swapFun φ v.isLt)
 
 theorem act_swapPerm (φ : Perm (Fin n)) {v : ℕ} (hv : v < 2 * n) :
     act (swapPerm n φ) v = swapFun n φ v := by
@@ -400,11 +400,11 @@ theorem exists_iso_of_swap {g : Perm (Fin (2 * n))}
   have hb := hX.lt a b hab
   let f : Fin n → Fin n := fun x => ⟨act g x - n, by
     have := act_lt g (show x.val < 2 * n by omega)
-    have := hside x x.2
+    have := hside x x.isLt
     omega⟩
   have hf : Function.Injective f := fun x y h => by
-    have hx := hside x x.2
-    have hy := hside y y.2
+    have hx := hside x x.isLt
+    have hy := hside y y.isLt
     have : act g x = act g y := by
       have := congrArg Fin.val h
       simp only [f] at this

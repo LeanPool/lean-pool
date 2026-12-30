@@ -527,7 +527,7 @@ theorem cellComplexFourierMode_eq (n : Fin 2 → ℤ) (x : Vec 2) :
     Complex.ofRealCLM_apply, seamDotPairing_apply, vecDot,
     Complex.ofReal_sum, Complex.ofReal_mul, smul_eq_mul, Finset.mul_sum]
   rw [Complex.exp_sum]
-  simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply]
+  simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply]
   apply Finset.prod_congr rfl
   intro i _
   simp only [Complex.ofReal_one, div_one]
@@ -775,8 +775,9 @@ theorem hilbertFrequencyTranslation_ae (v : HilbertTwo)
 theorem hilbertCharacterModulationOperator_schwartz (v : HilbertTwo) (f : 𝓢(HilbertTwo, ℂ)) :
     hilbertCharacterModulationOperator v (f.toLp 2) = (hilbertSchwartzModulation v f).toLp 2 := by
   apply Lp.ext
-  filter_upwards [hilbertCharacterModulationOperator_ae v (f.toLp 2), f.coeFn_toLp 2,
-    (hilbertSchwartzModulation v f).coeFn_toLp 2] with x hx hf hm
+  have htwo : (2 : ENNReal) ≠ 0 := by norm_num
+  filter_upwards [hilbertCharacterModulationOperator_ae v (f.toLp 2), f.coeFn_toLp htwo,
+    (hilbertSchwartzModulation v f).coeFn_toLp htwo] with x hx hf hm
   rw [hx, hf, hm, hilbertSchwartzModulation_apply]
 
 end AVRegularity.CycleWords
@@ -887,7 +888,7 @@ theorem planeFrequency_L2_density_finite (a : Vec 2) (P : ℝ) (hP : 0 < P)
   have hi : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ)) < ⊤ := by
     simpa only [ENNReal.toReal_ofNat] using
       (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hf)
+        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hf.eLpNorm_lt_top)
   rw [planeFrequency_lintegral_fibre_tiling a P hP _ hm] at hi
   apply ae_lt_top' _ hi.ne
   apply AEMeasurable.tsum

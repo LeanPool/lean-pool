@@ -138,7 +138,7 @@ theorem exists_unique_dual_of_wolffEnergy {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (
       (ENNReal.ofReal C * wolffEnergy p hp (σ.map Subtype.val) 1 ^ (1 / (p / (p - 1)))).toReal *
         ‖f3bProj D p x‖ := by
     intro x
-    obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.2
+    obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.property
     have h := F3b_norm_le D p hBtop (hbound D σ hE1 _ _ hφ hφc hφs hφv hφg)
     exact (congrArg norm (PLaplace.smoothTestPairIntegral_apply D p σ x)).trans_le
       (h.trans_eq (congrArg (fun t => _ * ‖t‖) (PLaplace.smoothTestPairProj_apply D p x)).symm)

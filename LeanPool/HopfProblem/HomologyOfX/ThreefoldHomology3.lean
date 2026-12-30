@@ -451,8 +451,8 @@ private def ThreefoldHomology.disjointOpenUnionHomeomorph {ι X : Type*} [Topolo
     (Equiv.ofBijective _
           (Set.sigmaToiUnion_bijective (fun i => (U i : Set X)) h)).toHomeomorphOfContinuousOpen
       ?_ ?_
-  · exact continuous_sigma (fun i => continuous_subtype_val.subtype_mk _)
-  · exact isOpenMap_sigma.mpr (fun i => (U i).isOpen.isOpenMap_subtype_val.subtype_mk _)
+  · exact continuous_sigma (fun i => continuous_subtypeVal.subtype_mk _)
+  · exact isOpenMap_sigma.mpr (fun i => (U i).isOpen.isOpenMap_subtypeVal.subtype_mk _)
 
 private def
     ThreefoldHomology.starFillings : TopologicalSpace.Opens SpecialPeriods.Threefold.Space :=
@@ -554,14 +554,14 @@ private def ThreefoldHomology.starOverlapHomeomorph :
 private def ThreefoldHomology.fillingToStar (i : SpecialPeriods.Threefold.Puncture) :
     C(SpecialPeriods.Threefold.localPiece (Option.some i), starFillings) :=
   (ContinuousMap.inclusion (filling_le_starFillings i)).comp
-    (originalPatchHomeomorph (Option.some i) :
+    ((originalPatchHomeomorph (Option.some i)).toContinuousMap :
       C(SpecialPeriods.Threefold.localPiece (Option.some i),
         SpecialPeriods.Threefold.liftedPatch (Option.some i)))
 
 private def ThreefoldHomology.overlapToStar (i : SpecialPeriods.Threefold.Puncture) :
     C(SpecialPeriods.Threefold.RegularOverlap i, starOverlap) :=
   ⟨fun x => ⟨x.val, x.property.1, filling_le_starFillings i x.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 private def ThreefoldHomology.starOverlapToRegularPatch :
     C(starOverlap, SpecialPeriods.Threefold.liftedPatch Option.none) :=
@@ -572,7 +572,7 @@ private def ThreefoldHomology.starOverlapToFillings : C(starOverlap, starFilling
 
 private def ThreefoldHomology.starOverlapToRegular :
     C(starOverlap, SpecialPeriods.Threefold.SpecialRegularFamily) :=
-  (originalRegularPatchHomeomorph.symm :
+  (originalRegularPatchHomeomorph.symm.toContinuousMap :
         C(SpecialPeriods.Threefold.liftedPatch Option.none,
           SpecialPeriods.Threefold.SpecialRegularFamily)).comp
     starOverlapToRegularPatch
@@ -599,7 +599,7 @@ private theorem ThreefoldHomology.fillingToStar_ambient (i : SpecialPeriods.Thre
 
 private theorem
     ThreefoldHomology.starFillingsHomeomorph_sigmaMk (i : SpecialPeriods.Threefold.Puncture) :
-    (starFillingsHomeomorph :
+    (starFillingsHomeomorph.toContinuousMap :
             C((Σ j : SpecialPeriods.Threefold.Puncture,
                 SpecialPeriods.Threefold.localPiece (Option.some j)),
               starFillings)).comp
@@ -612,7 +612,7 @@ private theorem
 
 private theorem
     ThreefoldHomology.starOverlapHomeomorph_sigmaMk (i : SpecialPeriods.Threefold.Puncture) :
-    (starOverlapHomeomorph :
+    (starOverlapHomeomorph.toContinuousMap :
             C((Σ j : SpecialPeriods.Threefold.Puncture,
                 SpecialPeriods.Threefold.RegularOverlap j),
               starOverlap)).comp
@@ -660,7 +660,7 @@ private theorem ThreefoldHomology.starRegularHomologyEquiv_apply (n : ℕ)
         n) :
     starRegularHomologyEquiv n a =
       SingularMayerVietoris.singularHomologyMap
-        (originalRegularPatchHomeomorph.symm :
+        (originalRegularPatchHomeomorph.symm.toContinuousMap :
           C(SpecialPeriods.Threefold.liftedPatch Option.none,
             SpecialPeriods.Threefold.SpecialRegularFamily))
         n a :=
@@ -671,7 +671,7 @@ private theorem ThreefoldHomology.starFillingsHomologyEquiv_symm_apply (n : ℕ)
     (a : StarFillingHomology n) :
     (starFillingsHomologyEquiv n).symm a =
       SingularMayerVietoris.singularHomologyMap
-        (starFillingsHomeomorph :
+        (starFillingsHomeomorph.toContinuousMap :
           C((Σ i : SpecialPeriods.Threefold.Puncture,
               SpecialPeriods.Threefold.localPiece (Option.some i)),
             starFillings))
@@ -688,7 +688,7 @@ private theorem ThreefoldHomology.starOverlapHomologyEquiv_symm_apply (n : ℕ)
     (a : StarOverlapHomology n) :
     (starOverlapHomologyEquiv n).symm a =
       SingularMayerVietoris.singularHomologyMap
-        (starOverlapHomeomorph :
+        (starOverlapHomeomorph.toContinuousMap :
           C((Σ i : SpecialPeriods.Threefold.Puncture, SpecialPeriods.Threefold.RegularOverlap i),
             starOverlap))
         n
@@ -710,7 +710,7 @@ private theorem ThreefoldHomology.starFillingsHomologyEquiv_symm_single (n : ℕ
     ThreefoldHomologyStarCoproduct.sigmaHomologyEquiv_symm_single]
   change
     SingularMayerVietoris.singularHomologyMap
-        (starFillingsHomeomorph :
+        (starFillingsHomeomorph.toContinuousMap :
           C((Σ i : SpecialPeriods.Threefold.Puncture,
               SpecialPeriods.Threefold.localPiece (Option.some i)),
             starFillings))
@@ -728,7 +728,7 @@ private theorem ThreefoldHomology.starOverlapHomologyEquiv_symm_single (n : ℕ)
     ThreefoldHomologyStarCoproduct.sigmaHomologyEquiv_symm_single]
   change
     SingularMayerVietoris.singularHomologyMap
-        (starOverlapHomeomorph :
+        (starOverlapHomeomorph.toContinuousMap :
           C((Σ i : SpecialPeriods.Threefold.Puncture, SpecialPeriods.Threefold.RegularOverlap i),
             starOverlap))
         n (SingularMayerVietoris.singularHomologyMap (ContinuousMap.sigmaMk i) n a) =
@@ -836,7 +836,7 @@ private theorem ThreefoldHomology.starRegularHomologyEquiv_ambient (n : ℕ) :
   change
     (SingularMayerVietoris.singularHomologyMap originalRegularInclusion n).comp
         (SingularMayerVietoris.singularHomologyMap
-          (originalRegularPatchHomeomorph.symm :
+          (originalRegularPatchHomeomorph.symm.toContinuousMap :
             C(SpecialPeriods.Threefold.liftedPatch Option.none,
               SpecialPeriods.Threefold.SpecialRegularFamily))
           n) =
@@ -878,7 +878,7 @@ private theorem ThreefoldHomology.starFillingsHomologyEquiv_ambient (n : ℕ) :
         n := by
   apply starFillingsHomology_hom_ext n
   intro i a
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, starFillingsHomologyEquiv_inclusion,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, starFillingsHomologyEquiv_inclusion,
     starFillingsToSpaceHomologyMap_single]
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
     fillingToStar_ambient]
@@ -2226,7 +2226,8 @@ private theorem ThreefoldHomology.CapElimination.cuspMonodromy_three_coordinates
   change
     PeriodFamily.FlatTorus.singularH3Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleCuspGenerator :
+          ((SpecialPeriods.triangleTorusHomeomorph
+              SpecialPeriods.triangleCuspGenerator).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           3 a) =
       _
@@ -2874,7 +2875,7 @@ private theorem ThreefoldHomology.DeltaSweep.realCast_deltaLattice :
 
 private def ThreefoldHomology.DeltaSweep.deltaCircle :
     C((PeriodTorusHigherHomology.CircleTopology.Circle), RealTorus₄) :=
-  (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm :
+  (PeriodTorusHigherHomology.flatTorusCircleHomeomorph.symm.toContinuousMap :
         C(PeriodTorusHigherHomology.ProductTorus 4, RealTorus₄)).comp
     (PeriodTorusHigherHomology.coordinateCircleMap deltaLattice)
 
@@ -2939,7 +2940,7 @@ attribute [local instance] SpecialPeriods.Threefold.chartedSpace
 private def ThreefoldHomology.DeltaSweep.centralFlatPeriodCover (j : Elliptic.Kind) :
     C(RealTorus₄, SpecialPeriods.EllipticFilling.SpecialCentralSurface j) :=
   (SpecialPeriods.EllipticFilling.specialCentralPeriodCover j).comp
-    (centralPeriodCoordinateHomeomorph j :
+    ((centralPeriodCoordinateHomeomorph j).toContinuousMap :
       C(RealTorus₄, SpecialPeriods.EllipticFilling.SpecialCentralPeriodTorus j))
 
 attribute [local instance] SpecialPeriods.Threefold.chartedSpace
@@ -4247,7 +4248,8 @@ private theorem ThreefoldHomology.ThirdDegree.cuspMonodromy_two_coordinates
   change
     PeriodFamily.FlatTorus.singularH2Coordinates
         (SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.triangleTorusHomeomorph SpecialPeriods.triangleCuspGenerator :
+          ((SpecialPeriods.triangleTorusHomeomorph
+              SpecialPeriods.triangleCuspGenerator).toContinuousMap :
             C(RealTorus₄, RealTorus₄))
           2 a) =
       _
@@ -5177,16 +5179,19 @@ private theorem ThreefoldHomology.EllipticFibre.periodHomologyEquiv_affine (j : 
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     PeriodTorusHigherHomology.homeomorphHomologyEquiv (Elliptic.flatTorusPeriodHomeomorph p.val) n
         (SingularMayerVietoris.singularHomologyMap
-          (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) n a) =
+          ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) n a) =
       SingularMayerVietoris.singularHomologyMap
-        (Elliptic.HigherHomology.periodAffineHomeomorph j p : C(p.val.Torus, p.val.Torus)) n
+        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus,
+            p.val.Torus)) n
         (PeriodTorusHigherHomology.homeomorphHomologyEquiv
           (Elliptic.flatTorusPeriodHomeomorph p.val) n a) := by
   have h :
-    (Elliptic.flatTorusPeriodHomeomorph p.val : C(RealTorus₄, p.val.Torus)).comp
-        (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) =
-      (Elliptic.HigherHomology.periodAffineHomeomorph j p : C(p.val.Torus, p.val.Torus)).comp
-        (Elliptic.flatTorusPeriodHomeomorph p.val : C(RealTorus₄, p.val.Torus)) := by
+    ((Elliptic.flatTorusPeriodHomeomorph p.val).toContinuousMap : C(RealTorus₄, p.val.Torus)).comp
+        ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) =
+      ((Elliptic.HigherHomology.periodAffineHomeomorph j p).toContinuousMap : C(p.val.Torus,
+          p.val.Torus)).comp
+        ((Elliptic.flatTorusPeriodHomeomorph p.val).toContinuousMap : C(RealTorus₄,
+            p.val.Torus)) := by
     ext x
     exact Elliptic.flatTorusAffine_periodHomeomorph j p j.twist x
   have hh :=
@@ -5201,9 +5206,11 @@ private theorem ThreefoldHomology.EllipticFibre.periodHomologyEquiv_affine_symm 
     (a : SingularMayerVietoris.SingularHomology RealTorus₄ n) :
     PeriodTorusHigherHomology.homeomorphHomologyEquiv (Elliptic.flatTorusPeriodHomeomorph p.val) n
         (SingularMayerVietoris.singularHomologyMap
-          ((Elliptic.flatTorusAffine j j.twist).symm : C(RealTorus₄, RealTorus₄)) n a) =
+          ((Elliptic.flatTorusAffine j j.twist).symm.toContinuousMap : C(RealTorus₄, RealTorus₄)) n
+              a) =
       SingularMayerVietoris.singularHomologyMap
-        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).symm : C(p.val.Torus, p.val.Torus))
+        ((Elliptic.HigherHomology.periodAffineHomeomorph j p).symm.toContinuousMap : C(p.val.Torus,
+            p.val.Torus))
         n
         (PeriodTorusHigherHomology.homeomorphHomologyEquiv
           (Elliptic.flatTorusPeriodHomeomorph p.val) n a) := by

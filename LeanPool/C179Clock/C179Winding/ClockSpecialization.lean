@@ -92,8 +92,9 @@ theorem original_recorders (a : Fin 5 → ℝ) (P Q : ℝ[X]) (r h : ℝ)
 line identity. The intercept is literally the selected physical y-rx. -/
 theorem specialize_original_real_clock {c : ℝ} (a : Fin 5 → analyticFuncs c)
     (x y : S) (x₀ y₀ : ℝ) (r : ℚ) (P Q : ℝ[X])
-    (hB : supportBipoly (fun i => (a i).1 c) = C (C (-(Q.coeff 1))⁻¹) * (C P - Q.map Polynomial.C))
-    (h3 : (a 3).1 c = 1) (hq : Q.coeff 1 ≠ 0)
+    (hB : supportBipoly (fun i => (a i).val c) =
+      C (C (-(Q.coeff 1))⁻¹) * (C P - Q.map Polynomial.C))
+    (h3 : (a 3).val c = 1) (hq : Q.coeff 1 ≠ 0)
     (hx : x.constantCoeff = (x₀ : ℂ)) (hy : y.constantCoeff = (y₀ : ℂ))
     (line : (hostPoly a).map (algebraMap (coeffField a) F) =
       ((guestPoly a).map (algebraMap (coeffField a) F)).comp

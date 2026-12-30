@@ -121,7 +121,7 @@ theorem det_eq_zero_of_dvd_kerDeg [Finite (Submodule.torsionBy ℤ (W⁄K).Point
   · rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul]
     exact hyp
   · rw [LinearMap.mem_ker, frobPencilEnd_eq_zero_iff]
-    exact y.2
+    exact y.property
   · intro h0
     exact hy0 (congrArg Subtype.val h0)
 

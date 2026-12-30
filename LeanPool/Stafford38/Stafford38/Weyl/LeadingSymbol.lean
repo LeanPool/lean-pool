@@ -72,8 +72,8 @@ theorem presentedPrincipalComponent_eq_zero_of_mem_of_lt {n L T : ℕ}
       by_contra hne
       have hle := (mem_presentedWeightPiece k w L z).mp hz m hne
       omega
-    simp only [hcoeff, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
-  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    simp only [hcoeff, AddMonoidAlgebra.coeff_zero, zero_apply]
+  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 theorem presentedPrincipalComponent_basis {n : ℕ}
     (w : PhaseVar n → ℕ) (N : ℕ) (m : PhaseVar n →₀ ℕ) :
@@ -88,12 +88,12 @@ theorem presentedPrincipalComponent_basis {n : ℕ}
     by_cases hmq : m = q
     · subst q
       simp [hm]
-    · simp [hmq]
-  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    · simp [Ne.symm hmq]
+  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases hqm : q = m
     · subst q
       simp [hm]
-    · simp [ Ne.symm hqm]
+    · simp [hqm]
 
 theorem weightedHomogeneousComponent_monomial {n N : ℕ}
     (w : PhaseVar n → ℕ) (m : PhaseVar n →₀ ℕ) (c : k) :
@@ -109,12 +109,12 @@ theorem weightedHomogeneousComponent_monomial {n N : ℕ}
     by_cases hmq : m = q
     · subst q
       simp [hm]
-    · simp [hmq]
-  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    · simp [Ne.symm hmq]
+  · simp only [ite_eq_right hm, AddMonoidAlgebra.coeff_zero, zero_apply]
     by_cases hqm : q = m
     · subst q
       simp [hm]
-    · simp [ Ne.symm hqm]
+    · simp [hqm]
 
 theorem weightedHomogeneousComponent_rename
     {n r T : ℕ} (wOld : PhaseVar n → ℕ) (wNew : PhaseVar r → ℕ)

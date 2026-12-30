@@ -34,7 +34,7 @@ theorem sphereMeasure_eq_of_negative_projection (ξ η : Measure S)
       = (η.restrict {x : S | ⟪(x : E), z⟫_ℝ ≤ 0}).map (fun x : S ↦ ⟪(x : E), z⟫_ℝ)) :
     ξ = η := by
   let p (z : E) (x : S) := ⟪(x : E), z⟫_ℝ
-  have hp (z : E) : Measurable (p z) := (continuous_subtype_val.inner continuous_const).measurable
+  have hp (z : E) : Measurable (p z) := (continuous_subtypeVal.inner continuous_const).measurable
   have hneg (z : E) : (ξ.map (p z)).restrict (Iic 0) = (η.map (p z)).restrict (Iic 0) := by
     rw [Measure.restrict_map (hp z) measurableSet_Iic, Measure.restrict_map (hp z)
       measurableSet_Iic]
@@ -48,12 +48,12 @@ theorem sphereMeasure_eq_of_negative_projection (ξ η : Measure S)
   have hproj (z : E) : ξ.map (p z) = η.map (p z) := by
     have H := Measure.restrict_union_congr.mpr ⟨hneg z, hpos z⟩
     simpa using H
-  apply (MeasurableEmbedding.subtype_coe (isClosed_sphere (x := (0 : E)) (ε :=
+  apply (MeasurableEmbedding.subtypeVal (isClosed_sphere (x := (0 : E)) (ε :=
     1)).measurableSet).map_injective
   apply Measure.ext_of_charFun
   funext z
-  rw [charFun_map_eq_charFun_map_inner_one measurable_subtype_coe.aemeasurable,
-    charFun_map_eq_charFun_map_inner_one (μ := η) measurable_subtype_coe.aemeasurable]
+  rw [charFun_map_eq_charFun_map_inner_one measurable_subtypeVal.aemeasurable,
+    charFun_map_eq_charFun_map_inner_one (μ := η) measurable_subtypeVal.aemeasurable]
   exact congrArg (fun μ : Measure ℝ ↦ charFun μ 1) (hproj z)
 
 end

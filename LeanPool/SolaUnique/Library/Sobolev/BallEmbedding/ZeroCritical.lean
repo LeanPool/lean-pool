@@ -82,11 +82,11 @@ theorem E2_grad_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s :
 
 theorem E2_continuous_value {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] : Continuous fun w : SobolevSpace D s => w.value :=
-  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 theorem E2_continuous_grad {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] : Continuous fun w : SobolevSpace D s => w.grad :=
-  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 /-- The classes of `C^∞_c(D)` tests form a linear subspace: every element of their span is
 itself such a class. -/
@@ -208,7 +208,7 @@ theorem E2_bound {n : ℕ} (hn : 2 ≤ n) {s : ℝ} [Fact (1 ≤ s)] (hsn : s < 
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] φ ∧
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (D : Set (Fin n → ℝ))]
-        fun x i => fderiv ℝ φ x (Pi.single i 1)} : Set (SobolevSpace D s)) := w.2
+        fun x i => fderiv ℝ φ x (Pi.single i 1)} : Set (SobolevSpace D s)) := w.property
   obtain ⟨u, hu, hlim⟩ := mem_closure_iff_seq_limit.mp hw
   have hk : ∀ k, eLpNorm (⇑(u k).value) (ENNReal.ofReal ((n : ℝ) * s / ((n : ℝ) - s)))
         (volume.restrict (D : Set (Fin n → ℝ))) ≤
@@ -269,7 +269,8 @@ theorem sobolev_zero {n : ℕ} (hn : 2 ≤ n) (s : ℝ) [Fact (1 ≤ s)] (hsn : 
     by positivity, fun D w => ?_⟩
   have hb := (E2_bound hn hsn D w).trans (mul_le_mul_of_nonneg_right
     (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right zero_le_one)) (by positivity))
-  exact ⟨memLp_iff.mpr
+  exact ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2
+      (div_pos (mul_pos (by positivity) (zero_lt_one.trans_le Fact.out)) (sub_pos.2 hsn)))).2
     (hb.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Lp.eLpNorm_lt_top _))), hb⟩
 
 end PLaplace

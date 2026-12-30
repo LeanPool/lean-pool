@@ -67,19 +67,19 @@ variable {F : Frame} {r : F.World}
 /-- Imported declaration from the Incompleteness formalization. -/
 def _root_.LO.Modal.Kripke.Frame.TreeUnravelling (F : Frame) (r : F.World) : Kripke.Frame where
   World := { c : List F.World | [r] <+: c ∧ c.IsChain F.Rel }
-  Rel cx cy := ∃ z, cx.1 ++ [z] = cy.1
+  Rel cx cy := ∃ z, cx.val ++ [z] = cy.val
   world_nonempty := ⟨[r], (by simp)⟩
 
 namespace Frame
 namespace TreeUnravelling
 
 @[simp 1100]
-lemma not_nil {c : (F.TreeUnravelling r).World} : c.1 ≠ [] := by
-  have := c.2.1;
+lemma not_nil {c : (F.TreeUnravelling r).World} : c.val ≠ [] := by
+  have := c.property.1;
   by_contra;
   simp_all;
 
-lemma rel_length {x y : (F.TreeUnravelling r).World} (h : x ≺ y) : x.1.length < y.1.length := by
+lemma rel_length {x y : (F.TreeUnravelling r).World} (h : x ≺ y) : x.val.length < y.val.length := by
   obtain ⟨z, hz⟩ := h;
   rw [←hz];
   simp;
@@ -98,33 +98,33 @@ lemma assymetric : Assymetric (F.TreeUnravelling r).Rel := by
 
 /-- Imported declaration from the Incompleteness formalization. -/
 def PMorphism (F : Frame) (r : F) : F.TreeUnravelling r →ₚ F where
-  toFun c := c.1.getLast (by simp)
+  toFun c := c.val.getLast (by simp)
   forth {cx cy} h := by
     obtain ⟨z, hz⟩ := h;
-    have hchain : (cx.1 ++ [z]).IsChain F.Rel := by
+    have hchain : (cx.val ++ [z]).IsChain F.Rel := by
       rw [hz]
-      exact cy.2.2
+      exact cy.property.2
     have h := (List.isChain_append.mp hchain).2.2
-    have hx : cx.1.getLast (by aesop) ∈ cx.1.getLast? :=
+    have hx : cx.val.getLast (by aesop) ∈ cx.val.getLast? :=
       List.getLast?_eq_getLast_of_ne_nil (by simp)
     have hy : z ∈ ([z] : List F.World).head? := by simp
-    have hlast? : cy.1.getLast? = some z := by
+    have hlast? : cy.val.getLast? = some z := by
       rw [←hz]
       simp
-    have hcy := List.getLast?_eq_getLast_of_ne_nil (l := cy.1) (by aesop)
+    have hcy := List.getLast?_eq_getLast_of_ne_nil (l := cy.val) (by aesop)
     simp_all
   back {cx y} h := by
     simp_all only [Set.mem_ofPred_eq];
-    use ⟨cx.1 ++ [y], ?_⟩;
+    use ⟨cx.val ++ [y], ?_⟩;
     · constructor;
       · simp;
       · use y;
     · constructor;
-      · obtain ⟨i, hi⟩ := cx.2.1;
+      · obtain ⟨i, hi⟩ := cx.property.1;
         use (i ++ [y]);
         simp_rw [←List.append_assoc, hi];
       · apply List.IsChain.append;
-        · exact cx.2.2;
+        · exact cx.property.2;
         · simp;
         · intro z hz; simp only [List.head?_cons, Option.mem_def, Option.some.injEq, forall_eq'];
           convert h;
@@ -142,11 +142,11 @@ abbrev _root_.LO.Modal.Kripke.Frame.TransitiveTreeUnravelling (F : Frame) (r :
 namespace Frame
 namespace TransitiveTreeUnravelling
 
-lemma not_nil {c : (F.TransitiveTreeUnravelling r).World} : c.1 ≠ [] := by
+lemma not_nil {c : (F.TransitiveTreeUnravelling r).World} : c.val ≠ [] := by
   simp_all
 
 lemma rel_length {x y : (F.TransitiveTreeUnravelling r).World} (Rxy : x ≺ y) :
-    x.1.length < y.1.length := by
+    x.val.length < y.val.length := by
   induction Rxy with
   | single Rxy => exact TreeUnravelling.rel_length Rxy;
   | tail _ h ih => have := TreeUnravelling.rel_length h; omega;
@@ -164,7 +164,7 @@ lemma rel_asymmetric : Assymetric (F.TransitiveTreeUnravelling r).Rel := by
   omega;
 
 lemma rel_def {x y : (F.TransitiveTreeUnravelling r).World} :
-    x ≺ y ↔ (x.1.length < y.1.length ∧ x.1 <+: y.1) := by
+    x ≺ y ↔ (x.val.length < y.val.length ∧ x.val <+: y.val) := by
   constructor;
   · intro Rxy;
     induction Rxy with
@@ -209,7 +209,7 @@ lemma rel_def {x y : (F.TransitiveTreeUnravelling r).World} :
 lemma rooted : (F.TransitiveTreeUnravelling r).isRooted ⟨[r], by tauto⟩ := by
   intro x ha;
   apply rel_def.mpr;
-  obtain ⟨zs, hzs⟩ := x.2.1;
+  obtain ⟨zs, hzs⟩ := x.property.1;
   constructor;
   · rw [←hzs];
     by_contra hC;
@@ -232,7 +232,7 @@ end Frame
 def _root_.LO.Modal.Kripke.Model.TreeUnravelling (M : Kripke.Model) (r : M.World) :
     Kripke.Model where
   toFrame := M.toFrame.TreeUnravelling r
-  Val c a := M.Val (c.1.getLast (by simp)) a
+  Val c a := M.Val (c.val.getLast (by simp)) a
 
 namespace Model
 namespace TreeUnravelling
@@ -251,7 +251,7 @@ end Model
 def _root_.LO.Modal.Kripke.Model.TransitiveTreeUnravelling (M : Kripke.Model) (r : M.World) :
     Kripke.Model where
   toFrame := M.toFrame.TransitiveTreeUnravelling r
-  Val c a := M.Val (c.1.getLast (by simp)) a
+  Val c a := M.Val (c.val.getLast (by simp)) a
 
 namespace Model
 namespace TransitiveTreeUnravelling
@@ -295,11 +295,11 @@ abbrev _root_.LO.Modal.Kripke.FiniteFrame.FiniteTransitiveTreeUnravelling
         exact
           Finite.of_injective
           (β := { x // List.IsChain (F.PointGenerated r).Rel x })
-          (fun x => ⟨x.1, x.2.2⟩)
+          (fun x => ⟨x.val, x.property.2⟩)
           (by
             intro x y hxy;
             apply Subtype.ext;
-            exact congrArg (fun z => z.1) hxy);
+            exact congrArg (fun z => z.val) hxy);
       exact List.chains_finite
         (Frame.PointGenerated.rel_transitive (F := F.toFrame) (r := r) F_trans)
         (Frame.PointGenerated.rel_irreflexive (F := F.toFrame) (r := r) F_irrefl)

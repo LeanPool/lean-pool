@@ -53,7 +53,7 @@ theorem word_eval (V : ι → GroupLieAlgebra I X) (w : Word ι) :
   | bracket u w i j =>
     change VectorField.mlieBracket I (u.eval (invariant V)).val (w.eval (invariant V)).val = _
     rw [i,j]
-    exact (mulInvariantVector_mlieBracket _ _).symm
+    exact (mulInvariantVectorField_mlieBracket _ _).symm
 
 theorem Hormander.algebra_span (h : Hormander V) :
     Submodule.span ℝ (range (algebra V)) = ⊤ := by

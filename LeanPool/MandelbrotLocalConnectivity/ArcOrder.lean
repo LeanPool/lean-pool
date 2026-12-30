@@ -583,7 +583,7 @@ lemma cov_locInj {Y : Set ℂ} {Q : ℂ → ℂ} {v : ℂ} (hQ : DiskCov Y Q v) 
   by
   rw [isLocallyInjective_iff_nhds]
   intro z
-  obtain ⟨e, he, heq⟩ := hQ.cov.isLocalHomeomorphOn z (hQ.maps z (mem_ball_zero_iff.1 z.2))
+  obtain ⟨e, he, heq⟩ := hQ.cov.isLocalHomeomorphOn z (hQ.maps z (mem_ball_zero_iff.1 z.property))
   exact ⟨e.source, e.open_source.mem_nhds he, heq ▸ e.injOn⟩
 
 /-- uniqueness of lifts of paths to the based disk -/
@@ -595,11 +595,11 @@ lemma cov_unique {Y : Set ℂ} {Q : ℂ → ℂ} {v : ℂ} (hQ : DiskCov Y Q v) 
   have : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.1 hS
   have h1 :=
     (T2Space.isSeparatedMap ((ball (0 : ℂ) 1).domRestrict Q)).eq_of_comp_eq (cov_locInj hQ)
-      (g₁ := fun s : S => (⟨g s, by simpa using hg1 s s.2⟩ : ball (0 : ℂ) 1)) (g₂ :=
-      fun s : S => (⟨d s, by simpa using hd1 s s.2⟩ : ball (0 : ℂ) 1))
-      (Continuous.subtype_mk hg.domRestrict fun s => by simpa using hg1 s s.2)
-      (Continuous.subtype_mk hd.domRestrict fun s => by simpa using hd1 s s.2)
-      (funext fun s => h s s.2) ⟨a, ha⟩ (Subtype.ext e)
+      (g₁ := fun s : S => (⟨g s, by simpa using hg1 s s.property⟩ : ball (0 : ℂ) 1)) (g₂ :=
+      fun s : S => (⟨d s, by simpa using hd1 s s.property⟩ : ball (0 : ℂ) 1))
+      (Continuous.subtype_mk hg.domRestrict fun s => by simpa using hg1 s s.property)
+      (Continuous.subtype_mk hd.domRestrict fun s => by simpa using hd1 s s.property)
+      (funext fun s => h s s.property) ⟨a, ha⟩ (Subtype.ext e)
   exact fun s hs => congrArg Subtype.val (congrFun h1 ⟨s, hs⟩)
 
 lemma ycay_sub_one (a z : ℍ) : ycay a z - 1 = (conj (a : ℂ) - a) / (z - conj (a : ℂ)) := by
@@ -632,13 +632,13 @@ lemma toCov {Y : Set ℂ} {Q : ℂ → ℂ} {v : ℂ} (hQ : DiskCov Y Q v) {p : 
         (UpperHalfPlane.continuous_coe.sub continuous_const) fun z => conj_sub_ne z o
   let e : ℍ ≃ₜ ball (0 : ℂ) 1 :=
     { toFun := fun z => ⟨ycay o z, by simpa using norm_ycay_lt o z⟩
-      invFun := fun u => ⟨cay o u, cay_im o (mem_ball_zero_iff.1 u.2)⟩
+      invFun := fun u => ⟨cay o u, cay_im o (mem_ball_zero_iff.1 u.property)⟩
       left_inv := fun z => UpperHalfPlane.ext (cay_ycay o z)
       right_inv := fun u =>
         Subtype.ext
           (by
-            obtain ⟨z, hz⟩ := ycay_surj o (mem_ball_zero_iff.1 u.2)
-            have : (⟨cay o u, cay_im o (mem_ball_zero_iff.1 u.2)⟩ : ℍ) = z :=
+            obtain ⟨z, hz⟩ := ycay_surj o (mem_ball_zero_iff.1 u.property)
+            have : (⟨cay o u, cay_im o (mem_ball_zero_iff.1 u.property)⟩ : ℍ) = z :=
               UpperHalfPlane.ext (by change cay o u = z; rw [← hz, cay_ycay])
             simp only [this]; exact hz)
       continuous_toFun := Continuous.subtype_mk hyc fun z => by simpa using norm_ycay_lt o z
@@ -1150,10 +1150,10 @@ lemma E_top : Tendsto E atTop (𝓝[>] 0) :=
       Eventually.of_forall fun s => (E_mem s).1⟩
 
 lemma exp_shift (e : ℕ) (s : ℝ) : Real.exp (s + e * Real.log 2) = 2 ^ e * Real.exp s := by
-  rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log two_pos, mul_comm]
+  rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log two_pos, mul_comm]
 
 lemma E_pow (e : ℕ) (s : ℝ) : (E s : ℂ) ^ 2 ^ e = E (s + e * Real.log 2) := by
-  rw [E, E, exp_shift, ← ofReal_pow, ← Real.exp_nat_mul]; congr 2; push_cast; ring
+  rw [E, E, exp_shift, ← ofReal_pow, ← Real.exp_natCast_mul]; congr 2; push_cast; ring
 
 section rays
 variable {c : ℂ} {Φ : ℂ → ℂ} (hΦ : Boettcher c Φ)
@@ -1447,7 +1447,7 @@ theorem exists_fan (two_le : 2 ≤ k) (nm_pos : 0 < nm) (v_per : ∀ i, v (i + n
     congr 1
     obtain ⟨m, hm⟩ := hR.rot r
     simp only [hW]
-    rw [← exp_nat_mul, exp_eq_exp_iff_exists_int, exp_shift]
+    rw [← exp_natCast_mul, exp_eq_exp_iff_exists_int, exp_shift]
     have hm' : (2 : ℂ) ^ nm * th r = th (r + ν) + m := by exact_mod_cast hm
     exact ⟨m, by push_cast; linear_combination (2 * π * I : ℂ) * hm'⟩
   · rw [(hRl r).eq, sub_left_inj] at h

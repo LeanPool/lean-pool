@@ -141,7 +141,7 @@ theorem pair {n s : ℕ} (hn : 0 < n) (hs : s.Coprime n) :
 
 theorem step_pow (n q : ℕ) : step n ^ q = rot (2 * (q : ℝ) / n * π) := by
   classical
-  rw [step, rot,← Complex.exp_nat_mul, rot]
+  rw [step, rot,← Complex.exp_natCast_mul, rot]
   push_cast
   congr 1
   ring

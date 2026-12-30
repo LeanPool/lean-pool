@@ -38,9 +38,9 @@ Additivity and recovery follow from the properties of the process on this event.
 def recoveringBusemannBranch {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {g : DifferentiableShape} (P : DirectionIndexedBusemannProcess μ g)
     (ξ : Direction) (plus : Bool)
-    (ω : {ω : WeightEnvironment // ω ∈ P.event}) : RecoveringCocycle ω.1 :=
-  ⟨busemannBranch P ξ plus ω.1, by
-    have h := P.cocycles_on_event ω.1 ω.2 ξ
+    (ω : {ω : WeightEnvironment // ω ∈ P.event}) : RecoveringCocycle ω.val :=
+  ⟨busemannBranch P ξ plus ω.val, by
+    have h := P.cocycles_on_event ω.val ω.property ξ
     cases plus with
     | false => exact ⟨h.1, h.2.1⟩
     | true => exact h.2.2⟩

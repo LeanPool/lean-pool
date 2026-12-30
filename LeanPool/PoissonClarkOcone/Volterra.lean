@@ -680,7 +680,7 @@ private lemma earliest_indicator_integral_eq_one {η : Measure ℝ}
           exact Finset.single_le_sum (f := fun c : Fin m ↦ Measure.dirac (t c) (Ioc r u))
             (fun _ _ ↦ zero_le) (Finset.mem_univ i)
         rw [hru0] at h1
-        exact one_ne_zero (le_zero_iff.mp h1)
+        exact one_ne_zero (nonpos_iff_eq_zero.mp h1)
       have hki : k₀ ≤ (i : ℕ) := not_lt.mp ((hj_le_u i).not.mp hnot_le_u)
       have hij : (i : ℕ) < k₀ := ht_strict.lt_iff_lt.mp hij₀
       exact (not_lt.mpr hki) hij
@@ -886,7 +886,7 @@ private lemma ite_eq_setIntegral_earliest {Y : Type*} [MeasurableSpace Y] {r u S
       intro p hp h0
       have hsub : Ioc r u ×ˢ A ⊆ Ioo r p.1 ×ˢ A :=
         Set.prod_mono (Ioc_subset_Ioo_right hp.1.1) Subset.rfl
-      exact hru0 (le_zero_iff.mp ((measure_mono hsub).trans h0.le))
+      exact hru0 (nonpos_iff_eq_zero.mp ((measure_mono hsub).trans h0.le))
     have h_congr : (∫ p in Ioc u S ×ˢ A, (if μ (Ioo r p.1 ×ˢ A) = 0 then g μ else 0) ∂μ) =
         ∫ _ in Ioc u S ×ˢ A, (0 : ℝ) ∂μ :=
       setIntegral_congr_ae (measurableSet_Ioc.prod hA)
@@ -930,7 +930,7 @@ private lemma lintegral_earliestKernel_eq_zero {Y : Type*} [MeasurableSpace Y] {
     ∫⁻ p, ENNReal.ofReal |earliestKernel r u S A E g (p, μ)| ∂μ = 0 := by
   rw [not_and_or] at hμ
   rcases hμ with huS0 | hru_pos
-  · have huS_eq0 : μ (Ioc u S ×ˢ A) = 0 := le_zero_iff.mp (not_lt.mp huS0)
+  · have huS_eq0 : μ (Ioc u S ×ˢ A) = 0 := nonpos_iff_eq_zero.mp (not_lt.mp huS0)
     have hres0 : μ.restrict (Ioc u S ×ˢ A) = 0 := Measure.restrict_eq_zero.mpr huS_eq0
     calc ∫⁻ p, ENNReal.ofReal |earliestKernel r u S A E g (p, μ)| ∂μ
         = ∫⁻ p in Ioc u S ×ˢ A, ENNReal.ofReal |earliestKernel r u S A E g (p, μ)| ∂μ := by
@@ -944,7 +944,7 @@ private lemma lintegral_earliestKernel_eq_zero {Y : Type*} [MeasurableSpace Y] {
         intro h0
         have hsub : Ioc r u ×ˢ A ⊆ Ioo r p.1 ×ˢ A :=
           Set.prod_mono (Ioc_subset_Ioo_right hp_mem.1.1) Subset.rfl
-        exact hru_pos (le_zero_iff.mp ((measure_mono hsub).trans h0.le))
+        exact hru_pos (nonpos_iff_eq_zero.mp ((measure_mono hsub).trans h0.le))
       simp [earliestKernel, hne0]
     · simp [earliestKernel, indicator_of_notMem hp_mem]
 

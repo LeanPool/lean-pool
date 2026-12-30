@@ -109,10 +109,10 @@ theorem count_fvSplit_inl_ne_fR (t : Wick.FermionVertex (leftKinds κ e))
 /-- The value of the left pairing of `glueIn` on a left field, read off from the glue. -/
 theorem count_glueIn_left_eq {nA : ℕ} {C₁ C₁' : Contraction 1 nA (leftKinds κ e)}
     {C₂ C₂' : Contraction 1 0 (rightKinds κ e)}
-    (h : (glueIn e C₁ C₂).1.1 = (glueIn e C₁' C₂').1.1)
-    (x : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) : C₁.1.1 x = C₁'.1.1 x := by
+    (h : (glueIn e C₁ C₂).val.1 = (glueIn e C₁' C₂').val.1)
+    (x : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) : C₁.val.1 x = C₁'.val.1 x := by
   have hx := congrArg (fun σ => σ (fL κ e 1 (.inl x))) h
-  rcases h₁ : C₁.1.1 x with i | t <;> rcases h₂ : C₁'.1.1 x with i' | t'
+  rcases h₁ : C₁.val.1 x with i | t <;> rcases h₂ : C₁'.val.1 x with i' | t'
   · rw [Subsingleton.elim i i']
   · rw [glueIn_left_ext C₁ C₂ h₁, glueIn_left C₁' C₂' h₂] at hx
     exact absurd hx.symm (count_fvSplit_inl_ne_fR t' _)
@@ -125,16 +125,16 @@ theorem count_glueIn_left_eq {nA : ℕ} {C₁ C₁' : Contraction 1 nA (leftKind
 theorem countGlueIn_pieces_eq {nA : ℕ} {C₁ C₁' : Contraction 1 nA (leftKinds κ e)}
     {C₂ C₂' : Contraction 1 0 (rightKinds κ e)} (h : glueIn e C₁ C₂ = glueIn e C₁' C₂') :
     C₁ = C₁' ∧ C₂ = C₂' := by
-  have hf : (glueIn e C₁ C₂).1.1 = (glueIn e C₁' C₂').1.1 := by rw [h]
-  have hp : gluePhotons e C₁.1.2 C₂.1.2 = gluePhotons e C₁'.1.2 C₂'.1.2 :=
-    congrArg (fun C : Contraction 1 nA κ => C.1.2) h
+  have hf : (glueIn e C₁ C₂).val.1 = (glueIn e C₁' C₂').val.1 := by rw [h]
+  have hp : gluePhotons e C₁.val.2 C₂.val.2 = gluePhotons e C₁'.val.2 C₂'.val.2 :=
+    congrArg (fun C : Contraction 1 nA κ => C.val.2) h
   obtain ⟨hp₁, hp₂⟩ := count_dsum_inj _ hp
-  have h₁ : C₁.1.1 = C₁'.1.1 := Equiv.ext (count_glueIn_left_eq hf)
-  have h₂ : C₂.1.1 = C₂'.1.1 := by
+  have h₁ : C₁.val.1 = C₁'.val.1 := Equiv.ext (count_glueIn_left_eq hf)
+  have h₂ : C₂.val.1 = C₂'.val.1 := by
     refine Equiv.ext ?_
     rintro (i | t)
-    · obtain ⟨x, hx⟩ := C₁.1.1.surjective (.inl i)
-      have hx' : C₁'.1.1 x = .inl i := by rw [← h₁]; exact hx
+    · obtain ⟨x, hx⟩ := C₁.val.1.surjective (.inl i)
+      have hx' : C₁'.val.1 x = .inl i := by rw [← h₁]; exact hx
       have := congrArg (fun σ => σ (fL κ e 1 (.inl x))) hf
       rw [glueIn_left_ext C₁ C₂ hx, glueIn_left_ext C₁' C₂' hx'] at this
       exact Sum.inr_injective ((fR κ e 1).injective this)

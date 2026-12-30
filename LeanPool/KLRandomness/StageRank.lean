@@ -46,14 +46,17 @@ theorem unreadMap_single {ι : Type*} [DecidableEq ι]
     unreadMap D O (Pi.single (⟨p, hp⟩ : {i // i ∉ O}) 1) = D (Pi.single p 1) := by
   apply congrArg D
   ext i
+  change (if h : i ∈ O then 0 else
+    (Pi.single (⟨p, hp⟩ : {i // i ∉ O}) 1 : {i // i ∉ O} → ZMod 2) ⟨i, h⟩) =
+      (Pi.single p 1 : ι → ZMod 2) i
   by_cases hi : i = p
   · subst i
-    simp [extendUnread, hp]
+    simp [hp]
   · by_cases hO : i ∈ O
-    · simp [extendUnread, hO, hi]
+    · simp [hO, hi]
     · have hs : (⟨i, hO⟩ : {i // i ∉ O}) ≠ ⟨p, hp⟩ :=
         fun h => hi (congrArg Subtype.val h)
-      simp [extendUnread, hO, hi, hs]
+      simp [hO, hi, hs]
 
 /-- Full row rank on any unqueried mask guarantees full unread rank of the
 actual affine block. Columns outside the candidate support are genuinely zero. -/

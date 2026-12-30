@@ -148,7 +148,7 @@ noncomputable def thetaE :
   ((coeffEmb K).comp
       (algebraMap (IntermediateField.adjoin ℚ ({jq} : Set (LaurentSeries ℚ)))
         (LaurentSeries ℚ))).codRestrict K⟮coeffEmb K jq⟯ fun y => by
-    have h := coeffEmb_mem_laurentBaseChange K y.2
+    have h := coeffEmb_mem_laurentBaseChange K y.property
     rwa [laurentBaseChange_adjoin, Set.image_singleton] at h
 
 theorem minpoly_coeffEmb_jqN (N : ℕ) [NeZero N] :
@@ -865,8 +865,8 @@ theorem mem_full_iff (x : LaurentSeries K) :
 
 noncomputable def jTr :
     K⟮coeffEmb K jq⟯⟮coeffEmb K (jqN N)⟯ ≃+* laurentBaseChange K (modularFunctionFieldFull N) where
-  toFun x := ⟨x, (mem_full_iff K N _).mpr x.2⟩
-  invFun y := ⟨y, (mem_full_iff K N _).mp y.2⟩
+  toFun x := ⟨x, (mem_full_iff K N _).mpr x.property⟩
+  invFun y := ⟨y, (mem_full_iff K N _).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

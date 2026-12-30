@@ -10,7 +10,7 @@ module
 
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Riemann.MeasureDensity
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
-import TauCeti.Analysis.InnerProductSpace.NormDet
+import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 
 /-! # Gram determinant of an orthogonal sum
 

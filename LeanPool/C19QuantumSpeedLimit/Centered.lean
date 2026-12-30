@@ -76,7 +76,7 @@ theorem tick_overlap_eq (h : ℝ) (K : ι → ℝ) (a : ι → ℂ) (n : ℕ)
   apply Finset.sum_congr rfl
   intro j _
   unfold modeAt
-  rw [core_root_eq_exp hh.le (hK j) (hs j), ← Complex.exp_nat_mul]
+  rw [core_root_eq_exp hh.le (hK j) (hs j), ← Complex.exp_natCast_mul]
   have hphase : (n : ℝ) * h * frequency h (K j) = n * tickAngle h (K j) := by
     unfold frequency
     field_simp

@@ -65,13 +65,13 @@ theorem horizontal_ratio_bounds_of_isDirectedInto
     (A : Set InteriorDirection)
     (left right : InteriorDirection)
     (hBounds : ∀ η ∈ A,
-      (left.1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧
-        (η.1.1 : ℝ) ≤ (right.1.1 : ℝ))
+      (left.val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧
+        (η.val.1 : ℝ) ≤ (right.val.1 : ℝ))
     (hDirected : IsDirectedInto π (Subtype.val '' A)) :
     let a : ℕ → ℝ :=
       fun n => (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ)
-    (left.1.1 : ℝ) ≤ liminf a atTop ∧
-      limsup a atTop ≤ (right.1.1 : ℝ) := by
+    (left.val.1 : ℝ) ≤ liminf a atTop ∧
+      limsup a atTop ≤ (right.val.1 : ℝ) := by
   let a : ℕ → ℝ := fun n => (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ)
   have hData := ordinary_ray_normalized_cluster_bounds x π hStart hRay
   have hBelow : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) a :=
@@ -85,16 +85,16 @@ theorem horizontal_ratio_bounds_of_isDirectedInto
       (hη : MapClusterPt η atTop
         (fun n : ℕ => (((π n).1 : ℝ) / (n : ℝ),
           ((π n).2 : ℝ) / (n : ℝ)))) :
-      (left.1.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.1.1 : ℝ) := by
+      (left.val.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.val.1 : ℝ) := by
     obtain ⟨q, hq, hqEq⟩ := hDirected η hη
     obtain ⟨ζ, hζ, hζEq⟩ := hq
     have hqCoord : (q.1 : ℝ) = η.1 := by
       have h := congrArg Prod.fst hqEq
       change (q.1 : ℝ) = η.1 at h
       exact h
-    have hζCoord : (ζ.1.1 : ℝ) = (q.1 : ℝ) :=
+    have hζCoord : (ζ.val.1 : ℝ) = (q.1 : ℝ) :=
       congrArg (fun v : Quadrant => (v.1 : ℝ)) hζEq
-    have hCoord : (ζ.1.1 : ℝ) = η.1 := hζCoord.trans hqCoord
+    have hCoord : (ζ.val.1 : ℝ) = η.1 := hζCoord.trans hqCoord
     have hζBounds := hBounds ζ hζ
     exact ⟨hζBounds.1.trans_eq hCoord, hCoord.symm.trans_le hζBounds.2⟩
   -- Attained liminf and limsup cluster values transfer the endpoint bounds.
@@ -121,16 +121,16 @@ theorem isDirectedInto_of_horizontal_ratio_bounds
     (A : Set InteriorDirection)
     (left right : InteriorDirection)
     (hInterval : ∀ η : InteriorDirection,
-      η ∈ A ↔ left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1)
+      η ∈ A ↔ left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1)
     (hBounds :
-      (left.1.1 : ℝ) ≤
+      (left.val.1 : ℝ) ≤
         liminf
           (fun n : ℕ => (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ))
           atTop ∧
       limsup
           (fun n : ℕ => (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ))
           atTop ≤
-        (right.1.1 : ℝ)) :
+        (right.val.1 : ℝ)) :
     IsDirectedInto π (Subtype.val '' A) := by
   let a : ℕ → ℝ := fun n => (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ)
   have hData := ordinary_ray_normalized_cluster_bounds x π hStart hRay
@@ -139,7 +139,7 @@ theorem isDirectedInto_of_horizontal_ratio_bounds
   intro η hη
   have hηData := hData.2.2.2 η hη
   have hηHorizontal :
-      (left.1.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.1.1 : ℝ) := by
+      (left.val.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.val.1 : ℝ) := by
     have hηLower : liminf a atTop ≤ η.1 := by
       simpa only [Prod.fst] using hηData.1
     have hηUpper : η.1 ≤ limsup a atTop := by
@@ -147,15 +147,15 @@ theorem isDirectedInto_of_horizontal_ratio_bounds
     constructor
     · exact hBounds.1.trans hηLower
     · exact hηUpper.trans hBounds.2
-  have hLeftFirstPos : (0 : ℝ) < (left.1.1 : ℝ) := by
-    exact_mod_cast left.2.1
+  have hLeftFirstPos : (0 : ℝ) < (left.val.1 : ℝ) := by
+    exact_mod_cast left.property.1
   have hηFirstPos : 0 < η.1 := by
     exact hLeftFirstPos.trans_le hηHorizontal.1
-  have hRightSecondPos : 0 < (right.1.2 : ℝ) := by
-    exact_mod_cast right.2.2.1
-  have hRightUnit : (right.1.1 : ℝ) + (right.1.2 : ℝ) = 1 := by
-    exact_mod_cast right.2.2.2
-  have hRightFirstLtOne : (right.1.1 : ℝ) < 1 := by
+  have hRightSecondPos : 0 < (right.val.2 : ℝ) := by
+    exact_mod_cast right.property.2.1
+  have hRightUnit : (right.val.1 : ℝ) + (right.val.2 : ℝ) = 1 := by
+    exact_mod_cast right.property.2.2
+  have hRightFirstLtOne : (right.val.1 : ℝ) < 1 := by
     linarith
   have hηSecondPos : 0 < η.2 := by
     linarith [hηData.2.2, hηHorizontal.2, hRightFirstLtOne]
@@ -170,11 +170,11 @@ theorem isDirectedInto_of_horizontal_ratio_bounds
             (quadrantInclusion (toQuadrant η)).2 = 1
           rw [hCoordinates]
           exact hηData.2.2⟩⟩
-  have hζCoordinates : quadrantInclusion ζ.1 = η := hCoordinates
-  have hζFirst : (ζ.1.1 : ℝ) = η.1 := by
+  have hζCoordinates : quadrantInclusion ζ.val = η := hCoordinates
+  have hζFirst : (ζ.val.1 : ℝ) = η.1 := by
     have h := congrArg Prod.fst hζCoordinates
     exact h
-  have hζBounds : left.1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ right.1.1 := by
+  have hζBounds : left.val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ right.val.1 := by
     constructor
     · apply NNReal.coe_le_coe.mp
       rw [hζFirst]
@@ -185,6 +185,6 @@ theorem isDirectedInto_of_horizontal_ratio_bounds
   have hζA : ζ ∈ A := (hInterval ζ).2 hζBounds
   -- Map the constructed interior direction back into the directed set.
   change η ∈ quadrantInclusion '' (Subtype.val '' A)
-  exact ⟨ζ.1, ⟨ζ, hζA, rfl⟩, hζCoordinates⟩
+  exact ⟨ζ.val, ⟨ζ, hζA, rfl⟩, hζCoordinates⟩
 
 end LPP.GeodesicGeometry

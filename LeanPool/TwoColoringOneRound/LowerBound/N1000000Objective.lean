@@ -47,7 +47,7 @@ noncomputable def edgeOfEmb (x : Emb4) : Edge n :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def embOfEdge (e : Edge n) : Emb4 :=
-  ⟨e.1, e.2⟩
+  ⟨e.val, e.property⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def edgeEquivEmb : Edge n ≃ Emb4 where
@@ -171,9 +171,9 @@ private lemma avg_corrEmb_eq_avg_over_all_embeddings (f : Coloring n) (b : Emb4)
   let hOrbitEquiv : (↑(MulAction.orbit G b)) ≃ Emb4 :=
     Equiv.subtypeUnivEquiv hbmem
   have hsumOrbit :
-      (∑ x : ↑(MulAction.orbit G b), corrEmb f x.1) = ∑ x : Emb4, corrEmb f x := by
+      (∑ x : ↑(MulAction.orbit G b), corrEmb f x.val) = ∑ x : Emb4, corrEmb f x := by
     simpa using
-      (Fintype.sum_equiv hOrbitEquiv (fun x : ↑(MulAction.orbit G b) => corrEmb f x.1)
+      (Fintype.sum_equiv hOrbitEquiv (fun x : ↑(MulAction.orbit G b) => corrEmb f x.val)
         (fun x : Emb4 => corrEmb f x) (by intro x; rfl))
   have hcardOrbit : Fintype.card (↑(MulAction.orbit G b)) = Fintype.card Emb4 :=
     Fintype.card_congr hOrbitEquiv
@@ -183,7 +183,7 @@ private lemma avg_corrEmb_eq_avg_over_all_embeddings (f : Coloring n) (b : Emb4)
       (∑ σ : G, corrEmb f (σ • b))
         =
         (Fintype.card (MulAction.stabilizer G b) : Q) *
-          (∑ x : ↑(MulAction.orbit G b), corrEmb f x.1) := by
+          (∑ x : ↑(MulAction.orbit G b), corrEmb f x.val) := by
     classical
     calc
       (∑ σ : G, corrEmb f (σ • b))
@@ -200,20 +200,20 @@ private lemma avg_corrEmb_eq_avg_over_all_embeddings (f : Coloring n) (b : Emb4)
             rintro ⟨x, h⟩
             simp [e, orbitProdStabilizerEquivGroup_smul_fst (b := b) (x := x) (h := h)]
       _ =
-          ∑ x : ↑(MulAction.orbit G b), ∑ _h : MulAction.stabilizer G b, corrEmb f x.1 := by
+          ∑ x : ↑(MulAction.orbit G b), ∑ _h : MulAction.stabilizer G b, corrEmb f x.val := by
             simp [Fintype.sum_prod_type]
       _ =
           ∑ x : ↑(MulAction.orbit G b),
-            (Fintype.card (MulAction.stabilizer G b) : Q) * corrEmb f x.1 := by
+            (Fintype.card (MulAction.stabilizer G b) : Q) * corrEmb f x.val := by
             simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ =
           (Fintype.card (MulAction.stabilizer G b) : Q) *
-            ∑ x : ↑(MulAction.orbit G b), corrEmb f x.1 := by
+            ∑ x : ↑(MulAction.orbit G b), corrEmb f x.val := by
             -- Pull out the constant using `Finset.mul_sum`.
             simpa using
               (Finset.mul_sum
                     (s := (Finset.univ : Finset (↑(MulAction.orbit G b))))
-                    (f := fun x : ↑(MulAction.orbit G b) => corrEmb f x.1)
+                    (f := fun x : ↑(MulAction.orbit G b) => corrEmb f x.val)
                     (a := (Fintype.card (MulAction.stabilizer G b) : Q))).symm
   have hcardNat :
       Fintype.card (↑(MulAction.orbit G b)) * Fintype.card (MulAction.stabilizer G b) =
@@ -280,7 +280,7 @@ theorem xEdge_xFromColoring_eq_edgeCorrelation (f : Coloring n) :
       simpa using (corrAvg_comm (f := f) (u := Edge.dst edgeRep) (v := Edge.src edgeRep))
     simpa [hxEdge] using h0.trans h1
   -- Express the `corrAvg` as a group average, then convert it to an edge average.
-  let b : Emb4 := ⟨edgeRep.1, edgeRep.2⟩
+  let b : Emb4 := ⟨edgeRep.val, edgeRep.property⟩
   have hb : edgeOfEmb b = edgeRep := by exact Subtype.ext rfl
   have hAvgGroup :
       corrAvg f (Edge.src edgeRep) (Edge.dst edgeRep)

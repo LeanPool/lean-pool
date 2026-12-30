@@ -80,17 +80,17 @@ theorem cyc_driven_law {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω
   -- coincidence-freeness
   have hWdppp : IsPoissonPointProcess (fun Ñ : Measure ((Dir d × Unit) × ℝ) => Ñ)
       (drvIntensity d Unit) Wd := hNd.isPPPLaw_map
-  have hcf : ∀ᵐ Ñ ∂Wd, (srwPath Ñ ()).1.fn ∈ CycCF β.toNNReal := by
+  have hcf : ∀ᵐ Ñ ∂Wd, (srwPath Ñ ()).val.fn ∈ CycCF β.toNNReal := by
     have := ae_canonical_mem_cycCF (subProcess_ppp (ι := Unit) hWdppp ()) β.toNNReal hb
     filter_upwards [this] with Ñ hÑ
     exact hÑ
-  have hcfP : ∀ᵐ p ∂(Wd.prod Wd), (srwPath p.2 ()).1.fn ∈ CycCF β.toNNReal :=
+  have hcfP : ∀ᵐ p ∂(Wd.prod Wd), (srwPath p.2 ()).val.fn ∈ CycCF β.toNNReal :=
     (Measure.quasiMeasurePreserving_snd (μ := Wd) (ν := Wd)).ae hcf
   -- the measurable maps
   have hF := measurable_firstPiece (I := Unit) (d := d) P.junk
   have hMenv := P.measurable_envFinalOr (CycRec.empty)
   have hGd : Measurable fun Ñ : Measure ((Dir d × Unit) × ℝ) =>
-      drivenPair β.toNNReal (srwPath Ñ ()).1.fn := measurable_drivenPair hb ()
+      drivenPair β.toNNReal (srwPath Ñ ()).val.fn := measurable_drivenPair hb ()
   -- the two sides of `hlaw`, composed with the first world-line
   have hlaw' : (Wd.prod Wd).map g = (We.prod We).map (P.envFinalOr CycRec.empty ∘ Prod.snd) := by
     rw [Measure.map_congr hgae, hlaw]
@@ -102,7 +102,7 @@ theorem cyc_driven_law {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω
   have hL : (Wd.prod Wd).map (firstPiece P.junk ∘ g) =
       Pd.map (fun ω => drivenPair β.toNNReal (canonical d N₀ ω)) := by
     have e1 : (Wd.prod Wd).map (firstPiece P.junk ∘ g) =
-        (Wd.prod Wd).map ((fun Ñ => drivenPair β.toNNReal (srwPath Ñ ()).1.fn) ∘ Prod.snd) := by
+        (Wd.prod Wd).map ((fun Ñ => drivenPair β.toNNReal (srwPath Ñ ()).val.fn) ∘ Prod.snd) := by
       refine Measure.map_congr ?_
       filter_upwards [hgae, hcfP] with p hp1 hp2
       simp only [Function.comp_apply]
@@ -111,7 +111,7 @@ theorem cyc_driven_law {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω
     rw [e1, map_prod_snd_comp Wd hGd, hWd, Measure.map_map hGd hNd.measurable]
     congr 1
     funext ω
-    have : (srwPath (drvUnit (N₀ ω)) ()).1.fn = canonical d N₀ ω :=
+    have : (srwPath (drvUnit (N₀ ω)) ()).val.fn = canonical d N₀ ω :=
       funext (srwPath_drvUnit_fn (N₀ ω))
     simp only [Function.comp_apply, this]
   -- the environment side

@@ -69,14 +69,14 @@ theorem exists_isSelected_of_growth (m M : ℝ) (X : Setting.{u} 1) (hnorm : X.I
   intro h hh
   obtain ⟨S, hScard, hSrec⟩ := hmany h hh
   obtain ⟨T, hTS, hTcard, hgap⟩ := exists_dyadic_index_subset S
-  choose s hslo hshi hsrec using fun j : {j // j ∈ T} => (hSrec j (hTS j.2)).2.2
+  choose s hslo hshi hsrec using fun j : {j // j ∈ T} => (hSrec j (hTS j.property)).2.2
   have hsep {j j' : {j // j ∈ T}} (hjj' : j < j') : 2 * s j < s j' := by
     calc
       2 * s j ≤ 2 * (2 : ℝ) ^ ((j : ℕ) + 1) :=
         mul_le_mul_of_nonneg_left (hshi j) (by norm_num)
       _ = (2 : ℝ) ^ ((j : ℕ) + 2) := (pow_succ' (2 : ℝ) ((j : ℕ) + 1)).symm
       _ ≤ (2 : ℝ) ^ (j' : ℕ) :=
-        pow_le_pow_right₀ (by norm_num) (hgap j j.2 j' j'.2 hjj')
+        pow_le_pow_right₀ (by norm_num) (hgap j j.property j' j'.property hjj')
       _ < s j' := hslo j'
   have hsMono : StrictMono s := by
     intro j j' hjj'
@@ -85,7 +85,7 @@ theorem exists_isSelected_of_growth (m M : ℝ) (X : Setting.{u} 1) (hnorm : X.I
   refine ⟨T.attach.image s, ⟨?_, ?_⟩, ?_⟩
   · intro r hr
     obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hr
-    have hbounds := hSrec j (hTS j.2)
+    have hbounds := hSrec j (hTS j.property)
     exact ⟨hsrec j, hbounds.1.trans (hslo j).le, (hshi j).trans hbounds.2.1⟩
   · intro r hr r' hr' hrr'
     obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hr

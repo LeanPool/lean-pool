@@ -165,8 +165,8 @@ theorem polarCoord_symm_pow_mul_conj_pow (p : ℝ × ℝ) (a b : ℕ) :
       ← Complex.ofReal_sin]
   have hc : (starRingEnd ℂ) (Complex.exp (p.2 * Complex.I)) = Complex.exp (-(p.2 * Complex.I)) := by
     rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
-  rw [hw, map_mul, Complex.conj_ofReal, hc, mul_pow, mul_pow, ← Complex.exp_nat_mul,
-    ← Complex.exp_nat_mul]
+  rw [hw, map_mul, Complex.conj_ofReal, hc, mul_pow, mul_pow, ← Complex.exp_natCast_mul,
+    ← Complex.exp_natCast_mul]
   have : Complex.exp (((a : ℤ) - (b : ℤ) : ℤ) * Complex.I * p.2) =
       Complex.exp (a * (p.2 * Complex.I)) * Complex.exp (b * -(p.2 * Complex.I)) := by
     rw [← Complex.exp_add]; congr 1; push_cast; ring
@@ -1962,7 +1962,7 @@ theorem eigen_gram {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.PosSemidef
       rw [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt hnn]
     rw [star_mul, ← hsq]
     simp only [U]; ring
-  · have hU := Unitary.star_mul_self_of_mem hA.isHermitian.eigenvectorUnitary.2
+  · have hU := Unitary.star_mul_self_of_mem hA.isHermitian.eigenvectorUnitary.property
     have := congr_fun (congr_fun hU r) r
     simp only [Matrix.mul_apply, Matrix.star_apply, Matrix.one_apply_eq] at this
     have h2 := congrArg Complex.re this
@@ -2158,18 +2158,18 @@ theorem log_permanent_ge_localizedGaussian {n : ℕ} {A : Matrix (Fin n) (Fin n)
 /-- Principal blocks of a PSD correlation matrix have permanent at most the full permanent. -/
 theorem permanent_submatrix_le_of_corr {n m : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.PosSemidef) (hdiag : ∀ i, A i i = 1) {S : Finset (Fin n)} (e : Fin m ≃ S) :
-    (A.submatrix (fun a => (e a).1) fun a => (e a).1).permanent.re ≤ A.permanent.re := by
+    (A.submatrix (fun a => (e a).val) fun a => (e a).val).permanent.re ≤ A.permanent.re := by
   have hblock := permanent_block_le hA S
   have hS : (A.submatrix (Subtype.val : S → Fin n) Subtype.val).permanent =
-      (A.submatrix (fun a => (e a).1) fun a => (e a).1).permanent := by
+      (A.submatrix (fun a => (e a).val) fun a => (e a).val).permanent := by
     rw [← permanent_submatrix_equiv e (A.submatrix (Subtype.val : S → Fin n) Subtype.val)]; rfl
   set e' := (Fintype.equivFin (Sᶜ : Finset (Fin n))).symm
   have hSc : (A.submatrix (Subtype.val : (Sᶜ : Finset (Fin n)) → Fin n) Subtype.val).permanent =
-      (A.submatrix (fun a => (e' a).1) fun a => (e' a).1).permanent := by
+      (A.submatrix (fun a => (e' a).val) fun a => (e' a).val).permanent := by
     rw [← permanent_submatrix_equiv e' _]; rfl
-  have h1 : 1 ≤ (A.submatrix (fun a => (e' a).1) fun a => (e' a).1).permanent.re :=
+  have h1 : 1 ≤ (A.submatrix (fun a => (e' a).val) fun a => (e' a).val).permanent.re :=
     one_le_permanent_of_corr (hA.submatrix _) fun a => hdiag _
-  have h0 : 0 ≤ (A.submatrix (fun a => (e a).1) fun a => (e a).1).permanent.re :=
+  have h0 : 0 ≤ (A.submatrix (fun a => (e a).val) fun a => (e a).val).permanent.re :=
     permanent_nonneg_of_posSemidef (hA.submatrix _)
   rw [hS, hSc] at hblock
   nlinarith
@@ -2184,12 +2184,12 @@ theorem le_of_prefix_diag {n k m : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA :
     q ≤ Real.exp (1 + Real.eulerMascheroniConstant) * k / m *
       Real.exp (Real.log A.permanent.re / m) := by
   set e : Fin m ≃ S := (hS ▸ S.equivFin).symm
-  set f : Fin m → Fin n := fun a => (e a).1
+  set f : Fin m → Fin n := fun a => (e a).val
   set QS := Q.submatrix f f
   set US : Matrix (Fin m) (Fin k) ℂ := U.submatrix f id
   have hQS : QS = US * USᴴ := by
     ext a b; simp [QS, US, hQU, Matrix.mul_apply, Matrix.conjTranspose_apply]
-  have hqf : ∀ a, q ≤ (QS a a).re := fun a => hqS _ (e a).2
+  have hqf : ∀ a, q ≤ (QS a a).re := fun a => hqS _ (e a).property
   have hdQS : ∀ a, 0 < (QS a a).re := fun a => lt_of_lt_of_le hq (hqf a)
   have hrank := log_permanent_ge_of_rank_le hQS hdQS
   -- `k ≥ 1`

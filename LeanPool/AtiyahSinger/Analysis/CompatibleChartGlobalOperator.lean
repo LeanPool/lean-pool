@@ -87,6 +87,24 @@ private theorem contDiff_chart_cutoff_mul
     filter_upwards [(isClosed_tsupport f).isOpen_compl.mem_nhds hz] with y hy
     simp [image_eq_zero_of_notMem_tsupport hy]
 
+omit [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
+private theorem symm_image_tsupport_mul_chartCutoff_subset
+    (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
+    (f : EuclideanSpace ℝ (Fin n) → ℝ) (hs : tsupport f ⊆ c.target) (ψ : M → ℝ) :
+    c.symm '' tsupport (fun z ↦ f z * ψ (c.symm z)) ⊆ tsupport ψ := by
+  rintro _ ⟨z, hz, rfl⟩
+  by_contra hout
+  have hzt := hs (tsupport_mul_subset_left hz)
+  have hzero := (notMem_tsupport_iff_eventuallyEq.mp hout).comp_tendsto
+    (c.continuousOn_symm.continuousAt (c.open_target.mem_nhds hzt))
+  have hprod : (fun y ↦ f y * ψ (c.symm y)) =ᶠ[nhds z] 0 := by
+    filter_upwards [hzero] with y hy
+    simp only [Function.comp_def, Pi.zero_apply] at hy
+    simp [hy]
+  exact (notMem_tsupport_iff_eventuallyEq.mpr hprod) hz
+
 /-- A full Fourier operator in any compatible chart is a PDO in the unchanged original atlas. -/
 theorem isAtlasPseudodifferentialOperator_of_mem_maximalAtlas {m : ℝ}
     (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -157,22 +175,6 @@ theorem isAtlasPseudodifferentialOperator_of_mem_maximalAtlas {m : ℝ}
     · simp only [AtlasChartCutoff.extendedFunction, Do, dite_eq_left hx]
       rw [c.left_inv hx.1, Complex.ofReal_mul, smul_smul, mul_comm]
     · simp [AtlasChartCutoff.extendedFunction, Do, hx]
-  have hproductSupport (f : X → ℝ) (hs : tsupport f ⊆ c.target) (ψ : M → ℝ) :
-      c.symm '' tsupport (fun z ↦ f z * ψ (c.symm z)) ⊆ tsupport ψ := by
-    rintro _ ⟨z, hz, rfl⟩
-    by_contra hout
-    have hzt := hs (tsupport_mul_subset_left hz)
-    have hzero := (notMem_tsupport_iff_eventuallyEq.mp hout).comp_tendsto
-      (c.continuousOn_symm.continuousAt (c.open_target.mem_nhds hzt))
-    have hprod : (fun y ↦ f y * ψ (c.symm y)) =ᶠ[nhds z] 0 := by
-      filter_upwards [hzero] with y hy
-      simp only [Function.comp_def, Pi.zero_apply] at hy
-      simp [hy]
-    exact (notMem_tsupport_iff_eventuallyEq.mpr hprod) hz
-  have hsmooth (R : A.smoothSections →ₗ[ℂ] B.smoothSections)
-      (hR : IsAtlasSmoothingOperator A B R) : IsAtlasPseudodifferentialOperator A B m R := by
-    refine ⟨0, Fin.elim0, ?_⟩
-    simpa only [Fin.sum_univ_zero, sub_zero] using hR
   -- Localize near each output point. The far part keeps its actual smoothing action.
   have hlocal (x : M) : ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
       ∀ (φ : M → ℝ) (hφ : ContMDiff IA 𝓘(ℝ) ∞ φ), tsupport φ ⊆ U →
@@ -208,9 +210,11 @@ theorem isAtlasPseudodifferentialOperator_of_mem_maximalAtlas {m : ℝ}
           (tsupport (Do φ hφ).cutoff ∪ tsupport (Di χ χ.contMDiff).cutoff) ⊆ d.source := by
         rw [image_union]
         apply union_subset
-        · exact (hproductSupport _ (fun z hz ↦ (Dout.support_subset hz).1) φ).trans
+        · exact (symm_image_tsupport_mul_chartCutoff_subset c _
+            (fun z hz ↦ (Dout.support_subset hz).1) φ).trans
             (fun y hy ↦ (hφU hy).1.1.2)
-        · exact (hproductSupport _ (fun z hz ↦ (Din.support_subset hz).1) χ).trans
+        · exact (symm_image_tsupport_mul_chartCutoff_subset c _
+            (fun z hz ↦ (Din.support_subset hz).1) χ).trans
             (fun y hy ↦ (hχW hy).1.2)
       obtain ⟨R, _, hR⟩ := exists_piece_of_supported_compatible_chart A B c d hc
         (chart_mem_atlas _ x) (Di χ χ.contMDiff) (Do φ hφ)
@@ -245,7 +249,9 @@ theorem isAtlasPseudodifferentialOperator_of_mem_maximalAtlas {m : ℝ}
         (hinput _ hψ) (houtput φ hφ)
       have hfar : IsAtlasPseudodifferentialOperator A B m
           (((mulB φ hφ).comp S).comp (mulA (fun y ↦ 1 - χ y) hψ)) := by
-        simpa only [S, LinearMap.comp_assoc] using hsmooth _ hfarSmooth
+        simpa only [S, LinearMap.comp_assoc] using
+          ((isAtlasSmoothingOperator_iff_forall_isAtlasPseudodifferentialOperator A B _).mp
+            hfarSmooth) m
       have hsum : mulA χ χ.contMDiff + mulA (fun y ↦ 1 - χ y) hψ = LinearMap.id := by
         apply LinearMap.ext
         intro u

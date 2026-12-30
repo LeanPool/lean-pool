@@ -319,7 +319,7 @@ theorem fromBelow_surjective (P : Set (A R α)) (N : ℕ) : Function.Surjective 
     by_contra hn
     have hle : degree wt w≤N := by omega
     exact hw
-      (by simp only [MonoidAlgebra.coeff_sub,Finsupp.sub_apply,project_coeff,ite_eq_left hle,
+      (by simp only [MonoidAlgebra.coeff_sub,sub_apply,project_coeff,ite_eq_left hle,
             sub_self])
   have hz := quotient_above P N hh
   rw [map_sub] at hz
@@ -475,7 +475,7 @@ theorem sub_trunc_above (N : ℕ) (p : A R α) : p-(trunc N p).val∈above wt (N
   by_contra hn
   have hle : degree wt w≤N := by change ¬N+1≤degree wt w at hn; omega
   exact hw
-    (by simp only [MonoidAlgebra.coeff_sub,Finsupp.sub_apply,trunc_val,project_coeff,
+    (by simp only [MonoidAlgebra.coeff_sub,sub_apply,trunc_val,project_coeff,
           ite_eq_left hle,sub_self])
 
 theorem all_ge_zero (p : A R α) : p∈above wt 0 := mem_space (by intros; exact Nat.zero_le _)
@@ -574,8 +574,8 @@ def equiv (N : ℕ) : TruncatedWords.Q (∅ : Set (A R α)) N ≃ₗ[R] B R α N
 element.
 -/
 def coefficient (N : ℕ) (w : FreeMonoid α) : TruncatedWords.Q (∅ : Set (A R α)) N →ₗ[R] R :=
-  (Finsupp.lapply w).comp ((MonoidAlgebra.coeffLinearEquiv R).toLinearMap.comp
-    ((B R α N).subtype.comp (normal N)))
+  (FunLike.evalLinearMap R (FreeMonoid α →₀ R) w).comp
+    ((MonoidAlgebra.coeffLinearEquiv R).toLinearMap.comp ((B R α N).subtype.comp (normal N)))
 
 @[simp] theorem coefficient_quotient (N : ℕ) (w : FreeMonoid α) (p : A R α) :
     coefficient N w (TruncatedWords.quotient ∅ N p)=if degree wt w≤N then p.coeff w else 0 := by

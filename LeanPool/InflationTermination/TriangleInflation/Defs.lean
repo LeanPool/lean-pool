@@ -221,12 +221,12 @@ def Injectable {t : ℕ} (S : Finset (Obs t)) : Prop :=
   ∃ i j k : Fin t, S ⊆ copiedTriangle i j k
 
 /-- The restriction of an assignment to a set of copied observations. -/
-def restrictAssign {t : ℕ} (S : Finset (Obs t)) (ω : Assign t) : S → Bool := fun v => ω v.1
+def restrictAssign {t : ℕ} (S : Finset (Obs t)) (ω : Assign t) : S → Bool := fun v => ω v.val
 
 /-- The outcome pattern that a three-bit law prescribes on an injectable set: each member
 reads the bit of the party it is a copy of. -/
 def partyRead {t : ℕ} (S : Finset (Obs t)) (w : ThreeBit) : S → Bool :=
-  fun v => partyBit v.1.party w
+  fun v => partyBit v.val.party w
 
 /-! ### The defect cube (paper Section 5.1)
 

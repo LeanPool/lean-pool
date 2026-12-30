@@ -277,56 +277,56 @@ theorem stochasticIntegralBrownian_stopped
   have hqW := energy_lt_top_of_abs_le (P := P)
     (fun ω s => abs_indTerm_le (H := Probability.stopped τ H) 0 t ω s) hqS
   set ι := {c : ℝ // c ∈ J} with hι
-  have hmF : ∀ i : ι, Measurable (Function.uncurry (cutTerm τ H i.1 t)) :=
-    fun i => measurable_cutTerm τ hτ hm i.1 t
-  have hpF : ∀ i : ι, Probability.ProgressivelyMeasurable ℱ (cutTerm τ H i.1 t) :=
-    fun i => progressivelyMeasurable_cutTerm τ ℱ hτ hp (hJ0 i.1 i.2) (hJt i.1 i.2)
+  have hmF : ∀ i : ι, Measurable (Function.uncurry (cutTerm τ H i.val t)) :=
+    fun i => measurable_cutTerm τ hτ hm i.val t
+  have hpF : ∀ i : ι, Probability.ProgressivelyMeasurable ℱ (cutTerm τ H i.val t) :=
+    fun i => progressivelyMeasurable_cutTerm τ ℱ hτ hp (hJ0 i.val i.property) (hJt i.val i.property)
   have hqF : ∀ (i : ι) (T : ℝ), 0 < T → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-      (‖cutTerm τ H i.1 t ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤ :=
+      (‖cutTerm τ H i.val t ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤ :=
     fun i => energy_lt_top_of_abs_le (P := P)
-      (fun ω s => abs_cutTerm_le τ (H := H) i.1 t ω s) hq
+      (fun ω s => abs_cutTerm_le τ (H := H) i.val t ω s) hq
   obtain ⟨hmSum, hpSum, hqSum, hSum⟩ := exists_stochasticIntegralBrownian_finsetSum W ℱ hℱ
-    (fun i : ι => cutTerm τ H i.1 t) hmF hpF hqF (Finset.univ : Finset ι) ht
+    (fun i : ι => cutTerm τ H i.val t) hmF hpF hqF (Finset.univ : Finset ι) ht
   have hmD : Measurable (Function.uncurry fun ω u =>
-      indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.1 t ω u) := hmI0.sub hmSum
+      indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.val t ω u) := hmI0.sub hmSum
   have hpD : Probability.ProgressivelyMeasurable ℱ
-      (fun ω u => indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.1 t ω u) := hpI0.sub hpSum
+      (fun ω u => indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.val t ω u) := hpI0.sub hpSum
   have hqD : ∀ T, 0 < T → ∫⁻ ω, ∫⁻ u in Set.Icc (0 : ℝ) T,
-      (‖indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.1 t ω u‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤ :=
+      (‖indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.val t ω u‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤ :=
     lintegral_energy_lt_top_of_bound (fun ω u => sq_nnnorm_sub_le_two_mul _ _) hmI0 hmSum
       hqI0 hqSum
   have hpath : indTerm (Probability.stopped τ H) 0 t
-      = fun ω u => indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.1 t ω u := by
+      = fun ω u => indTerm H 0 t ω u - ∑ i : ι, cutTerm τ H i.val t ω u := by
     rw [stopped_eq_sub_sum τ H J hJ0 hJt hτJ]
     funext ω u
     congr 1
     exact (Finset.sum_coe_sort J fun c => cutTerm τ H c t ω u).symm
   have hterm : ∀ i : ι,
-      stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.1 t) (hmF i) (hpF i) (hqF i) t
-        =ᵐ[P] fun ω => hitInd τ i.1 ω
+      stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.val t) (hmF i) (hpF i) (hqF i) t
+        =ᵐ[P] fun ω => hitInd τ i.val ω
           * (stochasticIntegralBrownian W ℱ hℱ H hm hp hq t ω
-            - stochasticIntegralBrownian W ℱ hℱ H hm hp hq i.1 ω) := by
+            - stochasticIntegralBrownian W ℱ hℱ H hm hp hq i.val ω) := by
     intro i
-    have hc0 : 0 ≤ i.1 := hJ0 i.1 i.2
-    have hct : i.1 < t := hJt i.1 i.2
-    have hmIc := measurable_indTerm hm i.1 t
+    have hc0 : 0 ≤ i.val := hJ0 i.val i.property
+    have hct : i.val < t := hJt i.val i.property
+    have hmIc := measurable_indTerm hm i.val t
     have hpIc := progressivelyMeasurable_indTerm ℱ hp hc0 hct
     have hqIc := energy_lt_top_of_abs_le (P := P)
-      (fun ω s => abs_indTerm_le (H := H) i.1 t ω s) hq
+      (fun ω s => abs_indTerm_le (H := H) i.val t ω s) hq
     have hpull := mul_stochasticIntegralBrownian_indIoc W ℱ hℱ hc0 hct
-      (V := hitInd τ i.1) ⟨1, abs_hitInd_le_one τ i.1⟩ (measurable_hitInd τ hτ i.1)
-      (stronglyMeasurable_hitInd τ hτ i.1) H hm hp hq hmIc hpIc hqIc
+      (V := hitInd τ i.val) ⟨1, abs_hitInd_le_one τ i.val⟩ (measurable_hitInd τ hτ i.val)
+      (stronglyMeasurable_hitInd τ hτ i.val) H hm hp hq hmIc hpIc hqIc
       (hmF i) (hpF i) (hqF i) ht
     have hloc := stochasticIntegralBrownian_indicator_Ioc W ℱ hℱ H hm hp hq hc0 hct
       hmIc hpIc hqIc ht
     filter_upwards [hpull, hloc] with ω hpullω hlocω
-    have hpull' : hitInd τ i.1 ω
-        * stochasticIntegralBrownian W ℱ hℱ (indTerm H i.1 t) hmIc hpIc hqIc t ω
-        = stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.1 t) (hmF i) (hpF i) (hqF i) t ω :=
+    have hpull' : hitInd τ i.val ω
+        * stochasticIntegralBrownian W ℱ hℱ (indTerm H i.val t) hmIc hpIc hqIc t ω
+        = stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.val t) (hmF i) (hpF i) (hqF i) t ω :=
       hpullω
-    have hloc' : stochasticIntegralBrownian W ℱ hℱ (indTerm H i.1 t) hmIc hpIc hqIc t ω
+    have hloc' : stochasticIntegralBrownian W ℱ hℱ (indTerm H i.val t) hmIc hpIc hqIc t ω
         = stochasticIntegralBrownian W ℱ hℱ H hm hp hq (min t t) ω
-          - stochasticIntegralBrownian W ℱ hℱ H hm hp hq (min i.1 t) ω := hlocω
+          - stochasticIntegralBrownian W ℱ hℱ H hm hp hq (min i.val t) ω := hlocω
     rw [← hpull', hloc', min_self, min_eq_left hct.le]
   have hstep := stochasticIntegralBrownian_indTerm_zero W ℱ hℱ ht hmS hpS hqS hmW hpW hqW
   have hcongr := stochasticIntegralBrownian_congr_fun W ℱ hℱ hpath hmW hpW hqW hmD hpD hqD t
@@ -334,9 +334,9 @@ theorem stochasticIntegralBrownian_stopped
     hmD hpD hqD ht
   have hI0 := stochasticIntegralBrownian_indTerm_zero W ℱ hℱ ht hm hp hq hmI0 hpI0 hqI0
   have hall : ∀ᵐ ω ∂P, ∀ i : ι,
-      stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.1 t) (hmF i) (hpF i) (hqF i) t ω
-        = hitInd τ i.1 ω * (stochasticIntegralBrownian W ℱ hℱ H hm hp hq t ω
-          - stochasticIntegralBrownian W ℱ hℱ H hm hp hq i.1 ω) :=
+      stochasticIntegralBrownian W ℱ hℱ (cutTerm τ H i.val t) (hmF i) (hpF i) (hqF i) t ω
+        = hitInd τ i.val ω * (stochasticIntegralBrownian W ℱ hℱ H hm hp hq t ω
+          - stochasticIntegralBrownian W ℱ hℱ H hm hp hq i.val ω) :=
     MeasureTheory.ae_all_iff.mpr hterm
   filter_upwards [hstep, hsub, hI0, hSum, hall] with ω h1 h3 h4 h5 h6
   have h2 := congrFun hcongr ω

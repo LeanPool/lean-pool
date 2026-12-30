@@ -363,6 +363,44 @@ theorem WI2_essInf_sub_const {α : Type*} [MeasurableSpace α] {μ : Measure α}
     have h3 := EReal.coe_le_coe_iff.1 hy
     exact EReal.coe_le_coe_iff.2 (by linarith)
 
+private theorem WI2_volume_real_euclidBall {n : ℕ} (y : Fin n → ℝ) (s : ℝ) (hs : 0 < s) :
+    volume.real (euclidBall y s : Set (Fin n → ℝ)) =
+      s ^ n * volume.real (euclidBall (0 : Fin n → ℝ) 1 : Set (Fin n → ℝ)) := by
+  rw [Measure.real, WI2_volume_euclidBall y hs, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (by positivity)]
+  rfl
+
+private theorem WI2_euclidBall_subset {n : ℕ} (x y : Fin n → ℝ) (s s' : ℝ)
+    (h : len (y - x) + s ≤ s') :
+    (euclidBall y s : Set (Fin n → ℝ)) ⊆ (euclidBall x s' : Set (Fin n → ℝ)) := by
+  intro w (hw : len (w - y) < s)
+  change len (w - x) < s'
+  have e : w - x = (w - y) + (y - x) := by abel
+  rw [e]
+  linarith [PLaplace.len_add_le (w - y) (y - x)]
+
+/-- A cover of the closed ball of radius `17/12` by balls of radius `1/18`, scaled by `r`. -/
+private theorem WI2_scaled_cover {n : ℕ} {t : Finset (Fin n → ℝ)}
+    (hcover : {u : Fin n → ℝ | len (u - 0) ≤ 17 / 12} ⊆
+      ⋃ z ∈ t, {w : Fin n → ℝ | len (w - z) < 1 / 18}) (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
+    (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) ⊆
+      ⋃ z ∈ t, (euclidBall (x + r • z) (r / 18) : Set (Fin n → ℝ)) := by
+  intro w (hw : len (w - x) < 17 / 12 * r)
+  have hz' : r⁻¹ • (w - x) ∈ {u : Fin n → ℝ | len (u - 0) ≤ 17 / 12} := by
+    change len (r⁻¹ • (w - x) - 0) ≤ 17 / 12
+    rw [sub_zero, PLaplace.len_smul, abs_inv, abs_of_pos hr, inv_mul_le_iff₀ hr]
+    linarith
+  obtain ⟨z, hz, hzw⟩ := Set.mem_iUnion₂.1 (hcover hz')
+  refine Set.mem_iUnion₂.2 ⟨z, hz, ?_⟩
+  change len (w - (x + r • z)) < r / 18
+  have hzw' : len (r⁻¹ • (w - x) - z) < 1 / 18 := hzw
+  have e : w - (x + r • z) = r • (r⁻¹ • (w - x) - z) := by
+    rw [smul_sub, smul_inv_smul₀ hr.ne']
+    abel
+  rw [e, PLaplace.len_smul, abs_of_pos hr]
+  calc r * len (r⁻¹ • (w - x) - z) < r * (1 / 18) := mul_lt_mul_of_pos_left hzw' hr
+    _ = r / 18 := by ring
+
 /-- **Moments of a nonnegative supersolution on a larger ball.** For `2 < p < n`, `κ ≥ 1` and
 `0 < q < n(p-1)/(n-p)` there is `K > 0` such that for every field with coercivity `ν > 0` and
 growth `κν` on `Q`, every ball with `B(x, 2r) ⊆ Q`, every weak supersolution `v ≥ 0` in
@@ -400,22 +438,10 @@ theorem WI2_moment_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ
   have hω : 0 < volume.real (euclidBall (0 : Fin n → ℝ) 1 : Set (Fin n → ℝ)) :=
     ENNReal.toReal_pos (PLaplace.volume_euclidBall_ne_zero _ (by norm_num))
       (PLaplace.volume_euclidBall_ne_top _ _)
-  have hvolB : ∀ (y : Fin n → ℝ) (s : ℝ), 0 < s →
-      volume.real (euclidBall y s : Set (Fin n → ℝ)) =
-        s ^ n * volume.real (euclidBall (0 : Fin n → ℝ) 1 : Set (Fin n → ℝ)) := by
-    intro y s hs
-    rw [Measure.real, WI2_volume_euclidBall y hs, ENNReal.toReal_mul,
-      ENNReal.toReal_ofReal (by positivity)]
-    rfl
+  have hvolB := WI2_volume_real_euclidBall (n := n)
   have hBm : ∀ (y : Fin n → ℝ) (s : ℝ), MeasurableSet (euclidBall y s : Set (Fin n → ℝ)) :=
     fun y s => (euclidBall y s).isOpen.measurableSet
-  have hball_le : ∀ (x y : Fin n → ℝ) (s s' : ℝ), len (y - x) + s ≤ s' →
-      (euclidBall y s : Set (Fin n → ℝ)) ⊆ (euclidBall x s' : Set (Fin n → ℝ)) := by
-    intro x y s s' h w (hw : len (w - y) < s)
-    change len (w - x) < s'
-    have e : w - x = (w - y) + (y - x) := by abel
-    rw [e]
-    linarith [PLaplace.len_add_le (w - y) (y - x)]
+  have hball_le := WI2_euclidBall_subset (n := n)
   set A := C₅ * ((18 : ℝ) ^ n * C₃) ^ (1 / p₀) * C₄ with hA
   have hA0 : 0 < A := by positivity
   refine ⟨t.card * (volume.real (euclidBall (0 : Fin n → ℝ) 1 : Set (Fin n → ℝ)) *
@@ -550,22 +576,8 @@ theorem WI2_moment_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ
       _ = (r / 18) ^ n * ωB* (A * m) ^ q := by rw [hvol]
   -- the cover of `B(x, 17r/12)` and the sum
   have hcov : (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) ⊆
-      ⋃ z ∈ t, (euclidBall (x + r • z) (r / 18) : Set (Fin n → ℝ)) := by
-    intro w (hw : len (w - x) < 17 / 12 * r)
-    have hz' : r⁻¹ • (w - x) ∈ {u : Fin n → ℝ | len (u - 0) ≤ 17 / 12} := by
-      change len (r⁻¹ • (w - x) - 0) ≤ 17 / 12
-      rw [sub_zero, PLaplace.len_smul, abs_inv, abs_of_pos hr, inv_mul_le_iff₀ hr]
-      linarith
-    obtain ⟨z, hz, hzw⟩ := Set.mem_iUnion₂.1 (hcover hz')
-    refine Set.mem_iUnion₂.2 ⟨z, hz, ?_⟩
-    change len (w - (x + r • z)) < r / 18
-    have hzw' : len (r⁻¹ • (w - x) - z) < 1 / 18 := hzw
-    have e : w - (x + r • z) = r • (r⁻¹ • (w - x) - z) := by
-      rw [smul_sub, smul_inv_smul₀ hr.ne']
-      abel
-    rw [e, PLaplace.len_smul, abs_of_pos hr]
-    calc r * len (r⁻¹ • (w - x) - z) < r * (1 / 18) := mul_lt_mul_of_pos_left hzw' hr
-      _ = r / 18 := by ring
+      ⋃ z ∈ t, (euclidBall (x + r • z) (r / 18) : Set (Fin n → ℝ)) :=
+    WI2_scaled_cover hcover x hr
   have hUB : (⋃ z ∈ t, (euclidBall (x + r • z) (r / 18) : Set (Fin n → ℝ))) ⊆
       (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) := by
     intro w hw

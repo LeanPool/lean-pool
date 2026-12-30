@@ -199,7 +199,7 @@ lemma IsCompletelyPositive.exists_repr_of_card {C : Matrix n n ℝ}
       (∀ a i, 0 ≤ p a i) ∧ C = ∑ a, vecMulVec (p a) (p a) := by
   obtain ⟨q, hq, p, hp, rfl⟩ := hC.exists_repr_card_le
   set N := Fintype.card n * Fintype.card n
-  let pPad : Fin N → n → ℝ := fun a ↦ if h : a.1 < q then p ⟨a.1, h⟩ else 0
+  let pPad : Fin N → n → ℝ := fun a ↦ if h : a.val < q then p ⟨a.val, h⟩ else 0
   refine ⟨pPad, ?_, ?_⟩
   · intro a i
     dsimp [pPad]
@@ -207,25 +207,25 @@ lemma IsCompletelyPositive.exists_repr_of_card {C : Matrix n n ℝ}
     · exact hp _ _
     · exact le_rfl
   · symm
-    let e : Fin q ≃ { a : Fin N // a.1 < q } :=
-      { toFun := fun i ↦ ⟨⟨i.1, Nat.lt_of_lt_of_le i.2 hq⟩, i.2⟩
-        invFun := fun a ↦ ⟨a.1.1, a.2⟩
+    let e : Fin q ≃ { a : Fin N // a.val < q } :=
+      { toFun := fun i ↦ ⟨⟨i.val, Nat.lt_of_lt_of_le i.isLt hq⟩, i.isLt⟩
+        invFun := fun a ↦ ⟨a.val.val, a.property⟩
         left_inv := fun i ↦ by ext; rfl
         right_inv := fun a ↦ by ext; rfl }
     calc
       ∑ a, vecMulVec (pPad a) (pPad a)
-          = ∑ a ∈ Finset.univ.filter fun a : Fin N ↦ a.1 < q,
+          = ∑ a ∈ Finset.univ.filter fun a : Fin N ↦ a.val < q,
               vecMulVec (pPad a) (pPad a) := by
-            rw [← Finset.sum_filter_of_ne (p := fun a : Fin N ↦ a.1 < q)]
+            rw [← Finset.sum_filter_of_ne (p := fun a : Fin N ↦ a.val < q)]
             intro a _ hne
             by_contra h
             exact hne (by simp [pPad, h])
-      _ = ∑ a : { a : Fin N // a.1 < q }, vecMulVec (pPad a.1) (pPad a.1) :=
+      _ = ∑ a : { a : Fin N // a.val < q }, vecMulVec (pPad a.val) (pPad a.val) :=
             Finset.sum_subtype _ (fun _ ↦ by simp) _
       _ = ∑ i, vecMulVec (p i) (p i) := by
             refine Fintype.sum_equiv e.symm _ _ ?_
             intro a
-            have ha : a.1.1 < q := a.2
+            have ha : a.val.val < q := a.property
             simp [pPad, e, ha]
 
 omit [Fintype n] [DecidableEq n] in

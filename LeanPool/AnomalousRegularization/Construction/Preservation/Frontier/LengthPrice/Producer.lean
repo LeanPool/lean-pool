@@ -86,19 +86,19 @@ theorem fresh_code_sum_le (C F : ℝ) (hC : 0 ≤ C) (hF : 0 ≤ F)
     (hcol : ∀ u, ∑ v, ∑ γ, c ⟨v, u, γ⟩ ≤ S)
     (row : Bool) (A : Finset WordLetter) (J R : ℕ) (v : CompIn G.comps) :
     (∑ z : SourceCode G A J R,
-      if codeEndpoint row z = v.1 then freshCodeCost C F c z else 0) ≤
+      if codeEndpoint row z = v.val then freshCodeCost C F c z else 0) ≤
       ((insert [] (wordsUpTo A (J + 1))).card : ℝ) * (2 * (A.card : ℝ) * C * F) := by
   classical
   have hp := positive_path_sum_le c hc hS hhalf hrow hcol row R v
-  have hdiag : (∑ u : CompIn G.comps, if u.1 = v.1 then C * F else 0) = C * F := by
+  have hdiag : (∑ u : CompIn G.comps, if u.val = v.val then C * F else 0) = C * F := by
     simp only [Subtype.val_inj]
     simp
-  have hfresh : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
-      if pathEndpoint row π = v.1 then C * F * positivePathWeight c π else 0) ≤ C * F := by
-    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
-        if pathEndpoint row π = v.1 then C * F * positivePathWeight c π else 0) =
-        (C * F) * (∑ h : Fin (R + 2), ∑ π : StagePath G h.1,
-          if pathEndpoint row π = v.1 then positivePathWeight c π else 0) := by
+  have hfresh : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
+      if pathEndpoint row π = v.val then C * F * positivePathWeight c π else 0) ≤ C * F := by
+    have heq : (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
+        if pathEndpoint row π = v.val then C * F * positivePathWeight c π else 0) =
+        (C * F) * (∑ h : Fin (R + 2), ∑ π : StagePath G h.val,
+          if pathEndpoint row π = v.val then positivePathWeight c π else 0) := by
       simp only [Finset.mul_sum, mul_ite, mul_zero]
     rw [heq]
     exact (mul_le_mul_of_nonneg_left hp (mul_nonneg hC hF)).trans
@@ -110,9 +110,9 @@ theorem fresh_code_sum_le (C F : ℝ) (hC : 0 ≤ C) (hF : 0 ≤ F)
   swap
   · simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_coe, le_refl]
   have henddiag (t) (l) (u : CompIn G.comps) :
-      codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inr (l, Sum.inl u)) = u.1 := by
+      codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inr (l, Sum.inl u)) = u.val := by
     cases row <;> rfl
-  have hendfresh (t) (l) (h : Fin (R + 2)) (π : StagePath G h.1) :
+  have hendfresh (t) (l) (h : Fin (R + 2)) (π : StagePath G h.val) :
       codeEndpoint (A := A) (J := J) (R := R) row (t, Sum.inr (l, Sum.inr ⟨h, π⟩)) =
         pathEndpoint row π := by cases row <;> rfl
   simp only [freshCodeCost, ite_self, Finset.sum_const_zero, zero_add,
@@ -163,9 +163,9 @@ private theorem append_diagonal_ratio (a : Comp → ℝ) {F : ℝ} (hF : 0 < F)
     (hword : ∀ v ∈ G.comps, ∀ t, a (succComp G.level v t) =
       (if t = [] then 1 else F) * a v)
     (v u : CompIn G.comps) (t : List WordLetter) (l : WordLetter) :
-    a (succComp G.level v.1 (t ++ [l])) / a (succComp G.level u.1 t) =
-      (if t = [] then F else 1) * (a v.1 / a u.1) := by
-  rw [hword _ v.2, hword _ u.2]
+    a (succComp G.level v.val (t ++ [l])) / a (succComp G.level u.val t) =
+      (if t = [] then F else 1) * (a v.val / a u.val) := by
+  rw [hword _ v.property, hword _ u.property]
   have ht : t ++ [l] ≠ [] := by simp
   by_cases he : t = []
   · simp only [ite_eq_right ht, ite_eq_left he, one_mul]
@@ -195,8 +195,8 @@ theorem fresh_source_of_lengths {P : ProvParams} {Mn : SuccMenu}
     (hs : IsActualSuccessor D P Mn G G')
     (hold : ∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale)
     (E : ActualSources P Mn G G') (e : LedgerEdge G') {l : ℕ} (hl : 1 ≤ l)
-    (ht : (compWord G.level e.1.1).length = l)
-    (hu : (compWord G.level e.2.1.1).length = l - 1) :
+    (ht : (compWord G.level e.1.val).length = l)
+    (hu : (compWord G.level e.2.1.val).length = l - 1) :
     (E.source e).letter? ≠ none ∧ (E.source e).word.length = l - 1 := by
   have hmem := source_old_mem (E.source e) (E.valid e)
   have hsrc := (FullLift.parent_word_succComp hs.1 _ (hold _ hmem.2) (E.source e).word).2
@@ -230,8 +230,8 @@ theorem fresh_record_schur {α s q Cw cr σ : ℝ} {N p d : ℕ} {Mn : SuccMenu}
     {S : ℝ} (hS : 0 ≤ S) (hhalf : S ≤ 1 / 2)
     (hledger : markedLedger (G.mass law) (G.marker law) G.fam ≤ S)
     (l : ℕ) (hl : 1 ≤ l) (Q : LedgerEdge G' → Prop) [DecidablePred Q]
-    (hQ : ∀ e, Q e → (compWord G.level e.1.1).length = l ∧
-      (compWord G.level e.2.1.1).length = l - 1) :
+    (hQ : ∀ e, Q e → (compWord G.level e.1.val).length = l ∧
+      (compWord G.level e.2.1.val).length = l - 1) :
     SchurBound
       ((2 * ((insert [] (wordsUpTo Mn.A (Mn.J + 1))).card : ℝ) * (Mn.A.card : ℝ) * Cw *
           (1 + Real.sqrt (((wordsUpTo Mn.A (Mn.J + 1)).card : ℝ) / Assembly.successorBirthMass α q
@@ -281,13 +281,13 @@ theorem fresh_record_schur {α s q Cw cr σ : ℝ} {N p d : ℕ} {Mn : SuccMenu}
         (E.source e) (source_old_mem (E.source e) (E.valid e)) hfresh
       rw [E.tgt e, E.src e] at hratio
       simp only [hword] at hratio
-      have hratio' : a e.1.1 / a e.2.1.1 ≤
+      have hratio' : a e.1.val / a e.2.1.val ≤
           (if (E.source e).letter? = none then 1 else F) *
             (a (E.source e).oldTgt / a (E.source e).oldSrc) := by
         simpa only [hfresh, ite_false, F] using hratio.le
       have hh := source_record_price_le a ha hCw he.1 he.2.1 hσ hF.le rfl hletters hG
         (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record (E.tags e)
-        e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio'
+        e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio'
       simpa only [hsel, ite_true, freshSourceCost, hfresh, ite_false, identityPrice,
         E.map_eq e, Ffresh, c, OCData.eps] using hh
     · simpa only [hsel, ite_false] using
@@ -352,19 +352,19 @@ l=1 need no special argument; zero prices and zero data are allowed. No scalar n
 theorem fresh_prefix_price_of_schur (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ)
     (P : F.KernelOp)
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hg : 0 ≤ C * D.eps (F.m - 1) ^ F.lengthExponent l)
     (hsharp : SchurBound (C * D.eps (F.m - 1) ^ F.lengthExponent l)
       (kernelSchurMatrix (D.κ (F.m - 1)) (rhoEnh D F.cr F.m) P.π F.k Dm F.tp F.tf
         P.c P.r P.C (F.freshCoeff l)))
-    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))) :
     FreshPrefixOperatorStatement F l C := by
   classical
@@ -410,16 +410,16 @@ theorem fresh_prefix_price_of_schur (F : Frame D hr Dm bw j₀) (l : ℕ) (C : �
       · simpa only [Frame.freshCoeff, he, ite_true, hB] using P.hB_meas v u γ d
       · simpa only [Frame.freshCoeff, he, ite_false, Pi.zero_apply] using
           (measurable_const : Measurable (fun _ : Set.Icc F.tp F.tf × Vec 2 =>
-            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-              (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))))
+            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+              (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))))
     hB_smooth := by
       intro v u γ d t ht
       by_cases he : F.IsFreshEdge l v u
       · simpa only [Frame.freshCoeff, he, ite_true, hB] using P.hB_smooth v u γ d t ht
       · simpa only [Frame.freshCoeff, he, ite_false, Pi.zero_apply, Pi.zero_def] using
           (contDiff_const : ContDiff ℝ (F.k : ℕ) (fun _ : Vec 2 =>
-            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-              (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))))
+            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+              (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))))
     hB_per := by
       intro v u γ d t ht
       by_cases he : F.IsFreshEdge l v u
@@ -501,13 +501,13 @@ open scoped Classical in
 private theorem fresh_kernel_entry_le (F : Frame D hr Dm bw j₀) (l : ℕ) (A : ℝ)
     (P : F.KernelOp)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2))) ≤
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2))) ≤
         A * (‖(F.G'.fam.identity v u γ).map‖ * (F.G'.fam.identity v u γ).record.size *
           constituentPrice (F.G'.fam.identity v u γ).record))
     (v u : CompIn F.G'.comps) :
@@ -528,8 +528,8 @@ private theorem fresh_kernel_entry_le (F : Frame D hr Dm bw j₀) (l : ℕ) (A :
     intro γ _
     have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2)) := by
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2)) := by
       apply Finset.sum_nonneg
       intro d _
       exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg (hc _ (by
@@ -563,22 +563,22 @@ theorem fresh_prefix_price_of_actual (F : Frame D hr Dm bw j₀)
     (hledger : markedLedger (F.G.mass F.law) (F.G.marker F.law) F.G.fam ≤ S)
     (l : ℕ) (hl : 1 ≤ l) (P : F.KernelOp)
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2))) ≤
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2))) ≤
         A * (‖(F.G'.fam.identity v u γ).map‖ * (F.G'.fam.identity v u γ).record.size *
           constituentPrice (F.G'.fam.identity v u γ).record))
-    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))) :
     FreshPrefixPriceStatement F l (freshPrefixConstant α q s Cw A Mn) := by
   classical
@@ -595,9 +595,9 @@ theorem fresh_prefix_price_of_actual (F : Frame D hr Dm bw j₀)
       F.lengthExponent l := by rw [Frame.lengthExponent, hθ₁, hθ₂]
   rw [hm, hexp] at hrecords
   have hπpos (v : CompIn F.G'.comps) : 0 < F.G'.mass F.law v :=
-    Buffer.birth_compMass_pos (hDq.symm ▸ hq) hΛ F.law v.1
+    Buffer.birth_compMass_pos (hDq.symm ▸ hq) hΛ F.law v.val
   have hmarkpos (v : CompIn F.G'.comps) : 0 < F.G'.marker F.law v :=
-    Buffer.birth_compMarker_pos (hDq.symm ▸ hq) hΛ F.law v.1
+    Buffer.birth_compMarker_pos (hDq.symm ▸ hq) hΛ F.law v.val
   have hsum (v u : CompIn F.G'.comps) :
       (∑ γ, if Q ⟨v, u, γ⟩ then identityPrice F.G'
         (ledgerDiagonal D.q D.Λ F.law true) ⟨v, u, γ⟩ else 0) =
@@ -664,8 +664,8 @@ theorem uniform_fresh_prefix_price (α s q : ℝ)
       F.G'.IsContextCertified kI → F.G'.IsNatural M → m₀ + 1 ≤ F.G'.level →
       1 ≤ F.G'.level → j₀ ≤ F.G'.level →
       0 < D.eps (F.G'.level - 1) → 0 < D.eps F.G'.level → 0 < D.kap F.G'.level →
-      F.G'.IsSlotTransverse → (∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1) →
-      (∀ v : CompIn F.G'.comps, compReserve kI v.1 ≤ 2) →
+      F.G'.IsSlotTransverse → (∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val) →
+      (∀ v : CompIn F.G'.comps, compReserve kI v.val ≤ 2) →
       0 < rhoEnh D F.cr F.m → rhoEnh D F.cr F.m ≤ D.eps (F.G'.level - 1) →
       rhoEnh D F.cr F.m ≤ D.eps F.G'.level →
       (∀ v u (γ : F.G'.fam.Γ v u), 3 ≤ (F.G'.fam.identity v u γ).maxOrder →
@@ -673,7 +673,7 @@ theorem uniform_fresh_prefix_price (α s q : ℝ)
       F.k ≤ n →
       (∀ v u (γ : F.G'.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)),
         coefficientSeminorm (rhoEnh D F.cr F.m) n F.tp F.tf
-          (F.G'.physCoeff v u γ d.1) ≠ ⊤) →
+          (F.G'.physCoeff v u γ d.val) ≠ ⊤) →
       ∀ (Cw cr σ : ℝ) (N p d : ℕ) (Mn : SuccMenu),
       0 ≤ Cw → 0 ≤ σ → 0 < succEta0 α q s →
       (∀ l ∈ Mn.A, letterOrder N p l - 2 ≤ d) →
@@ -687,19 +687,19 @@ theorem uniform_fresh_prefix_price (α s q : ℝ)
       markedLedger (F.G.mass F.law) (F.G.marker F.law) F.G.fam ≤ S →
       ∀ (seedK freshK : ℕ → KernelSpec) (P : F.KernelOp),
       P.B = (fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
-        (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1) →
+        (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val) →
       P.C = (fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-        ContinuousLinearMap.id ℝ (hr u.1.root)) →
+        ContinuousLinearMap.id ℝ (hr u.val.root)) →
       P.π = (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2) →
       P.r = (fun v u γ =>
         (F.G'.kernelOf (succProvParams D Cw cr σ (succEta0 α q s) N p) seedK freshK v u γ).width) →
       (∀ v u γ, (F.G'.kernelOf (succProvParams D Cw cr σ (succEta0 α q s) N p)
         seedK freshK v u γ).width = (F.G'.fam.identity v u γ).record.width) →
       P.c = c → 0 ≤ P.θ →
-      (∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+      (∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
         ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
           (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-            P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+            P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
               (valueIndex2 (F.k + 1)))) →
       ∀ l : ℕ, 1 ≤ l → FreshPrefixPriceStatement F l (freshPrefixConstant α q s Cw A Mn) := by
   obtain ⟨A, hA, m₀, hm₀, hp⟩ := uniform_native_identity_kernel_price
@@ -728,6 +728,24 @@ theorem uniform_fresh_prefix_price (α s q : ℝ)
     omega))
   exact ENNReal.toReal_mono (hfin v u γ d)
     (coefficientSeminorm_order_mono _ hkn _ _ _)
+
+open scoped Classical in
+private theorem successor_alphabet_order_le {r₀ D₀ H J N p npad : ℕ} {l : WordLetter}
+    (hl : l ∈ succAlphabetOf r₀ D₀ H J N p npad) :
+    letterOrder N p l - 2 ≤ succDstar D₀ N p H := by
+  have hnext : succSchedD D₀ N p (H + 1) = succSchedD D₀ N p H + 2 * N + 4 * p + 4 := rfl
+  cases l with
+  | diag => simp only [letterOrder, succDstar]; omega
+  | mean n h =>
+    have hn := (Providers.CascadeInvariants.mean_mem_succAlphabet hl).2.1
+    simp only [letterOrder, succDstar]
+    omega
+  | covariance n h a a' =>
+    have hf := Providers.CascadeInvariants.cov_mem_succAlphabet hl
+    simp only [letterOrder, succDstar]
+    omega
+  | eddy n => simp [succAlphabetOf, succAlphabet] at hl
+  | padding n => simp only [letterOrder]; omega
 
 open scoped Classical in
 /-- Data-level instantiation of the sharp fresh-prefix price. The certificates and native
@@ -800,12 +818,12 @@ theorem length_prefix_prices_at_data {α s q : ℝ}
   have hGrI := hc D hDα hDq hDΛ hDζ hseq M hband hterm Mnat hMnat law hlaw
     seedK freshK hfresh seed n tS tf hseed m hmc hn hnM tA htA G G' hcascade hlevel hG hactual
   obtain ⟨hnat, hshift, hslot, hctx, hled, hker⟩ := hGrI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     AVRegularity.Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod
       (AVRegularity.Providers.CascadeInvariants.grade_le_of_succ
         (AVRegularity.Providers.CascadeInvariants.grade_le_of_cascade hseed.2.1 hcascade) hactual v)
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -872,8 +890,8 @@ theorem length_prefix_prices_at_data {α s q : ℝ}
     hslot hmGr hm2Gr P seedK freshK (fun v u γ => (hker v u γ).1) φ₀ hφ₀ tp tf
     (rhoEnh D kI.cr m) (CI * D.eps (m - 1) ^ min (ocDelta α q / 4) τe)
     (Gr.mass law) (Gr.marker law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) hled hsmall.le hSzero
   rw [hkap] at hop'
   obtain ⟨R, hB, hC, hS, hπ, hRadius, hcR, _hθ⟩ := hop' (Gr.marker law) (Or.inr rfl)
   have hSall : ∀ v u γ, IsSpatialRegularizerTorus (rhoEnh D kI.cr m) k
@@ -903,23 +921,11 @@ theorem length_prefix_prices_at_data {α s q : ℝ}
   have hletter : ∀ l ∈ Mn.A, letterOrder N p l - 2 ≤ succDstar D₀ N p H := by
     intro l hl
     change l ∈ succAlphabetOf r₀ D₀ H J N p npad at hl
-    have hnext : succSchedD D₀ N p (H + 1) = succSchedD D₀ N p H + 2 * N + 4 * p + 4 := rfl
-    cases l with
-    | diag => simp only [letterOrder, succDstar]; omega
-    | mean n h =>
-      have hn := (Providers.CascadeInvariants.mean_mem_succAlphabet hl).2.1
-      simp only [letterOrder, succDstar]
-      omega
-    | covariance n h a a' =>
-      have hf := Providers.CascadeInvariants.cov_mem_succAlphabet hl
-      simp only [letterOrder, succDstar]
-      omega
-    | eddy n => simp [succAlphabetOf, succAlphabet] at hl
-    | padding n => simp only [letterOrder]; omega
-  have hhy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+    exact successor_alphabet_order_le hl
+  have hhy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + succSchedD D₀ N p (H + 1) - 1)) =
-          Rk.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          Rk.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1))) := by
     intro v u γ hu
     rw [show Rk.S = G'.sysS P seedK freshK φ₀ hφ₀ from hS]

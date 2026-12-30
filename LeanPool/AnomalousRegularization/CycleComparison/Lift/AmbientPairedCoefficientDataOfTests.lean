@@ -144,7 +144,7 @@ theorem liftMean_clamped_normalized_measurable_of_liftA
     exact (hm u X z).const_smul _
   have hFc (t : ℝ) : Continuous (F t) :=
     liftA_fast_continuous_of_normalized_box Q Cc f hh n p q _ A lam
-      (hbox _ (Set.projIcc a b hab t).2) X
+      (hbox _ (Set.projIcc a b hab t).property) X
   have hmean := fieldCellMean_parameter_measurable F hF hFc
   exact ((measurable_pi_apply v).comp hmean).const_smul _
 
@@ -286,7 +286,7 @@ theorem transverseFourierModeH1_value_norm_le (par : Fin 2) (n : ℤ) :
   apply Lp.norm_le_norm_of_ae_le
   filter_upwards [transverseFourierModeH1_value_ae par n, cellConstantCLM_ae 1] with z hv hc
   rw [hv, hc]
-  simp only [transverseFourierMode, fourier_apply, Circle.norm_coe, norm_one, le_refl]
+  simp only [transverseFourierMode, AddCircle.fourier_apply, Circle.norm_coe, norm_one, le_refl]
 
 theorem transverseFourierModeH1_norm_le (par : Fin 2) (n : ℤ) :
     ‖transverseFourierModeH1 par n‖ ≤ ‖cellConstantCLM 1‖ * (1 + ‖profileFourierFrequency n‖) := by
@@ -459,10 +459,10 @@ theorem parameterizedProfileResponse_metric_difference_reserve (p : ℕ)
           U hUm hUs S hS hUb hU0 m X))
   have he (z : ℝ) : (fun X => parameterizedProfileResponse g U a b X z -
       parameterizedProfileResponse (fun _ _ => 1) U a b X z) =
-      fun X => ∑' m : ℤ, fourier m (z : AddCircle (1 : ℝ)) * F m X := by
+      fun X => ∑' m : ℤ, AddCircle.fourier m (z : AddCircle (1 : ℝ)) * F m X := by
     funext X
-    change (∑' m : ℤ, fourier m (z : AddCircle (1 : ℝ)) * Fg m X) -
-      (∑' m : ℤ, fourier m (z : AddCircle (1 : ℝ)) * Fi m X) = _
+    change (∑' m : ℤ, AddCircle.fourier m (z : AddCircle (1 : ℝ)) * Fg m X) -
+      (∑' m : ℤ, AddCircle.fourier m (z : AddCircle (1 : ℝ)) * Fi m X) = _
     rw [← (profileFourierSeries_term_summable _ (hsg X) z).tsum_sub
       (profileFourierSeries_term_summable _ (hsi X) z)]
     apply tsum_congr
@@ -475,12 +475,14 @@ theorem parameterizedProfileResponse_metric_difference_reserve (p : ℕ)
       (fun q hq => hV q (by exact_mod_cast hq))
     intro q m X hq
     exact (norm_iteratedFDeriv_unit_complex_mul_le p q (by exact_mod_cast hq) _ (hF m) _
-      (by simp only [fourier_apply, Circle.norm_coe]) X).trans (hbound q (by exact_mod_cast hq) m X)
+      (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) X).trans
+        (hbound q (by exact_mod_cast hq) m X)
   · intro q hq
     have hej : (fun x : Vec 2 × ℝ => iteratedFDeriv ℝ q (fun X =>
       parameterizedProfileResponse g U a b X x.2 - parameterizedProfileResponse (fun _ _ => 1) U a
         b X x.2) x.1) =
-      fun x => iteratedFDeriv ℝ q (fun X => ∑' m : ℤ, fourier m (x.2 : AddCircle (1 : ℝ)) * F m X)
+      fun x => iteratedFDeriv ℝ
+        q (fun X => ∑' m : ℤ, AddCircle.fourier m (x.2 : AddCircle (1 : ℝ)) * F m X)
         x.1 := by
       funext x
       rw [he x.2]
@@ -561,7 +563,7 @@ theorem normalizedSourceFluxComponent_mixed_bound
     by_cases hj : j ≤ (List.ofFn α).length
     · have hfu : IsBoxSmooth (p + j) (q + (List.ofFn α).length - j)
           (fun Y y => f Y y u) := (hf u).mono le_rfl (by
-        have hd := (Finset.mem_Icc.mp d.2).2
+        have hd := (Finset.mem_Icc.mp d.property).2
         simp only [List.length_ofFn]
         omega)
       have hexp := isBoxSmooth_slow_field (p + j) (q + (List.ofFn α).length - j)
@@ -590,7 +592,7 @@ theorem normalizedSourceFluxComponent_mixed_bound
     by_cases hj : j ≤ (List.ofFn α).length
     · by_cases hm0 : γ.map = 0
       · simp [T, hm0]
-      · have hd := Finset.mem_Icc.mp d.2
+      · have hd := Finset.mem_Icc.mp d.property
         have hlen : (List.ofFn α).length < D := by simp only [List.length_ofFn]; omega
         have hfu := (hf u).mono le_rfl
           (show q + (List.ofFn α).length - j ≤ q + (D - 1) - j by
@@ -613,7 +615,7 @@ theorem normalizedSourceFluxComponent_mixed_bound
           _ = _ := by ring
     · have hz := covariantListCoefficients_above_degree η (List.ofFn α)
         (fun Z y => Real.exp ((lam • A) Z) • f Z y u) j (by omega)
-      simp only [T, hz, map_zero, smul_zero, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      simp only [T, hz, map_zero, smul_zero, iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg (mul_nonneg (mul_nonneg
         (normalizedSourceOrderConstant_nonneg D p q j A)
         (mul_nonneg (norm_nonneg _) (constituentUniformMixedBudget_nonneg I p q lam hlam.le _)))

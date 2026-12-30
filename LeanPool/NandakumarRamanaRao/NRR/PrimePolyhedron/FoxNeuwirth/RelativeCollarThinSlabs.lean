@@ -52,22 +52,22 @@ variable {p : Nat}
 noncomputable def slabTime
     (m : Nat) (hm : 0 < m) (r : Fin m) (t : Set.Icc (0 : Real) 1) :
     Set.Icc (0 : Real) 1 := by
-  let y : Real := ((r.1 : Real) + t.1) / (m : Real)
+  let y : Real := ((r.val : Real) + t.val) / (m : Real)
   refine ⟨y, ?_, ?_⟩
   · dsimp [y]
     have hmR : (0 : Real) < (m : Real) := by exact_mod_cast hm
-    apply div_nonneg (add_nonneg (by positivity) t.2.1) (le_of_lt hmR)
+    apply div_nonneg (add_nonneg (by positivity) t.property.1) (le_of_lt hmR)
   · dsimp [y]
     have hmR : (0 : Real) < (m : Real) := by exact_mod_cast hm
-    have hr : (r.1 : Real) + 1 ≤ (m : Real) := by
-      exact_mod_cast (Nat.succ_le_iff.mpr r.2)
-    have ht := t.2.2
+    have hr : (r.val : Real) + 1 ≤ (m : Real) := by
+      exact_mod_cast (Nat.succ_le_iff.mpr r.isLt)
+    have ht := t.property.2
     apply (div_le_one hmR).2
     linarith
 
 @[simp] theorem slabTime_val
     (m : Nat) (hm : 0 < m) (r : Fin m) (t : Set.Icc (0 : Real) 1) :
-    (slabTime m hm r t).1 = ((r.1 : Real) + t.1) / (m : Real) :=
+    (slabTime m hm r t).val = ((r.val : Real) + t.val) / (m : Real) :=
   rfl
 
 /-- Embed one cylinder point into a specified thin time slab. -/
@@ -83,7 +83,7 @@ noncomputable def slabPoint
 
 @[simp] theorem slabPoint_time
     (m : Nat) (hm : 0 < m) (r : Fin m) (z : CylinderPoint p) :
-    (slabPoint m hm r z).time.1 = ((r.1 : Real) + z.time.1) / (m : Real) :=
+    (slabPoint m hm r z).time.val = ((r.val : Real) + z.time.val) / (m : Real) :=
   rfl
 
 /-- Time rescaling commutes with prime symmetry. -/
@@ -104,13 +104,13 @@ theorem slabPoint_injective
       | mk ys yt =>
           simp only [slabPoint] at hxy
           have hspatial : xs = ys := congrArg CylinderPoint.spatial hxy
-          have htimeVal : xt.1 = yt.1 := by
-            have h := congrArg (fun z : CylinderPoint p => z.time.1) hxy
+          have htimeVal : xt.val = yt.val := by
+            have h := congrArg (fun z : CylinderPoint p => z.time.val) hxy
             simp only [] at h
             have hmR : (0 : Real) < (m : Real) := by exact_mod_cast hm
             have hm0 : (m : Real) ≠ 0 := ne_of_gt hmR
-            change ((r.1 : Real) + xt.1) / (m : Real) =
-              ((r.1 : Real) + yt.1) / (m : Real) at h
+            change ((r.val : Real) + xt.val) / (m : Real) =
+              ((r.val : Real) + yt.val) / (m : Real) at h
             have hadd := (div_left_inj₀ hm0).mp h
             linarith
           have htime : xt = yt := Subtype.ext htimeVal
@@ -186,14 +186,14 @@ noncomputable def cellSystem
     rw [div_eq_iff hm0]
     rw [Finset.sum_mul]
     calc
-      _ = (∑ i : Fin (p + 1), w i) * (q.1.1 : Real) +
+      _ = (∑ i : Fin (p + 1), w i) * (q.1.val : Real) +
           ∑ i : Fin (p + 1), w i *
-            ((RelativeCollarMiddlePrism.cellSystem hp N 0).vertex q.2 i).time.1 := by
+            ((RelativeCollarMiddlePrism.cellSystem hp N 0).vertex q.2 i).time.val := by
         rw [hsum]
         ring
       _ = ∑ i : Fin (p + 1),
-          (w i * (q.1.1 : Real) + w i *
-            ((RelativeCollarMiddlePrism.cellSystem hp N 0).vertex q.2 i).time.1) := by
+          (w i * (q.1.val : Real) + w i *
+            ((RelativeCollarMiddlePrism.cellSystem hp N 0).vertex q.2 i).time.val) := by
         rw [Finset.sum_add_distrib, ← Finset.sum_mul]
       _ = _ := by
         apply Finset.sum_congr rfl

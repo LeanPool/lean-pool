@@ -8,6 +8,7 @@ module
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Homomorphisms
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.ManySortedFormula
 public import LeanPool.ToposTheoreticBridges.ExtensiveCoproducts
+import Mathlib.CategoryTheory.Category.GaloisConnection
 
 /-!
 # Many-sorted structures in a category
@@ -621,7 +622,7 @@ noncomputable def homEquiv : (M ⟶ M') ≃ {h : N.carrier ⟶ N'.carrier // N.I
 
 omit [∀ n : ℕ, ExtensiveCoproducts (Fin n → S.sort) E] in
 theorem inj_homEquiv (φ : M ⟶ M') (s : S.sort) :
-    inj s ≫ (H.homEquiv H' φ).1 = φ.toHom s ≫ inj' s :=
+    inj s ≫ (H.homEquiv H' φ).val = φ.toHom s ≫ inj' s :=
   (H.exists_isHom H' φ).choose_spec.1 s
 
 omit [∀ n : ℕ, ExtensiveCoproducts (Fin n → S.sort) E] in
@@ -629,8 +630,8 @@ omit [∀ n : ℕ, ExtensiveCoproducts (Fin n → S.sort) E] in
 theorem nonempty_iso_iff : Nonempty (M ≅ M') ↔ N.Isomorphic N' := by
   constructor
   · rintro ⟨e⟩
-    refine ⟨⟨(H.homEquiv H' e.hom).1, (H'.homEquiv H e.inv).1, ?_, ?_⟩,
-      (H.homEquiv H' e.hom).2, (H'.homEquiv H e.inv).2⟩
+    refine ⟨⟨(H.homEquiv H' e.hom).val, (H'.homEquiv H e.inv).val, ?_, ?_⟩,
+      (H.homEquiv H' e.hom).property, (H'.homEquiv H e.inv).property⟩
     · refine H.isCoproduct.hom_ext fun s => ?_
       rw [← Category.assoc, inj_homEquiv, Category.assoc, inj_homEquiv, ← Category.assoc,
         ← MCatStructure.comp_toHom, e.hom_inv_id, MCatStructure.id_toHom, Category.id_comp,

@@ -54,7 +54,7 @@ theorem not_locallyArcConnectedSpace [Nonempty X] :
   let : Nontrivial V := ⟨⟨p, ⟨some x, hxV⟩,
     fun he ↦ point_ne_some x (congrArg Subtype.val he)⟩⟩
   have hp : IsOpen ({p} : Set V) := by
-    convert (isOpen_singleton_point (X := X)).preimage continuous_subtype_val using 1
+    convert (isOpen_singleton_point (X := X)).preimage continuous_subtypeVal using 1
     ext z
     simp [p, Subtype.ext_iff]
   exact not_arcConnectedSpace_of_isOpen_singleton p hp hA

@@ -203,7 +203,7 @@ theorem homogeneous_not_weaklyLocallyCompact_nowhereLocallyCompact {X : Type*}
     NowhereLocallyCompactSpace X where
   out K hK := by
     by_contra hne
-    obtain ⟨x₀, hx₀⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨x₀, hx₀⟩ := Set.ne_empty_iff_nonempty.mp hne
     apply hnw
     refine ⟨fun x ↦ ?_⟩
     obtain ⟨h, hx⟩ := HomogeneousSpace.out x₀ x

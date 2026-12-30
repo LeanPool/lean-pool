@@ -47,7 +47,7 @@ def directionalFutureVariables (I : Set Lattice)
     (s : ProcessSample) :
     Sum {x : Lattice // x ∈ I}
       ({p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2} × InteriorDirection × Bool) → ℝ
-  | .inl x => processEnvironment s x.1
-  | .inr (p, ξ, right) => B ξ right p.1.1 p.1.2 s
+  | .inl x => processEnvironment s x.val
+  | .inr (p, ξ, right) => B ξ right p.val.1 p.val.2 s
 
 end LPP.GeodesicGeometry

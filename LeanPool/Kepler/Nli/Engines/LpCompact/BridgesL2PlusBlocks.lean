@@ -738,6 +738,90 @@ structure MMpInv (i1 i2 i3 i4 i5 i6 : Fin 6) (e1 e2 e3 : (Fin 6 → ℝ) → ℝ
   hMp : idxGetG acc m.idxMp = some (fun x => mpPolyCore (e1 x) (e2 x) (e3 x) (x i1) (x i2) (x i3) (x
     i4) (x i5) (x i6))
 
+private theorem fold_bHead_d4_u_rho_hfH (i1 i2 i3 i4 i5 i6 : Fin 6)
+    :
+    let x1 : ℕ := 6 + ↑i1
+    let x2 : ℕ := 6 + ↑i2
+    let x3 : ℕ := 6 + ↑i3
+    let x4 : ℕ := 6 + ↑i4
+    let x5 : ℕ := 6 + ↑i5
+    let x6 : ℕ := 6 + ↑i6
+    let bHead : List (OxI.NNode 6) := [mk2 2 x2 x3, mk2 3 24 x4, mk2 2 x1 x3, mk2 3 26 x5, mk2 2
+      x1 x2, mk2 3 28 x6,
+        mk2 2 x1 x2, mk2 2 30 x3, mk2 2 x4 x5, mk2 2 32 x6, mk2 2 31 33]
+    ∀ (acc0 : List ((Fin 6 → ℝ) → ℝ)),
+    ∀ (_hl0 : acc0.length = 24),
+    ∀ (_hinv0 : LpPreludeInv acc0),
+    let X1 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i1 * x i1
+    let X2 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i2 * x i2
+    let X3 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i3 * x i3
+    let X4 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i4 * x i4
+    let X5 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i5 * x i5
+    let X6 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i6 * x i6
+    let n24 : (Fin 6 → ℝ) → ℝ := fun x ↦ X2 x + X3 x
+    let n25 : (Fin 6 → ℝ) → ℝ := fun x ↦ n24 x - X4 x
+    let n26 : (Fin 6 → ℝ) → ℝ := fun x ↦ X1 x + X3 x
+    let n27 : (Fin 6 → ℝ) → ℝ := fun x ↦ n26 x - X5 x
+    let n28 : (Fin 6 → ℝ) → ℝ := fun x ↦ X1 x + X2 x
+    let n29 : (Fin 6 → ℝ) → ℝ := fun x ↦ n28 x - X6 x
+    let n31 : (Fin 6 → ℝ) → ℝ := fun x ↦ n28 x + X3 x
+    let n32 : (Fin 6 → ℝ) → ℝ := fun x ↦ X4 x + X5 x
+    let n33 : (Fin 6 → ℝ) → ℝ := fun x ↦ n32 x + X6 x
+    let n34 : (Fin 6 → ℝ) → ℝ := fun x ↦ n31 x + n33 x
+    ∀ (_hn34 : n34 = sumX),
+    let mH : List ((Fin 6 → ℝ) → ℝ) := [sumX, n33, n32, n31, n28, n29, n28, n27, n26, n25, n24]
+    FoldI evalLpFunI bHead acc0 = some (mH ++ acc0) := by
+  intro x1 x2 x3 x4 x5 x6 bHead acc0 hl0 hinv0 X1 X2 X3 X4 X5 X6 n24 n25 n26 n27 n28 n29 n31 n32
+    n33 n34 hn34 mH
+  have gx : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6), idxGetG (m ++ acc0) (6 + j.val) = some
+    (fun x => x j * x j) :=
+    fun m j => by rw [idxGetG_append m acc0 (6 + j.val) (by rw [hl0]; omega)]; exact hinv0.hx j
+  have r0 : evalLpFunI acc0 (mk2 2 x2 x3) = some n24 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x2, x3]
+    rw [hinv0.hx i2, hinv0.hx i3]
+  have r1 : evalLpFunI ([n24] ++ acc0) (mk2 3 24 x4) = some n25 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x4]
+    rw [show (24:Nat) = 24 + [].length from rfl, lp_hd acc0 hl0 n24 [], gx _ i4]
+  have r2 : evalLpFunI ([n25, n24] ++ acc0) (mk2 2 x1 x3) = some n26 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x1, x3]
+    rw [gx _ i1, gx _ i3]
+  have r3 : evalLpFunI ([n26, n25, n24] ++ acc0) (mk2 3 26 x5) = some n27 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x5]
+    rw [show (26:Nat) = 24 + [n25, n24].length from rfl, lp_hd
+    acc0 hl0 n26 _, gx _ i5]
+  have r4 : evalLpFunI ([n27, n26, n25, n24] ++ acc0) (mk2 2 x1 x2) = some n28 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x1, x2]
+    rw [gx _ i1, gx _ i2]
+  have r5 : evalLpFunI ([n28, n27, n26, n25, n24] ++ acc0) (mk2 3 28 x6) = some n29 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x6]
+    rw [show (28:Nat) = 24 + [n27, n26, n25, n24].length
+    from rfl, lp_hd acc0 hl0 n28 _, gx _ i6]
+  have r6 : evalLpFunI ([n29, n28, n27, n26, n25, n24] ++ acc0)
+      (mk2 2 x1 x2) = some n28 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x1, x2]; rw [gx _ i1, gx _ i2]
+  have r7 : evalLpFunI ([n28, n29, n28, n27, n26, n25, n24] ++ acc0)
+      (mk2 2 30 x3) = some n31 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x3]
+    rw [show (30:Nat) = 24 + [n29, n28, n27, n26,
+    n25, n24].length from rfl, lp_hd acc0 hl0 n28 _, gx _ i3]
+  have r8 : evalLpFunI ([n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0)
+      (mk2 2 x4 x5) = some n32 := by
+    simp only [evalLpFunI, evalLpFun, mk2, x4, x5]
+    rw [gx _ i4, gx _ i5]
+  have r9 : evalLpFunI ([n32, n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0) (mk2 2 32 x6) =
+    some n33 := by simp only [evalLpFunI, evalLpFun, mk2, x6]; rw [show (32:Nat) = 24 + [n31, n28,
+    n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n32 _, gx _ i6]
+  have r10 : evalLpFunI ([n33, n32, n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0) (mk2 2 31 33)
+    = some sumX := by
+    rw [← hn34]; simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show (31:Nat) = 24 + [n28, n29, n28, n27, n26, n25, n24].length from rfl, lp_st acc0 hl0
+      n31 [n33, n32] _,
+        show (33:Nat) = 24 + [n32, n31, n28, n29, n28, n27, n26, n25, n24].length from rfl, lp_hd
+          acc0 hl0 n33 _]
+  exact fold_cons_eq r0 (fold_cons_eq r1 (fold_cons_eq r2 (fold_cons_eq r3 (fold_cons_eq r4
+    (fold_cons_eq r5 (fold_cons_eq r6 (fold_cons_eq r7 (fold_cons_eq r8 (fold_cons_eq r9
+      (fold_cons_eq r10 rfl))))))))))
+
 private theorem fold_bHead_d4_u_rho (i1 i2 i3 i4 i5 i6 : Fin 6)
     (hpermS : ∀ x : Fin 6 → ℝ, x i1 * x i1 + x i2 * x i2 + x i3 * x i3 + x i4 * x i4 + x i5 * x i5 +
       x i6 * x i6 = sumX x) :
@@ -795,54 +879,7 @@ private theorem fold_bHead_d4_u_rho (i1 i2 i3 i4 i5 i6 : Fin 6)
     ring
   set mH := [sumX, n33, n32, n31, n28, n29, n28, n27, n26, n25, n24]
   have hfH : FoldI evalLpFunI bHead acc0 = some (mH ++ acc0) := by
-    have gx : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6), idxGetG (m ++ acc0) (6 + j.val) = some
-      (fun x => x j * x j) :=
-      fun m j => by rw [idxGetG_append m acc0 (6 + j.val) (by rw [hl0]; omega)]; exact hinv0.hx j
-    have r0 : evalLpFunI acc0 (mk2 2 x2 x3) = some n24 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x2, x3]
-      rw [hinv0.hx i2, hinv0.hx i3]
-    have r1 : evalLpFunI ([n24] ++ acc0) (mk2 3 24 x4) = some n25 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x4]
-      rw [show (24:Nat) = 24 + [].length from rfl, lp_hd acc0 hl0 n24 [], gx _ i4]
-    have r2 : evalLpFunI ([n25, n24] ++ acc0) (mk2 2 x1 x3) = some n26 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x1, x3]
-      rw [gx _ i1, gx _ i3]
-    have r3 : evalLpFunI ([n26, n25, n24] ++ acc0) (mk2 3 26 x5) = some n27 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x5]
-      rw [show (26:Nat) = 24 + [n25, n24].length from rfl, lp_hd
-      acc0 hl0 n26 _, gx _ i5]
-    have r4 : evalLpFunI ([n27, n26, n25, n24] ++ acc0) (mk2 2 x1 x2) = some n28 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x1, x2]
-      rw [gx _ i1, gx _ i2]
-    have r5 : evalLpFunI ([n28, n27, n26, n25, n24] ++ acc0) (mk2 3 28 x6) = some n29 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x6]
-      rw [show (28:Nat) = 24 + [n27, n26, n25, n24].length
-      from rfl, lp_hd acc0 hl0 n28 _, gx _ i6]
-    have r6 : evalLpFunI ([n29, n28, n27, n26, n25, n24] ++ acc0)
-        (mk2 2 x1 x2) = some n28 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x1, x2]; rw [gx _ i1, gx _ i2]
-    have r7 : evalLpFunI ([n28, n29, n28, n27, n26, n25, n24] ++ acc0)
-        (mk2 2 30 x3) = some n31 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x3]
-      rw [show (30:Nat) = 24 + [n29, n28, n27, n26,
-      n25, n24].length from rfl, lp_hd acc0 hl0 n28 _, gx _ i3]
-    have r8 : evalLpFunI ([n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0)
-        (mk2 2 x4 x5) = some n32 := by
-      simp only [evalLpFunI, evalLpFun, mk2, x4, x5]
-      rw [gx _ i4, gx _ i5]
-    have r9 : evalLpFunI ([n32, n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0) (mk2 2 32 x6) =
-      some n33 := by simp only [evalLpFunI, evalLpFun, mk2, x6]; rw [show (32:Nat) = 24 + [n31, n28,
-      n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n32 _, gx _ i6]
-    have r10 : evalLpFunI ([n33, n32, n31, n28, n29, n28, n27, n26, n25, n24] ++ acc0) (mk2 2 31 33)
-      = some sumX := by
-      rw [← hn34]; simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show (31:Nat) = 24 + [n28, n29, n28, n27, n26, n25, n24].length from rfl, lp_st acc0 hl0
-        n31 [n33, n32] _,
-          show (33:Nat) = 24 + [n32, n31, n28, n29, n28, n27, n26, n25, n24].length from rfl, lp_hd
-            acc0 hl0 n33 _]
-    exact fold_cons_eq r0 (fold_cons_eq r1 (fold_cons_eq r2 (fold_cons_eq r3 (fold_cons_eq r4
-      (fold_cons_eq r5 (fold_cons_eq r6 (fold_cons_eq r7 (fold_cons_eq r8 (fold_cons_eq r9
-        (fold_cons_eq r10 rfl))))))))))
+    exact fold_bHead_d4_u_rho_hfH i1 i2 i3 i4 i5 i6 acc0 hl0 hinv0 hn34
   set accH := mH ++ acc0
   have hinvH : LpPreludeInv accH := hinv0.append mH
   have hlH : accH.length = 35 := by simp [accH, mH, hl0]
@@ -995,6 +1032,114 @@ private def bMMpNodes (i1 i2 i3 : Fin 6) (ie1 ie2 ie3 b : Nat) : List (OxI.NNode
   mk2 2 (b+6) (b+15), mk2 4 (b+3) 57, mk2 4 29 25, mk2 2 (b+18) 43,
   mk2 4 (b+4) (b+19), mk2 3 (b+17) (b+20), mk2 4 27 25, mk2 2 (b+22) 52,
   mk2 4 (b+5) (b+23), mk2 3 (b+21) (b+24)]
+
+private theorem fold_bMMp_hfB (i1 i2 i3 i4 i5 i6 : Fin 6)
+    (acc : List ((Fin 6 → ℝ) → ℝ)) (hpre : MMpPreInv i1 i2 i3 i4 i5 i6 acc) :
+    let b : ℕ := acc.length
+    ∀ (_h67 : 67 ≤ b),
+    let A1 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i2 * x i2 + x i3 * x i3 - x i4 * x i4
+    let A2 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i1 * x i1 + x i3 * x i3 - x i5 * x i5
+    let A3 : (Fin 6 → ℝ) → ℝ := fun x ↦ x i1 * x i1 + x i2 * x i2 - x i6 * x i6
+    let D42 : (Fin 6 → ℝ) → ℝ := fun x ↦
+        deltaX4 (x i2 * x i2) (x i3 * x i3) (x i1 * x i1) (x i5 * x i5) (x i6 * x i6)
+          (x i4 * x i4)
+    let D43 : (Fin 6 → ℝ) → ℝ := fun x ↦
+        deltaX4 (x i3 * x i3) (x i1 * x i1) (x i2 * x i2) (x i6 * x i6) (x i4 * x i4)
+          (x i5 * x i5)
+    let Up : (Fin 6 → ℝ) → ℝ := fun x ↦ 2 * A1 x
+    ∀ (m0 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m1 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m2 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m3 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m4 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m5 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m6 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m7 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m8 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m9 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m10 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m11 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m12 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m13 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m14 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m15 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m16 : (Fin 6 → ℝ) → ℝ),
+    ∀ (m17 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m17 : m17 = fun x ↦ m3 x * Up x),
+    ∀ (m18 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m18 : m18 = fun x ↦ A3 x * A1 x),
+    ∀ (m19 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m19 : m19 = fun x ↦ m18 x + D42 x),
+    ∀ (m20 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m20 : m20 = fun x ↦ m4 x * m19 x),
+    ∀ (m21 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m21 : m21 = fun x ↦ m17 x - m20 x),
+    ∀ (m22 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m22 : m22 = fun x ↦ A2 x * A1 x),
+    ∀ (m23 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m23 : m23 = fun x ↦ m22 x + D43 x),
+    ∀ (m24 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m24 : m24 = fun x ↦ m5 x * m23 x),
+    ∀ (m25 : (Fin 6 → ℝ) → ℝ),
+    ∀ (_h_m25 : m25 = fun x ↦ m21 x - m24 x),
+    ∀ (_go : ∀ (m : List ((Fin 6 → ℝ) → ℝ)),
+          ∀ idx < b, idxGetG (m ++ acc) idx = idxGetG acc idx),
+    let mA : List ((Fin 6 → ℝ) → ℝ) := [m16, m15, m14, m13, m12, m11, m10, m9, m8, m7, m6, m5, m4,
+      m3, m2, m1, m0]
+    let mB : List ((Fin 6 → ℝ) → ℝ) := [m25, m24, m23, m22, m21, m20, m19, m18, m17]
+    let accA : List ((Fin 6 → ℝ) → ℝ) := mA ++ acc
+    ∀ (_hlA : accA.length = b + 17),
+    ∀ (_goA : ∀ (m : List ((Fin 6 → ℝ) → ℝ)),
+          ∀ idx < b, idxGetG (m ++ accA) idx = idxGetG acc idx),
+    ∀ (_gm3 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)), idxGetG (m ++ accA) (b + 3) = some m3),
+    ∀ (_gm4 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)), idxGetG (m ++ accA) (b + 4) = some m4),
+    ∀ (_gm5 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)), idxGetG (m ++ accA) (b + 5) = some m5),
+    FoldI evalLpFunI
+        [mk2 4 (b + 3) 57, mk2 4 29 25, mk2 2 (b + 18) 43, mk2 4 (b + 4) (b + 19),
+          mk2 3 (b + 17) (b + 20), mk2 4 27 25, mk2 2 (b + 22) 52, mk2 4 (b + 5) (b + 23),
+          mk2 3 (b + 21) (b + 24)]
+        accA =
+      some (mB ++ accA) := by
+  intro b h67 A1 A2 A3 D42 D43 Up m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17
+    h_m17 m18 h_m18 m19 h_m19 m20 h_m20 m21 h_m21 m22 h_m22 m23 h_m23 m24 h_m24 m25 h_m25 go mA mB
+      accA hlA goA gm3 gm4 gm5
+  have s17 : evalLpFunI accA (mk2 4 (b+3) 57) = some m17 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show accA = [] ++ accA from rfl, gm3 [], goA [] 57 (by omega), hpre.hup, h_m17]
+  have s18 : evalLpFunI ([m17] ++ accA) (mk2 4 29 25) = some m18 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [goA _ 29 (by omega), hpre.ha3, goA _ 25 (by omega), hpre.ha1, h_m18]
+  have s19 : evalLpFunI ([m18, m17] ++ accA) (mk2 2 (b+18) 43) = some m19 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b+18 = b + 17 + [m17].length from by simp, lp_hd accA
+    hlA m18 _, goA _ 43 (by omega), hpre.hd42, h_m19]
+  have s20 : evalLpFunI ([m19, m18, m17] ++ accA) (mk2 4 (b+4) (b+19)) = some m20 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [gm4 _, show b+19 = b + 17 + [m18, m17].length from by simp,
+    lp_hd accA hlA m19 _, h_m20]
+  have s21 : evalLpFunI ([m20, m19, m18, m17] ++ accA) (mk2 3 (b+17) (b+20)) = some m21 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b+17 = b + 17 + [].length from by simp, lp_st accA
+    hlA m17 [m20, m19, m18] [], show b+20 = b + 17 + [m19, m18, m17].length from by simp, lp_hd
+    accA hlA m20 _, h_m21]
+  have s22 : evalLpFunI ([m21, m20, m19, m18, m17] ++ accA) (mk2 4 27 25) = some m22 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [goA _ 27 (by omega), hpre.ha2, goA _ 25 (by omega), hpre.ha1,
+    h_m22]
+  have s23 : evalLpFunI ([m22, m21, m20, m19, m18, m17] ++ accA)
+      (mk2 2 (b+22) 52) = some m23 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show b+22 = b + 17 + [m21, m20, m19, m18,
+    m17].length from by simp, lp_hd accA hlA m22 _, goA _ 52 (by omega), hpre.hd43, h_m23]
+  have s24 : evalLpFunI ([m23, m22, m21, m20, m19, m18, m17] ++ accA) (mk2 4 (b+5) (b+23)) = some
+    m24 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [gm5 _, show b+23 = b + 17 + [m22, m21,
+    m20, m19, m18, m17].length from by simp, lp_hd accA hlA m23 _, h_m24]
+  have s25 : evalLpFunI ([m24, m23, m22, m21, m20, m19, m18, m17] ++ accA) (mk2 3 (b+21) (b+24)) =
+    some m25 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+21 = b + 17 + [m20, m19,
+    m18, m17].length from by simp, lp_st accA hlA m21 [m24, m23, m22] _, show b+24 = b + 17 +
+    [m23, m22, m21, m20, m19, m18, m17].length from by simp, lp_hd accA hlA m24 _, h_m25]
+  exact fold_cons_eq s17 (fold_cons_eq s18 (fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21
+    (fold_cons_eq s22 (fold_cons_eq s23 (fold_cons_eq s24 (fold_cons_eq s25 rfl))))))))
 
 private theorem fold_bMMp (i1 i2 i3 i4 i5 i6 : Fin 6) (ie1 ie2 ie3 : Nat)
     (e1 e2 e3 : (Fin 6 → ℝ) → ℝ) (acc : List ((Fin 6 → ℝ) → ℝ))
@@ -1159,43 +1304,9 @@ private theorem fold_bMMp (i1 i2 i3 i4 i5 i6 : Fin 6) (ie1 ie2 ie3 : Nat)
       [mk2 4 (b+3) 57, mk2 4 29 25, mk2 2 (b+18) 43, mk2 4 (b+4) (b+19), mk2 3 (b+17) (b+20),
        mk2 4 27 25, mk2 2 (b+22) 52, mk2 4 (b+5) (b+23), mk2 3 (b+21) (b+24)] accA = some (mB ++
          accA) := by
-    have s17 : evalLpFunI accA (mk2 4 (b+3) 57) = some m17 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show accA = [] ++ accA from rfl, gm3 [], goA [] 57 (by omega), hpre.hup, h_m17]
-    have s18 : evalLpFunI ([m17] ++ accA) (mk2 4 29 25) = some m18 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [goA _ 29 (by omega), hpre.ha3, goA _ 25 (by omega), hpre.ha1, h_m18]
-    have s19 : evalLpFunI ([m18, m17] ++ accA) (mk2 2 (b+18) 43) = some m19 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b+18 = b + 17 + [m17].length from by simp, lp_hd accA
-      hlA m18 _, goA _ 43 (by omega), hpre.hd42, h_m19]
-    have s20 : evalLpFunI ([m19, m18, m17] ++ accA) (mk2 4 (b+4) (b+19)) = some m20 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [gm4 _, show b+19 = b + 17 + [m18, m17].length from by simp,
-      lp_hd accA hlA m19 _, h_m20]
-    have s21 : evalLpFunI ([m20, m19, m18, m17] ++ accA) (mk2 3 (b+17) (b+20)) = some m21 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b+17 = b + 17 + [].length from by simp, lp_st accA
-      hlA m17 [m20, m19, m18] [], show b+20 = b + 17 + [m19, m18, m17].length from by simp, lp_hd
-      accA hlA m20 _, h_m21]
-    have s22 : evalLpFunI ([m21, m20, m19, m18, m17] ++ accA) (mk2 4 27 25) = some m22 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [goA _ 27 (by omega), hpre.ha2, goA _ 25 (by omega), hpre.ha1,
-      h_m22]
-    have s23 : evalLpFunI ([m22, m21, m20, m19, m18, m17] ++ accA)
-        (mk2 2 (b+22) 52) = some m23 := by
-      simp only [evalLpFunI, evalLpFun, mk2]
-      rw [show b+22 = b + 17 + [m21, m20, m19, m18,
-      m17].length from by simp, lp_hd accA hlA m22 _, goA _ 52 (by omega), hpre.hd43, h_m23]
-    have s24 : evalLpFunI ([m23, m22, m21, m20, m19, m18, m17] ++ accA) (mk2 4 (b+5) (b+23)) = some
-      m24 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [gm5 _, show b+23 = b + 17 + [m22, m21,
-      m20, m19, m18, m17].length from by simp, lp_hd accA hlA m23 _, h_m24]
-    have s25 : evalLpFunI ([m24, m23, m22, m21, m20, m19, m18, m17] ++ accA) (mk2 3 (b+21) (b+24)) =
-      some m25 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+21 = b + 17 + [m20, m19,
-      m18, m17].length from by simp, lp_st accA hlA m21 [m24, m23, m22] _, show b+24 = b + 17 +
-      [m23, m22, m21, m20, m19, m18, m17].length from by simp, lp_hd accA hlA m24 _, h_m25]
-    exact fold_cons_eq s17 (fold_cons_eq s18 (fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21
-      (fold_cons_eq s22 (fold_cons_eq s23 (fold_cons_eq s24 (fold_cons_eq s25 rfl))))))))
+    exact fold_bMMp_hfB i1 i2 i3 i4 i5 i6 acc hpre h67 m0 m1 m2 m3 m4 m5 m6 m7 m8 m9
+      m10 m11 m12 m13 m14 m15 m16 m17 h_m17 m18 h_m18 m19 h_m19 m20 h_m20 m21 h_m21 m22 h_m22 m23
+      h_m23 m24 h_m24 m25 h_m25 go hlA goA gm3 gm4 gm5
   refine ⟨mB ++ mA, ?_, rfl, ?_, ?_⟩
   · have hall := fold_append_chain hfA hfB
     rw [List.append_assoc]; unfold bMMpNodes; exact hall

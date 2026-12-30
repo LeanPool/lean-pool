@@ -137,7 +137,7 @@ public theorem strip_rank_avg {s q D : ℕ} (h1 : 1 ≤ q) (hqs : q ≤ s)
   rw [Nat.choose_one_right] at hF
   have hg0 : (Finset.univ : Finset (Fin (q-q) → Fin D)) = {z} := by
     ext g; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
-    funext i; exact absurd i.2 (by omega)
+    funext i; exact absurd i.isLt (by omega)
   unfold P at hp
   rw [hp] at hG
   simp only [hg0, sum_singleton, sliceWeight, Finset.sdiff_self, prod_empty, prod_const_one,

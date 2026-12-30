@@ -343,7 +343,7 @@ private theorem tail_arith (L k r : ℕ) (c lam φ ℓ B : ℝ) (hr : r < L)
   have hrL : (r : ℝ) ≤ L := by exact_mod_cast hr.le
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hφk : φ ^ k = Real.exp (k * Real.log φ) := by
-    rw [Real.exp_nat_mul, Real.exp_log hφ0]
+    rw [Real.exp_natCast_mul, Real.exp_log hφ0]
   rw [hφk, ← Real.exp_add, ← Real.exp_add]
   apply Real.exp_le_exp.2
   have hlog : Real.log φ = ℓ + lam * (c * L) := by linarith

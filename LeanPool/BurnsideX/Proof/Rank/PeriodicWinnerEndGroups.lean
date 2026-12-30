@@ -24,7 +24,10 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-theorem exists_rank_no_interior_matching_left_end_cube (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -95,7 +98,269 @@ theorem exists_rank_no_interior_matching_left_end_cube (m n : ℕ) (hm : 2 ≤ m
       (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + Npow * a.toWord.length))
     (hOtherNoInterior : ∀ i : Fin M, ¬(P.length < (otherFamilyOcc ∅ i).1.length ∧
       (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + Mpow *
-          a.toWord.length)) :
+          a.toWord.length))
+
+namespace exists_rank_no_interior_matching_left_end_cube
+
+private abbrev LockedEndIntervalConstraints : Prop :=
+    let initial : List (Fin m × Bool) := P ++ (List.replicate 4 a.toWord).flatten
+    ∀ (_ : initial.length = P.length + 4 * a.toWord.length),
+    ∀ (K : ℕ),
+    ∀ (hKN : K ≤ N),
+    ∀ (_ : ∀ (i : Fin K), (familyOcc ∅ (Fin.castLE hKN i)).1.length + (familyOcc ∅ (Fin.castLE
+      hKN i)).2.1.length ≤ initial.length),
+    ∀ (_ : ∀ (i : Fin N), (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length ≤
+      initial.length ↔ (↑i : ℕ) < K),
+    ∀ (_ : ∀ (i : Fin N), (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2
+      * a.toWord.length ↔ (↑i : ℕ) < K),
+    let common : List (Fin m × Bool) := P ++ (List.replicate 15 a.toWord).flatten
+    ∀ (_ : common.length = P.length + 15 * a.toWord.length),
+    ∀ (_ : ∀ (i : Fin K),
+      ∃ j : Fin M,
+        (↑j : ℕ) = (↑i : ℕ) ∧
+          (otherFamilyOcc ∅ j).1 = (familyOcc ∅ (Fin.castLE hKN i)).1 ∧
+            (otherFamilyOcc ∅ j).2.1 = (familyOcc ∅ (Fin.castLE hKN i)).2.1 ∧
+              otherFamilyRoots ∅ j = familyRoots ∅ (Fin.castLE hKN i)),
+    ∀ (hKM : K ≤ M),
+    ∀ (_ : ∀ (i : Fin K),
+      (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 = (familyOcc ∅ (Fin.castLE hKN i)).1 ∧
+        (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 = (familyOcc ∅ (Fin.castLE hKN i)).2.1 ∧
+          otherFamilyRoots ∅ (Fin.castLE hKM i) = familyRoots ∅ (Fin.castLE hKN i)),
+    ∀ (_ : ∀ (i : Fin M),
+      (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
+      a.toWord.length ↔ (↑i : ℕ) < K),
+    ∀ (_ : ∀ (i k : Fin N),
+      (↑i : ℕ) < K →
+        K ≤ (↑k : ℕ) →
+          (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2 *
+      a.toWord.length ∧
+            P.length + (Npow - 2) * a.toWord.length < (familyOcc ∅ k).1.length),
+    ∀ (_ : ∀ (i k : Fin M),
+      (↑i : ℕ) < K →
+        K ≤ (↑k : ℕ) →
+          (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
+      a.toWord.length ∧
+            P.length + (Mpow - 2) * a.toWord.length < (otherFamilyOcc ∅ k).1.length),
+    ∀ (_ : ∀ (i : Fin K),
+      (signedOcc ∅ (Fin.castLE hKN i)).1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).1 ∧
+        (signedOcc ∅ (Fin.castLE hKN i)).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).2.1 ∧
+          signedRoots ∅ (Fin.castLE hKN i) = otherSignedRoots ∅ (Fin.castLE hKM i)),
+    ∀ (_ : 3 ≤ r → ∃ c, c ^ n ∈ relators n r ∧ IsCyclicPowerSubword c a),
+    ∃ K,
+      ∃ (hKN : K ≤ N) (hKM : K ≤ M),
+        (∀ (i : Fin N),
+            (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2 *
+      a.toWord.length ↔ (↑i : ℕ) < K) ∧
+          (∀ (i : Fin M),
+              (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
+      a.toWord.length ↔
+                (↑i : ℕ) < K) ∧
+            (∀ (T : Finset (Fin K)) (i : Fin K),
+                (signedOcc (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i)).1 =
+                    (otherSignedOcc (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM i)).1 ∧
+                  (signedOcc (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i)).2.1 =
+                      (otherSignedOcc (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM
+      i)).2.1 ∧
+                    signedRoots (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i) =
+                      otherSignedRoots (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM i)) ∧
+              ∀ (j : Fin K), choice (↑j : ℕ) = otherChoice (↑j : ℕ)
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun hA a ha hnot P Q otherQ Npow Mpow hNpow hMpow hAword hBword in
+private theorem left_end_cube_of_locked_intervals
+    (hCore : ∀ q ≤ r - 1, RankCoreHypotheses m n q triangles) (_ : 0 < a.toWord.length)
+    (_ : a ^ n ∉ ⋃ q, ⋃ (_ : q ≤ r - 1), relators n q)
+    (hCan : IsCyclicallyCanonical n (r - 1) a) :
+    LockedEndIntervalConstraints m n r N M familyOcc familyRoots signedOcc signedRoots
+      otherFamilyOcc otherFamilyRoots otherSignedOcc otherSignedRoots choice otherChoice a P Npow
+      Mpow := by
+  unfold LockedEndIntervalConstraints
+  classical
+  intro initial hInitialLength K hKN hAllEnds hCut hLeftIff common hCommonLength hMatch hKM
+    hInitial hOtherLeftIff hOldAcross hNewAcross hInitialSigned hCurrentMarker
+  have hClosedOld (i k : Fin N) (hik : i ⋖ k) (hi : i.val < K) (hk : K ≤ k.val) : ¬interacts i
+      k := by
+    obtain ⟨hLeft, hRight⟩ := hOldAcross i k hi hk
+    by_cases hTwo : r = 2
+    · exact rank_two_no_essential_interaction_across_foreign_periodic_gap hRun.family hRun.signed
+        hm hn hbound hTwo hprev a ha hnot P Q Npow hNpow hAword
+        rankCertificationSequence interacts allowedLeft allowedRight hRun.policy i k hik.lt hLeft
+            hRight
+    · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
+      exact rank_no_essential_interaction_across_foreign_periodic_gap hRun.family hRun.signed
+        hm hn hbound hr hCore a c ha hCan hnot hc hMarker P Q Npow hNpow hAword
+        rankCertificationSequence interacts allowedLeft allowedRight hRun.policy i k hik.lt hLeft
+            hRight
+  have hClosedNew (i k : Fin M) (hik : i ⋖ k) (hi : i.val < K) (hk : K ≤ k.val) : ¬otherInteracts
+      i k := by
+    obtain ⟨hLeft, hRight⟩ := hNewAcross i k hi hk
+    by_cases hTwo : r = 2
+    · exact rank_two_no_essential_interaction_across_foreign_periodic_gap hOtherRun.family
+        hOtherRun.signed
+        hm hn hbound hTwo hprev a ha hnot P otherQ Mpow hMpow hBword
+        rankCertificationSequence otherInteracts otherAllowedLeft otherAllowedRight
+            hOtherRun.policy i k hik.lt hLeft hRight
+    · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
+      exact rank_no_essential_interaction_across_foreign_periodic_gap hOtherRun.family
+          hOtherRun.signed
+        hm hn hbound hr hCore a c ha hCan hnot hc hMarker P otherQ Mpow hMpow hBword
+        rankCertificationSequence otherInteracts otherAllowedLeft otherAllowedRight
+            hOtherRun.policy i k hik.lt hLeft hRight
+  have hCube : ∀ T : Finset (Fin K), ∀ i : Fin K,
+      (signedOcc (T.image (Fin.castLE hKN)) (Fin.castLE hKN i)).1 =
+          (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).1 ∧
+      (signedOcc (T.image (Fin.castLE hKN)) (Fin.castLE hKN i)).2.1 =
+          (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).2.1 ∧
+      signedRoots (T.image (Fin.castLE hKN)) (Fin.castLE hKN i) =
+          otherSignedRoots (T.image (Fin.castLE hKM)) (Fin.castLE hKM i) := by
+    by_cases hTwo : r = 2
+    · subst r
+      by_cases hK : K = 0
+      · subst K
+        intro T i
+        exact Fin.elim0 i
+      · obtain ⟨K₀, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hK
+        let oldTail₄ := (List.replicate (Npow - 4) a.toWord).flatten ++ Q
+        let newTail₄ := (List.replicate (Mpow - 4) a.toWord).flatten ++ otherQ
+        have hOldCut : A.toWord = initial ++ oldTail₄ := by
+          rw [hAword]
+          simp only [initial, oldTail₄, List.append_assoc]
+          rw [← List.append_assoc (List.replicate 4 a.toWord).flatten,
+            ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 4 ≤ Npow)]
+        have hNewCut : B.toWord = initial ++ newTail₄ := by
+          rw [hBword]
+          simp only [initial, newTail₄, List.append_assoc]
+          rw [← List.append_assoc (List.replicate 4 a.toWord).flatten,
+            ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 4 ≤ Mpow)]
+        let last := Fin.castLE hKN (Fin.last K₀)
+        have hLastLeft := (hLeftIff last).mpr (Fin.last K₀).isLt
+        obtain ⟨otherLast, gap, hLastValue, hCommonCut, hSourceTail, hTargetMark, _hRoot,
+            _hLength⟩ :=
+          rank_original_label_value_in_common_prefix hRun.family hOtherRun.family hm hn hbound
+              hCore
+            initial oldTail₄ newTail₄ hOldCut hNewCut last (by omega)
+        have hOtherLast : otherLast = Fin.castLE hKM (Fin.last K₀) := Fin.ext hLastValue
+        rw [hOtherLast] at hTargetMark
+        have hGap : ¬∃ letter : Fin m × Bool, gap = List.replicate gap.length letter := by
+          rintro ⟨letter, hConstant⟩
+          have hInitialFactor : initial = (P ++ (List.replicate 2 a.toWord).flatten) ++ a.toWord
+              ++ a.toWord := by
+            simp only [initial, List.replicate_succ, List.replicate_zero, List.flatten_cons,
+              List.flatten_nil, List.append_nil, List.append_assoc]
+          have hGapWord : initial =
+              ((familyOcc ∅ last).1 ++ (familyOcc ∅ last).2.1) ++ gap ++ [] := by
+            simpa only [List.append_nil, List.append_assoc] using hCommonCut
+          have hGapLength := congrArg List.length hCommonCut
+          simp only [List.length_append] at hGapLength
+          have hPeriodInGap : a.toWord <:+: gap :=
+            isInfix_of_literal_interval_containment initial
+              (P ++ (List.replicate 2 a.toWord).flatten) a.toWord a.toWord
+              ((familyOcc ∅ last).1 ++ (familyOcc ∅ last).2.1) gap [] hInitialFactor hGapWord
+              (by simp only [List.length_append, PowerRemainder.length_flatten_replicate]; omega)
+              (by simp only [List.length_append, PowerRemainder.length_flatten_replicate]; omega)
+          have hShort := constant_run_overlap_lt_period a.toWord a.toWord 1 gap.length letter
+            (primitive_word_not_constant_of_pow_absent n 2 (by omega) a ha hnot)
+            (by
+              simpa only [List.replicate_one, List.flatten_singleton] using List.infix_refl
+                  a.toWord)
+            (by rw [← hConstant]; exact hPeriodInGap)
+          omega
+        have hRaw := rank_two_signed_complete_prefix_cubes hRun.signed hOtherRun.signed
+          (by
+            intro T i hi
+            exact (hRun.family.stage T).upper_le_n_sub_fortysix
+              (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hi⟩)) hm hn hbound
+          hprev hKN hKM hInitialSigned gap oldTail₄ newTail₄ hGap
+          (by simpa only [last, ((hRun.signed.side ∅ last).unprocessed (by simp)).1] using
+              hSourceTail)
+          (by rw [((hOtherRun.signed.side ∅ (Fin.castLE hKM (Fin.last K₀))).unprocessed
+              (by simp)).1, hTargetMark])
+        intro T i
+        exact (hRaw T).choose_spec.2.2 i
+    · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
+      let block := a.toWord ++ a.toWord
+      let marker := (List.replicate 15 c.toWord).flatten
+      obtain ⟨phase, rest, hSplit'⟩ := hMarker.power_isInfix_double
+      have hSplit : block = phase ++ marker ++ rest := hSplit'.symm
+      let markerInitial := P ++ (List.replicate 1 block).flatten ++ phase
+      let between := rest ++ block ++ phase
+      let ending := (List.replicate (Npow - 14) a.toWord).flatten ++ Q
+      let otherEnding := (List.replicate (Mpow - 14) a.toWord).flatten ++ otherQ
+      let markerTail := rest ++ (List.replicate 3 block).flatten ++ ending
+      let otherMarkerTail := rest ++ (List.replicate 3 block).flatten ++ otherEnding
+      have hBlocks : (List.replicate 7 block).flatten = (List.replicate 14 a.toWord).flatten := by
+        simp only [block, List.replicate_succ, List.replicate_zero, List.flatten_cons,
+          List.flatten_nil, List.append_nil, List.append_assoc]
+      have hWholeOld : A.toWord = P ++ (List.replicate 7 block).flatten ++ ending := by
+        rw [hAword, hBlocks]
+        simp only [ending, List.append_assoc]
+        rw [← List.append_assoc (List.replicate 14 a.toWord).flatten,
+          ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 14 ≤ Npow)]
+      have hWholeNew : B.toWord = P ++ (List.replicate 7 block).flatten ++ otherEnding := by
+        rw [hBword, hBlocks]
+        simp only [otherEnding, List.append_assoc]
+        rw [← List.append_assoc (List.replicate 14 a.toWord).flatten,
+          ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 14 ≤ Mpow)]
+      have hOldMarkers : A.toWord = markerInitial ++ marker ++ between ++ marker ++ markerTail :=
+        hWholeOld.trans (separated_marker_cuts_at_offset block phase marker rest P ending 1 3
+            hSplit).1
+      have hNewMarkers : B.toWord = markerInitial ++ marker ++ between ++ marker ++
+          otherMarkerTail :=
+        hWholeNew.trans (separated_marker_cuts_at_offset block phase marker rest P otherEnding 1 3
+            hSplit).1
+      have hSpan := separated_marker_span_in_three_copies block phase marker rest hSplit
+      have hSpanOriginal : between ++ marker <:+: (List.replicate 6 a.toWord).flatten := by
+        simpa only [between, block, List.replicate_succ, List.replicate_zero, List.flatten_cons,
+          List.flatten_nil, List.append_nil, List.append_assoc] using hSpan.1
+      have hBlockLength : block.length = 2 * a.toWord.length := by
+        simp only [block, List.length_append]
+        omega
+      have hSpanLong : 2 * a.toWord.length ≤ (between ++ marker).length := by
+        have hLength : (between ++ marker).length = 2 * block.length := hSpan.2
+        omega
+      have hMarkerInitial : P.length + 2 * a.toWord.length ≤ markerInitial.length := by
+        simp only [markerInitial, List.length_append, PowerRemainder.length_flatten_replicate]
+        omega
+      obtain ⟨_hKM, hRaw⟩ := rank_signed_prefix_cubes_eq_of_original_separated_marker_geometry
+        hRun.family hOtherRun.family hRun.signed hOtherRun.signed hm hn hbound hr hCore
+        c c a hc hc ha hCan hnot markerInitial between markerTail otherMarkerTail 6
+        hOldMarkers hNewMarkers hSpanOriginal hSpanLong K hKN
+        (by intro i; exact ((hLeftIff _).mpr i.isLt).le.trans hMarkerInitial)
+      intro T i
+      exact (hRaw T).choose_spec.2.2 i
+  have hChoices := rank_winner_choices_eq_of_matching_closed_prefix
+    m n hm hn hbound r hr triangles hprev A B N M
+    lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight sideOcc sideRoots
+    signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots cost interacts
+    allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots otherWords
+    otherFamilyOcc otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+    otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+        otherSideCoreRoots
+    otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice
+        otherChoice
+    hRun hOtherRun hKN hKM hCube hClosedOld hClosedNew
+  exact ⟨K, hKN, hKM, hLeftIff, hOtherLeftIff, hCube, hChoices⟩
+
+end exists_rank_no_interior_matching_left_end_cube
+
+open exists_rank_no_interior_matching_left_end_cube
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun
+    hOtherRun hA a ha hnot P Q otherQ Npow Mpow hNpow hMpow hAword hBword hNoInterior
+    hOtherNoInterior in
+theorem exists_rank_no_interior_matching_left_end_cube :
     ∃ (K : ℕ) (hKN : K ≤ N) (hKM : K ≤ M),
       (∀ i : Fin N, (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length <
         P.length + 2 * a.toWord.length ↔ i.val < K) ∧
@@ -264,239 +529,18 @@ theorem exists_rank_no_interior_matching_left_end_cube (m n : ℕ) (hm : 2 ≤ m
       exists_rank_relator_cyclicPowerSubword m n hm hn hbound r hThree (hCore (r - 1) le_rfl)
         a ha hCan hnot
     exact ⟨c, hc, hMarker⟩
-  exact left_end_cube_of_locked_intervals hCore hapos hnotOld hCan hInitialLength K hKN
+  exact left_end_cube_of_locked_intervals
+    m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum
+    corners otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc
+    otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+    otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots otherCost otherInteracts otherAllowedLeft otherAllowedRight
+    otherMinimum otherCorners choice otherChoice hRun hOtherRun hA a ha hnot P Q otherQ Npow
+    Mpow hNpow hMpow hAword hBword hCore hapos hnotOld hCan hInitialLength K hKN
     hAllEnds hCut hLeftIff hCommonLength hMatch hKM hInitial hOtherLeftIff hOldAcross
     hNewAcross hInitialSigned hCurrentMarker
-where
-  left_end_cube_of_locked_intervals
-      (hCore : ∀ q ≤ r - 1, RankCoreHypotheses m n q triangles) (_ : 0 < a.toWord.length)
-      (_ : a ^ n ∉ ⋃ q, ⋃ (_ : q ≤ r - 1), relators n q)
-      (hCan : IsCyclicallyCanonical n (r - 1) a) :
-      let initial : List (Fin m × Bool) := P ++ (List.replicate 4 a.toWord).flatten
-      ∀ (_ : initial.length = P.length + 4 * a.toWord.length),
-      ∀ (K : ℕ),
-      ∀ (hKN : K ≤ N),
-      ∀ (_ : ∀ (i : Fin K), (familyOcc ∅ (Fin.castLE hKN i)).1.length + (familyOcc ∅ (Fin.castLE
-        hKN i)).2.1.length ≤ initial.length),
-      ∀ (_ : ∀ (i : Fin N), (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length ≤
-        initial.length ↔ (↑i : ℕ) < K),
-      ∀ (_ : ∀ (i : Fin N), (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2
-        * a.toWord.length ↔ (↑i : ℕ) < K),
-      let common : List (Fin m × Bool) := P ++ (List.replicate 15 a.toWord).flatten
-      ∀ (_ : common.length = P.length + 15 * a.toWord.length),
-      ∀ (_ : ∀ (i : Fin K),
-        ∃ j : Fin M,
-          (↑j : ℕ) = (↑i : ℕ) ∧
-            (otherFamilyOcc ∅ j).1 = (familyOcc ∅ (Fin.castLE hKN i)).1 ∧
-              (otherFamilyOcc ∅ j).2.1 = (familyOcc ∅ (Fin.castLE hKN i)).2.1 ∧
-                otherFamilyRoots ∅ j = familyRoots ∅ (Fin.castLE hKN i)),
-      ∀ (hKM : K ≤ M),
-      ∀ (_ : ∀ (i : Fin K),
-        (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 = (familyOcc ∅ (Fin.castLE hKN i)).1 ∧
-          (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 = (familyOcc ∅ (Fin.castLE hKN i)).2.1 ∧
-            otherFamilyRoots ∅ (Fin.castLE hKM i) = familyRoots ∅ (Fin.castLE hKN i)),
-      ∀ (_ : ∀ (i : Fin M),
-        (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
-        a.toWord.length ↔ (↑i : ℕ) < K),
-      ∀ (_ : ∀ (i k : Fin N),
-        (↑i : ℕ) < K →
-          K ≤ (↑k : ℕ) →
-            (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2 *
-        a.toWord.length ∧
-              P.length + (Npow - 2) * a.toWord.length < (familyOcc ∅ k).1.length),
-      ∀ (_ : ∀ (i k : Fin M),
-        (↑i : ℕ) < K →
-          K ≤ (↑k : ℕ) →
-            (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
-        a.toWord.length ∧
-              P.length + (Mpow - 2) * a.toWord.length < (otherFamilyOcc ∅ k).1.length),
-      ∀ (_ : ∀ (i : Fin K),
-        (signedOcc ∅ (Fin.castLE hKN i)).1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).1 ∧
-          (signedOcc ∅ (Fin.castLE hKN i)).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).2.1 ∧
-            signedRoots ∅ (Fin.castLE hKN i) = otherSignedRoots ∅ (Fin.castLE hKM i)),
-      ∀ (_ : 3 ≤ r → ∃ c, c ^ n ∈ relators n r ∧ IsCyclicPowerSubword c a),
-      ∃ K,
-        ∃ (hKN : K ≤ N) (hKM : K ≤ M),
-          (∀ (i : Fin N),
-              (familyOcc ∅ i).1.length + (familyOcc ∅ i).2.1.length < P.length + 2 *
-        a.toWord.length ↔ (↑i : ℕ) < K) ∧
-            (∀ (i : Fin M),
-                (otherFamilyOcc ∅ i).1.length + (otherFamilyOcc ∅ i).2.1.length < P.length + 2 *
-        a.toWord.length ↔
-                  (↑i : ℕ) < K) ∧
-              (∀ (T : Finset (Fin K)) (i : Fin K),
-                  (signedOcc (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i)).1 =
-                      (otherSignedOcc (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM i)).1 ∧
-                    (signedOcc (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i)).2.1 =
-                        (otherSignedOcc (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM
-        i)).2.1 ∧
-                      signedRoots (Finset.image (Fin.castLE hKN) T) (Fin.castLE hKN i) =
-                        otherSignedRoots (Finset.image (Fin.castLE hKM) T) (Fin.castLE hKM i)) ∧
-                ∀ (j : Fin K), choice (↑j : ℕ) = otherChoice (↑j : ℕ) := by
-    classical
-    intro initial hInitialLength K hKN hAllEnds hCut hLeftIff common hCommonLength hMatch hKM
-      hInitial hOtherLeftIff hOldAcross hNewAcross hInitialSigned hCurrentMarker
-    have hClosedOld (i k : Fin N) (hik : i ⋖ k) (hi : i.val < K) (hk : K ≤ k.val) : ¬interacts i
-        k := by
-      obtain ⟨hLeft, hRight⟩ := hOldAcross i k hi hk
-      by_cases hTwo : r = 2
-      · exact rank_two_no_essential_interaction_across_foreign_periodic_gap hRun.family hRun.signed
-          hm hn hbound hTwo hprev a ha hnot P Q Npow hNpow hAword
-          rankCertificationSequence interacts allowedLeft allowedRight hRun.policy i k hik.lt hLeft
-              hRight
-      · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
-        exact rank_no_essential_interaction_across_foreign_periodic_gap hRun.family hRun.signed
-          hm hn hbound hr hCore a c ha hCan hnot hc hMarker P Q Npow hNpow hAword
-          rankCertificationSequence interacts allowedLeft allowedRight hRun.policy i k hik.lt hLeft
-              hRight
-    have hClosedNew (i k : Fin M) (hik : i ⋖ k) (hi : i.val < K) (hk : K ≤ k.val) : ¬otherInteracts
-        i k := by
-      obtain ⟨hLeft, hRight⟩ := hNewAcross i k hi hk
-      by_cases hTwo : r = 2
-      · exact rank_two_no_essential_interaction_across_foreign_periodic_gap hOtherRun.family
-          hOtherRun.signed
-          hm hn hbound hTwo hprev a ha hnot P otherQ Mpow hMpow hBword
-          rankCertificationSequence otherInteracts otherAllowedLeft otherAllowedRight
-              hOtherRun.policy i k hik.lt hLeft hRight
-      · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
-        exact rank_no_essential_interaction_across_foreign_periodic_gap hOtherRun.family
-            hOtherRun.signed
-          hm hn hbound hr hCore a c ha hCan hnot hc hMarker P otherQ Mpow hMpow hBword
-          rankCertificationSequence otherInteracts otherAllowedLeft otherAllowedRight
-              hOtherRun.policy i k hik.lt hLeft hRight
-    have hCube : ∀ T : Finset (Fin K), ∀ i : Fin K,
-        (signedOcc (T.image (Fin.castLE hKN)) (Fin.castLE hKN i)).1 =
-            (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).1 ∧
-        (signedOcc (T.image (Fin.castLE hKN)) (Fin.castLE hKN i)).2.1 =
-            (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).2.1 ∧
-        signedRoots (T.image (Fin.castLE hKN)) (Fin.castLE hKN i) =
-            otherSignedRoots (T.image (Fin.castLE hKM)) (Fin.castLE hKM i) := by
-      by_cases hTwo : r = 2
-      · subst r
-        by_cases hK : K = 0
-        · subst K
-          intro T i
-          exact Fin.elim0 i
-        · obtain ⟨K₀, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hK
-          let oldTail₄ := (List.replicate (Npow - 4) a.toWord).flatten ++ Q
-          let newTail₄ := (List.replicate (Mpow - 4) a.toWord).flatten ++ otherQ
-          have hOldCut : A.toWord = initial ++ oldTail₄ := by
-            rw [hAword]
-            simp only [initial, oldTail₄, List.append_assoc]
-            rw [← List.append_assoc (List.replicate 4 a.toWord).flatten,
-              ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 4 ≤ Npow)]
-          have hNewCut : B.toWord = initial ++ newTail₄ := by
-            rw [hBword]
-            simp only [initial, newTail₄, List.append_assoc]
-            rw [← List.append_assoc (List.replicate 4 a.toWord).flatten,
-              ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 4 ≤ Mpow)]
-          let last := Fin.castLE hKN (Fin.last K₀)
-          have hLastLeft := (hLeftIff last).mpr (Fin.last K₀).isLt
-          obtain ⟨otherLast, gap, hLastValue, hCommonCut, hSourceTail, hTargetMark, _hRoot,
-              _hLength⟩ :=
-            rank_original_label_value_in_common_prefix hRun.family hOtherRun.family hm hn hbound
-                hCore
-              initial oldTail₄ newTail₄ hOldCut hNewCut last (by omega)
-          have hOtherLast : otherLast = Fin.castLE hKM (Fin.last K₀) := Fin.ext hLastValue
-          rw [hOtherLast] at hTargetMark
-          have hGap : ¬∃ letter : Fin m × Bool, gap = List.replicate gap.length letter := by
-            rintro ⟨letter, hConstant⟩
-            have hInitialFactor : initial = (P ++ (List.replicate 2 a.toWord).flatten) ++ a.toWord
-                ++ a.toWord := by
-              simp only [initial, List.replicate_succ, List.replicate_zero, List.flatten_cons,
-                List.flatten_nil, List.append_nil, List.append_assoc]
-            have hGapWord : initial =
-                ((familyOcc ∅ last).1 ++ (familyOcc ∅ last).2.1) ++ gap ++ [] := by
-              simpa only [List.append_nil, List.append_assoc] using hCommonCut
-            have hGapLength := congrArg List.length hCommonCut
-            simp only [List.length_append] at hGapLength
-            have hPeriodInGap : a.toWord <:+: gap :=
-              isInfix_of_literal_interval_containment initial
-                (P ++ (List.replicate 2 a.toWord).flatten) a.toWord a.toWord
-                ((familyOcc ∅ last).1 ++ (familyOcc ∅ last).2.1) gap [] hInitialFactor hGapWord
-                (by simp only [List.length_append, PowerRemainder.length_flatten_replicate]; omega)
-                (by simp only [List.length_append, PowerRemainder.length_flatten_replicate]; omega)
-            have hShort := constant_run_overlap_lt_period a.toWord a.toWord 1 gap.length letter
-              (primitive_word_not_constant_of_pow_absent n 2 (by omega) a ha hnot)
-              (by
-                simpa only [List.replicate_one, List.flatten_singleton] using List.infix_refl
-                    a.toWord)
-              (by rw [← hConstant]; exact hPeriodInGap)
-            omega
-          have hRaw := rank_two_signed_complete_prefix_cubes hRun.signed hOtherRun.signed
-            (by
-              intro T i hi
-              exact (hRun.family.stage T).upper_le_n_sub_fortysix
-                (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hi⟩)) hm hn hbound
-            hprev hKN hKM hInitialSigned gap oldTail₄ newTail₄ hGap
-            (by simpa only [last, ((hRun.signed.side ∅ last).unprocessed (by simp)).1] using
-                hSourceTail)
-            (by rw [((hOtherRun.signed.side ∅ (Fin.castLE hKM (Fin.last K₀))).unprocessed
-                (by simp)).1, hTargetMark])
-          intro T i
-          exact (hRaw T).choose_spec.2.2 i
-      · obtain ⟨c, hc, hMarker⟩ := hCurrentMarker (by omega)
-        let block := a.toWord ++ a.toWord
-        let marker := (List.replicate 15 c.toWord).flatten
-        obtain ⟨phase, rest, hSplit'⟩ := hMarker.power_isInfix_double
-        have hSplit : block = phase ++ marker ++ rest := hSplit'.symm
-        let markerInitial := P ++ (List.replicate 1 block).flatten ++ phase
-        let between := rest ++ block ++ phase
-        let ending := (List.replicate (Npow - 14) a.toWord).flatten ++ Q
-        let otherEnding := (List.replicate (Mpow - 14) a.toWord).flatten ++ otherQ
-        let markerTail := rest ++ (List.replicate 3 block).flatten ++ ending
-        let otherMarkerTail := rest ++ (List.replicate 3 block).flatten ++ otherEnding
-        have hBlocks : (List.replicate 7 block).flatten = (List.replicate 14 a.toWord).flatten := by
-          simp only [block, List.replicate_succ, List.replicate_zero, List.flatten_cons,
-            List.flatten_nil, List.append_nil, List.append_assoc]
-        have hWholeOld : A.toWord = P ++ (List.replicate 7 block).flatten ++ ending := by
-          rw [hAword, hBlocks]
-          simp only [ending, List.append_assoc]
-          rw [← List.append_assoc (List.replicate 14 a.toWord).flatten,
-            ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 14 ≤ Npow)]
-        have hWholeNew : B.toWord = P ++ (List.replicate 7 block).flatten ++ otherEnding := by
-          rw [hBword, hBlocks]
-          simp only [otherEnding, List.append_assoc]
-          rw [← List.append_assoc (List.replicate 14 a.toWord).flatten,
-            ← List.flatten_append, ← List.replicate_add, Nat.add_sub_of_le (by omega : 14 ≤ Mpow)]
-        have hOldMarkers : A.toWord = markerInitial ++ marker ++ between ++ marker ++ markerTail :=
-          hWholeOld.trans (separated_marker_cuts_at_offset block phase marker rest P ending 1 3
-              hSplit).1
-        have hNewMarkers : B.toWord = markerInitial ++ marker ++ between ++ marker ++
-            otherMarkerTail :=
-          hWholeNew.trans (separated_marker_cuts_at_offset block phase marker rest P otherEnding 1 3
-              hSplit).1
-        have hSpan := separated_marker_span_in_three_copies block phase marker rest hSplit
-        have hSpanOriginal : between ++ marker <:+: (List.replicate 6 a.toWord).flatten := by
-          simpa only [between, block, List.replicate_succ, List.replicate_zero, List.flatten_cons,
-            List.flatten_nil, List.append_nil, List.append_assoc] using hSpan.1
-        have hBlockLength : block.length = 2 * a.toWord.length := by
-          simp only [block, List.length_append]
-          omega
-        have hSpanLong : 2 * a.toWord.length ≤ (between ++ marker).length := by
-          have hLength : (between ++ marker).length = 2 * block.length := hSpan.2
-          omega
-        have hMarkerInitial : P.length + 2 * a.toWord.length ≤ markerInitial.length := by
-          simp only [markerInitial, List.length_append, PowerRemainder.length_flatten_replicate]
-          omega
-        obtain ⟨_hKM, hRaw⟩ := rank_signed_prefix_cubes_eq_of_original_separated_marker_geometry
-          hRun.family hOtherRun.family hRun.signed hOtherRun.signed hm hn hbound hr hCore
-          c c a hc hc ha hCan hnot markerInitial between markerTail otherMarkerTail 6
-          hOldMarkers hNewMarkers hSpanOriginal hSpanLong K hKN
-          (by intro i; exact ((hLeftIff _).mpr i.isLt).le.trans hMarkerInitial)
-        intro T i
-        exact (hRaw T).choose_spec.2.2 i
-    have hChoices := rank_winner_choices_eq_of_matching_closed_prefix
-      m n hm hn hbound r hr triangles hprev A B N M
-      lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight sideOcc sideRoots
-      signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots cost interacts
-      allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots otherWords
-      otherFamilyOcc otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
-      otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
-          otherSideCoreRoots
-      otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice
-          otherChoice
-      hRun hOtherRun hKN hKM hCube hClosedOld hClosedNew
-    exact ⟨K, hKN, hKM, hLeftIff, hOtherLeftIff, hCube, hChoices⟩
 
+end
 end BurnsideX.Proof

@@ -121,7 +121,7 @@ abbrev ArQ : Type :=
 answers. -/
 def arDt (B : ℕ) (u v : ArQ (t := t) (j := j) V n) (a b : Verifier.Answers B) : Bool :=
   open scoped Classical in
-  decide ((tdata t ht j d L (V.sampler.dim n) sel hLM (circOf L V n Cc hm)).Accepts u v a.1 b.1)
+  decide ((tdata t ht j d L (V.sampler.dim n) sel hLM (circOf L V n Cc hm)).Accepts u v a.val b.val)
 
 /-- **A sampler of the answer-reduced game**: CL functions on the typed questions whose questions
 carry the oracularized input question of the seed's input part, in the type's role, and the
@@ -292,7 +292,7 @@ theorem value_arStrat {prm : PolyTimeFun ℕ (Unary × Unary)} {Tt : ℕ}
 
 /-- **The honest strategy charges only answers of the types' lengths.** -/
 theorem arStrat_support (hB : ∀ u, len t j d L u ≤ B) (q : Bool × ArQ (t := t) (j := j) V n)
-    (a : Verifier.Answers B) (ha : ¬a.1.length = len t j d L q.2.1) :
+    (a : Verifier.Answers B) (ha : ¬a.val.length = len t j d L q.2.1) :
     (arStrat d hM sel L hLM V n Cc hm P SV hB).P.M q a = 0 := by
   change ∑ o ∈ Finset.univ.filter (fun o => arAns d hM sel L hLM V n Cc hm hB q o = a), _ = 0
   refine Finset.sum_eq_zero fun o ho => absurd ?_ ha
@@ -318,7 +318,7 @@ theorem isZBit_arStrat_iff (hB : ∀ u, len t j d L u ≤ B) (q : Bool × ArQ (t
 /-- **The answer bits of the honest strategy are X-bits.** -/
 theorem isXBit_arStrat (hB : ∀ u, len t j d L u ≤ B) (q : Bool × ArQ (t := t) (j := j) V n)
     (i : ℕ) :
-    IsXBit ((arStrat d hM sel L hLM V n Cc hm P SV hB).P.M q) fun a => a.1.getD i false := by
+    IsXBit ((arStrat d hM sel L hLM V n Cc hm P SV hB).P.M q) fun a => a.val.getD i false := by
   rw [isXBit_arStrat_iff]
   obtain ⟨w, ⟨r, S⟩, c⟩ := q
   cases r
@@ -335,7 +335,7 @@ theorem isXBit_arStrat (hB : ∀ u, len t j d L u ≤ B) (q : Bool × ArQ (t := 
 /-- **The readable answer bits of the honest strategy are Z-bits.** -/
 theorem isZBit_arStrat (hB : ∀ u, len t j d L u ≤ B) (q : Bool × ArQ (t := t) (j := j) V n)
     {i : ℕ} (hi : i < lenR t j d L q.2.1) :
-    IsZBit ((arStrat d hM sel L hLM V n Cc hm P SV hB).P.M q) fun a => a.1.getD i false := by
+    IsZBit ((arStrat d hM sel L hLM V n Cc hm P SV hB).P.M q) fun a => a.val.getD i false := by
   rw [isZBit_arStrat_iff]
   obtain ⟨w, ⟨r, S⟩, c⟩ := q
   cases r
@@ -363,8 +363,8 @@ theorem hasPerfectZPC_ar {prm : PolyTimeFun ℕ (Unary × Unary)} {Tt : ℕ}
       (tdata t ht j d L (V.sampler.dim n) sel hLM (circOf L V n Cc hm))).doubled.HasPerfectZPC := by
   obtain ⟨SV, hSV⟩ := hV
   refine hasPerfectZPC_presented_typed arGraph arGraph_symm arGraph_nonempty P hP.exactlyOn hℓ
-    (arDt d hM sel L hLM V n Cc hm B) _ (fun _ a => a.1)
-    (fun u a => a.1.length = len t j d L u.1) ⟨[], Nat.zero_le _⟩ (fun u a ha => ha)
+    (arDt d hM sel L hLM V n Cc hm B) _ (fun _ a => a.val)
+    (fun u a => a.val.length = len t j d L u.1) ⟨[], Nat.zero_le _⟩ (fun u a ha => ha)
     (fun u v a b _ _ _ h => @of_decide_eq_true _ (Classical.propDecidable _) h) (arStrat d hM
       sel L hLM V n Cc hm P SV hB)
     (isPCC_arStrat d hM sel L hLM V n Cc hm P SV hP hB)

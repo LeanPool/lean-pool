@@ -171,7 +171,7 @@ lemma LevelTrivialization.end_diffeoOn [RegularLevel f a] [RegularLevel f b]
    (levelSet_immersionAt _)
      (((levelSet_immersionAt x).join (p.localDiffeoAt i ⟨m, x.prop⟩).toImmersionAt).congrNear ?_))
       ((levelSet_height x).trans (levelSet_height _).symm), (p.end_bij i).injOn⟩
- filter_upwards [continuous_subtype_val.continuousAt.eventually
+ filter_upwards [continuous_subtypeVal.continuousAt.eventually
         (p.shiftsLevel i (show x.val ∈ restrictedLevel E f a from ⟨m, x.prop⟩))] with y e
  have eq : f (evaluateFlow u b y.val) = b :=
      e.trans (by rw [show f y.val = a from y.prop]; simp)

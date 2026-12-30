@@ -289,6 +289,78 @@ private theorem helper_branch_370.{u_1, u_2} :
   have heq : d = delta (Fin.last p) := by simpa using hsingle
   exact delta_not_prefix (heq ▸ hdp)
 
+private theorem exists_gamma_mem_missingColors_of_support {V E : Type*} [Fintype E]
+    {G : LooplessMultigraph V E} {k p : ℕ} {rho1 : PartialEdgeColoring E k}
+    {u terminalSupport : V} (gamma delta : Fin (p + 1) → Fin k)
+    (stored : Fin (p + 1) → Finset (Fin k))
+    (hstored : ∀ a, stored a = {gamma a, delta a})
+    (hchain : ∀ a : Fin p, gamma a.succ = delta a.castSucc)
+    (hterminalIntersection : MissingColors G rho1 terminalSupport ∩ Finset.univ.biUnion stored =
+      {delta (Fin.last p)})
+    (hu_support : (MissingColors G rho1 u ∩ Finset.univ.biUnion stored).Nonempty)
+    (hdis : Disjoint (MissingColors G rho1 u) (MissingColors G rho1 terminalSupport)) :
+    ∃ a : Fin (p + 1), gamma a ∈ MissingColors G rho1 u := by
+  classical
+  have hterminal : delta (Fin.last p) ∈
+      MissingColors G rho1 terminalSupport ∩ Finset.univ.biUnion stored := by
+    rw [hterminalIntersection]
+    simp
+  have delta_not_u : delta (Fin.last p) ∉ MissingColors G rho1 u := by
+    intro hd
+    exact (Finset.disjoint_left.1 hdis) hd (Finset.mem_inter.mp hterminal).1
+  rcases hu_support with ⟨c, hc⟩
+  rcases Finset.mem_inter.mp hc with ⟨hc, hcs⟩
+  rcases Finset.mem_biUnion.mp hcs with ⟨a, _, hca⟩
+  rw [hstored a] at hca
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hca
+  rcases hca with rfl | rfl
+  · exact ⟨a, hc⟩
+  · by_cases ha : a = Fin.last p
+    · exact (delta_not_u (ha ▸ hc)).elim
+    · obtain ⟨t, ht⟩ : ∃ t : Fin p, a = t.castSucc := by
+        have hav : a.val < p := by
+          have := a.isLt
+          have hlast : a.val ≠ p := by intro h; exact ha (Fin.ext h)
+          omega
+        exact ⟨⟨a.val, hav⟩, by apply Fin.ext; rfl⟩
+      refine ⟨t.succ, ?_⟩
+      rw [hchain t, ← ht]
+      exact hc
+
+private theorem missingColors_before_inter_sdiff_eq_empty {V E : Type*} [Fintype E]
+    {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
+    (tree : TreeSequence G e0) (rho1 : PartialEdgeColoring E k)
+    (first : Fin (tree.length + 1))
+    (first_mem : tree.vertex first ∈ TreeSequenceVertexSet tree)
+    (supportColors : Finset (Fin k)) (terminalSupport : V) (terminalDelta : Fin k)
+    (hterminalIntersection : MissingColors G rho1 terminalSupport ∩ supportColors =
+      {terminalDelta})
+    (first_min : ∀ i : Fin (tree.length + 1), i.val < first.val →
+      tree.vertex i ≠ terminalSupport →
+      (MissingColors G rho1 (tree.vertex i) ∩ supportColors).Nonempty → False) :
+    ((TreeVerticesBefore tree (tree.vertex first) first_mem).biUnion
+      (fun v => MissingColors G rho1 v)) ∩ (supportColors \ {terminalDelta}) = ∅ := by
+  classical
+  rw [Finset.eq_empty_iff_forall_notMem]
+  intro d hd
+  rcases Finset.mem_inter.mp hd with ⟨hbefore, hcolor⟩
+  rcases Finset.mem_biUnion.mp hbefore with ⟨x, hx, hdx⟩
+  simp only [TreeVerticesBefore, Finset.mem_filter] at hx
+  rcases hx with ⟨_, i, j, hix, hjx, hij⟩
+  have hju : j = first := tree.vertex_injective hjx
+  subst j
+  have hnotterminal : x ≠ terminalSupport := by
+    intro heq
+    have hdt : d ∈ MissingColors G rho1 terminalSupport := heq ▸ hdx
+    have hds : d ∈ supportColors := (Finset.mem_sdiff.mp hcolor).1
+    have hi : d ∈ MissingColors G rho1 terminalSupport ∩ supportColors :=
+      Finset.mem_inter.mpr ⟨hdt, hds⟩
+    have hsingle := hterminalIntersection ▸ hi
+    have hd_eq : d = terminalDelta := by simpa using hsingle
+    exact (Finset.mem_sdiff.mp hcolor).2 (by simp [hd_eq])
+  exact first_min i hij (hix.symm ▸ hnotterminal)
+    ⟨d, Finset.mem_inter.mpr ⟨hix.symm ▸ hdx, (Finset.mem_sdiff.mp hcolor).1⟩⟩
+
 theorem ExtensionBaseCaseOneSelection {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
     {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
@@ -447,43 +519,10 @@ theorem ExtensionBaseCaseOneSelection {V E : Type*}
     have hm : i ∈ candidates := Finset.mem_filter.mpr
       ⟨Finset.mem_univ _, hineq, hs⟩
     exact (Nat.not_lt_of_ge (Finset.min'_le candidates i hm)) hi
-  have support_mem : ∀ c ∈ supportColors,
-      ∃ a : Fin (p + 1), c = gamma a ∨ c = delta a := by
-    intro c hc
-    rcases Finset.mem_biUnion.mp hc with ⟨a, ha, hca⟩
-    rw [hstored a] at hca
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hca
-    exact ⟨a, hca⟩
-  have delta_terminal : delta (Fin.last p) ∈ MissingColors G rho1 terminalSupport := by
-    have hd : delta (Fin.last p) ∈ supportColors := by
-      apply Finset.mem_biUnion.mpr
-      exact ⟨Fin.last p, Finset.mem_univ _, by rw [hstored]; simp⟩
-    have hi : delta (Fin.last p) ∈
-        MissingColors G rho1 terminalSupport ∩ supportColors := by
-      rw [hterminalIntersection]
-      simp
-    exact (Finset.mem_inter.mp hi).1
-  have delta_not_u : delta (Fin.last p) ∉ MissingColors G rho1 u := by
-    intro hd
-    have hd' : delta (Fin.last p) ∈ MissingColors G rho1 terminalSupport := delta_terminal
-    have hdis := hprimeElementary huprime terminal_prime hu_ne
-    exact (Finset.disjoint_left.1 hdis) hd hd'
-  have gamma_exists : ∃ a : Fin (p + 1), gamma a ∈ MissingColors G rho1 u := by
-    rcases hu_support with ⟨c, hc⟩
-    rcases Finset.mem_inter.mp hc with ⟨hc, hcs⟩
-    rcases support_mem c hcs with ⟨a, rfl | rfl⟩
-    · exact ⟨a, hc⟩
-    · by_cases ha : a = Fin.last p
-      · exact (delta_not_u (ha ▸ hc)).elim
-      · obtain ⟨t, ht⟩ : ∃ t : Fin p, a = t.castSucc := by
-          have hav : a.val < p := by
-            have := a.isLt
-            have hlast : a.val ≠ p := by intro h; exact ha (Fin.ext h)
-            omega
-          exact ⟨⟨a.val, hav⟩, by apply Fin.ext; rfl⟩
-        refine ⟨t.succ, ?_⟩
-        rw [hchain t, ← ht]
-        exact hc
+  have gamma_exists : ∃ a : Fin (p + 1), gamma a ∈ MissingColors G rho1 u :=
+    exists_gamma_mem_missingColors_of_support gamma delta
+      (fun a => ett.series.data.stored (indices a).succ) hstored hchain hterminalIntersection
+      hu_support (hprimeElementary huprime terminal_prime hu_ne)
   let b := (Finset.univ.filter fun a : Fin (p + 1) =>
     gamma a ∈ MissingColors G rho1 u).min'
       (by rcases gamma_exists with ⟨a, ha⟩; exact ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
@@ -511,34 +550,8 @@ theorem ExtensionBaseCaseOneSelection {V E : Type*}
       (@hdeltaAvoidsTj) (@candidates_nonempty) (@hu_ne) (@gamma_exists) (@hbmem)
   · dsimp
     constructor
-    · rw [Finset.eq_empty_iff_forall_notMem]
-      intro d hd
-      rcases Finset.mem_inter.mp hd with ⟨hbefore, hcolor⟩
-      rcases Finset.mem_biUnion.mp hbefore with ⟨x, hx, hdx⟩
-      simp only [TreeVerticesBefore, Finset.mem_filter] at hx
-      rcases hx with ⟨hxset, hxorder⟩
-      rcases hxorder with ⟨i, j, hix, hjx, hij⟩
-      have hju : j = first := by
-        apply TjPrime.vertex_injective
-        exact hjx.trans rfl
-      subst j
-      have hnotterminal : x ≠ terminalSupport := by
-        intro heq
-        have hdt : d ∈ MissingColors G rho1 terminalSupport := by
-          rw [← heq]
-          exact hdx
-        have hds : d ∈ supportColors :=
-          (Finset.mem_sdiff.mp hcolor).1
-        have hi : d ∈ MissingColors G rho1 terminalSupport ∩ supportColors :=
-          Finset.mem_inter.mpr ⟨hdt, hds⟩
-        have hsingle := hterminalIntersection ▸ hi
-        have : d = delta (Fin.last p) := by simpa using hsingle
-        exact (Finset.mem_sdiff.mp hcolor).2 (by simp [this])
-      have hlt : i.val < first.val := hij
-      have hcontra : False := first_min i hlt (hix.symm ▸ hnotterminal) (by
-        refine ⟨d, Finset.mem_inter.mpr ⟨?_, (Finset.mem_sdiff.mp hcolor).1⟩⟩
-        exact hix.symm ▸ hdx)
-      exact hcontra
+    · exact missingColors_before_inter_sdiff_eq_empty TjPrime rho1 first huprime supportColors
+        terminalSupport (delta (Fin.last p)) hterminalIntersection first_min
     · exact @helper_branch_370 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@input) (@T) (@generating) (@ett) (@terminalSupport) (@hterminalSupport)
         (@jSlot) (@q) (@rho1) (@TjPrime) (@terminalPosition) (@p) (@indices) (@gamma) (@delta)

@@ -93,7 +93,7 @@ theorem lps_h1_finite_slice_memLp_ae
   filter_upwards [hslice, hsliceMeas] with t hfin hmeas
   have hp0 : ENNReal.ofReal s ≠ 0 := (ENNReal.ofReal_pos.mpr (lt_trans (by norm_num) hs)).ne'
   have hptop : ENNReal.ofReal s ≠ ⊤ := ENNReal.ofReal_ne_top
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hmeas]
   rw [show (ENNReal.ofReal s).toReal = s from
     ENNReal.toReal_ofReal (le_of_lt (lt_trans (by norm_num) hs))]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hfin.ne

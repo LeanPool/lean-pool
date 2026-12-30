@@ -178,7 +178,7 @@ private theorem ofReal_exp_integral_eq_add {g : ℝ → ℝ} (hg : Measurable g)
 /-- Lebesgue integrals over `(u, t]` in the two time axes `ℝ≥0` and `ℝ`. -/
 theorem setLIntegral_Ioc_nnvolume {F : ℝ≥0 → ℝ≥0∞} (hF : Measurable F) (u t : ℝ≥0) :
     ∫⁻ s in Ioc u t, F s ∂nnvolume = ∫⁻ x in Ioc (u : ℝ) t, F x.toNNReal := by
-  have hsub : Ioc (u : ℝ) t ⊆ Ici 0 := fun x hx => (lt_of_le_of_lt u.2 hx.1).le
+  have hsub : Ioc (u : ℝ) t ⊆ Ici 0 := fun x hx => (lt_of_le_of_lt u.val_nonneg hx.1).le
   rw [← Measure.restrict_restrict_of_subset hsub, ← map_coe_nnvolume,
     setLIntegral_map (f := fun x : ℝ => F x.toNNReal) measurableSet_Ioc
       (hF.comp measurable_real_toNNReal) NNReal.continuous_coe.measurable]
@@ -223,14 +223,14 @@ private theorem expWeight_eq_add {g : ℝ≥0 → ℝ≥0∞} (hg : Measurable g
     exact lintegral_congr fun x => (hofReal x).symm
   have hW : ∀ s : ℝ≥0, expWeight g s = ENNReal.ofReal (Real.exp (∫ y in (0 : ℝ)..s, g' y)) :=
     fun s => by rw [expWeight, hC1]
-  have hK : ∀ x, g' x ≤ K := fun x => ENNReal.toReal_le_of_le_ofReal K.2
+  have hK : ∀ x, g' x ≤ K := fun x => ENNReal.toReal_le_of_le_ofReal K.val_nonneg
     (by rw [ENNReal.ofReal_coe_nnreal]; exact hgK _)
   rw [hW, hW, ofReal_exp_integral_eq_add hg'm (fun x => ENNReal.toReal_nonneg) hK
     (NNReal.coe_le_coe.2 hut), setLIntegral_Ioc_nnvolume (F := fun s => expWeight g s * g s)
       (((monotone_expWeight hgK).measurable).mul hg)]
   congr 1
   refine setLIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
-  have hx0 : 0 ≤ x := (lt_of_le_of_lt u.2 hx.1).le
+  have hx0 : 0 ≤ x := (lt_of_le_of_lt u.val_nonneg hx.1).le
   rw [hW, Real.coe_toNNReal _ hx0, ← hofReal, ENNReal.ofReal_mul (Real.exp_pos _).le]
 
 end Weight

@@ -106,6 +106,14 @@ theorem exists_iteratedFDeriv_bound_of_eventually_homogeneous_zero
       (le_div_iff₀ (pow_pos hxpos j)).mpr (by simpa only [mul_comm] using hweighted)
     _ = _ := by rw [Real.rpow_neg hxpos.le, Real.rpow_natCast]; rfl
 
+private theorem exists_iteratedFDeriv_bound_on_compact
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {K : Set X} (hK : IsCompact K) {χ : X → ℝ} (hχ : ContDiff ℝ ∞ χ) (u : ℕ) :
+    ∃ Q : ℝ, 0 ≤ Q ∧ ∀ x ∈ K, ‖iteratedFDeriv ℝ u χ x‖ ≤ Q := by
+  obtain ⟨Q, hQ⟩ := (hK.image (hχ.continuous_iteratedFDeriv (by simp)).norm).bddAbove
+  exact ⟨max Q 0, le_max_right _ _, fun x hx ↦
+    (hQ ⟨x, hx, rfl⟩).trans (le_max_left _ _)⟩
+
 -- Rescaling combines mixed symbol estimates, two fixed pullbacks, and Leibniz bounds.
 /-- An order-zero frequency cutoff supported on a controlled cone regularizes a linear lift. -/
 theorem isSymbol_linearPullback_of_conicCutoff {n N r q : ℕ}
@@ -153,12 +161,7 @@ theorem isSymbol_linearPullback_of_conicCutoff {n N r q : ℕ}
       Finset.sum_nonneg (fun v _ ↦ mul_nonneg (hA w v) (Real.rpow_nonneg hD.le _))
     exact Finset.single_le_sum (fun w _ ↦ hnonneg w)
       (Finset.mem_range.mpr (Nat.lt_succ_of_le hu))
-  have hχbound (u : ℕ) : ∃ Q : ℝ, 0 ≤ Q ∧ ∀ x ∈ K,
-      ‖iteratedFDeriv ℝ u χ x‖ ≤ Q := by
-    obtain ⟨Q, hQ⟩ := (hK.image (hχ.continuous_iteratedFDeriv (by simp)).norm).bddAbove
-    exact ⟨max Q 0, le_max_right _ _, fun x hx ↦
-      (hQ ⟨x, hx, rfl⟩).trans (le_max_left _ _)⟩
-  choose Q hQ hQb using hχbound
+  choose Q hQ hQb using exists_iteratedFDeriv_bound_on_compact hK hχ
   choose T hT hTb using hτb
   let F : X × X →L[ℝ] X := ContinuousLinearMap.fst ℝ X X
   let S : X × X →L[ℝ] X := ContinuousLinearMap.snd ℝ X X

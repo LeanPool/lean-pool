@@ -132,7 +132,7 @@ fresh shell. -/
 theorem freshShellCubeAverage_eq_cubeAverageMat_cutoff_sub (R : TriadicCube d)
     (omega : Cutoff.CutoffSample d) {lowScale highScale : ℤ}
     (hle : lowScale ≤ highScale) :
-    freshShellCubeAverage R omega.1 lowScale highScale =
+    freshShellCubeAverage R omega.val lowScale highScale =
       cubeAverageMat R fun x =>
         Cutoff.cutoff highScale omega x - Cutoff.cutoff lowScale omega x := by
   rw [freshShellCubeAverage]

@@ -47,8 +47,8 @@ theorem IsJordanCurve.subset_closure_sdiff_finite
     {C eligible forbidden : Set Plane} (hC : IsJordanCurve C)
     (heligible : eligible ⊆ C) (hdense : C ⊆ closure eligible)
     (hforbidden : forbidden.Finite) : C ⊆ closure (eligible \ forbidden) := by
-  let eligible' : Set C := {x | x.1 ∈ eligible}
-  let forbidden' : Set C := {x | x.1 ∈ forbidden}
+  let eligible' : Set C := {x | x.val ∈ eligible}
+  let forbidden' : Set C := {x | x.val ∈ forbidden}
   have heligibleImage : ((↑) : C → Plane) '' eligible' = eligible := by
     ext x
     constructor
@@ -96,13 +96,13 @@ theorem exists_finite_freshDense_of_dense {eligible : Set Plane}
   have hseparate : ∀ q : farPairs,
       ∃ a ∈ eligible, ∃ b ∈ eligible, ∃ A₁ A₂ : Set Plane,
         a ≠ b ∧ IsCutPair modelCurve a b A₁ A₂ ∧
-          q.1.1 ∈ A₁ ∧ q.1.1 ∉ A₂ ∧ q.1.2 ∈ A₂ ∧ q.1.2 ∉ A₁ := by
+          q.val.1 ∈ A₁ ∧ q.val.1 ∉ A₂ ∧ q.val.2 ∈ A₂ ∧ q.val.2 ∉ A₁ := by
     intro q
-    have hqCurve : q.1.1 ∈ modelCurve ∧ q.1.2 ∈ modelCurve := q.2.1
-    have hqne : q.1.1 ≠ q.1.2 := by
+    have hqCurve : q.val.1 ∈ modelCurve ∧ q.val.2 ∈ modelCurve := q.property.1
+    have hqne : q.val.1 ≠ q.val.2 := by
       intro h
-      have hle := q.2.2
-      change delta / 2 ≤ dist q.1.1 q.1.2 at hle
+      have hle := q.property.2
+      change delta / 2 ≤ dist q.val.1 q.val.2 at hle
       rw [h, dist_self] at hle
       linarith
     exact exists_separating_anchors isJordanCurve_modelCurve heligible hdense

@@ -71,7 +71,7 @@ theorem summable_norm_restrict_comp_addRight {E : Type*} [NormedAddCommGroup E] 
   obtain ⟨R, hR⟩ := K.isCompact.isBounded.exists_norm_le
   refine summable_of_ne_finset_zero (s := Finset.Icc ⌈a - R⌉ ⌊b + R⌋) fun n hn => ?_
   refine le_antisymm ((ContinuousMap.norm_le _ le_rfl).2 fun y => ?_) (norm_nonneg _)
-  have hy : |(y : ℝ)| ≤ R := hR y y.2
+  have hy : |(y : ℝ)| ≤ R := hR y y.property
   rw [abs_le] at hy
   have hmem : (y : ℝ) + n ∉ Set.Icc a b := fun h => hn (by
     rw [Finset.mem_Icc, Int.ceil_le, Int.le_floor]
@@ -92,8 +92,8 @@ theorem tsum_comp_add_int_eq_integral {f : ℝ → ℂ} (hf : Continuous f) {a b
     summable_of_ne_finset_zero (s := {0}) fun n hn => hF n (Finset.notMem_singleton.1 hn)
   have h := tsum_eq_tsum_fourier (f := ⟨f, hf⟩)
     (summable_norm_restrict_comp_addRight (f := ⟨f, hf⟩) hab) hsum x
-  have h0 : ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle) = ∫ y, f y := by
-    rw [tsum_eq_single 0, Int.cast_zero, _root_.fourier_zero, mul_one, fourier_apply_zero]
+  have h0 : ∑' n : ℤ, 𝓕 f n * AddCircle.fourier n (x : UnitAddCircle) = ∫ y, f y := by
+    rw [tsum_eq_single 0, Int.cast_zero, AddCircle.fourier_zero, mul_one, fourier_apply_zero]
     intro n hn
     rw [hF n hn, zero_mul]
   simp only [ContinuousMap.coe_mk] at h

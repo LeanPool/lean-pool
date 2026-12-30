@@ -271,7 +271,7 @@ private theorem descendantsAverage_integral_le_of_sq_le
 Unconditional: no caller-supplied proposition enters. -/
 private theorem gaugeRatio_self (sigma : PositiveScalar) :
     gaugeRatio sigma sigma = 1 := by
-  rw [gaugeRatio, div_self (ne_of_gt sigma.2), max_self]
+  rw [gaugeRatio, div_self (ne_of_gt sigma.property), max_self]
 
 /-- The integrand read at a positive scalar and the ellipticity load read at the
 same scalar are the same term.
@@ -413,7 +413,7 @@ theorem exists_const_descendantsAverage_integral_switchEllipLoad_principalPz_le
         (principalPz (Annealed.sigmaBar M (m - (hgap : ℤ)))
           z.val (m - (hgap : ℤ)) m e e' R (wD z) (wN z)))
     (fun R z => switchEllipLoad_nonneg
-      (Annealed.sigmaBar M (m - (hgap : ℤ))).2 _) hintR
+      (Annealed.sigmaBar M (m - (hgap : ℤ))).property _) hintR
     (C := C0 ^ (2 : ℕ)) (by positivity) hAsq
 
 end

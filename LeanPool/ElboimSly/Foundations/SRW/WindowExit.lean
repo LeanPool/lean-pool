@@ -28,7 +28,7 @@ namespace SRW
 theorem exp_six_ge : (128 : ℝ) ≤ Real.exp 6 := by
   have h := Real.exp_one_gt_d9
   have : Real.exp 6 = Real.exp 1 ^ 6 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc (128 : ℝ) ≤ (2.7182818283 : ℝ) ^ 6 := by norm_num
     _ ≤ Real.exp 1 ^ 6 := by gcongr

@@ -223,7 +223,7 @@ open Classical in
 /-- The place of type `Domain N l r` for the given inputs. -/
 def place (q : Here s) : Domain N l r :=
   if h : own s q.val then .inl h.choose else
-    .inr (portIndex _ hf _ _ ⟨q.val.position, selected s q.val ((here_iff s _).mp q.2
+    .inr (portIndex _ hf _ _ ⟨q.val.position, selected s q.val ((here_iff s _).mp q.property
       |>.resolve_left h)⟩,
       ⟨old q.val, old_lt _ s.site.pos⟩)
 
@@ -234,7 +234,8 @@ theorem decode_place (q : Here s) : decode s (place hf s q) = some q.val := by
   · rename_i h
     exact (decode_left s _).trans (congrArg some h.choose_spec.symm)
   · rename_i h
-    exact (decode_right ..).mpr ⟨readPort_index .., rfl, ((here_iff s _).mp q.2).resolve_left h, h⟩
+    exact (decode_right ..).mpr ⟨readPort_index .., rfl,
+        ((here_iff s _).mp q.property).resolve_left h, h⟩
 
 open Classical in
 /-- Embeds `Here s` into `Domain N l r`. -/
@@ -292,7 +293,7 @@ noncomputable def offset (P : Format N l d n r h) (B : ℕ) (e : Edge P B) : ℕ
 omit [LinearOrder (Name n r)] [Fintype F] in
 theorem ends_eq (s : X) (e : Edge P B) :
     request A hn N s.report.val (key P B e) = (source s e, target s e, some (key P B e)) := by
-  let t := grouping P.colors A hn s.report.1
+  let t := grouping P.colors A hn s.report.val
   exact Prod.ext (t.atSrc e) (Prod.ext (t.atDst e) rfl)
 
 variable [NeZero (N / 4)]
@@ -303,12 +304,12 @@ theorem get_eq (hw : N ≤ 2 ^ w) (s : X) (z : Encoded.Bits (source s) (target s
       get w s (key P B z.1.val) (offset P B z.1.val * width s z.1.val + z.2.val) := by
   let c := channels s.report
   have hq := C.pairSum s.report
-  let v := Links.token _ _ c.serial z z.1.2
+  let v := Links.token _ _ c.serial z z.1.property
   have hv : v.2.val < N :=
     v.2.isLt.trans_le ((Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)).trans
       ((hq _).trans (Nat.div_le_self ..)))
-  have haddr : c.address z < 2 ^ w := by rw [← c.token_address z z.1.2]; exact hv.trans_le hw
-  let loc := Links.location _ _ c.serial hq C.links s.site z z.1.2 he
+  have haddr : c.address z < 2 ^ w := by rw [← c.token_address z z.1.property]; exact hv.trans_le hw
+  let loc := Links.location _ _ c.serial hq C.links s.site z z.1.property he
   have hx : loc.val = routeAddress N (pairCount s.report) s.site (source s z.1.val)
       (target s z.1.val) (c.address z) := c.location_eq _ _ _ _ _ _
   unfold get
@@ -793,8 +794,8 @@ include hw hi idx in
 open Classical in
 theorem packed_class_pair (k : Worker r → Worker r → Worker r → ℕ) :
     packed (U := raw _) F (C.input (i := i)) (fun s j =>
-      k (workerAt s) (A.src hn N s.report.1 (.inr (chosen s (a j))))
-        (A.dst hn N s.report.1 (.inr (chosen s (a j))))) 129 := by
+      k (workerAt s) (A.src hn N s.report.val (.inr (chosen s (a j))))
+        (A.dst hn N s.report.val (.inr (chosen s (a j))))) 129 := by
   let f (s : X) (j : Coloring.B w) : Name n r := .inr (.inr (chosen s (a j)))
   have H := C.packed_pair hw hi f idx (C.packed_chosen hw hi idx a)
     (fun u x y => k ((Worker.index r).symm u) ((Worker.index r).symm x) ((Worker.index r).symm y))
@@ -804,7 +805,7 @@ include hw hi idx in
 open Classical in
 theorem packed_enabled :
     packed (U := raw _) F (C.input (i := i)) (fun s j =>
-      (decide (PacketKernel.active A hn N s.report.1 (workerAt s) (a j))).toNat) 150 := by
+      (decide (PacketKernel.active A hn N s.report.val (workerAt s) (a j))).toNat) 150 := by
   have h₁ := C.packed_class_pair (i := i) hw hi idx a (fun u x y => if x = u ∨ y = u then 1 else 0)
   have h₂ := C.workerTable (i := i) hw hi a (spot_fit hw) (fun u j =>
     let v := (Worker.index r).symm u
@@ -827,21 +828,23 @@ private def fromEnds (u x y : Worker r) : PacketKernel.Mode :=
 omit [Fintype F] [LinearOrder (Name n r)] in
 open Classical in
 private theorem mode_ends (s : X) (c : Class r) :
-    PacketKernel.modeAt A hn N s.report.1 (workerAt s) c =
-      fromEnds (workerAt s) (A.src hn N s.report.1 (.inr c)) (A.dst hn N s.report.1 (.inr c)) := by
+    PacketKernel.modeAt A hn N s.report.val (workerAt s) c =
+      fromEnds (workerAt s) (A.src hn N s.report.val (.inr c)) (A.dst hn N s.report.val
+          (.inr c)) := by
   let u := workerAt s
-  let x := A.src hn N s.report.1 (.inr c)
-  let y := A.dst hn N s.report.1 (.inr c)
-  change (if A.shared N s.report.1 c then if x = y then PacketKernel.Mode.both
+  let x := A.src hn N s.report.val (.inr c)
+  let y := A.dst hn N s.report.val (.inr c)
+  change (if A.shared N s.report.val c then if x = y then PacketKernel.Mode.both
     else .side (decide (y = u)) else .joint) = fromEnds u x y
   unfold x
-  cases hh : A.shared N s.report.1 c <;> simp [fromEnds, Expansion.src, hh]
+  cases hh : A.shared N s.report.val c <;> simp [fromEnds, Expansion.src, hh]
 
 include hw hi idx in
 open Classical in
 theorem packed_mode (b : Coloring.B w → Fin 2) :
     packed (U := raw _) F (C.input (i := i)) (fun s j =>
-      ((PacketKernel.modeAt A hn N s.report.1 (workerAt s) (chosen s (a j))).bits (b j)).toNat) 150
+      ((PacketKernel.modeAt A hn N s.report.val (workerAt s) (chosen s (a j))).bits (b j)).toNat)
+          150
         := by
   have H (v : Fin 2) := C.packed_class_pair (i := i) hw hi idx a
     (fun u x y => ((fromEnds u x y).bits v).toNat)
@@ -954,7 +957,7 @@ theorem packed_frame_width :
   have hk := C.workerTable (i := i) hw hi a (spot_fit hw)
     (fun u c => (idx (PacketKernel.candidate ((Worker.index r).symm u) c)).val)
   have H := packed.fetch (fun (s : X) j => chosen s (a j)) idx
-    (fun s c => A.classWidth s.report.1 c) hk (C.packed_all_widths hw hi)
+    (fun s c => A.classWidth s.report.val c) hk (C.packed_all_widths hw hi)
   exact H.mono (by decide)
 
 end MatrixMultiplicationAllFields.MatrixExponent.Processor.Controller

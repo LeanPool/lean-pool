@@ -76,7 +76,7 @@ theorem extends_shape_same (k : ℕ) {r r' : ℝ≥0} (h : r ≤ r') :
   · rw [heq, nth_shape_self] at he
     cases he
     exact ⟨(dat P ν k, (pth P ν k).cut (r' : ℝ≥0∞)), by rw [heq]; exact nth_shape_self k r', rfl,
-      isPiece_cut (pth P ν k).1 (by exact_mod_cast h : (r : ℝ≥0∞) ≤ r')⟩
+      isPiece_cut (pth P ν k).val (by exact_mod_cast h : (r : ℝ≥0∞) ≤ r')⟩
   · rw [nth_shape_gt k r hi] at he
     exact absurd he (by simp)
 

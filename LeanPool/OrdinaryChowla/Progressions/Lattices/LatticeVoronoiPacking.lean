@@ -123,7 +123,7 @@ theorem exists_shortVectorSpan_basis :
 
 instance shortVectorLattice_discrete [DiscreteTopology Λ] :
     DiscreteTopology (shortVectorLattice Λ R) :=
-  ZLattice.comap_discreteTopology ℝ Λ continuous_subtype_val Subtype.val_injective
+  ZLattice.comap_discreteTopology ℝ Λ continuous_subtypeVal Subtype.val_injective
 
 instance shortVectorLattice_full [DiscreteTopology Λ] : IsZLattice ℝ (shortVectorLattice Λ R) := by
   obtain ⟨d, b, _, hb⟩ := exists_shortVectorSpan_basis Λ R

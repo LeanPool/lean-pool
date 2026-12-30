@@ -64,7 +64,7 @@ theorem enumNth_strictMono (K : AbstractElementaryClass.{u}) : StrictMono (enumN
 
 /-- The first `n` enumeration names. -/
 noncomputable def slot (K : AbstractElementaryClass.{u}) (n : ℕ) (i : Fin n) : Enum K :=
-  enumNth K i.1
+  enumNth K i.val
 
 theorem slot_injective (K : AbstractElementaryClass.{u}) (n : ℕ) :
     Function.Injective (slot K n) :=
@@ -79,11 +79,12 @@ theorem slot_card (K : AbstractElementaryClass.{u}) (n : ℕ) :
   apply le_antisymm
   · have hle : #({e : Enum K // inSlot K n e}) ≤ #(ULift.{u} (Fin n)) :=
       mk_le_of_injective (f := fun e : {e : Enum K // inSlot K n e} =>
-        ULift.up (Classical.choose e.2)) <| by
+        ULift.up (Classical.choose e.property)) <| by
         intro e₁ e₂ h
         apply Subtype.ext
-        have hidx : Classical.choose e₁.2 = Classical.choose e₂.2 := ULift.up_injective h
-        rw [Classical.choose_spec e₁.2, Classical.choose_spec e₂.2, hidx]
+        have hidx : Classical.choose e₁.property = Classical.choose e₂.property :=
+          ULift.up_injective h
+        rw [Classical.choose_spec e₁.property, Classical.choose_spec e₂.property, hidx]
     rw [mk_uLift, mk_fin, lift_natCast] at hle
     exact hle
   · have hge : #(ULift.{u} (Fin n)) ≤ #({e : Enum K // inSlot K n e}) :=
@@ -177,10 +178,10 @@ theorem enumOf_surjective {α : Type u} (hα : #α ≤ ls K) {n : ℕ}
     (seed : Fin n → α) (hseed : Function.Injective seed) [Nonempty α] :
     Function.Surjective (enumOf hα seed hseed) := by
   intro a
-  refine ⟨(enumRest hα n a).1, ?_⟩
-  have hnot : ¬ inSlot K n (enumRest hα n a).1 := (enumRest hα n a).2
+  refine ⟨(enumRest hα n a).val, ?_⟩
+  have hnot : ¬ inSlot K n (enumRest hα n a).val := (enumRest hα n a).property
   rw [enumOf, dite_eq_right hnot]
-  have hsub : (⟨(enumRest hα n a).1, hnot⟩ : {e : Enum K // ¬ inSlot K n e}) =
+  have hsub : (⟨(enumRest hα n a).val, hnot⟩ : {e : Enum K // ¬ inSlot K n e}) =
       enumRest hα n a := Subtype.eta _ _
   rw [hsub]
   exact Function.leftInverse_invFun (enumRest hα n).injective a

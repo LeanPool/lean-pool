@@ -58,7 +58,7 @@ noncomputable def homogeneousSymbolLift (α : σ →₀ ℕ) :
 @[simp] theorem homogeneousSymbolLift_apply (α : σ →₀ ℕ) (v : F.AssociatedGraded) :
     F.homogeneousSymbolLift b ω hlayers w α v =
       F.gradedPolynomialSymbol b ω hlayers w (monomial α v) := by
-  simp only [homogeneousSymbolLift, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [homogeneousSymbolLift, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     Finsupp.lsingle_apply, coefficients_symm_single]
 
 theorem homogeneousSymbolLift_coordinate [DecidableEq σ] (α : σ →₀ ℕ)
@@ -87,7 +87,7 @@ theorem gradedSymbolPolynomial_homogeneousSymbolLift (α : σ →₀ ℕ) (v : F
       simp only [hd, ite_true]
     · rw [F.gradedSymbolPolynomial_coefficient_of_ne b ω hlayers w _ α i hd]
       exact (ite_eq_right (Ne.symm hd)).symm
-  · rw [Finsupp.single_eq_of_ne (Ne.symm hα), map_zero, Finsupp.zero_apply]
+  · rw [Finsupp.single_eq_of_ne (Ne.symm hα), map_zero, zero_apply]
     by_cases hd : Finsupp.weight w β = ω i
     · rw [F.gradedSymbolPolynomial_coefficient b ω hlayers w _ ⟨(β, i), hd⟩,
         F.homogeneousSymbolLift_coordinate]

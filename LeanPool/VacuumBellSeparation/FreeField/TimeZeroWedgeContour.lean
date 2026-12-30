@@ -36,8 +36,8 @@ theorem norm_L2_sq_eq_integral_norm_sq {α : Type*} [MeasurableSpace α]
 
 theorem timeZero_mem_wedgePower_graph_contour {m : ℝ} (hm : 0 < m)
     (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ leftWedgeTimeZero 0)
-    (hg : tsupport u.2.1 ⊆ leftWedgeTimeZero 0)
+    (hf : tsupport u.1.val ⊆ leftWedgeTimeZero 0)
+    (hg : tsupport u.2.val ⊆ leftWedgeTimeZero 0)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (timeZeroL2 hm u, χ) ∈ (physicalRapidityExponential hm c).graph ∧
@@ -55,8 +55,8 @@ theorem timeZero_mem_wedgePower_graph_contour {m : ℝ} (hm : 0 < m)
 /-- The actual square-integrable contour and exact graph norm. -/
 theorem timeZero_wedgePower_contour_norm {m : ℝ} (hm : 0 < m)
     (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ leftWedgeTimeZero 0)
-    (hg : tsupport u.2.1 ⊆ leftWedgeTimeZero 0)
+    (hf : tsupport u.1.val ⊆ leftWedgeTimeZero 0)
+    (hg : tsupport u.2.val ⊆ leftWedgeTimeZero 0)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (timeZeroL2 hm u, χ) ∈ (physicalRapidityExponential hm c).graph ∧
@@ -77,13 +77,13 @@ theorem timeZero_wedgePower_contour_norm {m : ℝ} (hm : 0 < m)
 theorem complexSourceWave_contour_le_sourceWeight {m : ℝ} (hm : 0 < m)
     {U : Set (EuclideanSpace ℝ (Fin 3))} (hU : U ⊆ leftWedgeTimeZero 0)
     (u : SourceTestSpace hm U) {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
-    (∫ p, ‖complexSourceWave u.1
+    (∫ p, ‖complexSourceWave u.val
       (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)‖ ^ 2
       ∂oneParticleMeasure m) ≤
       ‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))‖ ^ 2 := by
-  obtain ⟨χ, hχ, _, hnorm⟩ := timeZero_wedgePower_contour_norm hm u.1
-    (u.2.1.trans hU) (u.2.2.trans hU) hc.le hc2
+  obtain ⟨χ, hχ, _, hnorm⟩ := timeZero_wedgePower_contour_norm hm u.val
+    (u.property.1.trans hU) (u.property.2.trans hU) hc.le hc2
   obtain ⟨ψ, hψ, hbound⟩ := physicalRapidityExponential_containing_leftWedge hm hU hc hc2
     (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))
   rw [complexSourceMap_ofReal_test] at hψ

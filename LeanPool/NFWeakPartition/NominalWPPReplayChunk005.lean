@@ -2379,14 +2379,11 @@ noncomputable def gNfmo1 (ph : Wff) (x : Var) :
   have p0004 := @gNfxfr (synWmo x ph) (.imp (synWex x ph) (synWeu x ph)) x p0000 p0003
   exact p0004
 
-/-- Checked nominal proof certificate identified upstream as `g_nfeud2`. -/
+/-- Stage 1 of the certificate `gNfeud2`, deriving `fresh_z_not_ph` through `fresh_z_ne_y`. -/
 @[expose]
-noncomputable def gNfeud2 (ph : Wff) (ps : Wff) (x : Var) (y : Var)
-    (hyp_nfeud2_1 : Nominal.NPrf (synWnf y ph))
-    (hyp_nfeud2_2 :
-      Nominal.NPrf (.imp (synWa ph (.neg (.all x (.objEq x y)))) (synWnf x ps))) :
-    Nominal.NPrf (.imp ph (synWnf x (synWeu y ps))) :=
-  by
+noncomputable def gNfeud2Stage1 (ph ps : Wff) (x y : Var) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var :=
     ph.fv ∪ ps.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
   let z : Var := freshVar proofSupport 0
@@ -2404,26 +2401,33 @@ noncomputable def gNfeud2 (ph : Wff) (ps : Wff) (x : Var) (y : Var)
     exact
       fresh_z
         (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _ (h))))
-  have fresh_z_ne_x : z ≠ x := by
-    intro h
-    exact
-      fresh_z
-        (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))
-  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
+  exact continuation fresh_z_not_ph fresh_z_not_ps fresh_z_ne_y
+
+/-- Stage 2 of the certificate `gNfeud2`, deriving `fresh_y_ne_z` through `p0011`. -/
+@[expose]
+noncomputable def gNfeud2Stage2 (ph ps : Wff) (x y : Var)
+    (hyp_nfeud2_1 : Nominal.NPrf (synWnf y ph))
+    (hyp_nfeud2_2 : Nominal.NPrf (.imp (synWa ph (.neg (.all x (.objEq x y)))) (synWnf x ps)))
+    (z : Var) (fresh_z_not_ph : z ∉ ph.fv) (fresh_z_not_ps : z ∉ ps.fv) (fresh_z_ne_y : z ≠ y)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have p0000 :=
     Nominal.dfEu y z ps
       (by
-        aesop)
+        clear * - fresh_z_not_ps fresh_z_ne_y fresh_y_ne_z
+        grind)
       (by
-        aesop)
+        clear * - fresh_z_not_ps fresh_z_ne_y fresh_y_ne_z
+        grind)
   have p0001 :=
     @gNfv ph z
       (by
-        aesop)
+        clear * - fresh_z_not_ph
+        grind)
   have p0002 := @gNfnae x z y
   have p0003_e01_recanon :
     Nominal.NPrf (synWnf y (.neg (.all x (.classEq (.cv x) (.cv z))))) :=
@@ -2582,6 +2586,22 @@ noncomputable def gNfeud2 (ph : Wff) (ps : Wff) (x : Var) (y : Var)
   have p0011 :=
     @gNfxfrd (synWeu y ps) (synWex z (.all y (synWb ps (.classEq (.cv y) (.cv z)))))
       ph x p0011_e00_recanon p0010
+  exact continuation p0011
+
+/-- Checked nominal proof certificate identified upstream as `g_nfeud2`. -/
+@[expose]
+noncomputable def gNfeud2 (ph : Wff) (ps : Wff) (x : Var) (y : Var)
+    (hyp_nfeud2_1 : Nominal.NPrf (synWnf y ph))
+    (hyp_nfeud2_2 :
+      Nominal.NPrf (.imp (synWa ph (.neg (.all x (.objEq x y)))) (synWnf x ps))) :
+    Nominal.NPrf (.imp ph (synWnf x (synWeu y ps))) :=
+  by
+  let proofSupport : Finset Var :=
+    ph.fv ∪ ps.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
+  let z : Var := freshVar proofSupport 0
+  refine gNfeud2Stage1 ph ps x y fun fresh_z_not_ph fresh_z_not_ps fresh_z_ne_y ↦ ?_
+  refine gNfeud2Stage2 ph ps x y hyp_nfeud2_1 hyp_nfeud2_2 z fresh_z_not_ph fresh_z_not_ps
+      fresh_z_ne_y fun p0011 ↦ ?_
   exact p0011
 
 /-- Checked nominal proof certificate identified upstream as `g_nfmod2`. -/
@@ -2639,12 +2659,11 @@ noncomputable def gNfmo (ph : Wff) (x : Var) (y : Var)
   have p0003 := @gTrud (synWnf x (synWmo y ph)) p0002
   exact p0003
 
-/-- Checked nominal proof certificate identified upstream as `g_sb8eu`. -/
+/-- Stage 1 of the certificate `gSb8eu`, deriving `fresh_z_not_ph` through `fresh_z_ne_w`. -/
 @[expose]
-noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
-    (hyp_sb8eu_1 : Nominal.NPrf (synWnf y ph)) :
-    Nominal.NPrf (synWb (synWeu x ph) (synWeu y (synWsb y x ph))) :=
-  by
+noncomputable def gSb8euStage1 (ph : Wff) (x y : Var) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := ph.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
   let z : Var := freshVar proofSupport 0
   let w : Var := freshVar proofSupport 1
@@ -2652,6 +2671,10 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_w : w ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_z_not_ph : z ∉ ph.fv := by
     intro h
     exact fresh_z (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2660,15 +2683,9 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
     exact
       fresh_z
         (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))
-  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
-  have fresh_w : w ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_w_not_ph : w ∉ ph.fv := by
     intro h
     exact fresh_w (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -2677,15 +2694,27 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
     exact
       fresh_w
         (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))
-  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
   have fresh_w_ne_y : w ≠ y := by
     intro h
     exact fresh_w (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
-  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_z_ne_w : z ≠ w :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y fresh_w_not_ph fresh_w_ne_x
+      fresh_w_ne_y fresh_z_ne_w
+
+/-- Stage 2 of the certificate `gSb8eu`, deriving `fresh_x_ne_z` through `p0016`. -/
+@[expose]
+noncomputable def gSb8euStage2 (ph : Wff) (x y : Var) (hyp_sb8eu_1 : Nominal.NPrf (synWnf y ph))
+    (z w : Var) (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (fresh_w_not_ph : w ∉ ph.fv)
+    (fresh_w_ne_x : w ≠ x) (fresh_w_ne_y : w ≠ y) (fresh_z_ne_w : z ≠ w) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
+  have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
+  have fresh_x_ne_w : x ≠ w := Ne.symm fresh_w_ne_x
+  have fresh_y_ne_w : y ≠ w := Ne.symm fresh_w_ne_y
   have fresh_w_ne_z : w ≠ z := Ne.symm fresh_z_ne_w
   have p0000 :=
     @gNfv (synWb ph (.classEq (.cv x) (.cv z))) w
@@ -2697,18 +2726,22 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
               NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_z_ne_x fresh_x_ne_z fresh_w_not_ph fresh_w_ne_x fresh_x_ne_w
+              fresh_z_ne_w fresh_w_ne_z;
+            grind))
   have p0001 := @gSb8 (synWb ph (.classEq (.cv x) (.cv z))) x w p0000
   have p0002 := @gSbbi ph (.classEq (.cv x) (.cv z)) x w
   have p0003 :=
     @gNfsb ph x w y
       (by
-        aesop)
+        clear * - fresh_w_not_ph fresh_w_ne_x fresh_x_ne_w fresh_w_ne_y fresh_y_ne_w
+        grind)
       hyp_sb8eu_1
   have p0004 :=
     @gEqusb3 x w z
       (by
-        aesop)
+        clear * - fresh_z_ne_x fresh_x_ne_z fresh_w_ne_x fresh_x_ne_w fresh_z_ne_w fresh_w_ne_z
+        grind)
   have p0005 :=
     @gNfv (.classEq (.cv w) (.cv z)) y
       (by
@@ -2718,7 +2751,8 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_z_ne_y fresh_y_ne_z fresh_w_ne_y fresh_y_ne_w fresh_z_ne_w fresh_w_ne_z;
+            grind))
   have p0006_e00_recanon :
     Nominal.NPrf
       (synWb (synWsb w x (.classEq (.cv x) (.cv z))) (.classEq (.cv w) (.cv z))) :=
@@ -2780,7 +2814,9 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
               NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_erase, Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z fresh_w_not_ph
+              fresh_w_ne_x fresh_x_ne_w fresh_w_ne_y fresh_y_ne_w fresh_z_ne_w fresh_w_ne_z;
+            grind))
   have p0010 := @gSbequ (synWb ph (.classEq (.cv x) (.cv z))) w y x
   have p0011 :=
     @gCbval (synWsb w x (synWb ph (.classEq (.cv x) (.cv z))))
@@ -2788,7 +2824,8 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
   have p0012 :=
     @gEqusb3 x y z
       (by
-        aesop)
+        clear * - fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z
+        grind)
   have p0013_e00_recanon :
     Nominal.NPrf
       (synWb (synWsb y x (.classEq (.cv x) (.cv z))) (.classEq (.cv y) (.cv z))) :=
@@ -2845,23 +2882,35 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
   have p0016 :=
     @gExbii (.all x (synWb ph (.classEq (.cv x) (.cv z))))
       (.all y (synWb (synWsb y x ph) (.classEq (.cv y) (.cv z)))) z p0015
+  exact continuation p0016
+
+/-- Stage 3 of the certificate `gSb8eu`, deriving `p0017` through `p0019`. -/
+@[expose]
+noncomputable def gSb8euStage3 (ph : Wff) (x y z : Var) (fresh_z_not_ph : z ∉ ph.fv)
+    (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (p0016 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0017 :=
     Nominal.dfEu x z ph
       (by
-        aesop)
+        clear * - fresh_z_not_ph fresh_z_ne_x
+        grind)
       (by
-        aesop)
+        clear * - fresh_z_not_ph fresh_z_ne_x
+        grind)
   have p0018 :=
     Nominal.dfEu y z (synWsb y x ph)
       (by
-        aesop)
+        clear * - fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y
+        grind)
       (by
         (simp (config :=
               {
                 failIfUnchanged :=
                   false }) only [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_wsb,
               Finset.mem_union, Finset.mem_erase, Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y;
+            grind))
   have p0019_e01_recanon :
     Nominal.NPrf
       (synWb (synWeu x ph) (synWex z (.all x (synWb ph (.classEq (.cv x) (.cv z)))))) :=
@@ -2950,6 +2999,22 @@ noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
       (synWex z (.all y (synWb (synWsb y x ph) (.classEq (.cv y) (.cv z)))))
       (synWeu x ph) (synWeu y (synWsb y x ph)) p0016 p0019_e01_recanon
       p0019_e02_recanon
+  exact continuation p0019
+
+/-- Checked nominal proof certificate identified upstream as `g_sb8eu`. -/
+@[expose]
+noncomputable def gSb8eu (ph : Wff) (x : Var) (y : Var)
+    (hyp_sb8eu_1 : Nominal.NPrf (synWnf y ph)) :
+    Nominal.NPrf (synWb (synWeu x ph) (synWeu y (synWsb y x ph))) :=
+  by
+  let proofSupport : Finset Var := ph.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
+  let z : Var := freshVar proofSupport 0
+  let w : Var := freshVar proofSupport 1
+  refine gSb8euStage1 ph x y fun fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y fresh_w_not_ph
+      fresh_w_ne_x fresh_w_ne_y fresh_z_ne_w ↦ ?_
+  refine gSb8euStage2 ph x y hyp_sb8eu_1 z w fresh_z_ne_x fresh_z_ne_y fresh_w_not_ph fresh_w_ne_x
+      fresh_w_ne_y fresh_z_ne_w fun p0016 ↦ ?_
+  refine gSb8euStage3 ph x y z fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y p0016 fun p0019 ↦ ?_
   exact p0019
 
 /-- Checked nominal proof certificate identified upstream as `g_cbveu`. -/
@@ -3053,14 +3118,11 @@ noncomputable def gEu1 (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
       p0001 p0002 p0011
   exact p0012
 
-/-- Checked nominal proof certificate identified upstream as `g_mo`. -/
+/-- Stage 1 of the certificate `gMo`, deriving `fresh_z_not_ph` through `fresh_z_ne_y`. -/
 @[expose]
-noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
-    (hyp_mo_1 : Nominal.NPrf (synWnf y ph)) :
-    Nominal.NPrf
-      (synWb (synWex y (.all x (.imp ph (.classEq (.cv x) (.cv y))))) (.all x
-          (.all y (.imp (synWa ph (synWsb y x ph)) (.classEq (.cv x) (.cv y)))))) :=
-  by
+noncomputable def gMoStage1 (ph : Wff) (x y : Var) {Result : Type}
+    (continuation : _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := ph.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
   let z : Var := freshVar proofSupport 0
   have fresh_z : z ∉ proofSupport :=
@@ -3075,10 +3137,19 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
     exact
       fresh_z
         (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_singleton.mpr h)))
-  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_z_ne_y : z ≠ y := by
     intro h
     exact fresh_z (Finset.mem_union_right _ (Finset.mem_singleton.mpr h))
+  exact continuation fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y
+
+/-- Stage 2 of the certificate `gMo`, deriving `fresh_x_ne_z` through `p0021`. -/
+@[expose]
+noncomputable def gMoStage2 (ph : Wff) (x y : Var) (dv_x_y : x ≠ y)
+    (hyp_mo_1 : Nominal.NPrf (synWnf y ph)) (z : Var) (fresh_z_not_ph : z ∉ ph.fv)
+    (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  have fresh_x_ne_z : x ≠ z := Ne.symm fresh_z_ne_x
   have fresh_y_ne_z : y ≠ z := Ne.symm fresh_z_ne_y
   have p0000 :=
     @gNfv (.classEq (.cv x) (.cv z)) y
@@ -3089,7 +3160,8 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - dv_x_y fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z;
+            grind))
   have p0001 := @gNfim ph (.classEq (.cv x) (.cv z)) y hyp_mo_1 p0000
   have p0002 := @gNfal (.imp ph (.classEq (.cv x) (.cv z))) y x p0001
   have p0003 :=
@@ -3101,7 +3173,8 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
               NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_erase, Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - dv_x_y fresh_z_not_ph fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z;
+            grind))
   have p0004 := @gEquequ2 z y x
   have p0005_e00_recanon :
     Nominal.NPrf
@@ -3135,7 +3208,8 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - dv_x_y fresh_z_not_ph fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z;
+            grind))
       p0005
   have p0007_e02_recanon :
     Nominal.NPrf
@@ -3161,7 +3235,8 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
                   false }) only [NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - dv_x_y fresh_z_ne_x fresh_x_ne_z fresh_z_ne_y fresh_y_ne_z;
+            grind))
   have p0010 := @gNfim (synWsb y x ph) (.classEq (.cv y) (.cv z)) x p0008 p0009
   have p0011 := @gSbequ2 ph x y
   have p0012 := Nominal.ax8 x y z
@@ -3246,6 +3321,14 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
       (synWa (.imp ph (.classEq (.cv x) (.cv z)))
         (.imp (synWsb y x ph) (.classEq (.cv y) (.cv z))))
       (.imp (synWa ph (synWsb y x ph)) (.classEq (.cv x) (.cv y))) x y p0020
+  exact continuation p0007 p0008 p0017 p0021
+
+/-- Stage 3 of the certificate `gMo`, deriving `p0022` through `p0045`. -/
+@[expose]
+noncomputable def gMoStage3 (ph : Wff) (x y : Var) (hyp_mo_1 : Nominal.NPrf (synWnf y ph)) (z : Var)
+    (fresh_z_not_ph : z ∉ ph.fv) (fresh_z_ne_x : z ≠ x) (fresh_z_ne_y : z ≠ y) (p0007 : _)
+    (p0008 : _) (p0017 : _) (p0021 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0022 :=
     @gSyl (.all x (.imp ph (.classEq (.cv x) (.cv z))))
       (.all x (.all y (synWa (.imp ph (.classEq (.cv x) (.cv z)))
@@ -3264,7 +3347,8 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
               NFChoice.Compiler.CoreFVSimp.fv_wff_classEq,
               NFChoice.Compiler.CoreFVSimp.fv_class_cv, Finset.mem_union,
               Finset.mem_erase, Finset.mem_singleton] at ⊢;
-            aesop))
+            clear * - fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y;
+            grind))
       p0022
   have p0024 :=
     @gSylbir (synWex y (.all x (.imp ph (.classEq (.cv x) (.cv y)))))
@@ -3336,6 +3420,23 @@ noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
     @gImpbii (synWex y (.all x (.imp ph (.classEq (.cv x) (.cv y)))))
       (.all x (.all y (.imp (synWa ph (synWsb y x ph)) (.classEq (.cv x) (.cv y)))))
       p0024 p0044
+  exact continuation p0045
+
+/-- Checked nominal proof certificate identified upstream as `g_mo`. -/
+@[expose]
+noncomputable def gMo (ph : Wff) (x : Var) (y : Var) (dv_x_y : x ≠ y)
+    (hyp_mo_1 : Nominal.NPrf (synWnf y ph)) :
+    Nominal.NPrf
+      (synWb (synWex y (.all x (.imp ph (.classEq (.cv x) (.cv y))))) (.all x
+          (.all y (.imp (synWa ph (synWsb y x ph)) (.classEq (.cv x) (.cv y)))))) :=
+  by
+  let proofSupport : Finset Var := ph.fv ∪ ({ x } : Finset Var) ∪ ({ y } : Finset Var)
+  let z : Var := freshVar proofSupport 0
+  refine gMoStage1 ph x y fun fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y ↦ ?_
+  refine gMoStage2 ph x y dv_x_y hyp_mo_1 z fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y fun p0007 p0008
+      p0017 p0021 ↦ ?_
+  refine gMoStage3 ph x y hyp_mo_1 z fresh_z_not_ph fresh_z_ne_x fresh_z_ne_y p0007 p0008 p0017
+      p0021 fun p0045 ↦ ?_
   exact p0045
 
 /-- Checked nominal proof certificate identified upstream as `g_euex`. -/

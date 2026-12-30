@@ -163,9 +163,14 @@ theorem tsum_weight (hc : IsCritical μ) (hne : μ 1 ≠ 1) : ∑' T, weight μ 
 /-- `𝐏_μ(k_∅ = k) = μ_k 𝐏_μ(univ)^k` for every offspring law. -/
 theorem bienayme_rootDegree_eq_mul_pow (μ : PMF ℕ) (k : ℕ) :
     bienayme μ {T | T.rootDegree = k} = μ k * bienayme μ Set.univ ^ k := by
-  have h := bienayme_rootDegree_eq_children_mem μ k fun _ => Set.univ
-  simp only [Set.mem_univ, implies_true, and_true, Finset.prod_const, Finset.card_range] at h
-  exact h
+  rw [bienayme_eq_tsum_of_mem_iff μ _ {k} (fun _ _ => Set.univ), tsum_eq_single k]
+  · simp
+  · intro j hj
+    exact Set.indicator_of_notMem (Set.notMem_singleton_iff.2 hj) _
+  · intro j f
+    simp only [Set.mem_ofPred_eq, rootDegree, children, List.length_ofFn,
+      Set.mem_singleton_iff]
+    tauto
 
 /-- For critical `μ` with `μ_1 ≠ 1`, the root degree of a `μ`-Bienaymé tree has law `μ`. -/
 theorem bienayme_rootDegree_eq (hc : IsCritical μ) (hne : μ 1 ≠ 1) (k : ℕ) :
@@ -193,7 +198,24 @@ theorem cond_rootDegree_children_mem (hc : IsCritical μ) (hne : μ 1 ≠ 1) {k 
       {T | ∀ (i : ℕ) (hi : i < T.children.length), T.children[i] ∈ A i} =
       {T | T.rootDegree = k ∧ ∀ (i : ℕ) (hi : i < T.children.length), T.children[i] ∈ A i} :=
     rfl
-  rw [this, bienayme_rootDegree_eq_children_mem, ENNReal.inv_mul_cancel_left hk (μ.apply_ne_top k)]
+  rw [this]
+  have hnum : bienayme μ {T : PlaneTree | T.rootDegree = k ∧
+      ∀ (i : ℕ) (hi : i < T.children.length), T.children[i] ∈ A i} =
+      μ k * ∏ i ∈ Finset.range k, bienayme μ (A i) := by
+    rw [bienayme_eq_tsum_of_mem_iff μ _ {k} (fun _ i => A i), tsum_eq_single k]
+    · rw [Set.indicator_of_mem (Set.mem_singleton k),
+        Fin.prod_univ_eq_prod_range (fun i => bienayme μ (A i)) k]
+    · intro j hj
+      exact Set.indicator_of_notMem (Set.notMem_singleton_iff.2 hj) _
+    · intro j f
+      simp only [Set.mem_ofPred_eq, rootDegree, children, List.length_ofFn,
+        List.getElem_ofFn, Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact ⟨h1, fun i => h2 i i.isLt⟩
+      · rintro ⟨h1, h2⟩
+        exact ⟨h1, fun i hi => h2 ⟨i, hi⟩⟩
+  rw [hnum, ENNReal.inv_mul_cancel_left hk (μ.apply_ne_top k)]
 
 end PlaneTree
 end PoissonDeclumping

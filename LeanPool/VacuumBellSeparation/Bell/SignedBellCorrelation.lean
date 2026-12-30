@@ -23,21 +23,21 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 theorem stateFunctional_isSelfAdjoint (M : VonNeumannAlgebra H)
     (φ : StateSpace M) {T : M.toStarSubalgebra} (hT : IsSelfAdjoint T) :
-    IsSelfAdjoint (φ.1 T) := by
+    IsSelfAdjoint (φ.val T) := by
   let : IsClosed (M.toStarSubalgebra : Set (H →L[ℂ] H)) :=
     isClosed_vonNeumannAlgebra M
-  obtain ⟨ψ, hψ1, hψ⟩ := φ.2
+  obtain ⟨ψ, hψ1, hψ⟩ := φ.property
   rw [← hψ T]
   exact hT.map' ψ
 
 theorem stateFunctional_norm_eq_abs_re (M : VonNeumannAlgebra H)
     (φ : StateSpace M) {T : M.toStarSubalgebra} (hT : IsSelfAdjoint T) :
-    ‖φ.1 T‖ = |(φ.1 T).re| := by
-  have hr : ((φ.1 T).re : ℂ) = φ.1 T :=
+    ‖φ.val T‖ = |(φ.val T).re| := by
+  have hr : ((φ.val T).re : ℂ) = φ.val T :=
     Complex.conj_eq_iff_re.mp (stateFunctional_isSelfAdjoint M φ hT).star_eq
   calc
-    ‖φ.1 T‖ = ‖((φ.1 T).re : ℂ)‖ := congrArg norm hr.symm
-    _ = |(φ.1 T).re| := by rw [Complex.norm_real, Real.norm_eq_abs]
+    ‖φ.val T‖ = ‖((φ.val T).re : ℂ)‖ := congrArg norm hr.symm
+    _ = |(φ.val T).re| := by rw [Complex.norm_real, Real.norm_eq_abs]
 
 theorem jointSignedBellValues_nonempty (A B : VonNeumannAlgebra H)
     (f : (jointAlgebra A B).toStarSubalgebra → ℂ) :
@@ -71,7 +71,7 @@ theorem jointSignedBellCorrelation_le (A B : VonNeumannAlgebra H)
 
 theorem jointBellValues_subset_signed (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (φ : StateSpace (jointAlgebra A B)) :
-    jointBellValues A B φ.1 ⊆ jointSignedBellValues A B φ.1 := by
+    jointBellValues A B φ.val ⊆ jointSignedBellValues A B φ.val := by
   rintro r ⟨X₀, X₁, Y₀, Y₁, hX₀, hX₁, hY₀, hY₁, rfl⟩
   let T : (jointAlgebra A B).toStarSubalgebra :=
     X₀ * (Y₀ + Y₁) + X₁ * (Y₀ - Y₁)
@@ -79,9 +79,9 @@ theorem jointBellValues_subset_signed (A B : VonNeumannAlgebra H)
     apply Subtype.ext
     exact (chshOp_isSelfAdjoint hcomm hX₀ hX₁ hY₀ hY₁).star_eq
   have hn := stateFunctional_norm_eq_abs_re (jointAlgebra A B) φ hT
-  by_cases hp : 0 ≤ (φ.1 T).re
+  by_cases hp : 0 ≤ (φ.val T).re
   · refine ⟨X₀, X₁, Y₀, Y₁, hX₀, hX₁, hY₀, hY₁, ?_⟩
-    change (1 / 2 : ℝ) * ‖φ.1 T‖ = (1 / 2 : ℝ) * (φ.1 T).re
+    change (1 / 2 : ℝ) * ‖φ.val T‖ = (1 / 2 : ℝ) * (φ.val T).re
     rw [hn, abs_of_nonneg hp]
   · have hneg₀ : ((-X₀ : (jointAlgebra A B).toStarSubalgebra) : H →L[ℂ] H) ∈
         saContractions A :=
@@ -96,18 +96,18 @@ theorem jointBellValues_subset_signed (A B : VonNeumannAlgebra H)
     refine ⟨-X₀, -X₁, Y₀, Y₁, hneg₀, hneg₁, hY₀, hY₁, ?_⟩
     have he : (-X₀) * (Y₀ + Y₁) + (-X₁) * (Y₀ - Y₁) = -T := by
       simp only [T, neg_mul, neg_add]
-    change (1 / 2 : ℝ) * ‖φ.1 T‖ = _
+    change (1 / 2 : ℝ) * ‖φ.val T‖ = _
     rw [he, map_neg, Complex.neg_re, hn, abs_of_neg (lt_of_not_ge hp)]
 
 /-- SW88 p.219 signed normalization equals the literal absolute convention,
 for every original joint state on commuting algebras. -/
 theorem jointSignedBellCorrelation_eq (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (φ : StateSpace (jointAlgebra A B)) :
-    jointSignedBellCorrelation A B φ.1 = jointBellCorrelation A B φ.1 := by
-  apply le_antisymm (jointSignedBellCorrelation_le A B φ.1)
-  apply csSup_le (jointBellValues_nonempty A B φ.1)
+    jointSignedBellCorrelation A B φ.val = jointBellCorrelation A B φ.val := by
+  apply le_antisymm (jointSignedBellCorrelation_le A B φ.val)
+  apply csSup_le (jointBellValues_nonempty A B φ.val)
   intro r hr
-  exact le_csSup (jointSignedBellValues_bddAbove A B φ.1)
+  exact le_csSup (jointSignedBellValues_bddAbove A B φ.val)
     (jointBellValues_subset_signed A B hcomm φ hr)
 
 end VacuumBellSeparation.Bipartite.HC00

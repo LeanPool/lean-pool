@@ -61,7 +61,7 @@ theorem bijective_of_isLocalizedModule_powers_one {R M M' : Type*} [CommRing R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M')
     [IsLocalizedModule (Submonoid.powers (1 : R)) f] : Function.Bijective f := by
   have h1 : ∀ c : Submonoid.powers (1 : R), (c : R) = 1 := fun c => by
-    obtain ⟨n, hn⟩ := c.2
+    obtain ⟨n, hn⟩ := c.property
     rw [← hn]; exact one_pow n
   refine ⟨fun x y hxy => ?_, fun y => ?_⟩
   · obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers (1 : R)) hxy

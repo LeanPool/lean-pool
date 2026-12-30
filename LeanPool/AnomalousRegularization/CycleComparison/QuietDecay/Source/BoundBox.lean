@@ -285,7 +285,7 @@ def srcBtot (Φ : Vec 2 → Vec 2 → ∀ i, h i) (u : ι) (X : Vec 2) (p q j : 
 def srcBoundReal (edge : ConstituentEdges D h) (t : ℝ) (Φ : Vec 2 → Vec 2 → ∀ i, h i)
     (p q j : ℕ) (X : Vec 2) (v : ι) (z : Vec 2) : ℝ :=
   ∑ u : ι, ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ => ‖γ.map‖ *
-    (∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+    (∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
       ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖) * srcBtot (D := D) Φ u X p q j z).sum
 
 end BoundPt
@@ -335,7 +335,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 def srcBoundE (edge : ConstituentEdges D h) (t : ℝ) (Φ : Vec 2 → Vec 2 → ∀ i, h i)
     (p q j : ℕ) (X : Vec 2) (v : ι) : ℝ≥0∞ :=
   ∑ u : ι, ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ => ‖γ.map‖ₑ *
-    (∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+    (∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
       ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖ₑ) *
     ∑ a ∈ Finset.range (p + j + 1), ∑ b ∈ Finset.range (q + D + 1),
       srcPtJet (fun X z => Φ X z u) X a b).sum
@@ -347,7 +347,7 @@ theorem eLpNorm_srcBoundReal_le (edge : ConstituentEdges D h) (t : ℝ)
   set μ := volume.restrict AVenhance.unitCube with hμ
   have hfun : srcBoundReal edge t Φ p q j X v = fun z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
       ((edge v u d).map fun γ => ‖γ.map‖ *
-        (∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+        (∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
           ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖) *
           srcBtot (D := D) Φ u X p q j z).sum := rfl
   rw [hfun]
@@ -358,12 +358,12 @@ theorem eLpNorm_srcBoundReal_le (edge : ConstituentEdges D h) (t : ℝ)
   refine (eLpNorm_fun_list_sum_le _ _ μ).trans ?_
   refine List.sum_le_sum fun γ _ => ?_
   rw [eLpNorm_const_mul_le]
-  have hS : 0 ≤ ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+  have hS : 0 ≤ ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
       ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖ :=
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have hc : ‖‖γ.map‖ * ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+  have hc : ‖‖γ.map‖ * ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
       ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖‖ₑ = ‖γ.map‖ₑ *
-      ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (p + 2),
+      ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (p + 2),
         ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖ₑ := by
     rw [Real.eNorm_of_nonneg (mul_nonneg (norm_nonneg _) hS), ENNReal.ofReal_mul (norm_nonneg _),
       ofReal_norm, ENNReal.ofReal_sum_of_nonneg fun _ _ =>
@@ -709,10 +709,10 @@ theorem aesm_sourceCoeff_time (edge : ConstituentEdges D h) (η : ℝ) {I : Set 
   have hΦu : ∀ u : ι, ∀ t ∈ I, IsBoxSmooth s s (fun X z => Φ t X z u) := fun u t ht =>
     (hΦ t ht).map_clm (ContinuousLinearMap.proj (R := ℝ) (φ := h) u)
   have hk : ∀ k : Fin 2, ∀ u : ι, ∀ d : Finset.Icc 2 D, ∀ γ ∈ edge v u d,
-      ∀ α : DerivativeWord2 (d.1 - 1), AEStronglyMeasurable (fun p : ℝ × Vec 2 =>
+      ∀ α : DerivativeWord2 (d.val - 1), AEStronglyMeasurable (fun p : ℝ × Vec 2 =>
         srcTerm η k (fun Y => γ.coeff α p.1 Y 0 k) γ.map (srcW η u α (Φ p.1)) j X p.2) μ := by
     intro k u d γ hγ α
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     exact aesm_srcTerm_time (Φ := fun t X z => Φ t X z u) hI η k
       (a := fun t Y => γ.coeff α t Y 0 k)
       (fun Y => (measurable_pi_apply k).comp (hcoef v u d γ hγ α Y))
@@ -741,15 +741,15 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 theorem srcJp_term_le_box (η t : ℝ) (hη : Real.sqrt η ≤ 1)
     {Φ : Vec 2 → Vec 2 → ∀ i, h i} {sX sZ : ℕ} (hΦ : IsBoxSmooth sX sZ Φ) {p q j : ℕ}
-    (hX : p + D ≤ sX) (hZ : q + D ≤ sZ) {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u)
+    (hX : p + D ≤ sX) (hZ : q + D ≤ sZ) {v u : ι} {d : Finset.Icc 2 D} {γ : Constituent d.val (h u)
       (h v)}
-    (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2)
+    (α : DerivativeWord2 (d.val - 1)) (k : Fin 2)
     (ha : ContDiff ℝ ((p + 1 : ℕ) : ℕ∞) (fun Y => γ.coeff α t Y 0)) (X z : Vec 2) :
     srcJp (srcTerm η k (fun Y => γ.coeff α t Y 0 k) γ.map (srcW η u α Φ) j) X p q z ≤
       3 * 2 ^ p * 2 ^ D * (‖γ.map‖ *
         (∑ i ∈ Finset.range (p + 2), ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖) *
         srcBtot (D := D) Φ u X p q j z) := by
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have hak : ContDiff ℝ ((p + 1 : ℕ) : ℕ∞) (fun Y => γ.coeff α t Y 0 k) :=
     contDiff_pi.mp ha k
   have h1 : IsBoxSmooth sX sZ (fun X z => Φ X z u) :=
@@ -757,15 +757,16 @@ theorem srcJp_term_le_box (η t : ℝ) (hη : Real.sqrt η ≤ 1)
   have hW : ∀ i, IsBoxSmooth (p + 1) (q + 1) (srcW η u α Φ i) := fun i => by
     have := isBoxSmooth_seqWord_box η (List.ofFn α) h1 (by simp only [List.length_ofFn]; omega)
       (by simp only [List.length_ofFn]; omega) i
-    exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.1 - 1)) (sZ - ((d.1 - 1) - i))
+    exact (by simpa [srcW] using this
+      : IsBoxSmooth (sX - min i (d.val - 1)) (sZ - ((d.val - 1) - i))
       (srcW η u α Φ i)).mono (by omega) (by omega)
   have hJ : ∀ i p' q', p' ≤ p + 1 → q' ≤ q + 1 → srcJp (srcW η u α Φ i) X p' q' z ≤
-      2 ^ (d.1 - 1) * srcJp (fun X z => Φ X z u) X (p' + i) (q' + (d.1 - 1) - i) z :=
+      2 ^ (d.val - 1) * srcJp (fun X z => Φ X z u) X (p' + i) (q' + (d.val - 1) - i) z :=
     fun i p' q' hp hq => by
     have := srcJp_seqWord_le_box η hη (List.ofFn α) h1 p' q'
       (by simp only [List.length_ofFn]; omega) (by simp only [List.length_ofFn]; omega) i X z
     simpa [srcW] using this
-  have key := srcJp_srcTerm_le_box (k := k) (p := p) (q := q) (m := d.1 - 1) η hη hak
+  have key := srcJp_srcTerm_le_box (k := k) (p := p) (q := q) (m := d.val - 1) η hη hak
     γ.map hW (fun a b => srcJp (fun X z => Φ X z u) X a b z)
     (fun a b => srcJp_nonneg _ _ _ _ _) X z hJ j
   refine key.trans ?_
@@ -774,20 +775,20 @@ theorem srcJp_term_le_box (η t : ℝ) (hη : Real.sqrt η ≤ 1)
     Finset.sum_le_sum fun i hi => norm_iteratedFDeriv_proj_le
       (ha.of_le (by exact_mod_cast (by simpa [Nat.lt_succ_iff] using Finset.mem_range.mp hi :
         i ≤ p + 1))) k
-  have hB : ∑ a' ∈ Finset.range (p + j + 1), ∑ b' ∈ Finset.range (q + (d.1 - 1) + 2),
+  have hB : ∑ a' ∈ Finset.range (p + j + 1), ∑ b' ∈ Finset.range (q + (d.val - 1) + 2),
       srcJp (fun X z => Φ X z u) X a' b' z ≤ srcBtot (D := D) Φ u X p q j z :=
     Finset.sum_le_sum fun a' _ => Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_subset_range.mpr (by omega)) fun _ _ _ => srcJp_nonneg _ _ _ _ _
-  have h2 : (2 : ℝ) ^ (d.1 - 1) ≤ 2 ^ D := pow_le_pow_right₀ (by norm_num) (by omega)
+  have h2 : (2 : ℝ) ^ (d.val - 1) ≤ 2 ^ D := pow_le_pow_right₀ (by norm_num) (by omega)
   have hA0 : 0 ≤ ∑ i ∈ Finset.range (p + 2), ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0 k) X‖ :=
     Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have hB0 : 0 ≤ ∑ a' ∈ Finset.range (p + j + 1), ∑ b' ∈ Finset.range (q + (d.1 - 1) + 2),
+  have hB0 : 0 ≤ ∑ a' ∈ Finset.range (p + j + 1), ∑ b' ∈ Finset.range (q + (d.val - 1) + 2),
       srcJp (fun X z => Φ X z u) X a' b' z :=
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => srcJp_nonneg _ _ _ _ _
   have hL := norm_nonneg γ.map
-  calc _ = 3 * 2 ^ p * 2 ^ (d.1 - 1) * ‖γ.map‖ * (∑ i ∈ Finset.range (p + 2),
+  calc _ = 3 * 2 ^ p * 2 ^ (d.val - 1) * ‖γ.map‖ * (∑ i ∈ Finset.range (p + 2),
         ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0 k) X‖) * (∑ a' ∈ Finset.range (p + j + 1),
-        ∑ b' ∈ Finset.range (q + (d.1 - 1) + 2), srcJp (fun X z => Φ X z u) X a' b' z) := rfl
+        ∑ b' ∈ Finset.range (q + (d.val - 1) + 2), srcJp (fun X z => Φ X z u) X a' b' z) := rfl
     _ ≤ 3 * 2 ^ p * 2 ^ D * ‖γ.map‖ * (∑ i ∈ Finset.range (p + 2),
         ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖) * srcBtot (D := D) Φ u X p q j z := by
       gcongr
@@ -795,31 +796,31 @@ theorem srcJp_term_le_box (η t : ℝ) (hη : Real.sqrt η ≤ 1)
 
 theorem regBox_srcTerm_box_src (η : ℝ) {t : ℝ} {Φ : Vec 2 → Vec 2 → ∀ i, h i} {sX sZ : ℕ}
     (hΦ : IsBoxSmooth sX sZ Φ) {p q : ℕ} (hX : p + D ≤ sX) (hZ : q + D ≤ sZ) {v u : ι}
-    {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)} (α : DerivativeWord2 (d.1 - 1))
+    {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)} (α : DerivativeWord2 (d.val - 1))
     (ha : ContDiff ℝ ((p + 1 : ℕ) : ℕ∞) (fun Y => γ.coeff α t Y 0)) (k : Fin 2) (j : ℕ) :
     RegBox p q (srcTerm η k (fun Y => γ.coeff α t Y 0 k) γ.map (srcW η u α Φ) j) := by
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have h1 : IsBoxSmooth sX sZ (fun X z => Φ X z u) :=
     hΦ.map_clm (ContinuousLinearMap.proj (R := ℝ) (φ := h) u)
   refine regBox_srcTerm_box η (contDiff_pi.mp ha k) γ.map (fun i => ?_) j
   have := isBoxSmooth_seqWord_box η (List.ofFn α) h1 (by simp only [List.length_ofFn]; omega)
     (by simp only [List.length_ofFn]; omega) i
-  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.1 - 1)) (sZ - ((d.1 - 1) - i))
+  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.val - 1)) (sZ - ((d.val - 1) - i))
     (srcW η u α Φ i)).mono (by omega) (by omega)
 
 theorem jcont_srcTerm_box_src (η : ℝ) {t : ℝ} {Φ : Vec 2 → Vec 2 → ∀ i, h i} {sX sZ : ℕ}
     (hΦ : IsBoxSmooth sX sZ Φ) {p q : ℕ} (hX : p + D ≤ sX) (hZ : q + D ≤ sZ) {v u : ι}
-    {d : Finset.Icc 2 D} {γ : Constituent d.1 (h u) (h v)} (α : DerivativeWord2 (d.1 - 1))
+    {d : Finset.Icc 2 D} {γ : Constituent d.val (h u) (h v)} (α : DerivativeWord2 (d.val - 1))
     (ha : ContDiff ℝ ((p + 1 : ℕ) : ℕ∞) (fun Y => γ.coeff α t Y 0)) (k : Fin 2) (j : ℕ)
     (X : Vec 2) :
     JCont (srcTerm η k (fun Y => γ.coeff α t Y 0 k) γ.map (srcW η u α Φ) j) X p q := by
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have h1 : IsBoxSmooth sX sZ (fun X z => Φ X z u) :=
     hΦ.map_clm (ContinuousLinearMap.proj (R := ℝ) (φ := h) u)
   refine jcont_srcTerm_box η (contDiff_pi.mp ha k) γ.map (fun i => ?_) j X
   have := isBoxSmooth_seqWord_box η (List.ofFn α) h1 (by simp only [List.length_ofFn]; omega)
     (by simp only [List.length_ofFn]; omega) i
-  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.1 - 1)) (sZ - ((d.1 - 1) - i))
+  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.val - 1)) (sZ - ((d.val - 1) - i))
     (srcW η u α Φ i)).mono (by omega) (by omega)
 
 theorem srcJp_srcCoef_le_box (edge : ConstituentEdges D h) (η t : ℝ) (hη : Real.sqrt η ≤ 1)
@@ -852,7 +853,7 @@ theorem srcJp_srcCoef_le_box (edge : ConstituentEdges D h) (η t : ℝ) (hη : R
     refine Finset.sum_le_sum fun d _ => ?_
     rw [← List.sum_map_mul_left]
     refine List.sum_le_sum fun γ hγ => ?_
-    calc _ ≤ ∑ α : DerivativeWord2 (d.1 - 1), 3 * 2 ^ p * 2 ^ D * (‖γ.map‖ *
+    calc _ ≤ ∑ α : DerivativeWord2 (d.val - 1), 3 * 2 ^ p * 2 ^ D * (‖γ.map‖ *
           (∑ i ∈ Finset.range (p + 2), ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α t Y 0) X‖) *
           srcBtot (D := D) Φ u X p q j z) :=
         Finset.sum_le_sum fun α _ =>

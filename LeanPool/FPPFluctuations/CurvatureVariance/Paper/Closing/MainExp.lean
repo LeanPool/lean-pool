@@ -247,7 +247,7 @@ theorem exists_isAbsOs_of_near_ray {Md : Model m} {K : ℕ} {A a b S T R ε : �
     (hR₀ : 16 * (1 + S) ^ 4 ≤ R)
     (hR₁ : 2 * S * ((1 + T) * (2 * S)) ^ (1 / (Md.δ / 100)) ≤ R) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ A * R ^ ((1 - ε) / 2) ∧
-      IsAbsOs Md.P 1 θ (fun ω => passageTimeReal ω 0 z - Md.μ.1 (point z)) := by
+      IsAbsOs Md.P 1 θ (fun ω => passageTimeReal ω 0 z - Md.μ.val (point z)) := by
   obtain ⟨s, hs1, hsR, hz1, hz2⟩ :=
     exists_nat_of_near_ray hS hT haS (by positivity) hRz hb hnear hR₀ hR₁
   have hs0 : (0 : ℝ) < s := by exact_mod_cast hs1
@@ -324,7 +324,7 @@ theorem mainExpStatement {m : ℕ} (hD : DomainExpStatement m)
   have hCR : C ≤ C * R ^ ((1 - ε) / 2) := le_mul_of_one_le_right hC.le hpow1
   -- the bound in the model, at the transported vertex
   have key : ∃ θ' : ℝ, 0 < θ' ∧ θ' ≤ C * R ^ ((1 - ε) / 2) ∧
-      IsAbsOs Md.P 1 θ' (fun ω => passageTimeReal ω 0 (Φ x) - Md.μ.1 (point (Φ x))) := by
+      IsAbsOs Md.P 1 θ' (fun ω => passageTimeReal ω 0 (Φ x) - Md.μ.val (point (Φ x))) := by
     by_cases hlarge : R₀ ≤ R
     · have hS0 : 0 < S := by linarith only [hS]
       have haS : 1 ≤ a * S := by

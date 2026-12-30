@@ -167,12 +167,14 @@ theorem retained_pointwise_context_inputs
       (Gr.fam.identity v u γ).record.length ≤ rhoStar D kI.c₀ Gr.level := by
     intro v u γ h3
     conv_rhs => rw [hGrlevel]
-    exact hout ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ h3
+    exact hout ⟨v.val, Finset.filter_subset _ _ v.property⟩
+      ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ h3
   have hnatural : ∃ M, Gr.IsNatural M := by
     have hnat := hactual.2.2.2.1
     refine ⟨Mnat, hnat.1, hnat.2.1, hnat.2.2.1, ?_⟩
     intro v u
-    exact hnat.2.2.2 ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩
+    exact hnat.2.2.2 ⟨v.val, Finset.filter_subset _ _ v.property⟩
+      ⟨u.val, Finset.filter_subset _ _ u.property⟩
   refine ⟨pe, ?_, by rw [hGrlevel]; exact hEm, hCaI, hCmI⟩
   refine { bw_eq := rfl
            alpha_eq := hDα
@@ -197,7 +199,7 @@ theorem retained_pointwise_context_inputs
            inner_nonneg := henvnonneg
            inner_le := ?_
            reserve_le := ?_
-           reserve_upper := fun v => (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+           reserve_upper := fun v => (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
            slot_order := hKs
            slow_order := hKan
            fast_order := hLan
@@ -208,9 +210,9 @@ theorem retained_pointwise_context_inputs
     rw [← hHprod]
     exact henvlt.le
   · intro v
-    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1
+    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val
     rw [← hHprod]
-    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.2).2.1
+    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.property).2.1
 
 end AVRegularity.Construction.Preservation.Assembly
 end

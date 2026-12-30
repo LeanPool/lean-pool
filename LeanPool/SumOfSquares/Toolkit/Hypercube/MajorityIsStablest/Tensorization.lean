@@ -13,6 +13,7 @@ module
 
 public import LeanPool.SumOfSquares.Toolkit.Hypercube.MajorityIsStablest.OneBit
 public import LeanPool.SumOfSquares.Toolkit.Hypercube.MajorityIsStablest.Correlation
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # Tensorization of the one-bit inequality

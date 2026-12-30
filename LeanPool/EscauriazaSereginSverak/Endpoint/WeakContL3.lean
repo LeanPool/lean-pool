@@ -272,7 +272,7 @@ private theorem weakContL3_smallBall_slice_bound
   have htT : t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0 := ⟨le_of_lt htI.1, le_of_lt htI.2⟩
   have hmem3 : MemLp (fun x : Vec3 => WithLp.toLp 2 (u (x, t))) 3
       (volume.restrict weakContL3SpatialBall) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_of_le_of_lt h3 hM
   refine ⟨htT, ?_, ?_⟩
   · rw [← Measure.restrict_restrict_of_subset hsmallballsub]
@@ -478,7 +478,7 @@ private theorem weakContL3_denseWeakRepresentative
         funext t
         exact htestval t m
       rw [heq]
-      exact (hell m).comp continuous_subtype_val
+      exact (hell m).comp continuous_subtypeVal
     exact (CKN.Leray.continuous_inner_of_dense_test_continuous v ψ hψdense C
       hCnonneg hvabs hdensecont) w
   exact ⟨v, hvbound, hvweak, htestval, hpairBound, hcontinuous⟩
@@ -625,7 +625,7 @@ private theorem weakContL3_sampledWeakRepresentative
       (hsample t n).2.1.2.2.1
     have hcut3 : MemLp (fun x : Vec3 => χ x •
         WithLp.toLp 2 (u (x, sample t n))) 3 μx := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt (hsample t n).2.1.2.2.1 hM
     have hψ₃₂ : MemLp (ψ m) (ENNReal.ofReal (3 / 2 : ℝ)) μx :=
       (hψsmooth m).2.continuous.memLp_of_hasCompactSupport (hψsmooth m).1
@@ -770,7 +770,7 @@ theorem weakContL3_l2Representative
       (h3t : eLpNorm (fun x : Vec3 => χ x • WithLp.toLp 2 (u (x, t))) 3 μx ≤ M) :
       MemLp (fun x : Vec3 => χ x • WithLp.toLp 2 (u (x, t))) 2 μx := by
     have h3mem : MemLp (fun x : Vec3 => χ x • WithLp.toLp 2 (u (x, t))) 3 μx := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
       exact lt_of_le_of_lt h3t hM
     exact h3mem.mono_exponent (by norm_num)
   let C : ℝ := B.toReal

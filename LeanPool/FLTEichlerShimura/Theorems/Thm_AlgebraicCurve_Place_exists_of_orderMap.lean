@@ -165,13 +165,13 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
   have hϖ0 : (ϖ : F) ≠ 0 := by
     simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hϖ.ne_zero
   have hϖtop : μ (ϖ : F) ≠ ⊤ := by rwa [ne_eq, h_top]
-  have hϖmem : 0 ≤ μ (ϖ : F) := (mem_iff _).mp ϖ.2
+  have hϖmem : 0 ≤ μ (ϖ : F) := (mem_iff _).mp ϖ.property
   have μ_unit : ∀ u : (P.toValuationSubring)ˣ, μ ((u : P.toValuationSubring) : F) = 0 := by
     intro u
     have h1 : 0 ≤ μ ((u : P.toValuationSubring) : F) :=
-      (mem_iff _).mp (u : P.toValuationSubring).2
+      (mem_iff _).mp (u : P.toValuationSubring).property
     have h2 : 0 ≤ μ (((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring) : F) :=
-      (mem_iff _).mp ((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring).2
+      (mem_iff _).mp ((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring).property
     have h3 : μ ((u : P.toValuationSubring) : F) +
         μ (((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring) : F) = 0 := by
       rw [← h_mul, ← Subring.coe_mul, Units.mul_inv, OneMemClass.coe_one, μ_one]

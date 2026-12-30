@@ -54,7 +54,7 @@ theorem finite_support (K : Set D.Space) (h : IsCompact K) :
       rintro _ ⟨z,_,rfl⟩
       exact z.property
     simpa only [Set.preimage_image_eq _ Subtype.val_injective] using
-      (closed _ sub).preimage (continuous_subtype_val : Continuous (Subtype.val : range x →
+      (closed _ sub).preimage (continuous_subtypeVal : Continuous (Subtype.val : range x →
         D.Space))
   have points := (h.of_isClosed_subset (closed _ Subset.rfl) (range_subset_iff.mpr hx)).finite disc
   have each (z : D.Space) (_ : z ∈ range x) : {i | z ∈ D.star i}.Finite := by

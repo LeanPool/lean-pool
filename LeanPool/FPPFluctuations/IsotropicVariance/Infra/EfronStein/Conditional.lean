@@ -240,7 +240,7 @@ theorem cond_infinitePi_pi (J : Finset I) {B : (i : I) → Set (X i)}
       · exact hB i h
       · exact MeasurableSet.univ
     · split_ifs with h
-      · exact ht i
+      · exact ht i h
       · exact MeasurableSet.univ
   rw [hset, Measure.infinitePi_pi μ hmt']
   have hfac : ∀ i ∈ s ∪ J, μ i (t' i) =
@@ -310,8 +310,8 @@ theorem labelVector_preimage_singleton (ℓ : (i : I) → X i → Λ i) (J : Fin
     simp [hi, labelVector]
   · intro h
     funext j
-    have := h j j.2
-    simpa [j.2, labelVector] using this
+    have := h j j.property
+    simpa [j.property, labelVector] using this
 
 /-- **Given the labels, the coordinates are independent**: the law of `x` conditioned on the
 labels `c` of the coordinates in `J` is the product of the laws of the coordinates conditioned on

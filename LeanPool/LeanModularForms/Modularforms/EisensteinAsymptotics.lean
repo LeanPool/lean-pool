@@ -84,7 +84,7 @@ lemma E₂_sub_one_isBigO_exp : (fun z : ℍ => E₂ z - 1) =O[atImInfty]
   set q : ℂ := cexp (2 * π * Complex.I * z)
   -- Rewrite sum in terms of q^n
   simp_rw [show ∀ n : ℕ, cexp (2 * π * Complex.I * n * z) = q ^ n by
-    intro n; rw [← Complex.exp_nat_mul]; congr 1; ac_rfl]
+    intro n; rw [← Complex.exp_natCast_mul]; congr 1; ac_rfl]
   -- Key bounds: ‖q‖ ≤ exp(-2π) < 1/2
   have hq_bound : ‖q‖ ≤ Real.exp (-2 * π) := norm_exp_two_pi_I_le_exp_neg_two_pi z hz
   have hexp_lt_half : Real.exp (-2 * π) < 1 / 2 := by
@@ -256,7 +256,7 @@ lemma qexp_deriv_bound_of_coeff_bound {a : ℕ+ → ℂ} {k : ℕ}
     (ha : ∀ n : ℕ+, ‖a n‖ ≤ (n : ℝ)^k) :
     ∀ K : Set ℂ, K ⊆ {w : ℂ | 0 < w.im} → IsCompact K →
       ∃ u : ℕ+ → ℝ, Summable u ∧ ∀ (n : ℕ+) (z : K),
-        ‖a n * (2 * π * I * ↑n) * cexp (2 * π * I * ↑n * z.1)‖ ≤ u n := by
+        ‖a n * (2 * π * I * ↑n) * cexp (2 * π * I * ↑n * z.val)‖ ≤ u n := by
   intro K hK_sub hK_compact
   by_cases hK_nonempty : K.Nonempty
   · obtain ⟨k_min, hk_min_mem, hk_min_le⟩ := hK_compact.exists_isMinOn hK_nonempty

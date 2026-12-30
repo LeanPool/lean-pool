@@ -104,11 +104,11 @@ private theorem residue_finrank_le_of_dominating_valuation
       Module.finrank K (IsLocalRing.ResidueField R) := by
   let V := dominatingValuationSubring (A := A) (L := E) m
   let eVR : V ≃+* R :=
-    { toFun := fun x => ⟨x.1, by rw [hspec]; exact x.2⟩
-      invFun := fun x => ⟨x.1, by
-        change x.1 ∈ dominatingValuationSubring m
+    { toFun := fun x => ⟨x.val, by rw [hspec]; exact x.property⟩
+      invFun := fun x => ⟨x.val, by
+        change x.val ∈ dominatingValuationSubring m
         rw [← hspec]
-        exact x.2⟩
+        exact x.property⟩
       left_inv := fun x => Subtype.ext rfl
       right_inv := fun x => Subtype.ext rfl
       map_add' := fun _ _ => rfl
@@ -141,7 +141,7 @@ private theorem residue_finrank_le_of_dominating_valuation
         rw [hψcoe]
         rw [← IsScalarTower.algebraMap_apply K A E]
         exact (hscalar c).symm }
-  have hker : m.asIdeal = RingHom.ker θ := by
+  have hker : m.asIdeal = RingHom.ker (θ : A →+* IsLocalRing.ResidueField R) := by
     ext a
     rw [RingHom.mem_ker]
     change a ∈ m.asIdeal ↔ IsLocalRing.residue R (ψ a) = 0
@@ -178,22 +178,22 @@ def squareExtensionPointEval
     PlaneCurveCoordinateRing f →ₐ[K] SquareExtension K p where
   toRingHom := Ideal.Quotient.lift (Ideal.span {f})
     (MvPolynomial.eval₂Hom
-      (algebraMap K (SquareExtension K p)) ![z.1.1, z.1.2]) (by
+      (algebraMap K (SquareExtension K p)) ![z.val.1, z.val.2]) (by
         intro g hg
         obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hg
         rw [map_mul]
         have hfzero : MvPolynomial.eval₂
-            (algebraMap K (SquareExtension K p)) ![z.1.1, z.1.2] f = 0 := by
+            (algebraMap K (SquareExtension K p)) ![z.val.1, z.val.2] f = 0 := by
           rw [MvPolynomial.eval₂_eq_eval_map]
-          exact z.2
+          exact z.property
         change MvPolynomial.eval₂
-            (algebraMap K (SquareExtension K p)) ![z.1.1, z.1.2] f *
+            (algebraMap K (SquareExtension K p)) ![z.val.1, z.val.2] f *
           MvPolynomial.eval₂
-            (algebraMap K (SquareExtension K p)) ![z.1.1, z.1.2] a = 0
+            (algebraMap K (SquareExtension K p)) ![z.val.1, z.val.2] a = 0
         rw [hfzero, zero_mul])
   commutes' c := by
     change MvPolynomial.eval₂
-      (algebraMap K (SquareExtension K p)) ![z.1.1, z.1.2]
+      (algebraMap K (SquareExtension K p)) ![z.val.1, z.val.2]
         (MvPolynomial.C c) = algebraMap K (SquareExtension K p) c
     simp
 
@@ -203,7 +203,7 @@ theorem squareExtensionPointEval_coordinate
     (f : MvPolynomial (Fin 2) K)
     (z : SquareExtensionAffinePoint K p f) (i : Fin 2) :
     squareExtensionPointEval K p f z (planeCurveCoordinate f i) =
-      ![z.1.1, z.1.2] i := by
+      ![z.val.1, z.val.2] i := by
   simp [squareExtensionPointEval, planeCurveCoordinate,
     planeCurveQuotientMap]
 
@@ -219,7 +219,7 @@ def squareExtensionPointMaximalIdeal
   let : Finite R := inferInstance
   let : IsDomain R := inferInstance
   let : Field R := IsField.toField (Finite.isField_of_domain R)
-  refine ⟨RingHom.ker φ, ?_⟩
+  refine ⟨RingHom.ker (φ : PlaneCurveCoordinateRing f →+* SquareExtension K p), ?_⟩
   rw [← AlgHom.ker_rangeRestrict φ]
   exact RingHom.ker_isMaximal_of_surjective φ.rangeRestrict.toRingHom
     φ.rangeRestrict_surjective
@@ -230,7 +230,8 @@ theorem squareExtensionPointMaximalIdeal_asIdeal
     (f : MvPolynomial (Fin 2) K)
     (z : SquareExtensionAffinePoint K p f) :
     (squareExtensionPointMaximalIdeal K p f z).asIdeal =
-      RingHom.ker (squareExtensionPointEval K p f z) := by
+      RingHom.ker (squareExtensionPointEval K p f z :
+        PlaneCurveCoordinateRing f →+* SquareExtension K p) := by
   simp [squareExtensionPointMaximalIdeal]
 
 /-- Closed affine centres arising from quadratic-extension points. -/
@@ -281,14 +282,15 @@ def squareExtensionFiberResidueAlgHom
     (f : MvPolynomial (Fin 2) K)
     (m : SquareExtensionClosedPoint K p f)
     (z : SquareExtensionClosedPointFiber K p f m) :
-    m.1.asIdeal.ResidueField →ₐ[K] SquareExtension K p := by
-  let φ := squareExtensionPointEval K p f z.1
-  have hm : squareExtensionPointMaximalIdeal K p f z.1 = m.1 :=
-    congrArg Subtype.val z.2
-  have hker : m.1.asIdeal = RingHom.ker φ := by
+    m.val.asIdeal.ResidueField →ₐ[K] SquareExtension K p := by
+  let φ := squareExtensionPointEval K p f z.val
+  have hm : squareExtensionPointMaximalIdeal K p f z.val = m.val :=
+    congrArg Subtype.val z.property
+  have hker : m.val.asIdeal =
+      RingHom.ker (φ : PlaneCurveCoordinateRing f →+* SquareExtension K p) := by
     rw [← hm]
-    exact squareExtensionPointMaximalIdeal_asIdeal K p f z.1
-  apply Ideal.ResidueField.liftₐ m.1.asIdeal φ hker.le
+    exact squareExtensionPointMaximalIdeal_asIdeal K p f z.val
+  apply Ideal.ResidueField.liftₐ m.val.asIdeal φ hker.le
   intro a ha
   change IsUnit (φ a)
   rw [isUnit_iff_ne_zero]
@@ -308,11 +310,11 @@ theorem squareExtensionFiberResidueAlgHom_injective
   apply Subtype.ext
   apply Prod.ext
   · have h := DFunLike.congr_fun hzw
-      (algebraMap (PlaneCurveCoordinateRing f) m.1.asIdeal.ResidueField
+      (algebraMap (PlaneCurveCoordinateRing f) m.val.asIdeal.ResidueField
         (planeCurveCoordinate f 0))
     simpa [squareExtensionFiberResidueAlgHom] using h
   · have h := DFunLike.congr_fun hzw
-      (algebraMap (PlaneCurveCoordinateRing f) m.1.asIdeal.ResidueField
+      (algebraMap (PlaneCurveCoordinateRing f) m.val.asIdeal.ResidueField
         (planeCurveCoordinate f 1))
     simpa [squareExtensionFiberResidueAlgHom] using h
 
@@ -323,15 +325,15 @@ theorem squareExtensionClosedPointFiber_card_le_residueDegree
     (f : MvPolynomial (Fin 2) K)
     (m : SquareExtensionClosedPoint K p f) :
     Fintype.card (SquareExtensionClosedPointFiber K p f m) ≤
-      Module.finrank K m.1.asIdeal.ResidueField := by
-  obtain ⟨z, hz⟩ := m.2
+      Module.finrank K m.val.asIdeal.ResidueField := by
+  obtain ⟨z, hz⟩ := m.property
   let zf : SquareExtensionClosedPointFiber K p f m :=
     ⟨z, Subtype.ext hz⟩
   let ι := squareExtensionFiberResidueAlgHom K p f m zf
-  let : Finite m.1.asIdeal.ResidueField :=
+  let : Finite m.val.asIdeal.ResidueField :=
     Finite.of_injective ι ι.injective
-  let : Fintype m.1.asIdeal.ResidueField := Fintype.ofFinite _
-  let : Module.Finite K m.1.asIdeal.ResidueField :=
+  let : Fintype m.val.asIdeal.ResidueField := Fintype.ofFinite _
+  let : Module.Finite K m.val.asIdeal.ResidueField :=
     Module.Finite.of_fg_top (by
       rw [Submodule.fg_def]
       exact ⟨Set.univ, Set.finite_univ, by simp⟩)
@@ -341,11 +343,11 @@ theorem squareExtensionClosedPointFiber_card_le_residueDegree
         Nat.card (SquareExtensionClosedPointFiber K p f m) :=
       Fintype.card_eq_nat_card
     _ ≤ Nat.card
-        (m.1.asIdeal.ResidueField →ₐ[K] SquareExtension K p) :=
+        (m.val.asIdeal.ResidueField →ₐ[K] SquareExtension K p) :=
       Nat.card_le_card_of_injective Φ
         (squareExtensionFiberResidueAlgHom_injective K p f m)
-    _ ≤ Module.finrank K m.1.asIdeal.ResidueField :=
-      card_algHom_le_finrank K m.1.asIdeal.ResidueField
+    _ ≤ Module.finrank K m.val.asIdeal.ResidueField :=
+      card_algHom_le_finrank K m.val.asIdeal.ResidueField
         (SquareExtension K p)
 
 omit [DecidableEq K] in
@@ -353,12 +355,12 @@ omit [DecidableEq K] in
 theorem squareExtensionClosedPoint_residueDegree_le_two
     (f : MvPolynomial (Fin 2) K)
     (m : SquareExtensionClosedPoint K p f) :
-    Module.finrank K m.1.asIdeal.ResidueField ≤ 2 := by
-  obtain ⟨z, hz⟩ := m.2
+    Module.finrank K m.val.asIdeal.ResidueField ≤ 2 := by
+  obtain ⟨z, hz⟩ := m.property
   let zf : SquareExtensionClosedPointFiber K p f m :=
     ⟨z, Subtype.ext hz⟩
   let ι := squareExtensionFiberResidueAlgHom K p f m zf
-  have hdvd : Module.finrank K m.1.asIdeal.ResidueField ∣
+  have hdvd : Module.finrank K m.val.asIdeal.ResidueField ∣
       Module.finrank K (SquareExtension K p) :=
     FiniteField.nonempty_algHom_iff_finrank_dvd.mp ⟨ι⟩
   rw [FiniteField.finrank_extension K p 2] at hdvd
@@ -498,7 +500,7 @@ theorem exists_squareExtensionClosedPoint_exhaustiveFinitePlace
         (integralClosure (Polynomial K) (PlaneCurveFunctionField f)),
       IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime
           (PlaneCurveFunctionField f) q =
-        dominatingValuationSubring m.1 := by
+        dominatingValuationSubring m.val := by
   intro inst hx alg poly tower finite separable dedekind fraction
   let A := PlaneCurveCoordinateRing f
   let E := PlaneCurveFunctionField f
@@ -506,13 +508,13 @@ theorem exists_squareExtensionClosedPoint_exhaustiveFinitePlace
   let hbase : ∀ P : Polynomial K,
       algebraMap (Polynomial K) E P ∈ (algebraMap A E).range :=
     polynomial_algebraMap_mem_planeCurveCoordinateRing_range hf hpartialSecond
-  let V := dominatingValuationSubring (A := A) (L := E) m.1
+  let V := dominatingValuationSubring (A := A) (L := E) m.val
   let r : A := planeCurveCoordinate f 0 ^ (Nat.card K) ^ 2 -
     planeCurveCoordinate f 0
   let P : Polynomial K := Polynomial.X ^ (Nat.card K) ^ 2 - Polynomial.X
-  obtain ⟨z, hz⟩ := m.2
-  have hm : squareExtensionPointMaximalIdeal K p f z = m.1 := hz
-  have hr : r ∈ m.1.asIdeal := by
+  obtain ⟨z, hz⟩ := m.property
+  have hm : squareExtensionPointMaximalIdeal K p f z = m.val := hz
+  have hr : r ∈ m.val.asIdeal := by
     rw [← hm]
     exact squareExtensionFrobeniusElement_mem_pointMaximalIdeal K p f z
   have hP0 : P ≠ 0 := by
@@ -536,7 +538,7 @@ theorem exists_squareExtensionClosedPoint_exhaustiveFinitePlace
     rfl
   have hinj : Function.Injective (algebraMap (Polynomial K) E) :=
     (algebraMap (RatFunc K) E).injective.comp (RatFunc.algebraMap_injective K)
-  exact exists_dominatingPlace_of_base_element m.1 hbase hinj P hP0 r hr
+  exact exists_dominatingPlace_of_base_element m.val hbase hinj P hP0 r hr
     (hPMap.trans hrMap.symm)
 
 /-- The selected exhaustive finite place above a quadratic-extension closed
@@ -592,7 +594,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_spec
         (PlaneCurveFunctionField f)
         (squareExtensionClosedPointExhaustiveFinitePlace
           K p hf hpartialSecond m) =
-      dominatingValuationSubring m.1 := by
+      dominatingValuationSubring m.val := by
   exact Classical.choose_spec
     (exists_squareExtensionClosedPoint_exhaustiveFinitePlace
       K p hf hpartialSecond m)
@@ -648,7 +650,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_injective
     (A := PlaneCurveCoordinateRing f)
     (L := PlaneCurveFunctionField f)
   calc
-    dominatingValuationSubring m.1 =
+    dominatingValuationSubring m.val =
         IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime
           (PlaneCurveFunctionField f)
           (squareExtensionClosedPointExhaustiveFinitePlace
@@ -659,7 +661,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_injective
           (PlaneCurveFunctionField f)
           (squareExtensionClosedPointExhaustiveFinitePlace
             K p hf hpartialSecond n) := by rw [hmn]
-    _ = dominatingValuationSubring n.1 :=
+    _ = dominatingValuationSubring n.val :=
       squareExtensionClosedPointExhaustiveFinitePlace_spec
         K p hf hpartialSecond n
 
@@ -687,7 +689,7 @@ theorem squareExtensionClosedPoint_residueDegree_le_placeDegree
     let : Algebra.IsSeparable (RatFunc K) (PlaneCurveFunctionField f) :=
       separable_planeCurveFunctionField_over_ratFunc hf hpartialSecond
     let : DecidableEq (RatFunc K) := Classical.decEq _
-    Module.finrank K m.1.asIdeal.ResidueField ≤
+    Module.finrank K m.val.asIdeal.ResidueField ≤
       finiteExtensionPlaceDegree K (PlaneCurveFunctionField f)
         (.inl (squareExtensionClosedPointExhaustiveFinitePlace
           K p hf hpartialSecond m)) := by
@@ -704,7 +706,7 @@ theorem squareExtensionClosedPoint_residueDegree_le_placeDegree
         (ratFuncSpecialization_comp_polynomial_algebraMap
           (planeCurveFunction f 0) hx)
       simpa [E, planeCurveFirstCoordinateRatFuncAlgebra] using h.symm)
-  exact residue_finrank_le_finitePlace_degree K E (PlaneCurveCoordinateRing f) m.1 q
+  exact residue_finrank_le_finitePlace_degree K E (PlaneCurveCoordinateRing f) m.val q
     (squareExtensionClosedPointExhaustiveFinitePlace_spec K p hf hpartialSecond m)
 
 /-- Quadratic-extension affine points are bounded by the sum of the degrees

@@ -50,7 +50,7 @@ lemma chartImage_subtype (x : s) : chartImage x = chartImageOn x.val s := by
   apply Set.ext; intro
   constructor
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨y.val, ⟨mem_chartSource_subtype.mp hy, y.2⟩, rfl⟩
+    exact ⟨y.val, ⟨mem_chartSource_subtype.mp hy, y.property⟩, rfl⟩
   · rintro ⟨y, ⟨hy, hys⟩, rfl⟩
     exact ⟨⟨y,hys⟩, mem_chartSource_subtype.mpr hy, rfl⟩
 
@@ -73,7 +73,7 @@ lemma coord_leafImage_subtype (x y : s) :
   apply Set.ext; intro
   constructor
   · rintro ⟨z, ⟨hz,h⟩, rfl⟩
-    exact ⟨z.val, ⟨⟨mem_chartSource_subtype.mp hz,h⟩, z.2⟩, rfl⟩
+    exact ⟨z.val, ⟨⟨mem_chartSource_subtype.mp hz,h⟩, z.property⟩, rfl⟩
   · rintro ⟨z, ⟨⟨hz,h⟩, hzs⟩, rfl⟩
     exact ⟨⟨z,hzs⟩, ⟨mem_chartSource_subtype.mpr hz, h⟩, rfl⟩
 
@@ -96,7 +96,7 @@ lemma inside_subtype_iff [Unparameterized X] {x : s} : Inside x ↔ Inside x.val
   inside_subtype.trans insideWithin_iff_plain
 
 lemma inside_subtype_iff_of_open (hs : IsOpen s) {x : s} : Inside x ↔ Inside x.val :=
-  inside_subtype.trans ⟨InsideWithin.inside, fun h => h.within (hs.mem_nhds x.2)⟩
+  inside_subtype.trans ⟨InsideWithin.inside, fun h => h.within (hs.mem_nhds x.property)⟩
 
 lemma full_subtype_open [Boundaryless X] (hs : IsOpen s) : Boundaryless s :=
   ⟨fun x => (inside_subtype_iff_of_open hs).mpr (Boundaryless.inside x.val)⟩
@@ -148,7 +148,7 @@ lemma diffWithin_restrict (f : X → Y) (t : Set s) (x : s) :
       (inverseCoord_subtype (leafTargetOn_subset _ _ hz))
   · exact congrArg (coord (f x.val) ∘ f) <| inverseCoord_subtype <| by
       rw [leafTarget_subtype]
-      exact mem_leafTargetOn x.2
+      exact mem_leafTargetOn x.property
 
 lemma diff_restrict (f : X → Y) (x : s) :
     diff (s.domRestrict f) x = diffWithin f s x.val := by
@@ -187,7 +187,7 @@ private lemma reg_subtype_aux [RegularModel X n]
   have := reg_zero X n
   constructor
   · exact fun _ => mem_chartSource_subtype.mpr (mem_chartSource _)
-  · intro x; rw [chartSource_subtype]; exact (isOpen_chartSource _).preimage continuous_subtype_val
+  · intro x; rw [chartSource_subtype]; exact (isOpen_chartSource _).preimage continuous_subtypeVal
   · intro x y hy
     apply Subtype.ext
     rw [chartInverse_subtype (show fullChart x y ∈ chartImage x from ⟨y,hy,rfl⟩)]

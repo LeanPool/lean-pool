@@ -66,7 +66,7 @@ theorem norm_one_sub_q_pow (n : ℕ) :
     ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
   have hpow : (-Real.exp (-(√3 * Real.pi))) ^ (n + 1) =
       (-1) ^ (n + 1) * Real.exp (-(((n + 1 : ℕ) : ℝ) * (√3 * Real.pi))) := by
-    rw [neg_pow, ← Real.exp_nat_mul]
+    rw [neg_pow, ← Real.exp_natCast_mul]
     ring_nf
   rw [hpow]
   refine abs_of_nonneg ?_

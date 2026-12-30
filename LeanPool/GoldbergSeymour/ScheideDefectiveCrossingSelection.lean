@@ -46,13 +46,13 @@ private theorem ScheideDefectiveCrossingSelection_hg3_279.{u_1, u_2} :
     ∃ w3 ∉ X, G.ends g3 = s(z3, w3) := by
   classical
   intro V E _ _ _ _ G k e0 phi T C D d i X U Z hu_unique a b c ha hb hc hab hac hbc split_edge
-  have finish : ∀ e, e ∈ BoundaryColorEdges G phi X d.1 → e ≠ D.f0 d →
+  have finish : ∀ e, e ∈ BoundaryColorEdges G phi X d.val → e ≠ D.f0 d →
       (∃ z ∈ Z, ∃ w ∉ X, G.ends e = s(z,w)) →
-      ∃ g3, g3 ∈ BoundaryColorEdges G phi X d.1 ∧ g3 ≠ D.f0 d ∧
+      ∃ g3, g3 ∈ BoundaryColorEdges G phi X d.val ∧ g3 ≠ D.f0 d ∧
         ∃ z ∈ Z, ∃ w ∉ X, G.ends g3 = s(z,w) := by
     intro e he hne hext
     exact ⟨e, he, hne, hext⟩
-  have choose : ∀ e, e ∈ BoundaryColorEdges G phi X d.1 →
+  have choose : ∀ e, e ∈ BoundaryColorEdges G phi X d.val →
       e = D.f0 d ∨
         (∃ z ∈ Z, ∃ w ∉ X, G.ends e = s(z,w)) ∨
         ∃ a ∈ U, Incident G a e := split_edge
@@ -362,7 +362,7 @@ theorem ScheideDefectiveCrossingSelection {V E : Type*}
     (C : ScheideReducedConfiguration G k e0 phi T)
     (D : ScheideDefectiveSetup G k e0 phi T C)
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
-    (g1 : E) (hg1 : phi g1 = some d.1)
+    (g1 : E) (hg1 : phi g1 = some d.val)
     (x : V) (hx : x ∈ ({C.blockVertex (D.gammaIndex d) 0,
       C.blockVertex (D.gammaIndex d) 1} : Finset V))
     (hxg1 : Incident G x g1)
@@ -379,10 +379,10 @@ theorem ScheideDefectiveCrossingSelection {V E : Type*}
       u1 ≠ u2 ∧ u1 ∈ U ∧ u2 ∈ U ∧ u1 ∈ X ∧ u2 ∈ X ∧
       D.v0 d ∈ Z ∧
       C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩ ∈ Z ∧
-      D.alpha0 ≠ C.gamma i ∧ D.alpha0 ≠ d.1 ∧ C.gamma i ≠ d.1 ∧
+      D.alpha0 ≠ C.gamma i ∧ D.alpha0 ≠ d.val ∧ C.gamma i ≠ d.val ∧
       G.ends g1 = s(u1, z1) ∧
       phi g2 = some D.alpha0 ∧ G.ends g2 = s(u1, u2) ∧
-      g3 ∈ BoundaryColorEdges G phi X d.1 ∧ g3 ≠ D.f0 d ∧
+      g3 ∈ BoundaryColorEdges G phi X d.val ∧ g3 ≠ D.f0 d ∧
       z3 ∈ Z ∧ w3 ∉ X ∧ G.ends g3 = s(z3, w3) ∧
       g1 ≠ g2 ∧ g1 ≠ g3 ∧ g2 ≠ g3 := by
   classical
@@ -474,47 +474,47 @@ theorem ScheideDefectiveCrossingSelection {V E : Type*}
     halpha_gamma ⟨_, hy0Z, D.alpha0_missing_at_y0⟩
   rcases hg2 with ⟨g2, hg2color, hg2ends⟩
   have hfacts := ScheideGlobalMaximumBoundaryFacts G k e0 phi T C.globally_maximum
-  have hBcard : 3 ≤ (BoundaryColorEdges G phi X d.1).card := by
-    simpa [X] using (hfacts.2.2 d.1 d.2).2
-  have hdnot : ∀ v, v ∈ X → d.1 ∉ MissingColors G phi v := by
+  have hBcard : 3 ≤ (BoundaryColorEdges G phi X d.val).card := by
+    simpa [X] using (hfacts.2.2 d.val d.property).2
+  have hdnot : ∀ v, v ∈ X → d.val ∉ MissingColors G phi v := by
     intro v hv hm
-    obtain ⟨b, hb⟩ := Finset.card_pos.mp (by omega : 0 < (BoundaryColorEdges G phi X d.1).card)
+    obtain ⟨b, hb⟩ := Finset.card_pos.mp (by omega : 0 < (BoundaryColorEdges G phi X d.val).card)
     have hbc := Finset.mem_filter.mp hb
     exact hclosed hbc.1 hv hbc.2 hm
-  have hgammadelta : C.gamma i ≠ d.1 := by
+  have hgammadelta : C.gamma i ≠ d.val := by
     intro h
     exact hdnot (D.v0 d) hv0X (h ▸ hv0gamma)
-  have halphadelta : D.alpha0 ≠ d.1 := by
+  have halphadelta : D.alpha0 ≠ d.val := by
     intro h
     exact hdnot _ hy0X (h ▸ D.alpha0_missing_at_y0)
-  have hbad : g1 ∉ BoundaryColorEdges G phi X d.1 := by
+  have hbad : g1 ∉ BoundaryColorEdges G phi X d.val := by
     exact @helper_hbad_291 (@V) (@E) inferInstance inferInstance inferInstance inferInstance (@G)
         (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@g1) (@x) (@hx) (@hxg1) (@z1) (@hz1) (@hz1g1)
         (@hxX) (@hg1ends) (@u2) (@hpair) (@hu1U) (@hu12)
-  have hparts : ∀ e, e ∈ BoundaryColorEdges G phi X d.1 →
+  have hparts : ∀ e, e ∈ BoundaryColorEdges G phi X d.val →
       ∃ a ∈ X, ∃ b ∉ X, G.ends e = s(a,b) := by
     intro e he
     have hb := (Finset.mem_filter.mp he).1
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and] at hb
     exact hb
-  have hu_endpoint : ∀ e, e ∈ BoundaryColorEdges G phi X d.1 →
+  have hu_endpoint : ∀ e, e ∈ BoundaryColorEdges G phi X d.val →
       ∀ a, a ∈ U → Incident G a e → a ≠ x := by
     exact @helper_hu_endpoint_309 (@V) (@E) inferInstance inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@g1) (@hg1) (@x) (@hxg1)
         (@hproper) (@hbad)
-  have hu_unique : ∀ e f, e ∈ BoundaryColorEdges G phi X d.1 →
-      f ∈ BoundaryColorEdges G phi X d.1 → e ≠ f →
+  have hu_unique : ∀ e f, e ∈ BoundaryColorEdges G phi X d.val →
+      f ∈ BoundaryColorEdges G phi X d.val → e ≠ f →
       ¬ ((∃ a ∈ U, Incident G a e) ∧ (∃ a ∈ U, Incident G a f)) := by
     exact @helper_hu_unique_320 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@x) (@hproper) (@u2) (@hpair) (@hu_endpoint)
   obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ :=
     Finset.two_lt_card_iff.mp (lt_of_lt_of_le (by omega) hBcard)
-  have split_edge : ∀ e, e ∈ BoundaryColorEdges G phi X d.1 →
+  have split_edge : ∀ e, e ∈ BoundaryColorEdges G phi X d.val →
       e = D.f0 d ∨ (∃ z ∈ Z, ∃ w ∉ X, G.ends e = s(z,w)) ∨
         ∃ a ∈ U, Incident G a e := by
     exact @helper_split_edge_339 (@V) (@E) inferInstance inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@hparts)
-  have hg3 : ∃ g3, g3 ∈ BoundaryColorEdges G phi X d.1 ∧ g3 ≠ D.f0 d ∧
+  have hg3 : ∃ g3, g3 ∈ BoundaryColorEdges G phi X d.val ∧ g3 ≠ D.f0 d ∧
       ∃ z3 ∈ Z, ∃ w3 ∉ X, G.ends g3 = s(z3,w3) := by
     exact @ScheideDefectiveCrossingSelection_hg3_279 V E inferInstance inferInstance
         inferInstance inferInstance G k e0 phi T C D d hu_unique a b c ha hb hc hab hac hbc

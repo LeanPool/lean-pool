@@ -50,7 +50,7 @@ theorem degreeOf_divMonomial_le (f : MvPolynomial (Fin m) F)
   have he' : s + e ∈ f.support := by
     simpa only [mem_support_iff, coeff_divMonomial] using he
   have h := degreeOf_le_iff.mp (le_refl (f.degreeOf j)) _ he'
-  simp only [Finsupp.add_apply] at h
+  simp only [add_apply] at h
   omega
 
 theorem degreeOf_modMonomial_le (f : MvPolynomial (Fin m) F)

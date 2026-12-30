@@ -65,21 +65,21 @@ instance (E : Multiset (ℕ × Fin N × Fin N)) (κ : Fin N → Wick.VertexKind)
 variable {C : Contraction nf nA κ}
 
 theorem exists_of_psiCoeff_ne_zero {c : Line C → ℤ} {s : Wick.FermionVertex κ}
-    (h : psiCoeff c s ≠ 0) : ∃ f : FermionLine C, f.1 = s ∧ c (.inl f) ≠ 0 := by
+    (h : psiCoeff c s ≠ 0) : ∃ f : FermionLine C, f.val = s ∧ c (.inl f) ≠ 0 := by
   unfold psiCoeff at h
   split at h
   · exact absurd rfl h
   · exact ⟨_, rfl, h⟩
 
 theorem exists_of_slotCoeff_ne_zero {c : Line C → ℤ} {a : Wick.PhotonSlot κ}
-    (h : slotCoeff c a ≠ 0) : ∃ g : PhotonLine C, (g.head = a ∨ g.1 = a) ∧ c (.inr g) ≠ 0 := by
+    (h : slotCoeff c a ≠ 0) : ∃ g : PhotonLine C, (g.head = a ∨ g.val = a) ∧ c (.inr g) ≠ 0 := by
   by_contra hne
   push Not at hne
   refine h (Finset.sum_eq_zero fun g _ => ?_)
   by_cases hg : c (.inr g) = 0
   · simp [hg]
   · have h1 : g.head ≠ a := fun h' => hg (hne g (Or.inl h'))
-    have h2 : g.1 ≠ a := fun h' => hg (hne g (Or.inr h'))
+    have h2 : g.val ≠ a := fun h' => hg (hne g (Or.inr h'))
     simp [h1, h2]
 
 theorem vDeg_le_vDegE (t : Fin N) :
@@ -144,7 +144,7 @@ open scoped Classical in
 at the open-line counterterm parameters (any vertex kinds). -/
 theorem regulatedAmplitude_zero_eq_openCt (P : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) (C : Contraction 1 nA κ)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0))
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0))
     (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4) :
     regulatedAmplitude P Φ D C 0 pIn kIn k αOut βIn μ =
@@ -169,7 +169,7 @@ theorem lineMomentum₂_eq_oneMom (C : Contraction nf nA κ) (pOut pIn : Fin nf 
 /-- **(X₀) for a one-loop open-line contraction passing `OneCrit`**, at the zero grading. -/
 theorem jointEnergyFirstIntegrable_openCt (P : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) (hε : 0 < P.ε) (C : Contraction 1 1 κ)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hL : loopCount C = 1)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hL : loopCount C = 1)
     (hcrit : OneCrit (lineData C) κ) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ)
     (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C)

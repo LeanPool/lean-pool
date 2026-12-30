@@ -65,7 +65,7 @@ theorem remove_disc_homeo {M : Type} [TopologicalSpace M] (hS : IsSurface S)
     rw [← image_bd_homeomorph β]
     exact β.injective.mem_set_image.symm
   rw [h1, hb']
-  change h y.1 ∈ bd M ∪ discBd (h '' E) ↔ y.1 ∈ bd S ∪ discBd E
+  change h y.val ∈ bd M ∪ discBd (h '' E) ↔ y.val ∈ bd S ∪ discBd E
   rw [hbd', ← image_bd_homeomorph h, mem_union, mem_union, hmem, hmem]
 
 /-- Removing the inside of a closed disc off the boundary keeps a surface connected. -/
@@ -93,9 +93,9 @@ theorem connectedSpace_remove (hS : IsSurface S) [ConnectedSpace S] {E : Set S}
       constructor
       · rintro ⟨y, hy, rfl⟩
         refine ⟨hy, fun hyE => ?_⟩
-        by_cases hb : y.1 ∈ discBd E
+        by_cases hb : y.val ∈ discBd E
         · exact disjoint_left.mp hd hy hb
-        · exact y.2 ⟨hyE, hb⟩
+        · exact y.property ⟨hyE, hb⟩
       · rintro ⟨hx, hxE⟩
         exact ⟨⟨x, fun hi => hxE hi.1⟩, hx, rfl⟩
     have ho : IsOpen (O ∩ Eᶜ) := hO'.inter hE.isCompact.isClosed.isOpen_compl
@@ -104,7 +104,7 @@ theorem connectedSpace_remove (hS : IsSurface S) [ConnectedSpace S] {E : Set S}
     rcases isClopen_iff.mp hcl' with h | h
     · rw [eq_empty_iff_forall_notMem]
       intro y hy
-      have : y.1 ∈ O ∩ Eᶜ := heq ▸ mem_image_of_mem _ hy
+      have : y.val ∈ O ∩ Eᶜ := heq ▸ mem_image_of_mem _ hy
       rw [h] at this
       exact this
     · have : x₀ ∈ O ∩ Eᶜ := h ▸ mem_univ _
@@ -162,22 +162,22 @@ theorem exists_cut [T1Space S] (hS : IsSurface S) {a b c : ℕ} (hm : Nonempty
   have : CompactSpace ↥(discInt E)ᶜ := hYs.1
   have : T2Space ↥(discInt E)ᶜ := hYs.2.1
   have hYc := connectedSpace_remove hS hs.disc hcl
-  let φ : ↥(discInt E)ᶜ → S := fun y => κ (1, y.1)
-  have hφc : Continuous φ := hs.cont.comp (continuous_const.prodMk continuous_subtype_val)
+  let φ : ↥(discInt E)ᶜ → S := fun y => κ (1, y.val)
+  have hφc : Continuous φ := hs.cont.comp (continuous_const.prodMk continuous_subtypeVal)
   have hφs : Function.Surjective φ := fun y => by
     obtain ⟨x, hx, he'⟩ := hs.onto y
     exact ⟨⟨x, hx⟩, he'⟩
-  have hpre : ∀ y, φ y ∈ closure e ↔ y.1 ∈ discBd E := fun y => by
+  have hpre : ∀ y, φ y ∈ closure e ↔ y.val ∈ discBd E := fun y => by
     constructor
     · intro hy
-      have h1 : y.1 ∈ E := by
+      have h1 : y.val ∈ E := by
         by_contra hn
         exact hs.off _ hn hy
       by_contra hn
-      exact y.2 ⟨h1, hn⟩
+      exact y.property ⟨h1, hn⟩
     · exact hs.fold _
   have hinj : ∀ x y, φ x = φ y → x = y ∨ φ x ∈ e := fun x y he' => by
-    rcases hs.inj x.1 y.1 x.2 y.2 he' with h1 | ⟨h1, -, h2, h3⟩
+    rcases hs.inj x.val y.val x.property y.property he' with h1 | ⟨h1, -, h2, h3⟩
     · exact .inl (Subtype.ext h1)
     · refine .inr (by_contra fun hn => ?_)
       rcases hmemV _ ((hpre x).mpr h1) hn with h4 | h4
@@ -217,16 +217,16 @@ theorem exists_cut [T1Space S] (hS : IsSurface S) {a b c : ℕ} (hm : Nonempty
       by_contra hyN
       have h1 := connectedComponentIn_subset _ _ hy
       rw [hbdY] at h1
-      have hyb : y.1 ∈ bd S := h1.resolve_right hyN
+      have hyb : y.val ∈ bd S := h1.resolve_right hyN
       have hP : IsClosed (Subtype.val ⁻¹' bd S : Set ↥(discInt E)ᶜ) :=
-        (isClosed_bd S).preimage continuous_subtype_val
+        (isClosed_bd S).preimage continuous_subtypeVal
       have hQ : IsClosed (Subtype.val ⁻¹' discBd E : Set ↥(discInt E)ᶜ) :=
-        hs.disc.isOArc_discBd.isCompact.isClosed.preimage continuous_subtype_val
+        hs.disc.isOArc_discBd.isCompact.isClosed.preimage continuous_subtypeVal
       obtain ⟨z, -, hz1, hz2⟩ := isPreconnected_closed_iff.mp hconn' _ _ hP hQ (fun z hz => by
         have h2 := connectedComponentIn_subset _ _ hz
         rw [hbdY] at h2
         exact h2) ⟨y, hy, hyb⟩ ⟨_, mem_connectedComponentIn hnb, hx₀⟩
-      have h3 : z.1 ∈ E ∩ bd S := ⟨Surface.discBd_subset _ hz2, hz1⟩
+      have h3 : z.val ∈ E ∩ bd S := ⟨Surface.discBd_subset _ hz2, hz1⟩
       rw [hs.off_bd] at h3
       exact h3
     · refine hNcp.subset_connectedComponentIn hx₀ fun y hy => ?_
@@ -277,16 +277,16 @@ theorem exists_cut [T1Space S] (hS : IsSurface S) {a b c : ℕ} (hm : Nonempty
     rw [hU₁]
   · change φ ⁻¹' (G.deleteEdge e).V = φ ⁻¹' G.V
     rw [hV₁]
-  · exact ⟨Subtype.val, E, fun q => κ (q.1, q.2.1), hcap', hs.cont.comp (continuous_fst.prodMk
-      (continuous_subtype_val.comp continuous_snd)),
-      fun y => hs.c0 y.1, fun y => rfl⟩
+  · exact ⟨Subtype.val, E, fun q => κ (q.1, q.2.val), hcap', hs.cont.comp (continuous_fst.prodMk
+      (continuous_subtypeVal.comp continuous_snd)),
+      fun y => hs.c0 y.val, fun y => rfl⟩
   · intro x
     refine (Set.Finite.preimage Subtype.val_injective.injOn (hs.fiber x)).subset ?_
     intro y hy
-    exact ⟨y.2, hy⟩
+    exact ⟨y.property, hy⟩
   · intro x
     obtain ⟨a, b, hab⟩ := hs.pair x
-    refine (ncard_le_ncard_of_injOn Subtype.val (fun y hy => hab ⟨y.2, hy⟩)
+    refine (ncard_le_ncard_of_injOn Subtype.val (fun y hy => hab ⟨y.property, hy⟩)
       Subtype.val_injective.injOn (toFinite _)).trans ?_
     exact (ncard_insert_le a {b}).trans (by rw [ncard_singleton])
   · intro x hx
@@ -303,7 +303,8 @@ theorem exists_cut [T1Space S] (hS : IsSurface S) {a b c : ℕ} (hm : Nonempty
       · exact h1
       · exact h2
     have hfin : (φ ⁻¹' {x}).Finite :=
-      (Set.Finite.preimage Subtype.val_injective.injOn (hs.fiber x)).subset fun z hz => ⟨z.2, hz⟩
+      (Set.Finite.preimage Subtype.val_injective.injOn (hs.fiber x)).subset fun z hz => ⟨z.property,
+          hz⟩
     refine le_trans (le_of_eq ?_) (ncard_le_ncard hsub hfin)
     rw [ncard_pair fun h => hne (congrArg Subtype.val h)]
 

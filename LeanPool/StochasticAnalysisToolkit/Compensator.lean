@@ -9,7 +9,7 @@ public import LeanPool.StochasticAnalysisToolkit.DoleansMeasure
 public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
 public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
 import LeanPool.KLS.BrownianMotion.Auxiliary.StoppedProcess
-import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
+import TauCeti.Probability.Process.Stopping
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.Probability.Martingale.ContinuousStopping
 import TauCeti.Probability.Process.Predictable.Basic
@@ -138,7 +138,7 @@ theorem IsUniformlyIntegrableMartingale.stoppedProcess [IsFiniteMeasure P] {X : 
     IsUniformlyIntegrableMartingale (MeasureTheory.stoppedProcess X τ) ℱ P where
   martingale := hX.martingale.stoppedProcess_of_ae_isRightContinuous hX.isStronglyProgressive
     (ae_of_all _ fun ω ↦ (hX.isCadlag ω).isRightContinuous) hτ
-  isCadlag ω := (hX.isCadlag ω).stoppedProcess τ
+  isCadlag ω := (hX.isCadlag ω).stoppedProcess
   uniformIntegrable :=
     (hX.uniformIntegrable_stoppedValueTerminal.comp fun t : ℝ≥0 ↦
       (⟨fun ω ↦ min (t : WithTop ℝ≥0) (τ ω), (isStoppingTime_const ℱ t).min hτ⟩ :
@@ -330,7 +330,7 @@ theorem IsIntegrableIncreasingProcess.isUniformlyIntegrableMartingale_sub
   refine isUniformlyIntegrableMartingale_of_integral_stoppedValueTerminal (ξ := ξA - ξB)
     (hA.stronglyAdapted.sub hB.stronglyAdapted) (fun ω ↦ (hA.isCadlag ω).sub (hB.isCadlag ω))
     (fun t ↦ (hval _ (isStoppingTime_const ℱ t)).1)
-    (hval _ (TauCetiBackports.MeasureTheory.isStoppingTime_top ℱ)).1 fun T hT ↦ ?_
+    (hval _ (MeasureTheory.isStoppingTime_top ℱ)).1 fun T hT ↦ ?_
   rw [(hval T hT).2]
   exact ((hval _ (isStoppingTime_const ℱ 0)).2).symm
 

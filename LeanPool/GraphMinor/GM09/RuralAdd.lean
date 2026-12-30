@@ -71,8 +71,8 @@ theorem exists_plane_lens {L Z : Set EuclideanPlane} {u v : EuclideanPlane}
     rw [hrc]
   have hrcont : ContinuousOn r (range c) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous fun y : range c => r y.1
-    have : (fun y : range c => r y.1) = hc.isEmbedding.toHomeomorph.symm := by
+    change Continuous fun y : range c => r y.val
+    have : (fun y : range c => r y.val) = hc.isEmbedding.toHomeomorph.symm := by
       funext y
       obtain ⟨_, x, rfl⟩ := y
       apply hc.isEmbedding.toHomeomorph.injective
@@ -292,16 +292,16 @@ theorem exists_oArc_in_disc {S : Type*} [TopologicalSpace S] [T2Space S] {D W : 
   obtain ⟨ψ⟩ := hF₀
   have hgF : ContinuousOn g F₀ := cc.gc.mono hsubB
   have hinj : InjOn g F₀ := cc.hg.injOn.mono hsubB
-  let m : Circle → S := fun c => g (ψ c).1
+  let m : Circle → S := fun c => g (ψ c).val
   have hmc : Continuous m :=
-    hgF.comp_continuous (continuous_subtype_val.comp ψ.continuous) fun c => (ψ c).2
+    hgF.comp_continuous (continuous_subtypeVal.comp ψ.continuous) fun c => (ψ c).property
   have hmi : Injective m := fun c c' hcc =>
-    ψ.injective (Subtype.ext (hinj (ψ c).2 (ψ c').2 hcc))
+    ψ.injective (Subtype.ext (hinj (ψ c).property (ψ c').property hcc))
   have hrange : range m = g '' F₀ := by
     ext y
     constructor
     · rintro ⟨c, rfl⟩
-      exact ⟨_, (ψ c).2, rfl⟩
+      exact ⟨_, (ψ c).property, rfl⟩
     · rintro ⟨z, hz, rfl⟩
       exact ⟨ψ.symm ⟨z, hz⟩, by simp [m]⟩
   refine ⟨g '' F₀, ?_, ⟨w, hwF, hgw⟩, ?_, ?_⟩

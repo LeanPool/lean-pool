@@ -446,9 +446,7 @@ theorem equivariantFredholmIndex_comp
   let : FiniteDimensional ℂ S.ker := hS.finite_ker
   let κ := equivariantKernelRepresentation σ τ S hSg
   let hκ := continuous_equivariantKernelRepresentation σ τ S hSg hσ
-  have hκu (g : G) : Isometry (κ g) := by
-    intro x y
-    exact hσu g x.val y.val
+  have hκu (g : G) : Isometry (κ g) := fun x y ↦ hσu g x.val y.val
   have hinc (g : G) : S.ker.subtypeL.comp (κ g) = (σ g).comp S.ker.subtypeL := rfl
   have hp (g : G) : S.ker.orthogonalProjectionOnto.comp (σ g) =
       (κ g).comp S.ker.orthogonalProjectionOnto := by
@@ -499,14 +497,11 @@ theorem equivariantFredholmIndex_comp
       have hxS : T x ∈ S.ker := hx
       exact sub_eq_zero.mpr (congrArg Subtype.val
         (S.ker.orthogonalProjectionOnto_mem_subspace_eq_self ⟨T x, hxS⟩)).symm
-  have hVSa : V.adjoint.comp S.adjoint = U.adjoint := by
-    rw [← adjoint_comp, hSV]
-  have hVad (y : F) : V.adjoint y =
-      T.adjoint (y - (S.ker.orthogonalProjectionOnto y : F)) := by
-    simp [V, D, adjoint_comp, Submodule.adjoint_subtypeL,
-      Submodule.adjoint_orthogonalProjectionOnto, sub_eq_add_neg]
+  have hVSa : V.adjoint.comp S.adjoint = U.adjoint := by rw [← adjoint_comp, hSV]
   have hVkill (k : S.ker) : V.adjoint k = 0 := by
-    rw [hVad, S.ker.orthogonalProjectionOnto_mem_subspace_eq_self, sub_self, map_zero]
+    simp [V, D, adjoint_comp, Submodule.adjoint_subtypeL,
+      Submodule.adjoint_orthogonalProjectionOnto,
+      S.ker.orthogonalProjectionOnto_mem_subspace_eq_self]
   let : FiniteDimensional ℂ U.adjoint.ker := (isFredholm_adjoint U hU).finite_ker
   let : FiniteDimensional ℂ V.adjoint.ker := (isFredholm_adjoint V hV).finite_ker
   -- Restrict the actual adjoint to the finite defects; projection realizes its cokernel.

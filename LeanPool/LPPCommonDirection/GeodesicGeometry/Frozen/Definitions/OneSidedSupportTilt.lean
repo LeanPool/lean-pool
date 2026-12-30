@@ -31,7 +31,7 @@ noncomputable def oneSidedSupportTilt
     (μ : Measure ℝ)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (ξ : InteriorDirection) (right : Bool) : SupportTilt g := by
-  let a : ℝ := (ξ.1.1 : ℝ)
+  let a : ℝ := (ξ.val.1 : ℝ)
   let U₁ : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
   let U₂ : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
   have hSupport := coordinate_extreme_tilts_support_and_order g hShape.2.2.1 hShape.2.1 ξ

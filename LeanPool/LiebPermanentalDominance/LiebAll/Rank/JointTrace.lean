@@ -194,7 +194,7 @@ public theorem joint_trace {s q D k R : ℕ} {ι : Type} [Fintype ι]
     simp only [P, ← mul_assoc, ← map_mul, centralIdempotent_mul_self]
   have hg0 : (Finset.univ : Finset (Fin (q-q) → Fin D)) = {elim0q} := by
     ext g; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
-    funext i; exact absurd i.2 (by omega)
+    funext i; exact absurd i.isLt (by omega)
   dsimp only at hG
   unfold P at hp
   rw [hp] at hG

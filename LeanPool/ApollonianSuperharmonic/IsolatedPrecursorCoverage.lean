@@ -29,6 +29,103 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem child_in_complement (A O U : ProtoTile) (hn : U.cells ≠ ∅)
+    (hsub : U.cells ⊆ A.cells)
+    (ht : TileTouching U O ∨ TileTouching O U) :
+    U.cells ⊆ (TileCellComplement A O).cells := by
+  by_cases he : O.cells = ∅
+  · simpa [TileCellComplement, he] using hsub
+  have hd : Disjoint U.cells O.cells := by
+    rcases ht with ht | ht
+    · rcases ht with ht | ht | ht
+      · exact ht.2.2.1
+      · exact (hn ht.1).elim
+      · exact (he ht.1).elim
+    · rcases ht with ht | ht | ht
+      · exact ht.2.2.1.symm
+      · exact (he ht.1).elim
+      · exact (hn ht.1).elim
+  intro a ha
+  exact Finset.mem_sdiff.mpr ⟨hsub ha, Finset.disjoint_left.mp hd ha⟩
+
+private theorem empty_precursor_coverage (r : Fin 4 → CircleCoordinates)
+    (hr : ProperBandQuadruple r) (A B O O' X Y U V : ProtoTile)
+    (ha : BandPrototile (r 0) A) (hb : BandPrototile (r 0) B)
+    (he : O.cells = ∅) (hzero : (r 1).1 = 0)
+    (hAc : TileCentroid O - TileCentroid A =
+      -((1 / 2 : Real) •
+        (GaussianRealPoint (BandVectors.1 (r 3) (r 2)) -
+          (-(GaussianRealPoint (BandVectors.1 (r 3) (r 2))).2,
+            (GaussianRealPoint (BandVectors.1 (r 3) (r 2))).1))))
+    (hBc : TileCentroid O - TileCentroid B =
+      (1 / 2 : Real) •
+        (GaussianRealPoint (BandVectors.1 (r 3) (r 2)) -
+          (-(GaussianRealPoint (BandVectors.1 (r 3) (r 2))).2,
+            (GaussianRealPoint (BandVectors.1 (r 3) (r 2))).1)))
+    (hcommon : O.cells = O'.cells) (hcommonAnchor : O.cells = ∅ → O.anchor = O'.anchor)
+    (hcross : TouchingTriple X Y O) (hcrossSecond : TouchingTriple U V O)
+    (subX : X.cells ⊆ (TileCellComplement A O).cells)
+    (subY' : Y.cells ⊆ (TileCellComplement B O').cells)
+    (subU : U.cells ⊆ (TileCellComplement A O).cells)
+    (subV : V.cells ⊆ (TileCellComplement B O').cells) :
+    (∀ y ∈ FootprintVertices O, ∀ a : GaussianInt,
+        y ∈ FootprintVertices (⟨{a}, a⟩ : ProtoTile) → a ∈ A.cells ∨ a ∈ B.cells) ∧
+      Nonempty (PrecursorBoundaryArcData (TileCellComplement A O) (TileCellComplement B O')
+        O O' X Y U V) := by
+  classical
+  have se : O'.cells = ∅ := hcommon.symm.trans he
+  obtain ⟨F, g, e, h1, h2, hgrid, hincident, hupper, hlower⟩ :=
+    P4638T1EmptyFordLocalization r hr A B O
+      ha hb he hzero hAc hBc
+  have cover : ∀ y ∈ FootprintVertices O, ∀ a : GaussianInt,
+      y ∈ FootprintVertices (⟨{a}, a⟩ : ProtoTile) →
+        a ∈ A.cells ∨ a ∈ B.cells := by
+    intro y hy a hya
+    have hy' : y = O.anchor := by
+      simpa [FootprintVertices, he] using hy
+    subst y
+    have hrect := P4638T1FordIncidentCells F.q₁ F.q₂ h1 h2
+      (e a - (BandPackingSymmetryTileAction g O).anchor)
+      (hincident a hya)
+    have pull (T : ProtoTile)
+        (ht : e a ∈ (BandPackingSymmetryTileAction g T).cells) : a ∈ T.cells := by
+      rw [hgrid T] at ht
+      obtain ⟨b, hb, hba⟩ := Finset.mem_image.mp ht
+      exact e.injective hba ▸ hb
+    rcases hrect with hu | hl
+    · exact Or.inl (pull _ ((hupper (e a)).mpr hu))
+    · exact Or.inr (pull _ ((hlower (e a)).mpr hl))
+  have transition (X Y : ProtoTile) (ht : TouchingTriple X Y O) :
+      ∀ z : GaussianInt,
+        z ∈ BoundaryFootprintVertices X ∧ z ∈ BoundaryFootprintVertices Y ∧
+          z ∈ BoundaryFootprintVertices O ↔ z = O.anchor := by
+    obtain ⟨a, ha, _⟩ := ht.2.2.2
+    have hae : a = O.anchor := by
+      simpa [BoundaryFootprintVertices, he] using ha.2.2
+    intro z
+    constructor
+    · intro hz
+      simpa [BoundaryFootprintVertices, he] using hz.2.2
+    · intro hz
+      simpa only [hz, ← hae] using ha
+  refine ⟨cover, ⟨?_⟩⟩
+  exact {
+    precursor_cells := hcommon
+    precursor_anchor := hcommonAnchor
+    first_touching := hcross
+    second_touching := hcrossSecond
+    first_plus_child := subX
+    first_minus_child := subY'
+    second_plus_child := subU
+    second_minus_child := subV
+    a := O.anchor
+    b := O.anchor
+    first_transition := transition _ _ hcross
+    second_transition := transition _ _ hcrossSecond
+    branch := Or.inr ⟨he, rfl, rfl, hcommonAnchor he,
+      by simp [BoundaryFootprintVertices, he],
+      by simp [BoundaryFootprintVertices, se, hcommonAnchor he]⟩ }
+
 theorem IsolatedPrecursorCoverage :
     ∀ (q : Fin 4 -> CircleCoordinates), ∀ (r : Fin 4 -> CircleCoordinates), (ProperBandQuadruple
         q) → ((ProperBandQuadruple r) → ((r 0 = q 1) → ((r 2 = q 2) → ((r 3 = q 3) → (∀ (x : Real
@@ -111,31 +208,13 @@ theorem IsolatedPrecursorCoverage :
     · have he : (Q 0 false).cells = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
       have hs : (S 0 true).cells = ∅ := hcommon.symm.trans he
       simp [TileCentroid, he, hs, hcommonAnchor he]
-  have childComplement (A O U : ProtoTile) (hn : U.cells ≠ ∅)
-      (hsub : U.cells ⊆ A.cells)
-      (ht : TileTouching U O ∨ TileTouching O U) :
-      U.cells ⊆ (TileCellComplement A O).cells := by
-    by_cases he : O.cells = ∅
-    · simpa [TileCellComplement, he] using hsub
-    have hd : Disjoint U.cells O.cells := by
-      rcases ht with ht | ht
-      · rcases ht with ht | ht | ht
-        · exact ht.2.2.1
-        · exact (hn ht.1).elim
-        · exact (he ht.1).elim
-      · rcases ht with ht | ht | ht
-        · exact ht.2.2.1.symm
-        · exact (he ht.1).elim
-        · exact (hn ht.1).elim
-    intro a ha
-    exact Finset.mem_sdiff.mpr ⟨hsub ha, Finset.disjoint_left.mp hd ha⟩
-  have subX := childComplement (P 0 true) (Q 0 false) (Q 1 true)
+  have subX := child_in_complement (P 0 true) (Q 0 false) (Q 1 true)
     hQnonempty (hQcells 1 true) (Or.inr hcross.2.2.1)
   have sameBoundary : BoundaryFootprintVertices (Q 0 false) =
       BoundaryFootprintVertices (S 0 true) := by
     by_cases he : (Q 0 false).cells = ∅
     · simp [BoundaryFootprintVertices, he, ← hcommon, hcommonAnchor he]
-    · have hn := Finset.nonempty_iff_ne_empty.mpr he
+    · have hn := Finset.ne_empty_iff_nonempty.symm.mpr he
       have hs : (S 0 true).cells.Nonempty := hcommon ▸ hn
       simp only [BoundaryFootprintVertices, ite_eq_left hn,
         BoundaryFootprintEdges, ← hcommon]
@@ -151,18 +230,17 @@ theorem IsolatedPrecursorCoverage :
     · simp [he]
   have subY' : (S 2 false).cells ⊆
       (TileCellComplement (P 0 false) (S 0 true)).cells :=
-    childComplement _ _ _ hSnonempty (hScells 2 false)
+    child_in_complement _ _ _ hSnonempty (hScells 2 false)
       (Or.inl ((sameTouching (S 2 false)).mp hcross.2.1))
-  have subU := childComplement (P 0 true) (Q 0 false) (Q 2 true)
+  have subU := child_in_complement (P 0 true) (Q 0 false) (Q 2 true)
     hQnonemptySecond (hQcells 2 true) (Or.inr hcrossSecond.2.2.1)
-  have subV := childComplement (P 0 false) (S 0 true) (S 1 false)
+  have subV := child_in_complement (P 0 false) (S 0 true) (S 1 false)
     hSnonemptySecond (hScells 1 false)
       (Or.inl ((sameTouching (S 1 false)).mp hcrossSecond.2.1))
   have zero := fun he => P4638T1EmptyCurvature (r 1) (Q 0 false)
     (hQ 0 false) he
   by_cases he : (Q 0 false).cells = ∅
-  · have se : (S 0 true).cells = ∅ := hcommon.symm.trans he
-    have ha : BandPrototile (r 0) (P 0 true) := by
+  · have ha : BandPrototile (r 0) (P 0 true) := by
       simpa [hr0] using hP 0 true
     have hb : BandPrototile (r 0) (P 0 false) := by
       simpa [hr0] using hP 0 false
@@ -180,58 +258,11 @@ theorem IsolatedPrecursorCoverage :
       have hc := hScent 0 true
       rw [← commonCent] at hc
       simpa using hc
-    obtain ⟨F, g, e, h1, h2, hgrid, hincident, hupper, hlower⟩ :=
-      P4638T1EmptyFordLocalization r hr (P 0 true) (P 0 false) (Q 0 false)
-        ha hb he (zero he) hAc hBc
-    have cover : ∀ y ∈ FootprintVertices (Q 0 false), ∀ a : GaussianInt,
-        y ∈ FootprintVertices (⟨{a}, a⟩ : ProtoTile) →
-          a ∈ (P 0 true).cells ∨ a ∈ (P 0 false).cells := by
-      intro y hy a hya
-      have hy' : y = (Q 0 false).anchor := by
-        simpa [FootprintVertices, he] using hy
-      subst y
-      have hrect := P4638T1FordIncidentCells F.q₁ F.q₂ h1 h2
-        (e a - (BandPackingSymmetryTileAction g (Q 0 false)).anchor)
-        (hincident a hya)
-      have pull (T : ProtoTile)
-          (ht : e a ∈ (BandPackingSymmetryTileAction g T).cells) : a ∈ T.cells := by
-        rw [hgrid T] at ht
-        obtain ⟨b, hb, hba⟩ := Finset.mem_image.mp ht
-        exact e.injective hba ▸ hb
-      rcases hrect with hu | hl
-      · exact Or.inl (pull _ ((hupper (e a)).mpr hu))
-      · exact Or.inr (pull _ ((hlower (e a)).mpr hl))
-    have transition (X Y : ProtoTile) (ht : TouchingTriple X Y (Q 0 false)) :
-        ∀ z : GaussianInt,
-          z ∈ BoundaryFootprintVertices X ∧ z ∈ BoundaryFootprintVertices Y ∧
-            z ∈ BoundaryFootprintVertices (Q 0 false) ↔ z = (Q 0 false).anchor := by
-      obtain ⟨a, ha, _⟩ := ht.2.2.2
-      have hae : a = (Q 0 false).anchor := by
-        simpa [BoundaryFootprintVertices, he] using ha.2.2
-      intro z
-      constructor
-      · intro hz
-        simpa [BoundaryFootprintVertices, he] using hz.2.2
-      · intro hz
-        simpa only [hz, ← hae] using ha
-    refine ⟨cover, ⟨?_⟩, zero⟩
-    exact {
-      precursor_cells := hcommon
-      precursor_anchor := hcommonAnchor
-      first_touching := hcross
-      second_touching := hcrossSecond
-      first_plus_child := subX
-      first_minus_child := subY'
-      second_plus_child := subU
-      second_minus_child := subV
-      a := (Q 0 false).anchor
-      b := (Q 0 false).anchor
-      first_transition := transition _ _ hcross
-      second_transition := transition _ _ hcrossSecond
-      branch := Or.inr ⟨he, rfl, rfl, hcommonAnchor he,
-        by simp [BoundaryFootprintVertices, he],
-        by simp [BoundaryFootprintVertices, se, hcommonAnchor he]⟩ }
-  · have hn := Finset.nonempty_iff_ne_empty.mpr he
+    obtain ⟨cover, arcs⟩ := empty_precursor_coverage r hr
+      (P 0 true) (P 0 false) (Q 0 false) (S 0 true) (Q 1 true) (S 2 false) (Q 2 true) (S 1 false)
+      ha hb he (zero he) hAc hBc hcommon hcommonAnchor hcross hcrossSecond subX subY' subU subV
+    exact ⟨cover, arcs, zero⟩
+  · have hn := Finset.ne_empty_iff_nonempty.symm.mpr he
     have pairedCent (i : Fin 3) :
         (TileCentroid (Q i true)).1 + (TileCentroid (S i false)).1 =
             2 * (TileCentroid (Q 0 false)).1 ∧
@@ -253,13 +284,13 @@ theorem IsolatedPrecursorCoverage :
       dsimp at ho1 ho2 ho1' ho2' hp1 hp2 hm1 hm2
       constructor <;> linarith
     have hXV := P4638T1MidpointReflection (r 2) (Q 1 true) (S 1 false)
-      (hQ 1 true) (hS 1 false) (Finset.nonempty_iff_ne_empty.mpr hQnonempty)
+      (hQ 1 true) (hS 1 false) (Finset.ne_empty_iff_nonempty.symm.mpr hQnonempty)
       (TileCentroid (Q 0 false)) (by
         apply Prod.ext
         · dsimp; linarith [(pairedCent 1).1]
         · dsimp; linarith [(pairedCent 1).2])
     have hYU := P4638T1MidpointReflection (r 3) (S 2 false) (Q 2 true)
-      (hS 2 false) (hQ 2 true) (Finset.nonempty_iff_ne_empty.mpr hSnonempty)
+      (hS 2 false) (hQ 2 true) (Finset.ne_empty_iff_nonempty.symm.mpr hSnonempty)
       (TileCentroid (Q 0 false)) (by
         apply Prod.ext
         · dsimp; linarith [(pairedCent 2).1]
@@ -271,10 +302,10 @@ theorem IsolatedPrecursorCoverage :
       hn (hOlattice he) hcomplementPlus.1 hcomplementMinus.1
       hcomplementPlus.2 ((sameTouching _).mpr hcomplementMinus.2)
       hcomplementDisjoint hcentral hOsym hcommon hcommonAnchor
-      (Finset.nonempty_iff_ne_empty.mpr hQnonempty)
-      (Finset.nonempty_iff_ne_empty.mpr hSnonempty)
-      (Finset.nonempty_iff_ne_empty.mpr hQnonemptySecond)
-      (Finset.nonempty_iff_ne_empty.mpr hSnonemptySecond)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hQnonempty)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hSnonempty)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hQnonemptySecond)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hSnonemptySecond)
       hcross hcrossSecond subX subY' subU subV hXV hYU
     have cover := P4638T1ContactStarCoverage
       (TileCellComplement (P 0 true) (Q 0 false))
@@ -283,10 +314,10 @@ theorem IsolatedPrecursorCoverage :
       hn (hOlattice he) hcomplementPlus.1 hcomplementMinus.1
       hcomplementPlus.2 ((sameTouching _).mpr hcomplementMinus.2)
       hcomplementDisjoint
-      (Finset.nonempty_iff_ne_empty.mpr hQnonempty)
-      (Finset.nonempty_iff_ne_empty.mpr hSnonempty)
-      (Finset.nonempty_iff_ne_empty.mpr hQnonemptySecond)
-      (Finset.nonempty_iff_ne_empty.mpr hSnonemptySecond) data hedges
+      (Finset.ne_empty_iff_nonempty.symm.mpr hQnonempty)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hSnonempty)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hQnonemptySecond)
+      (Finset.ne_empty_iff_nonempty.symm.mpr hSnonemptySecond) data hedges
     refine ⟨?_, ⟨data⟩, zero⟩
     intro y hy a hya
     rcases cover y hy a hya with ha | ha | ha

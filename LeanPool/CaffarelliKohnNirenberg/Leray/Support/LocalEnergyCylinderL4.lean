@@ -242,16 +242,16 @@ theorem scalarSliceL4_bound_ae {x₀ : Vec3} {r : ℝ} {J : Set ℝ}
   filter_upwards [h3, hSlice] with t h3t ⟨v, hf, hg⟩
   have h3mem : MemLp (fun x : Vec3 => f (x, t)) 3
       (volume.restrict (euclideanBall x₀ r)) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_of_le_of_lt h3t hA
   have h3v : MemLp v.toFun 3 (volume.restrict (euclideanBall x₀ r)) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     rw [← eLpNorm_congr_ae hf]
-    exact (memLp_iff.mp h3mem)
+    exact h3mem.eLpNorm_lt_top
   have hbound := scalarH1L4_bound hr v h3v
   have hfour : MemLp (fun x : Vec3 => f (x, t)) 4
       (volume.restrict (euclideanBall x₀ r)) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     rw [eLpNorm_congr_ae hf]
     exact hbound.1.eLpNorm_lt_top
   refine ⟨hfour, ?_⟩
@@ -386,7 +386,8 @@ theorem scalarCylinderL4_of_sliceBounds {x₀ : Vec3} {r : ℝ} {J : Set ℝ}
     have hle := lintegral_mono_ae hinner_bound
     exact lt_of_le_of_lt hle htime
   change MemLp f 4 (μx.prod μt)
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hprod_top.ne
 
 /-- The cylinder estimate needs only the local space-time L² energy: Tonelli turns it into the
@@ -525,12 +526,10 @@ theorem velocityComponent_memLp_four_of_essLocalData
       ∂((volume : Measure (Vec3 × ℝ)).restrict (B ×ˢ J))) < ⊤ := by
     rw [henergyTrans]
     simpa [B, J, spaceTimeSet] using henergy
-  have hsmallU : AEStronglyMeasurable uP (μx.prod μt) := by
-    exact hbaseU.mono_measure
-      (Measure.prod_mono (Measure.restrict_mono hball le_rfl) le_rfl)
-  have hsmallDu : AEStronglyMeasurable DuP (μx.prod μt) := by
-    exact hbaseDu.mono_measure
-      (Measure.prod_mono (Measure.restrict_mono hball le_rfl) le_rfl)
+  have hmeasureMono : μx.prod μt ≤ μx₁.prod μt :=
+    Measure.prod_mono (Measure.restrict_mono hball le_rfl) le_rfl
+  have hsmallU := hbaseU.mono_measure hmeasureMono
+  have hsmallDu := hbaseDu.mono_measure hmeasureMono
   have henergyProductSet : (∫⁻ z in B ×ˢ J,
       ‖uP z‖ₑ ^ (2 : ℝ) + ‖DuP z‖ₑ ^ (2 : ℝ)
         ∂(volume : Measure (Vec3 × ℝ))) < ⊤ := henergyProduct
@@ -563,15 +562,11 @@ theorem velocityComponent_memLp_four_of_essLocalData
     rw [hmeasureSmall]
     exact hset
   have hsmallU2 : MemLp uP 2 (μx.prod μt) := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
-      (by norm_num) (by norm_num) hsmallU]
-    simp only [ENNReal.toReal_ofNat]
-    exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hsmallU2int.ne
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hsmallU]
+    simpa only [ENNReal.toReal_ofNat, uP, parabolicHomeomorph_symm_apply] using hsmallU2int
   have hsmallDu2 : MemLp DuP 2 (μx.prod μt) := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
-      (by norm_num) (by norm_num) hsmallDu]
-    simp only [ENNReal.toReal_ofNat]
-    exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hsmallDu2int.ne
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hsmallDu]
+    simpa only [ENNReal.toReal_ofNat, DuP, parabolicHomeomorph_symm_apply] using hsmallDu2int
   have hsmallUsq : Integrable (fun z => (‖uP z‖ : ℝ) ^ (2 : ℕ)) (μx.prod μt) :=
     (memLp_two_iff_integrable_sq_norm hsmallU).mp hsmallU2
   have hsmallDusq : Integrable (fun z => (‖DuP z‖ : ℝ) ^ (2 : ℕ)) (μx.prod μt) :=

@@ -112,12 +112,12 @@ theorem measurable_truncStop (junk : CycEntry I d) (R : Ω → CycRec I d)
       (fun i => measurable_stopped_bdd_const _ _ i (hT.measurable_stopMin i)
         (fun ω => min_le_right _ _)
         (fun t ht => (CPath.measurable_eval r).comp
-          (measurable_subtype_coe.comp (measurable_snd.comp (hcoord j i t ht)))) ?_) ?_
+          (measurable_subtypeVal.comp (measurable_snd.comp (hcoord j i t ht)))) ?_) ?_
     · intro ω s
       obtain ⟨ε, hε, h⟩ := CycRec.trunc_coord_eventually junk (R ω) s j r
       exact ⟨ε, hε, fun s' h1 h2 => (h s' h1 h2).2⟩
     · exact (CPath.measurable_eval r).comp
-        (measurable_subtype_coe.comp (measurable_snd.comp
+        (measurable_subtypeVal.comp (measurable_snd.comp
           (CycRec.measurable_coord junk j |>.comp (hR 0))))
   have hlen : Measurable[hT.measurableSpace] fun ω =>
       ((CycRec.trunc (ElboimSly.SRW.stopReal T ω) (R ω)).coord junk j).len := by
@@ -126,16 +126,16 @@ theorem measurable_truncStop (junk : CycEntry I d) (R : Ω → CycRec I d)
       (fun i => measurable_stopped_bdd_tendsto _ _ i (hT.measurable_stopMin i)
         (fun ω => min_le_right _ _)
         (fun t ht => CPath.measurable_len.comp
-          (measurable_subtype_coe.comp (measurable_snd.comp (hcoord j i t ht)))) ?_) ?_
+          (measurable_subtypeVal.comp (measurable_snd.comp (hcoord j i t ht)))) ?_) ?_
     · intro ω s
       exact CycRec.trunc_len_tendsto junk (R ω) s j
     · exact CPath.measurable_len.comp
-        (measurable_subtype_coe.comp (measurable_snd.comp
+        (measurable_subtypeVal.comp (measurable_snd.comp
           (CycRec.measurable_coord junk j |>.comp (hR 0))))
   have hpath : Measurable[hT.measurableSpace] fun ω =>
       ((CycRec.trunc (ElboimSly.SRW.stopReal T ω) (R ω)).coord junk j).2 := by
     have hc : Measurable[hT.measurableSpace] fun ω =>
-        (((CycRec.trunc (ElboimSly.SRW.stopReal T ω) (R ω)).coord junk j).2.1 : CPath (Fin d →
+        (((CycRec.trunc (ElboimSly.SRW.stopReal T ω) (R ω)).coord junk j).2.val : CPath (Fin d →
           ℤ)) :=
       (@CPath.measurable_iff (Fin d → ℤ) _ Ω hT.measurableSpace _).2 ⟨hlen, hfn⟩
     exact hc.subtype_mk

@@ -234,7 +234,7 @@ theorem stablyHomotopic_iff (p q : LaurentMatrixLoop A) :
         apply continuous_finsetSum
         intro j hj
         have hpower : Continuous (fun z : Circle ↦ (z : ℂ) ^ j) :=
-          continuous_subtype_val.comp
+          continuous_subtypeVal.comp
             (show Continuous (fun z : Circle ↦ z ^ j) from continuous_id.zpow j)
         exact (hpower.comp continuous_snd).smul
           ((r.coeff j).continuous.comp continuous_fst)⟩
@@ -292,7 +292,7 @@ theorem stablyHomotopic_iff (p q : LaurentMatrixLoop A) :
     have hvalue (z : Circle) (v : unitInterval) :
         laurentPolynomialCircleValue r z v =
           r.coeff.sum (fun j a ↦ (z : ℂ) ^ j • a v) := by
-      simp [laurentPolynomialCircleValue, Finsupp.sum, ContinuousMap.sum_apply]
+      simp [laurentPolynomialCircleValue, Finsupp.sum, sum_apply]
     refine ⟨k, l, h, r, ?_, ?_, ?_, ?_⟩
     · intro z
       exact (hvalue z 0).symm.trans

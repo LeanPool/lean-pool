@@ -206,7 +206,7 @@ theorem annihilate_ket (i : Option V) (m : Option V →₀ ℕ) :
       Finsupp.sub_add_single_one_cancel hm
     have hcoord : n i + 1 = m i := by
       have h := congrArg (fun t : Option V →₀ ℕ => t i) hrestore
-      simpa only [Finsupp.add_apply, Finsupp.single_eq_same] using h
+      simpa only [add_apply, Finsupp.single_eq_same] using h
     have hnorm : normFactor m =
         (Real.sqrt ((m i : ℕ) : ℝ) : ℂ) * normFactor n := by
       simpa only [hrestore, hcoord] using normFactor_succ n i
@@ -244,11 +244,11 @@ theorem encode_decode (Q : ℕ) (x : Vec V Q) : encodeQ Q (decodeQ Q x) = x := b
   funext m
   change normFactor (occ m) * (∑ n : Occ V Q, x n • ket (occ n)).coeff (occ m) = x m
   rw [MvPolynomial.coeff_sum, Finset.sum_eq_single m]
-  · simp only [MvPolynomial.coeff_smul, ket, MvPolynomial.coeff_monomial,
+  · simp only [AddMonoidAlgebra.coeff_smul_apply, ket, MvPolynomial.coeff_monomial,
       ite_true, smul_eq_mul]
     field_simp [normFactor_nonzero (occ m)]
   · intro n hn hnm
-    have hocc : occ n ≠ occ m := fun h => hnm (occ_injective Q h)
+    have hocc : occ m ≠ occ n := fun h => hnm (occ_injective Q h.symm)
     simp [ket, hocc]
   · simp
 
@@ -261,7 +261,7 @@ theorem decode_encode (Q : ℕ) (p : Poly V) (hp : Supported Q p) :
   · obtain ⟨n, rfl⟩ := hm
     have h := congrFun (encode_decode Q (encodeQ Q p)) n
     exact (mul_left_cancel₀ (normFactor_nonzero (occ n))) h
-  · have hnot (n : Occ V Q) : occ n ≠ m := fun h => hm ⟨n, h⟩
+  · have hnot (n : Occ V Q) : m ≠ occ n := fun h => hm ⟨n, h.symm⟩
     have hpzero : p.coeff m = 0 := by
       apply MvPolynomial.notMem_support_iff.mp
       intro hmem
@@ -315,7 +315,7 @@ theorem matrix_annihilate (Q : ℕ) (i : Option V) :
   · have hne : occ n ≠ occ m + Finsupp.single i 1 := by
       intro h
       have hi := congrArg (fun t : Option V →₀ ℕ => t i) h
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hi
+      simp only [add_apply, Finsupp.single_eq_same] at hi
       omega
     simp only [hn, Nat.cast_zero, Real.sqrt_zero, Complex.ofReal_zero, zero_mul, ite_eq_right hne]
   · have he : occ m = occ n - Finsupp.single i 1 ↔
@@ -355,10 +355,10 @@ private theorem supported_scalar_ket (Q : ℕ) (z : ℂ) (m : Option V →₀ �
   classical
   intro n hn
   have hcoeff : (z • ket m).coeff n ≠ 0 := MvPolynomial.mem_support_iff.mp hn
-  have hnm : m = n := by
+  have hnm : n = m := by
     by_contra h
     exact hcoeff (by simp [ket, h])
-  simpa only [← hnm] using hm
+  simpa only [hnm] using hm
 
 private theorem annihilated_ket_supported (Q : ℕ) (i : Option V) (n : Occ V Q) :
     Supported Q (annihilate i (ket (occ n))) := by
@@ -462,7 +462,7 @@ private theorem matrixQ_sub (Q : ℕ) (A B : Op V) :
   change normFactor (occ m) * ((A - B) (ket (occ n))).coeff (occ m) =
     normFactor (occ m) * (A (ket (occ n))).coeff (occ m) -
       normFactor (occ m) * (B (ket (occ n))).coeff (occ m)
-  rw [LinearMap.sub_apply, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, mul_sub]
+  rw [LinearMap.sub_apply, AddMonoidAlgebra.coeff_sub, sub_apply, mul_sub]
 
 theorem matrix_hamiltonian (Q : ℕ) (G : SimpleGraph (Option V)) (J U : ℝ) :
   matrixQ Q (hamiltonian G (J : ℂ) (U : ℂ)) = hMatrix Q G J U := by

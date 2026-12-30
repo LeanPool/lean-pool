@@ -157,7 +157,7 @@ theorem isRealizableExpansion_of_rename {Ω : Type*} [Preorder Ω] {β' : Type*}
     refine ⟨?_, fun hEq ↦ hEq ▸ ⟨hv, SimpleGraph.Reachable.refl x⟩⟩
     rintro ⟨hw, hr⟩
     suffices ∀ y : (emptySubgraph P.G.vertexSet).verts,
-        (emptySubgraph P.G.vertexSet).coe.Reachable x y → y.1 = x.1 from
+        (emptySubgraph P.G.vertexSet).coe.Reachable x y → y.val = x.val from
       this ⟨w, hw⟩ hr
     intro y hy
     rw [SimpleGraph.reachable_iff_reflTransGen] at hy

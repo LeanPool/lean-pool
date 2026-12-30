@@ -69,8 +69,8 @@ theorem odd_sector_bound {q : ℕ} (hq : q = 11 ∨ q = 13) : SectorBound q 10 q
   have hcol := hc.trans_lt hr
   let Z := fullStrip (YoungDiagram.ofPartition γ)
   let T := Z.image (shift (n+2))
-  let v (u : {x // x ∈ Z}) := share (position T (shift (n+2) u.1))
-  have hp (u : {x // x ∈ Z}) := pay_one hq hc hw ha hs u.1 u.2
+  let v (u : {x // x ∈ Z}) := share (position T (shift (n+2) u.val))
+  have hp (u : {x // x ∈ Z}) := pay_one hq hc hw ha hs u.val u.property
   choose f hnn hpay hle using hp
   have hsum : ∑ u ∈ Z.attach, v u ≤ 1 := by
     unfold v

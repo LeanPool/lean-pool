@@ -26,7 +26,7 @@ theorem phi43_expansion_pointwise (κ : Kappa) (u K v : SymbolF → ℝ) (hV : u
     (hT : u ∈ lowerSubspace (phi43RegularityStructureF κ).deg (gamma κ))
     (hU : u = -RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg (gamma κ) K + v)
     (hK : K - phi43IntegrationF (RegularityStructures.blockProj phi43XiFreeF
-        (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+        (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
           ((phi43ProductF κ).mul u ((phi43ProductF κ).mul u u)))) ∈
       (phi43PolynomialSectorF κ).subspace)
     (hv : v - phi43EF .psi ∈ (phi43PolynomialSectorF κ).subspace) :

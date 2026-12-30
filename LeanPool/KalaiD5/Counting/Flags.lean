@@ -60,21 +60,23 @@ theorem natCard_flag_vertex_mid_top_eq_finsum (hX : PolytopeSet X) (j n : ℕ) :
     Nat.card {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = j ∧ t.2.2.rank = n ∧
         t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} =
       ∑ᶠ p : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = n ∧ p.1 ≤ p.2},
-        Nat.card {H : Face X // p.1.1 ≤ H ∧ H ≤ p.1.2 ∧ H.rank = j} := by
+        Nat.card {H : Face X // p.val.1 ≤ H ∧ H ≤ p.val.2 ∧ H.rank = j} := by
   have := hX.finite_face
   -- the counting map
   let f : {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = j ∧ t.2.2.rank = n ∧
         t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} →
       {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = n ∧ p.1 ≤ p.2} :=
-    fun t ↦ ⟨(t.1.1, t.1.2.2), t.2.1, t.2.2.2.1, t.2.2.2.2.1.trans t.2.2.2.2.2⟩
+    fun t ↦ ⟨(t.val.1, t.val.2.2), t.property.1, t.property.2.2.1,
+        t.property.2.2.2.1.trans t.property.2.2.2.2⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun p ↦ ?_
   -- its fibre over `(v, F)`
   refine Nat.card_congr
-    { toFun := fun t ↦ ⟨t.1.1.2.1,
-        (congrArg (fun q ↦ q.1.1) t.2).symm.trans_le t.1.2.2.2.2.1,
-        t.1.2.2.2.2.2.trans_eq (congrArg (fun q ↦ q.1.2) t.2), t.1.2.2.1⟩
-      invFun := fun H ↦ ⟨⟨(p.1.1, H.1, p.1.2), p.2.1, H.2.2.2, p.2.2.1, H.2.1, H.2.2.1⟩, rfl⟩
+    { toFun := fun t ↦ ⟨t.val.val.2.1,
+        (congrArg (fun q ↦ q.val.1) t.property).symm.trans_le t.val.property.2.2.2.1,
+        t.val.property.2.2.2.2.trans_eq (congrArg (fun q ↦ q.val.2) t.property), t.val.property.2.1⟩
+      invFun := fun H ↦ ⟨⟨(p.val.1, H.val, p.val.2), p.property.1, H.property.2.2, p.property.2.1,
+          H.property.1, H.property.2.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, H, F⟩, ht⟩, hp⟩ ↦ by subst hp; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -94,14 +96,15 @@ theorem natCard_flag_vertex_twoFace_eq_finsum (hX : PolytopeSet X) :
   have := hX.finite_face
   -- the counting map
   let f : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 3 ∧ p.1 ≤ p.2} →
-      {C : Face X // C.rank = 3} := fun p ↦ ⟨p.1.2, p.2.2.1⟩
+      {C : Face X // C.rank = 3} := fun p ↦ ⟨p.val.2, p.property.2.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun C ↦ ?_
   -- its fibre over `C`: the vertices of `C`
-  rw [← natCard_vertices_le hX C.1]
+  rw [← natCard_vertices_le hX C.val]
   refine Nat.card_congr
-    { toFun := fun p ↦ ⟨p.1.1.1, p.1.2.2.2.trans_eq (congrArg Subtype.val p.2), p.1.2.1⟩
-      invFun := fun v ↦ ⟨⟨(v.1, C.1), v.2.2, C.2, v.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.1, p.val.property.2.2.trans_eq (congrArg Subtype.val p.property),
+        p.val.property.1⟩
+      invFun := fun v ↦ ⟨⟨(v.val, C.val), v.property.2, C.property, v.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, C'⟩, hp⟩, hC⟩ ↦ by subst hC; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -114,13 +117,14 @@ theorem natCard_flag_twoFace_top_eq_finsum (hX : PolytopeSet X) (n : ℕ) :
   have := hX.finite_face
   -- the counting map
   let f : {p : Face X × Face X // p.1.rank = 3 ∧ p.2.rank = n ∧ p.1 ≤ p.2} →
-      {C : Face X // C.rank = 3} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {C : Face X // C.rank = 3} := fun p ↦ ⟨p.val.1, p.property.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun C ↦ ?_
   -- its fibre over `C`: the faces of rank `n` containing `C`
   refine Nat.card_congr
-    { toFun := fun p ↦ ⟨p.1.1.2, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2, p.1.2.2.1⟩
-      invFun := fun F ↦ ⟨⟨(C.1, F.1), C.2, F.2.2, F.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2, p.val.property.2.1⟩
+      invFun := fun F ↦ ⟨⟨(C.val, F.val), C.property, F.property.2, F.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨C', F⟩, hp⟩, hC⟩ ↦ by subst hC; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -137,15 +141,18 @@ theorem natCard_flag_vertex_twoFace_top_eq_finsum (hX : PolytopeSet X) (n : ℕ)
   -- the counting map
   let f : {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = 3 ∧ t.2.2.rank = n ∧
         t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} → {C : Face X // C.rank = 3} :=
-    fun t ↦ ⟨t.1.2.1, t.2.2.1⟩
+    fun t ↦ ⟨t.val.2.1, t.property.2.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun C ↦ ?_
   -- its fibre over `C`: the vertices of `C` times the faces of rank `n` containing `C`
-  rw [← natCard_vertices_le hX C.1, ← Nat.card_prod]
+  rw [← natCard_vertices_le hX C.val, ← Nat.card_prod]
   refine Nat.card_congr
-    { toFun := fun t ↦ (⟨t.1.1.1, t.1.2.2.2.2.1.trans_eq (congrArg Subtype.val t.2), t.1.2.1⟩,
-        ⟨t.1.1.2.2, (congrArg Subtype.val t.2).symm.trans_le t.1.2.2.2.2.2, t.1.2.2.2.1⟩)
-      invFun := fun q ↦ ⟨⟨(q.1.1, C.1, q.2.1), q.1.2.2, C.2, q.2.2.2, q.1.2.1, q.2.2.1⟩, rfl⟩
+    { toFun := fun t ↦ (⟨t.val.val.1,
+        t.val.property.2.2.2.1.trans_eq (congrArg Subtype.val t.property), t.val.property.1⟩,
+        ⟨t.val.val.2.2, (congrArg Subtype.val t.property).symm.trans_le t.val.property.2.2.2.2,
+            t.val.property.2.2.1⟩)
+      invFun := fun q ↦ ⟨⟨(q.1.val, C.val, q.2.val), q.1.property.2, C.property, q.2.property.2,
+          q.1.property.1, q.2.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, e, F⟩, ht⟩, hp⟩ ↦ by subst hp; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -163,7 +170,7 @@ private theorem rank_self_eq_six (hX : PolytopeSet X)
     (hd : Module.finrank ℝ (vectorSpan ℝ X) = 5) :
     (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = 6 := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -176,7 +183,7 @@ private theorem rank_self_eq_six (hX : PolytopeSet X)
 private theorem finrank_vectorSpan_facet (G : Face X) (hG : G.rank = 5) :
     Module.finrank ℝ (vectorSpan ℝ (G : Set E)) = 4 := by
   have hne : (G : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by simp [(Face.rank_eq_zero_iff G).2 h0] at hG
+    ne_empty_iff_nonempty.1 fun h0 ↦ by simp [(Face.rank_eq_zero_iff G).2 h0] at hG
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
   omega
 
@@ -214,7 +221,7 @@ theorem natCard_flag_one_four_eq (hX : PolytopeSet X)
         Nat.card {K : Face (G : Set E) // K.rank = 3} -
         Nat.card {K : Face (G : Set E) // K.rank = 4}) = 0 :=
     Finset.sum_eq_zero fun G _ ↦
-      euler_four (G.1.isFaceOf.polytopeSet hX) (finrank_vectorSpan_facet G.1 G.2)
+      euler_four (G.val.isFaceOf.polytopeSet hX) (finrank_vectorSpan_facet G.val G.property)
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum
   rw [finsum_eq_sum_of_fintype] at h0 h1 h2 h3
   have hridge' : (Nat.card {p : Face X × Face X // p.1.rank = 4 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2} : ℤ) =
@@ -235,15 +242,16 @@ theorem natCard_flag_one_four_eq (hX : PolytopeSet X)
 above `v`. -/
 private theorem natCard_flag_vertex_eq_finsum (hX : PolytopeSet X) (k : ℕ) :
     Nat.card {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = k ∧ p.1 ≤ p.2} =
-      ∑ᶠ v : {v : Face X // v.rank = 1}, Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = k} := by
+      ∑ᶠ v : {v : Face X // v.rank = 1}, Nat.card {H : Face X // v.val ≤ H ∧ H.rank = k} := by
   have := hX.finite_face
   let f : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = k ∧ p.1 ≤ p.2} →
-      {v : Face X // v.rank = 1} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {v : Face X // v.rank = 1} := fun p ↦ ⟨p.val.1, p.property.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun v ↦ ?_
   refine Nat.card_congr
-    { toFun := fun p ↦ ⟨p.1.1.2, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2, p.1.2.2.1⟩
-      invFun := fun H ↦ ⟨⟨(v.1, H.1), v.2, H.2.2, H.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2, p.val.property.2.1⟩
+      invFun := fun H ↦ ⟨⟨(v.val, H.val), v.property, H.property.2, H.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v', H⟩, hp⟩, hv⟩ ↦ by subst hv; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -275,16 +283,17 @@ private theorem euler_vertex_top (hX : PolytopeSet X)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, hcard] at h
   have h0 : Nat.card {H : Face X // v ≤ H ∧ H.rank = 0} = 0 := by
     refine Nat.card_eq_zero.2 (Or.inl ⟨fun H ↦ ?_⟩)
-    have := (Face.rank_strictMono hX).monotone H.2.1
+    have := (Face.rank_strictMono hX).monotone H.property.1
     omega
   have h1 : Nat.card {H : Face X // v ≤ H ∧ H.rank = 1} = 1 := by
     refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun H L ↦ ?_⟩, ⟨⟨v, le_rfl, hv⟩⟩⟩
-    exact Subtype.ext ((eq_of_le_of_rank_eq hX H.2.1 (by rw [H.2.2, hv])).symm.trans
-      (eq_of_le_of_rank_eq hX L.2.1 (by rw [L.2.2, hv])))
+    exact Subtype.ext ((eq_of_le_of_rank_eq hX H.property.1 (by rw [H.property.2, hv])).symm.trans
+      (eq_of_le_of_rank_eq hX L.property.1 (by rw [L.property.2, hv])))
   have h6 : Nat.card {H : Face X // v ≤ H ∧ H.rank = 6} = 1 := by
     refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun H L ↦ ?_⟩, ⟨⟨T, hvT.le, hT⟩⟩⟩
-    have key : ∀ H : {H : Face X // v ≤ H ∧ H.rank = 6}, H.1 = T := fun H ↦
-      eq_of_le_of_rank_eq hX (fun _ h' ↦ H.1.isFaceOf.isExtreme.subset h') (by rw [H.2.2, hT])
+    have key : ∀ H : {H : Face X // v ≤ H ∧ H.rank = 6}, H.val = T := fun H ↦
+      eq_of_le_of_rank_eq hX (fun _ h' ↦ H.val.isFaceOf.isExtreme.subset h') (by rw [H.property.2,
+                                                                                   hT])
     exact Subtype.ext ((key H).trans (key L).symm)
   rw [h0, h1, h6] at h
   push_cast at h
@@ -305,14 +314,15 @@ theorem natCard_flag_zero_three_eq (hX : PolytopeSet X)
   have := hX.finite_face
   have := Fintype.ofFinite {v : Face X // v.rank = 1}
   have hsum : ∑ v : {v : Face X // v.rank = 1},
-      ((Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 2} : ℤ) -
-        Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 3} +
-        Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 4} -
-        Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = 5}) = 0 :=
-    Finset.sum_eq_zero fun v _ ↦ euler_vertex_top hX hd v.1 v.2
+      ((Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 2} : ℤ) -
+        Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 3} +
+        Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 4} -
+        Nat.card {H : Face X // v.val ≤ H ∧ H.rank = 5}) = 0 :=
+    Finset.sum_eq_zero fun v _ ↦ euler_vertex_top hX hd v.val v.property
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib] at hsum
   have key : ∀ k, (Nat.card {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = k ∧ p.1 ≤ p.2} :
-      ℤ) = ∑ v : {v : Face X // v.rank = 1}, (Nat.card {H : Face X // v.1 ≤ H ∧ H.rank = k} : ℤ) :=
+      ℤ) = ∑ v : {v : Face X // v.rank = 1}, (Nat.card {H : Face X // v.val ≤ H ∧ H.rank =
+          k} : ℤ) :=
     fun k ↦ by
       rw [natCard_flag_vertex_eq_finsum hX k, Nat.cast_finsum, finsum_eq_sum_of_fintype]
   have e1 := natCard_flag_vertex_edge hX
@@ -364,14 +374,14 @@ theorem natCard_flag_zero_two_four_eq (hX : PolytopeSet X)
   have key : ∀ j, (Nat.card {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = j ∧
         t.2.2.rank = 5 ∧ t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} : ℤ) =
       ∑ p : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2},
-        (Nat.card {H : Face X // p.1.1 ≤ H ∧ H ≤ p.1.2 ∧ H.rank = j} : ℤ) := fun j ↦ by
+        (Nat.card {H : Face X // p.val.1 ≤ H ∧ H ≤ p.val.2 ∧ H.rank = j} : ℤ) := fun j ↦ by
     rw [natCard_flag_vertex_mid_top_eq_finsum hX j 5, Nat.cast_finsum, finsum_eq_sum_of_fintype]
   have hsum : ∑ p : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2},
-      ((Nat.card {H : Face X // p.1.1 ≤ H ∧ H ≤ p.1.2 ∧ H.rank = 2} : ℤ) -
-        Nat.card {H : Face X // p.1.1 ≤ H ∧ H ≤ p.1.2 ∧ H.rank = 3} +
-        Nat.card {H : Face X // p.1.1 ≤ H ∧ H ≤ p.1.2 ∧ H.rank = 4}) =
+      ((Nat.card {H : Face X // p.val.1 ≤ H ∧ H ≤ p.val.2 ∧ H.rank = 2} : ℤ) -
+        Nat.card {H : Face X // p.val.1 ≤ H ∧ H ≤ p.val.2 ∧ H.rank = 3} +
+        Nat.card {H : Face X // p.val.1 ≤ H ∧ H ≤ p.val.2 ∧ H.rank = 4}) =
       ∑ p : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 5 ∧ p.1 ≤ p.2}, (2 : ℤ) :=
-    Finset.sum_congr rfl fun p _ ↦ euler_between hX p.2.1 p.2.2.1 p.2.2.2
+    Finset.sum_congr rfl fun p _ ↦ euler_between hX p.property.1 p.property.2.1 p.property.2.2
   rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
     ← Nat.card_eq_fintype_card] at hsum
   have k2 := key 2

@@ -43,7 +43,7 @@ omit [Fintype n] in
 @[simp] lemma conjTranspose_map_toAdele {m k} (a : Matrix m k E) : (a.map toAdele)ᴴ =
   aᴴ.map toAdele := by aesop
 
-lemma Space.map_J : V.J.map toAdele = V.x⁻¹.1ᴴ * stdForm E s * V.x⁻¹ :=
+lemma Space.map_J : V.J.map toAdele = V.x⁻¹.valᴴ * stdForm E s * V.x⁻¹ :=
   (gram_inv_of_gram_eq V.gram_point).symm
 
 /-- The matrix J over E of a space (J, x) is invertible. -/
@@ -52,7 +52,7 @@ lemma Space.map_J : V.J.map toAdele = V.x⁻¹.1ᴴ * stdForm E s * V.x⁻¹ :=
 lemma Space.map_J_inv_mul_map_J : V.J⁻¹.map toAdele * V.J.map toAdele = 1 :=
   GeneralLinearGroup.coe_map_inv_mul_map _ V.isUnit_J.unit
 
-lemma Space.map_J_inv : V.J⁻¹.map toAdele = V.x * stdForm E s * V.x.1ᴴ := left_inv_eq_right_inv
+lemma Space.map_J_inv : V.J⁻¹.map toAdele = V.x * stdForm E s * V.x.valᴴ := left_inv_eq_right_inv
     V.map_J_inv_mul_map_J (by simp [← mul_assoc, mul_eq_one_comm, gram_point])
 
 /-- The matrix J over E of a space (J, x) is hermitian: Jᴴ = J. -/

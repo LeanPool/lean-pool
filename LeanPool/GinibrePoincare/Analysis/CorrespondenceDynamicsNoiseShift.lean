@@ -62,9 +62,9 @@ theorem correspondenceNoiseShift_continuous (n : ℕ) :
   apply Continuous.subtype_mk
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hN : Continuous (fun p : (ℝ≥0 × GinibreContinuousNoise n) × ℝ => p.1.2.val) :=
-    continuous_subtype_val.comp (continuous_snd.comp continuous_fst)
+    continuous_subtypeVal.comp (continuous_snd.comp continuous_fst)
   have hs : Continuous (fun p : (ℝ≥0 × GinibreContinuousNoise n) × ℝ => (p.1.1 : ℝ)) :=
-    continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
+    NNReal.continuous_coe.comp (continuous_fst.comp continuous_fst)
   exact (continuous_eval.comp (hN.prodMk (hs.add (continuous_snd.max continuous_const)))).sub
     (continuous_eval.comp (hN.prodMk hs))
 
@@ -89,7 +89,7 @@ theorem correspondenceNoiseShift_actual {Ω : Type*} [MeasurableSpace Ω]
       ((brownianFamilyShift B s (j, 0) (max t 0).toNNReal ω : ℂ) + Complex.I *
         (brownianFamilyShift B s (j, 1) (max t 0).toNNReal ω : ℂ))) = _
   have ht : (max t 0).toNNReal = t.toNNReal := by
-    apply Subtype.ext
+    apply NNReal.eq
     simp [Real.toNNReal]
   rw [ht]
   rfl

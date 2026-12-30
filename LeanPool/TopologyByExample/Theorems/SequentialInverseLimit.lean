@@ -40,7 +40,7 @@ abbrev Limit := {x : ∀ n, X n // x ∈ carrier f}
 /-- The continuous coordinate projection. -/
 def projection (n : ℕ) : C(Limit f, X n) where
   toFun x := x.val n
-  continuous_toFun := (continuous_apply n).comp continuous_subtype_val
+  continuous_toFun := (continuous_apply n).comp continuous_subtypeVal
 
 /-- Successive projections obey the bonding equation. -/
 @[simp] theorem bonding_projection (n : ℕ) (x : Limit f) :

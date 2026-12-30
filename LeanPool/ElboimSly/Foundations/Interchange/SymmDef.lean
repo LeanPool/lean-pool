@@ -48,17 +48,17 @@ end LatticeAut
 
 /-- The action of a lattice automorphism on edges. -/
 def edgeEquiv (g : LatticeAut d) : Edge d ≃ Edge d where
-  toFun e := ⟨Sym2.map g.toEquiv e.1, by
-    obtain ⟨u, v, h, hadj⟩ := e.2
+  toFun e := ⟨Sym2.map g.toEquiv e.val, by
+    obtain ⟨u, v, h, hadj⟩ := e.property
     exact ⟨g.toEquiv u, g.toEquiv v, by rw [h]; rfl, (g.adj u v).mpr hadj⟩⟩
-  invFun e := ⟨Sym2.map g.toEquiv.symm e.1, by
-    obtain ⟨u, v, h, hadj⟩ := e.2
+  invFun e := ⟨Sym2.map g.toEquiv.symm e.val, by
+    obtain ⟨u, v, h, hadj⟩ := e.property
     exact ⟨g.toEquiv.symm u, g.toEquiv.symm v, by rw [h]; rfl, (g.symm.adj u v).mpr hadj⟩⟩
   left_inv e := Subtype.ext (by simp [Sym2.map_map])
   right_inv e := Subtype.ext (by simp [Sym2.map_map])
 
 theorem edgeEquiv_val (g : LatticeAut d) (e : Edge d) :
-    (edgeEquiv g e).1 = Sym2.map g.toEquiv e.1 := rfl
+    (edgeEquiv g e).val = Sym2.map g.toEquiv e.val := rfl
 
 theorem edgeEquiv_mem (g : LatticeAut d) (e : Edge d) (z : Fin d → ℤ) :
     (edgeEquiv g e).Mem (g.toEquiv z) ↔ e.Mem z := by

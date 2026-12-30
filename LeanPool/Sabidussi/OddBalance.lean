@@ -295,7 +295,7 @@ def Derangement (S : Finset V) :=
 
 noncomputable instance Derangement.instFintype (S : Finset V) : Fintype (Derangement S) :=
   Fintype.ofInjective
-    (fun d : Derangement S => (d.1 : {v // v ∈ S} → {v // v ∈ S})) <| by
+    (fun d : Derangement S => (d.val : {v // v ∈ S} → {v // v ∈ S})) <| by
       intro d e h
       apply Subtype.ext
       apply Equiv.ext
@@ -303,21 +303,21 @@ noncomputable instance Derangement.instFintype (S : Finset V) : Fintype (Derange
 
 /-- The choice of partners induced by a derangement: each vertex is sent to its image. -/
 def Derangement.choice {S : Finset V} (d : Derangement S) : Choice S :=
-  fun v => ⟨d.1 v, by
+  fun v => ⟨d.val v, by
     intro h
-    exact d.2 v (Subtype.ext h)⟩
+    exact d.property v (Subtype.ext h)⟩
 
 /-- The inverse derangement. -/
 def Derangement.inv {S : Finset V} (d : Derangement S) : Derangement S :=
-  ⟨d.1.symm, fun v h => d.2 v <| by
+  ⟨d.val.symm, fun v h => d.property v <| by
     calc
-      d.1 v = d.1 (d.1.symm v) := congrArg d.1 h.symm
-      _ = v := d.1.apply_symm_apply v⟩
+      d.val v = d.val (d.val.symm v) := congrArg d.val h.symm
+      _ = v := d.val.apply_symm_apply v⟩
 
 omit [DecidableEq V] [Fintype V] in
 lemma Derangement.inv_inv {S : Finset V} (d : Derangement S) : d.inv.inv = d := by
   apply Subtype.ext
-  exact d.1.symm_symm
+  exact d.val.symm_symm
 
 omit [DecidableEq V] [Fintype V] in
 lemma choiceTerm_derangement_inv
@@ -330,14 +330,14 @@ lemma choiceTerm_derangement_inv
     (∏ v : {v // v ∈ S},
         b v (d.inv.choice v) (x v) (x (d.inv.choice v))) =
         ∏ v : {v // v ∈ S},
-          b (d.1.symm v) v (x (d.1.symm v)) (x v) := by
+          b (d.val.symm v) v (x (d.val.symm v)) (x v) := by
             apply Fintype.prod_congr
             intro v
             exact hsymm _ _ _ _
     _ = ∏ v : {v // v ∈ S}, b v (d.choice v) (x v) (x (d.choice v)) := by
       simpa [Derangement.choice, Derangement.inv] using
-        (d.1.symm.prod_comp (fun v : {v // v ∈ S} =>
-          b v (d.1 v) (x v) (x (d.1 v))))
+        (d.val.symm.prod_comp (fun v : {v // v ∈ S} =>
+          b v (d.val v) (x v) (x (d.val v))))
 
 lemma totalChoiceTerm_derangement_inv
     (b : V → V → Fin 3 → Fin 3 → F2)
@@ -355,26 +355,26 @@ lemma totalChoiceTerm_eq_zero_of_derangement_inv_eq_self
     (S : Finset V) (hS : S.Nonempty) (d : Derangement S) (hd : d.inv = d) :
     totalChoiceTerm b S d.choice = 0 := by
   let v₀ : {v // v ∈ S} := ⟨hS.choose, hS.choose_spec⟩
-  let v₁ : {v // v ∈ S} := d.1 v₀
-  have hne : v₀ ≠ v₁ := (d.2 v₀).symm
-  have hsigma : d.1.symm = d.1 := congrArg Subtype.val hd
-  have hcycle : d.1 v₁ = v₀ := by
-    have h := d.1.symm_apply_apply v₀
+  let v₁ : {v // v ∈ S} := d.val v₀
+  have hne : v₀ ≠ v₁ := (d.property v₀).symm
+  have hsigma : d.val.symm = d.val := congrArg Subtype.val hd
+  have hcycle : d.val v₁ = v₀ := by
+    have h := d.val.symm_apply_apply v₀
     rw [hsigma] at h
     exact h
   apply totalChoiceTerm_eq_zero_of_twoCycle b hsymm hrow S d.choice v₀ v₁ hne
   · rfl
   · exact congrArg Subtype.val hcycle
   · intro v hv
-    apply d.1.injective
+    apply d.val.injective
     calc
-      d.1 v = v₀ := Subtype.ext hv
-      _ = d.1 v₁ := hcycle.symm
+      d.val v = v₀ := Subtype.ext hv
+      _ = d.val v₁ := hcycle.symm
   · intro v hv
-    apply d.1.injective
+    apply d.val.injective
     calc
-      d.1 v = v₁ := Subtype.ext hv
-      _ = d.1 v₀ := rfl
+      d.val v = v₁ := Subtype.ext hv
+      _ = d.val v₀ := rfl
 
 /-- A choice of partners whose image covers every vertex of `S`. -/
 def CoveredChoice (S : Finset V) :=
@@ -382,46 +382,46 @@ def CoveredChoice (S : Finset V) :=
 
 noncomputable instance CoveredChoice.instFintype (S : Finset V) :
     Fintype (CoveredChoice S) :=
-  Fintype.ofInjective (fun f : CoveredChoice S => f.1) Subtype.val_injective
+  Fintype.ofInjective (fun f : CoveredChoice S => f.val) Subtype.val_injective
 
 /-- A covering choice of partners is a bijection, hence a derangement. -/
 noncomputable def CoveredChoice.toDerangement {S : Finset V}
     (c : CoveredChoice S) : Derangement S := by
-  let r : {w // w ∈ S} → {v // v ∈ S} := fun w => Classical.choose (c.2 w)
-  have hr (w : {w // w ∈ S}) : (c.1 (r w) : V) = w :=
-    Classical.choose_spec (c.2 w)
+  let r : {w // w ∈ S} → {v // v ∈ S} := fun w => Classical.choose (c.property w)
+  have hr (w : {w // w ∈ S}) : (c.val (r w) : V) = w :=
+    Classical.choose_spec (c.property w)
   have rinj : Function.Injective r := by
     intro w z h
     apply Subtype.ext
     calc
-      (w : V) = c.1 (r w) := (hr w).symm
-      _ = c.1 (r z) := by rw [h]
+      (w : V) = c.val (r w) := (hr w).symm
+      _ = c.val (r z) := by rw [h]
       _ = z := hr z
   have rsurj : Function.Surjective r :=
     (Finite.injective_iff_surjective.mp rinj)
-  have hmem (v : {v // v ∈ S}) : (c.1 v : V) ∈ S := by
+  have hmem (v : {v // v ∈ S}) : (c.val v : V) ∈ S := by
     obtain ⟨w, rfl⟩ := rsurj v
     rw [hr]
-    exact w.2
-  let g : {v // v ∈ S} → {v // v ∈ S} := fun v => ⟨c.1 v, hmem v⟩
+    exact w.property
+  let g : {v // v ∈ S} → {v // v ∈ S} := fun v => ⟨c.val v, hmem v⟩
   have gsurj : Function.Surjective g := by
     intro w
-    obtain ⟨v, hv⟩ := c.2 w
+    obtain ⟨v, hv⟩ := c.property w
     exact ⟨v, Subtype.ext hv⟩
   let σ : Equiv.Perm {v // v ∈ S} :=
     Equiv.ofBijective g ((Fintype.bijective_iff_surjective_and_card g).2 ⟨gsurj, rfl⟩)
-  exact ⟨σ, fun v hv => (c.1 v).2 <| by
+  exact ⟨σ, fun v hv => (c.val v).property <| by
     have := congrArg Subtype.val hv
     exact this⟩
 
 /-- The covering choice of partners underlying a derangement. -/
 def Derangement.toCoveredChoice {S : Finset V} (d : Derangement S) : CoveredChoice S :=
-  ⟨d.choice, fun w => ⟨d.1.symm w, by
-    exact congrArg Subtype.val (d.1.apply_symm_apply w)⟩⟩
+  ⟨d.choice, fun w => ⟨d.val.symm w, by
+    exact congrArg Subtype.val (d.val.apply_symm_apply w)⟩⟩
 
 omit [DecidableEq V] in
 lemma CoveredChoice.toDerangement_choice {S : Finset V} (c : CoveredChoice S) :
-    c.toDerangement.choice = c.1 := by
+    c.toDerangement.choice = c.val := by
   funext v
   apply Subtype.ext
   rfl
@@ -474,13 +474,13 @@ lemma sum_coveredChoice_totalChoiceTerm_eq_zero
     (hsymm : ∀ v u a c, b v u a c = b u v c a)
     (hrow : ∀ v u a, ∑ c : Fin 3, b v u a c = 0)
     (S : Finset V) (hS : S.Nonempty) :
-    (∑ c : CoveredChoice S, totalChoiceTerm b S c.1) = 0 := by
+    (∑ c : CoveredChoice S, totalChoiceTerm b S c.val) = 0 := by
   calc
-    (∑ c : CoveredChoice S, totalChoiceTerm b S c.1) =
+    (∑ c : CoveredChoice S, totalChoiceTerm b S c.val) =
         ∑ d : Derangement S, totalChoiceTerm b S d.choice := by
           apply Fintype.sum_equiv (coveredChoiceEquivDerangement S)
           intro c
-          change totalChoiceTerm b S c.1 =
+          change totalChoiceTerm b S c.val =
             totalChoiceTerm b S c.toDerangement.choice
           exact congrArg (totalChoiceTerm b S)
             (CoveredChoice.toDerangement_choice c).symm
@@ -499,7 +499,7 @@ lemma sum_choice_totalChoiceTerm_eq_zero
       (∑ f ∈ Finset.univ.filter covers, totalChoiceTerm b S f) = 0 := by
     calc
       (∑ f ∈ Finset.univ.filter covers, totalChoiceTerm b S f) =
-          ∑ c : CoveredChoice S, totalChoiceTerm b S c.1 := by
+          ∑ c : CoveredChoice S, totalChoiceTerm b S c.val := by
             exact Finset.sum_subtype (Finset.univ.filter covers) (by
               intro f
               simp [covers]) (fun f => totalChoiceTerm b S f)
@@ -546,7 +546,7 @@ theorem cast_solutions_card_eq_one
   · simpa using (sum_one_fin3_assignments (V := V))
   · intro S hSpow hSne
     apply sum_obstruction_product_eq_zero b hsymm hrow S
-    simpa only [Finset.nonempty_iff_ne_empty] using hSne
+    simpa only [Finset.ne_empty_iff_nonempty] using hSne
   · simp
 
 theorem solutions_card_odd

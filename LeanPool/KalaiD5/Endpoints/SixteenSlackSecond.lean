@@ -48,7 +48,7 @@ private theorem facet_finrank_eq_four (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) :
     PolytopeSet (F : Set E) ∧ finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hr := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   exact ⟨F.isFaceOf.polytopeSet hX, by omega⟩
 
@@ -79,7 +79,7 @@ theorem toricTau_nonneg [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : 
     refine finsum_nonneg fun π ↦ ?_
     induction π using Quotient.inductionOn with
     | h G =>
-      obtain ⟨hFp, h4⟩ := facet_finrank_eq_four hX G.2
+      obtain ⟨hFp, h4⟩ := facet_finrank_eq_four hX G.property
       exact hFp.toricG2_nonneg (by omega)
   linarith
 
@@ -123,7 +123,7 @@ theorem three_mul_toricTau_sub_incidenceSurplus_le [FiniteDimensional ℝ E]
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a) :
     3 * (toricTau X - incidenceSurplus X) ≤
       ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-        pairLift squareCost squareCost_neg π.1 := by
+        pairLift squareCost squareCost_neg π.val := by
   classical
   have := hX.finite_face
   have : Finite (AntipodalPairs X 5) := Quotient.finite _
@@ -134,14 +134,15 @@ theorem three_mul_toricTau_sub_incidenceSurplus_le [FiniteDimensional ℝ E]
     intro π hπ
     induction π using Quotient.inductionOn with
     | h G =>
-      exact toricG2_eq_zero_of_charge_le_one_of_ncard_eq_sixteen hX hfull hc h5 h16 G.2 (by
-        change ¬ 2 ≤ charge ((G.1 : Face X) : Set E) at hπ; omega)
+      exact toricG2_eq_zero_of_charge_le_one_of_ncard_eq_sixteen hX hfull hc h5 h16 G.property (by
+        change ¬ 2 ≤ charge ((G.val : Face X) : Set E) at hπ; omega)
   have hhigh : ∀ π : AntipodalPairs X 5, 2 ≤ pairCharge π →
       3 * pairLift toricG2 toricG2_neg π ≤ pairLift squareCost squareCost_neg π := by
     intro π hπ
     induction π using Quotient.inductionOn with
     | h G =>
-      exact three_mul_toricG2_le_squareCost_of_ncard_eq_sixteen hX hfull hc h5 h16 hpyr G.2 hπ
+      exact three_mul_toricG2_le_squareCost_of_ncard_eq_sixteen hX hfull hc h5 h16 hpyr G.property
+          hπ
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun π ↦ 2 ≤ pairCharge π),
     Finset.sum_eq_zero fun π hπ ↦ hlow π (Finset.mem_filter.1 hπ).2, add_zero,

@@ -67,8 +67,8 @@ def prodKerEquiv (φ : M →ₗ[R] R) {v : M} (hv : φ v = 1) : (R × LinearMap.
       apply LinearMap.prod_ext
       · ext <;> simp [hv]
       · ext x
-        · simp [LinearMap.mem_ker.mp x.2]
-        · simp [LinearMap.mem_ker.mp x.2])
+        · simp [LinearMap.mem_ker.mp x.property]
+        · simp [LinearMap.mem_ker.mp x.property])
 
 @[simp]
 theorem prodKerEquiv_apply (φ : M →ₗ[R] R) {v : M} (hv : φ v = 1) (x : R × LinearMap.ker φ) :
@@ -78,7 +78,7 @@ theorem prodKerEquiv_apply (φ : M →ₗ[R] R) {v : M} (hv : φ v = 1) (x : R �
 theorem projKer_comp_subtype (φ : M →ₗ[R] R) {v : M} (hv : φ v = 1) :
     (projKer φ hv).comp (LinearMap.ker φ).subtype = LinearMap.id := by
   ext x
-  simp [LinearMap.mem_ker.mp x.2]
+  simp [LinearMap.mem_ker.mp x.property]
 
 /-- The kernel of a linear form taking the value `1` on a finitely generated projective module
 is finitely generated projective. -/
@@ -99,8 +99,8 @@ def kerEquivKer (φ φ' : M →ₗ[R] R) {v : M} (hv : φ v = 1) (hv' : φ' v = 
     LinearMap.ker φ ≃ₗ[R] LinearMap.ker φ' :=
   LinearEquiv.ofLinearMap (f := (projKer φ' hv').comp (LinearMap.ker φ).subtype)
     (g := (projKer φ hv).comp (LinearMap.ker φ').subtype)
-    (by ext x; simp [LinearMap.mem_ker.mp x.2, hv'])
-    (by ext x; simp [LinearMap.mem_ker.mp x.2, hv])
+    (by ext x; simp [LinearMap.mem_ker.mp x.property, hv'])
+    (by ext x; simp [LinearMap.mem_ker.mp x.property, hv])
 
 /-- If linear forms `φ`, `φ'` take the value `1` at `v`, `v'` and have isomorphic kernels, then
 some automorphism of `M` sends `v` to `v'`. -/
@@ -135,7 +135,7 @@ theorem coe_toGL (E : (ι → R) ≃ₗ[R] (ι → R)) :
 /-- The matrix `toGL E` acts on vectors as `E`. -/
 theorem toGL_mulVec (E : (ι → R) ≃ₗ[R] (ι → R)) (x : ι → R) :
     (toGL E : Matrix ι ι R).mulVec x = E x := by
-  rw [coe_toGL, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe]
+  rw [coe_toGL, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_toLinearMap]
 
 end GeneralLinear
 

@@ -88,15 +88,15 @@ theorem norm_cubeDatum_le {f : Vec d → ℝ} (hf : Measurable f)
     {D : ℝ} (hfD : ∀ x, |f x| ≤ D) (hfLp : MemLp f 2 volume) (m : ℕ) :
     ‖boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y => hfD y)‖ ≤
+        (hf.comp measurable_subtypeVal) (fun y => hfD y)‖ ≤
       (eLpNorm f 2 volume).toReal := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y => hfD y)
   have hFae : (fun y => F y) =ᵐ[volumeMeasureOn (wholeSpaceCube d m)] f := by
     filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-        (hf.comp measurable_subtype_coe) (fun y => hfD y),
+        (hf.comp measurable_subtypeVal) (fun y => hfD y),
       ae_restrict_mem hU.isOpen.measurableSet] with y hFy hy
     rw [hFy, domainExtension_of_mem hy]
     rfl
@@ -266,7 +266,7 @@ theorem exists_holderBound_cubeResolvent_tail (mu : PositiveShift)
   let m := k + N
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hfD y)
   have hNm : N ≤ m := Nat.le_add_left N k
   have hBm : euclideanBall x R ⊆ wholeSpaceCube d m :=
@@ -274,7 +274,7 @@ theorem exists_holderBound_cubeResolvent_tail (mu : PositiveShift)
   have hFM : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m), |F y| ≤ D := by
     simpa only [F, hU, abs_of_nonneg hD] using
       abs_boundedMeasurableToScalarL2_le hU
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
   obtain ⟨z, g, hzvalue, hgmem, hgsize, hgrad, hzeq⟩ :=
     exists_interior_equation_alphaShifted_with_gradient A.a hU mu.property
       A.hnu (A.cubeEllipticity m) F hD hFM

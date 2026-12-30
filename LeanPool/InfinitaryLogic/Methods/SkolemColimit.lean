@@ -7,7 +7,6 @@ module
 
 public import Aesop.BuiltinRules
 public import Mathlib.Data.Nat.Notation
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike

@@ -102,8 +102,8 @@ theorem annealedSqrtNormSq_nonneg (sigma : PositiveScalar) (Y : BlockVec d) :
     0 ≤ annealedSqrtNormSq sigma Y := by
   have h1 := vecNormSq_nonneg Y.1
   have h2 := vecNormSq_nonneg Y.2
-  have hs1 := sigma.2.le
-  have hs2 := (inv_pos.2 sigma.2).le
+  have hs1 := sigma.property.le
+  have hs2 := (inv_pos.2 sigma.property).le
   rw [annealedSqrtNormSq]
   positivity
 
@@ -118,7 +118,7 @@ def gaugeRatio (sigmaLow sigmaTop : PositiveScalar) : ℝ :=
 
 theorem gaugeRatio_pos (sigmaLow sigmaTop : PositiveScalar) :
     0 < gaugeRatio sigmaLow sigmaTop :=
-  lt_of_lt_of_le (div_pos sigmaTop.2 sigmaLow.2) (le_max_left _ _)
+  lt_of_lt_of_le (div_pos sigmaTop.property sigmaLow.property) (le_max_left _ _)
 
 /-- **The gauge transport.**  Changing the gauge of the squared length costs at
 most the larger of the two diffusivity ratios. -/
@@ -126,8 +126,8 @@ theorem annealedSqrtNormSq_le_gaugeRatio_mul (sigmaLow sigmaTop : PositiveScalar
     (Y : BlockVec d) :
     annealedSqrtNormSq sigmaTop Y ≤
       gaugeRatio sigmaLow sigmaTop * annealedSqrtNormSq sigmaLow Y := by
-  have hL : (0 : ℝ) < (sigmaLow : ℝ) := sigmaLow.2
-  have hT : (0 : ℝ) < (sigmaTop : ℝ) := sigmaTop.2
+  have hL : (0 : ℝ) < (sigmaLow : ℝ) := sigmaLow.property
+  have hT : (0 : ℝ) < (sigmaTop : ℝ) := sigmaTop.property
   have h1 := vecNormSq_nonneg Y.1
   have h2 := vecNormSq_nonneg Y.2
   have hup : (sigmaTop : ℝ) * vecNormSq Y.1 ≤

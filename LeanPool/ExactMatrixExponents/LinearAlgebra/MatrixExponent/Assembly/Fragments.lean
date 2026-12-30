@@ -456,7 +456,7 @@ theorem realize {F : Type} [Field F] {u : ℕ} {L : Set (Table F)} (P : Bank A D
       (20000 * T * (1 + A.width + D.width + (k + 1) * (10 * P.capacity
         + 4 * d * Fintype.card P.Slot * v))) := by
   intro S
-  let w := fun i : P.Level k d => 2 ^ i.1.val + v
+  let w := fun i : P.Level k d => 2 ^ i.val.val + v
   choose m hm ht using fun i => ht (P.count k d i) (w i) (P.count_range k d hn i).1
     (P.count_range k d hn i).2 (Nat.le_add_left v _)
   have hb := S.realize F (L := L) hu w m (fun _ => Nat.le_add_right _ _) ht
@@ -471,7 +471,7 @@ theorem realize {F : Type} [Field F] {u : ℕ} {L : Set (Table F)} (P : Bank A D
     exact ((Nat.add_le_add_right (P.count_range k d hn i).2 1).trans hv).trans (Nat.le_add_left _ _)
   apply Nat.mul_le_mul_left
   change 1 + A.width + D.width + (∑ i, 2 ^ P.localWidth k d i) +
-    (∑ i, 2 ^ P.count k d i * (2 ^ i.1.val + v)) ≤ _
+    (∑ i, 2 ^ P.count k d i * (2 ^ i.val.val + v)) ≤ _
   simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul]
   linarith only [P.local_volume k d, P.packet_volume k d,
     Nat.mul_le_mul_right v (P.packet_count k d)]
@@ -785,7 +785,7 @@ open scoped Classical in
 _) hd) (rows (max m m') (bits k k') i.1.val v)`. -/
 def control (hd : d ≤ 2 ^ p) (v : (input m m' p w).obj) : (S m V k m' V' k' d).peers.obj :=
   fun i => Peers.decode ((P m V k m' V' k').portTable i (host _ _ _ _ _ _) hd)
-    (rows (max m m') (bits k k') i.1.val v)
+    (rows (max m m') (bits k k') i.val.val v)
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.PeerLayout
 end

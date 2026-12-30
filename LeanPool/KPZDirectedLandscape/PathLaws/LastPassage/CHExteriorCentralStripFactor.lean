@@ -136,8 +136,8 @@ theorem ch_exterior_central_strip_factor
   -- The union of the two closed exterior strips is compact.
   have hcompact : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   let B : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, f t + δ ≤ p 0 t}
@@ -145,9 +145,9 @@ theorem ch_exterior_central_strip_factor
   obtain ⟨_, _, _, _, hcond⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hcompact f g hfg hxg hyg
   let linc : Icc (0 : ℝ) 1 → Icc (0 : ℝ) (T : ℝ) :=
-    fun t => ⟨t, t.2.1, le_trans t.2.2 (hst.trans htT).le⟩
+    fun t => ⟨t, t.property.1, le_trans t.property.2 (hst.trans htT).le⟩
   let rinc : Icc ((T : ℝ) - 1) T → Icc (0 : ℝ) (T : ℝ) :=
-    fun t => ⟨t, le_trans (hs.trans hst).le t.2.1, t.2.2⟩
+    fun t => ⟨t, le_trans (hs.trans hst).le t.property.1, t.property.2⟩
   let D : Set (Fin (n + 1) → (C(Icc (0 : ℝ) 1, ℝ) × C(Icc ((T : ℝ) - 1) T, ℝ))) :=
     {q | (∀ t, StrictMono (fun i => (q i).1 t)) ∧
       (∀ t, StrictMono (fun i => (q i).2 t)) ∧
@@ -163,23 +163,23 @@ theorem ch_exterior_central_strip_factor
     · rintro ⟨ho, δ, hδ, hw⟩
       refine ⟨?_, ?_, δ, hδ, ?_, ?_⟩
       · intro t
-        exact ho (linc t) (Or.inl t.2.2)
+        exact ho (linc t) (Or.inl t.property.2)
       · intro t
-        exact ho (rinc t) (Or.inr t.2.1)
+        exact ho (rinc t) (Or.inr t.property.1)
       · intro t
-        exact hw (linc t) (Or.inl t.2.2)
+        exact hw (linc t) (Or.inl t.property.2)
       · intro t
-        exact hw (rinc t) (Or.inr t.2.1)
+        exact hw (rinc t) (Or.inr t.property.1)
     · rintro ⟨hl, hr, δ, hδ, hwl, hwr⟩
       refine ⟨?_, δ, hδ, ?_⟩
       · intro t ht
         rcases ht with ht | ht
-        · exact hl ⟨t, t.2.1, ht⟩
-        · exact hr ⟨t, ht, t.2.2⟩
+        · exact hl ⟨t, t.property.1, ht⟩
+        · exact hr ⟨t, ht, t.property.2⟩
       · intro t ht
         rcases ht with ht | ht
-        · exact hwl ⟨t, t.2.1, ht⟩
-        · exact hwr ⟨t, ht, t.2.2⟩
+        · exact hwl ⟨t, t.property.1, ht⟩
+        · exact hwr ⟨t, ht, t.property.2⟩
   -- Apply the unconditioned vector split, then restrict and project its product law.
   obtain ⟨hm, hsplit⟩ := ch_brownian_bridge_vector_exterior_central_split_law hs hst htT x y
   change cond μ A = cond μ B at hcond

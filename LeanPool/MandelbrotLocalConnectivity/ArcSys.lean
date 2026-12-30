@@ -249,7 +249,8 @@ theorem last (hp : 2 ≤ p) (b : C(I, Sph)) (hb : (sys hS hBJ a p φ H).HArc 0 b
   · -- the arc avoids the rays: push it into the tree
     have hom1 : Hom 𝒟 β β₁ := Z.hom_of_ohom pβ q1 q2
     have It : ∀ t : I, t ≠ 0 → t ≠ 1 → (t : ℝ) ∈ Ioo (0 : ℝ) 1 := fun t h0 h1 => ⟨lt_of_le_of_ne
-        t.2.1 fun h => h0 (Subtype.ext h.symm), lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)⟩
+        t.property.1 fun h => h0 (Subtype.ext h.symm), lt_of_le_of_ne t.property.2 fun h => h1
+            (Subtype.ext h)⟩
     have b1 : Hom ((sys hS hBJ a p φ H).Fl 0) b (inc.comp β₁) := by
       rw [← hpre] at hom1; have := AmpFinal.Hom.map inc hom1; rwa [hβ'] at this
     rcases X.retract hDc hDT (b := β₁) q1.1 q1.2.1 q1.2.2 (fun θ hθ x hx t t0 t1 h => by
@@ -267,8 +268,9 @@ theorem last (hp : 2 ≤ p) (b : C(I, Sph)) (hb : (sys hS hBJ a p φ H).HArc 0 b
     have h1 : ∀ t ∈ Ioo (0 : ℝ) 1, rad Ψ θ t ∉ tree a p φ := fun t ht => X.out _ (q_pos ht)
     have hv := rad_VA X hDT (hfoot θ hθ)
     obtain ⟨b₁, c₁, h2, h3, h4⟩ := hd _ (varc_off M H hJ hAF hS hBJ X hp hv h1) fun t t0 t1 => by
-      have ht : (t : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨lt_of_le_of_ne t.2.1 fun h => t0 (Subtype.ext h.symm),
-          lt_of_le_of_ne t.2.2 fun h => t1 (Subtype.ext h)⟩
+      have ht : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
+          ⟨lt_of_le_of_ne t.property.1 fun h => t0 (Subtype.ext h.symm),
+          lt_of_le_of_ne t.property.2 fun h => t1 (Subtype.ext h)⟩
       rw [va_of hv ht.2]
       rintro ⟨w, hw, hw'⟩
       exact h1 t ht (OnePoint.coe_injective hw' ▸ hw)

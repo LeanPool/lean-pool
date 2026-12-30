@@ -46,12 +46,12 @@ theorem four_pow_le_exp (m : ℕ) : (4 : ℝ) ^ m ≤ Real.exp (2 * m) := by
     have h : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
     nlinarith
   calc (4 : ℝ) ^ m ≤ (Real.exp 2) ^ m := pow_le_pow_left₀ (by norm_num) h4 m
-    _ = Real.exp (2 * m) := by rw [← Real.exp_nat_mul]; ring_nf
+    _ = Real.exp (2 * m) := by rw [← Real.exp_natCast_mul]; ring_nf
 
 theorem isRegularPath_canonical {Ω : Type*} {d : ℕ} (N : Ω → Measure (Dir d × ℝ)) (ω : Ω) :
     IsRegularPath (canonical d N ω) := by
   intro t
-  obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := N ω) (t : ℝ) t.2
+  obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := N ω) (t : ℝ) t.val_nonneg
   refine ⟨δ.toNNReal, Real.toNNReal_pos.2 hδ, fun s hts hst => ?_⟩
   have h1 : (t : ℝ) ≤ s := hts
   have h2 : (s : ℝ) < t + δ := by
@@ -134,7 +134,7 @@ theorem sa_base_coupling (d : ℕ) (hd : 1 ≤ d) :
         rw [ENNReal.ofReal_lt_ofReal_iff (by positivity)]
         rw [ha_def]; nlinarith [pow_pos (by linarith : (0 : ℝ) < n) 10]
       obtain ⟨t, ht⟩ := lt_iSup_iff.1 (lt_of_lt_of_le h45 hω)
-      refine ⟨t.1, t.2, ?_⟩
+      refine ⟨t.val, t.property, ?_⟩
       have := (ENNReal.ofReal_lt_ofReal_iff'.1 ht).1
       exact this.le
     · -- the arithmetic

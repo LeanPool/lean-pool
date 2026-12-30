@@ -72,7 +72,7 @@ end CycRec
 
 omit [MeasurableSpace I] in
 theorem CycEntry.cut_cut (e : CycEntry I d) {a b : ℝ≥0∞} (h : b ≤ a) : (e.cut a).cut b = e.cut b :=
-  Prod.ext rfl (Subtype.ext (CPath.cut_cut e.2.1 h))
+  Prod.ext rfl (Subtype.ext (CPath.cut_cut e.2.val h))
 
 namespace CycRec
 

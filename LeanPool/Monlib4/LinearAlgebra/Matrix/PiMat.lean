@@ -6,7 +6,6 @@ Authors: Monica Omar
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.SetLike
 

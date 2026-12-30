@@ -73,7 +73,7 @@ theorem joined_antipode (n : ℕ) (hn : 1 ≤ n) (e : Sphere n) : Joined e (-e) 
     simp
   have hj : JoinedIn (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (e : EuclideanSpace
     ℝ (Fin (n + 1))) (-e : EuclideanSpace ℝ (Fin (n + 1))) :=
-    h_path_connected.joinedIn (e : EuclideanSpace ℝ (Fin (n + 1))) e.2 (-e : EuclideanSpace ℝ
+    h_path_connected.joinedIn (e : EuclideanSpace ℝ (Fin (n + 1))) e.property (-e : EuclideanSpace ℝ
       (Fin (n + 1))) he_neg
   exact hj.joined_subtype
 
@@ -90,11 +90,11 @@ theorem projMonodromy_mk_of_lift (n : ℕ) {x y : RP n} (γ : Path x y)
     have h0 := congrFun hΓ 0
     rw [Function.comp_apply, hΓ0] at h0
     exact h0.symm
-  have h_eq : Γ = projLiftPath n γ (e : Sphere n) hstart :=
-    eq_projLiftPath n γ (e : Sphere n) hstart hΓ hΓ0
+  have h_eq : Γ = projLiftPath n γ.toContinuousMap (e : Sphere n) hstart :=
+    eq_projLiftPath n γ.toContinuousMap (e : Sphere n) hstart hΓ hΓ0
   have h1 := congrArg (fun f : C(unitInterval, Sphere n) => f 1) h_eq.symm
   have hmono : (projMonodromy n (⟦γ⟧ : Path.Homotopic.Quotient x y) e : Sphere n) = projLiftPath
-    n γ (e : Sphere n) hstart 1 := rfl
+    n γ.toContinuousMap (e : Sphere n) hstart 1 := rfl
   exact hmono.trans h1
 
 /--

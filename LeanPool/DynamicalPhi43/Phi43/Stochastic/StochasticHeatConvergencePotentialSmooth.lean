@@ -85,7 +85,7 @@ private theorem smooth_duhamel_shift {f : SpaceTime → ℝ} (hf : IsSmoothOnSpa
     rfl
   have hs := PDE.contDiffOn_of_isMildSolution
     (contDiff_nonlinLift_forcing hf a) (by
-      simp only [ContinuousMap.zero_apply]
+      simp only [zero_apply]
       fun_prop) hT hu hmild
   exact hs
 
@@ -340,9 +340,8 @@ private theorem duhamel_weighted_shift
       heatSemigroup_eq_torus_integral hsr]
     apply integral_congr_ae
     filter_upwards [] with y
-    simp [forcingPath, ContinuousMap.smul_apply, smul_eq_mul]
+    simp [forcingPath, smul_apply, smul_eq_mul]
   · rw [ite_eq_right hsr, PDE.heatOp_of_nonpos (le_of_not_gt hsr)]
-    simp [ContinuousMap.smul_apply, smul_eq_mul]
 
 private theorem recent_weighted_shift
     {f : SpaceTime → ℝ} (hf : IsSmoothOnSpaceTime f)

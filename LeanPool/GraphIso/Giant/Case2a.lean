@@ -187,7 +187,7 @@ theorem c2_even_mem {H F : Subgroup (Perm (Fin N))} {pΦ : List ℕ}
   have hfH := hFH hf
   have key : (g : Perm (Fin N)) * f⁻¹ ∈
       pointwiseStab H ((phiSet N pΦ : Finset (Fin N)) : Set (Fin N)) := by
-    refine ⟨mul_mem g.2 (inv_mem hfH), fun u hu => ?_⟩
+    refine ⟨mul_mem g.property (inv_mem hfH), fun u hu => ?_⟩
     have hv : f⁻¹ u ∈ ((phiSet N pΦ : Finset (Fin N)) : Set (Fin N)) :=
       hΦ.inv_apply_mem hfH hu
     have h1 := hfr ⟨f⁻¹ u, hv⟩
@@ -759,7 +759,7 @@ theorem c2_hhalf_of_labels {n N : ℕ} {G : Subgroup (Perm (Fin N))}
   have hWinv : Recursion.Invariant G (winFinset N w) := by
     intro g u hu
     rw [mem_winFinset] at hu ⊢
-    exact hWG g.1 g.2 u hu
+    exact hWG g.val g.property u hu
   set K' : Subgroup G :=
     (pointwiseStab H {v : Fin N | v.val ∈ Φl.map (n + ·)}).comap G.subtype with hK'
   have hK : ∀ k ∈ K', ∀ γ ∈ SoJProg.setOf (N - n) Φl, baseHom G n hG k γ = γ := by
@@ -806,7 +806,7 @@ theorem c2_mem_orbit_range {F : Subgroup (Perm (Fin N))} (hF : IsInvariant F (ba
   rw [MulAction.mem_orbit_iff]
   constructor
   · rintro ⟨⟨_, ⟨f, rfl⟩⟩, hc⟩
-    refine ⟨f.1, f.2, ?_⟩
+    refine ⟨f.val, f.property, ?_⟩
     rw [← baseHom_apply (hG := hF)]
     exact congrArg basePos hc
   · rintro ⟨f, hf, hc⟩
@@ -882,8 +882,8 @@ theorem largeOrbit_canonical {G : Subgroup (Perm (Fin N))} (hG : IsInvariant G (
   have hcσ : Nat.card (MulAction.orbit (baseHom Fy n hFy).range (σ γx)) =
       Nat.card (MulAction.orbit (baseHom Fx n hFx).range γx) := by
     refine Nat.card_congr
-      { toFun := fun δ => ⟨σ⁻¹ δ.1, (hconj γx δ.1).1 δ.2⟩
-        invFun := fun ε => ⟨σ ε.1, (hconj γx (σ ε.1)).2 (by simp [ε.2])⟩
+      { toFun := fun δ => ⟨σ⁻¹ δ.val, (hconj γx δ.val).1 δ.property⟩
+        invFun := fun ε => ⟨σ ε.val, (hconj γx (σ ε.val)).2 (by simp [ε.property])⟩
         left_inv := fun δ => by ext; simp
         right_inv := fun ε => by ext; simp }
   have huniq := Certificates.large_orbit_unique (baseHom Fy n hFy).range (γ := σ γx) (δ := γy)

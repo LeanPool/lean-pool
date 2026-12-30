@@ -347,8 +347,7 @@ private theorem tendsto_integral_sq_mollifierKernel_sub_of_forall_abs_le {M R : 
         ((∫ y, mollifierKernel m ε (x - y) * h y) - h x) ^ 2) (𝓝[>] 0) (𝓝 0) := by
   have hhae : ∀ᵐ y ∂(volume : Measure (Vec m)), |h y| ≤ M := Filter.Eventually.of_forall hh
   set V : ℝ := (volume : Measure (Vec m)).real (Metric.closedBall (0 : Vec m) R) with hV_def
-  have hVnn : 0 ≤ V := measureReal_nonneg
-  rw [Metric.tendsto_nhds]
+  have hVnn : 0 ≤ V := measureReal_nonneg; rw [Metric.tendsto_nhds]
   intro θ hθ
   obtain ⟨φ, hφSmooth, hφCs, hφApprox⟩ :=
     exists_contDiff_hasCompactSupport_integral_sq_sub_le (R := R + 1) (M := M) hhae hhm
@@ -361,10 +360,8 @@ private theorem tendsto_integral_sq_mollifierKernel_sub_of_forall_abs_le {M R : 
   have hδsq : δ ^ 2 = θ / (8 * (V + 1)) := Real.sq_sqrt (by positivity)
   obtain ⟨η, hηpos, hmoddist⟩ := Metric.uniformContinuous_iff.mp hφunif δ hδpos
   have hmodη : ∀ y z : Vec m, ‖y - z‖ < η → |φ y - φ z| ≤ δ := by
-    intro y z hyz
-    have hd : dist y z < η := by rwa [dist_eq_norm]
-    have hdd := hmoddist hd
-    rw [Real.dist_eq] at hdd
+    intro y z hyz; have hd : dist y z < η := by rwa [dist_eq_norm]
+    have hdd := hmoddist hd; rw [Real.dist_eq] at hdd
     exact hdd.le
   obtain ⟨Cφ, hCφnn, hCφ⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ y, |φ y| ≤ C := by
     obtain ⟨C, hC⟩ := hφCs.exists_bound_of_continuousOn hφcont.continuousOn

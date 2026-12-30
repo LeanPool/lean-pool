@@ -50,7 +50,7 @@ private theorem planarSave_diff_le_expense {m : ℕ} {u v : Vertex 1} (p : (latt
     have hterm (i : Fin p.darts.length) :
         powEdgeExcess true m ω ρ (p.getVert i) (p.getVert (i + 1)) =
           (((ρ' (dartEdge p i) - ω (dartEdge p i)) : ℝ≥0) : ℝ≥0∞) := by
-      have he : (dartEdge p i).1 = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
+      have he : (dartEdge p i).val = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
         change p.darts[i.val].edge = _
         rw [Walk.darts_getElem_eq_getVert]
         rfl

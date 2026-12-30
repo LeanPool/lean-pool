@@ -54,33 +54,34 @@ theorem exists_vertexEquiv (hX : PolytopeSet X) (hX' : PolytopeSet X') (e : Face
       ∀ (G : Face X) (v : extremePoints ℝ X), (v : E) ∈ (G : Set E) ↔ (ν v : E') ∈ (e G : Set
         E') := by
   have key : ∀ v : extremePoints ℝ X, ∃ v' : extremePoints ℝ X',
-      (e (Face.ofExtremePoint v.2) : Set E') = {(v' : E')} := fun v ↦ by
-    have h1 : (e (Face.ofExtremePoint v.2)).rank = 1 := by
+      (e (Face.ofExtremePoint v.property) : Set E') = {(v' : E')} := fun v ↦ by
+    have h1 : (e (Face.ofExtremePoint v.property)).rank = 1 := by
       rw [Face.rank_orderIso_apply hX hX' e, Face.rank_ofExtremePoint]
     obtain ⟨v', hv', h⟩ := (Face.rank_eq_one_iff hX' _).1 h1
     exact ⟨⟨v', hv'⟩, h⟩
   choose ν hν using key
   have hinj : Function.Injective ν := fun a b hab ↦ by
-    have : e (Face.ofExtremePoint a.2) = e (Face.ofExtremePoint b.2) :=
+    have : e (Face.ofExtremePoint a.property) = e (Face.ofExtremePoint b.property) :=
       SetLike.coe_injective ((hν a).trans ((congrArg (fun x : extremePoints ℝ X' ↦
         ({(x : E')} : Set E')) hab).trans (hν b).symm))
     have := congrArg (fun G : Face X ↦ (G : Set E)) (e.injective this)
     exact Subtype.ext (singleton_eq_singleton_iff.1 this)
   have hsurj : Function.Surjective ν := fun v' ↦ by
-    have h1 : (e.symm (Face.ofExtremePoint v'.2)).rank = 1 := by
+    have h1 : (e.symm (Face.ofExtremePoint v'.property)).rank = 1 := by
       rw [Face.rank_orderIso_apply hX' hX e.symm, Face.rank_ofExtremePoint]
     obtain ⟨v, hv, h⟩ := (Face.rank_eq_one_iff hX _).1 h1
     refine ⟨⟨v, hv⟩, Subtype.ext (singleton_eq_singleton_iff.1 ?_)⟩
     rw [← hν ⟨v, hv⟩]
-    have : e.symm (Face.ofExtremePoint v'.2) = Face.ofExtremePoint hv := SetLike.coe_injective h
+    have : e.symm (Face.ofExtremePoint v'.property) = Face.ofExtremePoint hv :=
+        SetLike.coe_injective h
     rw [← this, e.apply_symm_apply]
     rfl
   refine ⟨Equiv.ofBijective ν ⟨hinj, hsurj⟩, fun G v ↦ ?_⟩
   change _ ↔ (ν v : E') ∈ _
-  have h1 : (Face.ofExtremePoint v.2) ≤ G ↔ (v : E) ∈ (G : Set E) :=
-    Face.ofExtremePoint_le_iff v.2 G
-  have h2 : e (Face.ofExtremePoint v.2) ≤ e G ↔ (ν v : E') ∈ (e G : Set E') := by
-    change (e (Face.ofExtremePoint v.2) : Set E') ⊆ _ ↔ _
+  have h1 : (Face.ofExtremePoint v.property) ≤ G ↔ (v : E) ∈ (G : Set E) :=
+    Face.ofExtremePoint_le_iff v.property G
+  have h2 : e (Face.ofExtremePoint v.property) ≤ e G ↔ (ν v : E') ∈ (e G : Set E') := by
+    change (e (Face.ofExtremePoint v.property) : Set E') ⊆ _ ↔ _
     rw [hν v, singleton_subset_iff]
   rw [← h1, ← h2, e.le_iff_le]
 
@@ -112,8 +113,9 @@ private theorem isEdge_iff_of_vertexEquiv (hX : PolytopeSet X) (hX' : PolytopeSe
     (hν : ∀ (G : Face X) (v : extremePoints ℝ X), (v : E) ∈ (G : Set E) ↔
       (ν v : E') ∈ (e G : Set E')) {a b : extremePoints ℝ X} (hab : a ≠ b) :
     IsEdge X (a : E) b ↔ IsEdge X' (ν a : E') (ν b : E') := by
-  rw [isEdge_iff_exists hX a.2 b.2 (Subtype.coe_injective.ne hab),
-    isEdge_iff_exists hX' (ν a).2 (ν b).2 (Subtype.coe_injective.ne (ν.injective.ne hab))]
+  rw [isEdge_iff_exists hX a.property b.property (Subtype.coe_injective.ne hab),
+    isEdge_iff_exists hX' (ν a).property (ν b).property (Subtype.coe_injective.ne
+        (ν.injective.ne hab))]
   constructor
   · rintro ⟨G, hG, ha, hb⟩
     exact ⟨e G, by rw [Face.rank_orderIso_apply hX hX' e, hG], (hν G a).1 ha, (hν G b).1 hb⟩
@@ -142,7 +144,7 @@ theorem finrank_vectorSpan_eq_of_orderIso (hX : PolytopeSet X) (hX' : PolytopeSe
   have hTne : ¬ ((T : Set E) = ∅) := by
     rw [← Face.rank_eq_zero_iff]
     omega
-  have hXne : X.Nonempty := nonempty_iff_ne_empty.2 hTne
+  have hXne : X.Nonempty := ne_empty_iff_nonempty.1 hTne
   have : T.rank = finrank ℝ (vectorSpan ℝ X) + 1 :=
     Face.rank_eq_finrank_vectorSpan_add_one T hXne
   exact ⟨hXne, by omega⟩
@@ -157,12 +159,12 @@ private theorem ncard_extremePoints_orderIso (e : Face X ≃o Face X')
       Subtype.val '' {a : extremePoints ℝ X | (a : E) ∈ (K : Set E)} := by
     rw [show extremePoints ℝ (K : Set E) = _ from K.isFaceOf.extremePoints_eq]
     ext x
-    exact ⟨fun hx ↦ ⟨⟨x, hx.2⟩, hx.1, rfl⟩, fun ⟨a, ha, hax⟩ ↦ hax ▸ ⟨ha, a.2⟩⟩
+    exact ⟨fun hx ↦ ⟨⟨x, hx.2⟩, hx.1, rfl⟩, fun ⟨a, ha, hax⟩ ↦ hax ▸ ⟨ha, a.property⟩⟩
   have h2 : extremePoints ℝ (e K : Set E') =
       Subtype.val '' {a : extremePoints ℝ X' | (a : E') ∈ (e K : Set E')} := by
     rw [show extremePoints ℝ (e K : Set E') = _ from (e K).isFaceOf.extremePoints_eq]
     ext x
-    exact ⟨fun hx ↦ ⟨⟨x, hx.2⟩, hx.1, rfl⟩, fun ⟨a, ha, hax⟩ ↦ hax ▸ ⟨ha, a.2⟩⟩
+    exact ⟨fun hx ↦ ⟨⟨x, hx.2⟩, hx.1, rfl⟩, fun ⟨a, ha, hax⟩ ↦ hax ▸ ⟨ha, a.property⟩⟩
   have h3 : ν '' {a : extremePoints ℝ X | (a : E) ∈ (K : Set E)} =
       {a : extremePoints ℝ X' | (a : E') ∈ (e K : Set E')} := by
     ext a'
@@ -199,12 +201,12 @@ private theorem apply_mem_extremePoints (h : IsStacking X Y G w) (h' : IsStackin
     (hd : 2 ≤ finrank ℝ (vectorSpan ℝ Y)) (hd' : 2 ≤ finrank ℝ (vectorSpan ℝ Y'))
     (ν : extremePoints ℝ X ≃ extremePoints ℝ X')
     (hνw : ν ⟨w, h.mem_extremePoints⟩ = ⟨w', h'.mem_extremePoints⟩) (v : extremePoints ℝ Y) :
-    (ν ⟨v, ((mem_extremePoints_iff h hd).1 v.2).1⟩ : E') ∈ extremePoints ℝ Y' := by
-  refine (mem_extremePoints_iff h' hd').2 ⟨(ν _).2, fun heq ↦ ?_⟩
-  have : ν ⟨v, ((mem_extremePoints_iff h hd).1 v.2).1⟩ = ν ⟨w, h.mem_extremePoints⟩ := by
+    (ν ⟨v, ((mem_extremePoints_iff h hd).1 v.property).1⟩ : E') ∈ extremePoints ℝ Y' := by
+  refine (mem_extremePoints_iff h' hd').2 ⟨(ν _).property, fun heq ↦ ?_⟩
+  have : ν ⟨v, ((mem_extremePoints_iff h hd).1 v.property).1⟩ = ν ⟨w, h.mem_extremePoints⟩ := by
     rw [hνw]
     exact Subtype.ext heq
-  exact ((mem_extremePoints_iff h hd).1 v.2).2 (congrArg Subtype.val (ν.injective this))
+  exact ((mem_extremePoints_iff h hd).1 v.property).2 (congrArg Subtype.val (ν.injective this))
 
 /-- The vertex bijection `V(X) ≃ V(X')` matching `w` with `w'` restricts to `V(Y) ≃ V(Y')`. -/
 private theorem exists_vertexEquiv_stacking (h : IsStacking X Y G w) (h' : IsStacking X' Y' G' w')
@@ -274,20 +276,20 @@ private theorem exists_facetEquiv (hX : PolytopeSet X) (hX' : PolytopeSet X')
     (hdd : finrank ℝ (vectorSpan ℝ Y) = finrank ℝ (vectorSpan ℝ Y')) :
     ∃ ef : {H : Face Y // H.rank = finrank ℝ (vectorSpan ℝ Y)} ≃
         {H : Face Y' // H.rank = finrank ℝ (vectorSpan ℝ Y')},
-      ∀ H, FacetRel G G' e H.1 (ef H).1 := by
+      ∀ H, FacetRel G G' e H.val (ef H).val := by
   have hw' : ∀ F : Face X', w' ∈ (F : Set E') ↔ w ∈ (e.symm F : Set E) := fun F ↦ by
     rw [hw, e.apply_symm_apply]
   have hex : ∀ H : {H : Face Y // H.rank = finrank ℝ (vectorSpan ℝ Y)},
-      ∃ H' : {H : Face Y' // H.rank = finrank ℝ (vectorSpan ℝ Y')}, FacetRel G G' e H.1 H'.1 :=
+      ∃ H' : {H : Face Y' // H.rank = finrank ℝ (vectorSpan ℝ Y')}, FacetRel G G' e H.val H'.val :=
     fun H ↦ by
-      obtain ⟨H', hH', hr⟩ := exists_facetRel hX hX' h h' e hw hdd H.1 H.2
+      obtain ⟨H', hH', hr⟩ := exists_facetRel hX hX' h h' e hw hdd H.val H.property
       exact ⟨⟨H', hH'⟩, hr⟩
   choose f hf using hex
   refine ⟨Equiv.ofBijective f ⟨fun a b hab ↦ ?_, fun H' ↦ ?_⟩, hf⟩
   · have h2 := hf b
     rw [← hab] at h2
     exact Subtype.ext (SetLike.coe_injective ((hf a).unique h2))
-  · obtain ⟨H, hH, hr⟩ := exists_facetRel hX' hX h' h e.symm hw' hdd.symm H'.1 H'.2
+  · obtain ⟨H, hH, hr⟩ := exists_facetRel hX' hX h' h e.symm hw' hdd.symm H'.val H'.property
     refine ⟨⟨H, hH⟩, Subtype.ext (SetLike.coe_injective ?_)⟩
     exact (hf ⟨H, hH⟩).symm.unique hr
 /-- For a vertex `v ≠ w` of `X`, `v` lies in the facet `G` iff `[w, v]` is an edge: `N(w) = V(G)`
@@ -328,18 +330,18 @@ theorem IsStacking.combEquiv_of_orderIso (h : IsStacking X Y G w) (h' : IsStacki
   obtain ⟨ev, hev⟩ := exists_vertexEquiv_stacking h h' hd hd' ν hνw
   obtain ⟨ef, hef⟩ := exists_facetEquiv hX hX' h h' e hw hdd
   refine combEquiv_of_incidence h.polytopeSet h'.polytopeSet ev ef fun v H ↦ ?_
-  have hvX := (mem_extremePoints_iff h hd).1 v.2
+  have hvX := (mem_extremePoints_iff h hd).1 v.property
   have hevv := hev v hvX.1
   rw [hevv]
   rcases hef H with ⟨hHG, hH'G'⟩ | ⟨-, -, F, hFH, hFH'⟩
-  · have e1 := mem_facet_iff_isEdge h' hd' (ev v).2
+  · have e1 := mem_facet_iff_isEdge h' hd' (ev v).property
     rw [hevv] at e1
     have hab : (⟨w, h.mem_extremePoints⟩ : extremePoints ℝ X) ≠ ⟨v, hvX.1⟩ := fun hh ↦
       hvX.2 (congrArg Subtype.val hh).symm
     have e2 := isEdge_iff_of_vertexEquiv hX hX' e ν hν hab
     rw [hνw] at e2
     rw [hHG, hH'G']
-    exact (mem_facet_iff_isEdge h hd v.2).trans (e2.trans e1.symm)
+    exact (mem_facet_iff_isEdge h hd v.property).trans (e2.trans e1.symm)
   · rw [← hFH, ← hFH']
     exact hν F ⟨v, hvX.1⟩
 
@@ -420,7 +422,7 @@ theorem CombEquiv.exists_isStacking {X : Set E} {X' Y' G' : Set E'} {w' : E'} {M
       omega
     obtain ⟨s2, -, hs2⟩ := hKP.exists_affineSimplex_of_ncard_extremePoints_eq hn
     exact ⟨_, s2, hs2.symm⟩
-  have hst := isStacking_of_simple_vertex hX hns a.2 hsimple hstar
+  have hst := isStacking_of_simple_vertex hX hns a.property hsimple hstar
   refine ⟨_, _, a, hst, ?_⟩
   have hdY : 2 ≤ finrank ℝ (vectorSpan ℝ (convexHull ℝ (extremePoints ℝ X \ {(a : E)}))) := by
     rw [← hst.finrank_vectorSpan_eq, hfin]

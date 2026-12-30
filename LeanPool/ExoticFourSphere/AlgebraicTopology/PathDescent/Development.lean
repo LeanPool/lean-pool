@@ -45,7 +45,7 @@ variable (D : LocalTransports X ι G) {γ : Curve X}
 def InChart (i : ι) (γ : Curve X) : Prop := ∀ t, γ t ∈ D.chart i
 
 /-- Project a patch path into X. -/
-abbrev incl (i : ι) : C(D.chart i, X) := ⟨Subtype.val, continuous_subtype_val⟩
+abbrev incl (i : ι) : C(D.chart i, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 lemma inChart_of_eq {i : ι} (c : Curve (D.chart i)) (hc : γ = (D.incl i).comp c) : D.InChart i γ :=
   hc ▸ fun u => (c u).property

@@ -162,7 +162,7 @@ theorem compsAt_eq_empty {l : Fin 4} {G : bf.Grp} {I : ℤ × ℤ}
   unfold compsAt
   split_ifs
   · have : IsEmpty ((D.Ms l G).alive (ancAt A.G (D.preAt I)
-        (A.blkStart D.S.K I.1 - 4 * D.S.K))) := ⟨fun x => h ⟨x.1, x.2⟩⟩
+        (A.blkStart D.S.K I.1 - 4 * D.S.K))) := ⟨fun x => h ⟨x.val, x.property⟩⟩
     unfold ModeSystem.coreComps ModeSystem.allComps
     rw [Finset.univ_eq_empty, Finset.image_empty, Finset.empty_sdiff]
   · rfl
@@ -728,7 +728,7 @@ open Classical in
 `gset` (`first_top_count_main`), the identity representatives outside `gset`. -/
 noncomputable def leafRep (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (h : ℕ) (G : bf.Grp) (j : Fin 4) (k₁ k₂ : ℕ) :
     ℤ × (ℤ × ℤ) × (D.Ms j G).Md → (D.Ms j G).Md :=
   if hG : G ∈ gset then (Rr j h (k₁, k₂) ⟨G, hG⟩).rep else fun c => c.2.2
@@ -738,14 +738,14 @@ open Classical in
 types `Ts`). -/
 noncomputable def leafNd (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Ts : Finset (ℕ × ℕ)) (j : Fin 4) (h : ℕ) (t : ℕ × ℕ) (G : bf.Grp) :
     Finset (ℤ × (ℤ × ℤ) × (D.Ms j G).Md) :=
   if hG : G ∈ gset ∧ t ∈ Ts then (Rr j h t ⟨G, hG.1⟩).Nd else ∅
 
 theorem leafRep_pred (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (G : bf.Grp) (j : Fin 4) (h : ℕ) (k₁ k₂ : ℕ) (c : ℤ × (ℤ × ℤ) × (D.Ms j G).Md) :
     D.leafRep gset qG Rr h G j k₁ k₂ c ∈ (D.Ms j G).predOfMode (D.withQ0 (qG G)).S D.hA 10 h c := by
   unfold leafRep
@@ -759,12 +759,12 @@ when the type-class nodes are the successful nodes of their type over the retain
 blocks `Bs` (as in `first_top_count_main`) and the blocks of the cells of `T` lie in `Bs`. -/
 theorem leafRep_repOK (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Bs : Finset ℤ) (hNdR : ∀ j, ∀ h ≤ D.SP.Jst, ∀ t (G : {G // G ∈ gset}) c,
-      c ∈ (D.Ms j G.1).succNodes (D.withQ0 (qG G.1)).S D.hA D.SP
-        (fp.retainedPairs G.1 Bs D.S.K) h →
-      (D.Ms j G.1).nodeType1 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.1 →
-      (D.Ms j G.1).nodeType2 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
+      c ∈ (D.Ms j G.val).succNodes (D.withQ0 (qG G.val)).S D.hA D.SP
+        (fp.retainedPairs G.val Bs D.S.K) h →
+      (D.Ms j G.val).nodeType1 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.1 →
+      (D.Ms j G.val).nodeType2 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
     (T : Finset (ℤ × ℤ)) (hTB : ∀ I ∈ T, A.blkStart D.S.K I.1 ∈ Bs)
     {G : bf.Grp} (hG : G ∈ gset) (j : Fin 4) (h : ℕ) (hh : h ≤ D.SP.Jst) :
     (D.withQ0 (qG G)).RepOK G j h T (D.leafRep gset qG Rr h G j) := by
@@ -785,12 +785,12 @@ open Classical in
 /-- The class nodes of the leaf classes lie in the type-class nodes of their type. -/
 theorem leafNd_mem (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Bs : Finset ℤ) (hNdR : ∀ j, ∀ h ≤ D.SP.Jst, ∀ t (G : {G // G ∈ gset}) c,
-      c ∈ (D.Ms j G.1).succNodes (D.withQ0 (qG G.1)).S D.hA D.SP
-        (fp.retainedPairs G.1 Bs D.S.K) h →
-      (D.Ms j G.1).nodeType1 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.1 →
-      (D.Ms j G.1).nodeType2 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
+      c ∈ (D.Ms j G.val).succNodes (D.withQ0 (qG G.val)).S D.hA D.SP
+        (fp.retainedPairs G.val Bs D.S.K) h →
+      (D.Ms j G.val).nodeType1 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.1 →
+      (D.Ms j G.val).nodeType2 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
     {I : ℤ × ℤ} (hB : A.blkStart D.S.K I.1 ∈ Bs) {G : bf.Grp} (hG : G ∈ gset) (j : Fin 4)
     (h : ℕ) (hh : h ≤ D.SP.Jst) (hcard : (((D.Ms j G).alive (ancAt A.G (D.preAt I)
       (A.blkStart D.S.K I.1 - 4 * D.S.K))).card : ℝ) ≤ D.S.Dstar)
@@ -819,7 +819,7 @@ representatives over the groups of the path of `y` are at most `max(1, M_t) σ^{
 `hcount` of `four_hcap_leaf` and `three_hcap_leaf`). -/
 theorem leaf_hcount (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Ts : Finset (ℕ × ℕ)) (T : Finset (ℤ × ℤ)) (gs : ℤ × ℤ → Finset bf.Grp)
     (hgs : ∀ I ∈ T, gs I ⊆ gset) (Cut : Fin 4 → Finset (ℤ × ℤ))
     (hTcut : ∀ I ∈ T, ∀ j, ∀ e ∈ Cut j,
@@ -828,12 +828,13 @@ theorem leaf_hcount (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     (hThr : ∀ σ, ε ≤ σ → σ ≤ U → (∃ k : ℤ, σ = (2 : ℝ) ^ k) → D.S.Dstar⁻¹ ≤ σ → σ ∈ Thr)
     (hD1 : 1 ≤ D.S.Dstar)
     (hTop : ∀ j y, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ t ∈ Ts, ∀ σ ∈ Thr,
-      (∑ G : {G // G ∈ gset}, (((fp.useInst G.1 D.S.K (Rr j h t G).Nd).filter fun p =>
+      (∑ G : {G // G ∈ gset}, (((fp.useInst G.val D.S.K (Rr j h t G).Nd).filter fun p =>
           (∀ e ∈ Cut j, ¬ dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧
           y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧
-            σ ^ 2 ≤ (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p).image
+            σ ^ 2 ≤ (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP
+                (D.c j G.val) h p).image
           fun p => (Rr j h t G).rep p.2).card : ℝ) ≤ Mt * σ ^ (-2 : ℝ))
-    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.1).ptSet y).card : ℝ) ≤ D.S.Dstar) :
+    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.val).ptSet y).card : ℝ) ≤ D.S.Dstar) :
     ∀ y, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ j t σ, ε ≤ σ → σ ≤ U →
       (∃ k : ℤ, σ = (2 : ℝ) ^ k) →
       ∑ G ∈ pathGroups (A := A) T gs y,
@@ -856,10 +857,10 @@ theorem leaf_hcount (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
     unfold useInst
     simp
   -- the counts over the groups of the path are counts over `gset`
-  set! cnt : {G // G ∈ gset} → ℝ := fun G => (((fp.useInst G.1 D.S.K (Rr j h t G).Nd).filter
+  set! cnt : {G // G ∈ gset} → ℝ := fun G => (((fp.useInst G.val D.S.K (Rr j h t G).Nd).filter
       fun p => (∀ e ∈ Cut j, ¬ dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧
         y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧
-          σ ^ 2 ≤ (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p).image
+          σ ^ 2 ≤ (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP (D.c j G.val) h p).image
       fun p => (Rr j h t G).rep p.2).card with hcnt
   have hstep : ∑ G ∈ pathGroups (A := A) T gs y,
       ((((fp.useInst G D.S.K (D.leafNd gset qG Rr Ts j h t G)).filter fun p =>
@@ -886,14 +887,14 @@ theorem leaf_hcount (gset : Finset bf.Grp) (qG : bf.Grp → ℕ)
   · exact (hTop j y h hh t ht σ (hThr σ hεσ hσU hdy hsm)).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hσ2)
   · push Not at hsm
-    have hD := usedReps_le_Dstar (fun G : {G // G ∈ gset} => D.Ms j G.1) D.S D.hA D.SP
-      (fun G => qG G.1) (fun G => Rr j h t G)
-      (fun G => fp.useInst G.1 D.S.K (Rr j h t G).Nd)
+    have hD := usedReps_le_Dstar (fun G : {G // G ∈ gset} => D.Ms j G.val) D.S D.hA D.SP
+      (fun G => qG G.val) (fun G => Rr j h t G)
+      (fun G => fp.useInst G.val D.S.K (Rr j h t G).Nd)
       (fun G p hp => by
         obtain ⟨hpc, -, hIJ, hb1, hb2⟩ := Finset.mem_filter.mp hp
         exact ⟨(Finset.mem_product.mp hpc).2, hIJ, hb1, hb2⟩)
       (hpathD j)
-      (fun G p => (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p) σ y
+      (fun G p => (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP (D.c j G.val) h p) σ y
     have hle : ∑ G, cnt G ≤ D.S.Dstar := by
       refine le_trans (Finset.sum_le_sum fun G _ => ?_) hD
       refine Nat.cast_le.mpr (Finset.card_le_card (Finset.image_subset_image fun p hp => ?_))
@@ -1012,12 +1013,12 @@ theorem leaf_core_estimate {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj 
     (hcard : ∀ I ∈ T, ∀ G ∈ gset, ∀ j, (((D.Ms j G).alive (ancAt A.G (D.preAt I)
       (A.blkStart D.S.K I.1 - 4 * D.S.K))).card : ℝ) ≤ D.S.Dstar)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Bs : Finset ℤ) (hNdR : ∀ j, ∀ h ≤ D.SP.Jst, ∀ t (G : {G // G ∈ gset}) c,
-      c ∈ (D.Ms j G.1).succNodes (D.withQ0 (qG G.1)).S D.hA D.SP
-        (fp.retainedPairs G.1 Bs D.S.K) h →
-      (D.Ms j G.1).nodeType1 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.1 →
-      (D.Ms j G.1).nodeType2 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
+      c ∈ (D.Ms j G.val).succNodes (D.withQ0 (qG G.val)).S D.hA D.SP
+        (fp.retainedPairs G.val Bs D.S.K) h →
+      (D.Ms j G.val).nodeType1 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.1 →
+      (D.Ms j G.val).nodeType2 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
     (hTB : ∀ I ∈ T, A.blkStart D.S.K I.1 ∈ Bs) (Cut : Fin 4 → Finset (ℤ × ℤ))
     (hTcut : ∀ I ∈ T, ∀ j, ∀ e ∈ Cut j,
       ¬ dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
@@ -1026,12 +1027,13 @@ theorem leaf_core_estimate {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj 
     (hTop : ∀ j y, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs,
       ∀ t ∈ Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1) ×ˢ
         Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1), ∀ σ ∈ Thr,
-      (∑ G : {G // G ∈ gset}, (((fp.useInst G.1 D.S.K (Rr j h t G).Nd).filter fun p =>
+      (∑ G : {G // G ∈ gset}, (((fp.useInst G.val D.S.K (Rr j h t G).Nd).filter fun p =>
           (∀ e ∈ Cut j, ¬ dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧
           y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧
-            σ ^ 2 ≤ (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p).image
+            σ ^ 2 ≤ (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP
+                (D.c j G.val) h p).image
           fun p => (Rr j h t G).rep p.2).card : ℝ) ≤ Mt * σ ^ (-2 : ℝ))
-    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.1).ptSet y).card : ℝ) ≤ D.S.Dstar)
+    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.val).ptSet y).card : ℝ) ≤ D.S.Dstar)
     (hU : ∀ I ∈ T, ∀ G ∈ gs I, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ j,
       ∀ F ∈ (D.withQ0 (qG G)).goodCls G I j h, (D.withQ0 (qG G)).clsSize G I j F ≤ U)
     (hUs : ∀ l, ∀ I ∈ T, ∀ G ∈ gs I, Real.sqrt ((dyadicGridLength A.G I.1)⁻¹ *
@@ -1260,12 +1262,12 @@ theorem leaf_bound (qG : bf.Grp → ℕ) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3)
     (hcard : ∀ I ∈ S, ∀ G ∈ gset, ∀ j, (((D.Ms j G).alive (ancAt A.G (D.preAt I)
       (A.blkStart D.S.K I.1 - 4 * D.S.K))).card : ℝ) ≤ D.S.Dstar)
     (Rr : ∀ (j : Fin 4) (h : ℕ) (_ : ℕ × ℕ) (G : {G // G ∈ gset}),
-      (D.Ms j G.1).RepClass (D.withQ0 (qG G.1)).S D.hA D.SP 10 h)
+      (D.Ms j G.val).RepClass (D.withQ0 (qG G.val)).S D.hA D.SP 10 h)
     (Bs : Finset ℤ) (hNdR : ∀ j, ∀ h ≤ D.SP.Jst, ∀ t (G : {G // G ∈ gset}) c,
-      c ∈ (D.Ms j G.1).succNodes (D.withQ0 (qG G.1)).S D.hA D.SP
-        (fp.retainedPairs G.1 Bs D.S.K) h →
-      (D.Ms j G.1).nodeType1 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.1 →
-      (D.Ms j G.1).nodeType2 (D.withQ0 (qG G.1)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
+      c ∈ (D.Ms j G.val).succNodes (D.withQ0 (qG G.val)).S D.hA D.SP
+        (fp.retainedPairs G.val Bs D.S.K) h →
+      (D.Ms j G.val).nodeType1 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.1 →
+      (D.Ms j G.val).nodeType2 (D.withQ0 (qG G.val)).S D.hA 10 h c = t.2 → c ∈ (Rr j h t G).Nd)
     (hSB : ∀ I ∈ S, A.blkStart D.S.K I.1 ∈ Bs) (Cut : Fin 4 → Finset (ℤ × ℤ))
     (hScut : ∀ I ∈ S, ∀ j, ∀ e ∈ Cut j,
       ¬ dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
@@ -1274,12 +1276,13 @@ theorem leaf_bound (qG : bf.Grp → ℕ) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3)
     (hTop : ∀ j y, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs,
       ∀ t ∈ Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1) ×ˢ
         Finset.range (Nat.log 2 ⌊D.S.Dstar⌋₊ + 1), ∀ σ ∈ Thr,
-      (∑ G : {G // G ∈ gset}, (((fp.useInst G.1 D.S.K (Rr j h t G).Nd).filter fun p =>
+      (∑ G : {G // G ∈ gset}, (((fp.useInst G.val D.S.K (Rr j h t G).Nd).filter fun p =>
           (∀ e ∈ Cut j, ¬ dyadicGridCell A.G p.1.1 p.1.2 ⊆ dyadicGridCell A.G e.1 e.2) ∧
           y ∈ dyadicGridCell A.G p.1.1 p.1.2 ∧
-            σ ^ 2 ≤ (D.Ms j G.1).nodeSize (D.withQ0 (qG G.1)).S D.hA D.SP (D.c j G.1) h p).image
+            σ ^ 2 ≤ (D.Ms j G.val).nodeSize (D.withQ0 (qG G.val)).S D.hA D.SP
+                (D.c j G.val) h p).image
           fun p => (Rr j h t G).rep p.2).card : ℝ) ≤ Mt * σ ^ (-2 : ℝ))
-    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.1).ptSet y).card : ℝ) ≤ D.S.Dstar)
+    (hpathD : ∀ j y, (∑ G : {G // G ∈ gset}, ((D.Ms j G.val).ptSet y).card : ℝ) ≤ D.S.Dstar)
     (hU : ∀ I ∈ S, ∀ G ∈ gs I, ∀ h ∈ ModeComponents.upperHeights D.SP.Jst D.SP.δs, ∀ j,
       ∀ F ∈ (D.withQ0 (qG G)).goodCls G I j h, (D.withQ0 (qG G)).clsSize G I j F ≤ U)
     (hUT : Real.sqrt (D.Tside qG Lp Jm CF E cc kk Vl ρ) ≤ U) :
@@ -1505,7 +1508,7 @@ structure AttemptData (p : Fin 3) where
   hT : ∀ l, ∀ e ∈ cat l, e.birth ∈ Tc ∧ e.rank ≤ fp.Lc + 5 ∧
     ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag
-  htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1
+  htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1
   hlab : ∀ l, ∀ I, ∀ r ≤ fp.Lc + 5,
     ((mainLabels A.G fp.Mc (bf.origCols l) (cat l) I r).card : ℝ) ≤ n r
   hlen : ∀ l, (cat l).length ≤ Tc.card * Tmax
@@ -1541,8 +1544,8 @@ theorem vtxAt_eq_of_sub {I J : ℤ × ℤ} (hI : I ∈ A.cells) (hJ : J ∈ A.ce
     exact (mem_admAnc bf.occAvail).mpr ⟨hJI.trans hsub, hav⟩
   · intro J' hJ'
     obtain ⟨hsub', hav'⟩ := (mem_admAnc bf.occAvail).mp hJ'
-    rcases le_total J'.1.1 I.1 with hle | hle
-    · rcases dyadicGridCell_nested_or_disjoint_of_le A.G hle J'.1.2 I.2 with hd | hs
+    rcases le_total J'.val.1 I.1 with hle | hle
+    · rcases dyadicGridCell_nested_or_disjoint_of_le A.G hle J'.val.2 I.2 with hd | hs
       · exact absurd (hsub' (dyadicGridCell_left_mem A.G J.1 J.2))
           (Set.disjoint_right.mp hd (hJI (dyadicGridCell_left_mem A.G J.1 J.2)))
       · exact h2 J' ((mem_admAnc bf.occAvail).mpr ⟨hs, hav'⟩)
@@ -1674,8 +1677,8 @@ theorem card_ballPairs_le (l : Fin 4) (s : List (CatCol bf.Vtx)) (d : bf.Vtx) {�
   obtain ⟨hvL, hvM⟩ := Finset.mem_filter.mp hv
   obtain ⟨hvL', hvM'⟩ := Finset.mem_filter.mp hv'
   rw [← heq'] at hvL' hvM'
-  have hp := p.2
-  have hp' := p'.2
+  have hp := p.isLt
+  have hp' := p'.isLt
   have hh : fp.bbase j + (p + 1) ≤ fp.Hmax := by omega
   have hh' : fp.bbase j + (p' + 1) ≤ fp.Hmax := by omega
   rcases le_total I.1 I'.1 with hle | hle
@@ -1998,7 +2001,7 @@ theorem clsSize_le (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) (F : Finset (D.Ms j
     have hsub : Uc ⊆ Al := by
       intro m hm
       obtain ⟨x, -, rfl⟩ := Finset.mem_map.mp (Finset.mem_filter.mp hm).1
-      exact x.2
+      exact x.property
     have hsum : ∑ m ∈ Uc, ‖c m‖ ≤ Sc :=
       Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => norm_nonneg _
     have hnorm : ‖∑ m ∈ Uc, c m • (D.Ms j G).cellMode I m‖ ≤
@@ -2121,7 +2124,7 @@ theorem compsAt_card_sub (l : Fin 4) (G : bf.Grp) (I : ℤ × ℤ) :
     · obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp (Finset.mem_sdiff.mp hK).1
       intro m hm
       obtain ⟨y, -, rfl⟩ := Finset.mem_map.mp hm
-      exact y.2
+      exact y.property
   · exact ⟨by simp, fun K hK => by simp at hK⟩
 
 open Classical in

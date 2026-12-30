@@ -11,6 +11,8 @@ import LeanPool.LeanModularForms.ForMathlib.QExpansion
 import LeanPool.LeanModularForms.ValenceFormula.Boundary.Smooth
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Seg5 Cusp Integral

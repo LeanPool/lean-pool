@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Gal.Packet
+public import Mathlib.Algebra.Ring.Action.ConjAct
 
 /-! # Conjugation of representations by invertible matrices -/
 

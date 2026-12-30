@@ -119,14 +119,14 @@ theorem cast_val (x : ZMod N) : (((x.val : ℕ) : ℤ) : ZMod N) = x := by
   rw [Int.cast_natCast, ZMod.natCast_zmod_val]
 
 noncomputable def toFixed (s : ℤ) (x : Roots N s) : Fixed N s :=
-  ⟨(gl (x.1.val : ℤ) : X N), by
+  ⟨(gl (x.val.val : ℤ) : X N), by
     rw [fixed_iff]
     simp only [gl_00, gl_10, cast_val, Int.cast_one, mul_one, one_pow]
-    exact x.2⟩
+    exact x.property⟩
 
 theorem toFixed_injective (s : ℤ) : Function.Injective (toFixed N s) := by
   rintro ⟨x, hx⟩ ⟨y, hy⟩ h
-  have h' := congr_arg (fun z : Fixed N s => z.1) h
+  have h' := congr_arg (fun z : Fixed N s => z.val) h
   simp only [toFixed] at h'
   rw [mk_eq_mk_iff] at h'
   simp only [gl_00, gl_10, cast_val, Int.cast_one, mul_one, one_mul] at h'

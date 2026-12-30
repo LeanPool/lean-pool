@@ -470,8 +470,7 @@ This is the split-budget version of
 `of_constantFamily_bufferedFaithfulWorkSmallCubeExactRawCoefficientBounds_of_closedCubeEllipticity`:
 the explicit height and absorption coefficient use `Calpha`, while the cross
 branch uses `Ccross`. -/
-theorem
-    CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridgeSplit.of_smallCubeBoundsSplit
+theorem CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridgeSplit.of_smallCubeBoundsSplit
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (a : CoeffField d)
     (s t Clocal Calpha Ccross : ℝ) {lam Lam : ℝ}
     (u0 : AHarmonicFunction a (openCubeSet Q))
@@ -479,8 +478,7 @@ theorem
     (hCsol_le : fullVectorPoincareCubeConstant Q ≤ Clocal)
     (hs : 0 < s) (ht : 0 < t) (hst : s + t < 1)
     (hEllCube : IsEllipticFieldOn lam Lam (cubeSet Q) a)
-    (hrawcoeff :
-      BoundaryCaccioppoliHarmonicVectorSmallCubeCoefficientSplit
+    (hrawcoeff : BoundaryCaccioppoliHarmonicVectorSmallCubeCoefficientSplit
         Q a s t Clocal Calpha Ccross) :
     CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridgeSplit
       Q a s t Calpha Ccross (coarseCaccioppoliHarmonicL2Sq Q a u0)
@@ -510,36 +508,30 @@ theorem
   let j : ℕ :=
     coarseCaccioppoliBoundaryLocalizedExplicitHeightDepthOfScaleChoice Q a s t CeffAlpha
       coarseCaccioppoliTriadicGapScale ρ₁ ρ₂
-  let ηρ : QuantitativeCubeCutoff Q ρ₁ ρm :=
-    coarseCaccioppoliCanonicalQuantitativeCutoff Q
+  let ηρ : QuantitativeCubeCutoff Q ρ₁ ρm := coarseCaccioppoliCanonicalQuantitativeCutoff Q
       (by simpa [ρ₁] using (coarseCaccioppoliRadiusSequence_mem_Icc n).1)
       (by
         have hlt : ρ₁ < ρ₂ := by
-          simpa [ρ₁, ρ₂] using
-            coarseCaccioppoliRadiusSequence_strictMono (Nat.lt_succ_self n)
+          simpa [ρ₁, ρ₂] using coarseCaccioppoliRadiusSequence_strictMono (Nat.lt_succ_self n)
         exact (coarseCaccioppoliBufferedCutoffRadius_between hlt).1)
   let energy : Vec d → ℝ := fun x => scalarVariationEnergyIntegrand a u0 x
   let flux : Vec d → Vec d := fun x => matVecMul (a x) (u0.toH1.grad x)
   let u : Vec d → ℝ := fun x => u0.toH1 x
   let G : Vec d → Vec d := fun x => u0.toH1.grad x
-  let ξ : Vec d → Vec d :=
-    scalarCutoffGradientField (QuantitativeCubeCutoff.canonicalFun Q ρ₁ ρm)
+  let ξ : Vec d → Vec d := scalarCutoffGradientField (QuantitativeCubeCutoff.canonicalFun Q ρ₁ ρm)
   let B : ℝ := coarseCaccioppoliQuantitativeCutoffHessianBound Q ρ₁ ρm
   let Acirc1 : TriadicCube d → ℝ := fun R =>
     coarseCaccioppoliCanonicalGradientAcircOne R a ρ₁ ρm
   let AcircS : TriadicCube d → ℝ := fun R =>
     coarseCaccioppoliCanonicalGradientAcircOneSub R a s ρ₁ ρm
   let Alpha : ℝ := coarseCaccioppoliBoundaryAlphaOfHeight Q a s t CeffAlpha hheight ρ₁ ρ₂
-  let Bcross : ℝ :=
-    coarseCaccioppoliBoundaryCrossCoeffOfHeight Q a s CeffCross
+  let Bcross : ℝ := coarseCaccioppoliBoundaryCrossCoeffOfHeight Q a s CeffCross
       (coarseCaccioppoliHarmonicL2Sq Q a u0) hheight ρ₁ ρ₂
-  let K : ℝ :=
-    coarseCaccioppoliBoundaryCrossCoeffOfHeight Q a s CeffCross 1 hheight ρ₁ ρ₂
+  let K : ℝ := coarseCaccioppoliBoundaryCrossCoeffOfHeight Q a s CeffCross 1 hheight ρ₁ ρ₂
   have hρ₁ : (1 / 3 : ℝ) ≤ ρ₁ := by
     simpa [ρ₁] using (coarseCaccioppoliRadiusSequence_mem_Icc n).1
   have hlt : ρ₁ < ρ₂ := by
-    simpa [ρ₁, ρ₂] using
-      coarseCaccioppoliRadiusSequence_strictMono (Nat.lt_succ_self n)
+    simpa [ρ₁, ρ₂] using coarseCaccioppoliRadiusSequence_strictMono (Nat.lt_succ_self n)
   have hρ₂ : ρ₂ ≤ 1 := by
     simpa [ρ₂] using (coarseCaccioppoliRadiusSequence_mem_Icc (n + 1)).2
   have houter : ρm < 1 := by
@@ -559,14 +551,12 @@ theorem
         Q a s t CeffAlpha coarseCaccioppoliTriadicGapScale ρ₁ ρ₂)
   have hfluxEnergyQ :
       CoarseCaccioppoliFluxEnergyControls Q a s flux energy := by
-    have hflux :=
-      CoarseCaccioppoliFluxEnergyControls.of_aHarmonicFunction_of_isEllipticFieldOn
+    have hflux := CoarseCaccioppoliFluxEnergyControls.of_aHarmonicFunction_of_isEllipticFieldOn
         (Q := Q) (a := a) (s := s) hs hEllCube u0.toCubeSet
     simpa [flux, energy, scalarVariationEnergyIntegrand] using hflux
   have henergy_nonneg : ∀ x ∈ cubeSet Q, 0 ≤ energy x := by
     intro x hx
-    have hnonneg :=
-      scalarVariationEnergyIntegrand_nonneg_of_isEllipticFieldOn
+    have hnonneg := scalarVariationEnergyIntegrand_nonneg_of_isEllipticFieldOn
         (cubeSet Q) a hEllCube u0.toCubeSet x hx
     simpa [energy, scalarVariationEnergyIntegrand] using hnonneg
   have henergy_int :
@@ -576,9 +566,7 @@ theorem
         cubeAverage Q (fun x => ηρ x * energy x) := by
     have hρ₁_pos : 0 < ρ₁ := by
       exact (show (0 : ℝ) < 1 / 3 by norm_num).trans_le hρ₁
-    have hlowerCanon :
-        coarseCaccioppoliLocalizedEnergyProfile Q ρ₁ energy ≤
-          cubeAverage Q
+    have hlowerCanon : coarseCaccioppoliLocalizedEnergyProfile Q ρ₁ energy ≤ cubeAverage Q
             (fun x =>
               QuantitativeCubeCutoff.canonicalFun Q ρ₁ ρm x * energy x) :=
       coarseCaccioppoliLocalizedEnergyProfile_le_canonicalCutoffEnergy_of_integrable
@@ -643,9 +631,7 @@ theorem
     simpa [ρm] using
       cubeScaleFactor_le_buffer_of_mem_descendantsAtDepth_of_triadicGapScaleChoice
         (Q := Q) (R := R) (j := j) (k := k) hR hchoice hjk
-  have hrawn :
-      (∀ R ∈ descendantsAtDepth Q j,
-        coarseCaccioppoliFluxEnergyExactConstantCoeff R a *
+  have hrawn : (∀ R ∈ descendantsAtDepth Q j, coarseCaccioppoliFluxEnergyExactConstantCoeff R a *
             (B + cubeBesovScaleWeight 1 R * cubeLpNorm R ∞ ξ) ≤ K) ∧
       (∀ R ∈ descendantsAtDepth Q j,
         coarseCaccioppoliFluxEnergyExactCenteredCoeff R a s ξ (Acirc1 R) (AcircS R)

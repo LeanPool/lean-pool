@@ -19,8 +19,8 @@ open Incoh Links
 /-- Plain source couples have no flower constraint, so the actual kernel subtype is C2's `DecR`. -/
 @[expose] def coupleGenDecorationEquiv {G : Garden 2} (hG : IsCouple G) (d : ℕ) :
     GenDecoration G d (fun _ => 0) 0 ≃ DecR G (Fin d → ℤ) 0 where
-  toFun κ := ⟨κ.1, κ.2.1, κ.2.2.1⟩
-  invFun κ := ⟨κ.1, κ.2.1, κ.2.2, fun ℓ hℓ => by
+  toFun κ := ⟨κ.val, κ.property.1, κ.property.2.1⟩
+  invFun κ := ⟨κ.val, κ.property.1, κ.property.2, fun ℓ hℓ => by
     have h := hG.1 ℓ
     exact False.elim (by simp [Garden.IsFlower, h] at hℓ)⟩
   left_inv κ := Subtype.ext rfl
@@ -29,10 +29,10 @@ open Incoh Links
 /-- For decoded paired trees there are no flowers either; the only fixed root is C2's root. -/
 @[expose] def treeGenDecorationEquiv {G : Garden 1} {X : RegChain} (hX : X.DecodesTree G) (d : ℕ) :
     GenDecoration G d (fun _ => 0) 0 ≃ DecRT G (Fin d → ℤ) 0 where
-  toFun κ := ⟨κ.1, κ.2.1, κ.2.2.1 0⟩
-  invFun κ := ⟨κ.1, κ.2.1, fun j => by
+  toFun κ := ⟨κ.val, κ.property.1, κ.property.2.1 0⟩
+  invFun κ := ⟨κ.val, κ.property.1, fun j => by
     have hj : j = 0 := Subsingleton.elim _ _
-    simpa only [hj] using κ.2.2, fun ℓ hℓ => by
+    simpa only [hj] using κ.property.2, fun ℓ hℓ => by
       have h := hX.2.1 ℓ
       exact False.elim (by
         rw [Garden.IsFlower, h] at hℓ

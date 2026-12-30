@@ -283,9 +283,9 @@ theorem tri_restrictAssign_map {t : ℕ} (S : Finset (GObs triangleGraph t))
 theorem tri_partyRead_map {t : ℕ} (S : Finset (GObs triangleGraph t)) (w : Fin 3 → Bool) :
     partyRead ((triFinsetEquiv t) S) (threeBitEquiv w) = (triBoolEquiv S) (gPartyRead S w) := by
   funext v
-  change partyBit v.1.party (threeBitEquiv w) = w ((triEquiv t).symm v.1).1
-  have h1 := tri_partyBit ((triEquiv t).symm v.1) (threeBitEquiv w)
-  have h2 : triObs ((triEquiv t).symm v.1) = v.1 := (triEquiv t).apply_symm_apply v.1
+  change partyBit v.val.party (threeBitEquiv w) = w ((triEquiv t).symm v.val).1
+  have h1 := tri_partyBit ((triEquiv t).symm v.val) (threeBitEquiv w)
+  have h2 : triObs ((triEquiv t).symm v.val) = v.val := (triEquiv t).apply_symm_apply v.val
   rw [h2, Equiv.symm_apply_apply] at h1
   exact h1
 
@@ -482,12 +482,12 @@ theorem triInc2_ne :
 
 /-- Identify the latent inputs at vertex 0 with its two named sources. -/
 def triInc0Equiv (L : triangleGraph.Edge → Type u) :
-    ((e : triangleGraph.inc (0:Fin 3)) → L e.1) ≃ (L triEdgeX × L triEdgeZ) where
+    ((e : triangleGraph.inc (0:Fin 3)) → L e.val) ≃ (L triEdgeX × L triEdgeZ) where
   toFun c := (c triInc0X, c triInc0Z)
   invFun p := fun e =>
     if h : e = triInc0X then
-      cast (congrArg (fun a : triangleGraph.inc (0 : Fin 3) => L a.1) h.symm) p.1
-    else cast (congrArg (fun a : triangleGraph.inc (0:Fin 3) => L a.1) (triInc0_ne e h).symm) p.2
+      cast (congrArg (fun a : triangleGraph.inc (0 : Fin 3) => L a.val) h.symm) p.1
+    else cast (congrArg (fun a : triangleGraph.inc (0:Fin 3) => L a.val) (triInc0_ne e h).symm) p.2
   left_inv c := by
     funext e
     rcases triInc0_cases e with h | h <;> subst h <;>
@@ -496,12 +496,12 @@ def triInc0Equiv (L : triangleGraph.Edge → Type u) :
 
 /-- Identify the latent inputs at vertex 1 with its two named sources. -/
 def triInc1Equiv (L : triangleGraph.Edge → Type u) :
-    ((e : triangleGraph.inc (1:Fin 3)) → L e.1) ≃ (L triEdgeX × L triEdgeY) where
+    ((e : triangleGraph.inc (1:Fin 3)) → L e.val) ≃ (L triEdgeX × L triEdgeY) where
   toFun c := (c triInc1X, c triInc1Y)
   invFun p := fun e =>
     if h : e = triInc1X then
-      cast (congrArg (fun a : triangleGraph.inc (1 : Fin 3) => L a.1) h.symm) p.1
-    else cast (congrArg (fun a : triangleGraph.inc (1:Fin 3) => L a.1) (triInc1_ne e h).symm) p.2
+      cast (congrArg (fun a : triangleGraph.inc (1 : Fin 3) => L a.val) h.symm) p.1
+    else cast (congrArg (fun a : triangleGraph.inc (1:Fin 3) => L a.val) (triInc1_ne e h).symm) p.2
   left_inv c := by
     funext e
     rcases triInc1_cases e with h | h <;> subst h <;>
@@ -510,12 +510,12 @@ def triInc1Equiv (L : triangleGraph.Edge → Type u) :
 
 /-- Identify the latent inputs at vertex 2 with its two named sources. -/
 def triInc2Equiv (L : triangleGraph.Edge → Type u) :
-    ((e : triangleGraph.inc (2:Fin 3)) → L e.1) ≃ (L triEdgeZ × L triEdgeY) where
+    ((e : triangleGraph.inc (2:Fin 3)) → L e.val) ≃ (L triEdgeZ × L triEdgeY) where
   toFun c := (c triInc2Z, c triInc2Y)
   invFun p := fun e =>
     if h : e = triInc2Z then
-      cast (congrArg (fun a : triangleGraph.inc (2 : Fin 3) => L a.1) h.symm) p.1
-    else cast (congrArg (fun a : triangleGraph.inc (2:Fin 3) => L a.1) (triInc2_ne e h).symm) p.2
+      cast (congrArg (fun a : triangleGraph.inc (2 : Fin 3) => L a.val) h.symm) p.1
+    else cast (congrArg (fun a : triangleGraph.inc (2:Fin 3) => L a.val) (triInc2_ne e h).symm) p.2
   left_inv c := by
     funext e
     rcases triInc2_cases e with h | h <;> subst h <;>
@@ -566,15 +566,15 @@ theorem tri_tb1 (w : Fin 3 → Bool) : (threeBitEquiv w).2.1 = w 1 := rfl
 theorem tri_tb2 (w : Fin 3 → Bool) : (threeBitEquiv w).2.2 = w 2 := rfl
 
 theorem tri_restrict_inc0 (L : triangleGraph.Edge → Type u) (x : ∀ e, L e) :
-    (fun e : triangleGraph.inc (0 : Fin 3) => x e.1)
+    (fun e : triangleGraph.inc (0 : Fin 3) => x e.val)
       = (triInc0Equiv L).symm (x triEdgeX, x triEdgeZ) :=
   (triInc0Equiv L).eq_symm_apply.mpr rfl
 theorem tri_restrict_inc1 (L : triangleGraph.Edge → Type u) (x : ∀ e, L e) :
-    (fun e : triangleGraph.inc (1 : Fin 3) => x e.1)
+    (fun e : triangleGraph.inc (1 : Fin 3) => x e.val)
       = (triInc1Equiv L).symm (x triEdgeX, x triEdgeY) :=
   (triInc1Equiv L).eq_symm_apply.mpr rfl
 theorem tri_restrict_inc2 (L : triangleGraph.Edge → Type u) (x : ∀ e, L e) :
-    (fun e : triangleGraph.inc (2 : Fin 3) => x e.1)
+    (fun e : triangleGraph.inc (2 : Fin 3) => x e.val)
       = (triInc2Equiv L).symm (x triEdgeZ, x triEdgeY) :=
   (triInc2Equiv L).eq_symm_apply.mpr rfl
 

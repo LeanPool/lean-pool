@@ -71,7 +71,7 @@ local notation "X" => {z : Fin 4 → ℝ // z 2 < z 3}
 /-- Embed a strict-time physical rectangle into the global domain, by `rectangle_coordinates`. -/
 def brownianRectanglePoint (R a b c d : ℝ) (hbc : b < c)
     (z : brownianPhysicalRectangle R a b c d) : X :=
-  ⟨z.1, lt_of_le_of_lt (rectangle_coordinates R a b c d z).2.2.1.2
+  ⟨z.val, lt_of_le_of_lt (rectangle_coordinates R a b c d z).2.2.1.2
     (lt_of_lt_of_le hbc (rectangle_coordinates R a b c d z).2.2.2.1)⟩
 
 private noncomputable def canonicalStart (z : X) : ℕ :=
@@ -102,9 +102,9 @@ private theorem direct_readout_eq {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
   have hg := sequence_point_guards R a b c d hR hab hbc hcd k (z j)
   have hn := (brownianSequence_guards R a b c d hR hab hbc hcd k).1
   have hn' : (1 : ℝ) ≤ n := heq ▸ hn
-  have hr' : -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋ := heq ▸ hg.2.2.2.1
-  have ho' : (z j).1 2 + 2*(z j).1 0*(n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-      (z j).1 3 + 2*(z j).1 1*(n : ℝ) ^ (-(1 : ℝ) / 3) := heq ▸ hg.2.2.2.2
+  have hr' : -⌊(z j).val 3 * (n : ℝ)⌋ ≤ -⌊(z j).val 2 * (n : ℝ)⌋ := heq ▸ hg.2.2.2.1
+  have ho' : (z j).val 2 + 2*(z j).val 0*(n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (z j).val 3 + 2*(z j).val 1*(n : ℝ) ^ (-(1 : ℝ) / 3) := heq ▸ hg.2.2.2.2
   -- Remove canonical padding, then identify the guarded readouts.
   have hread := brownianFiniteContinuumEvaluation_eq_readout W
     (fun j => brownianRectanglePoint R a b c d hbc (z j)) n j hstart hn' hr' ho' ω

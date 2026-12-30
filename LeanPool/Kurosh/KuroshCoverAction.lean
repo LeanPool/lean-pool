@@ -85,17 +85,17 @@ noncomputable def coverEdgeAction {ι : Type v}
     (p : CoverSource G H) {x y : CoverVertex G H}
     (d : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) x y) :
     @Quiver.Hom (CoverVertex G H) (coverQuiver G H) (p • x) (p • y) := by
-  refine ⟨(p * d.1.1, d.1.2), ?_, ?_⟩
+  refine ⟨(p * d.val.1, d.val.2), ?_, ?_⟩
   · calc
-      coverEdgeSource G H (p * d.1.1, d.1.2) =
-          p • coverEdgeSource G H d.1 :=
-        Internal.coverEdgeSource_smul G H p d.1.1 d.1.2
-      _ = p • x := congrArg (fun z => p • z) d.2.1
+      coverEdgeSource G H (p * d.val.1, d.val.2) =
+          p • coverEdgeSource G H d.val :=
+        Internal.coverEdgeSource_smul G H p d.val.1 d.val.2
+      _ = p • x := congrArg (fun z => p • z) d.property.1
   · calc
-      coverEdgeTarget G H (p * d.1.1, d.1.2) =
-          p • coverEdgeTarget G H d.1 :=
-        Internal.coverEdgeTarget_smul G H p d.1.1 d.1.2
-      _ = p • y := congrArg (fun z => p • z) d.2.2
+      coverEdgeTarget G H (p * d.val.1, d.val.2) =
+          p • coverEdgeTarget G H d.val :=
+        Internal.coverEdgeTarget_smul G H p d.val.1 d.val.2
+      _ = p • y := congrArg (fun z => p • z) d.property.2
 
 /-- Translation by a covering-group element as a quiver prefunctor. -/
 noncomputable def coverActionPrefunctor {ι : Type v}

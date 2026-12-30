@@ -325,15 +325,15 @@ theorem dyadic_airySheet_spatial_increment_tail
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ (I : DyadicInterval)
       (x₁ y₁ x₂ y₂ m : ℝ), 0 < m →
       Pdy.toMeasure.real {f | m * Real.sqrt (max |x₁-x₂| |y₁-y₂|) <
-        |(f I (x₁,y₁)+(x₁-y₁)^2/(I.1.2.1-I.1.1.1)) -
-          (f I (x₂,y₂)+(x₂-y₂)^2/(I.1.2.1-I.1.1.1))|} ≤
+        |(f I (x₁,y₁)+(x₁-y₁)^2/(I.val.2.val-I.val.1.val)) -
+          (f I (x₂,y₂)+(x₂-y₂)^2/(I.val.2.val-I.val.1.val))|} ≤
         C * Real.exp (-D*m^2) := by
   obtain ⟨C, D, hC, hD, htail⟩ := airySheet_scaled_spatial_increment_tail
     P σ hσ hreflect hGaussian
   refine ⟨C, D, hC, hD, ?_⟩
   intro I x₁ y₁ x₂ y₂ m hm
-  let d := I.1.2.1-I.1.1.1
-  have hd : 0 < d := sub_pos.mpr I.2
+  let d := I.val.2.val-I.val.1.val
+  have hd : 0 < d := sub_pos.mpr I.property
   let A : Set C(ℝ × ℝ, ℝ) := {q | m * Real.sqrt (max |x₁-x₂| |y₁-y₂|) <
     |(q (x₁,y₁)+(x₁-y₁)^2/d) - (q (x₂,y₂)+(x₂-y₂)^2/d)|}
   have hA : MeasurableSet A := measurableSet_lt measurable_const

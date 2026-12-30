@@ -114,131 +114,134 @@ theorem presents_eq_of_stp (hf : Presents W f) {a b : ℕ × ℂ} (h : Stp W a b
 /-- The rectangles of the germs at a point form a fan of squares. -/
 theorem exists_fan (hW : FinW W) (hP : IsPaired W) (hf : Presents W f) (y : Y) :
     ∃ (h : ℝ) (tw pt : germsAt W f y → germsAt W f y), 0 < h ∧ h < 1 ∧
-      IsSquareFan y (fun g => f ∘ rect W h g.1) tw pt ∧ (∀ g, pt g = g ↔ FreeSide W g.1.i g.1.p)
+      IsSquareFan y (fun g => f ∘ rect W h g.val) tw pt ∧ (∀ g, pt g = g ↔
+          FreeSide W g.val.i g.val.p)
         := by
   classical
   obtain ⟨h, h0, h1, hS, hsep⟩ := exists_scale (finite_germsAt hW hP hf y) fun g hg => hg.1
   have hG : ∀ g ∈ germsAt W f y, Valid W g := fun g hg => hg.1
-  have htw : ∀ g : germsAt W f y, ∃ g' : germsAt W f y, g'.1.pt W = g.1.pt W ∧ g'.1.τ = !g.1.τ := by
+  have htw : ∀ g : germsAt W f y, ∃ g' : germsAt W f y, g'.val.pt W = g.val.pt W ∧ g'.val.τ =
+      !g.val.τ := by
     intro g
-    obtain ⟨g', h2, h3, h4⟩ := exists_twin g.2.1
-    exact ⟨⟨g', h2, by rw [h3]; exact g.2.2⟩, h3, h4⟩
+    obtain ⟨g', h2, h3, h4⟩ := exists_twin g.property.1
+    exact ⟨⟨g', h2, by rw [h3]; exact g.property.2⟩, h3, h4⟩
   choose tw htw1 htw2 using htw
-  have hpt : ∀ g : germsAt W f y, ∃ g' : germsAt W f y, (g' = g ∧ FreeSide W g.1.i g.1.p)
-    ∨ Partner W g.1 g'.1 := by
+  have hpt : ∀ g : germsAt W f y, ∃ g' : germsAt W f y, (g' = g ∧ FreeSide W g.val.i g.val.p)
+    ∨ Partner W g.val g'.val := by
     intro g
-    by_cases hfree : FreeSide W g.1.i g.1.p
+    by_cases hfree : FreeSide W g.val.i g.val.p
     · exact ⟨g, .inl ⟨rfl, hfree⟩⟩
-    · obtain ⟨g', h2, h3⟩ := exists_partner g.2.1 hfree
+    · obtain ⟨g', h2, h3⟩ := exists_partner g.property.1 hfree
       refine ⟨⟨g', h2, ?_⟩, .inr h3⟩
-      obtain ⟨e, e', h4, h5, -⟩ := h3.stp g.2.1.2.1
-      rw [← g.2.2]
-      have h6 : spt W g'.i g'.p (flp e e' g.1.u) = g'.pt W := by rw [← h5]; rfl
+      obtain ⟨e, e', h4, h5, -⟩ := h3.stp g.property.1.2.1
+      rw [← g.property.2]
+      have h6 : spt W g'.i g'.p (flp e e' g.val.u) = g'.pt W := by rw [← h5]; rfl
       rw [h6] at h4
       exact (presents_eq_of_stp hf h4).symm
   choose pt hpt using hpt
-  have hfree : ∀ g, pt g = g ↔ FreeSide W g.1.i g.1.p := by
+  have hfree : ∀ g, pt g = g ↔ FreeSide W g.val.i g.val.p := by
     intro g
     rcases hpt g with h2 | h2
     · exact ⟨fun _ => h2.2, fun _ => h2.1⟩
     · exact ⟨fun h3 => absurd (congrArg Subtype.val h3) h2.ne, fun h3 => absurd h3 h2.not_free⟩
-  have hmem : ∀ (g : germsAt W f y) {z : ℂ}, z ∈ unitSq → rect W h g.1 z ∈ Dsk W :=
-    fun g _ hz => rect_mem h0 h1 g.2.1 hz
-  have hsame : ∀ (g g' : germsAt W f y) {z z' : ℂ}, z ∈ unitSq → z' ∈ unitSq → rect W h g.1 z
-    = rect W h g'.1 z' →
+  have hmem : ∀ (g : germsAt W f y) {z : ℂ}, z ∈ unitSq → rect W h g.val z ∈ Dsk W :=
+    fun g _ hz => rect_mem h0 h1 g.property.1 hz
+  have hsame : ∀ (g g' : germsAt W f y) {z z' : ℂ}, z ∈ unitSq → z' ∈ unitSq → rect W h g.val z
+    = rect W h g'.val z' →
       (g = g' ∧ z = z') ∨ (z = 0 ∧ z' = 0) ∨ (z = z' ∧ z.re = 0 ∧ g' = tw g) ∨ (z = z' ∧ z.im = 0
         ∧ g' = pt g) := by
     intro g g' z z' hz hz' he
-    obtain ⟨h2, h3⟩ := rect_same h0 h1 hG hS hsep g.2 g'.2 hz hz' he
+    obtain ⟨h2, h3⟩ := rect_same h0 h1 hG hS hsep g.property g'.property hz hz' he
     rcases h3 with h3 | ⟨h3, h4, h5⟩
     · exact .inl ⟨Subtype.ext h3, h2⟩
     · refine .inr (.inr (.inl ⟨h2, h3, Subtype.ext ?_⟩))
-      exact eq_of_pt g'.2.1 (tw g).2.1 (by rw [h4, htw2]) (by rw [h5, htw1])
+      exact eq_of_pt g'.property.1 (tw g).property.1 (by rw [h4, htw2]) (by rw [h5, htw1])
   have hstp : ∀ (g g' : germsAt W f y) {z z' : ℂ}, z ∈ unitSq → z' ∈ unitSq → z.im = 0 → z'.im = 0
     → 0 < z.re →
-      Stp W (rect W h g.1 z) (rect W h g'.1 z') → z = z' ∧ g' = pt g := by
+      Stp W (rect W h g.val z) (rect W h g'.val z') → z = z' ∧ g' = pt g := by
     intro g g' z z' hz hz' hi hi' hre he
     rcases hpt g with h2 | h2
     · exfalso
-      have hm := th_mem h0 g.2.1 (hS g g.2) hz
-      rw [rect_im g.1 hi] at he
-      obtain ⟨k, e, hs⟩ := g.2.1.exists_label
+      have hm := th_mem h0 g.property.1 (hS g g.property) hz
+      rw [rect_im g.val hi] at he
+      obtain ⟨k, e, hs⟩ := g.property.1.exists_label
       obtain ⟨j, q, e', h3, h4, -⟩ := stp_of_side hP hs (hm.2 hre) he
       exact h4 (h2.2 _ _ k e e' hs h3)
-    · obtain ⟨h3, h4⟩ := rect_stp h0 hP hG hS hsep g.2 g'.2 (pt g).2 h2 hz hz' hi hi' hre he
+    · obtain ⟨h3, h4⟩ := rect_stp h0 hP hG hS hsep g.property g'.property
+          (pt g).property h2 hz hz' hi hi' hre he
       exact ⟨h3, Subtype.ext h4⟩
   refine ⟨h, tw, pt, h0, h1, ⟨fun g => ?_, fun g => ?_, fun g he => ?_, fun g s hs => ?_,
     fun g s hs => ?_, ?_, ?_⟩, hfree⟩
-  · exact hf.1.comp (continuous_rect W h g.1).continuousOn fun z hz => hmem g hz
+  · exact hf.1.comp (continuous_rect W h g.val).continuousOn fun z hz => hmem g hz
   · simp only [Function.comp, rect_zero]
-    exact g.2.2
+    exact g.property.2
   · have h2 := htw2 g
     rw [he] at h2
-    cases hτ : g.1.τ <;> simp [hτ] at h2
+    cases hτ : g.val.τ <;> simp [hτ] at h2
   · simp only [Function.comp, rect_left]
     have h2 := htw1 g
-    have h3 : (tw g).1.i = g.1.i := congrArg Prod.fst h2
+    have h3 : (tw g).val.i = g.val.i := congrArg Prod.fst h2
     rw [h2, h3]
   · rcases hpt g with h2 | h2
     · simp only [h2.1]
     · simp only [Function.comp]
-      have hm := th_mem h0 g.2.1 (hS g g.2) (IsSquareFan.mem_low hs)
+      have hm := th_mem h0 g.property.1 (hS g g.property) (IsSquareFan.mem_low hs)
       obtain ⟨e, e', h4, h5, h6⟩ := h2.stp hm.1
-      have h7 : flp e e' (th h g.1 s) = th h (pt g).1 s := by
+      have h7 : flp e e' (th h g.val s) = th h (pt g).val s := by
         rw [th, flp_add, th, h5, h6]
       rw [h7] at h4
-      rw [rect_im g.1 (by simp), rect_im (pt g).1 (by simp)]
+      rw [rect_im g.val (by simp), rect_im (pt g).val (by simp)]
       exact (presents_eq_of_stp hf h4).symm
   · intro g g' z z' hz hz' he
-    have hr : PRel W (rect W h g.1 z) (rect W h g'.1 z') := (hf.2.2 _ (hmem g hz) _
+    have hr : PRel W (rect W h g.val z) (rect W h g'.val z') := (hf.2.2 _ (hmem g hz) _
       (hmem g' hz')).mp he
     by_cases hρ : z.im = 0
     · by_cases hρ' : z'.im = 0
       · by_cases hre : 0 < z.re
-        · have hm := th_mem h0 g.2.1 (hS g g.2) hz
-          obtain ⟨k, e, hs⟩ := g.2.1.exists_label
+        · have hm := th_mem h0 g.property.1 (hS g g.property) hz
+          obtain ⟨k, e, hs⟩ := g.property.1.exists_label
           have hr' := hr
-          rw [rect_im g.1 hρ] at hr'
+          rw [rect_im g.val hρ] at hr'
           rcases PRel.eq_or_stp hP hs (hm.2 hre) hr' with h2 | h2
-          · rw [← rect_im g.1 hρ] at h2
+          · rw [← rect_im g.val hρ] at h2
             exact hsame g g' hz hz' h2.symm
-          · rw [← rect_im g.1 hρ] at h2
+          · rw [← rect_im g.val hρ] at h2
             obtain ⟨h3, h4⟩ := hstp g g' hz hz' hρ hρ' hre h2
             exact .inr (.inr (.inr ⟨h3, hρ, h4⟩))
         · have hre0 : z.re = 0 := le_antisymm (not_lt.mp hre) hz.1.1
           by_cases hre' : 0 < z'.re
-          · have hm := th_mem h0 g'.2.1 (hS g' g'.2) hz'
-            obtain ⟨k, e, hs⟩ := g'.2.1.exists_label
-            have hr' : PRel W (rect W h g'.1 z') (rect W h g.1 z) := .symm _ _ hr
-            rw [rect_im g'.1 hρ'] at hr'
+          · have hm := th_mem h0 g'.property.1 (hS g' g'.property) hz'
+            obtain ⟨k, e, hs⟩ := g'.property.1.exists_label
+            have hr' : PRel W (rect W h g'.val z') (rect W h g.val z) := .symm _ _ hr
+            rw [rect_im g'.val hρ'] at hr'
             rcases PRel.eq_or_stp hP hs (hm.2 hre') hr' with h2 | h2
-            · rw [← rect_im g'.1 hρ'] at h2
+            · rw [← rect_im g'.val hρ'] at h2
               exact hsame g g' hz hz' h2
-            · rw [← rect_im g'.1 hρ'] at h2
+            · rw [← rect_im g'.val hρ'] at h2
               obtain ⟨h3, -⟩ := hstp g' g hz' hz hρ' hρ hre' h2
               rw [h3, hre0] at hre'
               exact absurd hre' (lt_irrefl _)
           · have hre0' : z'.re = 0 := le_antisymm (not_lt.mp hre') hz'.1.1
             exact .inr (.inl ⟨Complex.ext hre0 hρ, Complex.ext hre0' hρ'⟩)
-      · have hlt : ‖(rect W h g'.1 z').2‖ < 1 := by
+      · have hlt : ‖(rect W h g'.val z').2‖ < 1 := by
           rw [norm_rect h0 h1 hz']
           have := mul_pos h0 (lt_of_le_of_ne hz'.2.1 (Ne.symm hρ'))
           linarith
         exact hsame g g' hz hz' (PRel.eq_of_lt (.symm _ _ hr) hlt)
-    · have hlt : ‖(rect W h g.1 z).2‖ < 1 := by
+    · have hlt : ‖(rect W h g.val z).2‖ < 1 := by
         rw [norm_rect h0 h1 hz]
         have := mul_pos h0 (lt_of_le_of_ne hz.2.1 (Ne.symm hρ))
         linarith
       exact hsame g g' hz hz' (PRel.eq_of_lt hr hlt).symm
   · rintro A ⟨g₀, hg₀⟩ hcl
-    let B : Set (ℕ × ℂ) := {x | ∃ g ∈ A, g.1.pt W = x}
-    have htw' : ∀ (g g' : germsAt W f y), g'.1.pt W = g.1.pt W → g' = g ∨ g' = tw g := by
+    let B : Set (ℕ × ℂ) := {x | ∃ g ∈ A, g.val.pt W = x}
+    have htw' : ∀ (g g' : germsAt W f y), g'.val.pt W = g.val.pt W → g' = g ∨ g' = tw g := by
       intro g g' he
-      by_cases hτ : g'.1.τ = g.1.τ
-      · exact .inl (Subtype.ext (eq_of_pt g'.2.1 g.2.1 hτ he))
-      · refine .inr (Subtype.ext (eq_of_pt g'.2.1 (tw g).2.1 ?_ (by rw [he, htw1])))
+      by_cases hτ : g'.val.τ = g.val.τ
+      · exact .inl (Subtype.ext (eq_of_pt g'.property.1 g.property.1 hτ he))
+      · refine .inr (Subtype.ext (eq_of_pt g'.property.1 (tw g).property.1 ?_ (by rw [he, htw1])))
         rw [htw2]
-        cases h7 : g.1.τ <;> cases h8 : g'.1.τ <;> simp_all
+        cases h7 : g.val.τ <;> cases h8 : g'.val.τ <;> simp_all
     have hstep : ∀ x x', Stp W x x' → x ∈ B → x' ∈ B := by
       intro x x' hs hx
       obtain ⟨g, hg, hgx⟩ := hx
@@ -248,7 +251,7 @@ theorem exists_fan (hW : FinW W) (hP : IsPaired W) (hf : Presents W f) (y : Y) :
       have hg₃ : g₃ ∈ germsAt W f y := ⟨hv₃, by
         change f (spt W _ _ _) = y
         rw [← hgx]
-        exact g.2.2⟩
+        exact g.property.2⟩
       have hA₃ : (⟨g₃, hg₃⟩ : germsAt W f y) ∈ A := by
         rcases htw' g ⟨g₃, hg₃⟩ hgx.symm with h5 | h5
         · rw [h5]
@@ -276,8 +279,9 @@ theorem exists_fan (hW : FinW W) (hP : IsPaired W) (hf : Presents W f) (y : Y) :
       | symm _ _ _ ih => exact ih.symm
       | trans _ _ _ _ _ h1 h2 => exact h1.trans h2
     refine eq_univ_of_forall fun g => ?_
-    have h2 : PRel W (g₀.1.pt W) (g.1.pt W) := (hf.2.2 _ g₀.2.1.pt_mem _ g.2.1.pt_mem).mp
-      (g₀.2.2.trans g.2.2.symm)
+    have h2 : PRel W (g₀.val.pt W) (g.val.pt W) :=
+        (hf.2.2 _ g₀.property.1.pt_mem _ g.property.1.pt_mem).mp
+      (g₀.property.2.trans g.property.2.symm)
     obtain ⟨g', hg', he⟩ := (hkey _ _ h2).mp ⟨g₀, hg₀, rfl⟩
     rcases htw' g' g he.symm with h3 | h3
     · rw [h3]
@@ -402,7 +406,7 @@ theorem exists_germ_of_circle {a : ℕ × ℂ} (ha : a ∈ Dsk W) (hn : ‖a.2�
 /-- The rectangles at a point of a presented space give a neighbourhood of the point. -/
 theorem rects_mem_nhds [T2Space Y] (hW : FinW W) (hf : Presents W f) {y : Y} (hne :
   (germsAt W f y).Nonempty)
-    {h : ℝ} (h0 : 0 < h) : (⋃ g : germsAt W f y, (f ∘ rect W h g.1) '' unitSq) ∈ 𝓝 y := by
+    {h : ℝ} (h0 : 0 < h) : (⋃ g : germsAt W f y, (f ∘ rect W h g.val) '' unitSq) ∈ 𝓝 y := by
   obtain ⟨g₀, hg₀⟩ := hne
   have hnorm : ∀ a ∈ Dsk W, f a = y → ‖a.2‖ = 1 := by
     intro a ha hy
@@ -412,7 +416,7 @@ theorem rects_mem_nhds [T2Space Y] (hW : FinW W) (hf : Presents W f) {y : Y} (hn
     have h2 := PRel.eq_of_lt h1 hlt
     rw [← h2] at hlt
     exact absurd hg₀.1.norm_pt hlt.ne
-  let K : Set (ℕ × ℂ) := ⋃ g : germsAt W f y, rect W h g.1 '' unitSq
+  let K : Set (ℕ × ℂ) := ⋃ g : germsAt W f y, rect W h g.val '' unitSq
   let S : Set (ℕ × ℂ) := K ∪ (Dsk W)ᶜ
   have hS : ∀ a ∈ Dsk W, f a = y → S ∈ 𝓝 a := by
     intro a ha hy
@@ -526,7 +530,7 @@ theorem surface_of_presents [T2Space Y] (hW : FinW W) (hP : IsPaired W) (hf : Pr
     have : Finite (germsAt W f y) := (finite_germsAt hW hP hf y).to_subtype
     have : Nonempty (germsAt W f y) := hne.to_subtype
     obtain ⟨E, h1, h2, h3, h4⟩ := hS.exists_disc
-    refine ⟨E, h1, ?_, fun hn => h3 fun g he => hn g.1 g.2 ((hfree g).mp he), ?_⟩
+    refine ⟨E, h1, ?_, fun hn => h3 fun g he => hn g.val g.property ((hfree g).mp he), ?_⟩
     · rw [h2]
       exact rects_mem_nhds hW hf hne h0
     · rintro ⟨g, hg, hg'⟩

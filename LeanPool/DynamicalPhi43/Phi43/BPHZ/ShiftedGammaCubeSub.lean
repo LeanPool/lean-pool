@@ -32,7 +32,7 @@ open RegularityStructures
 /-- **Near/far moments of the difference of two shifted `cPsiCube`.** -/
 theorem gammaFull_cPsiCubeShift_sub_near_far (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {Q : ℕ} (hQ : 1 ≤ Q) {B : ℝ}
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {Q : ℕ} (hQ : 1 ≤ Q) {B : ℝ}
     (hB : 0 ≤ B) :
     ∃ A A' : ℝ, 0 ≤ A ∧ 0 ≤ A' ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
@@ -46,12 +46,12 @@ theorem gammaFull_cPsiCubeShift_sub_near_far (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
           ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiCube -
               (gammaFullParam N κ C' (ξ' ω) y x).cPsiCube‖ₑ ^ Q ∂P ≤
             ENNReal.ofReal (A * ((max ε ε') ^ θ + |s - s'|) * parabolicSemigroup.scaleDist y x ^
-              (1 / 2 - 3 * κ.1 + κbar)) ^ Q) ∧
+              (1 / 2 - 3 * κ.val + κbar)) ^ Q) ∧
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiCube -
             (gammaFullParam N κ C' (ξ' ω) y x).cPsiCube‖ₑ ^ Q ∂P ≤
           ENNReal.ofReal (A' * ((max ε ε') ^ θ + |s - s'|)) ^ Q := by
-  have hk0 : 0 < κ.1 := κ.2.1
-  have hk1 : κ.1 < 1 / 16 := κ.2.2
+  have hk0 : 0 < κ.val := κ.property.1
+  have hk1 : κ.val < 1 / 16 := κ.property.2
   have hθ1 : θ ≤ 1 / 4 := by linarith
   obtain ⟨Vn, hVn, hvn⟩ := gammaWickCube_sub_lintegral_enorm_pow_le_kappa N hρ hρ' hk0 (by linarith)
     hκb0 hκb hθ (by linarith) hQ
@@ -106,14 +106,14 @@ theorem gammaFull_cPsiCubeShift_sub_near_far (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
   · have hv : ∫⁻ ω, ‖gammaWickCube N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω -
         gammaWickCube N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ Q ∂P ≤
         ENNReal.ofReal (Vn * (max ε ε') ^ θ *
-          parabolicSemigroup.scaleDist y x ^ (1 / 2 - 3 * κ.1 + κbar)) ^ Q := by
+          parabolicSemigroup.scaleDist y x ^ (1 / 2 - 3 * κ.val + κbar)) ^ Q := by
       have hn' := hvn hW hε hε' hξ hξ' _ _ (ht.trans h1)
       exact gammaFull_rpow_mono (Cn := Vn) (M := (max ε ε') ^ θ) (t := torusParabolicSize
         (spaceTimeProj y - spaceTimeProj x)) (d := parabolicSemigroup.scaleDist y x)
         (mul_nonneg hVn hMx) ht ht0 (by linarith) hn'
     have hDm := lintegral_enorm_pow_const_mul_le (3 * (s - s')) (hDnear h1)
     have hSm := lintegral_enorm_pow_const_mul_le (3 * s') (hSnear h1)
-    have hp := Real.rpow_nonneg hd0 (1 / 2 - 3 * κ.1 + κbar)
+    have hp := Real.rpow_nonneg hd0 (1 / 2 - 3 * κ.val + κbar)
     have hsum1 := lintegral_enorm_pow_add_le hQ hm1.aestronglyMeasurable hm2.aestronglyMeasurable
       hv hDm (mul_nonneg (mul_nonneg hVn hMx) hp)
       (mul_nonneg (abs_nonneg _) (mul_nonneg hDn hp))

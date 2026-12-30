@@ -93,9 +93,9 @@ theorem two_grid_whitney
                       ((hfin r hr.le).toFinset.card : ℝ) ≤
                         C * (3 : ℝ) ^ (((d : ℝ) - 1) * ((j : ℝ) - (r : ℝ)))) ∧
                     (∑' r : {r : ℤ // r ≤ j - (ℓ : ℤ)},
-                        ∑ _z ∈ (hfin r.1 r.2).toFinset,
+                        ∑ _z ∈ (hfin r.val r.property).toFinset,
                           (volume (HighContrast.adaptedCell
-                              (Geometry.explicitRoundedGrid jStar m) r.1)).toReal /
+                              (Geometry.explicitRoundedGrid jStar m) r.val)).toReal /
                             (volume (HighContrast.adaptedCellTranslate
                               (Geometry.explicitRoundedGrid jStar m') j y)).toReal) = 1 ∧
                     (∀ (r : ℤ) (hr : r < j - (ℓ : ℤ)),

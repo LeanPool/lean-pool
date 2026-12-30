@@ -29,13 +29,13 @@ def IsProper {n : ℕ} (s : Set (Fin n)) : Prop :=
 noncomputable def boundaryShape (n : ℕ) : SystemShape where
   Vertex := ULift.{u} {s : Set (Fin n) // IsProper s}
   vertexFinite := inferInstance
-  specified s t := s.down.1 ⊆ t.down.1
+  specified s t := s.down.val ⊆ t.down.val
 
 /-- Regard the proper faces and their specified inclusions as a system. -/
 def FaceFamily.boundarySystem {K : AbstractElementaryClass.{u}} {n : ℕ}
     (F : FaceFamily K n) : SystemObject K (boundaryShape n) where
-  obj s := F.obj s.down.1
-  inK s := F.inK s.down.1
+  obj s := F.obj s.down.val
+  inK s := F.inK s.down.val
   edge h := F.incl h
   edge_strong h := F.incl_strong h
 
@@ -68,11 +68,11 @@ particular working scheme or that it preserves distinguished data. -/
 def BoundaryMap.toSystemArrow {K : AbstractElementaryClass.{u}} {n : ℕ}
     {J Kf : FaceFamily K n} (h : BoundaryMap K J Kf) :
     SystemArrow K (boundaryShape n) J.boundarySystem Kf.boundarySystem where
-  onVertex s := h.onFace s.down.2
-  onVertex_strong s := h.onFace_strong s.down.2
+  onVertex s := h.onFace s.down.property
+  onVertex_strong s := h.onFace_strong s.down.property
   comm := by
     intro s t hst
-    exact h.compat s.down.2 t.down.2 hst
+    exact h.compat s.down.property t.down.property hst
 
 /-- A boundary isomorphism is a boundary map whose face maps are bijective. -/
 def IsBoundaryIso {K : AbstractElementaryClass.{u}} {n : ℕ} {J Kf : FaceFamily K n}

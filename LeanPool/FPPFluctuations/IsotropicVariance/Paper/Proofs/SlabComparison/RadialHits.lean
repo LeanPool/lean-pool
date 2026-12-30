@@ -48,21 +48,21 @@ theorem exists_dyadic_radial_hits (γ : IsotropicVariance.RectifiableCurve E) (p
     exact mul_le_mul_of_nonneg_left
       (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (Nat.le_succ n)) hR.le
   let A (n : ℕ) := {t : ℝ // t ∈ Icc b c ∧ dist p (γ.toFun t) = r n ∧ (r n = D → t = c)}
-  have H (n : ℕ) (t : A n) : ∃ q : A (n + 1), t.1 ≤ q.1 := by
+  have H (n : ℕ) (t : A n) : ∃ q : A (n + 1), t.val ≤ q.val := by
     by_cases hcap : r (n + 1) = D
-    · refine ⟨⟨c, ⟨hbc, le_rfl⟩, hend.trans hcap.symm, fun _ => rfl⟩, t.2.1.2⟩
+    · refine ⟨⟨c, ⟨hbc, le_rfl⟩, hend.trans hcap.symm, fun _ => rfl⟩, t.property.1.2⟩
     · obtain ⟨q, hq, hqr⟩ := exists_radius_hit_between γ p
-        (hb.trans t.2.1.1) t.2.1.2 hc
-        (t.2.2.1.trans_le (hrmono n)) (by rw [hend]; exact min_le_right _ _)
-      exact ⟨⟨q, ⟨t.2.1.1.trans hq.1, hq.2⟩, hqr, fun h => (hcap h).elim⟩, hq.1⟩
+        (hb.trans t.property.1.1) t.property.1.2 hc
+        (t.property.2.1.trans_le (hrmono n)) (by rw [hend]; exact min_le_right _ _)
+      exact ⟨⟨q, ⟨t.property.1.1.trans hq.1, hq.2⟩, hqr, fun h => (hcap h).elim⟩, hq.1⟩
   choose step hstep using H
   let initial : A 0 := ⟨b, ⟨le_rfl, hbc⟩, hstart.trans hr0.symm, fun h =>
     ((hRD.ne (hr0.symm.trans h))).elim⟩
   let q : (n : ℕ) → A n := fun n => Nat.rec initial (fun n t => step n t) n
-  refine ⟨fun n => (q n).1, rfl, monotone_nat_of_le_succ (fun n => hstep n (q n)), ?_⟩
+  refine ⟨fun n => (q n).val, rfl, monotone_nat_of_le_succ (fun n => hstep n (q n)), ?_⟩
   intro n
-  refine ⟨(q n).2.1, (q n).2.2.1, ?_⟩
+  refine ⟨(q n).property.1, (q n).property.2.1, ?_⟩
   intro hn
-  exact (q n).2.2.2 (min_eq_right hn)
+  exact (q n).property.2.2 (min_eq_right hn)
 
 end IsotropicVariance.Paper.Proofs.SlabComparison

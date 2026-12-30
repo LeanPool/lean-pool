@@ -290,8 +290,8 @@ theorem finsum_emultiplicity_diskPointGeneric {f P Q : O[X]} {a b : O}
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits) :
     ∑ᶠ z : maximalIdeal O,
         (emultiplicity
-          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.1))
-            (algebraMap O K (b * PSeries.eval z.1 (diskSeriesGeneric f a))))
+          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.val))
+            (algebraMap O K (b * PSeries.eval z.val (diskSeriesGeneric f a))))
           (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
             HypRing K (f.map (algebraMap O K)))})).toNat
       = (emultiplicity (pointIdeal (f.map (residue O)) (residue O a) (residue O b))
@@ -329,12 +329,13 @@ theorem finsum_emultiplicity_diskPointGeneric {f P Q : O[X]} {a b : O}
   -- pointwise: only the distinguished factor of this disk contributes
   have hpt : ∀ z : maximalIdeal O,
       (emultiplicity
-          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.1))
-            (algebraMap O K (b * PSeries.eval z.1 (diskSeriesGeneric f a))))
+          (pointIdeal (f.map (algebraMap O K)) (algebraMap O K (a + z.val))
+            (algebraMap O K (b * PSeries.eval z.val (diskSeriesGeneric f a))))
           (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
             HypRing K (f.map (algebraMap O K)))})).toNat
-        = (W.map (algebraMap O K)).rootMultiplicity (algebraMap O K z.1) := fun z ↦
-    emult_diskPointGeneric_eq_rootMultiplicity hb hfa h2 hcop hfacW hfacW' hNfacpoly hqunit z.2
+        = (W.map (algebraMap O K)).rootMultiplicity (algebraMap O K z.val) := fun z ↦
+    emult_diskPointGeneric_eq_rootMultiplicity hb hfa h2 hcop hfacW hfacW' hNfacpoly hqunit
+        z.property
   rw [finsum_congr hpt]
   -- the disk count of the distinguished factor
   have hWred : W.map ρ ≠ 0 := (hfacW.isDistinguishedAt.monic.map ρ).ne_zero
@@ -365,7 +366,7 @@ theorem map_star_pointIdeal (x₀ y₀ : K) :
     Ideal.map
         (QuadraticAlgebra.starAlgEquivOfAlgebra (S := K) (R := K[X]) (a := f) (b := 0)).toRingEquiv
         (pointIdeal f x₀ y₀) = pointIdeal f x₀ (-y₀) := by
-  simp only [pointIdeal, Ideal.map_span, Set.image_pair, AlgEquiv.coe_toRingEquiv,
+  simp only [pointIdeal, Ideal.map_span, Set.image_pair, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv,
     QuadraticAlgebra.starAlgEquivOfAlgebra_apply, star_sub, HypRing.star_y, HypRing.algebraMap_eq_C,
     QuadraticAlgebra.star_algebraMap]
   rw [show -HypRing.y f - algebraMap K[X] (HypRing K f) (Polynomial.C y₀)
@@ -381,7 +382,7 @@ theorem emultiplicity_pointIdeal_neg (x₀ y₀ : K) (z : HypRing K f) :
   have hspan : Ideal.map
       (QuadraticAlgebra.starAlgEquivOfAlgebra (S := K) (R := K[X]) (a := f) (b := 0)).toRingEquiv
         (Ideal.span {star z}) = Ideal.span {z} := by
-    rw [Ideal.map_span, Set.image_singleton, AlgEquiv.coe_toRingEquiv,
+    rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv,
       QuadraticAlgebra.starAlgEquivOfAlgebra_apply, star_star]
   conv_lhs => rw [← map_star_pointIdeal, ← hspan]
   exact Ideal.emultiplicity_map_ringEquiv _ _ _
@@ -406,16 +407,16 @@ private theorem weierstrassRoot_neg {O : Type*} [CommRing O] [IsLocalRing O]
 
 /-- Negation is a bijection of the maximal ideal (as a subtype). -/
 private theorem neg_bijective_maximalIdeal {O : Type*} [CommRing O] [IsLocalRing O] :
-    Function.Bijective (fun z : maximalIdeal O ↦ (⟨-z.1, neg_mem z.2⟩ : maximalIdeal O)) :=
+    Function.Bijective (fun z : maximalIdeal O ↦ (⟨-z.val, neg_mem z.property⟩ : maximalIdeal O)) :=
   ⟨fun _ _ hab ↦ Subtype.ext (neg_injective (congrArg Subtype.val hab)),
-    fun b ↦ ⟨⟨-b.1, neg_mem b.2⟩, Subtype.ext (neg_neg b.1)⟩⟩
+    fun b ↦ ⟨⟨-b.val, neg_mem b.property⟩, Subtype.ext (neg_neg b.val)⟩⟩
 
 /-- The only fixed point of negation on the maximal ideal is `0` (when `2` is a unit). -/
 private theorem neg_eq_self_iff_maximalIdeal {O : Type*} [CommRing O] [IsLocalRing O]
     (h2 : IsUnit (2 : O)) (z : maximalIdeal O) :
-    (⟨-z.1, neg_mem z.2⟩ : maximalIdeal O) = z ↔ z = ⟨0, Submodule.zero_mem _⟩ := by
+    (⟨-z.val, neg_mem z.property⟩ : maximalIdeal O) = z ↔ z = ⟨0, Submodule.zero_mem _⟩ := by
   refine ⟨fun h ↦ Subtype.ext ?_, fun h ↦ Subtype.ext (h ▸ neg_zero)⟩
-  have h2z : (2 : O) * z.1 = 0 := by linear_combination -congrArg Subtype.val h
+  have h2z : (2 : O) * z.val = 0 := by linear_combination -congrArg Subtype.val h
   rwa [h2.mul_right_eq_zero] at h2z
 
 /-- Support-finiteness for the `x`-fiber count: if `s z` is a curve point over `z.1` (i.e.
@@ -425,7 +426,7 @@ private theorem finite_support_rootMultiplicity_onCurve {O : Type*} [CommRing O]
     [IsLocalRing O] {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
     {f : O[X]} {p : K[X]} (hp : p ≠ 0)
     {s : maximalIdeal O → K}
-    (hs : ∀ z : maximalIdeal O, (algebraMap O K z.1) ^ 2 = (f.map (algebraMap O K)).eval (s z)) :
+    (hs : ∀ z : maximalIdeal O, (algebraMap O K z.val) ^ 2 = (f.map (algebraMap O K)).eval (s z)) :
     (Function.support fun z : maximalIdeal O ↦ p.rootMultiplicity (s z)).Finite := by
   classical
   set ι := algebraMap O K
@@ -434,7 +435,7 @@ private theorem finite_support_rootMultiplicity_onCurve {O : Type*} [CommRing O]
     Multiset.prod_ne_zero fun h0 ↦ by
       obtain ⟨r, -, hr⟩ := Multiset.mem_map.mp h0
       exact (monic_X_pow_sub_C ((f.map ι).eval r) two_ne_zero).ne_zero hr
-  have hinjz : Function.Injective (fun z : maximalIdeal O ↦ ι z.1) :=
+  have hinjz : Function.Injective (fun z : maximalIdeal O ↦ ι z.val) :=
     fun a b hab ↦ Subtype.ext (IsFractionRing.injective O K hab)
   refine Set.Finite.of_finite_image (Set.Finite.subset (Finset.finite_toSet
     (((p.roots).map
@@ -465,18 +466,18 @@ Hensel root is `ω + b`. -/
 private theorem exists_param_of_isRoot {f P Q : O[X]} {ω : O} (hf : f.Monic)
     (hdeg : 0 < f.natDegree) (hω : f.eval ω = 0) (hu : IsUnit (f.derivative.eval ω))
     (hsq : ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (b : maximalIdeal O)
-    (hroot : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + b.1)) = 0) :
+    (hroot : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + b.val)) = 0) :
     ∃ z : maximalIdeal O,
-      (⟨weierstrassRoot hf hdeg hω hu z.2 - ω,
-          weierstrassRoot_sub hf hdeg hω hu z.2⟩ : maximalIdeal O)
+      (⟨weierstrassRoot hf hdeg hω hu z.property - ω,
+          weierstrassRoot_sub hf hdeg hω hu z.property⟩ : maximalIdeal O)
         = b := by
   obtain ⟨y, hy, hysq⟩ := hsq b hroot
   refine ⟨⟨y, hy⟩, Subtype.ext ?_⟩
-  change weierstrassRoot hf hdeg hω hu hy - ω = b.1
-  rw [weierstrassRoot_eq_of_eval_sq hf hdeg hω hu hy (by simp [b.2]) hysq.symm,
+  change weierstrassRoot hf hdeg hω hu hy - ω = b.val
+  rw [weierstrassRoot_eq_of_eval_sq hf hdeg hω hu hy (by simp [b.property]) hysq.symm,
     add_sub_cancel_left]
 
 variable [IsFractionRing O K]
@@ -487,7 +488,7 @@ split zero count of `taylor c N`. -/
 private theorem finsum_rootMultiplicity_shift {N : O[X]} {c : O} (hNρ : N.map (residue O) ≠ 0)
     (hsplit : (N.map (algebraMap O K)).Splits) :
     (∑ᶠ w : maximalIdeal O,
-        ((N.map (algebraMap O K)).rootMultiplicity (algebraMap O K (c + w.1))))
+        ((N.map (algebraMap O K)).rootMultiplicity (algebraMap O K (c + w.val))))
       = (N.map (residue O)).rootMultiplicity (residue O c) := by
   set ι := algebraMap O K
   set ρ := residue O
@@ -496,10 +497,10 @@ private theorem finsum_rootMultiplicity_shift {N : O[X]} {c : O} (hNρ : N.map (
     exact fun h0 ↦ hNρ ((taylor_eq_zero _ _).mp h0)
   have hGsplit : ((taylor c N).map ι).Splits := by rw [map_taylor]; exact hsplit.taylor _
   have hP3 := finsum_rootMultiplicity_maximalIdeal (K := K) (G := taylor c N) hGred hGsplit
-  calc (∑ᶠ w : maximalIdeal O, ((N.map ι).rootMultiplicity (ι (c + w.1))))
-      = ∑ᶠ w : maximalIdeal O, ((taylor c N).map ι).rootMultiplicity (ι w.1) := by
+  calc (∑ᶠ w : maximalIdeal O, ((N.map ι).rootMultiplicity (ι (c + w.val))))
+      = ∑ᶠ w : maximalIdeal O, ((taylor c N).map ι).rootMultiplicity (ι w.val) := by
         refine finsum_congr fun w ↦ ?_
-        rw [show ι (c + w.1) = ι w.1 + ι c by rw [map_add, add_comm], map_taylor,
+        rw [show ι (c + w.val) = ι w.val + ι c by rw [map_add, add_comm], map_taylor,
           rootMultiplicity_taylor]
     _ = ((taylor c N).map ρ).rootMultiplicity 0 := hP3
     _ = (N.map ρ).rootMultiplicity (ρ c) := by rw [map_taylor, rootMultiplicity_taylor, zero_add]
@@ -519,13 +520,13 @@ theorem finsum_emultiplicity_diskPointWeierstrass {f P Q : O[X]} {ω : O}
     (hu : IsUnit (f.derivative.eval ω)) (h2 : IsUnit (2 : O))
     (hN : (P ^ 2 - f * Q ^ 2).map (residue O) ≠ 0)
     (hsq : ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits) :
     ∑ᶠ z : maximalIdeal O,
         (emultiplicity
           (pointIdeal (f.map (algebraMap O K))
-            (algebraMap O K (weierstrassRoot hf hdeg hω hu z.2)) (algebraMap O K z.1))
+            (algebraMap O K (weierstrassRoot hf hdeg hω hu z.property)) (algebraMap O K z.val))
           (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
             HypRing K (f.map (algebraMap O K)))})).toNat
       = (emultiplicity (pointIdeal (f.map (residue O)) (residue O ω) 0)
@@ -542,62 +543,66 @@ theorem finsum_emultiplicity_diskPointWeierstrass {f P Q : O[X]} {ω : O}
         = (P ^ 2 - f * Q ^ 2).map ι :=
     map_norm_poly ι f P Q
   have hbK (z : maximalIdeal O) :
-      (ι z.1) ^ 2 = (f.map ι).eval (ι (weierstrassRoot hf hdeg hω hu z.2)) := by
-    rw [← map_pow, ← weierstrassRoot_eval hf hdeg hω hu z.2, eval_map_apply]
+      (ι z.val) ^ 2 = (f.map ι).eval (ι (weierstrassRoot hf hdeg hω hu z.property)) := by
+    rw [← map_pow, ← weierstrassRoot_eval hf hdeg hω hu z.property, eval_map_apply]
   have hxneg (z : maximalIdeal O) :
-      weierstrassRoot hf hdeg hω hu (neg_mem z.2) = weierstrassRoot hf hdeg hω hu z.2 :=
-    weierstrassRoot_neg hf hdeg hω hu z.2
+      weierstrassRoot hf hdeg hω hu (neg_mem z.property) =
+          weierstrassRoot hf hdeg hω hu z.property :=
+    weierstrassRoot_neg hf hdeg hω hu z.property
   -- abbreviations
   set hK : HypRing K (f.map ι) := ⟨P.map ι, Q.map ι⟩
   set E : maximalIdeal O → ℕ := fun z ↦ (emultiplicity
-    (pointIdeal (f.map ι) (ι (weierstrassRoot hf hdeg hω hu z.2)) (ι z.1))
+    (pointIdeal (f.map ι) (ι (weierstrassRoot hf hdeg hω hu z.property)) (ι z.val))
     (Ideal.span {hK})).toNat with hE
   set E' : maximalIdeal O → ℕ := fun z ↦ (emultiplicity
-    (pointIdeal (f.map ι) (ι (weierstrassRoot hf hdeg hω hu z.2)) (ι z.1))
+    (pointIdeal (f.map ι) (ι (weierstrassRoot hf hdeg hω hu z.property)) (ι z.val))
     (Ideal.span {star hK})).toNat with hE'
   set g : maximalIdeal O → ℕ := fun w ↦
-    (((P ^ 2 - f * Q ^ 2).map ι).rootMultiplicity (ι (ω + w.1))) with hg
+    (((P ^ 2 - f * Q ^ 2).map ι).rootMultiplicity (ι (ω + w.val))) with hg
   have hgζ : ∀ z : maximalIdeal O,
-      g ⟨weierstrassRoot hf hdeg hω hu z.2 - ω, weierstrassRoot_sub hf hdeg hω hu z.2⟩
+      g ⟨weierstrassRoot hf hdeg hω hu z.property - ω, weierstrassRoot_sub hf hdeg hω hu z.property⟩
         = ((P ^ 2 - f * Q ^ 2).map ι).rootMultiplicity
-            (ι (weierstrassRoot hf hdeg hω hu z.2)) := fun z ↦ by
+            (ι (weierstrassRoot hf hdeg hω hu z.property)) := fun z ↦ by
     rw [hg]
     simp only [add_sub_cancel]
   set z₀ : maximalIdeal O := ⟨0, Submodule.zero_mem _⟩ with hz₀
   set ζ : maximalIdeal O → maximalIdeal O := fun z ↦
-    ⟨weierstrassRoot hf hdeg hω hu z.2 - ω, weierstrassRoot_sub hf hdeg hω hu z.2⟩ with hζ
+    ⟨weierstrassRoot hf hdeg hω hu z.property - ω,
+        weierstrassRoot_sub hf hdeg hω hu z.property⟩ with hζ
   -- the pair identity at each parameter value
   have hpair (z : maximalIdeal O) : E z + E' z
       = if z = z₀ then 2 * g (ζ z) else g (ζ z) := by
     simp only [hE, hE', hζ, hgζ z]
     by_cases hz0 : z = z₀
-    · have hz : ι z.1 = 0 := by rw [hz₀] at hz0; rw [hz0, map_zero]
+    · have hz : ι z.val = 0 := by rw [hz₀] at hz0; rw [hz0, map_zero]
       rw [ite_eq_left hz0, hz,
         toNat_emult_add_star_pointIdeal_weierstrass (hz ▸ hbK z) (hnormK ▸ hNK), hnormK]
     · rw [ite_eq_right hz0, toNat_emult_add_star_pointIdeal (hbK z)
         (fun h ↦ hz0 (Subtype.ext (hιinj (by rw [h, map_zero])))) (hnormK ▸ hNK), hnormK]
   -- the conjugate parameter gives the conjugate element
-  have hEe (z : maximalIdeal O) : E ⟨-z.1, neg_mem z.2⟩ = E' z := by
-    simp only [hE, hE', hxneg z, show ι (-z.1 : O) = -(ι z.1) from map_neg ι z.1,
+  have hEe (z : maximalIdeal O) : E ⟨-z.val, neg_mem z.property⟩ = E' z := by
+    simp only [hE, hE', hxneg z, show ι (-z.val : O) = -(ι z.val) from map_neg ι z.val,
       emultiplicity_pointIdeal_neg]
   -- the parametrization is two-to-one onto the `x`-fibers, with `g` as the base count
   have hgζsupp : (Function.support fun z : maximalIdeal O ↦ g (ζ z)).Finite := by
     rw [show (fun z : maximalIdeal O ↦ g (ζ z))
       = fun z ↦ ((P ^ 2 - f * Q ^ 2).map ι).rootMultiplicity
-          (ι (weierstrassRoot hf hdeg hω hu z.2)) from funext hgζ]
+          (ι (weierstrassRoot hf hdeg hω hu z.property)) from funext hgζ]
     exact finite_support_rootMultiplicity_onCurve hNK hbK
   have hS : (∑ᶠ z, E z) = ∑ᶠ w : maximalIdeal O, g w := by
-    refine finsum_eq_of_conj_pair_two_to_one (ζ := ζ) (e := fun z ↦ ⟨-z.1, neg_mem z.2⟩)
+    refine finsum_eq_of_conj_pair_two_to_one (ζ := ζ) (e := fun z ↦ ⟨-z.val, neg_mem z.property⟩)
       (z₀ := z₀) (fun z ↦ Subtype.ext (by simpa [hζ] using hxneg z)) ?_
       (fun _ ↦ neg_eq_self_iff_maximalIdeal h2 _) ?_ hgζsupp neg_bijective_maximalIdeal
       hEe hpair
     · -- the fibers of the parametrization are the conjugate pairs
       intro z z' hzz
-      have hx : weierstrassRoot hf hdeg hω hu z'.2 = weierstrassRoot hf hdeg hω hu z.2 := by
+      have hx : weierstrassRoot hf hdeg hω hu z'.property =
+          weierstrassRoot hf hdeg hω hu z.property := by
         simpa [hζ, sub_left_inj] using congrArg Subtype.val hzz
-      have hsq' : z'.1 ^ 2 = z.1 ^ 2 := by
-        rw [← weierstrassRoot_eval hf hdeg hω hu z'.2, ← weierstrassRoot_eval hf hdeg hω hu z.2, hx]
-      have hprod : (z'.1 - z.1) * (z'.1 + z.1) = 0 := by linear_combination hsq'
+      have hsq' : z'.val ^ 2 = z.val ^ 2 := by
+        rw [← weierstrassRoot_eval hf hdeg hω hu z'.property,
+            ← weierstrassRoot_eval hf hdeg hω hu z.property, hx]
+      have hprod : (z'.val - z.val) * (z'.val + z.val) = 0 := by linear_combination hsq'
       rcases mul_eq_zero.mp hprod with h | h
       · exact Or.inl (Subtype.ext (sub_eq_zero.mp h))
       · exact Or.inr (Subtype.ext (by simpa using add_eq_zero_iff_eq_neg.mp h))

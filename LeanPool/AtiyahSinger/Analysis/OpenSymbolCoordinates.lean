@@ -48,7 +48,7 @@ theorem mfderiv_openSubtypeVal {n : ℕ} {M : Type*} [TopologicalSpace M]
   simp only [I, extChartAt, mfld_simps] at hU hM
   have h := mfderiv_comp (I := I) (I' := I) (I'' := I) x
     (mdifferentiableAt_atlas (I := I) (chart_mem_atlas _ _) (mem_chart_source _ _))
-    ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) x)
+    ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) x)
   change mfderiv I I (chartAt (EuclideanSpace ℝ (Fin n)) x) x = _ at h
   rw [hU, hM] at h
   apply ContinuousLinearMap.ext
@@ -143,7 +143,7 @@ theorem globalSymbolInChart_openTransport
       filter_upwards [C₁.open_target.mem_nhds (C₁.map_source hxC₁)] with w hw
       exact (C₀.subtypeRestr_symm_eqOn hU hw).symm
     have hcomp := mfderiv_comp (I := I) (I' := I) (I'' := I) (C₀ x.val)
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) _)
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) _)
       ((contMDiffAt_symm_of_mem_maximalAtlas hc₁
         (C₁.map_source hxC₁)).mdifferentiableAt (by simp))
     rw [mfderiv_openSubtypeVal] at hcomp
@@ -154,16 +154,16 @@ theorem globalSymbolInChart_openTransport
   let move : U → X := fun y ↦ C (e y).val
   have hmove : MDifferentiableAt I I move x :=
     (mdifferentiableAt_atlas (I := I) hC hyC).comp x
-      (((contMDiff_subtype_val (U := V) (n := ∞)).mdifferentiable (by simp) _).comp x
+      (((contMDiff_subtypeVal (U := V) (n := ∞)).mdifferentiable (by simp) _).comp x
         (e.mdifferentiable (by simp) x))
   have hmoveD : mfderiv I I move x =
       (mfderiv I I C (e x).val).comp (mfderiv I I e x) := by
     have hsub := mfderiv_comp (I := I) (I' := I) (I'' := I) x
-      ((contMDiff_subtype_val (U := V) (n := ∞)).mdifferentiable (by simp) _)
+      ((contMDiff_subtypeVal (U := V) (n := ∞)).mdifferentiable (by simp) _)
       (e.mdifferentiable (by simp) x)
     have hcomp := mfderiv_comp (I := I) (I' := I) (I'' := I) x
       (mdifferentiableAt_atlas (I := I) hC hyC)
-      (((contMDiff_subtype_val (U := V) (n := ∞)).mdifferentiable (by simp) _).comp x
+      (((contMDiff_subtypeVal (U := V) (n := ∞)).mdifferentiable (by simp) _).comp x
         (e.mdifferentiable (by simp) x))
     rw [hsub, mfderiv_openSubtypeVal] at hcomp
     exact hcomp
@@ -304,7 +304,7 @@ theorem exists_local_openSymbolInChart
   have hS₀ : IsOpen S₀ := (C₀.open_source.inter f₀.open_baseSet).inter g₀.open_baseSet
   let Z := W ∩ (fun y ↦ (old y).val) ⁻¹' S₀
   have hZ : IsOpen Z :=
-    (contMDiff_subtype_val.comp_contMDiffOn hOld).continuousOn.isOpen_inter_preimage hW hS₀
+    (contMDiff_subtypeVal.comp_contMDiffOn hOld).continuousOn.isOpen_inter_preimage hW hS₀
   have hzZ : z ∈ Z := ⟨⟨hz, hzCV⟩, ⟨⟨mem_chart_source _ _,
     mem_baseSet_trivializationAt _ _ _⟩, mem_baseSet_trivializationAt _ _ _⟩⟩
   let S := symbolChartDomain E.Fiber F.Fiber C₀ f₀ g₀

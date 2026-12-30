@@ -110,7 +110,7 @@ theorem infra_713s_finite_base_change {K : AbstractElementaryClass.{u}} {S : Sys
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   rintro μ ⟨m1, m2⟩ hμ X B f hf n
   have hfinlt : ∀ (α : Type u), Finite α → #α < μ := fun α _ =>
-    (Cardinal.lt_aleph0_of_finite α).trans_le (W.eligible_infinite _ hμ)
+    (Cardinal.mk_lt_aleph0 α).trans_le (W.eligible_infinite _ hμ)
   induction n with
   | zero =>
     intro b hb j E hj h bB eB hbB hT jB eJ hjB hJ

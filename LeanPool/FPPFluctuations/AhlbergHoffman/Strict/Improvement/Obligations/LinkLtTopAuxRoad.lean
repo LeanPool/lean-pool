@@ -36,7 +36,7 @@ theorem scaledCoords_vertex (g : RoadGeometry f) (n : ℕ+) (v : ℤ × ℤ) (i 
 theorem tracked_wall (g : RoadGeometry f) (n : ℕ+) (j : ℤ) (φ : ℝ) (p : ParametrizedWalk)
     (hn : 2 * ‖(coords g : Plane →L[ℝ] (Fin 2 → ℝ))‖ / n ≤ (g.s : ℝ) / 1000)
     (ht : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u -
-      (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j)).shift - p.1.2 u • directionB g)‖ ≤
+      (1 / (n : ℝ)) • toPlane (gridRoad g n φ (true, j)).shift - p.val.2 u • directionB g)‖ ≤
         (g.s : ℝ) / 1000) :
     (∀ u : ℝ, |scaledCoords g n (walkPoint p u) 0 - (j : ℝ) * (1 - (g.s : ℝ)^2)| ≤
       3 * ((g.s : ℝ) / 1000)) ∧
@@ -55,13 +55,13 @@ theorem tracked_wall (g : RoadGeometry f) (n : ℕ+) (j : ℤ) (φ : ℝ) (p : P
     exact h.trans hn
   have herr (u : ℝ) (i : Fin 2) :
       |scaledCoords g n (walkPoint p u) i - coordHom g n i shift -
-        (p.1.2 u) * (![0, 1] : Fin 2 → ℝ) i| ≤ 2 * ((g.s : ℝ) / 1000) := by
+        (p.val.2 u) * (![0, 1] : Fin 2 → ℝ) i| ≤ 2 * ((g.s : ℝ) / 1000) := by
     have h := (coords_bound g ((1 / (n : ℝ)) • walkPoint p u -
-      (1 / (n : ℝ)) • toPlane shift - p.1.2 u • directionB g) i).trans
+      (1 / (n : ℝ)) • toPlane shift - p.val.2 u • directionB g) i).trans
         (mul_le_mul_of_nonneg_left (ht u) (by norm_num : (0 : ℝ) ≤ 2))
     rw [scaledCoords_apply]
     change |coords g ((1 / (n : ℝ)) • walkPoint p u) i -
-      coords g ((1 / (n : ℝ)) • toPlane shift) i - p.1.2 u * (![0, 1] : Fin 2 → ℝ) i| ≤ _
+      coords g ((1 / (n : ℝ)) • toPlane shift) i - p.val.2 u * (![0, 1] : Fin 2 → ℝ) i| ≤ _
     simpa only [map_sub, map_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
       coords_directionB] using h
   constructor
@@ -72,9 +72,9 @@ theorem tracked_wall (g : RoadGeometry f) (n : ℕ+) (j : ℤ) (φ : ℝ) (p : P
         |coordHom g n 0 shift - (j : ℝ) * (1 - (g.s : ℝ)^2)| := abs_sub_le _ _ _
       _ ≤ _ := by linarith
   · intro lo hi
-    obtain ⟨uLo, huLo⟩ := ((tendsto_atBot.1 p.2.2.2.1)
+    obtain ⟨uLo, huLo⟩ := ((tendsto_atBot.1 p.property.2.2.1)
       (lo - coordHom g n 1 shift - 2 * ((g.s : ℝ) / 1000))).exists
-    obtain ⟨uHi, huHi⟩ := ((tendsto_atTop.1 p.2.2.2.2.1)
+    obtain ⟨uHi, huHi⟩ := ((tendsto_atTop.1 p.property.2.2.2.1)
       (hi - coordHom g n 1 shift + 2 * ((g.s : ℝ) / 1000))).exists
     have hLo := abs_le.1 (herr uLo 1)
     have hHi := abs_le.1 (herr uHi 1)

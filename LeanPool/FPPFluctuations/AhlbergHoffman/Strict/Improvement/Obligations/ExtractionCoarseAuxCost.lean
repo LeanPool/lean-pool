@@ -146,108 +146,59 @@ private theorem coarse_cell_walk_length {Hw K m' Nn A length : ℕ} {Cm : ℝ}
       _ ≤ (A : ℝ) * (Nn : ℝ) := by gcongr
   exact_mod_cast h1
 
-theorem retained_cost (π : RoadPair P g n) (hβ : 1 ≤ π.value) (S rObs K Hw m : ℕ)
-    (_hHK : 4 * Hw + 8 ≤ K) (_hH : 1 ≤ Hw) (x : World π.U (Bool × ℤ)) {z : ℤ × ℤ}
-    (γ : grid.Walk 0 z) (hγ : γ.IsPath) (m' : ℕ) (t c ea : ℕ → ℕ) (ℓ : ℕ → Bool × ℤ) (u : ℕ → ℤ)
-    (d : CoarseData π S rObs K Hw m x γ m' t c ea ℓ u)
-    (θ' : ℝ) (CK : ℕ) (_hCK : 3 * K ≤ CK) (cs Ck Cf : ℝ) (hcs : 0 < cs) (hCk : 0 ≤ Ck) (hCf : 0 ≤
-      Cf)
+open scoped Classical in
+private theorem retained_cost_part1 {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm}
+    {f : FlatFace μ} {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (hβ : (1 : ℝ) ≤ π.value)
+    (S rObs K Hw m : ℕ) (x : World π.U (Bool × ℤ)) {z : ℤ × ℤ} (γ : grid.Walk (0 : ℤ × ℤ) z)
+    (m' : ℕ) (t c ea : ℕ → ℕ) (ℓ : ℕ → Bool × ℤ) (u : ℕ → ℤ)
+    (d : CoarseData π S rObs K Hw m x γ m' t c ea ℓ u) (θ' : ℝ) (CK : ℕ) (cs Ck Cf : ℝ)
+    (hcs : (0 : ℝ) < cs) (hCk : (0 : ℝ) ≤ Ck) (hCf : (0 : ℝ) ≤ Cf)
     (hpe : PieceLowerProp g n K CK (coneSet g θ') cs Ck)
-    (hfrag : ∀ i j : ℕ, i ≤ j → abDist g n (γ.support.getD i 0) (γ.support.getD j 0) ≤ 3 * (K : ℝ) →
-      -(Cf * (n : ℝ)) ≤ segmentExcess f.h n x.1 γ i j)
-    (R : Finset ℕ) (Crem : ℝ) (hCrem : 0 ≤ Crem) (hbadR : badSet g n θ' γ c m' ⊆ R)
+    (hfrag : ∀ (i j : ℕ), i ≤ j → abDist g n (γ.support.getD i (0 : ℤ × ℤ)) (γ.support.getD j (0 :
+        ℤ × ℤ)) ≤ (3 : ℝ) * (↑K : ℝ) → -(Cf * (↑(↑n : ℕ) : ℝ)) ≤ segmentExcess f.h n x.1 γ i j)
+    (R : Finset ℕ) (Crem : ℝ) (hCrem : (0 : ℝ) ≤ Crem) (hbadR : badSet g n θ' γ c m' ⊆ R)
     (hR : R ⊆ Finset.range m')
-    (hRcard : (R.card : ℝ) ≤ Crem * ((badSet g n θ' γ c m').card : ℝ))
-    (M₀ : ℝ)
-    (hmt : ∀ z' : ℤ × ℤ, (((Finset.range m' \ R).filter
-      (fun i => cellOf g n (γ.support.getD (t i) 0) = z')).card : ℝ) ≤ M₀)
-    (hmt' : ∀ z' : ℤ × ℤ, (((Finset.range m' \ R).filter
-      (fun i => cellOf g n (γ.support.getD (t (i + 1)) 0) = z')).card : ℝ) ≤ M₀)
-    (Nn A : ℕ) (hNn : 1 ≤ Nn) (Cm : ℝ) (hCm : ((m' + 1 : ℕ) : ℝ) ≤ Cm * (Nn : ℝ))
-    (hA : 2 * ((2 * Hw + 6 * K + 4 : ℕ) : ℝ) * Cm ≤ (A : ℝ))
-    (hQ : walkExcess f.h n x.1 γ ≤ (Nn : ℝ) / (n : ℝ))
-    (τ D lam : ℝ) (hτ : 0 ≤ τ) (hD : 0 ≤ D) (hlam : 0 < lam)
-    (hmark : maxMarkedCells g n CK x.1 (A * Nn) ≤ ENNReal.ofReal (τ * (Nn : ℝ) / (n : ℝ) ^ 3))
-    (htail : maxCutExcessTail π (apOf π S rObs K Hw m) x
-        (lam * (n : ℝ) / (π.value + (n : ℝ) ^ (9 / 10 : ℝ))) (A * Nn) ≤
-      ENNReal.ofReal (D * (Nn : ℝ) * π.value / (π.value + (n : ℝ) ^ (9 / 10 : ℝ))))
-    (hcond : ((n : ℝ) ^ (9 / 10 : ℝ) + 2 * lam * (n : ℝ)) * Crem ≤ cs * (n : ℝ)) :
-    ((badSet g n θ' γ c m').card : ℝ) ≤
-        (((Nn : ℝ) / (n : ℝ) + 2 * (Cf * (n : ℝ))) + (n : ℝ) ^ (9 / 10 : ℝ) * (Cm * (Nn : ℝ)) +
-          (cs + Ck) * (n : ℝ) * ((MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) *
-            (τ * (Nn : ℝ) / (n : ℝ) ^ 3))) / (cs * (n : ℝ)) ∧
-      ∀ xbar : ℕ → ℝ, (∀ i, i ≤ m' → xbar i ∈
-          occurrenceWindow π Hw (cellOf g n (γ.support.getD (t i) 0)) (ℓ i) x) →
-        ∑ i ∈ Finset.range m' \ R, pieceCost π γ (c i) (c (i + 1)) (ℓ i) (ℓ (i + 1)) x
-          (u i : ℝ) (u (i + 1) : ℝ) (xbar i) (xbar (i + 1)) ≤
-        ((Nn : ℝ) / (n : ℝ) + 2 * (Cf * (n : ℝ))) +
-          (cs + Ck) * (n : ℝ) * ((MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) *
-            (τ * (Nn : ℝ) / (n : ℝ) ^ 3)) + 2 * lam * (n : ℝ) + 2 * M₀ * (D * (Nn : ℝ)) := by
-  classical
-  have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast n.pos
-  have hNnpos : (0 : ℝ) < (Nn : ℝ) := by exact_mod_cast hNn
-  have hen : (0 : ℝ) ≤ (n : ℝ) ^ (9 / 10 : ℝ) := by positivity
-  set an : ℝ := π.value + (n : ℝ) ^ (9 / 10 : ℝ) with han_def
-  have han : 0 < an := by linarith
-  obtain ⟨hc, hcl⟩ := c_facts d.geom
-  have hcle : ∀ i, i < m' → c i ≤ c (i + 1) := fun i hi => (hc i hi).le
-  have hcm : c m' ≤ γ.length := by
-    have := hcl m' le_rfl
-    rw [SimpleGraph.Walk.length_support] at this
-    omega
-  have hends := d.geom.ends
-  have hstart : abDist g n (γ.support.getD 0 0) (γ.support.getD (c 0) 0) ≤ 3 * (K : ℝ) :=
-    hends.1 (c 0) le_rfl
-  have hcc : ∀ i < m', abDist g n (γ.support.getD (c i) 0) (γ.support.getD (c (i + 1)) 0) ≤
-    2 * (K : ℝ) :=
-    fun i hi => (d.geom.piece i hi).2.1
-  have hct : ∀ i, i ≤ m' → abDist g n (γ.support.getD (c i) 0) (γ.support.getD (t i) 0) < (Hw : ℝ)
-    + 1 :=
-    fun i hi => (d.geom.cut_arc i hi).2.2
-  obtain ⟨y', β, hβlen, hβcov⟩ := cell_walk g n K Hw γ m' t c hstart hcc hct
-  -- the walk is short enough
-  obtain ⟨hCmnn, hβA⟩ := coarse_cell_walk_length hNnpos hCm hA hβlen
-  -- marked pieces
-  set marked : Finset ℕ := (Finset.range m').filter
-    (fun i => IsMarkedCell g n CK (cellOf g n (γ.support.getD (c i) 0)) x.1) with hmarked_def
-  have hmarked_sub : marked ⊆ Finset.range m' := Finset.filter_subset _ _
-  have hcellC : 0 < MarksOnPathAux.cellConst g := MarksOnPathAux.cellConst_pos g
-  have hXm : 0 ≤ τ * (Nn : ℝ) / (n : ℝ) ^ 3 := by positivity
-  have hmarkedcard : (marked.card : ℝ) ≤
-      (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) * (τ * (Nn : ℝ) / (n : ℝ) ^ 3) := by
-    set F : ℕ → ℤ × ℤ := fun i => cellOf g n (γ.support.getD (c i) 0) with hF
-    set Z' := marked.image F with hZ'
-    have hZc : (Z'.card : ℝ) ≤ τ * (Nn : ℝ) / (n : ℝ) ^ 3 := by
-      refine marked_card_le g n CK x.1 β (A * Nn) hβA _ hXm hmark Z' ?_
-      intro z' hz'
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hz'
-      have hi' := Finset.mem_filter.1 hi
-      exact ⟨(hβcov i (Finset.mem_range.1 hi'.1).le).1, hi'.2⟩
-    have hsum : marked.card = ∑ a ∈ Z', (marked.filter (fun i => F i = a)).card :=
-      Finset.card_eq_sum_card_image F marked
-    have hfib : ∀ a ∈ Z', ((marked.filter (fun i => F i = a)).card : ℝ) ≤
-        MarksOnPathAux.cellConst g * (n : ℝ) ^ 2 := by
-      intro a _
-      refine le_trans ?_ (c_cell_card g n γ hγ m' c hc (hcl m' le_rfl) a)
-      have : marked.filter (fun i => F i = a) ⊆
-          (Finset.range (m' + 1)).filter (fun i => cellOf g n (γ.support.getD (c i) 0) = a) := by
-        intro i hi
-        have hi' := Finset.mem_filter.1 hi
-        have := Finset.mem_range.1 (hmarked_sub hi'.1)
-        exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega), hi'.2⟩
-      exact_mod_cast Finset.card_le_card this
-    calc (marked.card : ℝ) = ∑ a ∈ Z', ((marked.filter (fun i => F i = a)).card : ℝ) := by
-          rw [hsum]; push_cast; rfl
-      _ ≤ ∑ a ∈ Z', MarksOnPathAux.cellConst g * (n : ℝ) ^ 2 := Finset.sum_le_sum hfib
-      _ = (Z'.card : ℝ) * (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) := by
-          rw [Finset.sum_const, nsmul_eq_mul]
-      _ ≤ (τ * (Nn : ℝ) / (n : ℝ) ^ 3) * (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) := by
-          gcongr
-      _ = _ := by ring
-  set Mk : ℝ := (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) * (τ * (Nn : ℝ) / (n : ℝ) ^ 3) with
-    hMk_def
-  have hMk0 : 0 ≤ Mk := by positivity
-  -- piece lower bounds
+    (hRcard : (↑R.card : ℝ) ≤ Crem * (↑(badSet g n θ' γ c m').card : ℝ)) (M₀ : ℝ)
+    (hmt : ∀ (z' : ℤ × ℤ), (↑{i ∈ Finset.range m' \ R | cellOf g n (γ.support.getD (t i) (0 : ℤ ×
+        ℤ)) = z'}.card : ℝ) ≤ M₀)
+    (hmt' : ∀ (z' : ℤ × ℤ), (↑{i ∈ Finset.range m' \ R | cellOf g n (γ.support.getD (t (i + (1 :
+        ℕ))) (0 : ℤ × ℤ)) = z'}.card : ℝ) ≤ M₀) (Nn A : ℕ) (hNn : (1 : ℕ) ≤ Nn) (Cm : ℝ)
+    (hCm : (↑(m' + (1 : ℕ)) : ℝ) ≤ Cm * (↑Nn : ℝ))
+    (hQ : walkExcess f.h n x.1 γ ≤ (↑Nn : ℝ) / (↑(↑n : ℕ) : ℝ)) (τ D lam : ℝ) (hτ : (0 : ℝ) ≤ τ)
+    (hD : (0 : ℝ) ≤ D) (hlam : (0 : ℝ) < lam)
+    (hcond : ((↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ) + (2 : ℝ) * lam * (↑(↑n : ℕ) : ℝ)) * Crem ≤ cs *
+        (↑(↑n : ℕ) : ℝ)) (hnpos : (0 : ℝ) < (↑(↑n : ℕ) : ℝ))
+    (hen : (0 : ℝ) ≤ (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ)) :
+    let an : ℝ := π.value + (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ)
+    ∀
+      (_htail : maxCutExcessTail π (apOf π S rObs K Hw m) x (lam * (↑(↑n : ℕ) : ℝ) / an) (A * Nn)
+          ≤ ENNReal.ofReal (D * (↑Nn : ℝ) * π.value / an)) (_han : (0 : ℝ) < an)
+      (_hc : ∀ i < m', c i < c (i + (1 : ℕ))) (_hcl : ∀ i ≤ m', c i < γ.support.length)
+      (_hcle : ∀ i < m', c i ≤ c (i + (1 : ℕ))) (_hcm : c m' ≤ γ.length)
+      (_hends : (∀ k ≤ c (0 : ℕ), abDist g n (γ.support.getD (0 : ℕ) (0 : ℤ × ℤ)) (γ.support.getD k
+          (0 : ℤ × ℤ)) ≤ (3 : ℝ) * (↑K : ℝ)) ∧ ∀ (k : ℕ), c m' ≤ k → k < γ.support.length → abDist
+          g n (γ.support.getD (c m') (0 : ℤ × ℤ)) (γ.support.getD k (0 : ℤ × ℤ)) ≤ (3 : ℝ) * (↑K :
+          ℝ))
+      (_hstart : abDist g n (γ.support.getD (0 : ℕ) (0 : ℤ × ℤ)) (γ.support.getD (c (0 : ℕ)) (0 :
+          ℤ × ℤ)) ≤ (3 : ℝ) * (↑K : ℝ)) (y' : ℤ × ℤ) (β : grid.Walk (0 : ℤ × ℤ) y')
+      (_hβcov : ∀ i ≤ m', cellOf g n (γ.support.getD (c i) (0 : ℤ × ℤ)) ∈ β.support ∧ cellOf g n
+          (γ.support.getD (t i) (0 : ℤ × ℤ)) ∈ β.support) (_hβA : β.length ≤ A * Nn),
+    let marked : Finset ℕ := {i ∈ Finset.range m' | IsMarkedCell g n CK (cellOf g n
+        (γ.support.getD (c i) (0 : ℤ × ℤ))) x.1}
+    ∀ (_hmarked_sub : marked ⊆ Finset.range m') (_hcellC : (0 : ℝ) < MarksOnPathAux.cellConst g),
+    let Mk : ℝ := MarksOnPathAux.cellConst g * (↑(↑n : ℕ) : ℝ) ^ (2 : ℕ) * (τ * (↑Nn : ℝ) / (↑(↑n
+        : ℕ) : ℝ) ^ (3 : ℕ))
+    ∀ (_hmarkedcard : (↑marked.card : ℝ) ≤ Mk) (_hMk0 : (0 : ℝ) ≤ Mk),
+    (↑(badSet g n θ' γ c m').card : ℝ) ≤ ((↑Nn : ℝ) / (↑(↑n : ℕ) : ℝ) + (2 : ℝ) * (Cf * (↑(↑n : ℕ)
+        : ℝ)) + (↑(↑n : ℕ) : ℝ) ^ (9 / 10 : ℝ) * (Cm * (↑Nn : ℝ)) + (cs + Ck) * (↑(↑n : ℕ) : ℝ) *
+        Mk) / (cs * (↑(↑n : ℕ) : ℝ)) ∧ ∀ (xbar : ℕ → ℝ), (∀ i ≤ m', xbar i ∈ occurrenceWindow π Hw
+        (cellOf g n (γ.support.getD (t i) (0 : ℤ × ℤ))) (ℓ i) x) → ∑ i ∈ Finset.range m' \ R,
+        pieceCost π γ (c i) (c (i + (1 : ℕ))) (ℓ i) (ℓ (i + (1 : ℕ))) x (↑(u i) : ℝ) (↑(u (i + (1
+        : ℕ))) : ℝ) (xbar i) (xbar (i + (1 : ℕ))) ≤ (↑Nn : ℝ) / (↑(↑n : ℕ) : ℝ) + (2 : ℝ) * (Cf *
+        (↑(↑n : ℕ) : ℝ)) + (cs + Ck) * (↑(↑n : ℕ) : ℝ) * Mk + (2 : ℝ) * lam * (↑(↑n : ℕ) : ℝ) + (2
+        : ℝ) * M₀ * (D * (↑Nn : ℝ)) := by
+  intro an htail han hc hcl hcle hcm hends hstart y' β hβcov hβA marked hmarked_sub hcellC Mk
+    hmarkedcard hMk0
   set Q : ℕ → ℝ := fun i => segmentExcess f.h n x.1 γ (c i) (c (i + 1)) with hQdef
   have hpiece : ∀ i, i < m' → -(Ck * (n : ℝ)) ≤ Q i ∧
       (¬ IsMarkedCell g n CK (cellOf g n (γ.support.getD (c i) 0)) x.1 →
@@ -381,5 +332,112 @@ theorem retained_cost (π : RoadPair P g n) (hβ : 1 ≤ π.value) (S rObs K Hw 
           2 * lam * (n : ℝ)) + 2 * M₀ * (D * (Nn : ℝ)) := by
         have := mul_le_of_le_one_left hZ0 hinv
         linarith
+
+theorem retained_cost (π : RoadPair P g n) (hβ : 1 ≤ π.value) (S rObs K Hw m : ℕ)
+    (_hHK : 4 * Hw + 8 ≤ K) (_hH : 1 ≤ Hw) (x : World π.U (Bool × ℤ)) {z : ℤ × ℤ}
+    (γ : grid.Walk 0 z) (hγ : γ.IsPath) (m' : ℕ) (t c ea : ℕ → ℕ) (ℓ : ℕ → Bool × ℤ) (u : ℕ → ℤ)
+    (d : CoarseData π S rObs K Hw m x γ m' t c ea ℓ u)
+    (θ' : ℝ) (CK : ℕ) (_hCK : 3 * K ≤ CK) (cs Ck Cf : ℝ) (hcs : 0 < cs) (hCk : 0 ≤ Ck) (hCf : 0 ≤
+      Cf)
+    (hpe : PieceLowerProp g n K CK (coneSet g θ') cs Ck)
+    (hfrag : ∀ i j : ℕ, i ≤ j → abDist g n (γ.support.getD i 0) (γ.support.getD j 0) ≤ 3 * (K : ℝ) →
+      -(Cf * (n : ℝ)) ≤ segmentExcess f.h n x.1 γ i j)
+    (R : Finset ℕ) (Crem : ℝ) (hCrem : 0 ≤ Crem) (hbadR : badSet g n θ' γ c m' ⊆ R)
+    (hR : R ⊆ Finset.range m')
+    (hRcard : (R.card : ℝ) ≤ Crem * ((badSet g n θ' γ c m').card : ℝ))
+    (M₀ : ℝ)
+    (hmt : ∀ z' : ℤ × ℤ, (((Finset.range m' \ R).filter
+      (fun i => cellOf g n (γ.support.getD (t i) 0) = z')).card : ℝ) ≤ M₀)
+    (hmt' : ∀ z' : ℤ × ℤ, (((Finset.range m' \ R).filter
+      (fun i => cellOf g n (γ.support.getD (t (i + 1)) 0) = z')).card : ℝ) ≤ M₀)
+    (Nn A : ℕ) (hNn : 1 ≤ Nn) (Cm : ℝ) (hCm : ((m' + 1 : ℕ) : ℝ) ≤ Cm * (Nn : ℝ))
+    (hA : 2 * ((2 * Hw + 6 * K + 4 : ℕ) : ℝ) * Cm ≤ (A : ℝ))
+    (hQ : walkExcess f.h n x.1 γ ≤ (Nn : ℝ) / (n : ℝ))
+    (τ D lam : ℝ) (hτ : 0 ≤ τ) (hD : 0 ≤ D) (hlam : 0 < lam)
+    (hmark : maxMarkedCells g n CK x.1 (A * Nn) ≤ ENNReal.ofReal (τ * (Nn : ℝ) / (n : ℝ) ^ 3))
+    (htail : maxCutExcessTail π (apOf π S rObs K Hw m) x
+        (lam * (n : ℝ) / (π.value + (n : ℝ) ^ (9 / 10 : ℝ))) (A * Nn) ≤
+      ENNReal.ofReal (D * (Nn : ℝ) * π.value / (π.value + (n : ℝ) ^ (9 / 10 : ℝ))))
+    (hcond : ((n : ℝ) ^ (9 / 10 : ℝ) + 2 * lam * (n : ℝ)) * Crem ≤ cs * (n : ℝ)) :
+    ((badSet g n θ' γ c m').card : ℝ) ≤
+        (((Nn : ℝ) / (n : ℝ) + 2 * (Cf * (n : ℝ))) + (n : ℝ) ^ (9 / 10 : ℝ) * (Cm * (Nn : ℝ)) +
+          (cs + Ck) * (n : ℝ) * ((MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) *
+            (τ * (Nn : ℝ) / (n : ℝ) ^ 3))) / (cs * (n : ℝ)) ∧
+      ∀ xbar : ℕ → ℝ, (∀ i, i ≤ m' → xbar i ∈
+          occurrenceWindow π Hw (cellOf g n (γ.support.getD (t i) 0)) (ℓ i) x) →
+        ∑ i ∈ Finset.range m' \ R, pieceCost π γ (c i) (c (i + 1)) (ℓ i) (ℓ (i + 1)) x
+          (u i : ℝ) (u (i + 1) : ℝ) (xbar i) (xbar (i + 1)) ≤
+        ((Nn : ℝ) / (n : ℝ) + 2 * (Cf * (n : ℝ))) +
+          (cs + Ck) * (n : ℝ) * ((MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) *
+            (τ * (Nn : ℝ) / (n : ℝ) ^ 3)) + 2 * lam * (n : ℝ) + 2 * M₀ * (D * (Nn : ℝ)) := by
+  classical
+  have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast n.pos
+  have hNnpos : (0 : ℝ) < (Nn : ℝ) := by exact_mod_cast hNn
+  have hen : (0 : ℝ) ≤ (n : ℝ) ^ (9 / 10 : ℝ) := by positivity
+  set an : ℝ := π.value + (n : ℝ) ^ (9 / 10 : ℝ) with han_def
+  have han : 0 < an := by linarith
+  obtain ⟨hc, hcl⟩ := c_facts d.geom
+  have hcle : ∀ i, i < m' → c i ≤ c (i + 1) := fun i hi => (hc i hi).le
+  have hcm : c m' ≤ γ.length := by
+    have := hcl m' le_rfl
+    rw [SimpleGraph.Walk.length_support] at this
+    omega
+  have hends := d.geom.ends
+  have hstart : abDist g n (γ.support.getD 0 0) (γ.support.getD (c 0) 0) ≤ 3 * (K : ℝ) :=
+    hends.1 (c 0) le_rfl
+  have hcc : ∀ i < m', abDist g n (γ.support.getD (c i) 0) (γ.support.getD (c (i + 1)) 0) ≤
+    2 * (K : ℝ) :=
+    fun i hi => (d.geom.piece i hi).2.1
+  have hct : ∀ i, i ≤ m' → abDist g n (γ.support.getD (c i) 0) (γ.support.getD (t i) 0) < (Hw : ℝ)
+    + 1 :=
+    fun i hi => (d.geom.cut_arc i hi).2.2
+  obtain ⟨y', β, hβlen, hβcov⟩ := cell_walk g n K Hw γ m' t c hstart hcc hct
+  -- the walk is short enough
+  obtain ⟨hCmnn, hβA⟩ := coarse_cell_walk_length hNnpos hCm hA hβlen
+  -- marked pieces
+  set marked : Finset ℕ := (Finset.range m').filter
+    (fun i => IsMarkedCell g n CK (cellOf g n (γ.support.getD (c i) 0)) x.1) with hmarked_def
+  have hmarked_sub : marked ⊆ Finset.range m' := Finset.filter_subset _ _
+  have hcellC : 0 < MarksOnPathAux.cellConst g := MarksOnPathAux.cellConst_pos g
+  have hXm : 0 ≤ τ * (Nn : ℝ) / (n : ℝ) ^ 3 := by positivity
+  have hmarkedcard : (marked.card : ℝ) ≤
+      (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) * (τ * (Nn : ℝ) / (n : ℝ) ^ 3) := by
+    set F : ℕ → ℤ × ℤ := fun i => cellOf g n (γ.support.getD (c i) 0) with hF
+    set Z' := marked.image F with hZ'
+    have hZc : (Z'.card : ℝ) ≤ τ * (Nn : ℝ) / (n : ℝ) ^ 3 := by
+      refine marked_card_le g n CK x.1 β (A * Nn) hβA _ hXm hmark Z' ?_
+      intro z' hz'
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hz'
+      have hi' := Finset.mem_filter.1 hi
+      exact ⟨(hβcov i (Finset.mem_range.1 hi'.1).le).1, hi'.2⟩
+    have hsum : marked.card = ∑ a ∈ Z', (marked.filter (fun i => F i = a)).card :=
+      Finset.card_eq_sum_card_image F marked
+    have hfib : ∀ a ∈ Z', ((marked.filter (fun i => F i = a)).card : ℝ) ≤
+        MarksOnPathAux.cellConst g * (n : ℝ) ^ 2 := by
+      intro a _
+      refine le_trans ?_ (c_cell_card g n γ hγ m' c hc (hcl m' le_rfl) a)
+      have : marked.filter (fun i => F i = a) ⊆
+          (Finset.range (m' + 1)).filter (fun i => cellOf g n (γ.support.getD (c i) 0) = a) := by
+        intro i hi
+        have hi' := Finset.mem_filter.1 hi
+        have := Finset.mem_range.1 (hmarked_sub hi'.1)
+        exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega), hi'.2⟩
+      exact_mod_cast Finset.card_le_card this
+    calc (marked.card : ℝ) = ∑ a ∈ Z', ((marked.filter (fun i => F i = a)).card : ℝ) := by
+          rw [hsum]; push_cast; rfl
+      _ ≤ ∑ a ∈ Z', MarksOnPathAux.cellConst g * (n : ℝ) ^ 2 := Finset.sum_le_sum hfib
+      _ = (Z'.card : ℝ) * (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ (τ * (Nn : ℝ) / (n : ℝ) ^ 3) * (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) := by
+          gcongr
+      _ = _ := by ring
+  set Mk : ℝ := (MarksOnPathAux.cellConst g * (n : ℝ) ^ 2) * (τ * (Nn : ℝ) / (n : ℝ) ^ 3) with
+    hMk_def
+  have hMk0 : 0 ≤ Mk := by positivity
+  -- piece lower bounds
+  exact retained_cost_part1 π hβ S rObs K Hw m x γ m' t c ea ℓ u d θ' CK cs Ck Cf hcs hCk hCf hpe
+    hfrag R Crem hCrem hbadR hR hRcard M₀ hmt hmt' Nn A hNn Cm hCm hQ τ D lam hτ hD hlam hcond
+    hnpos hen htail han hc hcl hcle hcm hends hstart y' β hβcov hβA hmarked_sub hcellC hmarkedcard
+    hMk0
 
 end AhlbergHoffman.Strict.Improvement.ExtractionCoarseAux

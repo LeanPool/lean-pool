@@ -33,7 +33,7 @@ omit [MeasurableSpace I] [Fact (0 < β)] in
 theorem mem_drvQown {p : CPath (Fin d → ℤ)} {r : ℝ≥0} {e : Edge d} {θ : AddCircle β} :
     ((ι, (e, θ)) : I × RingSpace d β) ∈ drvQown β (regionData d ι) p r ↔
       ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧ p.left r' ≠ p.fn r' ∧
-        θ = (regionData d ι).clock β r' ∧ e.1 = s(p.left r', p.fn r') := by
+        θ = (regionData d ι).clock β r' ∧ e.val = s(p.left r', p.fn r') := by
   simp [drvQown, regionData, CycData.copy]
 
 omit [MeasurableSpace I] in
@@ -57,7 +57,7 @@ theorem exists_edge_iff (hx : IsDrivingPath x) (hβ : 0 < β.toNNReal)
     have hdisc : r' ∈ CDisc (drivenWalk β.toNNReal x) :=
       ((drivenCPath hx hβ).mem_CDisc_iff hr'0).2 hne
     rw [drivenCPath_left hx hβ hr'0] at he
-    have hmem' : leftVal (drivenWalk β.toNNReal x) r ∈ e.1 := hmem
+    have hmem' : leftVal (drivenWalk β.toNNReal x) r ∈ e.val := hmem
     rw [he, Sym2.mem_iff] at hmem'
     rcases hmem' with h | h
     · exact absurd h.symm (b2 r r' k hr'0 hk1 hsh hrτ ∘ Eq.symm)

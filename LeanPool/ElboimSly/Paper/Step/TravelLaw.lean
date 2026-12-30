@@ -38,7 +38,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)] {Ω : Type} [MeasurableSpace Ω] {
 theorem measurable_stepReg_path (hY : Measurable Y) (hYr : ∀ ω, IsRegPath (Y ω)) :
     Measurable fun ω (t : ℝ≥0) => stepReg β (Y ω) t := by
   have hΦ : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      drivenRegenFrom β.toNNReal x.1 :=
+      drivenRegenFrom β.toNNReal x.val :=
     measurable_pi_iff.2 (measurable_drivenRegenFrom_subtype toNNReal_pos')
   have := hΦ.comp (hY.subtype_mk (p := IsRegPath) (f := Y) (h := hYr))
   exact this
@@ -54,8 +54,9 @@ theorem measurable_stepWj (hY : IsSRW P Y) (hYp : ∀ ω, Y ω ∈ StepPath d) (
       stepRegStopped β (s j) (stepWin (a + stepPartial s j) (s j) (Y ω)) :=
     fun ω => stepWj_eq (hYp ω) a s j
   have e' : (fun ω => stepWj β a s (Y ω) j) = ((fun y : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      stepRegStopped β (s j) y.1) ∘ fun ω => (⟨stepWin (a + stepPartial s j) (s j) (Y ω), hreg ω⟩ :
-      {x : ℝ≥0 → Fin d → ℤ // IsRegPath x})) := funext e
+      stepRegStopped β (s j) y.val) ∘ fun ω =>
+        (⟨stepWin (a + stepPartial s j) (s j) (Y ω), hreg ω⟩ :
+          {x : ℝ≥0 → Fin d → ℤ // IsRegPath x})) := funext e
   rw [e']
   exact h2
 

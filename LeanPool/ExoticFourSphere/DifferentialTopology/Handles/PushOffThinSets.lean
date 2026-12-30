@@ -85,7 +85,7 @@ lemma glue_continuous {S T : Set X}
   have : CompactSpace ↥T := isCompact_iff_compactSpace.mp d.isCompact
   have D : JointlySurjective (Subtype.val : S → X) (Subtype.val : T → X) :=
     fun w => (v w).imp (fun i => ⟨⟨_, i⟩, rfl⟩) (fun j => ⟨⟨_, j⟩, rfl⟩)
-  obtain ⟨l, n, m⟩ := descend_continuous (continuous_subtype_val.sumElim continuous_subtype_val)
+  obtain ⟨l, n, m⟩ := descend_continuous (continuous_subtypeVal.sumElim continuous_subtypeVal)
     D.surj
     (a.sumElim b)
     (by
@@ -173,7 +173,7 @@ lemma ContinuousInjection.perturb_avoiding_origin
 lemma RelativePushOff.sphereToDisk_pushOff (v : n < m) : RelativePushOff n
     (sphereToDisk : unitEuclideanSphere m → _) := by
   intro A _ _ _ j c f d
-  obtain ⟨u, i, h, p⟩ := c.perturb_avoiding_origin v (continuous_subtype_val.comp d)
+  obtain ⟨u, i, h, p⟩ := c.perturb_avoiding_origin v (continuous_subtypeVal.comp d)
   have : Nonempty (unitEuclideanSphere m) := unitEuclideanSphere_ne (by omega)
   refine ⟨radialDirection ∘ u, continuous_iff_continuousAt.mpr (fun x =>
     (SmoothAt.radialDirection_smoothAt (h x)).continuousAt.comp i.continuousAt), fun z x w => ?_⟩

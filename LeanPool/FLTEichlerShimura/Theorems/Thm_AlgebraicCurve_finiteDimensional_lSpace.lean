@@ -259,9 +259,9 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       ≃ₗ[K] P.ResidueField := by
   classical
   set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
+  have hEP : E P = D P - 1 := by rw [hE, sub_apply, Finsupp.single_eq_same]
   have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
+    intro v hv; rw [hE, sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
   let π : P.toValuationSubring :=
     (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose
   have hπ : Irreducible π :=
@@ -282,7 +282,7 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       rw [P.adicValuation_eq_exp_neg_ord hg0, WithZero.exp_le_exp] at h
       linarith
   let ψ : adeleBdd D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩
+    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩
       map_add' := by
         intro α β; apply Subtype.ext
         simp only [Submodule.coe_add, Pi.add_apply]
@@ -303,16 +303,16 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
       IsLocalRing.ResidueField.algebraMap_eq]
   let φ : adeleBdd D →ₗ[K] P.ResidueField := res ∘ₗ ψ
   have hphi : ∀ α : adeleBdd D, φ α = 0 ↔
-      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ : P.toValuationSubring)
+      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩ : P.toValuationSubring)
         ∈ IsLocalRing.maximalIdeal P.toValuationSubring := fun α => by
     rw [show φ α = IsLocalRing.residue P.toValuationSubring
-            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ from hres (ψ α),
+            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.property⟩ from hres (ψ α),
       IsLocalRing.residue_eq_zero_iff]
   have hker : LinearMap.ker φ = (adeleBdd E).comap (adeleBdd D).subtype := by
     ext α
     simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.coe_subtype]
     rw [hphi α, P.mk_mem_maximalIdeal_iff, mem_adeleBdd]
-    have hαD := α.2
+    have hαD := α.property
     constructor
     · rintro (h | h) v
       · have hα0 : (α : Place K F → F) P = 0 := by
@@ -350,7 +350,7 @@ def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
         · have hf0 : f ≠ 0 := by rw [hf]; exact mul_ne_zero hc0 (zpow_ne_zero _ ht0)
           rw [P.adicValuation_eq_exp_neg_ord hf0, WithZero.exp_le_exp]
           rw [hf, P.ord_mul hc0 (zpow_ne_zero _ ht0), P.ord_zpow, ht1, mul_one]
-          have hclnn := P.ord_nonneg_of_mem cl.2
+          have hclnn := P.ord_nonneg_of_mem cl.property
           linarith
       · rw [Pi.single_eq_of_ne hv, Valuation.map_zero]; exact zero_le
     refine ⟨⟨Pi.single P f, hαD⟩, ?_⟩
@@ -391,7 +391,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
   | _ m IH =>
     intro D₁ D₂ hD hm
     have hEeff : ∀ v, 0 ≤ (D₂ - D₁) v := fun v => by
-      rw [Finsupp.sub_apply]; have := hD v; omega
+      rw [sub_apply]; have := hD v; omega
     by_cases hD0 : D₂ - D₁ = 0
     · have hD12 : D₁ = D₂ := (sub_eq_zero.mp hD0).symm
       subst hD12
@@ -405,13 +405,13 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
         have := hEeff P; omega
       set D₂' : Divisor K F := D₂ - Finsupp.single P 1 with hD₂'
       have h12' : D₁ ≤ D₂' := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
+        intro v; rw [hD₂', sub_apply]
         by_cases hv : v = P
         · subst v; rw [Finsupp.single_eq_same]
-          have := hPpos; rw [Finsupp.sub_apply] at this; omega
+          have := hPpos; rw [sub_apply] at this; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v
       have h2'2 : D₂' ≤ D₂ := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
+        intro v; rw [hD₂', sub_apply]
         by_cases hv : v = P
         · subst v; rw [Finsupp.single_eq_same]; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]
@@ -420,7 +420,7 @@ theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (h
       have hPdeg1 : 1 ≤ (P.deg : ℤ) := by exact_mod_cast one_le_deg P
       have hEnn : 0 ≤ Divisor.degree (D₂ - D₁) := Divisor.degree_nonneg_of_nonneg hEeff
       have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
-        (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
+        (fun v => by rw [sub_apply]; have := h12' v; omega)
       have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
         simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
       have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega

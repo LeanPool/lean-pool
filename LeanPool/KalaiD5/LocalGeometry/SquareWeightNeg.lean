@@ -139,7 +139,7 @@ theorem polygonExcess_neg (X : Set E) : polygonExcess (-X) = polygonExcess X := 
       rw [(hΦ F).2, ncard_extremePoints_eq hΦ]
   rw [polygonExcess, polygonExcess, ← finsum_comp_equiv e]
   refine finsum_congr fun C ↦ ?_
-  change (((extremePoints ℝ ((Φ C.1 : Face (-X)) : Set E)).ncard : ℕ) : ℤ) - 3 = _
+  change (((extremePoints ℝ ((Φ C.val : Face (-X)) : Set E)).ncard : ℕ) : ℤ) - 3 = _
   rw [ncard_extremePoints_eq hΦ]
 
 /-- **(b)**: negation preserves the square weight. -/

@@ -103,13 +103,13 @@ def normalFormRingEquiv : OmnificInteger.{u} ≃+* Surreal.OmnificInteger.{u} :=
 
 @[simp]
 theorem coe_normalFormRingEquiv (x : OmnificInteger.{u}) :
-    (normalFormRingEquiv x : Surreal.{u}) = x.1.toSurreal :=
-  Surreal.toHahnSeriesRingEquiv_symm_apply x.1
+    (normalFormRingEquiv x : Surreal.{u}) = x.val.toSurreal :=
+  Surreal.toHahnSeriesRingEquiv_symm_apply x.val
 
 theorem toHahnSeries_normalFormRingEquiv (x : OmnificInteger.{u}) :
-    (normalFormRingEquiv x : Surreal.{u}).toHahnSeries = x.1 := by
+    (normalFormRingEquiv x : Surreal.{u}).toHahnSeries = x.val := by
   rw [coe_normalFormRingEquiv]
-  exact SurrealHahnSeries.toHahnSeries_toSurreal x.1
+  exact SurrealHahnSeries.toHahnSeries_toSurreal x.val
 
 theorem normalFormRingEquiv_not_isOrdinaryInteger
     (x : OmnificInteger.{u}) (hx : ¬ IsOrdinaryInteger x) :
@@ -144,38 +144,38 @@ theorem normalFormRingEquiv_isReduced
     exact hraw.trans Surreal.toSignedFullHahnSeries_zero.symm
   · intro g hg
     have hgSource : g ∈
-        (normalFormRingEquiv x).1.toSignedFullHahnSeries.support := by
+        (normalFormRingEquiv x).val.toSignedFullHahnSeries.support := by
       rw [← Surreal.OmnificInteger.coe_toSignedNonpositiveHahn]
       exact hg.1
     have hsub :
         ((((normalFormRingEquiv x).toSignedNonpositiveHahn - 1 :
           HahnSeries.Nonpositive Surreal ℝ)) : HahnSeries Surreal ℝ) =
-            ((normalFormRingEquiv x).1 - 1).toSignedFullHahnSeries := by
+            ((normalFormRingEquiv x).val - 1).toSignedFullHahnSeries := by
       calc
         _ = ((normalFormRingEquiv x).toSignedNonpositiveHahn :
             HahnSeries Surreal ℝ) - 1 := rfl
-        _ = (normalFormRingEquiv x).1.toSignedFullHahnSeries - 1 := by
+        _ = (normalFormRingEquiv x).val.toSignedFullHahnSeries - 1 := by
           rw [Surreal.OmnificInteger.coe_toSignedNonpositiveHahn]
-        _ = ((normalFormRingEquiv x).1 - 1).toSignedFullHahnSeries := by
+        _ = ((normalFormRingEquiv x).val - 1).toSignedFullHahnSeries := by
           rw [Surreal.toSignedFullHahnSeries_sub]
           congr 1
           simpa using (Surreal.toSignedFullHahnSeries_realCast (1 : ℝ)).symm
     have hgSub : g ∈
-        ((normalFormRingEquiv x).1 - 1).toSignedFullHahnSeries.support := by
+        ((normalFormRingEquiv x).val - 1).toSignedFullHahnSeries.support := by
       rw [← hsub]
       exact hg.2
-    have huSource : -g ∈ x.1.support := by
-      have hu : -g ∈ (normalFormRingEquiv x).1.support := by
+    have huSource : -g ∈ x.val.support := by
+      have hu : -g ∈ (normalFormRingEquiv x).val.support := by
         simpa using (Surreal.mem_support_toSignedFullHahnSeries.mp hgSource)
       rw [← toHahnSeries_normalFormRingEquiv x]
       simpa using hu
     have hnormalSub :
-        ((normalFormRingEquiv x).1 - 1).toHahnSeries = x.1 - 1 := by
+        ((normalFormRingEquiv x).val - 1).toHahnSeries = x.val - 1 := by
       rw [← Surreal.toHahnSeriesRingEquiv_apply, map_sub,
         Surreal.toHahnSeriesRingEquiv_apply, toHahnSeries_normalFormRingEquiv,
         map_one]
-    have huSub : -g ∈ (x.1 - 1).support := by
-      have hu : -g ∈ ((normalFormRingEquiv x).1 - 1).support := by
+    have huSub : -g ∈ (x.val - 1).support := by
+      have hu : -g ∈ ((normalFormRingEquiv x).val - 1).support := by
         simpa using (Surreal.mem_support_toSignedFullHahnSeries.mp hgSub)
       rw [← hnormalSub, Surreal.support_toHahnSeries]
       exact hu

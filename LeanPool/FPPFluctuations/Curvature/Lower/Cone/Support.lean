@@ -47,15 +47,15 @@ theorem cone_pt2_one_ne_zero (t : ℝ) : pt2 1 t ≠ 0 := by
   intro h
   exact one_ne_zero (congrArg WithLp.fst h : (1 : ℝ) = 0)
 
-private theorem cone_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem cone_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) fun h => ?_
-  have he := μ.2 _ h.symm
+  have he := μ.property _ h.symm
   exact one_ne_zero (congrArg (fun z : Pt 1 => z.snd 0) he : (1 : ℝ) = 0)
 
 private theorem cone_vertical_le (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (a b : ℝ) :
-    μ.1 (pt2 0 1) * |b| ≤ μ.1 (pt2 a b) := by
-  have href : μ.1 (pt2 (-a) b) = μ.1 (pt2 a b) := by
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (a b : ℝ) :
+    μ.val (pt2 0 1) * |b| ≤ μ.val (pt2 a b) := by
+  have href : μ.val (pt2 (-a) b) = μ.val (pt2 a b) := by
     have hneg : pt2 (-a) (-b) = -pt2 a b := cone_pt2_ext rfl rfl
     rw [hrefl (-a) b, hneg, map_neg_eq_map]
   have hsum : pt2 a b + pt2 (-a) b = (2 : ℝ) • (b • pt2 0 1) := by
@@ -64,14 +64,14 @@ private theorem cone_vertical_le (μ : PtNorm 1)
       ring
     · change b + b = 2 * (b * 1)
       ring
-  have h := map_add_le_add μ.1 (pt2 a b) (pt2 (-a) b)
+  have h := map_add_le_add μ.val (pt2 a b) (pt2 (-a) b)
   rw [hsum, href, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at h
   linarith only [h]
 
 private theorem cone_slopeCost_hasDerivAt (μ : PtNorm 1) {α : ℝ}
     (hC1 : IsC1HolderOnCircle μ α) (t : ℝ) :
-    HasDerivAt (slopeCost μ) (fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 0 1)) t := by
+    HasDerivAt (slopeCost μ) (fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 0 1)) t := by
   have hchart : HasDerivAt (fun s : ℝ => pt2 1 s) (pt2 0 1) t := by
     have hchart_eq (s : ℝ) : pt2 1 s = pt2 1 0 + s • pt2 0 1 := by
       rw [cone_pt2_basis 1 s, one_smul]
@@ -83,8 +83,8 @@ private theorem cone_slopeCost_hasDerivAt (μ : PtNorm 1) {α : ℝ}
 
 theorem cone_support_apply_pt2 (μ : PtNorm 1) {α : ℝ}
     (hC1 : IsC1HolderOnCircle μ α) (t a b : ℝ) :
-    fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 a b) =
-      a * fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 1 0) + b * deriv (slopeCost μ) t := by
+    fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 a b) =
+      a * fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 1 0) + b * deriv (slopeCost μ) t := by
   have hpt := cone_pt2_basis a b
   conv_lhs => rw [hpt]
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
@@ -101,7 +101,7 @@ theorem cone_support_coordinates (D : Pt 1 →L[ℝ] ℝ) (v : Pt 1) :
 
 /-- A dominated functional's coordinate vector has the same uniform norm bound. -/
 theorem cone_support_norm_le (μ : PtNorm 1) (D : Pt 1 →L[ℝ] ℝ) {L : ℝ}
-    (hL : 0 ≤ L) (hμ : ∀ v, μ.1 v ≤ L * ‖v‖) (hD : ∀ v, D v ≤ μ.1 v) :
+    (hL : 0 ≤ L) (hμ : ∀ v, μ.val v ≤ L * ‖v‖) (hD : ∀ v, D v ≤ μ.val v) :
     ‖pt2 (D (pt2 1 0)) (D (pt2 0 1))‖ ≤ L := by
   let q := pt2 (D (pt2 1 0)) (D (pt2 0 1))
   change ‖q‖ ≤ L
@@ -115,28 +115,28 @@ theorem cone_support_norm_le (μ : PtNorm 1) (D : Pt 1 →L[ℝ] ℝ) {L : ℝ}
 /-- The horizontal coordinate of the price-selected support stays uniformly positive. -/
 theorem cone_exists_terminal_support_lower (μ : PtNorm 1)
     (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) {κ : ℝ} (hκ : 0 < κ) :
-    ∃ b : ℝ, 0 < b ∧ ∀ t : ℝ, |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ →
-      b ≤ fderiv ℝ (fun v => μ.1 v) (pt2 1 t) (pt2 1 0) := by
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) {κ : ℝ} (hκ : 0 < κ) :
+    ∃ b : ℝ, 0 < b ∧ ∀ t : ℝ, |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ →
+      b ≤ fderiv ℝ (fun v => μ.val v) (pt2 1 t) (pt2 1 0) := by
   obtain ⟨lo, _, hlo, _, hμ⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   have hm : 0 < m := cone_vertical_pos μ
   refine ⟨min (lo / 2) (κ * (lo / (2 * m))), lt_min (by positivity) (by positivity), ?_⟩
   intro t hp
-  let D := fderiv ℝ (fun v => μ.1 v) (pt2 1 t)
+  let D := fderiv ℝ (fun v => μ.val v) (pt2 1 t)
   let p := deriv (slopeCost μ) t
   have he := fderiv_apply_self μ (cone_pt2_one_ne_zero t) (hC1.1 _ (cone_pt2_one_ne_zero t))
   rw [cone_support_apply_pt2 μ hC1, one_mul] at he
-  change D (pt2 1 0) + t * p = μ.1 (pt2 1 t) at he
+  change D (pt2 1 0) + t * p = μ.val (pt2 1 t) at he
   have hprod : t * p ≤ |t| * (m - κ) :=
     (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left hp (abs_nonneg _))
   have hprod' : t * p ≤ |t| * m := hprod.trans
     (mul_le_mul_of_nonneg_left (sub_le_self _ hκ.le) (abs_nonneg _))
-  have hvert : m * |t| ≤ μ.1 (pt2 1 t) := cone_vertical_le μ hrefl 1 t
+  have hvert : m * |t| ≤ μ.val (pt2 1 t) := cone_vertical_le μ hrefl 1 t
   have hunit := stripCompare_abs_fst_le_norm (pt2 1 t)
   change |(1 : ℝ)| ≤ _ at hunit
   rw [abs_one] at hunit
-  have hlow : lo ≤ μ.1 (pt2 1 t) :=
+  have hlow : lo ≤ μ.val (pt2 1 t) :=
     (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hunit hlo.le :
       lo ≤ lo * ‖pt2 1 t‖).trans (hμ _).1
   by_cases ht : |t| ≤ lo / (2 * m)

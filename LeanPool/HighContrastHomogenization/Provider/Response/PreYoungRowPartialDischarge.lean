@@ -73,7 +73,7 @@ theorem cellQuarterEnergy_eq_weightedOptimizerEnergy
     (Recurrence.isOpenBoundedConvexDomain_adaptedCellAt hq k w).isOpen.measurableSet
   have hquad : ∀ᵐ x ∂volumeMeasureOn (V : Set (Vec d)),
       blockVecDot (diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakState hq t a p r x)) =
         2 * vecDot (Selection.optimizerBlockState U (a.coeffOn U) p r x).1
           (matVecMul ((a.coeffOn U).toCoeffField x)
@@ -411,7 +411,7 @@ theorem abs_vecDot_blockCellAverage_diagonalWeakState_le
         (blockMatVecMul (blockMatrixField (a.coeffOn U) x) (Y.eval x))) =
       Book.Ch02.average U (fun x ↦
         blockVecDot (diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakState hq t a p r x))) := by
     apply Book.Ch02.average_eq_of_ae_eq
     filter_upwards [hca, ae_restrict_of_ae hae] with x hxca hx
@@ -420,7 +420,7 @@ theorem abs_vecDot_blockCellAverage_diagonalWeakState_le
         (blockMatVecMul (blockMatrixOfCoeff ((a.coeffOn U).toCoeffField x))
           ((uc.toH1.grad x, matVecMul (c.toCoeffField x) (uc.toH1.grad x)) : BlockVec d)) =
       blockVecDot (diagonalWeakState hq t a p r x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakState hq t a p r x))
     have hstate : diagonalWeakState hq t a p r x =
         (((diagonalWeakOptimizer hq t a p r).toH1.grad x,
@@ -428,7 +428,7 @@ theorem abs_vecDot_blockCellAverage_diagonalWeakState_le
             ((diagonalWeakOptimizer hq t a p r).toH1.grad x)) : BlockVec d) := by
       change
         (((diagonalWeakOptimizer hq t a p r).toH1.grad x,
-          matVecMul ((⇑a.1 : CoeffField d) x)
+          matVecMul ((⇑a.val : CoeffField d) x)
             ((diagonalWeakOptimizer hq t a p r).toH1.grad x)) : BlockVec d) = _
       rw [hx]
     rw [show uc.toH1.grad = u.toH1.grad from rfl, hu, hxca, hcf, hx]

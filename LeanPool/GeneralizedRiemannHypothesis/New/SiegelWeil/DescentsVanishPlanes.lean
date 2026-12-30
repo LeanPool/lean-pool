@@ -107,11 +107,11 @@ lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (
       χ) (by simp_all [χ, charUnramifiedAt_upsilon ..]) (b := 1) (by simp) hw.star (f := f) (hf
       ▸ by simp [← projOn_union, hw']) Θ.liftBilin (.linHom 1 (finRightRep ..))
       (V.rapidFunctions.toRepresentation.linHom 1) fun g h ↦ by ext y; simpa [mul_assoc] using!
-      (Θ.lift_equivariant (y.2.1.comp_mul_right h⁻¹) f h ..).symm
+      (Θ.lift_equivariant (y.property.1.comp_mul_right h⁻¹) f h ..).symm
     rw [sphericalAt, maxCompactAt,
       Gf.supportedOn_star] at *
     simp only [trivialHecke, q_star, AutChar.frobValue, star_star] at H
-    lift Y to V.rapidFunctions.1 using hY.mem_rapidFunctions
+    lift Y to V.rapidFunctions.toSubmodule using hY.mem_rapidFunctions
     have J := heckePolyOp_adjoint hw («π» := V.rapidFunctions.toRepresentation) .applyₗ
       (Subtype.ext <| hK ·) h₅ (by simp) X
     rw [Submodule.coe_eq_zero.1 ((map_heckePolyOp (Submodule.subtype _) _).trans hP), map_zero, H,
@@ -145,7 +145,7 @@ lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (
       disjoint_bot_left (Ψ := boxIndicator _ ⊥)
       (finHeisOp_mem_finitePart y vacElem_mem_finitePart) 0 A (C + C) c
     let bound := B * (weightedNorm (0 + A) (polyVector (realSigns E (homSigns t 1)) P)).toReal *
-      Y.2.2.bounded.choose
+      Y.property.2.bounded.choose
     refine ⟨bound * V.quotMeasure.real Set.univ, ?_⟩
     rintro _ ⟨g, ⟨⟩⟩
     choose! ξ h1 i e using W'.exists_short_isotropic
@@ -161,17 +161,17 @@ lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (
         col_apply', ← mat_mul, ← ratEmbed_mulVec_vecAtPoint, archCoords] using e l j,
         le_rfl, .inr D'.gram_kk,
         fun z φ ↦ congr($(by simp [← vecAtPoint_hom]) - θ _ $(by simp [← zeroTerm_rho_kAdelic
-        (matToVec (V.dualFrame.1 * V.coordMatrix 1 z)) φ, ↓homSource_kAdelic,
+        (matToVec (V.dualFrame.val * V.coordMatrix 1 z)) φ, ↓homSource_kAdelic,
         -transpose_mul, Space.ratMap, W'.map_J])), .inr fun φ B H ↦ cov fun b ↦ by
-      simpa [ℓ, ← (Y.1.map _).mul_assoc, ← zeroTerm_rho_kAdelic b (ω _ _ φ), ↓homSource_kAdelic,
+      simpa [ℓ, ← (Y.val.map _).mul_assoc, ← zeroTerm_rho_kAdelic b (ω _ _ φ), ↓homSource_kAdelic,
         ← mat_mul, ← h.mat.mul_assoc, ↓mat_preserves_stdForm, pairWeil, ω_ϱ,
-        ← mul_sub, -transpose_mul, -θ_apply] using H (matToVec (Y⁻¹.1.map toAdele * V.x.1 *
-        V.dualFrame⁻¹.1 * vecToMat b))⟩) (Y.2.2.bounded.choose_spec h)
+        ← mul_sub, -transpose_mul, -θ_apply] using H (matToVec (Y⁻¹.val.map toAdele * V.x.val *
+        V.dualFrame⁻¹.val * vecToMat b))⟩) (Y.property.2.bounded.choose_spec h)
     let g₀ := W'.ratEmbed γ * g
     let integrand (h : G E (1 : n → ℤˣ)) :=
-      θ _ (pairWeil W' V χ 1 (g₀, h) f) * Y.1 h
+      θ _ (pairWeil W' V χ 1 (g₀, h) f) * Y.val h
     let constantTerm (h : G E (1 : n → ℤˣ)) :=
-      θ _ ((D'.homSource V).zeroTerm (pairWeil W' V χ 1 (g₀, h) f)) * Y.1 h
+      θ _ ((D'.homSource V).zeroTerm (pairWeil W' V χ 1 (g₀, h) f)) * Y.val h
     have name_empty : (W'.hom V).name (⊥ : Set (FinPlace E)) (boxIndicator (n × m) ⊥)
         ((W'.hom V).finHeisOp y (W'.hom V).vacElem) =
           (W'.hom V).finHeisOp y (W'.hom V).vacElem := by
@@ -181,7 +181,7 @@ lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (
       simpa only [integrand, constantTerm, ℓ, sub_apply,
         ContinuousLinearMap.comp_apply, sub_mul, bound, g₀, f, inv_one, one_pow, mul_one,
         name_empty] using b
-    have int_main : Integrable integrand V.quotMeasure := Θ.integrable_theta_mul Y.2 f g₀
+    have int_main : Integrable integrand V.quotMeasure := Θ.integrable_theta_mul Y.property f g₀
     have int_sub : Integrable (fun h ↦ integrand h - constantTerm h) V.quotMeasure :=
       .of_bound (hY.rec (by unfold integrand constantTerm; fun_prop)) _ pointwise
     have int_ct : Integrable constantTerm V.quotMeasure := by
@@ -191,10 +191,10 @@ lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (
     have zero : ∫ h, constantTerm h ∂V.quotMeasure = 0 := by
       simpa +zetaDelta [constantTerm, g₀, mul_assoc, sub_mul] using! (ih (removePlanes ..)
         (by simp; omega) (by simp)).integral_sourceTerm_eq_zero D' hf g₀
-    have equality : lift Θ f Y.1 g = ∫ h, integrand h - constantTerm h ∂V.quotMeasure := by
+    have equality : lift Θ f Y.val g = ∫ h, integrand h - constantTerm h ∂V.quotMeasure := by
       rw [integral_sub int_main int_ct, zero, sub_zero]
       exact (Θ.fixesLeft_lift _ ⟨γ, rfl⟩ g).symm
-    change ‖lift Θ f Y.1 g‖ ≤ _
+    change ‖lift Θ f Y.val g‖ ≤ _
     rw [equality]
     exact norm_integral_le_of_norm_le_const pointwise
 

@@ -32,7 +32,7 @@ theorem wnorm_zero : wnorm 0 = 0 := by
 /-- The norm of the constant function `1` is at most `1`. -/
 theorem wnorm_one_le : wnorm 1 ≤ 1 := by
   obtain ⟨e, h1, he, -⟩ := exists_character 0
-  have : (1 : Wiener) = e := ev_ext fun x => by rw [he x, fourier_zero, ev_one]
+  have : (1 : Wiener) = e := ev_ext fun x => by rw [he x, AddCircle.fourier_zero, ev_one]
   rw [this, h1]
 
 /-- The triangle inequality for finite sums in the Wiener algebra. -/
@@ -75,7 +75,7 @@ theorem exists_cos (m : ℤ) : ∃ g : Wiener, wnorm g ≤ 1 ∧
     have := wnorm_add_le e e'
     rw [h1, h1'] at this
     norm_num; linarith
-  · rw [ev_smul, ev_add, he, he', fourier_coe_apply, fourier_coe_apply,
+  · rw [ev_smul, ev_add, he, he', AddCircle.fourier_coe_apply, AddCircle.fourier_coe_apply,
       Complex.ofReal_cos,
       Complex.cos]
     have hpi' : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero

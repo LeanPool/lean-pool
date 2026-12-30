@@ -93,7 +93,7 @@ theorem scatteredSpace_iff_exists_isolated :
     obtain ⟨y, hy, hyx⟩ := not_subset.1 (H x hx U hU)
     exact ⟨y, hy, hyx⟩
   · by_contra hne
-    obtain ⟨x, hx, U, hU, hUs⟩ := h ((nonempty_iff_ne_empty.symm).1 hne)
+    obtain ⟨x, hx, U, hU, hUs⟩ := h (Set.ne_empty_iff_nonempty.1 hne)
     obtain ⟨y, hy, hyx⟩ := preperfect_iff_nhds.1 hs x hx U hU
     exact hyx (hUs hy)
 

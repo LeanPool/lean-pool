@@ -34,7 +34,8 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n m p q n₁ : Type} [Fin
   [Fintype p] [Fintype q] [Fintype n₁] {s : n → ℤˣ} {t : m → ℤˣ} {V' : Space E m t}
   {V : Space E n s} (D : V'.Splitting V p) [h : IsBaseAdapted D]
 
-instance : IsBaseAdapted D.symm := ⟨h.1.of_eq_submatrix_mul (.map .swap _) .one (by aesop)⟩
+instance : IsBaseAdapted D.symm := ⟨h.isOrthoIntegral.of_eq_submatrix_mul (.map .swap _) .one (by
+    aesop)⟩
 
 omit [WeilData E] in
 lemma isIntMatrix_kAdelic_and_lCoord : let O := (Ô E).comap (.snd ..); IsIntMatrix O D.kAdelic ∧
@@ -46,7 +47,7 @@ attribute [local simp] kAdelic lAdelic iAdelic Splitting.comp hypSum Space.ratMa
 lemma exists_isBaseAdapted_reindex (e : Unit ≃ p) : ∃ A' : V'.Splitting V _, IsBaseAdapted A' ∧
   A'.k = D.k.submatrix id e ∧ A'.i = D.i := ⟨splittingOfGram _ (congr(submatrix $D.gram_eq_hypSum
   (.map (.map e e) _) _).trans (by aesop)) (card_congr e ▸ D.card_eq),
-  ⟨h.1.of_eq_submatrix_mul (.map (.map e e) _) .one (by aesop)⟩, rfl, rfl⟩
+  ⟨h.isOrthoIntegral.of_eq_submatrix_mul (.map (.map e e) _) .one (by aesop)⟩, rfl, rfl⟩
 
 /-- An adapted splitting D of V′ over V factors in two stages: for a bijection e from n₁ ⊕ q to p,
 some adapted splitting of V′ over V plus q planes, followed by removing these planes, has the frame
@@ -55,14 +56,16 @@ lemma exists_isBaseAdapted_stage (e : _ ≃ p) : ∃ A₁ : V'.Splitting _ n₁,
     (A₁.comp (removePlanes q V)).k = D.k.submatrix id e ∧ (A₁.comp (removePlanes ..)).i = D.i :=
   let ε := (sumAssoc ..).symm.trans (((sumSumSumComm ..).trans (e.sumCongr e)).sumCongr 1)
   by refine ⟨splittingOfGram _ (congr(submatrix $D.gram_eq_hypSum ε _).trans ?_) ?_,
-    ⟨h.1.of_eq_submatrix_mul ε (.block_diag .one (isOrthoIntegral_hypSpace.1.block_diag .one)) ?_⟩,
+    ⟨h.isOrthoIntegral.of_eq_submatrix_mul ε
+    (.block_diag .one (isOrthoIntegral_hypSpace.1.block_diag .one)) ?_⟩,
     ?_⟩ <;> simp +arith [D.card_eq, entrywise, ε, ← card_congr e, removePlanes,
     sum, splittingOfGram, toCols₁, toCols₂]
 
 open MatMul
 
 instance {r} {W : Space E n₁ r} {A : V.Splitting W q} [h' : IsBaseAdapted A] :
-  IsBaseAdapted (D.comp A) := ⟨(h.1.mul (.block_diag .one h'.1)).of_eq_submatrix_mul
+  IsBaseAdapted (D.comp A) :=
+      ⟨(h.isOrthoIntegral.mul (.block_diag .one h'.isOrthoIntegral)).of_eq_submatrix_mul
   (sumAssoc .. ∘ .map (sumSumSumComm ..) _) .one (by aesop)⟩
 
 end
@@ -122,11 +125,13 @@ equals the coefficient at index σ = 0 at every n(c, z)g, n = `Space.Splitting.r
 lemma RadicalInvariant.borderedCentreCoeff_radicalElt_mul (hf : IsAutFunction W f) {S g σ} (h :
   A.RadicalInvariant B T f (idemAdele S) g) (he : S.Nonempty) (k : A.borderedCentreCoeff B T f σ
   g ≠ 0) z : ∀ c, A.borderedCentreCoeff B T f 0 (A.radicalElt c z * g) = A.borderedCentreCoeff B T f
-  σ g := (isDualFamily_ratMatrices.6 σ ((denseRange_rat_matrix_add he 1).eq (fun r ↦
+  σ g := (isDualFamily_ratMatrices.eq_zero_of_forall_eq_one σ ((denseRange_rat_matrix_add he 1).eq
+      (fun r ↦
   (mul_eq_right₀ k).1 (.trans (by rw [← borderedCentreCoeff, h (-_)
   (-_) _ (by simpa [↓mat_radicalCentre] using add_comm ..)] <;> simp [entrywise, ← map_mul,
   ← map_sum]) (centreCoeff_radicalCentre_mul _ hf (idemAdele S • fromCols r.2 0) _)))
-  (isDualFamily_ratMatrices.1 σ).1)).symm ▸ (denseRange_rat_matrix_add he W₀.x).eq fun ⟨Y, y⟩ ↦ by
+  (isDualFamily_ratMatrices.periodic σ).1)).symm ▸ (denseRange_rat_matrix_add he W₀.x).eq fun ⟨Y,
+  y⟩ ↦ by
   rw [borderedCentreCoeff, ← add_sub_cancel _ z, ← A.radicalElt_mul _ 0, mul_assoc,
     centreCoeff_rat_mul _ hf _ (A.radicalElt_mem_Gamma Y (by simp)) (fromBlocks 1 (Yᴴ * W₀.J *
     B.k) 0 1) (by simp [← Matrix.mul_assoc, add_comm, kAdelic.eq_1 B, map_J, -mul_assoc])]
@@ -224,7 +229,7 @@ the coefficients `Space.Splitting.borderedCentreCoeff` vanish for all σ at all 
 lemma centreCoeff_eq_zero_of_shearElt (hT : det T ≠ 0) {X} (H : ∀ x σ, A.borderedCentreCoeff B T f σ
   (A.shearElt B x * X) = 0) : D.centreCoeff T f X = 0 := by simpa using
   (IsDualFamily.eq_zero_of_coeff (isContPeriodic_centreCoeff hD hf _) (fun R k ↦ by
-  have e := sub_eq_zero.1 (isDualFamily_ratMatrices.6 (R.toBlocks₂₂ - T)
+  have e := sub_eq_zero.1 (isDualFamily_ratMatrices.eq_zero_of_forall_eq_one (R.toBlocks₂₂ - T)
     fun N ↦ by simpa [entrywise, add_mul, field, AddChar.map_neg_eq_inv] using! (k _ _ (by
                  simpa [add_comm ·, radicalCentre_eq_comp hD] using
                    D.centreCoeff_radicalCentre_mul hf N _) :))
@@ -303,10 +308,10 @@ def invDifferentIdele :=
 
 /-- Siegel's T[γ] = γᴴTγ for a rational matrix T and an adelic matrix γ, divided by the idele δ
 = jκκBar (`invDifferentIdele`). -/
-def siegelBracket (T : Matrix p p E) γ := (invDifferentIdele E)⁻¹.1 • (γᴴ * T.map toAdele * γ)
+def siegelBracket (T : Matrix p p E) γ := (invDifferentIdele E)⁻¹.val • (γᴴ * T.map toAdele * γ)
 
-lemma star_invDifferentIdele_inv : star (invDifferentIdele E)⁻¹.1 = -(invDifferentIdele
-  E)⁻¹.1 := by simp [invDifferentIdele, mul_left_comm]
+lemma star_invDifferentIdele_inv : star (invDifferentIdele E)⁻¹.val = -(invDifferentIdele
+  E)⁻¹.val := by simp [invDifferentIdele, mul_left_comm]
 
 attribute [local simp] actsOnFrame_shearElt smul_smul mul_sub sub_mul stdAddChar star_mem_Ô
   siegelBracket
@@ -325,7 +330,7 @@ omit hK in
 lemma centreCoeff_mul_radicalCentre {T X g c} (hX : closurePart S X = closurePart S g) (h :
   D.ActsOnFrame g c) M : psi₀ E (idemAdele S.conjClosure * (M * siegelBracket T c).trace).2 *
   D.centreCoeff T f (X * closurePart S (D.radicalCentre M)) = D.centreCoeff T f X := by
-  erw [psi₀_apply, ← snd_mul (invDifferentIdele E).1, mul_left_comm,
+  erw [psi₀_apply, ← snd_mul (invDifferentIdele E).val, mul_left_comm,
     ← D.centreCoeff_radicalCentre_mul hf (idemAdele S.conjClosure • (c * M * cᴴ)) X]
   congr! 2
   · simp only [siegelBracket, Matrix.mul_assoc, Algebra.mul_smul_comm, trace_smul,
@@ -368,8 +373,9 @@ lemma freitag {T U s₂ W₀} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ U
   have oo {g} : O (closurePart S g) g := ⟨ext_mat (by simp), by simp⟩
   have om {X Y g k} : O X g → O Y k → O (X * Y) (g * k) := by simp_all [O, -Matrix.mul_smul]
   choose κ hκ b l w _ using fun (A : W.Splitting _ Unit) g ↦ (A.comp B).iwasawa g (0 ⊕ᵥ 1)
-  have w A g := (ext fun _ _ ↦ l A g .refl : toBlocks₂₁ _ = 0) ▸ (b ..).1.fromBlocks_toBlocks ▸ w ..
-  have H {n X g γ σ} (o : O X g) (Q : (b A g).1.toBlocks₂₂ = γ) (hn :
+  have w A g := (ext fun _ _ ↦ l A g .refl : toBlocks₂₁ _ = 0) ▸ (b ..).val.fromBlocks_toBlocks ▸
+      w ..
+  have H {n X g γ σ} (o : O X g) (Q : (b A g).val.toBlocks₂₂ = γ) (hn :
     IsIntMatrix (closureIntegers S) (siegelBracket T γ) → denomIndex (Ô E) (idemAdele
     S.conjClosure * (siegelBracket T γ)⁻¹.det).2 < n) : A.borderedCentreCoeff B T f σ X = 0 := ?_
   · exact eq_of_supportedOn (componentOn_mem_supportedOn (g := g)) hg (by simp +contextual) ▸
@@ -380,7 +386,7 @@ lemma freitag {T U s₂ W₀} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ U
   have ⟨c, z, t, y, hu, _, q⟩ := A.exists_eq_radicalElt_mul_levi k.1
   set u := A.levi _
   have ⟨v, h, e⟩ : D.ActsOnFrame u γ ∧ (A.comp B).ActsOnFrame u (fromBlocks t 0 0 γ) ∧
-    ActsOnFrame (A.symm.comp B) u (fromBlocks t⁻¹.1ᴴ 0 0 γ) := by
+    ActsOnFrame (A.symm.comp B) u (fromBlocks t⁻¹.valᴴ 0 0 γ) := by
     simp [comp_kAdelic, hD]; simp [u, Splitting.levi, q, k, -mat_mul]
   have K {X κ} (h : IsIntMatrix ((Ô E).comap (.snd ..)) κ.mat) : A.borderedCentreCoeff B T f 0
     (X * closurePart S κ) = A.borderedCentreCoeff B T f 0 X := by simp [centreCoeff, ← mul_assoc,
@@ -431,8 +437,8 @@ lemma freitag {T U s₂ W₀} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ U
     all_goals simp only [← Matrix.map_map, ← Matrix.snd_det, ← snd_mul]
     all_goals
       let D₀ : 𝔸 E := ↑(invDifferentIdele E)⁻¹ ^ Fintype.card p
-      let B₀ : 𝔸 E := D₀ * ((b A g).1.toBlocks₂₂ᴴ.det *
-        ((T.map toAdele).det * (b A g).1.toBlocks₂₂.det))
+      let B₀ : 𝔸 E := D₀ * ((b A g).val.toBlocks₂₂ᴴ.det *
+        ((T.map toAdele).det * (b A g).val.toBlocks₂₂.det))
       let A₁ := a.toBlocks₂₂ᴴ.det
       let A₂ := a.toBlocks₂₂.det
       have baseUnit : IsUnit B₀ := hC.1.mul
@@ -441,10 +447,10 @@ lemma freitag {T U s₂ W₀} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ U
       have unit₂ : IsUnit A₂ := hC.2.2.2.2.2
       let d := idem S.conjClosure
       have idempotent : d * d = d := idem_mul_self _
-      let numerator := D₀ * (A₁ * ((b A g).1.toBlocks₂₂ᴴ.det *
-        ((T.map toAdele).det * (b A g).1.toBlocks₂₂.det)))
-      let P := D₀ * (A₁ * ((b A g).1.toBlocks₂₂ᴴ.det *
-        ((T.map toAdele).det * ((b A g).1.toBlocks₂₂.det * A₂))))
+      let numerator := D₀ * (A₁ * ((b A g).val.toBlocks₂₂ᴴ.det *
+        ((T.map toAdele).det * (b A g).val.toBlocks₂₂.det)))
+      let P := D₀ * (A₁ * ((b A g).val.toBlocks₂₂ᴴ.det *
+        ((T.map toAdele).det * ((b A g).val.toBlocks₂₂.det * A₂))))
     · have factor : P = (A₁ * A₂) * B₀ := by dsimp [P, B₀]; ring
       change d * (A₁ * A₂).2 * (d * (Ring.inverse P).2 * _) ∈ Ô E ↔
         d * (Ring.inverse B₀).2 * _ ∈ Ô E
@@ -478,7 +484,7 @@ lemma freitag {T U s₂ W₀} {W₂ : Space E n₂ s₂} (A : W.Splitting W₀ U
   have o := om (X := A.symm.shearElt B x) ⟨rfl, by simp [shearElt, hD]⟩ o
   have k := (psi₀_eq_one_of_mem <| IsIntMatrix.mul (M := d * siegelBracket T γ) (fun _ ↦
     (nonsing_inv_mul _ hC ▸ IsIntMatrix.one) i) ·
-    () ()) ∘ supp A.symm σ hD t⁻¹.1ᴴ (-xᴴ * t⁻¹.1ᴴ) o ?e
+    () ()) ∘ supp A.symm σ hD t⁻¹.valᴴ (-xᴴ * t⁻¹.valᴴ) o ?e
   · erw [borderedCentreCoeff, l, sub_eq_zero, ← ((psi₀ E).val_isUnit _).mul_right_inj,
       centreCoeff_mul_radicalCentre hf o.1 ?e, eq_comm]
     simpa [trace, *, mul_left_eq_self₀, or_iff_not_imp_right] using k

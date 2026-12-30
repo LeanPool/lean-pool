@@ -104,7 +104,7 @@ theorem tau_not_mem_span_p [Fact p.Prime] :
   let i1 : Fin (basis (d := d)).dim := ⟨1, by simp⟩
   have hlhs : ((basis (d := d)).basis.repr ((p : ℕ) • α)) i1 = 1 := by
     rw [hsmul]; exact basis_repr_tau_one
-  rw [map_nsmul, Finsupp.coe_smul, Pi.smul_apply, nsmul_eq_mul] at hlhs
+  rw [map_nsmul, FunLike.coe_smul, Pi.smul_apply, nsmul_eq_mul] at hlhs
   exact (Nat.prime_iff_prime_int.mp Fact.out).not_dvd_one ⟨_, hlhs.symm⟩
 
 /-- **Ramified-direction radical-witness**: when `p ∣ d` (with `p ≠ 2`,

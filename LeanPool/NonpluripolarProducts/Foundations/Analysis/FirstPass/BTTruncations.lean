@@ -151,7 +151,7 @@ theorem measurableSet_psh_superlevel {Ω : Opens (ComplexModel n)}
     {u : ComplexModel n → EReal} (hu : PlurisubharmonicOn u Ω) (c : ℝ) :
     MeasurableSet {z | z ∈ Ω ∧ (c : EReal) < u z} := by
   have hsc : UpperSemicontinuousOn (fun z : Ω => u z.val) univ :=
-    hu.upperSemicontinuousOn.comp continuous_subtype_val.continuousOn
+    hu.upperSemicontinuousOn.comp continuous_subtypeVal.continuousOn
       (fun z _ => z.property)
   have hm : Measurable (fun z : Ω => u z.val) :=
     (upperSemicontinuousOn_univ_iff.mp hsc).measurable

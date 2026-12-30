@@ -128,7 +128,7 @@ theorem supermartingale_nullAugmentation [IsFiniteMeasure μ] {𝓕 : Filtration
     Supermartingale U (nullAugmentation 𝓕 μ) μ := by
   refine ⟨fun t => (hU.stronglyAdapted t).mono le_sup_left, ?_, hU.integrable⟩
   intro i j hij
-  exact (condExp_sup_nulls (𝓕.le i) (hU.integrable j)).trans_le (hU.2.1 i j hij)
+  exact (condExp_sup_nulls (𝓕.le i) (hU.integrable j)).trans_le (hU.condExp_ae_le hij)
 
 /-- **An almost-sure property holds on a co-null set of the null σ-algebra**: a measurable
 null set covers the exceptional set (`exists_measurable_superset_of_null`), and its complement is
@@ -267,7 +267,7 @@ theorem exists_continuous_localMartingale_modification (T : ℝ≥0)
         (fun ω ↦ itoSimpleProcess hBmeas ((approxSeq T hBmeas φ).choose n).val (min i T) ω))
       (fun n ↦ ?_) ?_
     · exact (((itoSimpleProcess_isMartingale hB hBmeas
-          ((approxSeq T hBmeas φ).choose n).val).1 (min i T)).mono
+          ((approxSeq T hBmeas φ).choose n).val).stronglyAdapted (min i T)).mono
         (((natFiltration hBmeas).mono (min_le_left i T)).trans le_sup_left)).indicator
         ((le_sup_right : nullsAlg m0 μ ≤ natFiltration hBmeas i ⊔ nullsAlg m0 μ) _ hGaug)
     · refine tendsto_pi_nhds.mpr (fun ω ↦ ?_)
@@ -280,7 +280,7 @@ theorem exists_continuous_localMartingale_modification (T : ℝ≥0)
     continuous_indicator_min fun ω hω ↦ (hGgood ω hω).2
   refine ⟨fun t ω ↦ itoLocalMod G T t hBmeas φ ω, fun t ht ↦ ?_, hcont, ?_, hadapt⟩
   · simpa only [min_eq_left ht] using itoLocalMod_ae_eq hB T hBmeas hBcont hGnull φ t
-  · exact Martingale.IsLocalMartingale ⟨hadapt, fun i j hij ↦
+  · exact Martingale.IsLocalMartingale ⟨hadapt, fun hij ↦
       condExp_itoLocalMod hB T hBmeas hBcont hGnull φ hij⟩ fun ω ↦ (hcont ω).isCadlag
 
 end ItoIntegralProcessLocalMartingaleGeneral

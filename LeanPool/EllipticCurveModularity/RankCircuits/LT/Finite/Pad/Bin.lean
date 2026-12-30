@@ -25,21 +25,21 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 
 /-- The product of the local algebras `B K p` over the primes `p` in the finite set `s`. -/
 def Bin (K : Type) [Field K] [NumberField K] (s : Finset Nat.Primes) :=
-  (p : s) → B K (some p.1)
+  (p : s) → B K (some p.val)
 
 namespace Bin
 
 @[no_expose] instance : NormedCommRing (Bin K s) := by unfold Bin; infer_instance
 
-instance : ProperSpace (Bin K s) := inferInstanceAs (ProperSpace ((p : s) → B K (some p.1)))
+instance : ProperSpace (Bin K s) := inferInstanceAs (ProperSpace ((p : s) → B K (some p.val)))
 
 /-- The ring homomorphism projecting onto the component at the prime `p`. -/
-def atRow (p : s) : Bin K s →+* B K (some p.1) := Pi.evalRingHom (fun p : s => B K (some p.1)) p
+def atRow (p : s) : Bin K s →+* B K (some p.val) := Pi.evalRingHom (fun p : s => B K (some p.val)) p
 
 /-- The element of `Bin K s` with the given components. -/
-def pack (f : (p : s) → B K (some p.1)) : Bin K s := f
+def pack (f : (p : s) → B K (some p.val)) : Bin K s := f
 
-@[simp] lemma at_pack (p : s) (f : (p : s) → B K (some p.1)) :
+@[simp] lemma at_pack (p : s) (f : (p : s) → B K (some p.val)) :
     atRow p (pack f) = f p := by rfl
 
 lemma ext {x y : Bin K s} (h : ∀ p, atRow p x = atRow p y) : x = y :=
@@ -63,9 +63,9 @@ lemma norm_lt (x : Bin K s) {r : ℝ} (hr : 0 < r) :
 variable (s) in
 /-- The ring homomorphism restricting an adele to its components at the primes in `s`. -/
 def read : Ade K →+* Bin K s :=
-  RingHom.pi fun p => Ade.get (some p.1)
+  RingHom.pi fun p => Ade.get (some p.val)
 
-@[simp] lemma at_read (p : s) (x : Ade K) : atRow p (read s x) = x (some p.1) := by rfl
+@[simp] lemma at_read (p : s) (x : Ade K) : atRow p (read s x) = x (some p.val) := by rfl
 
 @[fun_prop] lemma continuous_read (s : Finset Nat.Primes) : Continuous (read (K := K) s) :=
   continuous_by fun _ => Ade.continuous_get _
@@ -110,8 +110,8 @@ variable (K s)
 
 lemma tendsto_pitch : Tendsto (fun n : ℕ => (pitch s : Bin K s)^n) atTop (𝓝 0) := by
   refine tendsto_pow_atTop_nhds_zero_of_norm_lt_one ((Bin.norm_lt _ zero_lt_one).mpr fun p => ?_)
-  rw [map_natCast, ← map_natCast (algebraMap (Ground (some p.1)) _), norm_algebraMap']
-  change ‖(pitch s : Padic p.1.val)‖ < 1
+  rw [map_natCast, ← map_natCast (algebraMap (Ground (some p.val)) _), norm_algebraMap']
+  change ‖(pitch s : Padic p.val.val)‖ < 1
   exact Padic.norm_natCast_lt_one_iff.mpr (Finset.dvd_prod_of_mem _ p.property)
 
 lemma pitch_unit : IsUnit (pitch s : Bin K s) := by

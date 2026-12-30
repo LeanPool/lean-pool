@@ -402,8 +402,8 @@ private theorem finite_price_tests (w : Finset (Term S)) (e : Term S → T) (D :
   obtain ⟨q, δ, hδ, h⟩ := finite_observations hs f g
     (fun A => continuous_apply _) (fun i => (continuous_apply _).pow 2)
     (fun P hP Q hQ h (i : w × w) => congrArg (fun z : ℝ => z ^ 2)
-      (terms_determine hP.1 hQ.1 _ _ (hP.2 _ i.1.2) (hP.2 _ i.2.2)
-        (hQ.2 _ i.1.2) (hQ.2 _ i.2.2) h)) he
+      (terms_determine hP.1 hQ.1 _ _ (hP.2 _ i.1.property) (hP.2 _ i.2.property)
+        (hQ.2 _ i.1.property) (hQ.2 _ i.2.property) h)) he
   exact ⟨q, δ, hδ, fun P hP Q hQ h₁ h₂ h₃ a ha b hb =>
     h P ⟨hP, h₁⟩ Q ⟨hQ, h₂⟩ h₃ (⟨a, ha⟩, ⟨b, hb⟩)⟩
 
@@ -428,10 +428,10 @@ private theorem eval_bound {D : ℝ} (hD : 0 ≤ D) (z : Y) (hx : ∀ i, dist (x
   | seg u a b ha hb =>
     apply (sq_le_sq₀ _root_.dist_nonneg hD).mp
     have h := C.along u (a.eval C x) (b.eval C x) z
-    have ht := sub_nonneg.mpr u.2.2
+    have ht := sub_nonneg.mpr u.property.2
     have h₁ := mul_le_mul_of_nonneg_left ((sq_le_sq₀ _root_.dist_nonneg hD).mpr ha) ht
-    have h₂ := mul_le_mul_of_nonneg_left ((sq_le_sq₀ _root_.dist_nonneg hD).mpr hb) u.2.1
-    have h₃ := mul_nonneg (mul_nonneg u.2.1 ht) (sq_nonneg (dist (a.eval C x) (b.eval C x)))
+    have h₂ := mul_le_mul_of_nonneg_left ((sq_le_sq₀ _root_.dist_nonneg hD).mpr hb) u.property.1
+    have h₃ := mul_nonneg (mul_nonneg u.property.1 ht) (sq_nonneg (dist (a.eval C x) (b.eval C x)))
     change dist (C.seg _ _ _) _ ^ 2 ≤ _
     linarith only [h, h₁, h₂, h₃]
 

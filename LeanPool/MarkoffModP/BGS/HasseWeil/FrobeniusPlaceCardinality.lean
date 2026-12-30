@@ -111,7 +111,7 @@ theorem infinityPlaceDecompositionGroup_card_eq_restrictedKernel_mul_card_consta
     (hker :
       letI := infinityIntegralClosureGalAction C M L
       (π.comp (infinityPlaceDecompositionGroup C M L Q).subtype).ker =
-        Q.1.inertia (infinityPlaceDecompositionGroup C M L Q)) :
+        Q.val.inertia (infinityPlaceDecompositionGroup C M L Q)) :
     Nat.card (infinityPlaceDecompositionGroup C M L Q) =
       Nat.card
           (π.comp (infinityPlaceDecompositionGroup C M L Q).subtype).ker *
@@ -130,16 +130,16 @@ theorem infinityPlaceDecompositionGroup_card_eq_restrictedKernel_mul_card_consta
         infinityPlaceRelativeRamificationIdx C M L Q := by
     rw [hker]
     change Nat.card
-        ((Q.1.inertia Gal(L/M)).subgroupOf
+        ((Q.val.inertia Gal(L/M)).subgroupOf
           (infinityPlaceDecompositionGroup C M L Q)) = _
     calc
       Nat.card
-          ((Q.1.inertia Gal(L/M)).subgroupOf
+          ((Q.val.inertia Gal(L/M)).subgroupOf
             (infinityPlaceDecompositionGroup C M L Q)) =
-          Nat.card (Q.1.inertia Gal(L/M)) :=
+          Nat.card (Q.val.inertia Gal(L/M)) :=
         Nat.card_congr
           (Subgroup.subgroupOfEquivOfLe
-            (Ideal.inertia_le_stabilizer (M := Gal(L/M)) Q.1)).toEquiv
+            (Ideal.inertia_le_stabilizer (M := Gal(L/M)) Q.val)).toEquiv
       _ = infinityPlaceRelativeRamificationIdx C M L Q :=
         infinityPlaceInertiaGroup_card_eq_ramificationIdx C M L Q
   rw [infinityPlaceDecompositionGroup_card_eq_ramificationIdx_mul_inertiaDeg,
@@ -153,13 +153,13 @@ theorem finitePlaceUnderFiber_stabilizer_card_eq_restrictedKernel_mul_card_const
     (π : Gal(L/M) →* (S ≃ₐ[C] S))
     (P : FiniteExtensionFinitePlace C M)
     (Q : FinitePlaceUnderFiber C M L P)
-    (hTop : finiteExtensionPlaceDegree C L (.inl Q.1) = Module.finrank C S)
+    (hTop : finiteExtensionPlaceDegree C L (.inl Q.val) = Module.finrank C S)
     (hBase : finiteExtensionPlaceDegree C M (.inl P) = 1)
     (hker :
       letI := finiteIntegralClosureGalAction C M L
       letI := finitePlaceUnderFiberGalAction C M L P
       (π.comp (MulAction.stabilizer Gal(L/M) Q).subtype).ker =
-        Q.1.asIdeal.inertia (MulAction.stabilizer Gal(L/M) Q)) :
+        Q.val.asIdeal.inertia (MulAction.stabilizer Gal(L/M) Q)) :
     letI := finiteIntegralClosureGalAction C M L
     letI := finitePlaceUnderFiberGalAction C M L P
     Nat.card (MulAction.stabilizer Gal(L/M) Q) =
@@ -170,14 +170,14 @@ theorem finitePlaceUnderFiber_stabilizer_card_eq_restrictedKernel_mul_card_const
   let := finiteIntegralClosureGalAction C M L
   let := finitePlaceUnderFiberGalAction C M L P
   have hBase' : finiteExtensionPlaceDegree C M
-      (.inl (finitePlaceUnder C M L Q.1)) = 1 := by
-    rw [Q.2]
+      (.inl (finitePlaceUnder C M L Q.val)) = 1 := by
+    rw [Q.property]
     exact hBase
   have hstab :=
     finitePlaceUnderFiber_stabilizer_eq_decompositionGroup C M L P Q
   rw [hstab] at hker ⊢
   exact finitePlaceDecompositionGroup_card_eq_restrictedKernel_mul_card_constantAut
-    C M L S π Q.1 hTop hBase' hker
+    C M L S π Q.val hTop hBase' hker
 
 omit [Fintype C] in
 /-- Restriction-fiber form of the infinity-place cardinality identity. -/
@@ -185,13 +185,13 @@ theorem infinityPlaceUnderFiber_stabilizer_card_eq_restrictedKernel_mul_card_con
     (π : Gal(L/M) →* (S ≃ₐ[C] S))
     (P : FiniteExtensionInfinityPlace C M)
     (Q : InfinityPlaceUnderFiber C M L P)
-    (hTop : finiteExtensionPlaceDegree C L (.inr Q.1) = Module.finrank C S)
+    (hTop : finiteExtensionPlaceDegree C L (.inr Q.val) = Module.finrank C S)
     (hBase : finiteExtensionPlaceDegree C M (.inr P) = 1)
     (hker :
       letI := infinityIntegralClosureGalAction C M L
       letI := infinityPlaceUnderFiberGalAction C M L P
       (π.comp (MulAction.stabilizer Gal(L/M) Q).subtype).ker =
-        Q.1.1.inertia (MulAction.stabilizer Gal(L/M) Q)) :
+        Q.val.val.inertia (MulAction.stabilizer Gal(L/M) Q)) :
     letI := infinityIntegralClosureGalAction C M L
     letI := infinityPlaceUnderFiberGalAction C M L P
     Nat.card (MulAction.stabilizer Gal(L/M) Q) =
@@ -202,14 +202,14 @@ theorem infinityPlaceUnderFiber_stabilizer_card_eq_restrictedKernel_mul_card_con
   let := infinityIntegralClosureGalAction C M L
   let := infinityPlaceUnderFiberGalAction C M L P
   have hBase' : finiteExtensionPlaceDegree C M
-      (.inr (infinityPlaceUnder C M L Q.1)) = 1 := by
-    rw [Q.2]
+      (.inr (infinityPlaceUnder C M L Q.val)) = 1 := by
+    rw [Q.property]
     exact hBase
   have hstab :=
     infinityPlaceUnderFiber_stabilizer_eq_decompositionGroup C M L P Q
   rw [hstab] at hker ⊢
   exact infinityPlaceDecompositionGroup_card_eq_restrictedKernel_mul_card_constantAut
-    C M L S π Q.1 hTop hBase' hker
+    C M L S π Q.val hTop hBase' hker
 
 end
 

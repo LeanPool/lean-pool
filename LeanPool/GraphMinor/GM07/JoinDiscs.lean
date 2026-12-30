@@ -53,13 +53,10 @@ private theorem disc_inter_collar_eq_boundary_arc
   · exact fun h => ⟨hsubA (hℓAb h), hℓAE h⟩
 
 /-- **Joining two discs at a point.** -/
-theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
-  (hB : IsClosedDisc B) {p : S}
-    (hAB : A ∩ B = {p}) (hpA : p ∈ discBd A) (hpB : p ∈ discBd B) {W : Set S} (hW : IsOpen W)
-      (hpW : p ∈ W) :
-    ∃ D, IsClosedDisc D ∧ A ∪ B ⊆ D ∧ D ⊆ A ∪ B ∪ W ∧ p ∈ discInt D ∧
-      (discBd A ∪ discBd B) \ W ⊆ discBd D ∧
-      discBd D ⊆ discBd A ∪ discBd B ∪ W := by
+theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A) (hB :
+  IsClosedDisc B) {p : S} (hAB : A ∩ B = {p}) (hpA : p ∈ discBd A) (hpB : p ∈ discBd B)
+  {W : Set S} (hW : IsOpen W) (hpW : p ∈ W) : ∃ D, IsClosedDisc D ∧ A ∪ B ⊆ D ∧ D ⊆ A ∪ B ∪ W ∧ p
+  ∈ discInt D ∧ (discBd A ∪ discBd B) \ W ⊆ discBd D ∧ discBd D ⊆ discBd A ∪ discBd B ∪ W := by
   classical
   have ht2 : T2Space S := hS.2.1
   have hbA := hA.isOArc_discBd
@@ -84,13 +81,11 @@ theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
     rw [hAB] at this
     rw [hAV]
     exact this)
-  have nA : IsGammaNice Γ (discBd A) :=
-    nice_of_cover hbA.isCompact.isClosed hbB.isCompact.isClosed (le_of_eq hΓU)
-      (hΓU ▸ subset_union_left) hinV
-  have nB : IsGammaNice Γ (discBd B) :=
-    nice_of_cover hbB.isCompact.isClosed hbA.isCompact.isClosed
-      (le_of_eq (hΓU.trans (union_comm _ _)))
-      (hΓU ▸ subset_union_right) fun x hx => hinV x ⟨hx.2, hx.1⟩
+  have nA : IsGammaNice Γ (discBd A) := nice_of_cover hbA.isCompact.isClosed
+    hbB.isCompact.isClosed (le_of_eq hΓU) (hΓU ▸ subset_union_left) hinV
+  have nB : IsGammaNice Γ (discBd B) := nice_of_cover hbB.isCompact.isClosed
+    hbA.isCompact.isClosed (le_of_eq (hΓU.trans (union_comm _ _))) (hΓU ▸ subset_union_right) fun
+    x hx => hinV x ⟨hx.2, hx.1⟩
   obtain ⟨wA, hwA, hwAp⟩ := hbA.exists_ne p
   obtain ⟨wB, hwB, hwBp⟩ := hbB.exists_ne p
   have hW' : IsOpen (W \ {wA, wB}) := hW.sdiff (Set.toFinite _).isClosed
@@ -100,11 +95,9 @@ theorem exists_join (hS : IsClosedSurface S) {A B : Set S} (hA : IsClosedDisc A)
   have hwAR : wA ∉ R := fun h => (hRW h).2 (.inl rfl)
   have hwBR : wB ∉ R := fun h => (hRW h).2 (.inr rfl)
   obtain ⟨ℓA, s, t, ΔA, EA, cA, cA', lA, hst, eA, dA, dEA, uA, iA, lcA, lcA', ucA, icA, bΔA, bEA,
-    hbdA, pA, ΔAA, disA⟩ :=
-    exists_disc_sides hS hR hA hpA hwA hwAR nA
+    hbdA, pA, ΔAA, disA⟩ := exists_disc_sides hS hR hA hpA hwA hwAR nA
   obtain ⟨ℓB, s', t', ΔB, EB, cB, cB', lB, hst', eB, dB, dEB, uB, iB, lcB, lcB', ucB, icB, bΔB,
-    bEB, hbdB, pB, ΔBB, disB⟩ :=
-    exists_disc_sides hS hR hB hpB hwB hwBR nB
+    bEB, hbdB, pB, ΔBB, disB⟩ := exists_disc_sides hS hR hB hpB hwB hwBR nB
   have hRc : IsClosed R := hR.disc.isClosed
   have hpi : p ∈ discInt R := hR.mem
   have hpbd : p ∉ discBd R := hpi.2
@@ -387,6 +380,24 @@ theorem Reach.mono {a b : ι → V} {E E' : Set ι} (hE : E ⊆ E') {x y : V}
     obtain ⟨i, hi, h1⟩ := hs
     exact ih.tail ⟨i, hE hi, h1⟩
 
+omit [TopologicalSpace S] in
+/-- A line which misses `Z` and the lines `L j` for `j ∈ J`, and which meets each set `c w` only in
+its ends `p ∈ D₁` and `q ∈ D₂`, also misses every `c w` that is disjoint from `D₁` and `D₂`. -/
+private theorem disjoint_line_obstacles {l Z D₁ D₂ : Set S} {L : ι → Set S} {c : V → Set S}
+    {P : V → Prop} {J : Set ι} {p q : S} (hZ : Disjoint l Z) (hL : ∀ j ∈ J, Disjoint l (L j))
+    (hc : ∀ w, l ∩ c w ⊆ {p, q}) (hp : p ∈ D₁) (hq : q ∈ D₂)
+    (hdisj : ∀ w, ¬ P w → Disjoint (c w) D₁ ∧ Disjoint (c w) D₂) :
+    Disjoint l (Z ∪ (⋃ j ∈ J, L j) ∪ ⋃ w ∈ {w : V | ¬ P w}, c w) := by
+  refine disjoint_left.mpr fun x hx hxZ => ?_
+  rcases hxZ with (h | h) | h
+  · exact disjoint_left.mp hZ hx h
+  · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp h
+    exact disjoint_left.mp (hL j hj) hx hxj
+  · obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp h
+    rcases hc w ⟨hx, hxw⟩ with e | e
+    · exact disjoint_left.mp (hdisj w hw).1 hxw (e ▸ hp)
+    · exact disjoint_left.mp (hdisj w hw).2 hxw (e ▸ hq)
+
 /-- **Discs around a forest.** Let closed discs `c₀ v`, pairwise disjoint, be joined by pairwise
 disjoint lines `L i` from
 the disc of `a i` to the disc of `b i`, along a graph without cycles. Then the discs and lines of
@@ -413,7 +424,7 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
   have := Fintype.ofFinite ι
   have hne : ∀ v, (c₀ v).Nonempty := fun v => by
     obtain ⟨e⟩ := hd v
-    exact ⟨_, (e ⟨0, by simp [ClosedUnitDisc]⟩).2⟩
+    exact ⟨_, (e ⟨0, by simp [ClosedUnitDisc]⟩).property⟩
   suffices H : ∀ E : Finset ι, ∃ c : V → Set S, (∀ v, IsClosedDisc (c v)) ∧ (∀ u v, c u = c v
     → Reach a b (E : Set ι) u v) ∧
       (∀ u v, c u ≠ c v → Disjoint (c u) (c v)) ∧ (∀ i, i ∉ E → p i ∈ discBd (c (a i))
@@ -455,16 +466,9 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
     have hsubZ : Z ⊆ Z' := fun x hx => .inl (.inl hx)
     have hdisj : ∀ w, ¬ Merged w → Disjoint (c w) D₁ ∧ Disjoint (c w) D₂ := fun w h =>
       ⟨h3 _ _ fun e => h (.inl e), h3 _ _ fun e => h (.inr e)⟩
-    have hLZ' : Disjoint (L i) Z' := by
-      refine disjoint_left.mpr fun x hx hxZ => ?_
-      rcases hxZ with (h | h) | h
-      · exact disjoint_left.mp (hLZ i) hx h
-      · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp h
-        exact disjoint_left.mp (hLL i j hj.2.symm) hx hxj
-      · obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp h
-        rcases h5 i hiE w ⟨hx, hxw⟩ with e | e
-        · exact disjoint_left.mp (hdisj w hw).1 hxw (e ▸ GM11.discBd_subset _ (h4 i hiE).1)
-        · exact disjoint_left.mp (hdisj w hw).2 hxw (e ▸ GM11.discBd_subset _ (h4 i hiE).2)
+    have hLZ' : Disjoint (L i) Z' := disjoint_line_obstacles (hLZ i)
+      (fun j hj => hLL i j hj.2.symm) (h5 i hiE) (GM11.discBd_subset _ (h4 i hiE).1)
+      (GM11.discBd_subset _ (h4 i hiE).2) hdisj
     have hLD : L i ∩ (D₁ ∪ D₂) ⊆ {p i, q i} := by
       rintro x ⟨hx, h | h⟩
       · exact h5 i hiE _ ⟨hx, h⟩
@@ -513,6 +517,13 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
       rcases hv with e | e
       · exact disjoint_left.mp (hdisj w hw).1 hxw (e ▸ hxv)
       · exact disjoint_left.mp (hdisj w hw).2 hxw (e ▸ hxv)
+    have hbd' : ∀ v, ∀ x ∈ discBd (c v), x ∈ Z' → x ∈ discBd (c' v) := by
+      intro v x hx hxZ
+      by_cases hv : Merged v
+      · rw [hc1 hv]
+        exact hbin v hv ⟨hx, hxZ⟩
+      · rw [hc2 hv]
+        exact hx
     refine ⟨c', ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro v
       by_cases h : Merged v
@@ -542,17 +553,8 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
       have hj' : j ∉ E := fun h => hj (Finset.mem_insert_of_mem h)
       have hji : j ≠ i := fun h => hj (h ▸ Finset.mem_insert_self _ _)
       obtain ⟨g1, g2⟩ := h4 j hj'
-      constructor
-      · by_cases hv : Merged (a j)
-        · rw [hc1 hv]
-          exact hbin _ hv ⟨g1, hsubL j hj' hji (hL j).left_mem⟩
-        · rw [hc2 hv]
-          exact g1
-      · by_cases hv : Merged (b j)
-        · rw [hc1 hv]
-          exact hbin _ hv ⟨g2, hsubL j hj' hji (hL j).right_mem⟩
-        · rw [hc2 hv]
-          exact g2
+      exact ⟨hbd' _ _ g1 (hsubL j hj' hji (hL j).left_mem),
+        hbd' _ _ g2 (hsubL j hj' hji (hL j).right_mem)⟩
     · intro j hj v x hx
       have hj' : j ∉ E := fun h => hj (Finset.mem_insert_of_mem h)
       have hji : j ≠ i := fun h => hj (h ▸ Finset.mem_insert_self _ _)
@@ -591,13 +593,7 @@ theorem exists_forest_discs [Finite V] [Finite ι] (hS : IsClosedSurface S) {c�
         obtain ⟨w, -, hxw⟩ := hZoff x hx2 (hsubZ hx.2)
         exact h8 w ⟨hxw, hx.2⟩
       · exact h8 v ⟨(hc2 hv) ▸ hx.1, hx.2⟩
-    · intro v x hx
-      have hxv := h9 v hx
-      by_cases hv : Merged v
-      · rw [hc1 hv]
-        exact hbin v hv ⟨hxv, hsubZ hx.2⟩
-      · rw [hc2 hv]
-        exact hxv
+    · exact fun v x hx => hbd' v x (h9 v hx) (hsubZ hx.2)
     · intro v x hx
       by_cases hv : Merged v
       · have hx2 : x ∈ discBd D := (hc1 hv) ▸ hx.1

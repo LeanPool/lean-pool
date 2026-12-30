@@ -155,8 +155,9 @@ theorem desc_quot
     change p ((a d * a d') x) = p x
     rw [← map_mul, h, map_one]
     rfl
-  let b d := ContinuousLinearEquiv.equivOfInverse (f d) (f d⁻¹)
-    (inv _ _ (inv_mul_cancel d)) (inv _ _ (mul_inv_cancel d))
+  let b d := ContinuousLinearEquiv.ofContinuousLinearMap (f d) (f d⁻¹)
+    (ContinuousLinearMap.ext (inv _ _ (mul_inv_cancel d)))
+    (ContinuousLinearMap.ext (inv _ _ (inv_mul_cancel d)))
   refine ⟨b, r, ?_, fun _ => ContinuousLinearEquiv.ext rfl, fun _ => rfl, hf⟩
   ext v
   change p (a 1 (r v)) = v

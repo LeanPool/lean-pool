@@ -42,12 +42,12 @@ def WeakEntryLiftRepAt {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     {C : WeakEntryAllocation R (plan.radius R)} {x : WeakEntryData plan C}
     {g : WeakEntryStages x} (s : WeakEntrySchedule g) (law : BirthLaw) (Cw : ℝ) : Prop :=
-  ∀ (t : ℝ) (a : Vec 2 → ∀ v : CompIn g.Gw.comps, ScalarH v.1.root)
+  ∀ (t : ℝ) (a : Vec 2 → ∀ v : CompIn g.Gw.comps, ScalarH v.val.root)
     (rT : Representation (CompSpace g.Gw.comps)),
     IsRepresentationAt (x.D.eps x.M) (A.Lw + 3) rT → rT.value = compField (g.Gw.mass law) a →
     ∃ rW : Representation (CompSpace (g.stage (x.M + A.Jw)).comps),
       IsRepresentationAt (x.D.eps (x.M + A.Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) (rW.value y) =
+      (∀ y, compReadoutCLM (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) (rW.value y) =
         s.W x.M t (fun v y' => a y' (g.relabel v)) y) ∧
       representedSize B.s 3 (x.D.eps (x.M + A.Jw)) rW ≤
         ENNReal.ofReal Cw * representedSize B.s (A.Lw + 3) (x.D.eps x.M) rT
@@ -85,13 +85,13 @@ theorem weak_readout_bound_of_lift {plan : WeakEntryGluePlan} {B : WeakCoefficie
     {g : WeakEntryStages x} (s : WeakEntrySchedule g) (law : BirthLaw)
     {CB Cw : ℝ} (hCB : 0 ≤ CB) (hCw : 0 ≤ Cw)
     (hbase : ∀ (e : ℝ), 0 < e → e ≤ 1 →
-      ∀ (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.1.root))
+      ∀ (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.val.root))
         (az : CompIn g.Gw.comps → Vec 2 → ℝ), (∀ v, IsClassicalRep (z v) (az v) (A.Lw + 3)) →
       profileNorm e (A.Lw + 3) B.s (compField (g.Gw.mass law) (fun y v => az v y)) ≤
         ENNReal.ofReal (CB * e ^ (-(1 + B.s)) *
           weightedNorm (plan.radius R * e) (g.Gw.mass law) (fun _ => 1) z))
     (hlift : WeakEntryLiftRepAt s law Cw)
-    (t : ℝ) (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.1.root))
+    (t : ℝ) (z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.val.root))
     (az : CompIn g.Gw.comps → Vec 2 → ℝ) (haz : ∀ v, IsClassicalRep (z v) (az v) (A.Lw + 3)) :
     CsNormLe B.s (weakEntryReadoutMap s t az)
       (3 * (Cw * CB) * x.D.eps (x.M + A.Jw) ^ (-(1 + B.s)) *
@@ -137,10 +137,10 @@ theorem weak_readout_bound_of_lift {plan : WeakEntryGluePlan} {B : WeakCoefficie
   have hroot : (g.stage (x.M + A.Jw)).comps = {⟨0, []⟩} := g.construction.2.1.2.1
   have hcs := Finite.Assembly.scalar_rep_readout B.s B.hs₀ hs1 (x.D.eps (x.M + A.Jw)) _ hA0 rW hrW
     (compReadoutCLM (fun v : CompIn (g.stage (x.M + A.Jw)).comps =>
-      weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1))
+      weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1))
     (Finite.Assembly.weak_root_readout_norm x.D A.Nw A.Jw A.η₀ _ hroot) hsizeA
   have hfun : (fun y => compReadoutCLM (fun v : CompIn (g.stage (x.M + A.Jw)).comps =>
-      weakMass x.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1) (rW.value y)) =
+      weakMass x.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1) (rW.value y)) =
       weakEntryReadoutMap s t az := by
     funext y
     rw [hread y]
@@ -224,10 +224,10 @@ variable (P : TorusKernelOperator (h := h) (Γ := Γ) (G := G) a b ρ ν k D)
 order `k + D - 1` (`P.fluxTerm` is the case of the regularized lift of `V`). -/
 def fluxTermOf (t : ℝ) (ht : t ∈ Set.Icc a b) (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D))
     (Y : TorusHk (k + D - 1) (G i j α)) : TorusHk k (PiLp 2 (fun _ : Fin 2 => h i)) :=
-  torusKernelFluxTerm (m := d.1 - 2) (r := d.1 - 1)
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+  torusKernelFluxTerm (m := d.val - 2) (r := d.val - 1)
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht) (P.hB_per i j α d t ht)
-    (truncateTorusHk (by have := Finset.mem_Icc.1 d.2; omega) Y)
+    (truncateTorusHk (by have := Finset.mem_Icc.1 d.property; omega) Y)
 
 /-- **The flux of the difference between a family of lifts `y` and the regularized lift of `w`**,
 as a carrier of order `k`: `∑_{j, α, d} B_{α,d} ∇^{d-1} (y_{jα} - S C w_j)`. The time is clamped to
@@ -260,8 +260,8 @@ operator of the paired system, with the bijection of the identities chosen once)
 def weakPairedOp (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK plan)
     {x : WeakEntryData plan C} (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw) (hm : law.rootMass = g.rootM) :
-    TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.1.root)
-      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (s.tq (x.M + 1)) (x.a + A.T₀)
+    TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.val.root)
+      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (s.tq (x.M + 1)) (x.a + A.T₀)
       (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) R.Kw x.Dm :=
   weakPairedOperator hcommon hok g law hm
     (Classical.choose (weakEncoding_physCoeff g.encoding))
@@ -273,9 +273,9 @@ def weakPairedOp (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK
 def weakPairedForcing (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPairedPlanOK plan)
     {x : WeakEntryData plan C} (g : WeakEntryStages x) (s : WeakEntrySchedule g)
     (law : BirthLaw) (hm : law.rootMass = g.rootM)
-    (Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)) :
-    ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) :=
+    (Uw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)) :
+    ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) :=
   (weakPairedOp hcommon hok g s law hm).liftForcing Uk Uw
 
 end Operator
@@ -300,15 +300,15 @@ def WeakEntryPairedForcingStatement (plan : WeakEntryGluePlan) : Prop :=
     (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
     IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
   ∀ (r : WeakEntryReduced s θ)
-    (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)),
+    (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)),
     g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel 0 R.nW) (fun _ => isoPairedKernel 0 R.nW)
       A.φ₀ A.hφ₀ (x.D.κ x.M) (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀)
       (fun v => rerootFamily g.relabel (r.Ur x.M) v (s.tq (x.M + 1))) (fun _ _ => 0)
       (fun _ _ => 0) (rerootFamily g.relabel (r.Ur x.M)) (rerootFamily g.relabel (r.Urw x.M))
       Uk →
-  ∀ (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root))
-    (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
-    (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)),
+  ∀ (V : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root))
+    (Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
+    (Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)),
     g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
       (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ (x.D.κ x.M)
       (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀)
@@ -338,15 +338,16 @@ def WeakEntryPairedForcingCostPlanOK (plan : WeakEntryGluePlan) : Prop :=
 /-- **The truncation of the family `Uhi M` of (H) to the order `K_w + m`.** -/
 def weakHighFamily {x : WeakEntryData plan C} (g : WeakEntryStages x) (m : ℕ)
     (Uhi : Providers.WeakGen.Reduction.WeakReductionFamily g m x.M) :
-    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.1.root) :=
-  fun v t => truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.1) (Uhi v t)
+    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m) (ScalarH v.val.root) :=
+  fun v t => truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.val)
+    (Uhi v t)
 
 /-- **The truncation of the gradient lifts `Whi M` of (H) to the order `K_w + m + 1`.** -/
 def weakHighLift {x : WeakEntryData plan C} (g : WeakEntryStages x) (m : ℕ)
     (Whi : Providers.WeakGen.Reduction.WeakReductionLift g m x.M) :
-    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m + 1) (ScalarH v.1.root) :=
+    ∀ v : CompIn (g.stage x.M).comps, ℝ → TorusHk (R.Kw + m + 1) (ScalarH v.val.root) :=
   fun v t => truncateTorusHk
-    (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.1)) (Whi v t)
+    (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw R m v.val)) (Whi v t)
 
 /-- **Moment cancellation, the cost of the forcing.** Under the plan conditions, for all
 `R`, `C` there is `C_mom ≥ 0`, before the data, such that for every solution `U` (a reduction `r`
@@ -370,7 +371,7 @@ def WeakEntryPairedForcingCostStatement (plan : WeakEntryGluePlan) : Prop :=
       (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (x.D.Φ (x.M + A.Jw))) (x.D.κ x.M) x.a (x.a + A.T₀) f θ →
     ∀ (r : WeakEntryReduced s θ)
-      (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)),
+      (Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)),
       g.Gw.IsRegSolution x.P (fun _ => isoPairedKernel 0 R.nW) (fun _ => isoPairedKernel 0 R.nW)
         A.φ₀ A.hφ₀ (x.D.κ x.M) (streamVel (x.D.Φ x.M)) R.Kw (s.tq (x.M + 1)) (x.a + A.T₀)
         (fun v => rerootFamily g.relabel (r.Ur x.M) v (s.tq (x.M + 1))) (fun _ _ => 0)
@@ -380,12 +381,12 @@ def WeakEntryPairedForcingCostStatement (plan : WeakEntryGluePlan) : Prop :=
       (Whi : ∀ i, Providers.WeakGen.Reduction.WeakReductionLift g (A.Jw * A.Nw + R.L) i),
       (∀ v : CompIn (g.stage x.M).comps, ∀ t ∈ Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀),
         truncateTorusHk (Providers.WeakGen.Reduction.weakReductionReserve_kw_le R
-          (A.Jw * A.Nw + R.L) v.1) (Uhi x.M v t) = r.Ur x.M v t) →
+          (A.Jw * A.Nw + R.L) v.val) (Uhi x.M v t) = r.Ur x.M v t) →
       (∀ v : CompIn (g.stage x.M).comps,
         ∀ᵐ t ∂(volume.restrict (Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀))),
           truncateTorusHk (Nat.succ_le_succ (Providers.WeakGen.Reduction.weakReductionReserve_kw_le
             R
-            (A.Jw * A.Nw + R.L) v.1)) (Whi x.M v t) = r.Urw x.M v t) →
+            (A.Jw * A.Nw + R.L) v.val)) (Whi x.M v t) = r.Urw x.M v t) →
       ∫⁻ t in Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀),
           ENNReal.ofReal (massNormSq (x.D.termRStar (plan.radius R) x.M) (g.Gw.mass law)
             (fun v => (weakPairedForcing hcommon hok g s law hm
@@ -393,7 +394,7 @@ def WeakEntryPairedForcingCostStatement (plan : WeakEntryGluePlan) : Prop :=
         ENNReal.ofReal (Cmom * x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) *
           x.D.κ x.M) *
           strongEnergy (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-            (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1) (s.tq (x.M + 1)) (x.a + A.T₀)
+            (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.val) (s.tq (x.M + 1)) (x.a + A.T₀)
             (weakHighFamily g (A.Jw * A.Nw + R.L) (Uhi x.M))
             (weakHighLift g (A.Jw * A.Nw + R.L) (Whi x.M)) ^ 2
 

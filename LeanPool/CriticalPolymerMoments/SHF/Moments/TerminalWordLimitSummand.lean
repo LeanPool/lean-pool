@@ -42,7 +42,7 @@ theorem wordConsScaledSummand_eq {h : ℕ} (N : ℕ) (β : ℝ) (α : CollisionP
       (N : ℝ) ^ 2 * ((N : ℝ) / 4) ^ (2 * (h - 1)) *
         (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
           wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) := by
-  have hh : 1 ≤ h := by have ha := α.2; omega
+  have hh : 1 ≤ h := by have ha := α.property; omega
   have hpow : ((N : ℝ) / 4) ^ h =
       ((N : ℝ) / 4) ^ (h - 1) * ((N : ℝ) / 4) := by
     have he : h = (h - 1) + 1 := by omega
@@ -72,8 +72,8 @@ theorem tendsto_wordConsScaledSummand_moving (ϑ : ℝ) {h : ℕ} (α : Collisio
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
     (hu : ∀ i, Tendsto (fun N => latticeRepresentative N (uN N i)) atTop (𝓝 (u i)))
     (hv : ∀ i, Tendsto (fun N => latticeRepresentative N (vN N i)) atTop (𝓝 (v i)))
-    (huPair : ∀ᶠ N : ℕ in atTop, uN N α.1.1 = uN N α.1.2)
-    (hvPair : ∀ᶠ N : ℕ in atTop, vN N α.1.1 = vN N α.1.2)
+    (huPair : ∀ᶠ N : ℕ in atTop, uN N α.val.1 = uN N α.val.2)
+    (hvPair : ∀ᶠ N : ℕ in atTop, vN N α.val.1 = vN N α.val.2)
     (hentryPhase : ∀ i, ∀ᶠ N : ℕ in atTop,
       Even ((uN N i - xN N i) 0 + (uN N i - xN N i) 1 + (sN N : ℤ)))
     (hrunPhase : ∀ i, ∀ᶠ N : ℕ in atTop,
@@ -87,8 +87,8 @@ theorem tendsto_wordConsScaledSummand_moving (ϑ : ℝ) {h : ℕ} (α : Collisio
       (nN N) (sN N) (rN N) (xN N) (uN N) (vN N) Ψ) atTop
       (𝓝 (freeKernel h s x u *
         collisionKernel α (ϑ - Real.eulerMascheroniConstant) r
-          (u α.1.1, fun i : Spectator α => u i.1)
-          (v α.1.1, fun i : Spectator α => v i.1) *
+          (u α.val.1, fun i : Spectator α => u i.val)
+          (v α.val.1, fun i : Spectator α => v i.val) *
         (∫ y : Configuration h, Ψ y *
           (diagramKernel (ϑ - Real.eulerMascheroniConstant) w q v y).toReal))) := by
   exact ((tendsto_scaled_wordEntrance_moving hs sN hsN xN uN x u hx hu hentryPhase).mul

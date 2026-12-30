@@ -49,7 +49,7 @@ theorem norm_apply_le_sqrt_two_mul {H F : Type*} [NormedAddCommGroup H] [InnerPr
     let q := f - P f
     have hP : P f ∈ U := by
       change (U.orthogonalProjectionOnto f : H) ∈ U
-      exact (U.orthogonalProjectionOnto f).2
+      exact (U.orthogonalProjectionOnto f).property
     have hq : q ∈ Uᗮ := by
       dsimp [q, P]
       exact U.sub_starProjection_mem_orthogonal f
@@ -381,13 +381,9 @@ theorem integral_inner_mul_affineOrthPart (μ : Measure (EuclideanSpace ℝ (Fin
                       ring
                 _ = _ := by
                   rw [hμcov u (EuclideanSpace.basisFun (Fin n) ℝ j)]
-    have hgj :
-        ∀ j : Fin n,
-          Integrable
-            (fun x : EuclideanSpace ℝ (Fin n) =>
-              ⟪EuclideanSpace.basisFun (Fin n) ℝ j, x⟫ * g x) μ := by
-      intro j
-      exact (hbasis j).integrable_mul hg
+    have hgj (j : Fin n) :
+        Integrable (fun x ↦ ⟪EuclideanSpace.basisFun (Fin n) ℝ j, x⟫ * g x) μ :=
+      (hbasis j).integrable_mul hg
     have hfinal :
         ∫ x, ⟪u, x⟫ * g x ∂μ =
           ∑ j,

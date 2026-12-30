@@ -5,7 +5,7 @@ Authors: Lasse Rempe
 -/
 module
 
-public import TauCeti.Analysis.Complex.Conformal.NormalFamilies
+public import TauCeti.Analysis.Complex.HolomorphicFunctions.NormalFamilies
 public import Mathlib.Analysis.Complex.BorelCaratheodory
 
 /-! # Imaginary Bounds -/

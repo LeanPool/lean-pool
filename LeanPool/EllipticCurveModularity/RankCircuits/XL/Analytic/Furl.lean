@@ -95,13 +95,13 @@ lemma furl_one (w : V p) : furl 1 w = w := by
   obtain ⟨_,_,k,_,r,_⟩ := at_cover w
   have h := r.furl 1
   rw [one_smul] at h
-  exact h.unique r (pow_ne_zero k p.2.ne_zero)
+  exact h.unique r (pow_ne_zero k p.property.ne_zero)
 
 lemma furl_mul (a b : CX) (w : V p) : furl (a*b) w = furl a (furl b w) := by
   obtain ⟨_,_,k,_,r,_⟩ := at_cover w
   have h := r.furl (a*b)
   rw [mul_smul] at h
-  exact h.unique ((r.furl b).furl a) (pow_ne_zero k p.2.ne_zero)
+  exact h.unique ((r.furl b).furl a) (pow_ne_zero k p.property.ne_zero)
 
 lemma respects_of_ker (p : Primes)
     (ker : ∀ a, cxCV a = 1 → ∀ w : V p, furl a w = w) :

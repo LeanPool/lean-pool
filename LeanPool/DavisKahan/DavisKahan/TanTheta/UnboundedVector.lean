@@ -117,6 +117,49 @@ theorem norm_starProjection_symmetricPMap_le_of_mem_orthogonal
       lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
     nlinarith [hsq, hzpos]
 
+private theorem tangent_bound_of_squared_norms {δ ρ q pz pw pv normX : ℝ}
+    (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ) (hq : 0 < q) (hpz : 0 ≤ pz) (hpv : 0 ≤ pv)
+    (hk : δ * pz ≤ ρ * pw) (hCS : q ^ 2 ≤ normX * pz)
+    (hpyZu : pz ^ 2 + pw ^ 2 = q ^ 2) (hpyVx : pv ^ 2 + q ^ 2 = normX ^ 2) :
+    δ * q ≤ ρ * pv := by
+  have hfin : (δ * q) ^ 2 ≤ (ρ * pv) ^ 2 := by
+    have hAineq : (δ * pz) ^ 2 ≤ (ρ * pw) ^ 2 :=
+      pow_le_pow_left₀ (mul_nonneg hδ hpz) hk 2
+    have hBineq : (q ^ 2) ^ 2 ≤ (normX * pz) ^ 2 :=
+      pow_le_pow_left₀ (sq_nonneg _) hCS 2
+    have hCineq : δ ^ 2 * (q ^ 2) ^ 2 ≤
+        ρ ^ 2 * pv ^ 2 * (q ^ 2) := by
+      calc
+        δ ^ 2 * (q ^ 2) ^ 2 ≤ δ ^ 2 * (normX * pz) ^ 2 :=
+          mul_le_mul_of_nonneg_left hBineq (sq_nonneg δ)
+        _ = normX ^ 2 * (δ * pz) ^ 2 := by ring
+        _ ≤ normX ^ 2 * (ρ * pw) ^ 2 :=
+          mul_le_mul_of_nonneg_left hAineq (sq_nonneg _)
+        _ = ρ ^ 2 * normX ^ 2 * pw ^ 2 := by ring
+        _ = ρ ^ 2 * normX ^ 2 * q ^ 2 -
+            ρ ^ 2 * (normX ^ 2 * pz ^ 2) := by
+          rw [show pw ^ 2 = q ^ 2 - pz ^ 2 by linarith [hpyZu]]
+          ring
+        _ ≤ ρ ^ 2 * normX ^ 2 * q ^ 2 -
+            ρ ^ 2 * (q ^ 2) ^ 2 := by
+          have h5 : ρ ^ 2 * (q ^ 2) ^ 2 ≤
+              ρ ^ 2 * (normX * pz) ^ 2 :=
+            mul_le_mul_of_nonneg_left hBineq (sq_nonneg ρ)
+          have h6 : ρ ^ 2 * (normX * pz) ^ 2 =
+              ρ ^ 2 * (normX ^ 2 * pz ^ 2) := by ring
+          linarith
+        _ = ρ ^ 2 * (normX ^ 2 - q ^ 2) * q ^ 2 := by ring
+        _ = ρ ^ 2 * pv ^ 2 * q ^ 2 := by
+          rw [show normX ^ 2 - q ^ 2 = pv ^ 2 by linarith [hpyVx]]
+    have hq2 : 0 < q ^ 2 := pow_pos hq 2
+    rw [mul_pow, mul_pow]
+    apply le_of_mul_le_mul_right _ hq2
+    calc
+      δ ^ 2 * q ^ 2 * q ^ 2 = δ ^ 2 * (q ^ 2) ^ 2 := by ring
+      _ ≤ ρ ^ 2 * pv ^ 2 * q ^ 2 := hCineq
+  have hsqrt := Real.sqrt_le_sqrt hfin
+  rwa [Real.sqrt_sq (mul_nonneg hδ hq.le), Real.sqrt_sq (mul_nonneg hρ hpv)] at hsqrt
+
 omit [CompleteSpace H] in
 /-- The domain-aware, per-vector Davis--Kahan tangent theorem.
 
@@ -303,44 +346,8 @@ theorem tanTheta_unbounded_vector_of_centered_bounds
     set pw : ℝ := ‖(x - V.starProjection x) -
       Z.starProjection (x - V.starProjection x)‖ with hpwdef
     set pv : ℝ := ‖V.starProjection x‖ with hpvdef
-    have hfin : (δ * q) ^ 2 ≤ (ρ * pv) ^ 2 := by
-      have hAineq : (δ * pz) ^ 2 ≤ (ρ * pw) ^ 2 :=
-        pow_le_pow_left₀ (mul_nonneg hδ.le (norm_nonneg _)) hk 2
-      have hBineq : (q ^ 2) ^ 2 ≤ (‖x‖ * pz) ^ 2 :=
-        pow_le_pow_left₀ (sq_nonneg _) hCS 2
-      have hCineq : δ ^ 2 * (q ^ 2) ^ 2 ≤
-          ρ ^ 2 * pv ^ 2 * (q ^ 2) := by
-        calc
-          δ ^ 2 * (q ^ 2) ^ 2 ≤ δ ^ 2 * (‖x‖ * pz) ^ 2 :=
-            mul_le_mul_of_nonneg_left hBineq (sq_nonneg δ)
-          _ = ‖x‖ ^ 2 * (δ * pz) ^ 2 := by ring
-          _ ≤ ‖x‖ ^ 2 * (ρ * pw) ^ 2 :=
-            mul_le_mul_of_nonneg_left hAineq (sq_nonneg _)
-          _ = ρ ^ 2 * ‖x‖ ^ 2 * pw ^ 2 := by ring
-          _ = ρ ^ 2 * ‖x‖ ^ 2 * q ^ 2 -
-              ρ ^ 2 * (‖x‖ ^ 2 * pz ^ 2) := by
-            rw [show pw ^ 2 = q ^ 2 - pz ^ 2 by linarith [hpyZu]]
-            ring
-          _ ≤ ρ ^ 2 * ‖x‖ ^ 2 * q ^ 2 -
-              ρ ^ 2 * (q ^ 2) ^ 2 := by
-            have h5 : ρ ^ 2 * (q ^ 2) ^ 2 ≤
-                ρ ^ 2 * (‖x‖ * pz) ^ 2 :=
-              mul_le_mul_of_nonneg_left hBineq (sq_nonneg ρ)
-            have h6 : ρ ^ 2 * (‖x‖ * pz) ^ 2 =
-                ρ ^ 2 * (‖x‖ ^ 2 * pz ^ 2) := by ring
-            linarith
-          _ = ρ ^ 2 * (‖x‖ ^ 2 - q ^ 2) * q ^ 2 := by ring
-          _ = ρ ^ 2 * pv ^ 2 * q ^ 2 := by
-            rw [show ‖x‖ ^ 2 - q ^ 2 = pv ^ 2 by linarith [hpyVx]]
-      have hq2 : (0 : ℝ) < q ^ 2 := by positivity
-      rw [mul_pow, mul_pow]
-      apply le_of_mul_le_mul_right _ hq2
-      calc
-        δ ^ 2 * q ^ 2 * q ^ 2 = δ ^ 2 * (q ^ 2) ^ 2 := by ring
-        _ ≤ ρ ^ 2 * pv ^ 2 * q ^ 2 := hCineq
-    have hsqrt := Real.sqrt_le_sqrt hfin
-    rwa [Real.sqrt_sq (mul_nonneg hδ.le (norm_nonneg _)),
-      Real.sqrt_sq (mul_nonneg hρ0 (norm_nonneg _))] at hsqrt
+    exact tangent_bound_of_squared_norms hδ.le hρ0 hq (norm_nonneg _) (norm_nonneg _)
+      hk hCS hpyZu hpyVx
 
 /-- Every vector in the canonical interval spectral range lies in the domain of
 the unbounded self-adjoint operator. -/

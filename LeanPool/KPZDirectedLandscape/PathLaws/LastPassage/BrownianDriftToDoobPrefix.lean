@@ -256,34 +256,35 @@ and `integrable_brownianChamberPathsKernel_centered_envelope`. -/
 theorem equispaced_drift_terminal_integrable_majorant {n : ℕ}
     (T : ℝ≥0) (hT : (0 : ℝ) < T) (x : BrownianChamber n) :
     ∃ M : (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) → ℝ,
-      Integrable M (brownianChamberPathsKernel n T x.1) ∧
+      Integrable M (brownianChamberPathsKernel n T x.val) ∧
       (∀ p, 0 ≤ M p) ∧
       ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ p ∈ brownianChamberSurvival T,
-        Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
+        Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.val i) -
           (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
         ((∏ j, ∏ i ∈ Finset.Iio j,
           (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i)))) /
-          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.1 j - x.1 i))))) ≤ M p := by
+          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.val j - x.val i))))) ≤ M p := by
   classical
-  let C : ℝ := (∏ i : Fin n, (1 + |x.1 i|) ^ (2 * n)) /
-    ((Matrix.vandermonde x.1).det / 2)
+  let C : ℝ := (∏ i : Fin n, (1 + |x.val i|) ^ (2 * n)) /
+    ((Matrix.vandermonde x.val).det / 2)
   let M : (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) → ℝ := fun p => C * ∏ i : Fin n,
-    (Real.exp ((n : ℝ) * |brownianChamberEndpoint T p i - x.1 i|) *
-      (1 + |brownianChamberEndpoint T p i - x.1 i|) ^ (2 * n))
+    (Real.exp ((n : ℝ) * |brownianChamberEndpoint T p i - x.val i|) *
+      (1 + |brownianChamberEndpoint T p i - x.val i|) ^ (2 * n))
   have hC : 0 ≤ C := by
     dsimp [C]
-    have hx := vandermonde_det_pos_of_strictMono x.1 x.2
+    have hx := vandermonde_det_pos_of_strictMono x.val x.property
     positivity
   -- Integrability follows from the centered terminal Gaussian envelope.
-  refine ⟨M, (integrable_brownianChamberPathsKernel_centered_envelope T hT x.1 n (2 * n)).const_mul
+  refine ⟨M, (integrable_brownianChamberPathsKernel_centered_envelope T hT x.val n (2 *
+      n)).const_mul
     C, ?_, ?_⟩
   · intro p
     apply mul_nonneg hC
     exact Finset.prod_nonneg (fun i hi => by positivity)
   -- A surviving path has a strictly ordered terminal vector.
-  filter_upwards [eventually_equispaced_drift_terminal_weight_le T x.2] with r hr
+  filter_upwards [eventually_equispaced_drift_terminal_weight_le T x.property] with r hr
   intro p hp
-  have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.2, le_rfl⟩
+  have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.val_nonneg, le_rfl⟩
   have hb := hr (brownianChamberEndpoint T p) hy
   convert hb using 1
   dsimp [M, C]
@@ -297,28 +298,28 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     (f : (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) → ℝ) :
     let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
     let S := {w : Fin n → C(ℝ≥0, ℝ) |
-      ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+      ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
     let Q := (ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
-      (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)
+      (fun w i => brownianChamberPath T (x.val i) (w i) +
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩)
     Integrable f Q → Integrable f Q ∧
     IntegrableOn (fun p => f p * (Real.exp (∑ i : Fin n,
-      (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
+      (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.val i) -
         (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
       ((∏ j, ∏ i ∈ Finset.Iio j,
         (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i)))) /
-        (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.1 j - x.1 i)))))))
-      (brownianChamberSurvival T) (brownianChamberPathsKernel n T x.1) ∧
+        (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.val j - x.val i)))))))
+      (brownianChamberSurvival T) (brownianChamberPathsKernel n T x.val) ∧
     (∫ p, f p ∂((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
-      (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩))) =
+      (fun w i => brownianChamberPath T (x.val i) (w i) +
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩))) =
     ∫ p in brownianChamberSurvival T,
-      f p * (Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
+      f p * (Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.val i) -
         (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
         ((∏ j, ∏ i ∈ Finset.Iio j,
           (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i)))) /
-          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.1 j - x.1 i))))))
-      ∂(brownianChamberPathsKernel n T x.1) := by
+          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.val j - x.val i))))))
+      ∂(brownianChamberPathsKernel n T x.val) := by
   classical
   intro ξ S Q hf
   have hf' := hf
@@ -327,7 +328,7 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     withDensity_indicator (show MeasurableSet (brownianChamberSurvival (n := n) T) from
       measurableSet_ordered_paths)] at hf'
   let U := brownianChamberEndpoint (n := n) T
-  let A := fun p => Real.exp (∑ i : Fin n, (r * (i : ℝ) * (U p i - x.1 i) -
+  let A := fun p => Real.exp (∑ i : Fin n, (r * (i : ℝ) * (U p i - x.val i) -
     (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2))
   let G := fun y : Fin n → ℝ => ∏ j, ∏ i ∈ Finset.Iio j,
     (1 - Real.exp (-r * (y j - y i)))
@@ -346,23 +347,23 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     intro i hi
     exact measurable_const.sub (Real.continuous_exp.measurable.comp
       (((measurable_pi_apply j).sub (measurable_pi_apply i)).const_mul _))
-  have hden : ENNReal.ofReal (G x.1) ≠ 0 :=
-    ne_of_gt (ENNReal.ofReal_pos.mpr (equispaced_drift_product_pos x.2 hr))
+  have hden : ENNReal.ofReal (G x.val) ≠ 0 :=
+    ne_of_gt (ENNReal.ofReal_pos.mpr (equispaced_drift_product_pos x.property hr))
   have hd : Measurable (fun p => ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) /
-      ENNReal.ofReal (G x.1)) := (hA.ennreal_ofReal.mul ((hG.comp hU).ennreal_ofReal)).div_const _
-  have htop : ∀ᵐ p ∂((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival T)),
-      ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) / ENNReal.ofReal (G x.1) < ⊤ :=
+      ENNReal.ofReal (G x.val)) := (hA.ennreal_ofReal.mul ((hG.comp hU).ennreal_ofReal)).div_const _
+  have htop : ∀ᵐ p ∂((brownianChamberPathsKernel n T x.val).restrict (brownianChamberSurvival T)),
+      ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) / ENNReal.ofReal (G x.val) < ⊤ :=
     Filter.Eventually.of_forall (fun _ => ENNReal.div_lt_top
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top) hden)
   have hpoint : (fun p => (ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) /
-      ENNReal.ofReal (G x.1)).toReal • f p) =ᵐ[(brownianChamberPathsKernel n T x.1).restrict
+      ENNReal.ofReal (G x.val)).toReal • f p) =ᵐ[(brownianChamberPathsKernel n T x.val).restrict
         (brownianChamberSurvival T)]
-      (fun p => f p * (A p * (G (U p) / G x.1))) := by
+      (fun p => f p * (A p * (G (U p) / G x.val))) := by
     filter_upwards [ae_restrict_mem (show MeasurableSet (brownianChamberSurvival (n := n) T)
       from measurableSet_ordered_paths)] with p hp
-    have hy : StrictMono (U p) := hp ⟨T, T.2, le_rfl⟩
+    have hy : StrictMono (U p) := hp ⟨T, T.val_nonneg, le_rfl⟩
     have hgap : 0 ≤ G (U p) := (equispaced_drift_product_pos hy hr).le
-    have hgapx : 0 ≤ G x.1 := (equispaced_drift_product_pos x.2 hr).le
+    have hgapx : 0 ≤ G x.val := (equispaced_drift_product_pos x.property hr).le
     rw [ENNReal.toReal_div, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_pos _).le,
       ENNReal.toReal_ofReal hgap, ENNReal.toReal_ofReal hgapx, smul_eq_mul]
     dsimp [A, G, U]
@@ -373,9 +374,9 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
   · rw [equispaced_drift_conditioned_prefix_density T hT x r hr,
       withDensity_indicator (show MeasurableSet (brownianChamberSurvival (n := n) T) from
         measurableSet_ordered_paths)]
-    change (∫ p, f p ∂((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival
+    change (∫ p, f p ∂((brownianChamberPathsKernel n T x.val).restrict (brownianChamberSurvival
       T)).withDensity
-      (fun p => ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) / ENNReal.ofReal (G x.1))) = _
+      (fun p => ENNReal.ofReal (A p) * ENNReal.ofReal (G (U p)) / ENNReal.ofReal (G x.val))) = _
     rw [integral_withDensity_eq_integral_toReal_smul hd htop]
     exact integral_congr_ae hpoint
 
@@ -386,37 +387,38 @@ theorem brownianChamberDoobPathLaw_test {n : ℕ} (T : ℝ≥0)
     Integrable f (brownianChamberDoobPathLaw T x) →
     Integrable f (brownianChamberDoobPathLaw T x) ∧
     IntegrableOn (fun p => f p * ((Matrix.vandermonde (brownianChamberEndpoint T p)).det /
-      (Matrix.vandermonde x.1).det)) (brownianChamberSurvival T)
-      (brownianChamberPathsKernel n T x.1) ∧
+      (Matrix.vandermonde x.val).det)) (brownianChamberSurvival T)
+      (brownianChamberPathsKernel n T x.val) ∧
     (∫ p, f p ∂brownianChamberDoobPathLaw T x) =
       ∫ p in brownianChamberSurvival T, f p *
         ((Matrix.vandermonde (brownianChamberEndpoint T p)).det /
-          (Matrix.vandermonde x.1).det) ∂(brownianChamberPathsKernel n T x.1) := by
+          (Matrix.vandermonde x.val).det) ∂(brownianChamberPathsKernel n T x.val) := by
   classical
   intro hf
   have hU : Measurable (brownianChamberEndpoint (n := n) T) :=
     Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hV : Measurable (fun (p : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) => (Matrix.vandermonde
     (brownianChamberEndpoint T p)).det /
-      (Matrix.vandermonde x.1).det) := by
+      (Matrix.vandermonde x.val).det) := by
     apply Measurable.div_const
     simp only [Matrix.det_vandermonde]
     exact Finset.measurable_prod _ (fun i hi => Finset.measurable_prod _ (fun j hj =>
       ((measurable_pi_apply j).comp hU).sub ((measurable_pi_apply i).comp hU)))
   have hpoint : (fun p => (ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T p)).det /
-      (Matrix.vandermonde x.1).det)).toReal • f p) =ᵐ[(brownianChamberPathsKernel n T x.1).restrict
+      (Matrix.vandermonde x.val).det)).toReal • f p) =ᵐ[(brownianChamberPathsKernel n T
+          x.val).restrict
         (brownianChamberSurvival T)]
       (fun p => f p * ((Matrix.vandermonde (brownianChamberEndpoint T p)).det / (Matrix.vandermonde
-        x.1).det)) := by
+        x.val).det)) := by
     filter_upwards [ae_restrict_mem (show MeasurableSet (brownianChamberSurvival (n := n) T)
       from measurableSet_ordered_paths)] with p hp
-    have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.2, le_rfl⟩
+    have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.val_nonneg, le_rfl⟩
     rw [ENNReal.toReal_ofReal (div_nonneg (vandermonde_det_pos_of_strictMono _ hy).le
-      (vandermonde_det_pos_of_strictMono _ x.2).le), smul_eq_mul, mul_comm]
+      (vandermonde_det_pos_of_strictMono _ x.property).le), smul_eq_mul, mul_comm]
   -- The finite Doob density transfers both integrability and the integral.
-  have ht : ∀ᵐ p ∂((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival T)),
+  have ht : ∀ᵐ p ∂((brownianChamberPathsKernel n T x.val).restrict (brownianChamberSurvival T)),
       ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T p)).det / (Matrix.vandermonde
-        x.1).det) < ⊤ :=
+        x.val).det) < ⊤ :=
     Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)
   refine ⟨hf, ?_, ?_⟩
   · rw [brownianChamberDoobPathLaw] at hf
@@ -434,39 +436,40 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     (∀ r : ℝ, 0 < r →
       let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
       let S := {w : Fin n → C(ℝ≥0, ℝ) |
-        ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+        ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
       Integrable f ((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
-        (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩))) ∧
+        (fun w i => brownianChamberPath T (x.val i) (w i) +
+          ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩))) ∧
     Integrable f (brownianChamberDoobPathLaw T x) ∧
     Tendsto (fun r : ℝ =>
       let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
       let S := {w : Fin n → C(ℝ≥0, ℝ) |
-        ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+        ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
       ∫ p, f p ∂((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
-        (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)))
+        (fun w i => brownianChamberPath T (x.val i) (w i) +
+          ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩)))
       (𝓝[>] 0) (𝓝 (∫ p, f p ∂brownianChamberDoobPathLaw T x)) := by
   -- The conditioned law and the Doob law are probability measures.
   have hi (r : ℝ) (hr : 0 < r) :
       let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
       let S := {w : Fin n → C(ℝ≥0, ℝ) |
-        ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+        ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
       Integrable f ((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map
-        (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)) := by
+        (fun w i => brownianChamberPath T (x.val i) (w i) +
+          ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩)) := by
     let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
     let S := {w : Fin n → C(ℝ≥0, ℝ) |
-      ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
-    have hp := cond_isProbabilityMeasure (equispaced_drift_survival_mass_ne_zero x.1 x.2 r hr)
-    have hm := measurable_drift_prefix T x.1 ξ
+      ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
+    have hp := cond_isProbabilityMeasure (equispaced_drift_survival_mass_ne_zero x.val x.property r
+        hr)
+    have hm := measurable_drift_prefix T x.val ξ
     let : IsProbabilityMeasure (ProbabilityTheory.cond (DL.brownianRowLaw n) S) := hp
     let : IsProbabilityMeasure ((ProbabilityTheory.cond (DL.brownianRowLaw n) S).map _) :=
       (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).2 hp
     exact BoundedContinuousFunction.integrable (μ := (ProbabilityTheory.cond (DL.brownianRowLaw n)
       S).map
-      (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩)) f
+      (fun w i => brownianChamberPath T (x.val i) (w i) +
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩)) f
   have hd : Integrable f (brownianChamberDoobPathLaw T x) := by
     let : IsProbabilityMeasure (brownianChamberDoobPathLaw T x) :=
       ⟨brownianChamberDoobPathLaw_mass T x⟩
@@ -490,27 +493,27 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
     -- Dominate the terminal weights on surviving paths and pass to the limit.
     have hw :
       Tendsto (fun r : ℝ => ∫ p in brownianChamberSurvival T,
-        f p * (Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
+        f p * (Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.val i) -
           (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
           ((∏ j, ∏ i ∈ Finset.Iio j,
             (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i)))) /
-            (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.1 j - x.1 i))))))
-        ∂(brownianChamberPathsKernel n T x.1))
+            (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.val j - x.val i))))))
+        ∂(brownianChamberPathsKernel n T x.val))
         (𝓝[>] 0)
         (𝓝 (∫ p in brownianChamberSurvival T, f p *
           ((Matrix.vandermonde (brownianChamberEndpoint T p)).det /
-            (Matrix.vandermonde x.1).det) ∂(brownianChamberPathsKernel n T x.1))) := by
+            (Matrix.vandermonde x.val).det) ∂(brownianChamberPathsKernel n T x.val))) := by
       classical
-      let K := brownianChamberPathsKernel n T x.1
+      let K := brownianChamberPathsKernel n T x.val
       let H := brownianChamberSurvival (n := n) T
       let F := fun (r : ℝ) (p : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) =>
-        Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.1 i) -
+        Real.exp (∑ i : Fin n, (r * (i : ℝ) * (brownianChamberEndpoint T p i - x.val i) -
           (r * (i : ℝ)) ^ 2 * (T : ℝ) / 2)) *
         ((∏ j, ∏ i ∈ Finset.Iio j,
           (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i)))) /
-          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.1 j - x.1 i)))))
+          (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (x.val j - x.val i)))))
       let L := fun p : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) =>
-        (Matrix.vandermonde (brownianChamberEndpoint T p)).det / (Matrix.vandermonde x.1).det
+        (Matrix.vandermonde (brownianChamberEndpoint T p)).det / (Matrix.vandermonde x.val).det
       obtain ⟨M, hMI, _, hMb⟩ := equispaced_drift_terminal_integrable_majorant T hT x
       have he : Measurable (brownianChamberEndpoint (n := n) T) :=
         Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
@@ -536,16 +539,16 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
       · filter_upwards [self_mem_nhdsWithin, hMb] with r hr hbr
         filter_upwards [ae_restrict_mem (show MeasurableSet H from measurableSet_ordered_paths)]
           with p hp
-        have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.2, le_rfl⟩
+        have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.val_nonneg, le_rfl⟩
         have hn : 0 ≤ F r p := by
           apply mul_nonneg (Real.exp_pos _).le
           exact div_nonneg ((equispaced_drift_product_pos hy hr).le)
-            ((equispaced_drift_product_pos x.2 hr).le)
+            ((equispaced_drift_product_pos x.property hr).le)
         rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hn]
         exact mul_le_mul (hb p) (hbr p hp) hn hB
       · exact (hMI.const_mul B).integrableOn
       · filter_upwards [] with p
-        exact (tendsto_const_nhds.mul (tendsto_equispaced_drift_terminal_weight T x.2
+        exact (tendsto_const_nhds.mul (tendsto_equispaced_drift_terminal_weight T x.property
           (brownianChamberEndpoint T p)))
     rw [(brownianChamberDoobPathLaw_test T x f hd).2.2]
     refine hw.congr' ?_
@@ -562,13 +565,13 @@ theorem tendsto_equispaced_drift_conditioned_prefix {n : ℕ} (T : ℝ≥0)
     let P : {r : ℝ // 0 < r} → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) := fun r =>
       ⟨(ProbabilityTheory.cond (DL.brownianRowLaw n)
         {w : Fin n → C(ℝ≥0, ℝ) | ∀ t : ℝ≥0,
-          StrictMono (fun i => x.1 i + w i t + (r.1 * (i : ℝ)) * (t : ℝ))}).map
-        (fun w i => brownianChamberPath T (x.1 i) (w i) +
-          ⟨fun u => (r.1 * (i : ℝ)) * u.1, continuous_const.mul continuous_subtype_val⟩), by
+          StrictMono (fun i => x.val i + w i t + (r.val * (i : ℝ)) * (t : ℝ))}).map
+        (fun w i => brownianChamberPath T (x.val i) (w i) +
+          ⟨fun u => (r.val * (i : ℝ)) * u.val, continuous_const.mul continuous_subtypeVal⟩), by
             have hp := cond_isProbabilityMeasure
-              (equispaced_drift_survival_mass_ne_zero x.1 x.2 r.1 r.2)
+              (equispaced_drift_survival_mass_ne_zero x.val x.property r.val r.property)
             apply (Measure.isProbabilityMeasure_map_iff ?_).2 hp
-            exact (measurable_drift_prefix T x.1 (fun i => r.1 * (i : ℝ))).aemeasurable⟩
+            exact (measurable_drift_prefix T x.val (fun i => r.val * (i : ℝ))).aemeasurable⟩
     Tendsto P (comap Subtype.val (𝓝[>] (0 : ℝ)))
       (𝓝 (⟨brownianChamberDoobPathLaw T x,
         ⟨brownianChamberDoobPathLaw_mass T x⟩⟩ : ProbabilityMeasure _)) := by

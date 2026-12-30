@@ -14,10 +14,10 @@ https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baea
 public import LeanPool.GaussianFourthMoment.SteinEquation
 
 import Mathlib.Analysis.Real.Pi.Bounds
-import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox
+import TauCeti.Analysis.Calculus.BumpFunction.SmoothApprox.Basic
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Probability.Distributions.Gaussian.Cdf
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 
 /-!
 # A derivative bound for the normal Stein equation with a Lipschitz test function

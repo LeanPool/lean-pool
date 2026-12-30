@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Defs
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Shadow
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Standard monomials and the Hilbert function
@@ -119,7 +120,7 @@ private lemma degree_sub_lt_of_degree_eq {f g : MvPolynomial (Fin d) K}
   · intro h
     have h' : degLex.degree (f - g) = degLex.degree f := degLex.toSyn.injective h
     have hmem := degLex.degree_mem_support hfg
-    rw [h', mem_support_iff, coeff_sub] at hmem
+    rw [h', mem_support_iff, AddMonoidAlgebra.coeff_sub_apply] at hmem
     apply hmem
     simp only [leadingCoeff, hdeg] at hlc
     rw [hlc, sub_self]
@@ -228,7 +229,7 @@ theorem linearIndependent_standard (I : Ideal (MvPolynomial (Fin d) K)) :
             (monomial (α : Fin d →₀ ℕ) (1 : K) : MvPolynomial (Fin d) K)) ≤
           restrictSupport K (standardExponents I) := by
         rw [restrictSupport_eq_span]
-        exact Submodule.span_mono (Set.range_subset_iff.mpr fun α ↦ ⟨α, α.2, rfl⟩)
+        exact Submodule.span_mono (Set.range_subset_iff.mpr fun α ↦ ⟨α, α.property, rfl⟩)
       exact (mem_restrictSupport_iff K).mp (hspan hg)
     have hgI : g ∈ I := by
       rw [LinearMap.mem_ker, AlgHom.toLinearMap_apply, Ideal.Quotient.mkₐ_eq_mk,
@@ -276,7 +277,7 @@ theorem linearIndependent_standardLE (I : Ideal (MvPolynomial (Fin d) K)) (t : �
     LinearIndependent K
       (fun α : standardLE I t ↦ Ideal.Quotient.mk I (monomial (α : Fin d →₀ ℕ) (1 : K))) := by
   have := (linearIndependent_standard I).comp
-    (fun α : standardLE I t ↦ (⟨α, (mem_standardLE.mp α.2).1⟩ : standardExponents I))
+    (fun α : standardLE I t ↦ (⟨α, (mem_standardLE.mp α.property).1⟩ : standardExponents I))
     (fun α β h ↦ Subtype.ext (Subtype.mk.inj h))
   simpa [Function.comp_def] using this
 

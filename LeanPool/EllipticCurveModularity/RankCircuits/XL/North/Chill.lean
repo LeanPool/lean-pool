@@ -76,14 +76,14 @@ lemma Froben.root_iter (hf : Froben p f) {n : ℕ} (hx : x ^ n = 1) (hn : ¬(p :
 
 lemma Froben.cycle (hf : Froben p f) (hd : 0 < d) (hx : IsPrimitiveRoot x ((p : ℕ) ^ d - 1)) :
     (f ^ d) x = x ∧ ∀ i < d, i ≠ 0 → (f ^ i) x ≠ x := by
-  have hgt (i : ℕ) (hi : i ≠ 0) : 1 < (p : ℕ)^i := one_lt_pow₀ p.2.one_lt hi
+  have hgt (i : ℕ) (hi : i ≠ 0) : 1 < (p : ℕ)^i := one_lt_pow₀ p.property.one_lt hi
   constructor
   · rw [hf.root_iter hx.pow_eq_one (tame_degree p hd)]
     nth_rw 1 [← Nat.sub_add_cancel (hgt d hd.ne').le]
     rw [pow_succ, hx.pow_eq_one, one_mul]
   intro i hi hi' h
   rw [hf.root_iter hx.pow_eq_one (tame_degree p hd)] at h
-  have h₁ := pow_lt_pow_right₀ p.2.one_lt hi
+  have h₁ := pow_lt_pow_right₀ p.property.one_lt hi
   have h₂ := hgt i hi'
   exact (by omega : ¬ (p : ℕ)^d - 1 ≤ (p : ℕ)^i - 1)
     (Nat.le_of_dvd (by omega) (hx.dvd_of_pow_eq_one _ (by
@@ -117,7 +117,7 @@ lemma unram_norm (h : ∀ g ∈ inertia p, g x = x) : ∃ y : ℚ_[p], ‖x‖ =
   exact le_antisymm hj ((norm_chill ..).trans (by simp [hz1]))
 
 lemma norm_p_pos (p : Nat.Primes) : 0 < ‖((p : ℕ) : QL p)‖ :=
-  norm_pos_iff.mpr (Nat.cast_ne_zero.mpr p.2.ne_zero)
+  norm_pos_iff.mpr (Nat.cast_ne_zero.mpr p.property.ne_zero)
 
 lemma unram_zpow (hx : x ≠ 0) (h : ∀ g ∈ inertia p, g x = x) :
     ∃ n : ℤ, ‖x‖ = ‖((p : ℕ) : QL p)‖ ^ n := by
@@ -163,10 +163,10 @@ lemma unram_orbit_norm (hx : x ≠ 0) :
   rw [hs.mem_toFinset, hs.mem_toFinset]
   constructor
   · rintro ⟨a,rfl⟩
-    exact ⟨⟨g*a,Subgroup.mul_mem _ hg a.2⟩,rfl⟩
+    exact ⟨⟨g*a,Subgroup.mul_mem _ hg a.property⟩,rfl⟩
   rintro ⟨a,ha⟩
   change (a : GLoc p) x = g z at ha
-  exact ⟨⟨g⁻¹*a,Subgroup.mul_mem _ (Subgroup.inv_mem _ hg) a.2⟩,
+  exact ⟨⟨g⁻¹*a,Subgroup.mul_mem _ (Subgroup.inv_mem _ hg) a.property⟩,
     show g⁻¹ ((a : GLoc p) x) = z by rw [ha]; simp⟩
 
 lemma norm_rational (hx : x ≠ 0) :

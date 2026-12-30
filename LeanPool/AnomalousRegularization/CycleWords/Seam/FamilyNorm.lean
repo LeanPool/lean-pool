@@ -185,8 +185,9 @@ theorem K1c_poisson {θ : ℝ} (hθ : |θ| ≤ Real.pi) (x : ℝ) :
   have hsum : Summable fun n : ℤ => 𝓕 f n :=
     summable_of_ne_finset_zero (s := {0}) fun n hn => hzero n (by simpa using hn)
   have hP := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable hc (by norm_num) hf hsum x
-  have hR : ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle) = (Bump1 θ : ℂ) := by
-    rw [tsum_eq_single 0 fun n hn => by rw [hzero n hn, zero_mul], fourier_zero, mul_one, hfd,
+  have hR : ∑' n : ℤ, 𝓕 f n * AddCircle.fourier n (x : UnitAddCircle) = (Bump1 θ : ℂ) := by
+    rw [tsum_eq_single 0 fun n hn => by rw [hzero n hn, zero_mul],
+      AddCircle.fourier_zero, mul_one, hfd,
       Int.cast_zero, K1c_modulated_fourier, mul_zero, zero_sub, Bump1_neg]
   change ∑' m : ℤ, f (x + m) = _
   rw [hP, hR]

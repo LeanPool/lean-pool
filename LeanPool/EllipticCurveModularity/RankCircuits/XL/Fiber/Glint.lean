@@ -105,7 +105,7 @@ lemma cool_full : Cool q (q.val ^ 2 - 1) :=
   tame_degree q (by decide)
 
 lemma cool_plus : Cool q (q.val + 1) :=
-  (Nat.dvd_add_right dvd_rfl).not.mpr (Nat.not_dvd_of_pos_of_lt Nat.one_pos q.2.one_lt)
+  (Nat.dvd_add_right dvd_rfl).not.mpr (Nat.not_dvd_of_pos_of_lt Nat.one_pos q.property.one_lt)
 
 lemma fac : q.val ^ 2 - 1 = (q.val - 1) * (q.val + 1) := by
   simpa [mul_comm] using Nat.sq_sub_sq q.val 1
@@ -139,13 +139,13 @@ lemma glimmer_mul : glimmer q * alpha q = beta q :=
 
 lemma glimmer_prim : IsPrimitiveRoot (glimmer q) (q.val + 1) := by
   have e : alpha q ^ (q.val - 1) = glimmer q := by
-    rw [glimmer,beta,pow_sub₀ _ (alpha_ne q) q.2.one_lt.le,pow_one,div_eq_mul_inv]
+    rw [glimmer,beta,pow_sub₀ _ (alpha_ne q) q.property.one_lt.le,pow_one,div_eq_mul_inv]
   rw [← e]
   exact (alpha_prim q).pow (cool_full q).pos (fac q)
 
 lemma alpha_sub_beta : alpha q - beta q ≠ 0 := by
   rw [Ne,sub_eq_zero,eq_comm,← div_eq_one_iff_eq (alpha_ne q)]
-  exact (glimmer_prim q).ne_one (Nat.succ_lt_succ q.2.pos)
+  exact (glimmer_prim q).ne_one (Nat.succ_lt_succ q.property.pos)
 
 end
 
@@ -198,7 +198,7 @@ lemma to_ripe (e : A.n = 1) : ∃ B, A ≤ B ∧ ∃ d, Ripe B d := by
   obtain ⟨U,i,j⟩ := exists_ge_ge A.toTerrace T
   let B : Page q :=
     ⟨U,A.N,A.tame,A.step,A.n,A.ground.trans i⟩
-  have nq : (q.val : ℂ) ≠ 0 := by exact_mod_cast q.2.ne_zero
+  have nq : (q.val : ℂ) ≠ 0 := by exact_mod_cast q.property.ne_zero
   have wn : w ≠ 0 := by
     intro h
     rw [h,zero_pow (cool_full q).ne] at ew

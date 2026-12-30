@@ -131,7 +131,7 @@ private theorem sphereDeRhamEndpoint_eq_sum_chart (r : ℕ)
   have hieq (b : Bool) (g : G) (x : W) : i b (g • x) = g • i b x := rfl
   have hip (b : Bool) : IsProperMap (i b) :=
     (IsClosedEmbedding.sigmaMk (σ := fun _ : Bool ↦ W) (i := b)).isProperMap
-  let k : C(W, V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let k : C(W, V) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hk : IsOpenEmbedding k := (isOpen_orthogonalSphereDeRhamWindow r).isOpenEmbedding_subtypeVal
   have hkeq (g : G) (x : W) : k (g • x) = g • k x := rfl
   have hck (b : Bool) : (chartTriple b).1.datum.control ⊆ Set.range k := by

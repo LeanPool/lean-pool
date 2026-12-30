@@ -125,8 +125,8 @@ private theorem upperCell_record_factor_le {α L s n H : ℝ} (hα : 0 ≤ α) (
           (Real.rpow_nonneg (div_nonneg hs hn.le) _) (zero_le_one.trans hH)
 
 private theorem upperCell_envelope_steep (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {ρ H : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) (hH : 1 ≤ H) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (n s Z u : ℝ), 0 < n → 1 ≤ s → 0 < Z → 1 ≤ |u| → |u| ≤ H →
       envelopeB μ ρ (Z * max 1 ((s * |u| / n) ^ ((1 - ρ) / 4))) (s * |u|) (1 / |u|) ≤

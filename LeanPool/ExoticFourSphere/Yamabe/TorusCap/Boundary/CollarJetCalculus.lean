@@ -55,7 +55,7 @@ theorem surjective_jets :
   intro z
   obtain ⟨u, hu⟩ := FramedBundle.exists_jets (m := m) ht hP
     (fun i => if h : i < m then z ⟨i,h⟩ else 0)
-  exact ⟨u, funext fun i => (hu i i.2).trans (dite_eq_left i.2)⟩
+  exact ⟨u, funext fun i => (hu i i.isLt).trans (dite_eq_left i.isLt)⟩
 
 omit [FiniteDimensional ℝ F] in
 theorem surjective_mapped_jets {A : Type} {u : A → P.bundle.SobolevSections m}

@@ -124,7 +124,7 @@ private theorem natCard_rank_four_mem_inter_hyperplane (hX : PolytopeSet X)
   refine Nat.card_eq_one_iff_exists.2
     ⟨⟨T, rank_inter_hyperplane hX h4 hu hz hgN hgX T rfl, hw⟩, fun Q ↦ ?_⟩
   exact Subtype.ext (SetLike.coe_injective
-    (coe_eq_of_rank_eq_four_inter_hyperplane hX h4 hu hz hgN hgX Q.1 Q.2.1))
+    (coe_eq_of_rank_eq_four_inter_hyperplane hX h4 hu hz hgN hgX Q.val Q.property.1))
 
 /-- The section `X ∩ {g = δ} = conv N` has exactly one face of rank `4`. -/
 private theorem natCard_rank_four_inter_hyperplane (hX : PolytopeSet X)
@@ -137,7 +137,7 @@ private theorem natCard_rank_four_inter_hyperplane (hX : PolytopeSet X)
   refine Nat.card_eq_one_iff_exists.2
     ⟨⟨T, rank_inter_hyperplane hX h4 hu hz hgN hgX T rfl⟩, fun Q ↦ ?_⟩
   exact Subtype.ext (SetLike.coe_injective
-    (coe_eq_of_rank_eq_four_inter_hyperplane hX h4 hu hz hgN hgX Q.1 Q.2))
+    (coe_eq_of_rank_eq_four_inter_hyperplane hX h4 hu hz hgN hgX Q.val Q.property))
 
 /-! ### (f): no facet lies in the hyperplane -/
 

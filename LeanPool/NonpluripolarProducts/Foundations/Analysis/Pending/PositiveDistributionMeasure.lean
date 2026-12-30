@@ -62,9 +62,9 @@ theorem Measure.eq_of_testFunction_integral_eq
     intro g hgdiff hgsupp
     let ĝ : E → ℝ := Subtype.val.extend g 0
     have hĝdiff := (hgdiff.extend_zero hgsupp).contDiff
-    have hĝsupp : HasCompactSupport ĝ := hgsupp.extend_zero continuous_subtype_val
+    have hĝsupp : HasCompactSupport ĝ := hgsupp.extend_zero continuous_subtypeVal
     have hĝΩ : tsupport ĝ ⊆ Ω :=
-      (hgsupp.tsupport_extend_zero_subset continuous_subtype_val).trans
+      (hgsupp.tsupport_extend_zero_subset continuous_subtypeVal).trans
         (Subtype.coe_image_subset _ _)
     let φ : 𝓓(Ω, ℝ) := ⟨ĝ, hĝdiff, hĝsupp, hĝΩ⟩
     calc

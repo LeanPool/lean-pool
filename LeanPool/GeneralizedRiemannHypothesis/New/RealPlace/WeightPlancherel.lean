@@ -42,7 +42,14 @@ lemma Gauge.floorMassLe_of_chart {f K} (hi : (unitriGroup (b + 1)).FixesLeft f) 
         measurableSet_vecsOfSize n, ← lintegral_indicator_le,
         ← lintegral_floorMeasure_mul_right le_top
         (by simp +contextual [indicator, hi]) ⟨c, ⟨⟩⟩, lintegral_le_of_ae_imp ae_floorMeasure_mem]
-      grind [orbitPoint_mem_vecsOfSize, hasMatSize_box, indicator, zero_le]
+      intro σ hσ
+      by_cases near : F.IsNear (b + 1) (σ * (ξ * g))
+      · have size := orbitPoint_mem_vecsOfSize hσ (Γ.hasMatSize_box k) near
+        rw [indicator_of_mem (by simpa [mul_assoc] using near), indicator_of_mem (by exact size),
+          mul_assoc]
+        exact h σ hσ
+      · rw [indicator_of_notMem (by simpa [mul_assoc] using near)]
+        exact bot_le
 
 /-- In a gauge of exponent s, for a position x, a < ϱ and any g, the θ_a-integral of
 vol(𝔤_{a+1}(σg, σgx))^{−s} over the σ with σg near at a+1 is at most Λ^{10⁴(ϱ+1)}. -/
@@ -71,7 +78,7 @@ lemma Gauge.floorMassLe_one b {M} (e : Γ.HasFibreBound b (F.floorQuadric b) 7 M
 at the unit of the level and c is the Plancherel constant of the place. -/
 noncomputable abbrev Gauge.floorConst l := F.floorModulus l * P.c ^ card ι * Γ.Λ ^ (4600 * 𝔰.n)
 
-attribute [-simp] InvMemClass.coe_inv Subgroup.coe_inv in
+attribute [-simp] InvMemClass.coe_inv in
 /-- In a gauge, let j ≤ ϱ and g be near at j. The η_{<j}-integral of the weight ℘_j of the pair
 (g, νy), over the ν with g⁻¹νy in `Gauge.positionsOfSize`, is at most ∏_{l<j} K_l, where K_l =
 `Gauge.floorConst`. -/
@@ -97,7 +104,7 @@ lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g →
       have ⟨ν, a, b⟩ := exists_ne_zero_of_ae ae_ascConv_mem_unipotentBelow n
       ⟨⟨_, conj_mem_unipotentBelow (inv_mem (heisenbergElem_mem_floorUnipotent j t).1) (inv_mem a),
         (conj_mul_inv_close_to_one hg z (by simpa using b) (by simp) · _)⟩, ?_⟩
-    grw [← ih j.2.le, ← lintegral_mul_const]
+    grw [← ih j.isLt.le, ← lintegral_mul_const]
     · refine lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν a ↦ ?_
       simp only [Nat.succ_eq_add_one, mul_assoc, mulVec_mulVec, ← indicator_mul_const]
       gcongr
@@ -107,7 +114,7 @@ lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g →
       rw [← mulVec_smul, star_mulVec_dotProduct]
       simp [-mulVec_smul, ← mulVec_mulVec, form_mulVec_mulVec, heisenbergElem_inv,
         ← inverse_star_unit, star_g, -star_mulVec_dotProduct]
-      simp [dotProduct, unipotentBelow_mulVec_apply (inv_mem a) o, j.2.le.trans]
+      simp [dotProduct, unipotentBelow_mulVec_apply (inv_mem a) o, j.isLt.le.trans]
       ring
     · fun_prop
   · fun_prop
@@ -123,12 +130,12 @@ private lemma Gauge.lintegral_invWeight_of_box {z : T.G} (hz : z ∈ F.boxSet)
   refine j.rec (by simp [invWeight, floorWeight]) (fun a ih hj hp ↦ ?_) hj hp
   lift a to Fin 𝔰.ϱ using hj
   grw [ascConv_heisenbergMeasure_succ, lintegral_mconv_symm, Finset.prod_range_succ, pow_succ,
-    mul_mul_mul_comm, ← ih a.2.le (hp · ·.step), ← lintegral_mul_const,
+    mul_mul_mul_comm, ← ih a.isLt.le (hp · ·.step), ← lintegral_mul_const,
     lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν l ↦ ?_] <;> try fun_prop
-  · refine (Γ.com _ hz x o (ν.1.1 * F.orthonormalPart).toRows₁).elim fun φ ⟨_, h, e⟩ ↦
+  · refine (Γ.com _ hz x o (ν.val.val * F.orthonormalPart).toRows₁).elim fun φ ⟨_, h, e⟩ ↦
       lintegral_heisenbergMeasure_le (-star p a)⁻¹
       (setLIntegral_orthonormalPart_le hasFibreBound_floorVolume (e _)) fun t n ↦ ⟨⟨_, inv_mem l,
-      (head_entries_mem_ofSize Γ.hasMatSize_box a.2 (by simpa [IsNear, invWeight] using
+      (head_entries_mem_ofSize Γ.hasMatSize_box a.isLt (by simpa [IsNear, invWeight] using
       n) ⟨inv_mem (mul_mem (unipotentBelow_le_unitriGroup (heisenbergElem_mem_floorUnipotent a t).2)
       (unipotentBelow_le_unitriGroup l)), by simpa using hz⟩ hp.star_head .refl).elim fun L k
       i ↦ by simpa [Γ.neg_star_mem_ofSize] using
@@ -140,7 +147,7 @@ private lemma Gauge.lintegral_invWeight_of_box {z : T.G} (hz : z ∈ F.boxSet)
       · simp [weylElem_succ, weylElem_mul_left_comm,
           Subgroup.mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]
       · rintro _ ⟨u, ⟨k, c⟩, rfl⟩
-        use (weylElem a.succ p * (P.heisenbergElem a t * ν)).1.1 *ᵥ F.orthonormalPart *ᵥ u,
+        use (weylElem a.succ p * (P.heisenbergElem a t * ν)).val.val *ᵥ F.orthonormalPart *ᵥ u,
           ⟨by simpa using c, ?_⟩ <;> simp [-mulVec_add, ← mulVec_mulVec, -fromRows_mulVec,
             funext (g := F.orthonormalPart *ᵥ u)
               (Sum.rec (by simpa [↓mulVec_mulVec] using! (congrFun k)) fun i ↦
@@ -148,7 +155,6 @@ private lemma Gauge.lintegral_invWeight_of_box {z : T.G} (hz : z ∈ F.boxSet)
                   revert i
                   simp [level]
                   lia))] <;> simp [mulVec_apply_eq_sum, weylElem, weylOn, level]
-        lia
     · exact Or.inl Level.floorWeight_ne_zero_and_ne_top.1
     · exact Or.inl Level.floorWeight_ne_zero_and_ne_top.2
 
@@ -182,10 +188,11 @@ lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.�
 (`Level.IsPairingKernel`). Then tσ⁻¹f_{b+1} has size j+6 a.e. where f ≠ 0, and G(v) = ∫ψ(ξh(v+y',
 tσ⁻¹f_{b+1}))f dθ_b has ∫_{size i}|G|² ≤ MΛ^{99(ϱ+1)(j+12)}(c/md ξ)^{|ι|}‖f‖² for
 `Gauge.HasFibreBound` measures. -/
-lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSize j (q * x).1.1) (hk :
+lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSize j (q * x).val.val)
+    (hk :
   F.IsPairingKernel b k d) y (hq : t⁻¹ * q ∈ unipotentBelow b
   := by simp) : let f σ := F.upperPairing (b + 1) k (σ * x) (σ * y); (∀ᵐ σ ∂F.floorMeasure b,
-    f σ ≠ 0 → t.1.1 *ᵥ orbitPoint b σ ∈ Γ.vecsOfSize (j + 6)) ∧ ∀ (ξ : Aˣ) y {q i M},
+    f σ ≠ 0 → t.val.val *ᵥ orbitPoint b σ ∈ Γ.vecsOfSize (j + 6)) ∧ ∀ (ξ : Aˣ) y {q i M},
     Γ.HasFibreBound b q i M → ∫⁻ v in Γ.vecsOfSize i, ‖∫ σ, ψ (ξ * star (v + y) ⬝ᵥ T.splitGram *ᵥ
     t *ᵥ orbitPoint b σ) * f σ ∂F.floorMeasure b‖ₑ ^ 2 ∂q ≤ M * (Γ.Λ ^ (99 * 𝔰.n * (j + 12)) *
     ((P.c / P.md ξ) ^ card ι * ∫⁻ σ, ‖f σ‖ₑ ^ 2 ∂F.floorMeasure b)) := by
@@ -197,7 +204,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
   obtain ⟨⟨Z, _, ζ, _, K, μ, _, ⟨_, rfl⟩, o, c, _, hμ, l⟩, A, _, e⟩ := Γ.hasFibreBound_floorQuadric,
     exists_factor_orbitPoint b (Φ :=
     f) (by fun_prop) (by simp +contextual [f, hk.upperPairing_invariant])
-  let r v := (v, (Γ.vecsOfSize (j + 6)).indicator (A <| t⁻¹.1.1 *ᵥ ·) v)
+  let r v := (v, (Γ.vecsOfSize (j + 6)).indicator (A <| t⁻¹.val.val *ᵥ ·) v)
   have : Measurable r := by fun_prop (disch := apply measurableSet_vecsOfSize)
   have H := (IdentDistrib.of_ae_eq (f := fun σ ↦ (t *ᵥ orbitPoint b σ, f σ)) (by fun_prop) (s.mp
     (ae_floorMeasure_mem.mono (by simp +contextual [r, indicator, not_imp_comm, *])))).trans
@@ -250,11 +257,13 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
 as in the hypothesis `h`. Then ∫Φ dη_a ≤
 C(c/md(ξu))^{|ι|} fl_a(u) Λ^{100(ϱ+1)(i+j+31)} ∫|k_{a+2}(σx, σy)|² dθ_{a+1}. -/
 lemma Gauge.parseval_heisenbergMeasure_of_box {S : Set _} {i} {Φ : _ → _} (ξ u : Aˣ) (ε : ℕ) C (hk :
-  F.IsPairingKernel (a + 1) k d) x y (e : ∀ s ∈ floorUnipotent a, F.g⁻¹.1 * (simpleRootSum (d * s *
+  F.IsPairingKernel (a + 1) k d) x y (e : ∀ s ∈ floorUnipotent a,
+  F.g⁻¹.val * (simpleRootSum (d * s *
   d⁻¹) - simpleRootSum (s ^ ε)) = ξ * simpleRootSum s) (o : ∀ n ∈ floorUnipotent a, Φ n ≠ 0 → n ∈
   S ∧ Φ n ≤ C * ‖F.upperPairing (a + 1) k (n ^ ε * x) (n * y)‖ₑ ^ 2) (h : ∀ m ∈ S, ∃ t ∈ unitriGroup
-  (a + 1) ⊓ GT a, ∃ q ∈ unipotentBelow (a + 1), Γ.HasMatSize i (t * q * x).1.1 ∧ ∀ n ∈ S, ∃ ν ∈
-  unipotentBelow a, u⁻¹.1 • (((ν * (t * m * (t * n)⁻¹)).1.1 - 1) · (eStar a)) ∈ Γ.vecsOfSize j) : ∫⁻
+  (a + 1) ⊓ GT a, ∃ q ∈ unipotentBelow (a + 1), Γ.HasMatSize i (t * q * x).val.val ∧ ∀ n ∈ S, ∃ ν ∈
+  unipotentBelow a, u⁻¹.val • (((ν * (t * m * (t * n)⁻¹)).val.val - 1) · (eStar a)) ∈ Γ.vecsOfSize
+  j) : ∫⁻
   n, Φ n ∂heisenbergMeasure a ≤ C * ((P.c / P.md (ξ * u)) ^ card ι * F.floorModulus a u * Γ.Λ ^ (100
   * 𝔰.n * (i + j + 31)) * ∫⁻ σ, ‖F.upperPairing (a + 1 + 1) k (σ * x) (σ * y)‖ₑ ^ 2 ∂F.floorMeasure
   (a + 1)) := le_of_not_gt fun H ↦ H.not_ge <| (exists_ne_zero_of_ae ae_mem_floorUnipotent
@@ -266,7 +275,8 @@ lemma Gauge.parseval_heisenbergMeasure_of_box {S : Set _} {i} {Φ : _ → _} (ξ
     (heisenbergMeasure_mconv_dirac (mul_mem hr hn)).1.symm),
     lintegral_eq_of_dirac_mconv_eq (dirac_mconv_heisenbergMeasure_comm ht)]
   refine lintegral_heisenbergMeasure_le u ((Γ.amplitude_support_and_plancherel (b := a.succ) ht h hk
-    y (by simpa using mul_mem hr.2 hq)).2 (-ξ * star u) (u⁻¹.1 • t.1.1 *ᵥ inclMatrix A (↑) *ᵥ z.1)
+    y (by simpa using mul_mem hr.2 hq)).2 (-ξ * star u) (u⁻¹.val • t.val.val *ᵥ inclMatrix A (↑) *ᵥ
+    z.1)
     hasFibreBound_floorVolume) fun v k ↦ (o _ ?N k).imp (by simpa using hc _ ·) (le_trans' ?_)
   on_goal 2 => rw [a.val_succ, hk.upperPairing_eq_integral_succ.2,
     integral_congr_ae (ae_floorMeasure_mem.mono fun σ l ↦ have c := conj_mem_floorUnipotent ?N σ l
@@ -274,7 +284,7 @@ lemma Gauge.parseval_heisenbergMeasure_of_box {S : Set _} {i} {Φ : _ → _} (ξ
   all_goals simp only [↓e _ ‹_›, mul_heisenbergElem (inv_mem ht), inv_mul_cancel_right,
     heisenbergElem_inv, ← add_assoc, heisenbergElem_mul, heisenbergElem_mem_floorUnipotent,
     simpleRootSum_conj_heisenbergElem, ← form_mulVec_mulVec t _ (orbitPoint _ _), mulVec_add,
-    inclMatrix_mulVec_floor_block a.2, inv_mem, *]
+    inclMatrix_mulVec_floor_block a.isLt, inv_mem, *]
   simp [← inverse_star_unit]; ring
 
 end GRH

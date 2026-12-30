@@ -229,6 +229,7 @@ theorem integrable_forcePressure_term (hT : 0 < T) :
   have hIfin : volume (Ioo (0 : ℝ) T) ≠ ⊤ := by simp [Real.volume_Ioo]
   have hmem : MemLp (forcePressure f hf) (ENNReal.ofReal (3 / 2 : ℝ))
       ((volume : Measure ParabolicPoint).restrict (CKN.spaceTimeSet K (Ioo 0 T))) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     refine lt_of_le_of_lt hb ?_
     exact ENNReal.mul_lt_top (ENNReal.mul_lt_top
       (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hKfin)

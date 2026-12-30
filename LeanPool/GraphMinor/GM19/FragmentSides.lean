@@ -36,12 +36,12 @@ theorem nonempty_homeomorph_of_isSphere {T : Type} [TopologicalSpace T] (h : IsS
   obtain ⟨e⟩ := h
   let f : OnePoint EuclideanPlane → SurfaceModel 0 0 0 := fun x ↦ Quot.mk _ ⟨x, fun i hi ↦ absurd
     hi (Nat.not_lt_zero i)⟩
-  let g : SurfaceModel 0 0 0 → OnePoint EuclideanPlane := Quot.lift (fun p ↦ p.1) (fun p q hr ↦ by
+  let g : SurfaceModel 0 0 0 → OnePoint EuclideanPlane := Quot.lift (fun p ↦ p.val) (fun p q hr ↦ by
     cases hr with
     | handle i hi => exact absurd hi (Nat.not_lt_zero i)
     | crosscap i hi => exact absurd hi (Nat.not_lt_zero i))
   have hfc : Continuous f := continuous_quot_mk.comp (Continuous.subtype_mk continuous_id _)
-  have hgc : Continuous g := continuous_quot_lift _ continuous_subtype_val
+  have hgc : Continuous g := continuous_quot_lift _ continuous_subtypeVal
   exact ⟨e.trans ⟨⟨f, g, fun x ↦ rfl, fun x ↦ by
     induction x using Quot.ind with
     | mk p => rfl⟩, hfc, hgc⟩⟩
@@ -122,10 +122,10 @@ theorem exists_inner_region (hT : IsClosedSurface T) {D : Set T} (hD : IsClosedD
     · rintro _ ⟨x, hx, rfl⟩
       exact ⟨⟨x, hu hx⟩, hx, (collapse_of_mem (hu hx)).symm⟩
     · rintro _ ⟨a, ha, rfl⟩
-      exact ⟨a.1, ha, collapse_of_mem a.2⟩
+      exact ⟨a.val, ha, collapse_of_mem a.property⟩
   have ho : ∀ u ⊆ A, IsOpen u → IsOpen (collapse A '' u) := fun u hu huo ↦ by
     rw [him u hu]
-    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (huo.preimage continuous_subtype_val)
+    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (huo.preimage continuous_subtypeVal)
   have himg : collapse A '' A = {∞}ᶜ := by
     rw [him A Subset.rfl]
     ext z
@@ -182,10 +182,10 @@ theorem mem_closure_oArc_sdiff {F : Set T} (hF : IsOArc F) {y : T} (hy : y ∈ F
   have hne : (𝓝[≠] (⟨y, hy⟩ : F)).NeBot :=
     ConnectedSpace.neBot_nhdsWithin_compl_of_nontrivial_of_t1space _
   have hcl : (⟨y, hy⟩ : F) ∈ closure ({⟨y, hy⟩}ᶜ : Set F) := mem_closure_iff_nhdsWithin_neBot.2 hne
-  have := image_closure_subset_closure_image continuous_subtype_val (mem_image_of_mem _ hcl)
+  have := image_closure_subset_closure_image continuous_subtypeVal (mem_image_of_mem _ hcl)
   refine closure_mono ?_ this
   rintro _ ⟨z, hz, rfl⟩
-  exact ⟨z.2, fun h ↦ hz (Subtype.ext h)⟩
+  exact ⟨z.property, fun h ↦ hz (Subtype.ext h)⟩
 
 end Inner
 

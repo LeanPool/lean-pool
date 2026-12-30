@@ -106,17 +106,17 @@ strictness is preserved by `isStrict_idMap` / `isStrict_comp`. -/
 instance : Category StrictDomainObj where
   Hom D E := StrictMap D.sys E.sys
   id D := ⟨ApproximableMap.idMap D.sys, isStrict_idMap⟩
-  comp g f := ⟨g.1.comp f.1, isStrict_comp g.2 f.2⟩
-  id_comp f := Subtype.ext (ApproximableMap.idMap_comp f.1)
-  comp_id f := Subtype.ext (ApproximableMap.comp_idMap f.1)
-  assoc h g f := Subtype.ext (ApproximableMap.comp_assoc h.1 g.1 f.1)
+  comp g f := ⟨g.val.comp f.val, isStrict_comp g.property f.property⟩
+  id_comp f := Subtype.ext (ApproximableMap.idMap_comp f.val)
+  comp_id f := Subtype.ext (ApproximableMap.comp_idMap f.val)
+  assoc h g f := Subtype.ext (ApproximableMap.comp_assoc h.val g.val f.val)
 
 @[simp] theorem StrictDomainObj.id_val (D : StrictDomainObj) :
-    (Category.id D : StrictMap D.sys D.sys).1 = ApproximableMap.idMap D.sys := rfl
+    (Category.id D : StrictMap D.sys D.sys).val = ApproximableMap.idMap D.sys := rfl
 
 @[simp] theorem StrictDomainObj.comp_val {D E F : StrictDomainObj}
     (g : Category.Hom E F) (f : Category.Hom D E) :
-    ((g ⊚ f : StrictMap D.sys F.sys)).1 = g.1.comp f.1 := rfl
+    ((g ⊚ f : StrictMap D.sys F.sys)).val = g.val.comp f.val := rfl
 
 /-! ## The functor `T(X) = 𝟙 + X + X` on objects -/
 
@@ -663,7 +663,7 @@ def tcMapHom {D E : StrictDomainObj.{w}} (f : Category.Hom D E) :
     Category.Hom (tcObj D) (tcObj E) :=
   ⟨sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := D.nonempty) (h₂ := D.nonempty)
       (h₀' := Example62C.unitSys_nonempty) (h₁' := E.nonempty) (h₂' := E.nonempty)
-      (idMap unitSys) f.1 f.1, isStrict_sumMap3 _ _ _⟩
+      (idMap unitSys) f.val f.val, isStrict_sumMap3 _ _ _⟩
 
 open Example62C in
 /-- **Exercise 6.17 — the functor `T(X) = 𝟙 + X + X`** on the category of `∅`-free
@@ -678,12 +678,12 @@ def Tc : Endofunctor StrictDomainObj.{w} where
     change sumMap3 (idMap unitSys) (idMap D.sys) (idMap D.sys) = idMap (tcObj D).sys
     exact sumMap3_id)
   map_comp {D E F} g f := Subtype.ext (by
-    change sumMap3 (idMap unitSys) (g.1.comp f.1) (g.1.comp f.1)
-      = (sumMap3 (idMap unitSys) g.1 g.1).comp (sumMap3 (idMap unitSys) f.1 f.1)
+    change sumMap3 (idMap unitSys) (g.val.comp f.val) (g.val.comp f.val)
+      = (sumMap3 (idMap unitSys) g.val g.val).comp (sumMap3 (idMap unitSys) f.val f.val)
     have h := sumMap3_comp (h₀ := Example62C.unitSys_nonempty) (h₁ := D.nonempty) (h₂ := D.nonempty)
       (h₀' := Example62C.unitSys_nonempty) (h₁' := E.nonempty) (h₂' := E.nonempty)
       (h₀'' := Example62C.unitSys_nonempty) (h₁'' := F.nonempty) (h₂'' := F.nonempty)
-      (idMap unitSys) g.1 g.1 (idMap unitSys) f.1 f.1
+      (idMap unitSys) g.val g.val (idMap unitSys) f.val f.val
     rw [idMap_comp] at h
     exact h)
 attribute [local implicit_reducible] Tc
@@ -691,9 +691,10 @@ attribute [local implicit_reducible] Tc
 @[simp] theorem Tc_obj (D : StrictDomainObj.{w}) : Tc.obj D = tcObj D := rfl
 
 @[simp] theorem Tc_map_val {D E : StrictDomainObj.{w}} (f : Category.Hom D E) :
-    (Tc.map f).1 = sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := D.nonempty) (h₂ := D.nonempty)
-      (h₀' := Example62C.unitSys_nonempty) (h₁' := E.nonempty) (h₂' := E.nonempty)
-      (idMap unitSys) f.1 f.1 := rfl
+    (Tc.map f).val =
+      sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := D.nonempty) (h₂ := D.nonempty)
+        (h₀' := Example62C.unitSys_nonempty) (h₁' := E.nonempty) (h₂' := E.nonempty)
+        (idMap unitSys) f.val f.val := rfl
 
 /-! ## `C` as a `T`-algebra -/
 
@@ -836,14 +837,14 @@ variable (B : TAlgebra Tc)
 /-- The distinguished point `e = k(Λ)`: the image under `k` of the terminator
 (`𝟙`-injection). -/
 def descE : B.carrier.sys.Element :=
-  B.str.1.toElementMap (sinj0 (h₀ := Example62C.unitSys_nonempty) (h₁ := B.carrier.nonempty)
+  B.str.val.toElementMap (sinj0 (h₀ := Example62C.unitSys_nonempty) (h₁ := B.carrier.nonempty)
     (h₂ := B.carrier.nonempty) unitSys.bot)
 
 /-- The `b`-th successor operation `f_b = k ∘ inj_b`: `f₀` via the `0`-copy
 (`inj₁`), `f₁` via the
 `1`-copy (`inj₂`). -/
 def descF (b : Bool) (y : B.carrier.sys.Element) : B.carrier.sys.Element :=
-  B.str.1.toElementMap (cond b
+  B.str.val.toElementMap (cond b
     (sinj2 (h₀ := Example62C.unitSys_nonempty) (h₁ := B.carrier.nonempty) (
       h₂ := B.carrier.nonempty) y)
     (sinj1 (h₀ := Example62C.unitSys_nonempty) (h₁ := B.carrier.nonempty) (
@@ -858,8 +859,8 @@ def descVal (z : B.carrier.sys.Element) : Str → B.carrier.sys.Element
 theorem descF_mono (b : Bool) {y y' : B.carrier.sys.Element} (h : y ≤ y') :
     descF B b y ≤ descF B b y' := by
   cases b
-  · exact B.str.1.toElementMap_mono (sinj1_mono h)
-  · exact B.str.1.toElementMap_mono (sinj2_mono h)
+  · exact B.str.val.toElementMap_mono (sinj1_mono h)
+  · exact B.str.val.toElementMap_mono (sinj2_mono h)
 
 theorem descVal_mono_z {z z' : B.carrier.sys.Element} (h : z ≤ z') :
     ∀ σ, descVal B z σ ≤ descVal B z' σ
@@ -919,9 +920,10 @@ operation `f_b`. The
 single computational step behind both existence and uniqueness, for an *arbitrary*
 `g`. -/
 theorem genKey (g : ApproximableMap C B.carrier.sys) (b : Bool) (w : C.Element) :
-    B.str.1.toElementMap ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
-        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty) (
-          h₁' := B.carrier.nonempty)
+    B.str.val.toElementMap
+      ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
+        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty)
+        (h₁' := B.carrier.nonempty)
         (h₂' := B.carrier.nonempty) (idMap unitSys) g g).toElementMap
       (toCC ((consMap b).toElementMap w)))
       = descF B b (g.toElementMap w) := by
@@ -932,9 +934,10 @@ theorem genKey (g : ApproximableMap C B.carrier.sys) (b : Bool) (w : C.Element) 
 
 /-- `T(g)` on the terminator is the terminator; precomposed with `k` it is `e`. -/
 theorem genKey0 (g : ApproximableMap C B.carrier.sys) :
-    B.str.1.toElementMap ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
-        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty) (
-          h₁' := B.carrier.nonempty)
+    B.str.val.toElementMap
+      ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
+        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty)
+        (h₁' := B.carrier.nonempty)
         (h₂' := B.carrier.nonempty) (idMap unitSys) g g).toElementMap (toCC (strElem [])))
       = descE B := by
   rw [toCC_strElem_nil, sumMap3_sinj0, toElementMap_idMap]
@@ -942,9 +945,10 @@ theorem genKey0 (g : ApproximableMap C B.carrier.sys) :
 
 /-- `T(g)` on `⊥` is `⊥`; precomposed with `k` it is `⊥` (both maps are strict). -/
 theorem genKeyBot (g : ApproximableMap C B.carrier.sys) :
-    B.str.1.toElementMap ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
-        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty) (
-          h₁' := B.carrier.nonempty)
+    B.str.val.toElementMap
+      ((sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
+        (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty)
+        (h₁' := B.carrier.nonempty)
         (h₂' := B.carrier.nonempty) (idMap unitSys) g g).toElementMap (toCC (strBot [])))
       = B.carrier.sys.bot := by
   have hb : toCC (strBot []) = (sum3 unitSys C C Example62C.unitSys_nonempty Example62C.C_nonempty
@@ -952,7 +956,7 @@ theorem genKeyBot (g : ApproximableMap C B.carrier.sys) :
     rw [← C_bot_eq_strBot_nil, ← Example62C.ccEquiv_apply]; exact ccEquiv.map_bot
   rw [hb, isStrict_iff_apply_bot.mp (isStrict_sumMap3 (h₀ := Example62C.unitSys_nonempty)
     (h₁ := Example62C.C_nonempty) (h₂ := Example62C.C_nonempty) (idMap unitSys) g g)]
-  exact isStrict_iff_apply_bot.mp B.str.2
+  exact isStrict_iff_apply_bot.mp B.str.property
 
 theorem ccEquiv_symm_comp : (ofIso ccEquiv.symm).comp (ofIso ccEquiv) = idMap C := by
   apply ext_of_toElementMap
@@ -972,7 +976,7 @@ theorem ccEquiv_comp_symm :
 *both* the existence
 witness (`descMap` satisfies it) and the uniqueness driver. -/
 theorem rec_determines (g : ApproximableMap C B.carrier.sys)
-    (hg : g = (B.str.1.comp
+    (hg : g = (B.str.val.comp
       (sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
         (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty)
         (h₁' := B.carrier.nonempty)
@@ -1012,7 +1016,7 @@ theorem rec_determines (g : ApproximableMap C B.carrier.sys)
 
 /-- `C`'s algebra map satisfies the recursion. -/
 theorem descMap_satisfiesRec :
-    descMap B = (B.str.1.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty)
+    descMap B = (B.str.val.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty)
         (h₁ := Example62C.C_nonempty) (h₂ := Example62C.C_nonempty) (
           h₀' := Example62C.unitSys_nonempty)
         (h₁' := B.carrier.nonempty) (h₂' := B.carrier.nonempty) (idMap unitSys) (descMap B)
@@ -1041,7 +1045,7 @@ theorem descMap_satisfiesRec :
 maps:
 `desc ∘ i = k ∘ T(desc)`. -/
 theorem descComm : (descMap B).comp (ofIso ccEquiv.symm)
-    = B.str.1.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
+    = B.str.val.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
         (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty) (
           h₁' := B.carrier.nonempty)
         (h₂' := B.carrier.nonempty) (idMap unitSys) (descMap B) (descMap B)) := by
@@ -1060,13 +1064,13 @@ def descAlgHom : AlgHom Calg B where
 `descAlgHom`. -/
 theorem descAlgHom_uniq (h' : AlgHom Calg B) : h' = descAlgHom B := by
   obtain ⟨hom, comm⟩ := h'
-  have hg : hom.1 = descMap B := by
-    refine rec_determines B hom.1 ?_
-    have hc : hom.1.comp (ofIso ccEquiv.symm)
-        = B.str.1.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
+  have hg : hom.val = descMap B := by
+    refine rec_determines B hom.val ?_
+    have hc : hom.val.comp (ofIso ccEquiv.symm)
+        = B.str.val.comp (sumMap3 (h₀ := Example62C.unitSys_nonempty) (h₁ := Example62C.C_nonempty)
           (h₂ := Example62C.C_nonempty) (h₀' := Example62C.unitSys_nonempty) (
             h₁' := B.carrier.nonempty)
-          (h₂' := B.carrier.nonempty) (idMap unitSys) hom.1 hom.1) := by
+          (h₂' := B.carrier.nonempty) (idMap unitSys) hom.val hom.val) := by
       have hcomm := congrArg Subtype.val comm
       exact hcomm
     have h2 := congrArg (fun m => m.comp (ofIso ccEquiv)) hc

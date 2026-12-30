@@ -760,11 +760,11 @@ attribute [local implicit_reducible] tsigObj
 /-- `Tsig` on maps: `Tsig(f) = I_𝟙 + Σ_a f`, strict by `isStrict_sumMapSig`. -/
 def tsigMapHom (A : Type) [DecidableEq A] {D E : StrictDomainObj.{0}} (f : Category.Hom D E) :
     Category.Hom (tsigObj A D) (tsigObj A E) :=
-  ⟨sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.1, isStrict_sumMapSig _⟩
+  ⟨sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.val, isStrict_sumMapSig _⟩
 
 @[simp] theorem tsigMapHom_val (A : Type) [DecidableEq A] {D E : StrictDomainObj.{0}}
     (f : Category.Hom D E) :
-    (tsigMapHom A f).1 = sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.1 := rfl
+    (tsigMapHom A f).val = sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.val := rfl
 
 /-- **The functor `Tsig(X) = 𝟙 + Σ_{a:A} X`** on the category of `∅`-free domains
 and strict
@@ -773,7 +773,7 @@ def Tsig (A : Type) [DecidableEq A] : Endofunctor StrictDomainObj.{0} where
   obj := tsigObj A
   map := tsigMapHom A
   map_id _D := Subtype.ext sumMapSig_id
-  map_comp {_D _E _F} g f := Subtype.ext (sumMapSig_comp g.1 f.1)
+  map_comp {_D _E _F} g f := Subtype.ext (sumMapSig_comp g.val f.val)
 attribute [local implicit_reducible] Tsig
 
 @[simp] theorem Tsig_obj (A : Type) [DecidableEq A] (D : StrictDomainObj.{0}) :
@@ -781,7 +781,7 @@ attribute [local implicit_reducible] Tsig
 
 @[simp] theorem Tsig_map_val (A : Type) [DecidableEq A] {D E : StrictDomainObj.{0}}
     (f : Category.Hom D E) :
-    ((Tsig A).map f).1 = sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.1 := rfl
+    ((Tsig A).map f).val = sumMapSig (A := A) (h₀ := D.nonempty) (h₁ := E.nonempty) f.val := rfl
 
 /-! ## Stage 3: the domain equation `Cₐ ≅ 𝟙 + Σ_a Cₐ`.
 
@@ -1360,11 +1360,11 @@ variable {A : Type} [DecidableEq A] [Inhabited A] (B : TAlgebra (Tsig A))
 
 /-- The distinguished point `e = k(inj_𝟙)`: the image under `k` of the terminator. -/
 def descE : B.carrier.sys.Element :=
-  B.str.1.toElementMap (sinjU (h := B.carrier.nonempty))
+  B.str.val.toElementMap (sinjU (h := B.carrier.nonempty))
 
 /-- The `a`-th successor operation `f_a = k ∘ inj_a`. -/
 def descF (a : A) (y : B.carrier.sys.Element) : B.carrier.sys.Element :=
-  B.str.1.toElementMap (sinjC (h := B.carrier.nonempty) a y)
+  B.str.val.toElementMap (sinjC (h := B.carrier.nonempty) a y)
 
 /-- The recursion `φ(Λ)=z`, `φ(a·σ)=f_a(φ(σ))` on a finite string, with base value
 `z`. -/
@@ -1375,7 +1375,7 @@ def descVal (z : B.carrier.sys.Element) : Strn A → B.carrier.sys.Element
 omit [Inhabited A] in
 theorem descF_mono (a : A) {y y' : B.carrier.sys.Element} (h : y ≤ y') :
     descF B a y ≤ descF B a y' :=
-  B.str.1.toElementMap_mono (sinjC_mono h)
+  B.str.val.toElementMap_mono (sinjC_mono h)
 
 omit [Inhabited A] in
 theorem descVal_mono_z {z z' : B.carrier.sys.Element} (h : z ≤ z') :
@@ -1435,27 +1435,27 @@ def descStrict : Category.Hom (Cnobj A) B.carrier := ⟨descMap B, descMap_stric
 
 omit [Inhabited A] in
 theorem genKey (g : ApproximableMap (Cn A) B.carrier.sys) (a : A) (w : (Cn A).Element) :
-    B.str.1.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    B.str.val.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         g).toElementMap (toCC ((consMapN a).toElementMap w)))
       = descF B a (g.toElementMap w) := by
   rw [toCC_consMapN, sumMapSig_sinjC]; rfl
 
 omit [Inhabited A] in
 theorem genKey0 (g : ApproximableMap (Cn A) B.carrier.sys) :
-    B.str.1.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    B.str.val.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         g).toElementMap (toCC (strElemN ([] : Strn A))))
       = descE B := by
   rw [toCC_strElemN_nil, sumMapSig_sinjU]; rfl
 
 theorem genKeyBot (g : ApproximableMap (Cn A) B.carrier.sys) :
-    B.str.1.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    B.str.val.toElementMap ((sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         g).toElementMap (toCC (strBotN ([] : Strn A))))
       = B.carrier.sys.bot := by
   have hb : toCC (strBotN ([] : Strn A)) = (CCn A).bot := by
     rw [← Cn_bot_eq_strBotN_nil, ← ccEquiv_apply]; exact ccEquiv.map_bot
   rw [hb, isStrict_iff_apply_bot.mp (isStrict_sumMapSig (A := A) (h₀ := Cn_nonempty)
     (h₁ := B.carrier.nonempty) g)]
-  exact isStrict_iff_apply_bot.mp B.str.2
+  exact isStrict_iff_apply_bot.mp B.str.property
 
 theorem ccEquiv_symm_comp :
     (ofIso (ccEquiv (A := A)).symm).comp (ofIso ccEquiv) = idMap (Cn A) := by
@@ -1473,7 +1473,7 @@ theorem ccEquiv_comp_symm :
 
 /-- **Any map satisfying the homomorphism recursion equals `descMap`.** -/
 theorem rec_determines (g : ApproximableMap (Cn A) B.carrier.sys)
-    (hg : g = (B.str.1.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    (hg : g = (B.str.val.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         g)).comp (ofIso ccEquiv)) :
     g = descMap B := by
   have hbot : ∀ σ, g.toElementMap (strBotN σ) = descVal B B.carrier.sys.bot σ := by
@@ -1510,7 +1510,7 @@ theorem rec_determines (g : ApproximableMap (Cn A) B.carrier.sys)
 
 /-- `Cₐ`'s algebra map satisfies the recursion. -/
 theorem descMap_satisfiesRec :
-    descMap B = (B.str.1.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    descMap B = (B.str.val.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         (descMap B))).comp (ofIso ccEquiv) := by
   apply map_ext_Cn
   · intro σ
@@ -1534,7 +1534,7 @@ theorem descMap_satisfiesRec :
 
 /-- **The homomorphism square** `desc ∘ i = k ∘ T(desc)`. -/
 theorem descComm : (descMap B).comp (ofIso ccEquiv.symm)
-    = B.str.1.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
+    = B.str.val.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (h₁ := B.carrier.nonempty)
         (descMap B)) := by
   conv_lhs => rw [descMap_satisfiesRec B]
   rw [comp_assoc, ccEquiv_comp_symm, comp_idMap]
@@ -1552,11 +1552,11 @@ def descAlgHom : AlgHom (Cnalg A) B where
 `descAlgHom`. -/
 theorem descAlgHom_uniq (h' : AlgHom (Cnalg A) B) : h' = descAlgHom B := by
   obtain ⟨hom, comm⟩ := h'
-  have hg : hom.1 = descMap B := by
-    refine rec_determines B hom.1 ?_
-    have hc : hom.1.comp (ofIso ccEquiv.symm)
-        = B.str.1.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (
-          h₁ := B.carrier.nonempty) hom.1) := by
+  have hg : hom.val = descMap B := by
+    refine rec_determines B hom.val ?_
+    have hc : hom.val.comp (ofIso ccEquiv.symm)
+        = B.str.val.comp (sumMapSig (A := A) (h₀ := Cn_nonempty) (
+          h₁ := B.carrier.nonempty) hom.val) := by
       have hcomm := congrArg Subtype.val comm
       exact hcomm
     have h2 := congrArg (fun m => m.comp (ofIso ccEquiv)) hc

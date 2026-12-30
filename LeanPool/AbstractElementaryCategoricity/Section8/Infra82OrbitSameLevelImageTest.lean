@@ -124,7 +124,7 @@ theorem infra_82_orbit_same_level_image_test {K : AbstractElementaryClass.{u}}
   have hNT : N.μ ∈ T := hlev ▸ hMT
   have hinfM : ℵ₀ ≤ M.μ := W.eligible_infinite M.μ M.hμ
   have hfin : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
-  have hb : #M.bIdx < M.μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinfM
+  have hb : #M.bIdx < M.μ := (Cardinal.mk_lt_aleph0 _).trans_le hinfM
   have hidx : #(M.bIdx ⊕ ι) < M.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt hinfM hb hι

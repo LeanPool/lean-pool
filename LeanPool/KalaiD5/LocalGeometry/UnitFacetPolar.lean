@@ -123,7 +123,7 @@ private theorem census (hH : PolytopeSet H)
   rw [finsum_eq_sum_of_fintype] at hsum
   obtain ⟨h1, h2, h0⟩ := sum_eq_two (f := fun R : {R : Face H // R.rank = 4} ↦
       ((extremePoints ℝ ((R : Face H) : Set E)).ncard : ℤ) - 4)
-    (fun R ↦ by have := hge R.1 R.2; omega) hsum (a := ⟨K₁, hK₁⟩) (b := ⟨K₂, hK₂⟩)
+    (fun R ↦ by have := hge R.val R.property; omega) hsum (a := ⟨K₁, hK₁⟩) (b := ⟨K₂, hK₂⟩)
     (fun h ↦ hne (congrArg Subtype.val h)) (hge5 K₁ hK₁ hSK₁) (hge5 K₂ hK₂ hSK₂)
   refine ⟨by simp only at h1; omega, by simp only at h2; omega, fun R hR ↦ ?_⟩
   rcases h0 ⟨R, hR⟩ with h | h | h

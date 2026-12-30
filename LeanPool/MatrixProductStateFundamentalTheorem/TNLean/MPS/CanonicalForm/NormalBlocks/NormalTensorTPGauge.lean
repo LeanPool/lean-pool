@@ -106,7 +106,7 @@ theorem _root_.MPTensor.GaugeEquiv.transferMap_eq_similarityMap {A B : MPTensor 
       _ = similarityMap (D := D)
             ((X⁻¹ : GL (Fin D) ℂ) : Matrix (Fin D) (Fin D) ℂ)
             (Kraus.transferMap (ι := α) (n := Fin D) A) Y := by
-            simp [similarityMap, Matrix.conjTranspose_nonsing_inv,
+            simp [similarityMap_apply,Matrix.conjTranspose_nonsing_inv,
               hX_inv_inv, hXstar_inv_inv, Matrix.mul_assoc]
 
 /-- Gauge equivalence transports quasi-idempotence of the transfer map. -/
@@ -125,7 +125,7 @@ theorem _root_.MPTensor.GaugeEquiv.transferMap_comp_self_eq_smul_iff {A B : MPTe
     apply LinearMap.ext
     intro X
     ext i j
-    simp [e, similarityMap, LinearEquiv.conjAlgEquiv_apply, Matrix.mul_assoc]
+    simp [e, similarityMap_apply,LinearEquiv.conjAlgEquiv_apply, Matrix.mul_assoc]
   rw [hMap, hSimilarity]
   constructor
   · intro hPoly

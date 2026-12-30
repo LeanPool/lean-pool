@@ -161,7 +161,7 @@ theorem disjointFacetPairs_eq_two_mul (hX : PolytopeSet X) :
         (s : Set (Face X)).Pairwise fun K K' => Disjoint (K : Set E) (K' : Set E)} := by
   have := hX.finite_face
   have hne : ∀ K : Face X, K.rank = 4 → (K : Set E).Nonempty := fun K hK ↦
-    nonempty_iff_ne_empty.2 fun h ↦ by simp [(Face.rank_eq_zero_iff K).2 h] at hK
+    ne_empty_iff_nonempty.1 fun h ↦ by simp [(Face.rank_eq_zero_iff K).2 h] at hK
   rw [disjointFacetPairs, natCard_rel_eq_two_mul
     (r := fun K K' : Face X ↦ K.rank = 4 ∧ K'.rank = 4 ∧ Disjoint (K : Set E) (K' : Set E))
     (fun _ _ h ↦ ⟨h.2.1, h.1, h.2.2.symm⟩)
@@ -181,9 +181,9 @@ theorem disjointFacetPairs_eq_two_mul (hX : PolytopeSet X) :
 /-- The vertex terms of the dual alternating formula, as a sum over the vertices. -/
 private theorem finsum_vertex_terms (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     ∑ᶠ Y : {Y : Face X // Y.rank = 1},
-        ((Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) *
-            ((Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) - 1) -
-          2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.1 ≤ K} : ℤ)) =
+        ((Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) *
+            ((Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) - 1) -
+          2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.val ≤ K} : ℤ)) =
       ∑ w ∈ hX.extremePoints_finite.toFinset, facetExcess X w * (facetExcess X w - 1) +
         2 * charge X + 6 * flagDefect X := by
   rw [← finsum_comp_equiv hX.extremePointsEquivRankOne]
@@ -209,28 +209,28 @@ private theorem finsum_vertex_terms (hX : PolytopeSet X) (h4 : finrank ℝ (vect
 `δ_K (δ_K - 1) + 4 δ_K`. -/
 private theorem finsum_edge_terms (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     ∑ᶠ Y : {Y : Face X // Y.rank = 2},
-        ((Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) *
-            ((Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) - 1) -
-          2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.1 ≤ K} : ℤ)) =
+        ((Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) *
+            ((Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) - 1) -
+          2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.val ≤ K} : ℤ)) =
       ∑ᶠ K : {K : Face X // K.rank = 2},
-          edgeDefect X (K.1 : Set E) * (edgeDefect X (K.1 : Set E) - 1) +
+          edgeDefect X (K.val : Set E) * (edgeDefect X (K.val : Set E) - 1) +
         4 * flagDefect X := by
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2}
   have hterm : ∀ Y : {Y : Face X // Y.rank = 2},
-      (Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) *
-          ((Nat.card {K : Face X // K.rank = 4 ∧ Y.1 ≤ K} : ℤ) - 1) -
-        2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.1 ≤ K} : ℤ) =
-      edgeDefect X (Y.1 : Set E) * (edgeDefect X (Y.1 : Set E) - 1) +
-        4 * edgeDefect X (Y.1 : Set E) := by
+      (Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) *
+          ((Nat.card {K : Face X // K.rank = 4 ∧ Y.val ≤ K} : ℤ) - 1) -
+        2 * (Nat.card {K : Face X // K.rank = 3 ∧ Y.val ≤ K} : ℤ) =
+      edgeDefect X (Y.val : Set E) * (edgeDefect X (Y.val : Set E) - 1) +
+        4 * edgeDefect X (Y.val : Set E) := by
     intro Y
-    obtain ⟨a, -, b, -, -, hG⟩ := (Face.rank_eq_two_iff hX Y.1).1 Y.2
-    have hc : ∀ j, Nat.card {K : Face X // K.rank = j ∧ Y.1 ≤ K} =
+    obtain ⟨a, -, b, -, -, hG⟩ := (Face.rank_eq_two_iff hX Y.val).1 Y.property
+    have hc : ∀ j, Nat.card {K : Face X // K.rank = j ∧ Y.val ≤ K} =
         Nat.card {K : Face X // K.rank = j ∧ segment ℝ a b ⊆ (K : Set E)} := fun j ↦
       Nat.card_congr (Equiv.subtypeEquivRight fun K ↦ and_congr_right fun _ ↦ by
         rw [← hG]
         exact Iff.rfl)
-    rw [hc 4, hc 3, ← hX.natCard_facets_supset_edge_eq h4 ⟨Y.1, Y.2, hG⟩, edgeDefect, hG]
+    rw [hc 4, hc 3, ← hX.natCard_facets_supset_edge_eq h4 ⟨Y.val, Y.property, hG⟩, edgeDefect, hG]
     ring
   rw [finsum_congr hterm, ← hX.finsum_edgeDefect h4]
   simp only [finsum_eq_sum_of_fintype]
@@ -243,7 +243,7 @@ theorem disjointFacetPairs_eq (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan
     (disjointFacetPairs X : ℤ) = facetSurplus X * (facetSurplus X + 7) - 2 * vertexSurplus X -
       4 * charge X - 2 * flagDefect X +
       ∑ᶠ K : {K : Face X // K.rank = 2},
-        edgeDefect X (K.1 : Set E) * (edgeDefect X (K.1 : Set E) - 1) -
+        edgeDefect X (K.val : Set E) * (edgeDefect X (K.val : Set E) - 1) -
       ∑ w ∈ hX.extremePoints_finite.toFinset, facetExcess X w * (facetExcess X w - 1) := by
   have heul := hX.euler_four h4
   rw [hX.natCard_rank_eq_one] at heul
@@ -259,7 +259,7 @@ theorem packing_exact (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) 
         (disjointFacetPairs X : ℤ) =
       ∑ w ∈ hX.extremePoints_finite.toFinset, facetExcess X w * (facetExcess X w - 1) -
         ∑ᶠ K : {K : Face X // K.rank = 2},
-          edgeDefect X (K.1 : Set E) * (edgeDefect X (K.1 : Set E) - 1) := by
+          edgeDefect X (K.val : Set E) * (edgeDefect X (K.val : Set E) - 1) := by
   rw [hX.toricG2_eq_of_finrank_eq_four h4, hX.disjointFacetPairs_eq h4]
   ring
 
@@ -268,13 +268,13 @@ theorem packing_exact (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) 
 /-- The sum of the edge terms `T_K = δ_K (∑_{x ∈ K} α_x - 2 δ_K)`:
 `∑_K T_K = ∑_w α_w (2 β_w - α_w) - 2 ∑_K δ_K (δ_K - 1) - 2 z`. -/
 private theorem finsum_edgeTerm (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
-    ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-        ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-          2 * edgeDefect X (K.1 : Set E)) =
+    ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+        ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+          2 * edgeDefect X (K.val : Set E)) =
       ∑ w ∈ hX.extremePoints_finite.toFinset,
           degreeExcess X w * (2 * facetExcess X w - degreeExcess X w) -
         2 * ∑ᶠ K : {K : Face X // K.rank = 2},
-          edgeDefect X (K.1 : Set E) * (edgeDefect X (K.1 : Set E) - 1) -
+          edgeDefect X (K.val : Set E) * (edgeDefect X (K.val : Set E) - 1) -
         2 * flagDefect X := by
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2}
@@ -293,9 +293,9 @@ theorem packing_remainder_charge (hX : PolytopeSet X) (h4 : finrank ℝ (vectorS
       ∑ w ∈ hX.extremePoints_finite.toFinset,
           ((degreeExcess X w - facetExcess X w) * (degreeExcess X w - facetExcess X w - 1) +
             facetExcess X w * (facetExcess X w - 1)) +
-        ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-          ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-            2 * edgeDefect X (K.1 : Set E)) := by
+        ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+          ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+            2 * edgeDefect X (K.val : Set E)) := by
   have hv : ∑ w ∈ hX.extremePoints_finite.toFinset,
         ((degreeExcess X w - facetExcess X w) * (degreeExcess X w - facetExcess X w - 1) +
           facetExcess X w * (facetExcess X w - 1)) +
@@ -321,9 +321,9 @@ theorem packing_remainder_defect (hX : PolytopeSet X) (h4 : finrank ℝ (vectorS
       ∑ w ∈ hX.extremePoints_finite.toFinset,
           ((degreeExcess X w - facetExcess X w) ^ 2 + facetExcess X w ^ 2 +
             3 * degreeExcess X w - 4 * facetExcess X w) +
-        ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-          ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-            2 * edgeDefect X (K.1 : Set E)) := by
+        ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+          ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+            2 * edgeDefect X (K.val : Set E)) := by
   have hv : ∑ w ∈ hX.extremePoints_finite.toFinset,
         ((degreeExcess X w - facetExcess X w) ^ 2 + facetExcess X w ^ 2 +
           3 * degreeExcess X w - 4 * facetExcess X w) =
@@ -345,11 +345,11 @@ theorem packing_remainder_defect (hX : PolytopeSet X) (h4 : finrank ℝ (vectorS
 of a four-polytope, since `0 ≤ δ_K ≤ α_w` at both ends `w` of `K`. -/
 theorem edgeTerm_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
     (K : {K : Face X // K.rank = 2}) :
-    0 ≤ edgeDefect X (K.1 : Set E) *
-      ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-        2 * edgeDefect X (K.1 : Set E)) := by
-  obtain ⟨a, ha, b, hb, hab, hG⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
-  have hE : IsEdge X a b := ⟨K.1, K.2, hG⟩
+    0 ≤ edgeDefect X (K.val : Set E) *
+      ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+        2 * edgeDefect X (K.val : Set E)) := by
+  obtain ⟨a, ha, b, hb, hab, hG⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
+  have hE : IsEdge X a b := ⟨K.val, K.property, hG⟩
   have h0 := hX.edgeDefect_nonneg h4 ha hE
   have hla := hX.edgeDefect_le_degreeExcess h4 ha hE
   have hlb := hX.edgeDefect_le_degreeExcess h4 hb hE.symm
@@ -360,9 +360,9 @@ theorem edgeTerm_nonneg (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X
 /-- The sum of the edge terms is nonnegative. -/
 private theorem finsum_edgeTerm_nonneg (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
-    0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) *
-      ((∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) -
-        2 * edgeDefect X (K.1 : Set E)) :=
+    0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) *
+      ((∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) -
+        2 * edgeDefect X (K.val : Set E)) :=
   finsum_nonneg (hX.edgeTerm_nonneg h4)
 
 /-! ### (e) Packing -/

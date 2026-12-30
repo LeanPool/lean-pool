@@ -377,6 +377,31 @@ theorem integral_region_drift_cutoff_eq_zero {B : ℝ → Vec 2 → Vec 2} {u : 
   rw [Set.uIoc_of_le ht.1] at hsI
   exact hs ⟨hsI.1, lt_of_le_of_ne (hsI.2.trans ht.2) hs1⟩
 
+private theorem tendsto_cutoff_gradient_error_sq {B : ℝ → Vec 2 → Vec 2} {κ : ℝ}
+    {f : Vec 2 → ℝ} {u : ℝ → Vec 2 → ℝ} {D : ℝ → Vec 2 → Vec 2}
+    (hu : IsWeakSolutionGrad B κ f u D) {C : ℝ}
+    (hC : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x, ‖B t x‖ ≤ C) (k : Fin 2) :
+    Tendsto (fun N => ∫ p in timeCube, (B p.1 p.2 k *
+      (D p.1 p.2 k - spaceGrad (weakFourierModeProjection N u p.1) p.2 k)) ^ 2) atTop (𝓝 0) := by
+  have hlim := weakFourierProjection_gradient_spacetime_L2_tendsto hu k
+  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 ⟨le_rfl, zero_le_one⟩ 0)
+  refine squeeze_zero (fun N => integral_nonneg fun p => sq_nonneg _) (fun N => ?_)
+    (by simpa using hlim.const_mul (C ^ 2))
+  have hint : Integrable (fun p : ℝ × Vec 2 =>
+      (D p.1 p.2 k - spaceGrad (weakFourierModeProjection N u p.1) p.2 k) ^ 2)
+      (volume.restrict timeCube) :=
+    ((hu.2.2.2.1 k).sub (weakEnergyGradient_memLp hu N k)).integrable_sq
+  rw [← integral_const_mul]
+  refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun p => sq_nonneg _)
+    (hint.const_mul _) ?_
+  filter_upwards [ae_restrict_mem WeakEnergyPassage.weakEnergy_timeCube_measurable] with p hp
+  have hb : |B p.1 p.2 k| ≤ C := by
+    simpa [Real.norm_eq_abs] using
+      (norm_le_pi_norm (B p.1 p.2) k).trans (hC p.1 ⟨hp.1.1.le, hp.1.2.le⟩ p.2)
+  rw [mul_pow]
+  exact mul_le_mul_of_nonneg_right (by nlinarith [abs_nonneg (B p.1 p.2 k), sq_abs (B p.1 p.2 k)])
+    (sq_nonneg _)
+
 /-- **The drift term tends to zero.** -/
 theorem tendsto_cutoff_drift_pairing_zero {B : ℝ → Vec 2 → Vec 2} {κ : ℝ} {f : Vec 2 → ℝ}
     {u : ℝ → Vec 2 → ℝ} {D : ℝ → Vec 2 → Vec 2} (hu : IsWeakSolutionGrad B κ f u D)
@@ -483,26 +508,7 @@ theorem tendsto_cutoff_drift_pairing_zero {B : ℝ → Vec 2 → Vec 2} {κ : �
     congr 1
     funext p
     ring
-  have hXk : ∀ k : Fin 2, Tendsto (fun N => ∫ p in timeCube, (B p.1 p.2 k *
-      (D p.1 p.2 k - spaceGrad (weakFourierModeProjection N u p.1) p.2 k)) ^ 2) atTop (𝓝 0) := by
-    intro k
-    have hlim := weakFourierProjection_gradient_spacetime_L2_tendsto hu k
-    have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 ⟨le_rfl, zero_le_one⟩ 0)
-    refine squeeze_zero (fun N => integral_nonneg fun p => sq_nonneg _) (fun N => ?_)
-      (by simpa using hlim.const_mul (C ^ 2))
-    have hint : Integrable (fun p : ℝ × Vec 2 =>
-        (D p.1 p.2 k - spaceGrad (weakFourierModeProjection N u p.1) p.2 k) ^ 2)
-        (volume.restrict timeCube) := ((hu.2.2.2.1 k).sub (hgN N k)).integrable_sq
-    rw [← integral_const_mul]
-    refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun p => sq_nonneg _)
-      (hint.const_mul _) ?_
-    filter_upwards [ae_restrict_mem WeakEnergyPassage.weakEnergy_timeCube_measurable] with p hp
-    have hb : |B p.1 p.2 k| ≤ C := by
-      simpa [Real.norm_eq_abs] using
-        (norm_le_pi_norm (B p.1 p.2) k).trans (hC p.1 ⟨hp.1.1.le, hp.1.2.le⟩ p.2)
-    rw [mul_pow]
-    exact mul_le_mul_of_nonneg_right (by nlinarith [abs_nonneg (B p.1 p.2 k), sq_abs (B p.1 p.2 k)])
-      (sq_nonneg _)
+  have hXk := tendsto_cutoff_gradient_error_sq hu hC
   -- memberships of the pieces
   have hX0mem : ∀ N, MemLp (fun p : ℝ × Vec 2 =>
       weakFourierModeProjection N (fun s x => Homogenization.vecDot (B s x) (D s x)) p.1 p.2 -

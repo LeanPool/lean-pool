@@ -51,7 +51,7 @@ theorem IsClosedDisc.exists_isChart {D : Set S} (hD : IsClosedDisc D) :
 
 theorem discBd_subset (D : Set S) : discBd D ⊆ D := by
   rintro _ ⟨x, -, rfl⟩
-  exact x.2
+  exact x.property
 
 namespace IsChart
 
@@ -162,10 +162,12 @@ theorem disc_iArc : DiscIArcStatement.{u} := by
   have hinjh : InjOn h D := c.gh.injOn
   have hsF : s ∈ F ∩ discBd D := hmeet ▸ Or.inl rfl
   have htF : t ∈ F ∩ discBd D := hmeet ▸ Or.inr rfl
-  let e : 𝕀 → ℂ := fun u => h (f u).1
+  let e : 𝕀 → ℂ := fun u => h (f u).val
   have he : IsArcMap e := by
-    refine ⟨c.hc.comp_continuous (continuous_subtype_val.comp f.continuous) fun u => hFD (f u).2,
-      fun u v huv => f.injective (Subtype.ext (hinjh (hFD (f u).2) (hFD (f v).2) huv))⟩
+    refine ⟨c.hc.comp_continuous (continuous_subtypeVal.comp f.continuous) fun u => hFD
+        (f u).property,
+      fun u v huv => f.injective (Subtype.ext (hinjh (hFD (f u).property)
+          (hFD (f v).property) huv))⟩
   have he0 : e 0 = h s := by
     simp only [e, hf0]
   have he1 : e 1 = h t := by
@@ -180,12 +182,12 @@ theorem disc_iArc : DiscIArcStatement.{u} := by
   have hin : ∀ u : 𝕀, u ≠ 0 → u ≠ 1 → e u ∈ inner (sphere (0 : ℂ) 1) := by
     intro u h0 h1
     rw [inner_sphere, mem_ball_zero_iff]
-    refine lt_of_le_of_ne (mem_closedBall_zero_iff.mp (c.hm (hFD (f u).2))) fun hn => ?_
+    refine lt_of_le_of_ne (mem_closedBall_zero_iff.mp (c.hm (hFD (f u).property))) fun hn => ?_
     have hz : e u ∈ sphere (0 : ℂ) 1 := mem_sphere_zero_iff_norm.mpr hn
     rw [← c.bd] at hz
     obtain ⟨x, hx, hxe⟩ := hz
-    have hxu : x = (f u).1 := hinjh (discBd_subset D hx) (hFD (f u).2) hxe
-    have hmem : (f u).1 ∈ F ∩ discBd D := ⟨(f u).2, hxu ▸ hx⟩
+    have hxu : x = (f u).val := hinjh (discBd_subset D hx) (hFD (f u).property) hxe
+    have hmem : (f u).val ∈ F ∩ discBd D := ⟨(f u).property, hxu ▸ hx⟩
     rw [hmeet] at hmem
     rcases hmem with h' | h'
     · exact h0 (f.injective (Subtype.ext (h'.trans hf0.symm)))
@@ -199,7 +201,7 @@ theorem disc_iArc : DiscIArcStatement.{u} := by
     · rintro ⟨x, hx, rfl⟩
       exact ⟨f.symm ⟨x, hx⟩, by simp [e]⟩
     · rintro ⟨u, rfl⟩
-      exact ⟨(f u).1, (f u).2, rfl⟩
+      exact ⟨(f u).val, (f u).property, rfl⟩
   have hFg : g '' range e = F := by
     rw [← hFe]
     exact c.g_h hFD

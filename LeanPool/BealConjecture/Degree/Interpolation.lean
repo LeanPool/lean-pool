@@ -118,7 +118,7 @@ private theorem extract1 (hv : IsNonarchimedean v) (hs : ∀ x ∈ S, v x ≤ 1)
   · intro x
     rw [map_inv₀, map_prod, ← one_div]
     apply (one_div_le_one_div_of_le (pow_pos hp _) (hsp _ x.property)).trans
-    rw [e, ← exp_nat_mul, one_div, ← exp_neg]
+    rw [e, ← exp_natCast_mul, one_div, ← exp_neg]
     push_cast; exact (congrArg exp (by ring)).le
   · intro m hmd
     have deg : (X^m : K[X]).degree < #s := by

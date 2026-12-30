@@ -106,7 +106,7 @@ omit e he in
 private theorem facet_aux' {Y : Set E} (hY : PolytopeSet Y) (G : Face Y) (hG : G.rank = 5) :
     PolytopeSet (G : Set E) ∧ finrank ℝ (vectorSpan ℝ (G : Set E)) = 4 := by
   refine ⟨G.isFaceOf.polytopeSet hY, ?_⟩
-  have hne : (G : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : (G : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     have := (Face.rank_eq_zero_iff G).2 h0
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -120,11 +120,12 @@ lemma
 private theorem two_mul_charge_eq_sum' (hX : PolytopeSet X) [Fintype (extremePoints ℝ X)]
     (F : Face X) (hF : F.rank = 5) :
     2 * charge (F : Set E) =
-      ∑ w : extremePoints ℝ X, if w.1 ∈ (F : Set E) then degreeExcess (F : Set E) w.1 else 0 := by
+      ∑ w : extremePoints ℝ X, if w.val ∈ (F : Set E) then degreeExcess
+          (F : Set E) w.val else 0 := by
   classical
   obtain ⟨hFp, h4⟩ := facet_aux' hX F hF
   rw [← hFp.sum_degreeExcess h4, ← finsum_eq_sum_of_fintype (fun w : extremePoints ℝ X ↦
-      if w.1 ∈ (F : Set E) then degreeExcess (F : Set E) w.1 else 0),
+      if w.val ∈ (F : Set E) then degreeExcess (F : Set E) w.val else 0),
     finsum_set_coe_eq_finsum_mem (extremePoints ℝ X)
       (f := fun w ↦ if w ∈ (F : Set E) then degreeExcess (F : Set E) w else 0),
     finsum_mem_eq_finite_toFinset_sum _ hX.extremePoints_finite, ← Finset.sum_filter]
@@ -139,10 +140,10 @@ private theorem two_mul_charge_eq_sum' (hX : PolytopeSet X) [Fintype (extremePoi
 of rank `1` of `X` are matched with those of rank `5` of `Z`. -/
 private theorem exists_vertexEquiv' (hX : PolytopeSet X) :
     ∃ Φ : extremePoints ℝ X ≃ {G : Face Z // G.rank = 5},
-      ∀ (w : extremePoints ℝ X) (W : Face X), (W : Set E) = {w.1} →
-        OrderDual.ofDual (e W) = (Φ w).1 := by
+      ∀ (w : extremePoints ℝ X) (W : Face X), (W : Set E) = {w.val} →
+        OrderDual.ofDual (e W) = (Φ w).val := by
   let W : extremePoints ℝ X → Face X := fun w ↦
-    ⟨{w.1}, convex_singleton _, isExtreme_singleton.2 w.2⟩
+    ⟨{w.val}, convex_singleton _, isExtreme_singleton.2 w.property⟩
   have hW1 : ∀ w, (W w).rank = 1 := fun w ↦ Face.rank_eq_one_of_coe_eq_singleton _ rfl
   let f : extremePoints ℝ X → {G : Face Z // G.rank = 5} := fun w ↦
     ⟨OrderDual.ofDual (e (W w)), by have := he (W w); rw [hW1] at this; omega⟩
@@ -150,19 +151,19 @@ private theorem exists_vertexEquiv' (hX : PolytopeSet X) :
     constructor
     · intro w w' h
       have h1 : W w = W w' := e.injective (OrderDual.ofDual.injective (congrArg Subtype.val h))
-      have h2 : ({w.1} : Set E) = {w'.1} := congrArg (fun K : Face X ↦ (K : Set E)) h1
+      have h2 : ({w.val} : Set E) = {w'.val} := congrArg (fun K : Face X ↦ (K : Set E)) h1
       exact Subtype.ext (singleton_injective h2)
     · intro G
-      have hK : (e.symm (OrderDual.toDual G.1)).rank = 1 := by
-        have := he (e.symm (OrderDual.toDual G.1))
+      have hK : (e.symm (OrderDual.toDual G.val)).rank = 1 := by
+        have := he (e.symm (OrderDual.toDual G.val))
         rw [OrderIso.apply_symm_apply] at this
-        have := G.2
+        have := G.property
         simp only [OrderDual.ofDual_toDual] at *
         omega
       obtain ⟨v, hv, hKv⟩ := (Face.rank_eq_one_iff hX _).1 hK
       refine ⟨⟨v, hv⟩, Subtype.ext ?_⟩
-      have : W ⟨v, hv⟩ = e.symm (OrderDual.toDual G.1) := SetLike.coe_injective hKv.symm
-      change OrderDual.ofDual (e (W ⟨v, hv⟩)) = G.1
+      have : W ⟨v, hv⟩ = e.symm (OrderDual.toDual G.val) := SetLike.coe_injective hKv.symm
+      change OrderDual.ofDual (e (W ⟨v, hv⟩)) = G.val
       rw [this, OrderIso.apply_symm_apply]
       rfl
   refine ⟨Equiv.ofBijective f hf, fun w W' hW' ↦ ?_⟩
@@ -173,10 +174,10 @@ private theorem exists_vertexEquiv' (hX : PolytopeSet X) :
 /-- `F ↦ y_F` assigns to every facet `F` of `X` the vertex `y_F` of `Z` with `e F = {y_F}`. -/
 private theorem exists_facetVertex' (hZ : PolytopeSet Z) :
     ∃ y : {F : Face X // F.rank = 5} → E', ∀ F, y F ∈ extremePoints ℝ Z ∧
-      ((OrderDual.ofDual (e F.1) : Face Z) : Set E') = {y F} := by
+      ((OrderDual.ofDual (e F.val) : Face Z) : Set E') = {y F} := by
   have : ∀ F : {F : Face X // F.rank = 5}, ∃ y ∈ extremePoints ℝ Z,
-      ((OrderDual.ofDual (e F.1) : Face Z) : Set E') = {y} := fun F ↦
-    (Face.rank_eq_one_iff hZ _).1 (by have := he F.1; have := F.2; omega)
+      ((OrderDual.ofDual (e F.val) : Face Z) : Set E') = {y} := fun F ↦
+    (Face.rank_eq_one_iff hZ _).1 (by have := he F.val; have := F.property; omega)
   choose y hy using this
   exact ⟨y, fun F ↦ ⟨(hy F).1, (hy F).2⟩⟩
 
@@ -187,10 +188,10 @@ pass through `w`: by the exchange they are the labels `β^{G_w}_{y_F}` at distin
 `G_w`, each in `[0, u(G_w)]`, summing to at most `u(G_w) + z(G_w)`. -/
 private theorem sum_ite_degreeExcess_le' (hZ : PolytopeSet Z)
     (I : Finset {F : Face X // F.rank = 5}) {y : {F : Face X // F.rank = 5} → E'}
-    (hy : ∀ F, y F ∈ extremePoints ℝ Z ∧ ((OrderDual.ofDual (e F.1) : Face Z) : Set E') = {y F})
+    (hy : ∀ F, y F ∈ extremePoints ℝ Z ∧ ((OrderDual.ofDual (e F.val) : Face Z) : Set E') = {y F})
     {W : Face X} {w : E} (hW : (W : Set E) = {w}) {p : ℕ}
-    (hp : (I.filter fun F ↦ w ∈ (F.1 : Set E)).card ≤ p) :
-    ∑ F ∈ I, (if w ∈ (F.1 : Set E) then degreeExcess (F.1 : Set E) w else 0) ≤
+    (hp : (I.filter fun F ↦ w ∈ (F.val : Set E)).card ≤ p) :
+    ∑ F ∈ I, (if w ∈ (F.val : Set E) then degreeExcess (F.val : Set E) w else 0) ≤
       min ((p : ℤ) * charge ((OrderDual.ofDual (e W) : Face Z) : Set E'))
         (charge ((OrderDual.ofDual (e W) : Face Z) : Set E') +
           flagDefect ((OrderDual.ofDual (e W) : Face Z) : Set E')) := by
@@ -201,10 +202,10 @@ private theorem sum_ite_degreeExcess_le' (hZ : PolytopeSet Z)
     omega)
   set G : Face Z := OrderDual.ofDual (e W) with hG
   have hu := hGp.charge_nonneg_of_finrank_eq_four h4
-  set S := I.filter fun F ↦ w ∈ (F.1 : Set E) with hS
+  set S := I.filter fun F ↦ w ∈ (F.val : Set E) with hS
   have hinj : Set.InjOn y (S : Set {F : Face X // F.rank = 5}) := fun F _ F' _ h ↦ by
-    have h1 : ((OrderDual.ofDual (e F.1) : Face Z) : Set E') =
-        ((OrderDual.ofDual (e F'.1) : Face Z) : Set E') := by
+    have h1 : ((OrderDual.ofDual (e F.val) : Face Z) : Set E') =
+        ((OrderDual.ofDual (e F'.val) : Face Z) : Set E') := by
       rw [(hy F).2, (hy F').2, h]
     exact Subtype.ext (e.injective (OrderDual.ofDual.injective (SetLike.coe_injective h1)))
   have hsub : S.image y ⊆ hGp.extremePoints_finite.toFinset := by
@@ -242,27 +243,29 @@ of facets of `X` such that every vertex of `X` lies in at most `p` facets of `I`
 `two_mul_sum_charge_le_antiEquiv` is the case `p = |I|`. -/
 theorem two_mul_sum_charge_le_antiEquiv_of_card_le (hX : PolytopeSet X) (hZ : PolytopeSet Z)
     (I : Finset {F : Face X // F.rank = 5}) {p : ℕ}
-    (hp : ∀ w ∈ extremePoints ℝ X, (I.filter fun F ↦ w ∈ (F.1 : Set E)).card ≤ p) :
-    2 * ∑ F ∈ I, charge (F.1 : Set E) ≤
+    (hp : ∀ w ∈ extremePoints ℝ X, (I.filter fun F ↦ w ∈ (F.val : Set E)).card ≤ p) :
+    2 * ∑ F ∈ I, charge (F.val : Set E) ≤
       ∑ᶠ G : {G : Face Z // G.rank = 5},
-        min ((p : ℤ) * charge (G.1 : Set E'))
-          (charge (G.1 : Set E') + flagDefect (G.1 : Set E')) := by
+        min ((p : ℤ) * charge (G.val : Set E'))
+          (charge (G.val : Set E') + flagDefect (G.val : Set E')) := by
   classical
   have : Fintype (extremePoints ℝ X) := hX.extremePoints_finite.fintype
   have := hZ.finite_face
   obtain ⟨Φ, hΦ⟩ := exists_vertexEquiv' e he hX
   obtain ⟨y, hy⟩ := exists_facetVertex' e he hZ
   rw [Finset.mul_sum, ← finsum_comp_equiv Φ, finsum_eq_sum_of_fintype]
-  calc ∑ F ∈ I, 2 * charge (F.1 : Set E)
+  calc ∑ F ∈ I, 2 * charge (F.val : Set E)
       = ∑ F ∈ I, ∑ w : extremePoints ℝ X,
-          if w.1 ∈ (F.1 : Set E) then degreeExcess (F.1 : Set E) w.1 else 0 :=
-        Finset.sum_congr rfl fun F _ ↦ two_mul_charge_eq_sum' hX F.1 F.2
+          if w.val ∈ (F.val : Set E) then degreeExcess (F.val : Set E) w.val else 0 :=
+        Finset.sum_congr rfl fun F _ ↦ two_mul_charge_eq_sum' hX F.val F.property
     _ = ∑ w : extremePoints ℝ X, ∑ F ∈ I,
-          if w.1 ∈ (F.1 : Set E) then degreeExcess (F.1 : Set E) w.1 else 0 := Finset.sum_comm
+          if w.val ∈ (F.val : Set E) then degreeExcess (F.val : Set E) w.val else 0 :=
+              Finset.sum_comm
     _ ≤ _ := Finset.sum_le_sum fun w _ ↦ by
-        have hW : ((⟨{w.1}, convex_singleton _, isExtreme_singleton.2 w.2⟩ : Face X) : Set E) =
-            {w.1} := rfl
-        have := sum_ite_degreeExcess_le' e he hZ I hy hW (hp w.1 w.2)
+        have hW : ((⟨{w.val}, convex_singleton _,
+            isExtreme_singleton.2 w.property⟩ : Face X) : Set E) =
+            {w.val} := rfl
+        have := sum_ite_degreeExcess_le' e he hZ I hy hW (hp w.val w.property)
         rwa [hΦ w _ hW] at this
 
 end Abstract
@@ -281,41 +284,42 @@ variable {E E' : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup E'] [Modul
 /-- The antipode `F ↦ -F` on the facets of a set centred at `0`. -/
 private def antipodeFacet (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     {G : Face X // G.rank = 5} :=
-  ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩,
-    (Face.rank_eq_of_coe_eq_neg (F := G.1) rfl).trans G.2⟩
+  ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+    (Face.rank_eq_of_coe_eq_neg (F := G.val) rfl).trans G.property⟩
 
 private theorem antipodeFacet_involutive (hc : CentralAt 0 X) :
     Function.Involutive (antipodeFacet hc) := fun G ↦
-  Subtype.ext (SetLike.coe_injective (neg_neg (G.1 : Set E)))
+  Subtype.ext (SetLike.coe_injective (neg_neg (G.val : Set E)))
 
 /-- A facet of a set `X` with `dim X = 5` is a proper face: it has rank `5`, and `X` has rank
 `6`. -/
 private theorem facet_ne_self (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
-    (G : {G : Face X // G.rank = 5}) : (G.1 : Set E) ≠ X := by
+    (G : {G : Face X // G.rank = 5}) : (G.val : Set E) ≠ X := by
   intro h
-  have hne : (G.1 : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
-    have := (Face.rank_eq_zero_iff G.1).2 h0
-    have := G.2
+  have hne : (G.val : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
+    have := (Face.rank_eq_zero_iff G.val).2 h0
+    have := G.property
     omega
-  have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hne
-  have := G.2
+  have := Face.rank_eq_finrank_vectorSpan_add_one G.val hne
+  have := G.property
   rw [h] at *
   omega
 
 private theorem antipodeFacet_ne_self (hc : CentralAt 0 X) (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
     (G : {G : Face X // G.rank = 5}) : antipodeFacet hc G ≠ G := by
   intro h
-  have hne : (G.1 : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
-    have := (Face.rank_eq_zero_iff G.1).2 h0
-    have := G.2
+  have hne : (G.val : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
+    have := (Face.rank_eq_zero_iff G.val).2 h0
+    have := G.property
     omega
-  exact hc.neg_ne_self G.1.isFaceOf hne (facet_ne_self h5 G) (congrArg (fun K ↦ (K.1 : Set E)) h)
+  exact hc.neg_ne_self G.val.isFaceOf hne (facet_ne_self h5 G) (congrArg (fun K ↦
+      (K.val : Set E)) h)
 
 private theorem antipodalSetoid_r_iff' (hc : CentralAt 0 X) (G H : {G : Face X // G.rank = 5}) :
     (antipodalSetoid X 5).r G H ↔ H = G ∨ H = antipodeFacet hc G := by
-  change (H.1 : Set E) = G.1 ∨ (H.1 : Set E) = -(G.1 : Set E) ↔ _
+  change (H.val : Set E) = G.val ∨ (H.val : Set E) = -(G.val : Set E) ↔ _
   rw [Subtype.ext_iff, Subtype.ext_iff, SetLike.coe_set_eq,
-    ← SetLike.coe_set_eq (q := (antipodeFacet hc G).1)]
+    ← SetLike.coe_set_eq (q := (antipodeFacet hc G).val)]
   rfl
 
 /-- The antipodal pair `{F, -F}` of a facet `F`. -/
@@ -329,11 +333,11 @@ private theorem sum_facets_in_eq_two_mul (hX : PolytopeSet X) (hc : CentralAt 0 
     (h5 : finrank ℝ (vectorSpan ℝ X) = 5) [Fintype {F : Face X // F.rank = 5}]
     (I : Finset (AntipodalPairs X 5)) :
     ∑ F ∈ Finset.univ.filter (fun F : {F : Face X // F.rank = 5} ↦ pairOf X F ∈ I),
-        charge (F.1 : Set E) = 2 * ∑ π ∈ I, pairLift charge charge_neg π := by
+        charge (F.val : Set E) = 2 * ∑ π ∈ I, pairLift charge charge_neg π := by
   have := hX.finite_face
   have hg : (fun F : {F : Face X // F.rank = 5} ↦
-      if pairOf X F ∈ I then charge (F.1 : Set E) else 0) ∘ antipodeFacet hc =
-      fun F ↦ if pairOf X F ∈ I then charge (F.1 : Set E) else 0 := by
+      if pairOf X F ∈ I then charge (F.val : Set E) else 0) ∘ antipodeFacet hc =
+      fun F ↦ if pairOf X F ∈ I then charge (F.val : Set E) else 0 := by
     funext F
     have hq : pairOf X (antipodeFacet hc F) = pairOf X F :=
       (Quotient.sound ((antipodalSetoid_r_iff' hc F _).2 (Or.inr rfl))).symm
@@ -343,7 +347,7 @@ private theorem sum_facets_in_eq_two_mul (hX : PolytopeSet X) (hc : CentralAt 0 
     (antipodeFacet_ne_self hc h5) (antipodalSetoid_r_iff' hc) hg
   have hlift : ∀ π : AntipodalPairs X 5,
       Quotient.lift (fun F : {F : Face X // F.rank = 5} ↦
-        if pairOf X F ∈ I then charge (F.1 : Set E) else 0)
+        if pairOf X F ∈ I then charge (F.val : Set E) else 0)
           (eq_of_rel_of_comp_eq (antipodalSetoid_r_iff' hc) hg) π =
         if π ∈ I then pairLift charge charge_neg π else 0 := fun π ↦
     Quotient.inductionOn π fun _ ↦ rfl
@@ -362,15 +366,15 @@ both `w` and `-w`. So at most `|I|` facets in the pairs of `I` pass through `w`.
 private theorem card_filter_mem_le (hc : CentralAt 0 X) (h5 : finrank ℝ (vectorSpan ℝ X) = 5)
     [Fintype {F : Face X // F.rank = 5}] (I : Finset (AntipodalPairs X 5)) (w : E) :
     ((Finset.univ.filter (fun F : {F : Face X // F.rank = 5} ↦ pairOf X F ∈ I)).filter
-      fun F ↦ w ∈ (F.1 : Set E)).card ≤ I.card := by
+      fun F ↦ w ∈ (F.val : Set E)).card ≤ I.card := by
   refine Finset.card_le_card_of_injOn (pairOf X) (fun F hF ↦ ?_) (fun F hF F' hF' h ↦ ?_)
   · exact (Finset.mem_filter.1 (Finset.mem_filter.1 hF).1).2
-  · have hw : w ∈ (F.1 : Set E) := (Finset.mem_filter.1 hF).2
-    have hw' : w ∈ (F'.1 : Set E) := (Finset.mem_filter.1 hF').2
+  · have hw : w ∈ (F.val : Set E) := (Finset.mem_filter.1 hF).2
+    have hw' : w ∈ (F'.val : Set E) := (Finset.mem_filter.1 hF').2
     rcases (Quotient.exact h : (antipodalSetoid X 5).r F F') with h1 | h1
     · exact Subtype.ext (SetLike.coe_injective h1).symm
     · refine absurd ?_ (facet_ne_self h5 F)
-      refine hc.eq_of_mem_of_neg_mem F.1.isFaceOf hw ?_
+      refine hc.eq_of_mem_of_neg_mem F.val.isFaceOf hw ?_
       rw [h1] at hw'
       simpa using hw'
 
@@ -475,8 +479,8 @@ omit [FiniteDimensional ℝ E] in
 private theorem pairLift_charge_nonneg {X : Set E} (hX : PolytopeSet X)
     (π : AntipodalPairs X 5) : 0 ≤ pairLift charge charge_neg π :=
   Quotient.inductionOn π fun F ↦
-    (PolytopeSet.facet_aux' hX F.1 F.2).1.charge_nonneg_of_finrank_eq_four
-      (PolytopeSet.facet_aux' hX F.1 F.2).2
+    (PolytopeSet.facet_aux' hX F.val F.property).1.charge_nonneg_of_finrank_eq_four
+      (PolytopeSet.facet_aux' hX F.val F.property).2
 
 /-- **Part (f)**: `2 u(π) ≤ s` for every antipodal facet pair `π` of `P`, where `s`
 is the charge sum over the antipodal facet pairs of `polar P` (`p = 1` in (e)). -/

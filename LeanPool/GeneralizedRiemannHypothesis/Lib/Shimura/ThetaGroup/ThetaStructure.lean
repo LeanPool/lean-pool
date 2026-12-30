@@ -24,7 +24,7 @@ open AddChar AlgebraicGeometry CategoryTheory Fint Set Submodule Over
 attribute [local simp] IsTranslationLift smul_smul
 
 variable {R} [CommRing R] {A : Over (Spec ⟨R⟩)} {ι} {L :
-  LineBundle A.1 ι} [AddObj A] {z Φ} {H : Type} [AddCommGroup H]
+  LineBundle A.left ι} [AddObj A] {z Φ} {H : Type} [AddCommGroup H]
 
 lemma IsTranslationLift.mul {w Ψ} (h : IsTranslationLift L z Φ) (h' : IsTranslationLift L w Ψ) :
   IsTranslationLift L (z + w) (Φ * Ψ) := by simpa [← comp_left, add_assoc] using! h.comp h'
@@ -47,8 +47,8 @@ Lg. -/
 structure IsThetaStructure (Lg : AddSubgroup H) (η : H →+ (_ ⟶ A)) {N} hN (c : H →
   AddChar H R) where
   neg_eq_swap s t : c s (-t) = c t s
-  theta_law (m : ℤˣ) s : ∃ Φ : Module.End R _, IsSectionLift N N ((m.1 • 𝟙 A) ≫ translation
-    (η s)).left Φ ∧ ∀ t, Φ (coordSection hN t) = c s t • coordSection hN (m.1 • (s + t))
+  theta_law (m : ℤˣ) s : ∃ Φ : Module.End R _, IsSectionLift N N ((m.val • 𝟙 A) ≫ translation
+    (η s)).left Φ ∧ ∀ t, Φ (coordSection hN t) = c s t • coordSection hN (m.val • (s + t))
   coordSection_eq_of_mem : ∀ s ∈ Lg, coordSection hN s = coordSection hN 0
   isUnit_card : IsUnit (Nat.card H : R)
   sum_sq_eq_zero [Fintype Lg] : ∀ s ∉ Lg, ∑ l : Lg, c s l ^ 2 = 0
@@ -63,10 +63,14 @@ include h r h'
 lemma IsThetaStructure.pull_eq_of_intertwines {f T} {U : H → Module.End R _} (e : ∀ s t,
   U s (coordSection hN t) = c s t • coordSection hN (s + t)) (hT : IsSectionLift N _ f T) (hy : ∀ s,
   T (coordSection hN' s) = U s (T (coordSection hN' 0))) : N'.pull f = N := (mem_span_singleton.1
-  ((smul_mem_iff_of_isUnit _ (isUnit_of_dvd_unit Lg.card_addSubgroup_dvd_card.natCast h.4)).1
-  (by simpa [← hy, h'.3, Nat.cast_smul_eq_nsmul] using ((R ∙ coordSection hN 0).map_span_le (∑ l :
-  Lg, U (-l)) _).2 (forall_mem_range.2 fun t ↦ by by_cases t ∈ Lg <;> simp [*, ← sq, h.3, h.5, fun l
-  k ↦ by simpa [e, ← map_add_eq_mul] using (congr(c t (-l) • U t $(h.3 l k))), ← h.1 t, add_comm,
+  ((smul_mem_iff_of_isUnit _ (isUnit_of_dvd_unit Lg.card_addSubgroup_dvd_card.natCast
+  h.isUnit_card)).1
+  (by simpa [← hy, h'.coordSection_eq_of_mem,
+  Nat.cast_smul_eq_nsmul] using ((R ∙ coordSection hN 0).map_span_le (∑ l :
+  Lg, U (-l)) _).2 (forall_mem_range.2 fun t ↦ by
+  by_cases t ∈ Lg <;> simp [*, ← sq, h.coordSection_eq_of_mem, h.sum_sq_eq_zero, fun l
+  k ↦ by simpa [e, ← map_add_eq_mul] using (congr(c t (-l) • U t $(h.coordSection_eq_of_mem l k))),
+  ← h.neg_eq_swap t, add_comm,
   ← Finset.sum_smul, nsmul_mem]) ⟨T (coordSection hN' 0), r.2.ge ⟨⟩, rfl⟩))).elim fun a ha ↦
   hT.pull_eq_of_coordSection _ _ (by simpa [← ha, e] using hy)
 
@@ -86,7 +90,8 @@ lemma IsThetaStructure.pull_eq_of_picClass_eq (ho : Odd (Nat.card H)) f [IsAddit
   have K s : U 1 (s + s) * U (-1) 0 * U 1 s = U 1 s * U (-1) 0 := LinearMap.ext_on_range r.2 (by
     simp [eU]; grind only [IsThetaStructure, map_add_eq_mul, add_neg_cancel])
   exact h.pull_eq_of_intertwines r h' (by simpa using eU 1) hT
-    (ho.coprime_two_right.nsmul_right_bijective.2.forall.2 fun s ↦ by simpa [*, h'.1, two_smul,
+    (ho.coprime_two_right.nsmul_right_bijective.2.forall.2 fun s ↦ by
+        simpa [*, h'.neg_eq_swap, two_smul,
     (val_isUnit ..).smul_left_cancel] using (by simp_all [DFunLike.ext_iff, mul_comm] :
     ∀ v, T (U' 1 s (U' (-1) 0 v)) = U 1 (s + s) (T (U' (-1) 0 (U' 1 s v)))) (coordSection hN' (-s)))
 

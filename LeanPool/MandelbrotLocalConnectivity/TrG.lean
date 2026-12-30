@@ -249,17 +249,20 @@ theorem sides (P : Po n t t' r) (E : Ends n A B t t') (H : Tuned n t t' r τ) {M
   have hpar : ∀ x : M, x ≠ v → (x : ℂ) ∈ Par → D x := fun x hxv hxp => by
     by_cases h4 : (x : ℂ) = 1 / 4
     · have e : x = q4 := Subtype.ext h4
-      have g1 := side_ray v.2 l1 l2 a1.1.le hab b1.2 x.2 (hne hxv) (φ := 0) (by rw [h4]; exact
+      have g1 := side_ray v.property l1 l2 a1.1.le hab b1.2 x.property (hne hxv) (φ :=
+          0) (by rw [h4]; exact
           quarter_land) le_rfl one_pos
-      have g2 := side_ray (τ v).2 l1' l2' (by linarith) hab' (by linarith) (τ x).2 (hne' hxv)
+      have g2 := side_ray (τ v).property l1' l2' (by linarith) hab' (by linarith) (τ x).property
+          (hne' hxv)
           (φ := t) (by rw [e, H.root]; exact P.lands) p1.le (by linarith [P.lt])
       change _ ↔ _
       rw [g1, g2]
       exact ⟨fun h => absurd h.1 a1.1.not_gt, fun h => absurd h.1 a2.1.not_gt⟩
     · obtain ⟨c, N, hc, lc, lc'⟩ := par_digits P E H hxp h4
       have c1 := hc.unit; have c2 := hc.arc E
-      have g1 := side_ray v.2 l1 l2 a1.1.le hab b1.2 x.2 (hne hxv) lc c1.1.le c1.2
-      have g2 := side_ray (τ v).2 l1' l2' (by linarith) hab' (by linarith) (τ x).2 (hne' hxv)
+      have g1 := side_ray v.property l1 l2 a1.1.le hab b1.2 x.property (hne hxv) lc c1.1.le c1.2
+      have g2 := side_ray (τ v).property l1' l2' (by linarith) hab' (by linarith) (τ x).property
+          (hne' hxv)
           lc' (by linarith) (by linarith)
       change _ ↔ _
       rw [g1, g2]
@@ -270,10 +273,11 @@ theorem sides (P : Po n t t' r) (E : Ends n A B t t') (H : Tuned n t t' r τ) {M
       · exact (lt_or_gt_of_ne n2).resolve_left fun h2 => lt_asymm h.2 (hb.mono E hc h2)
   -- the statement is locally constant
   have hloc : ∀ x : M, x ≠ v → ∀ᶠ y in 𝓝 x, y ≠ v ∧ (D y ↔ D x) := fun x hxv => by
-    have g1 := continuous_subtype_val.continuousAt.eventually (side_near l1 l2 (cut_M v.2 l1 l2
-        x.2 (hne hxv)))
-    have g2 := (continuous_subtype_val.comp H.cont).continuousAt.eventually (side_near l1' l2'
-        (cut_M (τ v).2 l1' l2' (τ x).2 (hne' hxv)))
+    have g1 := continuous_subtypeVal.continuousAt.eventually (side_near l1 l2
+        (cut_M v.property l1 l2
+        x.property (hne hxv)))
+    have g2 := (continuous_subtypeVal.comp H.cont).continuousAt.eventually (side_near l1' l2'
+        (cut_M (τ v).property l1' l2' (τ x).property (hne' hxv)))
     filter_upwards [g1, g2, isOpen_ne.mem_nhds hxv] with y h1 h2 h3
     refine ⟨h3, ?_⟩
     change (_ ↔ _) ↔ (_ ↔ _)
@@ -299,7 +303,7 @@ theorem sides (P : Po n t t' r) (E : Ends n A B t t') (H : Tuned n t t' r τ) {M
     filter_upwards [hU, mem_interior_iff_mem_nhds.1 (hfr y ⟨hy, hyv, hyD⟩)] with w hw hwM
     obtain ⟨h3, h4⟩ := h2 (show (⟨w, hwM⟩ : M) ∈ _ from hw)
     exact ⟨hwM, h3, fun h => hyD (h4.1 h)⟩
-  refine Tn.no_finite hNo (isCompact_M.isBounded.subset fun y hy => hy.1) ⟨x, x.2, hx, hx0⟩
+  refine Tn.no_finite hNo (isCompact_M.isBounded.subset fun y hy => hy.1) ⟨x, x.property, hx, hx0⟩
       (finite_singleton (v : ℂ)) fun y hy => ?_
   have hyM : y ∈ M := closure_minimal (fun y (hy : y ∈ N) => hy.1) isClosed_M
       (frontier_subset_closure hy)

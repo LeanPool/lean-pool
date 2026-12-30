@@ -31,7 +31,7 @@ namespace TopologyByExample.DeletedOrdinalSquare
 /-- The deleted square is totally separated. -/
 instance : TotallySeparatedSpace DeletedOrdinalSquare := by
   let : TotallySeparatedSpace (WithTop OmegaOne) := totallySeparatedSpace_of_wellFoundedLT
-  exact totallySeparatedSpace_of_injective continuous_subtype_val Subtype.val_injective
+  exact totallySeparatedSpace_of_injective continuous_subtypeVal Subtype.val_injective
 
 /-- The deleted square is zero-dimensional. -/
 instance : ZeroDimensionalSpace DeletedOrdinalSquare := inferInstance
@@ -42,7 +42,7 @@ theorem scatteredSpace : ScatteredSpace DeletedOrdinalSquare := by
   let : ScatteredSpace (WithTop OmegaOne) :=
     .of_injective OmegaOnePlusOne.homeomorphWithTop.symm.injective
       OmegaOnePlusOne.homeomorphWithTop.symm.continuous
-  exact .of_injective Subtype.val_injective continuous_subtype_val
+  exact .of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- A converging subsequence in the compact square stays in a bounded strip and
 therefore avoids the missing corner. -/
@@ -81,7 +81,7 @@ theorem not_countableChainCondition :
   have hW := not_countableChainCondition_of_isOpenEmbedding
     (WithTop.isOpenEmbedding_coe (ι := OmegaOne)) OmegaOne.not_countableChainCondition
   exact not_countableChainCondition_of_surjective
-    (continuous_fst.comp continuous_subtype_val) (fun a ↦ ⟨right a ⊥, rfl⟩) hW
+    (continuous_fst.comp continuous_subtypeVal) (fun a ↦ ⟨right a ⊥, rfl⟩) hW
 
 /-- A metacompact countably compact space would be compact, so the deleted square
 is not metacompact. -/

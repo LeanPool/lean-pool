@@ -238,13 +238,13 @@ theorem measurable_transverseIocRepresentative :
   have hzero : Measurable
       (fun q : TransverseTorus ↦
         (AddCircle.equivIoc 1 0 (q 0) : ℝ)) :=
-    measurable_subtype_coe.comp
+    measurable_subtypeVal.comp
       ((AddCircle.measurableEquivIoc 1 0).measurable.comp
         (measurable_pi_apply (0 : Fin 2)))
   have hone : Measurable
       (fun q : TransverseTorus ↦
         (AddCircle.equivIoc 1 0 (q 1) : ℝ)) :=
-    measurable_subtype_coe.comp
+    measurable_subtypeVal.comp
       ((AddCircle.measurableEquivIoc 1 0).measurable.comp
         (measurable_pi_apply (1 : Fin 2)))
   exact hzero.prodMk hone

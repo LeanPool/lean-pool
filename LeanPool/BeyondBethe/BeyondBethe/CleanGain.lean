@@ -39,14 +39,14 @@ theorem isEmpty_outsideColumn_of_pairAlpha_outsideMass_eq_zero
     IsEmpty (OutsideColumn a b) := by
   constructor
   intro l
-  have hsum : (∑ x : OutsideColumn a b, pairAlpha X r s x.1) = 0 := by
+  have hsum : (∑ x : OutsideColumn a b, pairAlpha X r s x.val) = 0 := by
     rw [sum_outsideColumn_eq_outsideMassTwo, hzero]
-  have hle : pairAlpha X r s l.1 ≤
-      ∑ x : OutsideColumn a b, pairAlpha X r s x.1 :=
+  have hle : pairAlpha X r s l.val ≤
+      ∑ x : OutsideColumn a b, pairAlpha X r s x.val :=
     Finset.single_le_sum
-      (fun x _ ↦ pairAlpha_nonneg hX r s x.1) (Finset.mem_univ l)
-  have hpos : 0 < pairAlpha X r s l.1 :=
-    add_pos ((hXint r).2 l.1).1 ((hXint s).2 l.1).1
+      (fun x _ ↦ pairAlpha_nonneg hX r s x.val) (Finset.mem_univ l)
+  have hpos : 0 < pairAlpha X r s l.val :=
+    add_pos ((hXint r).2 l.val).1 ((hXint s).2 l.val).1
   linarith
 
 /-- At zero leakage the limiting witness mentioned in the manuscript is the
@@ -59,7 +59,7 @@ theorem cleanWitness_pairAlpha_zero
     (hempty : IsEmpty (OutsideColumn a b)) :
     let α := pairAlpha X r s
     let θ := capacityWitnessMass 0 0 0
-      (fun l : OutsideColumn a b ↦ α l.1)
+      (fun l : OutsideColumn a b ↦ α l.val)
     IsProbabilityVector θ ∧
       ∀ j, exponentMoment θ (cleanWitnessExponent a b) j = α j := by
   let : IsEmpty (OutsideColumn a b) := hempty
@@ -115,7 +115,7 @@ theorem pairTransferPolynomialCapacity_pos
   let Ur : ι → ℝ := fun j ↦ transferU τ (X r) j
   let Us : ι → ℝ := fun j ↦ transferU τ (X s) j
   let θ := capacityWitnessMass ρ δa δb
-    (fun l : OutsideColumn a b ↦ α l.1)
+    (fun l : OutsideColumn a b ↦ α l.val)
   have hprob := cleanWitness_pairAlpha_isProbabilityVector
     hX hrs hab hρ hρ1
   have hmom := cleanWitness_pairAlpha_moment hX hab hρ
@@ -150,7 +150,7 @@ theorem log_pairGain_ge_cleanGainLowerBound_of_positiveLeakage
     (hρ1 : outsideMassTwo (pairAlpha X r s) a b < 1) :
     cleanGainLowerBound κ τ
         (outsideMassTwo (pairAlpha X r s) a b)
-        (fun l : OutsideColumn a b ↦ pairAlpha X r s l.1) ≤
+        (fun l : OutsideColumn a b ↦ pairAlpha X r s l.val) ≤
       Real.log (pairGain A X r s) := by
   let α := pairAlpha X r s
   let ρ := outsideMassTwo α a b
@@ -210,7 +210,7 @@ theorem log_pairGain_ge_cleanGainLowerBound_of_positiveLeakage
       (∑ j, (1 - α j) * Real.log (1 - α j)) =
         δa * Real.log δa + δb * Real.log δb +
           ∑ l : OutsideColumn a b,
-            (1 - α l.1) * Real.log (1 - α l.1) := by
+            (1 - α l.val) * Real.log (1 - α l.val) := by
     have hsplit := twoCore_add_outsideMassTwo_eq_sum
       (fun j ↦ (1 - α j) * Real.log (1 - α j)) hab
     rw [← sum_outsideColumn_eq_outsideMassTwo] at hsplit
@@ -218,17 +218,17 @@ theorem log_pairGain_ge_cleanGainLowerBound_of_positiveLeakage
     exact hsplit.symm
   have houtsideFactor :
       -ρ ≤ ∑ l : OutsideColumn a b,
-        (1 - α l.1) * Real.log (1 - α l.1) := by
+        (1 - α l.val) * Real.log (1 - α l.val) := by
     calc
-      -ρ = ∑ l : OutsideColumn a b, -α l.1 := by
+      -ρ = ∑ l : OutsideColumn a b, -α l.val := by
         rw [Finset.sum_neg_distrib,
-          show (∑ l : OutsideColumn a b, α l.1) = ρ by
+          show (∑ l : OutsideColumn a b, α l.val) = ρ by
             exact sum_outsideColumn_eq_outsideMassTwo α a b]
       _ ≤ ∑ l : OutsideColumn a b,
-          (1 - α l.1) * Real.log (1 - α l.1) := by
+          (1 - α l.val) * Real.log (1 - α l.val) := by
         apply Finset.sum_le_sum
         intro l _
-        exact neg_alpha_le_one_sub_mul_log (hαlt l.1)
+        exact neg_alpha_le_one_sub_mul_log (hαlt l.val)
   have hsumLower :
       δa * Real.log δa + δb * Real.log δb - ρ ≤
         ∑ j, (1 - α j) * Real.log (1 - α j) := by
@@ -274,7 +274,7 @@ theorem log_pairGain_ge_core_of_zeroLeakage
   let : IsEmpty (OutsideColumn a b) :=
     isEmpty_outsideColumn_of_pairAlpha_outsideMass_eq_zero hX hXint hzero
   let θ := capacityWitnessMass 0 0 0
-    (fun l : OutsideColumn a b ↦ α l.1)
+    (fun l : OutsideColumn a b ↦ α l.val)
   have hzeroWitness := cleanWitness_pairAlpha_zero hX hrs hab hzero
     (inferInstance : IsEmpty (OutsideColumn a b))
   have hcoeff : ∀ e, 0 < cleanWitnessCoefficient Ur Us a b e :=

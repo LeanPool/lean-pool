@@ -40,7 +40,7 @@ theorem escXi_eq_entranceTime (W : ℝ → Fin (k + 2) → ℤ) (B : Set (Fin (k
     refine iInf₂_le_of_le t.toNNReal ?_ le_rfl
     rw [Real.coe_toNNReal t ht.1]; exact ht.2
   · refine le_iInf₂ fun t ht => ?_
-    refine iInf₂_le_of_le (t : ℝ) ⟨t.2, ht⟩ ?_
+    refine iInf₂_le_of_le (t : ℝ) ⟨t.val_nonneg, ht⟩ ?_
     rw [ENNReal.ofReal_coe_nnreal]
 
 theorem escWalk_eq_regW {ν : Measure (CycS ℕ (k + 2) β)} (hν : CycGood ν) (s : ℝ≥0) :

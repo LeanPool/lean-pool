@@ -106,13 +106,18 @@ theorem selection_iteration_parameter_blocks (d : SelectionData n)
       ((z, c) : SelectionPoint n) ∈ selectionDomain (selectionr a (ν + 1))
         (selections a (ν + 1)) (actionNbhd (o.K (ν + 1)) (selectiont a (ν + 1))) :=
     fun c hc => ⟨hz, hη, hc⟩
-  refine ⟨?_, ?_⟩
-  · exact param_cauchy_gen (E := o.K (ν + 1)) ht' htt
-      ((differentiable_fst.comp_differentiableOn hd).sub_const _)
-      (fun c hc => o.map_angle_bound ν (z, c) (hmem c hc)) j b hb
-  · exact param_cauchy_gen (E := o.K (ν + 1)) ht' htt
-      ((differentiable_snd.comp_differentiableOn hd).sub_const _)
-      (fun c hc => o.map_action_bound ν (z, c) (hmem c hc)) j b hb
+  have hdAngle : DifferentiableOn ℂ (fun c => (o.X ν c z).1 - z.1)
+      (actionNbhd (o.K (ν + 1)) (selectiont a (ν + 1))) := hd.fst.sub_const z.1
+  have hdAction : DifferentiableOn ℂ (fun c => (o.X ν c z).2 - z.2)
+      (actionNbhd (o.K (ν + 1)) (selectiont a (ν + 1))) := hd.snd.sub_const z.2
+  have hbAngle : ∀ c ∈ actionNbhd (o.K (ν + 1)) (selectiont a (ν + 1)),
+      ‖(o.X ν c z).1 - z.1‖ ≤ selectionA a ν :=
+    fun c hc => o.map_angle_bound ν (z, c) (hmem c hc)
+  have hbAction : ∀ c ∈ actionNbhd (o.K (ν + 1)) (selectiont a (ν + 1)),
+      ‖(o.X ν c z).2 - z.2‖ ≤ selectionAlpha a ν :=
+    fun c hc => o.map_action_bound ν (z, c) (hmem c hc)
+  exact ⟨param_cauchy_gen ht' htt hdAngle hbAngle j b hb,
+    param_cauchy_gen ht' htt hdAction hbAction j b hb⟩
 
 /-- Conditional implementation helper exporting E4 from the joint j=1 Cauchy bound. -/
 theorem selection_iteration_parameter_first (d : SelectionData n)

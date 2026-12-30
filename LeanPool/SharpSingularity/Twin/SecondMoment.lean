@@ -289,7 +289,7 @@ theorem deficit_pair {D₁ D₂ : TwinData n d} (h₁ : D₁.Valid) (h₂ : D₂
   have h2 : (A ∩ B).card ≤ (V₁ ∩ P₂).card := by
     by_cases hemp : A ∩ B = ∅
     · rw [hemp, card_empty]; exact Nat.zero_le _
-    · obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.mpr hemp
+    · obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.mp hemp
       have hu := (hAm i (mem_inter.mp hi).1).1
       have hv := (hBm i (mem_inter.mp hi).2).1
       have hP : V₁ ∩ P₂ = P₂ := by

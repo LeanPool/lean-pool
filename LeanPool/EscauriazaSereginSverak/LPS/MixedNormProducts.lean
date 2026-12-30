@@ -81,7 +81,7 @@ theorem lps_mixed_slice_memLp_ae
     filter_upwards [hNpowFiniteAE] with t ht
     exact (ENNReal.rpow_lt_top_iff_of_pos hp).mp ht
   filter_upwards [hSliceMeas, hNfinite] with t htₘ ht
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr hq).ne']
   simpa [N] using ht
 
 /-- Conjugate finite mixed norms make a product integrable on the space-time
@@ -224,7 +224,7 @@ theorem lps_mixed_product_integrable
     exact lt_of_le_of_lt hProductEstimate hProductBoundFinite
   have hMem : MemLp (fun z : ParabolicPoint => f z * g z) 1
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) := by
-    rw [memLp_iff, eLpNorm_one_eq_lintegral_eNorm hProdMeas]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_one_eq_lintegral_eNorm hProdMeas]
     exact hProdFinite
   refine ⟨memLp_one_iff_integrable.mp hMem, ?_⟩
   simpa [NF, NG, μt] using hProductEstimate

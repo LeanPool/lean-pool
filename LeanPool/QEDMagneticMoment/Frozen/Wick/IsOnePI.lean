@@ -28,7 +28,7 @@ amputated; the external `A(z)` is always contracted with a vertex field), and th
 connected by internal lines after deleting any one internal line (`g = some f`) or none
 (`g = none`). -/
 def IsOnePI {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ) : Prop :=
-  C.1.1 none ≠ none ∧
+  C.val.1 none ≠ none ∧
     ∀ g : Option (Line C), ∀ u w : Fin N, Relation.ReflTransGen (Joined C {f | g = some f}) u w
 
 end QED.Wick

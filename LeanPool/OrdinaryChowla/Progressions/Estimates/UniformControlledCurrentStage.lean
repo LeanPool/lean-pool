@@ -196,93 +196,73 @@ private theorem uniform_stage_bounds (D E : ℕ) :
   · rw [pow_one, Real.exp_le_exp]
     exact hpq.trans (le_add_of_nonneg_right (by norm_num))
 
-theorem exists_uniform_controlled_current_stage (s : ℕ) :
-    ∃ C : ℕ, 2 ≤ C ∧
-    ∀ {L μ ι ν σ : Type*} [LieRing L] [LieAlgebra ℚ L]
-    [Fintype μ] [Fintype ι] [Fintype ν] [Fintype σ]
+theorem exists_uniform_controlled_current_stage (s : ℕ) : ∃ C : ℕ, 2 ≤ C ∧ ∀ {L μ ι ν σ : Type*}
+    [LieRing L] [LieAlgebra ℚ L] [Fintype μ] [Fintype ι] [Fintype ν] [Fintype σ]
     (F : NilpotentLieFiltration L s) (b : Basis μ ℚ L) (w : μ → ℕ)
-    (_hlayers : ∀ d, F.layer d = Submodule.span ℚ (b '' {i | d ≤ w i}))
-    {E V : Submodule ℚ L}
-    (_hgraded : BasisHomogeneousBrackets b w) (_hs : 2 ≤ s)
-    (U : LieSubalgebra ℝ (ℝ ⊗[ℚ] L)) (K : Submodule ℝ (ℝ ⊗[ℚ] L))
-    (_hUV : ∀ u ∈ U, ∀ v ∈ V.baseChange ℝ, ⁅u, v⁆ ∈ V.baseChange ℝ)
-    (_hV : BasisGradedSubmodule (b.baseChange ℝ) w (V.baseChange ℝ))
-    (e : Basis ν ℚ E) (f : Basis ι ℚ (L ⧸ V))
-    {j H J Q l : ℕ} (_hj : 2 ≤ j)
+    (_hlayers : ∀ d, F.layer d = Submodule.span ℚ (b '' {i | d ≤ w i})) {E V : Submodule ℚ L}
+    (_hgraded : BasisHomogeneousBrackets b w) (_hs : 2 ≤ s) (U : LieSubalgebra ℝ (ℝ ⊗[ℚ] L))
+    (K : Submodule ℝ (ℝ ⊗[ℚ] L)) (_hUV : ∀ u ∈ U, ∀ v ∈ V.baseChange ℝ, ⁅u, v⁆ ∈ V.baseChange ℝ)
+    (_hV : BasisGradedSubmodule (b.baseChange ℝ) w (V.baseChange ℝ)) (e : Basis ν ℚ E)
+    (f : Basis ι ℚ (L ⧸ V)) {j H J Q l : ℕ} (_hj : 2 ≤ j)
     (_hE : ∀ x ∈ E.baseChange ℝ, basisGradeProjection (b.baseChange ℝ) w j x = x)
-    (_hEU : ∀ x ∈ E.baseChange ℝ, x ∈ U)
-    (_hH : 1 ≤ H) (_hl : 0 < l)
+    (_hEU : ∀ x ∈ E.baseChange ℝ, x ∈ U) (_hH : 1 ≤ H) (_hl : 0 < l)
     (_hA : ∀ i n, RationalHeightLE (subspaceQuotientMatrix e f i n) H)
     (_he : ∀ i n, RationalHeightLE (b.repr (e n : L) i) J)
     (_hf : ∀ i n, RationalHeightLE (f.repr (V.mkQ (b n)) i) Q)
-    (_hstructure : ∀ i j k, RationalHeightLE (b.repr ⁅b i, b j⁆ k) H)
-    {p M : ℝ} (_hp : 0 ≤ p) (_hM : 0 ≤ M)
-    (_hambient : (Fintype.card μ : ℝ) ≤ p) (_hrows : (Fintype.card ι : ℝ) ≤ p)
+    (_hstructure : ∀ i j k, RationalHeightLE (b.repr ⁅b i, b j⁆ k) H) {p M : ℝ} (_hp : 0 ≤ p)
+    (_hM : 0 ≤ M) (_hambient : (Fintype.card μ : ℝ) ≤ p) (_hrows : (Fintype.card ι : ℝ) ≤ p)
     (_hcols : (Fintype.card ν : ℝ) ≤ p) (_hvariables : (Fintype.card σ : ℝ) ≤ p)
-    (_hjp : (j : ℝ) ≤ p)
-    (_hHp : (H : ℝ) ≤ Real.exp p) (_hJp : (J : ℝ) ≤ Real.exp p) (_hQp : (Q : ℝ) ≤ Real.exp p)
-    (_hlp : (l : ℝ) ≤ Real.exp p) (_hMp : M ≤ Real.exp p)
+    (_hjp : (j : ℝ) ≤ p) (_hHp : (H : ℝ) ≤ Real.exp p) (_hJp : (J : ℝ) ≤ Real.exp p)
+    (_hQp : (Q : ℝ) ≤ Real.exp p) (_hlp : (l : ℝ) ≤ Real.exp p) (_hMp : M ≤ Real.exp p)
     (T : σ → ℝ) (_hT : ∀ i, Real.exp ((p + C) ^ C) ≤ T i)
     (P : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot)
     (_hPU : ∀ α, coefficients P.coord α ∈ U)
-    (_hPgraded : P.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1))
-    (_hPE : ∀ α, basisGradeProjection (b.baseChange ℝ) w j (coefficients P.coord α) ∈
-      E.baseChange ℝ)
-    (_hK : ∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P.coord α) ∈ K)
-    (_hlower : ∀ α d, 2 ≤ d → d < j →
-      basisGradeProjection (b.baseChange ℝ) w d (coefficients P.coord α) ∈ V.baseChange ℝ)
-    (_hbracket : ∀ α k, k ∈ K →
-      ⁅coefficients P.coord α, k⁆ ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule)
+    (_hPgraded : P.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1)) (_hPE :
+    ∀ α, basisGradeProjection (b.baseChange ℝ) w j (coefficients P.coord α) ∈ E.baseChange ℝ)
+    (_hK : ∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P.coord α) ∈ K) (_hlower :
+    ∀ α d, 2 ≤ d → d < j → basisGradeProjection (b.baseChange ℝ) w d (coefficients P.coord α) ∈
+    V.baseChange ℝ) (_hbracket : ∀ α k, k ∈ K → ⁅coefficients P.coord α, k⁆ ∈ V.baseChange ℝ ⊔
+    (F.realLayer (j + 1)).toSubmodule)
     (small rational extra : σ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))
     (_hsmall : ∀ i α, coefficients (small i) α ∈ V.baseChange ℝ ⊔ (F.realLayer j).toSubmodule)
-    (_hrational : ∀ i α, coefficients (rational i) α ∈ V.baseChange ℝ ⊔ (F.realLayer j).toSubmodule)
-    (_hextra : ∀ i α, coefficients (extra i - VectorPolynomial.map
-      ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
-      ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P.coord)) α ∈
-        V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule)
-    (_hsystem : PolynomialDerivativeSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P small
-      rational extra)
-    (_hSgraded : ∀ i, small i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ :
-      σ => 1) 1)
-    (_hRgraded : ∀ i, rational i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ :
-      σ => 1) 1)
-    (_hslow : ∀ i α, ‖realQuotientCoordinateMap f (coefficients
-      (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
-        (small i)) α)‖ ≤
-        M / (T i * monomialScale T α))
-    (_hgrid : ∀ i α, realQuotientCoordinateMap f (coefficients
-      (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
-        (rational i)) α) ∈
-        realDenominatorGrid l)
-    {κ : Type*} (S R : κ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) (k : κ → ℝ ⊗[ℚ] L)
+    (_hrational : ∀ i α, coefficients (rational i) α ∈ V.baseChange ℝ ⊔
+    (F.realLayer j).toSubmodule) (_hextra : ∀ i α, coefficients (extra i - VectorPolynomial.map
+    ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
+    ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P.coord)) α ∈ V.baseChange ℝ ⊔
+    (F.realLayer (j + 1)).toSubmodule) (_hsystem : PolynomialDerivativeSystemMod
+    ((V.baseChange ℝ).restrictScalars ℚ) P small rational extra) (_hSgraded : ∀ i, small i ∈
+    shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1) (_hRgraded : ∀ i,
+    rational i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1) (_hslow :
+    ∀ i α, ‖realQuotientCoordinateMap f (coefficients (VectorPolynomial.map
+    ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) (small i)) α)‖ ≤ M /
+    (T i * monomialScale T α)) (_hgrid : ∀ i α, realQuotientCoordinateMap f (coefficients
+    (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
+    (rational i)) α) ∈ realDenominatorGrid l) {κ : Type*}
+    (S R : κ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) (k : κ → ℝ ⊗[ℚ] L)
     (_hS : ∀ t, S t ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ => 1) 1)
     (_hR : ∀ t, R t ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ => 1) 1)
-    (_hSR : PolynomialLiftSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P S R)
-    (_hSres : ∀ t α, coefficients (S t - monomial 0 (k t)) α ∈ V.baseChange ℝ ⊔
-      (F.realLayer (j + 1)).toSubmodule)
+    (_hSR : PolynomialLiftSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P S R) (_hSres : ∀ t α,
+    coefficients (S t - monomial 0 (k t)) α ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule)
     (_hRres : ∀ t α, coefficients (R t - monomial 0 (k t)) α ∈ V.baseChange ℝ ⊔
-      (F.realLayer (j + 1)).toSubmodule)
+    (F.realLayer (j + 1)).toSubmodule)
     (_hSbound : ∀ t, CoefficientBound (b.baseChange ℝ) T (Real.exp p) (S t))
     (_hRgrid : ∀ t, CoefficientGrid (b.baseChange ℝ) l (R t))
     (_hsmallBound : ∀ i, CoefficientBound (b.baseChange ℝ) T (Real.exp p / T i) (small i))
-    (_hrationalGrid : ∀ i, CoefficientGrid (b.baseChange ℝ) l (rational i)),
-    ∃ (n : ℕ) (A B : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot),
-      0 < n ∧ (n : ℝ) ≤ Real.exp ((p + C) ^ C) ∧
-      (∀ α, coefficients A.coord α ∈ E.baseChange ℝ ∧ coefficients B.coord α ∈ E.baseChange ℝ) ∧
-      (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients A.coord α = 0) ∧
-      (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients B.coord α = 0) ∧
-      (∀ α, ‖(b.baseChange ℝ).equivFun (coefficients A.coord α)‖ ≤
-        Real.exp ((p + C) ^ C) / monomialScale T α) ∧
-      (∀ α, (b.baseChange ℝ).equivFun (coefficients B.coord α) ∈
-        realDenominatorGrid n) ∧
+    (_hrationalGrid : ∀ i, CoefficientGrid (b.baseChange ℝ) l (rational i)), ∃ (n : ℕ)
+    (A B : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot), 0 < n ∧ (n : ℝ) ≤
+    Real.exp ((p + C) ^ C) ∧
+    (∀ α, coefficients A.coord α ∈ E.baseChange ℝ ∧ coefficients B.coord α ∈ E.baseChange ℝ) ∧
+    (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients A.coord α = 0) ∧
+    (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients B.coord α = 0) ∧ (∀ α,
+    ‖(b.baseChange ℝ).equivFun (coefficients A.coord α)‖ ≤ Real.exp ((p + C) ^ C) / monomialScale
+    T α) ∧ (∀ α, (b.baseChange ℝ).equivFun (coefficients B.coord α) ∈ realDenominatorGrid n) ∧
       let P' := A⁻¹ * P * B⁻¹
       let small' := fun i => dualAdjoint A⁻¹ (small i - formalLogDerivative i A)
       let rational' := fun i => dualAdjoint B (rational i) - formalLogDerivative i B
       let extra' := fun i => dualAdjoint A⁻¹ (extra i)
       A * P' * B = P ∧ coefficients P'.coord 0 = coefficients P.coord 0 ∧
         P'.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) ∧
-        (∀ α, coefficients P'.coord α ∈ U) ∧
-        (∀ α, coefficients (VectorPolynomial.map
+        (∀ α, coefficients P'.coord α ∈ U) ∧ (∀ α, coefficients (VectorPolynomial.map
           ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) P'.coord) α ∈
             (E ⊓ V).baseChange ℝ) ∧
         (∀ d < j, VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w d).restrictScalars
@@ -363,8 +343,7 @@ theorem exists_uniform_controlled_current_stage (s : ℕ) :
   have hBinput : CoefficientGrid (b.baseChange ℝ) Lden Bcorr.coord :=
     fun α => realDenominatorGrid_subset_of_dvd hn₀ hnL (hBgrid α)
   obtain ⟨hboundLifts, hboundDerivative, hshiftLifts, _⟩ := hcontrol T hTpos A Bcorr hAg hBg
-    hAinput hBinput
-    S R small rational hS hR hSgraded hRgraded
+    hAinput hBinput S R small rational hS hR hSgraded hRgraded
     (fun t => CoefficientBound.mono _ T hTpos (hSbound t) hinputCap)
     (fun t α => realDenominatorGrid_subset_of_dvd hl hlL (hRgrid t α))
     (fun i => CoefficientBound.mono _ T hTpos (hsmallBound i)

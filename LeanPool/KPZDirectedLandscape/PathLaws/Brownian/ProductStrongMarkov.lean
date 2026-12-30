@@ -37,12 +37,12 @@ variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι
 
 
 example (L : ℝ≥0) (w : ι → C(ℝ≥0, ℝ)) (i : ι) (u : Set.Iic L) :
-    brownianVectorPathOn L w i u = w i u.1 := rfl
+    brownianVectorPathOn L w i u = w i u.val := rfl
 
 
 
 example (L r : ℝ≥0) (w : ι → C(ℝ≥0, ℝ)) (i : ι) (u : Set.Iic L) :
-    brownianVectorIncrementPathOn L r w i u = w i (r + u.1) - w i r := rfl
+    brownianVectorIncrementPathOn L r w i u = w i (r + u.val) - w i r := rfl
 
 
 
@@ -145,7 +145,7 @@ theorem continuous_brownianVectorIncrementPathOn_provider
   apply continuous_pi
   intro i
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact ((w i).continuous.comp (continuous_fst.add continuous_snd.subtype_val)).sub
+  exact ((w i).continuous.comp (continuous_fst.add continuous_snd.subtypeVal)).sub
     ((w i).continuous.comp continuous_fst)
 
 /-- The stopped future path is measurable, the random variable used in
@@ -166,7 +166,7 @@ theorem measurable_brownianVectorIncrementPathOn_stopping_provider
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  exact (heval.comp ((measurable_pi_apply i).prodMk (htime.add_const u.1))).sub
+  exact (heval.comp ((measurable_pi_apply i).prodMk (htime.add_const u.val))).sub
     (heval.comp ((measurable_pi_apply i).prodMk htime))
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -174,7 +174,7 @@ private theorem measurable_fixed_future (L r : ℝ≥0) :
     Measurable (brownianVectorIncrementPathOn (ι := ι) L r) := by
   let : LocallyCompactSpace (Set.Iic L) := isClosed_Iic.locallyCompactSpace
   exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    ((ContinuousMap.measurable_eval (r + u.1)).comp (measurable_pi_apply i)).sub
+    ((ContinuousMap.measurable_eval (r + u.val)).comp (measurable_pi_apply i)).sub
       ((ContinuousMap.measurable_eval r).comp (measurable_pi_apply i))
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -182,7 +182,7 @@ private theorem measurable_fixed_path (L : ℝ≥0) :
     Measurable (brownianVectorPathOn (ι := ι) L) := by
   let : LocallyCompactSpace (Set.Iic L) := isClosed_Iic.locallyCompactSpace
   exact Measurable.of_eval fun i => ContinuousMap.measurable_iff_eval.mpr fun u =>
-    (ContinuousMap.measurable_eval u.1).comp (measurable_pi_apply i)
+    (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply i)
 
 omit [Fintype ι] [DecidableEq ι] in
 private theorem vector_path_comap (L : ℝ≥0) :
@@ -212,7 +212,7 @@ its original law scaled by the event mass, the first step of [BI-4.1]. -/
 theorem map_brownianVectorIncrementPathOn_restrict_provider
     (P : Measure (ι → C(ℝ≥0, ℝ))) (a : Matrix ι ι ℝ) (T L : ℝ≥0)
     (hB : IsBrownianVectorOn (brownianVectorNaturalFiltration (ι := ι))
-      a (T + L) (fun u w => brownianVectorEval u.1 w) P)
+      a (T + L) (fun u w => brownianVectorEval u.val w) P)
     (r : ℝ≥0) (hr : r ≤ T) (E : Set (ι → C(ℝ≥0, ℝ)))
     (hE : MeasurableSet[brownianVectorNaturalFiltration (ι := ι) r] E) :
     (P.restrict E).map (brownianVectorIncrementPathOn L r) =
@@ -244,21 +244,22 @@ theorem map_brownianVectorIncrementPathOn_restrict_provider
   have hi := hB.indep_future_provider ⟨r, hr.trans le_self_add⟩
   have hfuture : Measurable[MeasurableSpace.comap
       (brownianVectorFutureIncrements (T := T + L)
-        (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.1 w) ⟨r, hr.trans le_self_add⟩)
+        (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.val w) ⟨r, hr.trans le_self_add⟩)
       inferInstance] (brownianVectorIncrementPathOn (ι := ι) L r) := by
     let : LocallyCompactSpace (Set.Iic L) := isClosed_Iic.locallyCompactSpace
     let : MeasurableSpace (ι → C(ℝ≥0, ℝ)) := MeasurableSpace.comap
       (brownianVectorFutureIncrements (T := T + L)
-        (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.1 w) ⟨r, hr.trans le_self_add⟩)
+        (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.val w) ⟨r, hr.trans le_self_add⟩)
           inferInstance
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     exact ((measurable_pi_apply i).comp (WithLp.measurable_ofLp 2 (ι → ℝ))).comp
-      ((measurable_pi_apply (⟨r + u.1, le_self_add, add_le_add hr u.2⟩ : Set.Icc r (T + L))).comp
+      ((measurable_pi_apply (⟨r + u.val, le_self_add,
+          add_le_add hr u.property⟩ : Set.Icc r (T + L))).comp
         (comap_measurable (brownianVectorFutureIncrements (T := T + L)
-          (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.1 w) ⟨r, hr.trans le_self_add⟩)))
+          (fun u (w : ι → C(ℝ≥0, ℝ)) => brownianVectorEval u.val w) ⟨r, hr.trans le_self_add⟩)))
   have hind := indep_of_indep_of_le_left hi hfuture.comap_le
   apply Measure.ext
   intro A hA
@@ -273,7 +274,7 @@ theorem map_brownianVectorIncrementPathOn_restrict_provider
 theorem map_brownianVectorIncrementPathOn_restrict_of_finite_range_provider
     (P : Measure (ι → C(ℝ≥0, ℝ))) (a : Matrix ι ι ℝ) (T L : ℝ≥0)
     (hB : IsBrownianVectorOn (brownianVectorNaturalFiltration (ι := ι))
-      a (T + L) (fun u w => brownianVectorEval u.1 w) P)
+      a (T + L) (fun u w => brownianVectorEval u.val w) P)
     (τ : (ι → C(ℝ≥0, ℝ)) → ℝ≥0)
     (hτ : IsStoppingTime (brownianVectorNaturalFiltration (ι := ι))
       (fun w => (τ w : WithTop ℝ≥0)))
@@ -284,25 +285,25 @@ theorem map_brownianVectorIncrementPathOn_restrict_of_finite_range_provider
   classical
   let : IsProbabilityMeasure P := hB.probability
   let : Countable (range τ) := hfinite.countable.to_subtype
-  let S : range τ → Set (ι → C(ℝ≥0, ℝ)) := fun r => E ∩ {w | τ w = r.1}
+  let S : range τ → Set (ι → C(ℝ≥0, ℝ)) := fun r => E ∩ {w | τ w = r.val}
   -- Each stopping atom intersected with the stopped event belongs to its past.
   have hcount : (range (fun w => (τ w : WithTop ℝ≥0))).Countable := by
     change (range ((fun r : ℝ≥0 => (r : WithTop ℝ≥0)) ∘ τ)).Countable
     rw [range_comp]
     exact hfinite.countable.image _
-  have hS_past (r : range τ) : MeasurableSet[brownianVectorNaturalFiltration (ι := ι) r.1] (S r)
+  have hS_past (r : range τ) : MeasurableSet[brownianVectorNaturalFiltration (ι := ι) r.val] (S r)
     := by
-    have ha := hτ.measurableSet_eq_of_countable_range' hcount r.1
-    have hi := (hτ.measurableSet_inter_eq_iff E r.1).mp (hE.inter ha)
+    have ha := hτ.measurableSet_eq_of_countable_range' hcount r.val
+    have hi := (hτ.measurableSet_inter_eq_iff E r.val).mp (hE.inter ha)
     simpa only [WithTop.coe_inj] using hi
   have hS (r : range τ) : MeasurableSet (S r) :=
-    brownianVectorNaturalFiltration.le r.1 _ (hS_past r)
+    brownianVectorNaturalFiltration.le r.val _ (hS_past r)
   have hdis : Pairwise (fun r s => Disjoint (S r) (S s)) := by
     intro r s hrs
-    exact (pairwiseDisjoint_fiber τ (range τ) r.2 s.2
+    exact (pairwiseDisjoint_fiber τ (range τ) r.property s.property
       (Subtype.coe_ne_coe.mpr hrs)).mono inter_subset_right inter_subset_right
   have hcover : (⋃ r, S r) = E := by
-    change (⋃ r : range τ, E ∩ τ ⁻¹' {r.1}) = E
+    change (⋃ r : range τ, E ∩ τ ⁻¹' {r.val}) = E
     rw [← inter_iUnion, ← biUnion_eq_iUnion (range τ) (fun r _ => τ ⁻¹' {r}),
       biUnion_range_preimage_singleton, inter_univ]
   have hsplit : P.restrict E = Measure.sum (fun r : range τ => P.restrict (S r)) := by
@@ -310,20 +311,20 @@ theorem map_brownianVectorIncrementPathOn_restrict_of_finite_range_provider
     exact Measure.restrict_iUnion hdis hS
   have heq (r : range τ) :
       (fun w => brownianVectorIncrementPathOn L (τ w) w) =ᵐ[P.restrict (S r)]
-        brownianVectorIncrementPathOn L r.1 := by
+        brownianVectorIncrementPathOn L r.val := by
     apply ae_restrict_of_forall_mem (hS r)
     intro w hw
     exact congrArg (fun t => brownianVectorIncrementPathOn L t w) hw.2
   have hm : AEMeasurable (fun w => brownianVectorIncrementPathOn L (τ w) w)
       (Measure.sum (fun r : range τ => P.restrict (S r))) :=
-    AEMeasurable.sum_measure fun r => (measurable_fixed_future L r.1).aemeasurable.congr (heq
+    AEMeasurable.sum_measure fun r => (measurable_fixed_future L r.val).aemeasurable.congr (heq
       r).symm
   have hatom (r : range τ) :
       (P.restrict (S r)).map (fun w => brownianVectorIncrementPathOn L (τ w) w) =
         (P (S r)) • P.map (brownianVectorPathOn L) := by
     rw [Measure.map_congr (heq r)]
-    obtain ⟨w, hw⟩ := r.2
-    exact map_brownianVectorIncrementPathOn_restrict_provider P a T L hB r.1
+    obtain ⟨w, hw⟩ := r.property
+    exact map_brownianVectorIncrementPathOn_restrict_provider P a T L hB r.val
       (hw ▸ hcap w) (S r) (hS_past r)
   -- Add the atom masses to recover the mass of the original event.
   have hmass : (∑' r : range τ, P (S r)) = P E := by
@@ -344,7 +345,7 @@ bounded continuous tests pass the restricted identity to the limit [BI-4.1]. -/
 theorem map_brownianVectorIncrementPathOn_restrict_stopping_provider
     (P : Measure (ι → C(ℝ≥0, ℝ))) (a : Matrix ι ι ℝ) (T L : ℝ≥0)
     (hB : IsBrownianVectorOn (brownianVectorNaturalFiltration (ι := ι))
-      a (T + L) (fun u w => brownianVectorEval u.1 w) P)
+      a (T + L) (fun u w => brownianVectorEval u.val w) P)
     (τ : (ι → C(ℝ≥0, ℝ)) → ℝ≥0)
     (hτ : IsStoppingTime (brownianVectorNaturalFiltration (ι := ι))
       (fun w => (τ w : WithTop ℝ≥0)))
@@ -408,7 +409,7 @@ whole stopped past, the conclusion of [BI-4.1]. -/
 theorem brownianVector_strongMarkov_provider
     (P : Measure (ι → C(ℝ≥0, ℝ))) (a : Matrix ι ι ℝ) (T L : ℝ≥0)
     (hB : IsBrownianVectorOn (brownianVectorNaturalFiltration (ι := ι))
-      a (T + L) (fun u w => brownianVectorEval u.1 w) P)
+      a (T + L) (fun u w => brownianVectorEval u.val w) P)
     (τ : (ι → C(ℝ≥0, ℝ)) → ℝ≥0)
     (hτ : IsStoppingTime (brownianVectorNaturalFiltration (ι := ι))
       (fun w => (τ w : WithTop ℝ≥0)))

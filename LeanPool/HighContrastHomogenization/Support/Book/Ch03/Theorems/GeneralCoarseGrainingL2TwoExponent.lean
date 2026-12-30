@@ -229,17 +229,13 @@ private theorem generalCoarseGrainingL2TwoExponentTheory_of_descendantFluxBound
   let L : ℝ :=
     _root_.HCPolySupport.localizedCoarseFluxResponseRHSBound Q A
       a0.matrix r j w.u.grad g
-  let Z : ℝ :=
-    localizedFluxDefectNegativeBesovAverageTwo Q r
-      (fluxDefect A a0.matrix w.u.grad) j
+  let Z : ℝ := localizedFluxDefectNegativeBesovAverageTwo Q r (fluxDefect A a0.matrix w.u.grad) j
   let Kscale : ℝ := (d : ℝ) * Real.rpow (3 : ℝ) ((d : ℝ) + s)
   have hr_lt : r < 1 := by
     nlinarith
   have hg₁ : ForceBesovRegularity Q r g :=
     hg₂.of_exponent_le hr₂
-  have hdefect_bdd :
-      ∀ R ∈ descendantsAtDepth Q j,
-        BddAbove (Set.range fun N : ℕ =>
+  have hdefect_bdd : ∀ R ∈ descendantsAtDepth Q j, BddAbove (Set.range fun N : ℕ =>
           cubeBesovNegativeVectorPartialSeminormTwo R r N
             (fluxDefect A a0.matrix w.u.grad)) := by
     intro R hR
@@ -291,9 +287,7 @@ private theorem generalCoarseGrainingL2TwoExponentTheory_of_descendantFluxBound
       (Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 3) _)
   have hKscale_le : Kscale ≤ Kgeom := by
     dsimp [Kscale, Kgeom]
-    have hpow :
-        Real.rpow (3 : ℝ) ((d : ℝ) + s) ≤
-          Real.rpow (3 : ℝ) ((d : ℝ) + 1) :=
+    have hpow : Real.rpow (3 : ℝ) ((d : ℝ) + s) ≤ Real.rpow (3 : ℝ) ((d : ℝ) + 1) :=
       Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 3)
         (by linarith)
     exact mul_le_mul_of_nonneg_left hpow (by exact_mod_cast Nat.zero_le d)

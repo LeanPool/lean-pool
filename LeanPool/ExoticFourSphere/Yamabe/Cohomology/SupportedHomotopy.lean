@@ -64,7 +64,8 @@ theorem thom_move (o : LinearOrientation E) (x y : E) :
   apply CohomologousOn.homotopy _ _ h _ _ (d_thom ..)
   · intro t z hz
     have hz0 : z - p t = 0 := supp_thom _ _ hz
-    exact ⟨_, _, sub_nonneg.mpr t.2.2, t.2.1, sub_add_cancel _ _, (sub_eq_zero.mp hz0).symm⟩
+    exact ⟨_, _, sub_nonneg.mpr t.property.2, t.property.1, sub_add_cancel _ _,
+        (sub_eq_zero.mp hz0).symm⟩
   · intro z; simp [h,p,ThomCocycle.center]
   · intro z; simp [h,p,ThomCocycle.center]
 

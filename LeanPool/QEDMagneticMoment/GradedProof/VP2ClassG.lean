@@ -67,8 +67,8 @@ end Loop2
 theorem externalMomentum_zero_two {N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 0 2 κ}
     (pOut pIn : Fin 0 → Fin 4 → ℝ) (kIn : Fin 2 → Fin 4 → ℝ) (v : Fin N) :
     externalMomentum C pOut pIn kIn v =
-      (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.1.2 (.inl 0) = .inr a then kIn 0 else 0) +
-        (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.1.2 (.inl 1) = .inr a then kIn 1 else 0) := by
+      (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.val.2 (.inl 0) = .inr a then kIn 0 else 0) +
+        (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.val.2 (.inl 1) = .inr a then kIn 1 else 0) := by
   unfold externalMomentum
   simp only [Finset.univ_eq_empty, Finset.sum_empty, Fin.sum_univ_two, zero_add, sub_zero]
 

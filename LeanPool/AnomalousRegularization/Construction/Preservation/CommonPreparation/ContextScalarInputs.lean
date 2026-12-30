@@ -460,7 +460,7 @@ theorem kap_eq : c.D.kap c.G.level = c.D.κ c.m := by
 theorem mass_pos (hq : 1 < q) (hΛ : 128 ≤ Λ) (v : CompIn c.G.comps) :
     0 < c.G.mass c.law v := by
   unfold GenStage.mass
-  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.1
+  exact Construction.Preservation.Buffer.birth_compMass_pos (c.q_gt hq) (c.lambda_ge hΛ) c.law v.val
 
 /-- The start of the preparation is after the start of the invariant. -/
 theorem tA_le_s₀ (hΛ : 1 ≤ Λ) : c.tA ≤ c.s₀ := by

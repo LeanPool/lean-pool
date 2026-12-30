@@ -70,7 +70,7 @@ theorem gModels_dyadic_of_shiftRate (hG1 : RenormalisedCanonicalModelStatement) 
     (hin : ∀ (N : ℕ) (κ : RegularityStructures.Phi43.Kappa),
       RegularityStructures.Phi43.ShiftedBphzInputs.{u} N κ)
     {κ : RegularityStructures.Phi43.Kappa}
-    (hκE : κ.1 ∉ RegularityStructures.Phi43.Statements.excludedKappa) {N : ℕ} (hN : 5 ≤ N)
+    (hκE : κ.val ∉ RegularityStructures.Phi43.Statements.excludedKappa) {N : ℕ} (hN : 5 ≤ N)
     {η : RegularityStructures.NegExponent}
     (hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
     {ρ : RegularityStructures.ParabolicSpace → ℝ}

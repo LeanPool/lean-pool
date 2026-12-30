@@ -251,8 +251,8 @@ theorem responseJ_simplexDomain_normalized_flux_le_of_notMem_bad_ae (hd : 2 ≤ 
     with omega hLamL hLam hlam hosc hloc L hL T hT p
   set sj : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale : ℝ)) with hsjdef
   set si : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ)) with hsidef
-  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).2
-  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).2
+  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).property
+  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).property
   set W : ℝ := Ch02.multiscaleDescendantWeight Q k (1 / 4) with hWdef
   have hW : 0 ≤ W := multiscaleDescendantWeight_nonneg Q k (1 / 4)
   set S : ℝ := simplexCrudeConst d (1 / 4) with hSdef
@@ -329,8 +329,8 @@ theorem responseJ_simplexDomain_normalized_slope_le_of_notMem_bad_ae (hd : 2 ≤
     with omega hlamL hlam hgate hosc hloc L hL T hT q
   set sj : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale : ℝ)) with hsjdef
   set si : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ)) with hsidef
-  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).2
-  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).2
+  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).property
+  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).property
   set W : ℝ := Ch02.multiscaleDescendantWeight Q k (1 / 4) with hWdef
   have hW : 0 ≤ W := multiscaleDescendantWeight_nonneg Q k (1 / 4)
   set S : ℝ := simplexCrudeConst d (1 / 4) with hSdef

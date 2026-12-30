@@ -52,8 +52,8 @@ omit [NormedSpace ℝ P] [NormedSpace ℝ Z] [NormedSpace ℝ E] in
 theorem slice_continuous {K : Set Z} {U : Set P} {F : P × Z → E}
     (hF : ContinuousOn F (U ×ˢ K)) {p : P} (hp : p ∈ U) :
     Continuous (fun z : K => F (p, z)) :=
-  hF.comp_continuous (continuous_const.prodMk continuous_subtype_val)
-    (fun z => ⟨hp, z.2⟩)
+  hF.comp_continuous (continuous_const.prodMk continuous_subtypeVal)
+    (fun z => ⟨hp, z.property⟩)
 
 omit [NormedSpace ℝ P] [NormedSpace ℝ Z] [NormedSpace ℝ E] in
 theorem continuousOn_family {K : Set Z} {U : Set P} {F : P × Z → E}
@@ -62,12 +62,12 @@ theorem continuousOn_family {K : Set Z} {U : Set P} {F : P × Z → E}
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hc : Continuous (fun z : U × K => F (z.1, z.2)) :=
     hF.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
-      (fun z => ⟨z.1.2, z.2.2⟩)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
+      (fun z => ⟨z.1.property, z.2.property⟩)
   convert! hc using 1
   funext z
-  exact family_apply K F z.1 (slice_continuous hF z.1.2) z.2
+  exact family_apply K F z.1 (slice_continuous hF z.1.property) z.2
 
 /-- Flip linear, bundling `toFun`, `toFun`, `map_add`, `map_smul` and the required compatibility
 proofs. -/
@@ -125,7 +125,7 @@ theorem hasFDerivAt_family (K : Set Z) [CompactSpace K] {U : Set P} (hU : IsOpen
   have hq := (hδmem hv').1
   apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg v))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply, flipCLM_apply,
+  simp only [sub_apply, flipCLM_apply,
     family_apply K F (p + v) (slice_continuous hF hq),
     family_apply K F p (slice_continuous hF hp),
     family_apply K G p (slice_continuous hG hp)]
@@ -171,8 +171,8 @@ theorem contDiffOn_family_nat (K : Set Z) [CompactSpace K] (U : Set P) (V : Set 
       hD.continuousOn.mono (Set.prod_mono Subset.rfl hK)
     have hd := fun p (hp : p ∈ U) => hasFDerivAt_family K hU F (parameterDerivative F) hFc hDc
       (fun q hq z => HasFDerivAt.comp (f := fun q : P => (q, (z : Z))) q
-        ((hdata.1 (q, (z : Z)) ⟨hq, hK z.2⟩).differentiableAt
-          ((hU.prod hV).mem_nhds ⟨hq, hK z.2⟩)).hasFDerivAt
+        ((hdata.1 (q, (z : Z)) ⟨hq, hK z.property⟩).differentiableAt
+          ((hU.prod hV).mem_nhds ⟨hq, hK z.property⟩)).hasFDerivAt
         (hasFDerivAt_prodMk_left q (z : Z))) hp
     have hflip := (ih (parameterDerivative F) hD).continuousLinearMap_comp
       (flipCLM (P := P) (E := W) K)

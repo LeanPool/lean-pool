@@ -564,12 +564,11 @@ private theorem off_original_preimage_of_boundary
     · exact hv.2.ne h₂
 
 /-- **Cutting along a family of lines.** -/
-theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Finite I] {b : I → 𝕀
-  → S} {inner : I → Prop} (hb : IsLineFamily b inner)
-    {V : Set S} {E 𝓕 : Set (Set S)} (hd : IsDissection V E 𝓕) (hV : ∀ i, b i 0 ∈ V ∧ b i 1 ∈ V)
-      (hE : ∀ i, range (b i) ⊆ gr V E) :
-    ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : T2Space Y) (ψ : Y → S) (ξ η : I → ℝ
-      → Y), IsSurface Y ∧ AbstractCut b inner ψ ξ η := by
+theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Finite I]
+  {b : I → 𝕀 → S} {inner : I → Prop} (hb : IsLineFamily b inner) {V : Set S} {E 𝓕 : Set (Set S)}
+  (hd : IsDissection V E 𝓕) (hV : ∀ i, b i 0 ∈ V ∧ b i 1 ∈ V) (hE : ∀ i, range (b i) ⊆ gr V E) : ∃
+  (Y : Type u) (_ : TopologicalSpace Y) (_ : T2Space Y) (ψ : Y → S) (ξ η : I → ℝ → Y), IsSurface Y
+  ∧ AbstractCut b inner ψ ξ η := by
   classical
   obtain ⟨W, f, A, lab, hw, hdn⟩ := exists_word_edges hS hd
   set a : I → ℝ → S := fun i ↦ extI (b i) with ha
@@ -582,9 +581,8 @@ theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Fin
     have := hinj i (by simp : (0 : ℝ) ∈ Icc (0 : ℝ) 1) (by simp : (1 : ℝ) ∈ Icc (0 : ℝ) 1) he
     norm_num at this
   have hexch := fun i ↦ exists_chain hw.graph A hw.arc (hac i) ((hinj i).mono Ico_subset_Icc_self)
-    ((hinj i).mono Ioc_subset_Icc_self)
-    (by rw [him]; exact hE i) (by rw [hv0]; exact (hV i).1) (by rw [hv1]; exact (hV i).2) (.inl
-      (hne i))
+    ((hinj i).mono Ioc_subset_Icc_self) (by rw [him]; exact hE i) (by rw [hv0]; exact (hV i).1)
+    (by rw [hv1]; exact (hV i).2) (.inl (hne i))
   choose m t ss ε hm ht0 htm hlt hVt hch hsne using hexch
   have hmono : ∀ i {k k'}, k ≤ k' → k' ≤ m i → t i k ≤ t i k' := fun i {k k'} h₁ h₂ ↦ chain_mono'
     (hlt i) h₁ h₂
@@ -640,23 +638,19 @@ theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Fin
       (inner i → ChainLift W A lab g ψ (a i) (t i) (ss i) (m i) ξ η) ∧ (¬ inner i → ∀ u ∈ Icc
         (0 : ℝ) 1, η u = ξ u) := fun i ↦ by
     by_cases hi : inner i
-    · obtain ⟨ξ, η, hL⟩ :=
-        exists_chainLift hw hDE hg hψ hsd (hac i).continuousOn (hinj i) (hm i)
-          (ht0 i) (htm i) (hlt i)
-          (fun p hp ↦ ⟨⟨i, hi, p, hp, rfl⟩, (hch i p hp).2⟩) (hcase i hi)
+    · obtain ⟨ξ, η, hL⟩ := exists_chainLift hw hDE hg hψ hsd (hac i).continuousOn (hinj i) (hm i)
+          (ht0 i) (htm i) (hlt i) (fun p hp ↦ ⟨⟨i, hi, p, hp, rfl⟩, (hch i p hp).2⟩) (hcase i hi)
       have e := htm i
       refine ⟨ξ, η, e ▸ hL.cξ, e ▸ hL.cη, e ▸ hL.hξ, e ▸ hL.hη, fun _ ↦ hL, fun h ↦ (h hi).elim⟩
-    · obtain ⟨ξ, h₁, h₂⟩ :=
-        exists_borderLift hw hDE hg hψ (hac i).continuousOn (hm i) (ht0 i)
+    · obtain ⟨ξ, h₁, h₂⟩ := exists_borderLift hw hDE hg hψ (hac i).continuousOn (hm i) (ht0 i)
           (htm i) (hlt i) (fun p hp ↦ ⟨(hch i p hp).1, (hch i p hp).2.1⟩)
           (fun y y' he ⟨u, hu, hy⟩ ↦ hone y y' he (hy ▸ hoffD i hi u hu))
       exact ⟨ξ, ξ, h₁, h₁, h₂, h₂, fun h ↦ (hi h).elim, fun _ _ _ ↦ rfl⟩
   choose ξ η cξ cη hξ hη hL heq using hlift
-  have hQ : ∀ c, inner c → ∀ p' < m c, ∀ {i p j q : ℕ} {e e' : Bool}, (W i)[p]? = some (lab
-    (ss c p'), e) → (W j)[q]? = some (lab (ss c p'), e') → (i, p) ≠ (j, q) →
-      ∀ w ∈ Icc (0 : ℝ) 1, ∃ v ∈ Icc (0 : ℝ) 1, (g (spt W i p (ofs e w)) = ξ c v ∧ g (spt W j q
-        (ofs e' w)) = η c v) ∨
-        (g (spt W i p (ofs e w)) = η c v ∧ g (spt W j q (ofs e' w)) = ξ c v) := by
+  have hQ : ∀ c, inner c → ∀ p' < m c, ∀ {i p j q : ℕ} {e e' : Bool}, (W i)[p]? = some (lab (ss c
+    p'), e) → (W j)[q]? = some (lab (ss c p'), e') → (i, p) ≠ (j, q) → ∀ w ∈ Icc (0 : ℝ) 1, ∃ v ∈
+    Icc (0 : ℝ) 1, (g (spt W i p (ofs e w)) = ξ c v ∧ g (spt W j q (ofs e' w)) = η c v) ∨ (g (spt
+    W i p (ofs e w)) = η c v ∧ g (spt W j q (ofs e' w)) = ξ c v) := by
     exact lift_endpoints_are_cut_sides (S := S) (I := I) (inner := inner) (V := V) (E := E) W f A
       lab hw a m t ss ε hch hsub hpt Y g ψ ξ η hL
   have hQ' : ∀ c, inner c → ∀ p' < m c, ∀ {i p : ℕ} {e : Bool}, (W i)[p]? = some (lab (ss c p'), e)
@@ -747,7 +741,7 @@ theorem exists_abstractCut (hS : IsSurface S) [ConnectedSpace S] {I : Type} [Fin
           rw [hw.f_side hx hk hu']
           exact hw.extI_notMem hx (ofs_Ioo e hu)
         obtain ⟨c, v, hv⟩ := hb.cover _ hzb
-        have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.2
+        have hv' : (v : ℝ) ∈ Icc (0 : ℝ) 1 := v.property
         have hav : a c v = f (spt W i p u) := (extI_coe (b c) v).trans hv
         have hvin : (v : ℝ) ∈ Ioo (0 : ℝ) 1 := by
           refine ⟨lt_of_le_of_ne hv'.1 fun h₁ ↦ hnV ?_, lt_of_le_of_ne hv'.2 fun h₁ ↦ hnV ?_⟩

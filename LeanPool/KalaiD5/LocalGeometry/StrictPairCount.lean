@@ -56,17 +56,17 @@ theorem card_le_natCard_isStrictlyAntipodal_of_labels {F : Set W} (hF : Polytope
       p.1 ≠ p.2 ∧ ∃ z ∈ depBody fun i ↦ facetNormal F ((e i : Face F) : Set W),
         {i | z i = 0} = {i | p.1 ∉ ((e i : Face F) : Set W)} ∩
           {i | p.2 ∉ ((e i : Face F) : Set W)}} :=
-    Finite.of_injective (fun p ↦ ((⟨p.1.1, p.2.1⟩ : extremePoints ℝ F),
-        (⟨p.1.2, p.2.2.1⟩ : extremePoints ℝ F)))
+    Finite.of_injective (fun p ↦ ((⟨p.val.1, p.property.1⟩ : extremePoints ℝ F),
+        (⟨p.val.2, p.property.2.1⟩ : extremePoints ℝ F)))
       fun p p' h ↦ Subtype.ext (Prod.ext (congrArg (fun x ↦ (x.1 : W)) h)
         (congrArg (fun x ↦ (x.2 : W)) h))
   rw [← Nat.card_eq_finsetCard]
   refine Nat.card_le_card_of_injective
-    (fun q ↦ ⟨((ev q.1.1 : W), (ev q.1.2 : W)), (ev q.1.1).2, (ev q.1.2).2,
-      fun h ↦ (hs q.1 q.2).1 (ev.injective (Subtype.ext h)), (hs q.1 q.2).2⟩) ?_
+    (fun q ↦ ⟨((ev q.val.1 : W), (ev q.val.2 : W)), (ev q.val.1).property, (ev q.val.2).property,
+      fun h ↦ (hs q.val q.property).1 (ev.injective (Subtype.ext h)), (hs q.val q.property).2⟩) ?_
   intro q q' h
-  have h1 : (ev q.1.1 : W) = ev q'.1.1 := congrArg (fun x ↦ x.1.1) h
-  have h2 : (ev q.1.2 : W) = ev q'.1.2 := congrArg (fun x ↦ x.1.2) h
+  have h1 : (ev q.val.1 : W) = ev q'.val.1 := congrArg (fun x ↦ x.val.1) h
+  have h2 : (ev q.val.2 : W) = ev q'.val.2 := congrArg (fun x ↦ x.val.2) h
   exact Subtype.ext (Prod.ext (ev.injective (Subtype.ext h1)) (ev.injective (Subtype.ext h2)))
 
 end PolytopeSet

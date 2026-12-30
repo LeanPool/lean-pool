@@ -81,7 +81,7 @@ theorem combEquiv_of_charge_eq_zero {X : Set E} (hX : PolytopeSet X)
   · -- five facets: a simplex
     left
     have hne : X.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       rintro rfl
       rw [vectorSpan_empty, finrank_bot] at h4
       omega

@@ -116,7 +116,7 @@ abbrev Routes (m : Score E S) := {j : Key E S // j ≠ m.esc}
 
 open scoped Classical in
 /-- The place of the destination of a non-escape key. -/
-def pick (j : Routes m) : Place K := (P.dest j.1).loc
+def pick (j : Routes m) : Place K := (P.dest j.val).loc
 
 open scoped Classical in
 /-- The `pad` amplitude of `bK` over the places picked by a finite set of non-escape keys. -/
@@ -128,7 +128,7 @@ lemma clip_empty : P.clip ∅ = 1 := by simp [clip]
 
 open scoped Classical in
 lemma clip_insert (s : Finset (Routes m)) (j : Routes m) :
-    P.clip (insert j s) = (P.dest j.1).v.eK * P.clip s := by
+    P.clip (insert j s) = (P.dest j.val).v.eK * P.clip s := by
   rw [clip, clip, Finset.coe_insert, Set.image_insert_eq,
       ← Set.singleton_union, (bK).pad_union]
   unfold pick
@@ -147,7 +147,7 @@ lemma clip_limit (onto : Function.Surjective P.dest) :
       iff_of_true ⟨i,hi,rfl⟩ (P.loc_outer hj)
   · refine .of_forall fun _ => iff_of_false ?_ h
     rintro ⟨j,_,rfl⟩
-    exact h (P.loc_outer (mt P.only j.2))
+    exact h (P.loc_outer (mt P.only j.property))
 
 end Side
 

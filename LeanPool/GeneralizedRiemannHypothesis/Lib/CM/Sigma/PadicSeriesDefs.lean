@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.NumberTheory.Padics.Complex
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.CM.Sigma.CurveTheta
@@ -53,7 +54,7 @@ extension of φθ³, is a section of degree a + 2b + 3c. -/
 lemma CMLattice.monomialSection_mem : C.monomialSection x ∈ C.sections (monomialDeg x) :=
   ⟨by fun_prop, Subtype.forall'.2 fun l ↦
   C.eq_of_eq_off_lattice C.t (by simp_all [↓monomialSection_eq, translatedWpDeriv, translatedWp,
-  add_right_comm _ l.1, C.θ_mem.2, ← exp_nsmul, add_mem_cancel_right, mul_pow]; grind)⟩
+  add_right_comm _ l.val, C.θ_mem.2, ← exp_nsmul, add_mem_cancel_right, mul_pow]; grind)⟩
 
 /-- Every section of degree 0 of the CM datum C, that is, every entire Λ-periodic function, is
 constant. -/
@@ -97,7 +98,8 @@ lemma CMLattice.sections_le_span_monomialSection m : C.sections m ≤ span ℂ (
       using congr(($(C.phiThetaCube_sq_add (-C.t))) = 0)] using fun z ↦ (F.2 (z + C.t) · (-C.t))
 
 /-- If 0 ≠ δ ∈ ℤ[ω], δδBar = N and δy ∈ Λ, then z ↦ (U_yθ)(δBarz) is a section of degree N. -/
-lemma CMLattice.twistedTranslate_comp_mem [PrimeSevenModEight d] {δ y N} (h : C.IsIsogeny C.1
+lemma CMLattice.twistedTranslate_comp_mem [PrimeSevenModEight d] {δ y N}
+    (h : C.IsIsogeny C.periodPair
   (conj δ) N) (h0 : δ ≠ 0) (hy : δ * y ∈ C.Λ) : (C.twistedTranslate 1 y C.θ <| conj δ * ·) ∈
   C.sections N := by convert (thetaShift_mem_of_dual (a := y / conj δ) (mem_dualLattice_nsmul.2
   (C.isAppellHumbert_multiplier.le_dualLattice (Eq.subst ?_ hy))) (C.comp_mul_mem_sections h
@@ -146,6 +148,6 @@ induced by the inclusion of coefficients. -/
 noncomputable abbrev seriesToCp := MvPowerSeries.map (σ := σ) (valRingCp p).subtype
 
 @[simp] lemma seriesToCp_smul (k : valRingCp p) f : @seriesToCp p _ σ (k • f) =
-  k.1 • seriesToCp f := rfl
+  k.val • seriesToCp f := rfl
 
 end GRH

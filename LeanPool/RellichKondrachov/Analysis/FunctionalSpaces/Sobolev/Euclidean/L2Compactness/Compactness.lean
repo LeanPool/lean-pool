@@ -73,7 +73,7 @@ def smoothOn (hKm : MeasurableSet K) (hψc : Continuous ψ) (hψcs : HasCompactS
   continuous_toFun := by
     have : Continuous (smoothFun (E := E) (K := K) ψ u) :=
       continuous_smoothFun (E := E) (K := K) (ψ := ψ) (hKm := hKm) hψc hψcs u
-    exact this.comp continuous_subtype_val
+    exact this.comp continuous_subtypeVal
 
 /-- `smoothFun` packaged as a `BoundedContinuousFunction` on the compact set `K + tsupport ψ`. -/
 def smoothBCF (hK : IsCompact K) (hKm : MeasurableSet K) (hψc : Continuous ψ)

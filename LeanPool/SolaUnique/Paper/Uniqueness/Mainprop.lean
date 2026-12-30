@@ -79,7 +79,7 @@ theorem mainprop {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (∀ (h : ℕ → ℝ) (hh : ∀ j, 0 < h j), Tendsto h atTop (𝓝 0) →
           let μh : ℕ → SignedMeasure ↥(Problem.dirichlet.carrier Ω) := fun j =>
             (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-              (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1
+              (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val
                 Problem.dirichlet μ (x : Fin n → ℝ))
           (∃ U : ℕ → SobolevSpace Ω p,
             ∀ j, IsEnergyDirichletSolution Ω hΩb hΩL p a (μh j) ℒ g (U j)) ∧
@@ -116,7 +116,7 @@ theorem mainprop {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (∀ (h : ℕ → ℝ) (hh : ∀ j, 0 < h j), Tendsto h atTop (𝓝 0) →
           let μh : ℕ → SignedMeasure ↥(Problem.neumann.carrier Ω) := fun j =>
             (volume.comap (Subtype.val : ↥(Problem.neumann.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-              (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1
+              (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val
                 Problem.neumann μ (x : Fin n → ℝ))
           (∃ U : ℕ → SobolevSpace Ω p,
             ∀ j, IsEnergyNeumannSolution Ω hΩb hΩL p a (μh j) ℒ (U j) ∧

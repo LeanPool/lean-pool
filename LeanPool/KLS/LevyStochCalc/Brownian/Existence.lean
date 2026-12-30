@@ -68,11 +68,11 @@ noncomputable def BrownianMotion.ofIsPreBrownianReal {X : ℝ≥0 → Ω → ℝ
   increment_gaussian := by
     intro s t hs hst
     have ht : 0 ≤ t := hs.trans hst.le
-    have hd : nndist (Real.toNNReal t).1 (Real.toNNReal s).1 = ⟨t - s, by linarith⟩ := by
+    have hd : nnDist (Real.toNNReal t).val (Real.toNNReal s).val = ⟨t - s, by linarith⟩ := by
       apply NNReal.coe_injective
-      simp only [NNReal.val_eq_coe, coe_nndist, Real.dist_eq, Real.coe_toNNReal _ ht,
-        Real.coe_toNNReal _ hs, abs_of_pos (sub_pos.mpr hst)]
-      rfl
+      change (nnDist ((Real.toNNReal t : ℝ≥0) : ℝ) ((Real.toNNReal s : ℝ≥0) : ℝ) : ℝ) = t - s
+      rw [coe_nnDist, Real.coe_toNNReal _ ht, Real.coe_toNNReal _ hs, Real.dist_eq,
+        abs_of_pos (sub_pos.mpr hst)]
     have h := (hX.hasLaw_sub (Real.toNNReal t) (Real.toNNReal s)).map_eq
     rw [hd] at h
     rw [realTime_sub]

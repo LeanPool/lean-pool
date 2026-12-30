@@ -162,27 +162,30 @@ lemma lift_sq {A : Set ℂ} {g : ℝ × ℂ → ℂ} (hg : ContinuousOn g (Icc 0
         ∧ ∀ z ∈ A, r (0, z) = r₀ z := by
   have cov := isCoveringMap_npow (𝕜 := ℂ) 2 (by norm_num)
   have z0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  let H : C(unitInterval × A, {x : ℂ // x ≠ 0}) := ⟨fun x => ⟨g (x.1.1, x.2.1), h0 _ ⟨x.1.2,
-      x.2.2⟩⟩,
-    Continuous.subtype_mk (hg.comp_continuous (by fun_prop) fun x => ⟨x.1.2, x.2.2⟩) _⟩
+  let H : C(unitInterval × A, {x : ℂ // x ≠ 0}) := ⟨fun x => ⟨g (x.1.val, x.2.val),
+      h0 _ ⟨x.1.property,
+      x.2.property⟩⟩,
+    Continuous.subtype_mk (hg.comp_continuous (by fun_prop) fun x => ⟨x.1.property,
+        x.2.property⟩) _⟩
   have hrne : ∀ z ∈ A, r₀ z ≠ 0 := fun z hz h => h0 (0, z) ⟨z0, hz⟩ (by rw [← hr0 z hz, h]; ring)
-  let f : C(A, {x : ℂ // x ≠ 0}) := ⟨fun a => ⟨r₀ a.1, hrne _ a.2⟩, Continuous.subtype_mk
-      (hr.comp_continuous (by fun_prop) fun x => x.2) _⟩
-  have H0 : ∀ a, H (0, a) = (fun x : {x : ℂ // x ≠ 0} ↦ (⟨x ^ 2, pow_ne_zero 2 x.2⟩
+  let f : C(A, {x : ℂ // x ≠ 0}) := ⟨fun a => ⟨r₀ a.val, hrne _ a.property⟩, Continuous.subtype_mk
+      (hr.comp_continuous (by fun_prop) fun x => x.property) _⟩
+  have H0 : ∀ a, H (0, a) = (fun x : {x : ℂ // x ≠ 0} ↦ (⟨x ^ 2, pow_ne_zero 2 x.property⟩
       : {x : ℂ // x ≠ 0})) (f a) := fun a =>
-    Subtype.ext (hr0 _ a.2).symm
+    Subtype.ext (hr0 _ a.property).symm
   set L := cov.liftHomotopy H f H0
   have L1 := cov.liftHomotopy_lifts H f H0
   have L2 := cov.liftHomotopy_zero H f H0
   classical
   refine ⟨fun x => if h : x.1 ∈ Icc (0 : ℝ) 1 ∧ x.2 ∈ A then (L (⟨x.1, h.1⟩, ⟨x.2,
-      h.2⟩)).1 else 0, ?_, fun x hx => ?_, fun z hz => ?_⟩
+      h.2⟩)).val else 0, ?_, fun x hx => ?_, fun z hz => ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : Continuous fun x : (Icc (0 : ℝ) 1 ×ˢ A : Set (ℝ × ℂ)) => (L (⟨x.1.1, x.2.1⟩, ⟨x.1.2,
-        x.2.2⟩)).1 := by fun_prop
+    have : Continuous fun x : (Icc (0 : ℝ) 1 ×ˢ A : Set (ℝ × ℂ)) => (L (⟨x.val.1,
+        x.property.1⟩, ⟨x.val.2,
+        x.property.2⟩)).val := by fun_prop
     convert this with x
     simp only [Set.domRestrict_apply]
-    rw [dite_eq_left (show x.1.1 ∈ Icc (0 : ℝ) 1 ∧ x.1.2 ∈ A from x.2)]
+    rw [dite_eq_left (show x.val.1 ∈ Icc (0 : ℝ) 1 ∧ x.val.2 ∈ A from x.property)]
   · have h1 := congrArg Subtype.val (congrFun L1 (⟨x.1, hx.1⟩, ⟨x.2, hx.2⟩))
     simp only
     rw [dite_eq_left (show x.1 ∈ Icc (0 : ℝ) 1 ∧ x.2 ∈ A from hx)]
@@ -1012,22 +1015,22 @@ lemma Adm.mem_Xp {c : ℂ} {p : ℕ} {E V : Set ℂ} (A : Adm c p E V) : c ∈ X
 path in `V` from `0` to `z_p(c)` has its
 class there. By `path_unique` all paths in `V` have the same class. -/
 def ClassIn (c : ℂ) (p : ℕ) (V : Set ℂ) (a : ℂ) : Prop :=
-  ∃ (ha : a ∈ Xp p) (h0 : z a p = 0) (q : PathSpace p), q.1.1 = c ∧ (∀ t, q.1.2 t ∈ V) ∧
+  ∃ (ha : a ∈ Xp p) (h0 : z a p = 0) (q : PathSpace p), q.val.1 = c ∧ (∀ t, q.val.2 t ∈ V) ∧
     (⟦q⟧ : Cp p) ∈ connectedComponent (constClass ha h0)
 
 /-- "Paths in `V` from `0` to `z_p` have a single class." -/
-lemma path_unique {p : ℕ} {q q' : PathSpace p} (h : q.1.1 = q'.1.1) {β : OpenPartialHomeomorph ℂ
+lemma path_unique {p : ℕ} {q q' : PathSpace p} (h : q.val.1 = q'.val.1) {β : OpenPartialHomeomorph ℂ
     ℂ} (hs : β.source = univ)
-    (hz : ∀ i, 1 ≤ i → i < p → z q.1.1 i ∉ β.target) (hq : ∀ t, q.1.2 t ∈ β.target) (hq' : ∀ t,
-        q'.1.2 t ∈ β.target) : q ≈ q' := by
+    (hz : ∀ i, 1 ≤ i → i < p → z q.val.1 i ∉ β.target) (hq : ∀ t, q.val.2 t ∈ β.target) (hq' : ∀ t,
+        q'.val.2 t ∈ β.target) : q ≈ q' := by
   have hbc : Continuous β := continuousOn_univ.1 (hs ▸ β.continuousOn)
-  have h1 : Continuous fun t => β.symm (q.1.2 t) := β.continuousOn_symm.comp_continuous (by
+  have h1 : Continuous fun t => β.symm (q.val.2 t) := β.continuousOn_symm.comp_continuous (by
       fun_prop) hq
-  have h2 : Continuous fun t => β.symm (q'.1.2 t) := β.continuousOn_symm.comp_continuous (by
+  have h2 : Continuous fun t => β.symm (q'.val.2 t) := β.continuousOn_symm.comp_continuous (by
       fun_prop) hq'
   rw [rel_iff_homotopy]
-  refine ⟨h, ⟨fun x => β ((1 - (x.1 : ℝ) : ℝ) * β.symm (q.1.2 x.2) + ((x.1 : ℝ) : ℂ)
-      * β.symm (q'.1.2 x.2)),
+  refine ⟨h, ⟨fun x => β ((1 - (x.1 : ℝ) : ℝ) * β.symm (q.val.2 x.2) + ((x.1 : ℝ) : ℂ)
+      * β.symm (q'.val.2 x.2)),
     hbc.comp (((by fun_prop : Continuous fun x : unitInterval × unitInterval => ((1 - (x.1 : ℝ)
         : ℝ) : ℂ)).mul (h1.comp continuous_snd)).add
       ((by fun_prop : Continuous fun x : unitInterval × unitInterval => ((x.1 : ℝ)
@@ -1037,13 +1040,14 @@ lemma path_unique {p : ℕ} {q q' : PathSpace p} (h : q.1.1 = q'.1.1) {β : Open
   · simp [β.right_inv (hq' t)]
   · have e : (((1 - (s : ℝ) : ℝ) : ℂ) * β.symm 0 + ((s : ℝ) : ℂ) * β.symm 0) = β.symm 0 :=
       by push_cast; ring
-    simp only [ContinuousMap.coe_mk, q.2.2.1, q'.2.2.1, e]
-    exact β.right_inv (q.2.2.1 ▸ hq 0)
-  · have e : (((1 - (s : ℝ) : ℝ) : ℂ) * β.symm (z q.1.1 p) + ((s : ℝ) : ℂ) * β.symm (z q.1.1 p)) =
-      β.symm (z q.1.1 p) := by push_cast; ring
-    have e2 : q'.1.2 1 = z q.1.1 p := by rw [h]; exact q'.2.2.2.1
-    simp only [ContinuousMap.coe_mk, q.2.2.2.1, e2, e]
-    exact β.right_inv (q.2.2.2.1 ▸ hq 1)
+    simp only [ContinuousMap.coe_mk, q.property.2.1, q'.property.2.1, e]
+    exact β.right_inv (q.property.2.1 ▸ hq 0)
+  · have e : (((1 - (s : ℝ) : ℝ) : ℂ) * β.symm (z q.val.1 p) + ((s : ℝ) : ℂ) *
+        β.symm (z q.val.1 p)) =
+      β.symm (z q.val.1 p) := by push_cast; ring
+    have e2 : q'.val.2 1 = z q.val.1 p := by rw [h]; exact q'.property.2.2.1
+    simp only [ContinuousMap.coe_mk, q.property.2.2.1, e2, e]
+    exact β.right_inv (q.property.2.2.1 ▸ hq 1)
   · rw [← h5]; exact β.map_source (hs ▸ mem_univ _)
 
 /-! ## 5. The marking of the changed map: Lemma 7.5 -/
@@ -1270,8 +1274,8 @@ structure Marks (P F : ℂ → ℂ) (p : ℕ) (D K : ℕ → Set ℂ) (h h' : �
   far : ∃ r : ℝ, ∀ w, r ≤ ‖w‖ → h w = w
 private lemma exists_marking_motion {p : ℕ} (hp : 0 < p) {a c g1 : ℂ}
     {ha : a ∈ Xp p} {h0 : z a p = 0} {β : ℂ → ℂ} {q₀ : PathSpace p}
-    (hJ : Joined (constPath ha h0) q₀) (hq₀c : q₀.1.1 = c)
-    (hq₀path : ∀ t : unitInterval, q₀.1.2 t = β (((t : ℝ) : ℂ) * g1)) :
+    (hJ : Joined (constPath ha h0) q₀) (hq₀c : q₀.val.1 = c)
+    (hq₀path : ∀ t : unitInterval, q₀.val.2 t = β (((t : ℝ) : ℂ) * g1)) :
     ∃ (cs : ℝ → ℂ) (Γ : ℝ × ℝ → ℂ) (Θ Θ' : (ℝ × ℝ) × ℂ → ℂ),
       Continuous cs ∧ cs 0 = c ∧ cs 1 = a ∧ (∀ s, Γ (s, 0) = 0) ∧
       (∀ s, Γ (s, 1) = z (cs s) p) ∧ (∀ t, Γ (1, t) = 0) ∧
@@ -1293,16 +1297,18 @@ private lemma exists_marking_motion {p : ℕ} (hp : 0 < p) {a c g1 : ℂ}
   have P0 : P 0 = 0 := projIcc_left _
   have P1 : P 1 = 1 := projIcc_right _
   have PI : ∀ t ∈ Icc (0 : ℝ) 1, (P t : ℝ) = t := fun t ht => by simp only [P, projIcc_of_mem _ ht]
-  let cs : ℝ → ℂ := fun s => (g (P s)).1.1
-  let Γ : ℝ × ℝ → ℂ := fun b => (g (P b.1)).1.2 (P b.2)
+  let cs : ℝ → ℂ := fun s => (g (P s)).val.1
+  let Γ : ℝ × ℝ → ℂ := fun b => (g (P b.1)).val.2 (P b.2)
   have csc : Continuous cs := by fun_prop
   have Γc : Continuous Γ := by fun_prop
   have cs0 : cs 0 = c := by simpa only [cs, P0, g.source] using hq₀c
   have cs1 : cs 1 = a := by simp only [cs, P1, g.target]; rfl
-  have csX : ∀ s, cs s ∈ Xp p := fun s => (g (P s)).2.1
-  have Γ0 : ∀ s, Γ (s, 0) = 0 := fun s => by simp only [Γ, P0]; exact (g (P s)).2.2.1
-  have Γ1 : ∀ s, Γ (s, 1) = z (cs s) p := fun s => by simp only [Γ, P1]; exact (g (P s)).2.2.2.1
-  have Γa : ∀ b i, 1 ≤ i → i < p → Γ b ≠ z (cs b.1) i := fun b i h1 h2 => (g (P b.1)).2.2.2.2 _ i
+  have csX : ∀ s, cs s ∈ Xp p := fun s => (g (P s)).property.1
+  have Γ0 : ∀ s, Γ (s, 0) = 0 := fun s => by simp only [Γ, P0]; exact (g (P s)).property.2.1
+  have Γ1 : ∀ s, Γ (s, 1) = z (cs s) p := fun s => by simp only [Γ,
+                                                        P1]; exact (g (P s)).property.2.2.1
+  have Γa : ∀ b i, 1 ≤ i → i < p → Γ b ≠ z (cs b.1) i :=
+      fun b i h1 h2 => (g (P b.1)).property.2.2.2 _ i
       h1 h2
   have Γ1' : ∀ t, Γ (1, t) = 0 := fun t => by simp only [Γ, P1, g.target]; rfl
   have Γ0' : ∀ t ∈ Icc (0 : ℝ) 1, Γ (0, t) = β ((t : ℂ) * g1) := fun t ht => by
@@ -1328,7 +1334,7 @@ private lemma exists_marking_motion {p : ℕ} (hp : 0 < p) {a c g1 : ℂ}
   obtain ⟨Θ, Θ', hM, hΘ, hΘ0⟩ := motion hyc hyi (C := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)
       (isCompact_Icc.prod isCompact_Icc) ((convex_Icc _ _).prod (convex_Icc _ _))
     (b₀ := (1, 0)) ⟨I1, I0⟩ (q := fun b => ((P b.1 : ℝ), (P b.2 : ℝ))) (by fun_prop)
-        (fun b => ⟨(P b.1).2, (P b.2).2⟩)
+        (fun b => ⟨(P b.1).property, (P b.2).property⟩)
     (fun b hb => Prod.ext (PI _ hb.1) (PI _ hb.2))
   have hy0 : ∀ k : Fin p, y (1, 0) k = z a k := fun k => by
     by_cases hk : k.val = 0
@@ -3164,15 +3170,15 @@ lemma same_class (hDC : DiskChart) (hCF : CollapseFact) {c : ℂ} {p : ℕ} {V V
     (hK : IsCompact K₀) (hKc : IsConnected K₀) (hKf : IsPreconnected K₀ᶜ) (h0 : (0 : ℂ) ∈ K₀)
         (hz : z c p ∈ K₀)
     (hKV : K₀ ⊆ V) (hKV₁ : K₀ ⊆ V₁) (hcX : c ∈ Xp p) :
-    ∃ q₀ : PathSpace p, q₀.1.1 = c ∧ (∀ t, q₀.1.2 t ∈ V ∩ V₁) ∧ ∀ q : PathSpace p, q.1.1 =
-        c → ((∀ t, q.1.2 t ∈ V) ∨ ∀ t, q.1.2 t ∈ V₁) → q ≈ q₀ := by
+    ∃ q₀ : PathSpace p, q₀.val.1 = c ∧ (∀ t, q₀.val.2 t ∈ V ∩ V₁) ∧ ∀ q : PathSpace p, q.val.1 =
+        c → ((∀ t, q.val.2 t ∈ V) ∨ ∀ t, q.val.2 t ∈ V₁) → q ≈ q₀ := by
   obtain ⟨β, R, π, σ, col⟩ := hCF K₀ (V ∩ V₁) 0 hK hKc hKf h0 (hV.1.inter hV₁.1)
       (subset_inter hKV hKV₁)
   obtain ⟨g1, hg1, hg1'⟩ := col.core hz
   let q₀ : PathSpace p := ⟨(c, ⟨fun t => β (((t : ℝ) : ℂ) * g1), col.cts.comp (by fun_prop)⟩),
       hcX, by simp [col.base],
     by simp [hg1'], fun t i h1 h2 h => hm₁ i h1 h2 (col.target (h ▸ col.mem _)).2⟩
-  have hin : ∀ t, q₀.1.2 t ∈ V ∩ V₁ := fun t => col.target (col.mem _)
+  have hin : ∀ t, q₀.val.2 t ∈ V ∩ V₁ := fun t => col.target (col.mem _)
   refine ⟨q₀, rfl, hin, fun q hq1 hq2 => ?_⟩
   rcases hq2 with hq2 | hq2
   · obtain ⟨βV, sV, tV, -⟩ := hDC V hV hVb 0 (hKV h0)
@@ -3184,9 +3190,10 @@ lemma same_class (hDC : DiskChart) (hCF : CollapseFact) {c : ℂ} {p : ℕ} {V V
 
 /-- "The class of `V` is the class of `V₁`": both contain paths from `0` to `z_p(c)`, and all of
 these are equivalent. -/
-def SameClass (c : ℂ) (p : ℕ) (V V₁ : Set ℂ) : Prop := ∃ q₀ : PathSpace p, q₀.1.1 = c ∧ (∀ t,
-    q₀.1.2 t ∈ V ∩ V₁) ∧
-  ∀ q : PathSpace p, q.1.1 = c → ((∀ t, q.1.2 t ∈ V) ∨ ∀ t, q.1.2 t ∈ V₁) → (⟦q⟧ : Cp p) = ⟦q₀⟧
+def SameClass (c : ℂ) (p : ℕ) (V V₁ : Set ℂ) : Prop := ∃ q₀ : PathSpace p, q₀.val.1 = c ∧ (∀ t,
+    q₀.val.2 t ∈ V ∩ V₁) ∧
+  ∀ q : PathSpace p, q.val.1 = c → ((∀ t, q.val.2 t ∈ V) ∨ ∀ t, q.val.2 t ∈ V₁) → (⟦q⟧ : Cp p) =
+      ⟦q₀⟧
 
 lemma SameClass.classIn {c a : ℂ} {p : ℕ} {V V₁ : Set ℂ} (h : SameClass c p V V₁)
     (hcl : ClassIn c p V₁ a) : ClassIn c p V a := by
@@ -3272,22 +3279,39 @@ private lemma odd_apply_zero {q : ℂ → ℂ} (hodd : ∀ ζ, q (-ζ) = -q ζ) 
   rw [neg_zero] at h
   linear_combination (1 / 2 : ℂ) * h
 
+/-- For `φ(w) = w + Z q(w/Z)` with `|Z| < 8` and `|q| ≤ 1/8`, the points which `f_c ∘ φ` sends
+into the disk of radius `8` have modulus at most `9/2`. -/
+private lemma norm_le_of_norm_changed_lt {c Z : ℂ} (hc4 : ‖c‖ < 4) (hZ8 : ‖Z‖ < 8) {q φ : ℂ → ℂ}
+    (hφ : ∀ w, φ w = w + Z * q (w / Z)) {e : ℝ} (he : e ≤ 1 / 8) (hqn : ∀ ζ, ‖q ζ‖ ≤ e) {w : ℂ}
+    (h : ‖f c (φ w)‖ < 8) : ‖w‖ ≤ 9 / 2 := by
+  have h1 : ‖φ w‖ ^ 2 < 12 := by
+    have : φ w ^ 2 = f c (φ w) - c := by change _ = (φ w ^ 2 + c) - c; ring
+    rw [← norm_pow, this]
+    exact (norm_sub_le _ _).trans_lt (by linarith)
+  have h2 : ‖φ w‖ ≤ 7 / 2 := by nlinarith [norm_nonneg (φ w)]
+  have h3 : ‖Z * q (w / Z)‖ ≤ 1 := by
+    rw [norm_mul]
+    have := mul_le_mul hZ8.le ((hqn (w / Z)).trans he) (norm_nonneg _) (by norm_num)
+    linarith
+  calc ‖w‖ = ‖φ w - Z * q (w / Z)‖ := by rw [hφ]; congr 1; ring
+    _ ≤ _ := norm_sub_le _ _
+    _ ≤ 9 / 2 := by linarith
+
 /-- **The cycle of `F` and the hypotheses of Proposition 6.1** (proof of Proposition 7.4, last
 three paragraphs), for one index: from the odd perturbation `q` of `normal_form` with
 `‖Dq‖, |q| ≤ e ≤ 1/8` one gets the diffeomorphism `φ(w) = w + z_p q(w/z_p)` such that `F = f_c ∘
 φ` with the cycle `F^i(z_p K(g))` is a planar pair as in Section 6, with `ε = b/2` and dilatation
 `((1+e)²/(1-2e))⁸` up to time `8p`. The bounds do not involve `p`. -/
-theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ} {E V : Set ℂ}
-    (A : Adm c p E V) (hcl : ClassIn c p V a) (hp2 : 2 ≤ p) (hc4 : ‖c‖ < 4)
-    (hZ : z c p ≠ 0) {D : ℕ → Set ℂ} (hD : Basin a p D) {g : ℂ → ℂ} {U' U K : Set ℂ}
-        (H : QuadLike g U' U K) (hs : ∀ ζ ∈ K, -ζ ∈ K) (h0K : (0 : ℂ) ∈ K) (hg1 : g 0 = 1)
-    {C W : Set ℂ} (hCc : IsCompact C) (hCE : ∀ ζ ∈ C, z c p * ζ ∈ E) (hWo : IsOpen W)
-        (hKW : K ⊆ W) (hWC : W ⊆ C) {b : ℝ} (hCb : ∀ ζ ∈ C, infDist ζ K ≤ b / 2 * diam K)
-    {q : ℂ → ℂ} (hq : ContDiff ℝ (⊤ : ℕ∞) q) (hodd : ∀ ζ, q (-ζ) = -q ζ) (hoffq : ∀ ζ ∉ C, q ζ =
-        0) {e : ℝ} (he : e ≤ 1 / 8) (hDq : ∀ ζ, ‖fderiv ℝ q ζ‖ ≤ e) (hqn : ∀ ζ, ‖q ζ‖ ≤ e)
-    (hqh : DifferentiableOn ℂ q W) (heq : ∀ ζ ∈ W, (f c)^[p] (z c p * (ζ + q ζ)) / z c p = g ζ) :
-    ∃ φ : ℂ ≃ₜ ℂ, PlanarPair c φ p (((1 + e) ^ 2 / (1 - 2 * e)) ^ 8) (b / 2) (fun i => (fun w => f
-        c (φ w))^[i] '' ((fun ζ => z c p * ζ) '' K)) := by
+theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ} {E V : Set ℂ} (A :
+    Adm c p E V) (hcl : ClassIn c p V a) (hp2 : 2 ≤ p) (hc4 : ‖c‖ < 4) (hZ : z c p ≠ 0) {D : ℕ →
+    Set ℂ} (hD : Basin a p D) {g : ℂ → ℂ} {U' U K : Set ℂ} (H : QuadLike g U' U K) (hs : ∀ ζ ∈ K,
+    -ζ ∈ K) (h0K : (0 : ℂ) ∈ K) (hg1 : g 0 = 1) {C W : Set ℂ} (hCc : IsCompact C) (hCE : ∀ ζ ∈ C,
+    z c p * ζ ∈ E) (hWo : IsOpen W) (hKW : K ⊆ W) (hWC : W ⊆ C) {b : ℝ} (hCb : ∀ ζ ∈ C, infDist ζ
+    K ≤ b / 2 * diam K) {q : ℂ → ℂ} (hq : ContDiff ℝ (⊤ : ℕ∞) q) (hodd : ∀ ζ, q (-ζ) = -q ζ)
+    (hoffq : ∀ ζ ∉ C, q ζ = 0) {e : ℝ} (he : e ≤ 1 / 8) (hDq : ∀ ζ, ‖fderiv ℝ q ζ‖ ≤ e) (hqn : ∀
+    ζ, ‖q ζ‖ ≤ e) (hqh : DifferentiableOn ℂ q W) (heq : ∀ ζ ∈ W, (f c)^[p] (z c p * (ζ + q ζ)) / z
+    c p = g ζ) : ∃ φ : ℂ ≃ₜ ℂ, PlanarPair c φ p (((1 + e) ^ 2 / (1 - 2 * e)) ^ 8) (b / 2) (fun i
+    => (fun w => f c (φ w))^[i] '' ((fun ζ => z c p * ζ) '' K)) := by
   have hp : 0 < p := by omega
   have he0 : 0 ≤ e := (norm_nonneg _).trans (hqn 0)
   set Z := z c p with hZdef
@@ -3423,19 +3447,8 @@ theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ}
         refine analyticAt_id.congr ?_
         filter_upwards [cC'.isClosed.isOpen_compl.mem_nhds h2] with v hv using (hoff v hv).symm
   have hZ8 : ‖Z‖ < 8 := by simpa using A.sub8 (A.sub' A.zp_mem)
-  have hsmall : ∀ w, ‖F w‖ < 8 → ‖w‖ ≤ 9 / 2 := fun w h => by
-    have h1 : ‖φ w‖ ^ 2 < 12 := by
-      have : φ w ^ 2 = F w - c := by change _ = (φ w ^ 2 + c) - c; ring
-      rw [← norm_pow, this]
-      exact (norm_sub_le _ _).trans_lt (by linarith)
-    have h2 : ‖φ w‖ ≤ 7 / 2 := by nlinarith [norm_nonneg (φ w)]
-    have h3 : ‖Z * q (w / Z)‖ ≤ 1 := by
-      rw [norm_mul]
-      have := mul_le_mul hZ8.le ((hqn (w / Z)).trans he) (norm_nonneg _) (by norm_num)
-      linarith
-    calc ‖w‖ = ‖φ w - Z * q (w / Z)‖ := by rw [hφ]; congr 1; ring
-      _ ≤ _ := norm_sub_le _ _
-      _ ≤ 9 / 2 := by linarith
+  have hsmall : ∀ w, ‖F w‖ < 8 → ‖w‖ ≤ 9 / 2 := fun w h =>
+    norm_le_of_norm_changed_lt hc4 hZ8 (φ := φ) hφ he hqn h
   have hK8 : ∀ i ≤ p, ∀ w ∈ Kc i, ‖w‖ < 8 := by
     intro i hi w hw
     rw [← mem_ball_zero_iff]
@@ -3481,8 +3494,7 @@ theorem changed_map (hDC : DiskChart) (hCF : CollapseFact) {c a : ℂ} {p : ℕ}
     obtain ⟨ζ, hζ, rfl⟩ := h1
     rw [hKc0]
     obtain ⟨k, hk, h2⟩ := H.isCompact_K.exists_infDist_eq_dist H.conn.nonempty ζ
-    have h3 : diam K₀ = ‖Z‖ * diam K := by
-      rw [← diam_smul₀]; rfl
+    have h3 : diam K₀ = ‖Z‖ * diam K := by rw [← diam_smul₀]; rfl
     calc infDist (Z * ζ) K₀ ≤ dist (Z * ζ) (Z * k) := infDist_le_dist_of_mem ⟨k, hk, rfl⟩
       _ = ‖Z‖ * infDist ζ K := by rw [h2, dist_eq_norm, dist_eq_norm, ← mul_sub, norm_mul]
       _ ≤ ‖Z‖ * (b / 2 * diam K) := mul_le_mul_of_nonneg_left (hCb ζ hζ) (norm_nonneg _)
@@ -3994,23 +4006,23 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
     obtain ⟨hk, hn⟩ := hlk θ h
     have h4 := hY4 θ h c₀ (l θ) le_rfl 1 one_pos
     rw [mul_one] at h4
-    obtain ⟨B, hB, v, -, v2, v3⟩ := hR.stab c₀ (hNM c₀.2) θ (l θ) (k θ) (Y θ c₀)
+    obtain ⟨B, hB, v, -, v2, v3⟩ := hR.stab c₀ (hNM c₀.property) θ (l θ) (k θ) (Y θ c₀)
         hk hn (hY1 θ h c₀) h4.1 h4.2 (hY2 θ h c₀)
     refine ⟨B, hB, ?_⟩
     have h5 : MapsTo (fun x : N × ℝ => ((x.1 : ℂ), x.2)) {x | (x.1 : ℂ) ∈ B ∧ 0 ≤ x.2}
-        ((B ∩ M) ×ˢ Ici 0) := fun x hx => ⟨⟨hx.1, hNM x.1.2⟩, hx.2⟩
+        ((B ∩ M) ×ˢ Ici 0) := fun x hx => ⟨⟨hx.1, hNM x.1.property⟩, hx.2⟩
     have h7 : ContinuousOn (fun x : N × ℝ => ((x.1 : ℂ), x.2)) {x | (x.1 : ℂ) ∈ B ∧ 0 ≤ x.2} :=
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).continuousOn
     refine (v3.comp h7 h5).congr fun x hx => ?_
     simp only [Function.comp]
-    rw [(hY1 θ h x.1).unique (v2 x.1 ⟨hx.1, hNM x.1.2⟩)]
+    rw [(hY1 θ h x.1).unique (v2 x.1 ⟨hx.1, hNM x.1.property⟩)]
   have Ycont : ∀ θ ∈ Θ, Continuous (Y θ) := fun θ h => continuous_iff_continuousAt.2 fun c₀ => by
     obtain ⟨B, hB, h1⟩ := stab θ h c₀
     have h2 : ContinuousOn (Y θ) {c : N | (c : ℂ) ∈ B} := by
       have := h1.comp (f := fun c : N => (c, (0 : ℝ))) (s := {c : N | (c : ℂ) ∈ B})
           (Continuous.continuousOn (by fun_prop)) fun c hc => ⟨hc, le_rfl⟩
       exact this.congr fun c _ => (withEnd_zero _ _).symm
-    exact h2.continuousAt (continuous_subtype_val.continuousAt.preimage_mem_nhds hB)
+    exact h2.continuousAt (continuous_subtypeVal.continuousAt.preimage_mem_nhds hB)
   -- rays landing together at one parameter do so at all parameters
   have together : ∀ θ ∈ Θ, ∀ θ' ∈ Θ, ∀ c c' : N, Y θ c = Y θ' c → Y θ' c' = Y θ c' := by
     intro θ h θ' h' c c' hcc
@@ -4041,7 +4053,7 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
   -- landing points are not on rays
   have ne_ray : ∀ θ ∈ Θ, ∀ c : N, ∀ θ' t, 0 < t → Y θ c ≠ R c θ' t := by
     intro θ h c θ' t ht h1
-    refine hR.esc c (hNM c.2) θ' t ht ?_
+    refine hR.esc c (hNM c.property) θ' t ht ?_
     rw [← h1]
     set w := Y θ c
     have h4 := (hY4 θ h c (l θ) le_rfl 1 one_pos).1
@@ -4072,61 +4084,63 @@ theorem graph_motion_of (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) {l
       R s θ t := fun s θ t h => by simp only [hΦ, withEnd_ne _ _ h]
   have hΦn : ∀ (s : N) (t : unitInterval), Φ (s, (none, t)) = R s (t : ℝ) 1 := fun s t => rfl
   have hpos : ∀ t : unitInterval, (t : ℝ) ≠ 0 → 0 < (t : ℝ) := fun t h => lt_of_le_of_ne
-      t.2.1 (Ne.symm h)
+      t.property.1 (Ne.symm h)
   refine ⟨Option Θ × unitInterval, inferInstance, inferInstance, Φ, ?_, ?_, fun s => ?_⟩
   · -- continuity
     have hj : ∀ j : Option Θ, Continuous fun x : N × unitInterval => Φ (x.1, (j, x.2)) := by
       rintro (_ | θ)
       · have h1 : Continuous fun x : N × unitInterval => ((x.1 : ℂ), ((x.2 : ℝ), (1 : ℝ)))
           := by fun_prop
-        exact hR.cont.comp_continuous h1 fun x => ⟨hNM x.1.2, mem_univ _, show (0 : ℝ)
+        exact hR.cont.comp_continuous h1 fun x => ⟨hNM x.1.property, mem_univ _, show (0 : ℝ)
             < 1 from one_pos⟩
       · rw [continuous_iff_continuousAt]
         rintro ⟨c₀, t₀⟩
-        obtain ⟨B, hB, h1⟩ := stab θ θ.2 c₀
+        obtain ⟨B, hB, h1⟩ := stab θ θ.property c₀
         have h2 := h1.comp (f := fun x : N × unitInterval => (x.1, (x.2 : ℝ))) (s :=
-            {x | (x.1 : ℂ) ∈ B}) (Continuous.continuousOn (by fun_prop)) fun x hx => ⟨hx, x.2.2.1⟩
-        exact h2.continuousAt ((continuous_subtype_val.comp
+            {x | (x.1 : ℂ) ∈ B}) (Continuous.continuousOn (by fun_prop)) fun x hx =>
+                ⟨hx, x.2.property.1⟩
+        exact h2.continuousAt ((continuous_subtypeVal.comp
             continuous_fst).continuousAt.preimage_mem_nhds hB)
     have h1 : Continuous fun x : Option Θ × (N × unitInterval) => Φ (x.2.1, (x.1, x.2.2))
         := continuous_prod_of_discrete_left.2 hj
     exact h1.comp (by fun_prop : Continuous fun x : N × (Option Θ × unitInterval)
         => (x.2.1, (x.1, x.2.2)))
   · rintro s s' ⟨j, t⟩ ⟨j', t'⟩ h
-    have hs := hNM s.2; have hs' := hNM s'.2
+    have hs := hNM s.property; have hs' := hNM s'.property
     rcases j with _ | θ <;> rcases j' with _ | θ'
     · rw [hΦn, hΦn, hR.inj s hs _ _ _ _ one_pos one_pos] at h
       rwa [hΦn, hΦn, hR.inj s' hs' _ _ _ _ one_pos one_pos]
     · by_cases h1 : (t' : ℝ) = 0
       · rw [hΦn, hΦ0 _ _ _ h1] at h
-        exact absurd h.symm (ne_ray θ' θ'.2 s _ _ one_pos)
+        exact absurd h.symm (ne_ray θ' θ'.property s _ _ one_pos)
       · rw [hΦn, hΦ1 _ _ _ h1, hR.inj s hs _ _ _ _ one_pos (hpos _ h1)] at h
         rwa [hΦn, hΦ1 _ _ _ h1, hR.inj s' hs' _ _ _ _ one_pos (hpos _ h1)]
     · by_cases h1 : (t : ℝ) = 0
       · rw [hΦn, hΦ0 _ _ _ h1] at h
-        exact absurd h (ne_ray θ θ.2 s _ _ one_pos)
+        exact absurd h (ne_ray θ θ.property s _ _ one_pos)
       · rw [hΦn, hΦ1 _ _ _ h1, hR.inj s hs _ _ _ _ (hpos _ h1) one_pos] at h
         rwa [hΦn, hΦ1 _ _ _ h1, hR.inj s' hs' _ _ _ _ (hpos _ h1) one_pos]
     · by_cases h1 : (t : ℝ) = 0 <;> by_cases h2 : (t' : ℝ) = 0
       · rw [hΦ0 _ _ _ h1, hΦ0 _ _ _ h2] at h ⊢
-        exact (together θ θ.2 θ' θ'.2 s s' h).symm
+        exact (together θ θ.property θ' θ'.property s s' h).symm
       · rw [hΦ0 _ _ _ h1, hΦ1 _ _ _ h2] at h
-        exact absurd h (ne_ray θ θ.2 s _ _ (hpos _ h2))
+        exact absurd h (ne_ray θ θ.property s _ _ (hpos _ h2))
       · rw [hΦ1 _ _ _ h1, hΦ0 _ _ _ h2] at h
-        exact absurd h.symm (ne_ray θ' θ'.2 s _ _ (hpos _ h1))
+        exact absurd h.symm (ne_ray θ' θ'.property s _ _ (hpos _ h1))
       · rw [hΦ1 _ _ _ h1, hΦ1 _ _ _ h2, hR.inj s hs _ _ _ _ (hpos _ h1) (hpos _ h2)] at h
         rwa [hΦ1 _ _ _ h1, hΦ1 _ _ _ h2, hR.inj s' hs' _ _ _ _ (hpos _ h1) (hpos _ h2)]
   · ext w
     constructor
     · rintro ⟨⟨_ | θ, t⟩, rfl⟩
       · exact Or.inl ⟨_, rfl⟩
-      · refine Or.inr ⟨θ, θ.2, ?_⟩
+      · refine Or.inr ⟨θ, θ.property, ?_⟩
         by_cases h1 : (t : ℝ) = 0
-        · right; change Lands R s θ (Φ (s, (some θ, t))); rw [hΦ0 _ _ _ h1]; exact hY1 θ θ.2 s
-        · left; exact ⟨t, hpos t h1, t.2.2, hΦ1 _ _ _ h1⟩
+        · right; change Lands R s θ (Φ (s, (some θ, t))); rw [hΦ0 _ _ _ h1]; exact hY1 θ θ.property
+              s
+        · left; exact ⟨t, hpos t h1, t.property.2, hΦ1 _ _ _ h1⟩
     · rintro (⟨θ, rfl⟩ | ⟨θ, h, ⟨t, h1, h2, rfl⟩ | h1⟩)
       · refine ⟨(none, ⟨Int.fract θ, Int.fract_nonneg θ, (Int.fract_lt_one θ).le⟩), ?_⟩
-        exact (hR.inj s (hNM s.2) _ _ _ _ one_pos one_pos).2 ⟨rfl, ⌊θ⌋,
+        exact (hR.inj s (hNM s.property) _ _ _ _ one_pos one_pos).2 ⟨rfl, ⌊θ⌋,
             (Int.fract_add_floor θ).symm⟩
       · refine ⟨(some ⟨θ, h⟩, ⟨t, h1.le, h2⟩), ?_⟩
         exact hΦ1 _ _ _ h1.ne'
@@ -4146,7 +4160,7 @@ theorem graph_motion (S : SmallCopy N a p K) (hR : Rays R) (hΘ : ∀ θ ∈ Θ,
   choose! l k hlk using hΘ
   exact graph_motion_of S.conn.isPreconnected S.sub hR (fun θ h => ⟨(hlk θ h).1, (hlk θ h).2.2⟩)
       fun θ h c =>
-    let ⟨w, h1, h2, _, h3⟩ := landing S hR c.2 (hlk θ h); ⟨w, h1, h2, h3⟩
+    let ⟨w, h1, h2, _, h3⟩ := landing S hR c.property (hlk θ h); ⟨w, h1, h2, h3⟩
 
 /-- The graph misses the small filled Julia sets. -/
 lemma graph_miss (S : SmallCopy N a p K) (hR : Rays R) (hΘ : ∀ θ ∈ Θ, ∃ l k, Ang p θ l k) {c : ℂ}
@@ -4214,8 +4228,8 @@ theorem faces (S : SmallCopy N a p K) (hR : Rays R) (hΘ : ∀ θ ∈ Θ, ∃ l 
   have hzm : ∀ c ∈ N, ∀ i < p, z c i ∈ (graph R Θ c)ᶜ := fun c hc i hi => graph_miss S hR
       hΘ hc hi (S.z_mem hc i)
   have hzc : ∀ i, Continuous fun s : N => z (s : ℂ) i := fun i => (continuous_z i).comp
-      continuous_subtype_val
-  have hzΦ : ∀ i < p, ∀ (s : N) x, Φ (s, x) ≠ z s i := fun i hi s x h => hzm s s.2 i hi
+      continuous_subtypeVal
+  have hzΦ : ∀ i < p, ∀ (s : N) x, Φ (s, x) ≠ z s i := fun i hi s x h => hzm s s.property i hi
       (by rw [← h3 s]; exact ⟨x, h⟩)
   have h0g : (0 : ℂ) ∈ (graph R Θ c)ᶜ := hzm c hc 0 S.pos
   refine ⟨fun i hi => ?_, fun i hi j hj hij => ?_,
@@ -4242,46 +4256,50 @@ Hypotheses: `SmallCopy` (ACCEPTED, with Lemma 5.1, NEW), `Rays`, `DiskChart`, `C
 theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K) (hR : Rays R)
     (hΘ : ∀ θ ∈ Θ, ∃ l k, Ang p θ l k)
     (hA3 : ∀ i < p, ∀ j < p, i ≠ j → z a j ∉ connectedComponentIn (graph R Θ a)ᶜ (z a i)) :
-    N ⊆ Xp p ∧ ∃ ℓ : N → Cp p, Continuous ℓ ∧ (∀ s : N, ∃ q : PathSpace p, q.1.1 = s ∧ ℓ s = ⟦q⟧) ∧
+    N ⊆ Xp p ∧ ∃ ℓ : N → Cp p, Continuous ℓ ∧ (∀ s : N, ∃ q : PathSpace p, q.val.1 = s ∧ ℓ s =
+        ⟦q⟧) ∧
       (∀ s, ℓ s ∈ connectedComponent (constClass (S.sub_Xp S.center) S.center')) ∧ ℓ ⟨a, S.center⟩
           = constClass (S.sub_Xp S.center) S.center' ∧
       ∀ s : N, ∀ V, Funnel.IsDisk V → Bornology.IsBounded V → K s ⊆ V → (∀ i, 1 ≤ i → i < p → z s
           i ∉ V) →
-        (∃ q : PathSpace p, q.1.1 = s ∧ ∀ t, q.1.2 t ∈ V) ∧ ∀ q : PathSpace p, q.1.1 = s → (∀ t,
-            q.1.2 t ∈ V) → ℓ s = ⟦q⟧ := by
+        (∃ q : PathSpace p, q.val.1 = s ∧ ∀ t, q.val.2 t ∈ V) ∧ ∀ q : PathSpace p, q.val.1 = s →
+            (∀ t,
+            q.val.2 t ∈ V) → ℓ s = ⟦q⟧ := by
   refine ⟨S.sub_Xp, ?_⟩
   have ha := S.sub_Xp S.center
   have : PreconnectedSpace N := isPreconnected_iff_preconnectedSpace.1 S.conn.isPreconnected
   set W : ℂ → Set ℂ := fun c => connectedComponentIn (graph R Θ c)ᶜ 0 with hW
-  have F := fun (s : N) => faces S hR hΘ hA3 s.2
+  have F := fun (s : N) => faces S hR hΘ hA3 s.property
   have hKW : ∀ s : N, K s ⊆ W s := fun s => by simpa using (F s).1 0 S.pos
   have hWm : ∀ s : N, ∀ i, 1 ≤ i → i < p → z (s : ℂ) i ∉ W s := fun s i h1 h2 h =>
-    disjoint_left.1 ((F s).2.1 0 S.pos i h2 (by omega)) h ((F s).1 i h2 (S.z_mem s.2 i))
+    disjoint_left.1 ((F s).2.1 0 S.pos i h2 (by omega)) h ((F s).1 i h2 (S.z_mem s.property i))
   have hWd : ∀ s : N, Funnel.IsDisk (W s) := fun s => (F s).2.2.1
   have hWb : ∀ s : N, Bornology.IsBounded (W s) := fun s => (F s).2.2.2
   -- all disks give the same class as the face
   have hsame : ∀ s : N, ∀ V, Funnel.IsDisk V → Bornology.IsBounded V → K s ⊆ V → (∀ i,
       1 ≤ i → i < p → z (s : ℂ) i ∉ V) →
-      ∃ q₀ : PathSpace p, q₀.1.1 = s ∧ (∀ t, q₀.1.2 t ∈ W s ∩ V) ∧ ∀ q : PathSpace p, q.1.1 =
-          s → ((∀ t, q.1.2 t ∈ W s) ∨ ∀ t, q.1.2 t ∈ V) → q ≈ q₀ := fun s V h1 h2 h3 h4 =>
-    same_class hDC hCF (hWd s) (hWb s) (hWm s) h1 h2 h4 (S.compact s s.2) (S.connK s s.2)
-        (S.full s s.2) (S.zero_mem s s.2) (S.zp_mem s.2) (hKW s) h3 (S.sub_Xp s.2)
-  have hex : ∀ s : N, ∃ q₀ : PathSpace p, q₀.1.1 = s ∧ ∀ t, q₀.1.2 t ∈ W s := fun s => by
+      ∃ q₀ : PathSpace p, q₀.val.1 = s ∧ (∀ t, q₀.val.2 t ∈ W s ∩ V) ∧ ∀ q : PathSpace p, q.val.1 =
+          s → ((∀ t, q.val.2 t ∈ W s) ∨ ∀ t, q.val.2 t ∈ V) → q ≈ q₀ := fun s V h1 h2 h3 h4 =>
+    same_class hDC hCF (hWd s) (hWb s) (hWm s) h1 h2 h4 (S.compact s s.property)
+        (S.connK s s.property)
+        (S.full s s.property) (S.zero_mem s s.property) (S.zp_mem s.property) (hKW s) h3
+            (S.sub_Xp s.property)
+  have hex : ∀ s : N, ∃ q₀ : PathSpace p, q₀.val.1 = s ∧ ∀ t, q₀.val.2 t ∈ W s := fun s => by
     obtain ⟨q₀, h1, h2, -⟩ := hsame s (W s) (hWd s) (hWb s) (hKW s) (hWm s)
     exact ⟨q₀, h1, fun t => (h2 t).1⟩
   choose Q hQ1 hQ2 using hex
-  have huniq : ∀ s : N, ∀ q : PathSpace p, q.1.1 = s → (∀ t, q.1.2 t ∈ W s) → (⟦Q s⟧ : Cp p) =
+  have huniq : ∀ s : N, ∀ q : PathSpace p, q.val.1 = s → (∀ t, q.val.2 t ∈ W s) → (⟦Q s⟧ : Cp p) =
       ⟦q⟧ := fun s q h1 h2 => by
     obtain ⟨q₀, -, -, h3⟩ := hsame s (W s) (hWd s) (hWb s) (hKW s) (hWm s)
     exact (Quotient.sound (h3 (Q s) (hQ1 s) (Or.inl (hQ2 s)))).trans (Quotient.sound (h3 q h1
         (Or.inl h2))).symm
-  have hzc : Continuous fun s : N => z (s : ℂ) p := (continuous_z p).comp continuous_subtype_val
+  have hzc : Continuous fun s : N => z (s : ℂ) p := (continuous_z p).comp continuous_subtypeVal
   have hcont : Continuous fun s : N => (⟦Q s⟧ : Cp p) := by
     rw [continuous_iff_continuousAt]
     intro s₀
     obtain ⟨𝒢, _, _, Φ, h1, -, h3⟩ := graph_motion S hR hΘ
     -- the path with a short segment appended
-    set γ₀ : C(unitInterval, ℂ) := (Q s₀).1.2 with hγ₀
+    set γ₀ : C(unitInterval, ℂ) := (Q s₀).val.2 with hγ₀
     let G : N → C(unitInterval, ℂ) := fun s => ⟨fun t => γ₀ t + ((t : ℝ) : ℂ) * (z (s : ℂ)
         p - z (s₀ : ℂ) p), by fun_prop⟩
     have hGc : Continuous G := by
@@ -4291,10 +4309,10 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
       exact (γ₀.continuous.comp continuous_snd).add ((by fun_prop : Continuous fun x : N ×
           unitInterval => ((x.2 : ℝ) : ℂ)).mul ((hzc.comp continuous_fst).sub continuous_const))
     have hG0 : ∀ s, G s 0 = 0 := fun s => by
-      have : γ₀ 0 = 0 := (Q s₀).2.2.1
+      have : γ₀ 0 = 0 := (Q s₀).property.2.1
       simp [G, this]
     have hG1 : ∀ s, G s 1 = z (s : ℂ) p := fun s => by
-      have : γ₀ 1 = z (s₀ : ℂ) p := by rw [← hQ1 s₀]; exact (Q s₀).2.2.2.1
+      have : γ₀ 1 = z (s₀ : ℂ) p := by rw [← hQ1 s₀]; exact (Q s₀).property.2.2.1
       simp [G, this]
     have hGs : ∀ t, G s₀ t = γ₀ t := fun t => by simp [G]
     -- near `s₀` it stays in the face
@@ -4324,15 +4342,15 @@ theorem lemma_7_2 (hDC : DiskChart) (hCF : CollapseFact) (S : SmallCopy N a p K)
       exact (isPreconnected_range (G s).continuous).subset_connectedComponentIn ⟨0, hG0 s⟩ h4 ⟨t,
           rfl⟩
     obtain ⟨O, hO, oO, h0O⟩ := _root_.eventually_nhds_iff.1 hnear
-    let q : O → PathSpace p := fun s => ⟨((s : N), G s), S.sub_Xp (s : N).2, hG0 s, hG1 s,
-        fun t i h4 h5 h6 => hWm s i h4 h5 (h6 ▸ hO s s.2 t)⟩
-    have hqc : Continuous q := Continuous.subtype_mk ((continuous_subtype_val.comp
-        continuous_subtype_val).prodMk (hGc.comp continuous_subtype_val)) _
+    let q : O → PathSpace p := fun s => ⟨((s : N), G s), S.sub_Xp (s : N).property, hG0 s, hG1 s,
+        fun t i h4 h5 h6 => hWm s i h4 h5 (h6 ▸ hO s s.property t)⟩
+    have hqc : Continuous q := Continuous.subtype_mk ((continuous_subtypeVal.comp
+        continuous_subtypeVal).prodMk (hGc.comp continuous_subtypeVal)) _
     have h4 : ContinuousOn (fun s : N => (⟦Q s⟧ : Cp p)) O := by
       rw [continuousOn_iff_continuous_domRestrict]
       have h5 : O.domRestrict (fun s : N => (⟦Q s⟧ : Cp p)) = fun s => ⟦q s⟧ := by
         ext s
-        exact huniq s (q s) rfl (hO s s.2)
+        exact huniq s (q s) rfl (hO s s.property)
       rw [h5]
       exact continuous_quotient_mk'.comp hqc
     exact h4.continuousAt (oO.mem_nhds h0O)

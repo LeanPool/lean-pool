@@ -63,7 +63,7 @@ theorem kernel : Nonempty Pair := by
     simp [j, hh, smul_eq_mul, ← Complex.exp_conj, map_ofNat]
   let K (t) := ‖(𝓕 h) t‖ ^ 2
   have nn t : 0 ≤ K t := sq_nonneg _
-  have hi : Integrable K := ((𝓕 h).memLp _ volume).integrable_norm_pow (by norm_num)
+  have hi : Integrable K := ((𝓕 h).memLp _ two_ne_zero volume).integrable_norm_pow (by norm_num)
   refine ⟨K, convolution (⇑h) j (ContinuousLinearMap.mul ℂ ℂ) volume, nn, hi, ?_,
     jp.continuous_convolution_right _ h.integrable.locallyIntegrable jc,
     hp.convolution _ jp, ?_⟩

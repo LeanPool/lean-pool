@@ -144,8 +144,8 @@ variable {n : ℕ} {u : Hue}
 def Cool (q : Primes) (n : ℕ) := ¬ q.val ∣ n
 
 lemma chill {p : Primes} (h : p ≠ q) (k : ℕ) : Cool q (p.val ^ k) :=
-  fun d => h (Subtype.ext ((Nat.prime_dvd_prime_iff_eq q.2 p.2).mp
-    (q.2.dvd_of_dvd_pow d)).symm)
+  fun d => h (Subtype.ext ((Nat.prime_dvd_prime_iff_eq q.property p.property).mp
+    (q.property.dvd_of_dvd_pow d)).symm)
 
 lemma Cool.ne (c : Cool q n) : n ≠ 0 :=
   fun e => c (e ▸ dvd_zero _)
@@ -153,7 +153,7 @@ lemma Cool.ne (c : Cool q n) : n ≠ 0 :=
 lemma Cool.pos (c : Cool q n) : 0 < n := Nat.pos_of_ne_zero c.ne
 
 lemma Cool.nat (c : Cool q n) : v q n = 1 := by
-  obtain ⟨a,b,e⟩ := (q.2.coprime_iff_not_dvd.mpr c).isCoprime
+  obtain ⟨a,b,e⟩ := (q.property.coprime_iff_not_dvd.mpr c).isCoprime
   have : (a : ℂ) * q.val + b * n = 1 := by exact_mod_cast e
   mist only [congrArg (v q) this,v_p_lt_one q]
 

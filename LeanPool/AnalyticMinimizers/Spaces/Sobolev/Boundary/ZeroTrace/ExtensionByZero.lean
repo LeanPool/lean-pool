@@ -89,7 +89,7 @@ theorem zeroExtendH10_testFunction_eq
     zeroExtendH10 (n := n) (Ω := Ω) hΩmeas
         (testFunctionToH10 (n := n) (Ω := Ω) φΩ) =
       testFunctionToH1 (n := n) (Ω := Set.univ)
-        (⟨φΩ.1, subset_univ _⟩ : TestFunctionOn n Set.univ) := by
+        (⟨φΩ.val, subset_univ _⟩ : TestFunctionOn n Set.univ) := by
   apply Subtype.ext
   exact zeroExtendAmbient_testFunction_eq (n := n) (Ω := Ω) hΩmeas φΩ
 
@@ -162,13 +162,13 @@ private theorem zeroExtendH10ToSupersetH1_testFunction_eq
     zeroExtendH10ToSupersetH1 (n := n) hVopen hΩopen
         (testFunctionToH10 (n := n) (Ω := V) φV) =
       testFunctionToH1 (n := n) (Ω := Ω)
-        (⟨φV.1, φV.2.trans hVΩ⟩ : TestFunctionOn n Ω) := by
+        (⟨φV.val, φV.property.trans hVΩ⟩ : TestFunctionOn n Ω) := by
   change restrictCLM (n := n) (k := 1) (p := 2) hΩopen.measurableSet
       (subset_univ Ω)
       (zeroExtendH10 (n := n) (Ω := V) hVopen.measurableSet
         (testFunctionToH10 (n := n) (Ω := V) φV)) =
     testFunctionToH1 (n := n) (Ω := Ω)
-      (⟨φV.1, φV.2.trans hVΩ⟩ : TestFunctionOn n Ω)
+      (⟨φV.val, φV.property.trans hVΩ⟩ : TestFunctionOn n Ω)
   rw [zeroExtendH10_testFunction_eq
     (n := n) (Ω := V) hVopen.measurableSet φV]
   apply WkpSpaceOn.ext_of_base_ae hΩopen
@@ -176,14 +176,14 @@ private theorem zeroExtendH10ToSupersetH1_testFunction_eq
     (n := n) (k := 1) (p := 2) hΩopen.measurableSet
     (subset_univ Ω)
     (testFunctionToH1 (n := n) (Ω := Set.univ)
-      (⟨φV.1, subset_univ _⟩ : TestFunctionOn n Set.univ))
+      (⟨φV.val, subset_univ _⟩ : TestFunctionOn n Set.univ))
     (baseIndex n 1)
   have hglobal := mkWkpSpaceOnOfContDiff_apply_ae
     (n := n) (k := 1) (p := 2) (Ω := (Set.univ : Set (ℝ^n)))
-    φV.1.toFun φV.1.contDiff φV.1.hasCompactSupport (baseIndex n 1)
+    φV.val.toFun φV.val.contDiff φV.val.hasCompactSupport (baseIndex n 1)
   have hlocal := mkWkpSpaceOnOfContDiff_apply_ae
     (n := n) (k := 1) (p := 2) (Ω := Ω)
-    φV.1.toFun φV.1.contDiff φV.1.hasCompactSupport (baseIndex n 1)
+    φV.val.toFun φV.val.contDiff φV.val.hasCompactSupport (baseIndex n 1)
   have hmeasure :
       domainMeasure n Ω ≤ domainMeasure n (Set.univ : Set (ℝ^n)) :=
     MeasureTheory.Measure.restrict_mono (subset_univ Ω) (le_refl _)
@@ -205,12 +205,12 @@ theorem zeroExtendH10ToSupersetH1_mem_H10
   · intro φV
     rw [show A (testFunctionToH10Linear (n := n) (Ω := V) φV) =
       testFunctionToH1 (n := n) (Ω := Ω)
-        (⟨φV.1, φV.2.trans hVΩ⟩ : TestFunctionOn n Ω) by
+        (⟨φV.val, φV.property.trans hVΩ⟩ : TestFunctionOn n Ω) by
       exact zeroExtendH10ToSupersetH1_testFunction_eq
         (n := n) hVopen hΩopen hVΩ φV]
     exact testFunctionToH1_mem_H10
       (n := n) (Ω := Ω)
-      (⟨φV.1, φV.2.trans hVΩ⟩ : TestFunctionOn n Ω)
+      (⟨φV.val, φV.property.trans hVΩ⟩ : TestFunctionOn n Ω)
 
 /-- Bounded zero extension along an inclusion of open sets,
 `H¹₀(V) → H¹₀(Ω)`. -/
@@ -323,7 +323,7 @@ test function with its support viewed inside `Ω`. -/
     zeroExtendH10ToSuperset (n := n) hVopen hΩopen hVΩ
         (testFunctionToH10 (n := n) (Ω := V) φV) =
       testFunctionToH10 (n := n) (Ω := Ω)
-        (⟨φV.1, φV.2.trans hVΩ⟩ : TestFunctionOn n Ω) := by
+        (⟨φV.val, φV.property.trans hVΩ⟩ : TestFunctionOn n Ω) := by
   apply Subtype.ext
   exact zeroExtendH10ToSupersetH1_testFunction_eq
     (n := n) hVopen hΩopen hVΩ φV

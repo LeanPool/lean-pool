@@ -37,11 +37,11 @@ open PartialTriangulation.RelativeSynchronizedTarget
 
 private theorem extendFaceCoordinates_vertex {V : Type*} [DecidableEq V]
     (F : Finset V) (v : {v // v ∈ F}) :
-    extendFaceCoordinates F (stdSimplex.vertex v) = Pi.single v.1 1 := by
+    extendFaceCoordinates F (stdSimplex.vertex v) = Pi.single v.val 1 := by
   funext w
-  by_cases hwv : w = v.1
+  by_cases hwv : w = v.val
   · subst w
-    simp [extendFaceCoordinates, v.2]
+    simp [extendFaceCoordinates, v.property]
   · by_cases hw : w ∈ F
     · have hsub : (⟨w, hw⟩ : {w // w ∈ F}) ≠ v :=
         fun h ↦ hwv (congrArg Subtype.val h)
@@ -51,19 +51,19 @@ private theorem extendFaceCoordinates_vertex {V : Type*} [DecidableEq V]
 private theorem simplex_apply_eq_one_of_extend_eq_single
     {V : Type*} [DecidableEq V] (F : Finset V)
     (x : stdSimplex ℝ {v // v ∈ F}) (v : {v // v ∈ F})
-    (h : extendFaceCoordinates F x = Pi.single v.1 1) :
+    (h : extendFaceCoordinates F x = Pi.single v.val 1) :
     x v = 1 := by
-  have hone := congrFun h v.1
-  rw [extendFaceCoordinates_of_mem _ _ v.2] at hone
+  have hone := congrFun h v.val
+  rw [extendFaceCoordinates_of_mem _ _ v.property] at hone
   simpa only [Pi.single_eq_same] using hone
 
 private theorem barycentricVertex_sum {V K : Type*} [Fintype V] [DecidableEq V]
     (F : Finset V) (v : {v // v ∈ F}) (point : V → K → ℝ) :
     (fun k ↦ ∑ w : V, extendFaceCoordinates F (stdSimplex.vertex v) w * point w k) =
-      point v.1 := by
+      point v.val := by
   rw [extendFaceCoordinates_vertex]
   funext k
-  rw [Finset.sum_eq_single v.1]
+  rw [Finset.sum_eq_single v.val]
   · simp only [Pi.single_eq_same, one_mul]
   · intro w _ hw
     simp only [ne_eq, hw, not_false_eq_true, Pi.single_eq_of_ne, zero_mul]
@@ -71,21 +71,21 @@ private theorem barycentricVertex_sum {V K : Type*} [Fintype V] [DecidableEq V]
 
 private def simplexLineMap {V : Type*} [Fintype V]
     (x y : stdSimplex ℝ V) (r : Set.Icc (0 : ℝ) 1) : stdSimplex ℝ V :=
-  ⟨AffineMap.lineMap x.1 y.1 r.1,
-    (convex_stdSimplex ℝ V).lineMap_mem x.2 y.2 r.2⟩
+  ⟨AffineMap.lineMap x.val y.val r.val,
+    (convex_stdSimplex ℝ V).lineMap_mem x.property y.property r.property⟩
 
 private theorem extendFaceCoordinates_simplexLineMap {V : Type*} [DecidableEq V]
     (F : Finset V) (x y : stdSimplex ℝ {v // v ∈ F}) (r : Set.Icc (0 : ℝ) 1) :
     extendFaceCoordinates F (simplexLineMap x y r) =
-      (1 - r.1) • extendFaceCoordinates F x + r.1 • extendFaceCoordinates F y := by
+      (1 - r.val) • extendFaceCoordinates F x + r.val • extendFaceCoordinates F y := by
   funext v
   by_cases hv : v ∈ F
   · rw [extendFaceCoordinates_of_mem _ _ hv]
     simp only [simplexLineMap, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     rw [extendFaceCoordinates_of_mem _ _ hv, extendFaceCoordinates_of_mem _ _ hv]
     change
-      (AffineMap.lineMap x.1 y.1 r.1) ⟨v, hv⟩ =
-        (1 - r.1) * x ⟨v, hv⟩ + r.1 * y ⟨v, hv⟩
+      (AffineMap.lineMap x.val y.val r.val) ⟨v, hv⟩ =
+        (1 - r.val) * x ⟨v, hv⟩ + r.val * y ⟨v, hv⟩
     rw [AffineMap.lineMap_apply_module]
     rfl
   · rw [extendFaceCoordinates_of_notMem _ _ hv]
@@ -96,7 +96,7 @@ private theorem extendFaceCoordinates_simplexLineMap {V : Type*} [DecidableEq V]
 private theorem extendFaceCoordinates_simplexLineMap_vertices_eq
     {V : Type*} [DecidableEq V] (F G : Finset V)
     (a b : {v // v ∈ F}) (c d : {v // v ∈ G})
-    (hac : a.1 = c.1) (hbd : b.1 = d.1) (r : Set.Icc (0 : ℝ) 1) :
+    (hac : a.val = c.val) (hbd : b.val = d.val) (r : Set.Icc (0 : ℝ) 1) :
     extendFaceCoordinates F
         (simplexLineMap (stdSimplex.vertex a) (stdSimplex.vertex b) r) =
       extendFaceCoordinates G
@@ -108,17 +108,17 @@ private theorem extendFaceCoordinates_simplexLineMap_vertices_eq
 private theorem map_simplexLineMap_vertices {V W : Type*} [Fintype V] [DecidableEq V]
     (map : stdSimplex ℝ V → W → ℝ) (point : V → W → ℝ)
     (hline : ∀ (x y : stdSimplex ℝ V) (r : Set.Icc (0 : ℝ) 1),
-      map (simplexLineMap x y r) = AffineMap.lineMap (map x) (map y) r.1)
+      map (simplexLineMap x y r) = AffineMap.lineMap (map x) (map y) r.val)
     (hvertex : ∀ v, map (stdSimplex.vertex v) = point v)
     (a b : V) (r : Set.Icc (0 : ℝ) 1) :
     map (simplexLineMap (stdSimplex.vertex a) (stdSimplex.vertex b) r) =
-      AffineMap.lineMap (point a) (point b) r.1 := by
+      AffineMap.lineMap (point a) (point b) r.val := by
   rw [hline, hvertex, hvertex]
 
 private theorem mem_faceCarrier_of_val_eq_lineMap {K : IntrinsicTwoComplex}
     (s : Finset K.Vertex) (p₀ p₁ q : K.realization) (r : ℝ)
     (hp₀ : p₀ ∈ K.faceCarrier s) (hp₁ : p₁ ∈ K.faceCarrier s)
-    (hq : q.1 = AffineMap.lineMap p₀.1 p₁.1 r) :
+    (hq : q.val = AffineMap.lineMap p₀.val p₁.val r) :
     q ∈ K.faceCarrier s := by
   intro k hk
   rw [hq]
@@ -128,11 +128,11 @@ private theorem mem_faceCarrier_of_val_eq_lineMap {K : IntrinsicTwoComplex}
 
 private theorem edgeParameterValue_eq_lineMap {K : IntrinsicTwoComplex}
     (M : K.EdgeMarking) (e : K.Edge) (p₀ p₁ q : K.realization) (r : ℝ)
-    (hp₀ : p₀ ∈ K.faceCarrier e.1) (hp₁ : p₁ ∈ K.faceCarrier e.1)
-    (hq : q.1 = AffineMap.lineMap p₀.1 p₁.1 r) :
+    (hp₀ : p₀ ∈ K.faceCarrier e.val) (hp₁ : p₁ ∈ K.faceCarrier e.val)
+    (hq : q.val = AffineMap.lineMap p₀.val p₁.val r) :
     M.edgeParameterValue e q =
       (1 - r) * M.edgeParameterValue e p₀ + r * M.edgeParameterValue e p₁ := by
-  have hqEdge := mem_faceCarrier_of_val_eq_lineMap e.1 p₀ p₁ q r hp₀ hp₁ hq
+  have hqEdge := mem_faceCarrier_of_val_eq_lineMap e.val p₀ p₁ q r hp₀ hp₁ hq
   rw [M.edgeParameterValue_eq e hqEdge,
     M.edgeParameterValue_eq e hp₀, M.edgeParameterValue_eq e hp₁,
     K.edgeParameter_eq_secondCoordinate e q hqEdge,
@@ -162,16 +162,16 @@ private theorem val_eq_of_pushGeometricRealization_eq
     {V W : Type*} [Fintype V] [Fintype W] [DecidableEq W] (e : V ↪ W)
     (F G : Finset (Finset V))
     (x : GeometricRealization V F) (y : GeometricRealization V G)
-    (h : (pushGeometricRealization e F x).1 =
-      (pushGeometricRealization e G y).1) :
-    x.1 = y.1 := by
+    (h : (pushGeometricRealization e F x).val =
+      (pushGeometricRealization e G y).val) :
+    x.val = y.val := by
   classical
   funext v
   calc
-    x.1 v = (pushGeometricRealization e F x).1 (e v) :=
+    x.val v = (pushGeometricRealization e F x).val (e v) :=
       (pushGeometricRealization_apply_embedding e F x v).symm
-    _ = (pushGeometricRealization e G y).1 (e v) := congrFun h (e v)
-    _ = y.1 v := pushGeometricRealization_apply_embedding e G y v
+    _ = (pushGeometricRealization e G y).val (e v) := congrFun h (e v)
+    _ = y.val v := pushGeometricRealization_apply_embedding e G y v
 
 private theorem push_relabel_symm_coordinates_eq
     {V W C : Type*} [Fintype V] [Fintype W] [Fintype C]
@@ -179,20 +179,20 @@ private theorem push_relabel_symm_coordinates_eq
     (F : Finset (Finset V)) (G : Finset (Finset W))
     (x : GeometricRealization C (relabelFaceFamily vToCommon F))
     (y : GeometricRealization C (relabelFaceFamily wToCommon G))
-    (hxy : x.1 = y.1) :
+    (hxy : x.val = y.val) :
     (pushGeometricRealization vToCommon F
-        ((relabelGeometricRealizationHomeomorph vToCommon F).symm x)).1 =
+        ((relabelGeometricRealizationHomeomorph vToCommon F).symm x)).val =
       (pushGeometricRealization wToCommon G
-        ((relabelGeometricRealizationHomeomorph wToCommon G).symm y)).1 := by
+        ((relabelGeometricRealizationHomeomorph wToCommon G).symm y)).val := by
   calc
     (pushGeometricRealization vToCommon F
-        ((relabelGeometricRealizationHomeomorph vToCommon F).symm x)).1 =
-        x.1 := congrArg Subtype.val
+        ((relabelGeometricRealizationHomeomorph vToCommon F).symm x)).val =
+        x.val := congrArg Subtype.val
           ((relabelGeometricRealizationHomeomorph vToCommon F).apply_symm_apply x)
-    _ = y.1 := hxy
+    _ = y.val := hxy
     _ =
         (pushGeometricRealization wToCommon G
-          ((relabelGeometricRealizationHomeomorph wToCommon G).symm y)).1 :=
+          ((relabelGeometricRealizationHomeomorph wToCommon G).symm y)).val :=
       congrArg Subtype.val
         ((relabelGeometricRealizationHomeomorph wToCommon G).apply_symm_apply y).symm
 
@@ -210,7 +210,7 @@ private theorem oldSurfaceEmbed_eq_newSurfaceEmbed_of_val_eq
     (y : GeometricRealization
       (PartialTriangulation.RelativeSynchronizedTarget.newMesh J N lines).Vertex
       (PartialTriangulation.RelativeSynchronizedTarget.newMesh J N lines).triangles)
-    (hxy : x.1 = y.1) :
+    (hxy : x.val = y.val) :
     PartialTriangulation.RelativeSynchronizedTarget.oldSurfaceEmbed
         c J N lines hold x =
       PartialTriangulation.RelativeSynchronizedTarget.newSurfaceEmbed
@@ -268,28 +268,28 @@ private theorem oldTarget_agree_of_local_evaluation
 private theorem exists_facePoint_eq_of_edgeParameter_between
     {K L : IntrinsicTwoComplex} (marking : K.EdgeMarking)
     (point : L.UsedVertex → K.realization)
-    (faceMap : (t : L.Face) → stdSimplex ℝ {v // v ∈ t.1} → K.realization)
-    (hline : ∀ (t : L.Face) (x y : stdSimplex ℝ {v // v ∈ t.1})
+    (faceMap : (t : L.Face) → stdSimplex ℝ {v // v ∈ t.val} → K.realization)
+    (hline : ∀ (t : L.Face) (x y : stdSimplex ℝ {v // v ∈ t.val})
       (r : Set.Icc (0 : ℝ) 1),
-      (faceMap t (simplexLineMap x y r)).1 =
-        AffineMap.lineMap (faceMap t x).1 (faceMap t y).1 r.1)
-    (hvertex : ∀ (t : L.Face) (v : {v // v ∈ t.1}),
-      faceMap t (stdSimplex.vertex v) = point ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)
-    (t : L.Face) (e : K.Edge) (a b : {v // v ∈ t.1})
+      (faceMap t (simplexLineMap x y r)).val =
+        AffineMap.lineMap (faceMap t x).val (faceMap t y).val r.val)
+    (hvertex : ∀ (t : L.Face) (v : {v // v ∈ t.val}),
+      faceMap t (stdSimplex.vertex v) = point ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)
+    (t : L.Face) (e : K.Edge) (a b : {v // v ∈ t.val})
     (p : K.realization)
-    (haEdge : point ⟨a.1, ⟨t.1, t.2, a.2⟩⟩ ∈ K.faceCarrier e.1)
-    (hbEdge : point ⟨b.1, ⟨t.1, t.2, b.2⟩⟩ ∈ K.faceCarrier e.1)
-    (hpEdge : p ∈ K.faceCarrier e.1)
+    (haEdge : point ⟨a.val, ⟨t.val, t.property, a.property⟩⟩ ∈ K.faceCarrier e.val)
+    (hbEdge : point ⟨b.val, ⟨t.val, t.property, b.property⟩⟩ ∈ K.faceCarrier e.val)
+    (hpEdge : p ∈ K.faceCarrier e.val)
     (hap : marking.edgeParameterValue e
-        (point ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) ≤ marking.edgeParameterValue e p)
+        (point ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) ≤ marking.edgeParameterValue e p)
     (hpb : marking.edgeParameterValue e p ≤ marking.edgeParameterValue e
-        (point ⟨b.1, ⟨t.1, t.2, b.2⟩⟩))
+        (point ⟨b.val, ⟨t.val, t.property, b.property⟩⟩))
     (hab : marking.edgeParameterValue e
-        (point ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) < marking.edgeParameterValue e
-        (point ⟨b.1, ⟨t.1, t.2, b.2⟩⟩)) :
-    ∃ z : stdSimplex ℝ {v // v ∈ t.1}, faceMap t z = p := by
-  let A := point ⟨a.1, ⟨t.1, t.2, a.2⟩⟩
-  let B := point ⟨b.1, ⟨t.1, t.2, b.2⟩⟩
+        (point ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) < marking.edgeParameterValue e
+        (point ⟨b.val, ⟨t.val, t.property, b.property⟩⟩)) :
+    ∃ z : stdSimplex ℝ {v // v ∈ t.val}, faceMap t z = p := by
+  let A := point ⟨a.val, ⟨t.val, t.property, a.property⟩⟩
+  let B := point ⟨b.val, ⟨t.val, t.property, b.property⟩⟩
   let ar := marking.edgeParameterValue e A
   let br := marking.edgeParameterValue e B
   let pr := marking.edgeParameterValue e p
@@ -304,11 +304,11 @@ private theorem exists_facePoint_eq_of_edgeParameter_between
   let z := simplexLineMap (stdSimplex.vertex a) (stdSimplex.vertex b) r
   refine ⟨z, ?_⟩
   let q := faceMap t z
-  have hqLine : q.1 = AffineMap.lineMap A.1 B.1 r.1 := by
+  have hqLine : q.val = AffineMap.lineMap A.val B.val r.val := by
     change (faceMap t (simplexLineMap
-      (stdSimplex.vertex a) (stdSimplex.vertex b) r)).1 = _
+      (stdSimplex.vertex a) (stdSimplex.vertex b) r)).val = _
     rw [hline, hvertex, hvertex]
-  have hqEdge : q ∈ K.faceCarrier e.1 := by
+  have hqEdge : q ∈ K.faceCarrier e.val := by
     intro k hk
     rw [hqLine]
     simp only [AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply,
@@ -319,12 +319,12 @@ private theorem exists_facePoint_eq_of_edgeParameter_between
     rw [marking.edgeParameterValue_eq e hqEdge,
       K.edgeParameter_eq_secondCoordinate, hqLine,
       AffineMap.lineMap_apply_module]
-    have haParameter : A.1 (K.edgeSecond e) = ar := by
-      change A.1 (K.edgeSecond e) = marking.edgeParameterValue e A
+    have haParameter : A.val (K.edgeSecond e) = ar := by
+      change A.val (K.edgeSecond e) = marking.edgeParameterValue e A
       rw [marking.edgeParameterValue_eq e haEdge,
         K.edgeParameter_eq_secondCoordinate]
-    have hbParameter : B.1 (K.edgeSecond e) = br := by
-      change B.1 (K.edgeSecond e) = marking.edgeParameterValue e B
+    have hbParameter : B.val (K.edgeSecond e) = br := by
+      change B.val (K.edgeSecond e) = marking.edgeParameterValue e B
       rw [marking.edgeParameterValue_eq e hbEdge,
         K.edgeParameter_eq_secondCoordinate]
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -344,30 +344,30 @@ private theorem subdivision_preimage_faceMap_eq_vertex_sum
     (lift : L.UsedVertex → R.refined.realization)
     (parent : L.Face → R.refined.Face)
     (hlift : ∀ u, R.homeo (lift u) = source (L.vertexPoint u))
-    (hliftFace : ∀ (t : L.Face) (v : {v // v ∈ t.1}),
-      lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈ R.refined.faceCarrier (parent t).1)
-    (hface : ∀ (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.1}),
+    (hliftFace : ∀ (t : L.Face) (v : {v // v ∈ t.val}),
+      lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈ R.refined.faceCarrier (parent t).val)
+    (hface : ∀ (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.val}),
       R.homeo.symm (source (L.faceStandardMap t x)) ∈
-        R.refined.faceCarrier (parent t).1)
-    (hsourceSum : ∀ (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.1}),
-      (source (L.faceStandardMap t x)).1 =
-        ∑ v : {v // v ∈ t.1}, x v •
-          (source (L.vertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)).1)
-    (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.1}) :
-    (R.homeo.symm (source (L.faceStandardMap t x))).1 =
-      ∑ v : {v // v ∈ t.1}, x v •
-        (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 := by
+        R.refined.faceCarrier (parent t).val)
+    (hsourceSum : ∀ (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.val}),
+      (source (L.faceStandardMap t x)).val =
+        ∑ v : {v // v ∈ t.val}, x v •
+          (source (L.vertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)).val)
+    (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.val}) :
+    (R.homeo.symm (source (L.faceStandardMap t x))).val =
+      ∑ v : {v // v ∈ t.val}, x v •
+        (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val := by
   classical
   let xg : L.realization := L.faceStandardMap t x
   let s := parent t
   let y : R.refined.realization := R.homeo.symm (source xg)
-  have hyFace : y ∈ R.refined.faceCarrier s.1 := hface t x
-  let point : {v // v ∈ t.1} → (R.refined.Vertex → ℝ) :=
-    fun v ↦ (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1
-  let weight : {v // v ∈ t.1} → ℝ := fun v ↦ x v
-  have hweight : ∑ v, weight v = 1 := x.2.2
+  have hyFace : y ∈ R.refined.faceCarrier s.val := hface t x
+  let point : {v // v ∈ t.val} → (R.refined.Vertex → ℝ) :=
+    fun v ↦ (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val
+  let weight : {v // v ∈ t.val} → ℝ := fun v ↦ x v
+  have hweight : ∑ v, weight v = 1 := x.property.2
   let zfun : R.refined.Vertex → ℝ :=
-    (Finset.univ : Finset {v // v ∈ t.1}).affineCombination ℝ point weight
+    (Finset.univ : Finset {v // v ∈ t.val}).affineCombination ℝ point weight
   have hzlinear : zfun = ∑ v, weight v • point v :=
     Finset.affineCombination_eq_linear_combination Finset.univ point weight hweight
   have hznonneg : ∀ k, 0 ≤ zfun k := by
@@ -376,46 +376,46 @@ private theorem subdivision_preimage_faceMap_eq_vertex_sum
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     apply Finset.sum_nonneg
     intro v _
-    exact mul_nonneg (x.2.1 v)
-      ((lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).2.1.1 k)
+    exact mul_nonneg (x.property.1 v)
+      ((lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).property.1.1 k)
   have hzsum : ∑ k, zfun k = 1 := by
     rw [hzlinear]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     rw [Finset.sum_comm]
     calc
-      (∑ v, ∑ k, weight v * (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k) =
-          ∑ v, weight v * ∑ k, (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k := by
+      (∑ v, ∑ k, weight v * (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k) =
+          ∑ v, weight v * ∑ k, (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k := by
         apply Finset.sum_congr rfl
         intro v _
         rw [Finset.mul_sum]
       _ = ∑ v, weight v := by
         apply Finset.sum_congr rfl
         intro v _
-        rw [(lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).2.1.2, mul_one]
+        rw [(lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).property.1.2, mul_one]
       _ = 1 := hweight
-  have hzsupport : ∀ k ∉ s.1, zfun k = 0 := by
+  have hzsupport : ∀ k ∉ s.val, zfun k = 0 := by
     intro k hk
     rw [hzlinear]
     simp only [Finset.sum_apply, Pi.smul_apply]
     apply Finset.sum_eq_zero
     intro v _
-    change weight v • (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k = 0
+    change weight v • (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k = 0
     rw [(hliftFace t v) k hk, smul_zero]
   let z : R.refined.realization :=
-    ⟨zfun, ⟨hznonneg, hzsum⟩, ⟨s.1, s.2, hzsupport⟩⟩
-  obtain ⟨b, hb⟩ := R.affineOnFace s.1 s.2
-  have hbz : (R.homeo z).1 = b z.1 := hb z hzsupport
+    ⟨zfun, ⟨hznonneg, hzsum⟩, ⟨s.val, s.property, hzsupport⟩⟩
+  obtain ⟨b, hb⟩ := R.affineOnFace s.val s.property
+  have hbz : (R.homeo z).val = b z.val := hb z hzsupport
   have hbcomb : b zfun =
-      (Finset.univ : Finset {v // v ∈ t.1}).affineCombination ℝ
+      (Finset.univ : Finset {v // v ∈ t.val}).affineCombination ℝ
         (b ∘ point) weight :=
-    (Finset.univ : Finset {v // v ∈ t.1}).map_affineCombination
+    (Finset.univ : Finset {v // v ∈ t.val}).map_affineCombination
       point weight hweight b
-  have hvertex (v : {v // v ∈ t.1}) :
-      b (point v) = (source (L.vertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)).1 := by
-    have hbv := hb (lift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩) (hliftFace t v)
+  have hvertex (v : {v // v ∈ t.val}) :
+      b (point v) = (source (L.vertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)).val := by
+    have hbv := hb (lift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩) (hliftFace t v)
     rw [← hbv]
-    exact congrArg Subtype.val (hlift ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)
-  have hzsource : (R.homeo z).1 = (source xg).1 := by
+    exact congrArg Subtype.val (hlift ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)
+  have hzsource : (R.homeo z).val = (source xg).val := by
     rw [hbz, hbcomb,
       Finset.affineCombination_eq_linear_combination
         Finset.univ (b ∘ point) weight hweight]
@@ -423,17 +423,17 @@ private theorem subdivision_preimage_faceMap_eq_vertex_sum
     calc
       ∑ v, weight v • b (point v) =
           ∑ v, x v •
-            (source (L.vertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)).1 := by
+            (source (L.vertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)).val := by
         apply Finset.sum_congr rfl
         intro v _
         rw [hvertex v]
-      _ = (source (L.faceStandardMap t x)).1 := (hsourceSum t x).symm
+      _ = (source (L.faceStandardMap t x)).val := (hsourceSum t x).symm
   have hyz : y = z := by
     apply R.homeo.injective
     apply Subtype.ext
     rw [R.homeo.apply_symm_apply]
     exact hzsource.symm
-  change y.1 = _
+  change y.val = _
   rw [hyz]
   exact hzlinear
 
@@ -453,18 +453,18 @@ private theorem relabeled_coordinates_eq_of_common_local
     (hOldEval : Function.Injective oldEval)
     (hbridge : ∀ x y, oldMap x = targetMap y →
       ∃ z : GeometricRealization Target localFaces,
-        oldEval x = localEval z ∧ z.1 = y.1)
+        oldEval x = localEval z ∧ z.val = y.val)
     (hlift : ∀ z : GeometricRealization Target localFaces,
       ∃ x : GeometricRealization Old oldFaces,
         oldEval x = localEval z ∧
-          (pushGeometricRealization oldToCommon oldFaces x).1 =
-            (pushGeometricRealization targetToCommon localFaces z).1) :
+          (pushGeometricRealization oldToCommon oldFaces x).val =
+            (pushGeometricRealization targetToCommon localFaces z).val) :
     ∀ (x : GeometricRealization Common (relabelFaceFamily oldToCommon oldFaces))
       (y : GeometricRealization Common (relabelFaceFamily targetToCommon targetFaces)),
       oldMap ((relabelGeometricRealizationHomeomorph oldToCommon oldFaces).symm x) =
           targetMap
             ((relabelGeometricRealizationHomeomorph targetToCommon targetFaces).symm y) →
-        x.1 = y.1 := by
+        x.val = y.val := by
   classical
   intro x y hxy
   let xb := (relabelGeometricRealizationHomeomorph oldToCommon oldFaces).symm x
@@ -475,8 +475,8 @@ private theorem relabeled_coordinates_eq_of_common_local
     hOldEval (hxzEval.trans hzEval.symm)
   subst xz
   have htargetCoord :
-      (pushGeometricRealization targetToCommon localFaces z).1 =
-        (pushGeometricRealization targetToCommon targetFaces yb).1 :=
+      (pushGeometricRealization targetToCommon localFaces z).val =
+        (pushGeometricRealization targetToCommon targetFaces yb).val :=
     pushGeometricRealization_val_eq_of_val_eq targetToCommon
       localFaces targetFaces z yb hzy
   have hxback :
@@ -486,14 +486,14 @@ private theorem relabeled_coordinates_eq_of_common_local
       (relabelGeometricRealizationHomeomorph targetToCommon targetFaces) yb = y :=
     (relabelGeometricRealizationHomeomorph targetToCommon targetFaces).apply_symm_apply y
   calc
-    x.1 =
-        ((relabelGeometricRealizationHomeomorph oldToCommon oldFaces) xb).1 :=
+    x.val =
+        ((relabelGeometricRealizationHomeomorph oldToCommon oldFaces) xb).val :=
       congrArg Subtype.val hxback.symm
-    _ = (pushGeometricRealization oldToCommon oldFaces xb).1 := rfl
-    _ = (pushGeometricRealization targetToCommon localFaces z).1 := hxzCoord
-    _ = (pushGeometricRealization targetToCommon targetFaces yb).1 := htargetCoord
-    _ = ((relabelGeometricRealizationHomeomorph targetToCommon targetFaces) yb).1 := rfl
-    _ = y.1 := congrArg Subtype.val hyback
+    _ = (pushGeometricRealization oldToCommon oldFaces xb).val := rfl
+    _ = (pushGeometricRealization targetToCommon localFaces z).val := hxzCoord
+    _ = (pushGeometricRealization targetToCommon targetFaces yb).val := htargetCoord
+    _ = ((relabelGeometricRealizationHomeomorph targetToCommon targetFaces) yb).val := rfl
+    _ = y.val := congrArg Subtype.val hyback
 
 private theorem mem_map_univ {V W : Type*} [Fintype V]
     (e : V ↪ W) (v : V) : e v ∈ (Finset.univ : Finset V).map e :=
@@ -513,7 +513,7 @@ private theorem fanVertexEmbedding_mem_globalFanFaceVertices
     {K : IntrinsicTwoComplex} (M : K.EdgeMarking) (f : M.FanFace)
     (v : {p // p ∈ M.fanFaceVertices f}) :
     M.fanVertexEmbedding f v ∈ M.globalFanFaceVertices f :=
-  (M.mem_globalFanFaceVertices_iff f _).mpr v.2
+  (M.mem_globalFanFaceVertices_iff f _).mpr v.property
 
 private theorem fanFirstVertexEmbedding_mem_globalFanFaceVertices
     {K : IntrinsicTwoComplex} (M : K.EdgeMarking) (f : M.FanFace) :
@@ -563,9 +563,9 @@ private theorem fanRelabel_relabelFace_relabelUniv_apply
         extendFaceCoordinates (M.fanFaceVertices f)
           (M.fanRelabelSimplex f
             (relabelFaceSimplex fanToOld (M.globalFanFaceVertices f)
-              (relabelUnivSimplex oldToUsed x))) gp.1 := by
-      change _ = extendFaceCoordinates (M.fanFaceVertices f) _ p.1
-      rw [extendFaceCoordinates_of_mem _ _ p.2]
+              (relabelUnivSimplex oldToUsed x))) gp.val := by
+      change _ = extendFaceCoordinates (M.fanFaceVertices f) _ p.val
+      rw [extendFaceCoordinates_of_mem _ _ p.property]
     _ = extendFaceCoordinates (M.globalFanFaceVertices f)
           (relabelFaceSimplex fanToOld (M.globalFanFaceVertices f)
             (relabelUnivSimplex oldToUsed x)) gp :=
@@ -576,7 +576,7 @@ private theorem fanRelabel_relabelFace_relabelUniv_apply
       relabelFaceSimplex_extended_apply fanToOld
         (M.globalFanFaceVertices f) _ gp
     _ = (relabelUnivSimplex oldToUsed x) op := by
-      rw [extendFaceCoordinates_of_mem _ _ op.2]
+      rw [extendFaceCoordinates_of_mem _ _ op.property]
     _ = extendFaceCoordinates
           ((Finset.univ : Finset
             {v // v ∈ (M.globalFanFaceVertices f).map fanToOld}).map oldToUsed)
@@ -710,7 +710,7 @@ private structure MixedLocalFanData where
   localVertexPoint : localComplex.UsedVertex → ambient.realization
   localVertexPoint_injective : Function.Injective localVertexPoint
   localFaceMap : (t : localComplex.Face) →
-    stdSimplex ℝ {v // v ∈ t.1} → ambient.realization
+    stdSimplex ℝ {v // v ∈ t.val} → ambient.realization
 
 private abbrev MixedLocalFanData.OutsideFanFace (M : MixedLocalFanData) :=
   {f : M.marking.FanFace // M.isOutside f}
@@ -732,25 +732,25 @@ private noncomputable abbrev MixedLocalFanData.localOldVertexEmbedding (M : Mixe
       apply Finset.mem_union_left
       exact Finset.mem_image.mpr ⟨v, Finset.mem_univ v, rfl⟩⟩
     inj' := fun _ _ h ↦ M.localVertexPoint_injective
-      (congrArg (fun z : M.OldVertex ↦ z.1) h) }
+      (congrArg (fun z : M.OldVertex ↦ z.val) h) }
 
 private noncomputable abbrev MixedLocalFanData.fanOldVertexEmbedding (M : MixedLocalFanData) :
     M.marking.FanVertex ↪ M.OldVertex :=
-  { toFun := fun v ↦ ⟨v.1, Finset.mem_union_right _ v.2⟩
+  { toFun := fun v ↦ ⟨v.val, Finset.mem_union_right _ v.property⟩
     inj' := fun _ _ h ↦ Subtype.ext
-      (congrArg (fun z : M.OldVertex ↦ z.1) h) }
+      (congrArg (fun z : M.OldVertex ↦ z.val) h) }
 
 private noncomputable abbrev MixedLocalFanData.localFaceOldVertexEmbedding
-    (M : MixedLocalFanData) (t : M.localComplex.Face) : {v // v ∈ t.1} ↪ M.OldVertex :=
-  { toFun := fun v ↦ M.localOldVertexEmbedding ⟨v.1, ⟨t.1, t.2, v.2⟩⟩
+    (M : MixedLocalFanData) (t : M.localComplex.Face) : {v // v ∈ t.val} ↪ M.OldVertex :=
+  { toFun := fun v ↦ M.localOldVertexEmbedding ⟨v.val, ⟨t.val, t.property, v.property⟩⟩
     inj' := by
       intro v w hvw
       apply Subtype.ext
       have hp :
-          M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ =
-            M.localVertexPoint ⟨w.1, ⟨t.1, t.2, w.2⟩⟩ :=
-        congrArg (fun z : M.OldVertex ↦ z.1) hvw
-      exact congrArg (fun z : M.localComplex.UsedVertex ↦ z.1)
+          M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ =
+            M.localVertexPoint ⟨w.val, ⟨t.val, t.property, w.property⟩⟩ :=
+        congrArg (fun z : M.OldVertex ↦ z.val) hvw
+      exact congrArg (fun z : M.localComplex.UsedVertex ↦ z.val)
         (M.localVertexPoint_injective hp) }
 
 private abbrev MixedLocalFanData.MixedOldFace (M : MixedLocalFanData) :=
@@ -759,9 +759,9 @@ private abbrev MixedLocalFanData.MixedOldFace (M : MixedLocalFanData) :=
 private noncomputable abbrev MixedLocalFanData.mixedOldFaceVertices
     (M : MixedLocalFanData) : M.MixedOldFace → Finset M.OldVertex
   | Sum.inl t =>
-      (Finset.univ : Finset {v // v ∈ t.1}).map (M.localFaceOldVertexEmbedding t)
+      (Finset.univ : Finset {v // v ∈ t.val}).map (M.localFaceOldVertexEmbedding t)
   | Sum.inr f =>
-      (M.marking.globalFanFaceVertices f.1).map M.fanOldVertexEmbedding
+      (M.marking.globalFanFaceVertices f.val).map M.fanOldVertexEmbedding
 
 private noncomputable abbrev MixedLocalFanData.mixedOldFaceMap
     (M : MixedLocalFanData) (f : M.MixedOldFace) :
@@ -770,47 +770,47 @@ private noncomputable abbrev MixedLocalFanData.mixedOldFaceMap
   | Sum.inl t => fun x ↦
       M.localFaceMap t (relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x)
   | Sum.inr f => fun x ↦
-      M.marking.globalFanFaceMap f.1
+      M.marking.globalFanFaceMap f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) x)
+          (M.marking.globalFanFaceVertices f.val) x)
 
 private theorem MixedLocalFanData.mixedOldFaceVertices_card_three
     (M : MixedLocalFanData) (f : M.MixedOldFace) :
     (M.mixedOldFaceVertices f).card = 3 := by
   rcases f with t | f
-  · change ((Finset.univ : Finset {v // v ∈ t.1}).map
+  · change ((Finset.univ : Finset {v // v ∈ t.val}).map
         (M.localFaceOldVertexEmbedding t)).card = 3
     rw [Finset.card_map, Finset.card_univ, Fintype.card_coe,
-      M.localComplex.faces_card t.1 t.2]
-  · change ((M.marking.globalFanFaceVertices f.1).map M.fanOldVertexEmbedding).card = 3
+      M.localComplex.faces_card t.val t.property]
+  · change ((M.marking.globalFanFaceVertices f.val).map M.fanOldVertexEmbedding).card = 3
     rw [Finset.card_map, IntrinsicTwoComplex.EdgeMarking.globalFanFaceVertices,
       Finset.card_map, Finset.card_attach, M.marking.fanFaceVertices_card]
 
 private theorem MixedLocalFanData.mixedOldFaceMap_val_of_local
     (M : MixedLocalFanData)
-    (hlocal : ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.1}),
-      (M.localFaceMap t x).1 = ∑ v : {v // v ∈ t.1}, x v •
-        (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1)
+    (hlocal : ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.val}),
+      (M.localFaceMap t x).val = ∑ v : {v // v ∈ t.val}, x v •
+        (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val)
     (f : M.MixedOldFace)
     (x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices f}) :
-    (M.mixedOldFaceMap f x).1 = fun k ↦ ∑ v : M.OldVertex,
-      extendFaceCoordinates (M.mixedOldFaceVertices f) x v * v.1.1 k := by
+    (M.mixedOldFaceMap f x).val = fun k ↦ ∑ v : M.OldVertex,
+      extendFaceCoordinates (M.mixedOldFaceVertices f) x v * v.val.val k := by
   rcases f with t | f
   · let x₀ := relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x
     rw [hlocal t x₀]
     funext k
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     have hsum := sum_extendFaceCoordinates_relabelUnivSimplex
-      (M.localFaceOldVertexEmbedding t) x (fun v : M.OldVertex ↦ v.1.1 k)
+      (M.localFaceOldVertexEmbedding t) x (fun v : M.OldVertex ↦ v.val.val k)
     exact hsum.symm
   · let y := relabelFaceSimplex M.fanOldVertexEmbedding
-      (M.marking.globalFanFaceVertices f.1) x
+      (M.marking.globalFanFaceVertices f.val) x
     rw [M.marking.globalFanFaceMap_val_eq_fanBarycentricAffine]
     funext k
     rw [M.marking.fanBarycentricAffine_apply]
     have hsum := sum_extendFaceCoordinates_relabelFaceSimplex
-      M.fanOldVertexEmbedding (M.marking.globalFanFaceVertices f.1) x
-      (fun v : M.OldVertex ↦ v.1.1 k)
+      M.fanOldVertexEmbedding (M.marking.globalFanFaceVertices f.val) x
+      (fun v : M.OldVertex ↦ v.val.val k)
     exact hsum.symm
 
 private theorem MixedLocalFanData.localMixedExtended_apply
@@ -819,15 +819,15 @@ private theorem MixedLocalFanData.localMixedExtended_apply
     (u : M.localComplex.UsedVertex) :
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x
         (M.localOldVertexEmbedding u) =
-      extendFaceCoordinates t.1
-        (relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x) u.1 := by
-  by_cases hut : u.1 ∈ t.1
-  · let v : {v // v ∈ t.1} := ⟨u.1, hut⟩
-    have huv : u = ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ := Subtype.ext rfl
+      extendFaceCoordinates t.val
+        (relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x) u.val := by
+  by_cases hut : u.val ∈ t.val
+  · let v : {v // v ∈ t.val} := ⟨u.val, hut⟩
+    have huv : u = ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ := Subtype.ext rfl
     have hemb :
         M.localOldVertexEmbedding u = M.localFaceOldVertexEmbedding t v := by
       change M.localOldVertexEmbedding u =
-        M.localOldVertexEmbedding ⟨v.1, ⟨t.1, t.2, v.2⟩⟩
+        M.localOldVertexEmbedding ⟨v.val, ⟨t.val, t.property, v.property⟩⟩
       exact congrArg M.localOldVertexEmbedding huv
     have hmem :
         M.localFaceOldVertexEmbedding t v ∈
@@ -843,22 +843,22 @@ private theorem MixedLocalFanData.localMixedExtended_apply
         M.localOldVertexEmbedding u ∉ M.mixedOldFaceVertices (Sum.inl t) := by
       intro hu
       change M.localOldVertexEmbedding u ∈
-        (Finset.univ : Finset {v // v ∈ t.1}).map
+        (Finset.univ : Finset {v // v ∈ t.val}).map
           (M.localFaceOldVertexEmbedding t) at hu
       obtain ⟨v, -, hv⟩ := Finset.mem_map.mp hu
-      have hused : u = ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ :=
+      have hused : u = ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ :=
         M.localOldVertexEmbedding.injective hv.symm
-      exact hut (congrArg (fun z : M.localComplex.UsedVertex ↦ z.1) hused ▸ v.2)
+      exact hut (congrArg (fun z : M.localComplex.UsedVertex ↦ z.val) hused ▸ v.property)
     rw [extendFaceCoordinates_of_notMem _ _ hnot,
       extendFaceCoordinates_of_notMem _ _ hut]
 
 private theorem faceStandardMap_comp_eq_iff
     {Z : Type*} (L : IntrinsicTwoComplex) (map : L.realization → Z)
     (hmap : Function.Injective map)
-    {t u : L.Face} {x : stdSimplex ℝ {v // v ∈ t.1}}
-    {y : stdSimplex ℝ {v // v ∈ u.1}} :
+    {t u : L.Face} {x : stdSimplex ℝ {v // v ∈ t.val}}
+    {y : stdSimplex ℝ {v // v ∈ u.val}} :
     map (L.faceStandardMap t x) = map (L.faceStandardMap u y) ↔
-      extendFaceCoordinates t.1 x = extendFaceCoordinates u.1 y := by
+      extendFaceCoordinates t.val x = extendFaceCoordinates u.val y := by
   constructor
   · intro h
     have hrealization := congrArg Subtype.val (hmap h)
@@ -871,10 +871,10 @@ private theorem faceStandardMap_comp_eq_iff
 private theorem MixedLocalFanData.localMixedFaceMap_eq_iff_of_local
     (M : MixedLocalFanData)
     (hlocal : ∀ {t u : M.localComplex.Face}
-      {x : stdSimplex ℝ {v // v ∈ t.1}}
-      {y : stdSimplex ℝ {v // v ∈ u.1}},
+      {x : stdSimplex ℝ {v // v ∈ t.val}}
+      {y : stdSimplex ℝ {v // v ∈ u.val}},
       M.localFaceMap t x = M.localFaceMap u y ↔
-        extendFaceCoordinates t.1 x = extendFaceCoordinates u.1 y)
+        extendFaceCoordinates t.val x = extendFaceCoordinates u.val y)
     {t u : M.localComplex.Face}
     {x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}}
     {y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl u)}} :
@@ -885,25 +885,25 @@ private theorem MixedLocalFanData.localMixedFaceMap_eq_iff_of_local
   let y₀ := relabelUnivSimplex (M.localFaceOldVertexEmbedding u) y
   constructor
   · intro hxy
-    have hcoords : extendFaceCoordinates t.1 x₀ =
-        extendFaceCoordinates u.1 y₀ := hlocal.mp hxy
+    have hcoords : extendFaceCoordinates t.val x₀ =
+        extendFaceCoordinates u.val y₀ := hlocal.mp hxy
     funext p
     by_cases hp : p ∈ Set.range M.localOldVertexEmbedding
     · obtain ⟨v, rfl⟩ := hp
       rw [M.localMixedExtended_apply t x v,
-        M.localMixedExtended_apply u y v, congrFun hcoords v.1]
+        M.localMixedExtended_apply u y v, congrFun hcoords v.val]
     · have hpt : p ∉ M.mixedOldFaceVertices (Sum.inl t) := by
         intro hpt
-        change p ∈ (Finset.univ : Finset {v // v ∈ t.1}).map
+        change p ∈ (Finset.univ : Finset {v // v ∈ t.val}).map
           (M.localFaceOldVertexEmbedding t) at hpt
         obtain ⟨v, -, hv⟩ := Finset.mem_map.mp hpt
-        exact hp ⟨⟨v.1, ⟨t.1, t.2, v.2⟩⟩, hv⟩
+        exact hp ⟨⟨v.val, ⟨t.val, t.property, v.property⟩⟩, hv⟩
       have hpu : p ∉ M.mixedOldFaceVertices (Sum.inl u) := by
         intro hpu
-        change p ∈ (Finset.univ : Finset {v // v ∈ u.1}).map
+        change p ∈ (Finset.univ : Finset {v // v ∈ u.val}).map
           (M.localFaceOldVertexEmbedding u) at hpu
         obtain ⟨v, -, hv⟩ := Finset.mem_map.mp hpu
-        exact hp ⟨⟨v.1, ⟨u.1, u.2, v.2⟩⟩, hv⟩
+        exact hp ⟨⟨v.val, ⟨u.val, u.property, v.property⟩⟩, hv⟩
       rw [extendFaceCoordinates_of_notMem _ _ hpt,
         extendFaceCoordinates_of_notMem _ _ hpu]
   · intro hcoords
@@ -915,8 +915,8 @@ private theorem MixedLocalFanData.localMixedFaceMap_eq_iff_of_local
       rw [M.localMixedExtended_apply t x w,
         M.localMixedExtended_apply u y w] at hw
       exact hw
-    · have hvt : v ∉ t.1 := fun hvt ↦ hvUsed ⟨t.1, t.2, hvt⟩
-      have hvu : v ∉ u.1 := fun hvu ↦ hvUsed ⟨u.1, u.2, hvu⟩
+    · have hvt : v ∉ t.val := fun hvt ↦ hvUsed ⟨t.val, t.property, hvt⟩
+      have hvu : v ∉ u.val := fun hvu ↦ hvUsed ⟨u.val, u.property, hvu⟩
       rw [extendFaceCoordinates_of_notMem _ _ hvt,
         extendFaceCoordinates_of_notMem _ _ hvu]
 
@@ -926,8 +926,8 @@ private structure MixedMapCertificate (M : MixedLocalFanData) where
   continuous_mixedOldFaceMap : ∀ f : M.MixedOldFace, Continuous (M.mixedOldFaceMap f)
   mixedOldFaceMap_val : ∀ (f : M.MixedOldFace)
       (x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices f}),
-    (M.mixedOldFaceMap f x).1 = fun k ↦ ∑ v : M.OldVertex,
-      extendFaceCoordinates (M.mixedOldFaceVertices f) x v * v.1.1 k
+    (M.mixedOldFaceMap f x).val = fun k ↦ ∑ v : M.OldVertex,
+      extendFaceCoordinates (M.mixedOldFaceVertices f) x v * v.val.val k
   localMixedFaceMap_eq_iff : ∀ {t u : M.localComplex.Face}
       {x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}}
       {y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl u)}},
@@ -943,40 +943,40 @@ private structure MixedMapCertificate (M : MixedLocalFanData) where
   mixedOldFaceMap_simplexLineMap : ∀ (f : M.MixedOldFace)
       (x y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices f})
       (r : Set.Icc (0 : ℝ) 1),
-    (M.mixedOldFaceMap f (simplexLineMap x y r)).1 =
-      AffineMap.lineMap (M.mixedOldFaceMap f x).1 (M.mixedOldFaceMap f y).1 r.1
+    (M.mixedOldFaceMap f (simplexLineMap x y r)).val =
+      AffineMap.lineMap (M.mixedOldFaceMap f x).val (M.mixedOldFaceMap f y).val r.val
   mixedOldFaceMap_vertex : ∀ (f : M.MixedOldFace)
       (v : {v // v ∈ M.mixedOldFaceVertices f}),
-    M.mixedOldFaceMap f (stdSimplex.vertex v) = v.1.1
+    M.mixedOldFaceMap f (stdSimplex.vertex v) = v.val.val
 
 /-- The local interpolation laws shared by construction and compatibility. -/
 private structure MixedLocalInterpolationCertificate (M : MixedLocalFanData) where
   localUsedVertex_mem_face_of_map_eq : ∀ (t : M.localComplex.Face)
-      (z : stdSimplex ℝ {v // v ∈ t.1}) (u : M.localComplex.UsedVertex),
-    M.localFaceMap t z = M.localVertexPoint u → u.1 ∈ t.1
+      (z : stdSimplex ℝ {v // v ∈ t.val}) (u : M.localComplex.UsedVertex),
+    M.localFaceMap t z = M.localVertexPoint u → u.val ∈ t.val
   exists_localFacePoint_eq_of_edgeParameter_between : ∀
-      (t : M.localComplex.Face) (e : M.ambient.Edge) (a b : {v // v ∈ t.1})
+      (t : M.localComplex.Face) (e : M.ambient.Edge) (a b : {v // v ∈ t.val})
       (p : M.ambient.realization),
-    M.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩ ∈ M.ambient.faceCarrier e.1 →
-    M.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩ ∈ M.ambient.faceCarrier e.1 →
-    p ∈ M.ambient.faceCarrier e.1 →
+    M.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩ ∈ M.ambient.faceCarrier e.val →
+    M.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩ ∈ M.ambient.faceCarrier e.val →
+    p ∈ M.ambient.faceCarrier e.val →
     M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) ≤
+        (M.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) ≤
       M.marking.edgeParameterValue e p →
     M.marking.edgeParameterValue e p ≤ M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩) →
+        (M.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩) →
     M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) <
+        (M.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) <
       M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩) →
-    ∃ z : stdSimplex ℝ {v // v ∈ t.1}, M.localFaceMap t z = p
+        (M.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩) →
+    ∃ z : stdSimplex ℝ {v // v ∈ t.val}, M.localFaceMap t z = p
 
 /-- The local facts needed by the chart-independent local/fan compatibility argument. -/
 private structure MixedLocalFanCertificate (M : MixedLocalFanData)
     extends MixedMapCertificate M, MixedLocalInterpolationCertificate M where
   parentFace : M.localComplex.Face → M.ambient.Face
   outside_parent_ne : ∀ (f : M.OutsideFanFace) (t : M.localComplex.Face),
-    f.1.1 ≠ parentFace t
+    f.val.1 ≠ parentFace t
   mixedOldFaceMap_eq_of_extendedCoordinates :
     ∀ {f g : M.MixedOldFace}
       {x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices f}}
@@ -987,37 +987,37 @@ private structure MixedLocalFanCertificate (M : MixedLocalFanData)
   localMixedFaceMap_mem_parent :
     ∀ (t : M.localComplex.Face)
       (x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}),
-      M.mixedOldFaceMap (Sum.inl t) x ∈ M.ambient.faceCarrier (parentFace t).1
+      M.mixedOldFaceMap (Sum.inl t) x ∈ M.ambient.faceCarrier (parentFace t).val
   localVertexPoint_mem_parent :
-    ∀ (t : M.localComplex.Face) (v : {v // v ∈ t.1}),
-      M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈
-        M.ambient.faceCarrier (parentFace t).1
+    ∀ (t : M.localComplex.Face) (v : {v // v ∈ t.val}),
+      M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈
+        M.ambient.faceCarrier (parentFace t).val
   localVertexPoint_mem_marking :
     ∀ v : M.localComplex.UsedVertex, M.localVertexPoint v ∈ M.marking.points
   positive_localVertex_mem_edge :
-    ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.1})
+    ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.val})
       (e : M.ambient.Edge),
-      M.localFaceMap t x ∈ M.ambient.faceCarrier e.1 →
-        ∀ (v : {v // v ∈ t.1}), 0 < x v →
-          M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈ M.ambient.faceCarrier e.1
+      M.localFaceMap t x ∈ M.ambient.faceCarrier e.val →
+        ∀ (v : {v // v ∈ t.val}), 0 < x v →
+          M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈ M.ambient.faceCarrier e.val
   localFace_edgeParameter_eq_sum :
-    ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.1})
+    ∀ (t : M.localComplex.Face) (x : stdSimplex ℝ {v // v ∈ t.val})
       (e : M.ambient.Edge),
-      M.localFaceMap t x ∈ M.ambient.faceCarrier e.1 →
+      M.localFaceMap t x ∈ M.ambient.faceCarrier e.val →
         M.marking.edgeParameterValue e (M.localFaceMap t x) =
-          ∑ v : {v // v ∈ t.1}, x v * M.marking.edgeParameterValue e
-            (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)
+          ∑ v : {v // v ∈ t.val}, x v * M.marking.edgeParameterValue e
+            (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)
   edge_subset_face_of_openPoint :
     ∀ (e : M.ambient.Edge) (s : M.ambient.Face) (q : M.ambient.realization),
-      q ∈ M.ambient.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1} →
-        q ∈ M.ambient.faceCarrier s.1 → e.1 ⊆ s.1
+      q ∈ M.ambient.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1} →
+        q ∈ M.ambient.faceCarrier s.val → e.val ⊆ s.val
   edgeMark_lift :
     ∀ (t : M.localComplex.Face) (e : M.ambient.Edge),
-      e.1 ⊆ (parentFace t).1 → ∀ p ∈ M.marking.edgeMarks e,
+      e.val ⊆ (parentFace t).val → ∀ p ∈ M.marking.edgeMarks e,
         ∃ u : M.localComplex.UsedVertex, M.localVertexPoint u = p
   markingPoint_lift :
     ∀ (t : M.localComplex.Face) p, p ∈ M.marking.points →
-      p ∈ M.ambient.faceCarrier (parentFace t).1 →
+      p ∈ M.ambient.faceCarrier (parentFace t).val →
         ∃ u : M.localComplex.UsedVertex, M.localVertexPoint u = p
   mixedLocalExtended_eq_single_of_map_eq_localVertex :
     ∀ (t : M.localComplex.Face)
@@ -1029,21 +1029,21 @@ private structure MixedLocalFanCertificate (M : MixedLocalFanData)
   mixedFanExtended_eq_single_of_map_eq_fanVertex :
     ∀ (f : M.OutsideFanFace)
       (y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)})
-      (v : {p // p ∈ M.marking.fanFaceVertices f.1}),
-      M.mixedOldFaceMap (Sum.inr f) y = v.1 →
+      (v : {p // p ∈ M.marking.fanFaceVertices f.val}),
+      M.mixedOldFaceMap (Sum.inr f) y = v.val →
         extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y =
-          Pi.single (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.1 v)) 1
+          Pi.single (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.val v)) 1
 
 private structure LocalFanIntervalVertices
     (M : MixedLocalFanData) (t : M.localComplex.Face) (f : M.OutsideFanFace) where
   first : M.localComplex.UsedVertex
   second : M.localComplex.UsedVertex
-  first_mem : first.1 ∈ t.1
-  second_mem : second.1 ∈ t.1
+  first_mem : first.val ∈ t.val
+  second_mem : second.val ∈ t.val
   first_eq : M.localVertexPoint first =
-    M.marking.edgeIntervalFirst (M.ambient.faceEdge f.1.1 f.1.2.1) f.1.2.2
+    M.marking.edgeIntervalFirst (M.ambient.faceEdge f.val.1 f.val.2.1) f.val.2.2
   second_eq : M.localVertexPoint second =
-    M.marking.edgeIntervalSecond (M.ambient.faceEdge f.1.1 f.1.2.1) f.1.2.2
+    M.marking.edgeIntervalSecond (M.ambient.faceEdge f.val.1 f.val.2.1) f.val.2.2
 
 private theorem MixedLocalFanCertificate.exists_localFanIntervalVertices
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
@@ -1052,104 +1052,104 @@ private theorem MixedLocalFanCertificate.exists_localFanIntervalVertices
     {y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)}}
     (hxy : M.mixedOldFaceMap (Sum.inl t) x = M.mixedOldFaceMap (Sum.inr f) y)
     (hyCenter :
-      (M.marking.fanRelabelSimplex f.1
+      (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanCenterVertex f.1) = 0)
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanCenterVertex f.val) = 0)
     (hyPos :
-      0 < (M.marking.fanRelabelSimplex f.1
+      0 < (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanFirstVertex f.1) ∧
-      0 < (M.marking.fanRelabelSimplex f.1
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanFirstVertex f.val) ∧
+      0 < (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanSecondVertex f.1)) :
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanSecondVertex f.val)) :
     Nonempty (LocalFanIntervalVertices M t f) := by
   let x₀ := relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x
   let yG := relabelFaceSimplex M.fanOldVertexEmbedding
-    (M.marking.globalFanFaceVertices f.1) y
-  let y₀ := M.marking.fanRelabelSimplex f.1 yG
-  let e := M.ambient.faceEdge f.1.1 f.1.2.1
+    (M.marking.globalFanFaceVertices f.val) y
+  let y₀ := M.marking.fanRelabelSimplex f.val yG
+  let e := M.ambient.faceEdge f.val.1 f.val.2.1
   let q := M.mixedOldFaceMap (Sum.inl t) x
-  let p₀ := M.marking.edgeIntervalFirst e f.1.2.2
-  let p₁ := M.marking.edgeIntervalSecond e f.1.2.2
+  let p₀ := M.marking.edgeIntervalFirst e f.val.2.2
+  let p₁ := M.marking.edgeIntervalSecond e f.val.2.2
   let a₀ := M.marking.edgeParameterValue e p₀
   let a₁ := M.marking.edgeParameterValue e p₁
   let z₀ := M.marking.edgeParameterValue e q
-  have hfanEq : M.marking.fanFaceMap f.1 y₀ = q := hxy.symm
+  have hfanEq : M.marking.fanFaceMap f.val y₀ = q := hxy.symm
   have hqOpen :
       q ∈ M.ambient.edgePath e ''
-        {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1} := by
+        {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1} := by
     rw [← hfanEq]
     exact M.marking.fanFaceMap_mem_edgePath_image_Ioo_of_center_zero_of_base_weights_pos
-      f.1 y₀ hyCenter hyPos.1 hyPos.2
-  have hqEdge : q ∈ M.ambient.faceCarrier e.1 := by
+      f.val y₀ hyCenter hyPos.1 hyPos.2
+  have hqEdge : q ∈ M.ambient.faceCarrier e.val := by
     rw [← hfanEq]
-    exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.1 y₀ hyCenter
-  have heSelected : e.1 ⊆ (C.parentFace t).1 :=
+    exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.val y₀ hyCenter
+  have heSelected : e.val ⊆ (C.parentFace t).val :=
     C.edge_subset_face_of_openPoint e (C.parentFace t) q hqOpen
       (C.localMixedFaceMap_mem_parent t x)
   have hzInterval : z₀ ∈ Set.Ioo a₀ a₁ := by
     change M.marking.edgeParameterValue e q ∈
       Set.Ioo
-        (M.marking.edgeParameterValue e (M.marking.fanFirstVertex f.1).1)
-        (M.marking.edgeParameterValue e (M.marking.fanSecondVertex f.1).1)
+        (M.marking.edgeParameterValue e (M.marking.fanFirstVertex f.val).val)
+        (M.marking.edgeParameterValue e (M.marking.fanSecondVertex f.val).val)
     rw [← hfanEq]
     exact M.marking.edgeParameterValue_fanFaceMap_mem_Ioo_of_center_eq_zero
-      f.1 y₀ hyCenter hyPos.1 hyPos.2
+      f.val y₀ hyCenter hyPos.1 hyPos.2
   have hzAverage :
-      z₀ = ∑ v : {v // v ∈ t.1}, x₀ v * M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩) :=
+      z₀ = ∑ v : {v // v ∈ t.val}, x₀ v * M.marking.edgeParameterValue e
+        (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩) :=
     C.localFace_edgeParameter_eq_sum t x₀ e hqEdge
-  have hgap (v : {v // v ∈ t.1}) (hvPos : 0 < x₀ v) :
+  have hgap (v : {v // v ∈ t.val}) (hvPos : 0 < x₀ v) :
       ¬M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩) ∈ Set.Ioo a₀ a₁ := by
+        (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩) ∈ Set.Ioo a₀ a₁ := by
     have hvEdge := C.positive_localVertex_mem_edge t x₀ e hqEdge v hvPos
-    have hvMark : M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈
+    have hvMark : M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈
         M.marking.edgeMarks e :=
       (M.marking.mem_edgeMarks_iff e _).mpr
-        ⟨C.localVertexPoint_mem_marking ⟨v.1, ⟨t.1, t.2, v.2⟩⟩, hvEdge⟩
-    exact M.marking.not_edgeMark_parameter_mem_Ioo e f.1.2.2 hvMark
+        ⟨C.localVertexPoint_mem_marking ⟨v.val, ⟨t.val, t.property, v.property⟩⟩, hvEdge⟩
+    exact M.marking.not_edgeMark_parameter_mem_Ioo e f.val.2.2 hvMark
   obtain ⟨⟨lo, hloPos, hlo⟩, ⟨hi, hhiPos, hhi⟩⟩ :=
     exists_positive_weight_on_both_sides_of_gap
-      (weight := fun v : {v // v ∈ t.1} ↦ x₀ v)
+      (weight := fun v : {v // v ∈ t.val} ↦ x₀ v)
       (value := fun v ↦ M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩))
-      a₀ a₁ z₀ x₀.2.1 x₀.2.2 hzAverage hgap hzInterval
+        (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩))
+      a₀ a₁ z₀ x₀.property.1 x₀.property.2 hzAverage hgap hzInterval
   have hloEdge := C.positive_localVertex_mem_edge t x₀ e hqEdge lo hloPos
   have hhiEdge := C.positive_localVertex_mem_edge t x₀ e hqEdge hi hhiPos
   have hp₀Mark : p₀ ∈ M.marking.edgeMarks e :=
-    M.marking.edgeIntervalFirst_mem_edgeMarks e f.1.2.2
+    M.marking.edgeIntervalFirst_mem_edgeMarks e f.val.2.2
   have hp₁Mark : p₁ ∈ M.marking.edgeMarks e :=
-    M.marking.edgeIntervalSecond_mem_edgeMarks e f.1.2.2
+    M.marking.edgeIntervalSecond_mem_edgeMarks e f.val.2.2
   have hp₀Edge := ((M.marking.mem_edgeMarks_iff e p₀).mp hp₀Mark).2
   have hp₁Edge := ((M.marking.mem_edgeMarks_iff e p₁).mp hp₁Mark).2
   obtain ⟨u₀, hu₀⟩ := C.edgeMark_lift t e heSelected p₀ hp₀Mark
   obtain ⟨u₁, hu₁⟩ := C.edgeMark_lift t e heSelected p₁ hp₁Mark
   have hlohi : M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨lo.1, ⟨t.1, t.2, lo.2⟩⟩) <
+        (M.localVertexPoint ⟨lo.val, ⟨t.val, t.property, lo.property⟩⟩) <
       M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨hi.1, ⟨t.1, t.2, hi.2⟩⟩) := by
+        (M.localVertexPoint ⟨hi.val, ⟨t.val, t.property, hi.property⟩⟩) := by
     calc
       _ ≤ a₀ := hlo
       _ < a₁ := hzInterval.1.trans hzInterval.2
       _ ≤ _ := hhi
   have hp₀hi : M.marking.edgeParameterValue e p₀ ≤
       M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨hi.1, ⟨t.1, t.2, hi.2⟩⟩) :=
+        (M.localVertexPoint ⟨hi.val, ⟨t.val, t.property, hi.property⟩⟩) :=
     le_trans (hzInterval.1.trans hzInterval.2).le hhi
   have hloP₁ : M.marking.edgeParameterValue e
-        (M.localVertexPoint ⟨lo.1, ⟨t.1, t.2, lo.2⟩⟩) ≤
+        (M.localVertexPoint ⟨lo.val, ⟨t.val, t.property, lo.property⟩⟩) ≤
       M.marking.edgeParameterValue e p₁ :=
     le_trans hlo (hzInterval.1.trans hzInterval.2).le
   obtain ⟨zAt, hzAt⟩ := C.exists_localFacePoint_eq_of_edgeParameter_between
     t e lo hi p₀ hloEdge hhiEdge hp₀Edge hlo hp₀hi hlohi
   obtain ⟨zBt, hzBt⟩ := C.exists_localFacePoint_eq_of_edgeParameter_between
     t e lo hi p₁ hloEdge hhiEdge hp₁Edge hloP₁ hhi hlohi
-  have hu₀Face : u₀.1 ∈ t.1 :=
+  have hu₀Face : u₀.val ∈ t.val :=
     C.localUsedVertex_mem_face_of_map_eq t zAt u₀ (hzAt.trans hu₀.symm)
-  have hu₁Face : u₁.1 ∈ t.1 :=
+  have hu₁Face : u₁.val ∈ t.val :=
     C.localUsedVertex_mem_face_of_map_eq t zBt u₁ (hzBt.trans hu₁.symm)
   exact ⟨u₀, u₁, hu₀Face, hu₁Face, hu₀, hu₁⟩
 
@@ -1160,34 +1160,34 @@ private theorem MixedLocalFanCertificate.localFanInterior_extendedCoordinates_eq
     {y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)}}
     (hxy : M.mixedOldFaceMap (Sum.inl t) x = M.mixedOldFaceMap (Sum.inr f) y)
     (hyCenter :
-      (M.marking.fanRelabelSimplex f.1
+      (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanCenterVertex f.1) = 0)
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanCenterVertex f.val) = 0)
     (hyPos :
-      0 < (M.marking.fanRelabelSimplex f.1
+      0 < (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanFirstVertex f.1) ∧
-      0 < (M.marking.fanRelabelSimplex f.1
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanFirstVertex f.val) ∧
+      0 < (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))
-          (M.marking.fanSecondVertex f.1)) :
+          (M.marking.globalFanFaceVertices f.val) y))
+          (M.marking.fanSecondVertex f.val)) :
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x =
       extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y := by
   let yG := relabelFaceSimplex M.fanOldVertexEmbedding
-    (M.marking.globalFanFaceVertices f.1) y
-  let y₀ := M.marking.fanRelabelSimplex f.1 yG
-  let e := M.ambient.faceEdge f.1.1 f.1.2.1
+    (M.marking.globalFanFaceVertices f.val) y
+  let y₀ := M.marking.fanRelabelSimplex f.val yG
+  let e := M.ambient.faceEdge f.val.1 f.val.2.1
   let q := M.mixedOldFaceMap (Sum.inl t) x
-  let p₀ := M.marking.edgeIntervalFirst e f.1.2.2
-  let p₁ := M.marking.edgeIntervalSecond e f.1.2.2
+  let p₀ := M.marking.edgeIntervalFirst e f.val.2.2
+  let p₁ := M.marking.edgeIntervalSecond e f.val.2.2
   let a₀ := M.marking.edgeParameterValue e p₀
   let a₁ := M.marking.edgeParameterValue e p₁
   let z₀ := M.marking.edgeParameterValue e q
   obtain ⟨D⟩ := C.exists_localFanIntervalVertices M hxy hyCenter hyPos
-  let v₀t : {v // v ∈ t.1} := ⟨D.first.1, D.first_mem⟩
-  let v₁t : {v // v ∈ t.1} := ⟨D.second.1, D.second_mem⟩
+  let v₀t : {v // v ∈ t.val} := ⟨D.first.val, D.first_mem⟩
+  let v₁t : {v // v ∈ t.val} := ⟨D.second.val, D.second_mem⟩
   have hv₀Local : M.localFaceOldVertexEmbedding t v₀t =
       M.localOldVertexEmbedding D.first := Subtype.ext rfl
   have hv₁Local : M.localFaceOldVertexEmbedding t v₁t =
@@ -1195,13 +1195,13 @@ private theorem MixedLocalFanCertificate.localFanInterior_extendedCoordinates_eq
   have hw₀LocalMem : M.localOldVertexEmbedding D.first ∈
       M.mixedOldFaceVertices (Sum.inl t) := by
     change M.localOldVertexEmbedding D.first ∈
-      (Finset.univ : Finset {v // v ∈ t.1}).map (M.localFaceOldVertexEmbedding t)
+      (Finset.univ : Finset {v // v ∈ t.val}).map (M.localFaceOldVertexEmbedding t)
     rw [← hv₀Local]
     exact mem_map_univ (M.localFaceOldVertexEmbedding t) v₀t
   have hw₁LocalMem : M.localOldVertexEmbedding D.second ∈
       M.mixedOldFaceVertices (Sum.inl t) := by
     change M.localOldVertexEmbedding D.second ∈
-      (Finset.univ : Finset {v // v ∈ t.1}).map (M.localFaceOldVertexEmbedding t)
+      (Finset.univ : Finset {v // v ∈ t.val}).map (M.localFaceOldVertexEmbedding t)
     rw [← hv₁Local]
     exact mem_map_univ (M.localFaceOldVertexEmbedding t) v₁t
   let w₀Local : {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)} :=
@@ -1209,33 +1209,33 @@ private theorem MixedLocalFanCertificate.localFanInterior_extendedCoordinates_eq
   let w₁Local : {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)} :=
     ⟨M.localOldVertexEmbedding D.second, hw₁LocalMem⟩
   let gv₀ : M.marking.FanVertex :=
-    M.marking.fanVertexEmbedding f.1 (M.marking.fanFirstVertex f.1)
+    M.marking.fanVertexEmbedding f.val (M.marking.fanFirstVertex f.val)
   let gv₁ : M.marking.FanVertex :=
-    M.marking.fanVertexEmbedding f.1 (M.marking.fanSecondVertex f.1)
+    M.marking.fanVertexEmbedding f.val (M.marking.fanSecondVertex f.val)
   have hw₀Raw : M.localOldVertexEmbedding D.first = M.fanOldVertexEmbedding gv₀ :=
     Subtype.ext D.first_eq
   have hw₁Raw : M.localOldVertexEmbedding D.second = M.fanOldVertexEmbedding gv₁ :=
     Subtype.ext D.second_eq
-  have hgv₀Mem : gv₀ ∈ M.marking.globalFanFaceVertices f.1 :=
-    fanFirstVertexEmbedding_mem_globalFanFaceVertices M.marking f.1
-  have hgv₁Mem : gv₁ ∈ M.marking.globalFanFaceVertices f.1 :=
-    fanSecondVertexEmbedding_mem_globalFanFaceVertices M.marking f.1
+  have hgv₀Mem : gv₀ ∈ M.marking.globalFanFaceVertices f.val :=
+    fanFirstVertexEmbedding_mem_globalFanFaceVertices M.marking f.val
+  have hgv₁Mem : gv₁ ∈ M.marking.globalFanFaceVertices f.val :=
+    fanSecondVertexEmbedding_mem_globalFanFaceVertices M.marking f.val
   have hw₀FanMem : M.fanOldVertexEmbedding gv₀ ∈
       M.mixedOldFaceVertices (Sum.inr f) := by
     change M.fanOldVertexEmbedding gv₀ ∈
-      (M.marking.globalFanFaceVertices f.1).map M.fanOldVertexEmbedding
+      (M.marking.globalFanFaceVertices f.val).map M.fanOldVertexEmbedding
     exact mem_finset_map M.fanOldVertexEmbedding _ hgv₀Mem
   have hw₁FanMem : M.fanOldVertexEmbedding gv₁ ∈
       M.mixedOldFaceVertices (Sum.inr f) := by
     change M.fanOldVertexEmbedding gv₁ ∈
-      (M.marking.globalFanFaceVertices f.1).map M.fanOldVertexEmbedding
+      (M.marking.globalFanFaceVertices f.val).map M.fanOldVertexEmbedding
     exact mem_finset_map M.fanOldVertexEmbedding _ hgv₁Mem
   let w₀Fan : {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)} :=
     ⟨M.fanOldVertexEmbedding gv₀, hw₀FanMem⟩
   let w₁Fan : {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)} :=
     ⟨M.fanOldVertexEmbedding gv₁, hw₁FanMem⟩
-  let β := y₀ (M.marking.fanSecondVertex f.1)
-  let r : Set.Icc (0 : ℝ) 1 := ⟨β, y₀.2.1 _, stdSimplex.le_one y₀ _⟩
+  let β := y₀ (M.marking.fanSecondVertex f.val)
+  let r : Set.Icc (0 : ℝ) 1 := ⟨β, y₀.property.1 _, stdSimplex.le_one y₀ _⟩
   let xLine := simplexLineMap (stdSimplex.vertex w₀Local) (stdSimplex.vertex w₁Local) r
   let yLine := simplexLineMap (stdSimplex.vertex w₀Fan) (stdSimplex.vertex w₁Fan) r
   have hlineCoords :
@@ -1244,46 +1244,46 @@ private theorem MixedLocalFanCertificate.localFanInterior_extendedCoordinates_eq
     extendFaceCoordinates_simplexLineMap_vertices_eq
       (M.mixedOldFaceVertices (Sum.inl t)) (M.mixedOldFaceVertices (Sum.inr f))
       w₀Local w₁Local w₀Fan w₁Fan hw₀Raw hw₁Raw r
-  have hp₀Edge := M.marking.edgeIntervalFirst_mem_faceCarrier e f.1.2.2
-  have hp₁Edge := M.marking.edgeIntervalSecond_mem_faceCarrier e f.1.2.2
-  have hyLineVal : (M.mixedOldFaceMap (Sum.inr f) yLine).1 =
-      AffineMap.lineMap p₀.1 p₁.1 β := by
+  have hp₀Edge := M.marking.edgeIntervalFirst_mem_faceCarrier e f.val.2.2
+  have hp₁Edge := M.marking.edgeIntervalSecond_mem_faceCarrier e f.val.2.2
+  have hyLineVal : (M.mixedOldFaceMap (Sum.inr f) yLine).val =
+      AffineMap.lineMap p₀.val p₁.val β := by
     dsimp only [yLine]
     calc
       (M.mixedOldFaceMap (Sum.inr f)
-          (simplexLineMap (stdSimplex.vertex w₀Fan) (stdSimplex.vertex w₁Fan) r)).1 =
-          AffineMap.lineMap w₀Fan.1.1.1 w₁Fan.1.1.1 r.1 := by
+          (simplexLineMap (stdSimplex.vertex w₀Fan) (stdSimplex.vertex w₁Fan) r)).val =
+          AffineMap.lineMap w₀Fan.val.val.val w₁Fan.val.val.val r.val := by
         apply map_simplexLineMap_vertices
-          (fun z ↦ (M.mixedOldFaceMap (Sum.inr f) z).1) (fun v ↦ v.1.1)
+          (fun z ↦ (M.mixedOldFaceMap (Sum.inr f) z).val) (fun v ↦ v.val.val)
         · exact fun z w s ↦ C.mixedOldFaceMap_simplexLineMap (Sum.inr f) z w s
         · exact fun v ↦ congrArg Subtype.val (C.mixedOldFaceMap_vertex (Sum.inr f) v)
-      _ = AffineMap.lineMap p₀.1 p₁.1 β := by rfl
-  have hyLineEdge : M.mixedOldFaceMap (Sum.inr f) yLine ∈ M.ambient.faceCarrier e.1 :=
-    mem_faceCarrier_of_val_eq_lineMap e.1 p₀ p₁ _ β hp₀Edge hp₁Edge hyLineVal
-  have hfanEq : M.marking.fanFaceMap f.1 y₀ = q := hxy.symm
-  have hqEdge : q ∈ M.ambient.faceCarrier e.1 := by
+      _ = AffineMap.lineMap p₀.val p₁.val β := by rfl
+  have hyLineEdge : M.mixedOldFaceMap (Sum.inr f) yLine ∈ M.ambient.faceCarrier e.val :=
+    mem_faceCarrier_of_val_eq_lineMap e.val p₀ p₁ _ β hp₀Edge hp₁Edge hyLineVal
+  have hfanEq : M.marking.fanFaceMap f.val y₀ = q := hxy.symm
+  have hqEdge : q ∈ M.ambient.faceCarrier e.val := by
     rw [← hfanEq]
-    exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.1 y₀ hyCenter
+    exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.val y₀ hyCenter
   have hyLineParameter : M.marking.edgeParameterValue e
         (M.mixedOldFaceMap (Sum.inr f) yLine) = (1 - β) * a₀ + β * a₁ :=
     edgeParameterValue_eq_lineMap M.marking e p₀ p₁ _ β hp₀Edge hp₁Edge hyLineVal
-  have hqParameter : z₀ = y₀ (M.marking.fanFirstVertex f.1) * a₀ + β * a₁ := by
+  have hqParameter : z₀ = y₀ (M.marking.fanFirstVertex f.val) * a₀ + β * a₁ := by
     change M.marking.edgeParameterValue e q =
-      y₀ (M.marking.fanFirstVertex f.1) *
-          M.marking.edgeParameterValue e (M.marking.fanFirstVertex f.1).1 +
-        y₀ (M.marking.fanSecondVertex f.1) *
-          M.marking.edgeParameterValue e (M.marking.fanSecondVertex f.1).1
+      y₀ (M.marking.fanFirstVertex f.val) *
+          M.marking.edgeParameterValue e (M.marking.fanFirstVertex f.val).val +
+        y₀ (M.marking.fanSecondVertex f.val) *
+          M.marking.edgeParameterValue e (M.marking.fanSecondVertex f.val).val
     rw [← hfanEq]
-    exact M.marking.edgeParameterValue_fanFaceMap_of_center_eq_zero f.1 y₀ hyCenter
-  have hbaseSum := M.marking.fanBaseWeights_sum_of_center_eq_zero f.1 y₀ hyCenter
-  have hfirstCoeff : 1 - β = y₀ (M.marking.fanFirstVertex f.1) := by
+    exact M.marking.edgeParameterValue_fanFaceMap_of_center_eq_zero f.val y₀ hyCenter
+  have hbaseSum := M.marking.fanBaseWeights_sum_of_center_eq_zero f.val y₀ hyCenter
+  have hfirstCoeff : 1 - β = y₀ (M.marking.fanFirstVertex f.val) := by
     dsimp only [β]
     linarith
   have hyLineEq : M.mixedOldFaceMap (Sum.inr f) yLine = q := by
     apply M.marking.edgeParameterValue_injOn e hyLineEdge hqEdge
     calc
       _ = (1 - β) * a₀ + β * a₁ := hyLineParameter
-      _ = y₀ (M.marking.fanFirstVertex f.1) * a₀ + β * a₁ := by rw [hfirstCoeff]
+      _ = y₀ (M.marking.fanFirstVertex f.val) * a₀ + β * a₁ := by rw [hfirstCoeff]
       _ = z₀ := hqParameter.symm
       _ = M.marking.edgeParameterValue e q := rfl
   exact coordinates_eq_of_comparison
@@ -1302,21 +1302,21 @@ private theorem MixedLocalFanCertificate.localFanEndpoint_extendedCoordinates_eq
     {x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}}
     {y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)}}
     (hxy : M.mixedOldFaceMap (Sum.inl t) x = M.mixedOldFaceMap (Sum.inr f) y)
-    (v : {p // p ∈ M.marking.fanFaceVertices f.1})
-    (hvMark : v.1 ∈ M.marking.points)
-    (hyv : (M.marking.fanFaceMap f.1
-      (M.marking.fanRelabelSimplex f.1
+    (v : {p // p ∈ M.marking.fanFaceVertices f.val})
+    (hvMark : v.val ∈ M.marking.points)
+    (hyv : (M.marking.fanFaceMap f.val
+      (M.marking.fanRelabelSimplex f.val
         (relabelFaceSimplex M.fanOldVertexEmbedding
-          (M.marking.globalFanFaceVertices f.1) y))).1 = v.1.1) :
+          (M.marking.globalFanFaceVertices f.val) y))).val = v.val.val) :
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x =
       extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y := by
-  have hyEndpoint : M.mixedOldFaceMap (Sum.inr f) y = v.1 := by
+  have hyEndpoint : M.mixedOldFaceMap (Sum.inr f) y = v.val := by
     apply Subtype.ext
     exact hyv
-  have hvSelected : v.1 ∈ M.ambient.faceCarrier (C.parentFace t).1 := by
+  have hvSelected : v.val ∈ M.ambient.faceCarrier (C.parentFace t).val := by
     rw [← hyEndpoint, ← hxy]
     exact C.localMixedFaceMap_mem_parent t x
-  obtain ⟨u, hu⟩ := C.markingPoint_lift t v.1 hvMark hvSelected
+  obtain ⟨u, hu⟩ := C.markingPoint_lift t v.val hvMark hvSelected
   have hxLocal :
       extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x =
         Pi.single (M.localOldVertexEmbedding u) 1 :=
@@ -1325,11 +1325,11 @@ private theorem MixedLocalFanCertificate.localFanEndpoint_extendedCoordinates_eq
   have hyFan :
       extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y =
         Pi.single
-          (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.1 v)) 1 :=
+          (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.val v)) 1 :=
     C.mixedFanExtended_eq_single_of_map_eq_fanVertex f y v hyEndpoint
   have hvertex :
       M.localOldVertexEmbedding u =
-        M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.1 v) := by
+        M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.val v) := by
     apply Subtype.ext
     exact hu
   rw [hxLocal, hyFan, hvertex]
@@ -1353,48 +1353,48 @@ private theorem MixedLocalFanCertificate.localFanMixedFaceMap_eq_iff
   let x₀ := relabelUnivSimplex
     (M.localFaceOldVertexEmbedding t) x
   let yG := relabelFaceSimplex M.fanOldVertexEmbedding
-    (M.marking.globalFanFaceVertices f.1) y
-  let y₀ := M.marking.fanRelabelSimplex f.1 yG
+    (M.marking.globalFanFaceVertices f.val) y
+  let y₀ := M.marking.fanRelabelSimplex f.val yG
   constructor
   · intro hxy
     have hyParent :
-        M.marking.fanFaceMap f.1 y₀ ∈
-          M.ambient.faceCarrier (C.parentFace t).1 := by
+        M.marking.fanFaceMap f.val y₀ ∈
+          M.ambient.faceCarrier (C.parentFace t).val := by
       have hlocal := C.localMixedFaceMap_mem_parent t x
       have hfan :
-          M.marking.fanFaceMap f.1 y₀ =
+          M.marking.fanFaceMap f.val y₀ =
             M.mixedOldFaceMap (Sum.inr f) y := rfl
       rw [hfan, ← hxy]
       exact hlocal
-    have hparentNe : f.1.1 ≠ C.parentFace t :=
+    have hparentNe : f.val.1 ≠ C.parentFace t :=
       C.outside_parent_ne f t
     have hyCenter :
-        y₀ (M.marking.fanCenterVertex f.1) = 0 :=
+        y₀ (M.marking.fanCenterVertex f.val) = 0 :=
       M.marking.fanCenterWeight_eq_zero_of_mem_faceCarrier_of_parent_ne
-        f.1 (C.parentFace t) hparentNe y₀ hyParent
+        f.val (C.parentFace t) hparentNe y₀ hyParent
     by_cases hyPos :
-        0 < y₀ (M.marking.fanFirstVertex f.1) ∧
-          0 < y₀ (M.marking.fanSecondVertex f.1)
+        0 < y₀ (M.marking.fanFirstVertex f.val) ∧
+          0 < y₀ (M.marking.fanSecondVertex f.val)
     · exact C.localFanInterior_extendedCoordinates_eq M hxy hyCenter hyPos
     · let endpointCoordinates := C.localFanEndpoint_extendedCoordinates_eq M hxy
       rcases
           M.marking.fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
-            f.1 y₀ hyCenter hyPos with hyFirst | hySecond
+            f.val y₀ hyCenter hyPos with hyFirst | hySecond
       · exact endpointCoordinates
-          (M.marking.fanFirstVertex f.1)
+          (M.marking.fanFirstVertex f.val)
           (((M.marking.mem_edgeMarks_iff
-            (M.ambient.faceEdge f.1.1 f.1.2.1) _).mp
+            (M.ambient.faceEdge f.val.1 f.val.2.1) _).mp
               (M.marking.edgeIntervalFirst_mem_edgeMarks
-                (M.ambient.faceEdge f.1.1 f.1.2.1)
-                f.1.2.2)).1)
+                (M.ambient.faceEdge f.val.1 f.val.2.1)
+                f.val.2.2)).1)
           hyFirst.1
       · exact endpointCoordinates
-          (M.marking.fanSecondVertex f.1)
+          (M.marking.fanSecondVertex f.val)
           (((M.marking.mem_edgeMarks_iff
-            (M.ambient.faceEdge f.1.1 f.1.2.1) _).mp
+            (M.ambient.faceEdge f.val.1 f.val.2.1) _).mp
               (M.marking.edgeIntervalSecond_mem_edgeMarks
-                (M.ambient.faceEdge f.1.1 f.1.2.1)
-                f.1.2.2)).1)
+                (M.ambient.faceEdge f.val.1 f.val.2.1)
+                f.val.2.2)).1)
           hySecond.1
   · intro hcoords
     exact C.mixedOldFaceMap_eq_of_extendedCoordinates
@@ -1429,9 +1429,9 @@ private abbrev MixedLocalFanData.UsedOldVertex (M : MixedLocalFanData) :=
 private noncomputable abbrev MixedLocalFanData.mixedFaceUsedEmbedding
     (M : MixedLocalFanData) (f : M.MixedOldFace) :
     {v // v ∈ M.mixedOldFaceVertices f} ↪ M.UsedOldVertex :=
-  { toFun := fun v ↦ ⟨v.1, Finset.mem_biUnion.mpr ⟨f, Finset.mem_univ f, v.2⟩⟩
+  { toFun := fun v ↦ ⟨v.val, Finset.mem_biUnion.mpr ⟨f, Finset.mem_univ f, v.property⟩⟩
     inj' := fun _ _ h ↦ Subtype.ext
-      (congrArg (fun z : M.UsedOldVertex ↦ z.1) h) }
+      (congrArg (fun z : M.UsedOldVertex ↦ z.val) h) }
 
 private noncomputable abbrev MixedLocalFanData.mixedUsedFaceVertices
     (M : MixedLocalFanData) (f : M.MixedOldFace) : Finset M.UsedOldVertex :=
@@ -1464,9 +1464,9 @@ private theorem MixedLocalFanData.mixedUsedExtended_apply
     (p : M.UsedOldVertex) :
     extendFaceCoordinates (M.mixedUsedFaceVertices f) x p =
       extendFaceCoordinates (M.mixedOldFaceVertices f)
-        (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) p.1 := by
-  by_cases hp : p.1 ∈ M.mixedOldFaceVertices f
-  · let v : {v // v ∈ M.mixedOldFaceVertices f} := ⟨p.1, hp⟩
+        (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) p.val := by
+  by_cases hp : p.val ∈ M.mixedOldFaceVertices f
+  · let v : {v // v ∈ M.mixedOldFaceVertices f} := ⟨p.val, hp⟩
     have hemb : M.mixedFaceUsedEmbedding f v = p := Subtype.ext rfl
     have hmem : M.mixedFaceUsedEmbedding f v ∈ M.mixedUsedFaceVertices f :=
       mem_map_univ (M.mixedFaceUsedEmbedding f) v
@@ -1477,7 +1477,7 @@ private theorem MixedLocalFanData.mixedUsedExtended_apply
         (⟨p, hpMem⟩ : {q // q ∈ M.mixedUsedFaceVertices f}) =
           ⟨M.mixedFaceUsedEmbedding f v, hmem⟩ := Subtype.ext hemb.symm
     have hright :
-        (⟨p.1, hp⟩ : {q // q ∈ M.mixedOldFaceVertices f}) = v :=
+        (⟨p.val, hp⟩ : {q // q ∈ M.mixedOldFaceVertices f}) = v :=
       Subtype.ext rfl
     rw [hleft, hright]
     have hmapMem :
@@ -1491,7 +1491,7 @@ private theorem MixedLocalFanData.mixedUsedExtended_apply
   · have hpUsed : p ∉ M.mixedUsedFaceVertices f := by
       intro hpUsed
       obtain ⟨v, -, hv⟩ := Finset.mem_map.mp hpUsed
-      exact hp (congrArg (fun z : M.UsedOldVertex ↦ z.1) hv ▸ v.2)
+      exact hp (congrArg (fun z : M.UsedOldVertex ↦ z.val) hv ▸ v.property)
     rw [extendFaceCoordinates_of_notMem _ _ hpUsed,
       extendFaceCoordinates_of_notMem _ _ hp]
 
@@ -1499,21 +1499,21 @@ private theorem MixedLocalFanCertificate.mixedUsedFaceMap_val
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
     (f : M.MixedOldFace)
     (x : stdSimplex ℝ {v // v ∈ M.mixedUsedFaceVertices f}) :
-    (M.mixedUsedFaceMap f x).1 = fun k ↦ ∑ v : M.UsedOldVertex,
-      extendFaceCoordinates (M.mixedUsedFaceVertices f) x v * v.1.1.1 k := by
+    (M.mixedUsedFaceMap f x).val = fun k ↦ ∑ v : M.UsedOldVertex,
+      extendFaceCoordinates (M.mixedUsedFaceVertices f) x v * v.val.val.val k := by
   rw [show M.mixedUsedFaceMap f x = M.mixedOldFaceMap f
       (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) by rfl,
     C.mixedOldFaceMap_val]
   funext k
   have hused := sum_extendFaceCoordinates_relabelUnivSimplex
-    (M.mixedFaceUsedEmbedding f) x (fun v : M.UsedOldVertex ↦ v.1.1.1 k)
+    (M.mixedFaceUsedEmbedding f) x (fun v : M.UsedOldVertex ↦ v.val.val.val k)
   have hold :
       (∑ v : M.OldVertex,
           extendFaceCoordinates (M.mixedOldFaceVertices f)
-              (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) v * v.1.1 k) =
+              (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) v * v.val.val k) =
         ∑ v ∈ M.mixedOldFaceVertices f,
           extendFaceCoordinates (M.mixedOldFaceVertices f)
-              (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) v * v.1.1 k := by
+              (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x) v * v.val.val k := by
     symm
     apply Finset.sum_subset (Finset.subset_univ _)
     intro v _ hv
@@ -1522,7 +1522,7 @@ private theorem MixedLocalFanCertificate.mixedUsedFaceMap_val
     ← sum_attach_mul_eq_sum_extendFaceCoordinates
       (M.mixedOldFaceVertices f)
       (relabelUnivSimplex (M.mixedFaceUsedEmbedding f) x)
-      (fun v : M.OldVertex ↦ v.1.1 k)]
+      (fun v : M.OldVertex ↦ v.val.val k)]
   rfl
 
 private theorem MixedLocalFanCertificate.mixedUsedFaceMap_eq_iff
@@ -1542,7 +1542,7 @@ private theorem MixedLocalFanCertificate.mixedUsedFaceMap_eq_iff
   · intro hcoords
     funext p
     rw [M.mixedUsedExtended_apply f x p, M.mixedUsedExtended_apply g y p,
-      congrFun hcoords p.1]
+      congrFun hcoords p.val]
   · intro hcoords
     funext p
     by_cases hp : p ∈ M.usedOldVertices
@@ -1567,10 +1567,10 @@ private noncomputable abbrev MixedLocalFanCertificate.mixedOldComplex
   faceVertices_card := C.mixedUsedFaceVertices_card
   vertex_used := by
     intro v
-    obtain ⟨f, -, hvf⟩ := Finset.mem_biUnion.mp v.2
+    obtain ⟨f, -, hvf⟩ := Finset.mem_biUnion.mp v.property
     have hvMem :
-        M.mixedFaceUsedEmbedding f ⟨v.1, hvf⟩ ∈ M.mixedUsedFaceVertices f :=
-      mem_map_univ (M.mixedFaceUsedEmbedding f) ⟨v.1, hvf⟩
+        M.mixedFaceUsedEmbedding f ⟨v.val, hvf⟩ ∈ M.mixedUsedFaceVertices f :=
+      mem_map_univ (M.mixedFaceUsedEmbedding f) ⟨v.val, hvf⟩
     refine ⟨f, ?_⟩
     exact hvMem
   faceMap := M.mixedUsedFaceMap
@@ -1600,9 +1600,9 @@ private noncomputable def MixedLocalFanCertificate.mixedSubdivision
       (M.UsedOldVertex → ℝ) →ᵃ[ℝ] (M.ambient.Vertex → ℝ) :=
     (∑ v : M.UsedOldVertex,
       (LinearMap.proj v).smulRight
-        (v.1.1.1 : M.ambient.Vertex → ℝ)).toAffineMap
+        (v.val.val.val : M.ambient.Vertex → ℝ)).toAffineMap
   have barycentricAffine_apply (z : M.UsedOldVertex → ℝ) :
-      barycentricAffine z = fun k ↦ ∑ v : M.UsedOldVertex, z v * v.1.1.1 k := by
+      barycentricAffine z = fun k ↦ ∑ v : M.UsedOldVertex, z v * v.val.val.val k := by
     funext k
     -- These evaluation rules avoid testing whether the dependent vertex type is empty.
     simp only [barycentricAffine, LinearMap.coe_toAffineMap, LinearMap.sum_apply,
@@ -1621,19 +1621,19 @@ private noncomputable def MixedLocalFanCertificate.mixedSubdivision
         intro x hx
         have heval := K.compactEval_eq_faceMap f x hx
         have hhomeo :
-            (homeo x).1 = (K.compactEval x).1 :=
+            (homeo x).val = (K.compactEval x).val :=
           congrArg Subtype.val (show homeo x = K.compactEval x by rfl)
         rw [hhomeo, heval]
         change
           (M.mixedUsedFaceMap f
-              (K.restrictToFace (M.mixedUsedFaceVertices f) ⟨x.1, x.2.1⟩ hx)).1 =
-            barycentricAffine x.1
+              (K.restrictToFace (M.mixedUsedFaceVertices f) ⟨x.val, x.property.1⟩ hx)).val =
+            barycentricAffine x.val
         rw [C.mixedUsedFaceMap_val]
         funext k
-        rw [congrFun (barycentricAffine_apply x.1) k]
+        rw [congrFun (barycentricAffine_apply x.val) k]
         apply Finset.sum_congr rfl
         intro v _
-        apply congrArg (· * v.1.1.1 k)
+        apply congrArg (· * v.val.val.val k)
         by_cases hv : v ∈ M.mixedUsedFaceVertices f
         · rw [extendFaceCoordinates_of_mem _ _ hv]
           rfl
@@ -1644,28 +1644,28 @@ private noncomputable def MixedLocalFanCertificate.mixedSubdivision
         rw [K.compactIntrinsic_faces] at hs
         obtain ⟨f, -, rfl⟩ := Finset.mem_image.mp hs
         rcases f with t | f
-        · refine ⟨(C.parentFace t).1, (C.parentFace t).2, ?_⟩
+        · refine ⟨(C.parentFace t).val, (C.parentFace t).property, ?_⟩
           intro x hx
           have heval := K.compactEval_eq_faceMap (Sum.inl t) x hx
-          change homeo x ∈ M.ambient.faceCarrier (C.parentFace t).1
+          change homeo x ∈ M.ambient.faceCarrier (C.parentFace t).val
           rw [show homeo x = K.compactEval x by rfl, heval]
           change
             M.mixedUsedFaceMap (Sum.inl t)
                 (K.restrictToFace (M.mixedUsedFaceVertices (Sum.inl t))
-                  ⟨x.1, x.2.1⟩ hx) ∈
-              M.ambient.faceCarrier (C.parentFace t).1
+                  ⟨x.val, x.property.1⟩ hx) ∈
+              M.ambient.faceCarrier (C.parentFace t).val
           exact C.localMixedFaceMap_mem_parent t _
-        · refine ⟨f.1.1.1, f.1.1.2, ?_⟩
+        · refine ⟨f.val.1.val, f.val.1.property, ?_⟩
           intro x hx
           have heval := K.compactEval_eq_faceMap (Sum.inr f) x hx
-          change homeo x ∈ M.ambient.faceCarrier f.1.1.1
+          change homeo x ∈ M.ambient.faceCarrier f.val.1.val
           rw [show homeo x = K.compactEval x by rfl, heval]
           change
             M.mixedUsedFaceMap (Sum.inr f)
                 (K.restrictToFace (M.mixedUsedFaceVertices (Sum.inr f))
-                  ⟨x.1, x.2.1⟩ hx) ∈
-              M.ambient.faceCarrier f.1.1.1
-          exact M.marking.globalFanFaceMap_mem_faceCarrier f.1 _ }
+                  ⟨x.val, x.property.1⟩ hx) ∈
+              M.ambient.faceCarrier f.val.1.val
+          exact M.marking.globalFanFaceMap_mem_faceCarrier f.val _ }
 
 private theorem MixedLocalFanCertificate.mixedSubdivision_homeo_apply
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
@@ -1683,14 +1683,14 @@ private theorem MixedLocalFanCertificate.mixedSubdivision_refined
 private noncomputable abbrev MixedLocalFanData.localUsedOldEmbedding
     (M : MixedLocalFanData) : M.localComplex.UsedVertex ↪ M.UsedOldVertex :=
   { toFun := fun u ↦ ⟨M.localOldVertexEmbedding u, by
-      obtain ⟨t, ht, hut⟩ := u.2
+      obtain ⟨t, ht, hut⟩ := u.property
       apply Finset.mem_biUnion.mpr
       refine ⟨Sum.inl (⟨t, ht⟩ : M.localComplex.Face), Finset.mem_univ _, ?_⟩
       apply Finset.mem_map.mpr
-      refine ⟨⟨u.1, hut⟩, Finset.mem_univ _, ?_⟩
+      refine ⟨⟨u.val, hut⟩, Finset.mem_univ _, ?_⟩
       exact Subtype.ext rfl⟩
     inj' := fun _ _ h ↦ M.localOldVertexEmbedding.injective
-      (congrArg (fun z : M.UsedOldVertex ↦ z.1) h) }
+      (congrArg (fun z : M.UsedOldVertex ↦ z.val) h) }
 
 private abbrev MixedLocalFanData.localUsedVertexEmbedding
     (M : MixedLocalFanData) : M.localComplex.UsedVertex ↪ M.localComplex.Vertex :=
@@ -1709,7 +1709,7 @@ private noncomputable abbrev MixedLocalFanData.targetToCommon (M : MixedLocalFan
 
 private theorem MixedLocalFanData.oldToCommon_local (M : MixedLocalFanData)
     (u : M.localComplex.UsedVertex) :
-    M.oldToCommon (M.localUsedOldEmbedding u) = M.targetToCommon u.1 :=
+    M.oldToCommon (M.localUsedOldEmbedding u) = M.targetToCommon u.val :=
   oldToAmalgamated_local M.localUsedOldEmbedding M.localUsedVertexEmbedding u
 
 private theorem MixedLocalFanData.exists_local_of_oldToCommon_eq_target
@@ -1729,10 +1729,10 @@ private theorem MixedLocalFanData.exists_local_of_oldToCommon_eq_target
 
 private theorem MixedLocalFanData.oldToCommon_extra
     (M : MixedLocalFanData) (v : OldVertexComplement M.localUsedOldEmbedding) :
-    M.oldToCommon v.1 = Sum.inl v := by
-  change oldToAmalgamatedFun M.localUsedOldEmbedding M.localUsedVertexEmbedding v.1 =
+    M.oldToCommon v.val = Sum.inl v := by
+  change oldToAmalgamatedFun M.localUsedOldEmbedding M.localUsedVertexEmbedding v.val =
     Sum.inl v
-  simp only [oldToAmalgamatedFun, dite_eq_right v.2]
+  simp only [oldToAmalgamatedFun, dite_eq_right v.property]
 
 private noncomputable abbrev MixedLocalFanCertificate.compactVertexEquiv
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M) :
@@ -1756,17 +1756,17 @@ private theorem MixedLocalFanData.localMixedUsedVertex_isLocal
     (Finset.univ : Finset {w // w ∈ M.mixedOldFaceVertices (Sum.inl t)}).map
       (M.mixedFaceUsedEmbedding (Sum.inl t)) at hv
   obtain ⟨w, -, hwv⟩ := Finset.mem_map.mp hv
-  have hwOld : w.1 ∈ M.mixedOldFaceVertices (Sum.inl t) := w.2
-  change w.1 ∈ (Finset.univ : Finset {a // a ∈ t.1}).map
+  have hwOld : w.val ∈ M.mixedOldFaceVertices (Sum.inl t) := w.property
+  change w.val ∈ (Finset.univ : Finset {a // a ∈ t.val}).map
     (M.localFaceOldVertexEmbedding t) at hwOld
   obtain ⟨a, -, haw⟩ := Finset.mem_map.mp hwOld
-  let u : M.localComplex.UsedVertex := ⟨a.1, t.1, t.2, a.2⟩
+  let u : M.localComplex.UsedVertex := ⟨a.val, t.val, t.property, a.property⟩
   refine ⟨u, ?_⟩
   apply Subtype.ext
   calc
-    (M.localUsedOldEmbedding u).1 = M.localFaceOldVertexEmbedding t a := rfl
-    _ = w.1 := haw
-    _ = v.1 := congrArg Subtype.val hwv
+    (M.localUsedOldEmbedding u).val = M.localFaceOldVertexEmbedding t a := rfl
+    _ = w.val := haw
+    _ = v.val := congrArg Subtype.val hwv
 
 private noncomputable def MixedLocalFanCertificate.hasLocalCommonCoordinates
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
@@ -1777,8 +1777,8 @@ private noncomputable def MixedLocalFanCertificate.hasLocalCommonCoordinates
     C.mixedOldComplex.compactIntrinsic.vertexFintype
   exact
     (pushGeometricRealization C.oldCompactToCommon
-        C.mixedOldComplex.compactIntrinsic.faces x).1 =
-      (pushGeometricRealization M.targetToCommon M.localComplex.faces z).1
+        C.mixedOldComplex.compactIntrinsic.faces x).val =
+      (pushGeometricRealization M.targetToCommon M.localComplex.faces z).val
 
 private theorem MixedLocalFanCertificate.hasLocalCommonCoordinates_iff
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
@@ -1787,8 +1787,8 @@ private theorem MixedLocalFanCertificate.hasLocalCommonCoordinates_iff
     (z : M.localComplex.realization) :
     C.hasLocalCommonCoordinates M x z ↔
       (pushGeometricRealization C.oldCompactToCommon
-          C.mixedOldComplex.compactIntrinsic.faces x).1 =
-        (pushGeometricRealization M.targetToCommon M.localComplex.faces z).1 := by
+          C.mixedOldComplex.compactIntrinsic.faces x).val =
+        (pushGeometricRealization M.targetToCommon M.localComplex.faces z).val := by
   simp only [MixedLocalFanCertificate.hasLocalCommonCoordinates,
     pushGeometricRealization_val, stdSimplex.map]
   exact Iff.rfl
@@ -1799,7 +1799,7 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
     (localEval : M.localComplex.realization → M.ambient.realization)
     (hlocalFaceMap : ∀ (t : M.localComplex.Face)
-      (x : stdSimplex ℝ {v // v ∈ t.1}),
+      (x : stdSimplex ℝ {v // v ∈ t.val}),
       M.localFaceMap t x = localEval (M.localComplex.faceStandardMap t x))
     (z : M.localComplex.realization) :
     ∃ x : C.mixedOldComplex.compactIntrinsic.realization,
@@ -1808,13 +1808,13 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
   classical
   let : Fintype M.UsedOldVertex :=
     C.mixedOldComplex.compactIntrinsic.vertexFintype
-  obtain ⟨t, ht, hzt⟩ := z.2.2
+  obtain ⟨t, ht, hzt⟩ := z.property.2
   let tf : M.localComplex.Face := ⟨t, ht⟩
-  let x₀ : stdSimplex ℝ {v // v ∈ tf.1} :=
+  let x₀ : stdSimplex ℝ {v // v ∈ tf.val} :=
     M.localComplex.restrictToFaceSimplex tf z hzt
   have hx₀ : M.localComplex.faceStandardMap tf x₀ = z :=
     M.localComplex.faceStandardMap_restrictToFaceSimplex tf z hzt
-  have hExt₀ : extendFaceCoordinates tf.1 x₀ = z.1 := by
+  have hExt₀ : extendFaceCoordinates tf.val x₀ = z.val := by
     rw [← M.localComplex.faceStandardMap_val tf x₀, hx₀]
   obtain ⟨x₁, hx₁⟩ :=
     relabelUnivSimplex_surjective (M.localFaceOldVertexEmbedding tf) x₀
@@ -1827,10 +1827,10 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
     ⟨M.mixedUsedFaceVertices (Sum.inl tf), hface⟩
   let x : C.mixedOldComplex.compactIntrinsic.realization :=
     C.mixedOldComplex.compactIntrinsic.faceStandardMap cf x₂
-  have hxVal : x.1 =
+  have hxVal : x.val =
       extendFaceCoordinates (M.mixedUsedFaceVertices (Sum.inl tf)) x₂ :=
     C.mixedOldComplex.compactIntrinsic.faceStandardMap_val cf x₂
-  have hxSupp : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), x.1 v = 0 := by
+  have hxSupp : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), x.val v = 0 := by
     intro v hv
     rw [hxVal]
     exact extendFaceCoordinates_of_notMem _ _ hv
@@ -1839,7 +1839,7 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
     calc
       M.mixedUsedFaceMap (Sum.inl tf)
           (C.mixedOldComplex.restrictToFace
-            (M.mixedUsedFaceVertices (Sum.inl tf)) ⟨x.1, x.2.1⟩ hxSupp) =
+            (M.mixedUsedFaceVertices (Sum.inl tf)) ⟨x.val, x.property.1⟩ hxSupp) =
           M.mixedUsedFaceMap (Sum.inl tf) x₂ := by
         exact (C.mixedUsedFaceMap_eq_iff.mpr (by
           rw [C.mixedOldComplex.extendFaceCoordinates_restrictToFace]
@@ -1855,39 +1855,39 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
     change
       (pushGeometricRealization
           (MixedLocalFanCertificate.oldCompactToCommon M C)
-          C.mixedOldComplex.compactIntrinsic.faces x).1 =
-        (pushGeometricRealization M.targetToCommon M.localComplex.faces z).1
+          C.mixedOldComplex.compactIntrinsic.faces x).val =
+        (pushGeometricRealization M.targetToCommon M.localComplex.faces z).val
     funext b
     cases b with
     | inl v =>
         let vc : C.mixedOldComplex.compactIntrinsic.Vertex :=
-          (MixedLocalFanCertificate.compactVertexEquiv M C).symm v.1
+          (MixedLocalFanCertificate.compactVertexEquiv M C).symm v.val
         have hcompact :
             MixedLocalFanCertificate.oldCompactToCommon M C vc = Sum.inl v := by
           change M.oldToCommon ((MixedLocalFanCertificate.compactVertexEquiv M C)
-            ((MixedLocalFanCertificate.compactVertexEquiv M C).symm v.1)) = Sum.inl v
+            ((MixedLocalFanCertificate.compactVertexEquiv M C).symm v.val)) = Sum.inl v
           rw [(MixedLocalFanCertificate.compactVertexEquiv M C).apply_symm_apply]
           exact M.oldToCommon_extra v
-        have hvNot : v.1 ∉ M.mixedUsedFaceVertices (Sum.inl tf) := by
+        have hvNot : v.val ∉ M.mixedUsedFaceVertices (Sum.inl tf) := by
           intro hv
-          exact v.2 (M.localMixedUsedVertex_isLocal tf v.1 hv)
+          exact v.property (M.localMixedUsedVertex_isLocal tf v.val hv)
         calc
           (pushGeometricRealization
               (MixedLocalFanCertificate.oldCompactToCommon M C)
-              C.mixedOldComplex.compactIntrinsic.faces x).1 (Sum.inl v) =
+              C.mixedOldComplex.compactIntrinsic.faces x).val (Sum.inl v) =
               (pushGeometricRealization
                 (MixedLocalFanCertificate.oldCompactToCommon M C)
-                C.mixedOldComplex.compactIntrinsic.faces x).1
+                C.mixedOldComplex.compactIntrinsic.faces x).val
                   (MixedLocalFanCertificate.oldCompactToCommon M C vc) := by
             rw [hcompact]
-          _ = x.1 vc := pushGeometricRealization_apply_embedding
+          _ = x.val vc := pushGeometricRealization_apply_embedding
             (MixedLocalFanCertificate.oldCompactToCommon M C)
             C.mixedOldComplex.compactIntrinsic.faces x vc
           _ = 0 := by
-            change x.1 v.1 = 0
+            change x.val v.val = 0
             rw [hxVal, extendFaceCoordinates_of_notMem _ _ hvNot]
           _ = (pushGeometricRealization M.targetToCommon
-              M.localComplex.faces z).1 (Sum.inl v) := by
+              M.localComplex.faces z).val (Sum.inl v) := by
             symm
             apply pushGeometricRealization_apply_of_notMem_range
             rintro ⟨a, ha⟩
@@ -1896,9 +1896,9 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
     | inr a =>
         have htarget :
             (pushGeometricRealization M.targetToCommon
-                M.localComplex.faces z).1 (Sum.inr a) = z.1 a := by
+                M.localComplex.faces z).val (Sum.inr a) = z.val a := by
           change (pushGeometricRealization M.targetToCommon
-            M.localComplex.faces z).1 (M.targetToCommon a) = z.1 a
+            M.localComplex.faces z).val (M.targetToCommon a) = z.val a
           exact pushGeometricRealization_apply_embedding
             M.targetToCommon M.localComplex.faces z a
         refine Eq.trans ?_ htarget.symm
@@ -1913,13 +1913,13 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
           calc
             (pushGeometricRealization
                 (MixedLocalFanCertificate.oldCompactToCommon M C)
-                C.mixedOldComplex.compactIntrinsic.faces x).1 (Sum.inr a) =
+                C.mixedOldComplex.compactIntrinsic.faces x).val (Sum.inr a) =
                 (pushGeometricRealization
                   (MixedLocalFanCertificate.oldCompactToCommon M C)
-                  C.mixedOldComplex.compactIntrinsic.faces x).1
+                  C.mixedOldComplex.compactIntrinsic.faces x).val
                     (MixedLocalFanCertificate.oldCompactToCommon M C vc) := by
               rw [hcommon]
-            _ = x.1 vc := pushGeometricRealization_apply_embedding
+            _ = x.val vc := pushGeometricRealization_apply_embedding
               (MixedLocalFanCertificate.oldCompactToCommon M C)
               C.mixedOldComplex.compactIntrinsic.faces x vc
             _ = extendFaceCoordinates (M.mixedUsedFaceVertices (Sum.inl tf)) x₂
@@ -1931,10 +1931,10 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
               M.mixedUsedExtended_apply (Sum.inl tf) x₂ (M.localUsedOldEmbedding u)
             _ = extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl tf)) x₁
                 (M.localOldVertexEmbedding u) := by rw [hx₂]
-            _ = extendFaceCoordinates tf.1 x₀ u.1 := by
+            _ = extendFaceCoordinates tf.val x₀ u.val := by
               rw [M.localMixedExtended_apply, hx₁]
-            _ = z.1 a := congrFun hExt₀ a
-        · have haZero : z.1 a = 0 := by
+            _ = z.val a := congrFun hExt₀ a
+        · have haZero : z.val a = 0 := by
             apply hzt a
             intro hat
             exact haUsed ⟨t, ht, hat⟩
@@ -1947,15 +1947,15 @@ private theorem MixedLocalFanCertificate.exists_oldPoint_of_local
             have hvOld : M.oldToCommon vOld = Sum.inr a := hv
             obtain ⟨u, huv⟩ :=
               M.exists_local_of_oldToCommon_eq_target vOld a hvOld
-            have hraw : (Sum.inr u.1 : M.CommonVertex) = Sum.inr a := by
+            have hraw : (Sum.inr u.val : M.CommonVertex) = Sum.inr a := by
               calc
-                (Sum.inr u.1 : M.CommonVertex) =
+                (Sum.inr u.val : M.CommonVertex) =
                     M.oldToCommon (M.localUsedOldEmbedding u) :=
                   (M.oldToCommon_local u).symm
                 _ = M.oldToCommon vOld := congrArg M.oldToCommon huv
                 _ = Sum.inr a := hvOld
-            have hua : u.1 = a := Sum.inr_injective hraw
-            exact haUsed (hua ▸ u.2)
+            have hua : u.val = a := Sum.inr_injective hraw
+            exact haUsed (hua ▸ u.property)
           exact pushGeometricRealization_apply_of_notMem_range
             (MixedLocalFanCertificate.oldCompactToCommon M C)
             C.mixedOldComplex.compactIntrinsic.faces x hnot
@@ -1966,31 +1966,31 @@ private theorem MixedLocalFanCertificate.fanCenter_not_local
     ¬ ∃ u : M.localComplex.UsedVertex,
       M.localOldVertexEmbedding u =
         M.fanOldVertexEmbedding
-          (M.marking.fanVertexEmbedding f.1 (M.marking.fanCenterVertex f.1)) := by
+          (M.marking.fanVertexEmbedding f.val (M.marking.fanCenterVertex f.val)) := by
   rintro ⟨u, hu⟩
-  obtain ⟨t, ht, hut⟩ := u.2
+  obtain ⟨t, ht, hut⟩ := u.property
   let tf : M.localComplex.Face := ⟨t, ht⟩
-  let uv : {v // v ∈ tf.1} := ⟨u.1, hut⟩
-  have hlocal : M.localVertexPoint u ∈ M.ambient.faceCarrier (C.parentFace tf).1 := by
+  let uv : {v // v ∈ tf.val} := ⟨u.val, hut⟩
+  have hlocal : M.localVertexPoint u ∈ M.ambient.faceCarrier (C.parentFace tf).val := by
     have huv :
-        (⟨uv.1, ⟨tf.1, tf.2, uv.2⟩⟩ : M.localComplex.UsedVertex) = u :=
+        (⟨uv.val, ⟨tf.val, tf.property, uv.property⟩⟩ : M.localComplex.UsedVertex) = u :=
       Subtype.ext rfl
     simpa only [huv] using C.localVertexPoint_mem_parent tf uv
-  have hcenterEq : M.localVertexPoint u = M.ambient.faceCenter f.1.1 :=
-    congrArg (fun z : M.OldVertex ↦ z.1) hu
+  have hcenterEq : M.localVertexPoint u = M.ambient.faceCenter f.val.1 :=
+    congrArg (fun z : M.OldVertex ↦ z.val) hu
   have hcenterMem :
-      M.ambient.faceCenter f.1.1 ∈ M.ambient.faceCarrier (C.parentFace tf).1 := by
+      M.ambient.faceCenter f.val.1 ∈ M.ambient.faceCarrier (C.parentFace tf).val := by
     rw [← hcenterEq]
     exact hlocal
-  let xc : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.1} :=
-    stdSimplex.vertex (M.marking.fanCenterVertex f.1)
+  let xc : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.val} :=
+    stdSimplex.vertex (M.marking.fanCenterVertex f.val)
   have hxcCarrier :
-      M.marking.fanFaceMap f.1 xc ∈ M.ambient.faceCarrier (C.parentFace tf).1 := by
-    rw [M.marking.fanFaceMap_vertex f.1 (M.marking.fanCenterVertex f.1)]
+      M.marking.fanFaceMap f.val xc ∈ M.ambient.faceCarrier (C.parentFace tf).val := by
+    rw [M.marking.fanFaceMap_vertex f.val (M.marking.fanCenterVertex f.val)]
     exact hcenterMem
   have hzero := M.marking.fanCenterWeight_eq_zero_of_mem_faceCarrier_of_parent_ne
-    f.1 (C.parentFace tf) (C.outside_parent_ne f tf) xc hxcCarrier
-  have hone : xc (M.marking.fanCenterVertex f.1) = 1 := by
+    f.val (C.parentFace tf) (C.outside_parent_ne f tf) xc hxcCarrier
+  have hone : xc (M.marking.fanCenterVertex f.val) = 1 := by
     simp [xc, stdSimplex.vertex]
   rw [hone] at hzero
   exact one_ne_zero hzero
@@ -2002,21 +2002,21 @@ private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_baseEdge_of_common
     (f : M.OutsideFanFace)
     (xb : C.mixedOldComplex.compactIntrinsic.realization)
     (yb : GeometricRealization M.localComplex.Vertex targetFaces)
-    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.1 v = 0)
+    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.val v = 0)
     (hcoords :
       (pushGeometricRealization
           (MixedLocalFanCertificate.oldCompactToCommon M C)
-          C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-        (pushGeometricRealization M.targetToCommon targetFaces yb).1) :
+          C.mixedOldComplex.compactIntrinsic.faces xb).val =
+        (pushGeometricRealization M.targetToCommon targetFaces yb).val) :
     C.mixedOldComplex.compactEval xb ∈ M.ambient.faceCarrier
-      (M.ambient.faceEdge f.1.1 f.1.2.1).1 := by
+      (M.ambient.faceEdge f.val.1 f.val.2.1).val := by
   classical
   let : Fintype M.UsedOldVertex :=
     C.mixedOldComplex.compactIntrinsic.vertexFintype
-  let fc := M.marking.fanCenterVertex f.1
-  let gc : M.marking.FanVertex := M.marking.fanVertexEmbedding f.1 fc
-  have hgc : gc ∈ M.marking.globalFanFaceVertices f.1 :=
-    fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.1 fc
+  let fc := M.marking.fanCenterVertex f.val
+  let gc : M.marking.FanVertex := M.marking.fanVertexEmbedding f.val fc
+  have hgc : gc ∈ M.marking.globalFanFaceVertices f.val :=
+    fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.val fc
   have hoc :
       M.fanOldVertexEmbedding gc ∈ M.mixedOldFaceVertices (Sum.inr f) := by
     exact mem_finset_map M.fanOldVertexEmbedding _ hgc
@@ -2031,7 +2031,7 @@ private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_baseEdge_of_common
     rintro ⟨u, hu⟩
     apply MixedLocalFanCertificate.fanCenter_not_local M C f
     refine ⟨u, ?_⟩
-    exact congrArg (fun z : M.UsedOldVertex ↦ z.1) hu
+    exact congrArg (fun z : M.UsedOldVertex ↦ z.val) hu
   have hucCommon : M.oldToCommon uc = Sum.inl ⟨uc, hnotLocal⟩ := by
     change oldToAmalgamatedFun M.localUsedOldEmbedding M.localUsedVertexEmbedding uc =
       Sum.inl ⟨uc, hnotLocal⟩
@@ -2047,53 +2047,53 @@ private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_baseEdge_of_common
     rw [(MixedLocalFanCertificate.compactVertexEquiv M C).apply_symm_apply]
     exact hucCommon
   have htargetZero :
-      (pushGeometricRealization M.targetToCommon targetFaces yb).1
+      (pushGeometricRealization M.targetToCommon targetFaces yb).val
           (Sum.inl ⟨uc, hnotLocal⟩) = 0 := by
     apply pushGeometricRealization_apply_of_notMem_range
     rintro ⟨a, ha⟩
     have hcontra :
         (Sum.inr a : M.CommonVertex) = Sum.inl ⟨uc, hnotLocal⟩ := ha
     simp at hcontra
-  have hxbCenter : xb.1 vc = 0 := by
+  have hxbCenter : xb.val vc = 0 := by
     calc
-      xb.1 vc =
+      xb.val vc =
           (pushGeometricRealization
             (MixedLocalFanCertificate.oldCompactToCommon M C)
-            C.mixedOldComplex.compactIntrinsic.faces xb).1
+            C.mixedOldComplex.compactIntrinsic.faces xb).val
               (MixedLocalFanCertificate.oldCompactToCommon M C vc) :=
         (pushGeometricRealization_apply_embedding
           (MixedLocalFanCertificate.oldCompactToCommon M C)
           C.mixedOldComplex.compactIntrinsic.faces xb vc).symm
       _ = (pushGeometricRealization
             (MixedLocalFanCertificate.oldCompactToCommon M C)
-            C.mixedOldComplex.compactIntrinsic.faces xb).1
+            C.mixedOldComplex.compactIntrinsic.faces xb).val
               (Sum.inl ⟨uc, hnotLocal⟩) := by rw [hvcCommon]
-      _ = (pushGeometricRealization M.targetToCommon targetFaces yb).1
+      _ = (pushGeometricRealization M.targetToCommon targetFaces yb).val
               (Sum.inl ⟨uc, hnotLocal⟩) :=
         congrFun hcoords (Sum.inl ⟨uc, hnotLocal⟩)
       _ = 0 := htargetZero
   let x₂ : stdSimplex ℝ {v // v ∈ M.mixedUsedFaceVertices (Sum.inr f)} :=
     C.mixedOldComplex.restrictToFace
-      (M.mixedUsedFaceVertices (Sum.inr f)) ⟨xb.1, xb.2.1⟩ hxb
+      (M.mixedUsedFaceVertices (Sum.inr f)) ⟨xb.val, xb.property.1⟩ hxb
   let x₁ : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)} :=
     relabelUnivSimplex (M.mixedFaceUsedEmbedding (Sum.inr f)) x₂
-  let xG : stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.1} :=
+  let xG : stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.val} :=
     relabelFaceSimplex M.fanOldVertexEmbedding
-      (M.marking.globalFanFaceVertices f.1) x₁
-  let x₀ : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.1} :=
-    M.marking.fanRelabelSimplex f.1 xG
+      (M.marking.globalFanFaceVertices f.val) x₁
+  let x₀ : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.val} :=
+    M.marking.fanRelabelSimplex f.val xG
   have hcenter : x₀ fc = 0 := by
     have hweight : x₀ fc = x₂ wc := by
       simpa only [x₀, xG, x₁, wc, uc, oc, gc,
         MixedLocalFanData.mixedOldFaceVertices,
         MixedLocalFanData.mixedUsedFaceVertices] using
-        fanRelabel_relabelFace_relabelUniv_apply M.marking f.1
+        fanRelabel_relabelFace_relabelUniv_apply M.marking f.val
           M.fanOldVertexEmbedding (M.mixedFaceUsedEmbedding (Sum.inr f)) x₂ fc
     exact hweight.trans hxbCenter
   rw [C.mixedOldComplex.compactEval_eq_faceMap (Sum.inr f) xb hxb]
-  change M.marking.fanFaceMap f.1 x₀ ∈
-    M.ambient.faceCarrier (M.ambient.faceEdge f.1.1 f.1.2.1).1
-  exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.1 x₀ hcenter
+  change M.marking.fanFaceMap f.val x₀ ∈
+    M.ambient.faceCarrier (M.ambient.faceEdge f.val.1 f.val.2.1).val
+  exact M.marking.fanFaceMap_mem_baseEdge_of_center_eq_zero f.val x₀ hcenter
 
 private theorem MixedLocalFanCertificate.positive_usedOld_isLocal_of_common
     (M : MixedLocalFanData) (C : MixedLocalFanCertificate M)
@@ -2103,18 +2103,18 @@ private theorem MixedLocalFanCertificate.positive_usedOld_isLocal_of_common
     (yb : GeometricRealization M.localComplex.Vertex targetFaces)
     (hcoords :
       (pushGeometricRealization C.oldCompactToCommon
-          C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-        (pushGeometricRealization M.targetToCommon targetFaces yb).1)
+          C.mixedOldComplex.compactIntrinsic.faces xb).val =
+        (pushGeometricRealization M.targetToCommon targetFaces yb).val)
     (v : M.UsedOldVertex)
-    (hv : 0 < xb.1 (C.compactVertexEquiv.symm v)) :
+    (hv : 0 < xb.val (C.compactVertexEquiv.symm v)) :
     ∃ u : M.localComplex.UsedVertex, M.localUsedOldEmbedding u = v := by
   classical
   apply exists_local_of_positive_of_amalgamated_coordinates
     M.localUsedOldEmbedding M.localUsedVertexEmbedding
-    (fun w ↦ xb.1 (C.compactVertexEquiv.symm w))
+    (fun w ↦ xb.val (C.compactVertexEquiv.symm w))
     (pushGeometricRealization C.oldCompactToCommon
-      C.mixedOldComplex.compactIntrinsic.faces xb).1
-    (pushGeometricRealization M.targetToCommon targetFaces yb).1
+      C.mixedOldComplex.compactIntrinsic.faces xb).val
+    (pushGeometricRealization M.targetToCommon targetFaces yb).val
   · intro w
     rw [← pushGeometricRealization_apply_embedding
       C.oldCompactToCommon C.mixedOldComplex.compactIntrinsic.faces
@@ -2135,11 +2135,11 @@ private structure MixedFanSelectionData (M : MixedLocalFanData) where
     M.localVertexPoint u ∈ selectedSet
   baseEdge_mem_selected :
     ∀ (f : M.OutsideFanFace) (p : M.ambient.realization),
-      p ∈ M.ambient.faceCarrier (M.ambient.faceEdge f.1.1 f.1.2.1).1 →
+      p ∈ M.ambient.faceCarrier (M.ambient.faceEdge f.val.1 f.val.2.1).val →
       (∃ u : M.localComplex.UsedVertex,
-        M.localVertexPoint u = (M.marking.fanFirstVertex f.1).1) →
+        M.localVertexPoint u = (M.marking.fanFirstVertex f.val).val) →
       (∃ u : M.localComplex.UsedVertex,
-        M.localVertexPoint u = (M.marking.fanSecondVertex f.1).1) →
+        M.localVertexPoint u = (M.marking.fanSecondVertex f.val).val) →
       p ∈ selectedSet
 
 private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_selected_of_common
@@ -2150,42 +2150,42 @@ private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_selected_of_common
     (f : M.OutsideFanFace)
     (xb : C.mixedOldComplex.compactIntrinsic.realization)
     (yb : GeometricRealization M.localComplex.Vertex targetFaces)
-    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.1 v = 0)
+    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.val v = 0)
     (hcoords :
       (pushGeometricRealization C.oldCompactToCommon
-          C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-        (pushGeometricRealization M.targetToCommon targetFaces yb).1) :
+          C.mixedOldComplex.compactIntrinsic.faces xb).val =
+        (pushGeometricRealization M.targetToCommon targetFaces yb).val) :
     C.mixedOldComplex.compactEval xb ∈ D.selectedSet := by
   classical
   let : Fintype M.UsedOldVertex :=
     C.mixedOldComplex.compactIntrinsic.vertexFintype
   let x₂ : stdSimplex ℝ {v // v ∈ M.mixedUsedFaceVertices (Sum.inr f)} :=
     C.mixedOldComplex.restrictToFace
-      (M.mixedUsedFaceVertices (Sum.inr f)) ⟨xb.1, xb.2.1⟩ hxb
+      (M.mixedUsedFaceVertices (Sum.inr f)) ⟨xb.val, xb.property.1⟩ hxb
   let x₁ : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)} :=
     relabelUnivSimplex (M.mixedFaceUsedEmbedding (Sum.inr f)) x₂
-  let xG : stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.1} :=
+  let xG : stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.val} :=
     relabelFaceSimplex M.fanOldVertexEmbedding
-      (M.marking.globalFanFaceVertices f.1) x₁
-  let x₀ : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.1} :=
-    M.marking.fanRelabelSimplex f.1 xG
+      (M.marking.globalFanFaceVertices f.val) x₁
+  let x₀ : stdSimplex ℝ {p // p ∈ M.marking.fanFaceVertices f.val} :=
+    M.marking.fanRelabelSimplex f.val xG
   have hmap :
-      C.mixedOldComplex.compactEval xb = M.marking.fanFaceMap f.1 x₀ := by
+      C.mixedOldComplex.compactEval xb = M.marking.fanFaceMap f.val x₀ := by
     rw [C.mixedOldComplex.compactEval_eq_faceMap (Sum.inr f) xb hxb]
     rfl
   have hbase :=
     MixedLocalFanCertificate.fanFace_oldPoint_mem_baseEdge_of_common
       M C targetFaces f xb yb hxb hcoords
-  have hcenter : x₀ (M.marking.fanCenterVertex f.1) = 0 := by
+  have hcenter : x₀ (M.marking.fanCenterVertex f.val) = 0 := by
     apply M.marking.fanCenterWeight_eq_zero_of_mem_baseEdge
     rwa [← hmap]
   have hpositiveLocal
-      (p : {p // p ∈ M.marking.fanFaceVertices f.1})
+      (p : {p // p ∈ M.marking.fanFaceVertices f.val})
       (hp : 0 < x₀ p) :
-      ∃ u : M.localComplex.UsedVertex, M.localVertexPoint u = p.1 := by
-    let gp : M.marking.FanVertex := M.marking.fanVertexEmbedding f.1 p
-    have hgp : gp ∈ M.marking.globalFanFaceVertices f.1 :=
-      fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.1 p
+      ∃ u : M.localComplex.UsedVertex, M.localVertexPoint u = p.val := by
+    let gp : M.marking.FanVertex := M.marking.fanVertexEmbedding f.val p
+    have hgp : gp ∈ M.marking.globalFanFaceVertices f.val :=
+      fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.val p
     have hop :
         M.fanOldVertexEmbedding gp ∈ M.mixedOldFaceVertices (Sum.inr f) := by
       exact mem_finset_map M.fanOldVertexEmbedding _ hgp
@@ -2197,48 +2197,48 @@ private theorem MixedLocalFanCertificate.fanFace_oldPoint_mem_selected_of_common
     let wv : {v // v ∈ M.mixedUsedFaceVertices (Sum.inr f)} := ⟨uv, huv⟩
     let cv : C.mixedOldComplex.compactIntrinsic.Vertex :=
       C.compactVertexEquiv.symm uv
-    have hweight : x₀ p = xb.1 cv := by
+    have hweight : x₀ p = xb.val cv := by
       change x₀ p = x₂ wv
       simpa only [x₀, xG, x₁, wv, uv, op, gp,
         MixedLocalFanData.mixedOldFaceVertices,
         MixedLocalFanData.mixedUsedFaceVertices] using
-        fanRelabel_relabelFace_relabelUniv_apply M.marking f.1
+        fanRelabel_relabelFace_relabelUniv_apply M.marking f.val
           M.fanOldVertexEmbedding (M.mixedFaceUsedEmbedding (Sum.inr f)) x₂ p
-    have hcv : 0 < xb.1 cv := by rw [← hweight]; exact hp
+    have hcv : 0 < xb.val cv := by rw [← hweight]; exact hp
     obtain ⟨u, hu⟩ :=
       MixedLocalFanCertificate.positive_usedOld_isLocal_of_common
         M C targetFaces xb yb hcoords uv hcv
     refine ⟨u, ?_⟩
     have huOld :
         M.localOldVertexEmbedding u = M.fanOldVertexEmbedding gp :=
-      congrArg (fun z : M.UsedOldVertex ↦ z.1) hu
-    exact congrArg (fun z : M.OldVertex ↦ z.1) huOld
+      congrArg (fun z : M.UsedOldVertex ↦ z.val) hu
+    exact congrArg (fun z : M.OldVertex ↦ z.val) huOld
   have endpointSelected
-      (p : {p // p ∈ M.marking.fanFaceVertices f.1})
-      (hpoint : (M.marking.fanFaceMap f.1 x₀).1 = p.1.1)
+      (p : {p // p ∈ M.marking.fanFaceVertices f.val})
+      (hpoint : (M.marking.fanFaceMap f.val x₀).val = p.val.val)
       (hcoordinates :
-        extendFaceCoordinates (M.marking.fanFaceVertices f.1) x₀ =
-          Pi.single p.1 1) :
+        extendFaceCoordinates (M.marking.fanFaceVertices f.val) x₀ =
+          Pi.single p.val 1) :
       C.mixedOldComplex.compactEval xb ∈ D.selectedSet := by
     have hpOne := simplex_apply_eq_one_of_extend_eq_single
-      (M.marking.fanFaceVertices f.1) x₀ p hcoordinates
+      (M.marking.fanFaceVertices f.val) x₀ p hcoordinates
     obtain ⟨u, hu⟩ := hpositiveLocal p (by rw [hpOne]; norm_num)
-    have heq : C.mixedOldComplex.compactEval xb = p.1 := by
+    have heq : C.mixedOldComplex.compactEval xb = p.val := by
       apply Subtype.ext
       rw [hmap]
       exact hpoint
     rw [heq, ← hu]
     exact D.localVertex_mem_selected u
   by_cases hpos :
-      0 < x₀ (M.marking.fanFirstVertex f.1) ∧
-        0 < x₀ (M.marking.fanSecondVertex f.1)
+      0 < x₀ (M.marking.fanFirstVertex f.val) ∧
+        0 < x₀ (M.marking.fanSecondVertex f.val)
   · exact D.baseEdge_mem_selected f _ hbase
-      (hpositiveLocal (M.marking.fanFirstVertex f.1) hpos.1)
-      (hpositiveLocal (M.marking.fanSecondVertex f.1) hpos.2)
+      (hpositiveLocal (M.marking.fanFirstVertex f.val) hpos.1)
+      (hpositiveLocal (M.marking.fanSecondVertex f.val) hpos.2)
   · rcases M.marking.fanEndpointData_of_center_eq_zero_of_not_base_weights_pos
-        f.1 x₀ hcenter hpos with hfirst | hsecond
-    · exact endpointSelected (M.marking.fanFirstVertex f.1) hfirst.1 hfirst.2
-    · exact endpointSelected (M.marking.fanSecondVertex f.1) hsecond.1 hsecond.2
+        f.val x₀ hcenter hpos with hfirst | hsecond
+    · exact endpointSelected (M.marking.fanFirstVertex f.val) hfirst.1 hfirst.2
+    · exact endpointSelected (M.marking.fanSecondVertex f.val) hsecond.1 hsecond.2
 
 
 private theorem MixedLocalFanCertificate.localFace_relabel_agree
@@ -2261,27 +2261,27 @@ private theorem MixedLocalFanCertificate.localFace_relabel_agree
         (z : M.localComplex.realization),
         C.mixedOldComplex.compactEval xb = localMap z →
         (pushGeometricRealization C.oldCompactToCommon
-              C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-          (pushGeometricRealization M.targetToCommon targetFaces yb).1 →
+              C.mixedOldComplex.compactIntrinsic.faces xb).val =
+          (pushGeometricRealization M.targetToCommon targetFaces yb).val →
         eOld xb = eTarget yb)
     (tf : M.localComplex.Face)
     (xb : C.mixedOldComplex.compactIntrinsic.realization)
     (yb : GeometricRealization M.localComplex.Vertex targetFaces)
-    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), xb.1 v = 0)
+    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), xb.val v = 0)
     (hcoords :
       (pushGeometricRealization C.oldCompactToCommon
-          C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-        (pushGeometricRealization M.targetToCommon targetFaces yb).1) :
+          C.mixedOldComplex.compactIntrinsic.faces xb).val =
+        (pushGeometricRealization M.targetToCommon targetFaces yb).val) :
     eOld xb = eTarget yb := by
   classical
   let : Fintype M.UsedOldVertex :=
     C.mixedOldComplex.compactIntrinsic.vertexFintype
   let x₂ : stdSimplex ℝ {v // v ∈ M.mixedUsedFaceVertices (Sum.inl tf)} :=
     C.mixedOldComplex.restrictToFace
-      (M.mixedUsedFaceVertices (Sum.inl tf)) ⟨xb.1, xb.2.1⟩ hxb
+      (M.mixedUsedFaceVertices (Sum.inl tf)) ⟨xb.val, xb.property.1⟩ hxb
   let x₁ : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl tf)} :=
     relabelUnivSimplex (M.mixedFaceUsedEmbedding (Sum.inl tf)) x₂
-  let x₀ : stdSimplex ℝ {v // v ∈ tf.1} :=
+  let x₀ : stdSimplex ℝ {v // v ∈ tf.val} :=
     relabelUnivSimplex (M.localFaceOldVertexEmbedding tf) x₁
   let z : M.localComplex.realization := M.localComplex.faceStandardMap tf x₀
   apply agree_of_local xb yb z
@@ -2303,17 +2303,17 @@ private theorem MixedLocalFanCertificate.fanFace_relabel_agree
         (z : M.localComplex.realization),
         C.mixedOldComplex.compactEval xb = localMap z →
         (pushGeometricRealization C.oldCompactToCommon
-              C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-          (pushGeometricRealization M.targetToCommon targetFaces yb).1 →
+              C.mixedOldComplex.compactIntrinsic.faces xb).val =
+          (pushGeometricRealization M.targetToCommon targetFaces yb).val →
         eOld xb = eTarget yb)
     (f : M.OutsideFanFace)
     (xb : C.mixedOldComplex.compactIntrinsic.realization)
     (yb : GeometricRealization M.localComplex.Vertex targetFaces)
-    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.1 v = 0)
+    (hxb : ∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.val v = 0)
     (hcoords :
       (pushGeometricRealization C.oldCompactToCommon
-          C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-        (pushGeometricRealization M.targetToCommon targetFaces yb).1) :
+          C.mixedOldComplex.compactIntrinsic.faces xb).val =
+        (pushGeometricRealization M.targetToCommon targetFaces yb).val) :
     eOld xb = eTarget yb := by
   have hselected :=
     MixedLocalFanCertificate.fanFace_oldPoint_mem_selected_of_common
@@ -2331,26 +2331,26 @@ private theorem MixedLocalFanCertificate.common_relabel_agree_small
       ∀ (tf : M.localComplex.Face)
         (xb : C.mixedOldComplex.compactIntrinsic.realization)
         (yb : GeometricRealization M.localComplex.Vertex targetFaces),
-        (∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), xb.1 v = 0) →
+        (∀ v ∉ M.mixedUsedFaceVertices (Sum.inl tf), xb.val v = 0) →
         (pushGeometricRealization C.oldCompactToCommon
-              C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-          (pushGeometricRealization M.targetToCommon targetFaces yb).1 →
+              C.mixedOldComplex.compactIntrinsic.faces xb).val =
+          (pushGeometricRealization M.targetToCommon targetFaces yb).val →
         eOld xb = eTarget yb)
     (fan_agree :
       ∀ (f : M.OutsideFanFace)
         (xb : C.mixedOldComplex.compactIntrinsic.realization)
         (yb : GeometricRealization M.localComplex.Vertex targetFaces),
-        (∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.1 v = 0) →
+        (∀ v ∉ M.mixedUsedFaceVertices (Sum.inr f), xb.val v = 0) →
         (pushGeometricRealization C.oldCompactToCommon
-              C.mixedOldComplex.compactIntrinsic.faces xb).1 =
-          (pushGeometricRealization M.targetToCommon targetFaces yb).1 →
+              C.mixedOldComplex.compactIntrinsic.faces xb).val =
+          (pushGeometricRealization M.targetToCommon targetFaces yb).val →
         eOld xb = eTarget yb) :
     ∀ (x : GeometricRealization M.CommonVertex
         (relabelFaceFamily C.oldCompactToCommon
           C.mixedOldComplex.compactIntrinsic.faces))
       (y : GeometricRealization M.CommonVertex
         (relabelFaceFamily M.targetToCommon targetFaces)),
-      x.1 = y.1 →
+      x.val = y.val →
         (eOld ∘ (relabelGeometricRealizationHomeomorph C.oldCompactToCommon
           C.mixedOldComplex.compactIntrinsic.faces).symm) x =
         (eTarget ∘ (relabelGeometricRealizationHomeomorph M.targetToCommon
@@ -2486,8 +2486,8 @@ private theorem exists_baseTriangle_of_alignedRelativeOldTriangle
       (alignedRelativeExtraLines A C hC N anchorLines)).Triangle) :
     ∃ u : (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).Triangle,
       (A.tileFacesMeetingRelativeOldMesh C hC N
-          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1 ⊆
-        (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.1 := by
+          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val ⊆
+        (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.val := by
   classical
   let n := A.commonLevel (A.tilesMeeting C hC)
   let baseOldMesh := A.tileFacesMeetingRelativeOldMesh C hC N anchorLines
@@ -2497,10 +2497,10 @@ private theorem exists_baseTriangle_of_alignedRelativeOldTriangle
   let localOldMesh := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   let R := PolygonalFamily.relativeSynchronizedArrangement
     (A.tileFacePolygonMeeting C hC) N lines
-  have htR : t.1 ∈ R.triangles :=
+  have htR : t.val ∈ R.triangles :=
     (PolygonalFamily.selectedRelativeSynchronizedMesh_triangle_mem
-      (A.tileFacePolygonMeeting C hC) N lines (fun _ ↦ True)).mp t.2 |>.1
-  let tR : R.Triangle := ⟨t.1, htR⟩
+      (A.tileFacePolygonMeeting C hC) N lines (fun _ ↦ True)).mp t.property |>.1
+  let tR : R.Triangle := ⟨t.val, htR⟩
   have hBaseLines : ∀ a ∈ baseOldMesh.coordinateLines,
       a ∈ N.coordinateLines ++ lines := by
     intro a ha
@@ -2510,7 +2510,7 @@ private theorem exists_baseTriangle_of_alignedRelativeOldTriangle
     change a ∈ anchorLines ++ baseOldMesh.coordinateLines ++ alignmentLines
     exact List.mem_append_left _ (List.mem_append_right _ ha)
   have hhit :
-      (interior (R.triangleCarrier tR.1) ∩
+      (interior (R.triangleCarrier tR.val) ∩
         baseOldMesh.toPlaneComplex.support).Nonempty := by
     obtain ⟨p, hp⟩ := R.interior_triangleCarrier_nonempty tR
     refine ⟨p, hp, ?_⟩
@@ -2518,7 +2518,7 @@ private theorem exists_baseTriangle_of_alignedRelativeOldTriangle
       ← A.tileFacesMeetingRelativeOldMesh_support C hC N extraLines]
     rw [localOldMesh.toPlaneComplex_support]
     exact Set.mem_iUnion.mpr
-      ⟨t.1, Set.mem_iUnion.mpr ⟨t.2, interior_subset hp⟩⟩
+      ⟨t.val, Set.mem_iUnion.mpr ⟨t.property, interior_subset hp⟩⟩
   obtain ⟨u, hu⟩ :=
     (PolygonalFamily.arrangementMesh (A.tileFacePolygonMeeting C hC)
       ).exists_target_triangle_of_refineByLines_of_interior_inter_support
@@ -2539,28 +2539,28 @@ private theorem alignedRelativeOldTriangle_source_mem_levelFace
       s ∈ A.levelFaces (A.tilesMeeting C hC)})
     (p : Plane)
     (hp : p ∈ interior ((A.tileFacesMeetingRelativeOldMesh C hC N
-      (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1))
+      (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val))
     (htu : (A.tileFacesMeetingRelativeOldMesh C hC N
-        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1 ⊆
-      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.1)
-    (hparent : levelFaceParent K s.1 =
+        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val ⊆
+      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.val)
+    (hparent : levelFaceParent K s.val =
       A.relativeOldTriangleParent C hC N anchorLines u)
     (hmono : ∀ k : Fin 3,
       (A.tileFacesMeetingRelativeOldMesh C hC N
         (alignedRelativeExtraLines A C hC N anchorLines)).IsMonochromatic
-        ((levelFaceParentCoord K s.1 k).comp
+        ((levelFaceParentCoord K s.val k).comp
           (A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u)))
     (hcoordAtP : ∀ k : Fin 3, 0 <
-      ((levelFaceParentCoord K s.1 k).comp
+      ((levelFaceParentCoord K s.val k).comp
         (A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u)) p) :
     ∀ (r : Plane)
       (hr : r ∈ (A.tileFacesMeetingRelativeOldMesh C hC N
-        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1),
+        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val),
       A.tileFacesMeetingRelativeSourceEmbed C hC N
           (alignedRelativeExtraLines A C hC N anchorLines)
           (A.relativeOldTrianglePoint C hC N
             (alignedRelativeExtraLines A C hC N anchorLines) t ⟨r, hr⟩) ∈
-        K.levelFaceCarrier s.1 := by
+        K.levelFaceCarrier s.val := by
   classical
   let n := A.commonLevel (A.tilesMeeting C hC)
   let Rlevel := K.safeSubdivision n
@@ -2570,9 +2570,9 @@ private theorem alignedRelativeOldTriangle_source_mem_levelFace
   let source₁ := A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
   let F := A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u
   intro r hr
-  let a : Fin 3 → (Plane →ᵃ[ℝ] ℝ) := fun k ↦ (levelFaceParentCoord K s.1 k).comp F
+  let a : Fin 3 → (Plane →ᵃ[ℝ] ℝ) := fun k ↦ (levelFaceParentCoord K s.val k).comp F
   have hrcoord (k : Fin 3) : 0 ≤ a k r := by
-    rcases hmono k t.1 t.2 with hpos | hneg
+    rcases hmono k t.val t.property with hpos | hneg
     · apply convexHull_min ?_ ((convex_Ici (0 : ℝ)).affine_preimage (a k)) hr
       rintro z ⟨v, hv, rfl⟩
       exact hpos v hv
@@ -2583,31 +2583,31 @@ private theorem alignedRelativeOldTriangle_source_mem_levelFace
         exact hneg v hv
       exact False.elim ((not_lt_of_ge hpNonpos) (hcoordAtP k))
   let b := affineBasisOfTriangle
-    (levelFaceParentPlaneAffine K s.1 ∘ standardTriangleVertex)
+    (levelFaceParentPlaneAffine K s.val ∘ standardTriangleVertex)
     (affineIndependent_comp_of_injOn_convexHull
       standardTriangleVertex standardTriangleVertex_affineIndependent
-      (levelFaceParentPlaneAffine K s.1) (by
+      (levelFaceParentPlaneAffine K s.val) (by
         rw [← standardTrianglePlaneComplex_support]
-        exact levelFaceParentPlaneAffine_injOn K s.1))
+        exact levelFaceParentPlaneAffine_injOn K s.val))
   have hFr : F r ∈ convexHull ℝ (Set.range b) := by
     rw [b.convexHull_eq_nonneg_coord]
     exact fun k ↦ hrcoord k
   have hb : (fun i ↦ b i) =
-      levelFaceParentPlaneAffine K s.1 ∘ standardTriangleVertex := by
+      levelFaceParentPlaneAffine K s.val ∘ standardTriangleVertex := by
     funext i
     rfl
   have hFr' : F r ∈ convexHull ℝ
-      (Set.range (levelFaceParentPlaneAffine K s.1 ∘ standardTriangleVertex)) := by
+      (Set.range (levelFaceParentPlaneAffine K s.val ∘ standardTriangleVertex)) := by
     rwa [← congrArg Set.range hb]
-  rw [Set.range_comp, ← (levelFaceParentPlaneAffine K s.1).image_convexHull,
+  rw [Set.range_comp, ← (levelFaceParentPlaneAffine K s.val).image_convexHull,
     ← standardTrianglePlaneComplex_support] at hFr'
   obtain ⟨z', hz', hz'eq⟩ := hFr'
   let z'Support : standardTrianglePlaneComplex.support := ⟨z', hz'⟩
-  let rLocal : {q : Plane // q ∈ localOldMesh.triangleCarrier t.1} := ⟨r, hr⟩
-  let rBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.1} := ⟨r, htu hr⟩
-  let q' : Rlevel.refined.ClosedFace s.1 :=
-    (Rlevel.refined.facePlaneHomeomorph s.1).symm z'Support
-  refine ⟨q'.1, q'.2, ?_⟩
+  let rLocal : {q : Plane // q ∈ localOldMesh.triangleCarrier t.val} := ⟨r, hr⟩
+  let rBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.val} := ⟨r, htu hr⟩
+  let q' : Rlevel.refined.ClosedFace s.val :=
+    (Rlevel.refined.facePlaneHomeomorph s.val).symm z'Support
+  refine ⟨q'.val, q'.property, ?_⟩
   have hsourceR :
       A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines
           (A.relativeOldTrianglePoint C hC N anchorLines u rBase) =
@@ -2616,38 +2616,38 @@ private theorem alignedRelativeOldTriangle_source_mem_levelFace
     rw [A.relativeOldTrianglePoint_coordinateEmbed C hC N anchorLines u rBase,
       A.relativeOldTrianglePoint_coordinateEmbed C hC N extraLines t rLocal]
   have hsourceRMem : source₁ (A.relativeOldTrianglePoint C hC N extraLines t rLocal) ∈
-      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).1 := by
+      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).val := by
     rw [← hsourceR]
     exact A.relativeOldTriangleParent_contains C hC N anchorLines u _
       (A.relativeOldTrianglePoint_supported C hC N anchorLines u rBase)
-  have hq'Parent : Rlevel.homeo q'.1 ∈
-      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).1 := by
+  have hq'Parent : Rlevel.homeo q'.val ∈
+      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).val := by
     rw [← hparent]
-    exact levelFaceParent_contains K s.1 q'.1 q'.2
+    exact levelFaceParent_contains K s.val q'.val q'.property
   have hclosed :
-      (⟨Rlevel.homeo q'.1, hq'Parent⟩ :
+      (⟨Rlevel.homeo q'.val, hq'Parent⟩ :
           K.ClosedFace (A.relativeOldTriangleParent C hC N anchorLines u)) =
         ⟨source₁ (A.relativeOldTrianglePoint C hC N extraLines t rLocal),
           hsourceRMem⟩ := by
     apply (K.facePlaneHomeomorph
       (A.relativeOldTriangleParent C hC N anchorLines u)).injective
     apply Subtype.ext
-    have hlevel := levelFaceParentPlaneAffine_eq K s.1 z'Support
+    have hlevel := levelFaceParentPlaneAffine_eq K s.val z'Support
     have hbase := A.relativeOldTriangleParentPlaneAffine_eq
       C hC N anchorLines u rBase
     rw [K.facePlaneHomeomorph_val_eq_forwardAffine] at hlevel hbase
     calc
       K.facePlaneForwardAffine (A.relativeOldTriangleParent C hC N anchorLines u)
-          (Rlevel.homeo q'.1).1 =
-          K.facePlaneForwardAffine (levelFaceParent K s.1) (Rlevel.homeo q'.1).1 := by
+          (Rlevel.homeo q'.val).val =
+          K.facePlaneForwardAffine (levelFaceParent K s.val) (Rlevel.homeo q'.val).val := by
         rw [hparent]
-      _ = levelFaceParentPlaneAffine K s.1 z' := hlevel.symm
+      _ = levelFaceParentPlaneAffine K s.val z' := hlevel.symm
       _ = F r := hz'eq
       _ = K.facePlaneForwardAffine (A.relativeOldTriangleParent C hC N anchorLines u)
           (A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines
-            (A.relativeOldTrianglePoint C hC N anchorLines u rBase)).1 := hbase
+            (A.relativeOldTrianglePoint C hC N anchorLines u rBase)).val := hbase
       _ = K.facePlaneForwardAffine (A.relativeOldTriangleParent C hC N anchorLines u)
-          (source₁ (A.relativeOldTrianglePoint C hC N extraLines t rLocal)).1 :=
+          (source₁ (A.relativeOldTrianglePoint C hC N extraLines t rLocal)).val :=
         congrArg (K.facePlaneForwardAffine
           (A.relativeOldTriangleParent C hC N anchorLines u))
           (congrArg Subtype.val hsourceR)
@@ -2665,27 +2665,27 @@ private theorem exists_alignedRelativeOldTriangle_parentWitness
       (s : {s : K.LevelFace (A.commonLevel (A.tilesMeeting C hC)) //
         s ∈ A.levelFaces (A.tilesMeeting C hC)})
       (htu : (A.tileFacesMeetingRelativeOldMesh C hC N
-          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1 ⊆
-        (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.1)
+          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val ⊆
+        (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.val)
       (p : {p : Plane // p ∈ interior
         ((A.tileFacesMeetingRelativeOldMesh C hC N
-          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1)})
-      (q : (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).refined.ClosedFace s.1),
+          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val)})
+      (q : (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).refined.ClosedFace s.val),
       A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines
           (A.relativeOldTrianglePoint C hC N anchorLines u
-            ⟨p.1, interior_subset (interior_mono htu p.2)⟩) =
+            ⟨p.val, interior_subset (interior_mono htu p.property)⟩) =
         A.tileFacesMeetingRelativeSourceEmbed C hC N
           (alignedRelativeExtraLines A C hC N anchorLines)
           (A.relativeOldTrianglePoint C hC N
             (alignedRelativeExtraLines A C hC N anchorLines) t
-            ⟨p.1, interior_subset p.2⟩) ∧
+            ⟨p.val, interior_subset p.property⟩) ∧
       A.tileFacesMeetingRelativeSourceEmbed C hC N
           (alignedRelativeExtraLines A C hC N anchorLines)
           (A.relativeOldTrianglePoint C hC N
             (alignedRelativeExtraLines A C hC N anchorLines) t
-            ⟨p.1, interior_subset p.2⟩) =
-        (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).homeo q.1 ∧
-      levelFaceParent K s.1 = A.relativeOldTriangleParent C hC N anchorLines u := by
+            ⟨p.val, interior_subset p.property⟩) =
+        (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).homeo q.val ∧
+      levelFaceParent K s.val = A.relativeOldTriangleParent C hC N anchorLines u := by
   classical
   let n := A.commonLevel (A.tilesMeeting C hC)
   let selectedLevelFaces := A.levelFaces (A.tilesMeeting C hC)
@@ -2695,15 +2695,15 @@ private theorem exists_alignedRelativeOldTriangle_parentWitness
   let source₁ := A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
   let localOldMesh := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   have hsource₁Range : Set.range source₁ =
-      ⋃ u : {u : K.LevelFace n // u ∈ selectedLevelFaces}, K.levelFaceCarrier u.1 :=
+      ⋃ u : {u : K.LevelFace n // u ∈ selectedLevelFaces}, K.levelFaceCarrier u.val :=
     A.range_tileFacesMeetingRelativeSourceEmbed_eq_levelFaces C hC N extraLines
   obtain ⟨u, htu⟩ :=
     exists_baseTriangle_of_alignedRelativeOldTriangle A C hC N anchorLines t
   obtain ⟨p, hp⟩ := localOldMesh.interior_triangleCarrier_nonempty t
-  have hpBase : p ∈ interior (baseOldMesh.triangleCarrier u.1) := interior_mono htu hp
-  let pLocal : {q : Plane // q ∈ localOldMesh.triangleCarrier t.1} :=
+  have hpBase : p ∈ interior (baseOldMesh.triangleCarrier u.val) := interior_mono htu hp
+  let pLocal : {q : Plane // q ∈ localOldMesh.triangleCarrier t.val} :=
     ⟨p, interior_subset hp⟩
-  let pBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.1} :=
+  let pBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.val} :=
     ⟨p, interior_subset hpBase⟩
   let xLocal := A.relativeOldTrianglePoint C hC N extraLines t pLocal
   let xBase := A.relativeOldTrianglePoint C hC N anchorLines u pBase
@@ -2713,40 +2713,40 @@ private theorem exists_alignedRelativeOldTriangle_parentWitness
     rw [A.relativeOldTrianglePoint_coordinateEmbed C hC N anchorLines u pBase,
       A.relativeOldTrianglePoint_coordinateEmbed C hC N extraLines t pLocal]
   have hxUnion : source₁ xLocal ∈
-      ⋃ s : {s : K.LevelFace n // s ∈ selectedLevelFaces}, K.levelFaceCarrier s.1 := by
+      ⋃ s : {s : K.LevelFace n // s ∈ selectedLevelFaces}, K.levelFaceCarrier s.val := by
     rw [← hsource₁Range]
     exact Set.mem_range_self xLocal
   obtain ⟨s, q, hqFace, hqSource⟩ := Set.mem_iUnion.mp hxUnion
   have hbaseMem : source₁ xLocal ∈
-      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).1 := by
+      K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).val := by
     rw [← hsourceEq]
     exact A.relativeOldTriangleParent_contains C hC N anchorLines u xBase
       (A.relativeOldTrianglePoint_supported C hC N anchorLines u pBase)
-  have hlevelMem : source₁ xLocal ∈ K.faceCarrier (levelFaceParent K s.1).1 := by
-    have h := levelFaceParent_contains K s.1 q hqFace
+  have hlevelMem : source₁ xLocal ∈ K.faceCarrier (levelFaceParent K s.val).val := by
+    have h := levelFaceParent_contains K s.val q hqFace
     rw [hqSource] at h
     exact h
   let F := A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u
-  have hFimage : F '' interior (baseOldMesh.triangleCarrier u.1) ⊆
+  have hFimage : F '' interior (baseOldMesh.triangleCarrier u.val) ⊆
       standardTrianglePlaneComplex.support := by
     rintro z ⟨r, hr, rfl⟩
-    let rBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.1} :=
+    let rBase : {q : Plane // q ∈ baseOldMesh.triangleCarrier u.val} :=
       ⟨r, interior_subset hr⟩
     rw [A.relativeOldTriangleParentPlaneAffine_eq C hC N anchorLines u rBase]
-    exact (K.facePlaneHomeomorph (A.relativeOldTriangleParent C hC N anchorLines u) _).2
-  have hFopen : IsOpen (F '' interior (baseOldMesh.triangleCarrier u.1)) :=
+    exact (K.facePlaneHomeomorph (A.relativeOldTriangleParent C hC N anchorLines u) _).property
+  have hFopen : IsOpen (F '' interior (baseOldMesh.triangleCarrier u.val)) :=
     (F.isOpenMap F.continuous_of_finiteDimensional
       (A.relativeOldTriangleParentPlaneAffine_surjective C hC N anchorLines u))
-      (interior (baseOldMesh.triangleCarrier u.1)) isOpen_interior
+      (interior (baseOldMesh.triangleCarrier u.val)) isOpen_interior
   have hpFint : F p ∈ interior standardTrianglePlaneComplex.support := by
     apply mem_interior_iff_mem_nhds.mpr
     exact Filter.mem_of_superset (hFopen.mem_nhds ⟨p, hpBase, rfl⟩) hFimage
   have hpChartInt :
       (K.facePlaneHomeomorph (A.relativeOldTriangleParent C hC N anchorLines u)
-        ⟨source₁ xLocal, hbaseMem⟩).1 ∈
+        ⟨source₁ xLocal, hbaseMem⟩).val ∈
         interior standardTrianglePlaneComplex.support := by
     have hbaseMem' : A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines xBase ∈
-        K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).1 :=
+        K.faceCarrier (A.relativeOldTriangleParent C hC N anchorLines u).val :=
       A.relativeOldTriangleParent_contains C hC N anchorLines u xBase
         (A.relativeOldTrianglePoint_supported C hC N anchorLines u pBase)
     have hclosed :
@@ -2755,22 +2755,22 @@ private theorem exists_alignedRelativeOldTriangle_parentWitness
           ⟨source₁ xLocal, hbaseMem⟩ := Subtype.ext hsourceEq
     have heq :
         (K.facePlaneHomeomorph (A.relativeOldTriangleParent C hC N anchorLines u)
-          ⟨source₁ xLocal, hbaseMem⟩).1 = F p := by
+          ⟨source₁ xLocal, hbaseMem⟩).val = F p := by
       calc
         _ = (K.facePlaneHomeomorph (A.relativeOldTriangleParent C hC N anchorLines u)
               ⟨A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines xBase,
-                hbaseMem'⟩).1 :=
-          congrArg (fun w ↦ w.1) (congrArg (K.facePlaneHomeomorph
+                hbaseMem'⟩).val :=
+          congrArg (fun w ↦ w.val) (congrArg (K.facePlaneHomeomorph
             (A.relativeOldTriangleParent C hC N anchorLines u)) hclosed.symm)
         _ = F p :=
           (A.relativeOldTriangleParentPlaneAffine_eq C hC N anchorLines u pBase).symm
     rw [heq]
     exact hpFint
-  have hparent : levelFaceParent K s.1 =
+  have hparent : levelFaceParent K s.val =
       A.relativeOldTriangleParent C hC N anchorLines u := by
     symm
     exact face_eq_of_mem_faceCarriers_of_facePlane_mem_interior K
-      (A.relativeOldTriangleParent C hC N anchorLines u) (levelFaceParent K s.1)
+      (A.relativeOldTriangleParent C hC N anchorLines u) (levelFaceParent K s.val)
       (source₁ xLocal) hbaseMem hlevelMem hpChartInt
   exact ⟨u, s, htu, ⟨p, hp⟩, ⟨q, hqFace⟩, hsourceEq, hqSource.symm, hparent⟩
 
@@ -2786,54 +2786,54 @@ private theorem alignedRelativeOldTriangle_planeAt_parentWitness
     (s : {s : K.LevelFace (A.commonLevel (A.tilesMeeting C hC)) //
       s ∈ A.levelFaces (A.tilesMeeting C hC)})
     (htu : (A.tileFacesMeetingRelativeOldMesh C hC N
-        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1 ⊆
-      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.1)
+        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val ⊆
+      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.val)
     (p : {p : Plane // p ∈ interior
       ((A.tileFacesMeetingRelativeOldMesh C hC N
-        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1)})
-    (q : (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).refined.ClosedFace s.1)
+        (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val)})
+    (q : (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).refined.ClosedFace s.val)
     (hsourceEq : A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines
         (A.relativeOldTrianglePoint C hC N anchorLines u
-          ⟨p.1, interior_subset (interior_mono htu p.2)⟩) =
+          ⟨p.val, interior_subset (interior_mono htu p.property)⟩) =
       A.tileFacesMeetingRelativeSourceEmbed C hC N
         (alignedRelativeExtraLines A C hC N anchorLines)
         (A.relativeOldTrianglePoint C hC N
           (alignedRelativeExtraLines A C hC N anchorLines) t
-          ⟨p.1, interior_subset p.2⟩))
+          ⟨p.val, interior_subset p.property⟩))
     (hqSource : A.tileFacesMeetingRelativeSourceEmbed C hC N
         (alignedRelativeExtraLines A C hC N anchorLines)
         (A.relativeOldTrianglePoint C hC N
           (alignedRelativeExtraLines A C hC N anchorLines) t
-          ⟨p.1, interior_subset p.2⟩) =
-      (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).homeo q.1)
-    (hparent : levelFaceParent K s.1 =
+          ⟨p.val, interior_subset p.property⟩) =
+      (K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).homeo q.val)
+    (hparent : levelFaceParent K s.val =
       A.relativeOldTriangleParent C hC N anchorLines u) :
-    A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u p.1 =
-      levelFaceParentPlaneAffine K s.1
+    A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u p.val =
+      levelFaceParentPlaneAffine K s.val
         ((K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))).refined
-          |>.facePlaneHomeomorph s.1 q).1 := by
+          |>.facePlaneHomeomorph s.val q).val := by
   let Rlevel := K.safeSubdivision (A.commonLevel (A.tilesMeeting C hC))
   let pBase : {r : Plane // r ∈
-      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.1} :=
-    ⟨p.1, interior_subset (interior_mono htu p.2)⟩
-  let z : standardTrianglePlaneComplex.support := Rlevel.refined.facePlaneHomeomorph s.1 q
+      (A.tileFacesMeetingRelativeOldMesh C hC N anchorLines).triangleCarrier u.val} :=
+    ⟨p.val, interior_subset (interior_mono htu p.property)⟩
+  let z : standardTrianglePlaneComplex.support := Rlevel.refined.facePlaneHomeomorph s.val q
   have hbase := A.relativeOldTriangleParentPlaneAffine_eq C hC N anchorLines u pBase
-  have hlevel := levelFaceParentPlaneAffine_eq K s.1 z
+  have hlevel := levelFaceParentPlaneAffine_eq K s.val z
   rw [K.facePlaneHomeomorph_val_eq_forwardAffine] at hbase hlevel
-  have hqback : ((Rlevel.refined.facePlaneHomeomorph s.1).symm z).1 = q.1 :=
-    congrArg Subtype.val ((Rlevel.refined.facePlaneHomeomorph s.1).symm_apply_apply q)
-  have hlevel' : levelFaceParentPlaneAffine K s.1 z.1 =
-      K.facePlaneForwardAffine (levelFaceParent K s.1) (Rlevel.homeo q.1).1 := by
+  have hqback : ((Rlevel.refined.facePlaneHomeomorph s.val).symm z).val = q.val :=
+    congrArg Subtype.val ((Rlevel.refined.facePlaneHomeomorph s.val).symm_apply_apply q)
+  have hlevel' : levelFaceParentPlaneAffine K s.val z.val =
+      K.facePlaneForwardAffine (levelFaceParent K s.val) (Rlevel.homeo q.val).val := by
     calc
-      _ = K.facePlaneForwardAffine (levelFaceParent K s.1)
-          (Rlevel.homeo ((Rlevel.refined.facePlaneHomeomorph s.1).symm z).1).1 := hlevel
-      _ = _ := congrArg (K.facePlaneForwardAffine (levelFaceParent K s.1))
+      _ = K.facePlaneForwardAffine (levelFaceParent K s.val)
+          (Rlevel.homeo ((Rlevel.refined.facePlaneHomeomorph s.val).symm z).val).val := hlevel
+      _ = _ := congrArg (K.facePlaneForwardAffine (levelFaceParent K s.val))
         (congrArg Subtype.val (congrArg Rlevel.homeo hqback))
   calc
     _ = K.facePlaneForwardAffine (A.relativeOldTriangleParent C hC N anchorLines u)
         (A.tileFacesMeetingRelativeSourceEmbed C hC N anchorLines
-          (A.relativeOldTrianglePoint C hC N anchorLines u pBase)).1 := hbase
-    _ = K.facePlaneForwardAffine (levelFaceParent K s.1) (Rlevel.homeo q.1).1 := by
+          (A.relativeOldTrianglePoint C hC N anchorLines u pBase)).val := hbase
+    _ = K.facePlaneForwardAffine (levelFaceParent K s.val) (Rlevel.homeo q.val).val := by
       rw [hparent]
       exact congrArg (K.facePlaneForwardAffine
         (A.relativeOldTriangleParent C hC N anchorLines u))
@@ -2852,12 +2852,12 @@ private theorem exists_levelFace_of_alignedRelativeOldTriangle
         s ∈ A.levelFaces (A.tilesMeeting C hC)},
       ∀ (p : Plane)
         (hp : p ∈ (A.tileFacesMeetingRelativeOldMesh C hC N
-          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.1),
+          (alignedRelativeExtraLines A C hC N anchorLines)).triangleCarrier t.val),
         A.tileFacesMeetingRelativeSourceEmbed C hC N
             (alignedRelativeExtraLines A C hC N anchorLines)
             (A.relativeOldTrianglePoint C hC N
               (alignedRelativeExtraLines A C hC N anchorLines) t ⟨p, hp⟩) ∈
-          K.levelFaceCarrier s.1 := by
+          K.levelFaceCarrier s.val := by
   classical
   let n := A.commonLevel (A.tilesMeeting C hC)
   let selectedLevelFaces := A.levelFaces (A.tilesMeeting C hC)
@@ -2873,27 +2873,27 @@ private theorem exists_levelFace_of_alignedRelativeOldTriangle
     exists_alignedRelativeOldTriangle_parentWitness A C hC N anchorLines t
   let F := A.relativeOldTriangleParentPlaneAffine C hC N anchorLines u
   let z : standardTrianglePlaneComplex.support :=
-    Rlevel.refined.facePlaneHomeomorph s.1 q
-  have hplaneAtP : F p.1 = levelFaceParentPlaneAffine K s.1 z.1 :=
+    Rlevel.refined.facePlaneHomeomorph s.val q
+  have hplaneAtP : F p.val = levelFaceParentPlaneAffine K s.val z.val :=
     alignedRelativeOldTriangle_planeAt_parentWitness
       A C hC N anchorLines t u s htu p q hsourceEq hqSource hparent
   have hmono (k : Fin 3) :
       localOldMesh.IsMonochromatic
-        ((levelFaceParentCoord K s.1 k).comp F) := by
+        ((levelFaceParentCoord K s.val k).comp F) := by
     have haAlign :
-        (levelFaceParentCoord K s.1 k).comp F ∈
+        (levelFaceParentCoord K s.val k).comp F ∈
           alignmentLines := by
       exact A.relativeLevelAlignmentLine_mem
-        C hC N anchorLines n u s.1 hparent k
+        C hC N anchorLines n u s.val hparent k
     have haExtra :
-        (levelFaceParentCoord K s.1 k).comp F ∈
+        (levelFaceParentCoord K s.val k).comp F ∈
           extraLines :=
       List.mem_append_right _ haAlign
     have haLines :
-        (levelFaceParentCoord K s.1 k).comp F ∈ lines :=
+        (levelFaceParentCoord K s.val k).comp F ∈ lines :=
       List.mem_append_right _ haExtra
     have haAll :
-        (levelFaceParentCoord K s.1 k).comp F ∈
+        (levelFaceParentCoord K s.val k).comp F ∈
           N.coordinateLines ++ lines :=
       List.mem_append_right _ haLines
     have hR :=
@@ -2907,37 +2907,37 @@ private theorem exists_levelFace_of_alignedRelativeOldTriangle
         J N lines (fun _ ↦ True)).mp hw |>.1
   have hcoordAtP (k : Fin 3) :
       0 <
-        ((levelFaceParentCoord K s.1 k).comp F) p.1 := by
-    let a := (levelFaceParentCoord K s.1 k).comp F
-    have hnonneg : 0 ≤ a p.1 := by
-      change 0 ≤ levelFaceParentCoord K s.1 k (F p.1)
+        ((levelFaceParentCoord K s.val k).comp F) p.val := by
+    let a := (levelFaceParentCoord K s.val k).comp F
+    have hnonneg : 0 ≤ a p.val := by
+      change 0 ≤ levelFaceParentCoord K s.val k (F p.val)
       rw [hplaneAtP]
-      exact levelFaceParentCoord_nonneg K s.1 k z
-    rcases hmono k t.1 t.2 with hpos | hneg
+      exact levelFaceParentCoord_nonneg K s.val k z
+    rcases hmono k t.val t.property with hpos | hneg
     · have hsub :
-          localOldMesh.triangleCarrier t.1 ⊆ {r | 0 ≤ a r} := by
+          localOldMesh.triangleCarrier t.val ⊆ {r | 0 ≤ a r} := by
         apply convexHull_min
         · rintro r ⟨v, hv, rfl⟩
           exact hpos v hv
         · exact ((convex_Ici (0 : ℝ)).affine_preimage a)
-      have hpHalf := interior_mono hsub p.2
+      have hpHalf := interior_mono hsub p.property
       rw [TriangleMesh.interior_affine_nonneg_of_surjective a
         (A.relativeLevelAlignmentLine_surjective
-          C hC N anchorLines u s.1 k)] at hpHalf
+          C hC N anchorLines u s.val k)] at hpHalf
       exact hpHalf
     · have hsub :
-          localOldMesh.triangleCarrier t.1 ⊆ {r | a r ≤ 0} := by
+          localOldMesh.triangleCarrier t.val ⊆ {r | a r ≤ 0} := by
         apply convexHull_min
         · rintro r ⟨v, hv, rfl⟩
           exact hneg v hv
         · exact ((convex_Iic (0 : ℝ)).affine_preimage a)
-      have hpHalf := interior_mono hsub p.2
+      have hpHalf := interior_mono hsub p.property
       rw [TriangleMesh.interior_affine_nonpos_of_surjective a
         (A.relativeLevelAlignmentLine_surjective
-          C hC N anchorLines u s.1 k)] at hpHalf
+          C hC N anchorLines u s.val k)] at hpHalf
       exact False.elim ((not_lt_of_ge hnonneg) hpHalf)
   exact ⟨s, alignedRelativeOldTriangle_source_mem_levelFace
-    A C hC N anchorLines t u s p.1 p.2 htu hparent hmono hcoordAtP⟩
+    A C hC N anchorLines t u s p.val p.property htu hparent hmono hcoordAtP⟩
 
 
 private structure CrossingWeldStraighteningContext
@@ -2959,12 +2959,12 @@ private structure CrossingWeldStraighteningContext
   g' : U → c.kind.modelRegion
   g : T.toIntrinsic.realization → S
   hVsub : V ⊆ c.kind.perturbationRegion
-  hVavoid : ∀ z : c.kind.modelRegion, (z : Plane) ∉ V → (c.chart.symm z).1 ∈ C
-  hVprotected : ∀ y : T.chartOverlap c, T.embed y.1 ∈ C → T.chartOverlapMap c y ∉ V
-  hUprotected : ∀ y : T.chartOverlap c, y.1 ∉ U → T.embed y.1 ∈ C
-  hgcoord : ∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).1.1
+  hVavoid : ∀ z : c.kind.modelRegion, (z : Plane) ∉ V → (c.chart.symm z).val ∈ C
+  hVprotected : ∀ y : T.chartOverlap c, T.embed y.val ∈ C → T.chartOverlapMap c y ∉ V
+  hUprotected : ∀ y : T.chartOverlap c, y.val ∉ U → T.embed y.val ∈ C
+  hgcoord : ∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).val.val
   hUsub : U ⊆ T.chartOverlap c
-  hgval : ∀ y : U, g y.1 = (c.chart.symm (g' y)).1
+  hgval : ∀ y : U, g y.val = (c.chart.symm (g' y)).val
   hgfix : ∀ x, T.embed x ∈ C → g x = T.embed x
   hgmatch : MatchesAtFrontier U g T.embed
   hgcont : ContinuousOn g U
@@ -2996,7 +2996,7 @@ private noncomputable def CrossingWeldStraighteningContext.remainderToDomain
     [IsManifold (modelWithCornersEuclideanHalfSpace 2) 0 S]
     {c : MoiseChart S} {T : PartialTriangulation S} {A : Set S}
     (W : CrossingWeldStraighteningContext S c T A) : W.remainder → c.domain :=
-  fun x ↦ ⟨x.1, c.core_subset_domain x.2.1⟩
+  fun x ↦ ⟨x.val, c.core_subset_domain x.property.1⟩
 
 private noncomputable def CrossingWeldStraighteningContext.remainderModel
     {S : Type*} [TopologicalSpace S]
@@ -3027,7 +3027,7 @@ private structure CrossingWeldPatchContext
   hRemainderInterior : Set.range straightening.remainderModel ⊆
     interior {p : c.kind.modelRegion | (p : Plane) ∈ N.toPlaneComplex.support}
   CN : Set straightening.V
-  hCN_support : CN = {p : straightening.V | p.1 ∈ N.toPlaneComplex.support}
+  hCN_support : CN = {p : straightening.V | p.val ∈ N.toPlaneComplex.support}
   hCNcompact : IsCompact CN
   hN_arrangement : N.toPlaneComplex.support ⊆
     (PolygonalFamily.arrangementMesh
@@ -3168,7 +3168,7 @@ private theorem exists_patchSubmesh_covering_compact
   let patchModel : Set c.kind.modelRegion :=
     {p | (p : Plane) ∈ c.kind.patchComplex.support}
   have hVmodelOpen : IsOpen Vmodel :=
-    hV.preimage continuous_subtype_val
+    hV.preimage continuous_subtypeVal
   have htargetOpen : IsOpen (Vmodel ∩ interior patchModel) :=
     hVmodelOpen.inter isOpen_interior
   let : LocallyCompactSpace c.kind.modelRegion :=
@@ -3177,7 +3177,7 @@ private theorem exists_patchSubmesh_covering_compact
     exists_compact_between hDcompact htargetOpen hDtarget
   let Ecoord : Set Plane := Subtype.val '' E
   have hEcoordCompact : IsCompact Ecoord :=
-    hEcompact.image continuous_subtype_val
+    hEcompact.image continuous_subtypeVal
   have hEcoordPatch : Ecoord ⊆ c.kind.patchComplex.support := by
     rintro p ⟨q, hqE, rfl⟩
     have hqPatch : q ∈ patchModel :=
@@ -3220,40 +3220,40 @@ private theorem exists_crossingWeldPatchContext
   let dModel := W.remainderModel
   let dCoord := W.remainderCoordinate
   have hdCoord_cont : Continuous dCoord := by
-    exact continuous_subtype_val.comp
+    exact continuous_subtypeVal.comp
       (c.chart.continuous.comp
-        (Continuous.subtype_mk continuous_subtype_val _))
+        (Continuous.subtype_mk continuous_subtypeVal _))
   let Dcoord : Set Plane := Set.range dCoord
   have hDcoordCompact : IsCompact Dcoord :=
     isCompact_range hdCoord_cont
   have hdModel_cont : Continuous dModel :=
     c.chart.continuous.comp
-      (Continuous.subtype_mk continuous_subtype_val _)
+      (Continuous.subtype_mk continuous_subtypeVal _)
   let Dmodel : Set c.kind.modelRegion := Set.range dModel
   have hDmodelCompact : IsCompact Dmodel :=
     isCompact_range hdModel_cont
   have hDcoordPatch : Dcoord ⊆ c.kind.patchComplex.support := by
     rintro p ⟨x, rfl⟩
     apply c.kind.modelCore_subset_patchComplex_support
-    obtain ⟨hxDomain, hxCore⟩ := c.mem_core_iff.mp x.2.1
+    obtain ⟨hxDomain, hxCore⟩ := c.mem_core_iff.mp x.property.1
     have hdomain :
-        (⟨x.1, hxDomain⟩ : c.domain) = dToDomain x :=
+        (⟨x.val, hxDomain⟩ : c.domain) = dToDomain x :=
       Subtype.ext rfl
     simpa [dCoord, dModel, CrossingWeldStraighteningContext.remainderCoordinate,
       CrossingWeldStraighteningContext.remainderModel, hdomain] using hxCore
   have hDcoordV : Dcoord ⊆ W.V := by
     rintro p ⟨x, rfl⟩
     by_contra hpV
-    have hxC : (c.chart.symm (c.chart (dToDomain x))).1 ∈ W.C := by
+    have hxC : (c.chart.symm (c.chart (dToDomain x))).val ∈ W.C := by
       apply W.hVavoid (c.chart (dToDomain x))
       simpa [dCoord, dModel, CrossingWeldStraighteningContext.remainderCoordinate,
         CrossingWeldStraighteningContext.remainderModel] using hpV
-    have hxC' : x.1 ∈ W.C := by
+    have hxC' : x.val ∈ W.C := by
       rw [c.chart.symm_apply_apply] at hxC
-      have hdval : (dToDomain x).1 = x.1 := by
+      have hdval : (dToDomain x).val = x.val := by
         rfl
       rwa [hdval] at hxC
-    exact x.2.2 (hProtectedCore ⟨x.2.1, hxC'⟩)
+    exact x.property.2 (hProtectedCore ⟨x.property.1, hxC'⟩)
   let Vmodel : Set c.kind.modelRegion := {p | (p : Plane) ∈ W.V}
   let patchModel : Set c.kind.modelRegion :=
     {p | (p : Plane) ∈ c.kind.patchComplex.support}
@@ -3262,16 +3262,16 @@ private theorem exists_crossingWeldPatchContext
     constructor
     · exact hDcoordV ⟨x, rfl⟩
     · apply c.kind.modelCore_subset_interior_patchInRegion
-      obtain ⟨hxDomain, hxCore⟩ := c.mem_core_iff.mp x.2.1
+      obtain ⟨hxDomain, hxCore⟩ := c.mem_core_iff.mp x.property.1
       have hdomain :
-          (⟨x.1, hxDomain⟩ : c.domain) = dToDomain x :=
+          (⟨x.val, hxDomain⟩ : c.domain) = dToDomain x :=
         Subtype.ext rfl
       simpa [dModel, patchModel,
         CrossingWeldStraighteningContext.remainderModel, hdomain] using hxCore
   obtain ⟨N, hN_V, hN_patch, hDmodelInteriorN⟩ :=
     exists_patchSubmesh_covering_compact S c W.V Dmodel W.hV hDmodelCompact
       hDmodelTarget
-  let CN : Set W.V := {p | p.1 ∈ N.toPlaneComplex.support}
+  let CN : Set W.V := {p | p.val ∈ N.toPlaneComplex.support}
   have hCNcompact : IsCompact CN := by
     apply _root_.Topology.IsEmbedding.subtypeVal.isInducing.isCompact_preimage'
       N.toPlaneComplex.isCompact_support
@@ -3383,16 +3383,16 @@ private structure ChartInductionGeometry
   source_injective : Function.Injective (ChartInductionGeometry.source P anchorLines)
   localFaceMap_val : ∀
       (t : (ChartInductionGeometry.localComplex P anchorLines).Face)
-      (x : stdSimplex ℝ {v // v ∈ t.1}),
+      (x : stdSimplex ℝ {v // v ∈ t.val}),
     ((ChartInductionGeometry.subdivision P).homeo.symm
       (ChartInductionGeometry.source P anchorLines
-        ((ChartInductionGeometry.localComplex P anchorLines).faceStandardMap t x))).1 =
-      ∑ v : {v // v ∈ t.1}, x v •
-        (localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1
+        ((ChartInductionGeometry.localComplex P anchorLines).faceStandardMap t x))).val =
+      ∑ v : {v // v ∈ t.val}, x v •
+        (localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val
   source_range : Set.range (ChartInductionGeometry.source P anchorLines) =
     ⋃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
         s ∈ ChartInductionGeometry.selectedFaces P},
-      T.toIntrinsic.levelFaceCarrier s.1
+      T.toIntrinsic.levelFaceCarrier s.val
   subdivision_surface :
     (ChartInductionGeometry.subdivision P).refined.HasSurfaceEdgeValence
 
@@ -3404,7 +3404,7 @@ private abbrev ChartInductionGeometry.LevelAnchor
     (P : CrossingWeldPatchContext S c T A) :=
   Σ u : {u : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
       u ∈ ChartInductionGeometry.selectedFaces P},
-    Sum {v // v ∈ u.1.1} (ZMod 3)
+    Sum {v // v ∈ u.val.val} (ZMod 3)
 
 private noncomputable instance ChartInductionGeometry.levelAnchorFintype
     {S : Type*} [TopologicalSpace S]
@@ -3426,9 +3426,9 @@ private noncomputable def ChartInductionGeometry.anchorLevelPoint
     ChartInductionGeometry.LevelAnchor P →
       (ChartInductionGeometry.subdivision P).refined.realization :=
   fun a ↦ match a.2 with
-    | Sum.inl v => (ChartInductionGeometry.subdivision P).refined.facePoint a.1.1 v
+    | Sum.inl v => (ChartInductionGeometry.subdivision P).refined.facePoint a.1.val v
     | Sum.inr i => (ChartInductionGeometry.subdivision P).refined.edgePath
-        ((ChartInductionGeometry.subdivision P).refined.faceEdge a.1.1 i)
+        ((ChartInductionGeometry.subdivision P).refined.faceEdge a.1.val i)
         ⟨1 / 2, by constructor <;> norm_num⟩
 
 private noncomputable def ChartInductionGeometry.anchorSourcePoint
@@ -3450,24 +3450,24 @@ private theorem ChartInductionGeometry.anchorSourcePoint_mem_selected
     ChartInductionGeometry.anchorSourcePoint P a ∈
       ⋃ u : {u : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
           u ∈ ChartInductionGeometry.selectedFaces P},
-        T.toIntrinsic.levelFaceCarrier u.1 := by
+        T.toIntrinsic.levelFaceCarrier u.val := by
   rcases a with ⟨s, v | i⟩
   · apply Set.mem_iUnion.mpr
-    refine ⟨s, (ChartInductionGeometry.subdivision P).refined.facePoint s.1 v, ?_, rfl⟩
-    exact (ChartInductionGeometry.subdivision P).refined.facePoint_mem_faceCarrier s.1 v
+    refine ⟨s, (ChartInductionGeometry.subdivision P).refined.facePoint s.val v, ?_, rfl⟩
+    exact (ChartInductionGeometry.subdivision P).refined.facePoint_mem_faceCarrier s.val v
   · let edgeHalf : Set.Icc (0 : ℝ) 1 := ⟨1 / 2, by constructor <;> norm_num⟩
     have hedge : (ChartInductionGeometry.subdivision P).refined.edgePath
-        ((ChartInductionGeometry.subdivision P).refined.faceEdge s.1 i) edgeHalf ∈
+        ((ChartInductionGeometry.subdivision P).refined.faceEdge s.val i) edgeHalf ∈
       (ChartInductionGeometry.subdivision P).refined.faceCarrier
-        ((ChartInductionGeometry.subdivision P).refined.faceEdge s.1 i).1 := by
+        ((ChartInductionGeometry.subdivision P).refined.faceEdge s.val i).val := by
       rw [← (ChartInductionGeometry.subdivision P).refined.range_edgePath]
       exact ⟨edgeHalf, rfl⟩
     apply Set.mem_iUnion.mpr
     refine ⟨s, (ChartInductionGeometry.subdivision P).refined.edgePath
-      ((ChartInductionGeometry.subdivision P).refined.faceEdge s.1 i) edgeHalf, ?_, rfl⟩
+      ((ChartInductionGeometry.subdivision P).refined.faceEdge s.val i) edgeHalf, ?_, rfl⟩
     intro v hv
     exact hedge v (fun hve ↦ hv
-      ((ChartInductionGeometry.subdivision P).refined.faceEdge_subset_face s.1 i hve))
+      ((ChartInductionGeometry.subdivision P).refined.faceEdge_subset_face s.val i hve))
 
 private theorem ChartInductionGeometry.anchorSourcePoint_mem_open
     {S : Type*} [TopologicalSpace S]
@@ -3488,7 +3488,7 @@ private noncomputable def ChartInductionGeometry.anchorCoordinate
     (P : CrossingWeldPatchContext S c T A) : ChartInductionGeometry.LevelAnchor P → Plane :=
   fun a ↦ (P.straightening.Q.sourceHomeomorph
     ⟨ChartInductionGeometry.anchorSourcePoint P a,
-      ChartInductionGeometry.anchorSourcePoint_mem_open P a⟩).1.1
+      ChartInductionGeometry.anchorSourcePoint_mem_open P a⟩).val.val
 
 private noncomputable def ChartInductionGeometry.canonicalAnchorLines
     {S : Type*} [TopologicalSpace S]
@@ -3512,7 +3512,7 @@ private noncomputable def ChartInductionGeometry.canonicalLocalFaceParent
   Classical.choose (exists_levelFace_of_alignedRelativeOldTriangle
     P.straightening.Qatlas P.CN P.hCNcompact P.N
       (ChartInductionGeometry.canonicalAnchorLines P)
-    (⟨t.1, t.2⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
+    (⟨t.val, t.property⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
       P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P
         (ChartInductionGeometry.canonicalAnchorLines P))).Triangle))
 
@@ -3527,19 +3527,19 @@ private theorem ChartInductionGeometry.canonicalLocalFaceParent_contains
     (p : Plane)
     (hp : p ∈ (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
       P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P
-        (ChartInductionGeometry.canonicalAnchorLines P))).triangleCarrier t.1) :
+        (ChartInductionGeometry.canonicalAnchorLines P))).triangleCarrier t.val) :
     ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
         (P.straightening.Qatlas.relativeOldTrianglePoint P.CN P.hCNcompact P.N
           (ChartInductionGeometry.extraLines P (ChartInductionGeometry.canonicalAnchorLines P))
-          (⟨t.1, t.2⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
+          (⟨t.val, t.property⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
             P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P
               (ChartInductionGeometry.canonicalAnchorLines P))).Triangle) ⟨p, hp⟩) ∈
       T.toIntrinsic.levelFaceCarrier
-        (ChartInductionGeometry.canonicalLocalFaceParent P t).1 :=
+        (ChartInductionGeometry.canonicalLocalFaceParent P t).val :=
   Classical.choose_spec (exists_levelFace_of_alignedRelativeOldTriangle
     P.straightening.Qatlas P.CN P.hCNcompact P.N
       (ChartInductionGeometry.canonicalAnchorLines P)
-      (⟨t.1, t.2⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
+      (⟨t.val, t.property⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
         P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P
           (ChartInductionGeometry.canonicalAnchorLines P))).Triangle)) p hp
 
@@ -3553,25 +3553,25 @@ private theorem ChartInductionGeometry.canonicalLocalFaceParent_contains_realiza
       (ChartInductionGeometry.canonicalAnchorLines P)).Face)
     (x : (ChartInductionGeometry.localComplex P
       (ChartInductionGeometry.canonicalAnchorLines P)).realization)
-    (hx : ∀ v ∉ t.1, x.1 v = 0) :
+    (hx : ∀ v ∉ t.val, x.val v = 0) :
     ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P) x ∈
       T.toIntrinsic.levelFaceCarrier
-        (ChartInductionGeometry.canonicalLocalFaceParent P t).1 := by
+        (ChartInductionGeometry.canonicalLocalFaceParent P t).val := by
   let localOldMesh := P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
     P.CN P.hCNcompact P.N
       (ChartInductionGeometry.extraLines P (ChartInductionGeometry.canonicalAnchorLines P))
   let p : Plane := localOldMesh.coordinateEmbed x
-  have hp : p ∈ localOldMesh.triangleCarrier t.1 := by
-    apply localOldMesh.toPlaneComplex.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
+  have hp : p ∈ localOldMesh.triangleCarrier t.val := by
+    apply localOldMesh.toPlaneComplex.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
   let y := P.straightening.Qatlas.relativeOldTrianglePoint P.CN P.hCNcompact P.N
     (ChartInductionGeometry.extraLines P (ChartInductionGeometry.canonicalAnchorLines P))
-    (⟨t.1, t.2⟩ : localOldMesh.Triangle) ⟨p, hp⟩
+    (⟨t.val, t.property⟩ : localOldMesh.Triangle) ⟨p, hp⟩
   have hyx : y = x := by
     apply localOldMesh.isEmbedding_coordinateEmbed.injective
     rw [P.straightening.Qatlas.relativeOldTrianglePoint_coordinateEmbed
       P.CN P.hCNcompact P.N
       (ChartInductionGeometry.extraLines P (ChartInductionGeometry.canonicalAnchorLines P))
-      (⟨t.1, t.2⟩ : localOldMesh.Triangle) ⟨p, hp⟩]
+      (⟨t.val, t.property⟩ : localOldMesh.Triangle) ⟨p, hp⟩]
   rw [← hyx]
   exact ChartInductionGeometry.canonicalLocalFaceParent_contains P t p hp
 
@@ -3596,18 +3596,18 @@ private theorem ChartInductionGeometry.canonicalLocalVertexPoint_mem_face
     {c : MoiseChart S} {T : PartialTriangulation S} {A : Set S}
     (P : CrossingWeldPatchContext S c T A)
     (t : (ChartInductionGeometry.localComplex P
-      (ChartInductionGeometry.canonicalAnchorLines P)).Face) (v : {v // v ∈ t.1}) :
-    ChartInductionGeometry.canonicalLocalVertexPoint P ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈
+      (ChartInductionGeometry.canonicalAnchorLines P)).Face) (v : {v // v ∈ t.val}) :
+    ChartInductionGeometry.canonicalLocalVertexPoint P ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈
       (ChartInductionGeometry.subdivision P).refined.faceCarrier
-        (ChartInductionGeometry.canonicalLocalFaceParent P t).1.1 := by
+        (ChartInductionGeometry.canonicalLocalFaceParent P t).val.val := by
   let localComplex := ChartInductionGeometry.localComplex P
     (ChartInductionGeometry.canonicalAnchorLines P)
-  let uv : localComplex.UsedVertex := ⟨v.1, ⟨t.1, t.2, v.2⟩⟩
+  let uv : localComplex.UsedVertex := ⟨v.val, ⟨t.val, t.property, v.property⟩⟩
   let xv : localComplex.realization := localComplex.vertexPoint uv
-  have hxv : ∀ w ∉ t.1, xv.1 w = 0 := by
+  have hxv : ∀ w ∉ t.val, xv.val w = 0 := by
     intro w hw
-    change Pi.single v.1 1 w = 0
-    have hwv : w ≠ v.1 := fun h ↦ hw (h ▸ v.2)
+    change Pi.single v.val 1 w = 0
+    have hwv : w ≠ v.val := fun h ↦ hw (h ▸ v.property)
     simp [hwv]
   obtain ⟨q, hq, hqeq⟩ :=
     ChartInductionGeometry.canonicalLocalFaceParent_contains_realization P t xv hxv
@@ -3639,14 +3639,14 @@ private theorem ChartInductionGeometry.canonicalLocalFaceMap_val
     (P : CrossingWeldPatchContext S c T A)
     (t : (ChartInductionGeometry.localComplex P
       (ChartInductionGeometry.canonicalAnchorLines P)).Face)
-    (x : stdSimplex ℝ {v // v ∈ t.1}) :
+    (x : stdSimplex ℝ {v // v ∈ t.val}) :
     ((ChartInductionGeometry.subdivision P).homeo.symm
       (ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
         ((ChartInductionGeometry.localComplex P
-          (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t x))).1 =
-      ∑ v : {v // v ∈ t.1}, x v •
+          (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t x))).val =
+      ∑ v : {v // v ∈ t.val}, x v •
         (ChartInductionGeometry.canonicalLocalVertexPoint P
-          ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 := by
+          ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val := by
   let Rlevel := ChartInductionGeometry.subdivision P
   let localComplex := ChartInductionGeometry.localComplex P
     (ChartInductionGeometry.canonicalAnchorLines P)
@@ -3655,15 +3655,15 @@ private theorem ChartInductionGeometry.canonicalLocalFaceMap_val
   let localVertexLevelPoint := ChartInductionGeometry.canonicalLocalVertexPoint P
   let localFaceLevelFace := ChartInductionGeometry.canonicalLocalFaceParent P
   apply subdivision_preimage_faceMap_eq_vertex_sum
-    Rlevel source₁ localVertexLevelPoint (fun u ↦ (localFaceLevelFace u).1)
+    Rlevel source₁ localVertexLevelPoint (fun u ↦ (localFaceLevelFace u).val)
   · exact fun u ↦ Rlevel.homeo.apply_symm_apply _
   · exact ChartInductionGeometry.canonicalLocalVertexPoint_mem_face P
   · intro u y
     let yg : localComplex.realization := localComplex.faceStandardMap u y
-    have hyg : ∀ v ∉ u.1, yg.1 v = 0 := by
+    have hyg : ∀ v ∉ u.val, yg.val v = 0 := by
       intro v hv
       rw [localComplex.faceStandardMap_val]
-      exact extendFaceCoordinates_of_notMem u.1 y hv
+      exact extendFaceCoordinates_of_notMem u.val y hv
     obtain ⟨q, hq, hqeq⟩ :=
       ChartInductionGeometry.canonicalLocalFaceParent_contains_realization P u yg hyg
     have hyq : Rlevel.homeo.symm (source₁ yg) = q := by
@@ -3681,24 +3681,24 @@ private theorem ChartInductionGeometry.canonicalLocalFaceMap_val
     rwa [hyq]
   · intro u y
     let yg : localComplex.realization := localComplex.faceStandardMap u y
-    have hyg : ∀ v ∉ u.1, yg.1 v = 0 := by
+    have hyg : ∀ v ∉ u.val, yg.val v = 0 := by
       intro v hv
       rw [localComplex.faceStandardMap_val]
-      exact extendFaceCoordinates_of_notMem u.1 y hv
+      exact extendFaceCoordinates_of_notMem u.val y hv
     change (ChartInductionGeometry.source P
-      (ChartInductionGeometry.canonicalAnchorLines P) yg).1 = _
+      (ChartInductionGeometry.canonicalAnchorLines P) yg).val = _
     dsimp only [ChartInductionGeometry.source, source₁]
     rw [P.straightening.Qatlas.relativeSourceFaceMap_eq_vertex_sum
       P.CN P.hCNcompact P.N
       (ChartInductionGeometry.extraLines P (ChartInductionGeometry.canonicalAnchorLines P))
-      (⟨u.1, u.2⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
+      (⟨u.val, u.property⟩ : (P.straightening.Qatlas.tileFacesMeetingRelativeOldMesh
         P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P
           (ChartInductionGeometry.canonicalAnchorLines P))).Triangle) yg hyg]
     apply Finset.sum_congr rfl
     intro v _
-    have hcoord : yg.1 v.1 = y v := by
-      rw [show yg.1 = extendFaceCoordinates u.1 y from localComplex.faceStandardMap_val u y,
-        extendFaceCoordinates_of_mem u.1 y v.2]
+    have hcoord : yg.val v.val = y v := by
+      rw [show yg.val = extendFaceCoordinates u.val y from localComplex.faceStandardMap_val u y,
+        extendFaceCoordinates_of_mem u.val y v.property]
       exact congrArg y (Subtype.ext rfl)
     rw [hcoord]
     rfl
@@ -3755,39 +3755,40 @@ private theorem ChartInductionGeometry.canonicalLocalFaceMap_simplexLineMap
     (P : CrossingWeldPatchContext S c T A)
     (t : (ChartInductionGeometry.localComplex P
       (ChartInductionGeometry.canonicalAnchorLines P)).Face)
-    (x y : stdSimplex ℝ {v // v ∈ t.1}) (r : Set.Icc (0 : ℝ) 1) :
+    (x y : stdSimplex ℝ {v // v ∈ t.val}) (r : Set.Icc (0 : ℝ) 1) :
     ((ChartInductionGeometry.subdivision P).homeo.symm
       (ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
         ((ChartInductionGeometry.localComplex P
           (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t
-          (simplexLineMap x y r)))).1 =
+          (simplexLineMap x y r)))).val =
       AffineMap.lineMap
         ((ChartInductionGeometry.subdivision P).homeo.symm
           (ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
             ((ChartInductionGeometry.localComplex P
-              (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t x))).1
+              (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t x))).val
         ((ChartInductionGeometry.subdivision P).homeo.symm
           (ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
             ((ChartInductionGeometry.localComplex P
-              (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t y))).1 r.1 := by
+              (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t y))).val
+        r.val := by
   rw [ChartInductionGeometry.canonicalLocalFaceMap_val P t (simplexLineMap x y r),
     ChartInductionGeometry.canonicalLocalFaceMap_val P t x,
     ChartInductionGeometry.canonicalLocalFaceMap_val P t y]
   funext k
   simp only [simplexLineMap, AffineMap.lineMap_apply_module, Pi.add_apply, Pi.smul_apply,
     Finset.sum_apply, smul_eq_mul]
-  change (∑ v, ((1 - r.1) * x v + r.1 * y v) *
+  change (∑ v, ((1 - r.val) * x v + r.val * y v) *
       (ChartInductionGeometry.canonicalLocalVertexPoint P
-        ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k) =
-    (1 - r.1) * ∑ v, x v * (ChartInductionGeometry.canonicalLocalVertexPoint P
-      ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k +
-    r.1 * ∑ v, y v * (ChartInductionGeometry.canonicalLocalVertexPoint P
-      ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k
+        ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k) =
+    (1 - r.val) * ∑ v, x v * (ChartInductionGeometry.canonicalLocalVertexPoint P
+      ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k +
+    r.val * ∑ v, y v * (ChartInductionGeometry.canonicalLocalVertexPoint P
+      ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k
   calc
-    _ = ∑ v, ((1 - r.1) * (x v * (ChartInductionGeometry.canonicalLocalVertexPoint P
-          ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k) +
-        r.1 * (y v * (ChartInductionGeometry.canonicalLocalVertexPoint P
-          ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k)) := by
+    _ = ∑ v, ((1 - r.val) * (x v * (ChartInductionGeometry.canonicalLocalVertexPoint P
+          ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k) +
+        r.val * (y v * (ChartInductionGeometry.canonicalLocalVertexPoint P
+          ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k)) := by
       apply Finset.sum_congr rfl
       intro v _
       ring
@@ -3800,14 +3801,14 @@ private theorem ChartInductionGeometry.canonicalLocalFaceMap_vertex
     {c : MoiseChart S} {T : PartialTriangulation S} {A : Set S}
     (P : CrossingWeldPatchContext S c T A)
     (t : (ChartInductionGeometry.localComplex P
-      (ChartInductionGeometry.canonicalAnchorLines P)).Face) (v : {v // v ∈ t.1}) :
+      (ChartInductionGeometry.canonicalAnchorLines P)).Face) (v : {v // v ∈ t.val}) :
     (ChartInductionGeometry.subdivision P).homeo.symm
       (ChartInductionGeometry.source P (ChartInductionGeometry.canonicalAnchorLines P)
         ((ChartInductionGeometry.localComplex P
           (ChartInductionGeometry.canonicalAnchorLines P)).faceStandardMap t
             (stdSimplex.vertex v))) =
       ChartInductionGeometry.canonicalLocalVertexPoint P
-        ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ := by
+        ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ := by
   apply Subtype.ext
   rw [ChartInductionGeometry.canonicalLocalFaceMap_val]
   funext k
@@ -3846,7 +3847,7 @@ private theorem ChartInductionGeometry.exists_canonicalLocalVertex_eq_anchor
   have hAnchorCoordinateSupport : anchorCoordinate a ∈ localOldMesh.toPlaneComplex.support := by
     rw [Qatlas.tileFacesMeetingRelativeOldMesh_support P.CN P.hCNcompact P.N extraLines]
     have haSelected : ChartInductionGeometry.anchorSourcePoint P a ∈
-        ⋃ f : Qatlas.TileFacesMeeting P.CN P.hCNcompact, Q.sourceFaceSet f.1 := by
+        ⋃ f : Qatlas.TileFacesMeeting P.CN P.hCNcompact, Q.sourceFaceSet f.val := by
       rw [Qatlas.sourceTileFacesMeeting_eq_levelFaces P.CN P.hCNcompact]
       exact ChartInductionGeometry.anchorSourcePoint_mem_selected P a
     rw [Qatlas.sourceTileFacesMeeting_eq_coordinatePreimage P.CN P.hCNcompact] at haSelected
@@ -3882,7 +3883,7 @@ private theorem ChartInductionGeometry.exists_canonicalLocalVertex_eq_anchor
   let pAnchor : P.straightening.U :=
     ⟨ChartInductionGeometry.anchorSourcePoint P a,
       ChartInductionGeometry.anchorSourcePoint_mem_open P a⟩
-  have hcoordLocal : (Q.sourceHomeomorph pLocal).1.1 = localOldMesh.position v :=
+  have hcoordLocal : (Q.sourceHomeomorph pLocal).val.val = localOldMesh.position v :=
     Qatlas.sourceHomeomorph_relativeSourceVertexPointInOpen
       P.CN P.hCNcompact P.N extraLines v'
   have hq : Q.sourceHomeomorph pLocal = Q.sourceHomeomorph pAnchor := by
@@ -4045,15 +4046,15 @@ private structure ChartInductionFinishContext
   selectedFace_of_fanInterval_endpoints_local :
     ∀ (f : geometry.mixedData.OutsideFanFace),
       geometry.marking.edgeIntervalFirst
-          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.1.1 f.1.2.1)
-          f.1.2.2 ∈ geometry.localVertexPoints →
+          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.val.1 f.val.2.1)
+          f.val.2.2 ∈ geometry.localVertexPoints →
       geometry.marking.edgeIntervalSecond
-          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.1.1 f.1.2.1)
-          f.1.2.2 ∈ geometry.localVertexPoints →
+          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.val.1 f.val.2.1)
+          f.val.2.2 ∈ geometry.localVertexPoints →
       ∃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
           s ∈ ChartInductionGeometry.selectedFaces P},
         ((ChartInductionGeometry.subdivision P).refined.faceEdge
-          f.1.1 f.1.2.1).1 ⊆ s.1.1
+          f.val.1 f.val.2.1).val ⊆ s.val.val
 
 omit [T2Space S] [ConnectedSpace S] [CompactSpace S] in
 private theorem chartInduction_mixedOldComplex_support
@@ -4072,16 +4073,16 @@ private theorem chartInduction_mixedOldComplex_support
     ChartInductionGeometry.source P G.anchorLines
   let OutsideFace := M.OutsideFanFace
   let outsideMap (f : OutsideFace) :
-      stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.1} →
+      stdSimplex ℝ {v // v ∈ M.marking.globalFanFaceVertices f.val} →
         T.toIntrinsic.realization :=
-    fun x ↦ R.homeo (M.marking.globalFanFaceMap f.1 x)
+    fun x ↦ R.homeo (M.marking.globalFanFaceMap f.val x)
   let K := C.mixedOldComplex M
   have cover :
       Set.range source ∪ ⋃ f : OutsideFace, Set.range (outsideMap f) = Set.univ := by
     apply Set.eq_univ_of_forall
     intro p
     let q : R.refined.realization := R.homeo.symm p
-    obtain ⟨t, ht, hqt⟩ := q.2.2
+    obtain ⟨t, ht, hqt⟩ := q.property.2
     let tf : R.refined.Face := ⟨t, ht⟩
     by_cases htSelected : tf ∈ selected
     · apply Set.mem_union_left
@@ -4113,9 +4114,9 @@ private theorem chartInduction_mixedOldComplex_support
     exact Set.mem_univ _
   rcases hpCover with hpLocal | hpFan
   · obtain ⟨z, hz⟩ := hpLocal
-    obtain ⟨t, ht, hzt⟩ := z.2.2
+    obtain ⟨t, ht, hzt⟩ := z.property.2
     let tf : M.localComplex.Face := ⟨t, ht⟩
-    let x₀ : stdSimplex ℝ {v // v ∈ tf.1} :=
+    let x₀ : stdSimplex ℝ {v // v ∈ tf.val} :=
       M.localComplex.restrictToFaceSimplex tf z hzt
     have hx₀ : M.localComplex.faceStandardMap tf x₀ = z :=
       M.localComplex.faceStandardMap_restrictToFaceSimplex tf z hzt
@@ -4134,20 +4135,20 @@ private theorem chartInduction_mixedOldComplex_support
     rw [hx₂, hx₁, hx₀, hz, R.homeo.symm_apply_apply]
   · obtain ⟨f, hf⟩ := Set.mem_iUnion.mp hpFan
     obtain ⟨z, hz⟩ := hf
-    have hz' : M.marking.globalFanFaceMap f.1 z = p := by
+    have hz' : M.marking.globalFanFaceMap f.val z = p := by
       apply R.homeo.injective
       exact hz
     obtain ⟨x₁, hx₁⟩ :=
       relabelFaceSimplex_surjective M.fanOldVertexEmbedding
-        (M.marking.globalFanFaceVertices f.1) z
+        (M.marking.globalFanFaceVertices f.val) z
     obtain ⟨x₂, hx₂⟩ :=
       relabelUnivSimplex_surjective (M.mixedFaceUsedEmbedding (Sum.inr f)) x₁
     change p ∈ ⋃ f, Set.range (M.mixedUsedFaceMap f)
     apply Set.mem_iUnion.mpr
     refine ⟨Sum.inr f, x₂, ?_⟩
-    change M.marking.globalFanFaceMap f.1
+    change M.marking.globalFanFaceMap f.val
       (relabelFaceSimplex M.fanOldVertexEmbedding
-        (M.marking.globalFanFaceVertices f.1)
+        (M.marking.globalFanFaceVertices f.val)
         (relabelUnivSimplex (M.mixedFaceUsedEmbedding (Sum.inr f)) x₂)) = p
     rw [hx₂, hx₁, hz']
 
@@ -4164,7 +4165,7 @@ private theorem chartInduction_oldTarget_eq_implies_local
       ChartInductionGeometry.source P F.geometry.anchorLines z =
           (ChartInductionGeometry.subdivision P).homeo
             (F.geometry.mixedOldComplex F.certificate |>.compactEval x) ∧
-        z.1 = y.1 := by
+        z.val = y.val := by
   classical
   let G := F.geometry
   let M := G.mixedData
@@ -4215,7 +4216,7 @@ private theorem chartInduction_oldTarget_eq_implies_local
           rw [ChartInductionGeometry.targetMesh]
           rw [PartialTriangulation.RelativeSynchronizedTarget.newMesh_support
             J N lines P.hN_arrangement]
-          exact P.hN_model) y)).2
+          exact P.hN_model) y)).property
     let qChart : T.chartOverlap c := ⟨q, hqDomain⟩
     have hqC : T.embed q ∈ W.C := W.hUprotected qChart hqU
     have hqNotV : T.chartOverlapMap c qChart ∉ V := W.hVprotected qChart hqC
@@ -4254,16 +4255,16 @@ private theorem chartInduction_oldTarget_eq_implies_local
     apply Subtype.ext
     rw [← W.hgval qU]
     exact hqTarget
-  have hqCN : (Q.sourceHomeomorph qU).1 ∈ CN := by
-    change (Q.sourceHomeomorph qU).1 ∈ P.CN
+  have hqCN : (Q.sourceHomeomorph qU).val ∈ CN := by
+    change (Q.sourceHomeomorph qU).val ∈ P.CN
     rw [P.hCN_support]
-    change (Q.sourceHomeomorph qU).1.1 ∈ N.toPlaneComplex.support
+    change (Q.sourceHomeomorph qU).val.val ∈ N.toPlaneComplex.support
     rw [← W.hgcoord qU]
     change (g' qU : Plane) ∈ N.toPlaneComplex.support
     rw [hmodel]
     exact hpN
   have hqSelected :
-      q ∈ ⋃ f : Qatlas.TileFacesMeeting CN P.hCNcompact, Q.sourceFaceSet f.1 :=
+      q ∈ ⋃ f : Qatlas.TileFacesMeeting CN P.hCNcompact, Q.sourceFaceSet f.val :=
     Qatlas.coordinatePreimage_subset_sourceTileFacesMeeting
       CN P.hCNcompact ⟨hqU, hqCN⟩
   rw [Qatlas.sourceTileFacesMeeting_eq_levelFaces CN P.hCNcompact] at hqSelected
@@ -4284,9 +4285,9 @@ private theorem chartInduction_oldTarget_eq_implies_local
         Qatlas.tileFacesMeetingRelativeOldCoordinateSupport CN P.hCNcompact N
           (ChartInductionGeometry.extraLines P G.anchorLines) z
       let zU : U := ⟨source z, by
-        exact (Q.sourceHomeomorph.symm r).2⟩
+        exact (Q.sourceHomeomorph.symm r).property⟩
       have hzU : zU = Q.sourceHomeomorph.symm r := Subtype.ext rfl
-      change W.g zU.1 = _
+      change W.g zU.val = _
       rw [W.hgval zU]
       unfold e₁local
       apply congrArg Subtype.val
@@ -4296,7 +4297,7 @@ private theorem chartInduction_oldTarget_eq_implies_local
       rfl
     · exact (Q.sourceHomeomorph.symm
         (Qatlas.tileFacesMeetingRelativeOldCoordinateSupport CN P.hCNcompact N
-          (ChartInductionGeometry.extraLines P G.anchorLines) z)).2
+          (ChartInductionGeometry.extraLines P G.anchorLines) z)).property
   calc
     e₁local z = T₀.embed (source z) := hlocalOldEq.symm
     _ = T₀.embed q := congrArg T₀.embed hz
@@ -4336,7 +4337,7 @@ private theorem chartInduction_target_boundary
   have heq :
       G.targetEmbed x =
         (c.chart.symm
-          (G.targetMesh.coordinateEmbedInto c.kind.modelRegion hmeshModel x)).1 := by
+          (G.targetMesh.coordinateEmbedInto c.kind.modelRegion hmeshModel x)).val := by
     rfl
   rw [heq]
 
@@ -4359,7 +4360,7 @@ private theorem chartInduction_remainder_subset_target_interior
     c J P.N lines P.hN_arrangement P.hN_model
   refine ⟨c.chart.symm (P.straightening.remainderModel xD),
     ⟨P.straightening.remainderModel xD, hpInterior, rfl⟩, ?_⟩
-  change (c.chart.symm (c.chart (P.straightening.remainderToDomain xD))).1 = x
+  change (c.chart.symm (c.chart (P.straightening.remainderToDomain xD))).val = x
   rw [c.chart.symm_apply_apply]
   rfl
 
@@ -4484,11 +4485,11 @@ private theorem chartInduction_local_old_eq
     change
       (Q.sourceHomeomorph.symm
         (Qatlas.tileFacesMeetingRelativeOldCoordinateSupport
-          P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P G.anchorLines) z)).1 ∈ W.U
+          P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P G.anchorLines) z)).val ∈ W.U
     exact
       (Q.sourceHomeomorph.symm
         (Qatlas.tileFacesMeetingRelativeOldCoordinateSupport
-          P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P G.anchorLines) z)).2
+          P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P G.anchorLines) z)).property
   change frontierGlue W.U W.g T.embed (source z) = _
   rw [frontierGlue_of_mem hzU]
   let q : Q.complex.support :=
@@ -4496,7 +4497,7 @@ private theorem chartInduction_local_old_eq
       P.CN P.hCNcompact P.N (ChartInductionGeometry.extraLines P G.anchorLines) z
   let zU : W.U := ⟨source z, hzU⟩
   have hzUq : zU = Q.sourceHomeomorph.symm q := Subtype.ext rfl
-  change W.g zU.1 = _
+  change W.g zU.val = _
   rw [W.hgval zU]
   apply congrArg Subtype.val
   apply congrArg c.chart.symm
@@ -4516,24 +4517,24 @@ private noncomputable def ChartInductionFinishContext.fanSelectionData
     selectedSet := {p | R.homeo p ∈
       ⋃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
           s ∈ ChartInductionGeometry.selectedFaces P},
-        T.toIntrinsic.levelFaceCarrier s.1}
+        T.toIntrinsic.levelFaceCarrier s.val}
     localVertex_mem_selected := by
       intro u
       change R.homeo (G.localVertexPoint u) ∈
         ⋃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
             s ∈ ChartInductionGeometry.selectedFaces P},
-          T.toIntrinsic.levelFaceCarrier s.1
+          T.toIntrinsic.levelFaceCarrier s.val
       rw [← G.source_range]
       refine ⟨M.localComplex.vertexPoint u, ?_⟩
       exact G.localVertex_source u
     baseEdge_mem_selected := by
       intro f p hp ⟨u₀, hu₀⟩ ⟨u₁, hu₁⟩
       have hfirstLocal :
-          (M.marking.fanFirstVertex f.1).1 ∈ G.localVertexPoints := by
+          (M.marking.fanFirstVertex f.val).val ∈ G.localVertexPoints := by
         rw [← hu₀]
         exact Finset.mem_image.mpr ⟨u₀, Finset.mem_univ u₀, rfl⟩
       have hsecondLocal :
-          (M.marking.fanSecondVertex f.1).1 ∈ G.localVertexPoints := by
+          (M.marking.fanSecondVertex f.val).val ∈ G.localVertexPoints := by
         rw [← hu₁]
         exact Finset.mem_image.mpr ⟨u₁, Finset.mem_univ u₁, rfl⟩
       obtain ⟨s, hes⟩ :=
@@ -4558,7 +4559,7 @@ private theorem chartInduction_selected_lift
   change R.homeo p ∈
     ⋃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
         s ∈ ChartInductionGeometry.selectedFaces P},
-      T.toIntrinsic.levelFaceCarrier s.1 at hp
+      T.toIntrinsic.levelFaceCarrier s.val at hp
   rw [← G.source_range] at hp
   obtain ⟨z, hz⟩ := hp
   refine ⟨z, ?_⟩
@@ -4578,9 +4579,9 @@ private theorem chartInduction_oldTarget_agree_of_evaluation
         (ChartInductionGeometry.source P F.geometry.anchorLines z))
     (hcoords :
       (pushGeometricRealization F.certificate.oldCompactToCommon
-          (F.geometry.mixedOldComplex F.certificate).compactIntrinsic.faces xb).1 =
+          (F.geometry.mixedOldComplex F.certificate).compactIntrinsic.faces xb).val =
         (pushGeometricRealization F.geometry.mixedData.targetToCommon
-          F.geometry.targetMesh.triangles yb).1) :
+          F.geometry.targetMesh.triangles yb).val) :
     F.geometry.oldEmbed F.certificate xb = F.geometry.targetEmbed yb := by
   classical
   let G := F.geometry
@@ -4598,9 +4599,9 @@ private theorem chartInduction_oldTarget_agree_of_evaluation
   apply oldTarget_agree_of_local_evaluation
     K.compactEval (fun w ↦ R.homeo.symm (source w))
     (fun x ↦ (pushGeometricRealization C.oldCompactToCommon
-      K.compactIntrinsic.faces x).1)
-    (fun w ↦ (pushGeometricRealization M.targetToCommon M.localComplex.faces w).1)
-    (fun y ↦ (pushGeometricRealization M.targetToCommon G.targetMesh.triangles y).1)
+      K.compactIntrinsic.faces x).val)
+    (fun w ↦ (pushGeometricRealization M.targetToCommon M.localComplex.faces w).val)
+    (fun y ↦ (pushGeometricRealization M.targetToCommon G.targetMesh.triangles y).val)
     (fun p ↦ P.straightening.adjusted.embed (R.homeo p))
     (G.oldEmbed C) localMap G.targetEmbed
   · exact K.injective_compactEval
@@ -4616,7 +4617,7 @@ private theorem chartInduction_oldTarget_agree_of_evaluation
     refine ⟨x, hxEval, ?_⟩
     exact (MixedLocalFanCertificate.hasLocalCommonCoordinates_iff M C x w).mp hxCoord
   · intro w y hpush
-    have hwy : w.1 = y.1 :=
+    have hwy : w.val = y.val :=
       val_eq_of_pushGeometricRealization_eq M.targetToCommon
         M.localComplex.faces G.targetMesh.triangles w y hpush
     unfold localMap ChartInductionGeometry.targetEmbed
@@ -4635,7 +4636,7 @@ private theorem chartInduction_relabel_agree
         (F.certificate.relabelOldFaces F.geometry.mixedData))
       (y : GeometricRealization F.geometry.mixedData.CommonVertex
         (F.geometry.mixedData.relabelTargetFaces F.geometry.targetMesh.triangles)),
-      x.1 = y.1 →
+      x.val = y.val →
         F.certificate.relabelOldMap F.geometry.mixedData
             (F.geometry.oldEmbed F.certificate) x =
           F.geometry.mixedData.relabelTargetMap F.geometry.targetMesh.triangles
@@ -4679,7 +4680,7 @@ private theorem chartInduction_relabel_separate
           (F.geometry.oldEmbed F.certificate) x =
         F.geometry.mixedData.relabelTargetMap F.geometry.targetMesh.triangles
           F.geometry.targetEmbed y →
-      x.1 = y.1 := by
+      x.val = y.val := by
   let G := F.geometry
   let M := G.mixedData
   let C := F.certificate
@@ -4753,12 +4754,12 @@ private theorem finish_crossing_weld
 private theorem edge_subset_face_of_halfpoint_mem
     (K : IntrinsicTwoComplex) (d : K.Edge) (s : Finset K.Vertex)
     (hmid : K.edgePath d ⟨1 / 2, by constructor <;> norm_num⟩ ∈ K.faceCarrier s) :
-    d.1 ⊆ s := by
+    d.val ⊆ s := by
   intro v hv
   by_contra hvs
-  have hzero : (K.edgePath d ⟨1 / 2, by constructor <;> norm_num⟩).1 v = 0 :=
+  have hzero : (K.edgePath d ⟨1 / 2, by constructor <;> norm_num⟩).val v = 0 :=
     hmid v hvs
-  have hpos : 0 < (K.edgePath d ⟨1 / 2, by constructor <;> norm_num⟩).1 v := by
+  have hpos : 0 < (K.edgePath d ⟨1 / 2, by constructor <;> norm_num⟩).val v := by
     rw [K.edge_eq_pair d] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl
@@ -4777,7 +4778,7 @@ private theorem ChartInductionGeometry.canonicalInterfaceEdgeMarks_subset_local
     let G := ChartInductionGeometry.canonical P hT
     ∀ (s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
         s ∈ ChartInductionGeometry.selectedFaces P})
-      (e : (ChartInductionGeometry.subdivision P).refined.Edge), e.1 ⊆ s.1.1 →
+      (e : (ChartInductionGeometry.subdivision P).refined.Edge), e.val ⊆ s.val.val →
       ∀ p ∈ G.marking.edgeMarks e, p ∈ G.localVertexPoints := by
   classical
   dsimp only
@@ -4795,16 +4796,16 @@ private theorem ChartInductionGeometry.canonicalInterfaceEdgeMarks_subset_local
     · rcases Finset.mem_union.mp hpPrimary with hpLocal | hpMid
       · exact hpLocal
       · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpMid
-        have hdSubset : d.1 ⊆ e.1 := by
-          apply edge_subset_face_of_halfpoint_mem R.refined d e.1
+        have hdSubset : d.val ⊆ e.val := by
+          apply edge_subset_face_of_halfpoint_mem R.refined d e.val
           rw [hdp]
           exact hpEdge
         have hde : d = e := by
           apply Subtype.ext
           exact Finset.eq_of_subset_of_card_le hdSubset (by
-            rw [R.refined.card_of_mem_edges d.2, R.refined.card_of_mem_edges e.2])
+            rw [R.refined.card_of_mem_edges d.property, R.refined.card_of_mem_edges e.property])
         subst d
-        obtain ⟨i, hi⟩ := R.refined.exists_faceEdge_eq_of_subset s.1 e hes
+        obtain ⟨i, hi⟩ := R.refined.exists_faceEdge_eq_of_subset s.val e hes
         let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inr i⟩
         have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
         have hpoint : ChartInductionGeometry.anchorLevelPoint P a =
@@ -4815,27 +4816,27 @@ private theorem ChartInductionGeometry.canonicalInterfaceEdgeMarks_subset_local
         rw [← hdp, ← hpoint]
         exact ha
     · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpFirst
-      have hfirstEdge : R.refined.edgeFirst d ∈ e.1 := by
+      have hfirstEdge : R.refined.edgeFirst d ∈ e.val := by
         let w := R.refined.edgeFirstUsed d
-        exact (R.refined.vertexPoint_mem_faceCarrier_iff w e.1).mp (by
+        exact (R.refined.vertexPoint_mem_faceCarrier_iff w e.val).mp (by
           rw [R.refined.vertexPoint_edgeFirstUsed d, hdp]
           exact hpEdge)
-      let v : s.1.1 := ⟨R.refined.edgeFirst d, hes hfirstEdge⟩
+      let v : s.val.val := ⟨R.refined.edgeFirst d, hes hfirstEdge⟩
       let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inl v⟩
       have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
-      have heq : R.refined.edgeFirstPoint d = R.refined.facePoint s.1 v := Subtype.ext rfl
+      have heq : R.refined.edgeFirstPoint d = R.refined.facePoint s.val v := Subtype.ext rfl
       rw [← hdp, heq]
       exact ha
   · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpSecond
-    have hsecondEdge : R.refined.edgeSecond d ∈ e.1 := by
+    have hsecondEdge : R.refined.edgeSecond d ∈ e.val := by
       let w := R.refined.edgeSecondUsed d
-      exact (R.refined.vertexPoint_mem_faceCarrier_iff w e.1).mp (by
+      exact (R.refined.vertexPoint_mem_faceCarrier_iff w e.val).mp (by
         rw [R.refined.vertexPoint_edgeSecondUsed d, hdp]
         exact hpEdge)
-    let v : s.1.1 := ⟨R.refined.edgeSecond d, hes hsecondEdge⟩
+    let v : s.val.val := ⟨R.refined.edgeSecond d, hes hsecondEdge⟩
     let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inl v⟩
     have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
-    have heq : R.refined.edgeSecondPoint d = R.refined.facePoint s.1 v := Subtype.ext rfl
+    have heq : R.refined.edgeSecondPoint d = R.refined.facePoint s.val v := Subtype.ext rfl
     rw [← hdp, heq]
     exact ha
 
@@ -4850,7 +4851,7 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_marking_subset_loca
         s ∈ ChartInductionGeometry.selectedFaces P})
       (p : (ChartInductionGeometry.subdivision P).refined.realization),
       p ∈ G.marking.points →
-      p ∈ (ChartInductionGeometry.subdivision P).refined.faceCarrier s.1.1 →
+      p ∈ (ChartInductionGeometry.subdivision P).refined.faceCarrier s.val.val →
       p ∈ G.localVertexPoints := by
   classical
   dsimp only
@@ -4865,11 +4866,11 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_marking_subset_loca
     · rcases Finset.mem_union.mp hpPrimary with hpLocal | hpMid
       · exact hpLocal
       · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpMid
-        have hdSubset : d.1 ⊆ s.1.1 := by
-          apply edge_subset_face_of_halfpoint_mem R.refined d s.1.1
+        have hdSubset : d.val ⊆ s.val.val := by
+          apply edge_subset_face_of_halfpoint_mem R.refined d s.val.val
           rw [hdp]
           exact hpFace
-        obtain ⟨i, hi⟩ := R.refined.exists_faceEdge_eq_of_subset s.1 d hdSubset
+        obtain ⟨i, hi⟩ := R.refined.exists_faceEdge_eq_of_subset s.val d hdSubset
         let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inr i⟩
         have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
         have hpoint : ChartInductionGeometry.anchorLevelPoint P a =
@@ -4880,39 +4881,39 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_marking_subset_loca
         rw [← hdp, ← hpoint]
         exact ha
     · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpFirst
-      have hfirstFace : R.refined.edgeFirst d ∈ s.1.1 := by
+      have hfirstFace : R.refined.edgeFirst d ∈ s.val.val := by
         let w := R.refined.edgeFirstUsed d
-        exact (R.refined.vertexPoint_mem_faceCarrier_iff w s.1.1).mp (by
+        exact (R.refined.vertexPoint_mem_faceCarrier_iff w s.val.val).mp (by
           rw [R.refined.vertexPoint_edgeFirstUsed d, hdp]
           exact hpFace)
-      let v : s.1.1 := ⟨R.refined.edgeFirst d, hfirstFace⟩
+      let v : s.val.val := ⟨R.refined.edgeFirst d, hfirstFace⟩
       let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inl v⟩
       have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
-      have heq : R.refined.edgeFirstPoint d = R.refined.facePoint s.1 v := Subtype.ext rfl
+      have heq : R.refined.edgeFirstPoint d = R.refined.facePoint s.val v := Subtype.ext rfl
       rw [← hdp, heq]
       exact ha
   · obtain ⟨d, -, hdp⟩ := Finset.mem_image.mp hpSecond
-    have hsecondFace : R.refined.edgeSecond d ∈ s.1.1 := by
+    have hsecondFace : R.refined.edgeSecond d ∈ s.val.val := by
       let w := R.refined.edgeSecondUsed d
-      exact (R.refined.vertexPoint_mem_faceCarrier_iff w s.1.1).mp (by
+      exact (R.refined.vertexPoint_mem_faceCarrier_iff w s.val.val).mp (by
         rw [R.refined.vertexPoint_edgeSecondUsed d, hdp]
         exact hpFace)
-    let v : s.1.1 := ⟨R.refined.edgeSecond d, hsecondFace⟩
+    let v : s.val.val := ⟨R.refined.edgeSecond d, hsecondFace⟩
     let a : ChartInductionGeometry.LevelAnchor P := ⟨s, Sum.inl v⟩
     have ha := ChartInductionGeometry.canonicalAnchor_mem_localVertexPoints P a
-    have heq : R.refined.edgeSecondPoint d = R.refined.facePoint s.1 v := Subtype.ext rfl
+    have heq : R.refined.edgeSecondPoint d = R.refined.facePoint s.val v := Subtype.ext rfl
     rw [← hdp, heq]
     exact ha
 
 private theorem edge_subset_face_of_open_edgePoint
     (K : IntrinsicTwoComplex) (e : K.Edge) (s : K.Face) (q : K.realization)
-    (hqOpen : q ∈ K.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1})
-    (hqFace : q ∈ K.faceCarrier s.1) : e.1 ⊆ s.1 := by
+    (hqOpen : q ∈ K.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1})
+    (hqFace : q ∈ K.faceCarrier s.val) : e.val ⊆ s.val := by
   rintro v hv
   obtain ⟨r, hr, hqr⟩ := hqOpen
   by_contra hvs
-  have hzero : q.1 v = 0 := hqFace v hvs
-  have hpositive : 0 < (K.edgePath e r).1 v := by
+  have hzero : q.val v = 0 := hqFace v hvs
+  have hpositive : 0 < (K.edgePath e r).val v := by
     rw [K.edge_eq_pair e] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl
@@ -4931,10 +4932,10 @@ private theorem ChartInductionGeometry.canonicalLocalMark_endpoint_or_selectedEd
     (P : CrossingWeldPatchContext S c T A) (hT : RadoInvariant T A)
     (e : (ChartInductionGeometry.subdivision P).refined.Edge)
     (p : (ChartInductionGeometry.subdivision P).refined.realization)
-    (hpEdge : p ∈ (ChartInductionGeometry.subdivision P).refined.faceCarrier e.1)
+    (hpEdge : p ∈ (ChartInductionGeometry.subdivision P).refined.faceCarrier e.val)
     (hpLocal : p ∈ (ChartInductionGeometry.canonical P hT).localVertexPoints) :
     (∃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
-        s ∈ ChartInductionGeometry.selectedFaces P}, e.1 ⊆ s.1.1) ∨
+        s ∈ ChartInductionGeometry.selectedFaces P}, e.val ⊆ s.val.val) ∨
       p = (ChartInductionGeometry.subdivision P).refined.edgeFirstPoint e ∨
       p = (ChartInductionGeometry.subdivision P).refined.edgeSecondPoint e := by
   classical
@@ -4942,25 +4943,25 @@ private theorem ChartInductionGeometry.canonicalLocalMark_endpoint_or_selectedEd
   let R := ChartInductionGeometry.subdivision P
   let localComplex := ChartInductionGeometry.localComplex P G.anchorLines
   obtain ⟨u, -, hup⟩ := Finset.mem_image.mp hpLocal
-  obtain ⟨t, ht, hut⟩ := u.2
+  obtain ⟨t, ht, hut⟩ := u.property
   let tf : localComplex.Face := ⟨t, ht⟩
-  let uv : {v // v ∈ tf.1} := ⟨u.1, hut⟩
-  have huFace : G.localVertexPoint u ∈ R.refined.faceCarrier (G.localFaceParent tf).1.1 := by
-    have huv : (⟨uv.1, ⟨tf.1, tf.2, uv.2⟩⟩ : localComplex.UsedVertex) = u :=
+  let uv : {v // v ∈ tf.val} := ⟨u.val, hut⟩
+  have huFace : G.localVertexPoint u ∈ R.refined.faceCarrier (G.localFaceParent tf).val.val := by
+    have huv : (⟨uv.val, ⟨tf.val, tf.property, uv.property⟩⟩ : localComplex.UsedVertex) = u :=
       Subtype.ext rfl
     change ChartInductionGeometry.canonicalLocalVertexPoint P u ∈
       (ChartInductionGeometry.subdivision P).refined.faceCarrier
-        (ChartInductionGeometry.canonicalLocalFaceParent P tf).1.1
+        (ChartInductionGeometry.canonicalLocalFaceParent P tf).val.val
     rw [← huv]
     exact ChartInductionGeometry.canonicalLocalVertexPoint_mem_face P tf uv
-  have hpFace : p ∈ R.refined.faceCarrier (G.localFaceParent tf).1.1 := by
+  have hpFace : p ∈ R.refined.faceCarrier (G.localFaceParent tf).val.val := by
     rw [← hup]
     exact huFace
-  by_cases hes : e.1 ⊆ (G.localFaceParent tf).1.1
+  by_cases hes : e.val ⊆ (G.localFaceParent tf).val.val
   · exact Or.inl ⟨G.localFaceParent tf, hes⟩
   · let r := R.refined.edgeParameter e p hpEdge
     have hpath : R.refined.edgePath e r = p := R.refined.edgePath_edgeParameter e p hpEdge
-    by_cases hr0 : r.1 = 0
+    by_cases hr0 : r.val = 0
     · exact Or.inr (Or.inl (calc
         p = R.refined.edgePath e r := hpath.symm
         _ = R.refined.edgePath e ⟨0, by simp only [Set.mem_Icc, Std.le_refl, zero_le_one,
@@ -4968,7 +4969,7 @@ private theorem ChartInductionGeometry.canonicalLocalMark_endpoint_or_selectedEd
           apply congrArg (R.refined.edgePath e)
           exact Subtype.ext hr0
         _ = R.refined.edgeFirstPoint e := R.refined.edgePath_zero e))
-    · by_cases hr1 : r.1 = 1
+    · by_cases hr1 : r.val = 1
       · exact Or.inr (Or.inr (calc
           p = R.refined.edgePath e r := hpath.symm
           _ = R.refined.edgePath e ⟨1, by simp only [Set.mem_Icc, zero_le_one, Std.le_refl,
@@ -4976,10 +4977,10 @@ private theorem ChartInductionGeometry.canonicalLocalMark_endpoint_or_selectedEd
             apply congrArg (R.refined.edgePath e)
             exact Subtype.ext hr1
           _ = R.refined.edgeSecondPoint e := R.refined.edgePath_one e))
-      · have hrOpen : 0 < r.1 ∧ r.1 < 1 :=
-          ⟨lt_of_le_of_ne r.2.1 (Ne.symm hr0), lt_of_le_of_ne r.2.2 hr1⟩
+      · have hrOpen : 0 < r.val ∧ r.val < 1 :=
+          ⟨lt_of_le_of_ne r.property.1 (Ne.symm hr0), lt_of_le_of_ne r.property.2 hr1⟩
         exact (hes (edge_subset_face_of_open_edgePoint R.refined e
-          (G.localFaceParent tf).1 p ⟨r, hrOpen, hpath⟩ hpFace)).elim
+          (G.localFaceParent tf).val p ⟨r, hrOpen, hpath⟩ hpFace)).elim
 
 private theorem ChartInductionGeometry.canonicalSelectedFace_of_fanInterval_endpoints_local
     {S : Type*} [TopologicalSpace S]
@@ -4990,27 +4991,27 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_of_fanInterval_endp
     let G := ChartInductionGeometry.canonical P hT
     ∀ (f : G.mixedData.OutsideFanFace),
       G.marking.edgeIntervalFirst
-          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.1.1 f.1.2.1)
-          f.1.2.2 ∈ G.localVertexPoints →
+          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.val.1 f.val.2.1)
+          f.val.2.2 ∈ G.localVertexPoints →
       G.marking.edgeIntervalSecond
-          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.1.1 f.1.2.1)
-          f.1.2.2 ∈ G.localVertexPoints →
+          ((ChartInductionGeometry.subdivision P).refined.faceEdge f.val.1 f.val.2.1)
+          f.val.2.2 ∈ G.localVertexPoints →
       ∃ s : {s : T.toIntrinsic.LevelFace (ChartInductionGeometry.n P) //
           s ∈ ChartInductionGeometry.selectedFaces P},
-        ((ChartInductionGeometry.subdivision P).refined.faceEdge f.1.1 f.1.2.1).1 ⊆
-          s.1.1 := by
+        ((ChartInductionGeometry.subdivision P).refined.faceEdge f.val.1 f.val.2.1).val ⊆
+          s.val.val := by
   classical
   dsimp only
   let G := ChartInductionGeometry.canonical P hT
   let R := ChartInductionGeometry.subdivision P
   intro f hp₀ hp₁
-  let e := R.refined.faceEdge f.1.1 f.1.2.1
-  let p₀ := G.marking.edgeIntervalFirst e f.1.2.2
-  let p₁ := G.marking.edgeIntervalSecond e f.1.2.2
-  have hp₀Edge : p₀ ∈ R.refined.faceCarrier e.1 :=
-    G.marking.edgeIntervalFirst_mem_faceCarrier e f.1.2.2
-  have hp₁Edge : p₁ ∈ R.refined.faceCarrier e.1 :=
-    G.marking.edgeIntervalSecond_mem_faceCarrier e f.1.2.2
+  let e := R.refined.faceEdge f.val.1 f.val.2.1
+  let p₀ := G.marking.edgeIntervalFirst e f.val.2.2
+  let p₁ := G.marking.edgeIntervalSecond e f.val.2.2
+  have hp₀Edge : p₀ ∈ R.refined.faceCarrier e.val :=
+    G.marking.edgeIntervalFirst_mem_faceCarrier e f.val.2.2
+  have hp₁Edge : p₁ ∈ R.refined.faceCarrier e.val :=
+    G.marking.edgeIntervalSecond_mem_faceCarrier e f.val.2.2
   rcases ChartInductionGeometry.canonicalLocalMark_endpoint_or_selectedEdge
       P hT e p₀ hp₀Edge hp₀ with hs | hp₀End
   · exact hs
@@ -5018,7 +5019,7 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_of_fanInterval_endp
       P hT e p₁ hp₁Edge hp₁ with hs | hp₁End
   · exact hs
   have hparamPath (r : Set.Icc (0 : ℝ) 1) :
-      G.marking.edgeParameterValue e (R.refined.edgePath e r) = r.1 := by
+      G.marking.edgeParameterValue e (R.refined.edgePath e r) = r.val := by
     rw [G.marking.edgeParameterValue_eq e (by
         rw [← R.refined.range_edgePath e]
         exact ⟨r, rfl⟩),
@@ -5041,19 +5042,19 @@ private theorem ChartInductionGeometry.canonicalSelectedFace_of_fanInterval_endp
       (R.refined.edgePath e edgeHalf) = 1 / 2 := by rw [hparamPath]
   rcases hp₀End with hp₀First | hp₀Second <;>
     rcases hp₁End with hp₁First | hp₁Second
-  · exact False.elim (G.marking.edgeIntervalFirst_ne_second e f.1.2.2
+  · exact False.elim (G.marking.edgeIntervalFirst_ne_second e f.val.2.2
       (hp₀First.trans hp₁First.symm))
   · exfalso
-    apply G.marking.not_edgeMark_parameter_mem_Ioo e f.1.2.2 hmidMark
+    apply G.marking.not_edgeMark_parameter_mem_Ioo e f.val.2.2 hmidMark
     change G.marking.edgeParameterValue e (R.refined.edgePath e edgeHalf) ∈
       Set.Ioo (G.marking.edgeParameterValue e p₀) (G.marking.edgeParameterValue e p₁)
     rw [hp₀First, hp₁Second, hfirstParam, hsecondParam, hmidParam]
     norm_num
-  · have hlt := G.marking.edgeInterval_parameter_lt e f.1.2.2
+  · have hlt := G.marking.edgeInterval_parameter_lt e f.val.2.2
     change G.marking.edgeParameterValue e p₀ < G.marking.edgeParameterValue e p₁ at hlt
     rw [hp₀Second, hp₁First, hsecondParam, hfirstParam] at hlt
     norm_num at hlt
-  · exact False.elim (G.marking.edgeIntervalFirst_ne_second e f.1.2.2
+  · exact False.elim (G.marking.edgeIntervalFirst_ne_second e f.val.2.2
       (hp₀Second.trans hp₁Second.symm))
 
 
@@ -5111,10 +5112,10 @@ private theorem exists_canonicalMixedMapCertificate
             (stdSimplex.continuous_map
               (univMapSubtypeEquiv
                 (localFaceOldVertexEmbedding t)))))
-    · exact boundaryMarking.continuous_globalFanFaceMap f.1 |>.comp
+    · exact boundaryMarking.continuous_globalFanFaceMap f.val |>.comp
         (stdSimplex.continuous_map
           (finsetMapSubtypeEquiv fanOldVertexEmbedding
-            (boundaryMarking.globalFanFaceVertices f.1)).symm)
+            (boundaryMarking.globalFanFaceVertices f.val)).symm)
   have localMixedExtended_apply
       (t : localSourceComplex.Face)
       (x : stdSimplex ℝ
@@ -5123,9 +5124,9 @@ private theorem exists_canonicalMixedMapCertificate
       extendFaceCoordinates
           (mixedOldFaceVertices (Sum.inl t)) x
           (localOldVertexEmbedding u) =
-        extendFaceCoordinates t.1
+        extendFaceCoordinates t.val
           (relabelUnivSimplex
-            (localFaceOldVertexEmbedding t) x) u.1 :=
+            (localFaceOldVertexEmbedding t) x) u.val :=
     mixedData.localMixedExtended_apply t x u
   have localMixedFaceMap_eq_iff
       {t u : localSourceComplex.Face}
@@ -5164,22 +5165,22 @@ private theorem exists_canonicalMixedMapCertificate
           extendFaceCoordinates
             (mixedOldFaceVertices (Sum.inr g)) y := by
     change
-      boundaryMarking.globalFanFaceMap f.1
+      boundaryMarking.globalFanFaceMap f.val
           (relabelFaceSimplex fanOldVertexEmbedding
-            (boundaryMarking.globalFanFaceVertices f.1) x) =
-        boundaryMarking.globalFanFaceMap g.1
+            (boundaryMarking.globalFanFaceVertices f.val) x) =
+        boundaryMarking.globalFanFaceMap g.val
           (relabelFaceSimplex fanOldVertexEmbedding
-            (boundaryMarking.globalFanFaceVertices g.1) y) ↔ _
+            (boundaryMarking.globalFanFaceVertices g.val) y) ↔ _
     rw [boundaryMarking.globalFanFaceMap_eq_iff]
     exact relabelFaceSimplex_extended_eq_iff
       fanOldVertexEmbedding
   have mixedOldFaceMap_val
       (f : MixedOldFace)
       (x : stdSimplex ℝ {v // v ∈ mixedOldFaceVertices f}) :
-      (mixedOldFaceMap f x).1 =
+      (mixedOldFaceMap f x).val =
         fun k ↦ ∑ v : OldVertex,
           extendFaceCoordinates (mixedOldFaceVertices f) x v *
-            v.1.1 k :=
+            v.val.val k :=
     mixedData.mixedOldFaceMap_val_of_local geometry.localFaceMap_val f x
   let mixedFaceSimplexLineMap
       (f : MixedOldFace)
@@ -5193,9 +5194,9 @@ private theorem exists_canonicalMixedMapCertificate
       (r : Set.Icc (0 : ℝ) 1) :
       extendFaceCoordinates (mixedOldFaceVertices f)
           (mixedFaceSimplexLineMap f x y r) =
-        (1 - r.1) •
+        (1 - r.val) •
             extendFaceCoordinates (mixedOldFaceVertices f) x +
-          r.1 •
+          r.val •
             extendFaceCoordinates (mixedOldFaceVertices f) y := by
     exact extendFaceCoordinates_simplexLineMap
       (mixedOldFaceVertices f) x y r
@@ -5203,9 +5204,9 @@ private theorem exists_canonicalMixedMapCertificate
       (f : MixedOldFace)
       (x y : stdSimplex ℝ {v // v ∈ mixedOldFaceVertices f})
       (r : Set.Icc (0 : ℝ) 1) :
-      (mixedOldFaceMap f (mixedFaceSimplexLineMap f x y r)).1 =
+      (mixedOldFaceMap f (mixedFaceSimplexLineMap f x y r)).val =
         AffineMap.lineMap
-          (mixedOldFaceMap f x).1 (mixedOldFaceMap f y).1 r.1 := by
+          (mixedOldFaceMap f x).val (mixedOldFaceMap f y).val r.val := by
     rw [mixedOldFaceMap_val,
       extend_mixedFaceSimplexLineMap,
       mixedOldFaceMap_val, mixedOldFaceMap_val]
@@ -5214,18 +5215,18 @@ private theorem exists_canonicalMixedMapCertificate
       AffineMap.lineMap_apply_module]
     calc
       (∑ v,
-          ((1 - r.1) *
+          ((1 - r.val) *
                 extendFaceCoordinates (mixedOldFaceVertices f) x v +
-              r.1 *
+              r.val *
                 extendFaceCoordinates (mixedOldFaceVertices f) y v) *
-            v.1.1 k) =
+            v.val.val k) =
           ∑ v,
-            ((1 - r.1) *
+            ((1 - r.val) *
                 (extendFaceCoordinates
-                    (mixedOldFaceVertices f) x v * v.1.1 k) +
-              r.1 *
+                    (mixedOldFaceVertices f) x v * v.val.val k) +
+              r.val *
                 (extendFaceCoordinates
-                    (mixedOldFaceVertices f) y v * v.1.1 k)) := by
+                    (mixedOldFaceVertices f) y v * v.val.val k)) := by
         apply Finset.sum_congr rfl
         intro v _
         ring
@@ -5236,16 +5237,16 @@ private theorem exists_canonicalMixedMapCertificate
       (v : {v // v ∈ mixedOldFaceVertices f}) :
       extendFaceCoordinates (mixedOldFaceVertices f)
           (stdSimplex.vertex v) =
-        Pi.single v.1 1 :=
+        Pi.single v.val 1 :=
     extendFaceCoordinates_vertex (mixedOldFaceVertices f) v
   have mixedOldFaceMap_vertex
       (f : MixedOldFace)
       (v : {v // v ∈ mixedOldFaceVertices f}) :
-      mixedOldFaceMap f (stdSimplex.vertex v) = v.1.1 := by
+      mixedOldFaceMap f (stdSimplex.vertex v) = v.val.val := by
     apply Subtype.ext
     rw [mixedOldFaceMap_val]
     exact barycentricVertex_sum
-      (mixedOldFaceVertices f) v (fun w k ↦ w.1.1 k)
+      (mixedOldFaceVertices f) v (fun w k ↦ w.val.val k)
   exact ⟨⟨mixedOldFaceVertices_card, continuous_mixedOldFaceMap, mixedOldFaceMap_val,
     localMixedFaceMap_eq_iff, fanMixedFaceMap_eq_iff,
     mixedOldFaceMap_simplexLineMap, mixedOldFaceMap_vertex⟩⟩
@@ -5259,16 +5260,16 @@ private theorem MixedMapCertificate.localExtended_eq_single
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x =
       Pi.single (M.localOldVertexEmbedding u) 1 := by
   let tu : M.localComplex.Face :=
-    ⟨Classical.choose u.2, (Classical.choose_spec u.2).1⟩
-  let uv : {v // v ∈ tu.1} :=
-    ⟨u.1, (Classical.choose_spec u.2).2⟩
+    ⟨Classical.choose u.property, (Classical.choose_spec u.property).1⟩
+  let uv : {v // v ∈ tu.val} :=
+    ⟨u.val, (Classical.choose_spec u.property).2⟩
   have huv : M.localFaceOldVertexEmbedding tu uv = M.localOldVertexEmbedding u := by
     apply Subtype.ext
     rfl
   have huMem : M.localOldVertexEmbedding u ∈
       M.mixedOldFaceVertices (Sum.inl tu) := by
     change M.localOldVertexEmbedding u ∈
-      (Finset.univ : Finset {v // v ∈ tu.1}).map
+      (Finset.univ : Finset {v // v ∈ tu.val}).map
         (M.localFaceOldVertexEmbedding tu)
     rw [← huv]
     exact mem_map_univ (M.localFaceOldVertexEmbedding tu) uv
@@ -5278,14 +5279,14 @@ private theorem MixedMapCertificate.localExtended_eq_single
       M.localVertexPoint u := by
     calc
       M.mixedOldFaceMap (Sum.inl tu) (stdSimplex.vertex w) =
-          w.1.1 := C.mixedOldFaceMap_vertex (Sum.inl tu) w
+          w.val.val := C.mixedOldFaceMap_vertex (Sum.inl tu) w
       _ = M.localVertexPoint u := rfl
   have hcoords := C.localMixedFaceMap_eq_iff.mp (hxu.trans hmapw.symm)
   calc
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl t)) x =
         extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inl tu))
           (stdSimplex.vertex w) := hcoords
-    _ = Pi.single w.1 1 :=
+    _ = Pi.single w.val 1 :=
       extendFaceCoordinates_vertex (M.mixedOldFaceVertices (Sum.inl tu)) w
     _ = Pi.single (M.localOldVertexEmbedding u) 1 := by rfl
 
@@ -5293,35 +5294,35 @@ private theorem MixedMapCertificate.fanExtended_eq_single
     {M : MixedLocalFanData} (C : MixedMapCertificate M)
     (f : M.OutsideFanFace)
     (y : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)})
-    (v : {p // p ∈ M.marking.fanFaceVertices f.1})
-    (hyv : M.mixedOldFaceMap (Sum.inr f) y = v.1) :
+    (v : {p // p ∈ M.marking.fanFaceVertices f.val})
+    (hyv : M.mixedOldFaceMap (Sum.inr f) y = v.val) :
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y =
       Pi.single
-        (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.1 v)) 1 := by
-  let gv : M.marking.FanVertex := M.marking.fanVertexEmbedding f.1 v
-  have hgvMem : gv ∈ M.marking.globalFanFaceVertices f.1 :=
-    fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.1 v
+        (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.val v)) 1 := by
+  let gv : M.marking.FanVertex := M.marking.fanVertexEmbedding f.val v
+  have hgvMem : gv ∈ M.marking.globalFanFaceVertices f.val :=
+    fanVertexEmbedding_mem_globalFanFaceVertices M.marking f.val v
   have hOldMem : M.fanOldVertexEmbedding gv ∈
       M.mixedOldFaceVertices (Sum.inr f) := by
     change M.fanOldVertexEmbedding gv ∈
-      (M.marking.globalFanFaceVertices f.1).map M.fanOldVertexEmbedding
+      (M.marking.globalFanFaceVertices f.val).map M.fanOldVertexEmbedding
     exact mem_finset_map M.fanOldVertexEmbedding _ hgvMem
   let w : {v // v ∈ M.mixedOldFaceVertices (Sum.inr f)} :=
     ⟨M.fanOldVertexEmbedding gv, hOldMem⟩
-  have hmapw : M.mixedOldFaceMap (Sum.inr f) (stdSimplex.vertex w) = v.1 := by
+  have hmapw : M.mixedOldFaceMap (Sum.inr f) (stdSimplex.vertex w) = v.val := by
     calc
       M.mixedOldFaceMap (Sum.inr f) (stdSimplex.vertex w) =
-          w.1.1 := C.mixedOldFaceMap_vertex (Sum.inr f) w
-      _ = v.1 := rfl
+          w.val.val := C.mixedOldFaceMap_vertex (Sum.inr f) w
+      _ = v.val := rfl
   have hcoords := C.fanMixedFaceMap_eq_iff.mp (hyv.trans hmapw.symm)
   calc
     extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f)) y =
         extendFaceCoordinates (M.mixedOldFaceVertices (Sum.inr f))
           (stdSimplex.vertex w) := hcoords
-    _ = Pi.single w.1 1 :=
+    _ = Pi.single w.val 1 :=
       extendFaceCoordinates_vertex (M.mixedOldFaceVertices (Sum.inr f)) w
     _ = Pi.single
-        (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.1 v)) 1 := by rfl
+        (M.fanOldVertexEmbedding (M.marking.fanVertexEmbedding f.val v)) 1 := by rfl
 
 private theorem MixedMapCertificate.map_eq_of_extendedCoordinates
     {M : MixedLocalFanData} (C : MixedMapCertificate M)
@@ -5338,20 +5339,20 @@ private structure MixedLocalBarycentricCertificate
     (M : MixedLocalFanData) (parentFace : M.localComplex.Face → M.ambient.Face) where
   localMixedFaceMap_mem_parent : ∀ (t : M.localComplex.Face)
       (x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}),
-    M.mixedOldFaceMap (Sum.inl t) x ∈ M.ambient.faceCarrier (parentFace t).1
+    M.mixedOldFaceMap (Sum.inl t) x ∈ M.ambient.faceCarrier (parentFace t).val
   localVertexPoint_mem_marking : ∀ v : M.localComplex.UsedVertex,
     M.localVertexPoint v ∈ M.marking.points
   positive_localVertex_mem_edge : ∀ (t : M.localComplex.Face)
-      (x : stdSimplex ℝ {v // v ∈ t.1}) (e : M.ambient.Edge),
-    M.localFaceMap t x ∈ M.ambient.faceCarrier e.1 →
-      ∀ (v : {v // v ∈ t.1}), 0 < x v →
-        M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈ M.ambient.faceCarrier e.1
+      (x : stdSimplex ℝ {v // v ∈ t.val}) (e : M.ambient.Edge),
+    M.localFaceMap t x ∈ M.ambient.faceCarrier e.val →
+      ∀ (v : {v // v ∈ t.val}), 0 < x v →
+        M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈ M.ambient.faceCarrier e.val
   localFace_edgeParameter_eq_sum : ∀ (t : M.localComplex.Face)
-      (x : stdSimplex ℝ {v // v ∈ t.1}) (e : M.ambient.Edge),
-    M.localFaceMap t x ∈ M.ambient.faceCarrier e.1 →
+      (x : stdSimplex ℝ {v // v ∈ t.val}) (e : M.ambient.Edge),
+    M.localFaceMap t x ∈ M.ambient.faceCarrier e.val →
       M.marking.edgeParameterValue e (M.localFaceMap t x) =
-        ∑ v : {v // v ∈ t.1}, x v * M.marking.edgeParameterValue e
-          (M.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)
+        ∑ v : {v // v ∈ t.val}, x v * M.marking.edgeParameterValue e
+          (M.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)
 
 private theorem exists_canonicalMixedLocalBarycentricCertificate
     {S : Type*} [TopologicalSpace S]
@@ -5361,7 +5362,7 @@ private theorem exists_canonicalMixedLocalBarycentricCertificate
     (P : CrossingWeldPatchContext S c T A) (hT : RadoInvariant T A) :
     let G := ChartInductionGeometry.canonical P hT
     Nonempty (MixedLocalBarycentricCertificate G.mixedData
-      (fun t ↦ (G.localFaceParent t).1)) := by
+      (fun t ↦ (G.localFaceParent t).val)) := by
   classical
   dsimp only
   let G : ChartInductionGeometry S c T A P := ChartInductionGeometry.canonical P hT
@@ -5374,15 +5375,15 @@ private theorem exists_canonicalMixedLocalBarycentricCertificate
   have hmemParent (t : L.Face)
       (x : stdSimplex ℝ {v // v ∈ M.mixedOldFaceVertices (Sum.inl t)}) :
       M.mixedOldFaceMap (Sum.inl t) x ∈
-        R.refined.faceCarrier (G.localFaceParent t).1.1 := by
+        R.refined.faceCarrier (G.localFaceParent t).val.val := by
     let x₀ := relabelUnivSimplex (M.localFaceOldVertexEmbedding t) x
     let z := L.faceStandardMap t x₀
-    have hzSupport : ∀ v ∉ t.1, z.1 v = 0 := by
+    have hzSupport : ∀ v ∉ t.val, z.val v = 0 := by
       intro v hv
       rw [L.faceStandardMap_val]
-      exact extendFaceCoordinates_of_notMem t.1 x₀ hv
+      exact extendFaceCoordinates_of_notMem t.val x₀ hv
     obtain ⟨q, hqFace, hq⟩ := hcontains t z hzSupport
-    change R.homeo.symm (source z) ∈ R.refined.faceCarrier (G.localFaceParent t).1.1
+    change R.homeo.symm (source z) ∈ R.refined.faceCarrier (G.localFaceParent t).val.val
     have heq : R.homeo.symm (source z) = q := by
       apply R.homeo.injective
       rw [R.homeo.apply_symm_apply]
@@ -5392,46 +5393,47 @@ private theorem exists_canonicalMixedLocalBarycentricCertificate
     apply IntrinsicTwoComplex.EdgeMarking.subset_points_ofFinset
     apply Finset.mem_union_left
     exact Finset.mem_image.mpr ⟨v, Finset.mem_univ v, rfl⟩
-  have hpositive (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.1})
-      (e : R.refined.Edge) (hqEdge : M.localFaceMap t x ∈ R.refined.faceCarrier e.1)
-      (v : {v // v ∈ t.1}) (hv : 0 < x v) :
-      G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩ ∈ R.refined.faceCarrier e.1 := by
+  have hpositive (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.val})
+      (e : R.refined.Edge) (hqEdge : M.localFaceMap t x ∈ R.refined.faceCarrier e.val)
+      (v : {v // v ∈ t.val}) (hv : 0 < x v) :
+      G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩ ∈
+        R.refined.faceCarrier e.val := by
     intro k hk
     have hmap := congrFun (hlocalFaceMap t x) k
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hmap
-    have hsumZero : (∑ w : {w // w ∈ t.1}, x w *
-        (G.localVertexPoint ⟨w.1, ⟨t.1, t.2, w.2⟩⟩).1 k) = 0 := by
+    have hsumZero : (∑ w : {w // w ∈ t.val}, x w *
+        (G.localVertexPoint ⟨w.val, ⟨t.val, t.property, w.property⟩⟩).val k) = 0 := by
       rw [← hmap]
       exact hqEdge k hk
     have htermNonneg : 0 ≤ x v *
-        (G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k :=
-      mul_nonneg (x.2.1 v)
-        ((G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).2.1.1 k)
+        (G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k :=
+      mul_nonneg (x.property.1 v)
+        ((G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).property.1.1 k)
     have htermLe : x v *
-          (G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k ≤
-        ∑ w : {w // w ∈ t.1}, x w *
-          (G.localVertexPoint ⟨w.1, ⟨t.1, t.2, w.2⟩⟩).1 k := by
+          (G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k ≤
+        ∑ w : {w // w ∈ t.val}, x w *
+          (G.localVertexPoint ⟨w.val, ⟨t.val, t.property, w.property⟩⟩).val k := by
       simpa only using (Finset.single_le_sum
-        (s := (Finset.univ : Finset {w // w ∈ t.1})) (a := v)
+        (s := (Finset.univ : Finset {w // w ∈ t.val})) (a := v)
         (f := fun w ↦ x w *
-          (G.localVertexPoint ⟨w.1, ⟨t.1, t.2, w.2⟩⟩).1 k)
+          (G.localVertexPoint ⟨w.val, ⟨t.val, t.property, w.property⟩⟩).val k)
         (by
           intro w _
-          exact mul_nonneg (x.2.1 w)
-            ((G.localVertexPoint ⟨w.1, ⟨t.1, t.2, w.2⟩⟩).2.1.1 k))
+          exact mul_nonneg (x.property.1 w)
+            ((G.localVertexPoint ⟨w.val, ⟨t.val, t.property, w.property⟩⟩).property.1.1 k))
         (Finset.mem_univ v))
     have hprod : x v *
-        (G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩).1 k = 0 := by
+        (G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩).val k = 0 := by
       apply le_antisymm
       · rw [hsumZero] at htermLe
         exact htermLe
       · exact htermNonneg
     exact (mul_eq_zero.mp hprod).resolve_left hv.ne'
-  have hparameter (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.1})
-      (e : R.refined.Edge) (hqEdge : M.localFaceMap t x ∈ R.refined.faceCarrier e.1) :
+  have hparameter (t : L.Face) (x : stdSimplex ℝ {v // v ∈ t.val})
+      (e : R.refined.Edge) (hqEdge : M.localFaceMap t x ∈ R.refined.faceCarrier e.val) :
       G.marking.edgeParameterValue e (M.localFaceMap t x) =
-        ∑ v : {v // v ∈ t.1}, x v * G.marking.edgeParameterValue e
-          (G.localVertexPoint ⟨v.1, ⟨t.1, t.2, v.2⟩⟩) := by
+        ∑ v : {v // v ∈ t.val}, x v * G.marking.edgeParameterValue e
+          (G.localVertexPoint ⟨v.val, ⟨t.val, t.property, v.property⟩⟩) := by
     rw [G.marking.edgeParameterValue_eq e hqEdge,
       R.refined.edgeParameter_eq_secondCoordinate]
     have hmap := congrFun (hlocalFaceMap t x) (R.refined.edgeSecond e)
@@ -5441,7 +5443,7 @@ private theorem exists_canonicalMixedLocalBarycentricCertificate
     intro v _
     by_cases hvZero : x v = 0
     · rw [hvZero, zero_mul, zero_mul]
-    · have hvPos : 0 < x v := lt_of_le_of_ne (x.2.1 v) (Ne.symm hvZero)
+    · have hvPos : 0 < x v := lt_of_le_of_ne (x.property.1 v) (Ne.symm hvZero)
       have hvEdge := hpositive t x e hqEdge v hvPos
       rw [G.marking.edgeParameterValue_eq e hvEdge,
         R.refined.edgeParameter_eq_secondCoordinate]
@@ -5465,38 +5467,38 @@ private theorem exists_canonicalMixedLocalInterpolationCertificate
   have hsourceEmbedding := ChartInductionGeometry.canonicalSource_isEmbedding P
   have hlineMap := ChartInductionGeometry.canonicalLocalFaceMap_simplexLineMap P
   have hvertex := ChartInductionGeometry.canonicalLocalFaceMap_vertex P
-  have hused (t : L.Face) (z : stdSimplex ℝ {v // v ∈ t.1})
+  have hused (t : L.Face) (z : stdSimplex ℝ {v // v ∈ t.val})
       (u : L.UsedVertex) (hzu : M.localFaceMap t z = G.localVertexPoint u) :
-      u.1 ∈ t.1 := by
+      u.val ∈ t.val := by
     have hsource : source (L.faceStandardMap t z) = source (L.vertexPoint u) := by
       apply R.homeo.symm.injective
       exact hzu
     have hlocal : L.faceStandardMap t z = L.vertexPoint u :=
       hsourceEmbedding.injective hsource
     by_contra hut
-    have hcoord := congrArg (fun q : L.realization ↦ q.1 u.1) hlocal
-    rw [L.faceStandardMap_val, extendFaceCoordinates_of_notMem t.1 z hut] at hcoord
-    have hone : (L.vertexPoint u).1 u.1 = (1 : ℝ) := by
+    have hcoord := congrArg (fun q : L.realization ↦ q.val u.val) hlocal
+    rw [L.faceStandardMap_val, extendFaceCoordinates_of_notMem t.val z hut] at hcoord
+    have hone : (L.vertexPoint u).val u.val = (1 : ℝ) := by
       simp [IntrinsicTwoComplex.vertexPoint]
     rw [hone] at hcoord
     exact zero_ne_one hcoord
-  have hinterpolate (t : L.Face) (e : R.refined.Edge) (a b : {v // v ∈ t.1})
+  have hinterpolate (t : L.Face) (e : R.refined.Edge) (a b : {v // v ∈ t.val})
       (p : R.refined.realization)
-      (haEdge : G.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩ ∈
-        R.refined.faceCarrier e.1)
-      (hbEdge : G.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩ ∈
-        R.refined.faceCarrier e.1)
-      (hpEdge : p ∈ R.refined.faceCarrier e.1)
+      (haEdge : G.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩ ∈
+        R.refined.faceCarrier e.val)
+      (hbEdge : G.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩ ∈
+        R.refined.faceCarrier e.val)
+      (hpEdge : p ∈ R.refined.faceCarrier e.val)
       (hap : G.marking.edgeParameterValue e
-          (G.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) ≤
+          (G.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) ≤
         G.marking.edgeParameterValue e p)
       (hpb : G.marking.edgeParameterValue e p ≤ G.marking.edgeParameterValue e
-          (G.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩))
+          (G.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩))
       (hab : G.marking.edgeParameterValue e
-          (G.localVertexPoint ⟨a.1, ⟨t.1, t.2, a.2⟩⟩) <
+          (G.localVertexPoint ⟨a.val, ⟨t.val, t.property, a.property⟩⟩) <
         G.marking.edgeParameterValue e
-          (G.localVertexPoint ⟨b.1, ⟨t.1, t.2, b.2⟩⟩)) :
-      ∃ z : stdSimplex ℝ {v // v ∈ t.1}, M.localFaceMap t z = p := by
+          (G.localVertexPoint ⟨b.val, ⟨t.val, t.property, b.property⟩⟩)) :
+      ∃ z : stdSimplex ℝ {v // v ∈ t.val}, M.localFaceMap t z = p := by
     apply exists_facePoint_eq_of_edgeParameter_between G.marking G.localVertexPoint
       (fun u y ↦ M.localFaceMap u y)
     · intro u x y r
@@ -5540,12 +5542,12 @@ private theorem exists_canonicalMixedLocalFanCertificate
     exists_sealed_copy (X := MixedLocalFanCertificate mixedData)
     { toMixedMapCertificate := mapCertificate
       toMixedLocalInterpolationCertificate := interpolationCertificate
-      parentFace := fun t ↦ (localFaceLevelFace t).1
+      parentFace := fun t ↦ (localFaceLevelFace t).val
       outside_parent_ne := by
         intro f t h
-        apply f.2
+        apply f.property
         rw [h]
-        exact (localFaceLevelFace t).2
+        exact (localFaceLevelFace t).property
       mixedOldFaceMap_eq_of_extendedCoordinates :=
         mapCertificate.map_eq_of_extendedCoordinates
       localMixedFaceMap_mem_parent :=

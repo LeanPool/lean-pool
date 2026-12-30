@@ -34,7 +34,7 @@ theorem left (e : ↥(mixedEdges m.X i H)) (t : I) :
     S.A.disks.chart (.inr e) (Bigon.bend (t, 0)) =
       (S.A.base ((P.mixedPlan i H positive).walk S.G (.inr e, m.plus e.val) t)).val := by
   obtain ⟨k, rfl⟩ := (m.mixedCopy i H).surjective e
-  let s : I := ⟨(1 - (t : ℝ))/2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+  let s : I := ⟨(1 - (t : ℝ))/2, by constructor <;> linarith [t.property.1, t.property.2]⟩
   have hs : 2 * (s : ℝ) = 1 - (t : ℝ) := by dsimp [s]; ring
   have h := S.bottom (.inr ()) k (.inr false) [.inr true] [] rfl (unitInterval.symm t) s
     (by change (s : ℝ) * ((2 : ℕ) : ℝ) = ((0 : ℕ) : ℝ) + (1 - (t : ℝ)); push_cast; linarith)
@@ -47,7 +47,7 @@ theorem right (e : ↥(mixedEdges m.X i H)) (t : I) :
     S.A.disks.chart (.inr e) (Bigon.bend (t, 1)) =
       (S.A.base ((P.mixedPlan i H positive).walk S.G (.inl e.val, m.plus e.val) t)).val := by
   obtain ⟨k, rfl⟩ := (m.mixedCopy i H).surjective e
-  let s : I := ⟨(1 + (t : ℝ))/2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+  let s : I := ⟨(1 + (t : ℝ))/2, by constructor <;> linarith [t.property.1, t.property.2]⟩
   have hs : 2 * (s : ℝ) = 1 + (t : ℝ) := by dsimp [s]; ring
   have h := S.bottom (.inr ()) k (.inr true) [] [.inr false] rfl t s
     (by change (s : ℝ) * ((2 : ℕ) : ℝ) = ((1 : ℕ) : ℝ) + (t : ℝ); push_cast; linarith)
@@ -65,9 +65,9 @@ theorem bigon (e : ↥(mixedEdges m.X i H)) (z : Disk 2) (hz : ‖z.val‖ = 1) 
   by_cases hr : r = 0
   · subst r
     rcases le_total (2 * (s : ℝ)) 1 with h|h
-    · let t : I := ⟨1 - 2 * (s : ℝ), by constructor <;> linarith [s.2.1]⟩
+    · let t : I := ⟨1 - 2 * (s : ℝ), by constructor <;> linarith [s.property.1]⟩
       exact ⟨.inr e, rfl, by rw [← Bigon.left t s (by dsimp [t]; ring), Bigon.clock_bend, left]⟩
-    · let t : I := ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.2.2]⟩
+    · let t : I := ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩
       exact ⟨.inl e.val, rfl, by rw [← Bigon.right t s (by dsimp [t]; ring), Bigon.clock_bend,
         right]⟩
   · have hs : s = 0 ∨ s = 1 ∨ r = 1 := by tauto

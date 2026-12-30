@@ -50,7 +50,7 @@ theorem electronCounterterms_existsUnique {P : Params} (hm : 0 < P.m := by assum
       d = (onShellδ₂ P, onShellδm P) := by
     intro d
     have hAB : selfEnergyAB { P with δ₂ := d.1, δm := d.2 } hm hmγ hΛ =
-        fun s => (selfEnergyLoopA P s.1 - d.1, selfEnergyLoopB P s.1 - d.2) :=
+        fun s => (selfEnergyLoopA P s.val - d.1, selfEnergyLoopB P s.val - d.2) :=
       eq_selfEnergyLoop_of_tendsto { P with δ₂ := d.1, δm := d.2 } hm hmγ hΛ
         (QED.WickModel.selfEnergyAB_spec { P with δ₂ := d.1, δm := d.2 } hm hmγ hΛ).1
     have hslash : ∀ z hz, selfEnergySlash { P with δ₂ := d.1, δm := d.2 } hm hmγ hΛ z hz =

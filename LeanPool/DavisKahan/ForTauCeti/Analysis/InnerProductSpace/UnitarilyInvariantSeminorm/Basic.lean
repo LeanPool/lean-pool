@@ -383,7 +383,7 @@ theorem exists_unitary_factorization_of_singularValues_eq
     have hx := congrArg K.symm (LinearMap.congr_fun hgram_conj (K x))
     simpa only [LinearMap.adjoint_comp, K.adjoint_toLinearMap_eq_symm,
       LinearMap.comp_apply,
-      LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe,
+      LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.symm_apply_apply,
       LinearIsometryEquiv.apply_symm_apply] using hx.symm
   have hinner : ∀ x y,
@@ -402,7 +402,7 @@ theorem exists_unitary_factorization_of_singularValues_eq
   refine ⟨U, K.symm, ?_⟩
   ext x
   simpa only [LinearMap.comp_apply,
-    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe,
+    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.apply_symm_apply] using (hU (K.symm x)).symm
 
 /-- A rectangular unitarily invariant norm depends only on the complete

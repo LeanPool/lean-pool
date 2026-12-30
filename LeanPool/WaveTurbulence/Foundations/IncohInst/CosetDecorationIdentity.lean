@@ -26,12 +26,12 @@ open Links
 /-- Exact couple coset identity, retaining the original root momentum. -/
 theorem couple_decOfParams_eq_coset {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G)
     {d : ℕ} (L : ℝ) (k : Mom d) (p : Fin Q.links.length → (Fin d → ℤ) × (Fin d → ℤ)) :
-    (decOfParams hQ k (fun j => (latticePoint L (p j).1, latticePoint L (p j).2))).1 =
-      cosetDecoration G L k (decOfParams hQ (0 : Fin d → ℤ) p).1 := by
+    (decOfParams hQ k (fun j => (latticePoint L (p j).1, latticePoint L (p j).2))).val =
+      cosetDecoration G L k (decOfParams hQ (0 : Fin d → ℤ) p).val := by
   funext a
   obtain ⟨A, B, hAB⟩ := node_linear hQ a
   rw [hAB]
-  change k + _ = k + latticePointHom d L ((decOfParams hQ (0 : Fin d → ℤ) p).1 a)
+  change k + _ = k + latticePointHom d L ((decOfParams hQ (0 : Fin d → ℤ) p).val a)
   rw [hAB, zero_add, map_sum]
   simp only [map_add, map_zsmul]
   rfl
@@ -40,12 +40,12 @@ theorem couple_decOfParams_eq_coset {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes 
 theorem tree_decOfParams_eq_coset {G : Garden 1} {X : RegChain} (hX : X.DecodesTree G)
     {d : ℕ} (L : ℝ) (k : Mom d)
     (p : Fin (X.treeLinks (G.sig 0)).length → (Fin d → ℤ) × (Fin d → ℤ)) :
-    (treeDecOfParams hX k (fun j => (latticePoint L (p j).1, latticePoint L (p j).2))).1 =
-      cosetDecoration G L k (treeDecOfParams hX (0 : Fin d → ℤ) p).1 := by
+    (treeDecOfParams hX k (fun j => (latticePoint L (p j).1, latticePoint L (p j).2))).val =
+      cosetDecoration G L k (treeDecOfParams hX (0 : Fin d → ℤ) p).val := by
   funext a
   obtain ⟨A, B, hAB⟩ := tree_node_linear hX a
   rw [hAB]
-  change k + _ = k + latticePointHom d L ((treeDecOfParams hX (0 : Fin d → ℤ) p).1 a)
+  change k + _ = k + latticePointHom d L ((treeDecOfParams hX (0 : Fin d → ℤ) p).val a)
   rw [hAB, zero_add, map_sum]
   simp only [map_add, map_zsmul]
   rfl

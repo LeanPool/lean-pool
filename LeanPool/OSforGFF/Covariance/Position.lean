@@ -99,8 +99,7 @@ lemma double_integral_timeReflection_covariance
   have h_comp : ∀ h : TestFunctionℂ, ∀ x, (QFT.compTimeReflection h) x = h (QFT.timeReflection x)
     := by
     intro h x
-    simp only [QFT.compTimeReflection, SchwartzMap.compCLM_apply, Function.comp_apply]
-    rfl  -- timeReflectionCLM x = timeReflection x by definition
+    exact QFT.compTimeReflection_apply h x
   -- Rewrite both sides using the definition of compTimeReflection
   simp_rw [h_comp]
   -- Now goal is: ∫∫ f(Θx) * C(x,y) * g(y) = ∫∫ f(x) * C(Θx, Θy) * g(Θy)
@@ -165,8 +164,7 @@ lemma integrable_compTimeReflection_covariance
 lemma compTimeReflection_toComplex_eq_ofReal
   (f : OSforGFF.TestFunction) (x : SpaceTime) :
   (QFT.compTimeReflection (toComplex f)) x = ((QFT.compTimeReflectionReal f) x : ℂ) := by
-  simp only [QFT.compTimeReflection, QFT.compTimeReflectionReal,
-    SchwartzMap.compCLM_apply, Function.comp_apply, toComplex_apply]
+  simp only [QFT.compTimeReflection_apply, QFT.compTimeReflectionReal_apply, toComplex_apply]
 
 /-- The real part of a complex integral of a real-valued function equals the real integral.
     This uses `integral_ofReal_eq` and `Complex.ofReal_re`.
@@ -304,11 +302,11 @@ lemma compTimeReflection_toComplex_star_eq
   (f : OSforGFF.TestFunction) (x : SpaceTime) :
   starRingEnd ℂ ((QFT.compTimeReflection (toComplex f)) x)
     = (QFT.compTimeReflection (toComplex f)) x := by
-  -- compTimeReflection is composition with timeReflectionCLM
-  simp only [QFT.compTimeReflection, SchwartzMap.compCLM_apply, Function.comp_apply]
-  -- Now we have (toComplex f) (QFT.timeReflectionCLM x)
+  -- compTimeReflection is composition with timeReflection
+  simp only [QFT.compTimeReflection_apply]
+  -- Now we have (toComplex f) (QFT.timeReflection x)
   -- Use the fact that toComplex produces real values
-  exact toComplex_star_eq f (QFT.timeReflectionCLM x)
+  exact toComplex_star_eq f (QFT.timeReflection x)
 
 /-! ## Euclidean Invariance -/
 

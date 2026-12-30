@@ -630,14 +630,7 @@ private abbrev transferredGoodHierarchyConstructorType.{u_1, u_2} (V : Type u_1)
   (hcount :
       K.dividerCount =
         H.dividerCount) →
-  (∀
-      eta ∈
-        HierarchyStoredColorsAt
-          H q,
-      Disjoint
-        (C.good.gamma q eta)
-        ({c : Fin k |
-            ∃ (r :
+  (∀ eta ∈ HierarchyStoredColorsAt H q, Disjoint (C.good.gamma q eta) ({c : Fin k | ∃ (r :
               Fin U.length),
               A.length ≤
                   (↑r : ℕ) ∧
@@ -658,16 +651,7 @@ private abbrev transferredGoodHierarchyConstructorType.{u_1, u_2} (V : Type u_1)
   Fin
       (K.dividerCount +
         (1 : ℕ)) →
-  Fin
-    (H.dividerCount +
-      (1 : ℕ)) :=
-    fun
-      (j :
-        Fin
-          (K.dividerCount +
-            (1 : ℕ))) ↦
-    Fin.cast
-      (by
+  Fin (H.dividerCount + (1 : ℕ)) := fun (j : Fin (K.dividerCount + (1 : ℕ))) ↦ Fin.cast (by
         have :=
           GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement
             corr
@@ -755,15 +739,7 @@ private abbrev transferredGoodHierarchyConstructorType.{u_1, u_2} (V : Type u_1)
        Fin
          K.dividerCount)
      (eta : Fin k),
-  HierarchySegmentColors
-      K
-      i.castSucc
-      eta =
-    HierarchySegmentColors
-      H
-      (index
-        i.castSucc)
-      eta) →
+  HierarchySegmentColors K i.castSucc eta = HierarchySegmentColors H (index i.castSucc) eta) →
   index
         (Fin.last
           K.dividerCount) =
@@ -772,29 +748,8 @@ private abbrev transferredGoodHierarchyConstructorType.{u_1, u_2} (V : Type u_1)
   ∀
      (eta :
        Fin k),
-  HierarchySegmentColors
-      K
-      (Fin.last
-        K.dividerCount)
-      eta =
-    ({c :
-        Fin
-          k |
-        ∃ (r
-          :
-          Fin
-            U.length),
-          A.length ≤
-              (↑r :
-                ℕ) ∧
-            (↑r :
-                  ℕ) <
-                min
-                  (↑(HierarchyFirstMissingPosition
-                        phi
-                        U
-                        eta) :
-                    ℕ)
+  HierarchySegmentColors K (Fin.last K.dividerCount) eta = ({c : Fin k | ∃ (r : Fin U.length),
+          A.length ≤ (↑r : ℕ) ∧ (↑r : ℕ) < min (↑(HierarchyFirstMissingPosition phi U eta) : ℕ)
                   U.length ∧
               phi
                   (U.edge

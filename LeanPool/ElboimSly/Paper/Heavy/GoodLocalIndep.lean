@@ -118,7 +118,8 @@ theorem heavyBlockBad_indep (hN : IsPoissonPointProcess N (ringIntensity d β) P
   have hind : iIndepFun (fun (ι : 𝒜) ω => (N ω).restrict (A ι)) P :=
     hN.iIndepFun_restrict (A := A) (fun ι => measurableSet_heavyBlockRegion _ _) (by
       intro i j hij
-      exact disjoint_heavyBlockRegion k (hsep i i.2 j j.2 (fun h => hij (Subtype.ext h))))
+      exact disjoint_heavyBlockRegion k
+        (hsep i i.property j j.property (fun h => hij (Subtype.ext h))))
   have hbad : ∀ ι : 𝒜, {ω | HeavyBlockBad d β t₀ n (N ω) ι} =ᵐ[P]
       (fun ω => (N ω).restrict (A ι)) ⁻¹' (G ι)ᶜ := by
     intro ι
@@ -139,7 +140,7 @@ theorem heavyBlockBad_indep (hN : IsPoissonPointProcess N (ringIntensity d β) P
     simp only [mem_iInter, Finset.mem_univ, true_implies]
     constructor
     · intro h ι
-      exact (hω ι).1 (h ι ι.2)
+      exact (hω ι).1 (h ι ι.property)
     · intro h ι hι
       exact (hω ⟨ι, hι⟩).2 (h ⟨ι, hι⟩)
   rw [e1, key]

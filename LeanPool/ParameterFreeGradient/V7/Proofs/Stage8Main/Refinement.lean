@@ -261,6 +261,7 @@ theorem causalController_refines (data : RuntimeData d)
       let spec := controllerLocalSpec data state inst hcached hlarge
       have hreport : controllerReport data inst hcached hlarge state = spec.report := rfl
       rw [runController, hreport] at hrun
+      dsimp only at hrun
       cases hstep : controllerStep data state spec.report with
       | success finish' =>
           rw [hstep] at hrun

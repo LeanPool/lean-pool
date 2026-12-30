@@ -66,8 +66,10 @@ theorem constantsRate_memLp_of_bound {f : SpaceTime → ℝ} (hmeas : Measurable
           exact constantsRate_lintegral_size_tail_le (d := 2) (c := 2) (by norm_num)
             (by norm_num) haq2 one_pos (fun r hr => constantsRate_volume_ball_le_two_rpow hr)
         _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (ENNReal.ofReal_pos.mpr hq0).ne'
-    ENNReal.ofReal_ne_top hmeas.aestronglyMeasurable]
+  have hp := ENNReal.ofReal_pos.mpr hq0
+  rw [memLp_iff_eLpNorm_of_pos hp,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp.ne'
+      ENNReal.ofReal_ne_top hmeas.aestronglyMeasurable]
   simpa [ENNReal.toReal_ofReal hq0.le] using hfin
 
 end RegularityStructures.Phi43

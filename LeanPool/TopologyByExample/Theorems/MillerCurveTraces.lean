@@ -34,7 +34,7 @@ theorem graph_mem_closure_trace {C : Set ℝ} (T : Set (C × ℝ))
     (J : Set (ℝ × ℝ)) (hJ : ∀ x : C, ((x : ℝ), f x) ∈ J) (x : C) :
     ((x : ℝ), f x) ∈ closure (((fun p : C × ℝ ↦ ((p.1 : ℝ), p.2)) '' T) ∩ J) := by
   have hc : Continuous (fun z : C ↦ ((z : ℝ), f z)) :=
-    continuous_subtype_val.prodMk (f.continuous.comp continuous_subtype_val)
+    continuous_subtypeVal.prodMk (f.continuous.comp continuous_subtypeVal)
   apply closure_mono (s := (fun z : C ↦ ((z : ℝ), f z)) '' {z : C | (z, f z) ∈ T}) _
     (mem_closure_image hc.continuousAt (hT x))
   rintro p ⟨z, hz, rfl⟩
@@ -64,7 +64,7 @@ theorem isNowhereDense_curve_projection {C : Set ℝ} (T : Set (C × ℝ))
     {R : Set (ℝ × ℝ)} (hR : IsClosed R) (hRT : ∀ p ∈ T, ((p.1 : ℝ), p.2) ∉ R) :
     IsNowhereDense {x : C | ∃ y : ℝ, ((x : ℝ), y) ∈ graphCurve f g hfg a b ∩ R} := by
   let ι : C × ℝ → ℝ × ℝ := fun p ↦ ((p.1 : ℝ), p.2)
-  have hι : Continuous ι := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+  have hι : Continuous ι := (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
   have hd : Disjoint (ι ⁻¹' R) T := disjoint_left.mpr fun p hpR hpT ↦ hRT p hpT hpR
   have hfc := isNowhereDense_graph_preimage (f.restrict C) hf (hR.preimage hι) hd
   have hgc := isNowhereDense_graph_preimage (g.restrict C) hg (hR.preimage hι) hd

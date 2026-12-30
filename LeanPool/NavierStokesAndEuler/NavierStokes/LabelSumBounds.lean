@@ -86,7 +86,7 @@ theorem zero (hw : ∀ l n x, x ∈ s.domain → 0 ≤ w l n x) :
   intro m
   refine ⟨0, le_rfl, 0, ?_⟩
   intro l n x hx j hj
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, majorant, zero_mul, pow_zero,
+  simp only [iteratedFDeriv_fun_zero, norm_zero, majorant, zero_mul, pow_zero,
       mul_one, Std.le_refl]
 
 theorem congr (hf : UniformClass s w α f) (hfg : ∀ l n, EqOn (f l n) (g l n) s.domain) :

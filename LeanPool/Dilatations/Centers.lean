@@ -7,6 +7,8 @@ module
 
 public import LeanPool.Dilatations.Basic
 
+import all Mathlib.CategoryTheory.Localization.Construction
+
 /-!
 # Restriction, composition, and union of centers
 
@@ -35,17 +37,17 @@ variable (F : C ⥤ D)
 def Center.restrict (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) : Center C where
   I := K
   nonempty := ⟨⟨hK.choose, hK.choose_spec⟩⟩
-  dom := fun k => Z.dom k.1
-  cod := fun k => Z.cod k.1
-  mor := fun k => Z.mor k.1
-  N := fun k => Z.N k.1
+  dom := fun k => Z.dom k.val
+  cod := fun k => Z.cod k.val
+  mor := fun k => Z.mor k.val
+  N := fun k => Z.N k.val
 
 /-- `Γ := {d_i}_{i ∈ K}` is a subcollection of `Σ := {d_i}_{i ∈ I}` as `MorphismProperty`s. -/
 lemma CenterMorphismProperty_restrict_le
     (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) :
     CenterMorphismProperty (Z.restrict K hK) ≤ CenterMorphismProperty Z := by
   rintro X Y f ⟨k, hk⟩
-  exact ⟨k.1, hk⟩
+  exact ⟨k.val, hk⟩
 
 /-- The localization functor induced by inclusion of a restricted set of denominators. -/
 def baseRestrictFunctor (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) :
@@ -64,7 +66,7 @@ lemma ImageCenterMorphismProperty_restrict_le
     ImageCenterMorphismProperty (Z.restrict K hK) (CatToDila Z) ≤
       ImageCenterMorphismProperty Z (CatToDila Z) := by
   rintro X Y f ⟨k, hk⟩
-  exact ⟨k.1, hk⟩
+  exact ⟨k.val, hk⟩
 
 /-- Inverting fewer morphisms preserves faithfulness of the localization functor. -/
 private theorem localizationFaithful_of_le {E : Type*} [Category* E]
@@ -87,7 +89,7 @@ lemma CatToDila_restrict_hsieve (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) :
     ∀ k : (Z.restrict K hK).I,
       Sieve.functorPushforward (CatToDila Z) ((Z.restrict K hK).N k) ≤
         Sieve.generate (Presieve.singleton ((CatToDila Z).map ((Z.restrict K hK).mor k))) :=
-  fun k => CatToDila_image_sieve_le_singleton Z k.1
+  fun k => CatToDila_image_sieve_le_singleton Z k.val
 
 /-- **Proposition 3.14.** The canonical functor `Φ : C[{dᵢ}_{i∈K}] ⥤ C[{dᵢ}_{i∈I}]`. -/
 noncomputable def restrictPhi (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) :
@@ -153,9 +155,9 @@ lemma LocalizationFunctor_isSigmaRegular_restrict
   subst Y
   have hf : f = (LocalizationFunctor Z).map ((Z.restrict K hK).mor k) := by cases hk; rfl
   rw [hf]
-  change IsIso ((CenterMorphismProperty Z).Q.map (Z.mor k.1))
+  change IsIso ((CenterMorphismProperty Z).Q.map (Z.mor k.val))
   apply CategoryTheory.MorphismProperty.Q_inverts
-  exact ⟨k.1, rfl⟩
+  exact ⟨k.val, rfl⟩
 
 lemma restrictPhi_comp_DilaToLoc
     (Z : Center C) (K : Set Z.I) (hK : K.Nonempty) :
@@ -229,7 +231,8 @@ def PhiPreimage (Z : Center C) (K : Set Z.I) (hK : K.Nonempty)
       (CatToDila (Z.restrict K hK)).obj ((objEquiv (CenterMorphismProperty Z)).symm A') ⟶
       (CatToDila (Z.restrict K hK)).obj ((objEquiv (CenterMorphismProperty Z)).symm B'),
     (restrictPhi Z K hK).map f =
-      eqToHom (restrictPhi_full_hobj Z K hK A') ≫ (GeneratedToDila Z).map p ≫
+      eqToHom (restrictPhi_full_hobj Z K hK A') ≫
+        (GeneratedToDila Z).map (cast (by rfl) p) ≫
         eqToHom (restrictPhi_full_hobj Z K hK B').symm
 
 /-- Base case : the identity generator has a `Φ`-preimage (namely the identity). -/
@@ -268,20 +271,21 @@ lemma DilaToLoc_map_fraction (Z : Center C) (p : CenterSievePair Z) :
 
 lemma fractionInLocalization_eq (Z : Center C) (p : CenterSievePair Z) :
     fractionInLocalization Z p =
-      (CenterMorphismProperty Z).Q.map p.2.2.1 ≫
-        Localization.Construction.wInv (Z.mor p.1) ⟨p.1, rfl⟩ := by
+      cast (by simp only [objEquiv_apply])
+        ((CenterMorphismProperty Z).Q.map p.2.2.val ≫
+          wInv (Z.mor p.1) (show CenterMorphismProperty Z (Z.mor p.1) from ⟨p.1, rfl⟩)) := by
   rfl
 
 lemma baseRestrictFunctor_map_Q (Z : Center C) (K : Set Z.I) (hK : K.Nonempty)
     {X Y : C} (f : X ⟶ Y) :
     (baseRestrictFunctor Z K hK).map ((CenterMorphismProperty (Z.restrict K hK)).Q.map f) =
-      (CenterMorphismProperty Z).Q.map f := by
+      cast (by rfl) ((CenterMorphismProperty Z).Q.map f) := by
   rfl
 
 lemma baseRestrictFunctor_map_wInv (Z : Center C) (K : Set Z.I) (hK : K.Nonempty)
     {X Y : C} (w : X ⟶ Y) (hw : CenterMorphismProperty (Z.restrict K hK) w) :
     (baseRestrictFunctor Z K hK).map (Localization.Construction.wInv w hw) =
-      Localization.Construction.wInv w (CenterMorphismProperty_restrict_le Z K hK w hw) := by
+      cast (by rfl) (wInv w (CenterMorphismProperty_restrict_le Z K hK w hw)) := by
   have := MorphismProperty.Q_inverts (CenterMorphismProperty (Z.restrict K hK)) w hw
   have : IsIso ((CenterMorphismProperty Z).Q.map w) :=
     MorphismProperty.Q_inverts (CenterMorphismProperty Z) w
@@ -301,7 +305,7 @@ lemma baseRestrictFunctor_map_fraction (Z : Center C) (K : Set Z.I) (hK : K.None
     (i : Z.I) (hiK : i ∈ K) (X0 : C) (n : X0 ⟶ Z.cod i) (hn : Z.N i n) :
     (baseRestrictFunctor Z K hK).map
         (fractionInLocalization (Z.restrict K hK) ⟨⟨i, hiK⟩, ⟨X0, ⟨n, hn⟩⟩⟩) =
-      fractionInLocalization Z ⟨i, ⟨X0, ⟨n, hn⟩⟩⟩ := by
+      cast (by rfl) (fractionInLocalization Z ⟨i, ⟨X0, ⟨n, hn⟩⟩⟩) := by
   erw [fractionInLocalization_eq, Functor.map_comp,
     baseRestrictFunctor_map_Q, baseRestrictFunctor_map_wInv, fractionInLocalization_eq]
   rfl
@@ -360,19 +364,11 @@ lemma PhiPreimage_fraction_mem (Z : Center C) (K : Set Z.I) (hK : K.Nonempty)
 /-- Generator case, original morphisms : always has a `Φ`-preimage. -/
 lemma PhiPreimage_original (Z : Center C) (K : Set Z.I) (hK : K.Nonempty)
     {X0 Y0 : C} (c : X0 ⟶ Y0) :
-    PhiPreimage Z K hK
-      (Quiver.Hom.toPath
-        (⟨(CenterMorphismProperty Z).Q.map c, GeneratorMorphismData.original ⟨c, rfl⟩⟩ :
-          (GeneratorQuiver Z).Hom
-            (objEquiv (CenterMorphismProperty Z) X0)
-            (objEquiv (CenterMorphismProperty Z) Y0))) := by
+    PhiPreimage Z K hK ((CToGeneratorQuiver Z).map c).toPath := by
   refine ⟨(CatToDila (Z.restrict K hK)).map c, ?_⟩
   change (restrictPhi Z K hK).map ((CatToDila (Z.restrict K hK)).map c) =
       eqToHom (restrictPhi_full_hobj Z K hK (objEquiv (CenterMorphismProperty Z) X0)) ≫
-        (GeneratedToDila Z).map
-          (Quiver.Hom.toPath
-            (⟨(CenterMorphismProperty Z).Q.map c, GeneratorMorphismData.original ⟨c, rfl⟩⟩ :
-              (GeneratorQuiver Z).Hom _ _)) ≫
+        (GeneratedToDila Z).map ((CToGeneratorQuiver Z).map c).toPath ≫
         eqToHom (restrictPhi_full_hobj Z K hK (objEquiv (CenterMorphismProperty Z) Y0)).symm
   have hcomp := Functor.congr_hom (restrictPhi_spec Z K hK) c
   rw [Functor.comp_map] at hcomp

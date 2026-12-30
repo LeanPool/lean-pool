@@ -238,9 +238,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_localizedExplicitH
       ρ₁ ρ₂
   by_cases hbranch : (4 : ℝ) / s ≤ hOld
   · have hNew_eq : hNew = hOld := by
-      have hbranch' :
-          (4 : ℝ) / s ≤
-            coarseCaccioppoliBoundaryExplicitHeightAtScale
+      have hbranch' : (4 : ℝ) / s ≤ coarseCaccioppoliBoundaryExplicitHeightAtScale
               Q a s t Calpha (k ρ₁ ρ₂) := by
         simpa [hOld, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice] using hbranch
       dsimp [hNew, hOld, coarseCaccioppoliBoundaryLocalizedExplicitHeightOfScaleChoice,
@@ -259,9 +257,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_localizedExplicitH
         hρ₁ hlt hρ₂)
   · have hOld_lt : hOld < (4 : ℝ) / s := lt_of_not_ge hbranch
     have hNew_eq : hNew = (4 : ℝ) / s := by
-      have hOld_lt' :
-          coarseCaccioppoliBoundaryExplicitHeightAtScale
-              Q a s t Calpha (k ρ₁ ρ₂) <
+      have hOld_lt' : coarseCaccioppoliBoundaryExplicitHeightAtScale Q a s t Calpha (k ρ₁ ρ₂) <
             (4 : ℝ) / s := by
         simpa [hOld, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice] using hOld_lt
       dsimp [hNew, hOld, coarseCaccioppoliBoundaryLocalizedExplicitHeightOfScaleChoice,
@@ -313,9 +309,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_localizedExplicitH
       mul_one_sub_nonneg hs.le (by linarith)
     have hM_nonneg : 0 ≤ M := by
       dsimp [M]
-      exact mul_nonneg
-        (div_nonneg hCalpha.le hden_nonneg)
-        (Real.rpow_nonneg htheta_nonneg _)
+      exact mul_nonneg (div_nonneg hCalpha.le hden_nonneg) (Real.rpow_nonneg htheta_nonneg _)
     have hrec_nonneg :
         0 ≤ coarseCaccioppoliBoundaryRecursionRhsSplit
           Q a s t Calpha Ccross uL2Sq := by
@@ -330,9 +324,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_localizedExplicitH
       exact mul_nonneg
         (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg Ccross)) hLambda_nonneg)
         hu
-    have hsecond_nonneg :
-        0 ≤ ((9 : ℝ) * Real.rpow (4 : ℝ) p * Real.rpow (81 : ℝ) p) *
-          Ccross *
+    have hsecond_nonneg : 0 ≤ ((9 : ℝ) * Real.rpow (4 : ℝ) p * Real.rpow (81 : ℝ) p) * Ccross *
             coarseCaccioppoliBoundaryRecursionRhsSplit
               Q a s t Calpha Ccross uL2Sq := by
       have hcoeff_nonneg :

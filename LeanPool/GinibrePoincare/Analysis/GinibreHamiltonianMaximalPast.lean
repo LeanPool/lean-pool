@@ -86,7 +86,7 @@ theorem ginibreDrivenMaximalValue_past_invariant {n : ℕ} {α : ℝ}
   have hiff := ginibreDrivenMaximalLifetime_past_invariant (α := α) (z := z) hN hN0 hM hM0 T hnoise
   by_cases hT : (T : ℝ≥0∞) < ginibreDrivenMaximalLifetime n α N z
   · have he := ginibreDrivenMaximalPath_noise_causal T hT (hiff.mp hT) hnoise
-    have hr := he ⟨T.property, le_rfl⟩
+    have hr := he ⟨T.val_nonneg, le_rfl⟩
     change ginibreDrivenMaximalValue n α N z (Real.toNNReal (T : ℝ)) =
       ginibreDrivenMaximalValue n α M z (Real.toNNReal (T : ℝ)) at hr
     rw [Real.toNNReal_coe] at hr

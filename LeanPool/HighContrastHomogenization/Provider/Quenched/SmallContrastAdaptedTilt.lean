@@ -318,11 +318,11 @@ private theorem adapted_filling_tail_row_bound
     : (∀ u : ℕ,
         (∑' w : {w // w ∈ Z (k - ((u + 1 : ℕ) : ℤ))}, (fun i :
           (Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))}) =>
-      (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1)).toReal /
+      (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val)).toReal /
           (volume (adaptedCellTranslate (roundedGrid l nu) r 0)).toReal *
         (1 / 2 * blockVecDot X
           (blockMatVecMul
-            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) a) X))) ⟨u + 1, w⟩) ≤
+            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) a) X))) ⟨u + 1, w⟩) ≤
           (Cd * witnessEccentricity nu * ((3 : ℝ) ^ (-(1 - g) * ((r : ℝ) - (k : ℝ)) + g * (G : ℝ)))
             * (1 + ({b | (3 : ℝ) ^ (r + (G : ℤ)) < S b}).indicator (normalizedSourceScale S sK) a)
             * (1 / 2 * blockVecDot X (blockMatVecMul E X))) *
@@ -335,11 +335,11 @@ private theorem adapted_filling_tail_row_bound
   set Dcore : ℝ :=
     (3 : ℝ) ^ (-(1 - g) * ((r : ℝ) - (k : ℝ)) + g * (G : ℝ)) with hDcoredef
   set term : (Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))}) → ℝ := fun i =>
-    (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1)).toReal /
+    (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val)).toReal /
         (volume (adaptedCellTranslate p r 0)).toReal *
       (1 / 2 * blockVecDot X
         (blockMatVecMul
-          (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) a) X))
+          (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) a) X))
     with htermdef
   have hrowTail : ∀ u : ℕ,
       (∑' w : {w // w ∈ Z (k - ((u + 1 : ℕ) : ℤ))}, term ⟨u + 1, w⟩) ≤
@@ -433,12 +433,12 @@ private theorem adapted_filling_union_reindex
     {k : ℤ}
     {Z : ℤ → Finset (Fin d → ℤ)}
     : ((⋃ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) =
+        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) =
       ⋃ b ∈ Set.Iic k, ⋃ w ∈ (Z b : Set (Fin d → ℤ)),
         adaptedCellAt (1 : Mat d) b w) := by
   classical
   have hcover : (⋃ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) =
+        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) =
       ⋃ b ∈ Set.Iic k, ⋃ w ∈ (Z b : Set (Fin d → ℤ)),
         adaptedCellAt (1 : Mat d) b w := by
     ext x
@@ -447,7 +447,7 @@ private theorem adapted_filling_union_reindex
       obtain ⟨⟨u, w⟩, hx⟩ := Set.mem_iUnion.mp hx
       refine Set.mem_iUnion.mpr ⟨k - (u : ℤ), Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
       · exact Set.mem_Iic.mpr (by omega)
-      · exact Set.mem_iUnion.mpr ⟨w.1, Set.mem_iUnion.mpr ⟨w.2, hx⟩⟩
+      · exact Set.mem_iUnion.mpr ⟨w.val, Set.mem_iUnion.mpr ⟨w.property, hx⟩⟩
     · intro hx
       obtain ⟨b, hb⟩ := Set.mem_iUnion.mp hx
       obtain ⟨hbk, hb⟩ := Set.mem_iUnion.mp hb
@@ -571,18 +571,18 @@ private theorem adapted_filling_pathwise_quadratic_bound [NeZero d]
     (hcellsub : ∀ (b : ℤ) (w : Fin d → ℤ), w ∈ Z b →
       standardCell d b w ⊆ centeredCube d (r + (G : ℤ)))
     (hc : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      IsOpenBoundedConvexDomain (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1))
+      IsOpenBoundedConvexDomain (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val))
     (hcsub : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1 ⊆
+      adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val ⊆
         adaptedCellTranslate (roundedGrid l nu) r 0)
     (hcpair : Pairwise fun i j : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))} =>
-      Disjoint (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1)
-        (adaptedCellAt (1 : Mat d) (k - (j.1 : ℤ)) j.2.1))
+      Disjoint (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val)
+        (adaptedCellAt (1 : Mat d) (k - (j.1 : ℤ)) j.2.val))
     (hc0 : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) ≠ 0)
+      volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) ≠ 0)
     (hcnull : volume (adaptedCellTranslate (roundedGrid l nu) r 0 \
       ⋃ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) = 0)
+        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) = 0)
     (hparent0 : volume (adaptedCellTranslate (roundedGrid l nu) r 0) ≠ 0)
     (hdim : 6 * (d : ℝ) * Real.sqrt d * ‖(roundedGrid l nu)⁻¹ * (1 : Mat d)‖ ≤
       Cd * witnessEccentricity nu)
@@ -620,17 +620,17 @@ private theorem adapted_filling_pathwise_quadratic_bound [NeZero d]
     obtain ⟨m, hm1, hm2, hm3⟩ :=
       exists_burnScale (S := S) (sK := sK) (t := r + (G : ℤ)) hg hDelta a
     set term : (Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))}) → ℝ := fun i =>
-      (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1)).toReal /
+      (volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val)).toReal /
           (volume (adaptedCellTranslate p r 0)).toReal *
         (1 / 2 * blockVecDot X
           (blockMatVecMul
-            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) a) X))
+            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) a) X))
       with htermdef
     have hterm0 : ∀ i, 0 ≤ term i := by
       intro i
       have hquad0 : 0 ≤ 1 / 2 *
           blockVecDot X (blockMatVecMul
-            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) a) X) := by
+            (coarseBlock (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) a) X) := by
         by_cases hX : X = 0
         · subst X
           simp [blockMatVecMul, blockVecDot, vecDot]
@@ -779,16 +779,16 @@ theorem adaptedMean_quadratic_le_add_tiltDefect [NeZero d]
     rw [← hidentity]
     exact (hsubZ b w hw).trans (by rw [hparent]; exact hsub)
   have hc : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      IsOpenBoundedConvexDomain (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) :=
-    fun i => hdomZ _ _ i.2.2
+      IsOpenBoundedConvexDomain (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) :=
+    fun i => hdomZ _ _ i.2.property
   have hcsub : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1 ⊆
-        adaptedCellTranslate p r 0 := fun i => hsubZ _ _ i.2.2
+      adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val ⊆
+        adaptedCellTranslate p r 0 := fun i => hsubZ _ _ i.2.property
   have hcpair : Pairwise fun i j : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))} =>
-      Disjoint (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1)
-        (adaptedCellAt (1 : Mat d) (k - (j.1 : ℤ)) j.2.1) := by
+      Disjoint (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val)
+        (adaptedCellAt (1 : Mat d) (k - (j.1 : ℤ)) j.2.val) := by
     intro i j hij
-    apply hdisjZ _ _ _ i.2.2 _ j.2.2
+    apply hdisjZ _ _ _ i.2.property _ j.2.property
     intro heq
     apply hij
     rcases i with ⟨u, w⟩
@@ -802,13 +802,13 @@ theorem adaptedMean_quadratic_le_add_tiltDefect [NeZero d]
     subst z
     rfl
   have hc0 : ∀ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-      volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) ≠ 0 := fun i =>
+      volume (adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) ≠ 0 := fun i =>
     (Recurrence.volume_adaptedCellAt_pos Matrix.PosDef.one _ _).ne'
   have hcover :=
     adapted_filling_union_reindex (d := d) (k := k) (Z := Z)
   have hcnull : volume (adaptedCellTranslate p r 0 \
       ⋃ i : Σ u : ℕ, {w // w ∈ Z (k - (u : ℤ))},
-        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.1) = 0 := by
+        adaptedCellAt (1 : Mat d) (k - (i.1 : ℤ)) i.2.val) = 0 := by
     rw [hcover]
     exact hnullZ
   have hparent0 : volume (adaptedCellTranslate p r 0) ≠ 0 :=

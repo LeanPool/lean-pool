@@ -33,7 +33,7 @@ theorem Proof.geodesicBusemannEvent_spec (μ : Measure ℝ) [IsProbabilityMeasur
     weightLaw μ (geodesicBusemannEvent μ hμ hmoment) = 1 ∧
     ∀ ω ∈ geodesicBusemannEvent μ hμ hmoment,
       ∀ π : GeodesicBusemannRay ω,
-        ∃! A : LatticeField, IsGeodesicBusemann ω π.1 A := by
+        ∃! A : LatticeField, IsGeodesicBusemann ω π.val A := by
   -- Use the common event on which every ray escaping in both coordinates has a unique passage-limit
   -- cocycle.
   have hEvent := Classical.choose_spec
@@ -58,23 +58,23 @@ theorem Proof.geodesicBusemann_characterization
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
     (ω : GeodesicBusemannEnvironment μ hμ hmoment)
-    (π : GeodesicBusemannRay ω.1) :
-    IsGeodesicBusemann ω.1 π.1 A[ω, π] ∧
-    ∀ A : LatticeField, IsGeodesicBusemann ω.1 π.1 A →
+    (π : GeodesicBusemannRay ω.val) :
+    IsGeodesicBusemann ω.val π.val A[ω, π] ∧
+    ∀ A : LatticeField, IsGeodesicBusemann ω.val π.val A →
       A = A[ω, π] := by
   -- Apply uniqueness of the passage-limit cocycle to this environment and ray.
   have hEvent := Classical.choose_spec
     (exists_full_event_unique_real_geodesic_cocycle μ hμ hmoment)
-  have hUnique := hEvent.2.2 ω.1 ω.2 (π.1 0) π.1 π.2.1.1 π.2.1.2.1
-    π.2.1.2.2 π.2.2.1 π.2.2.2
+  have hUnique := hEvent.2.2 ω.val ω.property (π.val 0) π.val π.property.1.1 π.property.1.2.1
+    π.property.1.2.2 π.property.2.1 π.property.2.2
   constructor
-  · change IsGeodesicBusemann ω.1 π.1 (Classical.choose hUnique.exists)
+  · change IsGeodesicBusemann ω.val π.val (Classical.choose hUnique.exists)
     exact Classical.choose_spec hUnique.exists
   · intro A hA
     change A = Classical.choose hUnique.exists
-    change hasPassageDifferenceLimits ω.1 π.1 A ∧ isAdditive A ∧
-      recoversEnvironment ω.1 A ∧
-      (∀ n : ℕ, A (π.1 n) (π.1 (n + 1)) = ω.1 (π.1 n)) at hA
+    change hasPassageDifferenceLimits ω.val π.val A ∧ isAdditive A ∧
+      recoversEnvironment ω.val A ∧
+      (∀ n : ℕ, A (π.val n) (π.val (n + 1)) = ω.val (π.val n)) at hA
     exact hUnique.unique hA (Classical.choose_spec hUnique.exists)
 
 end LPP.NoThreeGeodesics

@@ -138,7 +138,7 @@ theorem angle_pre (Q : Pb.Ctx c n y t t' y' K Φ b ε N) (E : Ends n A B t t') (
     have hj2 := hj (τ₀ - T + T) (by rw [mem_Iic]; linarith)
     have hs := hstep (τ₀ - T) (by linarith)
     have hw2 : exp (w (τ₀ - T + T)) = 2 ^ m * exp (w (τ₀ - T)) := by
-      rw [hwT _ (by linarith), exp_add, ← ofReal_exp, Real.exp_nat_mul, Real.exp_log two_pos];
+      rw [hwT _ (by linarith), exp_add, ← ofReal_exp, Real.exp_natCast_mul, Real.exp_log two_pos];
           push_cast; ring
     rw [hj1, hj2, hw2] at hs
     push_cast at hs
@@ -175,7 +175,7 @@ theorem angle_pre (Q : Pb.Ctx c n y t t' y' K Φ b ε N) (E : Ends n A B t t') (
           linarith)
     have e1 : exp (w τ - ((M * Real.log 2 : ℝ) : ℂ)) + 2 * π * I * (S 1 0 1 a : ℝ) = ζ τ := by
       have e2 : exp (((M * Real.log 2 : ℝ) : ℂ)) = 2 ^ M := by rw [←
-          ofReal_exp, Real.exp_nat_mul, Real.exp_log two_pos]; push_cast; rfl
+          ofReal_exp, Real.exp_natCast_mul, Real.exp_log two_pos]; push_cast; rfl
       have e3 := hj τ h2
       push_cast at e3
       have e4 : (2 : ℂ) ^ M * (S 1 0 1 a : ℝ) = θ₁ + j := by exact_mod_cast hfin
@@ -220,7 +220,8 @@ theorem tune_pre {r : ℂ} (P : Po n t t' r) (E : Ends n A B t t') (ha : Pre a M
     by_cases h : sh a k 0 = 0
     · exact A₀.mem_sec' (g1 h) hu
     · exact Pb.up A₀ (g2 h) hu)
-  have h1 := angle_pre Q.X E ha v.2 (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hzK (psi_cont Q
+  have h1 := angle_pre Q.X E ha v.property (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hzK
+      (psi_cont Q
       hzK) hz
   have h2 : ψ₀ ((f c)^[n - 1] z) = v := tendsto_nhds_unique h1 hl
   obtain rfl : z = c := psi_inj Q hzK Q.val (h2.trans (psi_val Q hv).symm)

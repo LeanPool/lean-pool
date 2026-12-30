@@ -44,18 +44,18 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax rMax C D : ℝ, 0 < aMax ∧ 0 < rMax ∧ 1 ≤ C ∧ 1 ≤ D ∧
       ∀ k : ℤ, |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0}, ∀ a ∈ Ioo 0 aMax,
       ∀ δ ∈ Ioo (0 : ℝ) (1 / 10), ∀ h : ℝ,
-        C * δ ^ (-D) ≤ h → h ≤ corRadius k z.1 →
+        C * δ ^ (-D) ≤ h → h ≤ corRadius k z.val →
         corRate P μ k z a ≤ (rMax : EReal) →
-        let ℓ : ℝ := corRadius k z.1
+        let ℓ : ℝ := corRadius k z.val
         ENNReal.ofReal (Real.exp (-ℓ * ((corRate P μ k z a).toReal + δ))) ≤
-          P (corCheapPath (corInternalEdges (corTube k z.1 h)) 0 z.1
-              (μ.1 (point z.1) - a * ℓ + δ * ℓ)) := by
+          P (corCheapPath (corInternalEdges (corTube k z.val h)) 0 z.val
+              (μ.val (point z.val) - a * ℓ + δ * ℓ)) := by
   obtain ⟨A, M, K, hA, _hM, _hK, hshort⟩ := corTube_eventually_short F hexp hzero hgap P hP μ hμ
   obtain ⟨J, hJ, hcorrection⟩ := corTube_measure_correction F
   let V := max 1 (max ((K : ℝ) + 2) (12 * ((K : ℝ) + 1) + (M + K + 2)))
@@ -69,11 +69,11 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     ⟨by dsimp [ε]; linarith only [hδ.1], by dsimp [ε]; linarith only [hδ.2]⟩
   have hδ₁ : δ ≤ 1 := by linarith only [hδ.2]
   obtain ⟨m, hm, hmε, hmRate, hmwidth⟩ := hscale hδ.1 hδ₁ hwidth
-  let b := μ.1 (point z.1) - a * ℓ
+  let b := μ.val (point z.val) - a * ℓ
   let r := (corRate P μ k z a).toReal
   have hℓ₀ : 0 < ℓ := by
-    change 0 < (corRadius k z.1 : ℝ)
-    exact_mod_cast corRadius_pos k z.2
+    change 0 < (corRadius k z.val : ℝ)
+    exact_mod_cast corRadius_pos k z.property
   obtain ⟨hb, hRay⟩ := hshort k hk z a ha.1.le ha.2 hr
   have h₁ : (K : ℝ) + 2 ≤ V := (le_max_left _ _).trans (le_max_right _ _)
   have h₂ : 12 * ((K : ℝ) + 1) + (M + K + 2) ≤ V :=
@@ -101,13 +101,13 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     linarith only [hh]
   let n (i : Fin d) := ⌊ℓ * w i⌋₊
   let x := corTubePosition u n
-  let T : Set (Edge 1) := corInternalEdges (corTube k z.1 h)
+  let T : Set (Edge 1) := corInternalEdges (corTube k z.val h)
   let c : ℝ := ∑ i, (n i : ℝ) * t i
   have hmass' : (∑ i, w i) ≤ ((K + 1 : ℕ) : ℝ) / m := by exact_mod_cast hmass
   obtain ⟨hx, hPseg⟩ := corTube_measure_schedule hP hm z u hu w t hw hmass' hv h hsw
-  have hx' : corRadius k (x - z.1) ≤ 5 * m :=
+  have hx' : corRadius k (x - z.val) ≤ 5 * m :=
     hx.trans (Nat.mul_le_mul_right m hd)
-  have hPcor := hcorrection hP hk x z.1 hx' h hcw
+  have hPcor := hcorrection hP hk x z.val hx' h hcw
   have hc : c ≤ b + ε * ℓ := by
     have hcost' : ∑ i, w i * t i ≤ b / ℓ + ε := hcost
     calc c ≤ ℓ * (b / ℓ + ε) := (corTube_weighted_floors_le w t hw ht hℓ₀.le).trans
@@ -121,13 +121,13 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hprod :
       (∏ i, P (corTubeSegment k m 0 (u i) (t i)) ^ n i) =
         ENNReal.ofReal (Real.exp (-(∑ i, (n i : ℝ) * ρ i))) := by
-    simp_rw [← fun i => (hρ i).2, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+    simp_rw [← fun i => (hρ i).2, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
     rw [corTube_prod_exp, ← Finset.sum_neg_distrib]
     simp only [mul_neg]
   change (∏ i, P (corTubeSegment k m 0 (u i) (t i)) ^ n i) ≤ P (corCheapPath T 0 x c) at hPseg
   rw [hprod] at hPseg
   have hcat := measure_corTube_cheapPath_append hP (A := T) (B := T) (D := T)
-    Subset.rfl Subset.rfl 0 x z.1 c (J * m)
+    Subset.rfl Subset.rfl 0 x z.val c (J * m)
   have hbudget : c + J * m ≤ b + δ * ℓ := by
     have he : ε * ℓ = δ * ℓ / 10 := by dsimp [ε]; ring
     linarith only [hc, hJm, he, mul_nonneg hδ.1.le hℓ₀.le]

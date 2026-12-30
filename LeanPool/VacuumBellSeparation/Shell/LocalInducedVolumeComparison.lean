@@ -72,12 +72,12 @@ theorem inducedRegularShellVolume_coordinatePatch_lintegral {m : ℝ}
     {s : Set ShellEuclideanDomain} (hs : MeasurableSet s)
     (hsub : s ⊆ euclideanShellChartDomain m)
     {F : ComplexSpacetime → ℝ≥0∞} (hF : Measurable F) :
-    (∫⁻ z in regularShellCoordinatePatch m Λ s, F z.1 ∂inducedRegularShellVolume m) =
+    (∫⁻ z in regularShellCoordinatePatch m Λ s, F z.val ∂inducedRegularShellVolume m) =
       ∫⁻ w in s, ENNReal.ofReal (inducedShellChartDensity m Λ w) *
         F (lorentzComplexShellChart m Λ (shellEuclideanCoordinates w)) := by
   rw [inducedRegularShellVolume_restrict_coordinatePatch Λ hΛ hs hsub,
-    lintegral_map' (f := fun z : complexShell m => F z.1)
-      (hF.comp measurable_subtype_coe).aemeasurable
+    lintegral_map' (f := fun z : complexShell m => F z.val)
+      (hF.comp measurable_subtypeVal).aemeasurable
       (aemeasurable_shellPatchPoint m Λ hΛ).restrict]
   exact inducedShellCoordinateVolume_lintegral Λ hs hsub _
 
@@ -89,7 +89,7 @@ theorem inducedRegularShellVolume_coordinatePatch_le_flat {m C : ℝ}
     {t : Set (Fin 3 → ℂ)} (ht : MeasurableSet t)
     (hst : s ⊆ shellEuclideanCoordinates ⁻¹' t)
     {F : ComplexSpacetime → ℝ≥0∞} (hF : Measurable F) :
-    (∫⁻ z in regularShellCoordinatePatch m Λ s, F z.1 ∂inducedRegularShellVolume m) ≤
+    (∫⁻ z in regularShellCoordinatePatch m Λ s, F z.val ∂inducedRegularShellVolume m) ≤
       ENNReal.ofReal C * ∫⁻ w in t, regularChartWeight m Λ F w := by
   rw [inducedRegularShellVolume_coordinatePatch_lintegral Λ hΛ hs hsub hF]
   calc

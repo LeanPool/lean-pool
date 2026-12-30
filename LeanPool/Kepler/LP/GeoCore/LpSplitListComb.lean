@@ -809,6 +809,46 @@ private theorem splitTriangle_succ {L : fgraph ℕ} (hL' : GoodList L) {f₁ : L
     rfl
   exact ⟨hc1, hc2⟩
 
+private theorem u2splitFacesAt_fList_hidx_lt_last {L : fgraph ℕ} {d : ℕ × ℕ} :
+    let w1 : ℕ := (prevEl (findFaceDarts L d) d).1
+    let d_prev2 : ℕ × ℕ := prevEl (findFaceDarts L d) (w1, d.1)
+    ∀ (w1' : ℕ),
+    ∀ (u : ℕ),
+    ∀ (tail : List ℕ),
+    ∀ (_hprev_d : prevEl (findFaceDarts L d) d = (w1', d.1)),
+    ∀ (_hprev_w1v : prevEl (findFaceDarts L d) (w1', d.1) =
+          ((u :: tail).getLast (List.cons_ne_nil u tail), w1')),
+    ∀ (_hw1 : w1 = w1'),
+    ∀ (_hd_prev2_eq : d_prev2 = ((u :: tail).getLast (List.cons_ne_nil u tail), w1')),
+    ∀ (_hzip_ne : (u :: tail).zip (tail ++ [w1']) ≠ []),
+    ∀ (x : ℕ × ℕ),
+    ∀ (_hx_dp2 : x ≠ d_prev2),
+    let tl : List (ℕ × ℕ) := (d.2, u) :: (u :: tail).zip (tail ++ [w1'])
+    ∀ (_hx_tl : x ∈ tl),
+    List.idxOf x tl < tl.length - 1 := by
+  intro w1 d_prev2 w1' u tail hprev_d hprev_w1v hw1 hd_prev2_eq hzip_ne x hx_dp2 tl hx_tl
+  have hlt_tl : tl.idxOf x < tl.length := List.idxOf_lt_length_of_mem hx_tl
+  have hne_last : tl.idxOf x ≠ tl.length - 1 := by
+    intro heq
+    have hget : tl[tl.length - 1]'(by simp [tl]) = x := by
+      have hcongr : ∀ {i j : Nat} (hi : i < tl.length) (hj : j < tl.length),
+          i = j → tl[i] = tl[j] := by
+        intro i j hi hj h; subst h; rfl
+      exact (hcongr (by simp [tl]) hlt_tl heq.symm).trans (List.getElem_idxOf hlt_tl)
+    have hlast_tl : tl[tl.length - 1]'(by simp [tl]) = d_prev2 := by
+      rw [← List.getLast_eq_getElem (h := List.cons_ne_nil _ _)]
+      have : tl.getLast (List.cons_ne_nil _ _) =
+          ((u :: tail).zip (tail ++ [w1'])).getLast hzip_ne :=
+        List.getLast_cons hzip_ne
+      rw [this, hd_prev2_eq, List.getLast_eq_getElem, List.getElem_zip]
+      congr 1
+      · simp [List.getLast_eq_getElem]
+      · have hidx : ((u :: tail).zip (tail ++ [w1'])).length - 1 = tail.length := by simp
+        simp only [hidx, List.getElem_append_right (le_refl tail.length), Nat.sub_self,
+          List.getElem_cons_zero]
+    exact hx_dp2 (hget.symm.trans hlast_tl)
+  omega
+
 /-- **Exact 5-case `fList` formula on `u2splitFacesAt L d`**: matches
 `SplitFan.f_split_fan_face` (`LpGeoSplitFanFSplit.lean:266`) dart-for-dart! -/
 theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
@@ -986,27 +1026,8 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
         intro h; exact hx_d (by rw [← Prod.eta d, h])
       -- Neither in `f₂` nor in `rf` is `x` the last element (because `x ≠ d_prev2`!)
       have hidx_lt_last : tl.idxOf x < tl.length - 1 := by
-        have hlt_tl : tl.idxOf x < tl.length := List.idxOf_lt_length_of_mem hx_tl
-        have hne_last : tl.idxOf x ≠ tl.length - 1 := by
-          intro heq
-          have hget : tl[tl.length - 1]'(by simp [tl]) = x := by
-            have hcongr : ∀ {i j : Nat} (hi : i < tl.length) (hj : j < tl.length),
-                i = j → tl[i] = tl[j] := by
-              intro i j hi hj h; subst h; rfl
-            exact (hcongr (by simp [tl]) hlt_tl heq.symm).trans (List.getElem_idxOf hlt_tl)
-          have hlast_tl : tl[tl.length - 1]'(by simp [tl]) = d_prev2 := by
-            rw [← List.getLast_eq_getElem (h := List.cons_ne_nil _ _)]
-            have : tl.getLast (List.cons_ne_nil _ _) =
-                ((u :: tail).zip (tail ++ [w1'])).getLast hzip_ne :=
-              List.getLast_cons hzip_ne
-            rw [this, hd_prev2_eq, List.getLast_eq_getElem, List.getElem_zip]
-            congr 1
-            · simp [List.getLast_eq_getElem]
-            · have hidx : ((u :: tail).zip (tail ++ [w1'])).length - 1 = tail.length := by simp
-              simp only [hidx, List.getElem_append_right (le_refl tail.length), Nat.sub_self,
-                List.getElem_cons_zero]
-          exact hx_dp2 (hget.symm.trans hlast_tl)
-        omega
+        exact u2splitFacesAt_fList_hidx_lt_last w1' u tail hprev_d hprev_w1v hw1 hd_prev2_eq
+          hzip_ne x hx_dp2 hx_tl
       -- Compute `fList L' x` via `f₂ = (w1', d.2) :: tl` and `fList L x` via `rf = (w1', d.1) ::
       -- (d.1, d.2) :: tl`
       unfold fList

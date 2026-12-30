@@ -273,7 +273,7 @@ theorem no_light_logical_of_unsat {n k : ℕ} {Rker Rpair : List (List Nat)}
   have hwdot1 : E ⬝ᵥ w = 1 := zmod2_eq_one_of_ne_zero hwdot
   have hrowE : ∀ i, (M₁ i) ⬝ᵥ E = 0 := (mem_ker_iff_dotProd_rows_eq_zero M₁ E).mp hker
   have hmemker : w ∈ (Matrix.toLin' M₂).ker := by
-    rw [LinearMap.mem_ker, Matrix.toLin'_apply]
+    rw [LinearMap.mem_ker, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
     exact hwmv
   have hroww : ∀ i, (M₂ i) ⬝ᵥ w = 0 := (mem_ker_iff_dotProd_rows_eq_zero M₂ w).mp hmemker
   have hwt : cntS (certAssign n E w) (List.range n) ≤ k := by

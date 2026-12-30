@@ -115,7 +115,7 @@ def localIndex {i : B S.m} (v : localLive S r i) := (Match.rowIndex S.h S.k).sym
 open scoped Classical in
 theorem local_inj {i : B S.m} : Function.Injective (localIndex S r (i := i)) := by
   intro a b h
-  exact Subtype.ext (Subtype.ext (Prod.ext (a.2.trans b.2.symm)
+  exact Subtype.ext (Subtype.ext (Prod.ext (a.property.trans b.property.symm)
     ((Match.rowIndex _ _).symm.injective h)))
 
 open scoped Classical in
@@ -737,7 +737,7 @@ variable {S r} {i : B S.m}
 open scoped Classical in
 theorem local_inj : Function.Injective (localIndex S r (i := i)) := by
   intro a b h
-  exact Subtype.ext (Subtype.ext (Prod.ext (a.2.trans b.2.symm)
+  exact Subtype.ext (Subtype.ext (Prod.ext (a.property.trans b.property.symm)
     ((Match.rowIndex _ _).symm.injective h)))
 
 open scoped Classical in

@@ -40,14 +40,14 @@ variable (E : Type) [Field.{0} E] [NumberField E] (n : Type) [Fintype.{0} n] [Is
 /-- The torsion O_E-module (𝔸_f / Ô)ⁿ: n-tuples of finite adeles of E modulo integral ones, an
 adelic model of (E / O_E)ⁿ. -/
 def AdelicTorsion := _ ⧸ Submodule.pi .univ fun _ : n ↦ Subalgebra.toSubmodule (R := 𝓞 E)
-  ⟨(Ô E).1, (algebraMap_mem_Ô.2 ·.2)⟩ deriving AddCommGroup, Module (𝓞 E)
+  ⟨(Ô E).toSubsemiring, (algebraMap_mem_Ô.2 ·.property)⟩ deriving AddCommGroup, Module (𝓞 E)
 
 
 variable {E n} (β : Matrix n n E) (x : GL n (𝔸f E))
 
 /-- x in GL_n of the finite adeles of E is a frame for the matrix β over E: xᴴβx is a scalar
 matrix ε·1 with ε a unit of the profinite integers ℤ̂. -/
-def IsFrameFor := ∃ ε : (Ô ℚ)ˣ, xᴴ * β.map (algebraMap ..) * x.1 = finAdeleIncl ℚ E ε • 1
+def IsFrameFor := ∃ ε : (Ô ℚ)ˣ, xᴴ * β.map (algebraMap ..) * x.val = finAdeleIncl ℚ E ε • 1
 
 /-- The rational number c is positive and x is a frame for the scalar matrix c·1: c·xᴴx = ε·1
 for some unit ε of ℤ̂. -/
@@ -74,7 +74,8 @@ def GU := Subgroup.ofDiv {g : GL n (𝔸f E) | ∃ c, IsScalarFrame g c} ⟨1, 1
 
 /-- The monoid of similitudes g in `GU` whose inverse has integral entries, that is,
 which enlarge the standard lattice. -/
-def GUPlus := @Submonoid.copy (GL n _) _ (_ ⊓ ((Ô E).matrix.1.1.comap (Units.coeHom _))⁻¹)
+def GUPlus := @Submonoid.copy (GL n _) _ (_ ⊓ ((Ô E).matrix.toSubsemiring.toSubmonoid.comap
+    (Units.coeHom _))⁻¹)
   {g ∈ GU .. | ∀ i j, g⁻¹ i j ∈ Ô E} rfl
 
 end
@@ -109,10 +110,10 @@ embedding Φ v₀. -/
 def ratConj := toConjAct (z.map (Φ v₀)) • J
 
 lemma IsReflection.conj {J} (z : GL n ℂ) : IsReflection J →
-  IsReflection (z.1 * J * z⁻¹.1) | ⟨u, w, _⟩ => ⟨z *ᵥ u, w ᵥ* z⁻¹, by
+  IsReflection (z.val * J * z⁻¹.val) | ⟨u, w, _⟩ => ⟨z *ᵥ u, w ᵥ* z⁻¹, by
   simp [dotProduct_mulVec, mul_sub, sub_mul, mul_vecMulVec, vecMulVec_mul, *]⟩
 
-lemma IsFrameFor.conj_iff : IsFrameFor (zᴴ * β * z.1) x ↔
+lemma IsFrameFor.conj_iff : IsFrameFor (zᴴ * β * z.val) x ↔
   IsFrameFor β (toFinGL z * x) := by simp [IsFrameFor, ↓map_conjTranspose_mul_mul, mul_assoc]
 
 /-- If `IsSignedFrame` holds for (x, J), then for z in GL_n(E) and a unitary similitude g in

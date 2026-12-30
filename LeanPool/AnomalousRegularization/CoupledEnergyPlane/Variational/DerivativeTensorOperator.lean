@@ -74,18 +74,18 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The pointwise sum of the admissible couplings applied to the source derivative tensors. -/
 def planeRawCouplingFlux (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h i)
       :=
   ∑ i', ∑ d : admissibleOrders K D i i', A i i' d r x
-    (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-      (w i').toFunction.jet ⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩,
+    (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+      (w i').toFunction.jet ⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩,
         word⟩ x))
 
 /-- The pointwise weak pairing with the plane transport, diffusion, couplings, and forcing. -/
 def planeRawSpatialRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) (φ : PlaneHk Set.univ 1 (h i)) (x : Vec 2)

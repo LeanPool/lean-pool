@@ -566,7 +566,7 @@ theorem inner_multiplicationCoefficient_testFunction_eq_integral
         (testFunctionToH10 (n := n) (Ω := Ω) φ)⟫_ℝ =
       ∫ x, a i j x *
           (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-          (∂[i] φ.1.toFun) x
+          (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω := by
   rw [MeasureTheory.L2.inner_def]
   apply integral_congr_ae
@@ -788,9 +788,9 @@ structure IsWeakDivergenceSolution
       (∑ i : Fin n, ∑ j : Fin n,
         ∫ x, a i j x *
             (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-            (∂[i] φ.1.toFun) x
+            (∂[i] φ.val.toFun) x
           ∂domainMeasure n Ω) =
-        ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω
+        ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω
 
 /-- A divergence-form weak solution can be applied directly to a test function. -/
 instance {a : Fin n → Fin n → DerivLp n ∞ Ω} {f : L2} {u : H¹₀(Ω)} :
@@ -799,9 +799,9 @@ instance {a : Fin n → Fin n → DerivLp n ∞ Ω} {f : L2} {u : H¹₀(Ω)} :
         (∑ i : Fin n, ∑ j : Fin n,
           ∫ x, a i j x *
               (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-              (∂[i] φ.1.toFun) x
+              (∂[i] φ.val.toFun) x
             ∂domainMeasure n Ω) =
-          ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω) where
+          ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω) where
   coe h := h.equation
 
 /-- The operator-valued weak equation for a multiplication coefficient field

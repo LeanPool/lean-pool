@@ -79,7 +79,7 @@ lemma poles_empty : x ∈ R ↔ x ∈ K ∧ poles V x = ∅ := by
   simp [c.mem, Set.eq_empty_iff_forall_notMem, mem_poles]
 
 lemma pole (hx : x ∈ K) (g : x ∉ R) : (poles V x).Nonempty :=
-  Set.nonempty_iff_ne_empty.mpr fun e => g (c.poles_empty.mpr ⟨hx,e⟩)
+  Set.ne_empty_iff_nonempty.mp fun e => g (c.poles_empty.mpr ⟨hx,e⟩)
 
 lemma poles_mul_subset (hx : x ∈ R) : poles V (x*y) ⊆ poles V y :=
   fun _ ⟨hv,p⟩ => ⟨hv, by mist only [c.bound hv hx, p]⟩

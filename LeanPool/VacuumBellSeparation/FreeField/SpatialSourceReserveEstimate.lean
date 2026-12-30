@@ -95,7 +95,7 @@ theorem exists_spatial_source_reserve_estimate {b : ℝ} (hb : 1 / 2 ≤ b) (hb1
     Sum.elim (fun k => vf k.2) (fun k => vg k.2)
   have hun (i : SpatialCrossIndex) (x : SourceTestSpace hm U) :
       inner ℂ (ofReal (x : SourceHilbert hm U)) ((sourceReserve hm U ^ b) (u i)) =
-        (spatialCrossLeftMoment i x.1 : ℂ) := by
+        (spatialCrossLeftMoment i x.val : ℂ) := by
     cases i with
     | inl k => simpa only [u, Sum.elim_inl, spatialCrossLeftMoment,
         centeredSpatialTestMoment_zero] using heuf k.1 x
@@ -103,7 +103,7 @@ theorem exists_spatial_source_reserve_estimate {b : ℝ} (hb : 1 / 2 ≤ b) (hb1
         centeredSpatialTestMoment_zero] using heug k.1 x
   have hvn (i : SpatialCrossIndex) (x : SourceTestSpace hm W) :
       inner ℂ (ofReal (x : SourceHilbert hm W)) ((sourceReserve hm W ^ b) (v i)) =
-        (spatialCrossRightMoment s i x.1 : ℂ) := by
+        (spatialCrossRightMoment s i x.val : ℂ) := by
     cases i with
     | inl k => exact hevf k.2 x
     | inr k => exact hevg k.2 x

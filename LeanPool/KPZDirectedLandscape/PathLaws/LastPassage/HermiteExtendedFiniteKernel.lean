@@ -229,7 +229,7 @@ theorem integral_symmetricGaussianTransition_hermiteMode_clock
   have h := integral_symmetricGaussianTransition_hermiteMode (Real.exp (-d)) x hr n
   -- Rewrite the power of the correlation as the exponential clock factor.
   have hexp : Real.exp (-d) ^ n = Real.exp (-(n : ℝ) * d) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   simpa only [hexp] using h

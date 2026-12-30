@@ -39,7 +39,7 @@ private theorem radialLine_norm {z : ℂ} (hz : ‖z‖ = 1) (t : unitInterval) 
 /-- A radius to a unit-circle point is a line with the stated ends. -/
 theorem isLineWithEnds_radialLine {z : ℂ} (hz : ‖z‖ = 1) :
     IsLineWithEnds (radialLine z) 0 z := by
-  have hc : Continuous (fun t : unitInterval => t.val • z) := continuous_subtype_val.smul
+  have hc : Continuous (fun t : unitInterval => t.val • z) := continuous_subtypeVal.smul
     continuous_const
   have hi : Function.Injective (fun t : unitInterval => t.val • z) := by
     intro t s he

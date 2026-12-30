@@ -34,11 +34,12 @@ theorem infra_9_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         #α < μ → aleph0 ≤ σ → σ < μ →
         ∃ (β : Type u) (a : β → BoundaryElt (C.faces _ J)), #β < μ ∧
           ∀ (h : BoundaryMap K (C.faces _ J) (C.faces _ J)), IsBoundaryIso h →
-            (∀ i, h.onFace (a i).1.2 (a i).2 = (a i).2) →
+            (∀ i, h.onFace (a i).1.property (a i).2 = (a i).2) →
             ∀ {ι : Type u} (t : ι → BoundaryElt (C.faces _ J)), #ι ≤ σ →
               C.W.DiagramEq (X := J) (Y := J)
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) := by
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val (t k).2))
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val
+                  (h.onFace (t k).1.property (t k).2))) := by
   obtain ⟨T, hT, H⟩ := infra_9_7_above K n C hC hIter
   refine ⟨T, ⟨hT.1, hT.2.1⟩, ?_⟩
   intro μ hμ J α z σ hα hAleph hσ

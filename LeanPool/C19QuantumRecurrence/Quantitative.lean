@@ -126,7 +126,7 @@ theorem periodic_quantitative_revival (L : ℕ) [NeZero L] {h : ℝ} (hs : Stabl
   let distinct := occupiedRelativeRoots L h a reference
   have hr (j) : ‖root j‖ = 1 := packet_root_norm L hs j
   have hz (z : distinct) : ‖(z : ℂ)‖ = 1 := by
-    have hm := z.2
+    have hm := z.property
     unfold distinct occupiedRelativeRoots at hm
     obtain ⟨j, _, he⟩ := Finset.mem_image.1 hm
     rw [← he]

@@ -8,6 +8,7 @@ module
 public import LeanPool.SandierSerfaty.Analysis.PolarAnnulus
 public import LeanPool.SandierSerfaty.Statements.Jellium.Defs.TruncLog
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Circle means and the integral of the truncated logarithm

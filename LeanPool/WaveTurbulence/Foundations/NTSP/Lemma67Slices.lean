@@ -195,7 +195,7 @@ theorem continuous_amp {N : ℕ} (hN : 1 ≤ N) {D lam : ℝ} {Φ : Mom d → Mo
   have hfst : Continuous fun p : Mom d × Mom d => p.1 := continuous_fst
   have hsnd : Continuous fun p : Mom d × Mom d => p.2 := continuous_snd
   exact (((h1.comp (hfst.sub continuous_const)).mul (h1.comp (hsnd.sub continuous_const))).mul
-    (hΦ.continuous hN)).mul (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (hΦ.continuous hN)).mul (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       ((hfst.inner continuous_const).add (hsnd.inner continuous_const))))
 
 theorem integrable_slice_amp {N : ℕ} (hN : 1 ≤ N) {D lam : ℝ} {Φ : Mom d → Mom d → ℂ}
@@ -206,7 +206,7 @@ theorem integrable_slice_amp {N : ℕ} (hN : 1 ≤ N) {D lam : ℝ} {Φ : Mom d 
     (D * ‖chiScaled lam (x - a)‖ * (1 + lam * Real.sqrt d) ^ (d : ℝ))).mono' ?_
     (Filter.Eventually.of_forall fun w => ?_)
   · exact ((continuous_amp hN hΦ a b ξ ζ).comp (continuous_const.prodMk
-      (continuous_const.add continuous_subtype_val))).aestronglyMeasurable
+      (continuous_const.add continuous_subtypeVal))).aestronglyMeasurable
   · refine (norm_amp_le hΦ a b ξ ζ x _).trans ?_
     have := norm_chiScaled_le_decay hlam b (t • unitVec x + (w : Mom d))
     calc D * ‖chiScaled lam (x - a)‖ * ‖chiScaled lam (t • unitVec x + (w : Mom d) - b)‖

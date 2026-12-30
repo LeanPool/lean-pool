@@ -260,8 +260,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
       (p : (TwoColorIncidenceGraph G phi (↑d : Fin k) beta).Walk (Sum.inl v) (Sum.inl z)),
     beta ∈ MissingColors G phi v →
     let X : Finset V := TreeSequenceVertexSet T;
-    let U : Finset V :=
-      {C.blockVertex (D.gammaIndex d) (0 : Fin (2 : ℕ)),
+    let U : Finset V := {C.blockVertex (D.gammaIndex d) (0 : Fin (2 : ℕ)),
         C.blockVertex (D.gammaIndex d) (1 : Fin (2 : ℕ))};
     let Z : Finset V := X \ U;
     let _ : SimpleGraph (V ⊕ E) := TwoColorIncidenceGraph G phi (↑d : Fin k) beta;
@@ -270,28 +269,23 @@ private theorem helper_havoid_126.{u_1, u_2} :
     ColoredVertexSetClosed G phi X →
     (∀ (j : Fin (2 : ℕ)), C.blockVertex (D.gammaIndex d) j ∈ X) →
     (∀ (j : Fin (2 : ℕ)), C.blockVertex (D.gammaIndex d) j ∈ U) →
-    (∀ (f : E),
-        phi f = some beta →
-          ∀ (j : Fin (2 : ℕ)),
+    (∀ (f : E), phi f = some beta → ∀ (j : Fin (2 : ℕ)),
             Incident G (C.blockVertex (D.gammaIndex d) j) f → ∀ w ∈ Z, ¬Incident G w f) →
     ∀ (h : E) (i0 i1 i2 i3 i4 qv qf : Fin (p.length + (1 : ℕ))),
     (↑i1 : ℕ) = (↑i0 : ℕ) + (1 : ℕ) →
     (↑i2 : ℕ) = (↑i1 : ℕ) + (1 : ℕ) →
     (↑i3 : ℕ) = (↑i2 : ℕ) + (1 : ℕ) →
     (↑i4 : ℕ) = (↑i3 : ℕ) + (1 : ℕ) →
-    p.getVert (↑i0 : ℕ) = Sum.inr R.f1 ∧
-          p.getVert (↑i1 : ℕ) = Sum.inl R.u1 ∧
+    p.getVert (↑i0 : ℕ) = Sum.inr R.f1 ∧ p.getVert (↑i1 : ℕ) = Sum.inl R.u1 ∧
             p.getVert (↑i2 : ℕ) = Sum.inr h ∧
               p.getVert (↑i3 : ℕ) = Sum.inl R.u2 ∧ p.getVert (↑i4 : ℕ) = Sum.inr R.f2 ∨
-        p.getVert (↑i0 : ℕ) = Sum.inr R.f2 ∧
-          p.getVert (↑i1 : ℕ) = Sum.inl R.u2 ∧
+        p.getVert (↑i0 : ℕ) = Sum.inr R.f2 ∧ p.getVert (↑i1 : ℕ) = Sum.inl R.u2 ∧
             p.getVert (↑i2 : ℕ) = Sum.inr h ∧
               p.getVert (↑i3 : ℕ) = Sum.inl R.u1 ∧ p.getVert (↑i4 : ℕ) = Sum.inr R.f1 →
     (↑i4 : ℕ) < (↑qv : ℕ) →
     (↑qf : ℕ) = (↑qv : ℕ) + (1 : ℕ) →
     p.getVert (↑qf : ℕ) = Sum.inr (D.f0 d) →
-    (∀ (r : Fin (p.length + (1 : ℕ))),
-        (↑qv : ℕ) < (↑r : ℕ) →
+    (∀ (r : Fin (p.length + (1 : ℕ))), (↑qv : ℕ) < (↑r : ℕ) →
           ∀ (w : V), p.getVert (↑r : ℕ) = Sum.inl w → w ∉ TreeSequenceVertexSet T) →
     p.IsPath →
     (∀ (r : Fin (p.length + (1 : ℕ))), (↑r : ℕ) ≤ p.length) →
@@ -301,12 +295,10 @@ private theorem helper_havoid_126.{u_1, u_2} :
   intro V E _ _ _ _ G k e0 phi T C D d R beta v z p hbeta X U Z H hvZ hvX hclosed hblockX hblockU
       no_beta_cross h i0 i1 i2 i3 i4 qv qf hi01 hi12 hi23 hi34 horient hi4qv hqfv hqfNode hafter
       hpath fin_le j hjSupport
-  let blockIndices : Finset (Fin (p.length + 1)) :=
-    Finset.univ.filter fun r => ∃ a : Fin 2,
+  let blockIndices : Finset (Fin (p.length + 1)) := Finset.univ.filter fun r => ∃ a : Fin 2,
       p.getVert r.val = Sum.inl (C.blockVertex (D.gammaIndex d) a)
   have hblockIndices : blockIndices.Nonempty := by
-    obtain ⟨n, hn, hnle⟩ :=
-      SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hjSupport
+    obtain ⟨n, hn, hnle⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hjSupport
     refine ⟨⟨n, by omega⟩, ?_⟩
     simp only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨j, hn⟩
@@ -314,8 +306,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
   have htMem : t ∈ blockIndices := Finset.min'_mem blockIndices hblockIndices
   obtain ⟨jt, htNode⟩ : ∃ a : Fin 2,
       p.getVert t.val = Sum.inl (C.blockVertex (D.gammaIndex d) a) := by
-    simpa only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and]
-      using htMem
+    simpa only [blockIndices, Finset.mem_filter, Finset.mem_univ, true_and] using htMem
   have htMinimal : ∀ r : Fin (p.length + 1), r ∈ blockIndices → t.val ≤ r.val := by
     intro r hr
     exact_mod_cast Finset.min'_le blockIndices r hr
@@ -360,7 +351,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
     omega
   obtain ⟨f, hqeNode, hwf, hfColors⟩ : ∃ f : E,
       p.getVert qe.val = Sum.inr f ∧ Incident G w f ∧
-        (phi f = some d.1 ∨ phi f = some beta) := by
+        (phi f = some d.val ∨ phi f = some beta) := by
     cases hn : p.getVert qe.val with
     | inl a =>
         exfalso
@@ -383,7 +374,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
         have hadj : H.Adj (Sum.inr f) (Sum.inl a) := by
           simpa [hn] using hqeAdj'
         have hpair : Incident G a f ∧
-            (phi f = some d.1 ∨ phi f = some beta) := by
+            (phi f = some d.val ∨ phi f = some beta) := by
           simpa [H, TwoColorIncidenceGraph] using hadj
         exact hpair.1
     | inr e =>
@@ -401,7 +392,7 @@ private theorem helper_havoid_126.{u_1, u_2} :
   have hfEnds := @helper_hfEnds_509 V E inferInstance inferInstance inferInstance inferInstance G k
       e0 phi T C D d beta v z p i0 i1 i2 i3 i4 qv qf hpath fin_le hblockIndices hzIndices hqzt w hqw
       hqet f hwf x hqxNode hxf
-  have hfBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.1 := by
+  have hfBoundaryZ : f ∈ BoundaryColorEdges G phi Z d.val := by
     simp only [BoundaryColorEdges, Finset.mem_filter]
     refine ⟨?_, hfdelta⟩
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -462,17 +453,17 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     ∀ (beta : Fin k) (v z : V)
-      (p : (TwoColorIncidenceGraph G phi d.1 beta).Walk (Sum.inl v) (Sum.inl z)),
+      (p : (TwoColorIncidenceGraph G phi d.val beta).Walk (Sum.inl v) (Sum.inl z)),
     v ∈
         TreeSequenceVertexSet T \
           {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} →
     beta ∈ MissingColors G phi v →
     beta ∈ TreeFreeColors phi T →
     beta ≠ C.gamma (D.gammaIndex d) →
-    ScheideDefectiveChainPath T phi d.1 beta v z p →
+    ScheideDefectiveChainPath T phi d.val beta v z p →
     (∀ j : Fin 2, Sum.inl (C.blockVertex (D.gammaIndex d) j) ∉ p.support) ∧
       ∀ f : E,
-        f ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1 →
+        f ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val →
           ∀ j : Fin 2, ¬Incident G (C.blockVertex (D.gammaIndex d) j) f := by
   classical
   intro beta v z p hv hbeta hfree hbetaGamma hp
@@ -480,7 +471,7 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
   let U := ({C.blockVertex (D.gammaIndex d) 0,
     C.blockVertex (D.gammaIndex d) 1} : Finset V)
   let Z := X \ U
-  let H := TwoColorIncidenceGraph G phi d.1 beta
+  let H := TwoColorIncidenceGraph G phi d.val beta
   have hvZ : v ∈ Z := by simpa [X, U, Z] using hv
   have hvX : v ∈ X := (Finset.mem_sdiff.mp hvZ).1
   have hglobal : GlobalMaximumTriple G k e0 phi T := C.globally_maximum
@@ -555,17 +546,17 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
   intro f hfBoundary j hjf
   have hfSupport : Sum.inr f ∈ p.support :=
     ((ScheideDefectiveChainBoundaryEdges G k e0 phi T hglobal
-      d.1 beta d.2 hfree v hvX hbeta z p hp) f).mp hfBoundary |>.2
-  have hfColor : phi f = some d.1 := (Finset.mem_filter.mp hfBoundary).2
+      d.val beta d.property hfree v hvX hbeta z p hp) f).mp hfBoundary |>.2
+  have hfColor : phi f = some d.val := (Finset.mem_filter.mp hfBoundary).2
   have hadj : H.Adj
       (Sum.inl (C.blockVertex (D.gammaIndex d) j)) (Sum.inr f) := by
     simpa [H, TwoColorIncidenceGraph] using
       (show Incident G (C.blockVertex (D.gammaIndex d) j) f ∧
-          (phi f = some d.1 ∨ phi f = some beta) from
+          (phi f = some d.val ∨ phi f = some beta) from
         ⟨hjf, Or.inl hfColor⟩)
   have hfComponent : H.connectedComponentMk (Sum.inr f) =
       H.connectedComponentMk (Sum.inl v) := by
-    change Sum.inr f ∈ TwoColorComponent G phi d.1 beta (Sum.inl v)
+    change Sum.inr f ∈ TwoColorComponent G phi d.val beta (Sum.inl v)
     rw [← hp.2.2.2]
     exact hfSupport
   have hjComponent : H.connectedComponentMk
@@ -575,7 +566,7 @@ theorem ScheideSymmetricOriginalBoundaryAvoidance {V E : Type*}
       hfComponent
   apply havoid j
   have hjComp : Sum.inl (C.blockVertex (D.gammaIndex d) j) ∈
-      TwoColorComponent G phi d.1 beta (Sum.inl v) := hjComponent
+      TwoColorComponent G phi d.val beta (Sum.inl v) := hjComponent
   rw [← hp.2.2.2] at hjComp
   exact hjComp
 

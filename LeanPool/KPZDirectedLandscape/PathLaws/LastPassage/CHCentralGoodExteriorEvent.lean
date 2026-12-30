@@ -371,8 +371,8 @@ theorem ch_central_good_exterior_event
   have hyg : G ⟨T, hpos.le, le_rfl⟩ < y 0 := by simpa [G, hgT] using hfy
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, hAnull, _, _, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T hpos n x y hx hy S hS (fun u => f u) G hfg' hxg hyg
   obtain ⟨_, _, _, hDpos, _⟩ := ch_bridge_product_measurable_wall_conditioning

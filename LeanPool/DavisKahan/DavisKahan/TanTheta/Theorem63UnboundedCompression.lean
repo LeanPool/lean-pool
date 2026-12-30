@@ -163,7 +163,7 @@ omit [CompleteSpace H] [CompleteSpace Z] in
 /-- The orthogonal projection onto the trial space fixes trial vectors. -/
 theorem orthogonalProjectionOnto_coe (z : Z) :
     Z.orthogonalProjectionOnto ((z : Z) : H) = z :=
-  Subtype.ext (Submodule.starProjection_eq_self_iff.mpr z.2)
+  Subtype.ext (Submodule.starProjection_eq_self_iff.mpr z.property)
 
 /-! ### The printed hypotheses: a chosen reducing subspace of an ambient operator
 
@@ -332,7 +332,7 @@ theorem truncSpace_le (τ : ℝ) : D.truncSpace τ ≤ Z := by
   intro x hx
   rw [D.mem_truncSpace_iff τ x] at hx
   rw [← hx]
-  exact (D.cutoff τ (Z.orthogonalProjectionOnto x)).2
+  exact (D.cutoff τ (Z.orthogonalProjectionOnto x)).property
 
 omit [CompleteSpace H] in
 /-- Every cutoff vector lies in the truncated trial subspace. -/
@@ -343,13 +343,14 @@ theorem coe_cutoff_mem_truncSpace (τ : ℝ) (z : Z) :
 omit [CompleteSpace H] in
 /-- The cutoff fixes every vector of the truncated trial subspace. -/
 theorem cutoff_apply_of_mem_truncSpace (τ : ℝ) (f : D.truncSpace τ) :
-    D.cutoff τ ⟨(f : H), D.truncSpace_le τ f.2⟩ = ⟨(f : H), D.truncSpace_le τ f.2⟩ := by
-  have hx := (D.mem_truncSpace_iff τ (f : H)).mp f.2
+    D.cutoff τ ⟨(f : H), D.truncSpace_le τ f.property⟩ =
+      ⟨(f : H), D.truncSpace_le τ f.property⟩ := by
+  have hx := (D.mem_truncSpace_iff τ (f : H)).mp f.property
   refine Subtype.ext ?_
   rw [show Z.orthogonalProjectionOnto ((f : H)) =
-    (⟨(f : H), D.truncSpace_le τ f.2⟩ : Z) from
+    (⟨(f : H), D.truncSpace_le τ f.property⟩ : Z) from
       Subtype.ext (Submodule.starProjection_eq_self_iff.mpr
-        (D.truncSpace_le τ f.2))] at hx
+        (D.truncSpace_le τ f.property))] at hx
   exact hx
 
 /-- The inclusion of the truncated trial subspace into the trial subspace. -/

@@ -81,7 +81,7 @@ theorem ch_rising_bridge_no_wall_mass (U K : ℝ) (n : ℕ) (hK : 0 ≤ K) :
     have hh := hc (fun i t => by
       have ht := (ContinuousMap.norm_coe_le_norm (P i - chCorridorCenters T n K lWall rWall i)
         t).trans_lt (hP i (mem_univ i))
-      simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs] using ht)
+      simpa only [sub_apply, Real.norm_eq_abs] using ht)
     exact ⟨hh.1, hh.2⟩
   have hAB : A ⊆ B := by
     intro P hP t ht

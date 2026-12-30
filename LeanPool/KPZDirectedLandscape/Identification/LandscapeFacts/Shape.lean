@@ -42,11 +42,11 @@ theorem landscape_shape_theorem {P : ProbabilityMeasure C(DirectedLandscapeDomai
         (∀ m : ℝ, 0 < m → P.toMeasure.real {g | m < R g} ≤
           c * Real.exp (-δ * m ^ ((3 : ℝ) / 2))) ∧
         ∀ᵐ g ∂P.toMeasure, ∀ p : DirectedLandscapeDomain,
-          |g p + (p.1 0 - p.1 1) ^ 2 / (p.1 3 - p.1 2)| ≤
-            R g * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-              (Real.log (2 * (2 + Real.sqrt (∑ j, (p.1 j) ^ 2)) / (p.1 3 - p.1 2))) ^
+          |g p + (p.val 0 - p.val 1) ^ 2 / (p.val 3 - p.val 2)| ≤
+            R g * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+              (Real.log (2 * (2 + Real.sqrt (∑ j, (p.val j) ^ 2)) / (p.val 3 - p.val 2))) ^
                 ((4 : ℝ) / 3) *
-              (Real.log (2 + Real.sqrt (∑ j, (p.1 j) ^ 2))) ^ ((2 : ℝ) / 3) := by
+              (Real.log (2 + Real.sqrt (∑ j, (p.val j) ^ 2))) ^ ((2 : ℝ) / 3) := by
   obtain ⟨A, a, hA, ha, hbox⟩ := landscape_box_bound hP
   obtain ⟨c, δ, hc, hδ, hglobal⟩ := continuum_landscape_global_parabolic_bound A a hA ha
   obtain ⟨R, hR, hR0, hRtail, hRbound⟩ := hglobal P.toMeasure (fun g => g) hbox

@@ -35,42 +35,42 @@ namespace LPP.NoThreeGeodesics
 
 private theorem exists_dense_direction_between
     (q : ℕ → Direction) (hq : DenseRange q) (ξ ζ : Direction)
-    (h : ξ.1.1 < ζ.1.1) : ∃ n, ξ.1.1 < (q n).1.1 ∧ (q n).1.1 < ζ.1.1 := by
+    (h : ξ.val.1 < ζ.val.1) : ∃ n, ξ.val.1 < (q n).val.1 ∧ (q n).val.1 < ζ.val.1 := by
   obtain ⟨i, hi, hlim⟩ := GeodesicGeometry.exists_dense_directions_from_right q hq ξ
-  have hcoord := ((continuous_fst.comp continuous_subtype_val).tendsto ξ).comp hlim
-  obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.1.1 h).exists
+  have hcoord := ((continuous_fst.comp continuous_subtypeVal).tendsto ξ).comp hlim
+  obtain ⟨n, hn⟩ := ((tendsto_order.mp hcoord).2 ζ.val.1 h).exists
   exact ⟨i n, hi n, hn⟩
 
 private theorem exists_signed_threshold
     (F : Direction → Bool → ℝ) (q : ℕ → Direction) (hq : DenseRange q)
-    (horder : ∀ ξ ζ : Direction, ξ.1.1 < ζ.1.1 →
+    (horder : ∀ ξ ζ : Direction, ξ.val.1 < ζ.val.1 →
       ∀ s t : Bool, F ξ s ≤ F ζ t)
     (hne : ∀ n, F (q n) false ≠ 0)
     (hnegative : ∃ ξ, F ξ false < 0) (hpositive : ∃ ξ, 0 < F ξ false) :
     ∃ c : Direction,
-      (∀ (ζ : Direction) (s : Bool), ζ.1.1 < c.1.1 → F ζ s < 0) ∧
-      (∀ (ζ : Direction) (s : Bool), c.1.1 < ζ.1.1 → 0 < F ζ s) := by
+      (∀ (ζ : Direction) (s : Bool), ζ.val.1 < c.val.1 → F ζ s < 0) ∧
+      (∀ (ζ : Direction) (s : Bool), c.val.1 < ζ.val.1 → 0 < F ζ s) := by
   classical
   -- The negative directions have a positive lower witness and an interior upper bound.
-  let S : Set ℝ := {r | ∃ n : ℕ, r = (q n).1.1 ∧ F (q n) false < 0}
+  let S : Set ℝ := {r | ∃ n : ℕ, r = (q n).val.1 ∧ F (q n) false < 0}
   obtain ⟨a₀, ha₀⟩ := hnegative
   obtain ⟨i, hi, _hlim⟩ := GeodesicGeometry.exists_dense_directions_from_left q hq a₀
   let a := q (i 0)
   have ha : F a false < 0 := (horder a a₀ (hi 0) false false).trans_lt ha₀
   obtain ⟨b, hb⟩ := hpositive
-  have haS : (a.1.1 : ℝ) ∈ S := ⟨i 0, rfl, ha⟩
+  have haS : (a.val.1 : ℝ) ∈ S := ⟨i 0, rfl, ha⟩
   have hS : S.Nonempty := ⟨_, haS⟩
-  have hbound : ∀ r ∈ S, r ≤ (b.1.1 : ℝ) := by
+  have hbound : ∀ r ∈ S, r ≤ (b.val.1 : ℝ) := by
     rintro r ⟨n, rfl, hn⟩
     by_contra h
-    have hlt : b.1.1 < (q n).1.1 := by exact_mod_cast (lt_of_not_ge h)
+    have hlt : b.val.1 < (q n).val.1 := by exact_mod_cast (lt_of_not_ge h)
     exact (not_lt_of_ge (hb.le.trans (horder b (q n) hlt false false))) hn
   have hbounded : BddAbove S := ⟨_, hbound⟩
   have hzero : 0 < sSup S :=
-    (NNReal.coe_pos.mpr a.2.1).trans_le (le_csSup hbounded haS)
+    (NNReal.coe_pos.mpr a.property.1).trans_le (le_csSup hbounded haS)
   have hone : sSup S < 1 := by
-    have hb1 : (b.1.1 : ℝ) < 1 := by
-      linarith only [b.2.2.2, NNReal.coe_pos.mpr b.2.2.1]
+    have hb1 : (b.val.1 : ℝ) < 1 := by
+      linarith only [b.property.2.2, NNReal.coe_pos.mpr b.property.2.1]
     exact (csSup_le hS hbound).trans_lt hb1
   let c : Direction :=
     ⟨(Real.toNNReal (sSup S), Real.toNNReal (1 - sSup S)),
@@ -78,24 +78,24 @@ private theorem exists_signed_threshold
         rw [Real.coe_toNNReal _ hzero.le,
           Real.coe_toNNReal _ (sub_nonneg.mpr hone.le)]
         ring⟩
-  have hc : (c.1.1 : ℝ) = sSup S := Real.coe_toNNReal _ hzero.le
+  have hc : (c.val.1 : ℝ) = sSup S := Real.coe_toNNReal _ hzero.le
   refine ⟨c, ?_, ?_⟩
   · intro ζ s hζ
     -- Below the supremum, a later negative direction supplies a strict bound.
-    have hζ' : (ζ.1.1 : ℝ) < sSup S := by
+    have hζ' : (ζ.val.1 : ℝ) < sSup S := by
       rw [← hc]
       exact_mod_cast hζ
     obtain ⟨r, ⟨n, hr, hn⟩, hlt⟩ := (lt_csSup_iff hbounded hS).mp hζ'
-    have hζn : ζ.1.1 < (q n).1.1 := by exact_mod_cast (hr ▸ hlt)
+    have hζn : ζ.val.1 < (q n).val.1 := by exact_mod_cast (hr ▸ hlt)
     exact (horder ζ (q n) hζn s false).trans_lt hn
   · intro ζ s hζ
     -- Above the supremum, an intervening dense direction is strictly positive.
     obtain ⟨n, hcn, hnζ⟩ := exists_dense_direction_between q hq c ζ hζ
     have hn : 0 ≤ F (q n) false := by
       by_contra h
-      have hmem : ((q n).1.1 : ℝ) ∈ S := ⟨n, rfl, lt_of_not_ge h⟩
+      have hmem : ((q n).val.1 : ℝ) ∈ S := ⟨n, rfl, lt_of_not_ge h⟩
       have hnle := le_csSup hbounded hmem
-      have hcn' : sSup S < ((q n).1.1 : ℝ) := by
+      have hcn' : sSup S < ((q n).val.1 : ℝ) := by
         rw [← hc]
         exact_mod_cast hcn
       exact (not_lt_of_ge hnle) hcn'
@@ -105,13 +105,13 @@ private theorem exists_signed_threshold
 theorem exists_competition_thresholds
     (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ, ∃ c : Lattice → Direction, ∀ y : Lattice,
       𝒰[g, c y] = {c y} ∧
-      (∀ (ζ : Direction) (plus : Bool), ζ.1.1 < (c y).1.1 → branchField P ζ plus ω (y + e₁)
+      (∀ (ζ : Direction) (plus : Bool), ζ.val.1 < (c y).val.1 → branchField P ζ plus ω (y + e₁)
         (y + e₂) < 0) ∧
-      (∀ (ζ : Direction) (plus : Bool), (c y).1.1 < ζ.1.1 → 0 < branchField P ζ plus ω (y + e₁)
+      (∀ (ζ : Direction) (plus : Bool), (c y).val.1 < ζ.val.1 → 0 < branchField P ζ plus ω (y + e₁)
         (y + e₂)) ∧
       P.minus (c y) ω (y + e₁) (y + e₂) ≤ 0 ∧ 0 ≤ P.plus (c y) ω (y + e₁) (y + e₂) := by
   classical
@@ -141,8 +141,8 @@ theorem exists_competition_thresholds
     exact hω (q n) rfl false
   -- Reuse boundary contacts to approach both axes through actual interior directions.
   obtain ⟨ξE, ξN, _hE, _hN, _hMonoE, _hMonoN, _hContacts, hELim, hNLim, _hMeans⟩ :=
-    exists_ordered_boundary_contacts μ hmoment g.1
-      (GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.1 hShape)
+    exists_ordered_boundary_contacts μ hmoment g.val
+      (GeodesicGeometry.expected_rate_shape_of_shape_function μ hmoment g.val hShape)
   have hEApproach : Tendsto ξE atTop (approachDirection (1, 0)) :=
     tendsto_comap_iff.mpr hELim
   have hNApproach : Tendsto ξN atTop (approachDirection (0, 1)) :=
@@ -153,7 +153,7 @@ theorem exists_competition_thresholds
     cases plus with
     | false => exact (P.cocycles_on_event ω hωP ξ).1
     | true => exact (P.cocycles_on_event ω hωP ξ).2.2.1
-  have hCross (ξ ζ : Direction) (hlt : ξ.1.1 < ζ.1.1) (s t : Bool) (y : Lattice) :
+  have hCross (ξ ζ : Direction) (hlt : ξ.val.1 < ζ.val.1) (s t : Bool) (y : Lattice) :
       branchField P ξ s ω (y + e₁) (y + e₂) ≤
         branchField P ζ t ω (y + e₁) (y + e₂) := by
     have hc := (hOrder ω hωO ξ).2 ζ (by exact_mod_cast hlt)
@@ -168,9 +168,9 @@ theorem exists_competition_thresholds
   have hRoot (y : Lattice) : ∃ c : Direction,
       𝒰[g, c] = {c} ∧
       (∀ (ζ : Direction) (s : Bool),
-        ζ.1.1 < c.1.1 → branchField P ζ s ω (y + e₁) (y + e₂) < 0) ∧
+        ζ.val.1 < c.val.1 → branchField P ζ s ω (y + e₁) (y + e₂) < 0) ∧
       (∀ (ζ : Direction) (s : Bool),
-        c.1.1 < ζ.1.1 → 0 < branchField P ζ s ω (y + e₁) (y + e₂)) ∧
+        c.val.1 < ζ.val.1 → 0 < branchField P ζ s ω (y + e₁) (y + e₂)) ∧
       P.minus c ω (y + e₁) (y + e₂) ≤ 0 ∧
         0 ≤ P.plus c ω (y + e₁) (y + e₂) := by
     let F : Direction → Bool → ℝ := fun ξ s => branchField P ξ s ω (y + e₁) (y + e₂)
@@ -240,8 +240,8 @@ theorem exists_competition_thresholds
         rw [hAgreement]
         exact hPlus
       have hzero : F c false = 0 := le_antisymm hMinus hNonneg
-      have hNondeg : (left c).1.1 < (right c).1.1 := by
-        have hζBounds : (left c).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right c).1.1 := by
+      have hNondeg : (left c).val.1 < (right c).val.1 := by
+        have hζBounds : (left c).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right c).val.1 := by
           simpa only [(hFace c).1, Set.mem_ofPred_eq] using hζ
         apply lt_of_le_of_ne ((hFace c).2.1.trans (hFace c).2.2)
         intro hEq

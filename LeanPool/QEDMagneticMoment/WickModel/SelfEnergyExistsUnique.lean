@@ -420,7 +420,7 @@ theorem selfEnergy_existsUnique_of_twoPoint (P : Params) (hm : 0 < P.m) (hmγ : 
   refine ⟨fun ε hε N κ hκ C hC hloop p α β =>
     integrable_regulatedAmplitude_selfEnergy P hε hκ C hC hloop p α β, ?_⟩
   set AB₀ : {s : ℝ // -(P.m + min P.mγ P.Λ) ^ 2 < s} → ℂ × ℂ :=
-    fun s => (selfEnergyLoopA P s.1 - P.δ₂, selfEnergyLoopB P s.1 - P.δm)
+    fun s => (selfEnergyLoopA P s.val - P.δ₂, selfEnergyLoopB P s.val - P.δm)
   have hex : ∀ (p : Fin 4 → ℝ) (hp : -(P.m + min P.mγ P.Λ) ^ 2 < Minkowski.dot p p)
       (α β : Fin 4),
       Tendsto (fun ε : ℝ => (1 / I) *

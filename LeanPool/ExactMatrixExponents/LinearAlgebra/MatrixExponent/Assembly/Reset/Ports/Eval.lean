@@ -96,7 +96,7 @@ open scoped Classical in
 theorem actor_label (t : U.Actors R fit σ v loc) :
     oldLabel U.post t.val = (U.tag v (blockOf t), 0) := by
   unfold oldLabel
-  rw [U.post.vertex_eq, (Setup.owner_here t.2.2).2]
+  rw [U.post.vertex_eq, (Setup.owner_here t.property.2).2]
   rfl
 
 open scoped Classical in
@@ -105,7 +105,7 @@ private theorem block_inj : Function.Injective (blockOf (U := U) (fit := fit) (�
   intro i j he
   apply Subtype.ext
   apply U.post.vertex.injective
-  rw [U.post.vertex_eq, U.post.vertex_eq, (owner_here i.2.2).2, (owner_here j.2.2).2]
+  rw [U.post.vertex_eq, U.post.vertex_eq, (owner_here i.property.2).2, (owner_here j.property.2).2]
   unfold blockOf at he
   rw [he]
 
@@ -113,13 +113,13 @@ include p ht in
 open scoped Classical in
 private theorem Agree.actor_map (t : U.Actors R fit σ v loc) :
     ∃ t' : V.Actors R fit' σ z loc, blockOf t = blockOf t' := by
-  obtain ⟨j, hj⟩ := (U.positive_arity t.val).mp t.2.1
-  have htag := ht (blockOf t) (Setup.owner_here t.2.2).1
-  rw [U.post.vertex_eq, (Setup.owner_here t.2.2).2] at hj
+  obtain ⟨j, hj⟩ := (U.positive_arity t.val).mp t.property.1
+  have htag := ht (blockOf t) (Setup.owner_here t.property.2).1
+  rw [U.post.vertex_eq, (Setup.owner_here t.property.2).2] at hj
   change 0 < (S.decode (U.tag v (blockOf t))).width 0 j at hj
   rw [htag] at hj
   obtain ⟨x, hx, he⟩ := V.exists_vertex _ _ j hj
-  refine ⟨⟨x, hx, by rw [he]; exact p.owner_here t.2.2⟩, (congrArg Prod.snd he).symm⟩
+  refine ⟨⟨x, hx, by rw [he]; exact p.owner_here t.property.2⟩, (congrArg Prod.snd he).symm⟩
 
 include p ht in
 open scoped Classical in
@@ -430,7 +430,7 @@ theorem Reads.previous {x : U.Readings R fit σ v loc} {y : V.Readings R fit' σ
     (i : U.Actors R fit σ v loc) (j : V.Actors R fit' σ z loc) (hb : blockOf i = blockOf j) :
     previous U.post _ _ x i = previous V.post _ _ y j := by
   have hl : oldLabel U.post i.val = oldLabel V.post j.val := by
-    rw [actor_label, actor_label, ← hb, ht (blockOf i) (owner_here i.2.2).1]
+    rw [actor_label, actor_label, ← hb, ht (blockOf i) (owner_here i.property.2).1]
   unfold Reset.previous
   apply original_congr hl
   intro t a b he

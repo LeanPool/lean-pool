@@ -142,7 +142,7 @@ private lemma makeTau [MeasurableSpace V] [BorelSpace V]
   let g (v : V) := Ultrafilter.extend f v.val
   refine ⟨fun v ↦ (g v).toReal, fun _ ↦ ENNReal.toReal_nonneg,
     ENNReal.measurable_toReal.comp ((continuous_ultrafilter_extend f).comp
-      continuous_subtype_val).measurable, fun v ↦ ?_⟩
+      continuous_subtypeVal).measurable, fun v ↦ ?_⟩
   have h : Tendsto f v.val (𝓝 (g v)) := ultrafilter_extend_eq_iff.mp rfl
   by_cases ht : g v = ⊤
   · simp only [ht] at h ⊢

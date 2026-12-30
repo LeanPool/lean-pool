@@ -213,7 +213,9 @@ theorem dv_covariantDeriv_comm (hn : RegularConnection P A s) (hv : SmoothSectio
       + covariantDeriv P A ρ (fderiv ℝ X x (E4.basis i)) v x := by
   refine (covariantDeriv_comm_field (X := fun _ => E4.basis i) hn hv contDiffOn_const hX
     hx).trans ?_
-  rw [fderiv_fun_const, Pi.zero_apply, zero_apply, sub_zero]
+  rw [fderiv_fun_const]
+  change _ + covariantDeriv P A ρ ((fderiv ℝ X x) (E4.basis i) - (0 : E4)) v x = _
+  rw [sub_zero]
 
 theorem covariantDeriv_bianchi_field (hn : RegularConnection P A s)
     (hX : ContDiffOn ℝ ∞ X s) (hY : ContDiffOn ℝ ∞ Y s)

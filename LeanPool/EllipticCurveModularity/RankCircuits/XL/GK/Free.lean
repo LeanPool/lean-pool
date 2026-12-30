@@ -43,7 +43,7 @@ lemma step_phase (q : Primes) (i : Fin q.val) (hd : q.val ∣ n) :
     (phase (-(i.val*N : ℚ)/q.val) N : ℂ)^n = 1 := by
   obtain ⟨j,rfl⟩ := hd
   have hq : (q.val : ℂ) ≠ 0 := by exact_mod_cast q.prop.ne_zero
-  rw [pow_mul,phase,Units.val_mk0,← Complex.exp_nat_mul]
+  rw [pow_mul,phase,Units.val_mk0,← Complex.exp_natCast_mul]
   suffices Complex.exp ((q.val : ℂ) * (2*Real.pi*Complex.I*
     ((-(i.val*N:ℚ)/q.val:ℚ):ℂ)/N)) = 1 by rw [this,one_pow]
   rw [Complex.exp_eq_one_iff]

@@ -122,7 +122,7 @@ variable {P : X → MvPolynomial ν A} {r : (K →+* ℂ) → ν → ℝ} {M : (
 theorem PolyArch.pow (h : PolyArch i P r M) (n : ℕ) :
     PolyArch i (tpow P n) r (fun σ => n * M σ) := by
   intro σ z hz
-  rw [anorm_tpow, Real.exp_nat_mul]
+  rw [anorm_tpow, Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (anorm_nonneg ..) (h σ z hz) n
 
 theorem PolyArch.cauchy (h : PolyArch i P r M) (d : ν →₀ ℕ) :

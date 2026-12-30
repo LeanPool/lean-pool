@@ -67,31 +67,31 @@ open Classical in
 /-- Moving all atoms down preserves the old cumulative function at both
 copies of every surviving node. -/
 theorem cumulativeWeight_projection (x : (decomposition Φ anchor hp).flag.Node) :
-    (decomposition Φ anchor hp).cumulativeWeight x = Φ.cumulativeWeight x.1.1.1 := by
+    (decomposition Φ anchor hp).cumulativeWeight x = Φ.cumulativeWeight x.val.val.1 := by
   rw [(FaceRefinement.splitWeights Φ anchor (fun _ ↦ True)).decomposition_cumulativeWeight hp x]
   funext v
-  obtain ⟨a, ha⟩ := (TwoLayer.layerEquiv anchor).surjective x.1
+  obtain ⟨a, ha⟩ := (TwoLayer.layerEquiv anchor).surjective x.val
   cases a with
   | inl a =>
-      have ha' : x.1 = TwoLayer.upper anchor a := ha.symm
+      have ha' : x.val = TwoLayer.upper anchor a := ha.symm
       rw [ha']
       exact FaceRefinement.cumulative_upper Φ anchor (fun _ ↦ True) a v
   | inr a =>
-      have ha' : x.1 = TwoLayer.lower anchor a.1 a.2 := ha.symm
+      have ha' : x.val = TwoLayer.lower anchor a.val a.property := ha.symm
       rw [ha']
-      exact (FaceRefinement.cumulative_lower Φ anchor (fun _ ↦ True) a.1 a.2 v).trans
+      exact (FaceRefinement.cumulative_lower Φ anchor (fun _ ↦ True) a.val a.property v).trans
         (ite_eq_left trivial)
 
 open Classical in
 /-- Every local generator below the upper anchor has lower-layer base. -/
 theorem local_layer_zero (q : (decomposition Φ anchor hp).flag.Point)
     (hq : q ∈ (decomposition Φ anchor hp).omegaZero)
-    (hbelow : q.base ≤ upper Φ anchor hp anchor) : q.base.1.1.2 = 0 := by
+    (hbelow : q.base ≤ upper Φ anchor hp anchor) : q.base.val.val.2 = 0 := by
   obtain ⟨z, _, hz⟩ := hq
   obtain ⟨_, v, _, hv⟩ := (FlagDecompositionRaw.localLift_ne_zero_iff _ _ _ _).mp hz
   by_contra hlayer
-  change TwoLayer.splitWeight anchor Φ.localWeight (fun _ ↦ True) q.base.1 v ≠ 0 at hv
-  have hbase : q.base.1.1.1 ≤ anchor := hbelow.1
+  change TwoLayer.splitWeight anchor Φ.localWeight (fun _ ↦ True) q.base.val v ≠ 0 at hv
+  have hbase : q.base.val.val.1 ≤ anchor := hbelow.1
   simp only [TwoLayer.splitWeight, ite_eq_right hlayer, hbase, and_self, ite_eq_left] at hv
   exact hv rfl
 
@@ -108,7 +108,7 @@ theorem upperAnchor_not_isReducedElement :
       rw [← hbase]
       exact hcomb.base_isLUB.1 i hi
     have hzero := local_layer_zero Φ anchor hp (points i) (hpoints i) hupper
-    change (points i).base.1.1.1 ≤ anchor ∧ (points i).base.1.1.2 ≤ (0 : Fin 2)
+    change (points i).base.val.val.1 ≤ anchor ∧ (points i).base.val.val.2 ≤ (0 : Fin 2)
     exact ⟨hupper.1, by rw [hzero]⟩
   rw [hbase] at hle
   exact TwoLayer.not_upper_le_lower anchor anchor anchor le_rfl hle
@@ -116,15 +116,15 @@ theorem upperAnchor_not_isReducedElement :
 open Classical in
 /-- Additional slab coordinates are carried only by lower nodes. -/
 noncomputable def extra (k : ℕ) (x : (decomposition Φ anchor hp).flag.Node) : ℕ :=
-  if x.1.1.2 = 0 then k else 0
+  if x.val.val.2 = 0 then k else 0
 
 open Classical in
 theorem extra_antitone (k : ℕ) : Antitone (extra Φ anchor hp k) := by
   intro x y hxy
   unfold extra
-  by_cases hy : y.1.1.2 = 0
-  · have hx : x.1.1.2 = 0 := by
-      have hle : x.1.1.2 ≤ y.1.1.2 := hxy.2
+  by_cases hy : y.val.val.2 = 0
+  · have hx : x.val.val.2 = 0 := by
+      have hle : x.val.val.2 ≤ y.val.val.2 := hxy.2
       rw [hy] at hle
       exact le_antisymm hle (Fin.zero_le _)
     rw [ite_eq_left hy, ite_eq_left hx]

@@ -112,8 +112,8 @@ theorem solution
     · rw [hf0]; exact zero_mem _
     · obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v₀.toValuationSubring
       obtain ⟨u, hu⟩ := v₀.exists_unit_mul_zpow hf0 hπ
-      rw [hord f f.2 hf0 v₀, zpow_zero, mul_one] at hu
-      rw [hu]; exact (u : v₀.toValuationSubring).2
+      rw [hord f f.property hf0 v₀, zpow_zero, mul_one] at hu
+      rw [hu]; exact (u : v₀.toValuationSubring).property
   let φ : LSpace (0 : Divisor K F) →ₗ[K] v₀.ResidueField :=
     { toFun := fun f => IsLocalRing.residue _ (⟨f, hmem f⟩ : v₀.toValuationSubring)
       map_add' := by
@@ -137,7 +137,7 @@ theorem solution
     have hf0 : (f : F) ≠ 0 := fun h => hf (Subtype.ext h)
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v₀.toValuationSubring
     obtain ⟨u, hu⟩ := v₀.exists_unit_mul_zpow hf0 hπ
-    rw [hord f f.2 hf0 v₀, zpow_zero, mul_one] at hu
+    rw [hord f f.property hf0 v₀, zpow_zero, mul_one] at hu
     have huf : (⟨f, hmem f⟩ : v₀.toValuationSubring) = (u : v₀.toValuationSubring) :=
       Subtype.ext hu
     have : IsUnit (φ f) := by

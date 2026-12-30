@@ -184,7 +184,7 @@ lemma isOpen_openSpoke (i : ι) : IsOpen {x : CWStar ι | ∃ r, x = pt i r} := 
       · intro ht
         exact ⟨⟨t.val, ht, t.property.2⟩, spoke_of_pos j ht⟩
     rw [heq]
-    exact isOpen_Ioi.preimage continuous_subtype_val
+    exact isOpen_Ioi.preimage continuous_subtypeVal
   · have heq : spoke j ⁻¹' {x : CWStar ι | ∃ r, x = pt i r} = ∅ := by
       ext t
       simp only [mem_preimage, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
@@ -208,7 +208,7 @@ lemma isOpen_starNbhd {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i) : IsOpen (starNb
     · simp [spoke, ht, hδ i]
     · simp [spoke, ht]
   rw [heq]
-  exact isOpen_Iio.preimage continuous_subtype_val
+  exact isOpen_Iio.preimage continuous_subtypeVal
 
 lemma exists_starNbhd_subset {U : Set (CWStar ι)} (hUo : IsOpen U) (hc : center ∈ U) :
     ∃ δ : ι → ℝ, (∀ i, 0 < δ i) ∧ starNbhd δ ⊆ U := by
@@ -282,8 +282,8 @@ lemma continuous_scale : Continuous (fun p : I × CWStar ι ↦ scale p.1 p.2) :
         funext q; exact scale_spoke q.1 i q.2
       rw [hfun]
       exact (continuous_spoke i).comp
-        (((continuous_subtype_val.comp continuous_fst).mul
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk _)
+        (((continuous_subtypeVal.comp continuous_fst).mul
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk _)
     let rI : I := ⟨r.val, r.property.1.le, r.property.2⟩
     have hopen : IsOpen ((fun q : I × I ↦ scale q.1 (spoke i q.2)) ⁻¹' W) :=
       hWo.preimage hcont_i
@@ -353,7 +353,7 @@ theorem fixedPointProperty : FixedPointProperty (CWStar ι) := by
     have h0 : (0 : ℝ) ≤ (g 0 : ℝ) - (0 : ℝ) := by simp [(g 0).property.1]
     have h1 : (g 1 : ℝ) - (1 : ℝ) ≤ 0 := by linarith [(g 1).property.2]
     have hcont : Continuous (fun t : I ↦ (g t : ℝ) - (t : ℝ)) :=
-      (continuous_subtype_val.comp hg).sub continuous_subtype_val
+      (continuous_subtypeVal.comp hg).sub continuous_subtypeVal
     have hmem : (0 : ℝ) ∈ Icc ((g 1 : ℝ) - (1 : ℝ)) ((g 0 : ℝ) - (0 : ℝ)) := ⟨h1, h0⟩
     obtain ⟨t₀, _, ht₀⟩ := intermediate_value_Icc' (zero_le_one' I) hcont.continuousOn hmem
     have hfix_g : g t₀ = t₀ := Subtype.ext (sub_eq_zero.mp ht₀)
@@ -501,7 +501,7 @@ theorem cwComplexSpace : CWComplexSpace (CWStar ι) := by
       | succ n => cases n with
         | zero =>
           exact (continuous_pi fun _ ↦ (continuous_const.mul
-            (continuous_subtype_val.comp (continuous_retract c))).sub continuous_const).continuousOn
+            (continuous_subtypeVal.comp (continuous_retract c))).sub continuous_const).continuousOn
         | succ n => exact c.elim)
     (pairwiseDisjoint' := by
       rintro ⟨n₁, c₁⟩ _ ⟨n₂, c₂⟩ _ hne
@@ -659,7 +659,7 @@ private lemma spoke_dim_refinement {m : ℕ} (U : Fin m → Set (CWStar ι))
   let emb : I → Ioc (0 : ℝ) 1 := fun t ↦
     ⟨a + (1 - a) * t.val, by nlinarith [t.property.1], by nlinarith [t.property.2]⟩
   have hemb : Continuous emb :=
-    (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _
+    (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _
   let f : I → CWStar ι := fun t ↦ pt i (emb t)
   have hf : Continuous f := by
     have hfun : f = fun t ↦ spoke i ⟨(emb t).val, (emb t).property.1.le, (emb t).property.2⟩ := by
@@ -667,14 +667,14 @@ private lemma spoke_dim_refinement {m : ℕ} (U : Fin m → Set (CWStar ι))
       exact (spoke_of_pos i (t := ⟨(emb t).val, (emb t).property.1.le, (emb t).property.2⟩)
         (emb t).property.1).symm
     rw [hfun]
-    exact (continuous_spoke i).comp ((continuous_subtype_val.comp hemb).subtype_mk _)
+    exact (continuous_spoke i).comp ((continuous_subtypeVal.comp hemb).subtype_mk _)
   let U' (j : Fin m) : Set I :=
     if j = j₀ then f ⁻¹' U j else (f ⁻¹' U j) ∩ {t : I | b < (emb t).val}
   have hU'o : ∀ j, IsOpen (U' j) := fun j ↦ by
     dsimp only [U']
     split_ifs
     · exact (hUo j).preimage hf
-    · exact ((hUo j).preimage hf).inter (isOpen_Ioi.preimage (continuous_subtype_val.comp hemb))
+    · exact ((hUo j).preimage hf).inter (isOpen_Ioi.preimage (continuous_subtypeVal.comp hemb))
   have hU'cov : (⋃ j, U' j) = univ := eq_univ_of_forall fun t ↦ by
     by_cases htb : (emb t).val ≤ b
     · refine mem_iUnion.mpr ⟨j₀, ?_⟩
@@ -693,7 +693,7 @@ private lemma spoke_dim_refinement {m : ℕ} (U : Fin m → Set (CWStar ι))
     PolishSpaces.unitInterval_dimAtMostOne.out m U' hU'o hU'cov
   let invI : Ioc (0 : ℝ) 1 → I := fun r ↦ Set.projIcc 0 1 zero_le_one ((r.val - a) / (1 - a))
   have hinvI : Continuous invI :=
-    continuous_projIcc.comp ((continuous_subtype_val.sub continuous_const).div_const _)
+    continuous_projIcc.comp ((continuous_subtypeVal.sub continuous_const).div_const _)
   have hemb_inv : ∀ r : Ioc (0 : ℝ) 1, a ≤ r.val → emb (invI r) = r := fun r hr ↦ by
     apply Subtype.ext
     have hmem : (r.val - a) / (1 - a) ∈ Icc (0 : ℝ) 1 :=
@@ -704,7 +704,7 @@ private lemma spoke_dim_refinement {m : ℕ} (U : Fin m → Set (CWStar ι))
     have hne : 1 - a ≠ 0 := by linarith
     field_simp; ring
   let V (j : Fin m) : Set (Ioc (0 : ℝ) 1) := {r | a < r.val} ∩ (invI ⁻¹' W j)
-  refine ⟨V, fun j ↦ (isOpen_Ioi.preimage continuous_subtype_val).inter ((hWo j).preimage hinvI),
+  refine ⟨V, fun j ↦ (isOpen_Ioi.preimage continuous_subtypeVal).inter ((hWo j).preimage hinvI),
     ?_, ?_, ?_, ?_, fun j r hr ↦ hr.1⟩
   · rintro j _ ⟨r, ⟨hrgt, hrW⟩, rfl⟩
     have hf_eq : f (invI r) = pt i r := by simp [f, hemb_inv r hrgt.le]
@@ -751,7 +751,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
       let g : I → Ioc (0 : ℝ) 1 := fun t ↦
         ⟨max t.val ((3 / 4 : ℝ) * δ' i), lt_of_lt_of_le (by linarith [hδ'pos i]) (le_max_right _ _),
           max_le t.property.2 (by linarith [hδ'le i])⟩
-      have hg : Continuous g := (continuous_subtype_val.max continuous_const).subtype_mk _
+      have hg : Continuous g := (continuous_subtypeVal.max continuous_const).subtype_mk _
       have heq : spoke i ⁻¹' (⋃ k : ι, (fun r : Ioc (0 : ℝ) 1 ↦ pt k r) '' Vf k j) =
           {t : I | (3 / 4 : ℝ) * δ' i < t.val} ∩ (g ⁻¹' Vf i j) := by
         ext t
@@ -773,7 +773,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
           rw [hg_eq] at hmem
           exact ⟨i, ⟨t.val, hpos, t.property.2⟩, hmem, (spoke_of_pos i hpos).symm⟩
       rw [heq]
-      exact (isOpen_Ioi.preimage continuous_subtype_val).inter ((hVfo i j).preimage hg)
+      exact (isOpen_Ioi.preimage continuous_subtypeVal).inter ((hVfo i j).preimage hg)
   refine ⟨W, hWo, ?_, eq_univ_of_forall fun x ↦ ?_, ?_⟩
   · intro j x hx
     rcases hx with hx1 | hx2
@@ -1059,12 +1059,12 @@ private def intervalStretch (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1) : I ≃ₜ I w
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     unfold intervalStretchVal
-    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val continuous_const
+    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal continuous_const
       fun t ht ↦ by rw [ht]; ring
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     unfold intervalStretchInvVal
-    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtype_val continuous_const
+    exact Continuous.if_le (by fun_prop) (by fun_prop) continuous_subtypeVal continuous_const
       fun s hs ↦ by have hrne : r ≠ 0 := hr0.ne'; rw [hs]; field_simp; ring
 
 /-- `CWStar ι` has finitely many homeomorphism orbits (at most 3: center, tips, and open spoke

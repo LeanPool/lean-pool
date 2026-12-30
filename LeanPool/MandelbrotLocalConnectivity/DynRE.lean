@@ -39,22 +39,12 @@ variable {F : ℂ × ℂ → ℂ} {d : ℂ}
 
 /-- the derivative of `(c, z) ↦ (c, F(c, z))` is invertible if `∂F/∂z ≠ 0` -/
 noncomputable def shear (L : ℂ × ℂ →L[ℂ] ℂ) (h : L (0, 1) ≠ 0) : (ℂ × ℂ) ≃L[ℂ] (ℂ × ℂ) :=
-  ContinuousLinearEquiv.equivOfInverse ((ContinuousLinearMap.fst ℂ ℂ ℂ).prod L)
+  ContinuousLinearEquiv.ofContinuousLinearMap ((ContinuousLinearMap.fst ℂ ℂ ℂ).prod L)
     ((ContinuousLinearMap.fst ℂ ℂ ℂ).prod
       ((L (0, 1))⁻¹ •
         (ContinuousLinearMap.snd ℂ ℂ ℂ -
           (L.comp (ContinuousLinearMap.inl ℂ ℂ ℂ)).comp (ContinuousLinearMap.fst ℂ ℂ ℂ))))
-    (fun x =>
-      by
-      have e : L x = L (x.1, 0) + x.2 * L (0, 1) :=
-        by
-        have : x = (x.1, 0) + x.2 • ((0, 1) : ℂ × ℂ) := by ext <;> simp
-        conv_lhs => rw [this]
-        rw [map_add, map_smul, smul_eq_mul]
-      ext
-      · simp
-      · simp [e]; field_simp)
-    (fun x =>
+    (ContinuousLinearMap.ext fun x =>
       by
       have e : ∀ a b : ℂ, L (a, b) = L (a, 0) + b * L (0, 1) := fun a b =>
         by
@@ -65,6 +55,16 @@ noncomputable def shear (L : ℂ × ℂ →L[ℂ] ℂ) (h : L (0, 1) ≠ 0) : (�
       · simp
       · change L (x.1, (L (0, 1))⁻¹ * (x.2 - L (x.1, 0))) = x.2
         rw [e]; field_simp; ring)
+    (ContinuousLinearMap.ext fun x =>
+      by
+      have e : L x = L (x.1, 0) + x.2 * L (0, 1) :=
+        by
+        have : x = (x.1, 0) + x.2 • ((0, 1) : ℂ × ℂ) := by ext <;> simp
+        conv_lhs => rw [this]
+        rw [map_add, map_smul, smul_eq_mul]
+      ext
+      · simp
+      · simp [e]; field_simp)
 
 lemma snd_deriv {L : ℂ × ℂ →L[ℂ] ℂ} (hL : HasFDerivAt F L (c₀, w))
     (hd : HasDerivAt (fun z => F (c₀, z)) d w) : L (0, 1) = d :=

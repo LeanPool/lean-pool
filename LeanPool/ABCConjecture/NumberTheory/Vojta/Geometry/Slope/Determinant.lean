@@ -160,7 +160,7 @@ lemma det_lower (p : UltrametricSeminorm v E) (hv : IsNonarchimedean v)
   classical
   have hm : Matrix.of (fun i j => b.coord i (b j)) = (1 : Matrix ι ι K) := by
     ext i j
-    simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+    simp [Matrix.one_apply, Finsupp.single_apply]
   simpa only [hm, Matrix.det_one, map_one] using p.det_bound hv b.coord r hr h b
 
 lemma Nondegenerate.exists_pos {p : UltrametricSeminorm v E} (hp : p.Nondegenerate)

@@ -205,10 +205,10 @@ private lemma isClosed_truncatedConjugate_contact_slopes [FiniteDimensional ℝ 
   let D : Set (B × E) :=
     {q | (q.1 : E) ∈ C ∧ truncatedConjugate u M q.2 = ⟪q.2, (q.1 : E)⟫ - u q.1}
   have hD : IsClosed D :=
-    (hC.preimage (continuous_subtype_val.comp continuous_fst)).inter
+    (hC.preimage (continuous_subtypeVal.comp continuous_fst)).inter
       (isClosed_eq (hT.comp continuous_snd)
-        ((continuous_snd.inner (continuous_subtype_val.comp continuous_fst)).sub
-          (hu.comp (continuous_subtype_val.comp continuous_fst))))
+        ((continuous_snd.inner (continuous_subtypeVal.comp continuous_fst)).sub
+          (hu.comp (continuous_subtypeVal.comp continuous_fst))))
   have he : Prod.snd '' D =
       {p : E | ∃ x ∈ closedBall (0 : E) M,
         x ∈ C ∧ truncatedConjugate u M p = ⟪p, x⟫ - u x} := by

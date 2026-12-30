@@ -102,7 +102,7 @@ open Classical in
 /-- Point masses of the walk law against a set `A` of admissible lists. -/
 theorem tsum_walkWeight_mul_toVec {n : ℕ} (μ : PMF ℕ) {A : Set (List ℤ)}
     (hA : ∀ x ∈ A, x.length = n ∧ ∀ a ∈ x, -1 ≤ a) (ω : Fin n → ℤ) :
-    ∑' x : A, walkWeight μ x.1 * (if toVec n x.1 = ω then 1 else 0) =
+    ∑' x : A, walkWeight μ x.val * (if toVec n x.val = ω then 1 else 0) =
       if List.ofFn ω ∈ A then ∏ i, stepPMF μ (ω i) else 0 := by
   split_ifs with h
   · rw [tsum_eq_single ⟨_, h⟩]
@@ -128,7 +128,7 @@ theorem walkVecLaw_inter_singleton {n : ℕ} (μ : PMF ℕ) {A : Set (List ℤ)}
     (hA : ∀ x ∈ A, x.length = n ∧ ∀ a ∈ x, -1 ≤ a)
     (hAB : ∀ ω, List.ofFn ω ∈ A ↔ ω ∈ B ∧ ∀ i, -1 ≤ ω i) (ω : Fin n → ℤ) :
     walkVecLaw μ n (B ∩ {ω}) =
-      ∑' x : A, walkWeight μ x.1 * (if toVec n x.1 = ω then 1 else 0) := by
+      ∑' x : A, walkWeight μ x.val * (if toVec n x.val = ω then 1 else 0) := by
   rw [tsum_walkWeight_mul_toVec μ hA]
   by_cases hB : ω ∈ B
   · rw [Set.inter_eq_right.mpr (Set.singleton_subset_iff.mpr hB), walkVecLaw_singleton]
@@ -146,7 +146,7 @@ theorem walkVecLaw_inter_singleton {n : ℕ} (μ : PMF ℕ) {A : Set (List ℤ)}
 theorem walkVecLaw_eq_tsum {n : ℕ} (μ : PMF ℕ) {A : Set (List ℤ)} {B : Set (Fin n → ℤ)}
     (hA : ∀ x ∈ A, x.length = n ∧ ∀ a ∈ x, -1 ≤ a)
     (hAB : ∀ ω, List.ofFn ω ∈ A ↔ ω ∈ B ∧ ∀ i, -1 ≤ ω i) :
-    walkVecLaw μ n B = ∑' x : A, walkWeight μ x.1 := by
+    walkVecLaw μ n B = ∑' x : A, walkWeight μ x.val := by
   rw [← Measure.tsum_indicator_apply_singleton _ B (Set.to_countable B).measurableSet]
   have h1 : ∀ ω, B.indicator (fun ω => walkVecLaw μ n {ω}) ω = walkVecLaw μ n (B ∩ {ω}) := by
     intro ω
@@ -185,7 +185,7 @@ theorem walkVecLaw_sum_eq_neg_one_eq_walkMass (μ : PMF ℕ) (n : ℕ) :
 
 /-- `P(ζ(𝐗) = n)` is the total walk weight of `{ζ = n}`. -/
 theorem walkVecLaw_zeta_eq (μ : PMF ℕ) (n : ℕ) :
-    walkVecLaw μ n {ω | zeta (List.ofFn ω) = some n} = ∑' x : excursionSet n, walkWeight μ x.1 :=
+    walkVecLaw μ n {ω | zeta (List.ofFn ω) = some n} = ∑' x : excursionSet n, walkWeight μ x.val :=
   walkVecLaw_eq_tsum μ (excursionSet_admissible n) ofFn_mem_excursionSet_iff
 
 end Lukasiewicz
@@ -230,15 +230,15 @@ theorem walkVecLaw_zeta_eq_bienayme (μ : PMF ℕ) (n : ℕ) :
 /-- `tsum_sum_weight_mul_rotate`, with the step weights written as `walkWeight`. -/
 theorem tsum_sum_weight_mul_rotate_walkWeight (μ : PMF ℕ) (n : ℕ) (g : List ℤ → ℝ≥0∞) :
     ∑' T : {T : PlaneTree // T.vertexCount = n}, ∑ i : Fin n,
-        weight μ T.1 * g (T.1.dfsSeq.rotate i) =
-      ∑' x : bridgeSet n, walkWeight μ x.1 * g x.1 :=
+        weight μ T.val * g (T.val.dfsSeq.rotate i) =
+      ∑' x : bridgeSet n, walkWeight μ x.val * g x.val :=
   tsum_sum_weight_mul_rotate μ n g
 
 /-- Sums against the conditioned law, in weights. -/
 theorem tsum_conditioned_singleton_mul (μ : PMF ℕ) (n : ℕ) (h : PlaneTree → ℝ≥0∞) :
     ∑' T, conditioned μ n {T} * h T =
       (bienayme μ {T | T.vertexCount = n})⁻¹ *
-        ∑' T : {T : PlaneTree // T.vertexCount = n}, weight μ T.1 * h T.1 := by
+        ∑' T : {T : PlaneTree // T.vertexCount = n}, weight μ T.val * h T.val := by
   simp_rw [conditioned_singleton, mul_assoc, ENNReal.tsum_mul_left]
   congr 1
   refine (((tsum_subtype {T : PlaneTree | T.vertexCount = n}

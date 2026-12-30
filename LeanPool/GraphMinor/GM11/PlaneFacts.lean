@@ -117,10 +117,10 @@ private noncomputable def shift : EuclideanPlane := EuclideanSpace.single 0 2
 
 /-- The translation of the open unit disc into the half plane. -/
 private noncomputable def discToHalf (x : OpenUnitDisc) : EuclideanHalfSpace 2 :=
-  ⟨x.1 + shift, by
-    have h1 : ‖x.1‖ < 1 := mem_ball_zero_iff.mp x.2
-    have h2 : |x.1 0| ≤ ‖x.1‖ := by
-      simpa using PiLp.norm_apply_le x.1 0
+  ⟨x.val + shift, by
+    have h1 : ‖x.val‖ < 1 := mem_ball_zero_iff.mp x.property
+    have h2 : |x.val 0| ≤ ‖x.val‖ := by
+      simpa using PiLp.norm_apply_le x.val 0
     have h3 := (abs_lt.mp (lt_of_le_of_lt h2 h1)).1
     simp only [PiLp.add_apply, shift, PiLp.single_apply, ite_true]
     linarith⟩
@@ -130,19 +130,19 @@ private theorem isEmbedding_discToHalf : IsEmbedding discToHalf := by
     have : (Subtype.val ∘ discToHalf) = (Homeomorph.addRight shift) ∘ Subtype.val := rfl
     rw [this]
     exact (Homeomorph.addRight shift).isEmbedding.comp IsEmbedding.subtypeVal
-  exact IsEmbedding.of_comp (by unfold discToHalf; fun_prop) continuous_subtype_val h
+  exact IsEmbedding.of_comp (by unfold discToHalf; fun_prop) continuous_subtypeVal h
 
 private theorem isOpen_range_discToHalf : IsOpen (range discToHalf) := by
   have : range discToHalf = Subtype.val ⁻¹' ((fun y => y - shift) ⁻¹' Metric.ball 0 1) := by
     ext y
     constructor
     · rintro ⟨x, rfl⟩
-      have hx : ‖x.1‖ < 1 := mem_ball_zero_iff.mp x.2
+      have hx : ‖x.val‖ < 1 := mem_ball_zero_iff.mp x.property
       simpa [discToHalf] using hx
     · intro hy
-      exact ⟨⟨y.1 - shift, hy⟩, Subtype.ext (sub_add_cancel _ _)⟩
+      exact ⟨⟨y.val - shift, hy⟩, Subtype.ext (sub_add_cancel _ _)⟩
   rw [this]
-  exact (Metric.isOpen_ball.preimage (by fun_prop)).preimage continuous_subtype_val
+  exact (Metric.isOpen_ball.preimage (by fun_prop)).preimage continuous_subtypeVal
 
 /-- An interior point is a manifold point: an open disc embeds as an open subset of the half
 plane. -/

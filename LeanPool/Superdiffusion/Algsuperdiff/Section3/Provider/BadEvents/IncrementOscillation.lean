@@ -86,11 +86,11 @@ def incrementOscGauge (Q : TriadicCube d) (L : ℤ) : CutoffSample d → ℝ :=
       ((3 : ℝ) ^ (2 * Q.scale) *
         localCubeSecondDerivNorm Q.scale
           (ShellField.translate (cubeBasePoint Q)
-            (shellIncrement omega.1 Q.scale L)))
+            (shellIncrement omega.val Q.scale L)))
       ((3 : ℝ) ^ Q.scale *
         localCubeDerivNorm Q.scale
           (ShellField.translate (cubeBasePoint Q)
-            (shellIncrement omega.1 Q.scale L)))
+            (shellIncrement omega.val Q.scale L)))
 
 /-! ## The `W^{1,infinity}` triangle inequality along shells -/
 
@@ -107,17 +107,17 @@ theorem incrementOscGauge_le_sum_shellOscGauge (Q : TriadicCube d) (L : ℤ)
       (3 : ℝ) ^ (2 * Q.scale) *
           localCubeSecondDerivNorm Q.scale
             (ShellField.translate (cubeBasePoint Q)
-              (shellIncrement omega.1 Q.scale L))
+              (shellIncrement omega.val Q.scale L))
           ≤ (3 : ℝ) ^ (2 * Q.scale) *
             ∑ k ∈ Finset.Ioc Q.scale L,
               localCubeSecondDerivNorm Q.scale
-                (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+                (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
         mul_le_mul_of_nonneg_left
           (localCubeSecondDerivNorm_translate_shellIncrement_le _ _ _ _ _) h32.le
       _ = ∑ k ∈ Finset.Ioc Q.scale L,
             (3 : ℝ) ^ (2 * Q.scale) *
               localCubeSecondDerivNorm Q.scale
-                (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+                (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
         Finset.mul_sum _ _ _
       _ ≤ ∑ k ∈ Finset.Ioc Q.scale L, shellOscGauge Q k omega :=
         Finset.sum_le_sum fun k _ => le_max_left _ _
@@ -125,17 +125,17 @@ theorem incrementOscGauge_le_sum_shellOscGauge (Q : TriadicCube d) (L : ℤ)
       (3 : ℝ) ^ Q.scale *
           localCubeDerivNorm Q.scale
             (ShellField.translate (cubeBasePoint Q)
-              (shellIncrement omega.1 Q.scale L))
+              (shellIncrement omega.val Q.scale L))
           ≤ (3 : ℝ) ^ Q.scale *
             ∑ k ∈ Finset.Ioc Q.scale L,
               localCubeDerivNorm Q.scale
-                (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+                (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
         mul_le_mul_of_nonneg_left
           (localCubeDerivNorm_translate_shellIncrement_le _ _ _ _ _) h3.le
       _ = ∑ k ∈ Finset.Ioc Q.scale L,
             (3 : ℝ) ^ Q.scale *
               localCubeDerivNorm Q.scale
-                (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+                (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
         Finset.mul_sum _ _ _
       _ ≤ ∑ k ∈ Finset.Ioc Q.scale L, shellOscGauge Q k omega :=
         Finset.sum_le_sum fun k _ => le_max_right _ _

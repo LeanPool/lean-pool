@@ -99,12 +99,8 @@ theorem fermat_degree {d : ℕ} (hd : 0 < d) : (fermatPolynomial d).totalDegree 
       intro h
       have he := congrArg (fun s : Exponent => s 0) h
       simp [hd.ne] at he
-    have hzero : (0 : Exponent) ≠ Finsupp.single 0 d := by
-      intro h
-      have he := congrArg (fun s : Exponent => s 0) h
-      simp [hd.ne] at he
     simp [fermatPolynomial, exponent, MvPolynomial.X_pow_eq_monomial,
-      MvPolynomial.coeff_monomial, h10, hzero]
+      MvPolynomial.coeff_monomial, Ne.symm h10, hd.ne']
   have hlo := support_degree (MvPolynomial.mem_support_iff.mpr (by rw [h0]; exact one_ne_zero))
   simp only [exponent_zero, exponent_one, Nat.add_zero] at hlo
   have hsum := MvPolynomial.totalDegree_add (MvPolynomial.X 0 ^ d : BPoly) (MvPolynomial.X 1 ^ d)

@@ -37,7 +37,7 @@ theorem map_brownianIncrementPath (W : ProbabilityMeasure C(ℝ≥0, ℝ))
     · constructor
       intro I
       have hfin : Measurable (fun w : C(ℝ≥0, ℝ) => I.restrict (fun u => w u)) :=
-        Measurable.of_eval fun i => ContinuousMap.measurable_eval i.1
+        Measurable.of_eval fun i => ContinuousMap.measurable_eval i.val
       refine ⟨hfin.aemeasurable, ?_⟩
       change (W.toMeasure.map (brownianIncrementPath r)).map
         (fun w => I.restrict (fun u => w u)) = _

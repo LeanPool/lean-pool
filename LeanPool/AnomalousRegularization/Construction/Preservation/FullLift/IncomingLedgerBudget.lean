@@ -68,7 +68,7 @@ theorem norm_mixL_liftApply_le_local_jets
     ‖mixL γ δ (fun Y y => liftApply n c (fun _ => g) t Y y v) X z‖ ≤
       finiteLiftWordCount n * 2 ^ (γ.length + 2 * δ.length) *
         (∑ u, M v u * ∑ j : Fin (γ.length + n + 1),
-          ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖) := by
+          ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖) := by
   have hbox := liftApply_component_box_reserve n γ.length δ.length c (fun _ => g) t v hg
     (fun m hm α u => data.box m hm α v u t ht)
   exact (norm_mixL_le_mixed_jet γ δ hbox X z).trans
@@ -87,7 +87,7 @@ theorem norm_mixL_positive_liftApply_le_local_jets
     ‖mixL γ δ (fun Y y => liftApply n c (fun _ => g) t Y y v) X z‖ ≤
       finiteLiftWordCount n * 2 ^ (γ.length + 2 * δ.length) *
         (∑ u, M v u * ∑ j : Fin (γ.length + n + 1),
-          if j.1 = 0 then 0 else ‖iteratedFDeriv ℝ j.1 (fun Y => g Y u) X‖) := by
+          if j.val = 0 then 0 else ‖iteratedFDeriv ℝ j.val (fun Y => g Y u) X‖) := by
   have hbox := liftApply_component_box_reserve n γ.length δ.length c (fun _ => g) t v hg
     (fun m hm α u => data.box m hm α v u t ht)
   exact (norm_mixL_le_mixed_jet γ δ hbox X z).trans

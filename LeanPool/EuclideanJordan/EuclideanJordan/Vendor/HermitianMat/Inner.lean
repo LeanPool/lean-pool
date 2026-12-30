@@ -518,8 +518,8 @@ lemma inner_eq_doubly_stochastic_sum {d : Type*} [Fintype d] [DecidableEq d]
   set U : Matrix d d ℂ := A.H.eigenvectorUnitary.val
   set V : Matrix d d ℂ := B.H.eigenvectorUnitary.val
   -- `U`, `V` are unitary and diagonalize `A`, `B`; `C = Uᴴ V`.
-  have hUU : star U * U = 1 := A.H.eigenvectorUnitary.2.1
-  have hUU' : U * star U = 1 := A.H.eigenvectorUnitary.2.2
+  have hUU : star U * U = 1 := A.H.eigenvectorUnitary.property.1
+  have hUU' : U * star U = 1 := A.H.eigenvectorUnitary.property.2
   have hAeq : A.mat = U * Matrix.diagonal (RCLike.ofReal ∘ A.H.eigenvalues) * star U := by
     simpa [Unitary.conjStarAlgAut_apply] using A.H.spectral_theorem
   have hBeq : B.mat = V * Matrix.diagonal (RCLike.ofReal ∘ B.H.eigenvalues) * star V := by

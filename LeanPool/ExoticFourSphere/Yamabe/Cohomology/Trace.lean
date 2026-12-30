@@ -24,7 +24,7 @@ open Topology TopologicalSpace Set Yamabe.Fredholm
 variable {X : Type*} [TopologicalSpace X] {d : ℤ}
 
 /-- Incl defined by `⟨_, continuous_subtype_val⟩`. -/
-@[expose] def incl (U : Opens X) : C(U, X) := ⟨_, continuous_subtype_val⟩
+@[expose] def incl (U : Opens X) : C(U, X) := ⟨_, continuous_subtypeVal⟩
 
 variable (t : TraceAtlas d X)
 

@@ -111,7 +111,7 @@ private theorem even_ncard_extremePoints_polar (hX : PolytopeSet X)
 private theorem finrank_vectorSpan_facet {F : Face X} (h5 : finrank ℝ E = 5)
     (hF : F.rank = finrank ℝ E) : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one F hne
   omega
@@ -168,7 +168,7 @@ private theorem corner_spec {D₁ D₂ : Set E} {R₁ R₂ : Face X} {ψ₁ ψ�
   obtain ⟨E₀, hE₀, hrank⟩ :=
     hX.exists_inter_rank_add_two_of_seven h5 h7 hR₁ hR₂ hRF₁ hRF₂ h₁ h₂ hD
   have hne : (E₀ : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   refine ⟨?_, ?_, fun y hy ↦ ?_⟩
   · have hw : ψ₁ + ψ₂ - φ ∈ V (polarFace X (E₀ : Set E)) := by

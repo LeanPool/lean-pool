@@ -232,7 +232,7 @@ def hallHomeo : ((ℝ × ℝ) × 𝕜) ≃ₜ hall 𝕜 where
   toFun x := ⟨tri x.1.1 x.1.2 x.2, _, _, _, rfl⟩
   invFun x := coords x
   continuous_toFun := tri_continuous.subtype_mk _
-  continuous_invFun := continuous_coords.comp continuous_subtype_val
+  continuous_invFun := continuous_coords.comp continuous_subtypeVal
   left_inv x := coords_tri ..
   right_inv := by
     rintro ⟨_,z,t,u,rfl⟩
@@ -249,8 +249,8 @@ lemma hall_pos : hall 𝕜 ≤ pos 𝕜 := by
 corresponds to a pair of translations on the ambient group. -/
 def stage : (hall 𝕜 × rots 𝕜) ≃ₜ pos 𝕜 where
   toFun p := ⟨p.1 * ((p.2 : GL2 𝕜)⁻¹),
-    mul_mem (hall_pos p.1.2) (inv_mem p.2.2.2)⟩
-  invFun g := (⟨panel g, _, _, _, rfl⟩, ⟨_, inv_mem (panel_rots g.2)⟩)
+    mul_mem (hall_pos p.1.property) (inv_mem p.2.property.2)⟩
+  invFun g := (⟨panel g, _, _, _, rfl⟩, ⟨_, inv_mem (panel_rots g.property)⟩)
   left_inv := by
     rintro ⟨⟨_,z,t,u,rfl⟩, ⟨k,hk⟩⟩
     have e : panel (tri z t u * k⁻¹) = tri z t u := by

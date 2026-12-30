@@ -51,12 +51,12 @@ theorem branchRoot_le (tailEpsilon : Ordinal.{u}) : (0 : Ordinal.{u}) ≤ tailEp
 
 /-- The restriction `η ↾ i` of a node `η` of length `j ≥ i`. -/
 def branchRestrict {i j : Ordinal.{u}} (hij : i ≤ j) (η : Set.Iio j → Bool) : Set.Iio i → Bool :=
-  fun x => η ⟨x.1, lt_of_lt_of_le x.2 hij⟩
+  fun x => η ⟨x.val, lt_of_lt_of_le x.property hij⟩
 
 /-- The child `η⌢c` of a node `η` of length `i`. -/
 noncomputable def branchSnoc {i : Ordinal.{u}} (η : Set.Iio i → Bool) (c : Bool) :
     Set.Iio (Order.succ i) → Bool :=
-  fun x => if h : x.1 < i then η ⟨x.1, h⟩ else c
+  fun x => if h : x.val < i then η ⟨x.val, h⟩ else c
 
 /-- **The tree of branch worlds and the reference chain** (aec.tex 4698–4706, invariant (14)), for
 a list `f` of the top of `X`, upper tests indexed by `β`, in the shape `L` on `n` axes, steps of
@@ -110,11 +110,11 @@ structure BranchTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) {n : 
   /-- The two copies of the upper test, in the two children. -/
   test : ∀ (i : Ordinal.{u}) (hi : Order.succ i ≤ tailEpsilon) (η : Set.Iio i → Bool) (c : Bool)
     (j : β),
-    ((C (Order.succ i) hi (branchSnoc η c)).vertex (testFace i hi η j).1).carrier
+    ((C (Order.succ i) hi (branchSnoc η c)).vertex (testFace i hi η j).val).carrier
   /-- The two copies have the same image in the next reference boundary. -/
   test_same : ∀ (i : Ordinal.{u}) (hi : Order.succ i ≤ tailEpsilon) (η : Set.Iio i → Bool) (j : β),
-    (b _ hi (branchSnoc η false)).onFace _ (testFace i hi η j).2 (test i hi η false j) =
-      (b _ hi (branchSnoc η true)).onFace _ (testFace i hi η j).2 (test i hi η true j)
+    (b _ hi (branchSnoc η false)).onFace _ (testFace i hi η j).property (test i hi η false j) =
+      (b _ hi (branchSnoc η true)).onFace _ (testFace i hi η j).property (test i hi η true j)
   /-- The start `C_∅ = R_0 = X⁻`. -/
   C_root : ∀ η, C 0 (branchRoot_le tailEpsilon) η = X
   R_root : R 0 (branchRoot_le tailEpsilon) = X

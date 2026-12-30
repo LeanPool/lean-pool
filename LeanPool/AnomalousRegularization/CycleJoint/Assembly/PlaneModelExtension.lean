@@ -445,7 +445,7 @@ theorem weightedFactorialNormSq_le_of_scaled_jets {K : ℕ} (n : ℕ) (ϖ : ℝ)
   calc
     _ ≤ ∑ _w : DerivativeWord2 j, ENNReal.ofReal ((M j / (j.factorial : ℝ)) ^ 2) * F := by
       refine Finset.sum_le_sum fun w _ => ?_
-      have hs := pow_le_pow_left' (hb j hjK w) 2
+      have hs := pow_le_pow_left (hb j hjK w) 2
       have hr : (F ^ (1 / 2 : ℝ)) ^ 2 = F := by
         rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
         norm_num

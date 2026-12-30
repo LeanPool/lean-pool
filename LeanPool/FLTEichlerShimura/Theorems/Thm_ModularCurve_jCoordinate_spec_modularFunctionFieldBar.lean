@@ -176,7 +176,7 @@ private theorem mwP2_exists_unique_coord [IsAlgClosed K] {x : L}
   have : Module.Finite (RatFunc K) L := by
     refine mwP2_module_finite_of_adjoin (IntermediateField.adjoin K ({x} : Set L)) hFD ?_
     intro y
-    obtain ⟨p, q, hpq⟩ := (IntermediateField.mem_adjoin_simple_iff K (y : L)).mp y.2
+    obtain ⟨p, q, hpq⟩ := (IntermediateField.mem_adjoin_simple_iff K (y : L)).mp y.property
     refine ⟨algebraMap (Polynomial K) (RatFunc K) p / algebraMap (Polynomial K) (RatFunc K) q, ?_⟩
     rw [map_div₀, hψalg, hψalg]
     exact hpq.symm

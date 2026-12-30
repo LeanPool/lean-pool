@@ -132,7 +132,7 @@ theorem onePointStepanovBasisGrid_linearIndependent
       apply powCardLinearMap_injective K L 1
       simpa using hzero
     rw [finiteExtensionPrincipalDivisor_mul K L _ _ (hu i) hpowNe]
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     rw [finiteExtensionPrincipalDivisor_powCardLinearMap_apply K L
         (row i) ((Finset.mem_filter.mp hi).2) 1 P,
       huOrder i]

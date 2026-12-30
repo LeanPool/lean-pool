@@ -122,7 +122,7 @@ theorem mem_generator_domain_iff (S : StronglyContinuousSemigroup X) (x : X) :
 theorem tendsto_diffQuotient_generator (S : StronglyContinuousSemigroup X)
     (x : S.generator.domain) :
     Tendsto (S.diffQuotient (x : X)) (𝓝[>] (0 : ℝ)) (𝓝 (S.generator x)) := by
-  obtain ⟨y, hy⟩ := x.2
+  obtain ⟨y, hy⟩ := x.property
   change Tendsto _ _ (𝓝 (limUnder (𝓝[>] (0 : ℝ)) (S.diffQuotient (x : X))))
   rwa [hy.limUnder_eq]
 
@@ -313,7 +313,7 @@ theorem apply_eq_cexp_smul_of_generator_eq_smul [CompleteSpace X]
     convert h using 1
     rw [hx, map_smul, smul_smul, ← add_smul, Complex.ofReal_one, one_mul, mul_neg,
       add_neg_cancel, zero_smul]
-  have h := constant_of_has_deriv_right_zero hcont.continuousOn hderiv t ⟨t.2, le_rfl⟩
+  have h := constant_of_has_deriv_right_zero hcont.continuousOn hderiv t ⟨t.coe_nonneg, le_rfl⟩
   simp only [φ, Complex.ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_smul,
     Real.toNNReal_zero, S.apply_zero, Real.toNNReal_coe] at h
   calc S t (x : X)
@@ -390,7 +390,7 @@ theorem ext_of_generator_eq [CompleteSpace X] {S T : StronglyContinuousSemigroup
         (((hTc _).tendsto r).mono_left nhdsWithin_le_nhds) hAb hb
       rw [hGT, neg_one_smul, add_neg_cancel] at hprod
       exact hprod
-    have hφ := constant_of_has_deriv_right_zero hcont hderiv τ ⟨t.2, le_rfl⟩
+    have hφ := constant_of_has_deriv_right_zero hcont hderiv τ ⟨t.coe_nonneg, le_rfl⟩
     simp only [φ, τ, sub_self, Real.toNNReal_zero, T.apply_zero, Real.toNNReal_coe, sub_zero,
       S.apply_zero] at hφ
     exact hφ
@@ -416,7 +416,8 @@ theorem mem_generator_restrict_domain_iff (S : StronglyContinuousSemigroup X)
     exact ⟨y, tendsto_subtype_rng.1 hy⟩
   · rintro ⟨y, hy⟩
     have hyW : y ∈ W :=
-      hW.mem_of_tendsto hy (Eventually.of_forall fun h ↦ ((S.restrict W hinv).diffQuotient x h).2)
+      hW.mem_of_tendsto hy
+        (Eventually.of_forall fun h ↦ ((S.restrict W hinv).diffQuotient x h).property)
     exact ⟨⟨y, hyW⟩, tendsto_subtype_rng.2 hy⟩
 
 /-- On its domain the generator of the restriction of `S` to an invariant subspace `W` agrees

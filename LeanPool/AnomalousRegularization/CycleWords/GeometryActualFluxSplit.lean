@@ -35,7 +35,7 @@ theorem fderiv_parameter_stronglyMeasurable (f : T → Vec 2 → E)
   have hS : Continuous S := by
     apply continuous_finsetSum
     intro q _
-    exact (ContinuousLinearMap.smulRightL ℝ (Vec 2) E
+    exact (StrongDual.smulRightL ℝ (Vec 2) E
       (ContinuousLinearMap.proj q)).continuous.comp (continuous_apply q)
   have hv : StronglyMeasurable (fun t (q : Fin 2) => fderiv ℝ (f t) x (basisVec q)) :=
     (measurable_pi_iff.mpr (fun q => fderiv_apply_parameter_measurable f hm hd x (basisVec
@@ -82,7 +82,7 @@ theorem isCoupledWeakSolutionPlane_congr_coeff {ι : Type*} [Fintype ι] {h : ι
     [∀ i, CompleteSpace (h i)]
     {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A A' : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -144,7 +144,7 @@ theorem nonempty_letter_order_le {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, NormedSpace ℝ (h i)] {D : ℕ}
     {π : ι → ℝ} {L : CycleLetter ι h D} {dom : Set (ℝ × Vec 2)} {J H : ℕ}
     (hL : IsCycleLetter π L dom J H) (x y : ι) (o : Finset.Icc 2 D)
-    (hne : L.edge x y o ≠ []) : o.1 ≤ L.order := by
+    (hne : L.edge x y o ≠ []) : o.val ≤ L.order := by
   by_contra hn
   exact hne (hL.edge_order x y o (Nat.lt_of_not_ge hn))
 
@@ -155,14 +155,14 @@ theorem cappedWordSlots_nonempty_edge_admissible {ι : Type*} [Fintype ι]
     {J H : ℕ} (hL : ∀ j, IsCycleLetter π (letters j) dom J H)
     (hd : ∀ j, (letters j).order = d j)
     (hκ : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (j : Fin N) (x y : ι) (o : Finset.Icc 2 D) (hne : (letters j).edge x y o ≠ []) :
-    o.1 ∈ admissibleOrders (fun p : Fin (N + 1) × ι => cappedWordSlots κ K d p.1 p.2)
+    o.val ∈ admissibleOrders (fun p : Fin (N + 1) × ι => cappedWordSlots κ K d p.1 p.2)
       D (j.succ, x) (j.castSucc, y) := by
   apply Finset.mem_filter.mpr
-  refine ⟨o.2, ?_⟩
-  exact cappedWordSlots_edge_compatible κ K d j x y o.1
-    (Finset.mem_Icc.mp o.2).1
+  refine ⟨o.property, ?_⟩
+  exact cappedWordSlots_edge_compatible κ K d j x y o.val
+    (Finset.mem_Icc.mp o.property).1
     (by rw [← hd j]; exact nonempty_letter_order_le (hL j) x y o hne)
     (hκ j x y o hne)
 
@@ -486,9 +486,9 @@ theorem geometryActualFlux_split (D : ℕ) (G : ℝ → Vec 2 → Matrix (Fin 2)
     geometryActualFlux D G edge X0 δ κ w i t z = geometryScalarFlux D G κ w i t z +
       ∑ i' : Fin 1 × ι, ∑ d : admissibleOrders (fun p => κ p.1 p.2) D i i',
         slowEvalCoefficient (fun f z => f (X0 + δ • z))
-          (edge i.2 i'.2 ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
-          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-            planeJetOrder (w i') (d.1 - 1) word z)) := by
+          (edge i.2 i'.2 ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z
+          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+            planeJetOrder (w i') (d.val - 1) word z)) := by
   classical
   unfold geometryActualFlux geometryScalarFlux
   simp_rw [geometryActualCoefficient_split, add_apply]
@@ -502,9 +502,9 @@ theorem geometryActualFlux_split (D : ℕ) (G : ℝ → Vec 2 → Matrix (Fin 2)
   apply PiLp.ext
   intro word
   dsimp only
-  have hd := (Finset.mem_filter.mp d.2).2
+  have hd := (Finset.mem_filter.mp d.property).2
   dsimp only at hd
-  rw [planeJetOrder_eq_stored (show d.1 - 1 ≤ κ i'.1 i'.2 + 1 by omega)]
+  rw [planeJetOrder_eq_stored (show d.val - 1 ≤ κ i'.1 i'.2 + 1 by omega)]
 
 end AVRegularity.CycleWords
 end

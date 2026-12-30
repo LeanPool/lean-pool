@@ -145,7 +145,7 @@ theorem exists_lintegral_rpow_step3ThirdTerm_slot (d : ℕ) (cstar : ℝ) (hcsta
   have h4q0 : (0 : ℝ) ≤ 4 * q := by linarith only [hq0]
   have h4qg : 4 * q ≤ M.gamma⁻¹ := by linarith only [h8q, hq0]
   have hsig0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M m).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M m).property.le
   have hlam0 : (0 : ℝ) ≤
       lambdaSlotMajorant d M (C3 * (Disorder.cstar M)⁻¹) R.scale (4 * q) :=
     lambdaSlotMajorant_nonneg d M _ R.scale h4q0

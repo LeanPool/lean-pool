@@ -43,9 +43,9 @@ theorem locallyIntegrable_coarse_entry {d : ℕ} (a : Carrier d)
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
   let R : ℝ := max 1 (C + 1)
   have hR : 1 ≤ R := le_max_left _ _
-  obtain ⟨ε, hε, hεone, hEll⟩ := a.2.2 R hR
+  obtain ⟨ε, hε, hεone, hEll⟩ := a.property.2 R hR
   refine Measure.integrableOn_of_bounded (M := ε⁻¹) (hK.measure_lt_top).ne
-    (a.2.1 i j).aestronglyMeasurable ?_
+    (a.property.1 i j).aestronglyMeasurable ?_
   filter_upwards [ae_restrict_mem hK.measurableSet] with x hx
   have hxC : euclideanNorm x ≤ C := by
     have h := hC x hx
@@ -60,7 +60,7 @@ theorem locallyIntegrable_coarse_entry {d : ℕ} (a : Carrier d)
 @[expose]
 def coarseToRegular {d : ℕ} (a : Carrier d) : RegCoeffField d where
   toFun := a
-  entry_measurable := a.2.1
+  entry_measurable := a.property.1
   entry_locInt := locallyIntegrable_coarse_entry a
 
 /-- The coarse-to-regular realization preserves every literal field value. -/

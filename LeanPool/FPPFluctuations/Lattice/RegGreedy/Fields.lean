@@ -37,7 +37,7 @@ private theorem regGreedy_vtx_add (a x c y : ℤ) :
   rfl
 
 theorem regGreedy_shift_mem (a n x : ℤ) (e : stripEdgeSet 0 n) :
-    (latticeShift (vtx a x)).mapEdgeSet e.1 ∈ stripEdgeSet a (n + a) := by
+    (latticeShift (vtx a x)).mapEdgeSet e.val ∈ stripEdgeSet a (n + a) := by
   rcases e.property with ⟨hb, hf⟩
   change _ ∧ _
   simp only [coe_latticeShift_mapEdgeSet]
@@ -64,7 +64,7 @@ theorem regGreedy_shift_mem (a n x : ℤ) (e : stripEdgeSet 0 n) :
 /-- Translate weights of a strip with faces at a and n + a back to the reference strip. -/
 def regGreedyRead (a n x : ℤ) (f : stripEdgeSet a (n + a) → ℝ≥0)
     (e : stripEdgeSet 0 n) : ℝ≥0 :=
-  f ⟨(latticeShift (vtx a x)).mapEdgeSet e.1, regGreedy_shift_mem a n x e⟩
+  f ⟨(latticeShift (vtx a x)).mapEdgeSet e.val, regGreedy_shift_mem a n x e⟩
 
 theorem regGreedyRead_measurable (a n x : ℤ) : Measurable (regGreedyRead a n x) :=
   measurable_pi_iff.mpr fun _ => measurable_pi_apply _

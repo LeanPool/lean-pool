@@ -377,7 +377,7 @@ theorem disjointFacetPairs_le_two_of_sparse : disjointFacetPairs X ≤ 2 := by
     exact hle
   · have : IsEmpty {p : Face X × Face X //
         p.1.rank = 4 ∧ p.2.rank = 4 ∧ Disjoint (p.1 : Set E) (p.2 : Set E)} :=
-      ⟨fun p ↦ h ⟨p.1, p.2⟩⟩
+      ⟨fun p ↦ h ⟨p.val, p.property⟩⟩
     simp
 
 /-- Graph form: a polytope `X` satisfying (SP) with at most
@@ -389,7 +389,8 @@ theorem disjointFacetPairs_eq_zero_of_sparse (hr : Nat.card {G : Face X // G.ran
   have : IsEmpty {p : Face X × Face X //
       p.1.rank = 4 ∧ p.2.rank = 4 ∧ Disjoint (p.1 : Set E) (p.2 : Set E)} :=
     ⟨fun p ↦ by
-      have := natCard_facets_eq_ten_of_disjoint hX h4 hn8 h20 hcap p.2.1 p.2.2.1 p.2.2.2
+      have := natCard_facets_eq_ten_of_disjoint hX h4 hn8 h20 hcap p.property.1 p.property.2.1
+          p.property.2.2
       omega⟩
   exact Nat.card_of_isEmpty
 

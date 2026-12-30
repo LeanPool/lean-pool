@@ -1341,7 +1341,7 @@ theorem nativeGaussian_zero_plateau (l : SignedLabel B N0) {x : Native}
   have hd : fderiv ℝ (ActualPrimary.gaussian l.2) =ᶠ[𝓝 x]
       fderiv ℝ (fun _ : Native => (1 : ℝ)) := he.fderiv
   filter_upwards [hd] with z hz
-  simp only [nativeGaussian, hz, fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, zero_smul]
+  simp only [nativeGaussian, hz, fderiv_fun_const, _root_.zero_apply, zero_smul]
 
 /-- Native band scales, bundling `power`, `epsilon_eq`, `boundConstant`, `constant_one_le` and
 the required compatibility proofs. -/
@@ -1551,7 +1551,7 @@ theorem nativeGaussian_source_support (l : SignedLabel B N0) :
       (GaussianTailFlat.profile_eventually_zero (lt_of_not_ge hn)).comp_tendsto
         (continuous_snd.snd.div_const _).continuousAt.tendsto
     exact hx (by simp only [nativeGaussian, he.fderiv_eq, fderiv_fun_const,
-      Pi.zero_apply, _root_.zero_apply, zero_smul])
+      _root_.zero_apply, zero_smul])
   have hL := (ActualPrimary.phases B N0 0).L_pos l.2
   have hlo : (1 / 6 : ℝ) ≤ x.2.2 / ((ActualPrimary.phases B N0 0).L l.2) := by
     linarith only [hg, (abs_le.mp hg).1]

@@ -55,7 +55,7 @@ theorem floorMean_uniform
     (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ z : ℤ × ℤ, latticeL1 z ≤ C * n →
-      |(meanPassage P z).toReal - μ.1 (toPlane z)| ≤ ε * n := by
+      |(meanPassage P z).toReal - μ.val (toPlane z)| ≤ ε * n := by
   obtain ⟨w, hw, -, hlip⟩ := meanPassage_lipschitz P F hPF p hp hMoment hAtom μ hμ
   exact FloorMeanUniformAux.uniform_of_lipschitz_of_tendsto
     (fun z => (meanPassage P z).toReal) μ w hw (fun z z' => (hlip z z').2)

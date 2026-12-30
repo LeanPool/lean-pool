@@ -58,6 +58,7 @@ theorem memLp_of_absE_power_bound
     (hp : 0 < p)
     (hbound : (∫⁻ x, absE g x ^ p) ≤ ENNReal.ofReal C * ∫⁻ x, absE f x ^ p) :
     MemLp g (ENNReal.ofReal p) volume := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr hp).ne']
   exact (eLpNorm_bound_of_absE_power_bound hf.aestronglyMeasurable hg hp hbound).trans_lt
     (ENNReal.mul_lt_top
       (ENNReal.rpow_lt_top_of_nonneg (one_div_nonneg.mpr hp.le) ENNReal.ofReal_ne_top)

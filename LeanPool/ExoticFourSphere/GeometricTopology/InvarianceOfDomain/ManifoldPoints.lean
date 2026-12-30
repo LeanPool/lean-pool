@@ -85,7 +85,7 @@ theorem mem_interior_of_embedding [T2Space X] [T2Space Y] {x : X} {y : Y} (c : E
   let f (v : X) := if h : v ∈ A then (b.map ⟨v, h⟩).val else y
   have F (v) (h : v ∈ A) : f v = (b.map ⟨v, h⟩).val := dite_eq_left h
   have h : ContinuousOn f A := continuousOn_iff_continuous_domRestrict.mpr
-    ((continuous_subtype_val.comp b.map.continuous).congr (fun v => (F v v.prop).symm))
+    ((continuous_subtypeVal.comp b.map.continuous).congr (fun v => (F v v.prop).symm))
   have t : f x = y := (F x (b.mem_source z)).trans (b.map_eq z)
   apply mem_interior_iff_mem_nhds.mpr
   rw [← t]

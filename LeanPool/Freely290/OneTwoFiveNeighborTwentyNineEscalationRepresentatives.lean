@@ -33,11 +33,10 @@ public import LeanPool.Freely290.GeneratedOneTwoFiveNeighborTwentyNineUpgrades16
 
 namespace Freely290
 
-/-- Look up the coefficient code by its representative index. -/
-def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes :
-    Fin 317 → OneTwoFiveNeighborTwentyNineUpgradeCode :=
+/-- Chunk 0 of the table `oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes`. -/
+def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodesChunk0 :
+    Fin 158 → OneTwoFiveNeighborTwentyNineUpgradeCode :=
   Fin.append
-    (Fin.append
       (Fin.append
         (Fin.append
           (Fin.append
@@ -209,8 +208,12 @@ def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes :
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative154Code,
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative155Code,
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative156Code,
-              oneTwoFiveNeighborTwentyNineUpgradeRepresentative157Code])))))
-    (Fin.append
+              oneTwoFiveNeighborTwentyNineUpgradeRepresentative157Code]))))
+
+/-- Chunk 1 of the table `oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes`. -/
+def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodesChunk1 :
+    Fin 159 → OneTwoFiveNeighborTwentyNineUpgradeCode :=
+  Fin.append
       (Fin.append
         (Fin.append
           (Fin.append
@@ -383,7 +386,13 @@ def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes :
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative313Code,
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative314Code,
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative315Code,
-              oneTwoFiveNeighborTwentyNineUpgradeRepresentative316Code])))))
+              oneTwoFiveNeighborTwentyNineUpgradeRepresentative316Code]))))
+
+/-- Look up the coefficient code by its representative index. -/
+def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes :
+    Fin 317 → OneTwoFiveNeighborTwentyNineUpgradeCode :=
+  Fin.append oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodesChunk0
+    oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodesChunk1
 
 private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeftLeft
     (i : Fin 39) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :

@@ -336,7 +336,7 @@ theorem gammaTenBound_of_interiorEnvelope (d : ℕ) [NeZero d] (hd : 2 ≤ d)
       (meshCellLoad M n h (K : ℤ) e e' (closureDirichletAlong M n h K e)
         (closureNeumannAlong M n h K e') R omega)) with hG
   have hsig0 : (0 : ℝ) < (Annealed.sigmaBar M (n + (h : ℤ) - 1) : ℝ) :=
-    (Annealed.sigmaBar M (n + (h : ℤ) - 1)).2
+    (Annealed.sigmaBar M (n + (h : ℤ) - 1)).property
   have hF0 : ∀ R omega, 0 ≤ F R omega := fun R omega =>
     gaugedEllipticitySum_nonneg _ _ hsig0.le hgamma0
   have hG0 : ∀ R omega, 0 ≤ G R omega := fun R omega => Real.sqrt_nonneg _

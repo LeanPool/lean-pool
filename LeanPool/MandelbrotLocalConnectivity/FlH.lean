@@ -367,7 +367,7 @@ theorem isl_full (t : ℕ) (i : ZMod p) : IsPreconnected (Isl U C fs t i)ᶜ :=
     exact noncompact_univ ℂ (h3 ▸ ((T.holes 0).compact _).union hcc)
   obtain ⟨y, hy⟩ : (frontier Ω).Nonempty :=
     by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rcases (isClopen_iff_frontier_eq_empty.2 h).eq_univ ⟨x, hxΩ⟩ with h'
     exact NormedSpace.unbounded_univ ℝ ℂ (h' ▸ hb)

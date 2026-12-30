@@ -61,7 +61,7 @@ needs, and only needs:
 | `2 ≤ d` | standing |
 | `2 ≤ p.exponent` | the bundle's own `p` (it also carries `s + d/p ≤ 1/2`) |
 | `n < m` | the bundle's mesoscale depth `jn`, at `n = m - jn`, `jn ≥ 1` |
-| `s₁.1 < s.1 < s₂.1` | the `s₁ = s/4` pin plus `s < s₂` |
+| `s₁.1 < s.val < s₂.1` | the `s₁ = s/4` pin plus `s < s₂` |
 | `𝐚: CoeffOn (cubeDomain □_m)` | `coefficientCutoffCoeffOn M L ω □_m` |
 | `0 < σ₀` | `hsig: 0 < σ_m` |
 | `𝐠 ∈ W^{s₂,p}(□_m)` | **NOT a spine binder** — see the residue below |
@@ -136,14 +136,14 @@ theorem exists_printedCoarseGraining_of_dirichletPair (d : ℕ) (hd : 2 ≤ d)
     letI : NeZero d := ⟨by omega⟩
     ∃ C : ℝ≥0∞, C < ∞ ∧
       ∀ (m n : ℤ) (hnm : n < m) (s1 s s2 : FractionalOrder),
-        s1.1 < s.1 → s.1 < s2.1 →
+        s1.val < s.val → s.val < s2.val →
       ∀ (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain (originCube d m)))
         (sigma0 : ℝ) (hsigma0 : 0 < sigma0) (g : Vec d → Vec d),
         MemCubeEuclideanFullWsp (originCube d m) s2 p g →
       ∀ u v h : H1Function (openCubeSet (originCube d m)),
         IsDirichletSolutionOn a.toCoeffField (originCube d m) u h g →
         IsDirichletSolutionOn (fun _ => sigma0 • (1 : Mat d)) (originCube d m) v h g →
-        ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) *
+        ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) *
             centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p ≤
           localCoarseGrainingLpRHS C (originCube d m) n
             (by simpa [originCube] using hnm.le) a sigma0 hsigma0 g u s1 s s2 p := by

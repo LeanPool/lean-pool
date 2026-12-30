@@ -64,8 +64,8 @@ theorem jointPolynomialErrorPatch_sub_sum {s : ℝ} (hs : 600 ≤ s)
           (jointMidpointPolynomial F n) := by
   simp only [jointPolynomialErrorPatch_sub_apply, jointSmoothCutoff_apply]
   calc
-    _ = ((∑ i : Fin 2, ((jointUnitCutoffTest (jointCenterIndex s i)).1 x.fst : ℂ)) *
-        (∑ j : Fin 2, ((jointUnitCutoffTest (jointCenterIndex s j)).1 x.snd : ℂ))) *
+    _ = ((∑ i : Fin 2, ((jointUnitCutoffTest (jointCenterIndex s i)).val x.fst : ℂ)) *
+        (∑ j : Fin 2, ((jointUnitCutoffTest (jointCenterIndex s j)).val x.snd : ℂ))) *
           eval (jointPhysicalMidpoint s (jointComplexCoordinates x))
             (jointMidpointPolynomial F n) := by
       rw [Fintype.sum_mul_sum]

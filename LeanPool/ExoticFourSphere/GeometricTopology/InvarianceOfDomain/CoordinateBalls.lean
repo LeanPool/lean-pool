@@ -122,8 +122,8 @@ theorem simplyConnected_diff (t : CoordinateBall 4 A) (p : IsSimplyConnected U) 
     exact Set.ext fun x => ⟨fun p => ⟨p.2, p.1.2⟩, fun p => ⟨⟨v p.1, p.2⟩, p.1⟩⟩
   refine (simplyConnected_subtype_iff (show U\A ⊆ U from sdiff_subset)).mp
     (AlgebraicTopology.HomotopySphere.simplyConnected_of_union (U := u) (V := w')
-    ((o.sdiff H).preimage continuous_subtype_val)
-    ((k.isOpenMap _ isOpen_ball).preimage continuous_subtype_val)
+    ((o.sdiff H).preimage continuous_subtypeVal)
+    ((k.isOpenMap _ isOpen_ball).preimage continuous_subtypeVal)
     (eq_univ_of_forall fun y => ?_))
   by_cases v : y.val ∈ A
   · exact Or.inr (a v)

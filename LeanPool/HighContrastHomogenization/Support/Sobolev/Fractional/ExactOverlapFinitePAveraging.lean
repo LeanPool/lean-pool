@@ -49,8 +49,8 @@ noncomputable def cubeEuclideanPositiveBesovOverlapDepthENorm {d : ℕ}
   (((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
     (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
       (eLpNorm
-        (fun x => HilbertVec.ofVec (F x - ScalarOverlap.cubeAverageVec S.1 F))
-        p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ p.exponent.toReal)) ^
+        (fun x => HilbertVec.ofVec (F x - ScalarOverlap.cubeAverageVec S.val F))
+        p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ p.exponent.toReal)) ^
     (p.exponent.toReal)⁻¹
 
 /-- Nonnegativity of the rooted one-depth Euclidean overlap energy. -/
@@ -67,8 +67,8 @@ theorem cubeEuclideanPositiveBesovOverlapDepthENorm_rpow {d : ℕ}
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
           (eLpNorm
-            (fun x => HilbertVec.ofVec (F x - ScalarOverlap.cubeAverageVec S.1 F))
-            p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^ p.exponent.toReal) := by
+            (fun x => HilbertVec.ofVec (F x - ScalarOverlap.cubeAverageVec S.val F))
+            p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^ p.exponent.toReal) := by
   unfold cubeEuclideanPositiveBesovOverlapDepthENorm
   rw [ENNReal.rpow_inv_rpow]
   exact ENNReal.toReal_pos (zero_lt_one.trans p.one_lt).ne' p.lt_top.ne |>.ne'
@@ -83,7 +83,7 @@ theorem cubeEuclideanPositiveBesovOverlapPowerEnergy_eq_tsum_depthENorm {d : ℕ
       ∑' j : ℕ,
         ENNReal.ofReal
             (Real.rpow 3
-              (-(s.1 * p.exponent.toReal *
+              (-(s.val * p.exponent.toReal *
                 (((Q.scale - (j : ℤ) : ℤ) : ℝ))))) *
           (cubeEuclideanPositiveBesovOverlapDepthENorm Q p F j) ^
             p.exponent.toReal := by
@@ -622,23 +622,23 @@ theorem lintegral_enorm_rpow_sub_averagingField_le_overlapDepthENorm_rpow
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
             (eLpNorm
               (fun x => HilbertVec.ofVec
-                (h x - ScalarOverlap.cubeAverageVec S.1 h))
-              p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+                (h x - ScalarOverlap.cubeAverageVec S.val h))
+              p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
               p.exponent.toReal) =
             (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
               ∫⁻ x,
                 ‖HilbertVec.ofVec
-                  (h x - ScalarOverlap.cubeAverageVec S.1 h)‖ₑ ^
-                    p.exponent.toReal ∂ ScalarOverlap.normalizedCubeMeasure S.1) := by
+                  (h x - ScalarOverlap.cubeAverageVec S.val h)‖ₑ ^
+                    p.exponent.toReal ∂ ScalarOverlap.normalizedCubeMeasure S.val) := by
               apply Finset.sum_congr rfl
               intro S _hS
               rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
                 (zero_lt_one.trans p.one_lt).ne' p.lt_top.ne
                 (by
                   simpa only [WithLp.toLp_sub] using
-                    (memLp_hilbert_overlap_of_memLp hh S.2).aestronglyMeasurable.fun_sub
+                    (memLp_hilbert_overlap_of_memLp hh S.property).aestronglyMeasurable.fun_sub
                       (aestronglyMeasurable_const
-                        (b := HilbertVec.ofVec (ScalarOverlap.cubeAverageVec S.1 h)))),
+                        (b := HilbertVec.ofVec (ScalarOverlap.cubeAverageVec S.val h)))),
                 ← ENNReal.rpow_mul]
               have hp : p.exponent.toReal ≠ 0 :=
                 ENNReal.toReal_pos (zero_lt_one.trans p.one_lt).ne' p.lt_top.ne |>.ne'
@@ -788,23 +788,24 @@ theorem lintegral_enorm_rpow_averagingCompetitorW1p_jacobian_le_depthENorm
               (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
                   (eLpNorm
                     (fun x => HilbertVec.ofVec
-                      (h x - ScalarOverlap.cubeAverageVec S.1 h))
-                    p.exponent (ScalarOverlap.normalizedCubeMeasure S.1)) ^
+                      (h x - ScalarOverlap.cubeAverageVec S.val h))
+                    p.exponent (ScalarOverlap.normalizedCubeMeasure S.val)) ^
                     p.exponent.toReal) =
                   (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
                     ∫⁻ x,
                       ‖HilbertVec.ofVec
-                        (h x - ScalarOverlap.cubeAverageVec S.1 h)‖ₑ ^
-                          p.exponent.toReal ∂ ScalarOverlap.normalizedCubeMeasure S.1) := by
+                        (h x - ScalarOverlap.cubeAverageVec S.val h)‖ₑ ^
+                          p.exponent.toReal ∂ ScalarOverlap.normalizedCubeMeasure S.val) := by
                     apply Finset.sum_congr rfl
                     intro S _hS
                     rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
                       (zero_lt_one.trans p.one_lt).ne' p.lt_top.ne
                       (by
                         simpa only [WithLp.toLp_sub] using
-                          (memLp_hilbert_overlap_of_memLp hh S.2).aestronglyMeasurable.fun_sub
+                          (memLp_hilbert_overlap_of_memLp hh
+                              S.property).aestronglyMeasurable.fun_sub
                             (aestronglyMeasurable_const
-                              (b := HilbertVec.ofVec (ScalarOverlap.cubeAverageVec S.1 h)))),
+                              (b := HilbertVec.ofVec (ScalarOverlap.cubeAverageVec S.val h)))),
                       ← ENNReal.rpow_mul]
                     have hp : p.exponent.toReal ≠ 0 :=
                       ENNReal.toReal_pos (zero_lt_one.trans p.one_lt).ne' p.lt_top.ne |>.ne'

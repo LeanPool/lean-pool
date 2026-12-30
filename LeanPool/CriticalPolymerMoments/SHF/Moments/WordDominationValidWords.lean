@@ -124,7 +124,7 @@ theorem collisionWord_valid_word_constantMoment_operator_bound {h n : ℕ}
     have hc : (collisionWordValidPartitionWords h n).card ≤
         Fintype.card (ReplicaPartition h) ^ (n + 1) := by
       simpa using Finset.card_le_univ (collisionWordValidPartitionWords h n)
-    have hc' := hc.trans (pow_le_pow_left' (replicaPartition_card_le_two_pow_sq h) (n + 1))
+    have hc' := hc.trans (pow_le_pow_left (replicaPartition_card_le_two_pow_sq h) (n + 1))
     exact_mod_cast hc'
   calc
     _ ≤ ∑ _I ∈ collisionWordValidPartitionWords h n, b := by

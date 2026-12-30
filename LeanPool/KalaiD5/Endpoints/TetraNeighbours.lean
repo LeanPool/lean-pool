@@ -45,7 +45,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 `CommonSquares.lean`). -/
 private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- A facet (a face of rank `5 = finrank E`) of a full-dimensional `X` is a proper face. -/
@@ -108,8 +108,8 @@ theorem mk_ne_and_not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     obtain ⟨x, hx⟩ : (extremePoints ℝ (R : Set E) ∩ extremePoints ℝ (T : Set E)).Nonempty :=
       Set.nonempty_of_ncard_ne_zero (by omega)
     have hRT : R ≠ T := fun h ↦ by rw [h, hT4] at hR6; omega
-    have hne := hc.ridge_neighbour_ne hX hfull (F := F) (R := R) (R' := T) (G := G.1) (G' := H)
-      (hF.trans h5.symm) (G.2.trans h5.symm) (hH.trans h5.symm) (by rw [h5]; omega)
+    have hne := hc.ridge_neighbour_ne hX hfull (F := F) (R := R) (R' := T) (G := G.val) (G' := H)
+      (hF.trans h5.symm) (G.property.trans h5.symm) (hH.trans h5.symm) (by rw [h5]; omega)
       (by rw [h5]; omega) hRT ⟨x, extremePoints_subset hx.1, extremePoints_subset hx.2⟩ hRF hTF
       hRG hTH hGF hHF
     rcases coe_eq_or_eq_neg hGH with h' | h'
@@ -147,11 +147,11 @@ theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     (K.isFaceOf.polytopeSet hX).extremePoints_finite
   have h3 := ncard_extremePoints_inter_of_typeA hX hA hR hR6 hRF hT hT4 hTF
   have h3' := ncard_extremePoints_inter_of_typeA hX hA' hR' hR'6 hR'H hT hT4 hTH
-  have hNX := coe_ne_of_rank_eq_five hfull h5 N.2
+  have hNX := coe_ne_of_rank_eq_five hfull h5 N.property
   rcases coe_eq_or_eq_neg hG' with hN | hN
   · -- `R' ⊆ N`: the nine-vertex cap
-    have hR'N : (R' : Set E) ⊆ N.1 := by
-      have : (R' : Set E) ⊆ G'.1 := hR'G'
+    have hR'N : (R' : Set E) ⊆ N.val := by
+      have : (R' : Set E) ⊆ G'.val := hR'G'
       rwa [hN] at this
     have hFH : (F : Set E) ∩ H = T :=
       Face.coe_inter_eq_of_rank_eq_add_one hX hTF hTH (by omega) (by omega) hHF.symm
@@ -169,14 +169,14 @@ theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     have hle3 := ncard_le_ncard hRT ((hfin R).inter_of_left _)
     have hun := ncard_union_add_ncard_inter _ _ (hfin R) (hfin R')
     have hsubN : extremePoints ℝ (R : Set E) ∪ extremePoints ℝ (R' : Set E) ⊆
-        extremePoints ℝ (N.1 : Set E) :=
+        extremePoints ℝ (N.val : Set E) :=
       union_subset (extremePoints_subset_of_le hRN) (extremePoints_subset_of_le hR'N)
-    have hN9 : 2 * (extremePoints ℝ (N.1 : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
-      two_mul_ncard_extremePoints_le_of_isFaceOf hX hc N.1.isFaceOf hNX
-    have hleN := ncard_le_ncard hsubN (hfin N.1)
+    have hN9 : 2 * (extremePoints ℝ (N.val : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
+      two_mul_ncard_extremePoints_le_of_isFaceOf hX hc N.val.isFaceOf hNX
+    have hleN := ncard_le_ncard hsubN (hfin N.val)
     rw [hR6, hR'6] at hun
     rw [h18] at hN9
-    have hVN := eq_of_subset_of_ncard_le hsubN (by omega) (hfin N.1)
+    have hVN := eq_of_subset_of_ncard_le hsubN (by omega) (hfin N.val)
     have hRT' := eq_of_subset_of_ncard_le hRT (by omega) ((hfin R).inter_of_left _)
     have hR'T' := eq_of_subset_of_ncard_le hR'T (by omega) ((hfin R').inter_of_left _)
     -- the vertex `y` of `T` outside `R`
@@ -189,9 +189,9 @@ theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
       have : y ∈ extremePoints ℝ (R : Set E) ∩ extremePoints ℝ (R' : Set E) := by
         rw [hR'T']; exact ⟨hy, hyT⟩
       exact hyR this.1
-    have hyN : y ∉ extremePoints ℝ (N.1 : Set E) := by
+    have hyN : y ∉ extremePoints ℝ (N.val : Set E) := by
       rw [← hVN]; rintro (hy | hy); exacts [hyR hy, hyR' hy]
-    have hyN' : -y ∉ extremePoints ℝ (N.1 : Set E) := by
+    have hyN' : -y ∉ extremePoints ℝ (N.val : Set E) := by
       rw [← hVN]
       rintro (hy | hy)
       · exact coe_ne_of_rank_eq_five hfull h5 hF (hc.eq_of_mem_of_neg_mem F.isFaceOf
@@ -199,12 +199,12 @@ theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
       · exact coe_ne_of_rank_eq_five hfull h5 hH (hc.eq_of_mem_of_neg_mem H.isFaceOf
           (hTH (extremePoints_subset hyT)) (hR'H (extremePoints_subset hy)))
     -- `V(N) ∪ -V(N) = V(X)`
-    have hcard : (extremePoints ℝ (N.1 : Set E) ∪ -extremePoints ℝ (N.1 : Set E)).ncard =
-        2 * (extremePoints ℝ (N.1 : Set E)).ncard :=
-      ncard_extremePoints_union_neg_of_isFaceOf hX hc N.1.isFaceOf hNX
-    have hcover : extremePoints ℝ (N.1 : Set E) ∪ -extremePoints ℝ (N.1 : Set E) =
+    have hcard : (extremePoints ℝ (N.val : Set E) ∪ -extremePoints ℝ (N.val : Set E)).ncard =
+        2 * (extremePoints ℝ (N.val : Set E)).ncard :=
+      ncard_extremePoints_union_neg_of_isFaceOf hX hc N.val.isFaceOf hNX
+    have hcover : extremePoints ℝ (N.val : Set E) ∪ -extremePoints ℝ (N.val : Set E) =
         extremePoints ℝ X :=
-      eq_of_subset_of_ncard_le (extremePoints_union_neg_subset_of_isFaceOf hc N.1.isFaceOf)
+      eq_of_subset_of_ncard_le (extremePoints_union_neg_subset_of_isFaceOf hc N.val.isFaceOf)
         (by omega) hX.extremePoints_finite
     have hyX : y ∈ extremePoints ℝ X :=
       extremePoints_union_neg_subset_of_isFaceOf hc T.isFaceOf (Or.inl hyT)
@@ -215,9 +215,9 @@ theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     have hdisj : Disjoint (extremePoints ℝ (R : Set E) ∩ extremePoints ℝ (T : Set E))
         (extremePoints ℝ (R' : Set E) ∩ extremePoints ℝ (T : Set E)) := by
       refine Set.disjoint_left.2 fun x hx hx' ↦ ?_
-      have : x ∈ (N.1 : Set E) ∩ -(N.1 : Set E) :=
+      have : x ∈ (N.val : Set E) ∩ -(N.val : Set E) :=
         ⟨hRN (extremePoints_subset hx.1), hN ▸ hR'G' (extremePoints_subset hx'.1)⟩
-      exact (hc.inter_neg_eq_empty N.1.isFaceOf hNX).subset this
+      exact (hc.inter_neg_eq_empty N.val.isFaceOf hNX).subset this
     have hle := ncard_le_ncard (union_subset (inter_subset_right (s := extremePoints ℝ (R : Set E)))
       (inter_subset_right (s := extremePoints ℝ (R' : Set E)))) (hfin T)
     rw [ncard_union_eq hdisj ((hfin R).inter_of_left _) ((hfin R').inter_of_left _), h3, h3',

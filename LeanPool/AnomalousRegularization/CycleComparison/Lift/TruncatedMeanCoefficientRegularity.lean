@@ -92,11 +92,11 @@ namespace AVRegularity.CycleComparison.Lift
 
 /-- The unit-period Fourier character in the coordinate perpendicular to the selected direction. -/
 def transverseFourierMode (par : Fin 2) (n : ℤ) (z : Vec 2) : ℂ :=
-  fourier n (z par.rev : AddCircle (1 : ℝ))
+  AddCircle.fourier n (z par.rev : AddCircle (1 : ℝ))
 
 theorem profileFourier_character_contDiff (n : ℤ) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun x : ℝ => fourier n (x : AddCircle (1 : ℝ))) := by
-  simp_rw [fourier_coe_apply]
+    ContDiff ℝ (⊤ : ℕ∞) (fun x : ℝ => AddCircle.fourier n (x : AddCircle (1 : ℝ))) := by
+  simp_rw [AddCircle.fourier_coe_apply]
   have hx : ContDiff ℝ (⊤ : ℕ∞) (fun x : ℝ => (x : ℂ)) := Complex.ofRealCLM.contDiff
   simpa only [Complex.ofReal_one] using ((contDiff_const.mul hx).div_const (1 : ℂ)).cexp
 
@@ -107,7 +107,7 @@ theorem transverseFourierMode_contDiff (par : Fin 2) (n : ℤ) :
 
 theorem transverseFourierMode_periodic (par : Fin 2) (n : ℤ) :
     AVenhance.IsZ2Periodic (transverseFourierMode par n) := by
-  have hp : Function.Periodic (fun x : ℝ => fourier n (x : AddCircle (1 : ℝ))) 1 := by
+  have hp : Function.Periodic (fun x : ℝ => AddCircle.fourier n (x : AddCircle (1 : ℝ))) 1 := by
     intro x
     dsimp only
     rw [AddCircle.coe_add_period]
@@ -124,11 +124,11 @@ theorem profileFourierFrequency_sq (n : ℤ) :
   ring
 
 theorem profileFourier_character_deriv (n : ℤ) :
-    deriv (fun x : ℝ => fourier n (x : AddCircle (1 : ℝ))) =
-      fun (x : ℝ) => profileFourierFrequency n * fourier n (x : AddCircle (1 : ℝ)) := by
+    deriv (fun x : ℝ => AddCircle.fourier n (x : AddCircle (1 : ℝ))) =
+      fun (x : ℝ) => profileFourierFrequency n * AddCircle.fourier n (x : AddCircle (1 : ℝ)) := by
   funext x
   simpa only [profileFourierFrequency, Complex.ofReal_one, div_one] using
-    (hasDerivAt_fourier (1 : ℝ) n x).deriv
+    (AddCircle.hasDerivAt_fourier (1 : ℝ) n x).deriv
 
 end AVRegularity.CycleComparison.Lift
 end
@@ -174,23 +174,25 @@ namespace AVRegularity.CycleComparison.Lift
 /-! Absolute profile Fourier synthesis has exactly its supplied coefficients. -/
 
 theorem fourierCoeff_profile_torus_series (c : ℤ → ℂ) (hc : Summable c) (n : ℤ) :
-    fourierCoeff (fun x : AddCircle (1 : ℝ) => ∑' m : ℤ, fourier m x * c m) n = c n := by
-  unfold fourierCoeff
+    AddCircle.fourierCoeff
+      (fun x : AddCircle (1 : ℝ) => ∑' m : ℤ, AddCircle.fourier m x * c m) n = c n := by
+  unfold AddCircle.fourierCoeff
   simp only [smul_eq_mul]
   have ht (x : AddCircle (1 : ℝ)) :
-      fourier (-n) x * ∑' m : ℤ, fourier m x * c m =
-        ∑' m : ℤ, fourier (-n) x * (fourier m x * c m) := by
+      AddCircle.fourier (-n) x * ∑' m : ℤ, AddCircle.fourier m x * c m =
+        ∑' m : ℤ, AddCircle.fourier (-n) x * (AddCircle.fourier m x * c m) := by
     exact tsum_mul_left.symm
   simp_rw [ht]
   rw [boundedSeries_integral_tsum
-    (fun m (x : AddCircle (1 : ℝ)) => fourier (-n) x * (fourier m x * c m))
+    (fun m (x : AddCircle (1 : ℝ)) => AddCircle.fourier (-n) x * (AddCircle.fourier m x * c m))
     (fun m => ‖c m‖) hc.norm]
   · have hi (m : ℤ) : (∫ x : AddCircle (1 : ℝ),
-        fourier (-n) x * (fourier m x * c m) ∂AddCircle.haarAddCircle) =
+        AddCircle.fourier (-n) x * (AddCircle.fourier m x * c m) ∂AddCircle.haarAddCircle) =
         if m = n then c m else 0 := by
-      have hh := fourierCoeff.const_mul (fourier m : AddCircle (1 : ℝ) → ℂ) (c m) n
-      rw [fourierCoeff_fourier] at hh
-      unfold fourierCoeff at hh
+      have hh := AddCircle.fourierCoeff_const_mul
+        (AddCircle.fourier m : AddCircle (1 : ℝ) → ℂ) (c m) n
+      rw [AddCircle.fourierCoeff_fourier] at hh
+      unfold AddCircle.fourierCoeff at hh
       simp only [smul_eq_mul] at hh
       convert hh using 1
       · apply integral_congr_ae
@@ -200,11 +202,11 @@ theorem fourierCoeff_profile_torus_series (c : ℤ → ℂ) (hc : Summable c) (n
     simp_rw [hi]
     simp
   · intro m
-    exact (((fourier (-n)).continuous.mul
-      ((fourier m).continuous.mul continuous_const)).aestronglyMeasurable)
+    exact (((AddCircle.fourier (-n)).continuous.mul
+      ((AddCircle.fourier m).continuous.mul continuous_const)).aestronglyMeasurable)
   · intro m
     filter_upwards with x
-    simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul, le_refl]
+    simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul, le_refl]
 
 end AVRegularity.CycleComparison.Lift
 end
@@ -781,14 +783,16 @@ theorem fourier_parameter_jet_norm_le (p q : ℕ) (hq : q ≤ p)
     (hb : ∀ r ≤ p, ∀ m X, ‖iteratedFDeriv ℝ r (F m) X‖ ≤ V r m)
     (X : Vec 2) (z : ℝ) :
     ‖iteratedFDeriv ℝ q
-      (fun Y => ∑' m : ℤ, fourier m (z : AddCircle (1 : ℝ)) * F m Y) X‖ ≤ ∑' m, V q m := by
+      (fun Y => ∑' m : ℤ, AddCircle.fourier m (z : AddCircle (1 : ℝ)) * F m Y) X‖ ≤
+        ∑' m, V q m := by
   have hmode := fun m => unit_complex_mul_contDiff p _ (hF m)
-    (fourier m (z : AddCircle (1 : ℝ)))
+    (AddCircle.fourier m (z : AddCircle (1 : ℝ)))
   have hbound : ∀ (r : ℕ) (m : ℤ) (Y : Vec 2), (r : ℕ∞) ≤ (p : ℕ∞) →
-      ‖iteratedFDeriv ℝ r (fun Y => fourier m (z : AddCircle (1 : ℝ)) * F m Y) Y‖ ≤ V r m := by
+      ‖iteratedFDeriv ℝ
+        r (fun Y => AddCircle.fourier m (z : AddCircle (1 : ℝ)) * F m Y) Y‖ ≤ V r m := by
     intro r m Y hr
     exact (norm_iteratedFDeriv_unit_complex_mul_le p r (by exact_mod_cast hr)
-      _ (hF m) _ (by simp only [fourier_apply, Circle.norm_coe]) Y).trans
+      _ (hF m) _ (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) Y).trans
       (hb r (by exact_mod_cast hr) m Y)
   rw [iteratedFDeriv_tsum_apply hmode (fun r hr => hV r (by exact_mod_cast hr))
     hbound (by exact_mod_cast hq)]
@@ -1000,9 +1004,9 @@ theorem periodic_profileLift_continuous (f : ℝ → ℂ) (hf : Continuous f)
   exact continuous_quot_lift _ hf
 
 theorem unitProfileFourierCoeff_eq_lift_coeff (f : ℝ → ℂ) (hp : Function.Periodic f 1) (n : ℤ) :
-    unitProfileFourierCoeff f n = fourierCoeff hp.lift n := by
+    unitProfileFourierCoeff f n = AddCircle.fourierCoeff hp.lift n := by
   unfold unitProfileFourierCoeff
-  rw [fourierCoeffOn_eq_integral, fourierCoeff_eq_intervalIntegral _ _ 0]
+  rw [AddCircle.fourierCoeffOn_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0]
   simp only [sub_zero, div_one, one_smul, zero_add, Function.Periodic.lift_coe]
   apply intervalIntegral.integral_congr
   intro x _
@@ -1012,12 +1016,12 @@ theorem profileFourierSeries_reconstruct (f : ℝ → ℂ) (hf : Continuous f)
     (hp : Function.Periodic f 1) (hc : Summable (unitProfileFourierCoeff f)) :
     profileFourierSeries (unitProfileFourierCoeff f) = f := by
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨hp.lift, periodic_profileLift_continuous f hf hp⟩
-  have hcoeff : fourierCoeff F = unitProfileFourierCoeff f := by
+  have hcoeff : AddCircle.fourierCoeff F = unitProfileFourierCoeff f := by
     funext n
     exact (unitProfileFourierCoeff_eq_lift_coeff f hp n).symm
-  have hF : Summable (fourierCoeff F) := by rw [hcoeff]; exact hc
+  have hF : Summable (AddCircle.fourierCoeff F) := by rw [hcoeff]; exact hc
   funext x
-  have hs := (has_pointwise_sum_fourier_series_of_summable hF (x : AddCircle (1 : ℝ))).tsum_eq
+  have hs := (AddCircle.hasSum_fourier_series_apply_of_summable hF (x : AddCircle (1 : ℝ))).tsum_eq
   rw [hcoeff] at hs
   simpa only [profileFourierSeries, smul_eq_mul, mul_comm, F, Function.Periodic.lift_coe] using! hs
 

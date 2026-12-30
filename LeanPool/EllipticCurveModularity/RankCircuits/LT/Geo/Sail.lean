@@ -201,7 +201,7 @@ theorem fixed_whirl (x) : whirl σ δ x = δ ↔ ∃ t, p.inc i t = x := by
     exact ⟨⟨t,ht⟩,rfl⟩
   · rintro ⟨t,rfl⟩
     rw [show p.inc i t = GL2.map i t from rfl, s.baseGL]
-    exact s.comm' hδ ((p.mem.mp t.2).map _)
+    exact s.comm' hδ ((p.mem.mp t.property).map _)
 
 theorem stabilizer (x y) : whirl σ δ x = whirl σ δ y ↔ ∃ t, p.inc i t * x = y := by
   constructor

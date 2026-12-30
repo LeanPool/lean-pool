@@ -149,7 +149,7 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       MeasurableSet {u : Ico (0 : ℝ) 1 | sample u n = b} := by
     rw [hfiber n b]
     exact MeasurableSet.iUnion fun f =>
-      measurable_subtype_coe measurableSet_Ico
+      measurable_subtypeVal measurableSet_Ico
   have hcoord (n : ℕ) :
       Measurable (fun u : Ico (0 : ℝ) 1 => sample u n) := by
     exact measurable_to_countable' (fun b => hmeas_fiber n b)
@@ -168,7 +168,7 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       (Measure.comap ((↑) : Ico (0 : ℝ) 1 → ℝ) volume)
         {u | List.ofFn (fun i : Fin p.length => sample u i.val) = p} =
           ENNReal.ofReal (w p) := by
-    rw [comap_subtype_coe_apply measurableSet_Ico]
+    rw [comap_subtypeVal_apply measurableSet_Ico]
     have himage : ((↑) : Ico (0 : ℝ) 1 → ℝ) '' (((↑) : Ico (0 : ℝ) 1 → ℝ) ⁻¹' Ico (lo p) (lo p + w
       p)) = Ico (lo p) (lo p + w p) := by
       ext x

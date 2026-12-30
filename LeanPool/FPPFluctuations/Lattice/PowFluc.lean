@@ -72,10 +72,10 @@ theorem pow_fluctuations_of_atom_lt_half_of_inputs
       (∀ z : Vertex 1, z ≠ 0 →
         (∀ x : ℝ, 1 ≤ x →
           P {ω | C * x ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2)) <
-              |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-x))) ∧
+              |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-x))) ∧
         evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
           ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2))) ^ 2) ∧
-        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤
+        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤
           C * ‖point z‖ ^ ((1 : ℝ) / 2 - 1 / (4 * p - 2))) := by
   obtain ⟨p, c, α, _, hp, hc, _, _, _, htangent, hC1, _, _⟩ :=
     h_pow_shape_of_atom_lt_half F hexp hatom P hP μ hμ
@@ -104,7 +104,7 @@ theorem pow_fluctuations_of_atom_lt_half_of_inputs
   let b := (B * A) * R
   have hb : 0 < b := mul_pos (mul_pos hB hA) (Real.rpow_pos_of_pos (hn₀.trans_le hnlen) _)
   have htail (x : ℝ) (hx : 1 ≤ x) :
-      P {ω | b * x ^ 2 < |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤
+      P {ω | b * x ^ 2 < |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤
         ENNReal.ofReal (Real.exp (-x)) := by
     rw [htransport, norm_point_vtx_eq_mul_slopeCost μ n hn y]
     have hscale : envelopeB μ (1 / 10) 1 n t ≤ A * R :=

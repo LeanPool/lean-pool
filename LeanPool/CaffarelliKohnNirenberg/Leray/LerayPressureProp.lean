@@ -41,7 +41,7 @@ private theorem eventually_memLp_of_strongLp_limit
     hconv.eventually (Iio_mem_nhds ENNReal.zero_lt_top)
   filter_upwards [hfinite] with n hn
   have hdiff : MemLp (F n - f) 3 μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     simpa only [h3] using hn
   have hadd := hdiff.add hf
   apply (memLp_congr_ae (Filter.Eventually.of_forall fun z => ?_)).1 hadd
@@ -582,6 +582,25 @@ private theorem lerayPressureProp_glue_pressure
     exact (memLp_congr_ae hpEq).2 (hqTMem.mono_measure Measure.restrict_le_self)
   exact ⟨hpMem, hpEq⟩
 
+private theorem lerayPressureProp_transport_velocity
+    {μPar : Measure ParabolicPoint} {μ : Measure (Vec3 × ℝ)}
+    (hmp : MeasurePreserving parabolicHomeomorph.symm μ μPar)
+    (u : ParabolicPoint → Vec3) (F : ℕ → ParabolicPoint → Vec3)
+    (hu : MemLp u 3 μPar)
+    (hconv : Tendsto (fun n => eLpNorm (F n - u) (ENNReal.ofReal (3 : ℝ)) μPar)
+      atTop (nhds 0)) :
+    (∀ᶠ n in atTop, MemLp (F n ∘ parabolicHomeomorph.symm) 3 μ) ∧
+      Tendsto (fun n => eLpNorm (F n ∘ parabolicHomeomorph.symm -
+        u ∘ parabolicHomeomorph.symm) (ENNReal.ofReal (3 : ℝ)) μ) atTop (nhds 0) := by
+  have hmem := eventually_memLp_of_strongLp_limit u F hu hconv
+  constructor
+  · exact hmem.mono (fun _ hn => hn.comp_measurePreserving hmp)
+  · apply hconv.congr'
+    filter_upwards [hmem] with n hn
+    change eLpNorm (F n - u) _ μPar =
+      eLpNorm ((F n - u) ∘ parabolicHomeomorph.symm) _ μ
+    exact (eLpNorm_comp_measurePreserving (hn.sub hu).aestronglyMeasurable hmp).symm
+
 /-- The regularized pressure clause and the further-subsequence `L³`
 membership clause imply `prop:leray-pressure-limit` on every finite slab. -/
 theorem lerayPressureProp_of_regularised_pressure_data
@@ -726,48 +745,8 @@ theorem lerayPressureProp_of_regularised_pressure_data
   have hJconvPar : Tendsto (fun n => eLpNorm (Jpar n - u)
       (ENNReal.ofReal (3 : ℝ)) μPar) atTop (nhds 0) := by
     simpa [Jpar, Upar, μPar] using hJseqLthree T hT
-  have hUmemPar := eventually_memLp_of_strongLp_limit u Upar huParT hUconvPar
-  have hJmemPar := eventually_memLp_of_strongLp_limit u Jpar huParT hJconvPar
-  have hUmem : ∀ᶠ n : ℕ in atTop, MemLp (Uprod n) 3 μ := by
-    filter_upwards [hUmemPar] with n hn
-    change MemLp (Upar n ∘ parabolicHomeomorph.symm) 3 μ
-    exact hn.comp_measurePreserving hmp
-  have hJmem : ∀ᶠ n : ℕ in atTop, MemLp (Jprod n) 3 μ := by
-    filter_upwards [hJmemPar] with n hn
-    change MemLp (Jpar n ∘ parabolicHomeomorph.symm) 3 μ
-    exact hn.comp_measurePreserving hmp
-  have hUeq (n : ℕ) (hn : MemLp (Upar n) 3 μPar) :
-      eLpNorm (Uprod n - uST) (ENNReal.ofReal (3 : ℝ)) μ =
-        eLpNorm (Upar n - u) (ENNReal.ofReal (3 : ℝ)) μPar := by
-    have hdiff := hn.sub huParT
-    have h := eLpNorm_comp_measurePreserving
-      (p := ENNReal.ofReal (3 : ℝ)) hdiff.aestronglyMeasurable hmp
-    have heq : Uprod n - uST = (Upar n - u) ∘ parabolicHomeomorph.symm := by
-      funext z
-      rfl
-    rw [heq]
-    exact h
-  have hJeq (n : ℕ) (hn : MemLp (Jpar n) 3 μPar) :
-      eLpNorm (Jprod n - uST) (ENNReal.ofReal (3 : ℝ)) μ =
-        eLpNorm (Jpar n - u) (ENNReal.ofReal (3 : ℝ)) μPar := by
-    have hdiff := hn.sub huParT
-    have h := eLpNorm_comp_measurePreserving
-      (p := ENNReal.ofReal (3 : ℝ)) hdiff.aestronglyMeasurable hmp
-    have heq : Jprod n - uST = (Jpar n - u) ∘ parabolicHomeomorph.symm := by
-      funext z
-      rfl
-    rw [heq]
-    exact h
-  have hUconv : Tendsto (fun n => eLpNorm (Uprod n - uST)
-      (ENNReal.ofReal (3 : ℝ)) μ) atTop (nhds 0) := by
-    apply (hUseqLthree T hT).congr'
-    filter_upwards [hUmemPar] with n hn
-    simpa [Upar, μPar] using (hUeq n hn).symm
-  have hJconv : Tendsto (fun n => eLpNorm (Jprod n - uST)
-      (ENNReal.ofReal (3 : ℝ)) μ) atTop (nhds 0) := by
-    apply (hJseqLthree T hT).congr'
-    filter_upwards [hJmemPar] with n hn
-    simpa [Jpar, μPar] using (hJeq n hn).symm
+  obtain ⟨hUmem, hUconv⟩ := lerayPressureProp_transport_velocity hmp u Upar huParT hUconvPar
+  obtain ⟨hJmem, hJconv⟩ := lerayPressureProp_transport_velocity hmp u Jpar huParT hJconvPar
   obtain ⟨N, Umod, Jmod, hUmod, hJmod, hUconvMod, hJconvMod, hUtail, hJtail⟩ :=
     fill_two_finite_memLp_prefixes uST Uprod Jprod huProdT hUmem hJmem hUconv hJconv
   have hJconv3 : Tendsto (fun n => eLpNorm (Jmod n - uST) 3 μ) atTop (nhds 0) :=

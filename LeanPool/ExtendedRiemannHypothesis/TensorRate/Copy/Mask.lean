@@ -120,14 +120,14 @@ lemma badge [Finite X] [Infinite K] {u : Finset S} (hf : Tally L f r)
   let R := ({0} : Set K)ᶜ
   have : Infinite R := (Set.finite_singleton _).infinite_compl.to_subtype
   let e := Infinite.natEmbedding R
-  let z (i : Fin (2*r+1)) : K := (e i).1
+  let z (i : Fin (2*r+1)) : K := (e i).val
   let M := Matrix.vandermonde z
   have hM : M⁻¹ * M = 1 := M.nonsing_inv_mul (isUnit_iff_ne_zero.mpr <|
     Matrix.det_vandermonde_ne_zero_iff.mpr
       (Subtype.val_injective.comp (e.injective.comp Fin.val_injective)))
   let v (i : Fin (2*r+1)) (x : X) := M⁻¹ a i * (z i ^ (r + f x))
   have hp (i) : L.Pure (v i) := by
-    have hz : z i ≠ 0 := (e i).2
+    have hz : z i ≠ 0 := (e i).property
     simp only [v, zpow_add₀ hz]
     exact (L.pure_const _).mul ((L.pure_const _).mul (hf.1 _ _ hz))
   have cost := Fits.sum (fun i => pure_fits p (hp i)) hL

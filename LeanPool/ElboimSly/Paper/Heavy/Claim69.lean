@@ -125,11 +125,7 @@ theorem claim69 (hd : 5 ≤ d) (hn0 : 8 * d ≤ n₀) (ht1 : 1 < t₀) (ht4 : t�
   have hn4 : 4 ≤ n := hT.t4
   have hn1 : 1 ≤ n := by omega
   have hk16 : 16 ≤ k := hT.t1.2
-  obtain ⟨hfa, -, -⟩ : (heavyKappa d n ≤ heavyLevelPrime d t₀ n ∧
-      heavyLevelPrime d t₀ n ≤ heavyLevel d n - 2) ∧ (n₀ ≤ heavyLevelPrime d t₀ n ∧
-      heavyLevelPrime d t₀ n < heavyLevel d n ∧ heavyLevel d n + 1 < n) ∧
-      10 ≤ heavyLevelPrime d t₀ n := scales_facts_a hd hn0 ht1 ht4 hT
-  obtain ⟨-, ⟨-, -, hkn⟩, -⟩ := scales_facts_a hd hn0 ht1 ht4 hT
+  obtain ⟨hfa, ⟨-, -, hkn⟩, -⟩ := scales_facts_a hd hn0 ht1 ht4 hT
   obtain ⟨hjk0, hm0k⟩ := scales_facts_b hd ht1 ht4 hT
   obtain ⟨hc1, hc2, -, -⟩ := scales_facts_c (d := d) (n := n) ht1 ht4 hk16
   have htk2 : 2 < tk := by linarith
@@ -153,8 +149,7 @@ theorem claim69 (hd : 5 ≤ d) (hn0 : 8 * d ≤ n₀) (ht1 : 1 < t₀) (ht4 : t�
     have : k ≤ n := by omega
     exact_mod_cast this
   have hratio : (Dn : ℝ) / (tk - 1) ≤ 2 * (n : ℝ) ^ 6 := by
-    have hk4 : (k : ℝ) ^ 4 ≤ (n : ℝ) ^ 4 := by
-      apply pow_le_pow_left₀ (by positivity) hknR
+    have hk4 : (k : ℝ) ^ 4 ≤ (n : ℝ) ^ 4 := pow_le_pow_left₀ (by positivity) hknR 4
     have hkpos : (0 : ℝ) < (k : ℝ) ^ 4 := by
       have : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
       positivity

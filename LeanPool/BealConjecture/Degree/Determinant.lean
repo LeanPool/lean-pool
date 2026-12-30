@@ -269,7 +269,7 @@ private theorem inv_of_span {n Γ : Type} [Fintype n] [DecidableEq n] [Nonempty 
   have lb : exp (lcd v B / Fintype.card n) ≤ v (B j i) := by
     have hn : Fintype.card n ≠ 0 := Fintype.card_ne_zero
     apply le_of_pow_le_pow_left₀ hn (v.nonneg _)
-    rw [← exp_nat_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hn)]
+    rw [← exp_natCast_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hn)]
     exact hbm.det_le hv
   intro k l
   rw [exp_sub, le_div_iff₀' (exp_pos _)]

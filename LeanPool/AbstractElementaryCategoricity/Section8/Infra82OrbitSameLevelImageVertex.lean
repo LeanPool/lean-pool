@@ -75,7 +75,7 @@ theorem infra_82_orbit_same_level_image_vertex {K : AbstractElementaryClass.{u}}
   have hfin : Finite M.bIdx :=
     Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
   have hbIdx : #M.bIdx < M.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M.μ M.hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite M.μ M.hμ)
   have hγ : #γ < M.μ := hfrag.1
   have hbι : #(M.bIdx ⊕ ι) < M.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]

@@ -96,7 +96,7 @@ private theorem integrable_schwartz_smul_l2 (f : WholePlaneL2 F)
     Integrable (fun x : WholePlane ↦ g x • (f x : F)) volume :=
   memLp_one_iff_integrable.mp <|
     (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] F →L[ℂ] F).memLp_of_bilin
-      1 (g.memLp 2 volume) (Lp.memLp f)
+      1 (g.memLp 2 (by norm_num) volume) (Lp.memLp f)
 
 /-- Construct a whole-plane weak derivative with a unit-circle source from branchwise
 two-jump integration by parts on every coordinate slice.
@@ -529,14 +529,14 @@ density produced by differentiating the glued field in the `j`-th coordinate dir
 weight `y j` is the `j`-th component of the outward unit normal `n = y`. -/
 def unitCircleJumpDensity (uInterior uExterior : WholePlane → F) (j : Fin 2)
     (y : WholePlaneUnitCircle) : F :=
-  (y.1 j) • (uExterior y.1 - uInterior y.1)
+  (y.val j) • (uExterior y.val - uInterior y.val)
 
 /-- A point of the transverse unit circle is nonzero, so a branch singular only at the origin
 is continuous there. -/
-private theorem unitCircle_val_ne_zero' (y : WholePlaneUnitCircle) : y.1 ≠ 0 := by
+private theorem unitCircle_val_ne_zero' (y : WholePlaneUnitCircle) : y.val ≠ 0 := by
   intro hy
-  have hnorm : ‖y.1‖ = 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using y.2
+  have hnorm : ‖y.val‖ = 1 := by
+    simpa only [Metric.mem_sphere, dist_zero_right] using y.property
   rw [hy, norm_zero] at hnorm
   norm_num at hnorm
 
@@ -549,14 +549,14 @@ theorem unitCircleJumpDensity_continuous
     (hExterior : ∀ y : WholePlane, y ≠ 0 → ContinuousAt uExterior y) :
     Continuous (unitCircleJumpDensity uInterior uExterior j) := by
   unfold unitCircleJumpDensity
-  have hcoord : Continuous (fun y : WholePlaneUnitCircle ↦ y.1 j) := by
+  have hcoord : Continuous (fun y : WholePlaneUnitCircle ↦ y.val j) := by
     fun_prop
-  have hExt : Continuous (fun y : WholePlaneUnitCircle ↦ uExterior y.1) := by
+  have hExt : Continuous (fun y : WholePlaneUnitCircle ↦ uExterior y.val) := by
     rw [continuous_iff_continuousAt]
     intro y
-    exact (hExterior y.1 (unitCircle_val_ne_zero' y)).comp continuousAt_subtype_val
-  have hInt : Continuous (fun y : WholePlaneUnitCircle ↦ uInterior y.1) :=
-    hInterior.comp continuous_subtype_val
+    exact (hExterior y.val (unitCircle_val_ne_zero' y)).comp continuousAt_subtypeVal
+  have hInt : Continuous (fun y : WholePlaneUnitCircle ↦ uInterior y.val) :=
+    hInterior.comp continuous_subtypeVal
   exact hcoord.smul (hExt.sub hInt)
 
 omit [NormedSpace ℝ F] [NormedSpace ℂ F] [CompleteSpace F] [SMulCommClass ℝ ℂ F] in
@@ -644,14 +644,14 @@ theorem integral_unitDiskBoundaryTwoJumpValue_eq_unitCircleSurfaceValue
   symm
   calc
     unitCircleSurfaceValue (unitCircleJumpDensity uInterior uExterior j) phi =
-        ∫ y : WholePlaneUnitCircle, (y.1 j) • J y.1 ∂wholePlaneUnitCircleMeasure := by
+        ∫ y : WholePlaneUnitCircle, (y.val j) • J y.val ∂wholePlaneUnitCircleMeasure := by
       unfold unitCircleSurfaceValue
       apply integral_congr_ae
       filter_upwards [] with y
-      have hynorm : ‖y.1‖ = 1 := by
-        simpa only [Metric.mem_sphere, dist_zero_right] using y.2
-      rw [hJcircle y.1 hynorm]
-      exact (smul_comm (y.1 j) (phi y.1) (uExterior y.1 - uInterior y.1)).symm
+      have hynorm : ‖y.val‖ = 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using y.property
+      rw [hJcircle y.val hynorm]
+      exact (smul_comm (y.val j) (phi y.val) (uExterior y.val - uInterior y.val)).symm
     _ = ∫ x : ℝ in Ioo (-1 : ℝ) 1,
           (J (wholePlaneUnitCircleUpperPoint j x) -
             J (wholePlaneUnitCircleLowerPoint j x)) := hchart

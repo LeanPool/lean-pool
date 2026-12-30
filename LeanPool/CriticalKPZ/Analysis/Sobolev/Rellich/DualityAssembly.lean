@@ -111,7 +111,7 @@ theorem sobolevDualityBound_of_memLp {d : ℕ} (s : ℝ) {f g : Space d → ℝ}
     (lintegral_fourier_pairing_le s hf1 hg1)
   rw [ENNReal.ofReal_pow (abs_nonneg _)]
   calc _ ≤ ((sobolevNormSq d s f) ^ ((1 : ℝ) / 2)
-        * (sobolevNormSq d (-s) g) ^ ((1 : ℝ) / 2)) ^ 2 := pow_le_pow_left' h1 2
+        * (sobolevNormSq d (-s) g) ^ ((1 : ℝ) / 2)) ^ 2 := pow_le_pow_left h1 2
     _ = _ := by
         rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast
           (sobolevNormSq d (-s) g ^ ((1 : ℝ) / 2)), ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]

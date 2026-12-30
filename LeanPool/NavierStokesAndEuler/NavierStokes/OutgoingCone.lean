@@ -9,6 +9,7 @@ module
 public import LeanPool.NavierStokesAndEuler.NavierStokes.TailCone
 public import LeanPool.NavierStokesAndEuler.NavierStokes.OutgoingProfile
 import LeanPool.NavierStokesAndEuler.NavierStokes.UniformCone
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # One clean outgoing cone on one reset witness

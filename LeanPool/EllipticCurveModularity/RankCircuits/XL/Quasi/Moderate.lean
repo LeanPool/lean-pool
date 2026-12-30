@@ -58,7 +58,7 @@ private lemma term (s : PowerSeries ℂ) (d : ℕ) (z : ℍ) (Y : ℝ)
     ‖coeff n s * qp 1 z ^ n‖ ≤
       ((d+2).factorial * Real.exp 2 * Y^(d+2)) * (1/((n:ℝ)+2)^2) := by
   rw [norm_mul,norm_pow,Periodic.norm_qParam,div_one,neg_mul,neg_mul,
-    ← Real.exp_nat_mul,mul_neg,Real.exp_neg]
+    ← Real.exp_natCast_mul,mul_neg,Real.exp_neg]
   let t := n * (2 * π * z.im)
   have zpos := z.im_pos
   rw [← div_eq_mul_inv,mul_one_div]

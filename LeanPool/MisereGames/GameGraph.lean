@@ -102,7 +102,7 @@ variable {G : Type (u + 1)} [Form G]
 Turns a state of a `GameGraph` into a `Form`.
 -/
 def toForm (a : α) : G :=
-  g.moveRecOn a fun x IH ↦ !{fun p ↦ .range fun b : g.moves p x ↦ IH p b b.2}
+  g.moveRecOn a fun x IH ↦ !{fun p ↦ .range fun b : g.moves p x ↦ IH p b b.property}
 
 theorem toForm_def' (a : α) :
     g.toForm a = (!{fun p ↦ g.toForm '' g.moves p a} : G) := by
@@ -110,7 +110,10 @@ theorem toForm_def' (a : α) :
 
 theorem toForm_def (a : α) :
     g.toForm a = (!{g.toForm '' g.moves .left a | g.toForm '' g.moves .right a} : G):= by
-  rw [toForm_def', ofSets_eq_ofSets_cases]
+  rw [toForm_def']
+  apply (ofSets_inj').2
+  funext p
+  cases p <;> rfl
 
 @[simp]
 theorem moves_toForm (p : Player) (a : α) :

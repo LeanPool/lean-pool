@@ -26,15 +26,15 @@ open MeasureTheory Set Filter
 open scoped InnerProductSpace
 
 theorem spatialFourier_norm_le_support_integral (f : SpatialTestFunction)
-    (S : Set (EuclideanSpace ℝ (Fin 3))) (hf : Function.support f.1 ⊆ S)
+    (S : Set (EuclideanSpace ℝ (Fin 3))) (hf : Function.support f.val ⊆ S)
     (p : EuclideanSpace ℝ (Fin 3)) :
     ‖spatialFourier f p‖ ≤ ∫ x in S, ‖spatialSchwartz f x‖ := by
-  have hout (x : EuclideanSpace ℝ (Fin 3)) (hx : x ∉ S) : f.1 x = 0 := by
+  have hout (x : EuclideanSpace ℝ (Fin 3)) (hx : x ∉ S) : f.val x = 0 := by
     by_contra h
     exact hx (hf h)
   have heq := setIntegral_eq_integral_of_forall_compl_eq_zero
     (s := S) (μ := volume)
-    (f := fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ))
+    (f := fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ))
     (fun x hx => by simp [hout x hx])
   rw [spatialFourier, ← heq]
   apply (norm_integral_le_integral_norm _).trans_eq
@@ -45,21 +45,21 @@ theorem spatialFourier_norm_le_support_integral (f : SpatialTestFunction)
 /-- Cauchy-Schwarz on the actual finite support set. -/
 theorem spatialFourier_norm_sq_le_support_volume (f : SpatialTestFunction)
     (S : Set (EuclideanSpace ℝ (Fin 3))) (hS : volume S < ⊤)
-    (hf : Function.support f.1 ⊆ S) (p : EuclideanSpace ℝ (Fin 3)) :
-    ‖spatialFourier f p‖ ^ 2 ≤ (volume S).toReal * ∫ x, (f.1 x) ^ 2 := by
+    (hf : Function.support f.val ⊆ S) (p : EuclideanSpace ℝ (Fin 3)) :
+    ‖spatialFourier f p‖ ^ 2 ≤ (volume S).toReal * ∫ x, (f.val x) ^ 2 := by
   let : IsFiniteMeasure (volume.restrict S) := ⟨by simpa using hS⟩
   have hf2 : MemLp (spatialSchwartz f) (ENNReal.ofReal 2) (volume.restrict S) := by
-    simpa using ((spatialSchwartz f).memLp 2).restrict S
+    simpa using ((spatialSchwartz f).memLp 2 two_ne_zero).restrict S
   have h12 : MemLp (fun _ : EuclideanSpace ℝ (Fin 3) => (1 : ℂ))
       (ENNReal.ofReal 2) (volume.restrict S) := memLp_const 1
   have hcs := integral_mul_norm_le_Lp_mul_Lq Real.HolderConjugate.two_two hf2 h12
-  have hout (x : EuclideanSpace ℝ (Fin 3)) (hx : x ∉ S) : f.1 x = 0 := by
+  have hout (x : EuclideanSpace ℝ (Fin 3)) (hx : x ∉ S) : f.val x = 0 := by
     by_contra h
     exact hx (hf h)
-  have hsquare : (∫ x in S, (f.1 x) ^ 2) = ∫ x, (f.1 x) ^ 2 :=
+  have hsquare : (∫ x in S, (f.val x) ^ 2) = ∫ x, (f.val x) ^ 2 :=
     setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx => by simp [hout x hx])
   have hcs' : (∫ x in S, ‖spatialSchwartz f x‖) ≤
-      Real.sqrt (∫ x, (f.1 x) ^ 2) * Real.sqrt (volume S).toReal := by
+      Real.sqrt (∫ x, (f.val x) ^ 2) * Real.sqrt (volume S).toReal := by
     simpa only [norm_one, mul_one, Real.rpow_two, Real.one_rpow, one_pow, integral_const,
       smul_eq_mul, mul_one, measureReal_def, Measure.restrict_apply_univ,
       spatialSchwartz_apply, Complex.norm_real, Real.norm_eq_abs, sq_abs,
@@ -73,10 +73,10 @@ theorem spatialFourier_norm_sq_le_support_volume (f : SpatialTestFunction)
 /-- Integrating a uniform actual Fourier bound over the unit frequency ball. -/
 theorem spatialFourier_low_frequency_le_support_volume (f : SpatialTestFunction)
     (S : Set (EuclideanSpace ℝ (Fin 3))) (hS : volume S < ⊤)
-    (hf : Function.support f.1 ⊆ S) :
+    (hf : Function.support f.val ⊆ S) :
     (∫ p in Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1, ‖spatialFourier f p‖ ^ 2) ≤
-      ((4 * Real.pi / 3) * (volume S).toReal) * ∫ x, (f.1 x) ^ 2 := by
-  let C := (volume S).toReal * ∫ x, (f.1 x) ^ 2
+      ((4 * Real.pi / 3) * (volume S).toReal) * ∫ x, (f.val x) ^ 2 := by
+  let C := (volume S).toReal * ∫ x, (f.val x) ^ 2
   let B := Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1
   let : IsFiniteMeasure (volume.restrict B) := ⟨by
     simpa only [Measure.restrict_apply_univ] using (measure_ball_lt_top (μ := volume) (x :=

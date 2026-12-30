@@ -156,7 +156,7 @@ theorem lintegral_pointCount_pow_ne_top (p : ℕ) : ∫⁻ ω, pointCount T τ �
           (ae_restrict_mem (μ := volume) (measurableSet_Ioc (a := (0 : ℝ)) (b := τ)))] with q hq
         have : (lam ((ENNReal.ofReal q.1, ω), q.2) : ℝ≥0∞) ≤ C :=
           ENNReal.coe_le_coe.2 (hC _)
-        refine mul_le_mul' (pow_le_pow_left' (add_le_add_right (tsum_le_tsum fun n => ?_) _)
+        refine mul_le_mul' (pow_le_pow_left (add_le_add_right (tsum_le_tsum fun n => ?_) _)
           _) this
         split_ifs with h1 h2
         · rfl

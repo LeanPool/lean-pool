@@ -107,15 +107,15 @@ theorem exists_plane_projection_equation {K τ : Type*} [Field K] [Finite τ]
     (d : ℕ) (hdegree : HasFilteredCurveDegree I d)
     (j : Fin 2) (hj : Transcendental K ((Ideal.Quotient.mk I) (a j))) :
     ∃ f : MvPolynomial (Fin 2) K, Irreducible f ∧
-      RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f} := by
+      RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f} := by
   classical
   let := Fintype.ofFinite τ
   let ψ := projectionCoordinateMap I a
-  have hker : RingHom.ker ψ ≠ ⊥ := by
+  have hker : RingHom.ker ψ.toRingHom ≠ ⊥ := by
     intro he
     exact plane_projection_not_injective I a ha d hdegree
       ((RingHom.injective_iff_ker_eq_bot ψ.toRingHom).mpr he)
-  have hprime : (RingHom.ker ψ).IsPrime := RingHom.ker_isPrime ψ.toRingHom
+  have hprime : (RingHom.ker ψ.toRingHom).IsPrime := RingHom.ker_isPrime ψ.toRingHom
   obtain ⟨f, hfmem, hf⟩ := hprime.exists_mem_prime_of_ne_bot hker
   refine ⟨f, hf.irreducible, ?_⟩
   ext g

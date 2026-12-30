@@ -61,7 +61,7 @@ theorem allWalk_measure_pair
         ∀ v : ℝ, 1 ≤ v →
           let q := scaleR μ m t
           P {ω | C * v ^ 2 * (3 + Real.sqrt (|regTransverse t x y| / q ^ 2)) * q <
-            |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤
+            |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤
             ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨C, hC, htail⟩ :=
     h_measure_pair_tail_of_abs_le F hU P hP μ hμ (5 / 4) (by norm_num) K hK
@@ -111,8 +111,8 @@ theorem allWalk_measure_pair
   refine (measure_mono ?_).trans htail'
   intro ω hω
   change C * v ^ 2 * (3 + Real.sqrt (|regTransverse t x y| / scaleR μ m t ^ 2)) *
-    scaleR μ m t < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| at hω
-  change _ < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|
+    scaleR μ m t < |(passageTime ω x y : ℝ) - μ.val (point y - point x)| at hω
+  change _ < |(passageTime ω x y : ℝ) - μ.val (point y - point x)|
   refine lt_of_le_of_lt ?_ hω
   calc
     _ ≤ C * scaleR μ m t * v ^ 2 * (3 + Real.sqrt (|regTransverse t x y| / scaleR μ m t ^ 2)) :=

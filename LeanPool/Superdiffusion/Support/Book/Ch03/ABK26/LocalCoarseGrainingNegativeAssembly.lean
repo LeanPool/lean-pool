@@ -108,7 +108,7 @@ private theorem localFluxDefectNegativeBesovESeminorm_rpow_eq_tsum
       (localFluxDefectL2Field a hRQ sigma0 u)) ^ p.exponent.toReal =
       ∑' j : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+          (s.val * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) (fun S =>
             (ENNReal.ofReal ‖cubeAverageVec S
               (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
@@ -131,28 +131,28 @@ private theorem descendantsAtScaleENNAverage_negativeDepth_tsum_eq
     (F : TriadicCube d → ℝ≥0∞) :
     descendantsAtScaleENNAverage Q n (fun R => ∑' j : ℕ,
       ENNReal.ofReal (Real.rpow 3
-        (s.1 * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+        (s.val * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
         descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F) =
       ∑' j : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) F := by
   rw [descendantsAtScaleENNAverage_tsum_eq_tsum_descendantsAtScaleENNAverage]
   apply tsum_congr
   intro j
   have hweight : ∀ R ∈ descendantsAtScale Q n,
       ENNReal.ofReal (Real.rpow 3
-        (s.1 * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) =
+        (s.val * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) =
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) := by
+          (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) := by
     intro R hR
     rw [descendant_scale_eq_of_mem_descendantsAtScale hR]
   let c : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3
-    (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)))
+    (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)))
   calc
     descendantsAtScaleENNAverage Q n (fun R =>
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+          (s.val * p.exponent.toReal * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F) =
         descendantsAtScaleENNAverage Q n (fun R =>
           c * descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F) := by
@@ -167,7 +167,7 @@ private theorem descendantsAtScaleENNAverage_negativeDepth_tsum_eq
           descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F) :=
       descendantsAtScaleENNAverage_mul_left Q n c _
     _ = ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
+          (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) F := by
       rw [descendantsAtScaleENNAverage_nested_eq Q n hn j F]
 
@@ -182,7 +182,7 @@ theorem localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale
         p.exponent.toReal =
       ∑' j : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (-(s.1 * p.exponent.toReal * (j : ℝ)))) *
+          (-(s.val * p.exponent.toReal * (j : ℝ)))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
             (ENNReal.ofReal ‖cubeAverageVec R
               (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
@@ -194,7 +194,7 @@ theorem localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale
       (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
         (u.grad x))‖) ^ alpha
   have halpha : 0 < alpha := finiteLpExponent_toReal_pos p
-  have hbase : 0 ≤ Real.rpow 3 (-s.1 * (n : ℝ)) :=
+  have hbase : 0 ≤ Real.rpow 3 (-s.val * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   unfold localFluxDefectNegativeBesovLpAverage
   rw [ENNReal.mul_rpow_of_nonneg _ _ halpha.le]
@@ -202,20 +202,20 @@ theorem localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale
   rw [halpha_inv]
   rw [ENNReal.rpow_inv_rpow halpha.ne']
   rw [ENNReal.ofReal_rpow_of_nonneg hbase halpha.le]
-  have hbase_pow : Real.rpow 3 (-s.1 * (n : ℝ)) ^ alpha =
-      Real.rpow 3 ((-s.1 * (n : ℝ)) * alpha) :=
+  have hbase_pow : Real.rpow 3 (-s.val * (n : ℝ)) ^ alpha =
+      Real.rpow 3 ((-s.val * (n : ℝ)) * alpha) :=
     (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
   rw [hbase_pow]
   have hinner :
       ((descendantsAtScale Q n).card : ℝ≥0∞)⁻¹ *
         (descendantsAtScale Q n).attach.sum (fun R =>
-          (cubeEuclideanNegativeBesovESeminorm R.1 s p
+          (cubeEuclideanNegativeBesovESeminorm R.val s p
             (localFluxDefectL2Field a
-              (openCubeSet_subset_of_mem_descendantsAtScale hn R.2)
+              (openCubeSet_subset_of_mem_descendantsAtScale hn R.property)
               sigma0 u)) ^ alpha) =
         descendantsAtScaleENNAverage Q n (fun R => ∑' j : ℕ,
           ENNReal.ofReal (Real.rpow 3
-            (s.1 * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+            (s.val * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
             descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F) := by
     unfold descendantsAtScaleENNAverage
     let D : Finset (TriadicCube d) := descendantsAtScale Q n
@@ -226,35 +226,35 @@ theorem localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale
             sigma0 u)) ^ alpha =
           ∑' j : ℕ,
             ENNReal.ofReal (Real.rpow 3
-              (s.1 * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+              (s.val * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
               descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F := by
       simpa only [F, alpha] using
         (localFluxDefectNegativeBesovESeminorm_rpow_eq_tsum a sigma0
           (openCubeSet_subset_of_mem_descendantsAtScale hn hR) u s p)
     have hsum :
         (∑ R ∈ D.attach,
-          (cubeEuclideanNegativeBesovESeminorm R.1 s p
+          (cubeEuclideanNegativeBesovESeminorm R.val s p
             (localFluxDefectL2Field a
-              (openCubeSet_subset_of_mem_descendantsAtScale hn R.2)
+              (openCubeSet_subset_of_mem_descendantsAtScale hn R.property)
               sigma0 u)) ^ alpha) =
           ∑ R ∈ D, ∑' j : ℕ,
             ENNReal.ofReal (Real.rpow 3
-              (s.1 * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+              (s.val * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
               descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F := by
       let f : TriadicCube d → ℝ≥0∞ := fun R => ∑' j : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
+          (s.val * alpha * ((R.scale - (j : ℤ) : ℤ) : ℝ))) *
           descendantsAtScaleENNAverage R (R.scale - (j : ℤ)) F
       calc
         (∑ R ∈ D.attach,
-            (cubeEuclideanNegativeBesovESeminorm R.1 s p
+            (cubeEuclideanNegativeBesovESeminorm R.val s p
               (localFluxDefectL2Field a
-                (openCubeSet_subset_of_mem_descendantsAtScale hn R.2)
+                (openCubeSet_subset_of_mem_descendantsAtScale hn R.property)
                 sigma0 u)) ^ alpha) =
-            ∑ R ∈ D.attach, f R.1 := by
+            ∑ R ∈ D.attach, f R.val := by
           apply Finset.sum_congr rfl
           intro R hR
-          simpa only [f] using hterm R.1 R.2
+          simpa only [f] using hterm R.val R.property
         _ = ∑ R ∈ D, f R := Finset.sum_attach D f
         _ = _ := by rfl
     simpa only [D] using! congrArg
@@ -266,24 +266,24 @@ theorem localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale
   rw [← mul_assoc]
   congr 1
   calc
-    ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ) * alpha)) *
+    ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ) * alpha)) *
         ENNReal.ofReal (Real.rpow 3
-          (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) =
-        ENNReal.ofReal (Real.rpow 3 (-s.1 * (n : ℝ) * alpha) *
+          (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) =
+        ENNReal.ofReal (Real.rpow 3 (-s.val * (n : ℝ) * alpha) *
           Real.rpow 3
-            (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) :=
+            (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ))) :=
       (ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 3) _)).symm
     _ = ENNReal.ofReal (Real.rpow 3
-          (-(s.1 * p.exponent.toReal * (j : ℝ)))) := by
+          (-(s.val * p.exponent.toReal * (j : ℝ)))) := by
       congr 1
       calc
-        Real.rpow 3 (-s.1 * (n : ℝ) * alpha) *
+        Real.rpow 3 (-s.val * (n : ℝ) * alpha) *
             Real.rpow 3
-              (s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)) =
-            Real.rpow 3 (-s.1 * (n : ℝ) * alpha +
-              s.1 * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)) :=
+              (s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)) =
+            Real.rpow 3 (-s.val * (n : ℝ) * alpha +
+              s.val * p.exponent.toReal * ((n - (j : ℤ) : ℤ) : ℝ)) :=
               (Real.rpow_add (by norm_num : (0 : ℝ) < 3) _ _).symm
-        _ = Real.rpow 3 (-(s.1 * p.exponent.toReal * (j : ℝ))) := by
+        _ = Real.rpow 3 (-(s.val * p.exponent.toReal * (j : ℝ))) := by
           congr 1
           dsimp [alpha]
           push_cast

@@ -145,52 +145,52 @@ theorem compactFlowGluing
           Ψ t x = φ (c i) (t - τ i) (F i x))) := by
   classical
   obtain ⟨S, hS⟩ := (isCompact_Icc.image_of_continuousOn hγ).elim_finite_subcover
-    (fun z : Ω ↦ U z.1) (fun z ↦ (hlocal z.1 z.2).2.1) (by
+    (fun z : Ω ↦ U z.val) (fun z ↦ (hlocal z.val z.property).2.1) (by
       rintro z ⟨t, ht, rfl⟩
       exact mem_iUnion.mpr ⟨⟨γ t, hγΩ ht⟩, (hlocal _ (hγΩ ht)).2.2.1⟩)
-  have hradius : ∀ T : Finset Ω, ∃ r : ℝ, 0 < r ∧ ∀ z ∈ T, r < h z.1 := by
+  have hradius : ∀ T : Finset Ω, ∃ r : ℝ, 0 < r ∧ ∀ z ∈ T, r < h z.val := by
     intro T
     induction T using Finset.induction_on with
     | empty => exact ⟨1, by norm_num, by simp⟩
     | @insert z T hz ih =>
       obtain ⟨r, hr, hrT⟩ := ih
-      refine ⟨min r (h z.1 / 2), lt_min hr (half_pos (hlocal z.1 z.2).1), ?_⟩
+      refine ⟨min r (h z.val / 2), lt_min hr (half_pos (hlocal z.val z.property).1), ?_⟩
       intro w hw
       rcases Finset.mem_insert.mp hw with heq | hw
       · subst w
-        exact (min_le_right _ _).trans_lt (half_lt_self (hlocal z.1 z.2).1)
+        exact (min_le_right _ _).trans_lt (half_lt_self (hlocal z.val z.property).1)
       · exact (min_le_left _ _).trans_lt (hrT w hw)
   obtain ⟨ε, hε, hεS⟩ := hradius S
   obtain ⟨N, τ, m, hτ, hτa, hτb, hτm, hτmem, hgap⟩ :=
     finiteIntervalMesh a b t₀ ε hab ht₀ hε
-  have hcover (i : Fin (N + 1)) : ∃ c : Ω, c ∈ S ∧ γ (τ i) ∈ U c.1 := by
+  have hcover (i : Fin (N + 1)) : ∃ c : Ω, c ∈ S ∧ γ (τ i) ∈ U c.val := by
     obtain ⟨c, hc⟩ := mem_iUnion.mp (hS (mem_image_of_mem γ (hτmem i)))
     obtain ⟨hcS, hcU⟩ := mem_iUnion.mp hc
     exact ⟨c, hcS, hcU⟩
   choose c hcS hcU using hcover
-  have hsmall (i : Fin (N + 1)) : Ioo (-ε) ε ⊆ Ioo (-h (c i).1) (h (c i).1) := by
+  have hsmall (i : Fin (N + 1)) : Ioo (-ε) ε ⊆ Ioo (-h (c i).val) (h (c i).val) := by
     intro t ht
     have := hεS (c i) (hcS i)
     exact ⟨by linarith [ht.1], ht.2.trans this⟩
   have hloc (i : Fin (N + 1)) :
-      IsOpen (U (c i).1) ∧ γ (τ i) ∈ U (c i).1 ∧ U (c i).1 ⊆ Ω ∧
-      ContDiffOn ℝ k (fun p : ℝ × E ↦ φ (c i).1 p.1 p.2)
-        (Ioo (-ε) ε ×ˢ U (c i).1) ∧
-      (∀ x ∈ U (c i).1, φ (c i).1 0 x = x) ∧
-      (∀ t ∈ Ioo (-ε) ε, ∀ x ∈ U (c i).1, φ (c i).1 t x ∈ Ω) ∧
-      (∀ t ∈ Ioo (-ε) ε, ∀ x ∈ U (c i).1,
-        HasDerivAt (fun s ↦ φ (c i).1 s x) (X (φ (c i).1 t x)) t) := by
-    obtain ⟨_, ho, _, hsub, hc, hi, hm, hd⟩ := hlocal (c i).1 (c i).2
+      IsOpen (U (c i).val) ∧ γ (τ i) ∈ U (c i).val ∧ U (c i).val ⊆ Ω ∧
+      ContDiffOn ℝ k (fun p : ℝ × E ↦ φ (c i).val p.1 p.2)
+        (Ioo (-ε) ε ×ˢ U (c i).val) ∧
+      (∀ x ∈ U (c i).val, φ (c i).val 0 x = x) ∧
+      (∀ t ∈ Ioo (-ε) ε, ∀ x ∈ U (c i).val, φ (c i).val t x ∈ Ω) ∧
+      (∀ t ∈ Ioo (-ε) ε, ∀ x ∈ U (c i).val,
+        HasDerivAt (fun s ↦ φ (c i).val s x) (X (φ (c i).val t x)) t) := by
+    obtain ⟨_, ho, _, hsub, hc, hi, hm, hd⟩ := hlocal (c i).val (c i).property
     exact ⟨ho, hcU i, hsub, hc.mono (prod_mono (hsmall i) Subset.rfl), hi,
       fun t ht ↦ hm t (hsmall i ht), fun t ht ↦ hd t (hsmall i ht)⟩
   -- Compare a selected local solution with the reference on any legal closed segment.
   have hsegment (i : Fin (N + 1)) (v w : ℝ) (hv : a ≤ v) (hw : w ≤ b)
       (hcenter : τ i ∈ Icc v w)
       (htimes : ∀ t ∈ Icc v w, t - τ i ∈ Ioo (-ε) ε) :
-      EqOn (fun t ↦ φ (c i).1 (t - τ i) (γ (τ i))) γ (Icc v w) := by
+      EqOn (fun t ↦ φ (c i).val (t - τ i) (γ (τ i))) γ (Icc v w) := by
     have hder (t) (ht : t ∈ Icc v w) :
-        HasDerivAt (fun s ↦ φ (c i).1 (s - τ i) (γ (τ i)))
-          (X (φ (c i).1 (t - τ i) (γ (τ i)))) t := by
+        HasDerivAt (fun s ↦ φ (c i).val (s - τ i) (γ (τ i)))
+          (X (φ (c i).val (t - τ i) (γ (τ i)))) t := by
       simpa only [Function.comp_def, one_smul] using!
         ((hloc i).2.2.2.2.2.2 _ (htimes t ht) _ (hcU i)).scomp t
           ((hasDerivAt_id t).sub_const (τ i))
@@ -206,14 +206,14 @@ theorem compactFlowGluing
     · rw [interior_Icc] at ht
       exact ⟨hv.trans_lt ht.1, ht.2.trans_le hw⟩
   have hforward (i : Fin N) :
-      φ (c i.castSucc).1 (τ i.succ - τ i.castSucc) (γ (τ i.castSucc)) = γ (τ i.succ) := by
+      φ (c i.castSucc).val (τ i.succ - τ i.castSucc) (γ (τ i.castSucc)) = γ (τ i.succ) := by
     have hij := hτ (Fin.castSucc_lt_succ (i := i))
     apply hsegment i.castSucc (τ i.castSucc) (τ i.succ)
       (hτmem _).1 (hτmem _).2 ⟨le_rfl, hij.le⟩ _ ⟨hij.le, le_rfl⟩
     intro t ht
     exact ⟨by linarith [ht.1], by linarith [ht.2, hgap i]⟩
   have hbackward (i : Fin N) :
-      φ (c i.succ).1 (τ i.castSucc - τ i.succ) (γ (τ i.succ)) = γ (τ i.castSucc) := by
+      φ (c i.succ).val (τ i.castSucc - τ i.succ) (γ (τ i.succ)) = γ (τ i.castSucc) := by
     have hij := hτ (Fin.castSucc_lt_succ (i := i))
     apply hsegment i.succ (τ i.castSucc) (τ i.succ)
       (hτmem _).1 (hτmem _).2 ⟨hij.le, le_rfl⟩ _ ⟨le_rfl, hij.le⟩
@@ -222,7 +222,7 @@ theorem compactFlowGluing
   obtain ⟨W, F, Ψ, hW, hbase, hWU, hF, hFm, hFforward, hFbackward,
       hunion, hΨ, hinit, hmaps, hode, hstrips⟩ :=
     finiteLocalFlowChain Ω X hΩ hX k hk N τ m hτ ε hε hgap
-      (fun i ↦ U (c i).1) (fun i ↦ γ (τ i)) (fun i ↦ φ (c i).1)
+      (fun i ↦ U (c i).val) (fun i ↦ γ (τ i)) (fun i ↦ φ (c i).val)
       hloc hforward hbackward
   rw [hτa, hτb] at hunion hΨ hmaps hode
   rw [hτm] at hbase hF hinit
@@ -281,8 +281,8 @@ theorem compactFlowGluing
     intro y hy t ht
     exact (hDT (show (y, t) ∈ D ×ˢ T from ⟨hVD hy.1,
       mem_of_mem_nhds (mem_nhdsSet_iff_forall.mp hT t ht)⟩)).2
-  · exact ⟨N, τ, m, fun i ↦ (c i).1, F, hτ, hτa, hτb, hτm, hgap,
-      fun i ↦ ⟨(c i).2, hεS (c i) (hcS i), hcU i⟩,
+  · exact ⟨N, τ, m, fun i ↦ (c i).val, F, hτ, hτa, hτb, hτm, hgap,
+      fun i ↦ ⟨(c i).property, hεS (c i) (hcS i), hcU i⟩,
       hF, hFm, hFforward, hFbackward, hunion, hstrips⟩
 
 end Hilbert16

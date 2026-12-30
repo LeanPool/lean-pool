@@ -150,7 +150,7 @@ theorem classification : ClassificationStatement.{u} := by
   obtain ⟨hcpt, ht2, hman⟩ := id hS
   obtain ⟨V, E, 𝓕, hd⟩ := exists_surface_dissection hS
   have hne : 𝓕.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     obtain ⟨x⟩ : Nonempty S := inferInstance
     have := hd.cover

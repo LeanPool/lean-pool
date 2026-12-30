@@ -189,13 +189,13 @@ variable {m : ℕ}
 `k = |L|` (so that it fits the index type a caller already has). -/
 def shE (L : List ℕ) (k : ℕ) (hk : L.length = k) (hL : ∀ v ∈ L, v < m) (hnd : L.Nodup) :
     Fin k ↪ Fin m :=
-  ⟨fun j => ⟨L[j.val]'(hk ▸ j.2), hL _ (List.getElem_mem _)⟩, fun i j h => by
+  ⟨fun j => ⟨L[j.val]'(hk ▸ j.isLt), hL _ (List.getElem_mem _)⟩, fun i j h => by
     have := congrArg Fin.val h
     simp only at this
     exact Fin.ext ((List.Nodup.getElem_inj_iff hnd).1 this)⟩
 
 theorem shE_val (L : List ℕ) (k : ℕ) (hk : L.length = k) (hL : ∀ v ∈ L, v < m)
-    (hnd : L.Nodup) (j : Fin k) : (shE L k hk hL hnd j).val = L[j.val]'(hk ▸ j.2) := rfl
+    (hnd : L.Nodup) (j : Fin k) : (shE L k hk hL hnd j).val = L[j.val]'(hk ▸ j.isLt) := rfl
 
 /-- The range of the numbering is `L`. -/
 theorem mem_iff_shE (L : List ℕ) (k : ℕ) (hk : L.length = k) (hL : ∀ v ∈ L, v < m)
@@ -262,8 +262,8 @@ theorem basePos_winE {w : WinData} (hw : w.Valid N) (hwb : ∀ i ∈ w.1, n ≤ 
   apply Fin.ext
   rw [WinData.reindex_val]
   simp only [basePos, winE_val]
-  have := hwb _ (List.getElem_mem (l := w.1) (n := j.val) j.2)
-  rw [List.getD_eq_getElem _ _ j.2]
+  have := hwb _ (List.getElem_mem (l := w.1) (n := j.val) j.isLt)
+  rw [List.getD_eq_getElem _ _ j.isLt]
   omega
 
 /-- **The bridge**: on a window of base positions, the base action of `G` carries the window's
@@ -283,7 +283,7 @@ theorem baseHom_winE {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseSe
 
 /-- Two groups' base actions agree on a common element. -/
 theorem baseHom_congr {G H : Subgroup (Perm (Fin N))} (hG : IsInvariant G (baseSet n N))
-    (hH : IsInvariant H (baseSet n N)) (g : ↥G) (h : ↥H) (he : g.1 = h.1) :
+    (hH : IsInvariant H (baseSet n N)) (g : ↥G) (h : ↥H) (he : g.val = h.val) :
     baseHom G n hG g = baseHom H n hH h := by
   ext j
   simp only [baseHom, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, he]
@@ -322,7 +322,7 @@ theorem restrictHom_baseWin_val {n' : ℕ} {H : Subgroup (Perm (Fin N))}
     (hinv' : IsInvariant H (baseSet n' N)) (hW : IsInvariant H ((baseWinD N n').denote N))
     (g : ↥H) (j : Fin (baseWinD N n').1.length) :
     ((restrictHom hW (WinData.reindex (baseWinD_valid N n')) g j : Fin _) : ℕ) =
-      (baseHom H n' hinv' g ⟨j.val, j.2.trans_eq (baseWinD_length N n')⟩
+      (baseHom H n' hinv' g ⟨j.val, j.isLt.trans_eq (baseWinD_length N n')⟩
         : ℕ) := by
   have hwb := baseWinD_ge (N := N) (n := n') (b := n') le_rfl
   have h := baseHom_winE hinv' (baseWinD_valid N n') hwb hW g j
@@ -333,7 +333,7 @@ theorem restrictHom_baseWin_val {n' : ℕ} {H : Subgroup (Perm (Fin N))}
       rw [getElem_basePts]
       omega
   have hj : winE (baseWinD_valid N n') hwb j =
-      ⟨j.val, j.2.trans_eq (baseWinD_length N n')⟩ := Fin.ext (hv j)
+      ⟨j.val, j.isLt.trans_eq (baseWinD_length N n')⟩ := Fin.ext (hv j)
   rw [hj] at h
   rw [h, hv]
 
@@ -369,10 +369,10 @@ theorem leafStab_baseHom_extOut {gs gsK : GensData} (hinvG : IsInvariant (GensDa
     (hinvK : IsInvariant (GensData.denote N gsK) (baseSet n N)) (g : ↥(GensData.denote N gsK)) :
     baseHom (GensData.denote N gsK) n hinvK g • extOut (winE hw hwb) X =
       extOut (winE hw hwb) X := by
-  have hg : g.1 ∈ ((MulAction.stabilizer (Perm (Fin w.1.length)) X).comap
+  have hg : g.val ∈ ((MulAction.stabilizer (Perm (Fin w.1.length)) X).comap
       (restrictHom hW (WinData.reindex hw))).map (GensData.denote N gs).subtype := by
     rw [← hden]
-    exact g.2
+    exact g.property
   obtain ⟨h, hh, he⟩ := Subgroup.mem_map.1 hg
   rw [baseHom_congr hinvK hinvG g h he.symm]
   exact baseHom_extOut hinvG hw hwb hW h hh
@@ -409,7 +409,7 @@ theorem cjcol_restColsD {jd : JData} {L : List ℕ} (x : Fin m) :
     cjcol m (jd, restColsD m L) x =
       if x.val ∈ jrest m jd then (if x.val ∈ L then 0 else 1) + 1 else 0 := by
   unfold cjcol
-  rw [get_restColsD x.2]
+  rw [get_restColsD x.isLt]
 
 /-- **A coloured extension is preserved**: if `σ` and `π` are related by the numbering `e` of
 `L`, and `π` fixes the Johnson embedding `J`, then `σ` fixes the coloured extension. -/
@@ -578,11 +578,11 @@ theorem indiv_not_two {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseS
     have hfix0 := hpfix ⟨0, by omega⟩ (by simp)
     have e0 := baseHom_apply (hG := fixFirst_base_inv hinv (d - 1)) h ⟨0, by omega⟩
     rw [hfix0] at e0
-    have hmem : h.1 ∈ fixFirst G n d := by
+    have hmem : h.val ∈ fixFirst G n d := by
       have hps := pointStab_fixFirst G n (d - 1) (show n + (d - 1) < N by omega)
       rw [Nat.sub_add_cancel hd1] at hps
       rw [← hps, mem_pointStab]
-      refine ⟨h.2, ?_⟩
+      refine ⟨h.property, ?_⟩
       have : (basePos (n := n + (d - 1)) (N := N) ⟨0, by omega⟩ : Fin N) =
           ⟨n + (d - 1), by omega⟩ := Fin.ext (by simp [basePos])
       rw [this] at e0
@@ -590,7 +590,7 @@ theorem indiv_not_two {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseS
     have eab := baseHom_apply (hG := fixFirst_base_inv hinv (d - 1)) h
       ⟨a - (n + (d - 1)), by omega⟩
     rw [hpab] at eab
-    refine ⟨by omega, by omega, h.1, hmem, ?_⟩
+    refine ⟨by omega, by omega, h.val, hmem, ?_⟩
     have ha' : (basePos (n := n + (d - 1)) (N := N) ⟨a - (n + (d - 1)), by omega⟩ : Fin N) =
         ⟨a, by omega⟩ := Fin.ext (by simp only [basePos]; omega)
     have hb' : (basePos (n := n + (d - 1)) (N := N) ⟨b - (n + (d - 1)), by omega⟩ : Fin N) =

@@ -410,7 +410,7 @@ theorem sinTwoTheta_reflectionResidual_block_gauge_reducing_real
   set F₁ : Uc →L[ℝ] E := J ∘L Uc.subtypeL with hF₁
   -- domain and intertwining data for the exact block
   have hXdom : ∀ x : A₀.domain, X (x : U) ∈ A.domain := fun x =>
-    (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff A U hred _).mp x.2
+    (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff A U hred _).mp x.property
   have hXint : ∀ x : A₀.domain,
       A ⟨X (x : U), hXdom x⟩ = X (A₀ x) := fun x =>
     (TauCeti.LinearPMap.coe_reducingRestriction_apply A U hred (x : U)
@@ -418,7 +418,7 @@ theorem sinTwoTheta_reflectionResidual_block_gauge_reducing_real
   -- domain and intertwining data for the reflected complementary block
   have hUcdom : ∀ y : Λ.domain, ((y : Uc) : E) ∈ A.domain := fun y =>
     (TauCeti.LinearPMap.mem_reducingRestriction_domain_iff A Uᗮ hred.orthogonal
-      _).mp y.2
+      _).mp y.property
   have hF₁dom : ∀ y : Λ.domain, F₁ (y : Uc) ∈ A.domain := fun y =>
     hJdom ⟨((y : Uc) : E), hUcdom y⟩
   have hF₁int : ∀ y : Λ.domain,

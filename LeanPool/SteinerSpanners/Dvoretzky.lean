@@ -307,7 +307,7 @@ private lemma matMeasure_map_eval_unit {d d₂ : ℕ} (u : EuclideanSpace ℝ (F
   refine congrArg Measure.pi (funext fun k => ?_)
   rw [pi_gaussianReal_map_sum_mul]
   apply congrArg (gaussianReal 0)
-  apply Subtype.ext
+  apply NNReal.eq
   have hu_sq : ∑ j : Fin d₂, (u.ofLp j) ^ 2 = 1 := by
     have h1 := PiLp.norm_sq_eq_of_L2 (β := fun _ : Fin d₂ => ℝ) u
     simp only [Real.norm_eq_abs, sq_abs] at h1
@@ -434,7 +434,7 @@ private lemma stdGaussian_integral_lpDist_ge {d : ℕ} (hd : 1 ≤ d) {p : ℝ} 
     have hmap : (stdGaussian d).map (coordCLM k) = gaussianReal 0 1 := by
       rw [stdGaussian_map_dual]
       congr 1
-      apply Subtype.ext
+      apply NNReal.eq
       have hsingle : ∀ j : Fin d, coordCLM k (EuclideanSpace.single j 1) =
           if j = k then 1 else 0 := by
         intro j
@@ -1202,20 +1202,14 @@ private lemma linearMap_bounds_of_tenth_net {d₂ : ℕ} {E : Type*}
       _ ≤ (11 / 9 : ℝ) * μ * ‖x‖ :=
           mul_le_mul_of_nonneg_right hG_opnorm (norm_nonneg x)
 
-private lemma flm_l2_into_lp
-    (h_lp : ∀ (p : ℝ), 1 ≤ p →
-      ∀ {d : ℕ} (x y : Fin d → ℝ),
-        lpDist p x y =
-          dist (WithLp.toLp (ENNReal.ofReal p) x) (WithLp.toLp (ENNReal.ofReal p) y))
+private lemma flm_l2_into_lp (h_lp : ∀ (p : ℝ), 1 ≤ p → ∀ {d : ℕ} (x y : Fin d → ℝ),
+        lpDist p x y = dist (WithLp.toLp (ENNReal.ofReal p) x) (WithLp.toLp (ENNReal.ofReal p) y))
     {p : ℝ} (hp : 2 < p) :
-    ∃ (κ₁ κ₂ : ℝ), 0 < κ₁ ∧ κ₁ ≤ κ₂ ∧
-      ∀ (d₂ : ℕ), 1 ≤ d₂ →
-        ∃ (d : ℕ) (T : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ)),
-          1 ≤ d ∧
+    ∃ (κ₁ κ₂ : ℝ), 0 < κ₁ ∧ κ₁ ≤ κ₂ ∧ ∀ (d₂ : ℕ), 1 ≤ d₂ →
+        ∃ (d : ℕ) (T : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ)), 1 ≤ d ∧
           κ₁ * (d₂ : ℝ) ^ (p / 2) ≤ (d : ℝ) ∧
           (d : ℝ) ≤ κ₂ * (d₂ : ℝ) ^ (p / 2) ∧
-          ∀ v : Fin d₂ → ℝ,
-            lpDist 2 v 0 ≤ lpDist p (T v) 0 ∧
+          ∀ v : Fin d₂ → ℝ, lpDist 2 v 0 ≤ lpDist p (T v) 0 ∧
             lpDist p (T v) 0 ≤ 2 * lpDist 2 v 0 := by
   have hp1 : 1 ≤ p := by linarith
   have hp_pos : 0 < p := by linarith
@@ -1226,8 +1220,7 @@ private lemma flm_l2_into_lp
   refine ⟨K_p, K_p + 1, hKp_pos, by linarith, ?_⟩
   intro d₂ hd₂
   have hd₂_real : (1 : ℝ) ≤ (d₂ : ℝ) := by exact_mod_cast hd₂
-  have hd₂_rpow_ge1 : (1 : ℝ) ≤ (d₂ : ℝ) ^ (p / 2) :=
-    Real.one_le_rpow hd₂_real (by positivity)
+  have hd₂_rpow_ge1 : (1 : ℝ) ≤ (d₂ : ℝ) ^ (p / 2) := Real.one_le_rpow hd₂_real (by positivity)
   let d : ℕ := ⌈K_p * (d₂ : ℝ) ^ (p / 2)⌉₊
   have hd_lo : K_p * (d₂ : ℝ) ^ (p / 2) ≤ (d : ℝ) := Nat.le_ceil _
   have hd_ge1_real : (1 : ℝ) ≤ (d : ℝ) := by nlinarith
@@ -1288,13 +1281,12 @@ private lemma flm_l2_into_lp
     have h64 : (64 : ℝ) ^ d₂ ≤ Real.exp (6 * (d₂ : ℝ)) := by
       have hpow : (2 : ℝ) ^ (6 * d₂) ≤ (Real.exp 1) ^ (6 * d₂) :=
         pow_le_pow_left₀ (by norm_num) hexp1 (6 * d₂)
-      rw [← Real.exp_nat_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
+      rw [← Real.exp_natCast_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
       have h64_eq : (2 : ℝ) ^ (6 * d₂) = (64 : ℝ) ^ d₂ := by
         rw [pow_mul]
         norm_num
       rwa [h64_eq] at hpow
-    calc Real.exp (- t ^ 2 / 32)
-        ≤ Real.exp (- (6 * (d₂ : ℝ))) := by
+    calc Real.exp (- t ^ 2 / 32) ≤ Real.exp (- (6 * (d₂ : ℝ))) := by
           apply Real.exp_le_exp.mpr; linarith
       _ = (Real.exp (6 * (d₂ : ℝ)))⁻¹ := Real.exp_neg _
       _ ≤ ((64 : ℝ) ^ d₂)⁻¹ := inv_anti₀ (by positivity) h64
@@ -1303,8 +1295,7 @@ private lemma flm_l2_into_lp
       matMeasure d d₂ (eval_u u ⁻¹' B_target) ≤ 2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂) := by
     intro u hu
     rw [← Measure.map_apply (hmeas_eval u) hB_meas, matMeasure_map_eval_unit u (hN_norm u hu)]
-    calc (stdGaussian d) B_target
-        ≤ 2 * ENNReal.ofReal (Real.exp (- t ^ 2 / 32)) :=
+    calc (stdGaussian d) B_target ≤ 2 * ENNReal.ofReal (Real.exp (- t ^ 2 / 32)) :=
           stdGaussian_lpDist_tail h_lp hd_ge1 hp ht_pos
       _ ≤ 2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂) :=
           mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hexp_bound) (zero_le)
@@ -1314,16 +1305,14 @@ private lemma flm_l2_into_lp
       calc matMeasure d d₂ (⋃ u ∈ N_net, eval_u u ⁻¹' B_target)
           ≤ ∑ u ∈ N_net, matMeasure d d₂ (eval_u u ⁻¹' B_target) :=
             measure_biUnion_finset_le N_net _
-        _ ≤ ∑ _u ∈ N_net, (2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂)) :=
-            Finset.sum_le_sum heach_u
+        _ ≤ ∑ _u ∈ N_net, (2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂)) := Finset.sum_le_sum heach_u
         _ = (N_net.card : ℝ≥0∞) * (2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂)) := by simp
         _ ≤ ((21 ^ d₂ : ℕ) : ℝ≥0∞) * (2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂)) :=
             mul_le_mul_of_nonneg_right (by exact_mod_cast hN_card) (zero_le)
     have heq_enn : ((21 ^ d₂ : ℕ) : ℝ≥0∞) * (2 * ENNReal.ofReal ((1 / 64 : ℝ) ^ d₂)) =
         ENNReal.ofReal (2 * (21 / 64 : ℝ) ^ d₂) := by
       have h2 : (2 : ℝ≥0∞) = ENNReal.ofReal 2 := by norm_num
-      rw [← ENNReal.ofReal_natCast, h2,
-        ← ENNReal.ofReal_mul (by positivity),
+      rw [← ENNReal.ofReal_natCast, h2, ← ENNReal.ofReal_mul (by positivity),
         ← ENNReal.ofReal_mul (by positivity)]
       congr 1
       push_cast
@@ -1362,8 +1351,8 @@ private lemma flm_l2_into_lp
     exact not_lt_of_ge h1 hunion_lt_one
   obtain ⟨M₀, hM₀⟩ := hex_M
   -- Step 3: Net extension via operator norm of `G_clm` and rescaling
-  let G_raw : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ) :=
-    { toFun := fun v k => ∑ j : Fin d₂, v j * M₀ k j
+  let G_raw : (Fin d₂ → ℝ) →ₗ[ℝ] (Fin d → ℝ) := {
+      toFun := fun v k => ∑ j : Fin d₂, v j * M₀ k j
       map_add' := fun x y => by ext k; simp [add_mul, Finset.sum_add_distrib]
       map_smul' := fun r x => by ext k; simp [mul_assoc, ← Finset.mul_sum] }
   let G_lin : EuclideanSpace ℝ (Fin d₂) →ₗ[ℝ] PiLp (ENNReal.ofReal p) (fun _ : Fin d => ℝ) :=
@@ -1373,8 +1362,7 @@ private lemma flm_l2_into_lp
       map_smul' := fun r x => by
         ext k; simp [G_raw] }
   let G_clm := G_lin.toContinuousLinearMap
-  have hG_norm_eq : ∀ x : EuclideanSpace ℝ (Fin d₂),
-      ‖G_clm x‖ = lpDist p (G_raw x.ofLp) 0 := by
+  have hG_norm_eq : ∀ x : EuclideanSpace ℝ (Fin d₂), ‖G_clm x‖ = lpDist p (G_raw x.ofLp) 0 := by
     intro x
     rw [lpDist_zero_eq_norm h_lp hp1]
     rfl
@@ -1423,59 +1411,31 @@ end Helpers
 /-- **Corollary 1.4 (`p`-Independent Exponent for `p > 2` via Dvoretzky Embedding)** Takes
 `lpDist_eq_toLp_dist` and Theorem 1.3 as explicit hypotheses so this module compiles
 independently. -/
-theorem cor_1_4_from_1_3
-    (h_lp : ∀ (p : ℝ), 1 ≤ p →
-      ∀ {d : ℕ} (x y : Fin d → ℝ),
-        lpDist p x y =
-          dist (WithLp.toLp (ENNReal.ofReal p) x) (WithLp.toLp (ENNReal.ofReal p) y))
-    (h_1_3 : ∃ (M : ℝ) (c c₀ β₁ β₂ A : ℕ → ℝ),
-      0 < M ∧
-      (∀ C₁ : ℕ, 3 ≤ C₁ →
-        (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 * Real.logb 2 (C₁ : ℝ)) ≤ c C₁ ∧
-        0 < c₀ C₁ ∧ 0 < β₁ C₁ ∧ β₁ C₁ ≤ β₂ C₁ ∧ 0 < A C₁) ∧
-      ∀ (p : ℝ), 1 ≤ p →
-        ∀ (C : ℝ), 1 ≤ C →
+theorem cor_1_4_from_1_3 (h_lp : ∀ (p : ℝ), 1 ≤ p → ∀ {d : ℕ} (x y : Fin d → ℝ), lpDist p x y =
+    dist (WithLp.toLp (ENNReal.ofReal p) x) (WithLp.toLp (ENNReal.ofReal p) y)) (h_1_3 : ∃ (M : ℝ)
+    (c c₀ β₁ β₂ A : ℕ → ℝ), 0 < M ∧ (∀ C₁ : ℕ, 3 ≤ C₁ → (2 : ℝ) ^ (-M * (C₁ : ℝ) ^ 3 * Real.logb 2
+    (C₁ : ℝ)) ≤ c C₁ ∧ 0 < c₀ C₁ ∧ 0 < β₁ C₁ ∧ β₁ C₁ ≤ β₂ C₁ ∧ 0 < A C₁) ∧ ∀ (p : ℝ), 1 ≤ p → ∀ (C
+    : ℝ), 1 ≤ C →
           let C₁ : ℕ := max 3 ⌈C ^ p⌉₊
           (2 : ℝ) ^ (-(81 * M) * C ^ (4 * p)) ≤
             (2 : ℝ) ^ (-(81 * M) * C ^ (3 * p) * Real.logb 2 (C ^ p + 1)) ∧
           (2 : ℝ) ^ (-(81 * M) * C ^ (3 * p) * Real.logb 2 (C ^ p + 1)) ≤ c C₁ ∧
-          ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧
-            ∀ j : ℕ,
-              ∃ (d : ℕ) (P : Fin (nSeq j) → (Fin d → ℝ)),
-                1 ≤ d ∧
-                β₁ C₁ * Real.logb 2 (nSeq j : ℝ) ≤ (d : ℝ) ∧
-                (d : ℝ) ≤ β₂ C₁ * Real.logb 2 (nSeq j : ℝ) ∧
-                (∀ i : Fin (nSeq j), ∀ k : Fin d, P i k = 0 ∨ P i k = 1) ∧
-                Function.Injective P ∧
-                aspectRatio p P ≤ A C₁ ∧
-                ∀ (S : Type) [Fintype S]
-                  (H : SimpleGraph (Fin (nSeq j) ⊕ S))
-                  (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
-                  IsNonMetricSteinerSpanner p P C H w →
-                  c₀ C₁ * (nSeq j : ℝ) ^ (1 + c C₁) ≤ (Nat.card H.edgeSet : ℝ)) :
-    ∃ (M : ℝ) (c c₀ A : ℝ → ℝ),
-      0 < M ∧
-      (∀ C : ℝ, 1 ≤ C →
-        (2 : ℝ) ^ (-M * C ^ (6 : ℕ) * Real.logb 2 (C + 1)) ≤ c C ∧ 0 < c₀ C ∧ 0 < A C) ∧
-      ∀ (p : ℝ), 2 < p →
-        ∀ (C : ℝ), 1 ≤ C →
-          ∃ (β₁ β₂ : ℝ), 0 < β₁ ∧ β₁ ≤ β₂ ∧
-            ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧
-              ∀ j : ℕ,
-                ∃ (d : ℕ) (P : Fin (nSeq j) → (Fin d → ℝ)),
-                  1 ≤ d ∧
-                  β₁ * (Real.logb 2 (nSeq j : ℝ)) ^ (p / 2) ≤ (d : ℝ) ∧
-                  (d : ℝ) ≤ β₂ * (Real.logb 2 (nSeq j : ℝ)) ^ (p / 2) ∧
-                  Function.Injective P ∧
-                  aspectRatio p P ≤ A C ∧
-                  (∀ (S : Type) [Fintype S]
-                    (H : SimpleGraph (Fin (nSeq j) ⊕ S))
-                    (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
-                    IsNonMetricSteinerSpanner p P C H w →
-                    c₀ C * (nSeq j : ℝ) ^ (1 + c C) ≤ (Nat.card H.edgeSet : ℝ)) ∧
-                  (∀ (G : SimpleGraph (Fin (nSeq j))),
-                    IsGeometricSpanner p P C G →
-                    c₀ C * (nSeq j : ℝ) ^ (1 + c C) ≤ (Nat.card G.edgeSet : ℝ)) := by
+          ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧ ∀ j : ℕ, ∃ (d : ℕ) (P : Fin
+              (nSeq j) → (Fin d → ℝ)), 1 ≤ d ∧ β₁ C₁ * Real.logb 2 (nSeq j : ℝ) ≤ (d : ℝ) ∧ (d :
+              ℝ) ≤ β₂ C₁ * Real.logb 2 (nSeq j : ℝ) ∧ (∀ i : Fin (nSeq j), ∀ k : Fin d, P i k = 0
+              ∨ P i k = 1) ∧ Function.Injective P ∧ aspectRatio p P ≤ A C₁ ∧ ∀ (S : Type) [Fintype
+              S] (H : SimpleGraph (Fin (nSeq j) ⊕ S)) (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
+              IsNonMetricSteinerSpanner p P C H w → c₀ C₁ * (nSeq j : ℝ) ^ (1 + c C₁) ≤ (Nat.card
+              H.edgeSet : ℝ)) :
+    ∃ (M : ℝ) (c c₀ A : ℝ → ℝ), 0 < M ∧ (∀ C : ℝ, 1 ≤ C → (2 : ℝ) ^ (-M * C ^ (6 : ℕ) * Real.logb
+      2 (C + 1)) ≤ c C ∧ 0 < c₀ C ∧ 0 < A C) ∧ ∀ (p : ℝ), 2 < p → ∀ (C : ℝ), 1 ≤ C → ∃ (β₁ β₂ :
+      ℝ), 0 < β₁ ∧ β₁ ≤ β₂ ∧ ∃ nSeq : ℕ → ℕ, StrictMono nSeq ∧ (∀ j : ℕ, 2 ≤ nSeq j) ∧ ∀ j : ℕ, ∃
+      (d : ℕ) (P : Fin (nSeq j) → (Fin d → ℝ)), 1 ≤ d ∧ β₁ * (Real.logb 2 (nSeq j : ℝ)) ^ (p / 2)
+      ≤ (d : ℝ) ∧ (d : ℝ) ≤ β₂ * (Real.logb 2 (nSeq j : ℝ)) ^ (p / 2) ∧ Function.Injective P ∧
+      aspectRatio p P ≤ A C ∧ (∀ (S : Type) [Fintype S] (H : SimpleGraph (Fin (nSeq j) ⊕ S)) (w :
+      Sym2 (Fin (nSeq j) ⊕ S) → ℝ), IsNonMetricSteinerSpanner p P C H w → c₀ C * (nSeq j : ℝ) ^ (1
+      + c C) ≤ (Nat.card H.edgeSet : ℝ)) ∧ (∀ (G : SimpleGraph (Fin (nSeq j))), IsGeometricSpanner
+      p P C G → c₀ C * (nSeq j : ℝ) ^ (1 + c C) ≤ (Nat.card G.edgeSet : ℝ)) := by
   obtain ⟨M₀, c₁, c₀₁, β₁₁, β₂₁, A₁, hM₀_pos, h_params, h_main⟩ := h_1_3
   let C₁_fn : ℝ → ℕ := fun C => max 3 ⌈(2 * C) ^ (2 : ℝ)⌉₊
   let M : ℝ := 20736 * M₀
@@ -1524,16 +1484,14 @@ theorem cor_1_4_from_1_3
     have hβ₁_pos : 0 < β₁ := by dsimp [β₁]; positivity
     have hβ_le : β₁ ≤ β₂ := by
       dsimp [β₁, β₂]
-      exact mul_le_mul hκ_le
-        (Real.rpow_le_rpow hβ₁₁_pos.le hβ_le₁ (by positivity))
+      exact mul_le_mul hκ_le (Real.rpow_le_rpow hβ₁₁_pos.le hβ_le₁ (by positivity))
         (by positivity) (le_trans hκ₁_pos.le hκ_le)
     refine ⟨β₁, β₂, hβ₁_pos, hβ_le, nSeq, hn_mono, hn_ge2, ?_⟩
     intro j
     obtain ⟨d₂, Q, hd₂_ge1, hd₂_lo, hd₂_hi, _hQ_bool, hQ_inj, hQ_ar, hQ_spanner⟩ := h_inst j
     obtain ⟨d, T, hd_ge1, hd_lo, hd_hi, hT_dist⟩ := h_flm d₂ hd₂_ge1
     let P : Fin (nSeq j) → (Fin d → ℝ) := fun i => T (Q i)
-    have hPQ_dist : ∀ i₁ i₂ : Fin (nSeq j),
-        lpDist 2 (Q i₁) (Q i₂) ≤ lpDist p (P i₁) (P i₂) ∧
+    have hPQ_dist : ∀ i₁ i₂ : Fin (nSeq j), lpDist 2 (Q i₁) (Q i₂) ≤ lpDist p (P i₁) (P i₂) ∧
         lpDist p (P i₁) (P i₂) ≤ 2 * lpDist 2 (Q i₁) (Q i₂) := by
       intro i₁ i₂
       rw [lpDist_eq_sub_zero (Q i₁) (Q i₂), lpDist_eq_sub_zero (P i₁) (P i₂)]
@@ -1569,8 +1527,7 @@ theorem cor_1_4_from_1_3
         rw [h_lp p hp1, heq, dist_self]
       have hQ_le0 : lpDist 2 (Q i₁) (Q i₂) ≤ 0 := by
         linarith [(hPQ_dist i₁ i₂).1]
-      have hQ0 : lpDist 2 (Q i₁) (Q i₂) = 0 :=
-        le_antisymm hQ_le0 (lpDist_nonneg _ _)
+      have hQ0 : lpDist 2 (Q i₁) (Q i₂) = 0 := le_antisymm hQ_le0 (lpDist_nonneg _ _)
       rw [h_lp 2 (by norm_num), dist_eq_zero] at hQ0
       exact hQ_inj (congrArg WithLp.ofLp hQ0)
     have hP_ar : aspectRatio p P ≤ A C := by
@@ -1605,8 +1562,7 @@ theorem cor_1_4_from_1_3
       have hmin_le : minDistinctPairwiseDist 2 Q ≤ minDistinctPairwiseDist p P := by
         rw [hmin_P_eq, Finset.le_inf'_iff]
         intro ij hij
-        calc minDistinctPairwiseDist 2 Q
-            ≤ lpDist 2 (Q ij.1) (Q ij.2) := by
+        calc minDistinctPairwiseDist 2 Q ≤ lpDist 2 (Q ij.1) (Q ij.2) := by
               rw [hmin_Q_eq]; exact Finset.inf'_le _ hij
           _ ≤ lpDist p (P ij.1) (P ij.2) := (hPQ_dist ij.1 ij.2).1
       have hmin_P_pos : 0 < minDistinctPairwiseDist p P := lt_of_lt_of_le hmin_Q_pos hmin_le
@@ -1615,14 +1571,10 @@ theorem cor_1_4_from_1_3
         unfold maxPairwiseDist
         rw [dite_eq_left hn_pos, dite_eq_left hn_pos, Finset.sup'_le_iff]
         intro ij hij
-        calc lpDist p (P ij.1) (P ij.2)
-            ≤ 2 * lpDist 2 (Q ij.1) (Q ij.2) := (hPQ_dist ij.1 ij.2).2
-          _ ≤ 2 * Finset.univ.sup' Finset.univ_nonempty
-                (fun ab : Fin (nSeq j) × Fin (nSeq j) => lpDist 2 (Q ab.1) (Q ab.2)) :=
-              mul_le_mul_of_nonneg_left
-                (Finset.le_sup' (fun ab : Fin (nSeq j) × Fin (nSeq j) => lpDist 2 (Q ab.1) (Q
-                    ab.2)) hij)
-                (by norm_num)
+        calc lpDist p (P ij.1) (P ij.2) ≤ 2 * lpDist 2 (Q ij.1) (Q ij.2) := (hPQ_dist ij.1 ij.2).2
+          _ ≤ 2 * Finset.univ.sup' Finset.univ_nonempty (fun ab : Fin (nSeq j) × Fin (nSeq j) =>
+              lpDist 2 (Q ab.1) (Q ab.2)) := mul_le_mul_of_nonneg_left (Finset.le_sup' (fun ab :
+              Fin (nSeq j) × Fin (nSeq j) => lpDist 2 (Q ab.1) (Q ab.2)) hij) (by norm_num)
       have hmax_P_nn : 0 ≤ maxPairwiseDist p P := by
         unfold maxPairwiseDist
         rw [dite_eq_left hn_pos]
@@ -1630,8 +1582,7 @@ theorem cor_1_4_from_1_3
             Finset.mem_univ _
         exact le_trans (lpDist_nonneg _ _)
           (Finset.le_sup' (fun ab : Fin (nSeq j) × Fin (nSeq j) => lpDist p (P ab.1) (P ab.2)) hmem)
-      calc aspectRatio p P
-          = maxPairwiseDist p P / minDistinctPairwiseDist p P := rfl
+      calc aspectRatio p P = maxPairwiseDist p P / minDistinctPairwiseDist p P := rfl
         _ ≤ (2 * maxPairwiseDist 2 Q) / minDistinctPairwiseDist 2 Q := by
             rw [div_le_div_iff₀ hmin_P_pos hmin_Q_pos]
             exact (mul_le_mul_of_nonneg_left hmin_le hmax_P_nn).trans
@@ -1639,10 +1590,8 @@ theorem cor_1_4_from_1_3
         _ = 2 * aspectRatio 2 Q := by unfold aspectRatio; ring
         _ ≤ 2 * A₁ (C₁_fn C) := mul_le_mul_of_nonneg_left hQ_ar (by norm_num)
         _ = A C := rfl
-    have hP_steiner : ∀ (S : Type) [Fintype S]
-        (H : SimpleGraph (Fin (nSeq j) ⊕ S))
-        (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ),
-        IsNonMetricSteinerSpanner p P C H w →
+    have hP_steiner : ∀ (S : Type) [Fintype S] (H : SimpleGraph (Fin (nSeq j) ⊕ S))
+        (w : Sym2 (Fin (nSeq j) ⊕ S) → ℝ), IsNonMetricSteinerSpanner p P C H w →
         c₀ C * (nSeq j : ℝ) ^ (1 + c C) ≤ (Nat.card H.edgeSet : ℝ) := by
       intro S _ H w hSp
       have hSp_Q : IsNonMetricSteinerSpanner 2 Q (2 * C) H w := by

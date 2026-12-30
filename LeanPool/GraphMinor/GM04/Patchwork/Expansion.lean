@@ -325,7 +325,7 @@ theorem sameComponent.mono {K H : (⊤ : SimpleGraph α).Subgraph} (hle : K ≤ 
   obtain ⟨hp, hq, hr⟩ := h
   refine ⟨hle.1 hp, hle.1 hq, ?_⟩
   suffices ∀ x y : K.verts, K.coe.Reachable x y →
-      H.coe.Reachable ⟨x.1, hle.1 x.2⟩ ⟨y.1, hle.1 y.2⟩ from
+      H.coe.Reachable ⟨x.val, hle.1 x.property⟩ ⟨y.val, hle.1 y.property⟩ from
     this ⟨p, hp⟩ ⟨q, hq⟩ hr
   intro x y hxy
   rw [reachable_iff_reflTransGen] at hxy ⊢
@@ -362,12 +362,12 @@ theorem exists_isComponent_verts_eq_iff {H : (⊤ : SimpleGraph α).Subgraph} {S
     simp only [component_verts, mem_componentVerts_iff]
     constructor
     · rintro ⟨hbH, hxb⟩
-      suffices ∀ y : H.verts, H.coe.Reachable x y → y.1 ∈ S from this ⟨b, hbH⟩ hxb
+      suffices ∀ y : H.verts, H.coe.Reachable x y → y.val ∈ S from this ⟨b, hbH⟩ hxb
       intro y hy
       rw [reachable_iff_reflTransGen] at hy
       induction hy with
       | refl => exact ha₀
-      | @tail u w _ huw ih => exact hclosed u.1 ih w.1 huw
+      | @tail u w _ huw ih => exact hclosed u.val ih w.val huw
     · intro hbS
       obtain ⟨_, hbH, hreach⟩ := sameComponent_iff.mp (hconn a₀ ha₀ b hbS)
       exact ⟨hbH, hreach⟩
@@ -704,21 +704,21 @@ theorem lemma_7_1_claim_9 {P : Patchwork Ω α β} {P' : Patchwork Ω α' β'}
     (hH_real.1.verts_eq.symm ▸ hη.vertex_subset v hv)).mp ⟨D, hD, hD_verts⟩).2
   obtain ⟨hpH, hqH, hreach⟩ := sameComponent_iff.mp (hconn_H p hp q hq)
   suffices ∀ x y : H.verts, H.coe.Reachable x y →
-      ∀ x'' ∈ η'v x.1, ∀ y'' ∈ η'v y.1, sameComponent H'' x'' y'' from
+      ∀ x'' ∈ η'v x.val, ∀ y'' ∈ η'v y.val, sameComponent H'' x'' y'' from
     this ⟨p, hpH⟩ ⟨q, hqH⟩ hreach a hap b hbq
   intro x y hxy
   rw [reachable_iff_reflTransGen] at hxy
   induction hxy with
   | refl =>
     intro x'' hx'' y'' hy''
-    have hxV : x.1 ∈ P'.G.vertexSet := hH_real.1.verts_eq ▸ x.2
-    exact hsame_v' x.1 hxV x'' hx'' y'' hy''
+    have hxV : x.val ∈ P'.G.vertexSet := hH_real.1.verts_eq ▸ x.property
+    exact hsame_v' x.val hxV x'' hx'' y'' hy''
   | @tail w z _ hwz ih =>
     intro x'' hx'' z'' hz''
     obtain ⟨c, hc, d, hd, hcd⟩ := lemma_7_1_claim_8 hη hη' hδ hwz
-    have hzV : z.1 ∈ P'.G.vertexSet := hH_real.1.verts_eq ▸ z.2
+    have hzV : z.val ∈ P'.G.vertexSet := hH_real.1.verts_eq ▸ z.property
     exact ((ih x'' hx'' c hc).trans (sameComponent_of_adj hcd)).trans
-      (hsame_v' z.1 hzV d hd z'' hz'')
+      (hsame_v' z.val hzV d hd z'' hz'')
 
 /-- Second statement of Graph Minors IV, (7.1) (pages 245–247): if `η` is a realizable expansion
 of `P` in `P'` and `η'` is a realizable expansion of `P'` in `P''`, then the composed expansion
@@ -806,7 +806,7 @@ theorem IsRealizableExpansion.id (P : Patchwork Ω α β) :
     refine ⟨?_, fun hEq ↦ hEq ▸ ⟨hv, Reachable.refl x⟩⟩
     rintro ⟨hw, hr⟩
     suffices ∀ y : (emptySubgraph P.G.vertexSet).verts,
-        (emptySubgraph P.G.vertexSet).coe.Reachable x y → y.1 = x.1 from
+        (emptySubgraph P.G.vertexSet).coe.Reachable x y → y.val = x.val from
       this ⟨w, hw⟩ hr
     intro y hy
     rw [reachable_iff_reflTransGen] at hy

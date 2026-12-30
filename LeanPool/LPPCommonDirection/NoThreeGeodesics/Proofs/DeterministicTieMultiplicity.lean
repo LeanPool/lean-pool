@@ -30,14 +30,14 @@ namespace LPP.NoThreeGeodesics
 private theorem signed_path_mem_field_geodesics
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u : Lattice)
     (tieEast : Bool) :
-    GeodesicGeometry.signedCocyclePath B.1 tieEast u ∈
-      fieldGeodesics ω B.1 u := by
+    GeodesicGeometry.signedCocyclePath B.val tieEast u ∈
+      fieldGeodesics ω B.val u := by
   -- The signed cocycle path is a calibrated ray from the given root.
-  let π := GeodesicGeometry.signedCocyclePath B.1 tieEast u
+  let π := GeodesicGeometry.signedCocyclePath B.val tieEast u
   have hSemi := GeodesicGeometry.isSemiInfiniteGeodesic_signedCocyclePath
-    ω B.1 B.2.1 B.2.2 tieEast u
+    ω B.val B.property.1 B.property.2 tieEast u
   have hCalibration := GeodesicGeometry.signedCocyclePath_calibrated
-    ω B.1 B.2.2 tieEast u
+    ω B.val B.property.2 tieEast u
   have hBusemann : IsBusemannGeodesic ω B u π := by
     refine ⟨?_, ?_, ?_⟩
     · simpa [π] using hSemi.1
@@ -47,37 +47,37 @@ private theorem signed_path_mem_field_geodesics
 
 private theorem signed_successor_eq_of_no_tie
     (ω : WeightEnvironment) (B : RecoveringCocycle ω)
-    (hNoTie : ∀ x, ¬ HasTie B.1 x)
+    (hNoTie : ∀ x, ¬ HasTie B.val x)
     (x y : Lattice) (hStep : y = x + ((1 : ℤ), 0) ∨
-      y = x + (0, (1 : ℤ))) (hCal : B.1 x y = ω x) :
-    y = GeodesicGeometry.signedCocycleSuccessor B.1 true x := by
+      y = x + (0, (1 : ℤ))) (hCal : B.val x y = ω x) :
+    y = GeodesicGeometry.signedCocycleSuccessor B.val true x := by
   rcases hStep with hEast | hNorth
-  · rcases GeodesicGeometry.signedCocycleSuccessor_step B.1 true x with
+  · rcases GeodesicGeometry.signedCocycleSuccessor_step B.val true x with
       hChosenEast | hChosenNorth
     · exact hEast.trans hChosenEast.symm
-    · have hTie : HasTie B.1 x := by
-        change B.1 x (x + ((1 : ℤ), 0)) = B.1 x (x + (0, (1 : ℤ)))
+    · have hTie : HasTie B.val x := by
+        change B.val x (x + ((1 : ℤ), 0)) = B.val x (x + (0, (1 : ℤ)))
         calc
-          B.1 x (x + ((1 : ℤ), 0)) = B.1 x y := by rw [hEast]
+          B.val x (x + ((1 : ℤ), 0)) = B.val x y := by rw [hEast]
           _ = ω x := hCal
-          _ = B.1 x (GeodesicGeometry.signedCocycleSuccessor B.1 true x) :=
+          _ = B.val x (GeodesicGeometry.signedCocycleSuccessor B.val true x) :=
             (GeodesicGeometry.signedCocycleSuccessor_calibrated
-              ω B.1 B.2.2 true x).symm
-          _ = B.1 x (x + (0, (1 : ℤ))) := by rw [hChosenNorth]
+              ω B.val B.property.2 true x).symm
+          _ = B.val x (x + (0, (1 : ℤ))) := by rw [hChosenNorth]
       exact (hNoTie x hTie).elim
-  · rcases GeodesicGeometry.signedCocycleSuccessor_step B.1 true x with
+  · rcases GeodesicGeometry.signedCocycleSuccessor_step B.val true x with
       hChosenEast | hChosenNorth
-    · have hTie : HasTie B.1 x := by
-        change B.1 x (x + ((1 : ℤ), 0)) = B.1 x (x + (0, (1 : ℤ)))
+    · have hTie : HasTie B.val x := by
+        change B.val x (x + ((1 : ℤ), 0)) = B.val x (x + (0, (1 : ℤ)))
         calc
-          B.1 x (x + ((1 : ℤ), 0)) =
-              B.1 x (GeodesicGeometry.signedCocycleSuccessor B.1 true x) := by
+          B.val x (x + ((1 : ℤ), 0)) =
+              B.val x (GeodesicGeometry.signedCocycleSuccessor B.val true x) := by
             rw [hChosenEast]
           _ = ω x :=
             GeodesicGeometry.signedCocycleSuccessor_calibrated
-              ω B.1 B.2.2 true x
-          _ = B.1 x y := hCal.symm
-          _ = B.1 x (x + (0, (1 : ℤ))) := by rw [hNorth]
+              ω B.val B.property.2 true x
+          _ = B.val x y := hCal.symm
+          _ = B.val x (x + (0, (1 : ℤ))) := by rw [hNorth]
       exact (hNoTie x hTie).elim
     · exact hNorth.trans hChosenNorth.symm
 
@@ -85,18 +85,18 @@ private theorem signed_successor_eq_of_no_tie
 root. -/
 private theorem exists_unique_field_geodesic_of_no_ties
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u : Lattice)
-    (hNoTie : ∀ x, ¬ HasTie B.1 x) :
-    ∃! π, π ∈ fieldGeodesics ω B.1 u := by
+    (hNoTie : ∀ x, ¬ HasTie B.val x) :
+    ∃! π, π ∈ fieldGeodesics ω B.val u := by
   classical
-  let π := GeodesicGeometry.signedCocyclePath B.1 true u
-  have hMember : π ∈ fieldGeodesics ω B.1 u := by
+  let π := GeodesicGeometry.signedCocyclePath B.val true u
+  have hMember : π ∈ fieldGeodesics ω B.val u := by
     simpa [π] using signed_path_mem_field_geodesics ω B u true
   refine ⟨π, hMember, ?_⟩
   intro ψ hψ
   -- A calibrated step must follow the unique non-tied successor.
   rcases (Proof.mem_fieldGeodesics_iff ω B u ψ).1 hψ with
     ⟨hStart, hRay, hCal⟩
-  let s : Lattice → Lattice := GeodesicGeometry.signedCocycleSuccessor B.1 true
+  let s : Lattice → Lattice := GeodesicGeometry.signedCocycleSuccessor B.val true
   have hNext (n : ℕ) : ψ (n + 1) = s (ψ n) := by
     exact signed_successor_eq_of_no_tie ω B hNoTie (ψ n) (ψ (n + 1))
       (hRay n) (hCal n)
@@ -112,42 +112,42 @@ private theorem exists_unique_field_geodesic_of_no_ties
   funext n
   calc
     ψ n = s^[n] u := hIter n
-    _ = GeodesicGeometry.signedCocyclePath B.1 true u n := by
-      exact (GeodesicGeometry.signedCocyclePath_eq_iterate B.1 true u n).symm
+    _ = GeodesicGeometry.signedCocyclePath B.val true u n := by
+      exact (GeodesicGeometry.signedCocyclePath_eq_iterate B.val true u n).symm
 
 /-- Theorem 4.2(a): without ties, the calibrated rays and both signed selections form the same
 singleton. -/
 theorem field_geodesics_eq_singleton_of_no_ties
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u : Lattice)
-    (hNoTie : ∀ x, ¬ HasTie B.1 x) :
-    GeodesicGeometry.signedCocyclePath B.1 true u =
-        GeodesicGeometry.signedCocyclePath B.1 false u ∧
-      fieldGeodesics ω B.1 u =
-        {GeodesicGeometry.signedCocyclePath B.1 false u} := by
+    (hNoTie : ∀ x, ¬ HasTie B.val x) :
+    GeodesicGeometry.signedCocyclePath B.val true u =
+        GeodesicGeometry.signedCocyclePath B.val false u ∧
+      fieldGeodesics ω B.val u =
+        {GeodesicGeometry.signedCocyclePath B.val false u} := by
   classical
   have hUnique := exists_unique_field_geodesic_of_no_ties ω B u hNoTie
   rcases hUnique with ⟨π, _hπ, hUnique⟩
   have hRight := signed_path_mem_field_geodesics ω B u true
-  have hChosen : GeodesicGeometry.signedCocyclePath B.1 true u = π :=
+  have hChosen : GeodesicGeometry.signedCocyclePath B.val true u = π :=
     hUnique _ hRight
   have hLeft := signed_path_mem_field_geodesics ω B u false
-  have hPaths : GeodesicGeometry.signedCocyclePath B.1 true u =
-      GeodesicGeometry.signedCocyclePath B.1 false u := by
+  have hPaths : GeodesicGeometry.signedCocyclePath B.val true u =
+      GeodesicGeometry.signedCocyclePath B.val false u := by
     calc
-      GeodesicGeometry.signedCocyclePath B.1 true u = π := hChosen
-      _ = GeodesicGeometry.signedCocyclePath B.1 false u :=
+      GeodesicGeometry.signedCocyclePath B.val true u = π := hChosen
+      _ = GeodesicGeometry.signedCocyclePath B.val false u :=
         (hUnique _ hLeft).symm
   refine ⟨hPaths, ?_⟩
   ext π
   constructor
   · intro hπ
     have hEq := hUnique π hπ
-    have hEqTrue : π = GeodesicGeometry.signedCocyclePath B.1 true u :=
+    have hEqTrue : π = GeodesicGeometry.signedCocyclePath B.val true u :=
       hEq.trans hChosen.symm
     simp only [Set.mem_singleton_iff]
     exact hEqTrue.trans hPaths
   · intro hπ
-    have hEq : π = GeodesicGeometry.signedCocyclePath B.1 false u :=
+    have hEq : π = GeodesicGeometry.signedCocyclePath B.val false u :=
       Set.mem_singleton_iff.mp hπ
     rw [hEq]
     exact hLeft
@@ -211,18 +211,18 @@ private theorem tie_at_diverging_successors
 
 private theorem later_divergence_contradicts_tie_level
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u x : Lattice)
-    (hTieLevel : ∀ x y, HasTie B.1 x → HasTie B.1 y →
+    (hTieLevel : ∀ x y, HasTie B.val x → HasTie B.val y →
       antidiagonalLevel x = antidiagonalLevel y)
     {π ρ : ℕ → Lattice} (hStart : π 0 = u)
     (hπRay : IsUpRightRay π) (hρRay : IsUpRightRay ρ)
-    (hπCal : CalibratesRay ω B.1 π) (hρCal : CalibratesRay ω B.1 ρ)
+    (hπCal : CalibratesRay ω B.val π) (hρCal : CalibratesRay ω B.val ρ)
     (hNe : π ≠ ρ) (k : ℕ) (hEqual : ∀ m, m ≤ k → π m = ρ m)
-    (hTieX : HasTie B.1 x)
+    (hTieX : HasTie B.val x)
     (hEarlier : antidiagonalLevel x < (u.1 + u.2) + (k : ℤ)) : False := by
   -- The repeated pair must diverge at or beyond its common prefix.
   obtain ⟨j, hkj, hSame, hDifferent⟩ :=
     exists_first_divergence_after hNe k hEqual
-  have hTieY := tie_at_diverging_successors B.1 ω hπRay hρRay hπCal hρCal j
+  have hTieY := tie_at_diverging_successors B.val ω hπRay hρRay hπCal hρCal j
     hSame hDifferent
   -- Its later tie contradicts the single antidiagonal shared by all ties.
   have hLevelY : antidiagonalLevel (π j) = (u.1 + u.2) + (j : ℤ) := by
@@ -234,12 +234,12 @@ private theorem later_divergence_contradicts_tie_level
 
 private theorem no_three_distinct_field_geodesics
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u : Lattice)
-    (hTieLevel : ∀ x y, HasTie B.1 x → HasTie B.1 y →
+    (hTieLevel : ∀ x y, HasTie B.val x → HasTie B.val y →
       antidiagonalLevel x = antidiagonalLevel y)
     {π₁ π₂ π₃ : ℕ → Lattice}
-    (hπ₁ : π₁ ∈ fieldGeodesics ω B.1 u)
-    (hπ₂ : π₂ ∈ fieldGeodesics ω B.1 u)
-    (hπ₃ : π₃ ∈ fieldGeodesics ω B.1 u)
+    (hπ₁ : π₁ ∈ fieldGeodesics ω B.val u)
+    (hπ₂ : π₂ ∈ fieldGeodesics ω B.val u)
+    (hπ₃ : π₃ ∈ fieldGeodesics ω B.val u)
     (hNe₁₂ : π₁ ≠ π₂) (hNe₁₃ : π₁ ≠ π₃) (hNe₂₃ : π₂ ≠ π₃) : False := by
   classical
   -- Each calibrated path starts at the root and follows recovering edges.
@@ -336,7 +336,7 @@ private theorem no_three_distinct_field_geodesics
     omega
   -- The singleton branch creates the first tie; the repeated pair must split later.
   rcases hSplit with h₁₂ | h₁₃ | h₂₃
-  · have hTieX := tie_at_diverging_successors B.1 ω hRay₁ hRay₃ hCal₁ hCal₃ n
+  · have hTieX := tie_at_diverging_successors B.val ω hRay₁ hRay₃ hCal₁ hCal₃ n
       hPrev.2 h₁₂.2
     have hEqualUntil : ∀ m, m ≤ k → π₁ m = π₂ m := by
       intro m hm
@@ -348,7 +348,7 @@ private theorem no_three_distinct_field_geodesics
         exact h₁₂.1
     exact later_divergence_contradicts_tie_level ω B u x hTieLevel
       hStart₁ hRay₁ hRay₂ hCal₁ hCal₂ hNe₁₂ k hEqualUntil hTieX hEarlier
-  · have hTieX := tie_at_diverging_successors B.1 ω hRay₁ hRay₂ hCal₁ hCal₂ n
+  · have hTieX := tie_at_diverging_successors B.val ω hRay₁ hRay₂ hCal₁ hCal₂ n
       hPrev.1 h₁₃.2
     have hEqualUntil : ∀ m, m ≤ k → π₁ m = π₃ m := by
       intro m hm
@@ -360,7 +360,7 @@ private theorem no_three_distinct_field_geodesics
         exact h₁₃.1
     exact later_divergence_contradicts_tie_level ω B u x hTieLevel
       hStart₁ hRay₁ hRay₃ hCal₁ hCal₃ hNe₁₃ k hEqualUntil hTieX hEarlier
-  · have hTieX := tie_at_diverging_successors B.1 ω hRay₁ hRay₂ hCal₁ hCal₂ n
+  · have hTieX := tie_at_diverging_successors B.val ω hRay₁ hRay₂ hCal₁ hCal₂ n
       hPrev.1 (fun h => h₂₃.2 h.symm)
     have hEqualUntil : ∀ m, m ≤ k → π₂ m = π₃ m := by
       intro m hm
@@ -377,15 +377,15 @@ private theorem no_three_distinct_field_geodesics
 root. -/
 theorem field_geodesics_at_most_two_of_one_tie_level
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (u : Lattice)
-    (hTieLevel : ∀ x y, HasTie B.1 x → HasTie B.1 y →
+    (hTieLevel : ∀ x y, HasTie B.val x → HasTie B.val y →
       antidiagonalLevel x = antidiagonalLevel y) :
-    HasAtMostTwo (fieldGeodesics ω B.1 u) := by
+    HasAtMostTwo (fieldGeodesics ω B.val u) := by
   classical
   -- One signed path ensures the set is nonempty.
-  let π₁ := GeodesicGeometry.signedCocyclePath B.1 true u
-  have hπ₁ : π₁ ∈ fieldGeodesics ω B.1 u := by
+  let π₁ := GeodesicGeometry.signedCocyclePath B.val true u
+  have hπ₁ : π₁ ∈ fieldGeodesics ω B.val u := by
     simpa [π₁] using signed_path_mem_field_geodesics ω B u true
-  by_cases hOnly : ∀ π, π ∈ fieldGeodesics ω B.1 u → π = π₁
+  by_cases hOnly : ∀ π, π ∈ fieldGeodesics ω B.val u → π = π₁
   · refine ⟨π₁, π₁, ?_⟩
     intro π hπ
     simp [hOnly π hπ]

@@ -22,7 +22,7 @@ theorem native_endpoint_power (L : ℕ) {h : ℝ} (hs : StableBand h)
     root L h p ^ n * conj (root L h r ^ n) =
       Complex.exp (I * (((n : ℝ) * h *
         (frequency h (modalRate L p) - frequency h (modalRate L r))) : ℝ)) := by
-  rw [root_eq_exp L hs, root_eq_exp L hs, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul,
+  rw [root_eq_exp L hs, root_eq_exp L hs, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul,
     ← Complex.exp_conj, ← Complex.exp_add]
   have hh (x : ℝ) : h * frequency h x = tickAngle h x := by
     unfold frequency
