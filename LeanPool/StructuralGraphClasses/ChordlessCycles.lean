@@ -31,8 +31,8 @@ theorem Walk.IsCycle.adj_getVert_iff_of_isChordless (hc : p.IsCycle) (hh : p.IsC
   have hn := hc.three_le_length
   have heq {a b : ℕ} (ha : a < p.length) (hb : b < p.length) :
       p.getVert a = p.getVert b ↔ a = b :=
-    ⟨hc.getVert_injOn' (by grind)
-      (by grind), congrArg p.getVert⟩
+    ⟨hc.getVert_injOn' (by simp only [Set.mem_Iio]; omega)
+      (by simp only [Set.mem_Iio]; omega), congrArg p.getVert⟩
   have hsub : G.Adj (p.getVert i) (p.getVert j) ↔
       p.toSubgraph.Adj (p.getVert i) (p.getVert j) :=
     ⟨fun h => Walk.adj_toSubgraph_iff_mem_edges.mpr
@@ -87,8 +87,8 @@ theorem Walk.IsCycle.cycleGraph_isIndContained_of_isChordless
   refine ⟨⟨⟨fun i => p.getVert i.val, ?_⟩, ?_⟩⟩
   · intro i j hij
     apply Fin.ext
-    exact hc.getVert_injOn' (by grind)
-      (by grind) hij
+    exact hc.getVert_injOn' (by simp only [Set.mem_Iio]; omega)
+      (by simp only [Set.mem_Iio]; omega) hij
   · intro i j
     exact (hc.adj_getVert_iff_of_isChordless hh i.isLt j.isLt).trans
       (cycleGraph_adj_iff_consecutive hc.three_le_length i j).symm
@@ -99,8 +99,8 @@ theorem Walk.IsCycle.twoK2_isIndContained_of_isChordless (hc : p.IsCycle)
     ((⊤ : SimpleGraph (Fin 2)) ⊕g (⊤ : SimpleGraph (Fin 2))).IsIndContained G := by
   have hne {i j : ℕ} (hi : i < p.length) (hj : j < p.length) (hij : i ≠ j) :
       p.getVert i ≠ p.getVert j := fun h => hij
-        (hc.getVert_injOn' (by grind)
-          (by grind) h)
+        (hc.getVert_injOn' (by simp only [Set.mem_Iio]; omega)
+          (by simp only [Set.mem_Iio]; omega) h)
   apply twoK2_isIndContained_of_adj (a := p.getVert 0) (b := p.getVert 1)
     (c := p.getVert 3) (d := p.getVert 4)
   · exact p.adj_getVert_succ (by omega)
