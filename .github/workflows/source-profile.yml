@@ -241,7 +241,8 @@ jobs:
             tar -C "$RUNNER_TEMP/parts/$number" --zstd -xf "$part/part.tar.zst"
           done
           node "$RUNNER_TEMP/profiler/scripts/pool-shard.cjs" merge "$RUNNER_TEMP/plan" "$RUNNER_TEMP/parts" "$RUNNER_TEMP/recording"
-          python3 "$RUNNER_TEMP/profiler/scripts/export-whole-pool.py" "$RUNNER_TEMP/recording" "$RUNNER_TEMP/export"
+          python3 "$RUNNER_TEMP/profiler/scripts/export-whole-pool.py" "$RUNNER_TEMP/recording" "$RUNNER_TEMP/export" \
+            --sources "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/${{ needs.plan.outputs.commit }}/"
           mkdir "$RUNNER_TEMP/export/shards"
           for part in "$RUNNER_TEMP"/parts/*/; do cp "$part/shard.json" "$RUNNER_TEMP/export/shards/$(basename "$part").json"; done
           du -sh "$RUNNER_TEMP/export"
