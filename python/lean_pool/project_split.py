@@ -1,0 +1,162 @@
+"""Divide one large project between parallel build jobs.
+
+A job can compile a module only together with everything it imports, so a part is
+a set of modules closed under imports. Modules that two parts import are compiled
+in both. The modules near the root of the project import most of it: a part with
+one of them would be the whole project again. They form the tail, which the job
+that assembles the pool compiles once it has the parts.
+"""
+
+from collections.abc import Iterator, Mapping, Sequence
+from dataclasses import dataclass
+
+# Summed build seconds of the modules that a four-core runner compiles in a second
+# (ErdosNesetril alone: 66,286 s in 4 h 59 min, run 50909774185).
+BUILD_RATE = 3.7
+# A module goes to the tail when it and its imports cost more than this share of
+# the project. The best share differs between projects, so each is tried.
+TAIL_SHARES = (0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 0.95)
+# Another part takes another runner. It must shorten the build by this much.
+WORTHWHILE = 0.9
+
+
+@dataclass(frozen=True)
+class Split:
+    """Modules of each part, the modules left over, and predicted seconds of each."""
+
+    parts: tuple[tuple[str, ...], ...]
+    tail: tuple[str, ...]
+    part_seconds: tuple[float, ...]
+    tail_seconds: float
+    elapsed: float
+
+
+def _ordered(imports: Mapping[str, Sequence[str]]) -> list[str]:
+    """List the modules with every import before its importers."""
+    order: list[str] = []
+    entered: set[str] = set()
+    for start in sorted(imports):
+        stack = [(start, False)]
+        while stack:
+            module, done = stack.pop()
+            if done:
+                order.append(module)
+            elif module not in entered:
+                entered.add(module)
+                stack.append((module, True))
+                stack.extend((name, False) for name in imports[module])
+    return order
+
+
+def _members(bits: int) -> Iterator[int]:
+    """The positions of the set bits, lowest first."""
+    while bits:
+        lowest = bits & -bits
+        yield lowest.bit_length() - 1
+        bits ^= lowest
+
+
+class _Project:
+    """A project's import graph. Module sets are the bits of an integer."""
+
+    def __init__(
+        self, imports: Mapping[str, Sequence[str]], seconds: Mapping[str, float]
+    ) -> None:
+        inside = {
+            module: [name for name in imported if name in imports]
+            for module, imported in imports.items()
+        }
+        self.order = _ordered(inside)
+        position = {module: index for index, module in enumerate(self.order)}
+        self.imports = [[position[n] for n in inside[m]] for m in self.order]
+        self.seconds = [seconds[module] for module in self.order]
+        self.closures: list[int] = []
+        for index, imported in enumerate(self.imports):
+            closure = 1 << index
+            for name in imported:
+                closure |= self.closures[name]
+            self.closures.append(closure)
+        self.closure_seconds = [self.total(closure) for closure in self.closures]
+
+    def total(self, modules: int) -> float:
+        """The summed build time of a set of modules."""
+        return sum(self.seconds[index] for index in _members(modules))
+
+    def elapsed(self, modules: int) -> float:
+        """Seconds one job needs: limited by its cores or by the longest chain."""
+        finished: dict[int, float] = {}
+        for index in _members(modules):
+            waits = (finished.get(name, 0.0) for name in self.imports[index])
+            finished[index] = self.seconds[index] + max(waits, default=0.0)
+        longest = max(finished.values(), default=0.0)
+        return max(self.total(modules) / BUILD_RATE, longest)
+
+    def divide(self, count: int, share: float) -> tuple[list[int], int]:
+        """Give each module and its imports to the part that grows least."""
+        everything = range(len(self.order))
+        limit = share * self.total((1 << len(self.order)) - 1)
+        tail = sum(1 << i for i in everything if self.closure_seconds[i] > limit)
+        parts, loads, placed = [0] * count, [0.0] * count, tail
+        for index in sorted(everything, key=lambda i: (-self.closure_seconds[i], i)):
+            if placed >> index & 1:
+                continue
+            closure = self.closures[index]
+            added = [self.total(closure & ~part) for part in parts]
+            chosen = min(range(count), key=lambda i: (loads[i] + added[i], i))
+            parts[chosen] |= closure
+            loads[chosen] += added[chosen]
+            placed |= closure
+        return [part for part in parts if part], tail
+
+    def split(self, count: int, share: float) -> Split:
+        """Describe one way to divide the project."""
+        parts, tail = self.divide(count, share)
+        slowest = max((self.elapsed(part) for part in parts), default=0.0)
+        return Split(
+            parts=tuple(self.names(part) for part in parts),
+            tail=self.names(tail),
+            part_seconds=tuple(self.total(part) for part in parts),
+            tail_seconds=self.total(tail),
+            elapsed=slowest + self.elapsed(tail),
+        )
+
+    def names(self, modules: int) -> tuple[str, ...]:
+        """The names of a set of modules, imports first."""
+        return tuple(self.order[index] for index in _members(modules))
+
+
+def split_project(
+    imports: Mapping[str, Sequence[str]], seconds: Mapping[str, float], limit: float
+) -> Split | None:
+    """Divide a project so that no part costs more than `limit` seconds, if it can.
+
+    Takes the fewest parts that stay below the limit, and one more only when that
+    shortens the build. None when no division is worth another runner, as with a
+    project whose modules form one long chain.
+
+    Args:
+        imports: What each of the project's modules imports. Modules outside the
+            project may be named and are ignored.
+        seconds: The build time of each of the project's modules.
+        limit: The summed build seconds one job should carry.
+    """
+    project = _Project(imports, seconds)
+    whole = (1 << len(project.order)) - 1
+    total = project.total(whole)
+    if total <= limit:
+        return None
+    best: Split | None = None
+    shortest = project.elapsed(whole)
+    for count in range(2, int(total // limit) + 3):
+        tries = [project.split(count, share) for share in TAIL_SHARES]
+        found = min(
+            (split for split in tries if len(split.parts) > 1),
+            key=lambda split: split.elapsed,
+            default=None,
+        )
+        if found is None or found.elapsed > WORTHWHILE * shortest:
+            continue
+        best, shortest = found, found.elapsed
+        if max(best.part_seconds) <= limit:
+            break
+    return best

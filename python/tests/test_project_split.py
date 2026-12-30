@@ -1,0 +1,73 @@
+"""Tests for dividing one large project between parallel build jobs."""
+
+import random
+
+import pytest
+
+from lean_pool.project_split import BUILD_RATE, Split, split_project
+
+HOUR = 3600.0
+
+
+def _check(imports: dict[str, list[str]], split: Split) -> None:
+    """Every module is built, and no part needs a module it does not have."""
+    parts = [set(part) for part in split.parts]
+    assert set(split.tail).union(*parts) == set(imports)
+    assert not set(split.tail) & set().union(*parts)
+    for part in parts:
+        for module in part:
+            assert {name for name in imports[module] if name in imports} <= part
+
+
+def test_independent_certificates_are_shared_out_evenly() -> None:
+    """The common case: many expensive leaves on a cheap base, and one index."""
+    leaves = {f"P.Cert{index}": ["P.Base", "Mathlib.Order"] for index in range(40)}
+    imports = {"P.Base": ["Mathlib.Order"], **leaves, "P": list(leaves)}
+    seconds = dict.fromkeys(imports, HOUR / 2) | {"P.Base": 60.0, "P": 1.0}
+    split = split_project(imports, seconds, 12 * HOUR)
+    assert split is not None
+    _check(imports, split)
+    assert len(split.parts) == 2
+    assert split.tail == ("P",)
+    assert split.part_seconds == pytest.approx((10 * HOUR + 60, 10 * HOUR + 60))
+    assert split.elapsed == pytest.approx((10 * HOUR + 60 + 1) / BUILD_RATE, rel=0.01)
+
+
+def test_more_work_gets_more_parts() -> None:
+    """A growing project is divided further, without a list to maintain."""
+    counts = []
+    for leaves in (20, 50, 100):
+        imports = {f"P.Cert{index}": [] for index in range(leaves)}
+        split = split_project(imports, dict.fromkeys(imports, HOUR / 2), 12 * HOUR)
+        counts.append(1 if split is None else len(split.parts))
+    assert counts == [1, 3, 5]
+
+
+def test_a_project_below_the_limit_stays_whole() -> None:
+    """An optimized project is no longer divided once its times say so."""
+    imports = {f"P.Cert{index}": [] for index in range(40)}
+    assert split_project(imports, dict.fromkeys(imports, HOUR / 2), 12 * HOUR)
+    assert split_project(imports, dict.fromkeys(imports, HOUR / 4), 12 * HOUR) is None
+
+
+def test_a_chain_of_imports_stays_whole() -> None:
+    """More runners cannot shorten a chain, so it gets no second one."""
+    imports = {f"P.Step{index:02d}": [f"P.Step{index - 1:02d}"] for index in range(40)}
+    assert split_project(imports, dict.fromkeys(imports, HOUR), 12 * HOUR) is None
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_random_graphs_are_divided_completely_and_repeatably(seed: int) -> None:
+    """Parts stay closed under imports, whatever the order of the input."""
+    source = random.Random(seed)
+    names = [f"P.M{index:03d}" for index in range(300)]
+    imports = {
+        name: source.sample(names[:index], min(index, source.randint(0, 3)))
+        for index, name in enumerate(names)
+    }
+    seconds = {name: source.uniform(1, 600) for name in names}
+    split = split_project(imports, seconds, 4 * HOUR)
+    shuffled = source.sample(names, len(names))
+    assert split == split_project({n: imports[n] for n in shuffled}, seconds, 4 * HOUR)
+    if split is not None:
+        _check(imports, split)

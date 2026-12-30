@@ -5,8 +5,10 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
     {"mode": "skip" | "projects" | "single" | "sharded",
      "projects": "ProjA ProjB",  (only for `projects`)
      "shard_count": <int>,
-     "matrix": {"include": [{"shard": "00", "projects": "ProjA ProjB"}, ...]},
+     "matrix": {"include": [{"shard": "00", "projects": "ProjA ProjB",
+                             "parts": "ProjC (part 1 of 2)"}, ...]},
      "shard_seconds": [<predicted CPU seconds per shard>, ...],
+     "tail_seconds": <predicted CPU seconds left to the assembling job>,
      "reason": "<human-readable explanation>"}
 
 `skip` handles a change that the Lean jobs never read: an exact README-only
@@ -33,16 +35,22 @@ its queue group, planned from saved results, will not run those jobs.
 Everything is computed at run time from the repository tree and the diff,
 so there is no static shard assignment to maintain as the pool grows.
 Projects are the shard unit because few pool projects import each other;
-a shard compiles again what its projects import from another shard.
+a shard compiles again what its projects import from another shard. A project
+that must compile for longer than one job should (`SHARD_SECONDS`) is divided
+into parts by its import graph (`lean_pool.project_split`), and the few modules
+that need several parts are left to the job that assembles the pool. A pull
+request that changes a single project is sharded too when one job would take
+that long.
 Shards are balanced by predicted build cost using greedy
 longest-processing-time assignment, deterministically (ties break on
-name). A project's cost is its measured CPU seconds from a cold build
-(`build-costs.json`, written by `measure-build-costs.py`); a project
-without a measurement is estimated from its Lean source size, scaled by
-the measured projects' seconds per byte. File count is a poor proxy: a
-certificate project can hold a few files that each take 15 minutes of
-kernel checking. Whether to shard, and how many shards, still depends on
-file count.
+name). A module's cost is the time that CI recorded when it last compiled it
+(`lean_pool.build_times`). A module without one is estimated from its source
+size and its project's seconds per byte. Those come from the project's recorded
+modules, else from `build-costs.json` (written by `measure-build-costs.py`),
+else from the whole pool. Costs only balance the shards: with wrong ones a job
+takes longer, and the assembling job still compiles whatever is missing. File
+count is a poor proxy: a certificate project can hold a few files that each take
+15 minutes of kernel checking.
 
 Environment:
     CHANGED_FILES_PATH
@@ -59,21 +67,29 @@ Environment:
     MINIMAL_BUILD   "true" when Exposition Verify waits for this run's build.
     SAVED_RECEIPTS  The file of saved lint and quality passes that this run can
                     reuse (it may be missing). Unset: do not consider them.
+    BUILD_TIMES     The file of recorded build times (it may be missing).
+    SHARD_MODULES   Directory that gets `<shard>.txt`, the modules each shard
+                    builds, one per line. Unset: the caller builds the shards'
+                    `projects`, so no project is divided.
 """
 
 import ast
+import functools
 import json
 import math
 import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterable
 from itertools import batched
 from pathlib import Path
 
 try:
     from yaml import YAMLError
 
+    from lean_pool.build_times import load as load_build_times
+    from lean_pool.project_split import split_project
     from lean_pool.registry import combine
     from lean_pool.validation_cache import read_receipts, unvalidated_units
 except ImportError:  # The Lake cache workflow plans without the Python tooling.
@@ -91,6 +107,10 @@ FILES_PER_SHARD = 250
 # costs that are off. Balancing fourteen shards to the costliest project had
 # put every one of them near the limit: 19.7 such hours each on 2026-12-29.
 SHARD_SECONDS = 12 * 3600
+# A project without any measurement may cost this many times what its size
+# suggests (nine in ten cost less than 3.2 times, 2026-12-29). It counts at this
+# much when the question is whether one job can compile it.
+UNMEASURED_CAUTION = 4
 # Predicted cost may ask for more shards than files do, up to this many: a
 # whole-pool run must leave runners for the other pull requests.
 SHARD_LIMIT = 40
@@ -133,6 +153,14 @@ REVIEW_ONLY_PYTHON = {
     for module in ("queue_guard", "review")
     for path in (f"python/lean_pool/{module}.py", f"python/tests/test_{module}.py")
 }
+# How reading the sources' imports can fail; the plan then does without them.
+IMPORT_ERRORS = (
+    OSError,
+    subprocess.SubprocessError,
+    ValueError,
+    TypeError,
+    KeyError,
+)
 MODULE_MENTION = re.compile(r"\blean_pool((?:[./]\w+)+)")
 TEST_MENTION = re.compile(r"\bpython/tests/test_\w+\.py\b")
 
@@ -259,8 +287,8 @@ def stale_validation(units: set[str]) -> str | None:
     )
 
 
-def full_reason(changed_files: list[str], units: set[str]) -> str | None:
-    """Why the whole pool is built or validated in shards, or None if it is not."""
+def rebuild_reason(changed_files: list[str]) -> str | None:
+    """Why the whole pool is built in shards, or None if it is not."""
     if os.environ.get("FORCE_FULL", "") == "true":
         return "full rebuild requested"
     if os.environ.get("COLD", "") == "true":
@@ -269,17 +297,41 @@ def full_reason(changed_files: list[str], units: set[str]) -> str | None:
         return "shared compiler or build inputs changed"
     if os.environ.get("DIFF_AVAILABLE", "true") == "false":
         return "no diff available for this event"
-    return stale_validation(units)
+    return None
 
 
-def unit_sources() -> dict[str, list[Path]]:
+class PoolSources(dict[str, list[Path]]):
+    """The sources of each unit; their imports and costs once somebody asks."""
+
+    @functools.cached_property
+    def imports(self) -> dict[Path, list[str]]:
+        """The modules each source imports; reading them takes 20 seconds."""
+        paths = [path for unit in self.values() for path in unit]
+        return {
+            path: modules
+            for batch in batched(paths, 2048)
+            for path, modules in zip(batch, imported_modules(batch), strict=True)
+        }
+
+    @functools.cached_property
+    def costs(self) -> "PoolCosts":
+        """The predicted build time of each source."""
+        return PoolCosts(self)
+
+
+def module_name(path: Path) -> str:
+    """`LeanPool/A/B.lean` -> `LeanPool.A.B`."""
+    return ".".join(path.with_suffix("").parts)
+
+
+def unit_sources() -> PoolSources:
     """Map each pool build unit to its Lean sources.
 
     A unit is a project directory (plus its umbrella module) or, for
     single-file projects like `LeanPool/CramerWold.lean`, the bare
     top-level module itself.
     """
-    units: dict[str, list[Path]] = {}
+    units = PoolSources()
     for entry in Path("LeanPool").iterdir():
         if entry.is_dir() and entry.name != "projects":
             sources = list(entry.rglob("*.lean"))
@@ -348,13 +400,54 @@ def project_costs(
         return {name: float(size) for name, size in source_bytes.items()}
 
 
-def predicted_costs(sources: dict[str, list[Path]]) -> dict[str, float]:
+class PoolCosts:
+    """Predicted build seconds of every source, from what CI measured."""
+
+    def __init__(self, sources: PoolSources) -> None:
+        """Take recorded times where there are any, and estimate the others."""
+        recorded = os.environ.get("BUILD_TIMES")
+        times = load_build_times(Path(recorded)) if recorded and combine else {}
+        self.measured = load_measured_costs()
+        self.sources: dict[Path, float] = {}
+        sizes = {
+            name: {path: path.stat().st_size for path in paths}
+            for name, paths in sources.items()
+        }
+        unit_bytes = {name: sum(paths.values()) for name, paths in sizes.items()}
+        for name, paths in sizes.items():
+            known = [path for path in paths if module_name(path) in times]
+            known_bytes = sum(paths[path] for path in known)
+            # The recorded modules speak for the project once they are half of it.
+            if known_bytes and 2 * known_bytes >= unit_bytes[name]:
+                seconds = math.fsum(times[module_name(path)] for path in known)
+                self.measured[name] = seconds * unit_bytes[name] / known_bytes
+        costs = project_costs(unit_bytes, self.measured)
+        # Without a measurement the costs above are source bytes, not seconds.
+        known_units = [name for name in sources if name in self.measured]
+        self.in_seconds = sum(unit_bytes[name] for name in known_units) > 0 and all(
+            costs[name] == self.measured[name] for name in known_units
+        )
+        for name, paths in sizes.items():
+            rate = costs[name] / unit_bytes[name] if unit_bytes[name] else 0.0
+            for path, size in paths.items():
+                self.sources[path] = times.get(module_name(path), size * rate)
+
+    def of(self, paths: Iterable[Path]) -> float:
+        """The summed build seconds of these sources."""
+        return math.fsum(self.sources[path] for path in paths)
+
+    def fits_one_job(self, units: dict[str, list[Path]]) -> bool:
+        """Whether one job can compile these sources of these units in time."""
+        seconds = math.fsum(
+            self.of(paths) * (1 if name in self.measured else UNMEASURED_CAUTION)
+            for name, paths in units.items()
+        )
+        return not self.in_seconds or seconds <= SHARD_SECONDS
+
+
+def predicted_costs(sources: PoolSources) -> dict[str, float]:
     """Predict every unit's build cost from its sources and the measurements."""
-    source_bytes = {
-        name: sum(path.stat().st_size for path in paths)
-        for name, paths in sources.items()
-    }
-    return project_costs(source_bytes, load_measured_costs())
+    return {name: sources.costs.of(paths) for name, paths in sources.items()}
 
 
 def dirty_projects(changed_files: list[str], known: set[str]) -> set[str]:
@@ -398,19 +491,43 @@ def imported_modules(paths: tuple[Path, ...]) -> list[list[str]]:
     return imports
 
 
-def project_imports(sources: dict[str, list[Path]]) -> dict[str, set[str]]:
+def project_imports(sources: PoolSources) -> dict[str, set[str]]:
     """Map each project to its direct dependencies on other pool projects."""
     owners = {path: project for project, paths in sources.items() for path in paths}
     imports: dict[str, set[str]] = {}
-    for paths in batched(owners, 2048):
-        for path, modules in zip(paths, imported_modules(paths), strict=True):
-            project = owners[path]
-            for module in modules:
-                prefix, _, remainder = module.partition(".")
-                imported = remainder.split(".", 1)[0]
-                if prefix == "LeanPool" and imported in sources and imported != project:
-                    imports.setdefault(project, set()).add(imported)
+    for path, modules in sources.imports.items():
+        project = owners[path]
+        for module in modules:
+            prefix, _, remainder = module.partition(".")
+            imported = remainder.split(".", 1)[0]
+            if prefix == "LeanPool" and imported in sources and imported != project:
+                imports.setdefault(project, set()).add(imported)
     return imports
+
+
+def recompiled_sources(
+    changed_files: list[str], sources: PoolSources
+) -> dict[str, list[Path]] | None:
+    """The sources that a change makes Lake compile again, by unit.
+
+    Those are the changed ones and all that import them. None when the imports
+    cannot be read.
+    """
+    importers: dict[str, set[str]] = {}
+    try:
+        for path, modules in sources.imports.items():
+            for module in modules:
+                importers.setdefault(module, set()).add(module_name(path))
+    except IMPORT_ERRORS as error:
+        print(f"warning: planning without imports: {error}", file=sys.stderr)
+        return None
+    changed = {module_name(Path(path)) for path in changed_files}
+    stale = reachable(changed, importers)
+    found = {
+        name: [path for path in paths if module_name(path) in stale]
+        for name, paths in sources.items()
+    }
+    return {name: paths for name, paths in found.items() if paths}
 
 
 def card_project(card: Path) -> str | None:
@@ -439,7 +556,7 @@ def touched_project(path: str) -> str | None:
 
 
 def reachable(start: set[str], edges: dict[str, set[str]]) -> set[str]:
-    """Every project that the edges lead to from these ones, themselves included."""
+    """All that the edges lead to from these names, themselves included."""
     seen, queue = set(start), list(start)
     while queue:
         found = edges.get(queue.pop(), set()) - seen
@@ -448,15 +565,14 @@ def reachable(start: set[str], edges: dict[str, set[str]]) -> set[str]:
     return seen
 
 
-def affected_projects(
-    changed_files: list[str], sources: dict[str, list[Path]]
-) -> set[str]:
+def affected_projects(changed_files: list[str], sources: PoolSources) -> set[str]:
     """The changed projects and all that import them, if compiling them is cheap.
 
     A job for these projects alone starts from an empty build, so it compiles
     them and their imports in full. Files that the change writes are compiled
     in any plan; the others may cost at most `RECOMPILE_SECONDS`. Empty when
-    they cost more, or when a changed file belongs to no present project.
+    they cost more, when one job cannot compile them all in time, or when a
+    changed file belongs to no present project.
     """
     touched = {touched_project(path) for path in changed_files}
     projects = {name for name in touched if name is not None}
@@ -464,13 +580,7 @@ def affected_projects(
         return set()
     try:
         imports = project_imports(sources)
-    except (
-        OSError,
-        subprocess.SubprocessError,
-        ValueError,
-        TypeError,
-        KeyError,
-    ) as error:
+    except IMPORT_ERRORS as error:
         print(f"warning: falling back to a pool build: {error}", file=sys.stderr)
         return set()
     importers: dict[str, set[str]] = {}
@@ -481,9 +591,11 @@ def affected_projects(
     compiled = reachable(affected, imports)
     if needs_shards(compiled, {name: len(sources[name]) for name in compiled}):
         return set()
-    changed, costs = set(changed_files), predicted_costs(sources)
+    changed, costs = set(changed_files), sources.costs
+    if not costs.fits_one_job({name: sources[name] for name in compiled}):
+        return set()
     recompiled = math.fsum(
-        costs[name]
+        costs.of(sources[name])
         for name in compiled
         if any(path.as_posix() not in changed for path in sources[name])
     )
@@ -509,66 +621,150 @@ def assign_shards(
     return [(load, names) for load, names in zip(loads, members) if names]
 
 
-def planned_shards(
-    sources: dict[str, list[Path]],
-    targets: set[str],
-    measured: dict[str, float] | None = None,
-) -> int:
-    """Choose how many shards build `targets`.
+def planned_shards(files: int, costs: list[float], in_seconds: bool) -> int:
+    """Choose how many shards build these files.
 
-    File count decides for ordinary changes. Predicted cost raises the
-    number when the files are expensive, so that each shard's build fits a
-    job with time to spare. A project that costs more than a shard's share
-    fills one shard whatever it costs, so it counts as one; the others are
-    divided by the share.
-
-    Costs count only when they are seconds. `project_costs` falls back to
-    source bytes when it cannot calibrate, and with no measured unit in
-    the pool its estimates are bytes too; then only the file count is used.
+    File count decides for ordinary changes. Predicted cost raises the number
+    when the files are expensive, so that each shard's build fits a job with
+    time to spare. An item that costs more than a shard's share fills one shard
+    whatever it costs, so it counts as one; the others are divided by the share.
 
     Args:
-        sources: Every unit's source files.
-        targets: The units to build.
-        measured: Measured seconds per unit; the checked-in table if None.
+        files: How many sources the shards build.
+        costs: The cost of each item to assign, a project or a part of one.
+        in_seconds: Whether the costs are seconds. Uncalibrated ones are source
+            bytes; then only the file count is used.
     """
-    files = sum(len(sources[name]) for name in targets)
     by_files = min(MAX_SHARDS, math.ceil(files / FILES_PER_SHARD))
-    measured = load_measured_costs() if measured is None else measured
-    source_bytes = {
-        name: sum(path.stat().st_size for path in paths)
-        for name, paths in sources.items()
-    }
-    costs = project_costs(source_bytes, measured)
-    known = [name for name in sources if name in measured]
-    calibrated = sum(source_bytes[name] for name in known) > 0 and all(
-        costs[name] == measured[name] for name in known
-    )
     by_cost = 0
-    if calibrated:
-        alone = [name for name in targets if costs[name] > SHARD_SECONDS]
-        shared = math.fsum(costs[name] for name in targets if name not in alone)
-        by_cost = len(alone) + math.ceil(shared / SHARD_SECONDS)
+    if in_seconds:
+        shared = [cost for cost in costs if cost <= SHARD_SECONDS]
+        alone = len(costs) - len(shared)
+        by_cost = alone + math.ceil(math.fsum(shared) / SHARD_SECONDS)
     return min(SHARD_LIMIT, max(2, by_files, by_cost))
 
 
+def divided(
+    paths: list[Path], imports: dict[Path, list[str]], seconds: dict, limit: float
+) -> tuple[list[list[str]], float] | None:
+    """Divide a project's modules into parts of at most `limit` seconds.
+
+    Returns the parts and the seconds left to the assembling job, or None when
+    the project stays whole.
+    """
+    split = split_project(
+        {module_name(path): imports[path] for path in paths},
+        {module_name(path): seconds[path] for path in paths},
+        limit,
+    )
+    return split and ([list(part) for part in split.parts], split.tail_seconds)
+
+
 def sharded_plan(
-    sources: dict[str, list[Path]], targets: set[str], shard_count: int, reason: str
+    sources: PoolSources,
+    targets: set[str],
+    reason: str,
+    *,
+    limits: dict[str, float] | None = None,
+    recompiled: dict[str, list[Path]] | None = None,
 ) -> dict:
-    """Bin-pack `targets` into cost-balanced shards and describe the plan."""
-    costs = predicted_costs(sources)
-    shards = assign_shards({name: costs[name] for name in targets}, shard_count)
+    """Bin-pack `targets` into cost-balanced shards and describe the plan.
+
+    Args:
+        sources: Every unit's sources.
+        targets: The units to build.
+        reason: Why the build is sharded.
+        limits: The units that may be divided, each with the summed build
+            seconds one job should carry.
+        recompiled: The sources that Lake compiles again, by unit; the others
+            cost nothing. None: all of them.
+    """
+    costs = sources.costs
+    seconds = costs.sources
+    if recompiled is not None:
+        stale = {path for paths in recompiled.values() for path in paths}
+        seconds = {path: cost * (path in stale) for path, cost in seconds.items()}
+    unit_costs = {n: math.fsum(seconds[p] for p in sources[n]) for n in targets}
+    modules = {name: [module_name(path) for path in sources[name]] for name in targets}
+    parts: set[str] = set()
+    tail = 0.0
+    large = [n for n in sorted(limits or {}) if unit_costs[n] > limits[n]]
+    if large and costs.in_seconds and os.environ.get("SHARD_MODULES"):
+        try:
+            imports = sources.imports
+        except IMPORT_ERRORS as error:
+            print(f"warning: dividing no project: {error}", file=sys.stderr)
+            large = []
+        for name in large:
+            split = divided(sources[name], imports, seconds, limits[name])
+            if split is None:
+                continue
+            del modules[name], unit_costs[name]
+            cost_of = {module_name(path): seconds[path] for path in sources[name]}
+            for index, part in enumerate(split[0], start=1):
+                label = f"{name} (part {index} of {len(split[0])})"
+                parts.add(label)
+                modules[label] = part
+                unit_costs[label] = math.fsum(cost_of[module] for module in part)
+            tail += split[1]
+            reason += f"; {name} in {len(split[0])} parts"
+    files = sum(len(sources[name]) for name in targets)
+    count = planned_shards(files, list(unit_costs.values()), costs.in_seconds)
+    shards = assign_shards(unit_costs, count)
+    members = {f"{i:02d}": sorted(names) for i, (_, names) in enumerate(shards)}
     return {
         "mode": "sharded",
         "shard_count": len(shards),
         "matrix": {
             "include": [
-                {"shard": f"{index:02d}", "projects": " ".join(sorted(members))}
-                for index, (_, members) in enumerate(shards)
+                {
+                    "shard": shard,
+                    "projects": " ".join(name for name in names if name not in parts),
+                    "parts": ", ".join(name for name in names if name in parts),
+                }
+                for shard, names in members.items()
             ]
         },
         "shard_seconds": [round(load) for load, _ in shards],
+        "tail_seconds": round(tail),
         "reason": f"sharded ({len(shards)}): {reason}",
+        "modules": {
+            shard: sorted({module for name in names for module in modules[name]})
+            for shard, names in members.items()
+        },
     }
+
+
+def trial_plan(sources: PoolSources) -> dict:
+    """Try an edited workflow's shard jobs on cheap projects, one of them divided."""
+    costs = predicted_costs(sources)
+    cheap = sorted(costs, key=lambda name: (costs[name], name))
+    limits: dict[str, float] = {}
+    if os.environ.get("SHARD_MODULES"):
+        try:
+            limits = divisible(sources, costs, cheap[2:])
+        except IMPORT_ERRORS as error:
+            print(f"warning: trying no divided project: {error}", file=sys.stderr)
+    return sharded_plan(
+        sources,
+        {*cheap[:2], *limits},
+        "try the edited workflow's jobs",
+        limits=limits,
+    )
+
+
+def divisible(
+    sources: PoolSources, costs: dict[str, float], names: list[str]
+) -> dict[str, float]:
+    """The first project here that can be divided, with the limit that does it.
+
+    Most cheap projects are one chain of imports, so this may try a hundred.
+    """
+    for name in names:
+        limit = 0.75 * costs[name]
+        if divided(sources[name], sources.imports, sources.costs.sources, limit):
+            return {name: limit}
+    return {}
 
 
 def needs_shards(targets: set[str], file_counts: dict[str, int]) -> bool:
@@ -602,20 +798,29 @@ def plan_build(changed_files: list[str]) -> dict:
         if affected:
             return projects_plan(affected)
 
-    reason = full_reason(changed_files, set(sources))
-    if reason:
-        targets = set(sources)
-        return sharded_plan(sources, targets, planned_shards(sources, targets), reason)
+    limits = dict.fromkeys(sources, float(SHARD_SECONDS))
+    if reason := rebuild_reason(changed_files):
+        return sharded_plan(sources, set(sources), reason, limits=limits)
+    # Here the saved build is replayed, so no project takes long to build.
+    if reason := stale_validation(set(sources)):
+        return sharded_plan(sources, set(sources), reason)
     file_counts = {name: len(paths) for name, paths in sources.items()}
     targets = dirty_projects(changed_files, set(sources))
     files = sum(file_counts[name] for name in targets)
     reason = f"{len(targets)} dirty project(s), {files} files"
-    if needs_shards(targets, file_counts):
-        return sharded_plan(sources, targets, planned_shards(sources, targets), reason)
+    recompiled = None
+    # The queue and main start from the outputs of the pull request's own run.
+    if event == "pull_request" and targets:
+        recompiled = recompiled_sources(changed_files, sources)
+    slow = recompiled is not None and not sources.costs.fits_one_job(recompiled)
+    if slow or needs_shards(targets, file_counts):
+        targets |= (recompiled or {}).keys()
+        limits = {name: limits[name] for name in targets}
+        return sharded_plan(
+            sources, targets, reason, limits=limits, recompiled=recompiled
+        )
     if event == "pull_request" and LEAN_WORKFLOW in changed_files:
-        costs = predicted_costs(sources)
-        cheapest = sorted(costs, key=lambda name: (costs[name], name))[:2]
-        return sharded_plan(sources, set(cheapest), 2, "try the edited workflow's jobs")
+        return trial_plan(sources)
     return {
         "mode": "single",
         "shard_count": 1,
@@ -645,6 +850,11 @@ def main() -> None:
         }
     else:
         plan = plan_build(changed_files)
+    modules = plan.pop("modules", {})
+    if directory := os.environ.get("SHARD_MODULES"):
+        Path(directory).mkdir(parents=True, exist_ok=True)
+        for shard, names in modules.items():
+            Path(directory, f"{shard}.txt").write_text("\n".join(names) + "\n")
     print(json.dumps(plan))
 
 

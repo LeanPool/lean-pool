@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import runpy
 import shutil
@@ -687,3 +688,208 @@ def test_checked_in_costs_are_well_formed() -> None:
     assert PLANNER["load_measured_costs"]() == {
         name: float(value) for name, value in seconds.items()
     }
+
+
+HOUR = 3600.0
+
+
+@pytest.fixture
+def giant_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A pool with one project too large for a job, and the times CI recorded.
+
+    `Giant` has forty certificates of half an hour on one base, and an index that
+    imports them all. The parser is replaced, because Python CI has no Lean.
+    """
+    pool = tmp_path / "pool/LeanPool"
+    certificates = [f"Cert{index:02d}" for index in range(40)]
+    files = {f"Giant/{name}": ["LeanPool.Giant.Base"] for name in certificates}
+    files |= {"Giant/Base": ["Mathlib.Order.Basic"]}
+    files["Giant/Imports"] = [f"LeanPool.Giant.{name}" for name in certificates]
+    files |= {f"Small{index}/Main": [] for index in range(6)}
+    files["Reader/Main"] = ["LeanPool.Giant.Cert00"]
+    seconds = dict.fromkeys(files, 60.0)
+    seconds |= {f"Giant/{name}": HOUR / 2 for name in certificates}
+    for name, imports in files.items():
+        path = pool / f"{name}.lean"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(f"import {module}\n" for module in imports))
+    times = {f"LeanPool.{n.replace('/', '.')}": value for n, value in seconds.items()}
+    recorded = tmp_path / "build-times.json"
+    recorded.write_text(json.dumps({"version": 1, "seconds": times}))
+    monkeypatch.setitem(
+        PLANNER["PoolSources"].imports.func.__globals__,
+        "imported_modules",
+        lambda paths: [
+            [line.removeprefix("import ") for line in path.read_text().splitlines()]
+            for path in paths
+        ],
+    )
+    monkeypatch.setenv("BUILD_TIMES", str(recorded))
+    monkeypatch.setenv("SHARD_MODULES", str(tmp_path / "shards"))
+    return tmp_path / "pool"
+
+
+def _shard_modules(pool: Path) -> dict[str, list[str]]:
+    """The module list that each shard gets."""
+    return {
+        path.stem: path.read_text().split()
+        for path in sorted((pool.parent / "shards").glob("*.txt"))
+    }
+
+
+def test_a_cold_build_divides_a_project_too_large_for_one_job(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Its parts go to different shards; the index is left to the last job."""
+    plan = _plan(monkeypatch, capsys, root=giant_pool, COLD="true")
+    include = plan["matrix"]["include"]
+    parts = [entry["parts"] for entry in include if entry["parts"]]
+    assert sorted(parts) == ["Giant (part 1 of 2)", "Giant (part 2 of 2)"]
+    assert "Giant in 2 parts" in plan["reason"]
+    assert "modules" not in plan
+    projects = [name for entry in include for name in entry["projects"].split()]
+    assert sorted(projects) == ["Reader", *(f"Small{index}" for index in range(6))]
+    lists = _shard_modules(giant_pool)
+    assert list(lists) == [entry["shard"] for entry in include]
+    built = {module for modules in lists.values() for module in modules}
+    everything = {
+        ".".join(path.relative_to(giant_pool).with_suffix("").parts)
+        for path in giant_pool.rglob("*.lean")
+    }
+    assert everything - built == {"LeanPool.Giant.Imports"}
+    assert plan["tail_seconds"] == 60
+    assert max(plan["shard_seconds"]) <= PLANNER["SHARD_SECONDS"]
+
+
+@pytest.mark.parametrize("obstacle", ["parser", "caller", "times"])
+def test_projects_stay_whole_when_they_cannot_be_divided(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    obstacle: str,
+) -> None:
+    """Without imports, module lists or times, a shard still builds each project."""
+
+    def failed_parse(paths: list[Path]) -> None:
+        raise ValueError("no parser")
+
+    if obstacle == "parser":
+        monkeypatch.setitem(
+            PLANNER["PoolSources"].imports.func.__globals__,
+            "imported_modules",
+            failed_parse,
+        )
+    elif obstacle == "caller":
+        monkeypatch.delenv("SHARD_MODULES")
+    else:
+        monkeypatch.delenv("BUILD_TIMES")
+    plan = _plan(monkeypatch, capsys, root=giant_pool, COLD="true")
+    include = plan["matrix"]["include"]
+    assert not any(entry["parts"] for entry in include)
+    projects = [name for entry in include for name in entry["projects"].split()]
+    assert sorted(projects) == sorted(PLANNER["unit_sources"]())
+
+
+@pytest.mark.parametrize(
+    ("changed", "mode"),
+    [
+        # Everything in the project imports it: 20 hours of compilation.
+        ("LeanPool/Giant/Base.lean", "sharded"),
+        # Only the index and one other project import it.
+        ("LeanPool/Giant/Cert00.lean", "single"),
+        ("LeanPool/Giant/Imports.lean", "single"),
+    ],
+)
+def test_a_pull_request_is_sharded_by_what_it_makes_lake_compile(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    changed: str,
+    mode: str,
+) -> None:
+    """A single project is divided too, but only when the change is that large."""
+    environment = {
+        "EVENT_NAME": "pull_request",
+        "CHANGED_FILES_PATH": str(giant_pool.parent / "changed.txt"),
+    }
+    plan = _plan(monkeypatch, capsys, [changed], root=giant_pool, **environment)
+    assert plan["mode"] == mode
+    if mode == "sharded":
+        parts = {entry["parts"] for entry in plan["matrix"]["include"]}
+        assert {"Giant (part 1 of 2)", "Giant (part 2 of 2)"} <= parts
+        # `Reader` imports the project, so its shard compiles it again.
+        assert any("Reader" in e["projects"] for e in plan["matrix"]["include"])
+    # The queue and main take over the pull request's outputs.
+    environment["EVENT_NAME"] = "merge_group"
+    plan = _plan(monkeypatch, capsys, [changed], root=giant_pool, **environment)
+    assert plan["mode"] == "single"
+
+
+def test_a_new_project_without_times_is_sharded_when_it_may_be_too_slow(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The import of ErdosNesetril took 355 of a job's 360 minutes."""
+    recorded = Path(os.environ["BUILD_TIMES"])
+    document = json.loads(recorded.read_text())
+    # `Small0` sets the pool's rate: a byte takes one second.
+    document["seconds"] = {"LeanPool.Small0.Main": 10.0}
+    recorded.write_text(json.dumps(document))
+    monkeypatch.setitem(
+        PLANNER["PoolCosts"].__init__.__globals__, "load_measured_costs", dict
+    )
+    (giant_pool / "LeanPool/Small0/Main.lean").write_text("-" * 10)
+    new = giant_pool / "LeanPool/New"
+    new.mkdir()
+    changed = []
+    environment = {
+        "EVENT_NAME": "pull_request",
+        "CHANGED_FILES_PATH": str(giant_pool.parent / "changed.txt"),
+    }
+    for hours, mode in ((2, "projects"), (4, "sharded")):
+        for index in range(4):
+            path = new / f"Part{index}.lean"
+            path.write_text("-" * round(hours * HOUR / 4))
+            changed.append(path.relative_to(giant_pool).as_posix())
+        plan = _plan(monkeypatch, capsys, changed, root=giant_pool, **environment)
+        assert plan["mode"] == mode, hours
+
+
+def test_an_edited_workflow_tries_a_divided_project(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Its queue group will not run the shard jobs, so its own run has to."""
+    environment = {
+        "EVENT_NAME": "pull_request",
+        "CHANGED_FILES_PATH": str(giant_pool.parent / "changed.txt"),
+    }
+    changed = [PLANNER["LEAN_WORKFLOW"]]
+    plan = _plan(monkeypatch, capsys, changed, root=giant_pool, **environment)
+    assert plan["mode"] == "sharded"
+    include = plan["matrix"]["include"]
+    assert sorted(e["parts"] for e in include) == [
+        "Giant (part 1 of 2)",
+        "Giant (part 2 of 2)",
+    ]
+    assert sum(len(entry["projects"].split()) for entry in include) == 2
+
+
+def test_recorded_times_replace_the_checked_in_cost(
+    giant_pool: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An optimized project is planned with its new time at once."""
+    recorded = Path(os.environ["BUILD_TIMES"])
+    document = json.loads(recorded.read_text())
+    monkeypatch.chdir(giant_pool)
+    before = PLANNER["predicted_costs"](PLANNER["unit_sources"]())
+    assert before["Giant"] == pytest.approx(20 * HOUR + 120)
+    for index in range(40):
+        document["seconds"][f"LeanPool.Giant.Cert{index:02d}"] = 60.0
+    recorded.write_text(json.dumps(document))
+    after = PLANNER["predicted_costs"](PLANNER["unit_sources"]())
+    assert after["Giant"] == pytest.approx(42 * 60)

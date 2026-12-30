@@ -133,6 +133,61 @@ what was cut off.
 `finalize` is one job. It can finish a few shards that ran out of time, not a
 pool that is too slow everywhere: that is what the shard count is for.
 
+### Projects too large for one job
+
+A shard used to build whole projects, so one project's compile time was a floor for
+the run. On December 29, 2026 six projects needed more than a job's share of 12
+hours of summed file times (about 3 hours 15 minutes on a runner). SandierSerfaty,
+the slowest, takes 326 minutes on one runner, and a job stops building after 310.
+A pull request for one project ran in a single job whatever it cost: the import of
+ErdosNesetril took 355 of the 360 minutes a job may last.
+
+The planner now divides such a project (`lean_pool.project_split`). A part is a set
+of modules closed under imports, so a shard can build it alone. Modules that two
+parts import are compiled twice. The few that need most of the project, such as its
+index, are left to `finalize`. The number of parts follows from the times and the
+imports of the tree at hand, so there is no list of large projects to maintain. A
+project whose modules form one long chain of imports stays whole, because more
+runners would not make it faster.
+
+| Project | One job | Slowest part + rest in `finalize` | Compiled twice |
+|---|---|---|---|
+| SandierSerfaty | 326 min | 165 min | 1% |
+| ErdosNesetril | 299 min | 191 min | 23% |
+| YuHalfStability | 265 min | 133 min | 1% |
+| AtiyahSinger (chain of 177 min) | 214 min | 177 min | 43% |
+| Freely290 | 210 min | 121 min | 14% |
+| TernaryGoldbach | 199 min | 104 min | 0% |
+
+These are predictions from the file times of CI runs, not measured jobs. Compiling a
+module twice is safe: in the last cold run
+([46969653516](https://github.com/LeanPool/lean-pool/actions/runs/46969653516)) two
+shards each compiled 3,088 modules, and `finalize` compiled nothing again.
+
+- *Pull requests.* A change is sharded when the files it makes Lake compile, the
+  changed ones and all that import them, need more than a job's share. An edit near
+  the end of a large project therefore still runs in one job. A new project has no
+  times, so it counts at four times what its size suggests.
+- *Validation.* No shard has all of a divided project. `finalize` lints and audits it.
+- *Module lists.* `plan` uploads one list per shard as `ci-shard-modules`, because
+  thousands of names do not fit into the job matrix.
+
+### Where the build times come from
+
+After every build, `lean_pool.build_times record` writes each compiled module's time
+beside its outputs. Whatever hands on the outputs hands on the times: a shard to
+`finalize`, a pull request to the queue, the queue to main. Main then collects the
+times of the whole pool into one small cache, `LeanBuildTimes-v1`, which `plan`
+reads. A merged change thus updates the times of the files it compiled, and nobody
+has to run a script. The weekly source profile was no substitute: it lags by a week,
+and its times were off by 1.27 times at the median, against 1.11 times between two
+runners of the same run.
+
+Times only balance the shards. If they are missing or wrong, a shard takes longer
+than planned, stops at 310 minutes, and `finalize` compiles the rest. A module
+without a time is estimated from its project's other modules, else from
+`scripts/ci/build-costs.json`. That table is now only the fallback.
+
 ### Cold runs in the merge queue
 
 The queue drops a group whose checks take more than 360 minutes in all, the
