@@ -38,7 +38,7 @@ theorem indicatorFinsupp_apply_of_mem (L : Set M) {y : M} (h : y ∈ L) (z : L) 
   rw [indicatorFinsupp, dite_eq_left h, Finsupp.single_apply]
   by_cases hz : (z : M) = y
   · subst y
-    simp
+    simp only [Subtype.coe_eta, ↓reduceIte]
   · rw [ite_eq_right hz, ite_eq_right (fun h' ↦ hz (congrArg Subtype.val h'))]
 
 theorem indicatorFinsupp_apply_of_notMem (L : Set M) {y : M} (h : y ∉ L) (z : L) :

@@ -718,7 +718,7 @@ private theorem degreeLayerTruncationAt_principalComponentTensorMap (alpha : Nat
       rw [map_add, map_add, ih]
       rw [HahnSeries.Nonpositive.finiteSupportBasis_apply]
       rw [degreeLayerTruncationAt_principalComponentTensorMap_tmul_monomial]
-      simp [add_apply, Finsupp.single_apply, eq_comm]
+      simp only [add_apply, Finsupp.single_apply, eq_comm]
 
 variable (K) in
 private theorem principalComponentTensorMap_injective (alpha : NatOrdinal) :
