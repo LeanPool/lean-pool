@@ -14,11 +14,12 @@ Emits a JSON plan on stdout for the `Lean Action CI` workflow:
 `skip` handles a change that the Lean jobs never read: an exact README-only
 change, or a pull request or queue group that touches only documentation,
 other workflows and explicitly listed review tooling. Unknown paths count
-as inputs. `projects` is for a pull request that touches only pool content: its
-job builds and checks the changed projects and all that import them, without
-the pool build, which takes longer to restore than most projects take to
-compile (`affected_projects`). Checks of the repository as a whole still read
-every source, and the merge queue still builds and checks the whole pool.
+as inputs. `projects` is for a pull request or queue group that touches only
+pool content: its job builds and checks the changed projects and all that import
+them, without the pool build, which takes longer to restore than most projects
+take to compile (`affected_projects`). Checks of the repository as a whole still
+read every source. A queue group needs a green main for it, as main has checked
+all other projects (`checks_projects_alone`).
 `single` keeps the classic one-job pipeline, for other small changes. `sharded`
 splits the build across
 parallel jobs for the cases that take hours serially: a cold cache, a
@@ -65,6 +66,8 @@ Environment:
                     `pull_request` and `merge_group` may skip. A push to main
                     replaces a pending run, whose build is then never saved, so
                     it must build whatever the cache still lacks.
+    MAIN_PASSED     "true" when main's newest finished run succeeded. Read for
+                    `merge_group` only.
     MINIMAL_BUILD   "true" when Exposition Verify waits for this run's build.
     SAVED_RECEIPTS  The file of saved lint and quality passes that this run can
                     reuse (it may be missing). Unset: do not consider them.
@@ -119,7 +122,7 @@ SHARD_LIMIT = 40
 # only add scheduling and artifact overhead to the common import PR.
 SHARD_MIN_PROJECTS = 4
 SHARD_MIN_FILES = 500
-# CPU seconds of unchanged sources that a pull request's job may compile again
+# CPU seconds of unchanged sources that a `projects` job may compile again
 # instead of restoring the pool build: ten minutes on a runner's four cores.
 # The restore takes eleven, and replaying and reading the build several more
 # (2026-12-28). An upper bound, because Lake compiles only the modules that are
@@ -796,16 +799,34 @@ def projects_plan(affected: set[str]) -> dict:
     }
 
 
+def checks_projects_alone() -> bool:
+    """Whether this run may leave the projects its change cannot affect unchecked.
+
+    A queue group may: its diff starts at the group ahead of it, or at main. Every
+    project outside the affected ones has the sources, imports, pins and checkers
+    with which it passed there, and all groups ahead must pass first (`ALLGREEN`).
+    This holds only while main itself is green. A cold group builds the pool,
+    because main then takes over that build.
+    """
+    if (
+        os.environ.get("MINIMAL_BUILD") == "true"
+        or os.environ.get("FORCE_FULL") == "true"
+        or os.environ.get("DIFF_AVAILABLE", "true") == "false"
+    ):
+        return False
+    event = os.environ.get("EVENT_NAME")
+    if event == "merge_group":
+        return (
+            os.environ.get("COLD") != "true" and os.environ.get("MAIN_PASSED") == "true"
+        )
+    return event == "pull_request"
+
+
 def plan_build(changed_files: list[str]) -> dict:
     """Plan a run that is not skipped."""
     sources = unit_sources()
     event = os.environ.get("EVENT_NAME")
-    if (
-        event == "pull_request"
-        and os.environ.get("MINIMAL_BUILD") != "true"
-        and os.environ.get("FORCE_FULL") != "true"
-        and os.environ.get("DIFF_AVAILABLE", "true") != "false"
-    ):
+    if checks_projects_alone():
         affected = affected_projects(changed_files, sources)
         if affected:
             return projects_plan(affected)

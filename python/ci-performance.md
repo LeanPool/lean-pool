@@ -235,9 +235,10 @@ run.
 
 A push to main usually builds because it replaces a pending main run. A cold
 merge group builds even for a README-only change, so main can restore its build
-after a toolchain bump. Lean CI uses Exposition Verify's event-base comparison
-to detect when it needs to publish a PR artifact. The tested merge commit's
-first-parent diff still determines what Lean CI builds and validates.
+after a toolchain bump. The tested merge commit's first-parent diff determines
+what Lean CI builds and validates, and whether Exposition Verify runs in full.
+Lean CI also compares with the event's base when it decides whether to publish a
+PR artifact, so it can publish one that Exposition Verify does not need.
 
 ### Reading the pool once
 
@@ -291,14 +292,42 @@ projects, and every new one.
 Each check still runs. The text and registry checks read the whole pool.
 `lint-style` runs as in the other modes. Lint, the audits and the challenge check
 run for the affected projects (`--units`), and receipts of the others are carried
-over unread. The merge queue still builds and checks the whole pool before
-anything reaches main.
+over unread.
 
 On December 29, 2026 the job took 5 minutes 54 seconds for RowlandPrimes, 6
 minutes 42 seconds for RegularTilings, and 6 minutes 25 seconds for
 C19LightDeflection with the five projects it imports
 ([run](https://github.com/LeanPool/lean-pool/actions/runs/52421060250)). About a
 minute of each was disk cleanup, which the job no longer needs.
+
+### Queue groups that change a few projects
+
+The merge queue went on checking the whole pool for each of these pull requests:
+45 to 50 minutes in the median of the days before December 29, 2026, and 24 on that
+day with the checks' results reused. That time grows with the pool, and it repeats
+known results. No module imports the whole pool, so a project's result depends on
+its own sources, those of its imports, the pins and the checkers.
+
+A queue group therefore uses the `projects` mode too (`checks_projects_alone`). Its
+diff starts at the group ahead of it, or at main. Every project outside the affected
+ones has the same inputs there, and passed. The argument has three conditions:
+
+- *All groups ahead pass first.* The queue's grouping strategy is `ALLGREEN`.
+- *Main is green.* `main_status` reads the newest verdict of main's own run, which
+  still builds and checks the whole pool after each merge. After a failure there,
+  every group checks the whole pool again until main has recovered.
+- *Only pool content changed.* Pins, checkers, scripts and the workflow affect every
+  project, so such a group builds or replays the pool as before. So does a cold
+  group, because main takes over its build.
+
+Of the 186 merges between December 19 and 29 that changed only pool content, 150
+would have qualified. The others need imports that cost over 2400 CPU seconds.
+
+Merges now arrive faster than main can check them, and a new push replaces main's
+waiting run. A run of main therefore picks up the compiled projects and the results
+of every queue group since main's last success (`queue_build --event push`), not only
+those of the newest. Without that, one merge right behind a checker change would
+make main check the whole pool again.
 
 ### Work beside the restore
 
@@ -440,6 +469,53 @@ for both output files on cold extraction, cache reuse, and forced refresh.
 Cache reuse took under a millisecond, versus 5–13 seconds for extraction on that
 machine. This is a small-project correctness check, not a whole-pool timing claim.
 Measure full-run savings after the main-branch extraction cache has been seeded.
+
+## Exposition verification
+
+`Verify minimal Lean files` compiles the minimal file of every main declaration.
+Until December 29, 2026 one job did all of it. The
+[last such run](https://github.com/LeanPool/lean-pool/actions/runs/52410300042)
+took 5 hours 35 minutes for 3,595 files: 43 minutes to generate the site data,
+then 4 hours 24 minutes to assemble the files one after another and compile them
+two at a time. The merge queue then did the same again.
+
+The work is now split over three jobs:
+
+- `prepare` generates the site, assembles every file, and plans the shards. It
+  is the only job that restores the pool build.
+- `compile` runs up to ten shards of about equal predicted time. The files
+  import Mathlib and other dependencies but no pool module, so a shard restores
+  only the Lean dependencies. A file's last compile time predicts its next one;
+  a new file's size does.
+- `verify` keeps the required check's name. It lists the registry's main
+  declarations itself and fails unless the plan and the shards' reports cover
+  each of them exactly once. It also fails if an earlier job failed, was
+  cancelled, or was skipped while there were files to compile.
+
+A file keeps its earlier outcome, passed or failed, while its text, the
+toolchain, `lake-manifest.json`, `lakefile.toml`, and
+`python/lean_pool/exposition/minimal_compile.py` stay the same. The commit named
+in the file's comment does not count. Timeouts, killed compilers, and import
+errors are never kept, and a file that imports `LeanPoolLinters` is always
+compiled. The weekly run on main compiles everything and saves the outcomes in
+the Actions cache, where pull requests find them. The merge queue cannot read a
+pull request's cache, so every run also uploads the `exposition-verify-receipts`
+artifact, and the queue reads those of the pull requests that it merges.
+
+Two single-threaded steps before the compilation became faster without changing
+their output, measured on another machine:
+
+- The builder tried each identifier with every namespace that any earlier
+  module had opened, and listed a namespace once for each module that opened it.
+  Listing it once took all 3,619 files of the site from 8,047 to 682 seconds of
+  processor time. All of them stayed byte-identical.
+- The site generator walked every source one character at a time.
+  `source_reader.py` skips to the next comment or string instead, which took a
+  site of 92 projects from 353 to 215 seconds. It is separate from
+  `source_text.py` because an edit to that file extracts every project again.
+
+A sample of 240 files took 5 seconds of processor time per file to compile, so
+the ten shards of a run that reuses nothing compile for about ten minutes each.
 
 ## Pull-request scheduling and project validation
 

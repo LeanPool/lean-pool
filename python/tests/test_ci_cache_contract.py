@@ -110,11 +110,29 @@ def test_a_pool_build_is_found_only_while_its_image_exists() -> None:
     assert image["if"] == "steps.pointer.outputs.cache-matched-key != ''"
     assert download["if"] == f"inputs.lookup-only != 'true' && {found} != ''"
     assert archive["if"] == f"{found} == ''"
-    for name, output in action["outputs"].items():
-        assert output["value"] == (
+    outputs = {name: output["value"] for name, output in action["outputs"].items()}
+    # An archive of the same build must not stop main from saving its first image.
+    assert outputs.pop("image-hit") == (
+        f"${{{{ {found} != '' && steps.pointer.outputs.cache-hit == 'true' }}}}"
+    )
+    for name, value in outputs.items():
+        assert value == (
             f"${{{{ {found} != '' && steps.pointer.outputs.{name} "
             f"|| steps.archive.outputs.{name} }}}}"
         )
+
+
+def test_main_saves_every_pool_build_that_has_no_image() -> None:
+    """Whatever else was restored, and only after the dependencies are gone."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    for name in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        for step in (
+            steps["Remove Lean dependencies before saving the pool build"],
+            steps["Save pool build"],
+        ):
+            assert "steps.cache.outputs.image-hit != 'true'" in step["if"]
+            assert "cache-hit" not in step["if"]
 
 
 def test_saved_pool_build_image_can_be_fetched_and_pruned() -> None:
@@ -485,7 +503,7 @@ def test_yaml_aware_recovery_has_a_declared_runtime_in_every_job() -> None:
 def test_uv_setup_names_its_files_once_the_pool_build_is_restored() -> None:
     """The action's default patterns walk the restored build for three minutes."""
     checked = 0
-    for filename in ("lean_action_ci.yml", "docs-publish.yml"):
+    for filename in ("lean_action_ci.yml", "docs-publish.yml", "exposition-verify.yml"):
         workflow = yaml.safe_load((WORKFLOWS / filename).read_text())
         for job in workflow["jobs"].values():
             restored = False
@@ -540,6 +558,9 @@ def test_required_scoped_checks_fail_closed_when_classification_fails() -> None:
                         "APPLICABLE": applicable,
                         "BUILD_READY_RESULT": "success",
                         "EVENT": "pull_request",
+                        "PREPARE_RESULT": "success",
+                        "SHARDS": "2",
+                        "COMPILE_RESULT": "success",
                     },
                     capture_output=True,
                 )
@@ -601,12 +622,13 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(scope_reposi
         package = steps["Package build for documentation"]["run"]
         assert 'if [ "$BUILD_EVENT" = pull_request ]' in package
         assert 'pack --base "$BASE_SHA" --head "$HEAD_SHA"' in package
-    steps = {step.get("name"): step for step in minimal["verify"]["steps"]}
+    steps = {step.get("name"): step for step in minimal["prepare"]["steps"]}
     reuse = steps["Reuse matching Lean CI build"]
     assert "github.event_name != 'pull_request'" not in reuse["if"]
     assert "--pull-request-artifact" in reuse["run"]
     assert "--wait-seconds 0" in reuse["run"]
     assert steps["Build pool"]["run"] == "~/.elan/bin/lake build LeanPool"
+    steps = {step.get("name"): step for step in minimal["verify"]["steps"]}
     assert "--baseline 214" in steps["Verify minimal files"]["run"]
 
 
@@ -699,63 +721,46 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                     assert "github.ref == 'refs/heads/main'" in step["if"]
 
 
-@pytest.mark.parametrize(
-    ("job", "build"),
-    [
-        ("build", "Build project"),
-        ("shard", "Build this shard's projects"),
-        ("finalize", "Build project"),
-    ],
-)
-def test_cold_jobs_fetch_tau_ceti_before_they_build(job: str, build: str) -> None:
-    """Mathlib's cache lacks Tau Ceti, which would otherwise be compiled per job."""
-    steps = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"][job][
-        "steps"
-    ]
-    names = [step.get("name") for step in steps]
-    fetch = names.index("Fetch Tau Ceti's build")
-    assert steps[fetch]["uses"] == "./.github/actions/fetch-tau-ceti"
-    assert names.index("Install Mathlib cache") < fetch < names.index(build)
-
-
-@pytest.mark.parametrize("published", [True, False])
-def test_tau_ceti_fetch_configures_lake_only_when_a_build_is_published(
-    tmp_path: Path, published: bool
-) -> None:
-    """A pin without a published build is compiled, and the step still passes."""
-    action = yaml.safe_load((ACTIONS / "fetch-tau-ceti/action.yml").read_text())
-    (step,) = action["runs"]["steps"]
-    lake = tmp_path / ".elan/bin/lake"
-    lake.parent.mkdir(parents=True)
-    status = 0 if published else 1
-    lake.write_text(
-        '#!/bin/sh\necho "$LAKE_CACHE_DIR $*" > "$HOME/call"\n' + f"exit {status}\n"
-    )
-    lake.chmod(0o755)
-    settings = tmp_path / "github-env"
-    settings.touch()
-    subprocess.run(
-        ["bash", "-e", "-c", step["run"]],
-        env={
-            "PATH": os.environ["PATH"],
-            "HOME": str(tmp_path),
-            "RUNNER_TEMP": "/runner-temp",
-            "GITHUB_ENV": str(settings),
-        },
-        check=True,
-    )
-    cache = "/runner-temp/lake-artifact-cache"
-    call = (tmp_path / "call").read_text().strip()
-    assert call == f"{cache} cache get --package=TauCeti --mappings-only"
-    expected = [f"LAKE_CACHE_DIR={cache}", "LAKE_RESTORE_ARTIFACTS=true"]
-    assert settings.read_text().splitlines() == (expected if published else [])
+def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
+    """A queue run reuses its PRs' files and results, and main those of the queue."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    steps = {step.get("name"): step for step in jobs["projects"]["steps"]}
+    names = list(steps)
+    queued = "github.event_name == 'merge_group'"
+    for name, before in (
+        ("Reuse successful queued PR builds", "Build the affected projects"),
+        ("Reuse successful queued validation", "Lint"),
+    ):
+        assert queued in steps[name]["if"]
+        assert names.index(name) < names.index(before)
+    # Its base and head must be the queue group's, or main cannot find the build.
+    package = steps["Package PR project build"]["env"]
+    assert "merge_group.base_sha" in package["BASE_SHA"]
+    assert "merge_group.head_sha" in package["HEAD_SHA"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}["Plan the build"]
+    assert "lean_pool.main_status passed" in plan["run"]
+    assert 'MAIN_PASSED="$main_passed"' in plan["run"]
+    # Main starts from its last success. The planner counts the same results as the
+    # jobs, or it would shard the pool for results that they then find.
+    checkers = {step.get("id"): step for step in jobs["plan"]["steps"]}["checkers"]
+    assert "lean_pool.main_status last-passed" in checkers["run"]
+    for name, output in (
+        ("plan", "steps.checkers"),
+        ("build", "needs.plan"),
+        ("finalize", "needs.plan"),
+    ):
+        steps = {step.get("name"): step for step in jobs[name]["steps"]}
+        reuse = steps["Reuse successful queued validation"]
+        assert "github.event_name == 'push'" in reuse["if"]
+        assert reuse["env"]["BASE_SHA"] == f"${{{{ {output}.outputs.receipts_base }}}}"
+        assert '--event "$BUILD_EVENT"' in reuse["run"]
 
 
 def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
     """Failed batches save verified siblings; immutable retry keys can gain work."""
     for workflow, job in (
         ("docs-publish.yml", "exposition"),
-        ("exposition-verify.yml", "verify"),
+        ("exposition-verify.yml", "prepare"),
     ):
         steps = yaml.safe_load((WORKFLOWS / workflow).read_text())["jobs"][job]["steps"]
         names = {step.get("name"): step for step in steps}
@@ -779,7 +784,7 @@ def test_extraction_caches_survive_failure_and_retry_keys_can_advance():
 def test_minimal_build_wait_does_not_consume_verification_window() -> None:
     """A cold producer cannot use the verifier's six-hour execution allowance."""
     jobs = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
-    assert jobs["verify"]["needs"] == ["scope", "build-ready"]
+    assert jobs["prepare"]["needs"] == ["scope", "build-ready"]
     waiting = jobs["build-ready"]
     assert waiting["needs"] == "scope"
     assert "needs.scope.outputs.applicable == 'true'" in waiting["if"]
@@ -812,6 +817,9 @@ def test_minimal_build_wait_does_not_consume_verification_window() -> None:
                 "APPLICABLE": "true",
                 "BUILD_READY_RESULT": result,
                 "EVENT": event,
+                "PREPARE_RESULT": "success",
+                "SHARDS": "2",
+                "COMPILE_RESULT": "success",
             },
             capture_output=True,
         )
@@ -967,37 +975,48 @@ def _scope_commit(root: Path) -> None:
     )
 
 
-def test_stale_event_base_still_requests_exposition_build(scope_repository) -> None:
-    """The consumer can need a build even when the tested PR changes only Markdown."""
-    root, stale_base = scope_repository
+def _merge_into_newer_main(root: Path, stale_base: str, changed: str) -> None:
+    """Merge a PR that changes one file into a main that changed the exposition."""
     subprocess.run(["git", "switch", "-qc", "contributor"], cwd=root, check=True)
-    (root / "CONTRIBUTING.md").write_text("The PR changes only this document.\n")
+    (root / changed).parent.mkdir(parents=True, exist_ok=True)
+    (root / changed).write_text("The PR changes only this file.\n")
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     _scope_commit(root)
     subprocess.run(
         ["git", "switch", "-qc", "test-base", stale_base], cwd=root, check=True
     )
     exposition_file = root / "python/lean_pool/exposition/verify.py"
-    exposition_file.parent.mkdir(parents=True)
+    exposition_file.parent.mkdir(parents=True, exist_ok=True)
     exposition_file.write_text("# Main added an exposition input.\n")
     subprocess.run(["git", "add", "."], cwd=root, check=True)
     _scope_commit(root)
+    identity = ["-c", "user.name=Test", "-c", "user.email=test@example.com"]
     subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.com",
-            "merge",
-            "--no-ff",
-            "-qm",
-            "tested merge",
-            "contributor",
-        ],
+        [*("git", *identity, "merge", "--no-ff", "-qm", "tested merge"), "contributor"],
         cwd=root,
         check=True,
     )
+
+
+@pytest.mark.parametrize(
+    ("changed", "tested_head", "applicable"),
+    [
+        ("CONTRIBUTING.md", "contributor", "false"),
+        ("scripts/exposition/extract-all.sh", "contributor", "true"),
+        # Without the PR's own merge commit, the event's base decides.
+        ("CONTRIBUTING.md", "test-base^1", "true"),
+    ],
+)
+def test_stale_event_base_does_not_add_mains_changes_to_the_pr(
+    scope_repository, changed: str, tested_head: str, applicable: str
+) -> None:
+    """Exposition files that main changed after the event's base are not the PR's.
+
+    Lean CI still publishes the build for them. It may publish one that nobody
+    reads, but never lacks one that the verification waits for.
+    """
+    root, stale_base = scope_repository
+    _merge_into_newer_main(root, stale_base, changed)
     output = root / "output"
     environment = {
         **os.environ,
@@ -1006,19 +1025,18 @@ def test_stale_event_base_still_requests_exposition_build(scope_repository) -> N
         "BASE": stale_base,
         "BASE_SHA": stale_base,
         "PR_HEAD": subprocess.check_output(
-            ["git", "rev-parse", "contributor"], cwd=root, text=True
+            ["git", "rev-parse", tested_head], cwd=root, text=True
         ).strip(),
         "RUNNER_TEMP": str(root),
         "GITHUB_OUTPUT": str(output),
     }
     verify = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
+    classifier = verify["scope"]["steps"][-1]
+    assert classifier["env"]["PR_HEAD"] == "${{ github.event.pull_request.head.sha }}"
     subprocess.run(
-        ["bash", "-e", "-c", verify["scope"]["steps"][-1]["run"]],
-        cwd=root,
-        env=environment,
-        check=True,
+        ["bash", "-e", "-c", classifier["run"]], cwd=root, env=environment, check=True
     )
-    assert output.read_text().strip() == "applicable=true"
+    assert output.read_text().strip() == f"applicable={applicable}"
     output.write_text("")
     lean = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
     planner = next(
@@ -1031,7 +1049,33 @@ def test_stale_event_base_still_requests_exposition_build(scope_repository) -> N
         check=True,
     )
     assert "minimal_build=true" in output.read_text().splitlines()
-    assert (root / "changed-files.txt").read_text().splitlines() == ["CONTRIBUTING.md"]
+    if tested_head == "contributor":
+        assert (root / "changed-files.txt").read_text().splitlines() == [changed]
+
+
+@pytest.mark.parametrize(
+    ("changed", "applicable"),
+    [("CONTRIBUTING.md", "false"), ("python/lean_pool/exposition/x.py", "true")],
+)
+def test_merge_group_is_compared_with_its_own_base(
+    scope_repository, changed: str, applicable: str
+) -> None:
+    """GitHub sets a merge group's base when it builds it, so it is never stale."""
+    root, base = scope_repository
+    (root / changed).parent.mkdir(parents=True, exist_ok=True)
+    (root / changed).write_text("One squashed pull request.\n")
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    _scope_commit(root)
+    output = root / "output"
+    verify = yaml.safe_load((WORKFLOWS / "exposition-verify.yml").read_text())["jobs"]
+    environment = {"EVENT": "merge_group", "BASE": base, "PR_HEAD": ""}
+    subprocess.run(
+        ["bash", "-e", "-c", verify["scope"]["steps"][-1]["run"]],
+        cwd=root,
+        env={**os.environ, **environment, "GITHUB_OUTPUT": str(output)},
+        check=True,
+    )
+    assert output.read_text().strip() == f"applicable={applicable}"
 
 
 def _move_scope_file(root: Path, original: str) -> str:
@@ -1384,3 +1428,55 @@ def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
     assert result.returncode == status, result.stderr
     assert (tmp_path / "requests").read_text().strip() == str(requests)
     assert ("was not saved" in result.stdout) == (status == 1)
+
+
+@pytest.mark.parametrize(
+    ("job", "build"),
+    [
+        ("build", "Build project"),
+        ("shard", "Build this shard's projects"),
+        ("finalize", "Build project"),
+    ],
+)
+def test_cold_jobs_fetch_tau_ceti_before_they_build(job: str, build: str) -> None:
+    """Mathlib's cache lacks Tau Ceti, which would otherwise be compiled per job."""
+    steps = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"][job][
+        "steps"
+    ]
+    names = [step.get("name") for step in steps]
+    fetch = names.index("Fetch Tau Ceti's build")
+    assert steps[fetch]["uses"] == "./.github/actions/fetch-tau-ceti"
+    assert names.index("Install Mathlib cache") < fetch < names.index(build)
+
+
+@pytest.mark.parametrize("published", [True, False])
+def test_tau_ceti_fetch_configures_lake_only_when_a_build_is_published(
+    tmp_path: Path, published: bool
+) -> None:
+    """A pin without a published build is compiled, and the step still passes."""
+    action = yaml.safe_load((ACTIONS / "fetch-tau-ceti/action.yml").read_text())
+    (step,) = action["runs"]["steps"]
+    lake = tmp_path / ".elan/bin/lake"
+    lake.parent.mkdir(parents=True)
+    status = 0 if published else 1
+    lake.write_text(
+        '#!/bin/sh\necho "$LAKE_CACHE_DIR $*" > "$HOME/call"\n' + f"exit {status}\n"
+    )
+    lake.chmod(0o755)
+    settings = tmp_path / "github-env"
+    settings.touch()
+    subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        env={
+            "PATH": os.environ["PATH"],
+            "HOME": str(tmp_path),
+            "RUNNER_TEMP": "/runner-temp",
+            "GITHUB_ENV": str(settings),
+        },
+        check=True,
+    )
+    cache = "/runner-temp/lake-artifact-cache"
+    call = (tmp_path / "call").read_text().strip()
+    assert call == f"{cache} cache get --package=TauCeti --mappings-only"
+    expected = [f"LAKE_CACHE_DIR={cache}", "LAKE_RESTORE_ARTIFACTS=true"]
+    assert settings.read_text().splitlines() == (expected if published else [])

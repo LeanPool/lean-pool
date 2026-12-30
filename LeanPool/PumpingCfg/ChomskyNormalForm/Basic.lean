@@ -290,7 +290,7 @@ theorem toCFG_correct {u : List (Symbol T g.NT)} : g.Generates u ↔ g.toCFG.Gen
 end toCFG
 
 /-! Alternative definition of `ChomskyNormalFormGrammar.Derives` which allows to use well-founded
-induction on derivations, by explicitely counting the number of steps of the transformation -/
+induction on derivations, by explicitly counting the number of steps of the transformation -/
 section derivesIn
 
 /-- Given a context-free grammar `g`, strings `u` and `v`, and number `n`

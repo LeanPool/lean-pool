@@ -167,6 +167,7 @@ def _plan(
         "DIFF_AVAILABLE",
         "CHANGED_FILES_PATH",
         "EVENT_NAME",
+        "MAIN_PASSED",
         "MINIMAL_BUILD",
     ):
         monkeypatch.delenv(name, raising=False)
@@ -407,6 +408,27 @@ def test_card_belongs_to_the_project_its_parsed_fields_name(
     assert PLANNER["affected_projects"]([path], sources) == affected
 
 
+@pytest.mark.parametrize(
+    "path", ["lakefile.toml", "python/lean_pool/quality.py", "LeanPool.lean"]
+)
+def test_queue_group_with_other_changes_checks_the_whole_pool(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    path: str,
+) -> None:
+    """A change of the pins, a checker or the root can affect every project."""
+    plan = _plan(
+        monkeypatch,
+        capsys,
+        ["LeanPool/RowlandPrimes/Imports.lean", path],
+        EVENT_NAME="merge_group",
+        MAIN_PASSED="true",
+        CHANGED_FILES_PATH=str(tmp_path / "changed.txt"),
+    )
+    assert plan["mode"] in {"single", "sharded"}
+
+
 @pytest.mark.usefixtures("fixture_import_graph")
 def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
     small_pool: Path, monkeypatch: pytest.MonkeyPatch
@@ -425,8 +447,29 @@ def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
         ({"EVENT_NAME": "pull_request"}, "projects"),
         # No pool build to restore: compiling the projects is all the more apt.
         ({"EVENT_NAME": "pull_request", "COLD": "true"}, "projects"),
+        ({"EVENT_NAME": "merge_group", "MAIN_PASSED": "true"}, "projects"),
+        # Without a green main, nothing vouches for the other projects.
+        ({"EVENT_NAME": "merge_group", "MAIN_PASSED": "false"}, "single"),
         ({"EVENT_NAME": "merge_group"}, "single"),
+        # Main takes over a cold group's build, so that has to be the whole pool.
+        (
+            {"EVENT_NAME": "merge_group", "MAIN_PASSED": "true", "COLD": "true"},
+            "sharded",
+        ),
+        (
+            {"EVENT_NAME": "merge_group", "MAIN_PASSED": "true", "FORCE_FULL": "true"},
+            "sharded",
+        ),
+        (
+            {
+                "EVENT_NAME": "merge_group",
+                "MAIN_PASSED": "true",
+                "DIFF_AVAILABLE": "false",
+            },
+            "sharded",
+        ),
         ({"EVENT_NAME": "push"}, "single"),
+        ({"EVENT_NAME": "push", "MAIN_PASSED": "true"}, "single"),
         ({}, "single"),
         ({"EVENT_NAME": "pull_request", "MINIMAL_BUILD": "true"}, "single"),
         ({"EVENT_NAME": "pull_request", "FORCE_FULL": "true"}, "sharded"),
@@ -434,14 +477,14 @@ def test_card_change_checks_the_whole_pool_without_a_yaml_parser(
     ],
 )
 @pytest.mark.usefixtures("fixture_import_graph")
-def test_only_pull_requests_leave_the_pool_build_aside(
+def test_only_pull_requests_and_queue_groups_leave_the_pool_build_aside(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
     tmp_path: Path,
     environment: dict[str, str],
     mode: str,
 ) -> None:
-    """The merge queue, main and requested full builds still check the whole pool."""
+    """Main and requested full builds check the whole pool whatever changed."""
     environment["CHANGED_FILES_PATH"] = str(tmp_path / "changed.txt")
     changed = ["LeanPool/RowlandPrimes/Imports.lean"]
     plan = _plan(monkeypatch, capsys, changed, **environment)

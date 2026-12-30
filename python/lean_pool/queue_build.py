@@ -1,4 +1,4 @@
-"""Reuse verified constituent PR outputs while retaining the complete queue build."""
+"""Hand compiled files and check results on: from PRs to the queue, from it to main."""
 
 from __future__ import annotations
 
@@ -77,59 +77,104 @@ def merge_queued_receipts(root: Path, incoming: dict, projects: list[str]) -> No
     temporary.replace(path)
 
 
-def restore_merged_group(root: Path, repository: str, head: str) -> bool:
-    """Restore one combined queue archive on main before its cache is published."""
-    run = ci_validation_artifacts.successful_queue_run(repository, head)
-    if run is None:
+def merged_runs(root: Path, repository: str, base: str, head: str) -> list[dict]:
+    """Find the green queue run of each commit that main gained, the oldest first.
+
+    A newer push replaces a waiting run of main, so one run often has to pick up
+    the work of several queue groups.
+    """
+    commits = rebase_fastpath.git(
+        root, "rev-list", "--first-parent", "--reverse", f"{base}..{head}"
+    )
+    result = []
+    for commit in commits.splitlines():
+        run = ci_validation_artifacts.successful_queue_run(repository, commit)
+        if run is not None:
+            result.append({"run": run, "head": commit, "base": f"{commit}^1"})
+    return result
+
+
+def reuse_build(
+    root: Path, repository: str, candidate: dict, projects: list[str], *, merged: bool
+) -> bool:
+    """Install the compiled files of a run's projects, if it changed any.
+
+    A later merge can have edited a project again. Only the modules that are still
+    the same are then taken over.
+    """
+    if projects:
+        rebase_fastpath.restore(
+            root,
+            repository,
+            candidate["run"],
+            candidate["head"],
+            changed_sources=merged,
+        )
+    return bool(projects)
+
+
+def reuse_receipts(
+    root: Path, repository: str, candidate: dict, projects: list[str]
+) -> bool:
+    """Take over a run's check results, those of its own projects first of all."""
+    files = ci_validation_artifacts.download_receipt_files(repository, candidate["run"])
+    if files is None:
         return False
-    rebase_fastpath.restore(root, repository, run, head)
+    merge_queued_receipts(root, files[ci_validation_artifacts.PASSES], projects)
+    # A pair's key names its fingerprint, so results of two runs cannot clash.
+    pairs = ci_validation_artifacts.PAIR_PASSES
+    ci_validation_artifacts.merge_recovered(
+        root / ci_validation_artifacts.DIRECTORY / pairs,
+        files.get(pairs, {}),
+        prefer=False,
+    )
     return True
 
 
-def main() -> None:
+def main() -> int:
     """Try queue-specific recovery before ordinary compilation or validation."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", required=True)
     parser.add_argument("--receipts", action="store_true")
-    parser.add_argument("--merged", action="store_true")
+    parser.add_argument(
+        "--event",
+        choices=("merge_group", "push"),
+        default="merge_group",
+        help="A push to main reads the queue's own runs, of the commits since --base.",
+    )
     args = parser.parse_args()
     root = Path.cwd()
     logging.basicConfig(level=logging.INFO)
-    if args.merged:
-        try:
-            restored = restore_merged_group(root, args.repository, args.head)
-        except ci_pr_build.RECOVERY_ERRORS:
-            LOGGER.exception("Merged queue archive unavailable; use ordinary recovery")
-            restored = False
-        raise SystemExit(0 if restored else 1)
+    merged = args.event == "push"
+    find = merged_runs if merged else candidate_runs
     try:
-        candidates = candidate_runs(root, args.repository, args.base, args.head)
+        candidates = find(root, args.repository, args.base, args.head)
     except ci_pr_build.RECOVERY_ERRORS:
         LOGGER.exception("Queue recovery unavailable; ordinary checks remain")
-        return
+        return 1 if merged else 0
+    reused = 0
     for candidate in candidates:
         try:
+            projects = rebase_fastpath._projects(
+                root, candidate["base"], candidate["head"]
+            )
             if args.receipts:
-                incoming = ci_validation_artifacts.download_receipts(
-                    args.repository, candidate["run"]
-                )
-                if incoming is not None:
-                    projects = rebase_fastpath._projects(
-                        root, candidate["base"], candidate["head"]
-                    )
-                    merge_queued_receipts(root, incoming, projects)
+                found = reuse_receipts(root, args.repository, candidate, projects)
             else:
-                rebase_fastpath.restore(
-                    root, args.repository, candidate["run"], candidate["head"]
+                found = reuse_build(
+                    root, args.repository, candidate, projects, merged=merged
                 )
-            LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
+            reused += found
+            if found:
+                LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
         except ci_pr_build.RECOVERY_ERRORS:
             LOGGER.exception(
                 "Candidate unavailable; normal compilation and validation remain"
             )
+    return 0 if reused or not merged else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
