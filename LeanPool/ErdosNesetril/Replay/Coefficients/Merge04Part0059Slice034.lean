@@ -8839,7 +8839,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge01Part0483Slice019.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge01Part0483Slice020.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge01Part0483Slice021.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.take_zero, Nat.reduceAdd,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Merge02Part0241Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0241Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0241Slice002.checked,
@@ -9760,7 +9761,8 @@ private theorem rightEnd : EN.Certificate.ReplayResidualRows.Merge01Part0487.row
 theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge01Part0486.rows
     EN.Certificate.ReplayResidualRows.Merge01Part0487.rows = rows := by
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge02Part0243Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0243Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge02Part0243Slice002.checked,
@@ -10429,7 +10431,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice041.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice042.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge07Part0005Slice043.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge08Part0002Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge08Part0002Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge08Part0002Slice002.checked,
