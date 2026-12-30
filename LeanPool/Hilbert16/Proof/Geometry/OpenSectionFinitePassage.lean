@@ -41,9 +41,9 @@ open Hilbert16Target (Plane)
 private theorem perpendicular_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) : (-v.2, v.1) ≠ (0 : ℝ × ℝ) := by
   intro h
   apply hv
-  have h1 := congrArg Prod.fst h
-  have h2 := congrArg Prod.snd h
-  ext <;> simp_all
+  have h1 : -v.2 = 0 := congrArg Prod.fst h
+  have h2 : v.1 = 0 := congrArg Prod.snd h
+  exact Prod.ext h2 (neg_eq_zero.1 h1)
 
 private theorem perpendicular_det_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) :
     -v.2 * v.2 - v.1 * v.1 ≠ 0 := by
