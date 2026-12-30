@@ -396,7 +396,6 @@ lemma integral_tendsto_of_tendstoUniformly
 open scoped Convolution Pointwise in
 omit [NeZero d] in
 private lemma fderiv_zero_off_mollifier_thickening
-    [(volume : Measure (PhaseSpace d)).IsAddHaarMeasure]
     (χ : PhaseSpace d → ℝ)
     (φ : ℕ → ContDiffBump (0 : PhaseSpace d)) (hrout : ∀ n, (φ n).rOut ≤ 1)
     (χn : ℕ → PhaseSpace d → ℝ)
