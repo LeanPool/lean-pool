@@ -59,7 +59,7 @@ private theorem eulerClosedForm_minor_eq_zero_of_kernel
   apply hu
   apply (eulerPairBasis F k).repr.injective
   ext i
-  simpa using hz i
+  simpa only [map_zero, zero_apply] using hz i
 
 end
 end CCDN

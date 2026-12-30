@@ -135,7 +135,9 @@ private theorem directionAxisHom_coeff {R : Type*} [CommRing R]
     simp only [map_add, coeff_add, leadingDirectionPolynomial_add, eval_add, hf, hg]
   | monomial m c =>
     rw [directionAxisHom_monomial, leadingDirectionPolynomial_monomial, coeff_monomial_apply]
-    split_ifs <;> simp_all [eval_monomial]
+    by_cases h : m 0 + m 1 = d
+    · rw [ite_eq_left h, ite_eq_left h.symm, eval_monomial]
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h), eval_zero]
 
 private lemma bivariateShear_totalDegree {R : Type*} [CommRing R] [Nontrivial R]
     (a : R) (f : R[X][X]) :
