@@ -662,8 +662,18 @@ theorem not_hasTombstone_zero' (p : Player) : ¬(!{fun _ => ∅} : AugmentedForm
 theorem add_eq_zero_iff {x y : AugmentedForm}
     : x + y = !{fun _ => ∅} ↔ x = !{fun _ => ∅} ∧ y = !{fun _ => ∅} := by
   constructor
-    <;> simp [AugmentedForm.ext_iff, EndLike, isEnd_def, hasTombstone_add', moves_ofSets']
-    <;> aesop
+  · simp only [AugmentedForm.ext_iff, moves_add', moves_ofSets', Set.union_empty_iff,
+      Set.image_eq_empty, Player.forall, hasTombstone_add', EndLike, isEnd_def,
+      hasTombstone_ofSets, iff_false, not_or, not_and, Set.ne_empty_iff_nonempty, and_imp]
+    intro xl yl xr yr a b c d
+    simp only [xl, yl, xr, yr, Set.not_nonempty_empty, and_false, imp_false] at a b c d
+    exact ⟨⟨⟨xl, xr⟩, a, c⟩, ⟨yl, yr⟩, b, d⟩
+  · simp only [AugmentedForm.ext_iff, moves_ofSets', Player.forall, hasTombstone_ofSets, iff_false,
+      moves_add', Set.union_empty_iff, Set.image_eq_empty, hasTombstone_add', EndLike, isEnd_def,
+      not_or, not_and, Set.ne_empty_iff_nonempty, and_imp]
+    intro xl xr a c yl yr b d
+    exact ⟨⟨⟨xl, yl⟩, xr, yr⟩, ⟨fun h ↦ (a h).elim, fun h ↦ (b h).elim⟩,
+      fun h ↦ (c h).elim, fun h ↦ (d h).elim⟩
 
 private lemma hasTombstone_add_zero' (g : AugmentedForm) (p : Player)
     : (g + !{fun _ => ∅}).hasTombstone p ↔ g.hasTombstone p := by
