@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import io
 import json
 import os
 import shutil
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -18,6 +16,7 @@ from lean_pool import (
     challenges,
     ci_artifacts,
     ci_pr_build,
+    queue_build,
     rebase_fastpath,
     slim_setup,
 )
@@ -90,11 +89,7 @@ def repository(tmp_path: Path) -> tuple[Path, str, str]:
 
 
 def _download(monkeypatch, archive: Path, previous: str) -> list[str]:
-    payload = io.BytesIO()
-    with zipfile.ZipFile(payload, "w") as wrapper:
-        wrapper.writestr(rebase_fastpath.ARCHIVE, archive.read_bytes())
     calls = []
-    original_run = subprocess.run
 
     def api(endpoint):
         calls.append(endpoint)
@@ -119,14 +114,12 @@ def _download(monkeypatch, archive: Path, previous: str) -> list[str]:
             return []
         pytest.fail(f"unexpected API request: {endpoint}")
 
-    def run(command, **kwargs):
-        if command[:2] == ["gh", "api"]:
-            kwargs["stdout"].write(payload.getvalue())
-            return subprocess.CompletedProcess(command, 0)
-        return original_run(command, **kwargs)
+    def download(repository, artifact, destination):
+        assert artifact == 8
+        shutil.copy(archive, destination)
 
     monkeypatch.setattr(rebase_fastpath, "github_json", api)
-    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr(rebase_fastpath, "download_artifact", download)
     return calls
 
 
@@ -392,6 +385,26 @@ def test_changed_sources_restore_only_unchanged_modules(
     head = _commit(root, "edit source")
     _download(monkeypatch, archive, previous)
     assert ci_pr_build.restore_prior_build(root, "owner/repo", 42, "pr", head, base)
+    assert compiled.exists() == reused
+
+
+@pytest.mark.parametrize(
+    ("path", "reused"),
+    [("LeanPool/B.lean", False), ("LeanPool/B/Added.lean", True)],
+)
+def test_a_queue_group_keeps_what_another_merge_left_unchanged(
+    repository, monkeypatch, path, reused
+):
+    """One edit on main must not cost a queued toolchain bump its whole build."""
+    root, base, previous = repository
+    archive, compiled = _archive(root, base, previous)
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("module\n-- edited by another pull request\n")
+    _commit(root, "another pull request")
+    _download(monkeypatch, archive, previous)
+    candidate = {"run": 7, "head": previous, "base": base}
+    assert queue_build.reuse_build(root, "owner/repo", candidate, ["B"])
     assert compiled.exists() == reused
 
 
@@ -777,13 +790,13 @@ def test_failed_extraction_never_overlays_partial_files(repository, monkeypatch)
     compiled.write_text("existing build")
     _download(monkeypatch, archive, previous)
 
-    def interrupted(archive, path, **kwargs):
+    def interrupted(archive, member, path, **kwargs):
         partial = Path(path) / compiled.relative_to(root)
         partial.parent.mkdir(parents=True, exist_ok=True)
         partial.write_text("partial extraction")
         raise OSError("simulated extraction failure")
 
-    monkeypatch.setattr(rebase_fastpath.tarfile.TarFile, "extractall", interrupted)
+    monkeypatch.setattr(rebase_fastpath.tarfile.TarFile, "extract", interrupted)
     assert not ci_pr_build.restore_prior_build(
         root, "owner/repo", 42, "pr", previous, base
     )

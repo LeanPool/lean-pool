@@ -28,21 +28,24 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
-from contextlib import AbstractContextManager, contextmanager
+from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
-from typing import BinaryIO
 from urllib.parse import urlencode
 
 LOGGER = logging.getLogger(__name__)
 ARTIFACT_NAME = "lean-pool-build"
 ARCHIVE_NAME = "lean-pool-build.tar.zst"
-LEGACY_ARCHIVE_NAME = "lean-pool-build.tar.gz"
 MANIFEST_NAME = "build-manifest.json"
+FETCH = (
+    Path(__file__).resolve().parents[2] / ".github/actions/restore-pool-build/fetch.py"
+)
+# 37 GB at 20 MB/s. Real runners fetched the pool build image at 200 to 400 MB/s.
+DOWNLOAD_SECONDS = 1800
 PROJECT = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 RECOVERY_ERRORS = (
     subprocess.SubprocessError,
@@ -111,21 +114,23 @@ def build_identity(root: Path) -> dict:
     }
 
 
-@contextmanager
-def _compressed_stream(path: Path, *, writing: bool = False):
-    """Stream compression and verify completion before accepting an archive."""
+def _decompressor(path: Path) -> list[str]:
+    """The fastest installed command that writes the unpacked archive to its output."""
     if path.suffix == ".gz":
-        with gzip.open(path, "wb" if writing else "rb", compresslevel=1) as stream:
+        command = "pigz" if shutil.which("pigz") else "gzip"
+    else:
+        command = "zstd"
+    return [command, "--quiet", "--decompress", "--stdout", str(path)]
+
+
+@contextmanager
+def compressed_stream(path: Path, *, writing: bool = False):
+    """Stream compression and verify completion before accepting an archive."""
+    if writing and path.suffix == ".gz":
+        with gzip.open(path, "wb", compresslevel=1) as stream:
             yield stream
-            if not writing:
-                while stream.read(1024 * 1024):
-                    pass
         return
-    command = (
-        ["zstd", "--quiet", "-1", "-T2"]
-        if writing
-        else ["zstd", "--quiet", "--decompress", "--stdout", str(path)]
-    )
+    command = ["zstd", "--quiet", "-1", "-T2"] if writing else _decompressor(path)
     with path.open("wb") if writing else open(os.devnull, "wb") as output:
         process = subprocess.Popen(
             command,
@@ -161,7 +166,7 @@ def pack_build(
     payload = json.dumps(identity).encode()
     manifest = tarfile.TarInfo(MANIFEST_NAME)
     manifest.size = len(payload)
-    with _compressed_stream(destination, writing=True) as stream:
+    with compressed_stream(destination, writing=True) as stream:
         with tarfile.open(fileobj=stream, mode="w|", dereference=True) as archive:
             archive.addfile(manifest, io.BytesIO(payload))
             if "projects" not in identity:
@@ -249,19 +254,17 @@ def _extract_build(
 
 
 def restore_build(root: Path, archive_path: Path) -> bool:
-    """Validate and unpack once, sharing unchanged files with the cached build."""
-    return _restore_archive(root, _compressed_stream(archive_path))
+    """Validate and unpack once, sharing unchanged files with the cached build.
 
-
-def _restore_archive(root: Path, payload: AbstractContextManager[BinaryIO]) -> bool:
-    """Install staged output only after the entire compressed payload validates."""
+    Staged output is installed only after the entire compressed payload validates.
+    """
     (root / ".lake").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(
         prefix="lean-ci-build-", dir=root / ".lake"
     ) as name:
         temporary = Path(name)
         reused: dict[Path, os.stat_result] = {}
-        with payload as stream:
+        with compressed_stream(archive_path) as stream:
             with tarfile.open(fileobj=stream, mode="r|") as archive:
                 mode = _extract_build(root, archive, temporary, reused)
                 if not mode:
@@ -398,39 +401,18 @@ def wait_for_run(repository: str, head: str, event: str, wait: int) -> bool:
         return False
 
 
-def _pipe_payload(source: BinaryIO, destination: BinaryIO) -> None:
-    """Feed the ZIP entry into the decompressor without materializing another file."""
-    with destination:
-        shutil.copyfileobj(source, destination)
+def download_artifact(repository: str, artifact: int, destination: Path) -> None:
+    """Write an artifact's only file, stored uncompressed in its zip archive.
 
-
-@contextmanager
-def _artifact_payload(source: BinaryIO, name: str):
-    """Stream the compressed ZIP entry and verify decompression and ZIP integrity."""
-    if name.endswith(".gz"):
-        with gzip.GzipFile(fileobj=source) as stream:
-            yield stream
-            while stream.read(1024 * 1024):
-                pass
-        return
-    command = ["zstd", "--quiet", "--decompress", "--stdout"]
-    with subprocess.Popen(
-        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE
-    ) as process:
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            copying = executor.submit(_pipe_payload, source, process.stdin)
-            try:
-                yield process.stdout
-                while process.stdout.read(1024 * 1024):
-                    pass
-                copying.result()
-                if process.wait() != 0:
-                    raise subprocess.CalledProcessError(process.returncode, command)
-            finally:
-                process.stdout.close()
-                if process.poll() is None:
-                    process.terminate()
-                process.wait()
+    After a toolchain bump that file has 37 GB. `gh api` asks for it in one request
+    and leaves the zip archive on the disk beside the file taken out of it.
+    """
+    subprocess.run(
+        [sys.executable, str(FETCH), "fetch", str(artifact), str(destination)],
+        env={**os.environ, "GITHUB_REPOSITORY": repository},
+        check=True,
+        timeout=DOWNLOAD_SECONDS,
+    )
 
 
 def download_build(root: Path, repository: str, artifact: int) -> bool:
@@ -439,22 +421,9 @@ def download_build(root: Path, repository: str, artifact: int) -> bool:
     with tempfile.TemporaryDirectory(
         prefix="lean-ci-download-", dir=root / ".lake"
     ) as temporary:
-        directory = Path(temporary)
-        zipped = directory / "artifact.zip"
-        with zipped.open("wb") as output:
-            subprocess.run(
-                ["gh", "api", f"repos/{repository}/actions/artifacts/{artifact}/zip"],
-                stdout=output,
-                check=True,
-                timeout=600,
-            )
-        with zipfile.ZipFile(zipped) as archive:
-            names = archive.namelist()
-            if names not in ([ARCHIVE_NAME], [LEGACY_ARCHIVE_NAME]):
-                raise ValueError("Unexpected files in Lean CI artifact")
-            name = names[0]
-            with archive.open(name) as source:
-                return _restore_archive(root, _artifact_payload(source, name))
+        archive = Path(temporary) / ARCHIVE_NAME
+        download_artifact(repository, artifact, archive)
+        return restore_build(root, archive)
 
 
 def reuse_build(

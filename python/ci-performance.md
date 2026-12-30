@@ -133,6 +133,47 @@ what was cut off.
 `finalize` is one job. It can finish a few shards that ran out of time, not a
 pool that is too slow everywhere: that is what the shard count is for.
 
+### Cold runs in the merge queue
+
+The queue drops a group whose checks take more than 360 minutes in all, the
+longest GitHub allows. After a toolchain bump there is no pool build to restore,
+so a queue run repeated the PR's whole build: at least 4 h 34 min for the slowest
+shard on 2026-12-29, before assembly.
+
+The shards of a queue run now restore what the green runs of the queued PRs
+compiled (`queue_build`, as `build` and `finalize` already did). The v4.37.0 bump
+changes 551 of 672 projects, which hold 98% of the predicted compile time.
+Lake checks every restored file against its inputs, and every check still runs.
+This needs the PR's artifact `rebase-project-build`, and the same pinned inputs as
+in its last green run. A project of the PR may have changed on main since: its
+edited files and those that import them are compiled again. Until December 30, 2026
+one such edit made the queue discard the PR's whole build.
+
+That artifact has 37 GB after a bump: 1.4 million files of more than 83 GB. The
+first restore of one, on December 30, 2026, took 30 minutes where it worked, and
+12 of 22 shards gave up on the download after its limit of ten minutes and compiled
+everything. It was one request, for a zip archive that stayed on the disk beside
+the file inside it, and Python read that file twice. `rebase_fastpath` now uses the
+downloader of the pool build image (see below) and reads the archive once, while
+`pigz` decompresses it. A shard unpacks only what it builds and what that imports
+(`--projects`). On three runners with the same 37 GB:
+
+| | Restore |
+|---|---|
+| TernaryGoldbachCompletion, 24 CPU hours to compile | 9 min 54 s |
+| 43 small projects | 8 min 16 s |
+| All 551 projects, as in `finalize` | 20 min 28 s |
+
+Lake then compiled no file of TernaryGoldbachCompletion again. The download took about three of these minutes, and decompressing most of the
+others. `finalize` unpacks the PR's build before the shards' outputs, which are
+newer where an import has changed.
+
+Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
+a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`
+action lets Lake download it from the cache that Tau Ceti publishes for its tags
+(Lean v4.37.0 and later). The 4,284 modules that the bump imports took 1 min 22 s
+on four cores, and none was compiled. A module whose download fails is compiled.
+
 ### Changes the Lean jobs never read
 
 Until December 28, 2026 only an exact README-only change skipped the Lean jobs.
