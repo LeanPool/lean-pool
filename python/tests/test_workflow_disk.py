@@ -175,7 +175,11 @@ def test_lake_artifact_cache_shares_the_build_filesystem():
         for line in str(step.get("run", "")).splitlines()
         if "LAKE_CACHE_DIR=" in line
     ]
-    assert settings == ['echo "LAKE_CACHE_DIR=$GITHUB_WORKSPACE/.lake/artifact-cache"']
+    # The job that finishes incomplete shards runs the same steps as the first.
+    assert jobs["resume"]["steps"] == jobs["build"]["steps"]
+    assert (
+        settings == ['echo "LAKE_CACHE_DIR=$GITHUB_WORKSPACE/.lake/artifact-cache"'] * 2
+    )
     steps = jobs["build"]["steps"]
     names = [step.get("name") for step in steps]
     assert steps[names.index("Free runner disk space")]["uses"] == FREE["uses"]
