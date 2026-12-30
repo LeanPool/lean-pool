@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import io
 import json
+import shutil
 import subprocess
 import tarfile
-import zipfile
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -335,10 +334,6 @@ def test_restore_checks_sources_before_overlay(
     archive_path = tmp_path / "build.tar.gz"
     rebase_fastpath.pack(root, old_base, previous, archive_path)
     compiled.unlink()
-    wrapper = io.BytesIO()
-    with zipfile.ZipFile(wrapper, "w") as zipped:
-        zipped.writestr(rebase_fastpath.ARCHIVE, archive_path.read_bytes())
-
     monkeypatch.setattr(
         rebase_fastpath,
         "github_json",
@@ -347,13 +342,13 @@ def test_restore_checks_sources_before_overlay(
         },
     )
 
-    def download(
-        command: list[str], *, stdout: io.BufferedWriter, **_kwargs: object
-    ) -> None:
-        assert command == ["gh", "api", "repos/owner/repo/actions/artifacts/8/zip"]
-        stdout.write(wrapper.getvalue())
-
-    monkeypatch.setattr(rebase_fastpath.subprocess, "run", download)
+    monkeypatch.setattr(
+        rebase_fastpath,
+        "download_artifact",
+        lambda repository, artifact, destination: shutil.copy(
+            archive_path, destination
+        ),
+    )
     source = root / "LeanPool/B.lean"
     original = source.read_text()
     source.write_text("module\n-- unvalidated edit\n")
@@ -363,6 +358,100 @@ def test_restore_checks_sources_before_overlay(
     source.write_text(original)
     rebase_fastpath.restore(root, "owner/repo", 7, previous)
     assert compiled.read_text() == "validated build"
+
+
+def _write(root: Path, files: dict[str, str]) -> None:
+    for name, content in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(content)
+
+
+def test_needed_projects_follow_imports(tmp_path: Path) -> None:
+    """A shard compiles what its projects import, however far away that is."""
+    _write(
+        tmp_path,
+        {
+            "LeanPool/A.lean": "module\npublic import LeanPool.A.Part\n",
+            "LeanPool/A/Part.lean": "module\npublic meta import LeanPool.B.Deep\n",
+            "LeanPool/B/Deep.lean": "module\nimport all LeanPool.C\nimport Mathlib\n",
+            "LeanPool/C.lean": "module\npublic import LeanPool.A.Part\n",
+            "LeanPool/AA.lean": "module\nimport LeanPool.D\n",
+            "LeanPool/D.lean": "module\n",
+        },
+    )
+    assert rebase_fastpath.needed_projects(tmp_path, "A") == {"A", "B", "C"}
+    assert rebase_fastpath.needed_projects(tmp_path, "D AA") == {"AA", "D"}
+    assert rebase_fastpath.needed_projects(tmp_path, "") == set()
+
+
+@pytest.fixture
+def packed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, str]:
+    """A checkout whose packed build of three projects is no longer in place."""
+    root = tmp_path / "checkout"
+    _write(root, dict.fromkeys(rebase_fastpath.PINNED_INPUTS, "pinned"))
+    _run(root, "init", "-q")
+    base = _commit(root, "base")
+    names = ("A", "A/Part", "AA", "B")
+    _write(root, {f"LeanPool/{name}.lean": f"module -- {name}\n" for name in names})
+    head = _commit(root, "add projects")
+    outputs = {f".lake/build/lib/lean/LeanPool/{name}.olean": name for name in names}
+    _write(root, outputs)
+    archive = tmp_path / "build.tar.gz"
+    rebase_fastpath.pack(root, base, head, archive)
+    shutil.rmtree(root / ".lake")
+    monkeypatch.setattr(
+        rebase_fastpath,
+        "github_json",
+        lambda _: {
+            "artifacts": [{"id": 8, "name": rebase_fastpath.ARTIFACT, "expired": False}]
+        },
+    )
+    monkeypatch.setattr(
+        rebase_fastpath,
+        "download_artifact",
+        lambda repository, artifact, destination: shutil.copy(archive, destination),
+    )
+    return root, archive, head
+
+
+def _restored(root: Path) -> set[str]:
+    build = root / ".lake/build/lib/lean/LeanPool"
+    return {
+        path.relative_to(build).with_suffix("").as_posix()
+        for path in build.rglob("*.olean")
+    }
+
+
+def test_restore_unpacks_only_wanted_unchanged_modules(
+    packed: tuple[Path, Path, str],
+) -> None:
+    """A shard needs a few projects of the many that a toolchain bump changes."""
+    root, _, head = packed
+    (root / "LeanPool/A/Part.lean").write_text("module -- edited by another merge\n")
+    rebase_fastpath.restore(
+        root, "owner/repo", 7, head, changed_sources=True, wanted_projects={"A"}
+    )
+    assert _restored(root) == {"A"}
+    rebase_fastpath.restore(root, "owner/repo", 7, head, changed_sources=True)
+    assert _restored(root) == {"A", "AA", "B"}
+    assert not list((root / ".lake").glob("lean-project-stage-*"))
+
+
+@pytest.mark.parametrize("damage", ["cut short", "wrong checksum"])
+def test_restore_installs_nothing_from_a_damaged_archive(
+    packed: tuple[Path, Path, str], damage: str
+) -> None:
+    """The archive is read once, so its checksum is known only after unpacking it."""
+    root, archive, head = packed
+    content = bytearray(archive.read_bytes())
+    if damage == "cut short":
+        del content[-20:]
+    else:
+        content[-8] ^= 1
+    archive.write_bytes(content)
+    with pytest.raises((subprocess.CalledProcessError, tarfile.TarError)):
+        rebase_fastpath.restore(root, "owner/repo", 7, head, changed_sources=True)
+    assert _restored(root) == set()
 
 
 @pytest.mark.parametrize("already_present", [False, True])

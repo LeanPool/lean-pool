@@ -1083,6 +1083,20 @@ jobs:
             python/pyproject.toml
             python/uv.lock
 
+      - name: Download this run's module lists
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ci-shard-modules
+          path: ${{ runner.temp }}/shard-modules
+
+      - name: Name the projects this shard compiles, whole or in part
+        id: held
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          projects=$(cut -d. -f2 "$RUNNER_TEMP/shard-modules/$SHARD.txt" | sort -u | tr '\n' ' ')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+
       - name: Reuse compiled files from this PR's successful runs
         if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -1093,10 +1107,12 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           CURRENT_RUN: ${{ github.run_id }}
+          PROJECTS: ${{ steps.held.outputs.projects }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
           --number "$PR_NUMBER" --branch "$PR_BRANCH"
           --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
+          --projects "$PROJECTS"
 
       # A queue group has its PRs' content and, right after a toolchain bump, no
       # pool build to restore. Its shards would compile again what the PR's green
@@ -1109,15 +1125,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+          PROJECTS: ${{ steps.held.outputs.projects }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA"
-
-      - name: Download this run's module lists
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: ci-shard-modules
-          path: ${{ runner.temp }}/shard-modules
+          --base "$BASE_SHA" --head "$HEAD_SHA" --projects "$PROJECTS"
 
       - name: Build this shard's projects
         id: shard-build
@@ -1355,7 +1366,8 @@ jobs:
       - name: Fetch Tau Ceti's build
         uses: ./.github/actions/fetch-tau-ceti
 
-      # Recover PR outputs once; fresh shard files are layered on afterwards.
+      # Recover PR outputs first: the shards' files are layered on afterwards. They
+      # are newer where another merge changed something that a module imports.
       - name: Reuse compiled files from this PR's successful runs
         if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -1370,6 +1382,17 @@ jobs:
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
           --number "$PR_NUMBER" --branch "$PR_BRANCH"
           --head "$PR_HEAD" --base "$PR_BASE" --current-run "$CURRENT_RUN"
+
+      - name: Reuse successful queued PR builds
+        if: github.event_name == 'merge_group'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: >-
+          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
+          --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Download shard build outputs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -1397,17 +1420,6 @@ jobs:
       # With the shard outputs in place this is mostly cache replay; it
       # builds the root module and anything a shard missed or failed to
       # deliver, so the assembled pool is complete regardless.
-      - name: Reuse successful queued PR builds
-        if: github.event_name == 'merge_group'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
-        run: >-
-          PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
-          --base "$BASE_SHA" --head "$HEAD_SHA"
-
       - name: Build project
         id: compilation
         env:
