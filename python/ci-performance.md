@@ -149,6 +149,25 @@ in its last green run. A project of the PR may have changed on main since: its
 edited files and those that import them are compiled again. Until December 30, 2026
 one such edit made the queue discard the PR's whole build.
 
+That artifact has 37 GB after a bump: 1.4 million files of more than 83 GB. The
+first restore of one, on December 30, 2026, took 30 minutes where it worked, and
+12 of 22 shards gave up on the download after its limit of ten minutes and compiled
+everything. It was one request, for a zip archive that stayed on the disk beside
+the file inside it, and Python read that file twice. `rebase_fastpath` now uses the
+downloader of the pool build image (see below) and reads the archive once, while
+`pigz` decompresses it. A shard unpacks only what it builds and what that imports
+(`--projects`). On three runners with the same 37 GB:
+
+| | Restore |
+|---|---|
+| TernaryGoldbachCompletion, 24 CPU hours to compile | 9 min 54 s |
+| 43 small projects | 8 min 16 s |
+| All 551 projects, as in `finalize` | 20 min 28 s |
+
+Lake then compiled no file of TernaryGoldbachCompletion again. The download took about three of these minutes, and decompressing most of the
+others. `finalize` unpacks the PR's build before the shards' outputs, which are
+newer where an import has changed.
+
 Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
 a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`
 action lets Lake download it from the cache that Tau Ceti publishes for its tags

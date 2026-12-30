@@ -90,6 +90,7 @@ def restore_prior_build(
     current_run: int = 0,
     *,
     merged_projects: bool = True,
+    wanted_projects: set[str] | None = None,
 ) -> bool:
     """Restore the newest earlier build of this PR; Lake and every check still run.
 
@@ -97,7 +98,8 @@ def restore_prior_build(
     source is unchanged are restored; Lake recompiles the rest and any restored
     module whose imports changed, and the build-time gate times what it compiles.
     With ``merged_projects``, builds of PRs merged since then are restored first;
-    a job that builds only this PR's projects has no use for them.
+    a job that builds only this PR's projects has no use for them. A shard needs no
+    more of this PR's build than its ``wanted_projects``.
     """
     if not all(rebase_fastpath.SHA.fullmatch(value) for value in (head, base)):
         raise ValueError("invalid PR revisions")
@@ -119,7 +121,12 @@ def restore_prior_build(
             continue
         try:
             rebase_fastpath.restore(
-                root, repository, run["id"], run["head_sha"], changed_sources=True
+                root,
+                repository,
+                run["id"],
+                run["head_sha"],
+                changed_sources=True,
+                wanted_projects=wanted_projects,
             )
             LOGGER.info("Restored unchanged modules from PR run %s", run["id"])
             return True
@@ -145,11 +152,17 @@ def main() -> None:
         action="store_true",
         help="Do not restore the builds of PRs merged in the meantime.",
     )
+    parser.add_argument(
+        "--projects",
+        default="",
+        help="Unpack the build of only these projects and of all that they import.",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="pr-build: %(message)s")
+    root = Path.cwd()
     try:
         restore_prior_build(
-            Path.cwd(),
+            root,
             arguments.repository,
             arguments.number,
             arguments.branch,
@@ -157,6 +170,8 @@ def main() -> None:
             arguments.base,
             arguments.current_run,
             merged_projects=not arguments.only_this_pr,
+            wanted_projects=rebase_fastpath.needed_projects(root, arguments.projects)
+            or None,
         )
     except RECOVERY_ERRORS:
         LOGGER.exception("PR build reuse unavailable; normal compilation remains")

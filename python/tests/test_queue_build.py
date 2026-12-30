@@ -144,9 +144,10 @@ def test_main_restores_what_it_can_in_merge_order(monkeypatch, merges, broken, s
     )
     restored = []
 
-    def restore(root, repository, run, head, *, changed_sources):
+    def restore(root, repository, run, head, *, changed_sources, wanted_projects):
         # A later merge may have edited the project again.
         assert changed_sources
+        assert wanted_projects is None
         if run in broken:
             raise ValueError("prior PR build artifact unavailable")
         restored.append((run, head))

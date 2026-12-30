@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import io
 import json
 import os
 import shutil
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -91,11 +89,7 @@ def repository(tmp_path: Path) -> tuple[Path, str, str]:
 
 
 def _download(monkeypatch, archive: Path, previous: str) -> list[str]:
-    payload = io.BytesIO()
-    with zipfile.ZipFile(payload, "w") as wrapper:
-        wrapper.writestr(rebase_fastpath.ARCHIVE, archive.read_bytes())
     calls = []
-    original_run = subprocess.run
 
     def api(endpoint):
         calls.append(endpoint)
@@ -120,14 +114,12 @@ def _download(monkeypatch, archive: Path, previous: str) -> list[str]:
             return []
         pytest.fail(f"unexpected API request: {endpoint}")
 
-    def run(command, **kwargs):
-        if command[:2] == ["gh", "api"]:
-            kwargs["stdout"].write(payload.getvalue())
-            return subprocess.CompletedProcess(command, 0)
-        return original_run(command, **kwargs)
+    def download(repository, artifact, destination):
+        assert artifact == 8
+        shutil.copy(archive, destination)
 
     monkeypatch.setattr(rebase_fastpath, "github_json", api)
-    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr(rebase_fastpath, "download_artifact", download)
     return calls
 
 
@@ -798,13 +790,13 @@ def test_failed_extraction_never_overlays_partial_files(repository, monkeypatch)
     compiled.write_text("existing build")
     _download(monkeypatch, archive, previous)
 
-    def interrupted(archive, path, **kwargs):
+    def interrupted(archive, member, path, **kwargs):
         partial = Path(path) / compiled.relative_to(root)
         partial.parent.mkdir(parents=True, exist_ok=True)
         partial.write_text("partial extraction")
         raise OSError("simulated extraction failure")
 
-    monkeypatch.setattr(rebase_fastpath.tarfile.TarFile, "extractall", interrupted)
+    monkeypatch.setattr(rebase_fastpath.tarfile.TarFile, "extract", interrupted)
     assert not ci_pr_build.restore_prior_build(
         root, "owner/repo", 42, "pr", previous, base
     )

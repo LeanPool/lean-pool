@@ -93,7 +93,11 @@ def merged_runs(root: Path, repository: str, base: str, head: str) -> list[dict]
 
 
 def reuse_build(
-    root: Path, repository: str, candidate: dict, projects: list[str]
+    root: Path,
+    repository: str,
+    candidate: dict,
+    projects: list[str],
+    wanted: set[str] | None = None,
 ) -> bool:
     """Install the compiled files of a run's projects, if it changed any.
 
@@ -109,6 +113,7 @@ def reuse_build(
             candidate["run"],
             candidate["head"],
             changed_sources=True,
+            wanted_projects=wanted,
         )
     return bool(projects)
 
@@ -139,6 +144,11 @@ def main() -> int:
     parser.add_argument("--head", required=True)
     parser.add_argument("--receipts", action="store_true")
     parser.add_argument(
+        "--projects",
+        default="",
+        help="Unpack the build of only these projects and of all that they import.",
+    )
+    parser.add_argument(
         "--event",
         choices=("merge_group", "push"),
         default="merge_group",
@@ -149,6 +159,7 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO)
     merged = args.event == "push"
     find = merged_runs if merged else candidate_runs
+    wanted = rebase_fastpath.needed_projects(root, args.projects) or None
     try:
         candidates = find(root, args.repository, args.base, args.head)
     except ci_pr_build.RECOVERY_ERRORS:
@@ -163,7 +174,7 @@ def main() -> int:
             if args.receipts:
                 found = reuse_receipts(root, args.repository, candidate, projects)
             else:
-                found = reuse_build(root, args.repository, candidate, projects)
+                found = reuse_build(root, args.repository, candidate, projects, wanted)
             reused += found
             if found:
                 LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
