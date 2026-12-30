@@ -18,7 +18,6 @@ from lean_pool.exposition.__main__ import cli
 from lean_pool.exposition.generate import (
     CommandTables,
     SiteSummary,
-    build_index,
     build_project_shard,
     generate_site,
     index_dump,
@@ -510,7 +509,7 @@ def test_command_line_reports_totals_and_peak_memory(
     assert result.exit_code == 0, result.output
     totals, peak = result.output.splitlines()[-2:]
     assert totals.startswith("Wrote 2 projects (")
-    assert peak == "Peak memory: 2.4 GiB"
+    assert peak == "Peak memory of the largest process: 2.4 GiB"
 
 
 def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
@@ -556,10 +555,13 @@ def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
 def test_peak_memory_reads_each_platform_unit(
     monkeypatch: pytest.MonkeyPatch, platform: str, reported: int
 ) -> None:
-    """Linux reports the peak in KiB and macOS in bytes."""
-    usage = SimpleNamespace(ru_maxrss=reported)
+    """Linux reports the peak in KiB and macOS in bytes; the larger process counts."""
+    peaks = {"self": SimpleNamespace(ru_maxrss=1)}
+    peaks["children"] = SimpleNamespace(ru_maxrss=reported)
     # A stand-in for the module, which is absent where these tests may also run.
-    module = SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _: usage)
+    module = SimpleNamespace(
+        RUSAGE_SELF="self", RUSAGE_CHILDREN="children", getrusage=peaks.get
+    )
     monkeypatch.setattr(command_line.sys, "platform", platform)
     monkeypatch.setattr(command_line, "resource", module)
     assert command_line.peak_memory_gibibytes() == 3.0
@@ -582,7 +584,7 @@ def test_generation_runs_where_peak_memory_is_not_reported(
 def test_each_shard_is_released_before_the_next_is_built(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The pool-wide files are built from summaries, with no full shard alive."""
+    """A process keeps a project's summary and rows, but not its full shard."""
 
     class Shard(dict):
         """A shard that can be weakly referenced."""
@@ -599,19 +601,29 @@ def test_each_shard_is_released_before_the_next_is_built(
         built.append(weakref.ref(shard))
         return shard
 
-    def tracked_index(*arguments: object, **options: object) -> dict:
-        assert alive() == []
-        return build_index(*arguments, **options)
-
     monkeypatch.setattr(generate, "build_project_shard", tracked_shard)
-    monkeypatch.setattr(generate, "build_index", tracked_index)
-    repo, static, templates, dump, commands = _write_inputs(tmp_path)
-    summary = generate_site(
-        dump,
-        repo,
-        tmp_path / "out",
-        commands_path=commands,
-        static_dir=static,
-        templates_dir=templates,
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    writer = generate.ShardWriter(
+        dump, repo, tmp_path / "out", "main", {}, CommandTables(commands)
     )
-    assert summary.projects == len(built) == 2
+    kept = [writer.write(slug, at) for slug, at in index_dump(dump).items()]
+    assert alive() == []
+    assert len(kept) == len(built) == 2
+
+
+def test_a_project_that_cannot_be_built_fails_the_site(tmp_path: Path) -> None:
+    """An error in a worker process must not leave a site without the project."""
+    repo, static, templates, dump, commands = _write_inputs(tmp_path)
+    lines = dump.read_text().splitlines()
+    record = json.loads(lines[-1])
+    del record["k"]
+    dump.write_text("\n".join([*lines[:-1], json.dumps(record)]) + "\n")
+    with pytest.raises(KeyError):
+        generate_site(
+            dump,
+            repo,
+            tmp_path / "out",
+            commands_path=commands,
+            static_dir=static,
+            templates_dir=templates,
+        )
