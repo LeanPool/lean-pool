@@ -162,7 +162,7 @@ lemma ftc_piecewise_contour_induction {F : ℂ → ℂ} {f : ℂ → ℂ}
   | succ m ih =>
     by_cases hempty : γ.partition.filter (fun t => a' < t ∧ t < b') = ∅
     · exact ftc_no_interior_partition γ a' b' h_int hFγ_cont hFγ_deriv_off ha'b' hsub hempty
-    · obtain ⟨c, hc_filt⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+    · obtain ⟨c, hc_filt⟩ := Finset.ne_empty_iff_nonempty.mp hempty
       simp only [Finset.mem_filter] at hc_filt
       exact ftc_inductive_step γ m a' b' c h_int
         (fun a'' b'' hc' hab'' hsub'' haP'' hbP'' =>

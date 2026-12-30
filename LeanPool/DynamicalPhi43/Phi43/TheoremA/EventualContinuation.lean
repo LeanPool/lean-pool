@@ -37,7 +37,7 @@ theorem assemblyBoundedTau_gt_of_eventualStoppedWitness
     (hLA : L + 1 ≤ A) (ht₀ : 0 < t₀)
     (y : C(Icc (0 : ℝ) s, HolderBesov η))
     (hlim : Tendsto (fun n =>
-      ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.1)
+      ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n ω).mono Icc_subset_Ici_self))) atTop (𝓝 y))
     (hy : ∀ t : Icc (0 : ℝ) s, ‖y t‖ ≤ L)
@@ -63,13 +63,13 @@ theorem assemblyBoundedTau_gt_of_eventualStoppedWitness
     (hsize : ∀ n, Statements.phi43Size κ η T (Z n) (ψ n) ≤ ENNReal.ofReal B) :
     ENNReal.ofReal (s + t₀ / 2) < assemblyBoundedTau x hcont ω := by
   let xShort : ℕ → C(Icc (0 : ℝ) s, HolderBesov η) := fun n =>
-    ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.1)
+    ContinuousMap.mk (fun t : Icc (0 : ℝ) s => x n ω t.val)
       (continuousOn_iff_continuous_domRestrict.mp
         ((hcont n ω).mono Icc_subset_Ici_self))
   obtain ⟨n₀, hn₀⟩ := assembly_eventual_uniformNorm_le_of_continuousMap_tendsto
     xShort y hlim hy
   let xLong : ℕ → C(Icc (0 : ℝ) (s + t₀), HolderBesov η) := fun n =>
-    ContinuousMap.mk (fun t : Icc (0 : ℝ) (s + t₀) => x n ω t.1)
+    ContinuousMap.mk (fun t : Icc (0 : ℝ) (s + t₀) => x n ω t.val)
       (continuousOn_iff_continuous_domRestrict.mp
         ((hcont n ω).mono Icc_subset_Ici_self))
   obtain ⟨E, hE⟩ := assembly_finiteContinuousMap_uniformNorm_bound xLong n₀
@@ -86,7 +86,7 @@ theorem assemblyBoundedTau_gt_of_eventualStoppedWitness
       rw [← norm_toHolderBesov, ← hident n ω s]
       exact hnorm
     have htop : holderBesovENorm η (u n ω s) < ⊤ :=
-      holderBesovENorm_lt_top η.2.le (u n ω s)
+      holderBesovENorm_lt_top η.property.le (u n ω s)
     calc
       holderBesovENorm η (u n ω s) =
           ENNReal.ofReal (holderBesovENorm η (u n ω s)).toReal :=

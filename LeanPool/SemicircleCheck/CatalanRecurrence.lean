@@ -282,8 +282,7 @@ private lemma contractZeroOne_val {n : ℕ} (p : Equiv.Perm (Fin (2 * (n + 1))))
     (j : Fin (2 * n)) :
     (SemicircleCore.contractZeroOne p h₀ h₁ j).val =
       (p ⟨j.val + 2, by omega⟩).val - 2 := by
-  simp only [SemicircleCore.contractZeroOne, SemicircleCore.shiftTwoEquiv, symm_mk,
-    trans_apply, coe_fn_mk]
+  rfl
 
 /-- Crossing in contractZeroOne lifts to crossing in the original permutation. -/
 private lemma contraction_crossing_lifts {n : ℕ} (p : Equiv.Perm (Fin (2 * (n + 1))))
@@ -302,11 +301,11 @@ private lemma contraction_crossing_lifts {n : ℕ} (p : Equiv.Perm (Fin (2 * (n 
   have hpB_ge : 2 ≤ (p B).val := hmaps (show B ∈ SemicircleCore.RemainingDomain n from by
     change 2 ≤ B.val; simp [B])
   have hqa : (q a).val = (p A).val - 2 := by
-    simp only [q, SemicircleCore.contractZeroOne, SemicircleCore.shiftTwoEquiv, A]
-    simp [Equiv.trans_apply]
+    change (SemicircleCore.contractZeroOne p h₀ h₁ a).val = (p A).val - 2
+    rw [contractZeroOne_val]
   have hqb : (q b).val = (p B).val - 2 := by
-    simp only [q, SemicircleCore.contractZeroOne, SemicircleCore.shiftTwoEquiv, B]
-    simp [Equiv.trans_apply]
+    change (SemicircleCore.contractZeroOne p h₀ h₁ b).val = (p B).val - 2
+    rw [contractZeroOne_val]
   have h1 : A.val < B.val := by simp [A, B]; omega
   have h2 : B.val < (p A).val := by simp [A, B] at *; omega
   have h3 : (p A).val < (p B).val := by omega

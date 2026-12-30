@@ -189,7 +189,7 @@ private theorem latticeCube_eq_localize (j : ℤ) (v : Fin d → ℤ) :
     latticeCube j v = Localize.latticeCube j v := rfl
 
 private theorem coarseTwo_val :
-    Support.coarseEllipticityExponentTwo.1 = (Ch02.MultiscaleExponent.finite 2) := rfl
+    Support.coarseEllipticityExponentTwo.val = (Ch02.MultiscaleExponent.finite 2) := rfl
 
 /-- **The `𝒢₀` reading at one annulus descendant.**  For an annulus lattice
 index `w` of `□_m ∖ □_n`, the `λ_{γ,2}^{-1}` of the scale-`(n−2)` cube at `w`,
@@ -205,7 +205,7 @@ theorem inv_lambdaSq_latticeCube_le_of_mem_eventG0 (M : ABKModel d) (Ccg : ℝ)
       ((Annealed.sigmaBar M (n - 3) : ℝ))⁻¹ *
         (Ccg + (3 : ℝ) ^ ((1 / 4 : ℝ) * M.gamma * ((m - n : ℤ) : ℝ))) := by
   have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (n - 3) : ℝ) :=
-    (Annealed.sigmaBar M (n - 3)).2
+    (Annealed.sigmaBar M (n - 3)).property
   have hatom := Localize.cgExcess_le_of_mem_eventG0 M Ccg hn homega ⟨w, hw⟩
   rw [Localize.cgExcess_sub_two] at hatom
   have hle : (Annealed.sigmaBar M (n - 3) : ℝ) *
@@ -247,7 +247,7 @@ theorem sigmaBar_sub_two_le_eight_mul_sigmaBar_sub_three (M : ABKModel d) {m0 : 
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hg14 : M.gamma ≤ 1 / 4 := M.shellPrefix.gamma_le_quarter
   have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (n - 3) : ℝ) :=
-    (Annealed.sigmaBar M (n - 3)).2
+    (Annealed.sigmaBar M (n - 3)).property
   have hup := (hS.1 (n - 2) hn).2
   have hlow := (hS.1 (n - 3) (by omega)).1
   have hA3 : (0 : ℝ) ≤ Disorder.cstar M * M.gamma⁻¹ *
@@ -331,9 +331,9 @@ theorem sigmaBar_mul_inv_unitCubeLambda_two_gamma_le_of_mem_eventG0 [NeZero d]
   classical
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hs2 : (0 : ℝ) < (Annealed.sigmaBar M (n - 2) : ℝ) :=
-    (Annealed.sigmaBar M (n - 2)).2
+    (Annealed.sigmaBar M (n - 2)).property
   have hs3 : (0 : ℝ) < (Annealed.sigmaBar M (n - 3) : ℝ) :=
-    (Annealed.sigmaBar M (n - 3)).2
+    (Annealed.sigmaBar M (n - 3)).property
   set a := Cutoff.coefficientCutoffTriadicCoeffFamily M (n - 2) omega with ha
   -- the carrier identification
   rw [unitCubeLambda_unitRescaledCutoffCoeff M (⟨n, v⟩ : TriadicCube d) (n - 2)

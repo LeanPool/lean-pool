@@ -150,7 +150,7 @@ theorem orthogonalBlockMatrix_properties (a b : ℕ) :
     · dsimp only
       split_ifs
       · have hval : Continuous (fun A : Matrix.orthogonalGroup (Fin 1) ℝ ↦
-            (A.val : Matrix (Fin 1) (Fin 1) ℝ)) := continuous_subtype_val
+            (A.val : Matrix (Fin 1) (Fin 1) ℝ)) := continuous_subtypeVal
         exact ((continuous_apply 0).comp ((continuous_apply 0).comp hval)).comp
           ((continuous_apply _).comp continuous_fst)
       · exact continuous_const
@@ -159,7 +159,7 @@ theorem orthogonalBlockMatrix_properties (a b : ℕ) :
     · dsimp only
       split_ifs
       · have hval : Continuous (fun A : Matrix.specialOrthogonalGroup (Fin 2) ℝ ↦
-            (A.val : Matrix (Fin 2) (Fin 2) ℝ)) := continuous_subtype_val
+            (A.val : Matrix (Fin 2) (Fin 2) ℝ)) := continuous_subtypeVal
         exact ((continuous_apply _).comp ((continuous_apply _).comp hval)).comp
           ((continuous_apply _).comp continuous_snd)
       · exact continuous_const

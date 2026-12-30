@@ -59,7 +59,7 @@ instance isIdempotentComplete_type : IsIdempotentComplete (Type u) where
     refine ⟨{ x : X // p x = x }, TypeCat.ofHom Subtype.val,
       TypeCat.ofHom fun x => ⟨p x, ?_⟩, ?_, ?_⟩
     · exact congr($hp x)
-    · ext x; exact x.2
+    · ext x; exact x.property
     · rfl
 
 section General
@@ -73,7 +73,7 @@ theorem isIdempotentComplete_fullSubcategory [IsIdempotentComplete B] (P : Objec
   idempotents_split X p hp := by
     obtain ⟨Y, i, e, h₁, h₂⟩ := IsIdempotentComplete.idempotents_split X.obj p.hom
       (by rw [← ObjectProperty.FullSubcategory.comp_hom, hp])
-    exact ⟨⟨Y, P.prop_of_retract ⟨i, e, h₁⟩ X.2⟩, ObjectProperty.homMk i,
+    exact ⟨⟨Y, P.prop_of_retract ⟨i, e, h₁⟩ X.property⟩, ObjectProperty.homMk i,
       ObjectProperty.homMk e, by ext; exact h₁, by ext; exact h₂⟩
 
 /-- A retract between the underlying objects of two objects of a full subcategory is a
@@ -218,7 +218,7 @@ noncomputable def karoubiEquivRetractsOfRepresentables :
     Karoubi C ≌ (isRetractOfRepresentable C).FullSubcategory :=
   karoubiEquivOfRetract ((isRetractOfRepresentable C).lift yoneda
       (fun X => ⟨X, ⟨Retract.refl (yoneda.obj X)⟩⟩ : ∀ X : C, _)) fun Q => by
-    obtain ⟨X, ⟨r⟩⟩ := Q.2
+    obtain ⟨X, ⟨r⟩⟩ := Q.property
     exact ⟨X, ⟨retractFullSubcategoryMk r⟩⟩
 
 end Presheaf
@@ -231,7 +231,7 @@ theorem karoubi_of_moritaEquivalentCat {C D : Type u} [SmallCategory C] [SmallCa
   refine ⟨(karoubiEquivOfRetract ((isRetractOfRepresentable D).lift (yoneda ⋙ e.functor)
     fun X => isRetractOfRepresentable_functor_obj e ⟨X, ⟨Retract.refl _⟩⟩) fun Q => ?_).trans
     (karoubiEquivRetractsOfRepresentables D).symm⟩
-  obtain ⟨X, ⟨r⟩⟩ := isRetractOfRepresentable_functor_obj e.symm Q.2
+  obtain ⟨X, ⟨r⟩⟩ := isRetractOfRepresentable_functor_obj e.symm Q.property
   exact ⟨X, ⟨retractFullSubcategoryMk
     ((Retract.ofIso (e.counitIso.app Q.obj).symm).trans (r.map e.functor))⟩⟩
 

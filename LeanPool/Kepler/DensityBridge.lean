@@ -184,7 +184,7 @@ def packingToSpherePacking (X : Set Kepler.Space3) (hX : Kepler.Packing X) :
   centers_dist := fun u v hne => by
     dsimp only
     rw [Subtype.dist_eq]
-    exact hX.dist_ge_two u.2 v.2 (fun h => hne (Subtype.ext h))
+    exact hX.dist_ge_two u.property v.property (fun h => hne (Subtype.ext h))
 
 lemma packingToSpherePacking_balls (X : Set Kepler.Space3) (hX : Kepler.Packing X) :
     (packingToSpherePacking X hX).balls = ⋃ x ∈ X, Metric.ball x 1 := by
@@ -201,8 +201,8 @@ noncomputable def rescaleSpherePacking (S : SpherePacking 3) : SpherePacking 3 w
   centers_dist := by
     intro u v hne
     rw [Subtype.dist_eq]
-    rcases u.2 with ⟨x, hx, hxu⟩
-    rcases v.2 with ⟨y, hy, hyv⟩
+    rcases u.property with ⟨x, hx, hxu⟩
+    rcases v.property with ⟨y, hy, hyv⟩
     have hxy : x ≠ y := by
       intro h
       apply hne

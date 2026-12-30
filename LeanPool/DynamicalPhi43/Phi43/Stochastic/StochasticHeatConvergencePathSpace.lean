@@ -40,14 +40,14 @@ def stochasticHeatBesovPath (η : NegExponent) (T : ℝ)
     (f : C(ℝ, C(Torus3, ℝ))) : C(UnitInterval, HolderBesov η) :=
   (⟨toHolderBesov η, (toHolderBesov_lipschitzWith η).continuous⟩ :
     C(C(Torus3, ℝ), HolderBesov η)).comp
-      (f.comp ⟨fun u : UnitInterval => T * (u : ℝ), continuous_const.mul continuous_subtype_val⟩)
+      (f.comp ⟨fun u : UnitInterval => T * (u : ℝ), continuous_const.mul continuous_subtypeVal⟩)
 
 theorem continuous_stochasticHeatBesovPath (η : NegExponent) (T : ℝ) :
     Continuous (stochasticHeatBesovPath η T) :=
   (ContinuousMap.continuous_postcomp
     ⟨toHolderBesov η, (toHolderBesov_lipschitzWith η).continuous⟩).comp
       (ContinuousMap.continuous_precomp
-        ⟨fun u : UnitInterval => T * (u : ℝ), continuous_const.mul continuous_subtype_val⟩)
+        ⟨fun u : UnitInterval => T * (u : ℝ), continuous_const.mul continuous_subtypeVal⟩)
 
 theorem enorm_stochasticHeatBesovPath (η : NegExponent) (T : ℝ)
     (f : C(ℝ, C(Torus3, ℝ))) :

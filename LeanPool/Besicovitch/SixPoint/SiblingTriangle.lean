@@ -291,10 +291,10 @@ def siblingTriangleSplitDiameter (L M x : ℝ)
     max (x + triangleMaximum leftReach) (L - x + triangleMaximum rightReach)
 
 private theorem sameColorPair_le_twice_bound {configuration : SixPointConfiguration}
-    (packing : SixPointPacking configuration) (i j : packing.support) (hcolor : i.1.1 = j.1.1)
+    (packing : SixPointPacking configuration) (i j : packing.support) (hcolor : i.val.1 = j.val.1)
     {bound : ℝ} (hbound : 1 ≤ bound)
-    (hdist : dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤ bound) :
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    (hdist : dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤ bound) :
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
       packing.radius i + packing.radius j ≤ 2 * bound := by
   by_cases hij : i = j
   · subst j
@@ -369,7 +369,7 @@ theorem redSiblingBlueTrianglePacking_virtualDiameter
           (configuration .blue .right) label := by
     cases label <;> rfl
   have hpair (i j : packing.support) :
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j ≤ target := by
     rcases i with ⟨⟨leftColor, leftLabel⟩, hleft⟩
     rcases j with ⟨⟨rightColor, rightLabel⟩, hright⟩
@@ -527,7 +527,7 @@ theorem blueSiblingRedTrianglePacking_virtualDiameter
           (configuration .red .right) label := by
     cases label <;> rfl
   have hpair (i j : packing.support) :
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j ≤ target := by
     rcases i with ⟨⟨leftColor, leftLabel⟩, hleft⟩
     rcases j with ⟨⟨rightColor, rightLabel⟩, hright⟩

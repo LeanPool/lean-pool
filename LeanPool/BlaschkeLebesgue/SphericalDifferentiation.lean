@@ -55,7 +55,7 @@ theorem normalSupport_sphere_ae_differentiable {K L : ConvexBody Space}
     ∀ᵐ u : UnitSphere ∂sphereMeasure, DifferentiableAt ℝ (normalSupport K) (u : Space) := by
   rw [ae_iff]
   have hm : MeasurableSet {u : UnitSphere | ¬DifferentiableAt ℝ (normalSupport K) (u : Space)} :=
-    (measurableSet_of_differentiableAt ℝ (normalSupport K)).compl.preimage measurable_subtype_coe
+    (measurableSet_of_differentiableAt ℝ (normalSupport K)).compl.preimage measurable_subtypeVal
   rw [sphereMeasure, Measure.toSphere_apply' _ hm]
   have hn : volume {x : Space | ¬DifferentiableAt ℝ (normalSupport K) x} = 0 :=
     ae_iff.1 (normalSupport_ae_differentiable hKL)

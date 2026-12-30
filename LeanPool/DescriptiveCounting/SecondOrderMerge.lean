@@ -78,8 +78,8 @@ def mergeStep (L : Language.{0, 0}) (B M : SOBlock) :
   onRelation := fun {_} r =>
     match r with
     | Sum.inl (Sum.inl r) => Sum.inl r
-    | Sum.inl (Sum.inr r) => Sum.inr ⟨Sum.inl r.1, r.2⟩
-    | Sum.inr r => Sum.inr ⟨Sum.inr r.1, r.2⟩
+    | Sum.inl (Sum.inr r) => Sum.inr ⟨Sum.inl r.val, r.property⟩
+    | Sum.inr r => Sum.inr ⟨Sum.inr r.val, r.property⟩
 
 /-- The re-association is an expansion: it does not change how any symbol is
 interpreted, when the two block assignments on one side are assembled into a
@@ -456,7 +456,7 @@ def unmergeNil (L : Language.{0, 0}) : L.sum SOBlock.trivial.lang →ᴸ L where
   onRelation := fun {_} r =>
     match r with
     | Sum.inl r => r
-    | Sum.inr r => Empty.elim (r.1 : Empty)
+    | Sum.inr r => Empty.elim (r.val : Empty)
 
 private theorem unmergeNil_isExpansionOn (L : Language.{0, 0}) {A : Type} (instL : L.Structure A)
     (μ : SOBlock.trivial.Assignment A) :
@@ -472,7 +472,7 @@ private theorem unmergeNil_isExpansionOn (L : Language.{0, 0}) {A : Type} (instL
   · intro n r x
     rcases r with r | r
     · rfl
-    · exact Empty.elim (r.1 : Empty)
+    · exact Empty.elim (r.val : Empty)
 
 /-- The morphism transporting a single-block kernel into the iterated block
 expansion. -/

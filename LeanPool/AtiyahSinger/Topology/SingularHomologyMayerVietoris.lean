@@ -37,9 +37,9 @@ variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X]
 def singularMayerVietorisShortComplex (A B : Set X) :
     ShortComplex (ChainComplex (ModuleCat.{u} R) ℕ) := by
   let a : C(↥(A ∩ B), A) := ⟨fun x ↦ ⟨x.val, x.property.1⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let b : C(↥(A ∩ B), B) := ⟨fun x ↦ ⟨x.val, x.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let i := (singularChainsFunctor R).map (TopCat.ofHom a)
   let j := (singularChainsFunctor R).map (TopCat.ofHom b)
   let sum := singularSubspaceSumChains R A B
@@ -57,9 +57,9 @@ theorem shortExact_singularMayerVietorisShortComplex (A B : Set X) :
     (singularMayerVietorisShortComplex R A B).ShortExact := by
   let S := singularMayerVietorisShortComplex R A B
   let a : C(↥(A ∩ B), A) := ⟨fun x ↦ ⟨x.val, x.property.1⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let b : C(↥(A ∩ B), B) := ⟨fun x ↦ ⟨x.val, x.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let F := (singularChainsFunctor R).map (TopCat.ofHom a)
   let G := (singularChainsFunctor R).map (TopCat.ofHom b)
   let sum := singularSubspaceSumChains R A B
@@ -78,7 +78,7 @@ theorem shortExact_singularMayerVietorisShortComplex (A B : Set X) :
   have hmono (U : Set X) : Function.Injective ((singularSubspaceChains R U).f n) := by
     let : IsSplitMono ((singularSubspaceChains R U).f n) :=
       isSplitMono_singularChainsMap_of_injective R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)) Subtype.val_injective n
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)) Subtype.val_injective n
     exact (ModuleCat.mono_iff_injective _).mp inferInstance
   have hfst (z : (singularChains R ↥(A ∩ B)).X n) : fst (D.f z) = F.f n z :=
     congrArg (fun f ↦ f.f n z) (biprod.lift_fst F (-G))

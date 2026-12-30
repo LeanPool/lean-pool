@@ -79,8 +79,8 @@ integral of exp(−x*A(x − a)) over x in ℂ^ι, for Lebesgue measure divided 
 lemma integral_gauss (hA : A.IsAccretive) a : ∫ x, exp (-(star x ⬝ᵥ A *ᵥ (x - a))) ∂realMeasure ι =
   A.det⁻¹ := by
   have ⟨_, ⟨B, rfl⟩, hB⟩ := isStrictlyPositive_iff_eq_star_mul_self.1 hA.isStrictlyPositive
-  have k := ((imaginaryPart A).2.conjugate' B⁻¹).isHermitian
-  obtain ⟨p, d, rfl, h⟩ : ∃ p d, A = (p : GL ι ℂ)ᴴ * diagonal d * p.1 ∧ ∀ i, 0 < (d i).re :=
+  have k := ((imaginaryPart A).property.conjugate' B⁻¹).isHermitian
+  obtain ⟨p, d, rfl, h⟩ : ∃ p d, A = (p : GL ι ℂ)ᴴ * diagonal d * p.val ∧ ∀ i, 0 < (d i).re :=
     ⟨Unitary.toUnits k.eigenvectorUnitary⁻¹ * B, I • _ + ofReal 2⁻¹ • 1, by
     erw [← diagonal_add, diagonal_smul, ← k.conjStarAlgAut_star_eigenvectorUnitary]
     simp [mul_assoc, ← star_eq_conjTranspose, mul_add, add_mul, ← hB, smul_smul, imaginaryPart,

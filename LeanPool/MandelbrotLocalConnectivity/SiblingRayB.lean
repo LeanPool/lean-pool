@@ -91,7 +91,7 @@ theorem short_word (hR : Rays R) (W : Words T R A B) {w : List T.P} (hw0 : w ≠
   obtain ⟨v, i, rfl⟩ : ∃ v i, w = v ++ [i] :=
     ⟨_, _, (List.dropLast_append_getLast hw0).symm⟩
   obtain ⟨z, a, -, C⟩ := W v i hw
-  have hc : T.root (v ++ [i]) ∈ M := (T.comp (v ++ [i]) _).2
+  have hc : T.root (v ++ [i]) ∈ M := (T.comp (v ++ [i]) _).property
   obtain ⟨j, h1, h2⟩ := C.pair
   have key :
     ∀ x : ℝ,

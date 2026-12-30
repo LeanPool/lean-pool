@@ -216,7 +216,7 @@ theorem tensorFromComponents_localIteratedCovariantDerivative_succ
     let F := fun w ↦ tensorFromComponents n k V
       (fun p ↦ cov.localIteratedCovariantDerivative covT c hc i u k p w)
     let ΓT : H →L[ℝ] H →L[ℝ] H := ∑ b : Fin n,
-      (ContinuousLinearMap.smulRightL ℝ H H (EuclideanSpace.proj b)).comp
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ H H (EuclideanSpace.proj b)).comp
         ((t.continuousLinearMapAt ℝ (c.symm z)).comp
           ((covT (fun y ↦ t.symmL ℝ y (EuclideanSpace.single b 1)) (c.symm z)).comp
             (t.symmL ℝ (c.symm z))))
@@ -232,7 +232,7 @@ theorem tensorFromComponents_localIteratedCovariantDerivative_succ
   let F := fun w ↦ tensorFromComponents n k V
     (fun p ↦ cov.localIteratedCovariantDerivative covT c hc i u k p w)
   let ΓT : H →L[ℝ] H →L[ℝ] H := ∑ b : Fin n,
-    (ContinuousLinearMap.smulRightL ℝ H H (EuclideanSpace.proj b)).comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ H H (EuclideanSpace.proj b)).comp
       ((t.continuousLinearMapAt ℝ (c.symm z)).comp
         ((covT (fun y ↦ t.symmL ℝ y (EuclideanSpace.single b 1)) (c.symm z)).comp
           (t.symmL ℝ (c.symm z))))
@@ -313,6 +313,15 @@ theorem tensorFromComponents_localIteratedCovariantDerivative_succ
   simp only [localIteratedCovariantDerivative, hslot, Complex.coe_smul]
 
 
+omit [T2Space M] in
+private theorem contDiffAt_comp_chart_symm
+    {c : OpenPartialHomeomorph M H} (hc : c ∈ atlas H M)
+    {f : M → H} {y : M} (hy : y ∈ c.source)
+    (hf : ContMDiffAt MI MI ∞ f y) : ContDiffAt ℝ ∞ (f ∘ c.symm) (c y) :=
+  contMDiffAt_iff_contDiffAt.mp (hf.comp_of_eq
+    (contMDiffAt_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hc)
+      (c.map_source hy)) (c.left_inv hy))
+
 /-- Original arrays evaluated on smooth fields equal the intrinsic full covariant derivative. -/
 theorem tensorFromComponents_eq_iteratedDirectionalDerivative
     (cov : AtlasComplexConnection A) (covT : CovariantDerivative MI H TM)
@@ -342,12 +351,8 @@ theorem tensorFromComponents_eq_iteratedDirectionalDerivative
     apply ((t.contMDiffAt_section_iff hy).mp σ.contMDiff.contMDiffAt).congr_of_eventuallyEq
     filter_upwards [c.open_source.mem_nhds hy] with z hz
     exact t.continuousLinearMapAt_apply_of_mem ℝ hz _
-  have hq (σ : 𝓧) (y : M) (hy : y ∈ c.source) :
-      ContDiffAt ℝ ∞ (q σ) (c y) := by
-    apply contMDiffAt_iff_contDiffAt.mp
-    exact (hcoord σ y hy).comp_of_eq
-      (contMDiffAt_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hc)
-        (c.map_source hy)) (c.left_inv hy)
+  have hq (σ : 𝓧) (y : M) (hy : y ∈ c.source) : ContDiffAt ℝ ∞ (q σ) (c y) :=
+    contDiffAt_comp_chart_symm hc hy (hcoord σ y hy)
   have hderiv (y : M) (hy : y ∈ c.source) :
       mfderiv MI MI c y = t.continuousLinearMapAt ℝ y := by
     erw [(tangentBundleCore MI M).localTriv_continuousLinearMapAt
@@ -393,7 +398,7 @@ theorem tensorFromComponents_eq_iteratedDirectionalDerivative
     let Y (a : Fin k) : H → H := q (X a.succ)
     let v : H := t.continuousLinearMapAt ℝ x (X 0 x)
     let ΓT : H →L[ℝ] H →L[ℝ] H := ∑ b : Fin n,
-      (ContinuousLinearMap.smulRightL ℝ H H (EuclideanSpace.proj b)).comp
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ H H (EuclideanSpace.proj b)).comp
         ((t.continuousLinearMapAt ℝ x).comp
           ((covT (fun y ↦ t.symmL ℝ y (EuclideanSpace.single b 1)) x).comp (t.symmL ℝ x)))
     let s := cov.iteratedDirectionalDerivative covT hcovT u k (Fin.tail X)

@@ -33,7 +33,7 @@ theorem sparse_pair_charge {ι : Type*} (U V : Finset ι) (u v : ι → ℚ)
       (hf : ∀ i ∈ S, f i ≤ 15) : S.sum f ≤ (hn : ℚ) * 15 := calc
     _ ≤ ∑ _i ∈ S, (15 : ℚ) := sum_le_sum hf
     _ = (S.card : ℚ) * 15 := by rw [sum_const, nsmul_eq_mul]
-    _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hs) (Nat.cast_nonneg 15)
+    _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hs) (Nat.cast_nonneg' 15)
   have one_two : (1 : ℚ) * 15 + 2 * 15 ≤ 46 :=
     by exact_mod_cast (show 1 * 15 + 2 * 15 ≤ 46 from Nat.le_succ 45)
   by_cases hs : U.card = 2

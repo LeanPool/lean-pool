@@ -59,7 +59,7 @@ lemma branch (c : ℂ) {k : ℂ → ℂ} (hk : DifferentiableOn ℂ k (ball 0 1)
     obtain ⟨l, hl, hl2⟩ :=
       Lin.exists_log isOpen_ball (convex_ball (0 : ℂ) 1) ⟨0, h00⟩ (hG.sub_const c) h0
     have hs2 : ∀ t ∈ ball (0 : ℂ) 1, exp (l t / 2) ^ 2 = G t - c := fun t ht => by
-      rw [← exp_nat_mul, ← hl2 t ht]; congr 1; push_cast; ring
+      rw [← exp_natCast_mul, ← hl2 t ht]; congr 1; push_cast; ring
     have hstep :
       ∀ t ∈ ball (0 : ℂ) 1, ∀ y, y ^ 2 = exp (l t / 2) ^ 2 → (f c)^[j + 1] y = k t :=
       fun t ht y hy => by

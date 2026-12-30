@@ -148,8 +148,8 @@ private theorem helper_hone2_388.{u_1, u_2} :
     obtain ⟨c, hc⟩ := hone1'.2 f hfe
     by_cases hfK' : Sum.inr f ∈ K
     · by_cases hcg : phi1 f = some gamma
-      · exact ⟨d.1, by simp [phi2, TwoColorComponentSwap, K, hfK', hcg]⟩
-      · by_cases hcd : phi1 f = some d.1
+      · exact ⟨d.val, by simp [phi2, TwoColorComponentSwap, K, hfK', hcg]⟩
+      · by_cases hcd : phi1 f = some d.val
         · exact ⟨gamma, by simp [phi2, TwoColorComponentSwap, K, hfK',
             hcd]⟩
         · exact ⟨c, by simpa [phi2, TwoColorComponentSwap, K, hfK',
@@ -242,17 +242,17 @@ private theorem helper_hbetaDelta_528.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 phi T C D d R X Sgamma SgammaJ Tgamma TgammaJ hclosed0 b0 b1 y0 y1 M0
       beta ybeta hybetaMissing hybetaX hbd
-  have hdefective : DefectiveColor G phi X d.1 := by
-    exact (Finset.mem_filter.mp d.2).2
+  have hdefective : DefectiveColor G phi X d.val := by
+    exact (Finset.mem_filter.mp d.property).2
   have hboundaryNonempty :
-      (BoundaryColorEdges G phi X d.1).Nonempty := by
+      (BoundaryColorEdges G phi X d.val).Nonempty := by
     apply Finset.card_pos.mp
     unfold DefectiveColor at hdefective
     omega
   obtain ⟨fd, hfd⟩ := hboundaryNonempty
   have hfdBoundary : fd ∈ BoundaryEdges G X :=
     (Finset.mem_filter.mp hfd).1
-  have hfdColor : phi fd = some d.1 :=
+  have hfdColor : phi fd = some d.val :=
     (Finset.mem_filter.mp hfd).2
   exact hclosed0 hfdBoundary hybetaX hfdColor (hbd ▸ hybetaMissing)
 
@@ -284,7 +284,7 @@ private theorem helper_hphi2Beta_559.{u_1, u_2} :
     by_cases heg : phi1 e = some gamma
     · rw [heg]
       simp [phi2, TwoColorComponentSwap, K, heK, heg, hgammaBeta, hdeltaBeta]
-    · by_cases hed : phi1 e = some d.1
+    · by_cases hed : phi1 e = some d.val
       · rw [hed]
         simp [phi2, TwoColorComponentSwap, K, heK, hed, hgammaDelta.symm, hgammaBeta, hdeltaBeta]
       · simp [phi2, TwoColorComponentSwap, K, heK, heg, hed]
@@ -322,7 +322,7 @@ private theorem helper_hpsi2Beta_583.{u_1, u_2} :
     by_cases hegJ : psi1 e = some gammaJ
     · rw [hegJ]
       simp [psi2, TwoColorComponentSwap, KJ, heK, hegJ, hgammaJBeta, hdeltaBeta]
-    · by_cases hed : psi1 e = some d.1
+    · by_cases hed : psi1 e = some d.val
       · rw [hed]
         simp [psi2, TwoColorComponentSwap, KJ, heK, hed, hgammaJDelta.symm, hgammaJBeta, hdeltaBeta]
       · simp [psi2, TwoColorComponentSwap, KJ, heK, hegJ, hed]
@@ -600,13 +600,13 @@ private theorem helper_continuation_563.{u_1, u_2} :
     rcases hybetaCases with h | h
     · simpa [h] using hy0X
     · simpa [h] using hy1X
-  have hbetaDelta : beta ≠ d.1 := by
+  have hbetaDelta : beta ≠ d.val := by
     exact @helper_hbetaDelta_528 V E inferInstance inferInstance inferInstance inferInstance G k
         e0 phi T C D d R Sgamma SgammaJ Tgamma TgammaJ hclosed0 beta hybetaMissing hybetaX
   have halphaBeta : D.alpha0 ≠ beta := hbetaAlpha.symm
   have hgammaBeta : gamma ≠ beta := hbetaGamma.symm
   have hgammaJBeta : gammaJ ≠ beta := hbetaGammaJ.symm
-  have hdeltaBeta : d.1 ≠ beta := hbetaDelta.symm
+  have hdeltaBeta : d.val ≠ beta := hbetaDelta.symm
   have hphi1Beta : ∀ e : E, phi1 e = some beta ↔ phi e = some beta := by
     intro e
     by_cases hinc : TreeIncidentEdge T e
@@ -790,7 +790,7 @@ private theorem helper_continuation_588.{u_1, u_2} :
     have htwo : 2 ≤ X.card := hUjCard ▸ Finset.card_le_card hUjSub
     omega
   have hproper2 : IsProperEdgeColoring G phi2 := by
-    simpa [phi2] using TwoColorComponentSwapProper G phi1 gamma d.1
+    simpa [phi2] using TwoColorComponentSwapProper G phi1 gamma d.val
       (by simpa [gamma, i] using R.gamma_ne_delta) hproper1
         (Sum.inl (D.v0 d))
   have hone2 : IsOneEdgeUncolored phi2 e0 := by
@@ -876,9 +876,9 @@ private theorem helper_continuation_588.{u_1, u_2} :
     simpa [gamma, i] using R.alpha0_ne_gamma
   have hgammaGammaJ : gamma ≠ gammaJ := by
     simpa [gamma, gammaJ, i, j] using R.gamma_ne_gammaJ
-  have hgammaDelta : gamma ≠ d.1 := by
+  have hgammaDelta : gamma ≠ d.val := by
     simpa [gamma, i] using R.gamma_ne_delta
-  have hgammaJDelta : gammaJ ≠ d.1 := by
+  have hgammaJDelta : gammaJ ≠ d.val := by
     simpa [gammaJ, j] using R.gammaJ_ne_delta
   exact @helper_continuation_563 V E inferInstance inferInstance inferInstance inferInstance G k
       e0 phi T C D d R Sgamma SgammaJ hSgammaVertices hSgammaJVertices u2 hu2X hu2u1
@@ -953,15 +953,15 @@ private theorem helper_continuation_291.{u_1, u_2} :
   have hgammaMissing1 : gamma ∈ MissingColors G phi1 (D.v0 d) := by
     rw [hstable1.2 (D.v0 d) (by simpa [X] using hv0X)]
     simpa [gamma, i] using D.gamma_missing_at_v0 d
-  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.1
+  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.val
     (by simpa [gamma, i] using R.gamma_ne_delta) hproper1
       (Sum.inl (D.v0 d))
-  have hdeltaMissing2 : d.1 ∈ MissingColors G phi2 (D.v0 d) := by
+  have hdeltaMissing2 : d.val ∈ MissingColors G phi2 (D.v0 d) := by
     simpa [phi2, K] using
       hbehavior.2.1 (D.v0 d) (by rfl) hgammaMissing1
   have hTgammaTash : TashkinovTree G e0 phi2 Tgamma :=
     tashkinov_adjoin phi2 Sgamma Tgamma f2 hAdjoinGamma hSgammaTash
-      d.1 hphi2f2 (D.v0 d) hv0Sgamma hdeltaMissing2
+      d.val hphi2f2 (D.v0 d) hv0Sgamma hdeltaMissing2
   have hv1X : R.v1 ∈ X := by simpa [X] using R.v1_mem
   obtain ⟨a1, _, ha1⟩ := Finset.mem_image.mp R.v1_in_base
   have hv1NotUj : R.v1 ∉ Uj := by
@@ -972,7 +972,7 @@ private theorem helper_continuation_291.{u_1, u_2} :
       (Or.inl (Finset.mem_sdiff.mpr ⟨hv1X, hv1NotUj⟩))
   have hTgammaJTash : TashkinovTree G e0 psi2 TgammaJ :=
     tashkinov_adjoin psi2 SgammaJ TgammaJ f2 hAdjoinGammaJ hSgammaJTash
-      d.1 hpsi2f2 R.v1 hv1SgammaJ hdeltaMissingJ2
+      d.val hpsi2f2 R.v1 hv1SgammaJ hdeltaMissingJ2
   have hTgammaVertices : TreeSequenceVertexSet Tgamma =
       insert u2 (TreeSequenceVertexSet Sgamma) :=
     adjoin_vertex_set Sgamma Tgamma f2 z2 u2 hf2ends hz2Sgamma
@@ -1017,11 +1017,11 @@ theorem ScheideDefectiveReturnContradiction {V E : Type*}
   let gamma := C.gamma i
   let gammaJ := C.gamma j
   let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-  let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
-  let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
+  let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
   let psi1 := OutsideTreeColorSwap T phi gamma gammaJ
-  let KJ := TwoColorComponent G psi1 gammaJ d.1 (Sum.inl R.v1)
-  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.1 (Sum.inl R.v1)
+  let KJ := TwoColorComponent G psi1 gammaJ d.val (Sum.inl R.v1)
+  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.val (Sum.inl R.v1)
   let Ui := ({C.blockVertex i 0, C.blockVertex i 1} : Finset V)
   let Uj := ({C.blockVertex j 0, C.blockVertex j 1} : Finset V)
   have hterminal := ScheideDefectiveTerminalComponent G k e0 phi T C D d

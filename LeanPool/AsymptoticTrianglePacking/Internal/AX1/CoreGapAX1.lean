@@ -911,7 +911,8 @@ theorem lp_strong_duality (inc : O → Finset C) :
     apply Real.sSup_nonneg
     rintro x ⟨w, hw, rfl⟩
     exact Finset.sum_nonneg fun o _ => hw.1 o
-  · have hinc : ∀ o, (inc o).Nonempty := fun o => by simp_all [Finset.nonempty_iff_ne_empty]
+  · have hinc : ∀ o, (inc o).Nonempty := fun o =>
+      Finset.ne_empty_iff_nonempty.mp fun ho => hempty ⟨o, ho⟩
     by_contra h
     push Not at h
     -- h : packOpt inc < coverOpt inc
@@ -1049,7 +1050,7 @@ theorem coverOpt_triInc_eq_tau3Star : coverOpt (triInc G) = tau3Star G := by
       · intro x hx
         rw [Sym2.mem_iff] at hx
         rcases hx with rfl | rfl <;> [exact Finset.mem_of_mem_erase hw; exact hv]
-    exact Finset.nonempty_iff_ne_empty.mpr (Finset.ne_empty_of_mem hmem)
+    exact ⟨e, hmem⟩
   apply le_antisymm
   · -- coverOpt ≤ tau3Star
     apply csInf_le_csInf
@@ -1171,7 +1172,7 @@ theorem coverOpt_triInc_eq_tau3Star : coverOpt (triInc G) = tau3Star G := by
                 y ⟨x.val, Finset.filter_subset (fun e => ∀ v ∈ e, v ∈ t)
                   G.edgeFinset x.prop⟩ := by
             intro x hx
-            have hx' : x.val ∈ edgesIn G t := x.2
+            have hx' : x.val ∈ edgesIn G t := x.property
             rw [dite_eq_left (Finset.filter_subset _ _ hx')]
           rw [Finset.sum_congr rfl h2]
           rw [eq_sums.symm]
@@ -1190,7 +1191,7 @@ private theorem edge_toFinset_card (e : Edg G) : #(Sym2.toFinset e.val) = 2 := b
     have hmem := e.property
     generalize hv : e.val = x
     induction x using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       have hab : s(a, b) ∈ G.edgeFinset := by rwa [hv] at hmem
       have hne : a ≠ b := by
         intro heq
@@ -2017,7 +2018,7 @@ private theorem mem_image_of_triangle {t : Finset V} (E : EdgeV G) :
   rw [Finset.mem_subtype, Finset.mem_powersetCard]
   constructor
   · exact fun h => h.1
-  · exact fun h => ⟨h, (SimpleGraph.mem_cliqueFinset_iff.mp E.2).card_eq⟩
+  · exact fun h => ⟨h, (SimpleGraph.mem_cliqueFinset_iff.mp E.property).card_eq⟩
 
 private theorem triple_injOn :
     Set.InjOn (fun t => (t.powersetCard 2).subtype (· ∈ G.cliqueFinset 2))
@@ -2068,7 +2069,7 @@ endpoints (those `c ∉ E.val` with `insert c E.val` a triangle). -/
 theorem triangles_on_edge_eq_commonNbr (E : EdgeV G) :
     ((G.cliqueFinset 3).filter (fun t => E.val ⊆ t)).card
       = (Finset.univ.filter (fun c => c ∉ E.val ∧ G.IsNClique 3 (insert c E.val))).card := by
-  have hE2 : E.val.card = 2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.2).card_eq
+  have hE2 : E.val.card = 2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.property).card_eq
   symm
   apply Finset.card_bij (fun c _ => insert c E.val)
   · intro c hc
@@ -2180,14 +2181,14 @@ variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRe
 theorem triangleSub_degree_eq_inter (E : EdgeV G) (u v : V) (huv : E.val = ({u, v} : Finset V)) :
     Hypergraph.degree (triangleHypergraphSub G) E
       = (G.neighborFinset u ∩ G.neighborFinset v).card := by
-  have hE2 := SimpleGraph.mem_cliqueFinset_iff.mp E.2
+  have hE2 := SimpleGraph.mem_cliqueFinset_iff.mp E.property
   rw [huv] at hE2
   have huv_ne : u ≠ v := by
     rintro rfl
     have := hE2.card_eq
     simp at this
   have huv_adj : G.Adj u v :=
-    hE2.1 (by simp : u ∈ ({u, v} : Finset V)) (by simp : v ∈ ({u, v} : Finset V)) huv_ne
+    hE2.isClique (by simp : u ∈ ({u, v} : Finset V)) (by simp : v ∈ ({u, v} : Finset V)) huv_ne
   rw [triangleHypergraphSub_degree_eq_commonNbr]
   congr 1
   ext c
@@ -2208,7 +2209,7 @@ theorem triangleSub_degree_eq_inter (E : EdgeV G) (u v : V) (huv : E.val = ({u, 
 
 /-- Every edge is a pair. -/
 private theorem edgeV_eq_pair (E : EdgeV G) : ∃ u v : V, E.val = ({u, v} : Finset V) := by
-  have h2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.2).card_eq
+  have h2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.property).card_eq
   obtain ⟨u, v, _, huv⟩ := Finset.card_eq_two.mp h2
   exact ⟨u, v, huv⟩
 
@@ -2555,7 +2556,7 @@ theorem exists_deleted_edge (G G' : SimpleGraph V) [DecidableRel G.Adj] [Decidab
     by_contra hc
     exact hcon _ (Finset.mem_sdiff.mpr ⟨h2, hc⟩) hmem
   rw [SimpleGraph.mem_cliqueFinset_iff] at hin
-  exact hin.1 (by simp) (by simp) hab
+  exact hin.isClique (by simp) (by simp) hab
 
 /-- **`ν₃*` is stable under edge deletion.**  Deleting a set `D` of edges decreases the fractional
 triangle packing number by at most `|D|`: the weight carried by the triangles that are destroyed is
@@ -2681,7 +2682,7 @@ theorem deleted_insert_card_le (G : SimpleGraph V) [DecidableRel G.Adj] (K : Fin
     obtain ⟨he1, he2⟩ := he
     rw [SimpleGraph.mem_cliqueFinset_iff] at he1
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he1.card_eq
-    have hadj : (restrictAway G K).Adj a b := he1.1 (by simp) (by simp) hab
+    have hadj : (restrictAway G K).Adj a b := he1.isClique (by simp) (by simp) hab
     have hnadj : ¬ (restrictAway G (insert v K)).Adj a b := by
       intro hc
       refine he2 (SimpleGraph.mem_cliqueFinset_iff.mpr ⟨?_, Finset.card_pair hab⟩)
@@ -2821,7 +2822,7 @@ theorem neighborFinset_subset_posDeg (G : SimpleGraph V) [DecidableRel G.Adj] (u
 
 theorem edgeV_pair (G : SimpleGraph V) [DecidableRel G.Adj] (E : EdgeV G) :
     ∃ u v : V, u ≠ v ∧ E.val = ({u, v} : Finset V) := by
-  have h2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.2).card_eq
+  have h2 := (SimpleGraph.mem_cliqueFinset_iff.mp E.property).card_eq
   obtain ⟨u, v, huv, h⟩ := Finset.card_eq_two.mp h2
   exact ⟨u, v, huv, h⟩
 
@@ -2842,9 +2843,9 @@ theorem triangleSub_degree_ge_support (G : SimpleGraph V) [DecidableRel G.Adj] (
     2 * (D : ℝ) - ((posDeg G).card : ℝ)
       ≤ (Hypergraph.degree (triangleHypergraphSub G) E : ℝ) := by
   obtain ⟨u, v, huv, hE⟩ := edgeV_pair G E
-  have hclique := SimpleGraph.mem_cliqueFinset_iff.mp E.2
+  have hclique := SimpleGraph.mem_cliqueFinset_iff.mp E.property
   rw [hE] at hclique
-  have hadj : G.Adj u v := hclique.1 (by simp) (by simp) huv
+  have hadj : G.Adj u v := hclique.isClique (by simp) (by simp) huv
   have hdu : 0 < G.degree u := by
     rw [← SimpleGraph.card_neighborFinset_eq_degree, Finset.card_pos]
     exact ⟨v, by rw [SimpleGraph.mem_neighborFinset]; exact hadj⟩
@@ -2871,7 +2872,7 @@ theorem cliqueFinset_two_eq_empty (G : SimpleGraph V) [DecidableRel G.Adj]
   intro e he
   rw [SimpleGraph.mem_cliqueFinset_iff] at he
   obtain ⟨u, v, huv, rfl⟩ := Finset.card_eq_two.mp he.card_eq
-  have hadj : G.Adj u v := he.1 (by simp) (by simp) huv
+  have hadj : G.Adj u v := he.isClique (by simp) (by simp) huv
   have hu : u ∈ posDeg G := by
     rw [mem_posDeg_iff, ← SimpleGraph.card_neighborFinset_eq_degree, Finset.card_pos]
     exact ⟨v, by rw [SimpleGraph.mem_neighborFinset]; exact hadj⟩

@@ -203,12 +203,8 @@ theorem
   let v : ℝ → ℂ := fun t =>
     deriv gamma t * Polynomial.eval (gamma t) q
   have hu : IntervalIntegrable u volume 0 (2 * Real.pi) := by
-    have h :=
-      contourIntegrable_crouzeixPolynomialScalarCompanionRegularized_self
-        Omega p xi
-    change IntervalIntegrable
-      (fun t => deriv gamma t *
-        ((star (Polynomial.eval (gamma t) p) -
+    have h := contourIntegrable_crouzeixPolynomialScalarCompanionRegularized_self Omega p xi
+    change IntervalIntegrable (fun t => deriv gamma t * ((star (Polynomial.eval (gamma t) p) -
             star (Polynomial.eval xi p)) * (gamma t - xi)⁻¹))
       volume 0 (2 * Real.pi) at h
     exact h
@@ -217,9 +213,7 @@ theorem
         (fun z => Polynomial.eval z q) gamma := by
       apply ContourIntegrable.of_continuousOn
       · exact Omega.boundaryParam_contDiff.continuous.continuousOn
-      · exact
-          (Omega.boundaryParam_contDiff.continuous_deriv
-            (by norm_num)).continuousOn
+      · exact (Omega.boundaryParam_contDiff.continuous_deriv (by norm_num)).continuousOn
       · exact q.continuous.continuousOn
     change IntervalIntegrable
       (fun t => deriv gamma t * Polynomial.eval (gamma t) q)
@@ -231,15 +225,11 @@ theorem
     · change IntegrableOn (fun t =>
         Complex.conjLIE.toLinearIsometry.toContinuousLinearMap (v t))
         (Ioc 0 (2 * Real.pi)) volume
-      exact
-        Complex.conjLIE.toLinearIsometry.toContinuousLinearMap.integrable_comp
-          hv.1
+      exact Complex.conjLIE.toLinearIsometry.toContinuousLinearMap.integrable_comp hv.1
     · change IntegrableOn (fun t =>
         Complex.conjLIE.toLinearIsometry.toContinuousLinearMap (v t))
         (Ioc (2 * Real.pi) 0) volume
-      exact
-        Complex.conjLIE.toLinearIsometry.toContinuousLinearMap.integrable_comp
-          hv.2
+      exact Complex.conjLIE.toLinearIsometry.toContinuousLinearMap.integrable_comp hv.2
   have hvzero : (∫ t in (0 : ℝ)..(2 * Real.pi), v t) = 0 := by
     simpa only [v, gamma, contourIntegral, smul_eq_mul] using
       contourIntegral_polynomial_eval_eq_zero Omega q

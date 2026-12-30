@@ -27,12 +27,12 @@ namespace ApollonianSuperharmonic
 theorem P4549T1NegativeIncomingSide
     {C : BandCircle} {orientation : Bool}
     (t : Fin 4 → CircleCoordinates) (ht : ProperBandQuadruple t)
-    (htC : t 0 = C.1.1)
+    (htC : t 0 = C.val.val)
     (base U V : ProtoTile) (g h : PartialOdometer)
-    (hbase : BandPrototile C.1.1 base)
+    (hbase : BandPrototile C.val.val base)
     (hU : U ∈ RegularTileFamily base (TilingLattice C))
     (hV : V ∈ RegularTileFamily base (TilingLattice C))
-    (hg : TileOdometer C.1.1 U g) (hh : TileOdometer C.1.1 V h)
+    (hg : TileOdometer C.val.val U g) (hh : TileOdometer C.val.val V h)
     (sU sV : ℝ × ℝ)
     (hsU : PartialOdometerSlope g = some sU)
     (hsV : PartialOdometerSlope h = some sV)
@@ -67,7 +67,7 @@ theorem P4549T1NegativeIncomingSide
       omega
     exact (by decide : (0 : Fin 3) ≠ 1)
       (curvature.2.2 0 1 (hzeros 0) (hzeros 1))
-  have hnonunit : C.1.1.1 ≠ 1 := by rw [← htC]; omega
+  have hnonunit : C.val.val.1 ≠ 1 := by rw [← htC]; omega
   have htouch : TileTouching U V := by
     apply (BandRegularTileTouchingClassification C t ht htC base
       (htC.symm ▸ hbase) U V hU hV).2

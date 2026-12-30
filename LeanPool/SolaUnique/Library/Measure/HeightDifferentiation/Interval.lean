@@ -52,7 +52,7 @@ theorem J2_band_eq_preimage (I : TopologicalSpace.Opens ℝ) (a b : ℝ) :
 theorem J2_measurableSet_band (I : TopologicalSpace.Opens ℝ) (a b : ℝ) :
     MeasurableSet (band I a b) := by
   rw [J2_band_eq_preimage]
-  exact measurable_subtype_coe measurableSet_Ioo
+  exact measurable_subtypeVal measurableSet_Ioo
 
 /-- A locally integrable function on `↥I` is integrable on the band `(a, b)` when
 `[a, b] ⊆ I`. -/

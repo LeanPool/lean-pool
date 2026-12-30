@@ -77,14 +77,14 @@ theorem isPrimitive_cornerRestriction_of_isPrimitive
     have hX_ne : X ≠ 0 := (Module.End.hasEigenvector_iff.mp hX).2
     have hX_eq : cornerRestriction P T hInv X = μ • X :=
       (Module.End.mem_eigenspace_iff).1 hX_mem
-    have hX_eq_val : T X.1 = μ • X.1 := congrArg Subtype.val hX_eq
-    have hX_ne_ambient : X.1 ≠ 0 := by
+    have hX_eq_val : T X.val = μ • X.val := congrArg Subtype.val hX_eq
+    have hX_ne_ambient : X.val ≠ 0 := by
       intro h0
       apply hX_ne
       apply Subtype.ext
       simpa using h0
     have hX_eig_ambient : Module.End.HasEigenvalue T μ :=
-      hasEigenvalue_of_eigenvector_eq T μ X.1 hX_eq_val hX_ne_ambient
+      hasEigenvalue_of_eigenvector_eq T μ X.val hX_eq_val hX_ne_ambient
     have hμ_ambient : μ ∈ peripheralEigenvalues T := ⟨hX_eig_ambient, hμnorm⟩
     rw [hPrim] at hμ_ambient
     exact hμ_ambient

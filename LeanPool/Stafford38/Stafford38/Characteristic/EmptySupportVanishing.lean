@@ -84,7 +84,7 @@ theorem all_graded_subsingleton_of_rightQuotient_subsingleton
   refine Submodule.Quotient.induction_on _ r ?_
   intro b
   exact congrArg Submodule.Quotient.mk
-    (Subtype.ext (Subsingleton.elim a.1 b.1))
+    (Subtype.ext (Subsingleton.elim a.val b.val))
 
 /-- For the concrete order filtration, the initial ideal is the unit ideal
 exactly when the original right-module quotient vanishes. -/

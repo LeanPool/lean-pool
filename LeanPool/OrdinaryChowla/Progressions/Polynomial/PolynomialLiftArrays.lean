@@ -76,7 +76,7 @@ theorem bracket_system_matches_lift_array (f : Basis ι ℚ (L ⧸ V)) (k : κ �
   have hi := congrArg (fun P : VectorPolynomial σ ℚ (κ × ι → ℝ) => coefficients P α (t, i)) h
   simp only [coefficients_map, LinearMap.restrictScalars_apply,
     coefficients_liftQuotientArray, realBracketSystem_apply] at hi
-  rw [map_sub, Finsupp.sub_apply, coefficients_lie_constant, map_sub, Pi.sub_apply]
+  rw [map_sub, sub_apply, coefficients_lie_constant, map_sub, Pi.sub_apply]
   exact sub_eq_zero.mpr hi.symm
 
 end Erdos3

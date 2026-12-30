@@ -81,7 +81,7 @@ theorem martingale_sq_sub_of_setIntegral (hM : Martingale M ℱ μ) (hM2 : ∀ t
     (h : ∀ s t, s ≤ t → ∀ B, MeasurableSet[ℱ s] B →
       ∫ ω in B, (M t ω - M s ω) ^ 2 ∂μ = ∫ ω in B, (A t ω - A s ω) ∂μ) :
     Martingale (fun t ω => (M t ω) ^ 2 - A t ω) ℱ μ := by
-  refine ⟨fun t => ((hM.stronglyAdapted t).pow 2).sub (hA t), fun s t hst => ?_⟩
+  refine ⟨fun t => ((hM.stronglyAdapted t).pow 2).sub (hA t), fun {s t} hst => ?_⟩
   have hm : ℱ s ≤ mΩ := ℱ.le s
   have hint : ∀ u, Integrable (fun ω => (M u ω) ^ 2 - A u ω) μ := fun u =>
     (hM2 u).integrable_sq.sub (hAint u)

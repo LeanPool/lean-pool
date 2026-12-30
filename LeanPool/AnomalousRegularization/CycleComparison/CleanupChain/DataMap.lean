@@ -427,6 +427,7 @@ theorem mkL2_apply {a : (Fin 2 → ℤ) → ℂ} (h : Summable fun k => ‖a k�
     mkL2 a k = a k := by
   have hm : Memℓp a 2 := memℓp_two_iff.mpr h
   rw [mkL2, dite_eq_left hm]
+  rfl
 
 /-- The Fourier coefficient sequence of `u` over the unit cell, as an element of `ℓ²`. -/
 def coeffL2 (u : Vec 2 → ℂ) : FreqL2 := mkL2 (smoothFourierCoeff u)
@@ -456,7 +457,7 @@ theorem norm_coeffL2_le {u : Vec 2 → ℂ} (hu : Continuous u) {M : ℝ} (hM : 
 theorem coeffL2_sub {u w : Vec 2 → ℂ} (hu : Continuous u) (hw : Continuous w) :
     coeffL2 (fun z => u z - w z) = coeffL2 u - coeffL2 w := by
   refine lp.ext (funext fun k => ?_)
-  rw [lp.coeFn_sub, Pi.sub_apply, coeffL2_apply (u := fun z => u z - w z) (hu.sub hw),
+  rw [FunLike.coe_sub, Pi.sub_apply, coeffL2_apply (u := fun z => u z - w z) (hu.sub hw),
     coeffL2_apply hu, coeffL2_apply hw]
   exact smoothFourierCoeff_sub hu hw k
 
@@ -468,7 +469,8 @@ theorem coeffL2_smul_add {u w : Vec 2 → ℂ} (hu : Continuous u) (hw : Continu
     funext z
     simp only [Complex.real_smul]
   refine lp.ext (funext fun k => ?_)
-  rw [e, lp.coeFn_add, Pi.add_apply, lp.coeFn_smul, lp.coeFn_smul, Pi.smul_apply, Pi.smul_apply,
+  rw [e, FunLike.coe_add, Pi.add_apply, FunLike.coe_smul, FunLike.coe_smul,
+    Pi.smul_apply, Pi.smul_apply,
     coeffL2_apply (u := fun z => (a : ℂ) * u z + (b : ℂ) * w z) (hu'.add hw'),
     coeffL2_apply hu, coeffL2_apply hw,
     smoothFourierCoeff_add hu' hw' k, smoothFourierCoeff_const_mul,
@@ -489,12 +491,12 @@ def diagCLM (c : (Fin 2 → ℤ) → ℂ) (C : ℝ) (hc : ∀ k, ‖c k‖ ≤ C
     { toFun := fun a => mkL2 fun k => c k * a k
       map_add' := fun a b => by
         refine lp.ext (funext fun k => ?_)
-        rw [mkL2_apply (summable_mul_of_bounded hc (a + b)), lp.coeFn_add, lp.coeFn_add,
+        rw [mkL2_apply (summable_mul_of_bounded hc (a + b)), FunLike.coe_add, FunLike.coe_add,
           Pi.add_apply, Pi.add_apply, mkL2_apply (summable_mul_of_bounded hc a),
           mkL2_apply (summable_mul_of_bounded hc b), mul_add]
       map_smul' := fun r a => by
         refine lp.ext (funext fun k => ?_)
-        rw [mkL2_apply (summable_mul_of_bounded hc (r • a)), lp.coeFn_smul, lp.coeFn_smul,
+        rw [mkL2_apply (summable_mul_of_bounded hc (r • a)), FunLike.coe_smul, FunLike.coe_smul,
           Pi.smul_apply, Pi.smul_apply, mkL2_apply (summable_mul_of_bounded hc a),
           RingHom.id_apply, mul_smul_comm] }
     C
@@ -644,10 +646,10 @@ def seriesCLM (α : (Fin 2 → ℤ) → ℂ) (T : (Fin 2 → ℤ) → G)
   LinearMap.mkContinuous
     { toFun := fun a => ∑' k, (α k * a k) • T k
       map_add' := fun a b => by
-        simp only [lp.coeFn_add, Pi.add_apply, mul_add, add_smul]
+        simp only [FunLike.coe_add, Pi.add_apply, mul_add, add_smul]
         exact (summable_series hT a).tsum_add (summable_series hT b)
       map_smul' := fun r a => by
-        simp only [lp.coeFn_smul, Pi.smul_apply, RingHom.id_apply]
+        simp only [FunLike.coe_smul, Pi.smul_apply, RingHom.id_apply]
         rw [← (summable_series hT a).tsum_const_smul r]
         congr 1
         funext k
@@ -982,7 +984,7 @@ theorem dataL2_apply {s : ℕ} {G : Vec 2 → Vec 2 → ℂ} (hG : ∀ X, ContDi
     (hper : ∀ X, AVenhance.IsZ2Periodic (G X)) (X : Vec 2) (k : Fin 2 → ℤ) :
     dataL2 s G X k = (omegaW s k : ℂ) * smoothFourierCoeff (G X) k := by
   unfold dataL2
-  rw [lp.coeFn_add, Pi.add_apply, diagCLM_apply, diagCLM_apply,
+  rw [FunLike.coe_add, Pi.add_apply, diagCLM_apply, diagCLM_apply,
     coeffL2_apply (continuous_pureJet (hG X) 0), coeffL2_apply (continuous_pureJet (hG X) 1),
     smoothFourierCoeff_pureJet (hG X) (hper X) 0 s le_rfl k,
     smoothFourierCoeff_pureJet (hG X) (hper X) 1 s le_rfl k,

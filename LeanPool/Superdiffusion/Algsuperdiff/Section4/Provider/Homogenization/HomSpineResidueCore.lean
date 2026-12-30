@@ -89,7 +89,7 @@ theorem recutExponent_quotient (d : ℕ) (hd1 : 1 ≤ d) :
 
 /-- The corrected pin absorbs the mesoscale gap at the `γ⁵` rate. -/
 theorem recutOrderTop_gapExponent :
-    5 < 10 * (recutOrderTop : FractionalOrder).1 * Real.log 3 := by
+    5 < 10 * (recutOrderTop : FractionalOrder).val * Real.log 3 := by
   rw [recutOrderTop_val]
   exact gapExponent_holds_at_fortyNineHundredths
 

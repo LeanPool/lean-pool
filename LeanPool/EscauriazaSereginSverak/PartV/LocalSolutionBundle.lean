@@ -70,6 +70,31 @@ private theorem pvLocal_split_slice_bound
   refine lt_of_le_of_lt (essSup_le_of_ae_le _ hbound) ?_
   exact ENNReal.mul_lt_top (by norm_num) (ENNReal.add_lt_top.2 ⟨hKh.lt_top, hK.lt_top⟩)
 
+/-- At a positive time, the pairing of the split field with a test field is the sum of the
+pairings of its heat part and its forced part. -/
+private theorem pvLocal_pairing_split
+    {a : Vec3 → Vec3} (ha : MemLp a 2 volume) {U Z : ParabolicPoint → Vec3}
+    (hUeq : ∀ z : ParabolicPoint, z.2 ≠ 0 → U z = heatOrbit a z + Z z)
+    {ψ : Vec3 → Vec3} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) {t : ℝ} (ht : 0 < t)
+    (hZint : Integrable (fun x : Vec3 => ∑ i : Fin 3, Z (x, t) i * ψ x i)) :
+    ∫ x : Vec3, ∑ i : Fin 3, U (x, t) i * ψ x i =
+      (∫ x : Vec3, ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) +
+        ∫ x : Vec3, ∑ i : Fin 3, Z (x, t) i * ψ x i := by
+  have hψi (i : Fin 3) : Continuous (fun x => ψ x i) := (continuous_apply i).comp hψ
+  have hψic (i : Fin 3) : HasCompactSupport (fun x => ψ x i) :=
+    hψc.comp_left (g := fun v : Vec3 => v i) rfl
+  have hhi : Integrable (fun x => ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) :=
+    integrable_finsetSum _ fun i _ => by
+      simpa only [smul_eq_mul] using (heatOrbit_slice_continuous ha ht i).locallyIntegrable
+        |>.integrable_smul_right_of_hasCompactSupport (hψi i) (hψic i)
+  rw [← integral_add hhi hZint]
+  congr 1
+  funext x
+  rw [hUeq (x, t) ht.ne', ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Pi.add_apply]
+  ring
+
 /-- The Duhamel fixed point of `prop:pv-local-solution` is a finite-energy weak
 solution with the canonical pressure. The `L³` bound of the datum enters only
 through the construction of the fixed point and is not used here. -/
@@ -240,24 +265,11 @@ theorem pvLocal_canonical_bundle {a : Vec3 → Vec3} (ha : IsInJ a)
     intro ψ hψ hψc
     obtain ⟨hZint, hZcont, hZ0⟩ := forcedHeat_pairing_continuous hσ hG52 hGsupp hψ hψc
     obtain ⟨hHcont, hHlim⟩ := heatOrbit_weak_continuity_initial ha σ hψ hψc
-    have hψi (i : Fin 3) : Continuous (fun x => ψ x i) := (continuous_apply i).comp hψ.continuous
-    have hψic (i : Fin 3) : HasCompactSupport (fun x => ψ x i) :=
-      hψc.comp_left (g := fun v : Vec3 => v i) rfl
     have hsplit (t : ℝ) (ht : t ∈ Ioc 0 σ) :
         ∫ x : Vec3, ∑ i : Fin 3, U (x, t) i * ψ x i =
           (∫ x : Vec3, ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) +
-            ∫ x : Vec3, ∑ i : Fin 3, Z (x, t) i * ψ x i := by
-      have hhi : Integrable (fun x => ∑ i : Fin 3, heatOrbit a (x, t) i * ψ x i) :=
-        integrable_finsetSum _ fun i _ => by
-          simpa only [smul_eq_mul] using (heatOrbit_slice_continuous ha.1 ht.1 i).locallyIntegrable
-            |>.integrable_smul_right_of_hasCompactSupport (hψi i) (hψic i)
-      rw [← integral_add hhi (hZint t (Ioc_subset_Icc_self ht))]
-      congr 1
-      funext x
-      rw [hUeq (x, t) ht.1.ne', ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Pi.add_apply]
-      ring
+            ∫ x : Vec3, ∑ i : Fin 3, Z (x, t) i * ψ x i :=
+      pvLocal_pairing_split ha.1 hUeq hψ.continuous hψc ht.1 (hZint t (Ioc_subset_Icc_self ht))
     have hf0 : ∫ x : Vec3, ∑ i : Fin 3, U (x, 0) i * ψ x i =
         ∫ x : Vec3, ∑ i : Fin 3, a x i * ψ x i := by
       simp only [hinit]

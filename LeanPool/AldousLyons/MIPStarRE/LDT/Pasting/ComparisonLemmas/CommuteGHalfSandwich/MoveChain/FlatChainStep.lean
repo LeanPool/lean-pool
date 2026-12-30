@@ -83,7 +83,7 @@ private lemma commuteGHalfSandwich_postMoveFlatStep_first
       (gHatPairProductRight params family)
       (gHatCommutationError params gamma zeta))
     {r : ℕ} (i : Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1)))
-    (hi0 : i.1 = 0) :
+    (hi0 : i.val = 0) :
     SDDOpRel ψbi
         (uniformDistribution (MoveQ params (r + 1)))
         ((commuteGHalfSandwichPostMoveFlatFamily params family (r + 1)) i.castSucc)
@@ -131,7 +131,7 @@ private lemma commuteGHalfSandwich_postMoveFlatStep_second
       (gHatSelfConsistencyRightFamily params family)
       (gHatSelfConsistencyError zeta))
     {r : ℕ} (i : Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1)))
-    (hi0 : i.1 ≠ 0) (hi1 : i.1 = 1) :
+    (hi0 : i.val ≠ 0) (hi1 : i.val = 1) :
     SDDOpRel ψbi
         (uniformDistribution (MoveQ params (r + 1)))
         ((commuteGHalfSandwichPostMoveFlatFamily params family (r + 1)) i.castSucc)
@@ -155,13 +155,13 @@ private lemma commuteGHalfSandwich_postMoveFlatStep_second
           ((commuteGHalfSandwichMoveBackChainFamily params family r) 0 q).outcome
             ogs := by
     intro q ogs
-    have hi2 : i.1 + 1 ≠ 0 := by omega
-    have hi2' : i.1 + 1 ≠ 1 := by omega
-    have hinner0_nat : i.1 - 1 = 0 := by omega
+    have hi2 : i.val + 1 ≠ 0 := by omega
+    have hi2' : i.val + 1 ≠ 1 := by omega
+    have hinner0_nat : i.val - 1 = 0 := by omega
     have hinner0 :
-        (⟨i.1 - 1, by
-            have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-              exact i.2
+        (⟨i.val - 1, by
+            have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+              exact i.isLt
             omega⟩ : Fin (commuteGHalfSandwichPostMoveFlatLength r + 1)) = 0 := by
       apply Fin.ext
       simp [hinner0_nat]
@@ -258,15 +258,15 @@ lemma commuteGHalfSandwich_postMoveFlatStep
         ((commuteGHalfSandwichPostMoveFlatError params gamma zeta r) i)
   | 0, i => commuteGHalfSandwich_postMoveFlatStep_zero params ψbi family gamma zeta hcom i
   | r + 1, i => by
-      by_cases hi0 : i.1 = 0
+      by_cases hi0 : i.val = 0
       · exact commuteGHalfSandwich_postMoveFlatStep_first params ψbi family gamma zeta hcom i hi0
-      · by_cases hi1 : i.1 = 1
+      · by_cases hi1 : i.val = 1
         · exact commuteGHalfSandwich_postMoveFlatStep_second
             params ψbi family gamma zeta hsc i hi0 hi1
         · let j : Fin (commuteGHalfSandwichPostMoveFlatLength r) :=
-            ⟨i.1 - 2, by
-              have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-                exact i.2
+            ⟨i.val - 2, by
+              have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+                exact i.isLt
               omega⟩
           have hsmall := commuteGHalfSandwich_postMoveFlatStep params ψbi family gamma zeta hsc
               hcom r j
@@ -291,8 +291,8 @@ lemma commuteGHalfSandwich_postMoveFlatStep
                       ((commuteGHalfSandwichPostMoveFlatFamily params family r) j.castSucc))
                         q).outcome ogs := by
             intro q ogs
-            have hsrc_not0 : i.1 ≠ 0 := hi0
-            have hsrc_not1 : i.1 ≠ 1 := hi1
+            have hsrc_not0 : i.val ≠ 0 := hi0
+            have hsrc_not1 : i.val ≠ 1 := hi1
             simp [commuteGHalfSandwichPostMoveFlatFamily, hsrc_not0, hsrc_not1, j]
           have htgt_eq :
               ∀ q ogs,
@@ -304,17 +304,17 @@ lemma commuteGHalfSandwich_postMoveFlatStep
                       ((commuteGHalfSandwichPostMoveFlatFamily params family r) j.succ))
                         q).outcome ogs := by
             intro q ogs
-            have htgt_not0 : i.1 + 1 ≠ 0 := by omega
-            have htgt_not1 : i.1 + 1 ≠ 1 := by omega
+            have htgt_not0 : i.val + 1 ≠ 0 := by omega
+            have htgt_not1 : i.val + 1 ≠ 1 := by omega
             have hi_ne_zero : i ≠ 0 := by
               intro hi
               subst i
               exact hi0 rfl
             have hj_succ :
                 (j.succ : Fin (commuteGHalfSandwichPostMoveFlatLength r + 1)) =
-                  ⟨i.1 - 1, by
-                    have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-                      exact i.2
+                  ⟨i.val - 1, by
+                    have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+                      exact i.isLt
                     omega⟩ := by
               apply Fin.ext
               dsimp [j]
@@ -325,9 +325,9 @@ lemma commuteGHalfSandwich_postMoveFlatStep
                 = (commuteGHalfSandwichPrefixSecondSliceLeftFamily params family (r + 1)
                     (commuteGHalfSandwichSplitSuccLiftFamily params r
                       ((commuteGHalfSandwichPostMoveFlatFamily params family r)
-                        ⟨i.1 - 1, by
-                          have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-                            exact i.2
+                        ⟨i.val - 1, by
+                          have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+                            exact i.isLt
                           omega⟩)) q).outcome ogs := by
                         conv_lhs => simp [commuteGHalfSandwichPostMoveFlatFamily, htgt_not0,
                             htgt_not1]
@@ -338,10 +338,10 @@ lemma commuteGHalfSandwich_postMoveFlatStep
                         q).outcome ogs := by
                         have hidx :
                             ((commuteGHalfSandwichPostMoveFlatFamily params family r)
-                              ⟨i.1 - 1, by
+                              ⟨i.val - 1, by
                                 have hi_lt :
-                                    i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-                                  exact i.2
+                                    i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+                                  exact i.isLt
                                 omega⟩) =
                               ((commuteGHalfSandwichPostMoveFlatFamily params family r)
                                 j.succ) := by
@@ -367,6 +367,57 @@ lemma commuteGHalfSandwich_postMoveFlatStep
               (fun q ogs => (htgt_eq q ogs).symm)
               hprefix)
 
+private lemma commuteGHalfSandwich_flatChainStep_zero
+    (params : Parameters) [FieldModel params.q]
+    (ψbi : QuantumState (ι × ι))
+    (family : IdxPolyFamily params ι)
+    (gamma zeta : Error)
+    (hsc : SDDRel ψbi
+      (uniformDistribution (SliceQuestion params))
+      (gHatSelfConsistencyLeftFamily params family)
+      (gHatSelfConsistencyRightFamily params family)
+      (gHatSelfConsistencyError zeta))
+    (hcom : SDDOpRel ψbi
+      (uniformDistribution (SlicePairQuestion params))
+      (gHatPairProductLeft params family)
+      (gHatPairProductRight params family)
+      (gHatCommutationError params gamma zeta)) :
+    ∀ i : Fin (commuteGHalfSandwichFlatChainLength 0),
+      SDDOpRel ψbi
+        (uniformDistribution (MoveQ params 0))
+        ((commuteGHalfSandwichFlatChainFamily params family 0) i.castSucc)
+        ((commuteGHalfSandwichFlatChainFamily params family 0) i.succ)
+        ((commuteGHalfSandwichFlatChainError params gamma zeta 0) i) := by
+  intro i
+  fin_cases i
+  let izero : Fin (commuteGHalfSandwichPostMoveFlatLength 0) :=
+    ⟨0, by simp [commuteGHalfSandwichPostMoveFlatLength]⟩
+  have hstep :=
+    commuteGHalfSandwich_postMoveFlatStep params ψbi family gamma zeta hsc hcom 0
+      izero
+  have htransport :
+      SDDOpRel ψbi (uniformDistribution (MoveQ params 0))
+        (commuteGHalfSandwichMoveSourceFamily params family 0)
+        (commuteGHalfSandwichRecursiveTargetFamily params family 0)
+        (commuteGHalfSandwichPostMoveFlatError params gamma zeta 0 izero) :=
+    CommutativityPoints.sddOpRel_congr_outcome ψbi
+      (uniformDistribution (MoveQ params 0))
+      (commuteGHalfSandwichMoveFamily params family 0)
+      (commuteGHalfSandwichRecursiveTargetFamily params family 0)
+      (commuteGHalfSandwichMoveSourceFamily params family 0)
+      (commuteGHalfSandwichRecursiveTargetFamily params family 0)
+      (commuteGHalfSandwichPostMoveFlatError params gamma zeta 0 izero)
+      (fun q ogs => by
+        simp [commuteGHalfSandwichMoveSourceFamily, commuteGHalfSandwichMoveFamily,
+          gHatHalfProductOutcomeOperator, gHatReverseHalfProductOutcomeOperator,
+          leftTensor_one, leftTensor_mul_leftTensor, mul_assoc])
+      (fun _ _ => rfl)
+      hstep
+  simpa [commuteGHalfSandwichFlatChainFamily, commuteGHalfSandwichFlatChainError,
+    commuteGHalfSandwichPostMoveFlatLength, commuteGHalfSandwichPostMoveFlatFamily,
+    commuteGHalfSandwichMoveChainFamily, izero] using
+    htransport
+
 lemma commuteGHalfSandwich_flatChainStep
     (params : Parameters) [FieldModel params.q]
     (ψbi : QuantumState (ι × ι))
@@ -388,38 +439,10 @@ lemma commuteGHalfSandwich_flatChainStep
         ((commuteGHalfSandwichFlatChainFamily params family r) i.castSucc)
         ((commuteGHalfSandwichFlatChainFamily params family r) i.succ)
         ((commuteGHalfSandwichFlatChainError params gamma zeta r) i)
-  | 0, i => by
-      fin_cases i
-      let izero : Fin (commuteGHalfSandwichPostMoveFlatLength 0) :=
-        ⟨0, by simp [commuteGHalfSandwichPostMoveFlatLength]⟩
-      have hstep :=
-        commuteGHalfSandwich_postMoveFlatStep params ψbi family gamma zeta hsc hcom 0
-          izero
-      have htransport :
-          SDDOpRel ψbi (uniformDistribution (MoveQ params 0))
-            (commuteGHalfSandwichMoveSourceFamily params family 0)
-            (commuteGHalfSandwichRecursiveTargetFamily params family 0)
-            (commuteGHalfSandwichPostMoveFlatError params gamma zeta 0 izero) :=
-        CommutativityPoints.sddOpRel_congr_outcome ψbi
-          (uniformDistribution (MoveQ params 0))
-          (commuteGHalfSandwichMoveFamily params family 0)
-          (commuteGHalfSandwichRecursiveTargetFamily params family 0)
-          (commuteGHalfSandwichMoveSourceFamily params family 0)
-          (commuteGHalfSandwichRecursiveTargetFamily params family 0)
-          (commuteGHalfSandwichPostMoveFlatError params gamma zeta 0 izero)
-          (fun q ogs => by
-            simp [commuteGHalfSandwichMoveSourceFamily, commuteGHalfSandwichMoveFamily,
-              gHatHalfProductOutcomeOperator, gHatReverseHalfProductOutcomeOperator,
-              leftTensor_one, leftTensor_mul_leftTensor, mul_assoc])
-          (fun _ _ => rfl)
-          hstep
-      simpa [commuteGHalfSandwichFlatChainFamily, commuteGHalfSandwichFlatChainError,
-        commuteGHalfSandwichPostMoveFlatLength, commuteGHalfSandwichPostMoveFlatFamily,
-        commuteGHalfSandwichMoveChainFamily, izero] using
-        htransport
+  | 0, i => commuteGHalfSandwich_flatChainStep_zero params ψbi family gamma zeta hsc hcom i
   | r + 1, i => by
-      by_cases hi : i.1 < r + 1
-      · let imove : Fin (r + 1) := ⟨i.1, hi⟩
+      by_cases hi : i.val < r + 1
+      · let imove : Fin (r + 1) := ⟨i.val, hi⟩
         have hmove := commuteGHalfSandwich_moveChain_step params ψbi family zeta hsc (r + 1) imove
         have hsrc_eq :
             ∀ q ogs,
@@ -429,7 +452,7 @@ lemma commuteGHalfSandwich_flatChainStep
                 ((commuteGHalfSandwichMoveChainFamily params family (r + 1))
                   imove.castSucc q).outcome ogs := by
           intro q ogs
-          have hsrc_le : i.1 ≤ r + 1 := by omega
+          have hsrc_le : i.val ≤ r + 1 := by omega
           conv_lhs => simp [commuteGHalfSandwichFlatChainFamily, hsrc_le]
           rfl
         have htgt_eq :
@@ -440,7 +463,7 @@ lemma commuteGHalfSandwich_flatChainStep
                 ((commuteGHalfSandwichMoveChainFamily params family (r + 1))
                   imove.succ q).outcome ogs := by
           intro q ogs
-          have htgt_le : i.1 ≤ r := by omega
+          have htgt_le : i.val ≤ r := by omega
           conv_lhs => simp [commuteGHalfSandwichFlatChainFamily, htgt_le]
           rfl
         simpa [commuteGHalfSandwichFlatChainError, hi] using
@@ -455,8 +478,8 @@ lemma commuteGHalfSandwich_flatChainStep
             (fun q ogs => (hsrc_eq q ogs).symm)
             (fun q ogs => (htgt_eq q ogs).symm)
             hmove)
-      · have hge : r + 1 ≤ i.1 := by omega
-        by_cases hboundary : i.1 = r + 1
+      · have hge : r + 1 ≤ i.val := by omega
+        by_cases hboundary : i.val = r + 1
         · have hcomm1 := commuteGHalfSandwich_step_commute
             params ψbi family gamma zeta (r + 1) hcom
           have hsrc_eq :
@@ -466,7 +489,7 @@ lemma commuteGHalfSandwich_flatChainStep
                   ogs =
                   (commuteGHalfSandwichMoveFamily params family (r + 1) q).outcome ogs := by
             intro q ogs
-            have hsrc_le : i.1 ≤ r + 1 := by omega
+            have hsrc_le : i.val ≤ r + 1 := by omega
             conv_lhs => simp [commuteGHalfSandwichFlatChainFamily, hsrc_le]
             simpa [hboundary, Fin.last] using
               commuteGHalfSandwich_moveChainFamily_last params family (r + 1) q ogs
@@ -477,7 +500,7 @@ lemma commuteGHalfSandwich_flatChainStep
                   ogs =
                   (commuteGHalfSandwichCommuteFamily params family (r + 1) q).outcome ogs := by
             intro q ogs
-            have htgt_not : ¬ i.1 ≤ r := by omega
+            have htgt_not : ¬ i.val ≤ r := by omega
             have hone_lt : 1 < commuteGHalfSandwichPostMoveFlatLength (r + 1) + 1 := by
               rw [commuteGHalfSandwich_postMoveFlatLength_eq]
               omega
@@ -485,13 +508,13 @@ lemma commuteGHalfSandwich_flatChainStep
               ((commuteGHalfSandwichFlatChainFamily params family (r + 1))
                   i.succ q).outcome ogs
                 = (commuteGHalfSandwichPostMoveFlatFamily params family (r + 1)
-                    ⟨i.1 - r, by
+                    ⟨i.val - r, by
                       simp [hboundary]⟩ q).outcome ogs := by
                         conv_lhs => simp [commuteGHalfSandwichFlatChainFamily, htgt_not]
               _ = (commuteGHalfSandwichPostMoveFlatFamily params family (r + 1)
                     ⟨1, by exact hone_lt⟩ q).outcome ogs := by
                     have hone :
-                        (⟨i.1 - r, by simp [hboundary]⟩ :
+                        (⟨i.val - r, by simp [hboundary]⟩ :
                           Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1) + 1)) =
                           ⟨1, by exact hone_lt⟩ := by
                       apply Fin.ext
@@ -519,9 +542,9 @@ lemma commuteGHalfSandwich_flatChainStep
               (fun q ogs => (htgt_eq q ogs).symm)
               hcomm1)
         · let j : Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1)) :=
-            ⟨i.1 - (r + 1), by
-              have hi_lt : i.1 < (r + 1) + commuteGHalfSandwichPostMoveFlatLength (r + 1) := by
-                exact i.2
+            ⟨i.val - (r + 1), by
+              have hi_lt : i.val < (r + 1) + commuteGHalfSandwichPostMoveFlatLength (r + 1) := by
+                exact i.isLt
               omega⟩
           have hsmall := commuteGHalfSandwich_postMoveFlatStep params ψbi family gamma zeta hsc
               hcom (r + 1) j
@@ -533,10 +556,10 @@ lemma commuteGHalfSandwich_flatChainStep
                   ((commuteGHalfSandwichPostMoveFlatFamily params family (r + 1))
                   j.castSucc q).outcome ogs := by
             intro q ogs
-            have hsrc_not : ¬ i.1 ≤ r + 1 := by omega
+            have hsrc_not : ¬ i.val ≤ r + 1 := by omega
             have hj_castSucc :
-                (⟨i.1 - (r + 1), by
-                    exact Nat.lt_trans j.2 (Nat.lt_succ_self _)⟩ :
+                (⟨i.val - (r + 1), by
+                    exact Nat.lt_trans j.isLt (Nat.lt_succ_self _)⟩ :
                   Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1) + 1)) = j.castSucc := by
               apply Fin.ext
               simp [j]
@@ -553,12 +576,12 @@ lemma commuteGHalfSandwich_flatChainStep
                   ((commuteGHalfSandwichPostMoveFlatFamily params family (r + 1))
                     j.succ q).outcome ogs := by
             intro q ogs
-            have htgt_not : ¬ i.1 ≤ r := by omega
-            have hge2 : r + 2 ≤ i.1 := by omega
-            have hval : i.1 - r = (i.1 - (r + 1)) + 1 := by
+            have htgt_not : ¬ i.val ≤ r := by omega
+            have hge2 : r + 2 ≤ i.val := by omega
+            have hval : i.val - r = (i.val - (r + 1)) + 1 := by
               omega
             have hj_succ :
-                (⟨i.1 - r, by
+                (⟨i.val - r, by
                     rw [hval]
                     simpa [j] using j.succ.is_lt⟩ :
                   Fin (commuteGHalfSandwichPostMoveFlatLength (r + 1) + 1)) = j.succ := by

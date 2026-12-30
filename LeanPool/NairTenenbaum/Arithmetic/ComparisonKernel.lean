@@ -104,17 +104,18 @@ theorem comparisonKernel_sum_le_product {U l : ℕ → ℝ} (hU₀ : U 0 = 0) (h
     intro p hp
     exact Finset.mem_range.mpr (Nat.lt_succ_of_le ((Nat.le_of_dvd n.pos
       (Nat.dvd_of_mem_primeFactors hp)).trans (Finset.mem_Icc.mp hn).2))
-  let e : {n : ℕ+ // n ∈ Finset.Icc 1 N} → Nat.factoredNumbers s := fun n => ⟨n.1, hmem n.1 n.2⟩
+  let e : {n : ℕ+ // n ∈ Finset.Icc 1 N} → Nat.factoredNumbers s :=
+    fun n => ⟨n.val, hmem n.val n.property⟩
   have he : Function.Injective e := by
     intro n m h
     apply Subtype.ext
-    exact PNat.coe_injective (show (n.1 : ℕ) = (m.1 : ℕ) from congrArg (fun x :
+    exact PNat.coe_injective (show (n.val : ℕ) = (m.val : ℕ) from congrArg (fun x :
         Nat.factoredNumbers s => (x : ℕ)) h)
   have H := comparisonKernel_smooth_hasSum hU₀ hU₁ hU hl hmul hs s
   have hb := H.summable.sum_le_tsum ((Finset.Icc 1 N).attach.image e)
     (fun n _ => comparisonKernel_nonneg hU hl n)
   rw [H.tsum_eq, Finset.sum_image (fun n _ m _ h => he h)] at hb
-  change (∑ n ∈ (Finset.Icc 1 N).attach, comparisonKernel U l (n.1 : ℕ)) ≤ _ at hb
+  change (∑ n ∈ (Finset.Icc 1 N).attach, comparisonKernel U l (n.val : ℕ)) ≤ _ at hb
   rw [Finset.sum_attach (Finset.Icc 1 N) (fun n : ℕ+ => comparisonKernel U l (n : ℕ))] at hb
   exact hb
 

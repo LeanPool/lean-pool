@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.LinearAlgebra.Matrix.Dual
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.ExtendColumns
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Analysis.ZpowSum
 
@@ -41,9 +42,15 @@ lemma Filling.exists_mul_eq_of_col_mem_range {y} (h : ∀ b, y.col b ∈ x.mulVe
 /-- Over a field, if the kernel of the matrix x lies in the column space of the matrix y, then
 ye + bx = 1 for some matrices e and b. -/
 lemma exists_mul_add_mul_eq {y : Matrix n l k} (h : x.mulVecLin.ker ≤ y.mulVecLin.range) : ∃ (e :
-  Matrix l n k) (b : Matrix n m k), y * e + b * x = 1 := (exists_generalized_inverse x.toLin').rec
-  fun b _ ↦ (Filling.exists_mul_eq_of_col_mem_range (by simp_all [LE.le, ← toLin'_apply,
-  ← mulVec_single_one])).imp fun _ ↦ (⟨b.toMatrix', add_eq_of_eq_sub ·⟩)
+  Matrix l n k) (b : Matrix n m k), y * e + b * x = 1 := by
+  obtain ⟨b, hb⟩ := exists_generalized_inverse x.mulVecLin
+  have hc : ∀ i, (1 - b.toMatrix' * x).col i ∈ y.mulVecLin.range := by
+    intro i
+    apply h
+    rw [LinearMap.mem_ker, ← mulVec_single_one, sub_mulVec, one_mulVec, ← mulVec_mulVec,
+      LinearMap.toMatrix'_mulVec, ← mulVecLin_apply, map_sub, hb, sub_self]
+  obtain ⟨e, he⟩ := Filling.exists_mul_eq_of_col_mem_range (x := y) hc
+  exact ⟨e, b.toMatrix', add_eq_of_eq_sub he⟩
 
 /-- Let s, s' be sets of column indices. If every linear form l killing the columns of P in s
 and those of P' in s' has l(PX) = l(P'Y), then Px = P'y for some x equal to X off s and y
@@ -82,7 +89,7 @@ lemma IsIntMatrix.isInt_transpose : IsIntMatrix R M → IsIntMatrix R Mᵀ := by
 
 lemma IsIntMatrix.one : @IsIntMatrix A _ R n n 1 := by aesop
 
-lemma Filling.mem_span_unit_iff {x} : x ∈ R ∙ g.1 ↔ g⁻¹ * x ∈ R := by aesop
+lemma Filling.mem_span_unit_iff {x} : x ∈ R ∙ g.val ↔ g⁻¹ * x ∈ R := by aesop
 
 lemma IsIntMatrix.mulVec [Fintype n] {v} : IsIntMatrix R M → v ∈ intVectors R n →
   M *ᵥ v ∈ intVectors R m := by aesop
@@ -116,11 +123,11 @@ def preimageLattice := (intVectors ..).comap (M.mulVecLin.restrictScalars R')
 /-- The subgroup of the unitary group U(J) over A of elements lying in GL_n(R) and congruent to
 1 modulo g. -/
 noncomputable def unitaryLevel (g : Aˣ) J :=
-  ((congruenceGL (R' ∙ ↑g) id).subgroupOf (U J)).copy {k | k.1 ∈ intGL n R' ∧
-  IsIntMatrix R' (g⁻¹ • (k.1.1 - 1))} (by simp [congruenceGL, ↓Filling.mem_span_unit_iff]; rfl)
+  ((congruenceGL (R' ∙ ↑g) id).subgroupOf (U J)).copy {k | k.val ∈ intGL n R' ∧
+  IsIntMatrix R' (g⁻¹ • (k.val.val - 1))} (by simp [congruenceGL, ↓Filling.mem_span_unit_iff]; rfl)
 
 /-- The property of a square matrix T over A that it is hermitian and lies in GL_n(R). -/
-def IsUnimodular T := Tᴴ = T ∧ ∃ u ∈ intGL n R', u.1 = T
+def IsUnimodular T := Tᴴ = T ∧ ∃ u ∈ intGL n R', u.val = T
 
 /-- The matrix J is hermitian and invertible. -/
 class IsHermUnit (J : Matrix n n A) where (conjTranspose_eq : Jᴴ = J) (isUnit : IsUnit J)

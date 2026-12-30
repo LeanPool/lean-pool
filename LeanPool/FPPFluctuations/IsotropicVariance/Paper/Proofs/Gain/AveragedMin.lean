@@ -134,8 +134,8 @@ theorem exists_F_version {b : ℝ} (hb : X.IsUpperBound b) (M : ℕ) {s : ℝ} (
     0
   have hfc : ∀ ω, Continuous (f ω) := fun ω =>
     continuous_finsetSum _ fun i _ => ((hVc i ω).comp (((continuous_apply i.castSucc).comp
-      continuous_subtype_val).prodMk ((continuous_apply i.succ).comp
-        continuous_subtype_val))).max continuous_const
+      continuous_subtypeVal).prodMk ((continuous_apply i.succ).comp
+        continuous_subtypeVal))).max continuous_const
   have hf0 : ∀ ω x, 0 ≤ f ω x := fun ω x => Finset.sum_nonneg fun _ _ => le_max_right _ _
   have hfm : ∀ x : A, Measurable[X.info {x | 0 ≤ Pt.lon x ∧ Pt.lon x ≤ M * s}]
       fun ω => f ω x := by
@@ -149,7 +149,7 @@ theorem exists_F_version {b : ℝ} (hb : X.IsUpperBound b) (M : ℕ) {s : ℝ} (
   have heq : (fun x : A => slabSum b (X.ρ ω) M s τ x) = f ω := by
     funext x
     refine Finset.sum_congr rfl fun i _ => ?_
-    obtain ⟨h₁, h₂⟩ := mem_chainSlab_set_of_isAdmissible x.2 i
+    obtain ⟨h₁, h₂⟩ := mem_chainSlab_set_of_isAdmissible x.property i
     rw [IsotropicVariance.Paper.Proofs.Gain.chainSlab_of_lon_eq_zero s hτ] at h₁ h₂ ⊢
     rw [hω i _ h₁ _ h₂, max_eq_left (slabTime_nonneg X b _ ω _ _)]
     rfl

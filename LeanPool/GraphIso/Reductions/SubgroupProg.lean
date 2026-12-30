@@ -108,7 +108,7 @@ theorem AnsOK.combineModel {DV : ℕ → GensData → D.denote → Prop} {O : Or
         (PermData.denote n σd * (rs.map (PermData.denote n)).get i) K x y := by
     intro i
     obtain ⟨hl, hget⟩ := List.forall₂_iff_get.1 has
-    have hi₁ : i.val < rs.length := by simpa using i.2
+    have hi₁ : i.val < rs.length := by simpa using i.isLt
     have hi₂ : i.val < as.length := hl ▸ hi₁
     have h := (hget i.val hi₁ hi₂).isCorrect
     rw [PermData.denote_mul hσ (hrs _ (List.get_mem _ _))] at h
@@ -160,7 +160,7 @@ theorem isLeftTransversal_of_orbitTransversal {n : ℕ} {G : Subgroup (Perm (Fin
   have hget : ∀ i : Fin ((rs.map Prod.snd).map (PermData.denote n)).length,
       ∃ h : i.val < rs.length, ((rs.map Prod.snd).map (PermData.denote n)).get i =
         PermData.denote n (rs.get ⟨i, h⟩).2 := fun i => by
-    have h : i.val < rs.length := by simpa using i.2
+    have h : i.val < rs.length := by simpa using i.isLt
     exact ⟨h, by simp⟩
   -- the representative of index `i` maps `u` to the `i`-th listed point
   have happly : ∀ (i : ℕ) (h : i < rs.length),
@@ -173,7 +173,7 @@ theorem isLeftTransversal_of_orbitTransversal {n : ℕ} {G : Subgroup (Perm (Fin
     rw [e]
     exact (hrs _ (List.get_mem _ _)).2.1
   · -- `g u` lies in the orbit, so some listed point equals it
-    have hv : (g ⟨u, hu⟩).val ∈ rs.map Prod.fst := (horb _).2 ⟨hu, (g ⟨u, hu⟩).2, g, hg, rfl⟩
+    have hv : (g ⟨u, hu⟩).val ∈ rs.map Prod.fst := (horb _).2 ⟨hu, (g ⟨u, hu⟩).isLt, g, hg, rfl⟩
     obtain ⟨vr, hvr, hfst⟩ := List.mem_map.1 hv
     obtain ⟨⟨k, hk⟩, rfl⟩ := List.get_of_mem hvr
     refine ⟨⟨k, by simpa using hk⟩, ?_⟩

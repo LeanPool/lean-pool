@@ -130,7 +130,8 @@ private theorem flux_memLp [IsFiniteMeasure mΩ] {a : X → X → X}
       (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (len_nonneg _)]
         exact (len_le_sqrt_mul_norm _).trans (Real.le_norm_self _))
-  have hpow := hlen.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hpow := hlen.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [← ENNReal.ofReal_div_of_pos hs, ENNReal.toReal_ofReal hs.le] at hpow
   refine (((memLp_const (1 : ℝ)).add hpow).const_mul Λ).of_le
     (aestronglyMeasurable_caratheodory_comp ha hG.aestronglyMeasurable) ?_
@@ -209,7 +210,7 @@ private theorem load_difference [IsFiniteMeasure mΩ] (P : Problem) (hp : 1 < p)
       norm_integral_le_of_norm_le ((hvec _ (hBm.sub hCm) hdiff).integrable_mul hD)
         (ae_of_all _ fun x => by rw [Real.norm_eq_abs, norm_ofLp_eq_len]; exact abs_dot_le _ _)
     _ ≤ _ * ‖(φ : W).grad‖ := hHölder
-    _ ≤ _ := mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ ((φ : W).1)) hnon
+    _ ≤ _ := mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ ((φ : W).val)) hnon
 
 /-- Dual norm convergence of the bounded-field loads, with the Hölder estimate and its
 integrable (p')-power on the right. -/

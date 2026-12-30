@@ -82,7 +82,7 @@ theorem planeCurve_affinePoint_card_le_of_regularPlace_degree_one
     (∀ z : AffineSecondCoordinateRegularPoint f,
       finiteExtensionPlaceDegree S (PlaneCurveFunctionField f)
         (.inl (affinePointExhaustiveFinitePlace
-          hf hpartialFirst hpartialSecond z.1)) = 1) →
+          hf hpartialFirst hpartialSecond z.val)) = 1) →
     Fintype.card (AffinePlaneCurvePoint f) ≤
       Fintype.card S +
         (2 * planeCurveBidegreeGenusBudget f + 1) * Fintype.card K +
@@ -134,7 +134,7 @@ theorem planeCurve_affinePoint_card_le_of_regularPlace_degree_one
       Classical.choice hregularNonempty
     let q0 : FiniteExtensionFinitePlace S E :=
       affinePointExhaustiveFinitePlace
-        hf hpartialFirst hpartialSecond z0.1
+        hf hpartialFirst hpartialSecond z0.val
     let P : FiniteExtensionPlace S E := .inl q0
     have hdegreeP : finiteExtensionPlaceDegree S E P = 1 := by
       simpa only [P, q0, E] using hregularDegree z0
@@ -150,7 +150,7 @@ theorem planeCurve_affinePoint_card_le_of_regularPlace_degree_one
         K S E P g hconstants hdegreeP hriemann hlarge
     let point :
         {z : AffineSecondCoordinateRegularPoint f // z ≠ z0} →
-          AffinePlaneCurvePoint f := fun z => z.1.1
+          AffinePlaneCurvePoint f := fun z => z.val.val
     let place :
         {z : AffineSecondCoordinateRegularPoint f // z ≠ z0} →
           FiniteExtensionFinitePlace S E := fun z =>
@@ -167,7 +167,7 @@ theorem planeCurve_affinePoint_card_le_of_regularPlace_degree_one
     have haway : ∀ z,
         (Sum.inl (place z) : FiniteExtensionPlace S E) ≠ P := by
       intro z heq
-      apply z.2
+      apply z.property
       apply Subtype.ext
       apply affinePointExhaustiveFinitePlace_injective
         hf hpartialFirst hpartialSecond
@@ -175,7 +175,7 @@ theorem planeCurve_affinePoint_card_le_of_regularPlace_degree_one
     have hplaceDegree : ∀ z,
         finiteExtensionPlaceDegree S E (.inl (place z)) = 1 := by
       intro z
-      simpa only [place, point, E] using hregularDegree z.1
+      simpa only [place, point, E] using hregularDegree z.val
     have hsquare : ∀ (z :
         {z : AffineSecondCoordinateRegularPoint f // z ≠ z0})
         (a : (place z).asIdeal.ResidueField),
@@ -239,7 +239,7 @@ theorem planeCurve_affinePoint_card_le_bidegree_of_regularPlace_degree_one
     (∀ z : AffineSecondCoordinateRegularPoint f,
       finiteExtensionPlaceDegree S (PlaneCurveFunctionField f)
         (.inl (affinePointExhaustiveFinitePlace
-          hf hpartialFirst hpartialSecond z.1)) = 1) →
+          hf hpartialFirst hpartialSecond z.val)) = 1) →
     Fintype.card (AffinePlaneCurvePoint f) ≤
       Fintype.card S +
         (2 * planeCurveBidegreeGenusBudget f + 1) * Fintype.card K +

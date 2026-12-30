@@ -131,7 +131,7 @@ theorem lintegral_sq_stochasticIntegral_mul_sub_le
     refine ENNReal.coe_le_coe.mpr ?_
     rw [← NNReal.coe_le_coe]
     simpa [Real.norm_eq_abs] using hCH ω s
-  calc (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal C ^ 2 := pow_le_pow_left' h1 2
+  calc (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal C ^ 2 := pow_le_pow_left h1 2
     _ = ENNReal.ofReal (C ^ 2) := (ENNReal.ofReal_pow hC0 2).symm
 
 end Comparison

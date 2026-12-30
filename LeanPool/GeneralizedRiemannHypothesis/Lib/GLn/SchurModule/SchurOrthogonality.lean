@@ -44,7 +44,8 @@ noncomputable abbrev ofAlgForm s :=
 lemma Space.IsStd.eq_stdSpace V [IsStd V] : V = stdSpace E n := ext point_eq_one
 
 @[elab_as_elim, induction_eliminator] lemma Space.IsStd.std_induction {p : ∀ _ V, V.IsStd →
-    Prop} (h : p 1 (stdSpace E n) ⟨rfl, rfl⟩) {s V} i : p s V i := by cases i.1; simpa [eq_stdSpace]
+    Prop} (h : p 1 (stdSpace E n) ⟨rfl, rfl⟩) {s V} i : p s V i := by
+    cases i.signs_eq_one; simpa [eq_stdSpace]
 
 open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator PolyRep
 variable {Φ n : Type} [Fintype Φ] [Fintype n] {κ : Φ → _} {e : _} {l : _ → n → _} {s : n → _}
@@ -107,9 +108,9 @@ lemma weylRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ �
     Fintype.card_fin, map_prod, map_pow, schurDetExp_self, detPow_zero, mul_one,
     MvPolynomial.smul_eval, eval_rowSubst, transpose_apply, of_apply, RingHom.map_det,
     RingHom.mapMatrix_apply, ← prod_mul_distrib, diagramWeight, sum_range (n := rankAt ..),
-    Finsupp.coe_finsetSum, Finsupp.coe_smul, nsmul_eq_mul, Finset.sum_apply, Pi.mul_apply,
+    FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul, Finset.sum_apply, Pi.mul_apply,
     Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply, Prod.mk.injEq, ite_and, sum_ite_irrel,
-    Finset.sum_ite_eq', mem_range, sum_const_zero, mul_ite, mul_zero, mem_univ, ↓reduceIte,
+    Finset.sum_ite_eq, mem_range, sum_const_zero, mul_ite, mul_zero, mem_univ, ↓reduceIte,
     val_fin_lt, Nat.cast_sum, Nat.cast_ite, CharP.cast_eq_zero]
   congr!
   induction @univ (Fin _) _ using cons_induction
@@ -136,10 +137,11 @@ lemma schur_orthogonality e (f : _ →ₗ[ℂ] ℂ) a b c : ∫ x, f (conjWeylRe
         Function.comp_def, Function.eval, GeneralLinearGroup.val_map_apply, smul_mul,
         Matrix.mul_smul]
       fun_prop)
-  obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.1.flip b), scalar_of_commute_schur
+  obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.toLinearMap.flip b),
+      scalar_of_commute_schur
     fun g h ↦ by simpa [smul_left_cancel_iff] using! hB fun τ ↦ U.of (by simp) (.map _ conj) (by
     simpa using! congr($(h τ)ᵀᴴ))
-  simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_toLin'_eq,
+  simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_mulVecLin_eq,
     ↓trace_diagonal, -weylRep, mul_comm]
 
 /-- If each l_w is injective, the vector v⁺ = `highestVector` κ l is a unit vector for the Gram form

@@ -35,9 +35,9 @@ variable {q : Primes} {v : AbsoluteValue ℂ ℝ}
 /-- The `ℝ≥0`-valued valuation on `ℂ` given by a nonarchimedean absolute value `v`. -/
 def nnVal (hv : Reduces v q) : Valuation ℂ ℝ≥0 where
   toFun x := ⟨_, v.nonneg x⟩
-  map_zero' := Subtype.ext (map_zero v)
-  map_one' := Subtype.ext (map_one v)
-  map_mul' _ _ := Subtype.ext (map_mul v _ _)
+  map_zero' := Nonneg.ext (map_zero v)
+  map_one' := Nonneg.ext (map_one v)
+  map_mul' _ _ := Nonneg.ext (map_mul v _ _)
   map_add_le_max' _ _ := hv.nonarch _ _
 
 /-- The valuation subring of `ℂ` associated with `v`. -/

@@ -39,9 +39,9 @@ noncomputable def referenceCoordinateMap
     if h : i = ReferenceAffineOrbitCount.lastLabel hp then 1
     else
       let r : Fin (p - 1) :=
-        ⟨i.1, by
-          have ib := i.2
-          have hilast : i.1 ≠ p - 1 := by
+        ⟨i.val, by
+          have ib := i.isLt
+          have hilast : i.val ≠ p - 1 := by
             intro hi
             apply h
             apply Fin.ext

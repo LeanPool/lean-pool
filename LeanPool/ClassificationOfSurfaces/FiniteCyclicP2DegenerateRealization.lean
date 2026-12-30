@@ -1739,7 +1739,7 @@ theorem rightDegenerateRealizationInvMap_childGluing
           P cut horientation validP q) =
       rightDegenerateChildGluingInvMap
         P cut horientation hleft hr validP q := by
-  induction q using Quotient.inductionOn'
+  induction q using Quotient.inductionOn
   case _ x =>
     cases x with
     | inl z =>

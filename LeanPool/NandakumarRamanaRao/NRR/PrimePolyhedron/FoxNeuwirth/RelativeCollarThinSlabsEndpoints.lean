@@ -56,7 +56,7 @@ def lastSlab (m : Nat) (hm : 0 < m) : Fin m :=
   ⟨m - 1, by omega⟩
 
 @[simp] theorem firstSlab_val (m : Nat) (hm : 0 < m) :
-    (firstSlab m hm).1 = 0 :=
+    (firstSlab m hm).val = 0 :=
   rfl
 
 @[simp] theorem lastSlab_succ_eq_last (m : Nat) (hm : 0 < m) :
@@ -308,13 +308,13 @@ theorem lowerOccurrence_reduction
   let i0 : Fin p := ⟨0, hp.pos⟩
   have h0 := h i0
   rw [facetSignature_stackOccurrence, slabPoint_time] at h0
-  have hbase0 : (0 : Real) ≤ ((BaseCells hp N).facetSignature o i0).time.1 :=
-    ((BaseCells hp N).facetSignature o i0).time.2.1
-  have hr0 : (0 : Real) ≤ (r.1 : Real) := by positivity
+  have hbase0 : (0 : Real) ≤ ((BaseCells hp N).facetSignature o i0).time.val :=
+    ((BaseCells hp N).facetSignature o i0).time.property.1
+  have hr0 : (0 : Real) ≤ (r.val : Real) := by positivity
   have hm0 : (m : Real) ≠ 0 := ne_of_gt hmR
   field_simp [hm0] at h0
-  have hr : r.1 = 0 := by
-    have : (r.1 : Real) = 0 := by linarith
+  have hr : r.val = 0 := by
+    have : (r.val : Real) = 0 := by linarith
     exact_mod_cast this
   have rr : r = firstSlab m hm := Fin.ext hr
   refine ⟨rr, ?_⟩
@@ -338,12 +338,12 @@ theorem upperOccurrence_reduction
   have h0 := h i0
   rw [facetSignature_stackOccurrence, slabPoint_time] at h0
   field_simp [hm0] at h0
-  have ht0 := ((BaseCells hp N).facetSignature o i0).time.2.2
-  have hrle : (r.1 : Real) + 1 ≤ (m : Real) := by
-    exact_mod_cast (Nat.succ_le_iff.mpr r.2)
-  have hmle : (m : Real) ≤ (r.1 : Real) + 1 := by linarith
-  have hrsuccR : (r.1 : Real) + 1 = (m : Real) := le_antisymm hrle hmle
-  have hrsucc : r.1 + 1 = m := by
+  have ht0 := ((BaseCells hp N).facetSignature o i0).time.property.2
+  have hrle : (r.val : Real) + 1 ≤ (m : Real) := by
+    exact_mod_cast (Nat.succ_le_iff.mpr r.isLt)
+  have hmle : (m : Real) ≤ (r.val : Real) + 1 := by linarith
+  have hrsuccR : (r.val : Real) + 1 = (m : Real) := le_antisymm hrle hmle
+  have hrsucc : r.val + 1 = m := by
     exact_mod_cast hrsuccR
   have rr : r = lastSlab m hm := by
     apply Fin.ext
@@ -354,8 +354,8 @@ theorem upperOccurrence_reduction
   have hi := h i
   rw [facetSignature_stackOccurrence, slabPoint_time] at hi
   field_simp [hm0] at hi
-  have htle := ((BaseCells hp N).facetSignature o i).time.2.2
-  have hrsuccR' : (r.1 : Real) + 1 = (m : Real) := by exact_mod_cast hrsucc
+  have htle := ((BaseCells hp N).facetSignature o i).time.property.2
+  have hrsuccR' : (r.val : Real) + 1 = (m : Real) := by exact_mod_cast hrsucc
   linarith
 
 /-- Every lower horizontal quotient facet is represented by a canonical level-`N` lower facet. -/

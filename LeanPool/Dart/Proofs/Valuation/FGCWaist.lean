@@ -118,7 +118,7 @@ theorem IsFGCRing.le_or_ge_of_isPrime_le_maximal (hA : IsFGCRing A) {P : Ideal A
   by_cases hIP : I ≤ P
   · exact Or.inr hIP
   refine Or.inl ?_
-  obtain ⟨x, hxI, hxP⟩ := IsConcreteLE.not_le_iff_exists.mp hIP
+  obtain ⟨x, hxI, hxP⟩ := not_le_iff_exists_mem_notMem.mp hIP
   have hsub : P ≤ Ideal.span ({x} : Set A) := by
     intro p hp
     refine mem_of_forall_mem_satAt fun m hm _ => ?_
@@ -368,9 +368,9 @@ theorem annOf_eq_of_isUniformSubmodule {f : B}
   obtain ⟨hX, hY⟩ := hcon
   have hleX : annOf A f ≤ X := hXY ▸ inf_le_left
   have hleY : annOf A f ≤ Y := hXY ▸ inf_le_right
-  obtain ⟨x, hxX, hxI⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨x, hxX, hxI⟩ := not_le_iff_exists_mem_notMem.mp
     (fun hc : X ≤ annOf A f => hX (le_antisymm hleX hc))
-  obtain ⟨y, hyY, hyI⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨y, hyY, hyI⟩ := not_le_iff_exists_mem_notMem.mp
     (fun hc : Y ≤ annOf A f => hY (le_antisymm hleY hc))
   have hmaple : ∀ Z : Ideal A,
       Submodule.map (LinearMap.toSpanSingleton A B f) Z ≤ Submodule.span A ({f} : Set B) := by
@@ -712,8 +712,8 @@ theorem semilocal_core (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPrime)
     hM₂.ne_top ((Ideal.eq_top_iff_one _).mpr ((hu₂ 1).mp (by rw [h, mul_zero])))
   have hnle12 : ¬ M₁ ≤ M₂ := fun h => hMne (hM₁.eq_of_le hM₂.ne_top h)
   have hnle21 : ¬ M₂ ≤ M₁ := fun h => hMne (hM₂.eq_of_le hM₁.ne_top h).symm
-  obtain ⟨σ, hσ2, hσ1⟩ := IsConcreteLE.not_le_iff_exists.mp hnle21
-  obtain ⟨τ, hτ1, hτ2⟩ := IsConcreteLE.not_le_iff_exists.mp hnle12
+  obtain ⟨σ, hσ2, hσ1⟩ := not_le_iff_exists_mem_notMem.mp hnle21
+  obtain ⟨τ, hτ1, hτ2⟩ := not_le_iff_exists_mem_notMem.mp hnle12
   have hPM₁ : P ≤ M₁ := hmin M₁ hM₁p
   have hPM₂ : P ≤ M₂ := hmin M₂ hM₂p
   have hwaist : ∀ I : Ideal A, P ≤ I ∨ I ≤ P :=
@@ -922,8 +922,8 @@ theorem no_two_simples (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPrime)
   have hM₂p : M₂.IsPrime := hM₂.isPrime
   have hnle12 : ¬ M₁ ≤ M₂ := fun h => hMne (hM₁.eq_of_le hM₂.ne_top h)
   have hnle21 : ¬ M₂ ≤ M₁ := fun h => hMne (hM₂.eq_of_le hM₁.ne_top h).symm
-  obtain ⟨σ, hσ2, hσ1⟩ := IsConcreteLE.not_le_iff_exists.mp hnle21
-  obtain ⟨τ, hτ1, hτ2⟩ := IsConcreteLE.not_le_iff_exists.mp hnle12
+  obtain ⟨σ, hσ2, hσ1⟩ := not_le_iff_exists_mem_notMem.mp hnle21
+  obtain ⟨τ, hτ1, hτ2⟩ := not_le_iff_exists_mem_notMem.mp hnle12
   have hPM₁ : P ≤ M₁ := hmin M₁ hM₁p
   have hPM₂ : P ≤ M₂ := hmin M₂ hM₂p
   set S : Submonoid A := M₁.primeCompl ⊓ M₂.primeCompl with hSdef
@@ -983,7 +983,7 @@ theorem no_two_simples (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPrime)
       (M.map f).IsPrime → ¬ M ≤ M' →
       (∀ z : L, z ∉ M.map f → z ∉ M'.map f → IsUnit z) → (M.map f).IsMaximal := by
     intro M M' hMp hM'p hM'le hMpL hnle hunits
-    obtain ⟨v, hvM, hvM'⟩ := IsConcreteLE.not_le_iff_exists.mp hnle
+    obtain ⟨v, hvM, hvM'⟩ := not_le_iff_exists_mem_notMem.mp hnle
     refine Ideal.isMaximal_iff.mpr ⟨fun hc => hMpL.ne_top ((Ideal.eq_top_iff_one _).mpr hc), ?_⟩
     intro J x hJ hx hxJ
     by_cases hx' : x ∈ M'.map f
@@ -1092,7 +1092,7 @@ theorem no_two_simples (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPrime)
   have hminL : ∀ Q : Ideal L, Q.IsPrime → P.map f ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap f) (Ideal.comap_isPrime f Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap f) (Q.comap_isPrime f))
   exact semilocal_core hLfgc hPL hminL hmax₁ hmax₂ hMneL htwoL
     (hannL M₁ u₁ hM₁p (Or.inl le_rfl) hu₁) (hannL M₂ u₂ hM₂p (Or.inr le_rfl) hu₂) hessL
 
@@ -1216,7 +1216,7 @@ theorem eq_zero_of_span_inf_eq_bot (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPr
   have hminq : ∀ Q : Ideal (A ⧸ Lm), Q.IsPrime → P.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime π Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Q.comap_isPrime π))
   have hker0 : Ideal.comap π (⊥ : Ideal (A ⧸ Lm)) = Lm := hker
   have hcomapm : ∀ m : Ideal A, Lm ≤ m → (m.map π).comap π = m := by
     intro m hm
@@ -1350,8 +1350,8 @@ theorem le_total_of_le_jacobson_prime (hA : IsFGCRing A) {P : Ideal A} (hP : P.I
   by_contra hcon
   push Not at hcon
   obtain ⟨h1, h2⟩ := hcon
-  obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp h1
-  obtain ⟨y, hyJ, hyI⟩ := IsConcreteLE.not_le_iff_exists.mp h2
+  obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp h1
+  obtain ⟨y, hyJ, hyI⟩ := not_le_iff_exists_mem_notMem.mp h2
   have := hP
   set N : Ideal A := I ⊓ J with hNdef
   have hNP : N ≤ P := le_trans inf_le_left hI
@@ -1384,7 +1384,7 @@ theorem le_total_of_le_jacobson_prime (hA : IsFGCRing A) {P : Ideal A} (hP : P.I
   have hminq : ∀ Q : Ideal (A ⧸ N), Q.IsPrime → p.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    have hcp : (Q.comap π).IsPrime := Ideal.comap_isPrime π Q
+    have hcp : (Q.comap π).IsPrime := Q.comap_isPrime π
     have hNQ : N ≤ Q.comap π := by
       intro v hv
       exact Ideal.mem_comap.mpr (by rw [Ideal.Quotient.eq_zero_iff_mem.mpr hv]; exact Q.zero_mem)
@@ -1553,7 +1553,7 @@ theorem IsFGCRing.existsUnique_maximal_of_isDomain [IsDomain A] (hA : IsFGCRing 
   have hPLJ : ∀ m : Ideal L, m.IsMaximal → P.map f ≤ m := by
     intro m hm
     by_contra hcon
-    obtain ⟨z, hzP, hzm⟩ := IsConcreteLE.not_le_iff_exists.mp hcon
+    obtain ⟨z, hzP, hzm⟩ := not_le_iff_exists_mem_notMem.mp hcon
     have htop : m ⊔ Ideal.span ({z} : Set L) = ⊤ := by
       by_contra hnt
       refine hzm ?_
@@ -1596,8 +1596,8 @@ theorem IsFGCRing.le_total_of_le_minimalPrime (hA : IsFGCRing A) {P : Ideal A}
   by_contra hcon
   push Not at hcon
   obtain ⟨h1, h2⟩ := hcon
-  obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp h1
-  obtain ⟨y, hyJ, hyI⟩ := IsConcreteLE.not_le_iff_exists.mp h2
+  obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp h1
+  obtain ⟨y, hyJ, hyI⟩ := not_le_iff_exists_mem_notMem.mp h2
   have := hP
   set N : Ideal A := I ⊓ J with hNdef
   set π : A →+* A ⧸ N := Ideal.Quotient.mk N with hπdef
@@ -1608,7 +1608,7 @@ theorem IsFGCRing.le_total_of_le_minimalPrime (hA : IsFGCRing A) {P : Ideal A}
   have hminq : ∀ Q : Ideal (A ⧸ N), Q.IsPrime → P.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime π Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Q.comap_isPrime π))
   have hπx0 : π x ≠ 0 := fun h =>
     hxJ (Submodule.mem_inf.mp (Ideal.Quotient.eq_zero_iff_mem.mp h)).2
   have hπy0 : π y ≠ 0 := fun h =>

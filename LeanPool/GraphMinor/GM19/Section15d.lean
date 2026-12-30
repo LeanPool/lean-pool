@@ -117,7 +117,7 @@ theorem exists_internal_images {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep)
         rw [he']
         exact ht' j'
       obtain ⟨k, hk⟩ := hn
-      rcases lt_or_gt_of_ne (fun h ↦ hjj (Fin.ext h) : j.1 ≠ j'.1) with hlt | hlt
+      rcases lt_or_gt_of_ne (fun h ↦ hjj (Fin.ext h) : j.val ≠ j'.val) with hlt | hlt
       · have := hfar j j' hlt
         change n < D.dist _ _ at this
         omega
@@ -184,12 +184,12 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
   have hI₁' : ∀ e ∈ P₀.Γ.E, Painting.IsInternal e → _ := fun e he hi ↦ hI₁ e
     (hfin.mem_toFinset.2 ⟨he, hi⟩)
   have hsm : ∀ side : {s // s ∈ χ.Φ.longSides}, _ := fun side ↦ exists_sideMap (D := D) (n
-    := n) side.2 (hl side.1 side.2) (h3 side.1 side.2)
+    := n) side.property (hl side.val side.property) (h3 side.val side.property)
   choose m f g c r u₀ u₁ u₀' u₁' hO₀ hO hSM using hsm
   have hfE : ∀ s i, f s i ∈ P₀.Γ.E := fun s i ↦ ((hO₀ s).2.2.2.1 i).1
-  have hfs : ∀ s i, f s i ⊆ s.1 := fun s i ↦ ((hO₀ s).2.2.2.1 i).2
+  have hfs : ∀ s i, f s i ⊆ s.val := fun s i ↦ ((hO₀ s).2.2.2.1 i).2
   have hgE : ∀ s i, g s i ∈ D.P.Γ.E := fun s i ↦ ((hO s).2.2.2.1 i).1
-  have hgs : ∀ s i, g s i ⊆ s.1 := fun s i ↦ ((hO s).2.2.2.1 i).2
+  have hgs : ∀ s i, g s i ⊆ s.val := fun s i ↦ ((hO s).2.2.2.1 i).2
   have hside : ∀ {Γ : Painting S} {e} {s s' : Set S}, e ∈ Γ.E → s ∈ χ.Φ.sides → s' ∈ χ.Φ.sides
     → e ⊆ s → e ⊆ s' → s = s' := fun {Γ e s s'} he hs hs' h₁ h₂ ↦ by
     obtain ⟨x, hx⟩ : e.Nonempty := he.1
@@ -197,7 +197,8 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
   have huniq : ∀ {p q : Σ s : {s // s ∈ χ.Φ.longSides}, Fin (m s)}, f p.1 p.2 = f q.1 q.2 → p = q
     := by
     rintro ⟨s, i⟩ ⟨s', i'⟩ he
-    have h₁ : s = s' := Subtype.ext (hside (hfE s i) s.2.1 s'.2.1 (hfs s i) (he ▸ hfs s' i'))
+    have h₁ : s = s' := Subtype.ext (hside (hfE s i) s.property.1 s'.property.1 (hfs s i) (he ▸
+        hfs s' i'))
     subst h₁
     obtain rfl : i = i' := (hO₀ s).2.2.1 he
     rfl
@@ -209,7 +210,7 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
     s ∈ χ.Φ.longSides}, Fin (m s), f p.1 p.2 = e then g h.choose.1 h.choose.2 else e
   have hbI : ∀ {e}, Painting.IsInternal e → b e = bI e := fun {e} h ↦ ite_eq_left h
   have hbf : ∀ s i, b (f s i) = g s i := fun s i ↦ by
-    have hn : ¬ Painting.IsInternal (f s i) := hbd (hfE s i) s.2.1 (hfs s i)
+    have hn : ¬ Painting.IsInternal (f s i) := hbd (hfE s i) s.property.1 (hfs s i)
     have hex : ∃ p : Σ s : {s // s ∈ χ.Φ.longSides}, Fin (m s), f p.1 p.2 = f s i := ⟨⟨s, i⟩, rfl⟩
     simp only [b, ite_eq_right hn, dite_eq_left hex]
     have he := huniq (p := hex.choose) (q := ⟨s, i⟩) hex.choose_spec
@@ -219,8 +220,8 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
     have hn : ¬ Painting.IsInternal s := hbd hsE hs.1 Subset.rfl
     have hex : ¬ ∃ p : Σ s : {s // s ∈ χ.Φ.longSides}, Fin (m s), f p.1 p.2 = s := by
       rintro ⟨⟨s', i⟩, he⟩
-      have := hside hsE hs.1 s'.2.1 Subset.rfl (he ▸ hfs s' i)
-      exact hs.2 (this ▸ s'.2.2)
+      have := hside hsE hs.1 s'.property.1 Subset.rfl (he ▸ hfs s' i)
+      exact hs.2 (this ▸ s'.property.2)
     simp only [b, ite_eq_right hn, dite_eq_right hex]
   have hcases : ∀ e ∈ P₀.Γ.E, Painting.IsInternal e ∨ e ∈ χ.Φ.shortSides ∨ ∃ s i, f s i = e
     := fun e he ↦ by
@@ -256,7 +257,7 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
       · rw [hbs e' h] at h₁
         exact hbd (hsideD h) h.1 Subset.rfl h₁
       · rw [hbf] at h₁
-        exact hbd (hgE s i) s.2.1 (hgs s i) h₁
+        exact hbd (hgE s i) s.property.1 (hgs s i) h₁
     intro e he e' he' heq
     by_cases hi : Painting.IsInternal e
     · by_cases hi' : Painting.IsInternal e'
@@ -275,16 +276,16 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
             exact heq
           · exfalso
             rw [hbs e h, hbf] at heq
-            have := hside (hsideD h) h.1 s'.2.1 Subset.rfl (heq ▸ hgs s' i')
-            exact h.2 (this ▸ s'.2.2)
+            have := hside (hsideD h) h.1 s'.property.1 Subset.rfl (heq ▸ hgs s' i')
+            exact h.2 (this ▸ s'.property.2)
         · rcases hcases e' he' with h' | h' | ⟨s', i', rfl⟩
           · exact absurd h' hi'
           · exfalso
             rw [hbf, hbs e' h'] at heq
-            have := hside (hsideD h') h'.1 s.2.1 Subset.rfl (heq ▸ hgs s i)
-            exact h'.2 (this ▸ s.2.2)
+            have := hside (hsideD h') h'.1 s.property.1 Subset.rfl (heq ▸ hgs s i)
+            exact h'.2 (this ▸ s.property.2)
           · rw [hbf, hbf] at heq
-            have h₁ : s = s' := Subtype.ext (hside (hgE s i) s.2.1 s'.2.1 (hgs s i)
+            have h₁ : s = s' := Subtype.ext (hside (hgE s i) s.property.1 s'.property.1 (hgs s i)
               (heq ▸ hgs s' i'))
             subst h₁
             rw [(hO s).2.2.1 heq]
@@ -296,7 +297,7 @@ theorem exists_edgeMap {n : ℕ} (hn : Even n) (hrep : 4 ≤ D.rep) {ω : Set S 
     · rw [hbI h]
       exact (hbInt he h).2.2.1
     · rw [hbs e h]
-    · rw [hbf, htwo (hgE s i) s.2.1 (hgs s i), htwo he s.2.1 (hfs s i)]
+    · rw [hbf, htwo (hgE s i) s.property.1 (hgs s i), htwo he s.property.1 (hfs s i)]
   · exact ⟨_, _, _, _, _, _, _, _, _, hSM ⟨side, hside'⟩ b (hbf _)⟩
   · rw [hbI hi]
     exact (hbInt he hi).2.1

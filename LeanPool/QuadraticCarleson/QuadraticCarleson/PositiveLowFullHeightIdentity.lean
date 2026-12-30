@@ -69,7 +69,7 @@ noncomputable def paperFullLowHeightContribution {ι : Type*} (f : ℝ → ℂ)
   ∑' k : ℕ, ⨆ lam : {lam : ℝ // lam ≠ 0},
     ‖∑ r ∈ Finset.range (fullHighCutoff k + 1),
       ∫ t, disjointLevelAtomSum fullAmplitude f k z R (x - t) *
-        (dyadicPsi (oscillatoryScaleIndex lam.1 r lam.2) t : ℂ) * phase (lam.1 * t ^ 2)‖ₑ
+        (dyadicPsi (oscillatoryScaleIndex lam.val r lam.property) t : ℂ) * phase (lam.val * t ^ 2)‖ₑ
 
 theorem paperFullLowContribution_eq_heightContribution
     {ι : Type*} [Countable ι] {f : ℝ → ℂ} (hf : Measurable f) (hfi : Integrable f)

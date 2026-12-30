@@ -11,6 +11,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.Je
 public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.SharedFactors
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.InitialPolynomial
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.ExceptionalPolynomial
+import Mathlib.Algebra.Field.ZMod
 
 /-! # Witt Polynomial -/
 

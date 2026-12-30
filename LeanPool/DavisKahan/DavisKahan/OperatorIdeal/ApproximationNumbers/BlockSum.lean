@@ -792,19 +792,19 @@ theorem orthogonalDecomposition_conj_diagonalPart
       WithLp.toLp 2 (U.orthogonalProjectionOnto z, Uᗮ.orthogonalProjectionOnto z) :=
     fun z => Submodule.orthogonalDecomposition_apply U z
   have hfst : U.starProjection ((w.fst : H) + (w.snd : H)) = (w.fst : H) := by
-    rw [map_add, Submodule.starProjection_eq_self_iff.mpr w.fst.2]
+    rw [map_add, Submodule.starProjection_eq_self_iff.mpr w.fst.property]
     have hz : U.starProjection ((w.snd : H)) = 0 := by
       have h0 : U.orthogonalProjectionOnto ((w.snd : H)) = 0 :=
-        Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr w.snd.2
+        Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr w.snd.property
       rw [← Submodule.coe_orthogonalProjectionOnto_apply, h0]
       rfl
     rw [hz, add_zero]
   have hsnd : Uᗮ.starProjection ((w.fst : H) + (w.snd : H)) = (w.snd : H) := by
-    rw [map_add, Submodule.starProjection_eq_self_iff.mpr w.snd.2]
+    rw [map_add, Submodule.starProjection_eq_self_iff.mpr w.snd.property]
     have hz : Uᗮ.starProjection ((w.fst : H)) = 0 := by
       have h0 : Uᗮ.orthogonalProjectionOnto ((w.fst : H)) = 0 :=
         Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr
-          (U.le_orthogonal_orthogonal w.fst.2)
+          (U.le_orthogonal_orthogonal w.fst.property)
       rw [← Submodule.coe_orthogonalProjectionOnto_apply, h0]
       rfl
     rw [hz, zero_add]

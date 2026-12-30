@@ -232,9 +232,9 @@ theorem phase_split_sum {α' β' : Type*} (S : Finset α') (V : Finset β') (f :
     (φ c α β : α' → β' → ℝ) (ya yb : ℝ)
     (h : ∀ p v, φ p v = c p v + α p v * ya + β p v * yb) :
     ∑ p ∈ S, ∑ v ∈ V, f p v * (Real.fourierChar (φ p v) : ℂ) =
-      ∑ ν : ↥S × ↥V, f ν.1.1 ν.2.1 * (Real.fourierChar (c ν.1.1 ν.2.1) : ℂ) *
-        (Real.fourierChar (α ν.1.1 ν.2.1 * ya) : ℂ) *
-        (Real.fourierChar (β ν.1.1 ν.2.1 * yb) : ℂ) := by
+      ∑ ν : ↥S × ↥V, f ν.1.val ν.2.val * (Real.fourierChar (c ν.1.val ν.2.val) : ℂ) *
+        (Real.fourierChar (α ν.1.val ν.2.val * ya) : ℂ) *
+        (Real.fourierChar (β ν.1.val ν.2.val * yb) : ℂ) := by
   rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort S]
   apply Finset.sum_congr rfl; intro p _
   rw [← Finset.sum_coe_sort V]

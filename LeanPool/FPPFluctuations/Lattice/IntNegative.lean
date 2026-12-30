@@ -124,29 +124,23 @@ private theorem int_negative_repeat_blocks (F : Measure ℝ≥0) [IsProbabilityM
 /-- A uniform negative deviation at every sufficiently large integer length. -/
 theorem int_negative_deviation_of_inputs
     {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_int_envelope_le_scaleR :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
+    (h_int_envelope_le_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s →
           envelopeB μ (1 / 10) 1 s t ≤ C * scaleR μ s t)
-    (h_int_cheap_subseq_of_envelope_le :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
+    (h_int_cheap_subseq_of_envelope_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K)
         (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)),
+        (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)),
         ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧
           ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η))
     (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ) (_hρ' : ρ < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
@@ -171,8 +165,7 @@ theorem int_negative_deviation_of_inputs
   let ε := min η 1
   have hε : 0 < ε := lt_min hη zero_lt_one
   have hε₁ : ε ≤ 1 := min_le_right ..
-  obtain ⟨B, hB, hedge⟩ := int_negative_vertical_cost_quantile F hexp P hP (ε / 4)
-    (by positivity)
+  obtain ⟨B, hB, hedge⟩ := int_negative_vertical_cost_quantile F hexp P hP (ε / 4) (by positivity)
   obtain ⟨n₁, hscale⟩ := int_negative_eventually_scale_ge μ hC hcompare (2 * B / ε)
   let D := A * 3 ^ 2 * C * Real.sqrt L + 1
   have hD : 0 < D := by dsimp [D]; positivity
@@ -194,8 +187,7 @@ theorem int_negative_deviation_of_inputs
   have hnmin : 1 ≤ nmin := hn₀.trans (le_max_left ..)
   refine ⟨c, hc, M * nmin, Nat.mul_pos hM hnmin, fun t ht N hNmin => ?_⟩
   let n := N / M
-  have hn : nmin ≤ n := (Nat.le_div_iff_mul_le hM).mpr (by
-    simpa only [Nat.mul_comm] using hNmin)
+  have hn : nmin ≤ n := (Nat.le_div_iff_mul_le hM).mpr (by simpa only [Nat.mul_comm] using hNmin)
   have hn₁' : 1 ≤ n := hnmin.trans hn
   have hn' : 0 < (n : ℝ) := by exact_mod_cast hn₁'
   have hnN : M * n ≤ N := by
@@ -290,8 +282,7 @@ theorem int_negative_deviation_of_inputs
     have hJ' : (D + 1) / p ≤ (J : ℝ) := hJ
     have hk' : (J : ℝ) ≤ k := by exact_mod_cast hkJ
     exact (div_le_iff₀ hp).mp (hJ'.trans hk')
-  have hcost : (k : ℝ) * a + ((r : ℝ) * slopeCost μ t + D * Q) ≤
-      N * slopeCost μ t - Q := by
+  have hcost : (k : ℝ) * a + ((r : ℝ) * slopeCost μ t + D * Q) ≤ N * slopeCost μ t - Q := by
     have hsplit' : (k : ℝ) * m + r = N := by exact_mod_cast hsplit
     have hcost₁ := mul_le_mul_of_nonneg_right hsave hQ.le
     calc

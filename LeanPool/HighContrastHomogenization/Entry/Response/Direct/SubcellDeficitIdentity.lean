@@ -71,7 +71,7 @@ theorem integrable_responseJ_respCoeffMinus_adaptedCellAtCenter {d : ℕ} [NeZer
     (hint : HasIntegrableCoarseBlock P (adaptedCellAtCenter q j w)) :
     Integrable (fun a => ResponseJ (adaptedCellAtCenter q j w) p r (respCoeffMinus F a)) P := by
   have hquad : ∀ a : CoeffSpace d,
-      HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.1 : CoeffField d) :=
+      HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.val : CoeffField d) :=
     fun a => by
       simpa only [adaptedCellAtCenter] using
         hasQuadraticMu_adaptedCellTranslate q hq j (adaptedCellCenter q j w) a
@@ -79,7 +79,7 @@ theorem integrable_responseJ_respCoeffMinus_adaptedCellAtCenter {d : ℕ} [NeZer
       coarseBlockMatrix (adaptedCellAtCenter q j w) (respCoeffMinus F a)
         = blockCongr (respG F) (coarseBlock (adaptedCellAtCenter q j w) a) :=
     fun a => coarseBlockMatrix_sub_skew_eq_blockCongr (U := adaptedCellAtCenter q j w)
-      (a := (⇑a.1 : CoeffField d)) (g := respg F) (respg_isSkew F) (hquad a)
+      (a := (⇑a.val : CoeffField d)) (g := respg F) (respg_isSkew F) (hquad a)
   have hint' : ∀ α β : BlockCoord d, Integrable (fun a => blockMatEntry
       (coarseBlockMatrix (adaptedCellAtCenter q j w) (respCoeffMinus F a)) α β) P :=
     integrable_blockMatEntry_coarseBlockMatrix_of_blockCongr (G := respG F)

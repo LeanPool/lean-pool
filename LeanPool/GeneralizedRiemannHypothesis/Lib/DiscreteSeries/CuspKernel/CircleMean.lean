@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Dynamics.Ergodic.Action.Regular
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.Probability.HasLaw
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.Analysis.ZpowSum
 
@@ -53,10 +54,12 @@ lemma IsBoundedMeasurable.of [TopologicalSpace Z] [BorelSpace Z] [SecondCountabl
   ≤ C) (c : Continuous F := by fun_prop) : IsBoundedMeasurable F := ⟨c.stronglyMeasurable, h⟩
 
 lemma IsBoundedMeasurable.comp (h : IsBoundedMeasurable F) (j : W → Z) (m :
-  Measurable j := by fun_prop) : IsBoundedMeasurable (F <| j ·) := ⟨by fun_prop, h.2.imp (by tauto)⟩
+  Measurable j := by fun_prop) : IsBoundedMeasurable (F <| j ·) := ⟨by fun_prop, h.bounded.imp
+      (by tauto)⟩
 
 lemma IsBoundedMeasurable.memLp_top (h : IsBoundedMeasurable F) :
-    MemLp F ∞ μ := memLp_top_of_bound ⟨_, h.1, .rfl⟩ _ (.of_forall h.2.choose_spec)
+    MemLp F ∞ μ := memLp_top_of_bound ⟨_, h.stronglyMeasurable,
+        .rfl⟩ _ (.of_forall h.bounded.choose_spec)
 
 lemma IsBoundedMeasurable.integrable_mul_comp {F : Z → ℂ} (h : IsBoundedMeasurable F) {c} (i :
   Integrable c ν) j (m : Measurable j := by
@@ -112,7 +115,7 @@ structure IsIdempotentKernel (e : G → ℂ) where
   convolution_eq x y : ∫ z, e z * e ((z * x)⁻¹ * y) = e x⁻¹ / e 1 * e y
 
 lemma IsIdempotentKernel.convolution_self (h : IsIdempotentKernel e) y : ∫ z, e z * e (z⁻¹ * y) =
-  e y := by simpa [h.4] using h.5 1 y
+  e y := by simpa [h.apply_one_ne_zero] using h.convolution_eq 1 y
 
 attribute [-instance] SubfieldClass.toSubringClass in
 attribute [-simp] map_mul norm_pow in
@@ -127,10 +130,10 @@ Known result: Schur orthogonality; coefficients of integrable discrete series ar
 lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology G]
     [LocallyCompactSpace G] [BorelSpace G] [(@volume G _).IsHaarMeasure] (H ℓ : G → ℝ) (D :
   Subgroup _) (k : IsIdempotentKernel e) (hℓ : Integrable fun g ↦ ‖e g‖ * ℓ g) (hH : Continuous H)
-  (hl : ∀ x g, |H (x * g) - H x| ≤ ℓ g) (hP : ∀ z ∈ D, ∀ g, H (z.1 * g) = -‖z.2.1‖.log + H g)
-  (hb : ∀ W ∈ nhds 1, ∃ c : ℂˣ, ‖c.1‖.log ≠ 0 ∧ ∀ x, ∃ b ∈ W, (x * b * x⁻¹, c) ∈ D) (f : G →ᵇ ℂ)
+  (hl : ∀ x g, |H (x * g) - H x| ≤ ℓ g) (hP : ∀ z ∈ D, ∀ g, H (z.1 * g) = -‖z.2.val‖.log + H g)
+  (hb : ∀ W ∈ nhds 1, ∃ c : ℂˣ, ‖c.val‖.log ≠ 0 ∧ ∀ x, ∃ b ∈ W, (x * b * x⁻¹, c) ∈ D) (f : G →ᵇ ℂ)
   (hN : ∀ r, (r, 1) ∈ D → ∀ g, f (r * g) = f g) x : ∫ g, e g * f (x * g) = 0 := by
-  have he := k.2
+  have he := k.integrable
   choose hi hd using fun {k} (hk : Integrable k) (f : G →ᵇ ℂ) x ↦
     And.intro ((IsBoundedMeasurable.of ⟨_, f.norm_coe_le_norm⟩).integrable_mul_comp hk (x * ·)) (by
     grw [L1.norm_of_fun_eq_integral_norm, ← integral_mul_const, norm_integral_le_of_norm_le]
@@ -142,8 +145,8 @@ lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology 
   choose τ hτ b hW hb using hb _ ((by fun_prop :
     ContinuousAt (DomMulAct.mk ·⁻¹ • he.toL1) _) (Metric.ball_mem_nhds _ one_half_pos))
   obtain ⟨ha, n, h0, hn⟩ := by simpa using And.intro (hb 1) (exists_nat_gt (0 ⊔ ∫ g,
-    ‖.pi / ‖τ.1‖.log‖ * ‖e g‖ * ℓ g))
-  let m := ofNormedAddCommGroup (circleMap 0 1 <| H · * ((↑n)⁻¹ * (.pi * ‖τ.1‖.log⁻¹))) (by
+    ‖.pi / ‖τ.val‖.log‖ * ‖e g‖ * ℓ g))
+  let m := ofNormedAddCommGroup (circleMap 0 1 <| H · * ((↑n)⁻¹ * (.pi * ‖τ.val‖.log⁻¹))) (by
     fun_prop) 1 (by simp)
   let translate (r : G) := compContinuousCLM ℂ ℂ (.mulLeft r)
   have translate_apply (r : G) (g : G →ᵇ ℂ) (x : G) : translate r g x = g (r * x) := rfl
@@ -203,10 +206,10 @@ lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology 
         (norm_nonneg _)
   have := by simpa [((by ext; simp [U, S, T, ← integral_const_mul, *, hP _ ha, add_mul, exp_add, m,
     circleMap, mul_left_comm] : SemiconjBy U S (exp ((↑n)⁻¹ * Real.pi * -I) • S)).pow_right
-    n).eq, mul_sub, smul_pow, ← exp_nat_mul, h0.ne', field, mul_two, SameRay.rfl.norm_add] using
+    n).eq, mul_sub, smul_pow, ← exp_natCast_mul, h0.ne', field, mul_two, SameRay.rfl.norm_add] using
     norm_add_le_of_le (norm_mul_le_of_le w (refl ‖S ^ n‖)) (norm_mul_le_of_le le_rfl w)
   let v : p := ⟨T f, ⟨V f, by simp_all [T, kernel]⟩⟩
-  have killed : (S ^ n) v = 0 := this _ v.2
+  have killed : (S ^ n) v = 0 := this _ v.property
   have injective : Function.Injective S := by
     apply Function.Injective.of_ker S
     rintro ⟨f, k, _⟩ h
@@ -223,13 +226,13 @@ lemma integral_idem_mul_eq_zero [IsTopologicalGroup G] [SecondCountableTopology 
       change ‖e t‖ * ‖m (x * t) * f (x * t) - m x * f (x * t)‖ ≤ _
       rw [← sub_mul]
       have m_apply u : m u = circleMap 0 1 (H u *
-          ((↑n)⁻¹ * (.pi * ‖τ.1‖.log⁻¹))) := rfl
+          ((↑n)⁻¹ * (.pi * ‖τ.val‖.log⁻¹))) := rfl
       simp only [m_apply, Complex.norm_mul]
       grw [(lipschitzWith_circleMap 0 1).norm_sub_le, ← hl]
       simp [field, ← sub_mul]
   have eq : S^[n] v = S^[n] 0 := by
     rw [← FunLike.coe_pow_eq_iterate, killed, map_zero]
-  exact congrArg (fun z : p ↦ z.1 x) (Function.Injective.iterate injective n eq)
+  exact congrArg (fun z : p ↦ z.val x) (Function.Injective.iterate injective n eq)
 
 /-- Let T_θ, θ on the circle, be a jointly measurable family of maps preserving an s-finite
 measure μ. If f is integrable and the mean over θ of f(T_θ x) is g(x) for every x, then ∫ f

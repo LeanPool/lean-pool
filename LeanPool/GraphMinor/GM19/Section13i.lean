@@ -48,33 +48,34 @@ theorem isSimplyConnectedSet_of_convex {A : Set E} {X : Set T} (hA : Convex ℝ 
     exact isPathConnected_iff_pathConnectedSpace.mpr hpc'
   obtain ⟨c, hc⟩ := hne
   let c0 : A := ⟨c, hc⟩
-  refine ⟨(e c0).1, (e c0).2, ?_⟩
+  refine ⟨(e c0).val, (e c0).property, ?_⟩
   let lift : C(Circle, A) :=
     ⟨fun x ↦ e.symm ⟨φ x, hφ (mem_range_self x)⟩, e.symm.continuous.comp
       (φ.continuous.subtype_mk _)⟩
-  have hmem : ∀ p : Circle × I, (1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • c ∈ A := fun p ↦
-    hA (lift p.1).2 hc (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+  have hmem : ∀ p : Circle × I, (1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • c ∈ A := fun p ↦
+    hA (lift p.1).property hc (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1
+        (p.2 : ℝ))
   let Ψ : C(Circle × I, T) :=
-    ⟨fun p ↦ (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • c, hmem p⟩).1,
-      continuous_subtype_val.comp (e.continuous.comp
+    ⟨fun p ↦ (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • c, hmem p⟩).val,
+      continuous_subtypeVal.comp (e.continuous.comp
         ((Continuous.add
-          (Continuous.smul (continuous_const.sub (continuous_subtype_val.comp continuous_snd))
-            (continuous_subtype_val.comp (lift.continuous.comp continuous_fst)))
-          (Continuous.smul (continuous_subtype_val.comp continuous_snd)
+          (Continuous.smul (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))
+            (continuous_subtypeVal.comp (lift.continuous.comp continuous_fst)))
+          (Continuous.smul (continuous_subtypeVal.comp continuous_snd)
             continuous_const)).subtype_mk hmem))⟩
-  refine ⟨Ψ, fun p ↦ (e ⟨_, hmem p⟩).2, fun x ↦ ?_, fun x ↦ ?_⟩
-  · have hx : (⟨(1 - ((x, (0 : I)).2 : ℝ)) • (lift (x, (0 : I)).1).1 + ((x,
+  refine ⟨Ψ, fun p ↦ (e ⟨_, hmem p⟩).property, fun x ↦ ?_, fun x ↦ ?_⟩
+  · have hx : (⟨(1 - ((x, (0 : I)).2 : ℝ)) • (lift (x, (0 : I)).1).val + ((x,
       (0 : I)).2 : ℝ) • c, hmem (x, 0)⟩ : A) = lift x := by
       ext
       simp
-    change (e ⟨_, hmem (x, 0)⟩).1 = φ x
+    change (e ⟨_, hmem (x, 0)⟩).val = φ x
     rw [hx]
     exact congrArg Subtype.val (e.apply_symm_apply _)
-  · have hx : (⟨(1 - ((x, (1 : I)).2 : ℝ)) • (lift (x, (1 : I)).1).1 + ((x,
+  · have hx : (⟨(1 - ((x, (1 : I)).2 : ℝ)) • (lift (x, (1 : I)).1).val + ((x,
       (1 : I)).2 : ℝ) • c, hmem (x, 1)⟩ : A) = c0 := by
       ext
       simp [c0]
-    change (e ⟨_, hmem (x, 1)⟩).1 = (e c0).1
+    change (e ⟨_, hmem (x, 1)⟩).val = (e c0).val
     rw [hx]
 
 /-- A line is simply-connected. -/
@@ -87,7 +88,7 @@ theorem _root_.GraphMinor.Surface.IsLineWithEnds.isSimplyConnectedSet {L : Set T
 theorem _root_.GraphMinor.Surface.IsLineWithEnds.exists_path {L : Set T} {a b : T}
   (h : IsLineWithEnds L a b) : ∃ p : Path a b, ∀ t, p t ∈ L := by
   obtain ⟨f, h0, h1⟩ := h
-  exact ⟨⟨⟨fun t ↦ (f t).1, by fun_prop⟩, h0, h1⟩, fun t ↦ (f t).2⟩
+  exact ⟨⟨⟨fun t ↦ (f t).val, by fun_prop⟩, h0, h1⟩, fun t ↦ (f t).property⟩
 
 /-- The closed unit disc less a point of its boundary is convex. -/
 theorem convex_closedUnitDisc_diff {c : EuclideanPlane} (hc : c ∈ UnitCircle) : Convex ℝ
@@ -122,23 +123,25 @@ theorem isSimplyConnectedSet_disc_diff {Δ : Set T} (hΔ : IsClosedDisc Δ) {h :
   (hh : h ∈ discBd Δ) : IsSimplyConnectedSet (Δ \ {h}) := by
   obtain ⟨e⟩ := hΔ
   have hb := disc_boundary Δ e
-  obtain ⟨c, hc, hce⟩ : ∃ c : ClosedUnitDisc, c.1 ∈ UnitCircle ∧ (e c).1 = h := by
+  obtain ⟨c, hc, hce⟩ : ∃ c : ClosedUnitDisc, c.val ∈ UnitCircle ∧ (e c).val = h := by
     rw [hb] at hh
     obtain ⟨c, hc, rfl⟩ := hh
     exact ⟨c, hc, rfl⟩
   have hA := convex_closedUnitDisc_diff hc
-  have hne : (ClosedUnitDisc \ {c.1}).Nonempty := ⟨0, zero_mem_closedUnitDisc, fun h0 ↦ by
-    have : ‖c.1‖ = 1 := by simpa [UnitCircle] using hc
+  have hne : (ClosedUnitDisc \ {c.val}).Nonempty := ⟨0, zero_mem_closedUnitDisc, fun h0 ↦ by
+    have : ‖c.val‖ = 1 := by simpa [UnitCircle] using hc
     rw [← h0] at this
     simp at this⟩
-  let f : (ClosedUnitDisc \ {c.1} : Set EuclideanPlane) ≃ₜ (Δ \ {h} : Set T) :=
-    { toFun := fun a ↦ ⟨(e ⟨a.1, a.2.1⟩).1, (e ⟨a.1, a.2.1⟩).2, fun hm ↦ by
-        have : e ⟨a.1, a.2.1⟩ = e c := Subtype.ext (hm.trans hce.symm)
-        exact a.2.2 (congrArg Subtype.val (e.injective this))⟩
-      invFun := fun x ↦ ⟨(e.symm ⟨x.1, x.2.1⟩).1, (e.symm ⟨x.1, x.2.1⟩).2, fun hm ↦ by
-        have : e.symm ⟨x.1, x.2.1⟩ = c := Subtype.ext hm
-        apply x.2.2
-        have h₂ := congrArg (fun w ↦ (e w).1) this
+  let f : (ClosedUnitDisc \ {c.val} : Set EuclideanPlane) ≃ₜ (Δ \ {h} : Set T) :=
+    { toFun := fun a ↦ ⟨(e ⟨a.val, a.property.1⟩).val, (e ⟨a.val, a.property.1⟩).property,
+        fun hm ↦ by
+        have : e ⟨a.val, a.property.1⟩ = e c := Subtype.ext (hm.trans hce.symm)
+        exact a.property.2 (congrArg Subtype.val (e.injective this))⟩
+      invFun := fun x ↦ ⟨(e.symm ⟨x.val, x.property.1⟩).val,
+          (e.symm ⟨x.val, x.property.1⟩).property, fun hm ↦ by
+        have : e.symm ⟨x.val, x.property.1⟩ = c := Subtype.ext hm
+        apply x.property.2
+        have h₂ := congrArg (fun w ↦ (e w).val) this
         simpa [hce] using h₂⟩
       left_inv := fun a ↦ by simp
       right_inv := fun x ↦ by simp
@@ -154,8 +157,8 @@ variable {T : Type*} [TopologicalSpace T]
 
 /-- Every path along `L` from `a` to `b` is homotopic in `Z` to a path in `Y`. -/
 def PushesInto (Z Y L : Set T) (a b : T) : Prop :=
-  ∀ (ha : a ∈ Z) (hb : b ∈ Z) (p : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩), (∀ t, (p t).1 ∈ L) →
-    ∃ q : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩, (∀ t, (q t).1 ∈ Y) ∧ p.Homotopic q
+  ∀ (ha : a ∈ Z) (hb : b ∈ Z) (p : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩), (∀ t, (p t).val ∈ L) →
+    ∃ q : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩, (∀ t, (q t).val ∈ Y) ∧ p.Homotopic q
 
 variable {Z Y L L₁ L₂ : Set T} {a b c : T}
 
@@ -165,7 +168,7 @@ theorem PushesInto.of_subset (h : L ⊆ Y) : PushesInto Z Y L a b := fun _ _ p h
 
 /-- A path in `Z` staying in `L` from `a` to `b`, as a path of `Z`. -/
 theorem exists_path_in (hL : L ⊆ Z) {p : Path a b} (hp : ∀ t, p t ∈ L) (ha : a ∈ Z) (hb : b ∈ Z) :
-    ∃ p' : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩, ∀ t, (p' t).1 = p t :=
+    ∃ p' : Path (⟨a, ha⟩ : Z) ⟨b, hb⟩, ∀ t, (p' t).val = p t :=
   ⟨pathCod p ha hb fun t ↦ hL (hp t), fun _ ↦ rfl⟩
 
 /-- Joining: if `L₁` from `a` to `c` and `L₂` from `c` to `b` push into `Y`, and `L` is
@@ -199,7 +202,7 @@ theorem PushesInto.trans (h₁ : PushesInto Z Y L₁ a c) (h₂ : PushesInto Z Y
 theorem exists_homeo_of_loop [T2Space T] {F : Set T} (ℓ : C(I, T)) (h01 : ℓ 0 = ℓ 1) (hr : range ℓ
   = F)
     (hinj : ∀ s t, ℓ s = ℓ t → s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0)) :
-    ∃ φ : Circle ≃ₜ F, ∀ t, (φ (arcParam 1 t)).1 = ℓ t := by
+    ∃ φ : Circle ≃ₜ F, ∀ t, (φ (arcParam 1 t)).val = ℓ t := by
   let g : C(Circle, T) := loopLift 1 ℓ h01
   have hmem : ∀ z, g z ∈ F := fun z ↦ by
     obtain ⟨t, rfl⟩ := arcParam_surjective 1 z
@@ -231,13 +234,15 @@ theorem exists_homeo_of_loop [T2Space T] {F : Set T} (ℓ : C(I, T)) (h01 : ℓ 
 
 /-- If a loop in `Z` runs once around the `O`-arc `F` and is null-homotopic in `Z`, then `F` is. -/
 theorem null_oArc_of_loop [T2Space T] {F : Set T} {a : Z} (p : Path a a) (hr : range (fun t ↦
-  (p t).1) = F)
-    (hinj : ∀ s t, (p s).1 = (p t).1 → s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0)) (hn : p.Homotopic
+  (p t).val) = F)
+    (hinj : ∀ s t, (p s).val = (p t).val → s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t =
+        0)) (hn : p.Homotopic
       (Path.refl a)) :
     IsNullHomotopicOArcIn Z F := by
-  let ℓ : C(I, T) := ⟨fun t ↦ (p t).1, by fun_prop⟩
+  let ℓ : C(I, T) := ⟨fun t ↦ (p t).val, by fun_prop⟩
   obtain ⟨φ, hφ⟩ := exists_homeo_of_loop ℓ (by simp [ℓ]) hr hinj
-  refine ⟨φ, a.1, a.2, closedCurvesHomotopicIn_of_path 1 _ _ p (Path.refl a) (fun t ↦ (hφ t).symm)
+  refine ⟨φ, a.val, a.property,
+      closedCurvesHomotopicIn_of_path 1 _ _ p (Path.refl a) (fun t ↦ (hφ t).symm)
     (fun t ↦ by simp) hn⟩
 
 /-- Two injective paths with the same ends, meeting only at the ends: the loop formed by the first

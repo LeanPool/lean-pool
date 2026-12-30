@@ -179,11 +179,11 @@ private theorem probe_finiteExtensionInfinityPlace_X_gt_one
     rw [ratFuncInfinityPlace_span_uniformizer]
     exact Ideal.mem_span_singleton_self pi
   have hpiP : algebraMap (RatFuncInfinityIntegers K)
-      (RatFuncInfinityIntegralClosure K L) pi ∈ P.1 := by
+      (RatFuncInfinityIntegralClosure K L) pi ∈ P.val := by
     have hover : (ratFuncInfinityPlace K).asIdeal = Ideal.comap
         (algebraMap (RatFuncInfinityIntegers K)
-          (RatFuncInfinityIntegralClosure K L)) P.1 := by
-      exact Ideal.over_def P.1 (ratFuncInfinityPlace K).asIdeal
+          (RatFuncInfinityIntegralClosure K L)) P.val := by
+      exact Ideal.over_def P.val (ratFuncInfinityPlace K).asIdeal
     exact Ideal.mem_comap.mp (hover ▸ hpiBase)
   have hpiLt : q.valuation L
       (algebraMap (RatFuncInfinityIntegers K)
@@ -298,7 +298,7 @@ private noncomputable def valuationSubringRingEquivOfComapEq
   toFun x := ⟨e x, by
     change (x : F) ∈ W.comap e.toRingHom
     rw [h]
-    exact x.2⟩
+    exact x.property⟩
   invFun y := ⟨e.symm y, by
     rw [← h]
     change e (e.symm (y : E)) ∈ W
@@ -541,54 +541,54 @@ omit [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
 private theorem probe_finiteExtensionPlaceDegree_inr_eq_finrank_residue
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionPlaceDegree K L (.inr P) =
-      Module.finrank K P.1.ResidueField := by
+      Module.finrank K P.val.ResidueField := by
   let p := (ratFuncInfinityPlace K).asIdeal
-  let : P.1.LiesOver p := by
+  let : P.val.LiesOver p := by
     simpa [p] using Ideal.primesOver.liesOver
       (ratFuncInfinityPlace K).asIdeal P
-  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.1) :=
-    Localization.AtPrime.algebraOfLiesOver p P.1
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.val) :=
+    Localization.AtPrime.algebraOfLiesOver p P.val
   let : CommRing (RatFuncInfinityIntegralClosure K L) :=
     Subalgebra.toCommRing (integralClosure (RatFuncInfinityIntegers K) L)
   let : Algebra (RatFuncInfinityIntegers K)
       (RatFuncInfinityIntegralClosure K L) :=
     SubalgebraClass.toAlgebra (integralClosure (RatFuncInfinityIntegers K) L)
-  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     RingHom.toAlgebra
       ((algebraMap (RatFuncInfinityIntegralClosure K L)
-        (Localization.AtPrime P.1)).comp
+        (Localization.AtPrime P.val)).comp
         (algebraMap (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)))
   let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime p) :=
     Algebra.toSMul
-  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.1) :=
+  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.val) :=
     Algebra.toSMul
-  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     Algebra.toSMul
   let : IsScalarTower (RatFuncInfinityIntegers K) (Localization.AtPrime p)
-      (Localization.AtPrime P.1) :=
+      (Localization.AtPrime P.val) :=
     by
       refine IsScalarTower.of_algebraMap_eq
         (R := RatFuncInfinityIntegers K)
         (S := Localization.AtPrime p)
-        (A := Localization.AtPrime P.1) (fun x => ?_)
+        (A := Localization.AtPrime P.val) (fun x => ?_)
       simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
         Localization.localRingHom_to_map]
-  let : Algebra p.ResidueField P.1.ResidueField :=
+  let : Algebra p.ResidueField P.val.ResidueField :=
     IsLocalRing.ResidueField.instAlgebra
-  let : Module p.ResidueField P.1.ResidueField := Algebra.toModule
-  let : IsScalarTower K p.ResidueField P.1.ResidueField := inferInstance
-  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.1]
+  let : Module p.ResidueField P.val.ResidueField := Algebra.toModule
+  let : IsScalarTower K p.ResidueField P.val.ResidueField := inferInstance
+  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.val]
   have hbase : Module.finrank K p.ResidueField = 1 :=
     by simpa [p] using
       (ratFuncInfinityPlaceResidueEquiv K).toLinearEquiv.finrank_eq
   calc
-    Module.finrank p.ResidueField P.1.ResidueField =
-        1 * Module.finrank p.ResidueField P.1.ResidueField := by simp
+    Module.finrank p.ResidueField P.val.ResidueField =
+        1 * Module.finrank p.ResidueField P.val.ResidueField := by simp
     _ = Module.finrank K p.ResidueField *
-        Module.finrank p.ResidueField P.1.ResidueField := by rw [hbase]
-    _ = Module.finrank K P.1.ResidueField :=
-      Module.finrank_mul_finrank K p.ResidueField P.1.ResidueField
+        Module.finrank p.ResidueField P.val.ResidueField := by rw [hbase]
+    _ = Module.finrank K P.val.ResidueField :=
+      Module.finrank_mul_finrank K p.ResidueField P.val.ResidueField
 
 /-- The place degree is determined by any finite residue field with the same valuation. -/
 private theorem probe_placeDegree_eq_of_valuation_eq [Finite K]
@@ -745,31 +745,31 @@ private theorem positiveDegree_le_of_valuation_transport
   let T₁ := {w : W // w ∈ S₁}
   let centerFinite : T₁ → FiniteExtensionFinitePlace K L :=
     fun w => Classical.choose
-      (hcenter w.1 (Finset.mem_filter.mp w.2).2)
+      (hcenter w.val (Finset.mem_filter.mp w.property).2)
   have hcenterFiniteVal (w : T₁) :
-      (centerFinite w).valuation L = v₁ w.1 := by
+      (centerFinite w).valuation L = v₁ w.val := by
     exact (Classical.choose_spec
-      (hcenter w.1 (Finset.mem_filter.mp w.2).2)).1
+      (hcenter w.val (Finset.mem_filter.mp w.property).2)).1
   have hcenterFiniteDegree (w : T₁) :
       finiteExtensionPlaceDegree K L (.inl (centerFinite w)) =
-        degree₁ w.1 := by
+        degree₁ w.val := by
     exact (Classical.choose_spec
-      (hcenter w.1 (Finset.mem_filter.mp w.2).2)).2.1
+      (hcenter w.val (Finset.mem_filter.mp w.property).2)).2.1
   have hcenterFiniteOrder (w : T₁) :
       finiteExtensionPrincipalDivisor K L y
-          (.inl (centerFinite w)) = D₁ w.1 := by
+          (.inl (centerFinite w)) = D₁ w.val := by
     exact (Classical.choose_spec
-      (hcenter w.1 (Finset.mem_filter.mp w.2).2)).2.2
+      (hcenter w.val (Finset.mem_filter.mp w.property).2)).2.2
   let W₂ := FiniteExtensionPlace K L
   let D₂ : W₂ → ℤ := fun w =>
     finiteExtensionPrincipalDivisor K L y w
   let degree₂ : W₂ → ℕ := fun w =>
     finiteExtensionPlaceDegree K L w
   let center : T₁ → W₂ := fun w => .inl (centerFinite w)
-  have hcenterOrder (w : T₁) : D₂ (center w) = D₁ w.1 := by
+  have hcenterOrder (w : T₁) : D₂ (center w) = D₁ w.val := by
     exact hcenterFiniteOrder w
   have hcenterDegree (w : T₁) :
-      degree₂ (center w) = degree₁ w.1 := by
+      degree₂ (center w) = degree₁ w.val := by
     exact hcenterFiniteDegree w
   have hcenterInj : Function.Injective center := by
     intro a b hab
@@ -792,7 +792,7 @@ private theorem positiveDegree_le_of_valuation_transport
       rw [hcenterOrder, hcenterDegree]
     · intro w
       apply Finset.mem_filter.mpr
-      have hpos : 0 < D₁ w.1 := (Finset.mem_filter.mp w.2).2
+      have hpos : 0 < D₁ w.val := (Finset.mem_filter.mp w.property).2
       constructor
       · apply Finsupp.mem_support_iff.mpr
         change D₂ (center w) ≠ 0

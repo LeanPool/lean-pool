@@ -47,7 +47,7 @@ private theorem exists_adj_of_connected {G : SimpleGraph V} {K : Set V} (hK : (G
     {u v : V} (hu : u ∈ K) (hv : v ∈ K) (huv : u ≠ v) : ∃ x ∈ K, G.Adj u x := by
   obtain ⟨p⟩ := hK.preconnected ⟨u, hu⟩ ⟨v, hv⟩
   have hp : ¬ p.Nil := Walk.not_nil_of_ne (fun h ↦ huv (congrArg Subtype.val h))
-  exact ⟨p.snd.1, p.snd.2, Walk.adj_snd hp⟩
+  exact ⟨p.snd.val, p.snd.property, Walk.adj_snd hp⟩
 
 /-- A maximal connected subset `K` of `S'` through `v` absorbs every connected subset of `S'` that
 it meets. -/

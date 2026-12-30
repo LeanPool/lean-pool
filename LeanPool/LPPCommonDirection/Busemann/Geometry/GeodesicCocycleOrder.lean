@@ -62,6 +62,63 @@ private theorem ray_level_from_root {γ : ℕ → Lattice} {u : Lattice}
     (γ n).1 + (γ n).2 = u.1 + u.2 + (n : ℤ) := by
   simpa only [hstart] using hsteps.level n
 
+private theorem passage_limit_fields_eq_of_coalescing
+    (ω : LPPDifferentiability.Environment) (u v : Lattice) (γ π : ℕ → Lattice)
+    (Cγ Cπ : Lattice → Lattice → ℝ) (hγmono : Monotone γ)
+    (hγescape₁ : Tendsto (fun n : ℕ => (γ n).1) atTop atTop)
+    (hγescape₂ : Tendsto (fun n : ℕ => (γ n).2) atTop atTop)
+    (hγLimit : hasPassageDifferenceLimits ω γ Cγ)
+    (hπLimit : hasPassageDifferenceLimits ω π Cπ) :
+    pathsCoalesce u v γ π → Cγ = Cπ := by
+  rintro ⟨m, n, _hlevel, hcoalescing⟩
+  funext x
+  funext y
+  obtain ⟨Nx, hNx⟩ := ray_entry γ hγescape₁ hγescape₂ x
+  obtain ⟨Ny, hNy⟩ := ray_entry γ hγescape₁ hγescape₂ y
+  let N := max Nx Ny
+  have hxN : x ≤ γ N := le_trans hNx (hγmono (by dsimp only [N]; exact le_max_left _ _))
+  have hyN : y ≤ γ N := le_trans hNy (hγmono (by dsimp only [N]; exact le_max_right _ _))
+  -- Shift the common tail far enough to enter the chosen pair's domain.
+  let j := max N m - m
+  have hj : m + j = max N m := by
+    dsimp only [j]
+    omega
+  have hNj : N ≤ m + j := by
+    rw [hj]
+    exact le_max_left _ _
+  have hxγ : x ≤ γ (m + j) := le_trans hxN (hγmono hNj)
+  have hyγ : y ≤ γ (m + j) := le_trans hyN (hγmono hNj)
+  have hbase : γ (m + j) = π (n + j) := hcoalescing j
+  have hxπ : x ≤ π (n + j) := by
+    rw [← hbase]
+    exact hxγ
+  have hyπ : y ≤ π (n + j) := by
+    rw [← hbase]
+    exact hyγ
+  have htail (k : ℕ) : γ (m + j + k) = π (n + j + k) := by
+    simpa only [Nat.add_assoc] using hcoalescing (j + k)
+  -- The two full passage-difference sequences now agree term by term.
+  let Fγ : ℕ → ℝ := fun k =>
+    lastPassage ω x (((γ (m + j + k)).1 - x.1).toNat,
+      ((γ (m + j + k)).2 - x.2).toNat) -
+    lastPassage ω y (((γ (m + j + k)).1 - y.1).toNat,
+      ((γ (m + j + k)).2 - y.2).toNat)
+  let Fπ : ℕ → ℝ := fun k =>
+    lastPassage ω x (((π (n + j + k)).1 - x.1).toNat,
+      ((π (n + j + k)).2 - x.2).toNat) -
+    lastPassage ω y (((π (n + j + k)).1 - y.1).toNat,
+      ((π (n + j + k)).2 - y.2).toNat)
+  have hseq : Fγ = Fπ := by
+    funext k
+    dsimp only [Fγ, Fπ]
+    rw [htail k]
+  have hγlimit' : Tendsto Fγ atTop (𝓝 (Cγ x y)) :=
+    hγLimit x y (m + j) hxγ hyγ
+  have hπlimit' : Tendsto Fπ atTop (𝓝 (Cπ x y)) :=
+    hπLimit x y (n + j) hxπ hyπ
+  rw [← hseq] at hπlimit'
+  exact tendsto_nhds_unique hγlimit' hπlimit'
+
 /-- Eventual shared-level order of two ordinary coordinate-escaping rays
 orders their supplied real passage-limit fields: horizontal increments reverse
 and vertical increments preserve the order. Aligned coalescence separately
@@ -249,54 +306,7 @@ theorem geodesic_limit_fields_order_and_eq_of_coalescing
       le_of_tendsto_of_tendsto hVγlimit hVπlimit
         (Filter.Eventually.of_forall hVpointwise)
     exact ⟨hHorizontal, hVertical⟩
-  · -- Coalescence alone identifies the whole fields, pair by pair.
-    rintro ⟨m, n, _hlevel, hcoalescing⟩
-    funext x
-    funext y
-    obtain ⟨Nx, hNx⟩ := ray_entry γ hγescape₁ hγescape₂ x
-    obtain ⟨Ny, hNy⟩ := ray_entry γ hγescape₁ hγescape₂ y
-    let N := max Nx Ny
-    have hxN : x ≤ γ N := le_trans hNx (hγmono (by dsimp only [N]; exact le_max_left _ _))
-    have hyN : y ≤ γ N := le_trans hNy (hγmono (by dsimp only [N]; exact le_max_right _ _))
-    -- Shift the common tail far enough to enter the chosen pair's domain.
-    let j := max N m - m
-    have hj : m + j = max N m := by
-      dsimp only [j]
-      omega
-    have hNj : N ≤ m + j := by
-      rw [hj]
-      exact le_max_left _ _
-    have hxγ : x ≤ γ (m + j) := le_trans hxN (hγmono hNj)
-    have hyγ : y ≤ γ (m + j) := le_trans hyN (hγmono hNj)
-    have hbase : γ (m + j) = π (n + j) := hcoalescing j
-    have hxπ : x ≤ π (n + j) := by
-      rw [← hbase]
-      exact hxγ
-    have hyπ : y ≤ π (n + j) := by
-      rw [← hbase]
-      exact hyγ
-    have htail (k : ℕ) : γ (m + j + k) = π (n + j + k) := by
-      simpa only [Nat.add_assoc] using hcoalescing (j + k)
-    -- The two full passage-difference sequences now agree term by term.
-    let Fγ : ℕ → ℝ := fun k =>
-      lastPassage ω x (((γ (m + j + k)).1 - x.1).toNat,
-        ((γ (m + j + k)).2 - x.2).toNat) -
-      lastPassage ω y (((γ (m + j + k)).1 - y.1).toNat,
-        ((γ (m + j + k)).2 - y.2).toNat)
-    let Fπ : ℕ → ℝ := fun k =>
-      lastPassage ω x (((π (n + j + k)).1 - x.1).toNat,
-        ((π (n + j + k)).2 - x.2).toNat) -
-      lastPassage ω y (((π (n + j + k)).1 - y.1).toNat,
-        ((π (n + j + k)).2 - y.2).toNat)
-    have hseq : Fγ = Fπ := by
-      funext k
-      dsimp only [Fγ, Fπ]
-      rw [htail k]
-    have hγlimit' : Tendsto Fγ atTop (𝓝 (Cγ x y)) :=
-      hγLimit x y (m + j) hxγ hyγ
-    have hπlimit' : Tendsto Fπ atTop (𝓝 (Cπ x y)) :=
-      hπLimit x y (n + j) hxπ hyπ
-    rw [← hseq] at hπlimit'
-    exact tendsto_nhds_unique hγlimit' hπlimit'
+  · exact passage_limit_fields_eq_of_coalescing ω u v γ π Cγ Cπ
+      hγmono hγescape₁ hγescape₂ hγLimit hπLimit
 
 end LPP.Busemann

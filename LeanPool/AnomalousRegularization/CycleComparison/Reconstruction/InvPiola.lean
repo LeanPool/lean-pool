@@ -117,7 +117,7 @@ theorem mem_ocQuietTimes_of_two_windows (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ
   have hz : ocPulseStream α q Λ ζ m t = fun _ => 0 := funext fun y => by
     unfold ocPulseStream
     refine (tsum_congr fun k' => ?_).trans tsum_zero
-    rw [ocPulse_eq_zero_of_two_windows hΛ hζ hj hk hjk htj htk k'.2, zero_mul]
+    rw [ocPulse_eq_zero_of_two_windows hΛ hζ hj hk hjk htj htk k'.property, zero_mul]
   intro y
   have hg : spaceGrad (fun _ : Vec 2 => (0 : ℝ)) y = 0 := by
     funext i
@@ -486,7 +486,7 @@ theorem sum_orders_eq_Icc_one {M : Type*} [AddCommMonoid M] (s : Finset ℕ) (D�
 /-- `sum_orders_eq_Icc_one` for a sum over the subtype of a set of orders. -/
 theorem sum_coe_sort_orders {M : Type*} [AddCommMonoid M] (s : Finset ℕ) (Dγ : ℕ) (f : ℕ → M)
     (hsub : Finset.Icc 2 Dγ ⊆ s) (hs : ∀ d ∈ s, 2 ≤ d) (hhi : ∀ d, Dγ < d → f d = 0)
-    (h1 : f 1 = 0) : ∑ d : s, f d.1 = ∑ d ∈ Finset.Icc 1 Dγ, f d := by
+    (h1 : f 1 = 0) : ∑ d : s, f d.val = ∑ d ∈ Finset.Icc 1 Dγ, f d := by
   rw [Finset.sum_coe_sort s f]
   exact sum_orders_eq_Icc_one s Dγ f hsub hs hhi h1
 
@@ -602,41 +602,41 @@ applied to a word array `g` is the weighted sum over `S` of the native arrays of
 theorem edgeCoefficient_apply_sum_pieces (F : ChartedFamily ι h D P Ctx) (ν e E : ℝ)
     (actual : ∀ p, Ctx p) (K : ι → ℕ) {t : ℝ} (S : Finset P)
     (hS : ∀ p, F.weight p t ≠ 0 → p ∈ S) (i i' : ι) (d : admissibleOrders K D i i')
-    (x : Vec 2) (g : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) (a₀ : Fin 2) :
+    (x : Vec 2) (g : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) (a₀ : Fin 2) :
     edgeCoefficient F ν e E actual K i i' d t x g a₀ =
-      ∑ p ∈ S, F.weight p t • ∑ γ : F.Γ i i', ∑ A : DerivativeWord2 (d.1 - 1),
+      ∑ p ∈ S, F.weight p t • ∑ γ : F.Γ i i', ∑ A : DerivativeWord2 (d.val - 1),
         transportedCoeff (chartInvJacobian ⇑((F.piece p).material t).symm)
           (F.identity i i' γ).maxOrder
           (fun d' I => F.dimFlux ν e E p (actual p) i i' γ d' I t
             (((F.piece p).material t).symm x) (e⁻¹ • ((F.piece p).material t).symm x))
-          (d.1 - 1) A x a₀ • (F.identity i i' γ).map (g A) := by
-  let b : P → F.Γ i i' → Fin 2 → DerivativeWord2 (d.1 - 1) → ℝ := fun p γ k A =>
+          (d.val - 1) A x a₀ • (F.identity i i' γ).map (g A) := by
+  let b : P → F.Γ i i' → Fin 2 → DerivativeWord2 (d.val - 1) → ℝ := fun p γ k A =>
     transportedCoeff (chartInvJacobian ⇑((F.piece p).material t).symm)
       (F.identity i i' γ).maxOrder
       (fun d' I => F.dimFlux ν e E p (actual p) i i' γ d' I t
         (((F.piece p).material t).symm x) (e⁻¹ • ((F.piece p).material t).symm x))
-      (d.1 - 1) A x k
-  let L : P → F.Γ i i' → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (d.val - 1) A x k
+  let L : P → F.Γ i i' → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i)) := fun p γ =>
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => h i)).symm.toContinuousLinearMap.comp
-      (ContinuousLinearMap.pi fun k : Fin 2 => ∑ A : DerivativeWord2 (d.1 - 1),
+      (ContinuousLinearMap.pi fun k : Fin 2 => ∑ A : DerivativeWord2 (d.val - 1),
         b p γ k A •
           (F.identity i i' γ).map.comp
-            (PiLp.proj 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') A))
-  let ev : ((PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+            (PiLp.proj 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') A))
+  let ev : ((PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i))) →L[ℝ] h i :=
     (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 => h i) a₀).comp
       (ContinuousLinearMap.apply ℝ (PiLp 2 (fun _ : Fin 2 => h i)) g)
-  have hev : ∀ Λ : (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+  have hev : ∀ Λ : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i)), ev Λ = Λ g a₀ := fun _ => rfl
-  have h1 : ∀ γ : F.Γ i i', constituentPhysical F ν e E actual i i' γ d.1 t x =
+  have h1 : ∀ γ : F.Γ i i', constituentPhysical F ν e E actual i i' γ d.val t x =
       ∑ p ∈ S, F.weight p t • L p γ := fun γ =>
     finsum_eq_sum_of_support_subset _ fun p hp => Finset.mem_coe.mpr
       (hS p fun hw => (Function.mem_support.mp hp) (by
         rw [hw]
         exact ContinuousLinearMap.ext fun z => by simp))
   calc edgeCoefficient F ν e E actual K i i' d t x g a₀
-      = ev (∑ γ : F.Γ i i', constituentPhysical F ν e E actual i i' γ d.1 t x) :=
+      = ev (∑ γ : F.Γ i i', constituentPhysical F ν e E actual i i' γ d.val t x) :=
         (hev (edgeCoefficient F ν e E actual K i i' d t x)).symm
     _ = ∑ γ : F.Γ i i', ∑ p ∈ S, F.weight p t • ev (L p γ) := by
         rw [map_sum]
@@ -689,7 +689,7 @@ theorem list_sum_map_filterMap_elim {α β M : Type*} [AddCommMonoid M] (l : Lis
 /-- Exchange of the sum over the orders `[2, D]` with the sum over the identities. -/
 theorem sum_Icc_subtype_ite_gen {M : Type*} [AddCommMonoid M] {Γ : Type*} [Fintype Γ] (D : ℕ)
     (mo : Γ → ℕ) (hmo : ∀ γ, mo γ ≤ D) (T : Γ → ℕ → M) :
-    ∑ d : Finset.Icc 2 D, ∑ γ : Γ, (if d.1 ≤ mo γ then T γ d.1 else 0) =
+    ∑ d : Finset.Icc 2 D, ∑ γ : Γ, (if d.val ≤ mo γ then T γ d.val else 0) =
       ∑ γ : Γ, ∑ d ∈ Finset.Icc 2 (mo γ), T γ d := by
   rw [Finset.sum_coe_sort (s := Finset.Icc 2 D)
     (f := fun d => ∑ γ : Γ, if d ≤ mo γ then T γ d else 0), Finset.sum_comm]
@@ -734,17 +734,17 @@ constituent `γ₀` at the order `d ≤ D_{γ₀}` is `a♭(cℓ s, lam ρ⁻¹ 
 theorem liftFlux_list (F : ChartedFamily ι h D P Ctx) (p : P) (c : Ctx p) (cℓ lam ρ e s : ℝ)
     (V : Vec 2 → ∀ i, h i) (v u : ι) (d : Finset.Icc 2 D) (y : Vec 2) (k : Fin 2) :
     ((liftEdges cℓ lam (F.fiber p c) v u d).map fun γ =>
-        ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
-          γ.map (e ^ (d.1 - 1) • orderedDerivative α V y u)).sum =
-      ∑ γ₀ : F.Γ v u, if d.1 ≤ (F.identity v u γ₀).maxOrder then
-        ∑ α : DerivativeWord2 (d.1 - 1),
-          (F.flux p c v u γ₀ d.1 α (cℓ * s) (lam • ρ⁻¹ • y) (e⁻¹ • y) k) •
-            (F.identity v u γ₀).map (e ^ (d.1 - 1) • orderedDerivative α V y u)
+        ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
+          γ.map (e ^ (d.val - 1) • orderedDerivative α V y u)).sum =
+      ∑ γ₀ : F.Γ v u, if d.val ≤ (F.identity v u γ₀).maxOrder then
+        ∑ α : DerivativeWord2 (d.val - 1),
+          (F.flux p c v u γ₀ d.val α (cℓ * s) (lam • ρ⁻¹ • y) (e⁻¹ • y) k) •
+            (F.identity v u γ₀).map (e ^ (d.val - 1) • orderedDerivative α V y u)
       else 0 := by
   simp only [liftEdges, ChartedFamily.fiber, List.map_map]
   rw [list_sum_map_filterMap_elim, Finset.sum_map_toList]
   refine Finset.sum_congr rfl fun γ₀ _ => ?_
-  by_cases hd : d.1 ≤ (F.identity v u γ₀).maxOrder
+  by_cases hd : d.val ≤ (F.identity v u γ₀).maxOrder
   · rewrite [dite_eq_left hd, ite_eq_left hd]
     rfl
   · rewrite [dite_eq_right hd, ite_eq_right hd]
@@ -775,11 +775,11 @@ theorem constituent_orders_flux_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν
     (c : Ctx p) (K : ι → ℕ) (hdesc : F.IsDescending K) (t : ℝ) {r : ℕ}
     {U : Vec 2 → ∀ i, h i} (hU : ContDiff ℝ (r : ℕ∞) U) (hrD : D ≤ r + 1) (i i' : ι)
     (γ : F.Γ i i') (x : Vec 2) (a₀ : Fin 2) :
-    ∑ d : admissibleOrders K D i i', ∑ A : DerivativeWord2 (d.1 - 1),
+    ∑ d : admissibleOrders K D i i', ∑ A : DerivativeWord2 (d.val - 1),
         transportedCoeff (chartInvJacobian ⇑((F.piece p).material t).symm)
           (F.identity i i' γ).maxOrder
           (fun d' I => F.dimFlux ν e E p c i i' γ d' I t (((F.piece p).material t).symm x)
-            (e⁻¹ • ((F.piece p).material t).symm x)) (d.1 - 1) A x a₀ •
+            (e⁻¹ • ((F.piece p).material t).symm x)) (d.val - 1) A x a₀ •
           orderedDerivative A (fun y => U y i') x =
       ∑ d ∈ Finset.Icc 1 (F.identity i i' γ).maxOrder, ∑ I : DerivativeWord2 (d - 1),
         ∑ i₀ : Fin 2,
@@ -841,21 +841,21 @@ theorem pieceEdgeFlux_eq_label_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν 
     (c : Ctx p) (K : ι → ℕ) (hdesc : F.IsDescending K) (t : ℝ) {r : ℕ}
     {U : Vec 2 → ∀ i, h i} (hU : ContDiff ℝ (r : ℕ∞) U) (hrD : D ≤ r + 1) (i : ι) (x : Vec 2)
     (a₀ : Fin 2) :
-    ∑ i' : ι, ∑ d : admissibleOrders K D i i', ∑ γ : F.Γ i i', ∑ A : DerivativeWord2 (d.1 - 1),
+    ∑ i' : ι, ∑ d : admissibleOrders K D i i', ∑ γ : F.Γ i i', ∑ A : DerivativeWord2 (d.val - 1),
         transportedCoeff (chartInvJacobian ⇑((F.piece p).material t).symm)
           (F.identity i i' γ).maxOrder
           (fun d' I => F.dimFlux ν e E p c i i' γ d' I t (((F.piece p).material t).symm x)
-            (e⁻¹ • ((F.piece p).material t).symm x)) (d.1 - 1) A x a₀ •
+            (e⁻¹ • ((F.piece p).material t).symm x)) (d.val - 1) A x a₀ •
           (F.identity i i' γ).map (orderedDerivative A (fun y => U y i') x) =
       ∑ i₀ : Fin 2, chartInvJacobian ⇑((F.piece p).material t).symm x a₀ i₀ •
         labelEdgeFlux F ν e E p c t (fun y => U ((F.piece p).material t y)) i
           (((F.piece p).material t).symm x) i₀ := by
   have hγ : ∀ (i' : ι) (γ : F.Γ i i'), ∑ d : admissibleOrders K D i i',
-      ∑ A : DerivativeWord2 (d.1 - 1),
+      ∑ A : DerivativeWord2 (d.val - 1),
         transportedCoeff (chartInvJacobian ⇑((F.piece p).material t).symm)
           (F.identity i i' γ).maxOrder
           (fun d' I => F.dimFlux ν e E p c i i' γ d' I t (((F.piece p).material t).symm x)
-            (e⁻¹ • ((F.piece p).material t).symm x)) (d.1 - 1) A x a₀ •
+            (e⁻¹ • ((F.piece p).material t).symm x)) (d.val - 1) A x a₀ •
           (F.identity i i' γ).map (orderedDerivative A (fun y => U y i') x) =
       ∑ i₀ : Fin 2, chartInvJacobian ⇑((F.piece p).material t).symm x a₀ i₀ •
         (F.identity i i' γ).map
@@ -883,7 +883,7 @@ theorem edgeFlux_eq_sum_pieces_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν 
     (hU : ContDiff ℝ (r : ℕ∞) U) (hrD : D ≤ r + 1) (i : ι) (x : Vec 2) (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i',
         edgeCoefficient F ν e E actual K i i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ p ∈ S, F.weight p t • ∑ i₀ : Fin 2,
         chartInvJacobian ⇑((F.piece p).material t).symm x a₀ i₀ •
@@ -903,7 +903,7 @@ theorem edgeFlux_single_piece_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν e
     (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i',
         edgeCoefficient F ν e E actual K i i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ i₀ : Fin 2, chartInvJacobian ⇑((F.piece p₀).material t).symm x a₀ i₀ •
         labelEdgeFlux F ν e E p₀ (actual p₀) t (fun y => U ((F.piece p₀).material t y)) i
@@ -967,12 +967,12 @@ theorem liftFlux_eq_labelEdgeFlux_of_contDiff (F : ChartedFamily ι h D P Ctx) (
     {V : Vec 2 → ∀ i, h i} (hV : ContDiff ℝ (r : ℕ∞) V) (hrD : D ≤ r + 1) (v : ι) (y : Vec 2)
     (k : Fin 2) :
     ∑ u : ι, ∑ d : Finset.Icc 2 D, ((liftEdges cℓ lam (F.fiber p c) v u d).map fun γ =>
-        ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
-          γ.map (e ^ (d.1 - 1) • orderedDerivative α V y u)).sum =
+        ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
+          γ.map (e ^ (d.val - 1) • orderedDerivative α V y u)).sum =
       (e / ν) • labelEdgeFlux F ν e E p c (cℓ * s) V v y k := by
   have hsum : ∀ u : ι, ∑ d : Finset.Icc 2 D, ((liftEdges cℓ lam (F.fiber p c) v u d).map
-      fun γ => ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
-        γ.map (e ^ (d.1 - 1) • orderedDerivative α V y u)).sum =
+      fun γ => ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α s (ρ⁻¹ • y) (e⁻¹ • y) k) •
+        γ.map (e ^ (d.val - 1) • orderedDerivative α V y u)).sum =
       ∑ γ₀ : F.Γ v u, ∑ d ∈ Finset.Icc 2 (F.identity v u γ₀).maxOrder,
         ∑ α : DerivativeWord2 (d - 1),
           (F.flux p c v u γ₀ d α (cℓ * s) (lam • ρ⁻¹ • y) (e⁻¹ • y) k) •

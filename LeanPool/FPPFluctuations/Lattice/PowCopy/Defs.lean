@@ -26,12 +26,12 @@ open CurvatureVariance
 /-- Ordered competing offer domains with the required Lipschitz price bounds. -/
 @[expose] def PowOrderedOffers (μ : PtNorm 1) (κ : ℝ)
     (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ) : Prop :=
-  (∀ a b : ℤ, |f a - f b| ≤ (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b|) ∧
+  (∀ a b : ℤ, |f a - f b| ≤ (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b|) ∧
   ((∃ i j : ℤ, i < j ∧ I₁ = {i} ∧ I₂ = {j}) ∨
     (∃ i j : ℤ, i ≤ j ∧ I₁ = Finset.Icc i j ∧ I₂ = I₁ ∧
       StrictMonoOn (fun a => g₁ a - g₂ a) (↑I₁ : Set ℤ) ∧
-      (∀ a b : ℤ, |g₁ a - g₁ b| ≤ (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b|) ∧
-      (∀ a b : ℤ, |g₂ a - g₂ b| ≤ (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b|)))
+      (∀ a b : ℤ, |g₁ a - g₁ b| ≤ (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b|) ∧
+      (∀ a b : ℤ, |g₂ a - g₂ b| ≤ (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b|)))
 
 /-- Strip competition with the two entry offers and the shared terminal prices. -/
 @[expose] def powCompetition (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ) :
@@ -44,7 +44,7 @@ open CurvatureVariance
   10 + ∑' e : Edge 1,
     if e ∈ stripEdgeSet 0 n ∧
         ∃ u v : Vertex 1, |u.1 - x.1| ≤ 3 ∧ |u.2 0 - x.2 0| ≤ (m : ℤ) + 3 ∧
-          e.1 = Sym2.mk u v then (ω e : ℝ) else 0
+          e.val = Sym2.mk u v then (ω e : ℝ) else 0
 
 /-- The first offer has strictly smaller arrival cost at `x` after accounting for the lag. -/
 @[expose] def PowStrictFirst (n : ℕ) (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ)
@@ -77,7 +77,7 @@ order. -/
     (u v : Vertex 1) : ℝ≥0∞ :=
   let step := if move then vtx 0 (-(m : ℤ)) else 0
   ∑' e : Edge 1, ∑' d : Edge 1,
-    if e.1 = Sym2.mk u v ∧ d.1 = Sym2.mk (u + step) (v + step) then
+    if e.val = Sym2.mk u v ∧ d.val = Sym2.mk (u + step) (v + step) then
       ENNReal.ofReal ((ξ d : ℝ) - ω e) else 0
 
 /-- The two-offer minimum after translating the first family and the corresponding prices. -/

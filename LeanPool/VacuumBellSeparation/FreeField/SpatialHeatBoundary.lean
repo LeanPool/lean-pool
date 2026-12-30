@@ -64,7 +64,7 @@ theorem spatialHeatMassPrimitive_norm_le (m : ℝ) {t : ℝ} (ht : 0 < t)
 
 theorem spatialHeatMassPrimitive_norm_le_at_zero (m : ℝ) {t d : ℝ}
     (ht : 0 < t) (hd : 0 < d) (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     ‖spatialHeatMassPrimitive m f g t‖ ≤
       t ^ (1 / 2 : ℝ) * ∫ p : EuclideanSpace ℝ (Fin 3),
         (‖p‖ ^ 2 * ‖spatialFourier f p‖) * ‖spatialFourier g p‖ := by
@@ -90,7 +90,7 @@ theorem spatialHeatMassPrimitive_norm_le_at_zero (m : ℝ) {t d : ℝ}
 
 theorem spatialHeatMassPrimitive_tendsto_zero_right (m : ℝ) {d : ℝ} (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     Tendsto (spatialHeatMassPrimitive m f g) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
   have hp : Tendsto (fun t : ℝ => t ^ (1 / 2 : ℝ)) (𝓝[>] 0) (𝓝 0) := by
     simpa only [Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0)] using

@@ -65,7 +65,7 @@ theorem sum_norm_projection_sq_le {ι : Type v} (P : ι → H →L[ℂ] H)
   have hQ : IsStarProjection Q := isStarProjection_sum_of_pairwise P hp horth s
   have hQx : ‖Q x‖ ≤ ‖x‖ := (Q.le_opNorm x).trans
     (by simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right (IsStarProjection.norm_le Q hQ) (norm_nonneg x))
+      mul_le_mul_of_nonneg_right hQ.norm_le (norm_nonneg x))
   calc
     ∑ i ∈ s, ‖P i x‖ ^ 2 = ∑ i ∈ s, RCLike.re ⟪P i x, x⟫_ℂ := by
       apply Finset.sum_congr rfl

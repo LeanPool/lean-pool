@@ -39,7 +39,7 @@ def DescendingCopyLinearEvolutionStatement : Prop :=
   ∀ (ν ρ a b : ℝ) (v : ℝ → Vec 2 → Vec 2), 0 < ν → 0 < ρ → a ≤ b →
     Providers.WeakGen.Comparison.TorusDriftData ν ρ a b v Kmax →
   ∀ A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)),
     (∀ x y d, coefficientSeminorm ρ (K x) a b (A x y d) ≠ ⊤) →
     (∀ x y d, Measurable (fun p : Set.Icc a b × Vec 2 => A x y d p.1 p.2)) →
@@ -76,7 +76,7 @@ variable {κ : Type*} [Fintype κ] {h : κ → Type*}
   [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {K : κ → ℕ} {D : ℕ} {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2}
   {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
 
 /-- Real module on a component's periodic Sobolev space. -/
 local instance DescNativeModule (k : ℕ) (i : κ) :

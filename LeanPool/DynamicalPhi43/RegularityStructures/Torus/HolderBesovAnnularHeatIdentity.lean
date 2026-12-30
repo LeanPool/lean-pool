@@ -41,7 +41,7 @@ theorem torusLPAnnulusGreenKernel_fourierCoeff (M : ℕ) (i : Fin 3) (n : ℕ) (
       ∏ j : Fin 3, torusLPAnnulusFactor M i j ((k j : ℝ) / (2 : ℝ) ^ (n + 2)) := by
   have he : (torusLPAnnulusGreenKernel M i n : Torus3 → ℂ) = fun x =>
       ∏ j : Fin 3, ∑' l : ℤ,
-        torusLPAnnulusFactor M i j ((l : ℝ) / (2 : ℝ) ^ (n + 2)) * fourier l (x j) := by
+        torusLPAnnulusFactor M i j ((l : ℝ) / (2 : ℝ) ^ (n + 2)) * AddCircle.fourier l (x j) := by
     funext x
     exact torusTensorFiniteKernel_apply (torusLPAnnulusFactor M i)
       (fun j _ hu => torusLPAnnulusFactor_eq_zero M i j hu) (n + 2) x
@@ -51,7 +51,7 @@ theorem torusLPAnnulusGreenKernel_fourierCoeff (M : ℕ) (i : Fin 3) (n : ℕ) (
 private theorem heatOp_complex_smul (s : ℝ) (c : ℂ) (g : C(Torus3, ℂ)) :
     PDE.heatOp s (c • g) = c • PDE.heatOp s g := by
   ext x
-  simp only [PDE.heatOp_apply, ContinuousMap.smul_apply]
+  simp only [PDE.heatOp_apply, smul_apply]
   rw [← integral_smul]
   apply integral_congr_ae
   filter_upwards [] with y

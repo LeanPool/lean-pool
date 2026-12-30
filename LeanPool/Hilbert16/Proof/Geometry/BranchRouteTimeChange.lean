@@ -41,6 +41,17 @@ private theorem reciprocal_integral_bounds {a b K : ℝ} {f : ℝ → ℝ} (hab 
   exact ⟨by simpa [intervalIntegral.integral_const, div_eq_mul_inv] using hl,
     by simpa [intervalIntegral.integral_const] using hu⟩
 
+private theorem timeChange_duration_mem {timeMin timeMax T K τ : ℝ}
+    (hmin : 0 < timeMin) (hK : 0 < K) (hT : T ∈ Ioo timeMin timeMax)
+    (hτ : T / K ≤ τ ∧ τ ≤ T) :
+    τ ∈ Ioo (timeMin / (K + 1)) (timeMax + 1) := by
+  have hTpos : 0 < T := hmin.trans hT.1
+  constructor
+  · have hlt : timeMin / (K + 1) < T / K :=
+      (div_lt_div_iff₀ (by linarith : 0 < K + 1) hK).mpr (by nlinarith [hT.1])
+    exact hlt.trans_le hτ.1
+  · linarith [hT.2, hτ.2]
+
 /-- Positive changes of speed preserve both actual hit relations on fixed geometric
 routes, after enlarging their travel windows.
 
@@ -173,14 +184,8 @@ theorem branchRoutePositiveTimeChange
       simpa only [zero_sub, neg_neg] using
         reciprocal_integral_bounds (neg_nonpos.mpr hTpos.le) hK hint
           (fun t ht ↦ ⟨hpos _ (hγD ht.2), hcK _ (hcorr t ht)⟩)
-    have hτ : τ ∈ Ioo B'.timeMin B'.timeMax := by
-      constructor
-      · change B.timeMin / (K + 1) < τ
-        have hlt : B.timeMin / (K + 1) < T / K :=
-          (div_lt_div_iff₀ (by linarith : 0 < K + 1) hK).mpr (by nlinarith [hT.1])
-        exact hlt.trans_le hb.1
-      · change τ < B.timeMax + 1
-        linarith [hT.2]
+    have hτ : τ ∈ Ioo B'.timeMin B'.timeMax :=
+      timeChange_duration_mem B.timeMin_pos hK hT hb
     refine ⟨hs, τ, γ ∘ ψ, hτ, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro t ht
       have hd := R.orbit t ht
@@ -233,14 +238,8 @@ theorem branchRoutePositiveTimeChange
       simpa only [τ, θ, sub_zero] using
         reciprocal_integral_bounds hTpos.le hK hint
           (fun t ht ↦ ⟨hpos _ (hγD ht.1), hcK _ (hcorr t ht)⟩)
-    have hτ : τ ∈ Ioo B'.timeMin B'.timeMax := by
-      constructor
-      · change B.timeMin / (K + 1) < τ
-        have hlt : B.timeMin / (K + 1) < T / K :=
-          (div_lt_div_iff₀ (by linarith : 0 < K + 1) hK).mpr (by nlinarith [hT.1])
-        exact hlt.trans_le hb.1
-      · change τ < B.timeMax + 1
-        linarith [hT.2]
+    have hτ : τ ∈ Ioo B'.timeMin B'.timeMax :=
+      timeChange_duration_mem B.timeMin_pos hK hT hb
     refine ⟨hs, τ, γ ∘ ψ, hτ, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro t ht
       have hd := R.orbit t ht

@@ -56,7 +56,7 @@ theorem isStepPath_stop {V : Type*} {f : ℝ≥0 → V} (hf : IsStepPath f) (T :
 /-- The pair of paths `γ(ω) = (a + X₁, b + X₂)` in `Π_T`. -/
 noncomputable def proxPaths (Ñ : Ω → Measure ((Dir d × Fin 2) × ℝ)) (a b : Fin d → ℤ) (T : ℝ≥0)
     (ω : Ω) : PathsOn d 2 T :=
-  fun s => ![a + drvX Ñ 0 ω s.1, b + drvX Ñ 1 ω s.1]
+  fun s => ![a + drvX Ñ 0 ω s.val, b + drvX Ñ 1 ω s.val]
 
 omit [MeasurableSpace Ω] in
 theorem extT_proxPaths_zero (a b : Fin d → ℤ) (T : ℝ≥0) (ω : Ω) (u : ℝ≥0) :
@@ -90,9 +90,9 @@ theorem measurable_proxPaths (h : IsPoissonPointProcess Ñ (clockIntensity (Dir 
     (a b : Fin d → ℤ) (T : ℝ≥0) : Measurable (proxPaths Ñ a b T) := by
   refine measurable_pi_iff.2 fun s => measurable_pi_iff.2 fun i => measurable_pi_iff.2 fun k => ?_
   fin_cases i
-  · have := (measurable_pi_apply k).comp ((measurable_pi_apply s.1).comp (measurable_drvX h 0))
+  · have := (measurable_pi_apply k).comp ((measurable_pi_apply s.val).comp (measurable_drvX h 0))
     simpa [proxPaths] using this.const_add (a k)
-  · have := (measurable_pi_apply k).comp ((measurable_pi_apply s.1).comp (measurable_drvX h 1))
+  · have := (measurable_pi_apply k).comp ((measurable_pi_apply s.val).comp (measurable_drvX h 1))
     simpa [proxPaths] using this.const_add (b k)
 
 omit [MeasurableSpace Ω] in
@@ -109,7 +109,7 @@ theorem lebSet_proxPaths (a b : Fin d → ℤ) {T L : ℝ≥0} (hL : L ≤ T) (�
     simpa [add_sub_add_left_eq_sub] using hy
   · rintro ⟨hx0, hxT, y, hyL, hy⟩
     have hxT' : x.toNNReal ≤ T := Real.toNNReal_le_iff_le_coe.2 hxT
-    refine ⟨hx0, hxT, y, y.2, hyL, ?_⟩
+    refine ⟨hx0, hxT, y, y.val_nonneg, hyL, ?_⟩
     rw [Real.toNNReal_coe, min_eq_left (hyL.trans hL), min_eq_left hxT']
     simpa [add_sub_add_left_eq_sub] using hy
 

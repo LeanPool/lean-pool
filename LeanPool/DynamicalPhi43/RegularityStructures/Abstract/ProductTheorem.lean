@@ -94,7 +94,7 @@ theorem mul_gammaMap_sub_gammaMap_truncMul_eq {V W : Submodule ℝ (ι → ℝ)}
         if m + n < γ then 0 else
           P.mul (M.gammaMap y x (homogeneousProj 𝒯.deg m (f₁ x)))
             (M.gammaMap y x (homogeneousProj 𝒯.deg n (f₂ x))) :=
-  hreg.mul_map_sub_map_lowerProj_mul hV.graded hW.graded (M.gamma y x).2 hf₁V hf₂W
+  hreg.mul_map_sub_map_lowerProj_mul hV.graded hW.graded (M.gamma y x).property hf₁V hf₂W
 
 end Model
 

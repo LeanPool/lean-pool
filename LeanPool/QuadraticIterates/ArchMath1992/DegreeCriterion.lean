@@ -45,7 +45,7 @@ square roots generate `K_{n+1}` over `K_n`. -/
 noncomputable def rootShift (a : ℤ) (n : ℕ) (β : (fℚ[a, n]).rootSet (AlgebraicClosure ℚ)) :
     ↥(splittingField a n) :=
   ⟨(β : AlgebraicClosure ℚ) - (a : AlgebraicClosure ℚ),
-    sub_mem (IntermediateField.subset_adjoin ℚ _ β.2) (IntermediateField.intCast_mem _ a)⟩
+    sub_mem (IntermediateField.subset_adjoin ℚ _ β.property) (IntermediateField.intCast_mem _ a)⟩
 
 @[simp] lemma coe_rootShift (n : ℕ) (β : (fℚ[a, n]).rootSet (AlgebraicClosure ℚ)) :
     (rootShift a n β : AlgebraicClosure ℚ)
@@ -54,7 +54,7 @@ noncomputable def rootShift (a : ℤ) (n : ℕ) (β : (fℚ[a, n]).rootSet (Alge
 lemma rootShift_ne_zero (ha : ¬IsSquare (-a : ℚ)) {n : ℕ} (hn : 1 ≤ n)
     (β : (fℚ[a, n]).rootSet (AlgebraicClosure ℚ)) : rootShift a n β ≠ 0 := by
   rw [ne_eq, Subtype.ext_iff, coe_rootShift]
-  simpa using sub_intCast_ne_zero_of_mem_rootSet a ha hn β.2
+  simpa using sub_intCast_ne_zero_of_mem_rootSet a ha hn β.property
 
 /-- The relative degree `[K_{n+1} : K_n]` equals `2 ^ (2^n - d)`, where `d` is the `𝔽₂`-dimension
 of the multiquadratic relations among the shifted roots `β - a` of `f_n`. -/
@@ -67,12 +67,12 @@ theorem relfinrank_succ_eq_pow {n : ℕ} (hn : 1 ≤ n) (hirr : Irreducible (f�
   set x : ↥((fℚ[a, n]).rootSet (AlgebraicClosure ℚ)) → AlgebraicClosure ℚ := fun β ↦ g β
   have hx (β) :
       x β ^ 2 = algebraMap (↥(splittingField a n)) (AlgebraicClosure ℚ) (rootShift a n β) :=
-    hg β.1
+    hg β.val
   have hxinj : Function.Injective x := by
     intro β β' h
     have h2 : (β : AlgebraicClosure ℚ) - (a : AlgebraicClosure ℚ)
         = (β' : AlgebraicClosure ℚ) - (a : AlgebraicClosure ℚ) := by
-      rw [← hg β.1, ← hg β'.1]
+      rw [← hg β.val, ← hg β'.val]
       exact congrArg (· ^ 2) h
     exact Subtype.ext (by linear_combination h2)
   have hset : g '' ((fℚ[a, n]).rootSet (AlgebraicClosure ℚ))
@@ -396,7 +396,7 @@ lemma isSquare_algebraMap_cSeq (n : ℕ) (hnsq : ¬IsSquare (-a : ℚ)) (m : ℕ
           = (β : AlgebraicClosure ℚ) - (a : AlgebraicClosure ℚ) := by
     obtain ⟨δ, hδ⟩ := exists_sq_eq_sub a β
     have hroot : δ ∈ (fℚ[a, k + 1]).rootSet (AlgebraicClosure ℚ) :=
-      (mem_rootSet_iteratedPoly_succ a k δ).mpr (by simp [hδ, sub_add_cancel, β.2])
+      (mem_rootSet_iteratedPoly_succ a k δ).mpr (by simp [hδ, sub_add_cancel, β.property])
     exact ⟨⟨δ, hmono (IntermediateField.subset_adjoin ℚ _ hroot)⟩, hδ⟩
   choose w hw using hsqrt
   have hnodup : ((fℚ[a, k]).aroots (AlgebraicClosure ℚ)).Nodup := by
@@ -428,10 +428,10 @@ lemma isSquare_algebraMap_iff_exists_mul_prod {n : ℕ}
   have hroot (i : Fin n) :
       IsSquare (algebraMap ℚ ↥(splittingField a n) (cSeq a ((i : ℕ) + 1) : ℚ)) := by
     rcases Nat.eq_zero_or_pos n with rfl | hnpos
-    · exact absurd i.2 (by simp)
+    · exact absurd i.isLt (by simp)
     · have hnsq : ¬IsSquare (-a : ℚ) := not_isSquare_neg_of_finrank_eq a hnpos hmax
       simpa using isSquare_algebraMap_cSeq a n hnsq ((i : ℕ) + 1) (by lia)
-        (by have := i.2; lia)
+        (by have := i.isLt; lia)
   choose x hx using hroot
   have hx2 (i) : x i ^ 2 = algebraMap ℚ ↥(splittingField a n) (cSeq a ((i : ℕ) + 1) : ℚ) := by
     rw [sq]

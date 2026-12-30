@@ -42,7 +42,7 @@ private theorem extend_height_locallyIntegrable {X : Type*} [MeasurableSpace X]
   let m := t + 1
   have htm : t < m := lt_add_one t
   have hm : 0 < m := lt_trans ht htm
-  have he := MeasurableEmbedding.subtype_coe positiveHeights.isOpen.measurableSet
+  have he := MeasurableEmbedding.subtypeVal positiveHeights.isOpen.measurableSet
   refine ⟨Ioo 0 m, nhdsWithin_le_nhds (isOpen_Ioo.mem_nhds ⟨ht, htm⟩), ?_⟩
   rw [IntegrableOn, ← Radon.J3_map_restrict positiveHeights measurableSet_Ioo (fun _ hx => hx.1)]
   refine he.integrable_map_iff.2 ?_
@@ -105,7 +105,7 @@ theorem lemSlicing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   let Θp := θp (massTest Ω)
   let Θm := θm (massTest Ω)
   let Z := (Subtype.val : positiveHeights → ℝ) '' (Zp ∪ Zm)
-  have he := MeasurableEmbedding.subtype_coe positiveHeights.isOpen.measurableSet
+  have he := MeasurableEmbedding.subtypeVal positiveHeights.isOpen.measurableSet
   have hZnull : volume Z = 0 := by
     change volume ((Subtype.val : positiveHeights → ℝ) '' (Zp ∪ Zm)) = 0
     exact (he.comap_apply volume (Zp ∪ Zm)).symm.trans (measure_union_null hZp hZm)

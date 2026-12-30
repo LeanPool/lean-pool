@@ -38,7 +38,7 @@ public theorem dross_fractional_flow_noHDT_exact (G : SimpleGraph V) [DecidableR
   by_cases hm : G.edgeFinset = ∅
   · exact ⟨fun _ => 0, fun _ => le_refl 0,
       fun e he => absurd (hm ▸ he) (Finset.notMem_empty e)⟩
-  · have hmne : G.edgeFinset.Nonempty := Finset.nonempty_iff_ne_empty.mpr hm
+  · have hmne : G.edgeFinset.Nonempty := Finset.ne_empty_iff_nonempty.mp hm
     have hT : 0 < (G.cliqueFinset 3).card := exists_triangle_of_edge G h hmne
     have hmpos : 0 < (G.edgeFinset.card : ℝ) := by
       have hc := Finset.card_pos.mpr hmne

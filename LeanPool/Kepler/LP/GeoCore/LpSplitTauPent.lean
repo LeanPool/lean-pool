@@ -548,6 +548,102 @@ private theorem diagonal_lower_of_long_face (ctx : LpGeoCtx) {a b c : ℕ}
   rw [(ys_eq_alt ctx.hfan hdart).2.2.2.1, hsigma, dist_comm] at bound
   exact bound
 
+/-- The faces of the first cut of the pentagon other than the face of `(v3, v4)` keep `0 ≤ τ`. -/
+private theorem lpTau_split5_first_cut (st : LpGeoState) (hlpineq : LpIneqs) {v0 v1 v2 v3 v4 : ℕ}
+    (h12 : (v1, v2) ∈ listOfDarts st.ctx.L)
+    (h5 : (findFaceDarts st.ctx.L (v1, v2)).length = 5)
+    (h3_1 : 3 < (findFaceDarts st.ctx.L (v1, v2)).length)
+    (hprev12 : prevEl (findFaceDarts st.ctx.L (v1, v2)) (v1, v2) = (v0, v1))
+    (hd34' : (v3, v4) ∈ listOfDarts (u2splitFacesAt st.ctx.L (v1, v2)))
+    (hprev34' : prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v3, v4)) (v3, v4) = (v2,
+      v3))
+    (hprev23' : prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v2, v3)) (v2, v3) = (v0,
+      v2))
+    (h23_L1 : (v2, v3) ∈ listOfDarts (u2splitFacesAt st.ctx.L (v1, v2)))
+    (hv0 : 2 ≤ ‖st.ctx.h v0‖ ∧ ‖st.ctx.h v0‖ ≤ 2.52)
+    (hv1 : 2 ≤ ‖st.ctx.h v1‖ ∧ ‖st.ctx.h v1‖ ≤ 2.52)
+    (hv2 : 2 ≤ ‖st.ctx.h v2‖ ∧ ‖st.ctx.h v2‖ ≤ 2.52)
+    (hd02_lo : (2.52 : ℝ) ≤ dist (st.ctx.h v0) (st.ctx.h v2))
+    (hd02_hi : dist (st.ctx.h v0) (st.ctx.h v2) ≤ sqrt8)
+    (lo01 : 2 ≤ dist (st.ctx.h v0) (st.ctx.h v1)) (b01 : dist (st.ctx.h v0) (st.ctx.h v1) ≤ 2.52)
+    (lo12 : 2 ≤ dist (st.ctx.h v1) (st.ctx.h v2)) (b12 : dist (st.ctx.h v1) (st.ctx.h v2) ≤ 2.52)
+    {f : Set (V3 × V3)} :
+    let ctx1 := lpCondTrans1 st.ctx h12 h3_1
+    f ∈ (hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).faceSet →
+    f ≠ (hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face (st.ctx.g (v3, v4)) →
+    0 ≤ tauVEFP2 st.ctx.V ctx1.E f := by
+  intro ctx1 hf1 hf1_ne
+  have hsub := st.ctx.hlpfan.2.2.2.1
+  have hσ12 := sigma_eq_of_previous st.ctx h12 hprev12
+  -- Now classify `f ∈ faceSet(ctx1)` via `faces_addDiag` for Cut 1!
+  have hd12_1 : st.ctx.g (v1, v2) ∈ dart1OfFan st.ctx.V st.ctx.E := st.ctx.g_mem_dart1 h12
+  have hd12_fan : st.ctx.g (v1, v2) ∈ dartOfFan st.ctx.V st.ctx.E := Or.inr hd12_1
+  have hadd1 : ctx1.E = splitFanEdge st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2
+    := by
+    change addDiag st.ctx.V st.ctx.E (st.ctx.g (v1, v2)) = _
+    rw [addDiag_of_mem hd12_1]; rfl
+  have h3_fan1 : 3 < ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g (v1,
+    v2))).ncard := by
+    rw [ctx_face_ncard_eq st.ctx h12, h5]; omega
+  have hfaces1 := faces_addDiag st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan ctx1.hfan
+  dsimp only at hfaces1
+  change f ∈ (hypermapOfFanTl st.ctx.V (addDiag st.ctx.V st.ctx.E (st.ctx.g (v1, v2)))
+    ctx1.hfan).faceSet at hf1
+  rw [hfaces1] at hf1
+  have hsplit1 := fan_split_fan_face st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan
+  have hexpl1 := face_split_fan_face_explicit st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan hsplit1.1
+    h3_fan1
+  have hσ12_g : sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2 =
+    st.ctx.h v0 := by
+    rw [st.ctx.hgdec (v1, v2)]; exact hσ12
+  rcases hf1 with rfl | rfl | ⟨hf0, hf0_ne⟩
+  · -- Triangle 1 from Cut 1: `[v0, v1, v2]` at `g (v1, v2)` → `apex_flat`!
+    have hcard : ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face (st.ctx.g (v1, v2))).ncard = 3
+      :=
+      (face_ncard_congr_E' hadd1 ctx1.hfan hsplit1.1 (st.ctx.g (v1, v2))).trans hexpl1.2.2.1
+    have hd12_c1 : st.ctx.g (v1, v2) ∈ dart1OfFan st.ctx.V ctx1.E := by
+      rw [hadd1]; exact dart1_subset_splitFanEdge _ _ hd12_1
+    have htaum := dart3_tauVEF_eq_taum (V := st.ctx.V) (E := ctx1.E) ctx1.hfan ctx1.hlpfan.2.1
+      hsub ⟨mem_dartsTl hd12_c1, hcard⟩
+    change 0 ≤ tauVEFP2 st.ctx.V ctx1.E ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face
+      (st.ctx.g (v1, v2)))
+    rw [htaum]
+    have hσ : sigmaFan 0 st.ctx.V ctx1.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2 = st.ctx.h v0
+      := by
+      rw [hadd1, sigmaFan_split_vw st.ctx.hfan st.ctx.hlpfan.2.1 hd12_1 h3_fan1, hσ12_g]
+    obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt (V := st.ctx.V) (E := ctx1.E) ctx1.hfan hd12_c1
+    rw [e1, e2, e3, e4, e5, e6, hσ, st.ctx.hgdec (v1, v2),
+      dist_comm (st.ctx.h v2) (st.ctx.h v0), dist_comm (st.ctx.h v1) (st.ctx.h v0)]
+    exact taum_nonneg_of_apex_flat hlpineq hv1 hv2 hv0
+      ⟨hd02_lo, hd02_hi⟩ ⟨lo01, b01⟩ ⟨lo12, b12⟩
+  · -- Impossible! `face_E1 (v0, v2) = face_E1 (v3, v4)`, contradicting `hf1_ne`!
+    exfalso; apply hf1_ne
+    have h02_mem : (sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2,
+        (st.ctx.g (v1, v2)).2) ∈ (hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face (st.ctx.g (v3,
+          v4)) := by
+      have hff1 : findFaceDarts ctx1.L (v2, v3) = findFaceDarts ctx1.L (v3, v4) := by
+        have hm := prevEl_mem_of_mem ((Kepler.Text.TameLp.dart_in_face ctx1.L (v3, v4)).mpr hd34')
+        change prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v3, v4)) (v3, v4) ∈ _
+          at hm
+        rw [hprev34'] at hm
+        exact Kepler.Text.TameLp.findFaceDarts_congr_of_mem ctx1.hL.1 hd34' hm
+      have h02_in : (v0, v2) ∈ findFaceDarts ctx1.L (v3, v4) := by
+        rw [← hff1]
+        have hm := prevEl_mem_of_mem ((Kepler.Text.TameLp.dart_in_face ctx1.L (v2, v3)).mpr
+          h23_L1)
+        change prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v2, v3)) (v2, v3) ∈ _
+          at hm
+        rwa [hprev23'] at hm
+      change _ ∈ (hypermapOfFanTl ctx1.V ctx1.E ctx1.hfan).face (ctx1.g (v3, v4))
+      rw [← ctx1.face_image_eq hd34', ctx1.list_face_eq_findFaceDarts hd34']
+      refine ⟨(v0, v2), h02_in, ?_⟩
+      change st.ctx.g (v0, v2) = _
+      rw [hσ12_g, st.ctx.hgdec (v1, v2)]; exact st.ctx.hgdec (v0, v2)
+    exact (Hypermap.face_eq_of_mem _ h02_mem).symm
+  · -- Untouched face from `st.ctx`!
+    rw [hadd1, tau_split_fan_face_eq st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan hf0 hf0_ne]
+    exact st.hlptau f hf0
+
 /-- **Unconditional Double-Cut Pentagon `LpTau` Transport (HOL `lp_tau_split5_two_diags`)**:
 Given a pentagon `[v0, v1, v2, v3, v4]` in `st.ctx.L` with all 5 edges in `ESTD st.ctx.V`,
 if `ye(v0, v2) ≤ √8` and `ye(v2, v4) ≤ √8`, then splitting sequentially at `(v1, v2)`
@@ -715,74 +811,8 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
     have htau_eq := tau_split_fan_face_eq (V := st.ctx.V) (E := ctx1.E) ctx1.hfan ctx1.hlpfan.2.1
       hd34_fan1 hf1 hf1_ne
     rw [hadd2, htau_eq]
-    -- Now classify `f ∈ faceSet(ctx1)` via `faces_addDiag` for Cut 1!
-    have hd12_1 : st.ctx.g (v1, v2) ∈ dart1OfFan st.ctx.V st.ctx.E := st.ctx.g_mem_dart1 h12
-    have hd12_fan : st.ctx.g (v1, v2) ∈ dartOfFan st.ctx.V st.ctx.E := Or.inr hd12_1
-    have hadd1 : ctx1.E = splitFanEdge st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2
-      := by
-      change addDiag st.ctx.V st.ctx.E (st.ctx.g (v1, v2)) = _
-      rw [addDiag_of_mem hd12_1]; rfl
-    have h3_fan1 : 3 < ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g (v1,
-      v2))).ncard := by
-      rw [ctx_face_ncard_eq st.ctx h12, h5]; omega
-    have hfaces1 := faces_addDiag st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan ctx1.hfan
-    dsimp only at hfaces1
-    change f ∈ (hypermapOfFanTl st.ctx.V (addDiag st.ctx.V st.ctx.E (st.ctx.g (v1, v2)))
-      ctx1.hfan).faceSet at hf1
-    rw [hfaces1] at hf1
-    have hsplit1 := fan_split_fan_face st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan
-    have hexpl1 := face_split_fan_face_explicit st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan hsplit1.1
-      h3_fan1
-    have hσ12_g : sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2 =
-      st.ctx.h v0 := by
-      rw [st.ctx.hgdec (v1, v2)]; exact hσ12
-    rcases hf1 with rfl | rfl | ⟨hf0, hf0_ne⟩
-    · -- Triangle 1 from Cut 1: `[v0, v1, v2]` at `g (v1, v2)` → `apex_flat`!
-      have hcard : ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face (st.ctx.g (v1, v2))).ncard = 3
-        :=
-        (face_ncard_congr_E' hadd1 ctx1.hfan hsplit1.1 (st.ctx.g (v1, v2))).trans hexpl1.2.2.1
-      have hd12_c1 : st.ctx.g (v1, v2) ∈ dart1OfFan st.ctx.V ctx1.E := by
-        rw [hadd1]; exact dart1_subset_splitFanEdge _ _ hd12_1
-      have htaum := dart3_tauVEF_eq_taum (V := st.ctx.V) (E := ctx1.E) ctx1.hfan ctx1.hlpfan.2.1
-        hsub ⟨mem_dartsTl hd12_c1, hcard⟩
-      change 0 ≤ tauVEFP2 st.ctx.V ctx1.E ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face
-        (st.ctx.g (v1, v2)))
-      rw [htaum]
-      have hσ : sigmaFan 0 st.ctx.V ctx1.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2 = st.ctx.h v0
-        := by
-        rw [hadd1, sigmaFan_split_vw st.ctx.hfan st.ctx.hlpfan.2.1 hd12_1 h3_fan1, hσ12_g]
-      obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt (V := st.ctx.V) (E := ctx1.E) ctx1.hfan hd12_c1
-      rw [e1, e2, e3, e4, e5, e6, hσ, st.ctx.hgdec (v1, v2),
-        dist_comm (st.ctx.h v2) (st.ctx.h v0), dist_comm (st.ctx.h v1) (st.ctx.h v0)]
-      exact taum_nonneg_of_apex_flat hlpineq hv1 hv2 hv0
-        ⟨hd02_lo, hd02_hi⟩ ⟨lo01, b01⟩ ⟨lo12, b12⟩
-    · -- Impossible! `face_E1 (v0, v2) = face_E1 (v3, v4)`, contradicting `hf1_ne`!
-      exfalso; apply hf1_ne
-      have h02_mem : (sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2,
-          (st.ctx.g (v1, v2)).2) ∈ (hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face (st.ctx.g (v3,
-            v4)) := by
-        have hff1 : findFaceDarts ctx1.L (v2, v3) = findFaceDarts ctx1.L (v3, v4) := by
-          have hm := prevEl_mem_of_mem ((Kepler.Text.TameLp.dart_in_face ctx1.L (v3, v4)).mpr hd34')
-          change prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v3, v4)) (v3, v4) ∈ _
-            at hm
-          rw [hprev34'] at hm
-          exact Kepler.Text.TameLp.findFaceDarts_congr_of_mem ctx1.hL.1 hd34' hm
-        have h02_in : (v0, v2) ∈ findFaceDarts ctx1.L (v3, v4) := by
-          rw [← hff1]
-          have hm := prevEl_mem_of_mem ((Kepler.Text.TameLp.dart_in_face ctx1.L (v2, v3)).mpr
-            h23_L1)
-          change prevEl (findFaceDarts (u2splitFacesAt st.ctx.L (v1, v2)) (v2, v3)) (v2, v3) ∈ _
-            at hm
-          rwa [hprev23'] at hm
-        change _ ∈ (hypermapOfFanTl ctx1.V ctx1.E ctx1.hfan).face (ctx1.g (v3, v4))
-        rw [← ctx1.face_image_eq hd34', ctx1.list_face_eq_findFaceDarts hd34']
-        refine ⟨(v0, v2), h02_in, ?_⟩
-        change st.ctx.g (v0, v2) = _
-        rw [hσ12_g, st.ctx.hgdec (v1, v2)]; exact st.ctx.hgdec (v0, v2)
-      exact (Hypermap.face_eq_of_mem _ h02_mem).symm
-    · -- Untouched face from `st.ctx`!
-      rw [hadd1, tau_split_fan_face_eq st.ctx.hfan st.ctx.hlpfan.2.1 hd12_fan hf0 hf0_ne]
-      exact st.hlptau f hf0
+    exact lpTau_split5_first_cut st hlpineq h12 h5 h3_1 hprev12 hd34' hprev34' hprev23' h23_L1
+      hv0 hv1 hv2 hd02_lo hd02_hi lo01 b01 lo12 b12 hf1 hf1_ne
 
 /-! ## §4 100% Unconditional `TreeOKGeo.splitPentUncond` (closes ALL 50/50 pent splits!) -/
 

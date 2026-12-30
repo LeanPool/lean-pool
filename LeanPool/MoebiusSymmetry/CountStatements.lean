@@ -207,7 +207,7 @@ lemma ncard_le_of_order_le {S : Set ℂˣ} (hS : S.Finite) (hmul : ∀ a ∈ S, 
   let G := toSubgroup S hS hmul hne
   have : Finite G := hS.to_subtype
   obtain ⟨g, hg⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := G)
-  have h1 : orderOf (g : ℂˣ) ≤ N := hN g g.2
+  have h1 : orderOf (g : ℂˣ) ≤ N := hN g g.property
   rw [Subgroup.orderOf_coe, hg] at h1
   rw [← Nat.card_coe_set_eq]
   exact h1

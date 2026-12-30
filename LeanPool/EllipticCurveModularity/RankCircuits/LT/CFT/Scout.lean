@@ -56,7 +56,7 @@ lemma scanner (tc : AllComplex M) :
     apply continuous_of_continuousAt_one
     rw [ContinuousAt,map_one]
     apply tendsto_const_nhds.congr'
-    filter_upwards [(continuous_subtype_val.tendsto (1 : a.den)).eventually
+    filter_upwards [(continuous_subtypeVal.tendsto (1 : a.den)).eventually
       (b.den_open.eventually_mem (b.den.one_mem))] with g hg
     rw [MonoidHom.comp_apply,(r g).mpr hg,map_one]) fin tc
   refine ⟨χ,e,cold χ c (fin.subset s),pr,s.trans sub, ?_⟩

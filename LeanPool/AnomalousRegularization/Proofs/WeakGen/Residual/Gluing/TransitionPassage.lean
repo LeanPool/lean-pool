@@ -98,7 +98,7 @@ theorem weak_gluing_observed_derivative_sum {α q : ℝ} {Λ i : ℕ} (hΛ : 1 �
 the larger observation set but absent at the current time have zero cutoff derivative. -/
 theorem weak_gluing_time_eq_fixed_sum {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (i N H : ℕ) (G : GenStage D ScalarH Dm bw j₀)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (f : WeakField G) (hΛ : 1 ≤ D.Λ) {a b t : ℝ} (ht : t ∈ Set.Icc a b) (x : Vec 2)
     (v : CompIn G.comps) :
     weakResidualGlueTime i N H G Cc f t x v =
@@ -115,33 +115,34 @@ theorem weak_gluing_slot_lift_pulse_regular {N H U : ℕ} {P : WeakPositiveParam
     {π : CompIn G.comps → ℝ} {slot : OddSlot}
     (W : WeakPositiveSlot P i G π slot (D.eps (i - 1))) (hgeo : WeakPositiveGeometry P i G (D.eps
       (i - 1)))
-    {sX sZ : ℕ} (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    {sX sZ : ℕ} (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsLiftSequence (weakPositiveNativeData i G slot (D.eps (i - 1))) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc)
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc)
     {J : ℕ} (hJslow : J ≤ P.slowOrder) (hJfast : J ≤ P.fastOrder)
     (a : WeakField G) {t : ℝ}
-    (ht : (D.cellScaleSq i)⁻¹ * t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1))
+    (ht : (D.cellScaleSq i)⁻¹ * t ∈ Set.Icc (weakSlotLeft D i slot.val)
+      (weakSlotRight D i slot.val))
     (ha : ContDiff ℝ ((N + J : ℕ) : ℕ∞) (a t)) (haper : AVenhance.IsZ2Periodic (a t)) :
     (∀ v, ContDiff ℝ (J : ℕ∞) (fun x => pulsePhysicalLift (D.cellScaleSq i)
       (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1)) N H Cc
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t x v)) ∧
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t x v)) ∧
     AVenhance.IsZ2Periodic (pulsePhysicalLift (D.cellScaleSq i)
       (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1)) N H Cc
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t) := by
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t) := by
   have hΛ : 1 ≤ D.Λ := by have := hgeo.Λ_ge; omega
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hgeo.fast hgeo.band i
   have hid := (weak_positive_support_identification N H U P D Dm j₀ bw i G π slot (D.eps (i - 1)) W
     sX sZ Cc hseq).1
   have heq : pulsePhysicalLift (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
       (D.eps i / D.eps (i - 1)) N H Cc
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t =
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t =
     pulsePhysicalLift (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
       (D.eps i / D.eps (i - 1)) N H W.coeff
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t := by
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t := by
     funext x
     exact pulsePhysicalLift_coeff_congr _ _ _ _ N H Cc W.coeff _ _ a t
       (fun hh hhh n _hn m α X z v u => hid hh hhh n m α _ ht X z v u) x
@@ -151,11 +152,11 @@ theorem weak_gluing_slot_lift_pulse_regular {N H U : ℕ} {P : WeakPositiveParam
       (P.slowOrder + W.cap + 2) (max (P.fastOrder + 1) (P.fastOrder + 2))
       (by omega) W.coeff W.sequence (J := J) (by omega) (by omega) hc.ne'
       (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1))
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a ht
-      ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) t (D.slotAnchor i slot.1)).of_le
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a ht
+      ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) t (D.slotAnchor i slot.val)).of_le
         (by simp))
-      ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) (D.slotAnchor i slot.1) t).of_le
+      ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) (D.slotAnchor i slot.val) t).of_le
         (by simp)) ha
     exact contDiff_pi.mp hd
   · rw [pulsePhysicalLift_freeze_time]
@@ -180,7 +181,7 @@ theorem weak_gluing_time_spatial_regular {N H U : ℕ} {P : WeakPositiveParamete
     {π : CompIn G.comps → ℝ} (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot (D.eps (i
       - 1)))
     (hgeo : WeakPositiveGeometry P i G (D.eps (i - 1))) {sX sZ : ℕ}
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsWeakReadoutLifts i N H sX sZ G Cc)
     {J : ℕ} (hJslow : J ≤ P.slowOrder) (hJfast : J ≤ P.fastOrder)
     (a : WeakField G) (t : ℝ)
@@ -261,28 +262,29 @@ theorem weak_slot_lift_pulse_periodic {N H U : ℕ} {P : WeakPositiveParameters 
     {π : CompIn G.comps → ℝ} {slot : OddSlot}
     (W : WeakPositiveSlot P i G π slot (D.eps (i - 1))) (hgeo : WeakPositiveGeometry P i G (D.eps
       (i - 1)))
-    {sX sZ : ℕ} (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    {sX sZ : ℕ} (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsLiftSequence (weakPositiveNativeData i G slot (D.eps (i - 1))) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc)
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc)
     (a : WeakField G) {t : ℝ}
-    (ht : (D.cellScaleSq i)⁻¹ * t ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1))
+    (ht : (D.cellScaleSq i)⁻¹ * t ∈ Set.Icc (weakSlotLeft D i slot.val)
+      (weakSlotRight D i slot.val))
     (haper : AVenhance.IsZ2Periodic (a t)) :
     AVenhance.IsZ2Periodic (pulsePhysicalLift (D.cellScaleSq i)
       (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1)) N H Cc
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t) := by
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t) := by
   have hΛ : 1 ≤ D.Λ := by have := hgeo.Λ_ge; omega
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hgeo.fast hgeo.band i
   have hid := (weak_positive_support_identification N H U P D Dm j₀ bw i G π slot (D.eps (i - 1)) W
     sX sZ Cc hseq).1
   have heq : pulsePhysicalLift (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
       (D.eps i / D.eps (i - 1)) N H Cc
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t =
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t =
     pulsePhysicalLift (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
       (D.eps i / D.eps (i - 1)) N H W.coeff
-      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t := by
+      (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+      (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t := by
     funext x
     exact pulsePhysicalLift_coeff_congr _ _ _ _ N H Cc W.coeff _ _ a t
       (fun hh hhh n _hn m α X z v u => hid hh hhh n m α _ ht X z v u) x
@@ -308,7 +310,7 @@ theorem weakGluedLift_periodic_of_slotLifts {N H U : ℕ} {P : WeakPositiveParam
     {π : CompIn G.comps → ℝ}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot (D.eps (i - 1)))
     (hgeo : WeakPositiveGeometry P i G (D.eps (i - 1))) {sX sZ : ℕ}
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsWeakReadoutLifts i N H sX sZ G Cc) (t : ℝ)
     (g : CompIn G.comps → Vec 2 → ℝ) (hg : ∀ v, AVenhance.IsZ2Periodic (g v))
     (v : CompIn G.comps) :
@@ -459,7 +461,7 @@ theorem weak_gluing_labelSrc_slice_aemeasurable {D H N K kl L qs qf : ℕ}
   have hf : ∀ t, ContDiff ℝ (J : ℕ∞) (labelSrc N hh ℓ ρ e εc Cc A (θ t)) := fun t =>
     weak_gluing_labelSrc_contDiff hseq hhh hJX hJZ ℓ ρ e εc A hA (by
       rw [hθc t]
-      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).2)
+      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).property)
   -- the slice norm at the clamped time is measurable
   have hM : Measurable fun t => scalInt π' (fun y => rs ^ i • orderedDerivative β
       (labelSrc N hh ℓ ρ e εc Cc A (θ t)) y) :=
@@ -565,13 +567,13 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       D.kap (i - 1) = D.kap i → (∃ M : ℕ, (D.eps i)⁻¹ = (M : ℝ)) →
     ∀ χ χi : ℝ → Vec 2 → Vec 2, (∀ t, IsChart (χ t) (χi t)) →
       (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χ t)) → (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χi t)) →
-      (∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.1,
+      (∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.val,
         JetBound (χ t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1)) ∧
         JetBound (χi t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1))) →
       (∀ σ : Bool, IsQuietOn W.Q.edge (fun t z => Real.sqrt W.Q.η • W.Q.v t z)
-        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.1 σ /
+        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.val σ /
           (D.eps i / Real.sqrt (D.kap i)) ^ 2)
-          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.1 σ /
+          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.val σ /
             (D.eps i / Real.sqrt (D.kap i)) ^ 2))) →
     ∀ a b : ℝ, ∀ σ : Bool, ∀ hh, hh ≤ H → ∀ f : ℝ → Vec 2 → CompIn G.comps → ℝ,
       (∀ t ∈ Set.Icc a b, ContDiff ℝ
@@ -580,7 +582,7 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       ∫⁻ t, scalInt π (fun y => rs ^ j • orderedDerivative w
           (transitionSourceField N hh (D.eps i / Real.sqrt (D.kap i))
             (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1))
-            (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.1 σ)
+            (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.val σ)
             W.coeff (fun t' y' => f t' (χ t' y')) t) y) ^ (1 / 2 : ℝ) ≤
         ENNReal.ofReal (C * (D.eps i / Real.sqrt (D.kap i)) *
           Real.sqrt (1 / ocTau D.α D.q D.Λ i) *
@@ -600,28 +602,28 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
     a b σ hh hhh f hf hfp j hj w
   let τ := ocTau D.α D.q D.Λ i
   let ℓ := D.eps i / Real.sqrt (D.kap i)
-  let g := weakGluingGapLeft τ slot.1 σ
-  let z := weakGluingGapRight τ slot.1 σ
+  let g := weakGluingGapLeft τ slot.val σ
+  let z := weakGluingGapRight τ slot.val σ
   have hτ : 0 < τ := Construction.Stream.ocTau_pos hΛ
-  obtain ⟨hd, hdτ, hδd, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.1 σ
+  obtain ⟨hd, hdτ, hδd, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.val σ
   have hℓ : 0 < ℓ := div_pos W.setting.e_pos (Real.sqrt_pos.mpr W.setting.ν_pos)
   have hcs : D.cellScaleSq i = ℓ ^ 2 := by
     dsimp only [OCData.cellScaleSq, ℓ]
     rw [div_pow, Real.sq_sqrt W.setting.ν_pos.le]
   have hcspos : 0 < D.cellScaleSq i := by rw [hcs]; exact sq_pos_of_pos hℓ
-  have hwindowLeft : ℓ ^ 2 * weakSlotLeft D i slot.1 =
-      (((slot.1 : ℝ) - 61 / 48) * τ) := by
+  have hwindowLeft : ℓ ^ 2 * weakSlotLeft D i slot.val =
+      (((slot.val : ℝ) - 61 / 48) * τ) := by
     rw [← hcs]
     dsimp only [weakSlotLeft]
     rw [mul_div_cancel₀ _ hcspos.ne']
     rfl
-  have hwindowRight : ℓ ^ 2 * weakSlotRight D i slot.1 =
-      (((slot.1 : ℝ) + 61 / 48) * τ) := by
+  have hwindowRight : ℓ ^ 2 * weakSlotRight D i slot.val =
+      (((slot.val : ℝ) + 61 / 48) * τ) := by
     rw [← hcs]
     dsimp only [weakSlotRight]
     rw [mul_div_cancel₀ _ hcspos.ne']
   have hgdz : g + (z - g) = z := by ring
-  have hsupp := weak_gluing_transition_weight_support hΛ i a b slot.1 σ
+  have hsupp := weak_gluing_transition_weight_support hΛ i a b slot.val σ
   have hb := hgate i G π slot W rs hrs hrse heE hplateau he χ χi hchart hχ hχi
     g (z - g) hd (by rw [hwindowLeft]; exact hleft)
     (by rw [hgdz, hwindowRight]; exact hright)
@@ -631,9 +633,9 @@ theorem weak_gluing_cutoff_transition_bound {N H J Lr Acl r : ℕ}
       apply hJ t
       exact ⟨hleft.trans ht.1, ht.2.trans hright⟩)
     (by rw [hgdz]; exact hquiet σ)
-    (trWeight (ocCutoff D.α D.q D.Λ i) τ a b slot.1 σ) (Kcut / τ) (τ / 48)
+    (trWeight (ocCutoff D.α D.q D.Λ i) τ a b slot.val σ) (Kcut / τ) (τ / 48)
     (div_nonneg hτ.le (by norm_num)) hδd
-    (fun t => (abs_trWeight_le _ _ _ _ _ _ t).trans (hcut _ _ _ _ hΛ slot.1 t))
+    (fun t => (abs_trWeight_le _ _ _ _ _ _ t).trans (hcut _ _ _ _ hΛ slot.val t))
     (by rw [hgdz]; exact hsupp.1) (Set.Icc a b) measurableSet_Icc hsupp.2 hh hhh f hf hfp j hj w
   have hJhh : (∑ b ∈ Finset.range (hh + 1), P.S ^ (hh - b) * (CI * P.S ^ b)) ≤ JT :=
     Finset.single_le_sum
@@ -692,16 +694,16 @@ theorem weak_gluing_slot_lift_positive_split {N H U : ℕ}
     {P : WeakPositiveParameters N H U} {D : OCData} {Dm j₀ : ℕ} {bw : ℝ} {i : ℕ}
     {G : GenStage D ScalarH Dm bw j₀} {π : CompIn G.comps → ℝ} {slot : OddSlot}
     (W : WeakPositiveSlot P i G π slot) {sX sZ : ℕ}
-    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsLiftSequence (weakPositiveNativeData i G slot (D.eps (i - 1))) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc)
-    (a : WeakField G) {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i slot.1) (x : Vec 2) :
-    weakSlotLift i N H G (fun _ => Cc) slot.1 a t x - a t x =
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc)
+    (a : WeakField G) {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ i slot.val) (x : Vec 2) :
+    weakSlotLift i N H G (fun _ => Cc) slot.val a t x - a t x =
       ∑ hh ∈ Finset.range (H + 1),
         labelSrc N hh (D.eps i / Real.sqrt (D.kap i)) (D.eps (i - 1)) (D.eps i)
           (D.eps i / D.eps (i - 1)) W.coeff
-          (fun s y => a s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))) t
-          (D.flowOf (i - 1) (D.slotAnchor i slot.1) x t) := by
+          (fun s y => a s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))) t
+          (D.flowOf (i - 1) (D.slotAnchor i slot.val) x t) := by
   have hℓ : 0 < D.eps i / Real.sqrt (D.kap i) :=
     div_pos W.setting.e_pos (Real.sqrt_pos.mpr W.setting.ν_pos)
   have hcs : D.cellScaleSq i = (D.eps i / Real.sqrt (D.kap i)) ^ 2 := by
@@ -709,7 +711,7 @@ theorem weak_gluing_slot_lift_positive_split {N H U : ℕ}
     rw [div_pow, Real.sq_sqrt W.setting.ν_pos.le]
   have hc : 0 < D.cellScaleSq i := hcs.symm ▸ sq_pos_of_pos hℓ
   have htcell : (D.cellScaleSq i)⁻¹ * t ∈
-      Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) := by
+      Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) := by
     rw [inv_mul_eq_div]
     exact ⟨(div_le_div_iff_of_pos_right hc).mpr ht.1,
       (div_le_div_iff_of_pos_right hc).mpr ht.2⟩
@@ -717,13 +719,13 @@ theorem weak_gluing_slot_lift_positive_split {N H U : ℕ}
     (D.eps (i - 1)) W sX sZ Cc hseq).1
   have heq := pulsePhysicalLift_coeff_congr (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
     (D.eps i / D.eps (i - 1)) N H Cc W.coeff
-    (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
-    (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y s) a t
+    (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
+    (fun s y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y s) a t
     (fun hh hhh n _hn m α X z v u => hid hh hhh n m α _ htcell X z v u) x
   change pulsePhysicalLift _ _ _ _ N H Cc _ _ a t x - a t x = _
   rw [heq, hcs]
   rw [pulsePhysicalLift_split W.sequence hℓ.ne' W.setting.ρ_pos.ne' _ _ _ _
-    (fun s y => weak_chart_inverse D (i - 1) s (D.slotAnchor i slot.1) y) a
+    (fun s y => weak_chart_inverse D (i - 1) s (D.slotAnchor i slot.val) y) a
     (by rwa [← hcs]) x]
   exact add_sub_cancel_left _ _
 
@@ -733,7 +735,7 @@ theorem weak_gluing_time_transition_decomposition {N H U : ℕ}
     {P : WeakPositiveParameters N H U} {D : OCData} {Dm j₀ : ℕ} {bw : ℝ} {i : ℕ}
     {G : GenStage D ScalarH Dm bw j₀} {π : CompIn G.comps → ℝ}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot) {sX sZ : ℕ}
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : IsWeakReadoutLifts i N H sX sZ G Cc)
     (hΛ : 1 ≤ D.Λ) (a b : ℝ) (f : WeakField G) {t : ℝ} (ht : t ∈ Set.Icc a b) (x : Vec 2) :
     weakResidualGlueTime i N H G Cc f t x =
@@ -784,33 +786,33 @@ theorem weak_gluing_slot_lift_label_regular {N H U r : ℕ}
     (hrX : r ≤ P.slowOrder) (hrZ : r ≤ P.fastOrder)
     (f : WeakField G) (hf : ∀ t, ContDiff ℝ ((N + r : ℕ) : ℕ∞) (f t))
     (hfp : ∀ t, IsZ2Periodic (f t)) {hh : ℕ} (hhh : hh ≤ H) {t : ℝ}
-    (ht : t ∈ ocPulseWindow D.α D.q D.Λ i slot.1) :
+    (ht : t ∈ ocPulseWindow D.α D.q D.Λ i slot.val) :
     ContDiff ℝ (r : ℕ∞)
       (labelSrc N hh (D.eps i / Real.sqrt (D.kap i)) (D.eps (i - 1)) (D.eps i)
         (D.eps i / D.eps (i - 1)) W.coeff
-        (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))) t) ∧
+        (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))) t) ∧
     IsZ2Periodic
       (labelSrc N hh (D.eps i / Real.sqrt (D.kap i)) (D.eps (i - 1)) (D.eps i)
         (D.eps i / D.eps (i - 1)) W.coeff
-        (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))) t) := by
+        (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))) t) := by
   have hΛ : 1 ≤ D.Λ := by have := hgeo.Λ_ge; omega
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hgeo.fast hgeo.band i
   have hcs : D.cellScaleSq i = (D.eps i / Real.sqrt (D.kap i)) ^ 2 := by
     dsimp only [OCData.cellScaleSq]
     rw [div_pow, Real.sq_sqrt W.setting.ν_pos.le]
   have htcell : ((D.eps i / Real.sqrt (D.kap i)) ^ 2)⁻¹ * t ∈
-      Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) := by
+      Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) := by
     rw [← hcs, inv_mul_eq_div]
     exact ⟨(div_le_div_iff_of_pos_right hc).mpr ht.1,
       (div_le_div_iff_of_pos_right hc).mpr ht.2⟩
-  let g : WeakField G := fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
+  let g : WeakField G := fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
   have hg : ∀ s, ContDiff ℝ ((N + r : ℕ) : ℕ∞) (g s) := fun s =>
     (hf s).comp ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) s
-      (D.slotAnchor i slot.1)).of_le (by simp))
+      (D.slotAnchor i slot.val)).of_le (by simp))
   have hgp : ∀ s, IsZ2Periodic (g s) := by
     intro s p y
     dsimp only [g]
-    rw [native_flow_latticeShift D (i - 1) s (D.slotAnchor i slot.1) p y, hfp s p]
+    rw [native_flow_latticeShift D (i - 1) s (D.slotAnchor i slot.val) p y, hfp s p]
   constructor
   · exact weak_gluing_labelSrc_contDiff W.sequence hhh (by omega) (by omega) _ _ _ _ g hg htcell
   · obtain ⟨K, hK⟩ := TorusCompatible.ocEpsilon_inv_natCast D.q D.Λ i
@@ -834,36 +836,36 @@ theorem weak_gluing_slot_lift_label_slice_aemeasurable {N H U r : ℕ}
     AEMeasurable (fun t => scalInt π (fun y => rs ^ j • orderedDerivative w
       (transitionSourceField N hh (D.eps i / Real.sqrt (D.kap i))
         (D.eps (i - 1)) (D.eps i) (D.eps i / D.eps (i - 1))
-        (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.1 σ)
-        W.coeff (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))) t) y) ^
+        (trWeight (ocCutoff D.α D.q D.Λ i) (ocTau D.α D.q D.Λ i) a b slot.val σ)
+        W.coeff (fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))) t) y) ^
           (1 / 2 : ℝ)) volume := by
   let ℓ := D.eps i / Real.sqrt (D.kap i)
-  let l := ℓ ^ 2 * weakSlotLeft D i slot.1
-  let u := ℓ ^ 2 * weakSlotRight D i slot.1
-  let g : WeakField G := fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.1))
+  let l := ℓ ^ 2 * weakSlotLeft D i slot.val
+  let u := ℓ ^ 2 * weakSlotRight D i slot.val
+  let g : WeakField G := fun s y => f s (D.flowOf (i - 1) s y (D.slotAnchor i slot.val))
   have hℓ : 0 < ℓ := div_pos W.setting.e_pos (Real.sqrt_pos.mpr W.setting.ν_pos)
   have hc : ℓ ^ 2 ≠ 0 := pow_ne_zero 2 hℓ.ne'
   have hcs : D.cellScaleSq i = ℓ ^ 2 := by
     dsimp only [OCData.cellScaleSq, ℓ]
     rw [div_pow, Real.sq_sqrt W.setting.ν_pos.le]
-  have hl : l / ℓ ^ 2 = weakSlotLeft D i slot.1 := mul_div_cancel_left₀ _ hc
-  have hu : u / ℓ ^ 2 = weakSlotRight D i slot.1 := mul_div_cancel_left₀ _ hc
+  have hl : l / ℓ ^ 2 = weakSlotLeft D i slot.val := mul_div_cancel_left₀ _ hc
+  have hu : u / ℓ ^ 2 = weakSlotRight D i slot.val := mul_div_cancel_left₀ _ hc
   have hset := W.setting
   rw [← hl, ← hu] at hset
   have hseq := W.sequence
   rw [← hl, ← hu] at hseq
   have hg : ∀ s, ContDiff ℝ ((N + r : ℕ) : ℕ∞) (g s) := fun s =>
     (hf s).comp ((CycleReference.streamFlow_spatial_smooth (D.hΦ (i - 1)) s
-      (D.slotAnchor i slot.1)).of_le (by simp))
+      (D.slotAnchor i slot.val)).of_le (by simp))
   have hflow : ContDiff ℝ (⊤ : ℕ∞) (fun z : ℝ × Vec 2 =>
-      D.flowOf (i - 1) z.1 z.2 (D.slotAnchor i slot.1)) :=
+      D.flowOf (i - 1) z.1 z.2 (D.slotAnchor i slot.val)) :=
     (CycleReference.streamFlow_joint_smooth (D.hΦ (i - 1))).comp
       (contDiff_fst.prodMk (contDiff_snd.prodMk contDiff_const))
   have hgm : Measurable (Function.uncurry g) :=
     hfm.comp (measurable_fst.prodMk hflow.continuous.measurable)
   have hclamp : Continuous (fun s => ℓ ^ 2 *
       (Set.projIcc (l / ℓ ^ 2) (u / ℓ ^ 2) hset.window s : ℝ)) :=
-    continuous_const.mul (continuous_subtype_val.comp continuous_projIcc)
+    continuous_const.mul (continuous_subtypeVal.comp continuous_projIcc)
   have hm := weak_gluing_labelSrc_slice_aemeasurable hset hseq (by omega) hhh
     (show r ≤ P.slowOrder + W.cap + 2 by omega) (show r ≤ max (P.fastOrder + 1) (P.fastOrder + 2)
       by omega)
@@ -900,20 +902,20 @@ theorem weak_gluing_time_transition_sum {N H J Lr Acl r : ℕ}
       {G : GenStage D ScalarH Dm bw j₀} {π : CompIn G.comps → ℝ}
       (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot)
       (_hgeo : WeakPositiveGeometry P i G) {sX sZ : ℕ}
-      (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+      (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
       (_hseq : IsWeakReadoutLifts i N H sX sZ G Cc) (rs : ℝ),
       0 < rs → rs ≤ D.eps i → D.eps i ≤ D.eps (i - 1) →
       D.kap (i - 1) = D.kap i →
-      (∀ slot : OddSlot, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.1,
-        JetBound (fun y => D.flowOf (i - 1) t y (D.slotAnchor i slot.1))
+      (∀ slot : OddSlot, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.val,
+        JetBound (fun y => D.flowOf (i - 1) t y (D.slotAnchor i slot.val))
           (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1)) ∧
-        JetBound (fun y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y t)
+        JetBound (fun y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y t)
           (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1))) →
       (∀ slot : OddSlot, ∀ σ : Bool, IsQuietOn (slotLifts slot).Q.edge
         (fun t z => Real.sqrt (slotLifts slot).Q.η • (slotLifts slot).Q.v t z)
-        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.1 σ /
+        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.val σ /
           (D.eps i / Real.sqrt (D.kap i)) ^ 2)
-          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.1 σ /
+          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.val σ /
             (D.eps i / Real.sqrt (D.kap i)) ^ 2))) →
     ∀ a b : ℝ, ∀ f : WeakField G,
       (∀ t, ContDiff ℝ ((4 * (N + P.capMax) + 2 * Acl + 16 + r + 1 : ℕ) : ℕ∞) (f t)) →
@@ -927,7 +929,8 @@ theorem weak_gluing_time_transition_sum {N H J Lr Acl r : ℕ}
           (ENNReal.ofReal (C * (D.eps i / Real.sqrt (D.kap i)) *
             Real.sqrt (1 / ocTau D.α D.q D.Λ i) *
             Real.exp (-(c * ocTau D.α D.q D.Λ i / (D.eps i / Real.sqrt (D.kap i)) ^ 2))) *
-            classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.1.root) (D.eps (i - 1))
+            classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.val.root) (D.eps
+              (i - 1))
               (D.kap (i - 1)) π (Set.Icc a b)
               (4 * (N + P.capMax) + 2 * Acl + 16 + r) f) := by
   obtain ⟨C, c, hC, hc, hb⟩ := weak_gluing_cutoff_transition_bound P hP hL hAcl Dχ
@@ -960,7 +963,7 @@ theorem weak_gluing_time_transition_sum {N H J Lr Acl r : ℕ}
   let X := ENNReal.ofReal (C * (D.eps i / Real.sqrt (D.kap i)) *
       Real.sqrt (1 / ocTau D.α D.q D.Λ i) *
       Real.exp (-(c * ocTau D.α D.q D.Λ i / (D.eps i / Real.sqrt (D.kap i)) ^ 2))) *
-      classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.1.root) (D.eps (i - 1))
+      classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.val.root) (D.eps (i - 1))
         (D.kap (i - 1)) π (Set.Icc a b)
         (4 * (N + P.capMax) + 2 * Acl + 16 + r) f
   have hsum := weak_gluing_transition_sum_bound S H r hDχ hrs (hrse.trans heE) π
@@ -1088,7 +1091,7 @@ theorem weak_gluing_classical_cost_le_aggregate {D : OCData} {Dm j₀ : ℕ} {bw
 original start times are unchanged. -/
 theorem weak_gluing_time_input_congr {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (i N H : ℕ) (G : GenStage D ScalarH Dm bw j₀)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     {f g : WeakField G} {t : ℝ} (hc : D.cellScaleSq i ≠ 0) (he : f t = g t) :
     weakResidualGlueTime i N H G Cc f t = weakResidualGlueTime i N H G Cc g t := by
   classical
@@ -1098,7 +1101,7 @@ theorem weak_gluing_time_input_congr {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
   apply Finset.sum_congr rfl
   intro k _
   have hL := congrFun (pulsePhysicalLift_congr_time (D.cellScaleSq i) (D.eps (i - 1))
-    (h := fun v : CompIn G.comps => ScalarH v.1.root)
+    (h := fun v : CompIn G.comps => ScalarH v.val.root)
     (D.eps i) (D.eps i / D.eps (i - 1)) N H (Cc k)
     (fun s y => D.flowOf (i - 1) s y (D.slotAnchor i k))
     (fun s y => D.flowOf (i - 1) (D.slotAnchor i k) y s) hc he x) v
@@ -1130,20 +1133,20 @@ theorem weak_gluing_time_classical_bound {N H J Lr Acl r : ℕ}
       {G : GenStage D ScalarH Dm bw j₀} {π : CompIn G.comps → ℝ}
       (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot)
       (_hgeo : WeakPositiveGeometry P i G) {sX sZ : ℕ}
-      (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+      (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
       (_hseq : IsWeakReadoutLifts i N H sX sZ G Cc) (rs : ℝ),
       0 < rs → rs ≤ D.eps i → D.eps i ≤ D.eps (i - 1) →
       D.kap (i - 1) = D.kap i →
-      (∀ slot : OddSlot, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.1,
-        JetBound (fun y => D.flowOf (i - 1) t y (D.slotAnchor i slot.1))
+      (∀ slot : OddSlot, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i slot.val,
+        JetBound (fun y => D.flowOf (i - 1) t y (D.slotAnchor i slot.val))
           (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1)) ∧
-        JetBound (fun y => D.flowOf (i - 1) (D.slotAnchor i slot.1) y t)
+        JetBound (fun y => D.flowOf (i - 1) (D.slotAnchor i slot.val) y t)
           (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1))) →
       (∀ slot : OddSlot, ∀ σ : Bool, IsQuietOn (slotLifts slot).Q.edge
         (fun t z => Real.sqrt (slotLifts slot).Q.η • (slotLifts slot).Q.v t z)
-        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.1 σ /
+        (Set.Icc (weakGluingGapLeft (ocTau D.α D.q D.Λ i) slot.val σ /
           (D.eps i / Real.sqrt (D.kap i)) ^ 2)
-          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.1 σ /
+          (weakGluingGapRight (ocTau D.α D.q D.Λ i) slot.val σ /
             (D.eps i / Real.sqrt (D.kap i)) ^ 2))) →
     ∀ a b : ℝ, ∀ f : WeakField G,
       (∀ t ∈ Set.Icc a b, ContDiff ℝ
@@ -1158,7 +1161,8 @@ theorem weak_gluing_time_classical_bound {N H J Lr Acl r : ℕ}
           (ENNReal.ofReal (C * (D.eps i / Real.sqrt (D.kap i)) *
             Real.sqrt (1 / ocTau D.α D.q D.Λ i) *
             Real.exp (-(c * ocTau D.α D.q D.Λ i / (D.eps i / Real.sqrt (D.kap i)) ^ 2))) *
-            classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.1.root) (D.eps (i - 1))
+            classicalStrongEnergy (h := fun v : CompIn G.comps => ScalarH v.val.root) (D.eps
+              (i - 1))
               (D.kap (i - 1)) π (Set.Icc a b)
               (4 * (N + P.capMax) + 2 * Acl + 16 + r) f) := by
   obtain ⟨C, c, hC, hc, hb⟩ := weak_gluing_time_transition_sum P hP hL hAcl Dχ hDχ
@@ -1205,7 +1209,7 @@ theorem weak_gluing_time_classical_bound {N H J Lr Acl r : ℕ}
     setLIntegral_congr_fun measurableSet_Icc fun t ht => by rw [hsource t ht]
   rw [heq] at hbound
   have heqE := weakGluingStrongEnergy_congr_on
-    (h := fun v : CompIn G.comps => ScalarH v.1.root)
+    (h := fun v : CompIn G.comps => ScalarH v.val.root)
     (D.eps (i - 1)) (D.kap (i - 1)) π (Set.Icc a b) measurableSet_Icc
     (4 * (N + P.capMax) + 2 * Acl + 16 + r) f₀ f
     (fun t ht => by simp only [f₀, ht, ite_true])

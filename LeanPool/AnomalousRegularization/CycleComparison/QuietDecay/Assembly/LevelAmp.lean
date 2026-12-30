@@ -328,13 +328,13 @@ omit [Fintype ι] in
 theorem edgeSum_le_envB (edge : ConstituentEdges D h) {I : Set ℝ} {σ : ℝ} (hσ : σ ∈ I) (X : Vec 2)
     (v w : ι) (r : ℕ) :
     ∑ d : Finset.Icc 2 D, ((edge v w d).map fun γ => ‖γ.map‖ₑ *
-      ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (r + 1),
+      ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (r + 1),
         ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α σ Y 0) X‖ₑ).sum ≤ envB edge I r v w := by
   unfold envB
   rw [Finset.sum_comm]
   refine Finset.sum_le_sum fun d _ => ?_
-  have hl : ∀ L : List (Constituent d.1 (h w) (h v)),
-      (L.map fun γ => ‖γ.map‖ₑ * ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (r + 1),
+  have hl : ∀ L : List (Constituent d.val (h w) (h v)),
+      (L.map fun γ => ‖γ.map‖ₑ * ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (r + 1),
         ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α σ Y 0) X‖ₑ).sum ≤
       ∑ i ∈ Finset.range (r + 1), (L.map fun γ =>
         ENNReal.ofReal ‖γ.map‖ * ∑ α, jetSup I i 0 (γ.coeff α)).sum := by
@@ -345,13 +345,14 @@ theorem edgeSum_le_envB (edge : ConstituentEdges D h) {I : Set ℝ} {σ : ℝ} (
         simp only [List.map_cons, List.sum_cons, Finset.sum_add_distrib]
         refine add_le_add ?_ ih
         rw [← ofReal_norm]
-        calc ENNReal.ofReal ‖γ.map‖ * ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (r + 1),
+        calc ENNReal.ofReal ‖γ.map‖ * ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (r + 1),
               ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α σ Y 0) X‖ₑ
-            = ∑ i ∈ Finset.range (r + 1), ∑ α : DerivativeWord2 (d.1 - 1), ENNReal.ofReal ‖γ.map‖ *
+            = ∑ i ∈ Finset.range (r + 1), ∑ α : DerivativeWord2 (d.val - 1),
+              ENNReal.ofReal ‖γ.map‖ *
               ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α σ Y 0) X‖ₑ := by
               rw [Finset.mul_sum]; simp_rw [Finset.mul_sum]; exact Finset.sum_comm
           _ ≤ ∑ i ∈ Finset.range (r + 1), ENNReal.ofReal ‖γ.map‖ *
-              ∑ α : DerivativeWord2 (d.1 - 1), jetSup I i 0 (γ.coeff α) := by
+              ∑ α : DerivativeWord2 (d.val - 1), jetSup I i 0 (γ.coeff α) := by
               refine Finset.sum_le_sum fun i _ => ?_
               rw [Finset.mul_sum]
               exact Finset.sum_le_sum fun α _ => mul_le_mul_of_nonneg_left
@@ -509,7 +510,7 @@ def decayF (s τ : ℝ) : ℝ≥0∞ := ENNReal.ofReal (Real.exp (-(Real.pi ^ 2 
 
 theorem decayF_sq (s τ : ℝ) :
     decayF s τ ^ 2 = ENNReal.ofReal (Real.exp (-(Real.pi ^ 2 / 2 * (τ - s)))) := by
-  rw [decayF, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
+  rw [decayF, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul]
   congr 2
   push_cast
   ring
@@ -638,8 +639,9 @@ theorem blkJ_mono (Cc : ℕ → ℕ → LiftCoeff ι h) (p n' : ℕ) (σ : ℝ) 
   unfold blkJ
   refine iSup_le fun m => iSup_le fun α => iSup_le fun l => iSup_le fun mm => iSup_le fun X =>
     iSup_le fun η => ?_
-  exact vecJ_le_blkJ Cc p n' σ w u' S' F' (Nat.lt_succ_iff.1 m.2) α l.1 mm.1 (l.2.trans hS)
-    (mm.2.trans hF) X η.1 η.2
+  exact vecJ_le_blkJ Cc p n' σ w u' S' F' (Nat.lt_succ_iff.1 m.isLt) α l.val mm.val
+    (l.property.trans hS)
+    (mm.property.trans hF) X η.val η.property
 
 /-- The growth factor `e^{(π²/4)(τ-s)}`. -/
 def growF (s τ : ℝ) : ℝ≥0∞ := ENNReal.ofReal (Real.exp (Real.pi ^ 2 / 4 * (τ - s)))
@@ -739,13 +741,13 @@ theorem mixInit_blockF_le {Cc : ℕ → ℕ → LiftCoeff ι h} {hh n m : ℕ} (
   refine iSup_le fun l => iSup_le fun X => ?_
   have hfx : IsBoxSmooth sX sZ (fun X z => Cc hh n m α s X z v u x) :=
     hbox.clm_comp (ContinuousLinearMap.apply ℝ (h v) x)
-  rw [lintegral_sq_eq_vecJ_sq hfx l.1 m' (by have := l.2; omega) hm' X]
+  rw [lintegral_sq_eq_vecJ_sq hfx l.val m' (by have := l.property; omega) hm' X]
   have h1 := vecJ_apply_le_mixedCellL2Jet (f := fun t X z => Cc hh n m α t X z v u)
-    (I := {s}) (τ := s) rfl hbox l.1 m' (by have := l.2; omega) hm' X x hx
+    (I := {s}) (τ := s) rfl hbox l.val m' (by have := l.property; omega) hm' X x hx
   refine pow_le_pow_left₀ zero_le (h1.trans ?_) 2
   exact Finset.single_le_sum (f := fun p => mixedCellL2Jet {s} p m'.length
     (fun t X z => Cc hh n m α t X z v u)) (fun _ _ => zero_le) (Finset.mem_range.2 (by
-      have := l.2; omega))
+      have := l.property; omega))
 end
 
 /-! The engine step of one level in amplitude form: on a quiet window `[s, s + T]`, if the entrance
@@ -762,7 +764,8 @@ theorem mixInit_mono {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (φ : Vec 2 → Vec 2 → E') {n n' : ℕ} (hn : n ≤ n') (m : List (Fin 2)) :
     mixInit φ n m ≤ mixInit φ n' m := by
   unfold mixInit
-  exact iSup_le fun l => iSup_le fun X => le_iSup_of_le ⟨l.1, l.2.trans hn⟩ (le_iSup_of_le X le_rfl)
+  exact iSup_le fun l => iSup_le fun X => le_iSup_of_le ⟨l.val,
+    l.property.trans hn⟩ (le_iSup_of_le X le_rfl)
 
 /-- **The engine step of one level.** -/
 theorem level_step {Q : LiftOperatorData ι h D} {Cc : ℕ → ℕ → LiftCoeff ι h} {sX sZ N H : ℕ}
@@ -794,22 +797,22 @@ theorem level_step {Q : LiftOperatorData ι h D} {Cc : ℕ → ℕ → LiftCoeff
   unfold blkJ
   refine iSup_le fun m => iSup_le fun α => iSup_le fun l => iSup_le fun mm => iSup_le fun X =>
     iSup_le fun η => ?_
-  have hm : (m : ℕ) ≤ n := Nat.lt_succ_iff.1 m.2
-  have hE := block_engine_sharp (Q := Q) (x := η.1) hseq hhH hn1 hnN hsym hm hsT hJ hv0 hG
-    (hB m hm α η.1) (hS m hm α η.1) (hSm m hm α η.1) l.1 l.2 mm.1 mm.2 X hτ
-  have hbox := (hB m hm α η.1 τ hτ).1
-  rw [lintegral_sq_eq_vecJ_sq hbox l.1 mm.1 (by have := l.2; omega) (by have := mm.2; omega) X]
-    at hE
-  have hE' : vecJ (blockF Cc hh n α v u η.1 τ) X l.1 mm.1 ^ 2 ≤ engK Γ P *
-      (wt τ s * mixInit (blockF Cc hh n α v u η.1 s) P mm.1 +
-        ∫⁻ σ in Icc s τ, wt τ σ * mixInit (blockSrc Q Cc hh n α v u η.1 σ) P mm.1) := by
+  have hm : (m : ℕ) ≤ n := Nat.lt_succ_iff.1 m.isLt
+  have hE := block_engine_sharp (Q := Q) (x := η.val) hseq hhH hn1 hnN hsym hm hsT hJ hv0 hG
+    (hB m hm α η.val) (hS m hm α η.val) (hSm m hm α η.val) l.val l.property mm.val mm.property X hτ
+  have hbox := (hB m hm α η.val τ hτ).1
+  rw [lintegral_sq_eq_vecJ_sq hbox l.val mm.val
+    (by have := l.property; omega) (by have := mm.property; omega) X] at hE
+  have hE' : vecJ (blockF Cc hh n α v u η.val τ) X l.val mm.val ^ 2 ≤ engK Γ P *
+      (wt τ s * mixInit (blockF Cc hh n α v u η.val s) P mm.val +
+        ∫⁻ σ in Icc s τ, wt τ σ * mixInit (blockSrc Q Cc hh n α v u η.val σ) P mm.val) := by
     refine hE.trans ?_
     gcongr
-    · exact engK_mono Γ l.2
-    · exact mixInit_mono _ l.2 _
-    · exact mixInit_mono _ l.2 _
-  have hsq := level_sq_decay hτ.1 hE' (htr m hm α η.1 η.2 mm.1 mm.2)
-    (fun σ hσ => hsrc m hm α η.1 η.2 mm.1 mm.2 σ ⟨hσ.1, hσ.2.trans hτ.2⟩)
+    · exact engK_mono Γ l.property
+    · exact mixInit_mono _ l.property _
+    · exact mixInit_mono _ l.property _
+  have hsq := level_sq_decay hτ.1 hE' (htr m hm α η.val η.property mm.val mm.property)
+    (fun σ hσ => hsrc m hm α η.val η.property mm.val mm.property σ ⟨hσ.1, hσ.2.trans hτ.2⟩)
   have h2 := level_decay hsq
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at h2
   norm_num at h2
@@ -922,9 +925,9 @@ theorem ampOf_level_le {Q : LiftOperatorData ι h D} {Cc : ℕ → ℕ → LiftC
   unfold mixInit
   refine iSup_le fun l => iSup_le fun X => ?_
   have hbox := (hS m hm α x σ hσ).1
-  rw [lintegral_sq_eq_vecJ_sq hbox l.1 m' (by have := l.2; omega) hm' X, ← decayF_sq]
-  calc vecJ (blockSrc Q Cc hh n α v u x σ) X l.1 m' ^ 2 ≤ (Sg * decayF s σ) ^ 2 :=
-        pow_le_pow_left₀ zero_le (hsrc σ hσ m hm α x hx X l.1 m' l.2 hm') 2
+  rw [lintegral_sq_eq_vecJ_sq hbox l.val m' (by have := l.property; omega) hm' X, ← decayF_sq]
+  calc vecJ (blockSrc Q Cc hh n α v u x σ) X l.val m' ^ 2 ≤ (Sg * decayF s σ) ^ 2 :=
+        pow_le_pow_left₀ zero_le (hsrc σ hσ m hm α x hx X l.val m' l.property hm') 2
     _ = Sg ^ 2 * decayF s σ ^ 2 := mul_pow _ _ _
 end
 

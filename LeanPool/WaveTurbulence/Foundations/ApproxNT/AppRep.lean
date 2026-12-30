@@ -52,7 +52,7 @@ theorem stronglyMeasurable_deltaInner_cellFn (hd : 3 ≤ d) (p q : Mom d) :
     have h1 : Continuous fun w : (((Mom d × Mom d) × ℝ) × Mom d) × Mom d =>
         inner ℝ w.2 w.1.1.1.1 + inner ℝ w.1.2 w.1.1.1.2 + w.1.1.2 * inner ℝ w.2 w.1.2 := by
       fun_prop
-    refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp h1)).mul ?_
+    refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp h1)).mul ?_
     exact (continuous_thetaC.comp (continuous_snd.sub continuous_const)).mul
       (continuous_thetaC.comp ((continuous_snd.comp continuous_fst).sub continuous_const))
   have h3 := (hF.integral_prod_right' (ν := volume)).integral_prod_right' (ν := volume)

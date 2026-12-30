@@ -48,12 +48,12 @@ theorem IsArcMap.isLineWithEnds [T2Space S] {a : 𝕀 → S} (ha : IsArcMap a) :
 theorem IsLineWithEnds.exists_arc {L : Set S} {u v : S} (h : IsLineWithEnds L u v) :
     ∃ a : 𝕀 → S, IsArcMap a ∧ range a = L ∧ a 0 = u ∧ a 1 = v := by
   obtain ⟨f, h0, h1⟩ := h
-  refine ⟨fun t => (f t).1, ⟨continuous_subtype_val.comp f.continuous,
+  refine ⟨fun t => (f t).val, ⟨continuous_subtypeVal.comp f.continuous,
     fun s t he => f.injective (Subtype.ext he)⟩, ?_, h0, h1⟩
   ext x
   constructor
   · rintro ⟨t, rfl⟩
-    exact (f t).2
+    exact (f t).property
   · intro hx
     exact ⟨f.symm ⟨x, hx⟩, by simp⟩
 
@@ -75,35 +75,35 @@ theorem exists_circle_angle (u w : Circle) : ∃ t ∈ Ico (0 : ℝ) (2 * Real.p
 
 /-- The two arcs of the circle from `1` to the point at angle `θ`. -/
 theorem circle_two_arcs {θ : ℝ} (hθ : θ ∈ Ioo 0 (2 * Real.pi)) :
-    IsArcMap (fun r : 𝕀 => Circle.exp (r.1 * θ)) ∧
-    IsArcMap (fun r : 𝕀 => Circle.exp (2 * Real.pi - r.1 * (2 * Real.pi - θ))) ∧
-    (∀ s t : 𝕀, Circle.exp (s.1 * θ) = Circle.exp (2 * Real.pi - t.1 * (2 * Real.pi - θ)) →
+    IsArcMap (fun r : 𝕀 => Circle.exp (r.val * θ)) ∧
+    IsArcMap (fun r : 𝕀 => Circle.exp (2 * Real.pi - r.val * (2 * Real.pi - θ))) ∧
+    (∀ s t : 𝕀, Circle.exp (s.val * θ) = Circle.exp (2 * Real.pi - t.val * (2 * Real.pi - θ)) →
       (s = 0 ∧ t = 0) ∨ (s = 1 ∧ t = 1)) ∧
-    ∀ w : Circle, (∃ r : 𝕀, Circle.exp (r.1 * θ) = w) ∨
-      ∃ r : 𝕀, Circle.exp (2 * Real.pi - r.1 * (2 * Real.pi - θ)) = w := by
+    ∀ w : Circle, (∃ r : 𝕀, Circle.exp (r.val * θ) = w) ∨
+      ∃ r : 𝕀, Circle.exp (2 * Real.pi - r.val * (2 * Real.pi - θ)) = w := by
   have hpi := Real.pi_pos
   obtain ⟨h1, h2⟩ := hθ
   have hθ' : 0 < 2 * Real.pi - θ := by linarith
   refine ⟨⟨by fun_prop, ?_⟩, ⟨by fun_prop, ?_⟩, ?_, ?_⟩
   · intro s t he
-    have hin : ∀ r : 𝕀, r.1 * θ ∈ Icc (0 : ℝ) θ := fun r =>
-      ⟨mul_nonneg r.2.1 h1.le, by nlinarith [r.2.2]⟩
+    have hin : ∀ r : 𝕀, r.val * θ ∈ Icc (0 : ℝ) θ := fun r =>
+      ⟨mul_nonneg r.property.1 h1.le, by nlinarith [r.property.2]⟩
     have := Circle.exp_injOn_Icc (a := 0) (b := θ) (by linarith) (hin s) (hin t) he
     exact Subtype.ext (mul_right_cancel₀ h1.ne' this)
   · intro s t he
-    have hin : ∀ r : 𝕀, 2 * Real.pi - r.1 * (2 * Real.pi - θ) ∈ Icc θ (2 * Real.pi) :=
-      fun r => ⟨by nlinarith [r.2.2], by nlinarith [r.2.1]⟩
+    have hin : ∀ r : 𝕀, 2 * Real.pi - r.val * (2 * Real.pi - θ) ∈ Icc θ (2 * Real.pi) :=
+      fun r => ⟨by nlinarith [r.property.2], by nlinarith [r.property.1]⟩
     have h5 := Circle.exp_injOn_Icc (a := θ) (b := 2 * Real.pi) (by linarith) (hin s) (hin t) he
     exact Subtype.ext (mul_right_cancel₀ hθ'.ne' (by linarith))
   · intro s t he
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp he
-    have hs0 := s.2.1
-    have hs1 := s.2.2
-    have ht0 := t.2.1
-    have ht1 := t.2.2
-    have h3 : s.1 * θ + t.1 * (2 * Real.pi - θ) = 2 * Real.pi * (m + 1) := by linarith
-    have h4 : 0 ≤ s.1 * θ + t.1 * (2 * Real.pi - θ) := by positivity
-    have h5 : s.1 * θ + t.1 * (2 * Real.pi - θ) ≤ 2 * Real.pi := by nlinarith
+    have hs0 := s.property.1
+    have hs1 := s.property.2
+    have ht0 := t.property.1
+    have ht1 := t.property.2
+    have h3 : s.val * θ + t.val * (2 * Real.pi - θ) = 2 * Real.pi * (m + 1) := by linarith
+    have h4 : 0 ≤ s.val * θ + t.val * (2 * Real.pi - θ) := by positivity
+    have h5 : s.val * θ + t.val * (2 * Real.pi - θ) ≤ 2 * Real.pi := by nlinarith
     have h6 : (0 : ℝ) ≤ m + 1 := by
       by_contra hc
       nlinarith
@@ -116,19 +116,19 @@ theorem circle_two_arcs {θ : ℝ} (hθ : θ ∈ Ioo 0 (2 * Real.pi)) :
     · left
       have h8 : (m : ℝ) + 1 = 0 := by exact_mod_cast h
       rw [h8, mul_zero] at h3
-      have h9 : 0 ≤ s.1 * θ := by positivity
-      have h10 : 0 ≤ t.1 * (2 * Real.pi - θ) := by positivity
-      have h11 : s.1 * θ = 0 := by linarith
-      have h12 : t.1 * (2 * Real.pi - θ) = 0 := by linarith
+      have h9 : 0 ≤ s.val * θ := by positivity
+      have h10 : 0 ≤ t.val * (2 * Real.pi - θ) := by positivity
+      have h11 : s.val * θ = 0 := by linarith
+      have h12 : t.val * (2 * Real.pi - θ) = 0 := by linarith
       exact ⟨Subtype.ext ((mul_eq_zero.mp h11).resolve_right h1.ne'),
         Subtype.ext ((mul_eq_zero.mp h12).resolve_right hθ'.ne')⟩
     · right
       have h8 : (m : ℝ) + 1 = 1 := by exact_mod_cast h
       rw [h8, mul_one] at h3
-      have h9 : s.1 * θ ≤ θ := by nlinarith
-      have h10 : t.1 * (2 * Real.pi - θ) ≤ 2 * Real.pi - θ := by nlinarith
-      have h11 : s.1 * θ = 1 * θ := by linarith
-      have h12 : t.1 * (2 * Real.pi - θ) = 1 * (2 * Real.pi - θ) := by linarith
+      have h9 : s.val * θ ≤ θ := by nlinarith
+      have h10 : t.val * (2 * Real.pi - θ) ≤ 2 * Real.pi - θ := by nlinarith
+      have h11 : s.val * θ = 1 * θ := by linarith
+      have h12 : t.val * (2 * Real.pi - θ) = 1 * (2 * Real.pi - θ) := by linarith
       exact ⟨Subtype.ext (mul_right_cancel₀ h1.ne' h11), Subtype.ext (mul_right_cancel₀ hθ'.ne'
         h12)⟩
   · intro w
@@ -162,14 +162,14 @@ theorem IsTwoArcs.symm {X : Type*} [TopologicalSpace X] {u v : 𝕀 → X}
 
 /-- The two arcs of the circle between `u` and the point at angle `θ` from `u`. -/
 theorem circle_two_arcs' (u : Circle) {θ : ℝ} (hθ : θ ∈ Ioo 0 (2 * Real.pi)) :
-    ∃ a b : 𝕀 → Circle, IsTwoArcs a b ∧ (∀ r : 𝕀, a r = u * Circle.exp (r.1 * θ)) ∧
-      (∀ r : 𝕀, b r = u * Circle.exp (2 * Real.pi - r.1 * (2 * Real.pi - θ))) ∧
+    ∃ a b : 𝕀 → Circle, IsTwoArcs a b ∧ (∀ r : 𝕀, a r = u * Circle.exp (r.val * θ)) ∧
+      (∀ r : 𝕀, b r = u * Circle.exp (2 * Real.pi - r.val * (2 * Real.pi - θ))) ∧
       range a ∪ range b = univ := by
   obtain ⟨h1, h2, h3, h4⟩ := circle_two_arcs hθ
   have hmul : Continuous fun w : Circle => u * w := by fun_prop
   have hinj : Function.Injective fun w : Circle => u * w := mul_right_injective u
-  refine ⟨fun r => u * Circle.exp (r.1 * θ),
-    fun r => u * Circle.exp (2 * Real.pi - r.1 * (2 * Real.pi - θ)), ⟨⟨hmul.comp h1.1, hinj.comp
+  refine ⟨fun r => u * Circle.exp (r.val * θ),
+    fun r => u * Circle.exp (2 * Real.pi - r.val * (2 * Real.pi - θ)), ⟨⟨hmul.comp h1.1, hinj.comp
       h1.2⟩,
       ⟨hmul.comp h2.1, hinj.comp h2.2⟩, ?_, ?_, ?_⟩, fun _ => rfl, fun _ => rfl, ?_⟩
   · simp
@@ -194,18 +194,19 @@ theorem IsOArc.exists_arcs {F : Set S} (hF : IsOArc F) {x y : S} (hx : x ∈ F) 
   have hθ0 : θ ≠ 0 := fun h => huv (by simpa [h] using hv.symm)
   obtain ⟨a, b, hab, ha, hb, hr⟩ := circle_two_arcs' u (θ := θ)
     ⟨lt_of_le_of_ne hθ.1 hθ0.symm, hθ.2⟩
-  have hc : Continuous fun w : Circle => (φ w).1 := continuous_subtype_val.comp φ.continuous
-  have hi : Function.Injective fun w : Circle => (φ w).1 := fun _ _ h =>
+  have hc : Continuous fun w : Circle => (φ w).val := continuous_subtypeVal.comp φ.continuous
+  have hi : Function.Injective fun w : Circle => (φ w).val := fun _ _ h =>
     φ.injective (Subtype.ext h)
-  refine ⟨fun r => (φ (a r)).1, fun r => (φ (b r)).1, ⟨⟨hc.comp hab.1.1, hi.comp hab.1.2⟩,
-    ⟨hc.comp hab.2.1, hi.comp hab.2.2⟩, congrArg (fun w => (φ w).1) hab.3,
-    congrArg (fun w => (φ w).1) hab.4, ?_⟩, ?_, ?_, ?_⟩
-  · exact fun s t he => hab.5 s t (hi he)
+  refine ⟨fun r => (φ (a r)).val, fun r => (φ (b r)).val, ⟨⟨hc.comp hab.arc_left.1,
+      hi.comp hab.arc_left.2⟩,
+    ⟨hc.comp hab.arc_right.1, hi.comp hab.arc_right.2⟩, congrArg (fun w => (φ w).val) hab.zero,
+    congrArg (fun w => (φ w).val) hab.one, ?_⟩, ?_, ?_, ?_⟩
+  · exact fun s t he => hab.meet s t (hi he)
   · simp [ha, u]
   · simp [ha, ← hv, v]
   · ext z
     constructor
-    · rintro (⟨r, rfl⟩ | ⟨r, rfl⟩) <;> exact (φ _).2
+    · rintro (⟨r, rfl⟩ | ⟨r, rfl⟩) <;> exact (φ _).property
     · intro hz
       have : φ.symm ⟨z, hz⟩ ∈ range a ∪ range b := hr ▸ mem_univ _
       rcases this with ⟨r, hr'⟩ | ⟨r, hr'⟩
@@ -258,10 +259,10 @@ theorem exists_circle_chord {T : Set Circle} (hT : IsClosed T) {z x y : Circle} 
     rw [this]
     exact ht₂.1.2
   · intro r h0 h1 hmemT
-    have hr0 : 0 < r.1 := lt_of_le_of_ne r.2.1 fun h => h0 (Subtype.ext h.symm)
-    have hr1 : r.1 < 1 := lt_of_le_of_ne r.2.2 fun h => h1 (Subtype.ext h)
+    have hr0 : 0 < r.val := lt_of_le_of_ne r.property.1 fun h => h0 (Subtype.ext h.symm)
+    have hr1 : r.val < 1 := lt_of_le_of_ne r.property.2 fun h => h1 (Subtype.ext h)
     rw [ha, hval] at hmemT
-    set τ := t₁ - 2 * Real.pi + r.1 * θ with hτ
+    set τ := t₁ - 2 * Real.pi + r.val * θ with hτ
     have hτ1 : t₁ - 2 * Real.pi < τ := by
       have := mul_pos hr0 hθ.1
       linarith
@@ -368,14 +369,14 @@ theorem IsClosedDisc.sdiff_of_inter_subset_discBd [T2Space S] {Δ F : Set S}
     have hz_cb : z ∈ closedBall (0 : ℂ) 1 := c.hm hy.1
     have hgz : g z = y := c.gh hy.1
     let φ : unitInterval → ℂ := fun t => (t : ℝ) • z
-    have hφ_cont : Continuous φ := continuous_subtype_val.smul continuous_const
+    have hφ_cont : Continuous φ := continuous_subtypeVal.smul continuous_const
     have hφ_mem : ∀ t : unitInterval, φ t ∈ closedBall (0 : ℂ) 1 := by
       intro t
       rw [mem_closedBall_zero_iff] at hz_cb ⊢
       change ‖(t : ℝ) • z‖ ≤ 1
-      rw [norm_smul, Real.norm_of_nonneg t.2.1]
-      calc (t : ℝ) * ‖z‖ ≤ (t : ℝ) * 1 := mul_le_mul_of_nonneg_left hz_cb t.2.1
-        _ ≤ 1 := by linarith [t.2.2]
+      rw [norm_smul, Real.norm_of_nonneg t.property.1]
+      calc (t : ℝ) * ‖z‖ ≤ (t : ℝ) * 1 := mul_le_mul_of_nonneg_left hz_cb t.property.1
+        _ ≤ 1 := by linarith [t.property.2]
     let γ : Path (g 0) y :=
       { toFun := g ∘ φ
         continuous_toFun := c.gc.comp_continuous hφ_cont hφ_mem
@@ -388,13 +389,13 @@ theorem IsClosedDisc.sdiff_of_inter_subset_discBd [T2Space S] {Δ F : Set S}
         rw [ht1, one_smul, hgz]
       rw [this]
       exact hy
-    · have ht_lt : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 ht1
+    · have ht_lt : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 ht1
       have hφ_ball : φ t ∈ ball (0 : ℂ) 1 := by
         rw [mem_ball_zero_iff]
         rw [mem_closedBall_zero_iff] at hz_cb
         change ‖(t : ℝ) • z‖ < 1
-        rw [norm_smul, Real.norm_of_nonneg t.2.1]
-        calc (t : ℝ) * ‖z‖ ≤ (t : ℝ) * 1 := mul_le_mul_of_nonneg_left hz_cb t.2.1
+        rw [norm_smul, Real.norm_of_nonneg t.property.1]
+        calc (t : ℝ) * ‖z‖ ≤ (t : ℝ) * 1 := mul_le_mul_of_nonneg_left hz_cb t.property.1
           _ < 1 := by linarith
       exact hball_sub ⟨φ t, hφ_ball, rfl⟩
   refine ⟨⟨g 0, hx₀⟩, hpc, Subset.antisymm (closure_minimal sdiff_subset hΔ.isClosed) ?_⟩
@@ -434,10 +435,10 @@ theorem exists_disc_of_chord [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {
   have hmeetℓ : ∀ s t, a s = ℓ t → (s = 0 ∧ t = 0) ∨ (s = 1 ∧ t = 1) := by
     intro s t he
     rcases hmeet t (hbdD (haD ⟨s, he⟩)) with rfl | rfl
-    · exact .inl ⟨hab.1.2 (by rw [he, ha0]), rfl⟩
-    · exact .inr ⟨hab.1.2 (by rw [he, ha1]), rfl⟩
+    · exact .inl ⟨hab.arc_left.2 (by rw [he, ha0]), rfl⟩
+    · exact .inr ⟨hab.arc_left.2 (by rw [he, ha1]), rfl⟩
   have hO : IsOArc (range a ∪ range ℓ) :=
-    oArc_of_two_arcs hab.1 hℓ ha0 ha1 hmeetℓ
+    oArc_of_two_arcs hab.arc_left hℓ ha0 ha1 hmeetℓ
   have hsubY : range a ∪ range ℓ ⊆ Y :=
     union_subset (haD.trans (hbdD.trans hDY)) hℓY
   obtain ⟨Δ, hΔY, hΔ, hΔb⟩ := H _ hsubY hO
@@ -462,18 +463,18 @@ theorem exists_disc_of_chord [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {
     have hbt : b t ∉ discBd Δ := by
       rw [hΔb]
       rintro (⟨s, hs⟩ | ⟨r, hr'⟩)
-      · rcases hab.5 s t hs with ⟨-, rfl⟩ | ⟨-, rfl⟩
+      · rcases hab.meet s t hs with ⟨-, rfl⟩ | ⟨-, rfl⟩
         · exact ht0 rfl
         · exact ht1 rfl
       · have hbDt : b t ∈ D := hbdD (hbD ⟨t, rfl⟩)
         rw [← hr'] at hbDt
         rcases hmeet r hbDt with rfl | rfl
         · apply ht0
-          apply hab.2.2
-          rw [← hr', hab.3, ha0]
+          apply hab.arc_right.2
+          rw [← hr', hab.zero, ha0]
         · apply ht1
-          apply hab.2.2
-          rw [← hr', hab.4, ha1]
+          apply hab.arc_right.2
+          rw [← hr', hab.one, ha1]
     have hint : b t ∈ discInt Δ := ⟨hmem, hbt⟩
     have hbtcl : b t ∈ closure (discInt D) := hD.subset_closure_discInt (hbdD (hbD ⟨t, rfl⟩))
     obtain ⟨w, hw1, hw2⟩ := mem_closure_iff.mp hbtcl _ (hΔ.isOpen_discInt hman) hint
@@ -488,15 +489,15 @@ theorem exists_disc_of_chord [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {
         · exact hb
         · by_cases ht0 : t = 0
           · subst ht0
-            exact ⟨0, hab.3.symm⟩
+            exact ⟨0, hab.zero.symm⟩
           by_cases ht1 : t = 1
           · subst ht1
-            exact ⟨1, hab.4.symm⟩
+            exact ⟨1, hab.one.symm⟩
           exact absurd hx (hbout t ht0 ht1)
       · exact absurd hx (Set.disjoint_left.mp hout ⟨hx', hb⟩)
     · intro hx
       exact ⟨hsubΔ (.inl hx), hbdD (haD hx)⟩
-  have hu := disc_union.{u} Δ D (range a) (a 0) (a 1) hΔ hD hab.1.isLineWithEnds hinter
+  have hu := disc_union.{u} Δ D (range a) (a 0) (a 1) hΔ hD hab.arc_left.isLineWithEnds hinter
     (hΔb ▸ subset_union_left) haD
   refine ⟨Δ ∪ D, union_subset hΔY hDY, hu.1, subset_union_right, ?_, ?_⟩
   · exact (subset_union_right.trans hsubΔ).trans subset_union_left
@@ -517,15 +518,15 @@ theorem exists_disc_cover [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Y P
       F.ncard ≤ n → (∀ J ∈ F, IsPreconnected J) → ⋃₀ F = P \ D →
       ∃ D' : Set S, D' ⊆ Y ∧ IsClosedDisc D' ∧ D ⊆ D' ∧ P ⊆ D' := by
   obtain ⟨φ⟩ := id hP
-  let j : Circle → S := fun w => (φ w).1
-  have hjc : Continuous j := continuous_subtype_val.comp φ.continuous
+  let j : Circle → S := fun w => (φ w).val
+  have hjc : Continuous j := continuous_subtypeVal.comp φ.continuous
   have hji : Function.Injective j := fun _ _ h => φ.injective (Subtype.ext h)
   have hjemb : IsEmbedding j := (hjc.isClosedEmbedding hji).isEmbedding
   have hjr : range j = P := by
     ext z
     constructor
     · rintro ⟨w, rfl⟩
-      exact (φ w).2
+      exact (φ w).property
     · intro hz
       exact ⟨φ.symm ⟨z, hz⟩, by simp [j]⟩
   induction n with
@@ -549,7 +550,7 @@ theorem exists_disc_cover [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Y P
     obtain ⟨a, b, hab, hcov, ha0, ha1, hamid, hzr⟩ := exists_circle_chord hT (z := z') (x := x')
       (y := y') hzD hxD hyD fun h => hxy (congrArg j h)
     let ℓ : 𝕀 → S := fun r => j (a r)
-    have hℓ : IsArcMap ℓ := ⟨hjc.comp hab.1.1, hji.comp hab.1.2⟩
+    have hℓ : IsArcMap ℓ := ⟨hjc.comp hab.arc_left.1, hji.comp hab.arc_left.2⟩
     have hℓP : range ℓ ⊆ P := by
       rintro _ ⟨r, rfl⟩
       exact hjr ▸ mem_range_self _
@@ -614,8 +615,9 @@ theorem exists_disc_cover [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Y P
               exact (hJP hv).2 ha1
           have hw' : w ∈ range j := hjr ▸ hwP
           obtain ⟨w', rfl⟩ := hw'
-          have hsep := hJ'p (range b)ᶜ (range a)ᶜ (isCompact_range hab.2.1).isClosed.isOpen_compl
-            (isCompact_range hab.1.1).isClosed.isOpen_compl ?_ ?_ ?_
+          have hsep := hJ'p (range b)ᶜ (range a)ᶜ
+              (isCompact_range hab.arc_right.1).isClosed.isOpen_compl
+            (isCompact_range hab.arc_left.1).isClosed.isOpen_compl ?_ ?_ ?_
           · obtain ⟨u, -, h7, h8⟩ := hsep
             have : u ∈ range a ∪ range b := hcov ▸ mem_univ u
             exact this.elim h8 h7
@@ -630,13 +632,13 @@ theorem exists_disc_cover [T2Space S] (hman : ∀ x : S, IsManifoldPoint x) {Y P
                   exact (hJP hu).2 ha0
                 · rintro rfl
                   exact (hJP hu).2 ha1
-              rcases hab.5 s t ht.symm with ⟨h9, -⟩ | ⟨h9, -⟩
+              rcases hab.meet s t ht.symm with ⟨h9, -⟩ | ⟨h9, -⟩
               · exact hs01.1 h9
               · exact hs01.2 h9
             · exact .inr hua
           · refine ⟨a r, hv, ?_⟩
             rintro ⟨t, ht⟩
-            rcases hab.5 r t ht.symm with ⟨h9, -⟩ | ⟨h9, -⟩
+            rcases hab.meet r t ht.symm with ⟨h9, -⟩ | ⟨h9, -⟩
             · exact hvend.1 h9
             · exact hvend.2 h9
           · refine ⟨w', hwJ, ?_⟩

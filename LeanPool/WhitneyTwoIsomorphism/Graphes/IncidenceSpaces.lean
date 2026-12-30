@@ -161,12 +161,14 @@ theorem Network.finrank_cutSpace_add_components :
   rw [G.finrank_ker_transpose_incidence K, Module.finrank_pi] at h
   exact h
 
+omit [Fintype E] in
 /-- Incidence rank, including isolated vertices and loops. -/
-theorem Network.incidence_rank :
+theorem Network.incidence_rank [Finite E] :
     (G.incidence K).rank = Fintype.card V - Nat.card G.connectivityGraph.ConnectedComponent := by
   have h := G.finrank_cutSpace_add_components K
-  change (G.incidence K)ᵀ.rank + _ = _ at h
-  rw [Matrix.rank_transpose] at h
+  have hrank : Module.finrank K (G.cutSpace K) = (G.incidence K)ᵀ.rank :=
+    Matrix.finrank_range_mulVecLin _
+  rw [hrank, Matrix.rank_transpose] at h
   omega
 
 omit [Fintype E] in
@@ -182,6 +184,7 @@ theorem Network.finrank_cycleSpace :
     Module.finrank K (G.cycleSpace K) = Fintype.card E - (Fintype.card V
         - Nat.card G.connectivityGraph.ConnectedComponent) := by
   have h := LinearMap.finrank_range_add_finrank_ker (G.incidence K).mulVecLin
+  rw [Matrix.finrank_range_mulVecLin] at h
   change (G.incidence K).rank + Module.finrank K (G.cycleSpace K) = Module.finrank K (E → K) at h
   rw [G.incidence_rank K, Module.finrank_pi] at h
   omega

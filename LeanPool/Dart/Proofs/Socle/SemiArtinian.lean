@@ -318,7 +318,7 @@ Then `P ⊔ (x²)` sits between `P` and `M` and is not `P` (primality), so it *i
 theorem isMaximal_of_isPrime_of_semiArtinian (hsa : P177.left R)
     {P : Ideal R} (hP : P.IsPrime) : P.IsMaximal := by
   obtain ⟨M, hPM, hMne, hcov⟩ := hsa P hP.ne_top
-  obtain ⟨x, hxM, hxP⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hPM (Ne.symm hMne))
+  obtain ⟨x, hxM, hxP⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hPM (Ne.symm hMne))
   have hx2 : x * x ∉ P := fun h => hxP ((hP.mem_or_mem h).elim id id)
   have hxxM : x * x ∈ M := M.mul_mem_left x hxM
   have hle : P ⊔ Ideal.span {x * x} ≤ M :=

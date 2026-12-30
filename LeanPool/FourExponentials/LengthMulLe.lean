@@ -75,7 +75,7 @@ noncomputable def hat (ν : R → ℕ) (p : R[X]) : ℕ[X] :=
 theorem coeff_hat (ν : R → ℕ) (hν : ν 0 = 0) (p : R[X]) (n : ℕ) :
     (hat ν p).coeff n = ν (p.coeff n) := by
   classical
-  simp only [hat, finsetSum_coeff, coeff_monomial_apply, Finset.sum_ite_eq']
+  simp only [hat, finsetSum_coeff, coeff_monomial_apply, Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.1 h, hν]

@@ -109,7 +109,7 @@ theorem timeSliceTestFunction_complex_eq {m ε r : ℝ}
     (f g : SpatialSchwartz) (hf : tsupport f ⊆ Metric.closedBall x₀ r)
     (hg : tsupport g ⊆ Metric.closedBall x₀ r)
     (hfr : spatialSchwartzConjugate f = f) (hgr : spatialSchwartzConjugate g = g) (x : Spacetime) :
-    ((timeSliceTestFunction hm hε hr x₀ f g hf hg).1 x : ℂ) = timeSliceComplexSource ε m f g x :=
+    ((timeSliceTestFunction hm hε hr x₀ f g hf hg).val x : ℂ) = timeSliceComplexSource ε m f g x :=
   Complex.conj_eq_iff_re.mp (timeSliceComplexSource_real ε m f g hfr hgr x)
 
 /-- The actual source lies strictly inside any larger double cone satisfying
@@ -118,8 +118,8 @@ theorem tsupport_timeSliceTestFunction_subset_doubleCone {m ε r R : ℝ}
     (hm : 0 < m) (hε : 0 < ε) (hr : 0 ≤ r) (hR : r + 2 * ε < R)
     (x₀ : EuclideanSpace ℝ (Fin 3)) (f g : SpatialSchwartz)
     (hf : tsupport f ⊆ Metric.closedBall x₀ r) (hg : tsupport g ⊆ Metric.closedBall x₀ r) :
-    tsupport (timeSliceTestFunction hm hε hr x₀ f g hf hg).1 ⊆ doubleCone (0, x₀) R := by
-  have hsub : tsupport (timeSliceTestFunction hm hε hr x₀ f g hf hg).1 ⊆
+    tsupport (timeSliceTestFunction hm hε hr x₀ f g hf hg).val ⊆ doubleCone (0, x₀) R := by
+  have hsub : tsupport (timeSliceTestFunction hm hε hr x₀ f g hf hg).val ⊆
       tsupport (timeSliceComplexSource ε m f g) :=
     tsupport_comp_subset (g := Complex.re) (by simp) _
   intro x hx

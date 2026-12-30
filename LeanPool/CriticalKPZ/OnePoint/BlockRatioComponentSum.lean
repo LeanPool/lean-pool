@@ -1125,9 +1125,9 @@ private theorem component_encoding_singletons_bound {K r s : ℕ} (hr : 1 ≤ r)
     rcases Finset.mem_product.mp hp with ⟨hpF, hpG⟩
     have hF := (Finset.mem_erase.mp hpF).2
     have hG := (Finset.mem_erase.mp hpG).2
-    have hFne : p.1.Nonempty := Finset.nonempty_iff_ne_empty.mpr
+    have hFne : p.1.Nonempty := Finset.ne_empty_iff_nonempty.mp
       (Finset.mem_erase.mp hpF).1
-    have hGne : p.2.Nonempty := Finset.nonempty_iff_ne_empty.mpr
+    have hGne : p.2.Nonempty := Finset.ne_empty_iff_nonempty.mp
       (Finset.mem_erase.mp hpG).1
     have hEncne := componentEncoding_nonempty hr hF hG hFne
     have hcardD : D.card = 1 := by
@@ -1294,7 +1294,7 @@ theorem sum_prod_componentWeight_le :
     rcases Finset.mem_product.mp hp with ⟨hpF, hpG⟩
     have hF := (Finset.mem_erase.mp hpF).2
     have hG := (Finset.mem_erase.mp hpG).2
-    have hFne : p.1.Nonempty := Finset.nonempty_iff_ne_empty.mpr
+    have hFne : p.1.Nonempty := Finset.ne_empty_iff_nonempty.mp
       (Finset.mem_erase.mp hpF).1
     have hencne := componentEncoding_nonempty hr hF hG hFne
     have hpos : 0 < (encode p).card := by simpa [encode] using hencne.card_pos

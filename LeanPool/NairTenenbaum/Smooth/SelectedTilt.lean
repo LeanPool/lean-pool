@@ -34,13 +34,13 @@ theorem selectedMoment_eq_prod (s : Finset ℕ) (β : ℝ) (n : ℕ) :
 theorem selectedMoment_mul_of_ne_zero (s : Finset ℕ) (β : ℝ) {m n : ℕ}
     (hm : m ≠ 0) (hn : n ≠ 0) :
     selectedMoment s β (m * n) = selectedMoment s β m * selectedMoment s β n := by
-  simp only [selectedMoment_eq_prod, Nat.factorization_mul hm hn, Finsupp.add_apply,
+  simp only [selectedMoment_eq_prod, Nat.factorization_mul hm hn, add_apply,
     pow_add, Real.mul_rpow (pow_nonneg (Nat.cast_nonneg _) _) (pow_nonneg (Nat.cast_nonneg _) _),
     Finset.prod_mul_distrib]
 
 theorem selectedMoment_pow (s : Finset ℕ) (β : ℝ) (n e : ℕ) :
     selectedMoment s β (n ^ e) = selectedMoment s ((e : ℝ) * β) n := by
-  simp only [selectedMoment_eq_prod, Nat.factorization_pow, Finsupp.smul_apply,
+  simp only [selectedMoment_eq_prod, Nat.factorization_pow, smul_apply,
     smul_eq_mul]
   apply Finset.prod_congr rfl
   intro p hp

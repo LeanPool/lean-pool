@@ -7,7 +7,6 @@ module
 
 public import LeanPool.EventStructures.Log
 public import Mathlib.Order.SetNotation
-import Mathlib.Data.Finset.Attr
 
 /-!
 # Replay
@@ -40,12 +39,12 @@ def conf (σ : Computations es) : Conf es := σ.1
 /-- A computation is a minimal replay of a log if it's compatible (σ ⊨ l) and
     its configuration is a subset of all other compatible computations. -/
 def isMinReplay (l : Set es.Event) (σ : Computations es) : Prop :=
-  σ ⊨ l ∧ ∀ σ' : Computations es, σ' ⊨ l → (conf es σ).1 ⊆ (conf es σ').1
+  σ ⊨ l ∧ ∀ σ' : Computations es, σ' ⊨ l → (conf es σ).val ⊆ (conf es σ').val
 
 /-- A computation is a maximal replay of a log if it's compatible (σ ⊨ l) and
     all other compatible computations' configurations are subsets of it. -/
 def isMaxReplay (l : Set es.Event) (σ : Computations es) : Prop :=
-  σ ⊨ l ∧ ∀ σ' : Computations es, σ' ⊨ l → (conf es σ').1 ⊆ (conf es σ).1
+  σ ⊨ l ∧ ∀ σ' : Computations es, σ' ⊨ l → (conf es σ').val ⊆ (conf es σ).val
 
 /-- The downset (or principal ideal) of an event e: all predecessors including e. -/
 def downset (e : es.Event) : Set es.Event :=
@@ -111,7 +110,7 @@ lemma minReplaySet_compatible_with_log {l : Set es.Event}
 /-- The minimum replay set is the smallest configuration compatible with a log.
     Any computation with configuration equal to minReplaySet is a minimal replay. -/
 lemma minReplaySet_is_minimal_replay {l : Set es.Event} {σ : Computations es}
-    (h_conf : (conf es σ).1 = minReplaySet es l)
+    (h_conf : (conf es σ).val = minReplaySet es l)
     (h_compat : σ ⊨ l) :
     isMinReplay es l σ := by
   refine ⟨h_compat, fun σ' h'_compat => ?_⟩
@@ -120,12 +119,12 @@ lemma minReplaySet_is_minimal_replay {l : Set es.Event} {σ : Computations es}
   simp only [minReplaySet, downset, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop] at hx
   obtain ⟨e, he, hxe⟩ := hx
   -- x ≤ e and e ∈ l; σ' ⊨ l puts e ∈ σ', then downward closure gives x ∈ σ'.
-  exact (conf es σ').2.2 (h'_compat.1 e he) hxe
+  exact (conf es σ').property.2 (h'_compat.1 e he) hxe
 
 /-- The maximum replay set is the largest configuration compatible with a log.
     Any computation with configuration equal to maxReplaySet is a maximal replay. -/
 lemma maxReplaySet_is_maximal_replay {l : Set es.Event} {σ : Computations es}
-    (h_conf : (conf es σ).1 = maxReplaySet es l)
+    (h_conf : (conf es σ).val = maxReplaySet es l)
     (h_compat : σ ⊨ l) :
     isMaxReplay es l σ := by
   refine ⟨h_compat, fun σ' h'_compat => ?_⟩
@@ -141,13 +140,13 @@ lemma maxReplaySet_is_maximal_replay {l : Set es.Event} {σ : Computations es}
     intro e₁ e₂ ⟨hmc, hle⟩
     -- e₁ ## e₂ and e₁ ≤ x; configurations are downward-closed, so e₁ ∈ conf(σ'),
     -- and e₁ # e₂ (from hmc.1) with compatibility of σ' gives e₁ ∈ l.
-    exact h'_compat.2.2 e₁ ((conf es σ').2.2 hx hle) e₂ hmc.1
+    exact h'_compat.2.2 e₁ ((conf es σ').property.2 hx hle) e₂ hmc.1
 
 /-- Any two minimal replays of a log have equal configurations.
     Since both are minimal, each configuration is a subset of the other by definition. -/
 lemma minReplay_unique_config {l : Set es.Event} {σ₁ σ₂ : Computations es}
     (h₁ : isMinReplay es l σ₁) (h₂ : isMinReplay es l σ₂) :
-    (conf es σ₁).1 = (conf es σ₂).1 := by
+    (conf es σ₁).val = (conf es σ₂).val := by
   -- By minimality of each, each configuration is a subset of the other.
   ext x
   exact ⟨fun hx => h₁.2 σ₂ h₂.1 hx, fun hx => h₂.2 σ₁ h₁.1 hx⟩
@@ -156,7 +155,7 @@ lemma minReplay_unique_config {l : Set es.Event} {σ₁ σ₂ : Computations es}
     Since both are maximal, each configuration is a superset of the other by definition. -/
 lemma maxReplay_unique_config {l : Set es.Event} {σ₁ σ₂ : Computations es}
     (h₁ : isMaxReplay es l σ₁) (h₂ : isMaxReplay es l σ₂) :
-    (conf es σ₁).1 = (conf es σ₂).1 := by
+    (conf es σ₁).val = (conf es σ₂).val := by
   -- By maximality of each, each configuration is a superset of the other.
   ext x
   exact ⟨fun hx => h₂.2 σ₁ h₁.1 hx, fun hx => h₁.2 σ₂ h₂.1 hx⟩
@@ -166,7 +165,7 @@ lemma maxReplay_unique_config {l : Set es.Event} {σ₁ σ₂ : Computations es}
     replay exists. This is a characterization lemma, not an unconditional
     existence theorem; minimality follows from minReplaySet_is_minimal_replay. -/
 lemma minReplay_exists (l : Set es.Event)
-    (hexists : ∃ σ : Computations es, (conf es σ).1 = minReplaySet es l ∧ σ ⊨ l) :
+    (hexists : ∃ σ : Computations es, (conf es σ).val = minReplaySet es l ∧ σ ⊨ l) :
     ∃ σ : Computations es, isMinReplay es l σ := by
   obtain ⟨σ, h_conf, h_compat⟩ := hexists
   exact ⟨σ, minReplaySet_is_minimal_replay es h_conf h_compat⟩
@@ -176,7 +175,7 @@ lemma minReplay_exists (l : Set es.Event)
     replay exists. This is a characterization lemma, not an unconditional
     existence theorem; maximality follows from maxReplaySet_is_maximal_replay. -/
 lemma maxReplay_exists (l : Set es.Event)
-    (hexists : ∃ σ : Computations es, (conf es σ).1 = maxReplaySet es l ∧ σ ⊨ l) :
+    (hexists : ∃ σ : Computations es, (conf es σ).val = maxReplaySet es l ∧ σ ⊨ l) :
     ∃ σ : Computations es, isMaxReplay es l σ := by
   obtain ⟨σ, h_conf, h_compat⟩ := hexists
   exact ⟨σ, maxReplaySet_is_maximal_replay es h_conf h_compat⟩

@@ -116,16 +116,16 @@ def rawPairing : MvPolynomial (Fin 2) ℂ →ₗ[ℂ] MvPolynomial (Fin 2) ℂ �
       AddMonoidAlgebra.coeff Q (ex n (n - i)))
     (fun P P' Q => by
       rw [← sum_add_distrib]
-      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
-      exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]; ring)
     (fun P Q Q' => by
       rw [← sum_add_distrib]
-      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_add, add_apply]; ring)
     (fun c P Q => by
       rw [smul_eq_mul, mul_sum]
-      exact sum_congr rfl fun i _ => by rw [coeff_smul, smul_eq_mul]; ring)
+      exact sum_congr rfl fun i _ => by rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]; ring)
 
 def pairing : ↥(BinaryForm ℂ n) →ₗ[ℂ] ↥(BinaryForm ℂ n) →ₗ[ℂ] ℂ :=
   (rawPairing n).compl₁₂ (BinaryForm ℂ n).subtype (BinaryForm ℂ n).subtype
@@ -153,7 +153,7 @@ theorem coeff_linePow {i : ℕ} (hi : i ≤ n) (τ : ℂ) :
   rw [sum_eq_single i]
   · rw [coeff_monomial, ite_eq_left rfl]
   · intro m _ hmi
-    rw [coeff_monomial, ite_eq_right (fun h => hmi (ex_inj n h))]
+    rw [coeff_monomial, ite_eq_right (fun h => hmi (ex_inj n h.symm))]
   · intro h; exact absurd (mem_range.mpr (Nat.lt_succ_of_le hi)) h
 
 theorem pairing_linePow (τ σ : ℂ) : pairing n (linePow n τ) (linePow n σ) = (τ - σ) ^ n := by
@@ -203,9 +203,10 @@ theorem eq_zero_of_pairing_eq_zero (P : ↥(BinaryForm ℂ n)) (h : ∀ Q, pairi
   apply Subtype.ext
   change (P : MvPolynomial (Fin 2) ℂ) = 0
   ext d
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   by_contra hd
-  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n := (mem_homogeneousSubmodule n _).mp P.2
+  have hP : (P : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
+      (mem_homogeneousSubmodule n _).mp P.property
   have hdeg : d.degree = n := by
     rw [Finsupp.degree_eq_weight_one]
     exact hP hd
@@ -362,7 +363,7 @@ theorem lineSpan_eq_top : lineSpan n = ⊤ := by
     exact hmono d hd
   rw [eq_top_iff]
   rintro P -
-  obtain ⟨Q, hQ, hQP⟩ := hle P.2
+  obtain ⟨Q, hQ, hQP⟩ := hle P.property
   have : P = Q := Subtype.ext hQP.symm
   rw [this]; exact hQ
 

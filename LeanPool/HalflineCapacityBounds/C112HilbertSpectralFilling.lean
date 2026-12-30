@@ -57,7 +57,7 @@ theorem positiveModeIndices_infinite_of_trials (b : HilbertBasis ι ℂ H)
   let s := hfinite.toFinset
   obtain ⟨f, hform⟩ := htrial (s.card + 1)
   let L : EuclideanSpace ℂ (Fin (s.card + 1)) →ₗ[ℂ] (s → ℂ) :=
-    LinearMap.pi (fun i => (innerSL ℂ (e i.1)).toLinearMap.comp f.toLinearMap)
+    LinearMap.pi (fun i => (innerSL ℂ (e i.val)).toLinearMap.comp f.toLinearMap)
   have hker : L.ker ≠ ⊥ := by
     intro h
     have hdim := LinearMap.finrank_le_finrank_of_injective (LinearMap.ker_eq_bot.mp h)

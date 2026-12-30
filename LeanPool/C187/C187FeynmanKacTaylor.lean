@@ -263,13 +263,13 @@ theorem compact_operator_expansion_of_pointwise_remainder
         ext k
         change coeff (f₁ + f₂) k = coeff f₁ k + coeff f₂ k
         exact tendsto_nhds_unique ((hU (f₁ + f₂)).tendsto_at k) (by
-          simpa only [map_add, ContinuousMap.add_apply] using
+          simpa only [map_add, add_apply] using
             ((hU f₁).tendsto_at k).add ((hU f₂).tendsto_at k))
       map_smul' := fun t f => by
         ext k
         change coeff (t • f) k = t * coeff f k
         exact tendsto_nhds_unique ((hU (t • f)).tendsto_at k) (by
-          simpa only [map_smul, ContinuousMap.smul_apply, smul_eq_mul] using
+          simpa only [map_smul, smul_apply, smul_eq_mul] using
             ((hU f).tendsto_at k).const_mul t) }
   have hL (f : E) : ‖L f‖ ≤ B * ‖f‖ :=
     (ContinuousMap.norm_le _ (mul_nonneg hB (norm_nonneg _))).2 (hcoeff f)

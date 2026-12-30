@@ -66,7 +66,7 @@ def toGraph (G : (⊤ : SimpleGraph α).Subgraph) : Graph α (Sym2 α) where
   eq_or_eq_of_isLink_of_isLink _ _ _ _ _ he hf := by grind
   edge_mem_iff_exists_isLink e := by
     induction e with
-    | h u v =>
+    | mk u v =>
       simp only [Subgraph.mem_edgeSet]
       exact ⟨fun h ↦ ⟨u, v, rfl, h⟩, fun ⟨x, y, heq, hadj⟩ ↦ by
         rw [G.adj_congr_of_sym2 heq]

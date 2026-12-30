@@ -26,7 +26,7 @@ open Fintype Function Matrix
 
 variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰}
 
-lemma Filling.reduction_apply_congr {k} l i w {a b} (h : k.1.1 a b = l.1.1 a b) :
+lemma Filling.reduction_apply_congr {k} l i w {a b} (h : k.val.val a b = l.val.val a b) :
     S.reduction k i w a b = S.reduction l i w a b := congr(⟦⟨$h _, _⟩⟧)
 
 lemma Filling.exists_reduceAboveG_eq (t : ∀ _, _) : ∃ y, ∀ x, S.reduceAboveG x y = t x := ⟨∑ x,
@@ -37,8 +37,8 @@ lemma Filling.exists_reduceAboveG_eq (t : ∀ _, _) : ∃ y, ∀ x, S.reduceAbov
 
 /-- At the chosen place w, the component s_w (its inverse adjoint if d.1 is true, that is,
 modulo wBar) fixes the nonzero vector of the span of the frame with coordinates d.2. -/
-def Filling.vectorFixer {i} (w : S.chosenPlaces i) (d : _ × {v : _ → ResField w.1 // v ≠ 0}) :=
-  (MulAction.stabilizer _ (inclMatrix _ 𝔰.besselFrame *ᵥ d.2.1)).comap (.mk' (fun s : S.GRes ↦
+def Filling.vectorFixer {i} (w : S.chosenPlaces i) (d : _ × {v : _ → ResField w.val // v ≠ 0}) :=
+  (MulAction.stabilizer _ (inclMatrix _ 𝔰.besselFrame *ᵥ d.2.val)).comap (.mk' (fun s : S.GRes ↦
   S.idOrInvAdjoint d.1 (s i w)) (by simp))
 
 /-- For some finite set of primes w or wBar above g with product of norms at least x, s fixes
@@ -49,7 +49,7 @@ def Filling.FixesNormAtLeast s x := ∃ A : Finset ((Σ i, S.chosenPlaces i) × 
 /-- The s fixing the given vector d_w at each w in Σ and, unless Σ holds all chosen places above
 q₀, having all leading minors of Z(s_w) nonzero at some chosen w above q₀. -/
 def Filling.fixingSet Sg (d : ∀ _, _) := {s | (∀ w ∈ Sg, s ∈ S.vectorFixer (i := 0) w (d w)) ∧
-    (Sg = Finset.univ ∨ ∃ w, ∀ l, leadingMinor ((S.latMiddle _).frameGram (s 0 w).1) l ≠ 0)}
+    (Sg = Finset.univ ∨ ∃ w, ∀ l, leadingMinor ((S.latMiddle _).frameGram (s 0 w).val) l ≠ 0)}
 
 variable {R} [CommRing R] {𝔰 : Shape} (T : 𝔰.Form R)
 
@@ -66,12 +66,13 @@ def commonLink :=
 
 /-- The frames f and γf satisfy fx = γfy for some coefficient vectors x, y that vanish at
 indices above a and have x_a = c, y_a = c'. -/
-def HasCommonFlagVector a := ∃ x y, frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y ∧ x a = c ∧ y a = c' ∧
+def HasCommonFlagVector a := ∃ x y, frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y ∧ x a = c ∧ y a =
+    c' ∧
   ∀ b > a, x b = 0 ∧ y b = 0
 
 /-- For one c with c cBar = 1 and every index a ≥ j (counted from 0), the flags of f and γf share
 a vector with leading coefficients c and 1 at a. -/
-def IsNormalForm (j : ℕ) (γ : T.G) := ∃ c, c * star c = 1 ∧ ∀ a, j ≤ a.1 →
+def IsNormalForm (j : ℕ) (γ : T.G) := ∃ c, c * star c = 1 ∧ ∀ a, j ≤ a.val →
   HasCommonFlagVector γ c 1 a
 
 variable (S : Filling E 𝔰) (c : _)
@@ -86,11 +87,11 @@ abbrev Filling.linkForm := (S.ratMiddle E).fromBlocks 0 0 (-S.ratMiddle E)
 
 /-- For a class c, the inverse of the matrix `Filling.classBasis` c; it takes rational coordinates
 to coordinates in the basis of the lattice h_cΛ₀. -/
-def Filling.classCoord := (S.classBasis c)⁻¹.1
+def Filling.classCoord := (S.classBasis c)⁻¹.val
 
 /-- The matrix whose columns are the standard basis vectors of X₀, written in the basis of the
 middle part of the lattice of the class c. -/
-def Filling.classCoordX₀ (c : S.Classes) := middleBaseChange 𝔰 S.piBar * c.out⁻¹.1.1
+def Filling.classCoordX₀ (c : S.Classes) := middleBaseChange 𝔰 S.piBar * c.out⁻¹.val.val
 
 /-- The real number |SBar|·#{c}·N^{−kf}·(2τ²)^i, with #{c} the number of classes, k = |κ| and f
 the number of infinite places; SBar is the reduction of the Bessel subgroup
@@ -102,7 +103,7 @@ variable (j) (γ : S.G E)
 
 /-- γ has level j ≤ ϱ+1: `IsNormalForm` j holds, the leading minor D_j of Z(γ) is nonzero, and 𝐠(γ)
 ≠ 0 exactly when j = ϱ+1. -/
-def Filling.HasLevel := IsNormalForm j.1 γ ∧ leadingMinor (S.frameProducts γ) j ≠ 0 ∧
+def Filling.HasLevel := IsNormalForm j.val γ ∧ leadingMinor (S.frameProducts γ) j ≠ 0 ∧
   (𝔰.ϱ < j ↔ S.termDisc γ ≠ 0)
 
 /-- γ and γ' are congruent terms: both lie over (c, s, c') for one and the same s in the finite

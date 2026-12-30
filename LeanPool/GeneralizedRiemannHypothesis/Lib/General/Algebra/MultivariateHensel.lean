@@ -34,7 +34,7 @@ lemma IsAICLocal.multivariate_hensel {A} [CommRing A] [IsAICLocal A] {ι} [Finit
     Ideal.Quotient.liftₐ _ (aeval 0) ((RingHom.ker _).span_le.2 (by simp_all [Set.subset_def,
     constantCoeff]))) Z.jacobian (by erw [jacobian_eq_jacobiMatrix_det, (aeval 0).map_det,
     (_ : DFunLike.coe .. = 1)] <;> aesop (add simp [Matrix.one_apply, coeff_pderiv,
-    constantCoeff])) : Away Z.jacobian →ₐ[A] ResidueField A) ⊥)
+    constantCoeff])) : Away Z.jacobian →ₐ[A] ResidueField A).toRingHom ⊥)
   obtain ⟨⟨a, h, e⟩, l⟩ :=
     (P.hasMap.map (liftAlgHom _ (.mk0 _ hf))).imp_left (IsAIC.exists_root_map_eq P.monic_f)
   exact ⟨_, (by simpa [↓comp_aeval_apply, Z, naive] using congr(((P.lift a ⟨h, by simp_all [← e,

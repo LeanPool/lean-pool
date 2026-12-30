@@ -292,7 +292,7 @@ theorem lps_velocity_memLp_four_of_uniform_h1_slices
       _ < ⊤ := ENNReal.mul_lt_top (ENNReal.pow_lt_top hC) (by simp)
   have hphysical' : MemLp u' (ENNReal.ofReal (4 : ℝ))
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) := by
-    rw [memLp_iff,
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
       eLpNorm_eq_lintegral_rpow_eNorm_toReal
         (by norm_num) ENNReal.ofReal_ne_top
         (hu'm.aestronglyMeasurable)]

@@ -27,24 +27,24 @@ theorem P4818T1BoundaryRecovery (K : DiamondParameter)
     (P : GaussianInt → Prop)
     (hH : ∀ x, x ∈ P4818T1HalfOpen K → P x)
     (ha : ∀ x, x ∈ DiamondVertexDomains K false →
-      x + ⟨0, -(2 * K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
-      (P x ↔ P (x + ⟨0, -(2 * K.1 : Int)⟩)))
+      x + ⟨0, -(2 * K.val : Int)⟩ ∈ DiamondVertexDomains K false →
+      (P x ↔ P (x + ⟨0, -(2 * K.val : Int)⟩)))
     (hb : ∀ x, x ∈ DiamondVertexDomains K false →
-      x + ⟨(K.1 + 1 : Int), (K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
-      (P x ↔ P (x + ⟨(K.1 + 1 : Int), (K.1 : Int)⟩)))
+      x + ⟨(K.val + 1 : Int), (K.val : Int)⟩ ∈ DiamondVertexDomains K false →
+      (P x ↔ P (x + ⟨(K.val + 1 : Int), (K.val : Int)⟩)))
     (hc : ∀ x, x ∈ DiamondVertexDomains K false →
-      x + ⟨-(K.1 : Int) - 1, (K.1 : Int)⟩ ∈ DiamondVertexDomains K false →
-      (P x ↔ P (x + ⟨-(K.1 : Int) - 1, (K.1 : Int)⟩))) :
+      x + ⟨-(K.val : Int) - 1, (K.val : Int)⟩ ∈ DiamondVertexDomains K false →
+      (P x ↔ P (x + ⟨-(K.val : Int) - 1, (K.val : Int)⟩))) :
     ∀ x, x ∈ DiamondVertexDomains K false → P x := by
 -- BODY
   classical
-  let k : Int := K.1
+  let k : Int := K.val
   let a : GaussianInt := ⟨0, -2 * k⟩
   let b : GaussianInt := ⟨k + 1, k⟩
   let c : GaussianInt := ⟨-k - 1, k⟩
   have hk : 0 < k := by
     dsimp [k]
-    exact_mod_cast K.2
+    exact_mod_cast K.property
   obtain ⟨_, hA, hB, hC⟩ := P4818T1ClosedOverlaps K
   have ha' : ∀ x, x ∈ DiamondVertexDomains K false →
       x + a ∈ DiamondVertexDomains K false → (P x ↔ P (x + a)) := by

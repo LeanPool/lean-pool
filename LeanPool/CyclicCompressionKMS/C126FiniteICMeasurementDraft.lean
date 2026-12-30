@@ -67,14 +67,14 @@ theorem outer_posSemidef {A : Type} (v : A → ℂ) : (outer v).PosSemidef :=
 No division by any Born probability occurs. -/
 def effect (d : ℕ) : Outcome d → Matrix (Fin d) (Fin d) ℂ
   | .inl i => ((c d)⁻¹ : ℝ) • outer (unit i)
-  | .inr (ij,s) => ((realTwo * c d)⁻¹ : ℝ) • outer (ray ij.1.1 ij.1.2 (phase s))
+  | .inr (ij,s) => ((realTwo * c d)⁻¹ : ℝ) • outer (ray ij.val.1 ij.val.2 (phase s))
 
 theorem effect_posSemidef {d : ℕ} (hd : 0 < d) (y : Outcome d) :
     (effect d y).PosSemidef := by
   cases y with
   | inl i => exact (outer_posSemidef _).smul (inv_nonneg.mpr (c_pos hd).le)
   | inr q =>
-      exact (outer_posSemidef (ray q.1.1.1 q.1.1.2 (phase q.2))).smul
+      exact (outer_posSemidef (ray q.1.val.1 q.1.val.2 (phase q.2))).smul
         (inv_nonneg.mpr (mul_nonneg (by norm_num) (c_pos hd).le))
 
 /-- The actual raw complex Born trace coefficient; not a postulated law. -/
@@ -150,10 +150,10 @@ theorem reconstruct_diag {d : ℕ} (f : Outcome d → ℝ) (i : Fin d) :
 
 theorem reconstruct_upper {d : ℕ} (f : Outcome d → ℝ)
     (q : Pair d) :
-    reconstruct f q.1.1 q.1.2 = (c d / 2 : ℝ) •
+    reconstruct f q.val.1 q.val.2 = (c d / 2 : ℝ) •
       (((f (pairOutcome q false false) - f (pairOutcome q false true) : ℝ) : ℂ) +
        Complex.I * ((f (pairOutcome q true true) - f (pairOutcome q true false) : ℝ) : ℂ)) := by
-  simp only [reconstruct, q.2, dite_true]
+  simp only [reconstruct, q.property, dite_true]
 
 /-- Local algebra identity validating BOTH signs independently of positivity. -/
 theorem complex_differences (z : ℂ) :

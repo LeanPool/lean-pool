@@ -41,31 +41,31 @@ def pullPos (j : X → Y) (pos : Set Y → Y → Y → Y → Prop) : Set X → X
 theorem isCompact_of_isClosedDisc {T : Type*} [TopologicalSpace T] {D : Set T}
   (hD : IsClosedDisc D) : IsCompact D := by
   obtain ⟨e⟩ := hD
-  have : D = range fun z ↦ (e z).1 := by
+  have : D = range fun z ↦ (e z).val := by
     ext x
     constructor
     · intro hx
       exact ⟨e.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨z, rfl⟩
-      exact (e z).2
+      exact (e z).property
   rw [this]
   have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.1 (isCompact_closedBall 0 1)
-  exact isCompact_range (continuous_subtype_val.comp e.continuous)
+  exact isCompact_range (continuous_subtypeVal.comp e.continuous)
 
 theorem isPreconnected_of_isClosedDisc {T : Type*} [TopologicalSpace T] {D : Set T}
   (hD : IsClosedDisc D) : IsPreconnected D := by
   obtain ⟨e⟩ := hD
-  have : D = range fun z ↦ (e z).1 := by
+  have : D = range fun z ↦ (e z).val := by
     ext x
     constructor
     · intro hx
       exact ⟨e.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨z, rfl⟩
-      exact (e z).2
+      exact (e z).property
   rw [this]
   have : PreconnectedSpace ClosedUnitDisc :=
     isPreconnected_iff_preconnectedSpace.1 (convex_closedBall (0 : EuclideanPlane) 1).isPreconnected
-  exact isPreconnected_range (continuous_subtype_val.comp e.continuous)
+  exact isPreconnected_range (continuous_subtypeVal.comp e.continuous)
 
 omit [T2Space X] in
 theorem IsPartialOrientation.pull {𝓕 : Set (Set X)} {𝓖 : Set (Set Y)} {pos : Set Y → Y → Y → Y
@@ -77,19 +77,19 @@ theorem IsPartialOrientation.pull {𝓕 : Set (Set X)} {𝓖 : Set (Set Y)} {pos
     obtain ⟨hd', hb'⟩ := isClosedDisc_image_injOn hd hcj hij
     obtain ⟨φ', hc, hi, hr, hφ⟩ := h.dir _ hG hd'
     have hcpt : CompactSpace Δ := isCompact_iff_compactSpace.1 (isCompact_of_isClosedDisc hd)
-    let f : Δ → j '' Δ := fun x ↦ ⟨j x.1, mem_image_of_mem _ x.2⟩
+    let f : Δ → j '' Δ := fun x ↦ ⟨j x.val, mem_image_of_mem _ x.property⟩
     have hf : Continuous f := Continuous.subtype_mk (continuousOn_iff_continuous_domRestrict.1 hcj)
       _
-    have hbij : Function.Bijective f := ⟨fun x y he ↦ Subtype.ext (hij x.2 y.2
+    have hbij : Function.Bijective f := ⟨fun x y he ↦ Subtype.ext (hij x.property y.property
       (congrArg Subtype.val he)), fun ⟨_, x, hx, rfl⟩ ↦ ⟨⟨x, hx⟩, rfl⟩⟩
     let e : Δ ≃ₜ j '' Δ := hf.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hbij)
     have hmem : ∀ z, φ' z ∈ j '' Δ := fun z ↦ Surface.discBd_subset _ (hr ▸ mem_range_self z)
-    let φ : Circle → X := fun z ↦ (e.symm ⟨φ' z, hmem z⟩).1
+    let φ : Circle → X := fun z ↦ (e.symm ⟨φ' z, hmem z⟩).val
     have hjφ : ∀ z, j (φ z) = φ' z := fun z ↦ by
-      have : (e (e.symm ⟨φ' z, hmem z⟩)).1 = φ' z := by rw [e.apply_symm_apply]
+      have : (e (e.symm ⟨φ' z, hmem z⟩)).val = φ' z := by rw [e.apply_symm_apply]
       exact this
-    have hφΔ : ∀ z, φ z ∈ Δ := fun z ↦ (e.symm _).2
-    refine ⟨φ, continuous_subtype_val.comp (e.symm.continuous.comp (hc.subtype_mk hmem)),
+    have hφΔ : ∀ z, φ z ∈ Δ := fun z ↦ (e.symm _).property
+    refine ⟨φ, continuous_subtypeVal.comp (e.symm.continuous.comp (hc.subtype_mk hmem)),
       fun x y he ↦ hi (by rw [← hjφ, ← hjφ, he]), ?_,
       fun a b c hab hbc hac ↦ ?_⟩
     · ext x

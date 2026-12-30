@@ -157,14 +157,14 @@ theorem exists_boundary_drawing_of_ncard_le_three {K : Graph α β}
     refine ⟨Γ, Δ, hΔ, fun x hx => (hU hx).1, ?_⟩
     intro x hx
     let v := Γ.iso.vertexEquiv.symm ⟨x, hx⟩
-    have hv : v.1 ∈ N.Ω.bar := by
+    have hv : v.val ∈ N.Ω.bar := by
       rw [hΩ]
-      change v.1 ∈ {x | x ∈ L}
+      change v.val ∈ {x | x ∈ L}
       rw [hL]
-      exact v.2
-    have hsub := (hbd v.1 v.2).mpr hv
+      exact v.property
+    have hsub := (hbd v.val v.property).mpr hv
     apply hsub
-    refine ⟨v.2, ?_⟩
+    refine ⟨v.property, ?_⟩
     simp [v]
   · have hVe : V(K) = ∅ := not_nonempty_iff_eq_empty.mp hne
     have hEe : E(K) = ∅ := by
@@ -189,7 +189,7 @@ theorem exists_disc_drawing_of_ncard_le_three {K : Graph α β}
     (hXK : X ⊆ V(K)) (hX : X.ncard ≤ 3) {g : α → S} (hg : InjOn g X)
     (hgD : MapsTo g X (discBd D)) :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ discBd D = g '' X ∧
-      ∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1 := by
+      ∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val := by
   classical
   obtain ⟨Y, Δ, hΔ, hYU, hYV⟩ := exists_boundary_drawing_of_ncard_le_three hV hE hc
   exact place_boundary_drawing hV Y hΔ hYU hYV hD hXK hX hg hgD
@@ -207,7 +207,7 @@ theorem exists_piece_drawing_of_ncard_le_three {H₁ : Drawing S} {K : Graph α 
     (hrigid : ∀ F : Set S, F ⊆ D → IsOArc F → F ∩ H₁.U ⊆ H₁.V →
       (F ∩ H₁.V).ncard ≤ 2 → ∃ Δ' : Set S, Δ' ⊆ D ∧ IsDial H₁ F Δ') :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ subBd D = g '' X ∧
-      (∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1) ∧
+      (∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val) ∧
       (∀ v ∈ H₁.V, graphDrawingVertexSet Γ (η.vMap v) = {v}) ∧
       ∀ e ∈ H₁.E, graphDrawingEdgeSet Γ (η.eMap e) = e := by
   obtain ⟨Y, hYU, hYbd, hYg⟩ := exists_disc_drawing_of_ncard_le_three hV hE hc hD hXK hX hg
@@ -285,7 +285,7 @@ theorem exists_extending_drawing_of_threeSegregation [ConnectedSpace S]
   have hmember : ∀ S₀ ∈ S_seg,
       ∃ Γ : GraphDrawing S₀.G S, Γ.drawing.U ⊆ α_disc S₀ ∧
         Γ.drawing.U ∩ subBd (α_disc S₀) = α_pt '' S₀.Ω.bar ∧
-        (∀ v : V(S₀.G), v.1 ∈ S₀.Ω.bar → (Γ.iso.vertexEquiv v).1 = α_pt v.1) ∧
+        (∀ v : V(S₀.G), v.val ∈ S₀.Ω.bar → (Γ.iso.vertexEquiv v).val = α_pt v.val) ∧
         (∀ v ∈ H.V, v ∈ α_disc S₀ → graphDrawingVertexSet Γ (η.vMap v) = {v}) ∧
         ∀ e ∈ H.E, e ⊆ α_disc S₀ → graphDrawingEdgeSet Γ (η.eMap e) = e := by
     intro S₀ hS₀
@@ -338,10 +338,10 @@ theorem exists_extending_drawing_of_threeSegregation [ConnectedSpace S]
   · intro v hv'
     have hvG : η.vMap v ∈ V(G) := η.imageGraph_le.vertexSet_mono (η.bijOn_v.mapsTo hv')
     have heq := (hv ⟨η.vMap v, hvG⟩).trans (hηv v hv')
-    exact heq ▸ (Γ.iso.vertexEquiv ⟨η.vMap v, hvG⟩).2
+    exact heq ▸ (Γ.iso.vertexEquiv ⟨η.vMap v, hvG⟩).property
   · intro e he'
     have heG : η.eMap e ∈ E(G) := η.imageGraph_le.edgeSet_mono (η.bijOn_e.mapsTo he')
     have heq := (graphDrawingEdgeSet_eq Γ heG).symm.trans (hηe e he')
-    exact heq ▸ (Γ.iso.edgeEquiv ⟨η.eMap e, heG⟩).2
+    exact heq ▸ (Γ.iso.edgeEquiv ⟨η.eMap e, heG⟩).property
 
 end GraphMinor.GM14

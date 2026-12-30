@@ -899,38 +899,36 @@ private lemma coordinate_error_bound {u v w : ℂ} {a b : ℝ}
     _ ≤ ‖u - v‖ + ‖v - w‖ := norm_add_le _ _
     _ ≤ a + b := add_le_add huv hvw
 
+private lemma norm_le_one_of_mem_ball_neg_half {w : ℂ} (h : w ∈ ball (-1 / 2 : ℂ) (1 / 200)) :
+    ‖w‖ ≤ 1 := by
+  have h3 := mem_ball_iff_norm.1 h
+  have h4 := norm_le_norm_add_norm_sub' w (-1 / 2)
+  have h5 : ‖(-1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+  linarith
+
 /-- **Lemma 20.2, one block**, on an interval of parameters, for the family of records with the
 root coordinates `Loc` of
 Section 18. The errors are `≤ 1`, so `C₁₂ = 1` for large `q` (the paper only claims an absolute
 constant). -/
-theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Near.Schottky)
-    (hc : ∀ i, DifferentiableOn ℂ (S i).c (ball 0 r)) (hh : ∀ i, 0 < (S i).h ∧ (S i).h < (S i).n)
-    {Rt : ι → Root} {c : ι → Comp} (hloc : ∃ (C : ℝ) (j₀ k₀ : ℕ), ∀ i, k₀ ≤ (S i).k → Loc (Rt i)
-        (c i) C j₀)
-    (hcF : ∀ i, (c i).F 0 = (S i).comp.F 0) (hc0 : ∀ i, (c i).z0 0 = (S i).comp.z0 0) (hch : ∀ i,
-        (c i).zh 0 = (S i).comp.zh 0) :
-    ∀ᶠ i in L, ∀ s t : ℝ, s ≤ t → ∀ v τ : ℝ → ℂ, ContinuousOn v (Icc s t) →
-      (∀ d ∈ Icc s t, Tq (S i).q (v d) (τ d) ∧ ‖τ d‖ ≤ ((S i).q : ℝ) ^ (1 / 3 : ℝ)
-          ∧ 0 < (S i).G (v d) 0) → ∀ a : ℕ,
-      (∀ d ∈ Icc s t, ∀ b, b = a ∨ b = a + 1 →
-        ‖pos (S i).comp (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * (b * (S i).q + JJ (S i).q)))‖
-            < 1 / 50 ∧
-        ‖(S i).comp.A (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * (b * (S i).q + JJ (S i).q)))‖ ≤
-            ((S i).q : ℝ) ^ (1 / 3 : ℝ)) →
-      ∃ x : ℝ → ℂ, ContinuousOn x (Icc s t) ∧ ∀ d ∈ Icc s t,
-        (Rt i).F^[JJ (S i).q] ((c i).psi (x d)) ∈ Om ((Rt i).D 0) (c i) (JJ (S i).q)
-            (cOm * JJ (S i).q) ∧
-        ‖x d - τ d + (S i).comp.A (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * (a * (S i).q + JJ
-            (S i).q)))‖ ≤ 1 ∧
-        ‖(c i).phi ((Rt i).F^[JJ (S i).q] ((c i).psi (x d))) - JJ (S i).q -
-          (S i).comp.A (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * ((a + 1) * (S i).q + JJ (S
-              i).q)))‖ ≤ 1 := by
+theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Near.Schottky) (hc :
+    ∀ i, DifferentiableOn ℂ (S i).c (ball 0 r)) (hh : ∀ i, 0 < (S i).h ∧ (S i).h < (S i).n) {Rt :
+    ι → Root} {c : ι → Comp} (hloc : ∃ (C : ℝ) (j₀ k₀ : ℕ), ∀ i, k₀ ≤ (S i).k → Loc (Rt i) (c i) C
+    j₀) (hcF : ∀ i, (c i).F 0 = (S i).comp.F 0) (hc0 : ∀ i, (c i).z0 0 = (S i).comp.z0 0) (hch : ∀
+    i, (c i).zh 0 = (S i).comp.zh 0) : ∀ᶠ i in L, ∀ s t : ℝ, s ≤ t → ∀ v τ : ℝ → ℂ, ContinuousOn v
+    (Icc s t) → (∀ d ∈ Icc s t, Tq (S i).q (v d) (τ d) ∧ ‖τ d‖ ≤ ((S i).q : ℝ) ^ (1 / 3 : ℝ) ∧ 0 <
+    (S i).G (v d) 0) → ∀ a : ℕ, (∀ d ∈ Icc s t, ∀ b, b = a ∨ b = a + 1 → ‖pos (S i).comp (JJ (S
+    i).q) (v d) ((S i).z (v d) ((S i).n * (b * (S i).q + JJ (S i).q)))‖ < 1 / 50 ∧ ‖(S i).comp.A
+    (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * (b * (S i).q + JJ (S i).q)))‖ ≤ ((S i).q : ℝ) ^
+    (1 / 3 : ℝ)) → ∃ x : ℝ → ℂ, ContinuousOn x (Icc s t) ∧ ∀ d ∈ Icc s t, (Rt i).F^[JJ (S i).q]
+    ((c i).psi (x d)) ∈ Om ((Rt i).D 0) (c i) (JJ (S i).q) (cOm * JJ (S i).q) ∧ ‖x d - τ d + (S
+    i).comp.A (JJ (S i).q) (v d) ((S i).z (v d) ((S i).n * (a * (S i).q + JJ (S i).q)))‖ ≤ 1 ∧ ‖(c
+    i).phi ((Rt i).F^[JJ (S i).q] ((c i).psi (x d))) - JJ (S i).q - (S i).comp.A (JJ (S i).q) (v
+    d) ((S i).z (v d) ((S i).n * ((a + 1) * (S i).q + JJ (S i).q)))‖ ≤ 1 := by
   obtain ⟨CL, j₀, k₀, hloc⟩ := hloc
   obtain ⟨Sc, hSc⟩ := hS 1
-  have hSc : ∀ g : ℂ → ℂ, DifferentiableOn ℂ g (ball 0 1) → (∀ z ∈ ball (0 : ℂ) 1,
-      g z ≠ 0 ∧ g z ≠ 1) → ‖g 0‖ ≤ 1 →
-      ∀ z : ℂ, ‖z‖ ≤ 1 / 2 → ‖g z‖ ≤ max Sc 1 := fun g h1 h2 h3 z hz => (hSc g h1 h2 h3 z
-          hz).trans (le_max_left _ _)
+  have hSc : ∀ g : ℂ → ℂ, DifferentiableOn ℂ g (ball 0 1) → (∀ z ∈ ball (0 : ℂ) 1, g z ≠ 0 ∧ g z ≠
+      1) → ‖g 0‖ ≤ 1 → ∀ z : ℂ, ‖z‖ ≤ 1 / 2 → ‖g z‖ ≤ max Sc 1 := fun g h1 h2 h3 z hz => (hSc g h1
+      h2 h3 z hz).trans (le_max_left _ _)
   set Sm := max Sc 1 with hSm
   have hSm1 : 1 ≤ Sm := le_max_right _ _
   obtain ⟨Ce, hCe, h1⟩ := exit_pt H hL
@@ -946,30 +944,25 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
   have hJr : Tendsto (fun i => ((JJ (S i).q : ℕ) : ℝ)) L atTop := tendsto_natCast_atTop_atTop.comp
       hL.J_top
   filter_upwards [h1, h2, inj_J H hL, (hL.k_top H).eventually_ge_atTop (max k₀ k₁),
-      hL.J_top.eventually_ge_atTop (max J₁ (2 * j₀)),
-    hJr.eventually_ge_atTop (32000 * |CL| + 4 * Ce + 1 / r + 8 * |CL| / cOm + 40000 / cOm),
-        q3_J hL (show 0 < cOm / 4000 by positivity),
-    qv_le hL, Jv_small hL (show 0 < 1 / (1000 * K) by positivity), JJ_sq hL (show (0 : ℝ)
-        < 1 / 4 by norm_num),
-    hL.qr.eventually_gt_atTop 0, Jv_small hL hcw]
-    with i b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 s t hst v τ hv hvτ a hab
+    hL.J_top.eventually_ge_atTop (max J₁ (2 * j₀)), hJr.eventually_ge_atTop (32000 * |CL| + 4 * Ce
+    + 1 / r + 8 * |CL| / cOm + 40000 / cOm), q3_J hL (show 0 < cOm / 4000 by positivity), qv_le
+    hL, Jv_small hL (show 0 < 1 / (1000 * K) by positivity), JJ_sq hL (show (0 : ℝ) < 1 / 4 by
+    norm_num), hL.qr.eventually_gt_atTop 0, Jv_small hL hcw] with i b1 b2 b3 b4 b5 b6 b7 b8 b9 b10
+    b11 b12 s t hst v τ hv hvτ a hab
   simp only [max_le_iff] at b4 b5
   set q := (S i).q with hq
   set J := JJ q with hJ
   set n := (S i).n with hn
   have L0 := hloc i b4.1
-  obtain ⟨hJ0, hBig, hJc, hJCL, hρr, hCeJ⟩ :=
-    block_size_estimates hCe hr b5.2 b6
+  obtain ⟨hJ0, hBig, hJc, hJCL, hρr, hCeJ⟩ := block_size_estimates hCe hr b5.2 b6
   have hJ1 : 1 ≤ J := by exact_mod_cast hJ0
   have hJ1' : (1 : ℝ) ≤ J := by exact_mod_cast hJ1
   have hJJ : (J : ℝ) ≤ J ^ 2 := JJ_le_sq q
-  have h2J : J ≤ q := by
-    have : (J : ℝ) ≤ q := by linarith
-    exact_mod_cast this
+  have h2J : J ≤ q := by exact_mod_cast (show (J : ℝ) ≤ q by linarith)
   -- extension of the parameter to the real line
   set pr : ℝ → ℝ := fun d => (projIcc s t hst d : ℝ) with hpr
-  have hprc : Continuous pr := continuous_subtype_val.comp continuous_projIcc
-  have hprm : ∀ d, pr d ∈ Icc s t := fun d => (projIcc s t hst d).2
+  have hprc : Continuous pr := continuous_subtypeVal.comp continuous_projIcc
+  have hprm : ∀ d, pr d ∈ Icc s t := fun d => (projIcc s t hst d).property
   have hpre : ∀ d ∈ Icc s t, pr d = d := fun d hd => by simp [hpr, projIcc_of_mem hst hd]
   set V : ℝ → ℂ := fun d => v (pr d) with hV
   have hVc : Continuous V := hv.comp_continuous hprc hprm
@@ -997,8 +990,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     congr 2
     have : a * q + q = (a + 1) * q := by ring
     omega
-  have hQc : Continuous Q :=
-    (Sib20.iter_diffOn hcJ (differentiableOn_const 0) (n * (a * q + q -
+  have hQc : Continuous Q := (Sib20.iter_diffOn hcJ (differentiableOn_const 0) (n * (a * q + q -
         J))).continuousOn.comp_continuous hVc hVD
   have hPz : ∀ d, ∀ m ≤ 4 * J * n, P d ≠ (S i).z (V d) m := fun d m hm he => by
     have hVr : ‖V d‖ < r := by have := mem_ball_zero_iff.1 (hVD d); linarith
@@ -1031,14 +1023,10 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     rw [div_le_iff₀ (by positivity)]
     have : cOm / 4000 * (J : ℝ) ≤ 1 / 1000 * J := mul_le_mul_of_nonneg_right (by linarith) hJ0.le
     nlinarith
-  have hQ1 : ∀ d, ‖pos (S i).comp J (V d) (Q d)‖ ≤ 1 := fun d => by
-    have h3 := mem_ball_iff_norm.1 (hQpos d)
-    have h4 := norm_le_norm_add_norm_sub' (pos (S i).comp J (V d) (Q d)) (-1 / 2)
-    have h5 : ‖(-1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
-    linarith
-  obtain ⟨Q0, P0, hQ0c, he0, hcar⟩ := carry Sl (S i) hJ1 (show (0 : ℝ) < 1 / J by positivity)
-      hSc hcJ (hh i) b3 hVc hVρ hQc hPQ hPz hQ1
-    (fun d => (hPpos d).trans (by norm_num))
+  have hQ1 : ∀ d, ‖pos (S i).comp J (V d) (Q d)‖ ≤ 1 := fun d =>
+    norm_le_one_of_mem_ball_neg_half (hQpos d)
+  obtain ⟨Q0, P0, hQ0c, he0, hcar⟩ := carry Sl (S i) hJ1 (show (0 : ℝ) < 1 / J by positivity) hSc
+    hcJ (hh i) b3 hVc hVρ hQc hPQ hPz hQ1 (fun d => (hPpos d).trans (by norm_num))
   have hdE : ∀ d, 8 * Sm / (1 / (J : ℝ)) * ‖V d‖ = 8 * Sm * (J * ‖V d‖) := fun d => by field_simp
   have hq0 : ∀ d, ‖pos (S i).comp J 0 (Q0 d) - pos (S i).comp J (V d) (Q d)‖ ≤ 8 * Sm * (J * ‖V
       d‖) := fun d => by
@@ -1100,8 +1088,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
       linarith only [h3, hJCL, hJc])
   have hCL : 8 * CL / J ≤ 1 / 4 := by
     rw [div_le_iff₀ hJ0]
-    linarith only [hJCL, le_abs_self CL, hc4,
-      mul_le_mul_of_nonneg_right hcO1 hJ0.le]
+    linarith only [hJCL, le_abs_self CL, hc4, mul_le_mul_of_nonneg_right hcO1 hJ0.le]
   have hCL2 : 2 * CL / J ≤ 1 / 4 := by
     rw [div_le_iff₀ hJ0] at hCL ⊢
     linarith only [hCL, hJ0]
@@ -1121,8 +1108,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     rw [sub_add_sub_cancel, ← sub_add] at h4
     linarith
   · have h4 := norm_add_le ((c i).phi (P0 d) - J - (S i).comp.A J 0 (P0 d)) ((S i).comp.A J 0 (P0
-      d) -
-      (S i).comp.A J (v d) ((S i).z (v d) (n * ((a + 1) * q + J))))
+      d) - (S i).comp.A J (v d) ((S i).z (v d) (n * ((a + 1) * q + J))))
     rw [sub_add_sub_cancel] at h4
     linarith
 

@@ -139,7 +139,7 @@ theorem avoid [Finite I] (p : I → Submodule K V) (hp : ∀ i, p i ≠ ⊤)
   let := Fintype.ofFinite I
   by_contra! h
   have low : Nat.card V ≤ Nat.card ((i : I) × p i) := by
-    apply Nat.card_le_card_of_surjective (fun x => x.2.1)
+    apply Nat.card_le_card_of_surjective (fun x => x.2.val)
     intro v
     obtain ⟨i, hi⟩ := h v
     exact ⟨⟨i, v, hi⟩, rfl⟩
@@ -237,13 +237,13 @@ theorem splitFlag (F D : Submodule K V) (h : F ≤ D)
       exact ⟨b, by rw [lt, ts, heq]⟩
     · rintro ⟨b,rfl⟩
       rw [lt, ts]
-      exact (s b).2
+      exact (s b).property
 
 end linear
 
 theorem rank_fRows [Fact q.Prime] : Module.finrank (ZMod q) P.fRows = P.F.card := by
   let e : P.fRows ≃ₗ[ZMod q] (P.F → ZMod q) := {
-    toFun v x := v.1 x
+    toFun v x := v.val x
     map_add' _ _ := rfl
     map_smul' _ _ := rfl
     invFun a := ⟨fun w => if h : w ∈ P.F then a ⟨w,h⟩ else 0, by
@@ -253,8 +253,8 @@ theorem rank_fRows [Fact q.Prime] : Module.finrank (ZMod q) P.fRows = P.F.card :
       ext w
       by_cases h : w ∈ P.F
       · exact dite_eq_left h
-      · exact (dite_eq_right h).trans (Eq.symm (v.2 w h))
-    right_inv a := funext fun w => dite_eq_left w.2
+      · exact (dite_eq_right h).trans (Eq.symm (v.property w h))
+    right_inv a := funext fun w => dite_eq_left w.property
   }
   rw [e.finrank_eq, Module.finrank_pi, Fintype.card_coe]
 

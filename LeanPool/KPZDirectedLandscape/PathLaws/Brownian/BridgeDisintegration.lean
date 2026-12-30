@@ -140,9 +140,9 @@ theorem map_reverseIntervalPath_brownianBridgeLaw_provider
   -- Reversal preserves the bridge covariance and exchanges its affine mean endpoints.
   apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set (Set.Icc (0 : ℝ) (T : ℝ))) dense_univ
   intro F
-  let τ (i : F) : Set.Icc (0 : ℝ) (T : ℝ) := i.1.1
+  let τ (i : F) : Set.Icc (0 : ℝ) (T : ℝ) := i.val.val
   let ρ (i : F) : Set.Icc (0 : ℝ) (T : ℝ) :=
-    ⟨(T : ℝ) - (τ i).1, by constructor <;> linarith [(τ i).2.1, (τ i).2.2]⟩
+    ⟨(T : ℝ) - (τ i).val, by constructor <;> linarith [(τ i).property.1, (τ i).property.2]⟩
   have mE : Measurable (fun X : 𝓒[T] => fun i : F => X (τ i)) :=
     .of_eval fun i => ContinuousMap.measurable_eval (τ i)
   rw [Measure.map_map mE (mR.comp mX), Measure.map_map mE mY]
@@ -156,18 +156,18 @@ theorem map_reverseIntervalPath_brownianBridgeLaw_provider
   apply BridgeDisintegrationAux.gaussian_map_eq_of_mean_covariance hX.1 hY.1
   · intro i
     rw [hX.2.1, hY.2.1]
-    change x + (((T : ℝ) - (τ i).1) - 0) / ((T : ℝ) - 0) * (y - x) =
-      y + ((τ i).1 - 0) / ((T : ℝ) - 0) * (x - y)
+    change x + (((T : ℝ) - (τ i).val) - 0) / ((T : ℝ) - 0) * (y - x) =
+      y + ((τ i).val - 0) / ((T : ℝ) - 0) * (x - y)
     field_simp [sub_zero, ne_of_gt hT]
     ring
   · intro i j
     rw [hX.2.2, hY.2.2]
     congr 1
-    change min (((T : ℝ) - (τ i).1) - 0) (((T : ℝ) - (τ j).1) - 0) -
-      (((T : ℝ) - (τ i).1) - 0) * (((T : ℝ) - (τ j).1) - 0) / ((T : ℝ) - 0) =
-      min ((τ i).1 - 0) ((τ j).1 - 0) - ((τ i).1 - 0) * ((τ j).1 - 0) / ((T : ℝ) - 0)
+    change min (((T : ℝ) - (τ i).val) - 0) (((T : ℝ) - (τ j).val) - 0) -
+      (((T : ℝ) - (τ i).val) - 0) * (((T : ℝ) - (τ j).val) - 0) / ((T : ℝ) - 0) =
+      min ((τ i).val - 0) ((τ j).val - 0) - ((τ i).val - 0) * ((τ j).val - 0) / ((T : ℝ) - 0)
     simp only [sub_zero]
-    rcases le_total (τ i).1 (τ j).1 with hij | hji
+    rcases le_total (τ i).val (τ j).val with hij | hji
     · rw [min_eq_left hij, min_eq_right (sub_le_sub_left hij _)]
       field_simp [ne_of_gt hT]
       ring
@@ -209,7 +209,7 @@ theorem map_sub_brownianBridgeLaw_prod_provider
   -- Independent Gaussian differences subtract the affine means and add covariances.
   apply eq_of_finset_eval_map_eq_on_dense _ _ (Set.univ : Set (Set.Icc (0 : ℝ) (T : ℝ))) dense_univ
   intro F
-  let τ (i : F) : Set.Icc (0 : ℝ) (T : ℝ) := i.1.1
+  let τ (i : F) : Set.Icc (0 : ℝ) (T : ℝ) := i.val.val
   have mE : Measurable (fun X : 𝓒[T] => fun i : F => X (τ i)) :=
     .of_eval fun i => ContinuousMap.measurable_eval (τ i)
   rw [Measure.map_map mE (mD.comp (mX.prodMap mY)), Measure.map_map mE mZ]
@@ -247,7 +247,8 @@ private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Finite ι
     (∫⁻ z in s, ENNReal.ofReal (gaussianPDFReal x (v * T) z) *
       (∫⁻ w, Ψ (fun i => brownianBridgePath hT x z (Real.sqrt (v : ℝ) • w) (u i))
         ∂(W : Measure 𝓦))) =
-    ∫⁻ w, s.indicator (fun _ => Ψ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(u i).1, (u i).2.1⟩))
+    ∫⁻ w, s.indicator (fun _ => Ψ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(u i).val,
+        (u i).property.1⟩))
       (x + Real.sqrt (v : ℝ) * w T) ∂(W : Measure 𝓦) := by
   let : Fintype ι := Fintype.ofFinite ι
   classical
@@ -284,7 +285,8 @@ private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Finite ι
     _ = ∫⁻ w, U (brownianSegment T x w) ∂(scaledPathLaw v W : Measure 𝓦) := hd.symm
     _ = _ := by
       have mS : Measurable (brownianSegment T x) := ContinuousMap.measurable_iff_eval.mpr
-        (fun q => measurable_const.add (ContinuousMap.measurable_eval (⟨q.1, q.2.1⟩ : ℝ≥0)))
+        (fun q => measurable_const.add (ContinuousMap.measurable_eval (⟨q.val,
+            q.property.1⟩ : ℝ≥0)))
       change (∫⁻ w, U (brownianSegment T x w) ∂(W : Measure 𝓦).map
         (fun w => Real.sqrt (v : ℝ) • w)) = _
       rw [lintegral_map (show Measurable (fun w => U (brownianSegment T x w)) from mU.comp mS) (by
@@ -299,14 +301,15 @@ private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Finite ι]
     (s : Set ℝ) (hs : MeasurableSet s) :
     (∫⁻ z in s, ∫⁻ w, ENNReal.ofReal (gaussianPDFReal x (v * T) z *
       (φ (fun i => brownianBridgePath hT x z (Real.sqrt (v : ℝ) • w)
-        ⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩) : ℝ)) ∂(W : Measure 𝓦)) =
+        ⟨(τ i).val, (τ i).property.1, (τ i).property.2.trans ha.le⟩) : ℝ)) ∂(W : Measure 𝓦)) =
     ∫⁻ z in s, ∫⁻ w, ENNReal.ofReal (gaussianPDFReal (x + Real.sqrt (v : ℝ) * w a)
-      (v * (T - a)) z * (φ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(τ i).1, (τ i).2.1⟩) : ℝ))
+      (v * (T - a)) z * (φ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(τ i).val, (τ i).property.1⟩) : ℝ))
       ∂(W : Measure 𝓦) := by
   let : Fintype ι := Fintype.ofFinite ι
   classical
-  let σ := fun i => (⟨(τ i).1, (τ i).2.1⟩ : ℝ≥0)
-  let ρ := fun i => (⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))
+  let σ := fun i => (⟨(τ i).val, (τ i).property.1⟩ : ℝ≥0)
+  let ρ := fun i => (⟨(τ i).val, (τ i).property.1,
+      (τ i).property.2.trans ha.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))
   let A := fun z (w : 𝓦) => fun i => brownianBridgePath hT x z (Real.sqrt (v : ℝ) • w) (ρ i)
   let E := fun w : 𝓦 => fun i => x + Real.sqrt (v : ℝ) * w (σ i)
   let f := fun z (w : 𝓦) => gaussianPDFReal x (v * T) z * (φ (A z w) : ℝ)
@@ -314,7 +317,8 @@ private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Finite ι]
     : ℝ)
   change (∫⁻ z in s, ∫⁻ w, ENNReal.ofReal (f z w) ∂(W : Measure 𝓦)) =
     ∫⁻ z in s, ∫⁻ w, ENNReal.ofReal (g z w) ∂(W : Measure 𝓦)
-  obtain ⟨n, t, ht, ht0, hta, r, hr⟩ := exists_finite_grid_refinement a σ (fun i => (τ i).2.2)
+  obtain ⟨n, t, ht, ht0, hta, r,
+      hr⟩ := exists_finite_grid_refinement a σ (fun i => (τ i).property.2)
   let pick := fun b : Fin (n + 1) → ℝ => fun i : ι => b (r i)
   have cpick : Continuous pick := continuous_pi fun _ => continuous_apply _
   let H := (Prod.snd ⁻¹' s).indicator
@@ -385,13 +389,15 @@ private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Finite ι]
     (v T a : ℝ≥0) (hv : 0 < v) (hT : (0 : ℝ) < (T : ℝ)) (ha : a < T)
     (x y : ℝ) (τ : ι → Set.Icc (0 : ℝ) (a : ℝ)) (φ : BoundedContinuousFunction (ι → ℝ) ℝ≥0) :
     (∫⁻ w, (φ (fun i => brownianBridgePath hT x y (Real.sqrt (v : ℝ) • w)
-        ⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩) : ℝ≥0∞) ∂(W : Measure 𝓦)) =
+        ⟨(τ i).val, (τ i).property.1, (τ i).property.2.trans ha.le⟩) : ℝ≥0∞) ∂(W : Measure 𝓦)) =
     ∫⁻ w, ENNReal.ofReal (gaussianPDFReal (x + Real.sqrt (v : ℝ) * w a) (v * (T - a)) y /
       gaussianPDFReal x (v * T) y) *
-      (φ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(τ i).1, (τ i).2.1⟩) : ℝ≥0∞) ∂(W : Measure 𝓦) := by
+      (φ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(τ i).val,
+          (τ i).property.1⟩) : ℝ≥0∞) ∂(W : Measure 𝓦) := by
   classical
-  let σ := fun i => (⟨(τ i).1, (τ i).2.1⟩ : ℝ≥0)
-  let ρ := fun i => (⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))
+  let σ := fun i => (⟨(τ i).val, (τ i).property.1⟩ : ℝ≥0)
+  let ρ := fun i => (⟨(τ i).val, (τ i).property.1,
+      (τ i).property.2.trans ha.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))
   let A := fun z (w : 𝓦) => fun i => brownianBridgePath hT x z (Real.sqrt (v : ℝ) • w) (ρ i)
   let E := fun w : 𝓦 => fun i => x + Real.sqrt (v : ℝ) * w (σ i)
   let f := fun z (w : 𝓦) => gaussianPDFReal x (v * T) z * (φ (A z w) : ℝ)
@@ -401,9 +407,9 @@ private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Finite ι]
     apply continuous_pi
     intro i
     change Continuous (fun p : ℝ × 𝓦 =>
-      Real.sqrt (v : ℝ) * p.2 ⟨(ρ i).1 - 0, _⟩ -
-        ((ρ i).1 - 0) / ((T : ℝ) - 0) * (Real.sqrt (v : ℝ) * p.2 ⟨(T : ℝ) - 0, _⟩) +
-        x + ((ρ i).1 - 0) / ((T : ℝ) - 0) * (p.1 - x))
+      Real.sqrt (v : ℝ) * p.2 ⟨(ρ i).val - 0, _⟩ -
+        ((ρ i).val - 0) / ((T : ℝ) - 0) * (Real.sqrt (v : ℝ) * p.2 ⟨(T : ℝ) - 0, _⟩) +
+        x + ((ρ i).val - 0) / ((T : ℝ) - 0) * (p.1 - x))
     fun_prop
   have cE : Continuous E := by
     apply continuous_pi
@@ -422,7 +428,7 @@ private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Finite ι]
     dsimp [Function.uncurry, g]
     unfold gaussianPDFReal
     fun_prop
-  let C : ℝ := (nndist φ 0 : ℝ≥0)
+  let C : ℝ := (nnDist φ 0 : ℝ≥0)
   have hφ (z : ι → ℝ) : (φ z : ℝ) ≤ C :=
     NNReal.coe_le_coe.mpr (BoundedContinuousFunction.NNReal.upper_bound φ z)
   have hfn : ∀ z w, 0 ≤ f z w := fun z w => mul_nonneg (gaussianPDFReal_nonneg _ _ _) (φ
@@ -483,7 +489,7 @@ theorem map_prefixPath_brownianBridgeLaw_eq_withDensity_provider
       gaussianPDFReal x (v * T) y)
   have mw : Measurable weight := measurable_endpoint_ratio a (v * (T - a)) (v * T) x y
   have mP : Measurable (brownianSegment a x) := ContinuousMap.measurable_iff_eval.mpr
-    (fun q => measurable_const.add (ContinuousMap.measurable_eval (⟨q.1, q.2.1⟩ : ℝ≥0)))
+    (fun q => measurable_const.add (ContinuousMap.measurable_eval (⟨q.val, q.property.1⟩ : ℝ≥0)))
   have mp : Measurable (prefixPath ha.le) := ContinuousMap.measurable_iff_eval.mpr
     (fun _ => ContinuousMap.measurable_eval _)
   have hBound (X : 𝓒[a]) : weight X ≤ ENNReal.ofReal
@@ -503,7 +509,7 @@ theorem map_prefixPath_brownianBridgeLaw_eq_withDensity_provider
   intro F
   apply MeasureTheory.ext_of_forall_lintegral_eq_of_IsFiniteMeasure
   intro φ
-  let τ := fun i : F => i.1.1
+  let τ := fun i : F => i.val.val
   have mE : Measurable (fun X : 𝓒[a] => fun i : F => X (τ i)) :=
     .of_eval fun _ => ContinuousMap.measurable_eval _
   have mφ : Measurable (fun z : F → ℝ => (φ z : ℝ≥0∞)) := φ.measurable_coe_ennreal_comp
@@ -519,7 +525,7 @@ theorem map_prefixPath_brownianBridgeLaw_eq_withDensity_provider
     lintegral_map mφ (mE.comp (mp.comp mB))]
   have hprefix := lintegral_bridge_finite_eval_prefix W hW v T a hv hT ha x y τ φ
   change (∫⁻ w, (φ (fun i => brownianBridgePath hT x y (Real.sqrt (v : ℝ) • w)
-    ⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩) : ℝ≥0∞) ∂(W : Measure 𝓦)) = _
+    ⟨(τ i).val, (τ i).property.1, (τ i).property.2.trans ha.le⟩) : ℝ≥0∞) ∂(W : Measure 𝓦)) = _
   refine hprefix.trans ?_
   symm
   rw [lintegral_map mφ mE, lintegral_withDensity_eq_lintegral_mul _ mw mφE]

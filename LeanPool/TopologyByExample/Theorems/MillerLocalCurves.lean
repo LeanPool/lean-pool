@@ -54,7 +54,7 @@ theorem separatingSet_graphCurve_carrier (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x <
     rw [hset]
     exact e.toEquiv.image_compl _
   refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V,
-    hU.preimage continuous_subtype_val, hV.preimage continuous_subtype_val,
+    hU.preimage continuous_subtypeVal, hV.preimage continuous_subtypeVal,
     hdis.preimage Subtype.val, ?_, ?_, ?_⟩
   · let y : VerticalHeight := ⟨(f x + g x) / 2, by
       have h := hfg x

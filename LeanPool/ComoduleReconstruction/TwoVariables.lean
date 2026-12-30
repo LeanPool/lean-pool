@@ -132,16 +132,16 @@ theorem lid_rTensor_evalSecond {M N : Type*} [AddCommMonoid M] [Module k M]
 variables gives the natural family `m ↦ (M ⊗ ψ ⊗ V)(η_{M,N}(m ⊗ n))` in one variable. -/
 noncomputable def slice (η : NaturalFamily₂ k C D V) (N : FGComoduleCat.{u, w, w} k D)
     (ψ : N →ₗ[k] k) : N →ₗ[k] NaturalFamily k C V where
-  toFun n := ⟨fun M => evalSecond M ψ ∘ₗ η.1 M N ∘ₗ (TensorProduct.mk k M N).flip n,
+  toFun n := ⟨fun M => evalSecond M ψ ∘ₗ η.val M N ∘ₗ (TensorProduct.mk k M N).flip n,
     fun M M' f m => by
       simp only [LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply]
-      have h := η.2 f (𝟙 N) m n
+      have h := η.property f (𝟙 N) m n
       refine (congrArg (evalSecond M' ψ) h).trans ?_
       rw [evalSecond, evalSecond, ← LinearMap.rTensor_comp_apply, ← LinearMap.rTensor_comp_apply]
       congr 2
       exact TensorProduct.ext' fun m n => by
         simp only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.lTensor_tmul,
-          LinearEquiv.coe_coe, TensorProduct.rid_tmul, map_smul]
+          LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, map_smul]
         rfl⟩
   map_add' n n' := Subtype.ext <| funext fun M => LinearMap.ext fun m => by
     simp
@@ -150,7 +150,7 @@ noncomputable def slice (η : NaturalFamily₂ k C D V) (N : FGComoduleCat.{u, w
 
 theorem slice_apply (η : NaturalFamily₂ k C D V) (N : FGComoduleCat.{u, w, w} k D)
     (ψ : N →ₗ[k] k) (n : N) (M : FGComoduleCat.{u, v, v} k C) (m : M) :
-    (slice η N ψ n).1 M m = evalSecond M ψ (η.1 M N (m ⊗ₜ n)) := rfl
+    (slice η N ψ n).val M m = evalSecond M ψ (η.val M N (m ⊗ₜ n)) := rfl
 
 /-- Slices are natural in the second comodule. -/
 theorem slice_naturality (η : NaturalFamily₂ k C D V) {N N' : FGComoduleCat.{u, w, w} k D}
@@ -158,7 +158,7 @@ theorem slice_naturality (η : NaturalFamily₂ k C D V) {N N' : FGComoduleCat.{
     slice η N' ψ (g.hom.toLinearMap n) = slice η N (ψ ∘ₗ g.hom.toLinearMap) n := by
   refine Subtype.ext <| funext fun M => LinearMap.ext fun m => ?_
   rw [slice_apply, slice_apply]
-  refine (congrArg (evalSecond M ψ) (η.2 (𝟙 M) g m n)).trans ?_
+  refine (congrArg (evalSecond M ψ) (η.property (𝟙 M) g m n)).trans ?_
   rw [evalSecond, evalSecond, ← LinearMap.rTensor_comp_apply]
   congr 2
   exact TensorProduct.ext' fun m n => rfl
@@ -166,11 +166,11 @@ theorem slice_naturality (η : NaturalFamily₂ k C D V) {N N' : FGComoduleCat.{
 /-- The linear map `N → Hom(C, V)` of a natural family on a finite-dimensional subcomodule `N` of
 `D`. -/
 noncomputable def localValue₂ (η : NaturalFamily₂ k C D V) (N : FiniteRegular k D) :
-    N.1 →ₗ[k] C →ₗ[k] V :=
+    N.val →ₗ[k] C →ₗ[k] V :=
   naturalFamilyEquiv.symm.toLinearMap ∘ₗ slice η (regularObject N) (regularCounit N)
 
 theorem localValue₂_inclusion (η : NaturalFamily₂ k C D V) (N Q : FiniteRegular k D)
-    (h : N.1 ≤ Q.1) : localValue₂ η N = localValue₂ η Q ∘ₗ Submodule.inclusion h := by
+    (h : N.val ≤ Q.val) : localValue₂ η N = localValue₂ η Q ∘ₗ Submodule.inclusion h := by
   refine LinearMap.ext fun n => congrArg naturalFamilyEquiv.symm ?_
   have hs := slice_naturality η (regularInclusion h) (regularCounit Q) n
   rw [regularInclusion_toLinearMap] at hs
@@ -188,7 +188,7 @@ theorem linearOfFamily₂_matrixCoefficient (η : NaturalFamily₂ k C D V)
     (φ : M →ₗ[k] k) (ψ : N →ₗ[k] k) (m : M) (n : N) :
     linearOfFamily₂ η (matrixCoefficient (R := k) (C := C) φ m ⊗ₜ
         matrixCoefficient (R := k) (C := D) ψ n) =
-      TensorProduct.lid k V ((tensorFunctional φ ψ).rTensor V (η.1 M N (m ⊗ₜ n))) := by
+      TensorProduct.lid k V ((tensorFunctional φ ψ).rTensor V (η.val M N (m ⊗ₜ n))) := by
   obtain ⟨Q, g, hg, hψ⟩ := exists_regular_hom N ψ
   rw [← hg n, linearOfFamily₂, TensorProduct.lift.tmul, LinearMap.flip_apply]
   have h1 := Subcomodule.finiteSubcomoduleLift_apply (localValue₂ η) (localValue₂_inclusion η) Q
@@ -198,7 +198,7 @@ theorem linearOfFamily₂_matrixCoefficient (η : NaturalFamily₂ k C D V)
     (slice η (regularObject Q) (regularCounit Q) (g.hom.toLinearMap n)) M φ m).trans ?_
   rw [slice_naturality, slice_apply, lid_rTensor_evalSecond]
   exact congrArg (fun χ : N →ₗ[k] k => TensorProduct.lid k V
-    ((tensorFunctional φ χ).rTensor V (η.1 M N (m ⊗ₜ n)))) hψ
+    ((tensorFunctional φ χ).rTensor V (η.val M N (m ⊗ₜ n)))) hψ
 
 /-- **Reconstruction in two variables.** The natural families `M ⊗ N → (M ⊗ N) ⊗ V` on the
 finite-dimensional comodules of two coalgebras `C` and `D` are the linear maps `s : C ⊗ D → V`, by
@@ -226,8 +226,8 @@ theorem naturalFamilyEquiv₂_coe (s : C ⊗[k] D →ₗ[k] V) (M : FGComoduleCa
 /-- The components of a natural family are the contractions with its linear map. -/
 theorem externalCoactAlong_naturalFamilyEquiv₂_symm (η : NaturalFamily₂ k C D V)
     (M : FGComoduleCat.{u, v, v} k C) (N : FGComoduleCat.{u, w, w} k D) :
-    externalCoactAlong M N (naturalFamilyEquiv₂.symm η) = η.1 M N :=
-  congrArg (fun θ : NaturalFamily₂ k C D V => θ.1 M N) (naturalFamilyEquiv₂.apply_symm_apply η)
+    externalCoactAlong M N (naturalFamilyEquiv₂.symm η) = η.val M N :=
+  congrArg (fun θ : NaturalFamily₂ k C D V => θ.val M N) (naturalFamilyEquiv₂.apply_symm_apply η)
 
 /-- A linear map on `C ⊗ D` is determined by its contractions with the external tensor
 products. -/

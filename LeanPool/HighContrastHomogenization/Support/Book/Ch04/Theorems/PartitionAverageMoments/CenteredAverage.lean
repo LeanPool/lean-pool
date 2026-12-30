@@ -113,9 +113,7 @@ theorem centeredDescendantAverageMomentRoot_le_of_unitRangeLaw
     (hp : 2 ≤ p) (hK_nonneg : 0 ≤ K)
     (hX0Lp_int :
       Integrable (fun a => |restrictionCenteredOriginObservable P n X a| ^ p) P)
-    (hX0Lp :
-      (∫ a, |restrictionCenteredOriginObservable P n X a| ^ p ∂P) ^
-          (1 / (p : ℝ)) ≤ K) :
+    (hX0Lp : (∫ a, |restrictionCenteredOriginObservable P n X a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K) :
     (∫ a, |restrictionCenteredDescendantAverage P n m X a| ^ p ∂P) ^
         (1 / (p : ℝ)) ≤
       ((descendantsAtScale (originCube d m) n).card : ℝ)⁻¹ *
@@ -145,9 +143,7 @@ theorem centeredDescendantAverageMomentRoot_le_of_unitRangeLaw
   have hY0Lp_int :
       Integrable (fun a => |Y (cubeSet (originCube d n)) a| ^ p) P := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using hX0Lp_int
-  have hY0Lp :
-      (∫ a, |Y (cubeSet (originCube d n)) a| ^ p ∂P) ^
-          (1 / (p : ℝ)) ≤ K := by
+  have hY0Lp : (∫ a, |Y (cubeSet (originCube d n)) a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using hX0Lp
   have hY0_mean : ∫ a, Y (cubeSet (originCube d n)) a ∂P = 0 := by
     simpa [Y, μ0, restrictionCenteredOriginObservable] using
@@ -170,13 +166,9 @@ theorem centeredDescendantAverageMomentRoot_le_of_unitRangeLaw
       hnm) hR
     have hYR_aemeas : AEMeasurable (Y (cubeSet R)) P := by
       simpa [Y] using! (hX_desc_aemeas R hR).sub measurable_const.aemeasurable
-    have hmap :
-        Measure.map (Y (cubeSet R)) P =
-          Measure.map (Y (cubeSet (originCube d n))) P := by
+    have hmap : Measure.map (Y (cubeSet R)) P = Measure.map (Y (cubeSet (originCube d n))) P := by
       calc
-        Measure.map (Y (cubeSet R)) P =
-            Measure.map
-              (Y
+        Measure.map (Y (cubeSet R)) P = Measure.map (Y
                 (translateSet (intVecToRealVec (scaleTranslationShift n R))
                   (cubeSet (originCube d n)))) P := by
               rw [hshift]
@@ -193,13 +185,9 @@ theorem centeredDescendantAverageMomentRoot_le_of_unitRangeLaw
     intro R hR
     have hshift := descendantCubeSet_eq_translate_origin hn (by simpa only [originCube] using
       hnm) hR
-    have hint :
-        ∫ a, Y (cubeSet R) a ∂P =
-          ∫ a, Y (cubeSet (originCube d n)) a ∂P := by
+    have hint : ∫ a, Y (cubeSet R) a ∂P = ∫ a, Y (cubeSet (originCube d n)) a ∂P := by
       calc
-        ∫ a, Y (cubeSet R) a ∂P =
-            ∫ a,
-              Y
+        ∫ a, Y (cubeSet R) a ∂P = ∫ a, Y
                 (translateSet (intVecToRealVec (scaleTranslationShift n R))
                   (cubeSet (originCube d n))) a ∂P := by
               rw [hshift]
@@ -217,13 +205,9 @@ theorem centeredDescendantAverageMomentRoot_le_of_unitRangeLaw
       hnm) hR
     have hYR_aemeas : AEMeasurable (Y (cubeSet R)) P := by
       simpa [Y] using! (hX_desc_aemeas R hR).sub measurable_const.aemeasurable
-    have hmap :
-        Measure.map (Y (cubeSet R)) P =
-          Measure.map (Y (cubeSet (originCube d n))) P := by
+    have hmap : Measure.map (Y (cubeSet R)) P = Measure.map (Y (cubeSet (originCube d n))) P := by
       calc
-        Measure.map (Y (cubeSet R)) P =
-            Measure.map
-              (Y
+        Measure.map (Y (cubeSet R)) P = Measure.map (Y
                 (translateSet (intVecToRealVec (scaleTranslationShift n R))
                   (cubeSet (originCube d n)))) P := by
               rw [hshift]

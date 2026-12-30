@@ -64,9 +64,9 @@ private theorem density_pairing {P : Problem}
   let μ : SignedMeasure C := m.withDensityᵥ d
   change IsEnergyPairing P Ω hΩb hΩL p μ F ∧ _
   have hC : MeasurableSet C := carrier_measurable P Ω
-  have he := MeasurableEmbedding.subtype_coe hC
+  have he := MeasurableEmbedding.subtypeVal hC
   have hmap : Measure.map (Subtype.val : C → E) m = volume.restrict C :=
-    map_comap_subtype_coe hC _
+    map_comap_subtypeVal hC _
   have hdi : Integrable d m := by
     change Integrable (f ∘ Subtype.val) m
     rw [← he.integrable_map_iff, hmap]
@@ -92,7 +92,7 @@ private theorem density_pairing {P : Problem}
       · exact x.property
     obtain ⟨K, hK⟩ := hbound
     have hφm : Measurable (fun x : C => φ x) :=
-      (hφc.comp continuous_subtype_val).measurable
+      (hφc.comp continuous_subtypeVal).measurable
     refine ⟨w, hw, Radon.R2_integrable_of_bound μ hφm K hK, ?_⟩
     rw [hF, integral_congr_ae (hw.mono (fun x hx => congrArg (f x * ·) hx))]
     have hpos : IsFiniteMeasure (m.withDensity fun x => ENNReal.ofReal (d x)) :=
@@ -102,7 +102,7 @@ private theorem density_pairing {P : Problem}
     have hInt (v : Measure C) [IsFiniteMeasure v] :
         v.toSignedMeasure.Integrable (fun x : C => φ x) :=
       Radon.R2_integrable_of_bound _ hφm K hK
-    have hd : Measurable d := (hf.continuous.comp continuous_subtype_val).measurable
+    have hd : Measurable d := (hf.continuous.comp continuous_subtypeVal).measurable
     have hprod (g : C → ℝ) (hg : Integrable g m) :
         Integrable (fun x : C => g x * φ x) m :=
       hg.mul_bdd hφm.aestronglyMeasurable (Eventually.of_forall fun x => by

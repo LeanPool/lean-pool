@@ -41,21 +41,21 @@ private theorem orderedPassage_eq_lastPassage (ω : WeightEnvironment)
 
 private theorem deterministicTarget_data (g : DifferentiableShape) (ξ : Direction) :
     IsFaceDirectedSequence g ξ (fun n => deterministicTarget ξ n) := by
-  let a : ℝ := (ξ.1.1 : ℝ)
-  let b : ℝ := (ξ.1.2 : ℝ)
+  let a : ℝ := (ξ.val.1 : ℝ)
+  let b : ℝ := (ξ.val.2 : ℝ)
   let X : ℕ → ℝ := fun n => ((deterministicTarget ξ n).1 : ℝ)
   let Y : ℕ → ℝ := fun n => ((deterministicTarget ξ n).2 : ℝ)
   have ha : 0 < a := by
     dsimp [a]
-    exact_mod_cast ξ.2.1
+    exact_mod_cast ξ.property.1
   have hb : 0 < b := by
     dsimp [b]
-    exact_mod_cast ξ.2.2.1
+    exact_mod_cast ξ.property.2.1
   have hab : a + b = 1 := by
     dsimp [a, b]
-    exact_mod_cast ξ.2.2.2
+    exact_mod_cast ξ.property.2.2
   have hOneSub : 1 - a = b := by linarith
-  have hCoordinates : (a, b) = quadrantInclusion ξ.1 := rfl
+  have hCoordinates : (a, b) = quadrantInclusion ξ.val := rfl
   -- The floor error vanishes after division by n, giving the first slope.
   have hFloorCast (n : ℕ) :
       ((⌊(n : ℝ) * a⌋ : ℤ) : ℝ) = (⌊(n : ℝ) * a⌋₊ : ℝ) := by
@@ -128,8 +128,8 @@ private theorem deterministicTarget_data (g : DifferentiableShape) (ξ : Directi
       simpa only [hOneSub] using hProduct
     exact hProduct'.congr' hNormalizedEq.symm
   have hFaceMember :
-      quadrantInclusion ξ.1 ∈ quadrantInclusion '' (Subtype.val '' 𝒰[g, ξ]) :=
-    ⟨ξ.1, ⟨ξ, rfl, rfl⟩, rfl⟩
+      quadrantInclusion ξ.val ∈ quadrantInclusion '' (Subtype.val '' 𝒰[g, ξ]) :=
+    ⟨ξ.val, ⟨ξ, rfl, rfl⟩, rfl⟩
   have hDirected : IsFaceDirectedSequence g ξ
       (fun n => deterministicTarget ξ n) := by
     refine ⟨hNormTop, ?_⟩
@@ -137,10 +137,10 @@ private theorem deterministicTarget_data (g : DifferentiableShape) (ξ : Directi
     obtain ⟨φ, hφ, hφTop⟩ := MapClusterPt.exists_seq_tendsto hη
     have hLimit :
         Tendsto (fun k => normalizedLatticePoint (deterministicTarget ξ (φ k)))
-          atTop (𝓝 (quadrantInclusion ξ.1)) := by
+          atTop (𝓝 (quadrantInclusion ξ.val)) := by
       rw [← hCoordinates]
       exact hNormalizedLimit.comp hφTop
-    have hEta : η = quadrantInclusion ξ.1 := tendsto_nhds_unique hφ hLimit
+    have hEta : η = quadrantInclusion ξ.val := tendsto_nhds_unique hφ hLimit
     rw [hEta]
     exact hFaceMember
   exact hDirected
@@ -175,7 +175,7 @@ theorem Proof.fixed_direction_forward_version
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     (∀ (m : ℤ) (a b : Lattice),
       m ≤ antidiagonalLevel a → m ≤ antidiagonalLevel b →
@@ -251,7 +251,7 @@ def forwardAgreementEventOn
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     (P : DirectionIndexedBusemannProcess μ g) (D : Set Direction) :
     Set WeightEnvironment :=
-  ⋂ ξ : {ξ : Direction // ξ ∈ D}, forwardAgreementEvent P ξ.1
+  ⋂ ξ : {ξ : Direction // ξ ∈ D}, forwardAgreementEvent P ξ.val
 
 /-- Membership records forward agreement for every lattice pair, as in equation `eq:buslim`. -/
 theorem mem_forwardAgreementEvent_iff
@@ -280,7 +280,7 @@ theorem mem_forwardAgreementEventOn_iff
   · intro h
     apply Set.mem_iInter.mpr
     intro ξ
-    exact (mem_forwardAgreementEvent_iff P ξ.1 ω).mpr (h ξ.1 ξ.2)
+    exact (mem_forwardAgreementEvent_iff P ξ.val ω).mpr (h ξ.val ξ.property)
 
 /-- Every fixed-direction forward increment is measurable on the full environment sigma field,
 by placing both starts in a common future (`eq:buslim`). -/
@@ -321,7 +321,7 @@ theorem forwardAgreementEvent_full
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     weightLaw μ (forwardAgreementEvent P ξ) = 1 := by
   have hMeas := forwardAgreementEvent_measurable P ξ
@@ -340,7 +340,7 @@ theorem forwardAgreementEventOn_measurable
     (hDcount : D.Countable) :
     MeasurableSet (forwardAgreementEventOn P D) := by
   let : Countable {ξ : Direction // ξ ∈ D} := hDcount.to_subtype
-  exact MeasurableSet.iInter fun ξ => forwardAgreementEvent_measurable P ξ.1
+  exact MeasurableSet.iInter fun ξ => forwardAgreementEvent_measurable P ξ.val
 
 /-- Countably many fixed directions share forward agreement on one full event, as in
 `eq:buslim`. -/
@@ -349,7 +349,7 @@ theorem forwardAgreementEventOn_full
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (D : Set Direction)
     (hDcount : D.Countable) :
     weightLaw μ (forwardAgreementEventOn P D) = 1 := by
@@ -359,11 +359,11 @@ theorem forwardAgreementEventOn_full
       ω ∈ forwardAgreementEventOn P D := by
     have hAll : ∀ᵐ ω : WeightEnvironment ∂weightLaw μ,
         ∀ ξ : {ξ : Direction // ξ ∈ D},
-          ω ∈ forwardAgreementEvent P ξ.1 := by
+          ω ∈ forwardAgreementEvent P ξ.val := by
       apply ae_all_iff.mpr
       intro ξ
-      exact (mem_ae_iff_prob_eq_one (forwardAgreementEvent_measurable P ξ.1)).2
-        (forwardAgreementEvent_full μ hμ hneg hpos g hShape P ξ.1)
+      exact (mem_ae_iff_prob_eq_one (forwardAgreementEvent_measurable P ξ.val)).2
+        (forwardAgreementEvent_full μ hμ hneg hpos g hShape P ξ.val)
     filter_upwards [hAll] with ω hω
     exact (mem_forwardAgreementEventOn_iff P D ω).2 fun ξ hξ =>
       (mem_forwardAgreementEvent_iff P ξ ω).mp (hω ⟨ξ, hξ⟩)

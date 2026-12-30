@@ -86,7 +86,7 @@ public theorem rank_hcut_tail [Finite V] {lam κ B r : ℝ}
   rw [eqn]
   exact stack.submatrix _ _
 
-private theorem rank_of_rows {S T U : Type} [Finite S] [Fintype T] [Fintype U]
+private theorem rank_of_rows {S T U : Type} [Finite S] [Finite T] [Fintype U]
     {Z : Matrix S T F} (r : S → F) (s : S → U) (Y : Matrix U T F)
     (h : ∀ x y, Z x y = r x * Y (s x) y) : LowRank (card U) Z := by
   classical
@@ -97,9 +97,9 @@ private theorem rank_of_rows {S T U : Type} [Finite S] [Fintype T] [Fintype U]
   rw [this]
   exact ((LowRank.height Y).submatrix s id).mul_left _
 
-omit [Fintype D] in
+omit [Fintype D] [Fintype b] [Fintype V] in
 /-- Vertical rank bounded independently of D and V. -/
-public theorem rank_vcut_tail [Finite D] [Fintype A] [Fintype C] :
+public theorem rank_vcut_tail [Finite D] [Finite b] [Finite V] [Fintype A] [Fintype C] :
     LowRank (card (I × (Fin n → A) × (Fin n → C)))
       (vcut (tailTensor β m l R f g)) := by
   let := Fintype.ofFinite D

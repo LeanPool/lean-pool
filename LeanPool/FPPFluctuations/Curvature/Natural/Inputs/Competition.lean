@@ -102,7 +102,7 @@ theorem pow_common_endpoint_input_of_useful_of_inputs
           ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
           Tendsto (fun n => w n / n) atTop (𝓝 0) →
           (∀ᶠ n in atTop, |t n| ≤ T ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-            |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
             |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
             i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -125,7 +125,7 @@ theorem pow_common_endpoint_input_of_useful_of_inputs
       ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧

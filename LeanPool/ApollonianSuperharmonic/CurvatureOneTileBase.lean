@@ -28,7 +28,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem CurvatureOneTileBase (C : BandCircle) (hC : C.1.1.1 = 1) :
+theorem CurvatureOneTileBase (C : BandCircle) (hC : C.val.val.1 = 1) :
     ∃ T : ProtoTile,
       LatticeTile T ∧ TileArea T = 1 ∧ QuarterTurnSymmetric T ∧
       ExactTileTiling (RegularTileFamily T (TilingLattice C)) := by

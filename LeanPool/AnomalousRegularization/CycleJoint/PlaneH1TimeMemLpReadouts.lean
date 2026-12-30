@@ -122,8 +122,8 @@ theorem sampledEnvelope_admissible_edge_sum_budget (F : ChartedFamily ι h D P C
     ENNReal.ofReal (Real.sqrt (π u / π v)) *
       (∑ d : admissibleOrders K D v u,
         coefficientSeminorm ρ (K v) a b (edgeCoefficient F ν e E actual K v u d) *
-          (ENNReal.ofReal (ν * ρ ^ (d.1 - 2)))⁻¹ *
-          ENNReal.ofReal (((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ))) ≤
+          (ENNReal.ofReal (ν * ρ ^ (d.val - 2)))⁻¹ *
+          ENNReal.ofReal (((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ))) ≤
       ENNReal.ofReal (C * B v u) := by
   classical
   let T := fun (γ : F.Γ v u) (d : ℕ) =>
@@ -133,18 +133,18 @@ theorem sampledEnvelope_admissible_edge_sum_budget (F : ChartedFamily ι h D P C
   apply le_trans _ (hs.2 v u)
   apply mul_le_mul_of_nonneg_left _ zero_le
   calc
-    _ ≤ ∑ d : admissibleOrders K D v u, ∑ γ : F.Γ v u, T γ d.1 := by
+    _ ≤ ∑ d : admissibleOrders K D v u, ∑ γ : F.Γ v u, T γ d.val := by
       apply Finset.sum_le_sum
       intro d _
       have hcoef : coefficientSeminorm ρ (K v) a b (edgeCoefficient F ν e E actual K v u d) ≤
           ∑ γ : F.Γ v u, coefficientSeminorm ρ (K v) a b
-            (constituentPhysical F ν e E actual v u γ d.1) :=
+            (constituentPhysical F ν e E actual v u γ d.val) :=
         coefficientSeminorm_sum_le Finset.univ
-          (fun γ => constituentPhysical F ν e E actual v u γ d.1) ρ (K v) a b
-          (fun γ _ t ht => hs.1 v u γ d.1 t ht)
+          (fun γ => constituentPhysical F ν e E actual v u γ d.val) ρ (K v) a b
+          (fun γ _ t ht => hs.1 v u γ d.val t ht)
       simpa only [T, Finset.sum_mul] using
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef zero_le) zero_le
-    _ = ∑ γ : F.Γ v u, ∑ d : admissibleOrders K D v u, T γ d.1 := Finset.sum_comm
+    _ = ∑ γ : F.Γ v u, ∑ d : admissibleOrders K D v u, T γ d.val := Finset.sum_comm
     _ ≤ ∑ γ : F.Γ v u, ∑ d ∈ Finset.Icc 2 D, T γ d := by
       apply Finset.sum_le_sum
       intro γ _
@@ -680,14 +680,14 @@ theorem sampledEnvelope_schurMatrix_le (F : ChartedFamily ι h D P Ctx)
     (v u : ι) (hCb : 0 ≤ C * B v u) :
     schurMatrix ν ρ π K D a b (edgeCoefficient F ν e E actual K) v u ≤ C * B v u := by
   classical
-  have hden (d : admissibleOrders K D v u) : 0 < ν * ρ ^ (d.1 - 2) :=
+  have hden (d : admissibleOrders K D v u) : 0 < ν * ρ ^ (d.val - 2) :=
     mul_pos hν (pow_pos hρ _)
   have hfac (d : admissibleOrders K D v u) :
-      0 ≤ ((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
+      0 ≤ ((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
   have hfinite (d : admissibleOrders K D v u) :
       coefficientSeminorm ρ (K v) a b (edgeCoefficient F ν e E actual K v u d) *
-        (ENNReal.ofReal (ν * ρ ^ (d.1 - 2)))⁻¹ *
-        ENNReal.ofReal (((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ)) ≠ ⊤ :=
+        (ENNReal.ofReal (ν * ρ ^ (d.val - 2)))⁻¹ *
+        ENNReal.ofReal (((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ)) ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top
       (sampledEnvelope_edge_seminorm_ne_top F π hπ K actual a b ν e E ρ C hν hρ B hs v u d)
       (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_pos.mpr (hden d)).ne')) ENNReal.ofReal_ne_top

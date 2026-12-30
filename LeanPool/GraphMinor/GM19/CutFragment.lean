@@ -118,8 +118,8 @@ theorem nonempty_interior (hS : IsSurface S) [ConnectedSpace S] : (bd S)ᶜ.None
     obtain ⟨Δ', hΔ', hin, hsub⟩ := Surface.exists_disc_around hman hΔ (fun x _ ↦ hT.2.2 x) hWo
       ((Surface.discBd_subset _).trans hsubW)
     obtain ⟨p⟩ := hΔ'.isOArc_discBd
-    have hy := (p 1).2
-    set y := (p 1).1
+    have hy := (p 1).property
+    set y := (p 1).val
     have hyΔ : y ∉ Δ := fun h ↦ (hin h).2 hy
     have hyW : y ∈ W := (hsub (Surface.discBd_subset _ hy)).elim (fun h ↦ absurd h hyΔ) id
     have hyG : y ∈ (⋃ Θ ∈ cuffs S, closure (cap.cuffDisc Θ))ᶜ := by
@@ -210,13 +210,13 @@ omit [T2Space Y] in
 theorem isCuttingFragment_of_cut (_hS : IsSurface S) (hY : IsSurface Y)
   (hψ : IsCutMap ψ F) {K : Drawing S}
     (hK : K.U = F) (y : Y) :
-    IsCuttingFragment S K (connectedComponent y) (fun x ↦ ψ x.1) := by
+    IsCuttingFragment S K (connectedComponent y) (fun x ↦ ψ x.val) := by
   have hF : IsClosed F := hK ▸ K.isClosed_U
   have : CompactSpace Y := hY.1
   have : LocallyConnectedSpace Y := IsSurface.locallyConnected hY
   have hWo : IsOpen (connectedComponent y) := isOpen_connectedComponent
   have hWc : IsClopen (connectedComponent y) := ⟨isClosed_connectedComponent, hWo⟩
-  have hbdW : ∀ {x : connectedComponent y}, x ∈ bd (connectedComponent y) ↔ x.1 ∈ bd Y :=
+  have hbdW : ∀ {x : connectedComponent y}, x ∈ bd (connectedComponent y) ↔ x.val ∈ bd Y :=
     mem_bd_sub hWo
   have hoff : ∀ {x : Y}, x ∉ bd Y → ψ x ∉ F := fun hx hxF ↦ hx (hψ.2.2.2.2 hxF)
   have hint : ∀ {x : Y}, x ∉ bd Y → ψ x ∉ bd S := by
@@ -233,14 +233,14 @@ theorem isCuttingFragment_of_cut (_hS : IsSurface S) (hY : IsSurface Y)
   have hconn : ConnectedSpace (connectedComponent y) :=
     isConnected_iff_connectedSpace.mp isConnected_connectedComponent
   have hsurf : IsSurface (connectedComponent y) := isSurface_sub hY hWc
-  have hdis : Disjoint ((fun x : connectedComponent y ↦ ψ x.1) '' (bd (connectedComponent y))ᶜ)
+  have hdis : Disjoint ((fun x : connectedComponent y ↦ ψ x.val) '' (bd (connectedComponent y))ᶜ)
       (bd S ∪ K.U) := by
     refine disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ (hb | hKU)
     · exact hint (fun h ↦ hx (hbdW.mpr h)) hb
     · exact hoff (fun h ↦ hx (hbdW.mpr h)) (hK ▸ hKU)
-  have hcont : Continuous fun x : connectedComponent y ↦ ψ x.1 :=
-    hψ.1.comp continuous_subtype_val
+  have hcont : Continuous fun x : connectedComponent y ↦ ψ x.val :=
+    hψ.1.comp continuous_subtypeVal
   refine ⟨hsurf, hconn, hcont, ?_, ?_, hdis, ?_, ?_⟩
   · intro a ha b hb hab
     exact Subtype.ext (hψ.2.2.1 (hoff fun h ↦ ha (hbdW.mpr h)) (hoff fun h ↦ hb (hbdW.mpr h)) hab)
@@ -252,9 +252,9 @@ theorem isCuttingFragment_of_cut (_hS : IsSurface S) (hY : IsSurface Y)
   · rintro _ ⟨x, hx, rfl⟩
     exact hbdmap (hbdW.mp hx)
   · -- The image of the interior is connected, and it is open and closed in the complement.
-    set R := (fun x : connectedComponent y ↦ ψ x.1) '' (bd (connectedComponent y))ᶜ with hRdef
+    set R := (fun x : connectedComponent y ↦ ψ x.val) '' (bd (connectedComponent y))ᶜ with hRdef
     obtain ⟨z, hz⟩ := nonempty_interior hsurf
-    have hzZ : ψ z.1 ∈ (bd S ∪ K.U)ᶜ := fun h ↦
+    have hzZ : ψ z.val ∈ (bd S ∪ K.U)ᶜ := fun h ↦
       disjoint_left.mp hdis (mem_image_of_mem _ hz) h
     have hRc : IsPreconnected R := (isConnected_interior hsurf).isPreconnected.image _
       hcont.continuousOn
@@ -266,22 +266,22 @@ theorem isCuttingFragment_of_cut (_hS : IsSurface S) (hY : IsSurface Y)
       refine isOpen_image_of_isCutMap hψ ?_ ?_
       · rintro _ ⟨x, hx, rfl⟩
         exact hoff fun h ↦ hx (hbdW.mpr h)
-      · exact hWo.isOpenMap_subtype_val _ (cuff_statement _ hsurf).1.isOpen_compl
+      · exact hWo.isOpenMap_subtypeVal _ (cuff_statement _ hsurf).1.isOpen_compl
     have hRcl : closure R ∩ (bd S ∪ K.U)ᶜ ⊆ R := by
       rintro w ⟨hw, hwZ⟩
       have himg : IsClosed (ψ '' connectedComponent y) :=
         isClosedMap_of_isCutMap hψ _ isClosed_connectedComponent
       have hRW : R ⊆ ψ '' connectedComponent y := by
         rintro _ ⟨x, -, rfl⟩
-        exact mem_image_of_mem ψ x.2
+        exact mem_image_of_mem ψ x.property
       obtain ⟨a, ha, rfl⟩ := closure_minimal hRW himg hw
       exact ⟨⟨a, ha⟩, fun hb ↦ hwZ (hbdmap (hbdW.mp hb)), rfl⟩
-    refine ⟨ψ z.1, hzZ, ?_⟩
+    refine ⟨ψ z.val, hzZ, ?_⟩
     apply Subset.antisymm
-    · have hcomp := isPreconnected_connectedComponentIn (F := (bd S ∪ K.U)ᶜ) (x := ψ z.1)
+    · have hcomp := isPreconnected_connectedComponentIn (F := (bd S ∪ K.U)ᶜ) (x := ψ z.val)
       refine hcomp.subset_left_of_subset_union hRo isClosed_closure.isOpen_compl
         (disjoint_left.mpr fun w hw hn ↦ hn (subset_closure hw)) (fun x hx ↦ ?_)
-        ⟨ψ z.1, mem_connectedComponentIn hzZ, mem_image_of_mem _ hz⟩
+        ⟨ψ z.val, mem_connectedComponentIn hzZ, mem_image_of_mem _ hz⟩
       by_cases hxc : x ∈ closure R
       · exact Or.inl (hRcl ⟨hxc, connectedComponentIn_subset _ _ hx⟩)
       · exact Or.inr hxc

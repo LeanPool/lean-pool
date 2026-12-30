@@ -108,7 +108,7 @@ theorem HasGeometricallyRegularFormalFibers.of_ringEquiv' {A : Type a} {B : Type
     (h : HasGeometricallyRegularFormalFibers A) : HasGeometricallyRegularFormalFibers B := by
   intro q hq L hL halg hfin
   let q' : Ideal A := q.comap (e : A →+* B)
-  have hq' : q'.IsPrime := Ideal.comap_isPrime _ q
+  have hq' : q'.IsPrime := q.comap_isPrime (e : A →+* B)
   let ρ : q'.ResidueField →+* q.ResidueField := Ideal.ResidueField.map q' q (e : A →+* B) rfl
   have hρ : Function.Bijective ρ :=
     RingHom.SurjectiveOnStalks.residueFieldMap_bijective (RingEquiv.surjectiveOnStalks e) q' q rfl
@@ -144,9 +144,9 @@ theorem HasGeometricallyRegularFormalFibers.of_ringEquiv' {A : Type a} {B : Type
     rw [← e.apply_symm_apply b, ← hsmulL (e.symm b) l, ← hsmulC (e.symm b) x,
       TensorProduct.smul_tmul]⟩
   let f : localCompletion A ≃+* localCompletion B := maximalAdicCompletionCongr e
-  let fₐ : localCompletion A ≃ₐ[B] localCompletion B := AlgEquiv.ofRingEquiv (f := f) fun b ↦
+  let fₐ : localCompletion A ≃ₐ[B] localCompletion B := AlgEquiv.ofCommutes f (fun b ↦
     (maximalAdicCompletionCongr_of e (e.symm b)).trans
-      (congrArg (AdicCompletion.of (IsLocalRing.maximalIdeal B) B) (e.apply_symm_apply b))
+      (congrArg (AdicCompletion.of (IsLocalRing.maximalIdeal B) B) (e.apply_symm_apply b)))
   let E1 := Algebra.TensorProduct.equivOfCompatibleSMul B A ℕ L (localCompletion A)
   let E2 := Algebra.TensorProduct.congr (R := B) (AlgEquiv.refl (R := B) (A₁ := L)) fₐ
   exact IsRegularRing.of_ringEquiv (E1.toRingEquiv.trans E2.toRingEquiv)
@@ -157,8 +157,8 @@ theorem IsGrothendieckRing.of_ringEquiv' {R : Type a} {S : Type b} [CommRing R] 
     (φ : R ≃+* S) (h : IsGrothendieckRing R) : IsGrothendieckRing S := by
   obtain ⟨hnoeth, hff⟩ := h
   refine ⟨isNoetherianRing_of_ringEquiv R φ, fun P hP ↦ ?_⟩
-  have hp : (Ideal.comap φ P).IsPrime := Ideal.comap_isPrime φ P
-  have e : Localization.AtPrime (Ideal.comap φ P) ≃+* Localization.AtPrime P :=
+  have hp : (Ideal.comap (φ : R →+* S) P).IsPrime := P.comap_isPrime (φ : R →+* S)
+  have e : Localization.AtPrime (Ideal.comap (φ : R →+* S) P) ≃+* Localization.AtPrime P :=
     IsLocalization.ringEquivOfRingEquiv _ _ φ (φ.map_primeCompl_comap_eq P)
   exact HasGeometricallyRegularFormalFibers.of_ringEquiv' e (hff _)
 

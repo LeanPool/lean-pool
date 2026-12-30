@@ -410,7 +410,7 @@ theorem firstCoefficientSlowBound_sub (w : σ → ℕ) (T : σ → ℝ) (M N : �
     (hy : F.FirstCoefficientSlowBound e ω hF w T N y) :
     F.FirstCoefficientSlowBound e ω hF w T (M + N) (x - y) := by
   intro i
-  simp only [realLinearEquiv_sub, Finsupp.sub_apply]
+  simp only [realLinearEquiv_sub, sub_apply]
   exact (abs_sub _ _).trans ((add_le_add (hx i) (hy i)).trans_eq (add_div M N _).symm)
 
 theorem firstCoefficientGrid_sub (w : σ → ℕ) (l : ℕ) (x y : F.RealFirstCoefficientModule w)
@@ -425,7 +425,7 @@ theorem firstCoefficientGrid_sub (w : σ → ℕ) (l : ℕ) (x y : F.RealFirstCo
   have hbi := congrFun hb i
   change ((a i - b i : ℤ) : ℝ) =
     (l : ℝ) * (F.realFirstCoefficientBasis e ω hF w).repr (x - y) i
-  simp only [Int.cast_sub, realLinearEquiv_sub, Finsupp.sub_apply, mul_sub]
+  simp only [Int.cast_sub, realLinearEquiv_sub, sub_apply, mul_sub]
   exact congrArg₂ (· - ·) hai hbi
 
 theorem coefficient_common_derivative_difference [Fintype σ]
@@ -659,7 +659,7 @@ theorem firstCoefficientSlowBound_add (w : σ → ℕ) (T : σ → ℝ) (M N : �
     (hy : F.FirstCoefficientSlowBound e ω hF w T N y) :
     F.FirstCoefficientSlowBound e ω hF w T (M + N) (x + y) := by
   intro i
-  simp only [map_add, Finsupp.add_apply]
+  simp only [map_add, add_apply]
   exact (abs_add_le _ _).trans ((add_le_add (hx i) (hy i)).trans_eq (add_div M N _).symm)
 
 theorem firstCoefficientSlowBound_mono (w : σ → ℕ) (T : σ → ℝ) (hT : ∀ i, 0 < T i)
@@ -678,7 +678,7 @@ theorem firstCoefficientGrid_add (w : σ → ℕ) (l : ℕ) (x y : F.RealFirstCo
   funext i
   change ((a i + b i : ℤ) : ℝ) =
     (l : ℝ) * (F.realFirstCoefficientBasis e ω hF w).repr (x + y) i
-  simp only [Int.cast_add, map_add, Finsupp.add_apply, mul_add]
+  simp only [Int.cast_add, map_add, add_apply, mul_add]
   exact congrArg₂ (· + ·) (congrFun ha i) (congrFun hb i)
 
 theorem firstCoefficientGrid_mono (w : σ → ℕ) {l m : ℕ} (hl : 0 < l) (hlm : l ∣ m)

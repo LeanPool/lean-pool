@@ -122,7 +122,7 @@ theorem step78_measurableSet_V (x : Fin d → ℤ) :
           simp only [mem_ofPred_eq] at this
           rw [this, hyy]
     · rintro ⟨s, ⟨hsT, -⟩, hs⟩
-      exact ⟨s, ⟨s.2, by exact_mod_cast hsT⟩, hs⟩
+      exact ⟨s, ⟨s.val_nonneg, by exact_mod_cast hsT⟩, hs⟩
   rw [hset]
   refine MeasurableSet.biUnion hCc fun s hs => ?_
   have h1 := step78_measurable_walk1 u q Tn 𝒢₀ hN h𝒢 hs.1

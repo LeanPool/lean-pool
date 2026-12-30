@@ -56,7 +56,7 @@ theorem stage_index_image_connected {N : ℕ} (c : Fin (N + 1) → Lattice)
   have hconnected : H.Connected := by
     rw [SimpleGraph.connected_iff_exists_forall_reachable]
     refine ⟨node 0, fun w => ?_⟩
-    obtain ⟨i, _, hi⟩ := Finset.mem_image.mp w.2
+    obtain ⟨i, _, hi⟩ := Finset.mem_image.mp w.property
     have hnode : node i = w := Subtype.ext hi
     rw [← hnode]
     exact hroot i

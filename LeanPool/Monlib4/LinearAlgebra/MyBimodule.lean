@@ -230,7 +230,7 @@ theorem LinearMap.isBimoduleMap_iff_ltensor_lsmul_rtensor_rsmul {R H₁ H₂ : T
 
 theorem LinearMap.IsBimoduleMap.sum_coe {p : Type _} {s : Finset p}
   (x : p → (IsBimoduleMaps R H₁ H₂)) :
-  (∑ i ∈ s, x i : IsBimoduleMaps R H₁ H₂).1 = ∑ i ∈ s, (x i).1 :=
+  (∑ i ∈ s, x i : IsBimoduleMaps R H₁ H₂).val = ∑ i ∈ s, (x i).val :=
 Submodule.coe_sum _ _ _
 
 theorem rmulMapLmul_apply_apply (x : H₁ ⊗[R] H₂) (a : H₁) (b : H₂) :

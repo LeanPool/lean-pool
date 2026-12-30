@@ -35,7 +35,7 @@ theorem function_card_le_exp {A I : Type*} [Fintype A] [DecidableEq A] [Fintype 
     (hI : (Fintype.card I : ℝ) ≤ Real.exp p) :
     (Fintype.card (A → I) : ℝ) ≤ Real.exp ((Fintype.card A : ℝ) * p) := by
   simp only [Fintype.card_fun, Nat.cast_pow]
-  exact (pow_le_pow_left₀ (Nat.cast_nonneg _) hI _).trans_eq (Real.exp_nat_mul _ _).symm
+  exact (pow_le_pow_left₀ (Nat.cast_nonneg _) hI _).trans_eq (Real.exp_natCast_mul _ _).symm
 
 end Erdos3
 
@@ -194,7 +194,7 @@ theorem exists_mixed_finite_assignment_expansion (s n : ℕ) :
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ Real.exp p ^ ((n + 1) ^ s) := pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound _
-      _ = Real.exp (((n + 1) ^ s : ℕ) * p) := (Real.exp_nat_mul p ((n + 1) ^ s)).symm
+      _ = Real.exp (((n + 1) ^ s : ℕ) * p) := (Real.exp_natCast_mul ((n + 1) ^ s) p).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnC
   apply H.of_coordinate_maps _ _ id (fun a v => a (mixedChoiceAssignmentEquiv s n v))
     (fun _ _ => rfl) _ _ hdim hAC

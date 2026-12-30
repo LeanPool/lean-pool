@@ -631,7 +631,7 @@ theorem lps_slice_relative_bound_finite_uniform {s : ℝ} (hs : 3 < s)
     have hD := hDw2.eLpNorm_ne_top
     finiteness
   have hwq : MemLp w (ENNReal.ofReal q) volume := by
-    change eLpNorm w (ENNReal.ofReal q) volume < ⊤
+    rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (two_pos.trans hq2)).ne']
     exact lt_of_le_of_lt hinterp hfiniteQ.lt_top
   have hN : N ≤ Cg * W ^ (1 - θ) * D ^ θ := by
     have h := ENNReal.toReal_mono hfiniteQ hinterp

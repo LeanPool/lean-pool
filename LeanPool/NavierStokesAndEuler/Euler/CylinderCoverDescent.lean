@@ -31,7 +31,7 @@ theorem coveringMap_sectionPoint (q : LiftDomain P) : coveringMap P (sectionPoin
   simp only [sectionPoint,coveringMap,AddCircle.coe_equivIoc,Prod.mk.eta]
 
 theorem sectionPoint_measurable : Measurable (sectionPoint P) :=
-  measurable_fst.prodMk ((measurable_subtype_coe.comp
+  measurable_fst.prodMk ((measurable_subtypeVal.comp
     (AddCircle.measurableEquivIoc P 0).measurable).comp measurable_snd)
 
 /-- Descend, given by `f (sectionPoint P q)`. -/

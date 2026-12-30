@@ -284,7 +284,7 @@ lemma sgdiv_of_covering {A B P X R : Type} [Monoid A] [Monoid B] [MulAction A P]
         exact ⟨t₁ * t₂, mul_mem ht₁ ht₂, covers_mul φ hc₁ hc₂⟩ }
   -- Step 3: the decoded transformation of a member of `V` (choice; unique by
   -- `covers_unique` since `φ` is surjective).
-  have hmem : ∀ w : ↥V, ∃ t ∈ T, Covers φ (w : WreathProduct A B X) t := fun w => w.2
+  have hmem : ∀ w : ↥V, ∃ t ∈ T, Covers φ (w : WreathProduct A B X) t := fun w => w.property
   have hdecC : ∀ w : ↥V,
       Covers φ (w : WreathProduct A B X) (Classical.choose (hmem w)) :=
     fun w => (Classical.choose_spec (hmem w)).2
@@ -368,8 +368,8 @@ $\mathrm{act}(u)(x)$-normal forms via `LocalDivisor.mul_val`. Faithfulness is th
 noncomputable def localActHom {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c : M) :
     LocalDivisor M c →* Function.End (cQSet act c) where
   toFun u := fun p =>
-    ⟨act (Classical.choose u.mem_right) p.1, by
-      obtain ⟨x, hx⟩ := p.2
+    ⟨act (Classical.choose u.mem_right) p.val, by
+      obtain ⟨x, hx⟩ := p.property
       obtain ⟨a, ha⟩ := u.mem_left
       refine ⟨act a x, ?_⟩
       have hb := Classical.choose_spec u.mem_right
@@ -382,11 +382,11 @@ noncomputable def localActHom {M Q : Type} [Monoid M] (act : M →* Function.End
   map_one' := by
     funext p
     apply Subtype.ext
-    obtain ⟨x, hx⟩ := p.2
+    obtain ⟨x, hx⟩ := p.property
     have hcb : c = Classical.choose (1 : LocalDivisor M c).mem_right * c :=
       (LocalDivisor.one_val).symm.trans
         (Classical.choose_spec (1 : LocalDivisor M c).mem_right)
-    change act (Classical.choose (1 : LocalDivisor M c).mem_right) p.1 = p.1
+    change act (Classical.choose (1 : LocalDivisor M c).mem_right) p.val = p.val
     rw [hx]
     calc act (Classical.choose (1 : LocalDivisor M c).mem_right) (act c x)
         = act (Classical.choose (1 : LocalDivisor M c).mem_right * c) x := by
@@ -396,13 +396,13 @@ noncomputable def localActHom {M Q : Type} [Monoid M] (act : M →* Function.End
     intro u v
     funext p
     apply Subtype.ext
-    obtain ⟨x, hx⟩ := p.2
+    obtain ⟨x, hx⟩ := p.property
     have hbu := Classical.choose_spec u.mem_right
     have hbv := Classical.choose_spec v.mem_right
     have hbuv := Classical.choose_spec (u * v).mem_right
     have hv0 := Classical.choose_spec v.mem_left
-    change act (Classical.choose (u * v).mem_right) p.1
-        = act (Classical.choose u.mem_right) (act (Classical.choose v.mem_right) p.1)
+    change act (Classical.choose (u * v).mem_right) p.val
+        = act (Classical.choose u.mem_right) (act (Classical.choose v.mem_right) p.val)
     rw [hx]
     have lhs : act (Classical.choose (u * v).mem_right) (act c x)
         = act (u.val * Classical.choose v.mem_left) x := by
@@ -474,7 +474,7 @@ multiplication. Injectivity is the separate `ext_act_injective`. -/
 def extAct {M Q : Type} [Monoid M] (act : M →* Function.End Q) (N : Submonoid M) :
     ↥N →* Function.End (Q ⊕ ↥N) where
   toFun n := fun s =>
-    Sum.elim (fun q => Sum.inl (act n.1 q)) (fun m => Sum.inr (n * m)) s
+    Sum.elim (fun q => Sum.inl (act n.val q)) (fun m => Sum.inr (n * m)) s
   map_one' := by
     funext s
     cases s with
@@ -523,7 +523,7 @@ $\varphi(p, \mathrm{inr}\,n) = \mathrm{act}(n)(p)$ (the value of the local state
 transported by $n$). This is the cover decoding of DKS Thm 3.1. -/
 def dksProj {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c : M)
     (N : Submonoid M) : cQSet act c × (Q ⊕ ↥N) → Q :=
-  fun s => Sum.elim (fun q => q) (fun n : ↥N => act n.1 s.1.1) s.2
+  fun s => Sum.elim (fun q => q) (fun n : ↥N => act n.val s.1.val) s.2
 
 /-- **The decoding map is surjective.** If $Q$ is nonempty, the decoding map `dksProj` is
 surjective: every $q \in Q$ is $\varphi(p_0, \mathrm{inl}\,q)$ for any point $p_0$ of the image
@@ -577,14 +577,14 @@ lemma cover_act_of_mem {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c 
     (N : Submonoid M) (n : ↥N) :
     ∃ w : WreathProduct ↥(closureMonoid (localActHom act c))
       ↥(closureMonoid (extAct act N)) (Q ⊕ ↥N),
-      Covers (dksProj act c N) w (act n.1) := by
+      Covers (dksProj act c N) w (act n.val) := by
   refine ⟨⟨fun _ => 1, ⟨extAct act N n,
     Submonoid.subset_closure (Set.mem_union_left _ ⟨n, rfl⟩)⟩⟩, ?_⟩
   intro p y
   cases y with
   | inl q => rfl
   | inr m =>
-      change act ((n * m : ↥N) : M) p.1 = act (n : M) (act (m : M) p.1)
+      change act ((n * m : ↥N) : M) p.val = act (n : M) (act (m : M) p.val)
       rw [MulMemClass.coe_mul, map_mul]
       rfl
 
@@ -620,7 +620,8 @@ lemma cover_act_c {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c : M)
   refine ⟨⟨Sum.elim
       (fun q => ⟨constEnd ⟨act c q, q, rfl⟩,
         Submonoid.subset_closure (Set.mem_union_right _ ⟨_, rfl⟩)⟩)
-      (fun n => ⟨localActHom act c ⟨c * n.1 * c, ⟨n.1 * c, mul_assoc c n.1 c⟩, ⟨c * n.1, rfl⟩⟩,
+      (fun n => ⟨localActHom act c ⟨c * n.val * c, ⟨n.val * c, mul_assoc c n.val c⟩, ⟨c * n.val,
+          rfl⟩⟩,
         Submonoid.subset_closure (Set.mem_union_left _ ⟨_, rfl⟩)⟩),
       ⟨constEnd (Sum.inr 1),
         Submonoid.subset_closure (Set.mem_union_right _ ⟨_, rfl⟩)⟩⟩, ?_⟩
@@ -634,9 +635,9 @@ lemma cover_act_c {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c : M)
   -- `p = act c x`, the chosen-factorization action value is `act c (act m p)` — the
   -- choice drops out because the value equals `act (c·m·c) x`:
   have key : ∀ (u : LocalDivisor M c) (m : M), u.val = c * m * c →
-      ∀ p : cQSet act c, act (Classical.choose u.mem_right) p.1 = act c (act m p.1) := by
+      ∀ p : cQSet act c, act (Classical.choose u.mem_right) p.val = act c (act m p.val) := by
     intro u m hu p
-    obtain ⟨x, hx⟩ := p.2
+    obtain ⟨x, hx⟩ := p.property
     have hb := Classical.choose_spec u.mem_right
     rw [hx]
     calc act (Classical.choose u.mem_right) (act c x)
@@ -649,7 +650,7 @@ lemma cover_act_c {M Q : Type} [Monoid M] (act : M →* Function.End Q) (c : M)
   | inl q => exact hone (act c q)
   | inr n =>
       exact (hone _).trans
-        (key ⟨c * n.1 * c, ⟨n.1 * c, mul_assoc c n.1 c⟩, ⟨c * n.1, rfl⟩⟩ n.1 rfl p)
+        (key ⟨c * n.val * c, ⟨n.val * c, mul_assoc c n.val c⟩, ⟨c * n.val, rfl⟩⟩ n.val rfl p)
 
 /-- **Main decomposition: the closure divides local-divisor wreath extension.** Let $M$ be a
 monoid with decidable equality, $Q$ a nonempty type,

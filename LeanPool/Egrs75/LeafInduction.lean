@@ -6,7 +6,6 @@ Authors: Egor Lyfar
 module
 
 public import LeanPool.Egrs75.Defs
-import Mathlib.Data.Finset.Attr
 
 /-!
 EGRS75 two-prime ALIGN leaf — route "induction": isolate the single irreducible

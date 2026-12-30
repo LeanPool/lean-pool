@@ -50,18 +50,16 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
     by_contra hsmall
     have hlt : #D.M0.carrier < ℵ₀ := by
       have hmk : #D.M0.carrier = D.lam0 := by simpa [Model.card] using D.card_eq
-      rw [hmk]
-      exact lt_of_not_ge hsmall
+      rw [hmk]; exact lt_of_not_ge hsmall
     have hltN : #N.carrier < ℵ₀ := by
       have hmk : #N.carrier = D.lam0 := by simpa [Model.card] using hN
-      rw [hmk]
-      exact lt_of_not_ge hsmall
+      rw [hmk]; exact lt_of_not_ge hsmall
     have : Finite D.M0.carrier := mk_lt_aleph0_iff.mp hlt
     have : Finite N.carrier := mk_lt_aleph0_iff.mp hltN
     have heq : #D.M0.carrier = #N.carrier := by
-      have h1 : #D.M0.carrier = D.lam0 := by simpa [Model.card] using D.card_eq
-      have h2 : #N.carrier = D.lam0 := by simpa [Model.card] using hN
-      exact h1.trans h2.symm
+      calc
+        #D.M0.carrier = D.lam0 := by simpa [Model.card] using D.card_eq
+        _ = #N.carrier := by symm; simpa [Model.card] using hN
     have eeqv : D.M0.carrier ≃ N.carrier := Classical.choice (Cardinal.eq.mp heq)
     have : Fintype D.M0.carrier := Fintype.ofFinite _
     have : Fintype N.carrier := Fintype.ofFinite _
@@ -77,13 +75,10 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
       (hxcl : x ∈ cl F) : Forces D M incl F x := by
     have hxcl' : InPointSet D M incl x ∧ InClosure (pointIndep D M incl) F x := by
       simpa [cl, pointClosure] using hxcl
-    obtain ⟨F', hF'sub, _, hInf⟩ := hxcl'.2
-    obtain ⟨S, hmax, hnot⟩ := hInf
+    obtain ⟨F', hF'sub, _, hInf⟩ := hxcl'.2; obtain ⟨S, hmax, hnot⟩ := hInf
     obtain ⟨ys, hI, hys⟩ := hmax.2.1
     have hSeq : S = {y | y ∈ ys} := by
-      ext z
-      change z ∈ S ↔ z ∈ ys
-      exact hys z
+      ext z; change z ∈ S ↔ z ∈ ys; exact hys z
     have hnot' : ¬ IndependentlyExtends (pointIndep D M incl) x {y | y ∈ ys} := by
       simpa [hSeq] using hnot
     have hForS : Forces D M incl {y | y ∈ ys} x :=
@@ -102,9 +97,8 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
     let genD : Set M.carrier := Set.range incl ∪ F
     have hgenD : #genD ≤ D.lam0 := by
       have hrange : #(Set.range incl) ≤ D.lam0 := by
-        have hmk : #D.M0.carrier = D.lam0 := by simpa [Model.card] using D.card_eq
-        exact mk_range_le.trans (le_of_eq hmk)
-      have hFcard : #F ≤ D.lam0 := hFin.lt_aleph0.le.trans hinf0
+        exact mk_range_le.trans (le_of_eq (by simpa [Model.card] using D.card_eq))
+      have hFcard : #F ≤ D.lam0 := hFin.mk_lt_aleph0.le.trans hinf0
       calc #genD ≤ #(Set.range incl) + #F := mk_union_le _ _
         _ ≤ D.lam0 + D.lam0 := add_le_add hrange hFcard
         _ = D.lam0 := add_eq_self hinf0
@@ -118,11 +112,9 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
       let genN : Set M.carrier := Set.range gD ∪ {x}
       have hgenN : #genN ≤ D.lam0 := by
         have hrange : #(Set.range gD) ≤ D.lam0 := by
-          have hmk : #Dmod.carrier = D.lam0 := by simpa [Model.card] using hcardD
-          exact mk_range_le.trans (le_of_eq hmk)
+          exact mk_range_le.trans (le_of_eq (by simpa [Model.card] using hcardD))
         have hsing : #({x} : Set M.carrier) ≤ D.lam0 := by
-          rw [mk_singleton]
-          exact one_le_aleph0.trans hinf0
+          rw [mk_singleton]; exact one_le_aleph0.trans hinf0
         calc #genN ≤ #(Set.range gD) + #({x} : Set M.carrier) := mk_union_le _ _
           _ ≤ D.lam0 + D.lam0 := add_le_add hrange hsing
           _ = D.lam0 := add_eq_self hinf0
@@ -168,18 +160,17 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
         simp only [Language.Embedding.comp_apply] at happ
         rw [hd] at happ
         exact (hb.symm.trans happ).symm⟩
-    let φ : cl F → Dmod.carrier := fun z => Classical.choose (in_section z.2)
+    let φ : cl F → Dmod.carrier := fun z => Classical.choose (in_section z.property)
     have hinj : Injective φ := by
       intro z1 z2 hφ
       apply Subtype.ext
-      have h1 := Classical.choose_spec (in_section z1.2)
-      have h2 := Classical.choose_spec (in_section z2.2)
+      have h1 := Classical.choose_spec (in_section z1.property)
+      have h2 := Classical.choose_spec (in_section z2.property)
       rw [← h1, ← h2]
       exact congrArg (⇑gD) hφ
     have hmk : #Dmod.carrier = D.lam0 := by simpa [Model.card] using hcardD
     exact (mk_le_of_injective hinj).trans (le_of_eq hmk)
-  refine ⟨finite_bound, ?_⟩
-  intro F hFP
+  refine ⟨finite_bound, ?_⟩; intro F hFP
   by_cases hFin : F.Finite
   · exact (finite_bound F hFin hFP).trans (le_add_left le_rfl)
   · let S := {z // z ∈ F}
@@ -196,7 +187,7 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
       obtain ⟨G, hGF, hGfin, hG⟩ := hx'.2
       have : Fintype G := hGfin.fintype
       let t : Finset S := (Finset.univ : Finset G).map
-        ⟨fun z => ⟨z.1, hGF z.2⟩, fun a b h => by
+        ⟨fun z => ⟨z.val, hGF z.property⟩, fun a b h => by
           apply Subtype.ext
           simpa using congrArg (fun s : S => (s : M.carrier)) h⟩
       have himage : Subtype.val '' (t : Set S) = G := by
@@ -204,7 +195,7 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
         constructor
         · rintro ⟨s, hs, rfl⟩
           obtain ⟨g, -, rfl⟩ := Finset.mem_map.mp (Finset.mem_coe.mp hs)
-          exact g.2
+          exact g.property
         · intro hz
           let g : G := ⟨z, hz⟩
           refine ⟨⟨z, hGF hz⟩, ?_, rfl⟩
@@ -219,7 +210,7 @@ theorem infra_10_5_card (K : AbstractElementaryClass.{u})
       have hsubP : Subtype.val '' (t : Set S) ⊆ P := by
         intro z hz
         obtain ⟨s, -, rfl⟩ := hz
-        exact hFP s.2
+        exact hFP s.property
       exact finite_bound _ hFin' hsubP
     have hcover : #(⋃ t, fam t) ≤ #S * D.lam0 := by
       have hsum : #(⋃ t, fam t) ≤ sum fun t : Finset S => #(fam t) := mk_iUnion_le_sum_mk

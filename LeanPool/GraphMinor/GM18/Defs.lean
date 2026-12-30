@@ -646,18 +646,18 @@ theorem wellQuasiOrderedLE_disjointUnion {Ω₁ Ω₂ : Type*} [Preorder Ω₁] 
   rcases Set.infinite_union.1 hinf with hS₁ | hS₂
   · have : Infinite S₁ := hS₁.to_subtype
     let e := Nat.Subtype.orderIsoOfNat S₁
-    choose g hg using fun k : ℕ ↦ (e k).2
+    choose g hg using fun k : ℕ ↦ (e k).property
     obtain ⟨m, n, hmn, hle⟩ := h₁.wqo g
-    refine ⟨(e m).1, (e n).1, e.strictMono hmn, ?_⟩
-    change DisjointUnionLE (f (e m).1) (f (e n).1)
+    refine ⟨(e m).val, (e n).val, e.strictMono hmn, ?_⟩
+    change DisjointUnionLE (f (e m).val) (f (e n).val)
     rw [hg m, hg n]
     exact DisjointUnionLE.inl hle
   · have : Infinite S₂ := hS₂.to_subtype
     let e := Nat.Subtype.orderIsoOfNat S₂
-    choose g hg using fun k : ℕ ↦ (e k).2
+    choose g hg using fun k : ℕ ↦ (e k).property
     obtain ⟨m, n, hmn, hle⟩ := h₂.wqo g
-    refine ⟨(e m).1, (e n).1, e.strictMono hmn, ?_⟩
-    change DisjointUnionLE (f (e m).1) (f (e n).1)
+    refine ⟨(e m).val, (e n).val, e.strictMono hmn, ?_⟩
+    change DisjointUnionLE (f (e m).val) (f (e n).val)
     rw [hg m, hg n]
     exact DisjointUnionLE.inr hle
 

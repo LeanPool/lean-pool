@@ -475,7 +475,7 @@ lemma d_spec (i : ℤ) (s : ℂ) : D.w i s - D.α i (1 + exp s) = exp (s / D.k) 
 
 lemma ς_pow (D : RootData Λ) (s : ℂ) : exp (s / D.k) ^ D.k = exp s := by
   have : (D.k : ℂ) ≠ 0 := by have := D.two_le; exact_mod_cast (by omega : D.k ≠ 0)
-  rw [← exp_nat_mul, mul_div_cancel₀ _ this]
+  rw [← exp_natCast_mul, mul_div_cancel₀ _ this]
 
 lemma α_left (i : ℤ) : Tendsto (fun s => D.α i (1 + exp s)) left (𝓝 (D.α i 1)) :=
   (D.α_an i).continuousAt.tendsto.comp one_exp_left

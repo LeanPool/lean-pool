@@ -444,7 +444,7 @@ theorem NUMSEG_SUBSET_INDUCT (s : Set ℕ) (a b : ℕ) (ha : a ∈ s)
 theorem BARV_EXISTS (V : Set V3) (wl : List V3) (k : ℕ) (hP : Packing V)
     (hs : saturated V) (hk3 : k < 3) (hbar : barV V k wl) :
     ∃ vl : List V3, barV V (k + 1) vl ∧ truncateSimplex k vl = wl := by
-  obtain ⟨p, hp⟩ := Set.nonempty_iff_ne_empty.2 (BARV_IMP_VORONOI_LIST_NOT_EMPTY V wl k hbar)
+  obtain ⟨p, hp⟩ := Set.ne_empty_iff_nonempty.1 (BARV_IMP_VORONOI_LIST_NOT_EMPTY V wl k hbar)
   have hpmem := hp
   rw [VORONOI_LIST_EQ_UNION_CONVEX_HULL_FACETS V wl k p hP hs hbar hk3 hp] at hpmem
   obtain ⟨_, ⟨vl, hv, rfl⟩, -⟩ := Set.mem_sUnion.1 hpmem
@@ -781,7 +781,7 @@ theorem CARD_LE_3 {α : Type*} (s : Set α) (h1 : s ≠ ∅) (h2 : s.Finite)
   classical
   let := h2.fintype
   have hle : h2.toFinset.card ≤ 3 := by rwa [h2.card_toFinset, ← Nat.card_eq_fintype_card]
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr h1
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp h1
   have hxF : x ∈ h2.toFinset := h2.mem_toFinset.mpr hx
   have hins : h2.toFinset = insert x (h2.toFinset.erase x) := (Finset.insert_erase hxF).symm
   have hgc := Finset.card_erase_of_mem hxF
@@ -939,7 +939,7 @@ theorem UNIQUE_SOLUTION_lemma (S : Set V3) (b : V3 → ℝ)
   have hkinj : Function.Injective g := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro p hp
-    exact Subtype.ext <| ORTHOGONAL_TO_ALL_IMP_ZERO p S p.2 fun x hx =>
+    exact Subtype.ext <| ORTHOGONAL_TO_ALL_IMP_ZERO p S p.property fun x hx =>
       (inner_eq_dot _ _).symm.trans (congrFun hp ⟨x, hx⟩)
   have hsurj : Function.Surjective g :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
@@ -947,8 +947,8 @@ theorem UNIQUE_SOLUTION_lemma (S : Set V3) (b : V3 → ℝ)
   obtain ⟨p, hp⟩ := hsurj (fun x : ↥S => b x)
   have hpPair : ∀ x ∈ S, (p : V3) ⬝ᵥ x = b x := fun x hx =>
     (inner_eq_dot _ _).symm.trans (congrFun hp ⟨x, hx⟩)
-  refine ⟨p, ⟨p.2, hpPair⟩, fun q ⟨hqU, hq⟩ => sub_eq_zero.mp <|
-    ORTHOGONAL_TO_ALL_IMP_ZERO (q - p) S (Submodule.sub_mem _ hqU p.2) fun x hx => ?_⟩
+  refine ⟨p, ⟨p.property, hpPair⟩, fun q ⟨hqU, hq⟩ => sub_eq_zero.mp <|
+    ORTHOGONAL_TO_ALL_IMP_ZERO (q - p) S (Submodule.sub_mem _ hqU p.property) fun x hx => ?_⟩
   rw [← inner_eq_dot, inner_sub_left, inner_eq_dot, inner_eq_dot, hq x hx, hpPair x hx, sub_self]
 
 /-- Rogers.hl:3609 `UNIQUE_SOLUTION_AFFINE_INDEPENDENT`. -/
@@ -957,7 +957,7 @@ theorem UNIQUE_SOLUTION_AFFINE_INDEPENDENT (S : Set V3) (b : V3 → ℝ)
     ∃! p : V3, p ∈ (affineSpan ℝ S : Set V3) ∧
       ∀ x ∈ S, ∀ y ∈ S, p ⬝ᵥ (x - y) = b x - b y := by
   classical
-  obtain ⟨s0, hs0⟩ := Set.nonempty_iff_ne_empty.mpr h1
+  obtain ⟨s0, hs0⟩ := Set.ne_empty_iff_nonempty.mp h1
   have hli := AFFINE_INDEPENDENT_IMP_INDEPENDENT S h2 s0 hs0
   set T0 : Set V3 := (· - s0) '' (S \ {s0})
   have hT0li : LinearIndependent ℝ (fun w : T0 => (w : V3)) :=
@@ -1005,7 +1005,7 @@ theorem UNIQUE_SOLUTION_AFFINE_INDEPENDENT (S : Set V3) (b : V3 → ℝ)
 /-- Rogers.hl:3802 `CIRCUMCENTER_lemma`. -/
 theorem CIRCUMCENTER_lemma (S : Set V3) (h1 : S ≠ ∅) (h2 : ¬affineDependent S) :
     ∃! p : V3, p ∈ (affineSpan ℝ S : Set V3) ∧ ∀ x ∈ S, ∀ y ∈ S, dist p x = dist p y := by
-  obtain ⟨y0, hy0⟩ := Set.nonempty_iff_ne_empty.mpr h1
+  obtain ⟨y0, hy0⟩ := Set.ne_empty_iff_nonempty.mp h1
   exact ⟨circumcenter S,
     ⟨OAPVION1_concl S h1 h2, fun x hx y hy => (OAPVION2_concl S h2 x hx).symm.trans (OAPVION2_concl
         S h2 y hy)⟩,
@@ -1081,7 +1081,7 @@ theorem RADV_TRANSLATION (s : Set V3) (a : V3) (h : ¬affineDependent s) :
     radV ((fun x : V3 => a + x) '' s) = radV s := by
   rcases eq_or_ne s ∅ with rfl | hse
   · simp
-  · obtain ⟨z, hzs⟩ := Set.nonempty_iff_ne_empty.mpr hse
+  · obtain ⟨z, hzs⟩ := Set.ne_empty_iff_nonempty.mp hse
     rw [OAPVION2_concl _ (p6_not_affdep_image s a h) (a + z) ⟨z, hzs, rfl⟩,
       CIRCUMCENTER_TRANSLATION s a hse h, OAPVION2_concl s h z hzs, dist_add_left]
 
@@ -1359,7 +1359,7 @@ theorem MHFTTZN_lemma2 (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
     set qc := circumcenter (ul.toFinset : Set V3); set HD := hdV ul
     have hHDmem : HD ∈ (ul.toFinset : Set V3) := hsub (hhdv ▸ HD_IN_SET_OF_LIST ul.dropLast hdl1)
     have hqcHull : qc ∈ (affineSpan ℝ (ul.toFinset : Set V3) : Set V3) :=
-      OAPVION1 _ (Set.nonempty_iff_ne_empty.mp hSne) hdep
+      OAPVION1 _ (Set.ne_empty_iff_nonempty.mpr hSne) hdep
     rw [MHFTTZN_lemma V ul (k + 1) hP hbar] at hu
     have key0 : ∀ y' ∈ (ul.toFinset : Set V3), (u - qc) ⬝ᵥ (y' - HD) = 0 := fun y' hy' => by
       have h1 := (p6_bis_dot HD y' u).1 (hu _ ⟨y', hy', rfl⟩)
@@ -1415,7 +1415,8 @@ theorem MHFTTZN3 (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
       (inner_eq_dot _ _).trans ((MHFTTZN_lemma2 V ul k hP hbar).2 w w hw1 hw2)
     exact sub_eq_zero.mp (inner_self_eq_zero.mp h0)
   · rintro rfl
-    refine ⟨(MHFTTZN2 V ul k hP hbar _).mpr fun u hu => ?_, OAPVION1 _ (Set.nonempty_iff_ne_empty.mp
+    refine ⟨(MHFTTZN2 V ul k hP hbar _).mpr fun u hu => ?_,
+        OAPVION1 _ (Set.ne_empty_iff_nonempty.mpr
       hne) hdep⟩
     change dist (circumcenter (ul.toFinset : Set V3)) (hdV ul) =
       dist (circumcenter (ul.toFinset : Set V3)) u
@@ -1507,7 +1508,7 @@ theorem XYOFCGX_lemma0 (V S : Set V3) (p w : V3) (hV : Packing V) (hSV : S ⊆ V
     rw [arcV, Real.cos_arccos (by rw [le_div_iff₀ hden]; nlinarith [(abs_le.mp hcs).1])
       (by rw [div_le_iff₀ hden]; nlinarith [(abs_le.mp hcs).2])]
     exact div_neg_of_neg_of_pos hdot hden
-  have hSne : S.Nonempty := Set.nonempty_iff_ne_empty.mpr fun h => by simp [h] at hcard
+  have hSne : S.Nonempty := Set.ne_empty_iff_nonempty.mp fun h => by simp [h] at hcard
   have hp_ne (u : V3) (hu : u ∈ S) : p ≠ u := hp ▸ CIRCUMCENTER_NOT_EQ S hS hcard u hu
   have hp_dist (u : V3) (hu : u ∈ S) : dist p u < Real.sqrt 2 := by
     rw [hp, ← OAPVION2 S hS u hu]
@@ -1540,7 +1541,7 @@ theorem XYOFCGX_1 (V S : Set V3) (p : V3) (_hV : Packing V) (_hSV : S ⊆ V)
     (hcard : Nat.card S ≤ 1) :
     ∀ u ∈ S, ∀ v ∈ V \ S, dist v p > dist u p := by
   intro u hu v hv
-  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hS)).mp inferInstance
+  have hfinite : Finite ↥S := (finite_vectorSpan_iff_finite ℝ (not_not.mp hS)).mp inferInstance
   have hfin : S.Finite := Set.toFinite S
   have hpos : 0 < Nat.card S := Nat.card_pos_iff.mpr ⟨⟨u, hu⟩, hfin⟩
   obtain ⟨x, rfl⟩ := CARD_1_IMP_SING S hfin (by omega)
@@ -1585,7 +1586,7 @@ theorem XYOFCGX_2 (V S : Set V3) (p : V3) (hV : Packing V) (hSV : S ⊆ V)
     rw [dist_comm p v, hp, OAPVION2 S hS u hu, dist_comm (circumcenter S) u, ← hp]
     exact le_of_not_gt hcon
   have h0 := (XYOFCGX_lemma0 V S p v hV hSV hS hp hr hv hdv (by omega)).1
-  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hS)).mp inferInstance
+  have hfinite : Finite ↥S := (finite_vectorSpan_iff_finite ℝ (not_not.mp hS)).mp inferInstance
   have hfin : S.Finite := Set.toFinite S
   obtain ⟨a, b, rfl, -⟩ := CARD_2_IMP_DOUBLE S hfin hcard
   have hpa : p = midpoint ℝ a b := hp.trans (CIRCUMCENTER_2 a b)

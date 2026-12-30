@@ -521,7 +521,7 @@ private theorem hFixedBand :
   classical
   intro C₀ Cᵢ q i T₀ Tᵢ h₀ hᵢ x normalization Q
   rw [show Q normalization.normalizedParentSlot.succ =
-      normalization.normalizedFixedCircle.1.1 by
+      normalization.normalizedFixedCircle.val.val by
     simpa [Q] using normalization.normalized_parent_coordinate]
   exact TileOdometerBandPrototile _ _ _ normalization.normalized_fixed_odometer
 
@@ -979,7 +979,7 @@ end SubtileInterfaceAssembly
 
 namespace SubtileInterfaceRowPackage
 
-private theorem rowPackage :
+private abbrev SubtileInterfaceRows : Prop :=
     (by
       classical
       exact
@@ -1161,7 +1161,9 @@ private theorem rowPackage :
             (normalization.normalizedParentSlot + 1) - outgoing
             (normalization.normalizedParentSlot + 1) else outgoing
             (normalization.normalizedParentSlot - 1) - incoming
-            (normalization.normalizedParentSlot - 1))))))))))))))))))) ) := by
+            (normalization.normalizedParentSlot - 1))))))))))))))))))) )
+
+private theorem rowPackage : SubtileInterfaceRows := by
   classical
   intro C₀ Cᵢ q i T₀ Tᵢ h₀ hᵢ x normalization Q edge incoming outgoing hsuper hin0 hflips hin1
       hin2 hUcentroid hVcentroid occurrenceBand quarterSymmetricTranslation g hrootBar
@@ -1242,7 +1244,7 @@ end SubtileInterfaceRowPackage
 
 namespace SubtileInterfaceConclusion
 
-private theorem subtileInterfaceCertificate :
+private abbrev SubtileInterfaceInputs : Prop :=
     (by
       classical
       exact
@@ -1382,7 +1384,9 @@ private theorem subtileInterfaceCertificate :
             (normalization.normalizedParentSlot + (1 : Fin (3 : ℕ))) else outgoing
             (normalization.normalizedParentSlot - (1 : Fin (3 : ℕ))) - incoming
             (normalization.normalizedParentSlot - (1 : Fin (3 : ℕ))))) → (Nonempty
-            (BandOrderedGeneralSubtileInterfaceCertificate normalization)))))))))))))))))))) ) := by
+            (BandOrderedGeneralSubtileInterfaceCertificate normalization)))))))))))))))))))) )
+
+private theorem subtileInterfaceCertificate : SubtileInterfaceInputs := by
   classical
   intro C₀ Cᵢ q i T₀ Tᵢ h₀ hᵢ x normalization Q incoming outgoing hproper hrootLattice hOA hOB
       hblocks g hrootBar uIndex vIndex uBar vBar wBlock wShift V W hrow hfixedSource hVSource hW
@@ -1454,8 +1458,8 @@ private theorem subtileInterfaceCertificate :
   have hRootPositive : 0 < (Q 0).1 :=
     (ProperBandCurvatureStructure Q hproper).1
   have hFixedPositive :
-      0 < normalization.normalizedFixedCircle.1.1.1 :=
-    normalization.normalizedFixedCircle.2
+      0 < normalization.normalizedFixedCircle.val.val.1 :=
+    normalization.normalizedFixedCircle.property
   have hPointRoot : normalization.normalizedPoint ∈
       FootprintVertices normalization.normalizedRoot :=
     (Set.ext_iff.mp (PositiveCurvatureTileOdometerDomain
@@ -1466,7 +1470,7 @@ private theorem subtileInterfaceCertificate :
   have hPointFixed : normalization.normalizedPoint ∈
       FootprintVertices normalization.normalizedFixed :=
     (Set.ext_iff.mp (PositiveCurvatureTileOdometerDomain
-      normalization.normalizedFixedCircle.1.1 normalization.normalizedFixed
+      normalization.normalizedFixedCircle.val.val normalization.normalizedFixed
       normalization.normalizedFixedFunction hFixedPositive
       normalization.normalized_fixed_odometer)
         normalization.normalizedPoint).mp

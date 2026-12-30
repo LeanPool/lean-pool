@@ -118,11 +118,11 @@ private lemma design [Nonempty T.I] (hp : 0 < peak) (hg : 0 < goal)
   -- A single place step is covered by the requested tags.
   intro θ φ h h' v c hstep j
   refine ⟨{k : (P j).I // v ∈ E ⟨j, k⟩}, inferInstance,
-    fun a => n ⟨j, a.1⟩ v,
+    fun a => n ⟨j, a.val⟩ v,
     fun a g => ∀ q : Plane, q 0 ∈ Icc (d j) (u j) →
-      |Real.log (q 0) - Real.log ((P j).center a.1)| ≤ ρ j →
+      |Real.log (q 0) - Real.log ((P j).center a.val)| ≤ ρ j →
       (T.tent j).W (q 0) + δ j ≤ g q,
-    _, half_pos (hδ j), fun a => cert _ v a.2, ?_⟩
+    _, half_pos (hδ j), fun a => cert _ v a.property, ?_⟩
   intro q hq
   obtain ⟨k, loss, hopen⟩ := (P j).loss (h j) (h' j) (q 0)
   have hj : slice θ j k - slice φ j k = c * dir v ⟨j, k⟩ := by

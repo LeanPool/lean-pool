@@ -70,7 +70,7 @@ theorem valueRep_lipschitz (h : UnitCubeSkewW2Infinity d) (i j : Fin d) (x y : V
 theorem valueRep_ae_eq (h : UnitCubeSkewW2Infinity d) (i j : Fin d) :
     (fun x => valueRep h x i j)
       =ᵐ[normalizedCubeMeasure (originCube d 0)]
-      fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j :=
+      fun x => h.toLInfSkewMatrixFieldOn.val.val x i j :=
   ae_normalizedCubeMeasure_of_ae_cubeMeasure (originCube d 0)
     (exists_lipschitz_ae_eq_cubeSet_unitCubeSkewW2Infinity_value h i j).choose_spec.2
 
@@ -78,7 +78,7 @@ theorem valueRep_ae_eq (h : UnitCubeSkewW2Infinity d) (i j : Fin d) :
 
 /-- The Term A field `x ↦ hᵀ(x) p`. -/
 def termAField (h : UnitCubeSkewW2Infinity d) (p : Vec d) : Vec d → Vec d :=
-  fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p
+  fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p
 
 /-- The Lipschitz representative of the Term A field. -/
 def termARep (h : UnitCubeSkewW2Infinity d) (p : Vec d) : Vec d → Vec d :=
@@ -86,7 +86,7 @@ def termARep (h : UnitCubeSkewW2Infinity d) (p : Vec d) : Vec d → Vec d :=
 
 theorem termAField_apply (h : UnitCubeSkewW2Infinity d) (p : Vec d) (x : Vec d)
     (i : Fin d) :
-    termAField h p x i = ∑ j : Fin d, h.toLInfSkewMatrixFieldOn.1.1 x j i * p j := by
+    termAField h p x i = ∑ j : Fin d, h.toLInfSkewMatrixFieldOn.val.val x j i * p j := by
   simp [termAField, matVecMul, matTranspose, Matrix.transpose_apply]
 
 theorem termARep_apply (h : UnitCubeSkewW2Infinity d) (p : Vec d) (x : Vec d)
@@ -98,7 +98,7 @@ theorem termARep_ae_eq (h : UnitCubeSkewW2Infinity d) (p : Vec d) :
     termARep h p =ᵐ[normalizedCubeMeasure (originCube d 0)] termAField h p := by
   classical
   have hall : ∀ᵐ x ∂ normalizedCubeMeasure (originCube d 0), ∀ i j : Fin d,
-      valueRep h x i j = h.toLInfSkewMatrixFieldOn.1.1 x i j := by
+      valueRep h x i j = h.toLInfSkewMatrixFieldOn.val.val x i j := by
     rw [MeasureTheory.ae_all_iff]
     intro i
     rw [MeasureTheory.ae_all_iff]
@@ -150,19 +150,19 @@ theorem termARep_lipschitz (h : UnitCubeSkewW2Infinity d) (p : Vec d) (x y : Vec
 /-! ## `L^∞` and `L²` membership -/
 
 theorem memLp_value_entry (h : UnitCubeSkewW2Infinity d) (i j : Fin d) (q : ℝ≥0∞) :
-    MemLp (fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j) q
+    MemLp (fun x => h.toLInfSkewMatrixFieldOn.val.val x i j) q
       (normalizedCubeMeasure (originCube d 0)) := by
   refine (memLp_normalizedCubeMeasure_of_memLp_frozen_carrier
-    (q := ∞) (h.toLInfSkewMatrixFieldOn.1.2 i j)).mono_exponent le_top
+    (q := ∞) (h.toLInfSkewMatrixFieldOn.val.property i j)).mono_exponent le_top
 
 theorem memLp_termAField_component (h : UnitCubeSkewW2Infinity d) (p : Vec d)
     (i : Fin d) (q : ℝ≥0∞) :
     MemLp (fun x => termAField h p x i) q (normalizedCubeMeasure (originCube d 0)) := by
   classical
-  have : MemLp (fun x => ∑ j : Fin d, h.toLInfSkewMatrixFieldOn.1.1 x j i * p j) q
+  have : MemLp (fun x => ∑ j : Fin d, h.toLInfSkewMatrixFieldOn.val.val x j i * p j) q
       (normalizedCubeMeasure (originCube d 0)) :=
     memLp_finsetSum (s := Finset.univ)
-      (f := fun j => fun x => h.toLInfSkewMatrixFieldOn.1.1 x j i * p j)
+      (f := fun j => fun x => h.toLInfSkewMatrixFieldOn.val.val x j i * p j)
       fun j _ => (memLp_value_entry h j i q).mul_const (p j)
   simpa [termAField_apply] using this
 
@@ -181,7 +181,7 @@ theorem ae_abs_termAField_le (h : UnitCubeSkewW2Infinity d) (p : Vec d) (i : Fin
       |termAField h p x i| ≤ (d : ℝ) * h.w1Infinity * vecNorm p := by
   classical
   have hall : ∀ᵐ x ∂ normalizedCubeMeasure (originCube d 0), ∀ i' j' : Fin d,
-      |h.toLInfSkewMatrixFieldOn.1.1 x i' j'| ≤ h.w1Infinity := by
+      |h.toLInfSkewMatrixFieldOn.val.val x i' j'| ≤ h.w1Infinity := by
     rw [MeasureTheory.ae_all_iff]
     intro i'
     rw [MeasureTheory.ae_all_iff]
@@ -190,8 +190,8 @@ theorem ae_abs_termAField_le (h : UnitCubeSkewW2Infinity d) (p : Vec d) (i : Fin
       (ae_abs_value_le_w1Infinity h i' j')
   filter_upwards [hall] with x hx
   rw [termAField_apply]
-  calc |∑ j : Fin d, h.toLInfSkewMatrixFieldOn.1.1 x j i * p j|
-      ≤ ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.1.1 x j i * p j| :=
+  calc |∑ j : Fin d, h.toLInfSkewMatrixFieldOn.val.val x j i * p j|
+      ≤ ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.val.val x j i * p j| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _j : Fin d, h.w1Infinity * vecNorm p := by
         refine Finset.sum_le_sum fun j _ => ?_
@@ -235,7 +235,7 @@ theorem cubeBesovPositiveVectorPartialSeminormTwo_termAField_le
 
 theorem forceBesovRegularity_termAField (h : UnitCubeSkewW2Infinity d) (p : Vec d) :
     Ch03.ForceBesovRegularity (originCube d 0) (3 / 8)
-      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p) where
+      (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p) where
   memLp := memLp_termAField h p (2 : ℝ≥0∞)
   partialSeminorms_bddAbove := by
     refine ⟨besovPerturbConst (3 / 8) * ((d : ℝ) ^ 2 * h.w1Infinity * vecNorm p), ?_⟩
@@ -245,7 +245,7 @@ theorem forceBesovRegularity_termAField (h : UnitCubeSkewW2Infinity d) (p : Vec 
 theorem scaleNormalizedPositiveBesovVectorNormTwo_termAField_le
     (h : UnitCubeSkewW2Infinity d) (p : Vec d) :
     Ch03.scaleNormalizedPositiveBesovVectorNormTwo (originCube d 0) (3 / 8)
-        (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p) ≤
+        (fun x => matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p) ≤
       termABesovConst d * vecNorm p * h.w1Infinity := by
   have hw : 0 ≤ h.w1Infinity := w1Infinity_nonneg h
   have hp : 0 ≤ vecNorm p := vecNorm_nonneg p

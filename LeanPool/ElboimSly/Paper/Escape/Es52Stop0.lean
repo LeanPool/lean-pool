@@ -51,7 +51,7 @@ variable (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (hlog : 1 < Real.log β
 omit [Fact (0 < β)] in
 theorem hat0_last (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ) :
     (plan5 n β tn u β' i hlog).hatRec 0 ρ p a (Fin.last 0) =
-      ((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.1.jt a)) := by
+      ((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.val.jt a)) := by
   unfold CycPlan.hatRec
   exact snoc_last' _ _
 
@@ -67,8 +67,8 @@ open Classical in
 omit [Fact (0 < β)] in
 theorem plan5_st0 (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ) :
     (plan5 n β tn u β' i hlog).st 0 ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a) =
-      (closeSt β (p.cut (p.1.jt a)) ||
-        decide (entEnd (((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.1.jt a)) :
+      (closeSt β (p.cut (p.val.jt a)) ||
+        decide (entEnd (((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.val.jt a)) :
           CycEntry ℕ (k + 2)) ∈ escBlock (escJ n) u)) := by
   rw [plan5_st0_eq]
   unfold plan5St0
@@ -78,26 +78,26 @@ open Classical in
 omit [Fact (0 < β)] in
 theorem plan5_dl0 (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ) :
     (plan5 n β tn u β' i hlog).dl 0 ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a) =
-      (if entEnd (((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.1.jt a)) :
+      (if entEnd (((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (p.val.jt a)) :
           CycEntry ℕ (k + 2)) ∈ escBlock (escJ n) u then 0
-      else min (closeDl β (p.cut (p.1.jt a)))
-        (ENNReal.ofReal tn - (p.cut (p.1.jt a)).1.len)) := by
+      else min (closeDl β (p.cut (p.val.jt a)))
+        (ENNReal.ofReal tn - (p.cut (p.val.jt a)).val.len)) := by
   rw [plan5_dl0_eq]
   unfold plan5Dl0
   rw [hat0_last n tn u β' i hlog]
   rfl
 
 /-- Lower bound for the stopping length of walk `1`. -/
-theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_hp : p.1.len = ⊤)
-    {m : ℝ≥0∞} (hξ : ∀ s : ℝ≥0, p.1.fn s ∈ escBlock (escJ n) u → m ≤ s)
-    (hr : ∀ j : ℕ, 1 ≤ j → p.1.fn ((j : ℝ≥0) * β.toNNReal) = 0 → m ≤ ENNReal.ofReal (j * β))
+theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_hp : p.val.len = ⊤)
+    {m : ℝ≥0∞} (hξ : ∀ s : ℝ≥0, p.val.fn s ∈ escBlock (escJ n) u → m ≤ s)
+    (hr : ∀ j : ℕ, 1 ≤ j → p.val.fn ((j : ℝ≥0) * β.toNNReal) = 0 → m ≤ ENNReal.ofReal (j * β))
     (hn : m ≤ ENNReal.ofReal tn) : m ≤ (plan5 n β tn u β' i hlog).stopLen 0 ρ p := by
   classical
   unfold CycPlan.stopLen
   refine le_sInf ?_
   rintro t (⟨a, ha, hlt, hst, rfl⟩ | ⟨a, hlt, rfl, hlt2⟩)
   · rw [plan5_st0] at hst
-    obtain ⟨r, hr'⟩ : ∃ r : ℝ≥0, p.1.jt a = r := ⟨_, (ENNReal.coe_toNNReal hlt.ne).symm⟩
+    obtain ⟨r, hr'⟩ : ∃ r : ℝ≥0, p.val.jt a = r := ⟨_, (ENNReal.coe_toNNReal hlt.ne).symm⟩
     rw [hr'] at hst ⊢
     simp only [Bool.or_eq_true, decide_eq_true_eq] at hst
     rcases hst with hc | hb
@@ -110,7 +110,7 @@ theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_h
       rw [← h3]; simpa using h2
     · rw [entEnd_cut] at hb
       exact hξ r hb
-  · obtain ⟨r, hr'⟩ : ∃ r : ℝ≥0, p.1.jt a = r := ⟨_, (ENNReal.coe_toNNReal hlt.ne).symm⟩
+  · obtain ⟨r, hr'⟩ : ∃ r : ℝ≥0, p.val.jt a = r := ⟨_, (ENNReal.coe_toNNReal hlt.ne).symm⟩
     rw [plan5_dl0] at hlt2 ⊢
     rw [hr'] at hlt2 ⊢
     by_cases hb : entEnd (((plan5 n β tn u β' i hlog).start 0 ρ, p.cut (r : ℝ≥0∞)) :
@@ -119,7 +119,7 @@ theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_h
       rw [entEnd_cut] at hb
       exact hξ r hb
     · rw [ite_eq_right hb]
-      have hlen : (p.cut (r : ℝ≥0∞)).1.len = r := by
+      have hlen : (p.cut (r : ℝ≥0∞)).val.len = r := by
         simp [CycPath.cut, CPath.cut_len]
       rw [hlen]
       rw [ite_eq_right hb] at hlt2
@@ -130,9 +130,9 @@ theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_h
           ne_top_of_le_ne_top (ne_top_of_le_ne_top ENNReal.ofReal_ne_top tsub_le_self) hc
         rw [closeDl_cut p ENNReal.coe_lt_top] at hctop hlt2 ⊢
         rw [ENNReal.toNNReal_coe, ENNReal.coe_toReal] at hctop hlt2 ⊢
-        by_cases hf : p.1.fn r = 0
+        by_cases hf : p.val.fn r = 0
         · rw [ite_eq_left hf] at hctop hlt2 ⊢
-          obtain ⟨hn1, hn2, -⟩ := dl_facts (β := β) (r : ℝ) r.2
+          obtain ⟨hn1, hn2, -⟩ := dl_facts (β := β) (r : ℝ) r.val_nonneg
           have hX : (r : ℝ≥0∞) ≤ ENNReal.ofReal (β * (⌈max (r : ℝ) β / β⌉₊ : ℕ)) := by
             rw [← ENNReal.ofReal_coe_nnreal, mul_comm]
             exact ENNReal.ofReal_le_ofReal hn2
@@ -143,8 +143,8 @@ theorem plan5_stopLen0_ge (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (_h
           rw [hc2] at hlt2 ⊢
           have hle : (r : ℝ≥0∞) ≤ (((⌈max (r : ℝ) β / β⌉₊ : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞) := by
             rw [← hc2]; exact hX
-          have hf0 : p.1.fn ((⌈max (r : ℝ) β / β⌉₊ : ℝ≥0) * β.toNNReal) = 0 := by
-            have := fn_eq_of_jt p.1 (a := a) (s := (⌈max (r : ℝ) β / β⌉₊ : ℝ≥0) * β.toNNReal)
+          have hf0 : p.val.fn ((⌈max (r : ℝ) β / β⌉₊ : ℝ≥0) * β.toNNReal) = 0 := by
+            have := fn_eq_of_jt p.val (a := a) (s := (⌈max (r : ℝ) β / β⌉₊ : ℝ≥0) * β.toNNReal)
               (by rw [hr']; exact hle) hlt2
             rw [this, hr', ENNReal.toNNReal_coe]; exact hf
           rw [← ofReal_nat_mul]
@@ -158,7 +158,7 @@ open Classical in
 omit [Fact (0 < β)] in
 theorem plan5_dl0_le_closeDl (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (a : ℕ) :
     (plan5 n β tn u β' i hlog).dl 0 ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a) ≤
-      closeDl β (p.cut (p.1.jt a)) := by
+      closeDl β (p.cut (p.val.jt a)) := by
   rw [plan5_dl0]
   split_ifs
   · exact zero_le
@@ -166,7 +166,7 @@ theorem plan5_dl0_le_closeDl (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) 
 
 /-- Walk `1` stops by the closing time. -/
 theorem plan5_stopLen0_le_treg (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) :
-    (plan5 n β tn u β' i hlog).stopLen 0 ρ p ≤ pathTreg β.toNNReal p.1.fn := by
+    (plan5 n β tn u β' i hlog).stopLen 0 ρ p ≤ pathTreg β.toNNReal p.val.fn := by
   classical
   have hβ : 0 < β := Fact.out
   have hβ' : (0 : ℝ≥0) < β.toNNReal := Real.toNNReal_pos.2 hβ
@@ -176,16 +176,16 @@ theorem plan5_stopLen0_le_treg (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)
   obtain ⟨j, hj, h0⟩ := jj
   set s : ℝ≥0 := (j : ℝ≥0) * β.toNNReal with hs_def
   have hspos : 0 < s := mul_pos (by exact_mod_cast hj) hβ'
-  set a := p.1.cnt s with ha
-  have hja : p.1.jt a ≤ s := (p.1.jt_le_iff a s).2 le_rfl
-  have hjb : (s : ℝ≥0∞) < p.1.jt (a + 1) := by
+  set a := p.val.cnt s with ha
+  have hja : p.val.jt a ≤ s := (p.val.jt_le_iff a s).2 le_rfl
+  have hjb : (s : ℝ≥0∞) < p.val.jt (a + 1) := by
     by_contra h
     rw [not_lt] at h
-    have := (p.1.jt_le_iff (a + 1) s).1 h
+    have := (p.val.jt_le_iff (a + 1) s).1 h
     omega
-  have hfa : p.1.fn (p.1.jt a).toNNReal = 0 := by
-    rw [← fn_eq_of_jt p.1 hja hjb]; exact h0
-  have hlt : p.1.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
+  have hfa : p.val.fn (p.val.jt a).toNNReal = 0 := by
+    rw [← fn_eq_of_jt p.val hja hjb]; exact h0
+  have hlt : p.val.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
   unfold CycPlan.stopLen
   rcases hja.eq_or_lt with heq | hlt'
   · have ha1 : 1 ≤ a := by
@@ -196,12 +196,12 @@ theorem plan5_stopLen0_le_treg (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)
     refine (sInf_le ?_).trans heq.le
     refine Or.inl ⟨a, ha1, hlt, ?_, rfl⟩
     rw [plan5_st0]
-    have : closeSt β (p.cut (p.1.jt a)) = true := by
+    have : closeSt β (p.cut (p.val.jt a)) = true := by
       rw [closeSt_cut_iff p hlt]
       refine ⟨j, hj, ?_, hfa⟩
       rw [heq, hs_def, ofReal_nat_mul]
     simp [this]
-  · set σ := p.1.jt a with hσ
+  · set σ := p.val.jt a with hσ
     have hσr : σ.toReal < (s : ℝ) := by
       have : σ.toNNReal < s := by
         rw [← ENNReal.coe_lt_coe, ENNReal.coe_toNNReal hlt.ne]; exact hlt'
@@ -221,7 +221,7 @@ theorem plan5_stopLen0_le_treg (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)
       rw [closeDl_cut p hlt, ite_eq_left hfa]
       exact add_tsub_cancel_of_le hX
     have hd := plan5_dl0_le_closeDl n tn u β' i hlog ρ p a
-    refine (sInf_le (a := p.1.jt a + (plan5 n β tn u β' i hlog).dl 0
+    refine (sInf_le (a := p.val.jt a + (plan5 n β tn u β' i hlog).dl 0
       ((plan5 n β tn u β' i hlog).hatRec 0 ρ p a)) ?_).trans ?_
     · refine Or.inr ⟨a, hlt, rfl, ?_⟩
       refine lt_of_le_of_lt ?_ hjb
@@ -233,7 +233,7 @@ theorem plan5_stopLen0_le_treg (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)
 omit [Fact (0 < β)] in
 /-- Walk `1` stops when the path is in `B`. -/
 theorem plan5_stopLen0_le_xi (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) :
-    (plan5 n β tn u β' i hlog).stopLen 0 ρ p ≤ pathXi p.1.fn (escBlock (escJ n) u) :=
+    (plan5 n β tn u β' i hlog).stopLen 0 ρ p ≤ pathXi p.val.fn (escBlock (escJ n) u) :=
   le_iInf₂ fun s hs => stopLen_plan5_zero_le n tn u β' i hlog ρ p s hs
 
 omit [Fact (0 < β)] in
@@ -249,9 +249,9 @@ theorem plan5_stopLen0_le_tn (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) 
   · exact min_le_right _ _
 
 /-- **The stopping length of walk `1` of `𝒫₅`**: `min(ξ_B, treg, t_n)`. -/
-theorem plan5_stopLen0_eq (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (hp : p.1.len = ⊤) :
+theorem plan5_stopLen0_eq (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (hp : p.val.len = ⊤) :
     (plan5 n β tn u β' i hlog).stopLen 0 ρ p =
-      min (min (pathXi p.1.fn (escBlock (escJ n) u)) (pathTreg β.toNNReal p.1.fn))
+      min (min (pathXi p.val.fn (escBlock (escJ n) u)) (pathTreg β.toNNReal p.val.fn))
         (ENNReal.ofReal tn) := by
   refine le_antisymm (le_min (le_min (plan5_stopLen0_le_xi n tn u β' i hlog ρ p)
     (plan5_stopLen0_le_treg n tn u β' i hlog ρ p)) (plan5_stopLen0_le_tn n tn u β' i hlog ρ p)) ?_
@@ -262,8 +262,8 @@ theorem plan5_stopLen0_eq (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (hp
     refine (min_le_left _ _).trans ((min_le_right _ _).trans ?_)
     unfold pathTreg
     rw [ofReal_nat_mul]
-    exact iInf_le (fun kk : {kk : ℕ // 1 ≤ kk ∧ p.1.fn ((kk : ℝ≥0) * β.toNNReal) = 0} =>
-      (((kk.1 : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞)) ⟨j, hj, h0⟩
+    exact iInf_le (fun kk : {kk : ℕ // 1 ≤ kk ∧ p.val.fn ((kk : ℝ≥0) * β.toNNReal) = 0} =>
+      (((kk.val : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞)) ⟨j, hj, h0⟩
 
 end walk0
 

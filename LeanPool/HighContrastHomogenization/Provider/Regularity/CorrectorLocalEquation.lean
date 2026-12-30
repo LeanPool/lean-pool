@@ -242,7 +242,7 @@ theorem finiteAffineCorrectionJointLocalH1_isHarmonic
     let uPointwise : Book.Ch02.Solution U b :=
       Book.Ch02.Solution.ofAEEq hAE.symm uPublic
     let z := AHarmonicGradientHilbert.ofAHarmonicFunction M hEll uPointwise
-    exact z.2
+    exact z.property
   have hmem :
       (finiteAffineCorrectionJointLocalH1 a hCauchy e n).gradToHilbertVectorL2 ∈
         AHarmonicGradientHilbert.closedSubmodule M hEll :=

@@ -49,7 +49,7 @@ theorem exists_cotangentKZeroOpenEmbedding_restriction (U : Opens M)
   classical
   let B : Opens U := ⟨e '' (A : Set O), e.toHomeomorph.isOpenMap _ A.isOpen⟩
   let W : Opens M := ⟨Subtype.val '' (B : Set U),
-    U.isOpen.isOpenMap_subtype_val _ B.isOpen⟩
+    U.isOpen.isOpenMap_subtypeVal _ B.isOpen⟩
   have hWU : (W : Set M) ⊆ U := by
     rintro _ ⟨y, _, rfl⟩
     exact y.property
@@ -59,7 +59,7 @@ theorem exists_cotangentKZeroOpenEmbedding_restriction (U : Opens M)
     rw [← hz, ← hzx, e.symm_apply_apply]
     exact hx
   let j : C(W, U) := ⟨fun y ↦ ⟨y.val, hWU y.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let d : A ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)),
       𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ W :=
     { toFun x := ⟨(e x.val).val, ⟨e x.val, ⟨x.val, x.property, rfl⟩, rfl⟩⟩
@@ -73,14 +73,14 @@ theorem exists_cotangentKZeroOpenEmbedding_restriction (U : Opens M)
         apply (ContMDiff.subtypeVal_comp_iff W _).mp
         change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
           𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun x : A ↦ (e x.val).val)
-        exact contMDiff_subtype_val.comp (e.contMDiff.comp contMDiff_subtype_val)
+        exact contMDiff_subtypeVal.comp (e.contMDiff.comp contMDiff_subtypeVal)
       contMDiff_invFun := by
         apply (ContMDiff.subtypeVal_comp_iff A _).mp
         change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
           𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun y : W ↦ e.symm (j y))
         apply e.symm.contMDiff.comp
         apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-        exact contMDiff_subtype_val }
+        exact contMDiff_subtypeVal }
   refine ⟨W, d, fun _ ↦ rfl, ?_⟩
   -- Native open inclusions have identity derivative; both inverse maps retain the same derivative.
   let I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
@@ -88,9 +88,9 @@ theorem exists_cotangentKZeroOpenEmbedding_restriction (U : Opens M)
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     have hs : ContMDiff I I ∞ j := by
       apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-      exact contMDiff_subtype_val
+      exact contMDiff_subtypeVal
     have h := mfderiv_comp y
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) (j y))
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) (j y))
       (hs.mdifferentiable (by simp) y)
     change mfderiv I I (Subtype.val : W → M) y = _ at h
     rw [mfderiv_openSubtypeVal, mfderiv_openSubtypeVal] at h
@@ -100,9 +100,9 @@ theorem exists_cotangentKZeroOpenEmbedding_restriction (U : Opens M)
   have hderiv (y : W) : mfderiv I I d.symm y = mfderiv I I e.symm (j y) := by
     have hs : ContMDiff I I ∞ j := by
       apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-      exact contMDiff_subtype_val
+      exact contMDiff_subtypeVal
     have hleft := mfderiv_comp y
-      ((contMDiff_subtype_val (U := A) (n := ∞)).mdifferentiable (by simp) (d.symm y))
+      ((contMDiff_subtypeVal (U := A) (n := ∞)).mdifferentiable (by simp) (d.symm y))
       (d.symm.mdifferentiable (by simp) y)
     have hright := mfderiv_comp y (e.symm.mdifferentiable (by simp) (j y))
       (hs.mdifferentiable (by simp) y)

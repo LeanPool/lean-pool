@@ -108,7 +108,7 @@ def partC0Resolvent {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
     (hfD : ∀ x, |f x| ≤ D) : Vec d → ℝ :=
   V.indicator (continuousCoeffBoundedResolvent A.a hV A.hnu A.hnu
     (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-    (hf.comp measurable_subtype_coe) (fun z => hfD z))
+    (hf.comp measurable_subtypeVal) (fun z => hfD z))
 
 theorem partC0Resolvent_of_mem {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
     (mu : PositiveShift) (f : Vec d → ℝ) (hf : Measurable f) {D : ℝ}
@@ -116,7 +116,7 @@ theorem partC0Resolvent_of_mem {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain
     A.partC0Resolvent hV mu f hf hfD x =
       continuousCoeffBoundedResolvent A.a hV A.hnu A.hnu (partEllipticity A hV) A.hsymm
         (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun z => hfD z) x :=
+        (hf.comp measurable_subtypeVal) (fun z => hfD z) x :=
   Set.indicator_of_mem hx _
 
 theorem partC0Resolvent_of_notMem {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
@@ -131,7 +131,7 @@ theorem continuousOn_partC0Resolvent {V : Set (Vec d)} (hV : IsOpenBoundedConvex
     ContinuousOn (A.partC0Resolvent hV mu f hf hfD) V := by
   refine ContinuousOn.congr (continuousOn_continuousCoeffBoundedResolvent A.a hV A.hnu
     A.hnu (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd
-    mu (hf.comp measurable_subtype_coe) (fun z => hfD z)) fun x hx => ?_
+    mu (hf.comp measurable_subtypeVal) (fun z => hfD z)) fun x hx => ?_
   exact A.partC0Resolvent_of_mem hV mu f hf hfD hx
 
 theorem partC0Resolvent_ae {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
@@ -142,7 +142,7 @@ theorem partC0Resolvent_ae {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
         (partDatumL2 hV hf hfD) := by
   filter_upwards [continuousCoeffBoundedResolvent_ae A.a hV A.hnu A.hnu
       (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun z => hfD z),
+      (hf.comp measurable_subtypeVal) (fun z => hfD z),
     self_mem_ae_restrict hV.isOpen.measurableSet] with x hx hxV
   rw [A.partC0Resolvent_of_mem hV mu f hf hfD hxV, hx]
   rfl
@@ -178,7 +178,7 @@ theorem eq_partC0Resolvent_of_isRepresentative {V : Set (Vec d)}
   rw [A.partC0Resolvent_of_mem hV lam f hf hfD hx]
   exact continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq A.a hV A.hnu A.hnu
     (partEllipticity A hV) A.hsymm (A.hskewContinuous.mono (Set.subset_univ V)) A.hd lam
-    (hf.comp measurable_subtype_coe) (fun z => hfD z) hucont.continuousOn hurep hx
+    (hf.comp measurable_subtypeVal) (fun z => hfD z) hucont.continuousOn hurep hx
 
 /-! ## The Dirichlet resolvent of a translated triadic cube -/
 

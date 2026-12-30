@@ -641,8 +641,7 @@ exponential rate. -/
 theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
     (m : ℤ) (k : ℕ) {sigma E : ℝ} (hE : 1 ≤ E)
     (hsigma : 0 < sigma) (hsigmaHalf : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (profileAuxiliaryConst d / sigma))
-      (Disorder.cstar M)⁻¹ ≤ E)
+    (hmax : max (Real.exp (profileAuxiliaryConst d / sigma)) (Disorder.cstar M)⁻¹ ≤ E)
     (hEgamma : E ≤ M.gamma ^ (-(1 / 5 : ℝ))) :
     bfaLaneScale (bfaProfileSigma sigma) bfaProfileB (7 * M.gamma)
         (superposedFluxSharpConst M (m - 1 - (k : ℤ)) (m - 1)
@@ -657,17 +656,14 @@ theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
     superposedFluxRateCompatible_allParameterGates_of_profileAuxiliaryMaxGate
       hd M hE hsigma hsigmaHalf hmax hEgamma
   have hsigmaB0 : 0 < bfaProfileSigma sigma := bfaProfileSigma_pos hsigma
-  have hsigmaB : bfaProfileSigma sigma ≤ 1 / 8 :=
-    bfaProfileSigma_le_one_eighth hsigmaHalf
+  have hsigmaB : bfaProfileSigma sigma ≤ 1 / 8 := bfaProfileSigma_le_one_eighth hsigmaHalf
   have hgam7 : 0 < 7 * M.gamma := mul_pos (by norm_num) M.shellPrefix.gamma_pos
   have hlocal7 : 7 * M.gamma ≤ bfaProfileB := by
     rw [← _hlocalEq]
     exact hlocalb
   have hgamma20 : M.gamma ≤ 1 / 20 :=
-    (badEventGates_of_profileAuxiliaryMaxGate M hE hsigma hsigmaHalf hmax
-      hEgamma).2.2.1
-  let Cpre : ℝ :=
-    superposedFluxSharpConst M (m - 1 - (k : ℤ)) (m - 1)
+    (badEventGates_of_profileAuxiliaryMaxGate M hE hsigma hsigmaHalf hmax hEgamma).2.2.1
+  let Cpre : ℝ := superposedFluxSharpConst M (m - 1 - (k : ℤ)) (m - 1)
       (superposedFluxRateEps M) (superposedFluxRateBeta M)
       (superposedFluxPrimaryDepth M E) (superposedFluxRareDepth M E)
   let eps : ℝ := superposedFluxSharpRare (superposedFluxRateBeta M)
@@ -690,8 +686,7 @@ theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
     dsimp only [X]
     exact mul_le_of_le_one_left (inv_nonneg.mpr M.shellPrefix.gamma_pos.le)
       (inv_sq_le_one_of_one_le hE)
-  have htruncRateEq :
-      (bfaProfileB * Real.log 3 / 81) * (7 * M.gamma)⁻¹ =
+  have htruncRateEq : (bfaProfileB * Real.log 3 / 81) * (7 * M.gamma)⁻¹ =
         superposedFluxBfaTruncRate * M.gamma⁻¹ := by
     unfold superposedFluxBfaTruncRate
     rw [mul_inv_rev]
@@ -699,10 +694,8 @@ theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
     ring
   have htrunc := truncationIndicatorScale_le_profile hsigmaB0 hsigmaB hgam7 hlocal7
   rw [htruncRateEq] at htrunc
-  have hrateTrunc : superposedFluxBfaRate d * X ≤
-      superposedFluxBfaTruncRate * M.gamma⁻¹ := by
-    exact mul_le_mul (min_le_left _ _) hXgamma
-      (by positivity) superposedFluxBfaTruncRate_pos.le
+  have hrateTrunc : superposedFluxBfaRate d * X ≤ superposedFluxBfaTruncRate * M.gamma⁻¹ := by
+    exact mul_le_mul (min_le_left _ _) hXgamma (by positivity) superposedFluxBfaTruncRate_pos.le
   have hexpTrunc : Real.exp (-(superposedFluxBfaTruncRate * M.gamma⁻¹)) ≤
       Real.exp (-(superposedFluxBfaRate d * X)) :=
     Real.exp_le_exp.mpr (neg_le_neg hrateTrunc)
@@ -779,9 +772,7 @@ theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
         ring
       _ ≤ R * Real.exp (-(superposedFluxBfaRate d * X)) :=
         mul_le_mul_of_nonneg_left hexpRare hR0
-  have hinside :
-      Cpre * (HCPolySupport.Book.Ch04.gammaProductConst
-          (1 - bfaProfileSigma sigma)
+  have hinside : Cpre * (HCPolySupport.Book.Ch04.gammaProductConst (1 - bfaProfileSigma sigma)
           (bfaSigmaTwo (bfaProfileSigma sigma) (7 * M.gamma) bfaProfileB) *
         hsepAmplitude (bfaProfileSigma sigma) bfaProfileB *
         truncationIndicatorScale bfaProfileB (bfaProfileSigma sigma)
@@ -791,9 +782,7 @@ theorem bfaLaneScale_sharp_le_exp_profile (hd : 2 ≤ d) (M : ABKModel d)
         Cpre * eps * (hsepAmplitude (bfaProfileSigma sigma) bfaProfileB ^
           bfaPower (7 * M.gamma) bfaProfileB) ≤
       Cpre * (T + R) * Real.exp (-(superposedFluxBfaRate d * X)) := by
-    have hfirstC : Cpre *
-        (HCPolySupport.Book.Ch04.gammaProductConst
-            (1 - bfaProfileSigma sigma)
+    have hfirstC : Cpre * (HCPolySupport.Book.Ch04.gammaProductConst (1 - bfaProfileSigma sigma)
             (bfaSigmaTwo (bfaProfileSigma sigma) (7 * M.gamma) bfaProfileB) *
           hsepAmplitude (bfaProfileSigma sigma) bfaProfileB *
           truncationIndicatorScale bfaProfileB (bfaProfileSigma sigma)

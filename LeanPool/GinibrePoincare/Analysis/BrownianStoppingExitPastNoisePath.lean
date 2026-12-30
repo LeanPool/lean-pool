@@ -122,7 +122,7 @@ theorem ginibreBrownianFullPastContinuousNoise_ae {Ω : Type*} [MeasurableSpace 
   change ginibreBrownianFullPastRawPath n B α s ω t -
     ginibreBrownianFullPastRawPath n B α s ω 0 = _
   rw [hp t, hp 0]
-  have hs0 : min (0 : ℝ) (s : ℝ) = 0 := min_eq_left s.property
+  have hs0 : min (0 : ℝ) (s : ℝ) = 0 := min_eq_left s.val_nonneg
   simp only [hs0, h0.2, sub_zero]
 
 theorem ginibreBrownianFullPastContinuousNoise_measurable {Ω : Type*} [mAmbient : MeasurableSpace

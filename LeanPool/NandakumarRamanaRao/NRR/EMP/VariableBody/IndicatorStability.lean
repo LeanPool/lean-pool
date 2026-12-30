@@ -67,7 +67,7 @@ theorem eventually_cell_membership_eq_of_goodPoint
     (hxParent : x ∉ frontier (C₀.body : Set Plane))
     (hxWalls :
       ∀ j : {j : Fin n // j ≠ i},
-        ⟪sepNormal s₀ i j.1, x⟫ ≠ sepOffset s₀ w₀ i j.1) :
+        ⟪sepNormal s₀ i j.val, x⟫ ≠ sepOffset s₀ w₀ i j.val) :
     ∀ᶠ a in l,
       (x ∈ cellSet hA (C a) (s a) (w a) i ↔
        x ∈ cellSet hA C₀ s₀ w₀ i) := by
@@ -79,37 +79,37 @@ theorem eventually_cell_membership_eq_of_goodPoint
   -- Each off-diagonal halfspace membership is eventually stable at a good point.
   have hW :
       ∀ᶠ a in l, ∀ j : {j : Fin n // j ≠ i},
-        (⟪sepNormal (s a) i j.1, x⟫ ≤ sepOffset (s a) (w a) i j.1 ↔
-         ⟪sepNormal s₀ i j.1, x⟫ ≤ sepOffset s₀ w₀ i j.1) := by
+        (⟪sepNormal (s a) i j.val, x⟫ ≤ sepOffset (s a) (w a) i j.val ↔
+         ⟪sepNormal s₀ i j.val, x⟫ ≤ sepOffset s₀ w₀ i j.val) := by
     rw [Filter.eventually_all]
     intro j
     -- Component convergences, avoiding the product topology on `Config n × (Fin n → ℝ)`.
     have hpts : Tendsto (fun a => (s a).pts) l (𝓝 s₀.pts) :=
       (Config.continuous_pts.tendsto s₀).comp hs
-    have hptsj : Tendsto (fun a => (s a).pts j.1) l (𝓝 (s₀.pts j.1)) :=
-      ((continuous_apply j.1).tendsto s₀.pts).comp hpts
+    have hptsj : Tendsto (fun a => (s a).pts j.val) l (𝓝 (s₀.pts j.val)) :=
+      ((continuous_apply j.val).tendsto s₀.pts).comp hpts
     have hptsi : Tendsto (fun a => (s a).pts i) l (𝓝 (s₀.pts i)) :=
       ((continuous_apply i).tendsto s₀.pts).comp hpts
-    have hwj : Tendsto (fun a => (w a) j.1) l (𝓝 (w₀ j.1)) :=
-      ((continuous_apply j.1).tendsto w₀).comp hw
+    have hwj : Tendsto (fun a => (w a) j.val) l (𝓝 (w₀ j.val)) :=
+      ((continuous_apply j.val).tendsto w₀).comp hw
     have hwi : Tendsto (fun a => (w a) i) l (𝓝 (w₀ i)) :=
       ((continuous_apply i).tendsto w₀).comp hw
     have hInner :
-        Tendsto (fun a => ⟪sepNormal (s a) i j.1, x⟫) l
-          (𝓝 (⟪sepNormal s₀ i j.1, x⟫)) := by
+        Tendsto (fun a => ⟪sepNormal (s a) i j.val, x⟫) l
+          (𝓝 (⟪sepNormal s₀ i j.val, x⟫)) := by
       simp only [sepNormal, PowerDiagram.sepNormal]
       exact ((hptsj.sub hptsi).const_smul (2 : ℝ)).inner tendsto_const_nhds
     have hOffset :
-        Tendsto (fun a => sepOffset (s a) (w a) i j.1) l
-          (𝓝 (sepOffset s₀ w₀ i j.1)) := by
+        Tendsto (fun a => sepOffset (s a) (w a) i j.val) l
+          (𝓝 (sepOffset s₀ w₀ i j.val)) := by
       simp only [sepOffset, PowerDiagram.sepOffset]
       exact (((hptsj.norm.pow 2).sub (hptsi.norm.pow 2)).sub hwj).add hwi
     have hD :
         Tendsto
-          (fun a => ⟪sepNormal (s a) i j.1, x⟫ - sepOffset (s a) (w a) i j.1) l
-          (𝓝 (⟪sepNormal s₀ i j.1, x⟫ - sepOffset s₀ w₀ i j.1)) :=
+          (fun a => ⟪sepNormal (s a) i j.val, x⟫ - sepOffset (s a) (w a) i j.val) l
+          (𝓝 (⟪sepNormal s₀ i j.val, x⟫ - sepOffset s₀ w₀ i j.val)) :=
       hInner.sub hOffset
-    have hne : ⟪sepNormal s₀ i j.1, x⟫ - sepOffset s₀ w₀ i j.1 ≠ 0 :=
+    have hne : ⟪sepNormal s₀ i j.val, x⟫ - sepOffset s₀ w₀ i j.val ≠ 0 :=
       sub_ne_zero.mpr (hxWalls j)
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · filter_upwards [hD.eventually (Iio_mem_nhds hlt)] with a ha
@@ -150,16 +150,16 @@ theorem tendsto_cell_indicator_ae
   set N : Set Plane :=
       frontier (C₀.body : Set Plane) ∪
         ⋃ j : {j : Fin n // j ≠ i},
-          {x : Plane | ⟪sepNormal s₀ i j.1, x⟫ = sepOffset s₀ w₀ i j.1} with hNdef
+          {x : Plane | ⟪sepNormal s₀ i j.val, x⟫ = sepOffset s₀ w₀ i j.val} with hNdef
   have hFrontNull : volume (frontier (C₀.body : Set Plane)) = 0 :=
     ConvexSubbody.frontier_null C₀.body
   have hWallNull :
       volume
         (⋃ j : {j : Fin n // j ≠ i},
-          {x : Plane | ⟪sepNormal s₀ i j.1, x⟫ = sepOffset s₀ w₀ i j.1}) = 0 := by
+          {x : Plane | ⟪sepNormal s₀ i j.val, x⟫ = sepOffset s₀ w₀ i j.val}) = 0 := by
     apply measure_iUnion_null_iff.mpr
     intro j
-    exact NRR.Halfspace.hyperplane_null (sepNormal_ne_zero s₀ (Ne.symm j.2)) _
+    exact NRR.Halfspace.hyperplane_null (sepNormal_ne_zero s₀ (Ne.symm j.property)) _
   have hNnull : volume N = 0 := by
     rw [hNdef]
     exact measure_union_null hFrontNull hWallNull
@@ -171,7 +171,7 @@ theorem tendsto_cell_indicator_ae
   have hxParent : x ∉ frontier (C₀.body : Set Plane) := fun h => hx (Or.inl h)
   have hxWalls :
       ∀ j : {j : Fin n // j ≠ i},
-        ⟪sepNormal s₀ i j.1, x⟫ ≠ sepOffset s₀ w₀ i j.1 := by
+        ⟪sepNormal s₀ i j.val, x⟫ ≠ sepOffset s₀ w₀ i j.val := by
     intro j heq
     exact hx (Or.inr (Set.mem_iUnion.mpr ⟨j, heq⟩))
   -- Eventual membership equivalence yields eventual indicator equality.

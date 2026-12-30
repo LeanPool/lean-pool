@@ -310,7 +310,7 @@ private noncomputable def localQuotientInfinityResidueFieldAlgEquivOfIdealEq
 private noncomputable def localQuotientInfinityResidueFieldAlgEquiv
     (P : FiniteExtensionInfinityPlace K L) :
     (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField
-      ≃ₐ[K] P.1.ResidueField :=
+      ≃ₐ[K] P.val.ResidueField :=
   localQuotientInfinityResidueFieldAlgEquivOfIdealEq K L
     (primeOverHeightOne_asIdeal (ratFuncInfinityPlace K) P)
 
@@ -368,7 +368,7 @@ theorem finiteExtensionLocalPoleSpace_inr_step_finrank
     rw [finiteExtensionInfinityPlaceLocalOrder_eq_globalOrder,
       ← finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder]
   let : Finite (IsLocalRing.ResidueField R) := by
-    let : Finite P.1.ResidueField :=
+    let : Finite P.val.ResidueField :=
       finiteExtensionInfinityPlace_residueField_finite (K := K) (L := L) P
     change Finite
       (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField
@@ -391,7 +391,7 @@ theorem finiteExtensionLocalPoleSpace_inr_step_finrank
       calc
         Module.finrank K
             (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField =
-            Module.finrank K P.1.ResidueField :=
+            Module.finrank K P.val.ResidueField :=
           (localQuotientInfinityResidueFieldAlgEquiv K L P).toLinearEquiv.finrank_eq
         _ = finiteExtensionPlaceDegree K L (.inr P) :=
           (finiteExtensionInfinityPlace_degree_eq_finrank_residueField K L P).symm
@@ -450,7 +450,7 @@ theorem finiteExtensionLocalPoleSpace_inr_cumulative_finrank
     rw [finiteExtensionInfinityPlaceLocalOrder_eq_globalOrder,
       ← finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder]
   let : Finite (IsLocalRing.ResidueField R) := by
-    let : Finite P.1.ResidueField :=
+    let : Finite P.val.ResidueField :=
       finiteExtensionInfinityPlace_residueField_finite (K := K) (L := L) P
     change Finite
       (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField
@@ -473,7 +473,7 @@ theorem finiteExtensionLocalPoleSpace_inr_cumulative_finrank
       calc
         Module.finrank K
             (primeOverHeightOne (ratFuncInfinityPlace K) P).asIdeal.ResidueField =
-            Module.finrank K P.1.ResidueField :=
+            Module.finrank K P.val.ResidueField :=
           (localQuotientInfinityResidueFieldAlgEquiv K L P).toLinearEquiv.finrank_eq
         _ = finiteExtensionPlaceDegree K L (.inr P) :=
           (finiteExtensionInfinityPlace_degree_eq_finrank_residueField K L P).symm

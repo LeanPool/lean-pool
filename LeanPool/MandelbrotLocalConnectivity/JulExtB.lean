@@ -121,7 +121,7 @@ theorem boe_dyn (hΦ : Boettcher c Φ) :
     rw [gr θ t ht] at this; linarith
   · have h2 : Gr c (Crossing.rayG Φ θ t) = 0 := h
     rw [gr θ t ht] at h2; linarith
-  · rw [Crossing.rayG, hΦ.step _ (h1 θ t ht), Crossing.rayG, ← exp_nat_mul]; congr 2;
+  · rw [Crossing.rayG, hΦ.step _ (h1 θ t ht), Crossing.rayG, ← exp_natCast_mul]; congr 2;
     push_cast; ring
   · rw [Crossing.rayG, Crossing.rayG, ← boe_neg hΦ (h1 θ t ht)]; congr 1
     rw [show ((t : ℂ) + 2 * π * I * ((θ + 1 / 2 : ℝ) : ℂ)) = (t + 2 * π * I * θ) + π * I by

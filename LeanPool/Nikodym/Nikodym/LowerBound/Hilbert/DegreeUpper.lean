@@ -171,7 +171,7 @@ theorem eq_zero_of_mem_pointIdeal_pow_of_totalDegree_lt {a : Fin k → K} {m : �
   rw [mem_pow_idealOfVars_iff] at hg'
   have h0 : g' = 0 := by
     by_contra hne
-    obtain ⟨α, hα⟩ := Finset.nonempty_iff_ne_empty.mpr (mt support_eq_empty.mp hne)
+    obtain ⟨α, hα⟩ := Finset.ne_empty_iff_nonempty.mp (mt support_eq_empty.mp hne)
     have h1 := hg' α hα
     have h2 : α.degree ≤ g'.totalDegree := le_totalDegree hα
     rw [RingHom.coe_coe] at hdeg
@@ -226,10 +226,12 @@ while `dehom s` has total degree `≤ t Δ < (t + 1) Δ`. -/
 theorem eq_zero_of_mul_mem_comap_pow {t Δ : ℕ} (hΔ : 0 < Δ) {a : Fin k → K}
     {c s : MvPolynomial (Fin (k + 1)) K} (hc : dehom c ∉ pointIdeal a)
     (hs : s.IsHomogeneous (t * Δ))
-    (h : (c * c) ^ Δ * s ∈ ((pointIdeal a ^ (t + 1)).comap dehom) ^ Δ) : s = 0 := by
+    (h : (c * c) ^ Δ * s ∈ ((pointIdeal a ^ (t + 1)).comap dehom.toRingHom) ^ Δ) : s = 0 := by
   have h1 : dehom ((c * c) ^ Δ * s) ∈ pointIdeal a ^ ((t + 1) * Δ) := by
-    have := Ideal.mem_map_of_mem dehom h
-    rwa [Ideal.map_pow, Ideal.map_comap_of_surjective _ dehom_surjective, ← pow_mul] at this
+    have := Ideal.mem_map_of_mem dehom.toRingHom h
+    rw [Ideal.map_pow, Ideal.map_comap_of_surjective _ (by exact dehom_surjective),
+      ← pow_mul] at this
+    simpa using this
   rw [map_mul, map_pow, map_mul, mul_comm ((dehom c * dehom c) ^ Δ)] at h1
   have h2 : dehom s ∈ pointIdeal a ^ ((t + 1) * Δ) := by
     refine mem_pointIdeal_pow_of_mul_mem (by positivity) h1 fun hmem ↦ hc ?_
@@ -289,7 +291,7 @@ theorem conductorCoord_mem {I : Ideal S} {x : R} (hx : ∀ i, conductorCoord hli
     simp_rw [smul_mul_assoc]
   rw [h2, map_finsuppSum, Finsupp.sum_apply, Finsupp.sum]
   refine Ideal.sum_mem _ fun l _ ↦ ?_
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [map_smul, smul_apply, smul_eq_mul]
   exact I.mul_mem_right _ (hx l)
 
 end Coordinates
@@ -366,27 +368,27 @@ theorem sum_choose_le_homHilbert (hy : ∀ i, (y i).IsHomogeneous 1)
   set R_t := (homogeneousSubmodule (Fin n) K t).map (Ideal.Quotient.mkₐ K J).toLinearMap
   -- the source: forms of degree `t - e i` for each `i` with `e i ≤ t`
   let ι := {i : Fin Δ // e i ≤ t}
-  let V := ∀ i : ι, homogeneousSubmodule (Fin (k + 1)) K (t - e i.1)
+  let V := ∀ i : ι, homogeneousSubmodule (Fin (k + 1)) K (t - e i.val)
   let ψ : V →ₗ[K] MvPolynomial (Fin n) K ⧸ J :=
-    { toFun := fun f ↦ ∑ i, (f i : MvPolynomial (Fin (k + 1)) K) • r i.1
+    { toFun := fun f ↦ ∑ i, (f i : MvPolynomial (Fin (k + 1)) K) • r i.val
       map_add' := fun f g ↦ by
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun i _ ↦ ?_
-        change ((f i + g i : homogeneousSubmodule (Fin (k + 1)) K (t - e i.1)) :
-          MvPolynomial (Fin (k + 1)) K) • r i.1 = _
+        change ((f i + g i : homogeneousSubmodule (Fin (k + 1)) K (t - e i.val)) :
+          MvPolynomial (Fin (k + 1)) K) • r i.val = _
         rw [Submodule.coe_add, add_smul]
       map_smul' := fun a f ↦ by
         rw [RingHom.id_apply, Finset.smul_sum]
         refine Finset.sum_congr rfl fun i _ ↦ ?_
-        change ((a • f i : homogeneousSubmodule (Fin (k + 1)) K (t - e i.1)) :
-          MvPolynomial (Fin (k + 1)) K) • r i.1 = _
+        change ((a • f i : homogeneousSubmodule (Fin (k + 1)) K (t - e i.val)) :
+          MvPolynomial (Fin (k + 1)) K) • r i.val = _
         rw [Submodule.coe_smul, smul_smul_eq_smul_smul halg] }
   have hmem : ∀ f, ψ f ∈ R_t := by
     intro f
-    change ∑ i : ι, (f i : MvPolynomial (Fin (k + 1)) K) • r i.1 ∈ R_t
+    change ∑ i : ι, (f i : MvPolynomial (Fin (k + 1)) K) • r i.val ∈ R_t
     refine Submodule.sum_mem _ fun i _ ↦ mem_map_mkₐ_of_isHomogeneousElem ?_
-    have h := (isHomogeneousElem_algebraMap hy halg (f i).2).mul (hr i.1)
-    rw [← Algebra.smul_def, Nat.sub_add_cancel i.2] at h
+    have h := (isHomogeneousElem_algebraMap hy halg (f i).property).mul (hr i.val)
+    rw [← Algebra.smul_def, Nat.sub_add_cancel i.property] at h
     exact h
   have hinj : Function.Injective (ψ.codRestrict R_t hmem) := by
     rw [injective_iff_map_eq_zero]
@@ -448,10 +450,10 @@ noncomputable def fiberMap [Algebra (MvPolynomial (Fin (k + 1)) K) (MvPolynomial
   toFun x i := Ideal.Quotient.mk _ (dehom (conductorCoord hli hc x i))
   map_add' x x' := by
     funext i
-    rw [map_add, Finsupp.add_apply, map_add, map_add, Pi.add_apply]
+    rw [map_add, add_apply, map_add, map_add, Pi.add_apply]
   map_smul' b x := by
     funext i
-    rw [RingHom.id_apply, Pi.smul_apply, ← C_smul_eq_smul halg, map_smul, Finsupp.smul_apply,
+    rw [RingHom.id_apply, Pi.smul_apply, ← C_smul_eq_smul halg, map_smul, smul_apply,
       smul_eq_mul, map_mul, dehom_C, map_mul, ← MvPolynomial.algebraMap_eq,
       Ideal.Quotient.mk_algebraMap, ← Algebra.smul_def]
 
@@ -483,7 +485,8 @@ theorem eq_zero_of_fiberMap_eq_zero [Infinite K]
       c • x ∈ Submodule.span (MvPolynomial (Fin (k + 1)) K) (Set.range r))
     {a : Fin k → K} (ha : dehom c ∉ pointIdeal a) {t : ℕ} {F : MvPolynomial (Fin n) K ⧸ J}
     (hF : IsHomogeneousElem J F t) (hΦ : fiberMap halg hli hc a t F = 0) : F = 0 := by
-  set 𝔮 : Ideal (MvPolynomial (Fin (k + 1)) K) := (pointIdeal a ^ (t + 1)).comap dehom with h𝔮
+  set 𝔮 : Ideal (MvPolynomial (Fin (k + 1)) K) :=
+    (pointIdeal a ^ (t + 1)).comap dehom.toRingHom with h𝔮
   -- the coordinates of `c • F` lie in `𝔮`
   have hm : ∀ i, conductorCoord hli hc F i ∈ 𝔮 := fun i ↦ by
     rw [h𝔮, Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem]
@@ -559,7 +562,7 @@ theorem homHilbert_le_rank_mul_choose [Infinite K]
     rw [injective_iff_map_eq_zero]
     intro F hF
     exact Subtype.ext (eq_zero_of_fiberMap_eq_zero hJh hy hN halg hli b hb hc0 hc ha
-      (isHomogeneousElem_of_mem_map_mkₐ F.2) hF)
+      (isHomogeneousElem_of_mem_map_mkₐ F.property) hF)
   have hle := LinearMap.finrank_le_finrank_of_injective hinj
   rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     smul_eq_mul] at hle

@@ -213,10 +213,10 @@ theorem moduleFinite_binaryForm (n : ℕ) : Module.Finite ℤ ↥(BinaryForm ℤ
     refine ⟨⟨d 1, by omega⟩, ?_⟩
     ext i
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
-      simp only [Fin.isValue, ↓reduceIte, one_ne_zero, add_zero]
+    · simp only [Fin.zero_eta, Fin.isValue, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
+      simp only [Fin.isValue, ↓reduceIte, zero_ne_one, add_zero]
       omega
-    · simp only [Fin.mk_one, Fin.isValue, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    · simp only [Fin.mk_one, Fin.isValue, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
       simp
   have e : (↥{d : Fin 2 →₀ ℕ | d.degree = n} →₀ ℤ) ≃ₗ[ℤ] ↥(BinaryForm ℤ n) :=
     (AddMonoidAlgebra.supportedEquivFinsupp (R := ℤ) (S := ℤ) {d : Fin 2 →₀ ℕ | d.degree =
@@ -235,12 +235,12 @@ theorem moduleFinite_coeffParabolicCocycles :
   obtain ⟨_, S, _, hS⟩ := Group.fg_iff'.mp (HeckeEis.ZQAux.instGroupFG_Gamma0 N)
   let ev : ↥(coeffParabolicCocycles ((binaryFormRepSL ℤ n).comp (Gamma0 N).subtype)) →ₗ[ℤ] (↥S →
     ↥(BinaryForm ℤ n)) :=
-    { toFun := fun z g => z.1 g
+    { toFun := fun z g => z.val g
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have : IsNoetherian ℤ (↥S → ↥(BinaryForm ℤ n)) := isNoetherian_of_isNoetherianRing_of_finite ℤ _
   refine Module.Finite.of_injective ev fun z z' h => Subtype.ext ?_
-  exact coeffCocycles_eq_of_eqOn z.2.1 z'.2.1 hS fun g hg => congrFun h ⟨g, hg⟩
+  exact coeffCocycles_eq_of_eqOn z.property.1 z'.property.1 hS fun g hg => congrFun h ⟨g, hg⟩
 
 theorem moduleFinite_coeffH1par :
     Module.Finite ℤ (coeffH1par ((binaryFormRepSL ℤ n).comp (Gamma0 N).subtype)) := by

@@ -63,7 +63,7 @@ theorem tol_le_band (g : RoadGeometry f) : tol g ≤ 3 * (g.s : ℝ) / 5 := by
 
 theorem vx_eq_walkPoint (g : RoadGeometry f) (n : ℕ+) (p : ParametrizedWalk) (a : ℤ) {w : AnyWalk}
   {i : ℕ}
-    (hv : w.2.2.getVert i = p.1.1 (a + i)) (k : Fin 2) :
+    (hv : w.2.2.getVert i = p.val.1 (a + i)) (k : Fin 2) :
     vx g n w i k = abCoord g ((1 / (n : ℝ)) • walkPoint p (((a + i : ℤ)) : ℝ)) k := by
   unfold vx
   rw [hv, walkPoint_intCast]
@@ -71,15 +71,17 @@ theorem vx_eq_walkPoint (g : RoadGeometry f) (n : ℕ+) (p : ParametrizedWalk) (
 /-- A segment of `G` whose end clocks are within `2 tol` of `j` and `j + 1`. -/
 theorem longSeg_vgood (π : RoadPair P g n) (y : World π.U (Bool × ℤ)) (hG : LongOK π y)
     {a b : ℤ} {w : AnyWalk} (h : occSegment (copyWalk π (longRoad g n) y) a b = some w) {j : ℤ}
-    (ha : (j : ℝ) - 2 * tol g ≤ (copyWalk π (longRoad g n) y).1.2 (a : ℝ))
-    (hb : (copyWalk π (longRoad g n) y).1.2 (b : ℝ) ≤ (j : ℝ) + 1 + 2 * tol g) :
+    (ha : (j : ℝ) - 2 * tol g ≤ (copyWalk π (longRoad g n) y).val.2 (a : ℝ))
+    (hb : (copyWalk π (longRoad g n) y).val.2 (b : ℝ) ≤ (j : ℝ) + 1 + 2 * tol g) :
     VGood g n ((j : ℝ) - 3 * tol g) ((j : ℝ) + 1 + 3 * tol g) (2 * tol g) (tol g) w := by
   obtain ⟨hab, hv⟩ := occSegment_getVert h
   have hlen := occSegment_length _ h
   have hmono : ∀ i : ℕ, i ≤ w.length →
-      (copyWalk π (longRoad g n) y).1.2 (a : ℝ) ≤ (copyWalk π (longRoad g n) y).1.2 (((a + i : ℤ))
+      (copyWalk π (longRoad g n) y).val.2 (a : ℝ) ≤ (copyWalk π (longRoad g n) y).val.2 (((a +
+          i : ℤ))
         : ℝ) ∧
-      (copyWalk π (longRoad g n) y).1.2 (((a + i : ℤ)) : ℝ) ≤ (copyWalk π (longRoad g n) y).1.2 (b
+      (copyWalk π (longRoad g n) y).val.2 (((a + i : ℤ)) : ℝ) ≤ (copyWalk π (longRoad g n) y).val.2
+          (b
         : ℝ) := by
     intro i hi
     have hi' : (i : ℤ) ≤ b - a := by rw [← hlen]; exact_mod_cast hi
@@ -90,7 +92,7 @@ theorem longSeg_vgood (π : RoadPair P g n) (y : World π.U (Bool × ℤ)) (hG :
     · refine clock_mono _ ?_
       exact_mod_cast (by omega : a + (i : ℤ) ≤ b)
   have hpt : ∀ i : ℕ, i ≤ w.length →
-      |vx g n w i 0 - (copyWalk π (longRoad g n) y).1.2 (((a + i : ℤ)) : ℝ)| ≤ tol g ∧
+      |vx g n w i 0 - (copyWalk π (longRoad g n) y).val.2 (((a + i : ℤ)) : ℝ)| ≤ tol g ∧
         |vx g n w i 1| ≤ tol g := by
     intro i hi
     rw [vx_eq_walkPoint g n _ a (hv i hi), vx_eq_walkPoint g n _ a (hv i hi)]
@@ -101,8 +103,8 @@ theorem longSeg_vgood (π : RoadPair P g n) (y : World π.U (Bool × ℤ)) (hG :
     constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
   · have h1 := abs_le.1 (hpt i (hii'.trans hi')).1
     have h2 := abs_le.1 (hpt i' hi').1
-    have h3 : (copyWalk π (longRoad g n) y).1.2 (((a + i : ℤ)) : ℝ) ≤
-        (copyWalk π (longRoad g n) y).1.2 (((a + i' : ℤ)) : ℝ) := by
+    have h3 : (copyWalk π (longRoad g n) y).val.2 (((a + i : ℤ)) : ℝ) ≤
+        (copyWalk π (longRoad g n) y).val.2 (((a + i' : ℤ)) : ℝ) := by
       refine clock_mono _ ?_
       exact_mod_cast (by omega : a + (i : ℤ) ≤ a + i')
     linarith [h1.1, h1.2, h2.1, h2.2]

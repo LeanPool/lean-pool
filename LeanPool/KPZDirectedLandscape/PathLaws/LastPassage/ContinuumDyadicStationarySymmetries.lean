@@ -46,8 +46,8 @@ theorem dyadic_shear_stationary_cancellation (c t s x y : ℝ) (hts : t < s) :
 /-- The raw dyadic field under the shear of DOV `L:land-props`. -/
 noncomputable def dyadicShear (c : ℝ) (f : DyadicLandscape) : DyadicLandscape :=
   fun I =>
-    (f I).comp ⟨fun p => (p.1 + c * I.1.1.1, p.2 + c * I.1.2.1), by fun_prop⟩ +
-      ⟨fun p => 2 * c * (p.2 - p.1) + c ^ 2 * (I.1.2.1 - I.1.1.1), by fun_prop⟩
+    (f I).comp ⟨fun p => (p.1 + c * I.val.1.val, p.2 + c * I.val.2.val), by fun_prop⟩ +
+      ⟨fun p => 2 * c * (p.2 - p.1) + c ^ 2 * (I.val.2.val - I.val.1.val), by fun_prop⟩
 
 /-- The whole-field shear in DOV `L:land-props` is measurable. -/
 theorem measurable_dyadicShear (c : ℝ) : Measurable (dyadicShear c) := by
@@ -56,33 +56,39 @@ theorem measurable_dyadicShear (c : ℝ) : Measurable (dyadicShear c) := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro p
   change Measurable (fun f : DyadicLandscape =>
-    f I (p.1 + c * I.1.1.1, p.2 + c * I.1.2.1) +
-      (2 * c * (p.2 - p.1) + c ^ 2 * (I.1.2.1 - I.1.1.1)))
+    f I (p.1 + c * I.val.1.val, p.2 + c * I.val.2.val) +
+      (2 * c * (p.2 - p.1) + c ^ 2 * (I.val.2.val - I.val.1.val)))
   exact ((ContinuousMap.measurable_eval _).comp (measurable_pi_apply I)).add measurable_const
+
+private theorem dyadicShear_apply (c : ℝ) (f : DyadicLandscape) (I : DyadicInterval)
+    (x y : ℝ) :
+    dyadicShear c f I (x, y) =
+      f I (x + c * I.val.1.val, y + c * I.val.2.val) +
+        (2 * c * (y - x) + c ^ 2 * (I.val.2.val - I.val.1.val)) := rfl
 
 /-- The stationary version of `dyadicShear` is the uncorrected coordinate
 shift, by `dyadic_shear_stationary_cancellation` (DOV `E:stat-landscape`). -/
 theorem dyadicShear_stationary (c : ℝ) (f : DyadicLandscape)
     (I : DyadicInterval) (x y : ℝ) :
-    dyadicShear c f I (x, y) + (x - y) ^ 2 / (I.1.2.1 - I.1.1.1) =
-      f I (x + c * I.1.1.1, y + c * I.1.2.1) +
-        ((x + c * I.1.1.1) - (y + c * I.1.2.1)) ^ 2 /
-          (I.1.2.1 - I.1.1.1) := by
-  have hc := dyadic_shear_stationary_cancellation c I.1.1.1 I.1.2.1 x y I.2
-  dsimp [dyadicShear]
+    dyadicShear c f I (x, y) + (x - y) ^ 2 / (I.val.2.val - I.val.1.val) =
+      f I (x + c * I.val.1.val, y + c * I.val.2.val) +
+        ((x + c * I.val.1.val) - (y + c * I.val.2.val)) ^ 2 /
+          (I.val.2.val - I.val.1.val) := by
+  have hc := dyadic_shear_stationary_cancellation c I.val.1.val I.val.2.val x y I.property
+  simp only [dyadicShear_apply]
   linarith only [hc]
 
 /-- The shear transports the attained metric composition of DOV
 `D:directed-landscape`, using the shifted seam `z + c * r`. -/
 theorem dyadicShear_metric (c : ℝ) (f : DyadicLandscape)
     (hf : ∀ (t r s : DyadicClock) (x y : ℝ)
-      (htr : t.1 < r.1) (hrs : r.1 < s.1),
+      (htr : t.val < r.val) (hrs : r.val < s.val),
       (∀ z : ℝ, f ⟨(t, r), htr⟩ (x, z) + f ⟨(r, s), hrs⟩ (z, y) ≤
         f ⟨(t, s), htr.trans hrs⟩ (x, y)) ∧
       ∃ z : ℝ, f ⟨(t, r), htr⟩ (x, z) + f ⟨(r, s), hrs⟩ (z, y) =
         f ⟨(t, s), htr.trans hrs⟩ (x, y)) :
     ∀ (t r s : DyadicClock) (x y : ℝ)
-      (htr : t.1 < r.1) (hrs : r.1 < s.1),
+      (htr : t.val < r.val) (hrs : r.val < s.val),
       (∀ z : ℝ, dyadicShear c f ⟨(t, r), htr⟩ (x, z) +
         dyadicShear c f ⟨(r, s), hrs⟩ (z, y) ≤
         dyadicShear c f ⟨(t, s), htr.trans hrs⟩ (x, y)) ∧
@@ -90,17 +96,16 @@ theorem dyadicShear_metric (c : ℝ) (f : DyadicLandscape)
         dyadicShear c f ⟨(r, s), hrs⟩ (z, y) =
         dyadicShear c f ⟨(t, s), htr.trans hrs⟩ (x, y) := by
   intro t r s x y htr hrs
-  obtain ⟨hle, z, hz⟩ := hf t r s (x + c * t.1) (y + c * s.1) htr hrs
+  obtain ⟨hle, z, hz⟩ := hf t r s (x + c * t.val) (y + c * s.val) htr hrs
   constructor
   · intro w
-    have hw := hle (w + c * r.1)
-    have hc := dyadic_shear_correction_add c t.1 r.1 s.1 x w y
-    dsimp [dyadicShear] at ⊢
+    have hw := hle (w + c * r.val)
+    have hc := dyadic_shear_correction_add c t.val r.val s.val x w y
+    simp only [dyadicShear_apply]
     linarith only [hw, hc]
-  · refine ⟨z - c * r.1, ?_⟩
-    have hc := dyadic_shear_correction_add c t.1 r.1 s.1 x (z - c * r.1) y
-    dsimp [dyadicShear]
-    simp only [sub_add_cancel]
+  · refine ⟨z - c * r.val, ?_⟩
+    have hc := dyadic_shear_correction_add c t.val r.val s.val x (z - c * r.val) y
+    simp only [dyadicShear_apply, sub_add_cancel]
     linarith only [hz, hc]
 
 private theorem measurable_scaleSheet (d : ℝ) (hd : 0 < d) :
@@ -154,7 +159,7 @@ private theorem landscapeSheetShift_scale (d : ℝ) (hd : 0 < d) (α β : ℝ) :
   rintro ⟨x, y⟩
   -- Conjugate both shifts by the spatial dilation.
   simp only [Function.comp_apply, landscapeSheetShift, continuumLandscapeScaleSheet,
-    ContinuousMap.coe_mk, ContinuousMap.smul_apply, ContinuousMap.comp_apply, smul_eq_mul,
+    ContinuousMap.coe_mk, smul_apply, ContinuousMap.comp_apply, smul_eq_mul,
     terminalShift_unit_apply, airySheetDiagonalShift,
     div_eq_mul_inv α, div_eq_mul_inv (β - α),
     div_eq_mul_inv (2 * (y - x) * (β - α) + (β - α) ^ 2) d, hk]
@@ -188,14 +193,15 @@ theorem landscapeSheetShift_scaled_law (σ : ProbabilityMeasure C(ℝ × ℝ, �
 
 private theorem dyadicShear_sheet (c : ℝ) (f : DyadicLandscape) (I : DyadicInterval) :
     dyadicShear c f I =
-      landscapeSheetShift (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2)
-        (c * I.1.1.1) (c * I.1.2.1) (f I) := by
+      landscapeSheetShift (I.val.2.val - I.val.1.val) (sub_pos.mpr I.property)
+        (c * I.val.1.val) (c * I.val.2.val) (f I) := by
   apply ContinuousMap.ext
   rintro ⟨x, y⟩
-  have hd : I.1.2.1 - I.1.1.1 ≠ 0 := ne_of_gt (sub_pos.mpr I.2)
+  have hd : I.val.2.val - I.val.1.val ≠ 0 := ne_of_gt (sub_pos.mpr I.property)
   -- The two endpoint shifts differ by slope times duration.
-  have hδ : c * I.1.2.1 - c * I.1.1.1 = c * (I.1.2.1 - I.1.1.1) := by ring
-  dsimp [dyadicShear, landscapeSheetShift]
+  have hδ : c * I.val.2.val - c * I.val.1.val = c * (I.val.2.val - I.val.1.val) := by ring
+  rw [dyadicShear_apply]
+  dsimp [landscapeSheetShift]
   rw [hδ]
   field_simp
 
@@ -204,9 +210,9 @@ private theorem dyadicShear_inverse (c : ℝ) (f : DyadicLandscape) :
   funext I
   apply ContinuousMap.ext
   rintro ⟨x, y⟩
-  dsimp [dyadicShear]
-  rw [show x + -c * I.1.1.1 + c * I.1.1.1 = x by ring,
-    show y + -c * I.1.2.1 + c * I.1.2.1 = y by ring]
+  simp only [dyadicShear_apply]
+  rw [show x + -c * I.val.1.val + c * I.val.1.val = x by ring,
+    show y + -c * I.val.2.val + c * I.val.2.val = y by ring]
   ring
 
 private noncomputable def dyadicShearEquiv (c : ℝ) : DyadicLandscape ≃ᵐ DyadicLandscape where
@@ -226,18 +232,18 @@ private theorem dyadicLaw_map
     (hF : ∀ f I, F f I = S (e I) (f (e I)))
     (hmarg : ∀ I,
       (σ.toMeasure.map (continuumLandscapeScaleSheet
-        ((e I).1.2.1 - (e I).1.1.1) (sub_pos.mpr (e I).2))).map (S (e I)) =
+        ((e I).val.2.val - (e I).val.1.val) (sub_pos.mpr (e I).property))).map (S (e I)) =
       σ.toMeasure.map (continuumLandscapeScaleSheet
-        (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2)))
-    (hsep : ∀ I J : DyadicInterval, I.1.2.1 ≤ J.1.1.1 ∨ J.1.2.1 ≤ I.1.1.1 →
-      (e I).1.2.1 ≤ (e J).1.1.1 ∨ (e J).1.2.1 ≤ (e I).1.1.1)
+        (I.val.2.val - I.val.1.val) (sub_pos.mpr I.property)))
+    (hsep : ∀ I J : DyadicInterval, I.val.2.val ≤ J.val.1.val ∨ J.val.2.val ≤ I.val.1.val →
+      (e I).val.2.val ≤ (e J).val.1.val ∨ (e J).val.2.val ≤ (e I).val.1.val)
     (hmetric : ∀ f : DyadicLandscape,
-      (∀ (t r s : DyadicClock) (x y : ℝ) (htr : t.1 < r.1) (hrs : r.1 < s.1),
+      (∀ (t r s : DyadicClock) (x y : ℝ) (htr : t.val < r.val) (hrs : r.val < s.val),
         (∀ z : ℝ, f ⟨(t, r), htr⟩ (x, z) + f ⟨(r, s), hrs⟩ (z, y) ≤
           f ⟨(t, s), htr.trans hrs⟩ (x, y)) ∧
         ∃ z : ℝ, f ⟨(t, r), htr⟩ (x, z) + f ⟨(r, s), hrs⟩ (z, y) =
           f ⟨(t, s), htr.trans hrs⟩ (x, y)) →
-      ∀ (t r s : DyadicClock) (x y : ℝ) (htr : t.1 < r.1) (hrs : r.1 < s.1),
+      ∀ (t r s : DyadicClock) (x y : ℝ) (htr : t.val < r.val) (hrs : r.val < s.val),
         (∀ z : ℝ, F f ⟨(t, r), htr⟩ (x, z) + F f ⟨(r, s), hrs⟩ (z, y) ≤
           F f ⟨(t, s), htr.trans hrs⟩ (x, y)) ∧
         ∃ z : ℝ, F f ⟨(t, r), htr⟩ (x, z) + F f ⟨(r, s), hrs⟩ (z, y) =
@@ -280,8 +286,8 @@ theorem dyadicShear_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
   apply huniq
   -- The interval permutation is the identity for shear.
   exact dyadicLaw_map hP (dyadicShearEquiv c) (Equiv.refl _)
-    (fun I => landscapeSheetShift (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2)
-      (c * I.1.1.1) (c * I.1.2.1))
+    (fun I => landscapeSheetShift (I.val.2.val - I.val.1.val) (sub_pos.mpr I.property)
+      (c * I.val.1.val) (c * I.val.2.val))
     (fun _ => measurable_landscapeSheetShift _ _ _ _) (dyadicShear_sheet c)
     (fun _ => landscapeSheetShift_scaled_law σ hdiag hterm _ _ _ _)
     (fun _ _ h => h) (dyadicShear_metric c)
@@ -301,7 +307,7 @@ theorem landscapeSheet_diagonal_scaled_law (σ : ProbabilityMeasure C(ℝ × ℝ
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
     simp only [Function.comp_apply, airySheetDiagonalShift, continuumLandscapeScaleSheet,
-      ContinuousMap.comp_apply, ContinuousMap.smul_apply, ContinuousMap.coe_mk, b, add_mul]
+      ContinuousMap.comp_apply, smul_apply, ContinuousMap.coe_mk, b, add_mul]
   have hs := measurable_scaleSheet d hd
   rw [Measure.map_map (measurable_airySheet_diagonalShift a) hs, hcomm,
     ← Measure.map_map hs (measurable_airySheet_diagonalShift b), hdiag]
@@ -320,28 +326,28 @@ theorem landscapeSheet_reflection_scaled_law (σ : ProbabilityMeasure C(ℝ × �
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
     simp only [Function.comp_apply, airySheetReflection, continuumLandscapeScaleSheet,
-      ContinuousMap.comp_apply, ContinuousMap.smul_apply, ContinuousMap.coe_mk, neg_mul]
+      ContinuousMap.comp_apply, smul_apply, ContinuousMap.coe_mk, neg_mul]
   have hs := measurable_scaleSheet d hd
   have hr := continuous_airySheetReflection.measurable
   rw [Measure.map_map hr hs, hcomm, ← Measure.map_map hs hr, hreflect]
 
 /-- Addition on the dyadic clock of DOV `L:landscape-S`. -/
-noncomputable def dyadicClockAdd (t a : DyadicClock) : DyadicClock := ⟨t.1 + a.1, by
+noncomputable def dyadicClockAdd (t a : DyadicClock) : DyadicClock := ⟨t.val + a.val, by
   obtain ⟨k, hk⟩ := finite_common_dyadicClockLevel {t, a}
   obtain ⟨i, hi⟩ := hk t (Finset.mem_insert_self _ _)
   obtain ⟨j, hj⟩ := hk a (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
   exact ⟨k, i + j, by rw [mul_add, hi, hj, Int.cast_add]⟩⟩
 
 /-- Negation on the dyadic clock of DOV `L:landscape-S`. -/
-def dyadicClockNeg (t : DyadicClock) : DyadicClock := ⟨-t.1, by
-  obtain ⟨k, i, hi⟩ := t.2
+def dyadicClockNeg (t : DyadicClock) : DyadicClock := ⟨-t.val, by
+  obtain ⟨k, i, hi⟩ := t.property
   exact ⟨k, -i, by rw [mul_neg, hi, Int.cast_neg]⟩⟩
 
 /-- Translation of both endpoints permutes the intervals of DOV `L:landscape-S`. -/
 noncomputable def dyadicTimeShiftInterval (a : DyadicClock) : DyadicInterval ≃ DyadicInterval where
-  toFun I := ⟨(dyadicClockAdd I.1.1 a, dyadicClockAdd I.1.2 a), add_lt_add_left I.2 _⟩
-  invFun I := ⟨(dyadicClockAdd I.1.1 (dyadicClockNeg a),
-    dyadicClockAdd I.1.2 (dyadicClockNeg a)), add_lt_add_left I.2 _⟩
+  toFun I := ⟨(dyadicClockAdd I.val.1 a, dyadicClockAdd I.val.2 a), add_lt_add_left I.property _⟩
+  invFun I := ⟨(dyadicClockAdd I.val.1 (dyadicClockNeg a),
+    dyadicClockAdd I.val.2 (dyadicClockNeg a)), add_lt_add_left I.property _⟩
   left_inv I := by
     apply Subtype.ext
     apply Prod.ext <;> apply Subtype.ext <;> exact add_neg_cancel_right _ _
@@ -351,8 +357,8 @@ noncomputable def dyadicTimeShiftInterval (a : DyadicClock) : DyadicInterval ≃
 
 /-- Negating and exchanging endpoints permutes the intervals of DOV `L:landscape-S`. -/
 def dyadicFlipInterval : DyadicInterval ≃ DyadicInterval where
-  toFun I := ⟨(dyadicClockNeg I.1.2, dyadicClockNeg I.1.1), neg_lt_neg I.2⟩
-  invFun I := ⟨(dyadicClockNeg I.1.2, dyadicClockNeg I.1.1), neg_lt_neg I.2⟩
+  toFun I := ⟨(dyadicClockNeg I.val.2, dyadicClockNeg I.val.1), neg_lt_neg I.property⟩
+  invFun I := ⟨(dyadicClockNeg I.val.2, dyadicClockNeg I.val.1), neg_lt_neg I.property⟩
   left_inv I := by
     apply Subtype.ext
     apply Prod.ext <;> apply Subtype.ext <;> exact neg_neg _
@@ -361,14 +367,14 @@ def dyadicFlipInterval : DyadicInterval ≃ DyadicInterval where
     apply Prod.ext <;> apply Subtype.ext <;> exact neg_neg _
 
 private theorem dyadicTimeShift_duration (a : DyadicClock) (I : DyadicInterval) :
-    (dyadicTimeShiftInterval a I).1.2.1 - (dyadicTimeShiftInterval a I).1.1.1 =
-      I.1.2.1 - I.1.1.1 := by
-  change I.1.2.1 + a.1 - (I.1.1.1 + a.1) = _
+    (dyadicTimeShiftInterval a I).val.2.val - (dyadicTimeShiftInterval a I).val.1.val =
+      I.val.2.val - I.val.1.val := by
+  change I.val.2.val + a.val - (I.val.1.val + a.val) = _
   rw [add_sub_add_right_eq_sub]
 
 private theorem dyadicFlip_duration (I : DyadicInterval) :
-    (dyadicFlipInterval I).1.2.1 - (dyadicFlipInterval I).1.1.1 =
-      I.1.2.1 - I.1.1.1 := neg_sub_neg _ _
+    (dyadicFlipInterval I).val.2.val - (dyadicFlipInterval I).val.1.val =
+      I.val.2.val - I.val.1.val := neg_sub_neg _ _
 
 /-- The dyadic time translation in DOV `L:land-props`. -/
 noncomputable def dyadicTimeShift (a : DyadicClock) (f : DyadicLandscape) : DyadicLandscape :=
@@ -455,11 +461,11 @@ theorem dyadicTimeShift_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     rw [scaleSheet_congr _ _ (dyadicTimeShift_duration a I)]
   · -- The same translation preserves the ordering that certifies separation.
     intro I J hsep
-    exact hsep.imp (fun h => add_le_add_left h a.1) (fun h => add_le_add_left h a.1)
+    exact hsep.imp (fun h => add_le_add_left h a.val) (fun h => add_le_add_left h a.val)
   · -- Translate all three times, leaving the spatial seam unchanged.
     intro f hf t r s x y htr hrs
     exact hf (dyadicClockAdd t a) (dyadicClockAdd r a) (dyadicClockAdd s a) x y
-      (add_lt_add_left htr a.1) (add_lt_add_left hrs a.1)
+      (add_lt_add_left htr a.val) (add_lt_add_left hrs a.val)
 
 /-- Simultaneous spatial translation preserves the whole law in DOV
 `L:land-props`, by `preliminaryAirySheet_limit_diagonal_stationary` and uniqueness. -/
@@ -538,11 +544,11 @@ theorem preliminaryAirySheet_limit_symmetries
 /-- The stationary dyadic field of DOV `E:stat-landscape`. -/
 noncomputable def dyadicStationary (f : DyadicLandscape) : DyadicLandscape :=
   fun I => f I +
-    ⟨fun p => (p.1 - p.2) ^ 2 / (I.1.2.1 - I.1.1.1), by fun_prop⟩
+    ⟨fun p => (p.1 - p.2) ^ 2 / (I.val.2.val - I.val.1.val), by fun_prop⟩
 
 /-- The shear of the stationary field in DOV `E:stat-landscape`. -/
 noncomputable def dyadicStationaryShear (c : ℝ) (f : DyadicLandscape) : DyadicLandscape :=
-  fun I => (f I).comp ⟨fun p => (p.1 + c * I.1.1.1, p.2 + c * I.1.2.1), by fun_prop⟩
+  fun I => (f I).comp ⟨fun p => (p.1 + c * I.val.1.val, p.2 + c * I.val.2.val), by fun_prop⟩
 
 /-- The centering in DOV `E:stat-landscape` is measurable on the whole field. -/
 theorem measurable_dyadicStationary : Measurable dyadicStationary := by
@@ -552,7 +558,7 @@ theorem measurable_dyadicStationary : Measurable dyadicStationary := by
 /-- The coordinate shear in DOV `E:stat-landscape` is measurable on the whole field. -/
 theorem measurable_dyadicStationaryShear (c : ℝ) : Measurable (dyadicStationaryShear c) := by
   refine measurable_pi_iff.mpr fun I => ContinuousMap.measurable_iff_eval.mpr fun p => ?_
-  change Measurable (fun f : DyadicLandscape => f I (p.1 + c * I.1.1.1, p.2 + c * I.1.2.1))
+  change Measurable (fun f : DyadicLandscape => f I (p.1 + c * I.val.1.val, p.2 + c * I.val.2.val))
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply I)
 
 /-- The four symmetries of DOV `L:land-props` act on the whole stationary
@@ -588,21 +594,25 @@ theorem dyadicStationary_laws (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     funext f I
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
-    dsimp [dyadicStationary, dyadicTimeShift]
+    change f (dyadicTimeShiftInterval a I) (x, y) + (x - y) ^ 2 /
+      ((dyadicTimeShiftInterval a I).val.2.val - (dyadicTimeShiftInterval a I).val.1.val) = _
     rw [dyadicTimeShift_duration]
+    rfl
   · -- Spatial translation preserves the endpoint difference.
     funext f I
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
-    change f I (x + a, y + a) + ((x + a) - (y + a)) ^ 2 / (I.1.2.1 - I.1.1.1) = _
+    change f I (x + a, y + a) + ((x + a) - (y + a)) ^ 2 / (I.val.2.val - I.val.1.val) = _
     rw [add_sub_add_right_eq_sub]
     rfl
   · -- The flip preserves the duration and the squared endpoint difference.
     funext f I
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
-    dsimp [dyadicStationary, dyadicFlip, airySheetReflection]
+    change f (dyadicFlipInterval I) (-y, -x) + (-y - -x) ^ 2 /
+      ((dyadicFlipInterval I).val.2.val - (dyadicFlipInterval I).val.1.val) = _
     rw [neg_sub_neg, dyadicFlip_duration]
+    rfl
   · -- The raw shear correction cancels against the added parabola.
     funext f I
     apply ContinuousMap.ext

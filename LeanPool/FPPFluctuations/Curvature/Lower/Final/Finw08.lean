@@ -60,7 +60,7 @@ theorem move_save_of_useful
       ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
       ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
-      |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -130,7 +130,7 @@ theorem pin_small_of_useful
     ∃ c : ℝ, 0 < c ∧ ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         H₀ ≤ H → H ≤ ε * l →

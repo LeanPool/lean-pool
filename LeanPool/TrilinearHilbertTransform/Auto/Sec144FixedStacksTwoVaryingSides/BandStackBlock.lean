@@ -302,7 +302,7 @@ private theorem bandStack_block_stage_1 : BandStackBlockStage1Statement := by
               fun J => posAct N (Fin.castSucc k') (off J) := by
             refine Finset.filter_congr fun J _ => ?_
             simp only [posAct, Fin.val_castSucc]
-            have := k'.2
+            have := k'.isLt
             constructor
             · intro h; exact Or.inr h
             · rintro (h | h)
@@ -424,11 +424,11 @@ theorem bandStack_block (hanc : A.AncClosed) {V : Type*} [Fintype V] (Zg : ℤ �
           (A.cells_mem_tree (hcellt q J hJ).1)).2
   have hJ' : ∀ n, ∀ s ⊆ Qs, ∀ x, ∑ q ∈ s, ‖Eq q ((At q n - Ar q n) x)‖ ^ 2 ≤ Cj * ‖x‖ ^ 2 := by
     intro n s hs x
-    have h := hJ n (ι := {q // q ∈ s}) (fun q => K * β + q.1 * 2 ^ ((k : ℕ) + 1))
-      (fun q => K * β + (q.1 * 2 ^ ((k : ℕ) + 1) + 2 ^ (k : ℕ)))
+    have h := hJ n (ι := {q // q ∈ s}) (fun q => K * β + q.val * 2 ^ ((k : ℕ) + 1))
+      (fun q => K * β + (q.val * 2 ^ ((k : ℕ) + 1) + 2 ^ (k : ℕ)))
       (fun q => Nat.add_le_add_left (Nat.le_add_right _ _) _)
       (fun q q' hqq => posIoc_disjoint_shift (K * β) fun h => hqq (Subtype.ext h))
-      (fun q => A.posEc U' off k (K * β) q.1) (fun q J hJ => (hcellt q.1 J hJ).1) x
+      (fun q => A.posEc U' off k (K * β) q.val) (fun q J hJ => (hcellt q.val J hJ).1) x
     rw [← Finset.sum_coe_sort s]
     exact h
   have hbes' : ∀ q ∈ Qs, ∀ y, ∑ p ∈ Finset.range (P + 1),
@@ -547,7 +547,7 @@ theorem bandStack_energy (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype 
           Z g (A.R.1 + ((K * β + q' * 2 ^ ((k' : ℕ) + 1)) : ℕ)))‖ ^ 2 ≤ B := by
     intro k'
     have hk' : ((Fin.castSucc k' : Fin (N + 1)) : ℕ) ≠ N := by
-      simp only [Fin.val_castSucc]; exact k'.2.ne
+      simp only [Fin.val_castSucc]; exact k'.isLt.ne
     refine A.posAnc_energy hanc Gs Z ok hcap (Fin.castSucc k') hk' Bs
       (fun g β => A.posLeft ((U g β).filter fun I => posAct N k (off I)) off k (K * β)) off
       ?_ ?_
@@ -808,7 +808,7 @@ theorem bandStack_all (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype V]
           16 * (P + 2) * (N * (Cj * (N * B)))) := by
           refine Finset.sum_le_sum fun k _ => ?_
           have hk : ((Fin.castSucc k : Fin (N + 1)) : ℕ) ≠ N := by
-            simp only [Fin.val_castSucc]; exact k.2.ne
+            simp only [Fin.val_castSucc]; exact k.isLt.ne
           exact A.bandStack_energy hanc Gs Z ok hcap hKN (Fin.castSucc k) hk Bs U off hoff hU hok
             Ah hbes hcomm hCj hJ W (hEWk _) Sa hSa
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -843,7 +843,7 @@ theorem posStack_all (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype V]
   · calc ∑ k : Fin N, _ ≤ ∑ _k : Fin N, B := by
           refine Finset.sum_le_sum fun k _ => ?_
           have hk : ((Fin.castSucc k : Fin (N + 1)) : ℕ) ≠ N := by
-            simp only [Fin.val_castSucc]; exact k.2.ne
+            simp only [Fin.val_castSucc]; exact k.isLt.ne
           exact A.posStack_energy hanc Gs Z ok hcap (Fin.castSucc k) hk Bs U off hU hok Sb hSb
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   · refine le_trans (Finset.sum_le_sum fun g _ => Finset.sum_le_sum fun β _ => ?_) hEW
@@ -913,7 +913,7 @@ theorem list_map_sum_range {α : Type*} (L : List α) (d : α) (f : α → ℝ) 
     (L.map f).sum = ∑ i ∈ Finset.range L.length, f (L.getD i d) := by
   rw [← Fin.sum_univ_fun_getElem, ← Fin.sum_univ_eq_sum_range (fun i => f (L.getD i d))]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [List.getD_eq_getElem _ _ i.2]
+  rw [List.getD_eq_getElem _ _ i.isLt]
 
 /-- Cauchy-Schwarz for a sum over a finset of size at most `n`. -/
 theorem sq_sum_le_of_card {ι : Type*} (s : Finset ι) (f : ι → ℝ) {n : ℝ} (hs : (s.card : ℝ) ≤ n) :
@@ -1213,10 +1213,10 @@ theorem mainMaskT_labels_mono (l : Fin 4) (Mc : ℕ) (s : List (CatCol bf.Vtx))
   intro c _ v hv
   change v ∈ (match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.1) at hv
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M a) v.val) at hv
   change v ∈ (match deepAnc (A := A) c with
     | none => ∅
-    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M' a) v.1)
+    | some a => Finset.univ.filter fun v : bf.RLab Mc s => bf.mainPred l s a r (M' a) v.val)
   revert hv
   generalize deepAnc (A := A) c = o
   intro hv
@@ -1552,17 +1552,17 @@ most `G₀ · 4 |R|`. -/
 theorem varCap_basicOut (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) (Gs : Finset bf.Grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool))
     {ra rb : ℝ} (hroot : ∀ I ∈ A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb)
     {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ⁻¹) ^ A.Dg) ≤ fp.Hed)
     {N : ℕ} (hN : ∀ y, ((Finset.univ : Finset ({G // G ∈ Gs} × (bf.Lab ⊕ Fin fp.Mc))).filter
-      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧
+      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧
         ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
-          (fp.bmask I q.1.1 j (p + 1)) d).card ≤ N)
+          (fp.bmask I q.1.val j (p + 1)) d).card ≤ N)
     (hτN : τ * N * A.colBudget ^ 2 ≤ 1) (c : ℕ) (hc : 1 ≤ c) {kk : ℝ} (hk : 1 ≤ kk)
     (hDm : Real.log (2 * mb.B) ≤ kk ^ c) (hDb : Real.log (2 * A.colBudget) ≤ kk ^ c)
     (hn : (ls.length : ℝ) ≤ c * (Real.log kk + 1)) :
@@ -1572,9 +1572,9 @@ theorem varCap_basicOut (l : Fin 4) (s : List (CatCol bf.Vtx))
         (1 + Real.log (2 * kk)) ^ 2) * (4 * dyadicGridLength A.G A.R.1)) := by
   intro ι _ r t hrt hdis htd Ec hEc
   have h := fp.basic_variation_G0 l s hT htag d mb hanc hne (ι := {G // G ∈ Gs}) (ι' := ι)
-    Subtype.val Subtype.val_injective k j hPH ls r t hrt hdis htd (fun G i => Ec G.1 i)
-    (fun G i J hJ => ⟨(hEc G.1 i J hJ).1, (hEc G.1 i J hJ).2.1⟩)
-    (fun G i J hJ => (hEc G.1 i J hJ).2.2) hroot hτ hτ1 hHed hN hτN c hc hk hDm hDb hn
+    Subtype.val Subtype.val_injective k j hPH ls r t hrt hdis htd (fun G i => Ec G.val i)
+    (fun G i J hJ => ⟨(hEc G.val i J hJ).1, (hEc G.val i J hJ).2.1⟩)
+    (fun G i J hJ => (hEc G.val i J hJ).2.2) hroot hτ hτ1 hHed hN hτN c hc hk hDm hDb hn
   refine le_trans ?_ h
   rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort Gs]
   refine Finset.sum_le_sum fun G _ => Finset.sum_le_sum fun i _ => ?_

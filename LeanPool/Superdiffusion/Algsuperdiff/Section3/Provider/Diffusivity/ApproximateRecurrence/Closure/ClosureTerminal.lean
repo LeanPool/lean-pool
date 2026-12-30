@@ -133,7 +133,7 @@ private theorem displays_window_pair {d : ℕ} (M : ABKModel d) {m0 : ℤ}
           Crec * (Ec : ℝ) ^ 2 * |Real.log M.gamma| ^ 2 * M.gamma) := by
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   obtain ⟨h, hh⟩ : ∃ h : ℕ, (h : ℤ) = m - n :=
     ⟨(m - n).toNat, Int.toNat_of_nonneg (by omega)⟩
   have hnh : n + (h : ℤ) = m := by omega
@@ -226,7 +226,7 @@ theorem diffusivity_asymptotics_of_twoSidedClosure (d : ℕ) (hd : 2 ≤ d)
   intro M m0 E hm0 hS hEreg hgammaE
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcinv0 : (0 : ℝ) < (Disorder.cstar M)⁻¹ := inv_pos.2 hcstar0
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   -- the spine's own regime premise
   have hEflow : Cflow * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) :=
@@ -276,7 +276,7 @@ theorem diffusivity_asymptotics_of_twoSidedClosure (d : ℕ) (hd : 2 ≤ d)
   refine ⟨?_, hs1, hs2⟩
   intro m hmle
   refine le_trans (hrel m hmle) ?_
-  have hsigm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsigm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hfac : (0 : ℝ) ≤ (Disorder.cstar M)⁻¹ * (E : ℝ) * Real.sqrt M.gamma *
       |Real.log M.gamma| * (Annealed.sigmaBar M m : ℝ) :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hcinv0.le hE0.le)

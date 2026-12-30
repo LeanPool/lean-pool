@@ -48,21 +48,21 @@ def streamIncrementLinftyNorm (l n m : ℤ) (omega : ShellSeq d) : ℝ :=
   sSup (Set.range fun o : Option {x : Vec d // x ∈ openCubeSet (originCube d l)} =>
     match o with
     | none => (0 : ℝ)
-    | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.1))
+    | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.val))
 
 private theorem streamIncrementLinftyNorm_range_bddAbove
     (l n m : ℤ) (omega : ShellSeq d) :
     BddAbove (Set.range fun o : Option {x : Vec d // x ∈ openCubeSet (originCube d l)} =>
       match o with
       | none => (0 : ℝ)
-      | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.1)) := by
+      | some x => Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.val)) := by
   refine ⟨largeCubeSupBound l n m omega, ?_⟩
   rintro r ⟨o, rfl⟩
   cases o with
   | none => exact largeCubeSupBound_nonneg l n m omega
   | some x =>
       exact matrixOperatorNorm_finiteShellIncrement_le_largeCubeSupBound
-        omega l n m x.2
+        omega l n m x.property
 
 theorem streamIncrementLinftyNorm_nonneg (l n m : ℤ) (omega : ShellSeq d) :
     0 ≤ streamIncrementLinftyNorm l n m omega := by
@@ -90,7 +90,7 @@ theorem streamIncrementLinftyNorm_le_largeCubeSupBound
   | none => exact largeCubeSupBound_nonneg l n m omega
   | some x =>
       exact matrixOperatorNorm_finiteShellIncrement_le_largeCubeSupBound
-        omega l n m x.2
+        omega l n m x.property
 
 theorem streamIncrementLinftyNorm_le_incrementSupBound
     (omega : ShellSeq d) (n m : ℤ) :
@@ -102,7 +102,7 @@ theorem streamIncrementLinftyNorm_le_incrementSupBound
   | none => exact incrementSupBound_nonneg n m omega
   | some x =>
       exact matrixOperatorNorm_finiteShellIncrement_le_incrementSupBound
-        omega n m x.2
+        omega n m x.property
 
 /-- The direct open-cube supremum is exactly the already-measurable local
 control of the genuine shell-field increment. -/
@@ -121,15 +121,15 @@ theorem streamIncrementLinftyNorm_eq_localCubeControl
     cases o with
     | none => exact localCubeControl_nonneg l (shellIncrement omega n m)
     | some x =>
-        have hxscaled : x.1 ∈ r • openCubeSet (originCube d 0) := by
+        have hxscaled : x.val ∈ r • openCubeSet (originCube d 0) := by
           dsimp only [r]
           rw [← openCubeSet_originCube_eq_smul_originCube_zero]
-          exact x.2
+          exact x.property
         rw [Set.mem_smul_set] at hxscaled
         obtain ⟨y, hy, hxy⟩ := hxscaled
         have hunit := ShellField.matrixOperatorNorm_apply_le_unitCubeValueNorm
           (ShellField.spatialScale r (shellIncrement omega n m)) ⟨y, hy⟩
-        change Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.1) ≤
+        change Book.Ch02.matrixOperatorNorm (finiteShellIncrement omega n m x.val) ≤
           ShellField.unitCubeValueNorm
             (ShellField.spatialScale r (shellIncrement omega n m))
         rw [ShellField.spatialScale_apply, shellIncrement_apply, hxy] at hunit
@@ -140,10 +140,10 @@ theorem streamIncrementLinftyNorm_eq_localCubeControl
     cases o with
     | none => exact streamIncrementLinftyNorm_nonneg l n m omega
     | some y =>
-        have hyactual : r • y.1 ∈ openCubeSet (originCube d l) := by
+        have hyactual : r • y.val ∈ openCubeSet (originCube d l) := by
           rw [openCubeSet_originCube_eq_smul_originCube_zero,
             Set.mem_smul_set]
-          exact ⟨y.1, y.2, rfl⟩
+          exact ⟨y.val, y.property, rfl⟩
         have hpoint := matrixOperatorNorm_finiteShellIncrement_le_streamIncrementLinftyNorm
           omega l n m hyactual
         change Book.Ch02.matrixOperatorNorm

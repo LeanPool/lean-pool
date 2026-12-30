@@ -34,9 +34,9 @@ open CurvatureVariance
 `α`-Hölder on the Euclidean unit circle. For a norm (homogeneous of degree one) this is
 equivalent to the `C^{1,α}` regularity of `θ ↦ μ(cos θ, sin θ)` (node D-C1). -/
 def IsC1HolderOnCircle (μ : PtNorm 1) (α : ℝ) : Prop :=
-  (∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x) ∧
+  (∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x) ∧
     ∃ C : ℝ, ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ C * ‖x - y‖ ^ α
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ C * ‖x - y‖ ^ α
 
 end FPPLattice
 

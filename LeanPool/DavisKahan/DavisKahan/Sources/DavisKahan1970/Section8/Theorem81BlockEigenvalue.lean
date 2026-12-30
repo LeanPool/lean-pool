@@ -140,7 +140,7 @@ theorem nonneg_compressOperator_of_nonneg {T : G →L[𝕜] G}
   have hcoe : ((compressOperator U T x : U) : G) = U.starProjection (T (x : G)) := rfl
   have hval : ⟪((compressOperator U T x : U) : G), (x : G)⟫_𝕜 = ⟪T (x : G), (x : G)⟫_𝕜 := by
     rw [hcoe, Submodule.inner_starProjection_left_eq_right U,
-      Submodule.starProjection_eq_self_iff.mpr x.2]
+      Submodule.starProjection_eq_self_iff.mpr x.property]
   rw [ContinuousLinearMap.reApplyInnerSelf_apply, Submodule.coe_inner, hval]
   exact hTpos.2 (x : G)
 
@@ -215,7 +215,7 @@ theorem finrank_le_finrank_of_isTransverse {U V : Submodule 𝕜 G}
     have hx0 : V.starProjection (x : G) = 0 := by
       have : (V.orthogonalProjectionOnto ((x : G)) : V) = 0 := hx
       exact congrArg Subtype.val this
-    exact Subtype.ext (h (x : G) x.2 hx0)
+    exact Subtype.ext (h (x : G) x.property hx0)
   exact LinearMap.finrank_le_finrank_of_injective hinj
 
 omit [CompleteSpace G] in

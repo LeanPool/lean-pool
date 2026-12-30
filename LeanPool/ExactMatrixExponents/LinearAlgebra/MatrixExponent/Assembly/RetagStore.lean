@@ -382,9 +382,9 @@ end Peers
 namespace Bank
 variable {A D : Format} {P : Bank A D} {k d : ℕ} (i : P.Level k d)
 
-theorem index_lt_top (v : P.Port d i.1.val) : P.index k d i v < ⊤ := by
+theorem index_lt_top (v : P.Port d i.val.val) : P.index k d i v < ⊤ := by
   change (Fintype.equivFin _ v).val < 2 ^ (P.count k d i) - 1
-  have h := Nat.le_pow_clog (by decide : 1 < 2) (Fintype.card (P.Port d i.1.val) + 1)
+  have h := Nat.le_pow_clog (by decide : 1 < 2) (Fintype.card (P.Port d i.val.val) + 1)
   exact (Fintype.equivFin _ v).isLt.trans_le (by unfold count; omega)
 
 namespace Links
@@ -511,8 +511,8 @@ open Coloring
 variable {A D : Format} {P : Bank A D} {k d : ℕ}
 
 open scoped Classical in
-private theorem Plan.pointer_eq (p : P.Plan k d) (i : P.Level k d) (e : P.Port d i.1.val)
-    (b : B i.1.val) :
+private theorem Plan.pointer_eq (p : P.Plan k d) (i : P.Level k d) (e : P.Port d i.val.val)
+    (b : B i.val.val) :
     p.control.1 ⟨i, e.1⟩ (P.bitIndex k d ⟨i, e.1⟩ (e.2, b)) = encode (p.pointer i e b) := by
   unfold Plan.control
   dsimp only
@@ -527,12 +527,12 @@ def vector (i : P.Level k d) (e : M.At i × Bool) : P.Endpoint k d := ⟨i, (M.l
 
 open scoped Classical in
 /-- The value specified by `P.bitIndex k d (M.vector i e) ((M.location i e).2, b)`. -/
-def offset (i : P.Level k d) (e : M.At i × Bool) (b : B i.1.val) :=
+def offset (i : P.Level k d) (e : M.At i × Bool) (b : B i.val.val) :=
   P.bitIndex k d (M.vector i e) ((M.location i e).2, b)
 
 open scoped Classical in
-theorem offset_val (i : P.Level k d) (e : M.At i × Bool) (b : B i.1.val) :
-    (M.offset i e b).val = b.val + 2 ^ i.1.val * (M.location i e).2.val := rfl
+theorem offset_val (i : P.Level k d) (e : M.At i × Bool) (b : B i.val.val) :
+    (M.offset i e b).val = b.val + 2 ^ i.val.val * (M.location i e).2.val := rfl
 
 open scoped Classical in
 /-- Equality of commands where they are actually read. -/
@@ -544,7 +544,7 @@ structure Represents (q : (P.channels k d).control.obj) : Prop where
 
 open scoped Classical in
 private theorem Represents.atPort {q : (P.channels k d).control.obj} (hq : M.Represents q)
-    (i : P.Level k d) (e : M.At i × Bool) (b : B i.1.val) :
+    (i : P.Level k d) (e : M.At i × Bool) (b : B i.val.val) :
     (P.channels k d).atPort q i (P.index k d i (M.location i e)) b =
       (P.channels k d).atPort M.plan.control i (P.index k d i (M.location i e)) b := by
   have ht : (P.channels k d).tap i (P.index k d i (M.location i e)) b =
@@ -564,7 +564,7 @@ theorem Represents.carries {q : (P.channels k d).control.obj} (hq : M.Represents
     (x : A.obj) (y : D.obj) : (P.channels k d).Carries q x y ↔ M.Matches x y := by
   let S := P.channels k d
   let a := M.plan.control
-  have he (i : P.Level k d) (j : B (P.count k d i)) (b : B i.1.val) :
+  have he (i : P.Level k d) (j : B (P.count k d i)) (b : B i.val.val) :
       Channels.value x y (S.atPort q i j b) = Channels.value x y (S.atPort q i (a.2.1 i j) b) ↔
       Channels.value x y (S.atPort a i j b) = Channels.value x y (S.atPort a i (a.2.1 i j) b) := by
     by_cases h₁ : j ∈ Set.range (P.index k d i)
@@ -617,16 +617,16 @@ buffer. The first bit of lane `i` in a level-`j` buffer is at
 structure Runs : Prop where
   fits : ∀ i u, (x i u).1.val + (x i u).2.1.val < 2 ^ (P.localWidth k d i)
   disjoint : ∀ i a b t, Intervals.covers (x i a) t → Intervals.covers (x i b) t → b = a
-  live : ∀ i (e : M.At i × Bool) (b : B i.1.val) (h : b.val < M.length e.1.val),
+  live : ∀ i (e : M.At i × Bool) (b : B i.val.val) (h : b.val < M.length e.1.val),
     let r := M.vector i e
     let t := (M.offset i e b).val
     ∃ v, Intervals.covers (x r v) t ∧
       (x r v).2.2.val + (t - (x r v).1.val) = (M.pointer e.1.val e.2 ⟨b.val, h⟩).val
-  gap : ∀ i (e : M.At i × Bool) (b : B i.1.val), M.length e.1.val ≤ b.val →
+  gap : ∀ i (e : M.At i × Bool) (b : B i.val.val), M.length e.1.val ≤ b.val →
     ∀ v, ¬Intervals.covers (x (M.vector i e) v) (M.offset i e b).val
 
 open scoped Classical in
-theorem Runs.read (h : M.Runs n x) (i : P.Level k d) (e : M.At i × Bool) (b : B i.1.val) :
+theorem Runs.read (h : M.Runs n x) (i : P.Level k d) (e : M.At i × Bool) (b : B i.val.val) :
     Intervals.pointers id (P.sentinel k d (M.vector i e)) (x (M.vector i e)) (M.offset i e b)
       = encode (M.plan.pointer i (M.location i e) b) := by
   apply Fin.ext
@@ -931,7 +931,7 @@ variable {A D : Format} (P : Bank A D) {k d h q : ℕ} (i : P.Level k d)
 abbrev pairCode (h q : ℕ) := Format.pair (.addr h) (.addr q)
 
 /-- Embeds `P.Port d i.1.val` into `(pairCode h q).obj where toFun e`. -/
-def codePort : P.Port d i.1.val ↪ (pairCode h q).obj where
+def codePort : P.Port d i.val.val ↪ (pairCode h q).obj where
   toFun e := (host e.1.val, e.2.castLE ((min_le_left _ _).trans hd))
   inj' := by
     rintro ⟨s, v⟩ ⟨t, w⟩ he
@@ -944,7 +944,7 @@ def codePort : P.Port d i.1.val ↪ (pairCode h q).obj where
 def portTable : (pairCode h q).obj → B (P.count k d i) :=
   Function.extend (P.codePort i host hd) (P.index k d i) (fun _ => ⊤)
 
-theorem portTable_at (e : P.Port d i.1.val) :
+theorem portTable_at (e : P.Port d i.val.val) :
     P.portTable i host hd (P.codePort i host hd e) = P.index k d i e :=
   (P.codePort i host hd).injective.extend_apply _ _ _
 

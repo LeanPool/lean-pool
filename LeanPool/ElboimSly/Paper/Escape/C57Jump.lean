@@ -42,7 +42,7 @@ def ExitJ (Q F : Set (EscV k)) (S : ℝ≥0∞) (p : CPath (EscV k)) : Prop :=
 
 theorem jt_mono_le (p : CPath (EscV k)) {b a : ℕ} (h : b ≤ a) : p.jt b ≤ p.jt a := by
   refine le_iInf fun s => ?_
-  exact (p.jt_le_iff b s.1).2 (le_trans h s.2)
+  exact (p.jt_le_iff b s.val).2 (le_trans h s.property)
 
 theorem jt_lt_of_lt (p : CPath (EscV k)) {b a : ℕ} (hba : b < a) (ha : p.jt a < ⊤) :
     p.jt b < p.jt a := by

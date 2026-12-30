@@ -43,11 +43,11 @@ def SampleLangData83G.LtK {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
 theorem sto_of_chart {M T : Type u} [LinearOrder T] (c : T → M) (_hc : Function.Injective c)
     (p : M → Prop) (hp : ∀ x, p x → x ∈ Set.range c) (r : M → M → Prop)
     (hr : ∀ a b, r (c a) (c b) ↔ a < b) :
-    IsStrictTotalOrder {x : M // p x} (fun a b => r a.1 b.1) := by
+    IsStrictTotalOrder {x : M // p x} (fun a b => r a.val b.val) := by
   classical
-  let φ : {x : M // p x} → T := fun x => (hp x.1 x.2).choose
-  have hφ : ∀ x, c (φ x) = x.1 := fun x => (hp x.1 x.2).choose_spec
-  have key : ∀ a b : {x : M // p x}, r a.1 b.1 ↔ φ a < φ b := fun a b => by
+  let φ : {x : M // p x} → T := fun x => (hp x.val x.property).choose
+  have hφ : ∀ x, c (φ x) = x.val := fun x => (hp x.val x.property).choose_spec
+  have key : ∀ a b : {x : M // p x}, r a.val b.val ↔ φ a < φ b := fun a b => by
     rw [← hr, hφ, hφ]
   have inj : Function.Injective φ := fun a b h => Subtype.ext (by rw [← hφ a, ← hφ b, h])
   exact { trichotomous := fun a b h1 h2 => inj (le_antisymm
@@ -64,7 +64,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): first leaf of the evalua
 theorem infra_83_chart_order_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (SL : SampleLang83G W P R) (M : Type u) [SL.L.Structure M] (hM : SL.Adm M) (t : Fin 3) :
-    IsStrictTotalOrder {x : M // SL.InK t x} (fun a b => SL.LtK t a.1 b.1) := by
+    IsStrictTotalOrder {x : M // SL.InK t x} (fun a b => SL.LtK t a.val b.val) := by
   obtain ⟨μ, -, Sm, occ, -, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, -, c0, c1, c2, l0, l1,
     l2, -⟩, -⟩ :=
     SL.expands M hM

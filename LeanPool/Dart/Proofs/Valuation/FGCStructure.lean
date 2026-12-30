@@ -287,7 +287,7 @@ theorem not_isTorch_of_countable {R : Type u} [CommRing R] [Countable R]
     refine hnl (IsLocalRing.of_unique_max_ideal ⟨m, hm, fun m' hm' => ?_⟩)
     have h1 : m ≤ m' := le_trans hmP (hPmin m' hm'.isPrime)
     exact (hm.eq_of_le hm'.ne_top h1).symm
-  obtain ⟨x, hxm, hxP⟩ := IsConcreteLE.not_le_iff_exists.mp hnotle
+  obtain ⟨x, hxm, hxP⟩ := not_le_iff_exists_mem_notMem.mp hnotle
   -- the localization at `m`
   have : m.IsPrime := hm.isPrime
   have hcA : Countable (Localization.AtPrime m) := by

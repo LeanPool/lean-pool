@@ -45,7 +45,7 @@ private theorem pow_move_inside {k N : ℤ} (hk : 0 ≤ k) (hN : 2 * k ≤ N)
 
 theorem pow_wide_strip_upper {μ : PtNorm 1} {A B L Cs r δ : ℝ} {N : ℤ}
     {p x y : Vertex 1} {ω : Config 1}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖) (hL : 1 ≤ L)
+    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖) (hL : 1 ≤ L)
     (hr : 2 ≤ r) (hCs : 12 ≤ Cs) (hN : 2 ≤ N)
     (hδ : 0 < δ) (hδ₁ : δ ≤ 1 / 2) (hs₄ : 4 ≤ δ ^ 2 * r)
     (hδL : 8 * L * δ ≤ 1) (hwide : 10 * δ * r ≤ (N : ℝ))
@@ -53,13 +53,13 @@ theorem pow_wide_strip_upper {μ : PtNorm 1} {A B L Cs r δ : ℝ} {N : ℤ}
       ‖point v - point p‖ ≤ 4 * r →
       ∃ γ : (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + δ ^ 2 * r) ∧
         walkCost ω γ = passageTime ω u v ∧
-        (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + δ ^ 2 * r)
+        (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) + δ ^ 2 * r)
     (hcrude : ∀ a b : Vertex 1, ‖point a - point p‖ ≤ 4 * r →
       ‖point b - point p‖ ≤ 4 * r → InStrip 0 N a → InStrip 0 N b →
       (squareTime Cs p (2 * r) N true ω a b).toReal ≤ A * (‖point b - point a‖ + δ ^ 2 * r))
     (hx : ‖point x - point p‖ ≤ 2 * r) (hy : ‖point y - point p‖ ≤ 2 * r)
     (hxs : InStrip 0 N x) (hys : InStrip 0 N y) :
-    (squareTime Cs p (2 * r) N true ω x y).toReal ≤ μ.1 (point y - point x) +
+    (squareTime Cs p (2 * r) N true ω x y).toReal ≤ μ.val (point y - point x) +
       (6 * A + 4 * B + (B + 1) * (64 * L + 1)) * (δ * r) := by
   let R := 2 * r
   have hRmul : 2 * R = 4 * r := by dsimp [R]; ring
@@ -175,7 +175,7 @@ theorem pow_wide_strip_upper {μ : PtNorm 1} {A B L Cs r δ : ℝ} {N : ℤ}
         mul_le_mul (by nlinarith only [mul_le_mul_of_nonneg_left hs₄ hB])
           hns (Nat.cast_nonneg _) (by positivity)
       _ = _ := by rw [hsδ]; field_simp
-  change μ.1 (point y - point x) +
+  change μ.val (point y - point x) +
       (2 * A * ((k : ℝ) + s) + 2 * B * (k : ℝ) + (4 * B + s) * n) ≤ _
   nlinarith only [hE, mul_le_mul_of_nonneg_left hk₁ (show 0 ≤ 2 * B by positivity),
     mul_le_mul_of_nonneg_left (add_le_add hk₁ hsD) (show 0 ≤ 2 * A by positivity)]

@@ -137,7 +137,7 @@ theorem int_nomeet_of_atom_lt_half_of_inputs
             let N := intNomeetLength n h
             let p := intNomeetTilt μ n t γ
             let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-            2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+            2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
             |p - deriv (slopeCost μ) t| ≤ η ∧
             (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
             PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)
@@ -167,7 +167,7 @@ theorem int_nomeet_of_atom_lt_half_of_inputs
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ+) (t γ h ξ M δ : ℝ) (m : ℕ) (I J Y : Set ℝ)
         (_hN : 2 ≤ intNomeetLength n h) (_hM : 0 ≤ M) (_hδ : 0 ≤ δ)
-        (_hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1))
+        (_hb : |intNomeetTilt μ n t γ| < μ.val (pt2 0 1))
         (ℓ : ℝ → ℝ≥0∞) (_hℓ : Measurable ℓ) (_hfinite : (∫⁻ c, ℓ c) < ⊤),
         let q := scaleR μ (n : ℕ) t
         let N := intNomeetLength n h
@@ -269,7 +269,7 @@ theorem int_nomeet_of_atom_lt_half_of_inputs
     (hscale n (t n) (ht n)).1
   obtain ⟨hN, htilt, _, _, _⟩ :=
     hnOffer (t n) (γ n) ξ (ht n) (hγ n) (Icc u v) a b d e hab hbd hde
-  have hmargin : |intNomeetTilt μ n (t n) (γ n)| < μ.1 (pt2 0 1) :=
+  have hmargin : |intNomeetTilt μ n (t n) (γ n)| < μ.val (pt2 0 1) :=
     htilt.trans_lt (by linarith only [hκ])
   obtain ⟨ℓ, G, hℓ, hℓbudget, hG, _, hsaving, hae⟩ := hnSave (t n) (γ n) (ht n) (hγ n)
   have hfinite : (∫⁻ c, ℓ c) < ⊤ := hℓbudget.trans_lt ENNReal.ofReal_lt_top

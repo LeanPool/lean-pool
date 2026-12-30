@@ -47,8 +47,8 @@ def reparametrize (j : r.surface.Reparametrization k φ)
      exact r.freeFactorUntwisted (⟨_, j.bijOn.mapsTo i⟩, u) b
    cap y := r.cap (φ y)
    capsHaveNoSites := fun e _ i => r.capsHaveNoSites e _ (j.bijOn.mapsTo i)
-   boundaryMatches := fun e y => (r.boundaryMatches e ⟨_, j.bijOn.mapsTo y.2⟩).trans
-      (j.matchesOutlets _ y.2 .first).symm
+   boundaryMatches := fun e y => (r.boundaryMatches e ⟨_, j.bijOn.mapsTo y.property⟩).trans
+      (j.matchesOutlets _ y.property .first).symm
    disjointCaps := fun e _ i _ n d => r.disjointCaps e (j.bijOn.mapsTo i) (j.bijOn.mapsTo n)
      (mt (j.bijOn.injOn i n) d)
    disjointFromSurface := fun e _ i => Disjoint.mono_right (fun y w => show y ∈ r.capInteriors from
@@ -60,8 +60,8 @@ lemma replace_framedSurface (j : r.surface.Reparametrization k φ)
       ∃ D : s.Outlet → r.Outlet, Bijective D ∧ ∀ i, SameBoundaryGerm (s.outletCircle i).chart
         (r.outletCircle (D i)).chart := by
  let s := r.reparametrize j p
- refine ⟨s, rfl,?_, (fun i => ⟨(⟨_, j.bijOn.mapsTo i.val.1.2⟩, i.val.2), i.prop⟩), ⟨?_,?_⟩,
-    (fun z => j.matchesOutlets _ z.1.1.2 z.1.2)⟩
+ refine ⟨s, rfl,?_, (fun i => ⟨(⟨_, j.bijOn.mapsTo i.val.1.property⟩, i.val.2), i.prop⟩), ⟨?_,?_⟩,
+    (fun z => j.matchesOutlets _ z.val.1.property z.val.2)⟩
  · change k.image ∪ s.capInteriors = k.image ∪ r.capInteriors
    congr 1
    ext q
@@ -73,7 +73,7 @@ lemma replace_framedSurface (j : r.surface.Reparametrization k φ)
  · intro x y e
    replace e := congrArg Subtype.val e
    exact Subtype.ext (Prod.ext
-     (Subtype.ext (j.bijOn.injOn x.1.1.prop y.1.1.prop
+     (Subtype.ext (j.bijOn.injOn x.val.1.prop y.val.1.prop
        (congrArg Subtype.val (Prod.ext_iff.mp e).1)))
      (Prod.ext_iff.mp e).2)
  rintro ⟨⟨⟨x, h⟩, u⟩, v⟩

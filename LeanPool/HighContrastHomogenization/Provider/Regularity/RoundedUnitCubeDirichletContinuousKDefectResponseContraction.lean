@@ -45,13 +45,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKDefectResponseContraction
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) <
             ENNReal.ofReal ((101 : ℝ) / 1000000) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) < 1 ∧
           ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
             (F : UnitCubeEuclideanL2Field d)
@@ -61,13 +61,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKDefectResponseContraction
                   (roundedReferenceMatrix abar hS - 1) F) →
               unitCubeNormalizedContinuousKEnergy s
                   (unitCubeGradientEuclideanL2Field w) ≤
-                ((ENNReal.ofReal A) ^ (2 * s.1) *
+                ((ENNReal.ofReal A) ^ (2 * s.val) *
                     ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)) *
                   unitCubeNormalizedContinuousKEnergy s F := by
   rcases exists_unitCubeDirichletContinuousKNormalizedEnergySmallOrder d with
     ⟨A, honeA, s, hs, hfactor, hidentity⟩
   let delta : ℝ≥0∞ := ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)
-  let factor : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.1)
+  let factor : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.val)
   have hdeltaPos : 0 < delta := by
     exact ENNReal.ofReal_pos.mpr (sq_pos_of_pos (by norm_num))
   have hdeltaNe : delta ≠ 0 := ne_of_gt hdeltaPos

@@ -139,7 +139,7 @@ theorem isBoxSmooth_sourceFlux (edge : ConstituentEdges D h) (η ε t : ℝ)
     (hΦ : IsBoxSmooth N N Φ) (hN : s + D ≤ N + 1) :
     IsBoxSmooth s s (sourceFlux edge η ε t Φ k) := by
   have he : sourceFlux edge η ε t Φ k = fun X z v => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+      ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α t X z k • γ.map (dEpsWord η ε α Φ X z u)).sum := rfl
   rw [he]
   apply AVRegularity.CycleComparison.Lift.isBoxSmooth_pi
@@ -152,7 +152,7 @@ theorem isBoxSmooth_sourceFlux (edge : ConstituentEdges D h) (η ε t : ℝ)
   intro γ hγ
   apply IsBoxSmooth.sum
   intro α _
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have hw : IsBoxSmooth s s (dEpsWord η ε α Φ) :=
     isBoxSmooth_dEpsWord η ε α (hΦ.mono (by omega) (by omega))
   have hscalar := (hΓ v u d γ hγ α).clm_comp (ContinuousLinearMap.proj k)
@@ -169,13 +169,13 @@ theorem sample_sourceFlux (edge : ConstituentEdges D h) {η ε ρ e : ℝ} (he :
     (hΦ : IsBoxSmooth D D Φ) (k : Fin 2) (y : Vec 2) (v : ι) :
     sourceFlux edge η ε t Φ k (ρ⁻¹ • y) (e⁻¹ • y) v =
       ∑ u : ι, ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ =>
-        ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t (ρ⁻¹ • y) (e⁻¹ • y) k) •
-          γ.map (e ^ (d.1 - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y u)).sum := by
-  have hW : ∀ (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.1 - 1)) (u : ι),
+        ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α t (ρ⁻¹ • y) (e⁻¹ • y) k) •
+          γ.map (e ^ (d.val - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y u)).sum := by
+  have hW : ∀ (d : Finset.Icc 2 D) (α : DerivativeWord2 (d.val - 1)) (u : ι),
       dEpsWord η ε α Φ (ρ⁻¹ • y) (e⁻¹ • y) u =
-        e ^ (d.1 - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y u := by
+        e ^ (d.val - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y u := by
     intro d α u
-    have hd := (Finset.mem_Icc.mp d.2).2
+    have hd := (Finset.mem_Icc.mp d.property).2
     rw [sample_dEpsWord he hscale α (hΦ.mono (by omega) (by omega)) y, Pi.smul_apply]
   simp only [sourceFlux, hW]
 
@@ -202,15 +202,15 @@ theorem sample_sourceOp_label (edge : ConstituentEdges D h) {η ε ρ e : ℝ} (
     (hΦ : IsBoxSmooth D D Φ) (y : Vec 2) :
     sourceOp edge η ε t Φ (ρ⁻¹ • y) (e⁻¹ • y) =
       e • ∑ k : Fin 2, fderiv ℝ (fun (y' : Vec 2) (v : ι) => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t (ρ⁻¹ • y') (e⁻¹ • y') k) •
-            γ.map (e ^ (d.1 - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum) y
+            γ.map (e ^ (d.val - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum) y
         (basisVec k) := by
   have hfun : ∀ k : Fin 2, twoScaleSample ρ e (sourceFlux edge η ε t Φ k) =
       fun (y' : Vec 2) (v : ι) => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α t (ρ⁻¹ • y') (e⁻¹ • y') k) •
-            γ.map (e ^ (d.1 - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum :=
+            γ.map (e ^ (d.val - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum :=
     fun k => funext fun y' => funext fun v => sample_sourceFlux edge he hscale t hΦ k y' v
   rw [sample_sourceOp edge he hscale t hΓ hΦ y]
   simp only [hfun]
@@ -342,16 +342,16 @@ theorem ocNextStream_in_chart_of_labels {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
   unfold ocPulseStream
   apply tsum_congr
   intro k
-  by_cases hp : ocPulse α q Λ ζ m k.1 t = 0
+  by_cases hp : ocPulse α q Λ ζ m k.val t = 0
   · simp [f, hp]
-  · have hl := hlab k.1 k.2 hp
+  · have hl := hlab k.val k.property hp
     have hgroup :=
       (CycleReference.streamFlowHomeomorph hφ t ((l : ℝ) * ocTauPP α q Λ m)).left_inv y
     change AVRegularity.streamFlow φ hφ ((l : ℝ) * ocTauPP α q Λ m)
       (ocChart α q Λ m φ hφ l t y) t = y at hgroup
     dsimp [f]
     rw [hl]
-    change ocPulse α q Λ ζ m k.1 t * ocShear α q Λ m k.1
+    change ocPulse α q Λ ζ m k.val t * ocShear α q Λ m k.val
       (AVRegularity.streamFlow φ hφ ((l : ℝ) * ocTauPP α q Λ m)
         (ocChart α q Λ m φ hφ l t y) t) = _
     rw [hgroup]
@@ -432,8 +432,8 @@ theorem edgeCoefficient_continuous_of_sampled (F : ChartedFamily ι h D P Ctx) (
     (hfwd : IsSampledEnvelope F π K actual t₀ t₁ ν e E ρ C b) (v u : ι)
     (d : admissibleOrders K D v u) {t : ℝ} (ht : t ∈ Set.Icc t₀ t₁) :
     Continuous (edgeCoefficient F ν e E actual K v u d t) := by
-  change Continuous (fun x => ∑ γ : F.Γ v u, constituentPhysical F ν e E actual v u γ d.1 t x)
-  exact continuous_finsetSum _ fun γ _ => (hfwd.1 v u γ d.1 t ht).continuous
+  change Continuous (fun x => ∑ γ : F.Γ v u, constituentPhysical F ν e E actual v u γ d.val t x)
+  exact continuous_finsetSum _ fun γ _ => (hfwd.1 v u γ d.val t ht).continuous
 
 omit [Fintype ι] in
 /-- **The edge coefficients are bounded on the window of a sampled envelope.** -/
@@ -454,18 +454,18 @@ theorem edgeCoefficient_bound_of_sampled [Finite ι] (F : ChartedFamily ι h D P
   refine ⟨∑ v, ∑ u, ∑ d ∈ admissibleOrders K D v u, T v u d,
     Finset.sum_nonneg fun v _ => Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun d _ =>
       hT0 v u d, fun t ht v u d x => ?_⟩
-  have hd : d.1 ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.2).1
+  have hd : d.val ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.property).1
   have hb := CycleJointProofs.sampledEnvelope_physicalCoefficient_normalized_bound (P := P) F π K
-    actual t₀ t₁ ν e E ρ C b hν hρ hfwd v u (hCb v u) d.1 hd t ht x
+    actual t₀ t₁ ν e E ρ C b hν hρ hfwd v u (hCb v u) d.val hd t ht x
   have hpos1 : 0 < Real.sqrt (π u / π v) := Real.sqrt_pos.2 (div_pos (hπ u) (hπ v))
-  have hpos2 : 0 < ν * ρ ^ (d.1 - 2) := mul_pos hν (pow_pos hρ _)
-  have hpos3 : 0 < ((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
+  have hpos2 : 0 < ν * ρ ^ (d.val - 2) := mul_pos hν (pow_pos hρ _)
+  have hpos3 : 0 < ((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ) := by positivity
   have h1 := le_of_mul_div_mul_le hpos1 hpos2 hpos3 hb
-  have h2 : ‖edgeCoefficient F ν e E actual K v u d t x‖ ≤ T v u d.1 := by
+  have h2 : ‖edgeCoefficient F ν e E actual K v u d t x‖ ≤ T v u d.val := by
     rw [hT]
     exact h1
   refine h2.trans ?_
-  refine (Finset.single_le_sum (f := fun d => T v u d) (fun d _ => hT0 v u d) d.2).trans ?_
+  refine (Finset.single_le_sum (f := fun d => T v u d) (fun d _ => hT0 v u d) d.property).trans ?_
   refine (Finset.single_le_sum (f := fun u => ∑ d ∈ admissibleOrders K D v u, T v u d)
     (fun u _ => Finset.sum_nonneg fun d _ => hT0 v u d) (Finset.mem_univ u)).trans ?_
   exact Finset.single_le_sum (f := fun v => ∑ u, ∑ d ∈ admissibleOrders K D v u, T v u d)
@@ -947,9 +947,9 @@ def coarseTestedRhs {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K k : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (v : ι) (ψ : Vec 2 → h v)
@@ -965,9 +965,9 @@ theorem weakIdentityRhs_eq_coarseTestedRhs {ι : Type*} [Fintype ι] {h : ι →
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] (B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K k : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (Fc : ∀ v, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => h v))) (v : ι) (ψ : Vec 2 → h v)
@@ -986,9 +986,9 @@ theorem coarseDefect_tested_identity {ι : Type*} [Fintype ι] {h : ι → Type*
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v)}
@@ -1012,9 +1012,9 @@ theorem coarseDefect_tested_prim {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v)}
@@ -1044,9 +1044,9 @@ theorem coarseDefect_tested_initial {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H k N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {W : ∀ v, ℝ → TorusHk (k + 1 + D) (h v)}

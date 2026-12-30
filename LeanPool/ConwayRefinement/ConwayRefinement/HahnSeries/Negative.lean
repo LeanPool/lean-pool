@@ -69,7 +69,7 @@ variable {Γ R}
 /-- A strictly negative Hahn series has zero constant coefficient. -/
 theorem constantCoeff_eq_zero (x : Negative Γ R) :
     Nonpositive.constantCoeff (Γ := Γ) (R := R) x = 0 :=
-  RingHom.mem_ker.mp x.2
+  RingHom.mem_ker.mp x.property
 
 /-- The coefficient at exponent zero of a strictly negative Hahn series is zero. -/
 @[simp]
@@ -80,7 +80,7 @@ theorem coeff_zero (x : Negative Γ R) : (x : R⟦Γ⟧).coeff 0 = 0 := by
 /-- The support of a strictly negative Hahn series is contained in `Set.Iio 0`. -/
 theorem support_subset (x : Negative Γ R) :
     (x : R⟦Γ⟧).support ⊆ Set.Iio 0 :=
-  (mem_negativeIdeal (Γ := Γ) (R := R)).mp x.2
+  (mem_negativeIdeal (Γ := Γ) (R := R)).mp x.property
 
 /-- A single monomial with strictly negative exponent, regarded as a strictly negative Hahn
 series. -/
@@ -185,7 +185,7 @@ theorem mem_constantSubring {Z : Subring R} {x : Nonpositive Γ R} :
   · rintro ⟨r, hr, rfl⟩
     exact ⟨⟨r, hr⟩, rfl⟩
   · rintro ⟨z, rfl⟩
-    exact Subring.mem_map.mpr ⟨z, z.2, rfl⟩
+    exact Subring.mem_map.mpr ⟨z, z.property, rfl⟩
 
 /-- A nonpositive Hahn series belongs to the truncation integer part exactly when it is the sum
 of a constant series from `Z` and a strictly negative Hahn series. -/
@@ -246,7 +246,7 @@ theorem coe_truncationIntegerPart_eq_constantSubring_add_negativeIdeal (Z : Subr
     rcases (mem_truncationIntegerPart_iff_exists_add_negative
       (Γ := Γ) (R := R)).mp hx with ⟨z, n, rfl⟩
     exact ⟨Nonpositive.C (Γ := Γ) (R := R) z,
-      (mem_constantSubring (Γ := Γ) (R := R)).mpr ⟨z, rfl⟩, n, n.2, rfl⟩
+      (mem_constantSubring (Γ := Γ) (R := R)).mpr ⟨z, rfl⟩, n, n.property, rfl⟩
   · rintro ⟨c, hc, n, hn, rfl⟩
     rcases (mem_constantSubring (Γ := Γ) (R := R)).mp hc with ⟨z, rfl⟩
     exact (mem_truncationIntegerPart_iff_exists_add_negative

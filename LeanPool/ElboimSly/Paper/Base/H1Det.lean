@@ -49,7 +49,7 @@ theorem h1_relTimes_volume {β : ℝ} {T : ℝ≥0} {γ : PathSpace d}
       _ ≤ volume (h1RelTimes β T γ ∪ h1BadTimes β T γ) := measure_mono hsub
       _ ≤ volume (h1RelTimes β T γ) + volume (h1BadTimes β T γ) := measure_union_le _ _
       _ ≤ _ := by gcongr
-  have hT0 : (0 : ℝ) ≤ T := T.2
+  have hT0 : (0 : ℝ) ≤ T := T.val_nonneg
   have e : ENNReal.ofReal (T : ℝ) =
       ENNReal.ofReal (19 / 20 * (T : ℝ)) + ENNReal.ofReal ((T : ℝ) / 20) := by
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]

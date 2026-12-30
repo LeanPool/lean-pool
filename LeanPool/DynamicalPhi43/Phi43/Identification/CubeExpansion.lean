@@ -70,18 +70,18 @@ theorem phi43SqF_eq (a φ c₃ c₂ : ℝ) (ψ : Fin 3 → ℝ) :
   module
 
 theorem lowerProj_phi43EF (κ : Kappa) (τ : Symbol) :
-    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1 (phi43EF τ) =
-      if homogeneity κ τ < κ.1 then phi43EF τ else 0 := by
+    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val (phi43EF τ) =
+      if homogeneity κ τ < κ.val then phi43EF τ else 0 := by
   funext υ
   rw [RegularityStructures.lowerProj_apply]
   by_cases h : υ = .old τ
   · subst h
-    by_cases hc : homogeneity κ τ < κ.1 <;> simp [phi43EF, phi43RegularityStructureF_old_deg, hc]
+    by_cases hc : homogeneity κ τ < κ.val <;> simp [phi43EF, phi43RegularityStructureF_old_deg, hc]
   · have : phi43EF τ υ = 0 := by simp [phi43EF, h]
     split_ifs <;> simp [this]
 
 theorem lowerProj_mul_ansatz_sqMain (κ : Kappa) (a φ c₃ c₂ : ℝ) (ψ : Fin 3 → ℝ) :
-    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+    RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
       (phi43ProductLinearF (phi43AnsatzF a φ c₃ c₂ ψ) (phi43SqMainF a φ c₃ c₂ ψ)) =
       phi43CubeLowF a φ c₃ c₂ ψ := by
   simp only [phi43AnsatzF, phi43SqMainF, phi43CubeLowF, map_add, map_smul, LinearMap.add_apply,

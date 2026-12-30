@@ -55,10 +55,10 @@ def shiftedPiKernelInt (t : ℝ) (x : ParabolicSpace) : shiftedPiKernelSub t x �
   map_add' F G := by
     have hF : Integrable (fun y => parabolicSemigroup.kernel t x y * (F : ParabolicSpace → ℝ) y)
       volume :=
-      F.2
+      F.property
     have hG : Integrable (fun y => parabolicSemigroup.kernel t x y * (G : ParabolicSpace → ℝ) y)
       volume :=
-      G.2
+      G.property
     simp only [Submodule.coe_add, Pi.add_apply, mul_add]
     exact integral_add hF hG
   map_smul' c F := by

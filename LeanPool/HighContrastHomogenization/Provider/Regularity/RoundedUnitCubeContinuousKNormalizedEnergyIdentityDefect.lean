@@ -45,23 +45,23 @@ theorem unitCubeNormalizedContinuousKEnergy_roundedReferenceMatrix_sub_one_mul_l
     ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
           (unitCubeEuclideanL2FieldConstMatrixMul
             (roundedReferenceMatrix abar hS - 1) F)) ^ 2 +
-        ENNReal.ofReal (2 * s.1) *
+        ENNReal.ofReal (2 * s.val) *
           (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            continuousKSeminormIntegrand s.1
+            continuousKSeminormIntegrand s.val
               (unitCubeEuclideanL2FieldConstMatrixMul
                 (roundedReferenceMatrix abar hS - 1) F) t) ≤
       ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) *
         (((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
             F) ^ 2 +
-          ENNReal.ofReal (2 * s.1) *
+          ENNReal.ofReal (2 * s.val) *
             ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-              continuousKSeminormIntegrand s.1 F t) := by
+              continuousKSeminormIntegrand s.val F t) := by
   let D : Mat d := roundedReferenceMatrix abar hS - 1
   let energy : ℝ≥0∞ :=
     ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F) ^ 2 +
-      ENNReal.ofReal (2 * s.1) *
+      ENNReal.ofReal (2 * s.val) *
         ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-          continuousKSeminormIntegrand s.1 F t
+          continuousKSeminormIntegrand s.val F t
   have hnorm : ‖D‖ ≤ (1 / 100 : ℝ) := by
     simpa only [D] using norm_roundedReferenceMatrix_sub_one_le abar hS
   have hnormSq : ‖D‖ ^ 2 ≤ (1 / 100 : ℝ) ^ 2 := by
@@ -73,17 +73,17 @@ theorem unitCubeNormalizedContinuousKEnergy_roundedReferenceMatrix_sub_one_mul_l
   change
     ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
           (unitCubeEuclideanL2FieldConstMatrixMul D F)) ^ 2 +
-        ENNReal.ofReal (2 * s.1) *
+        ENNReal.ofReal (2 * s.val) *
           (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            continuousKSeminormIntegrand s.1
+            continuousKSeminormIntegrand s.val
               (unitCubeEuclideanL2FieldConstMatrixMul D F) t) ≤
       ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) * energy
   calc
     ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞)
           (unitCubeEuclideanL2FieldConstMatrixMul D F)) ^ 2 +
-        ENNReal.ofReal (2 * s.1) *
+        ENNReal.ofReal (2 * s.val) *
           (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            continuousKSeminormIntegrand s.1
+            continuousKSeminormIntegrand s.val
               (unitCubeEuclideanL2FieldConstMatrixMul D F) t) ≤
       ENNReal.ofReal (‖D‖ ^ 2) * energy := by
         simpa only [energy] using

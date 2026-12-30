@@ -63,8 +63,8 @@ theorem translate_sub_linearParityShift (m : ℝ) (x : ℕ) (f : Mass) :
     shift (x : ℤ) f - linearParityShift m x f =
       shift (parityCenter m (evenClass x)) (remainderTwo (parityIndex m x) f) := by
   ext y
-  simp only [linearParityShift, remainderTwo, lp.coeFn_sub, lp.coeFn_add,
-    lp.coeFn_smul, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, shift_apply]
+  simp only [linearParityShift, remainderTwo, FunLike.coe_sub, FunLike.coe_add,
+    FunLike.coe_smul, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, shift_apply]
   have h := class_coordinate m x
   rw [show y - (x : ℤ) =
     y - parityCenter m (evenClass x) - 2 * parityIndex m x by omega]

@@ -99,7 +99,7 @@ lemma spinGrad_dr (p p' : E) :
       := by
       rw [Bundle.positiveSpinors_one, Bundle.covariantExteriorWithin_trivial,
         Alternating.castDegree_rfl,
-        ContinuousAlternatingMap.add_apply, Alternating.wedge_one_one]
+        add_apply, Alternating.wedge_one_one]
       rfl
     _ = ((B).push SpinGaugeGroup.pos).curvatureWithin (Connection.push SpinGaugeGroup.pos
       (joinConn q.rotationConnection z.A))

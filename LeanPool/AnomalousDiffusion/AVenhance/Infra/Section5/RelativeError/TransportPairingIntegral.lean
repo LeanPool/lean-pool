@@ -46,24 +46,24 @@ theorem continuousOn_unitCubeIntegral_Icc
     ContinuousOn (fun s => ∫ x in unitCube, F s x) (Set.Icc (0 : ℝ) T) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have hmap : Continuous
-      (fun q : Set.Icc (0 : ℝ) T × Vec 2 => (q.1.1, q.2)) := by
+      (fun q : Set.Icc (0 : ℝ) T × Vec 2 => (q.1.val, q.2)) := by
     fun_prop
   have hF' : Continuous
-      (fun q : Set.Icc (0 : ℝ) T × Vec 2 => F q.1.1 q.2) := by
-    exact hF.comp_continuous hmap (fun q => ⟨q.1.2, mem_univ _⟩)
+      (fun q : Set.Icc (0 : ℝ) T × Vec 2 => F q.1.val q.2) := by
+    exact hF.comp_continuous hmap (fun q => ⟨q.1.property, mem_univ _⟩)
   have hclosed : Continuous
       (fun s : Set.Icc (0 : ℝ) T =>
-        ∫ x in TransportPairingIntegral.transportClosedCube, F s.1 x) :=
+        ∫ x in TransportPairingIntegral.transportClosedCube, F s.val x) :=
     continuous_parametric_integral_of_continuous
-      (f := fun (s : Set.Icc (0 : ℝ) T) (x : Vec 2) => F s.1 x)
+      (f := fun (s : Set.Icc (0 : ℝ) T) (x : Vec 2) => F s.val x)
       hF' TransportPairingIntegral.transportClosedCube_compact
   have hEq : (fun s : Set.Icc (0 : ℝ) T =>
-      ∫ x in unitCube, F s.1 x) =
-    fun s => ∫ x in TransportPairingIntegral.transportClosedCube, F s.1 x := by
+      ∫ x in unitCube, F s.val x) =
+    fun s => ∫ x in TransportPairingIntegral.transportClosedCube, F s.val x := by
     funext s
     exact setIntegral_congr_set TransportPairingIntegral.transportUnitCube_ae_closedCube
   change Continuous (fun s : Set.Icc (0 : ℝ) T =>
-    ∫ x in unitCube, F s.1 x)
+    ∫ x in unitCube, F s.val x)
   rw [hEq]
   exact hclosed
 

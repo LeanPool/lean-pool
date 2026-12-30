@@ -55,7 +55,7 @@ theorem productNiltestBudget_observable {p : ℝ} (hp : 0 ≤ p) (m : ℕ) (hm :
   have hR := productObservableLipBudget_nonneg hp
   have hA : 0 ≤ A := by dsimp [A]; positivity
   have hB : Real.exp p ^ m ≤ Real.exp (p ^ 2) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     nlinarith
   have hmexp : (m : ℝ) ≤ Real.exp p := hm.trans (by linarith [Real.add_one_le_exp p])
@@ -191,7 +191,7 @@ theorem productProjection_matrix_height (i : ι)
   · subst a
     rw [Pi.single_eq_same, Basis.repr_self]
     by_cases hlk : l = k <;> simp [hlk, RationalHeightLE]
-  · rw [Pi.single_eq_of_ne (Ne.symm hai), map_zero, Finsupp.zero_apply]
+  · rw [Pi.single_eq_of_ne (Ne.symm hai), map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
 
 variable [∀ i, TopologicalSpace (ℝ ⊗[ℚ] L i)] [∀ i, IsTopologicalAddGroup (ℝ ⊗[ℚ] L i)]

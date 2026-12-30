@@ -39,20 +39,20 @@ theorem side_norm_ccwNormal {q : Pt 1} (hq : q ≠ 0) : ‖ccwNormal q‖ = 1 :=
 theorem side_inner_ccwNormal (q : Pt 1) : inner ℝ q (ccwNormal q) = 0 := by
   rw [ccwNormal, real_inner_smul_right, powPatch_inner_perp, mul_zero]
 
-theorem side_continuous_norm (μ : PtNorm 1) : Continuous μ.1 := by
+theorem side_continuous_norm (μ : PtNorm 1) : Continuous μ.val := by
   obtain ⟨_, L, _, hL, h⟩ := PtNorm.exists_bounds μ
   refine (LipschitzWith.of_dist_le_mul (K := ⟨L, hL.le⟩) fun x y => ?_).continuous
   rw [Real.dist_eq, dist_eq_norm]
-  exact (abs_sub_map_le_sub μ.1 x y).trans (h _).2
+  exact (abs_sub_map_le_sub μ.val x y).trans (h _).2
 
 /-- A sufficiently long chord with small support deficit gives a point of the approximate face. -/
 theorem side_exists_extreme_of_chord (μ : PtNorm 1) {q W : Pt 1} {θ S : ℝ}
     (hθ : 0 ≤ θ) (hS : 0 < S) (hW : S / 2 ≤ inner ℝ q W)
-    (hgap : μ.1 W - inner ℝ q W ≤ θ * S) :
-    ∃ v : Pt 1, μ.1 v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1 ∧
-      ∀ v' : Pt 1, μ.1 v' ≤ 1 + 2 * θ → inner ℝ q v' = 1 →
+    (hgap : μ.val W - inner ℝ q W ≤ θ * S) :
+    ∃ v : Pt 1, μ.val v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1 ∧
+      ∀ v' : Pt 1, μ.val v' ≤ 1 + 2 * θ → inner ℝ q v' = 1 →
         inner ℝ (ccwNormal q) v ≤ inner ℝ (ccwNormal q) v' := by
-  let F : Set (Pt 1) := {v | μ.1 v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1}
+  let F : Set (Pt 1) := {v | μ.val v ≤ 1 + 2 * θ ∧ inner ℝ q v = 1}
   obtain ⟨lo, _, hlo, _, hbounds⟩ := PtNorm.exists_bounds μ
   have hclosed : IsClosed F := (isClosed_le (side_continuous_norm μ) continuous_const).inter
     (isClosed_eq (continuous_const.inner continuous_id) continuous_const)

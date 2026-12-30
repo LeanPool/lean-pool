@@ -101,11 +101,10 @@ theorem algebra_ulift_finiteType {R : Type*} {A : Type*} [CommRing R] [CommRing 
     ∃ _ : Algebra R (ULift.{w} A), Algebra.FiniteType R (ULift.{w} A) ∧
       Nonempty (A ≃ₐ[R] ULift.{w} A) := by
   let f : A ≃+* ULift.{w} A := ULift.ringEquiv.symm
-  let _ : Algebra R (ULift.{w} A) := (f.toRingHom.comp (algebraMap R A)).toAlgebra
   have hcomm : ∀ x : R, f (algebraMap R A x) = algebraMap R (ULift.{w} A) x := fun x => by
-    rw [RingHom.algebraMap_toAlgebra]; rfl
-  let e : A ≃ₐ[R] ULift.{w} A := AlgEquiv.ofRingEquiv hcomm
-  exact ⟨‹_›, Algebra.FiniteType.equiv h e, ⟨e⟩⟩
+    rfl
+  let e : A ≃ₐ[R] ULift.{w} A := AlgEquiv.ofCommutes f hcomm
+  exact ⟨inferInstance, Algebra.FiniteType.equiv h e, ⟨e⟩⟩
 
 /-- "Shrink" direction: universal catenarity of `ULift.{w} R` (quantified over `Type (max v w)`
 algebras) gives universal catenarity of `R` itself (quantified over its own `Type v` algebras).

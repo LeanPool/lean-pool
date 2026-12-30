@@ -261,7 +261,7 @@ the local one of the cell. -/
 theorem measurable_blockMatEntry_coarseBlock_of_measurable_Mu
     {m : MeasurableSpace (CoeffSpace d)} {U : Set (Vec d)}
     (hMu : ∀ Q : BlockVec d,
-      @Measurable (CoeffSpace d) ℝ m _ fun a => Mu U Q (⇑a.1 : CoeffField d))
+      @Measurable (CoeffSpace d) ℝ m _ fun a => Mu U Q (⇑a.val : CoeffField d))
     (α β : BlockCoord d) :
     @Measurable (CoeffSpace d) ℝ m _ fun a => blockMatEntry (coarseBlock U a) α β := by
   let : MeasurableSpace (CoeffSpace d) := m
@@ -279,7 +279,7 @@ quantity. -/
 theorem hasMeasurableCoarseBlock_of_measurable_Mu (P : Measure (CoeffSpace d))
     {U : Set (Vec d)}
     (hMu : ∀ Q : BlockVec d,
-      Measurable fun a : CoeffSpace d => Mu U Q (⇑a.1 : CoeffField d)) :
+      Measurable fun a : CoeffSpace d => Mu U Q (⇑a.val : CoeffField d)) :
     HasMeasurableCoarseBlock P U :=
   fun α β =>
     (measurable_blockMatEntry_coarseBlock_of_measurable_Mu hMu α β).aestronglyMeasurable

@@ -86,7 +86,7 @@ theorem aestronglyMeasurable_old_sub_new {n W : ℝ} {Z : X.Ω → ℝ}
     AEStronglyMeasurable (fun q : X.Ω × (BlockIdx m → X.Ω) => Z q.1 - Z (q.2 c))
       (X.botResampling n W L) :=
   (hZ.comp_measurePreserving (X.measurePreserving_old _ _)).sub
-    (hZ.comp_measurePreserving (X.measurePreserving_new (σ := (X.botInfo n W L).1) bot_le))
+    (hZ.comp_measurePreserving (X.measurePreserving_new (σ := (X.botInfo n W L).val) bot_le))
 
 /-- **Jensen's inequality** (first bound of the last display of the proof of Lemma
 `lem:fewtranslates`):
@@ -100,7 +100,7 @@ theorem sq_eLpNorm_two_labelMean_sub_le {b : ℝ} (hb : X.IsUpperBound b) (hM : 
         ∫⁻ p, ENNReal.ofReal ((X.F b K n (((j : ℝ) * L * W) • e₂ m) (p.2 ((i : ℕ), z)) -
           X.F b K n (((j : ℝ) * L * W) • e₂ m) p.1) ^ 2) ∂X.botResampling n W L := by
   have hZ := (averagedMin_regular X hb K hn.le W L).1
-  have hc := X.isBlockCoupling_blockResampling n W L (σ := (X.botInfo n W L).1) i z bot_le
+  have hc := X.isBlockCoupling_blockResampling n W L (σ := (X.botInfo n W L).val) i z bot_le
   have hJ := eLpNorm_sub_condExp_le Λ hn hW hdet o hz (hZ.integrable one_le_two)
     (p := 2) one_le_two
   have hm := aestronglyMeasurable_old_sub_new (n := n) (W := W) (L := L) hZ.aestronglyMeasurable
@@ -113,7 +113,7 @@ theorem sq_eLpNorm_two_labelMean_sub_le {b : ℝ} (hb : X.IsUpperBound b) (hM : 
         X.P[X.labelMean b K n W Λ o | Λ.otherSigma K o i z]) 2 X.P ^ 2
       ≤ eLpNorm (fun q : X.Ω × (BlockIdx m → X.Ω) => averagedMin X b K n W L q.1 -
           averagedMin X b K n W L (q.2 ((i : ℕ), z))) 2 (X.botResampling n W L) ^ 2 :=
-        pow_le_pow_left' hJ 2
+        pow_le_pow_left hJ 2
     _ = ∫⁻ q, ENNReal.ofReal (((colCount K : ℝ)⁻¹ * ∑ j ∈ Finset.range (colCount K),
           (X.F b K n (((j : ℝ) * L * W) • e₂ m) (q.2 ((i : ℕ), z)) -
             X.F b K n (((j : ℝ) * L * W) • e₂ m) q.1)) ^ 2) ∂X.botResampling n W L := by
@@ -140,7 +140,7 @@ theorem sq_eLpNorm_one_labelMean_sub_le (hm : 1 ≤ m) {b : ℝ} (hb : X.IsUpper
           by
   have hZ := (averagedMin_regular X hb K hn.le W L).1
   have hW0 : 0 < W := by linarith only [hW]
-  have hc := X.isBlockCoupling_blockResampling n W L (σ := (X.botInfo n W L).1) i z bot_le
+  have hc := X.isBlockCoupling_blockResampling n W L (σ := (X.botInfo n W L).val) i z bot_le
   have hJ := eLpNorm_sub_condExp_le Λ hn hW0 hdet o hz (hZ.integrable one_le_two)
     (p := 1) le_rfl
   have hme := aestronglyMeasurable_old_sub_new (n := n) (W := W) (L := L) hZ.aestronglyMeasurable
@@ -149,7 +149,7 @@ theorem sq_eLpNorm_one_labelMean_sub_le (hm : 1 ≤ m) {b : ℝ} (hb : X.IsUpper
         X.P[X.labelMean b K n W Λ o | Λ.otherSigma K o i z]) 1 X.P ^ 2
       ≤ eLpNorm (fun q : X.Ω × (BlockIdx m → X.Ω) => averagedMin X b K n W L q.1 -
           averagedMin X b K n W L (q.2 ((i : ℕ), z))) 1 (X.botResampling n W L) ^ 2 :=
-        pow_le_pow_left' hJ 2
+        pow_le_pow_left hJ 2
     _ = (∫⁻ q, ENNReal.ofReal |averagedMin X b K n W L (q.2 ((i : ℕ), z)) -
           averagedMin X b K n W L q.1| ∂X.botResampling n W L) ^ 2 := by
         rw [Poincare.eLpNorm_one_eq _ hme]
@@ -169,7 +169,7 @@ theorem sum_tsum_eLpNorm_two_le (hm : 1 ≤ m) {b : ℝ} (hb : X.IsUpperBound b)
         eLpNorm (X.labelMean b K n W Λ o -
           X.P[X.labelMean b K n W Λ o | Λ.otherSigma K o i z]) 2 X.P ^ 2 ≤ a := by
   refine le_trans (Finset.sum_le_sum fun i _ => tsum_le_tsum fun z =>
-    sq_eLpNorm_two_labelMean_sub_le hb hM Λ hn hW hdet o z.2) ?_
+    sq_eLpNorm_two_labelMean_sub_le hb hM Λ hn hW hdet o z.property) ?_
   refine sum_tsum_average_le hM _ fun j => ?_
   rw [tsum_lintegral_F_shift_bot X hm hb hn o j]
   exact hS
@@ -198,7 +198,7 @@ theorem sum_tsum_eLpNorm_one_le (hm : 1 ≤ m) {b : ℝ} (hb : X.IsUpperBound b)
               (p.2 ((i : ℕ), (z : Fin m → ℤ))) -
             X.F b K n (((j : ℝ) * L * W) • e₂ m) p.1) ^ 2) ∂X.botResampling n W L) * q := by
     intro i z
-    refine (sq_eLpNorm_one_labelMean_sub_le hm hb hM Λ hn hW hWn hdet o z.2).trans ?_
+    refine (sq_eLpNorm_one_labelMean_sub_le hm hb hM Λ hn hW hWn hdet o z.property).trans ?_
     refine mul_le_mul' le_rfl ?_
     rw [← Finset.mul_sum]
     exact mul_le_mul' le_rfl (mul_le_mul' le_rfl (hp i z))

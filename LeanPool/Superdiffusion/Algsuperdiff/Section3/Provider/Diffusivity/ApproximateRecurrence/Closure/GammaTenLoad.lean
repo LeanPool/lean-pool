@@ -129,7 +129,7 @@ variable {d : ℕ}
 /-! ## Elementary arithmetic -/
 
 theorem gaugeRatio_self (sigma : PositiveScalar) : gaugeRatio sigma sigma = 1 := by
-  rw [gaugeRatio, div_self (ne_of_gt sigma.2), max_self]
+  rw [gaugeRatio, div_self (ne_of_gt sigma.property), max_self]
 
 theorem pow_four_add_le (a b : ℝ) :
     (a + b) ^ (4 : ℕ) ≤ 8 * (a ^ (4 : ℕ) + b ^ (4 : ℕ)) := by
@@ -215,7 +215,7 @@ theorem exists_gammaTenLoadPathwiseConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   set m : ℤ := n + (h : ℤ) with hm
   set sigma : PositiveScalar := Annealed.sigmaBar M n with hsigma
   set sinv : ℝ := ((sigma : ℝ))⁻¹ with hsinv
-  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.2).le
+  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.property).le
   set wD : H10Function (openCubeSet Q) := closureDirichletAlong M n h K e omega with hwD
   set wN : H1MeanZeroFunction (openCubeSet Q) := closureNeumannAlong M n h K e' omega
     with hwN
@@ -373,7 +373,7 @@ theorem exists_gammaTenLoadConst (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   set m : ℤ := n + (h : ℤ) with hm
   set sigma : PositiveScalar := Annealed.sigmaBar M n with hsigma
   set sinv : ℝ := ((sigma : ℝ))⁻¹ with hsinv
-  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.2).le
+  have hsinv0 : (0 : ℝ) ≤ sinv := (inv_pos.2 sigma.property).le
   set mu : Measure (CutoffSample d) := (cutoffSampleLaw M).toMeasure with hmu
   set wDf : ShellSeq d → H10Function (openCubeSet Q) := closureDirichletAlong M n h K e
     with hwDf

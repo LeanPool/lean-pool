@@ -440,7 +440,7 @@ lemma addNullables_subset_generators {p : Finset g.NT} (hpg : p ⊆ g.generators
   unfold addNullables
   induction g.rules.toList.attach with
   | nil => simpa using hpg
-  | cons a _ ih => exact addIfNullable_subset_generators ih (Finset.mem_toList.1 a.2)
+  | cons a _ ih => exact addIfNullable_subset_generators ih (Finset.mem_toList.1 a.property)
 
 lemma subset_addNullables (p : Finset g.NT) : p ⊆ (addNullables p) := by
   unfold addNullables
@@ -448,7 +448,7 @@ lemma subset_addNullables (p : Finset g.NT) : p ⊆ (addNullables p) := by
   | nil => simp
   | cons a _ ih =>
     apply subset_trans ih
-    apply subset_addIfNullable a.1
+    apply subset_addIfNullable a.val
 
 lemma generators_limits_nullable {p : Finset g.NT}
     (hpg : p ⊆ g.generators) (hne : p ≠ addNullables p) :
@@ -505,7 +505,7 @@ lemma addNullables_mem_nullableNonTerminal (p : Finset g.NT) (hp : ∀ v ∈ p, 
     split <;> rename_i hd
     · simp only [Finset.mem_insert, forall_eq_or_imp]
       constructor
-      · apply ruleIsNullable_NullableNonTerminal _ _ (Finset.mem_toList.1 a.2) ih
+      · apply ruleIsNullable_NullableNonTerminal _ _ (Finset.mem_toList.1 a.property) ih
         simpa [addIfNullable] using hd
       · simpa [addIfNullable] using ih
     · simpa [addIfNullable] using ih

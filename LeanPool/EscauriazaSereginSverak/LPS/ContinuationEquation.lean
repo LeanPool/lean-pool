@@ -98,12 +98,12 @@ theorem lps_eqIntegrand_integrable {a b a₀ c : ℝ} {u : ParabolicPoint → Ve
   obtain ⟨hφs, hφc, -⟩ := hφ
   set ν : Measure (Vec3 × ℝ) := (volume : Measure Vec3).prod (volume.restrict (Ioo a b)) with hν
   have huν : ∀ i : Fin 3, MemLp (fun q : Vec3 × ℝ => u (parabolicHomeomorph.symm q) i) 2 ν :=
-    fun i => lps_memLp_slab_to_prod (memLp_pi_iff.1 hu i)
+    fun i => lps_memLp_slab_to_prod_of_memLp (memLp_pi_iff.1 hu i)
   have hDuν : ∀ i j : Fin 3,
       MemLp (fun q : Vec3 × ℝ => Du (parabolicHomeomorph.symm q) i j) 2 ν :=
-    fun i j => lps_memLp_slab_to_prod (memLp_pi_iff.1 (memLp_pi_iff.1 hDu i) j)
+    fun i j => lps_memLp_slab_to_prod_of_memLp (memLp_pi_iff.1 (memLp_pi_iff.1 hDu i) j)
   have hpν : MemLp (fun q : Vec3 × ℝ => p (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hp
+    lps_memLp_slab_to_prod_of_memLp hp
   have hφi (i : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (fun y : Vec3 × ℝ => φ y i) :=
     contDiff_pi.mp hφs i
   have hφic (i : Fin 3) : HasCompactSupport (fun y : Vec3 × ℝ => φ y i) :=

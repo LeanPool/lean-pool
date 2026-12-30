@@ -181,10 +181,10 @@ private theorem ratio_bddAbove (X : Setting.{u} 1) (t : ℝ) :
   obtain ⟨C, hC, hbound⟩ := qScale_admissible X
   refine ⟨C * t, ?_⟩
   rintro _ ⟨v, rfl⟩
-  have hpow : 1 ≤ (v : ℝ) ^ rhoExp := Real.one_le_rpow v.2.1 (by norm_num [rhoExp])
-  exact (div_le_self (qScale_nonneg X v.2.1) hpow).trans <|
-    (psiNorm_le_of_isOs (hbound v v.2.1).1 (hbound v v.2.1).2).trans
-      (mul_le_mul_of_nonneg_left v.2.2 hC.le)
+  have hpow : 1 ≤ (v : ℝ) ^ rhoExp := Real.one_le_rpow v.property.1 (by norm_num [rhoExp])
+  exact (div_le_self (qScale_nonneg X v.property.1) hpow).trans <|
+    (psiNorm_le_of_isOs (hbound v v.property.1).1 (hbound v v.property.1).2).trans
+      (mul_le_mul_of_nonneg_left v.property.2 hC.le)
 
 theorem qScale_le_envelope (X : Setting.{u} 1) {s : ℝ} (hs : 1 ≤ s) : qScale X s ≤ envelope X s :=
   by
@@ -203,7 +203,7 @@ theorem envelope_le_trialQ (X : Setting.{u} 1) {s L : ℝ} (hs : 1 ≤ s) (hsL :
   have hsup : (⨆ v : Icc (1 : ℝ) s, qScale X v / (v : ℝ) ^ rhoExp) ≤
       ⨆ v : Icc (1 : ℝ) L, qScale X v / (v : ℝ) ^ rhoExp := by
     refine ciSup_le fun v => ?_
-    exact le_ciSup (ratio_bddAbove X L) (⟨v, v.2.1, v.2.2.trans hsL⟩ : Icc (1 : ℝ) L)
+    exact le_ciSup (ratio_bddAbove X L) (⟨v, v.property.1, v.property.2.trans hsL⟩ : Icc (1 : ℝ) L)
   rw [trialQ, envelope, envelope, Real.div_rpow hs0.le hL0.le, ← mul_assoc,
     div_mul_cancel₀ _ (Real.rpow_pos_of_pos hL0 _).ne']
   exact mul_le_mul_of_nonneg_left (max_le_max le_rfl hsup) (Real.rpow_nonneg hs0.le _)
@@ -221,7 +221,7 @@ theorem isRecord_of_newMax (X : Setting.{u} 1) {n : ℝ} (hn : 1 ≤ n)
   have hp : 0 < n ^ rhoExp := Real.rpow_pos_of_pos hn0 _
   have hnonempty : Nonempty (Icc (1 : ℝ) n) := ⟨⟨n, hn, le_rfl⟩⟩
   have hratio (v : Icc (1 : ℝ) n) : qScale X v / (v : ℝ) ^ rhoExp ≤ qScale X n / n ^ rhoExp := by
-    have hv0 : 0 < (v : ℝ) := zero_lt_one.trans_le v.2.1
+    have hv0 : 0 < (v : ℝ) := zero_lt_one.trans_le v.property.1
     have hdiff : 0 ≤ (1 : ℝ) / 3 - rhoExp := by norm_num [rhoExp]
     have hc : 0 ≤ qScale X n / n ^ ((1 : ℝ) / 3) :=
       div_nonneg (qScale_nonneg X hn) (Real.rpow_nonneg hn0.le _)
@@ -230,7 +230,7 @@ theorem isRecord_of_newMax (X : Setting.{u} 1) {n : ℝ} (hn : 1 ≤ n)
         rw [Real.rpow_sub hv0, ← mul_div_assoc,
           div_mul_cancel₀ _ (Real.rpow_pos_of_pos hv0 _).ne']
       _ ≤ qScale X n / n ^ ((1 : ℝ) / 3) * n ^ ((1 : ℝ) / 3 - rhoExp) :=
-        mul_le_mul (hmax v v.2.1 v.2.2) (Real.rpow_le_rpow hv0.le v.2.2 hdiff)
+        mul_le_mul (hmax v v.property.1 v.property.2) (Real.rpow_le_rpow hv0.le v.property.2 hdiff)
           (Real.rpow_nonneg hv0.le _) hc
       _ = _ := by
         rw [Real.rpow_sub hn0, ← mul_div_assoc,
@@ -282,21 +282,21 @@ theorem tendsto_envelope_div (X : Setting.{u} 1) (hnorm : X.IsNormalized) {m M :
     have hsup : (⨆ v : Icc (1 : ℝ) t, qScale X v / (v : ℝ) ^ rhoExp) ≤
         D * t ^ ((3 : ℝ) / 4 - rhoExp) := by
       refine ciSup_le fun v => ?_
-      have hv : 0 < (v : ℝ) := zero_lt_one.trans_le v.2.1
+      have hv : 0 < (v : ℝ) := zero_lt_one.trans_le v.property.1
       calc
         _ ≤ (D * (v : ℝ) ^ ((3 : ℝ) / 4)) / (v : ℝ) ^ rhoExp := by
           apply div_le_div_of_nonneg_right _ (Real.rpow_nonneg hv.le _)
           calc
-            _ ≤ C * Real.sqrt ((v : ℝ) * Real.log (2 + v)) := hb v v.2.1
+            _ ≤ C * Real.sqrt ((v : ℝ) * Real.log (2 + v)) := hb v v.property.1
             _ ≤ C * (2 * (v : ℝ) ^ ((3 : ℝ) / 4)) :=
-              mul_le_mul_of_nonneg_left (sqrt_mul_log_le_rpow v.2.1) hC.le
+              mul_le_mul_of_nonneg_left (sqrt_mul_log_le_rpow v.property.1) hC.le
             _ ≤ _ := by
               rw [← mul_assoc, mul_comm C 2]
               exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hv.le _)
         _ = D * (v : ℝ) ^ ((3 : ℝ) / 4 - rhoExp) := by
           rw [Real.rpow_sub hv, mul_div_assoc]
         _ ≤ _ := mul_le_mul_of_nonneg_left
-          (Real.rpow_le_rpow hv.le v.2.2 (by norm_num [rhoExp])) hD0
+          (Real.rpow_le_rpow hv.le v.property.2 (by norm_num [rhoExp])) hD0
     rw [envelope]
     calc
       _ ≤ t ^ rhoExp * (D * t ^ ((3 : ℝ) / 4 - rhoExp)) :=

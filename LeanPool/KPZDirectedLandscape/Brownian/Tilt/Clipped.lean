@@ -45,7 +45,7 @@ private theorem clipped_increment {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : Mono
   let shift (t : ℝ) : ℝ :=
     mLeft * min (R : ℝ) (max 0 (-t)) + mRight * min (R : ℝ) (max 0 t)
   have hextLeft (t : ℝ) (ht : t ≤ -(R : ℝ)) : shift t = mLeft * R := by
-    have ht₀ : t ≤ 0 := ht.trans (neg_nonpos.mpr R.property)
+    have ht₀ : t ≤ 0 := ht.trans (neg_nonpos.mpr R.val_nonneg)
     have hRt : (R : ℝ) ≤ -t := le_neg_of_le_neg ht
     simp [shift, max_eq_right (neg_nonneg.mpr ht₀), min_eq_left hRt, max_eq_left ht₀]
   have hintLeft (t : ℝ) (h₁ : -(R : ℝ) ≤ t) (h₂ : t ≤ 0) : shift t = mLeft * (-t) := by
@@ -55,7 +55,7 @@ private theorem clipped_increment {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : Mono
     simp [shift, max_eq_left (neg_nonpos.mpr h₁), max_eq_right h₁,
       min_eq_right h₂]
   have hextRight (t : ℝ) (ht : (R : ℝ) ≤ t) : shift t = mRight * R := by
-    have ht₀ := R.property.trans ht
+    have ht₀ := R.val_nonneg.trans ht
     simp [shift, max_eq_left (neg_nonpos.mpr ht₀), max_eq_right ht₀,
       min_eq_left ht]
   change f (p i.succ) + shift (p i.succ) - (f (p i.castSucc) + shift (p i.castSucc)) =
@@ -182,8 +182,8 @@ theorem map_addClippedDrifts_eq_withDensity {W : PathLaw} (hW : isTwoSidedWiener
   obtain ⟨z, hz⟩ := hindex _ (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
   obtain ⟨r, hr⟩ := hindex _ (Finset.mem_insert_of_mem
     (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)))
-  have hlz : l ≤ z := p.le_iff_le.mp (by rw [hl, hz]; exact neg_nonpos.mpr R.property)
-  have hzr : z ≤ r := p.le_iff_le.mp (by rw [hz, hr]; exact R.property)
+  have hlz : l ≤ z := p.le_iff_le.mp (by rw [hl, hz]; exact neg_nonpos.mpr R.val_nonneg)
+  have hzr : z ≤ r := p.le_iff_le.mp (by rw [hz, hr]; exact R.val_nonneg)
   have ha (i : Fin k) : ∃ j, p j = a i :=
     hindex _ (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
       (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩))))

@@ -176,7 +176,7 @@ structure CellStep (s : CellStage H) where
   x : s.X ⟶ X'
   /-- The third map of the triangle. -/
   δ : X' ⟶ (∐ fun t : s.Killed H g => g t.1)⟦(1 : ℤ)⟧
-  distinguished : Triangle.mk (Sigma.desc fun t : s.Killed H g => t.2.1) x δ ∈ distTriang T
+  distinguished : Triangle.mk (Sigma.desc fun t : s.Killed H g => t.2.val) x δ ∈ distTriang T
   /-- The lift of `u`. -/
   u' : H.obj (op X')
   hu' : H.map x.op u' = s.u
@@ -185,12 +185,13 @@ variable {H g}
 
 lemma CellStep.nonempty (hH : H.IsHomological)
     (hHc : SendsCoproductsToProducts H) (s : CellStage H) : Nonempty (CellStep H g s) := by
-  obtain ⟨X', x, δ, hT⟩ := distinguished_cocone_triangle (Sigma.desc fun t : s.Killed H g => t.2.1)
-  have h0 : H.map (Sigma.desc fun t : s.Killed H g => t.2.1).op s.u = 0 :=
+  obtain ⟨X', x, δ, hT⟩ :=
+      distinguished_cocone_triangle (Sigma.desc fun t : s.Killed H g => t.2.val)
+  have h0 : H.map (Sigma.desc fun t : s.Killed H g => t.2.val).op s.u = 0 :=
     (hHc _ _).1 (funext fun t => by
       dsimp only
       rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, Sigma.ι_comp_desc,
-        t.2.2]
+        t.2.property]
       exact (map_zero _).symm)
   obtain ⟨u', hu'⟩ := exists_op_preimage hH _ hT s.u h0
   exact ⟨⟨X', x, δ, hT, u', hu'⟩⟩
@@ -232,7 +233,7 @@ theorem CellularTower.nonempty (hH : H.IsHomological)
   obtain ⟨w, hw⟩ := tel.exists_lift hH hHc (fun n => (stage n).u)
     (fun n => (step (stage n)).hu')
   refine ⟨⟨X, x, tel, w, fun k => ⟨?_, ?_⟩, ⟨S₀, fun t => t.1, ⟨Iso.refl _⟩⟩,
-    fun n => ⟨(stage n).Killed H g, fun t => t.1, Sigma.desc fun t => t.2.1,
+    fun n => ⟨(stage n).Killed H g, fun t => t.1, Sigma.desc fun t => t.2.val,
       (step (stage n)).δ, (step (stage n)).distinguished⟩⟩⟩
   · -- injectivity
     have key : ∀ a : g k ⟶ tel.obj, H.map a.op w = 0 → a = 0 := by

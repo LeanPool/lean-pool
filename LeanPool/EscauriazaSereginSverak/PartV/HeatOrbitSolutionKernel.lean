@@ -146,7 +146,8 @@ theorem heatKernel_memLp_two {t : ℝ} (ht : 0 < t) :
       ∀ j : Fin 3, MemLp (fun y : Vec3 => heatKernelSpaceDerivative y t j) 2 volume := by
   obtain ⟨B, hB, hbound⟩ := heatKernel_eLpNorm_two_uniform ht
   obtain ⟨hK, hD⟩ := hbound t le_rfl
-  exact ⟨hK.trans_lt hB, fun j => (hD j).trans_lt hB⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hK.trans_lt hB),
+    fun j => (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr ((hD j).trans_lt hB)⟩
 
 /-- The Cauchy–Schwarz inequality for a convolution integral at one point. -/
 theorem lintegral_enorm_mul_sub_le {k f : Vec3 → ℝ} (hk : AEStronglyMeasurable k volume)

@@ -150,7 +150,7 @@ theorem layerRoundingBound_le_exp (d H l n : ℕ) {p : ℝ} (hp : 0 ≤ p)
     calc
       _ ≤ (Real.exp (t ^ a)) ^ (d * d + 1) :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) hK _
-      _ = Real.exp (((d * d + 1 : ℕ) : ℝ) * t ^ a) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (((d * d + 1 : ℕ) : ℝ) * t ^ a) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp (t ^ 2 * t ^ a) :=
         Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hdim (by positivity))
       _ = _ := by rw [← pow_add]; congr 2; omega
@@ -563,7 +563,7 @@ theorem product_grid_allowance_le_exp {κ : Type*} [Fintype κ] (m : κ → ℕ)
     _ ≤ ∏ _i : κ, Real.exp p := Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _)
       (fun i _ => hm i)
     _ = Real.exp ((Fintype.card κ : ℝ) * p) := by
-      rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
+      rw [Finset.prod_const, Finset.card_univ, ← Real.exp_natCast_mul]
     _ ≤ Real.exp (p ^ 2) := Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_right hκ hp])
     _ ≤ _ := Real.exp_le_exp.mpr (by nlinarith)
 
@@ -629,7 +629,7 @@ theorem matrixDenominator_allowance_le_exp {ι κ : Type*} [Fintype ι] [Fintype
     apply (Nat.cast_le.mpr (matrixDenominator_le A hA)).trans
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg H) hH _).trans
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     rw [Nat.cast_mul]
     calc

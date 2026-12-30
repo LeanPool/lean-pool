@@ -156,11 +156,11 @@ theorem equivariantSupportTripleKZeroPullback_smul (f : C(Y, X))
       P.comp (μX (finiteRepresentationClass ρ)) =
         (μY (finiteRepresentationClass ρ)).comp P := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen ρ
   have h : P.comp (μX.flip a) = μY.flip (P a) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     exact DFunLike.congr_fun (hρ ρ) a
   exact DFunLike.congr_fun h r
@@ -208,11 +208,11 @@ theorem equivariantSupportTripleKZeroRestrict_smul (φ : H →ₜ* G)
       R.comp (μG (finiteRepresentationClass ρ)) =
         (μH (c (finiteRepresentationClass ρ))).comp R := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen ρ
   have h : R.comp (μG.flip a) = (μH.flip (R a)).comp c := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     exact DFunLike.congr_fun (hρ ρ) a
   exact DFunLike.congr_fun h r
@@ -283,7 +283,7 @@ theorem equivariantSupportTripleKZeroForget_smul
       F.comp (μ (finiteRepresentationClass ρ)) =
         (ρ.dimension : ℤ) • F := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen ρ
   let D : RepresentationGrothendieckGroup G →+ SupportTripleKZero X := {
     toFun r := representationDimension G r • F a
@@ -291,7 +291,7 @@ theorem equivariantSupportTripleKZeroForget_smul
     map_add' r s := by simp only [map_add, add_zsmul] }
   have h : F.comp (μ.flip a) = D := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     change F (μ (finiteRepresentationClass ρ) a) =
       representationDimension G (finiteRepresentationClass ρ) • F a

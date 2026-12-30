@@ -126,9 +126,9 @@ theorem exists_compat (hS : Fintype.card S = 2 * m) {σ : Equiv.Perm S} (hσ : I
     · have h' : (r i : S) = r j := h
       rw [r.injective (Subtype.ext h')]
     · have h' : (r i : S) = σ (r j) := h
-      exact absurd (h' ▸ (r i).2) (fun hh => (hmem _).mp hh (r j).2)
+      exact absurd (h' ▸ (r i).property) (fun hh => (hmem _).mp hh (r j).property)
     · have h' : σ (r i) = (r j : S) := h
-      exact absurd (h' ▸ (r j).2) (fun hh => (hmem _).mp hh (r i).2)
+      exact absurd (h' ▸ (r j).property) (fun hh => (hmem _).mp hh (r i).property)
     · have h' : σ (r i) = σ (r j) := h
       rw [r.injective (Subtype.ext (σ.injective h'))]
   have hbij : Function.Bijective f := (Fintype.bijective_iff_injective_and_card f).mpr
@@ -154,14 +154,14 @@ theorem card_fiber_eq_cent {σ : Equiv.Perm S} {e0 : Fin m × Bool ≃ S}
     rw [Equiv.apply_symm_apply] at this
     rw [← this, Equiv.symm_apply_apply]
   refine Nat.card_congr
-    { toFun := fun e => ⟨e.1.trans e0.symm, fun t => ?_⟩
-      invFun := fun τ => ⟨τ.1.trans e0, eq_of_compat fun t => ?_⟩
+    { toFun := fun e => ⟨e.val.trans e0.symm, fun t => ?_⟩
+      invFun := fun τ => ⟨τ.val.trans e0, eq_of_compat fun t => ?_⟩
       left_inv := fun e => Subtype.ext (Equiv.ext fun t => by simp)
       right_inv := fun τ => Subtype.ext (Equiv.ext fun t => by simp) }
   · simp only [Equiv.trans_apply]
-    rw [compat_of_eq e.2, key]
+    rw [compat_of_eq e.property, key]
   · simp only [Equiv.trans_apply]
-    rw [τ.2, compat_of_eq he0]
+    rw [τ.property, compat_of_eq he0]
 
 theorem factorial_two_mul_eq (m : ℕ) :
     (2 * m).factorial = (2 * m - 1).doubleFactorial * (2 ^ m * m.factorial) := by
@@ -225,10 +225,10 @@ theorem card_fiber_lab {T : Type*} [Fintype T] (lab : S → Γ) (F : T → Γ) :
     have he0 : ∀ t, lab (e0 t) = F t := Equiv.ofFiberEquiv_map _
     have he0' : ∀ x, F (e0.symm x) = lab x := fun x => by rw [← he0, Equiv.apply_symm_apply]
     have eq : {e : T ≃ S // ∀ t, lab (e t) = F t} ≃ {τ : Equiv.Perm T // F ∘ τ = F} :=
-      { toFun := fun e => ⟨e.1.trans e0.symm, funext fun t => by
-          simp only [Function.comp, Equiv.trans_apply, he0', e.2 t]⟩
-        invFun := fun τ => ⟨τ.1.trans e0, fun t => by
-          simp only [Equiv.trans_apply, he0]; exact congrFun τ.2 t⟩
+      { toFun := fun e => ⟨e.val.trans e0.symm, funext fun t => by
+          simp only [Function.comp, Equiv.trans_apply, he0', e.property t]⟩
+        invFun := fun τ => ⟨τ.val.trans e0, fun t => by
+          simp only [Equiv.trans_apply, he0]; exact congrFun τ.property t⟩
         left_inv := fun e => Subtype.ext (Equiv.ext fun t => by simp)
         right_inv := fun τ => Subtype.ext (Equiv.ext fun t => by simp) }
     rw [Nat.card_congr eq, Nat.card_eq_fintype_card, DomMulAct.stabilizer_card]

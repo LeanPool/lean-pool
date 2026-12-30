@@ -233,8 +233,8 @@ theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp 
   -- a generic tilt direction
   obtain ⟨v, hv1, hv2⟩ := exists_generic_dir (ι := ZMod k)
     (κ := {q : ZMod k × ZMod k // q.1 ≠ q.2}) (fun i => p (i + 1) - p i)
-    (fun i => hp.edge_ne_zero i) (fun q => p q.1.1 - p q.1.2)
-    (fun q => sub_ne_zero.mpr (hp.injective.ne q.2))
+    (fun i => hp.edge_ne_zero i) (fun q => p q.val.1 - p q.val.2)
+    (fun q => sub_ne_zero.mpr (hp.injective.ne q.property))
   have hsm : ∀ j, cross2 (p j - p (j - 1)) v ≠ 0 := fun j => by
     simpa using hv1 (j - 1)
   set m : ℝ² := rot90 v with hm

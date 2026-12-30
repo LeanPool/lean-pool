@@ -544,7 +544,7 @@ theorem mul_setLIntegral_bigBallSet_le (g w : V → ℝ≥0∞) (t : ℝ≥0∞)
     _ = ∑' b : u, t * ∫⁻ x in closedBall (b : V) (4 * r b), w x := ENNReal.tsum_mul_left.symm
     _ ≤ ∑' b : u, 5 ^ finrank ℝ V * ∫⁻ x in ball (b : V) (r b), g x * maximal w x :=
         tsum_le_tsum fun b =>
-          mul_setLIntegral_closedBall_le (hr0 b (hus b.2)) w (hrI b (hus b.2)).le
+          mul_setLIntegral_closedBall_le (hr0 b (hus b.property)) w (hrI b (hus b.property)).le
     _ = 5 ^ finrank ℝ V * ∫⁻ x in ⋃ b : u, ball (b : V) (r b), g x * maximal w x := by
         rw [hball, ENNReal.tsum_mul_left]
     _ ≤ 5 ^ finrank ℝ V * ∫⁻ x, g x * maximal w x :=

@@ -93,7 +93,7 @@ noncomputable def ofRepresentative (u : SobolevSpaceOn n k p Ω) : W^{k,p}(Ω) :
         ⟨Classical.choose w, (Classical.choose_spec w).1, by
           simpa using (Classical.choose_spec w).2⟩
   let U : WkpAmbientOn n k p Ω :=
-    WithLp.toLp p (fun a ↦ (choice a).property.1.toLp (choice a).1)
+    WithLp.toLp p (fun a ↦ (choice a).property.1.toLp (choice a).val)
   ⟨U, by
     intro a
     refine ⟨memLp_locallyIntegrableOn_domain (MeasureTheory.Lp.memLp _) Fact.out,
@@ -104,11 +104,11 @@ noncomputable def ofRepresentative (u : SobolevSpaceOn n k p Ω) : W^{k,p}(Ω) :
       simpa [U, choice, μΩ] using
         (u.memLp.coeFn_toLp :
           (u.memLp.toLp u.toFun : ℝ^n → ℝ) =ᵐ[μΩ] u.toFun)
-    have hUae : (U a : ℝ^n → ℝ) =ᵐ[μΩ] (choice a).1 := by
+    have hUae : (U a : ℝ^n → ℝ) =ᵐ[μΩ] (choice a).val := by
       simpa [U] using
         ((choice a).property.1.coeFn_toLp :
-          ((choice a).property.1.toLp (choice a).1 : ℝ^n → ℝ) =ᵐ[μΩ] (choice a).1)
-    have hweak : HasWeakDerivativeOn (n := n) Ω a.toList u.toFun (choice a).1 :=
+          ((choice a).property.1.toLp (choice a).val : ℝ^n → ℝ) =ᵐ[μΩ] (choice a).val)
+    have hweak : HasWeakDerivativeOn (n := n) Ω a.toList u.toFun (choice a).val :=
       (choice a).property.2
     have hbase :
         (∫ x, (U (baseIndex n k)) x *
@@ -120,7 +120,7 @@ noncomputable def ofRepresentative (u : SobolevSpaceOn n k p Ω) : W^{k,p}(Ω) :
       simp [hx]
     have hderiv :
         (∫ x, (U a) x * φ.toFun x ∂μΩ) =
-          ∫ x, (choice a).1 x * φ.toFun x ∂μΩ := by
+          ∫ x, (choice a).val x * φ.toFun x ∂μΩ := by
       refine MeasureTheory.integral_congr_ae ?_
       filter_upwards [hUae] with x hx
       simp [hx]
@@ -130,7 +130,7 @@ noncomputable def ofRepresentative (u : SobolevSpaceOn n k p Ω) : W^{k,p}(Ω) :
           ∫ x, u.toFun x *
             iteratedPartialDeriv (n := n) a.toList φ.toFun x ∂μΩ := hbase
       _ = (-1) ^ a.toList.length *
-          (∫ x, (choice a).1 x * φ.toFun x ∂μΩ) := by
+          (∫ x, (choice a).val x * φ.toFun x ∂μΩ) := by
         simpa only [μΩ] using hweak φ hφ
       _ = (-1) ^ a.toList.length *
           (∫ x, (U a) x * φ.toFun x ∂μΩ) := by rw [hderiv]⟩

@@ -195,7 +195,7 @@ theorem regR12Kernel_memLp : MemLp regR12Kernel 2 volume := by
       _ = 3 := by simp
   have hkMeas : AEStronglyMeasurable regR12Kernel volume :=
     regR12Kernel_continuous.aestronglyMeasurable
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hkMeas]
   have hkernel : Integrable (fun ξ : L2Vec3 =>
       (1 + ‖ξ‖ ^ 2) ^ (-4 / 2 : ℝ)) volume :=
@@ -255,10 +255,12 @@ theorem regR12_weighted_integrable {E : Type*} [NormedAddCommGroup E] [NormedSpa
     (hMC : ∀ ξ, ‖M ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2))
     (G : L2Vec3 → E) (hG : MemLp G 2 volume) :
     Integrable (fun ξ => M ξ • (((1 + ‖ξ‖ ^ 2) ^ (-2 : ℝ) : ℝ) : ℂ) • G ξ) := by
-  rw [← memLp_one_iff_integrable]
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   refine lt_of_le_of_lt (regR12_weighted_eLpNorm_one_le M hM C hC hMC G
     hG.aestronglyMeasurable) ?_
-  exact ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top regR12Kernel_memLp) hG
+  exact ENNReal.mul_lt_top
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top regR12Kernel_memLp.eLpNorm_lt_top)
+    hG.eLpNorm_lt_top
 
 end Weight
 
@@ -293,8 +295,8 @@ theorem regR12WeightedField_norm_le (G : Lp E 2 (volume : Measure L2Vec3)) (x : 
     (Lp.aestronglyMeasurable G)
   have hfin : ENNReal.ofReal C * eLpNorm regR12Kernel 2 volume *
       eLpNorm (G : L2Vec3 → E) 2 volume ≠ ⊤ :=
-    (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top regR12Kernel_memLp)
-      (Lp.memLp G)).ne
+    (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+        regR12Kernel_memLp.eLpNorm_lt_top) (Lp.memLp G).eLpNorm_lt_top).ne
   refine (ENNReal.toReal_mono hfin hb).trans_eq ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal hC, Lp.norm_def]
 

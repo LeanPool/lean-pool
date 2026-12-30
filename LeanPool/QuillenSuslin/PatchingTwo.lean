@@ -120,12 +120,12 @@ theorem nonempty_linearEquiv_fibre_of_normalized [Module.FinitePresentation A[X]
     (((endPolyEquiv (fibre A M) Bb ψb).trans ub).restrictScalars A[X])
     (((endPolyEquiv (fibre A M) Bab ψab).trans ua').restrictScalars A[X]) ?_ ?_
   · refine LinearMap.ext fun x => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.restrictScalars_apply, LinearEquiv.trans_apply, endPolyEquiv_apply]
     rw [← baseChangeEquiv_transP, transP_endPoly]
     rfl
   · refine LinearMap.ext fun x => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.restrictScalars_apply, LinearEquiv.trans_apply, endPolyEquiv_apply]
     rw [← baseChangeEquiv_transP, transP_endPoly]
     change ub' _ = ua' (endPoly (fibre A M) Bab

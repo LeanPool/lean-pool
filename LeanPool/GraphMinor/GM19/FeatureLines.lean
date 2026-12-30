@@ -302,7 +302,7 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
   obtain ⟨V, E, hNV, hg, hV, hUU, h𝓔E, hcard, hnon, hcov⟩ := hB hNf h𝓔f hline hdisj hbdN hNs
   have hbE : bd S ⊆ ⋃₀ E := hUU ▸ subset_union_left
   obtain ⟨V', E', 𝓕, hd, hVV, hEE⟩ := exists_dissection_graph hS hg hV hbE
-  have hedge : ∀ e : E, ∃ a : 𝕀 → S, IsArcMap a ∧ range a = e.1 ∧ e.1 ∩ V = {a 0, a 1} := by
+  have hedge : ∀ e : E, ∃ a : 𝕀 → S, IsArcMap a ∧ range a = e.val ∧ e.val ∩ V = {a 0, a 1} := by
     rintro ⟨e, he⟩
     obtain ⟨u, v, -, hl, hi⟩ := hg.edge e he
     obtain ⟨a, ha, h1, h2, h3⟩ := hl.exists_arc
@@ -311,21 +311,21 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
   have : Finite E := hg.fine.to_subtype
   let eqv : Fin (Nat.card E) ≃ E := (Finite.equivFin E).symm
   let b : Fin (Nat.card E) → 𝕀 → S := fun i ↦ a (eqv i)
-  let inner : Fin (Nat.card E) → Prop := fun i ↦ (eqv i).1 ∈ 𝓔
+  let inner : Fin (Nat.card E) → Prop := fun i ↦ (eqv i).val ∈ 𝓔
   have hb : ∀ i, IsArcMap (b i) := fun i ↦ ha _
-  have hr : ∀ i, range (b i) = (eqv i).1 := fun i ↦ har _
-  have hi : ∀ i, (eqv i).1 ∩ V = {b i 0, b i 1} := fun i ↦ hai _
-  have hsurj : ∀ e ∈ E, ∃ i, (eqv i).1 = e := fun e he ↦ ⟨eqv.symm ⟨e, he⟩, by rw
+  have hr : ∀ i, range (b i) = (eqv i).val := fun i ↦ har _
+  have hi : ∀ i, (eqv i).val ∩ V = {b i 0, b i 1} := fun i ↦ hai _
+  have hsurj : ∀ e ∈ E, ∃ i, (eqv i).val = e := fun e he ↦ ⟨eqv.symm ⟨e, he⟩, by rw
     [Equiv.apply_symm_apply]⟩
   have hendm : ∀ i (t : 𝕀), b i t ∈ V → t = 0 ∨ t = 1 := fun i t ht ↦ by
-    have h1 : b i t ∈ (eqv i).1 ∩ V := ⟨hr i ▸ mem_range_self t, ht⟩
+    have h1 : b i t ∈ (eqv i).val ∩ V := ⟨hr i ▸ mem_range_self t, ht⟩
     rw [hi] at h1
     rcases h1 with h1 | h1
     · exact .inl ((hb i).2 h1)
     · exact .inr ((hb i).2 h1)
-  have hmemV : ∀ (e : Set S) i, (eqv i).1 = e → ∀ x ∈ e, x ∈ V → b i 0 = x ∨ b i 1 = x := by
+  have hmemV : ∀ (e : Set S) i, (eqv i).val = e → ∀ x ∈ e, x ∈ V → b i 0 = x ∨ b i 1 = x := by
     rintro e i rfl x hx hxV
-    have h1 : x ∈ (eqv i).1 ∩ V := ⟨hx, hxV⟩
+    have h1 : x ∈ (eqv i).val ∩ V := ⟨hx, hxV⟩
     rw [hi] at h1
     rcases h1 with h1 | h1
     · exact .inl h1.symm
@@ -339,8 +339,8 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
       · subst hij
         exact .inl ⟨rfl, congrArg Subtype.val ((hb i).2 he)⟩
       · right
-        have hne : (eqv i).1 ≠ (eqv j).1 := fun h ↦ hij (eqv.injective (Subtype.ext h))
-        have hx : b i ⟨u, hu⟩ ∈ V := hg.disj _ (eqv i).2 _ (eqv j).2 hne
+        have hne : (eqv i).val ≠ (eqv j).val := fun h ↦ hij (eqv.injective (Subtype.ext h))
+        have hx : b i ⟨u, hu⟩ ∈ V := hg.disj _ (eqv i).property _ (eqv j).property hne
           ⟨hr i ▸ mem_range_self _, by rw [he]; exact hr j ▸ mem_range_self _⟩
         have hx' : b j ⟨v, hv⟩ ∈ V := he ▸ hx
         refine ⟨?_, ?_⟩
@@ -359,7 +359,7 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
       · exact hu.2.ne (congrArg Subtype.val h)
     · intro i hin u hu
       rw [extI_of_mem _ hu]
-      exact hnon _ (eqv i).2 hin (hr i ▸ mem_range_self _)
+      exact hnon _ (eqv i).property hin (hr i ▸ mem_range_self _)
     · intro x hx
       obtain ⟨e, he, hxe⟩ := hbE hx
       obtain ⟨i, rfl⟩ := hsurj e he
@@ -367,11 +367,11 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
   have hbound : Nat.card E ≤ B + Φ.V.ncard + K.V.ncard + 3 * K.E.ncard := by
     exact feature_line_family_cardinality_bound (S := S) Φ B K hEf L₁ L₂ m E hcard
   refine ⟨_, b, inner, hbound, hfam, ⟨V', E', 𝓕, hd, fun i ↦ ?_, fun i ↦ ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
-  · have h0 : b i 0 ∈ (eqv i).1 ∩ V := hi i ▸ .inl rfl
-    have h1 : b i 1 ∈ (eqv i).1 ∩ V := hi i ▸ .inr rfl
+  · have h0 : b i 0 ∈ (eqv i).val ∩ V := hi i ▸ .inl rfl
+    have h1 : b i 1 ∈ (eqv i).val ∩ V := hi i ▸ .inr rfl
     exact ⟨hVV h0.2, hVV h1.2⟩
   · rw [hr]
-    exact (subset_sUnion_of_mem (eqv i).2).trans hEE
+    exact (subset_sUnion_of_mem (eqv i).property).trans hEE
   · apply Subset.antisymm
     · intro x hx
       rw [K.U_eq] at hx
@@ -384,7 +384,7 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
       obtain ⟨L, hL, hxL⟩ := hin
       obtain ⟨i, hie⟩ := hsurj L (h𝓔E hL)
       refine mem_biUnion (show i ∈ {i | inner i} from ?_) (by rw [hr, hie]; exact hxL)
-      change (eqv i).1 ∈ 𝓔
+      change (eqv i).val ∈ 𝓔
       rw [hie]
       exact hL
     · refine iUnion₂_subset fun i hin ↦ ?_
@@ -397,7 +397,7 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
     obtain ⟨L, hL, hxL⟩ := hvin
     obtain ⟨i, hie⟩ := hsurj L (h𝓔E hL)
     refine ⟨i, ?_, hmemV L i hie v hxL (hNV (.inl (.inr hv)))⟩
-    change (eqv i).1 ∈ 𝓔
+    change (eqv i).val ∈ 𝓔
     rw [hie]
     exact hL
   · intro v hv
@@ -433,10 +433,10 @@ theorem exists_feature_lines (hS : IsSurface S) [ConnectedSpace S] (Φ : Frame S
       rintro _ ⟨u, hu, rfl⟩
       refine ⟨?_, hu.2⟩
       rw [extI_of_mem _ hu.1]
-      exact hnon _ (eqv i).2 hin (hr i ▸ mem_range_self _)
+      exact hnon _ (eqv i).property hin (hr i ▸ mem_range_self _)
     have hx₀ : extI (b i) (1 / 2) ∈ extI (b i) '' J := ⟨1 / 2, ⟨h12, hoffE _ (by norm_num)⟩, rfl⟩
     refine ⟨_, Surface.mem_arcComponentsIn_of_mem (hsub hx₀), ?_⟩
     rintro _ ⟨⟨t, rfl⟩, hx⟩
-    exact hpc.subset_pathComponentIn hx₀ hsub ⟨t, ⟨t.2, by rwa [extI_coe]⟩, extI_coe _ _⟩
+    exact hpc.subset_pathComponentIn hx₀ hsub ⟨t, ⟨t.property, by rwa [extI_coe]⟩, extI_coe _ _⟩
 
 end GraphMinor.GM19

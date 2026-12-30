@@ -98,7 +98,7 @@ theorem associatedSphereTensorVerticalOperator_mem_ker {m t : ℝ}
     obtain ⟨v, hv⟩ := (tensorSectionEquiv (E (projection p)) A.smoothSections).surjective
       (restrict p w)
     rw [← hv]
-    simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
     rw [← LinearMap.lTensor_comp_apply, hzero, LinearMap.lTensor_zero, LinearMap.zero_apply,
       map_zero]

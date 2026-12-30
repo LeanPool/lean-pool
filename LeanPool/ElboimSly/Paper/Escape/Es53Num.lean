@@ -183,12 +183,10 @@ theorem es53_num (k : ℕ) (hk : 3 ≤ k) (nD : ℕ) (CB CB' CC CD cD : ℝ) (hC
   have hN₀ge : N₀ ≤ M' := le_trans (le_max_right _ _) (le_max_left _ _)
   have hnN₀ : N₀ ≤ n := hN₀ge.trans hnM
   have hm1ge : M ≤ m₁ := hMge.trans hm1M'
-  have hn2 : 2 ≤ n := by
-    have : 400 ≤ N₀ := le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))
-    omega
   have hn400 : 400 ≤ n := by
     have : 400 ≤ N₀ := le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))
     omega
+  have hn2 : 2 ≤ n := by omega
   have hn53 : n53 (k + 2) ≤ n := by
     have : n53 (k + 2) ≤ N₀ := le_trans (le_max_left _ _) (le_trans (le_max_left _ _)
       (le_trans (le_max_left _ _) (le_refl _)))

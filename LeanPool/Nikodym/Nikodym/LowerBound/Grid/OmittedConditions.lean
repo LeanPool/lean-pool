@@ -55,8 +55,8 @@ omit [Fintype F] in
 /-- Blueprint G04: the `K`-linear map `V_I(T) → ∏_{x ∉ B₀} Q_{I, ι x}(r)` sending the class of a
 polynomial of total degree at most `T` to its jets at the grid points outside `B₀`. -/
 noncomputable def omittedJetsLinearMap :
-    restrictionSpace I T →ₗ[K] ∀ x : {x : Fin d → F // x ∉ B₀}, JetSpace I (liftPt x.1) r :=
-  (LinearMap.pi fun x : {x : Fin d → F // x ∉ B₀} ↦ LinearMap.proj x.1) ∘ₗ
+    restrictionSpace I T →ₗ[K] ∀ x : {x : Fin d → F // x ∉ B₀}, JetSpace I (liftPt x.val) r :=
+  (LinearMap.pi fun x : {x : Fin d → F // x ∉ B₀} ↦ LinearMap.proj x.val) ∘ₗ
     gridJetsLinearMap I r ∘ₗ (restrictionSpace I T).subtype
 
 omit [Fintype F] in
@@ -64,7 +64,7 @@ omit [Fintype F] in
 @[simp]
 theorem omittedJetsLinearMap_apply (v : restrictionSpace I T) (x : {x : Fin d → F // x ∉ B₀}) :
     omittedJetsLinearMap I r B₀ T v x =
-      gridJetsLinearMap I r (v : MvPolynomial (Fin d) K ⧸ I) x.1 :=
+      gridJetsLinearMap I r (v : MvPolynomial (Fin d) K ⧸ I) x.val :=
   rfl
 
 variable [DecidableEq (Fin d → F)]
@@ -72,7 +72,7 @@ variable [DecidableEq (Fin d → F)]
 /-- Blueprint G04: the dimension of the product of the jet spaces at the grid points outside `B₀`
 is the sum of the corresponding jet dimensions. -/
 theorem finrank_pi_jetSpace_compl :
-    Module.finrank K (∀ x : {x : Fin d → F // x ∉ B₀}, JetSpace I (liftPt x.1) r) =
+    Module.finrank K (∀ x : {x : Fin d → F // x ∉ B₀}, JetSpace I (liftPt x.val) r) =
       ∑ x ∈ B₀ᶜ, jetDim I (liftPt x) r := by
   rw [Module.finrank_pi_fintype K]
   exact (Finset.sum_subtype B₀ᶜ (fun x ↦ Finset.mem_compl) fun x ↦ jetDim I (liftPt x) r).symm
@@ -120,7 +120,7 @@ theorem exists_omitted_conditions
   obtain ⟨v, hv, hv0⟩ :=
     Submodule.exists_mem_ne_zero_of_ne_bot (ker_omittedJetsLinearMap_ne_bot I r B₀ T hlt)
   have hv0' : (v : MvPolynomial (Fin d) K ⧸ I) ≠ 0 := fun h ↦ hv0 (Subtype.ext h)
-  obtain ⟨g, hg, hgI, hgv⟩ := exists_notMem_of_ne_zero v.2 hv0'
+  obtain ⟨g, hg, hgI, hgv⟩ := exists_notMem_of_ne_zero v.property hv0'
   refine ⟨g, hg, hgI, fun x hx ↦ ?_⟩
   rw [LinearMap.mem_ker] at hv
   have := congr_fun hv ⟨x, hx⟩

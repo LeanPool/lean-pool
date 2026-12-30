@@ -115,13 +115,13 @@ theorem refinedBound_amplitudeNumerator_gggg (P : Params) {nf nA m : ℕ}
   simp only [hv, hk]
   have hprod := RefinedBound.prod (α := al) Finset.univ e he.injOn
     (g := fun f ℓ => (1 / I) *
-      electronNumerator (P.mass (φ.1 f.1)) (lineMomentum al p (e f) ℓ) (β f.1) (α f.tail))
+      electronNumerator (P.mass (φ.val f.val)) (lineMomentum al p (e f) ℓ) (β f.val) (α f.tail))
     fun f _ => (QED.TwoLoop.ClassIntegrable.refinedBound_electronNumerator al p (e f) _ _
       _).const_mul _
   rw [Finset.card_univ] at hprod
   have h := hprod.const_mul ((∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor 0 0 t) *
     ∏ g : PhotonLine C, (1 / I) *
-      ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
+      ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ))
   convert h using 2 with ℓ
   ring
 
@@ -146,7 +146,7 @@ theorem isLoopPoly_amplitudeNumerator_gggg (P : Params) {nf nA L : ℕ}
   simp only [hv]
   have hfer := IsLoopPoly.prod (L := L) (Finset.univ : Finset (FermionLine C)) (fun _ => 1)
     (F := fun f ℓ => (1 / I) *
-      electronNumerator (P.mass (φ.1 f.1)) (k ℓ (.inl f)) (β f.1) (α f.tail))
+      electronNumerator (P.mass (φ.val f.val)) (k ℓ (.inl f)) (β f.val) (α f.tail))
     fun f _ => ((hk f).isLoopPoly_electronNumerator _ _ _).const_mul _
   have hcard : (∑ _f ∈ (Finset.univ : Finset (FermionLine C)), 1) =
       Fintype.card (FermionLine C) := by
@@ -155,7 +155,7 @@ theorem isLoopPoly_amplitudeNumerator_gggg (P : Params) {nf nA L : ℕ}
   have h := ((IsLoopPoly.const (L := L) (n := 0) (∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃
     P.m α β lor 0 0 t)).mul hfer).mul (IsLoopPoly.const (L := L) (n := 0)
       (∏ g : PhotonLine C, (1 / I) *
-        ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
+        ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)))
   simpa using h
 
 /-- The masses of the seven parametric lines: three electron lines and two Pauli–Villars photon
@@ -164,7 +164,7 @@ def massesSE (Q : Params) : Fin 7 → ℝ := ![Q.m, Q.m, Q.m, Q.mγ, Q.Λ, Q.mγ
 
 /-- **(T₉′) for a two-loop contraction of four `gauge` vertices from parametric data.** -/
 theorem jointEnergyFirstIntegrable_gggg (C : Contraction 1 0 kindsGggg)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hL : loopCount C = 2)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hL : loopCount C = 2)
     (hcard : Fintype.card (FermionLine C) = 3) (a : Fin 7 → Fin 2 → ℤ)
     (hcrit : IntNoSubdivergenceRefined 2 {0, 1, 2} a) (Q : Params) (hε : 0 < Q.ε)
     (p : Fin 4 → ℝ) (pp : Fin 7 → Fin 4 → ℝ) (e : FermionLine C → Fin 7)

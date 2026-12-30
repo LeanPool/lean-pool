@@ -129,7 +129,7 @@ open scoped Classical in
 theorem cycSubRootN_coe (E : WeierstrassCurve H) [E.IsElliptic] {N : ℕ} [NeZero N]
     (hW1 : FullKernelIsRootAt N) (hW3 : FullKernelDiscAt N) (data : ModularPolynomialData N)
     (G : CycSubH E N) :
-    (cycSubRootN E hW1 hW3 data G).1 =
+    (cycSubRootN E hW1 hW3 data G).val =
       @WeierstrassCurve.j H _ (E.fullKernelQuotient (cycSubGen E G) N)
         (isElliptic_fullKernelQuotient_cycSubGen E hW3 G) := rfl
 
@@ -190,7 +190,7 @@ open scoped Classical in
 theorem dictN_symm_apply_coe (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (j₀ : Qbar)
     (hW1 : FullKernelIsRootAt N) (hW2 : FullKernelInjAt N) (hW3 : FullKernelDiscAt N)
     (G : CycSubH (nearCurve j₀) N) :
-    ((dictN N data j₀ hW1 hW2 hW3).symm G).1 =
+    ((dictN N data j₀ hW1 hW2 hW3).symm G).val =
       @WeierstrassCurve.j H _ ((nearCurve j₀).fullKernelQuotient (cycSubGen (nearCurve j₀) G) N)
         (isElliptic_fullKernelQuotient_cycSubGen (nearCurve j₀) hW3 G) := rfl
 

@@ -40,7 +40,7 @@ private theorem exists_fixed_rep {E : Type*} [NormedAddCommGroup E] [InnerProduc
   let R' : SmoothRepresentation (CentralizerGroup t.roots) E := ⟨R.comp (CentralizerGroup.sub _)⟩
   have hi (g) (x : S) :
       S.subtypeL (P (R'.lin g (S.subtypeL x))) = R'.lin g (S.subtypeL x) :=
-    congrArg S.subtypeL (hleft ⟨_, hpres g x x.2⟩)
+    congrArg S.subtypeL (hleft ⟨_, hpres g x x.property⟩)
   refine ⟨R'.retract P S.subtypeL hleft hi, fun g x => ?_⟩
   rw [SmoothRepresentation.retract_lin_apply]
   exact hi g x

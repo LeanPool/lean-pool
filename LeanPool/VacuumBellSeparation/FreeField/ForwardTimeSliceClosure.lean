@@ -28,7 +28,7 @@ open scoped InnerProductSpace
 
 theorem oneParticleL2_mem_closure_sourceTestMap {m R : ℝ}
     (hm : 0 < m) (hR : 0 < R) (x₀ : EuclideanSpace ℝ (Fin 3))
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ doubleCone (0, x₀) R) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ doubleCone (0, x₀) R) :
     oneParticleL2 hm F ∈ closure (Set.range (sourceTestMap hm (Metric.ball x₀ R))) := by
   let K : Submodule ℝ (Lp ℂ 2 (oneParticleMeasure m)) :=
     (sourceTestMap hm (Metric.ball x₀ R)).range
@@ -45,7 +45,7 @@ theorem oneParticleL2_mem_closure_sourceTestMap {m R : ℝ}
 
 theorem oneParticleL2_mem_sourceRealSpace {m R : ℝ}
     (hm : 0 < m) (hR : 0 < R) (x₀ : EuclideanSpace ℝ (Fin 3))
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ doubleCone (0, x₀) R) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ doubleCone (0, x₀) R) :
     oneParticleL2 hm F ∈ sourceRealSpace hm (Metric.ball x₀ R) := by
   change oneParticleL2 hm F ∈ Set.range (sourceEmbedding hm (Metric.ball x₀ R))
   rw [range_sourceEmbedding_eq_closure]
@@ -57,12 +57,12 @@ theorem exists_sourceTestSequence_of_mem_closure {m : ℝ} (hm : 0 < m)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (z : Lp ℂ 2 (oneParticleMeasure m))
     (hz : z ∈ closure (Set.range (sourceTestMap hm U))) :
     ∃ us : ℕ → SourceTestSpace hm U,
-      Tendsto (fun n => timeZeroL2 hm (us n).1) atTop (𝓝 z) := by
+      Tendsto (fun n => timeZeroL2 hm (us n).val) atTop (𝓝 z) := by
   obtain ⟨xs, hxs, hlim⟩ := mem_closure_iff_seq_limit.mp hz
   have hw : ∀ n, ∃ u : SourceTestSpace hm U, sourceTestMap hm U u = xs n := hxs
   choose us hus using hw
   refine ⟨us, ?_⟩
-  have heq : (fun n => timeZeroL2 hm (us n).1) = xs := funext hus
+  have heq : (fun n => timeZeroL2 hm (us n).val) = xs := funext hus
   rwa [heq]
 
 end VacuumBellSeparation

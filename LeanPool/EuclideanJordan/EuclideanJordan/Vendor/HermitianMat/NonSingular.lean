@@ -97,7 +97,7 @@ theorem nonSingular_iff_ker_bot : NonSingular A ↔ A.ker = ⊥ := by
       convert Matrix.invertibleOfDetInvertible A.mat
       exact invertibleOfNonzero h_det_nonzero
     have h_ker_trivial (x : n → 𝕜) (hx : A.mat.mulVec x = 0) : x = 0 := by
-      simpa using congr_arg (h_inv.1.mulVec) hx
+      simpa using congr_arg (h_inv.invOf.mulVec) hx
     intro x hx
     rw [mem_ker_iff_mulVec_zero] at hx
     exact PiLp.ext (fun i => congr_fun (h_ker_trivial x.ofLp hx) i)

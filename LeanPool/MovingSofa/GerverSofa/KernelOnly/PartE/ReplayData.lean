@@ -24,6 +24,134 @@ open GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.DyadicReplay
 
 namespace GerverSofa.PartE.ReplayData.Bundle001
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitPhi 38587596 (.splitTheta 627082149
+  (.splitTheta 597085053 (.splitPhi 33554432 (.splitTheta 574230122 (.splitTheta 557088925
+  (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨548518326, 559945792⟩) (.splitTheta
+  565659524 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨559945791, 568516391⟩) (.covered
+  .secondPositive ⟨33554432, 36909876⟩ ⟨568516390, 577086990⟩))) (.splitTheta 585657588
+  (.splitTheta 579943855 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨577086989,
+  582800722⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨582800721, 588514455⟩))
+  (.splitTheta 591371320 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨588514454,
+  594228187⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨594228186, 599941920⟩))))
+  (.splitTheta 554232059 (.splitTheta 456340275 (.splitTheta 429496729 (.covered
+  .secondPositive ⟨34111435, 39359349⟩ ⟨429496729, 456340276⟩) (.splitPhi 35423413 (.covered
+  .secondPositive ⟨34111435, 36735393⟩ ⟨456340275, 483183821⟩) (.covered .firstNegative
+  ⟨36735392, 39359349⟩ ⟨456340275, 483183821⟩))) (.splitPhi 36735392 .empty (.covered
+  .firstNegative ⟨36909875, 40265319⟩ ⟨548518326, 557088926⟩))) (.splitTheta 577086989
+  (.splitTheta 562802657 (.covered .firstNegative ⟨36909875, 40265319⟩ ⟨557088925, 565659525⟩)
+  (.splitTheta 571373256 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨565659524,
+  574230123⟩) (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨574230122, 579943856⟩)))
+  (.splitTheta 588514454 (.splitTheta 582800721 (.covered .secondPositive ⟨36909875, 40265319⟩
+  ⟨579943855, 585657589⟩) (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨585657588,
+  591371321⟩)) .empty)))) (.splitTheta 618511550 (.splitTheta 611369384 (.splitPhi 33554432
+  .empty (.splitTheta 605655652 .empty (.splitTheta 608512518 .empty (.covered .secondPositive
+  ⟨36909875, 40265319⟩ ⟨611369384, 612797818⟩)))) (.splitTheta 614226250 (.splitTheta
+  612797817 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨612797817, 614226251⟩) (.splitPhi
+  33554432 .empty (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨614226250, 615654685⟩)))
+  (.splitTheta 615654684 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨615654684,
+  617083118⟩) (.splitTheta 617083117 (.splitPhi 33554432 .empty (.covered .secondPositive
+  ⟨36909875, 40265319⟩ ⟨617083117, 618511551⟩)) (.covered .secondPositive ⟨36909875, 40265319⟩
+  ⟨618511550, 619939984⟩))))) (.splitPhi 35232153 (.splitTheta 622796849 (.splitTheta
+  619939983 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨619939983, 621368417⟩)
+  (.splitTheta 621368416 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨621368416,
+  622796850⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨622796849, 624225283⟩)))
+  (.splitTheta 624225282 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨624225282,
+  625653717⟩) (.splitTheta 625653716 (.covered .secondPositive ⟨33554432, 36909876⟩
+  ⟨625653716, 627082150⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨627082149,
+  628510583⟩)))) (.splitTheta 621368416 (.splitTheta 619939983 (.covered .secondPositive
+  ⟨36909875, 40265319⟩ ⟨619939983, 621368417⟩) (.covered .secondPositive ⟨36909875, 40265319⟩
+  ⟨621368416, 622796850⟩)) (.splitPhi 36909875 (.covered .secondPositive ⟨36909875, 38587597⟩
+  ⟨622796849, 628510583⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨622796849,
+  628510583⟩)))))) (.splitPhi 35232153 (.splitTheta 642794913 (.splitTheta 634224314
+  (.splitTheta 628510582 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨628510582,
+  629939016⟩) (.splitPhi 33554432 (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨629939015,
+  635652749⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨629939015, 635652749⟩)))
+  (.splitPhi 33554432 (.splitTheta 638509614 (.covered .secondPositive ⟨33554432, 35232154⟩
+  ⟨635652748, 639938048⟩) (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨639938047,
+  644223347⟩)) (.splitTheta 638509614 (.covered .secondPositive ⟨35232153, 36909876⟩
+  ⟨635652748, 639938048⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨639938047,
+  644223347⟩)))) (.splitPhi 33554432 (.splitTheta 652793945 (.splitTheta 647080213 (.covered
+  .secondPositive ⟨33554432, 35232154⟩ ⟨644223346, 648508647⟩) (.splitTheta 649937079
+  (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨648508646, 651365513⟩) (.covered
+  .secondPositive ⟨33554432, 35232154⟩ ⟨651365512, 654222379⟩))) (.splitTheta 658507678
+  (.splitTheta 655650812 (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨654222378,
+  657079246⟩) (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨657079245, 659936112⟩))
+  (.splitTheta 661364544 (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨659936111, 662792978⟩)
+  (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨662792977, 665649845⟩)))) (.splitTheta
+  651365512 (.splitTheta 645651780 (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨644223346,
+  647080214⟩) (.splitTheta 648508646 (.covered .secondPositive ⟨35232153, 36909876⟩
+  ⟨647080213, 649937080⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨649937079,
+  652793946⟩))) (.splitTheta 657079245 (.splitTheta 654222378 (.covered .secondPositive
+  ⟨35232153, 36909876⟩ ⟨652793945, 655650813⟩) (.covered .secondPositive ⟨35232153, 36909876⟩
+  ⟨655650812, 658507679⟩)) .empty)))) (.splitPhi 36909875 (.splitTheta 642794913 (.splitTheta
+  635652748 (.splitTheta 631367448 (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨628510582,
+  632795882⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨632795881, 637081182⟩))
+  (.splitTheta 639938047 (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨637081181,
+  641366481⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨641366480, 644223347⟩)))
+  (.splitTheta 651365512 (.splitTheta 645651780 (.covered .secondPositive ⟨36909875, 38587597⟩
+  ⟨644223346, 647080214⟩) (.splitTheta 648508646 (.covered .secondPositive ⟨36909875,
+  38587597⟩ ⟨647080213, 649937080⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨649937079,
+  652793946⟩))) (.splitTheta 655650812 (.splitTheta 654222378 (.covered .secondPositive
+  ⟨36909875, 38587597⟩ ⟨652793945, 655650813⟩) .empty) .empty))) (.splitTheta 644223346
+  (.splitTheta 635652748 (.splitTheta 631367448 (.covered .secondPositive ⟨38587596, 40265319⟩
+  ⟨628510582, 632795882⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨632795881,
+  637081182⟩)) (.splitTheta 638509614 (.covered .secondPositive ⟨38587596, 40265319⟩
+  ⟨637081181, 639938048⟩) (.splitTheta 641366480 (.covered .secondPositive ⟨38587596,
+  40265319⟩ ⟨639938047, 642794914⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨642794913,
+  645651781⟩)))) (.splitTheta 652793945 (.splitTheta 647080213 (.covered .secondPositive
+  ⟨38587596, 40265319⟩ ⟨645651780, 648508647⟩) (.splitTheta 649937079 (.covered
+  .secondPositive ⟨38587596, 40265319⟩ ⟨648508646, 651365513⟩) .empty)) .empty)))))
+  (.splitTheta 628510582 (.splitPhi 43620761 (.splitTheta 597085053 (.splitTheta 582800721
+  (.splitTheta 565659524 (.splitTheta 554232059 (.covered .firstNegative ⟨40265318, 46976205⟩
+  ⟨548518326, 559945792⟩) .empty) (.splitTheta 577086989 .empty (.covered .firstNegative
+  ⟨40265318, 46976205⟩ ⟨582800721, 585657589⟩))) (.splitTheta 588514454 (.splitTheta 585657588
+  (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨585657588, 588514455⟩) (.covered
+  .firstNegative ⟨40265318, 46976205⟩ ⟨588514454, 591371321⟩)) (.splitTheta 591371320
+  (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨591371320, 594228187⟩) (.splitTheta 594228186
+  (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨594228186, 597085054⟩) (.covered
+  .firstNegative ⟨40265318, 46976205⟩ ⟨597085053, 599941920⟩))))) (.splitPhi 40265318
+  (.splitTheta 611369384 (.splitTheta 605655652 (.covered .firstNegative ⟨40265318, 43620762⟩
+  ⟨599941919, 608512519⟩) (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨608512518,
+  614226251⟩)) (.splitTheta 617083117 (.covered .firstNegative ⟨40265318, 43620762⟩
+  ⟨614226250, 619939984⟩) (.splitTheta 622796849 (.covered .firstNegative ⟨40265318, 43620762⟩
+  ⟨619939983, 625653717⟩) .empty))) (.splitTheta 614226250 (.covered .firstNegative ⟨43620761,
+  46976205⟩ ⟨599941919, 617083118⟩) (.covered .firstNegative ⟨43620761, 46976205⟩ ⟨617083117,
+  631367449⟩)))) (.splitPhi 53687091 (.splitTheta 588514454 (.splitTheta 565659524 (.splitPhi
+  46976204 (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨548518326, 571373257⟩) (.covered
+  .firstNegative ⟨53687091, 67108865⟩ ⟨548518326, 571373257⟩)) (.splitPhi 46976204 (.covered
+  .firstNegative ⟨46976204, 53687092⟩ ⟨571373256, 594228187⟩) (.covered .firstNegative
+  ⟨53687091, 67108865⟩ ⟨571373256, 594228187⟩))) (.splitTheta 605655652 (.splitPhi 46976204
+  (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨594228186, 611369385⟩) .empty) (.splitTheta
+  617083117 (.splitPhi 46976204 (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨611369384,
+  622796850⟩) .empty) (.splitPhi 46976204 (.covered .firstNegative ⟨46976204, 53687092⟩
+  ⟨622796849, 634224315⟩) .empty)))) (.splitPhi 67108864 (.splitTheta 594228186 (.covered
+  .firstNegative ⟨67108864, 80530637⟩ ⟨548518326, 605655653⟩) (.covered .firstNegative
+  ⟨67108864, 80530637⟩ ⟨605655652, 639938048⟩)) (.splitPhi 80530636 (.splitTheta 571373256
+  (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨548518326, 594228187⟩) (.covered
+  .firstNegative ⟨80530636, 107374183⟩ ⟨594228186, 639938048⟩)) (.splitPhi 107374182 .empty
+  (.covered .firstNegative ⟨161061273, 214748365⟩ ⟨411388744, 548518327⟩)))))) (.splitPhi
+  41943040 (.splitTheta 647080213 (.splitTheta 641366480 (.splitTheta 637081181 .empty
+  (.splitTheta 639938047 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨639938047, 641366481⟩)
+  (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨641366480, 642794914⟩))) (.splitTheta
+  644223346 (.splitTheta 642794913 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨642794913,
+  644223347⟩) (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨644223346, 645651781⟩))
+  (.splitTheta 645651780 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨645651780, 647080214⟩)
+  (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨647080213, 648508647⟩)))) (.splitPhi 40265318
+  (.splitTheta 654222378 (.splitTheta 651365512 (.covered .firstNegative ⟨40265318, 41943041⟩
+  ⟨648508646, 652793946⟩) (.covered .firstNegative ⟨40265318, 41943041⟩ ⟨652793945,
+  655650813⟩)) (.splitTheta 657079245 (.covered .firstNegative ⟨40265318, 41943041⟩
+  ⟨655650812, 658507679⟩) (.splitTheta 659936111 (.covered .firstNegative ⟨40265318, 41943041⟩
+  ⟨658507678, 661364545⟩) .empty))) (.splitTheta 655650812 (.covered .firstNegative ⟨41943040,
+  43620762⟩ ⟨648508646, 657079246⟩) (.covered .firstNegative ⟨41943040, 43620762⟩ ⟨657079245,
+  662792978⟩)))) (.splitTheta 639938047 (.splitPhi 43620761 (.covered .firstNegative
+  ⟨43620761, 46976205⟩ ⟨631367448, 642794914⟩) (.covered .firstNegative ⟨46976204, 53687092⟩
+  ⟨634224314, 645651781⟩)) (.splitTheta 648508646 (.splitPhi 43620761 (.covered .firstNegative
+  ⟨43620761, 46976205⟩ ⟨642794913, 651365513⟩) .empty) (.splitPhi 43620761 (.splitTheta
+  657079245 (.covered .firstNegative ⟨43620761, 46976205⟩ ⟨651365512, 659936112⟩) .empty)
+  .empty)))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
   .splitTheta 679934175 (.splitPhi 32799457 (.splitTheta 605655652 (.splitTheta 568516390
@@ -117,131 +245,8 @@ def cover : RectangleCover :=
     (.covered .firstPositive ⟨30198988, 33554433⟩ ⟨648508646, 649937080⟩) (.covered
     .firstPositive ⟨30198988, 33554433⟩ ⟨649937079, 651365513⟩))) (.splitTheta 659936111 .empty
     (.splitTheta 662792977 .empty (.splitTheta 668506710 (.covered .firstPositive ⟨30198988,
-    33554433⟩ ⟨665649844, 671363577⟩) .empty)))))))) (.splitPhi 38587596 (.splitTheta 627082149
-    (.splitTheta 597085053 (.splitPhi 33554432 (.splitTheta 574230122 (.splitTheta 557088925
-    (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨548518326, 559945792⟩) (.splitTheta
-    565659524 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨559945791, 568516391⟩) (.covered
-    .secondPositive ⟨33554432, 36909876⟩ ⟨568516390, 577086990⟩))) (.splitTheta 585657588
-    (.splitTheta 579943855 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨577086989,
-    582800722⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨582800721, 588514455⟩))
-    (.splitTheta 591371320 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨588514454,
-    594228187⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨594228186, 599941920⟩))))
-    (.splitTheta 554232059 (.splitTheta 456340275 (.splitTheta 429496729 (.covered
-    .secondPositive ⟨34111435, 39359349⟩ ⟨429496729, 456340276⟩) (.splitPhi 35423413 (.covered
-    .secondPositive ⟨34111435, 36735393⟩ ⟨456340275, 483183821⟩) (.covered .firstNegative
-    ⟨36735392, 39359349⟩ ⟨456340275, 483183821⟩))) (.splitPhi 36735392 .empty (.covered
-    .firstNegative ⟨36909875, 40265319⟩ ⟨548518326, 557088926⟩))) (.splitTheta 577086989
-    (.splitTheta 562802657 (.covered .firstNegative ⟨36909875, 40265319⟩ ⟨557088925, 565659525⟩)
-    (.splitTheta 571373256 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨565659524,
-    574230123⟩) (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨574230122, 579943856⟩)))
-    (.splitTheta 588514454 (.splitTheta 582800721 (.covered .secondPositive ⟨36909875, 40265319⟩
-    ⟨579943855, 585657589⟩) (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨585657588,
-    591371321⟩)) .empty)))) (.splitTheta 618511550 (.splitTheta 611369384 (.splitPhi 33554432
-    .empty (.splitTheta 605655652 .empty (.splitTheta 608512518 .empty (.covered .secondPositive
-    ⟨36909875, 40265319⟩ ⟨611369384, 612797818⟩)))) (.splitTheta 614226250 (.splitTheta
-    612797817 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨612797817, 614226251⟩) (.splitPhi
-    33554432 .empty (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨614226250, 615654685⟩)))
-    (.splitTheta 615654684 (.covered .secondPositive ⟨36909875, 40265319⟩ ⟨615654684,
-    617083118⟩) (.splitTheta 617083117 (.splitPhi 33554432 .empty (.covered .secondPositive
-    ⟨36909875, 40265319⟩ ⟨617083117, 618511551⟩)) (.covered .secondPositive ⟨36909875, 40265319⟩
-    ⟨618511550, 619939984⟩))))) (.splitPhi 35232153 (.splitTheta 622796849 (.splitTheta
-    619939983 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨619939983, 621368417⟩)
-    (.splitTheta 621368416 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨621368416,
-    622796850⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨622796849, 624225283⟩)))
-    (.splitTheta 624225282 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨624225282,
-    625653717⟩) (.splitTheta 625653716 (.covered .secondPositive ⟨33554432, 36909876⟩
-    ⟨625653716, 627082150⟩) (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨627082149,
-    628510583⟩)))) (.splitTheta 621368416 (.splitTheta 619939983 (.covered .secondPositive
-    ⟨36909875, 40265319⟩ ⟨619939983, 621368417⟩) (.covered .secondPositive ⟨36909875, 40265319⟩
-    ⟨621368416, 622796850⟩)) (.splitPhi 36909875 (.covered .secondPositive ⟨36909875, 38587597⟩
-    ⟨622796849, 628510583⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨622796849,
-    628510583⟩)))))) (.splitPhi 35232153 (.splitTheta 642794913 (.splitTheta 634224314
-    (.splitTheta 628510582 (.covered .secondPositive ⟨33554432, 36909876⟩ ⟨628510582,
-    629939016⟩) (.splitPhi 33554432 (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨629939015,
-    635652749⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨629939015, 635652749⟩)))
-    (.splitPhi 33554432 (.splitTheta 638509614 (.covered .secondPositive ⟨33554432, 35232154⟩
-    ⟨635652748, 639938048⟩) (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨639938047,
-    644223347⟩)) (.splitTheta 638509614 (.covered .secondPositive ⟨35232153, 36909876⟩
-    ⟨635652748, 639938048⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨639938047,
-    644223347⟩)))) (.splitPhi 33554432 (.splitTheta 652793945 (.splitTheta 647080213 (.covered
-    .secondPositive ⟨33554432, 35232154⟩ ⟨644223346, 648508647⟩) (.splitTheta 649937079
-    (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨648508646, 651365513⟩) (.covered
-    .secondPositive ⟨33554432, 35232154⟩ ⟨651365512, 654222379⟩))) (.splitTheta 658507678
-    (.splitTheta 655650812 (.covered .secondPositive ⟨33554432, 35232154⟩ ⟨654222378,
-    657079246⟩) (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨657079245, 659936112⟩))
-    (.splitTheta 661364544 (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨659936111, 662792978⟩)
-    (.covered .firstPositive ⟨33554432, 35232154⟩ ⟨662792977, 665649845⟩)))) (.splitTheta
-    651365512 (.splitTheta 645651780 (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨644223346,
-    647080214⟩) (.splitTheta 648508646 (.covered .secondPositive ⟨35232153, 36909876⟩
-    ⟨647080213, 649937080⟩) (.covered .secondPositive ⟨35232153, 36909876⟩ ⟨649937079,
-    652793946⟩))) (.splitTheta 657079245 (.splitTheta 654222378 (.covered .secondPositive
-    ⟨35232153, 36909876⟩ ⟨652793945, 655650813⟩) (.covered .secondPositive ⟨35232153, 36909876⟩
-    ⟨655650812, 658507679⟩)) .empty)))) (.splitPhi 36909875 (.splitTheta 642794913 (.splitTheta
-    635652748 (.splitTheta 631367448 (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨628510582,
-    632795882⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨632795881, 637081182⟩))
-    (.splitTheta 639938047 (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨637081181,
-    641366481⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨641366480, 644223347⟩)))
-    (.splitTheta 651365512 (.splitTheta 645651780 (.covered .secondPositive ⟨36909875, 38587597⟩
-    ⟨644223346, 647080214⟩) (.splitTheta 648508646 (.covered .secondPositive ⟨36909875,
-    38587597⟩ ⟨647080213, 649937080⟩) (.covered .secondPositive ⟨36909875, 38587597⟩ ⟨649937079,
-    652793946⟩))) (.splitTheta 655650812 (.splitTheta 654222378 (.covered .secondPositive
-    ⟨36909875, 38587597⟩ ⟨652793945, 655650813⟩) .empty) .empty))) (.splitTheta 644223346
-    (.splitTheta 635652748 (.splitTheta 631367448 (.covered .secondPositive ⟨38587596, 40265319⟩
-    ⟨628510582, 632795882⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨632795881,
-    637081182⟩)) (.splitTheta 638509614 (.covered .secondPositive ⟨38587596, 40265319⟩
-    ⟨637081181, 639938048⟩) (.splitTheta 641366480 (.covered .secondPositive ⟨38587596,
-    40265319⟩ ⟨639938047, 642794914⟩) (.covered .secondPositive ⟨38587596, 40265319⟩ ⟨642794913,
-    645651781⟩)))) (.splitTheta 652793945 (.splitTheta 647080213 (.covered .secondPositive
-    ⟨38587596, 40265319⟩ ⟨645651780, 648508647⟩) (.splitTheta 649937079 (.covered
-    .secondPositive ⟨38587596, 40265319⟩ ⟨648508646, 651365513⟩) .empty)) .empty)))))
-    (.splitTheta 628510582 (.splitPhi 43620761 (.splitTheta 597085053 (.splitTheta 582800721
-    (.splitTheta 565659524 (.splitTheta 554232059 (.covered .firstNegative ⟨40265318, 46976205⟩
-    ⟨548518326, 559945792⟩) .empty) (.splitTheta 577086989 .empty (.covered .firstNegative
-    ⟨40265318, 46976205⟩ ⟨582800721, 585657589⟩))) (.splitTheta 588514454 (.splitTheta 585657588
-    (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨585657588, 588514455⟩) (.covered
-    .firstNegative ⟨40265318, 46976205⟩ ⟨588514454, 591371321⟩)) (.splitTheta 591371320
-    (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨591371320, 594228187⟩) (.splitTheta 594228186
-    (.covered .firstNegative ⟨40265318, 46976205⟩ ⟨594228186, 597085054⟩) (.covered
-    .firstNegative ⟨40265318, 46976205⟩ ⟨597085053, 599941920⟩))))) (.splitPhi 40265318
-    (.splitTheta 611369384 (.splitTheta 605655652 (.covered .firstNegative ⟨40265318, 43620762⟩
-    ⟨599941919, 608512519⟩) (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨608512518,
-    614226251⟩)) (.splitTheta 617083117 (.covered .firstNegative ⟨40265318, 43620762⟩
-    ⟨614226250, 619939984⟩) (.splitTheta 622796849 (.covered .firstNegative ⟨40265318, 43620762⟩
-    ⟨619939983, 625653717⟩) .empty))) (.splitTheta 614226250 (.covered .firstNegative ⟨43620761,
-    46976205⟩ ⟨599941919, 617083118⟩) (.covered .firstNegative ⟨43620761, 46976205⟩ ⟨617083117,
-    631367449⟩)))) (.splitPhi 53687091 (.splitTheta 588514454 (.splitTheta 565659524 (.splitPhi
-    46976204 (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨548518326, 571373257⟩) (.covered
-    .firstNegative ⟨53687091, 67108865⟩ ⟨548518326, 571373257⟩)) (.splitPhi 46976204 (.covered
-    .firstNegative ⟨46976204, 53687092⟩ ⟨571373256, 594228187⟩) (.covered .firstNegative
-    ⟨53687091, 67108865⟩ ⟨571373256, 594228187⟩))) (.splitTheta 605655652 (.splitPhi 46976204
-    (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨594228186, 611369385⟩) .empty) (.splitTheta
-    617083117 (.splitPhi 46976204 (.covered .firstNegative ⟨46976204, 53687092⟩ ⟨611369384,
-    622796850⟩) .empty) (.splitPhi 46976204 (.covered .firstNegative ⟨46976204, 53687092⟩
-    ⟨622796849, 634224315⟩) .empty)))) (.splitPhi 67108864 (.splitTheta 594228186 (.covered
-    .firstNegative ⟨67108864, 80530637⟩ ⟨548518326, 605655653⟩) (.covered .firstNegative
-    ⟨67108864, 80530637⟩ ⟨605655652, 639938048⟩)) (.splitPhi 80530636 (.splitTheta 571373256
-    (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨548518326, 594228187⟩) (.covered
-    .firstNegative ⟨80530636, 107374183⟩ ⟨594228186, 639938048⟩)) (.splitPhi 107374182 .empty
-    (.covered .firstNegative ⟨161061273, 214748365⟩ ⟨411388744, 548518327⟩)))))) (.splitPhi
-    41943040 (.splitTheta 647080213 (.splitTheta 641366480 (.splitTheta 637081181 .empty
-    (.splitTheta 639938047 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨639938047, 641366481⟩)
-    (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨641366480, 642794914⟩))) (.splitTheta
-    644223346 (.splitTheta 642794913 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨642794913,
-    644223347⟩) (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨644223346, 645651781⟩))
-    (.splitTheta 645651780 (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨645651780, 647080214⟩)
-    (.covered .firstNegative ⟨40265318, 43620762⟩ ⟨647080213, 648508647⟩)))) (.splitPhi 40265318
-    (.splitTheta 654222378 (.splitTheta 651365512 (.covered .firstNegative ⟨40265318, 41943041⟩
-    ⟨648508646, 652793946⟩) (.covered .firstNegative ⟨40265318, 41943041⟩ ⟨652793945,
-    655650813⟩)) (.splitTheta 657079245 (.covered .firstNegative ⟨40265318, 41943041⟩
-    ⟨655650812, 658507679⟩) (.splitTheta 659936111 (.covered .firstNegative ⟨40265318, 41943041⟩
-    ⟨658507678, 661364545⟩) .empty))) (.splitTheta 655650812 (.covered .firstNegative ⟨41943040,
-    43620762⟩ ⟨648508646, 657079246⟩) (.covered .firstNegative ⟨41943040, 43620762⟩ ⟨657079245,
-    662792978⟩)))) (.splitTheta 639938047 (.splitPhi 43620761 (.covered .firstNegative
-    ⟨43620761, 46976205⟩ ⟨631367448, 642794914⟩) (.covered .firstNegative ⟨46976204, 53687092⟩
-    ⟨634224314, 645651781⟩)) (.splitTheta 648508646 (.splitPhi 43620761 (.covered .firstNegative
-    ⟨43620761, 46976205⟩ ⟨642794913, 651365513⟩) .empty) (.splitPhi 43620761 (.splitTheta
-    657079245 (.covered .firstNegative ⟨43620761, 46976205⟩ ⟨651365512, 659936112⟩) .empty)
-    .empty))))))) (.splitTheta 765041049 (.splitPhi 39031354 (.splitTheta 751619276 (.splitPhi
+    33554433⟩ ⟨665649844, 671363577⟩) .empty)))))))) coverPart0) (.splitTheta 765041049 (.splitPhi
+    39031354 (.splitTheta 751619276 (.splitPhi
     30175500 (.splitTheta 697932185 (.splitPhi 24927587 (.covered .firstPositive ⟨20991652,
     26239566⟩ ⟨697932185, 724775732⟩) (.splitPhi 27551544 (.covered .firstPositive ⟨26239565,
     28863523⟩ ⟨697932185, 724775732⟩) .empty)) (.splitTheta 724775731 (.splitPhi 26239565
@@ -291,155 +296,159 @@ end GerverSofa.PartE.ReplayData.Bundle001
 
 namespace GerverSofa.PartE.ReplayData.Bundle002
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitTheta 834666496 (.splitTheta 799434342 (.splitTheta 729808896
+  (.splitTheta 728131174 (.splitPhi 42343792 (.splitTheta 725404876 (.splitTheta 724985446
+  (.splitTheta 724775731 (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨724775731, 724985447⟩)
+  (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨724985446, 725195162⟩)) (.splitTheta
+  725195161 (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨725195161, 725404877⟩) (.covered
+  .firstNegative ⟨42144366, 42543219⟩ ⟨725404876, 725614593⟩))) (.splitPhi 42144366
+  (.splitTheta 726663168 (.splitTheta 725824307 (.covered .firstNegative ⟨42144366, 42343793⟩
+  ⟨725614592, 726034023⟩) (.splitTheta 726243737 (.covered .firstNegative ⟨42144366, 42343793⟩
+  ⟨726034022, 726453453⟩) (.covered .firstNegative ⟨42144366, 42343793⟩ ⟨726453452,
+  726872884⟩))) (.splitTheta 727292313 (.splitTheta 727082598 (.covered .firstNegative
+  ⟨42144366, 42343793⟩ ⟨726872883, 727292314⟩) .empty) .empty)) (.splitTheta 726453452
+  (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨725614592, 726663169⟩) (.splitTheta 727292313
+  (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨726663168, 727502029⟩) (.covered
+  .firstNegative ⟨42343792, 42543219⟩ ⟨727502028, 728340890⟩))))) (.splitTheta 726453452
+  (.splitPhi 42543218 (.splitTheta 725614592 (.covered .firstNegative ⟨42543218, 42942071⟩
+  ⟨724775731, 726034023⟩) (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨726034022,
+  726872884⟩)) (.splitPhi 42942070 .empty (.splitTheta 724775731 .empty (.covered
+  .firstNegative ⟨43739774, 45335184⟩ ⟨726453452, 727292314⟩)))) (.splitTheta 727292313
+  (.splitPhi 42543218 (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨726872883, 727711745⟩)
+  (.splitPhi 42942070 .empty (.covered .firstNegative ⟨43739774, 45335184⟩ ⟨727292313,
+  728131175⟩))) (.splitPhi 42543218 (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨727711744,
+  728550605⟩) (.splitPhi 42942070 .empty (.covered .firstNegative ⟨43739774, 45335184⟩
+  ⟨728131174, 728970036⟩)))))) (.splitPhi 42244079 (.splitTheta 729074892 (.splitTheta
+  728760320 (.splitTheta 728550604 (.splitTheta 728340889 .empty (.covered .firstNegative
+  ⟨42144366, 42343793⟩ ⟨728550604, 728655463⟩)) (.splitTheta 728655462 (.covered
+  .firstNegative ⟨42144366, 42343793⟩ ⟨728655462, 728760321⟩) (.covered .firstNegative
+  ⟨42144366, 42343793⟩ ⟨728760320, 728865178⟩))) (.splitTheta 728865177 (.covered
+  .firstNegative ⟨42144366, 42343793⟩ ⟨728865177, 728970036⟩) (.splitTheta 728970035 (.covered
+  .firstNegative ⟨42144366, 42343793⟩ ⟨728970035, 729074893⟩) (.covered .firstNegative
+  ⟨42144366, 42343793⟩ ⟨729074892, 729179751⟩)))) (.splitTheta 729179750 (.covered
+  .firstNegative ⟨42144366, 42343793⟩ ⟨729179750, 729284609⟩) (.splitPhi 42144366 (.splitTheta
+  729389465 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729284608, 729494324⟩) (.splitTheta
+  729599180 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729494323, 729704039⟩) (.covered
+  .firstNegative ⟨42144366, 42244080⟩ ⟨729704038, 729913754⟩))) (.splitTheta 729704038
+  (.covered .firstNegative ⟨42244079, 42343793⟩ ⟨729284608, 729808897⟩) (.covered
+  .firstNegative ⟨42244079, 42343793⟩ ⟨729808896, 730228327⟩))))) (.splitPhi 42343792
+  (.splitTheta 728760320 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨728340889, 728970036⟩)
+  (.splitTheta 729389465 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨728970035, 729599181⟩)
+  (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨729599180, 730018612⟩))) (.splitTheta
+  728970035 (.splitPhi 42543218 .empty (.splitPhi 42942070 .empty (.covered .firstNegative
+  ⟨43739774, 45335184⟩ ⟨728970035, 729808897⟩))) (.splitPhi 42543218 .empty (.splitPhi
+  43340922 (.covered .firstNegative ⟨42942070, 43739775⟩ ⟨729808896, 730228327⟩) (.covered
+  .firstNegative ⟨43739774, 45335184⟩ ⟨729808896, 730647757⟩))))))) (.splitTheta 730909900
+  (.splitPhi 42194223 (.splitTheta 730647756 (.splitTheta 730228326 (.splitTheta 730018611
+  (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729913753, 730123469⟩) .empty) .empty)
+  (.splitTheta 730805043 (.splitTheta 730752614 (.covered .firstNegative ⟨42144366, 42244080⟩
+  ⟨730752614, 730805044⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730805043,
+  730857473⟩)) (.splitTheta 730857472 (.covered .firstNegative ⟨42144366, 42244080⟩
+  ⟨730857472, 730909901⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730909900,
+  730962330⟩)))) (.splitPhi 42244079 (.splitTheta 730123468 (.covered .firstNegative
+  ⟨42244079, 42343793⟩ ⟨729808896, 730228327⟩) (.splitTheta 730542899 (.covered .firstNegative
+  ⟨42244079, 42343793⟩ ⟨730228326, 730647757⟩) (.covered .firstNegative ⟨42244079, 42343793⟩
+  ⟨730647756, 730962330⟩))) (.splitPhi 42543218 (.splitTheta 730228326 (.splitPhi 42343792
+  (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨730018611, 730438042⟩) .empty) (.splitPhi
+  42343792 (.splitTheta 730647756 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨730438041,
+  730857473⟩) .empty) .empty)) (.splitPhi 43340922 (.splitTheta 730228326 (.covered
+  .firstNegative ⟨42942070, 43739775⟩ ⟨730228326, 730647757⟩) (.covered .firstNegative
+  ⟨42942070, 43739775⟩ ⟨730647756, 731067188⟩)) (.covered .firstNegative ⟨43739774, 45335184⟩
+  ⟨730647756, 731486618⟩))))) (.splitTheta 731434188 (.splitPhi 42194223 (.splitTheta
+  731067187 (.splitTheta 730962329 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730962329,
+  731014759⟩) (.splitTheta 731014758 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨731014758,
+  731067188⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨731067187, 731119617⟩)))
+  (.splitPhi 42144366 (.splitTheta 731276902 (.splitTheta 731172044 (.covered .firstNegative
+  ⟨42144366, 42194224⟩ ⟨731119616, 731224474⟩) (.covered .firstNegative ⟨42144366, 42194224⟩
+  ⟨731224473, 731329332⟩)) (.splitTheta 731381760 (.covered .firstNegative ⟨42144366,
+  42194224⟩ ⟨731329331, 731434189⟩) .empty)) (.splitTheta 731329331 (.covered .firstNegative
+  ⟨42194223, 42244080⟩ ⟨731119616, 731381761⟩) (.covered .firstNegative ⟨42194223, 42244080⟩
+  ⟨731381760, 731486618⟩)))) (.splitPhi 42244079 (.splitTheta 731172044 (.covered
+  .firstNegative ⟨42244079, 42343793⟩ ⟨730962329, 731276903⟩) (.covered .firstNegative
+  ⟨42244079, 42343793⟩ ⟨731276902, 731486618⟩)) (.splitPhi 42343792 .empty (.splitPhi 42543218
+  .empty (.covered .firstNegative ⟨42942070, 43739775⟩ ⟨731067187, 731486618⟩)))))
+  (.splitTheta 798595481 (.splitPhi 41901306 (.splitTheta 751619276 (.covered .firstPositive
+  ⟨41819308, 41983306⟩ ⟨751619276, 753296999⟩) (.covered .firstPositive ⟨41819308, 41983306⟩
+  ⟨753296998, 754974721⟩)) (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨798595481,
+  799434343⟩)) (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨799434342, 800273204⟩)))))
+  (.splitPhi 42942070 (.splitTheta 802789785 (.splitTheta 801112064 (.splitTheta 800273203
+  (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨800273203, 801112065⟩) (.covered
+  .firstPositive ⟨42144366, 43739775⟩ ⟨801112064, 801950925⟩)) (.splitTheta 801950924
+  (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨801950924, 802789786⟩) (.covered
+  .firstPositive ⟨42144366, 43739775⟩ ⟨802789785, 803628647⟩))) (.splitTheta 832149913 .empty
+  (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨832149913, 835505357⟩))) (.splitTheta
+  832988774 (.splitTheta 832149913 (.splitPhi 43739774 .empty (.covered .secondNegative
+  ⟨43739774, 45335184⟩ ⟨832149913, 832988775⟩)) (.covered .secondNegative ⟨43739774, 45335184⟩
+  ⟨832988774, 833827636⟩)) (.splitTheta 833827635 (.splitPhi 43739774 .empty (.covered
+  .secondNegative ⟨43739774, 45335184⟩ ⟨833827635, 834666497⟩)) (.covered .secondNegative
+  ⟨43739774, 45335184⟩ ⟨834666496, 835505357⟩))))) (.splitPhi 43620761 (.splitPhi 40265318
+  (.splitPhi 26843545 (.splitPhi 13421772 (.splitPhi 0 .empty (.covered .firstPositive
+  ⟨13421772, 26843546⟩ ⟨835112098, 858993460⟩)) (.covered .firstPositive ⟨26843545, 33554433⟩
+  ⟨835112098, 855013233⟩)) (.splitPhi 33554432 (.splitTheta 845062665 (.splitTheta 841082438
+  (.splitTheta 837102212 (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨835112098, 838097269⟩)
+  (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨838097268, 842077496⟩)) (.covered
+  .firstPositive ⟨33554432, 40265319⟩ ⟨842077495, 846057723⟩)) (.splitTheta 849042892
+  (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨846057722, 850037950⟩) (.covered
+  .firstPositive ⟨33554432, 40265319⟩ ⟨850037949, 855013233⟩))) (.splitTheta 844067608
+  (.splitTheta 838594797 (.splitTheta 837102212 (.splitTheta 835609627 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨835112098, 836107156⟩) (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨836107155, 837599741⟩)) (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨837599740, 839092326⟩)) (.splitTheta 842077495 (.splitTheta 840087382 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨839092325, 840584911⟩) (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨840584910, 842575024⟩)) (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨842575023, 844565138⟩))) (.splitTheta 848545364 (.splitTheta 846057722 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨844565137, 846555251⟩) (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨846555250, 849042893⟩)) (.splitTheta 851033005 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨849042892, 851530535⟩) (.splitTheta 854018175 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨851530534, 854515705⟩) .empty)))))) (.splitTheta
+  837183078 (.splitPhi 42144366 (.splitTheta 835505356 .empty (.covered .firstPositive
+  ⟨42144366, 43739775⟩ ⟨835505356, 838860801⟩)) (.splitTheta 835609627 (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨835112098, 835858392⟩) (.splitTheta 836355919
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨835858391, 836604684⟩) (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨836604683, 837350977⟩)))) (.splitTheta 845560194
+  (.splitTheta 841082438 (.splitTheta 839092325 (.splitTheta 838097268 (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨837350976, 838346034⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨838346033, 839341090⟩)) (.splitTheta 840087382 (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨839341089, 840336147⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨840336146, 841331204⟩))) (.splitTheta 843072552 (.splitTheta 842077495
+  (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨841331203, 842326260⟩) (.covered
+  .firstPositive ⟨43620761, 45298484⟩ ⟨842326259, 843321317⟩)) (.splitTheta 844316373
+  (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨843321316, 844565138⟩) (.covered
+  .firstPositive ⟨43620761, 45298484⟩ ⟨844565137, 845808959⟩)))) (.splitTheta 850286713
+  (.splitTheta 848545364 (.splitTheta 847052779 (.covered .firstPositive ⟨43620761, 45298484⟩
+  ⟨845808958, 847301544⟩) (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨847301543,
+  848794129⟩)) (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨848794128, 850535478⟩))
+  (.splitTheta 852276826 (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨850535477, 852525591⟩)
+  (.splitTheta 854266939 (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨852525590, 854515705⟩)
+  (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨854515704, 855013233⟩))))))) (.splitTheta
+  837848504 (.splitTheta 835858391 (.splitPhi 44537479 (.splitPhi 43739774 .empty (.covered
+  .secondNegative ⟨43739774, 45335184⟩ ⟨835505356, 836344218⟩)) (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨835112098, 836107156⟩)) (.splitTheta 836853448 (.splitPhi 44537479
+  (.covered .secondNegative ⟨43739774, 45335184⟩ ⟨836344217, 837183079⟩) (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨836107155, 837102213⟩)) (.splitPhi 44537479 (.splitPhi
+  43739774 .empty (.covered .secondNegative ⟨43739774, 45335184⟩ ⟨837183078, 838021940⟩))
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨837102212, 838097269⟩)))) (.splitTheta
+  844813901 (.splitTheta 838843561 (.splitPhi 44537479 (.covered .secondNegative ⟨43739774,
+  45335184⟩ ⟨838021939, 838860801⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨838097268,
+  839092326⟩)) (.splitTheta 842326259 (.splitTheta 841082438 (.splitTheta 839838618 (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨839092325, 840087383⟩) (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨840087382, 841331204⟩)) (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨841331203, 842575024⟩)) (.splitTheta 843570080 (.covered .secondNegative ⟨45298483,
+  46976205⟩ ⟨842575023, 843818845⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨843818844,
+  845062666⟩)))) (.splitTheta 850286713 (.splitTheta 847301543 (.splitTheta 846057722
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨845062665, 846306487⟩) (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨846306486, 847550308⟩)) (.splitTheta 848794128
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨847550307, 849042893⟩) (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨849042892, 850535478⟩))) (.splitTheta 851779298
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨850535477, 852028063⟩) (.splitTheta
+  853271883 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨852028062, 853520648⟩) (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨853520647, 855013233⟩)))))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
-  .splitPhi 45298483 (.splitTheta 834666496 (.splitTheta 799434342 (.splitTheta 729808896
-    (.splitTheta 728131174 (.splitPhi 42343792 (.splitTheta 725404876 (.splitTheta 724985446
-    (.splitTheta 724775731 (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨724775731, 724985447⟩)
-    (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨724985446, 725195162⟩)) (.splitTheta
-    725195161 (.covered .firstNegative ⟨42144366, 42543219⟩ ⟨725195161, 725404877⟩) (.covered
-    .firstNegative ⟨42144366, 42543219⟩ ⟨725404876, 725614593⟩))) (.splitPhi 42144366
-    (.splitTheta 726663168 (.splitTheta 725824307 (.covered .firstNegative ⟨42144366, 42343793⟩
-    ⟨725614592, 726034023⟩) (.splitTheta 726243737 (.covered .firstNegative ⟨42144366, 42343793⟩
-    ⟨726034022, 726453453⟩) (.covered .firstNegative ⟨42144366, 42343793⟩ ⟨726453452,
-    726872884⟩))) (.splitTheta 727292313 (.splitTheta 727082598 (.covered .firstNegative
-    ⟨42144366, 42343793⟩ ⟨726872883, 727292314⟩) .empty) .empty)) (.splitTheta 726453452
-    (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨725614592, 726663169⟩) (.splitTheta 727292313
-    (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨726663168, 727502029⟩) (.covered
-    .firstNegative ⟨42343792, 42543219⟩ ⟨727502028, 728340890⟩))))) (.splitTheta 726453452
-    (.splitPhi 42543218 (.splitTheta 725614592 (.covered .firstNegative ⟨42543218, 42942071⟩
-    ⟨724775731, 726034023⟩) (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨726034022,
-    726872884⟩)) (.splitPhi 42942070 .empty (.splitTheta 724775731 .empty (.covered
-    .firstNegative ⟨43739774, 45335184⟩ ⟨726453452, 727292314⟩)))) (.splitTheta 727292313
-    (.splitPhi 42543218 (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨726872883, 727711745⟩)
-    (.splitPhi 42942070 .empty (.covered .firstNegative ⟨43739774, 45335184⟩ ⟨727292313,
-    728131175⟩))) (.splitPhi 42543218 (.covered .firstNegative ⟨42543218, 42942071⟩ ⟨727711744,
-    728550605⟩) (.splitPhi 42942070 .empty (.covered .firstNegative ⟨43739774, 45335184⟩
-    ⟨728131174, 728970036⟩)))))) (.splitPhi 42244079 (.splitTheta 729074892 (.splitTheta
-    728760320 (.splitTheta 728550604 (.splitTheta 728340889 .empty (.covered .firstNegative
-    ⟨42144366, 42343793⟩ ⟨728550604, 728655463⟩)) (.splitTheta 728655462 (.covered
-    .firstNegative ⟨42144366, 42343793⟩ ⟨728655462, 728760321⟩) (.covered .firstNegative
-    ⟨42144366, 42343793⟩ ⟨728760320, 728865178⟩))) (.splitTheta 728865177 (.covered
-    .firstNegative ⟨42144366, 42343793⟩ ⟨728865177, 728970036⟩) (.splitTheta 728970035 (.covered
-    .firstNegative ⟨42144366, 42343793⟩ ⟨728970035, 729074893⟩) (.covered .firstNegative
-    ⟨42144366, 42343793⟩ ⟨729074892, 729179751⟩)))) (.splitTheta 729179750 (.covered
-    .firstNegative ⟨42144366, 42343793⟩ ⟨729179750, 729284609⟩) (.splitPhi 42144366 (.splitTheta
-    729389465 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729284608, 729494324⟩) (.splitTheta
-    729599180 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729494323, 729704039⟩) (.covered
-    .firstNegative ⟨42144366, 42244080⟩ ⟨729704038, 729913754⟩))) (.splitTheta 729704038
-    (.covered .firstNegative ⟨42244079, 42343793⟩ ⟨729284608, 729808897⟩) (.covered
-    .firstNegative ⟨42244079, 42343793⟩ ⟨729808896, 730228327⟩))))) (.splitPhi 42343792
-    (.splitTheta 728760320 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨728340889, 728970036⟩)
-    (.splitTheta 729389465 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨728970035, 729599181⟩)
-    (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨729599180, 730018612⟩))) (.splitTheta
-    728970035 (.splitPhi 42543218 .empty (.splitPhi 42942070 .empty (.covered .firstNegative
-    ⟨43739774, 45335184⟩ ⟨728970035, 729808897⟩))) (.splitPhi 42543218 .empty (.splitPhi
-    43340922 (.covered .firstNegative ⟨42942070, 43739775⟩ ⟨729808896, 730228327⟩) (.covered
-    .firstNegative ⟨43739774, 45335184⟩ ⟨729808896, 730647757⟩))))))) (.splitTheta 730909900
-    (.splitPhi 42194223 (.splitTheta 730647756 (.splitTheta 730228326 (.splitTheta 730018611
-    (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨729913753, 730123469⟩) .empty) .empty)
-    (.splitTheta 730805043 (.splitTheta 730752614 (.covered .firstNegative ⟨42144366, 42244080⟩
-    ⟨730752614, 730805044⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730805043,
-    730857473⟩)) (.splitTheta 730857472 (.covered .firstNegative ⟨42144366, 42244080⟩
-    ⟨730857472, 730909901⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730909900,
-    730962330⟩)))) (.splitPhi 42244079 (.splitTheta 730123468 (.covered .firstNegative
-    ⟨42244079, 42343793⟩ ⟨729808896, 730228327⟩) (.splitTheta 730542899 (.covered .firstNegative
-    ⟨42244079, 42343793⟩ ⟨730228326, 730647757⟩) (.covered .firstNegative ⟨42244079, 42343793⟩
-    ⟨730647756, 730962330⟩))) (.splitPhi 42543218 (.splitTheta 730228326 (.splitPhi 42343792
-    (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨730018611, 730438042⟩) .empty) (.splitPhi
-    42343792 (.splitTheta 730647756 (.covered .firstNegative ⟨42343792, 42543219⟩ ⟨730438041,
-    730857473⟩) .empty) .empty)) (.splitPhi 43340922 (.splitTheta 730228326 (.covered
-    .firstNegative ⟨42942070, 43739775⟩ ⟨730228326, 730647757⟩) (.covered .firstNegative
-    ⟨42942070, 43739775⟩ ⟨730647756, 731067188⟩)) (.covered .firstNegative ⟨43739774, 45335184⟩
-    ⟨730647756, 731486618⟩))))) (.splitTheta 731434188 (.splitPhi 42194223 (.splitTheta
-    731067187 (.splitTheta 730962329 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨730962329,
-    731014759⟩) (.splitTheta 731014758 (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨731014758,
-    731067188⟩) (.covered .firstNegative ⟨42144366, 42244080⟩ ⟨731067187, 731119617⟩)))
-    (.splitPhi 42144366 (.splitTheta 731276902 (.splitTheta 731172044 (.covered .firstNegative
-    ⟨42144366, 42194224⟩ ⟨731119616, 731224474⟩) (.covered .firstNegative ⟨42144366, 42194224⟩
-    ⟨731224473, 731329332⟩)) (.splitTheta 731381760 (.covered .firstNegative ⟨42144366,
-    42194224⟩ ⟨731329331, 731434189⟩) .empty)) (.splitTheta 731329331 (.covered .firstNegative
-    ⟨42194223, 42244080⟩ ⟨731119616, 731381761⟩) (.covered .firstNegative ⟨42194223, 42244080⟩
-    ⟨731381760, 731486618⟩)))) (.splitPhi 42244079 (.splitTheta 731172044 (.covered
-    .firstNegative ⟨42244079, 42343793⟩ ⟨730962329, 731276903⟩) (.covered .firstNegative
-    ⟨42244079, 42343793⟩ ⟨731276902, 731486618⟩)) (.splitPhi 42343792 .empty (.splitPhi 42543218
-    .empty (.covered .firstNegative ⟨42942070, 43739775⟩ ⟨731067187, 731486618⟩)))))
-    (.splitTheta 798595481 (.splitPhi 41901306 (.splitTheta 751619276 (.covered .firstPositive
-    ⟨41819308, 41983306⟩ ⟨751619276, 753296999⟩) (.covered .firstPositive ⟨41819308, 41983306⟩
-    ⟨753296998, 754974721⟩)) (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨798595481,
-    799434343⟩)) (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨799434342, 800273204⟩)))))
-    (.splitPhi 42942070 (.splitTheta 802789785 (.splitTheta 801112064 (.splitTheta 800273203
-    (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨800273203, 801112065⟩) (.covered
-    .firstPositive ⟨42144366, 43739775⟩ ⟨801112064, 801950925⟩)) (.splitTheta 801950924
-    (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨801950924, 802789786⟩) (.covered
-    .firstPositive ⟨42144366, 43739775⟩ ⟨802789785, 803628647⟩))) (.splitTheta 832149913 .empty
-    (.covered .firstPositive ⟨42144366, 43739775⟩ ⟨832149913, 835505357⟩))) (.splitTheta
-    832988774 (.splitTheta 832149913 (.splitPhi 43739774 .empty (.covered .secondNegative
-    ⟨43739774, 45335184⟩ ⟨832149913, 832988775⟩)) (.covered .secondNegative ⟨43739774, 45335184⟩
-    ⟨832988774, 833827636⟩)) (.splitTheta 833827635 (.splitPhi 43739774 .empty (.covered
-    .secondNegative ⟨43739774, 45335184⟩ ⟨833827635, 834666497⟩)) (.covered .secondNegative
-    ⟨43739774, 45335184⟩ ⟨834666496, 835505357⟩))))) (.splitPhi 43620761 (.splitPhi 40265318
-    (.splitPhi 26843545 (.splitPhi 13421772 (.splitPhi 0 .empty (.covered .firstPositive
-    ⟨13421772, 26843546⟩ ⟨835112098, 858993460⟩)) (.covered .firstPositive ⟨26843545, 33554433⟩
-    ⟨835112098, 855013233⟩)) (.splitPhi 33554432 (.splitTheta 845062665 (.splitTheta 841082438
-    (.splitTheta 837102212 (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨835112098, 838097269⟩)
-    (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨838097268, 842077496⟩)) (.covered
-    .firstPositive ⟨33554432, 40265319⟩ ⟨842077495, 846057723⟩)) (.splitTheta 849042892
-    (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨846057722, 850037950⟩) (.covered
-    .firstPositive ⟨33554432, 40265319⟩ ⟨850037949, 855013233⟩))) (.splitTheta 844067608
-    (.splitTheta 838594797 (.splitTheta 837102212 (.splitTheta 835609627 (.covered
-    .firstPositive ⟨40265318, 43620762⟩ ⟨835112098, 836107156⟩) (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨836107155, 837599741⟩)) (.covered .firstPositive ⟨40265318, 43620762⟩
-    ⟨837599740, 839092326⟩)) (.splitTheta 842077495 (.splitTheta 840087382 (.covered
-    .firstPositive ⟨40265318, 43620762⟩ ⟨839092325, 840584911⟩) (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨840584910, 842575024⟩)) (.covered .firstPositive ⟨40265318, 43620762⟩
-    ⟨842575023, 844565138⟩))) (.splitTheta 848545364 (.splitTheta 846057722 (.covered
-    .firstPositive ⟨40265318, 43620762⟩ ⟨844565137, 846555251⟩) (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨846555250, 849042893⟩)) (.splitTheta 851033005 (.covered
-    .firstPositive ⟨40265318, 43620762⟩ ⟨849042892, 851530535⟩) (.splitTheta 854018175 (.covered
-    .firstPositive ⟨40265318, 43620762⟩ ⟨851530534, 854515705⟩) .empty)))))) (.splitTheta
-    837183078 (.splitPhi 42144366 (.splitTheta 835505356 .empty (.covered .firstPositive
-    ⟨42144366, 43739775⟩ ⟨835505356, 838860801⟩)) (.splitTheta 835609627 (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨835112098, 835858392⟩) (.splitTheta 836355919
-    (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨835858391, 836604684⟩) (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨836604683, 837350977⟩)))) (.splitTheta 845560194
-    (.splitTheta 841082438 (.splitTheta 839092325 (.splitTheta 838097268 (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨837350976, 838346034⟩) (.covered .secondNegative
-    ⟨43620761, 45298484⟩ ⟨838346033, 839341090⟩)) (.splitTheta 840087382 (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨839341089, 840336147⟩) (.covered .secondNegative
-    ⟨43620761, 45298484⟩ ⟨840336146, 841331204⟩))) (.splitTheta 843072552 (.splitTheta 842077495
-    (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨841331203, 842326260⟩) (.covered
-    .firstPositive ⟨43620761, 45298484⟩ ⟨842326259, 843321317⟩)) (.splitTheta 844316373
-    (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨843321316, 844565138⟩) (.covered
-    .firstPositive ⟨43620761, 45298484⟩ ⟨844565137, 845808959⟩)))) (.splitTheta 850286713
-    (.splitTheta 848545364 (.splitTheta 847052779 (.covered .firstPositive ⟨43620761, 45298484⟩
-    ⟨845808958, 847301544⟩) (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨847301543,
-    848794129⟩)) (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨848794128, 850535478⟩))
-    (.splitTheta 852276826 (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨850535477, 852525591⟩)
-    (.splitTheta 854266939 (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨852525590, 854515705⟩)
-    (.covered .firstPositive ⟨43620761, 45298484⟩ ⟨854515704, 855013233⟩))))))) (.splitTheta
-    837848504 (.splitTheta 835858391 (.splitPhi 44537479 (.splitPhi 43739774 .empty (.covered
-    .secondNegative ⟨43739774, 45335184⟩ ⟨835505356, 836344218⟩)) (.covered .secondNegative
-    ⟨45298483, 46976205⟩ ⟨835112098, 836107156⟩)) (.splitTheta 836853448 (.splitPhi 44537479
-    (.covered .secondNegative ⟨43739774, 45335184⟩ ⟨836344217, 837183079⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨836107155, 837102213⟩)) (.splitPhi 44537479 (.splitPhi
-    43739774 .empty (.covered .secondNegative ⟨43739774, 45335184⟩ ⟨837183078, 838021940⟩))
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨837102212, 838097269⟩)))) (.splitTheta
-    844813901 (.splitTheta 838843561 (.splitPhi 44537479 (.covered .secondNegative ⟨43739774,
-    45335184⟩ ⟨838021939, 838860801⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨838097268,
-    839092326⟩)) (.splitTheta 842326259 (.splitTheta 841082438 (.splitTheta 839838618 (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨839092325, 840087383⟩) (.covered .secondNegative
-    ⟨45298483, 46976205⟩ ⟨840087382, 841331204⟩)) (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨841331203, 842575024⟩)) (.splitTheta 843570080 (.covered .secondNegative ⟨45298483,
-    46976205⟩ ⟨842575023, 843818845⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨843818844,
-    845062666⟩)))) (.splitTheta 850286713 (.splitTheta 847301543 (.splitTheta 846057722
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨845062665, 846306487⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨846306486, 847550308⟩)) (.splitTheta 848794128
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨847550307, 849042893⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨849042892, 850535478⟩))) (.splitTheta 851779298
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨850535477, 852028063⟩) (.splitTheta
-    853271883 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨852028062, 853520648⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨853520647, 855013233⟩)))))))) (.splitPhi 47728295
+  .splitPhi 45298483 coverPart0 (.splitPhi 47728295
     (.splitTheta 835112098 (.splitTheta 832988774 (.splitTheta 832149913 (.splitTheta 729808896
     (.splitTheta 726453452 (.splitTheta 724775731 (.covered .firstNegative ⟨45335183, 48526001⟩
     ⟨724775731, 726453453⟩) (.covered .firstNegative ⟨45335183, 48526001⟩ ⟨726453452,
@@ -536,207 +545,195 @@ end GerverSofa.PartE.ReplayData.Bundle002
 namespace GerverSofa.PartE.ReplayData.Bundle003
 
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
-def cover : RectangleCover :=
-  .splitTheta 781818265 (.splitPhi 42144366 (.splitTheta 751619276 (.splitTheta 741552947
-    (.splitTheta 729808896 (.splitTheta 724775731 (.splitPhi 39277350 (.splitTheta 701287628
-    (.splitPhi 38949355 (.splitTheta 697932185 (.covered .firstPositive ⟨38867356, 39031355⟩
-    ⟨697932185, 699609908⟩) (.covered .firstPositive ⟨38867356, 39031355⟩ ⟨699609907,
-    701287629⟩)) (.covered .firstPositive ⟨39031354, 39195352⟩ ⟨701287628, 702965351⟩))
-    (.splitPhi 39113352 (.covered .firstPositive ⟨39031354, 39195352⟩ ⟨702965350, 704643073⟩)
-    (.splitTheta 704643072 (.covered .firstPositive ⟨39195351, 39359349⟩ ⟨704643072, 706320794⟩)
-    (.covered .firstPositive ⟨39195351, 39359349⟩ ⟨706320793, 707998516⟩)))) (.splitPhi 40425331
-    (.splitPhi 40343332 .empty (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨724775731,
-    726453453⟩)) (.splitPhi 40507329 .empty (.covered .firstPositive ⟨40343332, 40671328⟩
-    ⟨724775731, 726453453⟩)))) (.splitTheta 726453452 (.covered .firstPositive ⟨40343332,
-    40671328⟩ ⟨726453452, 728131175⟩) (.splitPhi 40343332 (.covered .firstPositive ⟨40343332,
-    40507330⟩ ⟨728131174, 731486618⟩) (.splitTheta 728131174 (.splitPhi 40507329 .empty
-    (.covered .firstPositive ⟨40507329, 40671328⟩ ⟨728131174, 729808897⟩)) (.covered
-    .firstPositive ⟨40507329, 40671328⟩ ⟨729808896, 731486618⟩))))) (.splitTheta 734842060
-    (.splitTheta 731486617 (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨731486617, 734842061⟩)
-    (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨734842060, 738197505⟩)) (.splitTheta
-    738197504 (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨738197504, 741552948⟩) (.covered
-    .firstPositive ⟨40343332, 40671328⟩ ⟨741552947, 744908391⟩)))) (.splitPhi 36735392 (.covered
-    .firstPositive ⟨36735392, 37391382⟩ ⟨751619276, 765041050⟩) (.splitPhi 37391381 (.covered
-    .firstPositive ⟨37391381, 38047371⟩ ⟨751619276, 765041050⟩) (.splitTheta 744908390 (.covered
-    .firstPositive ⟨40343332, 40671328⟩ ⟨744908390, 748263834⟩) (.covered .firstPositive
-    ⟨40343332, 40671328⟩ ⟨748263833, 751619277⟩))))) (.splitPhi 37391381 (.covered
-    .firstPositive ⟨36735392, 38047371⟩ ⟨765041049, 778462823⟩) (.splitTheta 780140544
-    (.splitTheta 778462822 .empty (.splitTheta 779301683 (.covered .firstPositive ⟨42144366,
-    42942071⟩ ⟨778462822, 780979405⟩) .empty)) (.splitTheta 780979404 (.covered .firstPositive
-    ⟨42144366, 42942071⟩ ⟨780979404, 783495988⟩) .empty)))) (.splitPhi 44537479 (.splitTheta
-    780140544 (.splitTheta 779301683 (.splitTheta 778462822 (.splitPhi 43739774 (.splitPhi
-    42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨778462822, 779301684⟩) .empty)
-    (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨778462822, 779301684⟩)) (.splitPhi 43739774
-    (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨779301683, 780140545⟩)
-    (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨779301683, 780140545⟩)) (.covered
-    .secondNegative ⟨44537479, 45335184⟩ ⟨779301683, 780140545⟩))) (.splitPhi 43739774
-    (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨780140544, 780979405⟩)
-    .empty) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨780140544, 780979405⟩)))
-    (.splitTheta 780979404 (.splitPhi 43739774 (.splitPhi 42942070 (.covered .secondNegative
-    ⟨42942070, 43739775⟩ ⟨780979404, 781818266⟩) (.covered .secondNegative ⟨43739774, 44537480⟩
-    ⟨780979404, 781818266⟩)) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨780979404,
-    781818266⟩)) (.splitPhi 43739774 (.splitPhi 42942070 (.covered .secondNegative ⟨42942070,
-    43739775⟩ ⟨781818265, 782657127⟩) .empty) (.covered .secondNegative ⟨44537479, 45335184⟩
-    ⟨781818265, 782657127⟩)))) (.splitPhi 45335183 (.splitTheta 779301683 (.splitTheta 778462822
-    .empty (.covered .secondNegative ⟨45335183, 46132888⟩ ⟨779301683, 780140545⟩)) (.splitTheta
-    780140544 .empty (.splitTheta 780979404 (.covered .secondNegative ⟨45335183, 46132888⟩
-    ⟨780979404, 781818266⟩) .empty))) (.splitPhi 46132887 (.splitTheta 780140544 (.covered
-    .firstNegative ⟨46132887, 46930592⟩ ⟨778462822, 780979405⟩) (.covered .firstNegative
-    ⟨46132887, 46930592⟩ ⟨780979404, 782657127⟩)) (.splitTheta 778462822 (.covered
-    .firstNegative ⟨46930591, 48526001⟩ ⟨778462822, 780140545⟩) (.splitTheta 780140544 (.covered
-    .firstNegative ⟨46930591, 48526001⟩ ⟨780140544, 781818266⟩) (.covered .firstNegative
-    ⟨46930591, 48526001⟩ ⟨781818265, 783495988⟩))))))) (.splitPhi 44537479 (.splitPhi 42144366
-    (.splitPhi 33554432 (.splitPhi 13421772 (.splitPhi 0 .empty (.covered .firstPositive
-    ⟨13421772, 26843546⟩ ⟨819191191, 835112099⟩)) (.splitPhi 26843545 (.covered .firstPositive
-    ⟨26843545, 33554433⟩ ⟨819191191, 835112099⟩) (.splitTheta 826156588 (.splitTheta 822176362
-    (.splitTheta 820186248 .empty (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨821181305,
-    823171419⟩)) (.splitTheta 824166475 (.covered .firstPositive ⟨33554432, 40265319⟩
-    ⟨823171418, 825161533⟩) (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨825161532,
-    827151646⟩))) (.splitTheta 831131872 (.splitTheta 828146702 (.covered .firstPositive
-    ⟨33554432, 40265319⟩ ⟨827151645, 829141759⟩) (.covered .firstPositive ⟨33554432, 40265319⟩
-    ⟨829141758, 832126929⟩)) (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨832126928,
-    835112099⟩))))) (.splitPhi 41943040 (.splitTheta 824415239 (.splitPhi 40265318 (.covered
-    .firstPositive ⟨40265318, 41943041⟩ ⟨817698606, 824664004⟩) (.splitTheta 820186248 (.covered
-    .firstPositive ⟨41943040, 43620762⟩ ⟨817201078, 820435013⟩) (.splitTheta 823917711 (.covered
-    .firstPositive ⟨41943040, 43620762⟩ ⟨820435012, 824166476⟩) (.covered .firstPositive
-    ⟨41943040, 43620762⟩ ⟨824166475, 824664004⟩)))) (.splitTheta 826654117 (.splitTheta
-    825410296 (.splitTheta 824912767 (.splitTheta 824664003 (.covered .firstPositive ⟨40265318,
-    43620762⟩ ⟨824664003, 824912768⟩) (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨824912767,
-    825161533⟩)) (.splitTheta 825161532 (.covered .firstPositive ⟨40265318, 43620762⟩
-    ⟨825161532, 825410297⟩) (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨825410296,
-    825659061⟩))) (.splitTheta 825907824 (.splitTheta 825659060 (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨825659060, 825907825⟩) (.covered .firstPositive ⟨40265318, 43620762⟩
-    ⟨825907824, 826156589⟩)) (.splitTheta 826156588 (.covered .firstPositive ⟨40265318,
-    43620762⟩ ⟨826156588, 826405353⟩) (.splitTheta 826405352 (.covered .firstPositive ⟨40265318,
-    43620762⟩ ⟨826405352, 826654118⟩) (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨826654117,
-    826902882⟩))))) (.splitTheta 830136815 (.splitTheta 827649173 (.splitTheta 826902881
-    (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨826902881, 827151646⟩) .empty) .empty)
-    (.splitTheta 832126928 (.splitTheta 831131872 .empty (.covered .firstPositive ⟨40265318,
-    43620762⟩ ⟨831629400, 832624458⟩)) (.splitTheta 833121985 (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨832624457, 833619514⟩) (.splitTheta 834117042 (.covered .firstPositive
-    ⟨40265318, 43620762⟩ ⟨833619513, 834614571⟩) .empty)))))) (.splitTheta 782657126 (.covered
-    .firstPositive ⟨42144366, 42942071⟩ ⟨780979404, 783495988⟩) (.splitTheta 783495987 .empty
-    (.covered .firstPositive ⟨42144366, 42942071⟩ ⟨783495987, 785173709⟩))))) (.splitTheta
-    784334848 (.splitPhi 43739774 (.splitPhi 42942070 (.splitTheta 782657126 (.covered
-    .secondNegative ⟨42942070, 43739775⟩ ⟨782657126, 783495988⟩) (.splitTheta 783495987
-    (.covered .firstPositive ⟨42942070, 43739775⟩ ⟨783495987, 784334849⟩) (.covered
-    .firstPositive ⟨42942070, 43739775⟩ ⟨784334848, 785173709⟩))) (.splitTheta 782657126
-    (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨782657126, 783495988⟩) (.splitTheta
-    783495987 .empty (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨784334848, 785173709⟩))))
-    (.splitTheta 782657126 (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨782657126,
-    783495988⟩) (.splitTheta 783495987 (.covered .secondNegative ⟨44537479, 45335184⟩
-    ⟨783495987, 784334849⟩) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨784334848,
-    785173709⟩)))) (.splitTheta 825410296 (.splitTheta 820683776 (.splitTheta 818444899
-    (.splitTheta 817325460 (.splitTheta 817201078 (.covered .secondNegative ⟨43620761, 45298484⟩
-    ⟨817201078, 817325461⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨817325460,
-    817449843⟩)) .empty) .empty) (.splitTheta 822922654 .empty (.splitTheta 823917711
-    (.splitTheta 823420182 .empty (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨823668947,
-    824166476⟩)) (.splitTheta 824415239 (.covered .secondNegative ⟨43620761, 45298484⟩
-    ⟨824166475, 824664004⟩) (.splitTheta 824912767 (.covered .secondNegative ⟨43620761,
-    45298484⟩ ⟨824664003, 825161533⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨825161532,
-    825659061⟩)))))) (.splitTheta 829888051 (.splitTheta 827400409 (.splitTheta 826405352
-    (.splitTheta 825907824 (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨825659060,
-    826156589⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨826156588, 826654118⟩))
-    (.splitTheta 826902881 (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨826654117,
-    827151646⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨827151645, 827649174⟩)))
-    (.splitTheta 828395466 (.splitTheta 827897937 (.covered .secondNegative ⟨43620761, 45298484⟩
-    ⟨827649173, 828146703⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨828146702,
-    828644231⟩)) (.splitTheta 828892994 (.covered .secondNegative ⟨43620761, 45298484⟩
-    ⟨828644230, 829141759⟩) (.splitTheta 829390522 (.covered .secondNegative ⟨43620761,
-    45298484⟩ ⟨829141758, 829639288⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨829639287,
-    830136816⟩))))) (.splitTheta 832126928 (.splitTheta 830634343 (.covered .secondNegative
-    ⟨43620761, 45298484⟩ ⟨830136815, 830883108⟩) (.splitTheta 831380636 (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨830883107, 831629401⟩) (.covered .secondNegative
-    ⟨43620761, 45298484⟩ ⟨831629400, 832375693⟩))) (.splitTheta 833619513 (.splitTheta 832873221
-    (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨832375692, 833121986⟩) (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨833121985, 833868279⟩)) (.splitTheta 834365806
-    (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨833868278, 834614571⟩) (.covered
-    .secondNegative ⟨43620761, 45298484⟩ ⟨834614570, 835112099⟩)))))))) (.splitPhi 46930591
-    (.splitTheta 783495987 (.splitPhi 45335183 (.splitTheta 782657126 (.covered .secondNegative
-    ⟨45335183, 46132888⟩ ⟨782657126, 783495988⟩) .empty) (.splitPhi 46132887 (.covered
-    .firstNegative ⟨46132887, 46930592⟩ ⟨782657126, 784334849⟩) (.covered .firstNegative
-    ⟨46930591, 48526001⟩ ⟨783495987, 785173709⟩))) (.splitTheta 823420182 (.splitTheta 817947371
-    (.splitPhi 45335183 (.splitPhi 45298483 .empty (.covered .secondNegative ⟨45335183,
-    46132888⟩ ⟨784334848, 785173709⟩)) (.covered .firstNegative ⟨46132887, 46930592⟩ ⟨784334848,
-    785173709⟩)) (.splitTheta 820435012 (.splitTheta 818942427 .empty (.splitTheta 819439956
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨819191191, 819688721⟩) (.splitTheta
-    819937484 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨819688720, 820186249⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨820186248, 820683777⟩)))) (.splitTheta 821927597
-    (.splitTheta 820932541 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨820683776,
-    821181306⟩) (.splitTheta 821430069 (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨821181305, 821678834⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨821678833,
-    822176363⟩))) (.splitTheta 822425126 (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨822176362, 822673891⟩) (.splitTheta 822922654 (.covered .secondNegative ⟨45298483,
-    46976205⟩ ⟨822673890, 823171419⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨823171418,
-    823668948⟩)))))) (.splitTheta 829141758 (.splitTheta 826156588 (.splitTheta 824912767
-    (.splitTheta 823917711 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨823668947,
-    824166476⟩) (.splitTheta 824415239 (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨824166475, 824664004⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨824664003,
-    825161533⟩))) (.splitTheta 825410296 (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨825161532, 825659061⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨825659060,
-    826405353⟩))) (.splitTheta 827649173 (.splitTheta 826902881 (.covered .secondNegative
-    ⟨45298483, 46976205⟩ ⟨826405352, 827151646⟩) (.covered .secondNegative ⟨45298483, 46976205⟩
-    ⟨827151645, 827897938⟩)) (.splitTheta 828395466 (.covered .secondNegative ⟨45298483,
-    46976205⟩ ⟨827897937, 828644231⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨828644230,
-    829390523⟩)))) (.splitTheta 832126928 (.splitTheta 830634343 (.splitTheta 829888051
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨829390522, 830136816⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨830136815, 830883108⟩)) (.splitTheta 831380636
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨830883107, 831629401⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨831629400, 832375693⟩))) (.splitTheta 833121985
-    (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨832375692, 833370750⟩) (.splitTheta
-    834117042 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨833370749, 834365807⟩) (.covered
-    .secondNegative ⟨45298483, 46976205⟩ ⟨834365806, 835112099⟩))))))) (.splitPhi 48653926
-    (.splitPhi 46976204 (.splitTheta 825410296 (.splitTheta 820932541 (.splitTheta 818942427
-    (.splitTheta 817947371 (.splitTheta 817449842 (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨817201078, 817698607⟩) (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨817698606,
-    818196136⟩)) (.splitTheta 818444899 (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨818196135, 818693664⟩) (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨818693663,
-    819191192⟩))) (.splitTheta 819937484 (.splitTheta 819439956 (.covered .secondNegative
-    ⟨46976204, 48653927⟩ ⟨819191191, 819688721⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨819688720, 820186249⟩)) (.splitTheta 820435012 (.covered .secondNegative ⟨46976204,
-    48653927⟩ ⟨820186248, 820683777⟩) (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨820683776,
-    821181306⟩)))) (.splitTheta 823171418 (.splitTheta 821678833 (.covered .secondNegative
-    ⟨46976204, 48653927⟩ ⟨821181305, 821927598⟩) (.splitTheta 822425126 (.covered
-    .secondNegative ⟨46976204, 48653927⟩ ⟨821927597, 822673891⟩) (.covered .secondNegative
-    ⟨46976204, 48653927⟩ ⟨822673890, 823420183⟩))) (.splitTheta 823917711 (.covered
-    .secondNegative ⟨46976204, 48653927⟩ ⟨823420182, 824166476⟩) (.splitTheta 824664003
-    (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨824166475, 824912768⟩) (.covered
-    .secondNegative ⟨46976204, 48653927⟩ ⟨824912767, 825659061⟩))))) (.splitTheta 829639287
-    (.splitTheta 827649173 (.splitTheta 826156588 (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨825659060, 826405353⟩) (.splitTheta 826902881 (.covered .secondNegative ⟨46976204,
-    48653927⟩ ⟨826405352, 827151646⟩) (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨827151645,
-    827897938⟩))) (.splitTheta 828644230 (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨827897937, 828892995⟩) (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨828892994,
-    829888052⟩))) (.splitTheta 831629400 (.splitTheta 830634343 (.covered .secondNegative
-    ⟨46976204, 48653927⟩ ⟨829888051, 830883108⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨830883107, 831878165⟩)) (.splitTheta 832624457 (.covered .secondNegative ⟨46976204,
-    48653927⟩ ⟨831878164, 832873222⟩) (.splitTheta 833619513 (.covered .secondNegative
-    ⟨46976204, 48653927⟩ ⟨832873221, 833868279⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
-    ⟨833868278, 834365807⟩)))))) (.splitTheta 825161532 (.splitTheta 819937484 (.covered
-    .firstNegative ⟨48653926, 50331649⟩ ⟨817201078, 820186249⟩) (.splitTheta 822673890 (.covered
-    .firstNegative ⟨48653926, 50331649⟩ ⟨820186248, 822922655⟩) (.covered .firstNegative
-    ⟨48653926, 50331649⟩ ⟨822922654, 825410297⟩))) (.splitTheta 829390522 (.splitTheta 827400409
-    (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨825410296, 827649174⟩) (.covered
-    .firstNegative ⟨48653926, 50331649⟩ ⟨827649173, 829639288⟩)) (.splitTheta 831131872
-    (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨829639287, 831380637⟩) (.splitTheta 832873221
-    (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨831380636, 833121986⟩) (.covered
-    .firstNegative ⟨48653926, 50331649⟩ ⟨833121985, 834117043⟩)))))) (.splitPhi 53687091
-    (.splitTheta 820186248 (.splitPhi 50331648 (.covered .firstNegative ⟨50331648, 53687092⟩
-    ⟨817201078, 820683777⟩) (.splitTheta 815210965 (.covered .firstNegative ⟨53687091, 60397978⟩
-    ⟨811230738, 816206022⟩) (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨816206021,
-    821181306⟩))) (.splitTheta 826654117 (.splitPhi 50331648 (.splitTheta 823668947 (.covered
-    .firstNegative ⟨50331648, 53687092⟩ ⟨820683776, 824166476⟩) (.covered .firstNegative
-    ⟨50331648, 53687092⟩ ⟨824166475, 827151646⟩)) (.splitTheta 825161532 (.covered
-    .firstNegative ⟨53687091, 60397978⟩ ⟨821181305, 826156589⟩) .empty)) (.splitTheta 829141758
-    (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨827151645, 829639288⟩) (.splitTheta 831629400
-    (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨829639287, 832126929⟩) (.covered
-    .firstNegative ⟨50331648, 53687092⟩ ⟨832126928, 834117043⟩))))) (.splitPhi 60397977
-    (.covered .firstNegative ⟨60397977, 67108865⟩ ⟨811230738, 827151646⟩) (.splitPhi 67108864
-    (.covered .firstNegative ⟨67108864, 80530637⟩ ⟨811230738, 827151646⟩) (.splitPhi 80530636
-    (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨811230738, 827151646⟩) (.splitPhi 107374182
-    (.splitTheta 803270285 (.covered .firstNegative ⟨107374182, 161061274⟩ ⟨795309831,
-    811230739⟩) (.covered .firstNegative ⟨107374182, 161061274⟩ ⟨811230738, 827151646⟩))
-    (.covered .firstNegative ⟨161061273, 214748365⟩ ⟨795309831, 827151646⟩)))))))))
+def cover : RectangleCover := .splitTheta 781818265 (.splitPhi 42144366 (.splitTheta 751619276
+  (.splitTheta 741552947 (.splitTheta 729808896 (.splitTheta 724775731 (.splitPhi 39277350
+  (.splitTheta 701287628 (.splitPhi 38949355 (.splitTheta 697932185 (.covered .firstPositive
+  ⟨38867356, 39031355⟩ ⟨697932185, 699609908⟩) (.covered .firstPositive ⟨38867356, 39031355⟩
+  ⟨699609907, 701287629⟩)) (.covered .firstPositive ⟨39031354, 39195352⟩ ⟨701287628, 702965351⟩))
+  (.splitPhi 39113352 (.covered .firstPositive ⟨39031354, 39195352⟩ ⟨702965350, 704643073⟩)
+  (.splitTheta 704643072 (.covered .firstPositive ⟨39195351, 39359349⟩ ⟨704643072, 706320794⟩)
+  (.covered .firstPositive ⟨39195351, 39359349⟩ ⟨706320793, 707998516⟩)))) (.splitPhi 40425331
+  (.splitPhi 40343332 .empty (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨724775731,
+  726453453⟩)) (.splitPhi 40507329 .empty (.covered .firstPositive ⟨40343332, 40671328⟩
+  ⟨724775731, 726453453⟩)))) (.splitTheta 726453452 (.covered .firstPositive ⟨40343332, 40671328⟩
+  ⟨726453452, 728131175⟩) (.splitPhi 40343332 (.covered .firstPositive ⟨40343332, 40507330⟩
+  ⟨728131174, 731486618⟩) (.splitTheta 728131174 (.splitPhi 40507329 .empty (.covered
+  .firstPositive ⟨40507329, 40671328⟩ ⟨728131174, 729808897⟩)) (.covered .firstPositive ⟨40507329,
+  40671328⟩ ⟨729808896, 731486618⟩))))) (.splitTheta 734842060 (.splitTheta 731486617 (.covered
+  .firstPositive ⟨40343332, 40671328⟩ ⟨731486617, 734842061⟩) (.covered .firstPositive ⟨40343332,
+  40671328⟩ ⟨734842060, 738197505⟩)) (.splitTheta 738197504 (.covered .firstPositive ⟨40343332,
+  40671328⟩ ⟨738197504, 741552948⟩) (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨741552947,
+  744908391⟩)))) (.splitPhi 36735392 (.covered .firstPositive ⟨36735392, 37391382⟩ ⟨751619276,
+  765041050⟩) (.splitPhi 37391381 (.covered .firstPositive ⟨37391381, 38047371⟩ ⟨751619276,
+  765041050⟩) (.splitTheta 744908390 (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨744908390,
+  748263834⟩) (.covered .firstPositive ⟨40343332, 40671328⟩ ⟨748263833, 751619277⟩))))) (.splitPhi
+  37391381 (.covered .firstPositive ⟨36735392, 38047371⟩ ⟨765041049, 778462823⟩) (.splitTheta
+  780140544 (.splitTheta 778462822 .empty (.splitTheta 779301683 (.covered .firstPositive
+  ⟨42144366, 42942071⟩ ⟨778462822, 780979405⟩) .empty)) (.splitTheta 780979404 (.covered
+  .firstPositive ⟨42144366, 42942071⟩ ⟨780979404, 783495988⟩) .empty)))) (.splitPhi 44537479
+  (.splitTheta 780140544 (.splitTheta 779301683 (.splitTheta 778462822 (.splitPhi 43739774
+  (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨778462822, 779301684⟩)
+  .empty) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨778462822, 779301684⟩)) (.splitPhi
+  43739774 (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨779301683,
+  780140545⟩) (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨779301683, 780140545⟩)) (.covered
+  .secondNegative ⟨44537479, 45335184⟩ ⟨779301683, 780140545⟩))) (.splitPhi 43739774 (.splitPhi
+  42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨780140544, 780979405⟩) .empty)
+  (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨780140544, 780979405⟩))) (.splitTheta 780979404
+  (.splitPhi 43739774 (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩
+  ⟨780979404, 781818266⟩) (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨780979404, 781818266⟩))
+  (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨780979404, 781818266⟩)) (.splitPhi 43739774
+  (.splitPhi 42942070 (.covered .secondNegative ⟨42942070, 43739775⟩ ⟨781818265, 782657127⟩)
+  .empty) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨781818265, 782657127⟩)))) (.splitPhi
+  45335183 (.splitTheta 779301683 (.splitTheta 778462822 .empty (.covered .secondNegative
+  ⟨45335183, 46132888⟩ ⟨779301683, 780140545⟩)) (.splitTheta 780140544 .empty (.splitTheta
+  780979404 (.covered .secondNegative ⟨45335183, 46132888⟩ ⟨780979404, 781818266⟩) .empty)))
+  (.splitPhi 46132887 (.splitTheta 780140544 (.covered .firstNegative ⟨46132887, 46930592⟩
+  ⟨778462822, 780979405⟩) (.covered .firstNegative ⟨46132887, 46930592⟩ ⟨780979404, 782657127⟩))
+  (.splitTheta 778462822 (.covered .firstNegative ⟨46930591, 48526001⟩ ⟨778462822, 780140545⟩)
+  (.splitTheta 780140544 (.covered .firstNegative ⟨46930591, 48526001⟩ ⟨780140544, 781818266⟩)
+  (.covered .firstNegative ⟨46930591, 48526001⟩ ⟨781818265, 783495988⟩))))))) (.splitPhi 44537479
+  (.splitPhi 42144366 (.splitPhi 33554432 (.splitPhi 13421772 (.splitPhi 0 .empty (.covered
+  .firstPositive ⟨13421772, 26843546⟩ ⟨819191191, 835112099⟩)) (.splitPhi 26843545 (.covered
+  .firstPositive ⟨26843545, 33554433⟩ ⟨819191191, 835112099⟩) (.splitTheta 826156588 (.splitTheta
+  822176362 (.splitTheta 820186248 .empty (.covered .firstPositive ⟨33554432, 40265319⟩
+  ⟨821181305, 823171419⟩)) (.splitTheta 824166475 (.covered .firstPositive ⟨33554432, 40265319⟩
+  ⟨823171418, 825161533⟩) (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨825161532, 827151646⟩)))
+  (.splitTheta 831131872 (.splitTheta 828146702 (.covered .firstPositive ⟨33554432, 40265319⟩
+  ⟨827151645, 829141759⟩) (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨829141758, 832126929⟩))
+  (.covered .firstPositive ⟨33554432, 40265319⟩ ⟨832126928, 835112099⟩))))) (.splitPhi 41943040
+  (.splitTheta 824415239 (.splitPhi 40265318 (.covered .firstPositive ⟨40265318, 41943041⟩
+  ⟨817698606, 824664004⟩) (.splitTheta 820186248 (.covered .firstPositive ⟨41943040, 43620762⟩
+  ⟨817201078, 820435013⟩) (.splitTheta 823917711 (.covered .firstPositive ⟨41943040, 43620762⟩
+  ⟨820435012, 824166476⟩) (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨824166475, 824664004⟩))))
+  (.splitTheta 826654117 (.splitTheta 825410296 (.splitTheta 824912767 (.splitTheta 824664003
+  (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨824664003, 824912768⟩) (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨824912767, 825161533⟩)) (.splitTheta 825161532 (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨825161532, 825410297⟩) (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨825410296, 825659061⟩))) (.splitTheta 825907824 (.splitTheta 825659060 (.covered .firstPositive
+  ⟨40265318, 43620762⟩ ⟨825659060, 825907825⟩) (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨825907824, 826156589⟩)) (.splitTheta 826156588 (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨826156588, 826405353⟩) (.splitTheta 826405352 (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨826405352, 826654118⟩) (.covered .firstPositive ⟨40265318, 43620762⟩ ⟨826654117,
+  826902882⟩))))) (.splitTheta 830136815 (.splitTheta 827649173 (.splitTheta 826902881 (.covered
+  .firstPositive ⟨40265318, 43620762⟩ ⟨826902881, 827151646⟩) .empty) .empty) (.splitTheta
+  832126928 (.splitTheta 831131872 .empty (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨831629400, 832624458⟩)) (.splitTheta 833121985 (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨832624457, 833619514⟩) (.splitTheta 834117042 (.covered .firstPositive ⟨40265318, 43620762⟩
+  ⟨833619513, 834614571⟩) .empty)))))) (.splitTheta 782657126 (.covered .firstPositive ⟨42144366,
+  42942071⟩ ⟨780979404, 783495988⟩) (.splitTheta 783495987 .empty (.covered .firstPositive
+  ⟨42144366, 42942071⟩ ⟨783495987, 785173709⟩))))) (.splitTheta 784334848 (.splitPhi 43739774
+  (.splitPhi 42942070 (.splitTheta 782657126 (.covered .secondNegative ⟨42942070, 43739775⟩
+  ⟨782657126, 783495988⟩) (.splitTheta 783495987 (.covered .firstPositive ⟨42942070, 43739775⟩
+  ⟨783495987, 784334849⟩) (.covered .firstPositive ⟨42942070, 43739775⟩ ⟨784334848, 785173709⟩)))
+  (.splitTheta 782657126 (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨782657126, 783495988⟩)
+  (.splitTheta 783495987 .empty (.covered .secondNegative ⟨43739774, 44537480⟩ ⟨784334848,
+  785173709⟩)))) (.splitTheta 782657126 (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨782657126,
+  783495988⟩) (.splitTheta 783495987 (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨783495987,
+  784334849⟩) (.covered .secondNegative ⟨44537479, 45335184⟩ ⟨784334848, 785173709⟩))))
+  (.splitTheta 825410296 (.splitTheta 820683776 (.splitTheta 818444899 (.splitTheta 817325460
+  (.splitTheta 817201078 (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨817201078, 817325461⟩)
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨817325460, 817449843⟩)) .empty) .empty)
+  (.splitTheta 822922654 .empty (.splitTheta 823917711 (.splitTheta 823420182 .empty (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨823668947, 824166476⟩)) (.splitTheta 824415239 (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨824166475, 824664004⟩) (.splitTheta 824912767 (.covered
+  .secondNegative ⟨43620761, 45298484⟩ ⟨824664003, 825161533⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨825161532, 825659061⟩)))))) (.splitTheta 829888051 (.splitTheta 827400409
+  (.splitTheta 826405352 (.splitTheta 825907824 (.covered .secondNegative ⟨43620761, 45298484⟩
+  ⟨825659060, 826156589⟩) (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨826156588, 826654118⟩))
+  (.splitTheta 826902881 (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨826654117, 827151646⟩)
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨827151645, 827649174⟩))) (.splitTheta 828395466
+  (.splitTheta 827897937 (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨827649173, 828146703⟩)
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨828146702, 828644231⟩)) (.splitTheta 828892994
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨828644230, 829141759⟩) (.splitTheta 829390522
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨829141758, 829639288⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨829639287, 830136816⟩))))) (.splitTheta 832126928 (.splitTheta 830634343
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨830136815, 830883108⟩) (.splitTheta 831380636
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨830883107, 831629401⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨831629400, 832375693⟩))) (.splitTheta 833619513 (.splitTheta 832873221
+  (.covered .secondNegative ⟨43620761, 45298484⟩ ⟨832375692, 833121986⟩) (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨833121985, 833868279⟩)) (.splitTheta 834365806 (.covered .secondNegative
+  ⟨43620761, 45298484⟩ ⟨833868278, 834614571⟩) (.covered .secondNegative ⟨43620761, 45298484⟩
+  ⟨834614570, 835112099⟩)))))))) (.splitPhi 46930591 (.splitTheta 783495987 (.splitPhi 45335183
+  (.splitTheta 782657126 (.covered .secondNegative ⟨45335183, 46132888⟩ ⟨782657126, 783495988⟩)
+  .empty) (.splitPhi 46132887 (.covered .firstNegative ⟨46132887, 46930592⟩ ⟨782657126,
+  784334849⟩) (.covered .firstNegative ⟨46930591, 48526001⟩ ⟨783495987, 785173709⟩))) (.splitTheta
+  823420182 (.splitTheta 817947371 (.splitPhi 45335183 (.splitPhi 45298483 .empty (.covered
+  .secondNegative ⟨45335183, 46132888⟩ ⟨784334848, 785173709⟩)) (.covered .firstNegative
+  ⟨46132887, 46930592⟩ ⟨784334848, 785173709⟩)) (.splitTheta 820435012 (.splitTheta 818942427
+  .empty (.splitTheta 819439956 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨819191191,
+  819688721⟩) (.splitTheta 819937484 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨819688720,
+  820186249⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨820186248, 820683777⟩))))
+  (.splitTheta 821927597 (.splitTheta 820932541 (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨820683776, 821181306⟩) (.splitTheta 821430069 (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨821181305, 821678834⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨821678833, 822176363⟩)))
+  (.splitTheta 822425126 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨822176362, 822673891⟩)
+  (.splitTheta 822922654 (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨822673890, 823171419⟩)
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨823171418, 823668948⟩)))))) (.splitTheta
+  829141758 (.splitTheta 826156588 (.splitTheta 824912767 (.splitTheta 823917711 (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨823668947, 824166476⟩) (.splitTheta 824415239 (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨824166475, 824664004⟩) (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨824664003, 825161533⟩))) (.splitTheta 825410296 (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨825161532, 825659061⟩) (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨825659060, 826405353⟩))) (.splitTheta 827649173 (.splitTheta 826902881 (.covered
+  .secondNegative ⟨45298483, 46976205⟩ ⟨826405352, 827151646⟩) (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨827151645, 827897938⟩)) (.splitTheta 828395466 (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨827897937, 828644231⟩) (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨828644230, 829390523⟩)))) (.splitTheta 832126928 (.splitTheta 830634343 (.splitTheta 829888051
+  (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨829390522, 830136816⟩) (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨830136815, 830883108⟩)) (.splitTheta 831380636 (.covered .secondNegative
+  ⟨45298483, 46976205⟩ ⟨830883107, 831629401⟩) (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨831629400, 832375693⟩))) (.splitTheta 833121985 (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨832375692, 833370750⟩) (.splitTheta 834117042 (.covered .secondNegative ⟨45298483, 46976205⟩
+  ⟨833370749, 834365807⟩) (.covered .secondNegative ⟨45298483, 46976205⟩ ⟨834365806,
+  835112099⟩))))))) (.splitPhi 48653926 (.splitPhi 46976204 (.splitTheta 825410296 (.splitTheta
+  820932541 (.splitTheta 818942427 (.splitTheta 817947371 (.splitTheta 817449842 (.covered
+  .secondNegative ⟨46976204, 48653927⟩ ⟨817201078, 817698607⟩) (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨817698606, 818196136⟩)) (.splitTheta 818444899 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨818196135, 818693664⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
+  ⟨818693663, 819191192⟩))) (.splitTheta 819937484 (.splitTheta 819439956 (.covered
+  .secondNegative ⟨46976204, 48653927⟩ ⟨819191191, 819688721⟩) (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨819688720, 820186249⟩)) (.splitTheta 820435012 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨820186248, 820683777⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
+  ⟨820683776, 821181306⟩)))) (.splitTheta 823171418 (.splitTheta 821678833 (.covered
+  .secondNegative ⟨46976204, 48653927⟩ ⟨821181305, 821927598⟩) (.splitTheta 822425126 (.covered
+  .secondNegative ⟨46976204, 48653927⟩ ⟨821927597, 822673891⟩) (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨822673890, 823420183⟩))) (.splitTheta 823917711 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨823420182, 824166476⟩) (.splitTheta 824664003 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨824166475, 824912768⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
+  ⟨824912767, 825659061⟩))))) (.splitTheta 829639287 (.splitTheta 827649173 (.splitTheta 826156588
+  (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨825659060, 826405353⟩) (.splitTheta 826902881
+  (.covered .secondNegative ⟨46976204, 48653927⟩ ⟨826405352, 827151646⟩) (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨827151645, 827897938⟩))) (.splitTheta 828644230 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨827897937, 828892995⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
+  ⟨828892994, 829888052⟩))) (.splitTheta 831629400 (.splitTheta 830634343 (.covered
+  .secondNegative ⟨46976204, 48653927⟩ ⟨829888051, 830883108⟩) (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨830883107, 831878165⟩)) (.splitTheta 832624457 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨831878164, 832873222⟩) (.splitTheta 833619513 (.covered .secondNegative
+  ⟨46976204, 48653927⟩ ⟨832873221, 833868279⟩) (.covered .secondNegative ⟨46976204, 48653927⟩
+  ⟨833868278, 834365807⟩)))))) (.splitTheta 825161532 (.splitTheta 819937484 (.covered
+  .firstNegative ⟨48653926, 50331649⟩ ⟨817201078, 820186249⟩) (.splitTheta 822673890 (.covered
+  .firstNegative ⟨48653926, 50331649⟩ ⟨820186248, 822922655⟩) (.covered .firstNegative ⟨48653926,
+  50331649⟩ ⟨822922654, 825410297⟩))) (.splitTheta 829390522 (.splitTheta 827400409 (.covered
+  .firstNegative ⟨48653926, 50331649⟩ ⟨825410296, 827649174⟩) (.covered .firstNegative ⟨48653926,
+  50331649⟩ ⟨827649173, 829639288⟩)) (.splitTheta 831131872 (.covered .firstNegative ⟨48653926,
+  50331649⟩ ⟨829639287, 831380637⟩) (.splitTheta 832873221 (.covered .firstNegative ⟨48653926,
+  50331649⟩ ⟨831380636, 833121986⟩) (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨833121985,
+  834117043⟩)))))) (.splitPhi 53687091 (.splitTheta 820186248 (.splitPhi 50331648 (.covered
+  .firstNegative ⟨50331648, 53687092⟩ ⟨817201078, 820683777⟩) (.splitTheta 815210965 (.covered
+  .firstNegative ⟨53687091, 60397978⟩ ⟨811230738, 816206022⟩) (.covered .firstNegative ⟨53687091,
+  60397978⟩ ⟨816206021, 821181306⟩))) (.splitTheta 826654117 (.splitPhi 50331648 (.splitTheta
+  823668947 (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨820683776, 824166476⟩) (.covered
+  .firstNegative ⟨50331648, 53687092⟩ ⟨824166475, 827151646⟩)) (.splitTheta 825161532 (.covered
+  .firstNegative ⟨53687091, 60397978⟩ ⟨821181305, 826156589⟩) .empty)) (.splitTheta 829141758
+  (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨827151645, 829639288⟩) (.splitTheta 831629400
+  (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨829639287, 832126929⟩) (.covered .firstNegative
+  ⟨50331648, 53687092⟩ ⟨832126928, 834117043⟩))))) (.splitPhi 60397977 (.covered .firstNegative
+  ⟨60397977, 67108865⟩ ⟨811230738, 827151646⟩) (.splitPhi 67108864 (.covered .firstNegative
+  ⟨67108864, 80530637⟩ ⟨811230738, 827151646⟩) (.splitPhi 80530636 (.covered .firstNegative
+  ⟨80530636, 107374183⟩ ⟨811230738, 827151646⟩) (.splitPhi 107374182 (.splitTheta 803270285
+  (.covered .firstNegative ⟨107374182, 161061274⟩ ⟨795309831, 811230739⟩) (.covered .firstNegative
+  ⟨107374182, 161061274⟩ ⟨811230738, 827151646⟩)) (.covered .firstNegative ⟨161061273, 214748365⟩
+  ⟨795309831, 827151646⟩)))))))))
 
 /-- The kernel verifies the selected residual endpoint for every rectangle. -/
 theorem coverChecked : cover.check = true := by
@@ -923,6 +920,135 @@ end GerverSofa.PartE.ReplayData.Bundle004
 
 namespace GerverSofa.PartE.ReplayData.Bundle005
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitPhi 41943040 (.splitTheta 726447529 (.splitPhi 41733324 (.splitTheta 722430061
+  (.splitTheta 719394641 (.splitTheta 717073437 (.splitTheta 716359220 (.covered
+  .firstNegative ⟨41733324, 41943041⟩ ⟨715645004, 716537775⟩) (.covered .firstNegative
+  ⟨41733324, 41943041⟩ ⟨716537774, 717251992⟩)) (.splitTheta 718323316 (.splitTheta 717787653
+  (.covered .firstNegative ⟨41733324, 41943041⟩ ⟨717251991, 717966208⟩) (.covered
+  .firstNegative ⟨41733324, 41943041⟩ ⟨717966207, 718501871⟩)) (.splitTheta 718858978
+  (.covered .firstNegative ⟨41733324, 41943041⟩ ⟨718501870, 719037533⟩) .empty))) .empty)
+  (.splitTheta 724394157 (.splitTheta 723501386 (.splitTheta 722876446 (.splitTheta 722519338
+  .empty (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨722608615, 722965724⟩)) (.splitTheta
+  723233555 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨722965723, 723322833⟩) (.covered
+  .secondPositive ⟨41733324, 41838183⟩ ⟨723322832, 723590664⟩))) (.splitTheta 724037048
+  (.splitTheta 723769217 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨723590663,
+  723858495⟩) (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨723858494, 724126326⟩))
+  (.splitTheta 724304879 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨724126325,
+  724394158⟩) .empty))) .empty)) (.splitPhi 41838182 (.splitTheta 723858494 (.splitTheta
+  722519338 .empty (.splitTheta 723322832 (.splitTheta 722965723 (.covered .firstNegative
+  ⟨41838182, 41943041⟩ ⟨722608615, 723055001⟩) (.covered .firstNegative ⟨41838182, 41943041⟩
+  ⟨723055000, 723412110⟩)) (.splitTheta 723590663 (.covered .firstNegative ⟨41838182,
+  41943041⟩ ⟨723412109, 723679941⟩) (.covered .firstNegative ⟨41838182, 41943041⟩ ⟨723679940,
+  723947772⟩)))) (.splitTheta 725108373 (.splitTheta 724483434 (.splitTheta 724126325
+  (.covered .secondPositive ⟨41838182, 41943041⟩ ⟨723947771, 724215603⟩) .empty) .empty)
+  .empty)) (.splitTheta 722430061 (.splitTheta 718858978 (.splitTheta 716359220 (.splitTheta
+  714573679 .empty (.splitTheta 715645004 (.covered .firstNegative ⟨41943040, 42362471⟩
+  ⟨714930787, 716002113⟩) .empty)) .empty) (.splitTheta 721001628 .empty (.splitTheta
+  721715844 .empty (.splitTheta 722251507 (.covered .firstNegative ⟨41943040, 42152756⟩
+  ⟨721894399, 722430062⟩) .empty)))) (.splitTheta 725108373 .empty (.splitTheta 725822590
+  (.splitTheta 725465481 .empty (.splitTheta 725554758 .empty (.covered .firstNegative
+  ⟨41943040, 42047898⟩ ⟨725644036, 725911868⟩))) .empty))))) (.splitPhi 41838182 (.splitPhi
+  41785753 (.splitPhi 41733324 (.splitTheta 727518854 (.splitTheta 727072469 .empty
+  (.splitTheta 727295661 .empty (.splitTheta 727340300 .empty (.covered .secondPositive
+  ⟨41733324, 41785754⟩ ⟨727384938, 727563494⟩)))) (.splitTheta 727965239 (.splitTheta
+  727697408 (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727563493, 727742048⟩)
+  (.splitTheta 727831324 (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727742047,
+  727875963⟩) (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727875962, 728009879⟩)))
+  (.splitTheta 728233071 (.splitTheta 728099155 (.covered .secondPositive ⟨41733324, 41785754⟩
+  ⟨728009878, 728143795⟩) (.covered .firstPositive ⟨41733324, 41785754⟩ ⟨728143794,
+  728277710⟩)) (.splitTheta 728366986 (.covered .firstPositive ⟨41733324, 41785754⟩
+  ⟨728277709, 728411626⟩) .empty)))) (.splitTheta 727652770 (.splitTheta 727206384 .empty
+  (.splitTheta 727340300 .empty (.splitTheta 727518854 (.covered .secondPositive ⟨41785753,
+  41838183⟩ ⟨727384938, 727563494⟩) (.covered .secondPositive ⟨41785753, 41838183⟩ ⟨727563493,
+  727697409⟩)))) (.splitTheta 728054516 (.splitTheta 727786685 (.covered .secondPositive
+  ⟨41785753, 41838183⟩ ⟨727697408, 727831325⟩) (.splitTheta 727920601 (.covered
+  .secondPositive ⟨41785753, 41838183⟩ ⟨727831324, 727965240⟩) (.covered .secondPositive
+  ⟨41785753, 41838183⟩ ⟨727965239, 728099156⟩))) .empty))) (.splitTheta 727429577 (.splitTheta
+  726938553 .empty (.splitTheta 727251023 (.splitTheta 727072469 .empty (.covered
+  .secondPositive ⟨41838182, 41890612⟩ ⟨727117107, 727295662⟩)) (.covered .secondPositive
+  ⟨41838182, 41890612⟩ ⟨727295661, 727474216⟩))) (.splitTheta 727965239 (.splitTheta 727697408
+  (.splitTheta 727563493 (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727474215,
+  727608132⟩) (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727608131, 727742048⟩))
+  (.splitTheta 727831324 (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727742047,
+  727875963⟩) (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727875962, 728009879⟩)))
+  .empty))) (.splitPhi 41890611 (.splitTheta 727518854 (.splitTheta 726983192 .empty
+  (.splitTheta 727251023 (.splitTheta 727072469 .empty (.covered .secondPositive ⟨41890611,
+  41943041⟩ ⟨727117107, 727295662⟩)) (.splitTheta 727384938 (.covered .secondPositive
+  ⟨41890611, 41943041⟩ ⟨727295661, 727429578⟩) (.covered .secondPositive ⟨41890611, 41943041⟩
+  ⟨727429577, 727563494⟩)))) (.splitTheta 727965239 (.splitTheta 727786685 (.splitTheta
+  727652770 (.covered .secondPositive ⟨41890611, 41943041⟩ ⟨727563493, 727697409⟩) (.covered
+  .secondPositive ⟨41890611, 41943041⟩ ⟨727697408, 727831325⟩)) (.splitTheta 727920601
+  (.covered .secondPositive ⟨41890611, 41943041⟩ ⟨727831324, 727965240⟩) .empty)) .empty))
+  (.splitTheta 727652770 (.splitTheta 727206384 .empty (.splitTheta 727384938 .empty
+  (.splitTheta 727518854 (.covered .firstNegative ⟨41943040, 41995469⟩ ⟨727429577, 727563494⟩)
+  (.covered .secondPositive ⟨41943040, 41995469⟩ ⟨727563493, 727697409⟩)))) (.splitTheta
+  728099155 (.splitTheta 727875962 (.splitTheta 727786685 (.covered .secondPositive ⟨41943040,
+  41995469⟩ ⟨727697408, 727831325⟩) .empty) .empty) .empty))))) (.splitPhi 43620761
+  (.splitTheta 725197650 (.splitTheta 721358736 (.splitTheta 718501870 (.splitPhi 42362470
+  (.splitTheta 716716328 (.splitTheta 714573679 .empty (.covered .firstNegative ⟨42362470,
+  42781901⟩ ⟨714930787, 717073438⟩)) (.covered .firstNegative ⟨42362470, 42781901⟩ ⟨717073437,
+  718858979⟩)) (.splitTheta 715645004 (.covered .firstNegative ⟨42781900, 43620762⟩
+  ⟨714216570, 716359221⟩) (.splitTheta 717787653 (.covered .firstNegative ⟨42781900, 43620762⟩
+  ⟨716359220, 718501871⟩) .empty))) (.splitTheta 719930303 (.splitPhi 42362470 (.covered
+  .firstNegative ⟨42362470, 42781901⟩ ⟨718858978, 720287412⟩) .empty) (.splitPhi 42152755
+  .empty (.splitPhi 42362470 (.covered .firstNegative ⟨42362470, 42781901⟩ ⟨720287411,
+  721715845⟩) .empty)))) (.splitTheta 723679940 (.splitPhi 42152755 (.splitTheta 722787169
+  (.splitTheta 721715844 .empty (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨721894399,
+  722965724⟩)) (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨722965723, 723858495⟩))
+  (.splitTheta 722430061 (.splitPhi 42362470 (.covered .firstNegative ⟨42362470, 42781901⟩
+  ⟨721715844, 722787170⟩) .empty) (.splitPhi 42362470 (.covered .firstNegative ⟨42362470,
+  42781901⟩ ⟨722787169, 723858495⟩) .empty))) (.splitTheta 724394157 (.splitPhi 42152755
+  (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨723858494, 724572712⟩) .empty) (.splitPhi
+  42152755 (.splitPhi 42047897 .empty (.covered .firstNegative ⟨42152755, 42362471⟩
+  ⟨724572711, 725286928⟩)) .empty)))) (.splitTheta 727295661 (.splitPhi 42047897 (.splitTheta
+  726536806 (.splitTheta 726090421 (.splitTheta 725554758 .empty (.covered .firstNegative
+  ⟨42047897, 42152756⟩ ⟨725644036, 726179699⟩)) (.covered .firstNegative ⟨42047897, 42152756⟩
+  ⟨726179698, 726626084⟩)) (.splitPhi 41995468 .empty (.splitTheta 726893915 (.covered
+  .firstNegative ⟨42047897, 42152756⟩ ⟨726626083, 726983193⟩) (.covered .firstNegative
+  ⟨42047897, 42152756⟩ ⟨726983192, 727340301⟩)))) (.splitTheta 726179698 (.splitPhi 42152755
+  (.splitTheta 725644036 (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨725286927, 725822591⟩)
+  (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨725822590, 726358253⟩)) .empty) .empty))
+  (.splitTheta 727875962 (.splitPhi 41995468 (.splitTheta 727652770 (.splitTheta 727384938
+  .empty (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨727429577, 727697409⟩)) (.covered
+  .firstNegative ⟨41995468, 42047898⟩ ⟨727697408, 727920602⟩)) (.splitPhi 42047897
+  (.splitTheta 727518854 (.covered .firstNegative ⟨42047897, 42152756⟩ ⟨727340300, 727608132⟩)
+  (.splitTheta 727786685 (.covered .firstNegative ⟨42047897, 42152756⟩ ⟨727608131, 727875963⟩)
+  .empty)) .empty)) (.splitPhi 41995468 (.splitTheta 728233071 (.splitTheta 728054516
+  (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨727920601, 728099156⟩) (.covered
+  .firstNegative ⟨41995468, 42047898⟩ ⟨728099155, 728277710⟩)) (.splitTheta 728366986
+  (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨728277709, 728411626⟩) .empty)) .empty))))
+  (.splitPhi 44459622 (.splitTheta 752398012 (.splitTheta 748666549 (.covered .firstNegative
+  ⟨44459622, 45298484⟩ ⟨746552054, 748790932⟩) (.splitTheta 750656663 (.covered .firstNegative
+  ⟨44459622, 45298484⟩ ⟨748790931, 750781046⟩) (.covered .firstNegative ⟨44459622, 45298484⟩
+  ⟨750781045, 752522395⟩))) (.splitTheta 756378238 (.splitTheta 753890597 (.covered
+  .firstNegative ⟨44459622, 45298484⟩ ⟨752522394, 754014980⟩) (.splitTheta 755258800 (.covered
+  .firstNegative ⟨44459622, 45298484⟩ ⟨754014979, 755383183⟩) (.covered .firstNegative
+  ⟨44459622, 45298484⟩ ⟨755383182, 756502622⟩))) (.splitTheta 758243970 (.splitTheta 757373295
+  (.covered .firstNegative ⟨44459622, 45298484⟩ ⟨756502621, 757497678⟩) (.covered
+  .firstNegative ⟨44459622, 45298484⟩ ⟨757497677, 758368353⟩)) (.splitTheta 758990262
+  (.covered .firstNegative ⟨44459622, 45298484⟩ ⟨758368352, 759114645⟩) (.covered
+  .firstNegative ⟨44459622, 45298484⟩ ⟨759114644, 759487792⟩))))) (.splitPhi 46976204
+  (.splitPhi 45298483 (.splitTheta 753268686 (.splitTheta 749039695 (.covered .firstNegative
+  ⟨45298483, 46976205⟩ ⟨746552054, 749288461⟩) (.splitTheta 751278573 (.covered .firstNegative
+  ⟨45298483, 46976205⟩ ⟨749288460, 751527338⟩) (.covered .firstNegative ⟨45298483, 46976205⟩
+  ⟨751527337, 753517452⟩))) (.splitTheta 756502621 (.splitTheta 755010036 (.covered
+  .firstNegative ⟨45298483, 46976205⟩ ⟨753517451, 755258801⟩) (.covered .firstNegative
+  ⟨45298483, 46976205⟩ ⟨755258800, 756751386⟩)) (.splitTheta 757746441 (.covered
+  .firstNegative ⟨45298483, 46976205⟩ ⟨756751385, 757995207⟩) (.covered .firstNegative
+  ⟨45298483, 46976205⟩ ⟨757995206, 759239027⟩)))) (.splitTheta 751527337 (.splitTheta
+  748542167 (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨745556997, 749039696⟩) (.covered
+  .firstNegative ⟨46976204, 50331649⟩ ⟨749039695, 752024866⟩)) (.splitTheta 754014979
+  (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨752024865, 754512508⟩) (.splitTheta 756005092
+  (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨754512507, 756502622⟩) .empty)))) (.splitPhi
+  53687091 (.splitPhi 50331648 (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨745556997,
+  757497678⟩) (.splitTheta 745556997 (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨731626204,
+  746552055⟩) .empty)) (.splitPhi 60397977 (.covered .firstNegative ⟨60397977, 67108865⟩
+  ⟨731626204, 747547111⟩) (.splitPhi 67108864 (.covered .firstNegative ⟨67108864, 80530637⟩
+  ⟨731626204, 747547111⟩) (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨731626204,
+  747547111⟩)))))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
   .splitPhi 41680896 (.splitTheta 726179698 (.splitTheta 722251507 (.splitTheta 718680424
@@ -1035,132 +1161,7 @@ def cover : RectangleCover :=
     ⟨41523609, 41628468⟩ ⟨727340300, 727697409⟩)) (.splitPhi 41313894 .empty (.covered
     .firstPositive ⟨41523609, 41628468⟩ ⟨727697408, 728054517⟩))) (.splitPhi 41313894 .empty
     (.covered .firstPositive ⟨41523609, 41628468⟩ ⟨728054516, 728500903⟩))) .empty)))))
-    (.splitPhi 41943040 (.splitTheta 726447529 (.splitPhi 41733324 (.splitTheta 722430061
-    (.splitTheta 719394641 (.splitTheta 717073437 (.splitTheta 716359220 (.covered
-    .firstNegative ⟨41733324, 41943041⟩ ⟨715645004, 716537775⟩) (.covered .firstNegative
-    ⟨41733324, 41943041⟩ ⟨716537774, 717251992⟩)) (.splitTheta 718323316 (.splitTheta 717787653
-    (.covered .firstNegative ⟨41733324, 41943041⟩ ⟨717251991, 717966208⟩) (.covered
-    .firstNegative ⟨41733324, 41943041⟩ ⟨717966207, 718501871⟩)) (.splitTheta 718858978
-    (.covered .firstNegative ⟨41733324, 41943041⟩ ⟨718501870, 719037533⟩) .empty))) .empty)
-    (.splitTheta 724394157 (.splitTheta 723501386 (.splitTheta 722876446 (.splitTheta 722519338
-    .empty (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨722608615, 722965724⟩)) (.splitTheta
-    723233555 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨722965723, 723322833⟩) (.covered
-    .secondPositive ⟨41733324, 41838183⟩ ⟨723322832, 723590664⟩))) (.splitTheta 724037048
-    (.splitTheta 723769217 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨723590663,
-    723858495⟩) (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨723858494, 724126326⟩))
-    (.splitTheta 724304879 (.covered .secondPositive ⟨41733324, 41838183⟩ ⟨724126325,
-    724394158⟩) .empty))) .empty)) (.splitPhi 41838182 (.splitTheta 723858494 (.splitTheta
-    722519338 .empty (.splitTheta 723322832 (.splitTheta 722965723 (.covered .firstNegative
-    ⟨41838182, 41943041⟩ ⟨722608615, 723055001⟩) (.covered .firstNegative ⟨41838182, 41943041⟩
-    ⟨723055000, 723412110⟩)) (.splitTheta 723590663 (.covered .firstNegative ⟨41838182,
-    41943041⟩ ⟨723412109, 723679941⟩) (.covered .firstNegative ⟨41838182, 41943041⟩ ⟨723679940,
-    723947772⟩)))) (.splitTheta 725108373 (.splitTheta 724483434 (.splitTheta 724126325
-    (.covered .secondPositive ⟨41838182, 41943041⟩ ⟨723947771, 724215603⟩) .empty) .empty)
-    .empty)) (.splitTheta 722430061 (.splitTheta 718858978 (.splitTheta 716359220 (.splitTheta
-    714573679 .empty (.splitTheta 715645004 (.covered .firstNegative ⟨41943040, 42362471⟩
-    ⟨714930787, 716002113⟩) .empty)) .empty) (.splitTheta 721001628 .empty (.splitTheta
-    721715844 .empty (.splitTheta 722251507 (.covered .firstNegative ⟨41943040, 42152756⟩
-    ⟨721894399, 722430062⟩) .empty)))) (.splitTheta 725108373 .empty (.splitTheta 725822590
-    (.splitTheta 725465481 .empty (.splitTheta 725554758 .empty (.covered .firstNegative
-    ⟨41943040, 42047898⟩ ⟨725644036, 725911868⟩))) .empty))))) (.splitPhi 41838182 (.splitPhi
-    41785753 (.splitPhi 41733324 (.splitTheta 727518854 (.splitTheta 727072469 .empty
-    (.splitTheta 727295661 .empty (.splitTheta 727340300 .empty (.covered .secondPositive
-    ⟨41733324, 41785754⟩ ⟨727384938, 727563494⟩)))) (.splitTheta 727965239 (.splitTheta
-    727697408 (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727563493, 727742048⟩)
-    (.splitTheta 727831324 (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727742047,
-    727875963⟩) (.covered .secondPositive ⟨41733324, 41785754⟩ ⟨727875962, 728009879⟩)))
-    (.splitTheta 728233071 (.splitTheta 728099155 (.covered .secondPositive ⟨41733324, 41785754⟩
-    ⟨728009878, 728143795⟩) (.covered .firstPositive ⟨41733324, 41785754⟩ ⟨728143794,
-    728277710⟩)) (.splitTheta 728366986 (.covered .firstPositive ⟨41733324, 41785754⟩
-    ⟨728277709, 728411626⟩) .empty)))) (.splitTheta 727652770 (.splitTheta 727206384 .empty
-    (.splitTheta 727340300 .empty (.splitTheta 727518854 (.covered .secondPositive ⟨41785753,
-    41838183⟩ ⟨727384938, 727563494⟩) (.covered .secondPositive ⟨41785753, 41838183⟩ ⟨727563493,
-    727697409⟩)))) (.splitTheta 728054516 (.splitTheta 727786685 (.covered .secondPositive
-    ⟨41785753, 41838183⟩ ⟨727697408, 727831325⟩) (.splitTheta 727920601 (.covered
-    .secondPositive ⟨41785753, 41838183⟩ ⟨727831324, 727965240⟩) (.covered .secondPositive
-    ⟨41785753, 41838183⟩ ⟨727965239, 728099156⟩))) .empty))) (.splitTheta 727429577 (.splitTheta
-    726938553 .empty (.splitTheta 727251023 (.splitTheta 727072469 .empty (.covered
-    .secondPositive ⟨41838182, 41890612⟩ ⟨727117107, 727295662⟩)) (.covered .secondPositive
-    ⟨41838182, 41890612⟩ ⟨727295661, 727474216⟩))) (.splitTheta 727965239 (.splitTheta 727697408
-    (.splitTheta 727563493 (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727474215,
-    727608132⟩) (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727608131, 727742048⟩))
-    (.splitTheta 727831324 (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727742047,
-    727875963⟩) (.covered .secondPositive ⟨41838182, 41890612⟩ ⟨727875962, 728009879⟩)))
-    .empty))) (.splitPhi 41890611 (.splitTheta 727518854 (.splitTheta 726983192 .empty
-    (.splitTheta 727251023 (.splitTheta 727072469 .empty (.covered .secondPositive ⟨41890611,
-    41943041⟩ ⟨727117107, 727295662⟩)) (.splitTheta 727384938 (.covered .secondPositive
-    ⟨41890611, 41943041⟩ ⟨727295661, 727429578⟩) (.covered .secondPositive ⟨41890611, 41943041⟩
-    ⟨727429577, 727563494⟩)))) (.splitTheta 727965239 (.splitTheta 727786685 (.splitTheta
-    727652770 (.covered .secondPositive ⟨41890611, 41943041⟩ ⟨727563493, 727697409⟩) (.covered
-    .secondPositive ⟨41890611, 41943041⟩ ⟨727697408, 727831325⟩)) (.splitTheta 727920601
-    (.covered .secondPositive ⟨41890611, 41943041⟩ ⟨727831324, 727965240⟩) .empty)) .empty))
-    (.splitTheta 727652770 (.splitTheta 727206384 .empty (.splitTheta 727384938 .empty
-    (.splitTheta 727518854 (.covered .firstNegative ⟨41943040, 41995469⟩ ⟨727429577, 727563494⟩)
-    (.covered .secondPositive ⟨41943040, 41995469⟩ ⟨727563493, 727697409⟩)))) (.splitTheta
-    728099155 (.splitTheta 727875962 (.splitTheta 727786685 (.covered .secondPositive ⟨41943040,
-    41995469⟩ ⟨727697408, 727831325⟩) .empty) .empty) .empty))))) (.splitPhi 43620761
-    (.splitTheta 725197650 (.splitTheta 721358736 (.splitTheta 718501870 (.splitPhi 42362470
-    (.splitTheta 716716328 (.splitTheta 714573679 .empty (.covered .firstNegative ⟨42362470,
-    42781901⟩ ⟨714930787, 717073438⟩)) (.covered .firstNegative ⟨42362470, 42781901⟩ ⟨717073437,
-    718858979⟩)) (.splitTheta 715645004 (.covered .firstNegative ⟨42781900, 43620762⟩
-    ⟨714216570, 716359221⟩) (.splitTheta 717787653 (.covered .firstNegative ⟨42781900, 43620762⟩
-    ⟨716359220, 718501871⟩) .empty))) (.splitTheta 719930303 (.splitPhi 42362470 (.covered
-    .firstNegative ⟨42362470, 42781901⟩ ⟨718858978, 720287412⟩) .empty) (.splitPhi 42152755
-    .empty (.splitPhi 42362470 (.covered .firstNegative ⟨42362470, 42781901⟩ ⟨720287411,
-    721715845⟩) .empty)))) (.splitTheta 723679940 (.splitPhi 42152755 (.splitTheta 722787169
-    (.splitTheta 721715844 .empty (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨721894399,
-    722965724⟩)) (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨722965723, 723858495⟩))
-    (.splitTheta 722430061 (.splitPhi 42362470 (.covered .firstNegative ⟨42362470, 42781901⟩
-    ⟨721715844, 722787170⟩) .empty) (.splitPhi 42362470 (.covered .firstNegative ⟨42362470,
-    42781901⟩ ⟨722787169, 723858495⟩) .empty))) (.splitTheta 724394157 (.splitPhi 42152755
-    (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨723858494, 724572712⟩) .empty) (.splitPhi
-    42152755 (.splitPhi 42047897 .empty (.covered .firstNegative ⟨42152755, 42362471⟩
-    ⟨724572711, 725286928⟩)) .empty)))) (.splitTheta 727295661 (.splitPhi 42047897 (.splitTheta
-    726536806 (.splitTheta 726090421 (.splitTheta 725554758 .empty (.covered .firstNegative
-    ⟨42047897, 42152756⟩ ⟨725644036, 726179699⟩)) (.covered .firstNegative ⟨42047897, 42152756⟩
-    ⟨726179698, 726626084⟩)) (.splitPhi 41995468 .empty (.splitTheta 726893915 (.covered
-    .firstNegative ⟨42047897, 42152756⟩ ⟨726626083, 726983193⟩) (.covered .firstNegative
-    ⟨42047897, 42152756⟩ ⟨726983192, 727340301⟩)))) (.splitTheta 726179698 (.splitPhi 42152755
-    (.splitTheta 725644036 (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨725286927, 725822591⟩)
-    (.covered .firstNegative ⟨42152755, 42362471⟩ ⟨725822590, 726358253⟩)) .empty) .empty))
-    (.splitTheta 727875962 (.splitPhi 41995468 (.splitTheta 727652770 (.splitTheta 727384938
-    .empty (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨727429577, 727697409⟩)) (.covered
-    .firstNegative ⟨41995468, 42047898⟩ ⟨727697408, 727920602⟩)) (.splitPhi 42047897
-    (.splitTheta 727518854 (.covered .firstNegative ⟨42047897, 42152756⟩ ⟨727340300, 727608132⟩)
-    (.splitTheta 727786685 (.covered .firstNegative ⟨42047897, 42152756⟩ ⟨727608131, 727875963⟩)
-    .empty)) .empty)) (.splitPhi 41995468 (.splitTheta 728233071 (.splitTheta 728054516
-    (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨727920601, 728099156⟩) (.covered
-    .firstNegative ⟨41995468, 42047898⟩ ⟨728099155, 728277710⟩)) (.splitTheta 728366986
-    (.covered .firstNegative ⟨41995468, 42047898⟩ ⟨728277709, 728411626⟩) .empty)) .empty))))
-    (.splitPhi 44459622 (.splitTheta 752398012 (.splitTheta 748666549 (.covered .firstNegative
-    ⟨44459622, 45298484⟩ ⟨746552054, 748790932⟩) (.splitTheta 750656663 (.covered .firstNegative
-    ⟨44459622, 45298484⟩ ⟨748790931, 750781046⟩) (.covered .firstNegative ⟨44459622, 45298484⟩
-    ⟨750781045, 752522395⟩))) (.splitTheta 756378238 (.splitTheta 753890597 (.covered
-    .firstNegative ⟨44459622, 45298484⟩ ⟨752522394, 754014980⟩) (.splitTheta 755258800 (.covered
-    .firstNegative ⟨44459622, 45298484⟩ ⟨754014979, 755383183⟩) (.covered .firstNegative
-    ⟨44459622, 45298484⟩ ⟨755383182, 756502622⟩))) (.splitTheta 758243970 (.splitTheta 757373295
-    (.covered .firstNegative ⟨44459622, 45298484⟩ ⟨756502621, 757497678⟩) (.covered
-    .firstNegative ⟨44459622, 45298484⟩ ⟨757497677, 758368353⟩)) (.splitTheta 758990262
-    (.covered .firstNegative ⟨44459622, 45298484⟩ ⟨758368352, 759114645⟩) (.covered
-    .firstNegative ⟨44459622, 45298484⟩ ⟨759114644, 759487792⟩))))) (.splitPhi 46976204
-    (.splitPhi 45298483 (.splitTheta 753268686 (.splitTheta 749039695 (.covered .firstNegative
-    ⟨45298483, 46976205⟩ ⟨746552054, 749288461⟩) (.splitTheta 751278573 (.covered .firstNegative
-    ⟨45298483, 46976205⟩ ⟨749288460, 751527338⟩) (.covered .firstNegative ⟨45298483, 46976205⟩
-    ⟨751527337, 753517452⟩))) (.splitTheta 756502621 (.splitTheta 755010036 (.covered
-    .firstNegative ⟨45298483, 46976205⟩ ⟨753517451, 755258801⟩) (.covered .firstNegative
-    ⟨45298483, 46976205⟩ ⟨755258800, 756751386⟩)) (.splitTheta 757746441 (.covered
-    .firstNegative ⟨45298483, 46976205⟩ ⟨756751385, 757995207⟩) (.covered .firstNegative
-    ⟨45298483, 46976205⟩ ⟨757995206, 759239027⟩)))) (.splitTheta 751527337 (.splitTheta
-    748542167 (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨745556997, 749039696⟩) (.covered
-    .firstNegative ⟨46976204, 50331649⟩ ⟨749039695, 752024866⟩)) (.splitTheta 754014979
-    (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨752024865, 754512508⟩) (.splitTheta 756005092
-    (.covered .firstNegative ⟨46976204, 50331649⟩ ⟨754512507, 756502622⟩) .empty)))) (.splitPhi
-    53687091 (.splitPhi 50331648 (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨745556997,
-    757497678⟩) (.splitTheta 745556997 (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨731626204,
-    746552055⟩) .empty)) (.splitPhi 60397977 (.covered .firstNegative ⟨60397977, 67108865⟩
-    ⟨731626204, 747547111⟩) (.splitPhi 67108864 (.covered .firstNegative ⟨67108864, 80530637⟩
-    ⟨731626204, 747547111⟩) (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨731626204,
-    747547111⟩))))))))
+    coverPart0
 
 /-- The kernel verifies the selected residual endpoint for every rectangle. -/
 theorem coverChecked : cover.check = true := by
@@ -1377,6 +1378,122 @@ end GerverSofa.PartE.ReplayData.Bundle006
 
 namespace GerverSofa.PartE.ReplayData.Bundle007
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitPhi
+  44459622 (.splitPhi 43201331 (.splitTheta 773045438 (.splitPhi 42257612 (.splitTheta
+  729304395 .empty (.splitPhi 42100326 (.splitTheta 729572227 (.covered .firstNegative
+  ⟨42100326, 42152756⟩ ⟨729349034, 729616866⟩) (.splitTheta 729795419 (.covered .firstNegative
+  ⟨42100326, 42152756⟩ ⟨729616865, 729840059⟩) .empty)) (.splitPhi 42152755 (.splitTheta
+  729572227 (.covered .firstNegative ⟨42152755, 42257613⟩ ⟨729393673, 729661505⟩) .empty)
+  (.covered .firstNegative ⟨42257612, 42362471⟩ ⟨729393673, 729929336⟩)))) (.splitTheta
+  729572227 .empty (.splitTheta 771552853 .empty (.splitTheta 772299145 .empty (.splitTheta
+  772672292 .empty (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨772796674, 773169821⟩))))))
+  (.splitTheta 778642632 (.splitTheta 775906226 (.splitTheta 774538023 (.splitTheta 773791730
+  (.splitTheta 773418584 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773169820,
+  773542967⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773542966, 773916113⟩))
+  (.splitTheta 774164877 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773916112,
+  774289260⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨774289259, 774662406⟩)))
+  (.splitTheta 775408697 (.splitTheta 774911169 (.covered .secondNegative ⟨42781900, 43620762⟩
+  ⟨774662405, 775035552⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨775035551,
+  775533081⟩)) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨775533080, 776030609⟩)))
+  (.splitTheta 777398811 (.splitTheta 776403754 (.covered .secondNegative ⟨42781900, 43620762⟩
+  ⟨776030608, 776528137⟩) (.splitTheta 776901283 (.covered .secondNegative ⟨42781900,
+  43620762⟩ ⟨776528136, 777025666⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨777025665,
+  777523194⟩))) (.splitTheta 778020721 (.covered .secondNegative ⟨42781900, 43620762⟩
+  ⟨777523193, 778145104⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨778145103,
+  778767015⟩)))) (.splitTheta 781503420 (.splitTheta 780010835 (.splitTheta 779264542
+  (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨778767014, 779388925⟩) (.covered
+  .secondNegative ⟨42781900, 43620762⟩ ⟨779388924, 780135218⟩)) (.splitTheta 780757127
+  (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨780135217, 780881510⟩) (.covered
+  .firstPositive ⟨42781900, 43620762⟩ ⟨780881509, 781627803⟩))) (.splitTheta 783244769
+  (.splitTheta 782374094 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨781627802,
+  782498477⟩) (.covered .firstPositive ⟨42781900, 43620762⟩ ⟨782498476, 783369152⟩))
+  (.splitTheta 784239826 (.covered .firstPositive ⟨42781900, 43620762⟩ ⟨783369151, 784364209⟩)
+  .empty))))) (.splitPhi 43620761 (.splitTheta 776901283 (.splitTheta 773542966 (.splitTheta
+  771552853 (.splitTheta 770682178 .empty (.splitTheta 771179707 (.splitTheta 770806560 .empty
+  (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨770930942, 771304090⟩)) (.covered
+  .secondNegative ⟨43620761, 44459623⟩ ⟨771304089, 771677236⟩))) (.splitTheta 772672292
+  (.splitTheta 771925999 (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨771677235,
+  772050382⟩) (.splitTheta 772299145 (.covered .secondNegative ⟨43620761, 44459623⟩
+  ⟨772050381, 772423528⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨772423527,
+  772796675⟩))) (.splitTheta 773045438 (.covered .secondNegative ⟨43620761, 44459623⟩
+  ⟨772796674, 773169821⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨773169820,
+  773667349⟩)))) (.splitTheta 775035551 (.splitTheta 774040495 (.covered .secondNegative
+  ⟨43620761, 44459623⟩ ⟨773667348, 774164878⟩) (.splitTheta 774538023 (.covered
+  .secondNegative ⟨43620761, 44459623⟩ ⟨774164877, 774662406⟩) (.covered .secondNegative
+  ⟨43620761, 44459623⟩ ⟨774662405, 775159934⟩))) (.splitTheta 775657462 (.covered
+  .secondNegative ⟨43620761, 44459623⟩ ⟨775159933, 775781845⟩) (.splitTheta 776279372
+  (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨775781844, 776403755⟩) (.covered
+  .secondNegative ⟨43620761, 44459623⟩ ⟨776403754, 777025666⟩))))) (.splitTheta 780632745
+  (.splitTheta 779015778 (.splitTheta 778269485 (.splitTheta 777523193 (.covered
+  .secondNegative ⟨43620761, 44459623⟩ ⟨777025665, 777647576⟩) (.covered .secondNegative
+  ⟨43620761, 44459623⟩ ⟨777647575, 778393869⟩)) (.covered .secondNegative ⟨43620761, 44459623⟩
+  ⟨778393868, 779140161⟩)) (.splitTheta 779762070 (.covered .secondNegative ⟨43620761,
+  44459623⟩ ⟨779140160, 779886454⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨779886453,
+  780757128⟩))) (.splitTheta 782374094 (.splitTheta 781503420 (.covered .secondNegative
+  ⟨43620761, 44459623⟩ ⟨780757127, 781627803⟩) (.covered .secondNegative ⟨43620761, 44459623⟩
+  ⟨781627802, 782498477⟩)) (.splitTheta 783369151 (.covered .secondNegative ⟨43620761,
+  44459623⟩ ⟨782498476, 783493534⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨783493533,
+  784364209⟩))))) (.splitTheta 776776900 (.splitTheta 773418584 (.splitTheta 771428471
+  (.splitTheta 770557796 (.splitTheta 770184650 (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨769935886, 770309033⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨770309032,
+  770682179⟩)) (.splitTheta 770930942 (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨770682178, 771055326⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨771055325,
+  771552854⟩))) (.splitTheta 772423527 (.splitTheta 771925999 (.covered .secondNegative
+  ⟨44459622, 45298484⟩ ⟨771552853, 772050382⟩) (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨772050381, 772547911⟩)) (.splitTheta 772921056 (.covered .secondNegative ⟨44459622,
+  45298484⟩ ⟨772547910, 773045439⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨773045438,
+  773542967⟩)))) (.splitTheta 775284315 (.splitTheta 774040495 (.covered .secondNegative
+  ⟨44459622, 45298484⟩ ⟨773542966, 774164878⟩) (.splitTheta 774662405 (.covered
+  .secondNegative ⟨44459622, 45298484⟩ ⟨774164877, 774786788⟩) (.covered .secondNegative
+  ⟨44459622, 45298484⟩ ⟨774786787, 775408698⟩))) (.splitTheta 776030608 (.covered
+  .secondNegative ⟨44459622, 45298484⟩ ⟨775408697, 776154991⟩) (.covered .secondNegative
+  ⟨44459622, 45298484⟩ ⟨776154990, 776901284⟩)))) (.splitTheta 780135217 (.splitTheta
+  778393868 (.splitTheta 777523193 (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨776901283,
+  777647576⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨777647575, 778518251⟩))
+  (.splitTheta 779264542 (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨778518250,
+  779388925⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨779388924, 780259600⟩)))
+  (.splitTheta 782125330 (.splitTheta 781130273 (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨780259599, 781254657⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨781254656,
+  782249713⟩)) (.splitTheta 783244769 (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨782249712, 783369152⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨783369151,
+  784364209⟩))))))) (.splitPhi 46137344 (.splitPhi 45298483 (.splitTheta 777274429
+  (.splitTheta 773667348 (.splitTheta 771304089 (.covered .firstNegative ⟨45298483, 46137345⟩
+  ⟨769935886, 771428472⟩) (.splitTheta 772547910 (.covered .firstNegative ⟨45298483, 46137345⟩
+  ⟨771428471, 772672293⟩) (.covered .firstNegative ⟨45298483, 46137345⟩ ⟨772672292,
+  773791731⟩))) (.splitTheta 775533080 (.splitTheta 774662405 (.covered .firstNegative
+  ⟨45298483, 46137345⟩ ⟨773791730, 774786788⟩) (.covered .firstNegative ⟨45298483, 46137345⟩
+  ⟨774786787, 775657463⟩)) (.splitTheta 776403754 (.covered .secondNegative ⟨45298483,
+  46137345⟩ ⟨775657462, 776528137⟩) (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨776528136,
+  777398812⟩)))) (.splitTheta 781254656 (.splitTheta 779140160 (.splitTheta 778145103
+  (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨777398811, 778269486⟩) (.covered
+  .secondNegative ⟨45298483, 46137345⟩ ⟨778269485, 779264543⟩)) (.splitTheta 780135217
+  (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨779264542, 780259600⟩) (.covered
+  .secondNegative ⟨45298483, 46137345⟩ ⟨780259599, 781379039⟩))) (.splitTheta 782374094
+  (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨781379038, 782498477⟩) (.splitTheta
+  783493533 (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨782498476, 783617916⟩) (.covered
+  .secondNegative ⟨45298483, 46137345⟩ ⟨783617915, 784364209⟩))))) (.splitTheta 776652518
+  (.splitTheta 773418584 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨769935886, 773542967⟩)
+  (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨773542966, 776776901⟩)) (.splitTheta
+  779513306 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨776776900, 779637689⟩) (.splitTheta
+  782000948 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨779637688, 782125331⟩) (.splitTheta
+  784115443 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨782125330, 784239827⟩) .empty)))))
+  (.splitPhi 48653926 (.splitPhi 46976204 (.splitTheta 775657462 (.splitTheta 771925999 .empty
+  (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨772174763, 775906227⟩)) (.splitTheta
+  778891396 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨775906226, 779140161⟩) (.splitTheta
+  781627802 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨779140160, 781876567⟩) (.covered
+  .firstNegative ⟨46976204, 48653927⟩ ⟨781876566, 783369152⟩)))) (.splitTheta 779886453
+  (.splitTheta 771925999 .empty (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨772174763,
+  780135218⟩)) (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨780135217, 783369152⟩)))
+  (.splitPhi 50331648 (.splitTheta 777896339 (.covered .firstNegative ⟨50331648, 53687092⟩
+  ⟨769438357, 778393869⟩) (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨778393868,
+  783369152⟩)) (.splitPhi 53687091 (.splitTheta 773418584 (.covered .firstNegative ⟨53687091,
+  60397978⟩ ⟨763468017, 774413642⟩) (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨774413641,
+  779388925⟩)) (.splitPhi 60397977 (.covered .firstNegative ⟨60397977, 67108865⟩ ⟨763468017,
+  779388925⟩) (.splitPhi 67108864 (.covered .firstNegative ⟨67108864, 80530637⟩ ⟨763468017,
+  779388925⟩) (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨763468017, 779388925⟩)))))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
   .splitPhi 42047897 (.splitTheta 730040931 (.splitPhi 41890611 (.splitTheta 729237438
@@ -1481,119 +1598,7 @@ def cover : RectangleCover :=
     ⟨772174763, 774164878⟩) (.covered .firstPositive ⟨41943040, 42781901⟩ ⟨774164877,
     776403755⟩)) (.covered .firstPositive ⟨41943040, 42781901⟩ ⟨776403754, 779015779⟩))
     (.splitTheta 781876566 (.covered .firstPositive ⟨41943040, 42781901⟩ ⟨779015778, 782000949⟩)
-    (.covered .firstPositive ⟨41943040, 42781901⟩ ⟨782000948, 784612973⟩)))))) (.splitPhi
-    44459622 (.splitPhi 43201331 (.splitTheta 773045438 (.splitPhi 42257612 (.splitTheta
-    729304395 .empty (.splitPhi 42100326 (.splitTheta 729572227 (.covered .firstNegative
-    ⟨42100326, 42152756⟩ ⟨729349034, 729616866⟩) (.splitTheta 729795419 (.covered .firstNegative
-    ⟨42100326, 42152756⟩ ⟨729616865, 729840059⟩) .empty)) (.splitPhi 42152755 (.splitTheta
-    729572227 (.covered .firstNegative ⟨42152755, 42257613⟩ ⟨729393673, 729661505⟩) .empty)
-    (.covered .firstNegative ⟨42257612, 42362471⟩ ⟨729393673, 729929336⟩)))) (.splitTheta
-    729572227 .empty (.splitTheta 771552853 .empty (.splitTheta 772299145 .empty (.splitTheta
-    772672292 .empty (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨772796674, 773169821⟩))))))
-    (.splitTheta 778642632 (.splitTheta 775906226 (.splitTheta 774538023 (.splitTheta 773791730
-    (.splitTheta 773418584 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773169820,
-    773542967⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773542966, 773916113⟩))
-    (.splitTheta 774164877 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨773916112,
-    774289260⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨774289259, 774662406⟩)))
-    (.splitTheta 775408697 (.splitTheta 774911169 (.covered .secondNegative ⟨42781900, 43620762⟩
-    ⟨774662405, 775035552⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨775035551,
-    775533081⟩)) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨775533080, 776030609⟩)))
-    (.splitTheta 777398811 (.splitTheta 776403754 (.covered .secondNegative ⟨42781900, 43620762⟩
-    ⟨776030608, 776528137⟩) (.splitTheta 776901283 (.covered .secondNegative ⟨42781900,
-    43620762⟩ ⟨776528136, 777025666⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨777025665,
-    777523194⟩))) (.splitTheta 778020721 (.covered .secondNegative ⟨42781900, 43620762⟩
-    ⟨777523193, 778145104⟩) (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨778145103,
-    778767015⟩)))) (.splitTheta 781503420 (.splitTheta 780010835 (.splitTheta 779264542
-    (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨778767014, 779388925⟩) (.covered
-    .secondNegative ⟨42781900, 43620762⟩ ⟨779388924, 780135218⟩)) (.splitTheta 780757127
-    (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨780135217, 780881510⟩) (.covered
-    .firstPositive ⟨42781900, 43620762⟩ ⟨780881509, 781627803⟩))) (.splitTheta 783244769
-    (.splitTheta 782374094 (.covered .secondNegative ⟨42781900, 43620762⟩ ⟨781627802,
-    782498477⟩) (.covered .firstPositive ⟨42781900, 43620762⟩ ⟨782498476, 783369152⟩))
-    (.splitTheta 784239826 (.covered .firstPositive ⟨42781900, 43620762⟩ ⟨783369151, 784364209⟩)
-    .empty))))) (.splitPhi 43620761 (.splitTheta 776901283 (.splitTheta 773542966 (.splitTheta
-    771552853 (.splitTheta 770682178 .empty (.splitTheta 771179707 (.splitTheta 770806560 .empty
-    (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨770930942, 771304090⟩)) (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨771304089, 771677236⟩))) (.splitTheta 772672292
-    (.splitTheta 771925999 (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨771677235,
-    772050382⟩) (.splitTheta 772299145 (.covered .secondNegative ⟨43620761, 44459623⟩
-    ⟨772050381, 772423528⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨772423527,
-    772796675⟩))) (.splitTheta 773045438 (.covered .secondNegative ⟨43620761, 44459623⟩
-    ⟨772796674, 773169821⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨773169820,
-    773667349⟩)))) (.splitTheta 775035551 (.splitTheta 774040495 (.covered .secondNegative
-    ⟨43620761, 44459623⟩ ⟨773667348, 774164878⟩) (.splitTheta 774538023 (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨774164877, 774662406⟩) (.covered .secondNegative
-    ⟨43620761, 44459623⟩ ⟨774662405, 775159934⟩))) (.splitTheta 775657462 (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨775159933, 775781845⟩) (.splitTheta 776279372
-    (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨775781844, 776403755⟩) (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨776403754, 777025666⟩))))) (.splitTheta 780632745
-    (.splitTheta 779015778 (.splitTheta 778269485 (.splitTheta 777523193 (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨777025665, 777647576⟩) (.covered .secondNegative
-    ⟨43620761, 44459623⟩ ⟨777647575, 778393869⟩)) (.covered .secondNegative ⟨43620761, 44459623⟩
-    ⟨778393868, 779140161⟩)) (.splitTheta 779762070 (.covered .secondNegative ⟨43620761,
-    44459623⟩ ⟨779140160, 779886454⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨779886453,
-    780757128⟩))) (.splitTheta 782374094 (.splitTheta 781503420 (.covered .secondNegative
-    ⟨43620761, 44459623⟩ ⟨780757127, 781627803⟩) (.covered .secondNegative ⟨43620761, 44459623⟩
-    ⟨781627802, 782498477⟩)) (.splitTheta 783369151 (.covered .secondNegative ⟨43620761,
-    44459623⟩ ⟨782498476, 783493534⟩) (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨783493533,
-    784364209⟩))))) (.splitTheta 776776900 (.splitTheta 773418584 (.splitTheta 771428471
-    (.splitTheta 770557796 (.splitTheta 770184650 (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨769935886, 770309033⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨770309032,
-    770682179⟩)) (.splitTheta 770930942 (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨770682178, 771055326⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨771055325,
-    771552854⟩))) (.splitTheta 772423527 (.splitTheta 771925999 (.covered .secondNegative
-    ⟨44459622, 45298484⟩ ⟨771552853, 772050382⟩) (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨772050381, 772547911⟩)) (.splitTheta 772921056 (.covered .secondNegative ⟨44459622,
-    45298484⟩ ⟨772547910, 773045439⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨773045438,
-    773542967⟩)))) (.splitTheta 775284315 (.splitTheta 774040495 (.covered .secondNegative
-    ⟨44459622, 45298484⟩ ⟨773542966, 774164878⟩) (.splitTheta 774662405 (.covered
-    .secondNegative ⟨44459622, 45298484⟩ ⟨774164877, 774786788⟩) (.covered .secondNegative
-    ⟨44459622, 45298484⟩ ⟨774786787, 775408698⟩))) (.splitTheta 776030608 (.covered
-    .secondNegative ⟨44459622, 45298484⟩ ⟨775408697, 776154991⟩) (.covered .secondNegative
-    ⟨44459622, 45298484⟩ ⟨776154990, 776901284⟩)))) (.splitTheta 780135217 (.splitTheta
-    778393868 (.splitTheta 777523193 (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨776901283,
-    777647576⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨777647575, 778518251⟩))
-    (.splitTheta 779264542 (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨778518250,
-    779388925⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨779388924, 780259600⟩)))
-    (.splitTheta 782125330 (.splitTheta 781130273 (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨780259599, 781254657⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨781254656,
-    782249713⟩)) (.splitTheta 783244769 (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨782249712, 783369152⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨783369151,
-    784364209⟩))))))) (.splitPhi 46137344 (.splitPhi 45298483 (.splitTheta 777274429
-    (.splitTheta 773667348 (.splitTheta 771304089 (.covered .firstNegative ⟨45298483, 46137345⟩
-    ⟨769935886, 771428472⟩) (.splitTheta 772547910 (.covered .firstNegative ⟨45298483, 46137345⟩
-    ⟨771428471, 772672293⟩) (.covered .firstNegative ⟨45298483, 46137345⟩ ⟨772672292,
-    773791731⟩))) (.splitTheta 775533080 (.splitTheta 774662405 (.covered .firstNegative
-    ⟨45298483, 46137345⟩ ⟨773791730, 774786788⟩) (.covered .firstNegative ⟨45298483, 46137345⟩
-    ⟨774786787, 775657463⟩)) (.splitTheta 776403754 (.covered .secondNegative ⟨45298483,
-    46137345⟩ ⟨775657462, 776528137⟩) (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨776528136,
-    777398812⟩)))) (.splitTheta 781254656 (.splitTheta 779140160 (.splitTheta 778145103
-    (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨777398811, 778269486⟩) (.covered
-    .secondNegative ⟨45298483, 46137345⟩ ⟨778269485, 779264543⟩)) (.splitTheta 780135217
-    (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨779264542, 780259600⟩) (.covered
-    .secondNegative ⟨45298483, 46137345⟩ ⟨780259599, 781379039⟩))) (.splitTheta 782374094
-    (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨781379038, 782498477⟩) (.splitTheta
-    783493533 (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨782498476, 783617916⟩) (.covered
-    .secondNegative ⟨45298483, 46137345⟩ ⟨783617915, 784364209⟩))))) (.splitTheta 776652518
-    (.splitTheta 773418584 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨769935886, 773542967⟩)
-    (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨773542966, 776776901⟩)) (.splitTheta
-    779513306 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨776776900, 779637689⟩) (.splitTheta
-    782000948 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨779637688, 782125331⟩) (.splitTheta
-    784115443 (.covered .firstNegative ⟨46137344, 46976205⟩ ⟨782125330, 784239827⟩) .empty)))))
-    (.splitPhi 48653926 (.splitPhi 46976204 (.splitTheta 775657462 (.splitTheta 771925999 .empty
-    (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨772174763, 775906227⟩)) (.splitTheta
-    778891396 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨775906226, 779140161⟩) (.splitTheta
-    781627802 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨779140160, 781876567⟩) (.covered
-    .firstNegative ⟨46976204, 48653927⟩ ⟨781876566, 783369152⟩)))) (.splitTheta 779886453
-    (.splitTheta 771925999 .empty (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨772174763,
-    780135218⟩)) (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨780135217, 783369152⟩)))
-    (.splitPhi 50331648 (.splitTheta 777896339 (.covered .firstNegative ⟨50331648, 53687092⟩
-    ⟨769438357, 778393869⟩) (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨778393868,
-    783369152⟩)) (.splitPhi 53687091 (.splitTheta 773418584 (.covered .firstNegative ⟨53687091,
-    60397978⟩ ⟨763468017, 774413642⟩) (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨774413641,
-    779388925⟩)) (.splitPhi 60397977 (.covered .firstNegative ⟨60397977, 67108865⟩ ⟨763468017,
-    779388925⟩) (.splitPhi 67108864 (.covered .firstNegative ⟨67108864, 80530637⟩ ⟨763468017,
-    779388925⟩) (.covered .firstNegative ⟨80530636, 107374183⟩ ⟨763468017, 779388925⟩))))))))
+    (.covered .firstPositive ⟨41943040, 42781901⟩ ⟨782000948, 784612973⟩)))))) coverPart0
 
 /-- The kernel verifies the selected residual endpoint for every rectangle. -/
 theorem coverChecked : cover.check = true := by
@@ -1795,211 +1800,196 @@ end GerverSofa.PartE.ReplayData.Bundle008
 namespace GerverSofa.PartE.ReplayData.Bundle009
 
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
-def cover : RectangleCover :=
-  .splitPhi 42362470 (.splitPhi 42152755 (.splitPhi 41943040 (.splitPhi 41523609 (.splitPhi
-    40265318 (.splitPhi 33554432 (.splitPhi 26843545 (.splitPhi 13421772 (.splitPhi 0 .empty
-    (.covered .firstPositive ⟨13421772, 26843546⟩ ⟨795309831, 803270286⟩)) (.covered
-    .firstPositive ⟨26843545, 33554433⟩ ⟨795309831, 803270286⟩)) (.covered .firstPositive
-    ⟨33554432, 36909876⟩ ⟨795309831, 803270286⟩)) (.splitPhi 36909875 (.splitTheta 801280171
-    (.covered .firstPositive ⟨36909875, 40265319⟩ ⟨795309831, 801777701⟩) (.covered
-    .firstPositive ⟨36909875, 40265319⟩ ⟨801777700, 803270286⟩)) (.splitTheta 797299944
-    (.covered .firstPositive ⟨40265318, 41943041⟩ ⟨792324661, 797548710⟩) (.covered
-    .firstPositive ⟨40265318, 41943041⟩ ⟨797548709, 800285116⟩)))) (.splitPhi 41104179
-    (.splitTheta 737907499 (.covered .firstPositive ⟨41104179, 41523610⟩ ⟨736601487, 737969691⟩)
-    (.covered .firstPositive ⟨41104179, 41523610⟩ ⟨737969690, 739089130⟩)) (.splitTheta
-    737845308 (.splitTheta 737285588 (.splitTheta 736850251 (.splitTheta 736663678 .empty
-    (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨736725869, 736912443⟩)) (.splitTheta
-    737036824 (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨736912442, 737099016⟩) (.covered
-    .firstPositive ⟨41523609, 41943041⟩ ⟨737099015, 737347780⟩))) (.splitTheta 737534353
-    (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737347779, 737596545⟩) (.covered
-    .firstPositive ⟨41523609, 41943041⟩ ⟨737596544, 737907500⟩))) (.splitTheta 738218454
-    (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737907499, 738280646⟩) (.splitTheta 738653791
-    (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨738280645, 738715983⟩) (.covered
-    .firstPositive ⟨41523609, 41943041⟩ ⟨738715982, 739089130⟩)))))) (.splitTheta 737627639
-    (.splitTheta 736663678 (.splitTheta 736368271 (.covered .firstPositive ⟨41943040, 42047898⟩
-    ⟨736103959, 736383819⟩) .empty) (.splitTheta 737161206 (.splitTheta 736943538 (.splitTheta
-    736788060 .empty (.splitTheta 736850251 .empty (.covered .firstPositive ⟨41943040, 42152756⟩
-    ⟨736881347, 736974634⟩))) (.splitTheta 737036824 (.covered .firstPositive ⟨41943040,
-    42152756⟩ ⟨736974633, 737067921⟩) (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737067920,
-    737192303⟩))) (.splitTheta 737441066 (.splitTheta 737285588 (.covered .firstPositive
-    ⟨41943040, 42152756⟩ ⟨737192302, 737316685⟩) (.covered .firstPositive ⟨41943040, 42152756⟩
-    ⟨737316684, 737472163⟩)) (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737472162,
-    737658736⟩)))) (.splitTheta 738684887 (.splitTheta 738094072 (.splitTheta 737845308
-    (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737658735, 737876404⟩) (.covered
-    .firstPositive ⟨41943040, 42152756⟩ ⟨737876403, 738125168⟩)) (.splitTheta 738373932
-    (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨738125167, 738405028⟩) (.covered
-    .firstPositive ⟨41943040, 42152756⟩ ⟨738405027, 738715983⟩))) (.splitTheta 795807359 .empty
-    (.splitTheta 798046237 (.splitTheta 796553652 (.covered .firstPositive ⟨41943040, 43620762⟩
-    ⟨796056124, 796802417⟩) (.splitTheta 797299944 (.covered .firstPositive ⟨41943040, 43620762⟩
-    ⟨796802416, 797548710⟩) (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨797548709,
-    798295002⟩))) (.splitTheta 799041294 (.covered .firstPositive ⟨41943040, 43620762⟩
-    ⟨798295001, 799290059⟩) (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨799290058,
-    800285116⟩))))))) (.splitTheta 737176754 (.splitTheta 736446009 (.splitPhi 42047897
-    (.splitTheta 736306079 (.covered .firstPositive ⟨42047897, 42152756⟩ ⟨736103959, 736321628⟩)
-    (.splitTheta 736368271 (.covered .firstPositive ⟨42047897, 42152756⟩ ⟨736321627, 736383819⟩)
-    .empty)) (.splitTheta 736243888 (.splitTheta 736150602 .empty (.splitTheta 736197245
-    (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736166150, 736212794⟩) (.covered
-    .secondNegative ⟨42152755, 42257613⟩ ⟨736212793, 736259437⟩))) (.splitTheta 736337175
-    (.splitTheta 736290532 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736259436,
-    736306080⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736306079, 736352724⟩))
-    (.splitTheta 736383818 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736352723,
-    736399367⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736399366, 736461558⟩)))))
-    (.splitTheta 736788060 (.splitTheta 736632582 (.splitTheta 736508200 (.splitPhi 42047897
-    .empty (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736461557, 736523749⟩)) (.splitTheta
-    736570391 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736523748, 736585940⟩) (.covered
-    .secondNegative ⟨42152755, 42257613⟩ ⟨736585939, 736648131⟩))) (.splitTheta 736710321
-    (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736648130, 736725870⟩) (.covered
-    .secondNegative ⟨42152755, 42257613⟩ ⟨736725869, 736803609⟩))) (.splitTheta 736974633
-    (.splitTheta 736881347 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736803608,
-    736896895⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736896894, 736990182⟩))
-    (.splitTheta 737067920 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736990181,
-    737083469⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨737083468, 737192303⟩)))))
-    (.splitTheta 738016333 (.splitTheta 737534353 (.splitTheta 737409970 (.splitTheta 737285588
-    (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨737192302, 737301137⟩) (.covered
-    .secondNegative ⟨42152755, 42257613⟩ ⟨737301136, 737425519⟩)) (.covered .secondNegative
-    ⟨42152755, 42257613⟩ ⟨737425518, 737549901⟩)) (.splitTheta 737829760 (.splitTheta 737674282
-    (.covered .firstPositive ⟨42152755, 42257613⟩ ⟨737549900, 737689831⟩) (.covered
-    .firstPositive ⟨42152755, 42257613⟩ ⟨737689830, 737845309⟩)) (.covered .firstPositive
-    ⟨42152755, 42257613⟩ ⟨737845308, 738031882⟩))) (.splitTheta 738234002 (.covered
-    .firstPositive ⟨42152755, 42257613⟩ ⟨738031881, 738249551⟩) (.splitTheta 738482766 (.covered
-    .firstPositive ⟨42152755, 42257613⟩ ⟨738249550, 738498315⟩) (.covered .firstPositive
-    ⟨42152755, 42257613⟩ ⟨738498314, 738715983⟩)))))) (.splitPhi 42257612 (.splitTheta 737409970
-    (.splitTheta 736710321 (.splitTheta 736383818 (.splitTheta 736259436 (.splitTheta 736197245
-    (.splitTheta 736135054 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736103959,
-    736150603⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736150602, 736212794⟩))
-    (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736212793, 736274985⟩)) (.splitTheta
-    736321627 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736274984, 736337176⟩) (.covered
-    .secondNegative ⟨42257612, 42362471⟩ ⟨736337175, 736399367⟩))) (.splitTheta 736539296
-    (.splitTheta 736461557 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736399366,
-    736477106⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736477105, 736554845⟩))
-    (.splitTheta 736617035 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736554844,
-    736632583⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736632582, 736725870⟩))))
-    (.splitTheta 737021276 (.splitTheta 736912442 (.splitTheta 736803608 (.covered
-    .secondNegative ⟨42257612, 42362471⟩ ⟨736725869, 736819157⟩) (.covered .secondNegative
-    ⟨42257612, 42362471⟩ ⟨736819156, 736927991⟩)) (.covered .secondNegative ⟨42257612, 42362471⟩
-    ⟨736927990, 737036825⟩)) (.splitTheta 737270041 (.splitTheta 737145659 (.covered
-    .secondNegative ⟨42257612, 42362471⟩ ⟨737036824, 737161207⟩) (.covered .secondNegative
-    ⟨42257612, 42362471⟩ ⟨737161206, 737285589⟩)) (.covered .secondNegative ⟨42257612, 42362471⟩
-    ⟨737285588, 737425519⟩)))) (.splitTheta 738062976 (.splitTheta 737705378 (.splitTheta
-    737549900 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737425518, 737565449⟩) (.covered
-    .secondNegative ⟨42257612, 42362471⟩ ⟨737565448, 737720927⟩)) (.splitTheta 737876403
-    (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737720926, 737891952⟩) (.covered
-    .secondNegative ⟨42257612, 42362471⟩ ⟨737891951, 738078525⟩))) (.splitTheta 738451670
-    (.splitTheta 738249550 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738078524,
-    738265098⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738265097, 738467219⟩))
-    (.splitTheta 738669339 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738467218,
-    738684888⟩) .empty)))) (.splitTheta 737316684 (.splitTheta 736679226 (.splitTheta 736383818
-    (.splitTheta 736228341 (.splitTheta 736150602 (.covered .secondNegative ⟨42362470, 42467329⟩
-    ⟨736103959, 736166151⟩) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736166150,
-    736243889⟩)) (.splitTheta 736306079 (.covered .secondNegative ⟨42362470, 42467329⟩
-    ⟨736243888, 736321628⟩) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736321627,
-    736399367⟩))) (.splitTheta 736570391 (.splitTheta 736477105 (.covered .secondNegative
-    ⟨42362470, 42467329⟩ ⟨736399366, 736492654⟩) (.covered .secondNegative ⟨42362470, 42467329⟩
-    ⟨736492653, 736585940⟩)) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736585939,
-    736694775⟩))) (.splitTheta 737036824 (.splitTheta 736912442 (.splitTheta 736788060 (.covered
-    .secondNegative ⟨42362470, 42467329⟩ ⟨736694774, 736803609⟩) (.covered .secondNegative
-    ⟨42362470, 42467329⟩ ⟨736803608, 736927991⟩)) (.covered .secondNegative ⟨42362470, 42467329⟩
-    ⟨736927990, 737052373⟩)) (.splitTheta 737176754 (.covered .secondNegative ⟨42362470,
-    42467329⟩ ⟨737052372, 737192303⟩) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨737192302,
-    737332233⟩)))) (.splitTheta 738016333 (.splitTheta 737643187 (.splitTheta 737472162
-    (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨737332232, 737487710⟩) (.covered
-    .secondNegative ⟨42362470, 42467329⟩ ⟨737487709, 737658736⟩)) (.splitTheta 737829760
-    (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨737658735, 737845309⟩) (.covered
-    .secondNegative ⟨42362470, 42467329⟩ ⟨737845308, 738031882⟩))) (.splitTheta 738436123
-    (.splitTheta 738218454 (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨738031881,
-    738234003⟩) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨738234002, 738451671⟩))
-    (.splitTheta 738669339 (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨738451670,
-    738684888⟩) .empty)))))) (.splitPhi 42991616 (.splitPhi 42467328 (.splitTheta 737363327
-    (.splitTheta 736756965 (.splitTheta 736399366 (.splitTheta 736259436 (.covered
-    .firstNegative ⟨42467328, 42572186⟩ ⟨736103959, 736274985⟩) (.covered .firstNegative
-    ⟨42467328, 42572186⟩ ⟨736274984, 736414915⟩)) (.splitTheta 736523748 (.covered
-    .firstNegative ⟨42467328, 42572186⟩ ⟨736414914, 736539297⟩) (.splitTheta 736632582 (.covered
-    .firstNegative ⟨42467328, 42572186⟩ ⟨736539296, 736648131⟩) (.covered .secondNegative
-    ⟨42467328, 42572186⟩ ⟨736648130, 736772513⟩)))) (.splitTheta 737036824 (.splitTheta
-    736896894 (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨736772512, 736912443⟩) (.covered
-    .secondNegative ⟨42467328, 42572186⟩ ⟨736912442, 737052373⟩)) (.splitTheta 737192302
-    (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨737052372, 737207851⟩) (.covered
-    .secondNegative ⟨42467328, 42572186⟩ ⟨737207850, 737378876⟩)))) (.splitTheta 737923047
-    (.splitTheta 737720926 (.splitTheta 737534353 (.covered .secondNegative ⟨42467328, 42572186⟩
-    ⟨737378875, 737549901⟩) (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨737549900,
-    737736474⟩)) (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨737736473, 737938595⟩))
-    (.splitTheta 738373932 (.splitTheta 738140715 (.covered .secondNegative ⟨42467328, 42572186⟩
-    ⟨737938594, 738156264⟩) (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨738156263,
-    738389480⟩)) (.splitTheta 738622696 (.covered .secondNegative ⟨42467328, 42572186⟩
-    ⟨738389479, 738638245⟩) (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨738638244,
-    738715983⟩))))) (.splitPhi 42572185 (.splitTheta 737860856 (.splitTheta 737099015
-    (.splitTheta 736632582 (.splitTheta 736290532 (.covered .firstNegative ⟨42572185, 42781901⟩
-    ⟨736103959, 736321628⟩) (.splitTheta 736477105 (.covered .firstNegative ⟨42572185, 42781901⟩
-    ⟨736321627, 736508201⟩) (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736508200,
-    736663679⟩))) (.splitTheta 736881347 (.splitTheta 736756965 (.covered .firstNegative
-    ⟨42572185, 42781901⟩ ⟨736663678, 736788061⟩) (.covered .firstNegative ⟨42572185, 42781901⟩
-    ⟨736788060, 736912443⟩)) (.splitTheta 736974633 (.covered .firstNegative ⟨42572185,
-    42781901⟩ ⟨736912442, 737005730⟩) (.splitTheta 737067920 (.covered .firstNegative ⟨42572185,
-    42781901⟩ ⟨737005729, 737099016⟩) .empty)))) (.splitTheta 737596544 .empty (.splitTheta
-    737643187 .empty (.covered .firstNegative ⟨42572185, 42677044⟩ ⟨737658735, 737876404⟩))))
-    (.splitTheta 738342836 (.splitTheta 738094072 (.covered .secondNegative ⟨42572185, 42677044⟩
-    ⟨737876403, 738109621⟩) (.covered .secondNegative ⟨42572185, 42677044⟩ ⟨738109620,
-    738358385⟩)) (.splitTheta 738607148 (.covered .secondNegative ⟨42572185, 42677044⟩
-    ⟨738358384, 738622697⟩) (.covered .firstNegative ⟨42572185, 42677044⟩ ⟨738622696,
-    738715983⟩)))) (.splitPhi 42677043 (.splitTheta 738140715 (.splitTheta 737643187 .empty
-    (.covered .firstNegative ⟨42677043, 42781901⟩ ⟨737658735, 738156264⟩)) (.splitTheta
-    738560505 (.covered .firstNegative ⟨42677043, 42781901⟩ ⟨738156263, 738576054⟩) (.covered
-    .firstNegative ⟨42677043, 42781901⟩ ⟨738576053, 738715983⟩))) (.splitTheta 738031881
-    (.splitTheta 737036824 (.splitTheta 736601487 (.splitTheta 736352723 (.covered
-    .firstNegative ⟨42781900, 43201332⟩ ⟨736103959, 736414915⟩) (.covered .firstNegative
-    ⟨42781900, 43201332⟩ ⟨736414914, 736663679⟩)) (.splitTheta 736850251 (.covered
-    .firstNegative ⟨42781900, 43201332⟩ ⟨736663678, 736912443⟩) (.covered .firstNegative
-    ⟨42781900, 43201332⟩ ⟨736912442, 737099016⟩))) (.splitTheta 737534353 (.splitTheta 737285588
-    (.splitTheta 737223397 (.covered .firstNegative ⟨42781900, 43201332⟩ ⟨737099015, 737285589⟩)
-    .empty) .empty) .empty)) (.splitPhi 42781900 (.splitTheta 738280645 .empty (.covered
-    .firstNegative ⟨42781900, 42991617⟩ ⟨738311741, 738591601⟩)) (.splitTheta 738280645 .empty
-    (.covered .firstNegative ⟨42991616, 43201332⟩ ⟨738311741, 738591601⟩))))))) (.splitPhi
-    45298483 (.splitPhi 43620761 (.splitTheta 793195336 (.splitTheta 737409970 (.covered
-    .firstNegative ⟨43201331, 43620762⟩ ⟨736103959, 737472163⟩) (.splitPhi 43201331 (.covered
-    .firstNegative ⟨43201331, 43620762⟩ ⟨737472162, 738591601⟩) (.covered .secondNegative
-    ⟨43620761, 44459623⟩ ⟨791827133, 793319719⟩))) (.splitTheta 796304888 (.splitTheta 794687921
-    (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨793319718, 794812304⟩) (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨794812303, 796429271⟩)) (.splitTheta 797921855
-    (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨796429270, 798046238⟩) (.covered
-    .secondNegative ⟨43620761, 44459623⟩ ⟨798046237, 799787587⟩)))) (.splitPhi 44459622
-    (.splitTheta 796304888 (.splitTheta 794563539 (.splitTheta 792946572 (.covered
-    .secondNegative ⟨44459622, 45298484⟩ ⟨791578369, 793070955⟩) (.covered .secondNegative
-    ⟨44459622, 45298484⟩ ⟨793070954, 794687922⟩)) (.covered .secondNegative ⟨44459622, 45298484⟩
-    ⟨794687921, 796429271⟩)) (.splitTheta 798046237 (.covered .secondNegative ⟨44459622,
-    45298484⟩ ⟨796429270, 798170620⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨798170619,
-    799787587⟩))) (.splitTheta 794563539 (.splitTheta 792822189 (.covered .secondNegative
-    ⟨45298483, 46137345⟩ ⟨791329604, 792946573⟩) (.covered .secondNegative ⟨45298483, 46137345⟩
-    ⟨792946572, 794687922⟩)) (.splitTheta 796304888 (.covered .secondNegative ⟨45298483,
-    46137345⟩ ⟨794687921, 796429271⟩) (.splitTheta 798170619 (.covered .secondNegative
-    ⟨45298483, 46137345⟩ ⟨796429270, 798295002⟩) (.covered .secondNegative ⟨45298483, 46137345⟩
-    ⟨798295001, 799538823⟩)))))) (.splitPhi 46976204 (.splitTheta 794812303 (.splitPhi 46137344
-    (.splitTheta 792946572 (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨791329604,
-    793070955⟩) (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨793070954, 794936686⟩))
-    (.splitTheta 792573425 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨791329604, 792822190⟩)
-    (.splitTheta 793817246 (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨792822189, 794066011⟩)
-    (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨794066010, 795061068⟩)))) (.splitPhi 46137344
-    (.splitTheta 796678034 (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨794936685,
-    796802417⟩) (.splitTheta 798668147 (.covered .secondNegative ⟨46137344, 46976205⟩
-    ⟨796802416, 798792531⟩) (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨798792530,
-    799290059⟩))) (.splitTheta 796802416 (.splitTheta 795807359 (.covered .firstNegative
-    ⟨46976204, 48653927⟩ ⟨795061067, 796056125⟩) (.covered .firstNegative ⟨46976204, 48653927⟩
-    ⟨796056124, 797051181⟩)) (.splitTheta 797548709 (.covered .firstNegative ⟨46976204,
-    48653927⟩ ⟨797051180, 797797474⟩) (.splitTheta 798295001 (.covered .firstNegative ⟨46976204,
-    48653927⟩ ⟨797797473, 798543766⟩) .empty))))) (.splitPhi 50331648 (.splitPhi 48653926
-    (.splitTheta 796802416 (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨791329604, 797051181⟩)
-    (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨797051180, 799290059⟩)) (.splitTheta
-    797299944 (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨791329604, 797797474⟩) (.covered
-    .firstNegative ⟨50331648, 53687092⟩ ⟨797797473, 799290059⟩))) (.splitPhi 60397977 (.splitPhi
-    53687091 (.splitTheta 787349378 (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨779388924,
-    788344435⟩) (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨788344434, 795309832⟩)) (.covered
-    .firstNegative ⟨60397977, 67108865⟩ ⟨779388924, 795309832⟩)) (.splitPhi 80530636 (.splitPhi
-    67108864 (.covered .firstNegative ⟨67108864, 80530637⟩ ⟨779388924, 795309832⟩) (.covered
-    .firstNegative ⟨80530636, 107374183⟩ ⟨779388924, 795309832⟩)) (.splitPhi 161061273
-    (.splitPhi 107374182 (.splitTheta 779388924 (.covered .firstNegative ⟨107374182, 161061274⟩
-    ⟨763468017, 787349379⟩) .empty) (.covered .firstNegative ⟨161061273, 214748365⟩ ⟨763468017,
-    795309832⟩)) (.splitPhi 214748364 (.covered .firstNegative ⟨214748364, 322122548⟩
-    ⟨731626204, 795309832⟩) (.covered .firstNegative ⟨322122547, 429496730⟩ ⟨731626204,
-    795309832⟩)))))))))
+def cover : RectangleCover := .splitPhi 42362470 (.splitPhi 42152755 (.splitPhi 41943040
+  (.splitPhi 41523609 (.splitPhi 40265318 (.splitPhi 33554432 (.splitPhi 26843545 (.splitPhi
+  13421772 (.splitPhi 0 .empty (.covered .firstPositive ⟨13421772, 26843546⟩ ⟨795309831,
+  803270286⟩)) (.covered .firstPositive ⟨26843545, 33554433⟩ ⟨795309831, 803270286⟩)) (.covered
+  .firstPositive ⟨33554432, 36909876⟩ ⟨795309831, 803270286⟩)) (.splitPhi 36909875 (.splitTheta
+  801280171 (.covered .firstPositive ⟨36909875, 40265319⟩ ⟨795309831, 801777701⟩) (.covered
+  .firstPositive ⟨36909875, 40265319⟩ ⟨801777700, 803270286⟩)) (.splitTheta 797299944 (.covered
+  .firstPositive ⟨40265318, 41943041⟩ ⟨792324661, 797548710⟩) (.covered .firstPositive ⟨40265318,
+  41943041⟩ ⟨797548709, 800285116⟩)))) (.splitPhi 41104179 (.splitTheta 737907499 (.covered
+  .firstPositive ⟨41104179, 41523610⟩ ⟨736601487, 737969691⟩) (.covered .firstPositive ⟨41104179,
+  41523610⟩ ⟨737969690, 739089130⟩)) (.splitTheta 737845308 (.splitTheta 737285588 (.splitTheta
+  736850251 (.splitTheta 736663678 .empty (.covered .firstPositive ⟨41523609, 41943041⟩
+  ⟨736725869, 736912443⟩)) (.splitTheta 737036824 (.covered .firstPositive ⟨41523609, 41943041⟩
+  ⟨736912442, 737099016⟩) (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737099015, 737347780⟩)))
+  (.splitTheta 737534353 (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737347779, 737596545⟩)
+  (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737596544, 737907500⟩))) (.splitTheta 738218454
+  (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨737907499, 738280646⟩) (.splitTheta 738653791
+  (.covered .firstPositive ⟨41523609, 41943041⟩ ⟨738280645, 738715983⟩) (.covered .firstPositive
+  ⟨41523609, 41943041⟩ ⟨738715982, 739089130⟩)))))) (.splitTheta 737627639 (.splitTheta 736663678
+  (.splitTheta 736368271 (.covered .firstPositive ⟨41943040, 42047898⟩ ⟨736103959, 736383819⟩)
+  .empty) (.splitTheta 737161206 (.splitTheta 736943538 (.splitTheta 736788060 .empty (.splitTheta
+  736850251 .empty (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨736881347, 736974634⟩)))
+  (.splitTheta 737036824 (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨736974633, 737067921⟩)
+  (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737067920, 737192303⟩))) (.splitTheta 737441066
+  (.splitTheta 737285588 (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737192302, 737316685⟩)
+  (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737316684, 737472163⟩)) (.covered .firstPositive
+  ⟨41943040, 42152756⟩ ⟨737472162, 737658736⟩)))) (.splitTheta 738684887 (.splitTheta 738094072
+  (.splitTheta 737845308 (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737658735, 737876404⟩)
+  (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨737876403, 738125168⟩)) (.splitTheta 738373932
+  (.covered .firstPositive ⟨41943040, 42152756⟩ ⟨738125167, 738405028⟩) (.covered .firstPositive
+  ⟨41943040, 42152756⟩ ⟨738405027, 738715983⟩))) (.splitTheta 795807359 .empty (.splitTheta
+  798046237 (.splitTheta 796553652 (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨796056124,
+  796802417⟩) (.splitTheta 797299944 (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨796802416,
+  797548710⟩) (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨797548709, 798295002⟩))) (.splitTheta
+  799041294 (.covered .firstPositive ⟨41943040, 43620762⟩ ⟨798295001, 799290059⟩) (.covered
+  .firstPositive ⟨41943040, 43620762⟩ ⟨799290058, 800285116⟩))))))) (.splitTheta 737176754
+  (.splitTheta 736446009 (.splitPhi 42047897 (.splitTheta 736306079 (.covered .firstPositive
+  ⟨42047897, 42152756⟩ ⟨736103959, 736321628⟩) (.splitTheta 736368271 (.covered .firstPositive
+  ⟨42047897, 42152756⟩ ⟨736321627, 736383819⟩) .empty)) (.splitTheta 736243888 (.splitTheta
+  736150602 .empty (.splitTheta 736197245 (.covered .secondNegative ⟨42152755, 42257613⟩
+  ⟨736166150, 736212794⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736212793, 736259437⟩)))
+  (.splitTheta 736337175 (.splitTheta 736290532 (.covered .secondNegative ⟨42152755, 42257613⟩
+  ⟨736259436, 736306080⟩) (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736306079, 736352724⟩))
+  (.splitTheta 736383818 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736352723, 736399367⟩)
+  (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨736399366, 736461558⟩))))) (.splitTheta
+  736788060 (.splitTheta 736632582 (.splitTheta 736508200 (.splitPhi 42047897 .empty (.covered
+  .secondNegative ⟨42152755, 42257613⟩ ⟨736461557, 736523749⟩)) (.splitTheta 736570391 (.covered
+  .secondNegative ⟨42152755, 42257613⟩ ⟨736523748, 736585940⟩) (.covered .secondNegative
+  ⟨42152755, 42257613⟩ ⟨736585939, 736648131⟩))) (.splitTheta 736710321 (.covered .secondNegative
+  ⟨42152755, 42257613⟩ ⟨736648130, 736725870⟩) (.covered .secondNegative ⟨42152755, 42257613⟩
+  ⟨736725869, 736803609⟩))) (.splitTheta 736974633 (.splitTheta 736881347 (.covered
+  .secondNegative ⟨42152755, 42257613⟩ ⟨736803608, 736896895⟩) (.covered .secondNegative
+  ⟨42152755, 42257613⟩ ⟨736896894, 736990182⟩)) (.splitTheta 737067920 (.covered .secondNegative
+  ⟨42152755, 42257613⟩ ⟨736990181, 737083469⟩) (.covered .secondNegative ⟨42152755, 42257613⟩
+  ⟨737083468, 737192303⟩))))) (.splitTheta 738016333 (.splitTheta 737534353 (.splitTheta 737409970
+  (.splitTheta 737285588 (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨737192302, 737301137⟩)
+  (.covered .secondNegative ⟨42152755, 42257613⟩ ⟨737301136, 737425519⟩)) (.covered
+  .secondNegative ⟨42152755, 42257613⟩ ⟨737425518, 737549901⟩)) (.splitTheta 737829760
+  (.splitTheta 737674282 (.covered .firstPositive ⟨42152755, 42257613⟩ ⟨737549900, 737689831⟩)
+  (.covered .firstPositive ⟨42152755, 42257613⟩ ⟨737689830, 737845309⟩)) (.covered .firstPositive
+  ⟨42152755, 42257613⟩ ⟨737845308, 738031882⟩))) (.splitTheta 738234002 (.covered .firstPositive
+  ⟨42152755, 42257613⟩ ⟨738031881, 738249551⟩) (.splitTheta 738482766 (.covered .firstPositive
+  ⟨42152755, 42257613⟩ ⟨738249550, 738498315⟩) (.covered .firstPositive ⟨42152755, 42257613⟩
+  ⟨738498314, 738715983⟩)))))) (.splitPhi 42257612 (.splitTheta 737409970 (.splitTheta 736710321
+  (.splitTheta 736383818 (.splitTheta 736259436 (.splitTheta 736197245 (.splitTheta 736135054
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736103959, 736150603⟩) (.covered .secondNegative
+  ⟨42257612, 42362471⟩ ⟨736150602, 736212794⟩)) (.covered .secondNegative ⟨42257612, 42362471⟩
+  ⟨736212793, 736274985⟩)) (.splitTheta 736321627 (.covered .secondNegative ⟨42257612, 42362471⟩
+  ⟨736274984, 736337176⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736337175, 736399367⟩)))
+  (.splitTheta 736539296 (.splitTheta 736461557 (.covered .secondNegative ⟨42257612, 42362471⟩
+  ⟨736399366, 736477106⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736477105, 736554845⟩))
+  (.splitTheta 736617035 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736554844, 736632583⟩)
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736632582, 736725870⟩)))) (.splitTheta 737021276
+  (.splitTheta 736912442 (.splitTheta 736803608 (.covered .secondNegative ⟨42257612, 42362471⟩
+  ⟨736725869, 736819157⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736819156, 736927991⟩))
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨736927990, 737036825⟩)) (.splitTheta 737270041
+  (.splitTheta 737145659 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737036824, 737161207⟩)
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737161206, 737285589⟩)) (.covered
+  .secondNegative ⟨42257612, 42362471⟩ ⟨737285588, 737425519⟩)))) (.splitTheta 738062976
+  (.splitTheta 737705378 (.splitTheta 737549900 (.covered .secondNegative ⟨42257612, 42362471⟩
+  ⟨737425518, 737565449⟩) (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737565448, 737720927⟩))
+  (.splitTheta 737876403 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737720926, 737891952⟩)
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨737891951, 738078525⟩))) (.splitTheta 738451670
+  (.splitTheta 738249550 (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738078524, 738265098⟩)
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738265097, 738467219⟩)) (.splitTheta 738669339
+  (.covered .secondNegative ⟨42257612, 42362471⟩ ⟨738467218, 738684888⟩) .empty)))) (.splitTheta
+  737316684 (.splitTheta 736679226 (.splitTheta 736383818 (.splitTheta 736228341 (.splitTheta
+  736150602 (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736103959, 736166151⟩) (.covered
+  .secondNegative ⟨42362470, 42467329⟩ ⟨736166150, 736243889⟩)) (.splitTheta 736306079 (.covered
+  .secondNegative ⟨42362470, 42467329⟩ ⟨736243888, 736321628⟩) (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨736321627, 736399367⟩))) (.splitTheta 736570391 (.splitTheta 736477105
+  (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736399366, 736492654⟩) (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨736492653, 736585940⟩)) (.covered .secondNegative ⟨42362470, 42467329⟩
+  ⟨736585939, 736694775⟩))) (.splitTheta 737036824 (.splitTheta 736912442 (.splitTheta 736788060
+  (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨736694774, 736803609⟩) (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨736803608, 736927991⟩)) (.covered .secondNegative ⟨42362470, 42467329⟩
+  ⟨736927990, 737052373⟩)) (.splitTheta 737176754 (.covered .secondNegative ⟨42362470, 42467329⟩
+  ⟨737052372, 737192303⟩) (.covered .secondNegative ⟨42362470, 42467329⟩ ⟨737192302,
+  737332233⟩)))) (.splitTheta 738016333 (.splitTheta 737643187 (.splitTheta 737472162 (.covered
+  .secondNegative ⟨42362470, 42467329⟩ ⟨737332232, 737487710⟩) (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨737487709, 737658736⟩)) (.splitTheta 737829760 (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨737658735, 737845309⟩) (.covered .secondNegative ⟨42362470, 42467329⟩
+  ⟨737845308, 738031882⟩))) (.splitTheta 738436123 (.splitTheta 738218454 (.covered
+  .secondNegative ⟨42362470, 42467329⟩ ⟨738031881, 738234003⟩) (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨738234002, 738451671⟩)) (.splitTheta 738669339 (.covered .secondNegative
+  ⟨42362470, 42467329⟩ ⟨738451670, 738684888⟩) .empty)))))) (.splitPhi 42991616 (.splitPhi
+  42467328 (.splitTheta 737363327 (.splitTheta 736756965 (.splitTheta 736399366 (.splitTheta
+  736259436 (.covered .firstNegative ⟨42467328, 42572186⟩ ⟨736103959, 736274985⟩) (.covered
+  .firstNegative ⟨42467328, 42572186⟩ ⟨736274984, 736414915⟩)) (.splitTheta 736523748 (.covered
+  .firstNegative ⟨42467328, 42572186⟩ ⟨736414914, 736539297⟩) (.splitTheta 736632582 (.covered
+  .firstNegative ⟨42467328, 42572186⟩ ⟨736539296, 736648131⟩) (.covered .secondNegative ⟨42467328,
+  42572186⟩ ⟨736648130, 736772513⟩)))) (.splitTheta 737036824 (.splitTheta 736896894 (.covered
+  .secondNegative ⟨42467328, 42572186⟩ ⟨736772512, 736912443⟩) (.covered .secondNegative
+  ⟨42467328, 42572186⟩ ⟨736912442, 737052373⟩)) (.splitTheta 737192302 (.covered .secondNegative
+  ⟨42467328, 42572186⟩ ⟨737052372, 737207851⟩) (.covered .secondNegative ⟨42467328, 42572186⟩
+  ⟨737207850, 737378876⟩)))) (.splitTheta 737923047 (.splitTheta 737720926 (.splitTheta 737534353
+  (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨737378875, 737549901⟩) (.covered .secondNegative
+  ⟨42467328, 42572186⟩ ⟨737549900, 737736474⟩)) (.covered .secondNegative ⟨42467328, 42572186⟩
+  ⟨737736473, 737938595⟩)) (.splitTheta 738373932 (.splitTheta 738140715 (.covered .secondNegative
+  ⟨42467328, 42572186⟩ ⟨737938594, 738156264⟩) (.covered .secondNegative ⟨42467328, 42572186⟩
+  ⟨738156263, 738389480⟩)) (.splitTheta 738622696 (.covered .secondNegative ⟨42467328, 42572186⟩
+  ⟨738389479, 738638245⟩) (.covered .secondNegative ⟨42467328, 42572186⟩ ⟨738638244,
+  738715983⟩))))) (.splitPhi 42572185 (.splitTheta 737860856 (.splitTheta 737099015 (.splitTheta
+  736632582 (.splitTheta 736290532 (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736103959,
+  736321628⟩) (.splitTheta 736477105 (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736321627,
+  736508201⟩) (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736508200, 736663679⟩))) (.splitTheta
+  736881347 (.splitTheta 736756965 (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736663678,
+  736788061⟩) (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736788060, 736912443⟩)) (.splitTheta
+  736974633 (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨736912442, 737005730⟩) (.splitTheta
+  737067920 (.covered .firstNegative ⟨42572185, 42781901⟩ ⟨737005729, 737099016⟩) .empty))))
+  (.splitTheta 737596544 .empty (.splitTheta 737643187 .empty (.covered .firstNegative ⟨42572185,
+  42677044⟩ ⟨737658735, 737876404⟩)))) (.splitTheta 738342836 (.splitTheta 738094072 (.covered
+  .secondNegative ⟨42572185, 42677044⟩ ⟨737876403, 738109621⟩) (.covered .secondNegative
+  ⟨42572185, 42677044⟩ ⟨738109620, 738358385⟩)) (.splitTheta 738607148 (.covered .secondNegative
+  ⟨42572185, 42677044⟩ ⟨738358384, 738622697⟩) (.covered .firstNegative ⟨42572185, 42677044⟩
+  ⟨738622696, 738715983⟩)))) (.splitPhi 42677043 (.splitTheta 738140715 (.splitTheta 737643187
+  .empty (.covered .firstNegative ⟨42677043, 42781901⟩ ⟨737658735, 738156264⟩)) (.splitTheta
+  738560505 (.covered .firstNegative ⟨42677043, 42781901⟩ ⟨738156263, 738576054⟩) (.covered
+  .firstNegative ⟨42677043, 42781901⟩ ⟨738576053, 738715983⟩))) (.splitTheta 738031881
+  (.splitTheta 737036824 (.splitTheta 736601487 (.splitTheta 736352723 (.covered .firstNegative
+  ⟨42781900, 43201332⟩ ⟨736103959, 736414915⟩) (.covered .firstNegative ⟨42781900, 43201332⟩
+  ⟨736414914, 736663679⟩)) (.splitTheta 736850251 (.covered .firstNegative ⟨42781900, 43201332⟩
+  ⟨736663678, 736912443⟩) (.covered .firstNegative ⟨42781900, 43201332⟩ ⟨736912442, 737099016⟩)))
+  (.splitTheta 737534353 (.splitTheta 737285588 (.splitTheta 737223397 (.covered .firstNegative
+  ⟨42781900, 43201332⟩ ⟨737099015, 737285589⟩) .empty) .empty) .empty)) (.splitPhi 42781900
+  (.splitTheta 738280645 .empty (.covered .firstNegative ⟨42781900, 42991617⟩ ⟨738311741,
+  738591601⟩)) (.splitTheta 738280645 .empty (.covered .firstNegative ⟨42991616, 43201332⟩
+  ⟨738311741, 738591601⟩))))))) (.splitPhi 45298483 (.splitPhi 43620761 (.splitTheta 793195336
+  (.splitTheta 737409970 (.covered .firstNegative ⟨43201331, 43620762⟩ ⟨736103959, 737472163⟩)
+  (.splitPhi 43201331 (.covered .firstNegative ⟨43201331, 43620762⟩ ⟨737472162, 738591601⟩)
+  (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨791827133, 793319719⟩))) (.splitTheta 796304888
+  (.splitTheta 794687921 (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨793319718, 794812304⟩)
+  (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨794812303, 796429271⟩)) (.splitTheta 797921855
+  (.covered .secondNegative ⟨43620761, 44459623⟩ ⟨796429270, 798046238⟩) (.covered .secondNegative
+  ⟨43620761, 44459623⟩ ⟨798046237, 799787587⟩)))) (.splitPhi 44459622 (.splitTheta 796304888
+  (.splitTheta 794563539 (.splitTheta 792946572 (.covered .secondNegative ⟨44459622, 45298484⟩
+  ⟨791578369, 793070955⟩) (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨793070954, 794687922⟩))
+  (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨794687921, 796429271⟩)) (.splitTheta 798046237
+  (.covered .secondNegative ⟨44459622, 45298484⟩ ⟨796429270, 798170620⟩) (.covered .secondNegative
+  ⟨44459622, 45298484⟩ ⟨798170619, 799787587⟩))) (.splitTheta 794563539 (.splitTheta 792822189
+  (.covered .secondNegative ⟨45298483, 46137345⟩ ⟨791329604, 792946573⟩) (.covered .secondNegative
+  ⟨45298483, 46137345⟩ ⟨792946572, 794687922⟩)) (.splitTheta 796304888 (.covered .secondNegative
+  ⟨45298483, 46137345⟩ ⟨794687921, 796429271⟩) (.splitTheta 798170619 (.covered .secondNegative
+  ⟨45298483, 46137345⟩ ⟨796429270, 798295002⟩) (.covered .secondNegative ⟨45298483, 46137345⟩
+  ⟨798295001, 799538823⟩)))))) (.splitPhi 46976204 (.splitTheta 794812303 (.splitPhi 46137344
+  (.splitTheta 792946572 (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨791329604, 793070955⟩)
+  (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨793070954, 794936686⟩)) (.splitTheta 792573425
+  (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨791329604, 792822190⟩) (.splitTheta 793817246
+  (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨792822189, 794066011⟩) (.covered .firstNegative
+  ⟨46976204, 48653927⟩ ⟨794066010, 795061068⟩)))) (.splitPhi 46137344 (.splitTheta 796678034
+  (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨794936685, 796802417⟩) (.splitTheta 798668147
+  (.covered .secondNegative ⟨46137344, 46976205⟩ ⟨796802416, 798792531⟩) (.covered .secondNegative
+  ⟨46137344, 46976205⟩ ⟨798792530, 799290059⟩))) (.splitTheta 796802416 (.splitTheta 795807359
+  (.covered .firstNegative ⟨46976204, 48653927⟩ ⟨795061067, 796056125⟩) (.covered .firstNegative
+  ⟨46976204, 48653927⟩ ⟨796056124, 797051181⟩)) (.splitTheta 797548709 (.covered .firstNegative
+  ⟨46976204, 48653927⟩ ⟨797051180, 797797474⟩) (.splitTheta 798295001 (.covered .firstNegative
+  ⟨46976204, 48653927⟩ ⟨797797473, 798543766⟩) .empty))))) (.splitPhi 50331648 (.splitPhi 48653926
+  (.splitTheta 796802416 (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨791329604, 797051181⟩)
+  (.covered .firstNegative ⟨48653926, 50331649⟩ ⟨797051180, 799290059⟩)) (.splitTheta 797299944
+  (.covered .firstNegative ⟨50331648, 53687092⟩ ⟨791329604, 797797474⟩) (.covered .firstNegative
+  ⟨50331648, 53687092⟩ ⟨797797473, 799290059⟩))) (.splitPhi 60397977 (.splitPhi 53687091
+  (.splitTheta 787349378 (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨779388924, 788344435⟩)
+  (.covered .firstNegative ⟨53687091, 60397978⟩ ⟨788344434, 795309832⟩)) (.covered .firstNegative
+  ⟨60397977, 67108865⟩ ⟨779388924, 795309832⟩)) (.splitPhi 80530636 (.splitPhi 67108864 (.covered
+  .firstNegative ⟨67108864, 80530637⟩ ⟨779388924, 795309832⟩) (.covered .firstNegative ⟨80530636,
+  107374183⟩ ⟨779388924, 795309832⟩)) (.splitPhi 161061273 (.splitPhi 107374182 (.splitTheta
+  779388924 (.covered .firstNegative ⟨107374182, 161061274⟩ ⟨763468017, 787349379⟩) .empty)
+  (.covered .firstNegative ⟨161061273, 214748365⟩ ⟨763468017, 795309832⟩)) (.splitPhi 214748364
+  (.covered .firstNegative ⟨214748364, 322122548⟩ ⟨731626204, 795309832⟩) (.covered .firstNegative
+  ⟨322122547, 429496730⟩ ⟨731626204, 795309832⟩)))))))))
 
 /-- The kernel verifies the selected residual endpoint for every rectangle. -/
 theorem coverChecked : cover.check = true := by
@@ -3302,142 +3292,289 @@ end GerverSofa.PartE.ReplayData.Bundle018
 
 namespace GerverSofa.PartE.ReplayData.Bundle019
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitPhi 42008576 (.splitPhi 41982361 (.splitTheta
+  730398040 (.splitTheta 730174847 (.splitPhi 41943040 (.splitTheta 730040931 (.splitTheta
+  729951654 (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨729929335, 729973974⟩)
+  (.splitTheta 729996293 (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨729973973,
+  730018613⟩) (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨730018612, 730063252⟩)))
+  (.splitTheta 730107889 (.splitTheta 730085570 (.covered .secondPositive ⟨41943040, 41969255⟩
+  ⟨730063251, 730107890⟩) .empty) .empty)) (.splitTheta 730040931 (.splitTheta 729951654
+  (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨729929335, 729973974⟩) (.splitTheta
+  729996293 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨729973973, 730018613⟩) (.covered
+  .secondPositive ⟨41969254, 41995469⟩ ⟨730018612, 730063252⟩))) .empty)) (.splitTheta
+  730308762 .empty (.splitTheta 730375720 (.splitPhi 41943040 .empty (.splitTheta 730353401
+  .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730375720, 730386881⟩))) (.splitTheta
+  730386880 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730386880, 730398041⟩) (.splitPhi
+  41943040 .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730398040, 730409200⟩))))))
+  (.splitTheta 730699350 (.splitTheta 730453838 (.splitTheta 730420359 (.splitTheta 730409199
+  (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730409199, 730420360⟩) (.splitPhi 41943040
+  .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730420359, 730431519⟩))) (.splitTheta
+  730431518 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730431518, 730442679⟩)
+  (.splitTheta 730442678 (.splitPhi 41943040 .empty (.covered .secondPositive ⟨41969254,
+  41995469⟩ ⟨730442678, 730453839⟩)) (.covered .secondPositive ⟨41969254, 41995469⟩
+  ⟨730453838, 730464998⟩)))) (.splitPhi 41969254 (.splitPhi 41943040 (.covered .firstPositive
+  ⟨41943040, 41969255⟩ ⟨730643552, 730710510⟩) (.covered .firstPositive ⟨41969254, 41982362⟩
+  ⟨730643552, 730710510⟩)) (.splitTheta 730665871 (.covered .secondPositive ⟨41982361,
+  41995469⟩ ⟨730643552, 730677031⟩) (.covered .firstPositive ⟨41982361, 41995469⟩ ⟨730677030,
+  730710510⟩)))) (.splitPhi 41943040 (.splitTheta 731112256 (.splitTheta 730710509 .empty
+  (.covered .firstPositive ⟨41943040, 41969255⟩ ⟨731000660, 731134576⟩)) (.covered
+  .firstPositive ⟨41943040, 41969255⟩ ⟨731134575, 731179215⟩)) (.splitTheta 731022979
+  (.splitTheta 730710509 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730710509, 730721670⟩)
+  (.splitTheta 730721669 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730721669, 730732830⟩)
+  (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731000660, 731045299⟩))) (.splitTheta
+  731067618 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731045298, 731089938⟩) (.splitTheta
+  731134575 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731089937, 731156896⟩) .empty))))))
+  (.splitTheta 730453838 (.splitTheta 730331082 (.splitTheta 730152528 (.splitTheta 730018612
+  (.splitTheta 729951654 (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨729929335,
+  729973974⟩) .empty) .empty) (.splitTheta 730286443 .empty (.splitTheta 730308762 (.covered
+  .secondPositive ⟨41995468, 42021684⟩ ⟨730308762, 730319923⟩) (.splitTheta 730319922
+  (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730319922, 730331083⟩) (.covered
+  .secondPositive ⟨41995468, 42021684⟩ ⟨730331082, 730342242⟩))))) (.splitTheta 730386880
+  (.splitTheta 730353401 (.splitTheta 730342241 (.covered .secondPositive ⟨41995468, 42021684⟩
+  ⟨730342241, 730353402⟩) (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730353401,
+  730364562⟩)) (.splitTheta 730364561 (.covered .secondPositive ⟨41995468, 42021684⟩
+  ⟨730364561, 730375721⟩) (.splitTheta 730375720 (.covered .secondPositive ⟨41995468,
+  42021684⟩ ⟨730375720, 730386881⟩) (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730386880,
+  730398041⟩)))) (.splitTheta 730420359 (.splitTheta 730398040 (.covered .secondPositive
+  ⟨41995468, 42021684⟩ ⟨730398040, 730409200⟩) (.splitTheta 730409199 (.covered
+  .secondPositive ⟨41995468, 42021684⟩ ⟨730409199, 730420360⟩) (.covered .secondPositive
+  ⟨41995468, 42021684⟩ ⟨730420359, 730431519⟩))) (.splitTheta 730431518 (.covered
+  .secondPositive ⟨41995468, 42021684⟩ ⟨730431518, 730442679⟩) (.splitTheta 730442678
+  (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730442678, 730453839⟩) .empty)))))
+  (.splitPhi 41995468 (.splitTheta 731034139 (.splitTheta 730688190 (.splitTheta 730665871
+  (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730643552, 730677031⟩) (.covered
+  .secondPositive ⟨41995468, 42008577⟩ ⟨730677030, 730699351⟩)) (.splitTheta 730721669
+  (.splitTheta 730710509 (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730699350,
+  730721670⟩) .empty) (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731000660, 731045299⟩)))
+  (.splitTheta 731089937 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731045298, 731101098⟩)
+  (.splitTheta 731156895 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731101097, 731168055⟩)
+  .empty))) (.splitTheta 731034139 (.splitTheta 730699350 (.splitTheta 730654711 (.covered
+  .secondPositive ⟨42008576, 42021684⟩ ⟨730643552, 730665872⟩) (.splitTheta 730677030
+  (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730665871, 730688191⟩) (.covered
+  .secondPositive ⟨42008576, 42021684⟩ ⟨730688190, 730710510⟩))) (.splitTheta 731000660
+  (.splitTheta 730721669 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730710509,
+  730732830⟩) .empty) .empty)) (.splitTheta 731101097 (.splitTheta 731056458 .empty
+  (.splitTheta 731078777 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731067618, 731089938⟩)
+  (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731089937, 731112257⟩))) (.splitTheta
+  731123416 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731112256, 731134576⟩) (.splitTheta
+  731156895 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731134575, 731168055⟩)
+  .empty))))))) (.splitTheta 731022979 (.splitTheta 730375720 (.splitTheta 730264124
+  (.splitTheta 730130208 (.splitTheta 730018612 (.splitTheta 729951654 (.covered
+  .firstNegative ⟨42021683, 42047898⟩ ⟨729929335, 729973974⟩) (.splitTheta 729996293 (.covered
+  .firstNegative ⟨42021683, 42047898⟩ ⟨729973973, 730018613⟩) .empty)) .empty) (.splitTheta
+  730219485 .empty (.splitTheta 730241805 (.covered .firstNegative ⟨42021683, 42047898⟩
+  ⟨730241805, 730252965⟩) (.splitTheta 730252964 (.covered .secondPositive ⟨42021683,
+  42047898⟩ ⟨730252964, 730264125⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730264124,
+  730275285⟩))))) (.splitTheta 730319922 (.splitTheta 730286443 (.splitTheta 730275284
+  (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730275284, 730286444⟩) (.covered
+  .secondPositive ⟨42021683, 42047898⟩ ⟨730286443, 730297604⟩)) (.splitTheta 730297603
+  (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730297603, 730308763⟩) (.splitTheta
+  730308762 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730308762, 730319923⟩) (.covered
+  .secondPositive ⟨42021683, 42047898⟩ ⟨730319922, 730331083⟩)))) (.splitTheta 730342241
+  (.splitTheta 730331082 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730331082,
+  730342242⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730342241, 730353402⟩))
+  (.splitTheta 730353401 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730353401,
+  730364562⟩) (.splitTheta 730364561 (.covered .secondPositive ⟨42021683, 42047898⟩
+  ⟨730364561, 730375721⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730375720,
+  730386881⟩)))))) (.splitTheta 730677030 (.splitPhi 42021683 (.splitTheta 730420359 (.covered
+  .secondPositive ⟨42021683, 42034791⟩ ⟨730386880, 730431519⟩) (.splitTheta 730453838
+  (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730431518, 730464998⟩) (.splitTheta
+  730654711 (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730643552, 730665872⟩) (.covered
+  .secondPositive ⟨42021683, 42034791⟩ ⟨730665871, 730688191⟩)))) (.splitTheta 730420359
+  (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730386880, 730431519⟩) (.splitTheta 730453838
+  (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730431518, 730464998⟩) (.splitTheta 730654711
+  (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730643552, 730665872⟩) (.covered
+  .secondPositive ⟨42034790, 42047898⟩ ⟨730665871, 730688191⟩))))) (.splitPhi 42028236
+  (.splitTheta 731000660 (.splitTheta 730699350 (.covered .secondPositive ⟨42021683, 42034791⟩
+  ⟨730688190, 730710510⟩) (.splitTheta 730721669 (.covered .secondPositive ⟨42021683,
+  42034791⟩ ⟨730710509, 730732830⟩) (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨731000660,
+  731006241⟩))) (.splitPhi 42021683 (.covered .secondPositive ⟨42021683, 42028237⟩ ⟨731006240,
+  731028560⟩) (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731006240, 731028560⟩)))
+  (.splitTheta 730721669 (.splitTheta 730699350 (.covered .secondPositive ⟨42034790, 42047898⟩
+  ⟨730688190, 730710510⟩) (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730710509,
+  730732830⟩)) (.splitTheta 731017399 (.covered .secondPositive ⟨42034790, 42041345⟩
+  ⟨731000660, 731022980⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731022979,
+  731039720⟩)))))) (.splitPhi 42021683 (.splitTheta 731101097 (.splitTheta 731062038
+  (.splitTheta 731045298 (.covered .secondPositive ⟨42021683, 42028237⟩ ⟨731028559,
+  731050879⟩) (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731050878, 731067619⟩))
+  (.splitTheta 731078777 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731067618, 731084358⟩)
+  (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731084357, 731106677⟩))) (.splitTheta
+  731123416 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731106676, 731128997⟩) (.splitTheta
+  731151315 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731128996, 731156896⟩) (.covered
+  .firstPositive ⟨42021683, 42028237⟩ ⟨731156895, 731179215⟩)))) (.splitPhi 42028236
+  (.splitTheta 731089937 (.splitTheta 731056458 (.splitTheta 731039719 (.covered
+  .secondPositive ⟨42028236, 42034791⟩ ⟨731028559, 731045299⟩) (.covered .secondPositive
+  ⟨42028236, 42034791⟩ ⟨731045298, 731062039⟩)) (.splitTheta 731073197 (.covered
+  .secondPositive ⟨42028236, 42034791⟩ ⟨731062038, 731078778⟩) (.covered .secondPositive
+  ⟨42028236, 42034791⟩ ⟨731078777, 731095518⟩))) (.splitTheta 731128996 (.splitTheta 731106676
+  (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731095517, 731112257⟩) (.splitTheta
+  731117836 (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731112256, 731123417⟩) (.covered
+  .secondPositive ⟨42028236, 42034791⟩ ⟨731123416, 731134576⟩))) (.splitTheta 731151315
+  (.splitTheta 731140155 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731134575, 731145736⟩)
+  (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731145735, 731156896⟩)) (.splitTheta
+  731162474 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731156895, 731168055⟩) (.covered
+  .firstPositive ⟨42028236, 42034791⟩ ⟨731168054, 731179215⟩))))) (.splitTheta 731095517
+  (.splitTheta 731050878 (.splitTheta 731034139 (.covered .secondPositive ⟨42034790, 42041345⟩
+  ⟨731022979, 731039720⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731039719,
+  731056459⟩)) (.splitTheta 731067618 (.covered .secondPositive ⟨42034790, 42041345⟩
+  ⟨731056458, 731073198⟩) (.splitTheta 731084357 (.covered .secondPositive ⟨42034790,
+  42041345⟩ ⟨731073197, 731089938⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731089937,
+  731101098⟩)))) (.splitTheta 731128996 (.splitTheta 731106676 (.covered .secondPositive
+  ⟨42034790, 42041345⟩ ⟨731101097, 731112257⟩) (.splitTheta 731117836 (.covered
+  .secondPositive ⟨42034790, 42041345⟩ ⟨731112256, 731123417⟩) (.covered .secondPositive
+  ⟨42034790, 42041345⟩ ⟨731123416, 731134576⟩))) (.splitTheta 731151315 (.splitTheta 731140155
+  (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731134575, 731145736⟩) (.covered
+  .secondPositive ⟨42034790, 42041345⟩ ⟨731145735, 731156896⟩)) (.splitTheta 731162474
+  (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731156895, 731168055⟩) .empty)))))))
+
+/-- Part 1 of the rectangle cover `cover`. -/
+def coverPart1 : RectangleCover :=
+  .splitPhi 42074112 (.splitPhi 42057728
+  (.splitTheta 731354978 (.splitPhi 42051174 (.splitPhi 42047897 (.splitTheta 731332659
+  (.splitTheta 731321499 (.splitTheta 731315919 (.covered .secondPositive ⟨42047897, 42051175⟩
+  ⟨731313130, 731318710⟩) (.covered .secondPositive ⟨42047897, 42051175⟩ ⟨731318709,
+  731324290⟩)) (.splitTheta 731327079 (.covered .secondPositive ⟨42047897, 42051175⟩
+  ⟨731324289, 731329870⟩) (.covered .secondPositive ⟨42047897, 42051175⟩ ⟨731329869,
+  731335450⟩))) (.splitTheta 731343819 (.splitTheta 731338239 (.covered .secondPositive
+  ⟨42047897, 42051175⟩ ⟨731335449, 731341030⟩) (.covered .secondPositive ⟨42047897, 42051175⟩
+  ⟨731341029, 731346609⟩)) (.splitTheta 731349398 (.covered .secondPositive ⟨42047897,
+  42051175⟩ ⟨731346608, 731352189⟩) (.covered .firstPositive ⟨42047897, 42051175⟩ ⟨731352188,
+  731357769⟩)))) (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta 731315919
+  (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731313130, 731318710⟩) (.covered
+  .secondPositive ⟨42051174, 42054452⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
+  (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731324289, 731329870⟩) (.covered
+  .secondPositive ⟨42051174, 42054452⟩ ⟨731329869, 731335450⟩))) (.splitTheta 731343819
+  (.splitTheta 731338239 (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731335449,
+  731341030⟩) (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731341029, 731346609⟩))
+  .empty))) (.splitPhi 42054451 (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta
+  731315919 (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731313130, 731318710⟩) (.covered
+  .secondPositive ⟨42054451, 42057729⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
+  (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731324289, 731329870⟩) (.covered
+  .secondPositive ⟨42054451, 42057729⟩ ⟨731329869, 731335450⟩))) (.splitTheta 731343819
+  (.splitTheta 731338239 (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731335449,
+  731341030⟩) .empty) .empty)) (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta
+  731315919 (.covered .secondPositive ⟨42057728, 42061005⟩ ⟨731313130, 731318710⟩) (.covered
+  .secondPositive ⟨42057728, 42061005⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
+  (.covered .secondPositive ⟨42057728, 42061005⟩ ⟨731324289, 731329870⟩) (.covered
+  .secondPositive ⟨42057728, 42061005⟩ ⟨731329869, 731335450⟩))) .empty))) (.splitPhi 42021683
+  (.splitPhi 41995468 (.splitPhi 41943040 (.splitTheta 731836098 (.covered .firstPositive
+  ⟨41943040, 41995469⟩ ⟨731797229, 731843873⟩) (.covered .firstPositive ⟨41943040, 41995469⟩
+  ⟨731859420, 731874969⟩)) (.splitTheta 731839985 (.covered .firstPositive ⟨41995468,
+  42021684⟩ ⟨731797229, 731843873⟩) (.covered .firstPositive ⟨41995468, 42021684⟩ ⟨731859420,
+  731874969⟩))) (.splitTheta 731824437 (.covered .firstPositive ⟨42021683, 42047898⟩
+  ⟨731797229, 731828325⟩) (.splitTheta 731839985 (.covered .firstPositive ⟨42021683, 42047898⟩
+  ⟨731828324, 731843873⟩) (.covered .firstPositive ⟨42021683, 42047898⟩ ⟨731859420,
+  731874969⟩)))) (.splitTheta 731810833 (.covered .firstPositive ⟨42047897, 42061005⟩
+  ⟨731789455, 731812778⟩) (.splitTheta 731855533 (.covered .firstPositive ⟨42047897, 42061005⟩
+  ⟨731828324, 731857477⟩) .empty)))) (.splitTheta 731807918 (.splitPhi 42064281 (.splitTheta
+  731349398 (.splitTheta 731318709 (.splitTheta 731313130 (.covered .firstNegative ⟨42061004,
+  42067559⟩ ⟨731313130, 731315920⟩) (.splitTheta 731315919 (.covered .firstNegative ⟨42061004,
+  42067559⟩ ⟨731315919, 731318710⟩) (.covered .firstNegative ⟨42061004, 42067559⟩ ⟨731318709,
+  731321500⟩))) (.splitPhi 42061004 (.splitTheta 731332659 (.splitTheta 731327079 (.covered
+  .firstNegative ⟨42061004, 42064282⟩ ⟨731321499, 731329870⟩) (.covered .firstNegative
+  ⟨42061004, 42064282⟩ ⟨731329869, 731335450⟩)) (.splitTheta 731338239 (.covered
+  .firstNegative ⟨42061004, 42064282⟩ ⟨731335449, 731341030⟩) (.splitTheta 731343819 (.covered
+  .firstNegative ⟨42061004, 42064282⟩ ⟨731341029, 731346609⟩) (.covered .firstNegative
+  ⟨42061004, 42064282⟩ ⟨731346608, 731352189⟩)))) (.splitTheta 731335449 (.covered
+  .firstNegative ⟨42064281, 42067559⟩ ⟨731321499, 731338240⟩) (.covered .firstNegative
+  ⟨42064281, 42067559⟩ ⟨731338239, 731352189⟩)))) (.splitTheta 731354978 (.splitPhi 42061004
+  .empty (.covered .firstNegative ⟨42064281, 42067559⟩ ⟨731352188, 731357769⟩)) (.covered
+  .firstPositive ⟨42061004, 42067559⟩ ⟨731789455, 731808891⟩))) (.splitPhi 42067558
+  (.splitTheta 731794314 (.splitTheta 731341029 (.splitTheta 731324289 (.covered
+  .firstNegative ⟨42067558, 42074113⟩ ⟨731313130, 731329870⟩) (.covered .firstNegative
+  ⟨42067558, 42074113⟩ ⟨731329869, 731346609⟩)) (.splitTheta 731790427 (.splitTheta 731352188
+  (.covered .firstNegative ⟨42067558, 42074113⟩ ⟨731346608, 731357769⟩) .empty) .empty))
+  (.splitTheta 731801116 (.splitTheta 731797229 .empty (.splitTheta 731799172 .empty (.covered
+  .firstPositive ⟨42067558, 42074113⟩ ⟨731800144, 731802089⟩))) (.splitTheta 731805003
+  (.splitTheta 731803059 (.covered .firstPositive ⟨42067558, 42074113⟩ ⟨731802088, 731804032⟩)
+  (.covered .firstPositive ⟨42067558, 42074113⟩ ⟨731804031, 731805976⟩)) (.covered
+  .firstPositive ⟨42067558, 42074113⟩ ⟨731805975, 731808891⟩)))) (.splitTheta 731794800
+  (.splitTheta 731346608 (.splitTheta 731324289 (.covered .firstNegative ⟨42074112, 42087220⟩
+  ⟨731313130, 731335450⟩) .empty) (.covered .secondNegative ⟨42074112, 42077389⟩ ⟨731789455,
+  731795286⟩)) .empty))) (.splitPhi 42061004 (.splitTheta 731852618 (.splitTheta 731811805
+  (.covered .firstPositive ⟨42061004, 42067559⟩ ⟨731808890, 731812778⟩) (.covered
+  .firstPositive ⟨42061004, 42067559⟩ ⟨731828324, 731853591⟩)) (.covered .firstPositive
+  ⟨42061004, 42067559⟩ ⟨731853590, 731859421⟩)) (.splitPhi 42067558 (.splitTheta 731839985
+  (.splitTheta 731833183 (.splitTheta 731811805 (.splitTheta 731810833 (.covered
+  .firstPositive ⟨42067558, 42074113⟩ ⟨731808890, 731811806⟩) .empty) (.covered .firstPositive
+  ⟨42067558, 42074113⟩ ⟨731828324, 731834156⟩)) (.covered .firstPositive ⟨42067558, 42074113⟩
+  ⟨731834155, 731840958⟩)) (.splitTheta 731847759 (.covered .firstPositive ⟨42067558,
+  42074113⟩ ⟨731840957, 731848732⟩) (.splitTheta 731857476 (.covered .firstPositive ⟨42067558,
+  42074113⟩ ⟨731848731, 731858449⟩) .empty))) (.splitTheta 731839985 (.splitTheta 731831240
+  (.splitTheta 731811805 .empty (.splitTheta 731829296 (.covered .secondNegative ⟨42074112,
+  42080666⟩ ⟨731828324, 731830269⟩) (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731830268,
+  731832212⟩))) (.splitTheta 731835127 (.splitTheta 731833183 (.covered .secondNegative
+  ⟨42074112, 42080666⟩ ⟨731832211, 731834156⟩) (.covered .secondNegative ⟨42074112, 42080666⟩
+  ⟨731834155, 731836099⟩)) (.splitTheta 731837070 (.covered .secondNegative ⟨42074112,
+  42080666⟩ ⟨731836098, 731838043⟩) (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731838042,
+  731840958⟩)))) (.splitTheta 731848731 (.splitTheta 731842900 (.covered .secondNegative
+  ⟨42074112, 42080666⟩ ⟨731840957, 731843873⟩) (.splitTheta 731845816 (.covered
+  .secondNegative ⟨42074112, 42080666⟩ ⟨731843872, 731846788⟩) (.covered .secondNegative
+  ⟨42074112, 42080666⟩ ⟨731846787, 731849704⟩))) (.splitTheta 731852618 (.covered
+  .secondNegative ⟨42074112, 42080666⟩ ⟨731849703, 731853591⟩) (.splitTheta 731856505
+  (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731853590, 731857477⟩) (.covered
+  .secondNegative ⟨42074112, 42080666⟩ ⟨731857476, 731859421⟩))))))))) (.splitPhi 42087219
+  (.splitTheta 731811805 (.splitTheta 731796257 (.splitPhi 42077388 (.covered .secondNegative
+  ⟨42077388, 42080666⟩ ⟨731789455, 731795286⟩) (.splitPhi 42080665 .empty (.splitTheta
+  731346608 (.covered .firstNegative ⟨42087219, 42100327⟩ ⟨731313130, 731357769⟩) (.splitTheta
+  731792370 (.covered .firstNegative ⟨42087219, 42093773⟩ ⟨731789455, 731793343⟩) (.covered
+  .firstNegative ⟨42087219, 42093773⟩ ⟨731793342, 731797230⟩))))) (.splitPhi 42080665
+  (.splitTheta 731804031 .empty (.splitTheta 731807918 .empty (.splitTheta 731808890 .empty
+  (.splitTheta 731810833 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731809861,
+  731811806⟩) .empty)))) (.splitTheta 731804031 (.splitTheta 731799172 (.covered
+  .firstNegative ⟨42087219, 42093773⟩ ⟨731797229, 731800145⟩) (.splitTheta 731802088 (.covered
+  .firstNegative ⟨42087219, 42093773⟩ ⟨731800144, 731803060⟩) (.covered .firstNegative
+  ⟨42087219, 42093773⟩ ⟨731803059, 731805004⟩))) (.splitTheta 731807918 (.splitTheta 731805975
+  (.covered .firstNegative ⟨42087219, 42093773⟩ ⟨731805003, 731806947⟩) (.covered
+  .firstNegative ⟨42087219, 42093773⟩ ⟨731806946, 731808891⟩)) (.splitTheta 731810833
+  (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731808890, 731811806⟩) .empty)))))
+  (.splitPhi 42080665 (.splitTheta 731843872 (.splitTheta 731836098 (.splitTheta 731830268
+  (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731828324, 731831241⟩) (.splitTheta
+  731833183 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731831240, 731834156⟩) (.covered
+  .secondNegative ⟨42080665, 42087220⟩ ⟨731834155, 731837071⟩))) (.splitTheta 731839985
+  (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731837070, 731840958⟩) (.covered
+  .secondNegative ⟨42080665, 42087220⟩ ⟨731840957, 731844845⟩))) (.splitTheta 731852618
+  (.splitTheta 731847759 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731844844,
+  731848732⟩) (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731848731, 731853591⟩))
+  (.splitTheta 731857476 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731853590,
+  731858449⟩) .empty))) (.splitTheta 731844844 (.splitTheta 731835127 (.splitTheta 731831240
+  (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731828324, 731832212⟩) (.covered
+  .secondNegative ⟨42087219, 42093773⟩ ⟨731832211, 731836099⟩)) (.splitTheta 731839985
+  (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731836098, 731840958⟩) (.covered
+  .secondNegative ⟨42087219, 42093773⟩ ⟨731840957, 731845817⟩))) (.splitTheta 731849703
+  (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731845816, 731850675⟩) (.splitTheta
+  731855533 (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731850674, 731856506⟩) (.covered
+  .secondNegative ⟨42087219, 42093773⟩ ⟨731856505, 731859421⟩)))))) (.splitPhi 42093772
+  (.splitTheta 731811805 (.splitTheta 731808890 (.covered .firstNegative ⟨42093772, 42100327⟩
+  ⟨731789455, 731809862⟩) (.covered .firstNegative ⟨42093772, 42100327⟩ ⟨731809861,
+  731812778⟩)) (.splitTheta 731842900 (.covered .firstNegative ⟨42093772, 42100327⟩
+  ⟨731828324, 731843873⟩) (.splitTheta 731856505 (.covered .firstNegative ⟨42093772, 42100327⟩
+  ⟨731843872, 731857477⟩) (.covered .firstNegative ⟨42093772, 42100327⟩ ⟨731857476,
+  731859421⟩)))) (.splitPhi 42113433 (.splitTheta 731810833 (.splitTheta 731764190
+  (.splitTheta 731756416 (.splitTheta 731752529 (.splitTheta 731750586 (.covered
+  .firstNegative ⟨42100326, 42126541⟩ ⟨731750586, 731752530⟩) (.covered .firstNegative
+  ⟨42100326, 42126541⟩ ⟨731752529, 731754474⟩)) (.splitTheta 731754473 (.covered
+  .firstNegative ⟨42100326, 42126541⟩ ⟨731754473, 731756417⟩) (.covered .firstNegative
+  ⟨42100326, 42126541⟩ ⟨731756416, 731758361⟩))) (.splitPhi 42100326 (.covered .firstNegative
+  ⟨42100326, 42113434⟩ ⟨731758360, 731766134⟩) (.covered .firstNegative ⟨42113433, 42126541⟩
+  ⟨731758360, 731766134⟩))) (.splitPhi 42100326 (.splitTheta 731805003 (.covered
+  .firstNegative ⟨42100326, 42113434⟩ ⟨731781681, 731806947⟩) (.covered .firstNegative
+  ⟨42100326, 42113434⟩ ⟨731806946, 731812778⟩)) (.covered .firstNegative ⟨42113433, 42126541⟩
+  ⟨731781681, 731812778⟩))) (.splitPhi 42100326 (.splitTheta 731843872 (.covered
+  .firstNegative ⟨42100326, 42113434⟩ ⟨731828324, 731845817⟩) (.covered .firstNegative
+  ⟨42100326, 42113434⟩ ⟨731845816, 731859421⟩)) (.covered .firstNegative ⟨42113433, 42126541⟩
+  ⟨731828324, 731859421⟩))) (.splitPhi 42126540 (.splitTheta 731808890 (.splitTheta 731762246
+  (.covered .firstNegative ⟨42126540, 42152756⟩ ⟨731750586, 731766134⟩) (.covered
+  .firstNegative ⟨42126540, 42152756⟩ ⟨731781681, 731812778⟩)) (.covered .firstNegative
+  ⟨42126540, 42152756⟩ ⟨731828324, 731859421⟩)) (.splitPhi 42362470 (.covered .firstNegative
+  ⟨42362470, 42572186⟩ ⟨731750586, 731874969⟩) (.covered .firstNegative ⟨42572185, 42781901⟩
+  ⟨731750586, 731874969⟩))))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
-  .splitTheta 731265701 (.splitPhi 42034790 (.splitPhi 42008576 (.splitPhi 41982361 (.splitTheta
-    730398040 (.splitTheta 730174847 (.splitPhi 41943040 (.splitTheta 730040931 (.splitTheta
-    729951654 (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨729929335, 729973974⟩)
-    (.splitTheta 729996293 (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨729973973,
-    730018613⟩) (.covered .secondPositive ⟨41943040, 41969255⟩ ⟨730018612, 730063252⟩)))
-    (.splitTheta 730107889 (.splitTheta 730085570 (.covered .secondPositive ⟨41943040, 41969255⟩
-    ⟨730063251, 730107890⟩) .empty) .empty)) (.splitTheta 730040931 (.splitTheta 729951654
-    (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨729929335, 729973974⟩) (.splitTheta
-    729996293 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨729973973, 730018613⟩) (.covered
-    .secondPositive ⟨41969254, 41995469⟩ ⟨730018612, 730063252⟩))) .empty)) (.splitTheta
-    730308762 .empty (.splitTheta 730375720 (.splitPhi 41943040 .empty (.splitTheta 730353401
-    .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730375720, 730386881⟩))) (.splitTheta
-    730386880 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730386880, 730398041⟩) (.splitPhi
-    41943040 .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730398040, 730409200⟩))))))
-    (.splitTheta 730699350 (.splitTheta 730453838 (.splitTheta 730420359 (.splitTheta 730409199
-    (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730409199, 730420360⟩) (.splitPhi 41943040
-    .empty (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730420359, 730431519⟩))) (.splitTheta
-    730431518 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730431518, 730442679⟩)
-    (.splitTheta 730442678 (.splitPhi 41943040 .empty (.covered .secondPositive ⟨41969254,
-    41995469⟩ ⟨730442678, 730453839⟩)) (.covered .secondPositive ⟨41969254, 41995469⟩
-    ⟨730453838, 730464998⟩)))) (.splitPhi 41969254 (.splitPhi 41943040 (.covered .firstPositive
-    ⟨41943040, 41969255⟩ ⟨730643552, 730710510⟩) (.covered .firstPositive ⟨41969254, 41982362⟩
-    ⟨730643552, 730710510⟩)) (.splitTheta 730665871 (.covered .secondPositive ⟨41982361,
-    41995469⟩ ⟨730643552, 730677031⟩) (.covered .firstPositive ⟨41982361, 41995469⟩ ⟨730677030,
-    730710510⟩)))) (.splitPhi 41943040 (.splitTheta 731112256 (.splitTheta 730710509 .empty
-    (.covered .firstPositive ⟨41943040, 41969255⟩ ⟨731000660, 731134576⟩)) (.covered
-    .firstPositive ⟨41943040, 41969255⟩ ⟨731134575, 731179215⟩)) (.splitTheta 731022979
-    (.splitTheta 730710509 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730710509, 730721670⟩)
-    (.splitTheta 730721669 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730721669, 730732830⟩)
-    (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731000660, 731045299⟩))) (.splitTheta
-    731067618 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731045298, 731089938⟩) (.splitTheta
-    731134575 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨731089937, 731156896⟩) .empty))))))
-    (.splitTheta 730453838 (.splitTheta 730331082 (.splitTheta 730152528 (.splitTheta 730018612
-    (.splitTheta 729951654 (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨729929335,
-    729973974⟩) .empty) .empty) (.splitTheta 730286443 .empty (.splitTheta 730308762 (.covered
-    .secondPositive ⟨41995468, 42021684⟩ ⟨730308762, 730319923⟩) (.splitTheta 730319922
-    (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730319922, 730331083⟩) (.covered
-    .secondPositive ⟨41995468, 42021684⟩ ⟨730331082, 730342242⟩))))) (.splitTheta 730386880
-    (.splitTheta 730353401 (.splitTheta 730342241 (.covered .secondPositive ⟨41995468, 42021684⟩
-    ⟨730342241, 730353402⟩) (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730353401,
-    730364562⟩)) (.splitTheta 730364561 (.covered .secondPositive ⟨41995468, 42021684⟩
-    ⟨730364561, 730375721⟩) (.splitTheta 730375720 (.covered .secondPositive ⟨41995468,
-    42021684⟩ ⟨730375720, 730386881⟩) (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730386880,
-    730398041⟩)))) (.splitTheta 730420359 (.splitTheta 730398040 (.covered .secondPositive
-    ⟨41995468, 42021684⟩ ⟨730398040, 730409200⟩) (.splitTheta 730409199 (.covered
-    .secondPositive ⟨41995468, 42021684⟩ ⟨730409199, 730420360⟩) (.covered .secondPositive
-    ⟨41995468, 42021684⟩ ⟨730420359, 730431519⟩))) (.splitTheta 730431518 (.covered
-    .secondPositive ⟨41995468, 42021684⟩ ⟨730431518, 730442679⟩) (.splitTheta 730442678
-    (.covered .secondPositive ⟨41995468, 42021684⟩ ⟨730442678, 730453839⟩) .empty)))))
-    (.splitPhi 41995468 (.splitTheta 731034139 (.splitTheta 730688190 (.splitTheta 730665871
-    (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730643552, 730677031⟩) (.covered
-    .secondPositive ⟨41995468, 42008577⟩ ⟨730677030, 730699351⟩)) (.splitTheta 730721669
-    (.splitTheta 730710509 (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730699350,
-    730721670⟩) .empty) (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731000660, 731045299⟩)))
-    (.splitTheta 731089937 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731045298, 731101098⟩)
-    (.splitTheta 731156895 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨731101097, 731168055⟩)
-    .empty))) (.splitTheta 731034139 (.splitTheta 730699350 (.splitTheta 730654711 (.covered
-    .secondPositive ⟨42008576, 42021684⟩ ⟨730643552, 730665872⟩) (.splitTheta 730677030
-    (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730665871, 730688191⟩) (.covered
-    .secondPositive ⟨42008576, 42021684⟩ ⟨730688190, 730710510⟩))) (.splitTheta 731000660
-    (.splitTheta 730721669 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730710509,
-    730732830⟩) .empty) .empty)) (.splitTheta 731101097 (.splitTheta 731056458 .empty
-    (.splitTheta 731078777 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731067618, 731089938⟩)
-    (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731089937, 731112257⟩))) (.splitTheta
-    731123416 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731112256, 731134576⟩) (.splitTheta
-    731156895 (.covered .firstPositive ⟨42008576, 42021684⟩ ⟨731134575, 731168055⟩)
-    .empty))))))) (.splitTheta 731022979 (.splitTheta 730375720 (.splitTheta 730264124
-    (.splitTheta 730130208 (.splitTheta 730018612 (.splitTheta 729951654 (.covered
-    .firstNegative ⟨42021683, 42047898⟩ ⟨729929335, 729973974⟩) (.splitTheta 729996293 (.covered
-    .firstNegative ⟨42021683, 42047898⟩ ⟨729973973, 730018613⟩) .empty)) .empty) (.splitTheta
-    730219485 .empty (.splitTheta 730241805 (.covered .firstNegative ⟨42021683, 42047898⟩
-    ⟨730241805, 730252965⟩) (.splitTheta 730252964 (.covered .secondPositive ⟨42021683,
-    42047898⟩ ⟨730252964, 730264125⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730264124,
-    730275285⟩))))) (.splitTheta 730319922 (.splitTheta 730286443 (.splitTheta 730275284
-    (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730275284, 730286444⟩) (.covered
-    .secondPositive ⟨42021683, 42047898⟩ ⟨730286443, 730297604⟩)) (.splitTheta 730297603
-    (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730297603, 730308763⟩) (.splitTheta
-    730308762 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730308762, 730319923⟩) (.covered
-    .secondPositive ⟨42021683, 42047898⟩ ⟨730319922, 730331083⟩)))) (.splitTheta 730342241
-    (.splitTheta 730331082 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730331082,
-    730342242⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730342241, 730353402⟩))
-    (.splitTheta 730353401 (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730353401,
-    730364562⟩) (.splitTheta 730364561 (.covered .secondPositive ⟨42021683, 42047898⟩
-    ⟨730364561, 730375721⟩) (.covered .secondPositive ⟨42021683, 42047898⟩ ⟨730375720,
-    730386881⟩)))))) (.splitTheta 730677030 (.splitPhi 42021683 (.splitTheta 730420359 (.covered
-    .secondPositive ⟨42021683, 42034791⟩ ⟨730386880, 730431519⟩) (.splitTheta 730453838
-    (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730431518, 730464998⟩) (.splitTheta
-    730654711 (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730643552, 730665872⟩) (.covered
-    .secondPositive ⟨42021683, 42034791⟩ ⟨730665871, 730688191⟩)))) (.splitTheta 730420359
-    (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730386880, 730431519⟩) (.splitTheta 730453838
-    (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730431518, 730464998⟩) (.splitTheta 730654711
-    (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730643552, 730665872⟩) (.covered
-    .secondPositive ⟨42034790, 42047898⟩ ⟨730665871, 730688191⟩))))) (.splitPhi 42028236
-    (.splitTheta 731000660 (.splitTheta 730699350 (.covered .secondPositive ⟨42021683, 42034791⟩
-    ⟨730688190, 730710510⟩) (.splitTheta 730721669 (.covered .secondPositive ⟨42021683,
-    42034791⟩ ⟨730710509, 730732830⟩) (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨731000660,
-    731006241⟩))) (.splitPhi 42021683 (.covered .secondPositive ⟨42021683, 42028237⟩ ⟨731006240,
-    731028560⟩) (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731006240, 731028560⟩)))
-    (.splitTheta 730721669 (.splitTheta 730699350 (.covered .secondPositive ⟨42034790, 42047898⟩
-    ⟨730688190, 730710510⟩) (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730710509,
-    730732830⟩)) (.splitTheta 731017399 (.covered .secondPositive ⟨42034790, 42041345⟩
-    ⟨731000660, 731022980⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731022979,
-    731039720⟩)))))) (.splitPhi 42021683 (.splitTheta 731101097 (.splitTheta 731062038
-    (.splitTheta 731045298 (.covered .secondPositive ⟨42021683, 42028237⟩ ⟨731028559,
-    731050879⟩) (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731050878, 731067619⟩))
-    (.splitTheta 731078777 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731067618, 731084358⟩)
-    (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731084357, 731106677⟩))) (.splitTheta
-    731123416 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731106676, 731128997⟩) (.splitTheta
-    731151315 (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731128996, 731156896⟩) (.covered
-    .firstPositive ⟨42021683, 42028237⟩ ⟨731156895, 731179215⟩)))) (.splitPhi 42028236
-    (.splitTheta 731089937 (.splitTheta 731056458 (.splitTheta 731039719 (.covered
-    .secondPositive ⟨42028236, 42034791⟩ ⟨731028559, 731045299⟩) (.covered .secondPositive
-    ⟨42028236, 42034791⟩ ⟨731045298, 731062039⟩)) (.splitTheta 731073197 (.covered
-    .secondPositive ⟨42028236, 42034791⟩ ⟨731062038, 731078778⟩) (.covered .secondPositive
-    ⟨42028236, 42034791⟩ ⟨731078777, 731095518⟩))) (.splitTheta 731128996 (.splitTheta 731106676
-    (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731095517, 731112257⟩) (.splitTheta
-    731117836 (.covered .secondPositive ⟨42028236, 42034791⟩ ⟨731112256, 731123417⟩) (.covered
-    .secondPositive ⟨42028236, 42034791⟩ ⟨731123416, 731134576⟩))) (.splitTheta 731151315
-    (.splitTheta 731140155 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731134575, 731145736⟩)
-    (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731145735, 731156896⟩)) (.splitTheta
-    731162474 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731156895, 731168055⟩) (.covered
-    .firstPositive ⟨42028236, 42034791⟩ ⟨731168054, 731179215⟩))))) (.splitTheta 731095517
-    (.splitTheta 731050878 (.splitTheta 731034139 (.covered .secondPositive ⟨42034790, 42041345⟩
-    ⟨731022979, 731039720⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731039719,
-    731056459⟩)) (.splitTheta 731067618 (.covered .secondPositive ⟨42034790, 42041345⟩
-    ⟨731056458, 731073198⟩) (.splitTheta 731084357 (.covered .secondPositive ⟨42034790,
-    42041345⟩ ⟨731073197, 731089938⟩) (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731089937,
-    731101098⟩)))) (.splitTheta 731128996 (.splitTheta 731106676 (.covered .secondPositive
-    ⟨42034790, 42041345⟩ ⟨731101097, 731112257⟩) (.splitTheta 731117836 (.covered
-    .secondPositive ⟨42034790, 42041345⟩ ⟨731112256, 731123417⟩) (.covered .secondPositive
-    ⟨42034790, 42041345⟩ ⟨731123416, 731134576⟩))) (.splitTheta 731151315 (.splitTheta 731140155
-    (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731134575, 731145736⟩) (.covered
-    .secondPositive ⟨42034790, 42041345⟩ ⟨731145735, 731156896⟩)) (.splitTheta 731162474
-    (.covered .secondPositive ⟨42034790, 42041345⟩ ⟨731156895, 731168055⟩) .empty))))))))
+  .splitTheta 731265701 (.splitPhi 42034790 coverPart0
     (.splitTheta 731089937 (.splitTheta 730855585 (.splitPhi 42074112 (.splitTheta 730241805
     (.splitTheta 730130208 (.splitTheta 730063251 .empty (.splitTheta 730107889 (.covered
     .firstNegative ⟨42047897, 42100327⟩ ⟨730107889, 730130209⟩) (.covered .firstNegative
@@ -3557,146 +3694,7 @@ def cover : RectangleCover :=
     ⟨42152755, 42257613⟩ ⟨731134575, 731179215⟩))) (.splitPhi 42074112 (.splitTheta 731235012
     (.covered .firstNegative ⟨42074112, 42087220⟩ ⟨731212693, 731246173⟩) (.covered
     .firstNegative ⟨42074112, 42087220⟩ ⟨731246172, 731268492⟩)) (.covered .firstNegative
-    ⟨42087219, 42100327⟩ ⟨731212693, 731268492⟩))))))) (.splitPhi 42074112 (.splitPhi 42057728
-    (.splitTheta 731354978 (.splitPhi 42051174 (.splitPhi 42047897 (.splitTheta 731332659
-    (.splitTheta 731321499 (.splitTheta 731315919 (.covered .secondPositive ⟨42047897, 42051175⟩
-    ⟨731313130, 731318710⟩) (.covered .secondPositive ⟨42047897, 42051175⟩ ⟨731318709,
-    731324290⟩)) (.splitTheta 731327079 (.covered .secondPositive ⟨42047897, 42051175⟩
-    ⟨731324289, 731329870⟩) (.covered .secondPositive ⟨42047897, 42051175⟩ ⟨731329869,
-    731335450⟩))) (.splitTheta 731343819 (.splitTheta 731338239 (.covered .secondPositive
-    ⟨42047897, 42051175⟩ ⟨731335449, 731341030⟩) (.covered .secondPositive ⟨42047897, 42051175⟩
-    ⟨731341029, 731346609⟩)) (.splitTheta 731349398 (.covered .secondPositive ⟨42047897,
-    42051175⟩ ⟨731346608, 731352189⟩) (.covered .firstPositive ⟨42047897, 42051175⟩ ⟨731352188,
-    731357769⟩)))) (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta 731315919
-    (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731313130, 731318710⟩) (.covered
-    .secondPositive ⟨42051174, 42054452⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
-    (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731324289, 731329870⟩) (.covered
-    .secondPositive ⟨42051174, 42054452⟩ ⟨731329869, 731335450⟩))) (.splitTheta 731343819
-    (.splitTheta 731338239 (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731335449,
-    731341030⟩) (.covered .secondPositive ⟨42051174, 42054452⟩ ⟨731341029, 731346609⟩))
-    .empty))) (.splitPhi 42054451 (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta
-    731315919 (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731313130, 731318710⟩) (.covered
-    .secondPositive ⟨42054451, 42057729⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
-    (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731324289, 731329870⟩) (.covered
-    .secondPositive ⟨42054451, 42057729⟩ ⟨731329869, 731335450⟩))) (.splitTheta 731343819
-    (.splitTheta 731338239 (.covered .secondPositive ⟨42054451, 42057729⟩ ⟨731335449,
-    731341030⟩) .empty) .empty)) (.splitTheta 731332659 (.splitTheta 731321499 (.splitTheta
-    731315919 (.covered .secondPositive ⟨42057728, 42061005⟩ ⟨731313130, 731318710⟩) (.covered
-    .secondPositive ⟨42057728, 42061005⟩ ⟨731318709, 731324290⟩)) (.splitTheta 731327079
-    (.covered .secondPositive ⟨42057728, 42061005⟩ ⟨731324289, 731329870⟩) (.covered
-    .secondPositive ⟨42057728, 42061005⟩ ⟨731329869, 731335450⟩))) .empty))) (.splitPhi 42021683
-    (.splitPhi 41995468 (.splitPhi 41943040 (.splitTheta 731836098 (.covered .firstPositive
-    ⟨41943040, 41995469⟩ ⟨731797229, 731843873⟩) (.covered .firstPositive ⟨41943040, 41995469⟩
-    ⟨731859420, 731874969⟩)) (.splitTheta 731839985 (.covered .firstPositive ⟨41995468,
-    42021684⟩ ⟨731797229, 731843873⟩) (.covered .firstPositive ⟨41995468, 42021684⟩ ⟨731859420,
-    731874969⟩))) (.splitTheta 731824437 (.covered .firstPositive ⟨42021683, 42047898⟩
-    ⟨731797229, 731828325⟩) (.splitTheta 731839985 (.covered .firstPositive ⟨42021683, 42047898⟩
-    ⟨731828324, 731843873⟩) (.covered .firstPositive ⟨42021683, 42047898⟩ ⟨731859420,
-    731874969⟩)))) (.splitTheta 731810833 (.covered .firstPositive ⟨42047897, 42061005⟩
-    ⟨731789455, 731812778⟩) (.splitTheta 731855533 (.covered .firstPositive ⟨42047897, 42061005⟩
-    ⟨731828324, 731857477⟩) .empty)))) (.splitTheta 731807918 (.splitPhi 42064281 (.splitTheta
-    731349398 (.splitTheta 731318709 (.splitTheta 731313130 (.covered .firstNegative ⟨42061004,
-    42067559⟩ ⟨731313130, 731315920⟩) (.splitTheta 731315919 (.covered .firstNegative ⟨42061004,
-    42067559⟩ ⟨731315919, 731318710⟩) (.covered .firstNegative ⟨42061004, 42067559⟩ ⟨731318709,
-    731321500⟩))) (.splitPhi 42061004 (.splitTheta 731332659 (.splitTheta 731327079 (.covered
-    .firstNegative ⟨42061004, 42064282⟩ ⟨731321499, 731329870⟩) (.covered .firstNegative
-    ⟨42061004, 42064282⟩ ⟨731329869, 731335450⟩)) (.splitTheta 731338239 (.covered
-    .firstNegative ⟨42061004, 42064282⟩ ⟨731335449, 731341030⟩) (.splitTheta 731343819 (.covered
-    .firstNegative ⟨42061004, 42064282⟩ ⟨731341029, 731346609⟩) (.covered .firstNegative
-    ⟨42061004, 42064282⟩ ⟨731346608, 731352189⟩)))) (.splitTheta 731335449 (.covered
-    .firstNegative ⟨42064281, 42067559⟩ ⟨731321499, 731338240⟩) (.covered .firstNegative
-    ⟨42064281, 42067559⟩ ⟨731338239, 731352189⟩)))) (.splitTheta 731354978 (.splitPhi 42061004
-    .empty (.covered .firstNegative ⟨42064281, 42067559⟩ ⟨731352188, 731357769⟩)) (.covered
-    .firstPositive ⟨42061004, 42067559⟩ ⟨731789455, 731808891⟩))) (.splitPhi 42067558
-    (.splitTheta 731794314 (.splitTheta 731341029 (.splitTheta 731324289 (.covered
-    .firstNegative ⟨42067558, 42074113⟩ ⟨731313130, 731329870⟩) (.covered .firstNegative
-    ⟨42067558, 42074113⟩ ⟨731329869, 731346609⟩)) (.splitTheta 731790427 (.splitTheta 731352188
-    (.covered .firstNegative ⟨42067558, 42074113⟩ ⟨731346608, 731357769⟩) .empty) .empty))
-    (.splitTheta 731801116 (.splitTheta 731797229 .empty (.splitTheta 731799172 .empty (.covered
-    .firstPositive ⟨42067558, 42074113⟩ ⟨731800144, 731802089⟩))) (.splitTheta 731805003
-    (.splitTheta 731803059 (.covered .firstPositive ⟨42067558, 42074113⟩ ⟨731802088, 731804032⟩)
-    (.covered .firstPositive ⟨42067558, 42074113⟩ ⟨731804031, 731805976⟩)) (.covered
-    .firstPositive ⟨42067558, 42074113⟩ ⟨731805975, 731808891⟩)))) (.splitTheta 731794800
-    (.splitTheta 731346608 (.splitTheta 731324289 (.covered .firstNegative ⟨42074112, 42087220⟩
-    ⟨731313130, 731335450⟩) .empty) (.covered .secondNegative ⟨42074112, 42077389⟩ ⟨731789455,
-    731795286⟩)) .empty))) (.splitPhi 42061004 (.splitTheta 731852618 (.splitTheta 731811805
-    (.covered .firstPositive ⟨42061004, 42067559⟩ ⟨731808890, 731812778⟩) (.covered
-    .firstPositive ⟨42061004, 42067559⟩ ⟨731828324, 731853591⟩)) (.covered .firstPositive
-    ⟨42061004, 42067559⟩ ⟨731853590, 731859421⟩)) (.splitPhi 42067558 (.splitTheta 731839985
-    (.splitTheta 731833183 (.splitTheta 731811805 (.splitTheta 731810833 (.covered
-    .firstPositive ⟨42067558, 42074113⟩ ⟨731808890, 731811806⟩) .empty) (.covered .firstPositive
-    ⟨42067558, 42074113⟩ ⟨731828324, 731834156⟩)) (.covered .firstPositive ⟨42067558, 42074113⟩
-    ⟨731834155, 731840958⟩)) (.splitTheta 731847759 (.covered .firstPositive ⟨42067558,
-    42074113⟩ ⟨731840957, 731848732⟩) (.splitTheta 731857476 (.covered .firstPositive ⟨42067558,
-    42074113⟩ ⟨731848731, 731858449⟩) .empty))) (.splitTheta 731839985 (.splitTheta 731831240
-    (.splitTheta 731811805 .empty (.splitTheta 731829296 (.covered .secondNegative ⟨42074112,
-    42080666⟩ ⟨731828324, 731830269⟩) (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731830268,
-    731832212⟩))) (.splitTheta 731835127 (.splitTheta 731833183 (.covered .secondNegative
-    ⟨42074112, 42080666⟩ ⟨731832211, 731834156⟩) (.covered .secondNegative ⟨42074112, 42080666⟩
-    ⟨731834155, 731836099⟩)) (.splitTheta 731837070 (.covered .secondNegative ⟨42074112,
-    42080666⟩ ⟨731836098, 731838043⟩) (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731838042,
-    731840958⟩)))) (.splitTheta 731848731 (.splitTheta 731842900 (.covered .secondNegative
-    ⟨42074112, 42080666⟩ ⟨731840957, 731843873⟩) (.splitTheta 731845816 (.covered
-    .secondNegative ⟨42074112, 42080666⟩ ⟨731843872, 731846788⟩) (.covered .secondNegative
-    ⟨42074112, 42080666⟩ ⟨731846787, 731849704⟩))) (.splitTheta 731852618 (.covered
-    .secondNegative ⟨42074112, 42080666⟩ ⟨731849703, 731853591⟩) (.splitTheta 731856505
-    (.covered .secondNegative ⟨42074112, 42080666⟩ ⟨731853590, 731857477⟩) (.covered
-    .secondNegative ⟨42074112, 42080666⟩ ⟨731857476, 731859421⟩))))))))) (.splitPhi 42087219
-    (.splitTheta 731811805 (.splitTheta 731796257 (.splitPhi 42077388 (.covered .secondNegative
-    ⟨42077388, 42080666⟩ ⟨731789455, 731795286⟩) (.splitPhi 42080665 .empty (.splitTheta
-    731346608 (.covered .firstNegative ⟨42087219, 42100327⟩ ⟨731313130, 731357769⟩) (.splitTheta
-    731792370 (.covered .firstNegative ⟨42087219, 42093773⟩ ⟨731789455, 731793343⟩) (.covered
-    .firstNegative ⟨42087219, 42093773⟩ ⟨731793342, 731797230⟩))))) (.splitPhi 42080665
-    (.splitTheta 731804031 .empty (.splitTheta 731807918 .empty (.splitTheta 731808890 .empty
-    (.splitTheta 731810833 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731809861,
-    731811806⟩) .empty)))) (.splitTheta 731804031 (.splitTheta 731799172 (.covered
-    .firstNegative ⟨42087219, 42093773⟩ ⟨731797229, 731800145⟩) (.splitTheta 731802088 (.covered
-    .firstNegative ⟨42087219, 42093773⟩ ⟨731800144, 731803060⟩) (.covered .firstNegative
-    ⟨42087219, 42093773⟩ ⟨731803059, 731805004⟩))) (.splitTheta 731807918 (.splitTheta 731805975
-    (.covered .firstNegative ⟨42087219, 42093773⟩ ⟨731805003, 731806947⟩) (.covered
-    .firstNegative ⟨42087219, 42093773⟩ ⟨731806946, 731808891⟩)) (.splitTheta 731810833
-    (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731808890, 731811806⟩) .empty)))))
-    (.splitPhi 42080665 (.splitTheta 731843872 (.splitTheta 731836098 (.splitTheta 731830268
-    (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731828324, 731831241⟩) (.splitTheta
-    731833183 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731831240, 731834156⟩) (.covered
-    .secondNegative ⟨42080665, 42087220⟩ ⟨731834155, 731837071⟩))) (.splitTheta 731839985
-    (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731837070, 731840958⟩) (.covered
-    .secondNegative ⟨42080665, 42087220⟩ ⟨731840957, 731844845⟩))) (.splitTheta 731852618
-    (.splitTheta 731847759 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731844844,
-    731848732⟩) (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731848731, 731853591⟩))
-    (.splitTheta 731857476 (.covered .secondNegative ⟨42080665, 42087220⟩ ⟨731853590,
-    731858449⟩) .empty))) (.splitTheta 731844844 (.splitTheta 731835127 (.splitTheta 731831240
-    (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731828324, 731832212⟩) (.covered
-    .secondNegative ⟨42087219, 42093773⟩ ⟨731832211, 731836099⟩)) (.splitTheta 731839985
-    (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731836098, 731840958⟩) (.covered
-    .secondNegative ⟨42087219, 42093773⟩ ⟨731840957, 731845817⟩))) (.splitTheta 731849703
-    (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731845816, 731850675⟩) (.splitTheta
-    731855533 (.covered .secondNegative ⟨42087219, 42093773⟩ ⟨731850674, 731856506⟩) (.covered
-    .secondNegative ⟨42087219, 42093773⟩ ⟨731856505, 731859421⟩)))))) (.splitPhi 42093772
-    (.splitTheta 731811805 (.splitTheta 731808890 (.covered .firstNegative ⟨42093772, 42100327⟩
-    ⟨731789455, 731809862⟩) (.covered .firstNegative ⟨42093772, 42100327⟩ ⟨731809861,
-    731812778⟩)) (.splitTheta 731842900 (.covered .firstNegative ⟨42093772, 42100327⟩
-    ⟨731828324, 731843873⟩) (.splitTheta 731856505 (.covered .firstNegative ⟨42093772, 42100327⟩
-    ⟨731843872, 731857477⟩) (.covered .firstNegative ⟨42093772, 42100327⟩ ⟨731857476,
-    731859421⟩)))) (.splitPhi 42113433 (.splitTheta 731810833 (.splitTheta 731764190
-    (.splitTheta 731756416 (.splitTheta 731752529 (.splitTheta 731750586 (.covered
-    .firstNegative ⟨42100326, 42126541⟩ ⟨731750586, 731752530⟩) (.covered .firstNegative
-    ⟨42100326, 42126541⟩ ⟨731752529, 731754474⟩)) (.splitTheta 731754473 (.covered
-    .firstNegative ⟨42100326, 42126541⟩ ⟨731754473, 731756417⟩) (.covered .firstNegative
-    ⟨42100326, 42126541⟩ ⟨731756416, 731758361⟩))) (.splitPhi 42100326 (.covered .firstNegative
-    ⟨42100326, 42113434⟩ ⟨731758360, 731766134⟩) (.covered .firstNegative ⟨42113433, 42126541⟩
-    ⟨731758360, 731766134⟩))) (.splitPhi 42100326 (.splitTheta 731805003 (.covered
-    .firstNegative ⟨42100326, 42113434⟩ ⟨731781681, 731806947⟩) (.covered .firstNegative
-    ⟨42100326, 42113434⟩ ⟨731806946, 731812778⟩)) (.covered .firstNegative ⟨42113433, 42126541⟩
-    ⟨731781681, 731812778⟩))) (.splitPhi 42100326 (.splitTheta 731843872 (.covered
-    .firstNegative ⟨42100326, 42113434⟩ ⟨731828324, 731845817⟩) (.covered .firstNegative
-    ⟨42100326, 42113434⟩ ⟨731845816, 731859421⟩)) (.covered .firstNegative ⟨42113433, 42126541⟩
-    ⟨731828324, 731859421⟩))) (.splitPhi 42126540 (.splitTheta 731808890 (.splitTheta 731762246
-    (.covered .firstNegative ⟨42126540, 42152756⟩ ⟨731750586, 731766134⟩) (.covered
-    .firstNegative ⟨42126540, 42152756⟩ ⟨731781681, 731812778⟩)) (.covered .firstNegative
-    ⟨42126540, 42152756⟩ ⟨731828324, 731859421⟩)) (.splitPhi 42362470 (.covered .firstNegative
-    ⟨42362470, 42572186⟩ ⟨731750586, 731874969⟩) (.covered .firstNegative ⟨42572185, 42781901⟩
-    ⟨731750586, 731874969⟩)))))))
+    ⟨42087219, 42100327⟩ ⟨731212693, 731268492⟩))))))) coverPart1
 
 /-- The kernel verifies the selected residual endpoint for every rectangle. -/
 theorem coverChecked : cover.check = true := by
@@ -3868,123 +3866,127 @@ end GerverSofa.PartE.ReplayData.Bundle020
 
 namespace GerverSofa.PartE.ReplayData.Bundle021
 
+/-- Part 0 of the rectangle cover `cover`. -/
+def coverPart0 : RectangleCover :=
+  .splitPhi 42008576 (.splitTheta 730632392
+  (.splitPhi 41982361 (.splitTheta 730543115 (.splitTheta 730498476 (.splitPhi 41943040
+  (.covered .firstPositive ⟨41943040, 41969255⟩ ⟨730464997, 730509637⟩) (.splitTheta 730476157
+  (.splitTheta 730464997 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730464997,
+  730476158⟩) (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730476157, 730487318⟩))
+  (.splitTheta 730487317 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730487317,
+  730498477⟩) (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730498476, 730509637⟩))))
+  (.splitPhi 41969254 (.splitPhi 41943040 (.covered .firstPositive ⟨41943040, 41969255⟩
+  ⟨730509636, 730554275⟩) (.covered .firstPositive ⟨41969254, 41982362⟩ ⟨730509636,
+  730554275⟩)) (.covered .secondPositive ⟨41982361, 41995469⟩ ⟨730509636, 730554275⟩)))
+  (.splitPhi 41969254 (.splitPhi 41943040 (.splitTheta 730576594 (.covered .firstPositive
+  ⟨41943040, 41969255⟩ ⟨730554274, 730598914⟩) (.covered .firstPositive ⟨41943040, 41969255⟩
+  ⟨730598913, 730643553⟩)) (.splitTheta 730598913 (.covered .firstPositive ⟨41969254,
+  41982362⟩ ⟨730554274, 730610074⟩) (.covered .firstPositive ⟨41969254, 41982362⟩ ⟨730610073,
+  730643553⟩))) (.splitTheta 730576594 (.covered .secondPositive ⟨41982361, 41995469⟩
+  ⟨730554274, 730587754⟩) (.splitTheta 730610073 (.covered .secondPositive ⟨41982361,
+  41995469⟩ ⟨730587753, 730621233⟩) (.covered .firstPositive ⟨41982361, 41995469⟩ ⟨730621232,
+  730643553⟩))))) (.splitPhi 41995468 (.splitTheta 730531955 (.splitTheta 730498476 (.covered
+  .secondPositive ⟨41995468, 42008577⟩ ⟨730464997, 730509637⟩) (.covered .secondPositive
+  ⟨41995468, 42008577⟩ ⟨730509636, 730543116⟩)) (.splitTheta 730565434 (.covered
+  .secondPositive ⟨41995468, 42008577⟩ ⟨730543115, 730576595⟩) (.splitTheta 730598913
+  (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730576594, 730610074⟩) (.covered
+  .secondPositive ⟨41995468, 42008577⟩ ⟨730610073, 730643553⟩)))) (.splitTheta 730531955
+  (.splitTheta 730498476 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730464997,
+  730509637⟩) (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730509636, 730543116⟩))
+  (.splitTheta 730565434 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730543115,
+  730576595⟩) (.splitTheta 730598913 (.covered .secondPositive ⟨42008576, 42021684⟩
+  ⟨730576594, 730610074⟩) (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730610073,
+  730643553⟩)))))) (.splitPhi 41982361 (.splitTheta 730799786 (.splitPhi 41943040 (.covered
+  .firstPositive ⟨41943040, 41969255⟩ ⟨730732829, 730822107⟩) (.splitTheta 730743988
+  (.splitTheta 730732829 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730732829, 730743989⟩)
+  (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730743988, 730755149⟩)) (.splitTheta
+  730755148 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730755148, 730766308⟩) (.splitTheta
+  730766307 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730766307, 730777468⟩) .empty))))
+  (.splitTheta 730889063 (.splitPhi 41943040 (.covered .firstPositive ⟨41943040, 41969255⟩
+  ⟨730822106, 730911384⟩) .empty) (.splitTheta 731201533 (.splitTheta 731179214 (.covered
+  .firstPositive ⟨41943040, 41995469⟩ ⟨731179214, 731201534⟩) (.covered .firstPositive
+  ⟨41943040, 41995469⟩ ⟨731201533, 731223853⟩)) (.splitTheta 731223852 (.covered
+  .firstPositive ⟨41943040, 41995469⟩ ⟨731223852, 731246173⟩) (.covered .firstPositive
+  ⟨41943040, 41995469⟩ ⟨731246172, 731268492⟩))))) (.splitTheta 730855585 (.splitPhi 41995468
+  (.splitTheta 730788627 (.splitTheta 730743988 (.covered .secondPositive ⟨41995468, 42008577⟩
+  ⟨730732829, 730755149⟩) (.splitTheta 730766307 (.covered .secondPositive ⟨41995468,
+  42008577⟩ ⟨730755148, 730777468⟩) (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730777467,
+  730799787⟩))) (.splitTheta 730810946 (.covered .secondPositive ⟨41995468, 42008577⟩
+  ⟨730799786, 730822107⟩) (.splitTheta 730833265 (.covered .firstPositive ⟨41995468, 42008577⟩
+  ⟨730822106, 730844426⟩) (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730844425,
+  730866745⟩)))) (.splitTheta 730788627 (.splitTheta 730743988 (.covered .secondPositive
+  ⟨42008576, 42021684⟩ ⟨730732829, 730755149⟩) (.splitTheta 730766307 (.covered
+  .secondPositive ⟨42008576, 42021684⟩ ⟨730755148, 730777468⟩) (.covered .secondPositive
+  ⟨42008576, 42021684⟩ ⟨730777467, 730799787⟩))) .empty)) (.splitTheta 731179214 (.splitPhi
+  41995468 (.splitTheta 730877904 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730866744,
+  730889064⟩) (.splitTheta 730900223 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730889063,
+  730911384⟩) .empty)) .empty) (.splitTheta 731212693 (.splitTheta 731190374 (.covered
+  .firstPositive ⟨41995468, 42021684⟩ ⟨731190374, 731201534⟩) (.splitTheta 731201533 (.covered
+  .firstPositive ⟨41995468, 42021684⟩ ⟨731201533, 731212694⟩) (.covered .firstPositive
+  ⟨41995468, 42021684⟩ ⟨731212693, 731223853⟩))) (.splitTheta 731223852 (.covered
+  .firstPositive ⟨41995468, 42021684⟩ ⟨731223852, 731235013⟩) (.splitTheta 731235012 (.covered
+  .firstPositive ⟨41995468, 42021684⟩ ⟨731235012, 731246173⟩) (.covered .firstPositive
+  ⟨41995468, 42021684⟩ ⟨731246172, 731257332⟩)))))))) (.splitTheta 730844425 (.splitTheta
+  730677030 (.splitTheta 730554274 (.splitPhi 42021683 (.splitTheta 730487317 (.covered
+  .secondPositive ⟨42021683, 42034791⟩ ⟨730464997, 730498477⟩) (.splitTheta 730520796
+  (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730498476, 730531956⟩) (.covered
+  .secondPositive ⟨42021683, 42034791⟩ ⟨730531955, 730565435⟩))) (.splitPhi 42034790
+  (.splitTheta 730487317 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730464997, 730498477⟩)
+  (.splitTheta 730520796 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730498476, 730531956⟩)
+  (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730531955, 730565435⟩))) (.splitTheta
+  730487317 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730464997, 730509637⟩) .empty)))
+  (.splitPhi 42034790 (.splitPhi 42021683 (.splitTheta 730587753 (.covered .secondPositive
+  ⟨42021683, 42034791⟩ ⟨730565434, 730598914⟩) (.splitTheta 730621232 (.covered
+  .secondPositive ⟨42021683, 42034791⟩ ⟨730598913, 730632393⟩) .empty)) (.splitTheta 730587753
+  (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730565434, 730598914⟩) (.splitTheta
+  730610073 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730598913, 730621233⟩) (.covered
+  .secondPositive ⟨42034790, 42047898⟩ ⟨730621232, 730643553⟩)))) (.splitTheta 730643552
+  .empty (.splitTheta 730665871 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730665871,
+  730677031⟩) (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730677030, 730688191⟩)))))
+  (.splitPhi 42034790 (.splitPhi 42021683 (.splitTheta 730777467 (.splitTheta 730743988
+  (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730732829, 730755149⟩) (.splitTheta
+  730766307 (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730755148, 730777468⟩) .empty))
+  .empty) (.splitTheta 730777467 (.splitTheta 730743988 (.covered .secondPositive ⟨42034790,
+  42047898⟩ ⟨730732829, 730755149⟩) .empty) .empty)) (.splitTheta 730721669 (.splitTheta
+  730699350 (.splitTheta 730688190 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730688190,
+  730699351⟩) (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730699350, 730710510⟩))
+  (.splitTheta 730710509 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730710509, 730721670⟩)
+  (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730721669, 730732830⟩))) (.splitPhi 42047897
+  (.splitTheta 730755148 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730732829, 730766308⟩)
+  (.splitTheta 730777467 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730766307, 730788628⟩)
+  (.splitTheta 730799786 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730788627, 730810947⟩)
+  .empty))) (.splitTheta 730788627 (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730732829,
+  730799787⟩) (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730799786, 730822107⟩))))))
+  (.splitPhi 42034790 (.splitTheta 731195953 (.splitTheta 730900223 .empty (.splitPhi 42021683
+  (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731179214, 731201534⟩) (.splitPhi 42028236
+  (.splitTheta 731190374 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731179214, 731195954⟩)
+  .empty) .empty))) (.splitTheta 731218273 (.splitTheta 731207113 (.splitTheta 731201533
+  (.splitPhi 42028236 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731201533, 731207114⟩)
+  .empty) (.splitPhi 42028236 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731207113,
+  731212694⟩) .empty)) (.splitTheta 731212693 (.splitPhi 42028236 (.covered .firstPositive
+  ⟨42021683, 42034791⟩ ⟨731212693, 731218274⟩) .empty) (.splitPhi 42028236 (.covered
+  .firstPositive ⟨42021683, 42034791⟩ ⟨731218273, 731223853⟩) .empty))) (.splitPhi 42028236
+  (.splitTheta 731223852 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731223852, 731229433⟩)
+  (.splitTheta 731229432 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731229432, 731235013⟩)
+  .empty)) .empty))) (.splitPhi 42044620 (.splitTheta 731212693 .empty (.splitTheta 731229432
+  .empty (.splitTheta 731240592 .empty (.covered .secondPositive ⟨42041344, 42047898⟩
+  ⟨731246172, 731248963⟩)))) (.splitTheta 730950441 (.splitPhi 42054451 (.splitTheta 730933702
+  (.splitTheta 730922542 .empty (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730933702,
+  730939283⟩)) (.splitTheta 730939282 (.covered .firstNegative ⟨42047897, 42061005⟩
+  ⟨730939282, 730944863⟩) (.splitTheta 730944862 (.covered .firstNegative ⟨42047897, 42061005⟩
+  ⟨730944862, 730950442⟩) (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730950441,
+  730956022⟩)))) (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730911383, 730956022⟩))
+  (.splitPhi 42054451 (.splitTheta 730961601 (.splitTheta 730956021 (.covered .firstNegative
+  ⟨42047897, 42061005⟩ ⟨730956021, 730961602⟩) (.covered .firstNegative ⟨42047897, 42061005⟩
+  ⟨730961601, 730967182⟩)) (.splitPhi 42047897 (.splitTheta 730983920 (.covered
+  .secondPositive ⟨42047897, 42054452⟩ ⟨730967181, 730989501⟩) (.covered .firstNegative
+  ⟨42047897, 42054452⟩ ⟨730989500, 731000661⟩)) (.covered .firstNegative ⟨42054451, 42061005⟩
+  ⟨730967181, 731000661⟩))) (.splitTheta 730978341 (.covered .firstNegative ⟨42061004,
+  42074113⟩ ⟨730956021, 730989501⟩) .empty))))))
+
 /-- Verified rectangles indexed by the lower endpoints of the subdivision cells. -/
 def cover : RectangleCover :=
-  .splitPhi 42067558 (.splitTheta 731246172 (.splitPhi 42008576 (.splitTheta 730632392
-    (.splitPhi 41982361 (.splitTheta 730543115 (.splitTheta 730498476 (.splitPhi 41943040
-    (.covered .firstPositive ⟨41943040, 41969255⟩ ⟨730464997, 730509637⟩) (.splitTheta 730476157
-    (.splitTheta 730464997 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730464997,
-    730476158⟩) (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730476157, 730487318⟩))
-    (.splitTheta 730487317 (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730487317,
-    730498477⟩) (.covered .secondPositive ⟨41969254, 41995469⟩ ⟨730498476, 730509637⟩))))
-    (.splitPhi 41969254 (.splitPhi 41943040 (.covered .firstPositive ⟨41943040, 41969255⟩
-    ⟨730509636, 730554275⟩) (.covered .firstPositive ⟨41969254, 41982362⟩ ⟨730509636,
-    730554275⟩)) (.covered .secondPositive ⟨41982361, 41995469⟩ ⟨730509636, 730554275⟩)))
-    (.splitPhi 41969254 (.splitPhi 41943040 (.splitTheta 730576594 (.covered .firstPositive
-    ⟨41943040, 41969255⟩ ⟨730554274, 730598914⟩) (.covered .firstPositive ⟨41943040, 41969255⟩
-    ⟨730598913, 730643553⟩)) (.splitTheta 730598913 (.covered .firstPositive ⟨41969254,
-    41982362⟩ ⟨730554274, 730610074⟩) (.covered .firstPositive ⟨41969254, 41982362⟩ ⟨730610073,
-    730643553⟩))) (.splitTheta 730576594 (.covered .secondPositive ⟨41982361, 41995469⟩
-    ⟨730554274, 730587754⟩) (.splitTheta 730610073 (.covered .secondPositive ⟨41982361,
-    41995469⟩ ⟨730587753, 730621233⟩) (.covered .firstPositive ⟨41982361, 41995469⟩ ⟨730621232,
-    730643553⟩))))) (.splitPhi 41995468 (.splitTheta 730531955 (.splitTheta 730498476 (.covered
-    .secondPositive ⟨41995468, 42008577⟩ ⟨730464997, 730509637⟩) (.covered .secondPositive
-    ⟨41995468, 42008577⟩ ⟨730509636, 730543116⟩)) (.splitTheta 730565434 (.covered
-    .secondPositive ⟨41995468, 42008577⟩ ⟨730543115, 730576595⟩) (.splitTheta 730598913
-    (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730576594, 730610074⟩) (.covered
-    .secondPositive ⟨41995468, 42008577⟩ ⟨730610073, 730643553⟩)))) (.splitTheta 730531955
-    (.splitTheta 730498476 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730464997,
-    730509637⟩) (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730509636, 730543116⟩))
-    (.splitTheta 730565434 (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730543115,
-    730576595⟩) (.splitTheta 730598913 (.covered .secondPositive ⟨42008576, 42021684⟩
-    ⟨730576594, 730610074⟩) (.covered .secondPositive ⟨42008576, 42021684⟩ ⟨730610073,
-    730643553⟩)))))) (.splitPhi 41982361 (.splitTheta 730799786 (.splitPhi 41943040 (.covered
-    .firstPositive ⟨41943040, 41969255⟩ ⟨730732829, 730822107⟩) (.splitTheta 730743988
-    (.splitTheta 730732829 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730732829, 730743989⟩)
-    (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730743988, 730755149⟩)) (.splitTheta
-    730755148 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730755148, 730766308⟩) (.splitTheta
-    730766307 (.covered .firstPositive ⟨41969254, 41995469⟩ ⟨730766307, 730777468⟩) .empty))))
-    (.splitTheta 730889063 (.splitPhi 41943040 (.covered .firstPositive ⟨41943040, 41969255⟩
-    ⟨730822106, 730911384⟩) .empty) (.splitTheta 731201533 (.splitTheta 731179214 (.covered
-    .firstPositive ⟨41943040, 41995469⟩ ⟨731179214, 731201534⟩) (.covered .firstPositive
-    ⟨41943040, 41995469⟩ ⟨731201533, 731223853⟩)) (.splitTheta 731223852 (.covered
-    .firstPositive ⟨41943040, 41995469⟩ ⟨731223852, 731246173⟩) (.covered .firstPositive
-    ⟨41943040, 41995469⟩ ⟨731246172, 731268492⟩))))) (.splitTheta 730855585 (.splitPhi 41995468
-    (.splitTheta 730788627 (.splitTheta 730743988 (.covered .secondPositive ⟨41995468, 42008577⟩
-    ⟨730732829, 730755149⟩) (.splitTheta 730766307 (.covered .secondPositive ⟨41995468,
-    42008577⟩ ⟨730755148, 730777468⟩) (.covered .secondPositive ⟨41995468, 42008577⟩ ⟨730777467,
-    730799787⟩))) (.splitTheta 730810946 (.covered .secondPositive ⟨41995468, 42008577⟩
-    ⟨730799786, 730822107⟩) (.splitTheta 730833265 (.covered .firstPositive ⟨41995468, 42008577⟩
-    ⟨730822106, 730844426⟩) (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730844425,
-    730866745⟩)))) (.splitTheta 730788627 (.splitTheta 730743988 (.covered .secondPositive
-    ⟨42008576, 42021684⟩ ⟨730732829, 730755149⟩) (.splitTheta 730766307 (.covered
-    .secondPositive ⟨42008576, 42021684⟩ ⟨730755148, 730777468⟩) (.covered .secondPositive
-    ⟨42008576, 42021684⟩ ⟨730777467, 730799787⟩))) .empty)) (.splitTheta 731179214 (.splitPhi
-    41995468 (.splitTheta 730877904 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730866744,
-    730889064⟩) (.splitTheta 730900223 (.covered .firstPositive ⟨41995468, 42008577⟩ ⟨730889063,
-    730911384⟩) .empty)) .empty) (.splitTheta 731212693 (.splitTheta 731190374 (.covered
-    .firstPositive ⟨41995468, 42021684⟩ ⟨731190374, 731201534⟩) (.splitTheta 731201533 (.covered
-    .firstPositive ⟨41995468, 42021684⟩ ⟨731201533, 731212694⟩) (.covered .firstPositive
-    ⟨41995468, 42021684⟩ ⟨731212693, 731223853⟩))) (.splitTheta 731223852 (.covered
-    .firstPositive ⟨41995468, 42021684⟩ ⟨731223852, 731235013⟩) (.splitTheta 731235012 (.covered
-    .firstPositive ⟨41995468, 42021684⟩ ⟨731235012, 731246173⟩) (.covered .firstPositive
-    ⟨41995468, 42021684⟩ ⟨731246172, 731257332⟩)))))))) (.splitTheta 730844425 (.splitTheta
-    730677030 (.splitTheta 730554274 (.splitPhi 42021683 (.splitTheta 730487317 (.covered
-    .secondPositive ⟨42021683, 42034791⟩ ⟨730464997, 730498477⟩) (.splitTheta 730520796
-    (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730498476, 730531956⟩) (.covered
-    .secondPositive ⟨42021683, 42034791⟩ ⟨730531955, 730565435⟩))) (.splitPhi 42034790
-    (.splitTheta 730487317 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730464997, 730498477⟩)
-    (.splitTheta 730520796 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730498476, 730531956⟩)
-    (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730531955, 730565435⟩))) (.splitTheta
-    730487317 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730464997, 730509637⟩) .empty)))
-    (.splitPhi 42034790 (.splitPhi 42021683 (.splitTheta 730587753 (.covered .secondPositive
-    ⟨42021683, 42034791⟩ ⟨730565434, 730598914⟩) (.splitTheta 730621232 (.covered
-    .secondPositive ⟨42021683, 42034791⟩ ⟨730598913, 730632393⟩) .empty)) (.splitTheta 730587753
-    (.covered .secondPositive ⟨42034790, 42047898⟩ ⟨730565434, 730598914⟩) (.splitTheta
-    730610073 (.covered .firstNegative ⟨42034790, 42047898⟩ ⟨730598913, 730621233⟩) (.covered
-    .secondPositive ⟨42034790, 42047898⟩ ⟨730621232, 730643553⟩)))) (.splitTheta 730643552
-    .empty (.splitTheta 730665871 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730665871,
-    730677031⟩) (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730677030, 730688191⟩)))))
-    (.splitPhi 42034790 (.splitPhi 42021683 (.splitTheta 730777467 (.splitTheta 730743988
-    (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730732829, 730755149⟩) (.splitTheta
-    730766307 (.covered .secondPositive ⟨42021683, 42034791⟩ ⟨730755148, 730777468⟩) .empty))
-    .empty) (.splitTheta 730777467 (.splitTheta 730743988 (.covered .secondPositive ⟨42034790,
-    42047898⟩ ⟨730732829, 730755149⟩) .empty) .empty)) (.splitTheta 730721669 (.splitTheta
-    730699350 (.splitTheta 730688190 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730688190,
-    730699351⟩) (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730699350, 730710510⟩))
-    (.splitTheta 730710509 (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730710509, 730721670⟩)
-    (.covered .firstNegative ⟨42047897, 42074113⟩ ⟨730721669, 730732830⟩))) (.splitPhi 42047897
-    (.splitTheta 730755148 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730732829, 730766308⟩)
-    (.splitTheta 730777467 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730766307, 730788628⟩)
-    (.splitTheta 730799786 (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730788627, 730810947⟩)
-    .empty))) (.splitTheta 730788627 (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730732829,
-    730799787⟩) (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730799786, 730822107⟩))))))
-    (.splitPhi 42034790 (.splitTheta 731195953 (.splitTheta 730900223 .empty (.splitPhi 42021683
-    (.covered .firstPositive ⟨42021683, 42028237⟩ ⟨731179214, 731201534⟩) (.splitPhi 42028236
-    (.splitTheta 731190374 (.covered .firstPositive ⟨42028236, 42034791⟩ ⟨731179214, 731195954⟩)
-    .empty) .empty))) (.splitTheta 731218273 (.splitTheta 731207113 (.splitTheta 731201533
-    (.splitPhi 42028236 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731201533, 731207114⟩)
-    .empty) (.splitPhi 42028236 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731207113,
-    731212694⟩) .empty)) (.splitTheta 731212693 (.splitPhi 42028236 (.covered .firstPositive
-    ⟨42021683, 42034791⟩ ⟨731212693, 731218274⟩) .empty) (.splitPhi 42028236 (.covered
-    .firstPositive ⟨42021683, 42034791⟩ ⟨731218273, 731223853⟩) .empty))) (.splitPhi 42028236
-    (.splitTheta 731223852 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731223852, 731229433⟩)
-    (.splitTheta 731229432 (.covered .firstPositive ⟨42021683, 42034791⟩ ⟨731229432, 731235013⟩)
-    .empty)) .empty))) (.splitPhi 42044620 (.splitTheta 731212693 .empty (.splitTheta 731229432
-    .empty (.splitTheta 731240592 .empty (.covered .secondPositive ⟨42041344, 42047898⟩
-    ⟨731246172, 731248963⟩)))) (.splitTheta 730950441 (.splitPhi 42054451 (.splitTheta 730933702
-    (.splitTheta 730922542 .empty (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730933702,
-    730939283⟩)) (.splitTheta 730939282 (.covered .firstNegative ⟨42047897, 42061005⟩
-    ⟨730939282, 730944863⟩) (.splitTheta 730944862 (.covered .firstNegative ⟨42047897, 42061005⟩
-    ⟨730944862, 730950442⟩) (.covered .firstNegative ⟨42047897, 42061005⟩ ⟨730950441,
-    730956022⟩)))) (.covered .firstNegative ⟨42061004, 42074113⟩ ⟨730911383, 730956022⟩))
-    (.splitPhi 42054451 (.splitTheta 730961601 (.splitTheta 730956021 (.covered .firstNegative
-    ⟨42047897, 42061005⟩ ⟨730956021, 730961602⟩) (.covered .firstNegative ⟨42047897, 42061005⟩
-    ⟨730961601, 730967182⟩)) (.splitPhi 42047897 (.splitTheta 730983920 (.covered
-    .secondPositive ⟨42047897, 42054452⟩ ⟨730967181, 730989501⟩) (.covered .firstNegative
-    ⟨42047897, 42054452⟩ ⟨730989500, 731000661⟩)) (.covered .firstNegative ⟨42054451, 42061005⟩
-    ⟨730967181, 731000661⟩))) (.splitTheta 730978341 (.covered .firstNegative ⟨42061004,
-    42074113⟩ ⟨730956021, 730989501⟩) .empty))))))) (.splitPhi 42057728 (.splitTheta 731310340
+  .splitPhi 42067558 (.splitTheta 731246172 coverPart0 (.splitPhi 42057728 (.splitTheta 731310340
     (.splitPhi 42047897 (.splitTheta 731262911 (.splitTheta 731254541 (.splitTheta 731248962
     (.covered .secondPositive ⟨42041344, 42047898⟩ ⟨731248962, 731251753⟩) (.splitTheta
     731251752 (.splitPhi 42034790 .empty (.covered .secondPositive ⟨42041344, 42047898⟩

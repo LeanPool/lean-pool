@@ -63,11 +63,11 @@ example : MetrizableSpace DuncanSpace := inferInstance
 
 /-- Forgetting the density coordinate is continuous. -/
 theorem continuous_sequence : Continuous (fun x : DuncanSpace ↦ x.val.1) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 /-- Asymptotic density is continuous on Duncan's space. -/
 theorem continuous_density : Continuous (fun x : DuncanSpace ↦ x.val.2) :=
-  continuous_snd.comp continuous_subtype_val
+  continuous_snd.comp continuous_subtypeVal
 
 /-- A sequence determines its density, so forgetting that coordinate is injective. -/
 theorem sequence_injective : Function.Injective (fun x : DuncanSpace ↦ x.val.1) := by

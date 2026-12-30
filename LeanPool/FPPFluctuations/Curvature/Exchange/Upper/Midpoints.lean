@@ -29,7 +29,7 @@ theorem upper_layer_midpoint_strict {L : ℕ} (hL : 1 ≤ L) (i : ℤ)
     ((i * L : ℤ) : ℝ) < (edgeMidpoint x).1 ∧ (edgeMidpoint x).1 < (((i + 1) * L : ℤ) : ℝ) := by
   obtain ⟨x, hxEdge⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hadj : (latticeGraph 1).Adj u v := hxEdge
     have hc : u.1 ≤ min u.1 v.1 + 1 ∧ v.1 ≤ min u.1 v.1 + 1 := by
       rcases CurvatureVariance.Infra.FPP.latticeGraph_adj.mp hadj with rfl | rfl | ⟨_, rfl | rfl⟩
@@ -70,7 +70,7 @@ theorem upper_shift_midpoint (a : Vertex 1) (x : Edge 1) :
     ℝ)) := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     apply Prod.ext
     · change ((↑(u.1 + a.1 + (v.1 + a.1) : ℤ) : ℝ) / 2) = (↑(u.1 + v.1 : ℤ) : ℝ) / 2 + a.1
       push_cast
@@ -86,7 +86,7 @@ theorem upper_midpoint_height_bound (t : ℝ) (o : Vertex 1) (x : Edge 1) {M : �
     |relHeight t o (edgeMidpoint x)| ≤ M := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := h u (Sym2.mem_mk_left _ _)
     have hv := h v (Sym2.mem_mk_right _ _)
     have he : relHeight t o (edgeMidpoint ⟨s(u, v), hx⟩) =

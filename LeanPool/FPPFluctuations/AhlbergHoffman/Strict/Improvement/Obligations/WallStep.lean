@@ -70,15 +70,15 @@ theorem wallStep
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (i₀ c' : ℕ) (w w' a₀ a' kk : ℤ), i₀ < c' →
           c' < γ.support.length →
-          (copyWalk π (gridRoad g n 0 (true, w)) x).1.1 a₀ = γ.support.getD i₀ 0 →
-          (copyWalk π (gridRoad g n 0 (true, w')) x).1.1 a' = γ.support.getD c' 0 → w + 2 ≤ w' →
+          (copyWalk π (gridRoad g n 0 (true, w)) x).val.1 a₀ = γ.support.getD i₀ 0 →
+          (copyWalk π (gridRoad g n 0 (true, w')) x).val.1 a' = γ.support.getD c' 0 → w + 2 ≤ w' →
           (∀ k, i₀ ≤ k → k ≤ c' →
           |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
             bandWidth g / 2) →
           (∀ k k', i₀ ≤ k → k ≤ k' → k' ≤ c' →
             abPos g n (γ.support.getD k 0) 0 - 4 * ϱ ≤ abPos g n (γ.support.getD k' 0) 0) →
           ∃ (j₁ : ℕ) (b : ℤ), i₀ < j₁ ∧ j₁ < c' ∧
-            (copyWalk π (gridRoad g n 0 (true, w + 1)) x).1.1 b = γ.support.getD j₁ 0 ∧
+            (copyWalk π (gridRoad g n 0 (true, w + 1)) x).val.1 b = γ.support.getD j₁ 0 ∧
             (∀ k, i₀ ≤ k → k ≤ j₁ →
               |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
                 bandWidth g ∧

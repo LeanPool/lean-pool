@@ -608,7 +608,7 @@ theorem exists_list_l2SectionOperator_eq_sum_rankOne
         (L.map fun xy ↦
           InnerProductSpace.rankOne K xy.1 xy.2).sum := by
   refine Lp.simpleFunc.induction (p := (2 : ℝ≥0∞))
-    (α := α) (E := H) two_ne_zero ENNReal.ofNat_ne_top ?_ ?_ g
+    (α := α) (E := H) ENNReal.ofNat_ne_top ?_ ?_ g
   · intro y s hs hμs
     refine ⟨[(indicatorConstLp 2 hs hμs.ne (1 : K), y)], ?_⟩
     rw [Lp.simpleFunc.coe_indicatorConst,
@@ -695,7 +695,7 @@ theorem wholePlaneBandLimitedKernelFn_stronglyMeasurable
     fun_prop
   have hchar : StronglyMeasurable (fun xi : WholePlane ↦
       (Real.fourierChar (inner ℝ xi x) : ℂ)) :=
-    ((Real.continuous_fourierChar.comp hinner).subtype_val).stronglyMeasurable
+    ((Real.continuous_fourierChar.comp hinner).subtypeVal).stronglyMeasurable
   exact Complex.continuous_conj.comp_stronglyMeasurable
     (hchar.mul (h1LowFrequencyRecoverMass_stronglyMeasurable R))
 

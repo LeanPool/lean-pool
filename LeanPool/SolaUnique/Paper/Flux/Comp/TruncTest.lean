@@ -164,7 +164,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
       fun x => Dv x - Dh x := by
     have hG := (memSobolevLoc_of_sobolevSpace hp1.le (W : SobolevSpace B p)).2.1
     have e := ae_eq_of_hasWeakGradient
-      (hasWeakGradient_congr_ae (W : SobolevSpace B p).2 hW Filter.EventuallyEq.rfl) hsub
+      (hasWeakGradient_congr_ae (W : SobolevSpace B p).property hW Filter.EventuallyEq.rfl) hsub
       (locallyIntegrableOn_of_memLpLoc hG)
       (locallyIntegrableOn_of_memLpLoc (hr := hp1.le) (fun V _ hV =>
         (hv.2.1.sub hh.2.1).mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl)))
@@ -176,7 +176,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
   have hTφ : T.value =ᵐ[μ] φ := hT.1.trans (hW.fun_comp (trunc t ht))
   have hφ : MemSobolev B p hp1.le φ Dφ :=
     ⟨(Lp.memLp T.value).ae_eq hTφ, (memSobolev_of_sobolevSpace T).2.1,
-      hasWeakGradient_congr_ae T.2 hTφ Filter.EventuallyEq.rfl⟩
+      hasWeakGradient_congr_ae T.property hTφ Filter.EventuallyEq.rfl⟩
   have hφbounded : MemLp φ ⊤ μ :=
     memLp_top_of_bound hφ.1.aestronglyMeasurable t
       (ae_of_all _ fun x => abs_trunc_le_height t ht (w x))
@@ -215,7 +215,7 @@ theorem lem_comp.trunc_test (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) :
     x₀ R hR hBQ φ Dφ hφ ⟨T, hTzero, hTφ⟩ hφbounded fφ hfφqc hfφ)
   rw [hpos i j, integral_zero_measure, sub_zero] at heqv
   let A : Set Q := Subtype.val ⁻¹' (B : Set (Fin n → ℝ))
-  have hAm : MeasurableSet A := B.isOpen.measurableSet.preimage measurable_subtype_coe
+  have hAm : MeasurableSet A := B.isOpen.measurableSet.preimage measurable_subtypeVal
   have hAmass : (mSeq i j).pos A < ⊤ := by
     let := (mSeq i j).pos_lf
     have hK : IsCompact ((Subtype.val : Q → Fin n → ℝ) ⁻¹' closure (B : Set (Fin n → ℝ))) := by

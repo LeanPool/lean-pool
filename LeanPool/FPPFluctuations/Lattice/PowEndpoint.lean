@@ -92,38 +92,26 @@ private theorem pow_endpoint_radius_times_error_tendsto (B : ℝ) (hB : 0 ≤ B)
 
 /-- Under the published reversed linear-increment and circle-regularity inputs,
 the optimizer for the first start is within one of optimal for the second start. -/
-theorem pow_common_endpoint_of_atom_lt_half_of_inputs
-    (h_integral_sq_sub_corLinearEntry_le :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
-        (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
-        F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
-          IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ →
-            ∀ κ : ℝ, 0 < κ →
-              ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-                ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ,
-                  (∀ᵐ ω ∂P, ∃ u v : ℝ, corLinearEntry k N q i ω = (u : EReal) ∧
-                    corLinearEntry k N q j ω = (v : EReal)) ∧
-                  Integrable (fun ω => ((corLinearEntry k N q i ω).toReal -
-                    (corLinearEntry k N q j ω).toReal) ^ 2) P ∧
-                  (∫ ω, ((corLinearEntry k N q i ω).toReal -
-                    (corLinearEntry k N q j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j|)
-    (h_isC1HolderOnCircle_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
-        (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
-        F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
-          IsIIDWeights P F → ∀ μ : PtNorm 1, IsTimeConstant P μ →
-            ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → IsC1HolderOnCircle μ (1 / 2 - ε))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+theorem pow_common_endpoint_of_atom_lt_half_of_inputs (h_integral_sq_sub_corLinearEntry_le : ∀
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F],
+    (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) → F {minWeight F} < 1 / 2 →
+    ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F → ∀ μ : PtNorm 1,
+    IsTimeConstant P μ → ∀ κ : ℝ, 0 < κ → ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N → ∀ q : ℝ,
+    |q| ≤ corVertical μ k - κ → ∀ i j : ℤ, (∀ᵐ ω ∂P, ∃ u v : ℝ, corLinearEntry k N q i ω =
+    (u : EReal) ∧ corLinearEntry k N q j ω = (v : EReal)) ∧ Integrable
+    (fun ω => ((corLinearEntry k N q i ω).toReal - (corLinearEntry k N q j ω).toReal) ^ 2) P ∧
+    (∫ ω, ((corLinearEntry k N q i ω).toReal - (corLinearEntry k N q j ω).toReal) ^ 2 ∂P) ≤ C *
+    |(i : ℝ) - j|) (h_isC1HolderOnCircle_of_atom_lt_half : ∀ (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F], (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
+    F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P
+    F → ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → IsC1HolderOnCircle μ
+    (1 / 2 - ε)) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (κ : ℝ) (hκ : 0 < κ) :
-    ∃ lam₀ : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ c₀ : ℝ, 0 < c₀ →
-      ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ),
-      Tendsto (fun n => w n / n) atTop (𝓝 0) →
-      (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |p n| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) : ∃ lam₀
+    : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w p lam : ℕ → ℝ) (i j a : ℕ → ℤ), Tendsto
+    (fun n => w n / n) atTop (𝓝 0) → (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
+        |p n| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ lam₀ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         i n < j n ∧ |(a n : ℝ) - n * t n| ≤ w n / 8 ∧
@@ -208,8 +196,7 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs
     have h := hder _ (hshift k y hk hy).1
     rwa [add_sub_cancel] at h
   have hstart' (k : ℤ) (hk : k = i n ∨ k = j n) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :=
-    hstart (a n) k (p n) (lam n) σ hp hlam hlam₁ hσ
-      (by
+    hstart (a n) k (p n) (lam n) σ hp hlam hlam₁ hσ (by
         rw [abs_div, abs_of_pos hn₀]
         exact (div_le_iff₀ hn₀).mpr ((hshift k (a n) hk hu₀).2.trans (by linarith only [hn₀])))
       ((hder' k (a n) hk hu₀).trans (hgap.trans (div_le_div_of_nonneg_right hlam (by norm_num))))
@@ -218,7 +205,7 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs
   simp only [one_mul, sub_pos, Int.cast_lt] at hminus
   simp only [neg_mul, one_mul, neg_pos, sub_lt_zero, Int.cast_lt, neg_div, sub_neg_eq_add] at hplus
   let Q : Set ℝ := {p n - lam n / 2, p n + lam n / 2}
-  have hvertical : corVertical μ 0 = μ.1 (pt2 0 1) := by
+  have hvertical : corVertical μ 0 = μ.val (pt2 0 1) := by
     rw [corVertical, corVtx, zero_mul, sub_zero]
     congr 1
     have hz : point (vtx 0 0) = 0 := by
@@ -238,11 +225,9 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs
     linarith only [hqabs, hp, hlam₁.trans (min_le_left _ _), hκ]
   have hlin (q : ℝ) (hq₀ : q ∈ Q) (x y : ℤ) := hmoment 0 n (by norm_num)
     (by exact_mod_cast hn₂) q (hq q hq₀) x y
-  have hbound := pow_endpoint_measure_not_confined P hn₂ (a := a n) hij (p n) hlam₀' hC.le m
-    (by
+  have hbound := pow_endpoint_measure_not_confined P hn₂ (a := a n) hij (p n) hlam₀' hC.le m (by
       have hfin (q : ℝ) (hq₀ : q ∈ Q) : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ r : ℝ, powLinearCost n q y ω = (r :
-      EReal) :=
-        ae_all_iff.mpr fun y => (hlin q hq₀ y y).1.mono fun ω ⟨r, _, hr, _⟩ =>
+      EReal) := ae_all_iff.mpr fun y => (hlin q hq₀ y y).1.mono fun ω ⟨r, _, hr, _⟩ =>
           ⟨r, by rw [pow_endpoint_linear_eq_corLinearEntry, hr]⟩
       filter_upwards [hfin (p n - lam n / 2) (mem_insert _ _),
         hfin (p n + lam n / 2) (mem_insert_of_mem _ (mem_singleton _))] with ω h₁ h₂ q h
@@ -283,8 +268,7 @@ theorem pow_common_endpoint_of_atom_lt_half_of_inputs
       p n * ((y : ℝ) - a n) + lam n * |(y : ℝ) - a n| < 0}
   let O := {ω | 1 < powEndpointTime n ω (i n) u - powEndpointTime n ω (j n) u -
     (powEndpointTime n ω (i n) l - powEndpointTime n ω (j n) l)}
-  have hN : P N ≤ P Gᶜ +
-      ENNReal.ofReal ((640000 / 3 * C) * (Real.log n) ^ (-8 / 3 : ℝ)) := by
+  have hN : P N ≤ P Gᶜ + ENNReal.ofReal ((640000 / 3 * C) * (Real.log n) ^ (-8 / 3 : ℝ)) := by
     refine hbound.trans (add_le_add_right (ENNReal.ofReal_le_ofReal ?_) _)
     rw [mul_div_assoc]
     exact mul_le_mul_of_nonneg_left (pow_endpoint_div_lam_sq_le hnlog hlam) (by positivity)

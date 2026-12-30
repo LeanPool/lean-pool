@@ -44,7 +44,7 @@ theorem stepReg_strong_markov {β : ℝ} [Fact (0 < β)] (hY : IsSRW P Y)
       P (A ∩ {ω | T ω < ⊤}) * P {ω | stepReg β (Y ω) ∈ Γ} := by
   have hb : 0 < β.toNNReal := toNNReal_pos'
   have hΦ : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      drivenRegenFrom β.toNNReal x.1 :=
+      drivenRegenFrom β.toNNReal x.val :=
     measurable_pi_iff.2 (measurable_drivenRegenFrom_subtype hb)
   obtain ⟨Γ'', hΓ'', hEq⟩ := (MeasurableSpace.measurableSet_comap).1 (hΦ hΓ)
   have key : ∀ y, IsRegPath y → (y ∈ Γ'' ↔ drivenRegenFrom β.toNNReal y ∈ Γ) := fun y hy => by

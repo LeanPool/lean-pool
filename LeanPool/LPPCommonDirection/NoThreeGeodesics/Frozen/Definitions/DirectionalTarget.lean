@@ -35,7 +35,7 @@ construct the forward-measurable version in Theorem 3.4. Its use in the construc
 does not restrict the target sequences in that theorem. -/
 noncomputable def directionalTarget
     (u : Lattice) (ξ : Direction) (n : ℕ) : Lattice :=
-  u + ((⌊(n : ℝ) * (ξ.1.1 : ℝ)⌋ : ℤ),
-    (⌊(n : ℝ) * (ξ.1.2 : ℝ)⌋ : ℤ))
+  u + ((⌊(n : ℝ) * (ξ.val.1 : ℝ)⌋ : ℤ),
+    (⌊(n : ℝ) * (ξ.val.2 : ℝ)⌋ : ℤ))
 
 end LPP.NoThreeGeodesics

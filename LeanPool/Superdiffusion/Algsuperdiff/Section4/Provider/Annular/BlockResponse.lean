@@ -534,7 +534,7 @@ theorem normalizedBlockResponseMax_isotropicComparator_le [NeZero d]
         (Observable.inverseSqrtLoad sigma e) (Observable.sqrtLoad sigma e) ≤ Jt) :
     normalizedBlockResponseMax R F (Observable.isotropicComparatorMatrix sigma)
       ≤ Jf + Jt :=
-  normalizedBlockResponseMax_scalarMatrix_le F R sigma.2 hfld htrn
+  normalizedBlockResponseMax_scalarMatrix_le F R sigma.property hfld htrn
 
 /-- The descendant-family conversion at the Section 3 comparator literal. -/
 theorem maxDescendantNormalizedBlockResponseAtScale_isotropicComparator_le [NeZero d]
@@ -549,7 +549,7 @@ theorem maxDescendantNormalizedBlockResponseAtScale_isotropicComparator_le [NeZe
     maxDescendantNormalizedBlockResponseAtScale Q k F
         (Observable.isotropicComparatorMatrix sigma)
       ≤ Jf + Jt :=
-  maxDescendantNormalizedBlockResponseAtScale_scalarMatrix_le F Q hk sigma.2 hfld htrn
+  maxDescendantNormalizedBlockResponseAtScale_scalarMatrix_le F Q hk sigma.property hfld htrn
 
 end
 

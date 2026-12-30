@@ -60,6 +60,6 @@ theorem rational_no_trace (W : Cell → K) {z : K} {m q : ℕ} (hq : 1 < q)
   apply exp_pivots_nonsingular (fun i => W i^m) (z^m) (private_root_rotations W hq cop prim D irr)
     ι _ (by positivity) a ha
   intro i
-  simp only [map_pow,evalW,←Complex.ofReal_pow,Complex.ofReal_inj,←Real.exp_nat_mul]
+  simp only [map_pow,evalW,←Complex.ofReal_pow,Complex.ofReal_inj,←Real.exp_natCast_mul]
   congr 1;ring
 end C179

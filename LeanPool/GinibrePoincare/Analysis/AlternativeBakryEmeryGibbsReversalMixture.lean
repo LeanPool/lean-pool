@@ -80,7 +80,7 @@ theorem bakryEmeryGibbs_killed_gaussian_initial_identity {Ω : Type*} [Measurabl
   let C := bakryEmeryGibbsGaussianInitialPath W hW κ hκ hc T B
   let O := bakryEmeryGibbsGaussianInitialOUPath n T B
   let S := bakryEmeryGibbsCompactSurvival n T R
-  let a := bakryEmeryGibbsOUAction W T T.property
+  let a := bakryEmeryGibbsOUAction W T T.val_nonneg
   let w := fun x => ENNReal.ofReal (Real.exp
     (-bakryEmeryGibbsRelativePotential W (ginibreHamiltonianOUCoordinateAssembly n x)))
   let e := fun x => ENNReal.ofReal (Real.exp
@@ -88,7 +88,7 @@ theorem bakryEmeryGibbs_killed_gaussian_initial_identity {Ω : Type*} [Measurabl
   have hC := bakryEmeryGibbsGaussianInitialPath_measurable W hW κ hκ hc T B P hB
   have hO := bakryEmeryGibbsGaussianInitialOUPath_measurable n T B P hB
   have hS := bakryEmeryGibbsCompactSurvival_measurableSet n T R
-  have ha := bakryEmeryGibbsOUAction_measurable hW T T.property
+  have ha := bakryEmeryGibbsOUAction_measurable hW T T.val_nonneg
   have hSW : ContDiff ℝ 2 (bakryEmeryGibbsRelativePotential W) :=
     hW.sub (contDiff_const.mul (contDiff_configurationNormSq.of_le (by simp)))
   have hpot := hSW.continuous.measurable.comp

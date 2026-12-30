@@ -125,12 +125,12 @@ theorem integrable_matrixGaussianFourier {P : Matrix ι ι ℝ} (hP : P.PosDef) 
   classical
   let S := CFC.sqrt P
   let f := matrixGaussianFourier 1 (S⁻¹ *ᵥ y)
-  have hSmeas : Measurable (Matrix.toLin' S) := (LinearMap.continuous_on_pi _).measurable
-  have hf : Integrable f (Measure.map (Matrix.toLin' S) volume) := by
+  have hSmeas : Measurable (Matrix.mulVecLin S) := (LinearMap.continuous_on_pi _).measurable
+  have hf : Integrable f (Measure.map (Matrix.mulVecLin S) volume) := by
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi (matrix_sqrt_posDef hP).det_pos.ne']
     exact (integrable_standard_matrixGaussianFourier _).smul_measure ENNReal.ofReal_ne_top
   have hcomp := hf.comp_measurable hSmeas
-  have heq : f ∘ Matrix.toLin' S = matrixGaussianFourier P y := by
+  have heq : f ∘ Matrix.mulVecLin S = matrixGaussianFourier P y := by
     funext x
     exact (matrixGaussianFourier_eq_sqrt hP y x).symm
   rwa [heq] at hcomp
@@ -143,14 +143,14 @@ theorem integral_matrixGaussianFourier {P : Matrix ι ι ℝ} (hP : P.PosDef) (y
         Complex.exp (((-(1 / 2) * (y ⬝ᵥ (P⁻¹ *ᵥ y)) : ℝ) : ℂ)) := by
   let S := CFC.sqrt P
   let f := matrixGaussianFourier 1 (S⁻¹ *ᵥ y)
-  have hSmeas : Measurable (Matrix.toLin' S) := (LinearMap.continuous_on_pi _).measurable
+  have hSmeas : Measurable (Matrix.mulVecLin S) := (LinearMap.continuous_on_pi _).measurable
   have hdetpos : 0 < S.det := (matrix_sqrt_posDef hP).det_pos
   have hf : StronglyMeasurable f := by unfold f matrixGaussianFourier; fun_prop
   have h := integral_map_of_stronglyMeasurable (μ := (volume : Measure (ι → ℝ))) hSmeas hf
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdetpos.ne', integral_smul_measure,
     ENNReal.toReal_ofReal (by positivity)] at h
   simp only [abs_inv, abs_of_pos hdetpos, RCLike.real_smul_eq_coe_mul] at h
-  have heq : (fun x => f (Matrix.toLin' S x)) = matrixGaussianFourier P y := by
+  have heq : (fun x => f (Matrix.mulVecLin S x)) = matrixGaussianFourier P y := by
     funext x
     exact (matrixGaussianFourier_eq_sqrt hP y x).symm
   rw [heq] at h

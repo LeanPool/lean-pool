@@ -260,7 +260,7 @@ theorem matrixOperatorNorm_streamFieldSmall_le (M : ABKModel d)
         2 * (streamSharpConst M omega : ℝ) * ((ell : ℝ) + 3) *
           Real.rpow 3 (-M.gamma) * streamSmallSeries M := by
     intro i k
-    have hs := summable_streamIncrement_descending omega.1 (-1) x i k
+    have hs := summable_streamIncrement_descending omega.val (-1) x i k
     have hmajSummable : Summable fun r : ℕ =>
         2 * (streamSharpConst M omega : ℝ) * ((ell : ℝ) + 3) *
           Real.rpow 3 (-M.gamma) *
@@ -271,24 +271,24 @@ theorem matrixOperatorNorm_streamFieldSmall_le (M : ABKModel d)
       intro r
       ring
     have hmaj : ∀ r : ℕ,
-        |omega.1.1 (-1 - (r : ℤ)) x i k -
-          omega.1.1 (-1 - (r : ℤ)) 0 i k| ≤
+        |omega.val.val (-1 - (r : ℤ)) x i k -
+          omega.val.val (-1 - (r : ℤ)) 0 i k| ≤
         2 * (streamSharpConst M omega : ℝ) * ((ell : ℝ) + 3) *
           Real.rpow 3 (-M.gamma) *
             (((r : ℝ) + 1) * streamSmallRatio M ^ r) := by
       intro r
       have hxv := abs_entry_le_localCubeControl (ell : ℤ)
-        (omega.1.1 (-1 - (r : ℤ))) hxCube i k
+        (omega.val.val (-1 - (r : ℤ))) hxCube i k
       have h0v := abs_entry_le_localCubeControl (ell : ℤ)
-        (omega.1.1 (-1 - (r : ℤ))) hzero i k
+        (omega.val.val (-1 - (r : ℤ))) hzero i k
       have hsharp := (hC (-1 - (r : ℤ)) (ell : ℤ)).1
       have hw := smallWeight_le ell r
       calc
-        |omega.1.1 (-1 - (r : ℤ)) x i k -
-            omega.1.1 (-1 - (r : ℤ)) 0 i k| ≤
-            2 * localCubeControl (ell : ℤ) (omega.1.1 (-1 - (r : ℤ))) := by
-          have := abs_sub (omega.1.1 (-1 - (r : ℤ)) x i k)
-            (omega.1.1 (-1 - (r : ℤ)) 0 i k)
+        |omega.val.val (-1 - (r : ℤ)) x i k -
+            omega.val.val (-1 - (r : ℤ)) 0 i k| ≤
+            2 * localCubeControl (ell : ℤ) (omega.val.val (-1 - (r : ℤ))) := by
+          have := abs_sub (omega.val.val (-1 - (r : ℤ)) x i k)
+            (omega.val.val (-1 - (r : ℤ)) 0 i k)
           linarith only [this, hxv, h0v]
         _ ≤ 2 * ((streamSharpConst M omega : ℝ) *
             Real.rpow 3 (M.gamma * ((-1 - (r : ℤ) : ℤ) : ℝ)) *
@@ -311,13 +311,13 @@ theorem matrixOperatorNorm_streamFieldSmall_le (M : ABKModel d)
               (((r : ℝ) + 1) * streamSmallRatio M ^ r) := by ring
     rw [streamFieldSmall_apply_entry]
     have hsNorm : Summable fun r : ℕ =>
-        ‖omega.1.1 (-1 - (r : ℤ)) x i k -
-          omega.1.1 (-1 - (r : ℤ)) 0 i k‖ := hs.norm
+        ‖omega.val.val (-1 - (r : ℤ)) x i k -
+          omega.val.val (-1 - (r : ℤ)) 0 i k‖ := hs.norm
     calc
-      |∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x i k -
-          omega.1.1 (-1 - (r : ℤ)) 0 i k)| ≤
-          ∑' r : ℕ, |omega.1.1 (-1 - (r : ℤ)) x i k -
-            omega.1.1 (-1 - (r : ℤ)) 0 i k| := by
+      |∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x i k -
+          omega.val.val (-1 - (r : ℤ)) 0 i k)| ≤
+          ∑' r : ℕ, |omega.val.val (-1 - (r : ℤ)) x i k -
+            omega.val.val (-1 - (r : ℤ)) 0 i k| := by
         rw [← Real.norm_eq_abs]
         simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsNorm
       _ ≤ ∑' r : ℕ, 2 * (streamSharpConst M omega : ℝ) * ((ell : ℝ) + 3) *
@@ -365,14 +365,14 @@ theorem norm_streamFieldLargeDeriv_le (M : ABKModel d)
   have hxCube : x ∈ openCubeSet (originCube d (ell : ℤ)) :=
     mem_openOriginCube_streamObservationScale hR hx
   have hC := streamSharpConst_spec M omega
-  have hmaj : ∀ r : ℕ, ‖ShellField.deriv (omega.1.1 (r : ℤ)) x‖ ≤
+  have hmaj : ∀ r : ℕ, ‖ShellField.deriv (omega.val.val (r : ℤ)) x‖ ≤
       (d : ℝ) * (streamSharpConst M omega : ℝ) * ((ell : ℝ) + 2) *
         (((r : ℝ) + 1) * streamLargeRatio M ^ r) := by
     intro r
     have hlocal := matrixDerivativeNorm_deriv_le_localCubeDerivNorm
-      (ell : ℤ) (omega.1.1 (r : ℤ)) hxCube
-    have hgauge : localCubeDerivNorm (ell : ℤ) (omega.1.1 (r : ℤ)) ≤
-        sharpGradientGauge (ell : ℤ) (r : ℤ) omega.1 := by
+      (ell : ℤ) (omega.val.val (r : ℤ)) hxCube
+    have hgauge : localCubeDerivNorm (ell : ℤ) (omega.val.val (r : ℤ)) ≤
+        sharpGradientGauge (ell : ℤ) (r : ℤ) omega.val := by
       rw [sharpGradientGauge_eq]
       exact le_add_of_nonneg_right
         (mul_nonneg (zpow_pos (by norm_num) _).le
@@ -380,13 +380,13 @@ theorem norm_streamFieldLargeDeriv_le (M : ABKModel d)
     have hsharp := (hC (r : ℤ) (ell : ℤ)).2
     have hw := largeWeight_le ell r
     calc
-      ‖ShellField.deriv (omega.1.1 (r : ℤ)) x‖ ≤
+      ‖ShellField.deriv (omega.val.val (r : ℤ)) x‖ ≤
           (d : ℝ) * ShellField.matrixDerivativeNorm
-            (ShellField.deriv (omega.1.1 (r : ℤ)) x) :=
+            (ShellField.deriv (omega.val.val (r : ℤ)) x) :=
         Section5.Support.norm_le_dim_mul_matrixDerivativeNorm _
-      _ ≤ (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.1.1 (r : ℤ)) := by
+      _ ≤ (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.val.val (r : ℤ)) := by
         gcongr
-      _ ≤ (d : ℝ) * sharpGradientGauge (ell : ℤ) (r : ℤ) omega.1 := by gcongr
+      _ ≤ (d : ℝ) * sharpGradientGauge (ell : ℤ) (r : ℤ) omega.val := by gcongr
       _ ≤ (d : ℝ) * ((streamSharpConst M omega : ℝ) *
           Real.rpow 3 ((M.gamma - 1) * ((r : ℤ) : ℝ)) *
             sharpTailWeight (r : ℤ) (ell : ℤ)) := by gcongr
@@ -409,12 +409,12 @@ theorem norm_streamFieldLargeDeriv_le (M : ABKModel d)
     intro r
     ring
   have hsumNorm : Summable fun r : ℕ =>
-      ‖ShellField.deriv (omega.1.1 (r : ℤ)) x‖ :=
+      ‖ShellField.deriv (omega.val.val (r : ℤ)) x‖ :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hmaj hmajSummable
   unfold streamFieldLargeDeriv
   calc
-    ‖∑' r : ℕ, ShellField.deriv (omega.1.1 (r : ℤ)) x‖ ≤
-        ∑' r : ℕ, ‖ShellField.deriv (omega.1.1 (r : ℤ)) x‖ :=
+    ‖∑' r : ℕ, ShellField.deriv (omega.val.val (r : ℤ)) x‖ ≤
+        ∑' r : ℕ, ‖ShellField.deriv (omega.val.val (r : ℤ)) x‖ :=
       norm_tsum_le_tsum_norm hsumNorm
     _ ≤ ∑' r : ℕ, (d : ℝ) * (streamSharpConst M omega : ℝ) *
         ((ell : ℝ) + 2) * (((r : ℝ) + 1) * streamLargeRatio M ^ r) :=

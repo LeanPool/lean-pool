@@ -146,13 +146,13 @@ theorem shellOscGauge_le_translatedLargeCubeDerivGauge (Q : TriadicCube d) {k : 
     shellOscGauge Q k omega ≤
       (3 : ℝ) ^ (2 * (Q.scale - k)) *
         largeCubeDerivGauge Q.scale k
-          (ShellField.translate (cubeBasePoint Q) (omega.1 k)) := by
+          (ShellField.translate (cubeBasePoint Q) (omega.val k)) := by
   have hne : (3 : ℝ) ≠ 0 := by norm_num
   have hD : (0 : ℝ) ≤ localCubeDerivNorm Q.scale
-      (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+      (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
     localCubeDerivNorm_nonneg _ _
   have hS : (0 : ℝ) ≤ localCubeSecondDerivNorm Q.scale
-      (ShellField.translate (cubeBasePoint Q) (omega.1 k)) :=
+      (ShellField.translate (cubeBasePoint Q) (omega.val k)) :=
     localCubeSecondDerivNorm_nonneg _ _
   have e1 : (3 : ℝ) ^ (2 * (Q.scale - k)) * (3 : ℝ) ^ k =
       (3 : ℝ) ^ (2 * Q.scale - k) := by
@@ -166,13 +166,13 @@ theorem shellOscGauge_le_translatedLargeCubeDerivGauge (Q : TriadicCube d) {k : 
     ring
   have hmul : (3 : ℝ) ^ (2 * (Q.scale - k)) *
       largeCubeDerivGauge Q.scale k
-        (ShellField.translate (cubeBasePoint Q) (omega.1 k)) =
+        (ShellField.translate (cubeBasePoint Q) (omega.val k)) =
       (3 : ℝ) ^ (2 * Q.scale - k) *
           localCubeDerivNorm Q.scale
-            (ShellField.translate (cubeBasePoint Q) (omega.1 k)) +
+            (ShellField.translate (cubeBasePoint Q) (omega.val k)) +
         (3 : ℝ) ^ (2 * Q.scale) *
           localCubeSecondDerivNorm Q.scale
-            (ShellField.translate (cubeBasePoint Q) (omega.1 k)) := by
+            (ShellField.translate (cubeBasePoint Q) (omega.val k)) := by
     rw [largeCubeDerivGauge, mul_add, ← mul_assoc, ← mul_assoc, e1, e2]
   rw [hmul]
   have hbig : (3 : ℝ) ^ Q.scale ≤ (3 : ℝ) ^ (2 * Q.scale - k) :=

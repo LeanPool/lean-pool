@@ -71,7 +71,7 @@ theorem laplacian_eq (v : VelocityField) (t : ℝ) (x : Space)
   have hd : DifferentiableAt ℝ (fderiv ℝ (fun y => v (t, y))) x :=
     (hv.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x
   rw [fderiv_clm_apply hd (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
       ContinuousLinearMap.flip_apply, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
 

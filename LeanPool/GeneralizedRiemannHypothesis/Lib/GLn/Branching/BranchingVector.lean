@@ -6,11 +6,13 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.Algebra.AffineMonoid.UniqueSums
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.CStarAlgebra.Exponential
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.Integer
+public import Mathlib.LinearAlgebra.Matrix.Vec
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.SubmersionZero
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Adelic.Witt.FrameAction
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.GLn.SchurModule.Gram
@@ -69,9 +71,9 @@ lemma zariski_dense_unitary [Finite Φ] x P
   refine .of_forall fun y ↦ ?_
   simpa [smul_smul, realPart_add_I_smul_imaginaryPart] using congrFun
     ((analyticOnNhd_evalMat.comp (fun _ _ ↦ .comp (exp_analytic _)
-      (f := I • (· • (-ℜ y).1 + ℑ y)) (by fun_prop)) (by simp)).eq_of_frequently_eq
+      (f := I • (· • (-ℜ y).val + ℑ y)) (by fun_prop)) (by simp)).eq_of_frequently_eq
       analyticOnNhd_const (((hasDerivAt_id 0).ofReal_comp.tendsto_nhdsNE one_ne_zero).frequently
-        (.of_forall fun t ↦ h _ (congrFun (selfAdjoint.expUnitary (t • -ℜ y + ℑ y)).2.1)))) I
+        (.of_forall fun t ↦ h _ (congrFun (selfAdjoint.expUnitary (t • -ℜ y + ℑ y)).property.1)))) I
 
 lemma posDef_cauchy_schwarz {ι} [Fintype ι] {M} (h : PosDef M) (x :
   ι → ℂ) y : ‖star x ⬝ᵥ M *ᵥ y‖ ^ 2 ≤
@@ -191,14 +193,15 @@ lemma rowSubst_branchVector s : rowSubst (blockScalar ι 1 s) (branchVector R ι
   (∏ τ, s τ ^ diagramWeight (rankAt N) γ (τ, 0)) • branchVector R ι γ κ' := by rw [branchVector,
   map_mul, rowSubst_weylKernel_permArray, rowSubst_weylKernel_permArray] <;> simp [newRowOrder,
   blockScalar, rankAt_eq_succ ι, reindex_equiv (ι _),
-  diagramWeight_apply, Nat.Ioo_eq_range', BlockTriangular] <;> grind
+  diagramWeight_apply, Nat.Ioo_eq_range', BlockTriangular]
 
 /-- Let κ₀(h) = κ'(h)+γ(h) for 0<h<|n_τ|, κ'(i) = 0 for i<q, and f number the rows with `rowPos` ≤
 f+1. Some integer c>0, at most L^{3L} whenever L ≥ ∑_τ∑_{q≤h<|n_τ|} hκ₀(h), and integer
 vector η satisfy c·K_γ·K_{κ'} = `toPoly` η, kernels `weylKernel` at the permutation arrays of f and
 `rowPos`. -/
 lemma exists_smul_weylKernel_mul_eq_toPoly {κ₀ q} (f : ∀ τ, _ ≃ Fin (rankAt n τ)) (p : ∀ τ a,
-  (rowPos n τ a).1 ≤ f τ a + 1) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₀ : ∀ τ, ∀ h ∈ Ioo 0 (rankAt n τ),
+  (rowPos n τ a).val ≤ f τ a + 1) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₀ : ∀ τ,
+  ∀ h ∈ Ioo 0 (rankAt n τ),
   κ₀ τ h = (κ' + γ) τ h) : ∃ c : ℤ, 0 < c ∧
   (∀ L, ∑ τ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L → c ≤ (L ^ L) ^ 3) ∧ ∃ η, c • (weylKernel n γ
   (permArray f) * weylKernel n κ' (permArray (rowPos n)) : MatrixPoly _ ℤ) = toPoly n κ₀ η := by

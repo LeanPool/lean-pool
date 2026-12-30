@@ -60,7 +60,7 @@ theorem exists_biased_linear_coefficient_splitting
     simp only [p, map_sub, map_smul, hvR, smul_eq_mul, mul_one, c, sub_self]
   · intro i j
     change |(b.baseChange ℝ).repr ((c i - (n i : ℝ)) • vR) j| ≤ _
-    rw [map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul, hcoord]
+    rw [map_smul, smul_apply, smul_eq_mul, abs_mul, hcoord]
     calc
       _ ≤ |c i - (n i : ℝ)| * H :=
         mul_le_mul_of_nonneg_left (hvheight j).abs_real_le (abs_nonneg _)
@@ -69,7 +69,7 @@ theorem exists_biased_linear_coefficient_splitting
   · refine ⟨fun ij => n ij.1 * z ij.2, ?_⟩
     funext ij
     change ((n ij.1 * z ij.2 : ℤ) : ℝ) = (m : ℝ) * (b.baseChange ℝ).repr ((n ij.1 : ℝ) • vR) ij.2
-    rw [Int.cast_mul, map_smul, Finsupp.smul_apply, smul_eq_mul, hcoord]
+    rw [Int.cast_mul, map_smul, smul_apply, smul_eq_mul, hcoord]
     have hz' : (m : ℝ) * (b.repr v ij.2 : ℝ) = (z ij.2 : ℝ) := by exact_mod_cast hz ij.2
     calc
       (n ij.1 : ℝ) * (z ij.2 : ℝ) = (n ij.1 : ℝ) * ((m : ℝ) * (b.repr v ij.2 : ℝ)) := by rw [hz']

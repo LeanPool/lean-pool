@@ -86,11 +86,10 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
   let Jbar : Vec3 × ℝ → Vec3 := S.indicator J
   let F : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ :=
     regPressureSpaceTimeTensor Jbar Ubar
-  have hSmeas : MeasurableSet S := by
-    exact MeasurableSet.prod MeasurableSet.univ measurableSet_Ioi
+  have hSmeas : MeasurableSet S := MeasurableSet.univ.prod measurableSet_Ioi
   have hPositiveTimeMeasure : regUniformPositiveTimeMeasure =
-      (volume : Measure (Vec3 × ℝ)).restrict S := by
-    simpa [S] using regUniformPositiveTimeMeasure_eq_productSlab
+      (volume : Measure (Vec3 × ℝ)).restrict S :=
+    regUniformPositiveTimeMeasure_eq_productSlab
   have hJpositive := regEquicontinuity_mollified_velocity_tenThirds_bound
     ρ ε hε u hSlice hUc hC1 hU BU hBU hUbound
   have hUbarCompEq (j : Fin 3) :
@@ -109,7 +108,7 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
     have hpos := hU j
     rw [hPositiveTimeMeasure] at hpos
     change MemLp (fun z : Vec3 × ℝ => U z j) q (volume.restrict S) at hpos
-    simpa [q] using hpos
+    exact hpos
   have hUbarBound (j : Fin 3) :
       eLpNorm (fun z : Vec3 × ℝ => Ubar z j) q volume ≤ ENNReal.ofReal BU := by
     rw [hUbarCompEq j, eLpNorm_indicator_eq_eLpNorm_restrict hSmeas.nullMeasurableSet]
@@ -117,14 +116,14 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
     rw [hPositiveTimeMeasure] at hpos
     change eLpNorm (fun z : Vec3 × ℝ => U z j) q
       (volume.restrict S) ≤ ENNReal.ofReal BU at hpos
-    simpa [q] using hpos
+    exact hpos
   have hJbarMem (i : Fin 3) :
       MemLp (fun z : Vec3 × ℝ => Jbar z i) q volume := by
     rw [hJbarCompEq i, memLp_indicator_iff_restrict hSmeas.nullMeasurableSet]
     have hpos := (hJpositive i).1
     rw [hPositiveTimeMeasure] at hpos
     change MemLp (fun z : Vec3 × ℝ => J z i) q (volume.restrict S) at hpos
-    simpa [q] using hpos
+    exact hpos
   have hJbarBound (i : Fin 3) :
       eLpNorm (fun z : Vec3 × ℝ => Jbar z i) q volume ≤
         ENNReal.ofReal (3 * BU) := by
@@ -133,7 +132,7 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
     rw [hPositiveTimeMeasure] at hpos
     change eLpNorm (fun z : Vec3 × ℝ => J z i) q
       (volume.restrict S) ≤ ENNReal.ofReal (3 * BU) at hpos
-    simpa [q] using hpos
+    exact hpos
   have hBJ : 0 ≤ 3 * BU := mul_nonneg (by norm_num) hBU
   obtain ⟨hF, _⟩ := regPressure_regularized_fiveThirds_bound
     Jbar Ubar hJbarMem hUbarMem (3 * BU) BU hBJ hBU hJbarBound hUbarBound
@@ -164,13 +163,10 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
         simpa [ENNReal.smul_def, one_mul] using hHolder
       _ ≤ ENNReal.ofReal (3 * BU) * ENNReal.ofReal BU :=
         mul_le_mul (hJbarBound i) (hUbarBound j) (by positivity) (by positivity)
-      _ = ENNReal.ofReal ((3 * BU) * BU) := by
-        rw [← ENNReal.ofReal_mul hBJ]
+      _ = ENNReal.ofReal ((3 * BU) * BU) := (ENNReal.ofReal_mul hBJ).symm
   let Spara : Set ParabolicPoint := spaceTimeSet Set.univ (Ioi (0 : ℝ))
   let pbar : ParabolicPoint → ℝ := Spara.piecewise p (fun _ => 0)
-  have hSparaMeas : MeasurableSet Spara := by
-    change MeasurableSet (Set.univ ×ˢ Ioi (0 : ℝ))
-    exact MeasurableSet.prod MeasurableSet.univ measurableSet_Ioi
+  have hSparaMeas : MeasurableSet Spara := MeasurableSet.univ.prod measurableSet_Ioi
   have hpbarMeas : Measurable pbar := by
     simpa [pbar] using lerayLimit_measurableOn_extension Spara hSparaMeas
       p (fun _ => 0) hpc continuousOn_const
@@ -184,13 +180,11 @@ private theorem regEquicontinuity_pressure_bound_from_inputs
     have hFsliceEq (i j : Fin 3) (x : Vec3) :
         F i j (x, t) =
           regUniformMollifiedVelocity ρ ε hε u (x, t) i * u (x, t) j := by
-      have hz : (x, t) ∈ S := by
-        exact ⟨Set.mem_univ _, ht⟩
+      have hz : (x, t) ∈ S := ⟨Set.mem_univ _, ht⟩
       simp [F, regPressureSpaceTimeTensor, Ubar, Jbar, U, J, hz]
     have hFt (i j : Fin 3) :
-        MemLp (fun x : Vec3 => F i j (x, t)) (ENNReal.ofReal (2 : ℝ)) volume := by
-      apply (memLp_congr_ae (Filter.Eventually.of_forall (hFsliceEq i j))).2
-      exact hF2 i j
+        MemLp (fun x : Vec3 => F i j (x, t)) (ENNReal.ofReal (2 : ℝ)) volume :=
+      (memLp_congr_ae (Filter.Eventually.of_forall (hFsliceEq i j))).2 (hF2 i j)
     have hclass (i j : Fin 3) :
         (hFt i j).toLp (fun x : Vec3 => F i j (x, t)) =
           (hF2 i j).toLp
@@ -266,7 +260,7 @@ theorem regEquicontinuity_modulus_of_regularised_contract
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧

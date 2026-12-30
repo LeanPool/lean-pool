@@ -135,7 +135,7 @@ theorem completed_scale (s : ℂ) (f : CuspForm (Gamma0 N) 2) :
 theorem score_ray {g : ℍ → ℂ} {a} (ha : Score g a) (hx : 0 < x) :
     HasSum (fun n => a n * Real.exp (-(n : ℝ) * x)) (g (ray (2*π) x)) := by
   refine (ha _).congr_fun fun n => ?_
-  rw [Function.Periodic.qParam, ray_val (by positivity) hx, ← Complex.exp_nat_mul,
+  rw [Function.Periodic.qParam, ray_val (by positivity) hx, ← Complex.exp_natCast_mul,
     Complex.ofReal_exp]
   congr 2
   have hp : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
@@ -172,8 +172,8 @@ theorem scale_eq (s) :
   have hx : 2*π / √N = (N : ℝ) ^ (-(1/2:ℝ)) * (2*π) := by
     rw [Real.rpow_neg hn, ← Real.sqrt_eq_rpow, div_eq_mul_inv]
     exact mul_comm ..
-  rw [scale, hx, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (by positivity)
-    (by positivity), ← Complex.cpow_mul_ofReal_nonneg hn]
+  rw [scale, hx, Complex.ofReal_mul, Complex.ofReal_mul_cpow (by positivity),
+    ← Complex.cpow_mul_ofReal_nonneg hn]
   push_cast
   rw [show -(1/2) * -s = s/2 by ring]
 

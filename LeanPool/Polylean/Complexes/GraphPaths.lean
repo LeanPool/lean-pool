@@ -495,7 +495,7 @@ theorem homotopy_reducePathAux [DecidableEq V] [DecidableEq E] {G : Graph V E}
           have : basicht (ih ▸ eyz)  (cons ex h₁ h₂ (cons ey h₃ h₄ eyz))  := by
             let j := @basicht.cancel V E G ex ey x y _ (ih ▸ eyz) h₁ h₂ (Eq.symm c.2)
             apply j
-          have pr : (reducePathAux ex h₁ h₂ (cons ey h₃ h₄ eyz)).1 = (ih ▸ eyz) := by
+          have pr : (reducePathAux ex h₁ h₂ (cons ey h₃ h₄ eyz)).val = (ih ▸ eyz) := by
             simp[reducePathAux, c]
           let k := Quot.sound (Eq.symm pr ▸ this)
           exact (Eq.symm k)
@@ -513,11 +513,11 @@ theorem homotopy_reducePath [DecidableEq V] [DecidableEq E] {G : Graph V E} {x y
           simpa only [reducePath] using (homotopy_rfl (G := G) (single x))
         | cons ex h₁ h₂ exy ih' =>
           let p₃ := reducePath exy
-          let q := p₃.1
+          let q := p₃.val
           let p₄ := reducePathAux ex h₁ h₂ q
-          have : p₄.1 = (reducePath (cons ex h₁ h₂ exy)).1 := by
+          have : p₄.val = (reducePath (cons ex h₁ h₂ exy)).val := by
             simp [reducePath, p₃, q, p₄]
-          have t₁ : homotopy (cons ex h₁ h₂ q) (p₄.1) := by
+          have t₁ : homotopy (cons ex h₁ h₂ q) (p₄.val) := by
             apply homotopy_reducePathAux ex h₁ h₂ q
           have t₂ : homotopy exy q := by apply ih'
           have t₃ : homotopy (cons ex h₁ h₂ exy) (cons ex h₁ h₂ q) := by

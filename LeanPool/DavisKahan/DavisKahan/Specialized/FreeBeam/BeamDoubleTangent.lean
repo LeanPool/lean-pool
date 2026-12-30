@@ -340,19 +340,19 @@ theorem beamComparison_reduces (ε : ℝ) :
   · intro x
     exact beamTrial_le_domain (beamTrial.starProjection_apply_mem (x : BeamL2))
   · intro x
-    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
     rw [Submodule.starProjection_orthogonal_apply]
     exact beamOperator.domain.sub_mem hxd
       (beamTrial_le_domain (beamTrial.starProjection_apply_mem _))
   · intro x hx
-    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
     have heq : (beamComparison ε) x
         = beamTrial.starProjection (beamPerturbation ε (x : BeamL2)) :=
       beamComparison_apply_of_mem_beamTrial ε hx hxd
     rw [heq]
     exact beamTrial.starProjection_apply_mem _
   · intro x hx
-    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+    have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
     have heq : (beamComparison ε) x
         = beamOperator ⟨(x : BeamL2), hxd⟩
           + beamTrialᗮ.starProjection (beamPerturbation ε (x : BeamL2)) :=
@@ -382,7 +382,7 @@ theorem beamComparison_form_le_of_mem_beamTrial (ε : ℝ) (hε : 0 ≤ ε)
     (x : (beamComparison ε).domain) (hx : (x : BeamL2) ∈ beamTrial) :
     (⟪(beamComparison ε) x, (x : BeamL2)⟫_ℂ).re
       ≤ ritzHigh ε * ‖(x : BeamL2)‖ ^ 2 := by
-  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
   have heq : (beamComparison ε) x
       = beamTrial.starProjection (beamPerturbation ε (x : BeamL2)) :=
     beamComparison_apply_of_mem_beamTrial ε hx hxd
@@ -396,7 +396,7 @@ theorem beamComparison_form_ge_of_mem_orthogonal (ε : ℝ) (hε : 0 ≤ ε)
     (x : (beamComparison ε).domain) (hx : (x : BeamL2) ∈ beamTrialᗮ) :
     (1001 / 2 : ℝ) * ‖(x : BeamL2)‖ ^ 2
       ≤ (⟪(beamComparison ε) x, (x : BeamL2)⟫_ℂ).re := by
-  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
   have heq : (beamComparison ε) x
       = beamOperator ⟨(x : BeamL2), hxd⟩
         + beamTrialᗮ.starProjection (beamPerturbation ε (x : BeamL2)) :=
@@ -499,7 +499,7 @@ theorem beamLowReflection_mem_domain (ε : ℝ) {x : BeamL2}
 theorem beamLowReflection_mapsDomain (ε : ℝ) :
     TauCeti.LinearPMap.MapsDomainTo (beamComparison ε)
       (beamComparison ε) (beamLowReflection ε) := fun x =>
-  beamLowReflection_mem_domain ε x.2
+  beamLowReflection_mem_domain ε x.property
 
 /-- The reflection reduces the *perturbed* operator: that is what makes it the paper's
 `Z`. -/
@@ -530,7 +530,7 @@ theorem beamLowReflection_comm (ε : ℝ)
       + beamRitzOffDiagonal ε (beamLowReflection ε (x : BeamL2))
       = beamLowReflection ε ((beamComparison ε) x)
         + beamLowReflection ε (beamRitzOffDiagonal ε (x : BeamL2)) := by
-  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.2
+  have hxd : (x : BeamL2) ∈ beamOperator.domain := x.property
   have hxp : (x : BeamL2) ∈ (beamPerturbed ε).domain := hxd
   have hzd : beamLowReflection ε (x : BeamL2) ∈ beamOperator.domain :=
     beamLowReflection_mem_domain ε hxp
@@ -656,7 +656,7 @@ residual is its off-diagonal defect, whose norm is `ε/√15`; the gap is
 `Â₁ ≥ 500.5 > 500 > α̂₂ ≥ Â₀`. -/
 theorem beamTanTwoTheta_le (ε : ℝ) (hε : 0 < ε) (hε100 : ε < 100) :
     beamTanTwoTheta ε ≤ tangentTwoThetaExactBound ε :=
-  ciSup_le fun x => beamTanTwoThetaAt_le ε hε hε100 x.2
+  ciSup_le fun x => beamTanTwoThetaAt_le ε hε hε100 x.property
 
 /-- **Equation (9.7) as printed.** -/
 theorem beamTanTwoTheta_lt_printed (ε : ℝ) (hε : 0 < ε) (hε100 : ε < 100) :

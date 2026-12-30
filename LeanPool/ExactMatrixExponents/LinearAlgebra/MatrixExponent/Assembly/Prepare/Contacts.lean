@@ -381,7 +381,7 @@ private theorem copy_prod (i : (G).V) :
       if ∀ q, portEnd G q = i → A.equal t q then 1 else 0 := by
   split
   · rename_i h
-    exact prod_eq_one fun q _ => (A.copy_value t _).trans (ite_eq_left (h _ q.2))
+    exact prod_eq_one fun q _ => (A.copy_value t _).trans (ite_eq_left (h _ q.property))
   · rename_i h
     push Not at h
     obtain ⟨q, hq, he⟩ := h

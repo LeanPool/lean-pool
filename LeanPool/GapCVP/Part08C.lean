@@ -1186,7 +1186,7 @@ private def fiveIndependentPhysicalForbiddenFixedTupleSourceClauses
     bound machine original).map fun window =>
       if paddedAcceptancePhaseSymbolAllowed machine symbols = false
       then transitionClause window symbols
-      else atLeastOneClause window.1.1 window.1.2
+      else atLeastOneClause window.val.1 window.val.2
 
 private theorem fiveFamilyIndependentForbiddenFixedTupleBundledStreamWord_valid
     (bound : Polynomial ℕ)
@@ -1214,9 +1214,9 @@ private theorem fiveFamilyIndependentForbiddenFixedTupleBundledStreamWord_valid
       else atLeastOneClause
         (S := completePhaseSymbolCount machine.tm)
         (fiveIndependentForbiddenGridWindow
-          bound machine original rank).1.1
+          bound machine original rank).val.1
         (fiveIndependentForbiddenGridWindow
-          bound machine original rank).1.2)
+          bound machine original rank).val.2)
     (fiveFamilyIndependentForbiddenRankWorker_valid
       bound machine original symbols)
   simpa only [fiveIndependentForbiddenFixedTupleBundledStreamWord,

@@ -358,7 +358,7 @@ open scoped Classical in
 omit [NumberField K] [NumberField L] in
 lemma liesOver_iff [Algebra K L] :
     w.asIdeal.LiesOver v.asIdeal ↔ w.comap (algebraMap K L) = v :=
-  ⟨fun h => IsDedekindDomain.HeightOneSpectrum.ext h.1.symm,
+  ⟨fun h => IsDedekindDomain.HeightOneSpectrum.ext h.over.symm,
    fun h => ⟨congrArg _ h.symm⟩⟩
 
 open scoped Classical in

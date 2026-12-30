@@ -303,7 +303,7 @@ private theorem scaleField_quadrangle_ae (σ : ProbabilityMeasure Sheet)
     have hscale : 0 ≤ c ^ (-(2 : ℝ) / 3) := Real.rpow_nonneg hc.le _
     have h := hs _ _ _ _ (mul_le_mul_of_nonneg_right hx hscale)
       (mul_le_mul_of_nonneg_right hy hscale)
-    simpa only [scaleField, ContinuousMap.smul_apply, ContinuousMap.comp_apply,
+    simpa only [scaleField, smul_apply, ContinuousMap.comp_apply,
       ContinuousMap.coe_mk, smul_eq_mul, mul_add] using
       mul_le_mul_of_nonneg_left h (Real.rpow_nonneg hc.le ((1 : ℝ) / 3))
 
@@ -395,7 +395,7 @@ theorem airySheet_unit_metric_law {Ω : Type*} [MeasurableSpace Ω]
             IsGreatest (sheetSeamMaximizers q.1 q.2 p) (right p) := by
   -- Round the two durations and extract a joint limit in the common environment.
   obtain ⟨a, b, _, _, ha, hb, hθ, hρ⟩ := roundedRowAspect_positiveClocks θ hθ₀ hθ₁
-  have hclock := continuous_subtype_val.continuousAt.tendsto.comp hθ
+  have hclock := continuous_subtypeVal.continuousAt.tendsto.comp hθ
   have hfull : TendstoInDistribution
       (fun n ω => preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω))
       atTop id (fun _ => P.toMeasure) σ.toMeasure := by

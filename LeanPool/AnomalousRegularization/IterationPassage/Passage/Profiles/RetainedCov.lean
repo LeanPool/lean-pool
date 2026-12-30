@@ -123,9 +123,9 @@ theorem discardedLift_at_stage
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (K + N) Cχ (liftLength D G.level))
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (hg : ContDiff ℝ ((K + N : ℕ) : ℕ∞) (g t)) (hgp : IsZ2Periodic (g t))
     {s B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x, ∑ γ ∈ multiIndicesBetween 1 (K + N),
@@ -192,8 +192,8 @@ namespace AVRegularity.IterationPassage.Passage
 
 /-- Weighted norm of a family of realizations from the componentwise bounds. -/
 theorem discMoment_sum {S' : Finset Comp} {k M : ℕ} (π' : CompIn S' → ℝ) (ρ c : ℝ)
-    (W : ∀ v : CompIn S', TorusHk k (ScalarH v.1.root))
-    (Y : ∀ v : CompIn S', TorusHk M (ScalarH v.1.root)) (hπ : ∀ v, 0 < π' v) (hc : 0 ≤ c)
+    (W : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root))
+    (Y : ∀ v : CompIn S', TorusHk M (ScalarH v.val.root)) (hπ : ∀ v, 0 < π' v) (hc : 0 ≤ c)
     (h : ∀ v, factorialNormSq ρ (W v).val ≤ c ^ 2 * factorialNormSq ρ (Y v).val) :
     weightedNorm ρ π' (fun _ => 1) W ≤ c * weightedNorm ρ π' (fun _ => 1) Y := by
   unfold weightedNorm massNormSq
@@ -320,10 +320,10 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hprod : kI.Hprod = kI.G0 + H + 1 := (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -339,7 +339,7 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
     tA tf _ _ hG hm₀' hlt hj₀ hdepth hmG hm2G hlenG (fun _ => 1) (Or.inl rfl)
   have slotLifts := fun slot => Classical.choice (hpk' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
-  have hT' : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root,
+  have hT' : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root,
       ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (a t) → IsZ2Periodic (a t) →
       ContDiff ℝ (K : ℕ∞) (passageLift D G.level N (succSchedR r₀ J H) CcT a t) ∧
         IsZ2Periodic (passageLift D G.level N (succSchedR r₀ J H) CcT a t) := by
@@ -353,7 +353,7 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hc : D.cellScaleSq G.level ≠ 0 :=
     (EntryWeakProofs.weakData_cellScaleSq_pos D hΛD hζD hbandD G.level).ne'
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hS : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (fieldKernel φ₀ (freshK (G.level - 1)) aY t) ∧
       IsZ2Periodic (fieldKernel φ₀ (freshK (G.level - 1)) aY t) :=
     regularKernel_contDiff_periodic hφsmooth hφsupport _ t haY haYp
@@ -393,7 +393,7 @@ theorem retCov_profile_field_eq (D : OCData) (m p : ℕ) (E η₀ : ℝ) {S S' :
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
     {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ)
     (haY : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (aY t)) (hp : IsZ2Periodic (aY t)) :
     compField π (fieldReadout (S := S) m E η₀
         (fieldCov D m p (fieldKernel φ₀ Sr aY) - fieldKernel φ₀ Sr aY) t) =
@@ -431,7 +431,7 @@ theorem retCov_profile_bound (D : OCData) (m p K : ℕ) (s E η₀ : ℝ) {S S' 
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
     {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ)
     (haY : ContDiff ℝ ((K + 2 * p : ℕ) : ℕ∞) (aY t)) (hp : IsZ2Periodic (aY t))
     {ε Cc Cn Ck c₂ : ℝ} (hE : 0 < E) (hr : 0 < Sr.width) (hrE : Sr.width ≤ c₂ * E)
     (hc₂ : 1 ≤ c₂) (hε : 0 ≤ ε) (hεC : ε ≤ Cc) (hCn : 0 ≤ Cn) (hCk : 0 ≤ Ck) (hK : 1 ≤ K)
@@ -694,7 +694,7 @@ theorem passageLiftInput_bound (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1
     ∀ m : ℕ, m₀ ≤ m → m ≤ M → ∀ Sr : KernelSpec, IsFreshKernel D cr σ₀ nk (m - 1) Sr →
     ∀ {S S' : Finset Comp} (π : CompIn S → ℝ) (π' : CompIn S' → ℝ), (∀ v', 0 < π' v') →
     ∀ η₀ : ℝ, ‖readoutCLM m (D.eps (m - 1)) η₀ π π'‖ ≤ Cn →
-    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ),
+    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ),
       ContDiff ℝ ((K + N + 2 * p : ℕ) : ℕ∞) (aY t) → IsZ2Periodic (aY t) → ∀ x : Vec 2,
       ENNReal.ofReal (∑ γ ∈ multiIndicesBetween 1 (K + N), liftLength D m ^ (γ 0 + γ 1) *
         ‖partialDerivative γ (compField π (fieldCov D m p
@@ -908,7 +908,7 @@ theorem passageRetainedCovariance (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
   obtain ⟨hxle, hrle, hcovb⟩ := hsc Λ ((le_max_right _ _).trans hΛ) D hDα hDq hDΛ hDζ M hband
     hterm kI.cr σ₀ hcr0 hcr1 hσ₀pos.le hσδ m hm2 (by omega)
   have hπ' : ∀ v, 0 < (G'.retained m H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hEpos : 0 < D.eps (m - 1) := by
     have hΛ1 : 1 ≤ D.Λ := by omega
     exact Construction.Stream.ocEpsilon_pos hΛ1

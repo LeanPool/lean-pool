@@ -60,7 +60,7 @@ lemma IsPrimitive.forward (ha : IsPrimitive K z a) (p : (awayFrom k K).RelativeC
 /-- Equate primitives whose images agree modulo boundaries and the allowed support. -/
 def primitiveSetoid (K : Set X) (z : ChainGroup k X n) : Setoid {a // IsPrimitive K z a} :=
  Setoid.ker (fun (y : {a // IsPrimitive K z a}) => (LinearMap.range (relativeComplex k K).d).mkQ
-   ((awayFrom k K).quotientMap.f y.1))
+   ((awayFrom k K).quotientMap.f y.val))
 -- ker: sol difference exact.S.A
 
 /-- Primitive torsor defined by `Quotient (primitiveSetoid K z)`. -/
@@ -79,13 +79,14 @@ lemma primitiveClass_eq_iff (h : IsPrimitive K z a) (p : IsPrimitive K z b) :
    AugmentedComplex.Subcomplex.RelativeBoundary, map_sub]
 lemma exists_primitiveClass (x : PrimitiveTorsor K z) : ∃ (a : _)
     (h : IsPrimitive K z a), primitiveClass h = x := Quotient.inductionOn x fun y => ⟨y.val,
-      y.2, rfl⟩
+      y.property, rfl⟩
 /-- Restrict a primitive class along inclusion of supporting closed sets. -/
 def restrictClass (p : K ⊆ L) (z : ChainGroup k X n) : PrimitiveTorsor L z → PrimitiveTorsor K z :=
- Quotient.lift (fun x : {a // IsPrimitive L z a} => primitiveClass (IsPrimitive.trim x.2 p)) fun
+ Quotient.lift (fun x : {a // IsPrimitive L z a} => primitiveClass (IsPrimitive.trim x.property p))
+     fun
    x y h =>
   (primitiveClass_eq_iff ..).2 (RelativeBoundary.mono ((primitiveClass_eq_iff ..).1 (show
-    primitiveClass (K:=L) (a:=x.val) x.2 = primitiveClass (K:=L) (a:=y.val) y.2 from
+    primitiveClass (K:=L) (a:=x.val) x.property = primitiveClass (K:=L) (a:=y.val) y.property from
     Quotient.sound h)) (complementInclusion p))
 lemma restrictClass_primitiveClass (h : IsPrimitive L z a) (p : K ⊆ L) : restrictClass p z
     (primitiveClass h) = primitiveClass (IsPrimitive.trim h p) := rfl
@@ -96,11 +97,12 @@ lemma restrictClass_comp (p : K ⊆ L) (q : L ⊆ M) (w : PrimitiveTorsor M z) :
 /-- Subtract the chosen primitive to obtain a relative homology class. -/
 def differenceClass (h : IsPrimitive K z a) : PrimitiveTorsor K z → (relativeComplex k K).H (n+1) :=
  Quotient.lift (fun x : {b // IsPrimitive K z b} => relativeClass (x.val - a) (IsPrimitive.diff
-   x.2 h)) fun x y p => by
+   x.property h)) fun x y p => by
    apply (relativeClass_eq ..).2
-   have w : (awayFrom k K).RelativeBoundary (x.val - y.val) := (primitiveClass_eq_iff x.2 y.2).1
-     (show primitiveClass (K := K) (z := z) (a := x.val) x.2 = primitiveClass (K := K) (z :=
-     z) (a := y.val) y.2 from Quotient.sound p)
+   have w : (awayFrom k K).RelativeBoundary (x.val - y.val) :=
+       (primitiveClass_eq_iff x.property y.property).1
+     (show primitiveClass (K := K) (z := z) (a := x.val) x.property = primitiveClass (K := K) (z :=
+     z) (a := y.val) y.property from Quotient.sound p)
    exact (show x.val - a-(y.val - a) = x.val - y.val by abel).symm ▸ w
 
 /-- Identify the primitive torsor with relative homology using a chosen origin. -/

@@ -51,12 +51,12 @@ theorem
       squareEnvelope hcount hcubic
   · intro z hzLarge
     have hcoordinate :
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u1 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u2 ∨
-        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.1.u3 := by
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u1 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u2 ∨
+        (p : ℝ) ^ (5 / 6 : ℝ) ≤ rotationOrder z.val.u3 := by
       by_contra hsmall
       push Not at hsmall
-      have hmaxSmall : (maximalCoordinateRotationOrder z.1 : ℝ) <
+      have hmaxSmall : (maximalCoordinateRotationOrder z.val : ℝ) <
           (p : ℝ) ^ (5 / 6 : ℝ) := by
         rw [maximalCoordinateRotationOrder, Nat.cast_max, Nat.cast_max]
         exact max_lt hsmall.1 (max_lt hsmall.2.1 hsmall.2.2)

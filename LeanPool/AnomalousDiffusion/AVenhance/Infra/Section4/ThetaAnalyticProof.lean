@@ -350,25 +350,6 @@ theorem theta_flux_pairing_split_abs_le_of_A3
       2 * thetaPotentialDerivativeCoefficient (m := m) I q *
         Real.sqrt (thetaIntervalWordGradientEnergy θ T w) *
           thetaAnalyticInductionLevel θ κ (w.length - q) / Real.sqrt κ)
-  have hweight' :
-      ((classicalWordCommutatorSplits w).map fun split =>
-        if split.1.length = 1 then
-          2 * thetaPotentialDerivativeCoefficient (m := m) I 2 *
-            thetaAnalyticInductionLevel θ κ (w.length - 1) ^ 2 / κ
-        else
-          2 * thetaPotentialDerivativeCoefficient (m := m) I split.1.length *
-            Real.sqrt (thetaIntervalWordGradientEnergy θ T w) *
-              thetaAnalyticInductionLevel θ κ (w.length - split.1.length) / Real.sqrt κ).sum =
-      ∑ q ∈ Finset.range (w.length + 1),
-        (((if q = 0 then 0 else w.length.choose q : ℕ) : ℝ) *
-          (if q = 1 then
-            2 * thetaPotentialDerivativeCoefficient (m := m) I 2 *
-              thetaAnalyticInductionLevel θ κ (w.length - 1) ^ 2 / κ
-          else
-            2 * thetaPotentialDerivativeCoefficient (m := m) I q *
-              Real.sqrt (thetaIntervalWordGradientEnergy θ T w) *
-                thetaAnalyticInductionLevel θ κ (w.length - q) / Real.sqrt κ)) := by
-    simpa using hweight
   have hqdecomp :
       (∑ q ∈ Finset.range (w.length + 1),
         (((if q = 0 then 0 else w.length.choose q : ℕ) : ℝ) *
@@ -444,7 +425,7 @@ theorem theta_flux_pairing_split_abs_le_of_A3
   calc
     |P.sum| ≤ (P.map fun x => |x|).sum := habs
     _ ≤ _ := htermSum
-    _ = _ := (hsame.trans hweight').trans hqdecomp
+    _ = _ := (hsame.trans (by simpa using hweight)).trans hqdecomp
 
 end AVenhance.Infra.Section4
 

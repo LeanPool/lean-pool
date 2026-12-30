@@ -125,20 +125,17 @@ inequality for `V^{-1-a}` (`PLaplace.WI2_cacc_neg`, small `a > 0`) with a cutoff
 the exponents `p - 1 - a` and `(1 + a)(p - 1)`, and the scaled Young inequality
 `PLaplace.WI2_young_split` with `L = (r m_δ^a)^{(p-1)/p}` give the bound with `m_δ`; let
 `δ → 0`. -/
-theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      Positive.StructureOn Q p ν (κ * ν) b →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q →
-      ∀ (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → (Fin n → ℝ)),
-        Positive.IsSupersolution (euclidBall x (2 * r)) p b v H →
-        (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) →
-        ∀ m : ℝ, essInf (fun y => (v y : EReal))
-            (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) = (m : EReal) →
-        IntegrableOn (fun y => len (H y) ^ (p - 1)) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
-          volume ∧
-        ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤
-          C * r ^ ((n : ℝ) - p + 1) * m ^ (p - 1) := by
+theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) : ∃ C :
+    ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → Positive.StructureOn Q p ν
+    (κ * ν) b → ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q → ∀
+    (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → (Fin n → ℝ)), Positive.IsSupersolution
+    (euclidBall x (2 * r)) p b v H →
+    (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) → ∀ m : ℝ, essInf
+    (fun y => (v y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) = (m : EReal) →
+    IntegrableOn (fun y => len (H y) ^ (p - 1)) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
+    volume ∧ ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤ C * r ^
+    ((n : ℝ) - p + 1) * m ^ (p - 1) := by
   obtain ⟨hp2, hpn⟩ := hp
   have hp1 : 1 < p := by linarith
   have hnp : 0 < (n : ℝ) - p := by linarith
@@ -181,8 +178,7 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
         essInf (fun y => (v y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) := by
       refine le_essInf_of_ae_le 0 ?_
       filter_upwards [ae_restrict_of_ae_restrict_of_subset
-        (PLaplace.euclidBall_mono x (r := r) (s := 2 * r) (by linarith)) hv0]
-        with y hy
+        (PLaplace.euclidBall_mono x (r := r) (s := 2 * r) (by linarith)) hv0] with y hy
       exact_mod_cast hy
     rw [hm] at h
     exact_mod_cast h
@@ -199,16 +195,14 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
       ((PLaplace.isCompact_euclidClosedBall x _).of_isClosed_subset isClosed_closure hcl)
       (hcl.trans fun y (hy : len (y - x) ≤ 4 / 3 * r) => (show len (y - x) < 2 * r by linarith))
   have hHaesm : AEStronglyMeasurable (fun y => len (H y) ^ (p - 1))
-      (volume.restrict (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))) :=
+    (volume.restrict (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))) :=
     ((PLaplace.continuous_len.comp_aestronglyMeasurable
-        hHm.aestronglyMeasurable).aemeasurable.pow_const
-      _).aestronglyMeasurable
+    hHm.aestronglyMeasurable).aemeasurable.pow_const _).aestronglyMeasurable
   -- the bound for a fixed `δ > 0`
-  have hmain : ∀ δ : ℝ, 0 < δ →
-      IntegrableOn (fun y => len (H y) ^ (p - 1)) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
-        volume ∧
-      ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤
-        (Cc * M' ^ p * K₁ + K₂) * r ^ ((n : ℝ) - p + 1) * (m + δ) ^ (p - 1) := by
+  have hmain : ∀ δ : ℝ, 0 < δ → IntegrableOn (fun y => len (H y) ^ (p - 1))
+      (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) volume ∧ ∫ y in
+      (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤ (Cc * M' ^ p * K₁ + K₂)
+      * r ^ ((n : ℝ) - p + 1) * (m + δ) ^ (p - 1) := by
     intro δ hδ
     have hmδ : essInf (fun y => ((v y + δ : ℝ) : EReal))
         (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) = ((m + δ : ℝ) : EReal) := by
@@ -222,10 +216,9 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     have hVpos : ∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))),
         0 < v y + δ := hv0.mono fun y hy => by linarith
     -- the right side of the Caccioppoli inequality
-    have hR : ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)),
-        (v y + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p ≤
-        (M' / r) ^ p * ∫ y in (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)),
-          (v y + δ) ^ (p - 1 - a) := by
+    have hR : ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (p - 1 - a) * len
+        (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p ≤ (M' / r) ^ p * ∫ y in
+        (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (p - 1 - a) := by
       have hg : Integrable (fun y => (M' / r) ^ p * (euclidBall x (17 / 12 * r) :
           Set (Fin n → ℝ)).indicator (fun y => (v y + δ) ^ (p - 1 - a)) y)
           (volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))) :=
@@ -265,10 +258,9 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
       simp only [hη1 y hy, Real.one_rpow, one_mul]
     have hF2 : IntegrableOn (fun y => (v y + δ) ^ ((1 + a) * (p - 1)))
         (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) volume := hI2.mono_set hB43_17
-    have hG : IntegrableOn (fun y => L ^ (p / (p - 1)) * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) +
-        (L ^ p)⁻¹ * (v y + δ) ^ ((1 + a) * (p - 1)))
-        (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) volume :=
-      (hF1.const_mul _).add (hF2.const_mul _)
+    have hG : IntegrableOn (fun y => L ^ (p / (p - 1)) * (len (H y) ^ p * (v y + δ) ^ (-(1 + a)))
+      + (L ^ p)⁻¹ * (v y + δ) ^ ((1 + a) * (p - 1))) (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))
+      volume := (hF1.const_mul _).add (hF2.const_mul _)
     have hYoung : ∀ᵐ y ∂(volume.restrict (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))),
         len (H y) ^ (p - 1) ≤ L ^ (p / (p - 1)) * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) +
           (L ^ p)⁻¹ * (v y + δ) ^ ((1 + a) * (p - 1)) := by
@@ -283,25 +275,22 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
         rw [Real.norm_of_nonneg hl]
         exact hy)
     refine ⟨hHint, ?_⟩
-    have hJ : ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤
-        L ^ (p / (p - 1)) * (∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
-          len (H y) ^ p * (v y + δ) ^ (-(1 + a))) +
-        (L ^ p)⁻¹ * ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
-          (v y + δ) ^ ((1 + a) * (p - 1)) := by
+    have hJ : ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1) ≤ L ^
+        (p / (p - 1)) * (∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ p *
+        (v y + δ) ^ (-(1 + a))) + (L ^ p)⁻¹ * ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
+        (v y + δ) ^ ((1 + a) * (p - 1)) := by
       refine (integral_mono_ae hHint hG hYoung).trans_eq ?_
       rw [integral_add (hF1.const_mul _) (hF2.const_mul _), integral_const_mul, integral_const_mul]
-    have hJ1' : ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
-        len (H y) ^ p * (v y + δ) ^ (-(1 + a)) ≤
-        Cc * ((M' / r) ^ p * (K₁ * r ^ n * (m + δ) ^ (p - 1 - a))) := by
+    have hJ1' : ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ p * (v y + δ) ^
+        (-(1 + a)) ≤ Cc * ((M' / r) ^ p * (K₁ * r ^ n * (m + δ) ^ (p - 1 - a))) := by
       have hnn : 0 ≤ᵐ[volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))]
           fun y => η y ^ p * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) :=
         hVpos.mono fun y hy => mul_nonneg (Real.rpow_nonneg (hη0 y) _)
           (mul_nonneg (Real.rpow_nonneg (Real.sqrt_nonneg _) _) (Real.rpow_pos_of_pos hy _).le)
-      calc ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
-            len (H y) ^ p * (v y + δ) ^ (-(1 + a))
-          = ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
-              η y ^ p * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) :=
-            setIntegral_congr_fun hBm43 fun y hy => by simp only [hη1 y hy, Real.one_rpow, one_mul]
+      calc ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ p * (v y + δ) ^
+              (-(1 + a)) = ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y ^ p *
+              (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) := setIntegral_congr_fun hBm43 fun y hy => by
+            simp only [hη1 y hy, Real.one_rpow, one_mul]
         _ ≤ ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)),
               η y ^ p * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) :=
             setIntegral_mono_set hIc hnn (ae_of_all _ hB43_2)

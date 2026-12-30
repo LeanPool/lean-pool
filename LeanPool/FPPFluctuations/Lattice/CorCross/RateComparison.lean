@@ -68,17 +68,17 @@ theorem corCross_exp_mul_nat (r : ℝ) (n : ℕ) :
 
 private theorem corCross_measure_ray_upper (P : Measure (Config 1)) (μ : PtNorm 1)
     (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a r : ℝ)
-    (hr : ((r / corRadius k z.1 : ℝ) : EReal) ≤ corRate P μ k z a) (n : ℕ) :
-    P (corFreeEvent 0 ((n + 1) • z.1)
-      ((n + 1 : ℝ) * (μ.1 (point z.1) - a * corRadius k z.1))) ≤
+    (hr : ((r / corRadius k z.val : ℝ) : EReal) ≤ corRate P μ k z a) (n : ℕ) :
+    P (corFreeEvent 0 ((n + 1) • z.val)
+      ((n + 1 : ℝ) * (μ.val (point z.val) - a * corRadius k z.val))) ≤
       ENNReal.ofReal (Real.exp ((n + 1 : ℝ) * -r)) := by
-  have hrad : 0 < (corRadius k z.1 : ℝ) := by exact_mod_cast corRadius_pos k z.2
-  have hd : 0 < (n + 1 : ℝ) * corRadius k z.1 := by positivity
+  have hrad : 0 < (corRadius k z.val : ℝ) := by exact_mod_cast corRadius_pos k z.property
+  have hd : 0 < (n + 1 : ℝ) * corRadius k z.val := by positivity
   have hterm := hr.trans (iInf_le (corRateTerm P μ k z a) n)
   rw [corRateTerm_eq_freeCost] at hterm
   have hcost := (EReal.le_div_iff_mul_le (EReal.coe_pos.mpr hd) (EReal.coe_ne_top _)).mp hterm
-  rw [← EReal.coe_mul, show r / (corRadius k z.1 : ℝ) *
-    ((n + 1 : ℝ) * corRadius k z.1) = (n + 1 : ℝ) * r by field_simp] at hcost
+  rw [← EReal.coe_mul, show r / (corRadius k z.val : ℝ) *
+    ((n + 1 : ℝ) * corRadius k z.val) = (n + 1 : ℝ) * r by field_simp] at hcost
   apply ENNReal.log_le_log_iff.mp
   rw [ENNReal.log_ofReal_of_pos (Real.exp_pos _), Real.log_exp,
     show (n + 1 : ℝ) * -r = -((n + 1 : ℝ) * r) by ring, EReal.coe_neg]
@@ -92,13 +92,13 @@ private theorem corCross_eventually_bridge (P : Measure (Config 1)) [IsProbabili
     (v : Vertex 1) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
     ∀ᶠ n : ℕ in atTop,
       ENNReal.ofReal (Real.exp ((n + 1 : ℝ) * -η)) ≤
-        P (corFreeEvent 0 ((n + 1) • v) ((n + 1 : ℝ) * (μ.1 (point v) + ε))) := by
+        P (corFreeEvent 0 ((n + 1) • v) ((n + 1 : ℝ) * (μ.val (point v) + ε))) := by
   by_cases hv : v = 0
   · subst v
     apply Eventually.of_forall
     intro n
     have hset : corFreeEvent 0 ((n + 1) • (0 : Vertex 1))
-        ((n + 1 : ℝ) * (μ.1 (point 0) + ε)) = univ := by
+        ((n + 1 : ℝ) * (μ.val (point 0) + ε)) = univ := by
       ext ω
       simp only [corFreeEvent, nsmul_zero, mem_ofPred_eq, passageTime_self, NNReal.coe_zero,
         point_zero, map_zero, zero_add, mem_univ, iff_true]
@@ -112,8 +112,8 @@ private theorem corCross_eventually_bridge (P : Measure (Config 1)) [IsProbabili
   have hℓ : 0 < ℓ := Nat.cast_pos.mpr (corRadius_pos 0 hv)
   let a := -ε / ℓ
   have ha : a < 0 := div_neg_of_neg_of_pos (neg_neg_of_pos hε) hℓ
-  have ht : μ.1 (point z.1) - a * corRadius 0 z.1 = μ.1 (point v) + ε := by
-    change μ.1 (point v) - (-ε / ℓ) * ℓ = _
+  have ht : μ.val (point z.val) - a * corRadius 0 z.val = μ.val (point v) + ε := by
+    change μ.val (point v) - (-ε / ℓ) * ℓ = _
     rw [div_mul_cancel₀ _ hℓ.ne']
     ring
   filter_upwards [(hzero z a ha).eventually_lt_const
@@ -139,21 +139,21 @@ theorem corCross_measure_free_le {F : Measure ℝ≥0} [IsProbabilityMeasure F]
       Tendsto (corRateTerm P μ 0 z a) atTop (𝓝 0))
     (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (q : Vertex 1) (a t r : ℝ)
     {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η)
-    (hbudget : t + (μ.1 (point (z.1 - q)) + ε) ≤ μ.1 (point z.1) - a * corRadius k z.1)
-    (hr : ((r / corRadius k z.1 : ℝ) : EReal) ≤ corRate P μ k z a) :
+    (hbudget : t + (μ.val (point (z.val - q)) + ε) ≤ μ.val (point z.val) - a * corRadius k z.val)
+    (hr : ((r / corRadius k z.val : ℝ) : EReal) ≤ corRate P μ k z a) :
     P (corFreeEvent 0 q t) ≤ ENNReal.ofReal (Real.exp (-(r - η))) := by
-  obtain ⟨n, hn⟩ := (corCross_eventually_bridge P μ hzero (z.1 - q) hε hη).exists
+  obtain ⟨n, hn⟩ := (corCross_eventually_bridge P μ hzero (z.val - q) hε hη).exists
   let m := n + 1
   let p := P (corFreeEvent 0 q t)
-  let c := μ.1 (point (z.1 - q)) + ε
+  let c := μ.val (point (z.val - q)) + ε
   have hn' : ENNReal.ofReal (Real.exp ((n + 1 : ℝ) * -η)) ≤
-      P (corFreeEvent 0 (m • (z.1 - q)) ((m : ℝ) * c)) := by
+      P (corFreeEvent 0 (m • (z.val - q)) ((m : ℝ) * c)) := by
     simpa only [m, c, Nat.cast_add, Nat.cast_one] using hn
   have h := (mul_le_mul' (corCross_prob_repeat hP q t m) hn').trans
-    (corFreeEvent_measure_mul_le hP (m • q) (m • (z.1 - q)) (m * t) (m * c))
+    (corFreeEvent_measure_mul_le hP (m • q) (m • (z.val - q)) (m * t) (m * c))
   rw [← nsmul_add, add_sub_cancel, ← mul_add] at h
-  have hray : P (corFreeEvent 0 (m • z.1)
-      ((m : ℝ) * (μ.1 (point z.1) - a * corRadius k z.1))) ≤
+  have hray : P (corFreeEvent 0 (m • z.val)
+      ((m : ℝ) * (μ.val (point z.val) - a * corRadius k z.val))) ≤
         ENNReal.ofReal (Real.exp ((n + 1 : ℝ) * -r)) := by
     simpa only [m, Nat.cast_add, Nat.cast_one] using
       corCross_measure_ray_upper P μ k z a r hr n

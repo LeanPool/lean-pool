@@ -79,7 +79,7 @@ theorem polyPairing_comm (r : ℕ) (P Q : degreeLT ℂ r) : polyPairing r P Q = 
 theorem polyPairing_separatingLeft (r : ℕ) : (polyPairing r).SeparatingLeft := by
   intro P hP
   have hmem : (P : ℂ[X]).map (starRingEnd ℂ) ∈ degreeLT ℂ r :=
-    mem_degreeLT.2 (degree_map_le.trans_lt (mem_degreeLT.1 P.2))
+    mem_degreeLT.2 (degree_map_le.trans_lt (mem_degreeLT.1 P.property))
   have h := hP ⟨_, hmem⟩
   rw [polyPairing_apply] at h
   simp only [polyFun_map_conj, Complex.mul_conj] at h
@@ -146,7 +146,7 @@ noncomputable def locProj (r j : ℕ) (g : ℝ → ℂ) (m : ℕ) : ℂ[X] :=
 /-- The local projection has degree `< r`. -/
 theorem locProj_mem (r j : ℕ) (g : ℝ → ℂ) (m : ℕ) : locProj r j g m ∈ degreeLT ℂ r :=
   Submodule.sum_mem _ fun i _ =>
-    Submodule.smul_mem _ _ (comp_affine_mem_degreeLT (dualPoly r i).2 _ _)
+    Submodule.smul_mem _ _ (comp_affine_mem_degreeLT (dualPoly r i).property _ _)
 
 /-- The values of the local projection, `Π g(x) = ∑_i c_i d_i(2^j x - m)`. -/
 theorem polyFun_locProj (r j : ℕ) (g : ℝ → ℂ) (m : ℕ) (x : ℝ) :

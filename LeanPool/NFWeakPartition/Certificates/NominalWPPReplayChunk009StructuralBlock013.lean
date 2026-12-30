@@ -26,10 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_oddfinex`. -/
+/-- Stage 1 of the certificate `gOddfinex`, deriving `fresh_x_ne_n` through `fresh_b_ne_y`. -/
 @[expose]
-noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
-  by
+noncomputable def gOddfinexStage1 {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := (∅ : Finset Var)
   let x : Var := freshVar proofSupport 0
   let n : Var := freshVar proofSupport 1
@@ -42,22 +43,18 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
-  have fresh_n_ne_x : n ≠ x := Ne.symm fresh_x_ne_n
   have fresh_x_ne_a : x ≠ a :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 0) (j := 2) (by decide)
-  have fresh_a_ne_x : a ≠ x := Ne.symm fresh_x_ne_a
   have fresh_x_ne_t : x ≠ t :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 0) (j := 3) (by decide)
-  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
   have fresh_x_ne_b : x ≠ b :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 0) (j := 4) (by decide)
-  have fresh_b_ne_x : b ≠ x := Ne.symm fresh_x_ne_b
   have fresh_x_ne_c : x ≠ c :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 5
@@ -66,42 +63,34 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 0) (j := 6) (by decide)
-  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
   have fresh_n_ne_a : n ≠ a :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 2
     exact freshVar_injective proofSupport (i := 1) (j := 2) (by decide)
-  have fresh_a_ne_n : a ≠ n := Ne.symm fresh_n_ne_a
   have fresh_n_ne_t : n ≠ t :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 1) (j := 3) (by decide)
-  have fresh_t_ne_n : t ≠ n := Ne.symm fresh_n_ne_t
   have fresh_n_ne_b : n ≠ b :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 1) (j := 4) (by decide)
-  have fresh_b_ne_n : b ≠ n := Ne.symm fresh_n_ne_b
   have fresh_n_ne_c : n ≠ c :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 1) (j := 5) (by decide)
-  have fresh_c_ne_n : c ≠ n := Ne.symm fresh_n_ne_c
   have fresh_n_ne_y : n ≠ y :=
     by
     change freshVar proofSupport 1 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 1) (j := 6) (by decide)
-  have fresh_y_ne_n : y ≠ n := Ne.symm fresh_n_ne_y
   have fresh_a_ne_t : a ≠ t :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 3
     exact freshVar_injective proofSupport (i := 2) (j := 3) (by decide)
-  have fresh_t_ne_a : t ≠ a := Ne.symm fresh_a_ne_t
   have fresh_a_ne_b : a ≠ b :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 2) (j := 4) (by decide)
-  have fresh_b_ne_a : b ≠ a := Ne.symm fresh_a_ne_b
   have fresh_a_ne_c : a ≠ c :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 5
@@ -110,32 +99,41 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     by
     change freshVar proofSupport 2 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 2) (j := 6) (by decide)
-  have fresh_y_ne_a : y ≠ a := Ne.symm fresh_a_ne_y
   have fresh_t_ne_b : t ≠ b :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 4
     exact freshVar_injective proofSupport (i := 3) (j := 4) (by decide)
-  have fresh_b_ne_t : b ≠ t := Ne.symm fresh_t_ne_b
   have fresh_t_ne_c : t ≠ c :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 3) (j := 5) (by decide)
-  have fresh_c_ne_t : c ≠ t := Ne.symm fresh_t_ne_c
   have fresh_t_ne_y : t ≠ y :=
     by
     change freshVar proofSupport 3 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 3) (j := 6) (by decide)
-  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
   have fresh_b_ne_c : b ≠ c :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 5
     exact freshVar_injective proofSupport (i := 4) (j := 5) (by decide)
-  have fresh_c_ne_b : c ≠ b := Ne.symm fresh_b_ne_c
   have fresh_b_ne_y : b ≠ y :=
     by
     change freshVar proofSupport 4 ≠ freshVar proofSupport 6
     exact freshVar_injective proofSupport (i := 4) (j := 6) (by decide)
-  have fresh_y_ne_b : y ≠ b := Ne.symm fresh_b_ne_y
+  exact continuation fresh_x_ne_n fresh_x_ne_a fresh_x_ne_t fresh_x_ne_b fresh_x_ne_c fresh_x_ne_y
+      fresh_n_ne_a fresh_n_ne_t fresh_n_ne_b fresh_n_ne_c fresh_n_ne_y fresh_a_ne_t fresh_a_ne_b
+      fresh_a_ne_c fresh_a_ne_y fresh_t_ne_b fresh_t_ne_c fresh_t_ne_y fresh_b_ne_c fresh_b_ne_y
+
+/-- Stage 2 of the certificate `gOddfinex`, deriving `fresh_n_ne_x` through
+`freshnessCertificate0019`. -/
+@[expose]
+noncomputable def gOddfinexStage2 (x n a t b c y : Var) (fresh_x_ne_n : x ≠ n)
+    (fresh_x_ne_a : x ≠ a) (fresh_x_ne_t : x ≠ t) (fresh_x_ne_b : x ≠ b) (fresh_x_ne_y : x ≠ y)
+    (fresh_n_ne_a : n ≠ a) (fresh_n_ne_t : n ≠ t) (fresh_n_ne_b : n ≠ b) (fresh_n_ne_c : n ≠ c)
+    (fresh_n_ne_y : n ≠ y) (fresh_a_ne_t : a ≠ t) (fresh_a_ne_b : a ≠ b) (fresh_a_ne_y : a ≠ y)
+    (fresh_t_ne_b : t ≠ b) (fresh_t_ne_c : t ≠ c) (fresh_t_ne_y : t ≠ y) (fresh_b_ne_c : b ≠ c)
+    (fresh_b_ne_y : b ≠ y) {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _
+    → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let syntaxClass0000 : Class :=
     (synCin (synCins2k (synCins2k (synCssetk)))
       (synCxpk (synCvv) (synCins2k (synCssetk))))
@@ -186,193 +184,24 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (synCimak syntaxClass0029 (synCpw1 (synCpw1 (synC1c))))
   let syntaxClass0031 : Class := (synCcompl syntaxClass0030)
   let syntaxClass0032 : Class := (synCimak syntaxClass0031 (synCnnc))
-  let syntaxFormula0033 : Wff :=
-    (.classMem (synCopk (.cv t) (synCopk (.cv n) (.cv x))) syntaxClass0029)
-  let syntaxFormula0034 : Wff :=
-    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0033)
-  let syntaxFormula0035 : Wff :=
-    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv a))))) syntaxFormula0033)
-  let syntaxFormula0036 : Wff := (synWex a syntaxFormula0035)
-  let syntaxFormula0037 : Wff :=
-    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0033)
-  let syntaxFormula0038 : Wff := (synWex t syntaxFormula0035)
-  let syntaxFormula0039 : Wff := (synWex a syntaxFormula0038)
-  let syntaxFormula0040 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
-      syntaxClass0029)
-  let syntaxFormula0041 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
-      (synCins2k (synCssetk)))
-  let syntaxFormula0042 : Wff :=
-    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0026)
-  let syntaxFormula0043 : Wff :=
-    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0042)
-  let syntaxFormula0044 : Wff :=
-    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0042)
-  let syntaxFormula0045 : Wff :=
-    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv x))))))
-      syntaxFormula0042)
-  let syntaxFormula0046 : Wff := (synWex x syntaxFormula0045)
-  let syntaxFormula0047 : Wff := (synWex t syntaxFormula0045)
-  let syntaxFormula0048 : Wff := (synWex x syntaxFormula0047)
-  let syntaxClass0049 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
-      (synCopk (synCsn (.cv a)) (.cv n)))
-  let syntaxFormula0050 : Wff := (.classMem syntaxClass0049 syntaxClass0026)
-  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
-  let syntaxFormula0052 : Wff := (.classMem syntaxClass0051 syntaxClass0025)
-  let syntaxFormula0053 : Wff :=
-    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0052)
-  let syntaxFormula0054 : Wff :=
-    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
-      syntaxFormula0052)
-  let syntaxFormula0055 : Wff :=
-    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
-      syntaxFormula0052)
-  let syntaxFormula0056 : Wff := (synWex b syntaxFormula0055)
-  let syntaxFormula0057 : Wff := (synWex t syntaxFormula0054)
-  let syntaxFormula0058 : Wff := (synWex t syntaxFormula0055)
-  let syntaxFormula0059 : Wff := (synWex b syntaxFormula0058)
-  let syntaxClass0060 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
-  let syntaxFormula0061 : Wff := (.classMem syntaxClass0060 syntaxClass0025)
-  let syntaxFormula0062 : Wff :=
-    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n))) syntaxClass0015)
-  let syntaxFormula0063 : Wff :=
-    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0062)
-  let syntaxFormula0064 : Wff :=
-    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv c))))) syntaxFormula0062)
-  let syntaxFormula0065 : Wff := (synWex c syntaxFormula0064)
-  let syntaxFormula0066 : Wff :=
-    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0062)
-  let syntaxFormula0067 : Wff := (synWex t syntaxFormula0064)
-  let syntaxFormula0068 : Wff := (synWex c syntaxFormula0067)
-  let syntaxClass0069 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
-  let syntaxFormula0070 : Wff := (.classMem syntaxClass0069 syntaxClass0015)
-  let syntaxClass0071 : Class := (synCopk (.cv t) syntaxClass0069)
-  let syntaxFormula0072 : Wff := (.classMem syntaxClass0071 syntaxClass0014)
-  let syntaxFormula0073 : Wff :=
-    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0072)
-  let syntaxFormula0074 : Wff :=
-    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
-      syntaxFormula0072)
-  let syntaxFormula0075 : Wff :=
-    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))))
-      syntaxFormula0072)
-  let syntaxFormula0076 : Wff := (synWex a syntaxFormula0075)
-  let syntaxFormula0077 : Wff := (synWex t syntaxFormula0074)
-  let syntaxFormula0078 : Wff := (synWex t syntaxFormula0075)
-  let syntaxFormula0079 : Wff := (synWex a syntaxFormula0078)
-  let syntaxClass0080 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
-  let syntaxFormula0081 : Wff := (.classMem syntaxClass0080 syntaxClass0014)
-  let syntaxFormula0082 : Wff :=
-    (.classMem syntaxClass0080 (synCins2k (synCins2k (synCssetk))))
-  let syntaxFormula0083 : Wff :=
-    (.classMem syntaxClass0080 (synCxpk (synCvv) (synCins2k (synCssetk))))
-  let syntaxFormula0084 : Wff := (.classMem syntaxClass0080 syntaxClass0000)
-  let syntaxFormula0085 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (.cv a))) (synCsn (synCsn (.cv c))))
-      syntaxClass0004)
-  let syntaxFormula0086 : Wff := (.classMem syntaxClass0080 syntaxClass0006)
-  let syntaxFormula0087 : Wff := (.classMem (.cv t) syntaxClass0010)
-  let syntaxClass0088 : Class :=
-    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x)))))))))
-  let syntaxFormula0089 : Wff := (.classEq (.cv t) syntaxClass0088)
-  let syntaxClass0090 : Class := (synCopk (.cv t) syntaxClass0080)
-  let syntaxFormula0091 : Wff := (.classMem syntaxClass0090 syntaxClass0009)
-  let syntaxFormula0092 : Wff := (synWa syntaxFormula0087 syntaxFormula0091)
-  let syntaxFormula0093 : Wff := (synWa syntaxFormula0089 syntaxFormula0091)
-  let syntaxFormula0094 : Wff := (synWex x syntaxFormula0093)
-  let syntaxFormula0095 : Wff := (synWrex t syntaxClass0010 syntaxFormula0091)
-  let syntaxFormula0096 : Wff := (synWex t syntaxFormula0093)
-  let syntaxFormula0097 : Wff := (synWex x syntaxFormula0096)
-  let syntaxClass0098 : Class := (synCopk syntaxClass0088 syntaxClass0080)
-  let syntaxFormula0099 : Wff := (.classMem syntaxClass0098 syntaxClass0009)
-  let syntaxFormula0100 : Wff :=
-    (.classMem syntaxClass0098 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
-  let syntaxFormula0101 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x))))))
-        (synCsn (synCsn (synCsn (synCsn (.cv a))))))
-      (synCsik (synCsik (synCsik (synCsik (synCssetk))))))
-  let syntaxFormula0102 : Wff := (.classMem syntaxClass0098 syntaxClass0007)
-  let syntaxFormula0103 : Wff :=
-    (.classMem syntaxClass0098
-      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
-  let syntaxFormula0104 : Wff := (.classMem syntaxClass0098 syntaxClass0008)
-  let syntaxFormula0105 : Wff := (synWb syntaxFormula0100 syntaxFormula0104)
-  let syntaxFormula0106 : Wff := (.classMem syntaxClass0080 syntaxClass0011)
-  let syntaxFormula0107 : Wff := (.classMem syntaxClass0080 syntaxClass0012)
-  let syntaxFormula0108 : Wff := (.classMem syntaxClass0080 syntaxClass0013)
-  let syntaxFormula0109 : Wff :=
-    (synWa (.classEq (synCin (.cv a) (.cv c)) (synC0))
-      (.classEq (.cv b) (synCun (.cv a) (.cv c))))
-  let syntaxFormula0110 : Wff :=
-    (.classMem (synCopk (synCsn (.cv b)) (.cv n)) syntaxClass0016)
-  let syntaxFormula0111 : Wff := (.classMem syntaxClass0060 syntaxClass0018)
-  let syntaxFormula0112 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
-        (synCsn (synCsn (synCsn (.cv b)))))
-      (synCsik (synCsik (synCsik (synCcompl (synCssetk))))))
-  let syntaxFormula0113 : Wff := (.classMem syntaxClass0060 syntaxClass0019)
-  let syntaxFormula0114 : Wff := (.classMem syntaxClass0060 syntaxClass0020)
-  let syntaxFormula0115 : Wff :=
-    (synWa (.classMem (.cv b) (synCplc (.cv n) (.cv n)))
-      (.classMem (.cv x) (synCcompl (.cv b))))
-  let syntaxClass0116 : Class :=
-    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))))
-  let syntaxFormula0117 : Wff := (.classEq (.cv t) syntaxClass0116)
-  let syntaxClass0118 : Class := (synCopk (.cv t) syntaxClass0060)
-  let syntaxFormula0119 : Wff := (.classMem syntaxClass0118 syntaxClass0022)
-  let syntaxFormula0120 : Wff := (synWa syntaxFormula0087 syntaxFormula0119)
-  let syntaxFormula0121 : Wff := (synWa syntaxFormula0117 syntaxFormula0119)
-  let syntaxFormula0122 : Wff := (synWex y syntaxFormula0121)
-  let syntaxFormula0123 : Wff := (synWrex t syntaxClass0010 syntaxFormula0119)
-  let syntaxFormula0124 : Wff := (synWex t syntaxFormula0121)
-  let syntaxFormula0125 : Wff := (synWex y syntaxFormula0124)
-  let syntaxClass0126 : Class := (synCopk syntaxClass0116 syntaxClass0060)
-  let syntaxFormula0127 : Wff := (.classMem syntaxClass0126 syntaxClass0022)
-  let syntaxFormula0128 : Wff :=
-    (.classMem syntaxClass0126 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
-  let syntaxClass0129 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
-      syntaxClass0049)
-  let syntaxFormula0130 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y))))))
-        (synCsn (synCsn (synCsn (synCsn (.cv b))))))
-      (synCsik (synCsik (synCsik (synCsik (synCssetk))))))
-  let syntaxFormula0131 : Wff := (.classMem syntaxClass0126 syntaxClass0007)
-  let syntaxFormula0132 : Wff :=
-    (.classEq (synCsn (synCsn (synCsn (synCsn (.cv y)))))
-      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
-  let syntaxClass0133 : Class :=
-    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv y)))))
-      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
-  let syntaxFormula0134 : Wff := (.classMem syntaxClass0133 (synCidk))
-  let syntaxFormula0135 : Wff :=
-    (.classMem syntaxClass0126 (synCins2k (synCins3k (synCidk))))
-  let syntaxFormula0136 : Wff := (.classMem syntaxClass0126 syntaxClass0021)
-  let syntaxFormula0137 : Wff := (synWb syntaxFormula0128 syntaxFormula0136)
-  let syntaxFormula0138 : Wff := (.classMem syntaxClass0060 syntaxClass0023)
-  let syntaxFormula0139 : Wff := (.classMem syntaxClass0060 syntaxClass0024)
-  let syntaxFormula0140 : Wff :=
-    (synWa syntaxFormula0115 (.classEq (.cv a) (synCun (.cv b) (synCsn (.cv x)))))
-  let syntaxFormula0141 : Wff := (synWex b syntaxFormula0140)
-  let syntaxFormula0142 : Wff :=
-    (.classMem (synCopk (synCsn (.cv a)) (.cv n)) syntaxClass0027)
-  let syntaxFormula0143 : Wff := (synWex x syntaxFormula0141)
-  let syntaxFormula0144 : Wff :=
-    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
-      syntaxClass0028)
-  let syntaxFormula0145 : Wff := (synWb syntaxFormula0041 syntaxFormula0144)
-  let syntaxFormula0146 : Wff := (.classMem (synCopk (.cv n) (.cv x)) syntaxClass0030)
-  let syntaxFormula0147 : Wff := (.classMem (synCopk (.cv n) (.cv x)) syntaxClass0031)
-  let syntaxFormula0148 : Wff := (.classMem (.cv x) syntaxClass0032)
-  let syntaxFormula0149 : Wff :=
-    (synWrex n (synCnnc) (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))))
-  let syntaxClass0150 : Class := (synCdif syntaxClass0032 (synCsn (synC0)))
-  let syntaxFormula0151 : Wff := (synWa syntaxFormula0149 (synWne (.cv x) (synC0)))
+  have fresh_n_ne_x : n ≠ x := Ne.symm fresh_x_ne_n
+  have fresh_a_ne_x : a ≠ x := Ne.symm fresh_x_ne_a
+  have fresh_t_ne_x : t ≠ x := Ne.symm fresh_x_ne_t
+  have fresh_b_ne_x : b ≠ x := Ne.symm fresh_x_ne_b
+  have fresh_y_ne_x : y ≠ x := Ne.symm fresh_x_ne_y
+  have fresh_a_ne_n : a ≠ n := Ne.symm fresh_n_ne_a
+  have fresh_t_ne_n : t ≠ n := Ne.symm fresh_n_ne_t
+  have fresh_b_ne_n : b ≠ n := Ne.symm fresh_n_ne_b
+  have fresh_c_ne_n : c ≠ n := Ne.symm fresh_n_ne_c
+  have fresh_y_ne_n : y ≠ n := Ne.symm fresh_n_ne_y
+  have fresh_t_ne_a : t ≠ a := Ne.symm fresh_a_ne_t
+  have fresh_b_ne_a : b ≠ a := Ne.symm fresh_a_ne_b
+  have fresh_y_ne_a : y ≠ a := Ne.symm fresh_a_ne_y
+  have fresh_b_ne_t : b ≠ t := Ne.symm fresh_t_ne_b
+  have fresh_c_ne_t : c ≠ t := Ne.symm fresh_t_ne_c
+  have fresh_y_ne_t : y ≠ t := Ne.symm fresh_t_ne_y
+  have fresh_c_ne_b : c ≠ b := Ne.symm fresh_b_ne_c
+  have fresh_y_ne_b : y ≠ b := Ne.symm fresh_b_ne_y
   have p0000 :=
     NFChoice.DirectNominalPrf.NominalAlphaWrappersRepaired.nominalDfOddfin x n
       (show n ≠ x from fresh_n_ne_x)
@@ -472,18 +301,51 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0018)
+  exact continuation fresh_n_ne_x fresh_a_ne_x fresh_t_ne_x fresh_b_ne_x fresh_y_ne_x fresh_a_ne_n
+      fresh_t_ne_n fresh_b_ne_n fresh_c_ne_n fresh_y_ne_n fresh_t_ne_a fresh_b_ne_a fresh_y_ne_a
+      fresh_b_ne_t fresh_c_ne_t fresh_y_ne_t fresh_c_ne_b fresh_y_ne_b p0000 p0001 p0002
+      freshnessCertificate0000 freshnessCertificate0001 freshnessCertificate0007
+      freshnessCertificate0013 freshnessCertificate0019
+
+/-- Stage 3 of the certificate `gOddfinex`, deriving `freshnessCertificate0020` through
+`freshnessCertificate0049`. -/
+@[expose]
+noncomputable def gOddfinexStage3 (n : Var) (freshnessCertificate0000 : n ∉ ((synCssetk)).fv)
+    (freshnessCertificate0007 : _)
+    (freshnessCertificate0013 : n ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0019 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
   have freshnessCertificate0020 : n ∉ (syntaxClass0006).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0019)
-  -- Release these certificates after their last replay use.
-  clear fresh_x_ne_y fresh_n_ne_a fresh_n_ne_t fresh_n_ne_b fresh_n_ne_c fresh_n_ne_y fresh_a_ne_y
-    fresh_b_ne_c fresh_b_ne_y freshnessCertificate0002 freshnessCertificate0003
-    freshnessCertificate0004 freshnessCertificate0005 freshnessCertificate0006
-    freshnessCertificate0008 freshnessCertificate0009 freshnessCertificate0010
-    freshnessCertificate0011 freshnessCertificate0012 freshnessCertificate0014
-    freshnessCertificate0015 freshnessCertificate0016 freshnessCertificate0017
-    freshnessCertificate0018 freshnessCertificate0019
   have freshnessCertificate0021 : n ∉ ((synCsik (synCssetk))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
@@ -626,15 +488,62 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0048)
-  clear freshnessCertificate0007 freshnessCertificate0020 freshnessCertificate0021
-    freshnessCertificate0022 freshnessCertificate0023 freshnessCertificate0025
-    freshnessCertificate0026 freshnessCertificate0027 freshnessCertificate0028
-    freshnessCertificate0030 freshnessCertificate0031 freshnessCertificate0032
-    freshnessCertificate0033 freshnessCertificate0034 freshnessCertificate0035
-    freshnessCertificate0038 freshnessCertificate0039 freshnessCertificate0041
-    freshnessCertificate0042 freshnessCertificate0043 freshnessCertificate0044
-    freshnessCertificate0045 freshnessCertificate0046 freshnessCertificate0047
-    freshnessCertificate0048
+  exact continuation freshnessCertificate0024 freshnessCertificate0029 freshnessCertificate0036
+      freshnessCertificate0037 freshnessCertificate0040 freshnessCertificate0049
+
+/-- Stage 4 of the certificate `gOddfinex`, deriving `freshnessCertificate0050` through
+`freshnessCertificate0076`. -/
+@[expose]
+noncomputable def gOddfinexStage4 (n : Var) (freshnessCertificate0000 : n ∉ ((synCssetk)).fv)
+    (freshnessCertificate0013 : n ∉ ((synCpw1 (synCpw1 (synC1c)))).fv) (freshnessCertificate0024 : n
+    ∉ ((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) (freshnessCertificate0029 : _)
+    (freshnessCertificate0036 : n ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv)
+    (freshnessCertificate0037 : n ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0040 : _) (freshnessCertificate0049 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
   have freshnessCertificate0050 :
     n ∉ ((syntaxClass0015).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
     (by
@@ -736,15 +645,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
       exact freshnessCertificate0070)
-  clear freshnessCertificate0000 freshnessCertificate0024 freshnessCertificate0029
-    freshnessCertificate0040 freshnessCertificate0049 freshnessCertificate0050
-    freshnessCertificate0051 freshnessCertificate0052 freshnessCertificate0053
-    freshnessCertificate0054 freshnessCertificate0055 freshnessCertificate0056
-    freshnessCertificate0057 freshnessCertificate0058 freshnessCertificate0059
-    freshnessCertificate0060 freshnessCertificate0062 freshnessCertificate0063
-    freshnessCertificate0064 freshnessCertificate0065 freshnessCertificate0066
-    freshnessCertificate0067 freshnessCertificate0068 freshnessCertificate0069
-    freshnessCertificate0070
   have freshnessCertificate0072 : n ∉ ((syntaxClass0020).fv) ∪ ((syntaxClass0024).fv) :=
     (by
       with_reducible
@@ -772,6 +672,66 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0075 freshnessCertificate0036))
+  exact continuation freshnessCertificate0076
+
+/-- Stage 5 of the certificate `gOddfinex`, deriving `freshnessCertificate0077` through
+`freshnessCertificate0100`. -/
+@[expose]
+noncomputable def gOddfinexStage5 (x n t : Var) (fresh_n_ne_x : n ≠ x) (p0002 : _)
+    (freshnessCertificate0001 : n ∉ ((synCins2k (synCssetk))).fv)
+    (freshnessCertificate0013 : n ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0076 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxClass0030 : Class :=
+    (synCimak syntaxClass0029 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0031 : Class := (synCcompl syntaxClass0030)
   have freshnessCertificate0077 : n ∉ (syntaxClass0027).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -855,14 +815,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0088 freshnessCertificate0091))
-  clear fresh_n_ne_x freshnessCertificate0001 freshnessCertificate0013 freshnessCertificate0036
-    freshnessCertificate0037 freshnessCertificate0061 freshnessCertificate0071
-    freshnessCertificate0072 freshnessCertificate0073 freshnessCertificate0074
-    freshnessCertificate0075 freshnessCertificate0076 freshnessCertificate0077
-    freshnessCertificate0078 freshnessCertificate0079 freshnessCertificate0080
-    freshnessCertificate0081 freshnessCertificate0082 freshnessCertificate0083
-    freshnessCertificate0084 freshnessCertificate0085 freshnessCertificate0088
-    freshnessCertificate0089 freshnessCertificate0090 freshnessCertificate0091
   have freshnessCertificate0093 : t ∉ (syntaxClass0000).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
@@ -902,6 +854,41 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0096 freshnessCertificate0099))
+  exact continuation p0003 p0004 freshnessCertificate0086 freshnessCertificate0087
+      freshnessCertificate0093 freshnessCertificate0099 freshnessCertificate0100
+
+/-- Stage 6 of the certificate `gOddfinex`, deriving `freshnessCertificate0101` through
+`freshnessCertificate0132`. -/
+@[expose]
+noncomputable def gOddfinexStage6 (t : Var) (freshnessCertificate0086 : t ∉ ((synCssetk)).fv)
+    (freshnessCertificate0093 : _)
+    (freshnessCertificate0099 : t ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0100 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
   have freshnessCertificate0101 : t ∉ (syntaxClass0001).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -1021,15 +1008,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0124)
-  clear freshnessCertificate0092 freshnessCertificate0094 freshnessCertificate0095
-    freshnessCertificate0096 freshnessCertificate0097 freshnessCertificate0098
-    freshnessCertificate0100 freshnessCertificate0101 freshnessCertificate0102
-    freshnessCertificate0103 freshnessCertificate0104 freshnessCertificate0105
-    freshnessCertificate0107 freshnessCertificate0108 freshnessCertificate0109
-    freshnessCertificate0111 freshnessCertificate0112 freshnessCertificate0113
-    freshnessCertificate0114 freshnessCertificate0116 freshnessCertificate0117
-    freshnessCertificate0118 freshnessCertificate0119 freshnessCertificate0120
-    freshnessCertificate0124
   have freshnessCertificate0126 : t ∉ (syntaxClass0010).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
@@ -1061,6 +1039,60 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0093 freshnessCertificate0131))
+  exact continuation freshnessCertificate0110 freshnessCertificate0115 freshnessCertificate0121
+      freshnessCertificate0122 freshnessCertificate0123 freshnessCertificate0126
+      freshnessCertificate0132
+
+/-- Stage 7 of the certificate `gOddfinex`, deriving `freshnessCertificate0133` through
+`freshnessCertificate0159`. -/
+@[expose]
+noncomputable def gOddfinexStage7 (t : Var) (freshnessCertificate0086 : t ∉ ((synCssetk)).fv)
+    (freshnessCertificate0099 : t ∉ ((synCpw1 (synCpw1 (synC1c)))).fv) (freshnessCertificate0110 : t
+    ∉ ((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) (freshnessCertificate0115 : _)
+    (freshnessCertificate0123 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0126 : _) (freshnessCertificate0132 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
   have freshnessCertificate0133 : t ∉ (syntaxClass0014).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
@@ -1149,15 +1181,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0115 freshnessCertificate0150))
-  clear freshnessCertificate0086 freshnessCertificate0093 freshnessCertificate0106
-    freshnessCertificate0115 freshnessCertificate0125 freshnessCertificate0127
-    freshnessCertificate0128 freshnessCertificate0129 freshnessCertificate0130
-    freshnessCertificate0131 freshnessCertificate0132 freshnessCertificate0134
-    freshnessCertificate0136 freshnessCertificate0137 freshnessCertificate0138
-    freshnessCertificate0139 freshnessCertificate0140 freshnessCertificate0141
-    freshnessCertificate0142 freshnessCertificate0143 freshnessCertificate0144
-    freshnessCertificate0145 freshnessCertificate0146 freshnessCertificate0148
-    freshnessCertificate0149 freshnessCertificate0150
   have freshnessCertificate0152 : t ∉ (syntaxClass0021).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cun];
@@ -1196,6 +1219,69 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0158)
+  exact continuation freshnessCertificate0133 freshnessCertificate0135 freshnessCertificate0154
+      freshnessCertificate0159
+
+/-- Stage 8 of the certificate `gOddfinex`, deriving `freshnessCertificate0160` through
+`freshnessCertificate0179`. -/
+@[expose]
+noncomputable def gOddfinexStage8 (x n a t : Var) (fresh_a_ne_x : a ≠ x) (fresh_t_ne_x : t ≠ x)
+    (fresh_a_ne_n : a ≠ n) (fresh_t_ne_n : t ≠ n) (fresh_a_ne_t : a ≠ t) (p0004 : _)
+    (freshnessCertificate0087 : t ∉ ((synCins2k (synCssetk))).fv)
+    (freshnessCertificate0099 : t ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0122 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv)
+    (freshnessCertificate0123 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0159 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxFormula0033 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (.cv n) (.cv x))) syntaxClass0029)
   have freshnessCertificate0160 :
     t ∉
       ((syntaxClass0025).fv) ∪
@@ -1310,13 +1396,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0176)
-  clear fresh_a_ne_x fresh_t_ne_x fresh_a_ne_n fresh_t_ne_n fresh_a_ne_t freshnessCertificate0087
-    freshnessCertificate0110 freshnessCertificate0147 freshnessCertificate0151
-    freshnessCertificate0152 freshnessCertificate0153 freshnessCertificate0155
-    freshnessCertificate0156 freshnessCertificate0157 freshnessCertificate0158
-    freshnessCertificate0160 freshnessCertificate0162 freshnessCertificate0163
-    freshnessCertificate0164 freshnessCertificate0165 freshnessCertificate0169 p0006
-    freshnessCertificate0174 freshnessCertificate0175 freshnessCertificate0176
   have freshnessCertificate0178 : a ∉ ((synCssetk)).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
@@ -1325,6 +1404,34 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
       exact freshnessCertificate0178)
+  exact continuation freshnessCertificate0161 freshnessCertificate0166 freshnessCertificate0167
+      freshnessCertificate0168 freshnessCertificate0170 p0005 freshnessCertificate0171 p0007
+      freshnessCertificate0172 freshnessCertificate0173 freshnessCertificate0177
+      freshnessCertificate0178 freshnessCertificate0179
+
+/-- Stage 9 of the certificate `gOddfinex`, deriving `freshnessCertificate0180` through
+`freshnessCertificate0211`. -/
+@[expose]
+noncomputable def gOddfinexStage9 (a : Var) (freshnessCertificate0178 : a ∉ ((synCssetk)).fv)
+    (freshnessCertificate0179 : a ∉ ((synCins2k (synCssetk))).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
   have freshnessCertificate0180 : a ∉ ((synCins2k (synCins2k (synCssetk)))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins2k];
@@ -1478,15 +1585,53 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cun];
       exact freshnessCertificate0210)
-  clear freshnessCertificate0180 freshnessCertificate0181 freshnessCertificate0182
-    freshnessCertificate0183 freshnessCertificate0184 freshnessCertificate0186
-    freshnessCertificate0187 freshnessCertificate0188 freshnessCertificate0190
-    freshnessCertificate0192 freshnessCertificate0193 freshnessCertificate0194
-    freshnessCertificate0195 freshnessCertificate0196 freshnessCertificate0197
-    freshnessCertificate0199 freshnessCertificate0200 freshnessCertificate0201
-    freshnessCertificate0203 freshnessCertificate0204 freshnessCertificate0205
-    freshnessCertificate0206 freshnessCertificate0208 freshnessCertificate0209
-    freshnessCertificate0210
+  exact continuation freshnessCertificate0185 freshnessCertificate0189 freshnessCertificate0191
+      freshnessCertificate0198 freshnessCertificate0202 freshnessCertificate0207
+      freshnessCertificate0211
+
+/-- Stage 10 of the certificate `gOddfinex`, deriving `freshnessCertificate0212` through
+`freshnessCertificate0240`. -/
+@[expose]
+noncomputable def gOddfinexStage10 (a : Var) (freshnessCertificate0178 : a ∉ ((synCssetk)).fv)
+    (freshnessCertificate0185 : _)
+    (freshnessCertificate0191 : a ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0198 : _) (freshnessCertificate0202 : a ∉ ((synCins2k (synCins2k (synCins3k
+    (synCsik (synCssetk)))))).fv) (freshnessCertificate0211 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
   have freshnessCertificate0212 :
     a ∉
       (((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) ∪
@@ -1611,15 +1756,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0236)
-  clear freshnessCertificate0178 freshnessCertificate0185 freshnessCertificate0191
-    freshnessCertificate0198 freshnessCertificate0211 freshnessCertificate0212
-    freshnessCertificate0213 freshnessCertificate0216 freshnessCertificate0217
-    freshnessCertificate0219 freshnessCertificate0220 freshnessCertificate0221
-    freshnessCertificate0222 freshnessCertificate0223 freshnessCertificate0224
-    freshnessCertificate0226 freshnessCertificate0227 freshnessCertificate0228
-    freshnessCertificate0229 freshnessCertificate0230 freshnessCertificate0232
-    freshnessCertificate0233 freshnessCertificate0234 freshnessCertificate0235
-    freshnessCertificate0236
   have freshnessCertificate0238 : a ∉ ((syntaxClass0018).fv) ∪ ((syntaxClass0019).fv) :=
     (by
       with_reducible
@@ -1633,6 +1769,78 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cidk];
       exact (show a ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
+  exact continuation freshnessCertificate0214 freshnessCertificate0215 freshnessCertificate0218
+      freshnessCertificate0225 freshnessCertificate0239 freshnessCertificate0240
+
+/-- Stage 11 of the certificate `gOddfinex`, deriving `freshnessCertificate0241` through `p0014`. -/
+@[expose]
+noncomputable def gOddfinexStage11 (x n a t : Var) (p0007 : _)
+    (freshnessCertificate0177 : a ∉ ((synCopk (.cv t) (synCopk (.cv n) (.cv x)))).fv)
+    (freshnessCertificate0179 : a ∉ ((synCins2k (synCssetk))).fv) (freshnessCertificate0202 : a ∉
+    ((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) (freshnessCertificate0207 : _)
+    (freshnessCertificate0214 : a ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv)
+    (freshnessCertificate0215 : a ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0218 : _) (freshnessCertificate0239 : _)
+    (freshnessCertificate0240 : a ∉ ((synCidk)).fv) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxFormula0033 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (.cv n) (.cv x))) syntaxClass0029)
+  let syntaxFormula0034 : Wff :=
+    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0033)
+  let syntaxFormula0035 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv a))))) syntaxFormula0033)
+  let syntaxFormula0036 : Wff := (synWex a syntaxFormula0035)
+  let syntaxFormula0037 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0033)
+  let syntaxFormula0038 : Wff := (synWex t syntaxFormula0035)
+  let syntaxFormula0039 : Wff := (synWex a syntaxFormula0038)
   have freshnessCertificate0241 : a ∉ ((synCins3k (synCidk))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
@@ -1711,15 +1919,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0255)
-  clear freshnessCertificate0202 freshnessCertificate0207 freshnessCertificate0214
-    freshnessCertificate0215 freshnessCertificate0218 freshnessCertificate0231
-    freshnessCertificate0237 freshnessCertificate0238 freshnessCertificate0239
-    freshnessCertificate0240 freshnessCertificate0241 freshnessCertificate0242
-    freshnessCertificate0243 freshnessCertificate0244 freshnessCertificate0245
-    freshnessCertificate0246 freshnessCertificate0247 freshnessCertificate0248
-    freshnessCertificate0249 freshnessCertificate0250 freshnessCertificate0251
-    freshnessCertificate0252 freshnessCertificate0253 freshnessCertificate0254
-    freshnessCertificate0255
   have freshnessCertificate0257 :
     a ∉ (((synCins2k (synCssetk))).fv) ∪ ((syntaxClass0028).fv) :=
     (by
@@ -1755,6 +1954,75 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN3bitr4i (synWex t syntaxFormula0034) (synWex t syntaxFormula0036)
       syntaxFormula0037 syntaxFormula0039 p0010 p0011 p0012
   have p0014 := @gSnex (synCsn (synCsn (.cv a)))
+  exact continuation p0013 p0014
+
+/-- Stage 12 of the certificate `gOddfinex`, deriving `p0015` through `p0028`. -/
+@[expose]
+noncomputable def gOddfinexStage12 (x n a t : Var) (fresh_x_ne_t : x ≠ t) (fresh_t_ne_a : t ≠ a)
+    (p0002 : _) (freshnessCertificate0122 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv)
+    (freshnessCertificate0161 : _) (freshnessCertificate0166 : _)
+    (freshnessCertificate0167 : t ∉ ((Class.cv n)).fv)
+    (freshnessCertificate0170 : t ∉ ((synCopk (.cv n) (.cv x))).fv) (p0014 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxFormula0033 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (.cv n) (.cv x))) syntaxClass0029)
+  let syntaxFormula0040 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
+      syntaxClass0029)
+  let syntaxFormula0041 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
+      (synCins2k (synCssetk)))
+  let syntaxFormula0042 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0026)
+  let syntaxFormula0043 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0042)
   have p0015 :=
     @gOpkeq1 (.cv t) (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x))
   have p0016 :=
@@ -1840,12 +2108,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
           · exact Nominal.RecanonTransportDev.TRecanonWff.classMem_objMem _ _
           · exact Nominal.RecanonTransportDev.TRecanonWff.same _)
       p0023
-  clear fresh_t_ne_a freshnessCertificate0166 freshnessCertificate0170 p0007
-    freshnessCertificate0177 freshnessCertificate0179 freshnessCertificate0256
-    freshnessCertificate0257 freshnessCertificate0258 freshnessCertificate0259
-    freshnessCertificate0260 p0008 p0009 p0010 p0011 p0012 p0015 p0016 freshnessCertificate0261
-    freshnessCertificate0263 freshnessCertificate0265 freshnessCertificate0266
-    freshnessCertificate0267 freshnessCertificate0268 p0023
   have p0024 :=
     @gBitri syntaxFormula0041
       (.classMem (synCopk (synCsn (.cv a)) (.cv x)) (synCssetk)) (.objMem a x) p0021
@@ -1874,6 +2136,59 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
             simpa only [Finset.mem_singleton] using
               (show x ≠ t from fresh_x_ne_t))))
   have p0028 := @gElpw131c x (.cv t) freshnessCertificate0271
+  exact continuation freshnessCertificate0264 p0017 p0018 p0019 p0020 p0022 p0024 p0025
+      freshnessCertificate0270 p0026 p0027 freshnessCertificate0271 p0028
+
+/-- Stage 13 of the certificate `gOddfinex`, deriving `p0029` through `freshnessCertificate0296`. -/
+@[expose]
+noncomputable def gOddfinexStage13 (x n a t : Var) (fresh_x_ne_n : x ≠ n) (fresh_x_ne_a : x ≠ a)
+    (freshnessCertificate0271 : x ∉ ((Class.cv t)).fv) (p0028 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxFormula0042 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0026)
   have p0029 :=
     @gAnbi1i (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
       (synWex x (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv x)))))))
@@ -2004,17 +2319,48 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0295)
+  exact continuation p0029 freshnessCertificate0272 freshnessCertificate0273
+      freshnessCertificate0274 freshnessCertificate0278 freshnessCertificate0279
+      freshnessCertificate0280 freshnessCertificate0286 freshnessCertificate0292
+      freshnessCertificate0296
+
+/-- Stage 14 of the certificate `gOddfinex`, deriving `freshnessCertificate0297` through
+`freshnessCertificate0327`. -/
+@[expose]
+noncomputable def gOddfinexStage14 (x : Var) (freshnessCertificate0279 : x ∉ ((synCssetk)).fv)
+    (freshnessCertificate0286 : _)
+    (freshnessCertificate0292 : x ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0296 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
   have freshnessCertificate0297 : x ∉ (syntaxClass0004).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0296)
-  clear fresh_x_ne_n fresh_x_ne_a fresh_x_ne_t freshnessCertificate0122 freshnessCertificate0262
-    p0021 freshnessCertificate0269 p0028 freshnessCertificate0275 freshnessCertificate0276
-    freshnessCertificate0277 freshnessCertificate0281 freshnessCertificate0282
-    freshnessCertificate0283 freshnessCertificate0284 freshnessCertificate0285
-    freshnessCertificate0287 freshnessCertificate0288 freshnessCertificate0289
-    freshnessCertificate0290 freshnessCertificate0291 freshnessCertificate0293
-    freshnessCertificate0294 freshnessCertificate0295 freshnessCertificate0296
   have freshnessCertificate0298 : x ∉ (syntaxClass0005).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
@@ -2161,15 +2507,62 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0326 freshnessCertificate0316))
-  clear freshnessCertificate0286 freshnessCertificate0297 freshnessCertificate0298
-    freshnessCertificate0299 freshnessCertificate0300 freshnessCertificate0301
-    freshnessCertificate0302 freshnessCertificate0304 freshnessCertificate0305
-    freshnessCertificate0306 freshnessCertificate0307 freshnessCertificate0309
-    freshnessCertificate0310 freshnessCertificate0311 freshnessCertificate0312
-    freshnessCertificate0313 freshnessCertificate0317 freshnessCertificate0318
-    freshnessCertificate0320 freshnessCertificate0321 freshnessCertificate0322
-    freshnessCertificate0323 freshnessCertificate0324 freshnessCertificate0325
-    freshnessCertificate0326
+  exact continuation freshnessCertificate0303 freshnessCertificate0308 freshnessCertificate0314
+      freshnessCertificate0315 freshnessCertificate0316 freshnessCertificate0319
+      freshnessCertificate0327
+
+/-- Stage 15 of the certificate `gOddfinex`, deriving `freshnessCertificate0328` through
+`freshnessCertificate0354`. -/
+@[expose]
+noncomputable def gOddfinexStage15 (x : Var) (freshnessCertificate0279 : x ∉ ((synCssetk)).fv)
+    (freshnessCertificate0292 : x ∉ ((synCpw1 (synCpw1 (synC1c)))).fv) (freshnessCertificate0303 : x
+    ∉ ((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) (freshnessCertificate0308 : _)
+    (freshnessCertificate0316 : x ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0319 : _) (freshnessCertificate0327 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
   have freshnessCertificate0328 : x ∉ (syntaxClass0015).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -2271,15 +2664,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0348)
-  clear freshnessCertificate0279 freshnessCertificate0303 freshnessCertificate0308
-    freshnessCertificate0319 freshnessCertificate0327 freshnessCertificate0328
-    freshnessCertificate0329 freshnessCertificate0330 freshnessCertificate0331
-    freshnessCertificate0332 freshnessCertificate0333 freshnessCertificate0334
-    freshnessCertificate0335 freshnessCertificate0336 freshnessCertificate0337
-    freshnessCertificate0338 freshnessCertificate0339 freshnessCertificate0341
-    freshnessCertificate0342 freshnessCertificate0343 freshnessCertificate0344
-    freshnessCertificate0345 freshnessCertificate0346 freshnessCertificate0347
-    freshnessCertificate0348
   have freshnessCertificate0350 : x ∉ (syntaxClass0024).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
@@ -2305,6 +2689,82 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0353)
+  exact continuation freshnessCertificate0354
+
+/-- Stage 16 of the certificate `gOddfinex`, deriving `freshnessCertificate0355` through
+`freshnessCertificate0367`. -/
+@[expose]
+noncomputable def gOddfinexStage16 (x n a t b : Var) (fresh_b_ne_x : b ≠ x) (fresh_b_ne_t : b ≠ t)
+    (freshnessCertificate0123 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0159 : _) (freshnessCertificate0161 : _)
+    (freshnessCertificate0168 : t ∉ ((Class.cv x)).fv)
+    (freshnessCertificate0270 : t ∉ ((synCopk (synCsn (.cv a)) (.cv n))).fv) (p0027 : _) (p0029 : _)
+    (freshnessCertificate0278 : x ∉ ((synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n)))).fv)
+    (freshnessCertificate0354 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxFormula0042 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0026)
+  let syntaxFormula0043 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0042)
+  let syntaxFormula0044 : Wff :=
+    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0042)
+  let syntaxFormula0045 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+      syntaxFormula0042)
+  let syntaxFormula0046 : Wff := (synWex x syntaxFormula0045)
+  let syntaxFormula0047 : Wff := (synWex t syntaxFormula0045)
+  let syntaxFormula0048 : Wff := (synWex x syntaxFormula0047)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxFormula0050 : Wff := (.classMem syntaxClass0049 syntaxClass0026)
+  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
+  let syntaxFormula0052 : Wff := (.classMem syntaxClass0051 syntaxClass0025)
+  let syntaxFormula0053 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0052)
   have freshnessCertificate0355 :
     x ∉
       (((synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n)))).fv) ∪
@@ -2376,13 +2836,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have freshnessCertificate0364 :
     t ∉ ((Wff.classMem syntaxClass0049 syntaxClass0026)).fv :=
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0363)
-  clear freshnessCertificate0161 freshnessCertificate0168 freshnessCertificate0270 p0027 p0029
-    freshnessCertificate0278 freshnessCertificate0316 freshnessCertificate0340
-    freshnessCertificate0349 freshnessCertificate0350 freshnessCertificate0351
-    freshnessCertificate0352 freshnessCertificate0353 freshnessCertificate0355
-    freshnessCertificate0356 p0030 p0031 p0032 p0033 p0036 freshnessCertificate0357
-    freshnessCertificate0358 freshnessCertificate0359 freshnessCertificate0361
-    freshnessCertificate0363
   have p0038 :=
     @gCeqsexv syntaxFormula0042 syntaxFormula0050 t
       (synCsn (synCsn (synCsn (synCsn (.cv x))))) freshnessCertificate0360
@@ -2420,6 +2873,31 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0366)
+  exact continuation p0034 p0035 freshnessCertificate0360 freshnessCertificate0362 p0038 p0039 p0040
+      p0041 freshnessCertificate0365 p0043 freshnessCertificate0367
+
+/-- Stage 17 of the certificate `gOddfinex`, deriving `freshnessCertificate0368` through
+`freshnessCertificate0399`. -/
+@[expose]
+noncomputable def gOddfinexStage17 (x n a t b : Var) (fresh_b_ne_n : b ≠ n) (fresh_b_ne_a : b ≠ a)
+    (freshnessCertificate0365 : b ∉ ((Class.cv t)).fv)
+    (freshnessCertificate0367 : b ∉ ((synCsn (.cv x))).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
   have freshnessCertificate0368 : b ∉ ((synCsn (synCsn (.cv x)))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
@@ -2532,14 +3010,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0388 freshnessCertificate0381))
-  clear fresh_b_ne_n fresh_b_ne_a fresh_b_ne_t p0037 freshnessCertificate0364
-    freshnessCertificate0365 p0042 freshnessCertificate0366 freshnessCertificate0367
-    freshnessCertificate0368 freshnessCertificate0369 freshnessCertificate0370
-    freshnessCertificate0372 freshnessCertificate0374 freshnessCertificate0375
-    freshnessCertificate0376 freshnessCertificate0377 freshnessCertificate0378
-    freshnessCertificate0381 freshnessCertificate0382 freshnessCertificate0383
-    freshnessCertificate0384 freshnessCertificate0385 freshnessCertificate0386
-    freshnessCertificate0388
   have freshnessCertificate0390 :
     b ∉ ((synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))).fv :=
     (by
@@ -2585,6 +3055,44 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0398)
+  exact continuation freshnessCertificate0371 freshnessCertificate0373 freshnessCertificate0379
+      freshnessCertificate0380 freshnessCertificate0387 freshnessCertificate0393
+      freshnessCertificate0399
+
+/-- Stage 18 of the certificate `gOddfinex`, deriving `freshnessCertificate0400` through
+`freshnessCertificate0429`. -/
+@[expose]
+noncomputable def gOddfinexStage18 (b : Var) (freshnessCertificate0380 : b ∉ ((synCssetk)).fv)
+    (freshnessCertificate0387 : _)
+    (freshnessCertificate0393 : b ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0399 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
   have freshnessCertificate0400 : b ∉ (syntaxClass0006).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
@@ -2688,15 +3196,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0419)
-  clear freshnessCertificate0389 freshnessCertificate0390 freshnessCertificate0391
-    freshnessCertificate0392 freshnessCertificate0394 freshnessCertificate0395
-    freshnessCertificate0396 freshnessCertificate0397 freshnessCertificate0398
-    freshnessCertificate0399 freshnessCertificate0401 freshnessCertificate0402
-    freshnessCertificate0403 freshnessCertificate0405 freshnessCertificate0406
-    freshnessCertificate0407 freshnessCertificate0408 freshnessCertificate0410
-    freshnessCertificate0411 freshnessCertificate0412 freshnessCertificate0413
-    freshnessCertificate0414 freshnessCertificate0416 freshnessCertificate0418
-    freshnessCertificate0419
   have freshnessCertificate0421 : b ∉ ((syntaxClass0009).fv) ∪ ((syntaxClass0010).fv) :=
     (by
       with_reducible
@@ -2740,6 +3239,63 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0428)
+  exact continuation freshnessCertificate0404 freshnessCertificate0409 freshnessCertificate0420
+      freshnessCertificate0429
+
+/-- Stage 19 of the certificate `gOddfinex`, deriving `freshnessCertificate0430` through `p0044`. -/
+@[expose]
+noncomputable def gOddfinexStage19 (x n a t b : Var) (freshnessCertificate0379 : _)
+    (freshnessCertificate0380 : b ∉ ((synCssetk)).fv)
+    (freshnessCertificate0393 : b ∉ ((synCpw1 (synCpw1 (synC1c)))).fv) (freshnessCertificate0404 : b
+    ∉ ((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) (freshnessCertificate0409 : _)
+    (freshnessCertificate0420 : _) (freshnessCertificate0429 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
+  let syntaxFormula0052 : Wff := (.classMem syntaxClass0051 syntaxClass0025)
   have freshnessCertificate0430 :
     b ∉ ((syntaxClass0015).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
     (by
@@ -2790,15 +3346,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0433 freshnessCertificate0439))
-  clear freshnessCertificate0380 freshnessCertificate0387 freshnessCertificate0393
-    freshnessCertificate0400 freshnessCertificate0415 freshnessCertificate0417
-    freshnessCertificate0421 freshnessCertificate0422 freshnessCertificate0423
-    freshnessCertificate0424 freshnessCertificate0425 freshnessCertificate0426
-    freshnessCertificate0427 freshnessCertificate0428 freshnessCertificate0429
-    freshnessCertificate0430 freshnessCertificate0431 freshnessCertificate0432
-    freshnessCertificate0433 freshnessCertificate0434 freshnessCertificate0435
-    freshnessCertificate0436 freshnessCertificate0437 freshnessCertificate0438
-    freshnessCertificate0439
   have freshnessCertificate0441 : b ∉ (syntaxClass0020).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
@@ -2871,6 +3418,80 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN1941v
       (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
       syntaxFormula0052 b freshnessCertificate0455
+  exact continuation p0044
+
+/-- Stage 20 of the certificate `gOddfinex`, deriving `p0045` through `p0061`. -/
+@[expose]
+noncomputable def gOddfinexStage20 (x n a t b : Var) (fresh_t_ne_b : t ≠ b)
+    (freshnessCertificate0099 : t ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0135 : _) (freshnessCertificate0159 : _)
+    (freshnessCertificate0167 : t ∉ ((Class.cv n)).fv) (p0019 : _) (p0020 : _) (p0025 : _)
+    (p0035 : _) (freshnessCertificate0362 : _) (p0040 : _) (p0041 : _) (p0043 : _) (p0044 : _)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxFormula0050 : Wff := (.classMem syntaxClass0049 syntaxClass0026)
+  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
+  let syntaxFormula0052 : Wff := (.classMem syntaxClass0051 syntaxClass0025)
+  let syntaxFormula0053 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0052)
+  let syntaxFormula0054 : Wff :=
+    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+      syntaxFormula0052)
+  let syntaxFormula0055 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
+      syntaxFormula0052)
+  let syntaxFormula0056 : Wff := (synWex b syntaxFormula0055)
+  let syntaxFormula0057 : Wff := (synWex t syntaxFormula0054)
+  let syntaxFormula0058 : Wff := (synWex t syntaxFormula0055)
+  let syntaxFormula0059 : Wff := (synWex b syntaxFormula0058)
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxFormula0061 : Wff := (.classMem syntaxClass0060 syntaxClass0025)
   have p0045 :=
     @gBitr4i syntaxFormula0054
       (synWa (synWex b
@@ -2882,13 +3503,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0048 :=
     @gBitr4i syntaxFormula0057 (synWex t syntaxFormula0056) syntaxFormula0059 p0046
       p0047
-  clear p0043 freshnessCertificate0379 freshnessCertificate0404 freshnessCertificate0409
-    freshnessCertificate0420 freshnessCertificate0440 freshnessCertificate0441
-    freshnessCertificate0442 freshnessCertificate0443 freshnessCertificate0444
-    freshnessCertificate0445 freshnessCertificate0446 freshnessCertificate0447
-    freshnessCertificate0448 freshnessCertificate0449 freshnessCertificate0450
-    freshnessCertificate0451 freshnessCertificate0452 freshnessCertificate0453
-    freshnessCertificate0454 freshnessCertificate0455 p0044 p0045 p0046 p0047
   have p0049 :=
     @gN3bitri syntaxFormula0050 syntaxFormula0053 syntaxFormula0057 syntaxFormula0059
       p0040 p0041 p0048
@@ -2978,6 +3592,44 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gElimak t syntaxClass0015 (synCpw1 (synCpw1 (synC1c)))
       (synCopk (synCsn (.cv b)) (.cv n)) freshnessCertificate0135
       freshnessCertificate0099 freshnessCertificate0467 p0060
+  exact continuation p0049 p0050 freshnessCertificate0463 p0053 p0054 p0055 p0056 p0057 p0058 p0059
+      p0060 freshnessCertificate0467 p0061
+
+/-- Stage 21 of the certificate `gOddfinex`, deriving `freshnessCertificate0468` through
+`freshnessCertificate0495`. -/
+@[expose]
+noncomputable def gOddfinexStage21 (n t b c : Var) (fresh_c_ne_n : c ≠ n) (fresh_c_ne_t : c ≠ t)
+    (fresh_c_ne_b : c ≠ b) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxFormula0062 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n))) syntaxClass0015)
   have freshnessCertificate0468 : c ∉ ((Class.cv t)).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -3016,12 +3668,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0470 freshnessCertificate0471))
-  clear fresh_c_ne_n fresh_t_ne_b fresh_c_ne_t fresh_c_ne_b freshnessCertificate0099
-    freshnessCertificate0159 freshnessCertificate0167 freshnessCertificate0362 p0040 p0041 p0048
-    p0051 p0052 freshnessCertificate0456 freshnessCertificate0457 freshnessCertificate0458
-    freshnessCertificate0459 freshnessCertificate0460 freshnessCertificate0461
-    freshnessCertificate0462 freshnessCertificate0464 freshnessCertificate0465
-    freshnessCertificate0466 p0062 freshnessCertificate0470
   have freshnessCertificate0473 : c ∉ ((synCopk (synCsn (.cv b)) (.cv n))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3131,6 +3777,44 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0494)
+  exact continuation p0063 freshnessCertificate0469 freshnessCertificate0471
+      freshnessCertificate0475 freshnessCertificate0476 freshnessCertificate0483
+      freshnessCertificate0489 freshnessCertificate0495
+
+/-- Stage 22 of the certificate `gOddfinex`, deriving `freshnessCertificate0496` through
+`freshnessCertificate0525`. -/
+@[expose]
+noncomputable def gOddfinexStage22 (c : Var) (freshnessCertificate0476 : c ∉ ((synCssetk)).fv)
+    (freshnessCertificate0483 : _)
+    (freshnessCertificate0489 : c ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0495 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
   have freshnessCertificate0496 : c ∉ (syntaxClass0006).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
@@ -3157,15 +3841,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0497)
-  clear freshnessCertificate0468 freshnessCertificate0472 freshnessCertificate0473
-    freshnessCertificate0474 freshnessCertificate0476 freshnessCertificate0477
-    freshnessCertificate0478 freshnessCertificate0479 freshnessCertificate0480
-    freshnessCertificate0481 freshnessCertificate0482 freshnessCertificate0484
-    freshnessCertificate0485 freshnessCertificate0486 freshnessCertificate0487
-    freshnessCertificate0488 freshnessCertificate0490 freshnessCertificate0491
-    freshnessCertificate0492 freshnessCertificate0493 freshnessCertificate0494
-    freshnessCertificate0495 freshnessCertificate0497 freshnessCertificate0498
-    freshnessCertificate0499
   have freshnessCertificate0502 :
     c ∉ ((synCsik (synCsik (synCsik (synCssetk))))).fv :=
     (by
@@ -3274,15 +3949,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0522)
-  clear freshnessCertificate0483 freshnessCertificate0489 freshnessCertificate0496
-    freshnessCertificate0500 freshnessCertificate0501 freshnessCertificate0502
-    freshnessCertificate0503 freshnessCertificate0504 freshnessCertificate0505
-    freshnessCertificate0506 freshnessCertificate0507 freshnessCertificate0508
-    freshnessCertificate0509 freshnessCertificate0510 freshnessCertificate0511
-    freshnessCertificate0512 freshnessCertificate0514 freshnessCertificate0515
-    freshnessCertificate0516 freshnessCertificate0517 freshnessCertificate0518
-    freshnessCertificate0519 freshnessCertificate0520 freshnessCertificate0521
-    freshnessCertificate0522
   have freshnessCertificate0524 :
     c ∉
       ((syntaxClass0014).fv) ∪
@@ -3295,6 +3961,65 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0524)
+  exact continuation freshnessCertificate0525
+
+/-- Stage 23 of the certificate `gOddfinex`, deriving `freshnessCertificate0526` through
+`freshnessCertificate0541`. -/
+@[expose]
+noncomputable def gOddfinexStage23 (n a t b c : Var) (fresh_a_ne_b : a ≠ b) (fresh_a_ne_c : a ≠ c)
+    (fresh_t_ne_c : t ≠ c)
+    (freshnessCertificate0123 : t ∉ ((synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))).fv)
+    (freshnessCertificate0133 : _) (freshnessCertificate0135 : _)
+    (freshnessCertificate0171 : a ∉ ((Class.cv t)).fv)
+    (freshnessCertificate0467 : t ∉ ((synCopk (synCsn (.cv b)) (.cv n))).fv) (p0063 : _)
+    (freshnessCertificate0475 : c ∉ ((synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n)))).fv)
+    (freshnessCertificate0525 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxFormula0062 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n))) syntaxClass0015)
+  let syntaxFormula0063 : Wff :=
+    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0062)
+  let syntaxFormula0064 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv c))))) syntaxFormula0062)
+  let syntaxFormula0065 : Wff := (synWex c syntaxFormula0064)
+  let syntaxFormula0066 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0062)
+  let syntaxFormula0067 : Wff := (synWex t syntaxFormula0064)
+  let syntaxFormula0068 : Wff := (synWex c syntaxFormula0067)
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxFormula0070 : Wff := (.classMem syntaxClass0069 syntaxClass0015)
+  let syntaxClass0071 : Class := (synCopk (.cv t) syntaxClass0069)
+  let syntaxFormula0072 : Wff := (.classMem syntaxClass0071 syntaxClass0014)
+  let syntaxFormula0073 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0072)
   have freshnessCertificate0526 :
     c ∉
       (((synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n)))).fv) ∪
@@ -3373,12 +4098,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0073 :=
     @gCeqsexv syntaxFormula0062 syntaxFormula0070 t (synCsn (synCsn (synCsn (.cv c))))
       freshnessCertificate0531 freshnessCertificate0535 p0070 p0072
-  clear fresh_t_ne_c freshnessCertificate0135 freshnessCertificate0467 p0063
-    freshnessCertificate0475 freshnessCertificate0513 freshnessCertificate0523
-    freshnessCertificate0524 freshnessCertificate0525 freshnessCertificate0526
-    freshnessCertificate0527 p0064 p0065 p0066 p0067 p0068 p0071 p0072 freshnessCertificate0528
-    freshnessCertificate0529 freshnessCertificate0530 freshnessCertificate0531
-    freshnessCertificate0532 freshnessCertificate0534 freshnessCertificate0535
   have p0074 :=
     @gOpkex (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n))
   have p0075 :=
@@ -3423,6 +4142,66 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0540)
+  exact continuation p0069 p0070 freshnessCertificate0533 p0073 p0074 p0075 p0076 p0078
+      freshnessCertificate0539 freshnessCertificate0540 freshnessCertificate0541
+
+/-- Stage 24 of the certificate `gOddfinex`, deriving `freshnessCertificate0542` through `p0093`. -/
+@[expose]
+noncomputable def gOddfinexStage24 (n a t b c : Var) (freshnessCertificate0133 : _)
+    (freshnessCertificate0171 : a ∉ ((Class.cv t)).fv)
+    (freshnessCertificate0172 : a ∉ ((Class.cv n)).fv) (freshnessCertificate0225 : _) (p0014 : _)
+    (freshnessCertificate0264 : t ∉ ((synCsn (synCsn (synCsn (.cv a))))).fv) (p0019 : _) (p0020 : _)
+    (p0022 : _) (p0058 : _) (p0060 : _) (p0070 : _) (freshnessCertificate0533 : _) (p0075 : _)
+    (p0076 : _) (p0078 : _) (freshnessCertificate0539 : a ∉ ((synCsn (synCsn (synCsn (.cv c))))).fv)
+    (freshnessCertificate0541 : a ∉ ((synCsn (.cv b))).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxFormula0070 : Wff := (.classMem syntaxClass0069 syntaxClass0015)
+  let syntaxClass0071 : Class := (synCopk (.cv t) syntaxClass0069)
+  let syntaxFormula0072 : Wff := (.classMem syntaxClass0071 syntaxClass0014)
+  let syntaxFormula0073 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) syntaxFormula0072)
+  let syntaxFormula0074 : Wff :=
+    (synWa (.classMem (.cv t) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+      syntaxFormula0072)
+  let syntaxFormula0075 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))))
+      syntaxFormula0072)
+  let syntaxFormula0076 : Wff := (synWex a syntaxFormula0075)
+  let syntaxFormula0077 : Wff := (synWex t syntaxFormula0074)
+  let syntaxFormula0078 : Wff := (synWex t syntaxFormula0075)
+  let syntaxFormula0079 : Wff := (synWex a syntaxFormula0078)
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxFormula0081 : Wff := (.classMem syntaxClass0080 syntaxClass0014)
   have freshnessCertificate0542 : a ∉ (((synCsn (.cv b))).fv) ∪ (((Class.cv n)).fv) :=
     (by
       with_reducible
@@ -3479,12 +4258,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0084 :=
     @gN3bitri syntaxFormula0070 syntaxFormula0073 syntaxFormula0077 syntaxFormula0079
       p0075 p0076 p0083
-  clear fresh_a_ne_b freshnessCertificate0123 freshnessCertificate0171 freshnessCertificate0225
-    p0075 p0076 p0077 p0078 freshnessCertificate0536 freshnessCertificate0537
-    freshnessCertificate0538 freshnessCertificate0539 freshnessCertificate0541
-    freshnessCertificate0542 freshnessCertificate0543 freshnessCertificate0544
-    freshnessCertificate0545 freshnessCertificate0546 freshnessCertificate0547
-    freshnessCertificate0548 freshnessCertificate0549 p0079 p0080 p0081 p0082 p0083
   have p0085 := @gSnex (synCsn (synCsn (synCsn (synCsn (.cv a)))))
   have p0086 :=
     @gOpkeq1 (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a))))))
@@ -3538,6 +4311,61 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gOtkelins2k (synCsn (.cv a)) (synCsn (.cv b)) (.cv n) (synCssetk) p0019 p0058
       p0020
   have p0093 := @gElssetk (.cv a) (.cv n) p0022 p0020
+  exact continuation p0084 p0085 freshnessCertificate0553 p0088 p0089 p0090 p0091 p0092 p0093
+
+/-- Stage 25 of the certificate `gOddfinex`, deriving `p0094_e02_recanon` through
+`freshnessCertificate0558`. -/
+@[expose]
+noncomputable def gOddfinexStage25 (x n a t b c : Var) (freshnessCertificate0121 : _)
+    (freshnessCertificate0126 : _) (p0014 : _) (p0019 : _) (p0020 : _) (p0022 : _)
+    (freshnessCertificate0271 : x ∉ ((Class.cv t)).fv)
+    (freshnessCertificate0273 : x ∉ ((synCsn (.cv a))).fv) (p0058 : _) (p0060 : _) (p0070 : _)
+    (p0074 : _) (p0085 : _) (freshnessCertificate0553 : _) (p0090 : _) (p0091 : _) (p0092 : _)
+    (p0093 : Nominal.NPrf (synWb (.classMem (synCopk (synCsn (.cv a)) (.cv n)) (synCssetk))
+    (.classMem (.cv a) (.cv n)))) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxFormula0082 : Wff :=
+    (.classMem syntaxClass0080 (synCins2k (synCins2k (synCssetk))))
+  let syntaxFormula0083 : Wff :=
+    (.classMem syntaxClass0080 (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxFormula0084 : Wff := (.classMem syntaxClass0080 syntaxClass0000)
+  let syntaxFormula0085 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (.cv a))) (synCsn (synCsn (.cv c))))
+      syntaxClass0004)
+  let syntaxFormula0086 : Wff := (.classMem syntaxClass0080 syntaxClass0006)
+  let syntaxFormula0087 : Wff := (.classMem (.cv t) syntaxClass0010)
+  let syntaxClass0088 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x)))))))))
+  let syntaxFormula0089 : Wff := (.classEq (.cv t) syntaxClass0088)
+  let syntaxClass0090 : Class := (synCopk (.cv t) syntaxClass0080)
+  let syntaxFormula0091 : Wff := (.classMem syntaxClass0090 syntaxClass0009)
   have p0094_e02_recanon :
     Nominal.NPrf
       (synWb (.classMem (synCopk (synCsn (.cv a)) (.cv n)) (synCssetk)) (.objMem a n)) :=
@@ -3632,10 +4460,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.neg (synWne (synCin (.cv a) (.cv c)) (synC0)))
       (.classMem (synCopk (.cv a) (.cv c)) syntaxClass0002)
       (.classEq (synCin (.cv a) (.cv c)) (synC0)) p0112 p0114 p0116
-  clear freshnessCertificate0133 freshnessCertificate0264 freshnessCertificate0533 p0086 p0087
-    freshnessCertificate0550 freshnessCertificate0551 freshnessCertificate0552
-    freshnessCertificate0554 freshnessCertificate0555 p0090 p0091 p0092 p0093 p0094 p0095 p0096
-    p0098 p0100 p0101 p0102 p0111 p0112 p0113 p0114 p0115 p0116
   have p0118 :=
     @gN3bitri syntaxFormula0085
       (.classMem (synCopk (synCsn (.cv a)) (synCsn (.cv c))) syntaxClass0003)
@@ -3668,6 +4492,46 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csn];
       exact freshnessCertificate0557)
+  exact continuation p0097 p0099 p0103 p0104 p0106 p0107 p0119 p0120 p0121 p0123
+      freshnessCertificate0558
+
+/-- Stage 26 of the certificate `gOddfinex`, deriving `freshnessCertificate0559` through `p0133`. -/
+@[expose]
+noncomputable def gOddfinexStage26 (x n a t b c : Var) (fresh_x_ne_b : x ≠ b) (fresh_x_ne_c : x ≠ c)
+    (freshnessCertificate0121 : _) (freshnessCertificate0271 : x ∉ ((Class.cv t)).fv)
+    (freshnessCertificate0274 : x ∉ ((Class.cv n)).fv) (freshnessCertificate0314 : _)
+    (freshnessCertificate0360 : t ∉ ((synCsn (synCsn (synCsn (synCsn (.cv x)))))).fv)
+    (freshnessCertificate0553 : _) (p0123 : _)
+    (freshnessCertificate0558 : x ∉ ((synCsn (synCsn (synCsn (synCsn (.cv a)))))).fv)
+    {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxFormula0087 : Wff := (.classMem (.cv t) syntaxClass0010)
+  let syntaxClass0088 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x)))))))))
+  let syntaxFormula0089 : Wff := (.classEq (.cv t) syntaxClass0088)
+  let syntaxClass0090 : Class := (synCopk (.cv t) syntaxClass0080)
+  let syntaxFormula0091 : Wff := (.classMem syntaxClass0090 syntaxClass0009)
+  let syntaxFormula0092 : Wff := (synWa syntaxFormula0087 syntaxFormula0091)
+  let syntaxFormula0093 : Wff := (synWa syntaxFormula0089 syntaxFormula0091)
+  let syntaxFormula0094 : Wff := (synWex x syntaxFormula0093)
+  let syntaxFormula0095 : Wff := (synWrex t syntaxClass0010 syntaxFormula0091)
+  let syntaxFormula0096 : Wff := (synWex t syntaxFormula0093)
+  let syntaxFormula0097 : Wff := (synWex x syntaxFormula0096)
+  let syntaxClass0098 : Class := (synCopk syntaxClass0088 syntaxClass0080)
+  let syntaxFormula0099 : Wff := (.classMem syntaxClass0098 syntaxClass0009)
   have freshnessCertificate0559 :
     x ∉ ((synCsn (synCsn (synCsn (synCsn (synCsn (.cv a))))))).fv :=
     (by
@@ -3743,12 +4607,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0271 freshnessCertificate0571))
-  clear fresh_x_ne_b fresh_x_ne_c freshnessCertificate0271 freshnessCertificate0273 p0105 p0108
-    p0109 p0110 p0117 p0118 p0122 freshnessCertificate0556 freshnessCertificate0557
-    freshnessCertificate0558 freshnessCertificate0559 freshnessCertificate0561
-    freshnessCertificate0562 freshnessCertificate0563 freshnessCertificate0565
-    freshnessCertificate0566 freshnessCertificate0567 freshnessCertificate0568
-    freshnessCertificate0569 freshnessCertificate0570 freshnessCertificate0571
   have freshnessCertificate0573 : x ∉ (syntaxClass0090).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3817,12 +4675,34 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0133 :=
     @gCeqsexv syntaxFormula0091 syntaxFormula0099 t syntaxClass0088
       freshnessCertificate0579 freshnessCertificate0583 p0130 p0132
-  clear freshnessCertificate0121 freshnessCertificate0314 freshnessCertificate0360
-    freshnessCertificate0553 p0123 freshnessCertificate0572 freshnessCertificate0573
-    freshnessCertificate0574 freshnessCertificate0575 p0124 p0125 p0126 p0127 p0128 p0130 p0131
-    p0132 freshnessCertificate0576 freshnessCertificate0577 freshnessCertificate0578
-    freshnessCertificate0579 freshnessCertificate0580 freshnessCertificate0581
-    freshnessCertificate0582 freshnessCertificate0583
+  exact continuation freshnessCertificate0560 freshnessCertificate0564 p0129 p0133
+
+/-- Stage 27 of the certificate `gOddfinex`, deriving `p0134` through `p0165_e01_recanon`. -/
+@[expose]
+noncomputable def gOddfinexStage27 (x n a b c : Var) (p0002 : _) (p0014 : _) (p0019 : _) (p0020 : _)
+    (p0022 : _) (p0035 : _) (p0058 : _) (p0060 : _) (p0070 : _) (p0074 : _) (p0085 : _) (p0097 : _)
+    (p0099 : _) (p0106 : _) (p0107 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxClass0088 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x)))))))))
+  let syntaxClass0098 : Class := (synCopk syntaxClass0088 syntaxClass0080)
+  let syntaxFormula0100 : Wff :=
+    (.classMem syntaxClass0098 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
+  let syntaxFormula0101 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+        (synCsn (synCsn (synCsn (synCsn (.cv a))))))
+      (synCsik (synCsik (synCsik (synCsik (synCssetk))))))
+  let syntaxFormula0102 : Wff := (.classMem syntaxClass0098 syntaxClass0007)
   have p0134 :=
     @gElsymdif syntaxClass0098
       (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008
@@ -3955,8 +4835,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0162 :=
     @gOpksnelsik (synCsn (synCsn (.cv x))) (synCsn (.cv c)) (synCsik (synCssetk))
       p0138 p0097
-  clear p0014 p0060 p0070 p0074 p0085 p0097 p0106 p0107 p0135 p0136 p0137 p0139 p0142 p0144 p0146
-    p0147 p0148 p0149 p0150 p0152 p0153 p0154 p0155 p0156 p0157
   have p0163 := @gOpksnelsik (synCsn (.cv x)) (.cv c) (synCssetk) p0140 p0099
   have p0164 := @gElssetk (.cv x) (.cv c) p0002 p0099
   have p0165_e01_recanon :
@@ -3978,6 +4856,52 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
           · exact Nominal.RecanonTransportDev.TRecanonWff.classMem_objMem _ _
           · exact Nominal.RecanonTransportDev.TRecanonWff.same _)
       p0164
+  exact continuation p0134 p0138 p0140 p0141 p0143 p0145 p0151 p0158 p0159 p0160 p0161 p0162 p0163
+      p0165_e01_recanon
+
+/-- Stage 28 of the certificate `gOddfinex`, deriving `p0165` through `p0181`. -/
+@[expose]
+noncomputable def gOddfinexStage28 (x n a t b c : Var)
+    (freshnessCertificate0272 : x ∉ ((Class.cv a)).fv) (p0120 : _) (p0121 : _)
+    (freshnessCertificate0560 : x ∉ ((Class.cv c)).fv)
+    (freshnessCertificate0564 : x ∉ ((Class.cv b)).fv) (p0129 : _) (p0133 : _) (p0134 : _)
+    (p0145 : _) (p0158 : _) (p0159 : _) (p0160 : _) (p0161 : _) (p0162 : _) (p0163 : _)
+    (p0165_e01_recanon : _) {Result : Type} (continuation : _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxClass0088 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv x)))))))))
+  let syntaxFormula0089 : Wff := (.classEq (.cv t) syntaxClass0088)
+  let syntaxClass0090 : Class := (synCopk (.cv t) syntaxClass0080)
+  let syntaxFormula0091 : Wff := (.classMem syntaxClass0090 syntaxClass0009)
+  let syntaxFormula0093 : Wff := (synWa syntaxFormula0089 syntaxFormula0091)
+  let syntaxFormula0095 : Wff := (synWrex t syntaxClass0010 syntaxFormula0091)
+  let syntaxFormula0096 : Wff := (synWex t syntaxFormula0093)
+  let syntaxFormula0097 : Wff := (synWex x syntaxFormula0096)
+  let syntaxClass0098 : Class := (synCopk syntaxClass0088 syntaxClass0080)
+  let syntaxFormula0099 : Wff := (.classMem syntaxClass0098 syntaxClass0009)
+  let syntaxFormula0100 : Wff :=
+    (.classMem syntaxClass0098 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
+  let syntaxFormula0102 : Wff := (.classMem syntaxClass0098 syntaxClass0007)
+  let syntaxFormula0103 : Wff :=
+    (.classMem syntaxClass0098
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxFormula0104 : Wff := (.classMem syntaxClass0098 syntaxClass0008)
+  let syntaxFormula0105 : Wff := (synWb syntaxFormula0100 syntaxFormula0104)
+  let syntaxFormula0106 : Wff := (.classMem syntaxClass0080 syntaxClass0011)
   have p0165 :=
     @gBitri
       (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCsn (.cv c)))
@@ -4056,8 +4980,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gNotbii syntaxFormula0106
       (synWex x (.neg (synWb (.objMem x b) (.classMem (.cv x) (synCun (.cv a) (.cv c))))))
       p0176
-  clear p0099 p0121 p0129 p0133 p0134 p0145 p0158 p0159 p0160 p0161 p0162 p0163 p0164 p0165 p0166
-    p0167 p0168 p0169 p0170 p0171 p0172 p0173 p0174 p0175 p0176
   have p0178 := @gElcompl syntaxClass0080 syntaxClass0011 p0120
   have freshnessCertificate0584 : x ∉ (((Class.cv a)).fv) ∪ (((Class.cv c)).fv) :=
     (by
@@ -4116,6 +5038,85 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.neg (synWex x
           (.neg (synWb (.objMem x b) (.classMem (.cv x) (synCun (.cv a) (.cv c)))))))
       p0181_e00_recanon p0180
+  exact continuation p0177 p0178 p0181
+
+/-- Stage 29 of the certificate `gOddfinex`, deriving `p0182` through `p0196`. -/
+@[expose]
+noncomputable def gOddfinexStage29 (x n a t b c : Var) (fresh_a_ne_c : a ≠ c)
+    (freshnessCertificate0172 : a ∉ ((Class.cv n)).fv) (p0057 : _) (p0059 : _) (p0061 : _)
+    (freshnessCertificate0469 : c ∉ ((Class.cv b)).fv)
+    (freshnessCertificate0471 : c ∉ ((Class.cv n)).fv) (p0069 : _) (p0073 : _)
+    (freshnessCertificate0540 : a ∉ ((Class.cv b)).fv) (p0084 : _) (p0088 : _) (p0089 : _)
+    (p0103 : _) (p0104 : _) (p0119 : _) (p0177 : _) (p0178 : _) (p0181 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxFormula0062 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv b)) (.cv n))) syntaxClass0015)
+  let syntaxFormula0064 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv c))))) syntaxFormula0062)
+  let syntaxFormula0066 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0062)
+  let syntaxFormula0067 : Wff := (synWex t syntaxFormula0064)
+  let syntaxFormula0068 : Wff := (synWex c syntaxFormula0067)
+  let syntaxClass0069 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n)))
+  let syntaxFormula0070 : Wff := (.classMem syntaxClass0069 syntaxClass0015)
+  let syntaxClass0071 : Class := (synCopk (.cv t) syntaxClass0069)
+  let syntaxFormula0072 : Wff := (.classMem syntaxClass0071 syntaxClass0014)
+  let syntaxFormula0075 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))))
+      syntaxFormula0072)
+  let syntaxFormula0078 : Wff := (synWex t syntaxFormula0075)
+  let syntaxFormula0079 : Wff := (synWex a syntaxFormula0078)
+  let syntaxClass0080 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a)))))) syntaxClass0069)
+  let syntaxFormula0081 : Wff := (.classMem syntaxClass0080 syntaxClass0014)
+  let syntaxFormula0084 : Wff := (.classMem syntaxClass0080 syntaxClass0000)
+  let syntaxFormula0086 : Wff := (.classMem syntaxClass0080 syntaxClass0006)
+  let syntaxFormula0106 : Wff := (.classMem syntaxClass0080 syntaxClass0011)
+  let syntaxFormula0107 : Wff := (.classMem syntaxClass0080 syntaxClass0012)
+  let syntaxFormula0108 : Wff := (.classMem syntaxClass0080 syntaxClass0013)
+  let syntaxFormula0109 : Wff :=
+    (synWa (.classEq (synCin (.cv a) (.cv c)) (synC0))
+      (.classEq (.cv b) (synCun (.cv a) (.cv c))))
+  let syntaxFormula0110 : Wff :=
+    (.classMem (synCopk (synCsn (.cv b)) (.cv n)) syntaxClass0016)
+  let syntaxFormula0111 : Wff := (.classMem syntaxClass0060 syntaxClass0018)
   have p0182 :=
     @gN3bitr4i (.neg syntaxFormula0106)
       (.neg (synWex x
@@ -4148,9 +5149,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN3bitri syntaxFormula0110 syntaxFormula0066 syntaxFormula0068
       (synWex c (synWex a (synWa (synWa (.objMem a n) (.objMem c n)) syntaxFormula0109)))
       p0061 p0069 p0189
-  clear p0061 p0069 p0073 p0084 p0088 p0089 p0103 p0104 p0119 p0120 freshnessCertificate0560
-    freshnessCertificate0564 p0177 p0178 freshnessCertificate0584 freshnessCertificate0585 p0179
-    p0180 p0181 p0182 p0183 p0184 p0185 p0186 p0187 p0188 p0189
   have p0191 :=
     @gEladdc (.cv b) (.cv n) (.cv n) a c freshnessCertificate0540
       freshnessCertificate0469 freshnessCertificate0172
@@ -4219,6 +5217,75 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.classMem (synCopk (synCsn (synCsn (synCsn (.cv b))))
           (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0017)
       syntaxFormula0110 (.classMem (.cv b) (synCplc (.cv n) (.cv n))) p0057 p0059 p0195
+  exact continuation p0196
+
+/-- Stage 30 of the certificate `gOddfinex`, deriving `p0197` through `p0216`. -/
+@[expose]
+noncomputable def gOddfinexStage30 (x n a t b y : Var) (fresh_y_ne_t : y ≠ t) (p0002 : _)
+    (freshnessCertificate0126 : _) (freshnessCertificate0154 : _) (p0025 : _) (p0035 : _)
+    (freshnessCertificate0463 : _) (p0055 : _) (p0056 : _) (p0058 : _) (p0138 : _) (p0140 : _)
+    (p0141 : _) (p0143 : Nominal.NPrf (synWb (.classMem (synCopk (synCsn (.cv x)) (.cv b))
+    (synCssetk)) (.classMem (.cv x) (.cv b)))) (p0151 : _) (p0196 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxFormula0087 : Wff := (.classMem (.cv t) syntaxClass0010)
+  let syntaxFormula0111 : Wff := (.classMem syntaxClass0060 syntaxClass0018)
+  let syntaxFormula0112 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+        (synCsn (synCsn (synCsn (.cv b)))))
+      (synCsik (synCsik (synCsik (synCcompl (synCssetk))))))
+  let syntaxFormula0113 : Wff := (.classMem syntaxClass0060 syntaxClass0019)
+  let syntaxFormula0114 : Wff := (.classMem syntaxClass0060 syntaxClass0020)
+  let syntaxFormula0115 : Wff :=
+    (synWa (.classMem (.cv b) (synCplc (.cv n) (.cv n)))
+      (.classMem (.cv x) (synCcompl (.cv b))))
+  let syntaxClass0116 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))))
+  let syntaxFormula0117 : Wff := (.classEq (.cv t) syntaxClass0116)
+  let syntaxClass0118 : Class := (synCopk (.cv t) syntaxClass0060)
+  let syntaxFormula0119 : Wff := (.classMem syntaxClass0118 syntaxClass0022)
   have p0197 :=
     @gOtkelins3k (synCsn (synCsn (synCsn (.cv b))))
       (synCsn (synCsn (synCsn (synCsn (.cv x))))) (synCopk (synCsn (.cv a)) (.cv n))
@@ -4299,9 +5366,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCsn (.cv b)))
         (synCsik (synCcompl (synCssetk))))
       (.classMem (.cv x) (synCcompl (.cv b))) p0200 p0201 p0208
-  clear fresh_a_ne_c p0057 p0059 freshnessCertificate0469 freshnessCertificate0471
-    freshnessCertificate0540 p0138 p0140 p0143 p0151 p0190 p0191 p0192 p0193 p0194 p0195 p0200
-    p0201 p0202 p0203 p0204 p0205 p0206 p0207 p0208
   have p0210 :=
     @gN3bitri syntaxFormula0113
       (.classMem (synCopk (synCsn (synCsn (synCsn (.cv b))))
@@ -4331,6 +5395,23 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0215 := @gElpw171c y (.cv t) freshnessCertificate0586
   have p0216 :=
     @gAnbi1i syntaxFormula0087 (synWex y syntaxFormula0117) syntaxFormula0119 p0215
+  exact continuation p0199 p0212 p0213 p0214 freshnessCertificate0586 p0216
+
+/-- Stage 31 of the certificate `gOddfinex`, deriving `freshnessCertificate0587` through
+`freshnessCertificate0619`. -/
+@[expose]
+noncomputable def gOddfinexStage31 (x n a t b y : Var) (fresh_y_ne_x : y ≠ x) (fresh_y_ne_n : y ≠ n)
+    (fresh_y_ne_a : y ≠ a) (fresh_y_ne_b : y ≠ b) (freshnessCertificate0586 : y ∉ ((Class.cv t)).fv)
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxClass0118 : Class := (synCopk (.cv t) syntaxClass0060)
   have freshnessCertificate0587 : y ∉ ((Class.cv b)).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CoreFVSimp.fv_class_cv];
@@ -4423,12 +5504,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0597 freshnessCertificate0602))
-  clear fresh_y_ne_x fresh_y_ne_n fresh_y_ne_a fresh_y_ne_t fresh_y_ne_b freshnessCertificate0126
-    p0055 p0196 p0197 p0198 p0209 p0210 p0211 p0215 freshnessCertificate0588
-    freshnessCertificate0589 freshnessCertificate0590 freshnessCertificate0591
-    freshnessCertificate0593 freshnessCertificate0595 freshnessCertificate0596
-    freshnessCertificate0597 freshnessCertificate0599 freshnessCertificate0600
-    freshnessCertificate0601 freshnessCertificate0602
   have freshnessCertificate0604 : y ∉ (syntaxClass0049).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -4503,6 +5578,47 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cidk];
       exact (show y ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))
+  exact continuation freshnessCertificate0587 freshnessCertificate0594 freshnessCertificate0598
+      freshnessCertificate0608 freshnessCertificate0613 freshnessCertificate0618
+      freshnessCertificate0619
+
+/-- Stage 32 of the certificate `gOddfinex`, deriving `freshnessCertificate0620` through `p0237`. -/
+@[expose]
+noncomputable def gOddfinexStage32 (x n a t b y : Var) (fresh_t_ne_y : t ≠ y)
+    (freshnessCertificate0154 : _) (p0019 : _) (p0020 : _) (p0022 : _) (p0025 : _) (p0035 : _)
+    (p0039 : _) (p0050 : _) (freshnessCertificate0463 : _) (p0216 : _)
+    (freshnessCertificate0608 : _) (freshnessCertificate0613 : y ∉ ((synCins2k (synCins2k (synCins3k
+    (synCsik (synCssetk)))))).fv) (freshnessCertificate0618 : _)
+    (freshnessCertificate0619 : y ∉ ((synCidk)).fv) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxFormula0087 : Wff := (.classMem (.cv t) syntaxClass0010)
+  let syntaxClass0116 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))))
+  let syntaxFormula0117 : Wff := (.classEq (.cv t) syntaxClass0116)
+  let syntaxClass0118 : Class := (synCopk (.cv t) syntaxClass0060)
+  let syntaxFormula0119 : Wff := (.classMem syntaxClass0118 syntaxClass0022)
+  let syntaxFormula0120 : Wff := (synWa syntaxFormula0087 syntaxFormula0119)
+  let syntaxFormula0121 : Wff := (synWa syntaxFormula0117 syntaxFormula0119)
+  let syntaxFormula0122 : Wff := (synWex y syntaxFormula0121)
+  let syntaxFormula0123 : Wff := (synWrex t syntaxClass0010 syntaxFormula0119)
+  let syntaxFormula0124 : Wff := (synWex t syntaxFormula0121)
+  let syntaxFormula0125 : Wff := (synWex y syntaxFormula0124)
+  let syntaxClass0126 : Class := (synCopk syntaxClass0116 syntaxClass0060)
+  let syntaxFormula0127 : Wff := (.classMem syntaxClass0126 syntaxClass0022)
   have freshnessCertificate0620 : y ∉ ((synCins3k (synCidk))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
@@ -4538,15 +5654,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0608 freshnessCertificate0625))
-  clear freshnessCertificate0586 freshnessCertificate0592 freshnessCertificate0603
-    freshnessCertificate0604 freshnessCertificate0605 freshnessCertificate0606
-    freshnessCertificate0607 freshnessCertificate0608 freshnessCertificate0609
-    freshnessCertificate0610 freshnessCertificate0611 freshnessCertificate0612
-    freshnessCertificate0613 freshnessCertificate0614 freshnessCertificate0615
-    freshnessCertificate0616 freshnessCertificate0617 freshnessCertificate0618
-    freshnessCertificate0619 freshnessCertificate0620 freshnessCertificate0621
-    freshnessCertificate0622 freshnessCertificate0623 freshnessCertificate0624
-    freshnessCertificate0625
   have freshnessCertificate0627 :
     y ∉ ((Wff.classMem syntaxClass0118 syntaxClass0022)).fv :=
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0626)
@@ -4631,13 +5738,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0226 :=
     @gCeqsexv syntaxFormula0119 syntaxFormula0127 t syntaxClass0116
       freshnessCertificate0636 freshnessCertificate0640 p0223 p0225
-  clear fresh_t_ne_y freshnessCertificate0154 freshnessCertificate0463 p0216
-    freshnessCertificate0626 freshnessCertificate0627 p0217 p0218 p0219 p0220 p0221 p0223 p0224
-    p0225 freshnessCertificate0628 freshnessCertificate0629 freshnessCertificate0630
-    freshnessCertificate0631 freshnessCertificate0632 freshnessCertificate0633
-    freshnessCertificate0634 freshnessCertificate0635 freshnessCertificate0636
-    freshnessCertificate0637 freshnessCertificate0638 freshnessCertificate0639
-    freshnessCertificate0640
   have p0227 :=
     @gElsymdif syntaxClass0126
       (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021
@@ -4659,6 +5759,43 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0235 := @gOpksnelsik (synCsn (.cv y)) (.cv a) (synCssetk) p0234 p0022
   have p0236 := @gVex y
   have p0237 := @gElssetk (.cv y) (.cv a) p0236 p0022
+  exact continuation p0222 p0226 p0227 p0228 p0229 p0230 p0231 p0232 p0233 p0234 p0235 p0236 p0237
+
+/-- Stage 33 of the certificate `gOddfinex`, deriving `p0238_e02_recanon` through `p0263`. -/
+@[expose]
+noncomputable def gOddfinexStage33 (x n a b y : Var) (p0025 : _) (p0035 : _) (p0039 : _) (p0050 : _)
+    (p0056 : _) (p0058 : _) (p0141 : _) (p0199 : _) (p0228 : _) (p0229 : _) (p0230 : _) (p0231 : _)
+    (p0232 : _) (p0233 : _) (p0234 : _) (p0235 : _) (p0236 : _) (p0237 : Nominal.NPrf (synWb
+    (.classMem (synCopk (synCsn (.cv y)) (.cv a)) (synCssetk)) (.classMem (.cv y) (.cv a))))
+    {Result : Type} (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxClass0116 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))))
+  let syntaxClass0126 : Class := (synCopk syntaxClass0116 syntaxClass0060)
+  let syntaxFormula0128 : Wff :=
+    (.classMem syntaxClass0126 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
+  let syntaxClass0129 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
+      syntaxClass0049)
+  let syntaxFormula0130 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y))))))
+        (synCsn (synCsn (synCsn (synCsn (.cv b))))))
+      (synCsik (synCsik (synCsik (synCsik (synCssetk))))))
+  let syntaxFormula0131 : Wff := (.classMem syntaxClass0126 syntaxClass0007)
+  let syntaxFormula0132 : Wff :=
+    (.classEq (synCsn (synCsn (synCsn (synCsn (.cv y)))))
+      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+  let syntaxClass0133 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv y)))))
+      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+  let syntaxFormula0134 : Wff := (.classMem syntaxClass0133 (synCidk))
   have p0238_e02_recanon :
     Nominal.NPrf
       (synWb (.classMem (synCopk (synCsn (.cv y)) (.cv a)) (synCssetk)) (.objMem y a)) :=
@@ -4760,8 +5897,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gOtkelins2k (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
       (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049
       (synCins3k (synCidk)) p0228 p0050 p0039
-  clear p0022 p0039 p0050 p0056 p0058 p0141 p0199 p0228 p0229 p0231 p0233 p0235 p0237 p0238 p0240
-    p0241 p0242 p0243 p0244 p0246 p0247 p0248 p0249 p0250 p0251
   have p0254 :=
     @gOtkelins3k (synCsn (synCsn (synCsn (synCsn (.cv y)))))
       (synCsn (synCsn (synCsn (synCsn (.cv x))))) (synCopk (synCsn (.cv a)) (.cv n))
@@ -4805,6 +5940,61 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.classMem (synCsn (synCsn (synCsn (synCsn (.cv x))))) (synCvv))
       (synWb syntaxFormula0134 syntaxFormula0132) p0230 p0035 p0261
   have p0263 := @gElsnc (.cv y) (.cv x) p0236
+  exact continuation p0239 p0252 p0253 p0254 p0260 p0262 p0263
+
+/-- Stage 34 of the certificate `gOddfinex`, deriving `p0264_e02_recanon` through `p0278`. -/
+@[expose]
+noncomputable def gOddfinexStage34 (x n a t b y : Var) (p0213 : _) (p0214 : _)
+    (freshnessCertificate0587 : y ∉ ((Class.cv b)).fv)
+    (freshnessCertificate0594 : y ∉ ((synCsn (.cv x))).fv)
+    (freshnessCertificate0598 : y ∉ ((Class.cv a)).fv) (p0222 : _) (p0226 : _) (p0227 : _)
+    (p0239 : _) (p0252 : _) (p0253 : _) (p0254 : _) (p0260 : _) (p0262 : _)
+    (p0263 : Nominal.NPrf (synWb (.classMem (.cv y) (synCsn (.cv x))) (.classEq (.cv y) (.cv x))))
+    {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxClass0116 : Class :=
+    (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))))
+  let syntaxFormula0117 : Wff := (.classEq (.cv t) syntaxClass0116)
+  let syntaxClass0118 : Class := (synCopk (.cv t) syntaxClass0060)
+  let syntaxFormula0119 : Wff := (.classMem syntaxClass0118 syntaxClass0022)
+  let syntaxFormula0121 : Wff := (synWa syntaxFormula0117 syntaxFormula0119)
+  let syntaxFormula0123 : Wff := (synWrex t syntaxClass0010 syntaxFormula0119)
+  let syntaxFormula0124 : Wff := (synWex t syntaxFormula0121)
+  let syntaxFormula0125 : Wff := (synWex y syntaxFormula0124)
+  let syntaxClass0126 : Class := (synCopk syntaxClass0116 syntaxClass0060)
+  let syntaxFormula0127 : Wff := (.classMem syntaxClass0126 syntaxClass0022)
+  let syntaxFormula0128 : Wff :=
+    (.classMem syntaxClass0126 (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))))
+  let syntaxClass0129 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
+      syntaxClass0049)
+  let syntaxFormula0131 : Wff := (.classMem syntaxClass0126 syntaxClass0007)
+  let syntaxFormula0132 : Wff :=
+    (.classEq (synCsn (synCsn (synCsn (synCsn (.cv y)))))
+      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+  let syntaxClass0133 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv y)))))
+      (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+  let syntaxFormula0134 : Wff := (.classMem syntaxClass0133 (synCidk))
+  let syntaxFormula0135 : Wff :=
+    (.classMem syntaxClass0126 (synCins2k (synCins3k (synCidk))))
+  let syntaxFormula0136 : Wff := (.classMem syntaxClass0126 syntaxClass0021)
+  let syntaxFormula0137 : Wff := (synWb syntaxFormula0128 syntaxFormula0136)
+  let syntaxFormula0138 : Wff := (.classMem syntaxClass0060 syntaxClass0023)
   have p0264_e02_recanon :
     Nominal.NPrf (synWb (.classMem (.cv y) (synCsn (.cv x))) (.objEq y x)) :=
     Nominal.RecanonTransportDev.transport
@@ -4868,8 +6058,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0270 :=
     @gBibi12i syntaxFormula0128 (.objMem y a) syntaxFormula0136
       (.classMem (.cv y) (synCun (.cv b) (synCsn (.cv x)))) p0239 p0269
-  clear p0025 p0035 p0230 p0232 p0234 p0236 p0239 p0245 p0252 p0253 p0254 p0255 p0256 p0257 p0258
-    p0259 p0260 p0261 p0262 p0263 p0264 p0265 p0266 p0267 p0268 p0269
   have p0271 :=
     @gNotbii syntaxFormula0137
       (synWb (.objMem y a) (.classMem (.cv y) (synCun (.cv b) (synCsn (.cv x))))) p0270
@@ -4907,6 +6095,98 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0278 :=
     @gAlex (synWb (.objMem y a) (.classMem (.cv y) (synCun (.cv b) (synCsn (.cv x)))))
       y
+  exact continuation p0275 p0276 p0277 p0278
+
+/-- Stage 35 of the certificate `gOddfinex`, deriving `p0279_e00_recanon` through `p0289`. -/
+@[expose]
+noncomputable def gOddfinexStage35 (x n a t b y : Var) (fresh_b_ne_x : b ≠ x) (p0002 : _)
+    (p0019 : _) (p0020 : _) (p0026 : _) (freshnessCertificate0272 : x ∉ ((Class.cv a)).fv)
+    (freshnessCertificate0274 : x ∉ ((Class.cv n)).fv) (p0034 : _) (p0038 : _)
+    (freshnessCertificate0371 : b ∉ ((Class.cv a)).fv)
+    (freshnessCertificate0373 : b ∉ ((Class.cv n)).fv) (p0049 : _) (p0053 : _) (p0054 : _)
+    (p0212 : _) (p0275 : _) (p0276 : _) (p0277 : Nominal.NPrf (synWb (.classEq (.cv a) (synCun (.cv
+    b) (synCsn (.cv x)))) (.all y (synWb (.classMem (.cv y) (.cv a)) (.classMem (.cv y) (synCun (.cv
+    b) (synCsn (.cv x)))))))) (p0278 : _) {Result : Type} (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxFormula0042 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (synCsn (.cv a)) (.cv n))) syntaxClass0026)
+  let syntaxFormula0043 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synCpw1 (synC1c)))) syntaxFormula0042)
+  let syntaxFormula0045 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (.cv x))))))
+      syntaxFormula0042)
+  let syntaxFormula0047 : Wff := (synWex t syntaxFormula0045)
+  let syntaxFormula0048 : Wff := (synWex x syntaxFormula0047)
+  let syntaxClass0049 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (.cv x)))))
+      (synCopk (synCsn (.cv a)) (.cv n)))
+  let syntaxFormula0050 : Wff := (.classMem syntaxClass0049 syntaxClass0026)
+  let syntaxClass0051 : Class := (synCopk (.cv t) syntaxClass0049)
+  let syntaxFormula0052 : Wff := (.classMem syntaxClass0051 syntaxClass0025)
+  let syntaxFormula0055 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))))
+      syntaxFormula0052)
+  let syntaxFormula0058 : Wff := (synWex t syntaxFormula0055)
+  let syntaxFormula0059 : Wff := (synWex b syntaxFormula0058)
+  let syntaxClass0060 : Class :=
+    (synCopk (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049)
+  let syntaxFormula0061 : Wff := (.classMem syntaxClass0060 syntaxClass0025)
+  let syntaxFormula0114 : Wff := (.classMem syntaxClass0060 syntaxClass0020)
+  let syntaxFormula0115 : Wff :=
+    (synWa (.classMem (.cv b) (synCplc (.cv n) (.cv n)))
+      (.classMem (.cv x) (synCcompl (.cv b))))
+  let syntaxFormula0138 : Wff := (.classMem syntaxClass0060 syntaxClass0023)
+  let syntaxFormula0139 : Wff := (.classMem syntaxClass0060 syntaxClass0024)
+  let syntaxFormula0140 : Wff :=
+    (synWa syntaxFormula0115 (.classEq (.cv a) (synCun (.cv b) (synCsn (.cv x)))))
+  let syntaxFormula0141 : Wff := (synWex b syntaxFormula0140)
+  let syntaxFormula0142 : Wff :=
+    (.classMem (synCopk (synCsn (.cv a)) (.cv n)) syntaxClass0027)
+  let syntaxFormula0143 : Wff := (synWex x syntaxFormula0141)
   have p0279_e00_recanon :
     Nominal.NPrf
       (synWb (.classEq (.cv a) (synCun (.cv b) (synCsn (.cv x)))) (.all y
@@ -4962,9 +6242,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0282 :=
     @gN3bitri syntaxFormula0058 syntaxFormula0061
       (synWa syntaxFormula0114 syntaxFormula0139) syntaxFormula0140 p0053 p0054 p0281
-  clear p0053 p0054 p0212 p0213 p0214 freshnessCertificate0587 freshnessCertificate0594
-    freshnessCertificate0598 p0222 p0226 p0227 p0270 p0271 p0272 p0273 p0274 p0275 p0276
-    freshnessCertificate0641 freshnessCertificate0642 p0277 p0278 p0279 p0280 p0281
   have p0283 := @gExbii syntaxFormula0058 syntaxFormula0140 b p0282
   have p0284 :=
     @gN3bitri syntaxFormula0047 syntaxFormula0050 syntaxFormula0059 syntaxFormula0141
@@ -5001,6 +6278,93 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gR2ex (.classEq (.cv a) (synCun (.cv b) (synCsn (.cv x)))) b x
       (synCplc (.cv n) (.cv n)) (synCcompl (.cv b)) freshnessCertificate0646
       (show b ≠ x from fresh_b_ne_x)
+  exact continuation p0286 p0287 p0288 p0289
+
+/-- Stage 36 of the certificate `gOddfinex`, deriving `p0290` through `p0301`. -/
+@[expose]
+noncomputable def gOddfinexStage36 (x n a t b : Var) (p0004 : _) (p0005 : _)
+    (freshnessCertificate0172 : a ∉ ((Class.cv n)).fv)
+    (freshnessCertificate0173 : a ∉ ((Class.cv x)).fv)
+    (freshnessCertificate0189 : a ∉ ((synC1c)).fv) (p0013 : _) (p0017 : _) (p0018 : _) (p0024 : _)
+    (p0286 : _) (p0287 : _) (p0288 : _) (p0289 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxClass0030 : Class :=
+    (synCimak syntaxClass0029 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxFormula0033 : Wff :=
+    (.classMem (synCopk (.cv t) (synCopk (.cv n) (.cv x))) syntaxClass0029)
+  let syntaxFormula0035 : Wff :=
+    (synWa (.classEq (.cv t) (synCsn (synCsn (synCsn (.cv a))))) syntaxFormula0033)
+  let syntaxFormula0037 : Wff :=
+    (synWrex t (synCpw1 (synCpw1 (synC1c))) syntaxFormula0033)
+  let syntaxFormula0038 : Wff := (synWex t syntaxFormula0035)
+  let syntaxFormula0039 : Wff := (synWex a syntaxFormula0038)
+  let syntaxFormula0040 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
+      syntaxClass0029)
+  let syntaxFormula0041 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
+      (synCins2k (synCssetk)))
+  let syntaxFormula0115 : Wff :=
+    (synWa (.classMem (.cv b) (synCplc (.cv n) (.cv n)))
+      (.classMem (.cv x) (synCcompl (.cv b))))
+  let syntaxFormula0140 : Wff :=
+    (synWa syntaxFormula0115 (.classEq (.cv a) (synCun (.cv b) (synCsn (.cv x)))))
+  let syntaxFormula0141 : Wff := (synWex b syntaxFormula0140)
+  let syntaxFormula0142 : Wff :=
+    (.classMem (synCopk (synCsn (.cv a)) (.cv n)) syntaxClass0027)
+  let syntaxFormula0143 : Wff := (synWex x syntaxFormula0141)
+  let syntaxFormula0144 : Wff :=
+    (.classMem (synCopk (synCsn (synCsn (synCsn (.cv a)))) (synCopk (.cv n) (.cv x)))
+      syntaxClass0028)
+  let syntaxFormula0145 : Wff := (synWb syntaxFormula0041 syntaxFormula0144)
+  let syntaxFormula0146 : Wff := (.classMem (synCopk (.cv n) (.cv x)) syntaxClass0030)
   have p0290 := @gExcom syntaxFormula0140 b x
   have p0291 :=
     @gN3bitri (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c)))
@@ -5011,10 +6375,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN3bitr4i syntaxFormula0142 syntaxFormula0143 syntaxFormula0144
       (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) p0286 p0287
       p0291
-  clear fresh_b_ne_x p0002 p0019 p0020 p0026 freshnessCertificate0272 freshnessCertificate0274
-    p0034 p0038 freshnessCertificate0371 freshnessCertificate0373 p0049 p0282 p0283 p0284 p0285
-    p0286 p0287 freshnessCertificate0643 freshnessCertificate0644 p0288 freshnessCertificate0645
-    freshnessCertificate0646 p0289 p0290 p0291
   have p0293 :=
     @gBibi12i syntaxFormula0041 (.objMem a x) syntaxFormula0144
       (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) p0024 p0292
@@ -5070,6 +6430,77 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gAlex
       (synWb (.objMem a x) (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))))
       a
+  exact continuation p0298 p0299 p0300 p0301
+
+/-- Stage 37 of the certificate `gOddfinex`, deriving `p0302_e00_recanon` through
+`freshnessCertificate0660`. -/
+@[expose]
+noncomputable def gOddfinexStage37 (x n a : Var) (p0001 : _) (p0003 : _)
+    (freshnessCertificate0280 : x ∉ ((synCins2k (synCssetk))).fv)
+    (freshnessCertificate0292 : x ∉ ((synCpw1 (synCpw1 (synC1c)))).fv)
+    (freshnessCertificate0315 : x ∉ ((synCpw1 (synCpw1 (synCpw1 (synC1c))))).fv)
+    (freshnessCertificate0354 : _) (p0298 : _) (p0299 : _) (p0300 : Nominal.NPrf (synWb (.classEq
+    (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) (.all a (synWb (.classMem (.cv a) (.cv x))
+    (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))))))) (p0301 : _) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxClass0030 : Class :=
+    (synCimak syntaxClass0029 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0031 : Class := (synCcompl syntaxClass0030)
+  let syntaxClass0032 : Class := (synCimak syntaxClass0031 (synCnnc))
+  let syntaxFormula0146 : Wff := (.classMem (synCopk (.cv n) (.cv x)) syntaxClass0030)
+  let syntaxFormula0147 : Wff := (.classMem (synCopk (.cv n) (.cv x)) syntaxClass0031)
+  let syntaxFormula0148 : Wff := (.classMem (.cv x) syntaxClass0032)
+  let syntaxFormula0149 : Wff :=
+    (synWrex n (synCnnc) (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))))
+  let syntaxClass0150 : Class := (synCdif syntaxClass0032 (synCsn (synC0)))
+  let syntaxFormula0151 : Wff := (synWa syntaxFormula0149 (synWne (.cv x) (synC0)))
   have p0302_e00_recanon :
     Nominal.NPrf
       (synWb (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) (.all a
@@ -5125,10 +6556,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gRexbii syntaxFormula0147
       (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) n (synCnnc)
       p0303
-  clear p0004 p0005 freshnessCertificate0172 freshnessCertificate0173 freshnessCertificate0189
-    p0013 p0017 p0018 p0024 p0292 p0293 p0294 p0295 p0296 p0297 p0298 p0299
-    freshnessCertificate0647 freshnessCertificate0648 freshnessCertificate0649
-    freshnessCertificate0650 p0300 p0301 p0302 p0303
   have p0305 :=
     @gBitri syntaxFormula0148 (synWrex n (synCnnc) syntaxFormula0147) syntaxFormula0149
       p0003 p0304
@@ -5184,6 +6611,67 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0658 freshnessCertificate0659))
+  exact continuation p0307 freshnessCertificate0660
+
+/-- Stage 38 of the certificate `gOddfinex`, deriving `freshnessCertificate0661` through `p0381`. -/
+@[expose]
+noncomputable def gOddfinexStage38 (x n : Var) (p0000 : _) (p0307 : _)
+    (freshnessCertificate0660 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
+  let syntaxClass0000 : Class :=
+    (synCin (synCins2k (synCins2k (synCssetk)))
+      (synCxpk (synCvv) (synCins2k (synCssetk))))
+  let syntaxClass0001 : Class :=
+    (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+      (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0002 : Class := (synCcompl syntaxClass0001)
+  let syntaxClass0003 : Class := (synCsik syntaxClass0002)
+  let syntaxClass0004 : Class := (synCsik syntaxClass0003)
+  let syntaxClass0005 : Class := (synCsik syntaxClass0004)
+  let syntaxClass0006 : Class := (synCins3k syntaxClass0005)
+  let syntaxClass0007 : Class :=
+    (synCins3k (synCsik (synCsik (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0008 : Class :=
+    (synCun syntaxClass0007
+      (synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk)))))))
+  let syntaxClass0009 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008)
+  let syntaxClass0010 : Class :=
+    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
+  let syntaxClass0011 : Class := (synCimak syntaxClass0009 syntaxClass0010)
+  let syntaxClass0012 : Class := (synCcompl syntaxClass0011)
+  let syntaxClass0013 : Class := (synCin syntaxClass0006 syntaxClass0012)
+  let syntaxClass0014 : Class := (synCin syntaxClass0000 syntaxClass0013)
+  let syntaxClass0015 : Class :=
+    (synCimak syntaxClass0014 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0016 : Class :=
+    (synCimak syntaxClass0015 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0017 : Class := (synCins2k syntaxClass0016)
+  let syntaxClass0018 : Class := (synCins2k syntaxClass0017)
+  let syntaxClass0019 : Class :=
+    (synCins3k (synCcnvk (synCsik (synCsik (synCsik (synCcompl (synCssetk)))))))
+  let syntaxClass0020 : Class := (synCin syntaxClass0018 syntaxClass0019)
+  let syntaxClass0021 : Class :=
+    (synCun syntaxClass0007 (synCins2k (synCins3k (synCidk))))
+  let syntaxClass0022 : Class :=
+    (synCsymdif (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021)
+  let syntaxClass0023 : Class := (synCimak syntaxClass0022 syntaxClass0010)
+  let syntaxClass0024 : Class := (synCcompl syntaxClass0023)
+  let syntaxClass0025 : Class := (synCin syntaxClass0020 syntaxClass0024)
+  let syntaxClass0026 : Class :=
+    (synCimak syntaxClass0025 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
+  let syntaxClass0027 : Class :=
+    (synCimak syntaxClass0026 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))
+  let syntaxClass0028 : Class := (synCins3k syntaxClass0027)
+  let syntaxClass0029 : Class := (synCsymdif (synCins2k (synCssetk)) syntaxClass0028)
+  let syntaxClass0030 : Class :=
+    (synCimak syntaxClass0029 (synCpw1 (synCpw1 (synC1c))))
+  let syntaxClass0031 : Class := (synCcompl syntaxClass0030)
+  let syntaxClass0032 : Class := (synCimak syntaxClass0031 (synCnnc))
+  let syntaxFormula0149 : Wff :=
+    (synWrex n (synCnnc) (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))))
+  let syntaxClass0150 : Class := (synCdif syntaxClass0032 (synCsn (synC0)))
+  let syntaxFormula0151 : Wff := (synWa syntaxFormula0149 (synWne (.cv x) (synC0)))
   have freshnessCertificate0661 : x ∉ (syntaxClass0032).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -5208,13 +6696,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       exact freshnessCertificate0664)
   have p0308 :=
     @gEqabi syntaxFormula0151 x syntaxClass0150 freshnessCertificate0665 p0307
-  clear p0001 p0003 freshnessCertificate0280 freshnessCertificate0292 freshnessCertificate0315
-    freshnessCertificate0354 p0304 p0305 p0306 p0307 freshnessCertificate0651
-    freshnessCertificate0652 freshnessCertificate0653 freshnessCertificate0654
-    freshnessCertificate0655 freshnessCertificate0656 freshnessCertificate0657
-    freshnessCertificate0658 freshnessCertificate0659 freshnessCertificate0660
-    freshnessCertificate0661 freshnessCertificate0662 freshnessCertificate0663
-    freshnessCertificate0664 freshnessCertificate0665
   have p0309 :=
     @gEqtr4i (synCoddfin) (.cab x syntaxFormula0151) syntaxClass0150 p0000 p0308
   have p0310 := @gSsetkex
@@ -5262,8 +6743,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0344 := @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) p0343
   have p0345 :=
     @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))) p0344
-  clear p0000 p0308 p0312 p0313 p0314 p0317 p0318 p0319 p0320 p0322 p0323 p0324 p0325 p0326 p0329
-    p0330 p0331 p0333 p0334 p0335 p0336 p0338 p0339 p0340 p0344
   have p0346 :=
     @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))))
       p0345
@@ -5293,8 +6772,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0367 :=
     @gSymdifex (synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))
       syntaxClass0021 p0332 p0366
-  clear p0310 p0315 p0327 p0332 p0337 p0341 p0345 p0347 p0348 p0349 p0350 p0351 p0352 p0353 p0354
-    p0356 p0357 p0358 p0359 p0360 p0361 p0363 p0364 p0365 p0366
   have p0368 := @gImakex syntaxClass0022 syntaxClass0010 p0367 p0346
   have p0369 := @gComplex syntaxClass0023 p0368
   have p0370 := @gInex syntaxClass0020 syntaxClass0024 p0362 p0369
@@ -5312,6 +6789,165 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0379 := @gSnex (synC0)
   have p0380 := @gDifex syntaxClass0032 (synCsn (synC0)) p0378 p0379
   have p0381 := @gEqeltri (synCoddfin) syntaxClass0150 (synCvv) p0309 p0380
+  exact continuation p0381
+
+/-- Checked nominal proof certificate identified upstream as `g_oddfinex`. -/
+@[expose]
+noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
+  by
+  let proofSupport : Finset Var := (∅ : Finset Var)
+  let x : Var := freshVar proofSupport 0
+  let n : Var := freshVar proofSupport 1
+  let a : Var := freshVar proofSupport 2
+  let t : Var := freshVar proofSupport 3
+  let b : Var := freshVar proofSupport 4
+  let c : Var := freshVar proofSupport 5
+  let y : Var := freshVar proofSupport 6
+  refine gOddfinexStage1 fun fresh_x_ne_n fresh_x_ne_a fresh_x_ne_t fresh_x_ne_b fresh_x_ne_c
+      fresh_x_ne_y fresh_n_ne_a fresh_n_ne_t fresh_n_ne_b fresh_n_ne_c fresh_n_ne_y fresh_a_ne_t
+      fresh_a_ne_b fresh_a_ne_c fresh_a_ne_y fresh_t_ne_b fresh_t_ne_c fresh_t_ne_y fresh_b_ne_c
+      fresh_b_ne_y ↦ ?_
+  refine gOddfinexStage2 x n a t b c y fresh_x_ne_n fresh_x_ne_a fresh_x_ne_t fresh_x_ne_b
+      fresh_x_ne_y fresh_n_ne_a fresh_n_ne_t fresh_n_ne_b fresh_n_ne_c fresh_n_ne_y fresh_a_ne_t
+      fresh_a_ne_b fresh_a_ne_y fresh_t_ne_b fresh_t_ne_c fresh_t_ne_y fresh_b_ne_c fresh_b_ne_y fun
+      fresh_n_ne_x fresh_a_ne_x fresh_t_ne_x fresh_b_ne_x fresh_y_ne_x fresh_a_ne_n fresh_t_ne_n
+      fresh_b_ne_n fresh_c_ne_n fresh_y_ne_n fresh_t_ne_a fresh_b_ne_a fresh_y_ne_a fresh_b_ne_t
+      fresh_c_ne_t fresh_y_ne_t fresh_c_ne_b fresh_y_ne_b p0000 p0001 p0002 freshnessCertificate0000
+      freshnessCertificate0001 freshnessCertificate0007 freshnessCertificate0013
+      freshnessCertificate0019 ↦ ?_
+  refine gOddfinexStage3 n freshnessCertificate0000 freshnessCertificate0007
+      freshnessCertificate0013 freshnessCertificate0019 fun freshnessCertificate0024
+      freshnessCertificate0029 freshnessCertificate0036 freshnessCertificate0037
+      freshnessCertificate0040 freshnessCertificate0049 ↦ ?_
+  refine gOddfinexStage4 n freshnessCertificate0000 freshnessCertificate0013
+      freshnessCertificate0024 freshnessCertificate0029 freshnessCertificate0036
+      freshnessCertificate0037 freshnessCertificate0040 freshnessCertificate0049 fun
+      freshnessCertificate0076 ↦ ?_
+  refine gOddfinexStage5 x n t fresh_n_ne_x p0002 freshnessCertificate0001 freshnessCertificate0013
+      freshnessCertificate0076 fun p0003 p0004 freshnessCertificate0086 freshnessCertificate0087
+      freshnessCertificate0093 freshnessCertificate0099 freshnessCertificate0100 ↦ ?_
+  refine gOddfinexStage6 t freshnessCertificate0086 freshnessCertificate0093
+      freshnessCertificate0099 freshnessCertificate0100 fun freshnessCertificate0110
+      freshnessCertificate0115 freshnessCertificate0121 freshnessCertificate0122
+      freshnessCertificate0123 freshnessCertificate0126 freshnessCertificate0132 ↦ ?_
+  refine gOddfinexStage7 t freshnessCertificate0086 freshnessCertificate0099
+      freshnessCertificate0110 freshnessCertificate0115 freshnessCertificate0123
+      freshnessCertificate0126 freshnessCertificate0132 fun freshnessCertificate0133
+      freshnessCertificate0135 freshnessCertificate0154 freshnessCertificate0159 ↦ ?_
+  refine gOddfinexStage8 x n a t fresh_a_ne_x fresh_t_ne_x fresh_a_ne_n fresh_t_ne_n fresh_a_ne_t
+      p0004 freshnessCertificate0087 freshnessCertificate0099 freshnessCertificate0122
+      freshnessCertificate0123 freshnessCertificate0159 fun freshnessCertificate0161
+      freshnessCertificate0166 freshnessCertificate0167 freshnessCertificate0168
+      freshnessCertificate0170 p0005 freshnessCertificate0171 p0007 freshnessCertificate0172
+      freshnessCertificate0173 freshnessCertificate0177 freshnessCertificate0178
+      freshnessCertificate0179 ↦ ?_
+  refine gOddfinexStage9 a freshnessCertificate0178 freshnessCertificate0179 fun
+      freshnessCertificate0185 freshnessCertificate0189 freshnessCertificate0191
+      freshnessCertificate0198 freshnessCertificate0202 freshnessCertificate0207
+      freshnessCertificate0211 ↦ ?_
+  refine gOddfinexStage10 a freshnessCertificate0178 freshnessCertificate0185
+      freshnessCertificate0191 freshnessCertificate0198 freshnessCertificate0202
+      freshnessCertificate0211 fun freshnessCertificate0214 freshnessCertificate0215
+      freshnessCertificate0218 freshnessCertificate0225 freshnessCertificate0239
+      freshnessCertificate0240 ↦ ?_
+  refine gOddfinexStage11 x n a t p0007 freshnessCertificate0177 freshnessCertificate0179
+      freshnessCertificate0202 freshnessCertificate0207 freshnessCertificate0214
+      freshnessCertificate0215 freshnessCertificate0218 freshnessCertificate0239
+      freshnessCertificate0240 fun p0013 p0014 ↦ ?_
+  refine gOddfinexStage12 x n a t fresh_x_ne_t fresh_t_ne_a p0002 freshnessCertificate0122
+      freshnessCertificate0161 freshnessCertificate0166 freshnessCertificate0167
+      freshnessCertificate0170 p0014 fun freshnessCertificate0264 p0017 p0018 p0019 p0020 p0022
+      p0024 p0025 freshnessCertificate0270 p0026 p0027 freshnessCertificate0271 p0028 ↦ ?_
+  refine gOddfinexStage13 x n a t fresh_x_ne_n fresh_x_ne_a freshnessCertificate0271 p0028 fun p0029
+      freshnessCertificate0272 freshnessCertificate0273 freshnessCertificate0274
+      freshnessCertificate0278 freshnessCertificate0279 freshnessCertificate0280
+      freshnessCertificate0286 freshnessCertificate0292 freshnessCertificate0296 ↦ ?_
+  refine gOddfinexStage14 x freshnessCertificate0279 freshnessCertificate0286
+      freshnessCertificate0292 freshnessCertificate0296 fun freshnessCertificate0303
+      freshnessCertificate0308 freshnessCertificate0314 freshnessCertificate0315
+      freshnessCertificate0316 freshnessCertificate0319 freshnessCertificate0327 ↦ ?_
+  refine gOddfinexStage15 x freshnessCertificate0279 freshnessCertificate0292
+      freshnessCertificate0303 freshnessCertificate0308 freshnessCertificate0316
+      freshnessCertificate0319 freshnessCertificate0327 fun freshnessCertificate0354 ↦ ?_
+  refine gOddfinexStage16 x n a t b fresh_b_ne_x fresh_b_ne_t freshnessCertificate0123
+      freshnessCertificate0159 freshnessCertificate0161 freshnessCertificate0168
+      freshnessCertificate0270 p0027 p0029 freshnessCertificate0278 freshnessCertificate0354 fun
+      p0034 p0035 freshnessCertificate0360 freshnessCertificate0362 p0038 p0039 p0040 p0041
+      freshnessCertificate0365 p0043 freshnessCertificate0367 ↦ ?_
+  refine gOddfinexStage17 x n a t b fresh_b_ne_n fresh_b_ne_a freshnessCertificate0365
+      freshnessCertificate0367 fun freshnessCertificate0371 freshnessCertificate0373
+      freshnessCertificate0379 freshnessCertificate0380 freshnessCertificate0387
+      freshnessCertificate0393 freshnessCertificate0399 ↦ ?_
+  refine gOddfinexStage18 b freshnessCertificate0380 freshnessCertificate0387
+      freshnessCertificate0393 freshnessCertificate0399 fun freshnessCertificate0404
+      freshnessCertificate0409 freshnessCertificate0420 freshnessCertificate0429 ↦ ?_
+  refine gOddfinexStage19 x n a t b freshnessCertificate0379 freshnessCertificate0380
+      freshnessCertificate0393 freshnessCertificate0404 freshnessCertificate0409
+      freshnessCertificate0420 freshnessCertificate0429 fun p0044 ↦ ?_
+  refine gOddfinexStage20 x n a t b fresh_t_ne_b freshnessCertificate0099 freshnessCertificate0135
+      freshnessCertificate0159 freshnessCertificate0167 p0019 p0020 p0025 p0035
+      freshnessCertificate0362 p0040 p0041 p0043 p0044 fun p0049 p0050 freshnessCertificate0463
+      p0053 p0054 p0055 p0056 p0057 p0058 p0059 p0060 freshnessCertificate0467 p0061 ↦ ?_
+  refine gOddfinexStage21 n t b c fresh_c_ne_n fresh_c_ne_t fresh_c_ne_b fun p0063
+      freshnessCertificate0469 freshnessCertificate0471 freshnessCertificate0475
+      freshnessCertificate0476 freshnessCertificate0483 freshnessCertificate0489
+      freshnessCertificate0495 ↦ ?_
+  refine gOddfinexStage22 c freshnessCertificate0476 freshnessCertificate0483
+      freshnessCertificate0489 freshnessCertificate0495 fun freshnessCertificate0525 ↦ ?_
+  refine gOddfinexStage23 n a t b c fresh_a_ne_b fresh_a_ne_c fresh_t_ne_c freshnessCertificate0123
+      freshnessCertificate0133 freshnessCertificate0135 freshnessCertificate0171
+      freshnessCertificate0467 p0063 freshnessCertificate0475 freshnessCertificate0525 fun p0069
+      p0070 freshnessCertificate0533 p0073 p0074 p0075 p0076 p0078 freshnessCertificate0539
+      freshnessCertificate0540 freshnessCertificate0541 ↦ ?_
+  refine gOddfinexStage24 n a t b c freshnessCertificate0133 freshnessCertificate0171
+      freshnessCertificate0172 freshnessCertificate0225 p0014 freshnessCertificate0264 p0019 p0020
+      p0022 p0058 p0060 p0070 freshnessCertificate0533 p0075 p0076 p0078 freshnessCertificate0539
+      freshnessCertificate0541 fun p0084 p0085 freshnessCertificate0553 p0088 p0089 p0090 p0091
+      p0092 p0093 ↦ ?_
+  refine gOddfinexStage25 x n a t b c freshnessCertificate0121 freshnessCertificate0126 p0014 p0019
+      p0020 p0022 freshnessCertificate0271 freshnessCertificate0273 p0058 p0060 p0070 p0074 p0085
+      freshnessCertificate0553 p0090 p0091 p0092 p0093 fun p0097 p0099 p0103 p0104 p0106 p0107 p0119
+      p0120 p0121 p0123 freshnessCertificate0558 ↦ ?_
+  refine gOddfinexStage26 x n a t b c fresh_x_ne_b fresh_x_ne_c freshnessCertificate0121
+      freshnessCertificate0271 freshnessCertificate0274 freshnessCertificate0314
+      freshnessCertificate0360 freshnessCertificate0553 p0123 freshnessCertificate0558 fun
+      freshnessCertificate0560 freshnessCertificate0564 p0129 p0133 ↦ ?_
+  refine gOddfinexStage27 x n a b c p0002 p0014 p0019 p0020 p0022 p0035 p0058 p0060 p0070 p0074
+      p0085 p0097 p0099 p0106 p0107 fun p0134 p0138 p0140 p0141 p0143 p0145 p0151 p0158 p0159 p0160
+      p0161 p0162 p0163 p0165_e01_recanon ↦ ?_
+  refine gOddfinexStage28 x n a t b c freshnessCertificate0272 p0120 p0121 freshnessCertificate0560
+      freshnessCertificate0564 p0129 p0133 p0134 p0145 p0158 p0159 p0160 p0161 p0162 p0163
+      p0165_e01_recanon fun p0177 p0178 p0181 ↦ ?_
+  refine gOddfinexStage29 x n a t b c fresh_a_ne_c freshnessCertificate0172 p0057 p0059 p0061
+      freshnessCertificate0469 freshnessCertificate0471 p0069 p0073 freshnessCertificate0540 p0084
+      p0088 p0089 p0103 p0104 p0119 p0177 p0178 p0181 fun p0196 ↦ ?_
+  refine gOddfinexStage30 x n a t b y fresh_y_ne_t p0002 freshnessCertificate0126
+      freshnessCertificate0154 p0025 p0035 freshnessCertificate0463 p0055 p0056 p0058 p0138 p0140
+      p0141 p0143 p0151 p0196 fun p0199 p0212 p0213 p0214 freshnessCertificate0586 p0216 ↦ ?_
+  refine gOddfinexStage31 x n a t b y fresh_y_ne_x fresh_y_ne_n fresh_y_ne_a fresh_y_ne_b
+      freshnessCertificate0586 fun freshnessCertificate0587 freshnessCertificate0594
+      freshnessCertificate0598 freshnessCertificate0608 freshnessCertificate0613
+      freshnessCertificate0618 freshnessCertificate0619 ↦ ?_
+  refine gOddfinexStage32 x n a t b y fresh_t_ne_y freshnessCertificate0154 p0019 p0020 p0022 p0025
+      p0035 p0039 p0050 freshnessCertificate0463 p0216 freshnessCertificate0608
+      freshnessCertificate0613 freshnessCertificate0618 freshnessCertificate0619 fun p0222 p0226
+      p0227 p0228 p0229 p0230 p0231 p0232 p0233 p0234 p0235 p0236 p0237 ↦ ?_
+  refine gOddfinexStage33 x n a b y p0025 p0035 p0039 p0050 p0056 p0058 p0141 p0199 p0228 p0229
+      p0230 p0231 p0232 p0233 p0234 p0235 p0236 p0237 fun p0239 p0252 p0253 p0254 p0260 p0262
+      p0263 ↦ ?_
+  refine gOddfinexStage34 x n a t b y p0213 p0214 freshnessCertificate0587 freshnessCertificate0594
+      freshnessCertificate0598 p0222 p0226 p0227 p0239 p0252 p0253 p0254 p0260 p0262 p0263 fun p0275
+      p0276 p0277 p0278 ↦ ?_
+  refine gOddfinexStage35 x n a t b y fresh_b_ne_x p0002 p0019 p0020 p0026 freshnessCertificate0272
+      freshnessCertificate0274 p0034 p0038 freshnessCertificate0371 freshnessCertificate0373 p0049
+      p0053 p0054 p0212 p0275 p0276 p0277 p0278 fun p0286 p0287 p0288 p0289 ↦ ?_
+  refine gOddfinexStage36 x n a t b p0004 p0005 freshnessCertificate0172 freshnessCertificate0173
+      freshnessCertificate0189 p0013 p0017 p0018 p0024 p0286 p0287 p0288 p0289 fun p0298 p0299 p0300
+      p0301 ↦ ?_
+  refine gOddfinexStage37 x n a p0001 p0003 freshnessCertificate0280 freshnessCertificate0292
+      freshnessCertificate0315 freshnessCertificate0354 p0298 p0299 p0300 p0301 fun p0307
+      freshnessCertificate0660 ↦ ?_
+  refine gOddfinexStage38 x n p0000 p0307 freshnessCertificate0660 fun p0381 ↦ ?_
   exact p0381
 
 

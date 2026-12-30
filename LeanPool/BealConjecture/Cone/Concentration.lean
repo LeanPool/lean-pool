@@ -33,7 +33,7 @@ theorem kraft {Z : Type} [Finite Z] [Nonempty Z]
     refine le_trans ?_ (pow_le_pow_left₀ (by positivity) hc n)
     exact le_of_eq (by simpa [W] using
       (Fintype.prod_sum (fun (_ : Fin n) x => Real.exp (-c x))).symm)
-  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos),Real.exp_add,Real.exp_nat_mul,
+  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos),Real.exp_add,Real.exp_natCast_mul,
     ← div_le_iff₀' (Real.exp_pos B), div_eq_mul_inv,← Real.exp_neg]
   calc
     _ = ∑ _z : Z, Real.exp (-B) := by simp [Nat.card_eq_fintype_card]
@@ -116,7 +116,7 @@ private theorem small_bad (X : Type) [Fintype X] [Nonempty X] (hε : 0 < ε) :
     rwa [mul_add,mul_div_cancel₀ _ hN.ne',mul_one, add_comm] at h
   have hc' (w : s) : ∑ i, c (w.val i) ≤ -t * (n * ((1+ε)/N)) := by
     simp only [c, ← Finset.mul_sum]
-    exact mul_le_mul_of_nonpos_left (le_of_lt (color_bad (hx w w.2))) (neg_nonpos.mpr ht.le)
+    exact mul_le_mul_of_nonpos_left (le_of_lt (color_bad (hx w w.property))) (neg_nonpos.mpr ht.le)
   change (n:ℝ) * _ ≤ n * Real.log N - _
   linear_combination kraft Subtype.val_injective c hc hc'
 

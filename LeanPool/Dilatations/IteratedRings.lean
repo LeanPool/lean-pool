@@ -46,27 +46,27 @@ variable {A' : Type*} [CommRing A'] (M : Multicenter A') (K : Set M.index)
 `{[Mᵢ,aᵢ]}_{i∈K}` of §2.2 of the printed paper. -/
 def restrict : Multicenter A' where
   index := K
-  ideal := fun i => M.ideal i.1
-  elem  := fun i => M.elem i.1
+  ideal := fun i => M.ideal i.val
+  elem  := fun i => M.elem i.val
 
-@[simp] lemma restrict_ideal (i : K) : (M.restrict K).ideal i = M.ideal i.1 := rfl
-@[simp] lemma restrict_elem (i : K) : (M.restrict K).elem i = M.elem i.1 := rfl
+@[simp] lemma restrict_ideal (i : K) : (M.restrict K).ideal i = M.ideal i.val := rfl
+@[simp] lemma restrict_elem (i : K) : (M.restrict K).elem i = M.elem i.val := rfl
 @[simp] lemma restrict_LargeIdeal (i : K) :
-    (M.restrict K).LargeIdeal i = M.LargeIdeal i.1 := rfl
+    (M.restrict K).LargeIdeal i = M.LargeIdeal i.val := rfl
 
 /-- **The second-stage multicenter of Proposition 2.24.** Over `B := A'[M.restrict K]`, the
 complementary indices `j ∈ I ∖ K` carry the ideal `B·(Mⱼ)` (the image of `M.ideal j`) and the
 element `aⱼ/1` (the image of `M.elem j`). -/
 def complement : Multicenter (A'[M.restrict K]) where
   index := (Kᶜ : Set M.index)
-  ideal := fun j => Ideal.map (algebraMap A' A'[M.restrict K]) (M.ideal j.1)
-  elem  := fun j => algebraMap A' A'[M.restrict K] (M.elem j.1)
+  ideal := fun j => Ideal.map (algebraMap A' A'[M.restrict K]) (M.ideal j.val)
+  elem  := fun j => algebraMap A' A'[M.restrict K] (M.elem j.val)
 
 @[simp] lemma complement_ideal (j : (Kᶜ : Set M.index)) :
-    (M.complement K).ideal j = Ideal.map (algebraMap A' A'[M.restrict K]) (M.ideal j.1) := rfl
+    (M.complement K).ideal j = Ideal.map (algebraMap A' A'[M.restrict K]) (M.ideal j.val) := rfl
 
 @[simp] lemma complement_elem (j : (Kᶜ : Set M.index)) :
-    (M.complement K).elem j = algebraMap A' A'[M.restrict K] (M.elem j.1) := rfl
+    (M.complement K).elem j = algebraMap A' A'[M.restrict K] (M.elem j.val) := rfl
 
 end restrict
 
@@ -124,8 +124,8 @@ local notation "C224" => (A'[Multicenter.restrict M K])[Multicenter.complement M
 /-- **First stage of Proposition 2.24**: the canonical `A'`-algebra map `A'[M|_K] → A'[M]`. -/
 def psi224 : B224 →ₐ[A'] A'[M] :=
   Multicenter.desc (M.restrict K)
-    (fun i => nonzerodiv_image_single M i.1)
-    (fun i => reciprocal_for_univ M (AlgHom.id A' A'[M]) i.1)
+    (fun i => nonzerodiv_image_single M i.val)
+    (fun i => reciprocal_for_univ M (AlgHom.id A' A'[M]) i.val)
 
 instance algebra224 : Algebra B224 A'[M] := (psi224 M K).toRingHom.toAlgebra
 
@@ -146,9 +146,9 @@ instance scalarTower224' : IsScalarTower A' B224 C224 :=
 lemma hnzd_chi (j : (Multicenter.complement M K).index) :
     (algebraMap B224 A'[M]) ((Multicenter.complement M K).elem j) ∈ nonZeroDivisors A'[M] := by
   erw [algebraMap224_eq, complement_elem]
-  change psi224 M K (algebraMap A' B224 (M.elem j.1)) ∈ nonZeroDivisors A'[M]
+  change psi224 M K (algebraMap A' B224 (M.elem j.val)) ∈ nonZeroDivisors A'[M]
   rw [(psi224 M K).commutes]
-  exact nonzerodiv_image_single M j.1
+  exact nonzerodiv_image_single M j.val
 
 lemma hgen_chi (j : (Multicenter.complement M K).index) :
     Ideal.span {(algebraMap B224 A'[M]) ((Multicenter.complement M K).elem j)} =
@@ -156,10 +156,10 @@ lemma hgen_chi (j : (Multicenter.complement M K).index) :
   erw [gen_iff_le, complement_ideal, complement_elem, Ideal.map_map]
   have hcomm : (algebraMap B224 A'[M]).comp (algebraMap A' B224) = algebraMap A' A'[M] :=
     RingHom.ext fun a => (IsScalarTower.algebraMap_apply A' B224 A'[M] a).symm
-  rw [hcomm, show (algebraMap B224 A'[M]) (algebraMap A' B224 (M.elem j.1)) =
-      algebraMap A' A'[M] (M.elem j.1) from
-    (IsScalarTower.algebraMap_apply A' B224 A'[M] (M.elem j.1)).symm]
-  exact (gen_iff_le M j.1).mp (reciprocal_for_univ M (AlgHom.id A' A'[M]) j.1)
+  rw [hcomm, show (algebraMap B224 A'[M]) (algebraMap A' B224 (M.elem j.val)) =
+      algebraMap A' A'[M] (M.elem j.val) from
+    (IsScalarTower.algebraMap_apply A' B224 A'[M] (M.elem j.val)).symm]
+  exact (gen_iff_le M j.val).mp (reciprocal_for_univ M (AlgHom.id A' A'[M]) j.val)
 
 lemma hnzd_rho (i : M.index) :
     (algebraMap A' C224) (M.elem i) ∈ nonZeroDivisors C224 := by
@@ -205,10 +205,10 @@ def rho224 : A'[M] →ₐ[A'] C224 :=
 
 lemma rho224_psi224 (b : B224) : rho224 M K (psi224 M K b) = algebraMap B224 C224 b := by
   have h1 := Multicenter.lemma_exists_unique_morphism (M.restrict K)
-    (fun i => hnzd_rho M K i.1) (fun i => hgen_rho M K i.1)
+    (fun i => hnzd_rho M K i.val) (fun i => hgen_rho M K i.val)
     ((rho224 M K).comp (psi224 M K))
   have h2 := Multicenter.lemma_exists_unique_morphism (M.restrict K)
-    (fun i => hnzd_rho M K i.1) (fun i => hgen_rho M K i.1)
+    (fun i => hnzd_rho M K i.val) (fun i => hgen_rho M K i.val)
     (IsScalarTower.toAlgHom A' B224 C224)
   exact AlgHom.congr_fun (h1.trans h2.symm) b
 
@@ -253,7 +253,7 @@ def iteratedDilatationEquiv : C224 ≃ₐ[B224] A'[M] where
     exact AlgHom.congr_fun (h1.trans h2.symm) x
   map_mul' := map_mul (chi224 M K)
   map_add' := map_add (chi224 M K)
-  commutes' := (chi224 M K).commutes
+  map_smul' := map_smul (chi224 M K)
 
 /-! #### Uniqueness in Proposition 2.24 -/
 /-- **Uniqueness of the comparison map of Proposition 2.24.** Any `A[M|_K]`-algebra map from

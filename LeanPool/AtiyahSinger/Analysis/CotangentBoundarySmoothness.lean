@@ -45,7 +45,7 @@ theorem isSmoothOffZeroGlobalSymbol_of_boundary_values (b₀ : GlobalSymbolFunct
     letI := cotangentEuclideanChartedSpace (n := n) (M := M)
     let p : C(CT, M) := cotangentProjection (n := n) (M := M)
     let W : Opens CT := ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
-    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
     ∀ β : ∀ z : W, E z.val.proj →ₗ[ℂ] F z.val.proj,
       IsSmoothBundleMap (n := n + n) (r := r) (q := q) (M := W)
         (E := incl *ᵖ (p *ᵖ E)) (F := incl *ᵖ (p *ᵖ F)) β →
@@ -148,7 +148,7 @@ theorem exists_elliptic_homogeneousSymbol_of_boundary
     letI := cotangentEuclideanChartedSpace (n := n) (M := M)
     let p : C(CT, M) := cotangentProjection (n := n) (M := M)
     let W : Opens CT := ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
-    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
     ∀ β : ∀ z : W, E z.val.proj ≃ₗ[ℂ] F z.val.proj,
       IsSmoothBundleMap (n := n + n) (r := r) (q := q) (M := W)
         (E := incl *ᵖ (p *ᵖ E)) (F := incl *ᵖ (p *ᵖ F)) (fun z ↦ (β z).toLinearMap) →
@@ -233,7 +233,7 @@ def radialCotangentCylinderIso
     let CT := CotangentTotalSpace (n := n) (M := M)
     let p : C(CT, M) := cotangentProjection (n := n) (M := M)
     let W : Opens CT := ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
-    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
     let πW : C(unitInterval × W, W) := ContinuousMap.snd
     let CE := πW *ᵖ (incl *ᵖ (p *ᵖ E))
     let CF := πW *ᵖ (incl *ᵖ (p *ᵖ F))
@@ -257,7 +257,7 @@ def radialCotangentCylinderIso
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E' incl).continuous_iff]
     refine ((hj.comp continuous_snd).comp hp).prodMk ?_
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E p).continuous_iff]
-    exact ((continuous_subtype_val.comp hj).comp (continuous_snd.comp hp)).prodMk he
+    exact ((continuous_subtypeVal.comp hj).comp (continuous_snd.comp hp)).prodMk he
   have hout := I.continuous_total.comp hinput
   have hf := (Pullback.continuous_lift Unit F p).comp
     ((Pullback.continuous_lift Unit F' incl).comp
@@ -270,7 +270,7 @@ def radialCotangentCylinderIso
         rw [(inducing_pullbackTotalSpaceEmbedding Unit F' incl).continuous_iff]
         refine (continuous_snd.comp hp).prodMk ?_
         rw [(inducing_pullbackTotalSpaceEmbedding Unit F p).continuous_iff]
-        exact ((continuous_subtype_val.comp continuous_snd).comp hp).prodMk hf }
+        exact ((continuous_subtypeVal.comp continuous_snd).comp hp).prodMk hf }
   let : IsFiniteRank E' := isFiniteRank_pullback p
   let : IsFiniteRank F' := isFiniteRank_pullback p
   let : IsFiniteRank RE := isFiniteRank_pullback incl

@@ -430,6 +430,11 @@ private theorem canonical_taylor_spatial_split (f : ParabolicSpace → ℝ) (x y
   simp only [Prod.fst_add, Prod.snd_add, zero_add, add_zero]
   ring
 
+private theorem growth_coefficient_nonneg {x A : ℝ} {p : ℕ}
+    (h : |x| ≤ A * (1 + parabolicNorm (0 : ParabolicSpace)) ^ p) : 0 ≤ A := by
+  have hx : |x| ≤ A := by simpa only [parabolicNorm_zero, add_zero, one_pow, mul_one] using h
+  exact (abs_nonneg _).trans hx
+
 open scoped ContDiff in
 theorem canonicalGamma_cPsi_growth
     (N : ℕ) (κ : Kappa) (noise : CanonicalNoise) (C : ℝ) (q : ℕ)
@@ -459,12 +464,7 @@ theorem canonicalGamma_cPsi_growth
       ‖iteratedFDeriv ℝ 2 (hairerConvolution N noise.zeta) z‖)
     exact polyBounded_second_convolution N noise.smooth C q hC hnoiseDir
   obtain ⟨_, A₂, p₂, hA₂⟩ := hpsi2
-  have hA₂0 : 0 ≤ A₂ := by
-    have h0 := hA₂ (0 : ParabolicSpace)
-    have h0' : ‖iteratedFDeriv ℝ 2 D.globalPsi 0‖ ≤ A₂ := by
-      simpa only [parabolicNorm_zero, add_zero, one_pow, mul_one,
-        abs_of_nonneg (norm_nonneg _)] using h0
-    exact (norm_nonneg _).trans h0'
+  have hA₂0 := growth_coefficient_nonneg (hA₂ (0 : ParabolicSpace))
   have hpsi2' (z : ParabolicSpace) :
       ‖fderiv ℝ (fun y => fderiv ℝ D.globalPsi y) z‖ ≤
         A₂ * (1 + parabolicNorm z) ^ p₂ := by
@@ -487,20 +487,10 @@ theorem canonicalGamma_cPsi_growth
       ‖iteratedFDeriv ℝ 2 (hairerConvolution N D.globalPsi) z‖)
     exact polyBounded_second_convolution N hpsi A₂ p₂ hA₂0 hglobalDir
   obtain ⟨_, A₃, p₃, hA₃⟩ := hiPsi2
-  have hA₃0 : 0 ≤ A₃ := by
-    have h0 := hA₃ (0 : ParabolicSpace)
-    have h0' : ‖iteratedFDeriv ℝ 2 D.globalIPsi 0‖ ≤ A₃ := by
-      simpa only [parabolicNorm_zero, add_zero, one_pow, mul_one,
-        abs_of_nonneg (norm_nonneg _)] using h0
-    exact (norm_nonneg _).trans h0'
+  have hA₃0 := growth_coefficient_nonneg (hA₃ (0 : ParabolicSpace))
   obtain ⟨_, A₁, p₁, hA₁⟩ :=
     canonicalGlobalPiBasis_derivative_growth N κ noise C q hg .iPsi
-  have hA₁0 : 0 ≤ A₁ := by
-    have h0 := hA₁ (0 : ParabolicSpace)
-    have h0' : ‖fderiv ℝ D.globalIPsi 0‖ ≤ A₁ := by
-      simpa only [D, CanonicalData.globalPiBasis, parabolicNorm_zero,
-        add_zero, one_pow, mul_one, abs_of_nonneg (norm_nonneg _)] using h0
-    exact (norm_nonneg _).trans h0'
+  have hA₁0 := growth_coefficient_nonneg (hA₁ (0 : ParabolicSpace))
   let p := p₁ + p₃
   let B := A₃ * 2 ^ p₃ + A₁
   have hB0 : 0 ≤ B := by
@@ -540,12 +530,12 @@ theorem canonicalGamma_cPsi_growth
   rw [CanonicalData.canonicalPi_basis]
   have hi0 : 0 < homogeneity κ .iPsi := by
     simp only [homogeneity]
-    have hk : κ.1 < 1 / 16 := by
+    have hk : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
   have hi1 : 1 < homogeneity κ .iPsi := by
     simp only [homogeneity]
-    have hk : κ.1 < 1 / 16 := by
+    have hk : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
   change |hairerConvolution N D.localPsi y -
@@ -596,7 +586,7 @@ theorem canonicalGamma_cPsi_growth
           parabolicNorm (y - x) ^ homogeneity κ .iPsi := by
         have hα0 : 0 ≤ homogeneity κ .iPsi := by
           simp only [homogeneity]
-          have hk : κ.1 < 1 / 16 := by
+          have hk : κ.val < 1 / 16 := by
             simpa [kappa₀] using kappa_lt_kappa₀ κ
           linarith
         have hα2 : homogeneity κ .iPsi ≤ 2 := by

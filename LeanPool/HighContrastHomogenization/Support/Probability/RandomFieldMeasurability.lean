@@ -392,9 +392,9 @@ theorem pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass {
     (Q : TriadicCube d) {k : ℤ} (hk : 0 ≤ k) (c : CubeColor d) :
     Pairwise
       (fun R S : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c} =>
-        AreUnitSeparated (cubeSet R.1) (cubeSet S.1)) := by
+        AreUnitSeparated (cubeSet R.val) (cubeSet S.val)) := by
   intro R S hRS
-  exact areUnitSeparated_cubeSet_of_ne_of_mem_descendantsAtScaleColorClass hk R.2 S.2
+  exact areUnitSeparated_cubeSet_of_ne_of_mem_descendantsAtScaleColorClass hk R.property S.property
     (by
       intro h
       apply hRS
@@ -419,9 +419,10 @@ theorem pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorCl
     (Q : TriadicCube d) {k : ℤ} (c : ScaleColor d k) :
     Pairwise
       (fun R S : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c} =>
-        AreUnitSeparated (cubeSet R.1) (cubeSet S.1)) := by
+        AreUnitSeparated (cubeSet R.val) (cubeSet S.val)) := by
   intro R S hRS
-  exact areUnitSeparated_cubeSet_of_ne_of_mem_descendantsAtScaleScaleColorClass R.2 S.2
+  exact areUnitSeparated_cubeSet_of_ne_of_mem_descendantsAtScaleScaleColorClass R.property
+      S.property
     (by
       intro h
       apply hRS
@@ -504,9 +505,9 @@ theorem iIndep_restrictionSigma_descendantsAtScaleColorClass_of_isRestrictionUni
     (hP : IsRestrictionUnitRangeDependent P) :
     ProbabilityTheory.iIndep
       (fun R : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c} =>
-        RestrictionSigma (cubeSet R.1)) P := by
+        RestrictionSigma (cubeSet R.val)) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c}
-  let U : I → Set (Vec d) := fun R => cubeSet R.1
+  let U : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (U R) (U S) := by
     simpa [I, U] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass (Q := Q) hk c
@@ -520,9 +521,9 @@ theorem iIndep_restrictionSigma_descendantsAtScaleScaleColorClass_of_isRestricti
     (hP : IsRestrictionUnitRangeDependent P) :
     ProbabilityTheory.iIndep
       (fun R : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c} =>
-        RestrictionSigma (cubeSet R.1)) P := by
+        RestrictionSigma (cubeSet R.val)) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let U : I → Set (Vec d) := fun R => cubeSet R.1
+  let U : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (U R) (U S) := by
     simpa [I, U] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorClass (Q := Q) c

@@ -103,13 +103,13 @@ theorem localCellMetric_admissible (a b : ℝ) (hab : a ≤ b)
     intro i
     apply Measurable.of_eval
     intro j
-    exact (hm i j).comp (hproj.subtype_val.comp measurable_fst)
+    exact (hm i j).comp (hproj.subtypeVal.comp measurable_fst)
   · intro t n z
     rfl
   · intro t z
-    exact hs _ (Set.projIcc a b hab t).2
+    exact hs _ (Set.projIcc a b hab t).property
   · intro t z ξ
-    have hh := he _ (Set.projIcc a b hab t).2 ξ
+    have hh := he _ (Set.projIcc a b hab t).property ξ
     have hn : 0 ≤ ∑ i, ξ i ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     change (1 / 2) * (∑ i, ξ i ^ 2) ≤ _ ∧ _ ≤ 2 * (∑ i, ξ i ^ 2)
     change (1 / 2) * (∑ i, ξ i ^ 2) ≤ (∑ i, ∑ j, ξ i * G (Set.projIcc a b hab t) i j * ξ j) ∧
@@ -124,7 +124,7 @@ theorem localCellDrift_measurable (a b : ℝ) (hab : a ≤ b)
   have hproj := (continuous_projIcc (a := a) (b := b) (h := hab)).measurable
   have hjoint := measurable_uncurry_of_continuous_of_measurable
     (u := fun z t => v (Set.projIcc a b hab t) z)
-    (fun t => hc _ (Set.projIcc a b hab t).2) (fun z => (hm z).comp hproj.subtype_val)
+    (fun t => hc _ (Set.projIcc a b hab t).property) (fun z => (hm z).comp hproj.subtypeVal)
   exact hjoint.comp measurable_swap
 
 theorem localCellMetric_eq (a b : ℝ) (hab : a ≤ b)
@@ -223,7 +223,7 @@ theorem norm_mixed_slow_field_le (r q : ℕ) (f : Vec 2 → E) (X z : Vec 2) :
       rw [iteratedFDeriv_succ_const]
       rfl
     rw [he]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     exact norm_nonneg _
 
 end AVRegularity.CycleComparison.Lift
@@ -383,21 +383,22 @@ namespace AVRegularity.CycleComparison.Lift
 
 /-- The one-dimensional unit-period Fourier series of the prescribed coefficients. -/
 def profileFourierSeries (c : ℤ → ℂ) (x : ℝ) : ℂ :=
-  ∑' n : ℤ, fourier n (x : AddCircle (1 : ℝ)) * c n
+  ∑' n : ℤ, AddCircle.fourier n (x : AddCircle (1 : ℝ)) * c n
 
 theorem profileFourierSeries_term_summable (c : ℤ → ℂ) (hc : Summable c) (x : ℝ) :
-    Summable (fun n : ℤ => fourier n (x : AddCircle (1 : ℝ)) * c n) := by
+    Summable (fun n : ℤ => AddCircle.fourier n (x : AddCircle (1 : ℝ)) * c n) := by
   apply hc.norm.of_norm_bounded
   intro n
-  simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul, le_refl]
+  simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul, le_refl]
 
 theorem profileFourierSeries_continuous (c : ℤ → ℂ) (hc : Summable c) :
     Continuous (profileFourierSeries c) := by
   apply continuous_tsum (fun n =>
-    (((fourier n).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).mul continuous_const)) hc.norm
+    (((AddCircle.fourier n).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).mul
+      continuous_const)) hc.norm
   intro n x
-  change ‖fourier n (x : AddCircle (1 : ℝ)) * c n‖ ≤ ‖c n‖
-  simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul, le_refl]
+  change ‖AddCircle.fourier n (x : AddCircle (1 : ℝ)) * c n‖ ≤ ‖c n‖
+  simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul, le_refl]
 
 theorem profileFourierSeries_hasDerivAt (c : ℤ → ℂ) (hc : Summable c)
     (hd : Summable (fun n => profileFourierFrequency n * c n)) (x : ℝ) :
@@ -406,12 +407,12 @@ theorem profileFourierSeries_hasDerivAt (c : ℤ → ℂ) (hc : Summable c)
   apply hasDerivAt_tsum (y₀ := (0 : ℝ)) hd.norm ?_ ?_
     (profileFourierSeries_term_summable c hc 0) x
   · intro n y
-    have he := (hasDerivAt_fourier (1 : ℝ) n y).mul_const (c n)
+    have he := (AddCircle.hasDerivAt_fourier (1 : ℝ) n y).mul_const (c n)
     convert he using 1
     simp only [profileFourierFrequency, Complex.ofReal_one, div_one]
     ring
   · intro n y
-    simp only [norm_mul, fourier_apply, Circle.norm_coe, one_mul, le_refl]
+    simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul, le_refl]
 
 /-! Two excess Fourier powers make each requested profile jet absolutely summable. -/
 
@@ -451,15 +452,15 @@ namespace AVRegularity.CycleComparison.Lift
 theorem unitProfileFourierCoeff_time_measurable (f : ℝ → ℝ → ℂ)
     (hf : Measurable (Function.uncurry f)) (n : ℤ) :
     Measurable (fun t => unitProfileFourierCoeff (f t) n) := by
-  have hmode : Continuous (fun x : ℝ => fourier (-n) (x : AddCircle ((1 : ℝ) - 0))) :=
-    (fourier (-n)).continuous.comp (AddCircle.continuous_mk' _)
+  have hmode : Continuous (fun x : ℝ => AddCircle.fourier (-n) (x : AddCircle ((1 : ℝ) - 0))) :=
+    (AddCircle.fourier (-n)).continuous.comp (AddCircle.continuous_mk' _)
   have hm : Measurable (fun p : ℝ × ℝ =>
-      fourier (-n) (p.2 : AddCircle ((1 : ℝ) - 0)) * f p.1 p.2) :=
+      AddCircle.fourier (-n) (p.2 : AddCircle ((1 : ℝ) - 0)) * f p.1 p.2) :=
     (hmode.measurable.comp measurable_snd).mul hf
   have hi := (hm.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc (0 : ℝ)
     1))).measurable
   unfold unitProfileFourierCoeff
-  simp_rw [fourierCoeffOn_eq_integral]
+  simp_rw [AddCircle.fourierCoeffOn_eq_integral]
   simp only [sub_zero, div_one, one_smul, intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤
     1),
     smul_eq_mul]

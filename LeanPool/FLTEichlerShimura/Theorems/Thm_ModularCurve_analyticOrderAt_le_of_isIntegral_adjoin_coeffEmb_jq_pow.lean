@@ -129,7 +129,7 @@ theorem core (w : ℕ) (𝔤 𝔥 : 𝒩) (X : LaurentSeries ℂ) (hX : X * ψ �
     have hi' : algebraMap R (LaurentSeries ℂ) (p.coeff i) ∈ (Polynomial.aeval (R := ℂ) (𝐉)).range :=
       by
       rw [← Algebra.adjoin_singleton_eq_range_aeval]
-      exact (p.coeff i).2
+      exact (p.coeff i).property
     exact hi'
   choose c hc using hmem
   set m := ∑ i ∈ Finset.range n, (c i).natDegree with hm

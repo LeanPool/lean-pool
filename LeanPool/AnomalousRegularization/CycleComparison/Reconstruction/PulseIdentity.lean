@@ -106,8 +106,8 @@ theorem setting_label_integrable (sX sZ : ℕ) (hsX : 2 ≤ sX) (hsZ : 2 ≤ sZ)
     ⟨by rw [le_inv_mul_iff₀ hc]; exact ht.1, by rw [inv_mul_le_iff₀ hc]; exact ht.2⟩
   have hclamp : ∀ k, Continuous (fun p : ℝ × Vec 2 =>
       cf k (projIcc (c * a) (c * b) hcab p.1 : ℝ)) := fun k =>
-    (hcfc k).comp_continuous (continuous_subtype_val.comp (continuous_projIcc.comp
-      continuous_fst)) fun p => Icc_subset_Icc hA hB (projIcc (c * a) (c * b) hcab p.1).2
+    (hcfc k).comp_continuous (continuous_subtypeVal.comp (continuous_projIcc.comp
+      continuous_fst)) fun p => Icc_subset_Icc hA hB (projIcc (c * a) (c * b) hcab p.1).property
   -- the tests
   have hχc : Continuous (fun p : ℝ × Vec 2 => χ p.1 p.2) := hχ.continuous
   have hΦm : Measurable (fun p : ℝ × Vec 2 => φt (χ p.1 p.2)) :=

@@ -61,14 +61,14 @@ places of S and 1 elsewhere. -/
 
 /-- The indicator function of the finite adelic vectors x such that t⁻¹(x − z) is integral at
 every place of S. -/
-abbrev cosetIndicator (t : (𝔸f E)ˣ) z x := boxIndicator n S (t⁻¹.1 • (x - z))
+abbrev cosetIndicator (t : (𝔸f E)ˣ) z x := boxIndicator n S (t⁻¹.val • (x - z))
 
 variable {S} (g : Gf E n) (hS : S.IsConjDisjoint) {Φ Ψ : (n → _) → ℂ} [hΨ : IsSchwartzBruhat S Ψ]
 
 omit [IsCMField E] [Fintype n] in
 @[simp] lemma boxIndicator_apply x : boxIndicator n S x = ite (x ∈ integralBox n S) 1 0 := rfl
 
-attribute [local simp ↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
+attribute [local simp↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
   mul_add cutGL RingHom.map_det
 
 omit [IsCMField E] [Fintype n] in
@@ -78,11 +78,11 @@ omit [IsCMField E] [Fintype n] in
 lemma isOpen_integralBox [Finite n] : (integralBox n S).IsOpen :=
   isOpen_stdLattice.preimage (by continuity)
 
-@[simp] lemma detOn_apply w : (detOn S g.1).1.2 w = ite (w ∈ S) (g.atPlace w).1.det 1 := by
+@[simp] lemma detOn_apply w : (detOn S g.val).val.2 w = ite (w ∈ S) (g.atPlace w).val.det 1 := by
   simp [detOn, ← evalAt_apply, map_add, Matrix.map_smul']
   aesop
 
-lemma detOn_eq_prod (S : Finset _) : detOn S g.1 = ∏ w ∈ S, locFullIdele w (g.atPlace w).det := by
+lemma detOn_eq_prod (S : Finset _) : detOn S g.val = ∏ w ∈ S, locFullIdele w (g.atPlace w).det := by
   ext v <;> simp [locFullIdele, fst_prod, snd_prod, ← evalAt_apply]
   simp_all [S.prod_eq_ite v, eq_comm]
 
@@ -94,7 +94,7 @@ attribute [-simp] map_smul map_add
 
 attribute [local grind] IsSchwartzBruhat
 
-attribute [local simp ↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
+attribute [local simp↓, local grind .] idem_mul_self smul_smul smul_add idem_apply idem_mul_mem_Ô
   mul_add cutGL RingHom.map_det
 
 variable {E : Type*} [Field E] [CMType E] {n : Type _} [Fintype n] (S : Set (FinPlace E))
@@ -126,12 +126,14 @@ lemma isLocallyConstant_psi₀ [WeilData E] :
 omit [Fintype n] in
 instance isSchwartzBruhat_boxIndicator [Finite n] : IsSchwartzBruhat S (boxIndicator n S) :=
   ⟨by simp [integralBox], (LocallyConstant.charFn _
-  (isClopen ⟨_, isOpen_integralBox⟩)).2, _, isCompact_stdLattice, by simp [integralBox]⟩
+  (isClopen ⟨_, isOpen_integralBox⟩)).isLocallyConstant, _, isCompact_stdLattice, by
+  simp [integralBox]⟩
 
 namespace IsSchwartzBruhat
 
 lemma comp {m} [Fintype m] {A : Matrix n m _} B (k : ∀ y, B *ᵥ A *ᵥ y = y) y :
-    IsSchwartzBruhat S (Ψ <| A *ᵥ · + y) := by use ?_, hΨ.2.comp_continuous (by fun_prop) <;> grind
+    IsSchwartzBruhat S (Ψ <| A *ᵥ · + y) := by use ?_, hΨ.locally_constant.comp_continuous (by
+        fun_prop) <;> grind
   [mulVec_smul, → IsCompact.image, show Continuous fun z ↦ B *ᵥ (z - idem S • y) by fun_prop]
 
 omit [Fintype n] in
@@ -141,17 +143,18 @@ instance comp_add [Finite n] y :
   simpa using comp (A := diagonal 1) 1 (by simp) y
 
 instance comp_mulVec (g : GL n _) :
-  IsSchwartzBruhat S (Ψ <| g.1 *ᵥ ·) := by simpa using comp g.2 (by simp) 0
+  IsSchwartzBruhat S (Ψ <| g.val *ᵥ ·) := by simpa using comp g.inv (by simp) 0
 
 omit [Fintype n] in
 /-- Let Ψ be Schwartz–Bruhat above S and t a finite idele, with Ψ(x+y) = Ψ(x) when Ψ(x) ≠ 0 and
 t⁻¹y is integral on S. Then Ψ is a finite sum of Ψ(q) times the coset functions `cosetIndicator`
 S t q, all Ψ(q) ≠ 0. -/
 lemma eq_sum_cosetIndicator [Finite n] t
-    (per : ∀ x, Ψ x ≠ 0 → ∀ y, t⁻¹.1 • (y - x) ∈ integralBox n S → Ψ y = Ψ x) :
-  ∃ A, (∀ q ∈ A, Ψ q ≠ 0) ∧ Ψ = ∑ q ∈ A, Ψ q • cosetIndicator S t q := hΨ.3.elim fun _ ⟨c, h⟩ ↦ by
-  have k {x} : t⁻¹.1 • x ∈ integralBox n S ↔ x ∈ (comap (smulAddHom _ _ t⁻¹.1)
-    (continuous_const_smul _) ⟨integralBox n S, isOpen_integralBox⟩).1 := .rfl
+    (per : ∀ x, Ψ x ≠ 0 → ∀ y, t⁻¹.val • (y - x) ∈ integralBox n S → Ψ y = Ψ x) :
+  ∃ A, (∀ q ∈ A, Ψ q ≠ 0) ∧ Ψ = ∑ q ∈ A, Ψ q • cosetIndicator S t q :=
+      hΨ.compact_support.elim fun _ ⟨c, h⟩ ↦ by
+  have k {x} : t⁻¹.val • x ∈ integralBox n S ↔ x ∈ (comap (smulAddHom _ _ t⁻¹.val)
+    (continuous_const_smul _) ⟨integralBox n S, isOpen_integralBox⟩).toAddSubgroup := .rfl
   use .image out ((c.image continuous_mk).finite_of_discrete.subset (t := (Ψ ∘ out).support) fun _ ↦
     (⟨_, h _ ·,
     mk_eq_iff_out.2 (leftRel_apply.2 (k.1 (by simp_all [mem_integralBox])))⟩)).toFinset, by simp
@@ -164,8 +167,10 @@ lemma eq_sum_cosetIndicator [Finite n] t
     per _ h x (QuotientAddGroup.out_eq' _).symm]
 
 lemma integrableOn {F} (f : Continuous F) : IntegrableOn (fun x ↦ F x * Ψ x) (integralBox n Sᶜ)
-  (latticeMeasure ..) := hΨ.3.elim fun _ ⟨c, k⟩ ↦ .of_inter_support isOpen_integralBox.measurableSet
-  (((c.add isCompact_stdLattice).integrableOn _ (f.mul hΨ.2.continuous)).mono_set fun _ h ↦ ⟨_, k _
+  (latticeMeasure ..) := hΨ.compact_support.elim fun _ ⟨c, k⟩ ↦
+      .of_inter_support isOpen_integralBox.measurableSet
+  (((c.add isCompact_stdLattice).integrableOn _ (f.mul hΨ.locally_constant.continuous)).mono_set
+      fun _ h ↦ ⟨_, k _
   (right_ne_zero_of_mul h.2), _, h.1, by aesop⟩)
 
 omit [Fintype n] in
@@ -173,27 +178,27 @@ omit [Fintype n] in
 neighbourhood U such that P contains every coset function for (t, z), t an integral idele,
 whose coset has S-parts in U. -/
 lemma mem_of_cosets [Finite n] (P : Submodule ℂ _)
-    (h : ∀ y, Ψ y ≠ 0 → ∃ U ∈ nhds y, ∀ t z, t.1 ∈ Ô E →
-      (∀ x, t⁻¹.1 • (x - z) ∈ integralBox n S → idem S • x ∈ U) → cosetIndicator S t z ∈ P) :
+    (h : ∀ y, Ψ y ≠ 0 → ∃ U ∈ nhds y, ∀ t z, t.val ∈ Ô E →
+      (∀ x, t⁻¹.val • (x - z) ∈ integralBox n S → idem S • x ∈ U) → cosetIndicator S t z ∈ P) :
     Ψ ∈ P := by
-  have ⟨_, c, o⟩ := hΨ.3
+  have ⟨_, c, o⟩ := hΨ.compact_support
   choose _ hU h using h
   let := IsTopologicalAddGroup.rightUniformSpace
   choose! _ w y H using lebesgue_number_lemma_nhds c fun y _ ↦
-    inter_mem (iInter_mem.2 (hU y)) (hΨ.2.eventually_eq y)
+    inter_mem (iInter_mem.2 (hU y)) (hΨ.locally_constant.eventually_eq y)
   have ⟨_, hN, L⟩ := exists_natCast_smul_mem_of_isCompact E isCompact_stdLattice (mem_comap'.1 w)
   have ⟨t, ht⟩ := isUnit_natCast_finAdele (E := E) hN
-  have k q h x (b : t⁻¹.1 • (x - q) ∈ integralBox _ S) := @H _ (o q h)
-    (idem S • x) (L _ (neg_mem b) (by simp [← ht, mul_left_comm t.1, sub_eq_add_neg, smul_neg]))
+  have k q h x (b : t⁻¹.val • (x - q) ∈ integralBox _ S) := @H _ (o q h)
+    (idem S • x) (L _ (neg_mem b) (by simp [← ht, mul_left_comm t.val, sub_eq_add_neg, smul_neg]))
   have period q hq x hx := (k q hq x hx).2
-  have integral : t.1 ∈ Ô E := by
+  have integral : t.val ∈ Ô E := by
     rw [ht]
     exact natCast_mem _ _
   obtain ⟨A, nonzero, equality⟩ := hΨ.eq_sum_cosetIndicator t (fun q hq x hx ↦ by
-    simpa only [hΨ.1] using (period q hq x hx).trans (period q hq q (by simp)).symm)
+    simpa only [hΨ.idem_smul] using (period q hq x hx).trans (period q hq q (by simp)).symm)
   rw [equality]
   refine sum_smul_mem _ _ fun q hq ↦ h (y (idem S • q)) ?_ t q integral ?_
-  · rw [← period q (nonzero q hq) q (by simp), hΨ.1]
+  · rw [← period q (nonzero q hq) q (by simp), hΨ.idem_smul]
     exact nonzero q hq
   · intro x hx
     exact Set.mem_iInter.1 (k q (nonzero q hq) x hx).1 _
@@ -234,7 +239,7 @@ lemma schrodingerAct_boxIndicator {y} (hy : y ∈ integralBox n S.conjClosure) :
     ↓smul_add, dotProduct_add, funext_iff, Pi.smul_apply, LinearMap.pi_apply, LinearMap.smul_apply,
     LinearMap.coe_proj, Function.eval, boxIndicator_apply, add_mem_cancel_right, mul_ite, mul_one,
     mul_zero, ← map_add_eq_mul, ite_eq_iff', ↓reduceIte, and_true]
-  exact fun _ h ↦ (psi₀ E).2 ▸ psi₀_congr
+  exact fun _ h ↦ (psi₀ E).map_zero_eq_one' ▸ psi₀_congr
     (star stdLattice.traceOneAdele * half * idem S ^ 2 * star y ⬝ᵥ y) (dot_mem (add_mem h
     (smul_mem_stdLattice traceOneAdele_mem this)) hy) (by simp; grind [star_dotProduct])
 
@@ -255,25 +260,26 @@ lemma schrodingerAct_star y : schrodingerAct S (star (idem S) • y) Ψ = fun x 
   grind [zero_smul]
 
 instance (y) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := have := hΨ.comp_add y
-  by use ?_, (isLocallyConstant_psi₀.comp_continuous (by fun_prop)).mul this.2 <;> simp <;> grind
+  by use ?_, (isLocallyConstant_psi₀.comp_continuous (by fun_prop)).mul this.locally_constant <;>
+      simp <;> grind
 
 /-- If S is disjoint from SBar, every Schwartz–Bruhat function Ψ above S is a finite linear
 combination of the functions `schrodingerAct` S y applied to the indicator of the vectors integral
 on S. -/
 lemma _root_.GRH.Space.exists_schrodingerComb_eq (h : IsSchwartzBruhat S Φ) :
   Φ ∈ (schrodingerComb S).range := mem_of_cosets _ fun _ _ ↦ ⟨_, univ_mem, fun t z ht _ ↦ by
-  let B := comap (star t⁻¹.1 • .id _) (by continuity) ⟨stdLattice E n, isOpen_stdLattice⟩
-  have := fintypeOfIndexNeZero (isCompact_stdLattice.relIndex_ne_zero_add B.2)
+  let B := comap (star t⁻¹.val • .id _) (by continuity) ⟨stdLattice E n, isOpen_stdLattice⟩
+  have := fintypeOfIndexNeZero (isCompact_stdLattice.relIndex_ne_zero_add B.isOpen')
   refine (funext ((add_right_surjective z).forall.2 fun x ↦ ?_)).symm.subst (smul_mem _ ?_ (sum_mem
     (t := @.univ _ this) fun q _ ↦ (schrodingerAct_schrodingerAct hS (idem S • -z) (star (idem S) •
-    -(star t⁻¹.1 • q.out)) _).symm.subst ⟨_, Finsupp.lsum_single ℕ ..⟩))
+    -(star t⁻¹.val • q.out)) _).symm.subst ⟨_, Finsupp.lsum_single ℕ ..⟩))
   · simp only [↓schrodingerAct_idem, schrodingerAct_star, *, psi₀_star, star_dotProduct (-_)]
     by_cases hx : x ∈ integralBox n S
     · simpa [*, -smul_smul, mul_left_comm] using!
-        (integral_psi₀_stdLattice (idem S • t⁻¹.1 • x) ▸
-          setIntegral_eq_finsum isCompact_stdLattice B.2 fun _ _ h ↦
+        (integral_psi₀_stdLattice (idem S • t⁻¹.val • x) ▸
+          setIntegral_eq_finsum isCompact_stdLattice B.isOpen' fun _ _ h ↦
             psi₀_congr 0 (dot_mem h hx) (by aesop) :)
-    · simpa [*] using! (smul_mem_stdLattice ht).mt (by simpa [mul_left_comm t.1])⟩
+    · simpa [*] using! (smul_mem_stdLattice ht).mt (by simpa [mul_left_comm t.val])⟩
 
 end IsSchwartzBruhat
 
@@ -283,7 +289,7 @@ variable (E : Type*) [Field E] [CMType E] [WeilData E] {n : Type*}
   [Fintype n] (s : n → ℤˣ)
 
 lemma WeilData.conj_scaleIdele_mul w :
-  starRingEnd ℂ ((scaleIdele E).1.1 w) * (scaleIdele E).1.1 w * (2 * π * (Φ w j).im) =
+  starRingEnd ℂ ((scaleIdele E).val.1 w) * (scaleIdele E).val.1 w * (2 * π * (Φ w j).im) =
   1 := by simp [val_scaleIdele_fst, field, ← ofReal_pow, pi_pos, im_pos, le_of_lt, (im_pos ..).ne']
 
 attribute [-simp] mul_re
@@ -311,8 +317,8 @@ def adelicSum :
 variable {E s}
 
 lemma mat_mulVec_adelicSum (g : G E s) y : g.mat *ᵥ (adelicSum E s).equiv y =
-  (adelicSum E s).equiv ((blockU g.1).1.1 *ᵥ
-  y.1, g.2.1.1 *ᵥ y.2) := by ext <;> simp [adelicSum, mulVec, mul_left_comm, blockDiagonal]
+  (adelicSum E s).equiv ((blockU g.1).val.val *ᵥ
+  y.1, g.2.val.val *ᵥ y.2) := by ext <;> simp [adelicSum, mulVec, mul_left_comm, blockDiagonal]
 
 end
 

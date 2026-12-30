@@ -278,8 +278,8 @@ omit [T2Space T] in
 theorem line_subset_closure_sdiff {L N : Set T} {a b : T} (hl : IsLineWithEnds L a b)
   (hN : N.Finite) : L ⊆ closure (L \ N) := by
   obtain ⟨f, -, -⟩ := hl
-  let g : unitInterval → T := fun t ↦ (f t).1
-  have hg : Continuous g := continuous_subtype_val.comp f.continuous
+  let g : unitInterval → T := fun t ↦ (f t).val
+  have hg : Continuous g := continuous_subtypeVal.comp f.continuous
   have hginj : Function.Injective g := fun u v h ↦ f.injective (Subtype.ext h)
   have hd : Dense (g ⁻¹' N)ᶜ := by
     have := (dense_univ (X := unitInterval)).sdiff_finite (hN.preimage hginj.injOn)
@@ -291,7 +291,7 @@ theorem line_subset_closure_sdiff {L N : Set T} {a b : T} (hl : IsLineWithEnds L
   rw [hgx] at this
   refine closure_mono ?_ this
   rintro _ ⟨t, ht, rfl⟩
-  exact ⟨(f t).2, ht⟩
+  exact ⟨(f t).property, ht⟩
 
 /-- A finite set does not cut points off an `O`-arc with two points. -/
 theorem oArc_subset_closure_sdiff {F N : Set T} (hF : IsOArc F) {x y : T} (hx : x ∈ F) (hy : y ∈ F)

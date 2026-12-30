@@ -19,6 +19,6 @@ namespace AVRegularity
 /-- `Π_k = e₂ ⊗ e₂` for odd `k ≡ 1 (mod 4)` and `Π_k = e₁ ⊗ e₁` for odd `k ≡ 3 (mod 4)`
 (for odd `k`, `k % 4 = 3` exactly when `k % 4 ≠ 1`). -/
 def ocPi (k : {k : ℤ // Odd k}) : Matrix (Fin 2) (Fin 2) ℝ :=
-  if k.1 % 4 = 1 then !![0, 0; 0, 1] else !![1, 0; 0, 0]
+  if k.val % 4 = 1 then !![0, 0; 0, 1] else !![1, 0; 0, 0]
 
 end AVRegularity

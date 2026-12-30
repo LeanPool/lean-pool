@@ -316,7 +316,7 @@ bound used in [BI-4.5], [BI-4.6] and [BI-4.8], including an empty family. -/
 theorem brownian_endpoint_exp_sum_abs_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
-    {T : ℝ≥0} (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    {T : ℝ≥0} (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (q : ℝ≥0) (hq : q ≤ T) (b : ℝ) :
     Integrable (fun w => Real.exp (b * ∑ i, |w i q|)) μ ∧
     (∫ w, Real.exp (b * ∑ i, |w i q|) ∂μ) ≤

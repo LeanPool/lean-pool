@@ -53,12 +53,12 @@ omit [DecidableEq V] in
 open Classical in
 /-- Cardinality of a filter over the vertices of `gadget - U`. -/
 theorem card_filter_verts (P : GV G f → Prop) [DecidablePred P]
-    [DecidablePred (fun x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts => P x.1)] :
-    #{x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts | P x.1} = #{a | a ∉ U ∧ P a} := by
-  apply card_bij (fun x _ => x.1)
+    [DecidablePred (fun x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts => P x.val)] :
+    #{x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts | P x.val} = #{a | a ∉ U ∧ P a} := by
+  apply card_bij (fun x _ => x.val)
   · intro x hx
     simp only [mem_filter, mem_univ, true_and] at hx ⊢
-    exact ⟨(mem_del_verts _).mp x.2, hx⟩
+    exact ⟨(mem_del_verts _).mp x.property, hx⟩
   · intro x _ y _ h; exact Subtype.ext h
   · intro a ha
     simp only [mem_filter, mem_univ, true_and] at ha
@@ -142,7 +142,7 @@ theorem notMem_U_of_home {hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x} {a : 
 open Classical in
 theorem odd_fiber_iff (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x)
     (hf : ∀ v, f v ≤ G.degree v) (c : (Gr G f U).ConnectedComponent) :
-    Odd #{x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts | lab G f U x.1 = .inl c} ↔
+    Odd #{x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts | lab G f U x.val = .inl c} ↔
     Odd (∑ w ∈ univ.filter (fun w : ↥(((Sset G f U ∪ Tset G f U : Finset V) : Set V)ᶜ) =>
         (G.induce ((Sset G f U ∪ Tset G f U : Finset V) : Set V)ᶜ).connectedComponentMk w = c),
       (f w + #{t ∈ Tset G f U | G.Adj w t})) := by
@@ -155,7 +155,7 @@ theorem odd_fiber_iff (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x)
     intro r
     simp only [hCs, mem_map, mem_filter, mem_univ, true_and, Function.Embedding.coe_subtype]
     constructor
-    · rintro ⟨w, hw, rfl⟩; exact ⟨w.2, hw⟩
+    · rintro ⟨w, hw, rfl⟩; exact ⟨w.property, hw⟩
     · rintro ⟨h, hc⟩; exact ⟨⟨r, h⟩, hc, rfl⟩
   have hset : ∀ a, (a ∉ U ∧ lab G f U a = .inl c) ↔ home G f U a ∈ Cs := by
     intro a
@@ -205,7 +205,7 @@ open Classical in
 theorem card_fiber_TT (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x) {d : G.Dart}
     (hd : (.inl d : GV G f) ∉ U) (h1 : d.fst ∈ Tset G f U) (h2 : d.snd ∈ Tset G f U) :
     #{x : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts |
-      lab G f U x.1 = .inr (.inl d.edge)} = 2 := by
+      lab G f U x.val = .inr (.inl d.edge)} = 2 := by
   have hmemd : home G f U (.inl d) ∈ Sset G f U ∪ Tset G f U := by
     simp [h1, h2]
   have hds : (.inl d.symm : GV G f) ∉ U := F2 hmin h2 (d := d.symm) rfl
@@ -242,12 +242,13 @@ theorem ncard_odd_le (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x)
       #{d : G.Dart | d.fst ∈ Tset G f U ∧ d.snd ∈ Sset G f U} +
       #{p : Σ v : V, Fin (G.degree v - f v) | p.1 ∈ Sset G f U} := by
   let φ : ((⊤ : (gadget G f).Subgraph).deleteVerts U).verts →
-      (Gr G f U).ConnectedComponent ⊕ (Sym2 V ⊕ GV G f) := fun x => lab G f U x.1
+      (Gr G f U).ConnectedComponent ⊕ (Sym2 V ⊕ GV G f) := fun x => lab G f U x.val
   rw [oddComponents_ncard_eq_of_label (del (gadget G f) U) φ
-    (fun x y h => lab_eq_of_adj _ _ ((mem_del_verts _).mp x.2) ((mem_del_verts _).mp y.2)
+    (fun x y h => lab_eq_of_adj _ _
+      ((mem_del_verts _).mp x.property) ((mem_del_verts _).mp y.property)
       ((del_adj _).mp h))
-    (fun x y h => reach_of_lab_eq hmin x.1 y.1 ((mem_del_verts _).mp x.2)
-      ((mem_del_verts _).mp y.2) h)]
+    (fun x y h => reach_of_lab_eq hmin x.val y.val ((mem_del_verts _).mp x.property)
+      ((mem_del_verts _).mp y.property) h)]
   let A := (univ.filter (fun c : (Gr G f U).ConnectedComponent =>
     Odd #{x | φ x = .inl c})).image
     (fun c => (.inl c : (Gr G f U).ConnectedComponent ⊕ (Sym2 V ⊕ GV G f)))

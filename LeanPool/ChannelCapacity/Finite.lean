@@ -514,7 +514,7 @@ lemma continuous_toReal_apply_singleton (a : α) :
     Continuous fun p : ProbabilityMeasure α => (p.toMeasure {a}).toReal := by
   let f : C(α, ℝ) := singletonIndicatorContinuousMap a
   simpa [f, singletonIndicatorContinuousMap, measureReal_def, integral_indicator_one] using
-    (ProbabilityMeasure.continuous_integral_continuousMap f)
+    (ProbabilityMeasure.continuous_integral_of_compactSpace f)
 
 lemma continuous_entropy :
     Continuous fun p : ProbabilityMeasure α => ProbabilityMeasure.entropy p := by

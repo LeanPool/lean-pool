@@ -42,10 +42,10 @@ lemma fderiv_eq_of_borel_equivariant {f o w D i j} (hf : HasFDerivAt (𝕜 := �
 
 variable {ε} (g : USign ε)
 
-lemma isAnalyticFamily_flenstedJensen (l : HCParam ε) {a} (h : AnalyticAt ℂ a g.1.1) (e : a g =
+lemma isAnalyticFamily_flenstedJensen (l : HCParam ε) {a} (h : AnalyticAt ℂ a g.val.val) (e : a g =
   blockDiagPart ε g) : IsAnalyticFamily (fun x (k : maxCompactU
   ε) ↦ weightMinors l.lowestKType (a x * k) * conj (weightMinors l.lowestKType k) / weightMinors
-  (-paramAddRho l) (k.1.1.1ᴴ * ((a x)⁻¹ * x) * k)) g :=
+  (-paramAddRho l) (k.val.val.valᴴ * ((a x)⁻¹ * x) * k)) g :=
   by
     simp only [conj_weightMinors]
     apply IsAnalyticFamily.of_analyticAt (.prodMk ..) fun (x, y, z) ↦ weightMinors _ (a x *
@@ -102,12 +102,12 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
   (a⁻¹ * g).IsAccretive) (hb : b ∈ blockDiagAlg ε) (h2 : (b⁻¹ * g).IsAccretive) :
   l.flenstedJensen b (b⁻¹ * g) = l.flenstedJensen a (a⁻¹ * g) := by
   have x s (F : Matrix n n ℂ → _ → ℂ) (h : ∀ k : maxCompactU ε, AnalyticAt ℂ F.uncurry (s,
-    k.1.1.1) := by fun_prop (disch := simp [*, maxCompactU.coe_inv])) : ∃ d, HasFDerivAt (∫ k,
-    F · k ∂haarK ε) (strongIntegral (haarK ε) (evalCLM ℂ) ∘L d) s ∧ ∀ k, HasFDerivAt (F · k.1)
+    k.val.val.val) := by fun_prop (disch := simp [*, maxCompactU.coe_inv])) : ∃ d, HasFDerivAt (∫ k,
+    F · k ∂haarK ε) (strongIntegral (haarK ε) (evalCLM ℂ) ∘L d) s ∧ ∀ k, HasFDerivAt (F · k.val)
     (evalCLM ℂ k ∘L d) s := have ⟨_, ⟨_, h⟩, e⟩ := IsAnalyticFamily.of_analyticAt (by fun_prop) _ h
     ⟨_, by constructor <;> intros <;> exact ((ContinuousLinearMap.hasFDerivAt _).comp _
       h.hasFDerivAt).congr_of_eventuallyEq (e.mono (by simp_all [strongIntegral_eval]))⟩
-  obtain ⟨H, I, _, _, h1, h2⟩ := @IsAccretive.det_ne_zero_and_inv_mul (k := g), hg.neg.1,
+  obtain ⟨H, I, _, _, h1, h2⟩ := @IsAccretive.det_ne_zero_and_inv_mul (k := g), hg.neg.injective,
     hg.isKDominant_lowestKType, (by simp_all [IsKDominant, hg.paramAddRho_lt_iff] :
     IsKDominant ε (-l) (paramAddRho l)), h1.det_ne_zero_and_inv_mul, h2.det_ne_zero_and_inv_mul
   let Φ a y := weightMinors l.lowestKType (a * y) * weightMinors l.lowestKType y⁻¹ / weightMinors
@@ -121,7 +121,7 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
     simpa [IsAccretive, mul_add, add_add_add_comm] using! (x.smul a).add (y.smul b) :
     Convex ℝ {a : blockDiagAlg ε |
     (g⁻¹ * a).IsAccretive}).lipschitzOnWith_of_nnNorm_hasFDerivWithin_le (f' := 0) (fun a (h :
-    IsAccretive _) ↦ (x a.1 Φ).elim fun d ⟨f, e⟩ ↦ (f.comp_hasFDerivWithinAt a (blockDiagAlg
+    IsAccretive _) ↦ (x a.val Φ).elim fun d ⟨f, e⟩ ↦ (f.comp_hasFDerivWithinAt a (blockDiagAlg
     ε).toSubmodule.subtypeL.hasFDerivWithinAt).congr_fderiv ?_) (by simp)) ⟨_, hb⟩ h2.2 ⟨_, ha⟩ h1.2
   ext ⟨X, m⟩; let s : Finset _ := {(i, j) | ε i = ε j ∧ l i < l j}
   let P := fun (i, j) y ↦ Φ a y * (entryLinearMap ℂ ℂ i j).toContinuousLinearMap ((a * y)⁻¹ * X * y)
@@ -132,10 +132,11 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
     fderiv_eq_on_blockDiagAlg (G p) 0 (fun _ h ↦ funext (integral_mul_right_eq_self
     (μ := haarK ε) (P p ·) ⟨_, h ·⟩) ▸ deriv_const ..) (by simp; grind)]
   ext k
-  simp only [coe_sum, Finset.sum_apply]
+  simp only [FunLike.coe_sum, Finset.sum_apply]
   have y := mem_blockDiagAlg.1 (mul_mem (mul_mem (blockDiagAlg.inv_mem
-    (mul_mem a.2 (mem_maxCompactU.1 k.2))) m) (mem_maxCompactU.1 k.2)); set Y := _ * X * _
-  let c := LinearMap.mulLeftRight ℂ (a.1 * k, k⁻¹)
+    (mul_mem a.property (mem_maxCompactU.1 k.property))) m) (mem_maxCompactU.1 k.property));
+    set Y := _ * X * _
+  let c := LinearMap.mulLeftRight ℂ (a.val * k, k⁻¹)
   have h4 i j (o : (i, j) ∈ s) := ((E (i, j) k).hasLineDerivAt (single i j 1)).unique
     (((((hasDerivAt_id 0).mul ((hasDerivAt_mul_const (Y j i)).const_sub (Y i i - Y j j))).add_const
     (Y i j)).mul ((e k).hasLineDerivAt (c (single i j 1)))).congr_of_eventuallyEq (
@@ -147,9 +148,9 @@ lemma flenstedJensen_eq_of_accretive {g a b} (ha : a ∈ blockDiagAlg ε) (h1 :
       (ε := ε) I _ _ (by simp; grind) ⟨by simp; grind, det_ne_zero_of_left_inverse q⟩]
     simp [mul_add, sub_mul]; simp [← mul_assoc, ← mul_smul_comm]; ring))
   rw [sum_congr rfl (h4 ·.1 _), (by simp +zetaDelta [mul_assoc, *, ← matrix_eq_sum_single] : X =
-    c (∑ ⟨i, j⟩ : n × n, Y i j • single i j 1)), map_sum, map_sum, ContinuousMap.sum_apply,
+    c (∑ ⟨i, j⟩ : n × n, Y i j • single i j 1)), map_sum, map_sum, sum_apply,
     ← s.sum_compl_add_sum]
-  simp +contextual only [compl_filter, ↓not_and_or, not_lt, map_smul, ContinuousMap.coe_smul,
+  simp +contextual only [compl_filter, ↓not_and_or, not_lt, map_smul, FunLike.coe_smul,
     Pi.smul_apply, smul_eq_mul, sum_filter, ite_or, ne_eq, not_false_eq_true, y, zero_mul,
     ite_not, by
     simpa using fun i j (o : l j ≤ l i) q ↦

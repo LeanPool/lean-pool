@@ -40,7 +40,7 @@ open FeynmanKacRegularityInternal
 private theorem feynmanKacWeight_split {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) (s q : ℝ≥0) (x : EuclideanSpace ℝ ι)
     (w : ι → C(ℝ≥0, ℝ)) :
-    Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+    Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
       ∂occupationTimeMeasure s) *
       FeynmanKacRegularityAux.continuousPathWeight D.potential D.terminalLog q
         (x + brownianVectorEval s w) (FeynmanKacRegularityAux.vectorIncrementPathOn s q w) =
@@ -49,20 +49,20 @@ private theorem feynmanKacWeight_split {ι : Type*} [Fintype ι]
   have hs : (⟨s, (show s ≤ s + q from le_self_add)⟩ : Iic (s + q)) ≤
       ⟨s + q, le_rfl⟩ := (show s ≤ s + q from le_self_add)
   have h := FeynmanKacRegularityAux.integral_prefix_add_interval
-    (fun u : Iic (s + q) => D.potential (x + brownianVectorEval u.1 w))
+    (fun u : Iic (s + q) => D.potential (x + brownianVectorEval u.val w))
     (feynmanKac_time_integrable_provider D (s + q) x w)
     ⟨s, (show s ≤ s + q from le_self_add)⟩ ⟨s + q, le_rfl⟩ hs
   have hsplit :
-      (∫ u : Iic (s + q), D.potential (x + brownianVectorEval u.1 w)
+      (∫ u : Iic (s + q), D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure (s + q)) =
-      (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure s) +
-      ∫ u : Iic q, D.potential (x + brownianVectorEval (s + u.1) w)
+      (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w) ∂occupationTimeMeasure s) +
+      ∫ u : Iic q, D.potential (x + brownianVectorEval (s + u.val) w)
         ∂occupationTimeMeasure q := by
     convert! h using 1
     simp only [OccupationExponential.prefixTime, OccupationExponential.intervalTime]
     exact congrArg (fun r : ℝ≥0 =>
-      (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure s) +
-      ∫ u : Iic r, D.potential (x + brownianVectorEval (s + u.1) w)
+      (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w) ∂occupationTimeMeasure s) +
+      ∫ u : Iic r, D.potential (x + brownianVectorEval (s + u.val) w)
         ∂occupationTimeMeasure r) (add_tsub_cancel_left s q).symm
   -- Translating by the current position cancels the increment's starting value.
   have hx (u : ℝ≥0) :
@@ -76,14 +76,14 @@ private theorem feynmanKac_condExp_split {ι : Type*} [Fintype ι] [DecidableEq 
     {μ : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0} (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (s q : ℝ≥0) (hsq : s + q ≤ T) (x : EuclideanSpace ℝ ι) :
     Integrable (fun w =>
-      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
       (feynmanKac μ D q (x + brownianVectorEval s w)).toReal) μ ∧
     μ[feynmanKacWeight D (s + q) x | ℱ s] =ᵐ[μ] fun w =>
-      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
       (feynmanKac μ D q (x + brownianVectorEval s w)).toReal := by
   let := hB.probability
@@ -91,7 +91,7 @@ private theorem feynmanKac_condExp_split {ι : Type*} [Fintype ι] [DecidableEq 
   have hq : q ≤ T := (show q ≤ s + q from le_add_self).trans hsq
   let U (w : ι → C(ℝ≥0, ℝ)) :=
     (x + brownianVectorEval s w,
-      ∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure s)
+      ∫ u : Iic s, D.potential (x + brownianVectorEval u.val w) ∂occupationTimeMeasure s)
   let Z := FeynmanKacRegularityAux.vectorIncrementPathOn (ι := ι) s q
   let f : (EuclideanSpace ℝ ι × ℝ) × C(Iic q, EuclideanSpace ℝ ι) → ℝ :=
     fun p => Real.exp p.1.2 * FeynmanKacRegularityAux.continuousPathWeight
@@ -100,7 +100,7 @@ private theorem feynmanKac_condExp_split {ι : Type*} [Fintype ι] [DecidableEq 
   have hpast : Measurable[ℱ s] (FeynmanKacRegularityAux.vectorPathOn (ι := ι) s) := by
     let : MeasurableSpace (ι → C(ℝ≥0, ℝ)) := ℱ s
     exact ContinuousMap.measurable_iff_eval.2 fun u =>
-      (hB.adapted ⟨u.1, u.2.trans hs⟩).mono (ℱ.mono u.2) le_rfl
+      (hB.adapted ⟨u.val, u.property.trans hs⟩).mono (ℱ.mono u.property) le_rfl
   have hU : Measurable[ℱ s] U :=
     (measurable_const.add (hB.adapted ⟨s, hs⟩)).prodMk
       ((FeynmanKacRegularityAux.measurable_continuousPathIntegral D.potential s x).comp hpast)
@@ -132,7 +132,7 @@ private theorem feynmanKac_condExp_split {ι : Type*} [Fintype ι] [DecidableEq 
   rw [htest] at hc
   have hvalue (w : ι → C(ℝ≥0, ℝ)) :
       (∫ z, f (U w, z) ∂μ.map Z) =
-        Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+        Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
           ∂occupationTimeMeasure s) *
         (feynmanKac μ D q (x + brownianVectorEval s w)).toReal := by
     rw [integral_map (μ := μ) (φ := Z) (f := fun z => f (U w, z)) hZ.aemeasurable
@@ -150,18 +150,18 @@ theorem feynmanKac_markov_provider {ι : Type*} [Fintype ι] [DecidableEq ι]
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (s q : ℝ≥0) (hsq : s + q ≤ T) (x : EuclideanSpace ℝ ι) :
     feynmanKac μ D (s + q) x ≠ ∞ ∧
     (∀ y, feynmanKac μ D q y ≠ ∞) ∧
-    (∀ w, Integrable (fun u : Iic s => D.potential (x + brownianVectorEval u.1 w))
+    (∀ w, Integrable (fun u : Iic s => D.potential (x + brownianVectorEval u.val w))
       (occupationTimeMeasure s)) ∧
     Integrable (fun w =>
-      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
       (feynmanKac μ D q (x + brownianVectorEval s w)).toReal) μ ∧
     (feynmanKac μ D (s + q) x).toReal =
-      ∫ w, Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      ∫ w, Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
         (feynmanKac μ D q (x + brownianVectorEval s w)).toReal ∂μ := by
   let := hB.probability
@@ -186,18 +186,18 @@ theorem feynmanKac_condExp_provider {ι : Type*} [Fintype ι] [DecidableEq ι]
     (μ : Measure (ι → C(ℝ≥0, ℝ)))
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι)
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) μ)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) μ)
     (s : ℝ≥0) (hs : s ≤ T) (x : EuclideanSpace ℝ ι) :
     Integrable (feynmanKacWeight D T x) μ ∧
     (∀ y, feynmanKac μ D (T - s) y ≠ ∞) ∧
-    (∀ w, Integrable (fun u : Iic s => D.potential (x + brownianVectorEval u.1 w))
+    (∀ w, Integrable (fun u : Iic s => D.potential (x + brownianVectorEval u.val w))
       (occupationTimeMeasure s)) ∧
     Integrable (fun w =>
-      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
       (feynmanKac μ D (T - s) (x + brownianVectorEval s w)).toReal) μ ∧
     μ[feynmanKacWeight D T x | ℱ s] =ᵐ[μ]
-      fun w => Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.1 w)
+      fun w => Real.exp (∫ u : Iic s, D.potential (x + brownianVectorEval u.val w)
         ∂occupationTimeMeasure s) *
         (feynmanKac μ D (T - s) (x + brownianVectorEval s w)).toReal := by
   have hsum : s + (T - s) = T := add_tsub_cancel_of_le hs

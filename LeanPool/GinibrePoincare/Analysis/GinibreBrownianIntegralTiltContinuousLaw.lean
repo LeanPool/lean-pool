@@ -77,7 +77,7 @@ theorem ginibreFiniteContinuousNoiseNormalize_law {Ω : Type*} [MeasurableSpace 
       Measurable (ginibreFiniteContinuousNoiseNormalize n T M) ∧
       Q.map (ginibreFiniteContinuousNoiseNormalize n T N)=
         P.map (ginibreFiniteContinuousNoiseNormalize n T M) := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   let X := ginibreFiniteContinuousNoiseNormalize n T N
   let Y := ginibreFiniteContinuousNoiseNormalize n T M
   have hXN : ∀ᵐ ω ∂P, ∀ t, X ω t=N ω t := by

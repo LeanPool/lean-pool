@@ -31,20 +31,20 @@ theorem endomorphism_kernel_support_subset_cokernel_support_over_base
   intro p hp
   rw [Module.mem_support_iff_exists_annihilator] at hp ⊢
   obtain ⟨x, hx⟩ := hp
-  let xC : LinearMap.ker f := ⟨x.1, by
-    exact x.2⟩
+  let xC : LinearMap.ker f := ⟨x.val, by
+    exact x.property⟩
   let I : Ideal C := (C ∙ xC).annihilator
   have hdisj : Disjoint (I : Set C) (p.asIdeal.primeCompl.map (algebraMap R C)) := by
     rw [Set.disjoint_left]
     rintro c hc ⟨r, hr, rfl⟩
-    have hc' : algebraMap R C r • xC.1 = 0 := by
+    have hc' : algebraMap R C r • xC.val = 0 := by
       have hcx : algebraMap R C r • xC = 0 := by
         exact (Submodule.mem_annihilator_span_singleton _ _).mp hc
       exact congrArg Subtype.val hcx
     have hrx : r • x = 0 := by
       apply Subtype.ext
-      change r • x.1 = 0
-      simpa [xC, IsScalarTower.algebraMap_smul C r x.1] using hc'
+      change r • x.val = 0
+      simpa [xC, IsScalarTower.algebraMap_smul C r x.val] using hc'
     have hrann : r ∈ (R ∙ x).annihilator := by
       exact (Submodule.mem_annihilator_span_singleton _ _).mpr hrx
     exact hr (hx hrann)

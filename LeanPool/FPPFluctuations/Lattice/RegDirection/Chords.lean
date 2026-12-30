@@ -61,10 +61,10 @@ private theorem reg_direction_reverse {x y : Vertex 1} {ω : Config 1}
 /-- A uniform gap at the support of the endpoint displacement gives a direction
 estimate on the unit circle. -/
 private theorem reg_direction_exists_unit_gap (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC : IsC1HolderOnCircle μ (1 / 2))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC : IsC1HolderOnCircle μ (1 / 2))
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ d v : Pt 1, d ≠ 0 → v ≠ 0 →
-      (μ.1 d - fderiv ℝ (fun z => μ.1 z) v d) / ‖d‖ ≤ δ →
+      (μ.val d - fderiv ℝ (fun z => μ.val z) v d) / ‖d‖ ≤ δ →
       ‖regChordUnit d - regChordUnit v‖ ≤ ε := by
   obtain ⟨η, hη, hinv⟩ := exists_norm_sub_le_of_norm_fderiv_sub_le μ hS hC.1 hε
   obtain ⟨A, hA, hdual⟩ := exists_norm_fderiv_sub_le_rpow μ (by norm_num) (by norm_num) hC
@@ -72,8 +72,8 @@ private theorem reg_direction_exists_unit_gap (μ : PtNorm 1)
   intro d v hd hv hgap
   have hdu : ‖regChordUnit d‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hd
   have hvu : ‖regChordUnit v‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hv
-  have hscale : μ.1 (regChordUnit d) - fderiv ℝ (fun z => μ.1 z) (regChordUnit v)
-      (regChordUnit d) = (μ.1 d - fderiv ℝ (fun z => μ.1 z) v d) / ‖d‖ := by
+  have hscale : μ.val (regChordUnit d) - fderiv ℝ (fun z => μ.val z) (regChordUnit v)
+      (regChordUnit d) = (μ.val d - fderiv ℝ (fun z => μ.val z) v d) / ‖d‖ := by
     rw [regChordUnit, regChordUnit, fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hv)),
       map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg d)),
       map_smul, smul_eq_mul, ← mul_sub, div_eq_inv_mul]
@@ -106,22 +106,22 @@ private theorem reg_direction_macro_gap (μ : PtNorm 1)
     (w : (latticeGraph 1).Walk x y) (hw : walkCost ω w = passageTime ω x y)
     (hv : point y - point x ≠ 0) {E : ℝ}
     (hfit : ∀ a ∈ w.support, ∀ b ∈ w.support,
-      |(passageTime ω a b : ℝ) - μ.1 (point b - point a)| ≤ E)
+      |(passageTime ω a b : ℝ) - μ.val (point b - point a)| ≤ E)
     {i j : ℕ} (hij : i ≤ j) :
     let d := point (w.getVert j) - point (w.getVert i)
-    μ.1 d - fderiv ℝ (fun z => μ.1 z) (point y - point x) d ≤ 4 * E := by
+    μ.val d - fderiv ℝ (fun z => μ.val z) (point y - point x) d ≤ 4 * E := by
   let v := point y - point x
   let a := point (w.getVert i) - point x
   let d := point (w.getVert j) - point (w.getVert i)
   let b := point y - point (w.getVert j)
-  let L := fderiv ℝ (fun z => μ.1 z) v
-  have hL : ∀ z, L z ≤ μ.1 z := fderiv_apply_le_norm μ hv (hC.1 _ hv)
-  have hLv : L v = μ.1 v := fderiv_apply_self μ hv (hC.1 _ hv)
+  let L := fderiv ℝ (fun z => μ.val z) v
+  have hL : ∀ z, L z ≤ μ.val z := fderiv_apply_le_norm μ hv (hC.1 _ hv)
+  have hLv : L v = μ.val v := fderiv_apply_self μ hv (hC.1 _ hv)
   have heq : v = a + d + b := by dsimp [v, a, d, b]; abel
   have hsum : L v = L a + L d + L b := by rw [heq, map_add, map_add]
   have hi := w.getVert_mem_support i
   have hj := w.getVert_mem_support j
-  change μ.1 d - L d ≤ 4 * E
+  change μ.val d - L d ≤ 4 * E
   linarith only [(abs_le.mp (hfit x w.start_mem_support _ hi)).1,
     (abs_le.mp (hfit _ hi _ hj)).1, (abs_le.mp (hfit _ hj y w.end_mem_support)).1,
     (abs_le.mp (hfit x w.start_mem_support y w.end_mem_support)).2,
@@ -142,14 +142,15 @@ private theorem reg_direction_macro_error {K B r s : ℝ}
 private theorem reg_direction_chord_of_long_side (μ : PtNorm 1) {R K ε : ℝ} {ω : Config 1}
     (hend : ∀ {x y : Vertex 1}, point y - point x ≠ 0 →
       ∀ (w : (latticeGraph 1).Walk x y), walkCost ω w = passageTime ω x y →
-        (∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ z ∈ w.support, R ≤ ‖point z - point x‖ →
           ‖regChordUnit (point z - point x) - regChordUnit (point y - point x)‖ ≤ ε / 2)
     {x y : Vertex 1} (w : (latticeGraph 1).Walk x y)
     (hv : 0 < ‖point y - point x‖) (hcut : R ≤ ‖point y - point x‖ / 4)
     (hw : walkCost ω w = passageTime ω x y)
-    (hfit : ∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+    (hfit : ∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.val
+        (point v - point u)| ≤
       K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ))
     {i j : ℕ} (hij : i ≤ j) (hd : R ≤ ‖point (w.getVert j) - point (w.getVert i)‖)
     (hlong : ‖point y - point x‖ / 4 ≤ ‖point y - point (w.getVert i)‖ ∨
@@ -212,14 +213,14 @@ private theorem reg_direction_chord_of_long_side (μ : PtNorm 1) {R K ε : ℝ} 
 /-- Uniform local tests control travel-order chords of any minimizing walk with
 bounded diameter relative to its endpoint separation. -/
 theorem exists_reg_geodesic_chord_direction (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC : IsC1HolderOnCircle μ (1 / 2))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC : IsC1HolderOnCircle μ (1 / 2))
     {K B ε : ℝ} (hK : 0 < K) (hB : 1 ≤ B) (hε : 0 < ε) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ R : ℝ, T ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1} (w : (latticeGraph 1).Walk x y),
         0 < ‖point y - point x‖ → R ≤ ‖point y - point x‖ / 4 →
         walkCost ω w = passageTime ω x y →
         (∀ u ∈ w.support, ∀ v ∈ w.support, ‖point v - point u‖ ≤ B * ‖point y - point x‖) →
-        (∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ w.support, ∀ v ∈ w.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ i j : ℕ, i ≤ j → R ≤ ‖point (w.getVert j) - point (w.getVert i)‖ →
           ‖‖point (w.getVert j) - point (w.getVert i)‖⁻¹ •
@@ -255,7 +256,7 @@ theorem exists_reg_geodesic_chord_direction (μ : PtNorm 1)
   have hBR : R ≤ B * ‖v‖ := hcut.trans
     (by linarith only [le_mul_of_one_le_left hv.le hB, hv])
   have hfit' (u : Vertex 1) (hu : u ∈ w.support) (z : Vertex 1) (hz : z ∈ w.support) :
-      |(passageTime ω u z : ℝ) - μ.1 (point z - point u)| ≤ K * (B * ‖v‖) ^ (3 / 4 : ℝ) :=
+      |(passageTime ω u z : ℝ) - μ.val (point z - point u)| ≤ K * (B * ‖v‖) ^ (3 / 4 : ℝ) :=
     (hfit u hu z hz).trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow
       ((norm_nonneg _).trans (le_max_right _ _)) (max_le hBR (hbox u hu z hz)) (by norm_num)) hK.le)
   apply hgap d v (norm_pos_iff.mp hdpos) hv₀

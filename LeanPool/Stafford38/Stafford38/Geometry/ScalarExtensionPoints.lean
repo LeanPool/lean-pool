@@ -295,7 +295,7 @@ theorem scalarPolynomialMap_fibreZeroSpecialization
       fibreZeroSpecialization K
         (scalarPolynomialMap (k := k) (K := K) (PhaseVar n) P) := by
   simp only [fibreZeroSpecialization, scalarPolynomialMap,
-    MvPolynomial.map_bind₁]
+    MvPolynomial.map_aeval_eq_aeval_map_map]
   congr 1
   ext i
   rcases i with i | i <;> simp
@@ -384,7 +384,7 @@ theorem equationConormalClosure_geometricReducedOrderBase_subset_support
     (geometricReducedOrderSupportIdeal (k := k) (K := K) W) hJ y
     hzero
     (geometricReducedOrderBaseIdeal (k := k) (K := K) W)
-    (fun f ↦ f.2) ξ hq.2
+    (fun f ↦ f.property) ξ hq.2
   have hsplit : Sum.elim y ξ = q := by
     funext i
     rcases i with i | i <;> rfl

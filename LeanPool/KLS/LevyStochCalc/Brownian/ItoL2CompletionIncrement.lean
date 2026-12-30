@@ -558,7 +558,7 @@ lemma simpleIntegral_memLp_intermediate_brownian
     unfold simpleIntegral
     refine Finset.measurable_sum _ (fun i _ => ?_)
     exact (H.ξ_measurable i).mul ((W.measurable_eval _).sub (W.measurable_eval _))
-  · rw [MeasureTheory.memLp_iff, MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  · rw [MeasureTheory.memLp_iff_lintegral_rpow_eNorm_lt_top
         (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by simp : (2 : ℝ≥0∞) ≠ ⊤) hmeas]
     rw [show (2 : ℝ≥0∞).toReal = 2 from by simp]
     have h_rewrite : (fun ω => (‖simpleIntegral W H t ω‖ₑ : ℝ≥0∞) ^ (2 : ℝ))

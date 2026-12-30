@@ -423,7 +423,7 @@ open Classical in
 /-- A profile of each selector counts sub-bundles of width `z`. -/
 def wireRule {K : Type} [Field K] {b z A : ℕ} {H : Finset (Fin 8 → ℕ)}
     (P : Packet.Rule K (fun e : Fin 2 × Fin (b * z) => sixDemandPair e.1)
-      (fun i : Fin A × ↥H => fun e : Σ j : Fin 8, Fin (i.2.1 j * z) => sixPair e.1)) :
+      (fun i : Fin A × ↥H => fun e : Σ j : Fin 8, Fin (i.2.val j * z) => sixPair e.1)) :
     Packet.Rule K (g.demand (b := b * z) m)
       (fun i : g.Selector m A H => fun e : m.replaced b (g.profile m i) × Fin z =>
         g.supplies m e.1) := by
@@ -437,7 +437,7 @@ def wireRule {K : Type} [Field K] {b z A : ℕ} {H : Finset (Fin 8 → ℕ)}
 open Classical in
 theorem wireIdentity {K : Type} [Field K] {b z A : ℕ} {H : Finset (Fin 8 → ℕ)}
     (P : Packet K (fun e : Fin 2 × Fin (b * z) => sixDemandPair e.1)
-      (fun i : Fin A × ↥H => fun e : Σ j : Fin 8, Fin (i.2.1 j * z) => sixPair e.1)) :
+      (fun i : Fin A × ↥H => fun e : Σ j : Fin 8, Fin (i.2.val j * z) => sixPair e.1)) :
     Packet K (g.demand (b := b * z) m)
       (fun i : g.Selector m A H => fun e : m.replaced b (g.profile m i) × Fin z =>
         g.supplies m e.1) :=
@@ -472,7 +472,8 @@ structure Gadget (F : Type) [Field F] where
   cost : ∀ f ∈ shapes, ∑ j, f j < 4 * b
   packet : ∀ z : ℕ, 0 < z →
     Packet F (fun e : Fin 2 × Fin (b * z) => Tensor.sixDemandPair e.1)
-      (fun i : Fin copies × ↥shapes => fun e : Σ j : Fin 8, Fin (i.2.1 j * z) => Tensor.sixPair e.1)
+      (fun i : Fin copies × ↥shapes => fun e : Σ j : Fin 8, Fin (i.2.val j *
+          z) => Tensor.sixPair e.1)
 
 open Classical in
 theorem gadget_exists (F : Type) [Field F] : Nonempty (Gadget F) :=
@@ -511,7 +512,7 @@ abbrev Survivors (i : g.Choice m P) := g.Crossing m P i (g.layout m P i)
 open Classical in
 /-- Computes the ends' by the application `g.contact m (g.layout m P i) e.1`. -/
 def ends' (i : g.Choice m P) (e : g.Survivors m P i) : Site V h × Site V h :=
-  g.contact m (g.layout m P i) e.1
+  g.contact m (g.layout m P i) e.val
 
 variable {G z}
 variable (s : Bundles G src dst ix (P.b * z)) (hz : 0 < z)

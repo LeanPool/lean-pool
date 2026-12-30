@@ -506,18 +506,18 @@ private theorem nest_regionalDistance_ge [T2Space S] [ConnectedSpace S] (hS : Is
     {s : ℕ} {H C_in C_out : Drawing S} {Δ_out : Set S} {C : Fin s → Drawing S}
     (hs : 0 < s) (hΔ_out : IsClosedDisc Δ_out) (hC : IsDiscNest H Δ_out C_in C_out C)
     (h : Fin s) :
-    h.1 ≤ regionalDistance H (C ⟨0, hs⟩).U (C h).U := by
+    h.val ≤ regionalDistance H (C ⟨0, hs⟩).U (C h).U := by
   have hYne : (C h).U.Nonempty := IsOArc.nonempty (isOArc_of_isCircuit (hC.1 h).2.1)
-  have hstep : ∀ k : ℕ, (hk : k ≤ h.1) →
-      k ≤ regionalDistance H (discIns Δ_out (C ⟨h.1 - k, by omega⟩)) (C h).U := by
+  have hstep : ∀ k : ℕ, (hk : k ≤ h.val) →
+      k ≤ regionalDistance H (discIns Δ_out (C ⟨h.val - k, by omega⟩)) (C h).U := by
     intro k
     induction k with
     | zero => intro _; exact Nat.zero_le _
     | succ k ih =>
       intro hk
-      let j₀ : Fin s := ⟨h.1 - (k + 1), by omega⟩
-      let j₁ : Fin s := ⟨h.1 - k, by omega⟩
-      have hj₀₁ : j₀ < j₁ := by change h.1 - (k + 1) < h.1 - k; omega
+      let j₀ : Fin s := ⟨h.val - (k + 1), by omega⟩
+      let j₁ : Fin s := ⟨h.val - k, by omega⟩
+      have hj₀₁ : j₀ < j₁ := by change h.val - (k + 1) < h.val - k; omega
       have hp₀ := hC.disc_props hS hΔ_out j₀
       have hp₁ := hC.disc_props hS hΔ_out j₁
       have hsub_diff : discIns Δ_out (C j₀) ⊆ discIns Δ_out (C j₁) \ frontier (discIns Δ_out
@@ -529,8 +529,8 @@ private theorem nest_regionalDistance_ge [T2Space S] [ConnectedSpace S] (hS : Is
         by_cases hj₁h : j₁ = h
         · rw [hj₁h]
           exact disjoint_sdiff_left
-        · have hj₁_ne : h.1 - k ≠ h.1 := fun heq => hj₁h (Fin.ext heq)
-          have hj₁_lt_h : j₁ < h := by change h.1 - k < h.1; omega
+        · have hj₁_ne : h.val - k ≠ h.val := fun heq => hj₁h (Fin.ext heq)
+          have hj₁_lt_h : j₁ < h := by change h.val - k < h.val; omega
           exact disjoint_of_subset_left sdiff_subset (hC.discIns_subset_diff hS hΔ_out hj₁_lt_h).1
       have hXne : (discIns Δ_out (C j₀)).Nonempty := IsClosedDisc.nonempty hp₀.2.1
       have hfr_U : frontier (discIns Δ_out (C j₁)) ⊆ H.U :=
@@ -541,9 +541,9 @@ private theorem nest_regionalDistance_ge [T2Space S] [ConnectedSpace S] (hS : Is
       have hih : k ≤ regionalDistance H (discIns Δ_out (C j₁)) (C h).U := ih (by omega)
       change k + 1 ≤ regionalDistance H (discIns Δ_out (C j₀)) (C h).U
       omega
-  have h0_eq : (⟨h.1 - h.1, by omega⟩ : Fin s) = ⟨0, hs⟩ := by ext; simp
-  have hle_D0 : h.1 ≤ regionalDistance H (discIns Δ_out (C ⟨0, hs⟩)) (C h).U := by
-    have := hstep h.1 le_rfl
+  have h0_eq : (⟨h.val - h.val, by omega⟩ : Fin s) = ⟨0, hs⟩ := by ext; simp
+  have hle_D0 : h.val ≤ regionalDistance H (discIns Δ_out (C ⟨0, hs⟩)) (C h).U := by
+    have := hstep h.val le_rfl
     rwa [h0_eq] at this
   have hp0 := hC.disc_props hS hΔ_out ⟨0, hs⟩
   have hC0ne : (C ⟨0, hs⟩).U.Nonempty := IsOArc.nonempty (isOArc_of_isCircuit (hC.1 ⟨0, hs⟩).2.1)
@@ -616,16 +616,118 @@ private theorem tangleMetric_regions_le_two_of_inter_closures [T2Space S]
       have h3 := htri r₁ (Or.inr hr₁) {v} hvA r₂ (Or.inr hr₂)
       omega
 
+/-- In Claim (1) of (9.5), the inner zone has regional distance at least `beta` from the boundary
+of the outer zone. -/
+private theorem le_regionalDistance_of_nested_zones [T2Space S]
+    (hS : IsClosedSurface S) (hConn : ConnectedSpace S) {H : Drawing S} {θ beta : ℕ}
+    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d : Set S → Set S → ℕ} {z : Set S}
+    (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A) (hE : H.E.Nonempty)
+    {C_in C_out : Drawing S} {Λ₁ Λ₂ : Set S} (hCinH : C_in.IsSubdrawing H)
+    (hbd_cl₂ : subBd (closure Λ₂) = C_in.U) (hdiff₂ : closure Λ₂ \ C_in.U = Λ₂)
+    (hZone₂ : IsLambdaZoneAround H d (beta + 2) z Λ₂) (hCoutH : C_out.IsSubdrawing H)
+    (hCout : C_out.IsCircuit) (hbd_cl₁ : subBd (closure Λ₁) = C_out.U)
+    (hdiff₁ : closure Λ₁ \ C_out.U = Λ₁) (hsub₁ : ∀ x ∈ H.A, d z x < 3 * beta + 1 → x ⊆ Λ₁)
+    (hcl₂_sub_int₁ : closure Λ₂ ⊆ closure Λ₁ \ subBd (closure Λ₁)) :
+    beta ≤ regionalDistance H (closure Λ₂) (subBd (closure Λ₁)) := by
+  have h91 := GM11.gm15_theorem_9_1 H θ T d hS hConn hMetric
+  have hsymm := h91.2.2.2.1
+  have htri := h91.2.2.2.2.1
+  have hv_reg := h91.2.2.2.2.2.1
+  have hcl₂_ne : (closure Λ₂).Nonempty := IsClosedDisc.nonempty hZone₂.isClosedDisc_closure
+  have hbd₁_ne : (subBd (closure Λ₁)).Nonempty := by
+    rw [hbd_cl₁]
+    exact IsOArc.nonempty (isOArc_of_isCircuit hCout)
+  have hspec := regionalDistance_spec hS H hcl₂_ne hbd₁_ne
+  generalize hk : regionalDistance H (closure Λ₂) (subBd (closure Λ₁)) = k at hspec ⊢
+  obtain ⟨v_seq, r_seq, hv0, hvlast, hsteps⟩ := hspec
+  rcases k with _ | m
+  · exfalso
+    have h0 : Fin.last 0 = (0 : Fin 1) := rfl
+    rw [h0] at hvlast
+    exact (hcl₂_sub_int₁ hv0).2 hvlast
+  · -- First region `r_seq 0` has `d z (r_seq 0) ≤ beta + 3`.
+    have hr0_le : d z (r_seq 0) ≤ beta + 3 := by
+      have hr0_R : r_seq 0 ∈ H.R := (hsteps 0).1
+      have hv0_r0 : v_seq 0 ∈ closure (r_seq 0) := (hsteps 0).2.1
+      obtain ⟨x₀, hx₀A, hv0_x₀⟩ := exists_atom_mem_of_point H (v_seq 0)
+      have hx₀_cl₂ : x₀ ⊆ closure Λ₂ :=
+        atom_subset_closure_of_inter_nonempty hS hCinH hZone₂.isClosedDisc_closure
+          hbd_cl₂ hdiff₂ hx₀A ⟨v_seq 0, hv0_x₀, hv0⟩
+      rcases eq_or_exists_vertex_of_mem_closure_region hS hr0_R hx₀A hv0_x₀ hv0_r0 with
+        rfl | ⟨_, v, hvH, hv_x₀, hv_r0⟩
+      · have hle := hZone₂.dist_le (r_seq 0) hx₀A hx₀_cl₂
+        omega
+      · have hv_cl₂ : ({v} : Set S) ⊆ closure Λ₂ :=
+          singleton_subset_iff.mpr (isClosed_closure.closure_subset_iff.mpr hx₀_cl₂ hv_x₀)
+        have hvA : ({v} : Set S) ∈ H.A := Or.inl (Or.inl ⟨v, hvH, rfl⟩)
+        have h1 := hZone₂.dist_le {v} hvA hv_cl₂
+        have h2 := hv_reg hE v hvH (r_seq 0) hr0_R hv_r0
+        have h3 := htri z hz {v} hvA (r_seq 0) (Or.inr hr0_R)
+        omega
+    -- Induction: `d z (r_seq ⟨j, hj⟩) ≤ beta + 3 + 2 * j`.
+    have hind_r : ∀ j : ℕ, (hj : j < m + 1) → d z (r_seq ⟨j, hj⟩) ≤ beta + 3 + 2 * j := by
+      intro j
+      induction j with
+      | zero => intro _; simpa using hr0_le
+      | succ j ih =>
+        intro hj
+        have hj' : j < m + 1 := Nat.lt_of_succ_lt hj
+        have hih := ih hj'
+        have hr_j : r_seq ⟨j, hj'⟩ ∈ H.R := (hsteps ⟨j, hj'⟩).1
+        have hr_j1 : r_seq ⟨j + 1, hj⟩ ∈ H.R := (hsteps ⟨j + 1, hj⟩).1
+        have hp_j : v_seq (⟨j, hj'⟩ : Fin (m + 1)).succ ∈ closure (r_seq ⟨j, hj'⟩) :=
+          (hsteps ⟨j, hj'⟩).2.2
+        have hp_j1 : v_seq (⟨j + 1, hj⟩ : Fin (m + 1)).castSucc ∈ closure (r_seq ⟨j + 1, hj⟩) :=
+          (hsteps ⟨j + 1, hj⟩).2.1
+        have heq_idx : (⟨j, hj'⟩ : Fin (m + 1)).succ = (⟨j + 1, hj⟩ : Fin (m + 1)).castSucc := rfl
+        rw [← heq_idx] at hp_j1
+        have hstep_le :=
+          tangleMetric_regions_le_two_of_inter_closures hS hConn hMetric hE hr_j hr_j1 hp_j hp_j1
+        have htri_j := htri z hz (r_seq ⟨j, hj'⟩) (Or.inr hr_j) (r_seq ⟨j + 1, hj⟩) (Or.inr hr_j1)
+        omega
+    -- Last region `r_seq ⟨m, _⟩` has `3 * beta ≤ d z (r_seq ⟨m, _⟩)`.
+    let i_last : Fin (m + 1) := ⟨m, Nat.lt_succ_self m⟩
+    have hr_last_R : r_seq i_last ∈ H.R := (hsteps i_last).1
+    have hv_last_r : v_seq (Fin.last (m + 1)) ∈ closure (r_seq i_last) := (hsteps i_last).2.2
+    have hv_last_CU : v_seq (Fin.last (m + 1)) ∈ C_out.U := hbd_cl₁ ▸ hvlast
+    obtain ⟨x_l, hx_lA, hv_xl⟩ := exists_atom_mem_of_point H (v_seq (Fin.last (m + 1)))
+    rcases eq_or_exists_vertex_of_mem_closure_region hS hr_last_R hx_lA hv_xl hv_last_r with
+      rfl | ⟨_, v_l, hv_lH, hv_l_xl, hv_l_r⟩
+    · exact absurd (hCoutH.U_subset hv_last_CU) (region_subset hr_last_R hv_xl)
+    · have hv_l_CU : v_l ∈ C_out.U := by
+        rcases hx_lA with (⟨w, _, rfl⟩ | he) | hs
+        · have hvw : v_l = w :=
+            mem_singleton_iff.mp ((isClosed_singleton (x := w)).closure_eq ▸ hv_l_xl)
+          have hpw : v_seq (Fin.last (m + 1)) = w := mem_singleton_iff.mp hv_xl
+          exact hvw ▸ hpw ▸ hv_last_CU
+        · have hp_not_V : v_seq (Fin.last (m + 1)) ∉ C_out.V :=
+            fun hV => (he.2.1 hv_xl).2 (hCoutH.1 hV)
+          obtain ⟨f, hfC, hpf⟩ := C_out.exists_edge_of_mem hv_last_CU hp_not_V
+          have heq : x_l = f := H.edge_eq_of_mem he (hCoutH.2 hfC) hv_xl hpf
+          exact C_out.closure_subset_U hfC (heq ▸ hv_l_xl)
+        · exact absurd (hCoutH.U_subset hv_last_CU) (region_subset hs hv_xl)
+      have hv_l_not_Λ₁ : ¬ ({v_l} : Set S) ⊆ Λ₁ := by
+        intro hsub
+        exact (hdiff₁ ▸ hsub (mem_singleton v_l)).2 hv_l_CU
+      have hv_lA : ({v_l} : Set S) ∈ H.A := Or.inl (Or.inl ⟨v_l, hv_lH, rfl⟩)
+      have hge_vl : 3 * beta + 1 ≤ d z {v_l} := by
+        by_contra hlt
+        exact hv_l_not_Λ₁ (hsub₁ {v_l} hv_lA (by omega))
+      have hle_rv : d (r_seq i_last) {v_l} ≤ 1 := by
+        rw [hsymm (r_seq i_last) (Or.inr hr_last_R) {v_l} hv_lA]
+        exact hv_reg hE v_l hv_lH (r_seq i_last) hr_last_R hv_l_r
+      have htri_last := htri z hz (r_seq i_last) (Or.inr hr_last_R) {v_l} hv_lA
+      have hle_last : d z (r_seq i_last) ≤ beta + 3 + 2 * m := hind_r m (Nat.lt_succ_self m)
+      omega
+
 /-- Claim (1) in the proof of Graph Minors XIV, (9.5) (pages 45–46):
 "There are $\beta + 1$ mutually disjoint circuits $C_1, \dots, C_{\beta + 1}$ of $H \cap
 \bar{\Lambda}_1$, bounding closed discs $\Delta_1, \dots, \Delta_{\beta + 1} \subseteq
 \bar{\Lambda}_1$, respectively, such that $\bar{\Lambda}_2 \subseteq \Delta_1 \subseteq
 \Delta_2 \subseteq \dots \subseteq \Delta_{\beta + 1} \subseteq \bar{\Lambda}_1$." -/
 private theorem lemma_9_5_claim_1 [T2Space S]
-    (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
-    {H : Drawing S} {θ beta : ℕ}
-    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ} {z : Set S}
+    (hS : IsClosedSurface S) (hConn : ConnectedSpace S) {H : Drawing S} {θ beta : ℕ}
+    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d : Set S → Set S → ℕ} {z : Set S}
     (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A)
     (hbeta : 4 ≤ beta) (hθ : 16 * beta + 17 ≤ θ) :
     ∃ (C_in C_out : Drawing S) (Λ₁ Λ₂ : Set S) (C₀ : Fin (beta + 1) → Drawing S),
@@ -640,10 +742,6 @@ private theorem lemma_9_5_claim_1 [T2Space S]
       closure Λ₂ ⊆ Λ₁ ∧
       IsDiscNest H (closure Λ₁) C_in C_out C₀ ∧
       discIns (closure Λ₁) (C₀ ⟨0, Nat.succ_pos beta⟩) = closure Λ₂ := by
-  have h91 := GM11.gm15_theorem_9_1 H θ T d hS hConn hMetric
-  have hsymm := h91.2.2.2.1
-  have htri := h91.2.2.2.2.1
-  have hv_reg := h91.2.2.2.2.2.1
   have hE : H.E.Nonempty := edgeSet_nonempty_of_isTangle hMetric.1.2.1 (by omega)
   obtain ⟨C_in, Λ₂, hCinH, hCin, hbd₂, hbd_cl₂, hdiff₂, hZone₂, hsub₂⟩ :=
     full_of_9_2 hS hConn H θ beta T d z hMetric hz (by omega) (by omega)
@@ -654,94 +752,8 @@ private theorem lemma_9_5_claim_1 [T2Space S]
   have hcl₂_sub_int₁ : closure Λ₂ ⊆ closure Λ₁ \ subBd (closure Λ₁) := by
     rw [hbd_cl₁, hdiff₁]
     exact hcl₂_sub_Λ₁
-  -- Show `beta ≤ regionalDistance H (closure Λ₂) (subBd (closure Λ₁))`.
-  have hdist_ge : beta ≤ regionalDistance H (closure Λ₂) (subBd (closure Λ₁)) := by
-    have hcl₂_ne : (closure Λ₂).Nonempty := IsClosedDisc.nonempty hZone₂.isClosedDisc_closure
-    have hbd₁_ne : (subBd (closure Λ₁)).Nonempty := by
-      rw [hbd_cl₁]
-      exact IsOArc.nonempty (isOArc_of_isCircuit hCout)
-    have hspec := regionalDistance_spec hS H hcl₂_ne hbd₁_ne
-    generalize hk : regionalDistance H (closure Λ₂) (subBd (closure Λ₁)) = k at hspec ⊢
-    obtain ⟨v_seq, r_seq, hv0, hvlast, hsteps⟩ := hspec
-    rcases k with _ | m
-    · exfalso
-      have h0 : Fin.last 0 = (0 : Fin 1) := rfl
-      rw [h0] at hvlast
-      exact (hcl₂_sub_int₁ hv0).2 hvlast
-    · -- First region `r_seq 0` has `d z (r_seq 0) ≤ beta + 3`.
-      have hr0_le : d z (r_seq 0) ≤ beta + 3 := by
-        have hr0_R : r_seq 0 ∈ H.R := (hsteps 0).1
-        have hv0_r0 : v_seq 0 ∈ closure (r_seq 0) := (hsteps 0).2.1
-        obtain ⟨x₀, hx₀A, hv0_x₀⟩ := exists_atom_mem_of_point H (v_seq 0)
-        have hx₀_cl₂ : x₀ ⊆ closure Λ₂ :=
-          atom_subset_closure_of_inter_nonempty hS hCinH hZone₂.isClosedDisc_closure
-            hbd_cl₂ hdiff₂ hx₀A ⟨v_seq 0, hv0_x₀, hv0⟩
-        rcases eq_or_exists_vertex_of_mem_closure_region hS hr0_R hx₀A hv0_x₀ hv0_r0 with
-          rfl | ⟨_, v, hvH, hv_x₀, hv_r0⟩
-        · have hle := hZone₂.dist_le (r_seq 0) hx₀A hx₀_cl₂
-          omega
-        · have hv_cl₂ : ({v} : Set S) ⊆ closure Λ₂ :=
-            singleton_subset_iff.mpr (isClosed_closure.closure_subset_iff.mpr hx₀_cl₂ hv_x₀)
-          have hvA : ({v} : Set S) ∈ H.A := Or.inl (Or.inl ⟨v, hvH, rfl⟩)
-          have h1 := hZone₂.dist_le {v} hvA hv_cl₂
-          have h2 := hv_reg hE v hvH (r_seq 0) hr0_R hv_r0
-          have h3 := htri z hz {v} hvA (r_seq 0) (Or.inr hr0_R)
-          omega
-      -- Induction: `d z (r_seq ⟨j, hj⟩) ≤ beta + 3 + 2 * j`.
-      have hind_r : ∀ j : ℕ, (hj : j < m + 1) → d z (r_seq ⟨j, hj⟩) ≤ beta + 3 + 2 * j := by
-        intro j
-        induction j with
-        | zero => intro _; simpa using hr0_le
-        | succ j ih =>
-          intro hj
-          have hj' : j < m + 1 := Nat.lt_of_succ_lt hj
-          have hih := ih hj'
-          have hr_j : r_seq ⟨j, hj'⟩ ∈ H.R := (hsteps ⟨j, hj'⟩).1
-          have hr_j1 : r_seq ⟨j + 1, hj⟩ ∈ H.R := (hsteps ⟨j + 1, hj⟩).1
-          have hp_j : v_seq (⟨j, hj'⟩ : Fin (m + 1)).succ ∈ closure (r_seq ⟨j, hj'⟩) :=
-            (hsteps ⟨j, hj'⟩).2.2
-          have hp_j1 : v_seq (⟨j + 1, hj⟩ : Fin (m + 1)).castSucc ∈ closure (r_seq ⟨j + 1, hj⟩) :=
-            (hsteps ⟨j + 1, hj⟩).2.1
-          have heq_idx : (⟨j, hj'⟩ : Fin (m + 1)).succ = (⟨j + 1, hj⟩ : Fin (m + 1)).castSucc := rfl
-          rw [← heq_idx] at hp_j1
-          have hstep_le :=
-            tangleMetric_regions_le_two_of_inter_closures hS hConn hMetric hE hr_j hr_j1 hp_j hp_j1
-          have htri_j := htri z hz (r_seq ⟨j, hj'⟩) (Or.inr hr_j) (r_seq ⟨j + 1, hj⟩) (Or.inr hr_j1)
-          omega
-      -- Last region `r_seq ⟨m, _⟩` has `3 * beta ≤ d z (r_seq ⟨m, _⟩)`.
-      let i_last : Fin (m + 1) := ⟨m, Nat.lt_succ_self m⟩
-      have hr_last_R : r_seq i_last ∈ H.R := (hsteps i_last).1
-      have hv_last_r : v_seq (Fin.last (m + 1)) ∈ closure (r_seq i_last) := (hsteps i_last).2.2
-      have hv_last_CU : v_seq (Fin.last (m + 1)) ∈ C_out.U := hbd_cl₁ ▸ hvlast
-      obtain ⟨x_l, hx_lA, hv_xl⟩ := exists_atom_mem_of_point H (v_seq (Fin.last (m + 1)))
-      rcases eq_or_exists_vertex_of_mem_closure_region hS hr_last_R hx_lA hv_xl hv_last_r with
-        rfl | ⟨_, v_l, hv_lH, hv_l_xl, hv_l_r⟩
-      · exact absurd (hCoutH.U_subset hv_last_CU) (region_subset hr_last_R hv_xl)
-      · have hv_l_CU : v_l ∈ C_out.U := by
-          rcases hx_lA with (⟨w, _, rfl⟩ | he) | hs
-          · have hvw : v_l = w :=
-              mem_singleton_iff.mp ((isClosed_singleton (x := w)).closure_eq ▸ hv_l_xl)
-            have hpw : v_seq (Fin.last (m + 1)) = w := mem_singleton_iff.mp hv_xl
-            exact hvw ▸ hpw ▸ hv_last_CU
-          · have hp_not_V : v_seq (Fin.last (m + 1)) ∉ C_out.V :=
-              fun hV => (he.2.1 hv_xl).2 (hCoutH.1 hV)
-            obtain ⟨f, hfC, hpf⟩ := C_out.exists_edge_of_mem hv_last_CU hp_not_V
-            have heq : x_l = f := H.edge_eq_of_mem he (hCoutH.2 hfC) hv_xl hpf
-            exact C_out.closure_subset_U hfC (heq ▸ hv_l_xl)
-          · exact absurd (hCoutH.U_subset hv_last_CU) (region_subset hs hv_xl)
-        have hv_l_not_Λ₁ : ¬ ({v_l} : Set S) ⊆ Λ₁ := by
-          intro hsub
-          exact (hdiff₁ ▸ hsub (mem_singleton v_l)).2 hv_l_CU
-        have hv_lA : ({v_l} : Set S) ∈ H.A := Or.inl (Or.inl ⟨v_l, hv_lH, rfl⟩)
-        have hge_vl : 3 * beta + 1 ≤ d z {v_l} := by
-          by_contra hlt
-          exact hv_l_not_Λ₁ (hsub₁ {v_l} hv_lA (by omega))
-        have hle_rv : d (r_seq i_last) {v_l} ≤ 1 := by
-          rw [hsymm (r_seq i_last) (Or.inr hr_last_R) {v_l} hv_lA]
-          exact hv_reg hE v_l hv_lH (r_seq i_last) hr_last_R hv_l_r
-        have htri_last := htri z hz (r_seq i_last) (Or.inr hr_last_R) {v_l} hv_lA
-        have hle_last : d z (r_seq i_last) ≤ beta + 3 + 2 * m := hind_r m (Nat.lt_succ_self m)
-        omega
+  have hdist_ge := le_regionalDistance_of_nested_zones hS hConn hMetric hz hE hCinH hbd_cl₂ hdiff₂
+    hZone₂ hCoutH hCout hbd_cl₁ hdiff₁ hsub₁ hcl₂_sub_int₁
   -- Apply `theorem_5_5_aux` with `m = beta - 1`.
   have hdist_ge' : (beta - 1) + 1 ≤ regionalDistance H (closure Λ₂) (subBd (closure Λ₁)) := by
     omega
@@ -751,16 +763,16 @@ private theorem lemma_9_5_claim_1 [T2Space S]
       (IsClosedDisc.isPreconnected hZone₂.isClosedDisc_closure) hdist_ge'
   -- Assemble `C₀ : Fin (beta + 1) → Drawing S` and `Δ₀ : Fin (beta + 1) → Set S`.
   let C₀ : Fin (beta + 1) → Drawing S := fun j =>
-    if hj0 : j.1 = 0 then C_in
-    else if hjb : j.1 - 1 < beta - 1 then C_mid ⟨j.1 - 1, hjb⟩
+    if hj0 : j.val = 0 then C_in
+    else if hjb : j.val - 1 < beta - 1 then C_mid ⟨j.val - 1, hjb⟩
     else C_out
   let Δ_seq : Fin (beta + 1) → Set S := fun j =>
-    if hj0 : j.1 = 0 then closure Λ₂
-    else if hjb : j.1 - 1 < beta - 1 then closure (Λ_mid ⟨j.1 - 1, hjb⟩)
+    if hj0 : j.val = 0 then closure Λ₂
+    else if hjb : j.val - 1 < beta - 1 then closure (Λ_mid ⟨j.val - 1, hjb⟩)
     else closure Λ₁
   let Λ_seq : Fin (beta + 1) → Set S := fun j =>
-    if hj0 : j.1 = 0 then Λ₂
-    else if hjb : j.1 - 1 < beta - 1 then Λ_mid ⟨j.1 - 1, hjb⟩
+    if hj0 : j.val = 0 then Λ₂
+    else if hjb : j.val - 1 < beta - 1 then Λ_mid ⟨j.val - 1, hjb⟩
     else Λ₁
   have hCinU_sub : C_in.U ⊆ closure Λ₂ := by
     rw [← hbd_cl₂, subBd_eq_frontier]
@@ -781,7 +793,7 @@ private theorem lemma_9_5_claim_1 [T2Space S]
       split_ifs with hj0 hjb
       · exact ⟨hCinH, hCin, hCinU_sub.trans (hcl₂_sub_int₁.trans sdiff_subset),
           hZone₂.isClosedDisc_closure, hcl₂_sub_int₁.trans sdiff_subset, hbd_cl₂, hdiff₂⟩
-      · obtain ⟨h1, h2, h3, _, h5, h6, _, h8, h9, _⟩ := hmid_props ⟨j.1 - 1, hjb⟩
+      · obtain ⟨h1, h2, h3, _, h5, h6, _, h8, h9, _⟩ := hmid_props ⟨j.val - 1, hjb⟩
         exact ⟨h1, h2, h3.trans sdiff_subset, h6, h5.trans sdiff_subset, h8, h9⟩
       · exact ⟨hCoutH, hCout, hCoutU_sub, hZone₁.isClosedDisc_closure, Subset.rfl, hbd_cl₁, hdiff₁⟩
     obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hmain
@@ -794,12 +806,13 @@ private theorem lemma_9_5_claim_1 [T2Space S]
     dsimp only [Δ_seq, Λ_seq]
     split_ifs with h10 h20 h2b h1b h20' h2b'
     · omega
-    · exact (hmid_props ⟨j₂.1 - 1, h2b⟩).2.2.2.2.2.2.2.2.2
+    · exact (hmid_props ⟨j₂.val - 1, h2b⟩).2.2.2.2.2.2.2.2.2
     · exact hcl₂_sub_Λ₁
     · omega
-    · exact hmid_nest ⟨j₁.1 - 1, h1b⟩ ⟨j₂.1 - 1, h2b'⟩ (by change j₁.1 - 1 < j₂.1 - 1; omega)
+    · exact hmid_nest ⟨j₁.val - 1, h1b⟩ ⟨j₂.val - 1,
+          h2b'⟩ (by change j₁.val - 1 < j₂.val - 1; omega)
     · rw [← hdiff₁, ← hbd_cl₁]
-      exact (hmid_props ⟨j₁.1 - 1, h1b⟩).2.2.2.2.1
+      exact (hmid_props ⟨j₁.val - 1, h1b⟩).2.2.2.2.1
     · omega
     · omega
     · omega
@@ -1137,21 +1150,17 @@ private theorem disjoint_skeleton_paths_restrict_to_annulus
 /-- Claim (2) in the proof of Graph Minors XIV, (9.5) (page 46):
 "There are $\beta$ mutually disjoint paths $P_1, \dots, P_\beta$ of $H \cap \bar{\Lambda}_1$
 from $bd(\Lambda_2)$ to $bd(\Lambda_1)$." -/
-private theorem lemma_9_5_claim_2 [T2Space S]
-    (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
+private theorem lemma_9_5_claim_2 [T2Space S] (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
     {H C_in C_out : Drawing S} {θ beta : ℕ}
     {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ} {z Λ₁ Λ₂ : Set S}
-    (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A)
+    {d : Set S → Set S → ℕ} {z Λ₁ Λ₂ : Set S} (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A)
     (hbeta : 4 ≤ beta) (hθ : 16 * beta + 17 ≤ θ)
     (hCinH : C_in.IsSubdrawing H) (hCin : C_in.IsCircuit)
     (hbd_cl₂ : subBd (closure Λ₂) = C_in.U) (hdiff₂ : closure Λ₂ \ C_in.U = Λ₂)
-    (hZone₂ : IsLambdaZoneAround H d (beta + 2) z Λ₂)
-    (hsub₂ : ∀ x ∈ H.A, d z x < beta → x ⊆ Λ₂)
+    (hZone₂ : IsLambdaZoneAround H d (beta + 2) z Λ₂) (hsub₂ : ∀ x ∈ H.A, d z x < beta → x ⊆ Λ₂)
     (hCoutH : C_out.IsSubdrawing H)
     (hbd_cl₁ : subBd (closure Λ₁) = C_out.U) (hdiff₁ : closure Λ₁ \ C_out.U = Λ₁)
-    (hZone₁ : IsLambdaZoneAround H d (3 * beta + 3) z Λ₁)
-    (hcl₂_sub_Λ₁ : closure Λ₂ ⊆ Λ₁) :
+    (hZone₁ : IsLambdaZoneAround H d (3 * beta + 3) z Λ₁) (hcl₂_sub_Λ₁ : closure Λ₂ ⊆ Λ₁) :
     ∃ P₀ : Fin beta → Drawing S, IsDiscPaths H (closure Λ₁) C_in C_out P₀ := by
   have : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   let Z₁ : Set S := H.V ∩ closure Λ₂
@@ -1162,15 +1171,13 @@ private theorem lemma_9_5_claim_2 [T2Space S]
   · -- Case 1: Menger gives `beta` disjoint paths in `H.toHypergraph.skeleton` from `Z₁` to `Z₂`.
     obtain ⟨P_skel, hP_disj⟩ := hpaths
     have hex_sub : ∀ i : Fin beta, ∃ (a b : S) (W₂ : GraphWalk H.toGraph a b),
-        a ∈ C_in.V ∧ b ∈ C_out.V ∧ W₂.IsSimple ∧
-        (walkDrawing H W₂).U ⊆ closure Λ₁ ∧
+        a ∈ C_in.V ∧ b ∈ C_out.V ∧ W₂.IsSimple ∧ (walkDrawing H W₂).U ⊆ closure Λ₁ ∧
         ∀ x ∈ W₂.support, x ∈ (P_skel i).walk.support := by
       exact disjoint_skeleton_paths_restrict_to_annulus (S := S) hS (H := H) (C_in := C_in) (C_out
         := C_out) (beta := beta) (d := d) (z := z) (Λ₁ := Λ₁) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂
         hZone₂ hCoutH hbd_cl₁ hdiff₁ hZone₁ hcl₂_sub_Λ₁ P_skel
     choose a b W₂ haC hbC hW₂s hW₂_U hW₂_supp using hex_sub
-    refine ⟨fun i => walkDrawing H (W₂ i),
-      fun i => ⟨walkDrawing_isSubdrawing H (W₂ i), hW₂_U i,
+    refine ⟨fun i => walkDrawing H (W₂ i), fun i => ⟨walkDrawing_isSubdrawing H (W₂ i), hW₂_U i,
         ⟨a i, haC i, b i, hbC i, walkDrawing_isPathBetween H (hW₂s i)⟩⟩,
       fun i₁ i₂ hne => ?_⟩
     change Disjoint (walkDrawing H (W₂ i₁)).V (walkDrawing H (W₂ i₂)).V
@@ -1200,8 +1207,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
       intro e he u hu_end huC₁
       have hu_Λ₁ : u ∈ Λ₁ := hC₁_Λ₁ u huC₁
       obtain ⟨q, hq_Λ₁, hqe⟩ := mem_closure_iff.mp hu_end.2.2 Λ₁ hZone₁.isOpenDisc.1 hu_Λ₁
-      have he_Λ₁ : e ⊆ Λ₁ :=
-        atom_subset_open_of_inter_nonempty hS hCoutH
+      have he_Λ₁ : e ⊆ Λ₁ := atom_subset_open_of_inter_nonempty hS hCoutH
           hZone₁.isClosedDisc_closure hbd_cl₁ hdiff₁ (Or.inl (Or.inr he)) ⟨q, hqe, hq_Λ₁⟩
       refine ⟨he, he_Λ₁.trans subset_closure, fun v hv_end => ?_⟩
       have hvV : v ∈ H.V := hv_end.2.1
@@ -1236,12 +1242,10 @@ private theorem lemma_9_5_claim_2 [T2Space S]
         vertexSet_finite := H.finite_V.subset (union_subset hC₂_sub hX_sub)
         edgeSet_finite := H.finite_edges.subset sdiff_subset }
     have hsep_AB : H.toHypergraph.IsSeparation A B := by
-      have hA : A ≤ H.toHypergraph :=
-        ⟨union_subset hC₁_sub hX_sub, fun _ h => h.1, fun e he => by
+      have hA : A ≤ H.toHypergraph := ⟨union_subset hC₁_sub hX_sub, fun _ h => h.1, fun e he => by
           ext v
           exact ⟨fun h => ⟨he, h⟩, fun h => h.2⟩⟩
-      have hB : B ≤ H.toHypergraph :=
-        ⟨union_subset hC₂_sub hX_sub, sdiff_subset, fun e he => by
+      have hB : B ≤ H.toHypergraph := ⟨union_subset hC₂_sub hX_sub, sdiff_subset, fun e he => by
           ext v
           exact ⟨fun h => ⟨he, h⟩, fun h => h.2⟩⟩
       exact path_separator_partitions_the_drawing Z₁ X hA hB rfl rfl rfl
@@ -1274,8 +1278,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     obtain ⟨e₀, he₀C⟩ := hCinE_ne
     have he₀H : e₀ ∈ H.E := hCinH.2 he₀C
     have he₀_CU : e₀ ⊆ C_in.U := fun x hx => (he₀C.2.1 hx).1
-    have he₀_cl₂ : e₀ ⊆ closure Λ₂ :=
-      he₀_CU.trans (hbd_cl₂ ▸ subBd_eq_frontier (closure Λ₂) ▸
+    have he₀_cl₂ : e₀ ⊆ closure Λ₂ := he₀_CU.trans (hbd_cl₂ ▸ subBd_eq_frontier (closure Λ₂) ▸
         hZone₂.isClosedDisc_closure.isCompact.isClosed.frontier_subset)
     have he₀_E₁ : e₀ ∈ A.edgeSet := he_E₁_of_cl₂ e₀ he₀H he₀_cl₂
     have hAE_ne_z : A.edgeSet ≠ {z} := by
@@ -1291,8 +1294,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
       obtain ⟨e, heA, hdist_ge⟩ :=
         theorem_7_3_proof H θ T d B A z hS hConn hE hMetric hz hBA hAE_ne_z
       have hle_e : d z e ≤ 3 * beta + 3 := hZone₁.dist_le e (Or.inl (Or.inr heA.1)) heA.2.1
-      have hord_BA : separationOrder B A = X.ncard := by
-        rw [GM10.separationOrder_comm, hord_AB]
+      have hord_BA : separationOrder B A = X.ncard := by rw [GM10.separationOrder_comm, hord_AB]
       omega
     have hAB_T : (A, B) ∈ T := by
       rcases hMetric.1.2.1.isPretangle.axiom1 hsep_AB (by omega) with hAB | hBA
@@ -1304,8 +1306,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     have hT_eq := (GM11.theorem_6_3_proof S hS hConn (PaintingOrDrawing.drawing H) K θ T ins
       hResp.1 hE hResp.2.1.isPretangle hResp.2.2 hK hd).2
     have hsm : IsSmall K ins (2 * θ) H.V θ (PaintingOrDrawing.regionsIncludingEdge K A) := by
-      have hmem : (A, B) ∈ inducedPretangle (PaintingOrDrawing.drawing H) K θ ins :=
-        hT_eq ▸ hAB_T
+      have hmem : (A, B) ∈ inducedPretangle (PaintingOrDrawing.drawing H) K θ ins := hT_eq ▸ hAB_T
       exact hmem.2.2
     let Z_A := PaintingOrDrawing.regionsIncludingEdge K A
     let N := boundaryDrawing K Z_A
@@ -1313,8 +1314,7 @@ private theorem lemma_9_5_claim_2 [T2Space S]
     -- Every region `r ∈ K.R` meeting `Λ₂` belongs to `Z_A`.
     have hr_in_ZA : ∀ r ∈ K.R, (r ∩ Λ₂).Nonempty → r ∈ Z_A := by
       exact inner_zone_regions_are_on_first_tangle_side (S := S) hS (H := H) (C_in := C_in) (beta
-        := beta) (d := d) (z := z) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂ hZone₂ A he_E₁_of_cl₂ K hK
-        hrf
+        := beta) (d := d) (z := z) (Λ₂ := Λ₂) hCinH hbd_cl₂ hdiff₂ hZone₂ A he_E₁_of_cl₂ K hK hrf
     -- Hence `N.U` is disjoint from `Λ₂`.
     have hdis_NU_Λ₂ : Disjoint N.U Λ₂ := by
       exact first_tangle_side_boundary_avoids_inner_zone (S := S) hS (H := H) (beta := beta) (d :=
@@ -1813,7 +1813,7 @@ theorem theorem_9_5_proof :
   have hFree_X : IsFreeSet (clearedSubdrawing H Λ_h).toHypergraph T'
       (θ - 4 * (3 * beta + 3) - 2) (range v_v) := by
     let idx_78 : Fin (beta / 2) → Fin (beta + 1) := fun i =>
-      ⟨beta / 2 + 1 + i.1, by obtain ⟨m, rfl⟩ := heven; have := i.2; omega⟩
+      ⟨beta / 2 + 1 + i.val, by obtain ⟨m, rfl⟩ := heven; have := i.isLt; omega⟩
     let C_78 : Fin (beta / 2) → Drawing S := fun i => C (idx_78 i)
     let Δ_78 : Fin (beta / 2) → Set S := fun i => discIns (closure Λ₁) (C_78 i)
     have hv_C : ∀ i : Fin (beta / 2),
@@ -1821,7 +1821,7 @@ theorem theorem_9_5_proof :
         subBd (Δ_78 i) = (C_78 i).U ∧ Δ_h ⊆ Δ_78 i ∧ Δ_78 i ⊆ closure Λ₁ := by
       intro i
       have hp_i := hC.disc_props hS hZone₁.isClosedDisc_closure (idx_78 i)
-      have hh_le_i : h ≤ idx_78 i := by change beta / 2 + 1 ≤ beta / 2 + 1 + i.1; omega
+      have hh_le_i : h ≤ idx_78 i := by change beta / 2 + 1 ≤ beta / 2 + 1 + i.val; omega
       exact ⟨(hC.1 (idx_78 i)).2.1, (hC.1 (idx_78 i)).1, hp_i.2.1,
         by rw [subBd_eq_frontier, hp_i.2.2.2.1], hC.2.2.1 hh_le_i, hp_i.1⟩
     have hv_dis : Pairwise (fun i₁ i₂ : Fin (beta / 2) => Disjoint (C_78 i₁).V (C_78 i₂).V) := by

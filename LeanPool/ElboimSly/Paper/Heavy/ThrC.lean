@@ -24,12 +24,12 @@ open ElboimSly ElboimSly.Paper
 variable {d : ℕ}
 
 theorem two_pow_le_exp (m : ℕ) : (2 : ℝ) ^ m ≤ Real.exp m := by
-  rw [← mul_one (m : ℝ), Real.exp_nat_mul]
+  rw [← mul_one (m : ℝ), Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)]) m
 
 theorem pow_le_exp_nat {a : ℝ} (ha : 0 ≤ a) (c : ℝ) (hac : a ≤ Real.exp c) (m : ℕ) :
     a ^ m ≤ Real.exp (m * c) := by
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ ha hac m
 
 /-- The size of the prefactor in (T7)/(T8): at most `e^{C n + C'}`. -/
@@ -43,7 +43,7 @@ theorem prefactor_le (hd : 1 ≤ d) (n : ℕ) :
     have : (9 : ℝ) ≤ Real.exp 9 := by linarith [Real.add_one_le_exp (9 : ℝ)]
     exact mul_le_mul this (two_pow_le_exp _) (by positivity) (by positivity)
   have h4 : ((4 : ℝ) ^ (n + 1) + 1) ≤ Real.exp (((n + 2 : ℕ) : ℝ) * 3) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     have h3 : (4 : ℝ) ≤ Real.exp 3 := by linarith [Real.add_one_le_exp (3 : ℝ)]
     calc (4 : ℝ) ^ (n + 1) + 1 ≤ 4 ^ (n + 2) := by
           have : (1 : ℝ) ≤ 4 ^ (n + 1) := one_le_pow₀ (by norm_num)

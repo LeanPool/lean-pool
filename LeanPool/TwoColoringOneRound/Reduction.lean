@@ -117,22 +117,22 @@ lemma measurePreserving_pick4 {n : ℕ} (emb : Fin 4 ↪ Fin n) :
 
 /-- The `pEvent` pulled back along the coordinates of an injective `4`-tuple. -/
 def edgeEvent (alg : ClassicalAlgorithm) {n : ℕ} (e : LowerBound.Edge n) : Set (Samples n) :=
-  (pick4 ⟨e.1, e.2⟩) ⁻¹' ClassicalAlgorithm.pEvent alg
+  (pick4 ⟨e.val, e.property⟩) ⁻¹' ClassicalAlgorithm.pEvent alg
 
 lemma measurableSet_edgeEvent (alg : ClassicalAlgorithm) {n : ℕ} (e : LowerBound.Edge n) :
     MeasurableSet (edgeEvent alg e) := by
   classical
   simpa [edgeEvent] using
     (ClassicalAlgorithm.measurableSet_pEvent alg).preimage
-      (measurable_pick4 (n := n) ⟨e.1, e.2⟩)
+      (measurable_pick4 (n := n) ⟨e.val, e.property⟩)
 
 lemma edgeEvent_measure_eq_p (alg : ClassicalAlgorithm) {n : ℕ} (e : LowerBound.Edge n) :
     (volume : Measure (Samples n)) (edgeEvent alg e) = ClassicalAlgorithm.p alg := by
   classical
   have hmp :
-      MeasurePreserving (pick4 (n := n) ⟨e.1, e.2⟩)
+      MeasurePreserving (pick4 (n := n) ⟨e.val, e.property⟩)
         (volume : Measure (Samples n)) (volume : Measure (Samples 4)) :=
-    measurePreserving_pick4 (n := n) ⟨e.1, e.2⟩
+    measurePreserving_pick4 (n := n) ⟨e.val, e.property⟩
   have hnull :
       NullMeasurableSet (ClassicalAlgorithm.pEvent alg) (volume : Measure (Samples 4)) :=
     (ClassicalAlgorithm.measurableSet_pEvent alg).nullMeasurableSet
@@ -153,7 +153,8 @@ lemma edgeMonochromatic_iff {n : ℕ} (alg : ClassicalAlgorithm) (S : Samples n)
       S (LowerBound.Vertex.b (LowerBound.Edge.dst e)),
       S (LowerBound.Vertex.c (LowerBound.Edge.dst e)))
   have hrew :
-      (pick4 (n := n) ⟨e.1, e.2⟩ S) ∈ ClassicalAlgorithm.pEvent alg ↔ alg.f srcT = alg.f dstT := by
+      (pick4 (n := n) ⟨e.val, e.property⟩ S) ∈ ClassicalAlgorithm.pEvent alg ↔ alg.f srcT =
+          alg.f dstT := by
     -- `Edge.src` uses indices `0,1,2`; `Edge.dst` uses indices `1,2,3`.
     simp
       [ ClassicalAlgorithm.pEvent
@@ -252,8 +253,8 @@ theorem p_ge_23879 (alg : ClassicalAlgorithm) :
     dsimp [n1000000, LowerBound.N1000000.n, LowerBound.N1000000Data.n]
     omega
   have hedgeCount_pos : 0 < LowerBound.edgeCount n1000000 := by
-    refine Fintype.card_pos_iff.2 ⟨⟨fun i => ⟨i.1, lt_of_lt_of_le i.2 hn⟩, fun i j hij => ?_⟩⟩
-    exact Fin.ext (congrArg (fun x : Fin n1000000 => x.1) hij)
+    refine Fintype.card_pos_iff.2 ⟨⟨fun i => ⟨i.val, lt_of_lt_of_le i.isLt hn⟩, fun i j hij => ?_⟩⟩
+    exact Fin.ext (congrArg (fun x : Fin n1000000 => x.val) hij)
   have hedgeCount_ne_zero : (LowerBound.edgeCount n1000000 : ENNReal) ≠ 0 :=
     Nat.cast_ne_zero.2 (Nat.ne_of_gt hedgeCount_pos)
   have hedgeCount_ne_top : (LowerBound.edgeCount n1000000 : ENNReal) ≠ (⊤ : ENNReal) :=

@@ -581,7 +581,7 @@ theorem isQuotientCoveringMap_ofSphere :
               simp [mem_sphere_zero_iff_norm.mp x.property]⟩ := by
             funext x; simp [antipodalSMul, hg]
           change Continuous (fun x : EuclSphere 2 ↦ antipodalSMul 2 g x)
-          rw [hfun]; exact (continuous_subtype_val.neg).subtype_mk _
+          rw [hfun]; exact (continuous_subtypeVal.neg).subtype_mk _
       apply_eq_iff_mem_orbit := fun {e₁ e₂} ↦ by
         rw [RealProjectivePlane.ofSphere_eq_iff]
         constructor
@@ -1049,12 +1049,12 @@ def euclSphereCWComplex (n : ℕ) (hn : 1 ≤ n) :
         have hnum : ContinuousOn (fun x : EuclSphere k ↦ x.val i.castSucc)
             {euclSphereSouthPole k}ᶜ :=
           ((PiLp.continuous_apply 2 (fun _ : Fin (k + 1) ↦ ℝ) i.castSucc).comp
-            continuous_subtype_val).continuousOn
+            continuous_subtypeVal).continuousOn
         have hden : ContinuousOn (fun x : EuclSphere k ↦
             Real.sqrt (2 * (1 + x.val (Fin.last k)))) {euclSphereSouthPole k}ᶜ := by
           have hl : Continuous (fun x : EuclSphere k ↦ x.val (Fin.last k)) :=
             (PiLp.continuous_apply 2 (fun _ : Fin (k + 1) ↦ ℝ) (Fin.last k)).comp
-              continuous_subtype_val
+              continuous_subtypeVal
           exact (Continuous.sqrt (continuous_const.mul (continuous_const.add hl))).continuousOn
         exact hnum.div hden fun x hx ↦
           Real.sqrt_ne_zero'.mpr (by linarith [euclSphere_neg_one_lt_last hx]))
@@ -1143,7 +1143,7 @@ theorem euclSphere_not_aspherical (n : ℕ) (hn : 2 ≤ n) : ¬AsphericalSpace (
   let s₀ : EuclSphere n := euclSphereSouthPole n
   let toBox : (Fin n → I) → (Fin n → ℝ) := fun u i ↦ 2 * (u i : ℝ) - 1
   have htoBox_cont : Continuous toBox :=
-    continuous_pi fun i ↦ (continuous_const.mul (continuous_subtype_val.comp
+    continuous_pi fun i ↦ (continuous_const.mul (continuous_subtypeVal.comp
       (continuous_apply i))).sub continuous_const
   have htoBox_closed : ∀ u : Fin n → I, toBox u ∈ Metric.closedBall (0 : Fin n → ℝ) 1 := by
     intro u
@@ -1310,7 +1310,7 @@ private lemma path_homotopic_of_subset_simplyConnected {X : Type u} [Topological
       continuous_toFun := q.continuous.subtype_mk hqW
       source' := Subtype.ext q.source
       target' := Subtype.ext q.target }
-  exact (SimplyConnectedSpace.paths_homotopic pW qW).map ⟨Subtype.val, continuous_subtype_val⟩
+  exact (SimplyConnectedSpace.paths_homotopic pW qW).map ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Helper: every loop at a basepoint `x₀ ∈ U ∩ V` is nullhomotopic when `U`, `V` are open simply
 connected sets covering `X` with `U ∩ V` path-connected. -/
@@ -1346,11 +1346,11 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
     if hx : x = x₀ then hx ▸ Path.refl x₀
     else if hUVx : x ∈ U ∩ V then
       (PathConnectedSpace.somePath (⟨x₀, hx₀U, hx₀V⟩ : (U ∩ V : Set X)) ⟨x, hUVx⟩).map
-        continuous_subtype_val
+        continuous_subtypeVal
     else if hUx : x ∈ U then
-      (PathConnectedSpace.somePath (⟨x₀, hx₀U⟩ : U) ⟨x, hUx⟩).map continuous_subtype_val
+      (PathConnectedSpace.somePath (⟨x₀, hx₀U⟩ : U) ⟨x, hUx⟩).map continuous_subtypeVal
     else if hVx : x ∈ V then
-      (PathConnectedSpace.somePath (⟨x₀, hx₀V⟩ : V) ⟨x, hVx⟩).map continuous_subtype_val
+      (PathConnectedSpace.somePath (⟨x₀, hx₀V⟩ : V) ⟨x, hVx⟩).map continuous_subtypeVal
     else PathConnectedSpace.somePath x₀ x
   have hα_in_U : ∀ x, x ∈ U → ∀ t : I, α x t ∈ U := fun x hxU t ↦ by
     by_cases hx : x = x₀
@@ -1382,7 +1382,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
           (div_le_one_of_le₀ (Nat.cast_le.mpr hm) (Nat.cast_nonneg N))
           t.property.1 t.property.2⟩
       continuous_toFun :=
-        δ.continuous.comp ((continuous_const.mul continuous_subtype_val).subtype_mk _)
+        δ.continuous.comp ((continuous_const.mul continuous_subtypeVal).subtype_mk _)
       source' := (congrArg δ (Subtype.ext (by simp))).trans δ.source
       target' := congrArg δ (Subtype.ext (by simp [pt])) }
   have hind : ∀ (m : ℕ) (hm : m ≤ N),
@@ -1410,7 +1410,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
               have : (m : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast hm
               linarith [t.property.2]) (Nat.cast_nonneg N)⟩
           continuous_toFun := δ.continuous.comp
-            (((continuous_const.add continuous_subtype_val).div_const _).subtype_mk _)
+            (((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _)
           source' := congrArg δ (Subtype.ext (by simp [pt]))
           target' := congrArg δ (Subtype.ext (by simp [pt, Nat.cast_add])) }
       have hreparam : (⟦pref (m + 1) hm⟧ : Path.Homotopic.Quotient x₀ (δ (pt (m + 1) hm))) =
@@ -1421,7 +1421,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
               CWComplexes.mul_le_one_of_nonneg
                 (div_le_one_of_le₀ (Nat.cast_le.mpr hm) (Nat.cast_nonneg N))
                 t.property.1 t.property.2⟩
-            continuous_toFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
+            continuous_toFun := (continuous_const.mul continuous_subtypeVal).subtype_mk _
             source' := Subtype.ext (by simp)
             target' := Subtype.ext (by simp [pt]) }
         let φ₂ : Path (0 : I) (pt m hm') :=
@@ -1430,7 +1430,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
               CWComplexes.mul_le_one_of_nonneg
                 (div_le_one_of_le₀ (Nat.cast_le.mpr hm') (Nat.cast_nonneg N))
                 t.property.1 t.property.2⟩
-            continuous_toFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
+            continuous_toFun := (continuous_const.mul continuous_subtypeVal).subtype_mk _
             source' := Subtype.ext (by simp)
             target' := Subtype.ext (by simp [pt]) }
         let φ₃ : Path (pt m hm') (pt (m + 1) hm) :=
@@ -1440,7 +1440,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
                 have : (m : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast hm
                 linarith [t.property.2]) (Nat.cast_nonneg N)⟩
             continuous_toFun :=
-              ((continuous_const.add continuous_subtype_val).div_const _).subtype_mk _
+              ((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _
             source' := Subtype.ext (by simp [pt])
             target' := Subtype.ext (by simp [pt, Nat.cast_add]) }
         have : ContractibleSpace I :=
@@ -1518,9 +1518,9 @@ theorem simplyConnected_of_open_simplyConnected_cover {X : Type u} [TopologicalS
     have hjoin : ∀ x : X, Joined x₀ x := fun x ↦ by
       rcases (hUV ▸ trivial : x ∈ U ∪ V) with hxU | hxV
       · obtain ⟨γ⟩ := PathConnectedSpace.joined (⟨x₀, hx₀U⟩ : U) ⟨x, hxU⟩
-        exact ⟨γ.map continuous_subtype_val⟩
+        exact ⟨γ.map continuous_subtypeVal⟩
       · obtain ⟨γ⟩ := PathConnectedSpace.joined (⟨x₀, hx₀V⟩ : V) ⟨x, hxV⟩
-        exact ⟨γ.map continuous_subtype_val⟩
+        exact ⟨γ.map continuous_subtypeVal⟩
     exact (hjoin a).symm.trans (hjoin b)
   rw [simply_connected_iff_loops_nullhomotopic]
   refine ⟨hpcX, fun y γ ↦ ?_⟩
@@ -1860,8 +1860,8 @@ def cwComplexOfAntipodalQuotient {n : ℕ} {X : Type} [TopologicalSpace X] [T2Sp
     have hfun : (fun p : X ↦ antipodalQuotientProj q hq_surj p i j) ∘ q =
         fun x : EuclSphere n ↦ x.val i * x.val j := funext fun x ↦ hM_q x i j
     rw [hfun]
-    exact ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℝ) i).comp continuous_subtype_val).mul
-      ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℝ) j).comp continuous_subtype_val)
+    exact ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℝ) i).comp continuous_subtypeVal).mul
+      ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℝ) j).comp continuous_subtypeVal)
   let Cell (k : ℕ) : Type := PLift (k ≤ n)
   let mapCell (k : ℕ) (c : Cell k) : PartialEquiv (Fin k → ℝ) X :=
     antipodalQuotientCellMap q hq_surj hq_eq k c.down
@@ -2104,7 +2104,7 @@ def circleSq : C(Circle, Circle) :=
 /-- The standard generator loop `t ↦ exp(2πt)` on `Circle` based at `1`. -/
 def circleStdLoop : Path (1 : Circle) 1 where
   toFun t := Circle.exp (2 * Real.pi * (t : ℝ))
-  continuous_toFun := Circle.exp.continuous.comp (continuous_const.mul continuous_subtype_val)
+  continuous_toFun := Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)
   source' := by simp
   target' := by simp [Circle.exp_two_pi]
 
@@ -2456,10 +2456,10 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     have hnum : Continuous (fun p : rp2OpenU ↦ RealProjectivePlane.proj p.val i.castSucc 2) :=
       (continuous_apply 2).comp ((continuous_apply i.castSucc).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     have hden : Continuous (fun p : rp2OpenU ↦ RealProjectivePlane.proj p.val 2 2) :=
       (continuous_apply 2).comp ((continuous_apply 2).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     exact hnum.div hden fun p ↦ ne_of_gt p.property
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
@@ -2505,13 +2505,13 @@ def rp2OpenVToCircle : C((rp2OpenV : Set RealProjectivePlane), Circle) :=
     refine Continuous.subtype_mk ?_ _
     have ha : Continuous (fun p : rp2OpenV ↦ RealProjectivePlane.proj p.val 0 0) :=
       (continuous_apply 0).comp ((continuous_apply 0).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     have hb : Continuous (fun p : rp2OpenV ↦ RealProjectivePlane.proj p.val 1 1) :=
       (continuous_apply 1).comp ((continuous_apply 1).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     have hc : Continuous (fun p : rp2OpenV ↦ RealProjectivePlane.proj p.val 0 1) :=
       (continuous_apply 1).comp ((continuous_apply 0).comp
-        (RealProjectivePlane.continuous_proj.comp continuous_subtype_val))
+        (RealProjectivePlane.continuous_proj.comp continuous_subtypeVal))
     have hs : Continuous (fun p : rp2OpenV ↦
         RealProjectivePlane.proj p.val 0 0 + RealProjectivePlane.proj p.val 1 1) := ha.add hb
     have hre : Continuous (fun p : rp2OpenV ↦
@@ -2674,7 +2674,7 @@ lemma rp2OpenV_deformation_homotopic :
   have hS2V_open : IsOpen S2V := isOpen_rp2OpenV.preimage RealProjectivePlane.continuous_ofSphere
   let qV : S2V → rp2OpenV := fun x ↦ ⟨RealProjectivePlane.ofSphere x.val, x.property⟩
   have hqV_cont : Continuous qV :=
-    (RealProjectivePlane.continuous_ofSphere.comp continuous_subtype_val).subtype_mk _
+    (RealProjectivePlane.continuous_ofSphere.comp continuous_subtypeVal).subtype_mk _
   have hqV_surj : Surjective qV := fun ⟨p, hp⟩ ↦ by
     obtain ⟨x, rfl⟩ := RealProjectivePlane.surjective_ofSphere p
     exact ⟨⟨x, hp⟩, rfl⟩
@@ -2726,12 +2726,12 @@ lemma rp2OpenV_deformation_homotopic :
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     fin_cases i
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 0).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 1).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
-    · exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
+    · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         ((PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 2).comp
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)))
   have hHlift_mem : ∀ p : I × S2V, Hlift p ∈ rp2OpenV := by
     intro p
     change 0 < RealProjectivePlane.proj (Hlift p) 0 0 + RealProjectivePlane.proj (Hlift p) 1 1
@@ -2900,8 +2900,8 @@ def circleToRP2Inter : C(Circle, (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlan
     refine Projectivization.continuous_mk ?_ _
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     fin_cases i
-    · exact Complex.continuous_re.comp continuous_subtype_val
-    · exact Complex.continuous_im.comp continuous_subtype_val
+    · exact Complex.continuous_re.comp continuous_subtypeVal
+    · exact Complex.continuous_im.comp continuous_subtypeVal
     · exact continuous_const⟩
 
 /-- Auxiliary radial projection `rp2OpenU ∩ rp2OpenV → Circle`. -/
@@ -2909,7 +2909,7 @@ def rp2InterToCircle : C((rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane), Circ
   let yOf (p : (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane)) : EuclideanSpace ℝ (Fin 2) :=
     rp2OpenUHomeomorph ⟨p.val, p.property.1⟩
   have hy_cont : Continuous yOf :=
-    rp2OpenUHomeomorph.continuous.comp (continuous_subtype_val.subtype_mk fun p ↦ p.property.1)
+    rp2OpenUHomeomorph.continuous.comp (continuous_subtypeVal.subtype_mk fun p ↦ p.property.1)
   have hy_ne : ∀ p : (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane), yOf p ≠ 0 := by
     intro p h0
     have hU := rp2OpenUHomeomorph.symm_apply_apply ⟨p.val, p.property.1⟩
@@ -2973,7 +2973,7 @@ lemma rp2Inter_deformation_homotopic :
   let yOf (p : (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane)) : EuclideanSpace ℝ (Fin 2) :=
     rp2OpenUHomeomorph ⟨p.val, p.property.1⟩
   have hy_cont : Continuous yOf :=
-    rp2OpenUHomeomorph.continuous.comp (continuous_subtype_val.subtype_mk fun p ↦ p.property.1)
+    rp2OpenUHomeomorph.continuous.comp (continuous_subtypeVal.subtype_mk fun p ↦ p.property.1)
   have hy_ne : ∀ p : (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane), yOf p ≠ 0 := by
     intro p h0
     have hU := rp2OpenUHomeomorph.symm_apply_apply ⟨p.val, p.property.1⟩
@@ -3019,13 +3019,13 @@ lemma rp2Inter_deformation_homotopic :
     exact div_pos (by nlinarith) hden_pos
   have hscale_cont : Continuous (fun q : I × (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane) ↦
       scaleY q.1 q.2) :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_fst).div (hy_cont.norm.comp continuous_snd)
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).add
+      ((continuous_subtypeVal.comp continuous_fst).div (hy_cont.norm.comp continuous_snd)
         fun q ↦ norm_ne_zero_iff.mpr (hy_ne q.2))).smul (hy_cont.comp continuous_snd)
   exact ⟨ContinuousMap.Homotopy.symm
     { toContinuousMap := ⟨fun q ↦ ⟨(rp2OpenUHomeomorph.symm (scaleY q.1 q.2)).val,
           hscale_mem q.1 q.2⟩,
-        (continuous_subtype_val.comp (rp2OpenUHomeomorph.symm.continuous.comp
+        (continuous_subtypeVal.comp (rp2OpenUHomeomorph.symm.continuous.comp
           hscale_cont)).subtype_mk _⟩
       map_zero_left := fun p ↦ by
         apply Subtype.ext
@@ -3392,8 +3392,8 @@ lemma continuous_rp3Proj (i j : Fin 4) :
   have hfun : (fun p ↦ rp3Proj p i j) ∘ qRP3 = fun x : EuclSphere 3 ↦ x.val i * x.val j := by
     funext x; exact rp3Proj_qRP3 x i j
   rw [hfun]
-  exact ((PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) i).comp continuous_subtype_val).mul
-    ((PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) j).comp continuous_subtype_val)
+  exact ((PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) i).comp continuous_subtypeVal).mul
+    ((PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) j).comp continuous_subtypeVal)
 
 /-- Affine chart `U = {[x₀ : x₁ : x₂ : x₃] ∈ ℝP³ | x₃ ≠ 0} ≃ₜ ℝ³`. -/
 def rp3OpenU : Set RealProjectiveThreeSpace :=
@@ -3511,8 +3511,8 @@ noncomputable def rp3OpenUHomeomorph :
     fin_cases i <;> (simp; field_simp [hnorm_ne])
   continuous_toFun := by
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
-    exact ((continuous_rp3Proj i.castSucc 3).comp continuous_subtype_val).div
-      ((continuous_rp3Proj 3 3).comp continuous_subtype_val) fun p ↦ ne_of_gt p.property
+    exact ((continuous_rp3Proj i.castSucc 3).comp continuous_subtypeVal).div
+      ((continuous_rp3Proj 3 3).comp continuous_subtypeVal) fun p ↦ ne_of_gt p.property
   continuous_invFun := by
     refine Continuous.subtype_mk (continuous_qRP3.comp continuous_eucl3ToSphere3) _
 
@@ -3530,7 +3530,7 @@ private lemma rp3OpenV_quotient_helpers :
   let S3V : Set (EuclSphere 3) := qRP3 ⁻¹' rp3OpenV
   have hS3V_open : IsOpen S3V := isOpen_rp3OpenV.preimage continuous_qRP3
   let qV : S3V → rp3OpenV := fun x ↦ ⟨qRP3 x.val, x.property⟩
-  refine ⟨qV, fun _ ↦ rfl, (continuous_qRP3.comp continuous_subtype_val).subtype_mk _, ?_, ?_⟩
+  refine ⟨qV, fun _ ↦ rfl, (continuous_qRP3.comp continuous_subtypeVal).subtype_mk _, ?_, ?_⟩
   · rintro ⟨p, hp⟩
     obtain ⟨x, rfl⟩ := surjective_qRP3 p
     exact ⟨⟨x, hp⟩, rfl⟩
@@ -3611,11 +3611,11 @@ noncomputable def rp3OpenVToRP2 :
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     fin_cases i
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 0).comp
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 1).comp
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 2).comp
-        (continuous_subtype_val.comp continuous_subtype_val)
+        (continuous_subtypeVal.comp continuous_subtypeVal)
   ⟨f, hf_cont⟩
 
 private lemma rp3OpenVToRP2_apply_qRP3 (x : EuclSphere 3) (hx : qRP3 x ∈ rp3OpenV) :
@@ -3690,9 +3690,9 @@ noncomputable def rp2ToRP3OpenV :
     refine (continuous_qRP3.comp ?_).subtype_mk hlift_mem
     refine ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)).subtype_mk _
     fin_cases i
-    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 0).comp continuous_subtype_val
-    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 1).comp continuous_subtype_val
-    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 2).comp continuous_subtype_val
+    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 0).comp continuous_subtypeVal
+    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 1).comp continuous_subtypeVal
+    · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 2).comp continuous_subtypeVal
     · exact continuous_const
   ⟨g, hg_cont⟩
 
@@ -3760,14 +3760,14 @@ lemma rp3OpenV_deformation_homotopic :
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
     fin_cases i
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 0).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 1).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
     · exact (PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 2).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))
-    · exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
+    · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         ((PiLp.continuous_apply 2 (fun _ : Fin 4 ↦ ℝ) 3).comp
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)))
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)))
   let unitV (p : I × S3V) : EuclSphere 3 :=
     ⟨‖rawV p‖⁻¹ • rawV p, by
       rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
@@ -3896,7 +3896,7 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
   let yOf (p : (rp3OpenU ∩ rp3OpenV : Set RealProjectiveThreeSpace)) : EuclideanSpace ℝ (Fin 3) :=
     rp3OpenUHomeomorph ⟨p.val, p.property.1⟩
   have hy_cont : Continuous yOf :=
-    rp3OpenUHomeomorph.continuous.comp (continuous_subtype_val.subtype_mk fun p ↦ p.property.1)
+    rp3OpenUHomeomorph.continuous.comp (continuous_subtypeVal.subtype_mk fun p ↦ p.property.1)
   have hy_ne : ∀ p, yOf p ≠ 0 := rp3Inter_yOf_ne_zero
   let toFun : C((rp3OpenU ∩ rp3OpenV : Set RealProjectiveThreeSpace), EuclSphere 2) :=
     ⟨fun p ↦ ⟨‖yOf p‖⁻¹ • yOf p, by
@@ -3937,8 +3937,8 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
     exact hinv_pos
   let invFun : C(EuclSphere 2, (rp3OpenU ∩ rp3OpenV : Set RealProjectiveThreeSpace)) :=
     ⟨fun z ↦ ⟨(rp3OpenUHomeomorph.symm z.val).val, hinv_mem z⟩,
-      (continuous_subtype_val.comp
-        (rp3OpenUHomeomorph.symm.continuous.comp continuous_subtype_val)).subtype_mk _⟩
+      (continuous_subtypeVal.comp
+        (rp3OpenUHomeomorph.symm.continuous.comp continuous_subtypeVal)).subtype_mk _⟩
   let scaleY (t : I) (p : (rp3OpenU ∩ rp3OpenV : Set RealProjectiveThreeSpace)) :
       EuclideanSpace ℝ (Fin 3) :=
     ((1 - (t : ℝ)) + (t : ℝ) / ‖yOf p‖) • yOf p
@@ -3982,8 +3982,8 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
     exact mul_pos hinv_pos hs2
   have hscale_cont : Continuous (fun q : I × (rp3OpenU ∩ rp3OpenV : Set RealProjectiveThreeSpace) ↦
       scaleY q.1 q.2) :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_fst).div (hy_cont.norm.comp continuous_snd)
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).add
+      ((continuous_subtypeVal.comp continuous_fst).div (hy_cont.norm.comp continuous_snd)
         fun q ↦ norm_ne_zero_iff.mpr (hy_ne q.2))).smul (hy_cont.comp continuous_snd)
   exact
     { toFun := toFun
@@ -3991,7 +3991,7 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
       left_inv := ⟨ContinuousMap.Homotopy.symm
         { toContinuousMap := ⟨fun q ↦ ⟨(rp3OpenUHomeomorph.symm (scaleY q.1 q.2)).val,
               hscale_mem q.1 q.2⟩,
-            (continuous_subtype_val.comp (rp3OpenUHomeomorph.symm.continuous.comp
+            (continuous_subtypeVal.comp (rp3OpenUHomeomorph.symm.continuous.comp
               hscale_cont)).subtype_mk _⟩
           map_zero_left := fun p ↦ by
             apply Subtype.ext; dsimp only
@@ -4477,7 +4477,7 @@ theorem unitInterval_cwComplexSpace : CWComplexSpace I := by
       (((continuous_apply 0).add continuous_const).div_const 2))).subtype_mk _).continuousOn
   have hf1_symm_cont : ContinuousOn f1.symm f1.target :=
     (continuous_pi fun _ ↦
-      (continuous_const.mul continuous_subtype_val).sub continuous_const).continuousOn
+      (continuous_const.mul continuous_subtypeVal).sub continuous_const).continuousOn
   have hf1_closed : f1 '' Metric.closedBall 0 1 = Set.univ := by
     ext x; simp only [Set.mem_image, Set.mem_univ, iff_true]
     refine ⟨fun _ ↦ 2 * (x : ℝ) - 1, ?_, ?_⟩
@@ -4589,8 +4589,8 @@ theorem halfOpenInterval_admitsHSpaceStructure : AdmitsHSpaceStructure (Set.Ico 
     { toContinuousMap := ⟨fun p : I × Set.Ico (0 : ℝ) 1 ↦
           ⟨(p.1 : ℝ) * p.2.val, mul_nonneg p.1.property.1 p.2.property.1,
             by nlinarith [p.1.property.1, p.1.property.2, p.2.property.1, p.2.property.2]⟩,
-        ((continuous_subtype_val.comp continuous_fst).mul
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+        ((continuous_subtypeVal.comp continuous_fst).mul
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
       map_zero_left := fun x ↦ Subtype.ext (zero_mul x.val)
       map_one_left := fun x ↦ Subtype.ext (one_mul x.val)
       prop' := fun t x hx ↦ by
@@ -4830,7 +4830,7 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
     (continuousOn_symm := fun n i ↦ match n, i with
       | 0, _ => continuousOn_const
       | 1, _ => (continuous_pi fun _ ↦
-          (continuous_const.mul (continuous_subtype_val.sub continuous_const)).sub
+          (continuous_const.mul (continuous_subtypeVal.sub continuous_const)).sub
             continuous_const).continuousOn)
     (pairwiseDisjoint' := by
       rintro ⟨n, i⟩ _ ⟨m, j⟩ _ hne
@@ -4904,7 +4904,7 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
           IsClosed (A ∩ {y : Set.Ici (0 : ℝ) | (m : ℝ) ≤ y.val ∧ y.val ≤ (m : ℝ) + 1}) :=
         fun m ↦ by simpa [iciCell1Map_image_closedBall] using hA 1 m
       let U : Set (Set.Ici (0 : ℝ)) := {y | y.val < (k : ℝ) + 2}
-      have hU_open : IsOpen U := isOpen_lt continuous_subtype_val continuous_const
+      have hU_open : IsOpen U := isOpen_lt continuous_subtypeVal continuous_const
       have hxU : x ∈ U := by
         change x.val < (k : ℝ) + 2
         linarith [Nat.lt_floor_add_one x.val]
@@ -5110,8 +5110,8 @@ theorem torus_not_coveringDimLe_one : ¬CoveringDimLe (Circle × Circle) 1 := by
   intro hdim
   let f : (Fin 2 → I) → Circle × Circle := fun p ↦ (Circle.exp (p 0 : ℝ), Circle.exp (p 1 : ℝ))
   have hf_cont : Continuous f :=
-    (Circle.exp.continuous.comp (continuous_subtype_val.comp (continuous_apply (0 : Fin 2)))).prodMk
-      (Circle.exp.continuous.comp (continuous_subtype_val.comp (continuous_apply (1 : Fin 2))))
+    (Circle.exp.continuous.comp (continuous_subtypeVal.comp (continuous_apply (0 : Fin 2)))).prodMk
+      (Circle.exp.continuous.comp (continuous_subtypeVal.comp (continuous_apply (1 : Fin 2))))
   have hexp_inj : ∀ a b : I, Circle.exp (a : ℝ) = Circle.exp (b : ℝ) → a = b := by
     intro a b hab
     apply Subtype.ext

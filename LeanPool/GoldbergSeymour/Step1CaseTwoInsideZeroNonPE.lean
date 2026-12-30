@@ -600,32 +600,24 @@ lemma Step1CaseTwoInsideZeroNonPE {V E : Type*}
     (base : HierarchyBase ett phi)
     (H : TashkinovHierarchy ett base) (good : GoodHierarchy H)
     (q : ℕ) (_ : H.dividerCount < q)
-    (_ : ∀ {input' : PartialEdgeColoring E k}
-      {T' : TreeSequence G e0}
+    (_ : ∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
       {generating' : PartialEdgeColoring E k}
       (other : ExtendedTashkinovTree G k e0 input' T' generating'),
       other.rounds = ett.rounds → MaximumProperty other →
-      ∀ (base' : HierarchyBase other generating')
-        (K : TashkinovHierarchy other base'),
+      ∀ (base' : HierarchyBase other generating') (K : TashkinovHierarchy other base'),
         GoodHierarchy K → K.dividerCount < q →
-        ColoredVertexSetElementary G generating'
-          (TreeSequenceVertexSet T'))
-    (hlarge : 2 * ett.rounds + 11 ≤
-      (TreeMissingColors phi
+        ColoredVertexSetElementary G generating' (TreeSequenceVertexSet T'))
+    (hlarge : 2 * ett.rounds + 11 ≤ (TreeMissingColors phi
         (ett.series.data.tree (Fin.last ett.rounds).castSucc)).card)
-    (_ : TreeColorSetMinusClosed G phi T
-      ((HierarchyTerminalStoredColors H).biUnion
+    (_ : TreeColorSetMinusClosed G phi T ((HierarchyTerminalStoredColors H).biUnion
         (good.gamma (Fin.last H.dividerCount))))
-    (_ : ColoredVertexSetElementary G phi
-      (TreeSequenceVertexSet T))
+    (_ : ColoredVertexSetElementary G phi (TreeSequenceVertexSet T))
     (alpha beta : Fin k) (_ : alpha ∈ TreeMissingColors phi T)
     (hclosed : TreeColorSetClosed G phi T {alpha})
     (hne : alpha ≠ beta) (_ : beta ∉ TreeMissingColors phi T)
     (a₁ b₁ a₂ b₂ a₃ b₃ : V)
-    (P₁ : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl a₁) (Sum.inl b₁))
-    (P₂ : (TwoColorIncidenceGraph G phi alpha beta).Walk
-      (Sum.inl a₂) (Sum.inl b₂))
+    (P₁ : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl a₁) (Sum.inl b₁))
+    (P₂ : (TwoColorIncidenceGraph G phi alpha beta).Walk (Sum.inl a₂) (Sum.inl b₂))
     (P₃ : (TwoColorIncidenceGraph G phi alpha beta).Walk
       (Sum.inl a₃) (Sum.inl b₃))
     (hP₁ : TreeExitPath T phi alpha beta a₁ b₁ P₁)

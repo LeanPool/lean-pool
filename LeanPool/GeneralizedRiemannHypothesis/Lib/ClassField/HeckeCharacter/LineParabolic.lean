@@ -69,7 +69,7 @@ structure ReadsAt {E : Type} [Field E] [NumberField E] [IsCMField E] {F : Type} 
 /-- The multiplicative character of ∏_{w∈P} E_w that is t ↦ ξ(t)|t|^{k/2} on invertible
 elements, t read as an idele, and 0 on the others. -/
 def localChar (ξ : HeckeChar E) (k : ℤ) := ofUnitHom (∏ i : P, (ξ.finPart.comp (locIdele i) *
-  .toHomUnits ⟨⟨(√‖·.1‖), by simp⟩, by simp⟩ ^ k).comp (Units.map (evalMonoidHom _ i)))
+  .toHomUnits ⟨⟨(√‖·.val‖), by simp⟩, by simp⟩ ^ k).comp (Units.map (evalMonoidHom _ i)))
 
 variable {μ : NumberField.InfinitePlace E → ℤ} {P} {A} {π} (𝔠 : SplitTameChar E μ) (a : AutChar E)
   (b : AutChar E) (f : 𝒮 (S.hom T))
@@ -91,7 +91,7 @@ attribute [local simp] forall_and inv_apply_eq_inv' apply_eq_zero_iff mem_Ô mem
 
 /-- The ring map from the integers of ∏_{w∈P} E_w to the residue field at the place i of P. -/
 def residueAt {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} (i : P) :
-    O (F := LocProd P) →+* ResField i.1 :=
+    O (F := LocProd P) →+* ResField i.val :=
   (residue _).comp ((evalRingHom ..).restrict _ _ (by aesop))
 
 /-- The vector of 𝒮(Hom(S,T)) named, in the model at the places A, by the function x ↦ Ψ(πx) of
@@ -112,7 +112,7 @@ lemma evalPlaces_mem_O : ∀ x ∈ Ô E, evalPlaces P x ∈ O := by aesop
 @[simp] lemma isUnit_iff_residueAt_ne_zero {u} : IsUnit u ↔ ∀ i : P, residueAt i u ≠ 0 := by
   simp [residueAt, ResField, Subtype.ext_iff, isUnit_iff_exists_inv, Classical.skolem]; rfl
 
-@[local simp] lemma residueAt_eq_zero {u} : residueAt i u = 0 ↔ Valued.v (u.1 i) < 1 :=
+@[local simp] lemma residueAt_eq_zero {u} : residueAt i u = 0 ↔ Valued.v (u.val i) < 1 :=
   residue_eq_iff_valuation_sub_lt_one.trans (by simp)
 
 lemma isIntegralUnit_iff_v_eq_one {t : LocProd P} : IsIntegralUnit t ↔ ∀ i, Valued.v (t i) = 1 := by
@@ -125,7 +125,7 @@ namespace SplitTameChar
 to non-invertible elements. -/
 abbrev χ := localChar 𝔠.S 𝔠.ν.baseChange 0
 
-lemma localChar_apply_of_isUnit k u (hu : IsUnit u) : localChar 𝔠.S 𝔠.ν.baseChange k u.1 = ∏ i,
+lemma localChar_apply_of_isUnit k u (hu : IsUnit u) : localChar 𝔠.S 𝔠.ν.baseChange k u.val = ∏ i,
   𝔠.ψ _ (residueAt i u) := by
   erw [ofUnitHom_coe _ (hu.map O.subtype).unit, ← isIntegralUnit_iff_isUnit,
     isIntegralUnit_iff_v_eq_one] at *
@@ -138,8 +138,10 @@ lemma localChar_apply_of_isUnit k u (hu : IsUnit u) : localChar 𝔠.S 𝔠.ν.b
   congr!
   apply_rules [𝔠.hasWeight.baseChange_finPart_locIdele] <;> grind [SplitTameChar]
 
-lemma nu_apply_of_integral u (hu : u.1.2 ∈ Ô E) : 𝔠.ν.1 u = (∏ v, u.1.1 v ^ μ v) * 𝔠.χ (evalPlaces _
-  u.1.2) := by erw [𝔠.hasWeight.2, finprod_tame_eq_prod_reduceU1 _ (𝔠.ne_one_iff · |>.not_right.2),
+lemma nu_apply_of_integral u (hu : u.val.2 ∈ Ô E) : 𝔠.ν.val u = (∏ v, u.val.1 v ^ μ v) *
+    𝔠.χ (evalPlaces _
+  u.val.2) := by
+  erw [𝔠.hasWeight.apply_eq, finprod_tame_eq_prod_reduceU1 _ (𝔠.ne_one_iff · |>.not_right.2),
   ← 𝔠.S.prod_attach, localChar_apply_of_isUnit _ _ ⟨_, _⟩ (isUnit_iff_residueAt_ne_zero.2 fun _ ↦
   (isUnit_reduceAt_unitary ..).ne_zero)] <;> aesop
 
@@ -149,7 +151,7 @@ instance tameLocalChar (k := 0) : TameLocalChar (localChar 𝔠.S 𝔠.ν.baseCh
   (evalMonoidHom _ i), by simp [isUnit_iff]⟩, ⟨fun r ↦ by
     simpa [Classical.skolem] using! (residue_surjective <| r ·), by simp [ϖ, ← lt_mul_exp_iff_le]⟩,
     fun a h ↦ let ⟨i, _⟩ := Function.ne_iff.1 h
-  (MulChar.ne_one_iff.1 ((𝔠.ne_one_iff i).2 i.2)).elim fun x _ ↦
+  (MulChar.ne_one_iff.1 ((𝔠.ne_one_iff i).2 i.property)).elim fun x _ ↦
     ⟨(mulSingle i x - 1) / a, by simp_all [Finset.prod_eq_single i]⟩, by simp_all
   [invOnUnits, ↓isIntegralUnit_iff_isUnit, localChar_apply_of_isUnit, @eq_comm ℂ 0]⟩
 
@@ -176,8 +178,8 @@ structure IsEquivariantLift X (ρ : MulChar (LocProd 𝔠.S) ℂ) (M :
   Submodule ℂ (Matrix m b (LocProd 𝔠.S) → ℂ)) (𝒟 : (_ → ℂ) →ₗ[ℂ] G E r → ℂ) where
   le_schwartzBruhat : M ≤ schwartzBruhat {y | HasLeftInv y}
   isAutFunction {Ψ} : Ψ ∈ M → _root_.GRH.IsAutFunction X (𝒟 Ψ)
-  law_on {Ψ} : Ψ ∈ M → ∀ g ∈ Gf.supportedOn m 𝔠.S, let Φ := (Ψ <| (atPlaces 𝔠.S g).1 * ·); Φ ∈ M ∧
-      ∀ x, 𝒟 Φ (x * g) = ρ (atPlaces _ g).1.det * 𝒟 Ψ x
+  law_on {Ψ} : Ψ ∈ M → ∀ g ∈ Gf.supportedOn m 𝔠.S, let Φ := (Ψ <| (atPlaces 𝔠.S g).val * ·); Φ ∈ M ∧
+      ∀ x, 𝒟 Φ (x * g) = ρ (atPlaces _ g).val.det * 𝒟 Ψ x
   law_off : ∀ Ψ ∈ M, ∀ k ∈ Kf .. ⊓ Gf.trivialOn m 𝔠.S, ∀ x, 𝒟 Ψ (x * (1, k)) = 𝒟 Ψ x
 
 section
@@ -202,7 +204,7 @@ variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m
 /-- The element n(x⁻¹c, b + b*) of the radical of the stabiliser of the line, for q = (c,b) and
 x the adelic frame of V. -/
 abbrev lineRadical (q : Matrix n _ (𝔸 E) × _) :=
-  D.radicalElt (V.x⁻¹.1 * q.1) (toAdele (2 : E) • q.2)
+  D.radicalElt (V.x⁻¹.val * q.1) (toAdele (2 : E) • q.2)
 
 /-- The homomorphism from ideles × U(V)(𝔸) to the Levi subgroup sending (a,g) to the element
 acting by a⁻¹ on the line k and by g on V. -/

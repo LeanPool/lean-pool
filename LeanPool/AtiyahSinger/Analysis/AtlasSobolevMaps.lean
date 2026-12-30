@@ -116,7 +116,7 @@ private theorem sobolev_chart_transfer (s : ℝ) (L K : AtlasBundlePresentation 
   let p (a : Fin (A.rank e)) : V →L[ℂ] ℂ :=
     (ContinuousLinearMap.proj a).comp ev.toContinuousLinearMap
   let H (x : M) : V →L[ℂ] W := ∑ a : Fin (A.rank e),
-    ContinuousLinearMap.smulRightL ℂ V W (p a)
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (p a)
       (ew.symm ((A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2))
   have hH : ContDiffOn ℝ ∞ (fun z ↦ H (d.symm z)) U := by
     apply ContDiffOn.sum
@@ -124,7 +124,7 @@ private theorem sobolev_chart_transfer (s : ℝ) (L K : AtlasBundlePresentation 
     have hcol := (A.contMDiffOn_coordChange e f a).comp hdU (fun z hz ↦ hz.2.2)
     have hvec := (ew.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
       hcol.contDiffOn
-    exact ((ContinuousLinearMap.smulRightL ℂ V W (p a)).restrictScalars ℝ).contDiff
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (p a)).restrictScalars ℝ).contDiff
       |>.comp_contDiffOn hvec
   have hHapply (x : M) (he : x ∈ (A.chart e).baseSet)
       (hf : x ∈ (A.chart f).baseSet) (v : E x) :
@@ -138,10 +138,10 @@ private theorem sobolev_chart_transfer (s : ℝ) (L K : AtlasBundlePresentation 
         (A.frameLinearEquiv f x hf) ((A.frameLinearEquiv e x he).symm (Pi.single a 1)) =
           (A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2 := by
       change (A.chart f ⟨x, cast (congrArg E ((A.chart e).proj_symm_apply' he))
-        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2⟩).2 = _
+        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd⟩).2 = _
       have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart e).proj_symm_apply' (x := Pi.single a 1) he)
-        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2
+        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd
       exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart f z).2) hpoint
     simp only [hcolumn] at hexpand
     apply ew.injective
@@ -443,7 +443,7 @@ theorem sobolevInclusion_injective (s t : ℝ) (hst : t ≤ s) :
         L.localDistribution s j w := by
     have hcont (a : ℝ) : Continuous (L.localDistribution a j) :=
       (besselRealization n (A.rank (L.frameIndex j)) a).continuous.comp
-        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtype_val)
+        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtypeVal)
     refine (L.denseRange_smoothToSobolev s).induction_on w
       (isClosed_eq ((hcont t).comp (L.sobolevInclusion s t hst).continuous) (hcont s)) ?_
     intro v
@@ -511,7 +511,7 @@ theorem isCompactOperator_sobolevInclusion (s t : ℝ) (hst : t < s) :
       L.localDistribution s j u
     have hcont (a : ℝ) : Continuous (L.localDistribution a j) :=
       (besselRealization n (A.rank (L.frameIndex j)) a).continuous.comp
-        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtype_val)
+        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtypeVal)
     refine (L.denseRange_smoothToSobolev s).induction_on u
       (isClosed_eq ((hcont t).comp (L.sobolevInclusion s t hst.le).continuous) (hcont s)) ?_
     intro v

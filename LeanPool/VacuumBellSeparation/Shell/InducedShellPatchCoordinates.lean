@@ -34,23 +34,23 @@ noncomputable def shellPatchPoint (m : ℝ) (Λ : Spacetime ≃L[ℝ] Spacetime)
 (lorentzComplexShellCoordinates Λ z.1)`. -/
 noncomputable def shellPatchCoordinates {m : ℝ}
     (Λ : Spacetime ≃L[ℝ] Spacetime) (z : complexShell m) : ShellEuclideanDomain :=
-  shellEuclideanCoordinates.symm (lorentzComplexShellCoordinates Λ z.1)
+  shellEuclideanCoordinates.symm (lorentzComplexShellCoordinates Λ z.val)
 
 /-- Set of points satisfying the induced shell patch condition with membership specified by `{z | 0
 < ((complexifiedSpacetimeMap Λ.symm z.1).2 1).re ∧ shellPatchCoordinates Λ z ∈
 euclideanShellChartDomain m}`. -/
 def inducedShellPatch (m : ℝ) (Λ : Spacetime ≃L[ℝ] Spacetime) : Set (complexShell m) :=
-  {z | 0 < ((complexifiedSpacetimeMap Λ.symm z.1).2 1).re ∧
+  {z | 0 < ((complexifiedSpacetimeMap Λ.symm z.val).2 1).re ∧
     shellPatchCoordinates Λ z ∈ euclideanShellChartDomain m}
 
 theorem continuous_shellPatchCoordinates {m : ℝ} (Λ : Spacetime ≃L[ℝ] Spacetime) :
     Continuous (shellPatchCoordinates (m := m) Λ) := by
   exact shellEuclideanCoordinates.symm.continuous.comp
-    ((lorentzComplexShellCoordinates Λ).continuous.comp continuous_subtype_val)
+    ((lorentzComplexShellCoordinates Λ).continuous.comp continuous_subtypeVal)
 
 theorem isOpen_inducedShellPatch (m : ℝ) (Λ : Spacetime ≃L[ℝ] Spacetime) :
     IsOpen (inducedShellPatch m Λ) := by
-  change IsOpen ({z : complexShell m | 0 < ((complexifiedSpacetimeMap Λ.symm z.1).2 1).re} ∩
+  change IsOpen ({z : complexShell m | 0 < ((complexifiedSpacetimeMap Λ.symm z.val).2 1).re} ∩
     shellPatchCoordinates Λ ⁻¹' euclideanShellChartDomain m)
   exact (isOpen_lt continuous_const (by fun_prop)).inter
     ((isOpen_euclideanShellChartDomain m).preimage (continuous_shellPatchCoordinates Λ))
@@ -66,7 +66,7 @@ theorem shellPatchPoint_coordinates {m : ℝ} (Λ : Spacetime ≃L[ℝ] Spacetim
     shellPatchPoint m Λ hΛ (shellPatchCoordinates Λ z) = z := by
   apply Subtype.ext
   simpa only [shellPatchPoint, shellPatchCoordinates, ContinuousLinearEquiv.apply_symm_apply]
-    using lorentzComplexShellChart_reconstruct Λ hΛ z.2 hz.1
+    using lorentzComplexShellChart_reconstruct Λ hΛ z.property hz.1
 
 theorem shellPatchPoint_mem {m : ℝ} (Λ : Spacetime ≃L[ℝ] Spacetime)
     (hΛ : IsLorentzMap Λ) {w : ShellEuclideanDomain}
@@ -103,7 +103,7 @@ theorem measurableSet_shellPatch_preimage {m : ℝ} (Λ : Spacetime ≃L[ℝ] Sp
   have hD := (isOpen_euclideanShellChartDomain m).measurableSet
   have hf := (continuousOn_iff_continuous_domRestrict.mp
     (continuousOn_shellPatchPoint m Λ hΛ)).measurable
-  have hm := (MeasurableEmbedding.subtype_coe hD).measurableSet_image' (hf hs)
+  have hm := (MeasurableEmbedding.subtypeVal hD).measurableSet_image' (hf hs)
   convert hm using 1
   ext w
   simp only [mem_inter_iff, mem_preimage, mem_image, Subtype.exists]

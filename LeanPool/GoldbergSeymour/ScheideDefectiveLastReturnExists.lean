@@ -40,22 +40,22 @@ private theorem helper_hv1ExitProp_194.{u_1, u_2} :
   classical
   intro V E _ _ _ _ G k e0 phi T C D d X p hp indices hindices i v1 hiv1 hv1X hafter
   let gamma := C.gamma (D.gammaIndex d)
-  let swapHom : TwoColorIncidenceGraph G phi gamma d.1 →g
-      TwoColorIncidenceGraph G phi d.1 gamma :=
+  let swapHom : TwoColorIncidenceGraph G phi gamma d.val →g
+      TwoColorIncidenceGraph G phi d.val gamma :=
     ⟨id, by
       intro x y h
       simpa [TwoColorIncidenceGraph, or_comm] using h⟩
   let q := p.map swapHom
-  have hcomponentSwap : TwoColorComponent G phi gamma d.1 (Sum.inl (D.v0 d)) =
-      TwoColorComponent G phi d.1 gamma (Sum.inl (D.v0 d)) := by
-    change ((TwoColorIncidenceGraph G phi gamma d.1).connectedComponentMk
+  have hcomponentSwap : TwoColorComponent G phi gamma d.val (Sum.inl (D.v0 d)) =
+      TwoColorComponent G phi d.val gamma (Sum.inl (D.v0 d)) := by
+    change ((TwoColorIncidenceGraph G phi gamma d.val).connectedComponentMk
         (Sum.inl (D.v0 d)) : Set (Sum V E)) =
-      ((TwoColorIncidenceGraph G phi d.1 gamma).connectedComponentMk
+      ((TwoColorIncidenceGraph G phi d.val gamma).connectedComponentMk
         (Sum.inl (D.v0 d)) : Set (Sum V E))
     ext x
-    change x ∈ ((TwoColorIncidenceGraph G phi gamma d.1).connectedComponentMk
+    change x ∈ ((TwoColorIncidenceGraph G phi gamma d.val).connectedComponentMk
         (Sum.inl (D.v0 d))).supp ↔
-      x ∈ ((TwoColorIncidenceGraph G phi d.1 gamma).connectedComponentMk
+      x ∈ ((TwoColorIncidenceGraph G phi d.val gamma).connectedComponentMk
         (Sum.inl (D.v0 d))).supp
     rw [SimpleGraph.ConnectedComponent.mem_supp_iff,
       SimpleGraph.ConnectedComponent.mem_supp_iff,
@@ -65,25 +65,25 @@ private theorem helper_hv1ExitProp_194.{u_1, u_2} :
     · intro h
       simpa [swapHom] using h.map swapHom
     · intro h
-      let reverseHom : TwoColorIncidenceGraph G phi d.1 gamma →g
-          TwoColorIncidenceGraph G phi gamma d.1 :=
+      let reverseHom : TwoColorIncidenceGraph G phi d.val gamma →g
+          TwoColorIncidenceGraph G phi gamma d.val :=
         ⟨id, by
           intro x y h
           simpa [TwoColorIncidenceGraph, or_comm] using h⟩
       simpa [reverseHom] using h.map reverseHom
-  have hq : ScheideDefectiveChainPath T phi d.1 gamma
+  have hq : ScheideDefectiveChainPath T phi d.val gamma
       (D.v0 d) (D.replacementZ d) q := by
     change D.v0 d ∈ X ∧ q.IsPath ∧
       D.replacementZ d ∉ X ∧
       {x | x ∈ q.support} =
-        TwoColorComponent G phi d.1 gamma (Sum.inl (D.v0 d))
+        TwoColorComponent G phi d.val gamma (Sum.inl (D.v0 d))
     refine ⟨hp.1, (q.isPath_def).2 ?_, hp.2.2.1, ?_⟩
     · simpa [q, p, swapHom] using (p.isPath_def.mp hp.2.1)
     · have hsupp : q.support = p.support := by simp [q, p, swapHom]
       rw [hsupp, ← hcomponentSwap]
       exact hp.2.2.2
   let iq : Fin (q.length + 1) := ⟨i.val, by simpa [q, p] using i.isLt⟩
-  refine ⟨D.v0 d, gamma, d.1, hp.1, D.gamma_missing_at_v0 d, d.2,
+  refine ⟨D.v0 d, gamma, d.val, hp.1, D.gamma_missing_at_v0 d, d.property,
     D.replacementZ d, q, hq, iq, ?_, hv1X, ?_⟩
   · simpa [iq, q, p, swapHom] using hiv1
   · intro r hr x hrx
@@ -140,18 +140,13 @@ private theorem helper_hf1Ends_230.{u_1, u_2} :
     · exact Or.inr ⟨hua.symm, hva.symm⟩
     · exact (hvu (hva.trans hua.symm)).elim
 
-theorem ScheideDefectiveLastReturnExists {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (phi : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (C : ScheideReducedConfiguration G k e0 phi T)
-    (D : ScheideDefectiveSetup G k e0 phi T C)
-    (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
-    (w : V) (hw : w ∈ TreeSequenceVertexSet T)
-    (hcomponent : Sum.inl w ∈ TwoColorComponent G phi
-      (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d)))
-    (hne : w ≠ D.v0 d) :
-    Nonempty (ScheideDefectiveReturnData G k e0 phi T C D d) := by
+theorem ScheideDefectiveLastReturnExists {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (phi : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (C : ScheideReducedConfiguration G k e0 phi T) (D :
+    ScheideDefectiveSetup G k e0 phi T C) (d : {delta // delta ∈ DefectiveColors G phi
+    (TreeSequenceVertexSet T)}) (w : V) (hw : w ∈ TreeSequenceVertexSet T) (hcomponent : Sum.inl w
+    ∈ TwoColorComponent G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))) (hne : w ≠ D.v0
+    d) : Nonempty (ScheideDefectiveReturnData G k e0 phi T C D d) := by
   classical
   let X := TreeSequenceVertexSet T
   let p := D.replacementPath d
@@ -160,8 +155,7 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
     change Sum.inl w ∈ {x | x ∈ p.support}
     rw [hp.2.2.2]
     exact hcomponent
-  obtain ⟨iw, hiw, hiwLe⟩ :=
-    SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hwSupport
+  obtain ⟨iw, hiw, hiwLe⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.mp hwSupport
   let indices : Finset (Fin (p.length + 1)) :=
     Finset.univ.filter (fun r => ∃ x : V, p.getVert r.val = Sum.inl x ∧ x ∈ X)
   have hindices : indices.Nonempty := by
@@ -242,13 +236,13 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
   have hv1Incident : Incident G v1 f1 := by
     rw [hiv1, hf1] at hv1f1Adj
     have htemp : Incident G v1 f1 ∧
-        (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.1) := by
+        (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.val) := by
       simpa [TwoColorIncidenceGraph] using hv1f1Adj
     exact htemp.1
   have hu1Incident : Incident G u1 f1 := by
     rw [hf1, hu1] at hf1u1Adj
     have htemp : Incident G u1 f1 ∧
-        (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.1) := by
+        (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.val) := by
       simpa [TwoColorIncidenceGraph] using hf1u1Adj
     exact htemp.1
   have hf1Ends := @helper_hf1Ends_230 V E inferInstance inferInstance inferInstance inferInstance G
@@ -259,11 +253,11 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
   have hf1Boundary : f1 ∈ BoundaryEdges G X := by
     simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨v1, hv1X, u1, hu1Outside, hf1Ends⟩
-  have hf1Color : phi f1 = some d.1 := by
-    have hcolors : phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.1 := by
+  have hf1Color : phi f1 = some d.val := by
+    have hcolors : phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.val := by
       rw [hiv1, hf1] at hv1f1Adj
       have htemp : Incident G v1 f1 ∧
-          (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.1) := by
+          (phi f1 = some (C.gamma (D.gammaIndex d)) ∨ phi f1 = some d.val) := by
         simpa [TwoColorIncidenceGraph] using hv1f1Adj
       exact htemp.2
     rcases hcolors with hgamma | hdelta
@@ -274,8 +268,7 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
   have hv1Exit : v1 ∈ ScheideExitVertices T phi := by
     simp only [ScheideExitVertices, Finset.mem_filter, Finset.mem_univ, true_and]
     exact hv1ExitProp
-  have hv1Base : v1 ∈ Finset.univ.image C.y :=
-    ScheideStructuralExitsInBase G k e0 phi T C hv1Exit
+  have hv1Base : v1 ∈ Finset.univ.image C.y := ScheideStructuralExitsInBase G k e0 phi T C hv1Exit
   obtain ⟨j, hjMissing, hjUnique⟩ := C.exit_exactly_one v1 hv1Exit
   have hjNe : j ≠ D.gammaIndex d := by
     intro heq
@@ -288,28 +281,26 @@ theorem ScheideDefectiveLastReturnExists {V E : Type*}
       (@Finset.mem_image (Fin (T.length + 1)) V (Classical.decEq V)).mpr
         ⟨⟨0, Nat.zero_lt_succ _⟩, Finset.mem_univ _, C.base_vertex_position y0Index⟩
     simpa only [X, y0Index] using hwitness
-  have hdeltaBoundaryExists : (BoundaryColorEdges G phi X d.1).Nonempty := by
-    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-      have hmem : d.1 ∈ DefectiveColors G phi X := by simpa only [X] using d.2
-      have hddef : DefectiveColor G phi X d.1 := by
+  have hdeltaBoundaryExists : (BoundaryColorEdges G phi X d.val).Nonempty := by
+    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+      have hmem : d.val ∈ DefectiveColors G phi X := by simpa only [X] using d.property
+      have hddef : DefectiveColor G phi X d.val := by
         simpa only [DefectiveColors, Finset.mem_filter, Finset.mem_univ, true_and] using hmem
       exact hddef
     exact Finset.card_pos.mp (by omega)
   obtain ⟨fd, hfd⟩ := hdeltaBoundaryExists
-  have hfdBoundary : fd ∈ BoundaryEdges G X :=
-    (Finset.mem_filter.mp hfd).1
-  have hfdColor : phi fd = some d.1 :=
-    (Finset.mem_filter.mp hfd).2
-  have hdeltaNotMissing : ∀ v ∈ X, d.1 ∉ MissingColors G phi v := by
+  have hfdBoundary : fd ∈ BoundaryEdges G X := (Finset.mem_filter.mp hfd).1
+  have hfdColor : phi fd = some d.val := (Finset.mem_filter.mp hfd).2
+  have hdeltaNotMissing : ∀ v ∈ X, d.val ∉ MissingColors G phi v := by
     intro v hv
     exact hclosed hfdBoundary hv hfdColor
-  have halphaDelta : D.alpha0 ≠ d.1 := by
+  have halphaDelta : D.alpha0 ≠ d.val := by
     intro heq
     exact hdeltaNotMissing _ hy0X (heq ▸ D.alpha0_missing_at_y0)
-  have hgammaDelta : C.gamma (D.gammaIndex d) ≠ d.1 := by
+  have hgammaDelta : C.gamma (D.gammaIndex d) ≠ d.val := by
     intro heq
     exact hdeltaNotMissing _ hp.1 (heq ▸ D.gamma_missing_at_v0 d)
-  have hgammaJDelta : C.gamma j ≠ d.1 := by
+  have hgammaJDelta : C.gamma j ≠ d.val := by
     intro heq
     exact hdeltaNotMissing _ hv1X (heq ▸ hjMissing)
   have hgammaDistinct : C.gamma (D.gammaIndex d) ≠ C.gamma j := by

@@ -46,7 +46,7 @@ theorem amplitudeId_moment_difference_tendsto {X : Type*} [TopologicalSpace X]
       (𝓝[s] t₀) (𝓝 0) := by
   have hdiff : Tendsto (fun t => (U t - U t₀).val) (𝓝[s] t₀) (𝓝 0) := by
     simpa only [Function.comp_def, sub_self, ZeroMemClass.coe_zero] using
-      continuous_subtype_val.continuousAt.tendsto.comp ((hU t₀ ht₀).sub_const (U t₀))
+      continuous_subtypeVal.continuousAt.tendsto.comp ((hU t₀ ht₀).sub_const (U t₀))
   have hzero : Tendsto (fun t => weightedFactorialNormSq 0 ϖ 0 r k (U t - U t₀))
       (𝓝[s] t₀) (𝓝 0) := by
     simp only [amplitudeId_zero_moment_eq]
@@ -788,7 +788,7 @@ def letterCompWeight {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGrou
 /-- The `(component, moment)` key of a stage. -/
 def b1wKey {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, InnerProductSpace ℝ (h i)] {Nw m : ℕ} {Ks : Fin Nw → ℕ}
-    (i : B1WIndex ι h Nw m Ks) : ι × (ℕ × ℕ) := (i.2.1, i.2.2.1.1)
+    (i : B1WIndex ι h Nw m Ks) : ι × (ℕ × ℕ) := (i.2.1, i.2.2.1.val)
 
 theorem card_box_le (S D : ℕ) (a b : ℕ) :
     ((Finset.Icc (a - D) (a + S)) ×ˢ (Finset.Icc (b - D) (b + S))).card ≤ (S + D + 1) ^ 2 := by

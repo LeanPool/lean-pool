@@ -67,7 +67,7 @@ private theorem centered_maxTail_le {V : PathLaw} (hV : isTwoSidedWiener₂ V)
       upperHit s T u ∪ (fun f : C(ℝ, ℝ) => -f) ⁻¹' upperHit s T u := by
     rw [← absHit_eq_maxTail]
     ext f
-    simp only [mem_ofPred_eq, mem_union, mem_preimage, upperHit, ContinuousMap.neg_apply,
+    simp only [mem_ofPred_eq, mem_union, mem_preimage, upperHit, neg_apply,
       zero_mul, sub_zero, neg_sub_neg, le_abs, neg_sub, exists_or, and_or_left]
   rw [heq]
   refine (measure_union_le _ _).trans ?_

@@ -227,7 +227,7 @@ theorem continuousOn_hg0 : ContinuousOn (fun t => hHc t * g0 t) (Ioi 0) := fun _
 
 theorem phi1_eq {t : ℝ} (ht : 0 < t) : phi1 t = hHc t * (hHc t * g0 t) := by
   have he : Real.exp (-t ^ 2 / 2) ^ 2 = Real.exp (-t ^ 2) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have e : (hH 200 t * t * Real.exp (-t ^ 2 / 2)) ^ 2 =
       hH 200 t * (hH 200 t * (t ^ 2 * Real.exp (-t ^ 2))) := by
     rw [mul_pow, mul_pow, he]; ring
@@ -305,7 +305,7 @@ theorem etaPlus_sq_le {t : ℝ} (ht : 0 ≤ t) : etaPlus t ^ 2 ≤ 9.9225 * (t ^
   rw [sq_abs] at this
   refine this.trans (le_of_eq ?_)
   have he : Real.exp (-t ^ 2 / 2) ^ 2 = Real.exp (-t ^ 2) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [mul_pow, mul_pow, he]; norm_num
 
 theorem phi1_isBigO_top : phi1 =O[atTop] fun t => Real.exp (-1 * t) := by

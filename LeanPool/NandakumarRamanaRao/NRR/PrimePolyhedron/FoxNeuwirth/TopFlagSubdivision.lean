@@ -116,12 +116,12 @@ theorem boundary_apply_eq_sum_deletionCoefficient
 /-- Internal deletion positions, including deletion of the bottom vertex, cancel locally. -/
 def InternalCancellation (hp : Nat.Prime p) : Prop :=
   ∀ (target : Simplex p (p - 2)) (k : Fin ((p - 2) + 2)),
-    k.1 < p - 1 → deletionCoefficient hp target k = 0
+    k.val < p - 1 → deletionCoefficient hp target k = 0
 
 /-- The terminal deletion removes the final top-dimensional cell. -/
 def TerminalCancellation (hp : Nat.Prime p) : Prop :=
   ∀ (target : Simplex p (p - 2)) (k : Fin ((p - 2) + 2)),
-    k.1 = p - 1 → deletionCoefficient hp target k = 0
+    k.val = p - 1 → deletionCoefficient hp target k = 0
 
 /-- Internal and terminal cancellation imply that the concrete flag chain is a cycle. -/
 theorem boundary_eq_zero_of_internal_terminal
@@ -133,10 +133,10 @@ theorem boundary_eq_zero_of_internal_terminal
   rw [boundary_apply_eq_sum_deletionCoefficient hp target]
   apply Finset.sum_eq_zero
   intro k hk
-  by_cases hlast : k.1 = p - 1
+  by_cases hlast : k.val = p - 1
   · exact hterminal target k hlast
   · exact hint target k (by
-      have hklt : k.1 < (p - 2) + 2 := k.2
+      have hklt : k.val < (p - 2) + 2 := k.isLt
       have := hp.two_le
       omega)
 

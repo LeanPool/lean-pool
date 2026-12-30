@@ -53,7 +53,7 @@ abbrev DirIdx := N1000000StructureConstants.DirIdx
 
 
 private theorem maskAt_invDir_testBit (d : DirIdx) (i j : Fin 3) :
-    (maskAt (invDir d)).testBit (i.1 * 3 + j.1) = (maskAt d).testBit (j.1 * 3 + i.1) := by
+    (maskAt (invDir d)).testBit (i.val * 3 + j.val) = (maskAt d).testBit (j.val * 3 + i.val) := by
   fin_cases d <;> fin_cases i <;> fin_cases j <;> decide
 
 theorem dirMask_swap_eq_maskAt_invDir {u v : V} (d : DirIdx) (h : dirMask u v = maskAt d) :
@@ -72,10 +72,11 @@ theorem dirMask_swap_eq_maskAt_invDir {u v : V} (d : DirIdx) (h : dirMask u v = 
       simpa [jNat] using Nat.mod_lt t this
     let i : Fin 3 := ⟨iNat, hi⟩
     let j : Fin 3 := ⟨jNat, hj⟩
-    have htDecomp : i.1 * 3 + j.1 = t := by
+    have htDecomp : i.val * 3 + j.val = t := by
       simpa [iNat, jNat, Nat.mul_comm] using (Nat.div_add_mod t 3)
     have hbit :
-        (dirMask v u).testBit (i.1 * 3 + j.1) = (maskAt (invDir d)).testBit (i.1 * 3 + j.1) := by
+        (dirMask v u).testBit (i.val * 3 + j.val) = (maskAt (invDir d)).testBit (i.val * 3 +
+            j.val) := by
       -- Swap the `i,j` bit using `invDir`, then use `h` to convert to `dirMask u v`, and finally
       -- `eq_comm`.
       simp [dirMask_testBit, maskAt_invDir_testBit, h.symm, eq_comm]
@@ -113,7 +114,7 @@ theorem coeff_invDir (f : Coloring n) (d : DirIdx) :
 -- orbital indicator matrix `A`.
 private theorem A_tTr_mk_eq_A_invDir (d : DirIdx) :
     A
-        (⟨N1000000Witness.tTr[d.1]!, by
+        (⟨N1000000Witness.tTr[d.val]!, by
           -- `tTr` is a permutation of the 34 indices.
           fin_cases d <;> decide⟩ : DirIdx)
       =
@@ -210,7 +211,7 @@ def dirToVar : Array (Option Var) :=
 -- The table entry for a directed index.
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def varOfDirIdx (d : DirIdx) : Option Var :=
-  dirToVar.getD d.1 none
+  dirToVar.getD d.val none
 
 theorem varOfDirIdx_eq_none_iff (d : DirIdx) : varOfDirIdx d = none ↔ d = idDirIdx := by
   classical
@@ -260,7 +261,7 @@ private theorem ASymm_varOrbit_entry_one_of_orbit {u v : V} {d0 : DirIdx} {i0 : 
   rcases hOrb with h0 | h0
   · have : dirMask v u = maskAt (varOrbit i0) := by
       simpa [h0] using hd0
-    by_cases hFix : N1000000Witness.tTr[(varOrbit i0).1]! = (varOrbit i0).1
+    by_cases hFix : N1000000Witness.tTr[(varOrbit i0).val]! = (varOrbit i0).val
     · simp [ASymm, hFix, A, this]
     · unfold ASymm
       rw [dite_eq_right hFix]
@@ -271,15 +272,15 @@ private theorem ASymm_varOrbit_entry_one_of_orbit {u v : V} {d0 : DirIdx} {i0 : 
         have hMask : maskAt (varOrbit i0) = maskAt (invDir (varOrbit i0)) := by
           simpa [this] using hEq
         have hEqDir : varOrbit i0 = invDir (varOrbit i0) := maskAt_injective hMask
-        have : N1000000Witness.tTr[(varOrbit i0).1]! = (varOrbit i0).1 := by
-          have : (invDir (varOrbit i0)).1 = (varOrbit i0).1 :=
-            congrArg (fun d => d.1) hEqDir.symm
+        have : N1000000Witness.tTr[(varOrbit i0).val]! = (varOrbit i0).val := by
+          have : (invDir (varOrbit i0)).val = (varOrbit i0).val :=
+            congrArg (fun d => d.val) hEqDir.symm
           simpa [invDir] using this
         exact hFix this
       simp_all
   · have : dirMask v u = maskAt (invDir (varOrbit i0)) := by
       simpa [h0] using hd0
-    by_cases hFix : N1000000Witness.tTr[(varOrbit i0).1]! = (varOrbit i0).1
+    by_cases hFix : N1000000Witness.tTr[(varOrbit i0).val]! = (varOrbit i0).val
     · have hMask : dirMask v u = maskAt (varOrbit i0) := by
         simpa [invDir, hFix] using this
       simp [ASymm, hFix, A, hMask]
@@ -291,9 +292,9 @@ private theorem ASymm_varOrbit_entry_one_of_orbit {u v : V} {d0 : DirIdx} {i0 : 
         intro hEq
         have hMask : maskAt (invDir (varOrbit i0)) = maskAt (varOrbit i0) := by
           simpa [hEq] using this.symm
-        have hEqDir : N1000000Witness.tTr[(varOrbit i0).1]! = (varOrbit i0).1 := by
+        have hEqDir : N1000000Witness.tTr[(varOrbit i0).val]! = (varOrbit i0).val := by
           have : invDir (varOrbit i0) = varOrbit i0 := maskAt_injective hMask
-          have : (invDir (varOrbit i0)).1 = (varOrbit i0).1 := congrArg (fun d => d.1) this
+          have : (invDir (varOrbit i0)).val = (varOrbit i0).val := congrArg (fun d => d.val) this
           simpa [invDir] using this
         exact hFix hEqDir
       simp_all
@@ -336,7 +337,7 @@ theorem corrAvgMatrix_eq_A_id_add_sum_var (f : Coloring n) :
         intro hEq
         have : d0 = invDir (varOrbit i) := eq_of_dirMask_eq hd0 hEq
         exact hNotOrbit (Or.inr this)
-      by_cases hFix : N1000000Witness.tTr[(varOrbit i).1]! = (varOrbit i).1
+      by_cases hFix : N1000000Witness.tTr[(varOrbit i).val]! = (varOrbit i).val
       · -- fixed: `ASymm = A`
         simp [ASymm, hFix, A, hNe1]
       · -- not fixed: `ASymm = A + Aᵀ`
@@ -346,13 +347,13 @@ theorem corrAvgMatrix_eq_A_id_add_sum_var (f : Coloring n) :
         have hNeT :
             dirMask v u ≠
               maskAt
-                (⟨N1000000Witness.tTr[(varOrbit i).1]?.getD 0, by
+                (⟨N1000000Witness.tTr[(varOrbit i).val]?.getD 0, by
                   fin_cases i <;> decide⟩ : DirIdx) := by
           intro hEq
           apply hNe2
           have hMask :
               maskAt
-                  (⟨N1000000Witness.tTr[(varOrbit i).1]?.getD 0, by
+                  (⟨N1000000Witness.tTr[(varOrbit i).val]?.getD 0, by
                     fin_cases i <;> decide⟩ : DirIdx)
                 =
                 maskAt (invDir (varOrbit i)) := by
@@ -406,7 +407,7 @@ theorem corrAvgMatrix_eq_A_id_add_sum_var (f : Coloring n) :
             (varOfDirIdx_eq_some_iff (d := d0) (i := i)).2 hO
           exact False.elim (hNotSome this)
         -- Unfold `ASymm` and simplify using `hd0`.
-        by_cases hFix : N1000000Witness.tTr[(varOrbit i).1]! = (varOrbit i).1
+        by_cases hFix : N1000000Witness.tTr[(varOrbit i).val]! = (varOrbit i).val
         · have hA : A (varOrbit i) u v = 0 := by
             have : dirMask v u ≠ maskAt (varOrbit i) := by
               intro hEq

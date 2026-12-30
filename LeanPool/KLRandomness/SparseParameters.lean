@@ -56,7 +56,7 @@ theorem basic_bounds {r : ℕ} (hr : 2 ≤ r) :
   refine ⟨?_, ?_, ?_⟩
   · dsimp [supportSize]
     nlinarith
-  · exact pow_le_pow_right' (by omega : 1 ≤ r) (by norm_num : 2 ≤ 8)
+  · exact pow_le_pow_right (by omega : 1 ≤ r) (by norm_num : 2 ≤ 8)
   · dsimp [supportSize]
     nlinarith
 

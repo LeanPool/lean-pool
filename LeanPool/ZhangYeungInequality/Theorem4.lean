@@ -596,9 +596,9 @@ lemma entropyFn_empty : entropyFn X μ ∅ = 0 := by
   have : IsEmpty {j : Fin 4 // j ∈ (∅ : Finset (Fin 4))} :=
     ⟨fun ⟨j, hj⟩ => Finset.notMem_empty j hj⟩
   have : Nonempty Ω := nonempty_of_isProbabilityMeasure μ
-  have h_eq : (fun ω : Ω => fun j : (∅ : Finset (Fin 4)) => X j.1 ω)
+  have h_eq : (fun ω : Ω => fun j : (∅ : Finset (Fin 4)) => X j.val ω)
       = fun _ =>
-        (fun j : (∅ : Finset (Fin 4)) => X j.1 (Classical.arbitrary Ω)) := by
+        (fun j : (∅ : Finset (Fin 4)) => X j.val (Classical.arbitrary Ω)) := by
     funext ω
     exact Subsingleton.elim _ _
   simp_all
@@ -615,7 +615,7 @@ lemma entropyFn_singleton (hX : ∀ i, Measurable (X i)) (i : Fin 4) :
   let : ∀ i, Fintype (S i) := fun i => Fintype.ofFinite (S i)
   simp only [entropyFn, entropyFnN]
   -- Projection π : (∀ j : {i}, S j.1) → S i sending g to its value at ⟨i, mem⟩.
-  let π : (∀ j : ({i} : Finset (Fin 4)), S j.1) → S i :=
+  let π : (∀ j : ({i} : Finset (Fin 4)), S j.val) → S i :=
     fun g => g ⟨i, Finset.mem_singleton.mpr rfl⟩
   -- Injectivity: every j : {i} satisfies j.1 = i, so g is determined by its
   -- value at ⟨i, _⟩.
@@ -628,8 +628,8 @@ lemma entropyFn_singleton (hX : ∀ i, Measurable (X i)) (i : Fin 4) :
     exact heq
   -- The joint RV is measurable: each coordinate `X j.1` is measurable.
   have h_meas : Measurable
-      (fun ω : Ω => fun j : ({i} : Finset (Fin 4)) => X j.1 ω) :=
-    Measurable.of_eval (fun j => hX j.1)
+      (fun ω : Ω => fun j : ({i} : Finset (Fin 4)) => X j.val ω) :=
+    Measurable.of_eval (fun j => hX j.val)
   -- π ∘ joint = X i definitionally, so the composed entropy collapses.
   exact (entropy_comp_of_injective μ h_meas π hπ).symm
 
@@ -647,7 +647,7 @@ lemma entropyFn_pair (hX : ∀ i, Measurable (X i))
   -- Projection π : (∀ k : {i, j}, S k.1) → S i × S j evaluating at both indices.
   have hi : i ∈ ({i, j} : Finset (Fin 4)) := by simp
   have hj : j ∈ ({i, j} : Finset (Fin 4)) := by simp
-  let π : (∀ k : ({i, j} : Finset (Fin 4)), S k.1) → S i × S j :=
+  let π : (∀ k : ({i, j} : Finset (Fin 4)), S k.val) → S i × S j :=
     fun g => (g ⟨i, hi⟩, g ⟨j, hj⟩)
   -- Injectivity: every k : {i, j} satisfies k.1 = i ∨ k.1 = j.
   have hπ : Function.Injective π := by
@@ -661,8 +661,8 @@ lemma entropyFn_pair (hX : ∀ i, Measurable (X i))
     · have : k = j := Finset.mem_singleton.mp hk'
       subst this; exact h₂
   have h_meas : Measurable
-      (fun ω : Ω => fun k : ({i, j} : Finset (Fin 4)) => X k.1 ω) :=
-    Measurable.of_eval (fun k => hX k.1)
+      (fun ω : Ω => fun k : ({i, j} : Finset (Fin 4)) => X k.val ω) :=
+    Measurable.of_eval (fun k => hX k.val)
   -- π ∘ joint = ⟨X i, X j⟩ definitionally.
   exact (entropy_comp_of_injective μ h_meas π hπ).symm
 
@@ -682,7 +682,7 @@ lemma entropyFn_triple (hX : ∀ i, Measurable (X i))
   have hi : i ∈ ({i, j, k} : Finset (Fin 4)) := by simp
   have hj : j ∈ ({i, j, k} : Finset (Fin 4)) := by simp
   have hk : k ∈ ({i, j, k} : Finset (Fin 4)) := by simp
-  let π : (∀ m : ({i, j, k} : Finset (Fin 4)), S m.1) → S i × (S j × S k) :=
+  let π : (∀ m : ({i, j, k} : Finset (Fin 4)), S m.val) → S i × (S j × S k) :=
     fun g => (g ⟨i, hi⟩, (g ⟨j, hj⟩, g ⟨k, hk⟩))
   have hπ : Function.Injective π := by
     intro g₁ g₂ heq
@@ -698,8 +698,8 @@ lemma entropyFn_triple (hX : ∀ i, Measurable (X i))
       · have : m = k := Finset.mem_singleton.mp hmk
         subst this; exact h₃
   have h_meas : Measurable
-      (fun ω : Ω => fun m : ({i, j, k} : Finset (Fin 4)) => X m.1 ω) :=
-    Measurable.of_eval (fun m => hX m.1)
+      (fun ω : Ω => fun m : ({i, j, k} : Finset (Fin 4)) => X m.val ω) :=
+    Measurable.of_eval (fun m => hX m.val)
   exact (entropy_comp_of_injective μ h_meas π hπ).symm
 
 omit [IsProbabilityMeasure μ] in
@@ -719,7 +719,7 @@ lemma entropyFn_quad (hX : ∀ i, Measurable (X i)) :
   have h1 : (1 : Fin 4) ∈ ({0, 1, 2, 3} : Finset (Fin 4)) := by decide
   have h2 : (2 : Fin 4) ∈ ({0, 1, 2, 3} : Finset (Fin 4)) := by decide
   have h3 : (3 : Fin 4) ∈ ({0, 1, 2, 3} : Finset (Fin 4)) := by decide
-  let π : (∀ m : ({0, 1, 2, 3} : Finset (Fin 4)), S m.1)
+  let π : (∀ m : ({0, 1, 2, 3} : Finset (Fin 4)), S m.val)
       → S 0 × (S 1 × (S 2 × S 3)) :=
     fun g => (g ⟨0, h0⟩, (g ⟨1, h1⟩, (g ⟨2, h2⟩, g ⟨3, h3⟩)))
   have hπ : Function.Injective π := by
@@ -738,8 +738,8 @@ lemma entropyFn_quad (hX : ∀ i, Measurable (X i)) :
     · exact e3
     · exact e4
   have h_meas : Measurable
-      (fun ω : Ω => fun m : ({0, 1, 2, 3} : Finset (Fin 4)) => X m.1 ω) :=
-    Measurable.of_eval (fun m => hX m.1)
+      (fun ω : Ω => fun m : ({0, 1, 2, 3} : Finset (Fin 4)) => X m.val ω) :=
+    Measurable.of_eval (fun m => hX m.val)
   exact (entropy_comp_of_injective μ h_meas π hπ).symm
 
 end EntropyFnEvaluation

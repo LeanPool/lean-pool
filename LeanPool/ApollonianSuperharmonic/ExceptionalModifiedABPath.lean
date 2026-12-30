@@ -249,12 +249,8 @@ theorem ExceptionalModifiedABPath :
     simp only [FootprintVertices, ite_eq_left hne, ite_eq_left hVne]
     rintro x ⟨c, hc, hx⟩
     exact ⟨c, h hc, hx⟩
-  have boundary_edge (U : ProtoTile) (e : Finset GaussianInt)
-      (he : e ∈ BoundaryFootprintEdges U) : e ∈ FootprintEdges U :=
-          ExceptionalConnectorProof.boundary_edge U e he
-  have edge_vertex (U : ProtoTile) (e : Finset GaussianInt)
-      (he : e ∈ FootprintEdges U) (x : GaussianInt) (hx : x ∈ e) :
-      x ∈ FootprintVertices U := ExceptionalConnectorProof.edge_vertex U e he x hx
+  have boundary_edge := ExceptionalConnectorProof.boundary_edge
+  have edge_vertex := ExceptionalConnectorProof.edge_vertex
   have boundary_vertex (U : ProtoTile) (x : GaussianInt)
       (hx : x ∈ BoundaryFootprintVertices U) : x ∈ FootprintVertices U := by
     by_cases hne : U.cells.Nonempty
@@ -262,28 +258,11 @@ theorem ExceptionalModifiedABPath :
       obtain ⟨e, he, hx⟩ := hx
       exact edge_vertex U e (boundary_edge U e he) x hx
     · simpa only [BoundaryFootprintVertices, FootprintVertices, ite_eq_right hne] using hx
-  have incident (U : ProtoTile) (x : GaussianInt)
-      (hne : U.cells.Nonempty) (hx : x ∈ FootprintVertices U) :
-      ∃ j : Fin 4, LatticeVertexIncidentCell x j ∈ U.cells := ExceptionalConnectorProof.incident
-          U x hne hx
-  have nonempty_touching (U V : ProtoTile)
-      (hU : U.cells.Nonempty) (hV : V.cells.Nonempty) (ht : TileTouching U V) :
-      Disjoint U.cells V.cells ∧
-        SimpleGridPath (BoundaryFootprintVertices U ∩ BoundaryFootprintVertices V)
-          (BoundaryFootprintEdges U ∩ BoundaryFootprintEdges V) :=
-              ExceptionalConnectorProof.nonempty_touching U V hU hV ht
-  have common_boundary (U V : ProtoTile)
-      (hU : U.cells.Nonempty) (hV : V.cells.Nonempty)
-      (hd : Disjoint U.cells V.cells) (x : GaussianInt)
-      (hx : x ∈ FootprintVertices U ∩ FootprintVertices V) :
-      x ∈ BoundaryFootprintVertices U ∩ BoundaryFootprintVertices V :=
-          ExceptionalConnectorProof.common_boundary incident U V hU hV hd x hx
+  have incident := ExceptionalConnectorProof.incident
+  have nonempty_touching := ExceptionalConnectorProof.nonempty_touching
+  have common_boundary := ExceptionalConnectorProof.common_boundary incident
   -- Erasing a loop keeps a suffix beginning at the repeated vertex.
-  have erase_loops (R : GaussianInt → GaussianInt → Prop) :
-      ∀ w : List GaussianInt, w.IsChain R →
-        ∃ c : List GaussianInt, c.Nodup ∧ c.head? = w.head? ∧
-          c.getLast? = w.getLast? ∧ c.Sublist w ∧ c.IsChain R :=
-              ExceptionalConnectorProof.erase_loops R
+  have erase_loops := ExceptionalConnectorProof.erase_loops
   have child_piece (U V : ProtoTile)
       (hU : U.cells.Nonempty) (hV : V.cells.Nonempty) (ht : TileTouching U V)
       (x y : GaussianInt) (hx : x ∈ FootprintVertices U ∩ FootprintVertices V)
@@ -351,12 +330,7 @@ theorem ExceptionalModifiedABPath :
   have hmiddleEdges : middle.IsChain
       (fun x y => {x, y} ∈ FootprintEdges D ∩ FootprintEdges B) :=
     hme.imp (fun _ _ h => ⟨h.1, edges_mono O B hOb h.2⟩)
-  have splice (R : GaussianInt → GaussianInt → Prop)
-      (u v : List GaussianInt) (z : GaussianInt)
-      (hu : u.getLast? = some z) (hv : v.head? = some z)
-      (cu : u.IsChain R) (cv : v.IsChain R) :
-      (u ++ v.tail).IsChain R ∧ (u ++ v.tail).head? = u.head? ∧
-        (u ++ v.tail).getLast? = v.getLast? := ExceptionalConnectorProof.splice R u v z hu hv cu cv
+  have splice := ExceptionalConnectorProof.splice
   obtain ⟨hlmc, hlmh, hlml⟩ := splice _ left middle arcs.a hll hmh
     hleftEdges hmiddleEdges
   obtain ⟨hwc, hwh, hwl⟩ := splice _ (left ++ middle.tail) right arcs.b

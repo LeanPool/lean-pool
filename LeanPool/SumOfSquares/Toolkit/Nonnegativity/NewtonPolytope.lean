@@ -78,7 +78,7 @@ theorem coeff_list_sum_mul_self_nonneg {L : List (MvPolynomial σ ℝ)} {γ : σ
   induction L with
   | nil => simp
   | cons p L ih =>
-    simp only [List.map_cons, List.sum_cons, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [List.map_cons, List.sum_cons, AddMonoidAlgebra.coeff_add, add_apply]
     refine add_nonneg ?_ (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq))
     rw [coeff_mul]
     refine Finset.sum_nonneg fun x hx ↦ ?_
@@ -158,7 +158,7 @@ private theorem support_motzkin : motzkin.support ⊆ {Finsupp.single 0 4 + Fins
   obtain ⟨h₁, h₂, h₃, h₄⟩ := hα
   rw [notMem_support_iff]
   simp [motzkin, X_pow_eq_monomial, monomial_mul_monomial, C_mul_monomial, coeff_monomial,
-    Ne.symm h₁, Ne.symm h₂, Ne.symm h₃, Ne.symm h₄]
+    h₁, h₂, h₃, h₄]
 
 /-- The Motzkin form is nonnegative.
 
@@ -223,7 +223,7 @@ private theorem support_choiLam : choiLam.support ⊆ {Finsupp.single 0 4,
   obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := hα
   rw [notMem_support_iff]
   simp [choiLam, X, monomial_pow, monomial_mul_monomial, C_mul_monomial, coeff_monomial,
-    Ne.symm h₁, Ne.symm h₂, Ne.symm h₃, Ne.symm h₄, Ne.symm h₅]
+    h₁, h₂, h₃, h₄, h₅]
 
 /-- The Choi–Lam quartic is nonnegative.
 

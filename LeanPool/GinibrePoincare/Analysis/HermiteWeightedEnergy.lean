@@ -71,7 +71,7 @@ whose corresponding coordinate is positive. -/
 def raiseHermiteIndexEquivPositive {n : ℕ} (j : Fin n) :
     HermiteMultiIndex n ≃ {r : HermiteMultiIndex n // 0 < r.2 j} where
   toFun pq := ⟨raiseHermiteIndex j pq, by simp [raiseHermiteIndex, raiseAt]⟩
-  invFun r := lowerHermiteIndex j r.1
+  invFun r := lowerHermiteIndex j r.val
   left_inv pq := by
     apply Prod.ext
     · rfl
@@ -82,31 +82,31 @@ def raiseHermiteIndexEquivPositive {n : ℕ} (j : Fin n) :
       · simp [raiseHermiteIndex, lowerHermiteIndex, raiseAt, lowerAt]
   right_inv r := by
     apply Subtype.ext
-    exact raiseHermiteIndex_lowerHermiteIndex j r.1 r.2
+    exact raiseHermiteIndex_lowerHermiteIndex j r.val r.property
 
 /-- The squared norm of one anti-degree mode is exactly the coefficient
 mass on the corresponding fiber. -/
 theorem hasSum_coefficient_norm_sq_of_totalAntiDegree {n : ℕ} (hn : 0 < n)
     (g : Lp ℂ 2 (complexGaussianMeasure n)) (d : ℕ) :
     HasSum (fun pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d} =>
-      ‖gaussianHermiteCoefficient hn g pq.1‖ ^ 2)
+      ‖gaussianHermiteCoefficient hn g pq.val‖ ^ 2)
       (‖gaussianHermiteMode hn d g‖ ^ 2) := by
   have hs := hasSum_norm_sq_gaussianHermiteCoefficient hn
     (gaussianHermiteMode hn d g)
   have hi := hs.summable.subtype (fun pq : HermiteMultiIndex n =>
     totalAntiDegree pq = d)
   have hterm (pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d}) :
-      ‖gaussianHermiteCoefficient hn (gaussianHermiteMode hn d g) pq.1‖ ^ 2 =
-        ‖gaussianHermiteCoefficient hn g pq.1‖ ^ 2 := by
+      ‖gaussianHermiteCoefficient hn (gaussianHermiteMode hn d g) pq.val‖ ^ 2 =
+        ‖gaussianHermiteCoefficient hn g pq.val‖ ^ 2 := by
     rw [gaussianHermiteCoefficient_eq_inner,
-      inner_basis_gaussianHermiteMode hn g d pq.1, ite_eq_left pq.2]
+      inner_basis_gaussianHermiteMode hn g d pq.val, ite_eq_left pq.property]
   have htotal : (∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d},
-      ‖gaussianHermiteCoefficient hn (gaussianHermiteMode hn d g) pq.1‖ ^ 2) =
+      ‖gaussianHermiteCoefficient hn (gaussianHermiteMode hn d g) pq.val‖ ^ 2) =
       ‖gaussianHermiteMode hn d g‖ ^ 2 := by
     let f : HermiteMultiIndex n → ℝ := fun pq =>
       ‖gaussianHermiteCoefficient hn (gaussianHermiteMode hn d g) pq‖ ^ 2
     change (∑' pq : ↥({pq : HermiteMultiIndex n | totalAntiDegree pq = d} :
-      Set (HermiteMultiIndex n)), f pq.1) = _
+      Set (HermiteMultiIndex n)), f pq.val) = _
     rw [tsum_subtype {pq | totalAntiDegree pq = d} f]
     rw [← hs.tsum_eq]
     apply tsum_congr
@@ -118,7 +118,7 @@ theorem hasSum_coefficient_norm_sq_of_totalAntiDegree {n : ℕ} (hn : 0 < n)
         inner_basis_gaussianHermiteMode hn g d pq, ite_eq_right hpq]
       simp
   have hsTarget : Summable (fun pq : {pq : HermiteMultiIndex n //
-      totalAntiDegree pq = d} => ‖gaussianHermiteCoefficient hn g pq.1‖ ^ 2) :=
+      totalAntiDegree pq = d} => ‖gaussianHermiteCoefficient hn g pq.val‖ ^ 2) :=
     hi.congr (fun pq => hterm pq)
   convert hsTarget.hasSum using 1
   rw [← htotal]
@@ -149,7 +149,7 @@ theorem hasSum_coordinate_weighted_gaussianHermiteCoefficient {n : ℕ}
       Real.sq_sqrt (by exact_mod_cast hnonneg)]
   let e := raiseHermiteIndexEquivPositive j
   let f : {r : HermiteMultiIndex n // 0 < r.2 j} → ℝ := fun r =>
-    (n * r.1.2 j : ℕ) * ‖gaussianHermiteCoefficient hn g r.1‖ ^ 2
+    (n * r.val.2 j : ℕ) * ‖gaussianHermiteCoefficient hn g r.val‖ ^ 2
   have hsSub : HasSum f (‖D‖ ^ 2) := by
     apply (e.hasSum_iff).1
     convert hsRaise using 1
@@ -174,7 +174,7 @@ theorem hasSum_coordinate_weighted_gaussianHermiteCoefficient {n : ℕ}
   convert hsF.hasSum using 1
   calc
     (∑' b, f b) =
-        ∑' b : {r : HermiteMultiIndex n // 0 < r.2 j}, F b.1 := by rfl
+        ∑' b : {r : HermiteMultiIndex n // 0 < r.2 j}, F b.val := by rfl
     _ = ∑' b : HermiteMultiIndex n,
           ({r : HermiteMultiIndex n | 0 < r.2 j} : Set _).indicator F b :=
       tsum_subtype {r : HermiteMultiIndex n | 0 < r.2 j} F
@@ -213,13 +213,13 @@ theorem hasSum_weighted_gaussianHermiteMode_of_coefficient_raise {n : ℕ}
     simpa [hn0, mul_assoc] using hdegree.mul_left (1 / n : ℝ)
   let e := Equiv.sigmaFiberEquiv (@totalAntiDegree n)
   let F : (Σ d, {pq : HermiteMultiIndex n // totalAntiDegree pq = d}) → ℝ :=
-    fun x => x.1 * a x.2.1
+    fun x => x.1 * a x.2.val
   have hsigma : HasSum F ((1 / n : ℝ) * ∑ j : Fin n, ‖D j‖ ^ 2) := by
     have hc := (e.hasSum_iff).mpr hweighted
     apply hc.congr_fun
     intro x
-    change (x.1 : ℝ) * a x.2.1 = totalAntiDegree x.2.1 * a x.2.1
-    rw [x.2.2]
+    change (x.1 : ℝ) * a x.2.val = totalAntiDegree x.2.val * a x.2.val
+    rw [x.2.property]
   have hFnonneg : ∀ x, 0 ≤ F x := by
     intro x
     exact mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)

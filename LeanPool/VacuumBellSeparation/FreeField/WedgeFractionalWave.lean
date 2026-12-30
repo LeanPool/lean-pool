@@ -34,7 +34,7 @@ theorem wedgeWave_angle_mem_strip {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
   · nlinarith [Real.pi_pos]
 
 theorem wedgeWave_mem_physicalRapidityPower_graph {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0)
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     (oneParticleL2 hm F, wedgeWaveL2 hm F hF
       (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) (wedgeWave_angle_mem_strip hc hc2)) ∈

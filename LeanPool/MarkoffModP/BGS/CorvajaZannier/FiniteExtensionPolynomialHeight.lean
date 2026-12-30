@@ -97,12 +97,12 @@ theorem finitePlaceOrder_inv_eq_neg
   have hone := finitePrincipalDivisor_mul (R := R)
     (1 : F) (1 : F) one_ne_zero one_ne_zero
   have hone' := congrArg (fun D => D v) hone
-  simp only [one_mul, finitePrincipalDivisor_apply, Finsupp.add_apply] at hone'
+  simp only [one_mul, finitePrincipalDivisor_apply, add_apply] at hone'
   have hmul := finitePrincipalDivisor_mul (R := R)
     x⁻¹ x (inv_ne_zero hx) hx
   have hmul' := congrArg (fun D => D v) hmul
   rw [inv_mul_cancel₀ hx] at hmul'
-  simp only [finitePrincipalDivisor_apply, Finsupp.add_apply] at hmul'
+  simp only [finitePrincipalDivisor_apply, add_apply] at hmul'
   omega
 
 /-- A nonzero regular element has nonnegative finite-place order. -/

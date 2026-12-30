@@ -112,7 +112,7 @@ lemma bill_one : bill (1 : Ide K) = 0 :=
 open scoped Classical in
 lemma bill_mul (y) : bill (x * y) = bill x + bill y := by
   refine div_ext fun p v => v.prime.digit_anti.injective ?_
-  rw [Finsupp.add_apply, zpow_add₀ v.prime.digit_pos.ne',
+  rw [add_apply, zpow_add₀ v.prime.digit_pos.ne',
     ← bill_digit, ← bill_digit, ← bill_digit]
   simp [fee_def, norm_mul]
 

@@ -310,6 +310,17 @@ private theorem stronglyMeasurable_simpleCompensator
   · simp only [Set.Icc_eq_empty (not_le.mpr hu), setIntegral_empty]
     exact stronglyMeasurable_const
 
+private lemma integrable_simpleCompensator
+    {P : Measure Ω} [IsProbabilityMeasure P] {ν : Measure E} [SigmaFinite ν]
+    {T : ℝ} (φ : SimplePredictable Ω E ν T)
+    (hξ2int : ∀ i : Fin φ.N, Integrable (fun ω => (φ.ξ i ω) ^ 2) P) (u : ℝ) :
+    Integrable (fun ω => ∫ s in Set.Icc (0 : ℝ) u, ∫ e, (φ.eval s e ω) ^ 2 ∂ν ∂volume) P := by
+  rcases le_or_gt 0 u with hu | hu
+  · simp_rw [setIntegral_eval_sq_Icc_clamped φ _ hu]
+    exact MeasureTheory.integrable_finsetSum _ (fun i _ => (hξ2int i).const_mul _)
+  · simp only [Set.Icc_eq_empty (not_le.mpr hu), setIntegral_empty]
+    exact MeasureTheory.integrable_const 0
+
 /-- **Simple-level quadratic-variation martingale (compensated).** For an adapted
 simple integrand `φ`, the compensated square
 `t ↦ (simpleIntegral N φ t)² − ∫₀ᵗ ∫_E |φ(s,e)|² ν(de) ds` is a martingale wrt the
@@ -353,17 +364,7 @@ lemma martingale_simpleIntegral_sq_sub_compensator
   have hA_neg : ∀ u : ℝ, u < 0 → ∀ ω,
       (∫ s in Set.Icc (0 : ℝ) u, ∫ e, (φ.eval s e ω) ^ 2 ∂ν ∂volume) = 0 := by
     intro u hu ω; rw [Set.Icc_eq_empty (not_le.mpr hu)]; simp
-  -- Compensator integrability.
-  have hAint : ∀ u, MeasureTheory.Integrable
-      (fun ω => ∫ s in Set.Icc (0 : ℝ) u, ∫ e, (φ.eval s e ω) ^ 2 ∂ν ∂volume) P := by
-    intro u
-    rcases le_or_gt 0 u with hu | hu
-    · rw [show (fun ω => ∫ s in Set.Icc (0 : ℝ) u, ∫ e, (φ.eval s e ω) ^ 2 ∂ν ∂volume)
-            = fun ω => ∑ i : Fin φ.N, c i u * (φ.ξ i ω) ^ 2 from funext (hA_clamped u hu)]
-      exact MeasureTheory.integrable_finsetSum _ (fun i _ => (hξ2int i).const_mul _)
-    · rw [show (fun ω => ∫ s in Set.Icc (0 : ℝ) u, ∫ e, (φ.eval s e ω) ^ 2 ∂ν ∂volume)
-            = fun _ => (0 : ℝ) from funext (hA_neg u hu)]
-      exact MeasureTheory.integrable_const 0
+  have hAint := integrable_simpleCompensator φ hξ2int
   have hA_adapt := stronglyMeasurable_simpleCompensator φ ℱ h_adapt
   -- The compensator increment matches the increment-box intensities.
   have hnu_sub : ∀ i : Fin φ.N, ∀ {s t : ℝ}, 0 ≤ s → s ≤ t →
@@ -392,12 +393,7 @@ lemma martingale_simpleIntegral_sq_sub_compensator
       (MeasureTheory.memLp_two_iff_integrable_sq (hIL2 s).aestronglyMeasurable).mp (hIL2 s)
     have hIinc_int : MeasureTheory.Integrable
         (fun ω => (simpleIntegral N φ t ω - simpleIntegral N φ s ω) ^ 2) P := by
-      have heq : (fun ω => (simpleIntegral N φ t ω - simpleIntegral N φ s ω) ^ 2)
-          = fun ω => (simpleIntegral N φ t ω) ^ 2
-            - 2 * (simpleIntegral N φ s ω * simpleIntegral N φ t ω)
-            + (simpleIntegral N φ s ω) ^ 2 := by funext ω; ring
-      rw [heq]
-      exact (hIt2.sub (((hIL2 s).integrable_mul (hIL2 t)).const_mul 2)).add hIs2
+      simpa [pow_two] using ((hIL2 t).sub (hIL2 s)).integrable_sq
     have hNs_meas : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.seq s)
         (fun ω => (simpleIntegral N φ s ω) ^ 2
           - ∫ u in Set.Icc (0 : ℝ) s, ∫ e, (φ.eval u e ω) ^ 2 ∂ν ∂volume) := by
@@ -478,7 +474,7 @@ lemma martingale_simpleIntegral_sq_sub_compensator
         = ∑ i : Fin φ.N, (c i t - c i s) * ∫ ω in B, (φ.ξ i ω) ^ 2 ∂P := hsetpyth ▸ hiso_set
     linarith [hkey, hAdiff_set]
   -- assemble the full martingale (handle `s < 0` by the tower property).
-  refine ⟨?_, fun s t hst => ?_⟩
+  refine ⟨?_, fun {s t} hst => ?_⟩
   · intro u
     have hI2 : @MeasureTheory.StronglyMeasurable Ω ℝ _ (ℱ.seq u)
         (fun ω => (simpleIntegral N φ u ω) ^ 2) := by

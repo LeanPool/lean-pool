@@ -38,7 +38,7 @@ theorem planeHomogeneous_weak_atom_integrable (K : ι → ℕ) (D : ℕ) (ν s :
     (v : ℝ → Vec 2 → Vec 2) (hv : Continuous (v s))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i : ι)
     (hc : ∀ i' d, Continuous (A i i' d s))
     (M : ∀ i', admissibleOrders K D i i' → ℝ)
@@ -81,7 +81,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_add_identities (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f f' : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F F' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g g' u u' : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -260,7 +260,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_translate (K : ι → ℕ) (D : ℕ) (ν a b : ℝ) (z : Vec 2)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -398,7 +398,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_integer_translate (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (hv : ∀ t, IsZ2Periodic (v t))
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d t, IsZ2Periodic (A i i' d t))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -441,7 +441,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_diffusion_time_solution (K : ι → ℕ) (D : ℕ)
     {ν a b : ℝ} (hν : 0 < ν) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -576,7 +576,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_add (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f f' : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F F' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g g' u u' : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -616,7 +616,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_smul_identities (K : ι → ℕ) (D : ℕ) (c ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -1169,7 +1169,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_image_atom_equation (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (hvp : ∀ s, AVenhance.IsZ2Periodic (v s))
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))

@@ -58,7 +58,7 @@ variable {F : Measure ℝ≥0} [IsProbabilityMeasure F]
 
 theorem abs_integral_averaged_increment_sub_le (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x)
+    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x)
     (n : ℕ) (u : ℤ × ℤ) (hn : translationRadius u ≤ n + 2) :
     |(∫ ξ, ξ (incrementIndex 0 u) ∂averagedLaw h P n) - h (toPlane u)| ≤
       ((∫ ω, boundaryDeviation μ ω (4 * (n + 1)) ∂P) / (n + 1)) *
@@ -96,7 +96,7 @@ theorem abs_integral_averaged_increment_sub_le (hPF : IsIIDWeights P F)
 
 theorem tendsto_averaged_increment_mean (hPF : IsIIDWeights P F)
     (hmin : ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞)
-    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x)
+    {μ : PlaneNorm} (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x)
     (hBM : MIBoundaryMean P μ) (u : ℤ × ℤ) :
     Tendsto (fun n => ∫ ξ, ξ (incrementIndex 0 u) ∂averagedLaw h P n) atTop
       (𝓝 (h (toPlane u))) := by

@@ -166,8 +166,8 @@ theorem Matrix.IsAlmostHermitian.spectrum {x : Matrix n n ℂ} (hx : x.IsAlmostH
     _root_.spectrum ℂ (toLin' x) = {x_1 : ℂ | ∃ i : n, hx.eigenvalues i = x_1} := by
   nth_rw 1 [Matrix.IsAlmostHermitian.eq_smul_matrix hx]
   nth_rw 1 [(hx.matrix_isHermitian).spectral_theorem'']
-  rw [← _root_.map_smul, innerAut.spectrum_eq, ← diagonal_smul, Matrix.spectrum_toLin',
-    spectrum_diagonal]
+  rw [← _root_.map_smul, innerAut.spectrum_eq, ← diagonal_smul, Matrix.toLin'_apply',
+    Matrix.spectrum_mulVecLin, spectrum_diagonal]
   simp [Set.range, Pi.smul_apply, Function.comp_apply, Matrix.IsAlmostHermitian.eigenvalues]
 
 theorem spectra_fin_two {x : Matrix (Fin 2) (Fin 2) ℂ}

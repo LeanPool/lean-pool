@@ -60,8 +60,8 @@ slopes `K * d` and `-(K * d)`, respectively. This is the Lean wall
 certificate for the least-majorant condition of Corwin–Hammond Definition 5.3. -/
 def chStoppedWallSupports (K d : ℝ) (w : C(Set.Icc (0 : ℝ) 1, ℝ)) : Prop :=
   ∀ u : Set.Icc (0 : ℝ) 1,
-    w u ≤ w ⟨0, by norm_num⟩ + K * d * u.1 ∧
-    w u ≤ w ⟨1, by norm_num⟩ + K * d * (1 - u.1)
+    w u ≤ w ⟨0, by norm_num⟩ + K * d * u.val ∧
+    w u ≤ w ⟨1, by norm_num⟩ + K * d * (1 - u.val)
 
 /-- The two normalized support-line tests form a closed set of durations and
 walls by continuity of evaluation. This closes the Lean wall certificate
@@ -71,8 +71,8 @@ theorem ch_stoppedWallSupports_closed (K : ℝ) :
   -- An arbitrary intersection of closed pointwise inequalities is closed.
   have heq : {z : ℝ × C(Set.Icc (0 : ℝ) 1, ℝ) | chStoppedWallSupports K z.1 z.2} =
       ⋂ u : Set.Icc (0 : ℝ) 1,
-        ({z | z.2 u ≤ z.2 ⟨0, by norm_num⟩ + K * z.1 * u.1} ∩
-         {z | z.2 u ≤ z.2 ⟨1, by norm_num⟩ + K * z.1 * (1 - u.1)}) := by
+        ({z | z.2 u ≤ z.2 ⟨0, by norm_num⟩ + K * z.1 * u.val} ∩
+         {z | z.2 u ≤ z.2 ⟨1, by norm_num⟩ + K * z.1 * (1 - u.val)}) := by
     ext z
     simp [chStoppedWallSupports]
   rw [heq]
@@ -93,7 +93,7 @@ theorem ch_stoppedWallSupports_exterior_measurable {N k : ℕ}
         inferInstance] {X | left X ≤ l ∧ r ≤ right X}) (K : ℝ) :
     MeasurableSet[rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop]
       {X | chStoppedWallSupports K (right X - left X)
-        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1)
+        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val)
           ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩)} := by
   let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
   let : MeasurableSpace (Fin (N + 1) → C(Set.Icc A B, ℝ)) := m
@@ -196,11 +196,11 @@ theorem ch_stoppedBoundaryGood_exterior_measurable {N n : ℕ}
     MeasurableSet[rescaledMelonStoppingExterior (rescaledMelonTopBlock N (n + 1)) A B left right
       hstop]
       {X | chStoppedBoundaryGood n T M (left X) (right X)
-        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1)
+        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val)
           ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩)
-        (fun i => X (rescaledMelonTopRow hk.le i).1
+        (fun i => X (rescaledMelonTopRow hk.le i).val
           ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩)
-        (fun i => X (rescaledMelonTopRow hk.le i).1
+        (fun i => X (rescaledMelonTopRow hk.le i).val
           ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩)} := by
   let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N (n + 1)) A B left right hstop
   let : MeasurableSpace (Fin (N + 1) → C(Set.Icc A B, ℝ)) := m
@@ -244,8 +244,9 @@ theorem ch_support_contacts_normalized_tests {a b K : ℝ} (hab : a ≤ b)
   let p := (⟨((leftSupport hab f K : ℝ), (rightSupport hab f K : ℝ)),
     (leftSupport hab f K).property.1, hsep, (rightSupport hab f K).property.2⟩ :
       {p : ℝ × ℝ // a ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ b})
-  let v : Set.Icc a b := ⟨p.1.1 + (p.1.2 - p.1.1) * u.1, by
-    constructor <;> nlinarith [u.2.1, u.2.2, p.2.1, p.2.2.1, p.2.2.2]⟩
+  let v : Set.Icc a b := ⟨p.val.1 + (p.val.2 - p.val.1) * u.val, by
+    constructor <;> nlinarith [u.property.1, u.property.2, p.property.1, p.property.2.1,
+        p.property.2.2]⟩
   have hleft := hl v
   have hright := hr v
   have hzero : rescaledMelonAffineReadout f p ⟨0, by norm_num⟩ = f (leftSupport hab f K) := by
@@ -319,7 +320,7 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
     (X : Fin (N + 1) → C(Icc U V, ℝ))
     (horder : ∀ t, StrictMono (fun i : Fin (N + 1) => X i.rev t))
     (hupper : ∀ t : Icc (-(T + 2)) (T + 2),
-      X ⟨0, by omega⟩ ⟨t.1, hU.le.trans t.2.1, t.2.2.trans hV.le⟩ ≤ M)
+      X ⟨0, by omega⟩ ⟨t.val, hU.le.trans t.property.1, t.property.2.trans hV.le⟩ ≤ M)
     (ha : -M ≤ chSupportLowerPath hk hU.le hV.le X ⟨-(T + 2), le_rfl, by linarith⟩)
     (hb : -M ≤ chSupportLowerPath hk hU.le hV.le X ⟨T + 2, by linarith, le_rfl⟩)
     (hone : n = 0 →
@@ -337,9 +338,9 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
     let p : {p : ℝ × ℝ // U ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ V} :=
       ⟨(l, r), hg.1.le, hg.2.1.le, hg.2.2.le⟩
     chStoppedBoundaryGood n T M l r
-      (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) p)
-      (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) p ⟨0, by norm_num⟩)
-      (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) p ⟨1, by norm_num⟩)
+      (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) p)
+      (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) p ⟨0, by norm_num⟩)
+      (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) p ⟨1, by norm_num⟩)
         := by
   intro l r hg p
   let f := chSupportLowerPath hk hU.le hV.le X
@@ -349,7 +350,7 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
   -- Global row order bounds the lower wall by the top row on the outer window.
   have hwall : ∀ t : Icc a b, f t ≤ M := by
     intro t
-    have ht := horder ⟨t.1, hU.le.trans t.2.1, t.2.2.trans hV.le⟩
+    have ht := horder ⟨t.val, hU.le.trans t.property.1, t.property.2.trans hV.le⟩
     have hi : (⟨n + 1, hk⟩ : Fin (N + 1)) ≠ 0 := by
       intro h
       have := congrArg Fin.val h
@@ -364,7 +365,7 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
   have hl : l = (leftSupport hab f (4 * M) : ℝ) := hcuts.1
   have hr : r = (rightSupport hab f (4 * M) : ℝ) := hcuts.2.1
   have hsup : chStoppedWallSupports (4 * M) (r - l)
-      (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) p) := by
+      (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) p) := by
     have hs := ch_support_contacts_normalized_tests (K := 4 * M) hab f (by positivity)
       (by rw [← hl, ← hr]; exact hg.2.1.le)
     simp only [← hl, ← hr] at hs
@@ -380,17 +381,17 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
     by rw [hr]; exact hins.2.1.1, by rw [hr]; exact hins.2.1.2,
     hsup, hord.1 ⟨0, by norm_num⟩, hord.1 ⟨1, by norm_num⟩,
     hord.2 hk 0 ⟨0, by norm_num⟩, hord.2 hk 0 ⟨1, by norm_num⟩, ?_, ?_, ?_⟩
-  · have hL : -M ≤ rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) p ⟨0, by norm_num⟩
+  · have hL : -M ≤ rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) p ⟨0, by norm_num⟩
     := by
       simpa [rescaledMelonAffineReadout, p, f, chSupportLowerPath, hl] using hbottom.1
-    have hR : -M ≤ rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) p ⟨1, by norm_num⟩
+    have hR : -M ≤ rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) p ⟨1, by norm_num⟩
       := by
       simpa [rescaledMelonAffineReadout, p, f, chSupportLowerPath, hr] using hbottom.2
     exact le_min (hL.trans (hord.2 hk 0 ⟨0, by norm_num⟩).le)
       (hR.trans (hord.2 hk 0 ⟨1, by norm_num⟩).le)
   · apply ch_stopped_endpoint_middle n (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow
-    hk.le i).1) p ⟨0, by norm_num⟩) (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow
-    hk.le i).1) p ⟨1, by norm_num⟩) (hord.1 ⟨0, by norm_num⟩)
+    hk.le i).val) p ⟨0, by norm_num⟩) (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow
+    hk.le i).val) p ⟨1, by norm_num⟩) (hord.1 ⟨0, by norm_num⟩)
     intro hn
     subst n
     simpa [rescaledMelonAffineReadout, rescaledMelonTopRow, p] using hone rfl
@@ -422,7 +423,7 @@ theorem ch_rescaledMelon_event29_stoppedBoundaryGood
         (rescaledMelonNormalizedWindow U V)
     ∀ᵐ X ∂P,
       let f := chSupportLowerPath hk hU'.le hV'.le X
-      let K : Set (Icc U V) := {t | t.1 ∈ Icc (-(T + 2)) (T + 2)}
+      let K : Set (Icc U V) := {t | t.val ∈ Icc (-(T + 2)) (T + 2)}
       (sSup (X ⟨0, by omega⟩ '' K) ≤ M ∧
         -M ≤ f ⟨-(T + 2), le_rfl, by linarith⟩ ∧
         -M ≤ f ⟨T + 2, by linarith, le_rfl⟩) →
@@ -432,9 +433,11 @@ theorem ch_rescaledMelon_event29_stoppedBoundaryGood
       let p : {p : ℝ × ℝ // U ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ V} :=
         ⟨(l, r), hg.1.le, hg.2.1.le, hg.2.2.le⟩
       chStoppedBoundaryGood n T M l r
-        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).1) p)
-        (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) p ⟨0, by norm_num⟩)
-        (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).1) p ⟨1, by norm_num⟩)
+        (rescaledMelonAffineReadout (X (rescaledMelonLowerRow hk).val) p)
+        (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) p ⟨0,
+            by norm_num⟩)
+        (fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk.le i).val) p ⟨1,
+            by norm_num⟩)
           := by
   intro hU' hV' P
   -- Combine simultaneous row order with the actual rank-one inequality.
@@ -459,12 +462,12 @@ theorem ch_rescaledMelon_event29_stoppedBoundaryGood
   intro f K hgood l r hg p
   -- The continuous top-row range bounds the supremum appearing in (29).
   have hupper : ∀ t : Icc (-(T + 2)) (T + 2),
-      X ⟨0, by omega⟩ ⟨t.1, hU'.le.trans t.2.1, t.2.2.trans hV'.le⟩ ≤ M := by
+      X ⟨0, by omega⟩ ⟨t.val, hU'.le.trans t.property.1, t.property.2.trans hV'.le⟩ ≤ M := by
     intro t
     apply (le_csSup ?_ ?_).trans hgood.1
     · exact ((isCompact_range (X ⟨0, by omega⟩).continuous).bddAbove).mono
         (by rintro _ ⟨s, _, rfl⟩; exact ⟨s, rfl⟩)
-    · exact ⟨⟨t.1, hU'.le.trans t.2.1, t.2.2.trans hV'.le⟩, t.2, rfl⟩
+    · exact ⟨⟨t.val, hU'.le.trans t.property.1, t.property.2.trans hV'.le⟩, t.property, rfl⟩
   exact ch_guarded_stoppedBoundaryGood hT hM hk hU' hV' X hX hupper hgood.2.1 hgood.2.2 hne
 
 end PathLaws.DL

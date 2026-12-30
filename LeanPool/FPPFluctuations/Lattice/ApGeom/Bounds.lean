@@ -60,9 +60,9 @@ theorem abs_lt_norm_e2_of_bounds (μ : PtNorm 1) (t₀ d₀ D₀ b₀ δ r : ℝ
     (hG : ∀ v : ℝ, |v| ≤ r →
       d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
         slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
-    |b₀| < μ.1 (pt2 0 1) := by
+    |b₀| < μ.val (pt2 0 1) := by
   have hside (v : ℝ) (hv : |v| = r) :
-      b₀ * v < μ.1 (pt2 0 1) * r := by
+      b₀ * v < μ.val (pt2 0 1) * r := by
     have hg := (hG v hv.le).1
     have hl := (le_abs_self _).trans (abs_slopeCost_sub_le μ (t₀ + v) t₀)
     rw [add_sub_cancel_left, hv] at hl
@@ -139,11 +139,11 @@ theorem exists_abs_subgradient_le_norm_e2_sub_of_bounds (μ : PtNorm 1) (t₀ d�
         slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
     ∃ κ r₁ : ℝ, 0 < κ ∧ 0 < r₁ ∧ ∀ t : ℝ, |t - t₀| ≤ r₁ → ∀ p : ℝ,
       (∀ s : ℝ, slopeCost μ t + p * (s - t) ≤ slopeCost μ s) →
-        |p| ≤ μ.1 (pt2 0 1) - κ := by
+        |p| ≤ μ.val (pt2 0 1) - κ := by
   have hstrict := abs_lt_norm_e2_of_bounds μ t₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨C, R, hC, hR, hsub⟩ :=
     exists_abs_subgradient_sub_le_of_bounds μ t₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
-  let κ := (μ.1 (pt2 0 1) - |b₀|) / 2
+  let κ := (μ.val (pt2 0 1) - |b₀|) / 2
   have hκ : 0 < κ := half_pos (sub_pos.mpr hstrict)
   have hpδ : 0 < δ := by linarith only [hδ]
   let ρ := (κ / C) ^ (1 / δ)

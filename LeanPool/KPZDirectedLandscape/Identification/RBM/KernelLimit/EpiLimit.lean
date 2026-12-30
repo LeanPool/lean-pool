@@ -81,7 +81,7 @@ private theorem nqrEpiHitIntegrand_eq_klFirst (h : FiniteWedge) (hh : ∀ y : h.
     ext y
     constructor
     · rintro ⟨_, s, hs, hy⟩
-      refine ⟨klSite h s, List.mem_map_of_mem (mem_klSiteList.mpr s.2), ?_, ?_⟩
+      refine ⟨klSite h s, List.mem_map_of_mem (mem_klSiteList.mpr s.property), ?_, ?_⟩
       · simp only [klSite, hs, neg_neg]
       · simpa only [klSite, klWedgeHeight_coe] using hy
     · rintro ⟨q, hq, hqy, hy⟩

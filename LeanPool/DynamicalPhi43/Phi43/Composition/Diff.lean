@@ -70,7 +70,7 @@ private theorem aux_slice {S d X δ Dc w δH : ℝ} (hS : 0 ≤ S) (hd : 0 ≤ d
 
 /-- **The two-model restart composition.** -/
 theorem restart_fixedPoint_diff (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
     ∀ L' B : ℝ, 1 ≤ L' → 1 ≤ B → ∀ {δ : ℝ}, 0 ≤ δ → ∀ {T s : ℝ} {ψ ψ' : ℝ → C(Torus3, ℝ)}
       {noise noise' : CanonicalNoise} {Cg Cg' : ℝ} {q q' : ℕ}
       {hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,

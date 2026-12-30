@@ -61,6 +61,17 @@ def word (j : Fin m.faces) := (P.tgt.positions j).map N.pair
 def graph (P : Polygon m) : GraphIndex m.src (Fin m.vertices) (Fin m.edges) :=
   ⟨m.vert, P.src.edge⟩
 
+theorem name_direction_not (e : Fin m.edges) (b : Bool) :
+    N.dir.symm (N.name e, (m.X.direction (m.X.label (e, !b))).2) =
+      N.dir.symm ((N.dir (N.dir.symm (N.name e, (m.X.direction (m.X.label (e, b))).2))).1,
+        !(N.dir (N.dir.symm (N.name e, (m.X.direction (m.X.label (e, b))).2))).2) := by
+  simp only [m.disks.consistent, CyclicTowers.Counting.Diagram.opp, Equiv.apply_symm_apply]
+
+theorem name_direction_end (p : Fin m.positions) (t : ℕ) (h : t < m.X.k (m.X.owner p)) :
+    N.dir.symm (N.name (m.disks.endAt p t).1,
+      (m.X.direction (m.X.label (m.disks.endAt p t))).2) = N.dir.symm (N.pair p) := by
+  rw [N.lift p t h, m.disks.labels p t h]; rfl
+
 /-- Construct the word map with the renamed occurrence and edge labels. -/
 def table : WordMap m.src (Fin m.vertices) (Fin m.edges) (Fin N.d) (Fin N.l)
     (Fin m.faces) (Fin m.positions) where
@@ -73,11 +84,10 @@ def table : WordMap m.src (Fin m.vertices) (Fin m.edges) (Fin N.d) (Fin N.l)
   ends := m.disks.endAt
   word := P.tgt.positions
   cycle := P.cycle
-  consistent e b := by
-    simp only [m.disks.consistent, CyclicTowers.Counting.Diagram.opp, Equiv.apply_symm_apply]
-  reads p t h := by rw [N.lift p t h, m.disks.labels p t h]; rfl
+  consistent := N.name_direction_not
+  reads := N.name_direction_end
   path j k s := m.faceAt (P.face ⟨j, k⟩) (Rose.square s 0)
-  closed j k := P.sides _ 1 0 (.inr (.inl rfl))
+  closed _ _ := P.sides _ 1 0 (.inr (.inl rfl))
   follows := P.bottom
 
 theorem oldEnd (a : m.End) : N.forget (N.name a.1) = m.X.letter (m.X.label a) := by
@@ -106,8 +116,8 @@ theorem interval (j : Fin m.faces) (p : Fin m.positions) (u v : List (Fin m.posi
 theorem portion (j : Fin m.faces) (s : I) :
     ∃ p u v, ∃ t : I, P.tgt.positions j = u ++ p :: v ∧
       (s : ℝ) * ((P.tgt.positions j).length : ℝ) = (v.length : ℝ) + (t : ℝ) :=
-  divide _ (P.nonempty_word j) _ (mul_nonneg s.2.1 (Nat.cast_nonneg _))
-    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
+  divide _ (P.nonempty_word j) _ (mul_nonneg s.property.1 (Nat.cast_nonneg _))
+    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.property.2)
 
 end Relabel
 end WhiteheadDirect.Model.Polygon

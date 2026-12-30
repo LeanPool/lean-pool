@@ -38,14 +38,14 @@ theorem cone_exists_reach_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
         IsStripWalk 0 n q → r ≤ q.length → w ≠ 0 →
         ‖point (q.getVert r) - point z‖ ≤ 1 →
         (∀ k, k ≤ r → ‖point (q.getVert k) - point z‖ ≤ A * S →
-          μ.1 (point (q.getVert r) - point (q.getVert k)) -
-            fderiv ℝ (fun v => μ.1 v) w (point (q.getVert r) - point (q.getVert k)) ≤ δ * S) →
+          μ.val (point (q.getVert r) - point (q.getVert k)) -
+            fderiv ℝ (fun v => μ.val v) w (point (q.getVert r) - point (q.getVert k)) ≤ δ * S) →
         ∃ k ≤ r, (A - 1) * S ≤ ‖point (q.getVert k) - point z‖ ∧
           (∀ j, k ≤ j → j ≤ r → ‖point (q.getVert j) - point z‖ ≤ (A + 1) * S) ∧
           ∀ x : Vertex 1, InStrip 0 n x → ‖point x - point z‖ ≤ R * S →
             (stripTime 0 n ω (q.getVert k) x).toReal ≤
               (stripTime 0 n ω (q.getVert k) (q.getVert r)).toReal +
-                fderiv ℝ (fun v => μ.1 v) w (point x - point z) +
+                fderiv ℝ (fun v => μ.val v) w (point x - point z) +
                 (Cr * A ^ (-(1 : ℝ) / 4) + θ) * S := by
   obtain ⟨_, L, _, hL, hμ⟩ := PtNorm.exists_bounds μ
   obtain ⟨C, hC, hTaylor⟩ := cone_exists_taylor_bound μ hC1
@@ -82,8 +82,8 @@ theorem cone_exists_reach_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
   let c := q.getVert r
   let v := point c - point b
   let h := point x - point c
-  let D := fderiv ℝ (fun v => μ.1 v) w
-  let F := fderiv ℝ (fun v => μ.1 v) v
+  let D := fderiv ℝ (fun v => μ.val v) w
+  let F := fderiv ℝ (fun v => μ.val v) v
   have hv : A * S / 4 ≤ ‖v‖ := by
     have hh := norm_sub_le_norm_sub_add_norm_sub (point b) (point c) (point z)
     rw [norm_sub_rev (point b) (point c)] at hh
@@ -109,7 +109,7 @@ theorem cone_exists_reach_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
     have hmult := mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ 8 * R₁ * A⁻¹)
     have he : 8 * R₁ * A⁻¹ * (A * S / 4) = 2 * (R₁ * S) := by field_simp; norm_num
     linarith only [hmult, he, hh]
-  have hTaylor' : μ.1 (v + h) - μ.1 v - F h ≤ Cr * A ^ (-(1 : ℝ) / 4) * S := by
+  have hTaylor' : μ.val (v + h) - μ.val v - F h ≤ Cr * A ^ (-(1 : ℝ) / 4) * S := by
     have hb := Real.rpow_le_rpow (by positivity : 0 ≤ 2 * ‖h‖ / ‖v‖) hratio
       (by norm_num : (0 : ℝ) ≤ 1 / 4)
     refine (hTaylor hv₀).trans ((mul_le_mul (mul_le_mul_of_nonneg_left hb hC.le) hh

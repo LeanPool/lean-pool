@@ -43,7 +43,7 @@ theorem spoke_at_hub {γ : Set S → I → S} (hγ : EdgePar (radialUnion hrad) 
   (hr : r ∈ Γ.R)
     {c : S} (hc : c ∈ r) (hcV : c ∈ Γ'.V) (_hp : p ∈ (radialUnion hrad).R) (hpr : p ⊆ r)
       (hs : s ∈ Γ'.E)
-    (hsp : s ⊆ closure p) : ∃ k : halfEdges (radialUnion hrad) γ c, k.1.1 = s := by
+    (hsp : s ⊆ closure p) : ∃ k : halfEdges (radialUnion hrad) γ c, k.val.1 = s := by
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   obtain ⟨v, hv, r', hr', w, hwr, hwV, hcap, hsub⟩ := spoke_ends hrad hS hs
   obtain ⟨y, hy⟩ := hs.1
@@ -85,7 +85,7 @@ theorem corner_mem {γ : Set S → I → S} {r : Set S} (hr : r ∈ Γ.R) {c : S
     {ρ P Q : halfEdges (radialUnion hrad) γ c → Set S} {W : Set S}
     {τ : halfEdges (radialUnion hrad) γ c → I}
     (hsec : IsSectors (radialUnion hrad) γ c next ρ P W Q τ)
-    {k k' : halfEdges (radialUnion hrad) γ c} (h : k'.1.1 ⊆ closure (ρ k)) : k' = k ∨ k' = next k
+    {k k' : halfEdges (radialUnion hrad) γ c} (h : k'.val.1 ⊆ closure (ρ k)) : k' = k ∨ k' = next k
       := by
   have hcor := IsSectors.corners hsec
   obtain ⟨l, rfl⟩ := next_surjective hcor k'
@@ -113,23 +113,23 @@ theorem corner_data (hE : Γ.E.Nonempty)
     (hsec : IsSectors (radialUnion hrad) γ c next ρ P W Q τ)
     (hρr : ∀ k, ρ k ⊆ r) (k : halfEdges (radialUnion hrad) γ c) :
     ∃ e ∈ Γ.E, ∃ a b, a ≠ b ∧ a ∈ Γ.V ∧ b ∈ Γ.V ∧ closure e ∩ Γ.V = {a, b} ∧ e ⊆ closure (ρ k) ∧
-      closure k.1.1 ∩ Γ'.V = {a, c} ∧ closure (next k).1.1 ∩ Γ'.V = {b, c} ∧
-      frontier (ρ k) = closure k.1.1 ∪ closure (next k).1.1 ∪ closure e := by
+      closure k.val.1 ∩ Γ'.V = {a, c} ∧ closure (next k).val.1 ∩ Γ'.V = {b, c} ∧
+      frontier (ρ k) = closure k.val.1 ∪ closure (next k).val.1 ∪ closure e := by
   classical
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   have hcor := IsSectors.corners hsec
   have hp : ρ k ∈ (radialUnion hrad).R := IsCorners.region hcor k
-  have hspoke : ∀ i : halfEdges (radialUnion hrad) γ c, i.1.1 ∈ Γ'.E := fun i =>
+  have hspoke : ∀ i : halfEdges (radialUnion hrad) γ c, i.val.1 ∈ Γ'.E := fun i =>
     hub_half_spoke hrad hr hc i hγ
-  have hhalf : ∀ i : halfEdges (radialUnion hrad) γ c, c ∈ closure i.1.1 := fun i => by
-    have := end_mem_closure hγ i.2.1 i.1.2
-    rwa [i.2.2] at this
+  have hhalf : ∀ i : halfEdges (radialUnion hrad) γ c, c ∈ closure i.val.1 := fun i => by
+    have := end_mem_closure hγ i.property.1 i.val.2
+    rwa [i.property.2] at this
   have hsurj := next_surjective hcor
-  have hkcl : k.1.1 ⊆ closure (ρ k) := by
+  have hkcl : k.val.1 ⊆ closure (ρ k) := by
     obtain ⟨l, hl⟩ := hsurj k
     have := IsCorners.right hcor l
     rwa [hl] at this
-  have hnkcl : (next k).1.1 ⊆ closure (ρ k) := IsCorners.left hcor k
+  have hnkcl : (next k).val.1 ⊆ closure (ρ k) := IsCorners.left hcor k
   obtain ⟨a, ha, hcapa⟩ := spoke_end hrad hS hr hc hcV (hspoke k) (hhalf k)
   obtain ⟨b, hb, hcapb⟩ := spoke_end hrad hS hr hc hcV (hspoke (next k)) (hhalf (next k))
   obtain ⟨e, he, hep, hu, hv⟩ := face_edge hrad hS hmax hE hp
@@ -137,9 +137,10 @@ theorem corner_data (hE : Γ.E.Nonempty)
   have heH : e ∈ (radialUnion hrad).E := by
     rw [radialUnion_E]
     exact Or.inl he
-  have hsec' : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.1 next ρ P W Q τ :=
+  have hsec' : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.val next ρ P W Q τ :=
     fun x => exists_sectors hS _ hγ
-      (by rw [radialUnion_V]; exact radial_V hrad x.2) (two_half_edges hrad hS hmax hE hγ x.2)
+      (by rw [radialUnion_V]; exact radial_V hrad x.property)
+          (two_half_edges hrad hS hmax hE hγ x.property)
   -- Each end of `e` is an end of a side of the corner.
   have hend : ∀ z, z ∈ closure e ∩ Γ.V → z = a ∨ z = b := by
     rintro z ⟨hze, hzV⟩
@@ -150,16 +151,16 @@ theorem corner_data (hE : Γ.E.Nonempty)
     obtain ⟨_, _, _, _, _, _, hs⟩ := hsec' ⟨z, hzV⟩
     obtain ⟨φ, hφ, hφp, -⟩ := exists_adj hrad hS hmax hE hγ hzV hs ⟨(e, bb), heH, hbb⟩ he hp hep
     obtain ⟨k', hk'⟩ := spoke_at_hub hrad hS hγ hr hc hcV hp (hρr k) hφ hφp
-    have hzφ : z ∈ closure φ.1.1 := by
-      have := end_mem_closure hγ φ.2.1 φ.1.2
-      rwa [φ.2.2] at this
+    have hzφ : z ∈ closure φ.val.1 := by
+      have := end_mem_closure hγ φ.property.1 φ.val.2
+      rwa [φ.property.2] at this
     have hzc : z ≠ c := fun h => region_subset hr hc (Γ.V_subset_U (h ▸ hzV))
     rw [← hk'] at hzφ
     rcases corner_mem hrad hS hr hc hcV hsec (hk' ▸ hφp) with rfl | rfl
-    · have : z ∈ closure k'.1.1 ∩ Γ'.V := ⟨hzφ, radial_V hrad hzV⟩
+    · have : z ∈ closure k'.val.1 ∩ Γ'.V := ⟨hzφ, radial_V hrad hzV⟩
       rw [hcapa] at this
       exact Or.inl (this.resolve_right hzc)
-    · have : z ∈ closure (next k).1.1 ∩ Γ'.V := ⟨hzφ, radial_V hrad hzV⟩
+    · have : z ∈ closure (next k).val.1 ∩ Γ'.V := ⟨hzφ, radial_V hrad hzV⟩
       rw [hcapb] at this
       exact Or.inr (this.resolve_right hzc)
   have hxm : x ∈ closure e ∩ Γ.V := by rw [hcap]; simp
@@ -177,7 +178,7 @@ theorem corner_data (hE : Γ.E.Nonempty)
     · exact pair_comm _ _
     · exact (hxy rfl).elim
   refine ⟨e, he, a, b, hab, ha, hb, hcape, hep, hcapa, hcapb, ?_⟩
-  have hclosed : IsClosed (closure k.1.1 ∪ closure (next k).1.1 ∪ closure e) :=
+  have hclosed : IsClosed (closure k.val.1 ∪ closure (next k).val.1 ∪ closure e) :=
     (isClosed_closure.union isClosed_closure).union isClosed_closure
   rw [(region_isOpen hp).frontier_eq]
   apply subset_antisymm
@@ -215,8 +216,8 @@ theorem corner_data (hE : Γ.E.Nonempty)
         · exact Or.inl (Or.inr (hk' ▸ hzg'))
   · have hdis : ∀ {g : Set S}, g ∈ (radialUnion hrad).E → closure g ⊆ (radialUnion hrad).U :=
       fun hg => (radialUnion hrad).closure_subset_U hg
-    have hk₁ : k.1.1 ∈ (radialUnion hrad).E := k.2.1
-    have hk₂ : (next k).1.1 ∈ (radialUnion hrad).E := (next k).2.1
+    have hk₁ : k.val.1 ∈ (radialUnion hrad).E := k.property.1
+    have hk₂ : (next k).val.1 ∈ (radialUnion hrad).E := (next k).property.1
     rintro z ((h | h) | h)
     · exact ⟨closure_minimal hkcl isClosed_closure h, fun hz => region_subset hp hz (hdis hk₁ h)⟩
     · exact ⟨closure_minimal hnkcl isClosed_closure h, fun hz => region_subset hp hz (hdis hk₂ h)⟩
@@ -241,28 +242,28 @@ theorem isClosedDisc_closure_corner (hsph : IsSphere S) (hE : Γ.E.Nonempty)
   have hp : ρ k ∈ (radialUnion hrad).R := IsCorners.region hcor k
   obtain ⟨e, he, a, b, hab, ha, hb, hcape, hep, hcapa, hcapb, hfr⟩ :=
     corner_data hrad hS hmax hE hloop hγ hr hc hcV hsec hρr k
-  have hspoke : ∀ i : halfEdges (radialUnion hrad) γ c, i.1.1 ∈ Γ'.E := fun i =>
+  have hspoke : ∀ i : halfEdges (radialUnion hrad) γ c, i.val.1 ∈ Γ'.E := fun i =>
     hub_half_spoke hrad hr hc i hγ
   have hca : c ≠ a := fun h => region_subset hr hc (Γ.V_subset_U (h ▸ ha))
   have hcb : c ≠ b := fun h => region_subset hr hc (Γ.V_subset_U (h ▸ hb))
-  have hL₁ : IsLineWithEnds (closure k.1.1) c a :=
+  have hL₁ : IsLineWithEnds (closure k.val.1) c a :=
     isLine_closure (hspoke k) hca (by rw [hcapa, pair_comm])
-  have hL₂ : IsLineWithEnds (closure (next k).1.1) c b :=
+  have hL₂ : IsLineWithEnds (closure (next k).val.1) c b :=
     isLine_closure (hspoke (next k)) hcb (by rw [hcapb, pair_comm])
   have hL₃ : IsLineWithEnds (closure e) a b := isLine_closure he hab hcape
-  have hne : k.1.1 ≠ (next k).1.1 := by
+  have hne : k.val.1 ≠ (next k).val.1 := by
     intro h
     rw [← h, hcapa] at hcapb
     have : a ∈ ({b, c} : Set S) := hcapb ▸ mem_insert a {c}
     rcases this with h₁ | h₁
     · exact hab h₁
     · exact hca h₁.symm
-  have h₁₂ : closure k.1.1 ∩ closure (next k).1.1 = {c} := by
+  have h₁₂ : closure k.val.1 ∩ closure (next k).val.1 = {c} := by
     apply subset_antisymm
     · rintro z ⟨hz₁, hz₂⟩
       have hzV := closure_inter_subset_V (hspoke k) (hspoke (next k)) hne ⟨hz₁, hz₂⟩
-      have m₁ : z ∈ closure k.1.1 ∩ Γ'.V := ⟨hz₁, hzV⟩
-      have m₂ : z ∈ closure (next k).1.1 ∩ Γ'.V := ⟨hz₂, hzV⟩
+      have m₁ : z ∈ closure k.val.1 ∩ Γ'.V := ⟨hz₁, hzV⟩
+      have m₂ : z ∈ closure (next k).val.1 ∩ Γ'.V := ⟨hz₂, hzV⟩
       rw [hcapa] at m₁
       rw [hcapb] at m₂
       rcases m₁ with rfl | h
@@ -271,16 +272,16 @@ theorem isClosedDisc_closure_corner (hsph : IsSphere S) (hE : Γ.E.Nonempty)
         · exact h
       · exact h
     · rintro z rfl
-      have h₁ : z ∈ closure k.1.1 ∩ Γ'.V := by rw [hcapa]; simp
-      have h₂ : z ∈ closure (next k).1.1 ∩ Γ'.V := by rw [hcapb]; simp
+      have h₁ : z ∈ closure k.val.1 ∩ Γ'.V := by rw [hcapa]; simp
+      have h₂ : z ∈ closure (next k).val.1 ∩ Γ'.V := by rw [hcapb]; simp
       exact ⟨h₁.1, h₂.1⟩
-  have hL₄ : IsLineWithEnds (closure k.1.1 ∪ closure (next k).1.1) a b :=
+  have hL₄ : IsLineWithEnds (closure k.val.1 ∪ closure (next k).val.1) a b :=
     IsLineWithEnds.union hL₁ hL₂ h₁₂
-  have hsp₃ : ∀ i : halfEdges (radialUnion hrad) γ c, closure i.1.1 ∩ closure e ⊆ Γ.V := by
+  have hsp₃ : ∀ i : halfEdges (radialUnion hrad) γ c, closure i.val.1 ∩ closure e ⊆ Γ.V := by
     rintro i z ⟨hz₁, hz₂⟩
     have h₁ : Γ.U ∩ Γ'.U = Γ.V := radial_inter hrad
     exact h₁ ▸ (⟨Γ.closure_subset_U he hz₂, Γ'.closure_subset_U (hspoke i) hz₁⟩ : z ∈ Γ.U ∩ Γ'.U)
-  have hcap₃ : (closure k.1.1 ∪ closure (next k).1.1) ∩ closure e ⊆ {a, b} := by
+  have hcap₃ : (closure k.val.1 ∪ closure (next k).val.1) ∩ closure e ⊆ {a, b} := by
     rintro z ⟨hz | hz, hze⟩
     · have hzV := hsp₃ k ⟨hz, hze⟩
       exact (hcape ▸ (⟨hze, hzV⟩ : z ∈ closure e ∩ Γ.V))
@@ -361,10 +362,11 @@ theorem hub_two_halves (hE : Γ.E.Nonempty)
   have heH : e ∈ (radialUnion hrad).E := by
     rw [radialUnion_E]
     exact Or.inl he
-  have hsec' : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.1 next ρ P W Q τ :=
+  have hsec' : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.val next ρ P W Q τ :=
     fun x => exists_sectors hS _ hγ
-      (by rw [radialUnion_V]; exact radial_V hrad x.2) (two_half_edges hrad hS hmax hE hγ x.2)
-  have hend : ∀ z, z ∈ closure e ∩ Γ.V → ∃ k : halfEdges (radialUnion hrad) γ c, z ∈ closure k.1.1
+      (by rw [radialUnion_V]; exact radial_V hrad x.property)
+          (two_half_edges hrad hS hmax hE hγ x.property)
+  have hend : ∀ z, z ∈ closure e ∩ Γ.V → ∃ k : halfEdges (radialUnion hrad) γ c, z ∈ closure k.val.1
     := by
     rintro z ⟨hze, hzV⟩
     have hzH : z ∈ (radialUnion hrad).V := by
@@ -374,9 +376,9 @@ theorem hub_two_halves (hE : Γ.E.Nonempty)
     obtain ⟨_, _, _, _, _, _, hs⟩ := hsec' ⟨z, hzV⟩
     obtain ⟨φ, hφ, hφp, -⟩ := exists_adj hrad hS hmax hE hγ hzV hs ⟨(e, bb), heH, hbb⟩ he hp hep
     obtain ⟨k', hk'⟩ := spoke_at_hub hrad hS hγ hr hc hcV hp hpr hφ hφp
-    have hzφ : z ∈ closure φ.1.1 := by
-      have := end_mem_closure hγ φ.2.1 φ.1.2
-      rwa [φ.2.2] at this
+    have hzφ : z ∈ closure φ.val.1 := by
+      have := end_mem_closure hγ φ.property.1 φ.val.2
+      rwa [φ.property.2] at this
     exact ⟨k', hk' ▸ hzφ⟩
   have hxm : x ∈ closure e ∩ Γ.V := by rw [hcap]; simp
   have hym : y ∈ closure e ∩ Γ.V := by rw [hcap]; simp
@@ -384,14 +386,14 @@ theorem hub_two_halves (hE : Γ.E.Nonempty)
   obtain ⟨k₂, hk₂⟩ := hend y hym
   have hne : k₁ ≠ k₂ := by
     rintro rfl
-    have hcs : c ∈ closure k₁.1.1 := by
-      have := end_mem_closure hγ k₁.2.1 k₁.1.2
-      rwa [k₁.2.2] at this
+    have hcs : c ∈ closure k₁.val.1 := by
+      have := end_mem_closure hγ k₁.property.1 k₁.val.2
+      rwa [k₁.property.2] at this
     obtain ⟨a, ha, hcapa⟩ := spoke_end hrad hS hr hc hcV (hub_half_spoke hrad hr hc k₁ hγ) hcs
     have hxc : x ≠ c := fun h => region_subset hr hc (Γ.V_subset_U (h ▸ hxm.2))
     have hyc : y ≠ c := fun h => region_subset hr hc (Γ.V_subset_U (h ▸ hym.2))
-    have h₁ : x ∈ closure k₁.1.1 ∩ Γ'.V := ⟨hk₁, radial_V hrad hxm.2⟩
-    have h₂ : y ∈ closure k₁.1.1 ∩ Γ'.V := ⟨hk₂, radial_V hrad hym.2⟩
+    have h₁ : x ∈ closure k₁.val.1 ∩ Γ'.V := ⟨hk₁, radial_V hrad hxm.2⟩
+    have h₂ : y ∈ closure k₁.val.1 ∩ Γ'.V := ⟨hk₂, radial_V hrad hym.2⟩
     rw [hcapa] at h₁ h₂
     exact hxy ((h₁.resolve_right hxc).trans (h₂.resolve_right hyc).symm)
   have hfin : Finite (halfEdges (radialUnion hrad) γ c) := (finite_halfEdges _ _ _).to_subtype

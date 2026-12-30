@@ -41,7 +41,7 @@ theorem exists_fixed_universal_code :
     (Nat.Partrec'.part_iff₁.mpr fixedUniversalEval_partrec)
   refine ⟨c, fun n => ?_⟩
   have h := hc (n ::ᵥ List.Vector.nil)
-  have hv : (n ::ᵥ List.Vector.nil).1 = [n] := by rfl
+  have hv : (n ::ᵥ List.Vector.nil).val = [n] := by rfl
   rw [hv] at h
   simpa using congrArg Part.Dom h
 

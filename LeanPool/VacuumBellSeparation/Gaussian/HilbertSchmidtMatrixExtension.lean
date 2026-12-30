@@ -133,7 +133,7 @@ theorem coordinate_operator_finite_form (T : ℓ²(ι, ℂ) →L[ℂ] ℓ²(ι, 
       simp only [map_add, inner_add_right, h₁, h₂]
       simp [Finsupp.sum_add_index, mul_add]
     | single j b =>
-      simp [Finsupp.linearCombination_single, map_smul,
+      simp [Finsupp.linearCombination_single, map_smul, inner_smul_left, inner_smul_right,
         hT, mul_comm, mul_left_comm]
 
 theorem operator_nonneg_of_positive_coordinate_matrix

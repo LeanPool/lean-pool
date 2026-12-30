@@ -61,7 +61,7 @@ theorem CurveTracesWalk.range_subset {Γ : Drawing X} {u v : X}
     | cons _ φ₁ φ₂ _ _ hφ₂ hconcat =>
       obtain ⟨t₀, -, -, -, -, -, h1, h2⟩ := hconcat
       rintro _ ⟨x, rfl⟩
-      rcases le_total x.1 t₀.1 with hx | hx
+      rcases le_total x.val t₀.val with hx | hx
       · exact Γ.closure_subset_U hlink.1 (h1 x hx)
       · exact ih φ₂ hφ₂ (h2 x hx)
 

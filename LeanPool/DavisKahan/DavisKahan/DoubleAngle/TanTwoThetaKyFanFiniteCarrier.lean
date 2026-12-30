@@ -117,6 +117,17 @@ private theorem sub_starProjection_mem_orthogonal'
   intro w hw
   rw [← inner_conj_symm, U.starProjection_inner_eq_zero x w hw, map_zero]
 
+omit [CompleteSpace E] in
+private theorem apply_eq_apply_starProjection_of_zero_on_orthogonal
+    {M : Submodule 𝕜 E} [M.HasOrthogonalProjection] {T : E →L[𝕜] E}
+    (hzero : ∀ x ∈ Mᗮ, T x = 0) (x : E) :
+    T x = T (M.starProjection x) := by
+  have hadd : T x = T (M.starProjection x) + T (x - M.starProjection x) := by
+    rw [← map_add]
+    congr 1
+    abel
+  rw [hadd, hzero _ (sub_starProjection_mem_orthogonal' x), add_zero]
+
 /-- Composition with contractions does not increase approximation singular
 values. -/
 private theorem approximationSingularValue_comp_contractions_le
@@ -160,10 +171,10 @@ private theorem compression_isSymmetric
       = ⟪B (x : E), M.starProjection (y : E)⟫_𝕜 :=
         M.inner_starProjection_left_eq_right _ _
     _ = ⟪B (x : E), (y : E)⟫_𝕜 := by
-        rw [Submodule.starProjection_eq_self_iff.mpr y.2]
+        rw [Submodule.starProjection_eq_self_iff.mpr y.property]
     _ = ⟪(x : E), B (y : E)⟫_𝕜 := hB.isSymmetric (x : E) (y : E)
     _ = ⟪M.starProjection (x : E), B (y : E)⟫_𝕜 := by
-        rw [Submodule.starProjection_eq_self_iff.mpr x.2]
+        rw [Submodule.starProjection_eq_self_iff.mpr x.property]
     _ = ⟪(x : E), M.starProjection (B (y : E))⟫_𝕜 :=
         M.inner_starProjection_left_eq_right _ _
 
@@ -186,7 +197,7 @@ private theorem tangent_singularValues_reindex
       true_and]
     constructor
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨hx, x.2⟩
+      exact ⟨hx, x.isLt⟩
     · rintro ⟨hnS, hlt⟩
       exact ⟨⟨n, hlt⟩, hnS, rfl⟩
   have hS'card : S'.card ≤ S.card := by
@@ -253,15 +264,8 @@ theorem sum_absDoubleAngleTangent_le_of_finiteDimensional_invariantSubspace
   have : CompleteSpace M := FiniteDimensional.completeSpace 𝕜 ↥M
   have hUM : U ≤ M := le_sup_left
   have hMperpU : Mᗮ ≤ Uᗮ := Submodule.orthogonal_le hUM
-  have hTsplit : ∀ x : E, T x = T (U.starProjection x) := by
-    intro x
-    have hz := hTzero _ (sub_starProjection_mem_orthogonal' (𝕜 := 𝕜) x)
-    have hadd : T x = T (U.starProjection x) +
-        T (x - U.starProjection x) := by
-      rw [← map_add]
-      congr 1
-      abel
-    rw [hadd, hz, add_zero]
+  have hTsplit : ∀ x : E, T x = T (U.starProjection x) :=
+    apply_eq_apply_starProjection_of_zero_on_orthogonal hTzero
   have hTM : ∀ x : E, T x ∈ M := by
     intro x
     rw [hTsplit x]
@@ -341,7 +345,7 @@ theorem sum_absDoubleAngleTangent_le_of_finiteDimensional_invariantSubspace
     rw [Submodule.coe_inner]
     change ⟪M.starProjection (B (x : E)), (x : E)⟫_𝕜 = _
     rw [M.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.mpr x.2]
+      Submodule.starProjection_eq_self_iff.mpr x.property]
   have hUb' : ∀ x ∈ U', b * ‖x‖ ^ 2 ≤
       RCLike.re ⟪A'.toLinearMap x, x⟫_𝕜 := by
     intro x hx
@@ -381,15 +385,8 @@ theorem sum_absDoubleAngleTangent_le_of_finiteDimensional_invariantSubspace
     change T x = ((T' (M.orthogonalProjectionOnto x) : ↥M) : E)
     rw [hcoeT]
     change T x = T (M.starProjection x)
-    have hperp : x - M.starProjection x ∈ Uᗮ :=
-      hMperpU (sub_starProjection_mem_orthogonal' (𝕜 := 𝕜) x)
-    have hz := hTzero _ hperp
-    have hadd : T x = T (M.starProjection x) +
-        T (x - M.starProjection x) := by
-      rw [← map_add]
-      congr 1
-      abel
-    rw [hadd, hz, add_zero]
+    exact apply_eq_apply_starProjection_of_zero_on_orthogonal
+      (fun y hy => hTzero y (hMperpU hy)) x
   have hTa : ∀ n, approximationSingularValue n T' =
       approximationSingularValue n T := by
     intro n

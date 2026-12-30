@@ -91,7 +91,7 @@ theorem adicValuation_valuationSubring :
   constructor
   · intro hx
     obtain ⟨a, rfl⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hx
-    exact a.2
+    exact a.property
   · intro hx
     exact v.heightOneSpectrum.valuation_le_one (⟨x, hx⟩ : v.toValuationSubring)
 
@@ -117,7 +117,7 @@ theorem mem_maximalIdeal_iff_adicValuation_lt_one (a : v.toValuationSubring) :
     a ∈ IsLocalRing.maximalIdeal v.toValuationSubring ↔ v.adicValuation (a : F) < 1 := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← v.adicValuation_coe_eq_one_iff,
     lt_iff_le_and_ne]
-  have hle : v.adicValuation (a : F) ≤ 1 := v.mem_iff_adicValuation_le_one.mp a.2
+  have hle : v.adicValuation (a : F) ≤ 1 := v.mem_iff_adicValuation_le_one.mp a.property
   tauto
 
 theorem ord_eq_zero_iff_adicValuation_eq_one {f : F} (hf : f ≠ 0) :
@@ -280,7 +280,7 @@ place. -/
 def residueFieldEquivOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
     (K[X] ⧸ w.asIdeal) ≃ₐ[K]
       (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ResidueField := by
-  refine AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq
+  refine AlgEquiv.ofCommutes (e := (Ideal.quotEquivOfEq
     (ker_residueOfHeightOneSpectrum K w).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_residueOfHeightOneSpectrum K w))) ?_
   intro a
@@ -349,8 +349,8 @@ def comapSymmRingEquiv (V : ValuationSubring F) :
     rw [ValuationSubring.mem_comap]
     change e.symm (e x) ∈ V
     rw [e.symm_apply_apply]
-    exact x.2⟩
-  invFun y := ⟨e.symm y, y.2⟩
+    exact x.property⟩
+  invFun y := ⟨e.symm y, y.property⟩
   left_inv x := by
     ext
     exact e.symm_apply_apply x
@@ -425,7 +425,7 @@ def congrResidueAlgEquiv (v : Place K F) :
     v.ResidueField ≃ₐ[K] (congrRingEquiv e he v).ResidueField := by
   let f : v.toValuationSubring ≃+* (congrRingEquiv e he v).toValuationSubring :=
     comapSymmRingEquiv e v.toValuationSubring
-  refine AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv f) ?_
+  refine AlgEquiv.ofCommutes (e := IsLocalRing.ResidueField.mapEquiv f) ?_
   intro a
   have h3 : f (algebraMap K v.toValuationSubring a)
       = algebraMap K (congrRingEquiv e he v).toValuationSubring a := by

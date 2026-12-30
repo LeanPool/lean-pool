@@ -32,7 +32,7 @@ namespace Garden
 variable {w : ℕ} (G : Garden w)
 
 /-- The sign of a node. -/
-def sign (a : GNode G.tree) : ℤˣ := nodeSign G.sig a.1
+def sign (a : GNode G.tree) : ℤˣ := nodeSign G.sig a.val
 
 end Garden
 end WaveTurbulence

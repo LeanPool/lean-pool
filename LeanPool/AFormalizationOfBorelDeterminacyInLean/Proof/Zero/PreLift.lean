@@ -94,7 +94,7 @@ lemma game_tree_sub : H.game.tree ≤ subAt G.tree (H.liftShort.val.map Prod.fst
   getTree_sub H.liftShort
 lemma game_pruned : IsPruned H.game.tree := (getTree_ne_and_pruned _).2
 lemma game_closed : IsClosed H.game.payoff := by
-  apply IsClosed.preimage continuous_subtype_val
+  apply IsClosed.preimage continuous_subtypeVal
   apply (Topology.IsClosedEmbedding.subtypeVal
     (body_isClosed (G.residual (H.x.val.take (2 * k + 1))).tree)).isClosed_iff_image_isClosed.mp
   rw [G.residual_payoff_odd _ (by have := H.hlvl; synthIsPosition)]

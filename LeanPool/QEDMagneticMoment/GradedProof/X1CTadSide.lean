@@ -48,22 +48,22 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 nA κ}
 /-! ### Photon fields and photon lines -/
 
 /-- Two paired photon fields are the ends of a photon line. -/
-theorem tadSide_photon_pair {a b : Wick.PhotonSlot κ} (h : C.1.2 (.inr a) = .inr b) :
-    ∃ l : PhotonLine C, (l.1 = a ∧ l.head = b) ∨ (l.1 = b ∧ l.head = a) := by
+theorem tadSide_photon_pair {a b : Wick.PhotonSlot κ} (h : C.val.2 (.inr a) = .inr b) :
+    ∃ l : PhotonLine C, (l.val = a ∧ l.head = b) ∨ (l.val = b ∧ l.head = a) := by
   rcases lt_trichotomy (Wick.photonKey a) (Wick.photonKey b) with hab | hab | hab
   · exact ⟨⟨a, b, h, hab⟩, Or.inl ⟨rfl, QED.TwoLoop.Enumeration.head_eq _ h⟩⟩
   · obtain rfl := QED.TwoLoop.Chord.photonKey_injective hab
-    exact absurd h (C.2 _).2
-  · have h' : C.1.2 (.inr b) = .inr a := by rw [← h, (C.2 _).1]
+    exact absurd h (C.property _).2
+  · have h' : C.val.2 (.inr b) = .inr a := by rw [← h, (C.property _).1]
     exact ⟨⟨b, a, h', hab⟩, Or.inr ⟨rfl, QED.TwoLoop.Enumeration.head_eq _ h'⟩⟩
 
 /-- The partner of a photon field under the photon pairing (itself if external). -/
 def tadSidePartner (C : Contraction 1 nA κ) (a : Wick.PhotonSlot κ) : Wick.PhotonSlot κ :=
-  match C.1.2 (.inr a) with
+  match C.val.2 (.inr a) with
   | .inr b => b
   | .inl _ => a
 
-theorem tadSide_partner_eq {a b : Wick.PhotonSlot κ} (h : C.1.2 (.inr a) = .inr b) :
+theorem tadSide_partner_eq {a b : Wick.PhotonSlot κ} (h : C.val.2 (.inr a) = .inr b) :
     tadSidePartner C a = b := by
   unfold tadSidePartner
   rw [h]
@@ -75,8 +75,8 @@ omit [DecidablePred T] in
 field when only `g` crosses the boundary of `T`. -/
 theorem tadSide_eq_of_crossing {g : PhotonLine C}
     (hone : ∀ l : Line C, ¬ (T l.ends.1 ↔ T l.ends.2) → l = .inr g) {a b a' b' : Wick.PhotonSlot κ}
-    (h : C.1.2 (.inr a) = .inr b) (ha : T a.1) (hb : ¬ T b.1)
-    (h' : C.1.2 (.inr a') = .inr b') (ha' : T a'.1) (hb' : ¬ T b'.1) : a = a' := by
+    (h : C.val.2 (.inr a) = .inr b) (ha : T a.1) (hb : ¬ T b.1)
+    (h' : C.val.2 (.inr a') = .inr b') (ha' : T a'.1) (hb' : ¬ T b'.1) : a = a' := by
   obtain ⟨l, hl⟩ := tadSide_photon_pair h
   obtain ⟨l', hl'⟩ := tadSide_photon_pair h'
   have e1 : (Sum.inr l : Line C) = .inr g := hone _ (by
@@ -118,13 +118,13 @@ theorem tadSide_slots_mod_two :
 
 /-- The `gauge` and `gaugeCt` vertices of `T`, counted through their fermion fields. -/
 theorem tadSide_card_gauge :
-    (Finset.univ.filter fun s : {s : Wick.FermionVertex κ // T s.1} =>
-      κ s.1.1 = .gauge ∨ κ s.1.1 = .gaugeCt).card =
+    (Finset.univ.filter fun s : {s : Wick.FermionVertex κ // T s.val} =>
+      κ s.val.val = .gauge ∨ κ s.val.val = .gaugeCt).card =
       ((Finset.univ.filter T).filter fun t => κ t = .gauge ∨ κ t = .gaugeCt).card := by
-  refine Finset.card_bij (fun s _ => s.1.1) (fun s hs => ?_) (fun s _ s' _ h => ?_)
+  refine Finset.card_bij (fun s _ => s.val.val) (fun s hs => ?_) (fun s _ s' _ h => ?_)
     (fun t ht => ?_)
   · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hs ⊢
-    exact ⟨s.2, hs⟩
+    exact ⟨s.property, hs⟩
   · exact Subtype.ext (Subtype.ext h)
   · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht
     have hne : κ t ≠ .photonCt := by rcases ht.2 with h | h <;> rw [h] <;> decide
@@ -133,20 +133,20 @@ theorem tadSide_card_gauge :
 /-- **A set crossed by one photon line, with no external attached, is a tadpole side.** -/
 theorem tadSide_of_crossing (g : PhotonLine C)
     (hone : ∀ l : Line C, ¬ (T l.ends.1 ↔ T l.ends.2) → l = .inr g)
-    (hcross : ¬ (T g.1.1 ↔ T g.head.1))
-    (hfo : ∀ s, C.1.1 (.inl 0) = .inr s → ¬ T s.1)
-    (hfi : ∀ s, C.1.1 (.inr s) = .inl 0 → ¬ T s.1)
-    (hph : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ T a.1) : TadSide C T := by
+    (hcross : ¬ (T g.val.1 ↔ T g.head.1))
+    (hfo : ∀ s, C.val.1 (.inl 0) = .inr s → ¬ T s.val)
+    (hfi : ∀ s, C.val.1 (.inr s) = .inl 0 → ¬ T s.val)
+    (hph : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ T a.1) : TadSide C T := by
   refine ⟨fun x => ?_, hph, ?_⟩
   · rcases x with i | s
     · obtain rfl := Subsingleton.elim i 0
-      rcases h : C.1.1 (.inl 0) with j | s
+      rcases h : C.val.1 (.inl 0) with j | s
       · rfl
       · simp [isZ, hfo s h]
-    · rcases h : C.1.1 (.inr s) with j | s'
+    · rcases h : C.val.1 (.inr s) with j | s'
       · obtain rfl := Subsingleton.elim j 0
         simp [isZ, hfi s h]
-      · have hiff : T s'.1 ↔ T s.1 := by
+      · have hiff : T s'.val ↔ T s.val := by
           by_contra hne
           have hl := hone (.inl ⟨s, by rw [h]; rfl⟩) (by
             simp only [Line.ends]
@@ -156,28 +156,28 @@ theorem tadSide_of_crossing (g : PhotonLine C)
         exact decide_eq_decide.mpr hiff
   · -- the end `a₀` of `g` in `T`, paired with the end `a₁` outside `T`
     obtain ⟨a₀, a₁, hT0, hT1, hτ⟩ : ∃ a₀ a₁ : Wick.PhotonSlot κ,
-        T a₀.1 ∧ ¬ T a₁.1 ∧ C.1.2 (.inr a₀) = .inr a₁ := by
-      by_cases h1 : T g.1.1
-      · exact ⟨g.1, g.head, h1, fun h2 => hcross ⟨fun _ => h2, fun _ => h1⟩,
+        T a₀.1 ∧ ¬ T a₁.1 ∧ C.val.2 (.inr a₀) = .inr a₁ := by
+      by_cases h1 : T g.val.1
+      · exact ⟨g.val, g.head, h1, fun h2 => hcross ⟨fun _ => h2, fun _ => h1⟩,
           QED.TwoLoop.LoopBound.apply_inr_photonLine g⟩
-      · exact ⟨g.head, g.1, by tauto, h1, QED.TwoLoop.LoopBound.apply_inr_head g⟩
+      · exact ⟨g.head, g.val, by tauto, h1, QED.TwoLoop.LoopBound.apply_inr_head g⟩
     set SA := Finset.univ.filter fun a : Wick.PhotonSlot κ => T a.1 with hSA
     have hmem : a₀ ∈ SA := by simp [hSA, hT0]
     -- every other field of `T` is paired inside `T`, with a field other than `a₀`
-    have key : ∀ a ∈ SA.erase a₀, C.1.2 (.inr a) = .inr (tadSidePartner C a) ∧
+    have key : ∀ a ∈ SA.erase a₀, C.val.2 (.inr a) = .inr (tadSidePartner C a) ∧
         tadSidePartner C a ∈ SA.erase a₀ := by
       intro a ha
       obtain ⟨hne, ha⟩ := Finset.mem_erase.1 ha
       have haT : T a.1 := (Finset.mem_filter.1 ha).2
-      obtain ⟨b, hb⟩ : ∃ b, C.1.2 (.inr a) = .inr b := by
-        rcases h : C.1.2 (.inr a) with j | b
-        · have h' : C.1.2 (.inl j) = .inr a := by rw [← h, (C.2 _).1]
+      obtain ⟨b, hb⟩ : ∃ b, C.val.2 (.inr a) = .inr b := by
+        rcases h : C.val.2 (.inr a) with j | b
+        · have h' : C.val.2 (.inl j) = .inr a := by rw [← h, (C.property _).1]
           exact absurd haT (hph j a h')
         · exact ⟨b, rfl⟩
       rw [tadSide_partner_eq hb]
       refine ⟨hb, Finset.mem_erase.2 ⟨fun hb0 => ?_, ?_⟩⟩
       · subst hb0
-        have h' : C.1.2 (.inr b) = .inr a := by rw [← hb, (C.2 _).1]
+        have h' : C.val.2 (.inr b) = .inr a := by rw [← hb, (C.property _).1]
         rw [hτ] at h'
         exact hT1 (Sum.inr_injective h' ▸ haT)
       · refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
@@ -188,9 +188,9 @@ theorem tadSide_of_crossing (g : PhotonLine C)
         (fun a ha _ hfix => ?_) (fun a ha => (key a ha).2) (fun a ha => ?_)
       · have h := (key a ha).1
         rw [hfix] at h
-        exact (C.2 _).2 h
+        exact (C.property _).2 h
       · have h := (key a ha).1
-        have h' : C.1.2 (.inr (tadSidePartner C a)) = .inr a := by rw [← h, (C.2 _).1]
+        have h' : C.val.2 (.inr (tadSidePartner C a)) = .inr a := by rw [← h, (C.property _).1]
         exact tadSide_partner_eq h'
     rw [Finset.sum_const, nsmul_eq_mul, mul_one, ZMod.natCast_eq_zero_iff_even] at hsum
     have hcard := Finset.card_erase_add_one hmem
@@ -225,7 +225,7 @@ theorem tadComp_crossing (g : PhotonLine C) (w : Fin N) (l : Line C)
 
 /-- A photon bridge crosses the boundary of the side of either of its ends. -/
 theorem tadComp_bridge {g : PhotonLine C} (hb : IsBridge (.inr g : Line C)) {w : Fin N}
-    (hw : w = g.1.1 ∨ w = g.head.1) : ¬ (tadComp C g w g.1.1 ↔ tadComp C g w g.head.1) := by
+    (hw : w = g.val.1 ∨ w = g.head.1) : ¬ (tadComp C g w g.val.1 ↔ tadComp C g w g.head.1) := by
   intro hiff
   apply hb
   simp only [Line.ends]
@@ -236,10 +236,10 @@ theorem tadComp_bridge {g : PhotonLine C} (hb : IsBridge (.inr g : Line C)) {w :
 open scoped Classical in
 /-- **The side of a photon bridge with no external attached is a tadpole side.** -/
 theorem tadSide_of_isBridge {g : PhotonLine C} (hb : IsBridge (.inr g : Line C)) {w : Fin N}
-    (hw : w = g.1.1 ∨ w = g.head.1)
-    (hfo : ∀ s, C.1.1 (.inl 0) = .inr s → ¬ tadComp C g w s.1)
-    (hfi : ∀ s, C.1.1 (.inr s) = .inl 0 → ¬ tadComp C g w s.1)
-    (hph : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ tadComp C g w a.1) :
+    (hw : w = g.val.1 ∨ w = g.head.1)
+    (hfo : ∀ s, C.val.1 (.inl 0) = .inr s → ¬ tadComp C g w s.val)
+    (hfi : ∀ s, C.val.1 (.inr s) = .inl 0 → ¬ tadComp C g w s.val)
+    (hph : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ tadComp C g w a.1) :
     TadSide C (tadComp C g w) :=
   tadSide_of_crossing g (tadComp_crossing g w) (tadComp_bridge hb hw) hfo hfi hph
 
@@ -248,10 +248,10 @@ open scoped Classical in
 grading, no integrability). -/
 theorem contractionValue_eq_zero_of_isBridge (P : Params) {F : Type} [Fintype F] [DecidableEq F]
     (Φ : Lepton.Flavors F) (D : Counterterms F) (gr : Grading κ) {g : PhotonLine C}
-    (hb : IsBridge (.inr g : Line C)) {w : Fin N} (hw : w = g.1.1 ∨ w = g.head.1)
-    (hfo : ∀ s, C.1.1 (.inl 0) = .inr s → ¬ tadComp C g w s.1)
-    (hfi : ∀ s, C.1.1 (.inr s) = .inl 0 → ¬ tadComp C g w s.1)
-    (hph : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ tadComp C g w a.1) (hV : VerticesConnected C)
+    (hb : IsBridge (.inr g : Line C)) {w : Fin N} (hw : w = g.val.1 ∨ w = g.head.1)
+    (hfo : ∀ s, C.val.1 (.inl 0) = .inr s → ¬ tadComp C g w s.val)
+    (hfi : ∀ s, C.val.1 (.inr s) = .inl 0 → ¬ tadComp C g w s.val)
+    (hph : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ tadComp C g w a.1) (hV : VerticesConnected C)
     (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (hs : ∑ v, externalMomentum C pOut pIn kIn v = 0) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) : contractionValue P Φ D C gr pOut pIn kIn αOut βIn μ = 0 :=

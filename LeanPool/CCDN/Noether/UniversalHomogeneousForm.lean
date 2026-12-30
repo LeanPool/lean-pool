@@ -67,7 +67,7 @@ theorem homogeneousCoefficientData_reconstruct {R σ : Type*} [CommRing R]
     · intro j _ hji
       rw [coeff_monomial, ite_eq_right]
       intro hj
-      exact hji (homogeneousCoefficientExponent_injective σ d (hj.trans hi.symm))
+      exact hji (homogeneousCoefficientExponent_injective σ d (hj.symm.trans hi.symm))
     · simp
   · rw [hf.coeff_eq_zero hm]
     apply Finset.sum_eq_zero

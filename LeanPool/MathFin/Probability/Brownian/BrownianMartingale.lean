@@ -127,7 +127,7 @@ Decomposition: `(X_t)² = (X_s)² + 2 X_s (X_t − X_s) + (X_t − X_s)²`. The 
 the squared increment has conditional expectation `t − s` (its variance). -/
 theorem squareSubTime_isMartingale :
     Martingale (fun t ω ↦ (X t ω) ^ 2 - (t : ℝ)) 𝓕 P := by
-  refine ⟨fun u ↦ ?_, fun s t hst ↦ ?_⟩
+  refine ⟨fun u ↦ ?_, fun {s t} hst ↦ ?_⟩
   -- Adaptedness of `(X u)² − u`.
   · have hB : StronglyMeasurable[𝓕 u] (X u) := hX.stronglyAdapted u
     have hsq : StronglyMeasurable[𝓕 u] (fun ω ↦ (X u ω) ^ 2) := by
@@ -333,18 +333,18 @@ open MeasureTheory ProbabilityTheory
 variable {Ω β : Type*} {mΩ : MeasurableSpace Ω}
 
 /-- Key set identity: for continuous adapted `X` and open `A`, the set
-`{ω | hittingAfter X A 0 ω < i}` equals the countable union over nonnegative
+`{ω | Function.hittingAfter (X · ω) A 0 < i}` equals the countable union over nonnegative
 rationals `q < i` of `{ω | X (q : ℝ) ω ∈ A}`. -/
 lemma hittingAfter_lt_eq_iUnion_rationals
     [TopologicalSpace β]
     {X : ℝ → Ω → β} {A : Set β}
     (hX_cont : ∀ ω, Continuous (fun t ↦ X t ω)) (hA_open : IsOpen A)
     (i : ℝ) :
-    {ω | hittingAfter X A 0 ω < (i : WithTop ℝ)}
+    {ω | Function.hittingAfter (X · ω) A 0 < (i : WithTop ℝ)}
       = ⋃ (q : ℚ) (_ : (0 : ℝ) ≤ (q : ℝ)) (_ : (q : ℝ) < i),
           {ω | X (q : ℝ) ω ∈ A} := by
   ext ω
-  rw [Set.mem_ofPred_eq, hittingAfter_lt_iff]
+  rw [Set.mem_ofPred_eq, Function.hittingAfter_lt_iff]
   simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_Ico, exists_prop]
   constructor
   · rintro ⟨j, ⟨hj_nn, hj_lt⟩, hXj⟩
@@ -388,13 +388,14 @@ lemma hittingAfter_lt_eq_iUnion_rationals
   · rintro ⟨q, hq_nn, hq_lt, hXq⟩
     exact ⟨(q : ℝ), ⟨hq_nn, hq_lt⟩, hXq⟩
 
-/-- For continuous adapted `X` and open `A`, `{hittingAfter X A 0 < i}` is `𝓕 i`-measurable. -/
+/-- For continuous adapted `X` and open `A`,
+`{ω | Function.hittingAfter (X · ω) A 0 < i}` is `𝓕 i`-measurable. -/
 lemma measurableSet_hittingAfter_lt_of_open
     [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β]
     {𝓕 : Filtration ℝ mΩ} {X : ℝ → Ω → β} {A : Set β}
     (hX_cont : ∀ ω, Continuous (fun t ↦ X t ω)) (hX_adapted : Adapted 𝓕 X)
     (hA_open : IsOpen A) (i : ℝ) :
-    MeasurableSet[𝓕 i] {ω | hittingAfter X A 0 ω < (i : WithTop ℝ)} := by
+    MeasurableSet[𝓕 i] {ω | Function.hittingAfter (X · ω) A 0 < (i : WithTop ℝ)} := by
   rw [hittingAfter_lt_eq_iUnion_rationals hX_cont hA_open]
   refine MeasurableSet.iUnion fun q ↦ ?_
   refine MeasurableSet.iUnion fun hq_nn ↦ ?_
@@ -402,7 +403,7 @@ lemma measurableSet_hittingAfter_lt_of_open
   exact 𝓕.mono hq_lt.le _ (hX_adapted (q : ℝ) hA_open.measurableSet)
 
 /-- **Open-set hitting time.** For a continuous adapted process `X` and an open set `A`,
-`hittingAfter X A 0` is a stopping time for a right-continuous filtration.
+`fun ω ↦ Function.hittingAfter (X · ω) A 0` is a stopping time for a right-continuous filtration.
 Saporito's Proposition 4.3.6 concerns hitting a fixed level. -/
 theorem isStoppingTime_hittingAfter_of_open
     [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β]
@@ -410,7 +411,7 @@ theorem isStoppingTime_hittingAfter_of_open
     {X : ℝ → Ω → β} {A : Set β}
     (hX_cont : ∀ ω, Continuous (fun t ↦ X t ω)) (hX_adapted : Adapted 𝓕 X)
     (hA_open : IsOpen A) :
-    IsStoppingTime 𝓕 (hittingAfter X A 0) :=
+    IsStoppingTime 𝓕 (fun ω ↦ Function.hittingAfter (X · ω) A 0) :=
   isStoppingTime_of_measurableSet_lt_of_isRightContinuous fun i ↦
     measurableSet_hittingAfter_lt_of_open hX_cont hX_adapted hA_open i
 

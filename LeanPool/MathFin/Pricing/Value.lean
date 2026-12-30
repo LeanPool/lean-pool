@@ -246,7 +246,7 @@ model at each of its observations (`c.obsList`) and the deflator at each of its 
 (`c.dates`). -/
 def Contract.observation (c : Contract ι) (D : ℝ≥0 → Ω → ℝ) (X : ι → ℝ≥0 → Ω → ℝ) (ω : Ω) :
     ({p // p ∈ c.obsList} → ℝ) × ({t // t ∈ c.dates} → ℝ) :=
-  (fun p ↦ X p.1.1 p.1.2 ω, fun t ↦ D t.1 ω)
+  (fun p ↦ X p.val.1 p.val.2 ω, fun t ↦ D t.val ω)
 
 open Classical in
 /-- The scenario an observation fills in: the observed value at each of `c.obsList`, `0`
@@ -282,8 +282,8 @@ theorem Contract.measurable_observation (c : Contract ι) {D : ℝ≥0 → Ω �
     Measurable (c.observation D X) := by
   unfold Contract.observation
   refine Measurable.prodMk ?_ ?_
-  · exact measurable_pi_iff.2 fun p ↦ hX p.1.1 p.1.2
-  · exact measurable_pi_iff.2 fun t ↦ hD t.1
+  · exact measurable_pi_iff.2 fun p ↦ hX p.val.1 p.val.2
+  · exact measurable_pi_iff.2 fun t ↦ hD t.val
 
 theorem Contract.measurable_pvOf (c : Contract ι) (hc : c.FixedDated) : Measurable c.pvOf := by
   refine Contract.measurable_pathPV (c := c)

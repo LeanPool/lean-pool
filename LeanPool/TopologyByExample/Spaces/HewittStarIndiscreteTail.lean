@@ -268,7 +268,7 @@ theorem not_completelyRegularSpace : ¬CompletelyRegularSpace HewittStarIndiscre
     blownPt_ne_anchorPt (of_injective h)
   obtain ⟨f, hf_cont, hf0, hf1⟩ := hCR.completely_regular (of blownPt) {of anchorPt} hcl hnot
   let g : C(HewittStarIndiscreteTail, ℝ) :=
-    ⟨fun z ↦ (f z : ℝ), continuous_subtype_val.comp hf_cont⟩
+    ⟨fun z ↦ (f z : ℝ), continuous_subtypeVal.comp hf_cont⟩
   have heq := stronglyConnectedSpace.apply_eq_apply g (of blownPt) (of anchorPt)
   change (f (of blownPt) : ℝ) = (f (of anchorPt) : ℝ) at heq
   rw [hf0, hf1 rfl] at heq
@@ -567,10 +567,10 @@ private theorem exists_hit_of_cross {γ : unitInterval → BaseSpace} (hγ_cont 
   let U₀ : Set unitInterval := {u | (u : ℝ) < 1 / 2}
   let L : Set unitInterval := {u | (u : ℝ) < (s : ℝ)}
   let R : Set unitInterval := {u | (s : ℝ) < (u : ℝ) ∧ (u : ℝ) < 1 / 2}
-  have hL_open : IsOpen L := isOpen_lt continuous_subtype_val continuous_const
+  have hL_open : IsOpen L := isOpen_lt continuous_subtypeVal continuous_const
   have hR_open : IsOpen R :=
-    (isOpen_lt continuous_const continuous_subtype_val).inter
-      (isOpen_lt continuous_subtype_val continuous_const)
+    (isOpen_lt continuous_const continuous_subtypeVal).inter
+      (isOpen_lt continuous_subtypeVal continuous_const)
   have hs_ne_one : s ≠ 1 := fun hEq ↦ by
     have : (s : ℝ) = 1 := congrArg Subtype.val hEq
     linarith
@@ -643,7 +643,7 @@ private theorem exists_hit_of_cross {γ : unitInterval → BaseSpace} (hγ_cont 
 private theorem no_injective_path_blownPt_twin
     (γ : Path (of blownPt) twin) (hγ_inj : Function.Injective γ) : False := by
   let U₀ : Set unitInterval := {u | (u : ℝ) < 1 / 2}
-  have hU₀_open : IsOpen U₀ := isOpen_lt continuous_subtype_val continuous_const
+  have hU₀_open : IsOpen U₀ := isOpen_lt continuous_subtypeVal continuous_const
   let W : Set BaseSpace := starTailGrow U₀
   have hW_open : IsOpen W := isOpen_starTailGrow hU₀_open
   let O : Set HewittStarIndiscreteTail := proj ⁻¹' W
@@ -774,7 +774,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndi
     have := congrArg Subtype.val h
     cases this
   obtain ⟨γ_sub, hγ_inj⟩ := hV_ac.exists_injective_path _ _ hne
-  let γ : Path (of blownPt) twin := γ_sub.map continuous_subtype_val
+  let γ : Path (of blownPt) twin := γ_sub.map continuous_subtypeVal
   exact no_injective_path_blownPt_twin γ fun s t h ↦
     hγ_inj (Subtype.ext h)
 

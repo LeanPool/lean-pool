@@ -263,7 +263,7 @@ theorem brownianCoalescedBridgePathLaw_finite_history_density {n k : ℕ}
     rw [hR, hR]
     exact sub_pos.mp (bridge_motion_clock_increment (u i).coe_nonneg (hu hij) (huT j)).1
   have hclock (j : Fin (k + 1)) : bridgeInverseTime ⟨s j, hs j⟩ = R j :=
-    Subtype.ext (hR j).symm
+    NNReal.eq (hR j).symm
   -- Transfer the actual entrance density through simultaneous scaling.
   let V (x : Fin n → ℝ) := (Matrix.vandermonde x).det
   let H (x : Fin n → ℝ) :=

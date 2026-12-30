@@ -40,19 +40,19 @@ theorem integerPrimitive_reindex (w v : ℤ → ℝ) (k : ℤ)
     linarith only [hh, hh', ih]
 
 theorem edgeWeight_reindex (ω : Config) {R S : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
-    (hv : ∀ j, R.1.1 (j + k) = S.1.1 j + z) (j : ℤ) :
-    (ω ⟨s(R.1.1 (j + k), R.1.1 (j + k + 1)), R.2.1 _⟩ : ℝ) =
-      (Shape.shift z ω ⟨s(S.1.1 j, S.1.1 (j + 1)), S.2.1 _⟩ : ℝ) := by
+    (hv : ∀ j, R.val.1 (j + k) = S.val.1 j + z) (j : ℤ) :
+    (ω ⟨s(R.val.1 (j + k), R.val.1 (j + k + 1)), R.property.1 _⟩ : ℝ) =
+      (Shape.shift z ω ⟨s(S.val.1 j, S.val.1 (j + 1)), S.property.1 _⟩ : ℝ) := by
   simp only [Shape.shift_apply, Function.comp_apply]
   apply congrArg (fun e : Edge => (ω e : ℝ))
   apply Subtype.ext
-  change s(R.1.1 (j + k), R.1.1 (j + k + 1)) =
-    Sym2.map (fun x => x + z) s(S.1.1 j, S.1.1 (j + 1))
+  change s(R.val.1 (j + k), R.val.1 (j + k + 1)) =
+    Sym2.map (fun x => x + z) s(S.val.1 j, S.val.1 (j + 1))
   rw [hv, show j + k + 1 = (j + 1)+k by omega, hv]
   rfl
 
 theorem fractionalOccurrenceCost_reindex (ω : Config) {R S : ParametrizedWalk}
-    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ j, R.1.1 (j + k) = S.1.1 j + z)
+    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ j, R.val.1 (j + k) = S.val.1 j + z)
     {a b : ℝ} (hab : a ≤ b) :
     fractionalOccurrenceCost ω R (a + k) (b + k) =
       fractionalOccurrenceCost (Shape.shift z ω) S a b :=
@@ -67,8 +67,8 @@ theorem fractionalOccurrenceCost_reindex (ω : Config) {R S : ParametrizedWalk}
 
 theorem roadPeriodCost_reindex (ω : Config) {R S : ParametrizedWalk}
     (k : ℤ) (z : ℤ × ℤ) (c : ℝ)
-    (hv : ∀ j, R.1.1 (j + k) = S.1.1 j + z)
-    (hc : ∀ u : ℝ, R.1.2 (u + k) = S.1.2 u + c) (a : ℤ) :
+    (hv : ∀ j, R.val.1 (j + k) = S.val.1 j + z)
+    (hc : ∀ u : ℝ, R.val.2 (u + k) = S.val.2 u + c) (a : ℤ) :
     roadPeriodCost ω R a = fractionalOccurrenceCost (Shape.shift z ω) S
       (cutParameter S ((a : ℝ)-c)) (cutParameter S ((a : ℝ)+1-c)) := by
   change fractionalOccurrenceCost ω R (cutParameter R a) (cutParameter R (a+1)) = _
@@ -83,7 +83,7 @@ theorem intervalDefect_reindex {B : Config → (ℤ × ℤ) → (ℤ × ℤ) →
     (ha : ∀ x y z, B ω x z = B ω x y + B ω y z)
     (hc : ∀ z x y, B (Shape.shift z ω) x y = B ω (x + z) (y + z))
     {R S : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
-    (hv : ∀ j, R.1.1 (j + k) = S.1.1 j + z) {a b : ℝ} (hab : a ≤ b) :
+    (hv : ∀ j, R.val.1 (j + k) = S.val.1 j + z) {a b : ℝ} (hab : a ≤ b) :
     intervalDefect B ω R (a + k) (b + k) = intervalDefect B (Shape.shift z ω) S a b := by
   rw [intervalDefect, intervalDefect, fractionalOccurrenceCost_reindex ω k z hv hab,
     occurrencePotential_reindex ha hc k z hv, occurrencePotential_reindex ha hc k z hv]

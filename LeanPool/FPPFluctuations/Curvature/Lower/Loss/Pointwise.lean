@@ -73,14 +73,14 @@ private theorem loss_forward_excludes {u v : Vertex 1} {γ : (latticeGraph 1).Wa
     (hf.trans ((le_abs_self d.fst).trans hd₁)))).false
 
 private theorem loss_donor_pair (m : ℕ) (move : Bool)
-    {e e' : Edge 1} {x y : Vertex 1} (he : e.1 = Sym2.mk x y)
+    {e e' : Edge 1} {x y : Vertex 1} (he : e.val = Sym2.mk x y)
     (hd : shiftDest (-(m : ℤ)) (!move) e' = shiftDest (-(m : ℤ)) move e) :
     let s := if move then -(m : ℤ) else (m : ℤ)
-    e'.1 = Sym2.mk (x + vtx 0 s) (y + vtx 0 s) := by
+    e'.val = Sym2.mk (x + vtx 0 s) (y + vtx 0 s) := by
   cases move
-  · have hh := congrArg (fun d : Edge 1 => Sym2.map (· + vtx 0 (m : ℤ)) d.1) hd
-    change Sym2.map (· + vtx 0 (m : ℤ)) (Sym2.map (· + vtx 0 (-(m : ℤ))) e'.1) =
-      Sym2.map (· + vtx 0 (m : ℤ)) e.1 at hh
+  · have hh := congrArg (fun d : Edge 1 => Sym2.map (· + vtx 0 (m : ℤ)) d.val) hd
+    change Sym2.map (· + vtx 0 (m : ℤ)) (Sym2.map (· + vtx 0 (-(m : ℤ))) e'.val) =
+      Sym2.map (· + vtx 0 (m : ℤ)) e.val at hh
     have hc (z : Vertex 1) : z + vtx 0 (-(m : ℤ)) + vtx 0 (m : ℤ) = z := by
       exact Prod.ext (by simp [vtx]) (funext fun j => by simp [vtx, Pi.add_apply])
     rw [Sym2.map_map, show ((· + vtx 0 (m : ℤ)) ∘ (· + vtx 0 (-(m : ℤ)))) = id from funext hc,
@@ -278,7 +278,7 @@ private theorem loss_routeExpense_le_lossCharge {n m K : ℕ} (hn : 2 ≤ n) (hm
   rw [hlabel] at hfill
   have hpair := loss_donor_pair m move (e := e) (e' := e') (x := x) (y := v) rfl hdest
   let s := if move then -(m : ℤ) else (m : ℤ)
-  change e'.1 = Sym2.mk (x + vtx 0 s) (v + vtx 0 s) at hpair
+  change e'.val = Sym2.mk (x + vtx 0 s) (v + vtx 0 s) at hpair
   obtain ⟨z, hze, hz⟩ := powTransfer_label_witness (e := e') (fun w hw =>
     hnt w w (he'.1 w hw) (he'.1 w hw))
   change (if label e' then offerTime 0 n ω S o₁ z < offerTime 0 n ω T o₂ z

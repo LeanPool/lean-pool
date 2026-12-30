@@ -30,14 +30,14 @@ variable {n N : ℕ}
 
 /-- The weight of a colouring depends only on its content. -/
 theorem prod_eq_content_prod (f : Fin n → Fin N) (x : Fin N → ℂ) :
-    ∏ i : Fin n, x (f i) = ((content f).1.map x).prod := by
+    ∏ i : Fin n, x (f i) = ((content f).val.map x).prod := by
   change (Finset.univ.val.map (x ∘ f)).prod = ((Finset.univ.val.map f).map x).prod
   rw [Multiset.map_map]
 
 /-- The fibre-factorial product equals the count-factorial product. -/
 theorem fibreFactorial_eq_count_factorial (f : Fin n → Fin N) :
     ∏ j : Fin N, (fibreCard f j).factorial =
-      ∏ j : Fin N, ((content f).1.count j).factorial :=
+      ∏ j : Fin N, ((content f).val.count j).factorial :=
   Finset.prod_congr rfl fun j _ => by rw [fibreCard_eq_count]
 
 /-- Mapping `univ.val` by a permutation gives `univ.val`. -/
@@ -90,20 +90,20 @@ theorem content_eq_exists_perm (f g : Fin n → Fin N)
 theorem exists_content_eq (s : Sym (Fin N) n) :
     ∃ f : Fin n → Fin N, content f = s := by
   classical
-  have hlen : s.1.toList.length = n := by
-    rw [Multiset.length_toList]; exact s.2
-  refine ⟨fun i => s.1.toList.get ⟨i.1, by omega⟩, Subtype.ext ?_⟩
-  rw [show (content (fun i : Fin n => s.1.toList.get ⟨i.1, by omega⟩)).1 =
-    Finset.univ.val.map (fun i : Fin n => s.1.toList.get ⟨i.1, by omega⟩)
+  have hlen : s.val.toList.length = n := by
+    rw [Multiset.length_toList]; exact s.property
+  refine ⟨fun i => s.val.toList.get ⟨i.val, by omega⟩, Subtype.ext ?_⟩
+  rw [show (content (fun i : Fin n => s.val.toList.get ⟨i.val, by omega⟩)).val =
+    Finset.univ.val.map (fun i : Fin n => s.val.toList.get ⟨i.val, by omega⟩)
     from rfl]
   rw [Fin.univ_val_map]
   rw [show (List.ofFn fun i : Fin n =>
-      s.1.toList.get ⟨↑i, by omega⟩) = s.1.toList from by
+      s.val.toList.get ⟨↑i, by omega⟩) = s.val.toList from by
     apply List.ext_get
     · simp
     · intro i hi₁ hi₂
       simp]
-  exact Multiset.coe_toList s.1
+  exact Multiset.coe_toList s.val
 
 /-! ### Coset counting -/
 
@@ -150,7 +150,7 @@ theorem orbit_stab (f₀ : Fin n → Fin N)
     (hstab₀ : (univ.filter (fun σ : Equiv.Perm (Fin n) => f₀ ∘ σ = f₀)).card =
       ∏ j : Fin N, (fibreCard f₀ j).factorial) :
     Fintype.card {g : Fin n → Fin N // content g = content f₀} *
-      (∏ j : Fin N, ((content f₀).1.count j).factorial) = n.factorial := by
+      (∏ j : Fin N, ((content f₀).val.count j).factorial) = n.factorial := by
   classical
   have hperm : Fintype.card (Equiv.Perm (Fin n)) = n.factorial :=
     Fintype.card_perm.trans (by rw [Fintype.card_fin])
@@ -206,30 +206,30 @@ theorem sum_fibreFactorial_weight' {n N : ℕ} (x : Fin N → ℂ)
         ((∏ j : Fin N, (fibreCard f j).factorial : ℕ) : ℂ) *
           ∏ i, x (f i)) =
       ∑ s : Sym (Fin N) n, ∑ f : {f // content f = s},
-        ((∏ j : Fin N, (fibreCard f.1 j).factorial : ℕ) : ℂ) *
-          ∏ i, x (f.1 i) from
+        ((∏ j : Fin N, (fibreCard f.val j).factorial : ℕ) : ℂ) *
+          ∏ i, x (f.val i) from
     (Fintype.sum_fiberwise content _).symm]
   -- Step 2: Within each class, the summand is constant
   have hinner : ∀ s : Sym (Fin N) n,
       (∑ f : {f // content f = s},
-        ((∏ j : Fin N, (fibreCard f.1 j).factorial : ℕ) : ℂ) *
-          ∏ i, x (f.1 i)) =
+        ((∏ j : Fin N, (fibreCard f.val j).factorial : ℕ) : ℂ) *
+          ∏ i, x (f.val i)) =
       ↑(Fintype.card {f // content f = s}) *
-        ((∏ j : Fin N, (s.1.count j).factorial : ℕ) : ℂ) *
-        ((s.1.map x).prod) := by
+        ((∏ j : Fin N, (s.val.count j).factorial : ℕ) : ℂ) *
+        ((s.val.map x).prod) := by
     intro s
     have hsummand : ∀ (f : {f // content f = s}),
-        ((∏ j : Fin N, (fibreCard f.1 j).factorial : ℕ) : ℂ) *
-        ∏ i, x (f.1 i) =
-      ((∏ j : Fin N, (s.1.count j).factorial : ℕ) : ℂ) *
-        (s.1.map x).prod := by
+        ((∏ j : Fin N, (fibreCard f.val j).factorial : ℕ) : ℂ) *
+        ∏ i, x (f.val i) =
+      ((∏ j : Fin N, (s.val.count j).factorial : ℕ) : ℂ) *
+        (s.val.map x).prod := by
       rintro ⟨f, hf⟩
       change ((∏ j : Fin N, (fibreCard f j).factorial : ℕ) : ℂ) *
         ∏ i, x (f i) = _
       rw [show (∏ j : Fin N, (fibreCard f j).factorial : ℕ) =
-        (∏ j : Fin N, (s.1.count j).factorial : ℕ) from by
+        (∏ j : Fin N, (s.val.count j).factorial : ℕ) from by
           rw [fibreFactorial_eq_count_factorial, hf]]
-      rw [show (∏ i : Fin n, x (f i)) = (s.1.map x).prod from by
+      rw [show (∏ i : Fin n, x (f i)) = (s.val.map x).prod from by
         rw [prod_eq_content_prod, hf]]
     simp_rw [hsummand]
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
@@ -237,7 +237,7 @@ theorem sum_fibreFactorial_weight' {n N : ℕ} (x : Fin N → ℂ)
   -- Step 3: Use orbit-stabilizer
   have horbstab : ∀ s : Sym (Fin N) n,
       ↑(Fintype.card {f // content f = s}) *
-        ((∏ j : Fin N, (s.1.count j).factorial : ℕ) : ℂ) =
+        ((∏ j : Fin N, (s.val.count j).factorial : ℕ) : ℂ) =
       (n.factorial : ℂ) := by
     intro s
     obtain ⟨f₀, hf₀⟩ := exists_content_eq s

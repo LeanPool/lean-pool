@@ -10,6 +10,9 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.FuturePressureBounds
 public import LeanPool.NavierStokesAndEuler.NavierStokes.OutgoingHistories
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ConeAlgebra
 import LeanPool.NavierStokesAndEuler.NavierStokes.UniformCone
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Actual outgoing histories through the axial drop
@@ -676,7 +679,7 @@ theorem angular_square_lower (c : Parameters) {y η : ℝ} (hy : 0 ≤ y)
 theorem clockEnergy_ideal (c : Parameters) {y : ℝ} (hy : y ≤ 0) :
     clockEnergy c y = c.P ^ 2 * Real.exp ((1 / 5 : ℝ) * y) := by
   simp only [clockEnergy, radialAmplitude, logAmplitude_ideal c.dropLength_pos.le hy, mul_pow,
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   congr 2
   norm_num
   ring
@@ -1307,7 +1310,8 @@ theorem clockEnergy_le_envelope (c : Parameters) {y T : ℝ} (hy : 0 ≤ y) (hyT
   have ha : 0 ≤ radialAmplitude c.P c.dropLength c.lam y :=
     (mul_pos c.P_pos (Real.exp_pos _)).le
   have hsq := pow_le_pow_left₀ ha (hb.trans he) 2
-  simpa only [clockEnergy, energyEnvelope, mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat] using hsq
+  simpa only [clockEnergy, energyEnvelope, mul_pow, ← Real.exp_natCast_mul,
+    Nat.cast_ofNat] using hsq
 
 theorem angular_square_le_envelope (c : Parameters) {y T η : ℝ} (hy : 0 ≤ y)
     (hyT : y ≤ T) (hη : |η| ≤ 1) :

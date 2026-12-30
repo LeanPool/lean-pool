@@ -184,7 +184,7 @@ private theorem piece_energy (hB : Bornology.IsBounded (B : Set (Fin n → ℝ))
       exact hx hxB
     · rw [Set.indicator_of_notMem hxB, image_eq_zero_of_notMem_tsupport (fun h => hxB (hφ.2.2 h))]
   have hi : Integrable (fun x : B => φ x) (ϖ.restrict (Subtype.val ⁻¹' E)) :=
-    test_integrable (ν := ϖ.restrict (Subtype.val ⁻¹' E)) measurable_subtype_coe hφ.1.continuous
+    test_integrable (ν := ϖ.restrict (Subtype.val ⁻¹' E)) measurable_subtypeVal hφ.1.continuous
         hφ.2.1
   let m := ϖ.restrict (Subtype.val ⁻¹' E)
   have hi' : m.toSignedMeasure.Integrable (fun x : B => φ x) := by
@@ -199,11 +199,11 @@ private theorem piece_energy (hB : Bornology.IsBounded (B : Set (Fin n → ℝ))
     _ ≤ ∫ x : B, |φ x| ∂σ.restrict (Subtype.val ⁻¹' E) :=
       integral_mono_measure (Measure.restrict_mono Set.Subset.rfl hϖσ)
         (Eventually.of_forall fun _ => abs_nonneg _)
-        (test_integrable (ν := σ.restrict (Subtype.val ⁻¹' E)) measurable_subtype_coe
+        (test_integrable (ν := σ.restrict (Subtype.val ⁻¹' E)) measurable_subtypeVal
           hφ.1.continuous hφ.2.1).abs
     _ = ∫ x in E, |φ x| ∂σ.map Subtype.val := by
       exact (setIntegral_map hE hφ.1.continuous.abs.measurable.aestronglyMeasurable
-        measurable_subtype_coe.aemeasurable).symm
+        measurable_subtypeVal.aemeasurable).symm
     _ ≤ C * ‖Z w₀‖ := hC φ hφ.1 hφ.2.1 (Z w₀) hz
     _ = C * ‖w‖ := by rw [Z.norm_map]; rfl
 
@@ -240,7 +240,7 @@ private theorem original_pairing
   have hint (σ : Measure B) [IsFiniteMeasure σ] :
       σ.toSignedMeasure.Integrable (fun x : B => φ x) := by
     rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure]
-    exact test_integrable measurable_subtype_coe hφ.1.continuous hφ.2.1
+    exact test_integrable measurable_subtypeVal hφ.1.continuous hφ.2.1
   refine ⟨z, hw, (hint ϖp).sub_vectorMeasure (hint ϖm), ?_⟩
   change LY z + LF z = ∫ᵛ x, φ ((x : B) : Fin n → ℝ) ∂<•(ϖp.toSignedMeasure - ϖm.toSignedMeasure)
   rw [← hy z, ← hf z,
@@ -355,11 +355,11 @@ private theorem energy_pieces_exhaustion {n : ℕ} {B : Opens (Fin n → ℝ)} {
   have hσ : ∀ T : Set (Fin n → ℝ), MeasurableSet T → IsPolar p T →
       (σ.map Subtype.val) T = 0 := by
     intro T hT hpol
-    rw [Measure.map_apply measurable_subtype_coe hT, add_apply]
+    rw [Measure.map_apply measurable_subtypeVal hT, add_apply]
     have hpol' : IsPolar p (Subtype.val '' ((Subtype.val : B → Fin n → ℝ) ⁻¹' T)) :=
       isPolar_mono (Set.image_preimage_subset _ _) hpol
-    rw [hdp _ (hT.preimage measurable_subtype_coe) hpol',
-      hdm _ (hT.preimage measurable_subtype_coe) hpol', add_zero]
+    rw [hdp _ (hT.preimage measurable_subtypeVal) hpol',
+      hdm _ (hT.preimage measurable_subtypeVal) hpol', add_zero]
   let : IsFiniteMeasure (σ.map Subtype.val) := Measure.isFiniteMeasure_map σ Subtype.val
   obtain ⟨E, C, hEm, hE, hfull, hC⟩ := energylemPieces p hp hpn (σ.map Subtype.val) hσ
   let E' (m : ℕ) := (Subtype.val : B → Fin n → ℝ) ⁻¹' E m
@@ -368,7 +368,7 @@ private theorem energy_pieces_exhaustion {n : ℕ} {B : Opens (Fin n → ℝ)} {
     piece_energy hB Z (fun w => (hZ w).1) (Measure.le_add_right le_rfl) (E m) (hEm m) (C m) (hC m)
   have hEmm (m : ℕ) : IsEnergyMeasure .dirichlet B hB p (ϖm.restrict (E' m)).toSignedMeasure :=
     piece_energy hB Z (fun w => (hZ w).1) (Measure.le_add_left le_rfl) (E m) (hEm m) (C m) (hC m)
-  have hfull' := (Measure.map_apply (μ := σ) measurable_subtype_coe (MeasurableSet.iUnion
+  have hfull' := (Measure.map_apply (μ := σ) measurable_subtypeVal (MeasurableSet.iUnion
       hEm).compl).symm.trans hfull
   rw [Set.preimage_compl, Set.preimage_iUnion] at hfull'
   exact ⟨E, hEm, hE, hfull, hfull', fun m => ⟨hEp m, hEmm m⟩⟩
@@ -397,10 +397,10 @@ private theorem exhaustion_with_limits {n : ℕ} (p : ℝ) [Fact (1 ≤ p)]
   obtain ⟨E, hEm, hE, hfull, hfull', hPieces⟩ :=
     energy_pieces_exhaustion (B := B) hp hpn hB ϖp ϖm hdp hdm
   let E' m := (Subtype.val : B → Fin n → ℝ) ⁻¹' E m
-  have hEm' (m : ℕ) : MeasurableSet (E' m) := (hEm m).preimage measurable_subtype_coe
+  have hEm' (m : ℕ) : MeasurableSet (E' m) := (hEm m).preimage measurable_subtypeVal
   have hmE' : Monotone E' := fun i j hij => Set.preimage_mono (hE hij)
   have hA : MeasurableSet A :=
-    (euclidBall x₀ (r / 16)).isOpen.measurableSet.preimage measurable_subtype_coe
+    (euclidBall x₀ (r / 16)).isOpen.measurableSet.preimage measurable_subtypeVal
   exact ⟨E, hEm, hE, hfull, hPieces, pieces_limits (B := B) ϖp ϖm E' hEm' hmE' hfull' A hA⟩
 
 private theorem comparison_after_exhaustion {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]

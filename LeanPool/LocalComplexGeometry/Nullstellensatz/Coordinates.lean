@@ -197,7 +197,7 @@ theorem vanishingIdeal_idealZeroSetGerm_eq_iff_coordinateMap {n : ℕ}
             (idealZeroSetGerm (I.map e.toRingHom)) :=
         (coordinatePullback_mem_vanishingIdeal_iff L I f).symm
       _ ↔ e f ∈ I.map e.toRingHom := by rw [hmap]
-      _ ↔ f ∈ I := Ideal.apply_mem_of_equiv_iff
+      _ ↔ f ∈ I := Ideal.apply_mem_of_equiv_iff (I := I) (f := e) (x := f)
   · intro hI
     apply Ideal.ext
     intro g
@@ -208,7 +208,8 @@ theorem vanishingIdeal_idealZeroSetGerm_eq_iff_coordinateMap {n : ℕ}
         f ∈ vanishingIdeal (idealZeroSetGerm I) :=
           coordinatePullback_mem_vanishingIdeal_iff L I f
       _ ↔ f ∈ I := by rw [hI]
-      _ ↔ e f ∈ I.map e.toRingHom := Ideal.apply_mem_of_equiv_iff.symm
+      _ ↔ e f ∈ I.map e.toRingHom :=
+        (Ideal.apply_mem_of_equiv_iff (I := I) (f := e) (x := f)).symm
 
 end
 

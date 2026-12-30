@@ -85,7 +85,7 @@ theorem boundedSelfAdjointBorelCalculusC_congr_on_spectrum'
   refine hfg _ ?_
   change ((TauCeti.BorelCalculus.reCoord w : ℝ) : ℂ) ∈ spectrum ℂ A
   rw [coe_reCoord A hA w]
-  exact w.2
+  exact w.property
 
 /-- The operator norm of the calculus is controlled by a global symbol bound. -/
 theorem norm_boundedSelfAdjointBorelCalculusC_le'
@@ -98,7 +98,7 @@ theorem norm_boundedSelfAdjointBorelCalculusC_le'
   refine hC _ ?_
   change ((TauCeti.BorelCalculus.reCoord w : ℝ) : ℂ) ∈ spectrum ℂ A
   rw [coe_reCoord A hA w]
-  exact w.2
+  exact w.property
 
 omit [CompleteSpace H] in
 /-- Application of the full-domain realization is the original map. -/
@@ -141,7 +141,7 @@ theorem isClosed_realSpectrum_boundedSelfAdjoint
     IsClosed (realSpectrum A) := by
   have hpre : realSpectrum A = (fun r : ℝ => (r : ℂ)) ⁻¹' spectrum ℂ A := rfl
   rw [hpre]
-  exact (spectrum.isClosed A).preimage Complex.continuous_ofReal
+  exact (spectrum.isClosed ℂ A).preimage Complex.continuous_ofReal
 
 /-- The real spectrum is measurable. -/
 theorem measurableSet_realSpectrum_boundedSelfAdjoint
@@ -333,7 +333,7 @@ theorem bounded_boundedIdentitySymbol (A : H →L[ℂ] H) :
     exact norm_nonneg A
 
 /-- Every real spectral value of a bounded operator lies in the norm interval. -/
-theorem realSpectrum_subset_norm_Icc [Nontrivial H]
+theorem realSpectrum_subset_norm_Icc
     (A : H →L[ℂ] H) : realSpectrum A ⊆ Set.Icc (-‖A‖) ‖A‖ := by
   intro x hx
   change (x : ℂ) ∈ spectrum ℂ A at hx
@@ -342,13 +342,13 @@ theorem realSpectrum_subset_norm_Icc [Nontrivial H]
   exact abs_le.mp habs
 
 /-- The cut-off identity agrees with the identity on the real spectrum. -/
-theorem boundedIdentitySymbol_eq [Nontrivial H]
+theorem boundedIdentitySymbol_eq
     (A : H →L[ℂ] H) {x : ℝ} (hx : x ∈ realSpectrum A) :
     boundedIdentitySymbol A x = (x : ℂ) := by
   rw [boundedIdentitySymbol, Set.indicator_of_mem (realSpectrum_subset_norm_Icc A hx)]
 
 /-- The bounded calculus of the cut-off identity is the original operator. -/
-theorem boundedSelfAdjointBorelCalculusC_id [Nontrivial H]
+theorem boundedSelfAdjointBorelCalculusC_id
     (A : H →L[ℂ] H) (hA : A.IsSymmetric) :
     boundedSelfAdjointBorelCalculusC A hA (boundedIdentitySymbol A)
       (measurable_boundedIdentitySymbol A)
@@ -365,7 +365,7 @@ theorem boundedSelfAdjointBorelCalculusC_id [Nontrivial H]
     have hmem : TauCeti.BorelCalculus.reCoord w ∈ realSpectrum A := by
       change ((TauCeti.BorelCalculus.reCoord w : ℝ) : ℂ) ∈ spectrum ℂ A
       rw [coe_reCoord A hA w]
-      exact w.2
+      exact w.property
     change boundedIdentitySymbol A (TauCeti.BorelCalculus.reCoord w) = X w
     rw [boundedIdentitySymbol_eq A hmem]
     exact coe_reCoord A hA w
@@ -373,7 +373,7 @@ theorem boundedSelfAdjointBorelCalculusC_id [Nontrivial H]
 
 /-- The real identity symbol is bounded on the real spectrum by the operator
 norm. -/
-theorem identity_boundedOnSpectrum [Nontrivial H]
+theorem identity_boundedOnSpectrum
     (A : H →L[ℂ] H) : BoundedOnSpectrum A (fun x => x) := by
   refine ⟨‖A‖, norm_nonneg A, fun x hx => ?_⟩
   exact abs_le.mpr (realSpectrum_subset_norm_Icc A hx)
@@ -395,7 +395,7 @@ theorem boundedSelfAdjointBorelCalculus_norm_sub_le
     exact h x hx
 
 /-- The real Borel calculus of the identity is the original operator. -/
-theorem boundedSelfAdjointBorelCalculus_id [Nontrivial H]
+theorem boundedSelfAdjointBorelCalculus_id
     (A : H →L[ℂ] H) (hA : A.IsSymmetric) :
     boundedSelfAdjointBorelCalculus A hA (fun x => x) measurable_id
       (identity_boundedOnSpectrum A) = A := by

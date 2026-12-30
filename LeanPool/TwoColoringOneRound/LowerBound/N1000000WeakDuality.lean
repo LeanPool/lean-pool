@@ -45,7 +45,7 @@ def defaultMu : Nat × Array Int × Int := (0, #[], 0)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def muNumD (k : Mu) : Int :=
-  (muSupport.getD k.1 defaultMu).2.2
+  (muSupport.getD k.val defaultMu).2.2
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def muVal (k : Mu) : Q :=
@@ -53,11 +53,11 @@ def muVal (k : Mu) : Q :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def aVec (k : Mu) : Array Int :=
-  (muSupport.getD k.1 defaultMu).2.1
+  (muSupport.getD k.val defaultMu).2.1
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def aCoeffInt (k : Mu) (i : Var) : Int :=
-  coeffAt (aVec k) i.1
+  coeffAt (aVec k) i.val
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def aCoeff (k : Mu) (i : Var) : Q :=
@@ -73,11 +73,11 @@ def muSum : Q :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def S0Num (r : Block) : Array (Array Int) :=
-  S0Blocks.getD r.1 #[]
+  S0Blocks.getD r.val #[]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def SiNum (r : Block) (i : Var) : Array (Array Int) :=
-  (SiBlocks.getD r.1 #[]).getD i.1 #[]
+  (SiBlocks.getD r.val #[]).getD i.val #[]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def S0 (r : Block) : Matrix (Fin 3) (Fin 3) Q :=
@@ -120,7 +120,7 @@ theorem muVal_nonneg (k : Mu) : 0 ≤ muVal k := by
 private def innerNum (A B : Array (Array Int)) : Int :=
   (Finset.univ : Finset (Fin 3)).sum fun i =>
     (Finset.univ : Finset (Fin 3)).sum fun j =>
-      (matGet A i.1 j.1) * (matGet B i.1 j.1)
+      (matGet A i.val j.val) * (matGet B i.val j.val)
 
 private theorem frobInner_toMat3Scaled (A B : Array (Array Int)) :
     frobInner (toMat3Scaled D A) (toMat3Scaled D B)
@@ -153,14 +153,14 @@ private theorem muCoeff_eq_num (i : Var) :
     Finset.mul_sum]
 
 private theorem sum_array_entries {α : Type} (entries : Array α) (f : α → Int) :
-    (∑ i : Fin entries.size, f entries[i.1]) =
+    (∑ i : Fin entries.size, f entries[i.val]) =
       entries.foldl (fun acc entry => acc + f entry) 0 := by
   rw [← List.sum_ofFn]
-  change (List.ofFn (f ∘ (fun i : Fin entries.size => entries[i.1]))).sum = _
+  change (List.ofFn (f ∘ (fun i : Fin entries.size => entries[i.val]))).sum = _
   rw [← List.map_ofFn, ← Array.toList_ofFn, Array.ofFn_getElem,
     List.sum_eq_foldl, List.foldl_map, Array.foldl_toList]
 
-private theorem muCoeffNumD_eq_linNumD (i : Var) : muCoeffNumD i = linNumD i.1 := by
+private theorem muCoeffNumD_eq_linNumD (i : Var) : muCoeffNumD i = linNumD i.val := by
   unfold muCoeffNumD linNumD
   rw [← sum_array_entries]
   apply Finset.sum_congr rfl
@@ -171,11 +171,11 @@ private theorem muCoeffNumD_eq_linNumD (i : Var) : muCoeffNumD i = linNumD i.1 :
   exact mul_comm _ _
 
 private theorem muCoeff_eq_lin (i : Var) :
-    muCoeff i = (linNumD i.1 : Q) / (D : Q) := by
+    muCoeff i = (linNumD i.val : Q) / (D : Q) := by
   simp [muCoeff_eq_num i, muCoeffNumD_eq_linNumD i]
 
 private def zCoeffNumD2 (i : Var) : Int :=
-  ∑ r : Block, innerNum (ZBlocks.getD r.1 #[]) (SiNum r i)
+  ∑ r : Block, innerNum (ZBlocks.getD r.val #[]) (SiNum r i)
 
 private theorem fintype_sum_div_const {α : Type*} [Fintype α] (f : α → Q) (c : Q) :
     (∑ x : α, f x / c) = (∑ x : α, f x) / c := by
@@ -190,33 +190,33 @@ private theorem zCoeff_eq_num (i : Var) :
   classical
   have hstep :
       zCoeff i =
-        ∑ r : Block, (innerNum (ZBlocks.getD r.1 #[]) (SiNum r i) : Q) / ((D : Q) * (D : Q)) := by
+        ∑ r : Block, (innerNum (ZBlocks.getD r.val #[]) (SiNum r i) : Q) / ((D : Q) * (D : Q)) := by
     simp [zCoeff, Z, Si, frobInner_toMat3Scaled]
   rw [hstep, fintype_sum_div_const]
   simp [zCoeffNumD2]
 
-private theorem zCoeffNumD2_eq_psdNumD2 (i : Var) : zCoeffNumD2 i = psdNumD2 i.1 := by
+private theorem zCoeffNumD2_eq_psdNumD2 (i : Var) : zCoeffNumD2 i = psdNumD2 i.val := by
   fin_cases i <;> decide
 
 private theorem zCoeff_eq_psd (i : Var) :
-    zCoeff i = (psdNumD2 i.1 : Q) / ((D : Q) * (D : Q)) := by
+    zCoeff i = (psdNumD2 i.val : Q) / ((D : Q) * (D : Q)) := by
   simp [zCoeff_eq_num i, zCoeffNumD2_eq_psdNumD2 i]
 
 private def zSum0NumD2 : Int :=
-  ∑ r : Block, innerNum (ZBlocks.getD r.1 #[]) (S0Num r)
+  ∑ r : Block, innerNum (ZBlocks.getD r.val #[]) (S0Num r)
 
 private theorem zSum0_eq_num :
     zSum0 = ((zSum0NumD2 : Q) / ((D : Q) * (D : Q))) := by
   classical
   have hstep :
       zSum0 =
-        ∑ r : Block, (innerNum (ZBlocks.getD r.1 #[]) (S0Num r) : Q) / ((D : Q) * (D : Q)) := by
+        ∑ r : Block, (innerNum (ZBlocks.getD r.val #[]) (S0Num r) : Q) / ((D : Q) * (D : Q)) := by
     simp [zSum0, Z, S0, frobInner_toMat3Scaled]
   rw [hstep, fintype_sum_div_const]
   simp [zSum0NumD2]
 
 private def psdSumD2 : Int :=
-  ∑ r : Block, innerD2 (S0Blocks.getD r.1 #[]) (ZBlocks.getD r.1 #[])
+  ∑ r : Block, innerD2 (S0Blocks.getD r.val #[]) (ZBlocks.getD r.val #[])
 
 private theorem zSum0NumD2_eq_psdSumD2 : zSum0NumD2 = psdSumD2 := by decide
 
@@ -270,46 +270,46 @@ private theorem dualObjective_eq_expression :
     mul_comm, add_comm]
 
 private theorem stationarity (i : Var) :
-    (if i.1 = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i = 0 := by
+    (if i.val = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i = 0 := by
   classical
   -- Read the coordinate from the integer stationarity certificate.
-  have hInt : stationarityLHSD2 i.1 = -(c i.1) * ((D : Int) * (D : Int)) := by
+  have hInt : stationarityLHSD2 i.val = -(c i.val) * ((D : Int) * (D : Int)) := by
     have certificate := stationarityOK_true
     unfold stationarityOK at certificate
-    exact of_decide_eq_true (List.all_eq_true.mp certificate i.1 (List.mem_range.mpr i.isLt))
+    exact of_decide_eq_true (List.all_eq_true.mp certificate i.val (List.mem_range.mpr i.isLt))
   have hDne : (D : Q) ≠ 0 := by exact_mod_cast (show (D : Nat) ≠ 0 by decide)
   have hD2ne : ((D : Q) * (D : Q)) ≠ 0 := by simp [hDne]
   have hQ :
-      ((linNumD i.1 : Q) * (D : Q) - (psdNumD2 i.1 : Q)) =
-        (-(c i.1) : Q) * ((D : Q) * (D : Q)) := by
+      ((linNumD i.val : Q) * (D : Q) - (psdNumD2 i.val : Q)) =
+        (-(c i.val) : Q) * ((D : Q) * (D : Q)) := by
     simpa [stationarityLHSD2] using (show
-      (stationarityLHSD2 i.1 : Q) =
-        (-(c i.1) * ((D : Int) * (D : Int)) : Q) by
+      (stationarityLHSD2 i.val : Q) =
+        (-(c i.val) * ((D : Int) * (D : Int)) : Q) by
       exact_mod_cast hInt)
-  have hc : (-(c i.1) : Q) = if i.1 = edgeVar then (-1 : Q) else 0 := by
-    by_cases h : i.1 = edgeVar <;> simp [c, h]
+  have hc : (-(c i.val) : Q) = if i.val = edgeVar then (-1 : Q) else 0 := by
+    by_cases h : i.val = edgeVar <;> simp [c, h]
   -- Divide the `D^2`-cleared equality and rewrite the coefficients.
   have hDiv :
-      (linNumD i.1 : Q) / (D : Q) - (psdNumD2 i.1 : Q) / ((D : Q) * (D : Q))
-        = if i.1 = edgeVar then (-1 : Q) else 0 := by
+      (linNumD i.val : Q) / (D : Q) - (psdNumD2 i.val : Q) / ((D : Q) * (D : Q))
+        = if i.val = edgeVar then (-1 : Q) else 0 := by
     -- Clear denominators with `field_simp`; the resulting goal is exactly `hQ`.
     have h' :
-        (linNumD i.1 : Q) / (D : Q) - (psdNumD2 i.1 : Q) / ((D : Q) * (D : Q))
-          = (-(c i.1) : Q) := by
+        (linNumD i.val : Q) / (D : Q) - (psdNumD2 i.val : Q) / ((D : Q) * (D : Q))
+          = (-(c i.val) : Q) := by
       field_simp [hDne]
       -- `field_simp` produces `linNumD*D - psdNumD2 = -(c)*D^2`.
       simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using hQ
     simpa [hc] using h'
   calc
-    (if i.1 = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i
-        = (if i.1 = edgeVar then (1 : Q) else 0)
-            + ((linNumD i.1 : Q) / (D : Q)) - ((psdNumD2 i.1 : Q) / ((D : Q) * (D : Q))) := by
+    (if i.val = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i
+        = (if i.val = edgeVar then (1 : Q) else 0)
+            + ((linNumD i.val : Q) / (D : Q)) - ((psdNumD2 i.val : Q) / ((D : Q) * (D : Q))) := by
             simp [muCoeff_eq_lin i, zCoeff_eq_psd i, sub_eq_add_neg, add_assoc]
-    _ = (if i.1 = edgeVar then (1 : Q) else 0) + (if i.1 = edgeVar then (-1 : Q) else 0) := by
+    _ = (if i.val = edgeVar then (1 : Q) else 0) + (if i.val = edgeVar then (-1 : Q) else 0) := by
             -- Reassociate so that `hDiv` rewrites the parenthesized difference.
-            have := congrArg (fun t : Q => (if i.1 = edgeVar then (1 : Q) else 0) + t) hDiv
+            have := congrArg (fun t : Q => (if i.val = edgeVar then (1 : Q) else 0) + t) hDiv
             simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using this
-    _ = 0 := by by_cases h : i.1 = edgeVar <;> simp [h]
+    _ = 0 := by by_cases h : i.val = edgeVar <;> simp [h]
 
 theorem weakDuality (x : Var → Q) (hx : PrimalFeasibleForCertificate x) :
     dualObjective ≤ xEdge x := by
@@ -317,17 +317,17 @@ theorem weakDuality (x : Var → Q) (hx : PrimalFeasibleForCertificate x) :
   -- Sum the stationarity identities weighted by `x i`.
   have hstatSum :
       (∑ i : Var, x i *
-        ((if i.1 = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i)) = 0 := by
+        ((if i.val = edgeVar then (1 : Q) else 0) + muCoeff i - zCoeff i)) = 0 := by
     simp [stationarity]
   -- Edge contribution.
   have hedge :
-      (∑ i : Var, x i * (if i.1 = edgeVar then (1 : Q) else 0)) = xEdge x := by
+      (∑ i : Var, x i * (if i.val = edgeVar then (1 : Q) else 0)) = xEdge x := by
     let e : Var := ⟨edgeVar, by decide⟩
     have :
-        (∑ i : Var, x i * (if i.1 = edgeVar then (1 : Q) else 0)) = x e := by
+        (∑ i : Var, x i * (if i.val = edgeVar then (1 : Q) else 0)) = x e := by
       refine (Finset.sum_eq_single e ?_ ?_).trans ?_
       · intro i _ hi
-        have : i.1 ≠ edgeVar := by
+        have : i.val ≠ edgeVar := by
           intro hEq
           apply hi
           apply Fin.ext
@@ -396,7 +396,7 @@ theorem weakDuality (x : Var → Q) (hx : PrimalFeasibleForCertificate x) :
         - (∑ k : Mu, (muVal k) * aDot k x)
           + ∑ r : Block, frobInner (Z r) (∑ i : Var, x i • Si r i) := by
     have h0' :
-        (∑ i : Var, x i * (if i.1 = edgeVar then (1 : Q) else 0))
+        (∑ i : Var, x i * (if i.val = edgeVar then (1 : Q) else 0))
           + (∑ i : Var, x i * muCoeff i) - (∑ i : Var, x i * zCoeff i) = 0 := by
       -- Expand the summand `x i * (edge + mu - z)` and distribute sums.
       simpa [sub_eq_add_neg,

@@ -34,6 +34,7 @@ def distillationScaleCP (c : ℝ) (hc : 0 ≤ c) (T : E →CP F) : E →CP F whe
       apply CStarMatrix.ext
       intro i j
       rfl
+    change 0 ≤ M.map (c • T.toLinearMap)
     rw [he]
     exact smul_nonneg hc (T.map_cstarMatrix_nonneg' k M hM)
 

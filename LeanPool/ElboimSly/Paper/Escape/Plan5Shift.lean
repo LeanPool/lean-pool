@@ -152,7 +152,7 @@ theorem ent5_succ_eq_escEntry (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (h
           ℓ.succ = ent5 n tn u β' i hlog ν ((ℓ : ℕ) + 1) :=
         CycPlan.ideal_apply _ _ (m + 1) ℓ.succ
       rw [h1]
-      exact ih ℓ ℓ.2 (by have := ℓ.2; omega)
+      exact ih ℓ ℓ.isLt (by have := ℓ.isLt; omega)
     have hdat : (ent5 n tn u β' i hlog ν (m + 1)).data =
         (((0 : ℕ), escPoint n (escJ n) u (m + 1), (β' : ℝ), true) : CycData ℕ (k + 2)) :=
       ent5_data_mid n tn u β' i hlog ν (by omega) hm

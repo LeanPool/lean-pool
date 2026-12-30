@@ -36,7 +36,7 @@ private theorem hcurv₀ :
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
             BandCircle), ∀ (T₀ : ProtoTile), (BandOrderedGeneralLayoutCertificate q cfg C₀ T₀) →
-            (1 < C₀.1.1.1) ) := by
+            (1 < C₀.val.val.1) ) := by
   classical
   intro q cfg C₀ T₀ cert
   have h := cfg.childLarge
@@ -176,11 +176,12 @@ private theorem hdomainT :
       classical
       exact
         ∀ (C₀ : BandCircle), ∀ (T₀ : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (C : BandCircle), ∀
-            (T : ProtoTile), ∀ (h : PartialOdometer), (TileSubodometer C₀.1.1 C.1.1 T₀ T h₀ h) →
+            (T : ProtoTile), ∀ (h : PartialOdometer),
+            (TileSubodometer C₀.val.val C.val.val T₀ T h₀ h) →
             ((h.domain : Set GaussianInt) = FootprintVertices T) ) := by
   classical
   intro C₀ T₀ h₀ C T h hsub
-  exact PositiveCurvatureTileOdometerDomain C.1.1 T h C.property
+  exact PositiveCurvatureTileOdometerDomain C.val.val T h C.property
       hsub.2.1
 
 private theorem hdomainFresh :
@@ -427,13 +428,13 @@ theorem P4261T1CentralCoordinates
     {C₀ : BandCircle} {T₀ : ProtoTile}
     (cert : BandOrderedGeneralLayoutCertificate q cfg C₀ T₀)
     (h₀ : PartialOdometer) (C : BandCircle) (T : ProtoTile) (h : PartialOdometer)
-    (hsub : TileSubodometer C₀.1.1 C.1.1 T₀ T h₀ h) :
+    (hsub : TileSubodometer C₀.val.val C.val.val T₀ T h₀ h) :
     ∃ b : PeriodicSubtileIndex, b.first = 0 ∧ b.second = 0 ∧
       Nonempty (P4261T1PlacedOdometer cert h₀ C T h b) := by
 -- BODY
   classical
-  have hroot : TileOdometer C₀.1.1 T₀ h₀ := hsub.1
-  have hcurv₀ : 1 < C₀.1.1.1 := CentralCoordinateGeometry.hcurv₀ q cfg C₀ T₀ cert
+  have hroot : TileOdometer C₀.val.val T₀ h₀ := hsub.1
+  have hcurv₀ : 1 < C₀.val.val.1 := CentralCoordinateGeometry.hcurv₀ q cfg C₀ T₀ cert
   obtain ⟨q', i', hs, S', hs', hq', hq'₀, hq'i', hband₀,
     hchild', hcells', hfoot', hcent', hdom', hvalue', hcompat', hslope',
     hselectedCells, hselectedDomain, hselectedValue⟩ :=
@@ -511,12 +512,12 @@ theorem P4261T1CentralCoordinates
     simp [TileCentroid, hparentNonempty, hcellsT]
   have hlIndex : (slot l).1 = j := congrArg Prod.fst hl
   have hlSign : (slot l).2 = hs := congrArg Prod.snd hl
-  have hCeq : C.1.1 = q j.succ := hq'i'.symm.trans hparent
+  have hCeq : C.val.val = q j.succ := hq'i'.symm.trans hparent
   refine ⟨b, ?_, ?_, ⟨?_⟩⟩
   · simp [b]
   · simp [b]
   · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · change C.1.1 = q (slot l).1.succ
+    · change C.val.val = q (slot l).1.succ
       simpa only [hlIndex] using hCeq
     · exact hsub.2.1
     · rw [hcellsT, hoccCells]

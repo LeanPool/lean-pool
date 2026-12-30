@@ -1056,7 +1056,7 @@ theorem NOT_COPLANAR_R3 (s : Set V3) (h : ¬Coplanar s) :
     have hle := (Submodule.finrank_mono (le_top : vectorSpan ℝ s ≤ ⊤)).trans_eq
       ((finrank_top ℝ V3).trans finrank_euclideanSpace_fin)
     rw [affDim_ne_empty hne] at hge3; omega
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.1 hne
   have htop : affineSpan ℝ s = ⊤ :=
     (AffineSubspace.direction_eq_top_iff_of_nonempty ⟨x, mem_affineSpan ℝ hx⟩).1
       (direction_affineSpan ℝ s ▸ Submodule.eq_top_of_finrank_eq

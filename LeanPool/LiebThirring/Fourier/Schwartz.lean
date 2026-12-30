@@ -33,7 +33,7 @@ omit [CompleteSpace H] in
 theorem lintegral_norm_sq_eq_ofReal_integral (f : 𝓢(V, H)) :
     (∫⁻ x, (‖f x‖₊ : ℝ≥0∞) ^ 2) = ENNReal.ofReal (∫ x, ‖f x‖ ^ 2) := by
   rw [ofReal_integral_eq_lintegral_ofReal
-    ((f.memLp 2 (volume : Measure V)).integrable_norm_pow (by decide))
+    ((f.memLp 2 two_ne_zero (volume : Measure V)).integrable_norm_pow (by decide))
     (Filter.Eventually.of_forall (fun x => sq_nonneg ‖f x‖))]
   apply lintegral_congr
   intro x

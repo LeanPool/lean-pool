@@ -116,7 +116,7 @@ noncomputable def classicalSmoothWordJointPath
   let D := classicalJointWordDerivative w g
   let f : Icc (0 : ℝ) 1 → Vec 2 → ℂ := fun t x => (D (t, x) : ℂ)
   have hmap : Continuous (fun p : Icc (0 : ℝ) 1 × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    continuous_subtype_val.prodMap continuous_id
+    continuous_subtypeVal.prodMap continuous_id
   have hmem (p : Icc (0 : ℝ) 1 × Vec 2) :
       ((p.1 : ℝ), p.2) ∈ classicalHalfSpace := ⟨p.1.property.1, trivial⟩
   have hf : Continuous (Function.uncurry f) := by
@@ -333,7 +333,7 @@ theorem classicalGalerkinSmoothWordRhsJointPath_apply
       _ = (classicalWordDerivative ([0, 0] ++ w) u y : ℂ) +
           (classicalWordDerivative ([1, 1] ++ w) u y : ℂ) := by
         simp only [Fin.sum_univ_two]
-        simp only [ContinuousMap.add_apply]
+        simp only [add_apply]
         rw [hwordU, hwordU]
       _ = _ := by
         rw [← Complex.ofReal_add]
@@ -347,7 +347,7 @@ theorem classicalGalerkinSmoothWordRhsJointPath_apply
       ∑ i : Fin 2, classicalGalerkinWordFourierContinuousPath φ hφ κ hκ F hF hFper
         θ₀ hθ₀ hθ₀per ([i, i] ++ w) (t, x) =
       (AVenhance.spaceLap (classicalWordDerivative w u) y : ℂ) := by
-    simpa only [ContinuousMap.sum_apply] using hLapPath'
+    simpa only [sum_apply] using hLapPath'
   have htransport := classicalWordDerivative_transport w b u hb hu
   have hcomponent (j : Fin 2) :
       ((classicalWordSplits w).map (fun p =>
@@ -362,8 +362,8 @@ theorem classicalGalerkinSmoothWordRhsJointPath_apply
       induction L with
       | nil => simp
       | cons p L ih =>
-        simp only [List.map_cons, List.sum_cons, ContinuousMap.add_apply,
-          ContinuousMap.mul_apply]
+        simp only [List.map_cons, List.sum_cons, add_apply,
+          mul_apply]
         rw [hdriftPath p.1 j, hwordU (p.2 ++ [j]), ih]
         simp [classicalWordProductTerm, hsplit, Complex.ofReal_add,
           Complex.ofReal_mul]
@@ -375,7 +375,7 @@ theorem classicalGalerkinSmoothWordRhsJointPath_apply
     calc
       _ = ∑ j : Fin 2, (classicalWordProductExpansion w (fun z => b z j)
           (fun z => AVenhance.spaceGrad u z j) y : ℂ) := by
-        simp only [ContinuousMap.sum_apply]
+        simp only [sum_apply]
         apply Finset.sum_congr rfl
         intro j hj
         exact hcomponent j
@@ -395,13 +395,13 @@ theorem classicalGalerkinSmoothWordRhsJointPath_apply
           classicalGalerkinWordFourierContinuousPath φ hφ κ hκ F hF hFper
             θ₀ hθ₀ hθ₀per (p.2 ++ [j]))).sum (t, x) =
       (classicalWordDerivative w (classicalTransport b u) y : ℂ) := by
-    simpa only [ContinuousMap.sum_apply] using htransportPath'
+    simpa only [sum_apply] using htransportPath'
   have hlap : classicalWordDerivative w (fun z => AVenhance.spaceLap u z) =
       fun z => AVenhance.spaceLap (classicalWordDerivative w u) z :=
     classicalWordDerivative_spaceLap w u hu
   simp only [classicalGalerkinSmoothWordRhsJointPath]
-  simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply, ContinuousMap.mul_apply,
-    ContinuousMap.sum_apply]
+  simp only [add_apply, sub_apply, mul_apply,
+    sum_apply]
   simp only [ContinuousMap.const_apply]
   rw [hforcePath, hLapPathEval, htransportPathEval]
   have hpoint := congrArg (fun f : Vec 2 → ℝ => (f y : ℂ)) hlinear

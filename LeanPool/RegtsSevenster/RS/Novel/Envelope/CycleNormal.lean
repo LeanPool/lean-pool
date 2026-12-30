@@ -43,11 +43,9 @@ theorem fullCycleType_sum {n : ℕ} (π : Perm (Fin n)) :
     (fullCycleType π).sum = n := by
   rw [fullCycleType, Multiset.sum_add,
     Multiset.sum_replicate, smul_eq_mul, mul_one]
-  have h1 := π.sum_cycleType
-  have h2 : π.support.card ≤ n := by
-    have := Finset.card_le_card
-      (Finset.subset_univ π.support)
-    rwa [Finset.card_univ, Fintype.card_fin] at this
+  have h : π.cycleType.sum ≤ n := by
+    rw [π.sum_cycleType]
+    exact (Finset.card_le_univ _).trans_eq (Fintype.card_fin n)
   omega
 
 /-! ## The cycle type of a block sum -/

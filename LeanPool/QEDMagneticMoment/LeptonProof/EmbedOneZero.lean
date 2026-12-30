@@ -48,14 +48,14 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 /-- Every fermion field of a vertex lies on the `σ`-cycle of an external field: no fermion line
 of `C` is closed. -/
 def Reaches (C : Contraction nf nA κ) : Prop :=
-  ∀ t : Wick.FermionVertex κ, ∃ i : Fin nf, C.1.1.SameCycle (.inl i) (.inr t)
+  ∀ t : Wick.FermionVertex κ, ∃ i : Fin nf, C.val.1.SameCycle (.inl i) (.inr t)
 
 /-- The constant flavouring at the open-line flavour. -/
 def constFlavoring {F : Type} (Φ : Flavors F) (κ : Fin N → Wick.VertexKind) : Flavoring Φ κ :=
   ⟨fun _ => Φ.openLine, fun _ _ => rfl⟩
 
 theorem constFlavoring_apply {F : Type} (Φ : Flavors F) (t : Wick.FermionVertex κ) :
-    (constFlavoring Φ κ).1 t = Φ.openLine := rfl
+    (constFlavoring Φ κ).val t = Φ.openLine := rfl
 
 theorem fermionFlavor_constFlavoring {F : Type} (Φ : Flavors F)
     (a : Fin nf ⊕ Wick.FermionVertex κ) : fermionFlavor Φ (constFlavoring Φ κ) a = Φ.openLine := by
@@ -68,9 +68,9 @@ theorem preserves_constFlavoring {F : Type} (Φ : Flavors F) (C : Contraction nf
 /-- A preserved flavouring is constant on the cycles of `σ`. -/
 theorem fermionFlavor_eq_of_sameCycle {F : Type} {Φ : Flavors F} {C : Contraction nf nA κ}
     {φ : Flavoring Φ κ} (hφ : Preserves Φ C φ) {a b : Fin nf ⊕ Wick.FermionVertex κ}
-    (hab : C.1.1.SameCycle a b) : fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
+    (hab : C.val.1.SameCycle a b) : fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
   have key : ∀ (z : ℤ) (x : Fin nf ⊕ Wick.FermionVertex κ),
-      fermionFlavor Φ φ ((C.1.1 ^ z) x) = fermionFlavor Φ φ x := by
+      fermionFlavor Φ φ ((C.val.1 ^ z) x) = fermionFlavor Φ φ x := by
     intro z
     induction z using Int.induction_on with
     | zero => intro x; rfl
@@ -80,8 +80,8 @@ theorem fermionFlavor_eq_of_sameCycle {F : Type} {Φ : Flavors F} {C : Contracti
     | pred z ih =>
       intro x
       rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
-      have := hφ (C.1.1⁻¹ x)
-      have hx : C.1.1 (C.1.1⁻¹ x) = x := by simp
+      have := hφ (C.val.1⁻¹ x)
+      have hx : C.val.1 (C.val.1⁻¹ x) = x := by simp
       rwa [hx, eq_comm] at this
   obtain ⟨z, rfl⟩ := hab
   exact (key z a).symm
@@ -177,7 +177,7 @@ theorem reaches_of_one_zero {N : ℕ} {κ : Fin N → Wick.VertexKind}
       obtain ⟨a, b, hab⟩ := QED.WickModel.IsOnePI.exists_isSelfEnergyLoop hC
       intro t
       refine ⟨0, ?_⟩
-      have ha : C.1.1.SameCycle (.inl 0) (.inr (QED.WickModel.fv2 a)) :=
+      have ha : C.val.1.SameCycle (.inl 0) (.inr (QED.WickModel.fv2 a)) :=
         sameCycle_of_apply_eq hab.psi_out
       rcases QED.WickModel.fv2_eq_or a b hab.ne t with rfl | rfl
       · exact ha

@@ -25,503 +25,840 @@ open Heilbronn.CertificateData
 
 open Cert Cert.Expr Cover Model
 
+/-- A subtree of the checked exact-hull cover. -/
+noncomputable def coverPart20Subtree1 : Cover.Tree Split :=
+  .node (.vertex 7 3) [
+    .node (.vertex 7 4) [
+      .node (.vertex 8 5) [
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2614)]]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2615)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2616)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2617)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8)
+          [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2618)]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8)
+          [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.cert (certificate2619)]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2620)]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
+          [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
+          [.cert (certificate2621)]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2622)]]]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [
+        .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
+          [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2623)]]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2624)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2625)]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2626)]]]]]]]]]]]]]]]]]]]]]]]]
+
+/-- A subtree of the checked exact-hull cover. -/
+noncomputable def coverPart20Subtree2 : Cover.Tree Split :=
+  .node (.vertex 7 1) [
+    .node (.vertex 7 3) [],
+    .node (.vertex 7 3) [.node (.vertex 7 4) []],
+    .node (.vertex 7 3) [
+      .node (.vertex 7 4) [
+        .node (.vertex 8 5) [
+          .node (.vertex 8 2) [
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2653)]]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2654)]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2655)]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+            []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2656)]]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2657)]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
+            [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2658)]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8)
+            [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2659)]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
+            [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2660)]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8)
+            [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.cert (certificate2661)]]]]]]]]]]]]]]],
+          .node (.vertex 8 2) [
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+            3) []],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [
+          .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
+            [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2662)]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+            []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+            3) []],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2663)]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 1 6 8) [
+          .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2664)]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 1 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 4 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+            [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2665)]]]]]]]]]]]]]]]]]]]]]]
+
+/-- A subtree of the checked exact-hull cover. -/
+noncomputable def coverPart20Subtree3 : Cover.Tree Split :=
+  .node (.vertex 7 3) [
+    .node (.vertex 7 4) [
+      .node (.vertex 8 5) [
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+          [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2588)]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2589)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2590)]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8)
+          [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+          [.cert (certificate2591)]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8)
+          [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
+          [.cert (certificate2592)]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2593)]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
+          [.cert (certificate2594)]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2595)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2596)]]]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [
+        .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
+          [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2597)]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2598)]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2599)]]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 0 6 7) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 3 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2600)]]]]]]]]]]]]]]]]]]]]]]]]
+
+/-- A subtree of the checked exact-hull cover. -/
+noncomputable def coverPart20Subtree4 : Cover.Tree Split :=
+  .node (.vertex 7 1) [
+    coverPart20Subtree3,
+    .node (.vertex 7 3) [
+      .node (.vertex 7 4) [
+        .node (.vertex 8 5) [
+          .node (.vertex 8 2) [
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [
+          .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2601)]]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+            [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2602)]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2603)]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+            []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
+            [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
+            [.cert (certificate2604)]]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [.node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7)
+            [.node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+            [.cert (certificate2605)]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+            [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2606)]]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [.node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7)
+            [.node (.pair 2 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
+            [.cert (certificate2607)]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2608)]]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+            [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+            [.cert (certificate2609)]]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 2) [
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+            3) []],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2610)]]]]]]]]]]]]]]],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+            []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+          .node (.vertex 8 0) [
+          .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+            3) []],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+            [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2611)]]]]]]]]]]]],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 1 6 8) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2612)]]]]]]]]]]]]]]]]],
+          .node (.vertex 8 1) [
+          .node (.vertex 8 3) [],
+          .node (.vertex 8 3) [.node (.vertex 8 4) []],
+          .node (.vertex 8 3) [
+          .node (.vertex 8 4) [
+          .node (.pair 0 6 7) [
+          .node (.pair 2 6 7) [
+          .node (.pair 3 6 7) [
+          .node (.pair 5 6 7) [
+          .node (.pair 0 6 8) [
+          .node (.pair 1 6 8) [
+          .node (.pair 2 6 8) [
+          .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+            [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+            [.cert (certificate2613)]]]]]]]]]]]]]]]]]]]]]]],
+    coverPart20Subtree1]
+
+/-- A subtree of the checked exact-hull cover. -/
+noncomputable def coverPart20Subtree5 : Cover.Tree Split :=
+  .node (.vertex 7 3) [
+    .node (.vertex 7 4) [
+      .node (.vertex 8 5) [
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2640)]]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
+          [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2641)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8)
+          [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2642)]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2643)]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2644)]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+          [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
+          [.cert (certificate2645)]]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [.node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7)
+          [.node (.pair 2 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2646)]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [.node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7)
+          [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.cert (certificate2647)]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
+          [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 4 7 8)
+          [.cert (certificate2648)]]]]]]]]]]]]]]]],
+        .node (.vertex 8 2) [
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 2 6 8) [
+        .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8)
+          [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2649)]]]]]]]]]]]]]]],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []]],
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
+          []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
+        .node (.vertex 8 0) [
+        .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
+          3) []],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2650)]]]]]]]]]]]]],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
+          [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2651)]]]]]]]]]]]]]],
+        .node (.vertex 8 1) [
+        .node (.vertex 8 3) [],
+        .node (.vertex 8 3) [.node (.vertex 8 4) []],
+        .node (.vertex 8 3) [
+        .node (.vertex 8 4) [
+        .node (.pair 1 6 7) [
+        .node (.pair 2 6 7) [
+        .node (.pair 4 6 7) [
+        .node (.pair 5 6 7) [
+        .node (.pair 0 6 8) [
+        .node (.pair 1 6 8) [
+        .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
+          [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
+          [.cert (certificate2652)]]]]]]]]]]]]]]]]]]]]]]
+
 /-- A subtree of the cover (2856 certificate terms). -/
 noncomputable def coverPart20 : Cover.Tree Split :=
   .node (.vertex 7 0) [
-    .node (.vertex 7 1) [
-      .node (.vertex 7 3) [
-        .node (.vertex 7 4) [
-          .node (.vertex 8 5) [
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2588)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2589)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2590)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8)
-              [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.cert (certificate2591)]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2592)]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2593)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2594)]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2595)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2596)]]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [
-            .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
-              [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2597)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2598)]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2599)]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2600)]]]]]]]]]]]]]]]]]]]]]]]],
-      .node (.vertex 7 3) [
-        .node (.vertex 7 4) [
-          .node (.vertex 8 5) [
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2601)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2602)]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2603)]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2604)]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [.node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7)
-              [.node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.cert (certificate2605)]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2606)]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [.node (.pair 2 6 7) [.node (.pair 3 6 7) [.node (.pair 5 6 7)
-              [.node (.pair 2 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2607)]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2608)]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2609)]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2610)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2611)]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2612)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2613)]]]]]]]]]]]]]]]]]]]]]]],
-      .node (.vertex 7 3) [
-        .node (.vertex 7 4) [
-          .node (.vertex 8 5) [
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2614)]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2615)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2616)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2617)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2618)]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8)
-              [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.cert (certificate2619)]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2620)]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2621)]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2622)]]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [
-            .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
-              [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2623)]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2624)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2625)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 3 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2626)]]]]]]]]]]]]]]]]]]]]]]]]],
+    coverPart20Subtree4,
     .node (.vertex 7 1) [
       .node (.vertex 7 3) [],
       .node (.vertex 7 3) [
@@ -646,325 +983,8 @@ noncomputable def coverPart20 : Cover.Tree Split :=
             .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
               [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
               [.cert (certificate2639)]]]]]]]]]]]]]]]]]]]]],
-      .node (.vertex 7 3) [
-        .node (.vertex 7 4) [
-          .node (.vertex 8 5) [
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2640)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2641)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2642)]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2643)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2644)]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8)
-              [.cert (certificate2645)]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [.node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7)
-              [.node (.pair 2 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2646)]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [.node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7)
-              [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.cert (certificate2647)]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2648)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 1 7 8)
-              [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2649)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2650)]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2651)]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2652)]]]]]]]]]]]]]]]]]]]]]]],
-    .node (.vertex 7 1) [
-      .node (.vertex 7 3) [],
-      .node (.vertex 7 3) [.node (.vertex 7 4) []],
-      .node (.vertex 7 3) [
-        .node (.vertex 7 4) [
-          .node (.vertex 8 5) [
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2653)]]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2654)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 2 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2655)]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2656)]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2657)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [
-            .node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2658)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 2 6 8)
-              [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2659)]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 1 6 8) [.node (.pair 2 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 4 7 8)
-              [.cert (certificate2660)]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [.node (.pair 4 6 7) [.node (.pair 5 6 7) [.node (.pair 0 6 8)
-              [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.cert (certificate2661)]]]]]]]]]]]]]]],
-            .node (.vertex 8 2) [
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [
-            .node (.pair 3 6 8) [
-            .node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8) [.node (.pair 1 7 8)
-              [.node (.pair 2 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2662)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []]],
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [.node (.vertex 8 4)
-              []], .node (.vertex 8 3) [.node (.vertex 8 4) []]]],
-            .node (.vertex 8 0) [
-            .node (.vertex 8 1) [.node (.vertex 8 3) [], .node (.vertex 8 3) [], .node (.vertex 8
-              3) []],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 5 6 8) [.node (.pair 0 7 8)
-              [.node (.pair 1 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2663)]]]]]]]]]]]]]]],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 1 6 8) [
-            .node (.pair 2 6 8) [.node (.pair 3 6 8) [.node (.pair 4 6 8) [.node (.pair 5 6 8)
-              [.node (.pair 0 7 8) [.node (.pair 3 7 8) [.node (.pair 4 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2664)]]]]]]]]]]]]]]]]],
-            .node (.vertex 8 1) [
-            .node (.vertex 8 3) [],
-            .node (.vertex 8 3) [.node (.vertex 8 4) []],
-            .node (.vertex 8 3) [
-            .node (.vertex 8 4) [
-            .node (.pair 0 6 7) [
-            .node (.pair 1 6 7) [
-            .node (.pair 2 6 7) [
-            .node (.pair 4 6 7) [
-            .node (.pair 5 6 7) [
-            .node (.pair 0 6 8) [.node (.pair 1 6 8) [.node (.pair 2 6 8) [.node (.pair 3 6 8)
-              [.node (.pair 4 6 8) [.node (.pair 5 6 8) [.node (.pair 3 7 8) [.node (.pair 5 7 8)
-              [.cert (certificate2665)]]]]]]]]]]]]]]]]]]]]]]]
+      coverPart20Subtree5],
+    coverPart20Subtree2]
 
 theorem part_1_0_1_1_0_0_0_1_ok : checkTree spec (pathFacts spec [] [(.vertex 6 5, 1), (.vertex 6
     2, 0), (.vertex 6 0, 1), (.vertex 6 1, 1), (.vertex 6 3, 0), (.vertex 6 4, 0), (.vertex 7 5,

@@ -109,7 +109,7 @@ theorem measurable_selectedPair (hPF : IsIIDWeights P F) (π : RoadPair P g n) (
   let _ := worldMeasurableSpace π.U BlockLabel
   refine measurable_to_countable' fun c => ?_
   have : selectedPair π L φ m ⁻¹' {c} = {x | 2 * selectedBit π L φ m x + selectedBit π L φ (m + 1)
-    x = c.1} := by
+    x = c.val} := by
     ext x
     simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq, Fin.ext_iff, selectedPair]
   rw [this]
@@ -126,7 +126,7 @@ theorem measurable_longPortionWalk (hPF : IsIIDWeights P F) (π : RoadPair P g n
   let _ := worldMeasurableSpace π.U BlockLabel
   let _ := worldMeasurableSpace π.U (Bool × ℤ)
   have hR : Measurable (fun x : World π.U BlockLabel =>
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1) :=
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val) :=
     (copyMeasurable_walk π _).comp (measurable_completionWorld hPF π L .primary)
   have key := measurable_select_nodes (measurable_primaryNode hPF π L φ j)
     (measurable_primaryNode hPF π L φ (j + 1))
@@ -161,7 +161,7 @@ theorem measurable_rowWalk (hPF : IsIIDWeights P F) (π : RoadPair P g n) (L : �
   let _ := worldMeasurableSpace π.U (Bool × ℤ)
   have hP := measurable_completionWorld hPF π L .primary
   have hR (c : RoadCopy (Bool × ℤ)) : Measurable (fun x : World π.U BlockLabel =>
-      (copyWalk π c (completionWorld π L .primary x)).1) := (copyMeasurable_walk π _).comp hP
+      (copyWalk π c (completionWorld π L .primary x)).val) := (copyMeasurable_walk π _).comp hP
   have key := measurable_select_nodes (measurable_primaryNode hPF π L φ j)
     (measurable_primaryNode hPF π L φ (j + 1))
     (G := fun a b x => match a, b with

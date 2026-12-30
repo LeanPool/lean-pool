@@ -84,7 +84,7 @@ theorem lpDiagonalFinite_apply [DecidableEq J] (c : J → ℂ) (s : Finset J)
   rw [h, show ((∑ i ∈ s, lp.single 2 i (c i * a i) : lp (fun _ : J ↦ ℂ) 2) j) =
       ∑ i ∈ s, (lp.single 2 i (c i * a i) : lp (fun _ : J ↦ ℂ) 2) j by
     simpa only [Finset.sum_apply] using congrFun
-      (lp.coeFn_sum (fun i ↦ lp.single 2 i (c i * a i)) s) j]
+      (FunLike.coe_sum s (fun i ↦ lp.single 2 i (c i * a i))) j]
   by_cases hj : j ∈ s
   · rw [ite_eq_left hj, Finset.sum_eq_single j]
     · exact lp.single_apply_self 2 j _

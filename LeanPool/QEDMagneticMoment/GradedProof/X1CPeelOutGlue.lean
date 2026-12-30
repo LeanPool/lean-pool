@@ -49,33 +49,33 @@ variable {N N₁ N₂ nA : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ �
 /-! ### The externals of the glue -/
 
 theorem peelOut_glueOut_out {x : Wick.FermionVertex (rightKinds κ e)}
-    (hx : C₂.1.1 (.inl 0) = .inr x) :
-    (glueOut e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inr x)) :=
+    (hx : C₂.val.1 (.inl 0) = .inr x) :
+    (glueOut e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inr x)) :=
   glueOut_right C₁ C₂ (x := .inl 0) hx
 
 theorem peelOut_glueOut_in {y : Wick.FermionVertex (leftKinds κ e)}
-    (hy : C₁.1.1 (.inr y) = .inl 0) :
-    (glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
+    (hy : C₁.val.1 (.inr y) = .inl 0) :
+    (glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
   rw [glueOut_left, hy]
   rfl
 
 theorem peelOut_glueOut_photon (j : Fin nA) :
-    (glueOut e C₁ C₂).1.2 (.inl j) = pL κ e nA (.inl (C₁.1.2 (.inl j))) :=
+    (glueOut e C₁ C₂).val.2 (.inl j) = pL κ e nA (.inl (C₁.val.2 (.inl j))) :=
   gluePhotons_left C₁ C₂ (.inl j)
 
 theorem peelOut_glueOut_photonExt {j : Fin nA} {a' : Wick.PhotonSlot κ}
-    (h : (glueOut e C₁ C₂).1.2 (.inl j) = .inr a') :
-    ∃ a₁, C₁.1.2 (.inl j) = .inr a₁ ∧ a'.1 = e (.inl a₁.1) := by
+    (h : (glueOut e C₁ C₂).val.2 (.inl j) = .inr a') :
+    ∃ a₁, C₁.val.2 (.inl j) = .inr a₁ ∧ a'.1 = e (.inl a₁.1) := by
   rw [peelOut_glueOut_photon] at h
-  rcases h₁ : C₁.1.2 (.inl j) with j' | a₁
+  rcases h₁ : C₁.val.2 (.inl j) with j' | a₁
   · rw [h₁, pL_inl_inl] at h
     exact absurd h Sum.inl_ne_inr
   · rw [h₁, pL_inl_inr] at h
     exact ⟨a₁, rfl, by rw [← Sum.inr_injective h]; rfl⟩
 
 theorem peelOut_glueOut_photonExt' {j : Fin nA} {a₁ : Wick.PhotonSlot (leftKinds κ e)}
-    (h : C₁.1.2 (.inl j) = .inr a₁) :
-    (glueOut e C₁ C₂).1.2 (.inl j) = .inr (psSplit κ e (.inl a₁)) := by
+    (h : C₁.val.2 (.inl j) = .inr a₁) :
+    (glueOut e C₁ C₂).val.2 (.inl j) = .inr (psSplit κ e (.inl a₁)) := by
   rw [peelOut_glueOut_photon, h, pL_inl_inr]
 
 /-- **The out-leg glue of attached pieces is attached.** -/
@@ -86,7 +86,7 @@ theorem peelOut_glueOut_attached (hA₁ : ExternalsAttached C₁) (hA₂ : Exter
   · rw [Subsingleton.elim i 0, peelOut_glueOut_out C₁ C₂ hx] at h
     exact Sum.inr_ne_inl h
   · rw [peelOut_glueOut_photon] at h
-    rcases h₁ : C₁.1.2 (.inl i) with j' | a₁
+    rcases h₁ : C₁.val.2 (.inl i) with j' | a₁
     · exact hA₁.2 i j' h₁
     · rw [h₁, pL_inl_inr] at h
       exact Sum.inr_ne_inl h
@@ -94,7 +94,7 @@ theorem peelOut_glueOut_attached (hA₁ : ExternalsAttached C₁) (hA₂ : Exter
 /-! ### The bridge of the glue -/
 
 variable {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0) (he : IsShuffle e)
 
 /-- The bridge of `glueOut` as a fermion line. -/
 def peelOutBridge : FermionLine (glueOut e C₁ C₂) := fermionLineOut C₁ C₂ ha hc (.inr (.inr ()))
@@ -102,17 +102,17 @@ def peelOutBridge : FermionLine (glueOut e C₁ C₂) := fermionLineOut C₁ C�
 theorem peelOutBridge_eq :
     (lineSplitOut C₁ C₂ ha hc he).peelBridge = .inl (peelOutBridge C₁ C₂ ha hc) := rfl
 
-theorem peelOutBridge_head : (peelOutBridge C₁ C₂ ha hc).1.1 = e (.inr c.1) := rfl
+theorem peelOutBridge_head : (peelOutBridge C₁ C₂ ha hc).val.val = e (.inr c.val) := rfl
 
-theorem peelOutBridge_tail : (peelOutBridge C₁ C₂ ha hc).tail.1 = e (.inl a.1) := by
+theorem peelOutBridge_tail : (peelOutBridge C₁ C₂ ha hc).tail.val = e (.inl a.val) := by
   rw [peelOutBridge, fermionLineOut_bridge_tail]
   rfl
 
 include he in
 theorem peelOut_glueOut_head_right {v : Fin N}
     (h : ReflTransGen (Joined (glueOut e C₁ C₂) {.inl (peelOutBridge C₁ C₂ ha hc)})
-      (e (.inr c.1)) v) : ∃ r, v = e (.inr r) :=
-  (lineSplitOut C₁ C₂ ha hc he).peel_proj_right_mem (a := a.1) (c := c.1) (.inl ⟨rfl, rfl⟩)
+      (e (.inr c.val)) v) : ∃ r, v = e (.inr r) :=
+  (lineSplitOut C₁ C₂ ha hc he).peel_proj_right_mem (a := a.val) (c := c.val) (.inl ⟨rfl, rfl⟩)
     (S := {.inl (peelOutBridge C₁ C₂ ha hc)}) (Set.mem_singleton _) h
 
 include he in
@@ -130,7 +130,7 @@ include he in
 /-- **The head side of the bridge is the vertex set of the self-energy.** -/
 theorem peelOut_glueOut_side (hV₂ : VerticesConnected C₂) :
     peelSide (glueOut e C₁ C₂) (.inl (peelOutBridge C₁ C₂ ha hc))
-      (peelOutBridge C₁ C₂ ha hc).1.1 = (countLeftImage e)ᶜ := by
+      (peelOutBridge C₁ C₂ ha hc).val.val = (countLeftImage e)ᶜ := by
   ext v
   rw [mem_peelSide, peelOutBridge_head, mem_compl, mem_countLeftImage]
   constructor
@@ -141,7 +141,7 @@ theorem peelOut_glueOut_side (hV₂ : VerticesConnected C₂) :
     obtain ⟨x, rfl⟩ := e.surjective v
     rcases x with t | r
     · exact absurd ⟨t, rfl⟩ h
-    · refine (lineSplitOut C₁ C₂ ha hc he).peel_lift_right' (fun g hg => ?_) (hV₂ c.1 r)
+    · refine (lineSplitOut C₁ C₂ ha hc he).peel_lift_right' (fun g hg => ?_) (hV₂ c.val r)
       have := (lineSplitOut C₁ C₂ ha hc he).equiv.injective (a₁ := .inr (.inl g))
         (a₂ := .inr (.inr ())) hg
       exact Sum.inl_ne_inr (Sum.inr_injective this)
@@ -151,7 +151,7 @@ include he in
 theorem peelOut_glueOut_side_subset (hC₂ : IsOnePI C₂) (f : FermionLine (glueOut e C₁ C₂))
     (hf : PeelOutCut (glueOut e C₁ C₂) f) :
     peelSide (glueOut e C₁ C₂) (.inl (peelOutBridge C₁ C₂ ha hc))
-        (peelOutBridge C₁ C₂ ha hc).1.1 ⊆ peelSide (glueOut e C₁ C₂) (.inl f) f.1.1 := by
+        (peelOutBridge C₁ C₂ ha hc).val.val ⊆ peelSide (glueOut e C₁ C₂) (.inl f) f.val.val := by
   set L := lineSplitOut C₁ C₂ ha hc he with hL
   intro v hv
   obtain ⟨x, hx⟩ := L.equiv.surjective (.inl f)
@@ -165,7 +165,7 @@ theorem peelOut_glueOut_side_subset (hC₂ : IsOnePI C₂) (f : FermionLine (glu
     obtain ⟨y, hy⟩ := count_exists_out hC₂.1
     rw [mem_peelSide]
     refine (peel_head_reach_out f hf.1 (peelOut_glueOut_out C₁ C₂ hy)).trans
-      (L.peel_lift_right' (fun g' hg' => ?_) (hC₂.2.1 y.1 r))
+      (L.peel_lift_right' (fun g' hg' => ?_) (hC₂.2.1 y.val r))
     exact Sum.inr_ne_inl (L.equiv.injective ((Set.mem_singleton_iff.1 hg').trans hx.symm))
   · have hb : IsBridge (L.equiv (.inr (.inl g))) := by rw [hx]; exact hf.1
     exact absurd ((L.peel_isBridge_right_iff (.inl ⟨rfl, rfl⟩) g).1 hb) (hC₂.2.2 g)
@@ -193,7 +193,7 @@ theorem peelOut_glueOut_tadFree (hC₂ : IsOnePI C₂) (hT₁ : PeelTadFree C₁
     have hends := L.ends_left (.inr p₁)
     rw [hx] at hends
     simp only [Line.ends, Prod.mk.injEq] at hends
-    obtain ⟨w₁, hw₁, rfl⟩ : ∃ w₁, (w₁ = p₁.1.1 ∨ w₁ = p₁.head.1) ∧ w = e (.inl w₁) := by
+    obtain ⟨w₁, hw₁, rfl⟩ : ∃ w₁, (w₁ = p₁.val.1 ∨ w₁ = p₁.head.1) ∧ w = e (.inl w₁) := by
       rcases hw with rfl | rfl
       · exact ⟨_, .inl rfl, hends.1⟩
       · exact ⟨_, .inr rfl, hends.2⟩
@@ -206,10 +206,10 @@ theorem peelOut_glueOut_tadFree (hC₂ : IsOnePI C₂) (hT₁ : PeelTadFree C₁
     · obtain rfl : s = a := Sum.inr_injective (hs.symm.trans ha)
       obtain ⟨x₂, hx₂⟩ := count_exists_out hC₂.1
       refine .inl ⟨_, peelOut_glueOut_out C₁ C₂ hx₂, ?_⟩
-      have hbr : Joined (glueOut e C₁ C₂) {.inr g} (e (.inl s.1)) (e (.inr c.1)) :=
+      have hbr : Joined (glueOut e C₁ C₂) {.inr g} (e (.inl s.val)) (e (.inr c.val)) :=
         ⟨L.peelBridge, fun h => Sum.inl_ne_inr (Set.mem_singleton_iff.1 h), .inl L.ends_bridge⟩
       refine ((hlift _ hr).tail hbr).trans (L.peel_lift_right' (fun g' hg' => ?_)
-        (hC₂.2.1 c.1 x₂.1))
+        (hC₂.2.1 c.val x₂.val))
       have := L.equiv.injective ((Set.mem_singleton_iff.1 hg').trans hx.symm)
       exact Sum.inr_ne_inl this
     · exact .inr (.inl ⟨_, peelOut_glueOut_in C₁ C₂ hs, hlift _ hr⟩)
@@ -235,7 +235,7 @@ theorem peelOut_glueOut_notRedIn (hC₂ : IsOnePI C₂) (hA₁ : ExternalsAttach
     rw [hx] at hends
     simp only [Line.ends, Prod.mk.injEq] at hends
     have hS : L.peelSet₁ {.inl f} = {.inl f₁} := by rw [← hx, L.peelSet₁_singleton]
-    have hr' := L.peel_lift_left (S := {.inl f}) (s := f₁.tail.1) (t := a₁.1)
+    have hr' := L.peel_lift_left (S := {.inl f}) (s := f₁.tail.val) (t := a₁.1)
       (by rw [hS]; exact hr)
     rw [← hends.1] at hr'
     exact hf.2 j _ (peelOut_glueOut_photonExt' C₁ C₂ hj) hr'
@@ -244,11 +244,11 @@ theorem peelOut_glueOut_notRedIn (hC₂ : IsOnePI C₂) (hA₁ : ExternalsAttach
   · have hb : IsBridge (L.equiv (.inr (.inl g₂))) := by rw [hx]; exact hf.1
     exact absurd ((L.peel_isBridge_right_iff (.inl ⟨rfl, rfl⟩) g₂).1 hb) (hC₂.2.2 g₂)
   · obtain rfl : f = peelOutBridge C₁ C₂ ha hc := Sum.inl_injective hx.symm
-    rcases hj : C₁.1.2 (.inl j₀) with j' | a₁
+    rcases hj : C₁.val.2 (.inl j₀) with j' | a₁
     · exact hA₁.2 j₀ j' hj
     · refine hf.2 j₀ _ (peelOut_glueOut_photonExt' C₁ C₂ hj) ?_
       rw [peelOutBridge_tail]
-      refine L.peel_lift_left' (fun g' hg' => ?_) (hV₁ a.1 a₁.1)
+      refine L.peel_lift_left' (fun g' hg' => ?_) (hV₁ a.val a₁.1)
       have := L.equiv.injective ((Set.mem_singleton_iff.1 hg').trans (peelOutBridge_eq C₁ C₂ ha hc
         he).symm)
       exact Sum.inl_ne_inr this

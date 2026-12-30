@@ -142,8 +142,8 @@ theorem upd_finRec_extends (st : State I d) (o : Outcome (CycS I d β)) (h : Fin
         (cur P st).path.IsPiece (newEntry P sc st o).path := by
       refine ⟨rfl, ?_⟩
       change (cur P st).path.IsPiece ((cur P st).2.extend ((cur P st).time + sStar P sc st o)
-        (newV P sc st o)).1
-      refine CPath.isPiece_extend (cur P st).2.1 (cur P st).2.2 ?_ ?_
+        (newV P sc st o)).val
+      refine CPath.isPiece_extend (cur P st).2.val (cur P st).2.property ?_ ?_
       · exact_mod_cast CycEntry.len_eq_time hlen
       · intro hs0
         exact newV_of_sStar_zero P sc st o hfr hs0
@@ -160,7 +160,7 @@ theorem upd_finRec_extends (st : State I d) (o : Outcome (CycS I d β)) (h : Fin
       · subst hi
         simp only [Function.update_self]
         change (((cur P st).2.extend
-          ((cur P st).time + sStar P sc st o) (newV P sc st o)).1).len ≠ ⊤
+          ((cur P st).time + sStar P sc st o) (newV P sc st o)).val).len ≠ ⊤
         exact ENNReal.coe_ne_top
       · simp only [Function.update_of_ne hi]; exact hf i
     have hbf : b = false := by simpa using hb

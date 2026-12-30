@@ -78,7 +78,7 @@ variable {m : StageType} (r : TowerStage m) {p q : ScaledDisk} {V : Set complexT
 abbrev Outlet := {i : r.surface.Outlet // IsFreeFactor m i.2}
 
 /-- Outlet circle defined by `r.surface.outgoingBoundary i.1`. -/
-def outletCircle (i : r.Outlet) : FramedCircle := r.surface.outgoingBoundary i.1
+def outletCircle (i : r.Outlet) : FramedCircle := r.surface.outgoingBoundary i.val
 /-- Support defined by `r.surface.image ∪ r.capInteriors`. -/
 def support := r.surface.image ∪ r.capInteriors
 lemma body : r.surface.image ⊆ r.support := subset_union_left
@@ -100,7 +100,7 @@ lemma support_eq_union : r.support = r.interiorSupport ∪ r.surface.attachingBo
 lemma direct (i : r.surface.Outlet) :
     (r.surface.outgoingBoundary i).support ⊆ r.interiorSupport :=
     (r.surface.outgoingBoundary_subset_interior _).trans r.surface_interior_subset
-lemma tips (i : r.Outlet) : (r.outletCircle i).support ⊆ r.interiorSupport := r.direct i.1
+lemma tips (i : r.Outlet) : (r.outletCircle i).support ⊆ r.interiorSupport := r.direct i.val
 
 lemma caps_attach (e : m = .partiallyCapped) (i : p ∈ r.surface.sites.sites) :
    (r.cap p).attachingBoundary.support ⊆ r.surface.interiorImage := by

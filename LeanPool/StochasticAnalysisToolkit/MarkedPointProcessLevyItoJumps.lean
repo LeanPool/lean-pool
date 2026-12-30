@@ -235,7 +235,7 @@ private theorem tendsto_eLpNorm_sub_of_eventually_eq {α : Type*} [MeasurableSpa
     Tendsto (fun n => eLpNorm (K n - H) 2 μ) atTop (𝓝 0) := by
   have hH2' : ∫⁻ y, ‖H y‖ₑ ^ 2 ∂μ ≠ ∞ := by
     rw [lintegral_eNorm_sq_eq_eLpNorm_sq hH2.aestronglyMeasurable]
-    exact ENNReal.pow_ne_top hH2.ne
+    exact ENNReal.pow_ne_top hH2.eLpNorm_ne_top
   have hsq : Tendsto (fun n => ∫⁻ y, ‖K n y - H y‖ₑ ^ 2 ∂μ) atTop (𝓝 0) := by
     have := tendsto_lintegral_of_dominated_convergence (μ := μ) (f := fun _ => 0)
       (fun y => ‖H y‖ₑ ^ 2) (fun n => ((measurable_eNorm.comp ((hK n).sub hH)).pow_const 2))
@@ -529,7 +529,8 @@ theorem memLp_levySmallJumpIntegrand [IsFiniteMeasure P] [SFinite ν] (hν : IsL
       hν.setLIntegral_norm_sq_lt_top
     exact pow_le_pow_left₀ zero_le (by
       simpa [eNorm_le_iff_norm_le] using PiLp.norm_apply_le x i) 2
-  exact (ENNReal.pow_lt_top_iff.1 hlt).resolve_right two_ne_zero
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    ((ENNReal.pow_lt_top_iff.1 hlt).resolve_right two_ne_zero)
 
 theorem measurable_predictable_levySmallJumpIntegrand (ℱ : Filtration ℝ≥0 mΩ) (i : ι) :
     Measurable[ℱ.predictable.prod inferInstance] (levySmallJumpIntegrand (Ω := Ω) i) :=
@@ -629,7 +630,8 @@ theorem IsPoissonRandomMeasure.tendsto_eLpNorm_levyAnnulusJumps_apply [SigmaFini
   have hK2 : ∀ n, MemLp (K n) 2 (compensatorMeasure P ν 1) := fun n => by
     have h2 := memLp_annulusIntegrand (P := P) hν (hε0 n) t i two_ne_zero
     rw [lintegral_eNorm_sq_eq_eLpNorm_sq (hKm n).aestronglyMeasurable] at h2
-    exact (ENNReal.pow_lt_top_iff.1 h2).resolve_right two_ne_zero
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      ((ENNReal.pow_lt_top_iff.1 h2).resolve_right two_ne_zero)
   have hKH : Tendsto (fun n => eLpNorm (K n - H) 2 (compensatorMeasure P ν 1)) atTop (𝓝 0) := by
     refine tendsto_eLpNorm_sub_of_eventually_eq hKm
       (measurable_levySmallJumpIntegrand_cut t i) (memLp_levySmallJumpIntegrand hν t i)

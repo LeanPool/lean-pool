@@ -191,12 +191,12 @@ theorem exactOverlapDepthAverage_eq_ofReal_cubeBesovOverlapDepthAverage
     · congr 1
       calc
         (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S =>
-            (exactOverlapLocalOscillation S.1 (ENNReal.ofReal p) u
-              ((exactDualOverlapIntegrable Q p hp hmem).overlap j S.1 S.2)) ^ p) =
-            (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => g S.1) := by
+            (exactOverlapLocalOscillation S.val (ENNReal.ofReal p) u
+              ((exactDualOverlapIntegrable Q p hp hmem).overlap j S.val S.property)) ^ p) =
+            (ScalarOverlap.centersAtDepth Q j).attach.sum (fun S => g S.val) := by
               apply Finset.sum_congr rfl
               intro S hS
-              simp [g, S.2]
+              simp [g, S.property]
         _ = (ScalarOverlap.centersAtDepth Q j).sum g := Finset.sum_attach _ _
         _ = (ScalarOverlap.centersAtDepth Q j).sum (fun S =>
             ENNReal.ofReal
@@ -244,7 +244,7 @@ theorem exactCircDepthAverage_eq_cubeAverage {d : ℕ} (Q : TriadicCube d)
     exactCircDepthAverage Q p f hf j =
       ((descendantsAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (descendantsAtDepth Q j).attach.sum fun R =>
-          (ENNReal.ofReal |cubeAverage R.1 f|) ^ p := by
+          (ENNReal.ofReal |cubeAverage R.val f|) ^ p := by
   rw [exactCircDepthAverage_eq]
   congr 1
   apply Finset.sum_congr rfl
@@ -274,11 +274,11 @@ theorem exactCircDepthAverage_eq_ofReal_cubeBesovCircDepthAverage
     · congr 1
       calc
         (descendantsAtDepth Q j).attach.sum (fun R =>
-            (ENNReal.ofReal |cubeAverage R.1 f|) ^ p) =
-            (descendantsAtDepth Q j).attach.sum (fun R => g R.1) := by
+            (ENNReal.ofReal |cubeAverage R.val f|) ^ p) =
+            (descendantsAtDepth Q j).attach.sum (fun R => g R.val) := by
               apply Finset.sum_congr rfl
               intro R hR
-              simp [g, R.2]
+              simp [g, R.property]
         _ = (descendantsAtDepth Q j).sum g := Finset.sum_attach _ _
         _ = (descendantsAtDepth Q j).sum (fun R =>
             ENNReal.ofReal (‖cubeAverage R f‖ ^ (ENNReal.ofReal p).toReal)) := by

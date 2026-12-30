@@ -176,7 +176,7 @@ theorem eventually_tasep_gap_squeeze (X0 : ℕ → ℝ) (hX0 : ∀ i j, 1 ≤ i 
     filter_upwards [h1.eventually_le_const hη, eventually_gt_atTop 0] with M hM hM0
     have hM0' : (0 : ℝ) < M := by exact_mod_cast hM0
     have h2 : Real.exp (-(w ^ 2 / (4 * (t / M)))) = r ^ M := by
-      rw [hr, ← Real.exp_nat_mul]
+      rw [hr, ← Real.exp_natCast_mul]
       congr 1
       field_simp
     rw [h2]

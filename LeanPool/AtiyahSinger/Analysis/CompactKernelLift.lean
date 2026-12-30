@@ -123,8 +123,8 @@ theorem exists_compactKernelLift
       have hout := ((IsSmoothComplexBundle.contMDiffOn_coordChange (n := n) B.frame f).contMDiffAt
          ((B.frame.open_baseSet.inter f.open_baseSet).mem_nhds
           ⟨hxf, hp.1⟩)).comp p (contMDiffAt_fst (I := I) (J := I))
-      let comp₁ := (ContinuousLinearMap.compL ℂ V V W).bilinearRestrictScalars ℝ
-      let comp₂ := (ContinuousLinearMap.compL ℂ V W W).bilinearRestrictScalars ℝ
+      let comp₁ := (ContinuousLinearMap.compL ℂ V V W).bilinearRestrictScalars ℝ ℝ
+      let comp₂ := (ContinuousLinearMap.compL ℂ V W W).bilinearRestrictScalars ℝ ℝ
       have hfull := (comp₂.contDiff.comp_contMDiffAt hout).clm_apply
         ((comp₁.contDiff.comp_contMDiffAt hmatrix).clm_apply hin)
       have hden : ContMDiffAt (I.prod I) 𝓘(ℝ) ∞

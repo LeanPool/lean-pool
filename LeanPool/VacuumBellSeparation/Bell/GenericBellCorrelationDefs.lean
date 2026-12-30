@@ -59,12 +59,12 @@ noncomputable def jointBellCorrelation (A B : VonNeumannAlgebra H)
 /-- Bell violation is strict excess over the classical bound; no maximality. -/
 noncomputable def bellCorrelatedVectors (A B : VonNeumannAlgebra H) :
     Set (UnitSphere H) :=
-  {Ω | 1 < jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.1)}
+  {Ω | 1 < jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.val)}
 
 /-- This set includes every normal state satisfying strict Bell violation,
 not merely the normal states represented by a vector in this representation. -/
 noncomputable def bellCorrelatedNormalStates (A B : VonNeumannAlgebra H) :
     Set (NormalStateSpace (jointAlgebra A B)) :=
-  {φ | 1 < jointBellCorrelation A B φ.1}
+  {φ | 1 < jointBellCorrelation A B φ.val}
 
 end VacuumBellSeparation.Bipartite.HC00

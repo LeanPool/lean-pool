@@ -88,7 +88,7 @@ lemma bodyMap_continuous (f : OrderHom S T) : Continuous (bodyMap f) := by
     constructor
     · exact subset_rfl
     · constructor
-      · apply continuous_subtype_val.isOpen_preimage
+      · apply continuous_subtypeVal.isOpen_preimage
         apply principalOpen_isOpen
       · exact hxa
   · intro b hb

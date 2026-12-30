@@ -8,6 +8,7 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import TauCeti.GroupTheory.FreeGroup.ConjugateBasis
 import TauCeti.GroupTheory.FreeGroup.PingPong
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
@@ -31,7 +32,8 @@ with `(1 + l)² = l (a² + b²)`.
 * `IsReflectionRep.exists_injective_freeGroup`: if `a, b ≠ 0`, `4 < a² + b²` and
   `a² b² ≠ a² + b²`, then `G` contains a free group on countably many generators. A power of `c` and
   its conjugate by `t₁` play ping-pong on the isotropic cone of `β`; the ping-pong lemma is that of
-  Tau Ceti (`FreeGroup.injective_lift_conj_zpow_of_ping_pong`).
+  Tau Ceti (`FreeGroup.injective_lift_of_ping_pong_pair`), and the conjugates of one generator by
+  the powers of the other are free by `TauCeti.injective_freeGroup_lift_conj_zpow_iff`.
 * `IsReflectionRep.isSolvable_of_radical`: if `a² + b² = 4`, the action is faithful and `G` has a
   sign `tᵢ ↦ -1`, then `G` is solvable.
 
@@ -81,8 +83,8 @@ theorem injective_lift_conj (A B : G) {X Y X' Y' : Set α} (hne : X'.Nonempty)
   have hd : Disjoint (X' ∪ Y') (X ∪ Y) := by
     simp only [Set.disjoint_union_left, Set.disjoint_union_right]
     exact ⟨⟨hXX'.symm, hXY'.symm⟩, hYX'.symm, hYY'.symm⟩
-  refine FreeGroup.injective_lift_conj_zpow_of_ping_pong (hne.mono Set.subset_union_left) hd ?_ ?_
-    Nat.cast_injective
+  refine (TauCeti.injective_freeGroup_lift_conj_zpow_iff (FreeGroup.injective_lift_of_ping_pong_pair
+    (hne.mono Set.subset_union_left) hd ?_ ?_)).2 Nat.cast_injective
   · rintro n hn _ ⟨x, hx, rfl⟩
     have := Set.disjoint_right.1 hd hx
     exact zpow_smul_mem_union hX'Y' hB hB' hn (fun h => this (Or.inl h)) fun h => this (Or.inr h)

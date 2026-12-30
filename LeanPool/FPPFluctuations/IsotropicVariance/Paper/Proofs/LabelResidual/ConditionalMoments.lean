@@ -93,7 +93,7 @@ theorem exists_small_dominated_reward_moments (m : ℕ) {C Cr lam : ℝ}
         ← ENNReal.ofReal_add (by positivity) (by positivity)]
       apply ENNReal.ofReal_le_ofReal
       simpa only [T,B,show 2*(4*(m+1)) = 8*(m+1) by omega] using hreal
-    apply (lintegral_mono fun ω => pow_le_pow_left' tsub_le_self _).trans
+    apply (lintegral_mono fun ω => pow_le_pow_left tsub_le_self _).trans
     exact (hZ (4*(m+1)) (by omega)).trans (havg.trans hcast)
 
 end IsotropicVariance.Paper.Proofs.LabelResidual

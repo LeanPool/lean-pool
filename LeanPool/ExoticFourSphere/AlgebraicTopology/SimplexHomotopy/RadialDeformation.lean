@@ -36,7 +36,7 @@ lemma minCoordinate_le (x : DomainSimplex n) (i) : minCoordinate x ≤ x i :=
 lemma minCoordinate_nonneg (x : DomainSimplex n) : 0 ≤ minCoordinate x :=
     Finset.le_inf' _ _ (fun i _ => simplexSet.zero_le x i)
 lemma continuous_minCoordinate (_x : DomainSimplex n) : Continuous (minCoordinate (n := n)) :=
-    Continuous.finset_inf'_apply _ (fun i _ => (continuous_apply i).comp continuous_subtype_val)
+    Continuous.finset_inf'_apply _ (fun i _ => (continuous_apply i).comp continuous_subtypeVal)
 /-- The scaled radius continuous map of type `C(DomainSimplex n, ℝ)`. -/
 def scaledRadius (n) : C(DomainSimplex n, ℝ) where
  toFun x := 1-(n + 1 : ℝ)*minCoordinate x
@@ -78,9 +78,9 @@ def radialMap (n) : C(expansionDomain (scaledRadius n), DomainSimplex n) := by
       Nat.cast_one, mul_reciprocal_card, sub_self, mul_zero, add_zero]
   · apply continuous_pi
     intro i
-    exact continuous_const.add ((continuous_snd.comp continuous_subtype_val).mul
-      ((((continuous_apply i).comp continuous_subtype_val).comp
-        (continuous_fst.comp continuous_subtype_val)).sub continuous_const))
+    exact continuous_const.add ((continuous_snd.comp continuous_subtypeVal).mul
+      ((((continuous_apply i).comp continuous_subtypeVal).comp
+        (continuous_fst.comp continuous_subtypeVal)).sub continuous_const))
 
 lemma core_eq {t : DomainSimplex n} : t ∈ Faces.boundary n ↔ minCoordinate t = 0 := by
   constructor
@@ -174,7 +174,7 @@ lemma extend_homotopy (p : RadialExpansion U) (f : C(X, Y)) (g : C(I × U, Y))
   let y (x : L) := f x.val.val.2
   let k (x : Z) := g (x.val.val.1, (⟨x.val.val.2, x.prop⟩ : U))
   have hL : IsClosed L := isClosed_eq (by fun_prop) continuous_const
-  have hZ : IsClosed Z := p.closed.preimage (continuous_snd.comp continuous_subtype_val)
+  have hZ : IsClosed Z := p.closed.preimage (continuous_snd.comp continuous_subtypeVal)
   have cover : L ∪ Z = univ := eq_univ_of_forall (fun x => x.prop)
   obtain ⟨H, on_bottom, on_rim⟩ := paste_closed hL hZ cover
     ⟨y, by unfold y; fun_prop⟩ ⟨k, by unfold k; fun_prop⟩ (by

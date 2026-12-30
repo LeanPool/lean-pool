@@ -83,6 +83,5 @@ theorem exists_relativeSingularCohomologyShiftedCupEquiv
     intro a
     have ha : a = 0 := hsource.elim _ _
     erw [ha, map_zero, map_zero]
-    rfl
 
 end AtiyahSinger

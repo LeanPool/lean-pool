@@ -122,13 +122,13 @@ theorem card_minimallyContains_le {d N : ℕ} (P : Fin N → RationalPolytope d)
     intro i j hij
     have heq : (Γ i).dimension = (Γ j).dimension := congrArg Fin.val hij
     apply Subtype.ext
-    rcases lt_trichotomy i.1 j.1 with hlt | he | hgt
+    rcases lt_trichotomy i.val j.val with hlt | he | hgt
     · have h := (Γ i).dimension_lt_of_nested_minimallyContains (Γ j)
-        (hnested i j hlt) hS i.2.1 j.2 (hdistinct i j hlt)
+        (hnested i j hlt) hS i.property.1 j.property (hdistinct i j hlt)
       omega
     · exact he
     · have h := (Γ j).dimension_lt_of_nested_minimallyContains (Γ i)
-        (hnested j i hgt) hS j.2.1 i.2 (hdistinct j i hgt)
+        (hnested j i hgt) hS j.property.1 i.property (hdistinct j i hgt)
       omega
   simpa [E, Fintype.card_subtype] using Fintype.card_le_of_injective r hr
 

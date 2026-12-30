@@ -89,10 +89,10 @@ private theorem exactOverlapRootWeight_lt_top_aux {d : ℕ} (Q : TriadicCube d) 
 @[expose]
 noncomputable def exactOverlapTwoParameters (s : Set.Ioo (0 : ℝ) 1) :
     ExactOverlapFiniteParameters where
-  s := s.1
+  s := s.val
   p := 2
   q := 2
-  admissible := ⟨s.2.1, s.2.2, by norm_num, by norm_num⟩
+  admissible := ⟨s.property.1, s.property.2, by norm_num, by norm_num⟩
 
 /-- Coordinatewise integrability certificates for a Euclidean-valued field.
 Each coordinate is certified on the root cube and on every enlarged overlap
@@ -133,7 +133,7 @@ noncomputable def exactOverlapEuclideanNormTwo {d : ℕ} (s : Set.Ioo (0 : ℝ) 
     (Q : TriadicCube d) (F : Vec d → Vec d)
     (hF : ExactOverlapEuclideanIntegrable Q F) : ℝ≥0∞ :=
   exactOverlapEuclideanSeminormTwo s Q F hF +
-    exactOverlapRootWeight Q s.1 * exactOverlapEuclideanRootMeanENorm Q F hF
+    exactOverlapRootWeight Q s.val * exactOverlapEuclideanRootMeanENorm Q F hF
 
 /-- Evaluation of the Euclidean root-mean magnitude. -/
 theorem exactOverlapEuclideanRootMeanENorm_eq {d : ℕ} (Q : TriadicCube d)
@@ -160,7 +160,7 @@ theorem exactOverlapEuclideanNormTwo_eq {d : ℕ} (s : Set.Ioo (0 : ℝ) 1)
     (hF : ExactOverlapEuclideanIntegrable Q F) :
     exactOverlapEuclideanNormTwo s Q F hF =
       exactOverlapEuclideanSeminormTwo s Q F hF +
-        exactOverlapRootWeight Q s.1 * exactOverlapEuclideanRootMeanENorm Q F hF :=
+        exactOverlapRootWeight Q s.val * exactOverlapEuclideanRootMeanENorm Q F hF :=
   rfl
 
 /-- The coordinate formula for the root means is exactly the `ENNReal`
@@ -247,9 +247,9 @@ theorem exactOverlapEuclideanNormTwo_lt_top_iff {d : ℕ}
         (fun x => F x i) (hF.coordinate i) < ∞ := by
   rw [exactOverlapEuclideanNormTwo_eq, ENNReal.add_lt_top,
     exactOverlapEuclideanSeminormTwo_lt_top_iff]
-  have hrootTerm : exactOverlapRootWeight Q s.1 *
+  have hrootTerm : exactOverlapRootWeight Q s.val *
       exactOverlapEuclideanRootMeanENorm Q F hF < ∞ :=
-    ENNReal.mul_lt_top (exactOverlapRootWeight_lt_top_aux Q s.1)
+    ENNReal.mul_lt_top (exactOverlapRootWeight_lt_top_aux Q s.val)
       (exactOverlapEuclideanRootMeanENorm_lt_top Q F hF)
   constructor
   · exact fun h => h.1

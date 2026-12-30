@@ -140,8 +140,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The second term of `menuCovTruncFlux`: `(J_m - BI)∇(𝒞^p/p!)Z`. -/
 def covTruncGrad (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p : ℕ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   fun j => ∑ l : Fin 2, (ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t - D.κ (m - 1) • 1) j l •
     gradE (fun y => ((p.factorial : ℝ)⁻¹) •
       (covOperator (menuCovPrimitive D Mn m t))^[p] (fun y' => aZ t y' v) y) x l
@@ -150,8 +150,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The covariance truncation flux is `(G - P_pQ_pG) - T`. -/
 theorem menuCovTruncFlux_eq_sub (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
     (x : Vec 2) :
     menuCovTruncFlux Mn G m N p depth CcT aZ v t x =
       (menuGFlux Mn G m N p depth CcT aZ v t x -
@@ -243,8 +243,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 of `P_p` in `menuFilterFlux`). -/
 def filterReadoutDefect (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (y : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (y : Vec 2) : Fin 2 → hr v.val.root :=
   WithLp.ofLp (readoutFlux m E η₀ (fun _ => True)
     (fun v' s y' => rootFluxDefect P seedK freshK φ₀ G G' aZ v' s y') v t y)
 
@@ -335,7 +335,7 @@ def CovTruncGAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
         (fun y => menuGFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y) ∧
       IsZ2Periodic
         (fun y => menuGFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y)) ∧
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (menuGFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y))
@@ -345,7 +345,7 @@ def CovTruncGAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 `k_c` with
 `B^{-1/2}‖T‖ ≤ C E^{δp_T}‖f‖₂`. -/
 def CovTruncGradAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) kc
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) kc
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL (covTruncGrad (A.Mt M sXT sZT c.tp cr) c.Gw M A.pT x.aZ v t y))
     (C * c.covPrice * c.normF)
@@ -403,7 +403,7 @@ theorem termCovTrunc_of_steps (hOp : CovTruncOpStatement) (hSub : CovTruncSubSta
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < c.D.termRho cr M := mul_pos (x.one ▸ one_pos) (Real.sqrt_pos.2 (mul_pos hν hh))
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hε0 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD).1
   have hε1 : c.D.eps (M - 1) ≤ 1 := ocEpsilon_le_one (le_trans (by norm_num) hΛD) (M - 1)
   have hδ : 0 ≤ ocDelta c.D.α c.D.q := by
@@ -411,7 +411,7 @@ theorem termCovTrunc_of_steps (hOp : CovTruncOpStatement) (hSub : CovTruncSubSta
   have hn : 0 ≤ c.normF := Real.sqrt_nonneg _
   have hω : 0 ≤ C₁ * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q :=
     mul_nonneg hC₁ (Real.rpow_pos_of_pos hε0 _).le
-  have hop := hOp' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  have hop := hOp' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
     (Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass
       c.lawW) hν hρ hπ
     (fun t => menuCovPrimitive c.D (A.Mt M sXT sZT c.tp cr) M t)
@@ -500,7 +500,7 @@ def FilterDefectAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
       IsZ2Periodic
         (fun y => filterReadoutDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
           c.Gw c.Gt' M (c.D.eps (M - 1)) A.η₀ x.aZ v t y)) ∧
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (filterReadoutDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
@@ -538,13 +538,13 @@ theorem termFilter_of_steps (hP : FilterPOpStatement) (hS : CovTruncSizeStatemen
   have hh : 0 < c.D.termH M := Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛD)
   have hρ : 0 < c.D.termRho cr M := mul_pos (x.one ▸ one_pos) (Real.sqrt_pos.2 (mul_pos hν hh))
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hε0 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD).1
   have hδ : 0 ≤ ocDelta c.D.α c.D.q := by
     rw [hDα, hDq]; exact (ocDelta_pos_of_admissible X.hα₀ X.hq).le
   have hω : 0 ≤ C₁ * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q :=
     mul_nonneg hC₁ (Real.rpow_pos_of_pos hε0 _).le
-  have hop := hP' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  have hop := hP' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
     (Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass
       c.lawW) hν hρ hπ
     (fun t => menuCovPrimitive c.D (A.Mt M sXT sZT c.tp cr) M t)
@@ -1008,8 +1008,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The commutator part of `G`. -/
 def gCommTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p : ℕ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   ∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a' ∈ Finset.range l,
       (covOperator (menuCovPrimitive D Mn m t))^[a'] (commFluxE (streamVel (D.Φ (m - 1)) t)
         (menuCovPrimitive D Mn m t) ((covOperator (menuCovPrimitive D Mn m t))^[l - 1 - a']
@@ -1017,25 +1017,25 @@ def gCommTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p : ℕ)
 
 /-- The diagonal mean-flux part of `G` (acting on `P_pZ`). -/
 def gDiagTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   menuDiagFluxPhys Mn G m N CcT
     (fun s y w => covPolyP (menuCovPrimitive D Mn m s) p (fun y' => aZ s y' w) y) t x v
 
 /-- The mean-flux part of `G` (acting on `P_pZ`). -/
 def gMeanTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   menuMeanFluxE Mn G m N depth CcT (menuCovPRep Mn D m p aZ) t x v
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 /-- `G = (comm - diag) - mean`. -/
 theorem menuGFlux_eq_terms (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
     (x : Vec 2) :
     menuGFlux Mn G m N p depth CcT aZ v t x =
       (gCommTerm Mn G m p aZ v t x - gDiagTerm Mn G m N p CcT aZ v t x) -
@@ -1061,14 +1061,14 @@ def CovTruncGRegAt (x : TermResAux c) (kc : ℕ) (_C : ℝ) : Prop :=
 
 /-- The commutator term: realization of order `k_c + 4p_T`, mass `≤ C‖f‖₂`. -/
 def CovTruncCommAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL (gCommTerm (A.Mt M sXT sZT c.tp cr) c.Gw M A.pT x.aZ v t y))
     (C * c.normF)
 
 /-- The diagonal mean-flux term. -/
 def CovTruncDiagAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (gDiagTerm (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT c.CcT x.aZ v t y))
@@ -1076,7 +1076,7 @@ def CovTruncDiagAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 
 /-- The mean-flux term. -/
 def CovTruncMeanAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (gMeanTerm (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y))
@@ -1087,7 +1087,7 @@ theorem covTruncG_bound_of_terms (x : TermResAux c) (kc : ℕ) {C₁ : ℝ}
     (hν : 0 < c.D.κ (M - 1)) (hπ : ∀ v, 0 < c.Gw.mass c.lawW v)
     (h1 : CovTruncCommAt c x kc C₁) (h2 : CovTruncDiagAt c x kc C₁)
     (h3 : CovTruncMeanAt c x kc C₁) :
-    HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT)
+    HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT)
       (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
       (fun v t y => toFluxL
         (menuGFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT x.aZ v t y))
@@ -1152,7 +1152,7 @@ theorem covTruncG_of_terms (hR : CovTruncGRegStatement) (hC : CovTruncCommStatem
   have hν : 0 < c.D.κ (M - 1) :=
     CycleReference.bandChain_pos hΛ1 X.hζ hband (Nat.sub_le M 1)
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have hn : 0 ≤ c.normF := Real.sqrt_nonneg _
   refine ⟨hreg, hasFluxBound_mono_Y (covTruncG_bound_of_terms c x kc hν hπ h1 h2 h3) ?_⟩
   nlinarith [mul_le_mul_of_nonneg_right hC' hn]

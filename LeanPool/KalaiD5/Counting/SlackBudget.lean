@@ -110,7 +110,7 @@ theorem natCard_eq_two_mul_natCard_quotient_of_involutive {α : Type*} [Finite �
 /-- The antipodal relation on the faces of rank `k` of `P`: `G ~ H` iff `H = G` or `H = -G` as
 subsets of `E`. Its classes are the antipodal pairs `{G, -G}`. -/
 def antipodalSetoid (P : Set E) (k : ℕ) : Setoid {G : Face P // G.rank = k} where
-  r G H := (H.1 : Set E) = G.1 ∨ (H.1 : Set E) = -(G.1 : Set E)
+  r G H := (H.val : Set E) = G.val ∨ (H.val : Set E) = -(G.val : Set E)
   iseqv := by
     refine ⟨fun G ↦ Or.inl rfl, fun {G H} h ↦ ?_, fun {G H K} h₁ h₂ ↦ ?_⟩
     · rcases h with h | h
@@ -145,7 +145,7 @@ theorem charge_neg (X : Set E) : charge (-X) = charge X := by
 /-- The charge of an antipodal pair `{G, -G}`: the descent of `G ↦ κ(G)` to `AntipodalPairs P k`,
 well defined by `charge_neg`. -/
 noncomputable def pairCharge {P : Set E} {k : ℕ} : AntipodalPairs P k → ℤ :=
-  Quotient.lift (fun G ↦ charge ((G.1 : Face P) : Set E)) fun G H h ↦ by
+  Quotient.lift (fun G ↦ charge ((G.val : Face P) : Set E)) fun G H h ↦ by
     rcases h with h | h
     · rw [h]
     · rw [h, charge_neg]
@@ -155,33 +155,33 @@ noncomputable def pairCharge {P : Set E} {k : ℕ} : AntipodalPairs P k → ℤ 
 /-- The antipode `G ↦ -G` on the faces of rank `k` of a set centred at `0`. -/
 private def antipode (hc : CentralAt 0 P) {k : ℕ} (G : {G : Face P // G.rank = k}) :
     {G : Face P // G.rank = k} :=
-  ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩,
-    (Face.rank_eq_of_coe_eq_neg (F := G.1) rfl).trans G.2⟩
+  ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+    (Face.rank_eq_of_coe_eq_neg (F := G.val) rfl).trans G.property⟩
 
 private theorem antipode_involutive (hc : CentralAt 0 P) {k : ℕ} :
     Function.Involutive (antipode hc (k := k)) := fun G ↦
-  Subtype.ext (SetLike.coe_injective (neg_neg (G.1 : Set E)))
+  Subtype.ext (SetLike.coe_injective (neg_neg (G.val : Set E)))
 
 private theorem antipode_ne_self (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ k)
     (hk : k ≤ finrank ℝ (vectorSpan ℝ P)) (G : {G : Face P // G.rank = k}) :
     antipode hc G ≠ G := by
   intro h
-  have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
-      have := (Face.rank_eq_zero_iff G.1).2 h0
+  have hG : (G.val : Set E).Nonempty :=
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
+      have := (Face.rank_eq_zero_iff G.val).2 h0
       omega
-  refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
-  have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hG
-  have hGP' : (G.1 : Set E) = P := hGP
+  refine hc.neg_ne_self G.val.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.val : Set E)) h)
+  have := Face.rank_eq_finrank_vectorSpan_add_one G.val hG
+  have hGP' : (G.val : Set E) = P := hGP
   rw [hGP'] at this
   omega
 
 private theorem antipodalSetoid_r_iff (hc : CentralAt 0 P) {k : ℕ}
     (G H : {G : Face P // G.rank = k}) :
     (antipodalSetoid P k).r G H ↔ H = G ∨ H = antipode hc G := by
-  change (H.1 : Set E) = G.1 ∨ (H.1 : Set E) = -(G.1 : Set E) ↔ _
+  change (H.val : Set E) = G.val ∨ (H.val : Set E) = -(G.val : Set E) ↔ _
   rw [Subtype.ext_iff, Subtype.ext_iff, SetLike.coe_set_eq, ← SetLike.coe_set_eq (q := (antipode hc
-    G).1)]
+    G).val)]
   rfl
 
 /-- **The pair count**: for `1 ≤ k ≤ dim P`, a polytope centred at `0`
@@ -197,12 +197,12 @@ theorem CentralAt.natCard_eq_two_mul_natCard_antipodalPairs (hP : PolytopeSet P)
 of the faces of rank `k` of a polytope centred at `0` is twice the sum over antipodal pairs. -/
 theorem CentralAt.finsum_charge_eq_two_mul (hP : PolytopeSet P) (hc : CentralAt 0 P) {k : ℕ}
     (hk1 : 1 ≤ k) (hk : k ≤ finrank ℝ (vectorSpan ℝ P)) :
-    ∑ᶠ G : {G : Face P // G.rank = k}, charge (G.1 : Set E) =
+    ∑ᶠ G : {G : Face P // G.rank = k}, charge (G.val : Set E) =
       2 * ∑ᶠ π : AntipodalPairs P k, pairCharge π := by
   have := hP.finite_face
   exact finsum_eq_two_mul_finsum_quotient_of_involutive (antipode_involutive hc)
     (antipode_ne_self hc hk1 hk) (antipodalSetoid_r_iff hc)
-    (g := fun G ↦ charge ((G.1 : Face P) : Set E)) (funext fun G ↦ charge_neg _)
+    (g := fun G ↦ charge ((G.val : Face P) : Set E)) (funext fun G ↦ charge_neg _)
 
 omit [Module ℝ E] in
 private theorem image_sub_zero (P : Set E) : (fun y ↦ y - (0 : E)) '' P = P := by
@@ -250,15 +250,15 @@ theorem PolytopeSet.charge_nonneg_of_finrank_eq_four {X : Set E} (hX : PolytopeS
 
 /-- The facets of a five-polytope have nonnegative charge, so their charge sum is nonnegative. -/
 private theorem finsum_charge_facets_nonneg {X : Set E} (hX : PolytopeSet X) :
-    0 ≤ ∑ᶠ G : {G : Face X // G.rank = 5}, charge (G.1 : Set E) := by
-  refine finsum_nonneg fun G ↦ (G.1.isFaceOf.polytopeSet hX).charge_nonneg_of_finrank_eq_four ?_
-  have hG5 := G.2
-  have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
-      have := (Face.rank_eq_zero_iff G.1).2 h0
+    0 ≤ ∑ᶠ G : {G : Face X // G.rank = 5}, charge (G.val : Set E) := by
+  refine finsum_nonneg fun G ↦ (G.val.isFaceOf.polytopeSet hX).charge_nonneg_of_finrank_eq_four ?_
+  have hG5 := G.property
+  have hG : (G.val : Set E).Nonempty :=
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
+      have := (Face.rank_eq_zero_iff G.val).2 h0
       omega
-  have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hG
-  change finrank ℝ (vectorSpan ℝ (G.1 : Set E)) = 4
+  have := Face.rank_eq_finrank_vectorSpan_add_one G.val hG
+  change finrank ℝ (vectorSpan ℝ (G.val : Set E)) = 4
   omega
 
 /-- **Nonnegativity**: `r ≥ 0` and `s ≥ 0`. -/

@@ -8,6 +8,7 @@ module
 
 public import LeanPool.MarkoffModP.BGS.Markoff.Opening.CompatibleRoots
 public import LeanPool.MarkoffModP.BGS.Markoff.Opening.CyclotomicNorm
+public import Mathlib.Algebra.CharP.Quotient
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots

@@ -310,7 +310,7 @@ theorem extract_exp (A : IsometricCircleAction X) {D : ℝ≥0}
   rw [exp_neg] at hc
   obtain ⟨a, M, q, k, v, hM, hq, hq', hs, hi, hk, hw, hl, hu, hv, hb⟩ :=
     extract A hd hp hf h (inv_pos.mpr (exp_pos r)) hJ hgrid hc
-  have he : exp (41 * r) = (exp r) ^ 41 := by simpa using Real.exp_nat_mul r 41
+  have he : exp (41 * r) = (exp r) ^ 41 := by simpa using Real.exp_natCast_mul 41 r
   rw [exp_neg, he]
   exact ⟨a, M, q, k, v, hM, hq, hq', Budget.length_cost hx hQ hJ' hq' hH hs, hi, hk,
     hw.trans ((Budget.cutoff hx hy hprod).trans (pow_le_pow_right₀ (by linarith) (by decide))),

@@ -43,7 +43,7 @@ private theorem dense_dirichlet_tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fi
   let extend (φ : C_c(↥(Problem.dirichlet.carrier Ω), ℝ)) : C(K, ℝ) :=
     ⟨fun x => Function.extend Subtype.val (⇑φ) 0 x,
       (HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous
-        φ.hasCompactSupport).comp continuous_subtype_val⟩
+        φ.hasCompactSupport).comp continuous_subtypeVal⟩
   let xK (x : ↥(Problem.dirichlet.carrier Ω)) : K := ⟨x, subset_closure x.property⟩
   have hextend (φ : C_c(↥(Problem.dirichlet.carrier Ω), ℝ))
       (x : ↥(Problem.dirichlet.carrier Ω)) :
@@ -531,9 +531,10 @@ private theorem selects_of_identified_subsequences {n : ℕ}
         (ENNReal.ofReal s)).trans (le_add_of_nonneg_left zero_le)
   · intro q hq hqn
     have hseq (j : ℕ) : MemLp (flux j) (ENNReal.ofReal q) μΩ :=
-      ((eLpNorm_le_eLpNorm_len (hfluxm j) (ENNReal.ofReal q)).trans
-        (le_iSup (fun i => eLpNorm (fun x => len (flux i x)) (ENNReal.ofReal q) μΩ) j)).trans_lt
-        (hflux q hq hqn)
+      (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+        ((eLpNorm_le_eLpNorm_len (hfluxm j) (ENNReal.ofReal q)).trans
+          (le_iSup (fun i => eLpNorm (fun x => len (flux i x)) (ENNReal.ofReal q) μΩ) j)).trans_lt
+          (hflux q hq hqn)
     have hconv : Tendsto (fun j =>
         eLpNorm (fun x => flux j x - a x (G x)) (ENNReal.ofReal q) μΩ) atTop (𝓝 0) := by
       apply tendsto_of_strict_subsequences
@@ -544,7 +545,7 @@ private theorem selects_of_identified_subsequences {n : ℕ}
           eLpNorm_le_eLpNorm_len ((hfluxm (φ (ψ j))).sub hlimFluxm) (ENNReal.ofReal q))⟩
     obtain ⟨j, hj⟩ := (hconv.eventually (gt_mem_nhds ENNReal.zero_lt_top)).exists
     have hdiff : MemLp (fun x => flux j x - a x (G x)) (ENNReal.ofReal q) μΩ :=
-      hj
+      (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 hj
     exact ⟨hseq, (hseq j |>.sub hdiff).ae_eq (ae_of_all _ fun x => sub_sub_cancel _ _), hconv⟩
 
 /-- Theorem `thm3.d` (arbitrary approximations: traces and loads). -/

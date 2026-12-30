@@ -319,7 +319,7 @@ theorem pairwise_disjoint_piece {n W : ℝ} (hn : 0 ≤ n) (hW : 0 < W) :
     rw [disjoint_iff_inter_eq_empty, eq_empty_iff_forall_notMem]
     rintro x ⟨⟨hx, hxf⟩, hx'⟩
     have hface := block_inter_block_subset hn hlt z z' ⟨hx, hx'⟩
-    exact hxf ⟨hface, lt_of_le_of_lt (Nat.succ_le_of_lt hlt) i'.2⟩
+    exact hxf ⟨hface, lt_of_le_of_lt (Nat.succ_le_of_lt hlt) i'.isLt⟩
   rcases lt_trichotomy (i : ℕ) i' with hlt | heq | hgt
   · exact (key z z' hlt).mono_right (piece_subset n W _)
   · have hii : i = i' := Fin.ext heq

@@ -163,34 +163,41 @@ private theorem expandedGeometry_of_hasGeometricFiniteProjection
             {x : ComplexEuclidean (n + 1) //
               (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
               ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-          (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) ∧
+          (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) ∧
       IsProperMap
         (fun x :
             {x : ComplexEuclidean (n + 1) //
               (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
               ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-          (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) := by
+          (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) := by
   unfold HasGeometricFiniteProjection at h
   obtain ⟨a, u, U, R, hU, h0, hconn, hR, hF, ha, hu, ha0,
     hprepared, hunit, hpreparedBoundary, hFBoundary, hfinite,
     hncard, hsurj, hproper⟩ := h
   refine ⟨a, u, U, R, hU, h0, hconn, hR, ?_, ha, ?_, ha0,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hF
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hu
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv, preparedValue] using hprepared
-  · simpa [dropLastCLM, baseProjectionCLM, lastCoordinateCLM,
-      wptAmbientEquiv, wptAmbientLinearEquiv] using hunit
-  · simpa [preparedValue] using hpreparedBoundary
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hFBoundary
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hfinite
-  · simpa [appendLastCLE, wptAmbientEquiv, wptAmbientLinearEquiv] using
-      hncard
+  · change AnalyticOnNhd ℂ F
+      {x | dropLastCLM n x ∈ U ∧ ‖lastCoordinateCLM n x‖ < R}
+    exact hF
+  · change AnalyticOnNhd ℂ u
+      {x | dropLastCLM n x ∈ U ∧ ‖lastCoordinateCLM n x‖ < R}
+    exact hu
+  · change ∀ x, dropLastCLM n x ∈ U → ‖lastCoordinateCLM n x‖ < R →
+      F x = u x * preparedValue a (dropLastCLM n x) (lastCoordinateCLM n x)
+    exact hprepared
+  · change ∀ x, dropLastCLM n x ∈ U → ‖lastCoordinateCLM n x‖ < R → u x ≠ 0
+    exact hunit
+  · change ∀ z ∈ U, ∀ w : ℂ, ‖w‖ = R → preparedValue a z w ≠ 0
+    exact hpreparedBoundary
+  · change ∀ z ∈ U, ∀ w : ℂ, ‖w‖ = R →
+      F (appendLastCLE n (z, w)) ≠ 0
+    exact hFBoundary
+  · change ∀ z ∈ U, Set.Finite
+      {w : ℂ | ‖w‖ < R ∧ F (appendLastCLE n (z, w)) = 0}
+    exact hfinite
+  · change ∀ z ∈ U, Set.ncard
+      {w : ℂ | ‖w‖ < R ∧ F (appendLastCLE n (z, w)) = 0} ≤ d
+    exact hncard
   · change Function.Surjective (localProjection F U R)
     exact hsurj
   · change IsProperMap (localProjection F U R)
@@ -272,13 +279,13 @@ private theorem hypersurface_finiteProjection_expanded
               {x : ComplexEuclidean (n + 1) //
                 (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
                 ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-            (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) ∧
+            (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) ∧
         IsProperMap
           (fun x :
               {x : ComplexEuclidean (n + 1) //
                 (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
                 ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-            (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) := by
+            (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) := by
   obtain ⟨L, d, hd, hfinite, F, hF, hFcoord, hgeom⟩ :=
     hypersurface_finiteProjection_core hf_ne hf_zero
   obtain ⟨H, hH, hHrep⟩ := f.property
@@ -394,13 +401,13 @@ theorem hypersurface_finiteProjection :
                 {x : E (n + 1) //
                   (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
                   ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-              (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) ∧
+              (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) ∧
           IsProperMap
             (fun x :
                 {x : E (n + 1) //
                   (fun i : Fin n ↦ x i.castSucc) ∈ U ∧
                   ‖x (Fin.last n)‖ < R ∧ F x = 0} ↦
-              (⟨(fun i : Fin n ↦ x.1 i.castSucc), x.2.1⟩ : U)) := by
+              (⟨(fun i : Fin n ↦ x.val i.castSucc), x.property.1⟩ : U)) := by
   dsimp only
   intro n f hf_ne hf_zero
   exact hypersurface_finiteProjection_expanded hf_ne hf_zero
@@ -433,8 +440,8 @@ theorem holomorphic_constantRank_normalForm
       (fun y ↦ targetCoord (targetInv y)) =ᶠ[nhds 0] (fun y ↦ y) ∧
       (fun x ↦ targetCoord (F (sourceInv x))) =ᶠ[nhds 0]
         (fun x j ↦
-          if h : j.1 < r then
-            x ⟨j.1, lt_of_lt_of_le h hrn⟩
+          if h : j.val < r then
+            x ⟨j.val, lt_of_lt_of_le h hrn⟩
           else 0) := by
   have hconst' : ∀ᶠ x in nhds a,
       complexRank (fderiv ℂ F x) = r := by
@@ -449,8 +456,8 @@ theorem holomorphic_constantRank_normalForm
   refine hnormal.trans (Filter.Eventually.of_forall fun x ↦ ?_)
   funext j
   rw [standardRankMap_apply]
-  by_cases hjr : j.1 < r
-  · have hjn : j.1 < n := lt_of_lt_of_le hjr hrn
+  by_cases hjr : j.val < r
+  · have hjn : j.val < n := lt_of_lt_of_le hjr hrn
     simp only [hjr, hjn, and_self, dite_true]
   · simp only [hjr, and_false, dite_false]
 

@@ -261,7 +261,7 @@ theorem cell_integral_add {g : SecularForm.Vec n → ℝ}
       exact (measurePreserving_add_right volume (-c)).quasiMeasurePreserving
     · intro v x
       exact add_assoc (v : SecularForm.Vec n) x c
-  · exact periodic_span hg v.2 x
+  · exact periodic_span hg v.property x
 
 /-- Reflection invariance of the cell integral of a lattice-periodic function. -/
 theorem cell_integral_neg {g : SecularForm.Vec n → ℝ}

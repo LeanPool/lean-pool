@@ -219,15 +219,18 @@ private theorem exists_ramified_ideal_element (n : ℕ) (hn : 0 < n)
     rw [← hcom]
     exact Ideal.map_comap_le
   -- total ramifiedness: the extension of `𝓂[K]` to `integers L` lies in `Q ^ n`
-  have hram : Ideal.ramificationIdx' 𝓂[K] (maximalIdealAbove L) = n := by
-    have he : MassFormula.ramificationIdx L = n := by
-      rw [← hLn]
-      exact hLram
-    exact he
+  have hram : MassFormula.ramificationIdx L = n := by
+    rw [← hLn]
+    exact hLram
   have hpow : Ideal.map (algebraMap ↥𝒪[K] ↥(integers L)) 𝓂[K] ≤ Q ^ n := by
     have h1 : Ideal.map (algebraMap ↥𝒪[K] ↥(integers L)) 𝓂[K]
         ≤ maximalIdealAbove L ^ n := by
-      have h2 := Ideal.le_pow_ramificationIdx' (p := 𝓂[K]) (P := maximalIdealAbove L)
+      have hbdd : BddAbove {k : ℕ | Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K] ≤
+          maximalIdealAbove L ^ k} := by
+        by_contra hunbounded
+        exact hn.ne' (hram.symm.trans (Nat.sSup_of_not_bddAbove hunbounded))
+      have h2 : Ideal.map (algebraMap 𝒪[K] (integers L)) 𝓂[K] ≤
+          maximalIdealAbove L ^ MassFormula.ramificationIdx L := Nat.sSup_mem ⟨0, by simp⟩ hbdd
       rwa [hram] at h2
     have h3 : maximalIdealAbove L ≤ Q :=
       hQmax.isPrime.radical_le_iff.mpr hmapQ
@@ -326,7 +329,7 @@ theorem exists_eisenstein_generator (n : ℕ) (hn : 0 < n)
   -- the adjoin recovers `L`
   have hxL : x ∈ L := by
     rw [hx]
-    exact ξL.2
+    exact ξL.property
   have hle : IntermediateField.adjoin K {x} ≤ L := by
     rw [IntermediateField.adjoin_le_iff]
     simpa using hxL
@@ -436,7 +439,7 @@ private theorem norm_derivative_core {π : 𝒪[K]} (hπ : Irreducible π) {x : 
       Polynomial.aeval ξ (Polynomial.derivative g) = ξ ^ (n - 1) * w := by
     have := hYmem
     rwa [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at this
-  have hWint : IsIntegral 𝒪[K] ((w : ↥L')) := w.2
+  have hWint : IsIntegral 𝒪[K] ((w : ↥L')) := w.property
   obtain ⟨W, hWeq⟩ := IsIntegrallyClosed.isIntegral_iff.mp
     (Algebra.isIntegral_norm K (R := 𝒪[K]) hWint)
   -- the norm of the generator

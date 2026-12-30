@@ -137,7 +137,7 @@ private theorem terminal_lipschitz (n : ℕ) (p b : ℝ) (a : ℤ) (M κ : ℝ)
 private theorem pin_finite_ae (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ)
-    (n : ℕ) (hn : 2 ≤ n) (p b : ℝ) (hp : |p| ≤ μ.1 (pt2 0 1) - 2 * κ)
+    (n : ℕ) (hn : 2 ≤ n) (p b : ℝ) (hp : |p| ≤ μ.val (pt2 0 1) - 2 * κ)
     (hlam : 0 ≤ (Real.log n ^ 3)⁻¹) (hlamκ : (Real.log n ^ 3)⁻¹ ≤ κ) :
     ∀ᵐ ω ∂P, ∀ k a : ℤ, ((pinCost n p b k a ω).toReal : EReal) = pinCost n p b k a ω := by
   filter_upwards [ae_exists_famMin_eq_of_vertical_gap F hU.exp_moment hU.assumptionW.2 P hP μ hμ κ
@@ -166,7 +166,7 @@ private theorem clip_ae_eq {P : Measure (Config 1)} {u v : Config 1 → EReal} (
 
 private theorem pin_switch_mass_le (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (μ : PtNorm 1) (N : ℕ) (hn : 2 ≤ N) (p b H κ sep : ℝ) (i a : ℤ)
-    (hκ : 0 < κ) (hp : |p| ≤ μ.1 (pt2 0 1) - 4 * κ)
+    (hκ : 0 < κ) (hp : |p| ≤ μ.val (pt2 0 1) - 4 * κ)
     (hsep : sep ≤ -(i : ℝ)) (hd : 0 < -(i : ℝ))
     (hH : H / 2 + 2 ≤ κ * -(i : ℝ))
     (hgeo : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ q : (latticeGraph 1).Walk (vtx 0 0) (vtx N y),
@@ -177,7 +177,7 @@ private theorem pin_switch_mass_le (P : Measure (Config 1)) [IsProbabilityMeasur
           pinCost N p b i a ω ∧
         (stripTime 0 N ω (vtx 0 0) (vtx N y) : EReal) + ↑(p * (0 : ℤ) + terminal N p b a y) ≤
           pinCost N p b 0 a ω + 1) ∧
-      (μ.1 (pt2 0 1) - 2 * κ) * -(i : ℝ) ≤
+      (μ.val (pt2 0 1) - 2 * κ) * -(i : ℝ) ≤
         (stripTime 0 N ω (vtx 0 i) (vtx 0 0)).toReal) :
     let C := pins N p b i a
     let E := smallPin N p b H i a ∩ smallPin N p b H 0 a
@@ -237,7 +237,7 @@ private theorem pin_switch_mass_le (P : Measure (Config 1)) [IsProbabilityMeasur
     rw [← hcost₁] at hy₁
     rw [← hcost₂] at hy₂
     apply hns
-    exact pow_gain_switch_of_common_endpoint hn ω i 0 p (μ.1 (pt2 0 1)) κ
+    exact pow_gain_switch_of_common_endpoint hn ω i 0 p (μ.val (pt2 0 1)) κ
       (H / 2 + 2) lag sep C.F hκ hp (by simpa only [Int.cast_zero, zero_sub] using hsep)
       (by simpa only [Int.cast_zero, zero_sub] using hd)
       (by simpa only [Int.cast_zero, zero_sub] using hH) hlag
@@ -433,17 +433,17 @@ private theorem pin_clip_eventually_width {c₀ D κ : ℝ} (hc₀ : 0 < c₀) :
     ∀ᶠ n : ℕ in atTop, max (4 * D) (32 / κ) ≤ (n : ℝ) ^ c₀ :=
   ((tendsto_rpow_atTop hc₀).comp tendsto_natCast_atTop_atTop).eventually_ge_atTop _
 
-/-- Clipped pin gain (pl:1597–1614), conditional on the common endpoint and both copy estimates. -/
-theorem pin_clip_gain_of_contactBound_of_inputs
-    (h_common_endpoint_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_common_endpoint_of_useful` in
+`pin_clip_gain_of_contactBound_of_inputs`. -/
+private abbrev CommonEndpointOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
           ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
             ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
               (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-              |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+              |p| ≤ μ.val (pt2 0 1) - 2 * κ →
               (∀ y : ℝ, |y - a₀| ≤ 3 * l →
                 |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
               ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
@@ -456,9 +456,12 @@ theorem pin_clip_gain_of_contactBound_of_inputs
                       pinCost n p b₀ j a ω + 1} ≤ ENNReal.ofReal θ ∧
                 P {ω | ∃ y : ℤ, (⌈Real.log n ^ 16⌉₊ : ℝ) < |(y : ℝ) - a| ∧
                     (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
-                      pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ)
-    (h_move_save_growing_of_contactBound :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+                      pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ
+
+/-- The statement assumed as `h_move_save_growing_of_contactBound` in
+`pin_clip_gain_of_contactBound_of_inputs`. -/
+private abbrev MoveSaveGrowingOfContactBoundInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ C₀ : ℝ) (_hκ : 0 < κ) (_hC₀ : 0 < C₀),
           ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
@@ -468,7 +471,7 @@ theorem pin_clip_gain_of_contactBound_of_inputs
             let m := firstMove n
             ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
             (∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ C₀ * n) →
-            |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+            |p| ≤ μ.val (pt2 0 1) - 2 * κ →
             (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
             let f := fun y : ℤ => -p * y + ψ y
             PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -487,9 +490,12 @@ theorem pin_clip_gain_of_contactBound_of_inputs
                     ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
                       ENNReal.ofReal p₀ ≤ P {ξ |
                         powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
-                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
-    (h_move_save_constant_of_contactBound :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)})))
+
+/-- The statement assumed as `h_move_save_constant_of_contactBound` in
+`pin_clip_gain_of_contactBound_of_inputs`. -/
+private abbrev MoveSaveConstantOfContactBoundInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ : ℝ) (_hκ : 0 < κ),
           ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
@@ -497,7 +503,7 @@ theorem pin_clip_gain_of_contactBound_of_inputs
             ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m → ContactBound P μ 200 →
             ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
             ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
-            |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+            |p| ≤ μ.val (pt2 0 1) - 2 * κ →
             (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
             let f := fun y : ℤ => -p * y + ψ y
             PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -516,11 +522,17 @@ theorem pin_clip_gain_of_contactBound_of_inputs
                     ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
                       ENNReal.ofReal p₀ ≤ P {ξ |
                         powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
-                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (c₀ C₀ κ : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) :
+                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)})))
+
+/-- The proof of `pin_clip_gain_of_contactBound_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem pin_clip_gain_of_contactBound_of_inputs_core
+    (h_common_endpoint_of_useful : CommonEndpointOfUsefulInput)
+    (h_move_save_growing_of_contactBound : MoveSaveGrowingOfContactBoundInput)
+    (h_move_save_constant_of_contactBound : MoveSaveConstantOfContactBoundInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (c₀ C₀ κ : ℝ) (hc₀ : 0 < c₀)
+    (hC₀ : 0 < C₀) (hκ : 0 < κ) :
     ∃ b : ℝ, 0 < b ∧ ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ (a : ℝ) (movementParameter : Option ℕ),
       (match movementParameter with | none => 0 < a | some m => a = 200 ∧ m₀ ≤ m) →
       ContactBound P μ a →
@@ -528,7 +540,7 @@ theorem pin_clip_gain_of_contactBound_of_inputs
       let m := planarMovement movementParameter n
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         H₀ ≤ H → H ≤ ε * l →
@@ -568,7 +580,7 @@ theorem pin_clip_gain_of_contactBound_of_inputs
       let m := planarMovement movementParameter n
       ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
       (∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ C₀ * n) →
-      |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       let f := fun y : ℤ => -p * y + ψ y
       PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
@@ -652,7 +664,7 @@ theorem pin_clip_gain_of_contactBound_of_inputs
     (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) = pinCost n p b₀ i a ω ∧
     (stripTime 0 n ω (vtx 0 0) (vtx n y) : EReal) + ↑(price 0 y) ≤ pinCost n p b₀ 0 a ω + 1}
   let B₂ := {ω | (stripTime 0 n ω (vtx 0 i) (vtx 0 0)).toReal <
-    (μ.1 (pt2 0 1) - 2 * (κ / 2)) * -(i : ℝ)}
+    (μ.val (pt2 0 1) - 2 * (κ / 2)) * -(i : ℝ)}
   have hswitch := pin_switch_mass_le P μ n hn p b₀ H (κ / 2)
     (4 * planarMovement movementParameter n) i a (by positivity) (by linarith only [hp])
     hsep (neg_pos.mpr hiNeg) hlag hgeo (B₁ ∪ B₂)
@@ -710,5 +722,119 @@ theorem pin_clip_gain_of_contactBound_of_inputs
     ∫ ω, intLagCost H (u ω) (v ω) ∂P at hcomp
   rw [integral_congr_ae hx, integral_congr_ae hu] at hcomp
   exact ⟨hix.congr hx, hiu.congr hu, by linarith only [hcomp, hbudget_gain hp₀min]⟩
+
+/-- Clipped pin gain (pl:1597–1614), conditional on the common endpoint and both copy estimates. -/
+theorem pin_clip_gain_of_contactBound_of_inputs
+    (h_common_endpoint_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+          (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
+          ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+            ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
+              (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
+              |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+              (∀ y : ℝ, |y - a₀| ≤ 3 * l →
+                |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
+              ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
+                let price : ℤ → ℤ → ℝ := fun k y =>
+                  -(p * ((y : ℝ) - k)) + (Real.log n ^ 3)⁻¹ * |(y : ℝ) - a| - b₀
+                P {ω | ¬ ∃ y : ℤ,
+                    (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
+                      pinCost n p b₀ i a ω ∧
+                    (stripTime 0 n ω (vtx 0 j) (vtx n y) : EReal) + ↑(price j y) ≤
+                      pinCost n p b₀ j a ω + 1} ≤ ENNReal.ofReal θ ∧
+                P {ω | ∃ y : ℤ, (⌈Real.log n ^ 16⌉₊ : ℝ) < |(y : ℝ) - a| ∧
+                    (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
+                      pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ)
+    (h_move_save_growing_of_contactBound :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ C₀ : ℝ) (_hκ : 0 < κ) (_hC₀ : 0 < C₀),
+          ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
+            ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ δ : ℝ, 0 < δ →
+            ∀ a : ℝ, 0 < a → ContactBound P μ a →
+            ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+            let m := firstMove n
+            ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
+            (∀ k ∈ I₁ ∪ I₂, |(k : ℝ)| ≤ C₀ * n) →
+            |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+            (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+            let f := fun y : ℤ => -p * y + ψ y
+            PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+            ∃ L : ℝ × Config 1 → ℝ≥0∞, Measurable L ∧
+              (∫⁻ lag : ℝ, ∫⁻ ω, L (lag, ω) ∂P) ≤ ENNReal.ofReal δ ∧
+            ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧
+              (volume.prod P) B ≤ ENNReal.ofReal ε ∧
+              (∀ᵐ lag : ℝ ∂volume,
+                ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+                  (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+                  Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+                  (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
+                  (∀ᵐ ω ∂P, (∀ ξ : Config 1,
+                    powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag ≤
+                      (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)) ∧
+                    ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
+                      ENNReal.ofReal p₀ ≤ P {ξ |
+                        powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
+                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
+    (h_move_save_constant_of_contactBound :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (κ : ℝ) (_hκ : 0 < κ),
+          ∃ η : ℝ, 0 < η ∧ ∀ ε : ℝ, 0 < ε →
+            ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ δ : ℝ, 0 < δ →
+            ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m → ContactBound P μ 200 →
+            ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+            ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ : ℤ → ℝ) (p : ℝ) (ψ : ℤ → ℝ),
+            |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+            (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
+            let f := fun y : ℤ => -p * y + ψ y
+            PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+            ∃ L : ℝ × Config 1 → ℝ≥0∞, Measurable L ∧
+              (∫⁻ lag : ℝ, ∫⁻ ω, L (lag, ω) ∂P) ≤ ENNReal.ofReal δ ∧
+            ∃ B : Set (ℝ × Config 1), MeasurableSet B ∧
+              (volume.prod P) B ≤ ENNReal.ofReal ε ∧
+              (∀ᵐ lag : ℝ ∂volume,
+                ∃ copy : Config 1 → Edge 1 → Option (Edge 1),
+                  (∀ᵐ ω ∂P, PowCopyTrace n m I₁ I₂ g₁ g₂ lag ω (copy ω)) ∧
+                  Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
+                  (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P ∧
+                  (∀ᵐ ω ∂P, (∀ ξ : Config 1,
+                    powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag ≤
+                      (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)) ∧
+                    ((lag, ω) ∉ B → PowSwitch n (4 * m : ℝ) ω I₁ I₂ g₁ g₂ f lag →
+                      ENNReal.ofReal p₀ ≤ P {ξ |
+                        powShiftedTwoMin n m (powFill (copy ω) ω ξ) I₁ I₂ g₁ g₂ f lag + 2 ≤
+                          (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (c₀ C₀ κ : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) :
+    ∃ b : ℝ, 0 < b ∧ ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ (a : ℝ) (movementParameter : Option ℕ),
+      (match movementParameter with | none => 0 < a | some m => a = 200 ∧ m₀ ≤ m) →
+      ContactBound P μ a →
+      ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      let m := planarMovement movementParameter n
+      ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
+        (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+        (∀ y : ℝ, |y - a₀| ≤ 3 * l →
+          |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
+        H₀ ≤ H → H ≤ ε * l →
+        (∀ i a : ℤ, |(i : ℝ)| ≤ l → |(a : ℝ) - a₀| ≤ l →
+          (19 / 20 : ℝ≥0∞) ≤ P {ω | pinCost n p b₀ i a ω ∈
+            Set.Icc (((-(H / 4)) : ℝ) : EReal) ((H / 4 : ℝ) : EReal)}) →
+        ∀ i a : ℤ, -l / 2 ≤ i → i ≤ -l / 4 → |(a : ℝ) - a₀| ≤ l →
+          Integrable (fun ω => clipK H (pinCost n p b₀ (i - m) (a - m) ω).toReal
+            (pinCost n p b₀ 0 a ω).toReal) P ∧
+          Integrable (fun ω => clipK H (pinCost n p b₀ i a ω).toReal
+            (pinCost n p b₀ 0 a ω).toReal) P ∧
+          (∫ ω, clipK H (pinCost n p b₀ (i - m) (a - m) ω).toReal
+              (pinCost n p b₀ 0 a ω).toReal ∂P) ≤
+            (∫ ω, clipK H (pinCost n p b₀ i a ω).toReal (pinCost n p b₀ 0 a ω).toReal ∂P) - b :=
+  pin_clip_gain_of_contactBound_of_inputs_core h_common_endpoint_of_useful
+    h_move_save_growing_of_contactBound h_move_save_constant_of_contactBound F hU P hP μ hμ c₀ C₀
+    κ hc₀ hC₀ hκ
 
 end FPPCurvature

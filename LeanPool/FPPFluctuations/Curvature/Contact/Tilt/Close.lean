@@ -44,7 +44,7 @@ theorem tilt_timeConstant_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (z : Vertex 1) :
-    μ.1 (point z) ≤ (2 * weightMean F) * ‖point z‖ :=
+    μ.val (point z) ≤ (2 * weightMean F) * ‖point z‖ :=
   (le_meanTime (IsIIDWeights.measurePreserving_translate hP)
     (integrable_passageTime_of_exp F hexp P hP) hμ z).trans (tilt_meanTime_le F hexp P hP z)
 
@@ -86,7 +86,7 @@ theorem tilt_cost_and_close (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (d w : Vertex 1) (n r : ℕ) (hr : 0 < r)
     (hnear : ‖point w - ((n : ℝ) / r) • point d‖ ≤ 1) :
-    μ.1 (point w) ≤ (n : ℝ) / r * μ.1 (point d) + 2 * weightMean F ∧
+    μ.val (point w) ≤ (n : ℝ) / r * μ.val (point d) + 2 * weightMean F ∧
       (2 : ℝ≥0∞)⁻¹ ≤ P (corFreeEvent 0 (n • d - r • w) ((r : ℝ) * (4 * weightMean F + 1))) := by
   let q := n • d - r • w
   have hr' : 0 < (r : ℝ) := by exact_mod_cast hr
@@ -101,7 +101,7 @@ theorem tilt_cost_and_close (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   refine ⟨?_, tilt_half_of_norm_le F hexp P hP q hr' hq⟩
   have hμq := (tilt_timeConstant_le F hexp P hP μ hμ q).trans
     (mul_le_mul_of_nonneg_left hq (mul_nonneg (by norm_num) (weightMean_nonneg F)))
-  have hdiff := μ.1.norm_sub_map_le_sub ((n : ℝ) • point d) ((r : ℝ) • point w)
+  have hdiff := μ.val.norm_sub_map_le_sub ((n : ℝ) • point d) ((r : ℝ) • point w)
   rw [← he, map_smul_eq_mul, map_smul_eq_mul, Real.norm_natCast, Real.norm_natCast] at hdiff
   apply le_of_mul_le_mul_left _ hr'
   rw [mul_add, ← mul_assoc, show (r : ℝ) * (n / r) = n by field_simp]

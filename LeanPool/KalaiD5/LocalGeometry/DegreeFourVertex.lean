@@ -70,12 +70,12 @@ theorem natCard_facets_mem_eq_four_of_degree_four (hX : PolytopeSet X)
   have hQ := hX.finsum_natCard_edges_mem_facets_sub_three h4 hv
   rw [degreeExcess, facetExcess, hdeg, hk, finsum_eq_sum_of_fintype] at hQ
   have hnn : ∀ G' : {G : Face X // G.rank = 4 ∧ v ∈ (G : Set E)},
-      0 ≤ ((Nat.card {K : Face (G'.1 : Set E) // K.rank = 2 ∧ v ∈ (K : Set E)} : ℤ) - 3) := by
+      0 ≤ ((Nat.card {K : Face (G'.val : Set E) // K.rank = 2 ∧ v ∈ (K : Set E)} : ℤ) - 3) := by
     intro G'
-    have hGp : PolytopeSet (G'.1 : Set E) := G'.1.isFaceOf.polytopeSet hX
-    have h3 : finrank ℝ (vectorSpan ℝ (G'.1 : Set E)) = 3 :=
-      Face.finrank_vectorSpan_of_rank_eq_add_one G'.1 G'.2.1
-    have := hGp.finrank_le_natCard_edges_mem (mem_extremePoints_face G'.1 hv G'.2.2)
+    have hGp : PolytopeSet (G'.val : Set E) := G'.val.isFaceOf.polytopeSet hX
+    have h3 : finrank ℝ (vectorSpan ℝ (G'.val : Set E)) = 3 :=
+      Face.finrank_vectorSpan_of_rank_eq_add_one G'.val G'.property.1
+    have := hGp.finrank_le_natCard_edges_mem (mem_extremePoints_face G'.val hv G'.property.2)
     rw [h3] at this
     omega
   have hzero : (Nat.card {K : Face (G : Set E) // K.rank = 2 ∧ v ∈ (K : Set E)} : ℤ) - 3 = 0 :=
@@ -156,14 +156,15 @@ theorem existsUnique_facet_inter_neighbours_eq (hX : PolytopeSet X)
   let A : Face X → Set E := fun G ↦ {w | IsEdge X v w} ∩ extremePoints ℝ (G : Set E)
   have hAfin : ∀ G, (A G).Finite := fun G ↦ hNfin.subset inter_subset_left
   let f : {G : Face X // G.rank = 4 ∧ v ∈ (G : Set E)} → {s : Finset E // s ∈ N.powersetCard 3} :=
-    fun G ↦ ⟨(hAfin G.1).toFinset, Finset.mem_powersetCard.2 ⟨fun w hw ↦ by
+    fun G ↦ ⟨(hAfin G.val).toFinset, Finset.mem_powersetCard.2 ⟨fun w hw ↦ by
       simp only [Set.Finite.mem_toFinset, hNdef, A] at hw ⊢; exact hw.1, by
-      rw [← Set.ncard_eq_toFinset_card _ (hAfin G.1)]; exact h3 G.1 G.2.1 G.2.2⟩⟩
-  have hfA : ∀ G, ((f G).1 : Set E) = A G.1 := fun G ↦ Set.Finite.coe_toFinset _
+      rw [← Set.ncard_eq_toFinset_card _ (hAfin G.val)]; exact h3 G.val G.property.1 G.property.2⟩⟩
+  have hfA : ∀ G, ((f G).val : Set E) = A G.val := fun G ↦ Set.Finite.coe_toFinset _
   have hfinj : Function.Injective f := fun G G' h ↦ by
-    have h' : A G.1 = A G'.1 := by rw [← hfA, ← hfA, h]
-    exact Subtype.ext (eq_of_inter_neighbours_eq hX hv G.2.1 G'.2.1 G.2.2 G'.2.2
-      (h3 _ G.2.1 G.2.2) h')
+    have h' : A G.val = A G'.val := by rw [← hfA, ← hfA, h]
+    exact Subtype.ext (eq_of_inter_neighbours_eq hX hv G.property.1 G'.property.1 G.property.2
+        G'.property.2
+      (h3 _ G.property.1 G.property.2) h')
   have hfbij : Function.Bijective f := by
     refine (Nat.bijective_iff_injective_and_card f).2 ⟨hfinj, ?_⟩
     rw [hk, Nat.card_eq_fintype_card, Fintype.card_coe, Finset.card_powersetCard, hN4]
@@ -173,11 +174,12 @@ theorem existsUnique_facet_inter_neighbours_eq (hX : PolytopeSet X)
       simp only [Set.Finite.mem_toFinset, hNdef] at hw ⊢; exact hT hw, by
       rw [← Set.ncard_eq_toFinset_card _ hTfin]; exact hT3⟩
   obtain ⟨G, hG⟩ := hfbij.2 ⟨_, hs⟩
-  have hGT : A G.1 = T := by
+  have hGT : A G.val = T := by
     rw [← hfA, hG]
     exact Set.Finite.coe_toFinset _
-  refine ⟨G.1, ⟨G.2.1, G.2.2, hGT⟩, fun G' ⟨hG'4, hvG', hG'T⟩ ↦ ?_⟩
-  exact eq_of_inter_neighbours_eq hX hv hG'4 G.2.1 hvG' G.2.2 (by rw [hG'T]; exact hT3)
+  refine ⟨G.val, ⟨G.property.1, G.property.2, hGT⟩, fun G' ⟨hG'4, hvG', hG'T⟩ ↦ ?_⟩
+  exact eq_of_inter_neighbours_eq hX hv hG'4 G.property.1 hvG' G.property.2
+      (by rw [hG'T]; exact hT3)
     (hG'T.trans hGT.symm)
 
 end KalaiD5.PolytopeSet

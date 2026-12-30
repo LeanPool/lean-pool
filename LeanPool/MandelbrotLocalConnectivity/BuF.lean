@@ -367,24 +367,22 @@ After one cycle the arc comes back, up to a turn with winding number `≤ m` abo
 the bush. **Then for each arc both sides pass near their base points at one common point `y`**:
 this is a mark that can be reached from `0` by a bounded path of the class of the arc, and from
 the base point of `Y j` by a bounded path in the access. -/
-theorem rounds (b : ℕ) (K m : ℝ) (hK : 0 < K) (hm : 0 ≤ m) : ∃ C : ℝ, ∀ (q : ℕ) [NeZero q]
-    (X : Set ℂ) (Y Q : ZMod q → Set ℂ) (h : ZMod q → ℝ) (P : ZMod q → ℂ → ℂ) (h₀ : ℝ)
-    (P₀ p : ℂ → ℂ) (hX : ℝ) (R : ℂ → ℂ) (v a : ℂ) (k : ZMod q) (ι e : ℂ → ℂ),
-    q ≤ b → Wd K X Y h P h₀ P₀ p hX R v a k ι e → Ptl X Y v k ι Q → ∀ G pr : ℂ → ℂ, Self G → G 0 =
-        0 → Self pr → pr 0 = a → (∀ u, ‖u‖ < 1 → gg v (pr u) = p u ∧ p (G u) = ι (pr u)) →
-    ∀ D : ZMod q → Dsk K, (∀ j, (D j).q ≤ b) → ∀ (ρX F : ℂ → ℂ) (ρ ξ G' : ZMod q → ℂ → ℂ), (∀ j,
-        Link ρX (P j) (h j) (D j) (ρ j) (ξ j)) → (∀ x, ‖x‖ < 1 → ρX (gg v x) = F (ρX (ι x))) →
-    (∀ j, Self (G' j) ∧ G' j 0 = 0 ∧ ∀ u, ‖u‖ < 1 → F (ρ j ((D j).p (G' j u))) = ρ (j + 1)
-        ((D (j + 1)).p u)) → Differentiable ℂ F → (∀ j, DifferentiableOn ℂ (ρ j) (ball 0 1)
-        ∧ ∀ x ∈ ball (0 : ℂ) 1, deriv (ρ j) x ≠ 0) →
-    ∀ (J : ℕ → ZMod q) (A B : ℕ → ℂ → ℂ), (∀ i, J i = J (i + 1) + 1) → (∀ i ≤ q, CL Y Q h P p (J
-        i) (A i) ∧ Side (D (J i)) (h (J i)) (ξ (J i)) (B i)) →
-    (∀ i < q, ∃ z ∈ S (h (J i)), ∃ w ∈ S (h (J (i + 1))), A (i + 1) w = G (A i z) ∧ B (i + 1) w =
-        G' (J (i + 1)) (B i z)) →
-    (∃ n : ℤ, (∀ z ∈ S (h (J 0)), A q z = A 0 (z + n)) ∧ ∃ y₀ ∈ ⋃ j, (D (J 0)).Y j, ∃ N : ℂ → ℂ,
-        DifferentiableOn ℂ N (ball 0 1) ∧ (∀ u ∈ ball (0 : ℂ) 1, exp (N u) = (D (J 0)).p u - y₀)
-        ∧ ∃ z ∈ S (h (J 0)), ‖N (B q z) - N (B 0 (z + n))‖ ≤ 2 * π * m) →
-    ∀ i ≤ q, ∃ y : ℂ, y.im = h (J i) / 2 ∧ dd 0 (A i y) ≤ C ∧ dd 0 (B i y) ≤ C := by
+theorem rounds (b : ℕ) (K m : ℝ) (hK : 0 < K) (hm : 0 ≤ m) : ∃ C : ℝ, ∀ (q : ℕ) [NeZero q] (X :
+    Set ℂ) (Y Q : ZMod q → Set ℂ) (h : ZMod q → ℝ) (P : ZMod q → ℂ → ℂ) (h₀ : ℝ) (P₀ p : ℂ → ℂ)
+    (hX : ℝ) (R : ℂ → ℂ) (v a : ℂ) (k : ZMod q) (ι e : ℂ → ℂ), q ≤ b → Wd K X Y h P h₀ P₀ p hX R v
+    a k ι e → Ptl X Y v k ι Q → ∀ G pr : ℂ → ℂ, Self G → G 0 = 0 → Self pr → pr 0 = a → (∀ u, ‖u‖
+    < 1 → gg v (pr u) = p u ∧ p (G u) = ι (pr u)) → ∀ D : ZMod q → Dsk K, (∀ j, (D j).q ≤ b) → ∀
+    (ρX F : ℂ → ℂ) (ρ ξ G' : ZMod q → ℂ → ℂ), (∀ j, Link ρX (P j) (h j) (D j) (ρ j) (ξ j)) → (∀ x,
+    ‖x‖ < 1 → ρX (gg v x) = F (ρX (ι x))) → (∀ j, Self (G' j) ∧ G' j 0 = 0 ∧ ∀ u, ‖u‖ < 1 → F (ρ j
+    ((D j).p (G' j u))) = ρ (j + 1) ((D (j + 1)).p u)) → Differentiable ℂ F → (∀ j,
+    DifferentiableOn ℂ (ρ j) (ball 0 1) ∧ ∀ x ∈ ball (0 : ℂ) 1, deriv (ρ j) x ≠ 0) → ∀ (J : ℕ →
+    ZMod q) (A B : ℕ → ℂ → ℂ), (∀ i, J i = J (i + 1) + 1) → (∀ i ≤ q, CL Y Q h P p (J i) (A i) ∧
+    Side (D (J i)) (h (J i)) (ξ (J i)) (B i)) → (∀ i < q, ∃ z ∈ S (h (J i)), ∃ w ∈ S (h (J (i +
+    1))), A (i + 1) w = G (A i z) ∧ B (i + 1) w = G' (J (i + 1)) (B i z)) → (∃ n : ℤ, (∀ z ∈ S (h
+    (J 0)), A q z = A 0 (z + n)) ∧ ∃ y₀ ∈ ⋃ j, (D (J 0)).Y j, ∃ N : ℂ → ℂ, DifferentiableOn ℂ N
+    (ball 0 1) ∧ (∀ u ∈ ball (0 : ℂ) 1, exp (N u) = (D (J 0)).p u - y₀) ∧ ∃ z ∈ S (h (J 0)), ‖N (B
+    q z) - N (B 0 (z + n))‖ ≤ 2 * π * m) → ∀ i ≤ q, ∃ y : ℂ, y.im = h (J i) / 2 ∧ dd 0 (A i y) ≤ C
+    ∧ dd 0 (B i y) ≤ C := by
   obtain ⟨C₁, θ, C10, -, -, hC₁⟩ := oneBush b K hK
   obtain ⟨C₂, hC₂⟩ := lines_near b K hK
   obtain ⟨C₃, C31, hC₃⟩ := side_facts b K hK
@@ -451,12 +449,11 @@ theorem rounds (b : ℕ) (K m : ℝ) (hK : 0 < K) (hm : 0 ≤ m) : ∃ C : ℝ, 
       have Um : MapsTo (D (J (i + 1))).p (ball 0 1) (ball 0 1) := fun u hu => (U.maps hu).1
       have Um' : MapsTo (D (J i)).p (ball 0 1) (ball 0 1) := fun u hu => (U'.maps hu).1
       refine fun z' hz' => (lift_eq (convex_S _).isPreconnected (q := fun u => F (ρ (J (i + 1))
-          ((D (J (i + 1))).p u))) (g := fun z => B (i + 1) (Φ z)) (f := fun z => G' (J (i + 1))
-          (B i z)) (q1.1.continuousOn.comp sb.1.continuousOn fun z hz => mem_ball1.2 (sb.2 z hz))
-          (sb'.1.continuousOn.comp f1.continuousOn f2)
-        (fun z hz => inj_on_branch (T := fun u => ρ (J i) ((D (J i)).p u))
-            (Fd.comp_differentiableOn ((hρ _).1.comp U.diff Um)) q1 q3 (sb.2 z hz) ?_)
-            (fun z hz => ?_) hz ?_ z' hz').symm
+        ((D (J (i + 1))).p u))) (g := fun z => B (i + 1) (Φ z)) (f := fun z => G' (J (i + 1)) (B i
+        z)) (q1.1.continuousOn.comp sb.1.continuousOn fun z hz => mem_ball1.2 (sb.2 z hz))
+        (sb'.1.continuousOn.comp f1.continuousOn f2) (fun z hz => inj_on_branch (T := fun u => ρ
+        (J i) ((D (J i)).p u)) (Fd.comp_differentiableOn ((hρ _).1.comp U.diff Um)) q1 q3 (sb.2 z
+        hz) ?_) (fun z hz => ?_) hz ?_ z' hz').symm
       · have ub := mem_ball1.2 (sb.2 z hz)
         have := (((hρ (J i)).1.differentiableAt (isOpen_ball.mem_nhds (Um' ub))).hasDerivAt.comp _
             (U'.diff.differentiableAt (isOpen_ball.mem_nhds ub)).hasDerivAt).deriv
@@ -508,10 +505,9 @@ theorem rounds (b : ℕ) (K m : ℝ) (hK : 0 < K) (hm : 0 ≤ m) : ∃ C : ℝ, 
     have b0 : ∀ z ∈ S (h (J 0)), B 0 z ∈ ball (0 : ℂ) 1 := fun z hz => mem_ball1.2 (s0.2 z hz)
     have per : ∀ z ∈ S (h (J 0)), N (B 0 (z + 1)) = N (B 0 z) + -(2 * π * I) := fun z hz => by
       have hz1 : z + 1 ∈ S (h (J 0)) := by simpa using add_int_S hz 1
-      have k1 := log_incr (convex_S _).isPreconnected (L := fun z => N (B 0 z)) (L' :=
-          fun z => L (ξ (J 0) z)) (N1.continuousOn.comp s0.1.continuousOn b0) (L1.comp
-          LK.holo.continuousOn LK.maps)
-        (fun z hz => by rw [N2 _ (b0 z hz), pB0 z hz, L2 _ (LK.maps hz)]) hz hz1
+      have k1 := log_incr (convex_S _).isPreconnected (L := fun z => N (B 0 z)) (L' := fun z => L
+        (ξ (J 0) z)) (N1.continuousOn.comp s0.1.continuousOn b0) (L1.comp LK.holo.continuousOn
+        LK.maps) (fun z hz => by rw [N2 _ (b0 z hz), pB0 z hz, L2 _ (LK.maps hz)]) hz hz1
       have k2 := L3 _ (LK.maps hz1)
       simp only [LK.turn z hz, sub_add_cancel] at k1 k2
       linear_combination k1 - k2
@@ -524,14 +520,12 @@ theorem rounds (b : ℕ) (K m : ℝ) (hK : 0 < K) (hm : 0 ≤ m) : ∃ C : ℝ, 
       rw [hM]; gcongr; linarith
     have nn : ∀ z : ℂ, z - n + n = z := fun z => by ring
     have t2 := turn_core (B₀ := fun z => B 0 (z + n)) (B₁ := B q) (x := y 0 - n) (y := y q) (m :=
-        m) hK h0S N1 hMb (s0.1.comp (by fun_prop) fun z hz => ad hz) (fun z hz => s0.2 _ (ad hz))
-        sq.1 sq.2
-      (fun z hz => by rw [N2 _ (mem_ball1.2 (sq.2 z hz)), N2 _ (b0 _ (ad hz)), pBq z hz,
-          pB0 _ (ad hz), ξn z hz, ap_int Q₀ _ (LK.maps hz)]) (c := -(2 * π * I)) (by simp
-          [abs_of_pos Real.pi_pos])
-      (fun z hz => by have := per _ (ad hz); rwa [show z + n + 1 = z + 1 + n by ring] at this)
-          ⟨z₁, hz₁, hz₂⟩ (by simpa using y1 0 q0) a2 (by simp only [nn]; exact y2 0 q0)
-          (y2 q le_rfl)
+      m) hK h0S N1 hMb (s0.1.comp (by fun_prop) fun z hz => ad hz) (fun z hz => s0.2 _ (ad hz))
+      sq.1 sq.2 (fun z hz => by rw [N2 _ (mem_ball1.2 (sq.2 z hz)), N2 _ (b0 _ (ad hz)), pBq z hz,
+      pB0 _ (ad hz), ξn z hz, ap_int Q₀ _ (LK.maps hz)]) (c := -(2 * π * I)) (by simp [abs_of_pos
+      Real.pi_pos]) (fun z hz => by have := per _ (ad hz); rwa [show z + n + 1 = z + 1 + n by
+      ring] at this) ⟨z₁, hz₁, hz₂⟩ (by simpa using y1 0 q0) a2 (by simp only [nn]; exact y2 0 q0)
+      (y2 q le_rfl)
     have e1 : (x q + n).re = (x q).re + n := by simp
     have e2 : (y 0 - n).re = (y 0).re - n := by simp
     rw [e1] at t1; rw [e2] at t2

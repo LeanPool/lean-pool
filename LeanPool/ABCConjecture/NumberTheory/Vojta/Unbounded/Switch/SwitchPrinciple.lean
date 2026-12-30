@@ -96,7 +96,7 @@ private lemma bound_selection {s : Stage} {I : Type} [Finite I] {x : I → s.K}
       exact hold v
   choose z hz h₁ h₂ using hloc
   exact (accounting (z := fun v => s.ev (z v) i) hsub hd
-    (fun v => hn _ (sel i v).2) h₁ h₂).trans
+    (fun v => hn _ (sel i v).property) h₁ h₂).trans
     ((add_le_add (hg z hz) hE).trans (le_of_eq (by ring)))
 
 public theorem canSwitch (s : Stage) (hc : NegligibleFieldCost s.u s.H s.F) : s.CanSwitch := by

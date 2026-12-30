@@ -143,16 +143,16 @@ private def normalizedMarkoffThirdCoordinateEquivDiscriminantRoots
     (hF : ringChar F ≠ 2) (x y : F) :
     {z : F // IsNormalizedMarkoff (⟨x, y, z⟩ : NormalizedPoint F)} ≃
       {d : F // d ^ 2 = (y ^ 2 - 4) * x ^ 2 - 4 * y ^ 2} where
-  toFun z := ⟨2 * z.1 - x * y, by
-    have hz := z.2
-    change x ^ 2 + y ^ 2 + z.1 ^ 2 - x * y * z.1 = 0 at hz
+  toFun z := ⟨2 * z.val - x * y, by
+    have hz := z.property
+    change x ^ 2 + y ^ 2 + z.val ^ 2 - x * y * z.val = 0 at hz
     linear_combination 4 * hz⟩
-  invFun d := ⟨(d.1 + x * y) / 2, by
-    change x ^ 2 + y ^ 2 + ((d.1 + x * y) / 2) ^ 2 -
-      x * y * ((d.1 + x * y) / 2) = 0
+  invFun d := ⟨(d.val + x * y) / 2, by
+    change x ^ 2 + y ^ 2 + ((d.val + x * y) / 2) ^ 2 -
+      x * y * ((d.val + x * y) / 2) = 0
     have htwo : (2 : F) ≠ 0 := Ring.two_ne_zero hF
     field_simp [htwo]
-    linear_combination d.2⟩
+    linear_combination d.property⟩
   left_inv z := by
     apply Subtype.ext
     dsimp
@@ -172,15 +172,15 @@ private def normalizedSurfaceEquivDiscriminantRoots
       Σ x : F, Σ y : F,
         {d : F // d ^ 2 = (y ^ 2 - 4) * x ^ 2 - 4 * y ^ 2} where
   toFun u :=
-    ⟨u.1.u1, u.1.u2,
-      normalizedMarkoffThirdCoordinateEquivDiscriminantRoots hF u.1.u1 u.1.u2
-        ⟨u.1.u3, u.2⟩⟩
+    ⟨u.val.u1, u.val.u2,
+      normalizedMarkoffThirdCoordinateEquivDiscriminantRoots hF u.val.u1 u.val.u2
+        ⟨u.val.u3, u.property⟩⟩
   invFun u :=
     ⟨⟨u.1, u.2.1,
         (normalizedMarkoffThirdCoordinateEquivDiscriminantRoots hF u.1 u.2.1).symm
           u.2.2⟩,
       ((normalizedMarkoffThirdCoordinateEquivDiscriminantRoots hF u.1 u.2.1).symm
-          u.2.2).2⟩
+          u.2.2).property⟩
   left_inv u := by
     apply Subtype.ext
     ext <;> simp
@@ -260,22 +260,22 @@ theorem normalizedPuncturedSurface_zmod_card_eq_of_mod_four_eq_one
 
 private def normalizedFiber1ZeroEquivSquareRoots :
     ↑(normalizedFiber1 (0 : F)) ≃ Σ y : F, {z : F // z ^ 2 = -y ^ 2} where
-  toFun u := ⟨u.1.u2, u.1.u3, by
-    have hu := u.2.1
-    change u.1.u1 ^ 2 + u.1.u2 ^ 2 + u.1.u3 ^ 2 -
-      u.1.u1 * u.1.u2 * u.1.u3 = 0 at hu
-    rw [u.2.2] at hu
+  toFun u := ⟨u.val.u2, u.val.u3, by
+    have hu := u.property.1
+    change u.val.u1 ^ 2 + u.val.u2 ^ 2 + u.val.u3 ^ 2 -
+      u.val.u1 * u.val.u2 * u.val.u3 = 0 at hu
+    rw [u.property.2] at hu
     linear_combination hu⟩
-  invFun u := ⟨⟨0, u.1, u.2.1⟩, by
+  invFun u := ⟨⟨0, u.1, u.2.val⟩, by
     constructor
-    · change (0 : F) ^ 2 + u.1 ^ 2 + u.2.1 ^ 2 - 0 * u.1 * u.2.1 = 0
-      rw [u.2.2]
+    · change (0 : F) ^ 2 + u.1 ^ 2 + u.2.val ^ 2 - 0 * u.1 * u.2.val = 0
+      rw [u.2.property]
       ring
     · rfl⟩
   left_inv u := by
     apply Subtype.ext
     ext
-    · exact u.2.2.symm
+    · exact u.property.2.symm
     · rfl
     · rfl
   right_inv u := by
@@ -345,17 +345,17 @@ theorem normalizedPuncturedFiber1_zero_zmod_card_eq_of_mod_four_eq_one
 /-- Original-coordinate punctured Markoff points whose first coordinate vanishes. -/
 def puncturedMarkoffFirstCoordinateZero (R : Type*) [CommRing R] :
     Set (PuncturedMarkoffSurface R) :=
-  {x | x.1.1.x1 = 0}
+  {x | x.val.val.x1 = 0}
 
 /-- Original-coordinate punctured Markoff points whose second coordinate vanishes. -/
 def puncturedMarkoffSecondCoordinateZero (R : Type*) [CommRing R] :
     Set (PuncturedMarkoffSurface R) :=
-  {x | x.1.1.x2 = 0}
+  {x | x.val.val.x2 = 0}
 
 /-- Original-coordinate punctured Markoff points whose third coordinate vanishes. -/
 def puncturedMarkoffThirdCoordinateZero (R : Type*) [CommRing R] :
     Set (PuncturedMarkoffSurface R) :=
-  {x | x.1.1.x3 = 0}
+  {x | x.val.val.x3 = 0}
 
 /-- Swapping the first two coordinates identifies their zero-coordinate loci. -/
 def puncturedMarkoffSecondCoordinateZeroEquivFirst (R : Type*) [CommRing R] :
@@ -375,30 +375,30 @@ private def puncturedMarkoffFirstCoordinateZeroEquivNormalized
     ↑(puncturedMarkoffFirstCoordinateZero F) ≃
       ↑(normalizedFiber1 (0 : F) \ {normalizedOrigin}) where
   toFun x := by
-    let u := puncturedNormalizationEquiv F x.1
-    refine ⟨u.1, ⟨⟨u.2.1, ?_⟩, u.2.2⟩⟩
-    rw [show (u.1 : NormalizedPoint F) = toNormalized x.1.1.1 by rfl]
-    change (3 : F) * x.1.1.1.x1 = 0
-    rw [x.2, mul_zero]
+    let u := puncturedNormalizationEquiv F x.val
+    refine ⟨u.val, ⟨⟨u.property.1, ?_⟩, u.property.2⟩⟩
+    rw [show (u.val : NormalizedPoint F) = toNormalized x.val.val.val by rfl]
+    change (3 : F) * x.val.val.val.x1 = 0
+    rw [x.property, mul_zero]
   invFun u := by
-    let v : ↑(normalizedPuncturedSurface F) := ⟨u.1, ⟨u.2.1.1, u.2.2⟩⟩
+    let v : ↑(normalizedPuncturedSurface F) := ⟨u.val, ⟨u.property.1.1, u.property.2⟩⟩
     let x := (puncturedNormalizationEquiv F).symm v
     refine ⟨x, ?_⟩
     have hnormalize : puncturedNormalizationEquiv F x = v :=
       (puncturedNormalizationEquiv F).apply_symm_apply v
-    have hcoordinate : (3 : F) * x.1.1.x1 = 0 := by
-      have := congrArg (fun w : ↑(normalizedPuncturedSurface F) ↦ w.1.u1) hnormalize
-      simpa [v, puncturedNormalizationEquiv_coe, toNormalized] using this.trans u.2.1.2
+    have hcoordinate : (3 : F) * x.val.val.x1 = 0 := by
+      have := congrArg (fun w : ↑(normalizedPuncturedSurface F) ↦ w.val.u1) hnormalize
+      simpa [v, puncturedNormalizationEquiv_coe, toNormalized] using this.trans u.property.1.2
     exact (mul_eq_zero.mp hcoordinate).resolve_left (isUnit_of_invertible (3 : F)).ne_zero
   left_inv x := by
     apply Subtype.ext
-    change (puncturedNormalizationEquiv F).symm (puncturedNormalizationEquiv F x.1) = x.1
-    exact (puncturedNormalizationEquiv F).symm_apply_apply x.1
+    change (puncturedNormalizationEquiv F).symm (puncturedNormalizationEquiv F x.val) = x.val
+    exact (puncturedNormalizationEquiv F).symm_apply_apply x.val
   right_inv u := by
     apply Subtype.ext
     change ((puncturedNormalizationEquiv F)
       ((puncturedNormalizationEquiv F).symm
-        ⟨u.1, ⟨u.2.1.1, u.2.2⟩⟩)).1 = u.1
+        ⟨u.val, ⟨u.property.1.1, u.property.2⟩⟩)).val = u.val
     rw [(puncturedNormalizationEquiv F).apply_symm_apply]
 
 /-- Normalization transports the coordinate-zero count to original Markoff coordinates. -/

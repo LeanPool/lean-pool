@@ -302,12 +302,6 @@ theorem gaussian_poincare_standard {n : ℕ} {f : (Fin n → ℝ) → ℝ}
       have hcont_rest (x : ℝ) :
           ContDiff ℝ 1 (fun y : Fin n → ℝ => g (x, y)) := by
         simpa [g, Function.comp_def] using hcont.comp (contDiff_fin_cons_rest x)
-      have hgrowth_value : ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-          ∀ x : Fin (n + 1) → ℝ, |f x| ≤ C * (1 + ‖x‖) ^ N := by
-        rcases hgrowth with ⟨C, N, hC, h⟩
-        refine ⟨C, N, hC, ?_⟩
-        intro x
-        exact (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ f x))).trans (h x)
       obtain ⟨C, N, hC, hglobal⟩ := hgrowth
       have hvalue : ∀ x : Fin (n + 1) → ℝ,
           |f x| ≤ C * (1 + ‖x‖) ^ N := by
@@ -320,7 +314,6 @@ theorem gaussian_poincare_standard {n : ℕ} {f : (Fin n → ℝ) → ℝ}
       have hfx : ∀ x : ℝ, MemLp (fun y : Fin n → ℝ => g (x, y)) 2 ν := by
         intro x
         let : IsGaussian ν := isGaussian_standardGaussianMeasure n
-        rcases hgrowth_value with ⟨C, N, hC, hvalue⟩
         refine memLp_of_polynomial_bound_gaussian
           (hcont_rest x).continuous.measurable.aestronglyMeasurable ?_
         obtain ⟨D, hD, hbound⟩ := polynomial_bound_fin_cons_rest hC hvalue x
@@ -332,7 +325,6 @@ theorem gaussian_poincare_standard {n : ℕ} {f : (Fin n → ℝ) → ℝ}
         intro y
         refine memLp_polynomially_bounded_gaussian
           ((hcont_scalar y).continuous.measurable.aestronglyMeasurable) ?_ 2 (by norm_num)
-        rcases hgrowth_value with ⟨C, N, hC, hvalue⟩
         obtain ⟨D, hD, hbound⟩ := polynomial_bound_fin_cons_scalar hC hvalue y
         refine ⟨D, N, hD, ?_⟩
         intro x

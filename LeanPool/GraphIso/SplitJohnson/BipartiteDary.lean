@@ -91,7 +91,7 @@ theorem exists_enum {β : Type*} [DecidableEq β] (D : Finset β) :
     simp only [mem_image, mem_univ, true_and]
     constructor
     · rintro ⟨i, rfl⟩
-      exact (D.equivFin.symm i).2
+      exact (D.equivFin.symm i).property
     · intro hb
       exact ⟨D.equivFin ⟨b, hb⟩, by simp⟩
 
@@ -144,7 +144,7 @@ theorem cnt_eq_of_invariant {V₂ : Finset (Finset α)} {H : Finset (Finset (Fin
     · intro b hb
       obtain ⟨i, -, rfl⟩ := mem_image.1 hb
       simp only [Function.comp_apply, hπ]
-      exact (e _).2
+      exact (e _).property
     · rw [card_image_of_injective _ hyi, card_univ, Fintype.card_fin, hD']
   have h1 := daryCol_of_injective (H := H) hxi
   have h2 := daryCol_of_injective (H := H) hyi
@@ -449,7 +449,7 @@ theorem bigTwins_card_lt {t : ℕ} {V₁ : Finset α} {V₂ : Finset (Finset α)
     have hd' : d = 6 * j := min_eq_right (by omega)
     have hrcw := ray_chaudhuri_wilson (B := H) V₂ (fun b => b.val) (s := 3 * j) (t := 6 * j)
       (u := sOf V₂.card d₁) (l := (H.filter fun e => T₀ ⊆ e).card)
-      (fun b => (hHmem b.1 b.2).1) (fun b => (hHmem b.1 b.2).2)
+      (fun b => (hHmem b.val b.property).1) (fun b => (hHmem b.val b.property).2)
       (fun T hT hTc => by
         rw [card_filter_univ_coe H (fun e => T ⊆ e)]
         exact hreg T hT (by rw [hTc, hd']))

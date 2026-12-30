@@ -199,7 +199,7 @@ end
         (P.mk_act i ..).trans (by rw [one_mul]; rfl)]
     exact Sections.comp (P.mk_split i) (Sections.with_prod hi)
   act g := P.act g
-  action := P.act_cont (continuous_subtype_val.comp continuous_fst) continuous_snd
+  action := P.act_cont (continuous_subtypeVal.comp continuous_fst) continuous_snd
   one := P.one
   mul _ _ := P.mul _ _
   free x := fun _ _ h => Subtype.ext (P.free x h)
@@ -239,10 +239,10 @@ theorem hom_box [IsTopologicalGroup T] {V : Set Y}
     rw [map_mul, map_inv, hs]
     exact inv_mul_cancel _⟩
   have cg : Continuous g :=
-    ((s.continuous.comp cp).inv.mul continuous_subtype_val).subtype_mk _
+    ((s.continuous.comp cp).inv.mul continuous_subtypeVal).subtype_mk _
   have hm (z) : q (f z) ∈ V := by rw [hf]; exact z.1.property
   refine BundleChart.of_inverse ((s.continuous.comp continuous_fst).mul
-    (continuous_subtype_val.comp continuous_snd)) hm _ (cp.prodMk cg) ?_
+    (continuous_subtypeVal.comp continuous_snd)) hm _ (cp.prodMk cg) ?_
     (fun x => mul_inv_cancel_left _ _)
   intro z
   have e : p ⟨f z,hm z⟩ = z.1 := Subtype.ext (hf z)
@@ -339,7 +339,7 @@ private theorem over_section (e : G ≃ₕ q.ker) (he : ∀ g, (e g).val = i g)
   refine CohomologyEquiv.left (f := f) (by rw [eq]; exact cohomologyEquiv_snd_contractible _ _)
     ?_ (P.second_cont i q h).restrictPreimage
   -- Test the comparison map locally over the *other* base.
-  refine cohomologyEquiv_local hf ((P.project_cont i).comp continuous_subtype_val) ?_
+  refine cohomologyEquiv_local hf ((P.project_cont i).comp continuous_subtypeVal) ?_
   intro b W ho hb
   obtain ⟨U,ou,bu,sub,s,hs⟩ := Sections.small P.split ho hb
   refine ⟨U,ou.mem_nhds bu,sub,?_⟩

@@ -73,7 +73,7 @@ theorem rpow_two_gamma_mul_self (gamma : ℝ) (m : ℝ) :
 theorem sigmaBar_inv_sq_mul_self (M : ABKModel d) (n : ℤ) :
     (((Annealed.sigmaBar M n : ℝ)) ^ 2)⁻¹ * (((Annealed.sigmaBar M n : ℝ)) ^ 2)⁻¹ =
       (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   field_simp
 
 /-! ## The product control -/
@@ -105,7 +105,7 @@ theorem shellProduct_le_quadratic_error (M : ABKModel d) {n : ℤ} {h : ℕ}
     (((Annealed.sigmaBar M n : ℝ)) ^ 2)⁻¹ * prod ≤
       (C1 * C2) * (h : ℝ) ^ 2 * (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ *
         (3 : ℝ) ^ (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ)) := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hgauge0 : (0 : ℝ) < (((Annealed.sigmaBar M n : ℝ)) ^ 2)⁻¹ := by positivity
   have hrpow0 : (0 : ℝ) <
       (3 : ℝ) ^ (2 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ)) :=

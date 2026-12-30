@@ -40,17 +40,17 @@ include R
   · simp only [← Units.coe_star, ← genIndex_eq_inv_distribHaarChar,
       H.exists_topology.elim (inv_distribHaarChar_eq_relIndex_div R.toAddSubgroup)]
     congr 2 <;> rw [← AddSubgroup.relIndex_pointwise_smul (@starRingAut A ..)] <;> congr 1 with <;>
-      simp [AddSubgroup.pointwise_smul_def] <;> grind [H.1.1, star_star]
+      simp [AddSubgroup.pointwise_smul_def] <;> grind [H.toIsStarStable.star_mem, star_star]
 
 /-- For M in GL_n(A) and L = MRⁿ the lattice spanned by its columns, [Rⁿ : Rⁿ ∩ L]/[L : Rⁿ ∩ L]
 equals the generalised index [R : (det M)R], when R ⊂ A satisfies `IsAdelic`. -/
-lemma submoduleIndex_colLattice_div : submoduleIndex (colLattice R M.1) (intVectors R n) /
-  submoduleIndex (intVectors R n) (colLattice R M.1) = genIndex M.1.det := by cases H; erw
+lemma submoduleIndex_colLattice_div : submoduleIndex (colLattice R M.val) (intVectors R n) /
+  submoduleIndex (intVectors R n) (colLattice R M.val) = genIndex M.val.det := by cases H; erw
   [← inv_distribHaarChar_eq_relIndex_div _ isOpen_intVectors (isCompact_pi_infinite (by tauto)) M,
   distribHaarChar_GL_eq_det] <;> tauto
 
-lemma submoduleIndex_colLattice_intVectors (h : IsIntMatrix R M.1) :
-  submoduleIndex (colLattice R M.1) (intVectors R n) = genIndex M.1.det := by
+lemma submoduleIndex_colLattice_intVectors (h : IsIntMatrix R M.val) :
+  submoduleIndex (colLattice R M.val) (intVectors R n) = genIndex M.val.det := by
   rw [← submoduleIndex_colLattice_div, submoduleIndex.eq_1 (intVectors ..),
     AddSubgroup.relIndex_eq_one.2 (colLattice_le (by tauto))]; simp
 

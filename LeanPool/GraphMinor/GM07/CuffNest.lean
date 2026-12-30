@@ -257,7 +257,7 @@ theorem IsLayerSetup.exists_nest [ConnectedSpace W] (h : IsLayerSetup (C
   have hbdΩ : ∀ t, discBd (D' t) ⊆ i '' Δ := fun t x hx => by
     obtain ⟨-, -, -, h4, -⟩ := h1 t
     obtain ⟨r, hr, h5⟩ := hUin t (h4 ▸ hx)
-    exact (hlay t t.2 r hr).1 h5
+    exact (hlay t t.isLt r hr).1 h5
   have hD'Δ : ∀ t, D' t ⊆ i '' Δ := fun t => disc_subset_of_bd_in_disc hW hΩ hΔW (h1 t).2.2.1 hin
     (h1 t).2.2.2.2.2 (hbdΩ t)
   have hne : Nonempty T := ⟨p⟩
@@ -316,7 +316,7 @@ theorem IsLayerSetup.exists_nest [ConnectedSpace W] (h : IsLayerSetup (C
     by_cases h3 : x ∈ discBd (i ⁻¹' D' t)
     · rw [(hpre t).2] at h3
       obtain ⟨r, hr, h5⟩ := hUin t ((h1 t).2.2.2.1 ▸ h3)
-      exact disjoint_left.mp (hlay t t.2 r hr).2 h5 (mem_image_of_mem i hb)
+      exact disjoint_left.mp (hlay t t.isLt r hr).2 h5 (mem_image_of_mem i hb)
     · exact hb (Surface.isInteriorPoint_of_mem_discInt hT.2.2 (hpre t).1 ⟨hx, h3⟩)
   · intro y hy
     have h3 : i (j y) ∈ (C' t).V := by
@@ -324,7 +324,7 @@ theorem IsLayerSetup.exists_nest [ConnectedSpace W] (h : IsLayerSetup (C
       exact ⟨y, hy, rfl⟩
     obtain ⟨⟨r, hr, h4⟩, -⟩ := (mem_boundaryDrawing_V hW).mp ((h1 t).2.1.1 h3)
     obtain ⟨t', ht', -, h5⟩ := h.vertex_reach hS habc hm hcyl hC
-      (show t.1 + 1 ≤ n by omega) hr ((hsubs t).1 h3) h4.2.2
+      (show t.val + 1 ≤ n by omega) hr ((hsubs t).1 h3) h4.2.2
     have hjt : j y = t' := hii ht'
     subst hjt
     rcases h5 with h5 | ⟨z, X, h5, h6, h7, h8⟩

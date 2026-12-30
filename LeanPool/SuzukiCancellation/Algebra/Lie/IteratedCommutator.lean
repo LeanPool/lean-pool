@@ -134,7 +134,7 @@ lemma nestedCommOfList_append_replicate {𝔸 : Type*} [Ring 𝔸] [Algebra ℝ 
 
 /-- The tuple `Fin (L.length + 1) → 𝔸` with `0 ↦ b` and `t + 1 ↦ f (L[t])`. -/
 def listIndexed {ι 𝔸 : Type*} (b : 𝔸) (L : List ι) (f : ι → 𝔸) : Fin (L.length + 1) → 𝔸 :=
-  Fin.cons b (fun t : Fin L.length => f (L[t.val]'t.2))
+  Fin.cons b (fun t : Fin L.length => f (L[t.val]'t.isLt))
 
 /-- `nestedComm` peels the outermost element of a `Fin.cons`-built tuple. -/
 lemma nestedComm_cons_succ {𝔸 : Type*} [Ring 𝔸] {n : ℕ} (b : 𝔸) (tail : Fin (n + 1) → 𝔸) :

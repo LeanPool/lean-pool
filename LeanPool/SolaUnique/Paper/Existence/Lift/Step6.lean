@@ -84,7 +84,7 @@ private theorem tube_estimate (hp : 1 < p)
     (Lp.memLp w.grad).eLpNorm_ne_top) hle).trans ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.coe_toReal, NNReal.coe_natCast,
     ← Lp.norm_def]
-  exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ w.1) (by positivity)
+  exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ w.val) (by positivity)
 
 private theorem boundary_multiplier (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (U : Set (Fin n → ℝ)) (hU : IsOpen U) (hΓ : frontier (Ω : Set (Fin n → ℝ)) ⊆ U) :

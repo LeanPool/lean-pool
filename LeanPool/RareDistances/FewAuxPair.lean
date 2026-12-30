@@ -73,7 +73,7 @@ theorem exists_fin_enum {S : Finset ℂ} {n : ℕ} (hS : #S = n) :
     ∃ f : Fin n → ℂ, Function.Injective f ∧ ∀ i, f i ∈ S :=
   ⟨fun i => ((S.equivFinOfCardEq hS).symm i : ℂ),
     Subtype.val_injective.comp (S.equivFinOfCardEq hS).symm.injective,
-    fun i => ((S.equivFinOfCardEq hS).symm i).2⟩
+    fun i => ((S.equivFinOfCardEq hS).symm i).property⟩
 
 open scoped Classical in
 /-- **Step 4, first part.** A `K_{3,5}` of top-`J` edges with its five points on an arc: the

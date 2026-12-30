@@ -46,7 +46,8 @@ attribute [local simp] Splitting.thetaTerm sourceTerm_radicalElt star_eq_conjTra
 lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
   A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by
   erw [constTermAt, ← mul_boole, ← isDualFamily_ratMatrices.quotMean_eq_ite,
-    ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.1 _), ← integral_prod_mul]
+    ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.periodic _),
+    ← integral_prod_mul]
   simp [↓gram_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]
   simp [trace, entrywise, mul_comm]
 
@@ -140,7 +141,7 @@ private lemma rationalLevi_mem_Gamma (X : V'.Splitting V Unit)
         g.mat X.iAdelic)) : g₀ ∈ V.Γ := by
   apply V.mem_Γ_iff_range.2
   apply mem_ratMatrices.1
-  refine ⟨V.J⁻¹ * X.iᴴ * V'.J * M.1.1 * X.i, ?_⟩
+  refine ⟨V.J⁻¹ * X.iᴴ * V'.J * M.val.val * X.i, ?_⟩
   simp [← e, iCoord, v, iAdelic, mat_ratEmbed, V'.map_J, map_J_inv, Space.ratMap]
 
 private lemma mul_lineLevi_inv_eq_radical {g : G E t'} {ξ : Eˣ}
@@ -167,7 +168,7 @@ private def hermitianPart (b : Matrix Unit Unit (𝔸 E)) :
   ⟨_, .add_star_self (toAdele (2⁻¹ : E) • b)⟩
 
 private def radicalParameter (p : Matrix r Unit (𝔸 E) × selfAdjoint (Matrix Unit Unit (𝔸 E))) :=
-  X.radicalElt p.1 p.2.1
+  X.radicalElt p.1 p.2.val
 
 private lemma radicalElt_mem_range (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit Unit (𝔸 E)) :
     X.radicalElt c b ∈ Set.range (radicalParameter X) :=
@@ -209,7 +210,8 @@ private def radicalHomeomorph :
 private lemma isHaarMeasure_radical : IsHaarMeasure ((volume.prod addHaar).map
     (radicalHomeomorph X)) := by
   let e := radicalHomeomorph X
-  refine { IsFiniteMeasureOnCompacts.map _ e, e.2.isOpenPosMeasure_map e.surjective with
+  refine { IsFiniteMeasureOnCompacts.map _ e,
+      e.continuous_toFun.isOpenPosMeasure_map e.surjective with
     map_mul_left_eq_self := ?_ }
   refine fun ⟨_, x, rfl⟩ ↦ ((e.measurable.measurePreserving _).of_semiconj
     ((measurePreserving_add_left _ x.1).skew_product (g := fun c b ↦
@@ -228,7 +230,7 @@ private lemma isHaarMeasure_radical : IsHaarMeasure ((volume.prod addHaar).map
       mul_one, Matrix.sub_mul, one_mul, coord_mul_frame_mul, Matrix.mul_zero, sub_zero,
       Algebra.smul_mul_assoc, smul_zero, add_zero, Algebra.mul_smul_comm]
     clear * -
-    match_scalars <;> grind) ?_).2 <;>
+    match_scalars <;> grind) ?_).map_eq <;>
     first | fun_prop [hermitianPart] | simp [map_add_left_eq_self]
 
 omit [WeilData E] in
@@ -259,7 +261,7 @@ private lemma integral_lineStabilizer : ∃ c ≠ (0 : ℝ), ∀ F : G E t' → 
   have ρ (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit Unit (𝔸 E)) :
       X.radicalElt c b ∈ radicalSubgroup X := radicalElt_mem_range X c b
   refine integral_orbitMeasure_iwasawa (ideleAbs ·.1 ^ (Fintype.card r + 1)) volume
-    (haar.prod volume) haar (lineLevi X) h.2 (by fun_prop) (by simp)
+    (haar.prod volume) haar (lineLevi X) h.isClosed_range (by fun_prop) (by simp)
     (continuous_lineLevi X) (X.iwasawa · |>.elim fun _ ⟨hk, a, _, _,
     _, _, p, h⟩ ↦ ⟨⟨_, ρ ..⟩, (a.det⁻¹, p), ⟨_, hk⟩⁻¹, eq_mul_inv_of_mul_eq (h.trans congr(_ *
     X.levi $(by ext <;> simp)))⟩) (fun p f o ↦ (e.measurableEmbedding |>.lintegral_map _).trans
@@ -268,20 +270,22 @@ private lemma integral_lineStabilizer : ∃ c ≠ (0 : ℝ), ∀ F : G E t' → 
     (star _)⟩ ⟨by fun_prop, map_conjugate_selfAdjoint addHaar⟩).lintegral_comp
     (o.comp h.measurable)).trans ?_))) (fun (a, g) ⟨_, e⟩ ↦ by
     simpa [Splitting.levi, η, radicalParameter, radicalElt,
-    ← G.isClosedEmbedding_mat.1.2.eq_iff, ← ext_iff] using congr((X.kCoord * ($e).mat * X.kAdelic,
+    ← G.isClosedEmbedding_mat.toIsEmbedding.injective.eq_iff, ← ext_iff] using congr((X.kCoord *
+    ($e).mat * X.kAdelic,
     X.iCoord * ($e).mat * X.iAdelic)).symm) ((principalAdeleUnits E).subtype_injective.prodMap
     Subtype.val_injective) (((principalAdeleUnits E).qms haar).prod V.quotMeasure) (fun f h ↦ ?_)
     (fun ⟨⟨_, ξ, rfl⟩, _, h⟩ ↦ (m _).1 ⟨congr(X.levi ($(by ext : 2; simp), _) ∈ _).mp (X.levi_mem_Γ
     (.scalar _ ξ⁻¹) h), ξ⁻¹, by exact levi_mul_kAdelic ..⟩) (fun g hg ↦ by
       obtain ⟨hr, ξ, hf⟩ := (m g).2 hg
       obtain ⟨u, hu, p, hp, c, b, hb⟩ := mul_lineLevi_inv_eq_radical X hr hf
-      exact ⟨(⟨u, hu⟩, ⟨p, hp⟩), hb ▸ ρ c b⟩) ⟨_, κ.preimage_val h.2,
+      exact ⟨(⟨u, hu⟩, ⟨p, hp⟩), hb ▸ ρ c b⟩) ⟨_, κ.preimage_val h.isClosed_range,
     fun ⟨_, _, rfl⟩ ↦ (K ..).elim fun _ ⟨_, a, b⟩ ↦ ⟨⟨_, ρ ..⟩,
     (m (radicalElt ..)).1 ⟨a, 1, by simp⟩, b⟩⟩
   · simp only [MonoidHom.coe_comp, coe_invMonoidHom, MonoidHom.coe_fst, Function.comp_apply,
       map_inv, star_inv, det_star, GeneralLinearGroup.det_scalar, Fintype.card_unique, pow_succ',
       pow_zero, mul_one, inv_pow, MonoidHom.CompTriple.comp_eq, MonoidHom.coe_snd, map_mul,
-      map_pow, ideleAbs_star, ideleAbs_eq_one_of_mem_unitary (x := p.2.toUnitary.1.det) p.2.det.2,
+      map_pow, ideleAbs_star, ideleAbs_eq_one_of_mem_unitary (x :=
+      p.2.toUnitary.val.det) p.2.det.property,
       inv_inv, ideleAbs_nonneg_and_ne_zero, ENNReal.ofReal_pow, prod_smul_right, prod_smul_left,
       lintegral_smul_measure, _root_.smul_eq_mul, ENNReal.ofReal_mul,
       e.measurableEmbedding.lintegral_map, mul_assoc]
@@ -305,10 +309,10 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
   let ν := (((principalAdeleUnits E).qms haar).prod V.quotMeasure).prod haar
   (∀ h, constTermAt A 0 (F h) = 0) → Integrable Θ ν →
     ∫ h, ∑' x, constTermAt A (replicateCol _ x) (F h) ∂V'.quotMeasure = c * integral ν Θ := by
-  have := Surjective.countable (inferInstance : IsNoetherian E (r' → E)).1
+  have := Surjective.countable (inferInstance : IsNoetherian E (r' → E)).noetherian
   obtain ⟨c, hc, H⟩ := integral_lineStabilizer X
   refine ⟨c, hc, fun a b f g o i ↦ ?_⟩
-  let k y h := ∑' x : (E ∙ ·) ⁻¹' {y}, constTermAt A (replicateCol _ x.1) (pairWeil _ _ a b (g,
+  let k y h := ∑' x : (E ∙ ·) ⁻¹' {y}, constTermAt A (replicateCol _ x.val) (pairWeil _ _ a b (g,
     h) f)
   have ek : k (E ∙ X.k.col ()) = _ := funext fun h ↦ (((ofInjective _ ((smul_left_injective _ (mt
     (congrArg (_ * replicateCol _ ·)) (X.gram_lk.trans_ne (by simp)))).comp val_injective)).trans

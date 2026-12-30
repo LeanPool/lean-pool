@@ -32,7 +32,8 @@ noncomputable section
 /-- If `π` is not transcendental over `ℚ`, then `π` is algebraic over `ℚ`. -/
 lemma isAlgebraic_pi_of_not_transcendental_pi
     (hpi : ¬ Transcendental ℚ (Real.pi : ℂ)) : IsAlgebraic ℚ (Real.pi : ℂ) := by
-  simpa [Transcendental] using hpi
+  by_contra h
+  exact hpi h
 
 /-- If `π` is algebraic over `ℚ`, then so is `π i`. -/
 lemma isAlgebraic_I_mul_pi_of_isAlgebraic_pi

@@ -2062,7 +2062,6 @@ private theorem paperVariableAritySourceLiteral_mem_sourceClause
     paperVariableAritySourceLiteral
         formula clause hclause literal hliteral ∈
       (paperVariableAritySourceClause formula clause hclause).literals := by
-  simp only [paperVariableAritySourceClause]
   exact List.mem_toFinset.mpr
     (List.mem_map.mpr
       ⟨⟨literal, hliteral⟩, List.mem_attach _ _, rfl⟩)
@@ -2122,7 +2121,6 @@ private theorem paperVariableArityLocalVariableEmbedding_surjective
   intro localVariable
   obtain ⟨literal, hliteral, hvariable⟩ :=
     Finset.mem_image.mp localVariable.property
-  simp only [paperVariableAritySourceClause] at hliteral
   obtain ⟨item, _, hequal⟩ :=
     List.mem_map.mp (List.mem_toFinset.mp hliteral)
   obtain ⟨index, hindex⟩ := List.mem_iff_get.mp item.property
@@ -2194,7 +2192,6 @@ theorem paperVariableAritySourceClause_localSatisfied_iff
   simp only [GapCVP.Core.Clause.LocalSatisfied, decide_eq_true_eq] at *
   constructor
   · rintro ⟨literal, hliteral, hsatisfied⟩
-    simp only [paperVariableAritySourceClause] at hliteral
     obtain ⟨item, _, hequal⟩ :=
       List.mem_map.mp (List.mem_toFinset.mp hliteral)
     subst literal

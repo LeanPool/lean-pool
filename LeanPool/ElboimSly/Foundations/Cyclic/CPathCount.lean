@@ -170,13 +170,13 @@ theorem gcount_eq {f : ℝ≥0 → V} (rc : ∀ s, ∀ᶠ u in 𝓝[≥] s, f u 
       refine (eq_of_no_disc rc (x := gpt s N j) (y := gpt s N (j + 1)) ?_ ?_).symm
       · rw [← NNReal.coe_le_coe]; rw [coe_gpt, coe_gpt]
         push_cast; apply div_le_div_of_nonneg_right _ hNr.le
-        nlinarith [s.2]
+        nlinarith [s.val_nonneg]
       · intro r hr hd
         have hrs : r ≤ s := by
           refine hr.2.trans ?_
           rw [← NNReal.coe_le_coe, coe_gpt]
           have : ((j + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hj
-          rw [div_le_iff₀ hNr]; nlinarith [s.2]
+          rw [div_le_iff₀ hNr]; nlinarith [s.val_nonneg]
         have hrD : r ∈ Df := (hmemD r).mpr ⟨hd, hrs⟩
         exact hno r hrD ((cell_iff hs hd.1 hN j).mp ⟨hr.1, hr.2⟩)
     · rintro ⟨r, hr, rfl⟩
@@ -197,7 +197,7 @@ theorem gcount_eq {f : ℝ≥0 → V} (rc : ∀ s, ∀ᶠ u in 𝓝[≥] s, f u 
         refine hs'.2.trans ?_
         rw [← NNReal.coe_le_coe, coe_gpt]
         have : ((cellIdx s N r + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hjN
-        rw [div_le_iff₀ hNr]; nlinarith [s.2]
+        rw [div_le_iff₀ hNr]; nlinarith [s.val_nonneg]
       by_contra hne
       have hs'D : s' ∈ CDisc f ∩ Iic s := ⟨hd, hs'le⟩
       have hb1 : ((gpt s N (cellIdx s N r) : ℝ≥0) : ℝ) < s' := by exact_mod_cast hs'.1

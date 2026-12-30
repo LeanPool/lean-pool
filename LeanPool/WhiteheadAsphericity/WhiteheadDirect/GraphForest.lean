@@ -103,7 +103,7 @@ theorem forest (q : C(A.stage.carrier, Y)) (R : Set E) [Finite R]
     ForestCollapse q := by
   let d (e : R) : C(I, A.stage.carrier) :=
     ⟨fun t => (A.base (G.path e.val t)).val,
-      continuous_subtype_val.comp (A.base.continuous.comp (G.path e.val).continuous)⟩
+      continuous_subtypeVal.comp (A.base.continuous.comp (G.path e.val).continuous)⟩
   have eq (e f : R) (s t : I) (he : d e s = d f t) : e = f ∧ s = t :=
     G.matching_paths R matching e f s t (A.base.injective (Subtype.ext he))
   obtain ⟨D, hD⟩ := EdgeMap.edge_subcomplex (X := A.stage.carrier) (fun e : R => A.edges e.val)

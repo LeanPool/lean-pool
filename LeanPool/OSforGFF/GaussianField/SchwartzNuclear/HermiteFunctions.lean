@@ -992,7 +992,7 @@ private lemma deriv_hermiteFunction_memLp (n : ℕ) :
   obtain ⟨φ, hφ⟩ := hermiteFunction_schwartz n
   have heq : (φ : ℝ → ℝ) = hermiteFunction n := funext hφ
   rw [← heq]
-  exact (SchwartzMap.derivCLM ℝ ℝ φ).memLp 2 volume
+  exact (SchwartzMap.derivCLM ℝ ℝ φ).memLp 2 two_ne_zero volume
 
 /-- The product ψₙ · ψₙ' is integrable (for Cauchy-Schwarz/FTC). -/
 private lemma integrable_hermiteFunction_mul_deriv (n : ℕ) :
@@ -1398,7 +1398,7 @@ private lemma integral_f_xpow_gaussian_zero
       MemLp (fun x => p.eval x * Real.exp (-(x ^ 2 / 2))) 2 volume := by
     intro p
     obtain ⟨φ, hφ⟩ := poly_mul_gaussian_schwartz p
-    exact MemLp.ae_eq (Filter.Eventually.of_forall hφ) (φ.memLp 2 volume)
+    exact MemLp.ae_eq (Filter.Eventually.of_forall hφ) (φ.memLp 2 two_ne_zero volume)
   have h_integrable : ∀ (p : ℝ[X]),
       Integrable (fun x => f x * (p.eval x * Real.exp (-(x ^ 2 / 2)))) volume := by
     intro p
@@ -1519,7 +1519,7 @@ private lemma integrable_f_mul_gaussian
   obtain ⟨φ, hφ⟩ := poly_mul_gaussian_schwartz (1 : ℝ[X])
   have hG : MemLp (fun x => Real.exp (-(x ^ 2 / 2))) 2 volume := by
     have h1 : MemLp (fun x => (1 : ℝ[X]).eval x * Real.exp (-(x ^ 2 / 2))) 2 volume :=
-      MemLp.ae_eq (Filter.Eventually.of_forall hφ) (φ.memLp 2 volume)
+      MemLp.ae_eq (Filter.Eventually.of_forall hφ) (φ.memLp 2 two_ne_zero volume)
     exact MemLp.ae_eq (Filter.Eventually.of_forall (fun x => by simp)) h1
   exact (L2.integrable_inner (𝕜 := ℝ) (MemLp.toLp f hf)
     (MemLp.toLp _ hG)).congr
@@ -1699,7 +1699,8 @@ private lemma fourierIntegral_f_mul_gaussian_eq_zero
     intro k
     obtain ⟨φ, hφ⟩ := poly_mul_gaussian_schwartz (Polynomial.X ^ k)
     have hpG : MemLp (fun y => y ^ k * Real.exp (-(y ^ 2 / 2))) 2 volume :=
-      MemLp.ae_eq (Filter.Eventually.of_forall (fun y => by simp_all)) (φ.memLp 2 volume)
+      MemLp.ae_eq (Filter.Eventually.of_forall (fun y => by simp_all))
+        (φ.memLp 2 two_ne_zero volume)
     exact (L2.integrable_inner (𝕜 := ℝ) (MemLp.toLp f hf) (MemLp.toLp _ hpG)).congr
       (by filter_upwards [MemLp.coeFn_toLp hf, MemLp.coeFn_toLp hpG] with x hfx hGx
           rw [hfx, hGx, real_inner_eq_re_inner ℝ, RCLike.inner_apply', conj_trivial,

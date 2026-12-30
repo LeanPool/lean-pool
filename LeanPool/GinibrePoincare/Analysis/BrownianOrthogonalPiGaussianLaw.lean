@@ -58,7 +58,7 @@ theorem gaussianReal_standard_sqrt_map (v : ℝ≥0) :
   simp only [mul_zero, mul_one]
   congr 1
   ext
-  exact Real.sq_sqrt v.property
+  exact Real.sq_sqrt v.val_nonneg
 
 theorem piGaussianReal_map_toLp_scaledStandard (ι : Type*) [Fintype ι] (v : ℝ≥0) :
     (Measure.pi (fun _ : ι => gaussianReal 0 v)).map (WithLp.toLp 2) =

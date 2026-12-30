@@ -69,6 +69,7 @@ theorem actualL2Limit_memLp_of_energy_bound {Ω E : Type*} [MeasurableSpace Ω]
   have he (n : ℕ) : eLpNorm (f n) 2 μ ≤ ENNReal.ofReal (Real.sqrt D) := by
     rw [← Lp.eNorm_toLp (hf n), ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (hn n)
+  apply (memLp_iff_eLpNorm_of_ne_zero (p := 2) (by norm_num)).2
   exact (Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall he) (fun n => (hf
       n).aestronglyMeasurable) hg ht).trans_lt
     ENNReal.ofReal_lt_top

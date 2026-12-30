@@ -243,7 +243,7 @@ private theorem norm_flow_needle_sub_le (hf : IsBoundedC1System f U M L)
     (isControlOn_needleControl huTilde hw σ') h0 ht x x').trans ?_
   rw [sub_zero, abs_of_nonneg ht.1,
     abs_of_nonneg (intervalIntegral.integral_nonneg ht.1 fun r _ ↦ norm_nonneg _)]
-  refine mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ht.2 L.2))
+  refine mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ht.2 L.val_nonneg))
     (add_le_add le_rfl (integral_norm_needle_sub_le hf huTilde hw σ σ' _ ht))
     (add_nonneg (norm_nonneg _) (intervalIntegral.integral_nonneg ht.1 fun r _ ↦ norm_nonneg _))
     (Real.exp_pos _).le
@@ -271,7 +271,7 @@ theorem lipschitzOnWith_needle (hf : IsBoundedC1System f U M L) (ht₁ : 0 < t�
   have h1 : ‖ψ p.1 - ψ p'.1‖ ≤ K * dist p p' := by
     rw [← dist_eq_norm]
     exact (hK.dist_le_mul _ (hmem p hp) _ (hmem p' hp')).trans
-      (mul_le_mul_of_nonneg_left (by rw [Prod.dist_eq]; exact le_max_left _ _) K.2)
+      (mul_le_mul_of_nonneg_left (by rw [Prod.dist_eq]; exact le_max_left _ _) K.val_nonneg)
   have h2 : ∑ i, |p.2 i - p'.2 i| ≤ k * dist p p' := by
     have : ∀ i, |p.2 i - p'.2 i| ≤ dist p p' := fun i ↦ by
       rw [← Real.dist_eq]
@@ -494,7 +494,7 @@ private theorem needle_integral_estimate (hf : IsBoundedC1System f U M L) (ht₁
               ‖flow f (needleControl uTilde τ w p.2) 0 r (ψ p.1) - flow f uTilde 0 r (ψ a₀)‖ :=
             norm_flow_sub_flow_le hL huTilde hrI h1 _ _
         _ ≤ Real.exp (L * t₁) * η := by
-            refine mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ L.2))
+            refine mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left ?_ L.val_nonneg))
               (hclose p ⟨hpS, hp3⟩ r hrI).le (norm_nonneg _) (Real.exp_pos _).le
             rw [abs_le]; constructor <;> linarith [hrI.1, hrI.2]
         _ = min δ₁ 1 / 2 := by rw [hηdef]; field_simp

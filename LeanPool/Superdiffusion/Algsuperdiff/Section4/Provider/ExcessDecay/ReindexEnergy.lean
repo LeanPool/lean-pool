@@ -291,7 +291,7 @@ theorem ae_constantDatumEnergy_harmonicSlot_addThree (d : ℕ) [NeZero d] :
   filter_upwards [hcaps M s hsrange hregime hsmall hs n z] with omega hcap
   intro hmem L hL w g u hpatch hgreg hu
   have hs1 : s ≤ 1 := hsrange.2
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).property
   set aFam : CoeffFamily d := Support.fluxCorrectedCoeffFamily M L (n + 3)
     (originCube d (n + 3)) (Cutoff.translateCutoffSample z omega) with haFam
   have hgreg' : ForceBesovRegularity (originCube d (n + 2)) (2 * (s / 4)) g :=
@@ -421,7 +421,7 @@ theorem constantDatumEnergyRHS_le_anchorRHS_addThree [NeZero d] (M : ABKModel d)
         constantDatumAnchorEnergyRHSOnAddThree M n s
           ((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) f g := by
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hgreg : ForceBesovRegularity (originCube d (n + 2)) s (fun y => -g (y + z)) :=
     forceBesovRegularity_translated_neg (originCube d (n + 2)) hs hs1 hgL2 hgW
   have hbes := besovVectorSeminormTwo_translated_neg_le_gagliardo_window

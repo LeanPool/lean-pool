@@ -43,10 +43,10 @@ structure FlatFace (μ : PlaneNorm) where
   /-- Second endpoint of the nontrivial flat segment. -/
   b : Plane
   a_ne_b : a ≠ b
-  norm_a : μ.1 a = 1
-  norm_b : μ.1 b = 1
-  dominated : ∀ x, h x ≤ μ.1 x
-  contact_eq : {x : Plane | μ.1 x ≤ 1 ∧ h x = 1} = segment ℝ a b
+  norm_a : μ.val a = 1
+  norm_b : μ.val b = 1
+  dominated : ∀ x, h x ≤ μ.val x
+  contact_eq : {x : Plane | μ.val x ≤ 1 ∧ h x = 1} = segment ℝ a b
 
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

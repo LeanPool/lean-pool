@@ -362,9 +362,22 @@ theorem mux_gamma_mux_gamma_netTr
       Equiv M N' ∧
       -- and `N'` is a translation of the instance of `Rule.plug φ ψ σ` on `xs`, `ys` and `h`
       Φ.NetTr ((Rule.plug φ ψ σ).inst (fun i => .var (xs i)) (fun j => .var (ys j)) h) N' := by
-  obtain ⟨M, hS, hE⟩ := mux_gamma_mux_gamma Φ φ ψ σ hσ k₀ k₁ _ _ (List.length_ofFn)
-    (List.length_ofFn) ℓ 0 hlin
-  rw [mux_gamma_mux_gamma_ofFn] at hE
+  have hT : (Finset.univ.val.map fun p : Fin a =>
+        s((List.ofFn fun p => (var (xs p) : Term sig ℕ))[(p : ℕ)]'(by simp),
+          gammaPort Φ φ k₀ (.inl p))) +
+      (Finset.univ.val.map fun q : Fin b =>
+        s((List.ofFn fun q => (var (ys q) : Term sig ℕ))[(q : ℕ)]'(by simp),
+          gammaPort Φ ψ k₁ (.inl q))) +
+      (Finset.univ.val.map fun l : Fin k =>
+        s(gammaPort Φ φ k₀ (.inr l), gammaPort Φ ψ k₁ (.inr (σ l)))) + 0 =
+      plugTarget Φ φ ψ σ k₀ k₁ xs ys := mux_gamma_mux_gamma_ofFn Φ φ ψ σ k₀ k₁ xs ys
+  obtain ⟨M, hS, hE⟩ : ∃ M, StepsE system
+      (s(mux (List.ofFn (fun p => (var (xs p) : Term sig ℕ)) ++ [var ℓ]), gamma Φ φ σ hσ k₀) ::ₘ
+        s(mux (List.ofFn (fun q => (var (ys q) : Term sig ℕ)) ++ [var ℓ]),
+          gamma Φ ψ σ hσ k₁) ::ₘ 0) M ∧
+      Equiv M (plugTarget Φ φ ψ σ k₀ k₁ xs ys) := by
+    rw [← hT]
+    exact mux_gamma_mux_gamma Φ φ ψ σ hσ k₀ k₁ _ _ (List.length_ofFn) (List.length_ofFn) ℓ 0 hlin
   have L := hE.linear (hS.linear system_wellFormed.linear hlin)
   obtain ⟨h, N', hN', hE'⟩ := netTr_plug_gamma Φ hφe hφl hψe hψl σ k₀ k₁ xs ys L
   exact ⟨M, N', h, hS, hE.trans hE'.symm, hN'⟩

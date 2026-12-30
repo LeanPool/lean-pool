@@ -52,9 +52,9 @@ theorem positive_layer_coefficient_window_bound
     (P : Input (ι := ι) (h := h) o CG Cw Cj) {hh n m r : ℕ}
     (hhH : hh ≤ o.H) (hn1 : 1 ≤ n) (hnN : n ≤ o.N) (hm : m ≤ n) (hr : r ≤ o.K)
     (α : DerivativeWord2 m) (v u : ι) {s : ℝ} (has : P.a ≤ s) (hsb : s + 1 ≤ P.b) :
-    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ o.L) *
-      ⨆ X, modeE ξ.1 (fun t => modeJet
-        (fun Y z => liftDiff P.Cc P.Cc' hh n m α t Y z v u) ξ.1 r X) (Icc s (s + 1))) ≤
+    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ o.L) *
+      ⨆ X, modeE ξ.val (fun t => modeJet
+        (fun Y z => liftDiff P.Cc P.Cc' hh n m α t Y z v u) ξ.val r X) (Icc s (s + 1))) ≤
       ENNReal.ofReal o.windowFourierConstant *
         (cellAmplitude P hh n v u * decayF P.a s) := by
   classical

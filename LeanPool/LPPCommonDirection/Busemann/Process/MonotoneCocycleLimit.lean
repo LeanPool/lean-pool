@@ -129,45 +129,35 @@ private theorem limit_preserves_cocycle_and_recovery
 
 /-- A countable globally ordered family of canonical forward cocycles has a
 forward, coalescing, integrable limit with its limiting deterministic tilt. -/
-theorem exists_forward_coalescing_monotone_cocycle_limit
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem exists_forward_coalescing_monotone_cocycle_limit (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (B : ℕ → Lattice → Lattice → LPPDifferentiability.Environment → ℝ)
     (hB : ∀ n, IsGeneralizedBusemann (environmentLaw μ)
       (fun z ω => environmentTranslationEquiv z ω) (fun ω => ω) (B n))
     (hForward : ∀ n, IsForwardMeasurable (B n))
     (hs : ℕ → ℝ × ℝ) (h : ℝ × ℝ)
-    (hTilt : ∀ n, ∀ᵐ ω ∂environmentLaw μ,
-      invariantCocycleTilt (environmentLaw μ)
+    (hTilt : ∀ n, ∀ᵐ ω ∂environmentLaw μ, invariantCocycleTilt (environmentLaw μ)
         (fun z ω => environmentTranslationEquiv z ω) (fun ω => ω)
         (B n) (hB n) ω = hs n)
     (hConverges : Tendsto hs atTop (𝓝 h))
-    (hOrder :
-      (∀ᵐ ω ∂environmentLaw μ, ∀ (n : ℕ) (x : Lattice),
-        B (n + 1) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
-          B n x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
-        B n x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
-          B (n + 1) x (x + ((0 : ℤ), (1 : ℤ))) ω) ∨
-      (∀ᵐ ω ∂environmentLaw μ, ∀ (n : ℕ) (x : Lattice),
-        B n x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
+    (hOrder : (∀ᵐ ω ∂environmentLaw μ, ∀ (n : ℕ) (x : Lattice),
+        B (n + 1) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤ B n x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
+        B n x (x + ((0 : ℤ), (1 : ℤ))) ω ≤ B (n + 1) x (x + ((0 : ℤ), (1 : ℤ))) ω) ∨
+      (∀ᵐ ω ∂environmentLaw μ, ∀ (n : ℕ) (x : Lattice), B n x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
           B (n + 1) x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
-        B (n + 1) x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
-          B n x (x + ((0 : ℤ), (1 : ℤ))) ω)) :
+        B (n + 1) x (x + ((0 : ℤ), (1 : ℤ))) ω ≤ B n x (x + ((0 : ℤ), (1 : ℤ))) ω)) :
     ∃ (C : Lattice → Lattice → LPPDifferentiability.Environment → ℝ),
       ∃ hC : IsGeneralizedBusemann (environmentLaw μ)
         (fun z ω => environmentTranslationEquiv z ω) (fun ω => ω) C,
         IsForwardMeasurable C ∧
         HasCoalescingRightmostPaths (environmentLaw μ) C ∧
-        (∀ᵐ ω ∂environmentLaw μ,
-          invariantCocycleTilt (environmentLaw μ)
+        (∀ᵐ ω ∂environmentLaw μ, invariantCocycleTilt (environmentLaw μ)
             (fun z ω => environmentTranslationEquiv z ω) (fun ω => ω)
             C hC ω = h) ∧
         (∀ᵐ ω ∂environmentLaw μ, ∀ x y : Lattice,
           Tendsto (fun n => B n x y ω) atTop (𝓝 (C x y ω))) ∧
-        (∀ x y : Lattice,
-          Tendsto (fun n => ∫ ω,
+        (∀ x y : Lattice, Tendsto (fun n => ∫ ω,
             |B n x y ω - C x y ω| ∂environmentLaw μ) atTop (𝓝 0)) ∧
         (∫ ω, C 0 ((1 : ℤ), (0 : ℤ)) ω ∂environmentLaw μ) = -h.1 ∧
         (∫ ω, C 0 ((0 : ℤ), (1 : ℤ)) ω ∂environmentLaw μ) = -h.2
@@ -178,12 +168,10 @@ theorem exists_forward_coalescing_monotone_cocycle_limit
     fun z ω => environmentTranslationEquiv z ω
   let e₁ : Lattice := (1, 0)
   let e₂ : Lattice := (0, 1)
-  have hMeans (n : ℕ) :=
-    canonical_origin_means_of_deterministic_invariant_tilt
+  have hMeans (n : ℕ) := canonical_origin_means_of_deterministic_invariant_tilt
       μ (B n) (hB n) (hs n) (hTilt n)
   have hMeasB (n : ℕ) (x y : Lattice) : Measurable (B n x y) := by
-    have hp : Measurable
-        (fun ω : LPPDifferentiability.Environment => ((x, y), ω)) :=
+    have hp : Measurable (fun ω : LPPDifferentiability.Environment => ((x, y), ω)) :=
       measurable_const.prodMk measurable_id
     exact (hB n).1.1.comp hp
   have hTranslated (n : ℕ) (x : Lattice) (i : Fin 2) :
@@ -193,23 +181,15 @@ theorem exists_forward_coalescing_monotone_cocycle_limit
     have hOrigin₁ : Integrable (B n 0 e₁) P := (hB n).2.2 0 e₁
     have hOrigin₂ : Integrable (B n 0 e₂) P := (hB n).2.2 0 e₂
     fin_cases i
-    · have ht := monotone_limit_translated_edge_mean μ (B n) (hB n).1
-        x e₁ hOrigin₁
-      simpa [P, e₁, finiteEdgeStep] using
-        ⟨ht.1, ht.2.trans (hMeans n).1⟩
-    · have ht := monotone_limit_translated_edge_mean μ (B n) (hB n).1
-        x e₂ hOrigin₂
-      simpa [P, e₂, finiteEdgeStep] using
-        ⟨ht.1, ht.2.trans (hMeans n).2⟩
-  have hMeanEast : Tendsto (fun n => -(hs n).1) atTop (𝓝 (-h.1)) :=
-    hConverges.fst_nhds.neg
-  have hMeanNorth : Tendsto (fun n => -(hs n).2) atTop (𝓝 (-h.2)) :=
-    hConverges.snd_nhds.neg
-  have hEdgeOrder (x : Lattice) (i : Fin 2) :
-      (∀ᵐ ω ∂P, Monotone
+    · have ht := monotone_limit_translated_edge_mean μ (B n) (hB n).1 x e₁ hOrigin₁
+      simpa [P, e₁, finiteEdgeStep] using ⟨ht.1, ht.2.trans (hMeans n).1⟩
+    · have ht := monotone_limit_translated_edge_mean μ (B n) (hB n).1 x e₂ hOrigin₂
+      simpa [P, e₂, finiteEdgeStep] using ⟨ht.1, ht.2.trans (hMeans n).2⟩
+  have hMeanEast : Tendsto (fun n => -(hs n).1) atTop (𝓝 (-h.1)) := hConverges.fst_nhds.neg
+  have hMeanNorth : Tendsto (fun n => -(hs n).2) atTop (𝓝 (-h.2)) := hConverges.snd_nhds.neg
+  have hEdgeOrder (x : Lattice) (i : Fin 2) : (∀ᵐ ω ∂P, Monotone
         (fun n => B n x (x + finiteEdgeStep i) ω)) ∨
-      (∀ᵐ ω ∂P, Antitone
-        (fun n => B n x (x + finiteEdgeStep i) ω)) := by
+      (∀ᵐ ω ∂P, Antitone (fun n => B n x (x + finiteEdgeStep i) ω)) := by
     fin_cases i
     · rcases hOrder with ho | ho
       · right
@@ -230,19 +210,15 @@ theorem exists_forward_coalescing_monotone_cocycle_limit
         exact antitone_nat_of_succ_le (fun n => by
           simpa [finiteEdgeStep] using (hw n x).2)
   -- Each of the two signed edges uses its own translated deterministic mean.
-  have hEdgeData (x : Lattice) (i : Fin 2) :
-      ∃ L : LPPDifferentiability.Environment → ℝ,
+  have hEdgeData (x : Lattice) (i : Fin 2) : ∃ L : LPPDifferentiability.Environment → ℝ,
         Measurable L ∧ Integrable L P ∧
-        (∀ᵐ ω ∂P, Tendsto
-          (fun n => B n x (x + finiteEdgeStep i) ω) atTop (𝓝 (L ω))) ∧
+        (∀ᵐ ω ∂P, Tendsto (fun n => B n x (x + finiteEdgeStep i) ω) atTop (𝓝 (L ω))) ∧
         Tendsto (fun n => ∫ ω,
           |B n x (x + finiteEdgeStep i) ω - L ω| ∂P) atTop (𝓝 0) := by
     have hm (n : ℕ) : Measurable (B n x (x + finiteEdgeStep i)) :=
       hMeasB n x (x + finiteEdgeStep i)
-    have hi (n : ℕ) : Integrable (B n x (x + finiteEdgeStep i)) P :=
-      (hTranslated n x i).1
-    have hmean : Tendsto
-        (fun n => ∫ ω, B n x (x + finiteEdgeStep i) ω ∂P) atTop
+    have hi (n : ℕ) : Integrable (B n x (x + finiteEdgeStep i)) P := (hTranslated n x i).1
+    have hmean : Tendsto (fun n => ∫ ω, B n x (x + finiteEdgeStep i) ω ∂P) atTop
         (𝓝 (if i = 0 then -h.1 else -h.2)) := by
       have heq : (fun n => ∫ ω, B n x (x + finiteEdgeStep i) ω ∂P) =
           (fun n => if i = 0 then -(hs n).1 else -(hs n).2) := by
@@ -259,13 +235,11 @@ theorem exists_forward_coalescing_monotone_cocycle_limit
     (fun n => (hB n).1.2.2) (fun x i => (hLc x i).mono fun ω hw => ⟨L x i ω, hw⟩)
   let C : Lattice → Lattice → LPPDifferentiability.Environment → ℝ :=
     fun x y ω => limUnder atTop (fun n => B n x y ω)
-  have hPair : ∀ᵐ ω ∂P, ∀ x y : Lattice,
-      Tendsto (fun n => B n x y ω) atTop (𝓝 (C x y ω)) := by
+  have hPair : ∀ᵐ ω ∂P, ∀ x y : Lattice, Tendsto (fun n => B n x y ω) atTop (𝓝 (C x y ω)) := by
     filter_upwards [hPairExists] with ω hw
     intro x y
     exact tendsto_nhds_limUnder (hw x y)
-  have hEqEdge (x : Lattice) (i : Fin 2) :
-      C x (x + finiteEdgeStep i) =ᵐ[P] L x i := by
+  have hEqEdge (x : Lattice) (i : Fin 2) : C x (x + finiteEdgeStep i) =ᵐ[P] L x i := by
     filter_upwards [hPair, hLc x i] with ω hp he
     exact tendsto_nhds_unique (hp x (x + finiteEdgeStep i)) he
   have hIntCEdge (x : Lattice) (i : Fin 2) :

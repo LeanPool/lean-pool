@@ -264,21 +264,21 @@ theorem degree_Lz (i : Fin 3) : degreeOf i Lz = 1 := by
   apply Nat.le_antisymm (linear_degree_le 1 2 0 i)
   apply one_le_degree_of_coeff
   fin_cases i <;>
-    norm_num [Lz, x, y, z, AddMonoidAlgebra.coeff_add, MvPolynomial.coeff_sub, coeff_X,
+    norm_num [Lz, x, y, z, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, coeff_X,
       Finsupp.single_eq_single_iff]
 
 theorem degree_Ly (i : Fin 3) : degreeOf i Ly = 1 := by
   apply Nat.le_antisymm (linear_degree_le 1 0 2 i)
   apply one_le_degree_of_coeff
   fin_cases i <;>
-    norm_num [Ly, x, y, z, AddMonoidAlgebra.coeff_add, MvPolynomial.coeff_sub, coeff_X,
+    norm_num [Ly, x, y, z, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, coeff_X,
       Finsupp.single_eq_single_iff]
 
 theorem degree_Lx (i : Fin 3) : degreeOf i Lx = 1 := by
   apply Nat.le_antisymm (linear_degree_le 2 0 1 i)
   apply one_le_degree_of_coeff
   fin_cases i <;>
-    norm_num [Lx, x, y, z, AddMonoidAlgebra.coeff_add, MvPolynomial.coeff_sub, coeff_X,
+    norm_num [Lx, x, y, z, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, coeff_X,
       Finsupp.single_eq_single_iff]
 
 theorem Lz_ne : Lz ≠ 0 := ne_zero_of_degreeOf_ne_zero (by rw [degree_Lz 0]; decide)

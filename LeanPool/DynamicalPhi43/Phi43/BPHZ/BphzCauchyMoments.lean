@@ -64,23 +64,23 @@ theorem bphzCauchyMoments_holds (N : ℕ) (κ : Kappa) : BphzCauchyMoments.{u} N
     intro ρ ρ' hρ hρ' κbar θ hκb0 hθ hκθ q hq
     obtain ⟨C, hC, h⟩ := regPi_iPsiSqPsi_sub_lintegral_enorm_pow_le.{u} N hρ hρ' κ (κbar := κbar)
       (θ := θ)
-      (by linarith) hθ (by linarith [κ.2.1]) hq
+      (by linarith) hθ (by linarith [κ.property.1]) hq
     exact ⟨C, hC, fun hW hε hε' hξ hξ' _ _ hg hg' t ht x => h hW hε hε' hξ hξ' hg hg' t ht x⟩
   iPsiCubePsi_sub := by
     intro ρ ρ' hρ hρ' κbar θ hκb0 hθ hκθ q hq
     exact Phi43.regPi_iPsiCubePsi_sub_lintegral_enorm_pow_le.{u} N hρ hρ' κ (κbar := κbar) (by
       linarith) hθ
-      (by linarith [κ.2.1]) hq
+      (by linarith [κ.property.1]) hq
   iPsiSqPsiSq_sub := by
     intro ρ ρ' hρ hρ' κbar θ hκb0 hθ hκθ q hq
     exact Phi43.regPi_iPsiSqPsiSq_sub_lintegral_enorm_pow_le.{u} N hρ hρ' κ (κbar := κbar) (by
       linarith) hθ
-      (by linarith [κ.2.1]) hq
+      (by linarith [κ.property.1]) hq
   iPsiCubePsiSq_sub := by
     intro ρ ρ' hρ hρ' κbar θ hκb0 hθ hκθ q hq
     exact Phi43.regPi_iPsiCubePsiSq_sub_lintegral_enorm_pow_le.{u} N hρ hρ' κ (κbar := κbar) (by
       linarith) hθ
-      (by linarith [κ.2.1]) hq
+      (by linarith [κ.property.1]) hq
 
 end RegularityStructures.Phi43
 

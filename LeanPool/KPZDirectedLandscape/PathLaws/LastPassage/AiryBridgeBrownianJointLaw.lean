@@ -41,7 +41,7 @@ private theorem durationNN_pos (t : ℝ) (ht : 0 < t) {ℓ : ℕ} (hℓ : 0 < �
   positivity
 
 private abbrev Components {n ℓ : ℕ} (t : ℝ) (a : Vertex n ℓ → Vertex n ℓ → Bool) :=
-  ∀ v : ComponentLabel a, Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
+  ∀ v : ComponentLabel a, Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
 
 private abbrev Endpoints {n ℓ : ℕ} {δ : ℝ}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (a : Vertex n ℓ → Vertex n ℓ → Bool)
@@ -58,12 +58,12 @@ private theorem measurable_singletonComponents {n ℓ : ℕ} {δ : ℝ}
     ContinuousMap.measurable_iff_eval.mpr fun u => ?_
   simp_rw [singletonComponents_apply]
   have hx (r : Fin (ℓ + 1)) :
-      Measurable (fun p : LegalFiber δ a × Rows n => p.1.1 v.1.1.1 r) :=
-    (measurable_pi_apply r).comp ((measurable_pi_apply v.1.1.1).comp
-      (measurable_subtype_coe.comp measurable_fst))
+      Measurable (fun p : LegalFiber δ a × Rows n => p.1.val v.val.val.1 r) :=
+    (measurable_pi_apply r).comp ((measurable_pi_apply v.val.val.1).comp
+      (measurable_subtypeVal.comp measurable_fst))
   have hw (s : ℝ≥0) :
-      Measurable (fun p : LegalFiber δ a × Rows n => p.2 v.1.1.1 s) :=
-    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply v.1.1.1).comp measurable_snd)
+      Measurable (fun p : LegalFiber δ a × Rows n => p.2 v.val.val.1 s) :=
+    (ContinuousMap.measurable_eval s).comp ((measurable_pi_apply v.val.val.1).comp measurable_snd)
   exact ((hw _ |>.sub (hw _)).sub ((hw _ |>.sub (hw _)).const_mul _)).const_mul _ |>.add
     ((hx _).add ((hx _ |>.sub (hx _)).const_mul _))
 
@@ -71,23 +71,24 @@ private theorem measurable_jointComponentLaw {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
     Measurable (jointComponentLaw (δ := δ) (a := a) t ht hℓ) := by
   classical
-  let D (v : ComponentLabel a) := Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
+  let D (v : ComponentLabel a) := Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
   let N := {v : ComponentLabel a // ¬ SingletonComponent v}
   let e := MeasurableEquiv.piEquivPiSubtypeProd D SingletonComponent
   let μ (v : N) (x : LegalFiber δ a) := varianceTwoBridgeLaw (durationNN t ht ℓ)
-    (durationNN_pos t ht hℓ) (componentEndpointPair a v.1.1 x).1 (componentEndpointPair a v.1.1 x).2
+    (durationNN_pos t ht hℓ) (componentEndpointPair a v.val.val x).1
+        (componentEndpointPair a v.val.val x).2
   let (v : N) (x : LegalFiber δ a) : IsProbabilityMeasure (μ v x) :=
     varianceTwoBridgeLaw_isProbability _ _ _ _
-  let η : Kernel (LegalFiber δ a) (∀ v : N, D v.1) :=
+  let η : Kernel (LegalFiber δ a) (∀ v : N, D v.val) :=
     ⟨fun x => Measure.pi (fun v => μ v x), measurable_finite_probability_product μ
-      (fun v => measurable_componentVarianceTwoBridgeLaw _ _ a v.1.1)⟩
+      (fun v => measurable_componentVarianceTwoBridgeLaw _ _ a v.val.val)⟩
   let : IsMarkovKernel η := ⟨fun x => by
     change IsProbabilityMeasure (Measure.pi (fun v : N => μ v x))
     infer_instance⟩
   let κ := (Kernel.const (LegalFiber δ a) (wienerRows n)).prod η
-  let f (p : LegalFiber δ a × (Rows n × (∀ v : N, D v.1))) :=
+  let f (p : LegalFiber δ a × (Rows n × (∀ v : N, D v.val))) :=
     (p.2.1, e.symm (singletonComponents t ht hℓ p.1 p.2.1, p.2.2))
-  have hw : Measurable (fun (p : LegalFiber δ a × (Rows n × (∀ v : N, D v.1))) => p.2.1) :=
+  have hw : Measurable (fun (p : LegalFiber δ a × (Rows n × (∀ v : N, D v.val))) => p.2.1) :=
     measurable_fst.comp measurable_snd
   have hf : Measurable f := hw.prodMk (e.symm.measurable.comp
     (((measurable_singletonComponents t ht hℓ).comp (measurable_fst.prodMk hw)).prodMk
@@ -119,7 +120,7 @@ private theorem endpointJoint_embedding {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (x : LegalFiber δ a) :
     MeasurableEmbedding (withRows n (Subtype.val : Endpoints t ht hℓ a x → _)) :=
-  MeasurableEmbedding.id.prodMap (MeasurableEmbedding.subtype_coe
+  MeasurableEmbedding.id.prodMap (MeasurableEmbedding.subtypeVal
     (measurableSet_endpointSamples _ _ a x))
 
 private theorem map_endpointJoint {n ℓ : ℕ} {δ : ℝ}
@@ -161,8 +162,8 @@ theorem jointComponentLaw_concatenate_marginals {n ℓ : ℕ} {δ : ℝ}
   have hfst : P.map Prod.fst = M.map Prod.fst :=
     (Measure.map_map measurable_fst hi).symm.trans (congrArg (Measure.map Prod.fst) hmap)
   have hsnd : P.map Prod.snd = endpointSampleLaw T hT a x := by
-    apply (MeasurableEmbedding.subtype_coe (measurableSet_endpointSamples T hT a x)).map_injective
-    rw [Measure.map_map measurable_subtype_coe measurable_snd, map_endpointSampleLaw, ← hB]
+    apply (MeasurableEmbedding.subtypeVal (measurableSet_endpointSamples T hT a x)).map_injective
+    rw [Measure.map_map measurable_subtypeVal measurable_snd, map_endpointSampleLaw, ← hB]
     exact (Measure.map_map measurable_snd hi).symm.trans (congrArg (Measure.map Prod.snd) hmap)
   -- The same endpoint sample is pushed through concatenation, keeping its first coordinate.
   have hf := measurable_endpointConcatenation t ht hℓ a x
@@ -189,16 +190,16 @@ private theorem measurable_concatenatedJoint {n ℓ : ℕ} {δ : ℝ}
       ⟨_, measurable_jointComponentLaw t ht hℓ⟩
     let ι := withRows n (Subtype.val : CompatibleSamples t ht hℓ x → _)
     have hi : MeasurableEmbedding ι := MeasurableEmbedding.id.prodMap
-      (MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a x))
+      (MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a x))
     let f := withRows n (compatibleConcatenation t ht hℓ a x)
     have hf : Measurable f := measurable_id.prodMap (measurable_compatibleConcatenation t ht hℓ a x)
     convert ((K.comapRight hi).map f).measurable using 1
     funext y
     -- The moving endpoint subtype embeds into this fixed compatible subtype.
     let E (p : Rows n × Endpoints t ht hℓ a y) : Rows n × CompatibleSamples t ht hℓ x :=
-      (p.1, ⟨p.2.1, endpointSamples_common_matching t ht hℓ a x y p.2⟩)
+      (p.1, ⟨p.2.val, endpointSamples_common_matching t ht hℓ a x y p.2⟩)
     have hE : Measurable E := measurable_fst.prodMk
-      ((measurable_subtype_coe.comp measurable_snd).subtype_mk)
+      ((measurable_subtypeVal.comp measurable_snd).subtype_mk)
     have hmap := map_endpointJoint t ht hℓ y
     have hrestrict : (K y).comap ι = (endpointJoint t ht hℓ y).map E := by
       apply hi.map_injective
@@ -217,7 +218,7 @@ private theorem measurable_concatenatedJoint {n ℓ : ℕ} {δ : ℝ}
       apply Prod.ext rfl
       apply congrArg (concatenateRows n t ht ℓ hℓ)
       apply Subtype.ext
-      exact assignedPhysicalCells_eq_of_fiber t ht hℓ a x y p.2.1
+      exact assignedPhysicalCells_eq_of_fiber t ht hℓ a x y p.2.val
     rw [hglue]
   · let : IsEmpty (LegalFiber δ a) := not_nonempty_iff.mp h
     exact measurable_of_countable _
@@ -227,30 +228,30 @@ concatenated paths (DOV Definition D:bridge-rep and T:airy-lp, Step 1). -/
 @[no_expose] def jointConditionalKernel {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (δ : ℝ) :
     Kernel (legalGrids k ℓ) ((Fin (2 * k) → C(ℝ≥0, ℝ)) × (Fin (2 * k) → C(Icc (0 : ℝ) t, ℝ))) := by
   let A := Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool
-  let embed (a : A) (x : LegalFiber δ a) : legalGrids k ℓ := ⟨x.1, x.2.2⟩
+  let embed (a : A) (x : LegalFiber δ a) : legalGrids k ℓ := ⟨x.val, x.property.2⟩
   let law (x : legalGrids k ℓ) :=
-    concatenatedJoint t ht hℓ (a := adjacency δ x.1) ⟨x.1, rfl, x.2⟩
+    concatenatedJoint t ht hℓ (a := adjacency δ x.val) ⟨x.val, rfl, x.property⟩
   refine ⟨law, ?_⟩
   -- Each pattern fiber is a measurable copy of its subset of the legal grids.
   have hEmbed (a : A) : MeasurableEmbedding (embed a) := by
-    let S : Set (legalGrids k ℓ) := {x | adjacency δ x.1 = a}
+    let S : Set (legalGrids k ℓ) := {x | adjacency δ x.val = a}
     have hS : MeasurableSet S :=
-      ((measurable_adjacency δ).comp measurable_subtype_coe) (measurableSet_singleton a)
+      ((measurable_adjacency δ).comp measurable_subtypeVal) (measurableSet_singleton a)
     let e : LegalFiber δ a ≃ᵐ S :=
-      { toFun := fun x => ⟨embed a x, x.2.1⟩
-        invFun := fun x => ⟨x.1.1, x.2, x.1.2⟩
+      { toFun := fun x => ⟨embed a x, x.property.1⟩
+        invFun := fun x => ⟨x.val.val, x.property, x.val.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
-        measurable_toFun := measurable_subtype_coe.subtype_mk.subtype_mk
-        measurable_invFun := (measurable_subtype_coe.comp measurable_subtype_coe).subtype_mk }
-    exact (MeasurableEmbedding.subtype_coe hS).comp e.measurableEmbedding
+        measurable_toFun := measurable_subtypeVal.subtype_mk.subtype_mk
+        measurable_invFun := (measurable_subtypeVal.comp measurable_subtypeVal).subtype_mk }
+    exact (MeasurableEmbedding.subtypeVal hS).comp e.measurableEmbedding
   -- A measurable preimage is the union of its preimages on the finite fibers.
   intro U hU
   have hpre : law ⁻¹' U = ⋃ a : A, embed a '' (concatenatedJoint t ht hℓ ⁻¹' U) := by
     ext x
     constructor
     · intro hx
-      exact mem_iUnion.mpr ⟨adjacency δ x.1, ⟨⟨x.1, rfl, x.2⟩, hx, rfl⟩⟩
+      exact mem_iUnion.mpr ⟨adjacency δ x.val, ⟨⟨x.val, rfl, x.property⟩, hx, rfl⟩⟩
     · intro hx
       obtain ⟨a, ⟨y, rfl, hy⟩, hU', rfl⟩ := mem_iUnion.mp hx
       exact hU'
@@ -266,7 +267,7 @@ theorem jointConditionalKernel_marginals {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (h
       Measure.pi (fun _ : Fin (2 * k) => standardWienerPathLaw.toMeasure) ∧
     ((jointConditionalKernel t ht hℓ δ) z).map Prod.snd = conditionalLaw t ht hℓ δ z := by
   exact jointComponentLaw_concatenate_marginals t ht hℓ
-    (a := adjacency δ z.1) ⟨z.1, rfl, z.2⟩
+    (a := adjacency δ z.val) ⟨z.val, rfl, z.property⟩
 
 private instance jointConditionalKernel_isMarkov {k ℓ : ℕ}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (δ : ℝ) :
@@ -323,7 +324,7 @@ theorem jointGridLaw_gridMixture (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 
     rw [map_legalObservationLaw k ℓ t μ hlegal]
     infer_instance
   let : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+    Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
   have h := (jointGridLaw_marginals t ht hℓ δ ν).1
   have : IsSFiniteKernel (gridBridgeKernel (k := k) t ht hℓ δ) := by
     rw [← show (jointConditionalKernel (k := k) t ht hℓ δ).map Prod.snd =
@@ -341,17 +342,17 @@ theorem jointGridLaw_gridMixture (k ℓ : ℕ) (t : ℝ) (ht : 0 < t) (hℓ : 0 
 /-- Scale the retained Wiener row by `√2` on the physical window
 (DOV T:airy-lp, Step 1). -/
 def varianceTwoRowPath (t : ℝ) (w : C(ℝ≥0, ℝ)) : C(Icc (0 : ℝ) t, ℝ) :=
-  ⟨fun u => Real.sqrt 2 * w ⟨u.1, u.2.1⟩,
-    continuous_const.mul (w.continuous.comp (continuous_subtype_val.subtype_mk _))⟩
+  ⟨fun u => Real.sqrt 2 * w ⟨u.val, u.property.1⟩,
+    continuous_const.mul (w.continuous.comp (continuous_subtypeVal.nnRealMk _))⟩
 
 private theorem measurable_varianceTwoRowPath (t : ℝ) :
     Measurable (varianceTwoRowPath t) :=
   ContinuousMap.measurable_iff_eval.mpr fun u =>
-    (ContinuousMap.measurable_eval (⟨u.1, u.2.1⟩ : ℝ≥0)).const_mul _
+    (ContinuousMap.measurable_eval (⟨u.val, u.property.1⟩ : ℝ≥0)).const_mul _
 
 private def interpolationCell (t : ℝ) {ℓ : ℕ} (z : Fin (ℓ + 1) → ℝ) (r : Fin ℓ) :
     C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
-  ⟨fun u => z r.castSucc + (u.1 - meshTime t ℓ r.castSucc) / (t / ℓ) *
+  ⟨fun u => z r.castSucc + (u.val - meshTime t ℓ r.castSucc) / (t / ℓ) *
     (z r.succ - z r.castSucc), by fun_prop⟩
 
 private theorem interpolation_matching (t : ℝ) (ht : 0 < t) {ℓ : ℕ} (hℓ : 0 < ℓ)
@@ -376,8 +377,8 @@ glued by `adjacentMatching_of_gridEndpoints` (DOV T:airy-lp, Step 1). -/
 values, by `concatenate_apply` (DOV T:airy-lp, Step 1). -/
 theorem meshInterpolation_apply (t : ℝ) (ht : 0 < t) {ℓ : ℕ} (hℓ : 0 < ℓ)
     (z : Fin (ℓ + 1) → ℝ) (r : Fin ℓ) (u : cell t ℓ r) :
-    meshInterpolation t ht hℓ z u.1 = z r.castSucc +
-      (u.1.1 - meshTime t ℓ r.castSucc) / (t / ℓ) * (z r.succ - z r.castSucc) :=
+    meshInterpolation t ht hℓ z u.val = z r.castSucc +
+      (u.val.val - meshTime t ℓ r.castSucc) / (t / ℓ) * (z r.succ - z r.castSucc) :=
   concatenate_apply t ht ℓ hℓ _ r u
 
 private theorem forall_meshNode {ℓ : ℕ} (hℓ : 0 < ℓ) {p : Fin (ℓ + 1) → Prop}
@@ -422,8 +423,8 @@ private theorem measurable_rowError (t : ℝ) (ht : 0 < t) {ℓ : ℕ} (hℓ : 0
 
 private abbrev DecompositionSupport {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (δ : ℝ)
     (z : legalGrids k ℓ) (p : Rows (2 * k) × Bridges (2 * k) t) : Prop :=
-  (∀ i j, p.2 i (meshNode t ht ℓ hℓ j) = z.1 i j) ∧
-    ∀ i r, (componentRows (adjacency δ z.1) (i, r)).card = 1 →
+  (∀ i j, p.2 i (meshNode t ht ℓ hℓ j) = z.val i j) ∧
+    ∀ i r, (componentRows (adjacency δ z.val) (i, r)).card = 1 →
       (rowError t ht hℓ (p.1 i) (p.2 i)).restrict (cell t ℓ r) = 0
 
 private theorem measurableSet_decompositionSupport {k ℓ : ℕ}
@@ -439,17 +440,17 @@ private theorem measurableSet_decompositionSupport {k ℓ : ℕ}
   refine (MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => ?_).inter
     (MeasurableSet.iInter fun i => MeasurableSet.iInter fun r => ?_)
   · exact measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp (hb i))
-      ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+      ((measurable_pi_apply j).comp ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
         measurable_fst)))
   · simp_rw [imp_iff_not_or, Set.ofPred_or]
     have hcard : Measurable (fun a : Vertex (2 * k) ℓ → Vertex (2 * k) ℓ → Bool =>
         (componentRows a (i, r)).card) := measurable_of_finite _
-    have hz : Measurable (fun p : Ω => adjacency δ p.1.1) :=
-      (measurable_adjacency δ).comp (measurable_subtype_coe.comp measurable_fst)
+    have hz : Measurable (fun p : Ω => adjacency δ p.1.val) :=
+      (measurable_adjacency δ).comp (measurable_subtypeVal.comp measurable_fst)
     let : CompactSpace (cell t ℓ r) := isCompact_iff_compactSpace.mp (isClosed_cell t ℓ r).isCompact
     have hR : Measurable (fun p : Ω => (rowError t ht hℓ (p.2.1 i) (p.2.2 i)).restrict (cell t ℓ r))
       :=
-      ContinuousMap.measurable_iff_eval.mpr fun u => (ContinuousMap.measurable_eval u.1).comp
+      ContinuousMap.measurable_iff_eval.mpr fun u => (ContinuousMap.measurable_eval u.val).comp
         ((measurable_rowError t ht hℓ).comp ((hw i).prodMk (hb i)))
     exact ((hcard.comp hz) (measurableSet_singleton 1)).compl.union (hR (measurableSet_singleton 0))
 
@@ -457,22 +458,22 @@ private theorem ae_jointComponentLaw_singletons {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (x : LegalFiber δ a) :
     ∀ᵐ p ∂jointComponentLaw t ht hℓ x, ∀ v : {v : ComponentLabel a // SingletonComponent v},
-      p.2 v.1 = singletonComponents t ht hℓ x p.1 v := by
+      p.2 v.val = singletonComponents t ht hℓ x p.1 v := by
   classical
-  let D (v : ComponentLabel a) := Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
+  let D (v : ComponentLabel a) := Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ)
   let e := MeasurableEquiv.piEquivPiSubtypeProd D SingletonComponent
   let S := singletonComponents t ht hℓ x
   have hS : Measurable S :=
     (measurable_singletonComponents t ht hℓ).comp measurable_prodMk_left
-  let f (p : Rows n × (∀ v : {v : ComponentLabel a // ¬ SingletonComponent v}, D v.1)) :=
+  let f (p : Rows n × (∀ v : {v : ComponentLabel a // ¬ SingletonComponent v}, D v.val)) :=
     (p.1, e.symm (S p.1, p.2))
   have hf : Measurable f :=
     measurable_fst.prodMk (e.symm.measurable.comp ((hS.comp measurable_fst).prodMk measurable_snd))
   have hset : MeasurableSet {p : Rows n × Components t a |
-      ∀ v : {v : ComponentLabel a // SingletonComponent v}, p.2 v.1 = S p.1 v} := by
+      ∀ v : {v : ComponentLabel a // SingletonComponent v}, p.2 v.val = S p.1 v} := by
     rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun v => measurableSet_eq_fun
-      ((measurable_pi_apply v.1).comp measurable_snd)
+      ((measurable_pi_apply v.val).comp measurable_snd)
       (((measurable_pi_apply v).comp hS).comp measurable_fst)
   unfold jointComponentLaw
   exact (ae_map_iff hf.aemeasurable hset).2 (ae_of_all _ fun p v =>
@@ -481,28 +482,29 @@ private theorem ae_jointComponentLaw_singletons {n ℓ : ℕ} {δ : ℝ}
 private theorem endpointConcatenation_node {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (x : LegalFiber δ a) (Y : Endpoints t ht hℓ a x) (i : Fin n) (j : Fin (ℓ + 1)) :
-    endpointConcatenation t ht hℓ a x Y i (meshNode t ht ℓ hℓ j) = x.1 i j := by
+    endpointConcatenation t ht hℓ a x Y i (meshNode t ht ℓ hℓ j) = x.val i j := by
   apply forall_meshNode hℓ _ _ j
   · intro r
     rw [endpointConcatenation, concatenateRows, concatenate_physical_left]
     have hu : meshCellClock t ℓ r ⟨meshTime t ℓ r.castSucc, le_rfl, (meshTime_lt t ht ℓ hℓ r).le⟩ =
         (⟨0, le_rfl, (durationNN_pos t ht hℓ).le⟩ : Icc (0 : ℝ) (t / ℓ)) := Subtype.ext (sub_self _)
-    change assignRows (durationNN t ht ℓ) a x Y.1 (i, r) (meshCellClock t ℓ r _) = _
+    change assignRows (durationNN t ht ℓ) a x Y.val (i, r) (meshCellClock t ℓ r _) = _
     erw [hu]
-    exact (Y.2 (i, r)).1
+    exact (Y.property (i, r)).1
   · intro r
     rw [endpointConcatenation, concatenateRows, concatenate_physical_right]
     have hu : meshCellClock t ℓ r ⟨meshTime t ℓ r.succ, (meshTime_lt t ht ℓ hℓ r).le, le_rfl⟩ =
         (⟨t / ℓ, (durationNN_pos t ht hℓ).le, le_rfl⟩ : Icc (0 : ℝ) (t / ℓ)) :=
       Subtype.ext (meshTime_succ_sub_castSucc t ℓ r)
-    change assignRows (durationNN t ht ℓ) a x Y.1 (i, r) (meshCellClock t ℓ r _) = _
+    change assignRows (durationNN t ht ℓ) a x Y.val (i, r) (meshCellClock t ℓ r _) = _
     erw [hu]
-    exact (Y.2 (i, r)).2
+    exact (Y.property (i, r)).2
 
 private theorem rowError_singleton {n ℓ : ℕ} {δ : ℝ}
     {a : Vertex n ℓ → Vertex n ℓ → Bool} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (x : LegalFiber δ a) (w : Rows n) (Y : Endpoints t ht hℓ a x)
-    (hs : ∀ v : {v : ComponentLabel a // SingletonComponent v}, Y.1 v.1 = singletonComponents t ht
+    (hs : ∀ v : {v : ComponentLabel a // SingletonComponent v}, Y.val v.val =
+        singletonComponents t ht
       hℓ x w v)
     (i : Fin n) (r : Fin ℓ) (hc : (componentRows a (i, r)).card = 1) :
     (rowError t ht hℓ (w i) (endpointConcatenation t ht hℓ a x Y i)).restrict (cell t ℓ r) = 0 := by
@@ -511,7 +513,7 @@ private theorem rowError_singleton {n ℓ : ℕ} {δ : ℝ}
   obtain ⟨j, hj⟩ := Finset.card_eq_one.mp hc
   have hi : i = j := Finset.mem_singleton.mp (hj ▸ (mem_componentRows_iff_walk a (i,
     r) x i).2 .refl)
-  have hv : v.1.1 = i := (Finset.mem_singleton.mp
+  have hv : v.val.1 = i := (Finset.mem_singleton.mp
     (hj ▸ Finset.min'_mem (componentRows a (i, r)) (componentRows_nonempty a x (i, r)))).trans
       hi.symm
   let label : {v : ComponentLabel a // SingletonComponent v} := ⟨v, by
@@ -523,43 +525,46 @@ private theorem rowError_singleton {n ℓ : ℕ} {δ : ℝ}
   let U := meshNode t ht ℓ hℓ r.succ
   let H := varianceTwoRowPath t (w i)
   let B := endpointConcatenation t ht hℓ a x Y i
-  let θ := (u.1.1 - L.1) / (t / ℓ)
+  let θ := (u.val.val - L.val) / (t / ℓ)
   let s := meshCellClock t ℓ r (cellHomeomorph t ht ℓ hℓ r u)
-  have hsval : s.1 = u.1.1 - L.1 := rfl
+  have hsval : s.val = u.val.val - L.val := rfl
   -- Read the assigned singleton component at the physical time.
-  have hB : B u.1 = singletonComponents t ht hℓ x w label (vertexIndex a x (i, r)) s := by
+  have hB : B u.val = singletonComponents t ht hℓ x w label (vertexIndex a x (i, r)) s := by
     calc
-      B u.1 = assignedPhysicalCells t ht hℓ a x Y.1 i r (cellHomeomorph t ht ℓ hℓ r u) :=
+      B u.val = assignedPhysicalCells t ht hℓ a x Y.val i r (cellHomeomorph t ht ℓ hℓ r u) :=
         concatenate_apply t ht ℓ hℓ _ r u
       _ = singletonComponents t ht hℓ x w label (vertexIndex a x (i, r)) s := by
-        change (Y.1 v (vertexIndex a x (i, r))) s = _
+        change (Y.val v (vertexIndex a x (i, r))) s = _
         exact congrArg (fun f => f (vertexIndex a x (i, r)) s) (hs label)
   -- Removing H leaves the observed chord minus the chord of H's own node values.
-  have hcancel : B u.1 = H u.1 - H L - θ * (H U - H L) +
-      (x.1 i r.castSucc + θ * (x.1 i r.succ - x.1 i r.castSucc)) := by
+  have hcancel : B u.val = H u.val - H L - θ * (H U - H L) +
+      (x.val i r.castSucc + θ * (x.val i r.succ - x.val i r.castSucc)) := by
     rw [hB, singletonComponents_apply]
-    have hθ : s.1 / (t / (ℓ : ℝ)) = θ := congrArg (· / (t / (ℓ : ℝ))) hsval
-    have hclock : (⟨L.1, L.2.1⟩ : ℝ≥0) + ⟨s.1, s.2.1⟩ = ⟨u.1.1, u.1.2.1⟩ :=
-      NNReal.eq (by change L.1 + s.1 = u.1.1; rw [hsval]; ring)
-    change Real.sqrt 2 * (w v.1.1 (⟨L.1, L.2.1⟩ + ⟨s.1, s.2.1⟩) -
-      w v.1.1 ⟨L.1, L.2.1⟩ - (s.1 / (t / ℓ)) * (w v.1.1 ⟨U.1, U.2.1⟩ - w v.1.1 ⟨L.1, L.2.1⟩)) +
-      (x.1 v.1.1 r.castSucc + (s.1 / (t / ℓ)) * (x.1 v.1.1 r.succ - x.1 v.1.1 r.castSucc)) = _
+    have hθ : s.val / (t / (ℓ : ℝ)) = θ := congrArg (· / (t / (ℓ : ℝ))) hsval
+    have hclock : (⟨L.val, L.property.1⟩ : ℝ≥0) + ⟨s.val, s.property.1⟩ = ⟨u.val.val,
+        u.val.property.1⟩ :=
+      NNReal.eq (by change L.val + s.val = u.val.val; rw [hsval]; ring)
+    change Real.sqrt 2 * (w v.val.1 (⟨L.val, L.property.1⟩ + ⟨s.val, s.property.1⟩) -
+      w v.val.1 ⟨L.val, L.property.1⟩ - (s.val / (t / ℓ)) * (w v.val.1 ⟨U.val,
+          U.property.1⟩ - w v.val.1 ⟨L.val, L.property.1⟩)) +
+      (x.val v.val.1 r.castSucc + (s.val / (t / ℓ)) *
+          (x.val v.val.1 r.succ - x.val v.val.1 r.castSucc)) = _
     erw [hclock, hv, hθ]
     simp only [H, varianceTwoRowPath, ContinuousMap.coe_mk]
     ring
-  change B u.1 - H u.1 - meshInterpolation t ht hℓ (fun j =>
-    B (meshNode t ht ℓ hℓ j) - H (meshNode t ht ℓ hℓ j)) u.1 = 0
+  change B u.val - H u.val - meshInterpolation t ht hℓ (fun j =>
+    B (meshNode t ht ℓ hℓ j) - H (meshNode t ht ℓ hℓ j)) u.val = 0
   rw [meshInterpolation_apply t ht hℓ _ r u, endpointConcatenation_node, endpointConcatenation_node]
-  change B u.1 - H u.1 - (x.1 i r.castSucc - H L + θ *
-    (x.1 i r.succ - H U - (x.1 i r.castSucc - H L))) = 0
+  change B u.val - H u.val - (x.val i r.castSucc - H L + θ *
+    (x.val i r.succ - H U - (x.val i r.castSucc - H L))) = 0
   rw [hcancel]
   ring
 
 private theorem ae_jointConditionalKernel_support {k ℓ : ℕ}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) (δ : ℝ) (z : legalGrids k ℓ) :
     ∀ᵐ p ∂jointConditionalKernel t ht hℓ δ z, DecompositionSupport t ht hℓ δ z p := by
-  let a := adjacency δ z.1
-  let x : LegalFiber δ a := ⟨z.1, rfl, z.2⟩
+  let a := adjacency δ z.val
+  let x : LegalFiber δ a := ⟨z.val, rfl, z.property⟩
   have hS := ae_jointComponentLaw_singletons t ht hℓ x
   rw [← map_endpointJoint t ht hℓ x] at hS
   have hp := ae_of_ae_map (endpointJoint_embedding t ht hℓ x).measurable.aemeasurable hS
@@ -591,9 +596,9 @@ theorem exists_gridMixture_brownian_decomposition {k ℓ : ℕ}
           (p.2.2 i - H i) (meshNode t ht ℓ hℓ j))
         let X := fun i => p.2.2 i - H i - R i
         (∀ i, p.2.2 i = H i + R i + X i) ∧
-        (∀ i j, p.2.2 i (meshNode t ht ℓ hℓ j) = p.1.1 i j ∧
+        (∀ i j, p.2.2 i (meshNode t ht ℓ hℓ j) = p.1.val i j ∧
           X i (meshNode t ht ℓ hℓ j) = 0) ∧
-        ∀ i r, (componentRows (adjacency δ p.1.1) (i, r)).card = 1 →
+        ∀ i r, (componentRows (adjacency δ p.1.val) (i, r)).card = 1 →
           (X i).restrict (cell t ℓ r) = 0 := by
   have ⟨hB, hW⟩ := jointGridLaw_marginals t ht hℓ δ ν
   refine ⟨jointGridLaw t ht hℓ δ ν, ?_, hB, hW, ?_⟩
@@ -607,7 +612,7 @@ theorem exists_gridMixture_brownian_decomposition {k ℓ : ℕ}
   dsimp only
   refine ⟨fun i => ?_, fun i j => ⟨hp.1 i j, ?_⟩, hp.2⟩
   · abel
-  · rw [ContinuousMap.sub_apply, meshInterpolation_node, sub_self]
+  · rw [sub_apply, meshInterpolation_node, sub_self]
 
 end
 end PathLaws.LastPassage.AiryBridgeBrownianDecomposition

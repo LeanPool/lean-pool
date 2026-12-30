@@ -186,7 +186,7 @@ private lemma dy {B : Spinor → Spinor →L[ℝ] V} (h : f.FrameIdentitiesAt x)
     change exteriorDerivative (fun y => Alternating.map ((B ∘ f.v) y) (f.U y)) x ![p,q] = _
     rw [exteriorDerivative_map (sb.comp sv) (Bundle.SmoothSectionAt.of_le h.su le_top),
       diff_comp sb sv, diff_selfModel,
-      Alternating.castDegree_rfl, ContinuousAlternatingMap.add_apply, Alternating.wedge_one_one,
+      Alternating.castDegree_rfl, add_apply, Alternating.wedge_one_one,
         add_comm]
     rfl
   rw [aux]
@@ -235,7 +235,7 @@ private lemma dr_jc (h : f.FrameIdentitiesAt x) (hC : NaturalComplex C) :
     unfold Z
     rw [Alternating.wedge_sub_right]
     abel
-  rw [dz, ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.add_apply,
+  rw [dz, smul_apply, add_apply,
     w_gamma h hz]
   rw [show f.e.frame x = TwistedAlmostKahler.frame (f.e x) from rfl,
     TwistedAlmostKahler.wedge_wedgeCoefficients _ _ _ h.inv]
@@ -253,8 +253,8 @@ lemma derivative₁ (h : f.FrameIdentitiesAt x) (hφ : NaturalPhi φ) :
       (h.sr eta_natural) le_top)
       (Bundle.SmoothSectionAt.of_le (h.scre (tau_natural hφ)) le_top),
       exteriorDerivative_map_const (Bundle.SmoothSectionAt.of_le (h.sc (tau_natural hφ)) le_top)]
-  rw [Solder.topScalar, dz, ContinuousAlternatingMap.smul_apply,
-    ContinuousAlternatingMap.add_apply, Alternating.map_apply,
+  rw [Solder.topScalar, dz, smul_apply,
+    add_apply, Alternating.map_apply,
     h.dr_jr eta_natural, h.dr_jc (tau_natural hφ), map_smul]
   rfl
 
@@ -264,7 +264,7 @@ lemma derivative₂ (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) :
       dj₂ θ (f.v x) (f.w x) (f.F x) := by
   have dz : exteriorDerivative (f.J₂ θ) x = (2:ℝ) • exteriorDerivative (f.Jr θ) x :=
     exteriorDerivative_const_smul 2 (f.Jr θ)
-  rw [Solder.topScalar, dz, ContinuousAlternatingMap.smul_apply, h.dr_jr hθ]
+  rw [Solder.topScalar, dz, smul_apply, h.dr_jr hθ]
   rfl
 
 end FrameIdentitiesAt

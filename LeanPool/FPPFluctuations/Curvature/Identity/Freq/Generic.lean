@@ -168,7 +168,7 @@ private theorem freqCount_moment {Ω : Type*} [MeasurableSpace Ω] (Q : Measure 
       _ ≤ Real.exp (-(a + 1) * (m + 1)) * Real.exp (a * (m + 1)) :=
         mul_le_mul_of_nonneg_right hreal (Real.exp_pos _).le
       _ = Real.exp (-1) ^ (m + 1) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         push_cast
         congr 1
         ring

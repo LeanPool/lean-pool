@@ -51,11 +51,11 @@ theorem scaledComplexTestWave_measure_submean {t E R d δ : ℝ}
         (ENNReal.ofReal (‖scaledComplexTestWave E u v
           (lorentzComplexShellChart t Λ (shellEuclideanCoordinates c))‖ ^ 2) *
           volume (ball (0 : ℂ) R) ^ 3)) ≤
-      ∫⁻ z : complexShell t, ENNReal.ofReal (‖scaledComplexTestWave E u v z.1‖ ^ 2) ∂ν := by
+      ∫⁻ z : complexShell t, ENNReal.ofReal (‖scaledComplexTestWave E u v z.val‖ ^ 2) ∂ν := by
   apply holomorphicShellWave_measure_submean
-    (fun z : complexShell t => scaledComplexTestWave E u v z.1)
+    (fun z : complexShell t => scaledComplexTestWave E u v z.val)
     (((differentiable_scaledComplexTestWave E u v).continuous.comp
-      continuous_subtype_val).measurable) Λ hΛ ?_ c hR hsub hJ hS hpatch himage ν hlower
+      continuous_subtypeVal).measurable) Λ hΛ ?_ c hR hsub hJ hS hpatch himage ν hlower
   intro w hw
   exact (differentiable_scaledComplexTestWave E u v _).comp w
     ((differentiableAt_lorentzComplexShellChart Λ hw).comp w

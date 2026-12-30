@@ -101,7 +101,7 @@ theorem window_bound (hr : 0 ≤ r) (hs : (s : ℝ) ≤ r) (hd : (d : ℝ) ≤ r
   have h₂ : (2 : ℝ) ^ s ≤ exp r := by
     apply (pow_le_pow_left₀ (by norm_num : 0 ≤ (2 : ℝ))
       (by linarith [add_one_le_exp (1 : ℝ)] : (2 : ℝ) ≤ exp 1) s).trans
-    rw [← exp_nat_mul, mul_one]
+    rw [← exp_natCast_mul, mul_one]
     exact exp_le_exp.mpr hs
   have hw : slowCost d r ≤ cap r 108 :=
     cap_mul hr (by positivity : 0 ≤ exp r * exp ((r + 2) ^ 106))

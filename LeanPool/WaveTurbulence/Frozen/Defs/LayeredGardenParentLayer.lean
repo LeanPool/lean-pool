@@ -35,8 +35,8 @@ variable {w : ℕ} (LG : LayeredGarden w)
 /-- The layer of the parent of `a`, the parent layer of a root being read as `top`
 (T Prop `canonequiv`: "replaced by `p`"). -/
 def parentLayer (top : ℕ) (a : GNode LG.garden.tree) : ℕ :=
-  if a.1.2 = [] then top
-  else LG.layer ⟨(a.1.1, a.1.2.dropLast), by
+  if a.val.2 = [] then top
+  else LG.layer ⟨(a.val.1, a.val.2.dropLast), by
     have cons_mem : ∀ (i j : Fin 3) (S : Finset TTree.Path) (q : TTree.Path),
         j :: q ∈ TTree.pre i S ↔ i = j ∧ q ∈ S := by
       intro i j S q
@@ -69,7 +69,7 @@ def parentLayer (top : ℕ) (a : GNode LG.garden.tree) : ℕ :=
             · exact Or.inl (Or.inl ⟨rfl, by simpa using ihl _ h⟩)
             · exact Or.inl (Or.inr ⟨rfl, by simpa using ihm _ h⟩)
             · exact Or.inr ⟨rfl, by simpa using ihr _ h⟩
-    exact key _ _ a.2⟩
+    exact key _ _ a.property⟩
 
 end LayeredGarden
 end WaveTurbulence

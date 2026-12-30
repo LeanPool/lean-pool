@@ -43,16 +43,16 @@ theorem mFourier_translate {n : ℕ} (k : FourierIndex n)
     (x y : UnitAddTorus (Fin n)) :
     UnitAddTorus.mFourier k (x + y) =
       UnitAddTorus.mFourier k x * UnitAddTorus.mFourier k y := by
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply,
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply,
     smul_add, AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 theorem mFourier_unitTorusLine {n : ℕ} (k : FourierIndex n) (v : RealSpace n) (t : ℝ) :
     UnitAddTorus.mFourier k (unitTorusLine v t) =
       Complex.exp (2 * Real.pi * Complex.I * (t : ℂ) *
         ((∑ j, (k j : ℝ) * v j : ℝ) : ℂ)) := by
-  simp only [UnitAddTorus.mFourier, unitTorusLine, ContinuousMap.coe_mk, fourier_coe_apply,
-    Complex.ofReal_one, div_one, Complex.ofReal_mul, Complex.ofReal_sum,
-    Complex.ofReal_intCast]
+  simp only [UnitAddTorus.mFourier, unitTorusLine, ContinuousMap.coe_mk,
+    AddCircle.fourier_coe_apply, Complex.ofReal_one, div_one, Complex.ofReal_mul,
+    Complex.ofReal_sum, Complex.ofReal_intCast]
   rw [← Complex.exp_sum, Finset.mul_sum]
   congr 1
   apply Finset.sum_congr rfl

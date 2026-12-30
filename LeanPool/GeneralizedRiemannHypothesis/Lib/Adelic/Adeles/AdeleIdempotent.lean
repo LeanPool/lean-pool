@@ -38,7 +38,7 @@ variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : �
 
 @[simp] lemma finAdele_zero_apply : (0 : 𝔸f E) w = 0 := rfl
 
-lemma v_inv (x : (𝔸f E)ˣ) : x⁻¹.1 w = (x.1 w)⁻¹ ∧ x.1 w ≠ 0 := by
+lemma v_inv (x : (𝔸f E)ˣ) : x⁻¹.val w = (x.val w)⁻¹ ∧ x.val w ≠ 0 := by
     simp [← evalAt_apply, x.isUnit.map _ |>.ne_zero]
 
 /-- The finite adele with component 1 at the places in S and 0 at the other places. -/
@@ -58,7 +58,7 @@ lemma idem_mul_self : idem S * idem S = idem S := by aesop
 lemma idem_compl : idem Sᶜ = 1 - idem S := by aesop
 
 lemma exists_idele_eq_uniformizer_zpow (d : _ → ℤ) (hd : d.HasFiniteSupport) : ∃ x : (𝔸f E)ˣ, ∀ w,
-  x.1 w = ↑((uniformizer w)⁻¹ ^ d w) := ⟨mkUnit _ (hd.subset (by aesop_cat)), fun _ ↦ rfl⟩
+  x.val w = ↑((uniformizer w)⁻¹ ^ d w) := ⟨mkUnit _ (hd.subset (by aesop_cat)), fun _ ↦ rfl⟩
 
 variable {S x w}
 
@@ -68,28 +68,28 @@ variable {S x w}
 
 lemma idem_mul_mem_Ô : idem S * x ∈ Ô E ↔ ∀ w ∈ S, v (x w) ≤ 1 := by simp [Ô, ite_mem]; rfl
 
-@[simp] lemma reduceAt_eq_zero {x} : reduceAt w x = 0 ↔ v (x.1 w) < 1 :=
-  sub_zero (x.1 w) ▸ residue_eq_iff_valuation_sub_lt_one
+@[simp] lemma reduceAt_eq_zero {x} : reduceAt w x = 0 ↔ v (x.val w) < 1 :=
+  sub_zero (x.val w) ▸ residue_eq_iff_valuation_sub_lt_one
 
-@[simp] lemma isUnit_Ô {x : Ô E} : IsUnit x ↔ ∀ w, v (x.1 w) = 1 := by simp [isUnit_iff_dvd_one,
+@[simp] lemma isUnit_Ô {x : Ô E} : IsUnit x ↔ ∀ w, v (x.val w) = 1 := by simp [isUnit_iff_dvd_one,
   dvd_def, Subtype.ext_iff, exists_eq_mul_iff_v_le, le_antisymm_iff, mem_Ô.1]
 
 variable [IsCMField E] (x : 𝔸f E) (w : FinPlace E)
 
 noncomputable instance : StarRing (Ô E) := starRing ⟨_, star_mem_Ô⟩
 
-@[simp, norm_cast] lemma coe_star_Ô x : (star x : Ô E) = star x.1 := rfl
+@[simp, norm_cast] lemma coe_star_Ô x : (star x : Ô E) = star x.val := rfl
 
 lemma v_star_apply : v (star x w) = v (x (star w)) := by simp
 
 @[simp] lemma q_star : (star w).q = w.q := by
   let conjugate : 𝓞 E ≃+* 𝓞 E := starRingAut
-  have ideal_eq : (star w).1 = Ideal.map conjugate w.1 := by
+  have ideal_eq : (star w).asIdeal = Ideal.map conjugate w.asIdeal := by
     rw [← Ideal.comap_symm]
     ext a
     exact mem_star_place
   simpa only [FinPlace.q, Ideal.absNorm_eq_natCard] using
-    Nat.card_congr (quotientEquiv w.1 (star w).1 conjugate ideal_eq).1.symm
+    Nat.card_congr (quotientEquiv w.asIdeal (star w).asIdeal conjugate ideal_eq).toEquiv.symm
 
 lemma star_idem S : star (idem S : 𝔸f E) = idem (star ⁻¹' S) := by aesop
 

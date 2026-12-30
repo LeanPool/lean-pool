@@ -69,7 +69,7 @@ theorem isClosed_greatestOptimizer_superlevel {k : ℕ} (xy : TimeInterval)
   have hc : IsClosed {p : RowProfiles k × jumpSimplex k xy | pathLength p.1 xy p.2 = lastPassage p.1
     xy ∧ a ≤ p.2.val i} := (isClosed_optimizerGraph xy).inter
     (isClosed_le continuous_const ((continuous_apply i).comp
-      (continuous_subtype_val.comp continuous_snd)))
+      (continuous_subtypeVal.comp continuous_snd)))
   have hp := isClosedMap_fst_of_compactSpace _ hc
   convert hp using 1
   ext f
@@ -91,7 +91,7 @@ theorem isClosed_leastOptimizer_sublevel {k : ℕ} (xy : TimeInterval)
   -- Project the closed graph with the coordinate threshold imposed.
   have hc : IsClosed {p : RowProfiles k × jumpSimplex k xy | pathLength p.1 xy p.2 = lastPassage p.1
     xy ∧ p.2.val i ≤ a} := (isClosed_optimizerGraph xy).inter
-    (isClosed_le ((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd))
+    (isClosed_le ((continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd))
       continuous_const)
   have hp := isClosedMap_fst_of_compactSpace _ hc
   convert hp using 1
@@ -174,9 +174,9 @@ theorem measurableSet_adjacentDisjoint_of_measurable_jumps {k : ℕ} {ℓ : ℤ}
               (adjacentDisjoint_iff_jump_inequalities π ρ (t f) (u f) hπ hρ hx hy).2 (fun _ => hs)⟩
         rw [he]
         have ht' (i : Fin (k + 1)) : Measurable (fun f => (t f).val i) :=
-          (measurable_pi_apply i).comp (measurable_subtype_coe.comp ht)
+          (measurable_pi_apply i).comp (measurable_subtypeVal.comp ht)
         have hu' (i : Fin (k + 1)) : Measurable (fun f => (u f).val i) :=
-          (measurable_pi_apply i).comp (measurable_subtype_coe.comp hu)
+          (measurable_pi_apply i).comp (measurable_subtypeVal.comp hu)
         have hc : MeasurableSet {f | ∀ j : Fin k, (t f).val j.succ ≤
             max uv.val.1 ((u f).val j.castSucc)} := by
           have heq : {f | ∀ j : Fin k, (t f).val j.succ ≤

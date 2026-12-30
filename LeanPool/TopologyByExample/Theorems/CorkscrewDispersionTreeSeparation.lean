@@ -207,7 +207,7 @@ theorem exists_isClopen_point_avoiding (k : ℤ) (y : DeletedTychonoffPlank)
       refine ⟨?_, ?_, hne⟩ <;> intro h <;> cases h
     let xK : K := ⟨DoubleJones.Space.point k y, interior_subset hxO.1⟩
     obtain ⟨V, hV, hxV, hVO⟩ := exists_isClopen_mem_of_isOpen
-      (hO.preimage (continuous_subtype_val (p := (· ∈ K)))) (show xK ∈ _ from hxO)
+      (hO.preimage (continuous_subtypeVal (p := (· ∈ K)))) (show xK ∈ _ from hxO)
     let A : Set Cork := ((↑) : K → Cork) '' V
     have hAc : IsClosed A := hK.isClosed.isClosedEmbedding_subtypeVal.isClosedMap _ hV.1
     obtain ⟨U, hU, heU⟩ := isOpen_induced_iff.mp hV.2
@@ -242,7 +242,7 @@ theorem continuous_toRoot : Continuous (toRoot (B := B)) := by
     | apex => exact (hx rfl).elim
     | node w => rfl
   rw [heq]
-  exact (isOpen_baseHull hA).preimage continuous_subtype_val
+  exact (isOpen_baseHull hA).preimage continuous_subtypeVal
 
 /-- Removing `.apex` leaves a totally disconnected subspace whenever `B` is totally disconnected. -/
 theorem isTotallyDisconnected_compl_apex_of_totallyDisconnected [TotallyDisconnectedSpace B] :

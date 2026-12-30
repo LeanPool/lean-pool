@@ -178,8 +178,8 @@ theorem RelativeExcisionIndexModel.index_eq
     X.source X.target Y.source Y.target X.sourceMetric X.targetMetric
     Y.sourceMetric Y.targetMetric X.measure Y.measure X.operator Y.operator X.elliptic Y.elliptic
     ((fun x : O ↦ (e x).val) '' L) ((fun x : O ↦ (f x).val) '' L)
-    (hL.image (continuous_subtype_val.comp e.continuous))
-    (hL.image (continuous_subtype_val.comp f.continuous)) hP X.adjoint_support Y.adjoint_support
+    (hL.image (continuous_subtypeVal.comp e.continuous))
+    (hL.image (continuous_subtypeVal.comp f.continuous)) hP X.adjoint_support Y.adjoint_support
     X.kernel_support Y.kernel_support X.adjoint_kernel_support Y.adjoint_kernel_support
     A B hA hB hPQ
 

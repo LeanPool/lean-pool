@@ -284,18 +284,18 @@ theorem slabTime_le_F {b : ℝ} (hb : X.IsUpperBound b) {M : ℕ} (hM : 1 ≤ M)
   have hne : Nonempty {x : Fin (M' + 1 + 1) → Pt m // IsAdmissible (M' + 1) s τ x} :=
     ⟨⟨_, isAdmissible_straight _ _ hs.le τ⟩⟩
   refine le_ciInf fun x => ?_
-  obtain ⟨hx0, hxl, hlon, -⟩ := x.2
-  have hmem : ∀ i, x.1 i ∈ S.set := fun i => by
+  obtain ⟨hx0, hxl, hlon, -⟩ := x.property
+  have hmem : ∀ i, x.val i ∈ S.set := fun i => by
     rw [hS, mem_slab_centeredPair]
     have h := hlon i
     rw [Pt.lon_sub, hτ, sub_zero] at h
     rw [h]
-    have hi : (i : ℝ) ≤ ((M' + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.lt_succ_iff.1 i.2
+    have hi : (i : ℝ) ≤ ((M' + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.lt_succ_iff.1 i.isLt
     exact ⟨by positivity, by gcongr⟩
-  have h := slabTime_le_sum_chain hb S ω M' x.1 hmem
+  have h := slabTime_le_sum_chain hb S ω M' x.val hmem
   rw [hx0, hxl] at h
   refine h.trans (Finset.sum_le_sum fun i _ => ?_)
-  obtain ⟨h1, h2⟩ := mem_chainSlab_set_of_isAdmissible x.2 i
+  obtain ⟨h1, h2⟩ := mem_chainSlab_set_of_isAdmissible x.property i
   have hsub : (chainSlab s τ i).set ⊆ S.set := by
     intro y hy
     rw [hS, mem_slab_centeredPair]

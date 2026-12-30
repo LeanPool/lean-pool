@@ -70,7 +70,7 @@ private theorem half_mobius_target_cover {M : Type*} [TopologicalSpace M]
     push Not at hy
     refine ⟨?_, fun h => absurd h (not_le.2 hy)⟩
     have hy0 : (0 : ℝ) < (y : ℝ) := lt_trans (half_pos hμR) hy
-    have hy1 : (y : ℝ) ≤ 1 := y.2.2
+    have hy1 : (y : ℝ) ≤ 1 := y.property.2
     -- the point `w := k/y - k` of `a.target` mapping to `y`
     have hknn : (k : ℝ) ≤ (k : ℝ) / (y : ℝ) := by
       rw [le_div_iff₀ hy0]
@@ -127,12 +127,9 @@ private theorem mobius_split_identity (μ ρ k : NNReal) (h2μ : μ < 2)
 upper end-segment in each glue to a chart of `M` onto the whole unit interval, with
 source `a.source ∪ b.source`. -/
 theorem glue_hh_ui {M : Type*} [TopologicalSpace M] [T2Space M]
-    (a b : OpenPartialHomeomorph M NNReal)
-    (hat : a.target = Iio 1) (hbt : b.target = Iio 1)
-    {p q : NNReal}
-    (ha : a '' (a.source ∩ b.source) = Ioo p 1) (hp : p < 1)
-    (hb : b '' (a.source ∩ b.source) = Ioo q 1) :
-    ∃ f : OpenPartialHomeomorph M UnitInterval,
+    (a b : OpenPartialHomeomorph M NNReal) (hat : a.target = Iio 1) (hbt : b.target = Iio 1)
+    {p q : NNReal} (ha : a '' (a.source ∩ b.source) = Ioo p 1) (hp : p < 1)
+    (hb : b '' (a.source ∩ b.source) = Ioo q 1) : ∃ f : OpenPartialHomeomorph M UnitInterval,
       f.source = a.source ∪ b.source ∧ f.target = univ := by
   classical
   -- the overlap is nonempty, so `q < 1`
@@ -242,8 +239,7 @@ theorem glue_hh_ui {M : Type*} [TopologicalSpace M] [T2Space M]
   have H' : e'.IsImage sset tset := by
     intro x hx
     rw [he'src] at hx
-    have haxk : (0 : ℝ) < (a x : ℝ) + (k : ℝ) :=
-      add_pos_of_nonneg_of_pos (a x).coe_nonneg hkR
+    have haxk : (0 : ℝ) < (a x : ℝ) + (k : ℝ) := add_pos_of_nonneg_of_pos (a x).coe_nonneg hkR
     have h1 : e' x ∈ tset ↔ (k : ℝ) / ((a x : ℝ) + (k : ℝ)) ≤ (μ : ℝ) / 2 := by
       rw [htdef, mem_ofPred_eq, he'f x]
     have h2 : ((k : ℝ) / ((a x : ℝ) + (k : ℝ)) ≤ (μ : ℝ) / 2) ↔ ρ ≤ a x := by
@@ -251,8 +247,7 @@ theorem glue_hh_ui {M : Type*} [TopologicalSpace M] [T2Space M]
       constructor
       · intro h
         rw [div_le_div_iff₀ haxk hρkR] at h
-        have h3 : (ρ : ℝ) + (k : ℝ) ≤ (a x : ℝ) + (k : ℝ) :=
-          le_of_mul_le_mul_left h hkR
+        have h3 : (ρ : ℝ) + (k : ℝ) ≤ (a x : ℝ) + (k : ℝ) := le_of_mul_le_mul_left h hkR
         have h4 : (ρ : ℝ) ≤ (a x : ℝ) := by linarith
         exact_mod_cast h4
       · intro h
@@ -287,11 +282,9 @@ theorem glue_hh_ui {M : Type*} [TopologicalSpace M] [T2Space M]
     constructor
     · rintro ⟨hxa, hx2⟩
       rw [he'f x, ← hkeyR] at hx2
-      have haxk : (0 : ℝ) < (a x : ℝ) + (k : ℝ) :=
-        add_pos_of_nonneg_of_pos (a x).coe_nonneg hkR
+      have haxk : (0 : ℝ) < (a x : ℝ) + (k : ℝ) := add_pos_of_nonneg_of_pos (a x).coe_nonneg hkR
       rw [div_eq_div_iff haxk.ne' hρkR.ne'] at hx2
-      have h4 : (ρ : ℝ) + (k : ℝ) = (a x : ℝ) + (k : ℝ) :=
-        mul_left_cancel₀ hkR.ne' hx2
+      have h4 : (ρ : ℝ) + (k : ℝ) = (a x : ℝ) + (k : ℝ) := mul_left_cancel₀ hkR.ne' hx2
       have h5 : a x = ρ := by
         have h : (a x : ℝ) = (ρ : ℝ) := by linarith
         exact_mod_cast h
@@ -301,8 +294,7 @@ theorem glue_hh_ui {M : Type*} [TopologicalSpace M] [T2Space M]
       refine ⟨hma, ?_⟩
       rw [he'f m, ← hρdef]
       exact hkeyR
-  have Hs : e.source ∩ frontier sset = e'.source ∩ frontier sset :=
-    hfr_e.trans hfr_e'.symm
+  have Hs : e.source ∩ frontier sset = e'.source ∩ frontier sset := hfr_e.trans hfr_e'.symm
   -- the two embeddings agree at the frontier point `m`
   have Heq : Set.EqOn e e' (e.source ∩ frontier sset) := by
     rw [hfr_e]

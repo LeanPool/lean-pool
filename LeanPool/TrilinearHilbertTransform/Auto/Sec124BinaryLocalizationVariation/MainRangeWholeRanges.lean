@@ -298,7 +298,7 @@ at each point. -/
 theorem mainRange_wholeRanges (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx)
     {ι κ' : Type*} [Fintype ι] (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k : ℕ)
     (T : ι → Finset κ') (u : ι → κ' → ℤ × ℤ) (hu : ∀ G, ∀ q ∈ T G, u G q ∈ A.cells)
     (rk hq : ι → κ' → ℕ) (hqH : ∀ G q, hq G q ≤ fp.Hmax)
@@ -362,10 +362,10 @@ theorem mainRange_wholeRanges (l : Fin 4) (s : List (CatCol bf.Vtx))
     rcases v with x | n
     · have hx : (bf.origCols l).avail (u G q) x := mem_mainLabels.mp (mem_mainLabelsM.mp hv).1
       obtain ⟨-, -, -, -, -, he⟩ := bf.origCol_source l hx
-      have hav : bf.occAvail (bf.vtxAt (u G q) x).2.1 (bf.vtxAt (u G q) x).1 := by
+      have hav : bf.occAvail (bf.vtxAt (u G q) x).2.val (bf.vtxAt (u G q) x).1 := by
         rw [bf.vtxAt_fst]; exact (bf.vtxAt_spec hx.2).1
       change (bf.origCols l).scalar (bf.vtxAt (u G q) x).1 y =
-        (if bf.occAvail (bf.vtxAt (u G q) x).2.1 (bf.vtxAt (u G q) x).1 then
+        (if bf.occAvail (bf.vtxAt (u G q) x).2.val (bf.vtxAt (u G q) x).1 then
           quadraticChartAtom (bf.vchart (bf.vtxAt (u G q) x)).2 else 0) y
       rw [ite_eq_left_of_eq_true _ _ (eq_true hav), bf.vtxAt_fst]
       exact he y hy
@@ -531,7 +531,7 @@ groups"). -/
 theorem main_wr1 (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) {ι ι' : Type*} [Fintype ι] [Fintype ι'] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (r t : ι' → ℕ) (hrt : ∀ i, r i ≤ t i) (Ec : ι → ι' → Finset (ℤ × ℤ))
@@ -624,7 +624,7 @@ theorem main_wr1 (l : Fin 4) (s : List (CatCol bf.Vtx))
     obtain ⟨-, hI⟩ := Finset.mem_sigma.mp hq1
     exact (hcert G q.1.1 q.1.2 hI).mono fp (hu G q hq).2
   refine fp.mainRange_wholeRanges l s hT htag d grp hgrp k T u (fun G q hq => (hu G q hq).1)
-    (fun _ _ => fp.brank j) (fun _ _ => fp.bbase j + (p + 1)) (fun _ _ => by have := p.2; omega)
+    (fun _ _ => fp.brank j) (fun _ _ => fp.bbase j + (p + 1)) (fun _ _ => by have := p.isLt; omega)
     w ?_ hcu hroot hτ hτ1 hHed ?_
   · intro G q _
     rcases q with ⟨⟨i, I⟩, b⟩
@@ -644,7 +644,7 @@ eq:whole-ranges"). -/
 theorem main_wr2 (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (ht : ℤ) (Ec : ι → Finset (ℤ × ℤ)) (hEc : ∀ G, ∀ I ∈ Ec G, I ∈ A.cells ∧ I.1 = ht)
@@ -687,7 +687,7 @@ theorem main_wr2 (l : Fin 4) (s : List (CatCol bf.Vtx))
   simp only [← hiso, hFG]
   refine fp.mainRange_wholeRanges l s hT htag d grp hgrp k Ec (fun _ I => I)
     (fun G I hI => (hEc G I hI).1) (fun _ _ => fp.brank j) (fun _ _ => fp.bbase j + (p + 1))
-    (fun _ _ => by have := p.2; omega)
+    (fun _ _ => by have := p.isLt; omega)
     (fun G I => mainProj A.G fp.Mc (bf.origCols l) s I (fp.brank j)
       (fp.bmask I (grp G) j (p + 1)) (ι₀ (x G)))
     (fun _ _ _ => Submodule.starProjection_apply_mem _ _) hcert hroot hτ hτ1 hHed ?_
@@ -736,8 +736,8 @@ theorem main_blk (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s) (
         ‖((columnL2Restriction (⋃ I ∈ Ec, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)).comp
           ((fp.ballFamT l s mb G j p).proj ht - (fp.ballFamT l s mb G j p).proj hr))
-          (columnL2Restriction (dyadicGridCell A.G Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable A.G Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell A.G Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable A.G Q.val.1 Q.val.2) x)‖ ^ 2 := by
   set Ψ := fp.ballFamT l s mb G j p
   set Ψ0 := bf.mainBase fp.Mc s mb
   set E := columnL2Restriction (V := bf.RLab fp.Mc s) (⋃ I ∈ Ec, dyadicGridCell A.G I.1 I.2)
@@ -745,21 +745,21 @@ theorem main_blk (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s) (
   have hv := A.restrict_union_vanish' Ec hEc ((Ψ.proj ht - Ψ.proj hr) x)
   rw [ContinuousLinearMap.comp_apply, Ψ0.norm_sq_partition hr _ hv]
   refine Finset.sum_congr rfl fun Q _ => ?_
-  have h1 := Ψ.proj_comm_restrict (h' := hr) (h := ht) hrt Q.2
-  have h2 := Ψ.proj_comm_restrict (h' := hr) (h := hr) le_rfl Q.2
+  have h1 := Ψ.proj_comm_restrict (h' := hr) (h := ht) hrt Q.property
+  have h2 := Ψ.proj_comm_restrict (h' := hr) (h := hr) le_rfl Q.property
   have h3 := columnL2Restriction_comm (V := bf.RLab fp.Mc s)
-    (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)
+    (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)
     (Finset.measurableSet_biUnion Ec fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
   congr 2
   rw [ContinuousLinearMap.comp_apply, sub_apply, sub_apply, map_sub, map_sub]
-  change (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)).comp E
-      (Ψ.proj ht x) - (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)).comp E
+  change (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)).comp E
+      (Ψ.proj ht x) - (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)).comp E
       (Ψ.proj hr x) = _
   rw [h3, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     ← ContinuousLinearMap.comp_apply _ (Ψ.proj ht), ← ContinuousLinearMap.comp_apply _ (Ψ.proj hr)]
-  change E (((columnL2Restriction _ (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2)).comp
+  change E (((columnL2Restriction _ (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2)).comp
     (Ψ.proj ht)) x) - E (((columnL2Restriction _
-      (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2)).comp (Ψ.proj hr)) x) = _
+      (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2)).comp (Ψ.proj hr)) x) = _
   rw [← h1, ← h2, ← map_sub]
   rfl
 
@@ -773,7 +773,7 @@ with the complement compression constants `C_m` of the main tree. -/
 theorem main_variation (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) {ι ι' : Type*} [Fintype ι] [Fintype ι'] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (ls : List (ℕ × Bool)) (r t : ι' → ℕ) (hrt : ∀ i, r i ≤ t i)
@@ -851,8 +851,8 @@ theorem emb_insert {ι F : Type*} [Fintype ι] [NormedAddCommGroup F] [NormedSpa
     (d : ι → ℤ) (R : ι → ColumnL2 W →L[ℂ] F) {B : ℝ} (hB : 0 ≤ B)
     (hR : ∀ x, ∑ i, ‖R i x‖ ^ 2 ≤ B * ‖x‖ ^ 2)
     (hblk : ∀ i x, ‖R i x‖ ^ 2 = ∑ Q : {Q // Q ∈ (Ψ.partition (d i)).cells},
-      ‖R i (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-        (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2) (Z : ColumnL2 V) :
+      ‖R i (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+        (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2) (Z : ColumnL2 V) :
     ∑ i, ‖R i (E (Ψ.proj (d i) Z))‖ ^ 2 ≤ B * compressionC Ψ.D 1 ^ 2 * ‖Z‖ ^ 2 := by
   have h := globHist_compression Ψ (P := 1) Nat.one_pos (fun _ _ => Ψ.A) [(0, false)] d
     (fun i => (R i).comp E) hB
@@ -891,8 +891,8 @@ theorem emb_variation {ι : Type*} [Fintype ι] (Ψ : ColumnDepthFamily V)
     (hrows : ∀ x, ∑ i, ‖S i ((T i (t i) - T i (r i)) x)‖ ^ 2 ≤ B * ‖x‖ ^ 2)
     (hblk : ∀ i x, ‖S i ((T i (t i) - T i (r i)) x)‖ ^ 2 =
       ∑ Q : {Q // Q ∈ (Ψ.partition (r i)).cells},
-        ‖S i ((T i (t i) - T i (r i)) (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-          (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x))‖ ^ 2)
+        ‖S i ((T i (t i) - T i (r i)) (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+          (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x))‖ ^ 2)
     (Z : ColumnL2 V) {J : ℝ}
     (hjoint : ∑ i, ‖S i (T i (t i) (E ((Ψ.proj (t i) - Ψ.proj (r i)) Z)))‖ ^ 2 ≤ J) :
     ∑ i, ‖S i (T i (t i) (E (Ψ.proj (t i) Z)) - T i (r i) (E (Ψ.proj (r i) Z)))‖ ^ 2 ≤
@@ -1010,8 +1010,8 @@ theorem gOut_rows_blk (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget
         ‖((columnL2Restriction (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)).comp
           (fp.gOut l s mb G j ls ht - fp.gOut l s mb G j ls hr))
-          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2 := by
   have hEm : MeasurableSet (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2) :=
     Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2
   have hdepth : ∀ Q ∈ (Ψ.partition hr).cells, ∀ h : ℤ, hr ≤ h → h ≤ ht →
@@ -1047,7 +1047,7 @@ with constant `1 + τ N colBudget²`. -/
 theorem main_joint (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     {ι : Type*} [Fintype ι] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (ls : List (ℕ × Bool)) (ht : ℤ) (Ec : ι → Finset (ℤ × ℤ))
@@ -1114,7 +1114,7 @@ one-factor compression constant of the basic tree. -/
 theorem main_variation_basic (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) {ι ι' : Type*} [Fintype ι] [Fintype ι'] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (ls : List (ℕ × Bool)) (r t : ι' → ℕ) (hrt : ∀ i, r i ≤ t i)
@@ -1248,7 +1248,7 @@ theorem compression_loss_le' (D : ColumnTreeData V) (D' : ColumnTreeData W)
       Real.exp K ^ 2 * Real.exp K ^ 2 :=
     mul_le_mul (pow_le_pow_left₀ h0 h1 2) (pow_le_pow_left₀ h0' h2 2) (sq_nonneg _) (sq_nonneg _)
   refine h3.trans (le_of_eq ?_)
-  rw [← pow_add, ← Real.exp_nat_mul, hKe]
+  rw [← pow_add, ← Real.exp_natCast_mul, hKe]
   congr 1
   push_cast
   ring
@@ -1320,7 +1320,7 @@ theorem variation_loss_le (D : ColumnTreeData V) (D' : ColumnTreeData W) (n c : 
   have h12 : (12 : ℝ) ≤ Real.exp (3 * X ^ 2) := by
     have h3 : Real.exp 3 ≤ Real.exp (3 * X ^ 2) := Real.exp_le_exp.mpr (by nlinarith only [hX1])
     have he := Real.exp_one_gt_d9
-    have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     have h12' : (12 : ℝ) ≤ Real.exp 3 := by rw [this]; nlinarith only [sq_nonneg (Real.exp 1), he]
     linarith
   have hprod : Real.exp (3 * X ^ 2) * Real.exp ((c : ℝ) ^ 2 * X ^ 2) * Real.exp (K * X ^ 2) =
@@ -1442,7 +1442,7 @@ constant `C_{1,j_b}` of the basic tree. -/
 theorem basic_variation (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (r t : ι' → ℕ)
@@ -1579,8 +1579,8 @@ theorem gHist_rows_blk (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
         ‖((columnL2Restriction (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)).comp
           (fp.gHist l s mb ls ht - fp.gHist l s mb ls hr))
-          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2 := by
   have hEm : MeasurableSet (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2) :=
     Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2
   have hdepth : ∀ Q ∈ (Ψ.partition hr).cells, ∀ h : ℤ, hr ≤ h → h ≤ ht →
@@ -1795,7 +1795,7 @@ estimate at its right endpoint,
 theorem basic_onetime (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hne : A.cells.Nonempty) {ι : Type*} [Fintype ι] (grp : ι → bf.Grp)
     (hgrp : Function.Injective grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax)
     (ls : List (ℕ × Bool)) (t : ℕ) (Ec : ι → Finset (ℤ × ℤ))
@@ -1868,7 +1868,7 @@ threshold with `τ N colBudget² ≤ 1` (chosen after the counts, line 1854),
 theorem basic_variation_G0 (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (r t : ι' → ℕ)

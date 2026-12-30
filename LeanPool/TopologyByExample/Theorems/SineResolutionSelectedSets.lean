@@ -66,8 +66,8 @@ theorem isContinuumwiseDense_nextSelected (hD : IsContinuumwiseDense D) :
       exact hab ((mem_singleton_iff.mp ha').trans (mem_singleton_iff.mp hb').symm)
     let d : D := ⟨x, hx⟩
     let H : Simultaneous D → ℝ := fun z ↦ (z.val.2 d).val
-    have hH : Continuous H := continuous_subtype_val.comp ((continuous_apply d).comp
-      (continuous_snd.comp continuous_subtype_val))
+    have hH : Continuous H := continuous_subtypeVal.comp ((continuous_apply d).comp
+      (continuous_snd.comp continuous_subtypeVal))
     have hne : H a ≠ H b := fun he ↦ hab
       (eq_of_selected_projection D (hsame a ha) (hsame b hb) he)
     have hrat : ∃ z ∈ S, ∃ q : ℚ, H z = q := by

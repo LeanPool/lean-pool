@@ -194,9 +194,9 @@ theorem gaugeRatio_sigmaBar_le_readingConst (M : ABKModel d) {m0 : ℤ}
     have h1 : (1 : ℤ) ≤ (h : ℤ) := by exact_mod_cast hhpos
     omega
   have hposLow : (0 : ℝ) < (Annealed.sigmaBar M (m - (h : ℤ)) : ℝ) :=
-    (Annealed.sigmaBar M (m - (h : ℤ))).2
+    (Annealed.sigmaBar M (m - (h : ℤ))).property
   have hposTop : (0 : ℝ) < (Annealed.sigmaBar M (m - 1) : ℝ) :=
-    (Annealed.sigmaBar M (m - 1)).2
+    (Annealed.sigmaBar M (m - 1)).property
   have hexp : M.gamma * (((m - 1 : ℤ) : ℝ) - ((m - (h : ℤ) : ℤ) : ℝ)) ≤ (9 : ℝ) := by
     have hcast : ((m - 1 : ℤ) : ℝ) - ((m - (h : ℤ) : ℤ) : ℝ) = (h : ℝ) - 1 := by
       push_cast

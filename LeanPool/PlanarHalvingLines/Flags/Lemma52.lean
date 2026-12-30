@@ -18,8 +18,8 @@ namespace Halving.Flags
 open Finset
 
 theorem card_filter_subtype_mem {α : Type*} [DecidableEq α] (s X : Finset α)
-    [inst : DecidablePred (fun a : {i // i ∈ s} => a.1 ∈ X)] :
-    (univ.filter (fun a : {i // i ∈ s} => a.1 ∈ X)).card = (X ∩ s).card := by
+    [inst : DecidablePred (fun a : {i // i ∈ s} => a.val ∈ X)] :
+    (univ.filter (fun a : {i // i ∈ s} => a.val ∈ X)).card = (X ∩ s).card := by
   rw [← Finset.card_map (Function.Embedding.subtype _)]
   congr 1
   ext x
@@ -111,8 +111,8 @@ theorem aux_isThr {U : Finset (Fin N)} {I : Set ℝ} (hI : I.OrdConnected)
   mono j _ h2 := S.thr.mono j (Nat.zero_le _) (lt_of_lt_of_le h2 (hi_le_T h))
   noTie j h1 h2 k := by
     rcases k with i | jj
-    · exact S.thr.noTie j (Nat.zero_le _) (h2.trans (hi_le_T h)) i.1
-    · exact (hL jj.1 jj.2 j h1 h2).2
+    · exact S.thr.noTie j (Nat.zero_le _) (h2.trans (hi_le_T h)) i.val
+    · exact (hL jj.val jj.property j h1 h2).2
   rank j h1 h2 := by
     rw [card_aux_thrSet hL h1 h2, card_aux_thrSet hL le_rfl (lo_lt_hi h).le]
     induction j, h1 using Nat.le_induction with
@@ -134,45 +134,45 @@ theorem aux_blockAct {U : Finset (Fin N)} {I : Set ℝ} (_hI : I.OrdConnected)
         ∃ j' ∈ Finset.Icc (S.lo K hK') (S.hi K hK'),
           (Sum.inl a : S.AuxPt U I) ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ j ∧
           (Sum.inl a : S.AuxPt U I) ∉ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ j') ↔
-        a.1 ∈ S.active K := by
+        a.val ∈ S.active K := by
       intro a
       simp only [aux_mem_inl]
-      exact changes_iff hK hK' a.1
-    calc _ = (univ.filter (fun a : {i // i ∈ U} => a.1 ∈ S.active K)).card := by
+      exact changes_iff hK hK' a.val
+    calc _ = (univ.filter (fun a : {i // i ∈ U} => a.val ∈ S.active K)).card := by
           congr 1; ext a; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; exact hiff a
       _ = (S.active K ∩ U).card := card_filter_subtype_mem U (S.active K)
   · have hiff : ∀ a : {j // j ∈ S.crossSteps I U}, (∃ j ∈ Finset.Icc (S.lo K hK') (S.hi K hK'),
         ∃ j' ∈ Finset.Icc (S.lo K hK') (S.hi K hK'),
           (Sum.inr a : S.AuxPt U I) ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ j ∧
           (Sum.inr a : S.AuxPt U I) ∉ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ j') ↔
-        a.1 ∈ S.exSteps K := by
+        a.val ∈ S.exSteps K := by
       intro a
-      have haE := ((S.mem_crossSteps).mp a.2).1
+      have haE := ((S.mem_crossSteps).mp a.property).1
       have hax := ((S.mem_exSteps).mp haE).1
       constructor
       · rintro ⟨α, hα, α', hα', h1, h2⟩
         rw [Finset.mem_Icc] at hα hα'
         rw [aux_mem_inr hL (by omega) (by omega)] at h1 h2
-        have : (α ≤ a.1 ∧ a.1 < α') ∨ (α' ≤ a.1 ∧ a.1 < α) := by
-          by_cases hu : S.inn a.1 ∈ U
+        have : (α ≤ a.val ∧ a.val < α') ∨ (α' ≤ a.val ∧ a.val < α) := by
+          by_cases hu : S.inn a.val ∈ U
           · simp only [hu, true_iff] at h1 h2; omega
           · simp only [hu, false_iff] at h1 h2; omega
         exact mem_exSteps_of_block hK hK' (by omega) (by omega) hax
       · intro hj
         have h1 := lo_le (h := hK') hj
         have h2 := lt_hi (h := hK') hj
-        by_cases hu : S.inn a.1 ∈ U
-        · refine ⟨a.1, Finset.mem_Icc.mpr ⟨h1, h2.le⟩, a.1 + 1, Finset.mem_Icc.mpr ⟨by omega,
+        by_cases hu : S.inn a.val ∈ U
+        · refine ⟨a.val, Finset.mem_Icc.mpr ⟨h1, h2.le⟩, a.val + 1, Finset.mem_Icc.mpr ⟨by omega,
             by omega⟩,
             ?_, ?_⟩
           · rw [aux_mem_inr hL (by omega) (by omega)]; simp [hu]
           · rw [aux_mem_inr hL (by omega) (by omega)]; simp [hu]
-        · refine ⟨a.1 + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, a.1, Finset.mem_Icc.mpr ⟨h1,
+        · refine ⟨a.val + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, a.val, Finset.mem_Icc.mpr ⟨h1,
             h2.le⟩,
             ?_, ?_⟩
           · rw [aux_mem_inr hL (by omega) (by omega)]; simp [hu]
           · rw [aux_mem_inr hL (by omega) (by omega)]; simp [hu]
-    calc _ = (univ.filter (fun a : {j // j ∈ S.crossSteps I U} => a.1 ∈ S.exSteps K)).card := by
+    calc _ = (univ.filter (fun a : {j // j ∈ S.crossSteps I U} => a.val ∈ S.exSteps K)).card := by
           congr 1; ext a; simp only [Finset.mem_filter, Finset.mem_univ, true_and]; exact hiff a
       _ = (S.crossSteps K U).card := by
           rw [card_filter_subtype_mem]

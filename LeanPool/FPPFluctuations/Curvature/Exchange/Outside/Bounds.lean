@@ -684,33 +684,10 @@ private theorem outside_gap_half {I J : Cls} {Q ξ : ℝ} (hξ : 0 ≤ ξ) (hQ :
   · simp only [hI, ite_false]
     exact mul_le_mul_of_nonneg_right (by linarith only [hξ]) hQ
 
-private theorem outside_connectors (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1 ≤ L)
-    (O : Vertex 1) (pr : LayerProblem) (φ : Config 1) (π : Cls → FullWalk L pr.m) (I : Cls)
-    (o₁ : ℤ) (U Y : Vertex 1 → ℝ) (hY : Y = scaledY μ t O r)
-    (hUcut : ∀ a y : ℤ, U (cutSite L a y) = (↑(a - o₁ : ℤ) * L) / r)
-    (hUdist : ∀ a b y w : ℤ, U (cutSite L b w) - U (cutSite L a y) = (↑(b - a : ℤ) * L) / r)
-    (v₀ v₃ : Vertex 1) (a₀ b₀c c₀ a₃ b₃c c₃ : ℤ)
-    (ha₀ : 0 ≤ a₀ ∧ a₀ ≤ pr.m) (hc₀ : 0 ≤ c₀ ∧ c₀ ≤ pr.m)
-    (ha₃ : 0 ≤ a₃ ∧ a₃ ≤ pr.m) (hc₃ : 0 ≤ c₃ ∧ c₃ ≤ pr.m)
-    (hcb₀ : 0 ≤ b₀c ∧ b₀c ≤ pr.m) (hcb₃ : 0 ≤ b₃c ∧ b₃c ≤ pr.m)
-    (hUa₀ : |U (cutSite L a₀ 0)| ≤ 8) (hUc₀ : |U (cutSite L c₀ 0)| ≤ 8)
-    (hUa₃ : |U (cutSite L a₃ 0)| ≤ 8) (hUc₃ : |U (cutSite L c₃ 0)| ≤ 8)
-    (hU₀ : |U (cutSite L b₀c 0)| ≤ 8) (hU₃ : |U (cutSite L b₃c 0)| ≤ 8)
-    (hleftA : a₀ ≤ b₀c) (hleftC : b₀c ≤ c₀) (hrightA : a₃ ≤ b₃c) (hrightC : b₃c ≤ c₃)
-    (B D₁ Cst h εv : ℝ) (hB : D₁ + 8 ≤ B) (hD₁ : 1 ≤ D₁) (hCst : 0 < Cst)
-    (hh : 0 < h) (hεv : 0 < εv) (hr₀ : 0 < r)
-    (hQ : 0 < scaleR μ r t) (hT : 0 < scaleW μ r t) (hround : (1 / 2) / scaleW μ r t ≤ h)
-    (hYcut : ∀ (I : Cls) (a : ℤ), (0 ≤ a ∧ a ≤ pr.m) → |U (cutSite L a 0)| ≤ 8 →
-      |Y (cutSite L a (walkCutHeight L a (π I).walk))| ≤ D₁)
-    (hmotion : ∀ I i j, i ≤ (π I).walk.length → j ≤ (π I).walk.length →
-      |U ((π I).walk.getVert i)| ≤ 8 → |U ((π I).walk.getVert j)| ≤ 8 → ∀ v : ℝ, v ≤ 1 →
-      |U ((π I).walk.getVert j) - U ((π I).walk.getVert i)| ≤ v →
-        |Y ((π I).walk.getVert j) - Y ((π I).walk.getVert i)| ≤ D₁ * (v + (L : ℝ) / r) ^ (1 / 20 :
-          ℝ))
-    (hy₀ : |Y v₀ - Y (cutSite L a₀ (walkCutHeight L a₀ (π I).walk))| ≤ (D₁ + 2) * εv)
-    (hy₃ : |Y v₃ - Y (cutSite L c₃ (walkCutHeight L c₃ (π .A).walk))| ≤ (D₁ + 2) * εv)
-    (htangent : ∀ z, kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z)
-    (hjoin : ∀ a b y w : ℤ, |U (cutSite L a y)| ≤ B ∧ |Y (cutSite L a y)| ≤ B →
+/-- The statement assumed as `hjoin` in `outside_connectors`. -/
+private abbrev OutsideConnectorsHjoin (μ : PtNorm 1) (t r : ℝ) (L : ℕ) (φ : Config 1)
+    (U Y : Vertex 1 → ℝ) (B Cst : ℝ) : Prop :=
+    ∀ a b y w : ℤ, |U (cutSite L a y)| ≤ B ∧ |Y (cutSite L a y)| ≤ B →
       |U (cutSite L b w)| ≤ B ∧ |Y (cutSite L b w)| ≤ B →
       1 / B ≤ ((b : ℝ) - a) * L / r →
       (∃ S : ℝ, cutReduced μ t L φ a b y w = (S : EReal) ∧ |S| ≤ Cst * scaleR μ r t) ∧
@@ -720,13 +697,12 @@ private theorem outside_connectors (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1
           |Y (cutSite L b w') - Y (cutSite L b w)| ≤ v →
           ∀ S S' : ℝ, cutReduced μ t L φ a b y w = (S : EReal) →
             cutReduced μ t L φ a b y' w' = (S' : EReal) →
-            |S' - S| ≤ Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t))
-    (hshort : ∀ (a b : ℤ) (x y : Vertex 1) (p : (latticeGraph 1).Walk x y),
-      IsLayeredWalk L a b p → |U x| ≤ B ∧ |Y x| ≤ B → |U y| ≤ B ∧ |Y y| ≤ B →
-      -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) φ p ∧
-      ∀ v : ℝ, v ≤ 1 → |U y - U x| ≤ v →
-        -(Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
-          reducedCost μ t (deriv (slopeCost μ) t) φ p) :
+            |S' - S| ≤ Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t)
+
+/-- The conclusion of `outside_connectors`. -/
+private abbrev OutsideConnectorsConclusion (μ : PtNorm 1) (t r : ℝ) (L : ℕ)
+    (pr : LayerProblem) (φ : Config 1) (π : Cls → FullWalk L pr.m) (I : Cls)
+    (U : Vertex 1 → ℝ) (v₀ v₃ : Vertex 1) (a₀ b₀c c₀ a₃ b₃c c₃ : ℤ) (B D₁ Cst h εv : ℝ) : Prop :=
     let τ := εv + (L : ℝ) / r
     let s := h + τ
     let u := s ^ (1 / 20 : ℝ)
@@ -750,7 +726,42 @@ private theorem outside_connectors (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1
       (cutSite L b₃c (y b₃c v₃))),
       IsLayeredWalk L a₃ b₃c q₃ ∧
       witPrefix μ t L pr .A φ (π .A) a₃ + kernelCost μ t φ q₃ ≤
-        witPrefix μ t L pr .A φ (π .A) c₃ + (A + E + δ) := by
+        witPrefix μ t L pr .A φ (π .A) c₃ + (A + E + δ)
+
+/-- The proof of `outside_connectors`, stated with names for its long hypotheses and its
+conclusion. -/
+private theorem outside_connectors_core (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1 ≤ L)
+    (O : Vertex 1) (pr : LayerProblem) (φ : Config 1) (π : Cls → FullWalk L pr.m) (I : Cls)
+    (o₁ : ℤ) (U Y : Vertex 1 → ℝ) (hY : Y = scaledY μ t O r)
+    (hUcut : ∀ a y : ℤ, U (cutSite L a y) = (↑(a - o₁ : ℤ) * L) / r)
+    (hUdist : ∀ a b y w : ℤ, U (cutSite L b w) - U (cutSite L a y) = (↑(b - a : ℤ) * L) / r)
+    (v₀ v₃ : Vertex 1) (a₀ b₀c c₀ a₃ b₃c c₃ : ℤ) (ha₀ : 0 ≤ a₀ ∧ a₀ ≤ pr.m)
+    (hc₀ : 0 ≤ c₀ ∧ c₀ ≤ pr.m) (ha₃ : 0 ≤ a₃ ∧ a₃ ≤ pr.m) (hc₃ : 0 ≤ c₃ ∧ c₃ ≤ pr.m)
+    (hcb₀ : 0 ≤ b₀c ∧ b₀c ≤ pr.m) (hcb₃ : 0 ≤ b₃c ∧ b₃c ≤ pr.m) (hUa₀ : |U (cutSite L a₀ 0)| ≤ 8)
+    (hUc₀ : |U (cutSite L c₀ 0)| ≤ 8) (hUa₃ : |U (cutSite L a₃ 0)| ≤ 8)
+    (hUc₃ : |U (cutSite L c₃ 0)| ≤ 8) (hU₀ : |U (cutSite L b₀c 0)| ≤ 8)
+    (hU₃ : |U (cutSite L b₃c 0)| ≤ 8) (hleftA : a₀ ≤ b₀c) (hleftC : b₀c ≤ c₀) (hrightA : a₃ ≤ b₃c)
+    (hrightC : b₃c ≤ c₃) (B D₁ Cst h εv : ℝ) (hB : D₁ + 8 ≤ B) (hD₁ : 1 ≤ D₁) (hCst : 0 < Cst)
+    (hh : 0 < h) (hεv : 0 < εv) (hr₀ : 0 < r) (hQ : 0 < scaleR μ r t) (hT : 0 < scaleW μ r t)
+    (hround : (1 / 2) / scaleW μ r t ≤ h)
+    (hYcut : ∀ (I : Cls) (a : ℤ), (0 ≤ a ∧ a ≤ pr.m) → |U (cutSite L a 0)| ≤ 8 →
+      |Y (cutSite L a (walkCutHeight L a (π I).walk))| ≤ D₁)
+    (hmotion : ∀ I i j, i ≤ (π I).walk.length → j ≤ (π I).walk.length →
+      |U ((π I).walk.getVert i)| ≤ 8 → |U ((π I).walk.getVert j)| ≤ 8 → ∀ v : ℝ, v ≤ 1 →
+      |U ((π I).walk.getVert j) - U ((π I).walk.getVert i)| ≤ v →
+        |Y ((π I).walk.getVert j) - Y ((π I).walk.getVert i)| ≤ D₁ * (v + (L : ℝ) / r) ^ (1 / 20 :
+          ℝ)) (hy₀ : |Y v₀ - Y (cutSite L a₀ (walkCutHeight L a₀ (π I).walk))| ≤ (D₁ + 2) * εv)
+    (hy₃ : |Y v₃ - Y (cutSite L c₃ (walkCutHeight L c₃ (π .A).walk))| ≤ (D₁ + 2) * εv)
+    (htangent : ∀ z, kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z)
+    (hjoin : OutsideConnectorsHjoin μ t r L φ U Y B Cst)
+    (hshort : ∀ (a b : ℤ) (x y : Vertex 1) (p : (latticeGraph 1).Walk x y),
+      IsLayeredWalk L a b p → |U x| ≤ B ∧ |Y x| ≤ B → |U y| ≤ B ∧ |Y y| ≤ B →
+      -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) φ p ∧
+      ∀ v : ℝ, v ≤ 1 → |U y - U x| ≤ v →
+        -(Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
+          reducedCost μ t (deriv (slopeCost μ) t) φ p) :
+    OutsideConnectorsConclusion μ t r L pr φ π I U v₀ v₃ a₀ b₀c c₀ a₃ b₃c c₃ B D₁ Cst h εv := by
+  unfold OutsideConnectorsConclusion
   intro τ s u K Q A E δ y hs₁ hKu hshort_time htime₀ htime₃ hjoin₀_time hjoin₃_time
   let InSq := fun v : Vertex 1 => |U v| ≤ B ∧ |Y v| ≤ B
   have hs : 0 < s := by dsimp [s, τ]; positivity
@@ -909,6 +920,77 @@ private theorem outside_connectors (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1
       (by rwa [abs_sub_comm])) hS₂ hS₃ hSnear'
   exact ⟨q₀, hq₀, hq₀cost, q₃, hq₃, hq₃cost⟩
 
+private theorem outside_connectors (μ : PtNorm 1) (t r : ℝ) {L : ℕ} (hL : 1 ≤ L)
+    (O : Vertex 1) (pr : LayerProblem) (φ : Config 1) (π : Cls → FullWalk L pr.m) (I : Cls)
+    (o₁ : ℤ) (U Y : Vertex 1 → ℝ) (hY : Y = scaledY μ t O r)
+    (hUcut : ∀ a y : ℤ, U (cutSite L a y) = (↑(a - o₁ : ℤ) * L) / r)
+    (hUdist : ∀ a b y w : ℤ, U (cutSite L b w) - U (cutSite L a y) = (↑(b - a : ℤ) * L) / r)
+    (v₀ v₃ : Vertex 1) (a₀ b₀c c₀ a₃ b₃c c₃ : ℤ)
+    (ha₀ : 0 ≤ a₀ ∧ a₀ ≤ pr.m) (hc₀ : 0 ≤ c₀ ∧ c₀ ≤ pr.m)
+    (ha₃ : 0 ≤ a₃ ∧ a₃ ≤ pr.m) (hc₃ : 0 ≤ c₃ ∧ c₃ ≤ pr.m)
+    (hcb₀ : 0 ≤ b₀c ∧ b₀c ≤ pr.m) (hcb₃ : 0 ≤ b₃c ∧ b₃c ≤ pr.m)
+    (hUa₀ : |U (cutSite L a₀ 0)| ≤ 8) (hUc₀ : |U (cutSite L c₀ 0)| ≤ 8)
+    (hUa₃ : |U (cutSite L a₃ 0)| ≤ 8) (hUc₃ : |U (cutSite L c₃ 0)| ≤ 8)
+    (hU₀ : |U (cutSite L b₀c 0)| ≤ 8) (hU₃ : |U (cutSite L b₃c 0)| ≤ 8)
+    (hleftA : a₀ ≤ b₀c) (hleftC : b₀c ≤ c₀) (hrightA : a₃ ≤ b₃c) (hrightC : b₃c ≤ c₃)
+    (B D₁ Cst h εv : ℝ) (hB : D₁ + 8 ≤ B) (hD₁ : 1 ≤ D₁) (hCst : 0 < Cst)
+    (hh : 0 < h) (hεv : 0 < εv) (hr₀ : 0 < r)
+    (hQ : 0 < scaleR μ r t) (hT : 0 < scaleW μ r t) (hround : (1 / 2) / scaleW μ r t ≤ h)
+    (hYcut : ∀ (I : Cls) (a : ℤ), (0 ≤ a ∧ a ≤ pr.m) → |U (cutSite L a 0)| ≤ 8 →
+      |Y (cutSite L a (walkCutHeight L a (π I).walk))| ≤ D₁)
+    (hmotion : ∀ I i j, i ≤ (π I).walk.length → j ≤ (π I).walk.length →
+      |U ((π I).walk.getVert i)| ≤ 8 → |U ((π I).walk.getVert j)| ≤ 8 → ∀ v : ℝ, v ≤ 1 →
+      |U ((π I).walk.getVert j) - U ((π I).walk.getVert i)| ≤ v →
+        |Y ((π I).walk.getVert j) - Y ((π I).walk.getVert i)| ≤ D₁ * (v + (L : ℝ) / r) ^ (1 / 20 :
+          ℝ))
+    (hy₀ : |Y v₀ - Y (cutSite L a₀ (walkCutHeight L a₀ (π I).walk))| ≤ (D₁ + 2) * εv)
+    (hy₃ : |Y v₃ - Y (cutSite L c₃ (walkCutHeight L c₃ (π .A).walk))| ≤ (D₁ + 2) * εv)
+    (htangent : ∀ z, kernelPrice μ t z = tangentLine μ t (deriv (slopeCost μ) t) z)
+    (hjoin : ∀ a b y w : ℤ, |U (cutSite L a y)| ≤ B ∧ |Y (cutSite L a y)| ≤ B →
+      |U (cutSite L b w)| ≤ B ∧ |Y (cutSite L b w)| ≤ B →
+      1 / B ≤ ((b : ℝ) - a) * L / r →
+      (∃ S : ℝ, cutReduced μ t L φ a b y w = (S : EReal) ∧ |S| ≤ Cst * scaleR μ r t) ∧
+      (∀ y' w' : ℤ, |U (cutSite L a y')| ≤ B ∧ |Y (cutSite L a y')| ≤ B →
+        |U (cutSite L b w')| ≤ B ∧ |Y (cutSite L b w')| ≤ B →
+        ∀ v : ℝ, v ≤ 1 → |Y (cutSite L a y') - Y (cutSite L a y)| ≤ v →
+          |Y (cutSite L b w') - Y (cutSite L b w)| ≤ v →
+          ∀ S S' : ℝ, cutReduced μ t L φ a b y w = (S : EReal) →
+            cutReduced μ t L φ a b y' w' = (S' : EReal) →
+            |S' - S| ≤ Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t))
+    (hshort : ∀ (a b : ℤ) (x y : Vertex 1) (p : (latticeGraph 1).Walk x y),
+      IsLayeredWalk L a b p → |U x| ≤ B ∧ |Y x| ≤ B → |U y| ≤ B ∧ |Y y| ≤ B →
+      -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) φ p ∧
+      ∀ v : ℝ, v ≤ 1 → |U y - U x| ≤ v →
+        -(Cst * (v + L / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
+          reducedCost μ t (deriv (slopeCost μ) t) φ p) :
+    let τ := εv + (L : ℝ) / r
+    let s := h + τ
+    let u := s ^ (1 / 20 : ℝ)
+    let K := 3 * D₁ + 4
+    let Q := scaleR μ r t
+    let A := 2 * Cst * u * Q
+    let E := Cst * (K + 1) * s ^ (1 / 400 : ℝ) * Q
+    let δ := h * Q
+    let y (j : ℤ) (v : Vertex 1) := round ((v.2 0 : ℝ) + t * (((j * L : ℤ) : ℝ) - v.1))
+    s ≤ 1 → K * u ≤ 1 / 2 → τ ≤ 1 / 8 →
+    |U (cutSite L b₀c 0) - U (cutSite L a₀ 0)| ≤ τ →
+    |U (cutSite L b₃c 0) - U (cutSite L c₃ 0)| ≤ τ →
+    1 / B ≤ U (cutSite L c₀ 0) - U (cutSite L b₀c 0) →
+    1 / B ≤ U (cutSite L b₃c 0) - U (cutSite L a₃ 0) →
+    ∃ (q₀ : (latticeGraph 1).Walk (cutSite L b₀c (y b₀c v₀))
+      (cutSite L c₀ (walkCutHeight L c₀ (π I).walk))),
+      IsLayeredWalk L b₀c c₀ q₀ ∧
+      kernelCost μ t φ q₀ + witSuffix μ t L pr φ (π I) c₀ ≤
+        witSuffix μ t L pr φ (π I) a₀ + (A + E + δ) ∧
+    ∃ (q₃ : (latticeGraph 1).Walk (cutSite L a₃ (walkCutHeight L a₃ (π .A).walk))
+      (cutSite L b₃c (y b₃c v₃))),
+      IsLayeredWalk L a₃ b₃c q₃ ∧
+      witPrefix μ t L pr .A φ (π .A) a₃ + kernelCost μ t φ q₃ ≤
+        witPrefix μ t L pr .A φ (π .A) c₃ + (A + E + δ) :=
+  outside_connectors_core μ t r hL O pr φ π I o₁ U Y hY hUcut hUdist v₀ v₃ a₀ b₀c c₀ a₃ b₃c c₃ ha₀
+    hc₀ ha₃ hc₃ hcb₀ hcb₃ hUa₀ hUc₀ hUa₃ hUc₃ hU₀ hU₃ hleftA hleftC hrightA hrightC B D₁ Cst h εv
+    hB hD₁ hCst hh hεv hr₀ hQ hT hround hYcut hmotion hy₀ hy₃ htangent hjoin hshort
+
 private theorem outside_assemble_bounds (μ : PtNorm 1) (t r : ℝ) {L d : ℕ} (hL : 1 ≤ L)
     (pe : LayerProblem) (oe : Site) (ze : RSample) (π : Cls → FullWalk L pe.m)
     (I J : Cls) (ω : Config 1) {κ : OptionKind} (W : OptionWalk L d pe.m oe.1 κ) (a₀ b₃ : ℕ)
@@ -969,6 +1051,347 @@ private theorem outside_assemble_bounds (μ : PtNorm 1) (t r : ℝ) {L d : ℕ} 
     unfold witZ optSuffix
     rw [hfield₃]
     linarith only [hV₃price, hlower₃, hq₃cost, hpc₃, hbudget, hv, hπreal .A]
+
+/-- The statement assumed as `h_compact_and_short_of_shellZ_le` in
+`outside_bounds_of_useful_of_inputs`. -/
+private abbrev CompactAndShortOfShellZLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+        ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+        ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
+        ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r : ℝ, ((k : ℝ) ^ 19) ≤ r →
+          r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) → ∀ (i₀ y₀ : ℤ) (ω : Config 1) (Z :
+            ℝ), 0 ≤ Z →
+          shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)))
+            c₁ uStar ε Cε lam i₀ r ω ≤
+            ENNReal.ofReal Z →
+          let o := cutSite ((k ^ 19)) i₀ y₀
+          let Cst := CB * (1 + Z) ^ CB
+          let InSq := fun x : Vertex 1 => |scaledU o r x| ≤ B ∧ |scaledY μ t o r x| ≤ B
+          -- (1) minimum costs between cuts, and their continuity in the transverse endpoints
+          (∀ i j y w : ℤ, InSq (cutSite ((k ^ 19)) i y) → InSq (cutSite ((k ^ 19)) j w) →
+            1 / B ≤ ((j - i) * (k ^ 19) : ℝ) / r →
+              (∃ S : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) ∧
+                |S| ≤ Cst * scaleR μ r t) ∧
+              (∀ y' w' : ℤ, InSq (cutSite ((k ^ 19)) i y') → InSq (cutSite ((k ^ 19)) j w') →
+                ∀ v : ℝ, v ≤ 1 →
+                  |scaledY μ t o r (cutSite ((k ^ 19)) i y') - scaledY μ t o r (cutSite ((k ^ 19))
+                    i y)| ≤ v →
+                  |scaledY μ t o r (cutSite ((k ^ 19)) j w') - scaledY μ t o r (cutSite ((k ^ 19))
+                    j w)| ≤ v →
+                  ∀ S S' : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) →
+                    cutReduced μ t ((k ^ 19)) ω i j y' w' = (S' : EReal) →
+                    |S' - S| ≤ Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ) * scaleR μ r t)) ∧
+          -- (2) walks of scaled cost at most `B`: heights, subwalk costs, motion
+          (∀ (a b : ℤ) (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), IsLayeredWalk ((k ^ 19)) a
+            b π →
+            InSq x → InSq y → reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ B * scaleR μ r t →
+              (∀ v ∈ π.support, |scaledY μ t o r v| ≤ Cst) ∧
+              (∀ i j : ℕ, i ≤ j → j ≤ π.length →
+                |segmentReduced μ t ω π i j| ≤ Cst * scaleR μ r t) ∧
+              (∀ i j : ℕ, i ≤ π.length → j ≤ π.length → ∀ v : ℝ, v ≤ 1 →
+                |scaledU o r (π.getVert j) - scaledU o r (π.getVert i)| ≤ v →
+                  |scaledY μ t o r (π.getVert j) - scaledY μ t o r (π.getVert i)| ≤
+                    Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ))) ∧
+          -- (l:short) lower bounds on walks between sites of the square
+          (∀ (a b : ℤ) (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), IsLayeredWalk ((k ^ 19)) a
+            b π →
+            InSq x → InSq y →
+              -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) ω π ∧
+              ∀ v : ℝ, v ≤ 1 → |scaledU o r y - scaledU o r x| ≤ v →
+                -(Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
+                  reducedCost μ t (deriv (slopeCost μ) t) ω π)
+
+/-- The statement assumed as `h_scaleR_growth` in `outside_bounds_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_pricedCost_eq_fullValue` in `outside_bounds_of_useful_of_inputs`.
+-/
+private abbrev PricedCostEqFullValueInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t : ℝ) (_ht : |t| ≤ 5 / 4) (L : ℕ)
+        (pr : LayerProblem) (J : Fin 2) (ω : Config 1) (W : FullWalk L pr.m),
+        pricedCost μ t L 0 pr.m (problemInitPrice μ t pr J) (problemFinalPrice μ t pr J) ω W.walk =
+          fullValue μ t L pr (problemCls J) ω W
+
+/-- The statement assumed as `h_layeredValue_eq_levelMin` in `outside_bounds_of_useful_of_inputs`.
+-/
+private abbrev LayeredValueEqLevelMinInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t : ℝ) (_ht : |t| ≤ 5 / 4) (L : ℕ) (_hL : 1 ≤ L)
+        (pr : LayerProblem) (J : Fin 2) (_hJ : (pr.grp (problemCls J)).Nonempty) (ω : Config 1),
+        layeredValue μ t L 0 pr.m (problemInitPrice μ t pr J) (problemFinalPrice μ t pr J) ω =
+          levelMin μ t L pr (problemCls J) ω
+
+/-- The conclusion of `outside_bounds_of_useful_of_inputs`. -/
+private abbrev OutsideBoundsOfUsefulOfInputsConclusion (μ : PtNorm 1) : Prop :=
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+    ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ →
+    ∃ C β : ℝ, 0 < C ∧ 0 < β ∧ ∃ D₀bar : ℝ, ∀ D₀ : ℝ, D₀bar ≤ D₀ → D₁ ≤ D₀ → ∃ Dbar : ℝ,
+    ∀ D : ℝ, Dbar ≤ D → D₀ + 2 ≤ D → ∃ Hbar : ℝ, ∀ Hs : ℝ, Hbar ≤ Hs →
+    ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ bbar : ℝ, 0 < bbar ∧ ∀ b : ℝ, 0 < b → b ≤ bbar → b < 1 / 4 →
+    ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ hbar : ℝ, 0 < hbar ∧ ∀ h εv : ℝ, 0 < h → h ≤ hbar →
+    h < 1 / 16 → (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) → 0 < εv → εv ≤ hbar → ∀ Smax : ℝ, ∃ k₀ : ℕ, ∀ k : ℕ,
+      k₀ ≤ k →
+    ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+    ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+    ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+    ∀ (S : Fin 4 → ℝ) (box : Fin 4 → Set (Vertex 1))
+      (πw : (g : Bool) → Cls → FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) g).m)
+      (z z' ζ : PairSample) (e f : Bool),
+      (∀ i, 10 * Hs ≤ S i ∧ S i ≤ Smax) →
+      MatchFrame μ t k h₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h S Hs εv box r o ō πw z z'
+        ζ
+        e f →
+      let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
+      let _pf := pairProblem pr (refProblem μ t (h₀ / 100) k) f
+      let oe := pairSite o ō e
+      let _of := pairSite o ō f
+      let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t)
+        o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)
+      let err := C * (h + εv + ((k ^ 19 : ℕ) : ℝ) / r) ^ β * scaleR μ r t
+      let Sstar := ∑ i, S i
+      ∀ (J : Cls) (κ : OptionKind), κ.IsAdmissible (siteCell (respShift μ k t) oe.2) →
+      ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pe.m oe.1 κ,
+        optionValue μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) (auxField ω) W ≤
+          levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z)) +
+            (((-Sstar + 1) * scaleR μ r t : ℝ) : EReal) →
+        ∀ (l : Fin 2) (a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℕ), IsFrameDecomposition μ t k h₀ pr r o ō πw z S
+          Hs εv box e f (primaryField ω) W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ →
+          witX μ t (k ^ 19) pe oe (sampleOf e z) (πw e) (clsOf l)
+              (scaledCut (k ^ 19) r oe (-2)) +
+              (if clsOf l = J then 0 else ξ / 2) * scaleR μ r t - err ≤
+            optPrefix μ t (k ^ 19) (respShift μ k t) pe J (primaryField ω) W a₀ -
+              ((levelMin μ t (k ^ 19) pe J (primaryField (sampleOf e z))).toReal -
+                witC0 μ t (k ^ 19) pe oe (sampleOf e z) (πw e)) ∧
+          witZ μ t (k ^ 19) pe oe (sampleOf e z) (πw e) .A (scaledCut (k ^ 19) r oe 2) - err ≤
+            optSuffix μ t (k ^ 19) (respShift μ k t) pe (primaryField ω) W b₃ -
+              witC0 μ t (k ^ 19) pe oe (sampleOf e z) (πw e)
+
+/-- The proof of `outside_bounds_of_useful_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem outside_bounds_of_useful_of_inputs_core
+    (h_compact_and_short_of_shellZ_le : CompactAndShortOfShellZLeInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (h_pricedCost_eq_fullValue : PricedCostEqFullValueInput)
+    (h_layeredValue_eq_levelMin : LayeredValueEqLevelMinInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    OutsideBoundsOfUsefulOfInputsConclusion μ := by
+  unfold OutsideBoundsOfUsefulOfInputsConclusion
+  classical
+  intro c₁ uStar hc₁ huStar huStar'
+  obtain ⟨ε₀, hε₀, hcompact⟩ :=
+    h_compact_and_short_of_shellZ_le F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
+  refine ⟨ε₀, hε₀, ?_⟩
+  intro ε hε hε' Cε hCε
+  obtain ⟨lam₀, hlam₀, hcompact⟩ := hcompact ε hε hε' Cε hCε
+  refine ⟨lam₀, hlam₀, ?_⟩
+  intro lam hlam hlam' h₀ hh₀ hh₀' Cpl Bpl hCpl hBpl Z hZ D₁ hD₁
+  let B := D₁ + 16
+  have hB : 2 ≤ B := by dsimp [B]; linarith
+  obtain ⟨CB, hCB, kc, hcompact⟩ := hcompact lam hlam hlam' B hB
+  let Cst := CB * (1 + Z) ^ CB
+  let K := 3 * D₁ + 4
+  let C := (K + 3) * Cst + 3
+  have hCst : 0 < Cst := by dsimp [Cst]; positivity
+  have hK : 0 < K := by dsimp [K]; linarith
+  have hC : 0 < C := by dsimp [C]; positivity
+  refine ⟨C, 1 / 400, hC, by norm_num, D₁, fun D₀ _ hD₀ => ?_⟩
+  refine ⟨D₀ + 2, fun D _ _ => ⟨0, fun Hs _ ξ hξ hξ' => ?_⟩⟩
+  refine ⟨1 / 8, by norm_num, fun b _ _ _ ξ' _ _ => ?_⟩
+  obtain ⟨η, hη, hη', hηpow⟩ := sep_small_power hK (show (0 : ℝ) < 1 / 2 by norm_num)
+  let hbar := min η ξ
+  have hhbar : 0 < hbar := lt_min hη hξ
+  refine ⟨hbar, hhbar, ?_⟩
+  intro h εv hh hh' hh16 _ hεv hεv' Smax
+  have hhη := hh'.trans (min_le_left η ξ)
+  have heη := hεv'.trans (min_le_left η ξ)
+  have hhξ := hh'.trans (min_le_right η ξ)
+  obtain ⟨cg, hcg, hg⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
+  obtain ⟨DW, hDW, hWle⟩ := outside_scaleW_le_linear μ
+  obtain ⟨ks, hschedule⟩ := outside_scale_schedule μ h₀ B h cg Cpl Bpl D₁ DW
+    hh₀ hh₀' (by dsimp [B]; linarith) hh hcg hCpl
+    (fun t ht l s hl hls => ⟨(hg t ht l s hl hls).1, (hg t ht l s hl hls).2.2⟩)
+  refine ⟨max kc ks, ?_⟩
+  intro k hk t ht r hr x hx pr hq hm₁ hm₂ hgroups hheight hspacing hprices hzeros
+    o ho ō hō S box πw z z' ζ e f hS hF
+  dsimp only
+  intro J κ hκ W hcomp l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ hdecomp
+  let L : ℕ := k ^ 19
+  let n : ℝ := (k : ℝ) ^ 20
+  let d := respShift μ k t
+  let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
+  let oe := pairSite o ō e
+  let ze := sampleOf e z
+  let φ := primaryField ze
+  let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex L d o)) (siteShift L d o ō) e f
+    (completion (scaledBox t r (scaleW μ r t) h D (siteVertex L d o)) (siteShift L d o ō) z' ζ)
+  let π := πw e
+  let Q := scaleR μ r t
+  let T := scaleW μ r t
+  have hkc : kc ≤ k := (le_max_left _ _).trans hk
+  obtain ⟨hk₂, hL, hsize, hLr, hratio', hr₁, hr₀, hrN, hsites,
+    hQ, hT, hsmallQ, hsmallW, hround, hdyadic⟩ :=
+    hschedule k ((le_max_right _ _).trans hk) t ht r hr
+  have hL₀ : 0 < L := hL
+  have hL₁ : (1 : ℝ) ≤ L := by exact_mod_cast hL
+  have ht' : |t| ≤ 5 / 4 := ht.trans (by norm_num)
+  obtain ⟨hsite₁, hoe⟩ := outside_site_interior μ t h₀ hL₁ pr o ō e ho hō hsites
+  have he := hF.1.1 e
+  obtain ⟨hshell, hM, _, hends, _, hcenter, _, j, hj, hshares, _⟩ := he
+  have hπ := hF.2.1 e
+  let ρ : ℕ := 2 ^ j
+  have hρ : (r : ℝ) = (ρ : ℝ) * L := by exact_mod_cast hj
+  obtain ⟨m, hm₀, hrad⟩ := hdyadic j hρ
+  let s := h + εv + (L : ℝ) / r
+  let u := s ^ (1 / 20 : ℝ)
+  let E := Cst * (K + 1) * s ^ (1 / 400 : ℝ) * Q
+  let A := 2 * Cst * u * Q
+  let δ := h * Q
+  obtain ⟨hs, hs₁, hKu, hshort_time⟩ :=
+    outside_smallness hh hεv.le hratio' hhη heη hη' hK.le hηpow (by positivity)
+  let O := siteVertex L d oe
+  let U := scaledU O r
+  let Y := scaledY μ t O r
+  have hsh := sep_shellZ_le hL₀ hr₀ μ t (4 * n ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam Z oe ze hshell
+  obtain ⟨hjoin, _, hshort⟩ := hcompact k hkc t ht' r hLr hrN oe.1 (oe.2 * d) φ
+    Z (zero_le_one.trans hZ) (by simpa only [L, Nat.cast_pow, Int.cast_natCast, n] using hsh)
+  have htangent := kernelPrice_eq_tangentLine F hU P hP μ hμ t ht'
+  obtain ⟨hu0, hπvis, hπcost, hπcost₁, hπstarts, hπreal⟩ :=
+    outside_witness_traces μ t pe oe ze π hoe hL (hhη.trans (by linarith)) hQ.le hT
+      hsmallQ hsmallW hπ (fun I => ⟨(hM I).2.1, (hM I).2.2⟩)
+  have hπbounds (I : Cls) := hcenter I (π I) (hπcost₁ I) ⟨oe.1, by rw [hu0]; norm_num, hπvis I⟩
+  have hWstart : W.y₀ ∈ pe.grp J := outside_option_start_mem μ t pe J (primaryField ω) (auxField ω)
+    W (ne_top_of_lt (EReal.add_lt_top (hM J).2.2 (EReal.coe_ne_top _))) hcomp
+  have hLr' := outside_quarter_length hr₀ (hratio'.trans (hhη.trans hη'))
+  have hfield := outside_kernelCosts_of_decomposition hF (hh16.le.trans (by norm_num))
+    (heη.trans (hη'.trans (by norm_num))) (by omega : 0 < k)
+    hLr' hrad W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ hdecomp
+  let c (a : ℤ) : ℤ := oe.1 + a * m
+  have hrc : (r : ℝ) = 8 * (m : ℝ) * L := by rw [hrad]; dsimp only [L]; push_cast; ring
+  obtain ⟨hUcut, htime, hcut_mono, hUdist, hcut_mem, hca, hπcut, hYcut, haEq, hcEq, hYa, hYc⟩ :=
+    outside_witness_grid μ t pe oe π (clsOf l) hL hL₁ hr₀ hrc hsite₁ (fun I => (hπbounds I).1)
+  change ∀ j y : ℤ, U (cutSite L j y) = (↑(j - oe.1 : ℤ) * L) / r at hUcut
+  change ∀ a y : ℤ, U (cutSite L (c a) y) = (a : ℝ) / 8 at htime
+  unfold IsFrameDecomposition IsRowDecomposition at hdecomp
+  obtain ⟨_, _, hrow₀, _, _, hrow₃⟩ := hdecomp
+  have hEnd₀ := outside_first_endpoint μ t (d := d) hL (show 0 < 4 * m by omega) oe
+    (Si := S 0) (Hs := Hs) (εv := εv) hYa (clsOf l) (box 0) (primaryField ω)
+    (-witX μ t L pe oe ze π (clsOf l) (scaledCut L r oe (-2)) / Q) W.pre a₀ b₀
+  have hEnd₃ := outside_last_endpoint μ t (d := d) hL (show 0 < 4 * m by omega) oe
+    (Si := S 3) (Hs := Hs) (εv := εv) hYc (box 3) (primaryField ω)
+    (-witZ μ t L pe oe ze π .A (scaledCut L r oe 2) / Q) W.post a₃ b₃
+  rw [← hrad] at hEnd₀ hEnd₃
+  obtain ⟨ht₀a, ht₀b, hy₀⟩ := hEnd₀ hrow₀
+  obtain ⟨ht₃a, ht₃b, hy₃⟩ := hEnd₃ hrow₃
+  obtain ⟨b₀', hb₀a, hb₀b, hpre, hface₀a, hface₀b⟩ :=
+    outside_prefix_layer hL W.pre W.pre_layered (hrow₀.1.trans_le hrow₀.2.1)
+  obtain ⟨b₃', hb₃a, hb₃b, hpost, hface₃a, hface₃b⟩ :=
+    outside_suffix_layer hL W.post W.post_layered (by have := hrow₃.1; omega) hrow₃.2.1
+  let v₀ := W.pre.getVert a₀
+  let v₃ := W.post.getVert b₃
+  let b₀c := b₀' + 1
+  let b₃c := b₃'
+  obtain ⟨hb₀lo, hb₀hi, hb₃lo, hb₃hi⟩ :=
+    outside_end_cut_times hr₀ O v₀ v₃ b₀' b₃' hface₀a hface₀b hface₃a hface₃b ht₀a ht₀b ht₃a ht₃b
+  let τ := εv + (L : ℝ) / r
+  obtain ⟨hleftA, hleftC, hrightA, hrightC, hU₀, hU₃, htime₀, htime₃, hjoin₀_time, hjoin₃_time⟩ :=
+    outside_cut_intervals (fun a => U (cutSite L a 0)) c (τ := τ) (B := B)
+      (fun a => htime a 0) hcut_mono (by dsimp only [τ]; positivity) hshort_time
+      (by dsimp [B]; linarith) hb₀lo hb₀hi hb₃lo hb₃hi
+  have hcb₀ := hcut_mem b₀c (by simpa only [hUcut, b₀c] using hU₀)
+  have hcb₃ := hcut_mem b₃c (by simpa only [hUcut, b₃c] using hU₃)
+  obtain ⟨hs_pow, hu_pow⟩ := outside_small_powers hs hs₁
+  let y (j : ℤ) (v : Vertex 1) := round ((v.2 0 : ℝ) + t * (((j * L : ℤ) : ℝ) - v.1))
+  change |Y v₀ - Y (cutPoint L (scaledCut L r oe (-2)) (π (clsOf l)).walk)| ≤ _ at hy₀
+  change |Y v₃ - Y (cutPoint L (scaledCut L r oe 2) (π .A).walk)| ≤ _ at hy₃
+  rw [haEq, hπcut _ _ (hca _ (by norm_num))] at hy₀
+  rw [hcEq, hπcut _ _ (hca _ (by norm_num))] at hy₃
+  let I := clsOf l
+  have hu₀' : |U (cutSite L (c (-16)) 0)| ≤ 8 := by rw [htime]; norm_num
+  have hu₃' : |U (cutSite L (c 16) 0)| ≤ 8 := by rw [htime]; norm_num
+  have hsumS : h + τ = s := by dsimp [τ, s]; ring
+  obtain ⟨q₀, hq₀, hq₀cost, q₃, hq₃, hq₃cost⟩ := outside_connectors μ t r hL O pe φ π I oe.1 U Y
+    rfl hUcut hUdist v₀ v₃ (c (-16)) b₀c (c (-12)) (c 12) b₃c (c 16) (hca _ (by norm_num))
+    (hca _ (by norm_num)) (hca _ (by norm_num)) (hca _ (by norm_num)) hcb₀ hcb₃
+    (by rw [htime]; norm_num) (by rw [htime]; norm_num) (by rw [htime]; norm_num)
+    (by rw [htime]; norm_num) hU₀ hU₃ hleftA hleftC hrightA hrightC B D₁ Cst h εv
+    (by dsimp [B]; linarith) hD₁ hCst hh hεv hr₀ hQ hT hround hYcut (fun I => (hπbounds I).2.2)
+    hy₀ hy₃ htangent (by simpa only [L, Nat.cast_pow, U, Y, O, siteVertex, Cst] using hjoin)
+    (by simpa only [L, Nat.cast_pow, U, Y, O, siteVertex, Cst] using hshort)
+    (by change h + τ ≤ 1; rwa [hsumS]) (by change K * (h + τ) ^ (1 / 20 : ℝ) ≤ _; rwa [hsumS])
+    hshort_time htime₀ htime₃ hjoin₀_time hjoin₃_time
+  change kernelCost μ t φ q₀ + witSuffix μ t L pe φ (π I) (c (-12)) ≤
+    witSuffix μ t L pe φ (π I) (c (-16)) + (2 * Cst * (h + τ) ^ (1 / 20 : ℝ) * Q +
+        Cst * (K + 1) * (h + τ) ^ (1 / 400 : ℝ) * Q + δ) at hq₀cost
+  change witPrefix μ t L pe .A φ (π .A) (c 12) + kernelCost μ t φ q₃ ≤
+    witPrefix μ t L pe .A φ (π .A) (c 16) + (2 * Cst * (h + τ) ^ (1 / 20 : ℝ) * Q +
+        Cst * (K + 1) * (h + τ) ^ (1 / 400 : ℝ) * Q + δ) at hq₃cost
+  rw [hsumS] at hq₀cost hq₃cost
+  obtain ⟨hn₂, hr_n, ho_col, ho_height⟩ :=
+    outside_site_envelope μ t h₀ pr o ō e hk₂ hh₀ hh₀' hr hm₂ ho hō hoe
+  have hloc v := outside_location_bound μ t r n D₁ DW O v ht hr₀ hT hn₂ hr_n hDW.le
+    hD₁ (hWle t ht' r hr₁) hsize ho_col ho_height
+  obtain ⟨huv₀, huv₃, hyv₀, hyv₃⟩ := outside_endpoints_fit hK.le hεv.le
+    (by dsimp [K]; linarith only [hD₁])
+    (show εv ≤ s by dsimp [s]; linarith only [hh, show 0 ≤ (L : ℝ) / r by positivity])
+    hs_pow hKu (hshort_time.trans' (le_add_of_nonneg_right (by positivity)))
+    ht₀a ht₀b ht₃a ht₃b hy₀ hy₃ (hYcut I _ (hca (-16) (by norm_num)) hu₀')
+    (hYcut .A _ (hca 16 (by norm_num)) hu₃')
+  have hloc₀ := hloc v₀ huv₀ hyv₀
+  have hloc₃ := hloc v₃ huv₃ hyv₃
+  obtain ⟨p₀', hp₀', hpc₀, p₃', hp₃', hpc₃⟩ :=
+    outside_layer_end_patches μ t φ hends v₀ v₃ b₀' b₃' hloc₀ hloc₃
+      hface₀a hface₀b hface₃a hface₃b hsmallQ htangent
+  have hgroups' (j' : Fin 2) : (pe.grp (problemCls j')).Nonempty := by
+    cases e
+    · exact hgroups (problemCls j')
+    · cases hJ : problemCls j' <;> simp [pe, pairProblem, refProblem]
+  have hh_le : h ≤ s := by dsimp only [s]; linarith only [hεv, show 0 ≤ (L : ℝ) / r by positivity]
+  have hbudget : A + E + 3 * δ ≤ C * s ^ (1 / 400 : ℝ) * Q :=
+    outside_error_budget hQ.le hCst.le hu_pow (hh_le.trans (hs_pow.trans hu_pow))
+  have hpre := IsLayeredWalk.append hcb₀.1 hleftC
+    (outside_append_overlap hb₀a (lt_add_one _) hpre hp₀') hq₀
+  have hpost := IsLayeredWalk.append hrightA hcb₃.2 hq₃
+    (outside_append_overlap le_rfl hb₃b hp₃' hpost)
+  refine outside_assemble_bounds μ t r hL pe oe ze π I J (primaryField ω) W a₀ b₃ c
+    p₀' p₃' q₀ q₃ hpre hpost (hca (-12) (by norm_num)) (hca 12 (by norm_num))
+    haEq hcEq hWstart (hπstarts .A) ξ Q δ (C * s ^ (1 / 400 : ℝ) * Q) (A + E + δ)
+    hQ.le hξ.le (by linarith only [hbudget]) ?_ (hM .A).2.1 (hM .A).2.2
+    hπreal hfield.1 hfield.2 hpc₀ hpc₃ hq₀cost hq₃cost
+  intro V₀ hV₀mem hV₀cut hV₀edges
+  have hlower₀ := (sep_real_slack hL μ t pe J φ V₀ hV₀mem (hM J).2.1 (hM J).2.2).1
+  exact outside_prefix_gap μ t D₁ D₀ ξ h _ _ pe oe ze π I J V₀ hD₀ hξ' hhξ hr₀ hρ hrc hm₀
+    hcenter hshares hπ hV₀mem hπstarts hQ hT hu0 hπvis hπcost hV₀edges hV₀cut
+    (fun j' => h_pricedCost_eq_fullValue F hU P hP μ hμ t ht' L pe j' φ)
+    (fun j' => h_layeredValue_eq_levelMin F hU P hP μ hμ t ht' L hL pe j' (hgroups' j') φ)
+    (hM J).2.1 (hM J).2.2 hlower₀
 
 /-- The outside bounds of y:outside, using the pending deterministic shell bound and scale growth.
 -/
@@ -1099,204 +1522,8 @@ theorem outside_bounds_of_useful_of_inputs
                 witC0 μ t (k ^ 19) pe oe (sampleOf e z) (πw e)) ∧
           witZ μ t (k ^ 19) pe oe (sampleOf e z) (πw e) .A (scaledCut (k ^ 19) r oe 2) - err ≤
             optSuffix μ t (k ^ 19) (respShift μ k t) pe (primaryField ω) W b₃ -
-              witC0 μ t (k ^ 19) pe oe (sampleOf e z) (πw e) := by
-  classical
-  intro c₁ uStar hc₁ huStar huStar'
-  obtain ⟨ε₀, hε₀, hcompact⟩ :=
-    h_compact_and_short_of_shellZ_le F hU P hP μ hμ c₁ uStar hc₁ huStar huStar'
-  refine ⟨ε₀, hε₀, ?_⟩
-  intro ε hε hε' Cε hCε
-  obtain ⟨lam₀, hlam₀, hcompact⟩ := hcompact ε hε hε' Cε hCε
-  refine ⟨lam₀, hlam₀, ?_⟩
-  intro lam hlam hlam' h₀ hh₀ hh₀' Cpl Bpl hCpl hBpl Z hZ D₁ hD₁
-  let B := D₁ + 16
-  have hB : 2 ≤ B := by dsimp [B]; linarith
-  obtain ⟨CB, hCB, kc, hcompact⟩ := hcompact lam hlam hlam' B hB
-  let Cst := CB * (1 + Z) ^ CB
-  let K := 3 * D₁ + 4
-  let C := (K + 3) * Cst + 3
-  have hCst : 0 < Cst := by dsimp [Cst]; positivity
-  have hK : 0 < K := by dsimp [K]; linarith
-  have hC : 0 < C := by dsimp [C]; positivity
-  refine ⟨C, 1 / 400, hC, by norm_num, D₁, fun D₀ _ hD₀ => ?_⟩
-  refine ⟨D₀ + 2, fun D _ _ => ⟨0, fun Hs _ ξ hξ hξ' => ?_⟩⟩
-  refine ⟨1 / 8, by norm_num, fun b _ _ _ ξ' _ _ => ?_⟩
-  obtain ⟨η, hη, hη', hηpow⟩ := sep_small_power hK (show (0 : ℝ) < 1 / 2 by norm_num)
-  let hbar := min η ξ
-  have hhbar : 0 < hbar := lt_min hη hξ
-  refine ⟨hbar, hhbar, ?_⟩
-  intro h εv hh hh' hh16 _ hεv hεv' Smax
-  have hhη := hh'.trans (min_le_left η ξ)
-  have heη := hεv'.trans (min_le_left η ξ)
-  have hhξ := hh'.trans (min_le_right η ξ)
-  obtain ⟨cg, hcg, hg⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
-  obtain ⟨DW, hDW, hWle⟩ := outside_scaleW_le_linear μ
-  obtain ⟨ks, hschedule⟩ := outside_scale_schedule μ h₀ B h cg Cpl Bpl D₁ DW
-    hh₀ hh₀' (by dsimp [B]; linarith) hh hcg hCpl
-    (fun t ht l s hl hls => ⟨(hg t ht l s hl hls).1, (hg t ht l s hl hls).2.2⟩)
-  refine ⟨max kc ks, ?_⟩
-  intro k hk t ht r hr x hx pr hq hm₁ hm₂ hgroups hheight hspacing hprices hzeros
-    o ho ō hō S box πw z z' ζ e f hS hF
-  dsimp only
-  intro J κ hκ W hcomp l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ hdecomp
-  let L : ℕ := k ^ 19
-  let n : ℝ := (k : ℝ) ^ 20
-  let d := respShift μ k t
-  let pe := pairProblem pr (refProblem μ t (h₀ / 100) k) e
-  let oe := pairSite o ō e
-  let ze := sampleOf e z
-  let φ := primaryField ze
-  let ω := assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex L d o)) (siteShift L d o ō) e f
-    (completion (scaledBox t r (scaleW μ r t) h D (siteVertex L d o)) (siteShift L d o ō) z' ζ)
-  let π := πw e
-  let Q := scaleR μ r t
-  let T := scaleW μ r t
-  have hkc : kc ≤ k := (le_max_left _ _).trans hk
-  obtain ⟨hk₂, hL, hsize, hLr, hratio', hr₁, hr₀, hrN, hsites,
-    hQ, hT, hsmallQ, hsmallW, hround, hdyadic⟩ :=
-    hschedule k ((le_max_right _ _).trans hk) t ht r hr
-  have hL₀ : 0 < L := hL
-  have hL₁ : (1 : ℝ) ≤ L := by exact_mod_cast hL
-  have ht' : |t| ≤ 5 / 4 := ht.trans (by norm_num)
-  obtain ⟨hsite₁, hoe⟩ := outside_site_interior μ t h₀ hL₁ pr o ō e ho hō hsites
-  have he := hF.1.1 e
-  obtain ⟨hshell, hM, _, hends, _, hcenter, _, j, hj, hshares, _⟩ := he
-  have hπ := hF.2.1 e
-  let ρ : ℕ := 2 ^ j
-  have hρ : (r : ℝ) = (ρ : ℝ) * L := by exact_mod_cast hj
-  obtain ⟨m, hm₀, hrad⟩ := hdyadic j hρ
-  let s := h + εv + (L : ℝ) / r
-  let u := s ^ (1 / 20 : ℝ)
-  let E := Cst * (K + 1) * s ^ (1 / 400 : ℝ) * Q
-  let A := 2 * Cst * u * Q
-  let δ := h * Q
-  obtain ⟨hs, hs₁, hKu, hshort_time⟩ :=
-    outside_smallness hh hεv.le hratio' hhη heη hη' hK.le hηpow (by positivity)
-  let O := siteVertex L d oe
-  let U := scaledU O r
-  let Y := scaledY μ t O r
-  have hsh := sep_shellZ_le hL₀ hr₀ μ t (4 * n ^ (101 / 100 : ℝ)) c₁ uStar ε Cε lam Z oe ze hshell
-  obtain ⟨hjoin, _, hshort⟩ := hcompact k hkc t ht' r hLr hrN oe.1 (oe.2 * d) φ
-    Z (zero_le_one.trans hZ) (by simpa only [L, Nat.cast_pow, Int.cast_natCast, n] using hsh)
-  have htangent := kernelPrice_eq_tangentLine F hU P hP μ hμ t ht'
-  obtain ⟨hu0, hπvis, hπcost, hπcost₁, hπstarts, hπreal⟩ :=
-    outside_witness_traces μ t pe oe ze π hoe hL (hhη.trans (by linarith)) hQ.le hT
-      hsmallQ hsmallW hπ (fun I => ⟨(hM I).2.1, (hM I).2.2⟩)
-  have hπbounds (I : Cls) := hcenter I (π I) (hπcost₁ I)
-    ⟨oe.1, by rw [hu0]; norm_num, hπvis I⟩
-  have hWstart : W.y₀ ∈ pe.grp J := outside_option_start_mem μ t pe J (primaryField ω) (auxField ω)
-    W
-    (ne_top_of_lt (EReal.add_lt_top (hM J).2.2 (EReal.coe_ne_top _))) hcomp
-  have hLr' := outside_quarter_length hr₀ (hratio'.trans (hhη.trans hη'))
-  have hfield := outside_kernelCosts_of_decomposition hF (hh16.le.trans (by norm_num))
-    (heη.trans (hη'.trans (by norm_num))) (by omega : 0 < k)
-    hLr' hrad W l a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ hdecomp
-  let c (a : ℤ) : ℤ := oe.1 + a * m
-  have hrc : (r : ℝ) = 8 * (m : ℝ) * L := by rw [hrad]; dsimp only [L]; push_cast; ring
-  obtain ⟨hUcut, htime, hcut_mono, hUdist, hcut_mem, hca, hπcut, hYcut, haEq, hcEq, hYa, hYc⟩ :=
-    outside_witness_grid μ t pe oe π (clsOf l) hL hL₁ hr₀ hrc hsite₁ (fun I => (hπbounds I).1)
-  change ∀ j y : ℤ, U (cutSite L j y) = (↑(j - oe.1 : ℤ) * L) / r at hUcut
-  change ∀ a y : ℤ, U (cutSite L (c a) y) = (a : ℝ) / 8 at htime
-  unfold IsFrameDecomposition IsRowDecomposition at hdecomp
-  obtain ⟨_, _, hrow₀, _, _, hrow₃⟩ := hdecomp
-  have hEnd₀ := outside_first_endpoint μ t (d := d) hL (show 0 < 4 * m by omega) oe
-    (Si := S 0) (Hs := Hs) (εv := εv) hYa (clsOf l) (box 0) (primaryField ω)
-    (-witX μ t L pe oe ze π (clsOf l) (scaledCut L r oe (-2)) / Q) W.pre a₀ b₀
-  have hEnd₃ := outside_last_endpoint μ t (d := d) hL (show 0 < 4 * m by omega) oe
-    (Si := S 3) (Hs := Hs) (εv := εv) hYc (box 3) (primaryField ω)
-    (-witZ μ t L pe oe ze π .A (scaledCut L r oe 2) / Q) W.post a₃ b₃
-  rw [← hrad] at hEnd₀ hEnd₃
-  obtain ⟨ht₀a, ht₀b, hy₀⟩ := hEnd₀ hrow₀
-  obtain ⟨ht₃a, ht₃b, hy₃⟩ := hEnd₃ hrow₃
-  obtain ⟨b₀', hb₀a, hb₀b, hpre, hface₀a, hface₀b⟩ :=
-    outside_prefix_layer hL W.pre W.pre_layered (hrow₀.1.trans_le hrow₀.2.1)
-  obtain ⟨b₃', hb₃a, hb₃b, hpost, hface₃a, hface₃b⟩ :=
-    outside_suffix_layer hL W.post W.post_layered (by have := hrow₃.1; omega) hrow₃.2.1
-  let v₀ := W.pre.getVert a₀
-  let v₃ := W.post.getVert b₃
-  let b₀c := b₀' + 1
-  let b₃c := b₃'
-  obtain ⟨hb₀lo, hb₀hi, hb₃lo, hb₃hi⟩ :=
-    outside_end_cut_times hr₀ O v₀ v₃ b₀' b₃' hface₀a hface₀b hface₃a hface₃b
-      ht₀a ht₀b ht₃a ht₃b
-  let τ := εv + (L : ℝ) / r
-  obtain ⟨hleftA, hleftC, hrightA, hrightC, hU₀, hU₃, htime₀, htime₃, hjoin₀_time, hjoin₃_time⟩ :=
-    outside_cut_intervals (fun a => U (cutSite L a 0)) c (τ := τ) (B := B)
-      (fun a => htime a 0) hcut_mono (by dsimp only [τ]; positivity) hshort_time
-      (by dsimp [B]; linarith) hb₀lo hb₀hi hb₃lo hb₃hi
-  have hcb₀ := hcut_mem b₀c (by simpa only [hUcut, b₀c] using hU₀)
-  have hcb₃ := hcut_mem b₃c (by simpa only [hUcut, b₃c] using hU₃)
-  obtain ⟨hs_pow, hu_pow⟩ := outside_small_powers hs hs₁
-  let y (j : ℤ) (v : Vertex 1) := round ((v.2 0 : ℝ) + t * (((j * L : ℤ) : ℝ) - v.1))
-  change |Y v₀ - Y (cutPoint L (scaledCut L r oe (-2)) (π (clsOf l)).walk)| ≤ _ at hy₀
-  change |Y v₃ - Y (cutPoint L (scaledCut L r oe 2) (π .A).walk)| ≤ _ at hy₃
-  rw [haEq, hπcut _ _ (hca _ (by norm_num))] at hy₀
-  rw [hcEq, hπcut _ _ (hca _ (by norm_num))] at hy₃
-  let I := clsOf l
-  have hu₀' : |U (cutSite L (c (-16)) 0)| ≤ 8 := by rw [htime]; norm_num
-  have hu₃' : |U (cutSite L (c 16) 0)| ≤ 8 := by rw [htime]; norm_num
-  have hsumS : h + τ = s := by dsimp [τ, s]; ring
-  obtain ⟨q₀, hq₀, hq₀cost, q₃, hq₃, hq₃cost⟩ :=
-    outside_connectors μ t r hL O pe φ π I oe.1 U Y rfl hUcut hUdist v₀ v₃
-      (c (-16)) b₀c (c (-12)) (c 12) b₃c (c 16)
-      (hca _ (by norm_num)) (hca _ (by norm_num)) (hca _ (by norm_num)) (hca _ (by norm_num)) hcb₀
-        hcb₃
-      (by rw [htime]; norm_num) (by rw [htime]; norm_num)
-      (by rw [htime]; norm_num) (by rw [htime]; norm_num) hU₀ hU₃
-      hleftA hleftC hrightA hrightC B D₁ Cst h εv (by dsimp [B]; linarith) hD₁ hCst hh hεv hr₀
-      hQ hT hround hYcut (fun I => (hπbounds I).2.2) hy₀ hy₃ htangent
-      (by simpa only [L, Nat.cast_pow, U, Y, O, siteVertex, Cst] using hjoin)
-      (by simpa only [L, Nat.cast_pow, U, Y, O, siteVertex, Cst] using hshort)
-      (by change h + τ ≤ 1; rwa [hsumS])
-      (by change K * (h + τ) ^ (1 / 20 : ℝ) ≤ _; rwa [hsumS])
-      hshort_time htime₀ htime₃ hjoin₀_time hjoin₃_time
-  change kernelCost μ t φ q₀ + witSuffix μ t L pe φ (π I) (c (-12)) ≤
-    witSuffix μ t L pe φ (π I) (c (-16)) +
-      (2 * Cst * (h + τ) ^ (1 / 20 : ℝ) * Q +
-        Cst * (K + 1) * (h + τ) ^ (1 / 400 : ℝ) * Q + δ) at hq₀cost
-  change witPrefix μ t L pe .A φ (π .A) (c 12) + kernelCost μ t φ q₃ ≤
-    witPrefix μ t L pe .A φ (π .A) (c 16) +
-      (2 * Cst * (h + τ) ^ (1 / 20 : ℝ) * Q +
-        Cst * (K + 1) * (h + τ) ^ (1 / 400 : ℝ) * Q + δ) at hq₃cost
-  rw [hsumS] at hq₀cost hq₃cost
-  obtain ⟨hn₂, hr_n, ho_col, ho_height⟩ :=
-    outside_site_envelope μ t h₀ pr o ō e hk₂ hh₀ hh₀' hr hm₂ ho hō hoe
-  have hloc v := outside_location_bound μ t r n D₁ DW O v ht hr₀ hT hn₂ hr_n hDW.le
-    hD₁ (hWle t ht' r hr₁) hsize ho_col ho_height
-  obtain ⟨huv₀, huv₃, hyv₀, hyv₃⟩ := outside_endpoints_fit hK.le hεv.le
-    (by dsimp [K]; linarith only [hD₁])
-    (show εv ≤ s by dsimp [s]; linarith only [hh, show 0 ≤ (L : ℝ) / r by positivity])
-    hs_pow hKu (hshort_time.trans' (le_add_of_nonneg_right (by positivity)))
-    ht₀a ht₀b ht₃a ht₃b hy₀ hy₃
-    (hYcut I _ (hca (-16) (by norm_num)) hu₀')
-    (hYcut .A _ (hca 16 (by norm_num)) hu₃')
-  have hloc₀ := hloc v₀ huv₀ hyv₀
-  have hloc₃ := hloc v₃ huv₃ hyv₃
-  obtain ⟨p₀', hp₀', hpc₀, p₃', hp₃', hpc₃⟩ :=
-    outside_layer_end_patches μ t φ hends v₀ v₃ b₀' b₃' hloc₀ hloc₃
-      hface₀a hface₀b hface₃a hface₃b hsmallQ htangent
-  have hgroups' (j' : Fin 2) : (pe.grp (problemCls j')).Nonempty := by
-    cases e
-    · exact hgroups (problemCls j')
-    · cases hJ : problemCls j' <;> simp [pe, pairProblem, refProblem]
-  have hh_le : h ≤ s := by dsimp only [s]; linarith only [hεv, show 0 ≤ (L : ℝ) / r by positivity]
-  have hbudget : A + E + 3 * δ ≤ C * s ^ (1 / 400 : ℝ) * Q :=
-    outside_error_budget hQ.le hCst.le hu_pow (hh_le.trans (hs_pow.trans hu_pow))
-  have hpre := IsLayeredWalk.append hcb₀.1 hleftC
-    (outside_append_overlap hb₀a (lt_add_one _) hpre hp₀') hq₀
-  have hpost := IsLayeredWalk.append hrightA hcb₃.2 hq₃
-    (outside_append_overlap le_rfl hb₃b hp₃' hpost)
-  refine outside_assemble_bounds μ t r hL pe oe ze π I J (primaryField ω) W a₀ b₃ c
-    p₀' p₃' q₀ q₃ hpre hpost (hca (-12) (by norm_num)) (hca 12 (by norm_num))
-    haEq hcEq hWstart (hπstarts .A) ξ Q δ (C * s ^ (1 / 400 : ℝ) * Q) (A + E + δ)
-    hQ.le hξ.le (by linarith only [hbudget]) ?_ (hM .A).2.1 (hM .A).2.2
-    hπreal hfield.1 hfield.2 hpc₀ hpc₃ hq₀cost hq₃cost
-  intro V₀ hV₀mem hV₀cut hV₀edges
-  have hlower₀ := (sep_real_slack hL μ t pe J φ V₀ hV₀mem (hM J).2.1 (hM J).2.2).1
-  exact outside_prefix_gap μ t D₁ D₀ ξ h _ _ pe oe ze π I J V₀ hD₀ hξ' hhξ hr₀ hρ hrc hm₀
-    hcenter hshares hπ hV₀mem hπstarts hQ hT hu0 hπvis hπcost hV₀edges hV₀cut
-    (fun j' => h_pricedCost_eq_fullValue F hU P hP μ hμ t ht' L pe j' φ)
-    (fun j' => h_layeredValue_eq_levelMin F hU P hP μ hμ t ht' L hL pe j' (hgroups' j') φ)
-    (hM J).2.1 (hM J).2.2 hlower₀
+              witC0 μ t (k ^ 19) pe oe (sampleOf e z) (πw e) :=
+  outside_bounds_of_useful_of_inputs_core h_compact_and_short_of_shellZ_le h_scaleR_growth
+    h_pricedCost_eq_fullValue h_layeredValue_eq_levelMin F hU P hP μ hμ
 
 end FPPCurvature

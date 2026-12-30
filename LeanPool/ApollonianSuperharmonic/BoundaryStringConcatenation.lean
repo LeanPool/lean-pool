@@ -33,7 +33,7 @@ private theorem hleft' :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (Cᵢ : BandCircle), ∀ (i :
-            Fin 3), (q i.succ = Cᵢ.1.1) → (∀ (orientation : Bool), ∀ (leftOrientation : Bool),
+            Fin 3), (q i.succ = Cᵢ.val.val) → (∀ (orientation : Bool), ∀ (leftOrientation : Bool),
             ((q i.succ).1 = (1 : ℤ) → UnitOccurrenceOrientation q i orientation) → (((q i.succ).1
             = (1 : ℤ) → UnitOccurrenceOrientation q i leftOrientation) → (∀ (base : ProtoTile), ∀
             (Tminus : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (left : List ProtoTile), (TileString
@@ -42,7 +42,7 @@ private theorem hleft' :
   classical
   intro q hq Cᵢ i hCᵢ orientation leftOrientation horientation hleftOrientation base Tminus
       Rminus left hleft
-  by_cases hc : Cᵢ.1.1.1 = 1
+  by_cases hc : Cᵢ.val.val.1 = 1
   · have hqunit : (q i.succ).1 = 1 := by simpa [hCᵢ] using hc
     have horientEq : leftOrientation = orientation := by
       exact (UnitOccurrenceOrientationUnique.1 q hq i hqunit).unique
@@ -55,7 +55,7 @@ private theorem hright' :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → (∀ (Cᵢ : BandCircle), ∀ (i :
-            Fin 3), (q i.succ = Cᵢ.1.1) → (∀ (orientation : Bool), ∀ (rightOrientation : Bool),
+            Fin 3), (q i.succ = Cᵢ.val.val) → (∀ (orientation : Bool), ∀ (rightOrientation : Bool),
             ((q i.succ).1 = (1 : ℤ) → UnitOccurrenceOrientation q i orientation) → (((q i.succ).1
             = (1 : ℤ) → UnitOccurrenceOrientation q i rightOrientation) → (∀ (base : ProtoTile),
             ∀ (Tminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (right : List ProtoTile),
@@ -64,7 +64,7 @@ private theorem hright' :
   classical
   intro q hq Cᵢ i hCᵢ orientation rightOrientation horientation hrightOrientation base Tminus
       Rplus right hright
-  by_cases hc : Cᵢ.1.1.1 = 1
+  by_cases hc : Cᵢ.val.val.1 = 1
   · have hqunit : (q i.succ).1 = 1 := by simpa [hCᵢ] using hc
     have horientEq : rightOrientation = orientation := by
       exact (UnitOccurrenceOrientationUnique.1 q hq i hqunit).unique
@@ -724,8 +724,8 @@ private theorem horientation' :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), (q i.succ =
-            Cᵢ.1.1) → (∀ (orientation : Bool), ((q i.succ).1 = (1 : ℤ) →
-            UnitOccurrenceOrientation q i orientation) → (Cᵢ.1.1.1 = 1 →
+            Cᵢ.val.val) → (∀ (orientation : Bool), ((q i.succ).1 = (1 : ℤ) →
+            UnitOccurrenceOrientation q i orientation) → (Cᵢ.val.val.1 = 1 →
             UnitOccurrenceOrientation q i orientation)) ) := by
   classical
   intro q Cᵢ i hCᵢ orientation horientation hc
@@ -737,7 +737,7 @@ end BoundaryConcatenationGeometry
 theorem BoundaryStringConcatenation
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
     (C₀ Cᵢ : BandCircle) (i : Fin 3)
-    (hC₀ : q 0 = C₀.1.1) (hCᵢ : q i.succ = Cᵢ.1.1)
+    (hC₀ : q 0 = C₀.val.val) (hCᵢ : q i.succ = Cᵢ.val.val)
     (orientation leftOrientation rightOrientation : Bool)
     (horientation : (q i.succ).1 = 1 →
       UnitOccurrenceOrientation q i orientation)
@@ -777,7 +777,7 @@ theorem BoundaryStringConcatenation
       (left.dropLast ++ right) := by
 -- BODY
   classical
-  have hbase : BandPrototile Cᵢ.1.1 base := hleft.1
+  have hbase : BandPrototile Cᵢ.val.val base := hleft.1
   have hleft' := BoundaryConcatenationGeometry.hleft' q hq Cᵢ i hCᵢ orientation leftOrientation
       horientation hleftOrientation base Tminus Rminus left hleft
   have hright' := BoundaryConcatenationGeometry.hright' q hq Cᵢ i hCᵢ orientation
@@ -894,7 +894,7 @@ theorem BoundaryStringConcatenation
   have hcoordSegment := mapSegment σ.symm (BoundaryConcatenationGeometry.hinvAdj σ hσadj)
       (BoundaryConcatenationGeometry.hinvHeight σ hσheight)
       (BoundaryConcatenationGeometry.hinvMax σ hmaxσ) hjoined
-  have hT₀' : BandPrototile C₀.1.1 T₀ := by simpa [hC₀] using hT₀
+  have hT₀' : BandPrototile C₀.val.val T₀ := by simpa [hC₀] using hT₀
   exact ⟨hplus, hminusInc,
     ⟨q, hq, hC₀, hCᵢ, hT₀', (BoundaryConcatenationGeometry.horientation' q Cᵢ i hCᵢ orientation
         horientation), (BoundaryConcatenationGeometry.htiles Cᵢ orientation base Rminus Rplus

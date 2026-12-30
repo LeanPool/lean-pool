@@ -120,7 +120,7 @@ private theorem hasSum_qExpand (N : ℕ) [NeZero N] {A : LaurentSeries ℂ} {S :
       Function.Periodic.qParam 1 (τ : ℂ) ^ (N : ℕ) := by
     rw [ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne N) τ]
     unfold Function.Periodic.qParam
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     ring
   rw [hq] at h

@@ -203,6 +203,31 @@ private theorem monotoneOn_update_terminal {f : ℕ → ℕ} (hf : Monotone f)
       exact Nat.le_antisymm hj (hiV ▸ hij)
     simpa only [Function.update_of_ne hiv, Function.update_of_ne hjv] using hf hij
 
+private theorem updated_grid_local {f : ℕ → ℕ} {v N K : ℕ}
+    (hgridLocal : ∀ i, 1 ≤ i → i < K →
+      4 * ((f (i - 1) : ℝ) + 1 / 2) ≤ (f i : ℝ) + 1 / 2) (hfv : f v ≤ N)
+    (i : ℕ) (hi : 1 ≤ i) (hiK : i < K) (hiv : i ≤ v) :
+    4 * ((Function.update f v N (i - 1) : ℝ) + 1 / 2) ≤
+      (Function.update f v N i : ℝ) + 1 / 2 := by
+  have hfv' : (f v : ℝ) ≤ N := by exact_mod_cast hfv
+  have hprev : i - 1 ≠ v := by omega
+  have hlocal := hgridLocal i hi hiK
+  by_cases hieq : i = v
+  · subst i
+    rw [Function.update_of_ne hprev, Function.update_self]
+    linarith [hlocal, hfv']
+  · rw [Function.update_of_ne hprev, Function.update_of_ne hieq]
+    exact hlocal
+
+private theorem pow_mul_le_pow_mul_of_le {C₅ Cchain D F x : ℝ} {n e : ℕ} (hC₅ : 0 < C₅)
+    (hCchain : 0 < Cchain) (hD : C₅ * Cchain ≤ D) (hDone : 1 ≤ D) (hF : 0 ≤ F)
+    (hx : x ≤ Cchain ^ n * F) (hne : n ≤ e) : C₅ ^ n * x ≤ D ^ e * F := by
+  calc
+    C₅ ^ n * x ≤ C₅ ^ n * (Cchain ^ n * F) := mul_le_mul_of_nonneg_left hx (pow_nonneg hC₅.le _)
+    _ = (C₅ * Cchain) ^ n * F := by rw [mul_pow]; ring
+    _ ≤ D ^ e * F := mul_le_mul_of_nonneg_right
+      ((pow_le_pow_left₀ (mul_pos hC₅ hCchain).le hD _).trans (pow_le_pow_right₀ hDone hne)) hF
+
 private theorem openOccupiedRenewalTerm_le_of_backwardChain
     (N : ℕ) (ρ ϑ : ℝ) (u v : ℕ) (S : Finset ℕ)
     (C₅ Cchain Graw G D L : ℝ) (d : ℕ)
@@ -263,12 +288,7 @@ private theorem openOccupiedRenewalTerm_le_of_backwardChain
     simpa [idx] using occupiedIndex_strictMono huv hSsubset
   have hidxle : ∀ j, idx j ≤ v := by
     intro j
-    have hjval : (j : ℕ) ≤ M + 1 := by
-      have hjlt := j.isLt
-      omega
-    have hjle : j ≤ Fin.last (M + 1) :=
-      Fin.le_iff_val_le_val.mpr (by simpa using hjval)
-    have h := hidxmono.monotone hjle
+    have h := hidxmono.monotone (Fin.le_last j)
     simpa only [hidxlast] using h
   have hidxlo : ∀ j, 1 ≤ idx j := by
     intro j
@@ -283,24 +303,8 @@ private theorem openOccupiedRenewalTerm_le_of_backwardChain
   have hDenu : 0 < (blockCount N ρ : ℝ) - u := by
     have huK : u < blockCount N ρ := by omega
     exact sub_pos.mpr (by exact_mod_cast huK)
-  have htimev : (blockTime N ρ v : ℝ) ≤ N := by exact_mod_cast htvN
-  have hgridUpdated (i : ℕ) (hi : 1 ≤ i) (hiK : i < blockCount N ρ)
-      (hiv : i ≤ v) :
-      4 * ((t (i - 1) : ℝ) + 1 / 2) ≤ (t i : ℝ) + 1 / 2 := by
-    by_cases hieq : i = v
-    · subst i
-      have hlocal := hgridLocal v hi hiK
-      have hprev : v - 1 ≠ v := by omega
-      change 4 * ((Function.update (blockTime N ρ) v N (v - 1) : ℝ) + 1 / 2) ≤
-        (Function.update (blockTime N ρ) v N v : ℝ) + 1 / 2
-      rw [Function.update_of_ne hprev, Function.update_self]
-      linarith [hlocal, htimev]
-    · have hlocal := hgridLocal i hi hiK
-      have hprev : i - 1 ≠ v := by omega
-      change 4 * ((Function.update (blockTime N ρ) v N (i - 1) : ℝ) + 1 / 2) ≤
-        (Function.update (blockTime N ρ) v N i : ℝ) + 1 / 2
-      rw [Function.update_of_ne hprev, Function.update_of_ne hieq]
-      exact hlocal
+  have hgridUpdated : ∀ i, 1 ≤ i → i < blockCount N ρ → i ≤ v →
+      4 * ((t (i - 1) : ℝ) + 1 / 2) ≤ (t i : ℝ) + 1 / 2 := updated_grid_local hgridLocal htvN
   have hlo : ∀ j, lo j < hi j := by
     intro j
     have hg := hgridUpdated (idx j) (hidxlo j) (hidxltK j) (hidxle j)
@@ -377,8 +381,7 @@ private theorem openOccupiedRenewalTerm_le_of_backwardChain
     exact div_le_div_of_nonneg_right hshift hNpos.le
   have hTlast : tgrid (Fin.last (M + 1)) ≤ 2 := by
     rw [show tgrid (Fin.last (M + 1)) = ((N : ℝ) + 1 / 2) / N by
-      simp [tgrid, hi, occupiedHi, idx, t, hidxlast]]
-    rw [div_le_iff₀ hNpos]
+      simp [tgrid, hi, occupiedHi, idx, t, hidxlast], div_le_iff₀ hNpos]
     have hNreal : (1 : ℝ) ≤ N := by exact_mod_cast hN
     nlinarith
   have hSleT : sgrid 0 ≤ tgrid 0 := by nlinarith [hfirst, hspos 0]
@@ -416,29 +419,11 @@ private theorem openOccupiedRenewalTerm_le_of_backwardChain
             G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ (d - 1) := by
           simpa only [hd] using hfactor
         exact mul_le_mul_of_nonneg_left hfactor' hpow
-  have hprodPow : C₅ ^ (S.card + 2) * Cchain ^ (M + 2) ≤ D ^ (d + 3) := by
-    have heq : C₅ ^ (S.card + 2) * Cchain ^ (M + 2) =
-        (C₅ * Cchain) ^ (S.card + 2) := by simp [M, ← mul_pow]
-    rw [heq]
-    have hcard : S.card + 2 ≤ d + 3 := by
-      simpa only [hd] using occupied_card_add_two_le hSsubset
-    calc
-      (C₅ * Cchain) ^ (S.card + 2) ≤ D ^ (S.card + 2) :=
-        pow_le_pow_left₀ (by positivity) hDprod _
-      _ ≤ D ^ (d + 3) := pow_le_pow_right₀ hDone hcard
-  have hfactorNonneg : 0 ≤ G ^ 2 / ((blockCount N ρ : ℝ) - u) *
-      (G / L) ^ (d - 1) := hfactorPos.le
   calc
-    _ ≤ C₅ ^ (S.card + 2) *
-        (Cchain ^ (M + 2) *
-          (G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ (d - 1))) :=
-      mul_le_mul_of_nonneg_left hrealRenewal (pow_nonneg hC₅.le _)
     _ ≤ D ^ (d + 3) *
-        (G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ (d - 1)) := by
-      calc
-        _ = (C₅ ^ (S.card + 2) * Cchain ^ (M + 2)) *
-            (G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ (d - 1)) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right hprodPow hfactorNonneg
+        (G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ (d - 1)) :=
+      pow_mul_le_pow_mul_of_le hC₅ hCchain hDprod hDone hfactorPos.le hrealRenewal
+        (by simpa only [hd] using occupied_card_add_two_le hSsubset)
     _ = (D ^ (d + 3) * G ^ 2 * (G / L) ^ (d - 1)) /
         ((blockCount N ρ : ℝ) - u) := by
       field_simp [ne_of_gt hDenu]

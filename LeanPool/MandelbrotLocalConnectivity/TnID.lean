@@ -311,7 +311,7 @@ theorem angle_T (E : Ends n A B t t') (ha : Dg a ν) {z : ℂ} (hz : z ∈ K)
     (hl : Ld (Rb c) (T n A B a ν) z) : Ld (Rb y₁) (T 1 0 1 a ν) (ψ₀ ((f c)^[n - 1] z)) :=
   by
   have h1 :=
-    TnI.Ctx.angle Q.X y₁.2 (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hz (psi_cont Q hz)
+    TnI.Ctx.angle Q.X y₁.property (ψ := fun z => ψ₀ ((f c)^[n - 1] z)) Q.coord hz (psi_cont Q hz)
       hl ha.pos (T_per E ha) (a := a) fun i _ =>
       by
       obtain ⟨k, hk⟩ := T_iter E ha i
@@ -458,7 +458,7 @@ theorem tune_seq (P : Po n t t' r) (E : Ends n A B t t') (ha : Dg a μ) (h0 : ¬
   -- the two pairs
   have hlt : T 1 0 1 p N < T 1 0 1 q N := T_mono E ends01 hp hq p1 q1'
     (by rw [← ep, ← eq]; exact q2)
-  obtain ⟨g1, g2⟩ := same_pair y₁.2 R₁ hp hq q1' (angle_T Q E hp hwK (by rw [← ep]; exact
+  obtain ⟨g1, g2⟩ := same_pair y₁.property R₁ hp hq q1' (angle_T Q E hp hwK (by rw [← ep]; exact
       R.crit.land)) (angle_T Q E hq hwK (by rw [← eq]; exact R.crit.land')) hlt
     (last_digit R hc E P.pos.le P.lt_one.le hp hq q1' ep eq) fun x h0 h1 hx hx1 hx2 =>
         none_between Q hc E hwK hp hq p1 q1' (by rw [← ep, ← eq]; exact R.crit.none)

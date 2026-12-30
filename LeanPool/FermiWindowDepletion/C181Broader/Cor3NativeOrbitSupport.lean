@@ -59,8 +59,10 @@ theorem cor3_native_support_orthogonal_image {d : ℕ} (A : Set (PhysicalSpace d
 theorem cor3_native_rotation_sphere_transitive {d : ℕ} (y z : Cor3NativeSphere d) :
     ∃ Q : Cor3NativeOrthogonal d, cor3NativeRotationEquiv d Q y = (z : PhysicalSpace d) := by
   have hn : ‖(y : PhysicalSpace d)‖ = ‖(z : PhysicalSpace d)‖ := by
-    have hy : ‖(y : PhysicalSpace d)‖ = 1 := (dist_zero_right (y : PhysicalSpace d)).symm.trans y.2
-    have hz : ‖(z : PhysicalSpace d)‖ = 1 := (dist_zero_right (z : PhysicalSpace d)).symm.trans z.2
+    have hy : ‖(y : PhysicalSpace d)‖ = 1 :=
+        (dist_zero_right (y : PhysicalSpace d)).symm.trans y.property
+    have hz : ‖(z : PhysicalSpace d)‖ = 1 :=
+        (dist_zero_right (z : PhysicalSpace d)).symm.trans z.property
     exact hy.trans hz.symm
   let e : PhysicalSpace d ≃ₗᵢ[ℝ] PhysicalSpace d :=
     (ℝ ∙ ((y : PhysicalSpace d)-(z : PhysicalSpace d)))ᗮ.reflection
@@ -76,7 +78,7 @@ rather than selecting independent rotations for each direction. -/
     C(Cor3NativeSphere d, ℝ) :=
   ⟨fun y => cor3NativeBodySupport A (cor3NativeRotationEquiv d Q⁻¹ y),
     ((cor3_native_support_lipschitz A hA nA).choose_spec.continuous).comp
-      ((cor3NativeRotationEquiv d Q⁻¹).continuous.comp continuous_subtype_val)⟩
+      ((cor3NativeRotationEquiv d Q⁻¹).continuous.comp continuous_subtypeVal)⟩
 
 /-- The support family is continuous in the actual compact O(d)
 parameter in the uniform topology on unit directions. -/
@@ -87,7 +89,7 @@ theorem cor3_native_orbit_support_continuous {d : ℕ}
   have hQ : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d => p.1⁻¹) :=
     continuous_fst.inv
   have hY : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d =>
-      (p.2 : PhysicalSpace d)) := continuous_subtype_val.comp continuous_snd
+      (p.2 : PhysicalSpace d)) := continuous_subtypeVal.comp continuous_snd
   have hP : Continuous (fun p : Cor3NativeOrthogonal d × Cor3NativeSphere d =>
       (p.1⁻¹, (p.2 : PhysicalSpace d))) := hQ.prodMk hY
   let T : Cor3NativeOrthogonal d × PhysicalSpace d → PhysicalSpace d :=

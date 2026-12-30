@@ -85,19 +85,21 @@ theorem ae_copyWalk_covariance
     letI := worldMeasurableSpace π.U Λ
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ (m : ℤ) (z₁ : ℤ × ℤ),
       toPlane z₁ = (n : ℝ) • ((m : ℝ) • copyDirection g c) →
-      ∃ k : ℤ, (∀ j : ℤ, (copyWalk π c x).1.1 (j + k) = (copyWalk π (c.translate z₁) x).1.1 j) ∧
-        ∀ t : ℝ, (copyWalk π c x).1.2 (t + k) = (copyWalk π (c.translate z₁) x).1.2 t + m := by
+      ∃ k : ℤ, (∀ j : ℤ, (copyWalk π c x).val.1 (j + k) = (copyWalk π (c.translate z₁) x).val.1 j) ∧
+        ∀ t : ℝ, (copyWalk π c x).val.2 (t + k) = (copyWalk π (c.translate z₁) x).val.2 t + m := by
   let := worldMeasurableSpace π.U Λ
   let := π.U.sampleMeasurable
   have hmp := MarkedGaugeMeanAux.measurePreserving_preparedInput F hPF p hp hMoment hAtom hμ π c
   have hcov : ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)), ∀ (i : ℤ) (z : ℤ × ℤ),
       toPlane z = (n : ℝ) • ((i : ℝ) • copyDirection g c) →
       ∃ k : ℤ,
-        (∀ j : ℤ, (MarkedGaugeMeanAux.copyRule π c q).1.1 (j + k) =
-          (MarkedGaugeMeanAux.copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).1.1
+        (∀ j : ℤ, (MarkedGaugeMeanAux.copyRule π c q).val.1 (j + k) =
+          (MarkedGaugeMeanAux.copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘
+              ⇑(π.U.shift z))).val.1
           j + z) ∧
-        ∀ t : ℝ, (MarkedGaugeMeanAux.copyRule π c q).1.2 (t + k) =
-          (MarkedGaugeMeanAux.copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ ⇑(π.U.shift z))).1.2
+        ∀ t : ℝ, (MarkedGaugeMeanAux.copyRule π c q).val.2 (t + k) =
+          (MarkedGaugeMeanAux.copyRule π c (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘
+              ⇑(π.U.shift z))).val.2
           t + i := by
     unfold MarkedGaugeMeanAux.copyRule
     cases hb : c.isB
@@ -117,7 +119,8 @@ theorem ae_copyWalk_covariance
     rfl
   refine ⟨k, fun j => ?_, fun t => ?_⟩
   · rw [hw1, hw2]
-    change (MarkedGaugeMeanAux.copyRule π c (MarkedGaugeMeanAux.preparedInput π c x)).1.1 (j + k) +
+    change (MarkedGaugeMeanAux.copyRule π c (MarkedGaugeMeanAux.preparedInput π c x)).val.1 (j +
+        k) +
     c.shift = _ + _
     rw [hk1 j]
     abel
@@ -170,9 +173,10 @@ theorem ae_comparison
     (hz : toPlane z₁ = (n : ℝ) • ((m : ℝ) • copyDirection g c)) :
     letI := worldMeasurableSpace π.U Λ
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∃ k : ℤ,
-      (∀ j : ℤ, (copyWalk π c x).1.1 (j + k) =
-        (copyWalk π c' (worldTransform π.U σ z x)).1.1 j + z) ∧
-      ∀ t : ℝ, (copyWalk π c x).1.2 (t + k) = (copyWalk π c' (worldTransform π.U σ z x)).1.2 t + m
+      (∀ j : ℤ, (copyWalk π c x).val.1 (j + k) =
+        (copyWalk π c' (worldTransform π.U σ z x)).val.1 j + z) ∧
+      ∀ t : ℝ, (copyWalk π c x).val.2 (t + k) = (copyWalk π c' (worldTransform π.U σ z x)).val.2 t +
+          m
       := by
   let := worldMeasurableSpace π.U Λ
   filter_upwards [ae_copyWalk_covariance F hPF p hp hMoment hAtom hμ π c] with x hx
@@ -188,7 +192,7 @@ theorem ae_comparison
   · rw [hk1 j, h3, hR2]
     unfold worldTransform
     rw [hR1]
-    change R.1.1 j + (c'.shift + z) = R.1.1 j + c'.shift + z
+    change R.val.1 j + (c'.shift + z) = R.val.1 j + c'.shift + z
     abel
   · rw [hk2 t, h3, hR2]
     unfold worldTransform
@@ -352,7 +356,7 @@ theorem measurable_cornerPotential (π : RoadPair P g n) (i j : ℤ) :
     measurable_to_countable' fun v => measurableSet_crossingVertex_eq π _ _ _ v
   have hsel := copyMeasurable_select hV
     (F := fun v x => ((v.map fun k => (potential f.h n x.1
-        ((copyWalk π (gridRoad g n 0 (false, j)) x).1.1 k.1)).toReal).getD 0)) (fun v => by
+        ((copyWalk π (gridRoad g n 0 (false, j)) x).val.1 k.1)).toReal).getD 0)) (fun v => by
       rcases v with _ | ⟨a, c⟩
       · exact measurable_const
       · simp only [Option.map_some, Option.getD_some]
@@ -361,7 +365,7 @@ theorem measurable_cornerPotential (π : RoadPair P g n) (i j : ℤ) :
   have heq : cornerPotential π i j = fun x : World π.U (Bool × ℤ) =>
       (((crossingVertex π (gridRoad g n 0 (false, j)) (gridRoad g n 0 (true, i))
         ((i : ℝ) • directionA g + (j : ℝ) • directionB g) x).map fun k => (potential f.h n x.1
-          ((copyWalk π (gridRoad g n 0 (false, j)) x).1.1 k.1)).toReal).getD 0) := by
+          ((copyWalk π (gridRoad g n 0 (false, j)) x).val.1 k.1)).toReal).getD 0) := by
     funext x
     unfold cornerPotential gridCrossingVertex
     rw [Option.map_map]
@@ -371,7 +375,7 @@ theorem measurable_cornerPotential (π : RoadPair P g n) (i j : ℤ) :
 
 /-! ### Integrability: the corner lies in a deterministic finite box -/
 
-theorem walkPoint_intCast (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.1.1 k)
+theorem walkPoint_intCast (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.val.1 k)
 := by
   simp [walkPoint]
 
@@ -394,24 +398,24 @@ theorem norm_frame_copyDirection_le (g : RoadGeometry f) (c : RoadCopy Λ) :
 
 /-- A vertex of a tracked walk with clock near the nominal parameter is near the nominal point. -/
 theorem vertex_near_nominal (c : RoadCopy Λ) (p : ParametrizedWalk) (o : Plane) (tA : ℝ)
-    (ho : o = copyNominal g n c tA) (k : ℤ) (hclk : |p.1.2 k - tA| ≤ 6 * ((g.s : ℝ) / 1000))
+    (ho : o = copyNominal g n c tA) (k : ℤ) (hclk : |p.val.2 k - tA| ≤ 6 * ((g.s : ℝ) / 1000))
     (htr : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • toPlane c.shift -
-        p.1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) :
-    ‖g.frame ((1 / (n : ℝ)) • toPlane (p.1.1 k) - o)‖ ≤ 7 * ((g.s : ℝ) / 1000) := by
+        p.val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000) :
+    ‖g.frame ((1 / (n : ℝ)) • toPlane (p.val.1 k) - o)‖ ≤ 7 * ((g.s : ℝ) / 1000) := by
   have hs0 := CommonPointExistsAux.s_pos' g
   have h1 := htr (k : ℝ)
   rw [walkPoint_intCast] at h1
-  have hvec : (1 / (n : ℝ)) • toPlane (p.1.1 k) - o =
-      ((1 / (n : ℝ)) • toPlane (p.1.1 k) - (1 / (n : ℝ)) • toPlane c.shift -
-        p.1.2 k • copyDirection g c) + (p.1.2 k - tA) • copyDirection g c := by
+  have hvec : (1 / (n : ℝ)) • toPlane (p.val.1 k) - o =
+      ((1 / (n : ℝ)) • toPlane (p.val.1 k) - (1 / (n : ℝ)) • toPlane c.shift -
+        p.val.2 k • copyDirection g c) + (p.val.2 k - tA) • copyDirection g c := by
     rw [ho]
     simp only [copyNominal]
     module
   rw [hvec, map_add, map_smul]
   refine (norm_add_le _ _).trans ?_
-  have h2 : ‖(p.1.2 k - tA) • g.frame (copyDirection g c)‖ ≤ 6 * ((g.s : ℝ) / 1000) := by
+  have h2 : ‖(p.val.2 k - tA) • g.frame (copyDirection g c)‖ ≤ 6 * ((g.s : ℝ) / 1000) := by
     rw [norm_smul, Real.norm_eq_abs]
-    calc |p.1.2 k - tA| * ‖g.frame (copyDirection g c)‖ ≤ (6 * ((g.s : ℝ) / 1000)) * 1 :=
+    calc |p.val.2 k - tA| * ‖g.frame (copyDirection g c)‖ ≤ (6 * ((g.s : ℝ) / 1000)) * 1 :=
           mul_le_mul hclk (norm_frame_copyDirection_le g c) (norm_nonneg _) (by positivity)
       _ = 6 * ((g.s : ℝ) / 1000) := mul_one _
   linarith
@@ -439,14 +443,14 @@ theorem integrable_cornerPotential {P : Measure Config} [IsProbabilityMeasure P]
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∃ kA kB : ℤ,
         crossingVertex π (gridRoad g n 0 (false, j)) (gridRoad g n 0 (true, i))
           ((i : ℝ) • directionA g + (j : ℝ) • directionB g) x = some (kA, kB) ∧
-        |(copyWalk π (gridRoad g n 0 (false, j)) x).1.2 kA -
+        |(copyWalk π (gridRoad g n 0 (false, j)) x).val.2 kA -
           copyParameterAt g n (gridRoad g n 0 (false, j))
             ((i : ℝ) • directionA g + (j : ℝ) • directionB g)| ≤ 6 * ((g.s : ℝ) / 1000))
     (htrack : letI := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ u : ℝ,
         ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 (false, j)) x) u -
           (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (false, j)).shift -
-          (copyWalk π (gridRoad g n 0 (false, j)) x).1.2 u •
+          (copyWalk π (gridRoad g n 0 (false, j)) x).val.2 u •
             copyDirection g (gridRoad g n 0 (false, j)))‖ ≤ (g.s : ℝ) / 1000)
     (ho : ∃ t : ℝ, copyNominal g n (gridRoad g n 0 (false, j)) t =
       (i : ℝ) • directionA g + (j : ℝ) • directionB g) :
@@ -463,7 +467,7 @@ theorem integrable_cornerPotential {P : Measure Config} [IsProbabilityMeasure P]
   filter_upwards [hspec, htrack] with x hx htr
   obtain ⟨kA, kB, hcv, hclk⟩ := hx
   have hP : cornerPotential π i j x =
-      (potential f.h n x.1 ((copyWalk π (gridRoad g n 0 (false, j)) x).1.1 kA)).toReal := by
+      (potential f.h n x.1 ((copyWalk π (gridRoad g n 0 (false, j)) x).val.1 kA)).toReal := by
     unfold cornerPotential gridCrossingVertex
     rw [hcv]
     rfl
@@ -471,7 +475,7 @@ theorem integrable_cornerPotential {P : Measure Config} [IsProbabilityMeasure P]
     rw [← ht₀]
     exact CrossingVertexSpecAux.parameter_nominal _ t₀
   rw [hpar] at hclk
-  have hmem : (copyWalk π (gridRoad g n 0 (false, j)) x).1.1 kA ∈ hfin.toFinset := by
+  have hmem : (copyWalk π (gridRoad g n 0 (false, j)) x).val.1 kA ∈ hfin.toFinset := by
     rw [Set.Finite.mem_toFinset]
     exact vertex_near_nominal _ _ o t₀ ht₀.symm kA hclk htr
   rw [Real.norm_eq_abs, hP, abs_of_nonneg ENNReal.toReal_nonneg]

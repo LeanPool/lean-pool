@@ -95,7 +95,7 @@ theorem sameOn_map_forced {G : SimpleGraph V} {C : ℝ≥0} {M X : Set V}
   rw [Measure.map_map (Finset.measurable_restrict J) (measurable_forced d)]
   congr 1
   funext ω j
-  have hj : (j : V) ∉ X := hXM.notMem_of_mem_right (hJ j.2)
+  have hj : (j : V) ∉ X := hXM.notMem_of_mem_right (hJ j.property)
   simp [Finset.restrict, forced, hj]
 
 open Classical in

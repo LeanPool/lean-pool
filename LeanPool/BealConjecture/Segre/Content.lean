@@ -112,7 +112,7 @@ private theorem step {A A' B B' C a b : S}
   refine (mul_le_mul_left (expand hA (n+1)) B).trans ?_
   rw [add_mul, mul_comm a, mul_assoc]
   apply add_le _ H
-  refine ihA.trans ((mul_le_mul_left (pow_le_pow_left' h' (n+1)) _).trans ?_)
+  refine ihA.trans ((mul_le_mul_left (pow_le_pow_left h' (n+1)) _).trans ?_)
   rw [mul_add]
   exact add_le le_rfl H
 end

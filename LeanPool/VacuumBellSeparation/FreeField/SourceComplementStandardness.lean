@@ -36,7 +36,7 @@ theorem sourceEmbedding_cross_im_zero (u : SourceHilbert hm U) (v : SourceHilber
   refine UniformSpace.Completion.induction_on v (isClosed_eq (by fun_prop) continuous_const) ?_
   intro v
   rw [sourceEmbedding_coe, sourceEmbedding_coe, inner_timeZeroL2_gram]
-  simp [timeZeroSymplectic_eq_zero_of_disjoint hUW u.2 v.2]
+  simp [timeZeroSymplectic_eq_zero_of_disjoint hUW u.property v.property]
 
 include hUW in
 theorem sourceRealSpace_cross_im_zero

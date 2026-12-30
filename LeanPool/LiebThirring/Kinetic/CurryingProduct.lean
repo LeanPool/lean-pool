@@ -50,8 +50,9 @@ theorem existsUnique_l2_curry (f : α × β → E) (hf : StronglyMeasurable f)
   borelize ↥(Lp E 2 ν)
   let g : α → Lp E 2 ν := fun x =>
     if hx : MemLp (fun y => f (x, y)) 2 ν then hx.toLp _ else 0
-  have hgood : MeasurableSet {x | MemLp (fun y => f (x, y)) 2 ν} :=
-    measurableSet_lt (measurable_l2_slice_eLpNorm f hf) measurable_const
+  have hgood : MeasurableSet {x | MemLp (fun y => f (x, y)) 2 ν} := by
+    simp only [memLp_iff_eLpNorm_of_ne_zero (show (2 : ℝ≥0∞) ≠ 0 by norm_num)]
+    exact measurableSet_lt (measurable_l2_slice_eLpNorm (ν := ν) f hf) measurable_const
   have hdist (h : Lp E 2 ν) : Measurable (fun x => dist (g x) h) := by
     have hF : StronglyMeasurable (fun z : α × β => f z - h z.2) :=
       hf.sub ((Lp.stronglyMeasurable h).comp_measurable measurable_snd)
@@ -86,14 +87,14 @@ theorem existsUnique_l2_curry (f : α × β → E) (hf : StronglyMeasurable f)
           (fun _ hy => congrArg (fun u : E => ‖u‖ₑ ^ 2) hy))
       _ = _ := (lintegral_prod _ (hf.eNorm.pow_const 2).aemeasurable).symm
   have hgLp : MemLp g 2 μ := by
-    apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
       hg.aestronglyMeasurable).mpr
     simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
     rw [hmass]
     simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using
       lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hLp
+        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hLp.eLpNorm_lt_top
   have hc : ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, (hgLp.toLp g) x y = f (x, y) := by
     filter_upwards [hgLp.coeFn_toLp, hax] with x hx hxLp
     rw [hx]

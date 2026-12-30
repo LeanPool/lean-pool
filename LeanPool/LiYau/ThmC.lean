@@ -234,7 +234,7 @@ theorem i_to_qBE {A δ θ R0 : ℝ} (hA : 0 < A) (hδ : 0 < δ) (hθ : 0 < θ) (
   filter_upwards [G.quasiBE hA hΛ hδ hθ hθ4 hθA hLY ht hfm hfF hMf] with x hx
   refine hx.trans (mul_le_mul' ?_ le_rfl)
   calc KB0 A δ θ ^ (⌈A / R0 ^ 2 * t⌉₊ + 1) ≤ max 1 (KB0 A δ θ) ^ (⌈A / R0 ^ 2 * t⌉₊ + 1) :=
-        pow_le_pow_left' (le_max_right _ _) _
+        pow_le_pow_left (le_max_right _ _) _
     _ ≤ max 1 (KB0 A δ θ) ^ (⌈A⌉₊ + 1) :=
         pow_le_pow_right₀ (le_max_left _ _) (by have := Nat.ceil_mono hΛt; omega)
 

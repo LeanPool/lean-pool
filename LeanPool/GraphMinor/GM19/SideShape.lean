@@ -62,7 +62,7 @@ theorem le_numCuffs_fragment {Y : Type} [TopologicalSpace Y]
   have hfc : (cuffs S).Finite := (cuff_statement S hS).2.1
   have hfc' : (cuffs (connectedComponent y)).Finite := (cuff_statement _ hfrag.isSurface).2.1
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
-  let ψ' : connectedComponent y → S := fun x ↦ ψ x.1
+  let ψ' : connectedComponent y → S := fun x ↦ ψ x.val
   have hbdc : ∀ x : connectedComponent y, ψ' x ∈ bd S ∪ K.U → x ∈ bd (connectedComponent y)
     := fun x hx ↦ by
     by_contra hn

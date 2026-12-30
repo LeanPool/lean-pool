@@ -130,8 +130,8 @@ theorem isCompact_iUnion_enumeratedClosedCubeFamily (n : ℤ)
       · exact ⟨⟨i, by assumption⟩, hi⟩
       · exact False.elim hi
     · rintro ⟨j, hj⟩
-      refine ⟨j.1, ?_⟩
-      rw [enumeratedClosedCubeFamily, dite_eq_left j.2]
+      refine ⟨j.val, ?_⟩
+      rw [enumeratedClosedCubeFamily, dite_eq_left j.isLt]
       exact hj
   rw [heq]
   exact isCompact_iUnion fun _ => isCompact_closedBall _ _

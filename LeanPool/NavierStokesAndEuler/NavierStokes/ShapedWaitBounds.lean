@@ -7,6 +7,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.NavierStokesAndEuler.NavierStokes.OutgoingEntranceCone
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # Actual shaped-hold errors with constants uniform in the small slope
@@ -294,7 +295,7 @@ theorem decay_le_power (c : Parameters) (n : ℕ) (ht : waitForPower c n ≤ c.w
   have hmul := (div_le_iff₀ (hold_rate_pos c)).mp ht
   calc
     _ ≤ Real.exp ((n : ℝ) * Real.log c.lam) := Real.exp_le_exp.mpr (by linarith only [hmul])
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log c.lam_pos]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log c.lam_pos]
 
 theorem canonical_Qs_pulseStart_power_error {v : TailData} {K : ℝ}
     (w : UniformAngularReset.ResetWitness v K) {Amp : ℝ → ℝ} (ha : ContDiff ℝ ∞ Amp)
@@ -470,7 +471,7 @@ theorem angular_hold (c : Parameters) (η : ℝ) {t : ℝ} (ht : 0 ≤ t) :
 theorem weighted_angular_square_hold (c : Parameters) (η : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     Real.exp t * angular c.P c.dropLength c.lam (c.holdStart + t, η) ^ 2 =
       angular c.P c.dropLength c.lam (c.holdStart, η) ^ 2 * Real.exp (-2 * c.lam * t) := by
-  rw [angular_hold c η ht, mul_pow, ← Real.exp_nat_mul]
+  rw [angular_hold c η ht, mul_pow, ← Real.exp_natCast_mul]
   have he : -2 * c.lam * t = t + 2 * (-(1 / 2 + c.lam) * t) := by ring
   rw [he, Real.exp_add]
   norm_num
@@ -1407,7 +1408,7 @@ theorem polynomial_decay_le_power (c : Parameters) (hlam : c.lam ≤ 1 / 120)
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr harg) (by norm_num)
     _ = _ := by
       change 120 * Real.exp (((29 : ℕ) : ℝ) * Real.log c.lam) = 120 * c.lam ^ 29
-      rw [Real.exp_nat_mul, Real.exp_log c.lam_pos]
+      rw [Real.exp_natCast_mul, Real.exp_log c.lam_pos]
 
 theorem canonical_Ns_pulseStart_power_bounds {v : TailData} {K : ℝ}
     (w : UniformAngularReset.ResetWitness v K) {Amp : ℝ → ℝ} (ha : ContDiff ℝ ∞ Amp)

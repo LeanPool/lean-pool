@@ -113,7 +113,7 @@ scoped instance isInvariant_gal_ringOfIntegers :
       exact congrArg Subtype.val (hb g)
     obtain ⟨e, he⟩ := IntermediateField.mem_bot.mp hbE
     have hint : IsIntegral ℤ e := by
-      have hb' : IsIntegral ℤ (b : ℚ̄) := b.2
+      have hb' : IsIntegral ℤ (b : ℚ̄) := b.property
       rw [← he] at hb'
       exact (isIntegral_algHom_iff (algebraMap E ℚ̄).toIntAlgHom (algebraMap E ℚ̄).injective).mp hb'
     refine ⟨⟨e, hint⟩, Subtype.ext ?_⟩
@@ -218,7 +218,7 @@ theorem solution
     refine ⟨frobenius_inj _ _, fun y => ?_⟩
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
     obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (b : ℚ̄) hℓ.pos
-    have hcint : IsIntegral ℤ c := IsIntegral.of_pow hℓ.pos (by rw [hc]; exact b.2)
+    have hcint : IsIntegral ℤ c := IsIntegral.of_pow hℓ.pos (by rw [hc]; exact b.property)
     refine ⟨Ideal.Quotient.mk Qt ⟨c, hcint⟩, ?_⟩
     change (Ideal.Quotient.mk Qt ⟨c, hcint⟩) ^ ℓ = _
     exact (map_pow (Ideal.Quotient.mk Qt) (⟨c, hcint⟩ : 𝓞 ℚ̄) ℓ).symm.trans
@@ -280,7 +280,7 @@ theorem solution
     rw [← hψ, ← this]
     rfl
   have hδQt : ∀ y : 𝓞 ℚ̄, (δ : ℚ̄ ≃ₐ[E] ℚ̄) • y ∈ Qt ↔ y ∈ Qt := fun y => by
-    have h2 : (δ : ℚ̄ ≃ₐ[E] ℚ̄) • Qt = Qt := δ.2
+    have h2 : (δ : ℚ̄ ≃ₐ[E] ℚ̄) • Qt = Qt := δ.property
     have h3 := (Ideal.smul_mem_pointwise_smul_iff (a := (δ : ℚ̄ ≃ₐ[E] ℚ̄)) (S := Qt) (x := y))
     rwa [h2] at h3
   refine ⟨Qt, hQt, ((δ : ℚ̄ ≃ₐ[E] ℚ̄).restrictScalars ℚ) * τ₁, hQtQ, ?_, ?_, ?_⟩

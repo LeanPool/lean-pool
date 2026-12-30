@@ -88,7 +88,7 @@ lemma row_col (x y : C.grid) : S.row (S.col x y) = S.row x * S.row y := by
 def χ (x : C.grid) : ℂ := Bin.ψ ((S.u⁻¹).val * x.val 0 1)
 
 @[fun_prop] lemma continuous_χ : Continuous S.χ := by
-  exact Bin.continuous_ψ.comp (continuous_const.mul (continuous_subtype_val.matrix_elem _ _))
+  exact Bin.continuous_ψ.comp (continuous_const.mul (continuous_subtypeVal.matrix_elem _ _))
 
 lemma norm_χ (x : C.grid) : ‖S.χ x‖ = 1 := Bin.norm_ψ _
 

@@ -101,7 +101,7 @@ theorem DT4_comp {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hs : 1 ≤ s := Fact.out
   have hmem : MemSobolev Ω s hs (⇑u.value) (fun x i => u.grad x i) :=
     ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp'
-      (Lp.memLp u.grad), u.2⟩
+      (Lp.memLp u.grad), u.property⟩
   have hv : MemLp (fun x => G (u.value x)) (ENNReal.ofReal s)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     DT4_memLp_comp (Lp.memLp u.value) hG
@@ -371,7 +371,7 @@ theorem DT4_stek_close {K : ℝ≥0} {F : ℝ → ℝ} (hF : LipschitzWith K F) 
     have h' : |t - x| ≤ ε := by
       rw [abs_of_nonneg (by linarith [ht.1])]
       linarith [ht.2]
-    exact h.trans (mul_le_mul_of_nonneg_left h' K.2)
+    exact h.trans (mul_le_mul_of_nonneg_left h' K.val_nonneg)
   rw [Real.norm_eq_abs, add_sub_cancel_left, abs_of_pos hε] at hb
   rw [e, abs_mul, abs_inv, abs_of_pos hε, inv_mul_le_iff₀ hε]
   linarith

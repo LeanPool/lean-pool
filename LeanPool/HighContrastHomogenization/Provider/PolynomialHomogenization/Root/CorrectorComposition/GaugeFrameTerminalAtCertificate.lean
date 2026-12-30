@@ -145,7 +145,7 @@ theorem exists_gaugeFrameCorrectorDecayConstant_atCertificate
                 ENNReal.ofReal r⁻¹ *
                   negOneNorm (ellipsoid abar r)
                     (fun y ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-                      (matVecMul ((a.1 y : Mat d) - skewPart abar)
+                      (matVecMul ((a.val y : Mat d) - skewPart abar)
                           (e + gradPhi e a y) -
                         matVecMul (symmPart abar) e)) ≤
               ENNReal.ofReal

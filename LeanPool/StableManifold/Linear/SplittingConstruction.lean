@@ -53,8 +53,8 @@ theorem nonempty_hyperbolicSplitting [FiniteDimensional ℝ E] {A : E →L[ℝ] 
     A.restrict fun _ hx ↦ map_mem_unstableSubspace hx
   have hT : Function.Bijective T := by
     refine ⟨fun x y hxy ↦ ?_, fun x ↦ ?_⟩
-    · exact Subtype.ext (injOn_unstableSubspace A x.2 y.2 (congrArg Subtype.val hxy))
-    · obtain ⟨y, hy, heq⟩ := exists_mem_unstableSubspace_apply_eq x.2
+    · exact Subtype.ext (injOn_unstableSubspace A x.property y.property (congrArg Subtype.val hxy))
+    · obtain ⟨y, hy, heq⟩ := exists_mem_unstableSubspace_apply_eq x.property
       exact ⟨⟨y, hy⟩, Subtype.ext heq⟩
   let e : A.unstableSubspace ≃L[ℝ] A.unstableSubspace :=
     (LinearEquiv.ofBijective (T : A.unstableSubspace →ₗ[ℝ] A.unstableSubspace) hT)
@@ -106,7 +106,7 @@ theorem nonempty_hyperbolicSplitting [FiniteDimensional ℝ E] {A : E →L[ℝ] 
     exact hwt.congr fun n ↦ (hBpow n).symm
   have hBt (v : E) : Tendsto (fun n : ℕ ↦ (B ^ n) v) atTop (𝓝 0) := by
     rw [← tendsto_add_atTop_iff_nat 1]
-    have hBv : B v ∈ A.unstableSubspace := (e.symm (Q v)).2
+    have hBv : B v ∈ A.unstableSubspace := (e.symm (Q v)).property
     simp_rw [pow_succ, mul_apply_eq_comp]
     exact hBu hBv
   obtain ⟨C₂, r₂, hC₂, hr₂, hr₂', hCr₂⟩ := exists_norm_pow_le_mul_pow_of_tendsto B hBt

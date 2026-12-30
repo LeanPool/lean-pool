@@ -89,7 +89,7 @@ theorem loopAmp_zero_eq (P Q : Params) {C : Contraction 0 nA κ} (hS : IsSimple 
   rw [contractionAmplitude₂_congr_params P Q _ C _ hκ he h₁ h₂ hδm h₃ hγ hΛ hε]
   refine contractionAmplitude₂_congr _ _ P C _ _ (fun l => ?_) pIn kIn k αOut βIn μ
   rw [loopFlavoring_apply, loopFlavoring_apply]
-  simp [not_onOpen_zero C l.1, biFlavors]
+  simp [not_onOpen_zero C l.val, biFlavors]
 
 /-- **With no external fermion and no loop**, the loop amplitude reads no mass at all. -/
 theorem loopAmp_zero_eq_of_not_hasLoop (P Q : Params) {C : Contraction 0 nA κ}
@@ -102,7 +102,7 @@ theorem loopAmp_zero_eq_of_not_hasLoop (P Q : Params) {C : Contraction 0 nA κ}
   unfold loopAmp
   rw [contractionAmplitude₂_congr_params P Q _ C _ hκ he h₁ h₂ hδm h₃ hγ hΛ hε]
   refine contractionAmplitude₂_congr _ _ P C _ _ (fun l => ?_) pIn kIn k αOut βIn μ
-  exact absurd ⟨l.1, not_onOpen_zero C l.1⟩ hL
+  exact absurd ⟨l.val, not_onOpen_zero C l.val⟩ hL
 
 end Amplitude
 

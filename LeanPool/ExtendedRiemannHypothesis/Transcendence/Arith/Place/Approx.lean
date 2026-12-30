@@ -739,9 +739,9 @@ lemma map_comp (i : K →+* L) (j : L →+* M) (h : w.comap i = v) (h' : u.comap
 open scoped Classical in
 /-- The completion equivalence induced by the field isomorphism at compatible places. -/
 def mapEquiv (e : K ≃+* L) (h : w.comap e.toRingHom = v) :
-    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion where
-  __ := Place.mapEquiv e ((comap_eq_iff _).mp h)
-  commutes' := (map e.toRingHom h).commutes
+    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion :=
+  AlgEquiv.ofCommutes (Place.mapEquiv e ((comap_eq_iff _).mp h))
+    (map e.toRingHom h).commutes
 
 open scoped Classical in
 lemma mapEquiv_apply (e : K ≃+* L) (h : w.comap e.toRingHom = v) (x) :

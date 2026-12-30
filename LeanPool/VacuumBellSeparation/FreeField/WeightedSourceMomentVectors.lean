@@ -44,17 +44,17 @@ theorem exists_sourceReserve_riesz_of_test_bound
 
 @[simp]
 theorem complexSourceFieldMoment_ofReal (α : Fin 3 → ℕ) (x : SourceTestSpace hm U) :
-    complexSourceFieldMoment hm U α (ofReal x) = (spatialRealTestMoment x.1.1 α : ℂ) := by
+    complexSourceFieldMoment hm U α (ofReal x) = (spatialRealTestMoment x.val.1 α : ℂ) := by
   rw [complexSourceFieldMoment, complexifyFunctional_ofReal]
-  change spatialTestMoment x.1.1 α = _
-  exact spatialTestMoment_eq_ofReal x.1.1 α
+  change spatialTestMoment x.val.1 α = _
+  exact spatialTestMoment_eq_ofReal x.val.1 α
 
 @[simp]
 theorem complexSourceMomentumMoment_ofReal (α : Fin 3 → ℕ) (x : SourceTestSpace hm U) :
-    complexSourceMomentumMoment hm U α (ofReal x) = (spatialRealTestMoment x.1.2 α : ℂ) := by
+    complexSourceMomentumMoment hm U α (ofReal x) = (spatialRealTestMoment x.val.2 α : ℂ) := by
   rw [complexSourceMomentumMoment, complexifyFunctional_ofReal]
-  change spatialTestMoment x.1.2 α = _
-  exact spatialTestMoment_eq_ofReal x.1.2 α
+  change spatialTestMoment x.val.2 α = _
+  exact spatialTestMoment_eq_ofReal x.val.2 α
 
 theorem exists_weightedSource_moment_vectors {b : ℝ} (hb : 1 / 2 ≤ b) (hb1 : b < 1) :
     ∃ C : ℝ, 0 < C ∧
@@ -68,10 +68,10 @@ theorem exists_weightedSource_moment_vectors {b : ℝ} (hb : 1 / 2 ≤ b) (hb1 :
               (sourceMomentBase b * T) ^ (∑ j, α j) ∧
             (∀ x : SourceTestSpace hm U,
               inner ℂ (ofReal (x : SourceHilbert hm U)) ((sourceReserve hm U ^ b) u) =
-                (spatialRealTestMoment x.1.1 α : ℂ)) ∧
+                (spatialRealTestMoment x.val.1 α : ℂ)) ∧
             (∀ x : SourceTestSpace hm U,
               inner ℂ (ofReal (x : SourceHilbert hm U)) ((sourceReserve hm U ^ b) v) =
-                (spatialRealTestMoment x.1.2 α : ℂ)) := by
+                (spatialRealTestMoment x.val.2 α : ℂ)) := by
   obtain ⟨C, hC, hbound⟩ := weightedSource_moment_bounds hb hb1
   refine ⟨C, hC, ?_⟩
   intro m hm T hT U hU α

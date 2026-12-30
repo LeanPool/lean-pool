@@ -24,7 +24,7 @@ namespace PathLaws.Queues
 noncomputable def simplexWeight (β : PositiveTemperature) {n : ℕ}
     (Y : Fin (n + 1) → PinnedPath) (x : Fin n → ℝ) : ℝ :=
   Finset.prod Finset.univ
-    (fun i : Fin n => Real.exp (β.1 * (Y i.succ (x i) - Y i.castSucc (x i))))
+    (fun i : Fin n => Real.exp (β.val * (Y i.succ (x i) - Y i.castSucc (x i))))
 
 end PathLaws.Queues
 

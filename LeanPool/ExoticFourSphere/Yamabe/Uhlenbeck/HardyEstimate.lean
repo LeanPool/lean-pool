@@ -104,7 +104,7 @@ private lemma global (sob : SobolevEstimate S)
     (hk : LpBound (μ r) 2 k (threshold S)) :
     LpBound (μ r) 1 (energy φ w u v) (2 * cost E U F) ∧
     LpBound (μ r) 2 (density φ w u) (S * (2 * cost E U F)) := by
-  have he := step h hw hc hu hf hk (LpBound.self (density_mem h hw hc))
+  have he := step h hw hc hu hf hk (LpBound.self (MemLpSeminorm.ofMemLp (density_mem h hw hc)))
   have hd := sob.bound (isOpen_region ..) (h.density_reg hw hc)
     (fun _ => h.density_nn hw) (density_cpt hc) (fun _ => h.density_grad hw hc) he
   have bound := absorb sob.nonneg he.nonneg hd.lpNorm_le rfl

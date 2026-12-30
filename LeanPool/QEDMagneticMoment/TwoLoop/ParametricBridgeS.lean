@@ -115,17 +115,17 @@ theorem lineIdx_Sp : lineIdx (.inl (lineSp 0) : Line cSp) = 0 ∧
 /-! ### `S₊`: external momenta and the class routing -/
 
 theorem extPsi_iff_Sp (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cSp.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cSp.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff_Sp (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cSp.1.2 (.inl 0) = .inr a) ↔ v = 1 := by
+    (∃ a : PS, a.1 = v ∧ cSp.val.2 (.inl 0) = .inr a) ↔ v = 1 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff_Sp (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cSp.1.1 (.inl 0) = .inr t) ↔ v = 4 := by
+    (∃ t : FV, t.val = v ∧ cSp.val.1 (.inl 0) = .inr t) ↔ v = 4 := by
   revert v
   decide +kernel
 
@@ -269,10 +269,10 @@ theorem intNoSubdivergence_frozenLoopMatrixSp_PV :
 
 /-! ### `S₊`: flavorings and the amplitude -/
 
-theorem cSp_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cSp.1.1 ^ (i : ℕ)) x = .inl 0 := by
+theorem cSp_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cSp.val.1 ^ (i : ℕ)) x = .inl 0 := by
   decide +kernel
 
-theorem sameCycle_cSp (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cSp.1.1 x (.inl 0) := by
+theorem sameCycle_cSp (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cSp.val.1 x (.inl 0) := by
   obtain ⟨i, hi⟩ := cSp_orbit x
   exact ⟨(i : ℕ), by rw [zpow_natCast]; exact hi⟩
 
@@ -425,17 +425,17 @@ theorem lineIdx_Sm : lineIdx (.inl (lineSm 0) : Line cSm) = 0 ∧
 /-! ### `S₋`: external momenta and the class routing -/
 
 theorem extPsi_iff_Sm (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cSm.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cSm.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff_Sm (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cSm.1.2 (.inl 0) = .inr a) ↔ v = 3 := by
+    (∃ a : PS, a.1 = v ∧ cSm.val.2 (.inl 0) = .inr a) ↔ v = 3 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff_Sm (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cSm.1.1 (.inl 0) = .inr t) ↔ v = 4 := by
+    (∃ t : FV, t.val = v ∧ cSm.val.1 (.inl 0) = .inr t) ↔ v = 4 := by
   revert v
   decide +kernel
 
@@ -579,10 +579,10 @@ theorem intNoSubdivergence_frozenLoopMatrixSm_PV :
 
 /-! ### `S₋`: flavorings and the amplitude -/
 
-theorem cSm_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cSm.1.1 ^ (i : ℕ)) x = .inl 0 := by
+theorem cSm_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cSm.val.1 ^ (i : ℕ)) x = .inl 0 := by
   decide +kernel
 
-theorem sameCycle_cSm (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cSm.1.1 x (.inl 0) := by
+theorem sameCycle_cSm (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cSm.val.1 x (.inl 0) := by
   obtain ⟨i, hi⟩ := cSm_orbit x
   exact ⟨(i : ℕ), by rw [zpow_natCast]; exact hi⟩
 

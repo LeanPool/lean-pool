@@ -1211,7 +1211,7 @@ lemma long_iff {m : ℕ} {a : ℕ → ℝ} (ℓ ℓ' : Lf p) (h : ℓ.1 = ℓ'.1
 
 variable {p w hw} in
 /-- An element of the monodromy group as a permutation. -/
-def toP (g : (base p w hw).Mon) : Equiv.Perm Sh := g.1
+def toP (g : (base p w hw).Mon) : Equiv.Perm Sh := g.val
 
 /-- Walks upstairs. -/
 abbrev uv (ℓ : Up' p) : ℕ → Option (ZMod p) := vis id (fun i => some (i + 1)) (fun _ => ℓ.1.1)
@@ -1228,7 +1228,7 @@ lemma translation_eq {S : Set ℕ} {g : Equiv.Perm Sh} (hg : g ∈ Subgroup.clos
     rw [Equiv.Perm.inv_eq_iff_eq, h1, ← sub_eq_iff_eq_add.2 (h1 (g⁻¹ 0))]
     simp
 
-lemma mon_eq (g : (base p w hw).Mon) (x : Sh) : toP g x = x + toP g 0 := translation_eq g.2 x
+lemma mon_eq (g : (base p w hw).Mon) (x : Sh) : toP g x = x + toP g 0 := translation_eq g.property x
 
 lemma mon_trans (x y : Sh) : ∃ g : (base p w hw).Mon, (toP g) x = y := by
   obtain ⟨h, hh, hy⟩ := closure_smul_mem (S := {k | k < 8 * p})

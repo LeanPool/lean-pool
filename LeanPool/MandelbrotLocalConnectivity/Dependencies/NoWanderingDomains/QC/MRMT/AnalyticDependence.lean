@@ -129,7 +129,8 @@ private lemma beltrami_neumann_iterate_estimates (b : BeltramiCoeff) {R : ℝ}
   have hessSup_eq : eLpNormEssSup b.μ volume = ENNReal.ofReal b.normInf := by
     rw [BeltramiCoeff.normInf, ENNReal.ofReal_toReal hμfin]
   have hμLinf : MemLp b.μ ⊤ volume := by
-    rw [MemLp, eLpNorm_exponent_top b.measurable.aestronglyMeasurable]
+    rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+      eLpNorm_exponent_top b.measurable.aestronglyMeasurable]
     exact lt_of_le_of_ne le_top hμfin
   have hμLp : MemLp b.μ p volume :=
     memLp_of_eLpNormEssSup_ne_top_of_support hp2 b.measurable hμfin hsupp

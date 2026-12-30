@@ -56,7 +56,7 @@ lemma q_mem (N : ℕ) [NeZero N] (z : ℍ) : q N z ∈ punctured 1 :=
 
 lemma q_mul_pow (N d : ℕ) [NeZero d] (z : ℍ) : q (N * d) z ^ d = q N z := by
   unfold q Periodic.qParam
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   rw [div_mul_eq_div_div, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne d))]

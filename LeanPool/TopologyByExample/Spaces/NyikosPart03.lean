@@ -262,7 +262,7 @@ theorem height_countableClopenEnvelopes (k : ℕ) :
     let f : {x : (stageFamily E G a).Space | x.val.2.2 < k} → HeightSpace E G k :=
       fun x ↦ ⟨stageInclusion E G a x.val, x.property⟩
     have hf : Continuous f := ((isOpenEmbedding_stageInclusion E G a).continuous.comp
-      continuous_subtype_val).subtype_mk _
+      continuous_subtypeVal).subtype_mk _
     have hp : f ⁻¹' F = (fun x : {x : (stageFamily E G a).Space | x.val.2.2 < k} ↦
         x.val.val) ⁻¹' A := by
       ext x
@@ -279,18 +279,18 @@ theorem height_countableClopenEnvelopes (k : ℕ) :
     exact fun x hx ↦ hAr ⟨x, hx, rfl⟩
   rcases (stageFamily_selected E G a).relative_cover ha k hheight hclosed with h | h
   · apply hz ((stageFamily E G a).record zIndex) (Record.countable _)
-      ((isClopen_z E G a).preimage continuous_subtype_val)
+      ((isClopen_z E G a).preimage continuous_subtypeVal)
     exact he ▸ h
   · apply hz ((stageFamily E G a).record (wIndex k)) (Record.countable _)
     · have hv := global_record_valid E G a (wIndex k)
-      refine ⟨?_, hv.isOpen.preimage continuous_subtype_val⟩
+      refine ⟨?_, hv.isOpen.preimage continuous_subtypeVal⟩
       rw [← isOpen_compl_iff]
       have ho : IsOpen {x : BlockSpace E G | x.2.2 < k ∧
           x ∉ ((stageFamily E G a).record (wIndex k)).carrier} := by
         have hc := hv.closed
         rw [(stageFamily_good E G a).w_cut k] at hc
         exact hc
-      convert ho.preimage (continuous_subtype_val (p := fun x : BlockSpace E G ↦ x.2.2 < k))
+      convert ho.preimage (continuous_subtypeVal (p := fun x : BlockSpace E G ↦ x.2.2 < k))
         using 1
       ext x
       exact ⟨fun hx ↦ ⟨x.property, hx⟩, fun hx ↦ hx.2⟩
@@ -308,7 +308,7 @@ theorem height_countable_or_countable_of_disjoint_closed (k : ℕ)
       hS (countable_of_injective_of_countable_image Subtype.val_injective.injOn h)
     obtain ⟨j, hj⟩ := exists_uncountable_row E G (Subtype.val '' S) hi
     have hne : {x : BlockSpace E G | x ∈ Subtype.val '' S ∧ x.2.2 = j}.Nonempty :=
-      Set.nonempty_iff_ne_empty.2 (fun he ↦ hj (he ▸ countable_empty))
+      Set.ne_empty_iff_nonempty.1 (fun he ↦ hj (he ▸ countable_empty))
     obtain ⟨x, ⟨y, hy, rfl⟩, hxy⟩ := hne
     obtain ⟨a, _, ha⟩ := uncountable_row_closure E G
       {x | x ∈ Subtype.val '' S ∧ x.2.2 = j} j (fun _ hx ↦ hx.2) hj
@@ -535,14 +535,14 @@ theorem normalSpace_open_of_first_countable_row {U : Set (BlockSpace E G)}
   have hbelow (x : U) (hx : x ∉ V) : x.val.2.2 < k :=
     lt_of_not_ge (fun hn ↦ hx (ha x.val x.property hn))
   have hV : IsClopen V := by
-    refine ⟨?_, hCo.preimage continuous_subtype_val⟩
+    refine ⟨?_, hCo.preimage continuous_subtypeVal⟩
     rw [← isOpen_compl_iff]
     have he : Vᶜ = (Subtype.val : U → BlockSpace E G) ⁻¹'
         {x | x.2.2 < k ∧ x ∉ C} := by
       ext x
       exact ⟨fun hx ↦ ⟨hbelow x hx, hx⟩, fun hx ↦ hx.2⟩
     rw [he]
-    exact (isOpen_height_sdiff_g E G a k).preimage continuous_subtype_val
+    exact (isOpen_height_sdiff_g E G a k).preimage continuous_subtypeVal
   let : LocallyCompactSpace U := hU.isOpenEmbedding_subtypeVal.locallyCompactSpace
   let : Countable V := (hCc.preimage Subtype.val_injective).to_subtype
   let : LocallyCompactSpace V := hV.isOpen.isOpenEmbedding_subtypeVal.locallyCompactSpace
@@ -551,7 +551,7 @@ theorem normalSpace_open_of_first_countable_row {U : Set (BlockSpace E G)}
   let R : Set (HeightSpace E G k) := {x | x.val ∈ U ∧ x.val ∉ C}
   have hRo : IsOpen R := by
     have ho := (hU.inter (isOpen_height_sdiff_g E G a k)).preimage
-      (continuous_subtype_val (p := fun x : BlockSpace E G ↦ x.2.2 < k))
+      (continuous_subtypeVal (p := fun x : BlockSpace E G ↦ x.2.2 < k))
     have he : R = (Subtype.val : HeightSpace E G k → BlockSpace E G) ⁻¹'
         (U ∩ {x | x.2.2 < k ∧ x ∉ C}) := by
       ext x
@@ -579,14 +579,14 @@ theorem normalSpace_open_of_first_countable_row {U : Set (BlockSpace E G)}
         apply Continuous.subtype_mk
         change Continuous (fun x : (Vᶜ : Set U) ↦
           (⟨x.val.val, hbelow x.val x.property⟩ : HeightSpace E G k))
-        exact (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+        exact (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := by
         apply Continuous.subtype_mk
         change Continuous (fun x : R ↦ (⟨x.val.val, x.property.1⟩ : U))
         have hc₁ : Continuous (Subtype.val : R → HeightSpace E G k) :=
-          continuous_subtype_val
+          continuous_subtypeVal
         have hc₂ : Continuous (Subtype.val : HeightSpace E G k → BlockSpace E G) :=
-          continuous_subtype_val
+          continuous_subtypeVal
         exact (hc₂.comp hc₁).subtype_mk _ }
   let : NormalSpace (Vᶜ : Set U) := e.symm.normalSpace
   exact normalSpace_of_isClopen hV

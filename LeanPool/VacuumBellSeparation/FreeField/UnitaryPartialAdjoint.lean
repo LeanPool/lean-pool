@@ -39,7 +39,7 @@ theorem unitaryPartialTransport_dense_domain (V : E ≃ₗᵢ[ℂ] F) (T : E →
       rw [V.symm_apply_apply]
       exact x.property
   rw [he]
-  exact V.surjective.denseRange.comp hT.denseRange_val V.continuous
+  exact V.surjective.denseRange.comp hT.denseRange_subtypeVal V.continuous
 
 theorem unitaryPartialTransport_isSelfAdjoint (V : E ≃ₗᵢ[ℂ] F) (T : E →ₗ.[ℂ] E)
     (hT : IsSelfAdjoint T) : IsSelfAdjoint (unitaryPartialTransport V T) := by

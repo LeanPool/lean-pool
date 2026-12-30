@@ -41,21 +41,21 @@ rfl
 
 private noncomputable def grad_phiMap :
     (B →ₗ[ℂ] B) →+ (B →ₗ[ℂ] B ⊗[ℂ] B) where
-  toFun A := ((PhiMap (LinearMap.real A)).1 ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
-    - (PhiMap A).1 ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap
+  toFun A := ((PhiMap (LinearMap.real A)).val ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
+    - (PhiMap A).val ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap
   map_add' _ _ := by simp only [LinearMap.real_add, map_add,
     LinearMap.IsBimoduleMaps.coe_add, add_sub_add_comm, LinearMap.add_comp]
   map_zero' := by simp only [map_zero, LinearMap.real_zero, LinearMap.IsBimoduleMaps.coe_zero,
     sub_self, LinearMap.zero_comp]
 private lemma grad_phiMap_apply (A : B →ₗ[ℂ] B) :
-  grad_phiMap A = ((PhiMap (LinearMap.real A)).1 ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
-    - (PhiMap A).1 ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap :=
+  grad_phiMap A = ((PhiMap (LinearMap.real A)).val ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
+    - (PhiMap A).val ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap :=
 rfl
 
 theorem QuantumGraph.Grad_eq (gns : k B = 0) (A : B →ₗ[ℂ] B) :
   QuantumGraph.Grad A
-    = ((PhiMap (LinearMap.real A)).1 ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
-      - (PhiMap A).1 ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap := by
+    = ((PhiMap (LinearMap.real A)).val ∘ₗ (rT _ (η _)) ∘ₗ (τ _).symm.toLinearMap)
+      - (PhiMap A).val ∘ₗ (lT _ (η _)) ∘ₗ (τ' _).symm.toLinearMap := by
   rw [← grad_phiMap_apply]
   revert A
   rw [← AddMonoidHom.ext_iff]
@@ -74,7 +74,7 @@ theorem QuantumGraph.Grad_eq (gns : k B = 0) (A : B →ₗ[ℂ] B) :
     LinearMap.adjoint_adjoint, map_sub]
   simp_rw [LinearMap.mul'_apply]
   simp only [LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply,
     TensorProduct.rid_symm_apply,
     LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one,
     one_smul, LinearMap.sub_apply,
@@ -87,21 +87,21 @@ theorem QuantumGraph.Grad_eq (gns : k B = 0) (A : B →ₗ[ℂ] B) :
     mul_smul_comm, mul_comm]
 
 theorem QuantumGraph.Grad_apply' (gns : k B = 0) (A : B →ₗ[ℂ] B) (x : B) :
-  QuantumGraph.Grad A x = (PhiMap (LinearMap.real A)).1 (1 ⊗ₜ x) - (PhiMap A).1 (x ⊗ₜ 1) := by
+  QuantumGraph.Grad A x = (PhiMap (LinearMap.real A)).val (1 ⊗ₜ x) - (PhiMap A).val (x ⊗ₜ 1) := by
   simp_rw [Grad_eq gns, LinearMap.sub_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, TensorProduct.rid_symm_apply,
     LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
     Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, one_smul]
 
 theorem QuantumGraph.Real.range_grad_le_range_phiMap
   (gns : k B = 0) {A : B →ₗ[ℂ] B} (hA : QuantumGraph.Real _ A) :
-    LinearMap.range (QuantumGraph.Grad A) ≤ LinearMap.range (PhiMap A).1 := by
-  have : IsIdempotentElem (PhiMap A).1 := by
-    rw [IsIdempotentElem, PhiMap_apply, ← schurMul_Upsilon_toBimodule, hA.1]
+    LinearMap.range (QuantumGraph.Grad A) ≤ LinearMap.range (PhiMap A).val := by
+  have : IsIdempotentElem (PhiMap A).val := by
+    rw [IsIdempotentElem, PhiMap_apply, ← schurMul_Upsilon_toBimodule, hA.isIdempotentElem]
   apply (IsIdempotentElem.comp_idempotent_iff this (p := QuantumGraph.Grad A)).mp
   rw [QuantumGraph.Grad_eq gns, LinearMap.comp_sub]
-  simp_rw [← LinearMap.comp_assoc, LinearMap.real_of_isReal hA.2,
+  simp_rw [← LinearMap.comp_assoc, LinearMap.real_of_isReal hA.isReal,
     ← Module.End.mul_eq_comp, this.eq]
 
 theorem Upsilon_symm_grad_apply_apply (gns : k B = 0) (A : B →ₗ[ℂ] B) (x : B) :
@@ -115,7 +115,7 @@ theorem Upsilon_symm_grad_apply_apply (gns : k B = 0) (A : B →ₗ[ℂ] B) (x :
   intro a b
   rw [QuantumGraph.Grad_eq gns, PhiMap.apply_real gns, PhiMap_rankOne,
     TensorProduct.map_adjoint, LinearMap.adjoint_adjoint]
-  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_symm_apply, TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul,
     LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, one_smul,
     TensorProduct.map_tmul, map_sub, Upsilon_symm_tmul,

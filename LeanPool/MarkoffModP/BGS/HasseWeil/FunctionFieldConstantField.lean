@@ -107,7 +107,7 @@ abbrev FunctionFieldConstantField := algebraicClosure K N
 def functionFieldConstantToFiniteIntegralClosure :
     FunctionFieldConstantField K N →ₐ[K]
       RatFuncFiniteIntegralClosure K N where
-  toFun c := ⟨c.1, c.2.tower_top⟩
+  toFun c := ⟨c.val, c.property.tower_top⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl

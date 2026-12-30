@@ -31,7 +31,7 @@ namespace FPPLattice
 open CurvatureVariance Set
 
 private theorem scSwap_secondDiff_neg_left (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t u : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t u : ℝ) :
     secondDiff μ (-t) u = secondDiff μ t u := by
   have h (x : ℝ) : slopeCost μ (-x) = slopeCost μ x := (hrefl 1 x).symm
   rw [secondDiff, secondDiff, show -t + u = -(t - u) by ring,
@@ -39,7 +39,7 @@ private theorem scSwap_secondDiff_neg_left (μ : PtNorm 1)
 
 /-- Reflection in the horizontal axis preserves the scale at every amplitude and length. -/
 theorem scSwap_scaleRA_neg (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (A s t : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (A s t : ℝ) :
     scaleRA μ A s (-t) = scaleRA μ A s t := by
   unfold scaleRA scaleR
   simp_rw [scSwap_secondDiff_neg_left μ hrefl]
@@ -86,9 +86,9 @@ private theorem scSwap_scaleRA_le (μ : PtNorm 1) {t t' A s c₁ c₂ C : ℝ}
 
 /-- The scales at a slope and at its reflected reciprocal are comparable uniformly in amplitude
 and length. -/
-theorem scaleRA_swap (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+theorem scaleRA_swap (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 1 ≤ |t| → |t| ≤ 4 → ∀ A s : ℝ, 0 < A → 0 < s →
       scaleRA μ A s t ≤ C * scaleRA μ A s (1 / |t|) ∧
         scaleRA μ A s (1 / |t|) ≤ C * scaleRA μ A s t := by

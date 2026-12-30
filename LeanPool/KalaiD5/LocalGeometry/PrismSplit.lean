@@ -97,7 +97,7 @@ theorem image_normalFormEquiv_prod_Icc [DecidableEq ι] (hP : P = {x | ∀ j, |�
   ext x
   constructor
   · rintro ⟨⟨h, t⟩, ⟨hh, ht⟩, rfl⟩
-    exact ⟨h, ⟨hh, h.2⟩, t • u, ⟨t, ht, rfl⟩, rfl⟩
+    exact ⟨h, ⟨hh, h.property⟩, t • u, ⟨t, ht, rfl⟩, rfl⟩
   · rintro ⟨h, ⟨hh, hh0⟩, _, ⟨t, ht, rfl⟩, rfl⟩
     exact ⟨(⟨h, hh0⟩, t), ⟨hh, ht⟩, rfl⟩
 
@@ -193,7 +193,7 @@ theorem CentralAt.hanner_of_mem_coordSet_polar [Finite ι] (hP : PolytopeSet P)
     intro x hx hxu
     obtain ⟨y, -, rfl⟩ := hx
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hxu
-    have h0 : φ i y = 0 := y.2
+    have h0 : φ i y = 0 := y.property
     have : φ i (a • u) = a := by simp [hp]
     rw [ha] at this
     have ha0 : a = 0 := by rw [← this]; exact h0

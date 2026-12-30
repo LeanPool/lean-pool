@@ -90,7 +90,7 @@ def coord : Pt ≃+ UnitAddCircle × UnitAddCircle :=
 
 instance : CompactSpace Pt := inferInstanceAs (CompactSpace (UnitAddCircle × UnitAddCircle))
 instance : ConnectedSpace Pt := inferInstanceAs (ConnectedSpace (UnitAddCircle × UnitAddCircle))
-instance : DivisibleBy Pt ℤ := inferInstanceAs (DivisibleBy (UnitAddCircle × UnitAddCircle) ℤ)
+instance : IsDivisibleBy Pt ℤ := inferInstanceAs (IsDivisibleBy (UnitAddCircle × UnitAddCircle) ℤ)
 
 lemma norm_coord (x : Pt) : ‖coord x‖ = ‖x‖ := rfl
 
@@ -168,7 +168,7 @@ lemma isOpenMap_pr : IsOpenMap pr :=
 lemma isQuotientMap_pr : Topology.IsQuotientMap pr :=
   isOpenMap_pr.isQuotientMap continuous_pr pr_surjective
 
-instance : DivisibleBy Pt ℕ := AddGroup.divisibleByNatOfDivisibleByInt Pt
+instance : IsDivisibleBy Pt ℕ := AddGroup.isDivisibleBy_int_iff_isDivisibleBy_nat.mp inferInstance
 
 /-- n-torsion grid. -/
 def grid (n : ℕ) : AddSubgroup Pt := (nsmulAddMonoidHom n).ker

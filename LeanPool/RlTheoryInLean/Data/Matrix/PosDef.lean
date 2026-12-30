@@ -127,9 +127,9 @@ noncomputable instance [PosDefAsymm A] : Invertible A.det := by
   apply invertibleOfNonzero
   apply IsUnit.ne_zero
   apply A.isUnit_iff_isUnit_det.mp
-  apply isUnit_toLin'_iff.mp
-  apply A.toLin'.isUnit_iff_ker_eq_bot.mpr
-  apply ker_toLin'_eq_bot_iff.mpr
+  apply isUnit_mulVecLin_iff.mp
+  apply A.mulVecLin.isUnit_iff_ker_eq_bot.mpr
+  apply ker_mulVecLin_eq_bot_iff.mpr
   intro x hx
   by_contra h
   have hA := (inferInstance : PosDefAsymm A).pd x h

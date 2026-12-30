@@ -338,7 +338,7 @@ lemma parallel_curl_free_affine (g : (Fin 3 → ℝ) → (Fin 3 → ℝ))
           (fderiv ℝ (fun v => (fderiv ℝ g v) (Pi.single k 1)) v)
             (Pi.single j 1) i := fun v i j k => by
         rw [fderiv_clm_apply, fderiv_clm_apply]
-        · simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+        · simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
             ContinuousLinearMap.flip_apply]
           apply_rules [ContDiffAt.isSymmSndFDerivAt]
           exacts [hg_smooth.contDiffAt, by simp]

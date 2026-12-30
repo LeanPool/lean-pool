@@ -46,8 +46,8 @@ theorem isOArc_preimage {W : Set Y} {X : Set Y} (hO : IsOArc X) (hs : X ⊆ W) :
 theorem oarc_cuff (hY : IsSurface Y) {X : Set Y} (hO : IsOArc X) (hb : X ⊆ bd Y) : X ∈ cuffs Y := by
   have ht2 : T2Space Y := hY.2.1
   obtain ⟨φ⟩ := id hO
-  have hx : (φ 1).1 ∈ X := (φ 1).2
-  have hc : connectedComponentIn (bd Y) (φ 1).1 ∈ cuffs Y := ⟨_, hb hx, rfl⟩
+  have hx : (φ 1).val ∈ X := (φ 1).property
+  have hc : connectedComponentIn (bd Y) (φ 1).val ∈ cuffs Y := ⟨_, hb hx, rfl⟩
   obtain ⟨φ'⟩ := (cuff_statement.{0} Y hY).2.2 _ hc
   have h1 := oarc_eq φ' hO (hO.isPreconnected.subset_connectedComponentIn hx hb)
   exact h1 ▸ hc
@@ -191,7 +191,7 @@ theorem side_disc_image {ψ : Y → S} {F : Set S} {W : Set Y} {Γ : Painting S}
         := by
   have hcomp : CompactSpace W := isCompact_iff_compactSpace.mp hW.isCompact
   have hi : Function.Injective (ψ ∘ (Subtype.val : W → Y)) := fun y y' he => Subtype.ext
-    (hinj y.2 y'.2 he)
+    (hinj y.property y'.property he)
   have hE : IsEmbedding (ψ ∘ (Subtype.val : W → Y)) := (hmap.cont.isClosedEmbedding hi).isEmbedding
   let E : W ≃ₜ range (ψ ∘ (Subtype.val : W → Y)) := hE.toHomeomorph
   have hD : IsClosedDisc (range (ψ ∘ (Subtype.val : W → Y))) := ⟨e.symm.trans E⟩
@@ -328,10 +328,10 @@ theorem side_package [CompactSpace Y] (hS : IsSurface S) {Γ : Painting S} {ψ :
     · exact ⟨P, h, hu ▸ subset_union_left⟩
   obtain ⟨P, hO, hs⟩ := hP
   obtain ⟨φ⟩ := id hO
-  have hne : (φ 1).1 ≠ (φ (Circle.exp Real.pi)).1 := fun h => by
+  have hne : (φ 1).val ≠ (φ (Circle.exp Real.pi)).val := fun h => by
     have h5 := congrArg (fun z : Circle => (z : ℂ)) (φ.injective (Subtype.ext h))
     norm_num at h5
-  obtain ⟨A, B, hA, -, hu, -⟩ := hO.lines (φ 1).2 (φ (Circle.exp Real.pi)).2 hne
+  obtain ⟨A, B, hA, -, hu, -⟩ := hO.lines (φ 1).property (φ (Circle.exp Real.pi)).property hne
   have hcV' : CompactSpace V := hV.1
   have ht2V : T2Space V := hV.2.1
   exact ⟨V, tV, hcV', ht2V, hcV, hV, hdrop, fun hne => side_cut hS hd hmap hj hbd hA (fun z hz
@@ -348,8 +348,8 @@ theorem paste_side (hS : IsSurface S) {ψ : Y
   have hsurf := isSurface_sub hY hW
   have hcW : CompactSpace W := hsurf.1
   have hι : IsClosedEmbedding (ψ ∘ (Subtype.val : W → Y)) :=
-    (hψ.1.comp continuous_subtype_val).isClosedEmbedding fun y y' he => Subtype.ext
-      (hinj y.2 y'.2 he)
+    (hψ.1.comp continuous_subtypeVal).isClosedEmbedding fun y y' he => Subtype.ext
+      (hinj y.property y'.property he)
   have hC : IsCuff (Subtype.val ⁻¹' X : Set W) := oarc_cuff hsurf (isOArc_preimage hXb hXW) fun y
     hy => (mem_bd_sub hW.2).mpr (hbX hy)
   have him : (ψ ∘ (Subtype.val : W → Y)) '' (Subtype.val ⁻¹' X : Set W) = F := by
@@ -369,8 +369,8 @@ theorem paste_side (hS : IsSurface S) {ψ : Y
       obtain ⟨y', hy', he⟩ := h
       by_contra hn
       have hyF : y' ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he]
-      have h1 : y' = y.1 := hψ.2.2.1 hyF hn he
-      exact disjoint_left.mp hdW y.2 (h1 ▸ hy')
+      have h1 : y' = y.val := hψ.2.2.1 hyF hn he
+      exact disjoint_left.mp hdW y.property (h1 ▸ hy')
     · intro x hx
       obtain ⟨y, hy, rfl⟩ := hXe.surjOn hx
       exact ⟨⟨⟨y, hXW hy⟩, rfl⟩, hFΔ hx⟩
@@ -446,25 +446,26 @@ theorem cut_off_paint [ConnectedSpace S] (hS : IsSurface S) {Γ : Painting S} {F
   swap
   · obtain ⟨φ⟩ := id hQ
     have hp := hQ.isPreconnected
-    rcases cut_comps hψ hY hp hp (union_self _) (φ 1).2 (φ 1).2 with hYc | ⟨W₁, W₂, -, -, h1, h2,
+    rcases cut_comps hψ hY hp hp (union_self _) (φ 1).property (φ 1).property with hYc | ⟨W₁, W₂, -,
+        -, h1, h2,
       -, -, -, hdW, -, -⟩
     · exact connected_case hS hd hψ hY hFc hYc hcase (.inl hQ) hne
-    · exact absurd (h2 (φ 1).2) (disjoint_left.mp hdW (h1 (φ 1).2))
+    · exact absurd (h2 (φ 1).property) (disjoint_left.mp hdW (h1 (φ 1).property))
   obtain ⟨φ⟩ := id hOX
   obtain ⟨φ'⟩ := id hOX'
-  rcases cut_comps hψ hY hOX.isPreconnected hOX'.isPreconnected hun (φ 1).2
-    (φ' 1).2 with hYc | ⟨W₁, W₂, hne', hsc, hX₁, hX₂, hW₁, hW₂, hU, hdW, hc₁, hc₂⟩
+  rcases cut_comps hψ hY hOX.isPreconnected hOX'.isPreconnected hun (φ 1).property
+    (φ' 1).property with hYc | ⟨W₁, W₂, hne', hsc, hX₁, hX₂, hW₁, hW₂, hU, hdW, hc₁, hc₂⟩
   · exact connected_case hS hd hψ hY hFc hYc hcase (.inr ⟨X, X', hdX, hun, hOX, hOX'⟩) hne
   have hfib : ∀ {W₀ X₀ X₁ : Set Y}, Disjoint W₀ X₁ → X₀ ∪ X₁ = ψ ⁻¹' F → X₀ ⊆ W₀ → (ψ ∘
     (Subtype.val : W₀ → Y)) ⁻¹' F = Subtype.val ⁻¹' X₀ := by
     intro W₀ X₀ X₁ hd1 hu hs
     ext y
-    change ψ y.1 ∈ F ↔ y.1 ∈ X₀
+    change ψ y.val ∈ F ↔ y.val ∈ X₀
     constructor
     · intro h
-      rcases (hu.symm.subset h : y.1 ∈ X₀ ∪ X₁) with h1 | h1
+      rcases (hu.symm.subset h : y.val ∈ X₀ ∪ X₁) with h1 | h1
       · exact h1
-      · exact absurd h1 (disjoint_left.mp hd1 y.2)
+      · exact absurd h1 (disjoint_left.mp hd1 y.property)
     · intro h
       exact hu.subset (Or.inl h)
   have hd₁ : Disjoint W₁ X' := hdW.mono_right hX₂
@@ -485,10 +486,10 @@ theorem cut_off_paint [ConnectedSpace S] (hS : IsSurface S) {Γ : Painting S} {F
   have hPd : Disjoint P₁ P₂ := by
     rw [disjoint_left]
     rintro _ ⟨⟨y, rfl⟩, h1⟩ ⟨⟨y', he⟩, -⟩
-    have he' : ψ y'.1 = ψ y.1 := he
-    have hy'F : y'.1 ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he']
-    have h2 : y'.1 = y.1 := hψ.2.2.1 hy'F h1 he'
-    exact disjoint_left.mp hdW y.2 (h2 ▸ y'.2)
+    have he' : ψ y'.val = ψ y.val := he
+    have hy'F : y'.val ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he']
+    have h2 : y'.val = y.val := hψ.2.2.1 hy'F h1 he'
+    exact disjoint_left.mp hdW y.property (h2 ▸ y'.property)
   have hPc : Fᶜ ⊆ P₁ ∪ P₂ := fun x hx => by
     obtain ⟨y, rfl⟩ := hψ.2.1 x
     rcases (hU ▸ mem_univ y : y ∈ W₁ ∪ W₂) with h | h
@@ -512,7 +513,7 @@ theorem cut_off_paint [ConnectedSpace S] (hS : IsSurface S) {Γ : Painting S} {F
     intro W₀ hW₀ c hc
     have hcW : CompactSpace W₀ := (isSurface_sub hY hW₀).1
     have hrc : IsClosed (range (ψ ∘ (Subtype.val : W₀ → Y))) := (isCompact_range
-      (hψ.1.comp continuous_subtype_val)).isClosed
+      (hψ.1.comp continuous_subtypeVal)).isClosed
     refine fun x hx => ⟨closure_minimal (fun z hz => (hc.2 hz).1) hrc hx,
       fun hxF => disjoint_left.mp hd hxF ?_⟩
     exact closure_minimal (fun z hz => (arcComponentsIn_subset hc.1 hz).1) Γ.isClosed_U hx
@@ -548,24 +549,24 @@ theorem cut_off_paint [ConnectedSpace S] (hS : IsSurface S) {Γ : Painting S} {F
   have hdisc₁ : Nonempty (W₁ ≃ₜ ClosedUnitDisc) → ∃ Δ : Set S, IsClosedDisc Δ ∧ discBd Δ = F
     ∧ {c ∈ Γ.C | c ⊆ Δ} = I₁ ∧ Δ = ψ '' W₁ := by
     rintro ⟨e⟩
-    have : Nonempty W₁ := ⟨⟨_, hX₁ (φ 1).2⟩⟩
+    have : Nonempty W₁ := ⟨⟨_, hX₁ (φ 1).property⟩⟩
     obtain ⟨h1, h2, h3⟩ := side_disc_image hS hm₁ hO hnor hW₁.1 hinj₁ (fun x hx =>
       (bX.image_eq ▸ image_mono hX₁ : F ⊆ _) hx) e
     exact ⟨_, h1, h2, h3, by rw [range_comp, Subtype.range_val]⟩
   have hdisc₂ : Nonempty (W₂ ≃ₜ ClosedUnitDisc) → ∃ Δ : Set S, IsClosedDisc Δ ∧ discBd Δ = F
     ∧ {c ∈ Γ.C | c ⊆ Δ} = I₂ ∧ Δ = ψ '' W₂ := by
     rintro ⟨e⟩
-    have : Nonempty W₂ := ⟨⟨_, hX₂ (φ' 1).2⟩⟩
+    have : Nonempty W₂ := ⟨⟨_, hX₂ (φ' 1).property⟩⟩
     obtain ⟨h1, h2, h3⟩ := side_disc_image hS hm₂ hO hnor hW₂.1 hinj₂ (fun x hx =>
       (bX'.image_eq ▸ image_mono hX₂ : F ⊆ _) hx) e
     exact ⟨_, h1, h2, h3, by rw [range_comp, Subtype.range_val]⟩
   have hU' : W₂ ∪ W₁ = univ := by rw [union_comm]; exact hU
-  have ht₁ := side_tri hS (W := W₁) (W' := W₂) (X := X) hne' hsc ⟨_, (φ 1).2, hX₁
-    (φ 1).2⟩ hOX hbX hY hW₁ hc₁ hcase (fun hdd a b c ⟨e⟩ => by
+  have ht₁ := side_tri hS (W := W₁) (W' := W₂) (X := X) hne' hsc ⟨_, (φ 1).property, hX₁
+    (φ 1).property⟩ hOX hbX hY hW₁ hc₁ hcase (fun hdd a b c ⟨e⟩ => by
     obtain ⟨Δ, h1, h2, -, h4⟩ := hdisc₂ hdd
     exact paste_side hS hψ hY hW₁ hU hdW hX₁ hOX bX hbX hinj₁ h1 h4 h2 e)
   have ht₂ := side_tri hS (W := W₂) (W' := W₁) (X := X') hne'.symm (by rw [hsc, pair_comm]) ⟨_,
-    (φ' 1).2, hX₂ (φ' 1).2⟩ hOX' hbX' hY hW₂ hc₂ hcase (fun hdd a b c ⟨e⟩ => by
+    (φ' 1).property, hX₂ (φ' 1).property⟩ hOX' hbX' hY hW₂ hc₂ hcase (fun hdd a b c ⟨e⟩ => by
     obtain ⟨Δ, h1, h2, -, h4⟩ := hdisc₁ hdd
     exact paste_side hS hψ hY hW₂ hU' hdW.symm hX₂ hOX' bX' hbX' hinj₂ h1 h4 h2 e)
   refine .inr ⟨I₁, I₂, fun c hc => hc.1, hI₂, ?_, ?_, ?_⟩

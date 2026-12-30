@@ -138,7 +138,7 @@ theorem laplace_fourier {s α : ℝ} (hs : 0 < s) (hα : 0 ≤ α) (hα1 : α < 
       rw [freq] at h
       exact_mod_cast h
     rw [this]
-  rw [tsum_congr fun p : freq ⁻¹' {k} => e p p.2, tsum_mul_right, ← Complex.ofReal_tsum,
+  rw [tsum_congr fun p : freq ⁻¹' {k} => e p p.property, tsum_mul_right, ← Complex.ofReal_tsum,
     tsum_subtype (freq ⁻¹' {k}) (kernelWeight s α)]
   congr 2
   rw [← (laplace_def_eq_tsum hs hα hα1 k).tsum_eq]

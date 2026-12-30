@@ -66,6 +66,37 @@ structure RetainedDVRPlace
   factor_isLocal : IsLocalHom factor
   residue_finite : ResidueExtensionFinite factor factor_isLocal
 
+/-- The residue field of a localization of a finite algebra at a maximal ideal over the
+closed point is finite over the source residue field. -/
+private theorem residueField_finite_of_localization
+    {A : Type*} {C : Type*} [CommRing A] [IsLocalRing A] [CommRing C]
+    [Algebra A C] [Module.Finite A C]
+    (Q : Ideal C) [Q.IsMaximal] [Q.LiesOver (maximalIdeal A)]
+    (R : Type*) [CommRing R] [IsLocalRing R] [Algebra C R]
+    [IsLocalization.AtPrime R Q] [Algebra A R] [IsLocalHom (algebraMap A R)]
+    (hfactor : ∀ r : A, algebraMap A R r = algebraMap C R (algebraMap A C r)) :
+    Module.Finite (ResidueField A) (ResidueField R) := by
+  let m := maximalIdeal A
+  let : Module.Finite (A ⧸ m) (C ⧸ Q) := inferInstance
+  let sourceResidue : (A ⧸ m) ≃+* ResidueField A :=
+    (Ideal.quotEquivOfEq (@IsLocalRing.ker_residue A _ _).symm).trans
+      (RingHom.quotientKerEquivOfSurjective
+        (f := residue A) residue_surjective)
+  let targetResidue : (C ⧸ Q) ≃+* ResidueField R :=
+    (IsLocalization.AtPrime.equivQuotMaximalIdeal Q R).toRingEquiv.trans
+      ((Ideal.quotEquivOfEq (@IsLocalRing.ker_residue R _ _).symm).trans
+        (RingHom.quotientKerEquivOfSurjective
+          (f := residue R) residue_surjective))
+  have hcompat :
+      RingHom.comp (algebraMap (ResidueField A) (ResidueField R))
+          sourceResidue.toRingHom =
+        RingHom.comp targetResidue.toRingHom
+          (algebraMap (A ⧸ m) (C ⧸ Q)) := by
+    ext r
+    change residue R (algebraMap A R r) = residue R (algebraMap C R (algebraMap A C r))
+    rw [hfactor]
+  exact Module.Finite.of_equiv_equiv sourceResidue targetResidue hcompat
+
 /-- Localization at the lying-over prime retains a local map from the source
 DVR, and its residue field is finite over the source residue field. -/
 theorem exists_retainedDVRPlace
@@ -121,9 +152,9 @@ theorem exists_retainedDVRPlace
   let : Algebra A RQ :=
     (Localization.subalgebra.ofField L Q.primeCompl
       Q.primeCompl_le_nonZeroDivisors).algebra'
-  let : SMul C RQ :=
+  let : Algebra C RQ :=
     (Localization.subalgebra.ofField L Q.primeCompl
-      Q.primeCompl_le_nonZeroDivisors).algebra.toSMul
+      Q.primeCompl_le_nonZeroDivisors).algebra
   let : IsDiscreteValuationRing RQ :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
       C hQ_ne RQ
@@ -189,26 +220,8 @@ theorem exists_retainedDVRPlace
   let : IsNoetherian A C := IsIntegralClosure.isNoetherian A F L C
   let : Module.Finite A C := inferInstance
   let : Q.LiesOver m := ⟨hQcomap.symm⟩
-  let : Module.Finite (A ⧸ m) (C ⧸ Q) := inferInstance
-  let sourceResidue : (A ⧸ m) ≃+* ResidueField A :=
-    (Ideal.quotEquivOfEq (@IsLocalRing.ker_residue A _ _).symm).trans
-      (RingHom.quotientKerEquivOfSurjective
-        (f := residue A) residue_surjective)
-  let targetResidue : (C ⧸ Q) ≃+* ResidueField RQ :=
-    (IsLocalization.AtPrime.equivQuotMaximalIdeal Q RQ).toRingEquiv.trans
-      ((Ideal.quotEquivOfEq (@IsLocalRing.ker_residue RQ _ _).symm).trans
-        (RingHom.quotientKerEquivOfSurjective
-          (f := residue RQ) residue_surjective))
-  have hcompat :
-      RingHom.comp (algebraMap (ResidueField A) (ResidueField RQ))
-          sourceResidue.toRingHom =
-        RingHom.comp targetResidue.toRingHom
-          (algebraMap (A ⧸ m) (C ⧸ Q)) := by
-    ext r
-    change residue RQ (factor r) = residue RQ (factor r)
-    rfl
   have hfinite : Module.Finite (ResidueField A) (ResidueField RQ) :=
-    Module.Finite.of_equiv_equiv sourceResidue targetResidue hcompat
+    residueField_finite_of_localization Q RQ fun _ ↦ rfl
   exact ⟨{
     valuation := V
     isDiscrete := hVdvr

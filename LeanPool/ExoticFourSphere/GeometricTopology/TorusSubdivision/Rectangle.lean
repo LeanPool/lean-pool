@@ -87,7 +87,7 @@ theorem shrinkable_image (e : PlaneProduct → CompactifiedSpace) (h : IsOpenEmb
   let T : Set (Ball PlaneProduct) := Subtype.val ⁻¹' closedBall (0 : PlaneProduct) (1/2)
   let f := e ∘ z ∘ (Subtype.val : Ball PlaneProduct → PlaneProduct)
   have u : Shrinking.RadiallyClosed T := ⟨(isClosed_closedBall.preimage
-    continuous_subtype_val).isCompact,
+    continuous_subtypeVal).isCompact,
     mem_closedBall_self (by norm_num), fun x y t h v => ?_⟩
   · have t : e '' closedBall 0 1 = f '' T := by
       ext x; constructor

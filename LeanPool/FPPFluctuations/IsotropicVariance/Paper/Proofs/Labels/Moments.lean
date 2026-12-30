@@ -158,9 +158,9 @@ theorem aestronglyMeasurable_labelSup {b : ℝ} (hb : X.IsUpperBound b)
   · refine iSup₂_le fun u v => ?_
     have hmem : ((u : Pt m), (v : Pt m)) ∈ A := by
       rw [hA]
-      exact ⟨u.2, v.2⟩
+      exact ⟨u.property, v.property⟩
     refine le_iSup₂_of_le ((u : Pt m), (v : Pt m)) hmem ?_
-    exact (hval u u.2 v v.2).le
+    exact (hval u u.property v v.property).le
 
 /-! ### The terms -/
 
@@ -261,7 +261,8 @@ theorem eLpNorm_labelSup_le {b : ℝ} (hb : X.IsUpperBound b)
   · filter_upwards [hV] with ω hω
     simp only [eNorm_eq_self, Pi.add_apply]
     exact iSup₂_le fun u v =>
-      ofReal_abs_sub_value_le X hb V hn hW hQ hWQ hL hκ hκ1 hκW hκr hM i z ω hω u.2 v.2
+      ofReal_abs_sub_value_le X hb V hn hW hQ hWQ hL hκ hκ1 hκW hκr hM i z ω hω u.property
+          v.property
   refine (eLpNorm_add_le hp).trans (add_le_add ?_ le_rfl)
   refine (eLpNorm_add_le hp).trans (add_le_add ?_ (eLpNorm_const_enn _ hp0).le)
   refine (eLpNorm_add_le hp).trans (add_le_add ?_ le_rfl)

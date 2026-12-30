@@ -212,7 +212,7 @@ private def frameSphereTangentChartMap
   let F := (exists_frameSphere_tangentParametrization r V H).choose
   let eDouble := complexificationDoubleTotalHomeomorph RModel WT
   ⟨fun z ↦ (F (eDouble z) : TangentBundle 𝓘(ℝ, BModel × RModel) Z),
-    continuous_subtype_val.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
+    continuous_subtypeVal.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
 
 omit [CompactSpace B] [T2Space B] [SecondCountableTopology B]
   [T2Space (AssociatedBundle GO P (OrthogonalSphere r))]
@@ -619,7 +619,7 @@ private theorem frameSpherePole_tangentChart_from_coordinates
     ⟨TotalSpace.proj ⁻¹' a.source,
       a.open_source.preimage (FiberBundle.continuous_proj (BModel × RModel) (TangentSpace J))⟩
   let k : C(TotalSpace (RModel × RModel) (WT ×ᵇ WT), TZ) :=
-    ⟨fun z ↦ (F z : TZ), continuous_subtype_val.comp F.toHomeomorph.continuous⟩
+    ⟨fun z ↦ (F z : TZ), continuous_subtypeVal.comp F.toHomeomorph.continuous⟩
   have hk : IsOpenEmbedding k := U.isOpen.isOpenEmbedding_subtypeVal.comp
     F.toHomeomorph.isOpenEmbedding
   let jF : C(TotalSpace Unit CT, TZ) := k.comp ⟨eDouble, eDouble.continuous⟩

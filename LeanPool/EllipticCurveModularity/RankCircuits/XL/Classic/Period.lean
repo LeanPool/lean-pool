@@ -130,8 +130,8 @@ end Cusp
 theorem exists_etudes : ∃ L : Tone →ₗ[ℂ] (P → ℂ), ∀ f : Tone, f.Cusp → L f = edge f := by
   let l : cuspSpace →ₗ[ℂ] (P → ℂ) := {
     toFun := fun f => edge f
-    map_add' := fun x y => Cusp.edge_add x.2 y.2
-    map_smul' := fun a x => Cusp.edge_smul x.2 a }
+    map_add' := fun x y => Cusp.edge_add x.property y.property
+    map_smul' := fun a x => Cusp.edge_smul x.property a }
   obtain ⟨L,h⟩ := l.exists_extend
   exact ⟨L, fun f hf => DFunLike.congr_fun h ⟨f,hf⟩⟩
 

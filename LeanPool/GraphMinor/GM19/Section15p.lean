@@ -40,18 +40,18 @@ theorem exists_isBorderLabels (hS : IsSurface S) (P : ColouredPainting χ) {side
   classical
   obtain ⟨Θ, hΘ, f, a, b, k, t, e, hsΘ, h⟩ := exists_sideEdges hS χ P.fits hside
   have hkp := h.k_pos
-  let g : Fin k → Set S := fun i => e (i.1 + 1)
+  let g : Fin k → Set S := fun i => e (i.val + 1)
   have hg : ∀ i, g i ∈ P.Γ.E ∧ g i ⊆ side := fun i =>
-    ⟨h.mem _ (by omega), h.subset_side (by omega) (by have := i.2; omega)⟩
+    ⟨h.mem _ (by omega), h.subset_side (by omega) (by have := i.isLt; omega)⟩
   have hlen : (List.ofFn fun i => P.φ (g i)).length = k := List.length_ofFn
   have hinj : Function.Injective g := by
     intro i j hij
     by_contra hne
-    rcases lt_or_gt_of_ne (fun h' => hne (Fin.ext h') : i.1 ≠ j.1) with h' | h'
-    · exact h.injOn_edges (l := i.1 + 1) (l' := j.1 + 1) (by omega) (by omega)
-        (by have := j.2; omega) hij
-    · exact h.injOn_edges (l := j.1 + 1) (l' := i.1 + 1) (by omega) (by omega)
-        (by have := i.2; omega) hij.symm
+    rcases lt_or_gt_of_ne (fun h' => hne (Fin.ext h') : i.val ≠ j.val) with h' | h'
+    · exact h.injOn_edges (l := i.val + 1) (l' := j.val + 1) (by omega) (by omega)
+        (by have := j.isLt; omega) hij
+    · exact h.injOn_edges (l := j.val + 1) (l' := i.val + 1) (by omega) (by omega)
+        (by have := i.isLt; omega) hij.symm
   refine ⟨List.ofFn fun i => P.φ (g i), ?_, ?_, Θ, fun i => g (i.cast hlen), a, b, hΘ, hsΘ, ?_,
     ?_, ?_⟩
   · intro h₀
@@ -63,9 +63,9 @@ theorem exists_isBorderLabels (hS : IsSurface S) (P : ColouredPainting χ) {side
     exact P.border_mem _ (hg i).1 side hside.1 ⟨⟨y, hy, (hside.1.2.1 ((hg i).2 hy)).1⟩, (hg i).2⟩
   · refine ⟨h.head, h.last, fun i j hij => ?_, fun i => hg _, fun i j hij x hx y hy => ?_⟩
     · exact Fin.cast_injective hlen (hinj hij)
-    · have hij' : i.1 < j.1 := hij
-      have hj : j.1 < k := by simpa only [Fin.val_cast] using (j.cast hlen).2
-      exact h.inOrder (l := i.1 + 1) (l' := j.1 + 1) (by omega) (by omega) (by omega) hx hy
+    · have hij' : i.val < j.val := hij
+      have hj : j.val < k := by simpa only [Fin.val_cast] using (j.cast hlen).isLt
+      exact h.inOrder (l := i.val + 1) (l' := j.val + 1) (by omega) (by omega) (by omega) hx hy
   · intro c hc hcs
     obtain ⟨l, h₁, h₂, rfl⟩ := h.all c hc hcs
     exact ⟨Fin.cast hlen.symm ⟨l - 1, by omega⟩, by
@@ -157,27 +157,28 @@ theorem IsMatchSetting.isFreeSet_discEnds (hM : D.IsMatchSetting P₀ n b)
   by_contra hord
   rw [not_le] at hord
   rcases i with Θ | e
-  · obtain ⟨p, hp, hpΘ, hreg⟩ := D.rad.exists_pole Θ.2
+  · obtain ⟨p, hp, hpΘ, hreg⟩ := D.rad.exists_pole Θ.property
     have hrh : D.rad.regionOf p ∈ D.P.Γ.hatRegions cap := (D.rad.regionOf_mem hp.1).1
     have hpr : p ∈ D.rad.regionOf p := (D.rad.regionOf_mem hp.1).2
     have hXr : discEnds cap b P₀ (.inl Θ) ⊆ closure (D.rad.regionOf p) := by
       rw [hreg]
       rintro _ ⟨y, hy, rfl⟩
-      have hyΘ := (hM.cuffEnds_subset hS Θ.2 hy).1
-      exact Surface.discBd_subset _ (cap.cuffDisc_bd Θ.1 Θ.2 ▸ mem_image_of_mem _ hyΘ)
+      have hyΘ := (hM.cuffEnds_subset hS Θ.property hy).1
+      exact Surface.discBd_subset _ (cap.cuffDisc_bd Θ.val Θ.property ▸ mem_image_of_mem _ hyΘ)
     obtain ⟨F, hF, hl, hlt, hw⟩ := hd.exists_circuit_of_not_free hmr hm h3m hins
       (hd.sk.hatRegion_mem_R hrh) hpr (hd.sub.1 hp.1.1) hA.sub_V hXr hcard hmem hXA hord
-    exact no_circuit_holds_cuffEnds hS hM.edge (by omega) hnr hM.free hM.far hp Θ.2 hreg hF
+    exact no_circuit_holds_cuffEnds hS hM.edge (by omega) hnr hM.free hM.far hp Θ.property hreg hF
       (by omega) hw hlt
   · obtain ⟨r, hr, hrm⟩ := hA.exists_region
     obtain ⟨hXr, -⟩ := hA.anchor r hr hrm
     obtain ⟨w, ⟨hwr, hwV⟩, -⟩ := hd.pre.2.2.2.1 r hr
     obtain ⟨F, hF, hl, hlt, -⟩ := hd.exists_circuit_of_not_free hmr hm h3m hins hr hwr hwV
       hA.sub_V hXr hcard hmem hXA hord
-    have hbm := hM.edge.mem _ e.2.1
-    have h3c : (tilde (b e.1)).ncard ≤ 3 := by
+    have hbm := hM.edge.mem _ e.property.1
+    have h3c : (tilde (b e.val)).ncard ≤ 3 := by
       rcases D.P.Γ.size_cases hbm with h | h <;> omega
-    exact no_circuit_holds_tilde hS (by omega) hrep hbm h3c (hM.edge.pole_far e.1 e.2.1 e.2.2) hF
+    exact no_circuit_holds_tilde hS (by omega) hrep hbm h3c (hM.edge.pole_far e.val e.property.1
+        e.property.2) hF
       (by omega) hlt
 
 end TangleDatum

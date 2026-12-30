@@ -29,21 +29,21 @@ namespace DiamondQuarterTurnConstruction
 
 private noncomputable abbrev k (K : DiamondParameter) : Nat := by
   classical
-  exact K.1
+  exact K.val
 
 private theorem hk (K : DiamondParameter) : 0 < (k K) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   dsimp only [DiamondQuarterTurnConstruction.k] at *
   change (0 < k)
-  exact K.2
+  exact K.property
 
 private theorem mem_domain (K : DiamondParameter) (z : GaussianInt) : z ∈ DiamondCellDomain (k K) ↔
       ∃ y : Nat, y < 2 * (k K) ∧
         (let r := Nat.min (y + 1) (2 * (k K) - y);
          z.im = (y : Int) ∧ -(r : Int) ≤ z.re ∧ z.re < (r : Int)) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   dsimp only [DiamondQuarterTurnConstruction.k] at *
   change (z ∈ DiamondCellDomain k ↔
       ∃ y : Nat, y < 2 * k ∧
@@ -84,12 +84,12 @@ private theorem mem_domain (K : DiamondParameter) (z : GaussianInt) : z ∈ Diam
 
 private noncomputable abbrev domain (K : DiamondParameter) : Finset GaussianInt := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   exact DiamondCellDomain k
 
 private theorem domain_nonempty (K : DiamondParameter) : (domain K).Nonempty := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   have hk : 0 < k := hk K
   have mem_domain (z : GaussianInt) : z ∈ DiamondCellDomain k ↔
       ∃ y : Nat, y < 2 * k ∧
@@ -109,13 +109,13 @@ private noncomputable abbrev reflectX : GaussianInt → GaussianInt := by
 
 private noncomputable abbrev reflectY (K : DiamondParameter) : GaussianInt → GaussianInt := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   exact fun z => (⟨z.re, 2 * (k : Int) - 1 - z.im⟩ : GaussianInt)
 
 private theorem reflectX_mem (K : DiamondParameter) (z : GaussianInt) (hz : z ∈ (domain K)) :
     reflectX z ∈ (domain K) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   have mem_domain (z : GaussianInt) : z ∈ DiamondCellDomain k ↔
       ∃ y : Nat, y < 2 * k ∧
         (let r := Nat.min (y + 1) (2 * k - y);
@@ -137,7 +137,7 @@ private theorem reflectX_mem (K : DiamondParameter) (z : GaussianInt) (hz : z �
 private theorem reflectY_mem (K : DiamondParameter) (z : GaussianInt) (hz : z ∈ (domain K)) :
     (reflectY K) z ∈ (domain K) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   have mem_domain (z : GaussianInt) : z ∈ DiamondCellDomain k ↔
       ∃ y : Nat, y < 2 * k ∧
         (let r := Nat.min (y + 1) (2 * k - y);
@@ -170,7 +170,7 @@ private theorem reflectY_mem (K : DiamondParameter) (z : GaussianInt) (hz : z �
 private theorem sum_re_reflect (K : DiamondParameter) : (domain K).sum (fun z => z.re) =
       (domain K).sum (fun z => (reflectX z).re) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let reflectX : GaussianInt → GaussianInt :=
     fun z => (⟨-z.re - 1, z.im⟩ : GaussianInt)
@@ -194,7 +194,7 @@ private theorem sum_re_reflect (K : DiamondParameter) : (domain K).sum (fun z =>
 private theorem sum_re_formula (K : DiamondParameter) : (domain K).sum (fun z => z.re) * 2 =
       -((domain K).card : Int) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let reflectX : GaussianInt → GaussianInt :=
     fun z => (⟨-z.re - 1, z.im⟩ : GaussianInt)
@@ -211,7 +211,7 @@ private theorem sum_re_formula (K : DiamondParameter) : (domain K).sum (fun z =>
 private theorem sum_im_reflect (K : DiamondParameter) : (domain K).sum (fun z => z.im) =
       (domain K).sum (fun z => ((reflectY K) z).im) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let reflectY : GaussianInt → GaussianInt :=
     fun z => (⟨z.re, 2 * (k : Int) - 1 - z.im⟩ : GaussianInt)
@@ -235,7 +235,7 @@ private theorem sum_im_reflect (K : DiamondParameter) : (domain K).sum (fun z =>
 private theorem sum_im_formula (K : DiamondParameter) : (domain K).sum (fun z => z.im) * 2 =
       (2 * ((k K) : Int) - 1) * (domain K).card := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let reflectY : GaussianInt → GaussianInt :=
     fun z => (⟨z.re, 2 * (k : Int) - 1 - z.im⟩ : GaussianInt)
@@ -253,7 +253,7 @@ private theorem sum_im_formula (K : DiamondParameter) : (domain K).sum (fun z =>
 private theorem centroid_formula (K : DiamondParameter) : TileCentroid (DiamondTile (k K)) = (0,
     ((k K) : Real)) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   have domain_nonempty : domain.Nonempty := domain_nonempty K
   have sum_re_formula : domain.sum (fun z => z.re) * 2 =
@@ -281,13 +281,13 @@ private theorem centroid_formula (K : DiamondParameter) : TileCentroid (DiamondT
 
 private noncomputable abbrev rotate (K : DiamondParameter) : GaussianInt → GaussianInt := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   exact fun z => (⟨(k : Int) - 1 - z.im, z.re + k⟩ : GaussianInt)
 
 private theorem rotate_mem (K : DiamondParameter) (z : GaussianInt) (hz : z ∈ (domain K)) :
     (rotate K) z ∈ (domain K) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   have mem_domain (z : GaussianInt) : z ∈ DiamondCellDomain k ↔
       ∃ y : Nat, y < 2 * k ∧
         (let r := Nat.min (y + 1) (2 * k - y);
@@ -320,7 +320,7 @@ private theorem rotate_mem (K : DiamondParameter) (z : GaussianInt) (hz : z ∈ 
 private theorem rotate_injective (K : DiamondParameter) : Set.InjOn (rotate K) ((domain K) : Set
     GaussianInt) := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let rotate : GaussianInt → GaussianInt :=
     fun z => (⟨(k : Int) - 1 - z.im, z.re + k⟩ : GaussianInt)
@@ -337,7 +337,7 @@ private theorem rotate_injective (K : DiamondParameter) : Set.InjOn (rotate K) (
 private theorem rotate_surjective (K : DiamondParameter) (z : GaussianInt) (hz : z ∈ (domain K)) :
       ∃ w ∈ (domain K), (rotate K) w = z := by
   classical
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   let rotate : GaussianInt → GaussianInt :=
     fun z => (⟨(k : Int) - 1 - z.im, z.re + k⟩ : GaussianInt)
@@ -356,9 +356,9 @@ private theorem rotate_surjective (K : DiamondParameter) (z : GaussianInt) (hz :
 end DiamondQuarterTurnConstruction
 
 theorem DiamondBaseT2 (K : DiamondParameter) :
-    QuarterTurnSymmetric (DiamondTile K.1) := by
+    QuarterTurnSymmetric (DiamondTile K.val) := by
 -- BODY
-  let k : Nat := K.1
+  let k : Nat := K.val
   let domain : Finset GaussianInt := DiamondCellDomain k
   have centroid_formula : TileCentroid (DiamondTile k) = (0, (k : Real)) :=
       DiamondQuarterTurnConstruction.centroid_formula K

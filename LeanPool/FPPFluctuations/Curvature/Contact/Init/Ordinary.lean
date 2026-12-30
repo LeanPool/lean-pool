@@ -32,7 +32,8 @@ theorem corSavings_exists_ordinary_paths_of_useful (F : Measure ℝ≥0) [IsProb
     ∃ (v : ℝ≥0) (θ C : ℝ) (N : ℕ), minWeight F < v ∧ 0 < θ ∧ 0 < C ∧ 1 ≤ N ∧
       ∀ n : ℕ, N ≤ n → ∀ w : Vertex 1, (n : ℝ) / 4 ≤ ‖point w‖ → ‖point w‖ ≤ 4 * n →
         (2 : ℝ≥0∞)⁻¹ ≤
-          P (corSavingsPaths w v (C * n) (θ * n) (μ.1 (point w) + (n : ℝ) ^ (3 / 5 : ℝ)) univ) := by
+          P (corSavingsPaths w v (C * n) (θ * n) (μ.val (point w) +
+              (n : ℝ) ^ (3 / 5 : ℝ)) univ) := by
   obtain ⟨v, hv, _, C₀, c₂, hC₀, hc₂, N₀, hgeodesic⟩ := exists_heavy_geodesic_of_useful F hU
   refine ⟨v, c₂, C₀, max N₀ 1, hv, hc₂, hC₀, le_max_right _ _, ?_⟩
   intro n hn w hw₁ hw₂

@@ -46,7 +46,7 @@ The construction and its inverse (the density-operator correspondence) rest on
 two general matrix↔operator bridges, in
 `ToMathlib/Analysis/CStarAlgebra/MatrixToEuclideanCLM.lean`:
 `Matrix.isPositive_toEuclideanCLM_iff` (operator positivity `↔` matrix `PosSemidef`) and
-`Matrix.trace_toEuclideanCLM` (operator trace `= A.trace`).
+`Matrix.axqm_trace_toEuclideanCLM` (operator trace `= A.trace`).
 
 ## Design notes
 
@@ -79,7 +79,7 @@ def blochState (r : Fin 3 → ℝ) (h : r 0 ^ 2 + r 1 ^ 2 + r 2 ^ 2 ≤ 1) : Sta
       refine ⟨?_, ?_⟩
       · exact (Matrix.isPositive_toEuclideanCLM_iff _).mpr
           ((Concrete.blochMatrix_posSemidef_iff r).mpr h)
-      · exact (Matrix.trace_toEuclideanCLM _).trans (Concrete.blochMatrix_trace r)
+      · exact (Matrix.axqm_trace_toEuclideanCLM _).trans (Concrete.blochMatrix_trace r)
     exact h'
 
 /-- The underlying density operator of `blochState r h` is the `Matrix.toEuclideanCLM` image of the

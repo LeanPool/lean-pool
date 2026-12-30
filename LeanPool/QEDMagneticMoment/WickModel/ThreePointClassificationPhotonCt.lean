@@ -67,7 +67,7 @@ variable {κ : Fin 2 → Wick.VertexKind} {g h : Fin 2}
 
 /-- The photon field `k` of the photon counterterm vertex `h`. -/
 def photonCtPs (hκh : κ h = .photonCt) (k : Fin 2) : Wick.PhotonSlot κ :=
-  ⟨h, ⟨k, by rw [hκh]; exact k.2⟩⟩
+  ⟨h, ⟨k, by rw [hκh]; exact k.isLt⟩⟩
 
 /-- The vertex of `photonCtPs`. -/
 @[simp]
@@ -105,7 +105,7 @@ theorem fv_eq_gaugeFv_of_photonCt (x : Wick.FermionVertex κ) : x = gaugeFv hκg
 theorem ps_cases_photonCt (s : Wick.PhotonSlot κ) :
     s = gaugePs hκg ∨ s = photonCtPs hκh 0 ∨ s = photonCtPs hκh 1 := by
   obtain ⟨t, i⟩ := s
-  have hi := i.2
+  have hi := i.isLt
   rcases (by omega : t = g ∨ t = h) with rfl | rfl
   · simp only [hκg, Wick.VertexKind.photonSlots] at hi
     exact Or.inl (Sigma.ext rfl (heq_of_eq (Fin.ext (by simp [gaugePs]; omega))))
@@ -134,24 +134,24 @@ variable {κ : Fin 2 → Wick.VertexKind} {g h : Fin 2}
 
 /-- The external photon is contracted with the photon field `j` of the photon counterterm. -/
 def IsPhotonCtLeg (hκh : κ h = .photonCt) (C : Contraction 1 1 κ) (j : Fin 2) : Prop :=
-  C.1.2 (.inl 0) = .inr (photonCtPs hκh j)
+  C.val.2 (.inl 0) = .inr (photonCtPs hκh j)
 
 variable (hgh : g ≠ h) (hκg : κ g = .gauge) (hκh : κ h = .photonCt)
 include hgh hκg hκh
 
 /-- With the externals attached, the external fermions are contracted with the gauge vertex. -/
 theorem fst_of_photonCt {C : Contraction 1 1 κ} (hext : ExternalsAttached C) :
-    C.1.1 (.inl 0) = .inr (gaugeFv hκg) ∧ C.1.1 (.inr (gaugeFv hκg)) = .inl 0 := by
+    C.val.1 (.inl 0) = .inr (gaugeFv hκg) ∧ C.val.1 (.inr (gaugeFv hκg)) = .inl 0 := by
   have hX := fv_eq_gaugeFv_of_photonCt hgh hκg hκh
-  have h0 : C.1.1 (.inl 0) = .inr (gaugeFv hκg) := by
-    rcases hC : C.1.1 (.inl 0) with i | t
+  have h0 : C.val.1 (.inl 0) = .inr (gaugeFv hκg) := by
+    rcases hC : C.val.1 (.inl 0) with i | t
     · exact absurd hC (hext.1 0 i)
     · rw [hX t]
   refine ⟨h0, ?_⟩
-  rcases hC : C.1.1 (.inr (gaugeFv hκg)) with i | t
+  rcases hC : C.val.1 (.inr (gaugeFv hκg)) with i | t
   · rw [Subsingleton.elim i 0]
   · rw [hX t] at hC
-    exact absurd (C.1.1.injective (hC.trans h0.symm)) Sum.inr_ne_inl
+    exact absurd (C.val.1.injective (hC.trans h0.symm)) Sum.inr_ne_inl
 
 /-- Without internal fermion lines. -/
 theorem isEmpty_fermionLine_of_photonCt {C : Contraction 1 1 κ} (hext : ExternalsAttached C) :
@@ -167,11 +167,11 @@ each other, and the counterterm is disconnected. -/
 theorem exists_isPhotonCtLeg {C : Contraction 1 1 κ} (hext : ExternalsAttached C)
     (hconn : VerticesConnected C) : ∃ j, IsPhotonCtLeg hκh C j := by
   have hS := ps_cases_photonCt hgh hκg hκh
-  rcases hC : C.1.2 (.inl 0) with i | s
+  rcases hC : C.val.2 (.inl 0) with i | s
   · exact absurd hC (hext.2 0 i)
   rcases hS s with rfl | rfl | rfl
   · exfalso
-    have hg' : C.1.2 (.inr (gaugePs hκg)) = .inl 0 := by rw [← hC, (C.2 _).1]
+    have hg' : C.val.2 (.inr (gaugePs hκg)) = .inl 0 := by rw [← hC, (C.property _).1]
     obtain ⟨w, hw⟩ : ∃ w : Fin 2, h ≠ w := ⟨g, hgh.symm⟩
     refine not_verticesConnected_of_forall_not_crosses hw
       (forall_not_crosses_of_isolated (fun t s hts => ?_) (fun a b hab => ?_)) hconn
@@ -182,8 +182,8 @@ theorem exists_isPhotonCtLeg {C : Contraction 1 1 κ} (hext : ExternalsAttached 
         exact absurd hab Sum.inl_ne_inr
       all_goals
         rcases hS b with rfl | rfl | rfl
-        · have h2 := congrArg C.1.2 hab
-          rw [(C.2 _).1, hg'] at h2
+        · have h2 := congrArg C.val.2 hab
+          rw [(C.property _).1, hg'] at h2
           exact absurd h2 Sum.inr_ne_inl
         all_goals exact ⟨fun _ => rfl, fun _ => rfl⟩
   · exact ⟨0, hC⟩
@@ -196,23 +196,23 @@ variable {C : Contraction 1 1 κ} {j : Fin 2}
 omit hgh hκg in
 /-- The photon field `j` of the counterterm is contracted with the external photon. -/
 theorem snd_photonCtPs (hC : IsPhotonCtLeg hκh C j) :
-    C.1.2 (.inr (photonCtPs hκh j)) = .inl 0 := by
-  rw [← hC, (C.2 _).1]
+    C.val.2 (.inr (photonCtPs hκh j)) = .inl 0 := by
+  rw [← hC, (C.property _).1]
 
 /-- The other photon field of the counterterm is contracted with that of the gauge vertex. -/
 theorem snd_gaugePs (hC : IsPhotonCtLeg hκh C j) :
-    C.1.2 (.inr (gaugePs hκg)) = .inr (photonCtPs hκh (otherIdx j)) := by
+    C.val.2 (.inr (gaugePs hκg)) = .inr (photonCtPs hκh (otherIdx j)) := by
   have hS := ps_cases_photonCt hgh hκg hκh
-  rcases h' : C.1.2 (.inr (gaugePs hκg)) with i | s
+  rcases h' : C.val.2 (.inr (gaugePs hκg)) with i | s
   · rw [Subsingleton.elim i 0, ← hC.snd_photonCtPs hκh] at h'
-    exact absurd (Sum.inr_injective (C.1.2.injective h'))
+    exact absurd (Sum.inr_injective (C.val.2.injective h'))
       (gaugePs_ne_photonCtPs hgh hκg hκh j)
   · have hsj : ∀ k, s = photonCtPs hκh k → k ≠ j := by
       rintro k rfl rfl
       rw [← hC] at h'
-      exact Sum.inr_ne_inl (C.1.2.injective h')
+      exact Sum.inr_ne_inl (C.val.2.injective h')
     rcases hS s with rfl | rfl | rfl
-    · exact absurd h' (C.2 _).2
+    · exact absurd h' (C.property _).2
     · rw [← eq_otherIdx_of_ne j 0 (hsj 0 rfl)]
     · rw [← eq_otherIdx_of_ne j 1 (hsj 1 rfl)]
 
@@ -222,9 +222,9 @@ def photonLine (hC : IsPhotonCtLeg hκh C j) : PhotonLine C :=
 
 /-- The photon line is indexed by one of its two fields, with the other as head. -/
 theorem photonLine_spec (hC : IsPhotonCtLeg hκh C j) :
-    ((hC.photonLine hgh hκg hκh).1 = gaugePs hκg ∧
+    ((hC.photonLine hgh hκg hκh).val = gaugePs hκg ∧
         (hC.photonLine hgh hκg hκh).head = photonCtPs hκh (otherIdx j)) ∨
-      ((hC.photonLine hgh hκg hκh).1 = photonCtPs hκh (otherIdx j) ∧
+      ((hC.photonLine hgh hκg hκh).val = photonCtPs hκh (otherIdx j) ∧
         (hC.photonLine hgh hκg hκh).head = gaugePs hκg) :=
   photonLineOfPair_spec _ _
 
@@ -234,17 +234,17 @@ theorem eq_photonLine (hC : IsPhotonCtLeg hκh C j) (l : PhotonLine C) :
   have hS := ps_cases_photonCt hgh hκg hκh
   refine PhotonLine.eq_of_mem (z := gaugePs hκg) ?_ ?_
   · have hl := l.apply_eq_inr_head
-    rcases hS l.1 with h1 | h1 | h1
+    rcases hS l.val with h1 | h1 | h1
     · exact Or.inl h1
     all_goals
       right
-      obtain ⟨k, hk⟩ : ∃ k, l.1 = photonCtPs hκh k := ⟨_, h1⟩
+      obtain ⟨k, hk⟩ : ∃ k, l.val = photonCtPs hκh k := ⟨_, h1⟩
       rw [hk] at hl
       by_cases hkj : k = j
       · subst hkj
         rw [hC.snd_photonCtPs hκh] at hl
         exact absurd hl Sum.inl_ne_inr
-      · rw [eq_otherIdx_of_ne j k hkj, ← hC.snd_gaugePs hgh hκg hκh, (C.2 _).1] at hl
+      · rw [eq_otherIdx_of_ne j k hkj, ← hC.snd_gaugePs hgh hκg hκh, (C.property _).1] at hl
         exact (Sum.inr_injective hl).symm
   · rcases photonLineOfPair_spec (hC.snd_gaugePs hgh hκg hκh)
       (gaugePs_ne_photonCtPs hgh hκg hκh _) with ⟨h1, -⟩ | ⟨-, h2⟩
@@ -334,7 +334,7 @@ theorem contractionAmplitude_eq (P : Params) (hC : IsPhotonCtLeg hκh C j)
   have hprop : ∀ lor : Wick.PhotonSlot κ → Fin 4,
       QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
           (lineMomentum C ![p'] ![p] ![p' - p] ℓ (.inr (hC.photonLine hgh hκg hκh)))
-          (lor (hC.photonLine hgh hκg hκh).1) (lor (hC.photonLine hgh hκg hκh).head) =
+          (lor (hC.photonLine hgh hκg hκh).val) (lor (hC.photonLine hgh hκg hκh).head) =
         QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (p' - p) (lor (gaugePs hκg))
           (lor (photonCtPs hκh (otherIdx j))) := fun lor =>
     photonPropagator_of_pair (hC.lineMomentum_photonLine hgh hκg hκh hext p' p ℓ) lor
@@ -409,7 +409,7 @@ theorem fermionSign_eq (_hC : IsPhotonCtLeg hκh C j) (hext : ExternalsAttached 
   have hσ := fst_of_photonCt hgh hκg hκh hext
   have hcard : Fintype.card (Wick.FermionVertex κ) = 1 :=
     Fintype.card_eq_one_iff.mpr ⟨gaugeFv hκg, hX⟩
-  have hswap : C.1.1 = Equiv.swap (.inl 0) (.inr (gaugeFv hκg)) := by
+  have hswap : C.val.1 = Equiv.swap (.inl 0) (.inr (gaugeFv hκg)) := by
     ext1 x
     rcases x with i | t
     · rw [Subsingleton.elim i 0, hσ.1, Equiv.swap_apply_left]
@@ -489,7 +489,7 @@ theorem IsPhotonCtLeg.eq_photonCtLeg {C : Contraction 1 1 κ} {j : Fin 2}
   apply Subtype.ext
   apply Prod.ext
   · ext1 x
-    change C.1.1 x = Equiv.swap (Sum.inl 0 : Fin 1 ⊕ Wick.FermionVertex κ) (.inr (gaugeFv hκg)) x
+    change C.val.1 x = Equiv.swap (Sum.inl 0 : Fin 1 ⊕ Wick.FermionVertex κ) (.inr (gaugeFv hκg)) x
     rcases x with i | t
     · rw [Subsingleton.elim i 0, hσ.1, Equiv.swap_apply_left]
     · rw [hX t, hσ.2, Equiv.swap_apply_right]
@@ -497,7 +497,7 @@ theorem IsPhotonCtLeg.eq_photonCtLeg {C : Contraction 1 1 κ} {j : Fin 2}
     rcases x with i | s
     · rw [Subsingleton.elim i 0, hC, hC']
     · have key : ∀ C' : Contraction 1 1 κ, IsPhotonCtLeg hκh C' j →
-          C'.1.2 (.inr s) = (if s = gaugePs hκg then Sum.inr (photonCtPs hκh (otherIdx j))
+          C'.val.2 (.inr s) = (if s = gaugePs hκg then Sum.inr (photonCtPs hκh (otherIdx j))
             else if s = photonCtPs hκh j then Sum.inl 0 else Sum.inr (gaugePs hκg) :
               Fin 1 ⊕ Wick.PhotonSlot κ) := by
         intro C' hC''
@@ -511,7 +511,7 @@ theorem IsPhotonCtLeg.eq_photonCtLeg {C : Contraction 1 1 κ} {j : Fin 2}
             · exact ⟨0, h'⟩
             · exact ⟨1, h'⟩
           rw [eq_otherIdx_of_ne j k (fun h'' => h2 (congrArg _ h'')),
-            ← hC''.snd_gaugePs hgh hκg hκh, (C'.2 _).1]
+            ← hC''.snd_gaugePs hgh hκg hκh, (C'.property _).1]
       rw [key C hC, key _ hC']
 
 /-- **The connected contractions of a gauge vertex and a photon counterterm that are not 1PI**:

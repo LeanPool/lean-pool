@@ -147,7 +147,7 @@ lemma norm_embed (x : v.F) : ‖v.embed x‖ = ‖x‖ := by rfl
 open scoped Classical in
 lemma read_surjective : Function.Surjective v.read := by
   intro y
-  obtain ⟨x,h⟩ := y.2
+  obtain ⟨x,h⟩ := y.property
   exact ⟨x, Subtype.ext h⟩
 
 open scoped Classical in

@@ -28,9 +28,8 @@ checked by the kernel in 4 segments, and every condition by the cover check
 
 namespace Esgk.S4
 
-/-- The chord conditions `(lo, hi, T)`, in the order of the certificate data. -/
-noncomputable def chordConds : LTree (ℚ × ℚ × ℚ) :=
-  s4_ctree% "
+private def chordCondsData01 : String :=
+  "
 487171 4000000 612911 500000 237335583241 4000000000000
 995677 8000000 156583 125000 991372688329 16000000000000
 504351 4000000 1269051 1000000 254369931201 4000000000000
@@ -221,8 +220,10 @@ noncomputable def chordConds : LTree (ℚ × ℚ × ℚ) :=
 272027 800000 1652901 1000000 73998688729 160000000000
 34151 100000 1652901 1000000 1166290801 2500000000
 1371971 4000000 1652901 1000000 1882304424841 4000000000000
-172241 500000 1652901 1000000 29666962081 62500000000
-138391 400000 1652901 1000000 19152068881 40000000000
+172241 500000 1652901 1000000 29666962081 62500000000"
+
+private def chordCondsData02 : String :=
+  "138391 400000 1652901 1000000 19152068881 40000000000
 694959 2000000 1652901 1000000 482968011681 1000000000000
 1395953 4000000 1652901 1000000 1948684778209 4000000000000
 1402013 4000000 1652901 1000000 1965640452169 4000000000000
@@ -304,12 +305,15 @@ noncomputable def chordConds : LTree (ℚ × ℚ × ℚ) :=
 156583 1000000 1445181 1000000 24518235889 250000000000
 "
 
+/-- The chord conditions `(lo, hi, T)`, in the order of the certificate data. -/
+noncomputable def chordConds : LTree (ℚ × ℚ × ℚ) :=
+  s4_ctree% [chordCondsData01, chordCondsData02]
+
 /-- The number of chord conditions. -/
 def nchord : Nat := 271
 
-/-- The natural codes `(lo Q, hi Q, T QT)` of the chord conditions, in the same order. -/
-noncomputable def chordCondCodes : LTree (ℕ × ℕ × ℕ) :=
-  s4_ntree3% "
+private def chordCondCodesData01 : String :=
+  "
 1948684 19613152 3797369331856
 1991354 20042624 3965490753316
 2017404 20304816 4069918899216
@@ -500,8 +504,10 @@ noncomputable def chordCondCodes : LTree (ℕ × ℕ × ℕ) :=
 5440540 26446416 29599475491600
 5464160 26446416 29857044505600
 5487884 26446416 30116870797456
-5511712 26446416 30378969170944
-5535640 26446416 30643310209600
+5511712 26446416 30378969170944"
+
+private def chordCondCodesData02 : String :=
+  "5535640 26446416 30643310209600
 5559672 26446416 30909952747584
 5583812 26446416 31178956451344
 5608052 26446416 31450247234704
@@ -582,6 +588,10 @@ noncomputable def chordCondCodes : LTree (ℕ × ℕ × ℕ) :=
 2472980 23022944 6115630080400
 2505328 23122896 6276668387584
 "
+
+/-- The natural codes `(lo Q, hi Q, T QT)` of the chord conditions, in the same order. -/
+noncomputable def chordCondCodes : LTree (ℕ × ℕ × ℕ) :=
+  s4_ntree3% [chordCondCodesData01, chordCondCodesData02]
 
 /-- The radius-cell table, from `r = 487171/4000000` to `r = 2`. -/
 noncomputable def chordCells : ChordCells :=

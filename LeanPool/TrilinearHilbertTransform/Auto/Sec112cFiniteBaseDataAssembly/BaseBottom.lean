@@ -630,7 +630,8 @@ theorem baseBottom (κ : LocalKernelClass) {G : RealDyadicGrid} {J : ℤ × ℤ}
     · exact (Xgb.val_measurable I).neg
   have hfL : ∀ l, ∀ I ∈ T, MemLp (f l) 2
       (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) :=
-    fun l I hI => lt_of_le_of_lt (hfn l I hI) ENNReal.one_lt_top
+    fun l I hI => (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+      (lt_of_le_of_lt (hfn l I hI) ENNReal.one_lt_top)
   have hUa : ∀ I, MemLp (Ya I - baseHighB Pa Za Xga.coef (fun I l => Xga.atom I l) I) 2
       (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) := by
     intro I; rw [hUaT]; split_ifs with hI

@@ -818,17 +818,17 @@ def unaryGridSemanticStep {m : ℕ}
   if state.done then state
   else
     let nextAccumulator := f state.row state.column :: state.accumulator
-    if hcolumn : state.column.1 + 1 = m then
-      if hrow : state.row.1 + 1 = m then
+    if hcolumn : state.column.val + 1 = m then
+      if hrow : state.row.val + 1 = m then
         { state with accumulator := nextAccumulator, done := true }
       else
         { state with
-            row := ⟨state.row.1 + 1, by omega⟩
+            row := ⟨state.row.val + 1, by omega⟩
             column := ⟨0, by omega⟩
             accumulator := nextAccumulator }
     else
       { state with
-          column := ⟨state.column.1 + 1, by omega⟩
+          column := ⟨state.column.val + 1, by omega⟩
           accumulator := nextAccumulator }
 
 /-- Encodes semantic grid indices, reverse-order accumulator, completion flag, bound, and
@@ -837,8 +837,8 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (bound payload : List Bool) (state : UnaryGridSemanticState m) :
     List Bool :=
   machineUnaryGridGeneratorPack
-    (List.replicate state.row.1 true)
-    (List.replicate state.column.1 true)
+    (List.replicate state.row.val true)
+    (List.replicate state.column.val true)
     (binaryListCode rationalEntryBinaryCode state.accumulator)
     bound [state.done]
     (machineUnaryGridGeneratorCanonicalWord m bound payload)
@@ -847,8 +847,8 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (bound payload : List Bool) (state : UnaryGridSemanticState m) :
     machineUnaryGridGeneratorEntryInput
         (machineUnaryGridGeneratorSemanticCode bound payload state) =
-      pair (List.replicate state.row.1 true)
-        (pair (List.replicate state.column.1 true) payload) := by
+      pair (List.replicate state.row.val true)
+        (pair (List.replicate state.column.val true) payload) := by
   simp [machineUnaryGridGeneratorEntryInput,
     machineUnaryGridGeneratorSemanticCode]
 
@@ -856,10 +856,10 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (bound payload : List Bool) (state : UnaryGridSemanticState m) :
     machineUnaryGridGeneratorNextRow
         (machineUnaryGridGeneratorSemanticCode bound payload state) =
-      List.replicate (state.row.1 + 1) true := by
-  have hlength : state.row.1 + 1 ≤
+      List.replicate (state.row.val + 1) true := by
+  have hlength : state.row.val + 1 ≤
       (machineUnaryGridGeneratorCanonicalWord m bound payload).length := by
-    have hrow : state.row.1 + 1 ≤ m := by omega
+    have hrow : state.row.val + 1 ≤ m := by omega
     have hm : m ≤
         (machineUnaryGridGeneratorCanonicalWord m bound payload).length := by
       simp only [machineUnaryGridGeneratorCanonicalWord, pair_length,
@@ -870,8 +870,8 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
   simp only [machineUnaryGridGeneratorSemanticCode,
     machineUnaryGridGeneratorRow_pack,
     machineUnaryGridGeneratorPayload_pack]
-  have happend : List.replicate state.row.1 true ++ [true] =
-      List.replicate (state.row.1 + 1) true := by
+  have happend : List.replicate state.row.val true ++ [true] =
+      List.replicate (state.row.val + 1) true := by
     rw [show ([true] : List Bool) = List.replicate 1 true by rfl,
       List.replicate_append_replicate]
   rw [happend, List.take_of_length_le (by simpa using! hlength)]
@@ -880,10 +880,10 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (bound payload : List Bool) (state : UnaryGridSemanticState m) :
     machineUnaryGridGeneratorNextColumn
         (machineUnaryGridGeneratorSemanticCode bound payload state) =
-      List.replicate (state.column.1 + 1) true := by
-  have hlength : state.column.1 + 1 ≤
+      List.replicate (state.column.val + 1) true := by
+  have hlength : state.column.val + 1 ≤
       (machineUnaryGridGeneratorCanonicalWord m bound payload).length := by
-    have hcolumn : state.column.1 + 1 ≤ m := by omega
+    have hcolumn : state.column.val + 1 ≤ m := by omega
     have hm : m ≤
         (machineUnaryGridGeneratorCanonicalWord m bound payload).length := by
       simp only [machineUnaryGridGeneratorCanonicalWord, pair_length,
@@ -894,8 +894,8 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
   simp only [machineUnaryGridGeneratorSemanticCode,
     machineUnaryGridGeneratorColumn_pack,
     machineUnaryGridGeneratorPayload_pack]
-  have happend : List.replicate state.column.1 true ++ [true] =
-      List.replicate (state.column.1 + 1) true := by
+  have happend : List.replicate state.column.val true ++ [true] =
+      List.replicate (state.column.val + 1) true := by
     rw [show ([true] : List Bool) = List.replicate 1 true by rfl,
       List.replicate_append_replicate]
   rw [happend, List.take_of_length_le (by simpa using! hlength)]
@@ -905,7 +905,7 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryGridGeneratorColumnCompletesBit
         (machineUnaryGridGeneratorSemanticCode bound payload state) =
-      [decide (state.column.1 + 1 = m)] := by
+      [decide (state.column.val + 1 = m)] := by
   rw [machineUnaryGridGeneratorColumnCompletesBit,
     machineUnaryGridGeneratorNextColumn_semanticCode,
     machineUnaryGridGeneratorStateDimension]
@@ -919,7 +919,7 @@ def machineUnaryGridGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryGridGeneratorRowCompletesBit
         (machineUnaryGridGeneratorSemanticCode bound payload state) =
-      [decide (state.row.1 + 1 = m)] := by
+      [decide (state.row.val + 1 = m)] := by
   rw [machineUnaryGridGeneratorRowCompletesBit,
     machineUnaryGridGeneratorNextRow_semanticCode,
     machineUnaryGridGeneratorStateDimension]
@@ -932,8 +932,8 @@ theorem machineUnaryGridGeneratorStep_semanticCode {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool) (state : UnaryGridSemanticState m)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hlarge :
       (binaryListCode rationalEntryBinaryCode
@@ -959,8 +959,8 @@ theorem machineUnaryGridGeneratorStep_semanticCode {m : ℕ}
         machineUnaryGridGeneratorAccumulator_pack,
         machineUnaryGridGeneratorBound_pack, binaryListCode]
       exact List.take_of_length_le hlarge
-    by_cases hcolumn : column.1 + 1 = m
-    · by_cases hrow : row.1 + 1 = m
+    by_cases hcolumn : column.val + 1 = m
+    · by_cases hrow : row.val + 1 = m
       · have hdoneFalse :
             machineHeadBit (machineUnaryGridGeneratorDone
               (machineUnaryGridGeneratorSemanticCode bound payload
@@ -1008,7 +1008,7 @@ theorem machineUnaryGridGeneratorStep_semanticCode {m : ℕ}
 
 /-- The row-major grid ordinal `row * m + column`. -/
 def unaryGridOrdinal {m : ℕ} (row column : Fin m) : ℕ :=
-  row.1 * m + column.1
+  row.val * m + column.val
 
 theorem unaryGridOrdinal_lt_square {m : ℕ}
     (row column : Fin m) : unaryGridOrdinal row column < m * m := by
@@ -1021,49 +1021,49 @@ theorem unaryGridOrdinal_injective (m : ℕ) :
   intro a b hab
   have hmod := congrArg (fun q : ℕ => q % m) hab
   have hmpos : 0 < m := Nat.zero_lt_of_lt a.1.isLt
-  have hmodA : unaryGridOrdinal a.1 a.2 % m = a.2.1 := by
+  have hmodA : unaryGridOrdinal a.1 a.2 % m = a.2.val := by
     simp [unaryGridOrdinal, Nat.add_mod, Nat.mod_eq_of_lt a.2.isLt]
-  have hmodB : unaryGridOrdinal b.1 b.2 % m = b.2.1 := by
+  have hmodB : unaryGridOrdinal b.1 b.2 % m = b.2.val := by
     simp [unaryGridOrdinal, Nat.add_mod, Nat.mod_eq_of_lt b.2.isLt]
-  have hcolumn : a.2.1 = b.2.1 := by
+  have hcolumn : a.2.val = b.2.val := by
     calc
-      a.2.1 = unaryGridOrdinal a.1 a.2 % m := hmodA.symm
+      a.2.val = unaryGridOrdinal a.1 a.2 % m := hmodA.symm
       _ = unaryGridOrdinal b.1 b.2 % m := hmod
-      _ = b.2.1 := hmodB
-  have hrowMul : a.1.1 * m = b.1.1 * m := by
+      _ = b.2.val := hmodB
+  have hrowMul : a.1.val * m = b.1.val * m := by
     simp only [unaryGridOrdinal] at hab
     rw [hcolumn] at hab
     exact Nat.add_right_cancel hab
-  have hrow : a.1.1 = b.1.1 :=
+  have hrow : a.1.val = b.1.val :=
     Nat.mul_right_cancel hmpos hrowMul
   exact Prod.ext (Fin.ext hrow) (Fin.ext hcolumn)
 
 theorem unaryGridOrdinal_nextColumn {m : ℕ}
-    (row column : Fin m) (hcolumn : column.1 + 1 ≠ m) :
+    (row column : Fin m) (hcolumn : column.val + 1 ≠ m) :
     unaryGridOrdinal row
-        ⟨column.1 + 1, show column.1 + 1 < m by omega⟩ =
+        ⟨column.val + 1, show column.val + 1 < m by omega⟩ =
       unaryGridOrdinal row column + 1 := by
   rw [unaryGridOrdinal, unaryGridOrdinal]
-  change row.1 * m + (column.1 + 1) =
-    row.1 * m + column.1 + 1
+  change row.val * m + (column.val + 1) =
+    row.val * m + column.val + 1
   ring
 
 theorem unaryGridOrdinal_nextRow {m : ℕ}
-    (row column : Fin m) (hcolumn : column.1 + 1 = m)
-    (hrow : row.1 + 1 ≠ m) :
+    (row column : Fin m) (hcolumn : column.val + 1 = m)
+    (hrow : row.val + 1 ≠ m) :
     unaryGridOrdinal
-        ⟨row.1 + 1, show row.1 + 1 < m by omega⟩
+        ⟨row.val + 1, show row.val + 1 < m by omega⟩
         ⟨0, show 0 < m by omega⟩ =
       unaryGridOrdinal row column + 1 := by
   rw [unaryGridOrdinal, unaryGridOrdinal]
-  change (row.1 + 1) * m + 0 = row.1 * m + column.1 + 1
+  change (row.val + 1) * m + 0 = row.val * m + column.val + 1
   calc
-    (row.1 + 1) * m + 0 = row.1 * m + m := by ring
-    _ = row.1 * m + column.1 + 1 := by omega
+    (row.val + 1) * m + 0 = row.val * m + m := by ring
+    _ = row.val * m + column.val + 1 := by omega
 
 theorem unaryGridOrdinal_last {m : ℕ}
-    (row column : Fin m) (hcolumn : column.1 + 1 = m)
-    (hrow : row.1 + 1 = m) :
+    (row column : Fin m) (hcolumn : column.val + 1 = m)
+    (hrow : row.val + 1 = m) :
     unaryGridOrdinal row column + 1 = m * m := by
   simp [unaryGridOrdinal]
   nlinarith
@@ -1096,10 +1096,10 @@ theorem unaryGridPrefix_succ_of_ordinal {m k : ℕ}
     let ij : Fin m × Fin m := (row, column)
     have hfin : (⟨k, hk'⟩ : Fin (m * m)) = finProdFinEquiv ij := by
       apply Fin.ext
-      change k = column.1 + m * row.1
+      change k = column.val + m * row.val
       calc
-        k = row.1 * m + column.1 := hordinal.symm
-        _ = column.1 + m * row.1 := by ring
+        k = row.val * m + column.val := hordinal.symm
+        _ = column.val + m * row.val := by ring
     simp only [unaryGridValues, List.getElem_ofFn]
     rw [hfin, Equiv.symm_apply_apply]
   rw [unaryGridPrefix, unaryGridPrefix]
@@ -1142,8 +1142,8 @@ theorem unaryGridSemanticStep_valueInvariant {m k : ℕ}
           (unaryGridPrefix f (k + 1)).reverse := by
       rw [hprefix, List.reverse_append, haccumulator]
       rfl
-    by_cases hcolumn : state.column.1 + 1 = m
-    · by_cases hrow : state.row.1 + 1 = m
+    by_cases hcolumn : state.column.val + 1 = m
+    · by_cases hrow : state.row.val + 1 = m
       · have hstep : unaryGridSemanticStep f state =
             { state with
               accumulator := f state.row state.column :: state.accumulator
@@ -1164,7 +1164,7 @@ theorem unaryGridSemanticStep_valueInvariant {m k : ℕ}
             List.take_of_length_le (by simp)]
       · have hstep : unaryGridSemanticStep f state =
             { state with
-              row := ⟨state.row.1 + 1, by omega⟩
+              row := ⟨state.row.val + 1, by omega⟩
               column := ⟨0, by omega⟩
               accumulator := f state.row state.column :: state.accumulator } := by
           simp [unaryGridSemanticStep, hdone, hcolumn, hrow]
@@ -1175,7 +1175,7 @@ theorem unaryGridSemanticStep_valueInvariant {m k : ℕ}
           hordinal]
     · have hstep : unaryGridSemanticStep f state =
           { state with
-            column := ⟨state.column.1 + 1, by omega⟩
+            column := ⟨state.column.val + 1, by omega⟩
             accumulator := f state.row state.column :: state.accumulator } := by
         simp [unaryGridSemanticStep, hdone, hcolumn]
       rw [hstep]
@@ -1254,8 +1254,8 @@ theorem machineUnaryGridGeneratorIterate_semanticCode {m : ℕ}
     (hm : 0 < m) (entry : List Bool → List Bool)
     (f : Fin m → Fin m → ℚ) (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode rationalEntryBinaryCode (unaryGridValues f)).length ≤
@@ -1291,8 +1291,8 @@ theorem machineUnaryGridGeneratorReversedCode_encode_of_bound {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode rationalEntryBinaryCode (unaryGridValues f)).length ≤
@@ -1324,8 +1324,8 @@ theorem machineUnaryGridGeneratorCode_encode_of_bound {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode rationalEntryBinaryCode (unaryGridValues f)).length ≤

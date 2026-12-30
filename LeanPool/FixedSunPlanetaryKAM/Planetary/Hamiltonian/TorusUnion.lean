@@ -235,7 +235,7 @@ theorem torus_union_lower {E : Set (Fin d → ℝ)} (hE : NullMeasurableSet E) {
   · by_contra h
     rw [not_lt, nonpos_iff_eq_zero] at h
     rw [h, mul_zero] at hup
-    exact hV.ne' (le_zero_iff.1 hup)
+    exact hV.ne' (nonpos_iff_eq_zero.1 hup)
   · exact lt_of_lt_of_le (ENNReal.mul_pos hc hE0.ne') hlow'
   · by_contra h
     rw [not_lt, top_le_iff] at h

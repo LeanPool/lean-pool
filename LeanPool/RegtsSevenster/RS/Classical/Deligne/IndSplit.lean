@@ -203,7 +203,7 @@ private theorem assembleE_coe_mem (es : {x // x ∈ s} ≃ Fin a)
 private theorem assembleE_coe_compl (es : {x // x ∈ s} ≃ Fin a)
     (ec : {x // x ∈ sᶜ} ≃ Fin b) (u : {x // x ∈ sᶜ}) :
     assembleE es ec ↑u = Fin.natAdd a (ec u) := by
-  have hu : ¬ (↑u : Fin n) ∈ s := Finset.mem_compl.mp u.2
+  have hu : ¬ (↑u : Fin n) ∈ s := Finset.mem_compl.mp u.property
   have hval : ((Equiv.subtypeEquivRight
       (fun x => Iff.symm (Finset.mem_compl (a := x))))
         ⟨↑u, hu⟩ : {x // x ∈ sᶜ}) = u :=
@@ -250,7 +250,7 @@ private theorem assembled_invariant (es : {x // x ∈ s} ≃ Fin a)
     show (assembleE es ec) x = Fin.castAdd b (es ⟨x, hx⟩) from
       assembleE_coe_mem es ec ⟨x, hx⟩,
     blockEmbed_castAdd, assembleE_symm_castAdd]
-  exact (es.symm _).2
+  exact (es.symm _).property
 
 end Assemble
 
@@ -467,11 +467,11 @@ private theorem diagramSchur_add_aux (lam : YoungDiagram)
     (t t' : ℕ → ℂ) :
     diagramSchur lam (fun c => t c + t' c) =
       ∑ a ∈ (Finset.range (lam.card + 1)).attach,
-        ((a.1.factorial : ℂ) * ((lam.card - a.1).factorial : ℂ))⁻¹ *
-          ∑ σ : Equiv.Perm (Fin a.1),
-            ∑ τ : Equiv.Perm (Fin (lam.card - a.1)),
+        ((a.val.factorial : ℂ) * ((lam.card - a.val).factorial : ℂ))⁻¹ *
+          ∑ σ : Equiv.Perm (Fin a.val),
+            ∑ τ : Equiv.Perm (Fin (lam.card - a.val)),
               jtChar lam (permCast (Nat.add_sub_cancel'
-                  (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.2)))
+                  (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.property)))
                   (blockEmbed σ τ)) *
                 (cycleFun t σ * cycleFun t' τ) := by
   classical
@@ -511,9 +511,9 @@ private theorem diagramSchur_add_aux (lam : YoungDiagram)
             cycleFunG t' (permRestrict π sᶜ)))]
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
-  have hle : a.1 ≤ lam.card :=
-    Nat.lt_succ_iff.mp (Finset.mem_range.mp a.2)
-  have hab : lam.card = a.1 + (lam.card - a.1) :=
+  have hle : a.val ≤ lam.card :=
+    Nat.lt_succ_iff.mp (Finset.mem_range.mp a.property)
+  have hab : lam.card = a.val + (lam.card - a.val) :=
     (Nat.add_sub_cancel' hle).symm
   rw [Finset.sum_congr rfl fun s hs =>
     sum_invariant_eq lam rfl hab t t' s
@@ -522,8 +522,8 @@ private theorem diagramSchur_add_aux (lam : YoungDiagram)
         (Finset.mem_filter.mp hs).2])]
   rw [Finset.sum_const]
   rw [show (Finset.univ.filter
-      (fun s : Finset (Fin lam.card) => s.card = a.1)) =
-      Finset.powersetCard a.1 (Finset.univ : Finset (Fin lam.card))
+      (fun s : Finset (Fin lam.card) => s.card = a.val)) =
+      Finset.powersetCard a.val (Finset.univ : Finset (Fin lam.card))
       from by
     rw [Finset.powersetCard_eq_filter, Finset.powerset_univ]]
   rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin,
@@ -540,30 +540,30 @@ its parts sum to the size of the diagram. -/
 theorem diagramSchur_add (lam : YoungDiagram) (t t' : ℕ → ℂ) :
     diagramSchur lam (fun c => t c + t' c) =
       ∑ ab ∈ (Finset.antidiagonal lam.card).attach,
-        ∑ μ : Shape ab.1.1, ∑ ν : Shape ab.1.2,
-          indMult ⟨lam, (Finset.mem_antidiagonal.mp ab.2).symm⟩ μ ν *
+        ∑ μ : Shape ab.val.1, ∑ ν : Shape ab.val.2,
+          indMult ⟨lam, (Finset.mem_antidiagonal.mp ab.property).symm⟩ μ ν *
             diagramSchur μ.val t * diagramSchur ν.val t' := by
   classical
   rw [diagramSchur_add_aux lam t t']
   rw [Finset.sum_congr rfl fun a _ =>
     pairSum_expand lam
       ((Nat.add_sub_cancel'
-        (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.2))).symm) t t']
+        (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.property))).symm) t t']
   refine Finset.sum_nbij'
-    (fun a => ⟨(a.1, lam.card - a.1), Finset.mem_antidiagonal.mpr
+    (fun a => ⟨(a.val, lam.card - a.val), Finset.mem_antidiagonal.mpr
       (Nat.add_sub_cancel'
-        (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.2)))⟩)
-    (fun ab => ⟨ab.1.1, Finset.mem_range.mpr (Nat.lt_succ_of_le
+        (Nat.lt_succ_iff.mp (Finset.mem_range.mp a.property)))⟩)
+    (fun ab => ⟨ab.val.1, Finset.mem_range.mpr (Nat.lt_succ_of_le
       (le_of_add_le_left
-        (le_of_eq (Finset.mem_antidiagonal.mp ab.2))))⟩)
+        (le_of_eq (Finset.mem_antidiagonal.mp ab.property))))⟩)
     ?_ ?_ ?_ ?_ ?_
   · exact fun a _ => Finset.mem_attach _ _
   · exact fun ab _ => Finset.mem_attach _ _
   · exact fun a _ => Subtype.ext rfl
   · intro ab _
     refine Subtype.ext ?_
-    have h := Finset.mem_antidiagonal.mp ab.2
-    have h2 : lam.card - ab.1.1 = ab.1.2 := by omega
+    have h := Finset.mem_antidiagonal.mp ab.property
+    have h2 : lam.card - ab.val.1 = ab.val.2 := by omega
     exact Prod.ext rfl h2
   · exact fun a _ => rfl
 

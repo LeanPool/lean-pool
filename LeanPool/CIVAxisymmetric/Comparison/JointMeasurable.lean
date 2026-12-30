@@ -66,12 +66,12 @@ theorem exists_compact_exhaustion_of_isOpen {I : Set ℝ} (hI : IsOpen I) :
   have hSC : SigmaCompactSpace I := inferInstance
   refine ⟨fun n => (Subtype.val : I → ℝ) '' compactCovering I n, ?_, ?_, ?_, ?_⟩
   · intro n
-    exact (isCompact_compactCovering I n).image continuous_subtype_val
+    exact (isCompact_compactCovering I n).image continuous_subtypeVal
   · intro p q hpq
     exact image_mono (compactCovering_subset I hpq)
   · intro n
     rintro x ⟨a, -, rfl⟩
-    exact a.2
+    exact a.property
   · rw [← Set.image_iUnion, iUnion_compactCovering, Set.image_univ, Subtype.range_val]
 
 /-! ## Part 1: the `x`-independent good time set -/

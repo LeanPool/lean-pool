@@ -47,7 +47,8 @@ private theorem ereal_rate_tendsto_corrected (μ : Measure ℝ)
         ((⌊(n : ℝ) * (x.1 : ℝ)⌋₊ + ⌊(n : ℝ) * (x.2 : ℝ)⌋₊ : ℕ) : ℝ) * (∫ t : ℝ, t ∂μ)) /
         (n : ℝ) : ℝ) : EReal))
       atTop (𝓝 (A + (((-(((x.1 : ℝ) + (x.2 : ℝ)) * (∫ t : ℝ, t ∂μ))) : ℝ) : EReal))) := by
-  have hlen := ((tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.property x.2.property).mul_const
+  have hlen := ((tendsto_floor_pair_length (x.1 : ℝ)
+      (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg).mul_const
     (∫ t : ℝ, t ∂μ)).neg
   refine Tendsto.congr (fun n => ?_) (ereal_rate_tendsto_add_real hA (EReal.tendsto_coe.mpr hlen))
   rw [← EReal.coe_add]
@@ -63,7 +64,8 @@ private theorem ereal_rate_lower_bound (μ : Measure ℝ) [IsProbabilityMeasure 
       atTop (𝓝 (g x)))
     (x : Quadrant) :
     (((((x.1 : ℝ) + (x.2 : ℝ)) * (∫ t : ℝ, t ∂μ)) : ℝ) : EReal) ≤ g x := by
-  have hlen := (tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.property x.2.property).mul_const
+  have hlen := (tendsto_floor_pair_length (x.1 : ℝ)
+      (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg).mul_const
     (∫ t : ℝ, t ∂μ)
   refine le_of_tendsto_of_tendsto' (EReal.tendsto_coe.mpr hlen) (hE x) (fun n => ?_)
   rw [EReal.coe_le_coe_iff]
@@ -142,10 +144,10 @@ theorem ereal_expected_rate_superadditive (μ : Measure ℝ) [IsProbabilityMeasu
       ((⌊(n : ℝ) * (y.1 : ℝ)⌋₊ + ⌊(n : ℝ) * (y.2 : ℝ)⌋₊ : ℕ) : ℝ) -
       ((⌊(n : ℝ) * ((x + y).1 : ℝ)⌋₊ + ⌊(n : ℝ) * ((x + y).2 : ℝ)⌋₊ : ℕ) : ℝ)) *
       (∫ t : ℝ, t ∂μ)) / (n : ℝ))) atTop (𝓝 0) := by
-    have h := ((((tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.property x.2.property).add
-      (tendsto_floor_pair_length (y.1 : ℝ) (y.2 : ℝ) y.1.property y.2.property)).sub
-      (tendsto_floor_pair_length ((x + y).1 : ℝ) ((x + y).2 : ℝ) (x + y).1.property
-        (x + y).2.property)).mul_const (∫ t : ℝ, t ∂μ))
+    have h := ((((tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ) x.1.val_nonneg x.2.val_nonneg).add
+      (tendsto_floor_pair_length (y.1 : ℝ) (y.2 : ℝ) y.1.val_nonneg y.2.val_nonneg)).sub
+      (tendsto_floor_pair_length ((x + y).1 : ℝ) ((x + y).2 : ℝ) (x + y).1.val_nonneg
+        (x + y).2.val_nonneg)).mul_const (∫ t : ℝ, t ∂μ))
     have hzero : ((((x.1 : ℝ) + (x.2 : ℝ)) + ((y.1 : ℝ) + (y.2 : ℝ))) -
         (((x + y).1 : ℝ) + ((x + y).2 : ℝ))) * (∫ t : ℝ, t ∂μ) = 0 := by
       simp only [Prod.fst_add, Prod.snd_add, NNReal.coe_add]
@@ -208,7 +210,7 @@ private theorem ereal_rate_floor_scale_le (n : ℕ) (c t : ℝ≥0) :
   have hlo : ((⌊(n : ℝ) * (c : ℝ)⌋₊ : ℕ) : ℝ) ≤ (n : ℝ) * (c : ℝ) :=
     Nat.floor_le (by positivity)
   calc ((⌊(n : ℝ) * (c : ℝ)⌋₊ : ℕ) : ℝ) * (t : ℝ) ≤ ((n : ℝ) * (c : ℝ)) * (t : ℝ) :=
-        mul_le_mul_of_nonneg_right hlo t.2
+        mul_le_mul_of_nonneg_right hlo t.val_nonneg
     _ = (n : ℝ) * ((c : ℝ) * (t : ℝ)) := by ring
 
 /-- Infinite limits along a subsequence: if `F j / j` tends to `+infinity` and `k n / n` tends to
@@ -252,8 +254,8 @@ theorem ereal_expected_rate_smul (μ : Measure ℝ) [IsProbabilityMeasure μ]
     rw [Prod.smul_fst, smul_eq_mul, NNReal.coe_mul]
   have hc2 : ((c • x).2 : ℝ) = (c : ℝ) * (x.2 : ℝ) := by
     rw [Prod.smul_snd, smul_eq_mul, NNReal.coe_mul]
-  have hlenc := (tendsto_floor_pair_length ((c • x).1 : ℝ) ((c • x).2 : ℝ) (c • x).1.property
-    (c • x).2.property).mul_const (∫ t : ℝ, t ∂μ)
+  have hlenc := (tendsto_floor_pair_length ((c • x).1 : ℝ) ((c • x).2 : ℝ) (c • x).1.val_nonneg
+    (c • x).2.val_nonneg).mul_const (∫ t : ℝ, t ∂μ)
   have hB : Monotone (fun z : ℕ × ℕ => (∫ ω : Environment, lastPassage ω 0 z ∂environmentLaw μ) -
       ((z.1 + z.2 : ℕ) : ℝ) * (∫ t : ℝ, t ∂μ)) :=
     fun z w hzw => integral_lastPassage_corrected_monotone μ hμ z w hzw.1 hzw.2
@@ -270,7 +272,7 @@ theorem ereal_expected_rate_smul (μ : Measure ℝ) [IsProbabilityMeasure μ]
       simpa only [mul_comm] using tendsto_nat_floor_mul_atTop (c : ℝ) hc0
     have hkr : Tendsto (fun n : ℕ => ((⌊(n : ℝ) * (c : ℝ)⌋₊ : ℕ) : ℝ) / (n : ℝ)) atTop
         (𝓝 (c : ℝ)) :=
-      tendsto_nat_floor_mul_div_nat (c : ℝ) c.property
+      tendsto_nat_floor_mul_div_nat (c : ℝ) c.val_nonneg
     have hsub := ereal_rate_top_subseq (F := fun j : ℕ => (∫ ω : Environment, lastPassage ω 0
         (⌊(j : ℝ) * (x.1 : ℝ)⌋₊, ⌊(j : ℝ) * (x.2 : ℝ)⌋₊) ∂environmentLaw μ) -
         ((⌊(j : ℝ) * (x.1 : ℝ)⌋₊ + ⌊(j : ℝ) * (x.2 : ℝ)⌋₊ : ℕ) : ℝ) * (∫ t : ℝ, t ∂μ))

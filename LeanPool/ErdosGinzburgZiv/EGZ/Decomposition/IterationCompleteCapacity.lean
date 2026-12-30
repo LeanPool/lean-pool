@@ -59,7 +59,7 @@ theorem card_complete_events_le_of_lineage
   rw [hevent e] at hr
   change (D.step (time e)).node y ≠ node e
   rw [hstep e]
-  exact hr y.1 (by rw [hlevel e]; exact y.2)
+  exact hr y.val (by rw [hlevel e]; exact y.property)
 
 theorem card_even_color_events_le_stopped
     {s : ℕ → State p d f} {ε : ℝ} {δ : ℕ → ℝ} {g : ℕ → ℕ}
@@ -138,7 +138,7 @@ theorem card_complete_events_le (time : E → ℕ) (htime : Function.Injective t
   intro e y
   have hr := (P (time e)).resolves
   rw [hevent e] at hr
-  exact hr y.1 (by rw [hlevel e]; exact y.2)
+  exact hr y.val (by rw [hlevel e]; exact y.property)
 
 /-- The finite family may be specified just by its complete-event color. -/
 theorem card_even_color_events_le (hL : L < (d + 1) ^ 2)

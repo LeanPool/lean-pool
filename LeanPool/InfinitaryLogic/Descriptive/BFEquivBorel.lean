@@ -150,7 +150,7 @@ theorem bfEquivSet_measurableSet
       exact @BFEquiv.limit L ℕ p.1.toStructure ℕ p.2.toStructure n β hβ_limit a b
     rw [this]
     have := InfinitaryLogic.countable_Iio_of_lt_omega1 β hα
-    exact MeasurableSet.iInter fun γ => ih γ.1 γ.2 (lt_trans γ.2 hα) n a b
+    exact MeasurableSet.iInter fun γ => ih γ.val γ.property (lt_trans γ.property hα) n a b
 
 end Language
 

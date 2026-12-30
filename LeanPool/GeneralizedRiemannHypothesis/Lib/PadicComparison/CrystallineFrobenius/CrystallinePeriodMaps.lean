@@ -83,21 +83,21 @@ lemma ellAdicCohom.continuous_galoisAction n K [Field K] [Algebra K Ω] [Algebra
   let L := (l ∘ₗ (galoisAction ..) g₀).restrictScalars ℤ_[p] ∘ₗ (TensorProduct.mk ..) a
   obtain ⟨k, b, q, w⟩ := (((tendsto_pow_atTop_nhds_zero_of_norm_lt_one Padic.norm_p_lt_one
     ).eventually (((Submodule.isCompact_of_fg
-    (.map L (finite_padic_cohomology n).1)).isVonNBounded ℚ_[p] hU).eventually_nhds_zero
+    (.map L (finite_padic_cohomology n).fg_top)).isVonNBounded ℚ_[p] hU).eventually_nhds_zero
     (mem_of_mem_nhds hU))).and (.of_forall exists_ellAdicCoeff_modShortExact_pow)).exists
   obtain ⟨s, z, ht⟩ := ((isProperOver_pointsToBase Y.hom).isCohomContinuous.isFilteredColimit_adjoin
     _ Ω (𝟙 _) n).2 (t.push _ q n)
-  filter_upwards [s.eventually_all.2 fun b _ ↦ (G.6 b).mem_nhds rfl] with g hg
+  filter_upwards [s.eventually_all.2 fun b _ ↦ (G.isOpen_stabilizer b).mem_nhds rfl] with g hg
   simp only [Functor.op_obj, LinearMap.coe_comp, Set.mem_preimage, map_mul, FunLike.coe_mul_eq_comp]
   refine (w.exists_smul_eq_of_push_eq_zero _ ?_).elim fun _ e ↦
     map_sub L .. ▸ congr(L $e) ▸ by simpa using! b (by simp)
   erw [map_sub, sub_eq_zero, ← H.map_push, ← ht, ← HV.map_comp, ← Functor.map_comp, ← op_comp]
-  congr with a; exact (g.toAlgHom.restrictScalars R).adjoin_le_equalizer 1 hg a.2
+  congr with a; exact (g.toAlgHom.restrictScalars R).adjoin_le_equalizer 1 hg a.property
 
 open TensorProduct Function AlgebraicGeometry Functor AlgebraTensorModule Comparison PadicTest
   Module
 variable {p : _} [ThePrime p] {R : CommRingCat} [Algebra R OC] [Algebra R Ω] {e : Ω →+* PadicAlgCl
-  p} (he : ∀ r, e (algebraMap R Ω r) = (algebraMap R OC r).1) {S} [CommRing S] [Algebra Ainf S]
+  p} (he : ∀ r, e (algebraMap R Ω r) = (algebraMap R OC r).val) {S} [CommRing S] [Algebra Ainf S]
   [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p] Ainf S] (K) [CommRing K] [Algebra S K] [Algebra ℚ_[p] K]
   [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] K] [IsScalarTower ℤ_[p] S K] {Ψ} (θ :
   asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K ≅ Ψ) (n) {Γ} [Group Γ] [MulSemiringAction Γ Ω]
@@ -121,29 +121,31 @@ lemma exists_period_map [Flat S K] (h : IsPeriodRingPair p S K) : ∃ J : ∀ Y,
   K ⊗[ℤ_[p]] ellAdicCohom R Ω n ⟨Y⟩ →ₗ[K] H _ _ n, (∀ W Y (f : W ⟶ Y) x,
   J W ((((ellAdicCohom ..).map f.op).hom.restrictScalars _).baseChange _ x) = .map _ (freeAb.map
   (testPoints.map f)) n (J Y x)) ∧ (∀ Y g σ (β : PadicTest.twist (j g) ⋙ moduleCoeff Ψ ⟶ moduleCoeff
-  Ψ), (∀ c a (w : WittVector p (TiltRing c)), (∀ i, w.coeff i ^ p = w.coeff i) → β c ⟨θ.1 _
-  (a ⊗ₜ .of _ _ (1 ⊗ₜ w))⟩ = ⟨θ.1 c (σ a ⊗ₜ .of _ _ (1 ⊗ₜ w))⟩) → ∀ x, J Y (.map σ (.restrictScalars
+  Ψ), (∀ c a (w : WittVector p (TiltRing c)), (∀ i, w.coeff i ^ p = w.coeff i) → β c ⟨θ.hom _
+  (a ⊗ₜ .of _ _ (1 ⊗ₜ w))⟩ = ⟨θ.hom c (σ a ⊗ₜ .of _ _ (1 ⊗ₜ w))⟩) → ∀ x,
+  J Y (.map σ (.restrictScalars
   _ ((ellAdicCohom.galoisAction ..) g)) x) = (of _ β).pull (freeAbMap (whiskerRight
   (toTwistAlg he hj g) _)) n (J Y x)) ∧ ∀ Y [IsCharted Y Ω] [IsProper Y.hom], Bijective (J Y) := by
   let E Y := equivOfCompatibleSMul ℚ_[p] ℤ_[p] K K (ellAdicCohom R Ω n ⟨Y⟩) ≪≫ₗ cancelBaseChange ..
   obtain ⟨⟨b, hb, hB⟩, _⟩ := exists_primitive_period_comparison K θ h, Flat.trans ℤ_[p] ℚ_[p] K
   algebraize [(algebraMap _ ℂ_[p]).comp e]
-  let J Y (α : freeAb (testPoints Y) ⟶ _) := pullₗ b α n ∘ₗ baseChangeMap .. ∘ₗ (E Y).1
+  let J Y (α : freeAb (testPoints Y) ⟶ _) := pullₗ b α n ∘ₗ baseChangeMap .. ∘ₗ (E Y).toLinearMap
   have hT Y α a x : J Y α ((E Y).symm (a ⊗ₜ x)) = pull ⟨_,
     whiskerLeft _ (tensorWith.mk _ a _) ≫ coeffMap b⟩ α
     n x := by simpa [J] using! (pull_push ⟨_, _⟩ (h := rfl) ..).trans (Abelian.Ext.comp_mk₀_id _)
   refine ⟨(J · _), fun _ _ _ ↦ ?_, fun _ _ _ β hβ ↦ ?_, fun Y ↦
     (finite_and_primitive_comparison Ω (isAcyclicAt_almostCoeff h.pFlat_smul_eq_zero)
-    Y).elim fun hN P ↦ (hB hN (isAffinelyCovered_algPoints (ι := algFunctor) (·.isTest.2)
+    Y).elim fun hN P ↦ (hB hN (isAffinelyCovered_algPoints (ι :=
+        algFunctor) (·.isTest.isComparableRing)
     _).hasFlatBaseChange finite_padic_cohomology (P.2 he) n).comp ((hN ..).comp (E Y).bijective)⟩
   all_goals refine (reindex_equiv (E _).symm).1.2 (·.inductionOn (fun a x ↦ (hT _ _ _
     (x.map _ _ n)).trans ?_) (by simp_all))
   · simpa [hT] using (map_pull_eq_pull_map ..).symm
-  simp only [op_obj, LinearEquiv.coe_coe, AlgebraTensorModule.rid_symm_apply,
+  simp only [op_obj, LinearEquiv.coe_toLinearMap, AlgebraTensorModule.rid_symm_apply,
     LinearEquiv.refl_symm, LinearEquiv.refl_toLinearMap, LinearMap.id_coe, id_eq,
     TensorProduct.mk_apply, whiskerLeft_twice, MulSemiringAction.toAlgAut_apply,
     ← map_pull_eq_pull_map (Category.id_comp _), H.map_id, hT, pull_trans]
-  refine (congrArg (pull _ · n x) (freeAb.hom_ext fun _ _ ↦ congrArg FreeAbelianGroup.of
+  refine (congrArg (pull _ · n x) (freeAb.hom_ext fun _ _ ↦ congrArg FreeAddCommGroup.of
     (baseChangeOf.ext (congrArg ULift.up (Spec.map_comp_assoc (𝟙 _) ..)) fun x ↦ by
     erw [eq_comm, structMap_twist, smul_coe_Cp,
       hj]; rfl))).trans congr(pull ⟨_, $(?_)⟩ _ n x); ext d ⟨y⟩
@@ -171,11 +173,11 @@ Hⁿ(U, ℤ_ℓ). -/
 lemma ellAdicPull_frobEnd : ellAdicPull n (freeAb.map (mapOnTests (frobEnd hX j))) = 1 := by
   ext; exact congrArg (_ ⊗ₜ ·) ((hasUnivPoints_elements.isBijective n).1 ((map_pull_eq_pull_map
     (by rfl) ..).symm.trans ((H.map_id _).trans (congr($(pull_whiskerRight (⟨fun A ↦
-    ⟨ofHom (frobPow (hX _ A.2) _)⟩, by intros; ext; exact (map_pow ..).symm⟩ : elementsProj
+    ⟨ofHom (frobPow (hX _ A.val) _)⟩, by intros; ext; exact (map_pow ..).symm⟩ : elementsProj
     (testIncl ⋙ U) ⟶ _) ..) _).symm.trans congr(pull ⟨_, $(by
       ext A ⟨⟨⟩⟩
       congrm ⟨WittVector.mk _ (fun i ↦ ⟨_ ∘
-    $(by ext q; simp [q.2.pow_mem_iff_mem, NeZero.pos]), _⟩)⟩)⟩ _ n _)))))
+    $(by ext q; simp [q.isPrime.pow_mem_iff_mem, NeZero.pos]), _⟩)⟩)⟩ _ n _)))))
 
 include hR hℓ hp
 
@@ -192,11 +194,13 @@ lemma congruence_relation [IsProper W.hom] {g} (hg : IsFrob A (p ^ f) g) {I : Ty
   obtain ⟨y, rfl⟩ := (isCohomEquiv_generic_fibre hp hℓ Y).bijective_ellAdicPull.2 x
   let σ i := (MulSemiringAction.toRingHom ..).restrict A A (mem_decompGroup_iff.1
     (pow_mem (inv_mem hg.1) (e i)) · |>.2)
-  let mv i : baseChangeOf .. ⟶ (geomPoints ..) Y := (geomPoints ..).2 (u i) ≫ baseChangeTransition _
+  let mv i : baseChangeOf .. ⟶ (geomPoints ..) Y :=
+      (geomPoints ..).map (u i) ≫ baseChangeTransition _
     (ofHom (σ i)) (by ext r; exact smul_algebraMap _ r)
-  let F i := frobEnd (fun _ x ↦ by simpa using x.2 p hp) (e i * f) ≫
+  let F i := frobEnd (fun _ x ↦ by simpa using x.property p hp) (e i * f) ≫
     (zeroPoints (fibreProd.snd ..) {a : A | A (a : Ω) < 1}).ι ≫ mv i
-  conv_lhs => enter [2, i]; erw [comp, ← freeAb.4, comp, ← freeAb.4, freeAb.4 (mapOnTests
+  conv_lhs => enter [2, i]; erw [comp, ← freeAb.map_comp, comp, ← freeAb.map_comp,
+      freeAb.map_comp (mapOnTests
     (baseChangeTransition _ (ofHom A.subtype) rfl)) (mapOnTests (mv i)), ← comp, ← map_zsmul]
   have := by
     simpa [← comp] using congr(ellAdicPull n $(relationLocus_sum_eq_zero m (mapOnTests <| F ·)) y)
@@ -207,9 +211,10 @@ lemma congruence_relation [IsProper W.hom] {g} (hg : IsFrob A (p ^ f) g) {I : Ty
     IsCohomEquiv ..).bijective_ellAdicPull.1 ((((isProperOver_pointsToBase _).baseChange
     _).isCohomDense_of_coincidences F fun z B x H ↦ ?_).isCohomEquiv.bijective_ellAdicPull.1
     (by simpa [F, ← comp, ellAdicPull_frobEnd])))).trans (map_zero _))
-  have hP i a := z.2 (a - σ i a ^ _) (by simpa [σ] using! (hg.pow (e i)).2 (σ i a) (by simp))
-  exact (@h _ _ (.of_eq_zero Fact.out (by simpa using z.2 p hp)) _ (congr($(z.1.2).1.1 ·).trans <|
-    z.2 _ ·)).mono fun i j h ↦ H (baseChangeOf.ext congr(⟨$h⟩) fun a ↦ by
+  have hP i a := z.property (a - σ i a ^ _) (by simpa [σ] using! (hg.pow (e i)).2 (σ i a) (by simp))
+  exact (@h _ _ (.of_eq_zero Fact.out (by
+      simpa using z.property p hp)) _ (congr($(z.val.property).down.hom' ·).trans <|
+    z.property _ ·)).mono fun i j h ↦ H (baseChangeOf.ext congr(⟨$h⟩) fun a ↦ by
     simpa [← pow_mul'] using! (hP i a).trans (hP j a).symm)
 
 /-- For Y proper and charted over R (`IsCharted`), Ω the algebraic closure of ℚ, A a

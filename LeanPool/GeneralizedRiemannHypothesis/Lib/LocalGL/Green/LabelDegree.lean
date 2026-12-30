@@ -59,12 +59,13 @@ lemma labelChar_degree_bounds (hc :
     rw [map_mul, labelChar_eq_greenTau T i m,
       rankInner_mul_eq_rankInner_skew greenTau_eq_zero_of_dim_ne, pow_add, ← e, ← star_inj]
     simp [z, skew, greenTau, field, Nat.card_fun, ite_div, ite_and, forall_and,
-      ← Nat.card_congr (generalLinearEquiv ..).1, LinearMap.ext_iff] at *; grind⟩
+      ← Nat.card_congr (generalLinearEquiv ..).toEquiv, LinearMap.ext_iff] at *; grind⟩
   rw [← finrank_pi k, rankInner_eq_classInner_simClassOf, classInner, ← star_inj] at e
   simp only [finMean, ↓finsum_eq_sum_of_fintype, ite_mul, simClassOf_out_eq_one_iff,
     Units.val_eq_one, _root_.one_mul, zero_mul, mul_ite, mul_zero, Finset.sum_ite_eq', mem_univ,
     ↓reduceIte, Units.val_one, by simpa [z] using (moebius_and_greenCuspidal_lsmul (V := n → k)
-      z T).1, Lagrange.eval_nodal, zero_sub, prod_neg, Finset.card_range, ↓← Nat.card_congr toLin.1,
+      z T).1, Lagrange.eval_nodal, zero_sub, prod_neg, Finset.card_range,
+      ↓← Nat.card_congr toLin.toEquiv,
     star_mul', star_div₀, RCLike.star_def, RingHomCompTriple.comp_apply, RingHom.id_apply,
     star_pow, star_neg, star_one, star_prod, star_natCast, finrank_fintype_fun_eq_card,
     fieldEq] at e
@@ -80,7 +81,7 @@ lemma labelChar_degree_bounds (hc :
     prod_ne_zero_iff.2 fun i _ ↦ pow_ne_zero i nonzeroK
   have value : (labelChar T c).evalGL (n := n) 1 =
       ((Nat.card (GL n k) / (B : ℝ) / ∏ i ∈ range (card n), (Nat.card k : ℝ) ^ i : ℝ) : ℂ) := by
-    simp only [evalGL, Units.val_one, one_classical, toLin'_one,
+    simp only [evalGL, Units.val_one, one_classical, toLin'_apply', mulVecLin_one,
       ofReal_div, ofReal_prod, ofReal_pow, ofReal_natCast]
     apply (eq_div_iff nonzeroProd).2
     apply (eq_div_iff nonzeroB).2

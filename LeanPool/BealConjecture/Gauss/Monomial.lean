@@ -48,7 +48,7 @@ theorem mon_map [CommMonoid A] [CommMonoid B] (d : ν →₀ ℕ) (x : ν → A)
 
 theorem mon_exp (d : ν →₀ ℕ) (w : ν → ℝ) :
     mon d (Real.exp ∘ w) = Real.exp (wt d w) := by
-  simp [mon, Finsupp.prod, wt, Finsupp.sum, Real.exp_sum, Real.exp_nat_mul]
+  simp [mon, Finsupp.prod, wt, Finsupp.sum, Real.exp_sum, Real.exp_natCast_mul]
 
 theorem mon_radius [CommMonoid A] {F : Type*} [FunLike F A ℝ] [MonoidHomClass F A ℝ]
     {f : F} {x : ν → A} {w : ν → ℝ} (h : ∀ j, f (x j) = Real.exp (w j)) (d : ν →₀ ℕ) :

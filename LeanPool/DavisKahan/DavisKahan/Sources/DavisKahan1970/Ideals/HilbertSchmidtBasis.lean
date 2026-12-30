@@ -188,7 +188,7 @@ theorem approximationNumberEnergy_comp_starProjection
         (LinearMap.mem_range_self T₀.toLinearMap x)).symm
   have hfac4 : T₀ = (A ∘L K.starProjection) ∘L K.subtypeL :=
     ContinuousLinearMap.ext fun x =>
-      congrArg A (Submodule.starProjection_eq_self_iff.mpr x.2).symm
+      congrArg A (Submodule.starProjection_eq_self_iff.mpr x.property).symm
   -- all four structural maps are contractions
   have hsubL : ‖L.subtypeL‖ ≤ 1 := by
     have h : ‖L.subtypeL‖ ≤ 1 :=
@@ -298,7 +298,7 @@ theorem approximationNumberEnergy_comp_basisProjection
     ext y
     constructor
     · rintro ⟨k, rfl⟩
-      exact ⟨_, Finset.mem_coe.mpr (s.equivFin.symm k).2, rfl⟩
+      exact ⟨_, Finset.mem_coe.mpr (s.equivFin.symm k).property, rfl⟩
     · rintro ⟨i, hi, rfl⟩
       exact ⟨s.equivFin ⟨i, Finset.mem_coe.mp hi⟩, by simp⟩
   -- the selected vectors, viewed inside the cutoff subspace
@@ -306,7 +306,7 @@ theorem approximationNumberEnergy_comp_basisProjection
       b ((s.equivFin.symm k : ι)) ∈ Submodule.span 𝕜 (b '' (s : Set ι)) := by
     intro k
     exact Submodule.subset_span
-      ⟨_, Finset.mem_coe.mpr (s.equivFin.symm k).2, rfl⟩
+      ⟨_, Finset.mem_coe.mpr (s.equivFin.symm k).property, rfl⟩
   have hon : Orthonormal 𝕜 (fun k : Fin s.card =>
       (⟨b ((s.equivFin.symm k : ι)), hmem k⟩ :
         Submodule.span 𝕜 (b '' (s : Set ι)))) := hw

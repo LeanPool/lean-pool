@@ -60,7 +60,7 @@ theorem exists_arc_param (_hS : IsSurface S) {Θ : Set S} (f : Circle ≃ₜ Θ)
 of two arcs of
 `bd(Σ) \ N`: the arcs just after it and just before it. -/
 theorem exists_two_arcs (hS : IsSurface S) {N : Set S} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {p : S} (hpN : p ∈ N)
+    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {p : S} (hpN : p ∈ N)
       (hpb : p ∈ bd S) :
     ∃ R₁ ∈ arcComponentsIn (bd S \ N), ∃ R₂ ∈ arcComponentsIn (bd S \ N), R₁ ≠ R₂ ∧ p ∈ tilde R₁
       ∧ p ∈ tilde R₂ := by
@@ -70,7 +70,7 @@ theorem exists_two_arcs (hS : IsSurface S) {N : Set S} (hN : N.Finite)
   let f := cuffPar hS C
   obtain ⟨t, -, htp⟩ := exists_angle_in f 0 ⟨p, hpC⟩
   change cuffPoint f t = p at htp
-  have hq : ∃ q ∈ N ∩ C.1, q ≠ p := by
+  have hq : ∃ q ∈ N ∩ C.val, q ≠ p := by
     obtain ⟨p', hp', q', hq', hne⟩ := h2 C
     by_cases h : p' = p
     · exact ⟨q', hq', fun h' ↦ hne (h.trans h'.symm)⟩
@@ -118,7 +118,7 @@ theorem exists_two_arcs (hS : IsSurface S) {N : Set S} (hN : N.Finite)
     [hbA.1.1]⟩, rfl⟩
   have hxm : cuffPoint f ((c + (t + 2 * Real.pi)) / 2) ∈ R₁ := hs₂ ⟨_, ⟨by linarith, by linarith⟩,
     rfl⟩
-  have hR₁C : R₁ ⊆ C.1 := by
+  have hR₁C : R₁ ⊆ C.val := by
     obtain ⟨C', a', b', -, -, rfl, -, -, -⟩ := exists_arc_of_mem hS (cuffPar hS) hN h2 hR₁
     have hCC : C' = C := by
       by_contra hne
@@ -284,7 +284,7 @@ theorem immediatelyPrecedes_transfer (hS : IsSurface S) (hf : Γ.Fits Φ)
   have hsΘ' : s ⊆ Θ := by
     obtain ⟨C, a, b, -, -, hsC, -, -, -⟩ := exists_arc_of_mem hS (cuffPar hS) Φ.finite_V
       (Frame.two_on_cuff hS Φ) hs
-    have hCC : C.1 = Θ := by
+    have hCC : C.val = Θ := by
       by_contra hne
       obtain ⟨x, hx₁, hx₂⟩ := hsΘ
       have hne' : C ≠ ⟨Θ, hΘ⟩ := fun h ↦ hne (congrArg Subtype.val h)

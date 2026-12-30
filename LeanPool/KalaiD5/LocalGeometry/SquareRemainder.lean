@@ -121,14 +121,14 @@ private theorem two_le_polygonExcess (hX : PolytopeSet X) (C : Face X) (hC : C.r
   refine le_trans ?_ (Finset.single_le_sum (fun D _ ↦ ?_) (Finset.mem_univ ⟨C, hC, h5⟩))
   · change (2 : ℤ) ≤ ((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3
     omega
-  · have := D.2.2; omega
+  · have := D.property.2; omega
 
 /-- If every `2`-face has at most four vertices, then `λ = 0`. Used for the
 ridge-moment bound. -/
 theorem polygonExcess_eq_zero (h : ∀ C : Face X, C.rank = 3 →
     (extremePoints ℝ (C : Set E)).ncard ≤ 4) : polygonExcess X = 0 := by
   have : IsEmpty {C : Face X // C.rank = 3 ∧ 5 ≤ (extremePoints ℝ (C : Set E)).ncard} :=
-    ⟨fun C ↦ by have := h C.1 C.2.1; have := C.2.2; omega⟩
+    ⟨fun C ↦ by have := h C.val C.property.1; have := C.property.2; omega⟩
   rw [polygonExcess, finsum_of_isEmpty]
 
 /-- `λ = 0` exactly when every `2`-face has at most four vertices. -/
@@ -205,7 +205,7 @@ theorem qqSquareCount_le_squareCount (hX : PolytopeSet X) :
     qqSquareCount X ≤ squareCount X := by
   have := hX.finite_face
   rw [qqSquareCount, squareCount, Nat.cast_le]
-  exact Nat.card_le_card_of_injective (fun C ↦ ⟨C.1, C.2.1, C.2.2.1⟩)
+  exact Nat.card_le_card_of_injective (fun C ↦ ⟨C.val, C.property.1, C.property.2.1⟩)
     fun C D h ↦ by have := congrArg Subtype.val h; exact Subtype.ext this
 
 /-- **(b), third clause**: `t = s - b_QQ` is the number of squares that

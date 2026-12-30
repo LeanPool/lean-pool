@@ -196,7 +196,7 @@ variable {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : Set (Finset (Fin n))}
 /-- Restriction of an embedding of concatenated orders to retained suborders. -/
 def vRestrict (ρ : d.Pos ↪o d'.Pos) {u v : Finset (Fin n)}
     (h : ∀ p, d.Retained u p → d'.Retained v (ρ p)) : d.Vertex u ↪o d'.Vertex v where
-  toFun p := ⟨ρ p.1, h p.1 p.2⟩
+  toFun p := ⟨ρ p.val, h p.val p.property⟩
   inj' p q hpq := Subtype.ext (ρ.injective (by simpa using congrArg Subtype.val hpq))
   map_rel_iff' := ρ.le_iff_le
 
@@ -250,10 +250,10 @@ identity on the finitely many buffer positions (density and absence of endpoints
 theorem exists_relocation {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (s : Finset (Fin n)) (A : Finset d.Pos) :
     ∃ (dz : TiledOrders J₀ σ) (eι : Embedding dz d) (ρ : dz.Pos ↪o d.Pos),
-      (∀ (u : Finset (Fin n)) (q : d.Vertex u), q.1 ∈ A →
+      (∀ (u : Finset (Fin n)) (q : d.Vertex u), q.val ∈ A →
         ∃ q' : dz.Vertex u, eι.vertexMap u q' = q) ∧
       (∀ j, ρ (Pos.init j) = Pos.init j) ∧
-      (∀ p i, d.tileOf (ρ p) = some i → dz.tileOf p = some i ∧ i.1 ⊆ s) ∧
+      (∀ p i, d.tileOf (ρ p) = some i → dz.tileOf p = some i ∧ i.val ⊆ s) ∧
       (∀ p, dz.Retained s p → ρ p = eι.posMap p) := by
   classical
   let Bs : ∀ i, Finset (d.buffer i) := fun i =>
@@ -271,14 +271,14 @@ theorem exists_relocation {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤
   have hZ : ∀ i p, blk i p ∈ Z i := by
     intro i p
     rcases lexSum_cases p with ⟨b, rfl⟩ | ⟨x, rfl⟩
-    · have hb : Pos.buf i b.1 ∈ A := Finset.mem_preimage.mp b.2
+    · have hb : Pos.buf i b.val ∈ A := Finset.mem_preimage.mp b.property
       exact Finset.mem_preimage.mpr hb
-    · have hx : Pos.til i x.1 ∈ A := Finset.mem_preimage.mp x.2
+    · have hx : Pos.til i x.val ∈ A := Finset.mem_preimage.mp x.property
       exact Finset.mem_preimage.mpr hx
   let inlE : ∀ i, d.buffer i ↪o (d.buffer i ⊕ₗ d.tile i) := fun i =>
     OrderEmbedding.ofMapLEIff (fun b => toLex (Sum.inl b)) (fun _ _ => Sum.Lex.inl_le_inl_iff)
   have hψ : ∀ i, ∃ ψ : ↥(Z i) ↪o d.buffer i,
-      ∀ (z : ↥(Z i)) (b : d.buffer i), inlE i b = z.1 → ψ z = b := by
+      ∀ (z : ↥(Z i)) (b : d.buffer i), inlE i b = z.val → ψ z = b := by
     intro i
     have : DenselyOrdered (d.buffer i) := (hd.2 i).1
     have : NoMinOrder (d.buffer i) := (hd.2 i).2.1
@@ -291,25 +291,25 @@ theorem exists_relocation {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤
   let toZ : ∀ i, (dz.buffer i ⊕ₗ dz.tile i) ↪o ↥(Z i) := fun i =>
     OrderEmbedding.ofMapLEIff (fun p => ⟨blk i p, hZ i p⟩) (fun _ _ => (blk i).le_iff_le)
   obtain ⟨r, hr_in, hr_out⟩ : ∃ r : ∀ i, (dz.buffer i ⊕ₗ dz.tile i) ↪o (d.buffer i ⊕ₗ d.tile i),
-      (∀ i, i.1 ⊆ s → r i = blk i) ∧
-      (∀ i, ¬ i.1 ⊆ s → r i = (toZ i).trans ((ψ i).trans (inlE i))) :=
-    ⟨fun i => if i.1 ⊆ s then blk i else (toZ i).trans ((ψ i).trans (inlE i)),
+      (∀ i, i.val ⊆ s → r i = blk i) ∧
+      (∀ i, ¬ i.val ⊆ s → r i = (toZ i).trans ((ψ i).trans (inlE i))) :=
+    ⟨fun i => if i.val ⊆ s then blk i else (toZ i).trans ((ψ i).trans (inlE i)),
       fun i h => ite_eq_left h, fun i h => ite_eq_right h⟩
-  have hbuf : ∀ i (b : dz.buffer i), relocMap r (Pos.buf i b) = Pos.buf i b.1 := by
+  have hbuf : ∀ i (b : dz.buffer i), relocMap r (Pos.buf i b) = Pos.buf i b.val := by
     intro i b
     rw [buf_eq_blkPos, relocMap_blkPos]
-    by_cases hi : i.1 ⊆ s
+    by_cases hi : i.val ⊆ s
     · rw [hr_in i hi]
       rfl
     · rw [hr_out i hi]
       change blkPos i (inlE i (ψ i (toZ i (toLex (Sum.inl b))))) = _
-      rw [hψ i (toZ i (toLex (Sum.inl b))) b.1 rfl]
+      rw [hψ i (toZ i (toLex (Sum.inl b))) b.val rfl]
       rfl
-  have htil_in : ∀ i (x : dz.tile i), i.1 ⊆ s → relocMap r (Pos.til i x) = Pos.til i x.1 := by
+  have htil_in : ∀ i (x : dz.tile i), i.val ⊆ s → relocMap r (Pos.til i x) = Pos.til i x.val := by
     intro i x hi
     rw [til_eq_blkPos, relocMap_blkPos, hr_in i hi]
     rfl
-  have htil_out : ∀ i (x : dz.tile i), ¬ i.1 ⊆ s →
+  have htil_out : ∀ i (x : dz.tile i), ¬ i.val ⊆ s →
       ∃ b, relocMap r (Pos.til i x) = Pos.buf i b := by
     intro i x hi
     rw [til_eq_blkPos, relocMap_blkPos, hr_out i hi]
@@ -322,8 +322,8 @@ theorem exists_relocation {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤
       rw [← hq, Embedding.tileOf_posMap]
       exact hi
     intro u q hq
-    obtain ⟨p, hp⟩ : ∃ p : dz.Pos, eι.posMap p = q.1 := by
-      rcases Pos.cases' q.1 with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩
+    obtain ⟨p, hp⟩ : ∃ p : dz.Pos, eι.posMap p = q.val := by
+      rcases Pos.cases' q.val with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩
       · exact ⟨Pos.init j, by rw [hj]; rfl⟩
       · have hbB : b ∈ Bs i := by
           rw [Finset.mem_preimage]; rw [hb] at hq; exact hq
@@ -331,14 +331,14 @@ theorem exists_relocation {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤
       · have hxT : x ∈ Ts i := by
           rw [Finset.mem_preimage]; rw [hx] at hq; exact hq
         exact ⟨Pos.til i ⟨x, hxT⟩, by rw [hx]; rfl⟩
-    exact ⟨⟨p, hret u p q.1 hp q.2⟩, Subtype.ext hp⟩
+    exact ⟨⟨p, hret u p q.val hp q.property⟩, Subtype.ext hp⟩
   · intro p i hi
     rcases Pos.cases' p with ⟨j, rfl⟩ | ⟨i', b, rfl⟩ | ⟨i', x, rfl⟩
     · rw [relocMap_init, tileOf_init] at hi
       cases hi
     · rw [hbuf, tileOf_buf] at hi
       cases hi
-    · by_cases hi' : i'.1 ⊆ s
+    · by_cases hi' : i'.val ⊆ s
       · rw [htil_in i' x hi', tileOf_til] at hi
         cases hi
         exact ⟨rfl, hi'⟩
@@ -387,7 +387,7 @@ theorem transfer {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (s :
   let := Fintype.ofFinite ι
   choose τ hτ using fun k => T.E.realize_surjective (x k).2
   let A : Finset d.Pos :=
-    Finset.univ.biUnion fun k => Finset.univ.image fun a => ((τ k).pos a).1
+    Finset.univ.biUnion fun k => Finset.univ.image fun a => ((τ k).pos a).val
   obtain ⟨dz, eι, ρ, hits, hinit, htile, hagree⟩ := TiledOrders.exists_relocation hd hμ s A
   have hmem : ∀ k a, (τ k).pos a ∈ Set.range (eι.vertexMap (x k).1) := by
     intro k a
@@ -421,7 +421,7 @@ theorem transfer {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (s :
   · have hφ : (dz.incl (Finset.subset_univ (x k).1)).trans ρs =
         (eι.vertexMap (x k).1).trans (d.incl h) := by
       ext p
-      exact Subtype.ext (hagree p.1 (p.2.mono h))
+      exact Subtype.ext (hagree p.val (p.property.mono h))
     rw [hf, hg, ← hz k, map_map, map_map, hφ]
   · have hsub : (x k).1 ∩ s ⊆ s := Finset.inter_subset_right
     have hrs : (x k).1 ∩ s ⊂ s := Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun heq => hk (by
@@ -472,36 +472,36 @@ theorem joint_indep {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (
       exact _root_.Matroid.empty_indep _
     obtain ⟨⟨s, y₀⟩, he₀, hmax⟩ := P.exists_max_image (fun e => e.1.card) hne
     obtain ⟨f, hfa, hfb, -, hfd⟩ := transfer d hD hls0 hd hμ s (Subtype.val : ↥P → Elt d)
-      (fun k => tpiece_subset_E hD hls0 d _ (hP k.1 k.2))
+      (fun k => tpiece_subset_E hD hls0 d _ (hP k.val k.property))
     have hU : (Subtype.val : ↥P → Elt d) '' Set.univ = (P : Set (Elt d)) := by
       ext e
       constructor
       · rintro ⟨k, -, rfl⟩
-        exact k.2
+        exact k.property
       · intro he
         exact ⟨⟨e, he⟩, Set.mem_univ _, rfl⟩
     rw [← hU, hfd]
-    have hold : (vmat hD hls0 d s).Indep (f '' {k : ↥P | k.1.1 ≠ s}) := by
+    have hold : (vmat hD hls0 d s).Indep (f '' {k : ↥P | k.val.1 ≠ s}) := by
       rw [← hfd]
-      have hfil : (Subtype.val : ↥P → Elt d) '' {k : ↥P | k.1.1 ≠ s} =
+      have hfil : (Subtype.val : ↥P → Elt d) '' {k : ↥P | k.val.1 ≠ s} =
           ((P.filter fun e => e.1 ≠ s : Finset (Elt d)) : Set (Elt d)) := by
         ext e
         constructor
         · rintro ⟨k, hk, rfl⟩
-          exact Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨k.2, hk⟩)
+          exact Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨k.property, hk⟩)
         · intro he
           rw [Finset.mem_coe, Finset.mem_filter] at he
           exact ⟨⟨e, he.1⟩, he.2, rfl⟩
       rw [hfil]
       exact ih _ (Finset.filter_ssubset.mpr ⟨⟨s, y₀⟩, he₀, fun h => h rfl⟩)
         (fun e he => hP e (Finset.mem_of_mem_filter e he))
-    have hold_sub : f '' {k : ↥P | k.1.1 ≠ s} ⊆ lowerCl hD hls0 d s := by
+    have hold_sub : f '' {k : ↥P | k.val.1 ≠ s} ⊆ lowerCl hD hls0 d s := by
       rintro _ ⟨k, hk, rfl⟩
-      have hk' : k.1.1 ≠ s := hk
+      have hk' : k.val.1 ≠ s := hk
       refine lowerPts_subset_cl hD hls0 d s (hfb k fun h => hk' ?_)
-      exact (Finset.eq_of_subset_of_card_le h (hmax k.1 k.2)).symm
+      exact (Finset.eq_of_subset_of_card_le h (hmax k.val k.property)).symm
     have hnew : ((vmat hD hls0 d s).contract (lowerCl hD hls0 d s)).Indep
-        (f '' {k : ↥P | k.1.1 = s}) := by
+        (f '' {k : ↥P | k.val.1 = s}) := by
       refine (tpiece_isBase hD hls0 d s).indep.subset ?_
       rintro _ ⟨⟨⟨r, y⟩, hk⟩, hr, rfl⟩
       change r = s at hr
@@ -512,7 +512,7 @@ theorem joint_indep {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (
     refine (AEC.Matroid.indep_union_of_contract_indep hold hold_sub
       (lowerCl_subset hD hls0 d s) hnew).subset ?_
     rintro _ ⟨k, -, rfl⟩
-    by_cases hks : k.1.1 = s
+    by_cases hks : k.val.1 = s
     · exact Or.inl ⟨k, hks, rfl⟩
     · exact Or.inr ⟨k, hks, rfl⟩
 
@@ -612,7 +612,7 @@ theorem E_subset_closure_pieces (hL : Admissible n L) (t : Finset (Fin n)) :
     · have hut' : u ⊂ t := Finset.ssubset_iff_subset_ne.mpr ⟨hu.2.1, hut⟩
       let g' : d.Vertex t ↪o d.Vertex u :=
         TiledOrders.vRestrict (OrderIso.refl d.Pos).toOrderEmbedding
-          (fun p hp i hi => hu.2.2 i.1 i.2 (hp i hi))
+          (fun p hp i hi => hu.2.2 i.val i.property (hp i hi))
       have hg : g'.trans (d.incl hu.2.1) = d.incl (Finset.Subset.refl t) := by
         ext p
         rfl
@@ -648,7 +648,7 @@ theorem vertex_card_ge (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ
   let b : d.buffer i → d.Vertex s := fun y => ⟨TiledOrders.Pos.buf i y, fun _ h => by cases h⟩
   rw [← (hd.2 i).2.2.2]
   exact mk_le_of_injective (f := b) fun _ _ h => TiledOrders.Pos.buf_injective i
-    (congrArg (fun q : d.Vertex s => q.1) h)
+    (congrArg (fun q : d.Vertex s => q.val) h)
 
 
 /-- **The tiled system** (aec.tex 4406-4410): the vertices `X_s = E(I_s)` with the literal

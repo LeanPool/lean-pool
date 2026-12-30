@@ -161,7 +161,7 @@ theorem infinitePi_prod_map_piecewise :
     ((infinitePi μ).prod (infinitePi μ)).map (fun p => s.piecewise p.1 p.2) = infinitePi μ := by
   refine eq_infinitePi μ fun I t ht => ?_
   rw [Measure.map_apply (measurable_finsetPiecewise s)
-    (.pi I.countable_toSet fun j _ => ht j)]
+    (MeasurableSet.pi I.countable_toSet ht)]
   have : (fun p : (Π i, X i) × (Π i, X i) => s.piecewise p.1 p.2) ⁻¹' Set.pi ↑I t =
       Set.pi ↑(I.filter (· ∈ s)) t ×ˢ Set.pi ↑(I.filter (· ∉ s)) t := by
     ext ⟨ω, η⟩
@@ -175,7 +175,11 @@ theorem infinitePi_prod_map_piecewise :
       by_cases hjs : j ∈ s
       · rw [Finset.piecewise_eq_of_mem _ _ _ hjs]; exact h1 j ⟨hj, hjs⟩
       · rw [Finset.piecewise_eq_of_notMem _ _ _ hjs]; exact h2 j ⟨hj, hjs⟩
-  rw [this, Measure.prod_prod, infinitePi_pi _ (fun j _ => ht j), infinitePi_pi _ (fun j _ => ht j),
+  have ht_inside : ∀ j ∈ I.filter (· ∈ s), MeasurableSet (t j) :=
+    fun j hj ↦ ht j (Finset.mem_filter.mp hj).1
+  have ht_outside : ∀ j ∈ I.filter (· ∉ s), MeasurableSet (t j) :=
+    fun j hj ↦ ht j (Finset.mem_filter.mp hj).1
+  rw [this, Measure.prod_prod, infinitePi_pi μ ht_inside, infinitePi_pi μ ht_outside,
     Finset.prod_filter_mul_prod_filter_not]
 
 /-!
@@ -388,7 +392,7 @@ theorem exists_integral_norm_integral_piecewise_indicator_sub_le [DecidableEq ι
     by_cases hω : ω ∈ B <;> simp [hω]
   have hcs : DependsOn c ↑s := by
     intro x y hxy
-    have hr : s₀.restrict x = s₀.restrict y := funext fun j => hxy j (hs j.2)
+    have hr : s₀.restrict x = s₀.restrict y := funext fun j => hxy j (hs j.property)
     have hx : x ∈ cylinder s₀ S ↔ y ∈ cylinder s₀ S := by
       simp only [MeasureTheory.cylinder, Set.mem_preimage, hr]
     by_cases hxm : x ∈ cylinder s₀ S

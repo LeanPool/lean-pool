@@ -25,103 +25,103 @@ theorem selected_ansatz_diffusion_divergence
     (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κ : ℝ)
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) (x : Vec 2)
     (S : Finset {k : ℤ // Odd k})
-    (hxi : ∀ q ∈ S, I.xiMK m q.1 t ≠ 0)
+    (hxi : ∀ q ∈ S, I.xiMK m q.val t ≠ 0)
     (hB : ∀ q ∈ S, ∀ i j,
-      HasFDerivAt (fun y => correctorFlux I hΦ m κ q.1 t y i j)
-        (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.1 t y i j) x) x)
+      HasFDerivAt (fun y => correctorFlux I hΦ m κ q.val t y i j)
+        (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.val t y i j) x) x)
     (hG : ∀ q ∈ S,
-      HasFDerivAt (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y)
-        (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x) x)
+      HasFDerivAt (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y)
+        (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x) x)
     {LM LC LH : Vec 2 →L[ℝ] Vec 2}
     (hM : HasFDerivAt (fun y =>
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (T t) y -
-          ∑ q ∈ S, I.xiMK m q.1 t •
-            G I hΦ m T (lIdx β I.Λ m q.1) t y)) LM x)
+          ∑ q ∈ S, I.xiMK m q.val t •
+            G I hΦ m T (lIdx β I.Λ m q.val) t y)) LM x)
     (hC : HasFDerivAt (fun y =>
-      ∑ q ∈ S, I.xiMK m q.1 t •
+      ∑ q ∈ S, I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κ t y).mulVec
-          (chiGradG I hΦ m κ T q.1 t y)) LC x)
+          (chiGradG I hΦ m κ T q.val t y)) LC x)
     (hH : HasFDerivAt (fun y =>
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.Hm hΦ m κ T t) y)) LH x)
     (hflux : ∀ y,
       (diffusionMatrix I hΦ m κ t y).mulVec
           (spaceGrad (I.ansatz hΦ m κ T t) y) =
-        (∑ q ∈ S, I.xiMK m q.1 t •
-          (correctorFlux I hΦ m κ q.1 t y).mulVec
-            (G I hΦ m T (lIdx β I.Λ m q.1) t y)) +
+        (∑ q ∈ S, I.xiMK m q.val t •
+          (correctorFlux I hΦ m κ q.val t y).mulVec
+            (G I hΦ m T (lIdx β I.Λ m q.val) t y)) +
         (diffusionMatrix I hΦ m κ t y).mulVec
           (spaceGrad (T t) y -
-            ∑ q ∈ S, I.xiMK m q.1 t •
-              G I hΦ m T (lIdx β I.Λ m q.1) t y) +
-        (∑ q ∈ S, I.xiMK m q.1 t •
+            ∑ q ∈ S, I.xiMK m q.val t •
+              G I hΦ m T (lIdx β I.Λ m q.val) t y) +
+        (∑ q ∈ S, I.xiMK m q.val t •
           (diffusionMatrix I hΦ m κ t y).mulVec
-            (chiGradG I hΦ m κ T q.1 t y)) +
+            (chiGradG I hΦ m κ T q.val t y)) +
         (diffusionMatrix I hΦ m κ t y).mulVec
           (spaceGrad (I.Hm hΦ m κ T t) y)) :
     vecDiv (fun y => (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.ansatz hΦ m κ T t) y)) x =
-      (∑ q ∈ S, I.xiMK m q.1 t *
-        (vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-          frob (correctorFlux I hΦ m κ q.1 t x)
-            (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.1) t) x) +
-          vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-            (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x))) +
+      (∑ q ∈ S, I.xiMK m q.val t *
+        (vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+          frob (correctorFlux I hΦ m κ q.val t x)
+            (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.val) t) x) +
+          vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+            (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x))) +
       vecDiv (fun y => (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (T t) y -
-          ∑ q ∈ S, I.xiMK m q.1 t •
-            G I hΦ m T (lIdx β I.Λ m q.1) t y)) x +
-      vecDiv (fun y => ∑ q ∈ S, I.xiMK m q.1 t •
+          ∑ q ∈ S, I.xiMK m q.val t •
+            G I hΦ m T (lIdx β I.Λ m q.val) t y)) x +
+      vecDiv (fun y => ∑ q ∈ S, I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κ t y).mulVec
-          (chiGradG I hΦ m κ T q.1 t y)) x +
+          (chiGradG I hΦ m κ T q.val t y)) x +
       vecDiv (fun y => (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.Hm hΦ m κ T t) y)) x := by
   classical
   let F : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun q y =>
-    (correctorFlux I hΦ m κ q.1 t y).mulVec
-      (G I hΦ m T (lIdx β I.Λ m q.1) t y)
+    (correctorFlux I hΦ m κ q.val t y).mulVec
+      (G I hΦ m T (lIdx β I.Λ m q.val) t y)
   let Selected : Vec 2 → Vec 2 := fun y =>
-    ∑ q ∈ S, I.xiMK m q.1 t • F q y
+    ∑ q ∈ S, I.xiMK m q.val t • F q y
   let Mismatch : Vec 2 → Vec 2 := fun y =>
     (diffusionMatrix I hΦ m κ t y).mulVec
       (spaceGrad (T t) y -
-        ∑ q ∈ S, I.xiMK m q.1 t •
-          G I hΦ m T (lIdx β I.Λ m q.1) t y)
+        ∑ q ∈ S, I.xiMK m q.val t •
+          G I hΦ m T (lIdx β I.Λ m q.val) t y)
   let ChiTerm : Vec 2 → Vec 2 := fun y =>
-    ∑ q ∈ S, I.xiMK m q.1 t •
+    ∑ q ∈ S, I.xiMK m q.val t •
       (diffusionMatrix I hΦ m κ t y).mulVec
-        (chiGradG I hΦ m κ T q.1 t y)
+        (chiGradG I hΦ m κ T q.val t y)
   let HmTerm : Vec 2 → Vec 2 := fun y =>
     (diffusionMatrix I hΦ m κ t y).mulVec
       (spaceGrad (I.Hm hΦ m κ T t) y)
   let LF : {k : ℤ // Odd k} → Vec 2 →L[ℝ] Vec 2 := fun q =>
     ContinuousLinearMap.pi fun i =>
       ∑ j : Fin 2, (
-        (G I hΦ m T (lIdx β I.Λ m q.1) t x j) •
-            (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.1 t y i j) x) +
-          (correctorFlux I hΦ m κ q.1 t x i j) •
+        (G I hΦ m T (lIdx β I.Λ m q.val) t x j) •
+            (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.val t y i j) x) +
+          (correctorFlux I hΦ m κ q.val t x i j) •
             ((ContinuousLinearMap.proj j).comp
-              (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x)))
+              (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x)))
   have hF : ∀ q ∈ S, HasFDerivAt (F q) (LF q) x := by
     intro q hq
     simpa [F, LF] using hasFDerivAt_matrix_mulVec (hB q hq) (hG q hq)
-  let LSum : Vec 2 →L[ℝ] Vec 2 := ∑ q ∈ S, I.xiMK m q.1 t • LF q
+  let LSum : Vec 2 →L[ℝ] Vec 2 := ∑ q ∈ S, I.xiMK m q.val t • LF q
   have hSum : HasFDerivAt
-      (fun y => ∑ q ∈ S, I.xiMK m q.1 t • F q y) LSum x := by
+      (fun y => ∑ q ∈ S, I.xiMK m q.val t • F q y) LSum x := by
     dsimp [LSum]
-    have hfun : (fun y => ∑ q ∈ S, I.xiMK m q.1 t • F q y) =
-        ∑ q ∈ S, (fun y => I.xiMK m q.1 t • F q y) := by
+    have hfun : (fun y => ∑ q ∈ S, I.xiMK m q.val t • F q y) =
+        ∑ q ∈ S, (fun y => I.xiMK m q.val t • F q y) := by
       funext y
       simp
     rw [hfun]
     apply HasFDerivAt.sum
     intro q hq
-    exact (hF q hq).const_smul (I.xiMK m q.1 t)
+    exact (hF q hq).const_smul (I.xiMK m q.val t)
   have hleft := selected_corrector_flux_sum_divergence I hΦ m hm κ T t x
     S hxi hB hG
   have hsum1 := vecDiv_add_of_hasFDerivAt hSum hM
@@ -145,16 +145,16 @@ theorem selected_ansatz_diffusion_divergence
       vecDiv Selected x + vecDiv Mismatch x := by
     convert hsum1 using 1
   have hleft' : vecDiv Selected x =
-      ∑ q ∈ S, I.xiMK m q.1 t *
-        (vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-          frob (correctorFlux I hΦ m κ q.1 t x)
-            (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.1) t) x) +
-          vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-            (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x)) := by
+      ∑ q ∈ S, I.xiMK m q.val t *
+        (vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+          frob (correctorFlux I hΦ m κ q.val t x)
+            (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.val) t) x) +
+          vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+            (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x)) := by
     simpa [Selected, F] using hleft
   rw [hsplit]
   calc

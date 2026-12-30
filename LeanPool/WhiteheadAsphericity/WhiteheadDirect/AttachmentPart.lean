@@ -63,7 +63,7 @@ def attachmentPart : Attachment X J n where
   quotient := by
     let : CompactSpace (partSpace a) := isCompact_iff_compactSpace.mp (partSpace_closed a).isCompact
     refine IsQuotientMap.of_surjective_continuous ?_
-      (continuous_sum_dom.mpr ⟨continuous_subtype_val,
+      (continuous_sum_dom.mpr ⟨continuous_subtypeVal,
         continuous_sigma fun j => (a.chart (.inl j)).continuous⟩)
     intro x
     obtain ⟨w|⟨j|k,z⟩,rfl⟩ := a.quotient.surjective x

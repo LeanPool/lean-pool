@@ -40,6 +40,17 @@ namespace Hilbert16.RegisteredPath
 
 open scoped BigOperators
 
+private theorem padded_telescope (f : ℕ → ℝ) (j : ℕ) :
+    ((List.range j).map (fun k ↦ f (k + 1) - if k = 0 then 0 else f k)).sum =
+      if j = 0 then 0 else f j := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    simp only [List.range_succ, List.map_append, List.sum_append,
+      List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, ih]
+    simp only [Nat.succ_ne_zero, ite_false]
+    ring
+
 /-- Registration, phase enumeration, cumulative first variation and exact block folding.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §3.3, lines 336–348;
@@ -232,16 +243,6 @@ theorem registered_path (N : ℕ) (hN : 1 ≤ N) (θ : ℝ) (_hθ : 0 < θ)
     intro i hi
     dsimp [reg]
     split_ifs <;> omega
-  have htel (f : ℕ → ℝ) (j : ℕ) :
-      ((List.range j).map (fun k ↦ f (k + 1) - if k = 0 then 0 else f k)).sum =
-        if j = 0 then 0 else f j := by
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      simp only [List.range_succ, List.map_append, List.sum_append,
-        List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, ih]
-      simp only [Nat.succ_ne_zero, ite_false]
-      ring
   have hfirst (j : ℕ) (hj : j ≤ N) : s.take j =
       (List.range j).map (fun k ↦ ((0 : Fin 3), b (k + 1) - b₀ k)) := by
     simp [s, List.take_append, ← List.map_take, List.take_range,
@@ -266,14 +267,15 @@ theorem registered_path (N : ℕ) (hN : 1 ≤ N) (θ : ℝ) (_hθ : 0 < θ)
     refine ⟨?_, ?_, ?_⟩
     · intro j hj
       simp only [C, hfirst j hj]
-      simp [List.map_map, Function.comp_def, b₀, htel]
+      simp [List.map_map, Function.comp_def, b₀, padded_telescope]
     · intro r
       simp only [C, hreturn]
       fin_cases r <;> simp [List.map_append, List.sum_append, List.map_map,
-        Function.comp_def, b₀, htel, hN0]
+        Function.comp_def, b₀, padded_telescope, hN0]
     · intro k hk
       simp only [C, hlast k hk]
-      simp [List.map_append, List.sum_append, List.map_map, Function.comp_def, b₀, c₀, htel, hN0]
+      simp [List.map_append, List.sum_append, List.map_map, Function.comp_def, b₀, c₀,
+        padded_telescope, hN0]
   have hphase : ∀ t : ℝ,
       (∑ i ∈ Finset.range (P + 1), γ i * Real.exp (phase (C (reg i)) t)) =
       γ0 + (∑ k ∈ Finset.range N, α (k + 1) * Real.exp (b (k + 1) * Real.exp t)) +

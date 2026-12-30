@@ -50,20 +50,20 @@ abbrev Circle := AddCircle (2 * Real.pi)
 def saw : Circle → ℂ := AddCircle.liftIoc (2 * Real.pi) 0 (fun x => (x - Real.pi : ℝ))
 
 lemma constant_coeff (n : ℤ) :
-    fourierCoeffOn (show (0 : ℝ) < 0 + 2 * Real.pi by positivity) (fun _ => (1 : ℂ)) n =
+    AddCircle.fourierCoeffOn (show (0 : ℝ) < 0 + 2 * Real.pi by positivity) (fun _ => (1 : ℂ)) n =
       if n = 0 then 1 else 0 := by
-  rw [← fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0)]
+  rw [← AddCircle.fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0)]
   have hc : AddCircle.liftIoc (2 * Real.pi) 0 (fun _ : ℝ => (1 : ℂ)) =
-      fun x : Circle => fourier 0 x := by
+      fun x : Circle => AddCircle.fourier 0 x := by
     ext x
     simp [AddCircle.liftIoc]
-  rw [hc, fourierCoeff_fourier]
+  rw [hc, AddCircle.fourierCoeff_fourier]
   simp [Pi.single_apply]
 
 lemma saw_coeff_nonzero (n : ℤ) (hn : n ≠ 0) :
-    fourierCoeff saw n = Complex.I / (n : ℂ) := by
-  rw [saw, fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0)]
-  rw [fourierCoeffOn_of_hasDeriv_right (f' := fun _ => 1) _ hn]
+    AddCircle.fourierCoeff saw n = Complex.I / (n : ℂ) := by
+  rw [saw, AddCircle.fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0)]
+  rw [AddCircle.fourierCoeffOn_of_hasDeriv_right (f' := fun _ => 1) _ hn]
   · rw [constant_coeff, ite_eq_right hn]
     simp only [zero_add, ofReal_sub, ofReal_zero, ofReal_mul, ofReal_ofNat, mul_zero, sub_zero]
     have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast hn
@@ -76,10 +76,10 @@ lemma saw_coeff_nonzero (n : ℤ) (hn : n ≠ 0) :
       (Real.pi : ℂ)).hasDerivWithinAt
   · exact intervalIntegrable_const
 
-lemma saw_coeff_zero : fourierCoeff saw 0 = 0 := by
-  rw [saw, fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0),
-    fourierCoeffOn_eq_integral]
-  simp only [neg_zero, fourier_zero, one_smul]
+lemma saw_coeff_zero : AddCircle.fourierCoeff saw 0 = 0 := by
+  rw [saw, AddCircle.fourierCoeff_liftIoc_eq (T := 2 * Real.pi) (a := 0),
+    AddCircle.fourierCoeffOn_eq_integral]
+  simp only [neg_zero, AddCircle.fourier_zero, one_smul]
   rw [intervalIntegral.integral_ofReal, intervalIntegral.integral_sub]
   · rw [integral_id, intervalIntegral.integral_const]
     simp
@@ -87,7 +87,8 @@ lemma saw_coeff_zero : fourierCoeff saw 0 = 0 := by
   · exact continuous_id.intervalIntegrable _ _
   · exact intervalIntegrable_const
 
-lemma saw_coeff (n : ℤ) : fourierCoeff saw n = if n = 0 then 0 else Complex.I / (n : ℂ) := by
+lemma saw_coeff (n : ℤ) : AddCircle.fourierCoeff saw n = if n =
+    0 then 0 else Complex.I / (n : ℂ) := by
   split_ifs with hn
   · subst n; exact saw_coeff_zero
   · exact saw_coeff_nonzero n hn
@@ -110,7 +111,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- The Fourier polynomial with the specified frequencies and coefficients. -/
 def poly (ν : ι → ℤ) (v : ι → ℂ) : C(Circle, ℂ) :=
-  ∑ i, v i • fourier (ν i)
+  ∑ i, v i • AddCircle.fourier (ν i)
 
 lemma poly_gram (ν : ι → ℤ) (hν : Function.Injective ν) (v w : ι → ℂ) :
     (∫ x : Circle, poly ν w x * conj (poly ν v x) ∂haarAddCircle) =
@@ -118,7 +119,7 @@ lemma poly_gram (ν : ι → ℤ) (hν : Function.Injective ν) (v w : ι → �
   classical
   rw [← ContinuousMap.inner_toLp]
   simp only [poly, map_sum, map_smul]
-  have horth := (orthonormal_fourier (T := 2 * Real.pi)).comp ν hν
+  have horth := (AddCircle.orthonormal_fourier (T := 2 * Real.pi)).comp ν hν
   simpa using horth.inner_sum v w Finset.univ
 
 lemma poly_energy (ν : ι → ℤ) (hν : Function.Injective ν) (v : ι → ℂ) :
@@ -134,7 +135,7 @@ def hilbert (ν : ι → ℤ) : Matrix ι ι ℂ :=
 
 omit [Fintype ι] in
 lemma hilbert_eq_coeff (ν : ι → ℤ) (i j : ι) :
-    hilbert ν i j = fourierCoeff saw (ν i - ν j) := by
+    hilbert ν i j = AddCircle.fourierCoeff saw (ν i - ν j) := by
   simp only [hilbert, saw_coeff, sub_eq_zero, Int.cast_sub]
 
 lemma poly_integrable (ν : ι → ℤ) (v w : ι → ℂ) :
@@ -153,14 +154,14 @@ lemma hilbert_form_integral (ν : ι → ℤ) (v w : ι → ℂ) :
       ∫ x : Circle, saw x * (poly ν w x * conj (poly ν v x)) ∂haarAddCircle := by
   classical
   have hx (x : Circle) : saw x * (poly ν w x * conj (poly ν v x)) =
-      ∑ i, ∑ j, (conj (v i) * w j) * (fourier (-(ν i - ν j)) x * saw x) := by
-    simp only [poly, ContinuousMap.sum_apply, ContinuousMap.smul_apply, smul_eq_mul,
+      ∑ i, ∑ j, (conj (v i) * w j) * (AddCircle.fourier (-(ν i - ν j)) x * saw x) := by
+    simp only [poly, sum_apply, smul_apply, smul_eq_mul,
       map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    rw [show -(ν i - ν j) = ν j + -ν i by ring, fourier_add, fourier_neg]
+    rw [show -(ν i - ν j) = ν j + -ν i by ring, AddCircle.fourier_add, AddCircle.fourier_neg]
     ring
   simp_rw [hx]
   rw [integral_finsetSum]
@@ -170,7 +171,7 @@ lemma hilbert_form_integral (ν : ι → ℤ) (v w : ι → ℂ) :
     rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro j hj
-      rw [integral_const_mul, hilbert_eq_coeff, fourierCoeff]
+      rw [integral_const_mul, hilbert_eq_coeff, AddCircle.fourierCoeff]
       simp only [smul_eq_mul, starRingEnd_apply]
       ring
     · intro j hj

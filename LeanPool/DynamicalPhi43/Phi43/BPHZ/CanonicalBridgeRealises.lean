@@ -40,15 +40,15 @@ variable {κ : Kappa} {Ω : Type*} {N : ℕ} {ξ : Ω → SpaceTime → ℝ} {ω
   {noise : CanonicalNoise}
 
 private theorem bridge_cube_hom : 0 < homogeneity κ .iPsiCube ∧ ¬ 1 < homogeneity κ .iPsiCube := by
-  have h1 := κ.2.1
-  have h2 := κ.2.2
+  have h1 := κ.property.1
+  have h2 := κ.property.2
   constructor
   · simp only [homogeneity]; linarith
   · simp only [homogeneity]; linarith
 
 private theorem bridge_sq_hom : 0 < homogeneity κ .iPsiSq ∧ ¬ 1 < homogeneity κ .iPsiSq := by
-  have h1 := κ.2.1
-  have h2 := κ.2.2
+  have h1 := κ.property.1
+  have h2 := κ.property.2
   constructor
   · simp only [homogeneity]; linarith
   · simp only [homogeneity]; linarith

@@ -53,14 +53,14 @@ instance (anchor : α) [OrderTop α] : OrderTop (Node anchor) where
   le_top a := by
     constructor
     · exact le_top
-    · change a.1.2 ≤ (1 : Fin 2)
-      have := a.1.2.isLt
+    · change a.val.2 ≤ (1 : Fin 2)
+      have := a.val.2.isLt
       omega
 
 open Classical in
 /-- Forget the layer; this preserves joins. -/
 def projection (anchor : α) : SupHom (Node anchor) α where
-  toFun a := a.1.1
+  toFun a := a.val.1
   map_sup' _ _ := rfl
 
 open Classical in
@@ -105,15 +105,15 @@ def upperEmbedding (anchor : α) : α ↪o Node anchor where
 open Classical in
 /-- The order embedding of the principal lower set of the anchor into the lower layer. -/
 def lowerEmbedding (anchor : α) : {a : α // a ≤ anchor} ↪o Node anchor where
-  toFun a := lower anchor a.1 a.2
+  toFun a := lower anchor a.val a.property
   inj' _ _ h := Subtype.ext (congrArg (projection anchor) h)
   map_rel_iff' := lower_le_lower anchor _ _ _ _
 
 open Classical in
 /-- Every layered node is uniquely either an upper copy or a lower copy. -/
 noncomputable def layerEquiv (anchor : α) : α ⊕ {a : α // a ≤ anchor} ≃ Node anchor where
-  toFun := Sum.elim (upper anchor) (fun a ↦ lower anchor a.1 a.2)
-  invFun a := if h : a.1.2 = 0 then Sum.inr ⟨a.1.1, a.2 h⟩ else Sum.inl a.1.1
+  toFun := Sum.elim (upper anchor) (fun a ↦ lower anchor a.val a.property)
+  invFun a := if h : a.val.2 = 0 then Sum.inr ⟨a.val.1, a.property h⟩ else Sum.inl a.val.1
   left_inv a := by
     cases a <;> simp [upper, lower]
   right_inv a := by
@@ -144,7 +144,7 @@ open Classical in
 /-- Split a sum over layered nodes into upper and lower contributions. -/
 theorem sum_nodes {M : Type*} [AddCommMonoid M] (anchor : α) (g : Node anchor → M) :
     ∑ a, g a = (∑ a : α, g (upper anchor a)) +
-      ∑ a : {a : α // a ≤ anchor}, g (lower anchor a.1 a.2) := by
+      ∑ a : {a : α // a ≤ anchor}, g (lower anchor a.val a.property) := by
   rw [← (layerEquiv anchor).sum_comp g, Fintype.sum_sum_type]
   rfl
 
@@ -163,8 +163,8 @@ open Classical in
 /-- Move selected atoms below the anchor into the lower layer. -/
 noncomputable def splitWeight (anchor : α) (w : α → β → ℕ) (S : β → Prop)
     (a : Node anchor) (v : β) : ℕ :=
-  if a.1.2 = 0 then (if S v then w a.1.1 v else 0)
-  else if a.1.1 ≤ anchor ∧ S v then 0 else w a.1.1 v
+  if a.val.2 = 0 then (if S v then w a.val.1 v else 0)
+  else if a.val.1 ≤ anchor ∧ S v then 0 else w a.val.1 v
 
 open Classical in
 @[simp] theorem splitWeight_upper (anchor : α) (w : α → β → ℕ) (S : β → Prop)
@@ -183,7 +183,7 @@ open Classical in
 open Classical in
 theorem splitWeight_le (anchor : α) (w : α → β → ℕ) (S : β → Prop)
     (a : Node anchor) (v : β) : splitWeight anchor w S a v ≤ w (projection anchor a) v := by
-  change splitWeight anchor w S a v ≤ w a.1.1 v
+  change splitWeight anchor w S a v ≤ w a.val.1 v
   unfold splitWeight
   split_ifs <;> omega
 
@@ -262,8 +262,8 @@ theorem cumulativeWeight_projection_le (anchor : α) (w : α → β → ℕ) (S 
       change cumulativeWeight (splitWeight anchor w S) (upper anchor a) v ≤ cumulativeWeight w a v
       rw [cumulativeWeight_upper]
   | inr a =>
-      change cumulativeWeight (splitWeight anchor w S) (lower anchor a.1 a.2) v ≤
-        cumulativeWeight w a.1 v
+      change cumulativeWeight (splitWeight anchor w S) (lower anchor a.val a.property) v ≤
+        cumulativeWeight w a.val v
       rw [cumulativeWeight_lower]
       split_ifs <;> omega
 

@@ -154,7 +154,7 @@ theorem integral_scaledHermite_vasicekShortRate (hB : IsPreBrownianReal B μ) (r
     rw [Real.coe_toNNReal _ (vasicekSDEVariance_nonneg σ hκ T.coe_nonneg), vasicekSDEVariance, ← h]
     field_simp
   have hE : Real.exp (-(2 * κ * T)) = Real.exp (-(κ * T)) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

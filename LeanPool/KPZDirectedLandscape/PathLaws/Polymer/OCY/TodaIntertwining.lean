@@ -57,7 +57,7 @@ theorem compact_family_derivatives_locally_dominated {E U : Type}
       exact (hC (y, u) ⟨Metric.ball_subset_closedBall hy, hu⟩).trans (le_max_left _ _)
     · rw [Set.indicator_of_notMem hu]
       have hz : (fun z => F z u) = fun _ => 0 := funext fun z => hF z u hu
-      simp only [hz, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, le_refl]
+      simp only [hz, iteratedFDeriv_fun_zero, norm_zero, le_refl]
 
 end MeasureTheory
 

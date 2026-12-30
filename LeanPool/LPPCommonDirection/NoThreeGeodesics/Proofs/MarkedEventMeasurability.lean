@@ -33,12 +33,12 @@ namespace LPP.NoThreeGeodesics
 
 private theorem measurable_directionTilt (g : DifferentiableShape) :
     Measurable (directionTilt g) := by
-  have hPoint : Measurable (fun ξ : Direction => quadrantInclusion ξ.1) := by
+  have hPoint : Measurable (fun ξ : Direction => quadrantInclusion ξ.val) := by
     unfold quadrantInclusion
     fun_prop
-  exact (((measurable_fderiv_apply_const ℝ (quadrantExtension g.1) (1, 0)).comp
+  exact (((measurable_fderiv_apply_const ℝ (quadrantExtension g.val) (1, 0)).comp
     hPoint).neg).prodMk
-      (((measurable_fderiv_apply_const ℝ (quadrantExtension g.1) (0, 1)).comp
+      (((measurable_fderiv_apply_const ℝ (quadrantExtension g.val) (0, 1)).comp
         hPoint).neg)
 
 /--
@@ -59,7 +59,7 @@ theorem signEqualityEvent_eq_inter
   · rintro ⟨hω, hSigns⟩
     refine ⟨hω, ?_⟩
     intro ξ
-    exact ⟨hω, hSigns ξ.1 ξ.2⟩
+    exact ⟨hω, hSigns ξ.val ξ.property⟩
   · rintro ⟨hω, hSigns⟩
     refine ⟨hω, ?_⟩
     intro ξ hξ
@@ -94,12 +94,12 @@ theorem sign_equality_event_shift_iff
   · rintro ⟨hShift, hSigns⟩
     refine ⟨(P.invariant_event z ω).mp hShift, ?_⟩
     intro ξ
-    exact ((Proof.fixed_direction_sign_agreement P ξ.1).2.2.1 z ω).mp
+    exact ((Proof.fixed_direction_sign_agreement P ξ.val).2.2.1 z ω).mp
       (hSigns ξ)
   · rintro ⟨hEvent, hSigns⟩
     refine ⟨(P.invariant_event z ω).mpr hEvent, ?_⟩
     intro ξ
-    exact ((Proof.fixed_direction_sign_agreement P ξ.1).2.2.1 z ω).mpr
+    exact ((Proof.fixed_direction_sign_agreement P ξ.val).2.2.1 z ω).mpr
       (hSigns ξ)
 
 private theorem measurable_nontrivial_ray
@@ -117,11 +117,11 @@ private theorem liminf_representative_mem_face
     {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {g : DifferentiableShape} {hμ : NotAPointMass μ}
     {hmoment : HasAbsoluteMomentAbove μ 2}
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     {ω : WeightEnvironment} {u : Lattice} {π : ℕ → Lattice}
     (hπ : π ∈ 𝒢[ω,u]) {ξ ζ : Direction}
     (hdir : IsFaceDirected g ξ π)
-    (hCoordinate : (ζ.1.1 : ℝ) = liminfEastCoordinate π) : ζ ∈ 𝒰[g, ξ] := by
+    (hCoordinate : (ζ.val.1 : ℝ) = liminfEastCoordinate π) : ζ ∈ 𝒰[g, ξ] := by
   obtain ⟨_left, _right, η, _hCompact, _hLower, _hUpper, hη, hFace⟩ :=
     liminfEastCoordinate_mem_face_of_directed μ hμ hmoment g hShape
       ω u π hπ ξ hdir
@@ -132,7 +132,7 @@ private theorem liminf_representative_mem_face
 private theorem measurable_prefixMarkedEvent
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     {hμ : NotAPointMass μ} {hmoment : HasAbsoluteMomentAbove μ 2}
-    (Q : GeodesicBusemannProcess μ g hμ hmoment) (hShape : IsShapeFunction μ g.1)
+    (Q : GeodesicBusemannProcess μ g hμ hmoment) (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (z : Lattice)
     {u : Lattice} {d : ℕ × ℕ} (σ : Path u d) :
@@ -144,31 +144,31 @@ private theorem measurable_prefixMarkedEvent
   let π : E → (ℕ → Lattice) := eastFirstExtension σ
   have hπ : Measurable π := (Proof.eastFirstExtension_spec σ).2.1
   -- Restrict the selector to its measurable extendability, sign and nontriviality domain.
-  let S : Set E := {a | a.1 ∈ signEqualityEvent P D ∧ IsNontrivialRay (π a)}
+  let S : Set E := {a | a.val ∈ signEqualityEvent P D ∧ IsNontrivialRay (π a)}
   have hS : MeasurableSet S :=
-    ((measurable_sign_equality_event P D hDcount).preimage measurable_subtype_coe).inter
+    ((measurable_sign_equality_event P D hDcount).preimage measurable_subtypeVal).inter
       (measurable_nontrivial_ray π hπ)
-  let env : S → WeightEnvironment := fun a => a.1.1
-  let ray : S → (ℕ → Lattice) := fun a => π a.1
-  have hEnv : Measurable env := measurable_subtype_coe.comp measurable_subtype_coe
-  have hRay : Measurable ray := hπ.comp measurable_subtype_coe
+  let env : S → WeightEnvironment := fun a => a.val.val
+  let ray : S → (ℕ → Lattice) := fun a => π a.val
+  have hEnv : Measurable env := measurable_subtypeVal.comp measurable_subtypeVal
+  have hRay : Measurable ray := hπ.comp measurable_subtypeVal
   let s : S → ℝ := fun a => liminfEastCoordinate (ray a)
   have hs : Measurable s := Proof.measurable_liminfEastCoordinate ray hRay
   have hGeodesic (a : S) : ray a ∈ 𝒢[env a,u] :=
-    ((Proof.eastFirstExtension_spec σ).2.2.1 a.1).1
-  have hEvent (a : S) : env a ∈ Q.event := a.2.1.1
+    ((Proof.eastFirstExtension_spec σ).2.2.1 a.val).1
+  have hEvent (a : S) : env a ∈ Q.event := a.property.1.1
   -- The liminf direction lies in an interior face, so its first coordinate is strictly between zero
   -- and one.
   have hInterior (a : S) : 0 < s a ∧ s a < 1 := by
     obtain ⟨ξ, hdir⟩ := Q.nontrivial_directed (env a) (hEvent a)
-      u (ray a) (hGeodesic a) a.2.2
+      u (ray a) (hGeodesic a) a.property.2
     obtain ⟨_left, _right, η, _hCompact, _hLower, _hUpper, hCoordinate, _hFace⟩ :=
       liminfEastCoordinate_mem_face_of_directed μ hμ hmoment g hShape
         (env a) u (ray a) (hGeodesic a) ξ hdir
-    have hFirst : 0 < (η.1.1 : ℝ) := by exact_mod_cast η.2.1
-    have hSecond : 0 < (η.1.2 : ℝ) := by exact_mod_cast η.2.2.1
-    change (η.1.1 : ℝ) = s a at hCoordinate
-    constructor <;> linarith only [hCoordinate, hFirst, hSecond, η.2.2.2]
+    have hFirst : 0 < (η.val.1 : ℝ) := by exact_mod_cast η.property.1
+    have hSecond : 0 < (η.val.2 : ℝ) := by exact_mod_cast η.property.2.1
+    change (η.val.1 : ℝ) = s a at hCoordinate
+    constructor <;> linarith only [hCoordinate, hFirst, hSecond, η.property.2.2]
   let representative : S → Direction := fun a =>
     ⟨(Real.toNNReal (s a), Real.toNNReal (1 - s a)),
       ⟨Real.toNNReal_pos.mpr (hInterior a).1,
@@ -180,7 +180,7 @@ private theorem measurable_prefixMarkedEvent
     ((measurable_real_toNNReal.comp hs).prodMk
       (measurable_real_toNNReal.comp (measurable_const.sub hs))).subtype_mk
   have hCoordinate (a : S) :
-      ((representative a).1.1 : ℝ) = liminfEastCoordinate (ray a) :=
+      ((representative a).val.1 : ℝ) = liminfEastCoordinate (ray a) :=
     Real.coe_toNNReal _ (hInterior a).1.le
   have hBranchInputs (x y : Lattice) : Measurable
       (fun a : S =>
@@ -244,7 +244,7 @@ private theorem measurable_prefixMarkedEvent
       exact ⟨hLeft, hRight, hJacobian⟩
     · intro ha
       obtain ⟨ξ, hdir⟩ := Q.nontrivial_directed (env a) (hEvent a)
-        u (ray a) (hGeodesic a) a.2.2
+        u (ray a) (hGeodesic a) a.property.2
       have hGradient := hFace ξ hdir
       change shapeGradient g (representative a) = shapeGradient g ξ at hGradient
       have hFaces : 𝒰[g, representative a] = 𝒰[g, ξ] := by
@@ -257,8 +257,8 @@ private theorem measurable_prefixMarkedEvent
       exact ⟨representative a, hDirected, ha⟩
   -- Measurable subtype inclusions return the witness set to the full environment space.
   have hEmbedding : MeasurableEmbedding env :=
-    (MeasurableEmbedding.subtype_coe (Proof.eastFirstExtension_spec σ).1).comp
-      (MeasurableEmbedding.subtype_coe hS)
+    (MeasurableEmbedding.subtypeVal (Proof.eastFirstExtension_spec σ).1).comp
+      (MeasurableEmbedding.subtypeVal hS)
   have hImage : prefixMarkedEvent P D ζ₁ ζ₂ δ z σ = env '' W := by
     ext ω
     constructor
@@ -266,7 +266,7 @@ private theorem measurable_prefixMarkedEvent
       let a : S := ⟨⟨ω, hExtendable⟩, hSign, hNontrivial⟩
       exact ⟨a, (hWitness a).mp hWitnessDirection, rfl⟩
     · rintro ⟨a, ha, rfl⟩
-      exact ⟨a.1.2, a.2.1, a.2.2, (hWitness a).mpr ha⟩
+      exact ⟨a.val.property, a.property.1, a.property.2, (hWitness a).mpr ha⟩
   rw [hImage]
   exact hEmbedding.measurableSet_image.mpr hW
 
@@ -278,7 +278,7 @@ theorem Proof.measurable_marked_events
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     {hμ : NotAPointMass μ} {hmoment : HasAbsoluteMomentAbove μ 2}
     (Q : GeodesicBusemannProcess μ g hμ hmoment)
-    (hShape : IsShapeFunction μ g.1)
+    (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (z : Lattice) :
     (∀ (u : Lattice) (d : ℕ × ℕ) (σ : Path u d),

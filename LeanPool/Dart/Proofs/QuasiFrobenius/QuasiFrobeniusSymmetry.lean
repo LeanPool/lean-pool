@@ -126,7 +126,7 @@ theorem isNoetherianRing_op_of_isArtinianRing [IsArtinianRing R] (inj : Module.I
   have hanti : StrictAnti fun T : Ideal Rᵐᵒᵖ => leftAnnihilator {x : R | MulOpposite.op x ∈ T} := by
     intro T₁ T₂ hT
     refine lt_of_le_of_ne (fun w hw x hx => hw x (hT.le hx)) fun heq => ?_
-    obtain ⟨b', hb'₂, hb'₁⟩ := IsConcreteLE.exists_of_lt hT
+    obtain ⟨b', hb'₂, hb'₁⟩ := exists_mem_notMem_of_lt hT
     -- `b'.unop ∈ r(l(T₂)) = r(l(T₁))`, so by the double annihilator `b'` lies in `T₁` after all.
     have hb : ∀ x : R, (∀ s ∈ {y : R | MulOpposite.op y ∈ T₁}, x * s = 0) →
         x * b'.unop = 0 := by

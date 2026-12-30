@@ -325,8 +325,8 @@ theorem hasSort_of_mapR {n : ℕ} {dom : Fin n → S.sort} (R : S.rel n dom) (x 
 the elements of that sort. -/
 def decode : Structure.{u, v} S where
   carrier s := {a : A // HasSort s a}
-  funMap f y := ⟨mapF f fun i => (y i).1, hasSort_mapF hA f _ fun i => (y i).2⟩
-  relMap R y := mapR R fun i => (y i).1
+  funMap f y := ⟨mapF f fun i => (y i).val, hasSort_mapF hA f _ fun i => (y i).property⟩
+  relMap R y := mapR R fun i => (y i).val
 
 /-- The sort of an element. -/
 noncomputable def sortOf (a : A) : S.sort := (exists_hasSort hA a).choose
@@ -352,9 +352,9 @@ theorem sortOf_eq_iff {a : A} {s : S.sort} : sortOf hA a = s ↔ HasSort s a :=
 set-model. -/
 noncomputable def encDecodeEquiv : A ≃[S.language] (decode hA).Enc where
   toFun := toEnc hA
-  invFun p := p.2.1
+  invFun p := p.2.val
   left_inv _ := rfl
-  right_inv p := toEnc_eq hA p.2.2
+  right_inv p := toEnc_eq hA p.2.property
   map_fun' := by
     rintro n ⟨dom, cod, f⟩ x
     change toEnc hA (mapF f x) = (decode hA).encFunMap (.mk dom cod f) (toEnc hA ∘ x)
@@ -382,7 +382,7 @@ noncomputable def encDecodeEquiv : A ≃[S.language] (decode hA).Enc where
 /-- A homomorphism of set-models of the typing theory restricts to each sort. -/
 def decodeHom {B : Type v'} [S.language.Structure B] (hB : S.typing.IsSetModel B)
     (g : A →[S.language] B) : (decode hA).Hom (decode hB) where
-  toFun s a := ⟨g a.1, g.map_rel (EncRel.is s : S.language.Relations 1) _ a.2⟩
+  toFun s a := ⟨g a.val, g.map_rel (EncRel.is s : S.language.Relations 1) _ a.property⟩
   map_fun {_ dom cod} f _ :=
     Subtype.ext (g.map_fun (EncFunc.mk dom cod f : S.language.Functions _) _)
   map_rel {_ dom} R _ h := g.map_rel (EncRel.rel dom R : S.language.Relations _) _ h
@@ -393,9 +393,9 @@ end Decode
 noncomputable def decodeEncIso (M : Structure.{u, v} S) : M.Iso (decode (isSetModel_enc M)) where
   toEquiv s :=
     { toFun a := ⟨⟨s, a⟩, rfl⟩
-      invFun p := castSort M.carrier p.2 p.1.2
+      invFun p := castSort M.carrier p.property p.val.2
       left_inv _ := rfl
-      right_inv p := Subtype.ext (mk_castSort M.carrier p.1 p.2) }
+      right_inv p := Subtype.ext (mk_castSort M.carrier p.val p.property) }
   map_fun f y := Subtype.ext (Structure.encFunMap_mk f y).symm
   map_rel R y := Structure.encRelMap_mk R y
 

@@ -38,25 +38,37 @@ def oldEdges : {e // e ∉ m.oldR} ≃ Fin m.edges where
     · exact (h trivial).elim
   right_inv _ := rfl
 
+theorem oldR_ends (e : m.oldR) (b : Bool) :
+    (m.expandVertex H (e.val, true)).1 = (m.expandVertex H (e.val, b)).1 := by
+  rcases e with ⟨e|j, h⟩
+  · exact False.elim h
+  · rfl
+
+theorem oldR_same (r : Fin m.vertices × Bool → Fin m.vertices × Bool → Prop) (_ : Equivalence r)
+    (glue : ∀ (e : m.oldR) (b c : Bool),
+      r (m.expandVertex H (e.val, b)) (m.expandVertex H (e.val, c)))
+    (x y : Fin m.vertices × Bool) (he : x.1 = y.1) : r x y := by
+  rcases x with ⟨a, b⟩
+  rcases y with ⟨x, y⟩
+  change a = x at he
+  subst x
+  simpa only [expandVertex, Bool.not_not] using glue ⟨.inr a, trivial⟩ (!b) (!y)
+
+theorem oldEdges_ends (e : {e // e ∉ m.oldR}) (b : Bool) :
+    (m.expandVertex H (e.val, b)).1 = m.X.vertex (m.oldEdges e, b) := by
+  rcases e with ⟨e|j, h⟩
+  · rfl
+  · exact (h trivial).elim
+
 /-- Collapse the added connectors to recover the original graph. -/
 def oldDrop : GraphDrop (m.expandVertex H) m.X.vertex where
   R := m.oldR
   point := Prod.fst
   edge := m.oldEdges
   onto j := ⟨(j, false), rfl⟩
-  erased_ends := by
-    rintro ⟨e|j, h⟩ b
-    · exact False.elim h
-    · rfl
-  same := by
-    rintro r _ glue ⟨a, b⟩ ⟨x, y⟩ he
-    change a = x at he
-    subst x
-    simpa only [expandVertex, Bool.not_not] using glue ⟨.inr a, trivial⟩ (!b) (!y)
-  ends := by
-    rintro ⟨e|j, h⟩ b
-    · rfl
-    · exact (h trivial).elim
+  erased_ends := m.oldR_ends H
+  same := m.oldR_same H
+  ends := m.oldEdges_ends H
 
 theorem old_matching :
     Set.InjOn (m.expandVertex H) {a | a.1 ∈ (m.oldDrop H).R} := by

@@ -12,7 +12,6 @@ public import Aesop.BuiltinRules
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Tactic.ToDual
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Attr.Core
 import Mathlib.Tactic.SetLike
 

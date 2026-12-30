@@ -130,13 +130,13 @@ private theorem enorm_cubeEuclideanWspKernel_rpow_le {A : Set (Vec d)}
     {z : Vec d × Vec d} (h1 : z.1 ∈ A) (h2 : z.2 ∈ A) :
     ‖cubeEuclideanWspKernel s' q phi z‖ₑ ^ q.exponent.toReal ≤
       ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
-        ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := by
+        ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := by
   have hrpos : 0 < q.exponent.toReal := finiteLpExponent_toReal_pos q
   have hrne : q.exponent.toReal ≠ 0 := ne_of_gt hrpos
   have hdq : 0 ≤ (d : ℝ) / q.exponent.toReal :=
     div_nonneg (Nat.cast_nonneg d) hrpos.le
-  have hs'pos : 0 < s'.1 := s'.2.1
-  have hexpnp : -(s'.1 + (d : ℝ) / q.exponent.toReal) ≤ 0 := by
+  have hs'pos : 0 < s'.val := s'.property.1
+  have hexpnp : -(s'.val + (d : ℝ) / q.exponent.toReal) ≤ 0 := by
     linarith only [hs'pos, hdq]
   rcases eq_or_ne z.1 z.2 with heq | hne
   · have hzero : cubeEuclideanWspKernel s' q phi z = 0 := by
@@ -146,8 +146,8 @@ private theorem enorm_cubeEuclideanWspKernel_rpow_le {A : Set (Vec d)}
   have ht : 0 < dist z.1 z.2 := dist_pos.mpr hne
   have hE : dist z.1 z.2 ≤ euclideanDist z.1 z.2 := dist_le_euclideanDist z.1 z.2
   have hdK : (0 : ℝ) ≤ (d : ℝ) * K := mul_nonneg (Nat.cast_nonneg d) hK
-  have hscal : euclideanDist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) ≤
-      dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) :=
+  have hscal : euclideanDist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) ≤
+      dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) :=
     Real.rpow_le_rpow_of_nonpos ht hE hexpnp
   have hvec : euclideanNorm (phi z.1 - phi z.2) ≤
       (d : ℝ) * K * dist z.1 z.2 ^ alpha := by
@@ -159,58 +159,58 @@ private theorem enorm_cubeEuclideanWspKernel_rpow_le {A : Set (Vec d)}
     calc euclideanNorm (phi z.1 - phi z.2) ≤ (d : ℝ) * ‖phi z.1 - phi z.2‖ := h1'
       _ ≤ (d : ℝ) * (K * dist z.1 z.2 ^ alpha) := mul_le_mul_of_nonneg_left h2' hdnn
       _ = (d : ℝ) * K * dist z.1 z.2 ^ alpha := by ring
-  have hadd : dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+  have hadd : dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
       dist z.1 z.2 ^ alpha =
-      dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) :=
+      dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) :=
     (Real.rpow_add ht _ _).symm
-  have hMeq : dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+  have hMeq : dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
         ((d : ℝ) * K * dist z.1 z.2 ^ alpha) =
       ((d : ℝ) * K) *
-        dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) := by
-    calc dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+        dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) := by
+    calc dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
           ((d : ℝ) * K * dist z.1 z.2 ^ alpha)
-        = ((d : ℝ) * K) * (dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+        = ((d : ℝ) * K) * (dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
             dist z.1 z.2 ^ alpha) := by ring
       _ = ((d : ℝ) * K) *
-            dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) := by
+            dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) := by
           rw [hadd]
   have hM0 : (0 : ℝ) ≤ ((d : ℝ) * K) *
-      dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) := by
+      dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) := by
     have hb : (0 : ℝ) ≤
-        dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) :=
+        dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) :=
       Real.rpow_nonneg ht.le _
     exact mul_nonneg hdK hb
   have hbound : ‖cubeEuclideanWspKernel s' q phi z‖ₑ ≤ ENNReal.ofReal (((d : ℝ) * K) *
-      dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha)) := by
+      dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha)) := by
     rw [← ofReal_norm, norm_cubeEuclideanWspKernel]
     refine ENNReal.ofReal_le_ofReal ?_
     have hnn : (0 : ℝ) ≤ euclideanNorm (phi z.1 - phi z.2) := euclideanNorm_nonneg _
     rw [← hMeq]
-    calc euclideanDist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+    calc euclideanDist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
           euclideanNorm (phi z.1 - phi z.2)
-        ≤ dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+        ≤ dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
             euclideanNorm (phi z.1 - phi z.2) := mul_le_mul_of_nonneg_right hscal hnn
-      _ ≤ dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)) *
+      _ ≤ dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)) *
             ((d : ℝ) * K * dist z.1 z.2 ^ alpha) :=
           mul_le_mul_of_nonneg_left hvec (Real.rpow_nonneg ht.le _)
-  have hexp : (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha) * q.exponent.toReal =
-      -cgGagliardoBeta d alpha s'.1 q.exponent.toReal := by
+  have hexp : (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha) * q.exponent.toReal =
+      -cgGagliardoBeta d alpha s'.val q.exponent.toReal := by
     have hdiv : (d : ℝ) / q.exponent.toReal * q.exponent.toReal = (d : ℝ) :=
       div_mul_cancel₀ _ hrne
     rw [cgGagliardoBeta]
     linear_combination -hdiv
   have hMr : (((d : ℝ) * K) *
-        dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha)) ^
+        dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha)) ^
         q.exponent.toReal = ((d : ℝ) * K) ^ q.exponent.toReal *
-      dist z.1 z.2 ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := by
+      dist z.1 z.2 ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := by
     rw [mul_rpow_rpow_eq hdK ht, hexp]
   have henorm : ‖z.1 - z.2‖ₑ = ENNReal.ofReal (dist z.1 z.2) := by
     rw [dist_eq_norm, ← ofReal_norm]
   have hsquare : (ENNReal.ofReal (((d : ℝ) * K) *
-        dist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal) + alpha))) ^
+        dist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal) + alpha))) ^
         q.exponent.toReal =
       ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
-        ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := by
+        ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := by
     rw [ENNReal.ofReal_rpow_of_nonneg hM0 hrpos.le, hMr,
       ENNReal.ofReal_mul (Real.rpow_nonneg hdK _), henorm,
       ENNReal.ofReal_rpow_of_pos ht]
@@ -247,7 +247,7 @@ private theorem aestronglyMeasurable_cubeEuclideanWspKernel_of_holder {Q : Triad
       ((HilbertVec.ofVecL d).continuous.comp continuous_snd)).norm
   have hscal : AEStronglyMeasurable
       (fun z : Vec d × Vec d =>
-        euclideanDist z.1 z.2 ^ (-(s'.1 + (d : ℝ) / q.exponent.toReal)))
+        euclideanDist z.1 z.2 ^ (-(s'.val + (d : ℝ) / q.exponent.toReal)))
       ((volume.prod volume).restrict (openCubeSet Q ×ˢ openCubeSet Q)) :=
     (hdist.measurable.pow_const _).aestronglyMeasurable
   have hvec : ContinuousOn (fun z : Vec d × Vec d => HilbertVec.ofVec (phi z.1 - phi z.2))
@@ -268,19 +268,19 @@ s′)·q < d`, i.e. `β ∈ (0,d)`. -/
 theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
     {s' : FractionalOrder} {q : FiniteLpExponent} {phi : Vec d → Vec d} {alpha K : ℝ}
     (hK : 0 ≤ K)
-    (hlo : 0 < (alpha - s'.1) * q.exponent.toReal)
-    (hhi : (alpha - s'.1) * q.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (alpha - s'.val) * q.exponent.toReal)
+    (hhi : (alpha - s'.val) * q.exponent.toReal < (d : ℝ))
     (hg : HolderSeminormBoundOn (openCubeSet Q) alpha K phi) :
     cubeEuclideanWspESeminorm Q s' q phi ≤
       ENNReal.ofReal ((d : ℝ) * K *
         Regularity.radialKernelConst d
-            (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) ^
+            (cgGagliardoBeta d alpha s'.val q.exponent.toReal) ^
           (q.exponent.toReal)⁻¹ *
-        cubeScaleFactor Q ^ (alpha - s'.1)) := by
+        cubeScaleFactor Q ^ (alpha - s'.val)) := by
   have hrpos : 0 < q.exponent.toReal := finiteLpExponent_toReal_pos q
-  have hbpos : 0 < cgGagliardoBeta d alpha s'.1 q.exponent.toReal :=
+  have hbpos : 0 < cgGagliardoBeta d alpha s'.val q.exponent.toReal :=
     cgGagliardoBeta_pos hhi
-  have hblt : cgGagliardoBeta d alpha s'.1 q.exponent.toReal < (d : ℝ) :=
+  have hblt : cgGagliardoBeta d alpha s'.val q.exponent.toReal < (d : ℝ) :=
     cgGagliardoBeta_lt hlo
   have hR : 0 < cubeScaleFactor Q := cubeScaleFactor_pos Q
   have hAmeas : MeasurableSet (openCubeSet Q) := (isOpen_openCubeSet Q).measurableSet
@@ -303,67 +303,67 @@ theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
       normalizedVolumeMeasureOn_def, volume_restrict_cubeSet_eq_volume_restrict_openCubeSet,
       Measure.prod_smul_left, Measure.prod_restrict, volume_openCubeSet_eq_volume_cubeSet]
   have hkermeas : Measurable fun z : Vec d × Vec d =>
-      ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) :=
+      ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) :=
     ENNReal.continuous_rpow_const.measurable.comp (measurable_fst.sub measurable_snd).eNorm
   have hcnn : (0 : ℝ) ≤ Regularity.radialKernelConst d
-      (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+      (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
       (cubeScaleFactor Q ^ d *
-        cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal)) := by
+        cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal)) := by
     have h1 := (Regularity.radialKernelConst_pos hblt).le
     have h2 : (0 : ℝ) < cubeScaleFactor Q ^ d := pow_pos hR d
     have h3 : (0 : ℝ) < cubeScaleFactor Q ^
-        (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := Real.rpow_pos_of_pos hR _
+        (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := Real.rpow_pos_of_pos hR _
     exact mul_nonneg h1 (mul_nonneg h2.le h3.le)
   have hinner : ∫⁻ z in openCubeSet Q ×ˢ openCubeSet Q,
         ‖cubeEuclideanWspKernel s' q phi z‖ₑ ^ q.exponent.toReal ∂(volume.prod volume) ≤
       ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
         (ENNReal.ofReal (Regularity.radialKernelConst d
-            (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+            (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
           (cubeScaleFactor Q ^ d *
-            cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) *
+            cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) *
           volume (openCubeSet Q)) := by
     calc ∫⁻ z in openCubeSet Q ×ˢ openCubeSet Q,
           ‖cubeEuclideanWspKernel s' q phi z‖ₑ ^ q.exponent.toReal ∂(volume.prod volume)
         ≤ ∫⁻ z in openCubeSet Q ×ˢ openCubeSet Q,
             ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
-              ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal)
+              ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal)
             ∂(volume.prod volume) :=
           setLIntegral_mono' (hAmeas.prod hAmeas)
             fun z hz => enorm_cubeEuclideanWspKernel_rpow_le hK hg hz.1 hz.2
       _ = ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             ∫⁻ z in openCubeSet Q ×ˢ openCubeSet Q,
-              ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal)
+              ‖z.1 - z.2‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal)
               ∂(volume.prod volume) :=
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
       _ = ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             ∫⁻ x in openCubeSet Q, ∫⁻ y in openCubeSet Q,
-              ‖x - y‖ₑ ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal)
+              ‖x - y‖ₑ ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal)
               ∂volume ∂volume := by
           rw [← Measure.prod_restrict, MeasureTheory.lintegral_prod _ hkermeas.aemeasurable]
       _ ≤ ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             ∫⁻ _ in openCubeSet Q, ENNReal.ofReal (Regularity.radialKernelConst d
-              (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+              (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
               (cubeScaleFactor Q ^ d *
                 cubeScaleFactor Q ^
-                  (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) ∂volume :=
+                  (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) ∂volume :=
           mul_le_mul' le_rfl (setLIntegral_mono' hAmeas fun x hx =>
             Regularity.lintegral_enorm_sub_rpow_neg_le_of_subset_ball
               (hball x hx) hR hbpos hblt)
       _ = ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             (ENNReal.ofReal (Regularity.radialKernelConst d
-                (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+                (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
               (cubeScaleFactor Q ^ d *
                 cubeScaleFactor Q ^
-                  (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) *
+                  (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) *
               volume (openCubeSet Q)) := by rw [setLIntegral_const]
   have hkey : ∫⁻ z, ‖cubeEuclideanWspKernel s' q phi z‖ₑ ^ q.exponent.toReal
         ∂(Gagliardo.gagliardoCubeMeasure Q) ≤
       ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
         ENNReal.ofReal (Regularity.radialKernelConst d
-            (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+            (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
           (cubeScaleFactor Q ^ d *
             cubeScaleFactor Q ^
-              (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) := by
+              (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) := by
     rw [hmu, lintegral_smul_measure]
     calc (volume (openCubeSet Q))⁻¹ *
           ∫⁻ z in openCubeSet Q ×ˢ openCubeSet Q,
@@ -371,24 +371,24 @@ theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
         ≤ (volume (openCubeSet Q))⁻¹ *
             (ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
               (ENNReal.ofReal (Regularity.radialKernelConst d
-                  (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+                  (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
                 (cubeScaleFactor Q ^ d *
                   cubeScaleFactor Q ^
-                    (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) *
+                    (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) *
                 volume (openCubeSet Q))) := mul_le_mul' le_rfl hinner
       _ = ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             ENNReal.ofReal (Regularity.radialKernelConst d
-                (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+                (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
               (cubeScaleFactor Q ^ d *
                 cubeScaleFactor Q ^
-                  (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) *
+                  (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) *
             ((volume (openCubeSet Q))⁻¹ * volume (openCubeSet Q)) := by ring
       _ = ENNReal.ofReal (((d : ℝ) * K) ^ q.exponent.toReal) *
             ENNReal.ofReal (Regularity.radialKernelConst d
-                (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) *
+                (cgGagliardoBeta d alpha s'.val q.exponent.toReal) *
               (cubeScaleFactor Q ^ d *
                 cubeScaleFactor Q ^
-                  (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal))) := by
+                  (-cgGagliardoBeta d alpha s'.val q.exponent.toReal))) := by
           rw [ENNReal.inv_mul_cancel hA0 hAtop, mul_one]
   have hinv : (0 : ℝ) ≤ (q.exponent.toReal)⁻¹ := inv_nonneg.mpr hrpos.le
   have hdK : (0 : ℝ) ≤ (d : ℝ) * K := mul_nonneg (Nat.cast_nonneg d) hK
@@ -396,8 +396,8 @@ theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
   have hdKti : (0 : ℝ) ≤ (((d : ℝ) * K) ^ q.exponent.toReal) ^ (q.exponent.toReal)⁻¹ :=
     Real.rpow_nonneg hdKt _
   have halpha : 0 < alpha := by
-    have hdiff : 0 < alpha - s'.1 := pos_of_mul_pos_left hlo hrpos.le
-    linarith only [hdiff, s'.2.1]
+    have hdiff : 0 < alpha - s'.val := pos_of_mul_pos_left hlo hrpos.le
+    linarith only [hdiff, s'.property.1]
   rw [cubeEuclideanWspESeminorm_eq_lintegral Q s' q phi
     (aestronglyMeasurable_cubeEuclideanWspKernel_of_holder hK halpha hg hmu), one_div]
   refine (ENNReal.rpow_le_rpow hkey hinv).trans (le_of_eq ?_)
@@ -409,16 +409,16 @@ theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
       (d : ℝ) * K := by
     rw [← Real.rpow_mul hdK, mul_inv_cancel₀ hrpos.ne', Real.rpow_one]
   have hCnn : (0 : ℝ) ≤ Regularity.radialKernelConst d
-      (cgGagliardoBeta d alpha s'.1 q.exponent.toReal) :=
+      (cgGagliardoBeta d alpha s'.val q.exponent.toReal) :=
     (Regularity.radialKernelConst_pos hblt).le
   have hpownn : (0 : ℝ) ≤ cubeScaleFactor Q ^ d *
-      cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := by
+      cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := by
     have h3 : (0 : ℝ) < cubeScaleFactor Q ^
-        (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal) := Real.rpow_pos_of_pos hR _
+        (-cgGagliardoBeta d alpha s'.val q.exponent.toReal) := Real.rpow_pos_of_pos hR _
     exact mul_nonneg (pow_pos hR d).le h3.le
   have hpow : (cubeScaleFactor Q ^ d *
-      cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.1 q.exponent.toReal)) ^
-        (q.exponent.toReal)⁻¹ = cubeScaleFactor Q ^ (alpha - s'.1) := by
+      cubeScaleFactor Q ^ (-cgGagliardoBeta d alpha s'.val q.exponent.toReal)) ^
+        (q.exponent.toReal)⁻¹ = cubeScaleFactor Q ^ (alpha - s'.val) := by
     have hRd : (cubeScaleFactor Q : ℝ) ^ d = cubeScaleFactor Q ^ ((d : ℝ)) :=
       (Real.rpow_natCast _ d).symm
     rw [hRd, ← Real.rpow_add hR, ← Real.rpow_mul hR.le]
@@ -426,7 +426,7 @@ theorem cubeEuclideanWspESeminorm_le_of_holder {Q : TriadicCube d}
     rw [cgGagliardoBeta]
     have hinv : q.exponent.toReal * (q.exponent.toReal)⁻¹ = 1 :=
       mul_inv_cancel₀ hrpos.ne'
-    linear_combination (alpha - s'.1) * hinv
+    linear_combination (alpha - s'.val) * hinv
   rw [Real.mul_rpow hCnn hpownn, hfirst, hpow, ← mul_assoc]
 
 end

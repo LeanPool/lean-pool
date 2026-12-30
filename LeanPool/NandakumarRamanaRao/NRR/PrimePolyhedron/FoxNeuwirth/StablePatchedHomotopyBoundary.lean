@@ -108,9 +108,9 @@ noncomputable def patchedBoundarySiteValue
     (A₀ : StableRegularApproximation hp F₀.map)
     (A₁ : StableRegularApproximation hp F₁.map)
     (s : ScalarSite hp C) : Real :=
-  if _h₀ : (globalPoint hp C s.1).time.1 = 0 then
+  if _h₀ : (globalPoint hp C s.1).time.val = 0 then
     A₀.toRegularApproximation.map (globalPoint hp C s.1).spatial s.2
-  else if _h₁ : (globalPoint hp C s.1).time.1 = 1 then
+  else if _h₁ : (globalPoint hp C s.1).time.val = 1 then
     A₁.toRegularApproximation.map (globalPoint hp C s.1).spatial s.2
   else
     (stablePatchedHomotopy hp F₀ F₁ H A₀ A₁).map
@@ -173,7 +173,7 @@ theorem vectorValue_patchedBoundaryAssignment_lower
     (A₀ : StableRegularApproximation hp F₀.map)
     (A₁ : StableRegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx : (globalPoint hp C x).time.1 = 0) :
+    (hx : (globalPoint hp C x).time.val = 0) :
     vectorValue hp C (patchedBoundaryAssignment hp C F₀ F₁ H A₀ A₁) x =
       A₀.toRegularApproximation.map (globalPoint hp C x).spatial := by
   funext j
@@ -191,10 +191,10 @@ theorem vectorValue_patchedBoundaryAssignment_upper
     (A₀ : StableRegularApproximation hp F₀.map)
     (A₁ : StableRegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx : (globalPoint hp C x).time.1 = 1) :
+    (hx : (globalPoint hp C x).time.val = 1) :
     vectorValue hp C (patchedBoundaryAssignment hp C F₀ F₁ H A₀ A₁) x =
       A₁.toRegularApproximation.map (globalPoint hp C x).spatial := by
-  have hx₀ : (globalPoint hp C x).time.1 ≠ 0 := by
+  have hx₀ : (globalPoint hp C x).time.val ≠ 0 := by
     rw [hx]
     norm_num
   funext j
@@ -212,8 +212,8 @@ theorem vectorValue_patchedBoundaryAssignment_interior
     (A₀ : StableRegularApproximation hp F₀.map)
     (A₁ : StableRegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx₀ : (globalPoint hp C x).time.1 ≠ 0)
-    (hx₁ : (globalPoint hp C x).time.1 ≠ 1) :
+    (hx₀ : (globalPoint hp C x).time.val ≠ 0)
+    (hx₁ : (globalPoint hp C x).time.val ≠ 1) :
     vectorValue hp C (patchedBoundaryAssignment hp C F₀ F₁ H A₀ A₁) x =
       (stablePatchedHomotopy hp F₀ F₁ H A₀ A₁).map
         (EquivariantPrismVertexParameters.CylinderPoint.toProd (globalPoint hp C x)) := by

@@ -95,7 +95,7 @@ theorem integrable_localizedSlice_inner
   have hi : Integrable (S.indicator (fun _ => D)) :=
     (integrableOn_const (C := D) (s := S) measure_ball_lt_top.ne).integrable_indicator
       measurableSet_ball
-  refine hi.mono' ((hc.comp (continuous_const.add continuous_subtype_val)).mul
+  refine hi.mono' ((hc.comp (continuous_const.add continuous_subtypeVal)).mul
     hψc).aestronglyMeasurable
     (Eventually.of_forall fun w => ?_)
   by_cases hw : w ∈ S
@@ -156,7 +156,7 @@ theorem integrable_localizedSlice
     hmp.integrable_comp_emb (sliceEquiv hℓ).measurableEmbedding |>.mpr hbase
   have hm : Continuous (fun p : ℝ × ↥(ℝ ∙ ℓ)ᗮ =>
       f (p.1 • unitVec ℓ + (p.2 : Mom d)) * ψ p.2) :=
-    (hc.comp ((continuous_fst.smul continuous_const).add continuous_snd.subtype_val)).mul
+    (hc.comp ((continuous_fst.smul continuous_const).add continuous_snd.subtypeVal)).mul
       (hψc.comp continuous_snd)
   have hg : Integrable (fun p : ℝ × ↥(ℝ ∙ ℓ)ᗮ =>
       f (p.1 • unitVec ℓ + (p.2 : Mom d)) * ψ p.2) := by

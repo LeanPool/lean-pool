@@ -109,7 +109,7 @@ theorem cellSet_eq_offDiag_halfspaces
       (C.body : Set Plane) ∩
         ⋂ j : {j : Fin n // j ≠ i},
           Geometry.lowerClosedHalfspace
-            (sepNormal s i j.1) (sepOffset s w i j.1) := by
+            (sepNormal s i j.val) (sepOffset s w i j.val) := by
   simp only [cellSet_def, PowerDiagram.bodyCellSet_eq_finiteHalfspaceIntersection_offDiag,
     finiteHalfspaceIntersection, solidBody_carrier, sepNormal, sepOffset]
 

@@ -76,7 +76,7 @@ private theorem opposite_side_arc_meets_disc_only_at_ends
     (s' : 𝕀)
     (hgap : ∀ (t : 𝕀), s < t → t < s' → t ∉ ⇑c ⁻¹' X ∧ t ∉ ⇑c ⁻¹' Y)
     (hsn : ↑s < ↑s')
-    (u : 𝕀 → 𝕀) (huval : ∀ t : 𝕀, (u t).1 = s.1 + t.1 * (s'.1 - s.1))
+    (u : 𝕀 → 𝕀) (huval : ∀ t : 𝕀, (u t).val = s.val + t.val * (s'.val - s.val))
     (n : S)
     (m : S)
     (hδ0 : c (u 0) = n)
@@ -91,15 +91,15 @@ private theorem opposite_side_arc_meets_disc_only_at_ends
   by_cases h1 : t = 1
   · exact .inr (h1.symm ▸ hδ1)
   exfalso
-  have ht0 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun he => h0 (Subtype.ext he.symm)
-  have ht1 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun he => h1 (Subtype.ext he)
-  have hd : 0 < s'.1 - s.1 := sub_pos.mpr hsn
+  have ht0 : 0 < t.val := lt_of_le_of_ne t.property.1 fun he => h0 (Subtype.ext he.symm)
+  have ht1 : t.val < 1 := lt_of_le_of_ne t.property.2 fun he => h1 (Subtype.ext he)
+  have hd : 0 < s'.val - s.val := sub_pos.mpr hsn
   have h3 : s < u t := by
-    change s.1 < (u t).1
+    change s.val < (u t).val
     rw [huval]
     nlinarith
   have h4 : u t < s' := by
-    change (u t).1 < s'.1
+    change (u t).val < s'.val
     rw [huval]
     nlinarith
   obtain ⟨h5, h6⟩ := hgap _ h3 h4
@@ -133,14 +133,14 @@ theorem no_bypass (hS : IsClosedSurface S) {Δ F X Y A B R : Set S} {a b : S}
   obtain ⟨s, s', hss, hsT, hsT', hgap⟩ := exists_crossing (hX.preimage hcc) (hY.preimage hcc)
     (Set.disjoint_left.mpr fun t h1 h2 => hXYZ (hc t) h1 h2)
     (by change c 0 ∈ X; rw [c.source]; exact hpX) (by change c 1 ∈ Y; rw [c.target]; exact hqY)
-  have hsn : s.1 < s'.1 := hss
-  let u : 𝕀 → 𝕀 := fun t => ⟨s.1 + t.1 * (s'.1 - s.1), by
-    have h1 := s.2.1
-    have h2 := t.2.1
+  have hsn : s.val < s'.val := hss
+  let u : 𝕀 → 𝕀 := fun t => ⟨s.val + t.val * (s'.val - s.val), by
+    have h1 := s.property.1
+    have h2 := t.property.1
     have := mul_nonneg h2 (sub_nonneg.mpr hsn.le)
     linarith, by
-    have h1 := t.2.2
-    have h2 := s'.2.2
+    have h1 := t.property.2
+    have h2 := s'.property.2
     have := mul_le_mul_of_nonneg_right h1 (sub_nonneg.mpr hsn.le)
     linarith⟩
   have huc : Continuous u := by
@@ -460,8 +460,8 @@ structure Pieces61 (Γ : Drawing S) (F Δ : Set S) {k : ℕ} (a b : Fin k → S)
   disc : ∀ m, IsClosedDisc (E m)
   sub : ∀ m, E m ⊆ Δ
   bd : ∀ i, (P i).U ⊆ discBd (E i.castSucc) ∧ (P i).U ⊆ discBd (E i.succ)
-  int_X : ∀ m i, m.1 ≤ i.1 → discInt (E m) ⊆ X i
-  int_Y : ∀ m i, i.1 < m.1 → discInt (E m) ⊆ Y i
+  int_X : ∀ m i, m.val ≤ i.val → discInt (E m) ⊆ X i
+  int_Y : ∀ m i, i.val < m.val → discInt (E m) ⊆ Y i
   int_P : ∀ m i, Disjoint (discInt (E m)) (P i).U
   reg : ∀ m, r m ∈ Γ.R
   inj : Function.Injective r
@@ -510,9 +510,9 @@ theorem exists_regions (h : Setup61 Γ F Δ k a b P) (hS : IsClosedSurface S)
     (Γ.interSet _).V_subset_U ((mem_interSet_V_iff isClosed_closure).mpr ⟨hx.2, hFcl hx.1⟩)
   have hinj : ∀ m m' : Fin (k + 1), m < m' → r m ≠ r m' := by
     intro m m' hmm he
-    have hm' := m'.2
-    have hmm' : m.1 < m'.1 := hmm
-    let i : Fin k := ⟨m.1, by omega⟩
+    have hm' := m'.isLt
+    have hmm' : m.val < m'.val := hmm
+    let i : Fin k := ⟨m.val, by omega⟩
     have hZ : IsPathConnected (r m) := isPathConnected_of_isOpen hS (region_isOpen (hr m))
       (region_isPreconnected (hr m)) (region_nonempty (hr m))
     obtain ⟨p, hp⟩ := (hW m).2.1

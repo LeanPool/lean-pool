@@ -36,20 +36,20 @@ variable {K : Type v} [Field K]
 
 /-- The remainder in the product rule for `b ^ (m + 1)`. -/
 def powerRemainderOne (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ) (γ : ℝ) : Germ K :=
-  germAt ((b.1 ^ (m + 1) : Series K) : K⟦ℝ⟧) γ
-    - (m + 1) • (germAt (b.1 : K⟦ℝ⟧) γ * toGerm (b.1 ^ m))
+  germAt ((b.val ^ (m + 1) : Series K) : K⟦ℝ⟧) γ
+    - (m + 1) • (germAt (b.val : K⟦ℝ⟧) γ * toGerm (b.val ^ m))
 
 /-- The bound on that remainder. -/
 def powerRemainderBoundOne (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ) : NatOrdinal :=
-  ordinalValue b.1 ^ m * b.residualValue
+  ordinalValue b.val ^ m * b.residualValue
 
 theorem powerRemainderBoundOne_eq (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ) :
-    powerRemainderBoundOne b m = ordinalValue b.1 ^ m * b.residualValue := (rfl)
+    powerRemainderBoundOne b m = ordinalValue b.val ^ m * b.residualValue := (rfl)
 
 /-- The defining decomposition, read as an expansion of the germ. -/
 theorem germAt_purePower_decomp (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ) (ξ : ℝ) :
-    germAt ((b.1 ^ (m + 1) : Series K) : K⟦ℝ⟧) ξ =
-      (m + 1) • (germAt (b.1 : K⟦ℝ⟧) ξ * toGerm (b.1 ^ m)) + powerRemainderOne b m ξ := by
+    germAt ((b.val ^ (m + 1) : Series K) : K⟦ℝ⟧) ξ =
+      (m + 1) • (germAt (b.val : K⟦ℝ⟧) ξ * toGerm (b.val ^ m)) + powerRemainderOne b m ξ := by
   rw [powerRemainderOne]
   abel
 
@@ -64,7 +64,7 @@ theorem powerRemainderOne_succ (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ) 
     powerRemainderOne b (m + 1) γ = powerRemainder b b m γ := by
   rw [powerRemainderOne, powerRemainder_eq]
   simp only [← pow_succ]
-  rw [mul_comm (toGerm (b.1 ^ (m + 1))) (germAt (b.1 : K⟦ℝ⟧) γ), succ_nsmul]
+  rw [mul_comm (toGerm (b.val ^ (m + 1))) (germAt (b.val : K⟦ℝ⟧) γ), succ_nsmul]
   abel
 
 /-- Berarducci, Lemma 7.7 for a pure power. -/

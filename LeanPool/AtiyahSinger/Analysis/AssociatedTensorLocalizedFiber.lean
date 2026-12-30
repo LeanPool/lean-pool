@@ -140,7 +140,7 @@ private theorem associatedSphereTensorLocalizedFiber_contract
       change associatedSphereTensorCutoffBaseFamily (a := a) S E A σ hσ b χ y w x = _
       simp only [associatedSphereTensorCutoffBaseFamily, LinearMap.pi_apply,
         dite_eq_left hx, LinearMap.smul_apply, LinearMap.comp_apply,
-        LinearEquiv.coe_coe, LinearMap.proj_apply, Submodule.subtype_apply]
+        LinearEquiv.coe_toLinearMap, LinearMap.proj_apply, Submodule.subtype_apply]
       rw [hχx, Complex.ofReal_one, one_smul]
       let transport : ∀ {x z : B}, x = z → E x ≃ₗ[ℂ] E z := fun {x z} h ↦ by
         subst z

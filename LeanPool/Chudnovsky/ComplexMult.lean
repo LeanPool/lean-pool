@@ -592,7 +592,7 @@ private lemma card_cmSet {A B C : ℤ} {M : ℕ} (hA : 0 < A) (hC : 0 < C)
         conv_rhs => rw [show ((v.1 : ℕ) : ℤ) = B * (y : ℤ) + A * d by linarith only [hAd]]
         rw [Int.add_mul_emod_self_left]
       have htn : ((B * (y : ℤ)) % A).toNat = (v.1 : ℕ) % a := by
-        rw [hmod, ← haA, ← Int.natCast_mod, Int.toNat_natCast]
+        rw [hmod, ← haA, ← Int.natCast_emod, Int.toNat_natCast]
       refine Prod.ext (Fin.ext ?_) (Fin.ext ?_)
       · change ((B * (y : ℤ)) % A).toNat + a * ((v.1 : ℕ) / a) = (v.1 : ℕ)
         rw [htn]
@@ -727,7 +727,7 @@ private lemma exists_mulDiffCM_const {τ : ℍ} {A B C : ℤ} {M : ℕ}
       exact (Lτ τ).weierstrassP_add_coe _ l
     · congr 1
       rw [show (C : ℂ) * τ * (z + (l : ℂ)) = (C : ℂ) * τ * z + (C : ℂ) * τ * (l : ℂ) by ring]
-      exact (Lτ τ).weierstrassP_add_coe ((C : ℂ) * τ * z) ⟨_, cm_alpha_mul_mem hCM l.2⟩
+      exact (Lτ τ).weierstrassP_add_coe ((C : ℂ) * τ * z) ⟨_, cm_alpha_mul_mem hCM l.property⟩
   obtain ⟨c, hcf⟩ := hell.exists_eq_const_of_differentiable hdiff
   exact ⟨c, fun z => congrFun hcf z⟩
 

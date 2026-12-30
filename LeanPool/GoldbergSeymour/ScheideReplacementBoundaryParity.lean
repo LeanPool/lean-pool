@@ -462,10 +462,10 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
     let Z := X \ {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1}
     let B :=
       @Finset.filter E (fun f => ∃ w, w ∉ X ∧ Incident G w f)
-        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.1)
+        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.val)
     D.v0 d ∈ Z ∧
       C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩ ∈ Z ∧
-        (∀ z ∈ Z, ∃! f : E, Incident G z f ∧ phi f = some d.1) ∧ D.f0 d ∈ B ∧ Odd B.card := by
+        (∀ z ∈ Z, ∃! f : E, Incident G z f ∧ phi f = some d.val) ∧ D.f0 d ∈ B ∧ Odd B.card := by
   classical
   intro d
   dsimp only
@@ -473,7 +473,7 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
   let i := D.gammaIndex d
   let U := ({C.blockVertex i 0, C.blockVertex i 1} : Finset V)
   let Z := X \ U
-  let B := (BoundaryColorEdges G phi Z d.1).filter
+  let B := (BoundaryColorEdges G phi Z d.val).filter
     (fun f => ∃ w, w ∉ X ∧ Incident G w f)
   have hproper : IsProperEdgeColoring G phi :=
     C.globally_maximum.1.2.2.2.1
@@ -525,32 +525,32 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
     exact @helper_hZodd_403 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@horder) (@hUcard) (@hUsub) (@hZcard)
   have hboundary_nonempty :
-      0 < (BoundaryColorEdges G phi X d.1).card := by
+      0 < (BoundaryColorEdges G phi X d.val).card := by
     have hthree :=
       (ScheideGlobalMaximumBoundaryFacts G k e0 phi T C.globally_maximum).2.2
-        d.1 d.2 |>.2
+        d.val d.property |>.2
     simpa [X] using (lt_of_lt_of_le (by omega : 0 < 3) hthree)
   obtain ⟨boundaryEdge, hboundaryEdge⟩ :=
     Finset.card_pos.mp hboundary_nonempty
   have hboundary : boundaryEdge ∈ BoundaryEdges G X :=
     (Finset.mem_filter.mp hboundaryEdge).1
-  have hboundary_color : phi boundaryEdge = some d.1 :=
+  have hboundary_color : phi boundaryEdge = some d.val :=
     (Finset.mem_filter.mp hboundaryEdge).2
-  have hpresent : ∀ v, v ∈ Z → d.1 ∈ PresentColors G phi v := by
+  have hpresent : ∀ v, v ∈ Z → d.val ∈ PresentColors G phi v := by
     intro v hvZ
-    have hnotmissing : d.1 ∉ MissingColors G phi v := by
+    have hnotmissing : d.val ∉ MissingColors G phi v := by
       exact hclosed hboundary (Finset.mem_sdiff.mp hvZ).1 hboundary_color
     simpa [MissingColors] using hnotmissing
   have hunique : ∀ v, v ∈ Z →
-      ∃! f : E, Incident G v f ∧ phi f = some d.1 := by
+      ∃! f : E, Incident G v f ∧ phi f = some d.val := by
     exact @helper_hunique_430 (@V) (@E) inferInstance inferInstance inferInstance inferInstance
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@hproper) (@hpresent)
   have hf0B : D.f0 d ∈ B := by
     exact @helper_hf0B_440 (@V) (@E) inferInstance inferInstance inferInstance inferInstance (@G)
         (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@hv0Z)
-  let internal := (InternalEdges G Z).filter (fun e => phi e = some d.1)
+  let internal := (InternalEdges G Z).filter (fun e => phi e = some d.val)
   have hinternal : ∀ e, e ∈ internal ↔
-      phi e = some d.1 ∧ ∀ v, Incident G v e → v ∈ Z := by
+      phi e = some d.val ∧ ∀ v, Incident G v e → v ∈ Z := by
     intro e
     simp [internal, InternalEdges, and_comm]
   have hendcard : ∀ e : E, (G.ends e).toFinset.card = 2 := by
@@ -573,7 +573,7 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
       (Z.filter (fun v => Incident G v e)).card = 1 := by
     exact @helper_hBfiber_391 V E inferInstance inferInstance inferInstance inferInstance G k e0
         phi T C D d
-  have hBcolor : ∀ e, e ∈ B → phi e = some d.1 := by
+  have hBcolor : ∀ e, e ∈ B → phi e = some d.val := by
     intro e he
     exact (Finset.mem_filter.mp (Finset.mem_filter.mp he).1).2
   have hBdisjoint : ∀ ⦃e⦄, e ∈ B → ∀ ⦃f⦄, f ∈ B → e ≠ f →
@@ -610,7 +610,7 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
         (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@d) (@hZcard) (@hZodd) (@hBunion) (@hcardeq)
   let statementB :=
     @Finset.filter E (fun f => ∃ w, w ∉ X ∧ Incident G w f)
-      (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.1)
+      (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.val)
   have hBstatement : B = statementB := by
     ext e
     simp [B, statementB]
@@ -629,7 +629,7 @@ theorem ScheideReplacementBoundaryParity {V E : Type*}
             (BoundaryColorEdges G phi
               (TreeSequenceVertexSet T \
                 {C.blockVertex (D.gammaIndex d) 0,
-                  C.blockVertex (D.gammaIndex d) 1}) d.1) := by
+                  C.blockVertex (D.gammaIndex d) 1}) d.val) := by
         ext e
         simp [statementB, X, i, U, Z]
       rw [← heq]

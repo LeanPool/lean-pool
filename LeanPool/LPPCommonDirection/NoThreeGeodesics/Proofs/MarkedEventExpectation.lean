@@ -110,7 +110,7 @@ private theorem markedSites_card_eq_sum_indicator
 private theorem expected_normalized_marked_count
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {g : DifferentiableShape}
     {hμ : NotAPointMass μ} {hmoment : HasAbsoluteMomentAbove μ 2}
-    (Q : GeodesicBusemannProcess μ g hμ hmoment) (hShape : IsShapeFunction μ g.1)
+    (Q : GeodesicBusemannProcess μ g hμ hmoment) (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hDcount : D.Countable)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (m : ℕ) (hm : 0 < m) :
     ∫ ω, normalizedMarkedCount Q.toDirectionIndexedBusemannProcess D ζ₁ ζ₂ δ m ω
@@ -212,7 +212,7 @@ by bounded convergence.
 theorem marked_event_probability_le
     (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2) (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D)

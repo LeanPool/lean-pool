@@ -34,7 +34,7 @@ theorem is_const_of_isOpen_fiber (hs : IsPreconnected s)
     (hne : ∃ y ∈ s, f y = c) : ∀ x ∈ s, f x = c := by
   obtain ⟨y, hy, hyc⟩ := hne
   intro x hx
-  have h₂ := hf.comp_continuous continuous_subtype_val (fun x ↦ x.2)
+  have h₂ := hf.comp_continuous continuous_subtypeVal (fun x ↦ x.property)
   by_contra h₃
   obtain ⟨t, ht, ht'⟩ := (isClosed_singleton (x := c)).preimage h₂
   have ht'' : ∀ a ∈ s, a ∈ t ↔ f a ≠ c := by

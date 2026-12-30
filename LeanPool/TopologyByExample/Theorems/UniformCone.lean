@@ -109,7 +109,7 @@ theorem continuous_height : Continuous (height : UniformCone X → ℝ) := by
   intro U hU
   apply (isOpen_iff _).mpr
   refine ⟨?_, ?_⟩
-  · exact hU.preimage (continuous_subtype_val.comp continuous_snd)
+  · exact hU.preimage (continuous_subtypeVal.comp continuous_snd)
   · intro hzero
     change (0 : ℝ) ∈ U at hzero
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU 0 hzero
@@ -226,7 +226,7 @@ instance [RegularSpace X] : RegularSpace (UniformCone X) := by
     let δ := p.2.val / 2
     have hδ : 0 < δ := half_pos p.2.property.1
     have hc : Continuous (fun q : X × ConeHeight ↦ q.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     let H := K ∩ {q : X × ConeHeight | δ ≤ q.2.val}
     have hHn : H ∈ 𝓝 p := inter_mem hKn
       (mem_of_superset ((isOpen_lt continuous_const hc).mem_nhds

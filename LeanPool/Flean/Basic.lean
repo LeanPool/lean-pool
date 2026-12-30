@@ -6,6 +6,7 @@ Authors: Joseph McKinsey
 module
 
 public import Mathlib.Order.Closure
+public import Mathlib.Order.DiscreteOrder
 
 public import Mathlib.Algebra.Group.IsApply
 
@@ -61,13 +62,13 @@ def toFloat (R : Rounding) (q : ℚ) : Flean.Float C :=
     Flean.Float.subnormal ⟨false, 0⟩ C.prec_pos
   else if h : Int.log 2 |q| < C.emin then
     let sp := roundsub R q
-    if h_eq_prec : sp.2 = C.prec then by
+    if h_eq_prec : sp.m = C.prec then by
       refine Flean.Float.normal ⟨q < 0, C.emin, 0⟩ ?_ ?_
       <;> simp only [FloatRep.validE, FloatRep.validM]
       · refine ⟨by linarith, by linarith [C.emin_lt_emax]⟩
       linarith [C.prec_pos]
     else by
-      refine Flean.Float.subnormal ⟨sp.1, sp.2⟩ ?_
+      refine Flean.Float.subnormal ⟨sp.s, sp.m⟩ ?_
       · refine lt_of_le_of_ne ?_ h_eq_prec
         apply subnormal_roundsub_valid (R := R) q q_nonneg
         exact h
@@ -264,7 +265,7 @@ lemma to_float_to_rat {R : Rounding} (f : Flean.Float C) (finite : f.IsFinite)
     rw [is_zero_iff_subnormal_to_q _ vm] at mzero
     contradiction
   else
-    if h_eq_pres : sm.2 = C.prec then
+    if h_eq_pres : sm.m = C.prec then
       rw [<-snormal_eq] at h_eq_pres
       simp only [mzero, this, h_eq_pres, ↓reduceDIte, reduceCtorEq]
       rw [snormal_eq] at h_eq_pres

@@ -115,7 +115,7 @@ theorem tL_le_tU {j : ℕ} (hj : 1 ≤ j) :
 theorem log_11815_ge9' : 9 ≤ Real.log 11815 := by
   rw [Real.le_log_iff_exp_le (by norm_num)]
   have h1 := Real.exp_one_lt_d9
-  have e : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_nat_mul]; norm_num
+  have e : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [e]
   calc Real.exp 1 ^ 9 ≤ (2.7182818286 : ℝ) ^ 9 := pow_le_pow_left₀ (Real.exp_pos 1).le h1.le 9
     _ ≤ 11815 := by norm_num

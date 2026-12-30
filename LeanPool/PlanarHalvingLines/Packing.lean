@@ -512,13 +512,13 @@ theorem sum_wq_le (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ) (p0 : F
     (hg0 : π.Good h c v p0) (hD : 0 ≤ π.scale l h) (hC : 1 ≤ π.Cc)
     (Q : Finset {q // q ∈ π.locSet h c v})
     (hinj : Set.InjOn (fun q : {q // q ∈ π.locSet h c v} =>
-      π.selRec (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩) Q) :
-    ∑ q ∈ Q, wq π l h c v q.1 ⟨q.2, hg0.2⟩ ≤ 5 / 6 := by
+      π.selRec (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩) Q) :
+    ∑ q ∈ Q, wq π l h c v q.val ⟨q.property, hg0.2⟩ ≤ 5 / 6 := by
   set T0 := π.tree (π.RecF l) l h c v p0 hg0 with hT0
   set D := π.scale l h with hDdef
   let m : {q // q ∈ π.locSet h c v} → ℝ := fun q => T0.mass (T0.leafLevel D q) q
   have hwq : ∀ q : {q // q ∈ π.locSet h c v},
-      wq π l h c v q.1 ⟨q.2, hg0.2⟩ = wsel π.Cc π.b0 D (m q) := fun q => rfl
+      wq π l h c v q.val ⟨q.property, hg0.2⟩ = wsel π.Cc π.b0 D (m q) := fun q => rfl
   rw [sum_congr rfl fun q _ => hwq q]
   rw [← sum_filter_add_sum_filter_not Q (fun q => m q ≤ 2 ^ (-D) ∧ 2 ^ (-(π.Cc * D)) ≤ m q),
     ← sum_filter_add_sum_filter_not
@@ -529,11 +529,12 @@ theorem sum_wq_le (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ) (p0 : F
     have hval : ∀ q ∈ QR, wsel π.Cc π.b0 D (m q) = 1 / 3 * (2 : ℝ) ^ (-(2 * (π.b0 : ℝ))) * m q :=
       fun q hq => by unfold wsel; rw [ite_eq_left (mem_filter.1 hq).2]
     rw [sum_congr rfl hval, ← mul_sum]
-    have hrecR : ∀ q ∈ QR, π.selRec (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ =
+    have hrecR : ∀ q ∈ QR, π.selRec (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ =
         π.recReg l h c v (T0.leafLevel D q, T0.cell (T0.leafLevel D q + π.b0) q) := by
       intro q hq
       unfold Proc.selRec
-      rw [ite_eq_left (show π.Reg (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ from (mem_filter.1 hq).2)]
+      rw [ite_eq_left (show π.Reg (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ from
+        (mem_filter.1 hq).2)]
       rfl
     have hsum : ∑ q ∈ QR, m q ≤ 4 ^ π.b0 := by
       set Ls := QR.image (T0.leaf D) with hLs
@@ -578,8 +579,8 @@ theorem sum_wq_le (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ) (p0 : F
             have hq1R := (mem_filter.1 hq1).1
             have hq2R := (mem_filter.1 hq2).1
             apply hinj (mem_filter.1 hq1R).1 (mem_filter.1 hq2R).1
-            change π.selRec (π.RecF l) l h c v q1.1 ⟨q1.2, hg0.2⟩ =
-              π.selRec (π.RecF l) l h c v q2.1 ⟨q2.2, hg0.2⟩
+            change π.selRec (π.RecF l) l h c v q1.val ⟨q1.property, hg0.2⟩ =
+              π.selRec (π.RecF l) l h c v q2.val ⟨q2.property, hg0.2⟩
             rw [hrecR q1 hq1R, hrecR q2 hq2R]
             exact congrArg (π.recReg l h c v) hp
           calc (QR.filter (fun q => T0.leaf D q = T0.leaf D x)).card
@@ -626,32 +627,32 @@ theorem sum_wq_le (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ) (p0 : F
       rw [hm1]
       exact Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith)
     have hcen := Proc.card_centres_lt T0 D QO hlv
-    have hrecO : ∀ q ∈ QO, π.selRec (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ =
-        π.recOver h c v ((T0.cen D (T0.leafLevel D q - 1) q).1,
-          (π.farX l h c v (T0.leafLevel D q - 1) q.1,
-            π.farY l h c v (T0.leafLevel D q - 1) q.1)) := by
+    have hrecO : ∀ q ∈ QO, π.selRec (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ =
+        π.recOver h c v ((T0.cen D (T0.leafLevel D q - 1) q).val,
+          (π.farX l h c v (T0.leafLevel D q - 1) q.val,
+            π.farY l h c v (T0.leafLevel D q - 1) q.val)) := by
       intro q hq
       have h1 := mem_filter.1 hq
       have h2 := mem_filter.1 h1.1
       unfold Proc.selRec
-      rw [ite_eq_right (show ¬ π.Reg (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ from h2.2),
-        ite_eq_left (show π.lmass (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ ≤
+      rw [ite_eq_right (show ¬ π.Reg (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ from h2.2),
+        ite_eq_left (show π.lmass (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ ≤
             2 ^ (-π.scale l h) from h1.2)]
       rfl
     have hcard : QO.card ≤ (QO.image (fun q =>
         T0.cen D (T0.leafLevel D q - 1) q)).card * 4 := by
       have := card_le_card_of_injOn
         (fun q => (T0.cen D (T0.leafLevel D q - 1) q,
-          (π.farX l h c v (T0.leafLevel D q - 1) q.1,
-            π.farY l h c v (T0.leafLevel D q - 1) q.1)))
+          (π.farX l h c v (T0.leafLevel D q - 1) q.val,
+            π.farY l h c v (T0.leafLevel D q - 1) q.val)))
         (t := (QO.image (fun q =>
           T0.cen D (T0.leafLevel D q - 1) q)) ×ˢ
             (univ : Finset (Bool × Bool)))
         (fun q hq => mem_product.2 ⟨mem_image_of_mem _ hq, mem_univ _⟩) (by
           intro q1 hq1 q2 hq2 hp
           apply hinj (mem_filter.1 (mem_filter.1 hq1).1).1 (mem_filter.1 (mem_filter.1 hq2).1).1
-          change π.selRec (π.RecF l) l h c v q1.1 ⟨q1.2, hg0.2⟩ =
-            π.selRec (π.RecF l) l h c v q2.1 ⟨q2.2, hg0.2⟩
+          change π.selRec (π.RecF l) l h c v q1.val ⟨q1.property, hg0.2⟩ =
+            π.selRec (π.RecF l) l h c v q2.val ⟨q2.property, hg0.2⟩
           rw [hrecO q1 hq1, hrecO q2 hq2]
           obtain ⟨hp1, hp2⟩ := Prod.mk.inj hp
           rw [hp1, hp2])
@@ -677,21 +678,22 @@ theorem sum_wq_le (l : ℕ) (h : C × List (SegRec N)) (c : C) (v : ℤ) (p0 : F
       have h2 := mem_filter.1 h1.1
       unfold wsel; rw [ite_eq_right h2.2, ite_eq_right h1.2]
     rw [sum_congr rfl hval, sum_const, nsmul_eq_mul]
-    have hrecS : ∀ q ∈ QS, π.selRec (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ = π.recSingle h c v := by
+    have hrecS : ∀ q ∈ QS,
+        π.selRec (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ = π.recSingle h c v := by
       intro q hq
       have h1 := mem_filter.1 hq
       have h2 := mem_filter.1 h1.1
       unfold Proc.selRec
-      rw [ite_eq_right (show ¬ π.Reg (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ from h2.2),
-        ite_eq_right (show ¬ π.lmass (π.RecF l) l h c v q.1 ⟨q.2, hg0.2⟩ ≤
+      rw [ite_eq_right (show ¬ π.Reg (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ from h2.2),
+        ite_eq_right (show ¬ π.lmass (π.RecF l) l h c v q.val ⟨q.property, hg0.2⟩ ≤
             2 ^ (-π.scale l h) from h1.2)]
       rfl
     have hc : QS.card ≤ 1 := by
       apply card_le_one.2
       intro a ha b hb
       apply hinj (mem_filter.1 (mem_filter.1 ha).1).1 (mem_filter.1 (mem_filter.1 hb).1).1
-      change π.selRec (π.RecF l) l h c v a.1 ⟨a.2, hg0.2⟩ =
-        π.selRec (π.RecF l) l h c v b.1 ⟨b.2, hg0.2⟩
+      change π.selRec (π.RecF l) l h c v a.val ⟨a.property, hg0.2⟩ =
+        π.selRec (π.RecF l) l h c v b.val ⟨b.property, hg0.2⟩
       rw [hrecS a ha, hrecS b hb]
     have : (QS.card : ℝ) ≤ 1 := by exact_mod_cast hc
     linarith
@@ -724,14 +726,14 @@ theorem wZ_children (hH : π.Hyp) (hδ : 0 < π.δK) (hC : 1 ≤ π.Cc) (l : ℕ
   have hptq : ∀ g' (hg' : g' ∈ T), ptq g' = ⟨π.P g', hmem g' hg'⟩ := fun g' hg' =>
     dite_eq_left (hmem g' hg')
   have hrec : ∀ g' ∈ T, π.selected l g' → π.recOf l g' =
-      π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) (ptq g').1 ⟨(ptq g').2,
+      π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) (ptq g').val ⟨(ptq g').property,
           hg0.2⟩ := by
     intro g' hg' hs
     rw [hptq g' hg', Proc.recOf_sel hH l g' hs]
     obtain ⟨h1, h2, h3⟩ := hnode g' hg'
     exact π.selRec_congr (π.RecF l) l (Proc.good_of_flag hH l g') ⟨hmem g' hg', hg0.2⟩ h1 h2 h3
   have hw : ∀ g' ∈ T, π.selected l g' → wZ hH l g' =
-      wq π l (π.hist l g) (π.cOf l g) (π.vOf l g) (ptq g').1 ⟨(ptq g').2, hg0.2⟩ := by
+      wq π l (π.hist l g) (π.cOf l g) (π.vOf l g) (ptq g').val ⟨(ptq g').property, hg0.2⟩ := by
     intro g' hg' hs
     have e0 : wZ hH l g' = wq π l (π.hist l g') (π.cOf l g') (π.vOf l g') (π.P g')
         (Proc.good_of_flag hH l g') := by
@@ -763,7 +765,7 @@ theorem wZ_children (hH : π.Hyp) (hδ : 0 < π.δK) (hC : 1 ≤ π.Cc) (l : ℕ
       simp only [hab]
     rw [sum_congr rfl fun g' hg' => hw g' (mem_filter.1 hg').1 (mem_filter.1 hg').2]
     rw [← sum_image (f := fun q : {q // q ∈ π.locSet (π.hist l g) (π.cOf l g) (π.vOf l g)} =>
-      wq π l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 ⟨q.2, hg0.2⟩) hinjp]
+      wq π l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val ⟨q.property, hg0.2⟩) hinjp]
     apply sum_wq_le l _ _ _ (π.P g) hg0 (π.Dsc_nonneg hδ.le l g) hC
     intro q1 hq1 q2 hq2 hq
     obtain ⟨a, ha, rfl⟩ := mem_image.1 hq1
@@ -928,7 +930,7 @@ theorem single_exc (hH : π.Hyp) (hδ : 0 < π.δK) {n l : ℕ} (hl : l < n) {g 
           Real.rpow_le_rpow_of_exponent_le (by norm_num) this
       _ = _ := Real.rpow_logb (by norm_num) (by norm_num) ham
   set μP := ∑ g' ∈ univ.filter (fun g' => π.P g' = π.P g), π.μ g'
-  have hnum : ∑ g' ∈ A.filter (fun g' => π.P g' = pt.1), π.μ g' ≤ μP :=
+  have hnum : ∑ g' ∈ A.filter (fun g' => π.P g' = pt.val), π.μ g' ≤ μP :=
     sum_le_sum_of_subset_of_nonneg (fun g' hg' => mem_filter.2 ⟨mem_univ _, (mem_filter.1 hg').2⟩)
       (fun g' _ _ => (π.μ_pos g').le)
   have hpt' := hpt (π.P g)
@@ -937,11 +939,11 @@ theorem single_exc (hH : π.Hyp) (hδ : 0 < π.δK) {n l : ℕ} (hl : l < n) {g 
   have h2pos : (0 : ℝ) < 2 ^ a2L := Real.rpow_pos_of_pos (by norm_num) _
   have hinv : (2 : ℝ) ^ a2L * 2 ^ (-a2L) = 1 := by
     rw [← Real.rpow_add (by norm_num), add_neg_cancel, Real.rpow_zero]
-  have hle1 : (∑ g' ∈ A.filter (fun g' => π.P g' = pt.1), π.μ g') / ∑ g' ∈ A, π.μ g' ≤
+  have hle1 : (∑ g' ∈ A.filter (fun g' => π.P g' = pt.val), π.μ g') / ∑ g' ∈ A, π.μ g' ≤
       μP * 2 ^ a2L := by
     rw [div_le_iff₀ hAp]
     have hμP : 0 ≤ μP := sum_nonneg fun g' _ => (π.μ_pos g').le
-    calc ∑ g' ∈ A.filter (fun g' => π.P g' = pt.1), π.μ g' ≤ μP := hnum
+    calc ∑ g' ∈ A.filter (fun g' => π.P g' = pt.val), π.μ g' ≤ μP := hnum
       _ = μP * 2 ^ a2L * 2 ^ (-a2L) := by rw [mul_assoc, hinv, mul_one]
       _ ≤ μP * 2 ^ a2L * ∑ g' ∈ A, π.μ g' :=
           mul_le_mul_of_nonneg_left (h2am.trans hA) (mul_nonneg hμP h2pos.le)

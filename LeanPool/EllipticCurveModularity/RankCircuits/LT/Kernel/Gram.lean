@@ -53,7 +53,7 @@ private lemma bochner_gram {H : Type} [NormedAddCommGroup H] [InnerProductSpace 
       (ContinuousLinearMap.toSpanSingleton ℂ v)
   let f x := rankOne ℂ (u x) (u x)
   have cf : Continuous f := by
-    exact ((ContinuousLinearMap.smulRightL ℂ H H).continuous.comp
+    exact ((StrongDual.smulRightL ℂ H H).continuous.comp
       ((innerSL ℂ).continuous.comp c)).clm_apply c
   obtain ⟨M,h⟩ := b
   have hi : Integrable f μ := (integrable_const M).mono' cf.aestronglyMeasurable

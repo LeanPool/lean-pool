@@ -435,7 +435,7 @@ theorem initialized_growth_initial : S.growth ⟨0,le_rfl,M.T_pos.le⟩=α := by
   rw [timeProfileChange_initial M.T_pos.le D.T_pos.le] at he
   have hp : L.fullProfile ⟨0,le_rfl,D.T_pos.le⟩=1 :=
     EulerElapsedTimePathGluing.profile_left D.T τ hτ.le hτT.le L.g L.initial_one ⟨0,le_rfl,hτ.le⟩
-  simpa only [ContinuousMap.smul_apply,smul_eq_mul,hp,mul_one] using he
+  simpa only [smul_apply,smul_eq_mul,hp,mul_one] using he
 
 include H NB W LM WM BC hRc hcost hδ1 hα hR WP hgrowth
 

@@ -101,7 +101,7 @@ theorem no_localized_generic_interface {F : Set Ambient} (hF : F.Finite)
   have hgc : g cg = t := hceq
   have hg : ContinuousAt g cg :=
     (d.continuousAt_lower_of_eq (d.lower_eq_upper_of_generic hcG n)).comp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   obtain ⟨a, hαa, hat⟩ := exists_between hαt
   obtain ⟨b, htb, hbβ⟩ := exists_between htβ
   have hcovG : UG ×ˢ Ioo α β ⊆ emb ⁻¹' A ∪ emb ⁻¹' B :=
@@ -115,7 +115,7 @@ theorem no_localized_generic_interface {F : Set Ambient} (hF : F.Finite)
   obtain ⟨V, hV, hcV, hVU, hbands⟩ := opposite_bands_of_graph_interface
     (hA.preimage (d.isEmbedding_genericEmbedding F).continuous)
     (hB.preimage (d.isEmbedding_genericEmbedding F).continuous)
-    (hU.preimage continuous_subtype_val) (show cg ∈ UG from hcU) hg hαa
+    (hU.preimage continuous_subtypeVal) (show cg ∈ UG from hcU) hg hαa
     (hgc ▸ hat) (hgc ▸ htb) hbβ hcovG hintG
     (show (cg, g cg) ∈ closure (emb ⁻¹' A \ emb ⁻¹' B) by simpa [hgc, emb] using hpA)
     (show (cg, g cg) ∈ closure (emb ⁻¹' B \ emb ⁻¹' A) by simpa [hgc, emb] using hpB)
@@ -209,7 +209,7 @@ theorem generic_ray_constant_empty (f : d.Space → Bool) (hf : Continuous f) (x
     (hx : d.projection x ∈ d.genericCoordinates ∅) (hxy : d.projection x = d.projection y) :
     f x = f y := by
   let into : ↥(d.thin \ (∅ : Set Ambient)) → d.Space := fun z ↦ ⟨z.val, z.property.1⟩
-  have hi : Continuous into := continuous_subtype_val.subtype_mk _
+  have hi : Continuous into := continuous_subtypeVal.subtype_mk _
   exact d.generic_ray_constant finite_empty (f ∘ into) (hf.comp hi)
     ⟨x.val, x.property, notMem_empty _⟩ ⟨y.val, y.property, notMem_empty _⟩ hx hxy
 
@@ -280,7 +280,7 @@ theorem exists_left_sequence_of_mem_closure {B : Set Horizontal} (hB : Dense B)
       have hh : |(x : ℝ) - z| < ε := hzε
       linarith [(abs_lt.mp hh).2]
     let U : Set Horizontal := (Subtype.val : Horizontal → ℝ) ⁻¹' Ioo ((x : ℝ) - ε) x
-    have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtype_val
+    have hU : IsOpen U := isOpen_Ioo.preimage continuous_subtypeVal
     obtain ⟨y, hyU, hyB⟩ := hB.inter_open_nonempty U hU ⟨z, hzlow, hzx⟩
     refine ⟨y, ⟨hyB, hyU.2⟩, ?_⟩
     change |(x : ℝ) - y| < ε
@@ -518,7 +518,7 @@ theorem color_eq_on_window {F S : Set Ambient} (hF : F.Countable)
     ∀ p : S, p.val.1 ∈ U → f p = v := by
   let A : Set S := {p | p.val.1 ∉ U} ∪ {p | f p = v}
   have hAc : IsClosed A :=
-    ((hU.isClosed_compl.preimage (continuous_fst.comp continuous_subtype_val))).union
+    ((hU.isClosed_compl.preimage (continuous_fst.comp continuous_subtypeVal))).union
       (isClosed_singleton.preimage hf)
   have hGA : {p : S | p.val ∈ d.genericPoints F} ⊆ A := by
     intro p hp
@@ -634,7 +634,7 @@ theorem detects_ports (F : Set d.Space) (hF : F.Finite)
   let into : ↥(d.thin \ F') → ↥(Fᶜ) := fun p ↦
     ⟨⟨p.val, p.property.1⟩, fun h ↦ p.property.2 ⟨⟨p.val, p.property.1⟩, h, rfl⟩⟩
   have hi : Continuous into :=
-    (continuous_subtype_val.subtype_mk (fun p : ↥(d.thin \ F') ↦ p.property.1)).subtype_mk _
+    (continuous_subtypeVal.subtype_mk (fun p : ↥(d.thin \ F') ↦ p.property.1)).subtype_mk _
   let x' : ↥(d.thin \ F') := ⟨x.val.val, x.val.property, by
     rintro ⟨p, hp, hpx⟩
     exact x.property (Subtype.ext hpx ▸ hp)⟩
@@ -718,7 +718,7 @@ def map (x : d.Space) : M :=
 
 /-- The parametrized map is continuous. -/
 theorem continuous_map : Continuous P.map :=
-  ((continuous_subtype_val.comp P.homeomorph.continuous).comp d.continuous_projection).subtype_mk _
+  ((continuous_subtypeVal.comp P.homeomorph.continuous).comp d.continuous_projection).subtype_mk _
 
 /-- Each label-indexed port maps to that core label. -/
 theorem map_port (k : P.labels) : (P.map (P.port k)).val = k.val.val := by
@@ -875,7 +875,7 @@ theorem DetectsPortColors.homeomorph (hdet : DetectsPortColors L p) (h : X ≃�
   let P : Set X := h ⁻¹' F
   have hP : P.Finite := hF.preimage h.injective.injOn
   let into : ↥(Pᶜ) → ↥(Fᶜ) := fun x ↦ ⟨h x, x.property⟩
-  have hinto : Continuous into := (h.continuous.comp continuous_subtype_val).subtype_mk _
+  have hinto : Continuous into := (h.continuous.comp continuous_subtypeVal).subtype_mk _
   have hy : h.symm y.val ∉ P := by
     intro hp
     exact y.property (by simpa only [P, mem_preimage, h.apply_symm_apply] using hp)

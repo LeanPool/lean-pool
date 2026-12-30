@@ -403,7 +403,7 @@ lemma realL_one_of_realL_qExpand (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     rw [zpow_mul, zpow_natCast]
     congr 1
     simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
   · intro m hm
@@ -421,7 +421,7 @@ lemma realL_qExpand_of_realL_one (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     rw [zpow_mul, zpow_natCast]
     congr 1
     simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
   · intro m hm
@@ -435,7 +435,7 @@ lemma isPrimitiveRoot_expRoot : IsPrimitiveRoot (expRoot ℓ) ℓ :=
 omit hℓ in
 lemma expRoot_pow_zpow (b : ℕ) (m : ℤ) :
     (expRoot ℓ ^ b) ^ m = Complex.exp (2 * Real.pi * Complex.I * b * m / ℓ) := by
-  rw [expRoot, ← Complex.exp_nat_mul, ← Complex.exp_int_mul]
+  rw [expRoot, ← Complex.exp_natCast_mul, ← Complex.exp_intCast_mul]
   congr 1
   ring
 
@@ -444,7 +444,7 @@ lemma qParam_T_pow_smul (b : ℕ) (τ : ℍ) :
     𝕢 ℓ (((ModularGroup.T ^ b • τ : ℍ)) : ℂ) = expRoot ℓ ^ b * 𝕢 ℓ (τ : ℂ) := by
   have h := modular_T_zpow_smul τ (b : ℤ)
   rw [zpow_natCast] at h
-  rw [h, coe_vadd, expRoot, ← Complex.exp_nat_mul]
+  rw [h, coe_vadd, expRoot, ← Complex.exp_natCast_mul]
   simp only [Periodic.qParam, Complex.ofReal_natCast, Int.cast_natCast]
   rw [← Complex.exp_add]
   congr 1

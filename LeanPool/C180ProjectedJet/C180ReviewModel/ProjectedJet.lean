@@ -81,9 +81,9 @@ instance torusProbability (ι : Type*) [Fintype ι] : IsProbabilityMeasure (haar
 
 /-- The torus character associated to the given lattice label. -/
 def monomial {ι : Type*} [Fintype ι] (k : Lattice ι) : C(Torus ι, ℂ) :=
-  ⟨fun x => ∏ j, fourier (k j) (x j),
+  ⟨fun x => ∏ j, AddCircle.fourier (k j) (x j),
     continuous_finsetProd _
-      (fun j _ => (fourier (k j)).continuous.comp (continuous_apply j))⟩
+      (fun j _ => (AddCircle.fourier (k j)).continuous.comp (continuous_apply j))⟩
 
 /-- The multiplicative torus character map. -/
 def monomialHom {ι : Type*} [Fintype ι] :
@@ -92,9 +92,9 @@ def monomialHom {ι : Type*} [Fintype ι] :
   map_one' := by ext x; simp [monomial]
   map_mul' a b := by
     ext x
-    change (∏ i : ι, fourier (a.toAdd i + b.toAdd i) (x i)) =
-      (∏ i : ι, fourier (a.toAdd i) (x i)) * ∏ i : ι, fourier (b.toAdd i) (x i)
-    simp only [fourier_add, Finset.prod_mul_distrib]
+    change (∏ i : ι, AddCircle.fourier (a.toAdd i + b.toAdd i) (x i)) =
+      (∏ i : ι, AddCircle.fourier (a.toAdd i) (x i)) * ∏ i : ι, AddCircle.fourier (b.toAdd i) (x i)
+    simp only [AddCircle.fourier_add, Finset.prod_mul_distrib]
 
 /-- Physical realization of integer lattice coordinates. -/
 def physical {G ι : Type*} [AddMonoid G] [Fintype ι] (L : G →+ Lattice ι) :

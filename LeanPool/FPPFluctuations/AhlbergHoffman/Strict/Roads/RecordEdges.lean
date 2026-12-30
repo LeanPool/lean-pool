@@ -65,13 +65,13 @@ theorem occurrenceRecord_list {R : ParametrizedWalk} {l r : ℝ} (hlr : l < r) :
 
 /-- The integer endpoints of all complete edges meeting an occurrence interval. -/
 def windowWalk (R : ParametrizedWalk) (l r : ℝ) :
-    grid.Walk (R.1.1 ⌊l⌋) (R.1.1 (⌊l⌋ + (⌈r⌉ - ⌊l⌋).toNat)) :=
+    grid.Walk (R.val.1 ⌊l⌋) (R.val.1 (⌊l⌋ + (⌈r⌉ - ⌊l⌋).toNat)) :=
   occurrenceWalk R ⌊l⌋ (⌈r⌉ - ⌊l⌋).toNat
 
 theorem windowWalk_darts (R : ParametrizedWalk) (l r : ℝ) :
     (windowWalk R l r).darts.map Dart.toProd =
       (List.range (⌈r⌉ - ⌊l⌋).toNat).map
-        (fun (k : ℕ) => (R.1.1 (⌊l⌋ + k), R.1.1 (⌊l⌋ + k + 1))) := by
+        (fun (k : ℕ) => (R.val.1 (⌊l⌋ + k), R.val.1 (⌊l⌋ + k + 1))) := by
   apply List.ext_getElem
   · simp only [List.length_map, Walk.length_darts, windowWalk,
       occurrenceWalk_length, List.length_range]

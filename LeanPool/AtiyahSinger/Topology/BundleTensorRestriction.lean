@@ -91,7 +91,7 @@ theorem continuous_restrict_tensor [IsFiniteRank E] [IsFiniteRank F] (A : Set X)
     let liftTuple (z : D) : D' := ⟨z.proj.val, z.snd⟩
     have hlift : Continuous liftTuple := by
       apply continuous_induced_rng.mpr
-      exact (continuous_subtype_val.comp hd.fst).prodMk
+      exact (continuous_subtypeVal.comp hd.fst).prodMk
         ((continuous_pi fun i ↦ (Pullback.continuous_lift Unit E Subtype.val).comp
           ((continuous_apply i).comp hd.snd.fst)).prodMk
         (continuous_pi fun i ↦ (Pullback.continuous_lift Unit F Subtype.val).comp

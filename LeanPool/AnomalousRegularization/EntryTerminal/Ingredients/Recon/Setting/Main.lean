@@ -47,14 +47,14 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 
 /-- The edges agree elementwise: same maps, coefficients equal on `[t₀, t₁]`. -/
 def EdgeAgree (E₁ E₂ : ConstituentEdges D h) (t₀ t₁ : ℝ) : Prop :=
-  ∀ v u (d : Finset.Icc 2 D), List.Forall₂ (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  ∀ v u (d : Finset.Icc 2 D), List.Forall₂ (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
     γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) (E₁ v u d) (E₂ v u d)
 
 theorem edgeAgree_mem {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE : EdgeAgree E₁ E₂ t₀ t₁)
-    {v u} {d : Finset.Icc 2 D} {γ₂ : Constituent d.1 (h u) (h v)} (hγ : γ₂ ∈ E₂ v u d) :
+    {v u} {d : Finset.Icc 2 D} {γ₂ : Constituent d.val (h u) (h v)} (hγ : γ₂ ∈ E₂ v u d) :
     ∃ γ₁ ∈ E₁ v u d, γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t := by
-  have key : ∀ (l₁ l₂ : List (Constituent d.1 (h u) (h v))), List.Forall₂
-      (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  have key : ∀ (l₁ l₂ : List (Constituent d.val (h u) (h v))), List.Forall₂
+      (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
       γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) l₁ l₂ →
       ∀ γ₂ ∈ l₂, ∃ γ₁ ∈ l₁, γ₁.map = γ₂.map ∧
         ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t := by
@@ -76,12 +76,12 @@ theorem edgeAgree_nil {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE :
   exact List.forall₂_nil_left_iff.mp this
 
 theorem edgeAgree_sum {E₁ E₂ : ConstituentEdges D h} {t₀ t₁ : ℝ} (hE : EdgeAgree E₁ E₂ t₀ t₁)
-    (v u) (d : Finset.Icc 2 D) (f : Constituent d.1 (h u) (h v) → ℝ≥0∞)
-    (hf : ∀ (γ₁ γ₂ : Constituent d.1 (h u) (h v)), γ₁.map = γ₂.map →
+    (v u) (d : Finset.Icc 2 D) (f : Constituent d.val (h u) (h v) → ℝ≥0∞)
+    (hf : ∀ (γ₁ γ₂ : Constituent d.val (h u) (h v)), γ₁.map = γ₂.map →
       (∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) → f γ₁ = f γ₂) :
     ((E₁ v u d).map f).sum = ((E₂ v u d).map f).sum := by
-  have key : ∀ (l₁ l₂ : List (Constituent d.1 (h u) (h v))), List.Forall₂
-      (fun (γ₁ γ₂ : Constituent d.1 (h u) (h v)) =>
+  have key : ∀ (l₁ l₂ : List (Constituent d.val (h u) (h v))), List.Forall₂
+      (fun (γ₁ γ₂ : Constituent d.val (h u) (h v)) =>
       γ₁.map = γ₂.map ∧ ∀ α, ∀ t ∈ Set.Icc t₀ t₁, γ₁.coeff α t = γ₂.coeff α t) l₁ l₂ →
       (l₁.map f).sum = (l₂.map f).sum := by
     intro l₁ l₂ hl
@@ -302,7 +302,7 @@ theorem actual_liftEdges_coeff_measurable (G : GenStage D hr Dm b j₀)
   by_cases hd : (d : ℕ) ≤ (G.actualFamily.identity v u x).maxOrder
   · simp only [hd, ↓reduceDIte, Option.some.injEq] at hx
     subst hx
-    exact (hm p () v u x d.1 α (lam • X) z).comp (measurable_const.mul measurable_id)
+    exact (hm p () v u x d.val α (lam • X) z).comp (measurable_const.mul measurable_id)
   · simp [hd] at hx
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Setting
@@ -341,7 +341,8 @@ premise. -/
 def TermReconSettingCoreStatement : Prop :=
   ReconPrefixU (κ := {k : (ℕ → ℝ) × (ℕ → ℝ) × ℝ × ℝ × ℝ // 0 ≤ k.2.2.2.1 ∧ 0 ≤ k.2.2.2.2})
     fun c x _ ℓ k =>
-      ReconSeqAt c ℓ → ReconSettingAt c x ℓ k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2.1 k.1.2.2.2.2
+      ReconSeqAt c ℓ →
+        ReconSettingAt c x ℓ k.val.1 k.val.2.1 k.val.2.2.1 k.val.2.2.2.1 k.val.2.2.2.2
 
 /-- The floors of the lift orders (the premises of `ReconSeqStep`). -/
 def TermReconFloorsStatement : Prop :=
@@ -473,10 +474,10 @@ theorem native_setting (X : TermConstruction) : ∃ Λ₀ : ℕ, 128 ≤ Λ₀ �
       Nat.min_eq_left hprev, OCData.eps, hDα, hDq, hDΛ, hDζ] using hscl.2
   rw [← hlev] at key
   obtain ⟨hρ, hcell, hlam⟩ := key
-  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-    fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-    fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+    fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+    fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).2
   have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
       (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
     intro v u γ _
@@ -493,7 +494,7 @@ theorem native_setting (X : TermConstruction) : ∃ Λ₀ : ℕ, 128 ≤ Λ₀ �
   have hinv0 := hinv
   obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
   have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
   have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
     le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
   have hsrc' := hsrc ScalarH D A.Dt j₀ Gw lawW PW _ _ A.φ₀ A.hφ₀ (M + A.Jw) kW aM (a + A.T₀) _ _
@@ -502,11 +503,11 @@ theorem native_setting (X : TermConstruction) : ∃ Λ₀ : ℕ, 128 ≤ Λ₀ �
     ((cr * liftLength D Gw.level) / D.eps (Gw.level - 1)) (div_nonneg hρ.le hεpos)
     (fun _ => 1) (Or.inl rfl)
   simp only [one_pow, div_one] at hsrc'
-  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.1 →
+  have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.val →
       (familyLiftData D Gw.level k (nativeChain Gw.level k) (cr * liftLength D Gw.level)
         (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩))).edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hset := hmain ScalarH D hDα hDq hDΛ hDζ hseq
     (by rw [hDα, hDq, hDΛ, hDζ]; exact hbandD) A.Dt j₀ (M + A.Jw) A.bw Gw kW hbw hcert hpar hnat
     (by omega) (by omega) (by omega) hdepth hres hres2 ⟨k, hk⟩ (cr * liftLength D Gw.level) hρ
@@ -588,7 +589,7 @@ theorem setting_of_native (hone : cr = 1) (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (ℓ
     exact div_pos (pow_pos (Construction.Stream.ocEpsilon_pos hΛ1) 2) hκM
   obtain ⟨-, -, hlev, -, -, -, -, -, -, hinv⟩ := c.weak
   obtain ⟨hnatS, -, -, -, -, hcert, -, -⟩ := hinv
-  have hout : ∀ p, (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.1 :=
+  have hout : ∀ p, (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.val :=
     fun p => seq_output_eq c p
   have hmeasF : c.Gw.actualFamily.IsTimeMeasurable :=
     c.Gw.isTimeMeasurable_actualFamily_of_certified hcert fun p => by rw [hout p, hlev]

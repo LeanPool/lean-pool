@@ -45,7 +45,7 @@ theorem exists_mem_walkCount_of_rlc {T : ℝ≥0} {α : Type*} {f : Set.Icc (0 :
   obtain ⟨q, hq⟩ := h
   by_cases hqT : (q : ℝ≥0) = T
   · exact ⟨q, Or.inl hqT, hq⟩
-  have hqlt : (q : ℝ≥0) < T := lt_of_le_of_ne q.2.2 hqT
+  have hqlt : (q : ℝ≥0) < T := lt_of_le_of_ne q.property.2 hqT
   obtain ⟨ε, hε, hconst⟩ := hrlc q
   have hlt : ((q : ℝ≥0) : ℝ) < min ((q : ℝ≥0) + ε : ℝ≥0) T := by
     refine lt_min ?_ ?_
@@ -86,38 +86,38 @@ theorem exit_prob_of_coupling {T : ℝ≥0} (hT : T ≠ 0) {Ω : Type*} [Measura
     refine MeasurableSet.biUnion (walkCount_countable T) fun q _ => ?_
     exact measurableSet_lt measurable_const
       ((measurable_of_countable (fun v : Fin d → ℤ => ‖v‖)).comp (measurable_pi_apply q))
-  have hmeasfst : Measurable (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1) :=
-    measurable_subtype_coe.comp measurable_fst
+  have hmeasfst : Measurable (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val) :=
+    measurable_subtypeVal.comp measurable_fst
   -- Step 1: reduce to rational times
   have hsub : {ω | ∃ t, R < ‖F ω t‖} ≤ᵐ[P] F ⁻¹' M := by
     filter_upwards [hrlc] with ω hω hmem
     obtain ⟨t, ht⟩ := hmem
     exact exists_mem_walkCount_of_rlc (f := F ω) (p := fun v => R < ‖v‖) hω ⟨t, ht⟩
   -- Step 2: transfer to the coupling
-  have hstep2 : P (F ⁻¹' M) = Q ((fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' M) := by
+  have hstep2 : P (F ⁻¹' M) = Q ((fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' M) := by
     rw [← Measure.map_apply_of_aemeasurable hF hM, ← hQmap, Measure.map_apply hmeasfst hM]
   -- Step 3: split off the failure event
   let Fl : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) := {p | ENNReal.ofReal ε ≤
     ⨆ t : Set.Icc (0 : ℝ≥0) T,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖}
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖}
   let Sb : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) := {p | ∃ u ≤ T, l ≤ ‖σ • Bm u p‖}
-  have hcover : (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' M ⊆ Fl ∪ Sb := by
+  have hcover : (fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' M ⊆ Fl ∪ Sb := by
     intro p hp
     by_cases hpF : p ∈ Fl
     · exact Or.inl hpF
     · refine Or.inr ?_
       obtain ⟨q, -, hq⟩ := hp
       have hlt : ¬ ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖ := hpF
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖ := hpF
       rw [not_le] at hlt
       have h3 := (le_iSup (fun t : Set.Icc (0 : ℝ≥0) T =>
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖) q).trans_lt hlt
-      have h4 : ‖(fun i => ((p.1.1 q i : ℤ) : ℝ)) - σ • Bm (q : ℝ≥0) p‖ < ε :=
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bm (t : ℝ≥0) p‖) q).trans_lt hlt
+      have h4 : ‖(fun i => ((p.1.val q i : ℤ) : ℝ)) - σ • Bm (q : ℝ≥0) p‖ < ε :=
         (ENNReal.ofReal_lt_ofReal_iff hε).1 h3
-      refine ⟨q, q.2.2, ?_⟩
-      have h5 : ‖p.1.1 q‖ ≤ ‖σ • Bm (q : ℝ≥0) p‖ + ε := by
+      refine ⟨q, q.property.2, ?_⟩
+      have h5 : ‖p.1.val q‖ ≤ ‖σ • Bm (q : ℝ≥0) p‖ + ε := by
         rw [← norm_intCast_pi]
-        have := norm_le_norm_add_norm_sub' (fun i => ((p.1.1 q i : ℤ) : ℝ)) (σ • Bm (q : ℝ≥0) p)
+        have := norm_le_norm_add_norm_sub' (fun i => ((p.1.val q i : ℤ) : ℝ)) (σ • Bm (q : ℝ≥0) p)
         linarith
       linarith
   -- Step 4: bound the two events
@@ -126,7 +126,7 @@ theorem exit_prob_of_coupling {T : ℝ≥0} (hT : T ≠ 0) {Ω : Type*} [Measura
   have hSb : Q Sb ≤ (4 * d : ℝ≥0∞) * ENNReal.ofReal (Real.exp (-(l / σ) ^ 2 / (2 * T))) :=
     hB.sup_norm_smul_le hT hl hσ
   calc P {ω | ∃ t, R < ‖F ω t‖} ≤ P (F ⁻¹' M) := measure_mono_ae hsub
-    _ = Q ((fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' M) := hstep2
+    _ = Q ((fun p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' M) := hstep2
     _ ≤ Q (Fl ∪ Sb) := measure_mono hcover
     _ ≤ Q Fl + Q Sb := measure_union_le _ _
     _ ≤ _ := add_le_add hFl hSb

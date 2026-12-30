@@ -110,7 +110,7 @@ theorem stepThit_le_iff {β : ℝ} (hβ : 0 < β) {W : ℝ → Fin d → ℤ} {A
         have hjβ : ((J + 1 : ℕ) : ℝ) ≤ j := by exact_mod_cast hjJ
         have := (max_lt_iff.1 hs1).1
         nlinarith
-    have hmm0 : 0 < mm := lt_of_le_of_lt t.2 hmmt
+    have hmm0 : 0 < mm := lt_of_le_of_lt t.val_nonneg hmmt
     exact absurd (h.trans' hlow) (not_le.2 ((ENNReal.ofReal_lt_ofReal_iff hmm0).2 hmmt))
   · rintro ⟨j, hj, u, huV, hl, hu, hut⟩
     have hu0 : 0 ≤ u := hr.trans ((le_max_right _ _).trans hl)

@@ -37,7 +37,7 @@ theorem calibrated_endpoints_centered_of_uniform_lower
     (h : SupportTilt g) (x : Lattice)
     (hLower : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧
       ∀ z : ℕ × ℕ, N ≤ z.1 + z.2 →
-        -h.1.1 * (z.1 : ℝ) + -h.1.2 * (z.2 : ℝ) -
+        -h.val.1 * (z.1 : ℝ) + -h.val.2 * (z.2 : ℝ) -
           ε * ((z.1 + z.2 : ℕ) : ℝ) ≤ C x (x + ((z.1 : ℤ), (z.2 : ℤ))))
     (hShape : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ z : ℕ × ℕ,
       N ≤ z.1 + z.2 →
@@ -50,11 +50,11 @@ theorem calibrated_endpoints_centered_of_uniform_lower
         ω ((p n).vertex k.castSucc)) :
     Tendsto (fun n : ℕ =>
       (C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) +
-        h.1.1 * ((d n).1 : ℝ) + h.1.2 * ((d n).2 : ℝ)) / (n : ℝ))
+        h.val.1 * ((d n).1 : ℝ) + h.val.2 * ((d n).2 : ℝ)) / (n : ℝ))
       atTop (𝓝 0) := by
-  obtain ⟨η, hη⟩ := h.2
+  obtain ⟨η, hη⟩ := h.property
   have hMajorant :=
-    ((supportsAt_iff_through_origin_majorant_and_contact g η h.1 hHom).mp hη).1
+    ((supportsAt_iff_through_origin_majorant_and_contact g η h.val hHom).mp hη).1
   -- Calibration and shape convergence squeeze the centered cocycle.
   have hCalibrated (n : ℕ) :
       lastPassage ω x (d n) = C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) := by
@@ -73,14 +73,14 @@ theorem calibrated_endpoints_centered_of_uniform_lower
   have hShapeN := hN₂ (d n) (by rw [hLen n]; exact (le_max_right N₁ N₂).trans hnN)
   rw [hLen n] at hLowerN hShapeN
   have hPlane : g (((d n).1 : ℝ≥0), ((d n).2 : ℝ≥0)) ≤
-      -h.1.1 * ((d n).1 : ℝ) + -h.1.2 * ((d n).2 : ℝ) := by
+      -h.val.1 * ((d n).1 : ℝ) + -h.val.2 * ((d n).2 : ℝ) := by
     simpa only [NNReal.coe_natCast] using
       hMajorant (((d n).1 : ℝ≥0), ((d n).2 : ℝ≥0))
   have hUpperN := (le_abs_self
     (lastPassage ω x (d n) - g (((d n).1 : ℝ≥0), ((d n).2 : ℝ≥0)))).trans hShapeN
   rw [hCalibrated n] at hUpperN
   have hAbs : |C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) +
-      h.1.1 * ((d n).1 : ℝ) + h.1.2 * ((d n).2 : ℝ)| ≤
+      h.val.1 * ((d n).1 : ℝ) + h.val.2 * ((d n).2 : ℝ)| ≤
       (ε / 2) * (n : ℝ) := by
     apply abs_le.mpr
     constructor <;> linarith

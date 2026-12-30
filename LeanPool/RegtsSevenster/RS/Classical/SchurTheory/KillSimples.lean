@@ -53,7 +53,7 @@ theorem eq_zero_of_kills_simples [Group G] [Finite G]
     rw [← hsum]
     rw [Finsupp.sum, Finset.mul_sum]
     refine Finset.sum_eq_zero fun S _ => ?_
-    exact hx S.1 S.2 (f S) (hf S)
+    exact hx S.val S.property (f S) (hf S)
   rw [mul_one] at hx1
   exact hx1
 

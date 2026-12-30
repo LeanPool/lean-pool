@@ -40,10 +40,10 @@ section CuffPoint
 variable {S : Type u} [TopologicalSpace S] {Θ : Set S}
 
 theorem cuffPoint_mem (f : Circle ≃ₜ Θ) (t : ℝ) : cuffPoint f t ∈ Θ :=
-  (f (Circle.exp t)).2
+  (f (Circle.exp t)).property
 
 theorem cuffPoint_continuous (f : Circle ≃ₜ Θ) : Continuous (cuffPoint f) :=
-  continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+  continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
 
 theorem cuffPoint_eq_iff (f : Circle ≃ₜ Θ) {t₁ t₂ : ℝ} :
     cuffPoint f t₁ = cuffPoint f t₂ ↔ ∃ m : ℤ, t₁ = t₂ + m * (2 * Real.pi) := by
@@ -88,7 +88,7 @@ theorem cuffPoint_injOn_Ico (f : Circle ≃ₜ Θ) (t₀ : ℝ) :
 theorem exists_cuffPoint_mem_Ico (f : Circle ≃ₜ Θ) (t₀ : ℝ) {x : S} (hx : x ∈ Θ) :
     ∃ t ∈ Ico t₀ (t₀ + 2 * Real.pi), cuffPoint f t = x := by
   let z : Circle := f.symm ⟨x, hx⟩
-  have hz : (f z).1 = x := congrArg Subtype.val (f.apply_symm_apply ⟨x, hx⟩)
+  have hz : (f z).val = x := congrArg Subtype.val (f.apply_symm_apply ⟨x, hx⟩)
   let θ₀ : ℝ := Complex.arg (z : ℂ)
   have hexp₀ : Circle.exp θ₀ = z := Circle.exp_arg z
   have hpi : 0 < 2 * Real.pi := by positivity
@@ -134,7 +134,7 @@ theorem inOrderOn_rev {n₁ n₂ n₃ n₄ : S} (h : InOrderOn Θ n₁ n₂ n₃
   let f' : Circle ≃ₜ Θ := (Homeomorph.inv Circle).trans f
   have hcp : ∀ t : ℝ, cuffPoint f' (-t) = cuffPoint f t := by
     intro t
-    change (f (Circle.exp (-t))⁻¹).1 = (f (Circle.exp t)).1
+    change (f (Circle.exp (-t))⁻¹).val = (f (Circle.exp t)).val
     rw [Circle.exp_neg, inv_inv]
   refine ⟨f', -t₄, -t₃, -t₂, -t₁, by linarith, by linarith, by linarith, by linarith,
     by rw [hcp, hn₄], by rw [hcp, hn₃], by rw [hcp, hn₂], by rw [hcp, hn₁]⟩
@@ -145,15 +145,15 @@ end CuffPoint
 
 /-- Forward cyclic distance from $i$ to $j$ in `Fin k`: $(j - i) \bmod k$. -/
 def cyclicDist {k : ℕ} (i j : Fin k) : ℕ :=
-  (j.1 + k - i.1) % k
+  (j.val + k - i.val) % k
 
 theorem cyclicDist_eq_ite {k : ℕ} (i j : Fin k) :
-    cyclicDist i j = if i.1 ≤ j.1 then j.1 - i.1 else j.1 + k - i.1 := by
+    cyclicDist i j = if i.val ≤ j.val then j.val - i.val else j.val + k - i.val := by
   unfold cyclicDist
-  have hi := i.2
-  have hj := j.2
+  have hi := i.isLt
+  have hj := j.isLt
   split_ifs with h
-  · have heq : j.1 + k - i.1 = (j.1 - i.1) + 1 * k := by omega
+  · have heq : j.val + k - i.val = (j.val - i.val) + 1 * k := by omega
     rw [heq, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by omega)]
   · exact Nat.mod_eq_of_lt (by omega)
 
@@ -161,10 +161,10 @@ theorem cyclicDist_self {k : ℕ} (i : Fin k) : cyclicDist i i = 0 := by
   rw [cyclicDist_eq_ite]; simp
 
 theorem cyclicDist_pos_of_ne {k : ℕ} {i j : Fin k} (hne : i ≠ j) : 0 < cyclicDist i j := by
-  have hval : i.1 ≠ j.1 := fun h => hne (Fin.ext h)
+  have hval : i.val ≠ j.val := fun h => hne (Fin.ext h)
   rw [cyclicDist_eq_ite]
-  have hi := i.2
-  have hj := j.2
+  have hi := i.isLt
+  have hj := j.isLt
   split_ifs <;> omega
 
 theorem cyclicDist_lt {k : ℕ} (hk : 0 < k) (i j : Fin k) : cyclicDist i j < k :=
@@ -181,11 +181,11 @@ theorem cyclicOrder_of_cyclicDist_le {k : ℕ} {i₁ i₂ i₃ i₄ : Fin k}
     (i₂ < i₃ ∧ i₃ < i₄ ∧ i₄ < i₁) ∨
     (i₃ < i₄ ∧ i₄ < i₁ ∧ i₁ < i₂) ∨
     (i₄ < i₁ ∧ i₁ < i₂ ∧ i₂ < i₃) := by
-  have v12 : i₁.1 ≠ i₂.1 := fun h => h12 (Fin.ext h)
-  have v23 : i₂.1 ≠ i₃.1 := fun h => h23 (Fin.ext h)
-  have v34 : i₃.1 ≠ i₄.1 := fun h => h34 (Fin.ext h)
-  have v41 : i₄.1 ≠ i₁.1 := fun h => h41 (Fin.ext h)
-  have b1 := i₁.2; have b2 := i₂.2; have b3 := i₃.2; have b4 := i₄.2
+  have v12 : i₁.val ≠ i₂.val := fun h => h12 (Fin.ext h)
+  have v23 : i₂.val ≠ i₃.val := fun h => h23 (Fin.ext h)
+  have v34 : i₃.val ≠ i₄.val := fun h => h34 (Fin.ext h)
+  have v41 : i₄.val ≠ i₁.val := fun h => h41 (Fin.ext h)
+  have b1 := i₁.isLt; have b2 := i₂.isLt; have b3 := i₃.isLt; have b4 := i₄.isLt
   rw [cyclicDist_eq_ite, cyclicDist_eq_ite, cyclicDist_eq_ite] at hle
   simp only [Fin.lt_def]
   split_ifs at hle <;> omega
@@ -352,8 +352,8 @@ private theorem cuffNode_inOrderOn (f : Circle ≃ₜ Θ)
 
 private noncomputable def upperAngle (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).ncard)
     (i : Fin (Γ.N ∩ Θ).ncard) : ℝ :=
-  if h : i.1 + 1 < (Γ.N ∩ Θ).ncard then
-    nodeAngle Γ f ⟨i.1 + 1, h⟩
+  if h : i.val + 1 < (Γ.N ∩ Θ).ncard then
+    nodeAngle Γ f ⟨i.val + 1, h⟩
   else
     nodeAngle Γ f ⟨0, by omega⟩ + 2 * Real.pi
 
@@ -362,7 +362,7 @@ private theorem nodeAngle_lt_upperAngle (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N
     nodeAngle Γ f i < upperAngle Γ f hk i := by
   unfold upperAngle
   split_ifs with h
-  · exact strictMono_nodeAngle Γ f (Nat.lt_succ_self i.1)
+  · exact strictMono_nodeAngle Γ f (Nat.lt_succ_self i.val)
   · have hi := (nodeAngle_mem_Ico Γ f i).2
     have h0 := (nodeAngle_mem_Ico Γ f ⟨0, by omega⟩).1
     linarith
@@ -370,7 +370,7 @@ private theorem nodeAngle_lt_upperAngle (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N
 private theorem cuffPoint_upperAngle (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).ncard)
     (i : Fin (Γ.N ∩ Θ).ncard) :
     cuffPoint f (upperAngle Γ f hk i) =
-      cuffNode Γ f ⟨(i.1 + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩ := by
+      cuffNode Γ f ⟨(i.val + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩ := by
   unfold upperAngle cuffNode
   split_ifs with h
   · congr 2
@@ -381,7 +381,7 @@ private theorem cuffPoint_upperAngle (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N �
     congr 2
     apply Fin.ext
     dsimp
-    have heq : i.1 + 1 = (Γ.N ∩ Θ).ncard := by have := i.2; omega
+    have heq : i.val + 1 = (Γ.N ∩ Θ).ncard := by have := i.isLt; omega
     rw [heq, Nat.mod_self]
 
 private theorem notMem_N_of_mem_Ioo (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).ncard)
@@ -395,16 +395,16 @@ private theorem notMem_N_of_mem_Ioo (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩
   split_ifs at ht₂ with h
   · have ht_Ico : t ∈ Ico (0 : ℝ) (0 + 2 * Real.pi) :=
       ⟨(nodeAngle_mem_Ico Γ f i).1.trans ht₁.le,
-       ht₂.trans (nodeAngle_mem_Ico Γ f ⟨i.1 + 1, h⟩).2⟩
+       ht₂.trans (nodeAngle_mem_Ico Γ f ⟨i.val + 1, h⟩).2⟩
     have ht_eq : angleOf f (cuffPoint f t) = t := angleOf_cuffPoint f ht_Ico
     have hmem : t ∈ Set.range (nodeAngle Γ f) := by
       rw [range_nodeAngle]
       exact ⟨cuffPoint f t, hx, ht_eq⟩
     rcases hmem with ⟨j, rfl⟩
     have hij : i < j := (strictMono_nodeAngle Γ f).lt_iff_lt.mp ht₁
-    have hji : j < ⟨i.1 + 1, h⟩ := (strictMono_nodeAngle Γ f).lt_iff_lt.mp ht₂
-    have hij' : i.1 < j.1 := hij
-    have hji' : j.1 < i.1 + 1 := hji
+    have hji : j < ⟨i.val + 1, h⟩ := (strictMono_nodeAngle Γ f).lt_iff_lt.mp ht₂
+    have hij' : i.val < j.val := hij
+    have hji' : j.val < i.val + 1 := hji
     omega
   · by_cases hlt : t < 2 * Real.pi
     · have ht_Ico : t ∈ Ico (0 : ℝ) (0 + 2 * Real.pi) :=
@@ -415,8 +415,8 @@ private theorem notMem_N_of_mem_Ioo (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩
         exact ⟨cuffPoint f t, hx, ht_eq⟩
       rcases hmem with ⟨j, rfl⟩
       have hij : i < j := (strictMono_nodeAngle Γ f).lt_iff_lt.mp ht₁
-      have hij' : i.1 < j.1 := hij
-      have hj_lt := j.2
+      have hij' : i.val < j.val := hij
+      have hj_lt := j.isLt
       omega
     · have ht_Ico : t - 2 * Real.pi ∈ Ico (0 : ℝ) (0 + 2 * Real.pi) :=
         ⟨by linarith, by linarith [(nodeAngle_mem_Ico Γ f ⟨0, by omega⟩).2]⟩
@@ -430,7 +430,7 @@ private theorem notMem_N_of_mem_Ioo (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩
       rcases hmem with ⟨j, hj⟩
       have hj0 : nodeAngle Γ f j < nodeAngle Γ f ⟨0, by omega⟩ := by linarith
       have hj_lt : j < ⟨0, by omega⟩ := (strictMono_nodeAngle Γ f).lt_iff_lt.mp hj0
-      exact Nat.not_lt_zero j.1 hj_lt
+      exact Nat.not_lt_zero j.val hj_lt
 
 private noncomputable def cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).ncard)
     (i : Fin (Γ.N ∩ Θ).ncard) : Set S :=
@@ -478,8 +478,8 @@ private theorem isPathConnected_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N
 
 private theorem angleOf_mem_of_mem_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).ncard)
     (i : Fin (Γ.N ∩ Θ).ncard) {x : S} (hx : x ∈ cuffArc Γ f hk i) :
-    if h : i.1 + 1 < (Γ.N ∩ Θ).ncard then
-      nodeAngle Γ f i < angleOf f x ∧ angleOf f x < nodeAngle Γ f ⟨i.1 + 1, h⟩
+    if h : i.val + 1 < (Γ.N ∩ Θ).ncard then
+      nodeAngle Γ f i < angleOf f x ∧ angleOf f x < nodeAngle Γ f ⟨i.val + 1, h⟩
     else
       nodeAngle Γ f i < angleOf f x ∨ angleOf f x < nodeAngle Γ f ⟨0, by omega⟩ := by
   rcases hx with ⟨t, ⟨ht₁, ht₂⟩, rfl⟩
@@ -489,7 +489,7 @@ private theorem angleOf_mem_of_mem_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (�
   · simp only [h, ↓reduceDIte] at ht₂
     have ht_Ico : t ∈ Ico (0 : ℝ) (0 + 2 * Real.pi) :=
       ⟨(nodeAngle_mem_Ico Γ f i).1.trans ht₁.le,
-       ht₂.trans (nodeAngle_mem_Ico Γ f ⟨i.1 + 1, h⟩).2⟩
+       ht₂.trans (nodeAngle_mem_Ico Γ f ⟨i.val + 1, h⟩).2⟩
     rw [angleOf_cuffPoint f ht_Ico]
     exact ⟨ht₁, ht₂⟩
   · simp only [h, ↓reduceDIte] at ht₂
@@ -514,11 +514,11 @@ private theorem disjoint_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ
     intro x hxa hxb
     have ha := angleOf_mem_of_mem_cuffArc Γ f hk a hxa
     have hb := angleOf_mem_of_mem_cuffArc Γ f hk b hxb
-    have ha_lt : a.1 + 1 < (Γ.N ∩ Θ).ncard := by have := b.2; omega
+    have ha_lt : a.val + 1 < (Γ.N ∩ Θ).ncard := by have := b.isLt; omega
     simp only [ha_lt, ↓reduceDIte] at ha
-    have hle1 : (⟨a.1 + 1, ha_lt⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ b := hab
+    have hle1 : (⟨a.val + 1, ha_lt⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ b := hab
     have hmono1 := (strictMono_nodeAngle Γ f).monotone hle1
-    have hle0 : (⟨0, by omega⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ a := Nat.zero_le a.1
+    have hle0 : (⟨0, by omega⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ a := Nat.zero_le a.val
     have hmono0 := (strictMono_nodeAngle Γ f).monotone hle0
     split_ifs at hb with hb_lt
     · linarith
@@ -543,7 +543,7 @@ private theorem iUnion_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).
   by_cases h0 : t < nodeAngle Γ f ⟨0, by omega⟩
   · let i_last : Fin (Γ.N ∩ Θ).ncard := ⟨(Γ.N ∩ Θ).ncard - 1, by omega⟩
     refine ⟨i_last, t + 2 * Real.pi, ?_, by rw [cuffPoint_add_two_pi, hcp]⟩
-    have hi_last : ¬ (i_last.1 + 1 < (Γ.N ∩ Θ).ncard) := by dsimp [i_last]; omega
+    have hi_last : ¬ (i_last.val + 1 < (Γ.N ∩ Θ).ncard) := by dsimp [i_last]; omega
     have hup : upperAngle Γ f hk i_last = nodeAngle Γ f ⟨0, by omega⟩ + 2 * Real.pi := by
       unfold upperAngle
       simp only [hi_last, ↓reduceDIte]
@@ -565,13 +565,13 @@ private theorem iUnion_cuffArc (f : Circle ≃ₜ Θ) (hk : 2 ≤ (Γ.N ∩ Θ).
     split_ifs with h
     · by_contra hge
       push Not at hge
-      have hlt_next : nodeAngle Γ f ⟨i.1 + 1, h⟩ < t :=
-        lt_of_le_of_ne hge (fun h_eq => hnot_range ⟨⟨i.1 + 1, h⟩, h_eq⟩)
-      have hmem_next : (⟨i.1 + 1, h⟩ : Fin (Γ.N ∩ Θ).ncard) ∈ S_lt :=
+      have hlt_next : nodeAngle Γ f ⟨i.val + 1, h⟩ < t :=
+        lt_of_le_of_ne hge (fun h_eq => hnot_range ⟨⟨i.val + 1, h⟩, h_eq⟩)
+      have hmem_next : (⟨i.val + 1, h⟩ : Fin (Γ.N ∩ Θ).ncard) ∈ S_lt :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt_next⟩
-      have hle_max : (⟨i.1 + 1, h⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ i :=
+      have hle_max : (⟨i.val + 1, h⟩ : Fin (Γ.N ∩ Θ).ncard) ≤ i :=
         Finset.le_max' S_lt _ hmem_next
-      have hle_val : i.1 + 1 ≤ i.1 := hle_max
+      have hle_val : i.val + 1 ≤ i.val := hle_max
       omega
     · have h0_nonneg := (nodeAngle_mem_Ico Γ f ⟨0, by omega⟩).1
       linarith [ht_Ico.2]
@@ -605,7 +605,7 @@ private theorem cuffCell_inter_cuff_nonempty (hΘ : Θ ∈ cuffs S) (f : Circle 
 private theorem cuffCell_tilde (hΘ : Θ ∈ cuffs S) (f : Circle ≃ₜ Θ)
     (hk : 2 ≤ (Γ.N ∩ Θ).ncard) (i : Fin (Γ.N ∩ Θ).ncard) :
     tilde (cuffCell Γ f hk i) =
-      {cuffNode Γ f i, cuffNode Γ f ⟨(i.1 + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩} := by
+      {cuffNode Γ f i, cuffNode Γ f ⟨(i.val + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩} := by
   have hc : cuffCell Γ f hk i ∈ Γ.C := cuffCell_mem_C Γ hΘ f hk i
   have hinter : (cuffCell Γ f hk i ∩ Θ).Nonempty := cuffCell_inter_cuff_nonempty Γ hΘ f hk i
   have hsub_cuff := Γ.border_cell_subset_cuff hc hΘ hinter
@@ -619,7 +619,7 @@ private theorem cuffCell_tilde (hΘ : Θ ∈ cuffs S) (f : Circle ≃ₜ Θ)
       (closure_mono (cuffArc_subset_cuffCell Γ hΘ f hk i))
   have hnode1_cl : cuffNode Γ f i ∈ closure (cuffCell Γ f hk i) :=
     hcl_sub ⟨nodeAngle Γ f i, left_mem_Icc.mpr hlt.le, rfl⟩
-  let j : Fin (Γ.N ∩ Θ).ncard := ⟨(i.1 + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩
+  let j : Fin (Γ.N ∩ Θ).ncard := ⟨(i.val + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩
   have hnode2_cl : cuffNode Γ f j ∈ closure (cuffCell Γ f hk i) := by
     rw [← cuffPoint_upperAngle Γ f hk i]
     exact hcl_sub ⟨upperAngle Γ f hk i, right_mem_Icc.mpr hlt.le, rfl⟩
@@ -637,11 +637,11 @@ private theorem cuffCell_tilde (hΘ : Θ ∈ cuffs S) (f : Circle ≃ₜ Θ)
     · exact ⟨hnode2_cl, hnode_notMem j⟩
   have hij : i ≠ j := by
     intro h_eq
-    have hval : i.1 = (i.1 + 1) % (Γ.N ∩ Θ).ncard := congrArg Fin.val h_eq
-    have hi_lt := i.2
-    by_cases h1 : i.1 + 1 < (Γ.N ∩ Θ).ncard
+    have hval : i.val = (i.val + 1) % (Γ.N ∩ Θ).ncard := congrArg Fin.val h_eq
+    have hi_lt := i.isLt
+    by_cases h1 : i.val + 1 < (Γ.N ∩ Θ).ncard
     · rw [Nat.mod_eq_of_lt h1] at hval; omega
-    · have heq : i.1 + 1 = (Γ.N ∩ Θ).ncard := by omega
+    · have heq : i.val + 1 = (Γ.N ∩ Θ).ncard := by omega
       rw [heq, Nat.mod_self] at hval; omega
   have hne : cuffNode Γ f i ≠ cuffNode Γ f j :=
     fun h => hij (injective_cuffNode Γ f h)
@@ -687,8 +687,8 @@ private theorem cuffCell_inter_cuff_eq_cuffArc (hΘ : Θ ∈ cuffs S) (f : Circl
     (fun t : ℝ => f (Circle.exp t)) '' Icc (nodeAngle Γ f j) (upperAngle Γ f hk j)
   have hclosed : ∀ j, IsClosed (closedArcΘ j) := fun j =>
     (isCompact_Icc.image (f.continuous.comp Circle.exp.continuous)).isClosed
-  have hmem_cuffArc_of_closedArcΘ : ∀ j (z : Θ), z ∈ closedArcΘ j → z.1 ∉ Γ.N →
-      z.1 ∈ cuffArc Γ f hk j := by
+  have hmem_cuffArc_of_closedArcΘ : ∀ j (z : Θ), z ∈ closedArcΘ j → z.val ∉ Γ.N →
+      z.val ∈ cuffArc Γ f hk j := by
     rintro j z ⟨t, ⟨ht₁, ht₂⟩, rfl⟩ hzN
     have hne1 : t ≠ nodeAngle Γ f j := by
       rintro rfl
@@ -699,10 +699,10 @@ private theorem cuffCell_inter_cuff_eq_cuffArc (hΘ : Θ ∈ cuffs S) (f : Circl
       exact hzN this
     have hne2 : t ≠ upperAngle Γ f hk j := by
       rintro rfl
-      have hcp : (f (Circle.exp (upperAngle Γ f hk j))).1 ∈ Γ.N := by
+      have hcp : (f (Circle.exp (upperAngle Γ f hk j))).val ∈ Γ.N := by
         change cuffPoint f (upperAngle Γ f hk j) ∈ Γ.N
         rw [cuffPoint_upperAngle]
-        have hmem : cuffNode Γ f ⟨(j.1 + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩ ∈
+        have hmem : cuffNode Γ f ⟨(j.val + 1) % (Γ.N ∩ Θ).ncard, Nat.mod_lt _ (by omega)⟩ ∈
             Set.range (cuffNode Γ f) := mem_range_self _
         rw [range_cuffNode] at hmem
         exact hmem.1
@@ -726,13 +726,13 @@ private theorem cuffCell_inter_cuff_eq_cuffArc (hΘ : Θ ∈ cuffs S) (f : Circl
   have ht₁_closed : IsClosed t₁ := hclosed i
   have ht₂_closed : IsClosed t₂ :=
     (Set.toFinite _).isClosed_biUnion (fun j _ => hclosed j)
-  have hs_notN : ∀ z ∈ s, z.1 ∉ Γ.N :=
+  have hs_notN : ∀ z ∈ s, z.val ∉ Γ.N :=
     fun z hz => (Γ.cell_subset_diff (cuffCell_mem_C Γ hΘ f hk i) hz.1).2
   have hs_sub : s ⊆ t₁ ∪ t₂ := by
     intro z hz
-    have hz_union : z.1 ∈ ⋃ j, cuffArc Γ f hk j := by
+    have hz_union : z.val ∈ ⋃ j, cuffArc Γ f hk j := by
       rw [iUnion_cuffArc]
-      exact ⟨z.2, hs_notN z hz⟩
+      exact ⟨z.property, hs_notN z hz⟩
     rw [mem_iUnion] at hz_union
     rcases hz_union with ⟨j, t, ht, hzt⟩
     have hz_cl : z ∈ closedArcΘ j :=
@@ -755,8 +755,8 @@ private theorem cuffCell_inter_cuff_eq_cuffArc (hΘ : Θ ∈ cuffs S) (f : Circl
         hzt₂⟩
     rw [mem_iUnion₂] at hwt₂
     rcases hwt₂ with ⟨j, hji, hwj⟩
-    have hwi : w.1 ∈ cuffArc Γ f hk i := hmem_cuffArc_of_closedArcΘ i w hwt₁ (hs_notN w hws)
-    have hwj' : w.1 ∈ cuffArc Γ f hk j := hmem_cuffArc_of_closedArcΘ j w hwj (hs_notN w hws)
+    have hwi : w.val ∈ cuffArc Γ f hk i := hmem_cuffArc_of_closedArcΘ i w hwt₁ (hs_notN w hws)
+    have hwj' : w.val ∈ cuffArc Γ f hk j := hmem_cuffArc_of_closedArcΘ j w hwj (hs_notN w hws)
     exact Set.disjoint_left.mp (disjoint_cuffArc Γ f hk (Ne.symm hji)) hwi hwj'
 
 private theorem injective_cuffCell (hΘ : Θ ∈ cuffs S) (f : Circle ≃ₜ Θ)

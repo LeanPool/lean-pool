@@ -268,7 +268,7 @@ theorem eq_empty_or_eq_univ (hM : M.IsPlane) (Z : Finset M.Face)
   by_cases hZe : Z = ∅
   · exact Or.inl hZe
   · right
-    obtain ⟨F₀, hF₀⟩ := nonempty_iff_ne_empty.2 hZe
+    obtain ⟨F₀, hF₀⟩ := ne_empty_iff_nonempty.1 hZe
     rw [eq_univ_iff_forall]
     intro F
     have := hconst F F₀

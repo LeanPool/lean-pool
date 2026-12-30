@@ -219,10 +219,10 @@ theorem extendedFunction_properties
           (A.chart j ((A.chart L.frameIndex).toPartialEquiv.symm (y, Pi.single k 1))).2 := by
       change (A.chart j ⟨y, cast (congrArg E
         ((A.chart L.frameIndex).proj_symm_apply' hyi))
-          ((A.chart L.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).2⟩).2 = _
+          ((A.chart L.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).snd⟩).2 = _
       have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart L.frameIndex).proj_symm_apply' (x := Pi.single k 1) hyi)
-        ((A.chart L.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).2
+        ((A.chart L.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).snd
       exact congrArg (fun p : TotalSpace Unit E ↦ (A.chart j p).2) hpoint
     simp only [hcolumn] at hexpand
     change (A.frameLinearEquiv j y hyj)

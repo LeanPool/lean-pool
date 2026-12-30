@@ -50,7 +50,7 @@ lemma coeff_tests_additive (i j : I × Fin s) [Decidable (i = j)] :
     (additive (K := K) p i).coeff (tests p j) = if i = j then 1 else 0 := by
   classical
   rw [additive, MvPolynomial.coeff, coeff_X_pow]
-  exact if_congr ((tests_injective p).eq_iff) rfl rfl
+  exact if_congr ((tests_injective p).eq_iff.trans eq_comm) rfl rfl
 
 lemma pair_unit (u : WP I s K) : (wlower p).pair u 1 = constantCoeff u := by
   classical
@@ -73,7 +73,7 @@ lemma wlower_X_additive (i j : I × Fin s) [Decidable (i = j)] :
       add_pow_char_pow, ← C_pow, coeff_add_apply, coeff_C_apply,
       ite_eq_right (Ne.symm (tests_ne_zero j)), zero_add,
       MvPolynomial.coeff, coeff_X_pow]
-  exact if_congr ((tests_injective p).eq_iff) rfl rfl
+  exact if_congr ((tests_injective p).eq_iff.trans eq_comm) rfl rfl
 
 lemma pair_additive (u : WP I s K) (i : I × Fin s) :
     (wlower p).pair u (additive p i) = u.coeff (Finsupp.single i 1) := by
@@ -82,7 +82,6 @@ lemma pair_additive (u : WP I s K) (i : I × Fin s) :
   | C r =>
     rw [Action.pair_apply, Action.C_apply, ← C_mul']
     simp [additive, (Fact.out (p := p.Prime)).ne_zero]
-    simp [eq_comm]
   | add _ _ h₁ h₂ => simp only [map_add, LinearMap.add_apply, coeff_add_apply, h₁, h₂]
   | mul_X u j _ =>
     rw [Action.pair_mul, wlower_X_additive, MvPolynomial.coeff, coeff_mul_X']

@@ -54,16 +54,16 @@ theorem infra_83_bm_img_sample_general {K : AbstractElementaryClass.{u}} {S : Sy
   have hs1 : 2 * s.card ≤ N := by omega
   obtain ⟨t, ht⟩ := infra_83_bm_elem_term_exists_general D I hI N y s hs1 hy
   let g : ({a // a ∈ s} × Fin SL.r) → ({a // a ∈ insert i s} × Fin SL.r) :=
-    fun p => (⟨p.1.1, Finset.mem_insert_of_mem p.1.2⟩, p.2)
+    fun p => (⟨p.1.val, Finset.mem_insert_of_mem p.1.property⟩, p.2)
   let ivar : {a // a ∈ insert i s} × Fin SL.r :=
     (⟨i, Finset.mem_insert_self i s⟩, SL.retSlot)
   let tr : SL.L.Term ({a // a ∈ insert i s} × Fin SL.r) :=
     Language.Term.func (SL.retFn y.1) ![Language.Term.var ivar, t.relabel g]
   refine ⟨tr, ?_, ?_⟩
-  · have hargs : (fun j => Language.Term.realize (fun p => D.seq I hI p.1.1 p.2)
+  · have hargs : (fun j => Language.Term.realize (fun p => D.seq I hI p.1.val p.2)
           (![Language.Term.var ivar, t.relabel g] j)) =
         ![D.seq I hI i SL.retSlot,
-          Language.Term.realize (fun p => D.seq I hI p.1.1 p.2) t] := by
+          Language.Term.realize (fun p => D.seq I hI p.1.val p.2) t] := by
       funext j
       fin_cases j
       · simp [Language.Term.realize_var, ivar]
@@ -75,7 +75,7 @@ theorem infra_83_bm_img_sample_general {K : AbstractElementaryClass.{u}} {S : Sy
     have hret := D.hretEval I hI i y.1 y.2
     rw [show D.occH I hI ⟨y.1, y.2⟩ = D.occH I hI y from rfl, ht, EvalCol83G.tH] at hret
     simp only [EvalCol83G.tH, tr, Language.Term.realize_func, hargs, hret]
-  · have hargs : (fun j => Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2)
+  · have hargs : (fun j => Language.Term.realize (fun p => B.base (B.φ p.1.val) p.2)
           (![Language.Term.var ivar, t.relabel g] j)) =
         ![E.ix (jdx i), E.occ ⟨y.1, ys⟩] := by
       funext j
@@ -83,7 +83,7 @@ theorem infra_83_bm_img_sample_general {K : AbstractElementaryClass.{u}} {S : Sy
       · simp [Language.Term.realize_var, ivar, hjdx]
       · dsimp
         simp only [Language.Term.realize_relabel]
-        have : Language.Term.realize ((fun p => B.base (B.φ p.1.1) p.2) ∘ g) t = B.tv s t := by
+        have : Language.Term.realize ((fun p => B.base (B.φ p.1.val) p.2) ∘ g) t = B.tv s t := by
           simp only [BMSample83.tv]
           apply congrArg (fun v => Language.Term.realize v t)
           funext p

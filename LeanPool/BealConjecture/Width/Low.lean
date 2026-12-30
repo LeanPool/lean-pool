@@ -40,14 +40,14 @@ theorem low_exists (hD : 1 < D) : Nonempty (Low K D) := by
   classical
   let I := Ideal.span {(D : 𝓞 K)}
   have hI : I ≠ 0 := mt Ideal.span_singleton_eq_bot.mp (by exact_mod_cast (by omega : D ≠ 0))
-  let m (v : FinPlace K) := (Associates.mk v.asIdeal).count (Associates.mk I).factors
-  let s := Set.Finite.toFinset (Ideal.hasFiniteMulSupport hI)
+  let m (v : FinPlace K) := multiplicity v.asIdeal I
+  let s := Set.Finite.toFinset (Ideal.hasFiniteMulSupport I)
   refine ⟨⟨hD, s, Subtype.val, Subtype.val_injective, fun i => m i, ?_, ?_⟩⟩
   · intro i
     have h : i.val.asIdeal ^ m i ≠ 1 := Set.Finite.mem_toFinset _ |>.mp i.property
     exact Nat.pos_of_ne_zero fun he => h (by rw [he, pow_zero])
   · have h := Ideal.finprod_heightOneSpectrum_factorization hI
-    rw [finprod_def, dite_eq_left (Ideal.hasFiniteMulSupport hI), ← Finset.prod_attach] at h
+    rw [finprod_def, dite_eq_left (Ideal.hasFiniteMulSupport I), ← Finset.prod_attach] at h
     exact h.symm
 
 namespace Low

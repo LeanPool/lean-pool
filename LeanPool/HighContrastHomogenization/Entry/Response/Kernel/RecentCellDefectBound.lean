@@ -285,7 +285,7 @@ so they are restated here with citations. -/
 /-- `HasQuadraticMu` on every ALIGNED adapted cell. -/
 theorem hasQuadraticMu_adaptedCellAtCenter [NeZero d] (q : Mat d) (hq : IsUnit q) (j : ℤ)
     (w : Fin d → ℤ) (a : CoeffSpace d) :
-    HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.1 : CoeffField d) := by
+    HasQuadraticMu (adaptedCellAtCenter q j w) (⇑a.val : CoeffField d) := by
   obtain ⟨lam, Lam, f, _, _, hEll, hae⟩ :=
     Annealed.exists_elliptic_representative_adapted q hq j (adaptedCellCenter q j w) a
   have hConv : IsOpenBoundedConvexDomain (adaptedCellAtCenter q j w) :=
@@ -378,13 +378,14 @@ theorem coarseBlockMatrix_respCoeffPlus_at [NeZero d] {q : Mat d} (hq : IsUnit q
       simp only [matTranspose, Matrix.transpose_neg]
     rw [hT, respg_isSkew F]
   have h1 : respCoeffPlus F a
-      = fun y => (adjointCoeffField (⇑a.1 : CoeffField d)) y - (-(respg F)) := by
+      = fun y => (adjointCoeffField (⇑a.val : CoeffField d)) y - (-(respg F)) := by
     funext y
     simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
   have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := adaptedCellAtCenter q j w)
-    (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+    (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
     (hasQuadraticMu_adjointCoeffField (hasQuadraticMu_adaptedCellAtCenter q hq j w a))
-  have h3 : coarseBlockMatrix (adaptedCellAtCenter q j w) (adjointCoeffField (⇑a.1 : CoeffField d))
+  have h3 : coarseBlockMatrix (adaptedCellAtCenter q j w)
+        (adjointCoeffField (⇑a.val : CoeffField d))
       = blockCongr (blockD d) (coarseBlock (adaptedCellAtCenter q j w) a) := by
     rw [coarseBlockMatrix_adjointCoeffField_of_exists
       (exists_coarseBlockMatrix_of_hasQuadraticMu
@@ -623,7 +624,7 @@ theorem coarseBlock_adaptedCellAtCenter_posSemidef_of_isUnit [NeZero d] (q : Mat
     (j : ℤ) (w : Fin d → ℤ) (a : CoeffSpace d) :
     (toFullBlockMat (coarseBlock (adaptedCellAtCenter q j w) a)).PosSemidef := by
   have hsymm : IsSymmetricBlockMat (coarseBlock (adaptedCellAtCenter q j w) a) :=
-    isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAtCenter q j w) (⇑a.1)
+    isSymmetricBlockMat_coarseBlockMatrix (adaptedCellAtCenter q j w) (⇑a.val)
   have hpos : Book.Ch02.BlockPosDef (coarseBlock (adaptedCellAtCenter q j w) a) :=
     Annealed.blockPosDef_coarseBlock_adapted q hq j (adaptedCellCenter q j w) a
   exact (posDef_toFullBlockMat hsymm hpos).posSemidef

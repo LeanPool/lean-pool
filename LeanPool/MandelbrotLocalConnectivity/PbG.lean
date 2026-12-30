@@ -362,7 +362,7 @@ lemma lift_QL (h : QL g U V) {k : ℂ → ℂ} (hk : DifferentiableOn ℂ k (bal
   obtain ⟨l, l1, l2⟩ :=
     Lin.exists_log isOpen_ball (convex_ball (0 : ℂ) 1) ⟨0, h00⟩ (hχ.comp hk hkV) hv
   have hsq : ∀ t, exp (l t / 2) ^ 2 = exp (l t) := fun t => by
-    rw [← exp_nat_mul]; congr 1
+    rw [← exp_natCast_mul]; congr 1
     push_cast; ring
   have hs1 : ∀ t ∈ ball (0 : ℂ) 1, exp (l t / 2) ∈ ball (0 : ℂ) 1 := fun t ht =>
     by

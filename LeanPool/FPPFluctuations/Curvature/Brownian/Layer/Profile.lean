@@ -80,7 +80,7 @@ theorem layeredProfile_lower_tail_of_useful_of_inputs
         c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
         scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20)
           t ∧
-        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -99,7 +99,7 @@ theorem layeredProfile_lower_tail_of_useful_of_inputs
   have hL : 1 ≤ k ^ 19 := one_le_pow₀ hk₁
   have hq := abs_respTilt_le_of_window μ hk₁ hx (hunits k ((le_max_right 1 k₀).trans hk) t
     ht).2.2.2.2
-  have hgap : |respTilt μ k t x| ≤ μ.1 (pt2 0 1) - 2 * ε := by
+  have hgap : |respTilt μ k t x| ≤ μ.val (pt2 0 1) - 2 * ε := by
     rwa [show 2 * ε = a by dsimp only [ε]; ring]
   simpa only [Nat.cast_pow] using
     (measure_mono (layeredProfile_lower_event_subset hL hm _ y hε.le)).trans
@@ -117,7 +117,7 @@ theorem layeredProfile_attain_moments_of_useful_of_inputs
         c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
         scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20)
         t ∧
-        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -146,7 +146,7 @@ theorem layeredProfile_attain_moments_of_useful_of_inputs
   have hL : 1 ≤ L := one_le_pow₀ hk₁
   have hq := abs_respTilt_le_of_window μ hk₁ hx (hunits k ((le_max_right 1 k₀).trans hk) t
   ht).2.2.2.2
-  have hgap : |q| ≤ μ.1 (pt2 0 1) - 2 * ε := by
+  have hgap : |q| ≤ μ.val (pt2 0 1) - 2 * ε := by
     rwa [show 2 * ε = a by dsimp only [ε]; ring]
   have hlower := htail L m hL hm q hgap
   refine ⟨?_, measurable_layeredProfile L m q, layeredProfile_map_translate hP hL q, ?_⟩
@@ -172,7 +172,7 @@ theorem layeredProfile_finite_groupValue_eq_of_useful_of_inputs
         c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
         scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20)
         t ∧
-        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c)
+        |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :

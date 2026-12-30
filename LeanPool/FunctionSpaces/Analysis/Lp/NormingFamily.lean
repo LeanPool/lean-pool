@@ -99,9 +99,10 @@ almost everywhere strongly measurable. -/
 theorem memLp_of_lintegral_lqNorm_rpow_ne_top {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {g : ℕ → α → ℂ} {j : ℕ} (hg : AEStronglyMeasurable (g j) μ)
     (hG : ∫⁻ x, (lqNorm 2 fun i => ‖g i x‖ₑ) ^ p.toReal ∂μ ≠ ∞) : MemLp (g j) p μ :=
-  memLp_iff.2 ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp hg).2 (lt_of_le_of_lt
-    (lintegral_mono fun x => ENNReal.rpow_le_rpow
-      (ENNReal.le_lqNorm two_ne_zero (fun i => ‖g i x‖ₑ) j) ENNReal.toReal_nonneg) hG.lt_top))
+  (memLp_iff_eLpNorm_of_ne_zero hp0).2
+    ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp hg).2 (lt_of_le_of_lt
+      (lintegral_mono fun x => ENNReal.rpow_le_rpow
+        (ENNReal.le_lqNorm two_ne_zero (fun i => ‖g i x‖ₑ) j) ENNReal.toReal_nonneg) hG.lt_top))
 
 /-- A family in `L_p`, `1 ≤ p < ∞`, that vanishes outside a finite set `s` has
 `∫ ‖(u_j)_j‖_{ℓ_2}^p dμ < ∞` (`MeasureTheory.eLpNorm_lqNorm_ne_top_of_finite`). -/
@@ -207,8 +208,9 @@ theorem memLp_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q] (hp1 : 1 < 
     (s : Finset ℕ) {u : ℕ → α → ℂ} (hu : ∀ j, MemLp (u j) p μ) (hus : ∀ j ∉ s, u j = 0)
     (j : ℕ) : MemLp (normingFamily p.toReal u j) q μ := by
   have hgm := aestronglyMeasurable_normingFamily (fun i => (hu i).aestronglyMeasurable) p.toReal
-  refine memLp_iff.2 (lt_of_le_of_lt (eLpNorm_mono_eNorm (hgm j)
-    (g := fun x => lqNorm 2 fun i => ‖normingFamily p.toReal u i x‖ₑ) fun x => ?_) ?_)
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.ne_zero q p)]
+  refine lt_of_le_of_lt (eLpNorm_mono_eNorm (hgm j)
+    (g := fun x => lqNorm 2 fun i => ‖normingFamily p.toReal u i x‖ₑ) fun x => ?_) ?_
   · rw [eNorm_eq_self]
     exact ENNReal.le_lqNorm two_ne_zero (fun i => ‖normingFamily p.toReal u i x‖ₑ) j
   · rw [eLpNorm_lqNorm_normingFamily hp1 hp (fun i => (hu i).aestronglyMeasurable)

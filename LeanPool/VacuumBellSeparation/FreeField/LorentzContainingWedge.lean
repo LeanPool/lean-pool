@@ -51,8 +51,8 @@ theorem sourceEmbedding_mem_lorentzWedge (z : SourceHilbert hm U) :
         (sourceEmbedding hm U).continuous)) ?_
   intro u
   rw [sourceEmbedding_coe]
-  obtain ⟨F, hF, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.1
-    (u.2.1.trans hU) (u.2.2.trans hU)
+  obtain ⟨F, hF, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.val
+    (u.property.1.trans hU) (u.property.2.trans hU)
   rw [← heq, oneParticleLorentz_symm_oneParticleL2]
   exact oneParticleL2_mem_sourceRealSpace_leftWedge hm ℓ (F.compCLE Λ)
     (tsupport_compLorentz_subset_wedge Λ ℓ F (hF.trans hregion))
@@ -89,15 +89,15 @@ include hΛ hfuture hR hU hregion in
 theorem complexSourceWave_lorentzContour_le_sourceWeight
     (u : SourceTestSpace hm U) {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     (∫ p, Real.exp (-2 * ℓ * dispersion m p * Real.sin (2 * Real.pi * c)) *
-      ‖complexSourceWave u.1 (complexifiedSpacetimeMap Λ
+      ‖complexSourceWave u.val (complexifiedSpacetimeMap Λ
         (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p))‖ ^ 2
       ∂oneParticleMeasure m) ≤
       ‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))‖ ^ 2 := by
-  obtain ⟨F, hF, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.1
-    (u.2.1.trans hU) (u.2.2.trans hU)
+  obtain ⟨F, hF, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.val
+    (u.property.1.trans hU) (u.property.2.trans hU)
   obtain ⟨χ, hχ, hnorm⟩ := timeZero_lorentzWedge_contour_norm hm ℓ Λ hΛ hfuture
-    F u.1 heq (hF.trans hregion) hc.le hc2
+    F u.val heq (hF.trans hregion) hc.le hc2
   obtain ⟨ψ, hψ, hbound⟩ := lorentzWedgeExponential_containing_ball hm ℓ Λ hΛ hfuture
     hR hU hregion hc hc2 (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))
   rw [complexSourceMap_ofReal_test] at hψ

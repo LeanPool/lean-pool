@@ -200,14 +200,14 @@ noncomputable instance instConditionallyCompleteLatticeSubtype
   have hT_ne : T.Nonempty := hne.image _
   obtain ⟨u, hu⟩ := hbdd
   have hT_bdd : BddAbove T :=
-    ⟨u.1, by rintro _ ⟨v, hv, rfl⟩; exact hu hv⟩
+    ⟨u.val, by rintro _ ⟨v, hv, rfl⟩; exact hu hv⟩
   have hT_lub : IsLUB T (sSup T) := isLUB_csSup hT_ne hT_bdd
   refine ⟨⟨sSup T, B.sSup_mem hT_sub hT_ne hT_lub⟩, ?_, ?_⟩
   · rintro a ha
-    change a.1 ≤ sSup T
+    change a.val ≤ sSup T
     exact hT_lub.1 ⟨a, ha, rfl⟩
   · rintro a hub
-    change sSup T ≤ a.1
+    change sSup T ≤ a.val
     exact hT_lub.2 (by rintro _ ⟨b, hb, rfl⟩; exact hub hb)
 
 end Band

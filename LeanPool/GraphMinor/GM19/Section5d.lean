@@ -53,7 +53,7 @@ theorem arcOf_eq_of_right {Θ : Set S₁} (f : Circle ≃ₜ Θ) {N : Set S₁} 
 
 /-- At a point of the boundary at most two arcs of `bd(Σ₁) \ N` end: one on each side. -/
 theorem eq_or_eq_of_mem_tilde (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {R₁ R₂ R₃ : Set S₁}
+    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {R₁ R₂ R₃ : Set S₁}
     (h₁ : R₁ ∈ arcComponentsIn (bd S₁ \ N)) (h₂ : R₂ ∈ arcComponentsIn (bd S₁ \ N))
     (h₃ : R₃ ∈ arcComponentsIn (bd S₁ \ N)) (hne : R₁ ≠ R₂) {p : S₁} (hp₁ : p ∈ tilde R₁)
       (hp₂ : p ∈ tilde R₂)
@@ -70,9 +70,9 @@ theorem eq_or_eq_of_mem_tilde (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finit
   obtain ⟨C₁, a₁, b₁, hab₁, rfl, hd₁, ha₁, hb₁, hc₁⟩ := key h₁ hp₁
   obtain ⟨C₂, a₂, b₂, hab₂, rfl, hd₂, ha₂, hb₂, hc₂⟩ := key h₂ hp₂
   obtain ⟨C₃, a₃, b₃, hab₃, rfl, hd₃, ha₃, hb₃, hc₃⟩ := key h₃ hp₃
-  have hm : ∀ {C : cuffs S₁} {t}, p = cuffPoint (cuffPar hS C) t → p ∈ C.1 := fun {C t} h ↦
+  have hm : ∀ {C : cuffs S₁} {t}, p = cuffPoint (cuffPar hS C) t → p ∈ C.val := fun {C t} h ↦
     h ▸ cuffPoint_mem _ t
-  have hC : ∀ {C C' : cuffs S₁}, p ∈ C.1 → p ∈ C'.1 → C = C' := fun {C C'} h h' ↦ by
+  have hC : ∀ {C C' : cuffs S₁}, p ∈ C.val → p ∈ C'.val → C = C' := fun {C C'} h h' ↦ by
     by_contra hne
     exact disjoint_left.mp (cuffs_disjoint' hne) h h'
   have h12 : C₁ = C₂ := hC (hc₁.elim hm hm) (hc₂.elim hm hm)
@@ -154,14 +154,14 @@ theorem nonempty_inter_of_end {L A B : Set S} {u v : S} (hL : IsLineWithEnds L u
     (hB : B ⊆ L \ {u}) (hAc : IsPreconnected A) (hBc : IsPreconnected B) (huA : u ∈ closure A)
     (huB : u ∈ closure B) (hAn : A.Nonempty) (hBn : B.Nonempty) : (A ∩ B).Nonempty := by
   obtain ⟨f, hf0, -⟩ := id hL
-  let g : unitInterval → S := fun t ↦ (f t).1
-  have hgc : Continuous g := continuous_subtype_val.comp f.continuous
+  let g : unitInterval → S := fun t ↦ (f t).val
+  have hgc : Continuous g := continuous_subtypeVal.comp f.continuous
   have hgi : Function.Injective g := fun a b he ↦ f.injective (Subtype.ext he)
   have hgr : range g = L := by
     ext z
     constructor
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
     · intro hz
       exact ⟨f.symm ⟨z, hz⟩, by simp [g]⟩
   have hclosed : IsClosedMap g := hgc.isClosedMap

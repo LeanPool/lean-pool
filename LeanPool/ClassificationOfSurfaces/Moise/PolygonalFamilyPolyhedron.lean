@@ -31,7 +31,7 @@ namespace TriangleMesh
 /-- The canonical barycentric embedding of a finite plane triangle mesh realization. -/
 noncomputable def coordinateEmbed (M : TriangleMesh) :
     GeometricRealization M.Vertex M.triangles → Plane :=
-  fun x ↦ M.toPlaneComplex.baryEval x.1
+  fun x ↦ M.toPlaneComplex.baryEval x.val
 
 theorem isEmbedding_coordinateEmbed (M : TriangleMesh) :
     _root_.Topology.IsEmbedding M.coordinateEmbed := by
@@ -41,7 +41,7 @@ theorem isEmbedding_coordinateEmbed (M : TriangleMesh) :
   let hhomeo := (Homeomorph.setCongr hfaces).trans
     (M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2)
   have hhomeo_apply (x : GeometricRealization M.Vertex M.triangles) :
-      (hhomeo x).1 = M.coordinateEmbed x := by
+      (hhomeo x).val = M.coordinateEmbed x := by
     rfl
   have h := _root_.Topology.IsEmbedding.subtypeVal.comp hhomeo.isEmbedding
   have heq : (Subtype.val ∘ hhomeo) = M.coordinateEmbed := by
@@ -58,12 +58,12 @@ theorem range_coordinateEmbed (M : TriangleMesh) :
   let hhomeo := (Homeomorph.setCongr hfaces).trans
     (M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2)
   have hhomeo_apply (x : GeometricRealization M.Vertex M.triangles) :
-      (hhomeo x).1 = M.coordinateEmbed x := by
+      (hhomeo x).val = M.coordinateEmbed x := by
     rfl
   apply Set.Subset.antisymm
   · rintro x ⟨y, rfl⟩
     rw [← hhomeo_apply y]
-    exact (hhomeo y).2
+    exact (hhomeo y).property
   · intro x hx
     obtain ⟨y, hy⟩ := hhomeo.surjective ⟨x, hx⟩
     refine ⟨y, ?_⟩

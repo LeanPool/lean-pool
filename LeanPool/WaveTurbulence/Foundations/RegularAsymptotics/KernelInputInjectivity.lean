@@ -17,23 +17,23 @@ open MeasureTheory Finset Set
 theorem genDecoration_input_injective {w d : ℕ} (LG : LayeredGarden w)
     (nroot : Fin w → (Fin d → ℤ)) (nfl : Fin d → ℤ)
     (hlone : ∀ j, (Finset.univ.filter fun ℓ : GLeaf LG.garden.tree =>
-      ℓ.1.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1) :
+      ℓ.val.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1) :
     Function.Injective (fun (κ : GenDecoration LG.garden d nroot nfl)
-      (ℓ : {ℓ : GLeaf LG.garden.tree // ℓ ∈ inputLeaves LG.garden}) => κ.1 ℓ.1.toNode) := by
+      (ℓ : {ℓ : GLeaf LG.garden.tree // ℓ ∈ inputLeaves LG.garden}) => κ.val ℓ.val.toNode) := by
   classical
   have hlone' : ∀ ℓ ℓ' : GLeaf LG.garden.tree, LG.garden.IsLone ℓ → LG.garden.IsLone ℓ' →
-      ℓ.1.1 = ℓ'.1.1 → ℓ = ℓ' := fun ℓ ℓ' h h' hj =>
-    Finset.card_le_one.1 (hlone ℓ.1.1) ℓ (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl, h⟩) ℓ'
+      ℓ.val.1 = ℓ'.val.1 → ℓ = ℓ' := fun ℓ ℓ' h h' hj =>
+    Finset.card_le_one.1 (hlone ℓ.val.1) ℓ (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl, h⟩) ℓ'
       (Finset.mem_filter.2 ⟨Finset.mem_univ _, hj.symm, h'⟩)
   let ι := {ℓ : GLeaf LG.garden.tree // ℓ ∈ inputLeaves LG.garden}
-  let Φ : GenDecoration LG.garden d nroot nfl → (ι → (Fin d → ℤ)) := fun κ ℓ => κ.1 ℓ.1.toNode
+  let Φ : GenDecoration LG.garden d nroot nfl → (ι → (Fin d → ℤ)) := fun κ ℓ => κ.val ℓ.val.toNode
   -- the decoration is determined by its input-leaf values
   intro κ κ' hκ
-  let δ : GNode LG.garden.tree → (Fin d → ℤ) := fun a => κ.1 a - κ'.1 a
+  let δ : GNode LG.garden.tree → (Fin d → ℤ) := fun a => κ.val a - κ'.val a
   have hδb : ∀ b : GBranch LG.garden.tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) +
     δ (b.child 2) := by
     intro b
-    simp only [δ, κ.2.1.1 b, κ'.2.1.1 b]
+    simp only [δ, κ.property.1.1 b, κ'.property.1.1 b]
     abel
   have hin : ∀ ℓ ∈ inputLeaves LG.garden, δ ℓ.toNode = 0 := fun ℓ hℓ => by
     have := congrFun hκ ⟨ℓ, hℓ⟩
@@ -56,15 +56,16 @@ theorem genDecoration_input_injective {w d : ℕ} (LG : LayeredGarden w)
           exact hne this.symm
         have hps : LG.garden.sign (LG.garden.pair ℓ).toNode = 1 := by
           have := LG.garden.pair_sign ℓ hne
-          change nodeSign LG.garden.sig (LG.garden.pair ℓ).1 = -nodeSign LG.garden.sig ℓ.1 at this
-          change nodeSign LG.garden.sig (LG.garden.pair ℓ).1 = 1
+          change nodeSign LG.garden.sig (LG.garden.pair ℓ).val =
+              -nodeSign LG.garden.sig ℓ.val at this
+          change nodeSign LG.garden.sig (LG.garden.pair ℓ).val = 1
           rw [this]
           change -LG.garden.sign ℓ.toNode = 1
           rw [hs']
           rfl
         have h0 := hin (LG.garden.pair ℓ) (by simp [inputLeaves, hps, hpm])
         simp only [δ] at h0 ⊢
-        rw [κ.2.1.2 ℓ, κ'.2.1.2 ℓ]
+        rw [κ.property.1.2 ℓ, κ'.property.1.2 ℓ]
         exact h0
     · -- a marked leaf that is not lone is a flower
       have hfl : LG.garden.IsFlower ℓ := by
@@ -73,9 +74,9 @@ theorem genDecoration_input_injective {w d : ℕ} (LG : LayeredGarden w)
         · cases tag
           · exact absurd hmk hnl
           · exact hmk
-      simp [δ, κ.2.2.2 ℓ hfl, κ'.2.2.2 ℓ hfl]
+      simp [δ, κ.property.2.2 ℓ hfl, κ'.property.2.2 ℓ hfl]
   have hroot : ∀ j, δ (GNode.root LG.garden.tree j) = 0 := fun j => by
-    simp [δ, κ.2.2.1 j, κ'.2.2.1 j]
+    simp [δ, κ.property.2.1 j, κ'.property.2.1 j]
   apply Subtype.ext
   funext a
   exact sub_eq_zero.1

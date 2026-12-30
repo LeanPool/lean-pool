@@ -38,7 +38,7 @@ theorem tensor_twoSided {A B : Type} [Fintype A] [Fintype B]
     by_cases hxy : x = y <;> simp [Matrix.one_apply, hxy]
 
 theorem unitary_twoSided {A : Type} [Fintype A]
-    (U : Matrix.unitaryGroup A ℂ) : TwoSided (U : Sq A) := U.2
+    (U : Matrix.unitaryGroup A ℂ) : TwoSided (U : Sq A) := U.property
 
 /-- Constant-fiber specialization of the accepted sector placement. -/
 abbrev place {Q D A : Type} [Fintype D] [Fintype A]

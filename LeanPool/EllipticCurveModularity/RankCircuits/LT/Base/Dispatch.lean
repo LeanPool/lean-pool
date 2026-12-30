@@ -275,7 +275,7 @@ lemma compact_place_box (s : ∀ v : Place K, Set v.F) (hs : ∀ v, IsCompact (s
   have hh : Continuous f := by
     refine continuous_iff_continuousAt.mpr fun x => tendsto_place.mpr ?_
     simp only [hf]
-    exact ⟨fun v => (continuous_subtype_val.comp (continuous_apply v)).tendsto x,
+    exact ⟨fun v => (continuous_subtypeVal.comp (continuous_apply v)).tendsto x,
       (tendsto_snd.eventually he).mono fun iv h => h _ (iv.1 iv.2).property⟩
   have e : {x : Ade K | ∀ v : Place K, v.read x ∈ s v} = Set.range f := by
     ext x

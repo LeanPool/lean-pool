@@ -171,13 +171,13 @@ theorem map_cdfToUnitInterval_apply_Iic (μ : Measure ℝ) [IsProbabilityMeasure
       change cdf μ x ≤ (u : ℝ)
       simpa [hu] using cdf_le_one μ x
     simp [hpre, hu]
-  · have hu1 : (u : ℝ) < 1 := lt_of_le_of_ne u.2.2 hu
+  · have hu1 : (u : ℝ) < 1 := lt_of_le_of_ne u.property.2 hu
     have hpre :
         cdfToUnitInterval μ ⁻¹' Iic u = (cdf μ) ⁻¹' Iic (u : ℝ) := by
       ext x
       rfl
     rw [hpre]
-    exact measure_cdf_preimage_Iic μ (u : ℝ) u.2.1 hu1
+    exact measure_cdf_preimage_Iic μ (u : ℝ) u.property.1 hu1
 
 end CDF
 

@@ -121,7 +121,7 @@ theorem finiteDimensional_adjoin_of_transcendental {x : F} (hx : Transcendental 
     have hle : K⟮x⟯ ≤ E.restrictScalars K :=
       IntermediateField.adjoin_simple_le_iff.mpr
         ((IntermediateField.mem_restrictScalars K).mpr hxE)
-    exact (IntermediateField.mem_restrictScalars K).mp (hle r.2)
+    exact (IntermediateField.mem_restrictScalars K).mp (hle r.property)
   have hmem : ∀ y : F, y ∈ E := by
     intro y
     have hy : y ∈ Submodule.span K⟮x⟯ (↑s : Set F) := by
@@ -182,7 +182,7 @@ theorem exists_separating [PerfectField K] {x : F} (hx : Transcendental K x)
         rw [← Subfield.relfinrank_top_right, Subfield.relfinrank_eq_one_iff]
         exact hle
       exact hp.out.one_lt.ne (h1.symm.trans hdeg)
-    obtain ⟨t, -, ht⟩ := IsConcreteLE.not_le_iff_exists.mp hnle
+    obtain ⟨t, -, ht⟩ := not_le_iff_exists_mem_notMem.mp hnle
     have httr : Transcendental K t := transcendental_of_not_mem_fieldRange_frobenius p ht
     have htfd : FiniteDimensional K⟮t⟯ F :=
       finiteDimensional_adjoin_of_transcendental hx hfd httr

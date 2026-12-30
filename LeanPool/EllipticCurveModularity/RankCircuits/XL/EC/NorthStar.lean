@@ -52,7 +52,7 @@ lemma dark_prime {D : ℤ} (hD : D < 0) (b : ℕ) :
     linear_combination -h
   refine ⟨p, ?_, fun s => ?_⟩
   · by_contra! le
-    have h := (ZMod.natCast_eq_zero_iff ..).mpr (Nat.dvd_factorial p.2.pos le)
+    have h := (ZMod.natCast_eq_zero_iff ..).mpr (Nat.dvd_factorial p.property.pos le)
     simp [h] at eq
   · have : IsSquare (-1 : ZMod p) := eq ▸ s.mul ⟨_,sq _⟩
     rw [FiniteField.isSquare_neg_one_iff, ZMod.card] at this

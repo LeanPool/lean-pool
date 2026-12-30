@@ -82,8 +82,9 @@ def kerBaseChangeFwd (hψ : ∀ i, ψS i = algebraMap R S (ψ i)) :
     LinearMap.baseChange S (LinearMap.ker (dotForm ψ)).subtype) fun t => by
     induction t using TensorProduct.inductionOn with
     | tmul s k =>
-      have hk : ∑ i, ψ i * (k : ι → R) i = 0 := LinearMap.mem_ker.mp k.2
-      simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      have hk : ∑ i, ψ i * (k : ι → R) i = 0 := LinearMap.mem_ker.mp k.property
+      simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+          Function.comp_apply,
         LinearMap.baseChange_tmul, Submodule.subtype_apply, piScalarRight_apply,
         piScalarRightHom_tmul, dotForm_apply, Algebra.mul_smul_comm]
       calc ∑ i, (k : ι → R) i • (ψS i * s) = algebraMap R S (∑ i, ψ i * (k : ι → R) i) * s := by
@@ -113,9 +114,9 @@ def kerBaseChange (hv : dotForm ψ v = 1) (hψ : ∀ i, ψS i = algebraMap R S (
     (by
       ext y : 2
       have := LinearMap.congr_fun (kerBaseChange_key hv hψ) (y : ι → S)
-      simp only [LinearMap.comp_apply, LinearMap.baseChange_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearMap.baseChange_comp, LinearEquiv.coe_toLinearMap,
         LinearMap.sub_apply, LinearMap.id_apply, LinearMap.toSpanSingleton_apply,
-        LinearMap.mem_ker.mp y.2, zero_smul, sub_zero] at this
+        LinearMap.mem_ker.mp y.property, zero_smul, sub_zero] at this
       simpa [kerBaseChangeFwd] using this)
     (by
       ext k
@@ -123,7 +124,8 @@ def kerBaseChange (hv : dotForm ψ v = 1) (hψ : ∀ i, ψS i = algebraMap R S (
         LinearMap.comp_apply, LinearMap.id_apply]
       have hfwd : (LinearMap.ker (dotForm ψS)).subtype (kerBaseChangeFwd hψ (1 ⊗ₜ k)) =
           piScalarRight R S S ι (1 ⊗ₜ (k : ι → R)) := rfl
-      rw [hfwd, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]
+      rw [hfwd, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
+          LinearMap.baseChange_tmul]
       congr 1
       exact LinearMap.congr_fun (projKer_comp_subtype (dotForm ψ) hv) k)
 
@@ -147,7 +149,7 @@ def kerSingleEquiv (j : ι) (c : Rˣ) :
   map_smul' c x := rfl
   left_inv x := by
     have hx' : (x : ι → R) j = 0 := by
-      have := LinearMap.mem_ker.mp x.2
+      have := LinearMap.mem_ker.mp x.property
       rw [dotForm_apply] at this
       simpa [Pi.single_apply] using this
     ext i
@@ -156,7 +158,7 @@ def kerSingleEquiv (j : ι) (c : Rˣ) :
     · simp [h]
   right_inv g := by
     ext i
-    simp [i.2]
+    simp [i.property]
 
 omit [DecidableEq ι] in
 /-- If `ψ(v) = 1` and some coordinate of `v` is a unit, then the kernel of `ψ` is free. -/

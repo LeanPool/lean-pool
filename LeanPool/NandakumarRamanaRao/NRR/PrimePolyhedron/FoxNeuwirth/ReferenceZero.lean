@@ -65,7 +65,7 @@ theorem uniformWeights_relabel
 /-- Mean of any point of the standard simplex. -/
 theorem coordinateMean_weights
     (p : Nat) (w : FoxNeuwirthWeights p) :
-    coordinateMean p w.1 = 1 / (p : Real) := by
+    coordinateMean p w.val = 1 / (p : Real) := by
   simp [coordinateMean, w.sum_eq_one]
 
 /-- Distinguished reference zero in the identity top cell. -/
@@ -84,14 +84,14 @@ theorem reference_eq_zero_iff_weights_eq_uniform
     funext i
     have hi := congrArg
       (fun v : ZeroSum p => v i) hz
-    change z.2 i - coordinateMean p z.2.1 = 0 at hi
+    change z.2 i - coordinateMean p z.2.val = 0 at hi
     rw [coordinateMean_weights p z.2] at hi
     have hi' : z.2 i = 1 / (p : Real) := sub_eq_zero.mp hi
     simpa only [uniformWeights_apply] using hi'
   · intro hz
     apply ZeroSum.ext
     intro i
-    change z.2 i - coordinateMean p z.2.1 = 0
+    change z.2 i - coordinateMean p z.2.val = 0
     rw [coordinateMean_weights p z.2]
     have hi := congrArg (fun w : FoxNeuwirthWeights p => w i) hz
     simpa only [uniformWeights_apply, sub_eq_zero] using hi
@@ -118,18 +118,18 @@ theorem reference_zero_in_full_permutation_orbit
     (hz : FoxNeuwirthTopCellModelPoint.reference hp z = 0) :
     ∃ sigma : Equiv.Perm (Fin p),
       z = relabelPoint sigma (referenceZeroRepresentative hp) := by
-  let sigma : Equiv.Perm (Fin p) := z.1.1.rank.symm
+  let sigma : Equiv.Perm (Fin p) := z.1.val.rank.symm
   refine ⟨sigma, ?_⟩
   apply Prod.ext
   · apply Subtype.ext
     apply BarredPermutation.ext
-    · change z.1.1.rank = z.1.1.rank.trans (1 : Equiv.Perm (Fin p))
+    · change z.1.val.rank = z.1.val.rank.trans (1 : Equiv.Perm (Fin p))
       apply Equiv.ext
       intro i
       rfl
-    · change z.1.1.bars = ∅
-      have htop := z.1.2
-      change z.1.1.bars = ∅ at htop
+    · change z.1.val.bars = ∅
+      have htop := z.1.property
+      change z.1.val.bars = ∅ at htop
       exact htop
   · have hw := (reference_eq_zero_iff_weights_eq_uniform hp z).1 hz
     simpa [relabelPoint, referenceZeroRepresentative,

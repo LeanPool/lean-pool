@@ -40,7 +40,7 @@ private lemma finrank_iff {R S L M : Type} [Field R] [Field S] [Field L] [Field 
   have eq : Module.finrank R M = Module.finrank S M :=
     Algebra.finrank_eq_of_equiv_equiv e (RingEquiv.refl _) rfl
   rw [← eq]
-  let g : L →ₐ[R] M := ⟨f, h⟩
+  let g : L →ₐ[R] M := { f with commutes' := h }
   constructor
   · intro he
     have := FiniteDimensional.of_finrank_pos hL

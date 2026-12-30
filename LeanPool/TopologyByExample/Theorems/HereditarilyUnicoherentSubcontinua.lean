@@ -33,9 +33,9 @@ theorem HereditarilyUnicoherentSpace.subtype {X : Type*} [TopologicalSpace X]
   intro A B hAc hA hBc hB
   apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
   rw [Set.image_inter Subtype.val_injective]
-  exact hX _ _ (hAc.image continuous_subtype_val)
-    (hA.image _ continuous_subtype_val.continuousOn) (hBc.image continuous_subtype_val)
-    (hB.image _ continuous_subtype_val.continuousOn)
+  exact hX _ _ (hAc.image continuous_subtypeVal)
+    (hA.image _ continuous_subtypeVal.continuousOn) (hBc.image continuous_subtypeVal)
+    (hB.image _ continuous_subtypeVal.continuousOn)
 
 /-- Compact connected subspaces of locally connected compact Hausdorff HUC spaces
 are locally connected. -/
@@ -49,7 +49,7 @@ theorem HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype {X : Type*}
   obtain ⟨W, ⟨hWo, hW⟩, hxW, hWV⟩ :=
     (TopologicalSpace.IsTopologicalBasis.isOpen_isPreconnected (α := X)).exists_closure_subset hV
   refine ⟨Subtype.val ⁻¹' closure W, ?_, ?_, (preimage_mono hWV).trans hVU⟩
-  · exact Filter.mem_of_superset ((hWo.preimage continuous_subtype_val).mem_nhds hxW)
+  · exact Filter.mem_of_superset ((hWo.preimage continuous_subtypeVal).mem_nhds hxW)
       (preimage_mono subset_closure)
   · apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rw [image_preimage_eq_inter_range, Subtype.range_val]

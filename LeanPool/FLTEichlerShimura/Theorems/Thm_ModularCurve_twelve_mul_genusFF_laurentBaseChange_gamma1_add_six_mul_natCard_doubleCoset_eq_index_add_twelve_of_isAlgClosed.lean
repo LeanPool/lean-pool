@@ -127,7 +127,7 @@ noncomputable def φ :
       (CongruenceSubgroup.Gamma1 M))) →+* ↥(ModularCurve.laurentBaseChange K F₀) :=
   ((ModularCurve.coeffMap ((ι K).toRingHom)).comp (ModularCurve.laurentBaseChange Kb
     F₀).toSubfield.subtype).codRestrict
-    (ModularCurve.laurentBaseChange K F₀).toSubfield (fun x => coeffMap_mem K M x.1 x.2)
+    (ModularCurve.laurentBaseChange K F₀).toSubfield (fun x => coeffMap_mem K M x.val x.property)
 
 end GenusK
 
@@ -216,7 +216,7 @@ theorem solution (hM : 5 ≤ M) :
     apply le_antisymm
     · rw [IntermediateField.adjoin_le_iff]
       rintro _ ⟨z, -, rfl⟩
-      exact z.2
+      exact z.property
     · change IntermediateField.adjoin K (⇑(ModularCurve.coeffEmb K) ''
         (((ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)) : IntermediateField ℚ
         (LaurentSeries ℚ)) : Set (LaurentSeries ℚ))) ≤ _

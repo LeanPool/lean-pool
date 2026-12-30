@@ -52,7 +52,7 @@ lemma prolong (f : F →+* K) (V : ValuationSubring F) :
   · rw [hz]; exact zero_mem _
   rcases V.mem_or_inv_mem x with h | hi
   · exact h
-  have hu := h'.1 ⟨_,hi⟩ (isUnit_iff_exists_inv.mpr ⟨⟨_,hx⟩,Subtype.ext (by
+  have hu := h'.map_nonunit ⟨_,hi⟩ (isUnit_iff_exists_inv.mpr ⟨⟨_,hx⟩,Subtype.ext (by
     change f (x⁻¹) * f x = 1
     rw [← map_mul,inv_mul_cancel₀ hz,map_one])⟩)
   exact inv_inv x ▸ (show x⁻¹⁻¹ ∈ V from inv_mem_of_unit V hu)

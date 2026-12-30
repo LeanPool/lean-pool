@@ -73,14 +73,14 @@ noncomputable def permOrbitCount [Fintype Y] [DecidableEq Y]
 /-- Fixed points and support partition the domain. -/
 theorem card_fixedPoints_add_card_support [Fintype Y] [DecidableEq Y]
     (g : Perm Y) :
-    Fintype.card (Function.fixedPoints g) + g.support.card =
+    Fintype.card (Function.fixedPoints g) + g.supportFinset.card =
       Fintype.card Y := by
   have h1 : Fintype.card (Function.fixedPoints g) =
       (Finset.univ.filter (fun x => g x = x)).card :=
     Fintype.card_subtype _
-  have h2 : g.support = Finset.univ.filter (fun x => ¬ g x = x) := by
+  have h2 : g.supportFinset = Finset.univ.filter (fun x => ¬ g x = x) := by
     ext x
-    simp [Equiv.Perm.mem_support]
+    simp [Equiv.Perm.mem_supportFinset_iff]
   rw [h1, h2, ← Finset.card_univ]
   exact Finset.card_filter_add_card_filter_not (fun x => g x = x)
 
@@ -185,12 +185,12 @@ private theorem sameCycle_swap_mul_pow_target [DecidableEq Y]
 of `x` or of `y`. -/
 private theorem swap_mul_cycle_cover [Fintype Y] [DecidableEq Y]
     {c : Perm Y} (hc : c.IsCycle)
-    {x y z : Y} (hx : x ∈ c.support) (hz : z ∈ c.support) :
+    {x y z : Y} (hx : x ∈ c.supportFinset) (hz : z ∈ c.supportFinset) :
     (Equiv.swap x y * c).SameCycle x z ∨
       (Equiv.swap x y * c).SameCycle y z := by
   have hsc : c.SameCycle x z :=
-    hc.sameCycle (Equiv.Perm.mem_support.mp hx)
-      (Equiv.Perm.mem_support.mp hz)
+    hc.sameCycle (Equiv.Perm.mem_supportFinset_iff.mp hx)
+      (Equiv.Perm.mem_supportFinset_iff.mp hz)
   obtain ⟨i, _, _, hiz⟩ := Equiv.Perm.SameCycle.exists_pow_eq _ hsc
   rw [← hiz]
   exact sameCycle_swap_mul_pow_target c x y i
@@ -199,7 +199,7 @@ private theorem swap_mul_cycle_cover [Fintype Y] [DecidableEq Y]
 the swapped points. -/
 private theorem swap_mul_cycle_fixed [Fintype Y] [DecidableEq Y]
     {c : Perm Y} (hc : c.IsCycle)
-    {x y z : Y} (hx : x ∈ c.support) (hz : z ∈ c.support)
+    {x y z : Y} (hx : x ∈ c.supportFinset) (hz : z ∈ c.supportFinset)
     (hfix : (Equiv.swap x y * c) z = z) : z = x ∨ z = y := by
   rcases swap_mul_cycle_cover (y := y) hc hx hz with h | h
   · exact Or.inl (h.eq_of_right hfix).symm
@@ -208,17 +208,17 @@ private theorem swap_mul_cycle_fixed [Fintype Y] [DecidableEq Y]
 /-- The swapped cycle has support inside the old support. -/
 private theorem swap_mul_support_subset [Fintype Y] [DecidableEq Y]
     {c : Perm Y} {x y : Y}
-    (hx : x ∈ c.support) (hy : y ∈ c.support) :
-    (Equiv.swap x y * c).support ⊆ c.support := by
+    (hx : x ∈ c.supportFinset) (hy : y ∈ c.supportFinset) :
+    (Equiv.swap x y * c).supportFinset ⊆ c.supportFinset := by
   intro z hz
   by_contra hzc
-  have hcz : c z = z := Equiv.Perm.notMem_support.mp hzc
+  have hcz : c z = z := Equiv.Perm.notMem_supportFinset_iff.mp hzc
   have hzx : z ≠ x := fun h => hzc (h ▸ hx)
   have hzy : z ≠ y := fun h => hzc (h ▸ hy)
   have : (Equiv.swap x y * c) z = z := by
     rw [Equiv.Perm.mul_apply, hcz,
       Equiv.swap_apply_of_ne_of_ne hzx hzy]
-  exact Equiv.Perm.mem_support.mp hz this
+  exact Equiv.Perm.mem_supportFinset_iff.mp hz this
 
 /-- **No crossover**: swapping two points of one cycle separates
 them. -/
@@ -341,28 +341,28 @@ theorem permOrbitCount_eq_card_of_reps [Fintype Y] [DecidableEq Y]
       (fun w _ => g.cycleOf w) ?_ ?_ ?_
     · intro w hw
       rw [Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff,
-        Equiv.Perm.mem_support]
+        Equiv.Perm.mem_supportFinset_iff]
       exact (Finset.mem_filter.mp hw).2
     · intro w hw w' hw' hEq
       obtain ⟨hwS, hwm⟩ := Finset.mem_filter.mp hw
       obtain ⟨hwS', hwm'⟩ := Finset.mem_filter.mp hw'
       refine hsep w hwS w' hwS' ?_
-      exact (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support
-        (Equiv.Perm.mem_support.mpr hwm)
-        (Equiv.Perm.mem_support.mpr hwm')).mpr hEq
+      exact (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset
+        (Equiv.Perm.mem_supportFinset_iff.mpr hwm)
+        (Equiv.Perm.mem_supportFinset_iff.mpr hwm')).mpr hEq
     · intro f' hf'
       have hcyc : f'.IsCycle :=
         (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hf').1
-      obtain ⟨z, hz⟩ := hcyc.nonempty_support
-      have hzg : z ∈ g.support := by
-        rw [Equiv.Perm.mem_support]
+      obtain ⟨z, hz⟩ := hcyc.nonempty_supportFinset
+      have hzg : z ∈ g.supportFinset := by
+        rw [Equiv.Perm.mem_supportFinset_iff]
         have h1 := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp
           hf').2 z hz
         rw [← h1]
-        exact Equiv.Perm.mem_support.mp hz
+        exact Equiv.Perm.mem_supportFinset_iff.mp hz
       obtain ⟨w, hwS, hwz⟩ := hcover z
       have hwm : ¬ g w = w :=
-        Equiv.Perm.mem_support.mp ((hwz.mem_support_iff).mpr hzg)
+        Equiv.Perm.mem_supportFinset_iff.mp ((hwz.mem_supportFinset_iff).mpr hzg)
       refine ⟨w, Finset.mem_filter.mpr ⟨hwS, hwm⟩, ?_⟩
       rw [hwz.cycleOf_eq]
       exact (Equiv.Perm.cycle_is_cycleOf hz hf').symm
@@ -394,10 +394,10 @@ theorem permOrbitCount_eq_card_of_reps [Fintype Y] [DecidableEq Y]
 cycle yields exactly two orbits on its support. -/
 private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
     {c : Perm Y} (hc : c.IsCycle)
-    {x y : Y} (hxy : x ≠ y) (hx : x ∈ c.support)
-    (hy : y ∈ c.support) :
-    (Equiv.swap x y * c).cycleType.card + c.support.card =
-      2 + (Equiv.swap x y * c).support.card := by
+    {x y : Y} (hxy : x ≠ y) (hx : x ∈ c.supportFinset)
+    (hy : y ∈ c.supportFinset) :
+    (Equiv.swap x y * c).cycleType.card + c.supportFinset.card =
+      2 + (Equiv.swap x y * c).supportFinset.card := by
   have hsub := swap_mul_support_subset (c := c) hx hy
   have hfac : ∀ f' ∈ (Equiv.swap x y * c).cycleFactorsFinset,
       f' = (Equiv.swap x y * c).cycleOf x ∨
@@ -405,14 +405,14 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
     intro f' hf'
     have hcyc : f'.IsCycle :=
       (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hf').1
-    obtain ⟨z, hz⟩ := hcyc.nonempty_support
-    have hzs : z ∈ (Equiv.swap x y * c).support := by
-      rw [Equiv.Perm.mem_support]
+    obtain ⟨z, hz⟩ := hcyc.nonempty_supportFinset
+    have hzs : z ∈ (Equiv.swap x y * c).supportFinset := by
+      rw [Equiv.Perm.mem_supportFinset_iff]
       have h1 := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp
         hf').2 z hz
       rw [← h1]
-      exact Equiv.Perm.mem_support.mp hz
-    have hzc : z ∈ c.support := hsub hzs
+      exact Equiv.Perm.mem_supportFinset_iff.mp hz
+    have hzc : z ∈ c.supportFinset := hsub hzs
     have hfz : f' = (Equiv.swap x y * c).cycleOf z :=
       Equiv.Perm.cycle_is_cycleOf hz hf'
     rcases swap_mul_cycle_cover (y := y) hc hx hzc with h | h
@@ -432,21 +432,21 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
     by_cases hτy : (Equiv.swap x y * c) y = y
   · -- both fixed: the swapped cycle is trivial, the cycle is the
     -- transposition
-    have hsupp : (Equiv.swap x y * c).support = ∅ := by
+    have hsupp : (Equiv.swap x y * c).supportFinset = ∅ := by
       rw [Finset.eq_empty_iff_forall_notMem]
       intro z hz
-      have hzc : z ∈ c.support := hsub hz
+      have hzc : z ∈ c.supportFinset := hsub hz
       have hzm : (Equiv.swap x y * c) z ≠ z :=
-        Equiv.Perm.mem_support.mp hz
+        Equiv.Perm.mem_supportFinset_iff.mp hz
       rcases swap_mul_cycle_cover (y := y) hc hx hzc with h | h
       · exact hzm ((h.eq_of_left hτx) ▸ hτx)
       · exact hzm ((h.eq_of_left hτy) ▸ hτy)
     have h1 : Equiv.swap x y * c = 1 :=
-      Equiv.Perm.support_eq_empty_iff.mp hsupp
+      Equiv.Perm.supportFinset_eq_empty_iff.mp hsupp
     have hct0 : (Equiv.swap x y * c).cycleType.card = 0 := by
       rw [h1, Equiv.Perm.cycleType_one]
       rfl
-    have hsc : c.support = {x, y} := by
+    have hsc : c.supportFinset = {x, y} := by
       apply Finset.Subset.antisymm
       · intro z hzc
         have hzfix : (Equiv.swap x y * c) z = z := by
@@ -466,17 +466,17 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
     rw [hct0, hsc, hsupp]
     simp [hc2]
   · -- x fixed, y moved: one orbit, support loses x
-    have hxnot : x ∉ (Equiv.swap x y * c).support :=
-      Equiv.Perm.notMem_support.mpr hτx
-    have hsupp : (Equiv.swap x y * c).support =
-        c.support.erase x := by
+    have hxnot : x ∉ (Equiv.swap x y * c).supportFinset :=
+      Equiv.Perm.notMem_supportFinset_iff.mpr hτx
+    have hsupp : (Equiv.swap x y * c).supportFinset =
+        c.supportFinset.erase x := by
       apply Finset.Subset.antisymm
       · intro z hz
         exact Finset.mem_erase.mpr
           ⟨fun h => hxnot (h ▸ hz), hsub hz⟩
       · intro z hz
         obtain ⟨hzx, hzc⟩ := Finset.mem_erase.mp hz
-        rw [Equiv.Perm.mem_support]
+        rw [Equiv.Perm.mem_supportFinset_iff]
         intro hzfix
         rcases swap_mul_cycle_fixed (y := y) hc hx hzc hzfix with
           h | h
@@ -496,25 +496,25 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
       · intro f' hf'
         rw [Finset.mem_singleton.mp hf',
           Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff,
-          Equiv.Perm.mem_support]
+          Equiv.Perm.mem_supportFinset_iff]
         exact hτy
-    have hpos : 1 ≤ c.support.card :=
+    have hpos : 1 ≤ c.supportFinset.card :=
       Finset.card_pos.mpr ⟨x, hx⟩
     rw [hct, hfacs, hsupp, Finset.card_singleton,
       Finset.card_erase_of_mem hx]
     omega
   · -- x moved, y fixed: one orbit, support loses y
-    have hynot : y ∉ (Equiv.swap x y * c).support :=
-      Equiv.Perm.notMem_support.mpr hτy
-    have hsupp : (Equiv.swap x y * c).support =
-        c.support.erase y := by
+    have hynot : y ∉ (Equiv.swap x y * c).supportFinset :=
+      Equiv.Perm.notMem_supportFinset_iff.mpr hτy
+    have hsupp : (Equiv.swap x y * c).supportFinset =
+        c.supportFinset.erase y := by
       apply Finset.Subset.antisymm
       · intro z hz
         exact Finset.mem_erase.mpr
           ⟨fun h => hynot (h ▸ hz), hsub hz⟩
       · intro z hz
         obtain ⟨hzy, hzc⟩ := Finset.mem_erase.mp hz
-        rw [Equiv.Perm.mem_support]
+        rw [Equiv.Perm.mem_supportFinset_iff]
         intro hzfix
         rcases swap_mul_cycle_fixed (y := y) hc hx hzc hzfix with
           h | h
@@ -534,18 +534,18 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
       · intro f' hf'
         rw [Finset.mem_singleton.mp hf',
           Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff,
-          Equiv.Perm.mem_support]
+          Equiv.Perm.mem_supportFinset_iff]
         exact hτx
-    have hpos : 1 ≤ c.support.card :=
+    have hpos : 1 ≤ c.supportFinset.card :=
       Finset.card_pos.mpr ⟨y, hy⟩
     rw [hct, hfacs, hsupp, Finset.card_singleton,
       Finset.card_erase_of_mem hy]
     omega
   · -- both moved: two orbits, support unchanged
-    have hsupp : (Equiv.swap x y * c).support = c.support := by
+    have hsupp : (Equiv.swap x y * c).supportFinset = c.supportFinset := by
       apply Finset.Subset.antisymm hsub
       intro z hzc
-      rw [Equiv.Perm.mem_support]
+      rw [Equiv.Perm.mem_supportFinset_iff]
       intro hzfix
       rcases swap_mul_cycle_fixed (y := y) hc hx hzc hzfix with
         h | h
@@ -553,19 +553,19 @@ private theorem swap_mul_cycle_count [Fintype Y] [DecidableEq Y]
         exact hτx hzfix
       · rw [h] at hzfix
         exact hτy hzfix
-    have hxs : x ∈ (Equiv.swap x y * c).support :=
-      Equiv.Perm.mem_support.mpr hτx
-    have hys : y ∈ (Equiv.swap x y * c).support :=
-      Equiv.Perm.mem_support.mpr hτy
+    have hxs : x ∈ (Equiv.swap x y * c).supportFinset :=
+      Equiv.Perm.mem_supportFinset_iff.mpr hτx
+    have hys : y ∈ (Equiv.swap x y * c).supportFinset :=
+      Equiv.Perm.mem_supportFinset_iff.mpr hτy
     have hne : (Equiv.swap x y * c).cycleOf x ≠
         (Equiv.swap x y * c).cycleOf y := by
       intro hEq
       have hscxy : (Equiv.swap x y * c).SameCycle x y :=
-        (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support hxs
+        (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset hxs
           hys).mpr hEq
       exact not_sameCycle_swap_mul hxy
-        (hc.sameCycle (Equiv.Perm.mem_support.mp hx)
-          (Equiv.Perm.mem_support.mp hy)) hscxy
+        (hc.sameCycle (Equiv.Perm.mem_supportFinset_iff.mp hx)
+          (Equiv.Perm.mem_supportFinset_iff.mp hy)) hscxy
     have hfacs : (Equiv.swap x y * c).cycleFactorsFinset =
         {(Equiv.swap x y * c).cycleOf x,
           (Equiv.swap x y * c).cycleOf y} := by
@@ -632,13 +632,13 @@ theorem permOrbitCount_swap_mul_sameCycle [Fintype Y] [DecidableEq Y]
     by_cases hz : g.SameCycle x z
     · exact Or.inr (hd_fix z hz)
     · exact Or.inl (hc_fix z hz)
-  have hxc : x ∈ c.support := by
-    rw [Equiv.Perm.mem_support_cycleOf_iff]
+  have hxc : x ∈ c.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_cycleOf_iff]
     exact ⟨Equiv.Perm.SameCycle.refl g x,
-      Equiv.Perm.mem_support.mpr hgx⟩
-  have hyc : y ∈ c.support := by
-    rw [Equiv.Perm.mem_support_cycleOf_iff]
-    exact ⟨hsc, Equiv.Perm.mem_support.mpr hgx⟩
+      Equiv.Perm.mem_supportFinset_iff.mpr hgx⟩
+  have hyc : y ∈ c.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_cycleOf_iff]
+    exact ⟨hsc, Equiv.Perm.mem_supportFinset_iff.mpr hgx⟩
   have hdisj2 : Equiv.Perm.Disjoint (Equiv.swap x y * c) d := by
     intro z
     by_cases hz : g.SameCycle x z
@@ -666,13 +666,13 @@ theorem permOrbitCount_swap_mul_sameCycle [Fintype Y] [DecidableEq Y]
   have hct2 : g.cycleType = c.cycleType + d.cycleType := by
     rw [hcd]
     exact hdisj.cycleType_mul
-  have hs1 : (Equiv.swap x y * g).support.card =
-      (Equiv.swap x y * c).support.card + d.support.card := by
-    rw [hmul, hdisj2.support_mul]
-    exact Finset.card_union_of_disjoint hdisj2.disjoint_support
-  have hs2 : g.support.card = c.support.card + d.support.card := by
-    rw [hcd, hdisj.support_mul]
-    exact Finset.card_union_of_disjoint hdisj.disjoint_support
+  have hs1 : (Equiv.swap x y * g).supportFinset.card =
+      (Equiv.swap x y * c).supportFinset.card + d.supportFinset.card := by
+    rw [hmul, hdisj2.supportFinset_mul]
+    exact Finset.card_union_of_disjoint hdisj2.disjoint_supportFinset
+  have hs2 : g.supportFinset.card = c.supportFinset.card + d.supportFinset.card := by
+    rw [hcd, hdisj.supportFinset_mul]
+    exact Finset.card_union_of_disjoint hdisj.disjoint_supportFinset
   have hcc : c.cycleType.card = 1 := by
     rw [hcyc.cycleType]
     rfl

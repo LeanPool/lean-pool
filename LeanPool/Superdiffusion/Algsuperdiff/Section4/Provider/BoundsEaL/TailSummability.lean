@@ -134,17 +134,17 @@ theorem isBigOWith_gammaSigma_shellW1InfGradNorm_translate (M : ABKModel d) {k i
     (hki : k ≤ i) (z : Vec d) :
     IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
       (fun omega : Cutoff.CutoffSample d =>
-        Support.shellW1InfGradNorm k (ShellField.translate z (omega.1 i)))
+        Support.shellW1InfGradNorm k (ShellField.translate z (omega.val i)))
       ((3 : ℝ) ^ (-k) * Real.rpow 3 ((M.gamma - 1) * (i : ℝ))) := by
   have hbase : IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma 2)
-      (fun omega : Cutoff.CutoffSample d => Support.shellW1InfGradNorm k (omega.1 i))
+      (fun omega : Cutoff.CutoffSample d => Support.shellW1InfGradNorm k (omega.val i))
       ((3 : ℝ) ^ (-k) * Real.rpow 3 ((M.gamma - 1) * (i : ℝ))) :=
     isBigOWith_cutoffSampleLaw_of_forall_eq_comp_val (fun _ => rfl)
       (isBigOWith_gammaSigma_shellW1InfGradNorm_shellSeq M hki)
   have hmeas : Measurable fun omega : Cutoff.CutoffSample d =>
-      Support.shellW1InfGradNorm k (omega.1 i) :=
+      Support.shellW1InfGradNorm k (omega.val i) :=
     (Support.measurable_shellW1InfGradNorm k).comp
-      ((measurable_pi_apply i).comp measurable_subtype_coe)
+      ((measurable_pi_apply i).comp measurable_subtypeVal)
   exact isBigOWith_comp_translateCutoffSample M z hmeas hbase
 
 /-! ## 3. The geometric amplitude family -/
@@ -198,14 +198,14 @@ theorem ae_summable_tailLayerTerm (M : ABKModel d) (m k : ℤ) (v : Fin d → �
     (mu := (Cutoff.cutoffSampleLaw M).toMeasure) (sigma := 2)
     (X := fun (n : ℕ) (om : Cutoff.CutoffSample d) =>
       Support.shellW1InfGradNorm k
-        (ShellField.translate (Support.triadicLatticePoint k v) (om.1 (i0 + (n : ℤ)))))
+        (ShellField.translate (Support.triadicLatticePoint k v) (om.val (i0 + (n : ℤ)))))
     (a := fun n : ℕ =>
       ((3 : ℝ) ^ (-k) * Real.rpow 3 ((M.gamma - 1) * (i0 : ℝ))) *
         Real.rpow 3 (M.gamma - 1) ^ n)
     (by norm_num) (fun _ _ => Support.shellW1InfGradNorm_nonneg _ _)
     (fun n => (((Support.measurable_shellW1InfGradNorm k).comp
       (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-      ((measurable_pi_apply (i0 + (n : ℤ))).comp measurable_subtype_coe)).aemeasurable)
+      ((measurable_pi_apply (i0 + (n : ℤ))).comp measurable_subtypeVal)).aemeasurable)
     (fun n => mul_pos hApos (pow_pos hrpos n))
     ((summable_geometric_of_lt_one hr0 (rpow_gamma_sub_one_lt_one M)).mul_left _)
     (fun n => by

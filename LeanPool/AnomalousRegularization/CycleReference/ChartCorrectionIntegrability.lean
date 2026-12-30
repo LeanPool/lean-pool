@@ -264,7 +264,7 @@ theorem streamFlow_L2_trace_on {φ : ℝ → Vec 2 → ℝ}
     (tendsto_nhdsWithin_iff_subtype t.property _ _).1 (ht t t.property)
   have hcomp := continuous_L2_trace_comp (fun t : S => θ t) hm hc
     (fun t : S => streamFlowContinuousMap hφ s t)
-    ((streamFlowContinuousMap_continuous hφ s).comp continuous_subtype_val)
+    ((streamFlowContinuousMap_continuous hφ s).comp continuous_subtypeVal)
     (fun t => streamFlow_measurePreserving hφ t s)
   intro t htin
   exact (tendsto_nhdsWithin_iff_subtype htin _ _).2 (hcomp ⟨t, htin⟩)
@@ -417,7 +417,7 @@ theorem inverseStreamFlow_L2_trace_on {φ : ℝ → Vec 2 → ℝ}
     (tendsto_nhdsWithin_iff_subtype t.property _ _).1 (ht t t.property)
   have hcomp := continuous_L2_trace_comp (fun t : S => θ t) hm hc
     (fun t : S => inverseStreamFlowContinuousMap hφ s t)
-    ((inverseStreamFlowContinuousMap_continuous hφ s).comp continuous_subtype_val)
+    ((inverseStreamFlowContinuousMap_continuous hφ s).comp continuous_subtypeVal)
     (fun t => streamFlow_measurePreserving hφ s t)
   intro t htin
   exact (tendsto_nhdsWithin_iff_subtype htin _ _).2 (hcomp ⟨t, htin⟩)
@@ -915,7 +915,7 @@ theorem inverseStreamFlow_cell_L2_trace_on {φ : ℝ → Vec 2 → ℝ}
     rw [ContinuousAt, tendsto_iff_edist_tendsto_0]
     simpa only [F, Lp.edist_toLp_toLp, Pi.sub_def] using hc t
   have hcomp := hF.compMeasurePreservingLp
-    ((inverseTorusChartContinuousMap_continuous hφ s).comp continuous_subtype_val)
+    ((inverseTorusChartContinuousMap_continuous hφ s).comp continuous_subtypeVal)
     (fun t : S => torusChart_measurePreserving hφ t s)
     (by norm_num : (2 : ENNReal) ≠ ⊤)
   intro t htS
@@ -1086,7 +1086,7 @@ theorem streamFlow_cell_L2_trace_on {φ : ℝ → Vec 2 → ℝ}
     rw [ContinuousAt, tendsto_iff_edist_tendsto_0]
     simpa only [F, Lp.edist_toLp_toLp, Pi.sub_def] using hc t
   have hcomp := hF.compMeasurePreservingLp
-    ((torusChartContinuousMap_continuous hφ s).comp continuous_subtype_val)
+    ((torusChartContinuousMap_continuous hφ s).comp continuous_subtypeVal)
     (fun t : S => torusChart_measurePreserving hφ s t)
     (by norm_num : (2 : ENNReal) ≠ ⊤)
   intro t htS

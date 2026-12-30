@@ -31,8 +31,8 @@ theorem subMeasure_local (μ : Measure X) [IsLocallyFiniteMeasure μ] (o : IsOpe
   constructor
   intro x
   obtain ⟨V,i,j⟩ := μ.finiteAt_nhds x.val
-  refine ⟨Subtype.val ⁻¹' V,continuous_subtype_val.continuousAt i,?_⟩
-  rw [subMeasure,comap_subtype_coe_apply o.measurableSet]
+  refine ⟨Subtype.val ⁻¹' V,continuous_subtypeVal.continuousAt i,?_⟩
+  rw [subMeasure,comap_subtypeVal_apply o.measurableSet]
   exact (measure_mono (image_preimage_subset _ _)).trans_lt j
 
 include h in

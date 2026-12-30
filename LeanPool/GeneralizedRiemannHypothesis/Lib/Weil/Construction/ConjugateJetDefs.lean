@@ -28,7 +28,7 @@ variable {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I
 
 /-- The finite image of γ in E^n: the finite adelic vector α⁻¹γ, with α the idele of the Weil
 data. -/
-noncomputable def finiteImage := (‹WeilData E›.α⁻¹.1 • Algebra.linearMap E (𝔸f E)).compLeft I
+noncomputable def finiteImage := (‹WeilData E›.α⁻¹.val • Algebra.linearMap E (𝔸f E)).compLeft I
 
 /-- The w_i lie in the lattice E ∩ αÔ and, taken m_i times, form a tight frame of length M: ∑
 m_i σ(w_i)·conj(τ(w_i)) = Mδ_{στ} for σ, τ in the CM type. -/

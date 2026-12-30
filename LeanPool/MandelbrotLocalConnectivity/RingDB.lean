@@ -306,7 +306,7 @@ lemma Uan_volume (t : ℝ) :
       ENNReal.ofReal (Real.exp s) ^ 2 * NNReal.pi = ENNReal.ofReal (π * Real.exp (2 * s)) :=
     fun s =>
     by
-    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul, mul_comm π,
+    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul, mul_comm π,
       ENNReal.ofReal_mul (Real.exp_pos _).le];
     congr 1
     rw [← ENNReal.ofReal_coe_nnreal]; rfl

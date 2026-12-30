@@ -711,7 +711,7 @@ theorem Gluing.smoothExtension_zero_fiber {T : ℝ} {f : ℝ × X → V}
       iteratedDerivWithin_congr (show EqOn (fun s : ℝ => f (s, x)) (fun _ => 0) (Iic T)
         from hz) (mem_Iic.mpr le_rfl)]
     simp only [iteratedDerivWithin_eq_iteratedFDerivWithin,
-      iteratedFDerivWithin_fun_zero, Pi.zero_apply, _root_.zero_apply]
+      iteratedFDerivWithin_fun_zero, _root_.zero_apply]
 
 /-- Upper closed, given by `Gluing.smoothExtension 1 (clamped f) (clamped_contDiffOn hf)`. -/
 noncomputable def upperClosed (f : ℝ × X → V) (hf : ContDiffOn ℝ ∞ f closedStrip) :

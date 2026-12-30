@@ -157,7 +157,7 @@ private theorem gammaSplitLeftConstant_le_source_mul
           (ENNReal.ofReal C) ^ r * ENNReal.ofReal (Dbar * a) ^ r := by
         calc
           _ ≤ ENNReal.ofReal (C * (Dbar * a)) ^ r :=
-            pow_le_pow_left' (ENNReal.ofReal_le_ofReal hmul) r
+            pow_le_pow_left (ENNReal.ofReal_le_ofReal hmul) r
           _ = _ := by rw [ENNReal.ofReal_mul hC, mul_pow]
     convert hraw using 1 <;> dsimp [a] <;> simp only [mul_assoc]
   calc
@@ -226,7 +226,7 @@ private theorem gammaSplitRightConstant_le_source_mul
           (ENNReal.ofReal C) ^ r * ENNReal.ofReal (Dbar * a) ^ r := by
         calc
           _ ≤ ENNReal.ofReal (C * (Dbar * a)) ^ r :=
-            pow_le_pow_left' (ENNReal.ofReal_le_ofReal hmul) r
+            pow_le_pow_left (ENNReal.ofReal_le_ofReal hmul) r
           _ = _ := by rw [ENNReal.ofReal_mul hC, mul_pow]
     convert hraw using 1 <;> dsimp [a] <;> simp only [mul_assoc]
   calc
@@ -268,9 +268,8 @@ theorem gammaSplitUnitConstant_le_profile_mul_source
   let Dbar : ℝ := max 1 Cbar
   have hcell : gammaSplitCellConstant 𝒯 i j κ C r =
       (ENNReal.ofReal C) ^ r * gammaSplitCellConstant 𝒯 i j κ 1 r := by
-    dsimp [gammaSplitCellConstant]
-    rw [ENNReal.ofReal_one]
-    ring
+    simp only [gammaSplitCellConstant, ENNReal.ofReal_one, one_pow, mul_one]
+    ac_rfl
   have hleft := gammaSplitLeftConstant_le_source_mul 𝒯 D i j κ C Cbar Dbar r hC
     (le_max_right _ _)
   have hright := gammaSplitRightConstant_le_source_mul 𝒯 D i j κ C Cbar Dbar r hC
@@ -391,7 +390,7 @@ theorem gammaSplitUnitConstant_le_profile_mul_source
     calc
       _ ≤ (ENNReal.ofReal C * ENNReal.ofReal Dbar *
           gammaSplitBadConstant 𝒯 D i j 1 r) ^ r := by
-        exact pow_le_pow_left' hbad r
+        exact pow_le_pow_left hbad r
       _ = _ := by rw [mul_pow, mul_pow]
   dsimp [gammaSplitUnitConstant, gammaSplitUnitProfile]
   have hinner :

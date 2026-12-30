@@ -26,10 +26,10 @@ theorem treeAuxCode_trees (X : RegChain) (ζ : ℤˣ) :
 /-- In the actual decoder, a leaf is lone exactly at the recorded terminal path. -/
 theorem decodesTree_lone_iff {X : RegChain} {G : Garden 1} (hX : X.DecodesTree G) (ℓ : GLeaf
     G.tree) :
-    G.IsLone ℓ ↔ ℓ.1.2 = X.lonePath := by
+    G.IsLone ℓ ↔ ℓ.val.2 = X.lonePath := by
   change G.mark ℓ = some MarkTag.lower ↔ _
   rw [hX.2.1 ℓ]
-  by_cases he : ℓ.1.2 = X.lonePath <;> simp [he]
+  by_cases he : ℓ.val.2 = X.lonePath <;> simp [he]
 
 /-- The tree-code decoder supplies the source's literal tree-to-couple matching relation. -/
 theorem decodesTree_matches_aux {X : RegChain} {G : Garden 1} (hX : X.DecodesTree G) :
@@ -51,7 +51,7 @@ theorem decodesTree_matches_aux {X : RegChain} {G : Garden 1} (hX : X.DecodesTre
         rw [hp]
         exact (mem_symmPairs_iff _ _).mpr (Or.inl (treeAuxCode_positive_terminal_pair X))
       · rw [ite_eq_right hl]
-        have hn : ℓ.1.2 ≠ X.lonePath := fun he => hl ((decodesTree_lone_iff hX ℓ).mpr he)
+        have hn : ℓ.val.2 ≠ X.lonePath := fun he => hl ((decodesTree_lone_iff hX ℓ).mpr he)
         have hp := hX.2.2 ℓ hn
         rw [hζ] at hp
         exact symmPairs_subset_of_pairs_subset (treeAuxCode_positive_pair_inclusion X) _
@@ -74,7 +74,7 @@ theorem decodesTree_matches_aux {X : RegChain} {G : Garden 1} (hX : X.DecodesTre
         rw [hp]
         exact (mem_symmPairs_iff _ _).mpr (Or.inr (treeAuxCode_negative_terminal_pair X))
       · rw [ite_eq_right hl]
-        have hn : ℓ.1.2 ≠ X.lonePath := fun he => hl ((decodesTree_lone_iff hX ℓ).mpr he)
+        have hn : ℓ.val.2 ≠ X.lonePath := fun he => hl ((decodesTree_lone_iff hX ℓ).mpr he)
         have hp := hX.2.2 ℓ hn
         rw [hm] at hp
         exact symmPairs_subset_of_pairs_subset (treeAuxCode_negative_pair_inclusion X) _

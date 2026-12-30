@@ -54,8 +54,8 @@ theorem isUnit_of_degreeOf {U : MvPolynomial (Fin 2) ℂ} (h0 : U ≠ 0) (hx : U
       have h2 := (monomial_le_degreeOf 1 hs').trans hy.le
       refine h ?_
       ext i; fin_cases i
-      · simpa using (Nat.le_zero.mp h1).symm
-      · simpa using (Nat.le_zero.mp h2).symm
+      · simpa using Nat.le_zero.mp h1
+      · simpa using Nat.le_zero.mp h2
   rw [hU] at h0 ⊢
   exact (isUnit_iff_ne_zero.mpr fun h => h0 (by rw [h, C_0])).map C
 

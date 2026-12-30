@@ -15,7 +15,7 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 public theorem problem_invariant_subspace_problem_l1 :
-    ∃ (T : ↥(lp (fun (_x : ℕ) ↦ ℂ) 1) →L[ℂ] ↥(lp (fun (_x : ℕ) ↦ ℂ) 1)),
+    ∃ (T : lp (fun (_x : ℕ) ↦ ℂ) 1 →L[ℂ] lp (fun (_x : ℕ) ↦ ℂ) 1),
       IsEmpty (InvariantSubspaceProblem.ClosedInvariantSubspace T) :=
   _root_.ReadL1.invariant_subspace_problem_l1
 

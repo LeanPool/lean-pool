@@ -392,49 +392,37 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
     (hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d m)))
     (u : H10Function (openCubeSet (originCube d m)))
     (hweak : CubeDirichletWeakPoissonProblem (originCube d m) u F) :
-    ∃ H : HasWeakHessianOn
-        (openCubeSet (originCube d m)) u.toH1Function,
+    ∃ H : HasWeakHessianOn (openCubeSet (originCube d m)) u.toH1Function,
       H.hessianCoordL2NormSum ≤
           CubeDirichletWeakPoissonProblem.cubeDirichletH2RegularityConstantExact
               (originCube d m) *
             cubeLpNorm (originCube d m) (2 : ℝ≥0∞) F ∧
-        ∀ (i : Fin d) (level : ℝ),
-          reflectedHessianRowGoodLambdaCutoff depth eps H F < level →
-          sqWeightedMeasure
-              (hilbertifyVecField (fun x j ↦ H.hess i j x)) volume
-              ({x | M * level <
+        ∀ (i : Fin d) (level : ℝ), reflectedHessianRowGoodLambdaCutoff depth eps H F < level →
+          sqWeightedMeasure (hilbertifyVecField (fun x j ↦ H.hess i j x)) volume ({x | M * level <
                 ‖hilbertifyVecField (fun y j ↦ H.hess i j y) x‖} ∩
                 openCubeSet (originCube d m)) ≤
             ((3 : ℝ≥0∞) ^ d) * oneStoppingBallCoefficient depth G *
               (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
                 ENNReal.ofReal (eps ^ (2 : ℕ))) *
-              (sqWeightedMeasure
-                  (hilbertifyVecField (fun x j ↦ H.hess i j x)) volume
-                  ({x | level / 2 <
-                    ‖hilbertifyVecField (fun y j ↦ H.hess i j y) x‖} ∩
+              (sqWeightedMeasure (hilbertifyVecField (fun x j ↦ H.hess i j x)) volume
+                  ({x | level / 2 < ‖hilbertifyVecField (fun y j ↦ H.hess i j y) x‖} ∩
                     openCubeSet (originCube d m)) +
-                ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) *
-                  sqWeightedMeasure F volume
-                    ({x | eps * level / 2 < ‖F x‖} ∩
-                      openCubeSet (originCube d m))) := by
-  obtain ⟨H, hH⟩ :=
-    (CubeDirichletWeakPoissonProblem.cubeDirichletH2RegularityExact
+                ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure F volume
+                    ({x | eps * level / 2 < ‖F x‖} ∩ openCubeSet (originCube d m))) := by
+  obtain ⟨H, hH⟩ := (CubeDirichletWeakPoissonProblem.cubeDirichletH2RegularityExact
       (originCube d m)).2 u F hF hweak
   refine ⟨H, hH, ?_⟩
   obtain ⟨uP, _huPfun, huPgrad, hweakP, uU, _huUfun, huUgrad, HU, _hHU⟩ :=
     hweak.exists_cubeDirichletOddReflectionParent_innerHalf_hasWeakHessianOn hF
   intro i level hlevel
   let Q : Set (Vec d) := openCubeSet (originCube d m)
-  let U : Set (Vec d) :=
-    scaledOpenCubeSet (originCube d (m + 1)) (1 / 2 : ℝ)
-  let FR : Vec d → ℝ :=
-    cubeDirichletOddReflectionScalar (originCube d m) F
+  let U : Set (Vec d) := scaledOpenCubeSet (originCube d (m + 1)) (1 / 2 : ℝ)
+  let FR : Vec d → ℝ := cubeDirichletOddReflectionScalar (originCube d m) F
   let datum : Vec d → Vec d := fun x j ↦ if j = i then FR x else 0
   let rowU : H1Function U := HU.gradCoordH1Function i
   let R : Vec d → Vec d := fun x j ↦ H.hess i j x
   let row : Vec d → HilbertVec d := hilbertifyVecField R
-  have hUopen : IsOpen U :=
-    (isOpenBoundedConvexDomain_scaledOpenCubeSet_of_pos
+  have hUopen : IsOpen U := (isOpenBoundedConvexDomain_scaledOpenCubeSet_of_pos
       (originCube d (m + 1)) (by norm_num : 0 < (1 / 2 : ℝ))).isOpen
   have hUparent : U ⊆ openCubeSet (originCube d (m + 1)) := by
     intro x hx
@@ -445,13 +433,9 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
     exact le_of_lt (hx j)
   have hQU : Q ⊆ U := origin_cube_subset_inner_half_parent d m
   have hFopen : MemScalarL2 Q F := by
-    simpa only [Q] using
-      memL2On_openCubeSet_of_memLp_normalizedCubeMeasure
-        (originCube d m) hF
-  have hFRparent : MemScalarL2
-      (openCubeSet (originCube d (m + 1))) FR := by
-    simpa only [FR] using
-      memScalarL2_openCubeSet_succ_originCube_cubeDirichletOddReflectionScalar
+    simpa only [Q] using memL2On_openCubeSet_of_memLp_normalizedCubeMeasure (originCube d m) hF
+  have hFRparent : MemScalarL2 (openCubeSet (originCube d (m + 1))) FR := by
+    simpa only [FR] using memScalarL2_openCubeSet_succ_originCube_cubeDirichletOddReflectionScalar
         (m := m) hFopen
   have hFRU : MemScalarL2 U FR := memL2On_mono hUparent hFRparent
   have hweakU : WeakPoissonEquationOn U uU FR := by
@@ -459,28 +443,21 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
     intro φ hφ hφs hφsub
     have ht := hres.test φ hφ hφs hφsub
     simpa only [H1Function.restrict, huUgrad] using ht
-  have hweakRow : ∀ φ : Vec d → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ U →
-      (1 : ℝ) * ∫ y in U,
-          vecDot (rowU.grad y) (euclideanGradient φ y) ∂volume =
+  have hweakRow : ∀ φ : Vec d → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ U →
+      (1 : ℝ) * ∫ y in U, vecDot (rowU.grad y) (euclideanGradient φ y) ∂volume =
         -∫ y in U, vecDot (datum y) (euclideanGradient φ y) ∂volume := by
     simpa only [rowU, datum, FR, one_mul] using
       hweakU.gradCoordH1Function_weakDivergence hUopen hFRU HU i
   have hdatum : MemVectorL2 U datum := by
     simpa only [datum] using memVectorL2_singleCoordinate hFRU i
-  have hidentified :=
-    H.cubeDirichletOddReflectionParent_innerHalf_hessianRow_ae_eq
+  have hidentified := H.cubeDirichletOddReflectionParent_innerHalf_hessianRow_ae_eq
       huPgrad huUgrad HU i
-  have hUrow : hilbertifyVecField rowU.grad =ᵐ[volume.restrict U]
-      fun x ↦ HilbertVec.ofVec
-        (cubeDirichletOddReflectionHessianRowVectorField
-          (originCube d m) i R x) := by
+  have hUrow : hilbertifyVecField rowU.grad =ᵐ[volume.restrict U] fun x ↦ HilbertVec.ofVec
+        (cubeDirichletOddReflectionHessianRowVectorField (originCube d m) i R x) := by
     simpa only [rowU, R, U, hilbertifyVecField,
       HasWeakHessianOn.gradCoordH1Function_grad] using! hidentified
   have hQsource : openParentGradientExtension U rowU =ᵐ[volume.restrict Q] row := by
-    have hrestricted := hUrow.filter_mono
-      (ae_mono (Measure.restrict_mono hQU le_rfl))
+    have hrestricted := hUrow.filter_mono (ae_mono (Measure.restrict_mono hQU le_rfl))
     filter_upwards [hrestricted, ae_restrict_mem
       (measurableSet_openCubeSet (originCube d m))] with x hx hxQ
     change U.indicator (hilbertifyVecField rowU.grad) x = row x
@@ -507,9 +484,7 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
         (3 : ℝ) ^ d * ∫ x in Q, F x * F x ∂volume := by
     simpa only [U, datum, FR, Q] using
       integral_sqNorm_openParentDatumExtension_single_le i F hFopen
-  have hcutoff :
-      Real.sqrt (((2 * (cubeRadius (originCube d m) /
-        (10 * (3 : ℝ) ^ depth))) ^ d)⁻¹ *
+  have hcutoff : Real.sqrt (((2 * (cubeRadius (originCube d m) / (10 * (3 : ℝ) ^ depth))) ^ d)⁻¹ *
         ((∫ y, ‖openParentGradientExtension U rowU y‖ ^ (2 : ℕ) ∂volume) +
           (eps⁻¹) ^ (2 : ℕ) * ∫ y,
             ‖((1 : ℝ)⁻¹ • hilbertifyVecField
@@ -559,9 +534,7 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
   have hself := (htransfer (level / 2)).2
   have hleft := (htransfer (M * level)).1
   have hFmeas : AEStronglyMeasurable F (volume.restrict Q) := hFopen.aestronglyMeasurable
-  have hdatumTail :
-      sqWeightedMeasure
-          ((1 : ℝ)⁻¹ • hilbertifyVecField
+  have hdatumTail : sqWeightedMeasure ((1 : ℝ)⁻¹ • hilbertifyVecField
             (openParentDatumExtension U datum)) volume
           ({x | eps * level / 2 <
             ‖((1 : ℝ)⁻¹ • hilbertifyVecField
@@ -576,15 +549,11 @@ theorem exists_hasWeakHessianOn_sqWeightedMeasure_oneLevel_tail_originCube
       sqWeightedMeasure (openParentGradientExtension U rowU) volume
         ({x | M * level < ‖openParentGradientExtension U rowU x‖} ∩ Q) :=
       hleft.symm
-    _ ≤
-      oneStoppingBallCoefficient depth G *
-        (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
+    _ ≤ oneStoppingBallCoefficient depth G * (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
           ENNReal.ofReal (eps ^ (2 : ℕ))) *
         (sqWeightedMeasure (openParentGradientExtension U rowU) volume
             ({x | level / 2 < ‖openParentGradientExtension U rowU x‖} ∩ U) +
-          ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) *
-            sqWeightedMeasure
-              ((1 : ℝ)⁻¹ • hilbertifyVecField
+          ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure ((1 : ℝ)⁻¹ • hilbertifyVecField
                 (openParentDatumExtension U datum)) volume
               ({x | eps * level / 2 <
                 ‖((1 : ℝ)⁻¹ • hilbertifyVecField

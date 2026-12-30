@@ -29,7 +29,7 @@ variable (i : MeasurableSet U)
 
 theorem sub_preserving (μ : Measure X) (i : MeasurableSet U) :
     MeasurePreserving (Subtype.val : U → X) (subMeasure μ U) (μ.restrict U) :=
-  ⟨measurable_subtype_coe, map_comap_subtype_coe i μ⟩
+  ⟨measurable_subtypeVal, map_comap_subtypeVal i μ⟩
 
 theorem restrict_le_one (μ : Measure X) (U : Set X) :
     μ.restrict U ≤ (1 : ENNReal) • μ := by simpa using Measure.restrict_le_self (μ := μ) (s := U)

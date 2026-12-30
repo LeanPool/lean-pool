@@ -105,7 +105,7 @@ slope at most `L`, conditional on `μ|_{S¹} ∈ C^{1,α}` and strict convexity:
 theorem measure_stripTime_gt_passageTime_add_le_of_isC1HolderOnCircle (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (hW : AssumptionW 1 F) (P : Measure (Config 1))
     [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
     (hC1 : IsC1HolderOnCircle μ α) (L : ℝ) (hL : 0 < L) :
     ∃ C : ℝ, 0 < C ∧ ∀ p : ℝ, ∃ Cp : ℝ, 0 < Cp ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
       |(z : ℝ) - i| ≤ L * n →

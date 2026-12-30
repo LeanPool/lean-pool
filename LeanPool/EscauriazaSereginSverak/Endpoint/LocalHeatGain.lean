@@ -564,7 +564,7 @@ theorem localHeatGain (m : ℕ) (hm : m = 1 ∨ m = 2) {r R σ β : ℝ}
     have hFc : ContinuousOn F (Icc a b) := by
       rw [continuousOn_iff_continuous_domRestrict]
       refine (hZD α hαm).1.congr fun t' => ?_
-      simp only [F, Set.domRestrict_apply, t'.2, ↓reduceDIte]
+      simp only [F, Set.domRestrict_apply, t'.property, ↓reduceDIte]
     exact localHeatGain_lpCurve_restrict_continuous (vec3Ball x₀ r) F
       (fun t' => Z t' α) hFc
       (fun t' ht' => by

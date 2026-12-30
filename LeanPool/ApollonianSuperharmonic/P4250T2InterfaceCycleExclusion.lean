@@ -149,8 +149,8 @@ private theorem attachment :
     · refine ⟨z, Or.inr ⟨hez, lift_cells z (z - 1) hz ?_⟩⟩
       intro hk
       exact heK ⟨z, Or.inr ⟨hez, hk⟩⟩
-  · exact False.elim ((Finset.nonempty_iff_ne_empty.mp hKne) hempty.1)
-  · exact False.elim ((Finset.nonempty_iff_ne_empty.mp hUne) hempty.1)
+  · exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hKne) hempty.1)
+  · exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hUne) hempty.1)
 
 private theorem hpInDifference :
     (by

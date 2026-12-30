@@ -150,7 +150,7 @@ def ofContDiffOnCompactSupport (s : Set P) [CompactSpace s]
     SmoothTimeField s E V :=
   ofCompactSupportJets (fun z : s × E => u (z.1, z.2))
     (hu.continuousOn.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       (fun z => ⟨z.1.property, mem_univ _⟩))
     (fun t => by
       change ContDiff ℝ ∞ (fun x : E => u ((t : P), x))
@@ -158,7 +158,7 @@ def ofContDiffOnCompactSupport (s : Set P) [CompactSpace s]
       exact hu.comp ((contDiffOn_const (c := (t : P))).prodMk contDiffOn_id)
         (fun _ _ => ⟨t.property, mem_univ _⟩))
     (fun n => (EulerCompactSmoothTimeField.contDiffOn_spatial_jet hu n).continuousOn.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       (fun z => ⟨z.1.property, mem_univ _⟩))
     K hK (fun t => hsupp t t.property)
 

@@ -33,7 +33,7 @@ theorem native_constituentPhysical_coefficientSeminorm_finite
     (hε : 0 < D.eps (G.level - 1)) (a b mres : ℝ) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn (G.innerDomain (Set.Icc a b) mres) (D.eps (G.level - 1)) N)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ν e ρ : ℝ) (hρ : 0 < ρ) (hρε : ρ ≤ D.eps (G.level - 1))
     (n d : ℕ) (hn : n ≤ N v) :
     coefficientSeminorm ρ n a b
@@ -68,7 +68,7 @@ theorem native_physCoeff_coefficientSeminorm_finite
     (hε : 0 < D.eps (G.level - 1)) (a b mres : ℝ) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn (G.innerDomain (Set.Icc a b) mres) (D.eps (G.level - 1)) N)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ρ : ℝ) (hρ : 0 < ρ) (hρε : ρ ≤ D.eps (G.level - 1))
     (n d : ℕ) (hn : n ≤ N v) :
     coefficientSeminorm ρ n a b (G.physCoeff v u γ d) ≠ ⊤ :=
@@ -263,8 +263,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weighted_material_primitive_pairing {S : Finset Comp} {K : ℕ} (hK : 1 ≤ K)
-    (U : ∀ v : CompIn S, TorusHk K (hr v.1.root)) (π w : CompIn S → ℝ)
-    (hπw : ∀ v, 0 < π v / w v ^ 2) (v : CompIn S) (e : hr v.1.root)
+    (U : ∀ v : CompIn S, TorusHk K (hr v.val.root)) (π w : CompIn S → ℝ)
+    (hπw : ∀ v, 0 < π v / w v ^ 2) (v : CompIn S) (e : hr v.val.root)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (s t : ℝ)
     (η ψ : Vec 2 → ℝ) (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hpη : IsZ2Periodic η) (hpψ : IsZ2Periodic ψ)
@@ -306,14 +306,14 @@ theorem common_preparation_material_primitive_pairing {D : OCData} {Dm j₀ : �
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀)
     {cr Q CQ C : ℝ} {p Nout Naux : ℕ} {s tf tp : ℝ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C p Nout Naux s tf tp Preg)
     (hN : 1 ≤ Nout) (w : CompIn G.comps → ℝ)
     (hw : (w = fun _ => 1) ∨ w = G.marker law)
     (hπw : ∀ v, 0 < G.mass law v / w v ^ 2)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root))
-    (v : CompIn G.comps) (e : hr v.1.root)
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root))
+    (v : CompIn G.comps) (e : hr v.val.root)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (η ψ : Vec 2 → ℝ) (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hpη : IsZ2Periodic η) (hpψ : IsZ2Periodic ψ)
@@ -494,8 +494,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weighted_material_value_pairing_le {S : Finset Comp}
-    (U : ∀ v : CompIn S, TorusHk 0 (hr v.1.root)) (π w : CompIn S → ℝ)
-    (hπw : ∀ v, 0 < π v / w v ^ 2) (v : CompIn S) (e : hr v.1.root)
+    (U : ∀ v : CompIn S, TorusHk 0 (hr v.val.root)) (π w : CompIn S → ℝ)
+    (hπw : ∀ v, 0 < π v / w v ^ 2) (v : CompIn S) (e : hr v.val.root)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (s t : ℝ)
     (ψ : Vec 2 → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hpψ : IsZ2Periodic ψ)
     (hnorm : (∫ x in unitCube, ψ x ^ 2) = 1) :
@@ -548,7 +548,7 @@ def nativeInvariantKernelOperator
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (seed G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = []) (hc : IsCascadeStage D P Mn seed G)
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = []) (hc : IsCascadeStage D P Mn seed G)
     (hk : k.Hprod = k.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
@@ -557,8 +557,8 @@ def nativeInvariantKernelOperator
     (hρε : rhoStar D k.c₀ G.level ≤ D.eps (G.level - 1)) (hD : 2 ≤ Dm)
     (hθ : θ ≤ 1 / 8) (n : ℕ) (hn : n ≤ k.Ks)
     (w : CompIn G.comps → ℝ) (hw : (w = fun _ => 1) ∨ w = G.marker law) :
-    TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root)
       a b (rhoStar D k.c₀ G.level) (D.kap G.level) n Dm := by
   rcases hI with ⟨hnat, _htags, _hgen, hshift, hpar, hcert, henv, _hledger,
     hkernel, hschur, _hquiet⟩
@@ -568,20 +568,20 @@ def nativeInvariantKernelOperator
     · rw [hw]
       exact zero_lt_one
     · rw [hw]
-      exact birth_compMarker_pos hq hΛ law v.1
+      exact birth_compMarker_pos hq hΛ law v.val
   refine {
     htime := hab
     radius_pos := hρ
     diffusivity_pos := hν
     order_ge_two := hD
     π := fun v => G.mass law v / w v ^ 2
-    hπ := fun v => div_pos (birth_compMass_pos hq hΛ law v.1) (pow_pos (hwpos v) 2)
-    B := fun v u γ d => G.physCoeff v u γ d.1
+    hπ := fun v => div_pos (birth_compMass_pos hq hΛ law v.val) (pow_pos (hwpos v) 2)
+    B := fun v u γ d => G.physCoeff v u γ d.val
     hB_meas := ?_
     hB_smooth := ?_
     hB_per := ?_
     hB_fin := ?_
-    C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root)
+    C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root)
     S := G.sysS P seedK freshK φ₀ hφ₀
     c := k.cker
     r := fun v u γ => (G.kernelOf P seedK freshK v u γ).width
@@ -592,18 +592,18 @@ def nativeInvariantKernelOperator
     hschur := hschur n hn w hw }
   · intro v u γ d
     exact native_physCoeff_joint_measurable hnat hcert (by omega) hi hj a b k.mEnv
-      (fun _ => n + k.Jm) hs v u γ d.1
+      (fun _ => n + k.Jm) hs v u γ d.val
   · intro v u γ d t ht
     exact (native_physCoeff_spatial_smooth hnat hi hj a b k.mEnv hε.ne'
-      (fun _ => n + k.Jm) hs v u γ d.1 t ht).of_le (by exact_mod_cast Nat.le_add_right n k.Jm)
+      (fun _ => n + k.Jm) hs v u γ d.val t ht).of_le (by exact_mod_cast Nat.le_add_right n k.Jm)
   · intro v u γ d t _
-    exact native_physCoeff_periodic hnat hshift v u γ d.1 t
+    exact native_physCoeff_periodic hnat hshift v u γ d.val t
   · intro v u γ d
     exact native_physCoeff_coefficientSeminorm_finite hcert hpar hnat hi hj hb hε
       a b k.mEnv (fun _ => n + k.Jm) hs v u γ
       (cascade_component_reserve_pos hseed hc k hk v).le
-      ((compReserve_le_one k v.1).trans (by norm_num))
-      _ hρ hρε n d.1 (Nat.le_add_right n k.Jm)
+      ((compReserve_le_one k v.val).trans (by norm_num))
+      _ hρ hρε n d.val (Nat.le_add_right n k.Jm)
   · intro v u γ
     rw [(hkernel v u γ).2.1]
     exact (G.fam.identity v u γ).record.width_pos
@@ -621,7 +621,7 @@ theorem native_kernel_operator_data
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (seed G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = []) (hc : IsCascadeStage D P Mn seed G)
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = []) (hc : IsCascadeStage D P Mn seed G)
     (hk : k.Hprod = k.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
@@ -634,8 +634,9 @@ theorem native_kernel_operator_data
       hc hk hq hΛ hi hj hb hε hab hν hρ hρε hD hθ n hn w hw
     R.π = (fun v => G.mass law v / w v ^ 2) ∧
     R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u
-      γ d.1) ∧
-    R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+      γ d.val) ∧
+    R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) => ContinuousLinearMap.id ℝ
+      (hr u.val.root)) ∧
     R.S = G.sysS P seedK freshK φ₀ hφ₀ := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 end
@@ -661,18 +662,18 @@ theorem common_preparation_material_error {D : OCData} {Dm j₀ : ℕ} {b : ℝ}
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀)
     {cr Q CQ C : ℝ} {p Nout Naux : ℕ} {s tf tp : ℝ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C p Nout Naux s tf tp Preg)
     (w : CompIn G.comps → ℝ) (hw : (w = fun _ => 1) ∨ w = G.marker law)
     (hπw : ∀ v, 0 < G.mass law v / w v ^ 2)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ G.level)
       (streamVel (D.Φ G.level)) 0 s tf f (fun _ _ => 0) (fun _ _ => 0) U W Y)
-    (v : CompIn G.comps) (e : hr v.1.root)
+    (v : CompIn G.comps) (e : hr v.val.root)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (ψ : Vec 2 → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hpψ : IsZ2Periodic ψ)
     (hnorm : (∫ x in unitCube, ψ x ^ 2) = 1) :
@@ -712,7 +713,7 @@ def nativeKernelOperatorWindowFamily
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (seed G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = []) (hc : IsCascadeStage D P Mn seed G)
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = []) (hc : IsCascadeStage D P Mn seed G)
     (hk : k.Hprod = k.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
@@ -723,8 +724,8 @@ def nativeKernelOperatorWindowFamily
     (w : CompIn G.comps → ℝ) (hw : (w = fun _ => 1) ∨ w = G.marker law)
     (c : ℝ) (hac : a ≤ c) (hcb : c ≤ b) :
     (j : Fin (K + 1)) → KernelEnergy.TorusKernelOperator
-      (h := fun v : CompIn G.comps => hr v.1.root) (Γ := G.fam.Γ)
-      (G := fun _ u _ => hr u.1.root)
+      (h := fun v : CompIn G.comps => hr v.val.root) (Γ := G.fam.Γ)
+      (G := fun _ u _ => hr u.val.root)
       c b (rhoStar D k.c₀ G.level) (D.kap G.level) j.val Dm := by
   intro j
   exact restrictKernelOperatorTime
@@ -746,7 +747,7 @@ theorem native_kernel_window_family_data
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (seed G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = []) (hc : IsCascadeStage D P Mn seed G)
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = []) (hc : IsCascadeStage D P Mn seed G)
     (hk : k.Hprod = k.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
@@ -795,12 +796,12 @@ theorem normalized_common_preparation_pairings {D : OCData} {Dm j₀ : ℕ} {b :
     (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀)
     {cr Q CQ C : ℝ} {p Nout Naux : ℕ} {s tf tp : ℝ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C p Nout Naux s tf tp Preg)
     (hN : 1 ≤ Nout) (w : CompIn G.comps → ℝ)
     (hw : (w = fun _ => 1) ∨ w = G.marker law)
-    (hπw : ∀ v, 0 < G.mass law v / w v ^ 2) (v : CompIn G.comps) (e : hr v.1.root)
+    (hπw : ∀ v, 0 < G.mass law v / w v ^ 2) (v : CompIn G.comps) (e : hr v.val.root)
     (he : ‖e‖ = 1) {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (ψ η : Vec 2 → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hpψ : IsZ2Periodic ψ)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hpη : IsZ2Periodic η)
@@ -809,16 +810,16 @@ theorem normalized_common_preparation_pairings {D : OCData} {Dm j₀ : ℕ} {b :
     (i : Fin 2) {ell L : ℝ} (hell : 0 < ell) (hρ : 0 < rhoEnh D cr G.level)
     (hder : ∀ x, spaceGrad η x i = ell * ψ x)
     (hX : ∀ x, ‖fderiv ℝ (fun y => AVRegularity.streamFlow φ hφ tp y s) x‖ ≤ L)
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ G.level)
       (streamVel (D.Φ G.level)) 0 s tf
       (Pi.single v (materialInitialDatum hφ s ψ hψ hpψ e) :
-        ∀ u : CompIn G.comps, TorusHk 0 (hr u.1.root))
+        ∀ u : CompIn G.comps, TorusHk 0 (hr u.val.root))
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     let f := (Pi.single v (materialInitialDatum hφ s ψ hψ hpψ e) :
-      ∀ u : CompIn G.comps, TorusHk 0 (hr u.1.root))
+      ∀ u : CompIn G.comps, TorusHk 0 (hr u.val.root))
     let z := torusHkValueCLM (periodicMaterialHilbertTest hφ s ψ hψ hpψ e tp)
     |inner ℝ (torusHkValueCLM (Preg f v)) z - inner ℝ (torusHkValueCLM (U v tp)) z| ≤
       CQ * D.eps (G.level - 1) ^ Q ∧
@@ -826,7 +827,7 @@ theorem normalized_common_preparation_pairings {D : OCData} {Dm j₀ : ℕ} {b :
       Real.sqrt (2 * L ^ 2) * CQ / (rhoEnh D cr G.level * ell) := by
   dsimp only
   let f := (Pi.single v (materialInitialDatum hφ s ψ hψ hpψ e) :
-    ∀ u : CompIn G.comps, TorusHk 0 (hr u.1.root))
+    ∀ u : CompIn G.comps, TorusHk 0 (hr u.val.root))
   have hf : weightedNorm 1 (G.mass law) w f =
       Real.sqrt (G.mass law v / w v ^ 2)⁻¹ := by
     exact weighted_material_initial_norm (hr := hr) (G.mass law) w v hφ s ψ hψ hpψ hnormψ e he
@@ -903,18 +904,18 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_forced (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) 0 a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     IsCoupledWeakSolutionTorus ν a b (streamVel φ) 0 (fun _ => 0)
@@ -1008,10 +1009,10 @@ variable {a b ρ ν δt : ℝ} {K D : ℕ}
 
 theorem weighted_kernel_rough_solution_buffer
     (PP : (j : Fin (K + 1)) →
-      TorusKernelOperator (h := fun i : CompIn comps => hr i.1.root) (Γ := Γ) (G := G) a b ρ ν
+      TorusKernelOperator (h := fun i : CompIn comps => hr i.val.root) (Γ := Γ) (G := G) a b ρ ν
         j.val D)
-    (P : TorusKernelOperator (h := fun i : CompIn comps => hr i.1.root) (Γ := Γ) (G := G) a b ρ ν 0
-      D)
+    (P : TorusKernelOperator (h := fun i : CompIn comps => hr i.val.root) (Γ := Γ) (G := G)
+      a b ρ ν 0 D)
     (hP : PP ⟨0, Nat.zero_lt_succ K⟩ = P)
     (π wgt : (CompIn comps) → ℝ) (hπ : ∀ j, (PP j).π = fun i => π i / wgt i ^ 2)
     (hBdata : ∀ j, (PP j).B = (PP (Fin.last K)).B)
@@ -1030,13 +1031,13 @@ theorem weighted_kernel_rough_solution_buffer
         αv * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (hv_bdd : ∃ V : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (hv_meas : Measurable (fun z : Set.Icc a b × Vec 2 => v z.1 z.2))
-    (f : ∀ i : CompIn comps, TorusHk 0 (hr i.1.root))
-    (u : ∀ i : CompIn comps, ℝ → TorusHk 0 (hr i.1.root)) (w : ∀ i : CompIn comps, ℝ → TorusHk 1
-      (hr i.1.root))
+    (f : ∀ i : CompIn comps, TorusHk 0 (hr i.val.root))
+    (u : ∀ i : CompIn comps, ℝ → TorusHk 0 (hr i.val.root)) (w : ∀ i : CompIn comps, ℝ → TorusHk 1
+      (hr i.val.root))
     (y : ∀ i j (α : Γ i j), ℝ → TorusHk (0 + D - 1) (G i j α))
     (hsol : IsKernelWeakSolutionTorus ν a b v 0 D P.B P.C P.S f
       (fun _ _ => 0) (fun _ _ => 0) u w y) :
-    ∀ j ≤ K, ∀ t ∈ Set.Icc (a + δt) b, ∃ W : ∀ i : CompIn comps, TorusHk j (hr i.1.root),
+    ∀ j ≤ K, ∀ t ∈ Set.Icc (a + δt) b, ∃ W : ∀ i : CompIn comps, TorusHk j (hr i.val.root),
       (∀ i, truncateTorusHk (Nat.zero_le j) (W i) = u i t) ∧
       weightedNorm ρ π wgt W ≤ Real.sqrt (bufferEnergyCost j) * weightedNorm 1 π wgt f := by
   classical

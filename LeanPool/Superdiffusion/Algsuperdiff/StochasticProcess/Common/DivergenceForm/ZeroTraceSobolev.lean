@@ -141,7 +141,7 @@ noncomputable def ofH10Function (u : H10Function U) : ZeroTraceSobolev U := by
 
 theorem norm_sq_eq (u : ZeroTraceSobolev U) :
     ‖u‖ ^ 2 = ‖toL2 u‖ ^ 2 + ‖gradient u‖ ^ 2 := by
-  exact WithLp.prod_norm_sq_eq_of_L2 u.1
+  exact WithLp.prod_norm_sq_eq_of_L2 u.val
 
 /-- The scalar component has norm at most the full value--gradient norm. -/
 theorem norm_toL2_le (u : ZeroTraceSobolev U) : ‖toL2 u‖ ≤ ‖u‖ := by
@@ -156,9 +156,9 @@ theorem exists_h10Function (hU : IsOpenBoundedConvexDomain U)
       u.toH1Function.toScalarL2 = toL2 z ∧
       u.toH1Function.gradToHilbertVectorL2 = gradient z := by
   have hz :
-      (zeroTraceAmbientEquiv (U := U)) z.1 ∈
+      (zeroTraceAmbientEquiv (U := U)) z.val ∈
         (h10GraphClosedSubmodule U).toSubmodule :=
-    (ClosedSubmodule.mem_comap).1 z.2
+    (ClosedSubmodule.mem_comap).1 z.property
   exact exists_h10Function_of_mem_h10GraphClosedSubmodule (U := U) hU hz
 
 end ZeroTraceSobolev

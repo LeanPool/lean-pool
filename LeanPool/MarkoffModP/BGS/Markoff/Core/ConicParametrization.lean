@@ -477,16 +477,16 @@ theorem quadraticNormOne_frobenius_eq_inv (w : quadraticNormOneTorus p) :
 inversion. -/
 theorem quadraticNormFiber_frobenius_eq_norm_mul_inv
     (k : (ZMod p)ˣ) (s : ↑(quadraticNormFiber p k)) :
-    ((s.1 : quadraticFiniteField p) ^ p) =
+    ((s.val : quadraticFiniteField p) ^ p) =
       algebraMap (ZMod p) (quadraticFiniteField p) (k : ZMod p) *
-        ((s.1 : quadraticFiniteField p)⁻¹) := by
-  have hsNormUnits : quadraticNormUnitsHom p s.1 = k := by
+        ((s.val : quadraticFiniteField p)⁻¹) := by
+  have hsNormUnits : quadraticNormUnitsHom p s.val = k := by
     have hs := s.property
-    change quadraticNormUnitsHom p s.1 ∈ ({k} : Set (ZMod p)ˣ) at hs
+    change quadraticNormUnitsHom p s.val ∈ ({k} : Set (ZMod p)ˣ) at hs
     simpa only [Set.mem_singleton_iff] using hs
-  have hsNorm : Algebra.norm (ZMod p) (s.1 : quadraticFiniteField p) = (k : ZMod p) :=
+  have hsNorm : Algebra.norm (ZMod p) (s.val : quadraticFiniteField p) = (k : ZMod p) :=
     congrArg Units.val hsNormUnits
-  have hnorm := algebraMap_quadraticNorm p (s.1 : quadraticFiniteField p)
+  have hnorm := algebraMap_quadraticNorm p (s.val : quadraticFiniteField p)
   rw [hsNorm] at hnorm
   field_simp
   simpa [mul_comm] using hnorm.symm
@@ -532,9 +532,9 @@ noncomputable def quadraticNormFiberPoint
     (s : ↑(quadraticConicNormFiber p t ht ht0)) : NormalizedPoint (ZMod p) :=
   ⟨t,
     Algebra.trace (ZMod p) (quadraticFiniteField p)
-      (s.1 : quadraticFiniteField p),
+      (s.val : quadraticFiniteField p),
     Algebra.trace (ZMod p) (quadraticFiniteField p)
-      ((s.1 : quadraticFiniteField p) *
+      ((s.val : quadraticFiniteField p) *
         ((w : (quadraticFiniteField p)ˣ) : quadraticFiniteField p))⟩
 
 theorem algebraMap_quadraticFiberProduct
@@ -554,7 +554,7 @@ theorem algebraMap_quadraticNormFiberPoint
     (w : quadraticNormOneTorus p) (htrace : quadraticNormOneTrace p w = t)
     (s : ↑(quadraticConicNormFiber p t ht ht0)) :
     algebraMapNormalizedPoint p (quadraticNormFiberPoint p t ht ht0 w s) =
-      splitFiberPoint (w : (quadraticFiniteField p)ˣ) s.1 := by
+      splitFiberPoint (w : (quadraticFiniteField p)ˣ) s.val := by
   let k := quadraticFiberProductUnit p t ht ht0
   have hsFrobenius := quadraticNormFiber_frobenius_eq_norm_mul_inv p k s
   have hwFrobenius := quadraticNormOne_frobenius_eq_inv p w
@@ -569,12 +569,12 @@ theorem algebraMap_quadraticNormFiberPoint
     exact algebraMap_quadraticNormOneTrace p w
   · change algebraMap (ZMod p) (quadraticFiniteField p)
         (Algebra.trace (ZMod p) (quadraticFiniteField p)
-          (s.1 : quadraticFiniteField p)) = _
+          (s.val : quadraticFiniteField p)) = _
     rw [algebraMap_quadraticTrace, hsFrobenius, hk]
     simp [splitFiberPoint]
   · change algebraMap (ZMod p) (quadraticFiniteField p)
         (Algebra.trace (ZMod p) (quadraticFiniteField p)
-          ((s.1 : quadraticFiniteField p) *
+          ((s.val : quadraticFiniteField p) *
             ((w : (quadraticFiniteField p)ˣ) : quadraticFiniteField p))) = _
     rw [algebraMap_quadraticTrace, mul_pow, hsFrobenius, hwFrobenius, hk]
     simp [splitFiberPoint]
@@ -592,19 +592,19 @@ theorem quadraticNormFiberPoint_mem
     rw [algebraMap_quadraticNormFiberPoint p t ht ht0 w htrace s]
     rw [map_zero]
     simpa only [IsNormalizedMarkoff] using
-      (splitFiberPoint_mem (w : (quadraticFiniteField p)ˣ) s.1 hw).1
+      (splitFiberPoint_mem (w : (quadraticFiniteField p)ˣ) s.val hw).1
   · rfl
 
 /-- Multiplication by a norm-one element preserves every nonzero norm fiber. -/
 noncomputable def quadraticNormFiberMulNormOne
     (k : (ZMod p)ˣ) (s : ↑(quadraticNormFiber p k))
     (g : quadraticNormOneTorus p) : ↑(quadraticNormFiber p k) := by
-  refine ⟨s.1 * (g : (quadraticFiniteField p)ˣ), ?_⟩
+  refine ⟨s.val * (g : (quadraticFiniteField p)ˣ), ?_⟩
   have hs := s.property
-  change quadraticNormUnitsHom p s.1 ∈ ({k} : Set (ZMod p)ˣ) at hs
+  change quadraticNormUnitsHom p s.val ∈ ({k} : Set (ZMod p)ˣ) at hs
   have hg := g.property
   change quadraticNormUnitsHom p (g : (quadraticFiniteField p)ˣ) = 1 at hg
-  change quadraticNormUnitsHom p (s.1 * (g : (quadraticFiniteField p)ˣ)) ∈
+  change quadraticNormUnitsHom p (s.val * (g : (quadraticFiniteField p)ˣ)) ∈
     ({k} : Set (ZMod p)ˣ)
   rw [Set.mem_singleton_iff, map_mul, Set.mem_singleton_iff.mp hs, hg, mul_one]
 
@@ -743,10 +743,10 @@ theorem quadraticNormFiberParameter_point
   apply Units.ext
   change splitFiberFirstEigenCoordinate (w : (quadraticFiniteField p)ˣ)
       (algebraMapNormalizedPoint p (quadraticNormFiberPoint p t ht ht0 w s)) =
-    (s.1 : quadraticFiniteField p)
+    (s.val : quadraticFiniteField p)
   rw [algebraMap_quadraticNormFiberPoint p t ht ht0 w htrace s]
   exact splitFiberFirstEigenCoordinate_point
-    (w : (quadraticFiniteField p)ˣ) s.1 hw
+    (w : (quadraticFiniteField p)ˣ) s.val hw
 
 theorem quadraticNormFiberPoint_parameter
     (t : ZMod p) (ht : t ^ 2 ≠ 4) (ht0 : t ≠ 0)
@@ -822,8 +822,8 @@ theorem quadraticNormFiberMulNormOne_one
 theorem quadraticNormFiberMulNormOne_pow
     (k : (ZMod p)ˣ) (s : ↑(quadraticNormFiber p k))
     (g : quadraticNormOneTorus p) (n : ℕ) :
-    (quadraticNormFiberMulNormOne p k s (g ^ n)).1 =
-      s.1 * (g : (quadraticFiniteField p)ˣ) ^ n := by
+    (quadraticNormFiberMulNormOne p k s (g ^ n)).val =
+      s.val * (g : (quadraticFiniteField p)ˣ) ^ n := by
   rfl
 
 theorem quadraticNormFiberPoint_injective
@@ -837,8 +837,8 @@ theorem quadraticNormFiberPoint_injective
     algebraMap_quadraticNormFiberPoint p t ht ht0 w htrace r] at hextension
   have hcoordinate := congrArg
     (splitFiberFirstEigenCoordinate (w : (quadraticFiniteField p)ˣ)) hextension
-  rw [splitFiberFirstEigenCoordinate_point (w : (quadraticFiniteField p)ˣ) s.1 hw,
-    splitFiberFirstEigenCoordinate_point (w : (quadraticFiniteField p)ˣ) r.1 hw] at hcoordinate
+  rw [splitFiberFirstEigenCoordinate_point (w : (quadraticFiniteField p)ˣ) s.val hw,
+    splitFiberFirstEigenCoordinate_point (w : (quadraticFiniteField p)ˣ) r.val hw] at hcoordinate
   apply Subtype.ext
   apply Units.ext
   exact hcoordinate
@@ -872,8 +872,8 @@ theorem iterate_normalizedRotate1_quadraticNormFiberPoint_eq_self_iff
   constructor
   · intro hpoint
     have hparameter := quadraticNormFiberPoint_injective p t ht ht0 w htrace hw hpoint
-    have hunit : s.1 * ((w ^ n : quadraticNormOneTorus p) :
-        (quadraticFiniteField p)ˣ) = s.1 * 1 := by
+    have hunit : s.val * ((w ^ n : quadraticNormOneTorus p) :
+        (quadraticFiniteField p)ˣ) = s.val * 1 := by
       simpa [quadraticNormFiberMulNormOne] using congrArg Subtype.val hparameter
     apply Subtype.ext
     exact mul_left_cancel hunit
@@ -910,9 +910,9 @@ theorem quadraticNormFiberRotationCycle_card
     have hparameter := quadraticNormFiberPoint_injective p t ht ht0 w htrace hw hequal
     have hpowers : w ^ n = w ^ m := by
       apply Subtype.ext
-      have hunit : s.1 * ((w ^ n : quadraticNormOneTorus p) :
+      have hunit : s.val * ((w ^ n : quadraticNormOneTorus p) :
           (quadraticFiniteField p)ˣ) =
-          s.1 * ((w ^ m : quadraticNormOneTorus p) : (quadraticFiniteField p)ˣ) :=
+          s.val * ((w ^ m : quadraticNormOneTorus p) : (quadraticFiniteField p)ˣ) :=
         by simpa [quadraticNormFiberMulNormOne] using congrArg Subtype.val hparameter
       exact mul_left_cancel hunit
     exact pow_injOn_Iio_orderOf hn' hm' hpowers
@@ -1001,7 +1001,7 @@ theorem normalizedRotationCycle_card_of_nonzero_nonparabolic
   rcases exists_split_or_quadraticNormOneTrace p hpTwo t ht with
       ⟨w, htrace, hw⟩ | ⟨w, htrace, hw⟩
   · let xw : ↑(normalizedFiber1 (splitTorusTrace w)) :=
-      ⟨x.1, x.property.1, by simpa [htrace] using x.property.2⟩
+      ⟨x.val, x.property.1, by simpa [htrace] using x.property.2⟩
     simpa [htrace, xw] using normalizedRotationCycle_card_split w hw
       (by simpa [htrace] using ht0) xw
   · exact normalizedRotationCycle_card_nonsplit p t ht ht0 w htrace hw x

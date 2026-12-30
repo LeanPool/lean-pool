@@ -258,7 +258,7 @@ theorem exists_transport_target_source (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
   have hnormed := hnormalize P E Ψ K S hstat hdag jStar hj hsN mPlus hmPlus s hs hsW _ _
     (by have := hX0 a; positivity) hA
   have hR := adaptedMean_posDef d hd P γ E Ψ K S hstat hdag jStar hj mPlus hmPlus s
-  have hM := posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+  have hM := posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
     (blockPosDef_coarseBlock_adapted _ (isUnit_roundedGrid hj hmPlus) j y a)
   have hn := (transport_normalized_psd_bound hM.posSemidef hR
     (by have := hX0 a; have := aspectRatio_nonneg E; positivity) hnormed).2
@@ -618,40 +618,40 @@ theorem transport_fluctuation_history_reindex {d : ℕ} (P : Measure (CoeffSpace
 private theorem transport_finite_whitney_mass {d : ℕ} (q : Mat d)
     (W : Set (Vec d)) (jStar : ℕ) (cap : ℤ)
     (hfin : ∀ r ≤ cap, (maximalAdaptedCellCenters W q cap r).Finite)
-    (htotal : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset,
-      (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1) :
+    (htotal : (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset,
+      (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1) :
     let Z := fun r => if hr : r ≤ cap then (hfin r hr).toFinset else ∅
     (∑ r ∈ Finset.Icc (jStar : ℤ) cap,
       ∑ _z ∈ Z r, (volume (adaptedCell q r)).toReal / (volume W).toReal) ≤ 1 := by
   classical
   intro Z
-  change (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.1 r.2).toFinset,
-    (volume (adaptedCell q r.1)).toReal / (volume W).toReal) = 1 at htotal
+  change (∑' r : {r : ℤ // r ≤ cap}, ∑ _z ∈ (hfin r.val r.property).toFinset,
+    (volume (adaptedCell q r.val)).toReal / (volume W).toReal) = 1 at htotal
   have hs : Summable (fun r : {r : ℤ // r ≤ cap} =>
-      ∑ _z ∈ (hfin r.1 r.2).toFinset, (volume (adaptedCell q r.1)).toReal / (volume W).toReal)
-        := by
+      ∑ _z ∈ (hfin r.val r.property).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) := by
     by_contra hn
     rw [tsum_eq_zero_of_not_summable hn] at htotal; norm_num at htotal
   let U := (Finset.Icc (jStar : ℤ) cap).attach.image
-    (fun r => (⟨r.1, (Finset.mem_Icc.mp r.2).2⟩ : {r : ℤ // r ≤ cap}))
+    (fun r => (⟨r.val, (Finset.mem_Icc.mp r.property).2⟩ : {r : ℤ // r ≤ cap}))
   have hu := hs.sum_le_tsum U (fun _ _ => Finset.sum_nonneg fun _ _ => by positivity)
   rw [htotal] at hu
   have he : Function.Injective (fun r : {r // r ∈ Finset.Icc (jStar : ℤ) cap} =>
-      (⟨r.1, (Finset.mem_Icc.mp r.2).2⟩ : {r : ℤ // r ≤ cap})) := fun _ _ h => Subtype.ext
-        (congrArg (fun x : {r : ℤ // r ≤ cap} => x.1) h)
+      (⟨r.val, (Finset.mem_Icc.mp r.property).2⟩ : {r : ℤ // r ≤ cap})) := fun _ _ h => Subtype.ext
+        (congrArg (fun x : {r : ℤ // r ≤ cap} => x.val) h)
   dsimp only [U] at hu
   rw [Finset.sum_image (fun _ _ _ _ h => he h)] at hu
   have hz (r) (hr : r ∈ Finset.Icc (jStar : ℤ) cap) : Z r = (hfin r (Finset.mem_Icc.mp
     hr).2).toFinset := dite_eq_left (Finset.mem_Icc.mp hr).2
   have heq : (∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach,
-      ∑ _z ∈ (hfin r.1 (Finset.mem_Icc.mp r.2).2).toFinset,
-        (volume (adaptedCell q r.1)).toReal / (volume W).toReal) =
+      ∑ _z ∈ (hfin r.val (Finset.mem_Icc.mp r.property).2).toFinset,
+        (volume (adaptedCell q r.val)).toReal / (volume W).toReal) =
       ∑ r ∈ Finset.Icc (jStar : ℤ) cap, ∑ _z ∈ Z r,
         (volume (adaptedCell q r)).toReal / (volume W).toReal := by
     calc
-      _ = ∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach, ∑ _z ∈ Z r.1,
-          (volume (adaptedCell q r.1)).toReal / (volume W).toReal :=
-        Finset.sum_congr rfl fun r _ => by rw [hz r.1 r.2]
+      _ = ∑ r ∈ (Finset.Icc (jStar : ℤ) cap).attach, ∑ _z ∈ Z r.val,
+          (volume (adaptedCell q r.val)).toReal / (volume W).toReal :=
+        Finset.sum_congr rfl fun r _ => by rw [hz r.val r.property]
       _ = _ := Finset.sum_attach (Finset.Icc (jStar : ℤ) cap) (fun r : ℤ =>
         ∑ _z ∈ Z r, (volume (adaptedCell q r)).toReal / (volume W).toReal)
   exact heq ▸ hu
@@ -687,9 +687,9 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
       let F := adaptedMean P q oldEnd
       let H := adaptedMean P qPlus newEnd
       let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-      let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+      let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
         W).toReal) •
-        toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+        toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
       let G := fun a => normalizedBlock (ofFullBlockMat (∑' p, f p a)) H
       let MG := ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (G a) α β ∂P)
       BlockMatLoewnerLE (blockScale (1 - δ) F) H → BlockMatLoewnerLE H (blockScale (1 + δ) F) →
@@ -754,9 +754,9 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
       (adaptedCellCenter qPlus j w) ⟨w, rfl⟩
   refine ⟨hfin, ?_⟩
   intro Z V
-  let v := fun p : I => (volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume W).toReal
-  let Ifine := {p : I // p.1.1 < (jStar : ℤ)}
-  let M := fun a => ofFullBlockMat (∑' p : Ifine, f p.1 a)
+  let v := fun p : I => (volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume W).toReal
+  let Ifine := {p : I // p.val.1 < (jStar : ℤ)}
+  let M := fun a => ofFullBlockMat (∑' p : Ifine, f p.val a)
   let T := fun a => normalizedBlock (M a) H
   have hv0 (p : I) : 0 ≤ v p := by dsimp only [v]; positivity
   have hWfin : volume W ≠ ⊤ := Transport.volume_adaptedCellTranslate_ne_top _ _ _
@@ -766,29 +766,33 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
     (W := W) (s := {p : ℤ × (Fin d → ℤ) | IsMaximalAdaptedCellIn W q cap p.1 p.2})
     (fun p _ => (isOpen_adaptedCellTranslate hq p.1 (adaptedCellCenter q p.1 p.2)).measurableSet)
     (fun p hp => hsub p.1 p.2 hp) hdis
-  have hrowFine (r : ℤ) : (∑' p : {p : Ifine // p.1.1.1 = r}, v p.1.1) ≤
+  have hrowFine (r : ℤ) : (∑' p : {p : Ifine // p.val.val.1 = r}, v p.val.val) ≤
       Cw * (3 : ℝ) ^ ((r : ℝ) - j) := by
     by_cases hr : r < (jStar : ℤ)
-    · let e : {p : Ifine // p.1.1.1 = r} → {p : I // p.1.1 = r} := fun p => ⟨p.1.1, p.2⟩
+    · let e : {p : Ifine // p.val.val.1 = r} → {p : I // p.val.1 = r} := fun p => ⟨p.val.val,
+          p.property⟩
       have he : Function.Injective e := by
         intro p s h
         apply Subtype.ext
         apply Subtype.ext
-        exact congrArg (fun x : {p : I // p.1.1 = r} => x.1) h
-      have hfs : Summable (fun p : {p : Ifine // p.1.1.1 = r} => v p.1.1) := (hv.subtype
+        exact congrArg (fun x : {p : I // p.val.1 = r} => x.val) h
+      have hfs : Summable (fun p : {p : Ifine // p.val.val.1 = r} => v p.val.val) := (hv.subtype
         _).subtype _
-      have hgs : Summable (fun p : {p : I // p.1.1 = r} => v p.1) := hv.subtype _
-      have hb := Summable.tsum_le_tsum_of_inj e he (fun p _ => hv0 p.1)
+      have hgs : Summable (fun p : {p : I // p.val.1 = r} => v p.val) := hv.subtype _
+      have hb := Summable.tsum_le_tsum_of_inj e he (fun p _ => hv0 p.val)
         (fun _ => le_rfl) hfs hgs
       exact hb.trans ((bridge_maximal_row_mass W q hq cap r (hfin r (by omega)) (volume
         W).toReal).2.le.trans
         (hrow r (by omega)))
-    · let : IsEmpty {p : Ifine // p.1.1.1 = r} := ⟨fun p => by have := p.1.2; have := p.2; omega⟩
+    · let : IsEmpty {p : Ifine // p.val.val.1 = r} := ⟨fun p => by
+        have := p.val.property
+        have := p.property
+        omega⟩
       simp only [tsum_empty]
       positivity
   have hraw := hfine m mPlus hm hmPlus newEnd (by omega) hwindow W hW Ifine
-    (fun p => p.1.1.1) (fun p => adaptedCellCenter q p.1.1.1 p.1.1.2) (fun p => v p.1)
-    (fun p => p.2) (fun p => hv0 p.1) (hv.subtype _) (fun p => hsub _ _ p.1.2)
+    (fun p => p.val.val.1) (fun p => adaptedCellCenter q p.val.val.1 p.val.val.2) (fun p => v p.val)
+    (fun p => p.property) (fun p => hv0 p.val) (hv.subtype _) (fun p => hsub _ _ p.val.property)
     j hjJ Cw hCw.le hrowFine
   have hMmem : SchattenMemLp P (Q : ℝ) M := hraw.1
   have hTmem : SchattenMemLp P (Q : ℝ) T := Source.memLqSchatten_normalizedBlock hMmem hQ H
@@ -800,8 +804,8 @@ theorem exists_transport_whitney_reduction (d : ℕ) (hd : 2 ≤ d)
     have hMpsd : (toFullBlockMat (M a)).PosSemidef := by
       rw [toFullBlockMat_ofFullBlockMat]
       exact transport_positive_matrix_series _ ha.1 fun p =>
-        (posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
-          (blockPosDef_coarseBlock_adapted q hq _ _ a)).posSemidef.smul (hv0 p.1)
+        (posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
+          (blockPosDef_coarseBlock_adapted q hq _ _ a)).posSemidef.smul (hv0 p.val)
     have hb : Ct * Cw * aspectRatio E * Real.sqrt (‖m‖ * ‖m⁻¹‖) *
         Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖) * X a * decay ≤ (Ct * Cw) * B * decay * X a := by
       have hPi := aspectRatio_nonneg E

@@ -154,18 +154,18 @@ theorem uniform_free_bridge_modulus
   let u' : Icc (0 : ℝ) 1 := ⟨((u : ℝ) - e) / c, by
     constructor
     · apply div_nonneg _ hcpos.le
-      have := u.2.1
+      have := u.property.1
       simpa using sub_nonneg.mpr this
     · apply (div_le_one hcpos).2
-      have := u.2.2
+      have := u.property.2
       simpa [add_comm] using (sub_le_iff_le_add).2 this⟩
   let v' : Icc (0 : ℝ) 1 := ⟨((v : ℝ) - e) / c, by
     constructor
     · apply div_nonneg _ hcpos.le
-      have := v.2.1
+      have := v.property.1
       simpa using sub_nonneg.mpr this
     · apply (div_le_one hcpos).2
-      have := v.2.2
+      have := v.property.2
       simpa [add_comm] using (sub_le_iff_le_add).2 this⟩
   have hu : affineIntervalTime c e u' = u := by
     apply Subtype.ext

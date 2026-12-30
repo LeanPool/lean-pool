@@ -563,19 +563,19 @@ private def
 
 private theorem PeriodTorusHigherHomology.CircleTopology.puncturedIntervalInl_continuous :
     Continuous puncturedIntervalInl :=
-  (continuous_subtype_val.subtype_mk _).subtype_mk _
+  (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem PeriodTorusHigherHomology.CircleTopology.puncturedIntervalInr_continuous :
     Continuous puncturedIntervalInr :=
-  (continuous_subtype_val.subtype_mk _).subtype_mk _
+  (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem PeriodTorusHigherHomology.CircleTopology.puncturedIntervalInl_isOpenMap :
     IsOpenMap puncturedIntervalInl :=
-  (isOpen_Ioo.isOpenMap_subtype_val.subtype_mk _).subtype_mk _
+  (isOpen_Ioo.isOpenMap_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem PeriodTorusHigherHomology.CircleTopology.puncturedIntervalInr_isOpenMap :
     IsOpenMap puncturedIntervalInr :=
-  (isOpen_Ioo.isOpenMap_subtype_val.subtype_mk _).subtype_mk _
+  (isOpen_Ioo.isOpenMap_subtypeVal.subtype_mk _).subtype_mk _
 
 private def PeriodTorusHigherHomology.CircleTopology.puncturedIntervalSumEquiv_mo1973_4536 :
     (Set.Ioo (0 : ℝ) (1 / 2) ⊕ Set.Ioo (1 / 2 : ℝ) 1) ≃
@@ -706,8 +706,8 @@ private def PeriodTorusHigherHomology.CircleTopology.intersectionSubtypeHomeomor
   invFun x := ⟨x.val.val, x.val.property, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 private theorem PeriodTorusHigherHomology.CircleTopology.arcU_mem_arcV_iff (x : arcU) :
     (x : PeriodTorusHigherHomology.CircleTopology.Circle) ∈ arcV ↔
@@ -810,7 +810,7 @@ private def PeriodTorusHigherHomology.CircleTopology.circleLiftContraction {S : 
   toFun p := (((1 - (p.1 : ℝ)) * l p.2 : ℝ) : AddCircle (1 : ℝ))
   continuous_toFun :=
     (AddCircle.continuous_mk' (1 : ℝ)).comp
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         (l.continuous.comp continuous_snd))
   map_zero_left s := by simpa using hlift s
   map_one_left s := by simp
@@ -823,7 +823,7 @@ private def PeriodTorusHigherHomology.CircleTopology.circleProductLiftContractio
   toFun p := ((((1 - (p.1 : ℝ)) * l p.2 : ℝ) : AddCircle (1 : ℝ)), (f p.2).2)
   continuous_toFun :=
     ((AddCircle.continuous_mk' (1 : ℝ)).comp
-          ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+          ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
             (l.continuous.comp continuous_snd))).prodMk
       (f.continuous.snd.comp continuous_snd)
   map_zero_left
@@ -878,20 +878,20 @@ private theorem
 private def
     PeriodTorusHigherHomology.CircleTopology.productUInclusion (X : Type*) [TopologicalSpace X] :
     C(productU X, PeriodTorusHigherHomology.CircleTopology.Circle × X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def
     PeriodTorusHigherHomology.CircleTopology.productVInclusion (X : Type*) [TopologicalSpace X] :
     C(productV X, PeriodTorusHigherHomology.CircleTopology.Circle × X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def PeriodTorusHigherHomology.CircleTopology.productIntersectionToU (X : Type*)
     [TopologicalSpace X] : C(↥(productU X ∩ productV X), productU X) :=
-  ⟨fun z => ⟨z.val, z.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun z => ⟨z.val, z.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def PeriodTorusHigherHomology.CircleTopology.productIntersectionToV (X : Type*)
     [TopologicalSpace X] : C(↥(productU X ∩ productV X), productV X) :=
-  ⟨fun z => ⟨z.val, z.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun z => ⟨z.val, z.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def PeriodTorusHigherHomology.CircleTopology.foldMap (X : Type*) [TopologicalSpace X] :
     C(X ⊕ X, X) :=
@@ -906,9 +906,9 @@ private def
   invFun z := ⟨(z.1.val, z.2), z.1.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.fst.subtype_mk _).prodMk continuous_subtype_val.snd
+  continuous_toFun := (continuous_subtypeVal.fst.subtype_mk _).prodMk continuous_subtypeVal.snd
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _
 
 private def
     PeriodTorusHigherHomology.CircleTopology.productUHomeomorph (X : Type*) [TopologicalSpace X] :
@@ -979,14 +979,14 @@ private def
     PeriodTorusHigherHomology.CircleTopology.productUCoordinate (X : Type*) [TopologicalSpace X] :
     C(productU X, ℝ) :=
   ⟨fun z => (arcUHomeomorph ((productUHomeomorph X z).1) : ℝ),
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (arcUHomeomorph.continuous.comp (productUHomeomorph X).continuous.fst)⟩
 
 private def
     PeriodTorusHigherHomology.CircleTopology.productVCoordinate (X : Type*) [TopologicalSpace X] :
     C(productV X, ℝ) :=
   ⟨fun z => (arcVHomeomorph ((productVHomeomorph X z).1) : ℝ),
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (arcVHomeomorph.continuous.comp (productVHomeomorph X).continuous.fst)⟩
 
 @[simp]

@@ -271,34 +271,23 @@ carry
 `η^{1/Q}`, the old-scale tail carries `E[M^Q] + 3^{-2αH}` through the good/bad split at the
 cutoff `1`, and the random-to-annealed recentring carries `η^{2/Q}`; the product
 `K_0^2 (L^-)^2` is then turned into `C κ_s` by the calibrated-block and load bounds. -/
-theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1)
-    (S : SelectionData) (hS : S.Selects d γ) (Cc Ce Cl Cm Cs : ℝ) (hCc : 0 < Cc)
-    (hCe : 0 < Ce) (hCl : 0 < Cl) (hCm : 0 < Cm) (hCs : 0 < Cs) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ (C : ℝ) (CH : ℕ → ℝ), 0 < C ∧ (∀ n : ℕ, 0 < CH n) ∧
-      ∀ (ε σ : ℝ), ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε →
-        ∀ (Cglob Cprof Bresp : ℝ), 0 ≤ Cglob →
-          ∀ (H : ℕ) (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (Kg : ℝ)
-            (Src : CoeffSpace d → ℝ) (B : ℝ) (jStar : ℕ) (F : BlockMat d) (s t : ℤ),
-            RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ Kg Src B jStar F s t →
-            RespCalibrated Cc P jStar F s t →
-            ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2) →
-              Cprof * σ ^ ((1 - γ) / 8) ≤ η →
-              RespSourceSmall d γ Cs η E F jStar s t →
-              ∫ a, respAllScaleAbs P γ jStar F t a ^ bigQ d γ ∂P ≤ Cm * η →
-              ∀ e : Vec d, vecDot e e = 1 →
-                RespEnergyDefect Ce P jStar F s t e →
-                RespLoadMean Cl P jStar F s t e →
-                ∀ (u : (a : CoeffSpace d) →
-                    AHarmonicFunction (respCoeffMinus F a)
-                      (HighContrast.adaptedCell (respGrid jStar F) t)),
-                  (∀ a, IsResponseMaximizer (HighContrast.adaptedCell (respGrid jStar F) t)
-                    (respP (respMean P jStar F t) e) (respqMinus P jStar F t e)
-                    (respCoeffMinus F a) (u a)) →
-                  respWeakEnergyOf P (respGrid jStar F) t (respM0 F) (respCoeffMinus F)
-                      (respYMinus P jStar F t e) u ≤
-                    (C * ((3 : ℝ) ^ (-(Quenched.contrastAlpha γ * (H : ℝ))) +
-                        CH H * η ^ ((1 : ℝ) / (2 * (bigQ d γ : ℝ)))) *
-                      Real.sqrt (respKappa P jStar F s)) ^ 2 := by
+theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S :
+    SelectionData) (hS : S.Selects d γ) (Cc Ce Cl Cm Cs : ℝ) (hCc : 0 < Cc) (hCe : 0 < Ce) (hCl :
+    0 < Cl) (hCm : 0 < Cm) (hCs : 0 < Cs) : ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ (C : ℝ) (CH : ℕ → ℝ), 0 < C ∧
+    (∀ n : ℕ, 0 < CH n) ∧ ∀ (ε σ : ℝ), ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → ∀
+    (Cglob Cprof Bresp : ℝ), 0 ≤ Cglob → ∀ (H : ℕ) (P : Measure (CoeffSpace d)) (E : BlockMat d)
+    (Ψ : ℝ → ℝ) (Kg : ℝ) (Src : CoeffSpace d → ℝ) (B : ℝ) (jStar : ℕ) (F : BlockMat d) (s t : ℤ),
+    RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ Kg Src B jStar F s t → RespCalibrated Cc P
+    jStar F s t → ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2) → Cprof * σ ^ ((1 - γ) / 8) ≤ η →
+    RespSourceSmall d γ Cs η E F jStar s t → ∫ a, respAllScaleAbs P γ jStar F t a ^ bigQ d γ ∂P ≤
+    Cm * η → ∀ e : Vec d, vecDot e e = 1 → RespEnergyDefect Ce P jStar F s t e → RespLoadMean Cl P
+    jStar F s t e → ∀ (u : (a : CoeffSpace d) → AHarmonicFunction (respCoeffMinus F a)
+    (HighContrast.adaptedCell (respGrid jStar F) t)), (∀ a, IsResponseMaximizer
+    (HighContrast.adaptedCell (respGrid jStar F) t) (respP (respMean P jStar F t) e) (respqMinus P
+    jStar F t e) (respCoeffMinus F a) (u a)) → respWeakEnergyOf P (respGrid jStar F) t (respM0 F)
+    (respCoeffMinus F) (respYMinus P jStar F t e) u ≤ (C * ((3 : ℝ) ^ (-(Quenched.contrastAlpha γ
+    * (H : ℝ))) + CH H * η ^ ((1 : ℝ) / (2 * (bigQ d γ : ℝ)))) * Real.sqrt (respKappa P jStar F
+    s)) ^ 2 := by
   classical
   let : NeZero d := ⟨by omega⟩
   have hQ2 : 2 ≤ bigQ d γ := bigQ_two_le d γ hγ
@@ -324,8 +313,7 @@ theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ 
   set kk : ℝ := 1 / (1 - (3 : ℝ) ^ (-(1 / 2 : ℝ))) with hkkdef
   have hcc0 : 0 ≤ cc := by
     rw [hccdef]; exact le_of_lt (div_pos (by norm_num) (by linarith only [hrho1]))
-  have hkk0 : 0 ≤ kk := by
-    rw [hkkdef]; exact le_of_lt (div_pos one_pos one_sub_rpow_pos)
+  have hkk0 : 0 ≤ kk := by rw [hkkdef]; exact le_of_lt (div_pos one_pos one_sub_rpow_pos)
   refine ⟨max (max Csrc7 CsrcA) Csrc8, lt_max_of_lt_left (lt_max_of_lt_left hCsrc7), ?_⟩
   refine ⟨Real.sqrt (C11 * (6 * cc ^ 2) + 1),
     fun n => Real.sqrt (C11 * (3 * (256 * DD n + 2 * cc ^ 2 * Cm + kk ^ 2 * C10)) + 1), ?_, ?_, ?_⟩
@@ -394,8 +382,7 @@ theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ 
         ≤ respAllScaleAbs P γ jStar F t a ^ bigQ d γ := by
       filter_upwards [hMabs] with a hle
       exact pow_le_pow_left₀ (respAllScaleMax_nonneg P γ jStar F t a) hle _
-    have hcmp := integral_mono_of_nonneg
-      (Filter.Eventually.of_forall fun a =>
+    have hcmp := integral_mono_of_nonneg (Filter.Eventually.of_forall fun a =>
         pow_nonneg (respAllScaleMax_nonneg P γ jStar F t a) (bigQ d γ)) hAint hpow
     have : Cm * η ≤ Cm * zz := mul_le_mul_of_nonneg_left hηzz hCm.le
     linarith only [hcmp, hMQ, this]
@@ -406,13 +393,10 @@ theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ 
     have hstep : C10 * (respK0SqMinus P jStar F t * respLsqMinus P jStar F t e) *
         η ^ ((2 : ℝ) / (bigQ d γ : ℝ))
         ≤ C10 * (respK0SqMinus P jStar F t * respLsqMinus P jStar F t e) * zz :=
-      mul_le_mul_of_nonneg_left
-        (rpow_two_le_one η hη.1 hη1 (bigQ d γ : ℝ) hQR)
-        (by positivity)
+      mul_le_mul_of_nonneg_left (rpow_two_le_one η hη.1 hη1 (bigQ d γ : ℝ) hQR) (by positivity)
     linarith only [hcle0, hstep]
   -- the engine
-  have heng := weakEstimate_arith_engine P (bigQ d γ) hQ2
-    (fun a => (3 : ℝ) ^ (-((t : ℝ) / 2)) *
+  have heng := weakEstimate_arith_engine P (bigQ d γ) hQ2 (fun a => (3 : ℝ) ^ (-((t : ℝ) / 2)) *
       besovSeminorm t (fun n z =>
         blockMatVecMul (blockSqrt (respM0 F))
           (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
@@ -428,8 +412,7 @@ theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ 
     (respK0SqMinus P jStar F t) (respLsqMinus P jStar F t e) θ zz cc kk (DD H) Cm C10
     hK00 hL0 hθ0 hcc0 hkk0
     (fun a => mul_nonneg (Real.rpow_nonneg (by norm_num) _) (besovSeminorm_nonneg _ _))
-    (fun a => add_nonneg (weakCellSum_nonneg _ _ _ _ _)
-      (weakAverageSum_nonneg _ _ _ _ _ _))
+    (fun a => add_nonneg (weakCellSum_nonneg _ _ _ _ _) (weakAverageSum_nonneg _ _ _ _ _ _))
     (fun a => respAllScaleMax_nonneg P γ jStar F t a)
     (fun a => weakOptimizerEnergy_nonneg _ _ _)
     (fun a => Response.blockVecDot_self_nonneg _)
@@ -442,25 +425,19 @@ theorem respWeakEnergyOf_minus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ 
   -- identify the integral with the per-family weak energy
   have hEq : respWeakEnergyOf P (respGrid jStar F) t (respM0 F) (respCoeffMinus F)
       (respYMinus P jStar F t e) u
-      = ∫ a, ((3 : ℝ) ^ (-((t : ℝ) / 2)) *
-          besovSeminorm t (fun n z =>
+      = ∫ a, ((3 : ℝ) ^ (-((t : ℝ) / 2)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
                 (optimizerField (respCoeffMinus F a) (u a)) -
                 respYMinus P jStar F t e))) ^ 2 ∂P := by
-    have hpt : ∀ a : CoeffSpace d,
-        ((3 : ℝ) ^ (-((t : ℝ) / 2)) *
-          besovSeminorm t (fun n z =>
+    have hpt : ∀ a : CoeffSpace d, ((3 : ℝ) ^ (-((t : ℝ) / 2)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
-                (optimizerField (respCoeffMinus F a) (u a)) -
-                respYMinus P jStar F t e))) ^ 2
-        = (3 : ℝ) ^ (-(t : ℝ)) *
-          besovSeminorm t (fun n z =>
+                (optimizerField (respCoeffMinus F a) (u a)) - respYMinus P jStar F t e))) ^ 2
+        = (3 : ℝ) ^ (-(t : ℝ)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
-                (optimizerField (respCoeffMinus F a) (u a)) -
-                respYMinus P jStar F t e)) ^ 2 := by
+                (optimizerField (respCoeffMinus F a) (u a)) - respYMinus P jStar F t e)) ^ 2 := by
       intro a
       rw [mul_pow, rpow_half_sq]
     simp only [hpt]
@@ -508,34 +485,23 @@ carry
 `η^{1/Q}`, the old-scale tail carries `E[M^Q] + 3^{-2αH}` through the good/bad split at the
 cutoff `1`, and the random-to-annealed recentring carries `η^{2/Q}`; the product
 `K_0^2 (L^+)^2` is then turned into `C κ_s` by the calibrated-block and load bounds. -/
-theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1)
-    (S : SelectionData) (hS : S.Selects d γ) (Cc Ce Cl Cm Cs : ℝ) (hCc : 0 < Cc)
-    (hCe : 0 < Ce) (hCl : 0 < Cl) (hCm : 0 < Cm) (hCs : 0 < Cs) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ (C : ℝ) (CH : ℕ → ℝ), 0 < C ∧ (∀ n : ℕ, 0 < CH n) ∧
-      ∀ (ε σ : ℝ), ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε →
-        ∀ (Cglob Cprof Bresp : ℝ), 0 ≤ Cglob →
-          ∀ (H : ℕ) (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (Kg : ℝ)
-            (Src : CoeffSpace d → ℝ) (B : ℝ) (jStar : ℕ) (F : BlockMat d) (s t : ℤ),
-            RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ Kg Src B jStar F s t →
-            RespCalibrated Cc P jStar F s t →
-            ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2) →
-              Cprof * σ ^ ((1 - γ) / 8) ≤ η →
-              RespSourceSmall d γ Cs η E F jStar s t →
-              ∫ a, respAllScaleAbs P γ jStar F t a ^ bigQ d γ ∂P ≤ Cm * η →
-              ∀ e : Vec d, vecDot e e = 1 →
-                RespEnergyDefect Ce P jStar F s t e →
-                RespLoadMean Cl P jStar F s t e →
-                ∀ (u : (a : CoeffSpace d) →
-                    AHarmonicFunction (respCoeffPlus F a)
-                      (HighContrast.adaptedCell (respGrid jStar F) t)),
-                  (∀ a, IsResponseMaximizer (HighContrast.adaptedCell (respGrid jStar F) t)
-                    (respP (respMean P jStar F t) e) (respqPlus P jStar F t e)
-                    (respCoeffPlus F a) (u a)) →
-                  respWeakEnergyOf P (respGrid jStar F) t (respM0 F) (respCoeffPlus F)
-                      (respYPlus P jStar F t e) u ≤
-                    (C * ((3 : ℝ) ^ (-(Quenched.contrastAlpha γ * (H : ℝ))) +
-                        CH H * η ^ ((1 : ℝ) / (2 * (bigQ d γ : ℝ)))) *
-                      Real.sqrt (respKappa P jStar F s)) ^ 2 := by
+theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S :
+    SelectionData) (hS : S.Selects d γ) (Cc Ce Cl Cm Cs : ℝ) (hCc : 0 < Cc) (hCe : 0 < Ce) (hCl :
+    0 < Cl) (hCm : 0 < Cm) (hCs : 0 < Cs) : ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ (C : ℝ) (CH : ℕ → ℝ), 0 < C ∧
+    (∀ n : ℕ, 0 < CH n) ∧ ∀ (ε σ : ℝ), ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → ∀
+    (Cglob Cprof Bresp : ℝ), 0 ≤ Cglob → ∀ (H : ℕ) (P : Measure (CoeffSpace d)) (E : BlockMat d)
+    (Ψ : ℝ → ℝ) (Kg : ℝ) (Src : CoeffSpace d → ℝ) (B : ℝ) (jStar : ℕ) (F : BlockMat d) (s t : ℤ),
+    RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ Kg Src B jStar F s t → RespCalibrated Cc P
+    jStar F s t → ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2) → Cprof * σ ^ ((1 - γ) / 8) ≤ η →
+    RespSourceSmall d γ Cs η E F jStar s t → ∫ a, respAllScaleAbs P γ jStar F t a ^ bigQ d γ ∂P ≤
+    Cm * η → ∀ e : Vec d, vecDot e e = 1 → RespEnergyDefect Ce P jStar F s t e → RespLoadMean Cl P
+    jStar F s t e → ∀ (u : (a : CoeffSpace d) → AHarmonicFunction (respCoeffPlus F a)
+    (HighContrast.adaptedCell (respGrid jStar F) t)), (∀ a, IsResponseMaximizer
+    (HighContrast.adaptedCell (respGrid jStar F) t) (respP (respMean P jStar F t) e) (respqPlus P
+    jStar F t e) (respCoeffPlus F a) (u a)) → respWeakEnergyOf P (respGrid jStar F) t (respM0 F)
+    (respCoeffPlus F) (respYPlus P jStar F t e) u ≤ (C * ((3 : ℝ) ^ (-(Quenched.contrastAlpha γ *
+    (H : ℝ))) + CH H * η ^ ((1 : ℝ) / (2 * (bigQ d γ : ℝ)))) * Real.sqrt (respKappa P jStar F s))
+    ^ 2 := by
   classical
   let : NeZero d := ⟨by omega⟩
   have hQ2 : 2 ≤ bigQ d γ := bigQ_two_le d γ hγ
@@ -561,8 +527,7 @@ theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
   set kk : ℝ := 1 / (1 - (3 : ℝ) ^ (-(1 / 2 : ℝ))) with hkkdef
   have hcc0 : 0 ≤ cc := by
     rw [hccdef]; exact le_of_lt (div_pos (by norm_num) (by linarith only [hrho1]))
-  have hkk0 : 0 ≤ kk := by
-    rw [hkkdef]; exact le_of_lt (div_pos one_pos one_sub_rpow_pos)
+  have hkk0 : 0 ≤ kk := by rw [hkkdef]; exact le_of_lt (div_pos one_pos one_sub_rpow_pos)
   refine ⟨max (max Csrc7 CsrcA) Csrc8, lt_max_of_lt_left (lt_max_of_lt_left hCsrc7), ?_⟩
   refine ⟨Real.sqrt (C11 * (6 * cc ^ 2) + 1),
     fun n => Real.sqrt (C11 * (3 * (256 * DD n + 2 * cc ^ 2 * Cm + kk ^ 2 * C10)) + 1), ?_, ?_, ?_⟩
@@ -631,8 +596,7 @@ theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
         ≤ respAllScaleAbs P γ jStar F t a ^ bigQ d γ := by
       filter_upwards [hMabs] with a hle
       exact pow_le_pow_left₀ (respAllScaleMax_nonneg P γ jStar F t a) hle _
-    have hcmp := integral_mono_of_nonneg
-      (Filter.Eventually.of_forall fun a =>
+    have hcmp := integral_mono_of_nonneg (Filter.Eventually.of_forall fun a =>
         pow_nonneg (respAllScaleMax_nonneg P γ jStar F t a) (bigQ d γ)) hAint hpow
     have : Cm * η ≤ Cm * zz := mul_le_mul_of_nonneg_left hηzz hCm.le
     linarith only [hcmp, hMQ, this]
@@ -643,19 +607,15 @@ theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
     have hstep : C10 * (respK0SqPlus P jStar F t * respLsqPlus P jStar F t e) *
         η ^ ((2 : ℝ) / (bigQ d γ : ℝ))
         ≤ C10 * (respK0SqPlus P jStar F t * respLsqPlus P jStar F t e) * zz :=
-      mul_le_mul_of_nonneg_left
-        (rpow_two_le_one η hη.1 hη1 (bigQ d γ : ℝ) hQR)
-        (by positivity)
+      mul_le_mul_of_nonneg_left (rpow_two_le_one η hη.1 hη1 (bigQ d γ : ℝ) hQR) (by positivity)
     linarith only [hcle0, hstep]
   -- the engine
-  have heng := weakEstimate_arith_engine P (bigQ d γ) hQ2
-    (fun a => (3 : ℝ) ^ (-((t : ℝ) / 2)) *
+  have heng := weakEstimate_arith_engine P (bigQ d γ) hQ2 (fun a => (3 : ℝ) ^ (-((t : ℝ) / 2)) *
       besovSeminorm t (fun n z =>
         blockMatVecMul (blockSqrt (respM0 F))
           (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
             (optimizerField (respCoeffPlus F a) (u a)) - respYPlus P jStar F t e)))
-    (fun a => weakCellSum (respGrid jStar F) t H (respEhatPlus P jStar F t)
-        (respCoeffPlus F a) +
+    (fun a => weakCellSum (respGrid jStar F) t H (respEhatPlus P jStar F t) (respCoeffPlus F a) +
       weakAverageSum (respGrid jStar F) t H (Quenched.contrastRho γ) (respEhatPlus P jStar F t)
         (respCoeffPlus F a))
     (fun a => respAllScaleMax P γ jStar F t a)
@@ -665,8 +625,7 @@ theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
     (respK0SqPlus P jStar F t) (respLsqPlus P jStar F t e) θ zz cc kk (DD H) Cm C10
     hK00 hL0 hθ0 hcc0 hkk0
     (fun a => mul_nonneg (Real.rpow_nonneg (by norm_num) _) (besovSeminorm_nonneg _ _))
-    (fun a => add_nonneg (weakCellSum_nonneg _ _ _ _ _)
-      (weakAverageSum_nonneg _ _ _ _ _ _))
+    (fun a => add_nonneg (weakCellSum_nonneg _ _ _ _ _) (weakAverageSum_nonneg _ _ _ _ _ _))
     (fun a => respAllScaleMax_nonneg P γ jStar F t a)
     (fun a => weakOptimizerEnergy_nonneg _ _ _)
     (fun a => Response.blockVecDot_self_nonneg _)
@@ -678,26 +637,19 @@ theorem respWeakEnergyOf_plus_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
     hEsq hSint hSle hMint hMle hcint hcle
   -- identify the integral with the per-family weak energy
   have hEq : respWeakEnergyOf P (respGrid jStar F) t (respM0 F) (respCoeffPlus F)
-      (respYPlus P jStar F t e) u
-      = ∫ a, ((3 : ℝ) ^ (-((t : ℝ) / 2)) *
-          besovSeminorm t (fun n z =>
+      (respYPlus P jStar F t e) u = ∫ a, ((3 : ℝ) ^ (-((t : ℝ) / 2)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
                 (optimizerField (respCoeffPlus F a) (u a)) -
                 respYPlus P jStar F t e))) ^ 2 ∂P := by
-    have hpt : ∀ a : CoeffSpace d,
-        ((3 : ℝ) ^ (-((t : ℝ) / 2)) *
-          besovSeminorm t (fun n z =>
+    have hpt : ∀ a : CoeffSpace d, ((3 : ℝ) ^ (-((t : ℝ) / 2)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
-                (optimizerField (respCoeffPlus F a) (u a)) -
-                respYPlus P jStar F t e))) ^ 2
-        = (3 : ℝ) ^ (-(t : ℝ)) *
-          besovSeminorm t (fun n z =>
+                (optimizerField (respCoeffPlus F a) (u a)) - respYPlus P jStar F t e))) ^ 2
+        = (3 : ℝ) ^ (-(t : ℝ)) * besovSeminorm t (fun n z =>
             blockMatVecMul (blockSqrt (respM0 F))
               (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) z)
-                (optimizerField (respCoeffPlus F a) (u a)) -
-                respYPlus P jStar F t e)) ^ 2 := by
+                (optimizerField (respCoeffPlus F a) (u a)) - respYPlus P jStar F t e)) ^ 2 := by
       intro a
       rw [mul_pow, rpow_half_sq]
     simp only [hpt]

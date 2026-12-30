@@ -120,12 +120,12 @@ theorem IsCloseTo.exists_mem_starProjection_eq_and_norm_sq_le
       fun r => T.starProjection_apply_mem _
   have hform (r : T) : RCLike.re ⟪(f r : E), (r : E)⟫_𝕜 = ‖S.starProjection r‖ ^ 2 := by
     change RCLike.re ⟪T.starProjection (S.starProjection r), (r : E)⟫_𝕜 = _
-    rw [T.inner_starProjection_left_eq_right, T.starProjection_eq_self_iff.mpr r.2,
+    rw [T.inner_starProjection_left_eq_right, T.starProjection_eq_self_iff.mpr r.property,
       S.re_inner_starProjection_eq_normSq, ← Submodule.norm_coe, ← S.starProjection_apply]
   have hinj : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro r hr
-    have h1 := hv r r.2
+    have h1 := hv r r.property
     have h2 := hform r
     rw [hr, ZeroMemClass.coe_zero, inner_zero_left, map_zero] at h2
     have : ‖(r : E)‖ ^ 2 ≤ 0 := by nlinarith
@@ -133,7 +133,7 @@ theorem IsCloseTo.exists_mem_starProjection_eq_and_norm_sq_le
   obtain ⟨r, hr⟩ := (LinearMap.injective_iff_surjective.mp hinj) ⟨t, ht⟩
   have hrt : T.starProjection (S.starProjection r) = t := congrArg Subtype.val hr
   -- `(1 - δ) ‖r‖² ≤ ‖P_S r‖² = re ⟪t, r⟫ ≤ ‖t‖ ‖r‖`
-  have h1 := hv r r.2
+  have h1 := hv r r.property
   have h2 : ‖S.starProjection r‖ ^ 2 ≤ ‖t‖ * ‖(r : E)‖ := by
     rw [← hform r]
     refine (RCLike.re_le_norm _).trans ?_

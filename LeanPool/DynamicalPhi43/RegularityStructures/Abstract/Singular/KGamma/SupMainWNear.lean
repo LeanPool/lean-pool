@@ -65,7 +65,7 @@ theorem exists_abs_kGammaS_apply_emb_le_win_near (𝒯 : RegularityStructure ι)
       ∀ (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
         (V : Submodule ℝ (ι → ℝ)), (∀ z, f z ∈ V) →
         (∀ a ∈ V, ∀ kk : PolyIndex N', I a (P.emb kk) = 0) →
-      ∀ {x : ParabolicSpace}, x ∈ timeSlab T → ∀ kk : PolyIndex N', kk.1 = k →
+      ∀ {x : ParabolicSpace}, x ∈ timeSlab T → ∀ kk : PolyIndex N', kk.val = k →
       |M.kGammaS h P I γ f x (P.emb kk)| ≤
         C * (max 1 CGam * CPi) * Cf * singularWeight timeZeroDist x ^ (min α η + 2 - multiDeg k) :=
           by
@@ -78,7 +78,7 @@ theorem exists_abs_kGammaS_apply_emb_le_win_near (𝒯 : RegularityStructure ι)
   obtain ⟨hsum, hb⟩ := hC M f T Cf CPi CGam S hM hx
   rw [kGammaS_apply_emb_growth M hh G S.hdeg P I (S.hfT x) kk (hIp _ (hfV x) kk) hkγ
     hsum]
-  have hfac : (1 : ℝ) ≤ multiFactorial kk.1 := by exact_mod_cast multiFactorial_pos kk.1
+  have hfac : (1 : ℝ) ≤ multiFactorial kk.val := by exact_mod_cast multiFactorial_pos kk.val
   rw [abs_div, abs_of_pos (lt_of_lt_of_le one_pos hfac)]
   exact (div_le_self (abs_nonneg _) hfac).trans hb
 

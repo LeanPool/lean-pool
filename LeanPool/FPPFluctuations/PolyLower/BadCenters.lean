@@ -84,7 +84,7 @@ theorem exists_badCenter_version (X : Setting.{u} 1) {m M : ℝ} (hm : 0 < m)
   · rintro ⟨x, hx, y, hy, hxy⟩
     let W := {a : A × A | X.passTime ω a.1 a.2 < dist (a.1 : Pt 1) a.2 - η}
     have hcoe : Continuous (fun a : A × A => ((a.1 : Pt 1), (a.2 : Pt 1))) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp
+      (continuous_subtypeVal.comp continuous_fst).prodMk (continuous_subtypeVal.comp
       continuous_snd)
     have hOpen : IsOpen W := isOpen_lt ((Proofs.Profiles.continuous_passTime (fun ω x => (hX ω x).2)
     ω).comp hcoe)

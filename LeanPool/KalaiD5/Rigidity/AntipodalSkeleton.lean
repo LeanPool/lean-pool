@@ -150,7 +150,7 @@ theorem ApexChoice.exists_isAntipodal {P : Set E} (hP : PolytopeSet P) (hc : Cen
   have hσrank : ∀ C, (σ C).rank = C.rank := fun C ↦ Face.rank_eq_of_coe_eq_neg rfl
   have hfix : ∀ C ∈ {C : Face P | C.rank = 3}, σ C ≠ C := by
     intro C (hC : C.rank = 3) h
-    obtain ⟨x, hx⟩ : (C : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h' ↦ by
+    obtain ⟨x, hx⟩ : (C : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h' ↦ by
       rw [(Face.rank_eq_zero_iff C).2 h'] at hC
       omega
     have hx' : -x ∈ (C : Set E) := by
@@ -183,7 +183,7 @@ theorem twoSkeleton_restrict_inter_neg_eq_empty {P : Set E} (hc : CentralAt 0 P)
     twoSkeleton (F : Set E) (a.restrict F) ∩ twoSkeleton (F' : Set E) (a.restrict F') = ∅ := by
   refine eq_empty_of_forall_notMem fun e ⟨he, he'⟩ ↦ ?_
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     have hx := (mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_left x y)).1
     have hx' := (mem_extremePoints_of_mem_twoSkeleton he' (Sym2.mem_mk_left x y)).1
     rw [h] at hx'
@@ -198,7 +198,7 @@ theorem map_neg_notMem_twoSkeleton_restrict {P : Set E} (hc : CentralAt 0 P) (a 
       e.map Neg.neg ∉ twoSkeleton (F : Set E) (a.restrict F) := by
   intro e he he'
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     have hx := (mem_extremePoints_of_mem_twoSkeleton he (Sym2.mem_mk_left x y)).1
     have hx' := (mem_extremePoints_of_mem_twoSkeleton he'
       (by rw [Sym2.map_mk]; exact Sym2.mem_mk_left (-x) (-y))).1

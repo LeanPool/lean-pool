@@ -65,7 +65,7 @@ theorem hereditarilyParacompact_ccc_normal_t1_perfectlyNormal {X : Type u} [Topo
       have himg : (emb '' S).Countable := hccc (emb '' S)
         (by
           rintro _ ⟨s, hs, rfl⟩
-          exact ⟨hUo.isOpenMap_subtype_val s (hSo s hs).1, (hSo s hs).2.image _⟩)
+          exact ⟨hUo.isOpenMap_subtypeVal s (hSo s hs).1, (hSo s hs).2.image _⟩)
         (by
           rintro _ ⟨s₁, hs₁, rfl⟩ _ ⟨s₂, hs₂, rfl⟩ hne
           exact (hSd hs₁ hs₂ fun h ↦ hne (congrArg emb h)).image
@@ -192,8 +192,8 @@ private theorem locallyFinite_refinement_upper_of_compact_orderTopology {X : Typ
       | k + 1 => C ∩ Subtype.val ⁻¹' Ioo (c k).val (c (k + 3)).val
     have hWo : ∀ n, IsOpen (W n) := by
       rintro (_ | k)
-      · exact hCo.inter (isOpen_Iio.preimage continuous_subtype_val)
-      · exact hCo.inter (isOpen_Ioo.preimage continuous_subtype_val)
+      · exact hCo.inter (isOpen_Iio.preimage continuous_subtypeVal)
+      · exact hCo.inter (isOpen_Ioo.preimage continuous_subtypeVal)
     have hWC : ∀ n, W n ⊆ C := by
       rintro (_ | k) <;> exact inter_subset_left
     let V : Set (Set Y) := ⋃ n : ℕ, (fun u ↦ u ∩ W n) '' (F n : Set (Set Y))
@@ -222,7 +222,7 @@ private theorem locallyFinite_refinement_upper_of_compact_orderTopology {X : Typ
     · intro y hy
       obtain ⟨m, hm⟩ := hc_cof_all y hy
       let t : Set Y := Subtype.val ⁻¹' Iio (c m).val
-      refine ⟨t, (isOpen_Iio.preimage continuous_subtype_val).mem_nhds hm, ?_⟩
+      refine ⟨t, (isOpen_Iio.preimage continuous_subtypeVal).mem_nhds hm, ?_⟩
       let S : Set (Set Y) :=
         ⋃ n ∈ Finset.range (m + 1), (fun u ↦ u ∩ W n) '' (F n : Set (Set Y))
       have hSfin : S.Finite :=
@@ -263,8 +263,8 @@ private theorem locallyFinite_refinement_class_of_compact_orderTopology {X : Typ
       invFun := fun y ↦ ⟨OrderDual.ofDual y.val, y.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := continuous_subtype_val.subtype_mk fun y ↦ y.property
-      continuous_invFun := continuous_subtype_val.subtype_mk fun y ↦ y.property }
+      continuous_toFun := continuous_subtypeVal.subtype_mk fun y ↦ y.property
+      continuous_invFun := continuous_subtypeVal.subtype_mk fun y ↦ y.property }
   let Ud : Set (Set Yd) := (fun u ↦ eY '' u) '' U
   have hUdo : ∀ u ∈ Ud, IsOpen u := by
     rintro _ ⟨u, hu, rfl⟩
@@ -370,7 +370,7 @@ theorem compact_linearlyOrderable_firstCountable_hereditarilyParacompact
     obtain ⟨W, hWo, rfl⟩ := isOpen_induced_iff.1 (hUo u huU)
     have hsub : ∀ {I : Set X}, IsOpen I → z.val ∈ I → I ⊆ W →
         (∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I) → cls y ∈ 𝓝 z := fun hIo hzI hIW hconv ↦ by
-      refine Filter.mem_of_superset ((hIo.preimage continuous_subtype_val).mem_nhds hzI) ?_
+      refine Filter.mem_of_superset ((hIo.preimage continuous_subtypeVal).mem_nhds hzI) ?_
       intro w hwI
       refine hRel_trans hzy ⟨{Subtype.val ⁻¹' W}, by simpa using huU, fun t ⟨ht1, ht2⟩ ↦ ?_⟩
       refine mem_iUnion₂.2 ⟨Subtype.val ⁻¹' W, Finset.mem_singleton_self _, hIW ?_⟩

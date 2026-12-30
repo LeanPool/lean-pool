@@ -113,8 +113,8 @@ def NativeKernelOperatorsAt (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (bw : ℝ
       G.IsContextCertified k → G.IsNatural M → G.IsShiftInvariant → m₀ + 1 ≤ G.level →
       ∀ (_hi : 1 ≤ G.level) (_hj : j₀ ≤ G.level),
       0 < D.eps (G.level - 1) → 0 < D.eps G.level → 0 < D.kap G.level →
-      G.IsSlotTransverse → (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
+      G.IsSlotTransverse → (∀ v : CompIn G.comps, 0 ≤ compReserve k v.val) →
+      (∀ v : CompIn G.comps, compReserve k v.val ≤ 2) →
       ∀ (P : ProvParams) (seedK freshK : ℕ → KernelSpec),
       (∀ v u γ, (G.kernelOf P seedK freshK v u γ).width = (G.fam.identity v u γ).record.width) →
       ∀ (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (a b ρ Sbound : ℝ) (π marker : CompIn G.comps → ℝ),
@@ -126,12 +126,12 @@ def NativeKernelOperatorsAt (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (bw : ℝ
       (∀ v u γ, IsSpatialRegularizerTorus ρ 0 Dm a b c
         (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ)) →
       ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = marker →
-      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-          (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ (D.kap G.level) n Dm,
+      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+          (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ (D.kap G.level) n Dm,
         R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val) ∧
         R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+          ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
         R.S = G.sysS P seedK freshK φ₀ hφ₀ ∧ R.π = (fun v => π v / w v ^ 2) ∧
         R.r = (fun v u γ => (G.kernelOf P seedK freshK v u γ).width) ∧ R.c = c ∧ R.θ = A * Sbound
 

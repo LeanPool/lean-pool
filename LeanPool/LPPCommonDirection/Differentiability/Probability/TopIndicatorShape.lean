@@ -108,7 +108,7 @@ private theorem real_expected_rate_ge_path_mean
     (x : Quadrant) :
     (∫ t : ℝ, t ∂ν) * ((x.1 : ℝ) + x.2) ≤ g x := by
   have hl := (tendsto_floor_pair_length (x.1 : ℝ) (x.2 : ℝ)
-    x.1.property x.2.property).mul_const (∫ t : ℝ, t ∂ν)
+    x.1.val_nonneg x.2.val_nonneg).mul_const (∫ t : ℝ, t ∂ν)
   rw [mul_comm ((x.1 : ℝ) + x.2)] at hl
   apply le_of_tendsto_of_tendsto' hl (hlim x)
   intro n

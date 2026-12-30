@@ -32,6 +32,6 @@ namespace LPP.NoThreeGeodesics
 
 /-- `ξ ⋅ e₁`, Section 2.1: the first coordinate of an interior direction. -/
 def directionCoordinate (ξ : Direction) : ℝ :=
-  ξ.1.1
+  ξ.val.1
 
 end LPP.NoThreeGeodesics

@@ -105,21 +105,21 @@ private theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_filling
       (Summable (fun i : Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))} ↦
         (volume
             (adaptedCellAt (Selection.normalizedRoot m)
-              (n - (i.1 : ℤ)) i.2.1)).toReal /
+              (n - (i.1 : ℤ)) i.2.val)).toReal /
             (volume (adaptedCellTranslate (roundedGrid l m) j y)).toReal *
           Transport.coeffSpaceDoubledResponse
             (adaptedCellAt (Selection.normalizedRoot m)
-              (n - (i.1 : ℤ)) i.2.1) a P Q) →
+              (n - (i.1 : ℤ)) i.2.val) a P Q) →
         Transport.coeffSpaceDoubledResponse
             (adaptedCellTranslate (roundedGrid l m) j y) a P Q ≤
           ∑' i : Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))},
             (volume
                 (adaptedCellAt (Selection.normalizedRoot m)
-                  (n - (i.1 : ℤ)) i.2.1)).toReal /
+                  (n - (i.1 : ℤ)) i.2.val)).toReal /
               (volume (adaptedCellTranslate (roundedGrid l m) j y)).toReal *
             Transport.coeffSpaceDoubledResponse
               (adaptedCellAt (Selection.normalizedRoot m)
-                (n - (i.1 : ℤ)) i.2.1) a P Q) := by
+                (n - (i.1 : ℤ)) i.2.val) a P Q) := by
   classical
   let hp := Recurrence.posDef_roundedGrid hl hm
   let hq := normalizedRoot_posDef_of_posDef hm
@@ -129,16 +129,16 @@ private theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_filling
   intro hsum
   let I := Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))}
   let c : I → Set (Vec d) := fun i ↦
-    adaptedCellAt (Selection.normalizedRoot m) (n - (i.1 : ℤ)) i.2.1
+    adaptedCellAt (Selection.normalizedRoot m) (n - (i.1 : ℤ)) i.2.val
   let : Countable I := inferInstance
   have hc : ∀ i : I, IsOpenBoundedConvexDomain (c i) := fun i ↦
-    hdom _ _ i.2.2
+    hdom _ _ i.2.property
   have hcsub : ∀ i : I,
       c i ⊆ adaptedCellTranslate (roundedGrid l m) j y := fun i ↦
-    hsub _ _ i.2.2
+    hsub _ _ i.2.property
   have hcpair : Pairwise fun i k : I ↦ Disjoint (c i) (c k) := by
     intro i k hik
-    apply hdisj _ _ _ i.2.2 _ k.2.2
+    apply hdisj _ _ _ i.2.property _ k.2.property
     intro heq
     apply hik
     rcases i with ⟨u, w⟩
@@ -163,7 +163,7 @@ private theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_filling
       refine Set.mem_iUnion.mpr
         ⟨n - (u : ℤ), Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
       · exact Set.mem_Iic.mpr (by omega)
-      · exact Set.mem_iUnion.mpr ⟨w.1, Set.mem_iUnion.mpr ⟨w.2, hx⟩⟩
+      · exact Set.mem_iUnion.mpr ⟨w.val, Set.mem_iUnion.mpr ⟨w.property, hx⟩⟩
     · intro hx
       obtain ⟨r, hr⟩ := Set.mem_iUnion.mp hx
       obtain ⟨hrn, hr⟩ := Set.mem_iUnion.mp hr
@@ -238,11 +238,11 @@ theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_rowMajorant
   let term : I → ℝ := fun i ↦
     (volume
         (adaptedCellAt (Selection.normalizedRoot m)
-          (n - (i.1 : ℤ)) i.2.1)).toReal /
+          (n - (i.1 : ℤ)) i.2.val)).toReal /
       (volume (adaptedCellTranslate (roundedGrid l m) j y)).toReal *
       Transport.coeffSpaceDoubledResponse
         (adaptedCellAt (Selection.normalizedRoot m)
-          (n - (i.1 : ℤ)) i.2.1) a P Q
+          (n - (i.1 : ℤ)) i.2.val) a P Q
   let rowBound : ℕ → ℝ := fun u ↦
     if u = 0 then 1 else
       6 * (d : ℝ) * Real.sqrt d *
@@ -293,22 +293,22 @@ theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_rowMajorant
     intro i
     have hresponse0 : 0 ≤ Transport.coeffSpaceDoubledResponse
         (adaptedCellAt (Selection.normalizedRoot m)
-          (n - (i.1 : ℤ)) i.2.1) a P Q := by
+          (n - (i.1 : ℤ)) i.2.val) a P Q := by
       have heq : Transport.coeffSpaceDoubledResponse
           (adaptedCellAt (Selection.normalizedRoot m)
-            (n - (i.1 : ℤ)) i.2.1) a P Q =
+            (n - (i.1 : ℤ)) i.2.val) a P Q =
           Book.Ch02.doubledResponseJ
-            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)
+            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)
             (a.coeffOn
-              (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)) P Q := by
+              (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)) P Q := by
         simpa only [Response.adaptedDomainAt_carrier] using
           Transport.coeffSpaceDoubledResponse_eq_doubledResponseJ
-            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1) a P Q
+            (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val) a P Q
       rw [heq]
       exact Book.Ch02.doubledResponseJ_nonneg
-        (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.1)
+        (Response.adaptedDomainAt hq (n - (i.1 : ℤ)) i.2.val)
         (a.coeffOn (Response.adaptedDomainAt hq
-          (n - (i.1 : ℤ)) i.2.1)) P Q
+          (n - (i.1 : ℤ)) i.2.val)) P Q
     exact mul_nonneg
       (div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hresponse0
   have hrowTerm : ∀ u : ℕ,
@@ -324,7 +324,7 @@ theorem exists_coeffSpaceDoubledResponse_roundedGrid_le_rowMajorant
         Transport.coeffSpaceDoubledResponse
           (adaptedCellAt (Selection.normalizedRoot m)
             (n - (u : ℤ)) w) a P Q
-    change (∑ w : {w // w ∈ Z (n - (u : ℤ))}, rowTerm w.1) ≤ _
+    change (∑ w : {w // w ∈ Z (n - (u : ℤ))}, rowTerm w.val) ≤ _
     rw [← Finset.sum_subtype (Z (n - (u : ℤ))) (fun _ ↦ Iff.rfl) rowTerm]
     exact Entry.sum_weight_mul_le (hB0 (n - (u : ℤ)))
       (fun w hw ↦ hcellCoeff u w hw) (hrowWeight u)

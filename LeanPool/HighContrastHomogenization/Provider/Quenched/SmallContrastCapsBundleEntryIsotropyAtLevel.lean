@@ -50,24 +50,19 @@ theorem profile_caps_bundle_entry_of_block_at_level [NeZero d]
     {rho : ℝ} (hrho0 : 0 < rho) (hrho1 : rho < 1)
     {s t : ℤ} (hst : s ≤ t) (Hw : ℕ) (hstart : lAl ≤ t - (Hw : ℤ))
     {G : ℕ}
-    (hgeomS : ∀ k : ℤ, k ≤ s →
-      ∀ w ∈ Response.alignedIndex (roundedGrid lAl mAl) k s,
-        adaptedCellAt (roundedGrid lAl mAl) k w ⊆
-          centeredCube d (t + (G : ℤ)))
+    (hgeomS : ∀ k : ℤ, k ≤ s → ∀ w ∈ Response.alignedIndex (roundedGrid lAl mAl) k s,
+        adaptedCellAt (roundedGrid lAl mAl) k w ⊆ centeredCube d (t + (G : ℤ)))
     {sK : ℤ} (hsK : growthBar K ≤ (3 : ℝ) ^ sK)
     (hDelta : 0 ≤ t + (G : ℤ) - 1 - sK)
     (hentry : sourceMomentTwo K ≤ (3 : ℝ) ^ (t + (G : ℤ) - sK))
     (hintAll : ∀ k : ℤ, HasFiniteAdaptedMean P (roundedGrid lAl mAl) k)
     (hEt : Book.Ch02.BlockPosDef (adaptedMean P (roundedGrid lAl mAl) t))
     {S0 SStar0 K0 : Mat d} (hS0 : S0.PosDef) (hStar0 : SStar0.PosDef)
-    (hform : toFullBlockMat (adaptedMean P (roundedGrid lAl mAl) t) =
-      schurBlock S0 SStar0 K0)
+    (hform : toFullBlockMat (adaptedMean P (roundedGrid lAl mAl) t) = schurBlock S0 SStar0 K0)
     {eps : ℝ} (hpos : 0 < eps) (heps1 : eps ≤ 1)
     (htr : (d : ℝ) * (schurHattedContrast S0 SStar0 - 1) ≤ eps)
     {kap : ℝ} (hkap0 : 0 ≤ kap)
-    (hcomp : ∀ X : BlockVec d,
-      blockVecDot X (blockMatVecMul E X) ≤
-        kap * blockVecDot X
+    (hcomp : ∀ X : BlockVec d, blockVecDot X (blockMatVecMul E X) ≤ kap * blockVecDot X
           (blockMatVecMul (adaptedMean P (roundedGrid lAl mAl) t) X))
     {k0 : ℤ} {cIso : ℝ} (hcIso : 0 ≤ cIso)
     (hiso : ∀ k : ℤ, k0 ≤ k → k ≤ s →
@@ -87,9 +82,7 @@ theorem profile_caps_bundle_entry_of_block_at_level [NeZero d]
     (hV : ∀ j : ℕ, j ≤ Hw → 0 ≤ V j) (hV0 : 0 ≤ V0)
     (hDr0 : ∀ j : ℕ, j ≤ Hw → 0 ≤ Dr j)
     (hVmean : 0 ≤ Vmean)
-    (hvar : ∀ j : ℕ, j ≤ Hw →
-      scaleVariance P (roundedGrid lAl mAl)
-        F (t - (j : ℤ)) ≤
+    (hvar : ∀ j : ℕ, j ≤ Hw → scaleVariance P (roundedGrid lAl mAl) F (t - (j : ℤ)) ≤
         ENNReal.ofReal (V j))
     (hvart : scaleVariance P (roundedGrid lAl mAl)
       F t ≤ ENNReal.ofReal V0)

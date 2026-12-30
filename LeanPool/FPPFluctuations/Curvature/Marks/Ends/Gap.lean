@@ -133,9 +133,9 @@ private theorem ends_gap_logarithmic_bound {h₀ n Q A g : ℝ}
         rw [Real.rpow_add (zero_lt_one.trans_le hlog), Real.rpow_one, mul_comm]]
       ring
 
-/-- The class gap is bounded by the initial-profile oscillation with overwhelming probability. -/
-theorem levelGap_le_holdsWOP_of_inputs
-    (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_ae_levelMin_eq` in `levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev AeLevelMinEqInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
@@ -148,8 +148,12 @@ theorem levelGap_le_holdsWOP_of_inputs
           ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19)) pr ω i y) ∧
         (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω =
           ((groupValue (k ^ 19) pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
-            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)))
-    (h_layeredProfile_sub_linearExit_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal))
+
+/-- The statement assumed as `h_layeredProfile_sub_linearExit_of_useful` in
+`levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev LayeredProfileSubLinearExitOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (ζ : ℝ) (_hζ : 0 < ζ) (_hζ' : ζ < 1 / 100) (B r : ℝ) (_hB : 0 < B) (_hr : 1 ≤ r),
@@ -161,8 +165,12 @@ theorem levelGap_le_holdsWOP_of_inputs
       let Y := ⌊((k : ℝ) ^ 20) ^ B⌋
       Integrable (fun ω => (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r) P ∧
       ∫ ω, (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r ∂P ≤
-        C * (((k : ℝ) ^ 20) ^ (1 / 12 : ℝ)) ^ r)
-    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        C * (((k : ℝ) ^ 20) ^ (1 / 12 : ℝ)) ^ r
+
+/-- The statement assumed as `h_respTilt_slope_scales_of_useful` in
+`levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev RespTiltSlopeScalesOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
@@ -173,8 +181,11 @@ theorem levelGap_le_holdsWOP_of_inputs
         (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
           c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
         (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
-          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
-    (h_profile_holder_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t)
+
+/-- The statement assumed as `h_profile_holder_of_useful` in `levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev ProfileHolderOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (α : ℝ) (_hα : 0 < α) (_hα' : α < 1 / 2),
     ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
@@ -187,15 +198,22 @@ theorem levelGap_le_holdsWOP_of_inputs
           v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
           |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
             linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ≤
-        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ)))
+
+/-- The statement assumed as `h_scaleR_growth` in `levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_layeredProfile_finite_groupValue_eq_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_layeredProfile_finite_groupValue_eq_of_useful` in
+`levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev LayeredProfileFiniteGroupValueEqOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ m : ℕ, 1 ≤ m →
@@ -205,16 +223,20 @@ theorem levelGap_le_holdsWOP_of_inputs
         ∀ I : Finset ℤ, I.Nonempty → ∀ (f : ℤ → ℝ) (s : ℤ),
           ((groupValue (k ^ 19) m (respTilt μ k t x) I f s ω : ℝ) : EReal) =
             ⨅ y ∈ I, (((f y : ℝ) : EReal) +
-              layeredProfile (k ^ 19) m (respTilt μ k t x) ω (y - s)))
-    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              layeredProfile (k ^ 19) m (respTilt μ k t x) ω (y - s))
+
+/-- The statement assumed as `h_exists_abs_deriv_slopeCost_le_of_useful` in
+`levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
+
+/-- The conclusion of `levelGap_le_holdsWOP_of_inputs`. -/
+private abbrev LevelGapLeHoldsWOPOfInputsConclusion (F : Measure ℝ≥0) (μ : PtNorm 1)
+    (h₀ : ℝ) : Prop :=
     ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
       pr.q = respTilt μ k t x →
@@ -228,7 +250,64 @@ theorem levelGap_le_holdsWOP_of_inputs
         sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
         |levelGap μ t (k ^ 19) pr (primaryField ω)| ≤
           Real.log ((k : ℝ) ^ 20) ^ B' * ((k : ℝ) ^ 20) ^ (h₀ / 40000) * scaleR μ ((k : ℝ) ^ 20) t
-            := by
+
+
+private theorem levelGap_le_holdsWOP_of_inputs_core_hbound (μ : PtNorm (1 : ℕ)) (h₀ : ℝ)
+    (hh₀ : (0 : ℝ) < h₀) (hh₀' : h₀ < (1 / 10000 : ℝ)) (k₁ k₂ k₃ : ℕ) (g : ℝ) (_hg : (0 : ℝ) < g)
+    (hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → g * (s / r) ^ (1
+        / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ g * s ^
+        (1 / 4 : ℝ) ≤ scaleR μ s t) (U : ℝ)
+    (hupper : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → scaleR μ (1 : ℝ) t ≤ U) (k₄ k₅ k : ℕ) (t : ℝ)
+    (_ht : |t| ≤ (1 : ℝ)) (pr : LayerProblem)
+    (hsize : ∀ (J : Cls), ∀ y ∈ pr.grp J, |(↑y : ℝ)| ≤ ((↑k : ℝ) ^ (20 : ℕ)) ^ (h₀ / (20000 : ℝ))
+        * scaleW μ ((↑k : ℝ) ^ (20 : ℕ)) t)
+    (_hk : (2 : ℕ) ≤ k ∧ k₁ ≤ k ∧ k₂ ≤ k ∧ k₃ ≤ k ∧ k₄ ≤ k ∧ k₅ ≤ k) :
+    let n : ℝ := (↑k : ℝ) ^ (20 : ℕ)
+    let Q : ℝ := scaleR μ n t
+    let _a : ℝ := h₀ / (20000 : ℝ)
+    ∀ (_hkR : (2 : ℝ) ≤ (↑k : ℝ)) (_hkone : (1 : ℝ) ≤ (↑k : ℝ)) (_hn : (1 : ℝ) ≤ n)
+      (_hnpos : (0 : ℝ) < n) (_ht' : |t| ≤ (5 / 4 : ℝ)) (_hQlower : g * n ^ (1 / 4 : ℝ) ≤ Q)
+      (_hQ : (0 : ℝ) < Q) (_hUbig : U ^ (2 : ℕ) ≤ (↑k : ℝ) ^ (20 : ℕ)) (Jc : Cls) (y : ℤ)
+      (_hy : y ∈ pr.grp Jc),
+    y ∈ Finset.Icc (-⌊n ^ (3 : ℝ)⌋) ⌊n ^ (3 : ℝ)⌋ := by
+  intro n Q a hkR hkone hn hnpos ht' hQlower hQ hUbig Jc y hy
+  have hQup := (hgrowth t ht' 1 n le_rfl hn).2.1
+  rw [div_one] at hQup
+  have hW : scaleW μ n t ≤ n * U ^ 2 := by
+    unfold scaleW
+    calc
+      Q ^ 2 ≤ (Real.sqrt n * U) ^ 2 :=
+        pow_le_pow_left₀ hQ.le (hQup.trans
+          (mul_le_mul_of_nonneg_left (hupper t ht') (Real.sqrt_nonneg _))) 2
+      _ = _ := by rw [mul_pow, Real.sq_sqrt hnpos.le]
+  have h := calc
+    |(y : ℝ)| ≤ n ^ a * scaleW μ n t := hsize Jc y hy
+    _ ≤ n ^ a * (n * n) :=
+      mul_le_mul_of_nonneg_left (hW.trans (mul_le_mul_of_nonneg_left hUbig hnpos.le)) (by
+        positivity)
+    _ ≤ n ^ (3 : ℝ) := by
+      rw [← pow_two n, ← Real.rpow_natCast n 2, ← Real.rpow_add hnpos]
+      exact Real.rpow_le_rpow_of_exponent_le hn (by dsimp [a]; linarith)
+  obtain ⟨hl, hu⟩ := abs_le.mp h
+  rw [Finset.mem_Icc, neg_le]
+  exact ⟨Int.le_floor.mpr (by rw [Int.cast_neg]; linarith only [hl]),
+    Int.le_floor.mpr hu⟩
+
+/-- The proof of `levelGap_le_holdsWOP_of_inputs`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem levelGap_le_holdsWOP_of_inputs_core (h_ae_levelMin_eq : AeLevelMinEqInput)
+    (h_layeredProfile_sub_linearExit_of_useful : LayeredProfileSubLinearExitOfUsefulInput)
+    (h_respTilt_slope_scales_of_useful : RespTiltSlopeScalesOfUsefulInput)
+    (h_profile_holder_of_useful : ProfileHolderOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput)
+    (h_layeredProfile_finite_groupValue_eq_of_useful :
+      LayeredProfileFiniteGroupValueEqOfUsefulInput)
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ExistsAbsDerivSlopeCostLeOfUsefulInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
+    LevelGapLeHoldsWOPOfInputsConclusion F μ h₀ := by
+  unfold LevelGapLeHoldsWOPOfInputsConclusion
   obtain ⟨k₁, hlevel⟩ := h_ae_levelMin_eq F hU P hP μ hμ
   obtain ⟨k₂, hprof⟩ := h_layeredProfile_finite_groupValue_eq_of_useful F hU P hP μ hμ
   obtain ⟨_, K, _, hK, k₃, htilt⟩ := h_respTilt_slope_scales_of_useful F hU P hP μ hμ
@@ -294,27 +373,8 @@ theorem levelGap_le_holdsWOP_of_inputs
     constructor <;> linarith only [hl, hu]
   have hbound (Jc : Cls) {y : ℤ} (hy : y ∈ pr.grp Jc) :
       y ∈ Finset.Icc (-⌊n ^ (3 : ℝ)⌋) ⌊n ^ (3 : ℝ)⌋ := by
-    have hQup := (hgrowth t ht' 1 n le_rfl hn).2.1
-    rw [div_one] at hQup
-    have hW : scaleW μ n t ≤ n * U ^ 2 := by
-      unfold scaleW
-      calc
-        Q ^ 2 ≤ (Real.sqrt n * U) ^ 2 :=
-          pow_le_pow_left₀ hQ.le (hQup.trans
-            (mul_le_mul_of_nonneg_left (hupper t ht') (Real.sqrt_nonneg _))) 2
-        _ = _ := by rw [mul_pow, Real.sq_sqrt hnpos.le]
-    have h := calc
-      |(y : ℝ)| ≤ n ^ a * scaleW μ n t := hsize Jc y hy
-      _ ≤ n ^ a * (n * n) :=
-        mul_le_mul_of_nonneg_left (hW.trans (mul_le_mul_of_nonneg_left hUbig hnpos.le)) (by
-          positivity)
-      _ ≤ n ^ (3 : ℝ) := by
-        rw [← pow_two n, ← Real.rpow_natCast n 2, ← Real.rpow_add hnpos]
-        exact Real.rpow_le_rpow_of_exponent_le hn (by dsimp [a]; linarith)
-    obtain ⟨hl, hu⟩ := abs_le.mp h
-    rw [Finset.mem_Icc, neg_le]
-    exact ⟨Int.le_floor.mpr (by rw [Int.cast_neg]; linarith only [hl]),
-      Int.le_floor.mpr hu⟩
+    exact levelGap_le_holdsWOP_of_inputs_core_hbound μ h₀ hh₀ hh₀' k₁ k₂ k₃ g hg hgrowth U hupper
+      k₄ k₅ k t ht pr hsize hk hkR hkone hn hnpos ht' hQlower hQ hUbig Jc y hy
   obtain ⟨tq, htq, _, _, htq', _, _⟩ := htilt k hk.2.2.2.1 t ht x hx
   obtain ⟨hmH, hH⟩ := hholder tq htq' N (by omega) (-w / 2) w hw v hv
   let H : Set (Config 1) := {ω | ∃ x ∈ Icc (-w / 2) (-w / 2 + w),
@@ -420,5 +480,106 @@ theorem levelGap_le_holdsWOP_of_inputs
     Real.log n ^ (A + 1) * n ^ (h₀ / 40000) * Q} by ext; simp [G, not_le]]
   exact (hMP.measure_preimage (measurableSet_lt measurable_const (continuous_abs.measurable.comp
     hme)).nullMeasurableSet).trans_le hboundP
+
+/-- The class gap is bounded by the initial-profile oscillation with overwhelming probability. -/
+theorem levelGap_le_holdsWOP_of_inputs
+    (h_ae_levelMin_eq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) →
+      ∀ᵐ ω ∂P, (∀ (J : Cls) (i : ℕ), 1 ≤ i → i ≤ pr.m → ∀ y : ℤ,
+          arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊥ ∧ arrival μ t ((k ^ 19)) pr J ω i y ≠ ⊤) ∧
+        (∀ i : ℕ, i ≤ pr.m → ∀ y : ℤ,
+          continuation μ t ((k ^ 19)) pr ω i y ≠ ⊥ ∧ continuation μ t ((k ^ 19)) pr ω i y ≠ ⊤) ∧
+        (∀ (J : Cls) (i : ℕ), i ≤ pr.m → levelMin μ t ((k ^ 19)) pr J ω =
+          ⨅ y : ℤ, arrival μ t ((k ^ 19)) pr J ω i y + continuation μ t ((k ^ 19)) pr ω i y) ∧
+        (∀ J : Cls, levelMin μ t ((k ^ 19)) pr J ω =
+          ((groupValue (k ^ 19) pr.m pr.q (pr.grp J) (pr.price J) 0 ω -
+            pr.m * (k ^ 19 : ℕ) * dualSlopeCost μ (deriv (slopeCost μ) t) : ℝ) : EReal)))
+    (h_layeredProfile_sub_linearExit_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (ζ : ℝ) (_hζ : 0 < ζ) (_hζ' : ζ < 1 / 100) (B r : ℝ) (_hB : 0 < B) (_hr : 1 ≤ r),
+    ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ m : ℕ, respLayers ζ k ≤ m → m < 2 * respLayers ζ k → ∀ x : ℝ, |x| ≤ 1 →
+      let G := fun (ω : Config 1) (y : ℤ) =>
+        |(layeredProfile (k ^ 19) m (respTilt μ k t x) ω y).toReal -
+          (corLinearExit 0 ((m * k ^ 19 : ℕ) : ℤ) (respTilt μ k t x) y ω).toReal|
+      let Y := ⌊((k : ℝ) ^ 20) ^ B⌋
+      Integrable (fun ω => (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r) P ∧
+      ∫ ω, (⨆ y : Finset.Icc (-Y) Y, G ω y) ^ r ∂P ≤
+        C * (((k : ℝ) ^ 20) ^ (1 / 12 : ℝ)) ^ r)
+    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ x : ℝ, |x| ≤ 1 → ∃ tq : ℝ,
+        deriv (slopeCost μ) tq = respTilt μ k t x ∧
+        (∀ t' : ℝ, deriv (slopeCost μ) t' = respTilt μ k t x → t' = tq) ∧
+        |tq - t| ≤ C * scaleU μ ((k : ℝ) ^ 20) t ∧ |tq| ≤ 5 / 4 ∧
+        (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
+          c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
+        (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
+    (h_profile_holder_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (α : ℝ) (_hα : 0 < α) (_hα' : α < 1 / 2),
+    ∃ c C θ : ℝ, 0 < c ∧ 0 < C ∧ 0 < θ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N →
+      ∀ a w : ℝ, 0 < w → ∀ v : ℝ, 1 ≤ v →
+      MeasurableSet {ω | ∃ x ∈ Set.Icc a (a + w), ∃ y ∈ Set.Icc a (a + w), x ≠ y ∧
+          v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
+          |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
+            linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ∧
+      P {ω | ∃ x ∈ Set.Icc a (a + w), ∃ y ∈ Set.Icc a (a + w), x ≠ y ∧
+          v * w ^ ((1 : ℝ) / 2 - α) * |x - y| ^ α <
+          |linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) x -
+            linInterp (fun i => (regFlat μ t (deriv (slopeCost μ) t) 0 N i ω).toReal) y|} ≤
+        ENNReal.ofReal (C * Real.exp (-(c * v ^ θ))))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_layeredProfile_finite_groupValue_eq_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ m : ℕ, 1 ≤ m →
+      ∀ᵐ ω ∂P,
+        (∀ y : ℤ, layeredProfile (k ^ 19) m (respTilt μ k t x) ω y ≠ ⊥ ∧
+          layeredProfile (k ^ 19) m (respTilt μ k t x) ω y ≠ ⊤) ∧
+        ∀ I : Finset ℤ, I.Nonempty → ∀ (f : ℤ → ℝ) (s : ℤ),
+          ((groupValue (k ^ 19) m (respTilt μ k t x) I f s ω : ℝ) : EReal) =
+            ⨅ y ∈ I, (((f y : ℝ) : EReal) +
+              layeredProfile (k ^ 19) m (respTilt μ k t x) ω (y - s)))
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
+    ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) :
+    ∃ B' : ℝ, 0 < B' ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
+        |levelGap μ t (k ^ 19) pr (primaryField ω)| ≤
+          Real.log ((k : ℝ) ^ 20) ^ B' * ((k : ℝ) ^ 20) ^ (h₀ / 40000) * scaleR μ ((k : ℝ) ^ 20) t
+            :=
+  levelGap_le_holdsWOP_of_inputs_core h_ae_levelMin_eq h_layeredProfile_sub_linearExit_of_useful
+    h_respTilt_slope_scales_of_useful h_profile_holder_of_useful h_scaleR_growth
+    h_layeredProfile_finite_groupValue_eq_of_useful h_exists_abs_deriv_slopeCost_le_of_useful F hU
+    P hP μ hμ h₀ hh₀ hh₀'
 
 end FPPCurvature

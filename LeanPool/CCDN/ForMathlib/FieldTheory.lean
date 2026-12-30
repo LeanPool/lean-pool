@@ -50,18 +50,18 @@ theorem card_monic_dvd_le_two_pow_natDegree
   let ι := algebraMap K L
   let P := ((f.map ι).roots.powerset).toFinset
   let e : {g : K[X] // g.Monic ∧ g ∣ f} → ↥P := fun g =>
-    ⟨(g.1.map ι).roots, by
+    ⟨(g.val.map ι).roots, by
       apply Multiset.mem_toFinset.mpr
       apply Multiset.mem_powerset.mpr
       exact Polynomial.roots.le_of_dvd (Polynomial.map_ne_zero hf)
-        (Polynomial.map_dvd ι g.2.2)⟩
+        (Polynomial.map_dvd ι g.property.2)⟩
   have he : Function.Injective e := by
     intro g h hgh
-    have hr : (g.1.map ι).roots = (h.1.map ι).roots := congrArg Subtype.val hgh
+    have hr : (g.val.map ι).roots = (h.val.map ι).roots := congrArg Subtype.val hgh
     apply Subtype.ext
     apply Polynomial.map_injective ι ι.injective
-    rw [(IsAlgClosed.splits (g.1.map ι)).eq_prod_roots_of_monic (g.2.1.map ι),
-      (IsAlgClosed.splits (h.1.map ι)).eq_prod_roots_of_monic (h.2.1.map ι), hr]
+    rw [(IsAlgClosed.splits (g.val.map ι)).eq_prod_roots_of_monic (g.property.1.map ι),
+      (IsAlgClosed.splits (h.val.map ι)).eq_prod_roots_of_monic (h.property.1.map ι), hr]
   calc
     Nat.card {g : K[X] // g.Monic ∧ g ∣ f} ≤ Nat.card ↥P :=
       Nat.card_le_card_of_injective e he

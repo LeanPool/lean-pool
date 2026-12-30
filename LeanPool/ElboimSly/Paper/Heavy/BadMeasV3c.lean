@@ -58,7 +58,8 @@ theorem AdaptedCyclic.measurable_proxVol (h : AdaptedCyclic f W) {tk ρ x₁ x�
             {p : Ω × ℝ | ‖W p.1 (x₁ + q) - clipPath W t p.1 (x₂ + p.2)‖ ≤ ρ} := by
         ext p; simp
       rw [this]
-      exact MeasurableSet.iUnion fun q => hle _ (by linarith [q.2.1]) (by linarith [q.2.2])
+      exact MeasurableSet.iUnion fun q =>
+        hle _ (by linarith [q.property.1]) (by linarith [q.property.2])
     exact h0.inter (h1.union h3)
   have hvol := measurable_measure_prodMk_left (ν := (volume : Measure ℝ)) hSm
   have hfun : (fun ω => volume (proxSet tk (W ω) ρ x₁ x₂)) = fun ω => volume (Prod.mk ω ⁻¹' S) := by
@@ -77,7 +78,7 @@ theorem AdaptedCyclic.measurable_proxVol (h : AdaptedCyclic f W) {tk ρ x₁ x�
       · exact Or.inr ⟨⟨q, h2, h3⟩, h4⟩
     · rintro (h1 | ⟨q, h4⟩)
       · exact Or.inl h1
-      · exact Or.inr ⟨q.1, q.2.1, q.2.2, h4⟩
+      · exact Or.inr ⟨q.val, q.property.1, q.property.2, h4⟩
   rw [hfun]
   exact hvol
 

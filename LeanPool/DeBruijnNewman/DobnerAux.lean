@@ -173,7 +173,7 @@ lemma norm_Gamma_one_add_ge {t : ℝ} (ht : 1 ≤ t) :
       _ = 1 / 2 := by rw [mul_div_assoc', ← Real.exp_add]; simp
       _ ≤ Real.pi * t := by linarith
   have h3 : Real.exp (-(Real.pi * t)) = Real.exp (-(Real.pi * t) / 2) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr! 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr! 1; push_cast; ring
   rw [h3] at h2
   exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (norm_nonneg _) two_ne_zero).mp h2
 

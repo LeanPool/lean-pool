@@ -62,7 +62,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 
 /-- The nominal level of the row center on the wall `W_i` is `y_k - i s - φ`. -/
 theorem clock_wallCenter (π : RoadPair P g n) (φ : ℝ) (i k : ℤ) (y : World π.U (Bool × ℤ)) :
-    (copyWalk π (wall g n φ i) y).1.2 (wallCenter π φ i k y) =
+    (copyWalk π (wall g n φ i) y).val.2 (wallCenter π φ i k y) =
       rowHeight g k - (i : ℝ) * (g.s : ℝ) - φ :=
   clock_copyCut π (wall g n φ i) y _
 
@@ -75,9 +75,9 @@ theorem abs_sub_le_slope
     (hs0 : 0 < (g.s : ℝ)) (hs : (g.s : ℝ) < 1 / 10) {gj wj gj' wj' : ℤ}
     (h1 : primaryNode π L φ j x = some (gj, wj)) (h2 : primaryNode π L φ (j + 1) x = some (gj',
     wj'))
-    (hw1 : |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).1.2 wj - (-φ)| ≤
+    (hw1 : |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).val.2 wj - (-φ)| ≤
       6 * ((g.s : ℝ) / 1000))
-    (hw2 : |(copyWalk π (wall g n φ (j + 1)) (completionWorld π L .primary x)).1.2 wj' - (-φ)| ≤
+    (hw2 : |(copyWalk π (wall g n φ (j + 1)) (completionWorld π L .primary x)).val.2 wj' - (-φ)| ≤
       6 * ((g.s : ℝ) / 1000)) :
     |(rowPrice π L φ j upper x).toReal -
         (link π φ j (primaryRow j upper) (completionWorld π L .primary x)).toReal| ≤
@@ -101,12 +101,12 @@ theorem abs_sub_le_slope
       rowHeight_primaryRow g j upper⟩
   have hρs1 := mul_le_mul_of_nonneg_right hρ1 hs0.le
   have hρs2 := mul_le_mul_of_nonneg_right hρ2 hs0.le
-  have hlev1 : |(copyWalk π (wall g n φ j) y).1.2 wj -
+  have hlev1 : |(copyWalk π (wall g n φ j) y).val.2 wj -
       (rowHeight g (primaryRow j upper) - (j : ℝ) * (g.s : ℝ) - φ)| ≤ (g.s : ℝ) := by
     rw [abs_le] at hw1 ⊢
     rw [hrh]
     constructor <;> nlinarith [hw1.1, hw1.2]
-  have hlev2 : |(copyWalk π (wall g n φ (j + 1)) y).1.2 wj' -
+  have hlev2 : |(copyWalk π (wall g n φ (j + 1)) y).val.2 wj' -
       (rowHeight g (primaryRow j upper) - ((j + 1 : ℤ) : ℝ) * (g.s : ℝ) - φ)| ≤ (g.s : ℝ) := by
     rw [abs_le] at hw2 ⊢
     rw [hrh]
@@ -128,12 +128,12 @@ the second road.
 -/
 theorem level_of_crossingVertex (π : RoadPair P g n) {Λ : Type} (cA cB : RoadCopy Λ) (o : Plane)
     (x : World π.U Λ) {kA kB : ℤ} (h : crossingVertex π cA cB o x = some (kA, kB)) :
-    |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
+    |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
   classical
   have hex : ∃ kA kB : ℤ,
-      (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-      |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
+      (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+      |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+      |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
     unfold crossingVertex at h
     dsimp only at h
     split_ifs at h with hc
@@ -153,7 +153,7 @@ theorem level_of_primaryNode (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (j : ℤ
     (hex : ∀ i : Fin 2, ∃ z : ℤ,
       ((n : ℝ) • ((j : ℝ) • directionA g + φ • directionB g)) i = z)
     {gj wj : ℤ} (h : primaryNode π L φ j x = some (gj, wj)) :
-    |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).1.2 wj - (-φ)| ≤
+    |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).val.2 wj - (-φ)| ≤
       6 * ((g.s : ℝ) / 1000) := by
   have hparam : copyParameterAt g n (wall g n φ j) ((j : ℝ) • directionA g) = -φ := by
     have := PrimaryNodeSpecAux.wall_nominal (g := g) (n := n) φ j hex

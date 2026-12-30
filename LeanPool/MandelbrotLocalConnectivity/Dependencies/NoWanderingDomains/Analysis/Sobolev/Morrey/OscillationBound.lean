@@ -1284,20 +1284,16 @@ private theorem integrableOn_norm_rpow_of_memLp {g : ℂ → ℂ} {S : Set ℂ} 
   exact hi
 
 /-- Compare a mollified oscillation with the gradient energy on the larger ball. -/
-private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p) (hCm0 : 0 ≤ C)
-    {f gx gy : ℂ → ℂ} (hf : Continuous f) (hgrad : HasWeakGradient gx gy f Set.univ)
-    (hgx : MemLpLocOn gx (ENNReal.ofReal p) Set.univ)
-    (hgy : MemLpLocOn gy (ENNReal.ofReal p) Set.univ)
-    (hMorrey : ∀ {u : ℂ → ℂ}, ContDiff ℝ 1 u → ∀ (x : ℂ) {r : ℝ}, 0 < r →
-      ∀ y ∈ Metric.closedBall x r, ‖u y - u x‖ ≤ C * r ^ (1 - 2 / p) *
-        (∫ z in Metric.ball x (2 * r), ‖fderiv ℝ u z‖ ^ p) ^ (1 / p))
-    (x : ℂ) {r : ℝ} (hr : 0 < r) (y : ℂ) (hy : y ∈ Metric.closedBall x r)
-    (bump : ContDiffBump (0 : ℂ)) (hRadius : bump.rOut ≤ 1) :
-    ‖((bump.normed volume) ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] f) y
-      - ((bump.normed volume) ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] f) x‖
-      ≤ C * r ^ (1 - 2 / p) *
-        (2 ^ p * ∫ z in Metric.ball x (2 * r + bump.rOut), ‖gx z‖ ^ p + ‖gy z‖ ^ p) ^
-          (1 / p) := by
+private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p) (hCm0 : 0 ≤ C) {f
+    gx gy : ℂ → ℂ} (hf : Continuous f) (hgrad : HasWeakGradient gx gy f Set.univ) (hgx :
+    MemLpLocOn gx (ENNReal.ofReal p) Set.univ) (hgy : MemLpLocOn gy (ENNReal.ofReal p) Set.univ)
+    (hMorrey : ∀ {u : ℂ → ℂ}, ContDiff ℝ 1 u → ∀ (x : ℂ) {r : ℝ}, 0 < r → ∀ y ∈ Metric.closedBall
+    x r, ‖u y - u x‖ ≤ C * r ^ (1 - 2 / p) * (∫ z in Metric.ball x (2 * r), ‖fderiv ℝ u z‖ ^ p) ^
+    (1 / p)) (x : ℂ) {r : ℝ} (hr : 0 < r) (y : ℂ) (hy : y ∈ Metric.closedBall x r) (bump :
+    ContDiffBump (0 : ℂ)) (hRadius : bump.rOut ≤ 1) : ‖((bump.normed volume)
+    ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] f) y - ((bump.normed volume)
+    ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] f) x‖ ≤ C * r ^ (1 - 2 / p) * (2 ^ p *
+    ∫ z in Metric.ball x (2 * r + bump.rOut), ‖gx z‖ ^ p + ‖gy z‖ ^ p) ^ (1 / p) := by
   -- Basic numerology for `p`.
   have hp0 : (0 : ℝ) < p := by linarith
   have hp1 : (1 : ℝ) < p := by linarith
@@ -1369,8 +1365,7 @@ private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p
   have hCgy_cont : Continuous (φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gy') :=
     hφncs.continuous_convolution_left _ hφncont (hgy'Lp.locallyIntegrable hp_one_le)
   -- Pointwise gradient bound on ball x (2r)
-  have hgradptw : ∀ z ∈ Metric.ball x (2 * r),
-      ‖fderiv ℝ Fn z‖ ^ p ≤ 2 ^ p *
+  have hgradptw : ∀ z ∈ Metric.ball x (2 * r), ‖fderiv ℝ Fn z‖ ^ p ≤ 2 ^ p *
         (‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gx') z‖ ^ p
           + ‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gy') z‖ ^ p) := by
     intro z hz
@@ -1426,8 +1421,7 @@ private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p
           + ‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gy') z‖ ^ p))
         (Metric.ball x (2 * r)) volume :=
       (hCgxInt.add hCgyInt).const_mul (2 ^ p)
-    calc ∫ z in Metric.ball x (2 * r), ‖fderiv ℝ Fn z‖ ^ p
-        ≤ ∫ z in Metric.ball x (2 * r), 2 ^ p *
+    calc ∫ z in Metric.ball x (2 * r), ‖fderiv ℝ Fn z‖ ^ p ≤ ∫ z in Metric.ball x (2 * r), 2 ^ p *
             (‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gx') z‖ ^ p
               + ‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gy') z‖ ^ p) :=
           setIntegral_mono_on hgradInt hsum_int measurableSet_ball hgradptw
@@ -1439,11 +1433,9 @@ private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p
   -- integral_mollifier_norm_rpow_le applied to gx', gy' at ρ = 2r, δ = δn
   have hφnsupp' : Function.support φn ⊆ Metric.ball (0 : ℂ) δn := by rw [hφnsupp]
   have hmollix := integral_mollifier_norm_rpow_le (p := p) hp1.le hφnnonneg hφnint
-    hφncont hφncs hδnpos hφnsupp'
-    hgx'meas hgx'cs hgx'Lp x hr2
+    hφncont hφncs hδnpos hφnsupp' hgx'meas hgx'cs hgx'Lp x hr2
   have hmolliy := integral_mollifier_norm_rpow_le (p := p) hp1.le hφnnonneg hφnint
-    hφncont hφncs hδnpos hφnsupp'
-    hgy'meas hgy'cs hgy'Lp x hr2
+    hφncont hφncs hδnpos hφnsupp' hgy'meas hgy'cs hgy'Lp x hr2
   -- on ball x (2r+δn) ⊆ S, gx' = gx and gy' = gy, so ‖gx'‖^p + ‖gy'‖^p = h
   have hballsubS : Metric.ball x (2 * r + δn) ⊆ S := by
     rw [hS]; intro z hz
@@ -1461,8 +1453,7 @@ private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p
   have hgy'IntBall : IntegrableOn (fun z => ‖gy' z‖ ^ p) (Metric.ball x (2 * r + δn)) volume :=
     hGyInt.congr_fun (fun z hz => (hgy'eq z hz).symm) measurableSet_ball
   -- combine molli bounds into a bound by ∫ h
-  have hcombine :
-      (∫ z in Metric.ball x (2 * r),
+  have hcombine : (∫ z in Metric.ball x (2 * r),
           ‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gx') z‖ ^ p)
         + ∫ z in Metric.ball x (2 * r),
           ‖(φn ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure ℂ)] gy') z‖ ^ p
@@ -1500,8 +1491,7 @@ private theorem mollified_oscillation_le_gradient_energy {p C : ℝ} (hp : 2 < p
       gradFn_int ^ (1/p) ≤ (2 ^ p * ∫ z in Metric.ball x (2 * r + δn), h z) ^ (1/p) :=
     Real.rpow_le_rpow hgradFn_nonneg hstep_a (by positivity)
   calc ‖Fn y - Fn x‖ ≤ C * r ^ (1 - 2 / p) * gradFn_int ^ (1/p) := hMor
-    _ ≤ C * r ^ (1 - 2 / p) *
-        (2 ^ p * ∫ z in Metric.ball x (2 * r + δn), h z) ^ (1/p) := by
+    _ ≤ C * r ^ (1 - 2 / p) * (2 ^ p * ∫ z in Metric.ball x (2 * r + δn), h z) ^ (1/p) := by
         apply mul_le_mul_of_nonneg_left hrpow_mono hcoef_nonneg
 
 /-- Morrey oscillation bound for continuous maps with an `Lᵖ` weak gradient. -/

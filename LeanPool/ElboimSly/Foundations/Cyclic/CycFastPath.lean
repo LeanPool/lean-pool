@@ -80,10 +80,10 @@ theorem cycWalk_slice_rc {ν : Measure (ℕ × RingSpace d β)} (hν : CycGood �
       ElboimSly.cycWalk (cycSlice k ν) 0 0 (s : ℝ) := by
   have hlen := envPath_len (δ := regionData d k) (ν := ν) (hν k)
   have hfn : ∀ u : ℝ≥0, ElboimSly.cycWalk (cycSlice k ν) 0 0 (u : ℝ) =
-      (envPath ν (regionData d k)).1.fn u := fun u => by
+      (envPath ν (regionData d k)).val.fn u := fun u => by
     rw [hlen.2]; exact (envFn_regionData' ν k u).symm
   simp only [hfn]
-  exact (envPath ν (regionData d k)).1.rc s
+  exact (envPath ν (regionData d k)).val.rc s
 
 /-- Periodicity: a value of the cyclic walk at time `q` is attained at a time `u ≤ q` before
 `treg`. -/

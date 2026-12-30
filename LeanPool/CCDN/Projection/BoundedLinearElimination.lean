@@ -78,7 +78,7 @@ theorem coordinateEliminationMap_isIntegral {K σ : Type*} [Field K]
     (hm : (optionEquivLeft K σ q).Monic) :
     (coordinateEliminationMap I e).IsIntegral := by
   let E := e.trans (optionEquivLeft K σ)
-  let J := I.map E
+  let J := I.map E.toRingHom
   have hJ : (optionEquivLeft K σ q) ∈ J := by
     change (optionEquivLeft K σ q) ∈ I.map
       ((optionEquivLeft K σ).toRingEquiv.toRingHom.comp e.toRingEquiv.toRingHom)

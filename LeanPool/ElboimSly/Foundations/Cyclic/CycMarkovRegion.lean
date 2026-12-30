@@ -37,7 +37,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 ring measure of Markov property of the environment at walk stopping times (a). -/
 def cycJumpRings (β : ℝ) (f : ℝ → Fin d → ℤ) (a b : ℝ) : Set (RingSpace d β) :=
   {x | ∃ t : ℝ, a < t ∧ t ≤ b ∧ x.2 = (t : AddCircle β) ∧
-    ∃ z, IsLeftLimitAbove a f t z ∧ z ≠ f t ∧ x.1.1 = s(z, f t)}
+    ∃ z, IsLeftLimitAbove a f t z ∧ z ≠ f t ∧ x.1.val = s(z, f t)}
 
 section ll
 
@@ -87,8 +87,8 @@ variable {ν : Measure (RingSpace d β)}
 
 omit [Fact (0 < β)] in
 theorem markovEntry_left (ν : Measure (Unit × RingSpace d β)) {t r : ℝ≥0} (hr : 0 < r)
-    (hrt : r ≤ t) : (markovEntry ν t).path.left r = (envPath ν (markovData d)).1.left r :=
-  CPath.left_cut (envPath ν (markovData d)).1 (t : ℝ≥0∞) hr (by exact_mod_cast hrt)
+    (hrt : r ≤ t) : (markovEntry ν t).path.left r = (envPath ν (markovData d)).val.left r :=
+  CPath.left_cut (envPath ν (markovData d)).val (t : ℝ≥0∞) hr (by exact_mod_cast hrt)
 
 omit [Fact (0 < β)] in
 theorem markovData_clock (r : ℝ≥0) : (markovData d).clock β r = ((r : ℝ) : AddCircle β) := by
@@ -99,7 +99,7 @@ theorem region_markovEntry (hν : Good ν) (t : ℝ≥0) :
       {()} ×ˢ cycRegion β (fun s => ElboimSly.cycWalk ν 0 0 s) 0 (t : ℝ) := by
   have hp := envPath_fn_liftU hν
   have hLL := fun {r : ℝ≥0} (hr : 0 < r) (z : Fin d → ℤ) =>
-    isLeftLimitAbove_walk_iff hν (envPath (liftU ν) (markovData d)).1 hp hr z
+    isLeftLimitAbove_walk_iff hν (envPath (liftU ν) (markovData d)).val hp hr z
   ext x
   obtain ⟨⟨⟩, e, θ⟩ := x
   simp only [CycEntry.region, mem_prod, mem_singleton_iff, mem_ofPred_eq, cycRegion]
@@ -109,7 +109,7 @@ theorem region_markovEntry (hν : Good ν) (t : ℝ≥0) :
       have : (r : ℝ≥0∞) ≤ t := by rwa [markovEntry_len] at hrt
       exact_mod_cast this
     refine ⟨trivial, r, by exact_mod_cast hr0, by exact_mod_cast hrt',
-      ?_, (envPath (liftU ν) (markovData d)).1.left r, ?_, ?_⟩
+      ?_, (envPath (liftU ν) (markovData d)).val.left r, ?_, ?_⟩
     · rw [hθ]; exact markovData_clock r
     · exact (hLL hr0 _).2 rfl
     · rwa [markovEntry_left _ hr0 hrt'] at hmem
@@ -130,7 +130,7 @@ theorem region_markovEntry (hν : Good ν) (t : ℝ≥0) :
 
 omit [Fact (0 < β)] in
 theorem markovEntry_fn_of_le (ν : Measure (Unit × RingSpace d β)) {t r : ℝ≥0} (hrt : r ≤ t) :
-    (markovEntry ν t).path.fn r = (envPath ν (markovData d)).1.fn r := by
+    (markovEntry ν t).path.fn r = (envPath ν (markovData d)).val.fn r := by
   rw [markovEntry_fn, min_eq_left hrt]
 
 theorem ringSet_markovEntry (hν : Good ν) (t : ℝ≥0) :
@@ -138,7 +138,7 @@ theorem ringSet_markovEntry (hν : Good ν) (t : ℝ≥0) :
       {()} ×ˢ cycJumpRings β (fun s => ElboimSly.cycWalk ν 0 0 s) 0 (t : ℝ) := by
   have hp := envPath_fn_liftU hν
   have hLL := fun {r : ℝ≥0} (hr : 0 < r) (z : Fin d → ℤ) =>
-    isLeftLimitAbove_walk_iff hν (envPath (liftU ν) (markovData d)).1 hp hr z
+    isLeftLimitAbove_walk_iff hν (envPath (liftU ν) (markovData d)).val hp hr z
   ext x
   obtain ⟨⟨⟩, e, θ⟩ := x
   simp only [CycEntry.ringSet, mem_prod, mem_singleton_iff, mem_ofPred_eq, cycJumpRings]
@@ -149,7 +149,7 @@ theorem ringSet_markovEntry (hν : Good ν) (t : ℝ≥0) :
       exact_mod_cast this
     rw [markovEntry_left _ hr0 hrt', markovEntry_fn_of_le _ hrt', hp] at hne he
     refine ⟨trivial, r, by exact_mod_cast hr0, by exact_mod_cast hrt', ?_,
-      (envPath (liftU ν) (markovData d)).1.left r, (hLL hr0 _).2 rfl, hne, he⟩
+      (envPath (liftU ν) (markovData d)).val.left r, (hLL hr0 _).2 rfl, hne, he⟩
     rw [hθ]; exact markovData_clock r
   · rintro ⟨-, τ, hτ0, hτt, hθ, z, hz, hne, he⟩
     have hτ0' : 0 < τ.toNNReal := Real.toNNReal_pos.2 hτ0

@@ -129,7 +129,7 @@ theorem realBracketSystem_eq_zero_iff (f : Basis ι ℚ (L ⧸ V)) (k : κ → L
     apply (realification_mkQ_eq_zero_iff V _).mp
     apply (f.baseChange ℝ).repr.injective
     ext i
-    simpa only [realBracketSystem_apply, map_zero, Finsupp.zero_apply, Pi.zero_apply]
+    simpa only [realBracketSystem_apply, map_zero, zero_apply, Pi.zero_apply]
       using congrFun h (b, i)
   · intro h
     funext bi
@@ -209,10 +209,10 @@ theorem squarefreeBasis_bracket_coefficient_height (x y : Σ a, κ a) (a : Squar
     · subst a
       rw [squarefreePolynomialEquiv_monomial_self]
       exact lie_bracket_coordinate_height e hc _ _ (hb x.1 x.2) (hb y.1 y.2) k
-    · rw [squarefreePolynomialEquiv_monomial_ne _ _ ha, map_zero, Finsupp.zero_apply]
+    · rw [squarefreePolynomialEquiv_monomial_ne _ _ ha, map_zero, zero_apply]
       exact rationalHeightLE_zero (squarefreeBracketHeight_pos _ hH)
   · rw [squarefreeMonomial_lie_overlap _ _ hxy, map_zero, Pi.zero_apply, map_zero,
-      Finsupp.zero_apply]
+      zero_apply]
     exact rationalHeightLE_zero (squarefreeBracketHeight_pos _ hH)
 
 end MultidegreeLieFiltration

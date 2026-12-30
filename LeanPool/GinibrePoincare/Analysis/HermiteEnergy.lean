@@ -205,7 +205,7 @@ theorem loweredCoefficients_apply_lowerHermiteIndex (n : ℕ)
       · by_cases ha0 : a.2 j = 0
         · exact loweringCoefficient_eq_zero_of_coordinate_eq_zero n a.2 j (c a) ha0
         · have hapos : 0 < a.2 j := Nat.pos_of_ne_zero ha0
-          exact (hane (lowerHermiteIndex_injective_of_positive j hapos hq heq)).elim
+          exact (hane (lowerHermiteIndex_injective_of_positive j hapos hq heq.symm)).elim
       · rfl
     · exact fun h => (h hpq).elim
   · have hpq0 : c pq = 0 := by simpa using hpq
@@ -218,7 +218,7 @@ theorem loweredCoefficients_apply_lowerHermiteIndex (n : ℕ)
     · by_cases ha0 : a.2 j = 0
       · exact loweringCoefficient_eq_zero_of_coordinate_eq_zero n a.2 j (c a) ha0
       · have hapos : 0 < a.2 j := Nat.pos_of_ne_zero ha0
-        have hapq := lowerHermiteIndex_injective_of_positive j hapos hq heq
+        have hapq := lowerHermiteIndex_injective_of_positive j hapos hq heq.symm
         subst a
         exact (hpq ha).elim
     · rfl
@@ -241,7 +241,7 @@ theorem loweredCoefficients_apply_eq_zero_of_offImage (n : ℕ)
   split_ifs with heq
   · by_cases hq0 : pq.2 j = 0
     · exact loweringCoefficient_eq_zero_of_coordinate_eq_zero n pq.2 j (c pq) hq0
-    · exact (hoff pq hpq (Nat.pos_of_ne_zero hq0) heq).elim
+    · exact (hoff pq hpq (Nat.pos_of_ne_zero hq0) heq.symm).elim
   · rfl
 
 /-- The support of lowered coefficients is exactly the image of positive

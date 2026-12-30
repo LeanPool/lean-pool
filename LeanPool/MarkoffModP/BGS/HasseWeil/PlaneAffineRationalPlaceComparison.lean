@@ -77,9 +77,9 @@ def affineSecondCoordinateRegularPointToRationalFinitePlace
     separable_planeCurveFunctionField_over_ratFunc hf hpartialSecond
   letI : DecidableEq (RatFunc K) := Classical.decEq _
   exact ⟨affinePointExhaustiveFinitePlace
-      hf hpartialFirst hpartialSecond z.1,
+      hf hpartialFirst hpartialSecond z.val,
     affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
-      K hf hpartialFirst hpartialSecond z.1 z.2⟩
+      K hf hpartialFirst hpartialSecond z.val z.property⟩
 
 /-- Distinct second-coordinate regular affine points determine distinct
 degree-one finite normalization places. -/

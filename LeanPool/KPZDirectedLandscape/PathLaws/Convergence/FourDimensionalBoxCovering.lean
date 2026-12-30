@@ -39,7 +39,7 @@ theorem four_dimensional_box_coveringNumber_le (K : Set (Fin 4 → ℝ))
     simp only [mem_pi, mem_univ, true_implies, mem_Icc]
     exact fun i => abs_le.mp (hK x hx i))
   refine ⟨?_, ?_⟩
-  · apply (totallyBounded_image_iff (isometry_subtype_coe : Isometry (Subtype.val : K → (Fin 4
+  · apply (totallyBounded_image_iff (isometry_subtypeVal : Isometry (Subtype.val : K → (Fin 4
     → ℝ))).isUniformInducing).mp
     simpa using ht
   intro η hη hdiam
@@ -61,11 +61,11 @@ theorem four_dimensional_box_coveringNumber_le (K : Set (Fin 4 → ℝ))
     -- Label each coordinate by the floor of its displacement from the left edge.
     let N : ℕ := ⌊2 * b / (η : ℝ)⌋₊
     let bin : K → Fin 4 → Fin (N + 1) := fun u i =>
-      ⟨⌊(u.1 i + b) / (η : ℝ)⌋₊, Nat.lt_succ_of_le (Nat.floor_mono (by
+      ⟨⌊(u.val i + b) / (η : ℝ)⌋₊, Nat.lt_succ_of_le (Nat.floor_mono (by
         apply (div_le_div_iff_of_pos_right he).mpr
         have hu := (abs_le.mp (hK u u.property i)).2
         linarith))⟩
-    have hbin (u : K) (i : Fin 4) : 0 ≤ (u.1 i + b) / (η : ℝ) := by
+    have hbin (u : K) (i : Fin 4) : 0 ≤ (u.val i + b) / (η : ℝ) := by
       apply div_nonneg _ he.le
       have hu := (abs_le.mp (hK u u.property i)).1
       linarith
@@ -87,12 +87,12 @@ theorem four_dimensional_box_coveringNumber_le (K : Set (Fin 4 → ℝ))
         rw [Real.dist_eq]
         have hi := congrFun (hrep (bin u) ⟨u, rfl⟩) i
         have hi' := congrArg Fin.val hi
-        change ⌊((rep (bin u)).1 i + b) / (η : ℝ)⌋₊ =
-          ⌊(u.1 i + b) / (η : ℝ)⌋₊ at hi'
+        change ⌊((rep (bin u)).val i + b) / (η : ℝ)⌋₊ =
+          ⌊(u.val i + b) / (η : ℝ)⌋₊ at hi'
         have hu₁ := Nat.floor_le (hbin u i)
-        have hu₂ := Nat.lt_floor_add_one ((u.1 i + b) / (η : ℝ))
+        have hu₂ := Nat.lt_floor_add_one ((u.val i + b) / (η : ℝ))
         have hv₁ := Nat.floor_le (hbin (rep (bin u)) i)
-        have hv₂ := Nat.lt_floor_add_one (((rep (bin u)).1 i + b) / (η : ℝ))
+        have hv₂ := Nat.lt_floor_add_one (((rep (bin u)).val i + b) / (η : ℝ))
         rw [hi'] at hv₁ hv₂
         have hu₁' := (le_div_iff₀ he).mp hu₁
         have hu₂' := (div_lt_iff₀ he).mp hu₂

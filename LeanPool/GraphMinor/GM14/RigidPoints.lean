@@ -54,16 +54,16 @@ theorem exists_three_lines {F : Set X} (hF : IsOArc F) {x y z : X} (hx : x ∈ F
   obtain ⟨M₁, M₂, hM₁, hM₂, hMu, hMc⟩ := IsLineWithEnds.split hB hzB hxz.symm hyz.symm
   have hxM₁ : x ∈ M₁ := by
     obtain ⟨f, h0, -⟩ := hM₁
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   have hzM₁ : z ∈ M₁ := by
     obtain ⟨f, -, h1⟩ := hM₁
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hzM₂ : z ∈ M₂ := by
     obtain ⟨f, h0, -⟩ := hM₂
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   have hyM₂ : y ∈ M₂ := by
     obtain ⟨f, -, h1⟩ := hM₂
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hxA : x ∈ A := by
     have : x ∈ A ∩ B := hcap ▸ mem_insert _ _
     exact this.1
@@ -168,7 +168,7 @@ theorem exists_oArc_map {F : Set X} {F' : Set Y} (hF : IsOArc F) (hF' : IsOArc F
   obtain ⟨a₃, a₃', p₃, e₃, e₃'⟩ := exists_line_PH hL₃ hM₃
   have st : ∀ {L : Set X} {u v : X}, IsLineWithEnds L u v → u ∈ L ∧ v ∈ L := fun {L u v} h => by
     obtain ⟨f, h0, h1⟩ := h
-    exact ⟨h0 ▸ (f 0).2, h1 ▸ (f 1).2⟩
+    exact ⟨h0 ▸ (f 0).property, h1 ▸ (f 1).property⟩
   have b₁ : a₁' (g' x) = x := by rw [← e₁]; exact p₁.2.2.1 (st hL₁).1
   have b₂ : a₁' (g' y) = y := by rw [← e₁']; exact p₁.2.2.1 (st hL₁).2
   have b₃ : a₂' (g' y) = y := by rw [← e₂]; exact p₂.2.2.1 (st hL₂).1

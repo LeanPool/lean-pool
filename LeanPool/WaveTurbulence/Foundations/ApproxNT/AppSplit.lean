@@ -50,9 +50,9 @@ theorem integral_truncProfileHat_split (J : Finset ι) (Kj : ι → ℕ)
     rw [hsplit, e.apply_symm_apply, ← prod_mul_prod_compl J (fun i => g i (e.symm p i)),
       ← prod_coe_sort J, prod_subtype Jᶜ (p := (· ∉ J)) (fun x => by simp), prod_mul_distrib]
     · have h1 : ∀ i : {j // j ∈ J}, e.symm p i = p.1 i := fun i => by
-        rw [piSplit_symm_apply]; simp [i.2]
+        rw [piSplit_symm_apply]; simp [i.property]
       have h2 : ∀ i : {j // j ∉ J}, e.symm p i = p.2 i := fun i => by
-        rw [piSplit_symm_apply]; simp [i.2]
+        rw [piSplit_symm_apply]; simp [i.property]
       simp_rw [h1, h2]
       ring
   rw [integral_split_J J]

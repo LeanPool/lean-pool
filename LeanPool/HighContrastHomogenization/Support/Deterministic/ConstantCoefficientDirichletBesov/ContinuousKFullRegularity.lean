@@ -61,8 +61,8 @@ private theorem continuousKSeminorm_le_of_pointwise
   let out : UnitCubeEuclideanL2Field d := unitCubeGradientEuclideanL2Field w
   let c : ℝ≥0∞ := ENNReal.ofReal C
   have hintegrand : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-      continuousKSeminormIntegrand s.1 out t ≤
-        c ^ 2 * continuousKSeminormIntegrand s.1 h t := by
+      continuousKSeminormIntegrand s.val out t ≤
+        c ^ 2 * continuousKSeminormIntegrand s.val h t := by
     intro t ht
     let kt : ContinuousKScale := ⟨t, ⟨ht.1, ht.2.le⟩⟩
     have hK : continuousKFunctional kt out ≤ C * continuousKFunctional kt h := by
@@ -83,51 +83,51 @@ private theorem continuousKSeminorm_le_of_pointwise
           rw [ENNReal.ofReal_pow hCkh_nonneg, ENNReal.ofReal_mul hC,
             ENNReal.ofReal_pow (continuousKFunctional_nonneg kt h)]
           ring
-    rw [continuousKSeminormIntegrand_eq_of_mem s.1 out ht,
-      continuousKSeminormIntegrand_eq_of_mem s.1 h ht]
+    rw [continuousKSeminormIntegrand_eq_of_mem s.val out ht,
+      continuousKSeminormIntegrand_eq_of_mem s.val h ht]
     change
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ ≤
         c ^ 2 *
-          (ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
             ENNReal.ofReal (continuousKFunctional kt h ^ 2) * ENNReal.ofReal t⁻¹)
     calc
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ ≤
-        ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+        ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           (c ^ 2 * ENNReal.ofReal (continuousKFunctional kt h ^ 2)) *
             ENNReal.ofReal t⁻¹ := by
               gcongr
       _ = c ^ 2 *
-          (ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
             ENNReal.ofReal (continuousKFunctional kt h ^ 2) * ENNReal.ofReal t⁻¹) := by
               ring
   have hintegral :
-      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) ≤
+      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) ≤
         c ^ 2 *
-          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t := by
+          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t := by
     calc
-      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) ≤
+      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) ≤
           ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            c ^ 2 * continuousKSeminormIntegrand s.1 h t :=
+            c ^ 2 * continuousKSeminormIntegrand s.val h t :=
         setLIntegral_mono' measurableSet_Ioo hintegrand
       _ = c ^ 2 *
-          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t := by
+          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t := by
         rw [lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)]
   rw [continuousKSeminorm_eq_lintegral, continuousKSeminorm_eq_lintegral]
   calc
-    (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) ^
+    (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) ^
           (1 / 2 : ℝ) ≤
         (c ^ 2 *
-          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t) ^
+          ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t) ^
             (1 / 2 : ℝ) :=
       ENNReal.rpow_le_rpow hintegral (by norm_num)
     _ = (c ^ 2) ^ (1 / 2 : ℝ) *
-        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t) ^
+        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t) ^
           (1 / 2 : ℝ) := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
     _ = (ENNReal.ofReal C ^ 2) ^ (1 / 2 : ℝ) *
-        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t) ^
+        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t) ^
           (1 / 2 : ℝ) := rfl
 
 /-- Integrating the pointwise continuous `K`-functional estimate gives a

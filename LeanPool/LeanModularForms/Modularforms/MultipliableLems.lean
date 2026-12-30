@@ -48,14 +48,14 @@ theorem ball_pow_ne_1 (x : ℂ) (hx : x ∈ ball 0 1) (n : ℕ) : 1 + (fun n ↦
 
 theorem multipliable_lt_one (x : ℂ) (hx : x ∈ ball 0 1) :
   Multipliable fun i ↦ 1 - x ^ (i+ 1) := by
-  have := Complex.summable_nat_multipliable_one_add (fun (n : ℕ) => (- x ^ (n + 1) )) ?_
+  have := Complex.summable_nat_multipliable_one_add (fun (n : ℕ) => (- x ^ (n + 1) )) (by
+    rw [@summable_neg_iff, @summable_nat_add_iff, @summable_geometric_iff_norm_lt_one]
+    simpa using hx)
   conv =>
     enter [1]
     ext n
     rw [sub_eq_add_neg]
-  · exact this
-  rw [@summable_neg_iff, @summable_nat_add_iff, @summable_geometric_iff_norm_lt_one]
-  simpa using hx
+  exact this
 
 lemma MultipliableEtaProductExpansion (z : ℍ) :
     Multipliable (fun (n : ℕ) => (1 - cexp (2 * π * Complex.I * (n + 1) * z)) ) := by

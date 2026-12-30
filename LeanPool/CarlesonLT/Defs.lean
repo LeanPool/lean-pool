@@ -25,7 +25,7 @@ open scoped InnerProductSpace FourierTransform
 /-- The partial sums `S_N f(x) = ∑_{k = -N}^{N} f̂(k) e^{ikx}` of the Fourier series. -/
 def fourierPartialSum (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
   ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-    fourierCoeffOn two_pi_pos f n * fourier n (x : AddCircle (2 * π))
+    AddCircle.fourierCoeffOn two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π))
 
 @[inherit_doc EuclideanSpace]
 scoped notation "ℝ^" n:max => EuclideanSpace ℝ (Fin n)

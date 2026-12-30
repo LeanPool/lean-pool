@@ -121,7 +121,8 @@ scoped instance : Nontrivial ↥holSub := ⟨⟨0, 1, fun h => by
   simp at this⟩⟩
 
 scoped instance : NoZeroDivisors ↥holSub := ⟨fun {a b} h => by
-  rcases mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero a.2 b.2 (congrArg Subtype.val h)
+  rcases mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero a.property b.property
+      (congrArg Subtype.val h)
     with h | h
   · exact Or.inl (Subtype.ext h)
   · exact Or.inr (Subtype.ext h)⟩
@@ -153,7 +154,7 @@ section Generators
 variable {N : ℕ} (jf : ℍ → ℂ) (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
 
 def gen : Option {v : Fin 2 → ZMod N // v ≠ 0} → ℍ → ℂ :=
-  fun o => o.elim jf fun v => fricke v.1
+  fun o => o.elim jf fun v => fricke v.val
 
 lemma range_gen : Set.range (gen jf fricke) =
     insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v} := by
@@ -162,7 +163,7 @@ lemma range_gen : Set.range (gen jf fricke) =
   · rintro ⟨o, rfl⟩
     cases o with
     | none => exact Set.mem_insert _ _
-    | some v => exact Set.mem_insert_of_mem _ ⟨v.1, v.2, rfl⟩
+    | some v => exact Set.mem_insert_of_mem _ ⟨v.val, v.property, rfl⟩
   · rintro (rfl | ⟨v, hv, rfl⟩)
     · exact ⟨none, rfl⟩
     · exact ⟨some ⟨v, hv⟩, rfl⟩
@@ -177,7 +178,7 @@ lemma GenMD.mdiff (hg : GenMD jf fricke) (o : Option {v : Fin 2 → ZMod N // v 
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (gen jf fricke o) := by
   cases o with
   | none => exact hg.jmd
-  | some v => exact hg.fmd v.1 v.2
+  | some v => exact hg.fmd v.val v.property
 
 lemma range_gen_subset_holSub (hg : GenMD jf fricke) :
     Set.range (gen jf fricke) ⊆ (holSub : Set (ℍ → ℂ)) := by
@@ -205,7 +206,7 @@ theorem isIntegral_subring_iff (T : Subring KK) (y : KK) :
   constructor
   · rintro ⟨p, hm, hp⟩
     refine ⟨p.map (algebraMap ↥T KK), hm.map _, fun n ↦ ?_, ?_⟩
-    · rw [Polynomial.coeff_map]; exact (p.coeff n).2
+    · rw [Polynomial.coeff_map]; exact (p.coeff n).property
     · rwa [Polynomial.eval_map]
   · rintro ⟨p, hm, hc, hp⟩
     have hl : p ∈ Polynomial.lifts (algebraMap ↥T KK) := by
@@ -243,7 +244,7 @@ theorem mem_closure_iff_exists_adjoin {T : Set (ℍ → ℂ)} (hT : T ⊆ holSub
   · rintro ⟨a, ha, rfl⟩
     suffices h : ∀ (x : ℍ → ℂ), x ∈ Algebra.adjoin ↥F T → ∀ hx : x ∈ holSub,
         ι ⟨x, hx⟩ ∈ Subring.closure (⇑(algebraMap ℂ KK) '' (F : Set ℂ) ∪
-          (fun f : ↥holSub => ι f) '' {f | (f : ℍ → ℂ) ∈ T}) from h a ha a.2
+          (fun f : ↥holSub => ι f) '' {f | (f : ℍ → ℂ) ∈ T}) from h a ha a.property
     intro x hx
     induction hx using Algebra.adjoin_induction with
     | mem g hg' => exact fun hx => Subring.subset_closure (Or.inr ⟨⟨g, hx⟩, hg', rfl⟩)
@@ -251,7 +252,7 @@ theorem mem_closure_iff_exists_adjoin {T : Set (ℍ → ℂ)} (hT : T ⊆ holSub
       intro hx
       have : (⟨algebraMap ↥F (ℍ → ℂ) r, hx⟩ : ↥holSub) = algebraMap ℂ ↥holSub (r : ℂ) := rfl
       rw [this, ι_algebraMap]
-      exact Subring.subset_closure (Or.inl ⟨r, r.2, rfl⟩)
+      exact Subring.subset_closure (Or.inl ⟨r, r.property, rfl⟩)
     | add x y hx' hy' ihx ihy =>
       intro hxy
       have hx := adjoin_le_holSub (R := ↥F) hT hx'
@@ -394,7 +395,7 @@ lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -422,7 +423,7 @@ theorem qExpansion_coeff_width (f : ℍ → ℂ) {N : ℕ} (hN : N ≠ 0)
     · refine h1.congr_fun fun m ↦ ?_
       simp only [Function.comp_apply, hc, Nat.dvd_mul_right, ite_true,
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN), qParam_one_eq_pow hN, ← pow_mul]
-  exact (qExpansion_coeff_unique f' hN' hfan hf n).symm
+  exact (qExpansion_coeff_unique hN' hfan hf n).symm
 
 end QKit
 
@@ -603,7 +604,7 @@ lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : ↥K) :
       qExpansion_one, PowerSeries.coeff_smul, smul_eq_mul, PowerSeries.coeff_one]
     split
     · rw [mul_one]
-      exact c.2
+      exact c.property
     · rw [mul_zero]
       exact zero_mem _
 
@@ -718,7 +719,7 @@ lemma kPole_of_mem_adjoinF (hg : GenMD jf fricke)
   obtain ⟨o, rfl⟩ := hg'
   cases o with
   | none => exact kPole_jf F hjf
-  | some v => exact ⟨hg.fmd v.1 v.2, 1, (hkp v.1 v.2).mono hKF⟩
+  | some v => exact ⟨hg.fmd v.val v.property, 1, (hkp v.val v.property).mono hKF⟩
 
 omit [NeZero N] in
 lemma qExpansion_sum_smul {h : ℝ} {ι : Type} [Fintype ι] (c : ι → ℂ) (g : ι → ℍ → ℂ)
@@ -860,7 +861,7 @@ theorem transcendental_closureS (hg : GenMD jf fricke)
   have hy : ∀ i : Fin d, ∃ u ∈ Subring.closure gS, ∃ w ∈ Subring.closure gS,
       w ≠ 0 ∧ u / w = ((p.coeff i : ↥(Subfield.closure gS)) : KK) := by
     intro i
-    obtain ⟨u, hu, w, hw, huw⟩ := Subfield.mem_closure_iff.mp (p.coeff (i : ℕ)).2
+    obtain ⟨u, hu, w, hw, huw⟩ := Subfield.mem_closure_iff.mp (p.coeff (i : ℕ)).property
     by_cases hw0 : w = 0
     · refine ⟨0, Subring.zero_mem _, 1, Subring.one_mem _, one_ne_zero, ?_⟩
       rw [← huw, hw0, div_zero, zero_div]
@@ -1060,7 +1061,7 @@ lemma Gch_le {M : IntermediateField ℚ ℂ} (hk : K ≤ M) :
     rw [← IntermediateField.mem_toSubfield, IntermediateField.adjoin_toSubfield] at hx
     refine (Subfield.closure_le (t := M.toSubfield)).mpr ?_ hx
     rintro y (⟨z, rfl⟩ | hy)
-    · exact ih z.2
+    · exact ih z.property
     · rw [Set.mem_singleton_iff] at hy; subst hy; exact h _ List.mem_cons_self
 
 lemma Gch_le_append_left (l₁ l₂ : List ℂ) : Gch K l₁ ≤ Gch K (l₁ ++ l₂) :=
@@ -1074,7 +1075,7 @@ lemma adjoin_subfield_mono {F F' : IntermediateField ℚ ℂ} (h : F ≤ F') (T 
     {y : ℍ → ℂ} (hy : y ∈ Algebra.adjoin ↥F T) : y ∈ Algebra.adjoin ↥F' T := by
   induction hy using Algebra.adjoin_induction with
   | mem x hx => exact Algebra.subset_adjoin hx
-  | algebraMap z => exact Subalgebra.algebraMap_mem (Algebra.adjoin ↥F' T) (⟨z, h z.2⟩ : ↥F')
+  | algebraMap z => exact Subalgebra.algebraMap_mem (Algebra.adjoin ↥F' T) (⟨z, h z.property⟩ : ↥F')
   | add x y _ _ hx hy => exact Subalgebra.add_mem _ hx hy
   | mul x y _ _ hx hy => exact Subalgebra.mul_mem _ hx hy
 
@@ -1168,8 +1169,9 @@ lemma isIntegral_SK {F : IntermediateField ℚ ℂ} (hKF : K ≤ F)
     exact isIntegral_algebraMap (R := ↥(Subring.closure (⇑(algebraMap ℂ KK) '' (F : Set ℂ) ∪
       {tK hg}))) (A := KK) (x := ⟨tK hg, Subring.subset_closure (Or.inr rfl)⟩)
   | some v =>
-    obtain ⟨d, p, hpK, hrel⟩ := hint v.1 v.2
-    exact isIntegral_closureT_of_monicRel F (hg.fmd v.1 v.2) p (fun i n => hKF (hpK i n)) hrel
+    obtain ⟨d, p, hpK, hrel⟩ := hint v.val v.property
+    exact isIntegral_closureT_of_monicRel F (hg.fmd v.val v.property) p (fun i n => hKF
+        (hpK i n)) hrel
 
 def R7bShape : Prop :=
   ∀ (F : IntermediateField ℚ ℂ) (B S : Set KK), B ⊆ S → ∀ (c : ℂ), IsAlgebraic ↥F c → ∀ (y : KK),
@@ -1332,7 +1334,7 @@ theorem holRep (h6 : R6h2Shape) {z : KK} (hz : z ∈ RS hg K) :
     have := congrArg Subtype.val hrelH
     simpa only [AddMemClass.coe_add, SubmonoidClass.coe_pow, AddSubmonoidClass.coe_finsetSum,
       MulMemClass.coe_mul, ZeroMemClass.coe_zero] using this
-  obtain ⟨Gf, hGf, hGw⟩ := h6 uH.2 wH.2 hwH0 (fun k _ => (cH k).2) hrelF
+  obtain ⟨Gf, hGf, hGw⟩ := h6 uH.property wH.property hwH0 (fun k _ => (cH k).property) hrelF
   have hιG : ι ⟨Gf, hGf⟩ = z := by
     rw [hzuw, eq_div_iff hw0, ← map_mul ι ⟨Gf, hGf⟩ wH]
     exact congrArg ι (Subtype.ext hGw)
@@ -1392,7 +1394,7 @@ theorem main (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.
   have hspan : ι ⟨G, hG⟩ ∈ Submodule.span ℂ (RS hg K) :=
     RS_Gch_subset_span hjf hkp hint h7 h8 Lc hLc
   obtain ⟨n, lam, z, hz⟩ := Submodule.mem_span_set'.mp hspan
-  choose Gf u w hGf hu hw hw0 hGw hιG D q hrel using fun i => holRep h6 (z i).2
+  choose Gf u w hGf hu hw hw0 hGw hιG D q hrel using fun i => holRep h6 (z i).property
   refine ⟨n, lam, Gf, u, w, D, fun i k => (q i k).map (algebraMap ↥K ℂ), ?_, hGf,
     fun i => ⟨hu i, hw i, hw0 i, hGw i⟩, fun i k m => ?_, hrel⟩
   · have hH : (⟨G, hG⟩ : ↥holSub) = ∑ i, lam i • (⟨Gf i, hGf i⟩ : ↥holSub) := by
@@ -1403,7 +1405,7 @@ theorem main (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.
     have := congrArg Subtype.val hH
     simpa only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul] using this
   · rw [Polynomial.coeff_map]
-    exact ((q i k).coeff m).2
+    exact ((q i k).coeff m).property
 
 end Assembly
 

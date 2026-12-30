@@ -151,7 +151,7 @@ private theorem stdSimplexAggregate_coordMap_split
               ⟨⟨⟨a, fun hai => hj (a.property.symm.trans ((congrArg f hai).trans hi))⟩,
                   fun hak => hj (a.property.symm.trans hak)⟩,
                 Subtype.ext a.property⟩
-            invFun := fun a => ⟨a.1.1.1, congrArg Subtype.val a.property⟩
+            invFun := fun a => ⟨a.val.val.val, congrArg Subtype.val a.property⟩
             left_inv := fun a => by ext; rfl
             right_inv := fun a => by ext; rfl }
         apply Fintype.sum_equiv E
@@ -214,11 +214,11 @@ private theorem stdSimplexAggregateDensity_coordMap_split
   have hkcard : stdSimplexAggregateFiberCard f k - 1 = Fintype.card A := by
     let E : A ≃ {a : {a : ι // f a = k} // a ≠ ⟨i, hi⟩} :=
       { toFun := fun a =>
-          ⟨⟨a.1.1, Classical.not_not.mp a.property⟩,
-            fun hai => a.1.property (congrArg Subtype.val hai)⟩
+          ⟨⟨a.val.val, Classical.not_not.mp a.property⟩,
+            fun hai => a.val.property (congrArg Subtype.val hai)⟩
         invFun := fun a =>
-          ⟨⟨a.1.1, fun hai => a.property (Subtype.ext hai)⟩,
-            fun hne => hne a.1.property⟩
+          ⟨⟨a.val.val, fun hai => a.property (Subtype.ext hai)⟩,
+            fun hne => hne a.val.property⟩
         left_inv := fun a => by ext; rfl
         right_inv := fun a => by ext; rfl }
     unfold stdSimplexAggregateFiberCard
@@ -243,7 +243,7 @@ private theorem stdSimplexAggregateDensity_coordMap_split
               (a.property.symm.trans ((congrArg f hai).trans hi))⟩,
             fun hak => j.property (a.property.symm.trans hak)⟩,
             Subtype.ext a.property⟩
-        invFun := fun a => ⟨a.1.1.1, congrArg Subtype.val a.property⟩
+        invFun := fun a => ⟨a.val.val.val, congrArg Subtype.val a.property⟩
         left_inv := fun a => by ext; rfl
         right_inv := fun a => by ext; rfl }
     unfold stdSimplexAggregateFiberCard

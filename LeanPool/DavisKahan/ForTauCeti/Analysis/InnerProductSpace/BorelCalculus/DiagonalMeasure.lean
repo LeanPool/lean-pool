@@ -111,7 +111,7 @@ theorem inner_cfcHom_ofReal_nonneg {g : C(spectrum ℂ a, ℝ)} (hg : ∀ x, 0 �
     ⟨fun x => Real.sqrt (g x), Real.continuous_sqrt.comp g.continuous⟩ with hk
   have hsq : ofRealLM k * ofRealLM k = ofRealLM g := by
     ext x
-    simp only [ContinuousMap.mul_apply, ofRealLM_apply, hk, ContinuousMap.coe_mk,
+    simp only [mul_apply, ofRealLM_apply, hk, ContinuousMap.coe_mk,
       ← Complex.ofReal_mul]
     rw [Real.mul_self_sqrt (hg x)]
   have hstar : cfcHom ha (ofRealLM k) =
@@ -230,7 +230,7 @@ theorem integral_diagMeasure (ξ : H) (f : C(spectrum ℂ a, ℂ)) :
 @[simp] theorem diagMeasure_univ_toReal (ξ : H) :
     ((diagMeasure ha ξ) Set.univ).toReal = ‖ξ‖ ^ 2 := by
   have h := integral_diagMeasure ha ξ 1
-  simp only [ContinuousMap.one_apply] at h
+  simp only [one_apply] at h
   rw [integral_const, Complex.real_smul, mul_one, MeasureTheory.measureReal_def, map_one] at h
   have h2 : ⟪ξ, (1 : H →L[ℂ] H) ξ⟫_ℂ = ((‖ξ‖ ^ 2 : ℝ) : ℂ) := by
     rw [one_apply_eq_self, inner_self_eq_norm_sq_to_K]; norm_cast

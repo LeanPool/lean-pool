@@ -126,12 +126,12 @@ theorem exists_edge_at [T2Space S] [ConnectedSpace S] (hS : IsClosedSurface S) (
   have hF := hD.isOArc_discBd
   have hbdne : (discBd D).Nonempty := by
     obtain ⟨φ⟩ := hF
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   have hbdconn : IsPreconnected (discBd D) := by
     obtain ⟨φ⟩ := hF
-    have : discBd D = range fun z => (φ z).1 := by
+    have : discBd D = range fun z => (φ z).val := by
       ext y
-      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).2⟩
+      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨z, rfl⟩; exact (φ z).property⟩
     rw [this]
     exact isPreconnected_range (by fun_prop)
   obtain ⟨y, hy⟩ := hbdne

@@ -103,7 +103,7 @@ private theorem affine_cube_of_prism {n : ℕ} {B : Set E} {ℓ : E →L[ℝ] �
       g '' (unitCube (n + 1) : Set (EuclideanSpace ℝ (Fin (n + 1)))) = B := by
   let c := p + (f 0 : E)
   have hc : ℓ c = 1 := by
-    have hz : ℓ (f 0 : E) = 0 := (f 0).2
+    have hz : ℓ (f 0 : E) = 0 := (f 0).property
     rw [show c = p + (f 0 : E) from rfl, map_add, hp, hz, add_zero]
   let L := heightLinearEquiv ℓ c hc
   let C := (unitCube n : Set (EuclideanSpace ℝ (Fin n)))

@@ -183,7 +183,7 @@ theorem interiorEnergyRHSPrinted_le_anchorRHS [NeZero d] (M : ABKModel d) (n : �
         interiorAnchorEnergyRHSOn M n s
           ((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) f g := by
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 2) : ℝ) :=
-    (Annealed.sigmaBar M (n + 2)).2
+    (Annealed.sigmaBar M (n + 2)).property
   have hgreg : ForceBesovRegularity (originCube d (n + 2)) s (fun y => -g (y + z)) :=
     forceBesovRegularity_translated_neg (originCube d (n + 2)) hs hs1 hgL2 hgW
   have hbes := besovVectorSeminormTwo_translated_neg_le_gagliardo_window

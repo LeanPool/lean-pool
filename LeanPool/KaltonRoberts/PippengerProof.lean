@@ -21,6 +21,7 @@ import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Data.Sym.Sym2.Init
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Pippenger expander construction proof
@@ -430,7 +431,7 @@ theorem choose_ge_exp_h_entropy_div (n k : ℕ) (hk : 0 < k) (hkn : k < n) :
       Real.exp_add,
       Real.exp_sub,
       Real.exp_neg,
-      Real.exp_nat_mul,
+      Real.exp_natCast_mul,
       Real.exp_log (show 0 < (n : ℝ) by
         norm_cast
         linarith),

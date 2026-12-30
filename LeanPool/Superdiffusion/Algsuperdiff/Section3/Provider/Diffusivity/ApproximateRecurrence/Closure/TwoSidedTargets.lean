@@ -141,7 +141,7 @@ theorem shellDrift_zero (M : ABKModel d) (n : ℤ) : shellDrift M n 0 = 0 := by
 
 theorem recurrenceUpperDisplay_zero (M : ABKModel d) {C E : ℝ} (hC : 0 ≤ C)
     (n : ℤ) : RecurrenceUpperDisplay M C E n 0 := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hn : n + ((0 : ℕ) : ℤ) = n := by omega
   unfold RecurrenceUpperDisplay
   rw [shellDrift_zero, hn, mul_inv_cancel₀ hpos.ne']
@@ -149,7 +149,7 @@ theorem recurrenceUpperDisplay_zero (M : ABKModel d) {C E : ℝ} (hC : 0 ≤ C)
 
 theorem recurrenceLowerDisplay_zero (M : ABKModel d) {C E : ℝ} (hC : 0 ≤ C)
     (n : ℤ) : RecurrenceLowerDisplay M C E n 0 := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hn : n + ((0 : ℕ) : ℤ) = n := by omega
   unfold RecurrenceLowerDisplay
   rw [shellDrift_zero, hn, mul_inv_cancel₀ hpos.ne']
@@ -188,7 +188,7 @@ theorem sigmaBar_le_of_upperDisplay (M : ABKModel d) {C E : ℝ} {n : ℤ} {h : 
       (1 + recurrenceFlatError M C E) * (Annealed.sigmaBar M n : ℝ) +
         recurrenceIncrement (Disorder.cstar M) M.gamma n (n + (h : ℤ)) *
           ((Annealed.sigmaBar M n : ℝ))⁻¹ := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hmul := mul_le_mul_of_nonneg_right hup hpos.le
   rw [shellDrift_eq] at hmul
   have hcancel : (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) *
@@ -211,7 +211,7 @@ theorem sigmaBar_ratio_le (M : ABKModel d) {C E : ℝ} {n : ℤ} {h : ℕ}
     (herr : recurrenceFlatError M C E ≤ 1) :
     (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) ≤
       (2 + shellIncrementCap) * (Annealed.sigmaBar M n : ℝ) := by
-  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hpos : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hchain : (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) *
       ((Annealed.sigmaBar M n : ℝ))⁻¹ ≤ 2 + shellIncrementCap := by
     refine le_trans hup ?_
@@ -256,9 +256,9 @@ theorem sigmaBar_ge_of_displays (M : ABKModel d) {C E : ℝ} {n : ℤ} {h : ℕ}
           (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) *
           (3 : ℝ) ^ (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ)) ≤
       (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) := by
-  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hposm : (0 : ℝ) < (Annealed.sigmaBar M (n + (h : ℤ)) : ℝ) :=
-    (Annealed.sigmaBar M (n + (h : ℤ))).2
+    (Annealed.sigmaBar M (n + (h : ℤ))).property
   -- multiply the printed lower display by `shom_{n+h} > 0`
   have hmul := mul_le_mul_of_nonneg_right hlo hposm.le
   rw [shellDrift_eq] at hmul

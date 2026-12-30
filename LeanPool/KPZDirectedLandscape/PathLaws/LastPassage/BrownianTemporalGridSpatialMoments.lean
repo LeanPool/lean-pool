@@ -136,7 +136,8 @@ private theorem spatial_bilinear_four_memLp {Ω : Type*} [MeasurableSpace Ω]
     ≤ ENNReal.ofReal K := by
     rw [← eLpNorm_congr_ae hW, ← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal hnorm
-  exact ⟨lt_of_le_of_lt hbound ENNReal.ofReal_lt_top, hbound⟩
+  have hp : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero hp).2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
 
 
 /-- The literal temporal grid interpolant has uniform local spatial moments,

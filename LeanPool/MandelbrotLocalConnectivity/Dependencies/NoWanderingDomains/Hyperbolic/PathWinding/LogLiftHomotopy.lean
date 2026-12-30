@@ -198,14 +198,11 @@ bridge per piece and telescope. -/
 theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
     {δ Y R₀ : ℝ} (hδ : 0 < δ) (hδY : δ < Y) (hR₀_pos : 0 < R₀) (hR₀_lt : R₀ < 1 / 2)
     {w : ℂ}
-    (hγ_ne : ∀ t ∈ Set.Icc (0 : ℝ) 6,
-      modularLambdaH (truncatedDomainBoundary δ Y R₀ t) - w ≠ 0)
+    (hγ_ne : ∀ t ∈ Set.Icc (0 : ℝ) 6, modularLambdaH (truncatedDomainBoundary δ Y R₀ t) - w ≠ 0)
     (L : ℝ → ℂ) (hL_cont : Continuous L)
-    (hL_exp : ∀ t ∈ Set.Icc (0 : ℝ) 6,
-      Complex.exp (L t) =
+    (hL_exp : ∀ t ∈ Set.Icc (0 : ℝ) 6, Complex.exp (L t) =
       modularLambdaH (truncatedDomainBoundary δ Y R₀ t) - w) :
-    Complex.pathContourIntegral
-      (fun t => modularLambdaH (truncatedDomainBoundary δ Y R₀ t))
+    Complex.pathContourIntegral (fun t => modularLambdaH (truncatedDomainBoundary δ Y R₀ t))
       0 6 (fun z => (z - w)⁻¹) = L 6 - L 0 := by
   -- The γ_full integrand.
   set u : ℝ → ℂ := fun t =>
@@ -219,29 +216,24 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
       (fun t ht => he t ht ▸ truncatedDomainBoundary_im_pos hδ hδY hR₀_pos hR₀_lt t
         ⟨ha.trans ht.1, ht.2.trans hb⟩) he
   -- Piece 0: bottom-left edge.
-  have h0_d : ∀ t : ℝ, HasDerivAt
-      (fun t : ℝ => (t * (1 / 2 - R₀) : ℂ) + (δ : ℂ) * Complex.I)
+  have h0_d : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t * (1 / 2 - R₀) : ℂ) + (δ : ℂ) * Complex.I)
       ((1 / 2 - R₀ : ℂ)) t := by
     intro t
     have h1 := Complex.ofRealCLM.hasDerivAt (x := t)
     simpa using (h1.mul_const ((1 / 2 - R₀ : ℂ))).add_const ((δ : ℂ) * Complex.I)
-  have h0_eq : ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      truncatedDomainBoundary δ Y R₀ t =
+  have h0_eq : ∀ t ∈ Set.Icc (0 : ℝ) 1, truncatedDomainBoundary δ Y R₀ t =
       (t * (1 / 2 - R₀) : ℂ) + (δ : ℂ) * Complex.I := by
     intro t ht
     unfold truncatedDomainBoundary
     rw [ite_eq_left ht.2]
-  obtain ⟨hI0, hII0⟩ := h_piece 0 1
-    (fun t : ℝ => (t * (1 / 2 - R₀) : ℂ) + (δ : ℂ) * Complex.I)
+  obtain ⟨hI0, hII0⟩ := h_piece 0 1 (fun t : ℝ => (t * (1 / 2 - R₀) : ℂ) + (δ : ℂ) * Complex.I)
     (fun _ : ℝ => (1 / 2 - R₀ : ℂ))
     (le_refl 0) (by norm_num) (by norm_num)
     h0_d continuous_const h0_eq
   -- Piece 1: semicircular arc.
   have h1_d : ∀ t : ℝ, HasDerivAt
-      (fun t : ℝ => _root_.circleMap ((1 / 2 : ℂ) + (δ : ℂ) * Complex.I) R₀
-        (Real.pi * (2 - t)))
-      ((Real.pi * -1 : ℝ) •
-        (_root_.circleMap 0 R₀ (Real.pi * (2 - t)) * Complex.I)) t := by
+      (fun t : ℝ => _root_.circleMap ((1 / 2 : ℂ) + (δ : ℂ) * Complex.I) R₀ (Real.pi * (2 - t)))
+      ((Real.pi * -1 : ℝ) • (_root_.circleMap 0 R₀ (Real.pi * (2 - t)) * Complex.I)) t := by
     intro t
     have h_inner : HasDerivAt (fun s : ℝ => Real.pi * (2 - s)) (Real.pi * -1) t := by
       have h := ((hasDerivAt_id t).const_sub (2 : ℝ)).const_mul Real.pi
@@ -255,8 +247,7 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
     refine Continuous.fun_const_smul ?_ _
     refine Continuous.fun_mul ?_ continuous_const
     exact (continuous_circleMap 0 R₀).comp (by fun_prop)
-  have h1_eq : ∀ t ∈ Set.Icc (1 : ℝ) 2,
-      truncatedDomainBoundary δ Y R₀ t =
+  have h1_eq : ∀ t ∈ Set.Icc (1 : ℝ) 2, truncatedDomainBoundary δ Y R₀ t =
       _root_.circleMap ((1 / 2 : ℂ) + (δ : ℂ) * Complex.I) R₀ (Real.pi * (2 - t)) := by
     intro t ht
     obtain ⟨ht1, ht2⟩ := ht
@@ -272,10 +263,8 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
       push_cast; ring
     · rw [ite_eq_right (not_le.mpr h_lt), ite_eq_left ht2]
   obtain ⟨hI1, hII1⟩ := h_piece 1 2
-    (fun t : ℝ => _root_.circleMap ((1 / 2 : ℂ) + (δ : ℂ) * Complex.I) R₀
-      (Real.pi * (2 - t)))
-    (fun t : ℝ => (Real.pi * -1 : ℝ) •
-      (_root_.circleMap 0 R₀ (Real.pi * (2 - t)) * Complex.I))
+    (fun t : ℝ => _root_.circleMap ((1 / 2 : ℂ) + (δ : ℂ) * Complex.I) R₀ (Real.pi * (2 - t)))
+    (fun t : ℝ => (Real.pi * -1 : ℝ) • (_root_.circleMap 0 R₀ (Real.pi * (2 - t)) * Complex.I))
     (by norm_num) (by norm_num) (by norm_num)
     h1_d h1_cont h1_eq
   -- Piece 2: bottom-right edge.
@@ -287,8 +276,7 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
     have h2 := (((h1.sub_const (2 : ℂ)).mul_const ((1 / 2 - R₀ : ℂ))).const_add
       ((1 / 2 + R₀ : ℂ))).add_const ((δ : ℂ) * Complex.I)
     simpa using h2
-  have h2_eq : ∀ t ∈ Set.Icc (2 : ℝ) 3,
-      truncatedDomainBoundary δ Y R₀ t =
+  have h2_eq : ∀ t ∈ Set.Icc (2 : ℝ) 3, truncatedDomainBoundary δ Y R₀ t =
       (((1 / 2 + R₀) + (t - 2) * (1 / 2 - R₀)) : ℂ) + (δ : ℂ) * Complex.I := by
     intro t ht
     obtain ⟨ht2, ht3⟩ := ht
@@ -318,8 +306,7 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
     have h2 := ((((h1.sub_const (3 : ℂ)).mul_const ((Y - δ : ℂ))).const_add
       ((δ : ℂ))).mul_const Complex.I).const_add (1 : ℂ)
     simpa using h2
-  have h3_eq : ∀ t ∈ Set.Icc (3 : ℝ) 4,
-      truncatedDomainBoundary δ Y R₀ t =
+  have h3_eq : ∀ t ∈ Set.Icc (3 : ℝ) 4, truncatedDomainBoundary δ Y R₀ t =
       (1 : ℂ) + ((δ + (t - 3) * (Y - δ)) : ℂ) * Complex.I := by
     intro t ht
     obtain ⟨ht3, ht4⟩ := ht
@@ -339,12 +326,10 @@ theorem pathContourIntegral_inv_eq_log_lift_diff_F_Y_image_curve
     (by norm_num) (by norm_num) (by norm_num)
     h3_d continuous_const h3_eq
   -- Piece 4: top edge.
-  have h4_d : ∀ t : ℝ, HasDerivAt
-      (fun t : ℝ => ((5 - t : ℝ) : ℂ) + (Y : ℂ) * Complex.I)
+  have h4_d : ∀ t : ℝ, HasDerivAt (fun t : ℝ => ((5 - t : ℝ) : ℂ) + (Y : ℂ) * Complex.I)
       (((-1 : ℝ) : ℂ)) t := by
     intro t
-    have h_inner : HasDerivAt (fun s : ℝ => 5 - s) (-1) t :=
-      (hasDerivAt_id t).const_sub 5
+    have h_inner : HasDerivAt (fun s : ℝ => 5 - s) (-1) t := (hasDerivAt_id t).const_sub 5
     exact (h_inner.ofReal_comp).add_const ((Y : ℂ) * Complex.I)
   have h4_eq : ∀ t ∈ Set.Icc (4 : ℝ) 5,
       truncatedDomainBoundary δ Y R₀ t =
@@ -435,8 +420,8 @@ theorem continuous_log_lift_of_continuous_ne_zero_Icc
     ∃ L : ℝ → ℂ, Continuous L ∧
       ∀ t ∈ Set.Icc a b, Complex.exp (L t) = u t := by
   let retract : ℝ → ℝ := fun t => Set.projIcc a b hab t
-  have hcont : Continuous retract := continuous_subtype_val.comp continuous_projIcc
-  have hmem (t : ℝ) : retract t ∈ Set.Icc a b := (Set.projIcc a b hab t).2
+  have hcont : Continuous retract := continuous_subtypeVal.comp continuous_projIcc
+  have hmem (t : ℝ) : retract t ∈ Set.Icc a b := (Set.projIcc a b hab t).property
   have hu : Continuous (u ∘ retract) :=
     continuousOn_univ.mp (hu_cont.comp hcont.continuousOn (fun t _ => hmem t))
   obtain ⟨L, hLc, hL⟩ := continuous_log_of_ne_zero 0 hu (fun t => hu_ne _ (hmem t))
@@ -454,12 +439,12 @@ theorem continuous_log_lift_param_of_continuous_ne_zero
       ∀ s ∈ Set.Icc a b, ∀ t ∈ Set.Icc c d, Complex.exp (L s t) = u s t := by
   let retract : ℝ × ℝ → ℝ × ℝ := fun p => (Set.projIcc a b hab p.1, Set.projIcc c d hcd p.2)
   have hleft : Continuous (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) :=
-    continuous_subtype_val.comp continuous_projIcc
+    continuous_subtypeVal.comp continuous_projIcc
   have hright : Continuous (fun t : ℝ => (Set.projIcc c d hcd t : ℝ)) :=
-    continuous_subtype_val.comp continuous_projIcc
+    continuous_subtypeVal.comp continuous_projIcc
   have hcont : Continuous retract := hleft.prodMap hright
   have hmem (p : ℝ × ℝ) : retract p ∈ Set.Icc a b ×ˢ Set.Icc c d :=
-    ⟨(Set.projIcc a b hab p.1).2, (Set.projIcc c d hcd p.2).2⟩
+    ⟨(Set.projIcc a b hab p.1).property, (Set.projIcc c d hcd p.2).property⟩
   have hu : Continuous (Function.uncurry u ∘ retract) :=
     continuousOn_univ.mp (hu_cont.comp hcont.continuousOn (fun p _ => hmem p))
   obtain ⟨L, hLc, hL⟩ :=

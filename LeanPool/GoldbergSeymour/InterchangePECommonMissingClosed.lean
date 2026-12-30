@@ -119,7 +119,7 @@ theorem InterchangePECommonMissingClosed {V E : Type*}
         IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0} :=
       ⟨sigma, hproper, hone⟩
     have hab : StableColoring Tn
-        (TashkinovStoredColors ett.series.data n) a.1 b.1 := by
+        (TashkinovStoredColors ett.series.data n) a.val b.val := by
       simpa [a, b] using hstableTree
     have hba := (sc2 G e0 Tn
       (TashkinovStoredColors ett.series.data n)).symm hab
@@ -131,7 +131,7 @@ theorem InterchangePECommonMissingClosed {V E : Type*}
     let b : {psi : PartialEdgeColoring E k //
         IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0} :=
       ⟨sigma, hproper, hone⟩
-    have hab : StableColoring base.closure ∅ a.1 b.1 := by
+    have hab : StableColoring base.closure ∅ a.val b.val := by
       simpa [a, b] using hstable.2
     have hba := (sc2 G e0 base.closure ∅).symm hab
     simpa [a, b] using hba

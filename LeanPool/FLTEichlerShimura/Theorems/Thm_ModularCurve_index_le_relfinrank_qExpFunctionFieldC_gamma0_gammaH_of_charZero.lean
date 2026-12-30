@@ -221,7 +221,7 @@ theorem solution
     · intro hγ
       by_contra hd
       obtain ⟨k, f, g, f₁, g₁, pf, pg, pf₁, pg₁, c, hc, hf, hg, hf₁, hg₁, ef, eg, hg0, hg₁0, hne⟩ :=
-        ModularCurve.exists_intSeriesC_mul_ne_of_gamma0Units_not_mem K M hMk H γ.1 γ.2 hd
+        ModularCurve.exists_intSeriesC_mul_ne_of_gamma0Units_not_mem K M hMk H γ.val γ.property hd
       have key := hρslash γ f g f₁ g₁ c hc hf hg hf₁ hg₁ ef eg hg0 hg₁0
       rw [hγ, AlgEquiv.one_apply] at key
       change ModularCurve.intSeriesC K pf / ModularCurve.intSeriesC K pg =
@@ -230,9 +230,9 @@ theorem solution
       exact hne (key.trans (mul_comm _ _))
     · intro hd
       rcases CohCarrier.mem_or_neg_mem_of_mem_sup_zpowers_neg_one H hd with h | h
-      · exact hρH γ (CohCarrier.mem_GammaH_iff.mpr ⟨γ.2, h⟩)
+      · exact hρH γ (CohCarrier.mem_GammaH_iff.mpr ⟨γ.property, h⟩)
       · have hneg0 : (-(γ : SL(2, ℤ))) ∈ CongruenceSubgroup.Gamma0 M := by
-          have := CongruenceSubgroup.Gamma0_mem.mp γ.2
+          have := CongruenceSubgroup.Gamma0_mem.mp γ.property
           rw [CongruenceSubgroup.Gamma0_mem]
           simp [Matrix.SpecialLinearGroup.coe_neg, this]
         have hunits : CohCarrier.gamma0Units M ⟨-(γ : SL(2, ℤ)), hneg0⟩ =

@@ -71,7 +71,7 @@ theorem exists_annular_separation {H : Drawing S} {d : Set S → Set S → ℕ}
   refine ⟨(A ∪ C) ∩ E, (B ∩ D) ∪ F, hSep', ?_, ?_, ?_⟩
   · exact ncard_le_ncard hCutSub (A ∩ B).vertexSet_finite
   · intro e he
-    have heE := hLeE.2 he
+    have heE := hLeE.edgeSet_subset he
     change (e ∈ H.E ∧ e ⊆ closure Λ) ∧ ¬ (e ∈ H.E ∧ e ⊆ univ \ Λ) at heE
     rcases edge_subset_or_subset_compl_of_zone hΛ heE.1.1 with heIn | heOut
     · exact heIn

@@ -25,17 +25,18 @@ noncomputable def spatialMonomial (α : Fin 3 → ℕ) (x : EuclideanSpace ℝ (
 
 /-- Spatial test moment given by `∫ x, spatialMonomial α x * (f.1 x : ℂ)`. -/
 noncomputable def spatialTestMoment (f : SpatialTestFunction) (α : Fin 3 → ℕ) : ℂ :=
-  ∫ x, spatialMonomial α x * (f.1 x : ℂ)
+  ∫ x, spatialMonomial α x * (f.val x : ℂ)
 
 theorem continuous_spatialMonomial (α : Fin 3 → ℕ) : Continuous (spatialMonomial α) := by
   unfold spatialMonomial
   fun_prop
 
 theorem integrable_spatialTestMoment (f : SpatialTestFunction) (α : Fin 3 → ℕ) :
-    Integrable (fun x => spatialMonomial α x * (f.1 x : ℂ)) := by
-  have hc := (continuous_spatialMonomial α).mul (Complex.continuous_ofReal.comp f.2.1.continuous)
+    Integrable (fun x => spatialMonomial α x * (f.val x : ℂ)) := by
+  have hc := (continuous_spatialMonomial α).mul
+    (Complex.continuous_ofReal.comp f.property.1.continuous)
   apply hc.integrable_of_hasCompactSupport
-  exact (f.2.2.comp_left (g := fun r : ℝ => (r : ℂ)) (by simp)).mul_left
+  exact (f.property.2.comp_left (g := fun r : ℝ => (r : ℂ)) (by simp)).mul_left
 
 theorem spatialMonomial_norm_le {a : ℝ} (α : Fin 3 → ℕ)
     (x : EuclideanSpace ℝ (Fin 3)) (hx : ∀ j, ‖x j‖ ≤ a) :
@@ -46,13 +47,14 @@ theorem spatialMonomial_norm_le {a : ℝ} (α : Fin 3 → ℕ)
     (fun j _ => pow_le_pow_left₀ (norm_nonneg _) (hx j) _)
 
 theorem spatialTestMoment_norm_le {a : ℝ}
-    (f : SpatialTestFunction) (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ a)
+    (f : SpatialTestFunction) (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ a)
     (α : Fin 3 → ℕ) :
-    ‖spatialTestMoment f α‖ ≤ a ^ (∑ j, α j) * ∫ x, ‖f.1 x‖ := by
-  have hint : Integrable f.1 := f.2.1.continuous.integrable_of_hasCompactSupport f.2.2
+    ‖spatialTestMoment f α‖ ≤ a ^ (∑ j, α j) * ∫ x, ‖f.val x‖ := by
+  have hint : Integrable f.val :=
+    f.property.1.continuous.integrable_of_hasCompactSupport f.property.2
   have hb (x : EuclideanSpace ℝ (Fin 3)) :
-      ‖spatialMonomial α x * (f.1 x : ℂ)‖ ≤ a ^ (∑ j, α j) * ‖f.1 x‖ := by
-    by_cases hx : f.1 x = 0
+      ‖spatialMonomial α x * (f.val x : ℂ)‖ ≤ a ^ (∑ j, α j) * ‖f.val x‖ := by
+    by_cases hx : f.val x = 0
     · simp [hx]
     · rw [norm_mul, Complex.norm_real]
       exact mul_le_mul_of_nonneg_right (spatialMonomial_norm_le α x (hf x hx)) (norm_nonneg _)

@@ -423,23 +423,24 @@ lemma mem_Yn {n : ℕ} {Δ : Set ℂ} {c z l : ℂ} (h : IsCycle c n z l) (hl : 
 variable {n : ℕ} {Δ : Set ℂ}
 
 /-- the multiplier on the curve -/
-noncomputable def muY (n : ℕ) (Δ : Set ℂ) (y : Yn n Δ) : Δ := ⟨Vertex.m n y.1.1 y.1.2, y.2.2⟩
+noncomputable def muY (n : ℕ) (Δ : Set ℂ) (y : Yn n Δ) : Δ := ⟨Vertex.m n y.val.1 y.val.2,
+    y.property.2⟩
 
 lemma continuous_muY : Continuous (muY n Δ) :=
-  Continuous.subtype_mk ((contDiff_m n).continuous.comp continuous_subtype_val) _
+  Continuous.subtype_mk ((contDiff_m n).continuous.comp continuous_subtypeVal) _
 
 lemma Dom.section (D : Dom n Δ) (y : Yn n Δ) :
     ∃ G w : ℂ → ℂ,
       AnalyticAt ℂ G (muY n Δ y) ∧
         AnalyticAt ℂ w (muY n Δ y) ∧
-          G (muY n Δ y) = y.1.1 ∧
-            w (muY n Δ y) = y.1.2 ∧
+          G (muY n Δ y) = y.val.1 ∧
+            w (muY n Δ y) = y.val.2 ∧
               deriv G (muY n Δ y) ≠ 0 ∧
                 (∀ᶠ l in 𝓝 (muY n Δ y : ℂ), IsCycle (G l) n (w l) l) ∧
                   ∀ᶠ y' : ℂ × ℂ in 𝓝 (y : ℂ × ℂ),
                     ∀ l, IsCycle y'.1 n y'.2 l → y' = (G l, w l) :=
-  local_section y.2.1 (D.ne0 _ y.2.2) (D.ne1 _ y.2.2) fun _ B hB =>
-    D.crit _ _ B (by rw [hB]; exact y.2.2)
+  local_section y.property.1 (D.ne0 _ y.property.2) (D.ne1 _ y.property.2) fun _ B hB =>
+    D.crit _ _ B (by rw [hB]; exact y.property.2)
 
 lemma Dom.isOpenMap (D : Dom n Δ) : IsOpenMap (muY n Δ) := by
   rw [isOpenMap_iff_nhds_le]
@@ -452,17 +453,17 @@ lemma Dom.isOpenMap (D : Dom n Δ) : IsOpenMap (muY n Δ) := by
     rwa [g3, g4] at this
   rw [nhds_subtype_eq_comap]
   filter_upwards [(h1.eventually hT).comap _, g5.comap _] with l a1 a2
-  have hmem := mem_Yn a2 l.2
+  have hmem := mem_Yn a2 l.property
   have h2 : muY n Δ ⟨_, hmem⟩ = l := Subtype.ext a2.mult
   rw [← h2]
   exact hTs (show ((⟨_, hmem⟩ : Yn n Δ) : ℂ × ℂ) ∈ T from a1)
 
 lemma Dom.locInj (D : Dom n Δ) (y : Yn n Δ) : ∃ U ∈ 𝓝 y, InjOn (muY n Δ) U := by
   obtain ⟨G, w, -, -, -, -, -, -, g6⟩ := D.section y
-  refine ⟨_, (continuous_subtype_val.tendsto y).eventually g6, fun a ha b hb hab => ?_⟩
-  have h1 := ha _ a.2.1
-  have h2 := hb _ b.2.1
-  have h3 : Vertex.m n a.1.1 a.1.2 = Vertex.m n b.1.1 b.1.2 := congrArg Subtype.val hab
+  refine ⟨_, (continuous_subtypeVal.tendsto y).eventually g6, fun a ha b hb hab => ?_⟩
+  have h1 := ha _ a.property.1
+  have h2 := hb _ b.property.1
+  have h3 : Vertex.m n a.val.1 a.val.2 = Vertex.m n b.val.1 b.val.2 := congrArg Subtype.val hab
   rw [h3] at h1
   exact Subtype.ext (h1.trans h2.symm)
 
@@ -474,7 +475,7 @@ lemma Dom.localHomeo (D : Dom n Δ) : IsLocalHomeomorph (muY n Δ) :=
   obtain ⟨V, hVU, hV, hyV⟩ := _root_.mem_nhds_iff.1 hU
   exact
     ⟨V, hV.mem_nhds hyV,
-      .of_continuous_injective_isOpenMap (continuous_muY.comp continuous_subtype_val)
+      .of_continuous_injective_isOpenMap (continuous_muY.comp continuous_subtypeVal)
         (injOn_iff_injective.1 (hi.mono hVU)) (D.isOpenMap.domRestrict hV)⟩
 
 /-- properness ([Jas26d, Lemma 9.1]) -/
@@ -489,26 +490,26 @@ lemma Dom.compact (D : Dom n Δ) (u : ℕ → Yn n Δ) (l : Δ)
   obtain ⟨y, -, φ, hφ, hl⟩ :=
     hK.tendsto_subseq (x := fun k => (u k : ℂ × ℂ)) fun k =>
       by
-      obtain ⟨B, hB, hBm, -⟩ := SatRoot.cycle_of_isCycle (u k).2.1
-      obtain ⟨b1, b2⟩ := Quad.cycle_bound B (by rw [hBm]; exact D.lt _ (u k).2.2)
+      obtain ⟨B, hB, hBm, -⟩ := SatRoot.cycle_of_isCycle (u k).property.1
+      obtain ⟨b1, b2⟩ := Quad.cycle_bound B (by rw [hBm]; exact D.lt _ (u k).property.2)
       refine ⟨mem_closedBall_zero_iff.2 b1.le, mem_closedBall_zero_iff.2 ?_⟩
       have := b2 0; rw [hB] at this; simpa using this.le
   have hm : Vertex.m n y.1 y.2 = l :=
     by
     refine tendsto_nhds_unique (((contDiff_m n).continuous.tendsto y).comp hl) ?_
-    exact ((continuous_subtype_val.tendsto l).comp h).comp hφ.tendsto_atTop
+    exact ((continuous_subtypeVal.tendsto l).comp h).comp hφ.tendsto_atTop
   have hfix : (f y.1)^[n] y.2 = y.2 :=
     by
     have h1 : Tendsto (fun k => Vertex.J n (u (φ k) : ℂ × ℂ)) atTop (𝓝 (Vertex.J n y)) :=
       ((contDiff_J n).continuous.tendsto y).comp hl
     have h2 : Tendsto (fun k => (u (φ k) : ℂ × ℂ).2) atTop (𝓝 y.2) :=
       (continuous_snd.tendsto y).comp hl
-    exact tendsto_nhds_unique h1 (h2.congr fun k => (u (φ k)).2.1.fix.symm)
+    exact tendsto_nhds_unique h1 (h2.congr fun k => (u (φ k)).property.1.fix.symm)
   have hper :=
     period_of_closure hn (ψ := fun c => c) (E := Yn n Δ) (fun p hp => hp.1.per) (μ₀ := y.1)
-      (z₀ := y.2) (mem_closure_of_tendsto hl (.of_forall fun k => (u (φ k)).2))
-      analyticAt_id hfix (by rw [hm]; exact D.ne1 _ l.2)
-  have hy : y ∈ Yn n Δ := ⟨⟨hn, hper, rfl⟩, by rw [hm]; exact l.2⟩
+      (z₀ := y.2) (mem_closure_of_tendsto hl (.of_forall fun k => (u (φ k)).property))
+      analyticAt_id hfix (by rw [hm]; exact D.ne1 _ l.property)
+  have hy : y ∈ Yn n Δ := ⟨⟨hn, hper, rfl⟩, by rw [hm]; exact l.property⟩
   exact ⟨φ, hφ, ⟨y, hy⟩, tendsto_subtype_rng.2 hl, Subtype.ext hm⟩
 
 /-- **The multiplier is a covering.** -/
@@ -545,7 +546,7 @@ theorem Dom.lift (D : Dom n Δ) {A : Set ℂ} (hA : IsOpen A) (hAc : Convex ℝ 
   have : ContractibleSpace A := hAc.contractibleSpace ⟨_, hs₀⟩
   have : LocallyPathConnectedSpace A := hA.locallyPathConnectedSpace
   let H : C(A, Δ) :=
-    ⟨fun s => ⟨h s, hAD s.2⟩, Continuous.subtype_mk (hh.continuousOn.domRestrict) _⟩
+    ⟨fun s => ⟨h s, hAD s.property⟩, Continuous.subtype_mk (hh.continuousOn.domRestrict) _⟩
   have hmem := mem_Yn h₀ (hAD hs₀)
   obtain ⟨g, ⟨hg0, hg⟩, -⟩ :=
     D.covering.existsUnique_continuousMap_lifts H ⟨s₀, hs₀⟩ ⟨(c₀, z₀), hmem⟩
@@ -555,13 +556,13 @@ theorem Dom.lift (D : Dom n Δ) {A : Set ℂ} (hA : IsOpen A) (hAc : Convex ℝ 
   have hYc : ContinuousOn Y A :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun s => ?_
-    rw [domRestrict_apply, hY _ s.2]; rfl
+    refine (continuous_subtypeVal.comp g.continuous).congr fun s => ?_
+    rw [domRestrict_apply, hY _ s.property]; rfl
   have hcyc : ∀ s ∈ A, IsCycle (Y s).1 n (Y s).2 (h s) := fun s hs =>
     by
     have h1 : muY n Δ (g ⟨s, hs⟩) = ⟨h s, hAD hs⟩ := congrFun hg ⟨s, hs⟩
     have h2 : Vertex.m n (Y s).1 (Y s).2 = h s := by rw [hY s hs]; exact congrArg Subtype.val h1
-    have h3 := (g ⟨s, hs⟩).2.1
+    have h3 := (g ⟨s, hs⟩).property.1
     rw [← hY s hs, h2] at h3; exact h3
   have hdiff :
     ∀ s ∈ A,

@@ -190,7 +190,7 @@ theorem indexed_gaussian_tail_bound {s : StripData D} {K : ℕ → J → Set D}
   have hQ := ChartScales.Q_pos n
   by_cases hmid : |θ n i x - 1 / 2| < 1 / 5
   · rw [jets_eq_of_germ (hzero n i x hx hi hmid) j]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     have hS : 0 ≤ ChartScales.S n := sq_nonneg _
     positivity
   have htail : 1 / 5 ≤ |θ n i x - 1 / 2| := le_of_not_gt hmid

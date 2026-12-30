@@ -90,10 +90,10 @@ noncomputable def stopDeltaWithEq {α : Sort*} (x : α) : {y : α // y = x} :=
   Classical.choice ⟨⟨x, rfl⟩⟩
 
 /-- The value `x` itself, taken as the first component of `stopDeltaWithEq x`. -/
-def stopDelta {α : Sort*} (x : α) : α := (stopDeltaWithEq x).1
+def stopDelta {α : Sort*} (x : α) : α := (stopDeltaWithEq x).val
 
 lemma stopDelta_eq {α : Sort*} (x : α) : stopDelta x = x :=
-  (stopDeltaWithEq x).2
+  (stopDeltaWithEq x).property
 
 /-- Interface used for opacity. -/
 structure Charted where

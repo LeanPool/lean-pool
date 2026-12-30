@@ -1969,14 +1969,14 @@ theorem redirectsTo_of_three_disjoint_paths {α : Type u} {β : Type v}
       ncard_insert_of_notMem (by simp [ht23]) (finite_singleton t₃), ncard_singleton]
   refine ⟨hX'_sub, hY'_sub, hcard_s.trans hcard_t.symm, ?_⟩
   let P_fam : Fin ({s₁, s₂, s₃} : Set α).ncard → Graph α β :=
-    fun i => if i.1 = 0 then R₁ else if i.1 = 1 then R₂ else R₃
+    fun i => if i.val = 0 then R₁ else if i.val = 1 then R₂ else R₃
   refine ⟨P_fam, ?_, ?_⟩
   · intro i j hij
-    have hi : i.1 < 3 := hcard_s ▸ i.2
-    have hj : j.1 < 3 := hcard_s ▸ j.2
-    have hij' : i.1 ≠ j.1 := Fin.val_ne_of_ne hij
-    rcases ( by omega : i.1 = 0 ∨ i.1 = 1 ∨ i.1 = 2 ) with hi0 | hi1 | hi2 <;>
-      rcases ( by omega : j.1 = 0 ∨ j.1 = 1 ∨ j.1 = 2 ) with hj0 | hj1 | hj2 <;>
+    have hi : i.val < 3 := hcard_s ▸ i.isLt
+    have hj : j.val < 3 := hcard_s ▸ j.isLt
+    have hij' : i.val ≠ j.val := Fin.val_ne_of_ne hij
+    rcases ( by omega : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ) with hi0 | hi1 | hi2 <;>
+      rcases ( by omega : j.val = 0 ∨ j.val = 1 ∨ j.val = 2 ) with hj0 | hj1 | hj2 <;>
       try omega
     · simp [P_fam, hi0, hj1, hd12]
     · simp [P_fam, hi0, hj2, hd13]
@@ -1985,8 +1985,8 @@ theorem redirectsTo_of_three_disjoint_paths {α : Type u} {β : Type v}
     · simp [P_fam, hi2, hj0, hd13.symm]
     · simp [P_fam, hi2, hj1, hd23.symm]
   · intro i
-    have hi : i.1 < 3 := hcard_s ▸ i.2
-    rcases ( by omega : i.1 = 0 ∨ i.1 = 1 ∨ i.1 = 2 ) with hi0 | hi1 | hi2
+    have hi : i.val < 3 := hcard_s ▸ i.isLt
+    rcases ( by omega : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ) with hi0 | hi1 | hi2
     · exact ⟨s₁, by simp, t₁, by simp, by simp [P_fam, hi0, hR₁]⟩
     · exact ⟨s₂, by simp, t₂, by simp, by simp [P_fam, hi1, hR₂]⟩
     · exact ⟨s₃, by simp, t₃, by simp, by simp [P_fam, hi2, hR₃]⟩
@@ -2340,46 +2340,34 @@ private theorem theta_paths_of_split_cross (S : Society α β) {P : Graph α β}
 
 /-- Case `r = 1` of `(2.4)` (`lemma_2_4_no_cross`): no reduced cross `(P₁, P₂)` in `(G₁, Ω₁)`
 with indices `0 ≤ i₁ < i₂ < j₁ < j₂ < L.length` can have `j₁ < m ≤ j₂`. -/
-theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t : α}
-    (hs : s ∈ S.Ω.bar) (ht : t ∈ S.Ω.bar) (hst : s ≠ t)
-    (hP : IsGraphPathWithEnds S.G P s t) (hP_ind : P ≤i S.G)
-    (hP_bar : Disjoint (V(P) \ {s, t}) S.Ω.bar)
-    (hcatch : Catches (S.Ω.bar \ {s, t}) (deleteVertices S.G V(P)))
-    (hnocross : ¬ ∃ Q₁ Q₂ : Graph α β, S.IsCross Q₁ Q₂)
-    (hnotripod : ¬ ∃ T₁ T₂ T₃ : Graph α β, S.IsTripod T₁ T₂ T₃)
-    {P₁ P₂ : Graph α β} {i₁ j₁ i₂ j₂ : ℕ}
-    (hi₁ : i₁ < (splitList S hs ht hP).length)
-    (hj₁ : j₁ < (splitList S hs ht hP).length)
-    (hi₂ : i₂ < (splitList S hs ht hP).length)
-    (hj₂ : j₂ < (splitList S hs ht hP).length)
-    (h12 : i₁ < i₂) (h21 : i₂ < j₁)
-    (hdisj : Disjoint V(P₁) V(P₂))
-    (hP₁ : IsGraphPathWithEnds (splitGraph S P s t) P₁
-      ((splitList S hs ht hP)[i₁]'hi₁) ((splitList S hs ht hP)[j₁]'hj₁))
-    (hP₂ : IsGraphPathWithEnds (splitGraph S P s t) P₂
-      ((splitList S hs ht hP)[i₂]'hi₂) ((splitList S hs ht hP)[j₂]'hj₂))
+theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t : α} (hs : s ∈
+    S.Ω.bar) (ht : t ∈ S.Ω.bar) (hst : s ≠ t) (hP : IsGraphPathWithEnds S.G P s t) (hP_ind : P ≤i
+    S.G) (hP_bar : Disjoint (V(P) \ {s, t}) S.Ω.bar) (hcatch : Catches (S.Ω.bar \ {s, t})
+    (deleteVertices S.G V(P))) (hnocross : ¬ ∃ Q₁ Q₂ : Graph α β, S.IsCross Q₁ Q₂) (hnotripod : ¬
+    ∃ T₁ T₂ T₃ : Graph α β, S.IsTripod T₁ T₂ T₃) {P₁ P₂ : Graph α β} {i₁ j₁ i₂ j₂ : ℕ} (hi₁ : i₁ <
+    (splitList S hs ht hP).length) (hj₁ : j₁ < (splitList S hs ht hP).length) (hi₂ : i₂ <
+    (splitList S hs ht hP).length) (hj₂ : j₂ < (splitList S hs ht hP).length) (h12 : i₁ < i₂) (h21
+    : i₂ < j₁) (hdisj : Disjoint V(P₁) V(P₂)) (hP₁ : IsGraphPathWithEnds (splitGraph S P s t) P₁
+    ((splitList S hs ht hP)[i₁]'hi₁) ((splitList S hs ht hP)[j₁]'hj₁)) (hP₂ : IsGraphPathWithEnds
+    (splitGraph S P s t) P₂ ((splitList S hs ht hP)[i₂]'hi₂) ((splitList S hs ht hP)[j₂]'hj₂))
     (hP₁_L : V(P₁) ∩ {x | x ∈ splitList S hs ht hP} =
-      {(splitList S hs ht hP)[i₁]'hi₁, (splitList S hs ht hP)[j₁]'hj₁})
-    (hP₂_L : V(P₂) ∩ {x | x ∈ splitList S hs ht hP} =
-      {(splitList S hs ht hP)[i₂]'hi₂, (splitList S hs ht hP)[j₂]'hj₂})
-    (hj₁m : j₁ < (pathWalkTS hP).support.length)
-    (hmj₂ : (pathWalkTS hP).support.length ≤ j₂) :
+    {(splitList S hs ht hP)[i₁]'hi₁, (splitList S hs ht hP)[j₁]'hj₁}) (hP₂_L : V(P₂) ∩ {x | x ∈
+    splitList S hs ht hP} = {(splitList S hs ht hP)[i₂]'hi₂, (splitList S hs ht hP)[j₂]'hj₂})
+    (hj₁m : j₁ < (pathWalkTS hP).support.length) (hmj₂ : (pathWalkTS hP).support.length ≤ j₂) :
     False := by
   let m := (pathWalkTS hP).support.length
   let L := splitList S hs ht hP
   have hnd := nodup_splitList S hs ht hst hP hP_bar
   have hij₁_ne : L[i₁]'hi₁ ≠ L[j₁]'hj₁ := fun h => by
     have := nodup_getElem_inj hnd hi₁ hj₁ h; omega
-  obtain ⟨u₀, hu₀P₁, hu₀H₁⟩ :=
-    exists_vertex_in_splitSide_of_path_in_splitGraph S hs ht hst hP hP_ind hcatch hnocross
-      hP₁ hij₁_ne
+  obtain ⟨u₀, hu₀P₁, hu₀H₁⟩ := exists_vertex_in_splitSide_of_path_in_splitGraph S hs ht hst hP
+    hP_ind hcatch hnocross hP₁ hij₁_ne
   obtain ⟨u, huP₁, k, hk, P₃, hP₃H₁, hmk, hdisj_P₃_P, hP₃_ft, hP₃_L, _⟩ :=
     exists_fromToPath_in_splitSide S hs ht hst hP hnocross hu₀P₁ hu₀H₁
   have hu_not_P : u ∉ V(P) := disjoint_left.mp hdisj_P₃_P hP₃_ft.1.left_mem
   have hi₁P : L[i₁]'hi₁ ∈ V(P) :=
     (getElem_splitList_mem_P_iff S hs ht hst hP hP_bar hi₁).mpr (by omega)
-  have hj₁P : L[j₁]'hj₁ ∈ V(P) :=
-    (getElem_splitList_mem_P_iff S hs ht hst hP hP_bar hj₁).mpr hj₁m
+  have hj₁P : L[j₁]'hj₁ ∈ V(P) := (getElem_splitList_mem_P_iff S hs ht hst hP hP_bar hj₁).mpr hj₁m
   have hi₂P : L[i₂]'hi₂ ∈ V(P) :=
     (getElem_splitList_mem_P_iff S hs ht hst hP hP_bar hi₂).mpr (by omega)
   have hu_ne_i₁ : u ≠ L[i₁]'hi₁ := fun h => hu_not_P (h ▸ hi₁P)
@@ -2400,17 +2388,15 @@ theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t
     rw [not_disjoint_iff] at hdisj_P₃_P₂
     obtain ⟨z₀, hz₀P₃, hz₀P₂⟩ := hdisj_P₃_P₂
     obtain ⟨P₃_a, _, hP₃a_le, _, hP₃a_path, _, _, _, _⟩ := hP₃_ft.1.exists_split_at hz₀P₃
-    obtain ⟨u', hu'P₁, v, hvP₂, P₃', hP₃'_le_a, hP₃'_ft⟩ :=
-      (hP₃a_path.mono (hP₃_ft.1.le.trans (splitGraph_le S P s t))).exists_isFromToPathWithEnds
-        huP₁ hz₀P₂
+    obtain ⟨u', hu'P₁, v, hvP₂, P₃', hP₃'_le_a, hP₃'_ft⟩ := (hP₃a_path.mono (hP₃_ft.1.le.trans
+      (splitGraph_le S P s t))).exists_isFromToPathWithEnds huP₁ hz₀P₂
     have hP₃'_le : P₃' ≤ P₃ := hP₃'_le_a.trans hP₃a_le
     have hu'_eq : u = u' := by
       have : u' ∈ V(P₃) ∩ V(P₁) := ⟨hP₃'_le.vertexSet_mono hP₃'_ft.1.left_mem, hu'P₁⟩
       rw [hP₃_ft.2.1, mem_singleton_iff] at this
       exact this.symm
     subst hu'_eq
-    have hdisj_P₃'_P : Disjoint V(P₃') V(P) :=
-      hdisj_P₃_P.mono_left hP₃'_le.vertexSet_mono
+    have hdisj_P₃'_P : Disjoint V(P₃') V(P) := hdisj_P₃_P.mono_left hP₃'_le.vertexSet_mono
     have hv_not_P : v ∉ V(P) := disjoint_left.mp hdisj_P₃'_P hP₃'_ft.1.right_mem
     have hv_ne_i₂ : v ≠ L[i₂]'hi₂ := fun h => hv_not_P (h ▸ hi₂P)
     have hP₁G : IsGraphPathWithEnds S.G P₁ (L[i₁]'hi₁) (L[j₁]'hj₁) :=
@@ -2466,8 +2452,7 @@ theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t
     have hR₂_path : IsGraphPathWithEnds S.G Q_j₁_m (L[j₁]'hj₁) s := by
       have h := hQjm_path
       rwa [getElem_splitList_pred S hs ht hP] at h
-    have hR₃_path : IsGraphPathWithEnds S.G P₂'' v (L[j₂]'hj₂) :=
-      hP₂''_path.mono hP₂G.le
+    have hR₃_path : IsGraphPathWithEnds S.G P₂'' v (L[j₂]'hj₂) := hP₂''_path.mono hP₂G.le
     have hQ0_bar : V(Q_0_i₁) ∩ S.Ω.bar = {t} :=
       subpath_P_inter_bar_eq_t S hs ht hst hP hP_bar (by omega) hQ0_le hVQ0
     have hQjm_bar : V(Q_j₁_m) ∩ S.Ω.bar = {s} :=
@@ -2485,20 +2470,16 @@ theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t
       have hx_in : x ∈ V(P₂'') ∩ {y | y ∈ L} := ⟨hxP₂'', hxL⟩
       rwa [hP₂''_L, mem_singleton_iff] at hx_in
     -- Intersections of `Q_0_i₁`, `Q_j₁_m`, `P₂''` with `X_T`.
-    have hQ0_P₁a : V(Q_0_i₁) ∩ V(P₁_a) = {L[i₁]'hi₁} :=
-      inter_subpath_P_eq_of_inter_singleton S hs ht hst hP hP_bar (by omega) hi₁ hVQ0
-        hP₁a_L ⟨Nat.zero_le i₁, le_rfl⟩
-    have hQ0_Q12 : V(Q_0_i₁) ∩ V(Q_i₁_i₂) = {L[i₁]'hi₁} :=
-      inter_subpath_P_subpath_P_eq_singleton S hs ht hst hP hP_bar (Nat.zero_le i₁)
-        (by omega) (by omega) hVQ0 hVQ12
-    have hdisj_Q0_P₁b : Disjoint V(P₁_b) V(Q_0_i₁) :=
-      disjoint_subpath_P_of_inter_singleton S hs ht hst hP hP_bar (by omega) hj₁ hVQ0 hP₁b_L
-        (by omega)
+    have hQ0_P₁a : V(Q_0_i₁) ∩ V(P₁_a) = {L[i₁]'hi₁} := inter_subpath_P_eq_of_inter_singleton S hs
+      ht hst hP hP_bar (by omega) hi₁ hVQ0 hP₁a_L ⟨Nat.zero_le i₁, le_rfl⟩
+    have hQ0_Q12 : V(Q_0_i₁) ∩ V(Q_i₁_i₂) = {L[i₁]'hi₁} := inter_subpath_P_subpath_P_eq_singleton
+      S hs ht hst hP hP_bar (Nat.zero_le i₁) (by omega) (by omega) hVQ0 hVQ12
+    have hdisj_Q0_P₁b : Disjoint V(P₁_b) V(Q_0_i₁) := disjoint_subpath_P_of_inter_singleton S hs
+      ht hst hP hP_bar (by omega) hj₁ hVQ0 hP₁b_L (by omega)
     have hdisj_Q0_Q21 : Disjoint V(Q_0_i₁) V(Q_i₂_j₁) :=
       disjoint_subpath_P_subpath_P S hs ht hst hP hP_bar hj₁m h12 hVQ0 hVQ21
-    have hdisj_Q0_P₂ : Disjoint V(P₂) V(Q_0_i₁) :=
-      disjoint_subpath_P_of_inter_pair S hs ht hst hP hP_bar (by omega) hi₂ hj₂ hVQ0 hP₂_L
-        (by omega) (by omega)
+    have hdisj_Q0_P₂ : Disjoint V(P₂) V(Q_0_i₁) := disjoint_subpath_P_of_inter_pair S hs ht hst hP
+      hP_bar (by omega) hi₂ hj₂ hVQ0 hP₂_L (by omega) (by omega)
     have hQ0_XT : V(Q_0_i₁) ∩ X_T = {L[i₁]'hi₁} := by
       have hQ0P₃ : Disjoint V(Q_0_i₁) V(P₃') := hdisj_P₃'_P.symm.mono_left hQ0_le.vertexSet_mono
       have hQ0P₂ : Disjoint V(Q_0_i₁) V(P₂') := hdisj_Q0_P₂.symm.mono_right hP₂'_le.vertexSet_mono
@@ -2506,27 +2487,22 @@ theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t
         Set.disjoint_iff_inter_eq_empty.mp hdisj_Q0_P₁b.symm,
         Set.disjoint_iff_inter_eq_empty.mp hdisj_Q0_Q21,
         Set.disjoint_iff_inter_eq_empty.mp hQ0P₃, Set.disjoint_iff_inter_eq_empty.mp hQ0P₂]
-    have hdisj_Qjm_P₁a : Disjoint V(P₁_a) V(Q_j₁_m) :=
-      disjoint_subpath_P_of_inter_singleton S hs ht hst hP hP_bar hm_pred hi₁ hVQjm hP₁a_L
-        (by omega)
+    have hdisj_Qjm_P₁a : Disjoint V(P₁_a) V(Q_j₁_m) := disjoint_subpath_P_of_inter_singleton S hs
+      ht hst hP hP_bar hm_pred hi₁ hVQjm hP₁a_L (by omega)
     have hdisj_Qjm_Q12 : Disjoint V(Q_i₁_i₂) V(Q_j₁_m) :=
       disjoint_subpath_P_subpath_P S hs ht hst hP hP_bar hm_pred h21 hVQ12 hVQjm
-    have hQjm_P₁b : V(Q_j₁_m) ∩ V(P₁_b) = {L[j₁]'hj₁} :=
-      inter_subpath_P_eq_of_inter_singleton S hs ht hst hP hP_bar hm_pred hj₁ hVQjm hP₁b_L
-        ⟨le_rfl, by omega⟩
-    have hQ21_Qjm : V(Q_i₂_j₁) ∩ V(Q_j₁_m) = {L[j₁]'hj₁} :=
-      inter_subpath_P_subpath_P_eq_singleton S hs ht hst hP hP_bar (by omega) (by omega) hm_pred
-        hVQ21 hVQjm
-    have hdisj_Qjm_P₂ : Disjoint V(P₂) V(Q_j₁_m) :=
-      disjoint_subpath_P_of_inter_pair S hs ht hst hP hP_bar hm_pred hi₂ hj₂ hVQjm hP₂_L
-        (by omega) (by omega)
+    have hQjm_P₁b : V(Q_j₁_m) ∩ V(P₁_b) = {L[j₁]'hj₁} := inter_subpath_P_eq_of_inter_singleton S
+      hs ht hst hP hP_bar hm_pred hj₁ hVQjm hP₁b_L ⟨le_rfl, by omega⟩
+    have hQ21_Qjm : V(Q_i₂_j₁) ∩ V(Q_j₁_m) = {L[j₁]'hj₁} := inter_subpath_P_subpath_P_eq_singleton
+      S hs ht hst hP hP_bar (by omega) (by omega) hm_pred hVQ21 hVQjm
+    have hdisj_Qjm_P₂ : Disjoint V(P₂) V(Q_j₁_m) := disjoint_subpath_P_of_inter_pair S hs ht hst
+      hP hP_bar hm_pred hi₂ hj₂ hVQjm hP₂_L (by omega) (by omega)
     have hQjm_XT : V(Q_j₁_m) ∩ X_T = {L[j₁]'hj₁} := by
       have hQjmP₃ : Disjoint V(Q_j₁_m) V(P₃') := hdisj_P₃'_P.symm.mono_left hQjm_le.vertexSet_mono
       have hQjmP₂ : Disjoint V(Q_j₁_m) V(P₂') := hdisj_Qjm_P₂.symm.mono_right hP₂'_le.vertexSet_mono
       simp [X_T, T₁, T₂, T₃, vertexSet_subgraphUnion, inter_union_distrib_left, hQjm_P₁b,
-        (inter_comm V(Q_j₁_m) V(Q_i₂_j₁)).trans hQ21_Qjm,
-        Set.disjoint_iff_inter_eq_empty.mp hdisj_Qjm_P₁a.symm,
-        Set.disjoint_iff_inter_eq_empty.mp hdisj_Qjm_Q12.symm,
+        (inter_comm V(Q_j₁_m) V(Q_i₂_j₁)).trans hQ21_Qjm, Set.disjoint_iff_inter_eq_empty.mp
+        hdisj_Qjm_P₁a.symm, Set.disjoint_iff_inter_eq_empty.mp hdisj_Qjm_Q12.symm,
         Set.disjoint_iff_inter_eq_empty.mp hQjmP₃, Set.disjoint_iff_inter_eq_empty.mp hQjmP₂]
     have hdisj_P₂''_Q12 : Disjoint V(P₂'') V(Q_i₁_i₂) :=
       disjoint_subpath_P_of_inter_singleton S hs ht hst hP hP_bar (by omega) hj₂ hVQ12 hP₂''_L
@@ -2560,14 +2536,11 @@ theorem no_reduced_cross_of_one_in_W1 (S : Society α β) {P : Graph α β} {s t
     have hs13_ne : L[i₁]'hi₁ ≠ v := fun h => hv_not_P (h ▸ hi₁P)
     have hs23_ne : L[j₁]'hj₁ ≠ v := fun h => hv_not_P (h ▸ hj₁P)
     have hred : RedirectsTo S.G X_T S.Ω.bar {L[i₁]'hi₁, L[j₁]'hj₁, v} {t, s, L[j₂]'hj₂} :=
-      redirectsTo_of_three_disjoint_paths
-        (Or.inl (Or.inl hs₁_int.1)) (Or.inl (Or.inr hs₂_int.1)) (Or.inr hs₃_int.1)
-        ht hs hj₂_bar hs12_ne hs13_ne hs23_ne
-        ⟨hR₁_path, hQ0_XT, hQ0_bar⟩ ⟨hR₂_path, hQjm_XT, hQjm_bar⟩ ⟨hR₃_path, hP₂''_XT, hP₂''_bar⟩
-        hd_R12 hd_R13 hd_R23
+      redirectsTo_of_three_disjoint_paths (Or.inl (Or.inl hs₁_int.1)) (Or.inl (Or.inr hs₂_int.1))
+      (Or.inr hs₃_int.1) ht hs hj₂_bar hs12_ne hs13_ne hs23_ne ⟨hR₁_path, hQ0_XT, hQ0_bar⟩
+      ⟨hR₂_path, hQjm_XT, hQjm_bar⟩ ⟨hR₃_path, hP₂''_XT, hP₂''_bar⟩ hd_R12 hd_R13 hd_R23
     exact hnotripod ⟨T₁, T₂, T₃, u, L[i₂]'hi₂, hu_ne_i₂, hT₁_path, hT₂_path, hT₃_path,
-      hinter_T12, hinter_T13, hinter_T23,
-      L[i₁]'hi₁, hs₁_int, L[j₁]'hj₁, hs₂_int, v, hs₃_int,
+      hinter_T12, hinter_T13, hinter_T23, L[i₁]'hi₁, hs₁_int, L[j₁]'hj₁, hs₂_int, v, hs₃_int,
       t, ht, s, hs, L[j₂]'hj₂, hj₂_bar, hred⟩
 
 /-- Case `r = 0` of `(2.4)` (`lemma_2_4_no_cross`): no reduced cross `(P₁, P₂)` in `(G₁, Ω₁)`
@@ -4622,6 +4595,56 @@ theorem exists_isSimpleReduction (S : Society α β)
     ∃ S₀ : Society α β, IsSimpleReduction S₀ S :=
   exists_simple_reduction S hconn hnocross hnotripod
 
+private theorem exists_split_simple_reductions_aux (S₀ S : Society α β) (s t : α)
+    (hs : s ∈ S₀.Ω.bar) (ht : t ∈ S₀.Ω.bar) (hst : s ≠ t) (P : Graph α β)
+    (hP : IsGraphPathWithEnds S₀.G P s t) (hnc₀ : ¬∃ Q₁ Q₂, S₀.IsCross Q₁ Q₂)
+    (hadj₀ : ∀ (e : β) (x y : α), S.G.IsLink e x y → x = y ∨ S₀.G.Adj x y) (S₀₁ S₀₂ : Society α β)
+    (hV_union₀ : V(S₀₁.G) ∪ V(S₀₂.G) = V(S.G)) (E_P : Set β) (e : β) (he : e ∈ E(S.G))
+    (heP : e ∉ E_P) :
+    let H₁ : Graph α β := splitSide S₀.G P (S₀.Ω.interval s t)
+    let H₂ : Graph α β := splitSide S₀.G P (S₀.Ω.interval t s)
+    V(S₀₁.G) = V(P) ∪ V(H₁) →
+    V(S₀₂.G) = V(P) ∪ V(H₂) →
+    Disjoint V(H₁) V(H₂) →
+    let E₁ : Set β := {e | e ∈ E(S.G) \ E_P ∧ ∃ u ∈ V(S₀₁.G), ∃ v ∈ V(S₀₁.G), S.G.IsLink e u v}
+    let E₂ : Set β := {e | e ∈ E(S.G) \ (E_P ∪ E₁) ∧ ∃ u ∈ V(S₀₂.G), ∃ v ∈ V(S₀₂.G), S.G.IsLink e u
+      v}
+    let E_base : Set β := E₁ ∪ E₂
+    e ∉ E₁ →
+    e ∈ E_base := by
+  intro H₁ H₂ hV_S₀₁ hV_S₀₂ hdisj_H E₁ E₂ E_base he₁
+  right
+  obtain ⟨x, y, hxy⟩ := S.G.exists_isLink_of_mem_edgeSet he
+  refine ⟨⟨he, fun h => h.elim heP he₁⟩, x, ?_, y, ?_, hxy⟩
+  · have hx_in : x ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.left_mem
+    rcases hx_in with hx₁ | hx₂
+    · by_cases hy₁ : y ∈ V(S₀₁.G)
+      · exact (he₁ ⟨⟨he, heP⟩, x, hx₁, y, hy₁, hxy⟩).elim
+      · have hy_in : y ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.right_mem
+        have hy₂ : y ∈ V(S₀₂.G) := hy_in.resolve_left hy₁
+        have hyH₂ : y ∈ V(H₂) := (hV_S₀₂ ▸ hy₂).resolve_left fun hyP => hy₁
+          (hV_S₀₁ ▸ Or.inl hyP)
+        rcases hV_S₀₁ ▸ hx₁ with hxP | hxH₁
+        · exact hV_S₀₂ ▸ Or.inl hxP
+        · have hne : x ≠ y := fun h => disjoint_left.mp hdisj_H hxH₁ (h ▸ hyH₂)
+          obtain ⟨e₀, he₀⟩ := (hadj₀ e x y hxy).resolve_left hne
+          exact (no_link_between_splitSides S₀ hs ht hst hP hnc₀ he₀ hxH₁ hyH₂).elim
+    · exact hx₂
+  · have hy_in : y ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.right_mem
+    rcases hy_in with hy₁ | hy₂
+    · by_cases hx₁ : x ∈ V(S₀₁.G)
+      · exact (he₁ ⟨⟨he, heP⟩, x, hx₁, y, hy₁, hxy⟩).elim
+      · have hx_in : x ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.left_mem
+        have hx₂ : x ∈ V(S₀₂.G) := hx_in.resolve_left hx₁
+        have hxH₂ : x ∈ V(H₂) := (hV_S₀₂ ▸ hx₂).resolve_left fun hxP => hx₁
+          (hV_S₀₁ ▸ Or.inl hxP)
+        rcases hV_S₀₁ ▸ hy₁ with hyP | hyH₁
+        · exact hV_S₀₂ ▸ Or.inl hyP
+        · have hne : x ≠ y := fun h => disjoint_left.mp hdisj_H (h ▸ hyH₁) hxH₂
+          obtain ⟨e₀, he₀⟩ := (hadj₀ e x y hxy).resolve_left hne
+          exact (no_link_between_splitSides S₀ hs ht hst hP hnc₀ he₀.symm hyH₁ hxH₂).elim
+    · exact hy₂
+
 theorem exists_split_simple_reductions {S₀ S : Society α β}
     (hred : IsSimpleReduction S₀ S)
     {s t : α} (hs : s ∈ S₀.Ω.bar) (ht : t ∈ S₀.Ω.bar) (hst : s ≠ t)
@@ -4787,37 +4810,8 @@ theorem exists_split_simple_reductions {S₀ S : Society α β}
     · left
       by_cases he₁ : e ∈ E₁
       · exact Or.inl he₁
-      · right
-        obtain ⟨x, y, hxy⟩ := S.G.exists_isLink_of_mem_edgeSet he
-        refine ⟨⟨he, fun h => h.elim heP he₁⟩, x, ?_, y, ?_, hxy⟩
-        · have hx_in : x ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.left_mem
-          rcases hx_in with hx₁ | hx₂
-          · by_cases hy₁ : y ∈ V(S₀₁.G)
-            · exact (he₁ ⟨⟨he, heP⟩, x, hx₁, y, hy₁, hxy⟩).elim
-            · have hy_in : y ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.right_mem
-              have hy₂ : y ∈ V(S₀₂.G) := hy_in.resolve_left hy₁
-              have hyH₂ : y ∈ V(H₂) := (hV_S₀₂ ▸ hy₂).resolve_left fun hyP => hy₁
-                (hV_S₀₁ ▸ Or.inl hyP)
-              rcases hV_S₀₁ ▸ hx₁ with hxP | hxH₁
-              · exact hV_S₀₂ ▸ Or.inl hxP
-              · have hne : x ≠ y := fun h => disjoint_left.mp hdisj_H hxH₁ (h ▸ hyH₂)
-                obtain ⟨e₀, he₀⟩ := (hadj₀ e x y hxy).resolve_left hne
-                exact (no_link_between_splitSides S₀ hs ht hst hP hnc₀ he₀ hxH₁ hyH₂).elim
-          · exact hx₂
-        · have hy_in : y ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.right_mem
-          rcases hy_in with hy₁ | hy₂
-          · by_cases hx₁ : x ∈ V(S₀₁.G)
-            · exact (he₁ ⟨⟨he, heP⟩, x, hx₁, y, hy₁, hxy⟩).elim
-            · have hx_in : x ∈ V(S₀₁.G) ∪ V(S₀₂.G) := hV_union₀.symm ▸ hxy.left_mem
-              have hx₂ : x ∈ V(S₀₂.G) := hx_in.resolve_left hx₁
-              have hxH₂ : x ∈ V(H₂) := (hV_S₀₂ ▸ hx₂).resolve_left fun hxP => hx₁
-                (hV_S₀₁ ▸ Or.inl hxP)
-              rcases hV_S₀₁ ▸ hy₁ with hyP | hyH₁
-              · exact hV_S₀₂ ▸ Or.inl hyP
-              · have hne : x ≠ y := fun h => disjoint_left.mp hdisj_H (h ▸ hyH₁) hxH₂
-                obtain ⟨e₀, he₀⟩ := (hadj₀ e x y hxy).resolve_left hne
-                exact (no_link_between_splitSides S₀ hs ht hst hP hnc₀ he₀.symm hyH₁ hxH₂).elim
-          · exact hy₂
+      · exact exists_split_simple_reductions_aux S₀ S s t hs ht hst P hP hnc₀ hadj₀ S₀₁ S₀₂
+          hV_union₀ E_P e he heP hV_S₀₁ hV_S₀₂ hdisj_H he₁
   refine ⟨E_base, E_P, S₁, S₂, hred₁, hred₂, ?_, ?_, ?_, hV_inter₀, ?_, ?_, hE_union_all, ?_, ?_⟩
   · exact ⟨by rw [vertexSet_restrict]; exact hG₁_le_S.vertexSet_mono,
       fun {_ _ _} hl => ⟨Or.inl hl.1, hl.2.1⟩⟩
@@ -4881,7 +4875,7 @@ theorem upperDiscMap_exp_upperSplitAngle_of_not_mem_P {G P : Graph α β} {s t :
     rw [hexp_eq]
     simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
     exact (Real.sin_pos_of_pos_of_lt_pi hu0 hu_pi).le
-  exact upperDiscMap_eq_self_of_mem_sphere (Circle.exp _).2 him
+  exact upperDiscMap_eq_self_of_mem_sphere (Circle.exp _).property him
 
 theorem lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P {G P : Graph α β} {s t : α}
     (hP : IsGraphPathWithEnds G P s t) {θ' : α → ℝ} {v : α}
@@ -4902,7 +4896,7 @@ theorem lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P {G P : Graph α β} {s t :
     simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
     rw [add_comm Real.pi u, Real.sin_add_pi]
     linarith [Real.sin_pos_of_pos_of_lt_pi hu0 hu_pi]
-  exact lowerDiscMap_eq_self_of_mem_sphere (Circle.exp _).2 him
+  exact lowerDiscMap_eq_self_of_mem_sphere (Circle.exp _).property him
 
 open Classical in
 private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t : α}
@@ -4920,8 +4914,8 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
     (hν₁_inj : InjOn ν₁ V(S₁.G)) (hν₂_inj : InjOn ν₂ V(S₂.G))
     (hU₁_ball : Γ₁.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
     (hU₂_ball : Γ₂.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
-    (hν₁_eq : ∀ v : V(S₁.G), (Γ₁.iso.vertexEquiv v).1 = ν₁ v.1)
-    (hν₂_eq : ∀ v : V(S₂.G), (Γ₂.iso.vertexEquiv v).1 = ν₂ v.1) :
+    (hν₁_eq : ∀ v : V(S₁.G), (Γ₁.iso.vertexEquiv v).val = ν₁ v.val)
+    (hν₂_eq : ∀ v : V(S₂.G), (Γ₂.iso.vertexEquiv v).val = ν₂ v.val) :
     let L_P := (pathWalkTS hP₀).support
     let m := L_P.length
     (∀ k (hk : k < m), upperDiscMap m (ν₁ (L_P[k]'hk)) = (pathX m k : ℂ)) →
@@ -4932,7 +4926,7 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
       InjOn ν_mid V(S.G) ∧ Γ_mid.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1 ∧
       Γ_mid.drawing.U ⊆ (upperDiscMap m '' Γ₁.drawing.U ∪ lowerDiscMap m '' Γ₂.drawing.U) ∪
         {w : ℂ | ∃ j k : ℕ, k + 1 < m ∧ w ∈ lensArc m k (1 / (4 * ((j : ℝ) + 2)))} ∧
-      ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).1 = ν_mid v.1 := by
+      ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).val = ν_mid v.val := by
   intro L_P m hP_val₁ hP_agree
   obtain ⟨Γ₁', hU₁', hV₁', hν₁'_eq⟩ :=
     GraphDrawing.transport Γ₁
@@ -4955,12 +4949,12 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
   have hν₁_in_ball : ∀ v ∈ V(S₁.G), ν₁ v ∈ Metric.closedBall (0 : ℂ) 1 := by
     intro v hv
     have : ν₁ v ∈ Γ₁.drawing.V := by
-      rw [← hν₁_eq ⟨v, hv⟩]; exact (Γ₁.iso.vertexEquiv ⟨v, hv⟩).2
+      rw [← hν₁_eq ⟨v, hv⟩]; exact (Γ₁.iso.vertexEquiv ⟨v, hv⟩).property
     exact hU₁_ball (Γ₁.drawing.V_subset_U this)
   have hν₂_in_ball : ∀ v ∈ V(S₂.G), ν₂ v ∈ Metric.closedBall (0 : ℂ) 1 := by
     intro v hv
     have : ν₂ v ∈ Γ₂.drawing.V := by
-      rw [← hν₂_eq ⟨v, hv⟩]; exact (Γ₂.iso.vertexEquiv ⟨v, hv⟩).2
+      rw [← hν₂_eq ⟨v, hv⟩]; exact (Γ₂.iso.vertexEquiv ⟨v, hv⟩).property
     exact hU₂_ball (Γ₂.drawing.V_subset_U this)
   have hU_inter_P :
       (upperDiscMap m '' Metric.closedBall (0 : ℂ) 1) ∩
@@ -5032,8 +5026,8 @@ private theorem glue_drawings_along_path {S S₀ S₁ S₂ : Society α β} {s t
   obtain ⟨Γ_base, hU_base, hν_base⟩ :=
     GraphDrawing.glue hS₁_le_base hS₂_le_base hV_union_base hE_union_base hE_disj_base
       (by rw [vertexSet_restrict]; exact hν_mid_inj) Γ₁' Γ₂'
-      (fun v => (hν₁'_eq v).trans (hν_mid_1 v.1 v.2).symm)
-      (fun v => (hν₂'_eq v).trans (hν_mid_2 v.1 v.2).symm)
+      (fun v => (hν₁'_eq v).trans (hν_mid_1 v.val v.property).symm)
+      (fun v => (hν₂'_eq v).trans (hν_mid_2 v.val v.property).symm)
       hmeet_base
   have hU_base_sub : Γ_base.drawing.U ⊆
       (upperDiscMap m '' Metric.closedBall (0 : ℂ) 1) ∪
@@ -5105,7 +5099,7 @@ private theorem glued_drawing_meets_sphere {S S₀ S₁ S₂ : Society α β} {s
     (hU₂_sph : Γ₂.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν₂ '' S₂.Ω.bar)
     (hbar₁_eq : S₁.Ω.bar = S₀.Ω.interval s t ∪ V(P))
     (hbar₂_eq : S₂.Ω.bar = S₀.Ω.interval t s ∪ V(P))
-    (hν_mid_eq : ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).1 = ν_mid v.1)
+    (hν_mid_eq : ∀ v : V(S.G), (Γ_mid.iso.vertexEquiv v).val = ν_mid v.val)
     (hν_mid_s : ν_mid s = 1) (hν_mid_t : ν_mid t = -1)
     (hθ₁ : ∀ v ∈ S₀.Ω.interval s t, ν_mid v ∈ Metric.sphere (0 : ℂ) 1)
     (hθ₂ : ∀ v ∈ S₀.Ω.interval t s, ν_mid v ∈ Metric.sphere (0 : ℂ) 1) :
@@ -5206,7 +5200,7 @@ private theorem glued_drawing_meets_sphere {S S₀ S₁ S₂ : Society α β} {s
     have hvG : v ∈ V(S.G) := S.bar_subset hv_bar
     have hvU : ν_mid v ∈ Γ_mid.drawing.U := by
       rw [← hν_mid_eq ⟨v, hvG⟩]
-      exact Γ_mid.drawing.V_subset_U (Γ_mid.iso.vertexEquiv ⟨v, hvG⟩).2
+      exact Γ_mid.drawing.V_subset_U (Γ_mid.iso.vertexEquiv ⟨v, hvG⟩).property
     refine ⟨hvU, ?_⟩
     have hv_bar₀ : v ∈ S₀.Ω.bar := hΩ.symm ▸ hv_bar
     by_cases hvs : v = s
@@ -5218,18 +5212,12 @@ private theorem glued_drawing_meets_sphere {S S₀ S₁ S₂ : Society α β} {s
         · exact hθ₂ v hv2
 
 open Classical in
-theorem exists_disc_drawing_of_isSimpleReduction :
-    ∀ (n : ℕ) (S₀ S : Society α β),
-      IsSimpleReduction S₀ S →
-      E(S₀.G).ncard = n →
-      ∀ (L : List α), S.Ω.IsOrbitList L →
-      ∀ (θ : α → ℝ), IsValidAngle L θ →
-      ∃ (ν : α → ℂ) (Γ : GraphDrawing S.G ℂ),
-        InjOn ν V(S.G) ∧
-        (∀ v ∈ S.Ω.bar, ν v = (Circle.exp (θ v) : ℂ)) ∧
-        Γ.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1 ∧
-        Γ.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν '' S.Ω.bar ∧
-        ∀ v : V(S.G), (Γ.iso.vertexEquiv v).1 = ν v.1 := by
+theorem exists_disc_drawing_of_isSimpleReduction : ∀ (n : ℕ) (S₀ S : Society α β),
+    IsSimpleReduction S₀ S → E(S₀.G).ncard = n → ∀ (L : List α), S.Ω.IsOrbitList L → ∀ (θ : α →
+    ℝ), IsValidAngle L θ → ∃ (ν : α → ℂ) (Γ : GraphDrawing S.G ℂ), InjOn ν V(S.G) ∧ (∀ v ∈
+    S.Ω.bar, ν v = (Circle.exp (θ v) : ℂ)) ∧ Γ.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1 ∧
+    Γ.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν '' S.Ω.bar ∧ ∀ v : V(S.G), (Γ.iso.vertexEquiv v).val
+    = ν v.val := by
   intro n
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -5241,9 +5229,8 @@ theorem exists_disc_drawing_of_isSimpleReduction :
       have hP_bar₂₀ : Disjoint (V(P) \ {t, s}) S₀.Ω.bar := by rw [pair_comm]; exact hP_bar₀
       let S₀₁ := splitSociety S₀ hs₀ ht₀ hst hP₀ hP_bar₀ hred.2.2.2.2.1
       let S₀₂ := splitSociety S₀ ht₀ hs₀ hst.symm hP₀.symm hP_bar₂₀ hred.2.2.2.2.1
-      obtain ⟨E_base, E_P, S₁, S₂, hred₁, hred₂, hS₁_le_base, hS₂_le_base,
-          hV_union_base, hV_inter_P, hE_union_base, hE_disj_base,
-          hE_union_all, hE_disj_all, hEP_adj⟩ :=
+      obtain ⟨E_base, E_P, S₁, S₂, hred₁, hred₂, hS₁_le_base, hS₂_le_base, hV_union_base,
+        hV_inter_P, hE_union_base, hE_disj_base, hE_union_all, hE_disj_all, hEP_adj⟩ :=
         exists_split_simple_reductions hred hs₀ ht₀ hst hP₀ hP_ind₀ hP_bar₀ hcatch₀
       have hlt₁ : E(S₀₁.G).ncard < n := by
         rw [← hn]
@@ -5280,15 +5267,13 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         rw [← hred₁.2.2.1]; exact splitCyclicPerm_bar S₀ hs₀ ht₀ hst hP₀ hP_bar₀
       have hbar₂_eq : S₂.Ω.bar = S₀.Ω.interval t s ∪ V(P) := by
         rw [← hred₂.2.2.1]; exact splitCyclicPerm_bar S₀ ht₀ hs₀ hst.symm hP₀.symm hP_bar₂₀
-      have hP_val₁ : ∀ k (hk : k < m),
-          upperDiscMap m (ν₁ (L_P[k]'hk)) = (pathX m k : ℂ) := by
+      have hP_val₁ : ∀ k (hk : k < m), upperDiscMap m (ν₁ (L_P[k]'hk)) = (pathX m k : ℂ) := by
         intro k hk
         have hvP : L_P[k]'hk ∈ V(P) := by
           rw [vertexSet_eq_support_pathWalkTS hP₀]; exact List.getElem_mem hk
         rw [hν₁_bar _ (hbar₁_eq ▸ Or.inr hvP)]
         exact upperDiscMap_exp_upperSplitAngle_of_mem_P hst hP₀ θ' hk
-      have hP_val₂ : ∀ k (hk : k < m),
-          lowerDiscMap m (ν₂ (L_P[k]'hk)) = (pathX m k : ℂ) := by
+      have hP_val₂ : ∀ k (hk : k < m), lowerDiscMap m (ν₂ (L_P[k]'hk)) = (pathX m k : ℂ) := by
         intro k hk
         have hvP : L_P[k]'hk ∈ V(P) := by
           rw [vertexSet_eq_support_pathWalkTS hP₀]; exact List.getElem_mem hk
@@ -5301,11 +5286,10 @@ theorem exists_disc_drawing_of_isSimpleReduction :
           rwa [← vertexSet_eq_support_pathWalkTS hP₀]
         obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.mp hv_LP
         rw [hP_val₁ k hk, hP_val₂ k hk]
-      obtain ⟨ν_mid, Γ_mid, hν_mid_1, hν_mid_2, hν_mid_inj, hU_mid_ball,
-          hU_mid_cover, hν_mid_eq⟩ :=
-        glue_drawings_along_path hP₀ hm hS₁_le_base hS₂_le_base hV_union_base hV_inter_P
-          hE_union_base hE_disj_base hE_union_all hE_disj_all hEP_adj
-          hν₁_inj hν₂_inj hU₁_ball hU₂_ball hν₁_eq hν₂_eq hP_val₁ hP_agree
+      obtain ⟨ν_mid, Γ_mid, hν_mid_1, hν_mid_2, hν_mid_inj, hU_mid_ball, hU_mid_cover, hν_mid_eq⟩
+        := glue_drawings_along_path hP₀ hm hS₁_le_base hS₂_le_base hV_union_base hV_inter_P
+        hE_union_base hE_disj_base hE_union_all hE_disj_all hEP_adj hν₁_inj hν₂_inj hU₁_ball
+        hU₂_ball hν₁_eq hν₂_eq hP_val₁ hP_agree
       have hν_mid_s : ν_mid s = 1 := by
         have hpos : 0 < m := by omega
         have hs_LP : L_P[m - 1]'(by omega) = s := support_getElem_last (pathWalkTS hP₀)
@@ -5337,9 +5321,8 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         obtain ⟨hb1, hb2⟩ := h_W1_bounds a ha
         rw [hν_mid_1 _ hv₁, hν₁_bar _ hv_bar₁]
         exact upperDiscMap_exp_upperSplitAngle_of_not_mem_P hP₀ hv_not_P hb1 hb2
-      have hν_mid_W2 : ∀ v ∈ S₀.Ω.interval t s,
-          ν_mid v = (Circle.exp (Real.pi + Real.pi * (θ' v - θ' t) / (θ' s + 2 * Real.pi - θ' t)) :
-            ℂ) := by
+      have hν_mid_W2 : ∀ v ∈ S₀.Ω.interval t s, ν_mid v = (Circle.exp (Real.pi + Real.pi * (θ' v -
+          θ' t) / (θ' s + 2 * Real.pi - θ' t)) : ℂ) := by
         intro v hvW2
         have hv_bar₂ : v ∈ S₂.Ω.bar := hbar₂_eq ▸ Or.inl hvW2
         have hv₂ : v ∈ V(S₂.G) := S₂.bar_subset hv_bar₂
@@ -5351,15 +5334,13 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         obtain ⟨hb1, hb2⟩ := h_W2_bounds b hb
         rw [hν_mid_2 _ hv₂, hν₂_bar _ hv_bar₂]
         exact lowerDiscMap_exp_lowerSplitAngle_of_not_mem_P hP₀ hv_not_P hb1 hb2
-      have hU_mid_sph := glued_drawing_meets_sphere hred.2.2.1 hs₀ ht₀ hst hP₀
-        hU₁_ball hU₂_ball hU₁_sph hU₂_sph hbar₁_eq hbar₂_eq hν_mid_eq hν_mid_s hν_mid_t
-        (fun v hv => (hν_mid_W1 v hv).symm ▸ (Circle.exp _).2)
-        (fun v hv => (hν_mid_W2 v hv).symm ▸ (Circle.exp _).2)
-        hm hν_mid_1 hν_mid_2 hP_val₁ hP_val₂ hU_mid_cover
+      have hU_mid_sph := glued_drawing_meets_sphere hred.2.2.1 hs₀ ht₀ hst hP₀ hU₁_ball hU₂_ball
+        hU₁_sph hU₂_sph hbar₁_eq hbar₂_eq hν_mid_eq hν_mid_s hν_mid_t (fun v hv => (hν_mid_W1 v
+        hv).symm ▸ (Circle.exp _).property) (fun v hv => (hν_mid_W2 v hv).symm ▸ (Circle.exp
+        _).property) hm hν_mid_1 hν_mid_2 hP_val₁ hP_val₂ hU_mid_cover
       let Φ := discAngleMap (θ' s) (θ' t)
       have hΦ_inj : Function.Injective Φ := injective_discAngleMap h_st h_span
-      obtain ⟨Γ, hU_Γ, _, hν_Γ⟩ :=
-        GraphDrawing.transport Γ_mid
+      obtain ⟨Γ, hU_Γ, _, hν_Γ⟩ := GraphDrawing.transport Γ_mid
           ((isCompact_closedBall (0 : ℂ) 1).of_isClosed_subset Γ_mid.drawing.isClosed_U hU_mid_ball)
           hν_mid_eq (continuous_discAngleMap (θ' s) (θ' t)) hΦ_inj.injOn
       let ν (v : α) : ℂ := Φ (ν_mid v)
@@ -5424,7 +5405,8 @@ theorem exists_disc_drawing_of_isSimpleReduction :
           exact hfE.elim
       let ν (v : α) : ℂ := (Circle.exp (θ v) : ℂ)
       have hν_inj : InjOn ν V(S.G) := hV_eq ▸ injOn_circle_exp_of_isValidAngle hL hθ
-      have hν_sph : ∀ v ∈ V(S.G), ν v ∈ Metric.sphere (0 : ℂ) 1 := fun v _ => (Circle.exp _).2
+      have hν_sph : ∀ v ∈ V(S.G), ν v ∈ Metric.sphere (0 : ℂ) 1 :=
+          fun v _ => (Circle.exp _).property
       obtain ⟨Γ, hU_ball, hU_sph, hν_eq⟩ :=
         exists_drawing_of_loops_only S.finite_V S.finite_E hloops hν_inj hν_sph
       exact ⟨ν, Γ, hν_inj, fun _ _ => rfl, hU_ball, hV_eq ▸ hU_sph, hν_eq⟩
@@ -5563,7 +5545,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
     (hν_bar : ∀ v ∈ S.Ω.bar, ν v = (Circle.exp (θ v) : ℂ))
     (hU_ball : Γ.drawing.U ⊆ Metric.closedBall (0 : ℂ) 1)
     (hU_sph : Γ.drawing.U ∩ Metric.sphere (0 : ℂ) 1 = ν '' S.Ω.bar)
-    (hν_eq : ∀ v : V(S.G), (Γ.iso.vertexEquiv v).1 = ν v.1) :
+    (hν_eq : ∀ v : V(S.G), (Γ.iso.vertexEquiv v).val = ν v.val) :
     S.IsRuralSociety := by
   let Ω₀ : CyclicPerm α := {
     bar := ∅
@@ -5593,7 +5575,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
       ← mem_sphere_zero_iff_norm]
     have hvU : ν v ∈ Γ.drawing.U := by
       rw [← hν_eq ⟨v, hv⟩]
-      exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+      exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).property
     constructor
     · intro hvS
       have h_in : ν v ∈ ν '' S.Ω.bar := hU_sph ▸ ⟨hvU, hvS⟩
@@ -5619,7 +5601,7 @@ theorem isRuralSociety_of_complex_disc_drawing (S : Society α β)
   · refine ⟨fun v hv_bar => (hbd_iff v (S.bar_subset hv_bar)).mpr hv_bar, ?_⟩
     intro v₁ v₂ v₃ hcw
     refine exists_angles_of_isClockwise3 hL hθ (T := graphDrawingVertexSet Γ_E)
-      (f := fun t => (circleHomeomorphSubBdClosedUnitDisc (Circle.exp t)).1)
+      (f := fun t => (circleHomeomorphSubBdClosedUnitDisc (Circle.exp t)).val)
       (fun t => by simp only [circle_exp_add_two_pi]) (fun v h_bar => ?_) hcw
     rw [hvertex_eq _ (S.bar_subset h_bar), mem_singleton_iff, hν_bar _ h_bar]
     rfl
@@ -5638,7 +5620,7 @@ theorem theorem_2_4_proof (S : Society α β)
   · have hbar₀_empty : S₀.Ω.bar = ∅ := by rw [hred.2.2.1, hbar_empty]
     have hV₀_empty : V(S₀.G) = ∅ := by
       by_contra hne
-      obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.mpr hne
+      obtain ⟨v, hv⟩ := Set.ne_empty_iff_nonempty.mp hne
       let G₁ := S₀.G.induce ∅
       let G₂ := S₀.G
       have hsep : IsGraphSeparation S₀.G G₁ G₂ := by

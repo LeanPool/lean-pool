@@ -1128,24 +1128,18 @@ theorem AffineOpposingStripCorridor
     classical
     let l : Int → Int := fun k => (B*k)/A
     let h : Int → Int := fun k => (B*k+A-1)/A
-    have hl (k : Int) := OpposingStripDetails.hl A B hA k
-    have hh (k : Int) := OpposingStripDetails.hh A B hA k
-    have hluniq (k s : Int) (hs : 0 ≤ B*k-A*s ∧ B*k-A*s < A) := OpposingStripDetails.hluniq A B
-        hA hl k s hs
-    have hhuniq (k s : Int) (hs : 0 ≤ A*s-B*k ∧ A*s-B*k < A) := OpposingStripDetails.hhuniq A B
-        hA hh k s hs
+    have hl := OpposingStripDetails.hl A B hA
+    have hh := OpposingStripDetails.hh A B hA
+    have hluniq := OpposingStripDetails.hluniq A B hA hl
+    have hhuniq := OpposingStripDetails.hhuniq A B hA hh
     have hl0 : l 0 = 0 := (hluniq 0 0 (by constructor <;> nlinarith)).symm
     have hh0 : h 0 = 0 := (hhuniq 0 0 (by constructor <;> nlinarith)).symm
     have hlA : l A = B := (hluniq A B (by constructor <;> nlinarith)).symm
     have hhA : h A = B := (hhuniq A B (by constructor <;> nlinarith)).symm
-    have lnext (k : Int) := OpposingStripDetails.lnext A B hA
-        hB hBA hl k
-    have hnext (k : Int) := OpposingStripDetails.hnext A B hA
-        hB hBA hh k
-    have hmax := OpposingStripDetails.hmax A B hA hB hBA
-        hlA hhA
-    have hrmax := OpposingStripDetails.hrmax A B hA hB
-        hBA hlA hhA hmax
+    have lnext := OpposingStripDetails.lnext A B hA hB hBA hl
+    have hnext := OpposingStripDetails.hnext A B hA hB hBA hh
+    have hmax := OpposingStripDetails.hmax A B hA hB hBA hlA hhA
+    have hrmax := OpposingStripDetails.hrmax A B hA hB hBA hlA hhA hmax
     let N := A.toNat
     have hN : (N : Int) = A := by dsimp [N]; omega
     let p : Nat → Int × Int := fun k => (k, h k)
@@ -1166,25 +1160,16 @@ theorem AffineOpposingStripCorridor
       simp [PP, List.range_succ, pN]
     have qlast : ((List.range (N+1)).map q).getLast? = some (A,B) := by
       simp [List.range_succ, qN]
-    have ppseg := OpposingStripProof.ppseg A B hA hh
-        hnext hmax hrmax hN pinj phead plast
-    have qqseg := OpposingStripProof.qqseg A B hA hl
-        lnext hmax hrmax hN qinj qhead qlast
+    have ppseg := OpposingStripProof.ppseg A B hA hh hnext hmax hrmax hN pinj phead plast
+    have qqseg := OpposingStripProof.qqseg A B hA hl lnext hmax hrmax hN qinj qhead qlast
     have Peq : P = PP := (AffineTriangularStrip.1 (0,0) (A,B)).unique hP ppseg
     have Qeq : Q = QQ := (AffineTriangularStrip.1 (A,B) (0,0)).unique hQ qqseg
-    have interior (path : List (Int × Int)) (a b z : Int × Int)
-        (ha : path.head? = some a) (hb : path.getLast? = some b)
-        (hz : z ∈ path) (hza : z ≠ a) (hzb : z ≠ b) := OpposingStripProof.interior path a b z ha
-            hb hz hza hzb
-    have pmem (k : Nat) (hk : 0 < k ∧ k < N) := OpposingStripDetails.pmem P A B hN
-        phead plast Peq interior k hk
-    have qmem (k : Nat) (hk : 0 < k ∧ k < N) := OpposingStripDetails.qmem Q A B hN
-        qhead qlast Qeq interior k hk
-    have gap (k : Int) := OpposingStripDetails.gap A B hA hl hh k
-    have between (k : Int) := OpposingStripDetails.between A B
-        hA hB hBA hl hh k
-    have below (k : Int) (he : l (k+1) = h k-1) := OpposingStripDetails.below A B lnext hnext gap
-        k he
+    have interior := OpposingStripProof.interior
+    have pmem := OpposingStripDetails.pmem P A B hN phead plast Peq interior
+    have qmem := OpposingStripDetails.qmem Q A B hN qhead qlast Qeq interior
+    have gap := OpposingStripDetails.gap A B hA hl hh
+    have between := OpposingStripDetails.between A B hA hB hBA hl hh
+    have below := OpposingStripDetails.below A B lnext hnext gap
     -- A height-zero vertex requires the four-face fan instead of a two-face block.
     let block : Nat → List AffineTriangularFace := fun k =>
       if h k = l k then
@@ -1204,12 +1189,9 @@ theorem AffineOpposingStripCorridor
           (u ∈ (P.drop 1).dropLast ∧ u ∈ (Q.drop 1).dropLast)) :
         AffineTriangularCorridorStep P Q f g :=
       ⟨hfg,u,v,huv,hadj,huf,hvf,hug,hvg,hmem⟩
-    have bvertices (k : Nat) (hk : 0 < k ∧ k < N) := OpposingStripProof.bvertices P Q A B pmem
-        qmem gap k hk
-    have bchain (k : Nat) (hk : 0 < k ∧ k < N) := OpposingStripProof.bchain P Q A B
-            pmem qmem gap mkstep k hk
-    have joinstep (k : Nat) (hk : 0 < k ∧ k+1 < N) := OpposingStripProof.joinstep P Q A B pmem
-        qmem between below mkstep k hk
+    have bvertices := OpposingStripProof.bvertices P Q A B pmem qmem gap
+    have bchain := OpposingStripProof.bchain P Q A B pmem qmem gap mkstep
+    have joinstep := OpposingStripProof.joinstep P Q A B pmem qmem between below mkstep
     let fs : Nat → List AffineTriangularFace := fun n =>
       (List.range n).flatMap (fun i => block (i+1))
     have fsproperties (n : Nat) (hn : 0 < n ∧ n < N) := OpposingStripProof.fsproperties P Q
@@ -1224,19 +1206,8 @@ theorem AffineOpposingStripCorridor
     · have hn1 : ((N-1 : Nat) : Int) = A-1 := by omega
       simp [AffineTriangularFaceVertices,hn1,lasthigher,Prod.add_def]
   -- Pull back every corridor field, including endpoint-deleted memberships.
-  have pullback (E : (Int × Int) ≃ (Int × Int))
-      (F : AffineTriangularFace ≃ AffineTriangularFace)
-      (hAdj : ∀ u v, TriangularLatticeAdjacent (E u) (E v) ↔ TriangularLatticeAdjacent u v)
-      (hInc : ∀ z f, E z ∈ AffineTriangularFaceVertices (F f) ↔ z ∈ AffineTriangularFaceVertices f)
-      (x y : Int × Int) (P Q : List (Int × Int))
-      (hcorr : corridor (E x) (E y) (P.map E) (Q.map E)) := OpposingStripProof.pullback E F hAdj
-          hInc x y P Q hcorr
-  have segmentMap (E : (Int × Int) ≃ (Int × Int))
-      (hH : ∀ x y z, TriangularSignedHeight (E x) (E y) (E z) = TriangularSignedHeight x y z)
-      (hM : ∀ x y, TriangularMaxIncrement (E x) (E y) = TriangularMaxIncrement x y)
-      (hAdj : ∀ u v, TriangularLatticeAdjacent (E u) (E v) ↔ TriangularLatticeAdjacent u v)
-      (x y : Int × Int) (hxy : x ≠ y) (P : List (Int × Int))
-      (hP : TriangularStripSegment x y P) := OpposingStripProof.segmentMap E hH hM hAdj x y hxy P hP
+  have pullback := OpposingStripProof.pullback
+  have segmentMap := OpposingStripProof.segmentMap
   change corridor x y P Q
   -- Translation and the six powers of the determinant-one lattice rotation.
   let R : (Int × Int) ≃ (Int × Int) :=
@@ -1253,10 +1224,10 @@ theorem AffineOpposingStripCorridor
         | .down z => .up (R.symm (z-(1,0)))
       left_inv := by intro f; cases f <;> simp
       right_inv := by intro f; cases f <;> simp }
-  have rH (a b z : Int × Int) := OpposingStripDetails.rH a b z
-  have rM (a b : Int × Int) := OpposingStripDetails.rM a b
-  have rAdj (a b : Int × Int) := OpposingStripDetails.rAdj a b
-  have rInc (z : Int × Int) (f : AffineTriangularFace) := OpposingStripDetails.rInc z f
+  have rH := OpposingStripDetails.rH
+  have rM := OpposingStripDetails.rM
+  have rAdj := OpposingStripDetails.rAdj
+  have rInc := OpposingStripDetails.rInc
   let T : (Int × Int) ≃ (Int × Int) :=
     { toFun := fun z => z-x
       invFun := fun z => z+x
@@ -1271,19 +1242,18 @@ theorem AffineOpposingStripCorridor
         | .down z => .down (z+x)
       left_inv := by intro f; cases f <;> simp
       right_inv := by intro f; cases f <;> simp }
-  have tH (a b z : Int × Int) := OpposingStripDetails.tH x a b z
+  have tH := OpposingStripDetails.tH x
   have tM (a b : Int × Int) : TriangularMaxIncrement (T a) (T b) = TriangularMaxIncrement a b := by
     simp [T,TriangularMaxIncrement,Prod.sub_def]
-  have tAdj (a b : Int × Int) := OpposingStripDetails.tAdj x a b
-  have tInc (z : Int × Int) (f : AffineTriangularFace) := OpposingStripDetails.tInc x z f
+  have tAdj := OpposingStripDetails.tAdj x
+  have tInc := OpposingStripDetails.tInc x
   let E : Nat → (Int × Int) ≃ (Int × Int) := fun n => T.trans (R^n)
   let F : Nat → AffineTriangularFace ≃ AffineTriangularFace := fun n => U.trans (S^n)
-  have eH (n : Nat) (a b z : Int × Int) := OpposingStripDetails.eH x rH tH n a b z
-  have eM (n : Nat) (a b : Int × Int) := OpposingStripDetails.eM x rM tM n a b
-  have eAdj (n : Nat) (a b : Int × Int) := OpposingStripDetails.eAdj x rAdj tAdj n a b
-  have eInc (n : Nat) (z : Int × Int) (f : AffineTriangularFace) := OpposingStripDetails.eInc x
-      rInc tInc n z f
-  have e0 (n : Nat) := OpposingStripDetails.e0 x n
+  have eH := OpposingStripDetails.eH x rH tH
+  have eM := OpposingStripDetails.eM x rM tM
+  have eAdj := OpposingStripDetails.eAdj x rAdj tAdj
+  have eInc := OpposingStripDetails.eInc x rInc tInc
+  have e0 := OpposingStripDetails.e0 x
   have hnonzero := OpposingStripDetails.hnonzero x y hxy
   have chamber := OpposingStripProof.chamber x y hnonzero
   obtain ⟨n,hA,hB,hBA⟩ := chamber

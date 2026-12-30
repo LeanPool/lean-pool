@@ -25,7 +25,7 @@ open scoped BigOperators
 
 /-- Spatial real test moment given by `∫ x, (∏ j, x j ^ α j) * f.1 x`. -/
 noncomputable def spatialRealTestMoment (f : SpatialTestFunction) (α : Fin 3 → ℕ) : ℝ :=
-  ∫ x, (∏ j, x j ^ α j) * f.1 x
+  ∫ x, (∏ j, x j ^ α j) * f.val x
 
 theorem spatialTestMoment_eq_ofReal (f : SpatialTestFunction) (α : Fin 3 → ℕ) :
     spatialTestMoment f α = (spatialRealTestMoment f α : ℂ) := by
@@ -35,19 +35,19 @@ theorem spatialTestMoment_eq_ofReal (f : SpatialTestFunction) (α : Fin 3 → �
   exact Filter.Eventually.of_forall fun x => by push_cast; rfl
 
 theorem spatialRealTestMoment_norm_le {a : ℝ}
-    (f : SpatialTestFunction) (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ a)
+    (f : SpatialTestFunction) (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ a)
     (α : Fin 3 → ℕ) :
-    |spatialRealTestMoment f α| ≤ a ^ (∑ j, α j) * ∫ x, ‖f.1 x‖ := by
+    |spatialRealTestMoment f α| ≤ a ^ (∑ j, α j) * ∫ x, ‖f.val x‖ := by
   simpa only [spatialTestMoment_eq_ofReal, Complex.norm_real, Real.norm_eq_abs] using
     spatialTestMoment_norm_le f hf α
 
 theorem hasSum_timeZeroCovariance_realMoments {μ s R : ℝ}
     (hμ : 0 < μ) (hs : 0 < s) (hR : 0 < R) (hsep : 8 * Real.sqrt 3 * R ≤ s)
     (u v : TimeZeroSource)
-    (huf : ∀ x, u.1.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hug : ∀ x, u.2.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hvf : ∀ x, v.1.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hvg : ∀ x, v.2.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2) :
+    (huf : ∀ x, u.1.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hug : ∀ x, u.2.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hvf : ∀ x, v.1.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hvg : ∀ x, v.2.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2) :
     HasSum (fun k : (Fin 3 → ℕ) × (Fin 3 → ℕ) =>
       (spatialFieldMultiCoefficient μ s R k.1 k.2).re * spatialRealTestMoment u.1 k.1 *
           spatialRealTestMoment v.1 k.2 +

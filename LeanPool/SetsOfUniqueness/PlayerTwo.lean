@@ -129,23 +129,23 @@ theorem exists_of_two_wins (S : PF) (P : TopologicalSpace.Closeds 𝕋)
   set s : GState := .one 0 S P with hs
   let X := {l : List Move // l ∈ positions s ∧ Even l.length ∧
     ∀ (l' : List Move) (m : Move), l' ++ [m] <+: l → Odd l'.length → m = τ l'}
-  let val : X → PF := fun l => stPF (run s l.1)
-  let H : X → Set 𝕋 := fun l => stSet (run s l.1)
+  let val : X → PF := fun l => stPF (run s l.val)
+  let H : X → Set 𝕋 := fun l => stSet (run s l.val)
   let succ : X → Set X := fun l => {l' | ∃ f : Wiener,
-    l'.1 = l.1 ++ [Sum.inl f] ++ [τ (l.1 ++ [Sum.inl f])]}
+    l'.val = l.val ++ [Sum.inl f] ++ [τ (l.val ++ [Sum.inl f])]}
   let x₀ : X := ⟨[], nil_mem_positions s, by simp, fun l' m h _ => by
     have := h.length_le; simp at this⟩
   -- the state at an element of `X`
-  have hst : ∀ l : X, ∃ k T D, run s l.1 = some (.one k T D) := fun l => by
-    obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (show (run s l.1).isSome from l.2.1)
-    obtain ⟨k, T, D, rfl⟩ := (run_parity l.1 t ht).1 l.2.2.1
+  have hst : ∀ l : X, ∃ k T D, run s l.val = some (.one k T D) := fun l => by
+    obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (show (run s l.val).isSome from l.property.1)
+    obtain ⟨k, T, D, rfl⟩ := (run_parity l.val t ht).1 l.property.2.1
     exact ⟨k, T, D, ht⟩
   have hsupp : ∀ l, SuppIn (val l) (H l) := by
     -- supports
     intro l
-    obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (show (run s l.1).isSome from l.2.1)
+    obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (show (run s l.val).isSome from l.property.1)
     obtain ⟨k, T, D, h⟩ := hst l
-    change SuppIn (stPF (run s l.1)) (stSet (run s l.1))
+    change SuppIn (stPF (run s l.val)) (stSet (run s l.val))
     -- invariant of the game
     have hinv : ∀ l : List Move, ∀ k T D, run s l = some (.one k T D) → SuppIn T D := by
       intro l
@@ -164,18 +164,18 @@ theorem exists_of_two_wins (S : PF) (P : TopologicalSpace.Closeds 𝕋)
           · simp [step] at h
           · simp [step] at h
           · simp only [step] at h; split_ifs at h with hp; cases h; exact hp.2.2.1
-    have := hinv l.1 k T D h
+    have := hinv l.val k T D h
     rw [h]; exact this
   have hmono : ∀ l, ∀ l' ∈ succ l, H l' ⊆ H l := by
     -- monotone
     rintro l l' ⟨f, hf⟩
-    obtain ⟨t', ht'⟩ := Option.isSome_iff_exists.mp (show (run s l'.1).isSome from l'.2.1)
-    change stSet (run s l'.1) ⊆ stSet (run s l.1)
+    obtain ⟨t', ht'⟩ := Option.isSome_iff_exists.mp (show (run s l'.val).isSome from l'.property.1)
+    change stSet (run s l'.val) ⊆ stSet (run s l.val)
     obtain ⟨k, T, D, h⟩ := hst l
     rw [ht', h]
     rw [hf, run_concat, run_concat, h] at ht'
     have ht' : (step (.one k T D) (Sum.inl f)).bind
-        (fun t => step t (τ (l.1 ++ [Sum.inl f]))) = some t' := ht'
+        (fun t => step t (τ (l.val ++ [Sum.inl f]))) = some t' := ht'
     cases h1 : step (.one k T D) (Sum.inl f) with
     | none => rw [h1] at ht'; cases ht'
     | some u => rw [h1] at ht'; exact (step_set ht').trans (step_set h1)
@@ -185,17 +185,17 @@ theorem exists_of_two_wins (S : PF) (P : TopologicalSpace.Closeds 𝕋)
     by_contra hcl
     obtain ⟨a, ha, ha0⟩ := exists_pair_ne_zero _ _ hcl
     obtain ⟨k, T, D, h⟩ := hst l
-    have hvl : val l = T := by change stPF (run s l.1) = T; rw [h]; rfl
+    have hvl : val l = T := by change stPF (run s l.val) = T; rw [h]; rfl
     rw [hvl] at ha
-    have h1 : run s (l.1 ++ [Sum.inl a]) = some (.two k a D) := by
+    have h1 : run s (l.val ++ [Sum.inl a]) = some (.two k a D) := by
       rw [run_concat, h]; change step (.one k T D) (Sum.inl a) = _
       simp only [step]; rw [ite_eq_left ha]
-    have hpos : l.1 ++ [Sum.inl a] ∈ positions s := by
+    have hpos : l.val ++ [Sum.inl a] ∈ positions s := by
       change (run s _).isSome; rw [h1]; rfl
-    have hodd : Odd (l.1 ++ [Sum.inl a]).length := by
-      rw [List.length_append, List.length_singleton]; exact l.2.2.1.add_one
+    have hodd : Odd (l.val ++ [Sum.inl a]).length := by
+      rw [List.length_append, List.length_singleton]; exact l.property.2.1.add_one
     have hpos2 := hτ _ hpos hodd
-    let l' : X := ⟨l.1 ++ [Sum.inl a] ++ [τ (l.1 ++ [Sum.inl a])], hpos2, by
+    let l' : X := ⟨l.val ++ [Sum.inl a] ++ [τ (l.val ++ [Sum.inl a])], hpos2, by
       rw [List.length_append, List.length_singleton]; exact hodd.add_one, by
       intro l'' m h hodd'
       rcases List.prefix_concat_iff.mp h with h3 | h3
@@ -204,17 +204,18 @@ theorem exists_of_two_wins (S : PF) (P : TopologicalSpace.Closeds 𝕋)
       · rcases List.prefix_concat_iff.mp h3 with h3 | h3
         · obtain ⟨h4, h5⟩ := List.append_inj' h3 rfl
           rw [h4] at hodd'
-          exact absurd l.2.2.1 (Nat.not_even_iff_odd.mpr hodd')
-        · exact l.2.2.2 l'' m h3 hodd'⟩
+          exact absurd l.property.2.1 (Nat.not_even_iff_odd.mpr hodd')
+        · exact l.property.2.2 l'' m h3 hodd'⟩
     have hl' : l' ∈ succ l := ⟨a, rfl⟩
     obtain ⟨k', T', D', h'⟩ := hst l'
-    have hvl' : val l' = T' := by change stPF (run s l'.1) = T'; rw [h']; rfl
+    have hvl' : val l' = T' := by change stPF (run s l'.val) = T'; rw [h']; rfl
     have h2 := ha0 (val l') (Submodule.subset_span (mem_image_of_mem val hl'))
     rw [hvl'] at h2
-    have h' : run s (l.1 ++ [Sum.inl a] ++ [τ (l.1 ++ [Sum.inl a])]) = some (.one k' T' D') := h'
+    have h' : run s (l.val ++ [Sum.inl a] ++ [τ (l.val ++ [Sum.inl a])]) = some (.one k' T' D') :=
+        h'
     rw [run_concat, h1] at h'
-    have h' : step (.two k a D) (τ (l.1 ++ [Sum.inl a])) = some (.one k' T' D') := h'
-    rcases hm : τ (l.1 ++ [Sum.inl a]) with f' | ⟨T'', D''⟩
+    have h' : step (.two k a D) (τ (l.val ++ [Sum.inl a])) = some (.one k' T' D') := h'
+    rcases hm : τ (l.val ++ [Sum.inl a]) with f' | ⟨T'', D''⟩
     · rw [hm] at h'; simp [step] at h'
     · rw [hm] at h'
       simp only [step] at h'
@@ -227,22 +228,23 @@ theorem exists_of_two_wins (S : PF) (P : TopologicalSpace.Closeds 𝕋)
   obtain ⟨p, hp0, hp1, hp2⟩ := hpath x hx
   have hxP : x ∈ (P : Set 𝕋) := by have := hp2 0; rw [hp0] at this; exact this
   refine ⟨hxP, fun hxE => ?_⟩
-  have hlen : ∀ n, (p n).1.length = 2 * n := by
+  have hlen : ∀ n, (p n).val.length = 2 * n := by
     intro n
     induction n with
     | zero => rw [hp0]; rfl
     | succ n ih => obtain ⟨f, hf⟩ := hp1 n; rw [hf]; simp [ih]; ring
-  obtain ⟨y, hy⟩ := exists_limit (fun n => (p n).1) (fun n => by
+  obtain ⟨y, hy⟩ := exists_limit (fun n => (p n).val) (fun n => by
     obtain ⟨f, hf⟩ := hp1 n
-    show (p n).1 <+: (p (n+1)).1
+    show (p n).val <+: (p (n+1)).val
     rw [hf, List.append_assoc]; exact List.prefix_append _ _) (fun n => by
-    show n ≤ (p n).1.length
+    show n ≤ (p n).val.length
     rw [hlen]; omega)
-  have hy' : ∀ n, seg y (2 * n) = (p n).1 := fun n => by have := hy n; rwa [hlen] at this
+  have hy' : ∀ n, seg y (2 * n) = (p n).val := fun n => by have := hy n; rwa [hlen] at this
   have hyl : ∀ n, seg y n ∈ positions s := fun n =>
-    positions_prefix (by rw [hy' n]; exact (p n).2.1) (seg_prefix y (by omega : n ≤ 2 * n))
+    positions_prefix (by rw [hy' n]; exact (p n).property.1) (seg_prefix y (by omega : n ≤ 2 * n))
   refine hwin y hyl (fun n hn => ?_) ⟨hyl, x, hxE, ?_⟩
-  · refine (p (n + 1)).2.2.2 (seg y n) (y n) ?_ (by rwa [show (seg y n).length = n by simp [seg]])
+  · refine (p (n + 1)).property.2.2 (seg y n) (y n) ?_ (by rwa [show (seg y n).length =
+                                                             n by simp [seg]])
     rw [← hy', ← seg_succ]; exact seg_prefix y (by omega)
   · refine mem_runSet_of_cofinal hyl fun n => ⟨2 * n, by omega, ?_⟩
     have := hp2 n

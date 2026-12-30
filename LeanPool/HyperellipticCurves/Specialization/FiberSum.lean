@@ -54,7 +54,7 @@ affine `P_bar`, whose disk consists of integral affine points.) -/
 noncomputable def fiberCount (f : O[X]) (I : Ideal (HypRing K (f.map (algebraMap O K))))
     (Pb : CurvePoint (ResidueField O) (f.map (residue O))) : ℕ :=
   ∑ᶠ P : ResidueDisk (K := K) Pb,
-    (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.1.xCoord P.1.yCoord) I).toNat
+    (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.val.xCoord P.val.yCoord) I).toNat
 
 /-- A point of the residue disk of an affine residue point is an integral affine point with
 the corresponding coordinate reductions. -/
@@ -85,11 +85,11 @@ theorem finite_support_fiberCount {ab bb : ResidueField O}
     (hb : bb ^ 2 = (f.map (residue O)).eval ab)
     {I : Ideal (HypRing K (f.map (algebraMap O K)))} (hI : I ≠ 0) :
     (Function.support fun P : ResidueDisk (K := K) (CurvePoint.affine ab bb hb) ↦
-      (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.1.xCoord P.1.yCoord)
+      (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.val.xCoord P.val.yCoord)
         I).toNat).Finite := by
   refine Set.Finite.of_finite_image (f := fun P : ResidueDisk (K := K)
       (CurvePoint.affine ab bb hb) ↦
-    pointIdeal (f.map (algebraMap O K)) P.1.xCoord P.1.yCoord) ?_ ?_
+    pointIdeal (f.map (algebraMap O K)) P.val.xCoord P.val.yCoord) ?_ ?_
   · refine Set.Finite.subset (Set.Finite.image IsDedekindDomain.HeightOneSpectrum.asIdeal
       (Ideal.finite_factors hI)) ?_
     rintro J ⟨⟨P₀, hP₀⟩, hPmem, rfl⟩
@@ -227,8 +227,8 @@ theorem fiberCount_span_of_eq_zero [PerfectField (ResidueField O)]
     (hf : f.Monic) (hdeg : 0 < f.natDegree) (h2 : IsUnit (2 : O))
     (hN : (P ^ 2 - f * Q ^ 2).map (residue O) ≠ 0)
     (hsq : ∀ (ω : O), f.eval ω = 0 → ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits)
     {ab : ResidueField O} (hroot : (f.map (residue O)).eval ab = 0) :
     fiberCount f (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
@@ -279,8 +279,8 @@ theorem fiberCount_span [PerfectField (ResidueField O)]
     (hN : (P ^ 2 - f * Q ^ 2).map (residue O) ≠ 0)
     (hcop : IsCoprime (P.map (algebraMap O K)) (Q.map (algebraMap O K)))
     (hsq : ∀ (ω : O), f.eval ω = 0 → ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits)
     {ab bb : ResidueField O} (hb : bb ^ 2 = (f.map (residue O)).eval ab) :
     fiberCount f (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :

@@ -45,7 +45,7 @@ private theorem regularisedH1Path
                 (CKN.Leray.regUniformMollifiedInitial ρ ε hε a)
                 (CKN.Leray.regMollifiedInitial_isInJ ρ ε hε ha).1)
               (CKN.Leray.regUniformMollifiedInitial_mildJData
-                ρ ε hε ha) t.1)) ∧
+                ρ ε hε ha) t.val)) ∧
       Continuous (fun t : CKN.Leray.RegularizedMildTimeInterval T =>
         CKN.Leray.realPartVectorL2
           (CKN.Leray.regularisedBesselSobolevToL2CLM
@@ -199,7 +199,7 @@ private theorem regR12FreqCurve_eq_weightedLift
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by norm_num) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
     regR12FreqCurve ρ ε hε a ha t =
       regH1InverseWeightLp • regR12LiftFreq T hT v t := by
@@ -224,7 +224,7 @@ private theorem regH1Curve_fourier_toDistr
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by norm_num) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
     𝓕 ((v ⟨t, ht⟩).toDistr) =
       ((regH1InverseWeightLp • regR12LiftFreq T hT v t : ComplexVectorL2) :
@@ -281,7 +281,7 @@ private theorem regH1Derivative_fourier_ae
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by norm_num) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) (j : Fin 3) :
     ((Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3
       (regularisedBesselEvenOrderedDerivativeL2 2
@@ -387,7 +387,7 @@ private theorem regH1Derivative_field_ae
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by norm_num) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) (j : Fin 3) :
     regR12WeightedField (regR12CoordSymbol j) (regR12LiftFreq T hT v t) =ᵐ[volume]
       regularisedBesselEvenOrderedDerivativeL2 2
@@ -418,7 +418,7 @@ private theorem regH1Derivative_pointwise_ae
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
     (hv : ∀ t : RegularizedMildTimeInterval T,
       regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by norm_num) (v t) =
-        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+        complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) (i j : Fin 3) :
     (fun x : Vec3 => spatialPartial
       (fun y : ParabolicPoint => regR12Velocity ρ ε hε a ha y i) j (x, t)) =ᵐ[volume]
@@ -457,12 +457,12 @@ theorem lps_regularised_h1_trace
     ∃ U : C(RegularizedMildTimeInterval T, RealVectorL2),
       ∃ DU : Fin 3 → C(RegularizedMildTimeInterval T, RealVectorL2),
         (∀ s : RegularizedMildTimeInterval T,
-          (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.1)) =ᵐ[volume]
+          (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.val)) =ᵐ[volume]
             realVectorL2Representative (U s)) ∧
         ∀ s : RegularizedMildTimeInterval T, ∀ i j : Fin 3,
           (fun x : Vec3 => spatialPartial
             (fun y : ParabolicPoint => regR12Velocity ρ ε hε a ha y i)
-            j (x, s.1)) =ᵐ[volume]
+            j (x, s.val)) =ᵐ[volume]
               fun x => realVectorL2Representative (DU j s) x i := by
   obtain ⟨v, hv, hCU, hCD⟩ :=
     regularisedH1Path ρ ε hε a ha T hT
@@ -477,27 +477,27 @@ theorem lps_regularised_h1_trace
         [WithLp.toLp 2 (basisVec j)] (by norm_num) (v s)), hCD j⟩
   refine ⟨U, DU, ?_, ?_⟩
   · intro s
-    have hcurve : U s = regR12Curve ρ ε hε a ha s.1 := by
+    have hcurve : U s = regR12Curve ρ ε hε a ha s.val := by
       change realPartVectorL2
         (regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ)
           (by norm_num) (v s)) = _
       rw [hv s]
       exact realPartVectorL2_complexifyVectorL2 _
     calc
-      (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.1)) =ᵐ[volume]
-          realVectorL2Representative (regR12Curve ρ ε hε a ha s.1) :=
-            regR12Velocity_slice_ae_eq ρ ε hε a ha T hT v hv s.1 s.2
+      (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.val)) =ᵐ[volume]
+          realVectorL2Representative (regR12Curve ρ ε hε a ha s.val) :=
+            regR12Velocity_slice_ae_eq ρ ε hε a ha T hT v hv s.val s.property
       _ =ᵐ[volume] realVectorL2Representative (U s) := by rw [← hcurve]
   · intro s i j
     have hpoint := regH1Derivative_pointwise_ae ρ ε hε a ha T hT v hv
-      s.1 s.2 i j
+      s.val s.property i j
     have hreal := realPartVectorL2Representative_eq_ae
       (regularisedBesselEvenOrderedDerivativeL2 2
         [WithLp.toLp 2 (basisVec j)] (by norm_num) (v s))
     calc
       (fun x : Vec3 => spatialPartial
         (fun y : ParabolicPoint => regR12Velocity ρ ε hε a ha y i)
-        j (x, s.1)) =ᵐ[volume]
+        j (x, s.val)) =ᵐ[volume]
           (fun x => realPartVectorL2Representative
             (regularisedBesselEvenOrderedDerivativeL2 2
               [WithLp.toLp 2 (basisVec j)] (by norm_num) (v s)) x i) := hpoint
@@ -513,12 +513,12 @@ theorem lps_regularised_h1_energy_continuous
     ∃ U : C(RegularizedMildTimeInterval T, RealVectorL2),
       ∃ DU : Fin 3 → C(RegularizedMildTimeInterval T, RealVectorL2),
         (∀ s : RegularizedMildTimeInterval T,
-          (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.1)) =ᵐ[volume]
+          (fun x : Vec3 => regR12Velocity ρ ε hε a ha (x, s.val)) =ᵐ[volume]
             realVectorL2Representative (U s)) ∧
         (∀ s : RegularizedMildTimeInterval T, ∀ i j : Fin 3,
           (fun x : Vec3 => spatialPartial
             (fun y : ParabolicPoint => regR12Velocity ρ ε hε a ha y i)
-            j (x, s.1)) =ᵐ[volume]
+            j (x, s.val)) =ᵐ[volume]
               fun x => realVectorL2Representative (DU j s) x i) ∧
         Continuous (fun s : RegularizedMildTimeInterval T =>
           ‖U s‖ ^ (2 : ℕ) + ∑ j : Fin 3, ‖DU j s‖ ^ (2 : ℕ)) := by

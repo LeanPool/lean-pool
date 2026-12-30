@@ -32,7 +32,7 @@ private theorem iz : Function.Injective z :=
   fun _ _ h => (AddCircle.homeomorphCircle (T := 1) one_ne_zero).injective (Subtype.ext h)
 
 private theorem cz : Continuous z :=
-  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtype_val).comp
+  (show Continuous (fun x : Circle => (x : ℂ)) from continuous_subtypeVal).comp
     (AddCircle.homeomorphCircle one_ne_zero).continuous
 
 public theorem torus_null (f : C(UnitAddCircle × UnitAddCircle, S)) : f.Homotopic 1 := by
@@ -62,15 +62,15 @@ public theorem simply : SimplyConnectedSpace S := by
   intro x γ
   let f : C(T, S) := ⟨AddCircle.liftIco 1 0 γ.extend, AddCircle.liftIco_zero_continuous
     (by simp) γ.continuous_extend.continuousOn⟩
-  let a (t : I) : T := t.1
-  have ca : Continuous a := (AddCircle.continuous_mk' _).comp continuous_subtype_val
+  let a (t : I) : T := t.val
+  have ca : Continuous a := (AddCircle.continuous_mk' _).comp continuous_subtypeVal
   have a0 : a 0 = 0 := by simp [a]
   have a1 : a 1 = 0 := by simp [a]
-  have hh (t : I) (ht : t.1 < 1) : f (a t) = γ t :=
-    (AddCircle.liftIco_zero_coe_apply ⟨t.2.1,ht⟩).trans (γ.extend_apply t.2)
+  have hh (t : I) (ht : t.val < 1) : f (a t) = γ t :=
+    (AddCircle.liftIco_zero_coe_apply ⟨t.property.1,ht⟩).trans (γ.extend_apply t.property)
   have h0 : f 0 = x := by simpa [a0] using (hh 0 zero_lt_one).trans γ.source
   have hf (t : I) : f (a t) = γ t := by
-    rcases t.2.2.eq_or_lt with e|e
+    rcases t.property.2.eq_or_lt with e|e
     · rw [show t = 1 from Subtype.ext e, a1, h0, γ.target]
     · exact hh _ e
   obtain ⟨H⟩ := null_lowdim (cz.isClosedEmbedding iz) (by simp [Complex.finrank_real_complex]) f
@@ -89,13 +89,13 @@ public theorem simply : SimplyConnectedSpace S := by
 public theorem locally : LocallyPathConnectedSpace S := by
   let U : Set ℍ := {x | x ≠ 0}
   let i (x : S) : U := ⟨x, nz_S x⟩
-  have ci : Continuous i := continuous_subtype_val.subtype_mk _
+  have ci : Continuous i := continuous_subtypeVal.subtype_mk _
   let r (x : U) : S := ⟨‖(x : ℍ)‖⁻¹ • (x : ℍ), by
     rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_of_nonneg (by positivity)]
-    exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.2)⟩
-  have c := show Continuous (fun x : U => (x : ℍ)) from continuous_subtype_val
+    exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.property)⟩
+  have c := show Continuous (fun x : U => (x : ℍ)) from continuous_subtypeVal
   have cr : Continuous r :=
-    ((c.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.2)).smul c).subtype_mk _
+    ((c.norm.inv₀ (fun x => norm_ne_zero_iff.mpr x.property)).smul c).subtype_mk _
   have h : r ∘ i = id := by
     funext x
     exact Subtype.ext (show ‖(x : ℍ)‖⁻¹ • (x : ℍ) = x by rw [norm_S, inv_one, one_smul])

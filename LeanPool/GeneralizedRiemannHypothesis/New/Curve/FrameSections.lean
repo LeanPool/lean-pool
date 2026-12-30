@@ -127,7 +127,7 @@ private lemma tightFrame_pullForm {M N : ℕ} {I : Type} [Fintype I]
     (∑ i : I × n, (m i.1 • C.hermitianForm).pullForm
       (∑ τ, (b / P.areaScale * conj (Φ τ (w i.1))) • .proj (τ, i.2))) u v =
       star u ⬝ᵥ v := by
-  have nonzero := by simpa [hA] using (area_pos C.1).ne'
+  have nonzero := by simpa [hA] using (area_pos C.periodPair).ne'
   convert congr(∑ k, ∑ σ, ∑ τ, conj (u (τ, k)) * v (σ, k) / M * $(hw.2 τ σ)) <;>
     first
     | solve | simp [*, mul_pow, ← mul_conj', mul_sum, sum_prod_type_right, @sum_comm I]
@@ -169,10 +169,10 @@ lemma Parameters.exists_finitePart_of_isTightFrame {M N : ℕ} {I} [Fintype I] {
     P.areaScale * c * conj (Φ y.1 (w i.1)) else 0)) ∧ (∀ p [Fact p.Prime] [PadicPlace p] x, ‖ιₚ
   (F (finVec x))‖ ≤ 1) ∧ Nonempty (V.VacuumExpansion.{0} (algebraMap P.K _ δ) N F) := by
   generalize e : a / _ = b
-  obtain ⟨⟨⟩, ⟨⟩⟩ := (div_eq_iff (by grind [Nat.cast_ne_zero])).1 e, i.1
+  obtain ⟨⟨⟩, ⟨⟩⟩ := (div_eq_iff (by grind [Nat.cast_ne_zero])).1 e, i.signs_eq_one
   have hl (i : I) {y : P.E s} (hy : (finiteImage id) y ∈ Ô (P.E s)) :
       (b * conj (δ : ℂ)) * (∑ τ, Φ τ y * conj (Φ τ (w i))) ∈ C.Λ :=
-    mul_comm _ (b * _) ▸ C.5 (herm_mem_quadInt y hy (hw.1 i)) ha
+    mul_comm _ (b * _) ▸ C.mul_mem_of_quadInt (herm_mem_quadInt y hy (hw.1 i)) ha
   let A (i : I × n) : (InfinitePlace (P.E s) × n → ℂ) →L[ℂ] ℂ :=
     ∑ τ, (b / P.areaScale * conj (Φ τ (w i.1))) • .proj (τ, i.2)
   have B u v : (∑ i, (m i.1 • C.hermitianForm).pullForm (A i)) u v = star u ⬝ᵥ v :=

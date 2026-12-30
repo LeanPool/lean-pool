@@ -268,16 +268,18 @@ theorem natCard_isStrictlyAntipodal_convexHull_union {R T : Set E} (hR : Polytop
     isStrictlyAntipodal_convexHull_union_iff hR hT hTne hab hψR hψT hx hy
   let f : {p : E × E // p.1 ∈ R ∧ p.2 ∈ R ∧ IsStrictlyAntipodal (convexHull ℝ (R ∪ T)) p.1 p.2} →
       ↥(extremePoints ℝ D \ (T - T)) :=
-    fun p ↦ ⟨p.1.1 - p.1.2, (hiff p.2.1 p.2.2.1).1 p.2.2.2⟩
+    fun p ↦ ⟨p.val.1 - p.val.2, (hiff p.property.1 p.property.2.1).1 p.property.2.2⟩
   rw [← Nat.card_coe_set_eq]
   refine Nat.card_eq_of_bijective f ⟨fun p q hpq ↦ ?_, fun z ↦ ?_⟩
-  · have hpq' : p.1.1 - p.1.2 = q.1.1 - q.1.2 := congrArg Subtype.val hpq
-    have hzD := (hiff p.2.1 p.2.2.1).1 p.2.2.2
-    have hzR : p.1.1 - p.1.2 ∈ extremePoints ℝ (R - R) :=
+  · have hpq' : p.val.1 - p.val.2 = q.val.1 - q.val.2 := congrArg Subtype.val hpq
+    have hzD := (hiff p.property.1 p.property.2.1).1 p.property.2.2
+    have hzR : p.val.1 - p.val.2 ∈ extremePoints ℝ (R - R) :=
       inter_extremePoints_subset_extremePoints_of_subset
-        (fun w hw ↦ subset_convexHull ℝ _ (Or.inl hw)) ⟨sub_mem_sub p.2.1 p.2.2.1, hzD.1⟩
-    obtain ⟨h₁, h₂⟩ := hR.eq_and_eq_of_mem_extremePoints_sub_self hzR p.2.1 p.2.2.1 q.2.1
-      q.2.2.1 rfl hpq'.symm
+        (fun w hw ↦ subset_convexHull ℝ _ (Or.inl hw)) ⟨sub_mem_sub p.property.1 p.property.2.1,
+            hzD.1⟩
+    obtain ⟨h₁, h₂⟩ := hR.eq_and_eq_of_mem_extremePoints_sub_self hzR p.property.1 p.property.2.1
+        q.property.1
+      q.property.2.1 rfl hpq'.symm
     exact Subtype.ext (Prod.ext h₁ h₂)
   · obtain ⟨z, hzD, hzT⟩ := z
     obtain ⟨x, hx, y, hy, rfl⟩ : z ∈ R - R :=

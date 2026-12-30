@@ -71,7 +71,7 @@ theorem lem_integr {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : �
     ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
       Tendsto (fun N : Set.Ici (1 : ℝ) =>
           ENNReal.ofReal (1 / (N : ℝ)) *
-            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.2,
+            ∫⁻ x in K ∩ ratioBand Q' v₁ v₂ cStar N N.property,
               ENNReal.ofReal (len (ratioZ v₁ v₂ cStar H₁ H₂ x) ^ p +
                 len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
                 len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn))

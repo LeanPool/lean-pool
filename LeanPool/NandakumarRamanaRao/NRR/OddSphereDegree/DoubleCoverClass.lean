@@ -297,9 +297,9 @@ cover. -/
 theorem inducedOnRPFiberMap_bijective (n : ℕ) (f : C(Sphere n, Sphere n)) (hf : IsOddMap f)
     (q : RP n) : Function.Bijective (@inducedOnRPFiberMap n f hf q) := by
   refine ⟨fun x y hxy => Subtype.ext ?_, fun y => ?_⟩
-  · exact (inducedOnRP_bijOn_fiber f hf q).injOn x.2 y.2
+  · exact (inducedOnRP_bijOn_fiber f hf q).injOn x.property y.property
       (by simpa using Subtype.ext_iff.mp hxy)
-  · obtain ⟨z, hz, hfz⟩ := (inducedOnRP_bijOn_fiber f hf q).surjOn y.2
+  · obtain ⟨z, hz, hfz⟩ := (inducedOnRP_bijOn_fiber f hf q).surjOn y.property
     exact ⟨⟨z, hz⟩, Subtype.ext (by simpa using hfz)⟩
 
 /-- The fibrewise map of an odd map `f`, packaged as an equivalence between the

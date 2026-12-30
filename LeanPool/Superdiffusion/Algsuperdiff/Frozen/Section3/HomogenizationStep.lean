@@ -75,7 +75,7 @@ theorem Algsuperdiff.Frozen.Section3.homogenization_step
                 {p : ℤ ×
                     {e : Vec d // HCPolySupport.Book.Ch02.vecNorm e = 1} //
                   (p.1 : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon|} =>
-              Observable.cutoffResponseJ M m i.1.1 i.1.2.1)
+              Observable.cutoffResponseJ M m i.val.1 i.val.2.val)
             (epsilon * (E : ℝ) ^ 2 * M.gamma)
             (epsilon *
               Real.exp

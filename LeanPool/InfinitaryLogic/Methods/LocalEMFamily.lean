@@ -188,7 +188,8 @@ packaged as genuine `Fin S.card` indices. The finite-variable term through which
 def locDeTermFin (S : Finset J) (t : Λ[[J]].Term Empty) (hsub : locJSupport Λ J t ⊆ S) :
     Λ.Term (Fin S.card) :=
   (locDeTermPos Λ J S t).restrictVar
-    (fun x => ⟨x.1, Finset.mem_range.mp (locDeTermPos_varFinset_subset (Λ := Λ) (J := J) hsub x.2)⟩)
+    (fun x => ⟨x.val, Finset.mem_range.mp (locDeTermPos_varFinset_subset (Λ := Λ) (J :=
+        J) hsub x.property)⟩)
 
 /-! ### Local atoms and deForm — canonical seeds applied to de-substituted terms -/
 

@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Complex.Circle
 import LeanPool.GraphMinor.Surface.MoveCuff
 import LeanPool.GraphMinor.Surface.CircleMove
 import LeanPool.GraphMinor.Surface.PushOff
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Twisting a disc
@@ -77,12 +78,12 @@ theorem norm_twistMap (μ : I × Circle → Circle) (z : ℂ) : ‖twistMap μ z
   · simp [hz]
   · rw [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, norm_norm]
 
-theorem continuous_unitOf : Continuous fun z : {z : ℂ // z ≠ 0} => unitOf z.1 z.2 := by
+theorem continuous_unitOf : Continuous fun z : {z : ℂ // z ≠ 0} => unitOf z.val z.property := by
   refine Continuous.subtype_mk ?_ _
-  have h : Continuous fun z : {z : ℂ // z ≠ 0} => ((‖z.1‖ : ℝ) : ℂ)⁻¹ := by
+  have h : Continuous fun z : {z : ℂ // z ≠ 0} => ((‖z.val‖ : ℝ) : ℂ)⁻¹ := by
     refine Continuous.inv₀ (by fun_prop) fun z => ?_
-    exact_mod_cast norm_ne_zero_iff.mpr z.2
-  exact h.mul continuous_subtype_val
+    exact_mod_cast norm_ne_zero_iff.mpr z.property
+  exact h.mul continuous_subtypeVal
 
 theorem continuous_twistMap {μ : I × Circle → Circle} (hμ : Continuous μ) : Continuous (twistMap μ)
   := by
@@ -100,11 +101,11 @@ theorem continuous_twistMap {μ : I × Circle → Circle} (hμ : Continuous μ) 
     refine (ContinuousOn.continuousAt ?_ hmem)
     rw [continuousOn_iff_continuous_domRestrict]
     have heq : ({z : ℂ | z ≠ 0}).domRestrict (twistMap μ) = fun x : {z : ℂ // z ≠ 0} =>
-      ((‖x.1‖ : ℝ) : ℂ) * μ (twistParam ‖x.1‖, unitOf x.1 x.2) := by
+      ((‖x.val‖ : ℝ) : ℂ) * μ (twistParam ‖x.val‖, unitOf x.val x.property) := by
       funext x
-      change twistMap μ x.1 = _
+      change twistMap μ x.val = _
       simp only [twistMap]
-      rw [dite_eq_right x.2]
+      rw [dite_eq_right x.property]
     rw [heq]
     refine Continuous.mul (by fun_prop) (continuous_induced_dom.comp (hμ.comp ?_))
     exact (continuous_twistParam.comp (by fun_prop)).prodMk continuous_unitOf

@@ -25,10 +25,10 @@ hypotheses (`hdeg`, `hAζ`, `hnat`, `hni`, `hpolyV`), and the facts on the integ
 namespace RegularityStructures.Phi43
 
 /-- The regularity `α = -1/2 - κ` of the `Φ⁴₃` solution sector. -/
-abbrev phi43Alpha (κ : Kappa) : ℝ := -1 / 2 - κ.1
+abbrev phi43Alpha (κ : Kappa) : ℝ := -1 / 2 - κ.val
 
 /-- The regularity `ζ = -3/2 - 3κ` of the `Ξ`-free block. -/
-abbrev phi43Zeta (κ : Kappa) : ℝ := -3 / 2 - 3 * κ.1
+abbrev phi43Zeta (κ : Kappa) : ℝ := -3 / 2 - 3 * κ.val
 
 end RegularityStructures.Phi43
 
@@ -47,8 +47,8 @@ theorem phi43XiFreeF_isBlockInvariant (κ : Kappa) :
       exact Pi.single_eq_of_ne hi.symm 1)
 
 theorem phi43DegreeF_gt_neg_four (κ : Kappa) (j : SymbolF) : -4 < phi43DegreeF κ j := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases j with
   | planted τ =>
     have := phi43DegreeF_planted_ge κ τ
@@ -57,8 +57,8 @@ theorem phi43DegreeF_gt_neg_four (κ : Kappa) (j : SymbolF) : -4 < phi43DegreeF 
 
 theorem phi43DegreeF_xiFree_ge (κ : Kappa) {i : SymbolF} (hi : i ∈ phi43XiFreeF) :
     phi43Zeta κ ≤ phi43DegreeF κ i := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases i with
   | planted τ =>
     have := phi43DegreeF_planted_ge κ τ
@@ -76,9 +76,9 @@ theorem phi43_hnat (κ : Kappa) (k : Fin 4 →₀ ℕ)
     (l : Fin 4 →₀ ℕ) :
     (multiDeg l : ℝ) ≠ gamma κ + phi43Alpha κ + phi43Alpha κ + 2 - multiDeg k := by
   intro h
-  have h0 := κ.2.1
-  have h1 := κ.2.2
-  have he : ((multiDeg l + multiDeg k : ℕ) : ℝ) = κ.1 + 2 := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
+  have he : ((multiDeg l + multiDeg k : ℕ) : ℝ) = κ.val + 2 := by
     push_cast
     simp only [gamma, phi43Alpha] at h
     linarith

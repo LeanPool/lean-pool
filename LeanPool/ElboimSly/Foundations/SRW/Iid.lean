@@ -29,7 +29,7 @@ variable {d : ℕ}
 theorem isRegularPath_canonical {Ω : Type*} (N : Ω → Measure (Dir d × ℝ)) (ω : Ω) :
     IsRegularPath (canonical d N ω) := by
   intro t
-  obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := N ω) (t : ℝ) t.2
+  obtain ⟨δ, hδ, h⟩ := exists_const_right (ν := N ω) (t : ℝ) t.val_nonneg
   refine ⟨δ.toNNReal, Real.toNNReal_pos.2 hδ, fun s hs1 hs2 => ?_⟩
   exact h s ⟨by exact_mod_cast hs1, by
     have h1 : ((s : ℝ≥0) : ℝ) < ((t + δ.toNNReal : ℝ≥0) : ℝ) := NNReal.coe_lt_coe.2 hs2

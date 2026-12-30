@@ -327,7 +327,7 @@ theorem continuous_smoothedModel {β : PositiveReal} {n : ℕ}
     φ.toFun r * (z.1.val.val i (z.2 - ε.val * r) - z.1.val.val i (-(ε.val * r))))
   have hφc : Continuous φ.toFun := φ.smooth.continuous
   have hp : Continuous (fun M : PolyModel β n => M.val.val i) :=
-    (continuous_apply i).comp (continuous_subtype_val.comp continuous_subtype_val)
+    (continuous_apply i).comp (continuous_subtypeVal.comp continuous_subtypeVal)
   apply continuousOn_univ.mp
   apply continuousOn_integral_of_compact_support (mollifier_domain φ).2.2.1
   · apply Continuous.continuousOn

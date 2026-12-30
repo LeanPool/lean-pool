@@ -93,14 +93,15 @@ theorem finsum_eq_natCard_bipyramids_of_le_five {Y : Set E} (hY : PolytopeSet Y)
   have h : (Nat.card {K : Face Y // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
       Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} : ℤ) =
       ∑ K : {K : Face Y // K.rank = 4},
-        if (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-          Nat.card {C : Face (K.1 : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
+        if (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+          Nat.card {C : Face (K.val : Set E) // C.rank = 3} = 6 then (1 : ℤ) else 0 := by
     rw [Finset.sum_boole, Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter
       (fun K : Face Y ↦ K.rank = 4) fun K : Face Y ↦ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6).symm, Nat.card_eq_fintype_card,
       Fintype.card_subtype]
   rw [finsum_eq_sum_of_fintype, h]
-  exact Finset.sum_congr rfl fun K _ ↦ natCard_rank_three_sub_eq_ite hY K.2 (h5 K.1 K.2)
+  exact Finset.sum_congr rfl fun K _ ↦ natCard_rank_three_sub_eq_ite hY K.property
+      (h5 K.val K.property)
 
 /-! ### Part (c), (d), local parts -/
 
@@ -122,9 +123,9 @@ theorem natCard_bipyramids_eq_zero_of_vertexSurplus_eq_zero {Y : Set E}
   · have : IsEmpty {K : Face Y // K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 5 ∧
         Nat.card {C : Face (K : Set E) // C.rank = 3} = 6} :=
       ⟨fun K ↦ by
-        have := hY.ncard_extremePoints_face_eq_rank hn K.1
-        have := K.2.1
-        have := K.2.2.1
+        have := hY.ncard_extremePoints_face_eq_rank hn K.val
+        have := K.property.1
+        have := K.property.2.1
         omega⟩
     rw [Nat.card_of_isEmpty]
     rfl

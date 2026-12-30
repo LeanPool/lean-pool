@@ -260,12 +260,14 @@ def rootAbove (n : ℕ) : ℕ :=
 
 theorem rootBelow_sq (n : ℕ) : rootBelow n * rootBelow n ≤ n := by
   rw [rootBelow]
+  dsimp only
   split_ifs with h
   · exact h
   · simp
 
 theorem le_rootAbove_sq (n : ℕ) : n ≤ rootAbove n * rootAbove n := by
   rw [rootAbove]
+  dsimp only
   split_ifs with h
   · exact h
   · exact Nat.le_mul_self n

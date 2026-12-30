@@ -27,7 +27,7 @@ def Start (c : L.H → F p) := ∃ r, Glow c r
 /-- The cocycle `c` is realised by some `r` with `‖r - 1‖ ≤ ‖L.q‖ ^ n`. -/
 def Depth (n : ℕ) (c : L.H → F p) := ∃ r, Glow c r ∧ ‖r-1‖ ≤ ‖L.q‖ ^ n
 
-lemma cut_pos : 0 < L.cut := Nat.mul_pos L.d_pos p.2.pos
+lemma cut_pos : 0 < L.cut := Nat.mul_pos L.d_pos p.property.pos
 
 lemma shallow {n : ℕ} (hn : 0 < n) (h : ‖r - 1‖ ≤ ‖L.q‖ ^ n) : ‖r-1‖ < 1 :=
   h.trans_lt (pow_lt_one₀ L.q_pos.le L.q_lt hn.ne')

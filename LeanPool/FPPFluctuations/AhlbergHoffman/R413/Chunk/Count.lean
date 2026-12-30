@@ -136,8 +136,8 @@ theorem exists_itinerary {N : ℕ} (P : ℕ → ℤ × ℤ) (h0 : P 0 = 0)
     ∃ d : Fin N → Fin 7 × Fin 7, ∀ m ≤ N, pos d m = P m := by
   refine ⟨fun k => (⟨((P (k + 1)).1 - (P k).1 + 3).toNat, ?_⟩,
     ⟨((P (k + 1)).2 - (P k).2 + 3).toNat, ?_⟩), fun m hm => ?_⟩
-  · obtain ⟨h1, h2⟩ := hstep k k.2; rw [abs_le] at h1 h2; omega
-  · obtain ⟨h1, h2⟩ := hstep k k.2; rw [abs_le] at h1 h2; omega
+  · obtain ⟨h1, h2⟩ := hstep k k.isLt; rw [abs_le] at h1 h2; omega
+  · obtain ⟨h1, h2⟩ := hstep k k.isLt; rw [abs_le] at h1 h2; omega
   · induction m with
     | zero => exact h0.symm
     | succ m ih =>
@@ -153,16 +153,16 @@ theorem card_monotone_le (T N : ℕ) [Fintype {m : Fin T → Fin (N + 1) // Mono
     Fintype.card {m : Fin T → Fin (N + 1) // Monotone m} ≤ (N + T).choose T := by
   classical
   let f : {m : Fin T → Fin (N + 1) // Monotone m} → Sym (Fin (N + 1)) T :=
-    fun m => ⟨(List.ofFn m.1 : Multiset (Fin (N + 1))), by simp⟩
+    fun m => ⟨(List.ofFn m.val : Multiset (Fin (N + 1))), by simp⟩
   have hf : Function.Injective f := by
     intro m₁ m₂ h
-    have h' : ((List.ofFn m₁.1 : Multiset (Fin (N + 1)))) = (List.ofFn m₂.1 : Multiset _) :=
+    have h' : ((List.ofFn m₁.val : Multiset (Fin (N + 1)))) = (List.ofFn m₂.val : Multiset _) :=
       congrArg Subtype.val h
     rw [Multiset.coe_eq_coe] at h'
-    have s1 : (List.ofFn m₁.1).Pairwise (· ≤ ·) :=
-      List.pairwise_ofFn.2 fun i j hij => m₁.2 hij.le
-    have s2 : (List.ofFn m₂.1).Pairwise (· ≤ ·) :=
-      List.pairwise_ofFn.2 fun i j hij => m₂.2 hij.le
+    have s1 : (List.ofFn m₁.val).Pairwise (· ≤ ·) :=
+      List.pairwise_ofFn.2 fun i j hij => m₁.property hij.le
+    have s2 : (List.ofFn m₂.val).Pairwise (· ≤ ·) :=
+      List.pairwise_ofFn.2 fun i j hij => m₂.property hij.le
     exact Subtype.ext (List.ofFn_injective (h'.eq_of_pairwise' s1 s2))
   calc Fintype.card {m : Fin T → Fin (N + 1) // Monotone m}
       ≤ Fintype.card (Sym (Fin (N + 1)) T) := Fintype.card_le_of_injective f hf
@@ -183,7 +183,7 @@ def chunkEvent (N : ℕ) : Set Config :=
 theorem chunkEvent_subset (H : ChunkHyp m₀ aL aR b L s η K) (N : ℕ) :
     chunkEvent m₀ aL aR b L s η N ⊆
       ⋃ d : Fin N → Fin 7 × Fin 7, ⋃ m : {m : Fin (N / 16) → Fin (N + 1) // Monotone m},
-        disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.1 j))) := by
+        disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.val j))) := by
   rintro ω ⟨z, n, hz, hsimp, hz0, hN, hD⟩
   have hs1 : 1 ≤ s := by have := H.hs; omega
   have hηs : 0 < η * s := by have := H.hη; have := H.hs; positivity
@@ -222,12 +222,13 @@ theorem chunkEvent_subset (H : ChunkHyp m₀ aL aR b L s η K) (N : ℕ) :
   have hpt : Lt.Pairwise LabelLE := hpw.sublist (List.take_sublist _ _)
   have hwt : ∀ q ∈ Lt, IsLabelledWitness m₀ aL aR b L s η K ω z n q :=
     fun q hq => hw q (List.mem_of_mem_take hq)
-  set q : Fin T → ℕ × (ℕ × ℕ) := fun j => Lt.get ⟨j, by rw [hLt]; exact j.2⟩ with hqdef
+  set q : Fin T → ℕ × (ℕ × ℕ) := fun j => Lt.get ⟨j, by rw [hLt]; exact j.isLt⟩ with hqdef
   have hqw : ∀ j, IsLabelledWitness m₀ aL aR b L s η K ω z n (q j) :=
     fun j => hwt _ (List.get_mem _ _)
   have hlab : ∀ j, (q j).1 ≤ N := fun j => hN ▸ (hqw j).1
   have hqle : ∀ i j : Fin T, i < j → LabelLE (q i) (q j) := fun i j hij =>
-    hpt.rel_get_of_lt (a := ⟨i, by rw [hLt]; exact i.2⟩) (b := ⟨j, by rw [hLt]; exact j.2⟩) hij
+    hpt.rel_get_of_lt (a := ⟨i, by rw [hLt]; exact i.isLt⟩) (b := ⟨j,
+        by rw [hLt]; exact j.isLt⟩) hij
   set m : Fin T → Fin (N + 1) := fun j => ⟨(q j).1, by have := hlab j; omega⟩ with hmdef
   have hmono : Monotone m := by
     intro i j hij
@@ -266,17 +267,17 @@ theorem measure_chunkEvent_le (H : ChunkHyp m₀ aL aR b L s η K) {P : Measure 
     exact_mod_cast h1.trans (h2.trans h3)
   calc P (chunkEvent m₀ aL aR b L s η N)
       ≤ P (⋃ d : Fin N → Fin 7 × Fin 7, ⋃ m : {m : Fin (N / 16) → Fin (N + 1) // Monotone m},
-          disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.1 j)))) :=
+          disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.val j)))) :=
         measure_mono (chunkEvent_subset H N)
     _ ≤ ∑ d : Fin N → Fin 7 × Fin 7, ∑ m : {m : Fin (N / 16) → Fin (N + 1) // Monotone m},
-          P (disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.1 j)))) :=
+          P (disjPathEvent (fun j => famBlock m₀ aL aR b L s η K (pos d (m.val j)))) :=
         (measure_iUnion_fintype_le _ _).trans
           (Finset.sum_le_sum fun d _ => measure_iUnion_fintype_le _ _)
     _ ≤ ∑ d : Fin N → Fin 7 × Fin 7, ∑ m : {m : Fin (N / 16) → Fin (N + 1) // Monotone m},
           q ^ (N / 16) := by
         refine Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun m _ => ?_
         refine (measure_disjPathEvent_le hP hF _ fun j => finite_famBlock H.hb _).trans ?_
-        calc ∏ j, P (pathEvent (famBlock m₀ aL aR b L s η K (pos d (m.1 j))))
+        calc ∏ j, P (pathEvent (famBlock m₀ aL aR b L s η K (pos d (m.val j))))
             ≤ ∏ _j : Fin (N / 16), q := Finset.prod_le_prod fun j _ => hq _
           _ = q ^ (N / 16) := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     _ = 49 ^ N * Fintype.card {m : Fin (N / 16) → Fin (N + 1) // Monotone m} * q ^ (N / 16) := by

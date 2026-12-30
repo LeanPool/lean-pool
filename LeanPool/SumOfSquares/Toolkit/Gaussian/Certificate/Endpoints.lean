@@ -123,13 +123,13 @@ theorem contr_truncExp_dotXY {A : Finset (ι →₀ ℕ)} {D M : ℕ} (hA : ∀ 
     rfl
   rw [key, contr_apply, prod_univ_sum]
   simp only [truncExp_zero, one_mul, prod_X_pow_eq_monomial, bilin, coeff_sum, coeff_C_mul,
-    coeff_expXY_rename_mul, coeff_monomial, Equiv.symm_apply_eq, mul_ite, mul_one, mul_zero]
+    coeff_expXY_rename_mul, coeff_monomial, Equiv.eq_symm_apply, mul_ite, mul_one, mul_zero]
   refine sum_congr rfl fun k hk ↦ ?_
   rw [sum_eq_single k]
-  · simp only [sum_ite_eq', hmem k hk, ite_true]
+  · simp only [sum_ite_eq, hmem k hk, ite_true]
     exact weight_sq_mul k
   · intro l _ hl
-    simp [sum_ite_eq', (hinj l k).not.2 hl]
+    simp [sum_ite_eq, (hinj k l).not.2 hl.symm]
   · intro hk'
     exact absurd hk hk'
 

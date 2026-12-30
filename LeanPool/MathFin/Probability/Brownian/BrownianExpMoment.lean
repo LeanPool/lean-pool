@@ -84,7 +84,7 @@ lemma memLp_exp_mul_eval (s : ℝ≥0) (c : ℝ) :
       (hB.hasLaw_eval s).aemeasurable).aestronglyMeasurable
   rw [memLp_two_iff_integrable_sq hmeas]
   have hsq : (fun ω ↦ Real.exp (c * B s ω) ^ 2) = (fun ω ↦ Real.exp (2 * c * B s ω)) := by
-    funext ω; rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    funext ω; rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [hsq]
   exact integrable_exp_mul_eval hB s (2 * c)
 

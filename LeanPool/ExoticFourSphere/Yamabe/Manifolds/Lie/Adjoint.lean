@@ -58,9 +58,9 @@ variable (G)
 /-- Adjoint action by linear isomorphisms. -/
 def Ad : G →G (Lie G ≃L[ℝ] Lie G) where
   toFun g :=
-    .equivOfInverse (SmoothGroupHom.conj g).dLie (SmoothGroupHom.conj g⁻¹).dLie
-      (dLie_conj_cancel (inv_mul_cancel _))
-      (dLie_conj_cancel (mul_inv_cancel _))
+    .ofContinuousLinearMap (SmoothGroupHom.conj g).dLie (SmoothGroupHom.conj g⁻¹).dLie
+      (ContinuousLinearMap.ext (dLie_conj_cancel (mul_inv_cancel _)))
+      (ContinuousLinearMap.ext (dLie_conj_cancel (inv_mul_cancel _)))
   map_one' := by
     ext x
     change (SmoothGroupHom.conj 1).dLie x = x

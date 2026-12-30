@@ -35,16 +35,17 @@ theorem gammaMap_polyVec_apply_emb {M : Model 𝒯 parabolicSemigroup} {P : Poly
     (x y : ParabolicSpace) (k : PolyIndex N')
     (hNγ : ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) < γ + 2 → multiDeg l < N') :
     M.gammaMap y x (∑ k' : PolyIndex N', if polyDeg N' k' < γ + 2 then
-      (a k'.1 / multiFactorial k'.1) • (Pi.single (P.emb k') 1 : ι → ℝ) else 0) (P.emb k) *
-        multiFactorial k.1 =
-      ∑ l ∈ taylorIdx (γ + 2 - multiDeg k.1), coeffT (parabolicCoords (y - x)) l *
-        a (k.1 + l) := by
+      (a k'.val / multiFactorial k'.val) • (Pi.single (P.emb k') 1 : ι → ℝ) else 0) (P.emb k) *
+        multiFactorial k.val =
+      ∑ l ∈ taylorIdx (γ + 2 - multiDeg k.val), coeffT (parabolicCoords (y - x)) l *
+        a (k.val + l) := by
   classical
   set c := parabolicCoords (y - x) with hc
   have hcomp : ∀ l' : PolyIndex N', M.gammaMap y x (if polyDeg N' l' < γ + 2 then
-      (a l'.1 / multiFactorial l'.1) • (Pi.single (P.emb l') 1 : ι → ℝ) else 0)
-      (P.emb k) = if polyDeg N' l' < γ + 2 then (a l'.1 / multiFactorial l'.1) *
-        (if k.1 ≤ l'.1 then ∏ i, (c i ^ (l'.1 i - k.1 i) * ((l'.1 i).choose (k.1 i) : ℕ))
+      (a l'.val / multiFactorial l'.val) • (Pi.single (P.emb l') 1 : ι → ℝ) else 0)
+      (P.emb k) = if polyDeg N' l' < γ + 2 then (a l'.val / multiFactorial l'.val) *
+        (if k.val ≤ l'.val then
+          ∏ i, (c i ^ (l'.val i - k.val i) * ((l'.val i).choose (k.val i) : ℕ))
           else 0) else 0 := by
     intro l'
     by_cases hp : polyDeg N' l' < γ + 2
@@ -58,41 +59,42 @@ theorem gammaMap_polyVec_apply_emb {M : Model 𝒯 parabolicSemigroup} {P : Poly
     · simp [hp]
   rw [map_sum, Finset.sum_apply]
   simp only [hcomp]
-  set g : PolyIndex N' → ℝ := fun l' => (a l'.1 / multiFactorial l'.1) *
-    ∏ i, (c i ^ (l'.1 i - k.1 i) * ((l'.1 i).choose (k.1 i) : ℕ)) with hg
+  set g : PolyIndex N' → ℝ := fun l' => (a l'.val / multiFactorial l'.val) *
+    ∏ i, (c i ^ (l'.val i - k.val i) * ((l'.val i).choose (k.val i) : ℕ)) with hg
   have hsum : ∑ l' : PolyIndex N', (if polyDeg N' l' < γ + 2 then
-      (a l'.1 / multiFactorial l'.1) *
-        (if k.1 ≤ l'.1 then ∏ i, (c i ^ (l'.1 i - k.1 i) * ((l'.1 i).choose (k.1 i) : ℕ))
+      (a l'.val / multiFactorial l'.val) *
+        (if k.val ≤ l'.val then
+          ∏ i, (c i ^ (l'.val i - k.val i) * ((l'.val i).choose (k.val i) : ℕ))
           else 0) else 0) =
-      ∑ l' ∈ Finset.univ.filter (fun l' : PolyIndex N' => polyDeg N' l' < γ + 2 ∧ k.1 ≤ l'.1),
+      ∑ l' ∈ Finset.univ.filter (fun l' : PolyIndex N' => polyDeg N' l' < γ + 2 ∧ k.val ≤ l'.val),
         g l' := by
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun l' _ => ?_
-    by_cases hp : polyDeg N' l' < γ + 2 <;> by_cases hk : k.1 ≤ l'.1 <;> simp [hp, hk, hg]
+    by_cases hp : polyDeg N' l' < γ + 2 <;> by_cases hk : k.val ≤ l'.val <;> simp [hp, hk, hg]
   rw [hsum, Finset.sum_mul]
-  refine Finset.sum_bij' (fun l' _ => l'.1 - k.1)
-    (fun l hl => (⟨k.1 + l, ?_⟩ : PolyIndex N')) ?_ ?_ ?_ ?_ ?_
+  refine Finset.sum_bij' (fun l' _ => l'.val - k.val)
+    (fun l hl => (⟨k.val + l, ?_⟩ : PolyIndex N')) ?_ ?_ ?_ ?_ ?_
   · have hl' := (mem_taylorIdx_iff _).1 hl
-    have hadd : multiDeg (k.1 + l) = multiDeg k.1 + multiDeg l := map_add _ _ _
-    have : (multiDeg (k.1 + l) : ℝ) < γ + 2 := by
+    have hadd : multiDeg (k.val + l) = multiDeg k.val + multiDeg l := map_add _ _ _
+    have : (multiDeg (k.val + l) : ℝ) < γ + 2 := by
       rw [hadd]; push_cast; linarith
     exact hNγ _ this
   · intro l' hl'
     obtain ⟨hp, hkl⟩ := Finset.mem_filter.1 hl' |>.2
     rw [mem_taylorIdx_iff]
     have hw := weight_add_tsub hkl
-    have : (multiDeg (l'.1 - k.1) : ℝ) = multiDeg l'.1 - multiDeg k.1 := by
-      have : multiDeg l'.1 = multiDeg k.1 + multiDeg (l'.1 - k.1) := hw
+    have : (multiDeg (l'.val - k.val) : ℝ) = multiDeg l'.val - multiDeg k.val := by
+      have : multiDeg l'.val = multiDeg k.val + multiDeg (l'.val - k.val) := hw
       rw [this]; push_cast; ring
     rw [this]
-    have hp' : (multiDeg l'.1 : ℝ) < γ + 2 := hp
+    have hp' : (multiDeg l'.val : ℝ) < γ + 2 := hp
     linarith
   · intro l hl
     have hl' := (mem_taylorIdx_iff _).1 hl
     refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, ?_⟩
-    · have hadd : multiDeg (k.1 + l) = multiDeg k.1 + multiDeg l := map_add _ _ _
-      change ((Finsupp.weight parabolicWeight (k.1 + l) : ℕ) : ℝ) < γ + 2
-      change (multiDeg (k.1 + l) : ℝ) < γ + 2
+    · have hadd : multiDeg (k.val + l) = multiDeg k.val + multiDeg l := map_add _ _ _
+      change ((Finsupp.weight parabolicWeight (k.val + l) : ℕ) : ℝ) < γ + 2
+      change (multiDeg (k.val + l) : ℝ) < γ + 2
       rw [hadd]; push_cast; linarith
     · exact le_self_add
   · intro l' hl'
@@ -102,8 +104,8 @@ theorem gammaMap_polyVec_apply_emb {M : Model 𝒯 parabolicSemigroup} {P : Poly
     simp
   · intro l' hl'
     obtain ⟨hp, hkl⟩ := Finset.mem_filter.1 hl' |>.2
-    have hl'1 : l'.1 = k.1 + (l'.1 - k.1) := (add_tsub_cancel_of_le hkl).symm
-    have hc := coeff_translate_eq c k.1 (l'.1 - k.1)
+    have hl'1 : l'.val = k.val + (l'.val - k.val) := (add_tsub_cancel_of_le hkl).symm
+    have hc := coeff_translate_eq c k.val (l'.val - k.val)
     rw [← hl'1] at hc
     simp only [hg]
     rw [← hc]

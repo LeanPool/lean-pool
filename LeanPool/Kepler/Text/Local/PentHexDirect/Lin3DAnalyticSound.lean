@@ -695,6 +695,10 @@ private theorem ph_lin3D_activity_bounds {cur : CBox6} (hb : SBoxOk (mkSBox56 cu
   exact ⟨hw0p, hw1p, hw2p,
     hle_w3_0, hle_w3_1, hle_w3_2, hle_w4_0, hle_w4_2, hle_w5_0, hle_w5_1⟩
 
+private theorem ph_option_rec_id_eq_getD {α : Type*} (fallback : α) (value : Option α) :
+    Option.rec fallback (fun v => id v) value = value.getD fallback := by
+  cases value <;> rfl
+
 private theorem ph_lin3D_active_hessian {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
     (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
     {d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI}
@@ -872,15 +876,9 @@ private theorem ph_lin3D_active_hessian {cur : CBox6} (hb : SBoxOk (mkSBox56 cur
         (fun h => hcol2 3 ha2 (by rw [hb6.a_eq 3]; exact h)))
       (hw2p ha2) hle_w4_2 hs4
       (fun h => hcol2 4 ha2 (by rw [hb6.a_eq 4]; exact h))
-  have hopt3 : Option.rec sRow3Zero (fun v => id v) ge.r3 = ge.r3.getD sRow3Zero := by cases
-    ge.r3 <;> rfl
-  have hopt4 : Option.rec sRow4Zero (fun v => id v) ge.r4 = ge.r4.getD sRow4Zero := by cases
-    ge.r4 <;> rfl
-  have hopt5 : Option.rec sRow5Zero (fun v => id v) ge.r5 = ge.r5.getD sRow5Zero := by cases
-    ge.r5 <;> rfl
   fin_cases i <;> fin_cases j <;>
     (simp only [SBoxA.get] at hi hj; dsimp only [SJet56.getE, SHess6.get];
-     simp only [hi, hj, Option.getD_some, hopt3, hopt4, hopt5, Fin.zero_eta, Fin.mk_one,
+     simp only [hi, hj, Option.getD_some, ph_option_rec_id_eq_getD, Fin.zero_eta, Fin.mk_one,
        Fin.reduceFinMk])
   all_goals try first
     | rw [hzero_g 3 (by omega)]; exact siMem_zero

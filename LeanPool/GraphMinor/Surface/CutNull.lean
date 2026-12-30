@@ -281,7 +281,7 @@ variable {Y : Type u} [TopologicalSpace Y]
 
 /-- `F` is an `O`-arc that is null-homotopic in the whole space. -/
 def NullIn (F : Set Y) : Prop :=
-  ∃ (φ₀ : Circle ≃ₜ F) (H : C(Circle × unitInterval, Y)) (c₀ : Y), (∀ x, H (x, 0) = (φ₀ x).1)
+  ∃ (φ₀ : Circle ≃ₜ F) (H : C(Circle × unitInterval, Y)) (c₀ : Y), (∀ x, H (x, 0) = (φ₀ x).val)
     ∧ ∀ x, H (x, 1) = c₀
 
 /-- A side that goes around a null-homotopic `O`-arc has value zero. -/
@@ -295,7 +295,7 @@ theorem side_null {A : Type} [AddGroup A] [Finite A] [T2Space Y] {W : ℕ → Li
   obtain ⟨m, cm, hm⟩ := exists_lift φ₀ cρ hρ
   have m0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have m1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  exact volt_zero hW hP hf h0 hV H (c := fun x => (φ₀ x).1) h1 h2 hp cm
+  exact volt_zero hW hP hf h0 hV H (c := fun x => (φ₀ x).val) h1 h2 hp cm
     (φ₀.injective (Subtype.ext ((hm 1 m1).trans (hc.trans (hm 0 m0).symm))))
     fun u hu => (hs u hu).trans (hm u hu).symm
 

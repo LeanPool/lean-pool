@@ -161,12 +161,14 @@ theorem le_maxDeviation {σ : Pt m → ℝ} {S I I' : Set (Pt m)} {p q : Pt m} {
   unfold maxDeviation
   refine le_ciSup_of_le ⟨B, forall_mem_range.2 fun u' => ?_⟩ ⟨u, hu⟩ ?_
   · exact Real.iSup_le (fun v' => Real.iSup_le (fun γ' => Real.iSup_le
-      (fun t' => hB _ u'.2 _ v'.2 _ γ'.2 _ t'.2) hB0) hB0) hB0
+      (fun t' => hB _ u'.property _ v'.property _ γ'.property _ t'.property) hB0) hB0) hB0
   refine le_ciSup_of_le ⟨B, forall_mem_range.2 fun v' => ?_⟩ ⟨v, hv⟩ ?_
-  · exact Real.iSup_le (fun γ' => Real.iSup_le (fun t' => hB _ hu _ v'.2 _ γ'.2 _ t'.2) hB0) hB0
+  · exact Real.iSup_le (fun γ' => Real.iSup_le (fun t' => hB _ hu _ v'.property _ γ'.property _
+        t'.property) hB0) hB0
   refine le_ciSup_of_le ⟨B, forall_mem_range.2 fun γ' => ?_⟩ ⟨γ, hγ⟩ ?_
-  · exact Real.iSup_le (fun t' => hB _ hu _ hv _ γ'.2 _ t'.2) hB0
-  exact le_ciSup_of_le ⟨B, forall_mem_range.2 fun t' => hB _ hu _ hv _ hγ _ t'.2⟩ ⟨t, ht⟩ le_rfl
+  · exact Real.iSup_le (fun t' => hB _ hu _ hv _ γ'.property _ t'.property) hB0
+  exact le_ciSup_of_le ⟨B, forall_mem_range.2 fun t' => hB _ hu _ hv _ hγ _ t'.property⟩ ⟨t,
+      ht⟩ le_rfl
 
 /-- The deviations from a segment of the 1-optimal curves of a slab passage time between two
 bounded sets are bounded. -/

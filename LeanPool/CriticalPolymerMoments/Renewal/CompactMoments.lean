@@ -84,7 +84,7 @@ theorem tendsto_integral_continuous_of_moments
     have heq := integral_sub hpi (integrable_continuousMap_compact (η : Measure _) f)
     have hb := (norm_integral_continuousMap_le (η : Measure _) (p.toContinuousMapOn _ - f)).trans_lt
         hp
-    simpa only [ContinuousMap.sub_apply, Polynomial.toContinuousMapOn_apply,
+    simpa only [sub_apply, Polynomial.toContinuousMapOn_apply,
       Polynomial.toContinuousMap_apply, heq] using! hb
   have ht := Metric.tendsto_nhds.mp (tendsto_integral_polynomial_of_moments μ ν h p)
     (ε / 3) (by positivity)

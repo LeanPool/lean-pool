@@ -74,7 +74,7 @@ theorem localCoarseGrainingLpRHS_le_ofReal
     {Q : TriadicCube d} {n : ℤ} (hn : n ≤ Q.scale)
     {C : ℝ≥0∞} (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     {sigma0 : ℝ} (hsigma0 : 0 < sigma0) (g : Vec d → Vec d) (u : H1Function (openCubeSet Q))
-    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.val < s2.val)
     {Ccg E1 E2 Dg S : ℝ} (hCcg0 : 0 ≤ Ccg) (hE10 : 0 ≤ E1) (hE20 : 0 ≤ E2)
     (hDg0 : 0 ≤ Dg) (hS0 : 0 ≤ S)
     (hC : C ≤ ENNReal.ofReal Ccg)
@@ -85,26 +85,26 @@ theorem localCoarseGrainingLpRHS_le_ofReal
     (hDg : ABK26.cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g ≤ ENNReal.ofReal Dg)
     (hSlot : weightedLocalSymmetricEnergyLp Q n hn a u s1 s p ≤ ENNReal.ofReal S) :
     localCoarseGrainingLpRHS C Q n hn a sigma0 hsigma0 g u s1 s s2 p ≤
-      ENNReal.ofReal (coarseGrainingFinitePRHS Ccg s.1 s2.1 sigma0 E1 E2 Dg S n) := by
-  have hs0 : 0 < s.1 := s.2.1
-  have hdiff : 0 < s2.1 - s.1 := sub_pos.mpr hss2
-  have nInv : (0 : ℝ) ≤ s.1⁻¹ := inv_nonneg.mpr hs0.le
+      ENNReal.ofReal (coarseGrainingFinitePRHS Ccg s.val s2.val sigma0 E1 E2 Dg S n) := by
+  have hs0 : 0 < s.val := s.property.1
+  have hdiff : 0 < s2.val - s.val := sub_pos.mpr hss2
+  have nInv : (0 : ℝ) ≤ s.val⁻¹ := inv_nonneg.mpr hs0.le
   have nSqrt : (0 : ℝ) ≤ Real.sqrt sigma0 := Real.sqrt_nonneg _
-  have nPow : (0 : ℝ) ≤ s.1 ^ (-(9 / 2) : ℝ) := Real.rpow_nonneg hs0.le _
-  have nDinv : (0 : ℝ) ≤ (s2.1 - s.1)⁻¹ := inv_nonneg.mpr hdiff.le
+  have nPow : (0 : ℝ) ≤ s.val ^ (-(9 / 2) : ℝ) := Real.rpow_nonneg hs0.le _
+  have nDinv : (0 : ℝ) ≤ (s2.val - s.val)⁻¹ := inv_nonneg.mpr hdiff.le
   have nE2sq : (0 : ℝ) ≤ 1 + E2 ^ (2 : ℕ) := by
     have h : (0 : ℝ) ≤ E2 ^ (2 : ℕ) := pow_nonneg hE20 2
     linarith only [h]
-  have nThree : (0 : ℝ) ≤ (3 : ℝ) ^ (s2.1 * (n : ℝ)) := three_rpow_nonneg _
+  have nThree : (0 : ℝ) ≤ (3 : ℝ) ^ (s2.val * (n : ℝ)) := three_rpow_nonneg _
   /- the two scalar identities of the first summa -/
-  have hInv : (ENNReal.ofReal s.1)⁻¹ = ENNReal.ofReal s.1⁻¹ :=
+  have hInv : (ENNReal.ofReal s.val)⁻¹ = ENNReal.ofReal s.val⁻¹ :=
     (ENNReal.ofReal_inv_of_pos hs0).symm
   have hSq : (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) = ENNReal.ofReal (Real.sqrt sigma0) := by
     rw [ENNReal.ofReal_rpow_of_pos hsigma0, Real.sqrt_eq_rpow]
   /- the three scalar identities of the second summa -/
-  have hPow : (ENNReal.ofReal s.1) ^ (-(9 / 2) : ℝ) =
-      ENNReal.ofReal (s.1 ^ (-(9 / 2) : ℝ)) := ENNReal.ofReal_rpow_of_pos hs0
-  have hDinv : (ENNReal.ofReal (s2.1 - s.1))⁻¹ = ENNReal.ofReal (s2.1 - s.1)⁻¹ :=
+  have hPow : (ENNReal.ofReal s.val) ^ (-(9 / 2) : ℝ) =
+      ENNReal.ofReal (s.val ^ (-(9 / 2) : ℝ)) := ENNReal.ofReal_rpow_of_pos hs0
+  have hDinv : (ENNReal.ofReal (s2.val - s.val))⁻¹ = ENNReal.ofReal (s2.val - s.val)⁻¹ :=
     (ENNReal.ofReal_inv_of_pos hdiff).symm
   have hE2sq : (1 : ℝ≥0∞) +
       (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0
@@ -120,29 +120,29 @@ theorem localCoarseGrainingLpRHS_le_ofReal
           rw [ENNReal.ofReal_add (by norm_num) (pow_nonneg hE20 2), ENNReal.ofReal_one,
             ENNReal.ofReal_pow hE20]
   /- the two summands, separate -/
-  have hT1 : C * (ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+  have hT1 : C * (ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
         Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0
           hsigma0 s1 *
         weightedLocalSymmetricEnergyLp Q n hn a u s1 s p ≤
-      ENNReal.ofReal (Ccg * s.1⁻¹ * Real.sqrt sigma0 * E1 * S) := by
+      ENNReal.ofReal (Ccg * s.val⁻¹ * Real.sqrt sigma0 * E1 * S) := by
     rw [hInv, hSq,
       ENNReal.ofReal_mul (mul_nonneg (mul_nonneg (mul_nonneg hCcg0 nInv) nSqrt) hE10),
       ENNReal.ofReal_mul (mul_nonneg (mul_nonneg hCcg0 nInv) nSqrt),
       ENNReal.ofReal_mul (mul_nonneg hCcg0 nInv), ENNReal.ofReal_mul hCcg0]
     exact mul_le_mul' (mul_le_mul' (mul_le_mul' (mul_le_mul' hC le_rfl) le_rfl) hE1) hSlot
-  have hT2 : C * (ENNReal.ofReal s.1) ^ (-(9 / 2) : ℝ) *
-        (ENNReal.ofReal (s2.1 - s.1))⁻¹ *
+  have hT2 : C * (ENNReal.ofReal s.val) ^ (-(9 / 2) : ℝ) *
+        (ENNReal.ofReal (s2.val - s.val))⁻¹ *
         (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0
           hsigma0 (fractionalOrderHalf s1)) ^ 2) *
-        ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+        ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
         ABK26.cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g ≤
-      ENNReal.ofReal (Ccg * s.1 ^ (-(9 / 2) : ℝ) * (s2.1 - s.1)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
-        ((3 : ℝ) ^ (s2.1 * (n : ℝ)) * Dg)) := by
+      ENNReal.ofReal (Ccg * s.val ^ (-(9 / 2) : ℝ) * (s2.val - s.val)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
+        ((3 : ℝ) ^ (s2.val * (n : ℝ)) * Dg)) := by
     rw [hPow, hDinv,
-      show Ccg * s.1 ^ (-(9 / 2) : ℝ) * (s2.1 - s.1)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
-          ((3 : ℝ) ^ (s2.1 * (n : ℝ)) * Dg) =
-        Ccg * s.1 ^ (-(9 / 2) : ℝ) * (s2.1 - s.1)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
-          (3 : ℝ) ^ (s2.1 * (n : ℝ)) * Dg from by ring,
+      show Ccg * s.val ^ (-(9 / 2) : ℝ) * (s2.val - s.val)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
+          ((3 : ℝ) ^ (s2.val * (n : ℝ)) * Dg) =
+        Ccg * s.val ^ (-(9 / 2) : ℝ) * (s2.val - s.val)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
+          (3 : ℝ) ^ (s2.val * (n : ℝ)) * Dg from by ring,
       ENNReal.ofReal_mul (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hCcg0 nPow) nDinv)
         nE2sq) nThree),
       ENNReal.ofReal_mul (mul_nonneg (mul_nonneg (mul_nonneg hCcg0 nPow) nDinv) nE2sq),
@@ -151,10 +151,10 @@ theorem localCoarseGrainingLpRHS_le_ofReal
     exact mul_le_mul' (mul_le_mul' (mul_le_mul' (mul_le_mul' (mul_le_mul' hC le_rfl) le_rfl)
       hE2sq) le_rfl) hDg
   /- assemb -/
-  have hsum1 : (0 : ℝ) ≤ Ccg * s.1⁻¹ * Real.sqrt sigma0 * E1 * S :=
+  have hsum1 : (0 : ℝ) ≤ Ccg * s.val⁻¹ * Real.sqrt sigma0 * E1 * S :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hCcg0 nInv) nSqrt) hE10) hS0
-  have hsum2 : (0 : ℝ) ≤ Ccg * s.1 ^ (-(9 / 2) : ℝ) * (s2.1 - s.1)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
-      ((3 : ℝ) ^ (s2.1 * (n : ℝ)) * Dg) :=
+  have hsum2 : (0 : ℝ) ≤ Ccg * s.val ^ (-(9 / 2) : ℝ) * (s2.val - s.val)⁻¹ * (1 + E2 ^ (2 : ℕ)) *
+      ((3 : ℝ) ^ (s2.val * (n : ℝ)) * Dg) :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hCcg0 nPow) nDinv) nE2sq)
       (mul_nonneg nThree hDg0)
   rw [coarseGrainingFinitePRHS_def, ENNReal.ofReal_add hsum1 hsum2]
@@ -190,7 +190,7 @@ theorem localCoarseGrainingLpRHS_toReal_le
     {Q : TriadicCube d} {n : ℤ} (hn : n ≤ Q.scale)
     {C : ℝ≥0∞} (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     {sigma0 : ℝ} (hsigma0 : 0 < sigma0) (g : Vec d → Vec d) (u : H1Function (openCubeSet Q))
-    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.val < s2.val)
     {Ccg E1 E2 Dg S : ℝ} (hCcg0 : 0 ≤ Ccg) (hE10 : 0 ≤ E1) (hE20 : 0 ≤ E2)
     (hDg0 : 0 ≤ Dg) (hS0 : 0 ≤ S)
     (hC : C ≤ ENNReal.ofReal Ccg)
@@ -201,11 +201,11 @@ theorem localCoarseGrainingLpRHS_toReal_le
     (hDg : ABK26.cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g ≤ ENNReal.ofReal Dg)
     (hSlot : weightedLocalSymmetricEnergyLp Q n hn a u s1 s p ≤ ENNReal.ofReal S) :
     (localCoarseGrainingLpRHS C Q n hn a sigma0 hsigma0 g u s1 s s2 p).toReal ≤
-      coarseGrainingFinitePRHS Ccg s.1 s2.1 sigma0 E1 E2 Dg S n := by
+      coarseGrainingFinitePRHS Ccg s.val s2.val sigma0 E1 E2 Dg S n := by
   have hbase := localCoarseGrainingLpRHS_le_ofReal hn a hsigma0 g u s1 s s2 p hss2
     hCcg0 hE10 hE20 hDg0 hS0 hC hE1 hE2 hDg hSlot
-  have hnn : 0 ≤ coarseGrainingFinitePRHS Ccg s.1 s2.1 sigma0 E1 E2 Dg S n :=
-    coarseGrainingFinitePRHS_nonneg hCcg0 s.2.1 hss2 hE10 hE20 hDg0 hS0
+  have hnn : 0 ≤ coarseGrainingFinitePRHS Ccg s.val s2.val sigma0 E1 E2 Dg S n :=
+    coarseGrainingFinitePRHS_nonneg hCcg0 s.property.1 hss2 hE10 hE20 hDg0 hS0
   have hstep := ENNReal.toReal_mono ENNReal.ofReal_ne_top hbase
   rwa [ENNReal.toReal_ofReal hnn] at hstep
 
@@ -214,7 +214,7 @@ theorem localCoarseGrainingLpRHS_ne_top
     {Q : TriadicCube d} {n : ℤ} (hn : n ≤ Q.scale)
     {C : ℝ≥0∞} (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     {sigma0 : ℝ} (hsigma0 : 0 < sigma0) (g : Vec d → Vec d) (u : H1Function (openCubeSet Q))
-    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (p : FiniteLpExponent) (hss2 : s.val < s2.val)
     {Ccg E1 E2 Dg S : ℝ} (hCcg0 : 0 ≤ Ccg) (hE10 : 0 ≤ E1) (hE20 : 0 ≤ E2)
     (hDg0 : 0 ≤ Dg) (hS0 : 0 ≤ S)
     (hC : C ≤ ENNReal.ofReal Ccg)

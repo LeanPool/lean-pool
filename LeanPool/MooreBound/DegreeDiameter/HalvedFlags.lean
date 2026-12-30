@@ -55,13 +55,13 @@ instance {parity : ℕ} [Finite V] :
   let : Finite (Submodule K V) :=
     Finite.of_injective (fun S : Submodule K V ↦ (S : Set V)) SetLike.coe_injective
   exact Finite.of_injective
-    (fun P : PartialFlag (K := K) (V := V) (n := n) parity ↦ P.1)
+    (fun P : PartialFlag (K := K) (V := V) (n := n) parity ↦ P.val)
     Subtype.val_injective
 
 @[ext]
 theorem ext {parity : ℕ}
     {P Q : PartialFlag (K := K) (V := V) (n := n) parity}
-    (h : ∀ i, P.1 i = Q.1 i) : P = Q := by
+    (h : ∀ i, P.val i = Q.val i) : P = Q := by
   apply Subtype.ext
   exact funext h
 
@@ -72,7 +72,7 @@ def ofComplete (parity : ℕ) (F : CompleteFlag K V n) :
 
 @[simp]
 theorem ofComplete_val (parity : ℕ) (F : CompleteFlag K V n) :
-    (ofComplete parity F).1 = flagPart parity F := rfl
+    (ofComplete parity F).val = flagPart parity F := rfl
 
 end PartialFlag
 

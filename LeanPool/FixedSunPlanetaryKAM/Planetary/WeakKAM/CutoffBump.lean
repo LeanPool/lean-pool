@@ -8,6 +8,7 @@ Authors: Scott Armstrong, Zohar Komargodski
 module
 
 public import LeanPool.FixedSunPlanetaryKAM.Planetary.WeakKAM.Data
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! # Part 11a, smooth cutoff: the one-variable bump
 

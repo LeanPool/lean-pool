@@ -126,7 +126,7 @@ theorem measurable_entry_fwd : Measurable fun E : CycEntry I d => E.data.fwd :=
 
 omit [MeasurableSingletonClass I] [Countable I] in
 theorem measurable_entry_path : Measurable fun E : CycEntry I d => E.path :=
-  measurable_subtype_coe.comp measurable_snd
+  measurable_subtypeVal.comp measurable_snd
 
 omit [MeasurableSingletonClass I] [Countable I] in
 theorem measurable_entry_jt (a : ℕ) : Measurable fun E : CycEntry I d => E.path.jt a :=

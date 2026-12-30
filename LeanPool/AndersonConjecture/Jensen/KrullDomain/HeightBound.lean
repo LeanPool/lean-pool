@@ -165,7 +165,7 @@ theorem height_bound_wf_descent
       (s : T) ∉ IsLocalRing.maximalIdeal T → IsUnit s)
     (hR_prime_in_S : ∀ (p : R.carrier), Prime p →
       (↑p : T) ∈ IsLocalRing.maximalIdeal T →
-      Prime (⟨(↑p : T), hR_le p.2⟩ : S_sub))
+      Prime (⟨(↑p : T), hR_le p.property⟩ : S_sub))
     (hS_mem_rep : ∀ s : S_sub,
       ∃ (a b : T), a ∈ intersectionSet R x₁ x₂ y₁ y₂ ∧
         b ∈ intersectionSet R x₁ x₂ y₁ y₂ ∧
@@ -227,7 +227,7 @@ theorem height_bound_wf_descent
     (hspan_eq ▸ Ideal.mem_span_singleton_self p₀ : p₀ ∈ Ideal.comap R.carrier.subtype P)
   have hp₀_not_unit_T : ¬IsUnit (↑p₀ : T) :=
     fun hu => hP_prime.ne_top (P.eq_top_of_isUnit_mem hp₀_P hu)
-  set p₀_S : S_sub := ⟨(↑p₀ : T), hR_le p₀.2⟩
+  set p₀_S : S_sub := ⟨(↑p₀ : T), hR_le p₀.property⟩
   have hp₀_M : (↑p₀ : T) ∈ IsLocalRing.maximalIdeal T := hP_le_M hp₀_P
   have hp₀_prime_S : Prime p₀_S := hR_prime_in_S p₀ hp₀_prime hp₀_M
   have hP_ne_top : P ≠ ⊤ := hP_prime.ne_top
@@ -247,11 +247,11 @@ theorem height_bound_wf_descent
       rw [hgm, hgg', map_mul, Polynomial.aeval_C]
       rfl
     have hu_S : u_val ∈ S_sub := hRbar_le_S _ hu_Rbar
-    have hym_S : (↑y_elem : T) ^ m ∈ S_sub := S_sub.pow_mem (hR_le y_elem.2) m
+    have hym_S : (↑y_elem : T) ^ m ∈ S_sub := S_sub.pow_mem (hR_le y_elem.property) m
     have hg'_S : (aeval x_eval g' : T) ∈ S_sub := heval_S g'
     have hdvd_prod : p₀_S ∣ (⟨u_val, hu_S⟩ : S_sub) * ⟨(↑y_elem : T) ^ m, hym_S⟩ :=
       ⟨⟨aeval x_eval g', hg'_S⟩, Subtype.ext hprod_eq⟩
-    have hp₀_ndvd_y : ¬(p₀_S ∣ (⟨(↑y_elem : T), hR_le y_elem.2⟩ : S_sub)) := by
+    have hp₀_ndvd_y : ¬(p₀_S ∣ (⟨(↑y_elem : T), hR_le y_elem.property⟩ : S_sub)) := by
       intro ⟨c, hc⟩
       have : (↑y_elem : T) ∈ P := by
         have hval : (↑y_elem : T) = (↑p₀ : T) * (c : T) := congrArg Subtype.val hc
@@ -261,8 +261,8 @@ theorem height_bound_wf_descent
     have hp₀_ndvd_ym : ¬(p₀_S ∣ (⟨(↑y_elem : T) ^ m, hym_S⟩ : S_sub)) := by
       intro hdvd
       apply hp₀_ndvd_y
-      have : p₀_S ∣ ⟨(↑y_elem : T), hR_le y_elem.2⟩ ^ m := by
-        have hpow : (⟨(↑y_elem : T), hR_le y_elem.2⟩ : S_sub) ^ m
+      have : p₀_S ∣ ⟨(↑y_elem : T), hR_le y_elem.property⟩ ^ m := by
+        have hpow : (⟨(↑y_elem : T), hR_le y_elem.property⟩ : S_sub) ^ m
             = ⟨(↑y_elem : T) ^ m, hym_S⟩ := Subtype.ext (by push_cast; ring)
         rw [hpow]; exact hdvd
       exact hp₀_prime_S.dvd_of_dvd_pow this
@@ -421,7 +421,7 @@ theorem build_height_bound
     (hinv : ∀ (s : S_sub), (s : T) ∉ IsLocalRing.maximalIdeal T → IsUnit s)
     (hR_prime_in_S : ∀ (p : R.carrier), Prime p →
       (↑p : T) ∈ IsLocalRing.maximalIdeal T →
-      Prime (⟨(↑p : T), hR_le p.2⟩ : S_sub))
+      Prime (⟨(↑p : T), hR_le p.property⟩ : S_sub))
     (hS_sub_eq : (S_sub : Set T) =
       {t : T | ∃ (a : T) (b : T),
         a ∈ intersectionSet R x₁ x₂ y₁ y₂ ∧
@@ -445,8 +445,8 @@ theorem build_height_bound
       ∃ (a b : T), a ∈ Rbar ∧ b ∈ Rbar ∧
         b ∉ IsLocalRing.maximalIdeal T ∧ (s : T) * b = a := by
     intro s
-    have := s.2
-    change s.1 ∈ (S_sub : Set T) at this
+    have := s.property
+    change s.val ∈ (S_sub : Set T) at this
     rw [hS_sub_eq'] at this
     exact this
   -- Main argument: show (P∩S) has height ≤ 1 for each associated prime P of T/(t)
@@ -469,9 +469,9 @@ theorem build_height_bound
     push Not at h
     exact hq_ne ((Submodule.eq_bot_iff q).mpr fun x hx => h x hx)
   have ⟨x, hx_PS, hx_nq⟩ := Set.exists_of_ssubset hq_lt
-  have hs_carrier : (s : T) ∈ S_carrier := hS_sub_eq' ▸ s.2
+  have hs_carrier : (s : T) ∈ S_carrier := hS_sub_eq' ▸ s.property
   obtain ⟨as, bs, has_Rbar, hbs_Rbar, hbs_nM, hsb_eq⟩ := hs_carrier
-  have hx_carrier : (x : T) ∈ S_carrier := hS_sub_eq' ▸ x.2
+  have hx_carrier : (x : T) ∈ S_carrier := hS_sub_eq' ▸ x.property
   obtain ⟨ax, bx, hax_Rbar, hbx_Rbar, hbx_nM, hxb_eq⟩ := hx_carrier
   have hP_le_M : P ≤ IsLocalRing.maximalIdeal T := by
     intro x hx
@@ -534,7 +534,7 @@ theorem build_height_bound
   have hs_P : (s : T) ∈ P := hq_lt.le hs_q
   have has_P : as ∈ P := hsb_eq ▸ P.mul_mem_right _ hs_P
   have hbs_S : bs ∈ S_sub := hRbar_le_S _ hbs_Rbar
-  have hy_S : (↑y_elem : T) ∈ S_sub := hR_le y_elem.2
+  have hy_S : (↑y_elem : T) ∈ S_sub := hR_le y_elem.property
   have hyn_S : (↑y_elem : T) ^ ns ∈ S_sub := S_sub.pow_mem hy_S ns
   have hbsyn_S : bs * (↑y_elem : T) ^ ns ∈ S_sub := S_sub.mul_mem hbs_S hyn_S
   have hφfs_eq : φ fs = s * ⟨bs * (↑y_elem : T) ^ ns, hbsyn_S⟩ := by
@@ -813,27 +813,29 @@ private theorem card_fractionSubring_le
       (Set.inclusion_injective (Set.inter_subset_left))) hALS_card
   have hf : Function.Injective (fun (s : S_sub) =>
       Prod.mk
-        (⟨(hS_sub_eq ▸ s.2 : s.val ∈ S_carrier).choose,
-          (hS_sub_eq ▸ s.2 : s.val ∈ S_carrier).choose_spec.choose_spec.1⟩ : ↥Rbar)
-        (⟨(hS_sub_eq ▸ s.2 : s.val ∈ S_carrier).choose_spec.choose,
-          (hS_sub_eq ▸ s.2 : s.val ∈ S_carrier).choose_spec.choose_spec.2.1⟩ : ↥Rbar)) := by
+        (⟨(hS_sub_eq ▸ s.property : s.val ∈ S_carrier).choose,
+          (hS_sub_eq ▸ s.property : s.val ∈ S_carrier).choose_spec.choose_spec.1⟩ : ↥Rbar)
+        (⟨(hS_sub_eq ▸ s.property : s.val ∈ S_carrier).choose_spec.choose,
+          (hS_sub_eq ▸ s.property : s.val ∈ S_carrier).choose_spec.choose_spec.2.1⟩ : ↥Rbar)) := by
     intro s₁ s₂ heq
     simp only [Prod.mk.injEq, Subtype.mk.injEq] at heq
     obtain ⟨ha_eq, hb_eq⟩ := heq
-    have h₁ := (hS_sub_eq ▸ s₁.2 : s₁.val ∈ S_carrier).choose_spec.choose_spec
-    have h₂ := (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose_spec
-    have key : s₁.val * (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose =
-               s₂.val * (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose := by
-      calc s₁.val * (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose
-          = s₁.val * (hS_sub_eq ▸ s₁.2 : s₁.val ∈ S_carrier).choose_spec.choose := by rw [← hb_eq]
-        _ = (hS_sub_eq ▸ s₁.2 : s₁.val ∈ S_carrier).choose := h₁.2.2.2
-        _ = (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose := ha_eq
-        _ = s₂.val * (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose := h₂.2.2.2.symm
-    have hb_ne : (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose ≠ (0 : T) := by
+    have h₁ := (hS_sub_eq ▸ s₁.property : s₁.val ∈ S_carrier).choose_spec.choose_spec
+    have h₂ := (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose_spec
+    have key : s₁.val * (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose =
+               s₂.val * (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose := by
+      calc s₁.val * (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose
+          = s₁.val * (hS_sub_eq ▸ s₁.property : s₁.val ∈ S_carrier).choose_spec.choose := by
+            rw [← hb_eq]
+        _ = (hS_sub_eq ▸ s₁.property : s₁.val ∈ S_carrier).choose := h₁.2.2.2
+        _ = (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose := ha_eq
+        _ = s₂.val * (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose :=
+            h₂.2.2.2.symm
+    have hb_ne : (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose ≠ (0 : T) := by
       intro hb0
       exact h₂.2.2.1 (hb0 ▸ Ideal.zero_mem _)
     have hsub : (s₁.val - s₂.val) *
-        (hS_sub_eq ▸ s₂.2 : s₂.val ∈ S_carrier).choose_spec.choose = 0 := by
+        (hS_sub_eq ▸ s₂.property : s₂.val ∈ S_carrier).choose_spec.choose = 0 := by
       rw [sub_mul, key, sub_self]
     exact Subtype.ext (sub_eq_zero.mp
       ((mul_eq_zero.mp hsub).resolve_right hb_ne))

@@ -39,6 +39,60 @@ private theorem lower_source_moment
     ∫⁻ ω, ‖f ω‖ₑ ^ p ∂P ≤ ENNReal.ofReal b ^ p := by
   exact probability_natMoment_le_of_higher hf hp hpq _ h
 
+private theorem ennreal_component_moment_sum {p : ℕ} {A B a : ℝ}
+    (hp : 1 ≤ p) (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : 0 ≤ a) :
+    (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) * (ENNReal.ofReal (A * a ^ p) + ENNReal.ofReal (B * a ^ p)) =
+      ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1) * (A + B) * a ^ p) := by
+  have hpR : 0 ≤ (p : ℝ) - 1 := sub_nonneg.mpr (by exact_mod_cast hp)
+  have htwo : (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) =
+      ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1)) := by
+    simpa using
+      (ENNReal.ofReal_rpow_of_nonneg (x := (2 : ℝ)) (p := (p : ℝ) - 1) (by norm_num) hpR)
+  rw [← ENNReal.ofReal_add (mul_nonneg hA (pow_nonneg ha _)) (mul_nonneg hB (pow_nonneg ha _)),
+    htwo, ← ENNReal.ofReal_mul (by positivity : 0 ≤ (2 : ℝ) ^ ((p : ℝ) - 1))]
+  congr 1
+  ring
+
+private theorem lower_source_moment_on_pair {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {α : Type*} {Z₁ Z₂ : α} {f : α → Ω → ℝ} {p q : ℕ}
+    {A : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)
+    (h₁ : AEMeasurable (f Z₁) P) (h₂ : AEMeasurable (f Z₂) P)
+    (h : ∀ Z ∈ ({Z₁, Z₂} : Set α), ∫⁻ ω, ‖f Z ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal A ^ q)
+    (Z : α) (hZ : Z ∈ ({Z₁, Z₂} : Set α)) :
+    ∫⁻ ω, ‖f Z ω‖ₑ ^ p ∂P ≤ ENNReal.ofReal A ^ p := by
+  have hm : AEMeasurable (f Z) P := by
+    rcases Set.mem_insert_iff.mp hZ with rfl | hZ
+    · exact h₁
+    · obtain rfl := Set.mem_singleton_iff.mp hZ
+      exact h₂
+  exact lower_source_moment hm hp hpq (h Z hZ)
+
+private theorem modelNorm_moments_of_pi_gamma
+    {ι Ω : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
+    {𝒯 : RegularityStructure ι} {P : Measure Ω} {S : Set ParabolicSpace}
+    {Z₁ Z₂ : Ω → Model 𝒯 parabolicSemigroup} {γ A B a b : ℝ} {p : ℕ}
+    (hp : 1 ≤ p) (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hZ₁ : IsContinuousRandomModelWithFieldsOn Z₁ S)
+    (hZ₂ : IsContinuousRandomModelWithFieldsOn Z₂ S)
+    (hPi : ∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
+      ∫⁻ ω, (Z ω).piNormOn γ S ^ p ∂P ≤ ENNReal.ofReal (A * a ^ p))
+    (hGamma : ∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
+      ∫⁻ ω, (Z ω).gammaNormOn γ S ^ p ∂P ≤ ENNReal.ofReal (B * a ^ p))
+    (hPiDiff : ∫⁻ ω, (Z₁ ω).piDiffNormOn (Z₂ ω) γ S ^ p ∂P ≤ ENNReal.ofReal (A * b ^ p))
+    (hGammaDiff : ∫⁻ ω, (Z₁ ω).gammaDiffNormOn (Z₂ ω) γ S ^ p ∂P ≤ ENNReal.ofReal (B * b ^ p)) :
+    (∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
+      AEMeasurable (fun ω => (Z ω).normOn γ S) P ∧
+        ∫⁻ ω, (Z ω).normOn γ S ^ p ∂P ≤
+          ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1) * (A + B) * a ^ p)) ∧
+    AEMeasurable (fun ω => (Z₁ ω).diffNormOn (Z₂ ω) γ S) P ∧
+      ∫⁻ ω, (Z₁ ω).diffNormOn (Z₂ ω) γ S ^ p ∂P ≤
+        ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1) * (A + B) * b ^ p) := by
+  have h := randomModel_normOn_moment_le_of_component_moments
+    𝒯 Z₁ Z₂ S γ p hp hZ₁ hZ₂ hPi hGamma hPiDiff hGammaDiff
+  exact ⟨fun Z hZ => ⟨(h.1 Z hZ).1,
+    (h.1 Z hZ).2.trans_eq (ennreal_component_moment_sum hp hA hB ha)⟩,
+    h.2.1, h.2.2.trans_eq (ennreal_component_moment_sum hp hA hB hb)⟩
+
 theorem kolmogorov_modelNorm_of_halves
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ)
@@ -206,171 +260,38 @@ theorem kolmogorov_modelNorm_of_halves
       AEMeasurable (fun ω => (Z₁ ω).diffNormOn (Z₂ ω) γ S) P ∧
       ∫⁻ ω, (Z₁ ω).diffNormOn (Z₂ ω) γ S ^ p ∂P ≤
         ENNReal.ofReal (K * (C * ε ^ θ) ^ p) := by
-  classical
-  have _ := hκbar
-  have _ := hθ
-  have _ := hS
-  let q := max qPi qGamma
-  refine ⟨q, hpPi.trans (Nat.le_max_left _ _), ?_⟩
-  intro Cbar
-  let K := (2 : ℝ) ^ ((p : ℝ) - 1) * (KPi Cbar + KGamma Cbar)
-  refine ⟨K, ?_, ?_⟩
-  · dsimp [K]
-    exact mul_nonneg (Real.rpow_nonneg (by norm_num) _)
-      (add_nonneg (hKPi Cbar) (hKGamma Cbar))
-  · intro Ω _ P _ Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hPiDet hPiDiffDet hGammaDet
-      hGammaDiffDet hPiAnn hPiDiffAnn hGammaAnn hGammaDiffAnn
-    have hqPi : 1 ≤ qPi := hp.trans hpPi
-    have hqGamma : 1 ≤ qGamma := hp.trans hpGamma
-    have hPiAnn' : ∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
-        ∀ i, i ∉ Dπ → 𝒯.deg i < γ → ∀ t ∈ Ioc (0 : ℝ) 1,
-          ∀ x : ParabolicSpace,
-          ∫⁻ ω, ‖(Z ω).regPi x (Pi.single i 1) t x‖ₑ ^ qPi ∂P ≤
-            ENNReal.ofReal (C * t ^ ((𝒯.deg i + κbar) /
-              parabolicSemigroup.order)) ^ qPi := by
-      intro Z hZ i hi hdi t ht x
-      have hZ' : Z = Z₁ ∨ Z = Z₂ := by
-        simpa only [Set.mem_insert_iff, Set.mem_singleton_iff, eq_comm] using hZ
-      rcases hZ' with hEq | hEq
-      · subst Z
-        exact lower_source_moment (p := qPi) (q := q)
-          (hZ₁.1.1 i x t ht.1).aemeasurable hqPi (Nat.le_max_left _ _)
-          (hPiAnn Z₁ (by simp) i hi hdi t ht x)
-      · subst Z
-        exact lower_source_moment (p := qPi) (q := q)
-          (hZ₂.1.1 i x t ht.1).aemeasurable hqPi (Nat.le_max_left _ _)
-          (hPiAnn Z₂ (by simp) i hi hdi t ht x)
-    have hPiDiffAnn' : ∀ i, i ∉ Dπ → 𝒯.deg i < γ → ∀ t ∈ Ioc (0 : ℝ) 1,
-        ∀ x : ParabolicSpace,
-        ∫⁻ ω, ‖(Z₁ ω).regPi x (Pi.single i 1) t x -
-            (Z₂ ω).regPi x (Pi.single i 1) t x‖ₑ ^ qPi ∂P ≤
-          ENNReal.ofReal (C * ε ^ θ * t ^ ((𝒯.deg i + κbar) /
-            parabolicSemigroup.order)) ^ qPi := by
-      intro i hi hdi t ht x
-      exact lower_source_moment (p := qPi) (q := q)
-        ((hZ₁.1.1 i x t ht.1).sub (hZ₂.1.1 i x t ht.1)).aemeasurable hqPi
-        (Nat.le_max_left _ _) (hPiDiffAnn i hi hdi t ht x)
-    have hGammaAnnPi' :
-        ∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
-          ∀ i j, (i, j) ∉ DΓ → 𝒯.deg i < γ →
-            𝒯.deg j < 𝒯.deg i → ∀ x y : ParabolicSpace,
-            ∫⁻ ω, ‖(Z ω).gammaMap y x (Pi.single i 1) j‖ₑ ^ qPi ∂P ≤
-              ENNReal.ofReal (C * parabolicSemigroup.scaleDist y x ^
-                (𝒯.deg i - 𝒯.deg j + κbar)) ^ qPi := by
-      intro Z hZ i j hij hi hj x y
-      have hZ' : Z = Z₁ ∨ Z = Z₂ := by
-        simpa only [Set.mem_insert_iff, Set.mem_singleton_iff, eq_comm] using hZ
-      rcases hZ' with hEq | hEq
-      · subst Z
-        exact lower_source_moment (p := qPi) (q := q)
-          (hZ₁.1.2.1 i j x y).aemeasurable hqPi (Nat.le_max_left _ _)
-          (hGammaAnn Z₁ (by simp) i j hij hi hj x y)
-      · subst Z
-        exact lower_source_moment (p := qPi) (q := q)
-          (hZ₂.1.2.1 i j x y).aemeasurable hqPi (Nat.le_max_left _ _)
-          (hGammaAnn Z₂ (by simp) i j hij hi hj x y)
-    have hGammaDiffAnnPi' : ∀ i j, (i, j) ∉ DΓ → 𝒯.deg i < γ →
-        𝒯.deg j < 𝒯.deg i → ∀ x y : ParabolicSpace,
-        ∫⁻ ω, ‖(Z₁ ω).gammaMap y x (Pi.single i 1) j -
-            (Z₂ ω).gammaMap y x (Pi.single i 1) j‖ₑ ^ qPi ∂P ≤
-          ENNReal.ofReal (C * ε ^ θ * parabolicSemigroup.scaleDist y x ^
-            (𝒯.deg i - 𝒯.deg j + κbar)) ^ qPi := by
-      intro i j hij hi hj x y
-      exact lower_source_moment (p := qPi) (q := q)
-        ((hZ₁.1.2.1 i j x y).sub (hZ₂.1.2.1 i j x y)).aemeasurable hqPi
-        (Nat.le_max_left _ _) (hGammaDiffAnn i j hij hi hj x y)
-    have hGammaAnn' :
-        ∀ Z ∈ ({Z₁, Z₂} : Set (Ω → Model 𝒯 parabolicSemigroup)),
-          ∀ i j, (i, j) ∉ DΓ → 𝒯.deg i < γ →
-            𝒯.deg j < 𝒯.deg i → ∀ x y : ParabolicSpace,
-            ∫⁻ ω, ‖(Z ω).gammaMap y x (Pi.single i 1) j‖ₑ ^ qGamma ∂P ≤
-              ENNReal.ofReal (C * parabolicSemigroup.scaleDist y x ^
-                (𝒯.deg i - 𝒯.deg j + κbar)) ^ qGamma := by
-      intro Z hZ i j hij hi hj x y
-      have hZ' : Z = Z₁ ∨ Z = Z₂ := by
-        simpa only [Set.mem_insert_iff, Set.mem_singleton_iff, eq_comm] using hZ
-      rcases hZ' with hEq | hEq
-      · subst Z
-        exact lower_source_moment (p := qGamma) (q := q)
-          (hZ₁.1.2.1 i j x y).aemeasurable hqGamma (Nat.le_max_right _ _)
-          (hGammaAnn Z₁ (by simp) i j hij hi hj x y)
-      · subst Z
-        exact lower_source_moment (p := qGamma) (q := q)
-          (hZ₂.1.2.1 i j x y).aemeasurable hqGamma (Nat.le_max_right _ _)
-          (hGammaAnn Z₂ (by simp) i j hij hi hj x y)
-    have hGammaDiffAnn' : ∀ i j, (i, j) ∉ DΓ → 𝒯.deg i < γ →
-        𝒯.deg j < 𝒯.deg i → ∀ x y : ParabolicSpace,
-        ∫⁻ ω, ‖(Z₁ ω).gammaMap y x (Pi.single i 1) j -
-            (Z₂ ω).gammaMap y x (Pi.single i 1) j‖ₑ ^ qGamma ∂P ≤
-          ENNReal.ofReal (C * ε ^ θ * parabolicSemigroup.scaleDist y x ^
-            (𝒯.deg i - 𝒯.deg j + κbar)) ^ qGamma := by
-      intro i j hij hi hj x y
-      exact lower_source_moment (p := qGamma) (q := q)
-        ((hZ₁.1.2.1 i j x y).sub (hZ₂.1.2.1 i j x y)).aemeasurable hqGamma
-        (Nat.le_max_right _ _) (hGammaDiffAnn i j hij hi hj x y)
-    have hPi := hPiHalf Cbar P Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hPiDet
-      hPiDiffDet hGammaDet hGammaDiffDet hPiAnn' hPiDiffAnn'
-      hGammaAnnPi'
-      (fun i j hij hi hj x y => by
-        simpa only [Pi.sub_apply] using
-          hGammaDiffAnnPi' i j hij hi hj x y)
-    have hGamma := hGammaHalf Cbar P Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hGammaDet
-      hGammaDiffDet hGammaAnn' (fun i j hij hi hj x y => by
-        simpa only [Pi.sub_apply] using hGammaDiffAnn' i j hij hi hj x y)
-    have hcomp := randomModel_normOn_moment_le_of_component_moments
-      𝒯 Z₁ Z₂ S γ p hp hZ₁ hZ₂
-      (fun Z hZ => (hPi.1 Z hZ).2)
-      (fun Z hZ => (hGamma.1 Z hZ).2) hPi.2.2 hGamma.2.2
-    refine ⟨?_, hcomp.2.1, ?_⟩
-    · intro Z hZ
-      refine ⟨(hcomp.1 Z hZ).1, ?_⟩
-      calc
-        ∫⁻ ω, (Z ω).normOn γ S ^ p ∂P ≤
-            (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-              (ENNReal.ofReal (KPi Cbar * C ^ p) +
-                ENNReal.ofReal (KGamma Cbar * C ^ p)) :=
-          (hcomp.1 Z hZ).2
-        _ = ENNReal.ofReal (K * C ^ p) := by
-          have hpR : 0 ≤ (p : ℝ) - 1 := by
-            exact sub_nonneg.mpr (by exact_mod_cast hp)
-          have htwo : (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) =
-              ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1)) := by
-            simpa using
-              (ENNReal.ofReal_rpow_of_nonneg (x := (2 : ℝ))
-                (p := (p : ℝ) - 1) (by norm_num) hpR)
-          have hKP : 0 ≤ KPi Cbar * C ^ p :=
-            mul_nonneg (hKPi Cbar) (pow_nonneg hC p)
-          have hKG : 0 ≤ KGamma Cbar * C ^ p :=
-            mul_nonneg (hKGamma Cbar) (pow_nonneg hC p)
-          dsimp [K]
-          rw [← ENNReal.ofReal_add hKP hKG, htwo]
-          rw [← ENNReal.ofReal_mul (by positivity :
-            0 ≤ (2 : ℝ) ^ ((p : ℝ) - 1))]
-          congr 1
-          ring
-    · calc
-        ∫⁻ ω, (Z₁ ω).diffNormOn (Z₂ ω) γ S ^ p ∂P ≤
-            (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
-              (ENNReal.ofReal (KPi Cbar * (C * ε ^ θ) ^ p) +
-                ENNReal.ofReal (KGamma Cbar * (C * ε ^ θ) ^ p)) := hcomp.2.2
-        _ = ENNReal.ofReal (K * (C * ε ^ θ) ^ p) := by
-          have hpR : 0 ≤ (p : ℝ) - 1 := by
-            exact sub_nonneg.mpr (by exact_mod_cast hp)
-          have htwo : (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) =
-              ENNReal.ofReal ((2 : ℝ) ^ ((p : ℝ) - 1)) := by
-            simpa using
-              (ENNReal.ofReal_rpow_of_nonneg (x := (2 : ℝ))
-                (p := (p : ℝ) - 1) (by norm_num) hpR)
-          have hA : 0 ≤ C * ε ^ θ :=
-            mul_nonneg hC (Real.rpow_nonneg hε θ)
-          dsimp [K]
-          rw [← ENNReal.ofReal_add
-            (mul_nonneg (hKPi Cbar) (pow_nonneg hA p))
-            (mul_nonneg (hKGamma Cbar) (pow_nonneg hA p)), htwo]
-          rw [← ENNReal.ofReal_mul (by positivity :
-            0 ≤ (2 : ℝ) ^ ((p : ℝ) - 1))]
-          congr 1
-          ring
+  have _ := And.intro hκbar (And.intro hθ hS)
+  refine ⟨max qPi qGamma, hpPi.trans (Nat.le_max_left _ _), fun Cbar => ⟨
+    (2 : ℝ) ^ ((p : ℝ) - 1) * (KPi Cbar + KGamma Cbar),
+    mul_nonneg (Real.rpow_nonneg (by norm_num) _) (add_nonneg (hKPi Cbar) (hKGamma Cbar)), ?_⟩⟩
+  intro Ω _ P _ Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hPiDet hPiDiffDet hGammaDet
+    hGammaDiffDet hPiAnn hPiDiffAnn hGammaAnn hGammaDiffAnn
+  have hPi := hPiHalf Cbar P Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hPiDet hPiDiffDet hGammaDet
+    hGammaDiffDet (fun Z hZ i hi hdi t ht x => lower_source_moment_on_pair
+      (f := fun Z ω => (Z ω).regPi x (Pi.single i 1) t x) (hp.trans hpPi) (Nat.le_max_left _ _)
+      (hZ₁.1.1 i x t ht.1).aemeasurable (hZ₂.1.1 i x t ht.1).aemeasurable
+      (fun Z hZ => hPiAnn Z hZ i hi hdi t ht x) Z hZ)
+    (fun i hi hdi t ht x => lower_source_moment
+      ((hZ₁.1.1 i x t ht.1).sub (hZ₂.1.1 i x t ht.1)).aemeasurable (hp.trans hpPi)
+      (Nat.le_max_left _ _) (hPiDiffAnn i hi hdi t ht x))
+    (fun Z hZ i j hij hi hj x y => lower_source_moment_on_pair
+      (f := fun Z ω => (Z ω).gammaMap y x (Pi.single i 1) j) (hp.trans hpPi) (Nat.le_max_left _ _)
+      (hZ₁.1.2.1 i j x y).aemeasurable (hZ₂.1.2.1 i j x y).aemeasurable
+      (fun Z hZ => hGammaAnn Z hZ i j hij hi hj x y) Z hZ)
+    (fun i j hij hi hj x y => lower_source_moment
+      ((hZ₁.1.2.1 i j x y).sub (hZ₂.1.2.1 i j x y)).aemeasurable (hp.trans hpPi)
+      (Nat.le_max_left _ _) (hGammaDiffAnn i j hij hi hj x y))
+  have hGamma := hGammaHalf Cbar P Z₁ Z₂ C ε hC hCbar hε hZ₁ hZ₂ hGammaDet hGammaDiffDet
+    (fun Z hZ i j hij hi hj x y => lower_source_moment_on_pair
+      (f := fun Z ω => (Z ω).gammaMap y x (Pi.single i 1) j) (hp.trans hpGamma)
+      (Nat.le_max_right _ _) (hZ₁.1.2.1 i j x y).aemeasurable (hZ₂.1.2.1 i j x y).aemeasurable
+      (fun Z hZ => hGammaAnn Z hZ i j hij hi hj x y) Z hZ)
+    (fun i j hij hi hj x y => lower_source_moment
+      ((hZ₁.1.2.1 i j x y).sub (hZ₂.1.2.1 i j x y)).aemeasurable (hp.trans hpGamma)
+      (Nat.le_max_right _ _) (hGammaDiffAnn i j hij hi hj x y))
+  exact modelNorm_moments_of_pi_gamma hp (hKPi Cbar) (hKGamma Cbar) hC
+    (mul_nonneg hC (Real.rpow_nonneg hε θ)) hZ₁ hZ₂
+    (fun Z hZ => (hPi.1 Z hZ).2) (fun Z hZ => (hGamma.1 Z hZ).2) hPi.2.2 hGamma.2.2
 
 end RegularityStructures
 

@@ -95,51 +95,51 @@ theorem IsClosedDisc.exists_chart {S : Type u} [TopologicalSpace S] {D : Set S}
     refine mem_closedBall_zero_iff.mpr ?_
     rw [LinearIsometryEquiv.norm_map]
     exact mem_closedBall_zero_iff.mp hz
-  have hout : ∀ x : ClosedUnitDisc, complexPlane.symm x.1 ∈ closedBall (0 : ℂ) 1 := fun x => by
+  have hout : ∀ x : ClosedUnitDisc, complexPlane.symm x.val ∈ closedBall (0 : ℂ) 1 := fun x => by
     refine mem_closedBall_zero_iff.mpr ?_
     rw [LinearIsometryEquiv.norm_map]
-    exact mem_closedBall_zero_iff.mp x.2
-  let h : S → ℂ := fun x => if hx : x ∈ D then complexPlane.symm (φ.symm ⟨x, hx⟩).1 else 0
-  let g : ℂ → S := fun z => if hz : z ∈ closedBall (0 : ℂ) 1 then (φ ⟨complexPlane z, hin z hz⟩).1
-    else (φ ⟨complexPlane 0, hz₀⟩).1
-  have hh : ∀ x (hx : x ∈ D), h x = complexPlane.symm (φ.symm ⟨x, hx⟩).1 := fun x hx => by
+    exact mem_closedBall_zero_iff.mp x.property
+  let h : S → ℂ := fun x => if hx : x ∈ D then complexPlane.symm (φ.symm ⟨x, hx⟩).val else 0
+  let g : ℂ → S := fun z => if hz : z ∈ closedBall (0 : ℂ) 1 then (φ ⟨complexPlane z, hin z hz⟩).val
+    else (φ ⟨complexPlane 0, hz₀⟩).val
+  have hh : ∀ x (hx : x ∈ D), h x = complexPlane.symm (φ.symm ⟨x, hx⟩).val := fun x hx => by
     simp only [h, hx, dite_true]
-  have hgz : ∀ z (hz : z ∈ closedBall (0 : ℂ) 1), g z = (φ ⟨complexPlane z, hin z hz⟩).1 :=
+  have hgz : ∀ z (hz : z ∈ closedBall (0 : ℂ) 1), g z = (φ ⟨complexPlane z, hin z hz⟩).val :=
     fun z hz => by simp only [g, hz, dite_true]
   refine ⟨h, g, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : D.domRestrict h = fun x : D => complexPlane.symm (φ.symm x).1 := by
+    have : D.domRestrict h = fun x : D => complexPlane.symm (φ.symm x).val := by
       ext x
-      exact hh x.1 x.2
+      exact hh x.val x.property
     rw [this]
-    exact complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.symm.continuous)
+    exact complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.symm.continuous)
   · rw [continuousOn_iff_continuous_domRestrict]
     have : (closedBall (0 : ℂ) 1).domRestrict g =
-        fun z : closedBall (0 : ℂ) 1 => (φ ⟨complexPlane z.1, hin z.1 z.2⟩).1 := by
+        fun z : closedBall (0 : ℂ) 1 => (φ ⟨complexPlane z.val, hin z.val z.property⟩).val := by
       ext z
-      exact hgz z.1 z.2
+      exact hgz z.val z.property
     rw [this]
-    refine continuous_subtype_val.comp (φ.continuous.comp ?_)
-    exact Continuous.subtype_mk (complexPlane.continuous.comp continuous_subtype_val) _
+    refine continuous_subtypeVal.comp (φ.continuous.comp ?_)
+    exact Continuous.subtype_mk (complexPlane.continuous.comp continuous_subtypeVal) _
   · intro x hx
     rw [hh x hx]
     exact hout _
   · intro z hz
     rw [hgz z hz]
-    exact (φ _).2
+    exact (φ _).property
   · intro x hx
     show g (h x) = x
     rw [hgz _ (by rw [hh x hx]; exact hout _)]
     simp [hh x hx]
   · intro z hz
     show h (g z) = z
-    rw [hgz z hz, hh _ (φ _).2]
+    rw [hgz z hz, hh _ (φ _).property]
     simp
   · rw [disc_boundary D φ]
     ext w
     constructor
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-      rw [hh _ (φ x).2]
+      rw [hh _ (φ x).property]
       simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply]
       rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map]
       exact mem_sphere_zero_iff_norm.mp hx
@@ -149,7 +149,7 @@ theorem IsClosedDisc.exists_chart {S : Type u} [TopologicalSpace S] {D : Set S}
       refine ⟨_, ⟨⟨complexPlane w, hin w hwb⟩, ?_, rfl⟩, ?_⟩
       · change complexPlane w ∈ UnitCircle
         rw [UnitCircle, mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, hwn]
-      · rw [hh _ (φ _).2]
+      · rw [hh _ (φ _).property]
         simp
 
 private theorem one_sub_div_mem_slitPlane {z w : ℂ} (hw : ‖w‖ = 1) (hz : ‖z‖ ≤ 1) (hne : z ≠ w) :
@@ -521,7 +521,7 @@ theorem disc_crossing : DiscCrossingStatement.{u} := by
   obtain ⟨h, g, hh, hg, hhm, hgm, hgh, hhg, hbdh⟩ := hD.exists_chart
   have hsub : discBd D ⊆ D := by
     rintro _ ⟨x, -, rfl⟩
-    exact x.2
+    exact x.property
   have hcirc : ∀ {x}, x ∈ discBd D → ‖h x‖ = 1 := fun hx =>
     mem_sphere_zero_iff_norm.mp (hbdh ▸ mem_image_of_mem h hx)
   have hhinj : InjOn h D := fun x hx y hy hxy => by

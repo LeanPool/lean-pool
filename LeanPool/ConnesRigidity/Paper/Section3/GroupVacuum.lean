@@ -188,7 +188,7 @@ theorem paperGroupFactorUnitaryOne_vacuum :
         Pi.single_apply,
         SemidirectProduct.ext_iff, SemidirectProduct.one_right, hh,
         and_false, ite_false,
-        ZeroMemClass.coe_zero, PreLp.zero_apply]
+        zero_apply]
     rw [hfiber, map_zero]
     rw [paperCrossedVacuumOne_apply, ite_eq_right hh]
     rfl
@@ -230,7 +230,7 @@ theorem paperGroupFactorUnitaryTwo_vacuum :
         Pi.single_apply,
         SemidirectProduct.ext_iff, SemidirectProduct.one_right, hh,
         and_false, ite_false,
-        ZeroMemClass.coe_zero, PreLp.zero_apply]
+        zero_apply]
     rw [hfiber, map_zero]
     rw [paperCrossedVacuumTwo_apply, ite_eq_right hh]
     rfl

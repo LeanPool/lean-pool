@@ -31,7 +31,7 @@ theorem continuous_conj {s : ℕ} (w : FreeGroup (Fin s)) :
     Continuous (conj w : SubgroupSpace s → SubgroupSpace s) := by
   unfold conj
   apply Continuous.subtype_mk
-  exact continuous_pi fun v => (continuous_apply (w⁻¹ * v * w)).comp continuous_subtype_val
+  exact continuous_pi fun v => (continuous_apply (w⁻¹ * v * w)).comp continuous_subtypeVal
 
 theorem measurable_conj {s : ℕ} (w : FreeGroup (Fin s)) :
     Measurable (conj w : SubgroupSpace s → SubgroupSpace s) :=

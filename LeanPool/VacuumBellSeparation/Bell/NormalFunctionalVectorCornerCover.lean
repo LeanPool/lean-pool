@@ -34,9 +34,9 @@ theorem exists_orthogonal_vector_corner_cover (M : VonNeumannAlgebra H)
       (∀ p ∈ s, IsStarProjection p ∧ p ≠ 0 ∧
         ∃ ξ : H, (p : H →L[ℂ] H) ξ = ξ ∧ ‖ξ‖ = Real.sqrt (φ p).re ∧
           ∀ a : M.toStarSubalgebra, vectorFunctional M ξ a = φ (p * a * p)) ∧
-      IsLUB (Set.range (fun F : Finset s => ∑ i ∈ F, i.1)) 1 ∧
+      IsLUB (Set.range (fun F : Finset s => ∑ i ∈ F, i.val)) 1 ∧
       ∀ x : H, Tendsto (fun F : Finset s =>
-        ((∑ i ∈ F, i.1 : M.toStarSubalgebra) : H →L[ℂ] H) x) atTop (𝓝 x) := by
+        ((∑ i ∈ F, i.val : M.toStarSubalgebra) : H →L[ℂ] H) x) atTop (𝓝 x) := by
   classical
   let good : Set (Set M.toStarSubalgebra) := {s |
     (∀ p ∈ s, IsStarProjection p ∧ p ≠ 0 ∧
@@ -56,11 +56,11 @@ theorem exists_orthogonal_vector_corner_cover (M : VonNeumannAlgebra H)
       · rcases hchain ht hu htu with htu | hut
         · exact (hc hu).2 (htu hpt) hqu hpq
         · exact (hc ht).2 hpt (hut hqu) hpq
-  let P : s → M.toStarSubalgebra := fun i => i.1
-  have hp (i : s) : IsStarProjection (P i) := (hs.prop.1 i.1 i.2).1
+  let P : s → M.toStarSubalgebra := fun i => i.val
+  have hp (i : s) : IsStarProjection (P i) := (hs.prop.1 i.val i.property).1
   have ho : Pairwise (fun i j : s => P i * P j = 0) := by
     intro i j hij
-    exact hs.prop.2 i.2 j.2 (fun h => hij (Subtype.ext h))
+    exact hs.prop.2 i.property j.property (fun h => hij (Subtype.ext h))
   obtain ⟨Q, hQ, hsup, hPQ, hstrong⟩ := exists_orthogonal_projection_supremum M P hp ho
   have hQone : Q = 1 := by
     by_contra hQne

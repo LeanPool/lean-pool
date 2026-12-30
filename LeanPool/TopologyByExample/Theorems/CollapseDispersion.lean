@@ -24,7 +24,7 @@ variable {X : Type*} [TopologicalSpace X] {A : Set X}
 theorem isOpenEmbedding_compl (hA : IsClosed A) :
     IsOpenEmbedding (fun x : ↥(Aᶜ) => mk A x.val) := by
   refine .of_continuous_injective_isOpenMap
-    (continuous_mk.comp continuous_subtype_val) ?_ ?_
+    (continuous_mk.comp continuous_subtypeVal) ?_ ?_
   · intro x y h
     exact Subtype.ext (eq_of_mk_eq_mk_of_notMem h x.property)
   · intro U hU

@@ -952,7 +952,7 @@ theorem planeWeakSolution_naturalBlock_cell_drift {α q : ℝ} {Λ m : ℕ} {ζ 
     (hΨ : IsAdmissibleStream (Φ m)) {ν : ℝ} (hν : 0 < ν)
     (l : ℤ) (yc : Vec 2) {D : ℕ} (K : ι → ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (a b : ℝ)
     (hblock : ∀ t ∈ Set.Icc a b,
       ((l : ℝ) - 1 / 2) * ocTauPP α q Λ m ≤ ocEll q Λ m ν ^ 2 * t ∧

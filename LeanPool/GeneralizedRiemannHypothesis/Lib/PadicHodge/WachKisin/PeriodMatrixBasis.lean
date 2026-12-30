@@ -21,6 +21,7 @@ This file: Kisin lattice of a period matrix is free and dense up to p-powers. -/
 namespace GRH
 
 attribute [-instance] Subalgebra.moduleLeft
+attribute [-simp] isUnit_natCast_iff_eq_one
 
 namespace Lift
 
@@ -49,7 +50,7 @@ namespace Chart
 lemma associated_E_mul_tau_mu : Associated (c.E * tau) mu :=
   xi_mul_tau ▸ c.associated_E_xi.mul_right _
 
-lemma associated_smul_E g : Associated c.E.1 ((g : Gp p) • c.E) := (associated_smul_of_dvd g
+lemma associated_smul_E g : Associated c.E.val ((g : Gp p) • c.E) := (associated_smul_of_dvd g
   (by simp [c.associated_E_xi.dvd_iff_dvd_left, ← theta_eq_zero_iff_xi_dvd, theta_E])).symm
 
 lemma exists_tau_mul_E_eq_mul_epsTilt_pow_sub {n} (hn : n ≠ 0) : ∃ α β, tau * c.E * (p ^ padicValNat
@@ -67,9 +68,10 @@ structure IsPeriodMatrix where
   exists_inv : ∃ W, U * W = (c.E * tau) ^ h • 1
   exists_frob : ∃ F F', (∀ i j, F i j ∈ c.bicommutant) ∧ F' * F = 1 ∧ U.map frobEnd = v • (U * F)
   exists_gal g : c.FixesThetaZ g → ∃ ρ, .map ρ ainfToBPlus * g • U = U
-  hat_stable f y : (∃ w, U *ᵥ y = c.E.1 ^ h • w) → ∃ w, U *ᵥ c.extendToBPlus f ∘ y = c.E.1 ^ h • w
+  hat_stable f y : (∃ w, U *ᵥ y = c.E.val ^ h • w) → ∃ w, U *ᵥ c.extendToBPlus f ∘ y =
+      c.E.val ^ h • w
 
-lemma E_ne_zero : c.E.1 ≠ 0 := (c.associated_E_xi.symm.prime prime_xi).1
+lemma E_ne_zero : c.E.val ≠ 0 := (c.associated_E_xi.symm.prime prime_xi).1
 
 attribute [local simp] mul_assoc mul_pow funext_iff pow_add mulVec_sum smul_sub
 attribute [local simp↓] mulVec_smul E_ne_zero dotProduct_smul extendToBPlus_ainfToBPlus
@@ -88,21 +90,21 @@ include hU
 namespace IsPeriodMatrix
 
 lemma mulVec_injective : Injective U.mulVec := mulVec_injective_of_det_ne_zero (by
-  simpa [·, @smul_def _ BPlus] using congr($(hU.1.choose_spec).det).symm)
+  simpa [·, @smul_def _ BPlus] using congr($(hU.exists_inv.choose_spec).det).symm)
 
 private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d BPlus),
-    (∀ i j, Z i j ∈ c.bicommutant) ∧ U * Z = c.E.1 ^ h • Q.map ainfToBPlus ∧
-    (∀ x y, (∀ i, y i ∈ c.bicommutant) → U *ᵥ y = c.E.1 ^ h • ainfToBPlus ∘ x →
+    (∀ i j, Z i j ∈ c.bicommutant) ∧ U * Z = c.E.val ^ h • Q.map ainfToBPlus ∧
+    (∀ x y, (∀ i, y i ∈ c.bicommutant) → U *ᵥ y = c.E.val ^ h • ainfToBPlus ∘ x →
       ∃ s : d → c.S, Q *ᵥ (↑) ∘ s = x) := by
   obtain ⟨u, hu, eu⟩ := c.exists_bicommutant_mul_p_eq_one
   have K := hU.mulVec_injective
-  let g := c.E.1 ^ h • (Algebra.linearMap Ainf BPlus).compLeft d
+  let g := c.E.val ^ h • (Algebra.linearMap Ainf BPlus).compLeft d
   let P := (mulVecBilin ℕ _ U ∘ₗ c.bicommutant.val.toLinearMap.compLeft d).range.comap
     (g.restrictScalars _)
   choose y (ey : ∀ j, U *ᵥ (↑) ∘ y j = _) using P.coe_mem
   have rankBound : Module.rank c.S P ≤ card d := by
     exact rank_le fun b li ↦
-      have I {a : b → Ainf} : ∑ j, a j • (·.1) ∘ y j = 0 ↔ ∑ j, a j • j.1.1 = 0 :=
+      have I {a : b → Ainf} : ∑ j, a j • (·.val) ∘ y j = 0 ↔ ∑ j, a j • j.val.val = 0 :=
         (K.eq_iff.iff (g.map_eq_zero_iff fun _ _ ↦ by simp [g, smul_def])).1 (by simp [*])
       by
         simpa using (linearIndependent_iff.2 fun a ↦
@@ -111,7 +113,7 @@ private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d
               simpa [smul_def, mul_comm] using congr(c.extendedCoord i ∘ $e)))) j) ∘
             I.2).cardinal_le_rank
   have ⟨⟨_, b⟩, _⟩ := free_finite_of_rank_le rfl (isHausdorff_of_injective_pi c.maxIdeal P.subtype)
-    (fun ⟨x, y, k⟩ _ e ↦ (pi_dvd_iff.2 (prime_p.2.2 _ _ ⟨_, congr($e.1 ·)⟩ |>.resolve_left
+    (fun ⟨x, y, k⟩ _ e ↦ (pi_dvd_iff.2 (prime_p.2.2 _ _ ⟨_, congr($(e).val ·)⟩ |>.resolve_left
       c.not_p_dvd_z)).rec (by
         rintro w rfl
         exists ⟨w, (⟨_, hu⟩ * y ·), by
@@ -130,9 +132,10 @@ private lemma exists_spanning_matrix : ∃ (Q : Matrix d d Ainf) (Z : Matrix d d
 such that Uy = E^h x, y over S_B, gives x in QS^d, and for any y over B^+, δ ∣ lQ and p ∤ δ
 give δ ∣ l·x. -/
 lemma exists_basis : ∃ Q Z, Q.det ≠ 0 ∧ (∀ i j, Z i j ∈ c.bicommutant) ∧ U * Z =
-  c.E.1 ^ h • Q.map ainfToBPlus ∧ (∀ x y, (∀ i, y i ∈ c.bicommutant) → U *ᵥ y =
-  c.E.1 ^ h • ainfToBPlus ∘ x → ∃ s : d → c.S, Q *ᵥ (↑) ∘ s = x) ∧
-  ∀ x y, U *ᵥ y = c.E.1 ^ h • ainfToBPlus ∘ x → ∀ δ l g, ¬↑p ∣ δ → l ᵥ* Q = δ • g → δ ∣ l ⬝ᵥ x := by
+  c.E.val ^ h • Q.map ainfToBPlus ∧ (∀ x y, (∀ i, y i ∈ c.bicommutant) → U *ᵥ y =
+  c.E.val ^ h • ainfToBPlus ∘ x → ∃ s : d → c.S, Q *ᵥ (↑) ∘ s = x) ∧
+  ∀ x y, U *ᵥ y = c.E.val ^ h • ainfToBPlus ∘ x → ∀ δ l g, ¬↑p ∣ δ → l ᵥ* Q = δ • g →
+      δ ∣ l ⬝ᵥ x := by
   obtain ⟨Q, Z, columns, factorization, span⟩ := exists_spanning_matrix hU
   obtain ⟨⟨⟨W, e'⟩, ⟨F, F', _, o, eF⟩, -, R⟩, K, μ, u, hu, eu⟩ :=
     hU, hU.mulVec_injective, c.associated_E_mul_tau_mu.dvd, c.exists_bicommutant_mul_p_eq_one
@@ -140,9 +143,9 @@ lemma exists_basis : ∃ Q Z, Q.det ≠ 0 ∧ (∀ i j, Z i j ∈ c.bicommutant)
     exists_p_pow_mul_mem_amaxImage U h
     (dvd_of_mul_right_dvd μ), c.associated_E_xi.dvd, frobEnd_bijective.imp_right Classical.skolem.1
   simp only [ext_iff_mulVec, ← mulVec_mulVec, smul_mulVec, one_mulVec] at e'
-  let g := c.E.1 ^ h • (Algebra.linearMap Ainf BPlus).compLeft d
+  let g := c.E.val ^ h • (Algebra.linearMap Ainf BPlus).compLeft d
   have V := @exists_Ainf_eq_of_contraction p _ {a | ∃ x y w f i, U *ᵥ y = g x ∧
-    U *ᵥ c.extendToBPlus f ∘ y = c.E.1 ^ h • w ∧ p ^ k * (p ^ n • w) i = a} h (ε ^ h * v⁻¹) ?_ ?_
+    U *ᵥ c.extendToBPlus f ∘ y = c.E.val ^ h • w ∧ p ^ k * (p ^ n • w) i = a} h (ε ^ h * v⁻¹) ?_ ?_
   any_goals rintro _ ⟨x, y, w, f, i, hy, hw, rfl⟩
   · let N := h.succ + k + n
     refine ⟨Q, Z, mt exists_vecMul_eq_zero_iff.2 fun ⟨l, o, _⟩ ↦ o (dotProduct_eq_zero _ fun x ↦ by
@@ -169,14 +172,14 @@ lemma exists_basis : ∃ Q Z, Q.det ≠ 0 ∧ (∀ i j, Z i j ∈ c.bicommutant)
     simp [*, N, G.mul_sum, G.smul_sum, smul_comm (_ ^ h), ← smul_def]
   · apply hk (by rw [smul_comm, ← hw, ← mulVec_smul]) (by simpa [map_p_pow_mul] using
       (c.extendToBPlus_mem_amaxImage f _ <| hn (K (by rw [e', mulVec_smul])) (by aesop) ·))
-  · have H {r w} (e : U *ᵥ w = r • ainfToBPlus ∘ ψ ∘ (v • c.E.1 ^ h • x)) : F *ᵥ _ =
+  · have H {r w} (e : U *ᵥ w = r • ainfToBPlus ∘ ψ ∘ (v • c.E.val ^ h • x)) : F *ᵥ _ =
       frobEnd (ainfToBPlus r) • y := K (by
       simpa [@smul_def _ BPlus, *, g, -e, map_mulVec, mul_left_comm] using congr(frobEnd ∘ $e))
     choose y' ha using (pow_dvd_of_map (map_mul frobEnd _) (by simp [↓mu_ne_zero]) (fun _ ⟨_, _⟩ ↦
       dvd_of_thetaBPlus_frobEnd_eq_zero _ tau_dvd_of_theta_frobEnd (by simp [*]))
       ⟨_, by simpa [o, mul_left_comm] using congr((F' *ᵥ $(H (e' _))) ·)⟩)
     refine match R ⟨⟨ψ ∘ f ∘ frobEnd, by simp [← J.eq_iff, *]⟩, fun s _ ↦ J (by
-      simpa [smul_def, Ψ] using! f.2 (c.φ s) _)⟩ y' ⟨_, ?Z⟩, H ?Z with | ⟨w', hw'⟩, Y => ⟨_,
+      simpa [smul_def, Ψ] using! f.map_smul' (c.φ s) _)⟩ y' ⟨_, ?Z⟩, H ?Z with | ⟨w', hw'⟩, Y => ⟨_,
       ⟨_, _, _, _, i, ?Z, hw', rfl⟩, (?_ : _ → _) congr(frobEnd ($hw' i))⟩
     · simpa [e', smul_def, mul_left_comm] using
         congr(U *ᵥ $((funext ha : _ = (_ : BPlus) • y'))).symm

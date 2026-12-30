@@ -69,7 +69,7 @@ private theorem hit_midpoint_height_difference (t : ℝ) (o : Vertex 1) (ht : |t
     |lineOffset t 0 (v - o) - relHeight t o (edgeMidpoint x)| ≤ 1 / 2 := by
   obtain ⟨pair, hp⟩ := x
   induction pair using Sym2.ind with
-  | h u w =>
+  | mk u w =>
     have hadj : (latticeGraph 1).Adj u w := hp
     rcases Sym2.mem_iff.mp hv with h | h
     · subst v
@@ -161,7 +161,7 @@ private theorem hit_vertical_shift_inLayer {L : ℕ} {i : ℤ} (d : ℤ) (x : Ed
     InLayer L i (edgeShift (vtx 0 d) x) ↔ InLayer L i x := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     change (¬ ((u + vtx 0 d).1 = (v + vtx 0 d).1 ∧
         (L : ℤ) ∣ min (u + vtx 0 d).1 (v + vtx 0 d).1) ∧
         min (u + vtx 0 d).1 (v + vtx 0 d).1 / (L : ℤ) = i) ↔
@@ -297,7 +297,7 @@ theorem hit_option_eq_of_no_central_mark {μ : PtNorm 1} {t : ℝ} {k : ℕ} {h�
   have hzero : (edgeShift (vtx 0 0) x) = x := by
     obtain ⟨x, hx⟩ := x
     induction x using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       apply Subtype.ext
       change s(u + vtx 0 0, v + vtx 0 0) = s(u, v)
       have hv : vtx 0 0 = (0 : Vertex 1) := rfl

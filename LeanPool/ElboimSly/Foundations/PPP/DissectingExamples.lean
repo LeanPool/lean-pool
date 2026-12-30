@@ -74,7 +74,7 @@ noncomputable def circleCoord (θ : AddCircle β) : ℝ :=
 
 theorem circleCoord_measurableEmbedding : MeasurableEmbedding (circleCoord β) := by
   have h1 : MeasurableEmbedding (fun θ : AddCircle β => (AddCircle.measurableEquivIoc β 0 θ : ℝ)) :=
-    (MeasurableEmbedding.subtype_coe measurableSet_Ioc).comp
+    (MeasurableEmbedding.subtypeVal measurableSet_Ioc).comp
       (AddCircle.measurableEquivIoc β 0).measurableEmbedding
   have hβ : β ≠ 0 := (Fact.out : 0 < β).ne'
   have h2 : MeasurableEmbedding (fun x : ℝ => -(x / β)) := by

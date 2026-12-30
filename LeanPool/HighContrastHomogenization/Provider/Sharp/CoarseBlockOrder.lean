@@ -153,7 +153,7 @@ theorem blockMatLoewnerLE_blockSharp_coarseBlock {U : Set (Vec d)}
     exact blockMatLoewnerLE_of_dim_zero _ _
   · have : NeZero d := ⟨hd.ne'⟩
     obtain ⟨lam, Lam, f, -, -, hfm, hfp, hfa⟩ :=
-      exists_pointwise_elliptic_representative a.2 hU.isBoundedDomain.isBounded
+      exists_pointwise_elliptic_representative a.property hU.isBoundedDomain.isBounded
     have hEll : IsEllipticFieldOn lam Lam U f :=
       isEllipticFieldOn_of_measurable hfm hfp hU.isOpen.measurableSet
     rw [coarseBlock_eq_of_ae_eq a hfa]

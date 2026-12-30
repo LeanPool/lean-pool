@@ -38,8 +38,8 @@ theorem edgesAt_finite (z : Fin d → ℤ) : {e : Edge d | e.Mem z}.Finite := by
     hW.image _
   refine (hT.preimage Subtype.val_injective.injOn).subset ?_
   intro e he
-  obtain ⟨u, v, huv, hadj⟩ := e.2
-  have hz : z ∈ e.1 := he
+  obtain ⟨u, v, huv, hadj⟩ := e.property
+  have hz : z ∈ e.val := he
   have hbound : ∀ i, |u i - v i| ≤ 1 := fun i => by
     rw [← hadj]
     exact Finset.single_le_sum (f := fun i => |u i - v i|) (fun j _ => abs_nonneg _)
@@ -155,7 +155,7 @@ vertex never rings), together with the post-jump position. -/
 theorem exists_step_fwd (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) :
     ∃ (τ : ℝ) (w : Fin d → ℤ), t < τ ∧ (∀ u, t < u → u < τ → ¬ RingAt ν z u) ∧
       SwapRule ν τ z w ∧
-      ((∃ e : Edge d, e.1 = s(z, w) ∧ Rings ν e τ) ∨
+      ((∃ e : Edge d, e.val = s(z, w) ∧ Rings ν e τ) ∨
         (τ = t + 1 ∧ w = z ∧ ∀ u, ¬ RingAt ν z u)) := by
   by_cases hne : ∃ u, RingAt ν z u
   · obtain ⟨τ, ⟨hτt, e, hez, her⟩, hlow⟩ := exists_next_ring hν z t hne
@@ -170,7 +170,7 @@ theorem exists_step_fwd (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) :
 theorem exists_step_bwd (hν : Good ν) (z : Fin d → ℤ) (t : ℝ) :
     ∃ (τ : ℝ) (w : Fin d → ℤ), τ < t ∧ (∀ u, τ < u → u < t → ¬ RingAt ν z u) ∧
       SwapRule ν τ z w ∧
-      ((∃ e : Edge d, e.1 = s(z, w) ∧ Rings ν e τ) ∨
+      ((∃ e : Edge d, e.val = s(z, w) ∧ Rings ν e τ) ∨
         (τ = t - 1 ∧ w = z ∧ ∀ u, ¬ RingAt ν z u)) := by
   by_cases hne : ∃ u, RingAt ν z u
   · obtain ⟨τ, ⟨hτt, e, hez, her⟩, hup⟩ := exists_prev_ring hν z t hne

@@ -128,22 +128,16 @@ private theorem WU2_integral_dot_tendsto {n : ℕ} {p : ℝ}
 
 /-- The Riesz identity for continuous compactly supported `W^{1,p}` tests, by mollification:
 both sides are integrable and `∫_Ω b(x, ∇h) · ∇φ = ∫_Ω φ dm`. -/
-theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν Λ : ℝ} (hp : 1 < p)
+theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ} (hp : 1 < p)
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    {h φ : (Fin n → ℝ) → ℝ} {Gh Gφ : (Fin n → ℝ) → (Fin n → ℝ)}
-    {m : Measure Ω}
-    (hb : Positive.StructureOn Ω p ν Λ b)
-    (hh : MemSobolevLoc Ω p hp.le h Gh)
+    {h φ : (Fin n → ℝ) → ℝ} {Gh Gφ : (Fin n → ℝ) → (Fin n → ℝ)} {m : Measure Ω}
+    (hb : Positive.StructureOn Ω p ν Λ b) (hh : MemSobolevLoc Ω p hp.le h Gh)
     (hm : Positive.IsRieszMeasure Ω b (fun y => (h y : EReal)) m)
-    (hφ : MemSobolevLoc Ω p hp.le φ Gφ)
-    (hc : ContinuousOn φ (Ω : Set (Fin n → ℝ)))
+    (hφ : MemSobolevLoc Ω p hp.le φ Gφ) (hc : ContinuousOn φ (Ω : Set (Fin n → ℝ)))
     (hs : HasCompactSupport φ) (hΩ : tsupport φ ⊆ (Ω : Set (Fin n → ℝ))) :
-    Integrable (fun y => dot (b y (Gh y)) (Gφ y))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+    Integrable (fun y => dot (b y (Gh y)) (Gφ y)) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       Integrable (fun y : Ω => φ y) m ∧
-      (∫ y in (Ω : Set (Fin n → ℝ)), dot (b y (Gh y)) (Gφ y)) =
-        ∫ y : Ω, φ y ∂m := by
+      (∫ y in (Ω : Set (Fin n → ℝ)), dot (b y (Gh y)) (Gφ y)) = ∫ y : Ω, φ y ∂m := by
   obtain ⟨-, -, hlf, G, hGs, -, hid⟩ := hm
   have hhs : (fun x => ((h x : EReal)).toReal) = h := funext fun x => EReal.toReal_coe _
   rw [hhs] at hGs
@@ -189,8 +183,7 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     by_cases hxK : x ∈ K
     · exact Set.indicator_of_mem hxK _
     · rw [hΨK x hxK, hx hxK]
-  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    simpa using ENNReal.ofReal_le_ofReal hp.le
+  have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp.le
   have hΨ : MemLp Ψ (ENNReal.ofReal p) volume :=
     (memLp_indicator_iff_restrict hK.measurableSet.nullMeasurableSet).2
         (PLaplace.memLp_of_isCompact hφ.2.1 hK hΩ)
@@ -258,20 +251,19 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hmolL : ∀ j, MemLp ((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ)
       (ENNReal.ofReal p) volume := by
     intro j
-    exact memLp_iff.2 <| lt_of_le_of_lt (eLpNorm_mollify_le hp1 ENNReal.ofReal_ne_top (ρ j)
-      hΨ.aestronglyMeasurable) hΨ.eLpNorm_lt_top
+    exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+      lt_of_le_of_lt (eLpNorm_mollify_le hp1 ENNReal.ofReal_ne_top (ρ j)
+        hΨ.aestronglyMeasurable) hΨ.eLpNorm_lt_top
   have hILj : ∀ j, Integrable (fun x => dot (b x (Gh x))
       (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x))
       (volume.restrict L) := fun j => PLaplace.integrable_dot hBL ((hmolL j).restrict _)
   have hzero : ∀ x, x ∉ L → dot (b x (Gh x)) (Ψ x) = 0 := fun x hx => by
     rw [hΨK x (fun h => hx (hKL h)), PLaplace.dot_zero]
   have hzeroj : ∀ j x, x ∉ L → dot (b x (Gh x))
-      (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x) = 0 :=
-    fun j x hx => by rw [mollify_eq_zero_of_notMem_cthickening (ρ j) hΨK (hρδ j).le hx,
-        PLaplace.dot_zero]
-  have hIΩ : Integrable (fun x => dot (b x (Gh x)) (Ψ x))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    IntegrableOn.of_forall_sdiff_eq_zero hIL Ω.isOpen.measurableSet fun x hx => hzero x hx.2
+    (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x) = 0 := fun j x hx => by
+    rw [mollify_eq_zero_of_notMem_cthickening (ρ j) hΨK (hρδ j).le hx, PLaplace.dot_zero]
+  have hIΩ : Integrable (fun x => dot (b x (Gh x)) (Ψ x)) (volume.restrict (Ω : Set (Fin n → ℝ)))
+    := IntegrableOn.of_forall_sdiff_eq_zero hIL Ω.isOpen.measurableSet fun x hx => hzero x hx.2
   have hdotae : (fun x => dot (b x (Gh x)) (Ψ x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => dot (b x (Gh x)) (Gφ x) := by
     filter_upwards [hΨae] with x hx
@@ -283,10 +275,9 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     intro j
     have h := hid (ψ j) (hsm j) (hcs j) ((hts j).trans hLΩ)
     rw [← h]
-    have e1 : ∫ x in (Ω : Set (Fin n → ℝ)),
-        dot (b x (G x)) (fun i => fderiv ℝ (ψ j) x (Pi.single i 1)) =
-        ∫ x in (Ω : Set (Fin n → ℝ)), dot (b x (Gh x))
-          (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x) := by
+    have e1 : ∫ x in (Ω : Set (Fin n → ℝ)), dot (b x (G x))
+        (fun i => fderiv ℝ (ψ j) x (Pi.single i 1)) = ∫ x in (Ω : Set (Fin n → ℝ)), dot
+        (b x (Gh x)) (((ρ j).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] Ψ) x) := by
       refine integral_congr_ae ?_
       filter_upwards [hGG] with x hx
       rw [hx, hgrad j x]
@@ -315,11 +306,10 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hψL : ∀ j x, x ∉ L → ψ j x = 0 := fun j x hx =>
     mollify_eq_zero_of_notMem_cthickening (ρ j) hφK (hρδ j).le hx
   have hφint : Integrable (fun y : Ω => φ y) m := by
-    have hcont : Continuous fun y : Ω => φ y := hφc.comp continuous_subtype_val
+    have hcont : Continuous fun y : Ω => φ y := hφc.comp continuous_subtypeVal
     refine Integrable.mono' (g := ((Subtype.val : Ω → Fin n → ℝ) ⁻¹' L).indicator
       fun _ => M) ?_ hcont.aestronglyMeasurable (Eventually.of_forall fun y => ?_)
-    · exact (integrable_indicator_iff hLm.measurableSet).2
-        (integrableOn_const hmL.ne)
+    · exact (integrable_indicator_iff hLm.measurableSet).2 (integrableOn_const hmL.ne)
     · by_cases hy : (y : Fin n → ℝ) ∈ L
       · rw [Set.indicator_of_mem (show y ∈ (Subtype.val : Ω → Fin n → ℝ) ⁻¹' L from hy)]
         exact hM y
@@ -329,7 +319,7 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     refine tendsto_integral_of_dominated_convergence
       (((Subtype.val : Ω → Fin n → ℝ) ⁻¹' L).indicator fun _ => 3 * M) (fun j => ?_) ?_
       (fun j => Eventually.of_forall fun y => ?_) (Eventually.of_forall fun y => ?_)
-    · exact ((hsm j).continuous.comp continuous_subtype_val).aestronglyMeasurable
+    · exact ((hsm j).continuous.comp continuous_subtypeVal).aestronglyMeasurable
     · exact (integrable_indicator_iff hLm.measurableSet).2 (integrableOn_const hmL.ne)
     · by_cases hy : (y : Fin n → ℝ) ∈ L
       · rw [Set.indicator_of_mem (show y ∈ (Subtype.val : Ω → Fin n → ℝ) ⁻¹' L from hy)]
@@ -338,10 +328,9 @@ theorem WU2_riesz_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
           hψL j y hy, norm_zero]
     · exact ContDiffBump.convolution_tendsto_right_of_continuous hρ hφc (y : Fin n → ℝ)
   refine ⟨hIΩ.congr hdotae, hφint, ?_⟩
-  have hQL0 : ∫ x in (Ω : Set (Fin n → ℝ)), dot (b x (Gh x)) (Ψ x) =
-      ∫ x in L, dot (b x (Gh x)) (Ψ x) :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hLΩ
-      fun x hx => hzero x hx.2
+  have hQL0 : ∫ x in (Ω : Set (Fin n → ℝ)), dot (b x (Gh x)) (Ψ x) = ∫ x in L, dot (b x (Gh x))
+    (Ψ x) := setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Ω.isOpen.measurableSet hLΩ fun x hx
+    => hzero x hx.2
   rw [← integral_congr_ae hdotae, hQL0]
   refine tendsto_nhds_unique hconv ?_
   simp only [hidj]

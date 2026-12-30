@@ -573,7 +573,7 @@ lemma ana_eta (τ : ℍ) : AnalyticAt ℂ eta (τ:ℂ) :=
 
 lemma nearby_tau (τ : ℍ) : ∀ᶠ t : ℂ in 𝓝 (τ:ℂ), ∃ τ' : ℍ, t = τ' :=
   (eventually_mem_set.mpr
-    (isOpen_upperHalfPlaneSet.mem_nhds τ.2)).mono fun t ht => ⟨⟨t,ht⟩, rfl⟩
+    (isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos)).mono fun t ht => ⟨⟨t,ht⟩, rfl⟩
 
 lemma nearby_off (h : z ∉ lat τ) :
     ∀ᶠ p : ℂ × ℂ in 𝓝 ((τ:ℂ), z), ∃ t : ℍ, p.1 = t ∧ p.2 ∉ lat t := by

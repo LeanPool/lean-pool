@@ -122,8 +122,8 @@ running-scale negative Besov seminorm. -/
 theorem ofReal_negBesovLpDepthSeminorm_rpow_le (Q : TriadicCube d) (s : FractionalOrder)
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     ENNReal.ofReal
-        (negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j ^ p.exponent.toReal) ≤
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
+        (negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j ^ p.exponent.toReal) ≤
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
         cubeEuclideanNegativeBesovDepthEnergy Q s p F j := by
   classical
   have ht : 0 < p.exponent.toReal := finiteLpExponent_toReal_pos p
@@ -136,8 +136,8 @@ theorem ofReal_negBesovLpDepthSeminorm_rpow_le (Q : TriadicCube d) (s : Fraction
   set S : ℝ≥0∞ := ∑ R ∈ D,
     (ENNReal.ofReal ‖cubeAverageVec R F.toField‖) ^ p.exponent.toReal with hS
   /- the depth seminorm, in closed fo -/
-  have hLHS : negBesovLpDepthSeminorm Q s.1 p.exponent.toReal F.toField j ^ p.exponent.toReal
-      = (3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ)) * M := by
+  have hLHS : negBesovLpDepthSeminorm Q s.val p.exponent.toReal F.toField j ^ p.exponent.toReal
+      = (3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ)) * M := by
     rw [negBesovLpDepthSeminorm_def, negBesovLpDepthMean_def,
       Real.mul_rpow (Real.rpow_nonneg (by norm_num) _) (Real.rpow_nonneg hMnn _),
       ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3), ← Real.rpow_mul hMnn,
@@ -179,54 +179,54 @@ theorem ofReal_negBesovLpDepthSeminorm_rpow_le (Q : TriadicCube d) (s : Fraction
     rw [descendantsAtScale_eq_descendantsAtDepth Q (by omega : Q.scale - (j : ℤ) ≤ Q.scale)]
     congr 1
     omega
-  have hexp : Real.rpow 3 (s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
-      (3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))) := by
-    change (3 : ℝ) ^ (s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))) = _
+  have hexp : Real.rpow 3 (s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))) =
+      (3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))) := by
+    change (3 : ℝ) ^ (s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ))) = _
     congr 1
     push_cast
     ring
   have hEnergy : cubeEuclideanNegativeBesovDepthEnergy Q s p F j =
-      ENNReal.ofReal ((3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) *
+      ENNReal.ofReal ((3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) *
         ((D.card : ℝ≥0∞))⁻¹ * S := by
     rw [cubeEuclideanNegativeBesovDepthEnergy,
       Finset.sum_attach (descendantsAtScale Q (Q.scale - (j : ℤ)))
         (fun R => (ENNReal.ofReal ‖cubeAverageVec R F.toField‖) ^ p.exponent.toReal),
       hscale, ← hS, hexp]
   /- the coefficient identi -/
-  have hcoeff : ENNReal.ofReal ((3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ))) *
+  have hcoeff : ENNReal.ofReal ((3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ))) *
       ENNReal.ofReal (Real.sqrt d ^ p.exponent.toReal) =
-      ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
-        ENNReal.ofReal ((3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) := by
-    have hR : gridScaleGauge d s.1 Q.scale ^ p.exponent.toReal *
-        (3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))) =
+      ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
+        ENNReal.ofReal ((3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) := by
+    have hR : gridScaleGauge d s.val Q.scale ^ p.exponent.toReal *
+        (3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))) =
         Real.sqrt d ^ p.exponent.toReal *
-          (3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ)) := by
-      have hsum : -s.1 * (Q.scale : ℝ) * p.exponent.toReal +
-          s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)) =
-          -s.1 * p.exponent.toReal * (j : ℝ) := by ring
+          (3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ)) := by
+      have hsum : -s.val * (Q.scale : ℝ) * p.exponent.toReal +
+          s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)) =
+          -s.val * p.exponent.toReal * (j : ℝ) := by ring
       rw [gridScaleGauge,
         Real.mul_rpow (Real.sqrt_nonneg _) (Real.rpow_nonneg (by norm_num) _),
         ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3), mul_assoc,
         ← Real.rpow_add (by norm_num : (0 : ℝ) < 3), hsum]
-    rw [ENNReal.ofReal_rpow_of_nonneg (gridScaleGauge_nonneg d s.1 Q.scale) ht.le,
+    rw [ENNReal.ofReal_rpow_of_nonneg (gridScaleGauge_nonneg d s.val Q.scale) ht.le,
       ← ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
       ← ENNReal.ofReal_mul
-        (Real.rpow_nonneg (gridScaleGauge_nonneg d s.1 Q.scale) p.exponent.toReal),
+        (Real.rpow_nonneg (gridScaleGauge_nonneg d s.val Q.scale) p.exponent.toReal),
       hR, mul_comm (Real.sqrt d ^ p.exponent.toReal)]
   /- assemb -/
   rw [hLHS, ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _), hEnergy]
-  calc ENNReal.ofReal ((3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ))) * ENNReal.ofReal M
-      ≤ ENNReal.ofReal ((3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ))) *
+  calc ENNReal.ofReal ((3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ))) * ENNReal.ofReal M
+      ≤ ENNReal.ofReal ((3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ))) *
           (ENNReal.ofReal (Real.sqrt d ^ p.exponent.toReal) * ((D.card : ℝ≥0∞)⁻¹ * S)) :=
         mul_le_mul' le_rfl hMbound
-    _ = (ENNReal.ofReal ((3 : ℝ) ^ (-s.1 * p.exponent.toReal * (j : ℝ))) *
+    _ = (ENNReal.ofReal ((3 : ℝ) ^ (-s.val * p.exponent.toReal * (j : ℝ))) *
           ENNReal.ofReal (Real.sqrt d ^ p.exponent.toReal)) * ((D.card : ℝ≥0∞)⁻¹ * S) := by
         ring
-    _ = (ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
-          ENNReal.ofReal ((3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))))) *
+    _ = (ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
+          ENNReal.ofReal ((3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ))))) *
           ((D.card : ℝ≥0∞)⁻¹ * S) := by rw [hcoeff]
-    _ = ENNReal.ofReal (gridScaleGauge d s.1 Q.scale) ^ p.exponent.toReal *
-          (ENNReal.ofReal ((3 : ℝ) ^ (s.1 * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) *
+    _ = ENNReal.ofReal (gridScaleGauge d s.val Q.scale) ^ p.exponent.toReal *
+          (ENNReal.ofReal ((3 : ℝ) ^ (s.val * p.exponent.toReal * ((Q.scale : ℝ) - (j : ℝ)))) *
             (D.card : ℝ≥0∞)⁻¹ * S) := by ring
 
 end

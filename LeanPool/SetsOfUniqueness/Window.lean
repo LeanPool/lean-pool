@@ -238,18 +238,18 @@ theorem exists_wiener_of_isWindow : ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → ℂ)
     simp only [h]; rw [hf.eq_zero _ (fun hx => by linarith [hx.2]), zero_mul]
   let G : C(𝕋, ℂ) := ⟨AddCircle.liftIco (2 * Real.pi) a h,
     AddCircle.liftIco_continuous (by rw [ha, hb]) hch.continuousOn⟩
-  have hG : ∀ n : ℤ, fourierCoeff G n =
+  have hG : ∀ n : ℤ, AddCircle.fourierCoeff G n =
       (2 * Real.pi)⁻¹ * ∫ x : ℝ, f x * Complex.exp ((κ - n) * x * Complex.I) := by
     intro n
-    have e1 : fourierCoeff G n =
-        fourierCoeff (AddCircle.liftIco (2 * Real.pi) a h) n := rfl
-    rw [e1, fourierCoeff_liftIco_eq, fourierCoeffOn_eq_integral,
+    have e1 : AddCircle.fourierCoeff G n =
+        AddCircle.fourierCoeff (AddCircle.liftIco (2 * Real.pi) a h) n := rfl
+    rw [e1, AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeffOn_eq_integral,
       add_sub_cancel_left]
-    have e2 : ∀ x : ℝ, (fourier (-n) (x : AddCircle (2 * Real.pi)) : ℂ) • h x =
+    have e2 : ∀ x : ℝ, (AddCircle.fourier (-n) (x : AddCircle (2 * Real.pi)) : ℂ) • h x =
         f x * Complex.exp ((κ - n) * x * Complex.I) := by
       intro x
       simp only [h, smul_eq_mul]
-      rw [fourier_coe_apply]
+      rw [AddCircle.fourier_coe_apply]
       have hpi' : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
       rw [mul_left_comm, ← Complex.exp_add]
       congr 2
@@ -261,7 +261,7 @@ theorem exists_wiener_of_isWindow : ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → ℂ)
     · simp only [Complex.real_smul, one_div]
     · intro x hx
       rw [hf.eq_zero x (fun hx' => hx ⟨hx'.1, by linarith [hx'.2]⟩), zero_mul]
-  have hb2 : ∀ n : ℤ, ‖fourierCoeff G n‖ ≤
+  have hb2 : ∀ n : ℤ, ‖AddCircle.fourierCoeff G n‖ ≤
       ((2 * Real.pi)⁻¹ * (4 * B)) * (ℓ / (1 + ℓ * |n - κ|) ^ 2) := by
     intro n
     rw [hG n, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
@@ -271,10 +271,10 @@ theorem exists_wiener_of_isWindow : ∃ C : ℝ, 0 < C ∧ ∀ (f : ℝ → ℂ)
     refine mul_le_mul_of_nonneg_left (this.trans (le_of_eq ?_)) (by positivity)
     rw [abs_sub_comm]; ring
   obtain ⟨s1, s2⟩ := tsum_decay_le ℓ κ hℓ
-  have hs : Summable fun n : ℤ => ‖fourierCoeff G n‖ :=
+  have hs : Summable fun n : ℤ => ‖AddCircle.fourierCoeff G n‖ :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hb2 (s1.mul_left _)
   refine ⟨⟨G, hs⟩, ?_, ?_, hG⟩
-  · calc wnorm ⟨G, hs⟩ = ∑' n : ℤ, ‖fourierCoeff G n‖ := rfl
+  · calc wnorm ⟨G, hs⟩ = ∑' n : ℤ, ‖AddCircle.fourierCoeff G n‖ := rfl
       _ ≤ ∑' n : ℤ, ((2 * Real.pi)⁻¹ * (4 * B)) * (ℓ / (1 + ℓ * |n - κ|) ^ 2) :=
           hs.tsum_le_tsum hb2 (s1.mul_left _)
       _ = ((2 * Real.pi)⁻¹ * (4 * B)) * ∑' n : ℤ, ℓ / (1 + ℓ * |n - κ|) ^ 2 := tsum_mul_left

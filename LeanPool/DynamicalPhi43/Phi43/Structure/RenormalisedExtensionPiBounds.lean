@@ -31,7 +31,7 @@ private theorem reg_pi (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)
         ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi C x
           (phi43CoordinateEquiv.symm a)) z := by
   change (if 0 < t then _ else 0) = _
-  simp only [ht, ite_true, LinearEquiv.coe_coe]
+  simp only [ht, ite_true, LinearEquiv.coe_toLinearMap]
 
 /-- The genuine canonical Model satisfies Pi bounds on its whole fixed-point cutoff. -/
 private theorem pi_bound (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)

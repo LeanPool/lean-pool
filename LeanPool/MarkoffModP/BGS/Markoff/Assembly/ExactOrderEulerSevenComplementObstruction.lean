@@ -46,7 +46,7 @@ theorem
     (c x : PuncturedMarkoffSurface (ZMod p))
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z)
     (hlinear : ∀ d : ℕ,
@@ -68,7 +68,7 @@ theorem
   have hbadNonempty : bad.Nonempty := ⟨x, hxBad⟩
   let orderMeasure : PuncturedMarkoffSurface (ZMod p) → ℕ := fun w =>
     maximalCoordinateRotationOrder
-      (normalizedPuncturedPointExactOrderEulerSeven w).1
+      (normalizedPuncturedPointExactOrderEulerSeven w).val
   obtain ⟨z, hzBad, hzMax⟩ :=
     Finset.exists_max_image bad orderMeasure hbadNonempty
   let d := orderMeasure z
@@ -81,12 +81,12 @@ theorem
   have hdPos : 0 < d := by
     have hfirstPos : 0 <
         rotationOrder
-          (normalizedPuncturedPointExactOrderEulerSeven z).1.u1 :=
+          (normalizedPuncturedPointExactOrderEulerSeven z).val.u1 :=
       rotationOrder_pos _
     exact hfirstPos.trans_le <| by
       simpa [d, orderMeasure] using
         rotationOrder_first_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointExactOrderEulerSeven z).1
+          (normalizedPuncturedPointExactOrderEulerSeven z).val
   have hnotBaseZ : ¬ SameNormalizedComponent
       (normalizedPuncturedPointExactOrderEulerSeven c)
       (normalizedPuncturedPointExactOrderEulerSeven z) := by
@@ -138,9 +138,9 @@ theorem
       exact hg
     have hwMax := hmax w hwBad
     change maximalCoordinateRotationOrder
-      (normalizedPuncturedPointExactOrderEulerSeven w).1 ≤ d at hwMax
+      (normalizedPuncturedPointExactOrderEulerSeven w).val ≤ d at hwMax
     rw [hwNormalized] at hwMax
-    have hincrease' : d < maximalCoordinateRotationOrder y.1 := by
+    have hincrease' : d < maximalCoordinateRotationOrder y.val := by
       simpa [d, orderMeasure] using hincrease
     exact (not_lt_of_ge hwMax) hincrease'
   have hbadSmall :
@@ -167,14 +167,14 @@ theorem
     have hwMax := hmax w hwBad
     have hfirst :
         rotationOrder
-            (normalizedPuncturedPointExactOrderEulerSeven w).1.u1 ≤ d :=
+            (normalizedPuncturedPointExactOrderEulerSeven w).val.u1 ≤ d :=
       (rotationOrder_first_le_maximalCoordinateRotationOrder
-        (normalizedPuncturedPointExactOrderEulerSeven w).1).trans hwMax
+        (normalizedPuncturedPointExactOrderEulerSeven w).val).trans hwMax
     have hsecond :
         rotationOrder
-            (normalizedPuncturedPointExactOrderEulerSeven w).1.u2 ≤ d :=
+            (normalizedPuncturedPointExactOrderEulerSeven w).val.u2 ≤ d :=
       (rotationOrder_second_le_maximalCoordinateRotationOrder
-        (normalizedPuncturedPointExactOrderEulerSeven w).1).trans hwMax
+        (normalizedPuncturedPointExactOrderEulerSeven w).val).trans hwMax
     change w ∈
       puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
         p (d + 1)
@@ -224,7 +224,7 @@ theorem
     (c : PuncturedMarkoffSurface (ZMod p))
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z)
     (hlinear : ∀ d : ℕ,

@@ -68,7 +68,7 @@ private theorem complexPair_null (ν : Measure Chart) (hν : ν ≪ chartLeb) :
   have ho : IsOpen chartSet :=
     (isOpen_lt continuous_const (continuous_apply (1 : Fin 4))).inter
       (isOpen_lt continuous_const (continuous_apply (3 : Fin 4)))
-  have em := MeasurableEmbedding.subtype_coe ho.measurableSet
+  have em := MeasurableEmbedding.subtypeVal ho.measurableSet
   have hv : QuasiMeasurePreserving ((↑) : Chart → Fin 4 → ℝ) ν volume := by
     refine ⟨em.measurable.aemeasurable,(hν.map em.measurable).trans ?_⟩
     change ((volume.comap ((↑) : Chart → Fin 4 → ℝ)).map _ ) ≪ volume
@@ -82,7 +82,7 @@ private theorem complexPair_null (ν : Measure Chart) (hν : ν ≪ chartLeb) :
 
 private theorem lifts_meas : Measurable lifts := by
   apply embedUp.measurable_comp_iff.mp
-  exact E.toContinuousLinearEquiv.symm.continuous.measurable.comp measurable_subtype_coe
+  exact E.toContinuousLinearEquiv.symm.continuous.measurable.comp measurable_subtypeVal
 
 private theorem to_native_pair (ν : Measure Chart) (hν : ν ≪ chartLeb) :
     ν.map lifts ≪ portArea.prod portArea := by

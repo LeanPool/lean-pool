@@ -174,7 +174,7 @@ theorem roundedContractionFactor_pow_budget_le_half_pow
   have hpow := pow_le_pow_left₀ hfactor hbase (32 * d ^ 3 * M)
   have hexp : (Real.exp (-x)) ^ (32 * d ^ 3 * M) =
       Real.exp (-(M : ℝ)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     dsimp only [x]
     have hdR : (0 : ℝ) < d := by exact_mod_cast hd
@@ -187,7 +187,7 @@ theorem roundedContractionFactor_pow_budget_le_half_pow
     _ = Real.exp (-(M : ℝ)) := hexp
     _ = Real.exp (-1) ^ M := by
       rw [show -(M : ℝ) = (M : ℝ) * (-1 : ℝ) by ring,
-        Real.exp_nat_mul]
+        Real.exp_natCast_mul]
     _ ≤ (1 / 2 : ℝ) ^ M :=
       pow_le_pow_left₀ (Real.exp_pos (-1)).le real_exp_neg_one_le_half M
 

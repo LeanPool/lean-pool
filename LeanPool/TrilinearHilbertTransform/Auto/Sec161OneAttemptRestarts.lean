@@ -361,7 +361,7 @@ theorem failure_cut (Hed : ℝ) (b1 b2 : ℕ)
   intro X
   have! hXF : X ⊆ bf.failedCells Hed b1 b2 ωp ωh := maximalDyadicCells_subset _ _
   have! hmemF : ∀ c ∈ bf.failedCells Hed b1 b2 ωp ωh,
-      ∃ c' : AdmCell A.G A.R A.treeDepth, c'.1 = c ∧
+      ∃ c' : AdmCell A.G A.R A.treeDepth, c'.val = c ∧
         ColorSetup.FailAt bf.admT (bf.tagDist Hed) (colorDegree A.famVtxBound) b1 b2 ωp ωh
           (some c' : bf.admT.Cell) := by
     intro c hc
@@ -389,7 +389,7 @@ theorem failure_cut (Hed : ℝ) (b1 b2 : ℕ)
       cases c with
       | none => exact absurd hx (Set.notMem_empty x)
       | some c =>
-        exact ⟨c.1, Finset.mem_image.mpr ⟨c, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩, rfl⟩,
+        exact ⟨c.val, Finset.mem_image.mpr ⟨c, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩, rfl⟩,
           hx⟩
   · rw [bf.admAt_of_mem hI] at hfail
     have! hIF : I ∈ bf.failedCells Hed b1 b2 ωp ωh :=
@@ -660,7 +660,7 @@ theorem exists_attempt (c Dst : ℕ) :
           (∀ e ∈ cat l, e.birth ∈ Tc ∧ e.rank ≤ fp.Lc + 5 ∧
             ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
               e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag) ∧
-          (∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1) ∧
+          (∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1) ∧
           (∀ I, ∀ r ≤ fp.Lc + 5,
             ((mainLabels A.G fp.Mc (bf.origCols l) (cat l) I r).card : ℝ) ≤ n r) ∧
           (cat l).length ≤ Tc.card * Tmax) ∧
@@ -1004,7 +1004,7 @@ theorem exists_leaf_modes (κ : LocalKernelClass) (c₀ : ℕ) :
       (cat : Fin 4 → List (CatCol bf.Vtx))
       (_hT : ∀ l, ∀ e ∈ cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
         e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-      (_htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.1 e.tag.1)
+      (_htag : ∀ l, ∀ e ∈ cat l, bf.occAvail e.tag.2.val e.tag.1)
       (mbs : ∀ l, bf.MainBudget (cat l)) (jj : Fin 4 → ℕ) (lsi : Fin 4 → List (ℕ × Bool))
       (d : bf.Vtx) (gset : Finset bf.Grp) (_hgset : ∀ G ∈ gset, ∃ I, fp.ActualUse G I)
       (_hanc : A.AncClosed) {K : ℕ} (blk : ℤ × ℤ → ℤ)
@@ -1042,16 +1042,16 @@ theorem exists_leaf_modes (κ : LocalKernelClass) (c₀ : ℕ) :
     hC δ hδ hδ' hdδ H hHs hdz hCz hHδ δc hδc N CF hN0 hCF hN hδcN hnorm
   set n := Fintype.card (bf.Lab ⊕ Fin fp.Mc)
   -- the offsets, by the majorant of the physical errors
-  set! zc : Fin 4 × gset → ChartTag := fun i => bf.vtag (bf.grpCenter d i.2.1) with hzc
-  have hpath' : ∀ y, ∑ i : Fin 4 × gset, ((U i.1 i.2.1).filter fun I : ℤ × ℤ =>
+  set! zc : Fin 4 × gset → ChartTag := fun i => bf.vtag (bf.grpCenter d i.2.val) with hzc
+  have hpath' : ∀ y, ∑ i : Fin 4 × gset, ((U i.1 i.2.val).filter fun I : ℤ × ℤ =>
       y ∈ dyadicGridCell A.G I.1 I.2).card ≤ Nuse := fun y => by
     rw [Fintype.sum_prod_type]
     refine le_of_eq_of_le (Finset.sum_congr rfl fun l _ => ?_) (hpath y)
     exact Finset.sum_coe_sort gset (fun G => ((U l G).filter fun I : ℤ × ℤ =>
       y ∈ dyadicGridCell A.G I.1 I.2).card)
   obtain ⟨ρ, hρ, herr⟩ := fp.physical_error_used (ι := Fin 4 × gset) (fun i => i.1)
-    (fun i => cat i.1) (fun i => mbs i.1) (fun i => i.2.1) (fun i => jj i.1) (fun i => lsi i.1)
-    (fun _ => d) zc hanc blk hblk (fun i => U i.1 i.2.1) (fun i I hI => hU i.1 i.2.1 I hI)
+    (fun i => cat i.1) (fun i => mbs i.1) (fun i => i.2.val) (fun i => jj i.1) (fun i => lsi i.1)
+    (fun _ => d) zc hanc blk hblk (fun i => U i.1 i.2.val) (fun i I hI => hU i.1 i.2.val I hI)
     hpath' hδ hδ'
     (dmax := dB) (fun i => hdim _) hdδ hN0 hCF (fun i I hI => hN i.1 I hI) hnorm
   -- the mode systems at the selected offsets
@@ -1100,16 +1100,16 @@ theorem exists_leaf_modes (κ : LocalKernelClass) (c₀ : ℕ) :
       exact ⟨fun p => p.elim, rfl,
         fun V => Finset.eq_empty_of_forall_notMem fun m _ => Empty.elim m⟩
     exact key _ e
-  · have! h := herr (fun i => (MsL i.1 i.2.1).1) (fun i => (MsL i.1 i.2.1).2)
+  · have! h := herr (fun i => (MsL i.1 i.2.val).1) (fun i => (MsL i.1 i.2.val).2)
       (fun i m => by
-        rw [hMsL i.1 i.2.1 i.2.2]
-        exact (hP i.1 i.2.1 i.2.2).2.1 m)
+        rw [hMsL i.1 i.2.val i.2.property]
+        exact (hP i.1 i.2.val i.2.property).2.1 m)
       (fun i y => by
-        rw [hMsL i.1 i.2.1 i.2.2]
-        exact (hP i.1 i.2.1 i.2.2).2.2.2 y)
+        rw [hMsL i.1 i.2.val i.2.property]
+        exact (hP i.1 i.2.val i.2.property).2.2.2 y)
       (fun i => by
-        rw [hMsL i.1 i.2.1 i.2.2]
-        exact (hP i.1 i.2.1 i.2.2).2.2.1)
+        rw [hMsL i.1 i.2.val i.2.property]
+        exact (hP i.1 i.2.val i.2.property).2.2.1)
     rw [Fintype.sum_prod_type] at h
     refine le_of_eq_of_le (Finset.sum_congr rfl fun l _ => ?_) h
     exact (Finset.sum_coe_sort gset (fun G => ∑ I ∈ U l G, ∫ y in dyadicGridCell A.G I.1 I.2,
@@ -1242,7 +1242,7 @@ end ActiveSetup.BasicFamilies.FamParams
 /-- An ancestor of a cell in the admission tree contains it (the converse of `admTree_anc`). -/
 theorem admTree_anc_cell {G : RealDyadicGrid} {R : ℤ × ℤ} {N : ℕ} {Λ : Type*} [Fintype Λ]
     (av : ℤ × ℤ → Λ → Prop) {I J : AdmCell G R N} (h : (admTree av).Anc (some J) (some I)) :
-    dyadicGridCell G I.1.1 I.1.2 ⊆ dyadicGridCell G J.1.1 J.1.2 := by
+    dyadicGridCell G I.val.1 I.val.2 ⊆ dyadicGridCell G J.val.1 J.val.2 := by
   obtain ⟨n, hn⟩ := h
   induction n generalizing I with
   | zero =>
@@ -1250,20 +1250,20 @@ theorem admTree_anc_cell {G : RealDyadicGrid} {R : ℤ × ℤ} {N : ℕ} {Λ : T
     rw [hIJ]
   | succ n ih =>
     change (admTree av).par^[n] ((admTree av).par (some I)) = some J at hn
-    by_cases hIR : I.1 = R
+    by_cases hIR : I.val = R
     · have hpar : (admTree av).par (some I) = (none : Option (AdmCell G R N)) := by
         change admPar (some I) = none
         simp only [admPar, hIR, ↓reduceDIte]
       have hfix : (admTree av).par (none : Option (AdmCell G R N)) = none := rfl
       rw [hpar, Function.iterate_fixed hfix] at hn
       exact absurd hn (by simp)
-    · set P : AdmCell G R N := ⟨dyadicParent G I.1, admParent_mem I hIR⟩ with hP
+    · set P : AdmCell G R N := ⟨dyadicParent G I.val, admParent_mem I hIR⟩ with hP
       have hpar : (admTree av).par (some I) = some P := by
         change admPar (some I) = some P
         simp only [admPar, hIR, ↓reduceDIte]
         rfl
       rw [hpar] at hn
-      exact (dyadicParent_subset G I.1).trans (ih hn)
+      exact (dyadicParent_subset G I.val).trans (ih hn)
 
 namespace ActiveSetup.BasicFamilies.FamParams
 variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} {bf : A.BasicFamilies}
@@ -1290,9 +1290,9 @@ theorem grp_mem_path_of_mode (hanc : A.AncClosed) {l : Fin 4} {s : List (CatCol 
   | none => exact absurd hv₀ (Finset.notMem_empty v₀)
   | some J =>
     have hJ := admTree_anc_cell (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail hanc₀
-    have hJc : J.1 ∈ A.cells := hanc _ hI₀ J.1 hJ (admCell_sub J)
+    have hJc : J.val ∈ A.cells := hanc _ hI₀ J.val hJ (admCell_sub J)
     refine Finset.mem_image.mpr ⟨(some J, v₀), Finset.mem_filter.mpr
-      ⟨Finset.mem_product.mpr ⟨Finset.mem_image.mpr ⟨J.1, Finset.mem_filter.mpr
+      ⟨Finset.mem_product.mpr ⟨Finset.mem_image.mpr ⟨J.val, Finset.mem_filter.mpr
         ⟨hJc, hJ hy⟩, ?_⟩, Finset.mem_univ _⟩, hv₀⟩, hgrp⟩
     rw [bf.admAt_of_mem hJc]
 
@@ -1427,12 +1427,12 @@ block of the family (the first export of `first_top_count_main`, per group with 
 integer). -/
 theorem repAt_of_family (D : fp.SideInput) (qG : bf.Grp → ℕ)
     (L : ∀ l G, LiftData (bf.Lab ⊕ Fin fp.Mc) (D.Ms l G).Md) (l : Fin 4) (gset : Finset bf.Grp)
-    (Bs : Finset ℤ) (c : ∀ G : gset, ℤ → ℤ × ℤ → (D.Ms l G.1).Md → ℂ)
+    (Bs : Finset ℤ) (c : ∀ G : gset, ℤ → ℤ × ℤ → (D.Ms l G.val).Md → ℂ)
     (hc : ∀ G (hG : G ∈ gset), D.c l G = c ⟨G, hG⟩)
-    (hrep : ∀ G : gset, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV G.1 b D.S.K,
-      (D.Ms l G.1).frozenEval (D.S.withQ0 (qG G.1)) b J (c G b J) =
+    (hrep : ∀ G : gset, ∀ b ∈ Bs, ∀ J ∈ fp.retainedV G.val b D.S.K,
+      (D.Ms l G.val).frozenEval (D.S.withQ0 (qG G.val)) b J (c G b J) =
         columnL2Restriction (dyadicGridCell A.G J.1 J.2) (dyadicGridCell_measurable A.G J.1 J.2)
-          ((L l G.1).op (fp.frozenZ l (D.cat l) (D.mbs l) G.1 (D.Lf.role l) (D.Lf.layers l)
+          ((L l G.val).op (fp.frozenZ l (D.cat l) (D.mbs l) G.val (D.Lf.role l) (D.Lf.layers l)
             (b - 4 * D.S.K))))
     {G : bf.Grp} (hG : G ∈ gset) {I : ℤ × ℤ} (hI : A.blkStart D.S.K I.1 ∈ Bs) :
     (D.withQ0 (qG G)).RepAt L l G I := by
@@ -1446,10 +1446,10 @@ open Classical in
 /-- The linear-side bound of a family of groups over the blocks `R + K β`, `β < B_n`, in the form of
 the side input (the hypothesis `hlin` of `core_reduction_leaf`). -/
 theorem hlin_of_family (D : fp.SideInput) (qG : bf.Grp → ℕ) (l : Fin 4) (gset : Finset bf.Grp)
-    (Bn : ℕ) (c : ∀ G : gset, ℤ → ℤ × ℤ → (D.Ms l G.1).Md → ℂ)
+    (Bn : ℕ) (c : ∀ G : gset, ℤ → ℤ × ℤ → (D.Ms l G.val).Md → ℂ)
     (hc : ∀ G (hG : G ∈ gset), D.c l G = c ⟨G, hG⟩) {V : ℝ}
     (hVE : ∑ G : gset, ∑ b ∈ (Finset.range Bn).image (fun β : ℕ => A.R.1 + ((D.S.K * β : ℕ) : ℤ)),
-      ‖(D.Ms l G.1).blockSide (D.S.withQ0 (qG G.1)) D.hA D.SP b (fp.retainedV G.1 b D.S.K)
+      ‖(D.Ms l G.val).blockSide (D.S.withQ0 (qG G.val)) D.hA D.SP b (fp.retainedV G.val b D.S.K)
         (c G b)‖ ^ 2 ≤ V) :
     ∑ G ∈ gset, ∑ β ∈ Finset.range Bn, ‖(D.Ms l G).blockSide (D.S.withQ0 (qG G)) D.hA D.SP
         (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) (fp.retainedV G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) D.S.K)
@@ -1464,7 +1464,7 @@ theorem hlin_of_family (D : fp.SideInput) (qG : bf.Grp → ℕ) (l : Fin 4) (gse
   refine le_trans (le_of_eq ?_) hVE
   rw [← Finset.sum_coe_sort gset]
   refine Finset.sum_congr rfl fun G _ => ?_
-  rw [Finset.sum_image fun β hβ β' hβ' h => hinj hβ hβ' h, hc G.1 G.2]
+  rw [Finset.sum_image fun β hβ β' hβ' h => hinj hβ hβ' h, hc G.val G.property]
 
 end SideInput
 
@@ -1849,7 +1849,7 @@ theorem mainLabelsM_append_highRank {V : Type} [Fintype V] {Tg : Type*} (Gd : Re
 
 /-- A present vertex at an active cell is an available occurrence at its admission cell. -/
 theorem occAvail_of_mem_X {I : ℤ × ℤ} (hI : I ∈ A.cells) {x : bf.Vtx}
-    (hx : x ∈ bf.admT.X (bf.admAt I)) : bf.occAvail x.2.1 x.1 := by
+    (hx : x ∈ bf.admT.X (bf.admAt I)) : bf.occAvail x.2.val x.1 := by
   rw [bf.admAt_of_mem hI] at hx
   change x ∈ admPresent bf.occAvail ⟨I, A.cells_mem_tree hI⟩ at hx
   obtain ⟨hne, hx2⟩ := (mem_admPresent bf.occAvail).mp hx
@@ -1875,7 +1875,7 @@ noncomputable def ballDataAppend (t : Fin 4 → List (CatCol bf.Vtx))
     (B : (D.toLeafQ qG).BallData gset)
     (hT : ∀ l, ∀ e ∈ t l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ t l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ t l, bf.occAvail e.tag.2.val e.tag.1)
     (ht : ∀ l, ∀ e ∈ t l, fp.brank (D.Lf.role l) < e.rank) :
     ((D.appendCat t mb').toLeafQ qG).BallData gset where
   hT := fun l e he => by
@@ -1894,13 +1894,13 @@ noncomputable def ballDataAppend (t : Fin 4 → List (CatCol bf.Vtx))
     refine le_trans (le_of_eq ?_) h
     congr 1
     refine Finset.filter_congr fun q _ => ?_
-    change (∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+    change (∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
         y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l ++ t l) I (fp.brank (D.Lf.role l))
-          (fp.bmask I q.1.1 (D.Lf.role l) (p + 1)) (B.dv l)) ↔ (∃ I ∈ A.cells,
-        (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
+          (fp.bmask I q.1.val (D.Lf.role l) (p + 1)) (B.dv l)) ↔ (∃ I ∈ A.cells,
+        (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (D.cat l) I (fp.brank (D.Lf.role l))
-          (fp.bmask I q.1.1 (D.Lf.role l) (p + 1)) (B.dv l))
+          (fp.bmask I q.1.val (D.Lf.role l) (p + 1)) (B.dv l))
     simp only [mainLabelsM_append_highRank A.G fp.Mc (bf.origCols l) (D.cat l) (t l) _ _ _ _
       (ht l)]
 
@@ -1932,7 +1932,7 @@ theorem bandJumpM_le (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s) (n c : �
     ring
   have! hE2 : E ^ 2 = Real.exp (2 * (1024 * (c + 1) * (1024 * (c + 1) + c + 7) *
       (1 + Real.log (2 * k)) ^ 2)) := by
-    rw [hE, ← Real.exp_nat_mul]
+    rw [hE, ← Real.exp_natCast_mul]
     push_cast
     ring_nf
   unfold bandJumpM
@@ -2175,7 +2175,7 @@ theorem classNode_mem_succNodes {G : bf.Grp} {I : ℤ × ℤ} {j : Fin 4} {h : �
       exact Finset.mem_image.mpr ⟨x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hnc⟩, hKx.symm⟩
     · exact absurd hKc (Finset.notMem_empty _)
   have! hxm : x ∈ C.F h m := by
-    have! h1 : x.1 ∈ F := by
+    have! h1 : x.val ∈ F := by
       rw [← hFx]
       exact Finset.mem_map_of_mem _ (C.E_le_F h x (C.E_self h x))
     rw [← hmF] at h1

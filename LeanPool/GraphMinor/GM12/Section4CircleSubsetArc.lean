@@ -38,7 +38,7 @@ theorem exists_arc_containing_compact_circle_subset
   obtain ⟨φ⟩ := hC
   let T : Set Circle := (fun w : Circle => (φ w).val) ⁻¹' F
   have hTc : IsClosed T := hF.isClosed.preimage
-    (continuous_subtype_val.comp φ.continuous)
+    (continuous_subtypeVal.comp φ.continuous)
   let z : Circle := φ.symm ⟨p, hp⟩
   have hz : z ∉ T := by simpa [T, z] using hpF
   obtain ⟨x, hx, y, hy, hxy⟩ := hne
@@ -56,16 +56,16 @@ theorem exists_arc_containing_compact_circle_subset
     rcases hwab with ⟨t, rfl⟩ | hw
     · by_cases h0 : t = 0
       · subst t
-        exact ⟨0, hab.3⟩
+        exact ⟨0, hab.zero⟩
       by_cases h1 : t = 1
       · subst t
-        exact ⟨1, hab.4⟩
+        exact ⟨1, hab.one⟩
       exact False.elim (hint t h0 h1 hw)
     · exact hw
   let g : unitInterval → S := fun t => (φ (b t)).val
   have hg : IsArcMap g :=
-    ⟨(continuous_subtype_val.comp φ.continuous).comp hab.2.1,
-      fun s t h => hab.2.2 (φ.injective (Subtype.ext h))⟩
+    ⟨(continuous_subtypeVal.comp φ.continuous).comp hab.arc_right.1,
+      fun s t h => hab.arc_right.2 (φ.injective (Subtype.ext h))⟩
   refine ⟨range g, g 0, g 1, hg.isLineWithEnds, ?_, ?_⟩
   · intro w hw
     have hwT : φ.symm ⟨w, hFC hw⟩ ∈ T := by simpa [T] using hw
@@ -87,7 +87,7 @@ theorem exists_arc_containing_nonempty_compact_circle_subset
   · obtain ⟨q, hq⟩ := hne
     have hqp : q ≠ p := fun h => hpF (h ▸ hq)
     obtain ⟨a, b, hab, ha, hb, hr⟩ := hC.exists_arcs (hFC hq) hp hqp
-    refine ⟨range a, a 0, a 1, hab.1.isLineWithEnds, ?_, ?_⟩
+    refine ⟨range a, a 0, a 1, hab.arc_left.isLineWithEnds, ?_, ?_⟩
     · intro w hw
       exact ⟨0, ha.trans (hs hq hw)⟩
     · exact subset_union_left.trans hr.subset

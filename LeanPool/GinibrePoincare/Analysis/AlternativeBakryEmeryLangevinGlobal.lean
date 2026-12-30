@@ -82,10 +82,10 @@ def bkWeightedVolterra (g : E → E) (hg : Continuous g) (N : ℝ → E)
     have hi : Continuous (fun s => g (Real.exp (L*s) • bkWeightedExtension T hT X s + N s)) :=
       hg.comp (((Real.continuous_exp.comp (continuous_const.mul continuous_id)).smul
         (bkWeightedExtension_continuous T hT X)).add hN)
-    exact (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)).smul
+    exact (Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal)).smul
       (continuous_const.add ((intervalIntegral.differentiable_integral_of_continuous
           hi).continuous.comp
-        continuous_subtype_val))
+        continuous_subtypeVal))
 
 lemma bkWeightedVolterra_lipschitz (g : E → E) {K : ℝ≥0} (hg : LipschitzWith K g)
     (N : ℝ → E) (hN : Continuous N) (z : E) (T : ℝ) (hT : 0 ≤ T)

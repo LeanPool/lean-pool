@@ -73,8 +73,8 @@ theorem walkVecLaw_zeta_eq_length (μ : PMF ℕ) (m : ℕ) (A : Set PlaneTree) :
     simp only [Set.mem_ofPred_eq]
     tauto
   rw [walkVecLaw_eq_tsum μ hA hAB]
-  have h1 : ∑' x : A', walkWeight μ x.1 = ∑' x : excursionSet m,
-      walkWeight μ x.1 * (ofSeq x.1).elim 0 (A.indicator 1) := by
+  have h1 : ∑' x : A', walkWeight μ x.val = ∑' x : excursionSet m,
+      walkWeight μ x.val * (ofSeq x.val).elim 0 (A.indicator 1) := by
     rw [tsum_subtype A' (walkWeight μ), tsum_subtype (excursionSet m)
       (fun x => walkWeight μ x * (ofSeq x).elim 0 (A.indicator 1))]
     refine tsum_congr fun x => ?_
@@ -96,7 +96,7 @@ theorem walkVecLaw_zeta_eq_length (μ : PMF ℕ) (m : ℕ) (A : Set PlaneTree) :
     · have : x ∉ A' := fun h => hx h.1
       rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem this]
   have h2 : ∑' T : {T : PlaneTree // T.vertexCount = m},
-      weight μ T.1 * (ofSeq T.1.dfsSeq).elim 0 (A.indicator 1) =
+      weight μ T.val * (ofSeq T.val.dfsSeq).elim 0 (A.indicator 1) =
       ∑' T : PlaneTree, {T : PlaneTree | T.vertexCount = m}.indicator
         (fun T => weight μ T * (ofSeq T.dfsSeq).elim 0 (A.indicator 1)) T :=
     tsum_subtype {T : PlaneTree | T.vertexCount = m}

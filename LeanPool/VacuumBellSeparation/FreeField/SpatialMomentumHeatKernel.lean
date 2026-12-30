@@ -61,7 +61,7 @@ noncomputable def separatedMomentumHeatPairing (m : ℝ) (f g : SpatialTestFunct
   (((-1 / (4 * Real.sqrt Real.pi)) *
       (txy.1 ^ (-(3 / 2 : ℝ)) * Real.exp (-(m ^ 2) * txy.1)) *
         spatialHeatKernel txy.1 (txy.2.1 - txy.2.2) : ℝ) : ℂ) *
-      (f.1 txy.2.1 : ℂ) * (g.1 txy.2.2 : ℂ)
+      (f.val txy.2.1 : ℂ) * (g.val txy.2.2 : ℂ)
 
 theorem heatBesselIntegrand_two_nonneg (m r : ℝ) {t : ℝ} (ht : 0 < t) :
     0 ≤ heatBesselIntegrand 2 m r t := by
@@ -80,19 +80,19 @@ theorem heatBesselIntegrand_two_mono_radius (m : ℝ) {d r t : ℝ}
 
 theorem norm_separatedMomentumHeatPairing_le {m d : ℝ} (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖)
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖)
     {t : ℝ} (ht : 0 < t)
     (xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) :
     ‖separatedMomentumHeatPairing m f g (t, xy)‖ ≤
       ((1 / (32 * Real.pi ^ 2)) * heatBesselIntegrand 2 m d t) *
-        (‖f.1 xy.1‖ * ‖g.1 xy.2‖) := by
+        (‖f.val xy.1‖ * ‖g.val xy.2‖) := by
   simp only [separatedMomentumHeatPairing, spatialHeat_momentum_subordination_integrand ht,
     norm_mul, Complex.norm_real, Real.norm_eq_abs]
   rw [abs_neg, abs_of_nonneg (show 0 ≤ 1 / (32 * Real.pi ^ 2) by positivity),
     abs_of_nonneg (heatBesselIntegrand_two_nonneg _ _ ht)]
-  by_cases hf : f.1 xy.1 = 0
+  by_cases hf : f.val xy.1 = 0
   · simp [hf]
-  by_cases hg : g.1 xy.2 = 0
+  by_cases hg : g.val xy.2 = 0
   · simp [hg]
   have h := heatBesselIntegrand_two_mono_radius m hd.le (hsep _ _ hf hg) ht
   have hc := mul_le_mul_of_nonneg_left h (show 0 ≤ 1 / (32 * Real.pi ^ 2) by positivity)
@@ -101,18 +101,18 @@ theorem norm_separatedMomentumHeatPairing_le {m d : ℝ} (hd : 0 < d)
 
 theorem integrable_separatedMomentumHeatPairing {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     Integrable (separatedMomentumHeatPairing m f g)
       ((volume.restrict (Ioi (0 : ℝ))).prod (volume.prod volume)) := by
-  have hf : Integrable f.1 := f.2.1.continuous.integrable_of_hasCompactSupport f.2.2
-  have hg : Integrable g.1 := g.2.1.continuous.integrable_of_hasCompactSupport g.2.2
+  have hf : Integrable f.val := f.property.1.continuous.integrable_of_hasCompactSupport f.property.2
+  have hg : Integrable g.val := g.property.1.continuous.integrable_of_hasCompactSupport g.property.2
   have hmajor := ((integrableOn_heatBesselIntegrand 2 hm hd).const_mul
     (1 / (32 * Real.pi ^ 2))).mul_prod (hf.norm.mul_prod hg.norm)
   apply hmajor.mono'
   · exact (show Measurable (separatedMomentumHeatPairing m f g) by
       unfold separatedMomentumHeatPairing spatialHeatKernel
-      have hfm := f.2.1.continuous.measurable
-      have hgm := g.2.1.continuous.measurable
+      have hfm := f.property.1.continuous.measurable
+      have hgm := g.property.1.continuous.measurable
       fun_prop).aestronglyMeasurable
   · have htpos : ∀ᵐ txy : ℝ × (EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3))
         ∂((volume.restrict (Ioi (0 : ℝ))).prod (volume.prod volume)), 0 < txy.1 := by
@@ -124,15 +124,15 @@ theorem integrable_separatedMomentumHeatPairing {m d : ℝ} (hm : 0 < m) (hd : 0
 
 theorem integral_separatedMomentumHeatPairing_time {m d : ℝ} (hm : 0 < m) (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖)
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖)
     (xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3)) :
     (∫ t in Ioi (0 : ℝ), separatedMomentumHeatPairing m f g (t, xy)) =
       ((-(m ^ 2) / (4 * Real.pi ^ 2 * ‖xy.1 - xy.2‖ ^ 2) *
         besselKReal 2 (m * ‖xy.1 - xy.2‖) : ℝ) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) := by
-  by_cases hf : f.1 xy.1 = 0
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) := by
+  by_cases hf : f.val xy.1 = 0
   · simp [separatedMomentumHeatPairing, hf]
-  by_cases hg : g.1 xy.2 = 0
+  by_cases hg : g.val xy.2 = 0
   · simp [separatedMomentumHeatPairing, hg]
   have hxy : xy.1 - xy.2 ≠ 0 := norm_pos_iff.mp (hd.trans_le (hsep _ _ hf hg))
   simp only [separatedMomentumHeatPairing]

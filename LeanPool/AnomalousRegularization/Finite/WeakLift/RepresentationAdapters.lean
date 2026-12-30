@@ -52,8 +52,8 @@ theorem weak_encoding_mass {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ N J : ℕ} {�
     {G Gw : GenStage D ScalarH Dm b j₀} {law : BirthLaw}
     {ι : CompIn G.comps ≃ CompIn Gw.comps}
     (henc : IsWeakEncoding N J η law.rootMass law.rootReadout G Gw ι) (v : CompIn G.comps) :
-    Gw.mass law (ι v) = weakMass D N J η v.1 := by
-  change compMass D.q D.Λ law (ι v).1 = _
+    Gw.mass law (ι v) = weakMass D N J η v.val := by
+  change compMass D.q D.Λ law (ι v).val = _
   unfold compMass
   rw [henc.2.1 v]
   simpa only [List.map_nil, List.prod_nil, mul_one] using (henc.2.2.1 v).1
@@ -62,12 +62,12 @@ theorem weak_encoding_representation {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ N J
     {G Gw : GenStage D ScalarH Dm b j₀} {law : BirthLaw}
     {ι : CompIn G.comps ≃ CompIn Gw.comps}
     (henc : IsWeakEncoding N J η law.rootMass law.rootReadout G Gw ι)
-    (K : ℕ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    (K : ℕ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
     (r : Representation (CompSpace Gw.comps)) (hr : IsRepresentationAt e K r)
     (hvalue : r.value = compField (Gw.mass law) g) :
     IsRepresentationAt e K (r.map (compReindex ι.symm)) ∧
       (r.map (compReindex ι.symm)).value =
-        compField (fun v : CompIn G.comps => weakMass D N J η v.1) (fun x v => g x (ι v)) ∧
+        compField (fun v : CompIn G.comps => weakMass D N J η v.val) (fun x v => g x (ι v)) ∧
       representedSize s K e (r.map (compReindex ι.symm)) ≤ representedSize s K e r := by
   refine ⟨Readout.representation_map_isRepresentationAt r _ hr, ?_, ?_⟩
   · rw [Readout.representation_map_value, hvalue]

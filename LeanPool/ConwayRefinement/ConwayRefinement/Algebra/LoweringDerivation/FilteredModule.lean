@@ -92,7 +92,7 @@ theorem mem_finiteDegreeSubmodule_iff (x : R) :
     obtain ⟨n, rfl⟩ := hx α (by
       intro h
       exact (DFinsupp.mem_support_iff.mp hα) (Subtype.ext h))
-    exact mem_finiteDegreeSubmodule_of_mem 𝒜 (DirectSum.decompose 𝒜 x (n : NatOrdinal)).2
+    exact mem_finiteDegreeSubmodule_of_mem 𝒜 (DirectSum.decompose 𝒜 x (n : NatOrdinal)).property
 
 /-- The finite-degree part `A_{<ω} = ⨁_{n < ω} A_n`, a subalgebra of `A` since `m ⊕ n = m + n` for
 finite `m, n`. -/
@@ -141,7 +141,7 @@ theorem finiteDegreeComponent_add (n : ℕ) (a b : finiteDegreePart 𝒜) :
 
 theorem finiteDegreeComponent_mem_idealGE (n : ℕ) (a : finiteDegreePart 𝒜) :
     (finiteDegreeComponent 𝒜 n a : R) ∈ idealGE 𝒜 n :=
-  mem_idealGE_of_mem 𝒜 le_rfl (finiteDegreeComponent 𝒜 n a).2
+  mem_idealGE_of_mem 𝒜 le_rfl (finiteDegreeComponent 𝒜 n a).property
 
 /-- The finite degrees at which an element of `A_{<ω}` has a non-zero component. -/
 def finiteDegreeSupport (a : finiteDegreePart 𝒜) : Finset ℕ := by
@@ -165,7 +165,7 @@ theorem sum_finiteDegreeComponent (a : finiteDegreePart 𝒜) :
     (fun α ↦ (DirectSum.decompose 𝒜 (a : R) α : R)) ?_
   intro α hα hnot
   exfalso
-  obtain ⟨n, rfl⟩ := (mem_finiteDegreeSubmodule_iff 𝒜 a).mp a.2 α
+  obtain ⟨n, rfl⟩ := (mem_finiteDegreeSubmodule_iff 𝒜 a).mp a.property α
     (fun h ↦ (DFinsupp.mem_support_iff.mp hα) (Subtype.ext h))
   exact hnot ⟨n, rfl⟩
 
@@ -194,7 +194,7 @@ theorem finiteDegreeComponent_eq_zero_of_ne {m n : ℕ} (a : finiteDegreePart �
 
 /-- The inclusion `A_j → A_{<ω}`. -/
 def natInclusion (j : ℕ) : 𝒜 (j : NatOrdinal) →ₗ[E] finiteDegreePart 𝒜 where
-  toFun a := ⟨a, mem_finiteDegreePart_of_mem 𝒜 a.2⟩
+  toFun a := ⟨a, mem_finiteDegreePart_of_mem 𝒜 a.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -326,7 +326,7 @@ theorem gradeSectionMul_mem_idealGE (s : Fibre 𝒜 →ₗ[E] R) (j : ℕ)
   induction T using TensorProduct.inductionOn with
   | tmul a c =>
     rw [gradeSectionMul_tmul]
-    exact Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.2)
+    exact Ideal.mul_mem_right _ _ (mem_idealGE_of_mem 𝒜 le_rfl a.property)
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
 
 /-- For a section `s` of `π`, `μ_s(T)` represents `μ_j(T)`: its class modulo `I_{≥j+1}` is
@@ -347,7 +347,7 @@ theorem gradeSectionMul_lTensor_mem {s : Fibre 𝒜 →ₗ[E] R} (hs : IsGradedF
   induction T using TensorProduct.inductionOn with
   | tmul a c =>
     rw [LinearMap.lTensor_tmul, gradeSectionMul_tmul, Submodule.subtype_apply]
-    exact SetLike.mul_mem_graded a.2 (hs.mem c.2)
+    exact SetLike.mul_mem_graded a.property (hs.mem c.property)
   | add x y hx hy => rw [map_add, map_add]; exact add_mem hx hy
 
 /-- The submodule `(A_{<ω})_{≥j} ⊗_E A/I = ∑_{n ≥ j} A_n ⊗ A/I` of `A_{<ω} ⊗_E A/I`. -/
@@ -424,7 +424,7 @@ theorem map_tensorIdealGEFiltration {s : Fibre 𝒜 →ₗ[E] R} (hs : IsGradedF
     rw [← DirectSum.sum_support_decompose 𝒜 H]
     refine Submodule.sum_mem _ fun δ _ ↦ ?_
     exact mem_map_tensorIdealGEFiltration_of_mem_idealGE 𝒜 hs (δ.constantCoeff + 1) j
-      (by omega) _ (DirectSum.decompose 𝒜 H δ).2 (idealGE_isHomogeneous 𝒜 j δ hH)
+      (by omega) _ (DirectSum.decompose 𝒜 H δ).property (idealGE_isHomogeneous 𝒜 j δ hH)
 
 /-- Every tensor in `A_{<ω} ⊗_E A/I` is a finite sum of pieces `(ι_n ⊗ 1) t_n` with
 `t_n ∈ A_n ⊗ A/I`, `ι_n : A_n → A_{<ω}` the inclusion. -/

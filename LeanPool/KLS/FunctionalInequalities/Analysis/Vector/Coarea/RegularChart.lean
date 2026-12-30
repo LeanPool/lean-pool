@@ -99,9 +99,22 @@ carried isomorphically onto the target.  The inverse is explicit, so no dimensio
 def flattenVectorEquiv {ι : H →ₗᵢ[ℝ] V} {κ : K →ₗᵢ[ℝ] V} (hs : IsVectorGraphSplitting ι κ)
     {L : V →L[ℝ] W} (hker : L ∘L ι.toContinuousLinearMap = 0)
     (hQ : Function.Bijective (L ∘L κ.toContinuousLinearMap)) : V ≃L[ℝ] H × W :=
-  ContinuousLinearEquiv.equivOfInverse (flattenVectorCLM ι L) (unflattenVectorCLM ι κ hQ)
+  ContinuousLinearEquiv.ofContinuousLinearMap (flattenVectorCLM ι L) (unflattenVectorCLM ι κ hQ)
     (by
-      intro v
+      refine ContinuousLinearMap.ext ?_
+      rintro ⟨y, w⟩
+      have h1 : graphProj ι (ι y + κ ((normalEquiv hQ).symm w)) = y := hs.proj_left _ _
+      have h2 : L (ι y + κ ((normalEquiv hQ).symm w)) = w := by
+        have hzero : L (ι y) = 0 := by
+          have h := congrArg (fun T : H →L[ℝ] W => T y) hker
+          simpa using h
+        rw [map_add, hzero, zero_add, ← normalEquiv_apply hQ,
+          ContinuousLinearEquiv.apply_symm_apply]
+      change flattenVectorCLM ι L (unflattenVectorCLM ι κ hQ (y, w)) = (y, w)
+      simp only [unflattenVectorCLM_apply, flattenVectorCLM_apply]
+      rw [h1, h2])
+    (by
+      refine ContinuousLinearMap.ext fun v => ?_
       have hsplit := hs.split v
       have hzero : L (ι (graphProj ι v)) = 0 := by
         have h := congrArg (fun T : H →L[ℝ] W => T (graphProj ι v)) hker
@@ -112,17 +125,6 @@ def flattenVectorEquiv {ι : H →ₗᵢ[ℝ] V} {κ : K →ₗᵢ[ℝ] V} (hs :
       have hz : (normalEquiv hQ).symm (L v) = graphProj κ v := by
         rw [hL, ← normalEquiv_apply hQ, ContinuousLinearEquiv.symm_apply_apply]
       simpa [hz] using hsplit)
-    (by
-      rintro ⟨y, w⟩
-      have h1 : graphProj ι (ι y + κ ((normalEquiv hQ).symm w)) = y := hs.proj_left _ _
-      have h2 : L (ι y + κ ((normalEquiv hQ).symm w)) = w := by
-        have hzero : L (ι y) = 0 := by
-          have h := congrArg (fun T : H →L[ℝ] W => T y) hker
-          simpa using h
-        rw [map_add, hzero, zero_add, ← normalEquiv_apply hQ,
-          ContinuousLinearEquiv.apply_symm_apply]
-      simp only [unflattenVectorCLM_apply, flattenVectorCLM_apply]
-      rw [h1, h2])
 
 theorem coe_flattenVectorEquiv {ι : H →ₗᵢ[ℝ] V} {κ : K →ₗᵢ[ℝ] V}
     (hs : IsVectorGraphSplitting ι κ) {L : V →L[ℝ] W}
@@ -280,7 +282,7 @@ theorem bijective_comp_orthogonal_subtypeₗᵢ (L : V →L[ℝ] W)
     have hker : ((z : V) - (z' : V)) ∈ P := by
       simp only [hP, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, map_sub]
       simpa using sub_eq_zero.2 h
-    have hperp : ((z : V) - (z' : V)) ∈ (Pᗮ : Submodule ℝ V) := sub_mem z.2 z'.2
+    have hperp : ((z : V) - (z' : V)) ∈ (Pᗮ : Submodule ℝ V) := sub_mem z.property z'.property
     have : ((z : V) - (z' : V)) ∈ P ⊓ (Pᗮ : Submodule ℝ V) := ⟨hker, hperp⟩
     rw [Submodule.inf_orthogonal_eq_bot, Submodule.mem_bot] at this
     exact Subtype.ext (sub_eq_zero.1 this)

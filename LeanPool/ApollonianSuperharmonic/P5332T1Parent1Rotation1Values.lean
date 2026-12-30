@@ -55,6 +55,18 @@ private theorem hB :
 
 end ParentRotationValuesProof
 
+private theorem odometer_on_doubled_boundary (Q : FordFareyParameter) (u v : Int)
+    (hu : 0 ≤ u) (huq : u ≤ Q.q) (hv : 0 ≤ v) (hvq : v ≤ Q.q)
+    (hs : u ≤ 1 ∨ (Q.q : Int) - 1 ≤ u ∨ v ≤ 1 ∨ (Q.q : Int) - 1 ≤ v) :
+    FordOdometer Q ⟨u, v⟩ = IntegerCeilDiv (Q.p * u * v) Q.q
+      (by exact_mod_cast Q.q_pos.ne') := by
+  have laws := (Classical.choose_spec FordOdometerFamilyExistsUnique).1
+  change (∀ P x, P.q = 1 → FordOdometer P x = _) ∧ _ at laws
+  apply laws.2.1
+  change (0 ≤ u ∧ u ≤ (Q.q : Int) ∧ 0 ≤ v ∧ v ≤ (Q.q : Int)) ∧
+    ¬(2 ≤ u ∧ u ≤ (Q.q : Int)-2 ∧ 2 ≤ v ∧ v ≤ (Q.q : Int)-2)
+  omega
+
 theorem P5332T1Parent1Rotation1Values (P A : FordFareyParameter) (hq : 1 < P.q)
     (hAp : A.p = P.p₁) (hAq : A.q = P.q₁)
     (f : IntegerLatticeFunction) (B : Int) (x : GaussianInt)
@@ -87,17 +99,7 @@ theorem P5332T1Parent1Rotation1Values (P A : FordFareyParameter) (hq : 1 < P.q)
   have pp : P.p = P.p₁ + P.p₂ := P.sum_p
   have d1 : P.p₁ * (P.q : Int) - (P.q₁ : Int) * P.p = 1 := P.det₁
   have d2 : P.p₂ * (P.q : Int) - P.q₂ * P.p = -1 := P.det₂
-  have laws := (Classical.choose_spec FordOdometerFamilyExistsUnique).1
-  change (∀ P x, P.q = 1 → FordOdometer P x = _) ∧ _ at laws
-  have boundary (Q : FordFareyParameter) (u v : Int)
-      (hu : 0 ≤ u) (huq : u ≤ Q.q) (hv : 0 ≤ v) (hvq : v ≤ Q.q)
-      (hs : u ≤ 1 ∨ (Q.q : Int)-1 ≤ u ∨ v ≤ 1 ∨ (Q.q : Int)-1 ≤ v) :
-      FordOdometer Q ⟨u,v⟩ = IntegerCeilDiv (Q.p*u*v) Q.q
-        (by exact_mod_cast Q.q_pos.ne') := by
-    apply laws.2.1
-    change (0 ≤ u ∧ u ≤ (Q.q : Int) ∧ 0 ≤ v ∧ v ≤ (Q.q : Int)) ∧
-      ¬(2 ≤ u ∧ u ≤ (Q.q : Int)-2 ∧ 2 ≤ v ∧ v ≤ (Q.q : Int)-2)
-    omega
+  have boundary := odometer_on_doubled_boundary
   rcases x with ⟨X,Y⟩
   have hx0 := hx
   have hx'0 := hx'

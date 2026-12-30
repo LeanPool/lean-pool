@@ -177,11 +177,11 @@ theorem gammaDiffCompactSource_moment
       ((hsParabolicBoxHomeomorph (by linarith : L ≠ 0)).symm x)
       (Pi.single i 1) j‖ₑ ^ q ∂P ≤ _
   rw [hscale] at h
-  exact h.trans (ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal
+  exact h.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal
     (gammaDiffCompactSource_rpow_scale_le
       (L := L) (C := C) (d := parabolicSemigroup.scaleDist y x)
       (a := 𝒯.deg i - 𝒯.deg j + κbar) (A := A) hL hC
-      (parabolicSemigroup.scaleDist_nonneg _ _) (hA i j))))
+      (parabolicSemigroup.scaleDist_nonneg _ _) (hA i j))) q)
 
 theorem gammaDiffCompactSource_diffMoment
     (L κbar C ε θ : ℝ) (hL : 1 ≤ L) (hC : 0 ≤ C) (hε : 0 ≤ ε)
@@ -235,7 +235,7 @@ theorem gammaDiffCompactSource_diffMoment
           (𝒯.deg i - 𝒯.deg j + κbar)) :=
         mul_le_mul_of_nonneg_left hs (Real.rpow_nonneg hε θ)
       _ = _ := by ring
-  exact h.trans (ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal hs'))
+  exact h.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal hs') q)
 
 end RegularityStructures
 

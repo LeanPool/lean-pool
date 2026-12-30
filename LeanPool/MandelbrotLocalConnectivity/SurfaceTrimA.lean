@@ -176,14 +176,14 @@ theorem push {V D W : Set ℂ} (hV : IsOpen V) {P Q g : ℂ → ℂ} (hP : Diffe
     rintro ⟨x, hx⟩
     have h1 := (hP.analyticAt (hV.mem_nhds hx)).hasStrictDerivAt.hasStrictFDerivAt_equiv (hP' x hx)
     refine ⟨Subtype.val ⁻¹' (h1.toOpenPartialHomeomorph P).source, ?_, ?_⟩
-    · exact continuous_subtype_val.continuousAt.preimage_mem_nhds ((h1.toOpenPartialHomeomorph
+    · exact continuous_subtypeVal.continuousAt.preimage_mem_nhds ((h1.toOpenPartialHomeomorph
         P).open_source.mem_nhds h1.mem_toOpenPartialHomeomorph_source)
     · intro a ha b hb hab
       exact Subtype.ext ((h1.toOpenPartialHomeomorph P).injOn ha hb hab)
   have : PolishSpace V := hV.polishSpace
   obtain ⟨A', hA'm, hA'd, hA'u, hA'i⟩ := exists_pieces hloc
   let A : ℕ → Set ℂ := fun i => Subtype.val '' A' i ∩ D
-  have hAm : ∀ i, MeasurableSet (A i) := fun i => ((MeasurableEmbedding.subtype_coe
+  have hAm : ∀ i, MeasurableSet (A i) := fun i => ((MeasurableEmbedding.subtypeVal
       hV.measurableSet).measurableSet_image.2 (hA'm i)).inter hD
   have hAD : ∀ i, A i ⊆ D := fun i => inter_subset_right
   have hAV : ∀ i, A i ⊆ V := fun i => (hAD i).trans hDV
@@ -206,16 +206,16 @@ theorem push {V D W : Set ℂ} (hV : IsOpen V) {P Q g : ℂ → ℂ} (hP : Diffe
       ContinuousOn.measurableEmbedding (hAm i) (hQ.mono (hAV i)) (hQi i)
   have hPe : ∀ i, MeasurableEmbedding ((A i).domRestrict P) := fun i =>
       ContinuousOn.measurableEmbedding (hAm i) (hP.continuousOn.mono (hAV i)) (hPi i)
-  let r : ℕ → ℂ → ℝ≥0∞ := fun i => extend ((A i).domRestrict Q) (fun a => w a.1) 0
-  let r' : ℕ → ℂ → ℝ≥0∞ := fun i => extend ((A i).domRestrict P) (fun a => w a.1) 0
+  let r : ℕ → ℂ → ℝ≥0∞ := fun i => extend ((A i).domRestrict Q) (fun a => w a.val) 0
+  let r' : ℕ → ℂ → ℝ≥0∞ := fun i => extend ((A i).domRestrict P) (fun a => w a.val) 0
   have hr : ∀ i, Measurable (r i) := fun i => (hQe i).measurable_extend (hw.comp
-      measurable_subtype_coe) measurable_const
+      measurable_subtypeVal) measurable_const
   have hrQ : ∀ i, ∀ z ∈ A i, r i (Q z) = w z := fun i z hz => (hQe i).injective.extend_apply (fun
-      a : A i => w a.1) 0 ⟨z, hz⟩
+      a : A i => w a.val) 0 ⟨z, hz⟩
   have hrP : ∀ i, ∀ z ∈ A i, r' i (P z) = w z := fun i z hz => (hPe i).injective.extend_apply (fun
-      a : A i => w a.1) 0 ⟨z, hz⟩
+      a : A i => w a.val) 0 ⟨z, hz⟩
   have hr0 : ∀ i, ∀ y ∉ Q '' A i, r i y = 0 := fun i y hy => extend_apply' _ _ _ fun ⟨a, ha⟩
-      => hy ⟨a, a.2, ha⟩
+      => hy ⟨a, a.property, ha⟩
   have hdm : Measurable fun y => ENNReal.ofReal (fderiv ℝ g y).det :=
       (ContinuousLinearMap.continuous_det.measurable.comp (measurable_fderiv ℝ g)).ennreal_ofReal
   have hint : ∀ i, ∫⁻ y, r i y ∂(AN g W) ≤ ∫⁻ z in A i, σ z ^ 2 := by
@@ -700,7 +700,7 @@ theorem len_J (hh : 0 < h (D.src α)) : D.XH α.1 * h (D.src α) ≤ E.hi α - E
   have hCS := Walks.sq_lintegral_mul_le (volume.restrict (Qd X)) hf (measurable_const (a :=
       (1 : ℝ≥0∞)))
   simp only [mul_one, one_pow, lintegral_const, Measure.restrict_apply_univ, one_mul, hvol] at hCS
-  have h1 := (pow_le_pow_left' hI 2).trans (hCS.trans (mul_le_mul_left hsq _))
+  have h1 := (pow_le_pow_left hI 2).trans (hCS.trans (mul_le_mul_left hsq _))
   rw [← ENNReal.ofReal_mul (by linarith), ← ENNReal.ofReal_pow (by positivity), ←
       ENNReal.ofReal_mul (by nlinarith [E.lt α]),
     ENNReal.ofReal_le_ofReal_iff (by

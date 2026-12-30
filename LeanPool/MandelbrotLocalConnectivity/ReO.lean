@@ -176,16 +176,17 @@ theorem last_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) :
   rw [pow_one] at q1
   obtain ⟨k, k1, ⟨e⟩⟩ := enum2 (n (l * j)) q i (hQ.pos _)
   rw [← q2] at e
-  have hρ : ∀ x, S.ρ j (e x) ≠ 0 := fun x => (S.ρ_pos j _ (e x).2.1).ne'
-  have hρ' : ∀ x, S'.ρ j (e x) ≠ 0 := fun x => (S'.ρ_pos j _ (e x).2.1).ne'
+  have hρ : ∀ x, S.ρ j (e x) ≠ 0 := fun x => (S.ρ_pos j _ (e x).property.1).ne'
+  have hρ' : ∀ x, S'.ρ j (e x) ≠ 0 := fun x => (S'.ρ_pos j _ (e x).property.1).ne'
   have P := pce_last S hr hΛ hi e L0.ne' hρ
   have P' := pce_last S' hr hΛ hi e L0.ne' hρ'
   set a : Fin k → ℂ := fun x => pt c (e x) with ha
   set a' : Fin k → ℂ := fun x => pt c' (e x) with ha'
-  have aP : range a ⊆ Pts c (n (l * j + 1)) := by rintro _ ⟨x, rfl⟩; exact ⟨_, (e x).2.1, rfl⟩
+  have aP : range a ⊆ Pts c (n (l * j + 1)) := by rintro _ ⟨x, rfl⟩; exact ⟨_, (e x).property.1,
+                                                    rfl⟩
   have aP' : range a' ⊆ Pts c' (n (l * j + 1)) := by
     rintro _ ⟨x, rfl⟩
-    exact ⟨_, (e x).2.1, rfl⟩
+    exact ⟨_, (e x).property.1, rfl⟩
   have hXP : (Pts c (n (l * j + 1)))ᶜ ⊆ (range a)ᶜ := compl_subset_compl.2 aP
   have hXP' : (Pts c' (n (l * j + 1)))ᶜ ⊆ (range a')ᶜ := compl_subset_compl.2 aP'
   have hXO : (Orb c)ᶜ ⊆ (range a)ᶜ := compl_subset_compl.2 (aP.trans (pts_sub _ _))
@@ -194,7 +195,7 @@ theorem last_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) :
   have hX' : IsOpen (range a')ᶜ := (finite_range a').isClosed.isOpen_compl
   obtain ⟨B, p, h, hs⟩ := Rd.exists_cv (finite_range a)
   obtain ⟨B', p', h', hs'⟩ := Rd.exists_cv (finite_range a')
-  have Fa : ∀ x, F (a x) = a' x := fun x => hF.2.2.1 _ (e x).2.1
+  have Fa : ∀ x, F (a x) = a' x := fun x => hF.2.2.1 _ (e x).property.1
   have Fm : MapsTo F (range a)ᶜ (range a')ᶜ := fun z hz ⟨x, hx⟩ =>
     hz ⟨x, F.injective ((Fa x).trans hx)⟩
   obtain ⟨U, U2, U3⟩ :=
@@ -216,7 +217,7 @@ theorem last_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) :
         En B p (cat (hat S U j i) (S.σ j (e x))) s y ∧
           En B' p' (cat (hat S' U j i) (S'.σ j (e x))) (T s) y' :=
     fun x => by
-    obtain ⟨m1, m2⟩ := (e x).2
+    obtain ⟨m1, m2⟩ := (e x).property
     obtain ⟨u1, u2, u3⟩ := pa _ m1 m2
     obtain ⟨u1', u2', u3'⟩ := pa' _ m1 m2
     obtain ⟨y, hy⟩ := En.ex h hX u1 (u2.mono_right hXP) sB (sp.trans u3.symm)
@@ -228,7 +229,7 @@ theorem last_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) :
       h h' hT sB sp hF.1 Fa U3 (hat_pth hc S hQ hr hΛ hi U2 L0.ne')
       (by rw [Fo]; exact hat_pth hc' S' hQ hr hΛ hi U2 L0.ne')
       (fun x => by
-        obtain ⟨m1, m2⟩ := (e x).2
+        obtain ⟨m1, m2⟩ := (e x).property
         obtain ⟨y, y', hy, hy'⟩ := en x
         obtain ⟨-, -, -, a1, a2⟩ := hat_fac hc S hQ hr hΛ hi U2
         obtain ⟨-, -, -, a1', a2'⟩ := hat_fac hc' S' hQ hr hΛ hi U2
@@ -255,7 +256,7 @@ theorem last_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) :
         refine ⟨_, _, v, y, v', y', hy, v1, hy', v1', ev, ?_⟩
         have w1 :=
           Lnd.map (F := F) (P' := (range a')ᶜ) tl F.continuous fun z hz ⟨x', hx'⟩ =>
-            hz ⟨(e x').1, (e x').2.1, F.injective ((Fa x').trans hx')⟩
+            hz ⟨(e x').val, (e x').property.1, F.injective ((Fa x').trans hx')⟩
         exact
           (Lnd.trans w1 (Lnd.mono (hF.2.2.2 j le_rfl _ m1).1 hXP')).trans
             (Lnd.mono (Lnd.symm tl') hXP'))

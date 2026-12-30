@@ -243,7 +243,7 @@ theorem isClosed_disjointFamilyJumps {n k : ℕ} {ℓ : ℤ}
         rw [he]
         have hcoord (i : Fin n) (j : Fin (k + 1)) :
             Continuous (fun t : ∀ i, jumpSimplex (k + 1) (xy i) => (t i).val j) :=
-          (continuous_apply j).comp (continuous_subtype_val.comp (continuous_apply i))
+          (continuous_apply j).comp (continuous_subtypeVal.comp (continuous_apply i))
         have hc : IsClosed {t : ∀ i, jumpSimplex (k + 1) (xy i) |
             ∀ j : Fin k, (t a).val j.succ ≤
               max (xy b).val.1 ((t b).val j.castSucc)} := by

@@ -51,6 +51,6 @@ theorem repeatResidueWord_periodic {width word copies : ℕ} (hd : 0 < width)
   by
   rw [repeatResidueWord_testBit hw hi, small ⟨i % width, Nat.mod_lt _ hd⟩]
   apply periodic
-  simp only [Int.natCast_mod, Int.emod_emod]
+  simp only [Int.natCast_emod, Int.emod_emod]
 
 end Freely290

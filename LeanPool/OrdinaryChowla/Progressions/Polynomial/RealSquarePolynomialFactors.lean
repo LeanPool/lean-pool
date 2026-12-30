@@ -34,7 +34,7 @@ theorem realifiedSquarePolynomial_fst
         VectorPolynomial.map F.realification.squareFst.toLinearMap p := by
   apply coefficients.injective
   ext α
-  simp only [coefficients_map, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe]
+  simp only [coefficients_map, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap]
   have h := F.realifiedSquareEquiv_fst (F.realifiedSquareEquiv.symm (coefficients p α))
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
@@ -46,7 +46,7 @@ theorem realifiedSquarePolynomial_snd
         VectorPolynomial.map F.realification.squareSnd.toLinearMap p := by
   apply coefficients.injective
   ext α
-  simp only [coefficients_map, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe]
+  simp only [coefficients_map, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap]
   have h := F.realifiedSquareEquiv_snd (F.realifiedSquareEquiv.symm (coefficients p α))
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
@@ -194,7 +194,7 @@ theorem realAdaptedPolynomialMap_coefficient
     coefficients (F.realAdaptedPolynomialMap w x) α = (F.adaptedCoefficientMap w α).baseChange
       ℝ x := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul r p => rw [F.realAdaptedPolynomialMap_coefficient_tmul]; rfl
 
 include b ω hF in
@@ -412,7 +412,7 @@ theorem realSquarePolynomial_horizontal (r : F.squareFiltration.RealAdaptedPolyn
     coefficients (F.realAdaptedPolynomialMap w (F.realSquareFstPolynomialHom w r).coord -
       F.realAdaptedPolynomialMap w (F.realSquareSndPolynomialHom w r).coord) 0 ∈
         F.realification.layer 2 := by
-  rw [map_sub, Finsupp.sub_apply, F.realSquareFstPolynomialHom_polynomial,
+  rw [map_sub, sub_apply, F.realSquareFstPolynomialHom_polynomial,
     F.realSquareSndPolynomialHom_polynomial, coefficients_map, coefficients_map]
   exact F.realSquareDifference_mem_two _
 

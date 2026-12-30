@@ -243,7 +243,7 @@ theorem exists_cubic_exchanged_correlations :
   obtain ⟨Q, hQ, hQsize, hQcorr⟩ := exists_many_exchanged_derivative_correlations f g H hf hg hzero
     (Real.exp_pos (-q)) (Real.exp_pos (-q)) (by simpa only [ZMod.card] using hdense) hc
   have hprod : Real.exp (-q) * Real.exp (-q) ^ 2 = Real.exp (-(3 * q)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     norm_num
     ring

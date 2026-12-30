@@ -105,10 +105,10 @@ lemma closure (V : Submodule ℂ C(Y, ℂ)) {F : X → C(Y, ℂ)}
         Metric.uniformity_basis_dist.compactConvergenceUniformity).frequently_iff]
   rintro ⟨s,ε⟩ ⟨hs,he⟩
   have : CompactSpace s := isCompact_iff_compactSpace.mp hs
-  let r := ContinuousMap.compCLM ℂ ℂ (⟨_,continuous_subtype_val⟩ : C(s,Y))
+  let r := ContinuousMap.compCLM ℂ ℂ (⟨_,continuous_subtypeVal⟩ : C(s,Y))
   obtain ⟨C,hC⟩ := bd s hs
   have br (x) : ‖r (F x)‖ ≤ |C| :=
-    (ContinuousMap.norm_le _ (abs_nonneg _)).mpr fun y => (hC x y y.2).trans (le_abs_self C)
+    (ContinuousMap.norm_le _ (abs_nonneg _)).mpr fun y => (hC x y y.property).trans (le_abs_self C)
   have cl := compact_closure μ (V.map r.toLinearMap) (r.continuous.comp cf) br (fun y => by
     obtain ⟨g,hg,e⟩ := hg y
     exact ⟨r g,⟨g,hg,rfl⟩,fun t => e t⟩) x₀

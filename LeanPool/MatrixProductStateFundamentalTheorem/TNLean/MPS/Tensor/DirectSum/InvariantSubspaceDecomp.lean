@@ -227,7 +227,7 @@ theorem sameMPV_conj_unitary {α : Type*} (A : MPTensor α (Fin D))
     simp
   have h_mul_star : (U : Matrix (Fin D) (Fin D) ℂ) * star (U : Matrix _ _ ℂ) = 1 := by
     -- `U` lives in the unitary submonoid.
-    exact Unitary.mul_star_self_of_mem U.2
+    exact Unitary.mul_star_self_of_mem U.property
   -- Word evaluation is conjugated.
   have hEval :
       Kraus.evalWord
@@ -494,9 +494,7 @@ private theorem exists_twoBlock_decomp_of_lowerZero_aux [Finite α]
           = Matrix.trace (Kraus.evalWord A11raw w) + Matrix.trace (Kraus.evalWord A22raw w) := by
       -- Rewrite the evaluated word using `hEval_block`, then take traces.
       rw [hEval_block]
-      simpa using
-        (trace_fromBlocks_diag (ι₁ := S) (ι₂ := T)
-          (Kraus.evalWord A11raw w) (Kraus.evalWord A22raw w))
+      simp
     -- Express `mpv A₁` and `mpv A₂` via the direct blocks.
     have hmpv₁ : mpv A₁ σ = Matrix.trace (Kraus.evalWord A11raw w) := by
       have hEval₁ := MPSTensor.evalWord_reindex (D := n) (e := eS) (A := A11raw) w

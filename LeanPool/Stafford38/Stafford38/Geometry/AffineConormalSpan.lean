@@ -51,13 +51,21 @@ variable {k : Type*} [Field k] {n : ℕ}
 /-- The ambient tangent vector space of affine `n`-space. -/
 abbrev AffineTangentVector (k : Type*) (n : ℕ) := Fin n → k
 
+theorem sum_mul_tangent_add (c : Fin n → k) (u v : AffineTangentVector k n) :
+    ∑ i, c i * (u + v) i = ∑ i, c i * u i + ∑ i, c i * v i := by
+  simp [mul_add, Finset.sum_add_distrib]
+
+theorem sum_mul_tangent_smul (c : Fin n → k) (a : k) (v : AffineTangentVector k n) :
+    ∑ i, c i * (a • v) i = a • ∑ i, c i * v i := by
+  simp [mul_left_comm, Finset.mul_sum]
+
 /-- The differential of `f` at `y`, viewed as a linear functional on the
 ambient affine tangent space. -/
 def differentialCovector (y : Fin n → k) (f : MvPolynomial (Fin n) k) :
     Module.Dual k (AffineTangentVector k n) where
   toFun v := ∑ i, differentialAt y f i * v i
-  map_add' u v := by simp [mul_add, Finset.sum_add_distrib]
-  map_smul' a v := by simp [mul_assoc,  mul_comm, Finset.mul_sum]
+  map_add' := sum_mul_tangent_add (differentialAt y f)
+  map_smul' := sum_mul_tangent_smul (differentialAt y f)
 
 @[simp]
 theorem differentialCovector_apply (y : Fin n → k)
@@ -69,7 +77,7 @@ theorem differentialCovector_apply (y : Fin n → k)
 def equationCovectorSpan (y : Fin n → k)
     (I : Ideal (MvPolynomial (Fin n) k)) :
     Submodule k (Module.Dual k (AffineTangentVector k n)) :=
-  Submodule.span k (Set.range fun f : I ↦ differentialCovector y f.1)
+  Submodule.span k (Set.range fun f : I ↦ differentialCovector y f.val)
 
 /-- The embedded Zariski tangent space cut out by the first-order parts of all
 equations in `I`. -/
@@ -100,7 +108,7 @@ theorem mem_affineConormalSpace_iff_exists_finsupp
     (phi : Module.Dual k (AffineTangentVector k n)) :
     phi ∈ affineConormalSpace y I ↔
       ∃ c : I →₀ k,
-        Finsupp.linearCombination k (fun f : I ↦ differentialCovector y f.1) c = phi := by
+        Finsupp.linearCombination k (fun f : I ↦ differentialCovector y f.val) c = phi := by
   classical
   rw [affineConormalSpace_eq_equationCovectorSpan]
   exact Finsupp.mem_span_range_iff_exists_finsupp
@@ -109,8 +117,8 @@ theorem mem_affineConormalSpace_iff_exists_finsupp
 def coordinateCovector (xi : Fin n → k) :
     Module.Dual k (AffineTangentVector k n) where
   toFun v := ∑ i, xi i * v i
-  map_add' u v := by simp [mul_add, Finset.sum_add_distrib]
-  map_smul' a v := by simp [ mul_left_comm,  Finset.mul_sum]
+  map_add' := sum_mul_tangent_add xi
+  map_smul' := sum_mul_tangent_smul xi
 
 @[simp]
 theorem coordinateCovector_apply (xi v : Fin n → k) :
@@ -131,7 +139,7 @@ theorem coordinate_mem_affineConormalSpace_exists_finsupp
     (y xi : Fin n → k) (I : Ideal (MvPolynomial (Fin n) k)) :
     coordinateCovector xi ∈ affineConormalSpace y I →
       ∃ c : I →₀ k, ∀ i,
-        xi i = ∑ f ∈ c.support, c f * differentialAt y f.1 i := by
+        xi i = ∑ f ∈ c.support, c f * differentialAt y f.val i := by
   classical
   intro hxi
   obtain ⟨c, hc⟩ :=
@@ -150,7 +158,7 @@ theorem affineConormal_coordinatePoint_isCommonZero
     (y : Fin n → k)
     (hzero : ∀ g ∈ J, MvPolynomial.eval (zeroSectionPoint y) g = 0)
     (I : Ideal (MvPolynomial (Fin n) k))
-    (hlift : ∀ f : I, baseLift f.1 ∈ J)
+    (hlift : ∀ f : I, baseLift f.val ∈ J)
     (xi : Fin n → k)
     (hxi : coordinateCovector xi ∈ affineConormalSpace y I) :
     ∀ g ∈ J, MvPolynomial.eval (Sum.elim y xi) g = 0 := by
@@ -158,8 +166,8 @@ theorem affineConormal_coordinatePoint_isCommonZero
   obtain ⟨c, hc⟩ :=
     coordinate_mem_affineConormalSpace_exists_finsupp y xi I hxi
   let ι := {f : I // f ∈ c.support}
-  let equations : ι → MvPolynomial (Fin n) k := fun f ↦ f.1.1
-  let coefficients : ι → k := fun f ↦ c f.1
+  let equations : ι → MvPolynomial (Fin n) k := fun f ↦ f.val.val
+  let coefficients : ι → k := fun f ↦ c f.val
   have hpoint : differentialCombinationPoint y coefficients equations = Sum.elim y xi := by
     funext q
     rcases q with i | i
@@ -167,10 +175,10 @@ theorem affineConormal_coordinatePoint_isCommonZero
     · simp only [differentialCombinationPoint, coefficients, equations, Sum.elim_inr]
       rw [hc i]
       exact (Finset.sum_subtype c.support (by simp)
-        (fun f ↦ c f * differentialAt y f.1 i)).symm
+        (fun f ↦ c f * differentialAt y f.val i)).symm
   rw [← hpoint]
   exact differentialCombinationPoint_isCommonZero J hJ y hzero equations
-    (fun f ↦ hlift f.1) coefficients
+    (fun f ↦ hlift f.val) coefficients
 
 /-- Concrete characteristic-support form.  If `(y, eta)` lies in the reduced
 order support and the required base-relative Gabber fragment holds, then the
@@ -193,7 +201,7 @@ theorem reducedOrderSupport_affineConormal_coordinatePoint_isCommonZero
     (zeroSection_mem_of_mem_reducedOrderSupport_zeroSet k W y eta hpoint)
     (reducedOrderBaseIdeal k W)
   · intro f
-    exact (mem_reducedOrderBaseIdeal_iff k W f.1).mp f.2
+    exact (mem_reducedOrderBaseIdeal_iff k W f.val).mp f.property
   · exact hxi
 
 /-- Stronger contracted-base form: every equation-defined conormal covector
@@ -216,7 +224,7 @@ theorem reducedOrderBaseZero_affineConormal_coordinatePoint_isCommonZero
     (zeroSection_mem_of_mem_reducedOrderBaseZeroSet k W y hy)
     (reducedOrderBaseIdeal k W)
   · intro f
-    exact (mem_reducedOrderBaseIdeal_iff k W f.1).mp f.2
+    exact (mem_reducedOrderBaseIdeal_iff k W f.val).mp f.property
   · exact hxi
 
 

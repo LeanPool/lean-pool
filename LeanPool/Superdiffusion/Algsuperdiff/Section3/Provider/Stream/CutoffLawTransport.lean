@@ -72,7 +72,7 @@ variable {d : ℕ}
 carrier is a measurable embedding. -/
 theorem measurableEmbedding_cutoffSample_val :
     MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-  MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+  MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
 
 /-- Every subset of the shell-sequence carrier -- measurable or not -- pulls
 back along the sample inclusion with exactly its original mass.  This is the
@@ -103,10 +103,10 @@ theorem isBigOWith_cutoffSampleLaw_comp_val {M : ABKModel d} {Psi : ℝ → ℝ}
     {X : ShellSeq d → ℝ} {A : ℝ}
     (hX : IndependentSums.IsBigOWith M.P.toMeasure Psi X A) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure Psi
-      (fun omega : CutoffSample d => X omega.1) A := by
+      (fun omega : CutoffSample d => X omega.val) A := by
   intro t ht
   have hset : IndependentSums.upperTailEvent
-      (fun omega : CutoffSample d => X omega.1) (A * t) =
+      (fun omega : CutoffSample d => X omega.val) (A * t) =
       (Subtype.val : CutoffSample d → ShellSeq d) ⁻¹'
         IndependentSums.upperTailEvent X (A * t) := rfl
   rw [hset, measureReal_preimage_val_cutoffSampleLaw]
@@ -116,10 +116,10 @@ theorem isBigOWith_cutoffSampleLaw_comp_val {M : ABKModel d} {Psi : ℝ → ℝ}
 carrier, given only that it factors pointwise through the inclusion. -/
 theorem isBigOWith_cutoffSampleLaw_of_forall_eq_comp_val {M : ABKModel d}
     {Psi : ℝ → ℝ} {X : ShellSeq d → ℝ} {Y : CutoffSample d → ℝ} {A : ℝ}
-    (hY : ∀ omega : CutoffSample d, Y omega = X omega.1)
+    (hY : ∀ omega : CutoffSample d, Y omega = X omega.val)
     (hX : IndependentSums.IsBigOWith M.P.toMeasure Psi X A) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure Psi Y A := by
-  rw [show Y = fun omega : CutoffSample d => X omega.1 from funext hY]
+  rw [show Y = fun omega : CutoffSample d => X omega.val from funext hY]
   exact isBigOWith_cutoffSampleLaw_comp_val hX
 
 /-! ## The small-cube `L^∞` increment bounds on the cutoff law -/
@@ -130,7 +130,7 @@ theorem isBigOWith_gammaSigma_translatedIncrementSupBound_cutoffLaw
     (M : ABKModel d) {n m : ℤ} (hnm : n < m) (z : Vec d) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2)
-      (fun omega : CutoffSample d => translatedIncrementSupBound z n m omega.1)
+      (fun omega : CutoffSample d => translatedIncrementSupBound z n m omega.val)
       (streamLinftyConst d *
         min (Real.sqrt M.gamma⁻¹) (Real.sqrt ((m : ℝ) - (n : ℝ))) *
         (3 : ℝ) ^ (M.gamma * (m : ℝ))) :=

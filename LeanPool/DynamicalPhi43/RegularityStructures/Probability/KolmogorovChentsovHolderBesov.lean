@@ -32,7 +32,7 @@ theorem enorm_toHolderBesov (η : NegExponent) (f : C(Torus3, ℝ)) :
     _ = ENNReal.ofReal ((holderBesovENorm η f).toReal) := by
       rw [norm_toHolderBesov]
     _ = holderBesovENorm η f :=
-      ENNReal.ofReal_toReal (holderBesovENorm_lt_top η.2.le f).ne
+      ENNReal.ofReal_toReal (holderBesovENorm_lt_top η.property.le f).ne
 
 end RegularityStructures
 

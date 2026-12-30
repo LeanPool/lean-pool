@@ -1119,13 +1119,14 @@ theorem exists_martingale_mppRepresentation_isometry (hT : ∀ n, Measurable (T 
         ∫⁻ ω, ∫⁻ q in Iic t ×ˢ univ, ENNReal.ofReal (W ((q.1, ω), q.2) ^ 2)
           ∂(mppCompensator T Z P ω) ∂P) := by
   have hMm : Measurable (M ⊤) :=
-    ((hM.1 ⊤).mono ((mppFiltration hT hZ).le ⊤)).measurable
+    ((hM.stronglyAdapted ⊤).mono ((mppFiltration hT hZ).le ⊤)).measurable
   obtain ⟨W, hWm, hW, -, hrep, hiso, -⟩ :=
     exists_condExp_mppRepresentation_isometry hT hZ hinc hatom hexpl hMm hC0 hC
   have hrepM : ∀ t, t ≠ ⊤ → ∀ᵐ ω ∂P,
       M t ω = M 0 ω + mppCompensatedIntegral T Z P W (Iic t ×ˢ univ) ω := by
     intro t ht
-    filter_upwards [hT0, hM.2 t ⊤ le_top, hM.2 0 ⊤ zero_le, hrep t ht,
+    filter_upwards [hT0, hM.condExp_ae_eq (i := t) (j := ⊤) le_top,
+      hM.condExp_ae_eq (i := 0) (j := ⊤) zero_le, hrep t ht,
       hrep 0 ENNReal.zero_ne_top] with ω h0 h1 h2 h3 h4
     rw [← h1, ← h2, h3 (h0 ▸ zero_le), h4 h0.le, mppCompensatedIntegral_Iic_zero (hinc ω),
       add_zero]

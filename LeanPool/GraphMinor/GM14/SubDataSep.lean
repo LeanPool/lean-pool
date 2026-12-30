@@ -102,17 +102,17 @@ theorem finite_V (h : SubData G G₀ P) : V(G).Finite := by
   have hfinV₀ : V(G₀).Finite := h.finite_V₀
   have : Finite V(G₀) := hfinV₀.to_subtype
   have hfinE₀ : E(G₀).Finite := by
-    have hex : ∀ e : E(G₀), ∃ u v : V(G₀), G₀.IsLink e.1 u.1 v.1 := by
+    have hex : ∀ e : E(G₀), ∃ u v : V(G₀), G₀.IsLink e.val u.val v.val := by
       intro e
-      obtain ⟨u, v, hl, -⟩ := h.path e.1 e.2
+      obtain ⟨u, v, hl, -⟩ := h.path e.val e.property
       exact ⟨⟨u, hl.left_mem⟩, ⟨v, hl.right_mem⟩, hl⟩
     choose u v hlink using hex
     have hinj : Function.Injective (fun e : E(G₀) => (u e, v e)) := by
       intro e₁ e₂ heq
-      have h1 : (u e₁).1 = (u e₂).1 := congrArg (fun p => p.1.1) heq
-      have h2 : (v e₁).1 = (v e₂).1 := congrArg (fun p => p.2.1) heq
+      have h1 : (u e₁).val = (u e₂).val := congrArg (fun p => p.1.val) heq
+      have h2 : (v e₁).val = (v e₂).val := congrArg (fun p => p.2.val) heq
       apply Subtype.ext
-      exact h.simple.1.2 e₁.1 e₁.2 e₂.1 e₂.2 (u e₁).1 (v e₁).1 (hlink e₁)
+      exact h.simple.1.2 e₁.val e₁.property e₂.val e₂.property (u e₁).val (v e₁).val (hlink e₁)
         (h1 ▸ h2 ▸ hlink e₂)
     exact Finite.of_injective _ hinj
   rw [h.vunion]
@@ -651,11 +651,9 @@ private theorem middle_walk_edges_have_uniform_side
 
 /-- When `A ⊆ E(P e)` is nonempty and `(bdry G A).ncard ≤ 2`, `A` is the edge set of a subpath `Q`
 of `P e` between the two distinct vertices of `bdry G A`. -/
-theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
-    {A : Set β} (hA : A ⊆ E(P e)) (hc : (bdry G A).ncard ≤ 2) (hne : A.Nonempty) :
-    ∃ (x y : α) (Q : Graph α β),
-      x ≠ y ∧ bdry G A = {x, y} ∧ Q ≤ P e ∧
-      IsGraphPathWithEnds G Q x y ∧ A = E(Q) ∧ verts G A = V(Q) := by
+theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀)) {A : Set β} (hA : A ⊆ E(P
+    e)) (hc : (bdry G A).ncard ≤ 2) (hne : A.Nonempty) : ∃ (x y : α) (Q : Graph α β), x ≠ y ∧ bdry
+    G A = {x, y} ∧ Q ≤ P e ∧ IsGraphPathWithEnds G Q x y ∧ A = E(Q) ∧ verts G A = V(Q) := by
   obtain ⟨u, v, hl, ⟨hle, W, hs, hV, hE⟩, _, hcap⟩ := h.path e he
   obtain ⟨g₀, hg₀A⟩ := hne
   have hg₀W : g₀ ∈ W.edges := by
@@ -676,17 +674,15 @@ theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
   have hex_x : ∃ x ∈ W₁.support, x ∈ bdry G A := by
     by_cases hu_in : u ∈ verts G A
     · exact ⟨u, W₁.start_mem_support, hu_in, hu_out⟩
-    · obtain ⟨W₁G, hsupp₁, _⟩ := W₁.reverse.exists_transfer (G' := G)
-        (fun _ _ _ _ hlk => hlk.mono hle)
-        (fun z hz => hle.vertexSet_mono (W₁.reverse.mem_vertexSet_of_mem_support hz))
+    · obtain ⟨W₁G, hsupp₁, _⟩ := W₁.reverse.exists_transfer (G' := G) (fun _ _ _ _ hlk => hlk.mono
+        hle) (fun z hz => hle.vertexSet_mono (W₁.reverse.mem_vertexSet_of_mem_support hz))
       obtain ⟨x, hxG, _, hxbd⟩ := exists_bdry_of_walk W₁G hx₀_in hu_in
       rw [hsupp₁, GraphWalk.support_reverse, List.mem_reverse] at hxG
       exact ⟨x, hxG, hxbd⟩
   have hex_y : ∃ y ∈ W₂.support, y ∈ bdry G A := by
     by_cases hv_in : v ∈ verts G A
     · exact ⟨v, W₂.end_mem_support, hv_in, hv_out⟩
-    · obtain ⟨W₂G, hsupp₂, _⟩ := W₂.exists_transfer (G' := G)
-        (fun _ _ _ _ hlk => hlk.mono hle)
+    · obtain ⟨W₂G, hsupp₂, _⟩ := W₂.exists_transfer (G' := G) (fun _ _ _ _ hlk => hlk.mono hle)
         (fun z hz => hle.vertexSet_mono (W₂.mem_vertexSet_of_mem_support hz))
       obtain ⟨y, hyG, _, hybd⟩ := exists_bdry_of_walk W₂G hy₀_in hv_in
       rw [hsupp₂] at hyG
@@ -731,8 +727,7 @@ theorem sep_of_subset_path (h : SubData G G₀ P) {e : β} (he : e ∈ E(G₀))
     dsimp [W_mid]
     rw [GraphWalk.edges_append]
     exact List.mem_append_right _ List.mem_cons_self
-  have hmid_sub_A : ∀ a ∈ W_mid.edges, a ∈ A :=
-    fun a ha => (hmid_pure a ha g₀ hg₀_mid).mpr hg₀A
+  have hmid_sub_A : ∀ a ∈ W_mid.edges, a ∈ A := fun a ha => (hmid_pure a ha g₀ hg₀_mid).mpr hg₀A
   have hux_disj_A : ∀ a ∈ W_ux.edges, a ∉ A := by
     intro a ha
     have hux_ne : u ≠ x := by

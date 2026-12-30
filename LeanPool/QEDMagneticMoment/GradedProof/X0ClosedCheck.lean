@@ -47,32 +47,32 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 
 /-- The fermion vertices off the cycle of the external field. -/
 def zOf (C : Contraction 1 nA κ) (s : Wick.FermionVertex κ) : Prop :=
-  ¬ C.1.1.SameCycle (.inr s) (.inl 0)
+  ¬ C.val.1.SameCycle (.inr s) (.inl 0)
 
 instance (C : Contraction 1 nA κ) : DecidablePred (zOf C) := fun _ => by
   unfold zOf; infer_instance
 
 theorem isZ_zOf (C : Contraction 1 nA κ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
-    isZ (zOf C) x = !decide (C.1.1.SameCycle x (.inl 0)) := by
+    isZ (zOf C) x = !decide (C.val.1.SameCycle x (.inl 0)) := by
   rcases x with i | s
   · obtain rfl := Subsingleton.elim i 0
     simp [isZ, Equiv.Perm.SameCycle.refl]
   · simp [isZ, zOf]
 
 theorem isZ_zOf_apply (C : Contraction 1 nA κ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
-    isZ (zOf C) (C.1.1 x) = isZ (zOf C) x := by
+    isZ (zOf C) (C.val.1 x) = isZ (zOf C) x := by
   rw [isZ_zOf, isZ_zOf]
   exact congrArg (!·) (decide_eq_decide.mpr Equiv.Perm.sameCycle_apply_left)
 
 /-- **The closed one-loop test.** -/
 def ClosedCrit (C : Contraction 1 1 κ) : Prop :=
-  (∃ t₀, zOf C t₀ ∧ ∀ t, zOf C t → C.1.1.SameCycle (.inr t) (.inr t₀)) ∧
-  (∀ f : FermionLine C, QED.GradedProof.X0.loopCoeff C (.inl f) 0 ≠ 0 ↔ zOf C f.1) ∧
+  (∃ t₀, zOf C t₀ ∧ ∀ t, zOf C t → C.val.1.SameCycle (.inr t) (.inr t₀)) ∧
+  (∀ f : FermionLine C, QED.GradedProof.X0.loopCoeff C (.inl f) 0 ≠ 0 ↔ zOf C f.val) ∧
   (∀ g : PhotonLine C, QED.GradedProof.X0.loopCoeff C (.inr g) 0 = 0) ∧
   Fintype.card (ZLine C (zOf C)) +
-      ∑ s : {s // zOf C s}, vDeg (fun l => QED.GradedProof.X0.loopCoeff C l 0) s.1.1 ≤ 4 ∧
+      ∑ s : {s // zOf C s}, vDeg (fun l => QED.GradedProof.X0.loopCoeff C l 0) s.val.val ≤ 4 ∧
   Fintype.card (ZLine C (zOf C)) +
-      ∑ s : {s // zOf C s}, vDeg (fun l => QED.GradedProof.X0.loopCoeff C l 0) s.1.1 <
+      ∑ s : {s // zOf C s}, vDeg (fun l => QED.GradedProof.X0.loopCoeff C l 0) s.val.val <
     2 * Fintype.card (ZLine C (zOf C))
 
 instance (C : Contraction 1 1 κ) : Decidable (ClosedCrit C) := by
@@ -81,7 +81,7 @@ instance (C : Contraction 1 1 κ) : Decidable (ClosedCrit C) := by
 /-- The kernel test for one kind sequence and one fermion pairing. -/
 def ClosedCheckσ (invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ)))
     (hinv : ∀ τ ∈ invs, IsInvolK τ) (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex κ)) : Prop :=
-  ∀ C ∈ withSigmaK invs hinv σ, C.1.2 (.inl 0) ≠ .inl 0 →
+  ∀ C ∈ withSigmaK invs hinv σ, C.val.2 (.inl 0) ≠ .inl 0 →
     (∀ (h : 0 < N) (w : Fin N), w ∈ reachE (lineData C) (fun _ => true) ⟨0, h⟩ N) →
       ClosedCrit C
 
@@ -103,9 +103,9 @@ instance (invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ)))
 theorem closedCrit_of_check {invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ))}
     {hinv : ∀ τ ∈ invs, IsInvolK τ} (hcomp : ∀ τ, IsInvolK τ → τ ∈ invs)
     (hchk : ClosedCheck invs hinv) (C : Contraction 1 1 κ) (hA : ExternalsAttached C)
-    (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hV : VerticesConnected C) :
+    (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hV : VerticesConnected C) :
     ClosedCrit C :=
-  hchk C.1.1 hcyc (hA.1 0 0) C (mem_withSigmaK hinv hcomp C) (hA.2 0 0)
+  hchk C.val.1 hcyc (hA.1 0 0) C (mem_withSigmaK hinv hcomp C) (hA.2 0 0)
     ((verticesConnected_iff C).mp hV)
 
 end QED.GradedProof.X0

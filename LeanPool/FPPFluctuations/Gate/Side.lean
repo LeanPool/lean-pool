@@ -43,13 +43,13 @@ private theorem side_connector {n h : ℝ} {a p : Pt 1}
   have he : AffineMap.lineMap a p t = (1 - t) • a + t • p := AffineMap.lineMap_apply_module _ _ _
   rw [he]
   have hl : Pt.lon ((1 - t) • a + t • p) = (1 - t) * Pt.lon a + t * Pt.lon p := rfl
-  have ht := sub_nonneg.mpr s.2.2
+  have ht := sub_nonneg.mpr s.property.2
   refine ⟨?_, ?_⟩
   · change 0 ≤ Pt.lon _ ∧ Pt.lon _ ≤ n
     rw [hl]
-    refine ⟨add_nonneg (mul_nonneg ht ha.1) (mul_nonneg s.2.1 hp.1), ?_⟩
+    refine ⟨add_nonneg (mul_nonneg ht ha.1) (mul_nonneg s.property.1 hp.1), ?_⟩
     have h₁ := mul_le_mul_of_nonneg_left ha.2 ht
-    have h₂ := mul_le_mul_of_nonneg_left hp.2 s.2.1
+    have h₂ := mul_le_mul_of_nonneg_left hp.2 s.property.1
     change (1 - t) * Pt.lon a ≤ _ at h₁
     change t * Pt.lon p ≤ _ at h₂
     nlinarith only [h₁, h₂]
@@ -58,8 +58,8 @@ private theorem side_connector {n h : ℝ} {a p : Pt 1}
       rw [smul_sub, add_sub_assoc, htp, show t - 1 = -(1 - t) by ring, neg_smul]
       exact (sub_eq_add_neg _ _).symm
     rw [dist_eq_norm, hs, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (by linarith only [s.2.1] : 1 - t ≤ 1)).trans
-      (by rwa [← dist_eq_norm])
+    exact (mul_le_of_le_one_left (norm_nonneg _)
+      (by linarith only [s.property.1] : 1 - t ≤ 1)).trans (by rwa [← dist_eq_norm])
 
 private theorem side_strip_of_dist {n R : ℝ} {p z : Pt 1}
     (h₀ : R ≤ Pt.lon p) (h₁ : R ≤ n - Pt.lon p) (hz : dist z p ≤ R) :
@@ -147,43 +147,26 @@ private theorem gate_side_prefix_bound {m M h c γ H ρ : ℝ} (Fr : Frame m M)
     change Fr.d o (Path.segment a o v) ≤ _ at hd
     linarith only [hd, hd', hMh]
 
-private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
-    (Fr : Frame m M) (p : ℤ × ℤ)
-    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ)
-    (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H) (hHℓ : H ≤ ℓ)
-    (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H)
-    (hγ : γ ≤ 1) (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ)
-    (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ)) (hδ₀ : 0 ≤ δ)
-    (hwℓ : K * Real.sqrt (ℓ * H) ≤ ℓ)
-    (hface₀ : P * ℓ ≤ Pt.lon (label p)) (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p))
-    (hp : Fr.IsContact h c p) (hreg : Regular Fr (label p) Λ ℓ δ H)
-    (hdir : IsTailDir Fr (label p) Λ ℓ θ)
-    (haff : ∀ x : Pt 1, |xi (label p) θ x| ≤ (P + 10) * ℓ →
-      |eta (label p) θ x| ≤ 2 * K * Real.sqrt (ℓ * H) →
-      |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) :
-    ∃ σ ∈ ({-1, 1} : Finset ℝ), ∀ y ∈ offsetSeg (label p) θ σ K P ℓ H, Fr.IsTypeA c y := by
-  classical
-  by_contra! hbad
-  obtain ⟨yl, hyl, hylA⟩ := hbad (-1) (Finset.mem_insert_self _ _)
-  obtain ⟨yr, hyr, hyrA⟩ := hbad 1 (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
-  let o := label p
-  let w := K * Real.sqrt (ℓ * H)
-  let u := (P - 2) * ℓ
-  let E := Λ * ℓ
-  let r := Fr.D c o
-  have hℓ₀ : 0 < ℓ := zero_lt_one.trans_le hℓ
-  have hP₀ : 0 < P := by linarith only [hP]
-  have hΛ₀ : 0 < Λ := by linarith only [hP, hΛ]
-  have hE : 0 < E := mul_pos hΛ₀ hℓ₀
-  have hEgap : u + 5 * ℓ ≤ E := by
-    dsimp [E, u]
-    nlinarith only [mul_le_mul_of_nonneg_right hΛ hℓ₀.le]
-  have hu : 0 < u := mul_pos (by linarith only [hP]) hℓ₀
-  have hw : 0 < w := mul_pos hK (Real.sqrt_pos.2 (mul_pos hℓ₀ hH))
-  have hw2 : w ^ 2 = K ^ 2 * (ℓ * H) := by
-    dsimp [w]
-    rw [mul_pow, Real.sq_sqrt (mul_nonneg hℓ₀.le hH.le)]
-  have hylξ : xi o θ yl = u := hyl.1
+private theorem side_at_scales_part1 {m M h ℓ H c Λ δ θ K P γ : ℝ} (Fr : Frame m M) (p : ℤ × ℤ)
+    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ) (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H)
+    (hHℓ : H ≤ ℓ) (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H) (hγ : γ ≤ 1)
+    (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ) (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ))
+    (hδ₀ : 0 ≤ δ) (hwℓ : K * √(ℓ * H) ≤ ℓ) (hface₀ : P * ℓ ≤ Pt.lon (label p))
+    (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p)) (hp : Fr.IsContact h c p)
+    (hreg : Regular Fr (label p) Λ ℓ δ H) (hdir : IsTailDir Fr (label p) Λ ℓ θ)
+    (haff : ∀ (x : Pt 1), |xi (label p) θ x| ≤ (P + 10) * ℓ → |eta (label p) θ x| ≤ 2 * K * √(ℓ *
+        H) → |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) (yl : Pt 1)
+    (hyl : yl ∈ offsetSeg (label p) θ (-1) K P ℓ H) (hylA : ¬Fr.IsTypeA c yl) (yr : Pt 1)
+    (hyr : yr ∈ offsetSeg (label p) θ 1 K P ℓ H) (hyrA : ¬Fr.IsTypeA c yr) :
+    let o : Pt 1 := label p
+    let w : ℝ := K * √(ℓ * H)
+    let u : ℝ := (P - 2) * ℓ
+    let E : ℝ := Λ * ℓ
+    let _r : ℝ := Fr.D c o
+    ∀ (_hℓ₀ : 0 < ℓ) (_hP₀ : 0 < P) (_hΛ₀ : 0 < Λ) (_hE : 0 < E) (_hEgap : u + 5 * ℓ ≤ E)
+      (_hu : 0 < u) (_hw : 0 < w) (_hw2 : w ^ 2 = K ^ 2 * (ℓ * H)) (_hylξ : xi o θ yl = u),
+    False := by
+  intro o w u E r hℓ₀ hP₀ hΛ₀ hE hEgap hu hw hw2 hylξ
   have hyrξ : xi o θ yr = u := hyr.1
   have hylη : -(3 * w / 2) ≤ eta o θ yl ∧ eta o θ yl ≤ -(w / 2) := by
     obtain ⟨hl, hr⟩ := abs_le.mp hyl.2
@@ -303,7 +286,7 @@ private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
       have he := mul_le_mul_of_nonneg_right (hδ.trans hγ) hH.le
       dsimp [τ]
       linarith only [he, hHℓ, hℓ, hu, hEgap]
-    have hexcess := gate_side_tail_excess tail ht hreg hE.le htI htE hfirst s.2.1 hst
+    have hexcess := gate_side_tail_excess tail ht hreg hE.le htI htE hfirst s.property.1 hst
     have hchord := dist_triangle (tail.toFun s) (tail.toFun t) (gatePt o θ E 0)
     rw [dist_comm (tail.toFun t) (gatePt o θ E 0)] at hchord
     have hs := gate_side_transverse_sq hE hτ₀ hτE
@@ -359,6 +342,46 @@ private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
       dsimp [u]
       nlinarith only [mul_le_mul_of_nonneg_right hP hℓ₀.le]
     linarith only [hb, hpreD s, hγH, hHℓ, hu', hℓ]
+
+private theorem side_at_scales {m M h ℓ H c Λ δ θ K P γ : ℝ}
+    (Fr : Frame m M) (p : ℤ × ℤ)
+    (hK : 0 < K) (hP : 20 ≤ P) (hΛ : P + 3 ≤ Λ)
+    (hℓ : 1 ≤ ℓ) (hΛℓ : Λ ≤ ℓ) (hH : 0 < H) (hHℓ : H ≤ ℓ)
+    (hh : 1 ≤ h) (hcost : (2 * M + 3) * h ≤ γ * H)
+    (hγ : γ ≤ 1) (hγK : γ ≤ K ^ 2 / (1000 * P)) (hδ : δ ≤ γ)
+    (hτ : 2 + 3 * δ * H ≤ K ^ 2 * H / (16 * Λ)) (hδ₀ : 0 ≤ δ)
+    (hwℓ : K * Real.sqrt (ℓ * H) ≤ ℓ)
+    (hface₀ : P * ℓ ≤ Pt.lon (label p)) (hface₁ : P * ℓ ≤ Fr.n - Pt.lon (label p))
+    (hp : Fr.IsContact h c p) (hreg : Regular Fr (label p) Λ ℓ δ H)
+    (hdir : IsTailDir Fr (label p) Λ ℓ θ)
+    (haff : ∀ x : Pt 1, |xi (label p) θ x| ≤ (P + 10) * ℓ →
+      |eta (label p) θ x| ≤ 2 * K * Real.sqrt (ℓ * H) →
+      |Fr.D c x - Fr.D c (label p) - xi (label p) θ x| ≤ γ * H) :
+    ∃ σ ∈ ({-1, 1} : Finset ℝ), ∀ y ∈ offsetSeg (label p) θ σ K P ℓ H, Fr.IsTypeA c y := by
+  classical
+  by_contra! hbad
+  obtain ⟨yl, hyl, hylA⟩ := hbad (-1) (Finset.mem_insert_self _ _)
+  obtain ⟨yr, hyr, hyrA⟩ := hbad 1 (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
+  let o := label p
+  let w := K * Real.sqrt (ℓ * H)
+  let u := (P - 2) * ℓ
+  let E := Λ * ℓ
+  let r := Fr.D c o
+  have hℓ₀ : 0 < ℓ := zero_lt_one.trans_le hℓ
+  have hP₀ : 0 < P := by linarith only [hP]
+  have hΛ₀ : 0 < Λ := by linarith only [hP, hΛ]
+  have hE : 0 < E := mul_pos hΛ₀ hℓ₀
+  have hEgap : u + 5 * ℓ ≤ E := by
+    dsimp [E, u]
+    nlinarith only [mul_le_mul_of_nonneg_right hΛ hℓ₀.le]
+  have hu : 0 < u := mul_pos (by linarith only [hP]) hℓ₀
+  have hw : 0 < w := mul_pos hK (Real.sqrt_pos.2 (mul_pos hℓ₀ hH))
+  have hw2 : w ^ 2 = K ^ 2 * (ℓ * H) := by
+    dsimp [w]
+    rw [mul_pow, Real.sq_sqrt (mul_nonneg hℓ₀.le hH.le)]
+  have hylξ : xi o θ yl = u := hyl.1
+  exact side_at_scales_part1 Fr p hK hP hΛ hℓ hΛℓ hH hHℓ hh hcost hγ hγK hδ hτ hδ₀ hwℓ hface₀
+    hface₁ hp hreg hdir haff yl hyl hylA yr hyr hyrA hℓ₀ hP₀ hΛ₀ hE hEgap hu hw hw2 hylξ
 
 /-- l.584–599: in the coordinates of a tail direction, one of the two offset segments is strictly
 of type `A` in the old field. `K, P` are arbitrary (`K > 0`, `P ≥ 20`); `Λ` is large after them,

@@ -61,10 +61,10 @@ theorem polynomial_lift_matching_remainder (V : Submodule ℝ (ℝ ⊗[ℚ] L))
       (map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) X - Y) α ∈ V) :
     ∀ α, coefficients (X - Y) α ∈ V ⊔ (F.realLayer (j + 1)).toSubmodule := by
   intro α
-  rw [map_sub, Finsupp.sub_apply]
+  rw [map_sub, sub_apply]
   apply F.real_matching_grade_remainder b w hlayers V hV j _ _ (hX α)
   have h := hmatch α
-  simpa only [map_sub, Finsupp.sub_apply, coefficients_map, LinearMap.restrictScalars_apply] using h
+  simpa only [map_sub, sub_apply, coefficients_map, LinearMap.restrictScalars_apply] using h
 
 end Erdos3.NilpotentLieFiltration
 

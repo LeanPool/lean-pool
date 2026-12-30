@@ -87,7 +87,7 @@ theorem norm_yosidaOperator_le_one (R : ContractiveResolvent E)
     (α : PositiveShift) (t : NNReal) :
     ‖R.yosidaOperator α t‖ ≤ 1 := by
   have htime : 0 ≤ (t : ℝ) * (α : ℝ) :=
-    mul_nonneg t.property α.property.le
+    mul_nonneg t.val_nonneg α.property.le
   rw [yosidaOperator, yosidaGenerator, smul_smul]
   exact norm_exp_continuousLinearMap_smul_sub_id_le_one htime
     (R.opNorm_scaledOperator_le_one α)

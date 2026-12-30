@@ -133,10 +133,10 @@ theorem Rset_sub {π : Proc N Φ C} (hH : π.Hyp) {T : Segments.FlagTree Φ} {θ
   change Covariance.dcell (nE π l g dep) (sN π l g' g') = Covariance.dcell (nE π l g dep)
       (sN π l g g) ∧
     Covariance.dcell j (xN π l g' g') = Covariance.dcell j (xN π l g g) ∧
-    |Covariance.Zfun (fun f : (sdOf π l T dep lam0).Om (π.hist l g) => sN π l f.1 f.1)
-        (fun f => xN π l f.1 f.1) (fun f => yN π l f.1 f.1) (nE π l g dep) ⟨g', e⟩ -
-      Covariance.Zfun (fun f : (sdOf π l T dep lam0).Om (π.hist l g) => sN π l f.1 f.1)
-        (fun f => xN π l f.1 f.1) (fun f => yN π l f.1 f.1) (nE π l g dep) ⟨g, rfl⟩| ≤
+    |Covariance.Zfun (fun f : (sdOf π l T dep lam0).Om (π.hist l g) => sN π l f.val f.val)
+        (fun f => xN π l f.val f.val) (fun f => yN π l f.val f.val) (nE π l g dep) ⟨g', e⟩ -
+      Covariance.Zfun (fun f : (sdOf π l T dep lam0).Om (π.hist l g) => sN π l f.val f.val)
+        (fun f => xN π l f.val f.val) (fun f => yN π l f.val f.val) (nE π l g dep) ⟨g, rfl⟩| ≤
       π.A / 2 ^ (nE π l g dep + j)
   refine ⟨by rw [hsN, hd2, hd1], ?_, ?_⟩
   · rw [hxN, ← Qc_fst_dcell, ← Qc_fst_dcell, eX]
@@ -192,16 +192,16 @@ theorem mass_Rset_le {π : Proc N Φ C} (hH : π.Hyp) {T : Segments.FlagTree Φ}
   · infer_instance
   unfold Covariance.mass
   refine sum_le_sum fun f _ => ?_
-  by_cases hf : f.1 ∈ Rset π l g j
+  by_cases hf : f.val ∈ Rset π l g j
   · rw [ite_eq_left hf]
     have hfE : f ∈ E := by
       have := Rset_sub hH hL lam0 hf
       exact this
     rw [Set.indicator_of_mem hfE]
-    change π.μ f.1 / hm π l g ≤ π.μ f.1 / d.hm (π.hist l g)
+    change π.μ f.val / hm π l g ≤ π.μ f.val / d.hm (π.hist l g)
     rw [hm_sdOf]
   · rw [ite_eq_right hf]
-    exact Set.indicator_nonneg (fun f _ => div_nonneg (π.μ_pos f.1).le
+    exact Set.indicator_nonneg (fun f _ => div_nonneg (π.μ_pos f.val).le
       (d.hm_pos π.μ_pos g).le) f
 
 open Classical in
@@ -251,7 +251,7 @@ theorem prop71At_of {π : Proc N Φ C} (hH : π.Hyp) {T : Segments.FlagTree Φ} 
       rw [this] at hc2
       exact hc2
   have hσ : ∀ x : d.Om (π.hist l g), d.σ (π.hist l g) x ≠ 0 := fun x =>
-    (div_pos (π.μ_pos x.1) (d.hm_pos π.μ_pos g)).ne'
+    (div_pos (π.μ_pos x.val) (d.hm_pos π.μ_pos g)).ne'
   have hsep' : κx / 2 ^ j ≤ |d.xf (π.hist l g) ⟨g, rfl⟩ - d.xf (π.hist l g) ⟨g', e'⟩| := by
     change κx / 2 ^ j ≤ |xN π l g g - xN π l g' g'|
     rw [xN_hist e']; exact hsep

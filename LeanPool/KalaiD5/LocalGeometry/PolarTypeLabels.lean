@@ -118,10 +118,10 @@ theorem exists_polarType_labels
   choose! pt hpt K₁ hK₁ hΘK₁ using hK1
   -- the labels `lab`
   have hlab1 : ∀ G : {G : Face X'' // G.rank = finrank ℝ (vectorSpan ℝ X')},
-      ∃ v, v ∈ extremePoints ℝ H ∧ (Θ G.1 : Set W) = {v} := fun G ↦ by
-    have h1 : (Θ G.1).rank = 1 := by
-      have := hΘrank G.1
-      have := G.2
+      ∃ v, v ∈ extremePoints ℝ H ∧ (Θ G.val : Set W) = {v} := fun G ↦ by
+    have h1 : (Θ G.val).rank = 1 := by
+      have := hΘrank G.val
+      have := G.property
       omega
     exact (Face.rank_eq_one_iff hH _).1 h1
   choose lab hlab hΘlab using hlab1
@@ -160,21 +160,21 @@ theorem exists_polarType_labels
   · intro R hR G
     constructor
     · intro hp
-      have h2 : (K₁ R : Set (vectorSpan ℝ X')) ⊆ G.1 := by
+      have h2 : (K₁ R : Set (vectorSpan ℝ X')) ⊆ G.val := by
         rw [hK₁ R hR]
         exact singleton_subset_iff.2 hp
-      have h1 : Θ G.1 ≤ Θ (K₁ R) := (hΘle _ _).2 h2
+      have h1 : Θ G.val ≤ Θ (K₁ R) := (hΘle _ _).2 h2
       rw [hΘK₁ R hR] at h1
-      have h3 : (Θ G.1 : Set W) ⊆ R := h1
+      have h3 : (Θ G.val : Set W) ⊆ R := h1
       rw [hΘlab G] at h3
       exact singleton_subset_iff.1 h3
     · intro hv
-      have h1 : Θ G.1 ≤ Θ (K₁ R) := by
+      have h1 : Θ G.val ≤ Θ (K₁ R) := by
         rw [hΘK₁ R hR]
-        change (Θ G.1 : Set W) ⊆ R
+        change (Θ G.val : Set W) ⊆ R
         rw [hΘlab G]
         exact singleton_subset_iff.2 hv
-      have h2 : (K₁ R : Set (vectorSpan ℝ X')) ⊆ G.1 := (hΘle _ _).1 h1
+      have h2 : (K₁ R : Set (vectorSpan ℝ X')) ⊆ G.val := (hΘle _ _).1 h1
       rw [hK₁ R hR] at h2
       exact singleton_subset_iff.1 h2
 

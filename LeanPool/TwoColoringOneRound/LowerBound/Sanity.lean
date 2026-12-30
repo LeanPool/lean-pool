@@ -66,28 +66,28 @@ lemma card_Small5 : Fintype.card Small5 = 2 := by norm_num [Small5, two5]
 
 lemma card_Big5 : Fintype.card Big5 = 3 := by norm_num [Big5, two5]
 
-private lemma not_all_small (e : Edge 5) : ¬ (∀ i : Fin 4, e.1 i < two5) := by
+private lemma not_all_small (e : Edge 5) : ¬ (∀ i : Fin 4, e.val i < two5) := by
   classical
   intro hall
   let emb : Fin 4 ↪ Small5 :=
-    { toFun := fun i => ⟨e.1 i, hall i⟩
+    { toFun := fun i => ⟨e.val i, hall i⟩
       inj' := by
         intro i j hij
-        apply e.2
+        apply e.property
         exact congrArg Subtype.val hij }
   have hle : Fintype.card (Fin 4) ≤ Fintype.card Small5 :=
     Fintype.card_le_of_embedding emb
   -- Turn the card inequality into a numeral contradiction.
   simp_all
 
-private lemma not_all_big (e : Edge 5) : ¬ (∀ i : Fin 4, two5 ≤ e.1 i) := by
+private lemma not_all_big (e : Edge 5) : ¬ (∀ i : Fin 4, two5 ≤ e.val i) := by
   classical
   intro hall
   let emb : Fin 4 ↪ Big5 :=
-    { toFun := fun i => ⟨e.1 i, hall i⟩
+    { toFun := fun i => ⟨e.val i, hall i⟩
       inj' := by
         intro i j hij
-        apply e.2
+        apply e.property
         exact congrArg Subtype.val hij }
   have hle : Fintype.card (Fin 4) ≤ Fintype.card Big5 :=
     Fintype.card_le_of_embedding emb
@@ -111,7 +111,7 @@ private lemma monochromatic_iff_pat (e : Edge 5) :
   · intro hmono
     rcases hpatterns.mp hmono with hall0 | hall1 | hall2 | hall3
     · -- all bits `false` is impossible for an injective 4-tuple into `Small5` (only 2 elements)
-      have hall : ∀ i : Fin 4, e.1 i < two5 := by
+      have hall : ∀ i : Fin 4, e.val i < two5 := by
         intro i
         fin_cases i
         · exact hall0.1
@@ -120,7 +120,7 @@ private lemma monochromatic_iff_pat (e : Edge 5) :
         · exact hall0.2.2.2
       exact False.elim (not_all_small (e := e) hall)
     · -- all bits `true` is impossible for an injective 4-tuple into `Big5` (only 3 elements)
-      have hall : ∀ i : Fin 4, two5 ≤ e.1 i := by
+      have hall : ∀ i : Fin 4, two5 ≤ e.val i := by
         intro i
         fin_cases i
         · exact hall1.1
@@ -153,7 +153,7 @@ theorem edgeCount_5 : edgeCount 5 = 120 := by
   have hcongr : edgeCount 5 = Fintype.card (Fin 4 ↪ Sym 5) := by
     have : Fintype.card (Edge 5) = Fintype.card (Fin 4 ↪ Sym 5) :=
       Fintype.card_congr
-        { toFun := fun e => ⟨e.1, e.2⟩
+        { toFun := fun e => ⟨e.val, e.property⟩
           invFun := fun x => ⟨x, x.injective⟩
           left_inv := by intro e; apply Subtype.ext; funext i; rfl
           right_inv := by intro x; ext i; rfl }

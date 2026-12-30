@@ -38,6 +38,13 @@ def historyZeroFormula (d : ℕ) : Σ₁.Semisentence 1 :=
 def historyPositiveFormula (d : ℕ) : Σ₁.Semisentence 1 :=
   .mkSigma (“s. ∃ z, 0 < z ∧ !(historyGraph d).val s z”)
 
+private theorem guardGraph_val (d : ℕ) :
+    (guardGraph d).val = “x y. !(historyGraph d).val x 0 ∧ y = x” :=
+  rfl
+
+private theorem identity_val : identity.val = “x y. y = x” :=
+  rfl
+
 variable {M : Type*} [ORingStructure M]
 
 theorem history_positive_iff [M↓[ℒₒᵣ] ⊧* 𝐏𝐀] [M↓[ℒₒᵣ] ⊧* 𝐈𝐎𝐩𝐞𝐧] (d : ℕ) (s : M) :
@@ -98,7 +105,8 @@ theorem guard_pointwise_identity (T : ArithmeticTheory) [𝐏𝐀 ≼ T] (d : �
     by
     apply complete.{0} 𝐏𝐀
     intro M _ _
-    simp [models_iff, historyZeroFormula, eqAt, guardGraph, identity, Semiformula.eval_substs]
+    simp [models_iff, historyZeroFormula, eqAt, guardGraph_val, identity_val,
+      Semiformula.eval_substs]
   exact WeakerThan.pbl (Entailment.mdp hi hp)
 
 theorem search_empty_implies_absence (d : ℕ) :

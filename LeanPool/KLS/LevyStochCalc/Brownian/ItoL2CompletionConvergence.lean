@@ -55,7 +55,7 @@ lemma martingale_of_tendsto_eLpNorm_one
     (htend : ∀ t, Filter.Tendsto
       (fun n => MeasureTheory.eLpNorm (M n t - F t) 1 μ) Filter.atTop (nhds 0)) :
     MeasureTheory.Martingale F ℱ μ := by
-  refine ⟨hadapt, fun s t hst => ?_⟩
+  refine ⟨hadapt, fun {s t} hst => ?_⟩
   -- The target seminorm is bounded by `‖Mₙt − Ft‖₁ + ‖Mₙs − Fs‖₁` for every `n`.
   have hbound : ∀ n, MeasureTheory.eLpNorm (μ[F t | ℱ s] - F s) 1 μ
       ≤ MeasureTheory.eLpNorm (M n t - F t) 1 μ

@@ -98,7 +98,7 @@ omit [Fintype K] [DecidableEq K] [DecidableEq (RatFunc K)] [FiniteDimensional (R
 theorem functionFieldNormalClosureOriginalMultiplication_tmul
     (c : FunctionFieldNormalClosureConstantField K F) (x : F) :
     functionFieldNormalClosureOriginalMultiplication K F (c ⊗ₜ[K] x) =
-      c.1 * functionFieldToNormalClosure K F x := by
+      c.val * functionFieldToNormalClosure K F x := by
   simp [functionFieldNormalClosureOriginalMultiplication]
 
 /-- The compositum `CF` inside the chosen normal closure, realized as the
@@ -131,7 +131,7 @@ omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem functionFieldNormalClosureConstant_mem_originalCompositum
     (hExact : algebraicClosure K F = (⊥ : IntermediateField K F))
     (c : FunctionFieldNormalClosureConstantField K F) :
-    c.1 ∈ FunctionFieldNormalClosureOriginalCompositum K F hExact := by
+    c.val ∈ FunctionFieldNormalClosureOriginalCompositum K F hExact := by
   let : Field (ExactConstantExtension K F
       (FunctionFieldNormalClosureConstantField K F)) :=
     exactConstantExtensionField K F
@@ -181,6 +181,9 @@ local instance originalCompositumConstantModule
     Module (FunctionFieldNormalClosureConstantField K F)
       (FunctionFieldNormalClosureOriginalCompositum K F hExact) := Algebra.toModule
 
+-- Find the scalar actions of the constants through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 /-- The tensor/compositum equivalence respects the enlarged constants. -/
 noncomputable def exactConstantExtensionOriginalCompositumConstantAlgEquiv
     (hExact : algebraicClosure K F = (⊥ : IntermediateField K F)) :
@@ -198,12 +201,11 @@ noncomputable def exactConstantExtensionOriginalCompositumConstantAlgEquiv
         FunctionFieldNormalClosureOriginalCompositum K F hExact := by
   intro model1 model2
   refine
-    { exactConstantExtensionOriginalCompositumAlgEquiv K F hExact with
-      commutes' := ?_ }
+    AlgEquiv.ofCommutes (exactConstantExtensionOriginalCompositumAlgEquiv K F hExact).toRingEquiv ?_
   intro c
   apply Subtype.ext
   change functionFieldNormalClosureOriginalMultiplication K F
-      (c ⊗ₜ[K] (1 : F)) = c.1
+      (c ⊗ₜ[K] (1 : F)) = c.val
   simp
 
 /-- The constant embedding into `CF` agrees with its embedding into `N`. -/
@@ -252,11 +254,11 @@ omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem functionFieldNormalClosureConstantBase_le_originalCompositum
     (hExact : algebraicClosure K F = (⊥ : IntermediateField K F))
     (b : FunctionFieldNormalClosureConstantBase K F) :
-    b.1 ∈ FunctionFieldNormalClosureOriginalCompositum K F hExact := by
+    b.val ∈ FunctionFieldNormalClosureOriginalCompositum K F hExact := by
   classical
-  have hb : b.1 ∈ functionFieldNormalClosureConstantCompositum K F := by
+  have hb : b.val ∈ functionFieldNormalClosureConstantCompositum K F := by
     rw [← functionFieldNormalClosureConstantBase_eq_compositum K F]
-    exact b.2
+    exact b.property
   refine IntermediateField.adjoin_induction (RatFunc K)
     (motive := fun z _ =>
       z ∈ FunctionFieldNormalClosureOriginalCompositum K F hExact)
@@ -279,7 +281,7 @@ noncomputable def functionFieldNormalClosureConstantBaseToOriginalCompositum
     FunctionFieldNormalClosureConstantBase K F →ₐ[
         FunctionFieldNormalClosureConstantField K F]
       FunctionFieldNormalClosureOriginalCompositum K F hExact where
-  toFun b := ⟨b.1,
+  toFun b := ⟨b.val,
     functionFieldNormalClosureConstantBase_le_originalCompositum
       K F hExact b⟩
   map_one' := rfl
@@ -390,7 +392,7 @@ theorem functionFieldNormalClosureOriginalCompositumConstantField_isExact
   let N := FunctionFieldNormalClosure K F
   let C := FunctionFieldNormalClosureConstantField K F
   let i : M →ₐ[C] N :=
-    { toFun := fun x => x.1
+    { toFun := fun x => x.val
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -455,6 +457,36 @@ private theorem originalMultiplicationCanonicalRatFunc_X [Finite K] :
   rw [RatFunc.algebraMap_X]
   exact (functionFieldToNormalClosure K F).commutes RatFunc.X
 
+/-- The scalar action of `K` on the normal closure. -/
+local instance canonicalNormalClosureSMul :
+    SMul K (FunctionFieldNormalClosure K F) := Algebra.toSMul
+
+/-- The `K`-module structure of the normal closure. -/
+local instance canonicalNormalClosureModule :
+    Module K (FunctionFieldNormalClosure K F) := Algebra.toModule
+
+local instance canonicalNormalClosureSelfTower :
+    IsScalarTower K K (FunctionFieldNormalClosure K F) :=
+  ⟨fun x y z => (smul_smul x y z).symm⟩
+
+/-- The scalar action of `K` on the constant field of the normal closure. -/
+local instance canonicalBaseConstantSMul :
+    SMul K (FunctionFieldNormalClosureConstantField K F) := Algebra.toSMul
+
+/-- The `K`-module structure of the constant field of the normal closure. -/
+local instance canonicalBaseConstantModule :
+    Module K (FunctionFieldNormalClosureConstantField K F) := Algebra.toModule
+
+local instance canonicalConstantFieldSMulCommClass :
+    SMulCommClass K (FunctionFieldNormalClosureConstantField K F)
+      (FunctionFieldNormalClosureConstantField K F) :=
+  Algebra.to_smulCommClass
+
+local instance canonicalConstantFieldIsScalarTower :
+    IsScalarTower K (FunctionFieldNormalClosureConstantField K F)
+      (FunctionFieldNormalClosureConstantField K F) :=
+  IsScalarTower.right
+
 /-- For the canonical restricted constant algebra, the tensor/compositum
 equivalence is linear over `C(t)`, not merely over `K`. -/
 noncomputable def
@@ -477,6 +509,10 @@ noncomputable def
     RingHom.toAlgebra
       ((algebraMap (RatFunc K) F).comp
         (algebraMap K[X] (RatFunc K)))
+  letI : SMul C E := Algebra.toSMul
+  letI : Algebra C M :=
+    functionFieldNormalClosureOriginalCompositumConstantAlgebra K F hExact
+  letI : SMul C M := Algebra.toSMul
   let eC : E ≃ₐ[C] M :=
     exactConstantExtensionOriginalCompositumConstantAlgEquiv K F hExact
   let f : RatFunc C →ₐ[C] M :=
@@ -485,8 +521,7 @@ noncomputable def
     functionFieldNormalClosureOriginalCompositumConstantRatFuncAlgHom
       K F hExact
   exact
-    { eC with
-      commutes' := by
+    AlgEquiv.ofCommutes eC.toRingEquiv (by
         intro r
         have hX : f RatFunc.X = g RatFunc.X := by
           apply Subtype.ext
@@ -496,7 +531,7 @@ noncomputable def
           exact hfX.trans hgX.symm
         have hfg : f = g :=
           originalCompositum_ratFunc_algHom_ext (C := C) (M := M) f g hX
-        exact DFunLike.congr_fun hfg r }
+        exact DFunLike.congr_fun hfg r)
 
 end CanonicalConstantPresentation
 

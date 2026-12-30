@@ -57,7 +57,7 @@ theorem chartForm83_realize {L : FirstOrder.Language.{u, u}} {M α : Type u} (in
 /-- Variables of a sub-bundle, read in a larger index set. -/
 def bundleIncl83 {I : Type u} {n : ℕ} {s u : Finset I} (h : s ⊆ u) :
     {a // a ∈ s} × Fin n → {a // a ∈ u} × Fin n :=
-  Prod.map (fun x => ⟨x.1, h x.2⟩) id
+  Prod.map (fun x => ⟨x.val, h x.property⟩) id
 
 theorem chartDom83_tH_relabel {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
@@ -111,7 +111,7 @@ theorem infra_83_bm_chart_dom_general {K : AbstractElementaryClass.{u}} {S : Sys
           (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)), cH a = D.tH I hI s t) ∧
       ∀ (z : Dom) (s : Finset I) (_hs : 2 * s.card ≤ N)
           (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)),
-        cH z.1 = D.tH I hI s t → cS (f z) = B.tv s t := by
+        cH z.val = D.tH I hI s t → cS (f z) = B.tv s t := by
   classical
   obtain ⟨i0⟩ := ‹Nonempty I›
   /- A support of size at most `N/2`, or a singleton when the term is closed. -/
@@ -130,16 +130,16 @@ theorem infra_83_bm_chart_dom_general {K : AbstractElementaryClass.{u}} {S : Sys
     let t' := t.relabel (bundleIncl83 hsu)
     have hterm : D.tH I hI u t' = cH a := (chartDom83_tH_relabel D hsu t).trans ht.symm
     let : SL.L.Structure (D.EH I hI) := D.lstr I hI
-    have hform : (chartForm83 yes no t').Realize (fun p => D.seq I hI p.1.1 p.2) := by
+    have hform : (chartForm83 yes no t').Realize (fun p => D.seq I hI p.1.val p.2) := by
       rw [chartForm83_realize (D.lstr I hI)]
       have hr : @Language.Term.realize SL.L _ (D.lstr I hI) _
-          (fun p => D.seq I hI p.1.1 p.2) t' = cH a := by
+          (fun p => D.seq I hI p.1.val p.2) t' = cH a := by
         simpa [EvalCol83G.tH] using hterm
       simpa [hr] using hEH a
     have hM := (B.transfer u hne hcard (chartForm83 yes no t')).1 hform
     rw [chartForm83_realize B.str] at hM
     have hrM : @Language.Term.realize SL.L _ B.str _
-        (fun p => B.base (B.φ p.1.1) p.2) t' = B.tv s t := by
+        (fun p => B.base (B.φ p.1.val) p.2) t' = B.tv s t := by
       rw [← chartDom83_tv_relabel D B hsu t, BMSample83.tv]
     simpa [hrM] using hM
   have heq : ∀ a (s1 : Finset I) (hs1 : 2 * s1.card ≤ N)
@@ -166,7 +166,7 @@ theorem infra_83_bm_chart_dom_general {K : AbstractElementaryClass.{u}} {S : Sys
         (chartDom83_tH_relabel D hs2u t2).symm)
     let ψ : SL.L.Formula ({a // a ∈ u} × Fin SL.r) := t1'.equal t2'
     let : SL.L.Structure (D.EH I hI) := D.lstr I hI
-    have hE : ψ.Realize (fun p => D.seq I hI p.1.1 p.2) := by
+    have hE : ψ.Realize (fun p => D.seq I hI p.1.val p.2) := by
       simp only [ψ, Language.Formula.realize_equal, EvalCol83G.tH] at h1 ⊢
       exact h1
     have hM := (B.transfer u hne hcard ψ).1 hE
@@ -182,14 +182,14 @@ theorem infra_83_bm_chart_dom_general {K : AbstractElementaryClass.{u}} {S : Sys
     simp [Dom]
   have hex : ∀ z : Dom, ∃ b : tgt, ∀ s (hs : 2 * s.card ≤ N)
       (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)),
-      cH z.1 = D.tH I hI s t → cS b = B.tv s t := by
+      cH z.val = D.tH I hI s t → cS b = B.tv s t := by
     intro z
-    obtain ⟨s0, hs0, t0, ht0⟩ := (hmem z.1).1 z.2
+    obtain ⟨s0, hs0, t0, ht0⟩ := (hmem z.val).1 z.property
     have hunique : ∃! b : tgt, cS b = B.tv s0 t0 := by
-      obtain ⟨b, hb⟩ := (hS (B.tv s0 t0)).1 (htv z.1 s0 hs0 t0 ht0)
+      obtain ⟨b, hb⟩ := (hS (B.tv s0 t0)).1 (htv z.val s0 hs0 t0 ht0)
       exact ⟨b, hb, fun b' hb' => cS_inj (hb'.trans hb.symm)⟩
     obtain ⟨b, hb, -⟩ := hunique
-    exact ⟨b, fun s hs t ht => hb.trans (heq z.1 s0 hs0 t0 s hs t ht0 ht)⟩
+    exact ⟨b, fun s hs t ht => hb.trans (heq z.val s0 hs0 t0 s hs t ht0 ht)⟩
   refine ⟨Dom, fun z => Classical.choose (hex z), hmem, ?_⟩
   intro z s hs t ht
   exact Classical.choose_spec (hex z) s hs t ht

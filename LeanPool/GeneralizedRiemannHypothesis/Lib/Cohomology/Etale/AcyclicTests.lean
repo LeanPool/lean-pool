@@ -51,7 +51,7 @@ lemma isRelAffine_of_zero_unit_locus {U} (h : ∀ {R} y, ∃ A N : Set _, ∀ B 
     rintro _ ⟨⟩ ⟨⟩ ⟨⟩; cases (h ..).1 ‹_›; obtain ⟨l, ⟨⟩⟩ := (unitPoints_le_range_reprMap L _ _
       (((IsUnit.submonoid _).comap _).closure_le.2 ‹_›)); exact ⟨⟨ofHom (lift _ _ ((RingHom.ker
       _).span_le.2 (by simpa)))⟩, ⟨rfl, SetCoe.ext (Y.map_comp_apply ..).symm⟩, fun ⟨_⟩ ⟨a, _⟩ ↦
-      congrArg _ (hom_ext (ringHom_ext (ringHom_ext (.closure N) congr($a.1.1))))⟩⟩⟩)
+      congrArg _ (hom_ext (ringHom_ext (ringHom_ext (.closure N) congr($(a).down.hom'))))⟩⟩⟩)
 
 lemma isRelAffine_zeroPoints : IsRelAffine (zeroPoints s I).ι :=
   isRelAffine_of_zero_unit_locus (⟨baseRingMap s · '' I, ∅, by simp [zeroPoints]⟩)
@@ -63,10 +63,10 @@ variable {Λ : Ab} {J B B' T T'} (q : T ⟶ testIncl ⋙ reprBy B) {q' :
 
 lemma isFilteredColimit_locConstSpec {c : Cocone L} (s : ∀ y : c.pt, ∃ j x, c.ι j x = y) (h : ∀ j x,
   c.ι j x = 0 → ∃ i f, @L.map j i f x = 0) : IsFilteredColimit ((locConstSpec Λ).mapCocone c) :=
-  ⟨fun j x l ↦ (isClopen_iff_zeroLocus.1 (x.2.isClopen_fiber 0)).elim fun e ⟨i,
+  ⟨fun j x l ↦ (isClopen_iff_zeroLocus.1 (x.isLocallyConstant.isClopen_fiber 0)).elim fun e ⟨i,
   o⟩ ↦ by
     obtain ⟨k, f, hf⟩ := h _ e ((i.map _).eq_zero_of_isNilpotent
-      (nilpotent_iff_mem_prime.2 (o.le congr($l.1 ⟨·, ·⟩) rfl)))
+      (nilpotent_iff_mem_prime.2 (o.le congr($(l).toFun ⟨·, ·⟩) rfl)))
     exact ⟨k, f, LocallyConstant.ext fun _ ↦ o.ge (by aesop)⟩,
   fun y ↦ (locallyConstant_mem_of_indicator (fun a e k ↦ (s e).elim fun j ⟨d, r⟩ ↦ (h _ (d * d - d)
   (by aesop)).elim fun i ⟨f, _⟩ ↦ by simpa only [← r, ← c.w f] using ⟨_, ι_desc_apply
@@ -90,7 +90,7 @@ def IsAcyclicOver Λ := Injective (@locConstClass Λ B T q 0) ∧ ∀ n,
 variable {q}
 
 lemma map_locConstClass {e : T' ⟶ T} {f : locConstSpec Λ B} {f' : locConstSpec Λ B'}
-    (h : ∀ c x, (locConstSpec Λ).map (q c (e c x)).1 f = (locConstSpec Λ).map (q' c x).1 f') :
+    (h : ∀ c x, (locConstSpec Λ).map (q c (e c x)).down f = (locConstSpec Λ).map (q' c x).down f') :
     ∀ n,
     H.map (locConstCoeff Λ) (freeAb.map e) n (locConstClass q n f) = locConstClass q' n f'
   | 0 => (mk₀_comp_mk₀ ..).trans (congrArg _ (freeAb.hom_ext fun _ _ ↦ congr(⟨$(by tauto)⟩)))
@@ -98,7 +98,7 @@ lemma map_locConstClass {e : T' ⟶ T} {f : locConstSpec Λ B} {f' : locConstSpe
 
 lemma bijective_const_of_isDomain {Λ} [IsDomain B] :
   Bijective (⟨.const _ ·⟩ : Λ → ULift.{1} (LocallyConstant
-  (PrimeSpectrum B) Λ)) := ⟨fun _ _ ↦ (congr($(·).1 ⊥)), fun ⟨x⟩ ↦ x.eq_const ⊥ ▸ ⟨_, rfl⟩⟩
+  (PrimeSpectrum B) Λ)) := ⟨fun _ _ ↦ (congr($(·).down ⊥)), fun ⟨x⟩ ↦ x.eq_const ⊥ ▸ ⟨_, rfl⟩⟩
 
 lemma IsAcyclicOver.isCohomEquiv (a : IsDomain B) (b : IsDomain B') u (h : IsAcyclicOver q Λ)
     (h' : IsAcyclicOver q' Λ) : IsCohomEquiv (locConstCoeff Λ) (@freeAb.map T' T u)
@@ -112,10 +112,11 @@ lemma IsTest.filtered_colimit (h : ∀ j, IsTest (L.obj j)) : IsTest ↑(colimit
   choose j _ hy using colimit_exists_rep L
   choose! z hz using fun s x _ ↦
     Set.mem_range.2 ⟨_, hy _ ▸ w_apply L (toSup (.image ..) ∅ (by aesop)) _⟩
-  use ⟨fun P ↦ (h _).exists_root_of_coeffs_subset_range (by tauto)⟩, fun f g ↦ ((h _).2 (z _ f) (z
+  use ⟨fun P ↦ (h _).exists_root_of_coeffs_subset_range (by tauto)⟩,
+      fun f g ↦ ((h _).isComparableRing (z _ f) (z
     {f, g} g)).imp' (ι L _) (by grind [IsIdempotentElem, → map_dvd (ι L _).hom]), fun x ⟨n, e⟩ ↦ ?_
   erw [← hy x, ← map_zero (ι L _).hom, ← map_pow, (isColimit L).eq_iff'] at *
-  grind [(h _).3.1 _ ⟨n, _⟩]
+  grind [(h _).isReduced.eq_zero _ ⟨n, _⟩]
 
 seal Comparison.homOfValue
 
@@ -125,7 +126,8 @@ lemma IsAcyclicOver.of_bijective (h : IsTest B) (b : ∀ {C}, Bijective (q C)) :
   (isBijective_reprBy_iff.1
   (.precomp_of_bijective (isBijective_of_repr _ (pointMap_id_bijective_of_fullyFaithful testIncl ⟨B,
   h⟩) bijective_id) q (Category.comp_id _) @b)).elim fun a b ↦
-  ((mk₀_bijective ..).comp (a.comp up_bijective)).imp_right (Nat.rec · fun _ _ ↦ (⟨0, (b _).1 _ ·⟩))
+  ((mk₀_bijective ..).comp (a.comp up_bijective)).imp_right (Nat.rec · fun _ _ ↦ (⟨0,
+      (b _).allEq _ ·⟩))
 
 /-- The functor restricting a set-valued functor on commutative rings to the full subcategory of
 test rings, by precomposition with the inclusion. -/

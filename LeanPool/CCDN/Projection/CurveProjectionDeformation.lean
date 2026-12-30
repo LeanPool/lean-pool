@@ -96,7 +96,7 @@ theorem exists_curve_projection_relation_family {K τ : Type*}
     have hpV : pV = 0 := by
       apply b.repr.injective
       ext j
-      simpa only [map_zero, Finsupp.zero_apply, Pi.zero_apply] using congrFun hzero j
+      simpa only [map_zero, zero_apply, Pi.zero_apply] using congrFun hzero j
     exact hp.ne_zero (congrArg Subtype.val hpV)
   have hs : ∑ j, c j • (b j).val = p := by
     have hh := congrArg Subtype.val (b.sum_repr pV)

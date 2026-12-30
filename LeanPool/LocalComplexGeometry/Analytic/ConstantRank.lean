@@ -8,6 +8,7 @@ module
 public import LeanPool.LocalComplexGeometry.Analytic.ConstantRankLinear
 public import LeanPool.LocalComplexGeometry.Analytic.LocalBiholomorph
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -172,6 +173,41 @@ private theorem eventually_complexLinearRank_affineConjugate
       complexLinearRank_comp_of_surjective_right _ _ hbijz.2
     _ = r := by simpa only [DF, complexLinearRank_eq_complexRank] using hrz
 
+private theorem exists_fiberShear_normalForm
+    {R K Q : Type*}
+    [NormedAddCommGroup R] [NormedSpace ℂ R] [FiniteDimensional ℂ R]
+    [CompleteSpace R]
+    [NormedAddCommGroup K] [NormedSpace ℂ K] [FiniteDimensional ℂ K]
+    [NormedAddCommGroup Q] [NormedSpace ℂ Q] [CompleteSpace Q]
+    {P : R × K → R × Q}
+    (hPAnalytic : AnalyticAt ℂ P 0)
+    (hPzero : P (0, 0) = (0, 0))
+    (hPfst : (fun z ↦ (P z).1) =ᶠ[nhds 0] fun z ↦ z.1)
+    (hPrank : ∀ᶠ z in nhds 0,
+      complexLinearRank (fderiv ℂ P z) = Module.finrank ℂ R) :
+    ∃ shear : LocalBiholomorphAt (R × Q) (R × Q) 0 0,
+      (fun z ↦ shear.toFun (P z)) =ᶠ[nhds 0] fun z : R × K ↦ (z.1, (0 : Q)) := by
+  have hPslice := eventually_snd_eq_slice_of_rank
+    hPAnalytic hPfst hPrank
+  let q₀ : R → Q := fun u ↦ (P (u, 0)).2
+  have hq₀Analytic : AnalyticAt ℂ q₀ 0 := by
+    have hins : AnalyticAt ℂ (fun u : R ↦ (u, (0 : K))) 0 :=
+      analyticAt_id.prod analyticAt_const
+    have hcomp : AnalyticAt ℂ (fun u : R ↦ P (u, (0 : K))) 0 :=
+      hPAnalytic.comp_of_eq hins (by simp)
+    exact analyticAt_snd.comp hcomp
+  have hq₀zero : q₀ 0 = 0 := by
+    exact congrArg Prod.snd hPzero
+  let shear : LocalBiholomorphAt (R × Q) (R × Q) 0 0 :=
+    LocalBiholomorphAt.fiberShearAtZero q₀ hq₀Analytic hq₀zero
+  have hNormal : (fun z ↦ shear.toFun (P z)) =ᶠ[nhds 0]
+      fun z : R × K ↦ (z.1, (0 : Q)) := by
+    filter_upwards [hPfst, hPslice] with z hfirst hsecond
+    change ((P z).1, (P z).2 - q₀ (P z).1) = (z.1, 0)
+    rw [hfirst, hsecond]
+    simp only [q₀, sub_self]
+  exact ⟨shear, hNormal⟩
+
 /-- **Holomorphic constant-rank theorem.**  A holomorphic map whose complex
 rank is locally constant is locally equivalent, through biholomorphic source
 and target coordinates centered at the origin, to the standard coordinate
@@ -321,29 +357,11 @@ theorem holomorphic_constant_rank
     filter_upwards [eventually_complexLinearRank_affineConjugate
       hF chi targetDecomp hconst P rfl] with z hz
     exact hz.trans hRankR.symm
-  have hPslice := eventually_snd_eq_slice_of_rank
-    hPAnalytic hPfst hPrank
-  let q₀ : R → Q := fun u ↦ (P (u, 0)).2
-  have hq₀Analytic : AnalyticAt ℂ q₀ 0 := by
-    have hins : AnalyticAt ℂ (fun u : R ↦ (u, (0 : K))) 0 :=
-      analyticAt_id.prod analyticAt_const
-    have hcomp : AnalyticAt ℂ (fun u : R ↦ P (u, (0 : K))) 0 :=
-      hPAnalytic.comp_of_eq hins (by simp)
-    exact analyticAt_snd.comp hcomp
   have hPzero : P (0, 0) = (0, 0) := by
     change targetDecomp (F (chi.invFun (0, 0)) - F a) = (0, 0)
     rw [chi.map_target, sub_self, map_zero]
     rfl
-  have hq₀zero : q₀ 0 = 0 := by
-    exact congrArg Prod.snd hPzero
-  let shear : LocalBiholomorphAt (R × Q) (R × Q) 0 0 :=
-    LocalBiholomorphAt.fiberShearAtZero q₀ hq₀Analytic hq₀zero
-  have hNormal : (fun z ↦ shear.toFun (P z)) =ᶠ[nhds 0]
-      fun z : R × K ↦ (z.1, (0 : Q)) := by
-    filter_upwards [hPfst, hPslice] with z hfirst hsecond
-    change ((P z).1, (P z).2 - q₀ (P z).1) = (z.1, 0)
-    rw [hfirst, hsecond]
-    simp only [q₀, sub_self]
+  obtain ⟨shear, hNormal⟩ := exists_fiberShear_normalForm hPAnalytic hPzero hPfst hPrank
   let eR : R ≃L[ℂ] ComplexEuclidean r :=
     ContinuousLinearEquiv.ofFinrankEq <| by
       simpa only [Module.finrank_fin_fun] using hRankR

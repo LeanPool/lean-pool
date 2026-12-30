@@ -259,12 +259,11 @@ noncomputable def planeCurveConstantAlgEquivOverBase (σ : E ≃ₐ[K] E) :
       PlaneCurveFunctionField (MvPolynomial.map (algebraMap K E) f) := by
   letI := planeCurveFunctionFieldBaseChangeAlgebra K E f hf hfE
   exact
-    { planeCurveConstantAlgEquiv K E f hf hfE σ with
-      commutes' := fun x => by
+    AlgEquiv.ofCommutes (planeCurveConstantAlgEquiv K E f hf hfE σ).toRingEquiv fun x => by
         change planeCurveConstantAlgEquiv K E f hf hfE σ
             (planeCurveFunctionFieldBaseChangeAlgHom K E f hf hfE x) =
           planeCurveFunctionFieldBaseChangeAlgHom K E f hf hfE x
-        exact planeCurveConstantAlgEquiv_baseChange K E f hf hfE σ x }
+        exact planeCurveConstantAlgEquiv_baseChange K E f hf hfE σ x
 
 /-- The constant-field automorphism action viewed over the embedded original function field. -/
 noncomputable def planeCurveConstantAutOverBaseHom :

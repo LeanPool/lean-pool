@@ -195,7 +195,7 @@ theorem pull (h : SRay Y c (2 * θ) κ s Ψ) (hκ : 0 < κ) (hs : 0 ≤ s)
   obtain ⟨L, hL, hLe⟩ :=
     RayL.exists_log (sec_open κ (s / 2)) hscn hd fun ζ hζ => sub_ne_zero.2 (hc ζ hζ)
   have hsq : ∀ ζ ∈ Sec κ (s / 2), exp (L ζ / 2) ^ 2 = Ψ (2 * ζ) - c := fun ζ hζ => by
-    rw [← exp_nat_mul, ← hLe ζ hζ]; congr 1; push_cast; ring
+    rw [← exp_natCast_mul, ← hLe ζ hζ]; congr 1; push_cast; ring
   have hEsq : ∀ ζ ∈ Sec κ (s / 2), Gr c 0 < ζ.re → E Y c θ ζ ^ 2 = Ψ (2 * ζ) - c :=
     fun ζ hζ h0 =>
     by

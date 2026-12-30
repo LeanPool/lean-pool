@@ -923,7 +923,7 @@ private theorem helper_continuation_1088.{u_1, u_2} :
         terminalColoring sigma := by
       simpa [terminalTree, terminalStored, terminalColoring] using hsigmaStable
     have hforwardSubtype : StableColoring terminalTree terminalStored
-        terminalSubtype.1 sigmaSubtype.1 := by
+        terminalSubtype.val sigmaSubtype.val := by
       simpa [terminalSubtype, sigmaSubtype] using hforward
     have hreverseSubtype :=
       (sc2 G e0 terminalTree terminalStored).symm hforwardSubtype

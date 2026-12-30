@@ -46,7 +46,7 @@ variable {d : ℕ}
 Its value is the nonnegative series of the literal local controls of all
 shells `j_(m-r)`. -/
 def cutoffLocalControl (ell m : ℤ) (omega : CutoffSample d) : ℝ :=
-  ∑' r : ℕ, localCubeControl ell (omega.1 (m - (r : ℤ)))
+  ∑' r : ℕ, localCubeControl ell (omega.val (m - (r : ℤ)))
 
 /-- The cutoff local-control series is nonnegative. -/
 theorem cutoffLocalControl_nonneg (ell m : ℤ) (omega : CutoffSample d) :
@@ -58,8 +58,8 @@ theorem cutoffLocalControl_nonneg (ell m : ℤ) (omega : CutoffSample d) :
 /-- The defining local-control series is summable at every point of the
 public cutoff carrier. -/
 theorem summable_cutoffLocalControl (ell m : ℤ) (omega : CutoffSample d) :
-    Summable (fun r : ℕ => localCubeControl ell (omega.1 (m - (r : ℤ))) ) :=
-  lowerTailGood_summable omega.2 ell m
+    Summable (fun r : ℕ => localCubeControl ell (omega.val (m - (r : ℤ))) ) :=
+  lowerTailGood_summable omega.property ell m
 
 /-- Internal quantitative scale for the literal zero-shell local control.
 It records the finite lattice entropy at a cube scale and is not a new
@@ -134,12 +134,12 @@ theorem hasGammaMomentGrowthWith_localCubeControl_zero (M : ABKModel d) (q : ℤ
       have hbase : 2 ≤ 3 ^ d := by
         calc
           2 ≤ 3 ^ 2 := by norm_num
-          _ ≤ 3 ^ d := pow_le_pow_right' (by norm_num) M.shellPrefix.dimension
+          _ ≤ 3 ^ d := pow_le_pow_right (by norm_num) M.shellPrefix.dimension
       have hcard_two : 2 ≤ S.card := by
         rw [hcard]
         calc
           2 ≤ (3 ^ d) ^ 1 := by simpa using hbase
-          _ ≤ (3 ^ d) ^ q.toNat := pow_le_pow_right' (by omega) hqNat
+          _ ≤ (3 ^ d) ^ q.toNat := pow_le_pow_right (by omega) hqNat
       let X : TriadicCube d → ShellField d → ℝ :=
         fun R => translatedUnitCubeControl (triadicCubeShift R)
       have htail_X : ∀ R ∈ S, IndependentSums.IsBigOWith
@@ -411,21 +411,21 @@ private theorem isBigOWith_gammaSigma_cutoffSample_lowerShell (M : ABKModel d)
     (m ell : ℤ) (r : ℕ) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2)
-      (fun omega : CutoffSample d => localCubeControl ell (omega.1 (m - r)))
+      (fun omega : CutoffSample d => localCubeControl ell (omega.val (m - r)))
       (cutoffGammaMajorant d M.gamma m ell r) := by
   let f : ShellSeq d → ℝ := fun omega => localCubeControl ell (omega (m - r))
-  let F : CutoffSample d → ℝ := fun omega => localCubeControl ell (omega.1 (m - r))
+  let F : CutoffSample d → ℝ := fun omega => localCubeControl ell (omega.val (m - r))
   have hf : Measurable f :=
     (measurable_localCubeControl ell).comp (measurable_pi_apply (m - r))
   have hF : Measurable F := hf.comp
-    (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable
+    (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable
   have hmap : Measure.map F (cutoffSampleLaw M).toMeasure = Measure.map f M.P.toMeasure := by
     calc
       Measure.map F (cutoffSampleLaw M).toMeasure =
           Measure.map f (Measure.map Subtype.val (cutoffSampleLaw M).toMeasure) := by
         simpa only [F, f, Function.comp_apply] using!
           (Measure.map_map hf
-            (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable).symm
+            (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable).symm
       _ = Measure.map f M.P.toMeasure := by rw [map_cutoffSampleLaw_val]
   exact Algsuperdiff.Probability.isBigOWith_gammaSigma_of_map_eq hF hf hmap
     (isBigOWith_gammaSigma_localCubeControl_lowerShell M m ell r)
@@ -440,19 +440,19 @@ theorem isBigO_gammaSigma_cutoffLocalControl (M : ABKModel d) (ell m : ℤ) :
       (IndependentSums.gammaTriangleConst 2 *
         ∑' r : ℕ, cutoffGammaMajorant d M.gamma m ell r) := by
   let X : ℕ → CutoffSample d → ℝ := fun r omega =>
-    localCubeControl ell (omega.1 (m - r))
+    localCubeControl ell (omega.val (m - r))
   let a : ℕ → ℝ := cutoffGammaMajorant d M.gamma m ell
   have ha : ∀ r, 0 < a r := fun r => cutoffGammaMajorant_pos d M.gamma m ell r
   have hasum : Summable a := summable_cutoffGammaMajorant M.shellPrefix.gamma_pos m ell
   have hXm : ∀ r, Measurable (X r) := fun r =>
     (measurable_localCubeControl ell).comp
       ((measurable_pi_apply (m - r)).comp
-        (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable)
+        (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable)
   have hX : ∀ r, IndependentSums.IsBigO (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2) (X r) (a r) := by
     intro r
     have hnonneg : ∀ omega, 0 ≤ X r omega := fun omega =>
-      localCubeControl_nonneg ell (omega.1 (m - r))
+      localCubeControl_nonneg ell (omega.val (m - r))
     change IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2) (fun omega => |X r omega|) (a r)
     simpa only [abs_of_nonneg (hnonneg _)] using
@@ -469,11 +469,11 @@ everywhere-convergent partial sums on `CutoffSample`. -/
 theorem measurable_cutoffLocalControl (ell m : ℤ) :
     Measurable (cutoffLocalControl (d := d) ell m) := by
   let X : ℕ → CutoffSample d → ℝ := fun r omega =>
-    localCubeControl ell (omega.1 (m - r))
+    localCubeControl ell (omega.val (m - r))
   have hXm : ∀ r, Measurable (X r) := fun r =>
     (measurable_localCubeControl ell).comp
       ((measurable_pi_apply (m - r)).comp
-        (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurable)
+        (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurable)
   have hsum : ∀ omega, HasSum (fun r => X r omega) (cutoffLocalControl ell m omega) := by
     intro omega
     simpa only [X] using! (summable_cutoffLocalControl ell m omega).hasSum

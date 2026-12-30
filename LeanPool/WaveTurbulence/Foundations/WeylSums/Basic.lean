@@ -44,7 +44,7 @@ theorem e_sub (s t : ℝ) : e (s - t) = e s / e t := by
 
 theorem e_nat_mul (t : ℝ) (n : ℕ) : e ((n : ℝ) * t) = e t ^ n := by
   unfold e
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

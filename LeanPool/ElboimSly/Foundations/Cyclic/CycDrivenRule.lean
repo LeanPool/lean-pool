@@ -31,11 +31,11 @@ def RuleFn (δ : CycData I d) (θ : AddCircle β) (w v : Fin d → ℤ) (Z Q' : 
     (jmp : Prop) (dv : Fin d → ℤ) : Prop :=
   (∀ e : Edge d, Edge.Mem w e → (δ.copy, (e, θ)) ∈ Q' →
       (∀ e' : Edge d, Edge.Mem w e' → (δ.copy, (e', θ)) ∈ Q' → edgeEnc e ≤ edgeEnc e') →
-        e.1 = s(w, v)) ∧
+        e.val = s(w, v)) ∧
     ((¬ ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q') → jmp →
-      (∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) → v = w + dv) ∧
+      (∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) → v = w + dv) ∧
     ((¬ ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q') →
-      ¬ (jmp ∧ ∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) → v = w)
+      ¬ (jmp ∧ ∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z) → v = w)
 
 /-- Own explored region before `r`. -/
 def drvZown (β : ℝ) (δ : CycData I d) (p : CPath (Fin d → ℤ)) (r : ℝ≥0) :
@@ -47,7 +47,7 @@ def drvZown (β : ℝ) (δ : CycData I d) (p : CPath (Fin d → ℤ)) (r : ℝ�
 def drvQown (β : ℝ) (δ : CycData I d) (p : CPath (Fin d → ℤ)) (r : ℝ≥0) :
     Set (I × RingSpace d β) :=
   {x | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧ p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧
-    x.2.2 = δ.clock β r' ∧ x.2.1.1 = s(p.left r', p.fn r')}
+    x.2.2 = δ.clock β r' ∧ x.2.1.val = s(p.left r', p.fn r')}
 
 /-- The driven rules at time `r`. -/
 def DrvRule (β : ℝ) (R Q : Set (I × RingSpace d β)) (δ : CycData I d)
@@ -76,7 +76,7 @@ theorem RuleFn.exists_val (δ : CycData I d) (θ : AddCircle β) (w : Fin d → 
     have hmin : ∀ e' : Edge d, Edge.Mem w e' → (δ.copy, (e', θ)) ∈ Q' →
         edgeEnc e0 ≤ edgeEnc e' := fun e' a b => by
       rw [← h3]; exact Nat.sInf_le ⟨e', a, b, rfl⟩
-    have hw : w ∈ e0.1 := h1
+    have hw : w ∈ e0.val := h1
     refine ⟨Sym2.Mem.other hw, ?_, fun hn => absurd hc hn, fun hn => absurd hc hn⟩
     intro e he he2 hle
     have : e = e0 := by
@@ -84,7 +84,7 @@ theorem RuleFn.exists_val (δ : CycData I d) (θ : AddCircle β) (w : Fin d → 
       exact @Encodable.encode_injective _ (Encodable.ofCountable (Edge d)) _ _ this
     subst this
     exact (Sym2.other_spec hw).symm
-  · by_cases hj : jmp ∧ ∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
+  · by_cases hj : jmp ∧ ∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
     · exact ⟨w + dv, fun e he he2 _ => absurd ⟨e, he, he2⟩ hc, fun _ _ _ => rfl,
         fun _ hn => absurd hj hn⟩
     · exact ⟨w, fun e he he2 _ => absurd ⟨e, he, he2⟩ hc,
@@ -107,7 +107,7 @@ theorem RuleFn.unique {δ : CycData I d} {θ : AddCircle β} {w v v' : Fin d →
         edgeEnc e0 ≤ edgeEnc e' := fun e' a b => by
       rw [← h3]; exact Nat.sInf_le ⟨e', a, b, rfl⟩
     exact Sym2.congr_right.mp ((d1 e0 h1 h2 hmin).symm.trans (d1' e0 h1 h2 hmin))
-  · by_cases hj : jmp ∧ ∀ e : Edge d, e.1 = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
+  · by_cases hj : jmp ∧ ∀ e : Edge d, e.val = s(w, w + dv) → (δ.copy, (e, θ)) ∉ Z
     · rw [d2 hc hj.1 hj.2, d2' hc hj.1 hj.2]
     · rw [d3 hc hj, d3' hc hj]
 

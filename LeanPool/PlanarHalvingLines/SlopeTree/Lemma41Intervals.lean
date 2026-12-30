@@ -21,14 +21,14 @@ open Halving.Flags Halving.Forks Halving.SlopeTree
 noncomputable def CI_lemma4_1 (ξ : ℝ) (b1 : ℕ) : ℝ := 8 * 2 ^ ξ * CL_lemma4_1 ξ (2 * b1 + 8)
 
 theorem card_sub {N : ℕ} (A : Finset (Fin N)) (p : Fin N → Prop) [DecidablePred p] :
-    ((univ : Finset {i // i ∈ A}).filter fun P => p P.1).card = (A.filter p).card := by
+    ((univ : Finset {i // i ∈ A}).filter fun P => p P.val).card = (A.filter p).card := by
   rw [← card_map (Function.Embedding.subtype (· ∈ A))]
   congr 1
   ext i
   simp only [mem_map, mem_filter, mem_univ, true_and, Function.Embedding.coe_subtype]
   constructor
   · rintro ⟨P, hP, rfl⟩
-    exact ⟨P.2, hP⟩
+    exact ⟨P.property, hP⟩
   · rintro ⟨hi, hp⟩
     exact ⟨⟨i, hi⟩, hp, rfl⟩
 theorem marked_eq_of_thr {ι : Type*} [Fintype ι] (C : Sweep ι) (s θ : ℝ)
@@ -89,7 +89,7 @@ theorem exists_perturb : ∃ y' : Fin N → ℝ,
   rw [Set.mem_Ioo] at hε
   have hεi : ∀ i : Fin N, 0 ≤ ε * ((i : ℕ) : ℝ) ∧ ε * ((i : ℕ) : ℝ) < γ := by
     intro i
-    have hi : ((i : ℕ) : ℝ) ≤ N := by exact_mod_cast i.2.le
+    have hi : ((i : ℕ) : ℝ) ≤ N := by exact_mod_cast i.isLt.le
     refine ⟨mul_nonneg hε.1.le (Nat.cast_nonneg _), ?_⟩
     have h1 : ε * (N + 1) < γ := by
       have := hε.2
@@ -128,7 +128,7 @@ The activity sw given by `⟨fun P => F.x P.1, fun P => y' P.1, fun _ _ h => Sub
 h)⟩`.
 -/
 def actSw (y' : Fin N → ℝ) (A : Finset (Fin N)) : Sweep {i // i ∈ A} :=
-  ⟨fun P => F.x P.1, fun P => y' P.1, fun _ _ h => Subtype.ext (F.hx h)⟩
+  ⟨fun P => F.x P.val, fun P => y' P.val, fun _ _ h => Subtype.ext (F.hx h)⟩
 
 theorem actSw_generic {y' : Fin N → ℝ}
     (hy2 : ∀ j ≤ F.T, Function.Injective fun i => F.σ j * F.x i - y' i) (A : Finset (Fin N))
@@ -167,12 +167,12 @@ theorem marked_St {y' : Fin N → ℝ}
     (hy1 : ∀ j ≤ F.T, ∀ i, i ∈ F.M j ↔ F.θ j < F.σ j * F.x i - y' i)
     {α β : ℝ} {j j0 : ℕ} (hj : j ∈ St F α β) (hj0 : j0 ∈ St F α β) :
     (actSw F y' (actSet F α β)).marked ((actSet F α β).filter (· ∈ F.M j0)).card (F.σ j) =
-      univ.filter fun P => P.1 ∈ F.M j := by
+      univ.filter fun P => P.val ∈ F.M j := by
   rw [cardA_const F hj0 hj, ← card_sub (actSet F α β) (· ∈ F.M j)]
   apply marked_eq_of_thr _ (F.σ j) (F.θ j)
   intro P
   simp only [mem_filter, mem_univ, true_and]
-  exact hy1 j ((mem_St F).1 hj).1 P.1
+  exact hy1 j ((mem_St F).1 hj).1 P.val
 
 open Classical in
 theorem lemma4_1itv {y' : Fin N → ℝ}
@@ -193,16 +193,16 @@ theorem lemma4_1itv {y' : Fin N → ℝ}
   · calc (W.card : ℝ) * F.b = 0 := by rw [hWe]; simp
       _ ≤ _ := hRHS
   set A := actSet F α β with hA
-  have huT : ∀ t : Fin F.m, F.u t ≤ F.T := fun t => u_le_T F t.2
-  have hvT : ∀ t : Fin F.m, F.v t ≤ F.T := fun t => F.vT t t.2
-  have huv : ∀ t : Fin F.m, F.u t < F.v t := fun t => F.uv t t.2
+  have huT : ∀ t : Fin F.m, F.u t ≤ F.T := fun t => u_le_T F t.isLt
+  have hvT : ∀ t : Fin F.m, F.v t ≤ F.T := fun t => F.vT t t.isLt
+  have huv : ∀ t : Fin F.m, F.u t < F.v t := fun t => F.uv t t.isLt
   have huSt : ∀ t ∈ W, F.u t ∈ St F α β := fun t ht =>
     (mem_St F).2 ⟨huT t, (hW t ht).1, (F.σ_le_σ (huv t).le (hvT t)).trans (hW t ht).2.1⟩
   have hvSt : ∀ t ∈ W, F.v t ∈ St F α β := fun t ht =>
     (mem_St F).2 ⟨hvT t, (hW t ht).1.trans (F.σ_le_σ (huv t).le (hvT t)), (hW t ht).2.1⟩
   set R0 := (A.filter (· ∈ F.M (F.u t0))).card with hR0
   set Cs := actSw F y' A with hCs
-  have hmk : ∀ j ∈ St F α β, Cs.marked R0 (F.σ j) = univ.filter fun P => P.1 ∈ F.M j :=
+  have hmk : ∀ j ∈ St F α β, Cs.marked R0 (F.σ j) = univ.filter fun P => P.val ∈ F.M j :=
     fun j hj => marked_St F hy1 hj (huSt t0 ht0)
   set E : Finset ℕ := W.image (fun t : Fin F.m => F.u t) ∪ W.image (fun t : Fin F.m => F.v t)
     with hE
@@ -249,29 +249,29 @@ theorem lemma4_1itv {y' : Fin N → ℝ}
     intro t _ e he ⟨h1, h2⟩
     obtain ⟨t', _, h | h⟩ := hEmem e he <;> rw [h] at h1 h2
     · rcases lt_trichotomy t t' with htt | htt | htt
-      · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.2
+      · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.isLt
         omega
       · rw [htt] at h1
         omega
-      · have := F.v_le_u (show (t' : ℕ) < t from htt) t.2
+      · have := F.v_le_u (show (t' : ℕ) < t from htt) t.isLt
         have := huv t'
         omega
     · rcases lt_trichotomy t t' with htt | htt | htt
-      · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.2
+      · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.isLt
         have := huv t'
         omega
       · rw [htt] at h2
         omega
-      · have := F.v_le_u (show (t' : ℕ) < t from htt) t.2
+      · have := F.v_le_u (show (t' : ℕ) < t from htt) t.isLt
         omega
   have hinj : ∀ t ∈ W, ∀ t' ∈ W, F.u t = F.u t' → t = t' := by
     intro t _ t' _ h
     rcases lt_trichotomy t t' with htt | htt | htt
-    · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.2
+    · have := F.v_le_u (show (t : ℕ) < t' from htt) t'.isLt
       have := huv t
       omega
     · exact htt
-    · have := F.v_le_u (show (t' : ℕ) < t from htt) t.2
+    · have := F.v_le_u (show (t' : ℕ) < t from htt) t.isLt
       have := huv t'
       omega
   have key := rk_bound hξ b1 Cs R0 (w := 1 / (N : ℝ)) (by positivity) F.σ E hσE hgen s₀ hne
@@ -283,9 +283,9 @@ theorem lemma4_1itv {y' : Fin N → ℝ}
       ((Cs.marked R0 (F.σ (F.u t)) \ Cs.marked R0 (F.σ (F.v t))).card : ℝ) = F.b := by
     intro t ht
     rw [hmk _ (huSt t ht), hmk _ (hvSt t ht)]
-    have hL : (univ.filter fun P : {i // i ∈ A} => P.1 ∈ F.M (F.u t)) \
-        (univ.filter fun P : {i // i ∈ A} => P.1 ∈ F.M (F.v t)) =
-        univ.filter fun P : {i // i ∈ A} => P.1 ∈ F.L t := by
+    have hL : (univ.filter fun P : {i // i ∈ A} => P.val ∈ F.M (F.u t)) \
+        (univ.filter fun P : {i // i ∈ A} => P.val ∈ F.M (F.v t)) =
+        univ.filter fun P : {i // i ∈ A} => P.val ∈ F.L t := by
       ext P
       simp only [mem_sdiff, mem_filter, mem_univ, true_and, FlagSetup.L]
     rw [hL, card_sub A (· ∈ F.L t)]
@@ -301,7 +301,7 @@ theorem lemma4_1itv {y' : Fin N → ℝ}
         unfold FlagSetup.L at h'
         rw [mem_sdiff] at h'
         exact ⟨F.u t, huSt t ht, F.v t, hvSt t ht, h'.1, h'.2⟩
-    rw [hLA, F.card_L t.2]
+    rw [hLA, F.card_L t.isLt]
     unfold FlagSetup.b
     ring
   have hsum : ∑ t ∈ W, (1 / (N : ℝ)) *
@@ -656,7 +656,7 @@ theorem lemma4_1int {y' : Fin N → ℝ}
   set R0 := (A.filter (· ∈ F.M j0)).card with hR0
   set Cs := actSw F y' A with hCs
   have hgen : ∀ j ≤ F.T, Cs.Generic (F.σ j) := fun j hj => actSw_generic F hy2 A hj
-  have hmem_mk : ∀ j ∈ St F α β, ∀ P : {i // i ∈ A}, P ∈ Cs.marked R0 (F.σ j) ↔ P.1 ∈ F.M j := by
+  have hmem_mk : ∀ j ∈ St F α β, ∀ P : {i // i ∈ A}, P ∈ Cs.marked R0 (F.σ j) ↔ P.val ∈ F.M j := by
     intro j hj P
     rw [hCs, hR0, marked_St F hy1 hj hj0]
     simp only [mem_filter, mem_univ, true_and]
@@ -675,7 +675,7 @@ theorem lemma4_1int {y' : Fin N → ℝ}
   have hIO : ∀ k, (Out k).card + (In k).card = (actSet F (J k).1 (J k).2).card :=
     fun k => card_filter_add_card_filter_not _
   have hsubA : ∀ k ∈ K, ∀ (V : Finset (Fin N)), V ⊆ actSet F (J k).1 (J k).2 →
-      ((univ : Finset {i // i ∈ A}).filter fun P => P.1 ∈ V).card = V.card := by
+      ((univ : Finset {i // i ∈ A}).filter fun P => P.val ∈ V).card = V.card := by
     intro k hk V hV
     rw [card_sub A (· ∈ V), Finset.filter_mem_eq_inter, Finset.inter_eq_right.2]
     exact hV.trans (actSet_mono F (hJ k hk).1 (hJ k hk).2.2.1)
@@ -701,7 +701,7 @@ theorem lemma4_1int {y' : Fin N → ℝ}
   by_cases hcase : Kout.card ≤ Kin.card
   · apply finish Kin (filter_subset _ _) (by omega)
     refine int_half F hξ b1 hτ K J hJ hdisj hdyadicRange Cs hgen R0 Kin (filter_subset _ _)
-      (fun k => univ.filter fun P => P.1 ∈ In k) ?_ ?_
+      (fun k => univ.filter fun P => P.val ∈ In k) ?_ ?_
     · intro k hk
       have hk' := mem_filter.1 hk
       rw [hsubA k hk'.1 (In k) (filter_subset _ _)]
@@ -725,7 +725,7 @@ theorem lemma4_1int {y' : Fin N → ℝ}
     refine int_half F hξ b1 hτ K J hJ hdisj hdyadicRange (DFunAux.negSweep Cs)
       (fun j hj => DFunAux.negSweep_generic Cs (hgen j hj))
       (Fintype.card {i // i ∈ A} - R0) Kout (filter_subset _ _)
-      (fun k => univ.filter fun P => P.1 ∈ Out k) ?_ ?_
+      (fun k => univ.filter fun P => P.val ∈ Out k) ?_ ?_
     · intro k hk
       have hk' := mem_filter.1 hk
       rw [hsubA k hk'.1 (Out k) (filter_subset _ _)]
@@ -758,7 +758,7 @@ noncomputable def actData (hm : 0 < F.m) (θ : ℝ) (hθ : RootOK F θ) :
   act_nonneg := actF_nonneg F
   act_le_one := actF_le_one F
   act_mono := actF_mono F
-  act_itv := fun t => actF_itv F t.2
+  act_itv := fun t => actF_itv F t.isLt
   h4 := fun _ hq κ s J x y hin hd => actF_h_eq2_1 F hq κ s J x y hin hd
 
 end Int

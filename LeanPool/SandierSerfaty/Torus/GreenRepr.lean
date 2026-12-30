@@ -47,7 +47,7 @@ theorem integrableOn_torusDomain_translate {f : ℂ → ℝ} (hper : ∀ γ ∈ 
   have hD' := isAddFundamentalDomain_vadd Γ c
   have hper' : ∀ (g : Γ) (x : ℂ), f (g +ᵥ x) = f x := fun g x => by
     have : g +ᵥ x = (g : ℂ) + x := rfl
-    rw [this, add_comm]; exact hper g g.2 x
+    rw [this, add_comm]; exact hper g g.property x
   have h1 : IntegrableOn f (c +ᵥ torusDomain Γ) := (hD.integrableOn_iff hD' hper').1 hint
   have hmp : MeasurePreserving (fun x : ℂ => c + x) volume volume := measurePreserving_add_left
     volume c

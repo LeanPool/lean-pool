@@ -198,18 +198,18 @@ abbrev kBlock : ℕ := 2000000
 private abbrev DangerBand : Type := {S : ℕ // S ∈ Finset.Icc 690000 724000}
 
 private lemma dangerBand_base_circuits :
-    ∀ S : DangerBand, ∃ B : Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.1),
+    ∀ S : DangerBand, ∃ B : Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.val),
       ∀ τ ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin 3,
         (B i).tauVolume τ < 2 * ((kBlock : ℝ) + 1) ^ 4 * (2 : ℝ) ^ (certGamma0 * (kBlock : ℝ)) := by
   classical
   set M : ℝ := 2 * ((kBlock : ℝ) + 1) ^ 4 * (2 : ℝ) ^ (certGamma0 * (kBlock : ℝ))
   intro S
-  have hS_bounds : 690000 ≤ S.1 ∧ S.1 ≤ 724000 := Finset.mem_Icc.mp S.2
-  have hS1 : 1 ≤ S.1 := by omega
-  have hSk : S.1 ≤ kBlock - 1 := le_trans hS_bounds.2 (by decide)
-  have hs_mem : ((S.1 : ℝ) / (kBlock : ℝ)) ∈ Set.Icc certSMinus certSPlus := by
-    have hlo : (690000 : ℝ) ≤ (S.1 : ℝ) := by exact_mod_cast hS_bounds.1
-    have hhi : (S.1 : ℝ) ≤ (724000 : ℝ) := by exact_mod_cast hS_bounds.2
+  have hS_bounds : 690000 ≤ S.val ∧ S.val ≤ 724000 := Finset.mem_Icc.mp S.property
+  have hS1 : 1 ≤ S.val := by omega
+  have hSk : S.val ≤ kBlock - 1 := le_trans hS_bounds.2 (by decide)
+  have hs_mem : ((S.val : ℝ) / (kBlock : ℝ)) ∈ Set.Icc certSMinus certSPlus := by
+    have hlo : (690000 : ℝ) ≤ (S.val : ℝ) := by exact_mod_cast hS_bounds.1
+    have hhi : (S.val : ℝ) ≤ (724000 : ℝ) := by exact_mod_cast hS_bounds.2
     constructor
     · rw [le_div_iff₀ (by norm_num : (0 : ℝ) < kBlock)]; dsimp only [certSMinus, kBlock]; linarith
     · rw [div_le_iff₀ (by norm_num : (0 : ℝ) < kBlock)]; dsimp only [certSPlus, kBlock]; linarith
@@ -217,7 +217,7 @@ private lemma dangerBand_base_circuits :
   obtain ⟨B1, hB1⟩ := exists_fv_colored_circuit hS1 hSk (r := certR2) (by norm_num) (by norm_num)
   obtain ⟨B2, hB2⟩ := exists_mirror_triangle_circuit
     (a := certA) (b := certB) (by norm_num) (by norm_num)
-    (k := kBlock) (S := S.1) (A := 15000) (B_sz := 1250000) (C_half := 375000)
+    (k := kBlock) (S := S.val) (A := 15000) (B_sz := 1250000) (C_half := 375000)
     (by norm_num) (le_trans hSk (Nat.sub_le _ _)) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
     (by
@@ -226,7 +226,7 @@ private lemma dangerBand_base_circuits :
     (by
       have h_lt : (1 - certB) - 2 * certA < 1 - certSPlus := by norm_num
       linarith [hs_mem.2])
-  let B : Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.1) :=
+  let B : Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.val) :=
     fun i => if i = 0 then B0 else if i = 1 then B1 else B2
   refine ⟨B, fun τ hτ => ?_⟩
   by_cases h1 : τ ≤ certT2
@@ -269,12 +269,12 @@ private lemma dangerBand_base_circuits :
       have hv := hB2 τ ⟨hτ_mid.1, hτ.2⟩
       have hexp := cert_triExp_lt_gamma0 hs_mem hτ_mid
       have hk_pos : (0 : ℝ) < kBlock := by norm_num
-      have hpow_lt : (2 : ℝ) ^ (triExp certA certB ((S.1 : ℝ) / (kBlock : ℝ)) τ * (kBlock : ℝ)) <
+      have hpow_lt : (2 : ℝ) ^ (triExp certA certB ((S.val : ℝ) / (kBlock : ℝ)) τ * (kBlock : ℝ)) <
           (2 : ℝ) ^ (certGamma0 * (kBlock : ℝ)) :=
         Real.rpow_lt_rpow_of_exponent_lt (by norm_num) (mul_lt_mul_of_pos_right hexp hk_pos)
       calc (B 2).tauVolume τ
           ≤ 2 * ((kBlock : ℝ) + 1) ^ 4 *
-              (2 : ℝ) ^ (triExp certA certB ((S.1 : ℝ) / (kBlock : ℝ)) τ * (kBlock : ℝ)) := hv
+              (2 : ℝ) ^ (triExp certA certB ((S.val : ℝ) / (kBlock : ℝ)) τ * (kBlock : ℝ)) := hv
         _ < M := mul_lt_mul_of_pos_left hpow_lt (by positivity)
 
 /-- Main degree upper bound along multiples `N = k · d` (`d ≥ 1`): there exists `C₀ > 0`
@@ -293,14 +293,14 @@ theorem exists_pm1_circuits_below_r0 :
   set M : ℝ := 2 * ((kBlock : ℝ) + 1) ^ 4 * (2 : ℝ) ^ (certGamma0 * (kBlock : ℝ))
   have hM_pos : 0 < M := by positivity
   have h3 := dangerBand_base_circuits
-  let B_fam : ∀ S : DangerBand, Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.1) :=
+  let B_fam : ∀ S : DangerBand, Fin 3 → ColoredPM1Circuit (sliceMat kBlock S.val) :=
     fun S => Classical.choose (h3 S)
   have hB_fam : ∀ S : DangerBand, ∀ τ ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin 3, (B_fam S i).tauVolume τ <
     M :=
     fun S => Classical.choose_spec (h3 S)
   -- Apply Lemma 4 (uniform mixed-slice rebalancing) on `DangerBand`
   obtain ⟨C₀, hC₀_pos, hRebal⟩ := uniform_mixed_slice_rebalancing
-    (fun S : DangerBand => sliceMat kBlock S.1) (by norm_num : 1 ≤ 3) B_fam hM_pos hB_fam
+    (fun S : DangerBand => sliceMat kBlock S.val) (by norm_num : 1 ≤ 3) B_fam hM_pos hB_fam
   refine ⟨C₀, hC₀_pos, fun d hd => ?_⟩
   set N := kBlock * d
   have hN_pos : 0 < N := Nat.mul_pos (by norm_num) hd

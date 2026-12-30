@@ -237,7 +237,7 @@ theorem isSmoothOffZeroAtlasSymbol_tensorAtlasSymbol
   let μc := (μ.mkContinuous₂ 1 (by
     intro L K
     change ‖TensorProduct.mapL L K‖ ≤ 1 * ‖L‖ * ‖K‖
-    simpa only [one_mul] using TensorProduct.norm_mapL_le L K)).bilinearRestrictScalars ℝ
+    simpa only [one_mul] using TensorProduct.norm_mapL_le L K)).bilinearRestrictScalars ℝ ℝ
   have hK : ContDiffOn ℝ ∞ (fun z : EuclideanSpace ℝ (Fin n) ×
       EuclideanSpace ℝ (Fin n) ↦ C.coordChangeL i.2 j.2 (d.symm z.1))
       (U ×ˢ {ξ | ξ ≠ 0}) := htrans.comp contDiffOn_fst (fun _ hz ↦ hz.1)

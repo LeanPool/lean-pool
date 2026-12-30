@@ -34,6 +34,27 @@ private theorem regular_curve_has_nonzero_coordinate_derivative
   rw [hx0, hy0] at hd
   exact hd
 
+private theorem concentration_formula (s : ℕ) (p : ℝ × ℝ) :
+    MvPolynomial.eval (fun i : Fin 2 ↦ if i = 0 then p.1 else p.2) (Z s) =
+      (ChebyshevData.A s p ^ 2 + (∏ i : Fin s, (p.2 - d s i)) ^ 2) *
+        (ChebyshevData.B s p ^ 2 + (∏ i : Fin (s + 1), (p.2 - e s i)) ^ 2) *
+          (ChebyshevData.C p ^ 2 + p.1 ^ 2) := by
+  let v : Fin 2 → ℝ := fun i ↦ if i = 0 then p.1 else p.2
+  have heval (P : Polynomial ℝ) (i : Fin 2) :
+      MvPolynomial.eval v (P.eval₂ MvPolynomial.C (MvPolynomial.X i)) = P.eval (v i) := by
+    have he : (MvPolynomial.eval v).comp MvPolynomial.C = RingHom.id ℝ := by
+      ext r
+      simp
+    rw [Polynomial.hom_eval₂, he, MvPolynomial.eval_X]
+    rfl
+  have hqeval : MvPolynomial.eval v (qPolynomial s) = ChebyshevData.q s p.1 := by
+    simp [qPolynomial, heval, v, ChebyshevData.q, ChebyshevData.f,
+      div_eq_mul_inv, mul_comm]
+  change MvPolynomial.eval v (Z s) = _
+  simp [Z, PerturbationFamily.concentrationPolynomial, APolynomial, BPolynomial,
+    CPolynomial, heightProductA, heightProductB, hqeval, heval, v,
+    ChebyshevData.A, ChebyshevData.B, ChebyshevData.C, ChebyshevData.H]
+
 /-- The source concentration polynomial has a positive quadratic zero in every regular
 C² parameter at every sample. Source: §2.3 line 227.
 
@@ -136,22 +157,8 @@ theorem samplingQuadraticZeros (s : ℕ) (hs : 2 ≤ s)
     ((hH.differentiable (by decide)).differentiableAt.hasDerivAt).comp t₀ dy
   have hxy := regular_curve_has_nonzero_coordinate_derivative γ t₀ dx dy hregular
   have hzformula (t : ℝ) :
-      z t = (a t ^ 2 + ua t ^ 2) * (b t ^ 2 + ub t ^ 2) * (c t ^ 2 + x t ^ 2) := by
-    let v : Fin 2 → ℝ := fun i ↦ if i = 0 then x t else y t
-    have heval (P : Polynomial ℝ) (i : Fin 2) :
-        MvPolynomial.eval v (P.eval₂ MvPolynomial.C (MvPolynomial.X i)) = P.eval (v i) := by
-      have he : (MvPolynomial.eval v).comp MvPolynomial.C = RingHom.id ℝ := by
-        ext r
-        simp
-      rw [Polynomial.hom_eval₂, he, MvPolynomial.eval_X]
-      rfl
-    have hqeval : MvPolynomial.eval v (qPolynomial s) = ChebyshevData.q s (x t) := by
-      simp [qPolynomial, heval, v, ChebyshevData.q, ChebyshevData.f,
-        div_eq_mul_inv, mul_comm]
-    change MvPolynomial.eval v (Z s) = _
-    simp [Z, PerturbationFamily.concentrationPolynomial, APolynomial, BPolynomial,
-      CPolynomial, heightProductA, heightProductB, hqeval, heval, v, a, b, c, ua, ub, x, y,
-      ChebyshevData.A, ChebyshevData.B, ChebyshevData.C, ChebyshevData.H]
+      z t = (a t ^ 2 + ua t ^ 2) * (b t ^ 2 + ub t ^ 2) * (c t ^ 2 + x t ^ 2) :=
+    concentration_formula s (γ t)
   have bands := bandSampling s hs
   obtain ⟨F, hF, _⟩ := bands.unique_component E hE
   have hactive (t : ℝ) (ht : t ∈ U) : componentValue s F (γ t) = 0 :=

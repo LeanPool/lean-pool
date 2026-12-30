@@ -35,13 +35,13 @@ theorem supportsAt_iff_through_origin_majorant_and_contact
     SupportsAt g ξ h ↔
       (∀ z : Quadrant,
         g z ≤ (-h.1) * (z.1 : ℝ) + (-h.2) * (z.2 : ℝ)) ∧
-      g ξ.1 = (-h.1) * (ξ.1.1 : ℝ) + (-h.2) * (ξ.1.2 : ℝ) := by
-  change (-h.1, -h.2) ∈ quadrantSuperdifferential g ξ.1 ↔
+      g ξ.val = (-h.1) * (ξ.val.1 : ℝ) + (-h.2) * (ξ.val.2 : ℝ) := by
+  change (-h.1, -h.2) ∈ quadrantSuperdifferential g ξ.val ↔
     (∀ z : Quadrant,
       g z ≤ (-h.1) * (z.1 : ℝ) + (-h.2) * (z.2 : ℝ)) ∧
-    g ξ.1 = (-h.1) * (ξ.1.1 : ℝ) + (-h.2) * (ξ.1.2 : ℝ)
+    g ξ.val = (-h.1) * (ξ.val.1 : ℝ) + (-h.2) * (ξ.val.2 : ℝ)
   exact mem_quadrantSuperdifferential_iff_majorant_and_contact
-    g ξ.1 (-h.1, -h.2) hhom
+    g ξ.val (-h.1, -h.2) hhom
 
 /-- Once a tilt supports one direction, it supports another exactly when the
 shape increment matches the affine increment of that tilt. This is the contact
@@ -51,65 +51,65 @@ theorem supportsAt_iff_affine_increment
     (g : Quadrant → ℝ) (ξ η : InteriorDirection) (h : ℝ × ℝ)
     (hsuppξ : SupportsAt g ξ h) :
     SupportsAt g η h ↔
-      g η.1 - g ξ.1 =
-        (-h.1) * ((η.1.1 : ℝ) - (ξ.1.1 : ℝ)) +
-          (-h.2) * ((η.1.2 : ℝ) - (ξ.1.2 : ℝ)) := by
+      g η.val - g ξ.val =
+        (-h.1) * ((η.val.1 : ℝ) - (ξ.val.1 : ℝ)) +
+          (-h.2) * ((η.val.2 : ℝ) - (ξ.val.2 : ℝ)) := by
   let affine : Quadrant → ℝ := fun z =>
     (-h.1) * (z.1 : ℝ) + (-h.2) * (z.2 : ℝ)
-  have hincrement : affine η.1 - affine ξ.1 =
-      (-h.1) * ((η.1.1 : ℝ) - (ξ.1.1 : ℝ)) +
-        (-h.2) * ((η.1.2 : ℝ) - (ξ.1.2 : ℝ)) := by
+  have hincrement : affine η.val - affine ξ.val =
+      (-h.1) * ((η.val.1 : ℝ) - (ξ.val.1 : ℝ)) +
+        (-h.2) * ((η.val.2 : ℝ) - (ξ.val.2 : ℝ)) := by
     simp [affine]
     ring
   constructor
   · intro hsuppη
-    have hbackward : affine ξ.1 - affine η.1 ≤ g ξ.1 - g η.1 := by
+    have hbackward : affine ξ.val - affine η.val ≤ g ξ.val - g η.val := by
       calc
-        affine ξ.1 - affine η.1 =
-            (-h.1) * ((ξ.1.1 : ℝ) - (η.1.1 : ℝ)) +
-              (-h.2) * ((ξ.1.2 : ℝ) - (η.1.2 : ℝ)) := by
+        affine ξ.val - affine η.val =
+            (-h.1) * ((ξ.val.1 : ℝ) - (η.val.1 : ℝ)) +
+              (-h.2) * ((ξ.val.2 : ℝ) - (η.val.2 : ℝ)) := by
                 simp [affine]
                 ring
-        _ ≤ g ξ.1 - g η.1 := hsuppξ η.1
-    have hforward : affine η.1 - affine ξ.1 ≤ g η.1 - g ξ.1 := by
+        _ ≤ g ξ.val - g η.val := hsuppξ η.val
+    have hforward : affine η.val - affine ξ.val ≤ g η.val - g ξ.val := by
       calc
-        affine η.1 - affine ξ.1 =
-            (-h.1) * ((η.1.1 : ℝ) - (ξ.1.1 : ℝ)) +
-              (-h.2) * ((η.1.2 : ℝ) - (ξ.1.2 : ℝ)) := by
+        affine η.val - affine ξ.val =
+            (-h.1) * ((η.val.1 : ℝ) - (ξ.val.1 : ℝ)) +
+              (-h.2) * ((η.val.2 : ℝ) - (ξ.val.2 : ℝ)) := by
                 simp [affine]
                 ring
-        _ ≤ g η.1 - g ξ.1 := hsuppη ξ.1
-    have hcontact : g η.1 - g ξ.1 = affine η.1 - affine ξ.1 := by
+        _ ≤ g η.val - g ξ.val := hsuppη ξ.val
+    have hcontact : g η.val - g ξ.val = affine η.val - affine ξ.val := by
       linarith [hbackward, hforward]
     calc
-      g η.1 - g ξ.1 = affine η.1 - affine ξ.1 := hcontact
-      _ = (-h.1) * ((η.1.1 : ℝ) - (ξ.1.1 : ℝ)) +
-            (-h.2) * ((η.1.2 : ℝ) - (ξ.1.2 : ℝ)) := hincrement
+      g η.val - g ξ.val = affine η.val - affine ξ.val := hcontact
+      _ = (-h.1) * ((η.val.1 : ℝ) - (ξ.val.1 : ℝ)) +
+            (-h.2) * ((η.val.2 : ℝ) - (ξ.val.2 : ℝ)) := hincrement
   · intro hcontact
-    have hcontactAffine : g η.1 - g ξ.1 = affine η.1 - affine ξ.1 := by
+    have hcontactAffine : g η.val - g ξ.val = affine η.val - affine ξ.val := by
       calc
-        g η.1 - g ξ.1 =
-            (-h.1) * ((η.1.1 : ℝ) - (ξ.1.1 : ℝ)) +
-              (-h.2) * ((η.1.2 : ℝ) - (ξ.1.2 : ℝ)) := hcontact
-        _ = affine η.1 - affine ξ.1 := hincrement.symm
+        g η.val - g ξ.val =
+            (-h.1) * ((η.val.1 : ℝ) - (ξ.val.1 : ℝ)) +
+              (-h.2) * ((η.val.2 : ℝ) - (ξ.val.2 : ℝ)) := hcontact
+        _ = affine η.val - affine ξ.val := hincrement.symm
     intro z
-    have hξbound : affine ξ.1 - affine z ≤ g ξ.1 - g z := by
+    have hξbound : affine ξ.val - affine z ≤ g ξ.val - g z := by
       calc
-        affine ξ.1 - affine z =
-            (-h.1) * ((ξ.1.1 : ℝ) - (z.1 : ℝ)) +
-              (-h.2) * ((ξ.1.2 : ℝ) - (z.2 : ℝ)) := by
+        affine ξ.val - affine z =
+            (-h.1) * ((ξ.val.1 : ℝ) - (z.1 : ℝ)) +
+              (-h.2) * ((ξ.val.2 : ℝ) - (z.2 : ℝ)) := by
                 simp [affine]
                 ring
-        _ ≤ g ξ.1 - g z := hsuppξ z
-    have hηbound : affine η.1 - affine z ≤ g η.1 - g z := by
+        _ ≤ g ξ.val - g z := hsuppξ z
+    have hηbound : affine η.val - affine z ≤ g η.val - g z := by
       linarith [hcontactAffine, hξbound]
     calc
-      (-h.1) * ((η.1.1 : ℝ) - (z.1 : ℝ)) +
-          (-h.2) * ((η.1.2 : ℝ) - (z.2 : ℝ)) =
-          affine η.1 - affine z := by
+      (-h.1) * ((η.val.1 : ℝ) - (z.1 : ℝ)) +
+          (-h.2) * ((η.val.2 : ℝ) - (z.2 : ℝ)) =
+          affine η.val - affine z := by
             simp [affine]
             ring
-      _ ≤ g η.1 - g z := hηbound
+      _ ≤ g η.val - g z := hηbound
 
 /-- At an interior direction, two degree-one homogeneous supports with the
 same first tilt coordinate have the same second coordinate by Euler contact.
@@ -120,29 +120,29 @@ theorem supporting_tilts_eq_of_first_coord_eq
       g (c • z) = (c : ℝ) * g z)
     (hsupph : SupportsAt g ξ h) (hsuppk : SupportsAt g ξ k)
     (hfirst : h.1 = k.1) : h = k := by
-  have heulerh : g ξ.1 =
-      (-h.1) * (ξ.1.1 : ℝ) + (-h.2) * (ξ.1.2 : ℝ) :=
+  have heulerh : g ξ.val =
+      (-h.1) * (ξ.val.1 : ℝ) + (-h.2) * (ξ.val.2 : ℝ) :=
     ((supportsAt_iff_through_origin_majorant_and_contact g ξ h hhom).mp
       hsupph).2
-  have heulerk : g ξ.1 =
-      (-k.1) * (ξ.1.1 : ℝ) + (-k.2) * (ξ.1.2 : ℝ) :=
+  have heulerk : g ξ.val =
+      (-k.1) * (ξ.val.1 : ℝ) + (-k.2) * (ξ.val.2 : ℝ) :=
     ((supportsAt_iff_through_origin_majorant_and_contact g ξ k hhom).mp
       hsuppk).2
   apply Prod.ext
   · exact hfirst
   · have hsecondProduct :
-        (-h.2) * (ξ.1.2 : ℝ) = (-k.2) * (ξ.1.2 : ℝ) := by
+        (-h.2) * (ξ.val.2 : ℝ) = (-k.2) * (ξ.val.2 : ℝ) := by
       calc
-        (-h.2) * (ξ.1.2 : ℝ) =
-            g ξ.1 - (-h.1) * (ξ.1.1 : ℝ) := by
+        (-h.2) * (ξ.val.2 : ℝ) =
+            g ξ.val - (-h.1) * (ξ.val.1 : ℝ) := by
               linarith [heulerh]
-        _ = g ξ.1 - (-k.1) * (ξ.1.1 : ℝ) := by
+        _ = g ξ.val - (-k.1) * (ξ.val.1 : ℝ) := by
               rw [hfirst]
-        _ = (-k.2) * (ξ.1.2 : ℝ) := by
+        _ = (-k.2) * (ξ.val.2 : ℝ) := by
               linarith [heulerk]
-    have hξ₂pos : 0 < (ξ.1.2 : ℝ) := by
-      exact_mod_cast ξ.2.2.1
-    have hξ₂ne : (ξ.1.2 : ℝ) ≠ 0 := ne_of_gt hξ₂pos
+    have hξ₂pos : 0 < (ξ.val.2 : ℝ) := by
+      exact_mod_cast ξ.property.2.1
+    have hξ₂ne : (ξ.val.2 : ℝ) ≠ 0 := ne_of_gt hξ₂pos
     have hsecondNeg : -h.2 = -k.2 :=
       mul_right_cancel₀ hξ₂ne hsecondProduct
     linarith

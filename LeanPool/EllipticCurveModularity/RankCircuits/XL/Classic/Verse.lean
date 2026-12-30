@@ -45,7 +45,7 @@ private theorem raw (h : Step p N r t) :
   obtain ⟨g,h⟩ := h
   obtain ⟨x,hx,hi⟩ := Tone.ofForm
     ((OAI.NumberTheory.Transcendence.MixedTate.Modular.gamma_le_gamma1 N).trans
-        (Gamma1_in_Gamma0 N)) g
+        (Gamma1_le_Gamma0 N)) g
   obtain ⟨f,hf,rfl⟩ := liftFlag hi
   refine ⟨f,hf,?_⟩
   change Fresh _ _ _ (fun n => beam p ((f 1).notes n))
@@ -77,14 +77,14 @@ theorem Step.verse (h : Step p N r t) : Nonempty (Verse p N r t) := by
   have recf := hl0 _ (hB q hq n hn hr)
   rw [map_sub, map_add, map_smul, sub_eq_zero] at recf
   rw [hg.1.pitch, map_add,
-    hg.2 _ (Nat.mul_pos q.2.pos hn) (((rough_prime q).mpr hq).mul hr),
+    hg.2 _ (Nat.mul_pos q.property.pos hn) (((rough_prime q).mpr hq).mul hr),
     mul_comm (t q), mul_smul]
   change _ = a • t q • l (beam p (note n f))
   rw [← recf, smul_add]
   congr 1
   split_ifs with hd
   · rw [← nsmul_eq_mul, ← nsmul_eq_mul, map_nsmul, map_nsmul,
-      hg.2 _ (Nat.div_pos (Nat.le_of_dvd hn hd) q.2.pos) (hr.div hd), smul_comm q.val a]
+      hg.2 _ (Nat.div_pos (Nat.le_of_dvd hn hd) q.property.pos) (hr.div hd), smul_comm q.val a]
     rfl
   · simp
 

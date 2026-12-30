@@ -62,6 +62,42 @@ private theorem modelTangentCoordinates_mfderiv (z : TangentBundle 𝓘(ℝ, E) 
   rw [heq, mfderiv_extChartAt_self]
   rfl
 
+omit [FiniteDimensional ℝ F] in
+private theorem modelTangentVerticalLift_eq_inr (z : TangentBundle 𝓘(ℝ, F) F) :
+    tangentVerticalLift F F z = ContinuousLinearMap.inr ℝ F F := by
+  let TN := TangentBundle 𝓘(ℝ, F) F
+  let b := modelTangentCoordinates F
+  let e₀ : F ≃L[ℝ] F :=
+    (trivializationAt F (TangentSpace 𝓘(ℝ, F)) z.proj).continuousLinearEquivAt
+    ℝ z.proj (mem_baseSet_trivializationAt F (TangentSpace 𝓘(ℝ, F)) z.proj)
+  let γ (w : F) : TN := ⟨z.proj, (show F from z.snd) + e₀.symm w⟩
+  have hγ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F × F) ∞ γ :=
+    b.symm.contMDiff.comp (contMDiff_const.prodMk_space
+      (contMDiff_const.add e₀.symm.contDiff.contMDiff))
+  have h := mfderiv_comp 0 (b.contMDiff.mdifferentiable (by simp) (γ 0))
+    (hγ.mdifferentiable (by simp) 0)
+  rw [modelTangentCoordinates_mfderiv] at h
+  change mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) (b ∘ γ) 0 =
+    mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) γ 0 at h
+  have hd : mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) (b ∘ γ) 0 =
+      (ContinuousLinearMap.inr ℝ F F).comp e₀.symm.toContinuousLinearMap := by
+    have hd := ((hasFDerivAt_const z.proj (0 : F)).prodMk
+      ((hasFDerivAt_const (show F from z.snd) (0 : F)).add
+        e₀.symm.toContinuousLinearMap.hasFDerivAt)).hasMFDerivAt.mfderiv
+    have hprod : (0 : F →L[ℝ] F).prod (0 + e₀.symm.toContinuousLinearMap) =
+        (ContinuousLinearMap.inr ℝ F F).comp e₀.symm.toContinuousLinearMap := by
+      ext w <;> simp
+    erw [hprod] at hd
+    simpa only [modelWithCornersSelf_prod] using! hd
+  rw [hd] at h
+  change ((mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) γ 0).comp
+    (NormedSpace.fromTangentSpace (0 : F)).symm.toContinuousLinearMap).comp
+      e₀.toContinuousLinearMap = _
+  rw [← h]
+  ext w
+  change (0, e₀.symm (e₀ w)) = (0, w)
+  rw [e₀.symm_apply_apply]
+
 -- The two actual normal atlases remain visible through the ordered splitting construction.
 /-- A globally linear inclusion has the canonical ordered tangent-normal splitting and product
 tube, in the same complementary coordinates as its original normal quotient. -/
@@ -208,38 +244,7 @@ theorem exists_linearEmbedding_tangentNormal_coordinates
       mfderiv 𝓘(ℝ, F × F) 𝓘(ℝ, F) (ContinuousLinearMap.fst ℝ F F) (b z) at h
     rw [(ContinuousLinearMap.fst ℝ F F).hasFDerivAt.hasMFDerivAt.mfderiv] at h
     exact h
-  have hvertical (z : TN) : tangentVerticalLift F F z =
-      ContinuousLinearMap.inr ℝ F F := by
-    let e₀ : F ≃L[ℝ] F :=
-      (trivializationAt F (TangentSpace 𝓘(ℝ, F)) z.proj).continuousLinearEquivAt
-      ℝ z.proj (mem_baseSet_trivializationAt F (TangentSpace 𝓘(ℝ, F)) z.proj)
-    let γ (w : F) : TN := ⟨z.proj, (show F from z.snd) + e₀.symm w⟩
-    have hγ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F × F) ∞ γ :=
-      b.symm.contMDiff.comp (contMDiff_const.prodMk_space
-        (contMDiff_const.add e₀.symm.contDiff.contMDiff))
-    have h := mfderiv_comp 0 (b.contMDiff.mdifferentiable (by simp) (γ 0))
-      (hγ.mdifferentiable (by simp) 0)
-    rw [modelTangentCoordinates_mfderiv] at h
-    change mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) (b ∘ γ) 0 =
-      mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) γ 0 at h
-    have hd : mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) (b ∘ γ) 0 =
-        (ContinuousLinearMap.inr ℝ F F).comp e₀.symm.toContinuousLinearMap := by
-      have hd := ((hasFDerivAt_const z.proj (0 : F)).prodMk
-        ((hasFDerivAt_const (show F from z.snd) (0 : F)).add
-          e₀.symm.toContinuousLinearMap.hasFDerivAt)).hasMFDerivAt.mfderiv
-      have hprod : (0 : F →L[ℝ] F).prod (0 + e₀.symm.toContinuousLinearMap) =
-          (ContinuousLinearMap.inr ℝ F F).comp e₀.symm.toContinuousLinearMap := by
-        ext w <;> simp
-      erw [hprod] at hd
-      simpa only [modelWithCornersSelf_prod] using! hd
-    rw [hd] at h
-    change ((mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F × F) γ 0).comp
-      (NormedSpace.fromTangentSpace (0 : F)).symm.toContinuousLinearMap).comp
-        e₀.toContinuousLinearMap = _
-    rw [← h]
-    ext w
-    change (0, e₀.symm (e₀ w)) = (0, w)
-    rw [e₀.symm_apply_apply]
+  have hvertical (z : TN) := modelTangentVerticalLift_eq_inr z
   let seq := (exists_tangentNormal_exactSequence f hf).choose_spec.choose_spec
   let S : TangentNormalSplitting f hf :=
     { equiv := s

@@ -31,7 +31,7 @@ theorem proof : OmegaHasRootsOfEveryPositiveOrder.{u} := by
     rw [Oz.integerConstantCoeffRingHom_apply, hcoeff] at this
     exact not_isUnit_zero this
   · apply Subtype.ext
-    change (nthRoot n).1 ^ n = omega.1
+    change (nthRoot n).val ^ n = omega.val
     rw [coe_nthRoot, coe_omega]
     rw [Oz.single_one_pow]
     congr 2

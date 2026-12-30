@@ -201,7 +201,7 @@ theorem exists_targetTriangle_of_targetRelativeSynchronized
     (arrangementMesh J).exists_target_triangle_of_refineByLines_of_interior_inter_support
       N (N.coordinateLines ++ lines)
       (fun a ha ↦ List.mem_append_left _ ha) T htData.2
-  exact ⟨U.1, U.2, hTU⟩
+  exact ⟨U.val, U.property, hTU⟩
 
 /-- If the target lies in the polygon-family arrangement, its relative synchronized member has
 exactly the prescribed support. -/

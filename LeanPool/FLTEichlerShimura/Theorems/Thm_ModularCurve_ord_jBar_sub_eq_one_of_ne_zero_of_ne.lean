@@ -105,7 +105,7 @@ theorem solution (N : ℕ) [NeZero N]
   have hinj : Function.Injective f := by
     intro H H' heq
     have horb := (hfib H H').mp heq
-    have := (sameOrbit_iff_eq_of_c4_ne_zero_of_c6_ne_zero E₀ hc4 hc6 H.1 H'.1).mp horb
+    have := (sameOrbit_iff_eq_of_c4_ne_zero_of_c6_ne_zero E₀ hc4 hc6 H.val H'.val).mp horb
     exact (Subtype.ext this.1).symm
   have hordv := hord ⟨v, hpos⟩
   have : Finite (CycSub E₀ N) := ModularCurve.finite_cycSub N E₀

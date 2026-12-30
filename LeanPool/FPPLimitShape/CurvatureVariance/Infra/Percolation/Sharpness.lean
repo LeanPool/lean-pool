@@ -82,7 +82,7 @@ theorem percolationProb_pos_of_phiCriticalProb_lt (hG : G.Connected) {p : I}
   -- a parameter strictly between `pφ` and `min p 1` with `p' < 1`
   set p' : ℝ := (pc + p) / 2
   have hp'1 : p' < 1 := by
-    have := p.2.2; simp only [p']; linarith
+    have := p.property.2; simp only [p']; linarith
   have hp'p : p' ≤ p := by simp only [p']; linarith
   have hpcp' : pc < p' := by simp only [p']; linarith
   set p'I : I := ⟨p', by linarith, hp'1.le⟩
@@ -113,7 +113,7 @@ theorem exists_phi_lt_one_of_lt_phiCriticalProb {p : I} (hp : (p : ℝ) < phiCri
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
     have : phiCriticalProb G o = 0 := by rw [phiCriticalProb, h, Real.sSup_empty]
-    have := p.2.1
+    have := p.property.1
     linarith
   obtain ⟨_, ⟨p', ⟨S, hoS, hS⟩, rfl⟩, hpp'⟩ := exists_lt_of_lt_csSup hne hp
   exact ⟨S, hoS, (monotone_phi o S (show p ≤ p' from hpp'.le)).trans_lt hS⟩

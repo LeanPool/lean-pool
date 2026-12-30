@@ -25,7 +25,7 @@ Definitions and statements, using Mathlib only. The proofs are in Solution.lean.
 namespace HilbertInvariantSubspace.Statement
 
 /-- The Hilbert space of square-summable complex sequences. -/
-abbrev L2 : Type := ↥(lp (fun _ : ℕ => ℂ) 2)
+abbrev L2 : Type := lp (fun _ : ℕ => ℂ) 2
 
 /-- Theorem 1.1 of the paper: on `ℓ²(ℕ, ℂ)` there is a bounded operator whose only closed
   invariant subspaces

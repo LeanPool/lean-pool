@@ -230,8 +230,8 @@ theorem exists_unitary_krausDilation (b : OrthonormalBasis ι 𝕜 F) (E : ι �
   set g : ↥W →ₗ[𝕜] (H ⊗[𝕜] F) := g₀.domRestrict W with hgdef
   have hg : ∀ w₁ w₂ : ↥W, ⟪g w₁, g w₂⟫_𝕜 = ⟪w₁, w₂⟫_𝕜 := by
     intro w₁ w₂
-    obtain ⟨ψ₁, hψ₁⟩ := LinearMap.mem_range.mp w₁.2
-    obtain ⟨ψ₂, hψ₂⟩ := LinearMap.mem_range.mp w₂.2
+    obtain ⟨ψ₁, hψ₁⟩ := LinearMap.mem_range.mp w₁.property
+    obtain ⟨ψ₂, hψ₂⟩ := LinearMap.mem_range.mp w₂.property
     have e₁ : (↑w₁ : H ⊗[𝕜] F) = ψ₁ ⊗ₜ[𝕜] ω := by rw [← hψ₁, tmulRightVec_apply]
     have e₂ : (↑w₂ : H ⊗[𝕜] F) = ψ₂ ⊗ₜ[𝕜] ω := by rw [← hψ₂, tmulRightVec_apply]
     rw [hgdef, LinearMap.domRestrict_apply, LinearMap.domRestrict_apply, e₁, e₂, hg₀, hg₀, hViso,

@@ -26,7 +26,7 @@ variable {p q : Nat.Primes}
 
 lemma mem_sl (x : Mat (ZMod p)) : x ∈ sl p ↔ x.trace = 0 := Iff.rfl
 
-lemma sl_trace (x : sl p) : x.1.trace = 0 := x.property
+lemma sl_trace (x : sl p) : x.val.trace = 0 := x.property
 
 lemma finrank_sl (p : Nat.Primes) : Module.finrank (ZMod p) (sl p) = 3 := by
   let f := Matrix.traceLinearMap (Fin 2) (ZMod p) (ZMod p)

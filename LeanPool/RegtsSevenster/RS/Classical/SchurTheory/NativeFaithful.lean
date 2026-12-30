@@ -58,7 +58,7 @@ theorem nPsi_eq_zero_iff
     apply Subtype.ext
     rw [show ((y • m : subCarrier S) : MonoidAlgebra ℂ G) =
       y * (m : MonoidAlgebra ℂ G) from rfl]
-    rw [hk _ m.2]
+    rw [hk _ m.property]
     rfl
 
 /-- Annihilation transports along equivalences of the native
@@ -127,7 +127,7 @@ theorem nPsi_projector_eq_one [Group G] [Fintype G]
   rw [show ((nProjector S • m : subCarrier S) :
     MonoidAlgebra ℂ G) = nProjector S * (m : MonoidAlgebra ℂ G)
     from rfl]
-  rw [nProjector_mul_mem S S hS hS _ m.2]
+  rw [nProjector_mul_mem S S hS hS _ m.property]
   rw [ite_eq_left ⟨Representation.Equiv.refl _⟩, one_smul]
   rfl
 
@@ -215,7 +215,7 @@ noncomputable def mPsiLin [Group G] [Fintype G]
     (S : Submodule (MonoidAlgebra ℂ G) (MonoidAlgebra ℂ G)) :
     natBlock S →ₗ[ℂ]
       ((Fin (nDim S) → ℂ) →ₗ[ℂ] (Fin (nDim S) → ℂ)) where
-  toFun y := mPsi S y.1
+  toFun y := mPsi S y.val
   map_add' a b := by
     apply LinearMap.ext
     intro v
@@ -245,7 +245,7 @@ theorem mPsiLin_injective [Group G] [Fintype G]
   intro a b hab
   have hd : mPsiLin S (a - b) = 0 := by
     rw [map_sub, hab, sub_self]
-  obtain ⟨w, hw⟩ := (a - b).2
+  obtain ⟨w, hw⟩ := (a - b).property
   have h1 : nPsi S (nProjector S * w) = 0 := by
     rw [show nProjector S * w = ((a - b : natBlock S) :
       MonoidAlgebra ℂ G) from hw]
@@ -301,7 +301,7 @@ theorem nProjector_block_faithful [Group G] [Fintype G]
       ((u i : MonoidAlgebra ℂ G) * (nProjector S * x) *
         (w i : MonoidAlgebra ℂ G)) ∈ natBlock S := by
     intro i
-    obtain ⟨a, ha⟩ := (u i).2
+    obtain ⟨a, ha⟩ := (u i).property
     exact ⟨a * (nProjector S * x) * (w i : MonoidAlgebra ℂ G),
       by
         rw [← ha]

@@ -27,7 +27,7 @@ def reversedIncrementPath (a : ℝ) (w : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
 route, Steps 1 and 4. -/
 theorem reversedIncrementPath_apply (a : ℝ) (w : C(ℝ, ℝ)) (t : ℝ) :
     reversedIncrementPath a w t = w a - w (a - t) := by
-  simp only [reversedIncrementPath, ContinuousMap.neg_apply, ContinuousMap.coe_comp,
+  simp only [reversedIncrementPath, neg_apply, ContinuousMap.coe_comp,
     Function.comp_apply, reanchorPath, ContinuousMap.coe_mk]
   rw [neg_sub, show -t + a = a - t by ring]
 

@@ -114,8 +114,8 @@ def strat2LHom (L : Language.{0, 0}) (B₁ B₂ : SOBlock) :
   onRelation := fun {_} r =>
     match r with
     | .inl (.inl s) => .inl s
-    | .inl (.inr s) => .inr ⟨.inl (.inl s.1), s.2⟩
-    | .inr s => .inr ⟨.inr s.1, s.2⟩
+    | .inl (.inr s) => .inr ⟨.inl (.inl s.val), s.property⟩
+    | .inr s => .inr ⟨.inr s.val, s.property⟩
 
 section Realize
 

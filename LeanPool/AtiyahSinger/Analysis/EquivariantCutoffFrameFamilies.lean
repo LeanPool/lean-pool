@@ -155,7 +155,7 @@ theorem equivariantCutoffFramePair_regularity
           change χ y = 0 at hy
           simp only [pair, cutoffMatrix, hy, zero_smul]
           rfl
-        rw [(heq.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply]
+        rw [(heq.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero]
       apply ContinuousAt.continuousWithinAt
       apply (continuousAt_const (y := (0 : X [×k]→L[ℝ] V))).congr_of_eventuallyEq
       filter_upwards [((isClosed_tsupport χ).isOpen_compl.preimage continuous_snd).mem_nhds hs]

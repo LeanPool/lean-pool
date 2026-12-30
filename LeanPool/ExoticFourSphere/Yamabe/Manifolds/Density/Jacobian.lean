@@ -80,7 +80,7 @@ private lemma ChartParametrization.cov (hp : ChartParametrization p c q) (hd : d
   have mb : MeasurableSet b := by
     have e : b = Subtype.val '' ((t.domRestrict f) ⁻¹' u) := by
       rw [domRestrict_eq, preimage_comp, image_preimage_eq_inter_range, Subtype.range_val]
-    exact e.symm ▸ (MeasurableEmbedding.subtype_coe hm).measurableSet_image'
+    exact e.symm ▸ (MeasurableEmbedding.subtypeVal hm).measurableSet_image'
       ((hf.continuousOn.mono ht).domRestrict.measurable hp.isOpen.measurableSet)
   have hqf := hp.smoothOn_inv.comp (hf.mono ha) (fun _ hx => hx.1)
   have mqf : MapsTo (q ∘ f) a c := fun _ hx => hp.mapsTo hx.1

@@ -107,8 +107,8 @@ theorem exists_minimalPrime_coordinate_constant_or_transcendental
   classical
   let P₀ : I.minimalPrimes := Classical.choice (I.nonempty_minimalPrimes hproper)
   let P : PrimeSpectrum (MvPolynomial (Fin m) k) :=
-    ⟨P₀.1, P₀.2.isPrime⟩
-  exact ⟨P, P₀.2, P₀.2.le, coordinate_constant_or_transcendental P i⟩
+    ⟨P₀.val, P₀.property.isPrime⟩
+  exact ⟨P, P₀.property, P₀.property.le, coordinate_constant_or_transcendental P i⟩
 
 
 end

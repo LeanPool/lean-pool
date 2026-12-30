@@ -85,7 +85,7 @@ theorem average_lintegral_Y_pow_le {Λ : X.LabelFamily} {b A ℓ ε Cr R : ℝ} 
     let z₀ : {z : Fin m → ℤ | IsBlockIndex L o z} :=
       ⟨blockLowerIndex L o g, isBlockIndex_blockLowerIndex L o g⟩
     obtain ⟨B, hB, hPB, hcurve⟩ := exists_localization_event hb (by linarith) hCr hR i j k
-      hloc ((fam o).isBlockCoupling z₀ z₀.2).measurePreserving_old
+      hloc ((fam o).isBlockCoupling z₀ z₀.property).measurePreserving_old
     have hnorm : 2 * Real.sqrt m + 2 + (W K A (ℓ / K))⁻¹ * (R * W K A (ℓ / K)) = ρ := by
       dsimp [ρ]
       field_simp

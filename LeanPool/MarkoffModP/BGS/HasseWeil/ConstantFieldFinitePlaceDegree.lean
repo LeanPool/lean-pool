@@ -99,15 +99,14 @@ def ratFuncFiniteIntegralClosureBaseChangeAlgEquiv
             (algebraMap K[X] E[X] p))) :
     RatFuncFiniteIntegralClosure K L ≃ₐ[K]
       RatFuncFiniteIntegralClosure E L :=
-  { ratFuncFiniteIntegralClosureRingEquiv K E L hcomm with
-    commutes' := fun k => by
+  AlgEquiv.ofCommutes (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm) fun k => by
       apply Subtype.ext
       change algebraMap (RatFunc K) L
           (algebraMap K[X] (RatFunc K) (Polynomial.C k)) =
         algebraMap (RatFunc E) L
           (algebraMap E[X] (RatFunc E)
             (Polynomial.C (algebraMap K E k)))
-      simpa using hcomm (Polynomial.C k) }
+      simpa using hcomm (Polynomial.C k)
 
 /-- The finite-integral-closure equivalence transports residue fields as
 `K`-algebras. -/
@@ -129,8 +128,8 @@ def finitePlaceResidueFieldBaseChangeAlgEquiv
     (by
       change Q.asIdeal =
         (Q.asIdeal.comap
-          (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).symm).comap
-            (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm)
+          (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).symm.toRingHom).comap
+            (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm).toRingHom
       exact (Ideal.comap_of_equiv
         (ratFuncFiniteIntegralClosureRingEquiv K E L hcomm)).symm)
 

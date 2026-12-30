@@ -39,10 +39,10 @@ theorem push_off_side {S : Type u} [TopologicalSpace S] (hS : IsSurface S) {ι :
   obtain ⟨a, b, hLi, hDN, hLb, hbdN⟩ := hL i
   have haL : a ∈ L i := by
     obtain ⟨f, h0, _⟩ := hLi
-    exact h0 ▸ (f 0).2
+    exact h0 ▸ (f 0).property
   have hbL : b ∈ L i := by
     obtain ⟨f, _, h1⟩ := hLi
-    exact h1 ▸ (f 1).2
+    exact h1 ▸ (f 1).property
   have hNL : D i ∩ N ⊆ L i := by
     rw [hDN]
     rintro _ (rfl | rfl)

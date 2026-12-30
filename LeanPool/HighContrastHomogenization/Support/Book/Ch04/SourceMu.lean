@@ -42,7 +42,7 @@ private theorem measurableSet_sourceLocal_aeeSlice {d : ℕ} (Q : TriadicCube d)
     @MeasurableSet (Source.Coarse.Carrier d)
       (Source.Coarse.localSigma (cubeSet Q) (measurableSet_cubeSet Q))
       {a : Source.Coarse.Carrier d |
-        AEEQuantitativeEllipticSlice (cubeSet Q) k a.1} :=
+        AEEQuantitativeEllipticSlice (cubeSet Q) k a.val} :=
   (measurableSet_smoothLocalSigmaR_aeeSlice Q k).preimage
     (Source.Coarse.measurable_coarseToRegular_smoothLocal
       (cubeSet Q) (measurableSet_cubeSet Q))
@@ -52,17 +52,17 @@ proof uses only deterministic source-carrier slice coverage. -/
 theorem isSourceLocalRandomVariable_Mu_cubeSet {d : ℕ}
     (Q : TriadicCube d) (P0 : BlockVec d) :
     IsSourceLocalRandomVariable (cubeSet Q) (measurableSet_cubeSet Q)
-      (fun a : Source.Coarse.Carrier d => Mu (cubeSet Q) P0 a.1) := by
+      (fun a : Source.Coarse.Carrier d => Mu (cubeSet Q) P0 a.val) := by
   classical
   let slice : ℕ → Set (Source.Coarse.Carrier d) :=
-    fun k => {a | AEEQuantitativeEllipticSlice (cubeSet Q) k a.1}
+    fun k => {a | AEEQuantitativeEllipticSlice (cubeSet Q) k a.val}
   let covered : Set (Source.Coarse.Carrier d) := ⋃ k : ℕ, slice k
   let cover : Option ℕ → Set (Source.Coarse.Carrier d)
     | none => coveredᶜ
     | some k => slice k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some _k, a => Mu (cubeSet Q) P0 (Source.Coarse.coarseToRegular a.1).toFun
+    | some _k, a => Mu (cubeSet Q) P0 (Source.Coarse.coarseToRegular a.val).toFun
   have hagree :
       ∀ (i j : Option ℕ) (a : Source.Coarse.Carrier d)
         (hai : a ∈ cover i) (haj : a ∈ cover j),
@@ -117,18 +117,18 @@ theorem isSourceLocalRandomVariable_Mu_cubeSet {d : ℕ}
                 ⟨i', j', φ, hφ_cont, hφ_compact, hφ_support, t, ht, rfl⟩
             exact hentry_smooth.comp
               ((Source.Coarse.measurable_coarseToRegular_smoothLocal
-                (cubeSet Q) (measurableSet_cubeSet Q)).comp measurable_subtype_coe)
+                (cubeSet Q) (measurableSet_cubeSet Q)).comp measurable_subtypeVal)
           simpa [f] using
             measurable_Mu_comp_aeeSlice_of_measurable_entryTest Q
               (A := fun x : cover (some k) =>
                 Source.Coarse.coarseToRegular (x : Source.Coarse.Carrier d))
-              (fun x => x.2) hEntry P0
+              (fun x => x.property) hEntry P0
     exact measurable_liftCover cover hcover_meas f hfm hagree hcover
-  have hY_eq : (fun a : Source.Coarse.Carrier d => Mu (cubeSet Q) P0 a.1) = Y := by
+  have hY_eq : (fun a : Source.Coarse.Carrier d => Mu (cubeSet Q) P0 a.val) = Y := by
     funext a
     obtain ⟨k, hak⟩ := exists_source_aeeQuantitativeEllipticSlice_cubeSet a Q
     have ha_cover : a ∈ cover (some k) := hak
-    change Mu (cubeSet Q) P0 a.1 = Set.liftCover cover f hagree hcover a
+    change Mu (cubeSet Q) P0 a.val = Set.liftCover cover f hagree hcover a
     rw [Set.liftCover_of_mem
       (S := cover) (f := f) (hf := hagree) (hS := hcover) (i := some k) ha_cover]
     rfl
@@ -143,13 +143,13 @@ source-local observable. -/
 noncomputable def mu {d : ℕ} (Q : TriadicCube d) (P0 : BlockVec d) :
     SourceObservable d (cubeSet Q) ℝ where
   measurableSet := measurableSet_cubeSet Q
-  toFun := fun a => Mu (cubeSet Q) P0 a.1
+  toFun := fun a => Mu (cubeSet Q) P0 a.val
   isLocal := isSourceLocalRandomVariable_Mu_cubeSet Q P0
 
 @[simp]
 theorem mu_apply {d : ℕ} (Q : TriadicCube d) (P0 : BlockVec d)
     (a : Source.Coarse.Carrier d) :
-    mu Q P0 a = Mu (cubeSet Q) P0 a.1 :=
+    mu Q P0 a = Mu (cubeSet Q) P0 a.val :=
   rfl
 
 end SourceObservable

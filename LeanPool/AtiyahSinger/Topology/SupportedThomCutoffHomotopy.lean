@@ -101,8 +101,8 @@ theorem supportedThomCutoffHomotopy
     ⟨fun x ↦ blend t (c₀.val.1 x) (c₁.val.1 x), by
       apply Continuous.subtype_mk
       exact (continuous_const.mul
-        (continuous_subtype_val.comp c₀.val.1.continuous)).add
-          (continuous_const.mul (continuous_subtype_val.comp c₁.val.1.continuous))⟩
+        (continuous_subtypeVal.comp c₀.val.1.continuous)).add
+          (continuous_const.mul (continuous_subtypeVal.comp c₁.val.1.continuous))⟩
   let L := c₀.val.2.2 ∪ c₁.val.2.2
   have hzero (t : I) (x : X) (hx : x ∈ c₀.val.2.1 ∩ c₁.val.2.1) : ρ t x = 0 := by
     apply Subtype.ext

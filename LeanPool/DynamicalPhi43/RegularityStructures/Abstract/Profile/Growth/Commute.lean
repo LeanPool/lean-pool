@@ -141,16 +141,16 @@ theorem gammaMap_integral_add_jMap_inP_growth {γ CPi CGam p qG : ℝ}
     M.gammaMap x y (I (Pi.single i 1) + jMapP M h P y (Pi.single i 1)) =
       I (M.gammaMap x y (Pi.single i 1)) + jMapP M h P x (M.gammaMap x y (Pi.single i 1)) := by
   set τ : ι → ℝ := M.gammaMap x y (Pi.single i 1) with hτ
-  have hτV : τ ∈ V := hV.invariant _ (M.gamma x y).2 _ hVi
+  have hτV : τ ∈ V := hV.invariant _ (M.gamma x y).property _ hVi
   have hτlow : τ ∈ lowerSubspace 𝒯.deg γ :=
     (M.isGradedUnipotent_gammaMap x y).map_lowerSubspace (single_mem_lowerSubspace hi 1)
   -- the difference lies in `TBar`
   have hD : M.gammaMap x y (I (Pi.single i 1) + jMapP M h P y (Pi.single i 1)) -
       (I τ + jMapP M h P x τ) ∈ P.subspace := by
     have h1 : I τ - M.gammaMap x y (I (Pi.single i 1)) ∈ P.subspace :=
-      hI.comm _ (M.gamma x y).2 _ hVi
+      hI.comm _ (M.gamma x y).property _ hVi
     have h2 : M.gammaMap x y (jMapP M h P y (Pi.single i 1)) ∈ P.subspace :=
-      P.invariant _ (M.gamma x y).2 _ (jMapP_mem_subspace M h P y _)
+      P.invariant _ (M.gamma x y).property _ (jMapP_mem_subspace M h P y _)
     have h3 := jMapP_mem_subspace M h P x τ
     have e : M.gammaMap x y (I (Pi.single i 1) + jMapP M h P y (Pi.single i 1)) -
         (I τ + jMapP M h P x τ) = -(I τ - M.gammaMap x y (I (Pi.single i 1))) +

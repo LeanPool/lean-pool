@@ -296,7 +296,7 @@ theorem translateCutoffSample_negateCutoffSample (z : Vec d)
       Cutoff.negateCutoffSample (Cutoff.translateCutoffSample z omega) := by
   apply Subtype.ext
   funext k
-  exact translate_negate z (omega.1 k)
+  exact translate_negate z (omega.val k)
 
 /-- **The `𝒢₂` atom is invariant under whole-sequence negation.**
 
@@ -310,7 +310,7 @@ theorem annularErrorAtom_negateCutoffSample (M : ABKModel d) (n : ℤ)
   have hchar := Support.cutoffHomogenizationErrorRaw22_characterization M (n - 2) n s
     (Annealed.sigmaBar M (n - 2))
   have hpos : (0 : ℝ) < ((Annealed.sigmaBar M (n - 2) : Observable.PositiveScalar) : ℝ) :=
-    (Annealed.sigmaBar M (n - 2)).2
+    (Annealed.sigmaBar M (n - 2)).property
   rw [Support.annularErrorAtom_def, Support.annularErrorAtom_def,
     hchar (Cutoff.negateCutoffSample omega), hchar omega,
     Ch02.HomogenizationErrorOnCube_eq_ofAEEq

@@ -188,10 +188,10 @@ theorem randomModel_gammaDiffUnitBoxBound
         (Z₂ ω).gammaMap (z.1 : ParabolicSpace) z.2 (Pi.single a 1) b) := by
     intro a b ω
     have hsw : Continuous (fun z : S × S => ((z.2 : ParabolicSpace), (z.1 : ParabolicSpace))) :=
-      (continuous_subtype_val.comp continuous_snd).prodMk
-        (continuous_subtype_val.comp continuous_fst)
+      (continuous_subtypeVal.comp continuous_snd).prodMk
+        (continuous_subtypeVal.comp continuous_fst)
     have hmaps : ∀ z : S × S, ((z.2 : ParabolicSpace), (z.1 : ParabolicSpace)) ∈ S ×ˢ S :=
-      fun z => ⟨z.2.2, z.1.2⟩
+      fun z => ⟨z.2.property, z.1.property⟩
     exact ((hZ₁.1.2.2.2 ω a b).comp_continuous hsw hmaps).sub
       ((hZ₂.1.2.2.2 ω a b).comp_continuous hsw hmaps)
   -- the coordinate envelopes

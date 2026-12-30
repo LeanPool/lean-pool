@@ -59,7 +59,7 @@ def planarPiNormalizedBumpTest (φ : ContDiffBump (0 : ℂ)) : PlanarComplexComp
   ⟨fun x => (φ.normed volume x : ℂ), Complex.ofRealCLM.contDiff.comp φ.contDiff_normed,
     φ.hasCompactSupport_normed.comp_left (g := Complex.ofReal) Complex.ofReal_zero⟩
 
-/-- The value component of `∫ a, f a • G a`, where `G a` is the weighted `∂̄`-graph of the pure
+/-- The value component of `∫ a, f a • G a`, where `G a` is the weighted `∂bar`-graph of the pure
 tensor of normalised bumps translated to the points `a i`. -/
 def weightedPiBumpAverage {d : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (φ : ContDiffBump (0 : ℂ)) (f : Configuration (d + 1) → ℂ) : PlanarPiLebesgueL2 (d+1) :=

@@ -562,7 +562,7 @@ def concreteLeftPrincipalParameterReduction (q : ℕ) :
   surjective := localizedTwoBlockSpecialization_surjective D S q
   parameter_comm := by
     intro z
-    induction z using Quotient.inductionOn' with
+    induction z using Quotient.inductionOn with
     | _ a =>
       change
         (localizedTwoBlockIdeal D S q).ringCon.mk'

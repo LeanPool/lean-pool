@@ -52,8 +52,8 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ → (∃ i, Fin.last m ∈ (occ i).1.1) → ¬ h.JointDiagramAt SD occ →
+            (X.vertex s.val).carrier),
+          #α < μ → (∃ i, Fin.last m ∈ (occ i).1.val) → ¬ h.JointDiagramAt SD occ →
           ∃ (PXm : (X.lowerLayer hL).IsPointed D) (_ : (X.lowerLayer hL).UniformAt μ)
             (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
             (σ : Cardinal.{u}), ℵ₀ ≤ σ ∧ σ < μ ∧ #αf ≤ σ ∧ #β ≤ σ ∧
@@ -90,7 +90,9 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       inc_pointed := fun c => match c with | false => hgmp | true => hgpp
       inc_step := fun c => match c with | false => hgms | true => hgps
       testFace := tf
-      test := fun c => match c with | false => d | true => fun j => ident.onFace _ (tf j).2 (d j)
+      test := fun c => match c with
+        | false => d
+        | true => fun j => ident.onFace _ (tf j).property (d j)
       ident := ident
       ident_pointed := ?_
       ident_inc := ?_
@@ -106,7 +108,8 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     exact h.splitUpper_layerMap hL hQ s hs x
   · change TopListsDiffer SD (X.upperLayer hL hQ) Yp
       (topTestList _ (fun a => gm.onVertex _ (f a)) tf d)
-      (topTestList _ (fun a => gp.onVertex _ (f a)) tf (fun j => ident.onFace _ (tf j).2 (d j)))
+      (topTestList _ (fun a => gp.onVertex _ (f a)) tf
+        (fun j => ident.onFace _ (tf j).property (d j)))
     simp only [hgm, hgp]
     unfold TopListsDiffer topTestList at hdiff ⊢
     exact hdiff

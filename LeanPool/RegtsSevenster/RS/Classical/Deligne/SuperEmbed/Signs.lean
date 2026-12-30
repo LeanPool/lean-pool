@@ -284,7 +284,7 @@ private theorem oddPerm_swap_of_both {n : ℕ} {w : Fin (n + 1) → Bool}
   have hval : (oddPerm s w x : ℕ) =
       ((trueEnum w).toEquiv.symm
         ⟨s ((trueEnum w x : Fin (n + 1))),
-          swap_mem_trueSet ha hb (trueEnum w x).2⟩ : ℕ) := by
+          swap_mem_trueSet ha hb (trueEnum w x).property⟩ : ℕ) := by
     rw [oddPerm_val]
     exact enumSymm_val_congr hww _ _ (trueShift_apply s w (trueEnum w x))
   rw [hval]
@@ -293,7 +293,7 @@ private theorem oddPerm_swap_of_both {n : ℕ} {w : Fin (n + 1) → Bool}
       rw [hxa]
       exact (trueEnum w).toEquiv.apply_symm_apply _
     have harg : (⟨s ((trueEnum w xa : Fin (n + 1))),
-        swap_mem_trueSet ha hb (trueEnum w xa).2⟩ :
+        swap_mem_trueSet ha hb (trueEnum w xa).property⟩ :
           {j // j ∈ trueSet w}) = ⟨i.succ, mem_trueSet.mpr hb⟩ := by
       refine Subtype.ext ?_
       change s ((trueEnum w xa : Fin (n + 1))) = i.succ
@@ -307,7 +307,7 @@ private theorem oddPerm_swap_of_both {n : ℕ} {w : Fin (n + 1) → Bool}
         rw [hxb]
         exact (trueEnum w).toEquiv.apply_symm_apply _
       have harg : (⟨s ((trueEnum w xb : Fin (n + 1))),
-          swap_mem_trueSet ha hb (trueEnum w xb).2⟩ :
+          swap_mem_trueSet ha hb (trueEnum w xb).property⟩ :
             {j // j ∈ trueSet w}) = ⟨i.castSucc, mem_trueSet.mpr ha⟩ := by
         refine Subtype.ext ?_
         change s ((trueEnum w xb : Fin (n + 1))) = i.castSucc
@@ -331,7 +331,7 @@ private theorem oddPerm_swap_of_both {n : ℕ} {w : Fin (n + 1) → Bool}
         rw [hxb, ← hEx]
         exact ((trueEnum w).toEquiv.symm_apply_apply x).symm
       have harg : (⟨s ((trueEnum w x : Fin (n + 1))),
-          swap_mem_trueSet ha hb (trueEnum w x).2⟩ :
+          swap_mem_trueSet ha hb (trueEnum w x).property⟩ :
             {j // j ∈ trueSet w}) = trueEnum w x := by
         refine Subtype.ext ?_
         change s ((trueEnum w x : Fin (n + 1))) =
@@ -396,8 +396,8 @@ private theorem oddPerm_swap_of_not {n : ℕ} {w : Fin (n + 1) → Bool}
       := by
     rw [Subtype.mk_lt_mk, trueShift_apply, trueShift_apply]
     refine swap_strictMono_on hnot
-      (mem_trueSet.mp (trueEnum w x).2)
-      (mem_trueSet.mp (trueEnum w y).2) ?_
+      (mem_trueSet.mp (trueEnum w x).property)
+      (mem_trueSet.mp (trueEnum w y).property) ?_
     exact Subtype.coe_lt_coe.mpr ((trueEnum w).lt_iff_lt.mpr hxy)
   have h2 : (trueEnum (permIndex s w)).toEquiv.symm
         (trueShift s w (trueEnum w x)) <

@@ -49,7 +49,7 @@ theorem fderiv_scalar (a : ℝ) (f : D → F) (x : D) :
     fderiv ℝ (fun y => a • f y) x = a • fderiv ℝ f x := by
   by_cases ha : a = 0
   · subst a
-    simp only [zero_smul, fderiv_fun_const, Pi.zero_apply]
+    simp only [zero_smul, fderiv_fun_const]
   · have he := (scalarEquiv F a ha).comp_fderiv (f := f) (x := x)
     exact he
 
@@ -77,7 +77,7 @@ theorem reweight {U : Set D} {e : D ≃L[ℝ] E} {a b : ℝ}
 theorem zero (U : Set D) (e : D ≃L[ℝ] E) (a : ℝ) :
     CoefficientsOn U e a 0 0 := by
   intro j x hx
-  simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, smul_zero]
+  simp only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, smul_zero]
 
 theorem add {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
     {c₁ c₂ : Coefficients D} {d₁ d₂ : Coefficients E}

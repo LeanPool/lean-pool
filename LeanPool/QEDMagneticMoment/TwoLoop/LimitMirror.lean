@@ -178,27 +178,27 @@ def corrCpCm : LineCorr cCp cCm where
 
 /-! ### Finite facts -/
 
-theorem cCp_inl' (i : Fin 1) (t : FV) : cCp.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem cCp_inl' (i : Fin 1) (t : FV) : cCp.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem cCm_inl' (i : Fin 1) (t : FV) : cCm.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem cCm_inl' (i : Fin 1) (t : FV) : cCm.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem cCp_inr_inl' (t : FV) (i : Fin 1) : cCp.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem cCp_inr_inl' (t : FV) (i : Fin 1) : cCp.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem cCm_inr_inl' (t : FV) (i : Fin 1) : cCm.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem cCm_inr_inl' (t : FV) (i : Fin 1) : cCm.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem cCp_ph (j : Fin 1) (a : PS) : cCp.1.2 (.inl j) = .inr a ↔ a = ps5 1 := by
+theorem cCp_ph (j : Fin 1) (a : PS) : cCp.val.2 (.inl j) = .inr a ↔ a = ps5 1 := by
   revert j a
   decide +kernel
 
-theorem cCm_ph (j : Fin 1) (a : PS) : cCm.1.2 (.inl j) = .inr a ↔ a = ps5 3 := by
+theorem cCm_ph (j : Fin 1) (a : PS) : cCm.val.2 (.inl j) = .inr a ↔ a = ps5 3 := by
   revert j a
   decide +kernel
 
@@ -208,16 +208,16 @@ theorem tail_lineCp : (lineCp 0).tail = fv5 0 ∧ (lineCp 1).tail = fv5 1 ∧
 theorem tail_lineCm : (lineCm 0).tail = fv5 0 ∧ (lineCm 1).tail = fv5 1 ∧
     (lineCm 2).tail = fv5 2 ∧ (lineCm 3).tail = fv5 3 := by decide +kernel
 
-theorem val_lineCp : (lineCp 0).1 = fv5 1 ∧ (lineCp 1).1 = fv5 2 ∧ (lineCp 2).1 = fv5 3 ∧
-    (lineCp 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineCp : (lineCp 0).val = fv5 1 ∧ (lineCp 1).val = fv5 2 ∧ (lineCp 2).val = fv5 3 ∧
+    (lineCp 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem val_lineCm : (lineCm 0).1 = fv5 1 ∧ (lineCm 1).1 = fv5 2 ∧ (lineCm 2).1 = fv5 3 ∧
-    (lineCm 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineCm : (lineCm 0).val = fv5 1 ∧ (lineCm 1).val = fv5 2 ∧ (lineCm 2).val = fv5 3 ∧
+    (lineCm 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem phot_Cp : (photCp 0).1 = ps5 0 ∧ (photCp 0).head = ps5 3 ∧ (photCp 1).1 = ps5 2 ∧
+theorem phot_Cp : (photCp 0).val = ps5 0 ∧ (photCp 0).head = ps5 3 ∧ (photCp 1).val = ps5 2 ∧
     (photCp 1).head = ps5 4 := by decide +kernel
 
-theorem phot_Cm : (photCm 0).1 = ps5 0 ∧ (photCm 0).head = ps5 2 ∧ (photCm 1).1 = ps5 1 ∧
+theorem phot_Cm : (photCm 0).val = ps5 0 ∧ (photCm 0).head = ps5 2 ∧ (photCm 1).val = ps5 1 ∧
     (photCm 1).head = ps5 4 := by decide +kernel
 
 theorem line_corrCpCm : fermEquivC (lineCp 0) = lineCm 3 ∧ fermEquivC (lineCp 1) = lineCm 2 ∧
@@ -237,7 +237,7 @@ theorem pull_corrCpCm (k' : Line cCm → Fin 4 → ℝ) :
       h2, h3, h4, h5, ite_true]
 
 theorem fvPerm_revV (t : FV) :
-    fvPerm revV t = ⟨Fin.rev t.1, fun h => Wick.VertexKind.noConfusion h⟩ :=
+    fvPerm revV t = ⟨Fin.rev t.val, fun h => Wick.VertexKind.noConfusion h⟩ :=
   rfl
 
 theorem psPerm_revV (a : PS) : psPerm revV a = ⟨Fin.rev a.1, a.2⟩ :=
@@ -302,12 +302,12 @@ theorem rev5 : Fin.rev (0 : Fin 5) = 4 ∧ Fin.rev (1 : Fin 5) = 3 ∧ Fin.rev (
 
 /-- The external-index constraints of `C₋` after the reindexing are those of `C₊`. -/
 theorem iff_indicator_Cm (α β : FV → Fin 4) (lor : PS → Fin 4) (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, cCm.1.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
-        (∀ t i, cCm.1.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
-        (∀ j a, cCm.1.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
-      ((∀ i t, cCp.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, cCp.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, cCp.1.2 (.inl j) = .inr a → lor a = μ j)) := by
+    ((∀ i t, cCm.val.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
+        (∀ t i, cCm.val.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
+        (∀ j a, cCm.val.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
+      ((∀ i t, cCp.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, cCp.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, cCp.val.2 (.inl j) = .inr a → lor a = μ j)) := by
   simp only [cCp_inl', cCm_inl', cCp_inr_inl', cCm_inr_inl', cCp_ph, cCm_ph, Fin.forall_fin_one,
     forall_eq]
   simp only [ps5, lorC_ps]

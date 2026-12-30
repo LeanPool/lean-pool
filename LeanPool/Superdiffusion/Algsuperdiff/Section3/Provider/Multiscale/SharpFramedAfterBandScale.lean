@@ -124,7 +124,7 @@ theorem isBigOWith_gammaSigma_probeSharpAfterBandTerm_exactScale
   have hterm : probeSharpAfterBandTerm M m ell k₀ L =
       fun omega =>
         (Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ)))) *
-          streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.1 := by
+          streamIncrementLpNorm 4 m (ell + (k₀ : ℤ)) L omega.val := by
     funext omega
     rw [probeSharpAfterBandTerm, waveSharpUpperTerm]
     rw [← hpow]

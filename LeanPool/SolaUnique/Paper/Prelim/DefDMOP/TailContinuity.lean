@@ -28,7 +28,7 @@ open MeasureTheory
 namespace PLaplace.Paper
 
 /-- `def:DMOP#tail-continuity`: on a bounded Lipschitz domain, a function in
-`W^{1,r}(Ω) ∩ L^∞(Ω)`, `r > n`, has a representative continuous on `Ω̄`, integrable against every
+`W^{1,r}(Ω) ∩ L^∞(Ω)`, `r > n`, has a representative continuous on `Ω‾`, integrable against every
 finite measure on `Ω`. -/
 theorem def_DMOP.tail_continuity {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

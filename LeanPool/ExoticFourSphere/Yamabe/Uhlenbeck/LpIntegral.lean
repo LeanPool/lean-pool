@@ -27,7 +27,7 @@ variable {X E F : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
 lemma integrable_norm_rpow (h : LpBound μ p f C)
     (hf : AEStronglyMeasurable (fun x => ‖f x‖) μ) (hp : p ≠ 0) (hp' : p ≠ ∞) :
     Integrable (fun x => ‖f x‖ ^ p.toReal) μ := by
-  simpa only [norm_norm] using (h.norm.memLp hf).integrable_norm_rpow hp hp'
+  simpa only [norm_norm] using ((h.norm.memLp hf).toMemLp hp).integrable_norm_rpow hp hp'
 
 private lemma ae_of_rpow (hi : Integrable (fun x => ‖f x‖ ^ p.toReal) μ) (hp : p.toReal ≠ 0) :
     AEStronglyMeasurable (fun x => ‖f x‖) μ := by
@@ -58,7 +58,8 @@ lemma of_integral_norm_rpow (hp : p ≠ 0) (hp' : p ≠ ∞) (hC : 0 ≤ C)
   have hf := ae_of_rpow hi (ENNReal.toReal_pos hp hp').ne'
   apply of_norm
   apply of_memLp
-  · apply (integrable_norm_rpow_iff hf hp hp').mp
+  · apply MemLpSeminorm.ofMemLp
+    apply (integrable_norm_rpow_iff hf hp hp').mp
     simpa only [norm_norm]
   · rw [← Real.rpow_le_rpow_iff lpNorm_nonneg hC (ENNReal.toReal_pos hp hp'),
       lpNorm_rel hf hp hp']
@@ -88,7 +89,7 @@ lemma of_integral_norm_pow (n : ℕ) (hC : 0 ≤ C)
   · simpa
 
 lemma integrable (h : LpBound μ 1 f C) (hf : AEStronglyMeasurable f μ) :
-    Integrable f μ := memLp_one_iff_integrable.mp (h.memLp hf)
+    Integrable f μ := memLp_one_iff_integrable.mp ((h.memLp hf).toMemLp one_ne_zero)
 
 lemma integral_norm_le (h : LpBound μ 1 f C) : (∫ x, ‖f x‖ ∂μ) ≤ C := by
   simpa only [pow_one] using h.integral_norm_pow_le 1
@@ -190,7 +191,7 @@ lemma of_compact [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
   have := hs.locallyCompactSpace
   let K (n : ℕ) := Subtype.val '' compactCovering s n
   have hc n : IsCompact (K n) :=
-    (isCompact_compactCovering s n).image continuous_subtype_val
+    (isCompact_compactCovering s n).image continuous_subtypeVal
   apply of_exhaustion K hp fun n => (hc n).measurableSet
   · intro n
     have hk : K n ⊆ s := by

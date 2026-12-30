@@ -116,7 +116,7 @@ theorem reg_deriv_short_mass_of_atom_lt_half_of_inputs
   obtain ⟨D, hD, hstrip⟩ := measure_stripTime_gt_passageTime_add_le_of_isC1HolderOnCircle
     F hW P hP μ hμ hS (by norm_num) (by norm_num) hC1 3 (by norm_num)
   obtain ⟨E, _, hstrip⟩ := hstrip 1
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   obtain ⟨N₃, herr⟩ := regDouble_eventually_trial_errors (B := L / 2) (D := D) (E := E) hc hk
   let N := max N₁ (max N₂ N₃)

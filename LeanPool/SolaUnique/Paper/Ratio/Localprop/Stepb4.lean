@@ -49,8 +49,9 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       let A := fun x => η x * (if |w x| < k then dot (F x) (H 0 x - H 1 x) else 0)
       let B := fun x => trunc k hk (w x) * dot (F x) (WithLp.ofLp (smoothGradient η x))
       let a := fun (N : Ici (1 : ℝ)) x =>
-        evenCutoffN N (zero_lt_one.trans_le N.2) (v 0 x) * evenCutoffN N (zero_lt_one.trans_le
-            N.2) (v 1 x)
+        evenCutoffN N (zero_lt_one.trans_le N.property) (v 0 x) *
+            evenCutoffN N (zero_lt_one.trans_le
+            N.property) (v 1 x)
       Tendsto (fun N => (∫ x in (Q : Set (Fin n → ℝ)), a N x * A x) +
         ∫ x in (Q : Set (Fin n → ℝ)), a N x * B x) atTop (𝓝 0) ∧
       IntegrableOn A (Q : Set (Fin n → ℝ)) ∧ IntegrableOn B (Q : Set (Fin n → ℝ)) ∧
@@ -77,25 +78,26 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
           norm_mul]
       exact mul_le_mul_of_nonneg_right (abs_trunc_le_height k hk (w x)) (norm_nonneg _)
   have ha01 (N : Ici (1 : ℝ)) (x) : 0 ≤ a N x ∧ a N x ≤ 1 := by
-    have h₀ := evenCutoffN_bounds N (zero_lt_one.trans_le N.2) (v 0 x)
-    have h₁ := evenCutoffN_bounds N (zero_lt_one.trans_le N.2) (v 1 x)
+    have h₀ := evenCutoffN_bounds N (zero_lt_one.trans_le N.property) (v 0 x)
+    have h₁ := evenCutoffN_bounds N (zero_lt_one.trans_le N.property) (v 1 x)
     refine ⟨mul_nonneg h₀.1 h₁.1, ?_⟩
     simpa only [mul_one] using mul_le_mul h₀.2 h₁.2 h₁.1 zero_le_one
   have haev (x) : ∀ᶠ N in atTop, a N x = 1 := by
     have htop : Tendsto (fun N : Ici (1 : ℝ) => (N : ℝ)) atTop atTop :=
       tendsto_comp_val_Ici_atTop.mpr tendsto_id
     filter_upwards [htop.eventually (eventually_ge_atTop (max |v 0 x| |v 1 x|))] with N hN
-    have hc := (evenCutoff_spec N N (zero_lt_one.trans_le N.2) (zero_lt_one.trans_le N.2)).2.1
+    have hc := (evenCutoff_spec N N (zero_lt_one.trans_le N.property)
+        (zero_lt_one.trans_le N.property)).2.1
     change evenCutoffN _ _ (v 0 x) * evenCutoffN _ _ (v 1 x) = 1
-    rw [show evenCutoffN N (zero_lt_one.trans_le N.2) (v 0 x) = 1 from hc _ ((le_max_left _
+    rw [show evenCutoffN N (zero_lt_one.trans_le N.property) (v 0 x) = 1 from hc _ ((le_max_left _
         _).trans hN),
-      show evenCutoffN N (zero_lt_one.trans_le N.2) (v 1 x) = 1 from hc _ ((le_max_right _
+      show evenCutoffN N (zero_lt_one.trans_le N.property) (v 1 x) = 1 from hc _ ((le_max_right _
           _).trans hN), mul_one]
   have hvm (i : Fin 2) : AEStronglyMeasurable (v i) μ :=
     (locallyIntegrableOn_of_memLpLoc (((hv i).choose_spec.2.1 1 le_rfl
       (by linarith [(sStar_spec n p hp hpn).1])).1.1)).aestronglyMeasurable
   have ham (N) : AEStronglyMeasurable (a N) μ := by
-    have hχ : Continuous (evenCutoffN (N : ℝ) (zero_lt_one.trans_le N.2)) := by
+    have hχ : Continuous (evenCutoffN (N : ℝ) (zero_lt_one.trans_le N.property)) := by
       unfold evenCutoffN evenCutoff ramp
       fun_prop
     exact (hχ.comp_aestronglyMeasurable (hvm 0)).mul (hχ.comp_aestronglyMeasurable (hvm 1))
@@ -116,7 +118,7 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     v H hv hd vt hvt (tsupport η) hηc hηQ i).2
   obtain ⟨_, hcut⟩ := localprop.stepb3 Q p hp hpn b mSeq vSeq hL hpos m hm v H hv
     k hk η hη hηc hηQ hband
-  let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.2)
+  let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.property)
   let T := fun (i : Fin 2) (N : Ici (1 : ℝ)) x =>
     η x * trunc k hk (w x) * deriv (χ N) (v i x) * χ N (v (1 - i) x) * dot (F x) (H i x)
   have hTi (i N) : Integrable (T i N) μ := (hcut i).1 N
@@ -126,7 +128,7 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       (∫ x, (a N x * A x + a N x * B x + T 0 N x + T 1 N x) ∂μ) = 0 := by
     obtain ⟨_, _, _, _, _, hi, he⟩ :=
       localprop.stepb2 Q p hp hpn b mSeq vSeq hL hpos hrec m hm v H hv hd vt hvt η hη hηc hηQ N
-          N.2 k hk
+          N.property k hk
     have hid (x : Fin n → ℝ) :
         dot (F x) ((a N x * trunc k hk (w x)) • WithLp.ofLp (smoothGradient η x) +
           (η x * a N x) • (if |w x| < k then H 0 x - H 1 x else 0) +

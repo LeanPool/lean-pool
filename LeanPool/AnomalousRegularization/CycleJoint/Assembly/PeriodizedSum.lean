@@ -181,7 +181,7 @@ theorem block_jetSupOn_zero (dom : Set (ℝ × Vec 2)) (r q : ℕ) :
   refine essSup_le_of_ae_le 0 ?_
   filter_upwards [] with t
   refine iSup_le fun Y => iSup_le fun hY => iSup_le fun z => ?_
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  simp only [iteratedFDeriv_fun_zero]
   simp only [← ofReal_norm, norm_zero, ENNReal.ofReal_zero]
   exact le_rfl
 

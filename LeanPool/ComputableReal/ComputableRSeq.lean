@@ -58,9 +58,9 @@ def mulPair (x y : ℚInterval) : ℚInterval :=
 /-- Multiplication of intervals by a ℚ. TODO: Should generalize to any LinearOrderedField -/
 def mulQ (x : ℚInterval) (y : ℚ) : ℚInterval :=
   if h : y ≥ 0 then
-    ⟨⟨x.fst * y, x.snd * y⟩, by dsimp; nlinarith [x.2]⟩
+    ⟨⟨x.fst * y, x.snd * y⟩, by dsimp; nlinarith [x.fst_le_snd]⟩
   else
-    ⟨⟨x.snd * y, x.fst * y⟩, by dsimp; nlinarith [x.2]⟩
+    ⟨⟨x.snd * y, x.fst * y⟩, by dsimp; nlinarith [x.fst_le_snd]⟩
 
 /-- Interval multiplication on `ℚInterval`. -/
 scoped instance instMulQInterval : Mul (ℚInterval) :=
@@ -151,7 +151,12 @@ def ub (x : ComputableℝSeq) : CauSeq ℚ abs := ⟨fun n ↦ (x.lub n).snd, x.
 
 /-- Get the real value determined by the sequence. (Irreducibly) given here as the limit of
   the lower bound sequence. -/
-irreducible_def val (x : ComputableℝSeq) : ℝ := Real.mk x.lb
+def val (x : ComputableℝSeq) : ℝ := Real.mk x.lb
+
+theorem val_def (x : ComputableℝSeq) : x.val = Real.mk x.lb :=
+  rfl
+
+attribute [irreducible] val
 
 theorem heq (x : ComputableℝSeq) : x.lb ≈ x.ub :=
   x.heq'
@@ -286,14 +291,14 @@ def mulUb (x : ComputableℝSeq) (y : ComputableℝSeq) : CauSeq ℚ abs :=
   ((x.lb * y.lb) ⊔ (x.ub * y.lb)) ⊔ ((x.lb * y.ub) ⊔ (x.ub * y.ub))
 
 /-- The lower bounds from `mul'` are precisely the same sequence as `mulLb`. -/
-theorem fst_mul'_eq_mulLb : (fun i ↦ i.fst) ∘ mul' x y = (mulLb x y).1 := by
+theorem fst_mul'_eq_mulLb : (fun i ↦ i.fst) ∘ mul' x y = (mulLb x y).val := by
   ext n
   dsimp
   rw [mul', mulLb]
   congr
 
 /-- The upper bounds from `mul'` are precisely the same sequence as `mulUb`. -/
-theorem snd_mul'_eq_mulUb : (fun i ↦ i.snd) ∘ mul' x y = (mulUb x y).1 := by
+theorem snd_mul'_eq_mulUb : (fun i ↦ i.snd) ∘ mul' x y = (mulUb x y).val := by
   ext n
   dsimp
   rw [mul', mulUb]
@@ -322,11 +327,11 @@ theorem lb_ub_mul_equiv (x : ComputableℝSeq) (y : ComputableℝSeq) :
   exact Setoid.trans hl (Setoid.symm hu)
 
 theorem mulLb_is_lb (x : ComputableℝSeq) (y : ComputableℝSeq) (n : ℕ) :
-    (mulLb x y).1 n ≤ x.val * y.val :=
+    (mulLb x y).val n ≤ x.val * y.val :=
   QInterval.mulPair_lb_is_lb _ (x.val_mem_interval n) _ (y.val_mem_interval n)
 
 theorem mulUb_is_ub (x : ComputableℝSeq) (y : ComputableℝSeq) (n : ℕ) :
-    (mulUb x y).1 n ≥ x.val * y.val :=
+    (mulUb x y).val n ≥ x.val * y.val :=
   QInterval.mulPair_ub_is_ub _ (x.val_mem_interval n) _ (y.val_mem_interval n)
 /-- Multiplication of computable real sequences. -/
 def mul (x : ComputableℝSeq) (y : ComputableℝSeq) : ComputableℝSeq where
@@ -535,26 +540,33 @@ theorem signWitnessTerm_prop (x : ComputableℝSeq) (n : ℕ) (hnz : x.val ≠ 0
   all_goals
     rify at *; linarith (config := {splitNe := true})
 
-/-- With the proof that x≠0, we can also eventually get a sign witness: a number n such that
-    either 0 < x and 0 < lb n; or that x < 0 and ub n < 0. Marking it as irreducible because
-    in theory all of the info needed is in the return Subtype. -/
-irreducible_def signWitness (x : ComputableℝSeq) (hnz : x.val ≠ 0) :
+/-- Search from a given index for a certified sign witness. -/
+def signWitnessAux (x : ComputableℝSeq) (k : ℕ) (hnz : x.val ≠ 0) :
     { n // (0 < x.val ∧ 0 < x.lb n) ∨ (x.val < 0 ∧ x.ub n < 0)} :=
-  signWitness_aux 0 hnz where
-  signWitness_aux (k : ℕ) (hnz : x.val ≠ 0) : { n // (0 < x.val ∧ 0 < x.lb n) ∨ (x.val < 0 ∧ x.ub
-    n < 0)}:=
-    if hub : x.ub k < 0 then
-      ⟨k, Or.inr ⟨by rify at hub; linarith [x.hub k], hub⟩⟩
-    else if hlb : x.lb k > 0 then
-      ⟨k, Or.inl ⟨by rify at hlb; linarith [x.hlb k], hlb⟩⟩
-    else
-      signWitness_aux (k+1) hnz
-    termination_by
-      (x.signWitnessTerm hnz).val.fst - k
-    decreasing_by
-    · decreasing_with
-      apply Nat.sub_add_lt_sub _ Nat.le.refl
-      exact x.signWitnessTerm_prop k hnz hub hlb
+  if hub : x.ub k < 0 then
+    ⟨k, Or.inr ⟨by rify at hub; linarith [x.hub k], hub⟩⟩
+  else if hlb : x.lb k > 0 then
+    ⟨k, Or.inl ⟨by rify at hlb; linarith [x.hlb k], hlb⟩⟩
+  else
+    signWitnessAux x (k + 1) hnz
+  termination_by
+    (x.signWitnessTerm hnz).val.fst - k
+  decreasing_by
+  · decreasing_with
+    apply Nat.sub_add_lt_sub _ Nat.le.refl
+    exact x.signWitnessTerm_prop k hnz hub hlb
+
+/-- With the proof that x≠0, we can also eventually get a sign witness: a number n such that
+    either 0 < x and 0 < lb n; or that x < 0 and ub n < 0. -/
+def signWitness (x : ComputableℝSeq) (hnz : x.val ≠ 0) :
+    { n // (0 < x.val ∧ 0 < x.lb n) ∨ (x.val < 0 ∧ x.ub n < 0)} :=
+  signWitnessAux x 0 hnz
+
+theorem signWitness_def (x : ComputableℝSeq) (hnz : x.val ≠ 0) :
+    x.signWitness hnz = signWitnessAux x 0 hnz :=
+  rfl
+
+attribute [irreducible] signWitness
 
 /-- With the proof that x≠0, we get a total comparison function. -/
 def isPos {x : ComputableℝSeq} (hnz : x.val ≠ 0) : Bool :=
@@ -826,8 +838,8 @@ noncomputable def safeInv (x : ComputableℝSeq) (hnz : x.val ≠ 0) : Computabl
   mk (x := x.val⁻¹)
   (lub := fun n ↦ ⟨⟨(signed.lbInv hnz') n, (signed.ubInv hnz') n⟩,
     Rat.cast_le.mp ((lbInv_correct hnz n).trans (ubInv_correct hnz n))⟩)
-  (hcl := (signed.lbInv hnz').2)
-  (hcu := (signed.ubInv hnz').2)
+  (hcl := (signed.lbInv hnz').property)
+  (hcu := (signed.ubInv hnz').property)
   (hlb := lbInv_correct hnz)
   (hub := ubInv_correct hnz)
   (heq := Real.mk_eq.1 ((lbInv_signed_converges hnz).trans (ubInv_signed_converges hnz).symm))

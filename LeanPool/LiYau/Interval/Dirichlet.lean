@@ -42,7 +42,7 @@ theorem contraction (u : F) {T : ℝ → ℝ} (hl : LipschitzWith 1 T) :
     rw [← hz]
     exact contraction_deriv hl hx hy
   have hm : MemLp d 2 volume := (Lp.memLp (grad u)).mono
-    (((measurable_deriv _).comp measurable_subtype_coe).aestronglyMeasurable) hb
+    (((measurable_deriv _).comp measurable_subtypeVal).aestronglyMeasurable) hb
   obtain ⟨v,hv,heq⟩ := of_ac hg (w := hm.toLp d) hm.coeFn_toLp.symm
   refine ⟨v,?_,?_⟩
   · filter_upwards [he,hv] with x hx hy

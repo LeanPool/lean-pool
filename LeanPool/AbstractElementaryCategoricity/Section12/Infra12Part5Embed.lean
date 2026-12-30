@@ -66,7 +66,7 @@ theorem infra_12_5_embed {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}
       (∀ t, W.ιT t = W.e i → W'.e i' = W'.ιT t) ∧
       (∀ (h : W.e i ∉ Set.range W.ιT) (c : LowerSet ↥F.F.T) (col : Fin m)
         (hc : OrderAmalgam.cut W.ιT (W.e i) = c) (hcol : W.κ i = col),
-        i' = (ψ c col ⟨i, h, hc, hcol⟩).1) ∧ W'.κ i' = W.κ i := by
+        i' = (ψ c col ⟨i, h, hc, hcol⟩).val) ∧ W'.κ i' = W.κ i := by
     intro i
     by_cases h : W.e i ∈ Set.range W.ιT
     · obtain ⟨t, ht⟩ := h
@@ -75,8 +75,8 @@ theorem infra_12_5_embed {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}
       refine ⟨i', fun t' ht' => ?_, fun h' => absurd ⟨t, ht⟩ h', ?_⟩
       · rw [hi', W.ιT.injective (ht'.trans ht.symm)]
       · rw [W'.base_col i' t hb hi', W.base_col i t hb ht.symm]
-    · refine ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).1, fun t ht => absurd ⟨t, ht⟩ h,
-        fun h' c col hc hcol => ?_, (ψ _ _ ⟨i, h, rfl, rfl⟩).2.2.2⟩
+    · refine ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).val, fun t ht => absurd ⟨t, ht⟩ h,
+        fun h' c col hc hcol => ?_, (ψ _ _ ⟨i, h, rfl, rfl⟩).property.2.2⟩
       subst hc
       subst hcol
       rfl
@@ -85,7 +85,7 @@ theorem infra_12_5_embed {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}
       OrderAmalgam.cut W'.ιT (W'.e (hI i)) = OrderAmalgam.cut W.ιT (W.e i) := by
     intro i h
     rw [hI_N i h _ _ rfl rfl]
-    exact ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).2.1, (ψ _ _ ⟨i, h, rfl, rfl⟩).2.2.1⟩
+    exact ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).property.1, (ψ _ _ ⟨i, h, rfl, rfl⟩).property.2.1⟩
   -- the map of the joint orders
   have hLex : ∀ x : W.L, ∃ y : W'.L,
       (∀ t, W.ιT t = x → y = W'.ιT t) ∧ (∀ i, W.e i = x → y = W'.e (hI i)) := by

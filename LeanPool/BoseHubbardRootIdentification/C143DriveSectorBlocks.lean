@@ -151,7 +151,7 @@ private theorem driveSectorBlock_eq_add (m n : ℕ) (β : ℂ) (x : SectorHilber
         (star β) • sectorRepr
           (annihilationOnHalf none (sectorEmbed n x) (halfNumberDomain_sectorEmbed n x)) m := by
   rw [driveSectorBlock_apply]
-  simp only [driveOnHalf, map_add, map_smul, lp.coeFn_add, lp.coeFn_smul,
+  simp only [driveOnHalf, map_add, map_smul, FunLike.coe_add, FunLike.coe_smul,
     Pi.add_apply, Pi.smul_apply]
 
 /-- All other blocks vanish exactly. -/
@@ -209,7 +209,7 @@ theorem driveOnHalf_supportedThrough (k : ℕ) (β : ℂ) (x : Hilbert V)
   have hn : annihilationOnHalf none x hx a = 0 := by
     rw [annihilationOnHalf_apply, hs (raiseEmb none a) (by rw [raiseEmb_apply, total_raise]; omega),
       mul_zero]
-  simp only [driveOnHalf, lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply,
+  simp only [driveOnHalf, FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
     hc, hn, smul_zero, add_zero]
 
 omit [Fintype V] in

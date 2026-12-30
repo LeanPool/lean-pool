@@ -64,13 +64,13 @@ theorem rough_detour_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : U
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ D c C : ℝ, 0 < D ∧ 0 < c ∧ 0 < C ∧
-      ∀ t b κ : ℝ, 0 < κ → |b| ≤ μ.1 (pt2 0 1) - κ →
+      ∀ t b κ : ℝ, 0 < κ → |b| ≤ μ.val (pt2 0 1) - κ →
       ∀ N : ℕ, 2 ≤ N → ∀ i j : ℤ, i ≠ j → ∀ v : ℝ, 1 ≤ v →
         P {ω | D * (|(i : ℝ) - j| + v) <
             |(regFlat μ t b 0 N i ω).toReal - (regFlat μ t b 0 N j ω).toReal|} ≤
           ENNReal.ofReal (C * Real.exp (-(c * v))) := by
   obtain ⟨C, c, hC, hc, htail⟩ := measure_walkCost_gt_le F hU.exp_moment
-  let R := μ.1 (pt2 0 1)
+  let R := μ.val (pt2 0 1)
   have hR : 0 ≤ R := apply_nonneg _ _
   let D := 3 * C + R + 1
   have hD : 0 < D := by dsimp [D]; linarith only [hC, hR]

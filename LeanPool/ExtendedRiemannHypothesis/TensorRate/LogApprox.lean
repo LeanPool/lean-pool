@@ -134,7 +134,7 @@ theorem all [TopologicalSpace A] [CompactSpace A]
     (f : A → ℝ) (hf : Continuous f) : Approximable v f := by
   let eval : Obj K S →* C(A,ℝ) := {
     toFun := fun x => ⟨fun a => v a x,(Point.continuous_eval x).comp hv⟩
-    map_one' := ContinuousMap.ext fun a => (v a).2.one
+    map_one' := ContinuousMap.ext fun a => (v a).property.one
     map_mul' := fun x y => ContinuousMap.ext fun a => (v a).mul x y
   }
   let B := Algebra.adjoin ℝ (MonoidHom.mrange eval : Set C(A,ℝ))
@@ -185,7 +185,7 @@ open scoped Classical in
 theorem compactLogApprox : CompactApprox := by
   intro K S _ _ _ s hs f hf ε he
   let := isCompact_iff_compactSpace.mp hs
-  obtain ⟨x,y,hx,hy,h⟩ := LogApprox.all _ continuous_subtype_val Subtype.val_injective f hf ε he
+  obtain ⟨x,y,hx,hy,h⟩ := LogApprox.all _ continuous_subtypeVal Subtype.val_injective f hf ε he
   exact ⟨x,y,1,hx,hy,Nat.one_pos,fun a => by simpa using h a⟩
 
 open scoped Classical in

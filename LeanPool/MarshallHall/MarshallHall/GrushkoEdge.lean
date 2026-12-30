@@ -76,9 +76,9 @@ noncomputable instance edgeRepresentativeFintype :
 
 theorem edgeRepresentative_lt_reverse
     (e : EdgeRepresentative (V := V)) :
-    (allArrowIndex e.1).val <
-      (allArrowIndex (allArrowReverse e.1)).val :=
-  e.2
+    (allArrowIndex e.val).val <
+      (allArrowIndex (allArrowReverse e.val)).val :=
+  e.property
 
 /-- Chooses the reversed orientation when the given arrow is not the chosen representative. -/
 noncomputable def reverseEdgeRepresentative
@@ -101,8 +101,8 @@ noncomputable def reverseEdgeRepresentative
 /-- The two orientations of a representative. -/
 def edgeRepresentativeOrientation
     (e : EdgeRepresentative (V := V)) : Bool → AllArrow (V := V)
-  | false => e.1
-  | true => allArrowReverse e.1
+  | false => e.val
+  | true => allArrowReverse e.val
 
 theorem edgeRepresentativeOrientation_reverse
     (e : EdgeRepresentative (V := V)) (b : Bool) :
@@ -119,37 +119,37 @@ theorem edgeRepresentativeOrientation_injective
   rcases p with ⟨p, bp⟩
   rcases q with ⟨q, bq⟩
   cases bp <;> cases bq
-  · have h : p.1 = q.1 := hpq
+  · have h : p.val = q.val := hpq
     cases p
     cases q
     simp_all
   · exfalso
     have hlt₁ := edgeRepresentative_lt_reverse p
     have hlt₂ := edgeRepresentative_lt_reverse q
-    change p.1 = allArrowReverse q.1 at hpq
-    have hrev : allArrowReverse q.1 = p.1 := hpq.symm
-    have hidx : (allArrowIndex q.1).val < (allArrowIndex p.1).val := by
+    change p.val = allArrowReverse q.val at hpq
+    have hrev : allArrowReverse q.val = p.val := hpq.symm
+    have hidx : (allArrowIndex q.val).val < (allArrowIndex p.val).val := by
       simpa only [hrev] using hlt₂
-    have hrev' : allArrowReverse p.1 = q.1 := by
+    have hrev' : allArrowReverse p.val = q.val := by
       simpa only [allArrowReverse_reverse] using
         (congrArg (allArrowReverse (V := V)) hrev).symm
-    have hidx' : (allArrowIndex p.1).val < (allArrowIndex q.1).val := by
+    have hidx' : (allArrowIndex p.val).val < (allArrowIndex q.val).val := by
       simpa only [hrev'] using hlt₁
     omega
   · exfalso
     have hlt₁ := edgeRepresentative_lt_reverse p
     have hlt₂ := edgeRepresentative_lt_reverse q
-    change allArrowReverse p.1 = q.1 at hpq
-    have hrev : p.1 = allArrowReverse q.1 := by
+    change allArrowReverse p.val = q.val at hpq
+    have hrev : p.val = allArrowReverse q.val := by
       simpa only [allArrowReverse_reverse] using
         congrArg (allArrowReverse (V := V)) hpq
-    have hidx : (allArrowIndex p.1).val < (allArrowIndex q.1).val := by
+    have hidx : (allArrowIndex p.val).val < (allArrowIndex q.val).val := by
       simpa only [hpq] using hlt₁
-    have hidx' : (allArrowIndex q.1).val < (allArrowIndex p.1).val := by
+    have hidx' : (allArrowIndex q.val).val < (allArrowIndex p.val).val := by
       simpa only [hrev] using hlt₂
     omega
-  · have h : allArrowReverse p.1 = allArrowReverse q.1 := hpq
-    have h' : p.1 = q.1 := allArrowReverse_injective h
+  · have h : allArrowReverse p.val = allArrowReverse q.val := hpq
+    have h' : p.val = q.val := allArrowReverse_injective h
     cases p
     cases q
     simp_all
@@ -188,7 +188,7 @@ theorem edgeRepresentative_card_mul_two
 def edgeRepresentativeLabel
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     (e : EdgeRepresentative (V := V)) : Sum G H :=
-  allArrowLabel L e.1
+  allArrowLabel L e.val
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem allArrowLabel_reverse

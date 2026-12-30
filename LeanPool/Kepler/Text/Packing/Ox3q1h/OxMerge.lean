@@ -814,18 +814,12 @@ open scoped Pointwise
 
 private theorem ox3q1h_box_bound (hox : ox3q1hP25)
     {Y C1 K2 K3 K4 a12 a14 a23 a34 b12 b14 b23 b34 : ℝ}
-    (hYl : 2 * hminus ≤ Y) (hYh : Y ≤ 2 * hplus)
-    (hC1l : 2 * hminus ≤ C1) (hC1h : C1 ≤ 2 * hplus)
-    (hK2l : 2 ≤ K2) (hK2u : K2 ≤ 2 * hminus)
-    (hK3l : 2 ≤ K3) (hK3u : K3 ≤ 2 * hminus)
-    (hK4l : 2 ≤ K4) (hK4u : K4 ≤ 2 * hminus)
-    (ha12l : 2 ≤ a12) (ha12h : a12 < 2 * hminus)
-    (hb12l : 2 ≤ b12) (hb12h : b12 < 2 * hminus)
-    (ha14l : 2 ≤ a14) (ha14h : a14 < 2 * hminus)
-    (hb14l : 2 ≤ b14) (hb14h : b14 < 2 * hminus)
-    (ha23l : 2 ≤ a23) (ha23h : a23 < 2 * hminus)
-    (hb23l : 2 ≤ b23) (hb23h : b23 < 2 * hminus)
-    (ha34l : 2 ≤ a34) (ha34h : a34 < 2 * hminus)
+    (hYl : 2 * hminus ≤ Y) (hYh : Y ≤ 2 * hplus) (hC1l : 2 * hminus ≤ C1) (hC1h : C1 ≤ 2 * hplus)
+    (hK2l : 2 ≤ K2) (hK2u : K2 ≤ 2 * hminus) (hK3l : 2 ≤ K3) (hK3u : K3 ≤ 2 * hminus)
+    (hK4l : 2 ≤ K4) (hK4u : K4 ≤ 2 * hminus) (ha12l : 2 ≤ a12) (ha12h : a12 < 2 * hminus)
+    (hb12l : 2 ≤ b12) (hb12h : b12 < 2 * hminus) (ha14l : 2 ≤ a14) (ha14h : a14 < 2 * hminus)
+    (hb14l : 2 ≤ b14) (hb14h : b14 < 2 * hminus) (ha23l : 2 ≤ a23) (ha23h : a23 < 2 * hminus)
+    (hb23l : 2 ≤ b23) (hb23h : b23 < 2 * hminus) (ha34l : 2 ≤ a34) (ha34h : a34 < 2 * hminus)
     (hb34l : 2 ≤ b34) (hb34h : b34 < 2 * hminus)
     (hdih : dihY Y a12 a14 C1 b14 b12 + dihY Y a23 a12 K2 b12 b23 +
       dihY Y a34 a23 K3 b23 b34 + dihY Y a14 a34 K4 b34 b14 = 2 * Real.pi) :
@@ -878,50 +872,39 @@ private theorem ox3q1h_box_bound (hox : ox3q1hP25)
   obtain ⟨g43_0, g43_1, g43_2, g43_3, g43_4, hox⟩ := hox
   obtain ⟨g44_0, g44_1, g44_2, g44_3, g44_4, hox⟩ := hox
   obtain ⟨g45_0, g45_1, g45_2, g45_3, g45_4⟩ := hox
-  let leaf {τ c1 c2 c3 c4 b1 b2 b3 b4 d1 d2 d3 d4 yl yh cl ch k2l k2h k3l k3h k4l k4h : ℝ}
-      (g0 : ∀ y1 y12 y23 y34 y41 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y12 → y12 ≤ 2 * hminus →
-        2 ≤ y23 → y23 ≤ 2 * hminus → 2 ≤ y34 → y34 ≤ 2 * hminus → 2 ≤ y41 → y41 ≤ 2 * hminus →
-        2 * Real.pi * τ + (b1 + b2 + b3 + b4) * y1 + 2 * (c1 + c2) * y12 + 2 * (c2 + c3) * y23 +
-        2 * (c3 + c4) * y34 + 2 * (c4 + c1) * y41 + (d1 + d2 + d3 + d4) < 0)
-      (g1 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
-        2 ≤ y3 → y3 ≤ 2 * hminus → cl ≤ y4 → y4 ≤ ch → 2 ≤ y5 → y5 ≤ 2 * hminus →
-        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 +
-        (bump (y1 / 2) - bump (y4 / 2)) + τ * dihY y1 y2 y3 y4 y5 y6 + b1 * y1 +
-        c1 * (y2 + y3 + y5 + y6) + d1 > 0)
-      (g2 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
-        2 ≤ y3 → y3 ≤ 2 * hminus → k2l ≤ y4 → y4 ≤ k2h → 2 ≤ y5 → y5 ≤ 2 * hminus →
-        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
-        τ * dihY y1 y2 y3 y4 y5 y6 + b2 * y1 + c2 * (y2 + y3 + y5 + y6) + d2 > 0)
-      (g3 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
-        2 ≤ y3 → y3 ≤ 2 * hminus → k3l ≤ y4 → y4 ≤ k3h → 2 ≤ y5 → y5 ≤ 2 * hminus →
-        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
-        τ * dihY y1 y2 y3 y4 y5 y6 + b3 * y1 + c3 * (y2 + y3 + y5 + y6) + d3 > 0)
-      (g4 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
-        2 ≤ y3 → y3 ≤ 2 * hminus → k4l ≤ y4 → y4 ≤ k4h → 2 ≤ y5 → y5 ≤ 2 * hminus →
-        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
-        τ * dihY y1 y2 y3 y4 y5 y6 + b4 * y1 + c4 * (y2 + y3 + y5 + y6) + d4 > 0)
-      (hyl : yl ≤ Y) (hyh : Y ≤ yh) (hcl : cl ≤ C1) (hch : C1 ≤ ch)
-      (hk2l : k2l ≤ K2) (hk2h : K2 ≤ k2h) (hk3l : k3l ≤ K3) (hk3h : K3 ≤ k3h)
-      (hk4l : k4l ≤ K4) (hk4h : K4 ≤ k4h) :
-      0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) +
-        gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
+  let leaf {τ c1 c2 c3 c4 b1 b2 b3 b4 d1 d2 d3 d4 yl yh cl ch k2l k2h k3l k3h k4l k4h : ℝ} (g0 : ∀
+      y1 y12 y23 y34 y41 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y12 → y12 ≤ 2 * hminus → 2 ≤ y23 → y23 ≤ 2 *
+      hminus → 2 ≤ y34 → y34 ≤ 2 * hminus → 2 ≤ y41 → y41 ≤ 2 * hminus → 2 * Real.pi * τ +
+      (b1 + b2 + b3 + b4) * y1 + 2 * (c1 + c2) * y12 + 2 * (c2 + c3) * y23 + 2 * (c3 + c4) * y34 +
+      2 * (c4 + c1) * y41 + (d1 + d2 + d3 + d4) < 0) (g1 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤
+      yh → 2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus → cl ≤ y4 → y4 ≤ ch → 2 ≤ y5 → y5 ≤
+      2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 +
+      (bump (y1 / 2) - bump (y4 / 2)) + τ * dihY y1 y2 y3 y4 y5 y6 + b1 * y1 + c1 *
+      (y2 + y3 + y5 + y6) + d1 > 0) (g2 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2
+      ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus → k2l ≤ y4 → y4 ≤ k2h → 2 ≤ y5 → y5 ≤ 2 * hminus → 2
+      ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + τ * dihY y1 y2 y3 y4 y5 y6 +
+      b2 * y1 + c2 * (y2 + y3 + y5 + y6) + d2 > 0) (g3 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤
+      yh → 2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus → k3l ≤ y4 → y4 ≤ k3h → 2 ≤ y5 → y5
+      ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + τ * dihY y1
+      y2 y3 y4 y5 y6 + b3 * y1 + c3 * (y2 + y3 + y5 + y6) + d3 > 0) (g4 : ∀ y1 y2 y3 y4 y5 y6 : ℝ,
+      yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus → k4l ≤ y4 → y4 ≤
+      k4h → 2 ≤ y5 → y5 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6
+      lmfun + τ * dihY y1 y2 y3 y4 y5 y6 + b4 * y1 + c4 * (y2 + y3 + y5 + y6) + d4 > 0)
+      (hyl : yl ≤ Y) (hyh : Y ≤ yh) (hcl : cl ≤ C1) (hch : C1 ≤ ch) (hk2l : k2l ≤ K2)
+      (hk2h : K2 ≤ k2h) (hk3l : k3l ≤ K3) (hk3h : K3 ≤ k3h) (hk4l : k4l ≤ K4) (hk4h : K4 ≤ k4h) :
+      0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) + gamma4fgcy Y
+      a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
         gamma4fgcy Y a23 a12 K2 b12 b23 lmfun := by
-    have key := ox3q1h_merge_combine hdih
-      (g1 Y a12 a14 C1 b14 b12 hyl hyh ha12l ha12h.le ha14l ha14h.le hcl hch
-        hb14l hb14h.le hb12l hb12h.le)
-      (g2 Y a23 a12 K2 b12 b23 hyl hyh ha23l ha23h.le ha12l ha12h.le hk2l hk2h
-        hb12l hb12h.le hb23l hb23h.le)
-      (g3 Y a34 a23 K3 b23 b34 hyl hyh ha34l ha34h.le ha23l ha23h.le hk3l hk3h
-        hb23l hb23h.le hb34l hb34h.le)
-      (g4 Y a14 a34 K4 b34 b14 hyl hyh ha14l ha14h.le ha34l ha34h.le hk4l hk4h
-        hb34l hb34h.le hb14l hb14h.le)
+    have key := ox3q1h_merge_combine hdih (g1 Y a12 a14 C1 b14 b12 hyl hyh ha12l ha12h.le ha14l
+      ha14h.le hcl hch hb14l hb14h.le hb12l hb12h.le) (g2 Y a23 a12 K2 b12 b23 hyl hyh ha23l
+      ha23h.le ha12l ha12h.le hk2l hk2h hb12l hb12h.le hb23l hb23h.le) (g3 Y a34 a23 K3 b23 b34
+      hyl hyh ha34l ha34h.le ha23l ha23h.le hk3l hk3h hb23l hb23h.le hb34l hb34h.le) (g4 Y a14 a34
+      K4 b34 b14 hyl hyh ha14l ha14h.le ha34l ha34h.le hk4l hk4h hb34l hb34h.le hb14l hb14h.le)
       (g0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hyl hyh
-        (by linarith only [ha12l, hb12l]) (by linarith only [ha12h, hb12h])
-        (by linarith only [ha23l, hb23l]) (by linarith only [ha23h, hb23h])
-        (by linarith only [ha34l, hb34l]) (by linarith only [ha34h, hb34h])
-        (by linarith only [ha14l, hb14l]) (by linarith only [ha14h,
-          hb14h]))
-      rfl rfl rfl rfl
+      (by linarith only [ha12l, hb12l]) (by linarith only [ha12h, hb12h])
+      (by linarith only [ha23l, hb23l]) (by linarith only [ha23h, hb23h])
+      (by linarith only [ha34l, hb34l]) (by linarith only [ha34h, hb34h])
+      (by linarith only [ha14l, hb14l]) (by linarith only [ha14h, hb14h])) rfl rfl rfl rfl
     linarith only [key]
   rcases le_total (2 * Kepler.Text.h0) Y with hY0 | hY0
   · rcases le_total (2 * Kepler.Text.h0) C1 with hC0 | hC0

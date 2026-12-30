@@ -168,7 +168,7 @@ theorem meshOscillationCell_neumannFluxField_le {sigma : PositiveScalar}
       meshOscillationCell n wN.toH1Function.grad R +
         (3 : ℝ) ^ n * (((sigma : ℝ))⁻¹ * (d : ℝ) * vecNorm e' *
           shellDerivNormSum lowScale highScale (triadicCubeShift R) omega) := by
-  have hsig : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.2).le
+  have hsig : (0 : ℝ) ≤ ((sigma : ℝ))⁻¹ := (inv_pos.2 sigma.property).le
   have hsplit : neumannFluxField sigma omega lowScale highScale e' wN =
       fun x => wN.toH1Function.grad x +
         streamForcing ((sigma : ℝ))⁻¹ omega lowScale highScale e' x := rfl

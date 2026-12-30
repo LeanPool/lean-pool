@@ -398,14 +398,14 @@ theorem arbitrarySpatialSide_scaled_boundary
           iteratedSign (ZMod (n + 1 + 1)) N spatial) *
         (iteratedSign (ZMod (n + 1 + 1)) L eta *
           (SimplicialChain.faceSign r *
-            (((-1 : ZMod (n + 1 + 1)) ^ h.1) *
+            (((-1 : ZMod (n + 1 + 1)) ^ h.val) *
               arbitrarySpatialSideWeight hp L V eta h
                 (iteratedFacetMap n N
                   (ReferenceAffineOrbitCount.topRepr hp orbit).realizationContinuousMap
                   spatial r))))) =
       ((PrimeOrbitCycle.orbitCycle hp).coefficient orbit *
         iteratedSign (ZMod (n + 1 + 1)) L eta *
-        ((-1 : ZMod (n + 1 + 1)) ^ h.1)) *
+        ((-1 : ZMod (n + 1 + 1)) ^ h.val)) *
       (∑ j : Fin (n + 1 + 1), SimplicialChain.faceSign j *
         ∑ theta : Fin N → Equiv.Perm (Fin (n + 1)),
           iteratedSign (ZMod (n + 1 + 1)) N theta *
@@ -433,7 +433,7 @@ private theorem fixed_refined_side_pairing_cancels (N L n : ℕ) (hp : Nat.Prime
   ∑ x,
       ∑ x_1,
         (PrimeOrbitCycle.orbitCycle hp).coefficient x * iteratedSign (ZMod (n + 1 + 1)) L eta *
-          (-1) ^ h.1 *
+          (-1) ^ h.val *
           (SimplicialChain.faceSign x_1 *
             (iteratedSign (ZMod (n + 1 + 1)) N theta *
               arbitrarySpatialSideWeight hp L (sideMapWeight W) eta h
@@ -534,7 +534,7 @@ theorem occurrencePairing_side_eq_zero
   conv_lhs =>
     enter [2, orbit, 2]
     rw [show
-      (∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.1) *
+      (∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.val) *
         ∑ j : Fin (n + 2), SimplicialChain.faceSign j *
           ∑ eta : Fin L → Equiv.Perm (Fin (n + 1)),
             iteratedSign (ZMod (n + 1)) L eta *
@@ -543,7 +543,7 @@ theorem occurrencePairing_side_eq_zero
                   (staircasePrismMap n (RefinedAffineMap.chart hp N orbit) spatial) j eta)) =
       ∑ eta : Fin L → Equiv.Perm (Fin (n + 1)),
         iteratedSign (ZMod (n + 1)) L eta *
-          ∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.1) *
+          ∑ spatial : Fin (n + 1), ((-1 : ZMod (n + 1)) ^ spatial.val) *
             ∑ j : Fin (n + 2), SimplicialChain.faceSign j *
               sideMapWeight W
                 (fun x => staircasePrismMap n
@@ -627,7 +627,7 @@ theorem occurrencePairing_side_eq_zero
         iteratedSign (ZMod (n + 1 + 1)) N spatial) *
       (iteratedSign (ZMod (n + 1 + 1)) L eta *
         (SimplicialChain.faceSign r *
-          (((-1 : ZMod (n + 1 + 1)) ^ h.1) *
+          (((-1 : ZMod (n + 1 + 1)) ^ h.val) *
             arbitrarySpatialSideWeight hp L (sideMapWeight W) eta h
               (iteratedFacetMap n N
                 (ReferenceAffineOrbitCount.topRepr hp orbit).realizationContinuousMap

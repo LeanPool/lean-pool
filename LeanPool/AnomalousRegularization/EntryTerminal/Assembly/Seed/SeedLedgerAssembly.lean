@@ -67,7 +67,7 @@ theorem retained_ledger_recurrence_gen {Cw η σ R S : ℝ} {N p d H J : ℕ} {R
     2 * (((wordsUpTo Mn.A (Mn.J + 1)).card : ℝ) + 1) * ((Mn.A.card : ℝ) + 1) * (Cw + 1) * R
   have hbound (marked : Bool) :
       fullLedger (pricedRecordMajorant (G'.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) ≤ B := by
     let a := ledgerDiagonal D.q D.Λ law marked
     let F := birthDiagonalFactor D.q D.Λ G.level law marked
     let Ffresh := F * D.eps (G.level - 1) ^ (ocDelta D.α D.q - η - σ * (d : ℝ))
@@ -79,15 +79,15 @@ theorem retained_ledger_recurrence_gen {Cw η σ R S : ℝ} {N p d H J : ℕ} {R
     have hc : ∀ e, 0 ≤ c e := identityPrice_nonneg G a ha
     have hrowcol : SchurBound S (fun v u => ∑ γ, c ⟨v, u, γ⟩) := by
       have hh : fullLedger (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) ≤ S := by
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) ≤ S := by
         cases marked with
         | false => exact (le_max_left _ _).trans hledger
         | true => exact (le_max_right _ _).trans hledger
       have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam)
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam)
       simpa only [c, a, sum_identityPrice_eq hqD hΛ law marked] using
         (show SchurBound S (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) from
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) from
             ⟨fun v => (hb.1 v).trans hh, fun u => (hb.2 u).trans hh⟩)
     have hcost (e : LedgerEdge G') : identityPrice G' a e ≤ sourcePrice Cw Ffresh c (E.source e) :=
       by
@@ -97,7 +97,7 @@ theorem retained_ledger_recurrence_gen {Cw η σ R S : ℝ} {N p d H J : ℕ} {R
       rw [E.tgt e, E.src e] at hratio
       have hh := source_record_price_le_gen a ha hCw he.1 he.2.1 hσ (le_trans zero_le_one hF)
         rfl hrb hletters hG (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record
-        (E.tags e) e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio
+        (E.tags e) e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio
       simpa only [identityPrice, E.map_eq e, Ffresh, c, OCData.eps] using hh
     have hschur := actual_diagonal_schur hs hold a Cw Ffresh hCw hF0 c hc hS hhalf
       hrowcol.1 hrowcol.2 E hcost
@@ -114,9 +114,9 @@ theorem retained_ledger_recurrence_gen {Cw η σ R S : ℝ} {N p d H J : ℕ} {R
     exact ⟨fun v => (hschur.1 v).trans hmenu', fun u => (hschur.2 u).trans hmenu'⟩
   have hbound' (marked : Bool) :
       fullLedger (pricedRecordMajorant ((G'.retained G.level H J).mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) (G'.retained G.level H J).fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) (G'.retained G.level H J).fam) ≤ B := by
     have hh : fullLedger (pricedRecordMajorant (G'.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) ≤ B := hbound marked
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) ≤ B := hbound marked
     have hR0 : 0 ≤ R := by
       have hF := hF1 marked
       have hF0 : 0 ≤ birthDiagonalFactor D.q D.Λ G.level law marked *
@@ -127,12 +127,12 @@ theorem retained_ledger_recurrence_gen {Cw η σ R S : ℝ} {N p d H J : ℕ} {R
       dsimp only [B]
       positivity
     have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G'.mass law)
-      (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam)
+      (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam)
     have hschur : SchurBound B (fun v u => ∑ γ,
         identityPrice G' (ledgerDiagonal D.q D.Λ law marked) ⟨v, u, γ⟩) := by
       simpa only [sum_identityPrice_eq hqD hΛ law marked] using
         (show SchurBound B (pricedRecordMajorant (G'.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) from
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) from
           ⟨fun v => (hb.1 v).trans hh, fun u => (hb.2 u).trans hh⟩)
     apply diagonal_fullLedger_le hqD hΛ law marked hB
     exact restrict_diagonal_schur G' (ledgerDiagonal D.q D.Λ law marked)
@@ -288,13 +288,13 @@ def SeedSchurAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT : ℕ) (nW : �
     ∀ (P : ProvParams) (freshK : ℕ → KernelSpec), ∀ kk ≤ kS.Ks, ∀ w : CompIn seed.comps → ℝ,
       (w = fun _ => 1) ∨ w = seed.marker law →
       SchurBound (Ce * D.eps (M - 1 - 1) ^ (D.q * A.τe))
-        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.1.root)
-          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.kap seed.level)
+        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.val.root)
+          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.kap seed.level)
           (rhoStar D kS.c₀ seed.level) (fun v => seed.mass law v / w v ^ 2) kk A.Ds
           (tp + D.termH M) (a + A.T₀) kS.cker
           (fun v u γ => (seed.kernelOf P seedKc freshK v u γ).width)
-          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-          (fun v u γ d => seed.physCoeff v u γ d.1))
+          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
+          (fun v u γ d => seed.physCoeff v u γ d.val))
 
 /-- **The envelope input at one level**: an envelope estimate whose input holds at the seed (with
 the inner reserve `k_S.m_env` and the radius `ρ_* = rhoStar c₀`), whose level floor is below the

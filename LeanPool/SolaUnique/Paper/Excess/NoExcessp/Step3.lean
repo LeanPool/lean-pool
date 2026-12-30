@@ -62,8 +62,8 @@ theorem step3 {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
       exact ⟨some i, hi⟩
   have hm : ∀ i, MeasurableSet (O i) := by
     rintro (_ | i)
-    · exact Ω.isOpen.measurableSet.preimage measurable_subtype_coe
-    · exact (Ψ i).open_target.measurableSet.preimage measurable_subtype_coe
+    · exact Ω.isOpen.measurableSet.preimage measurable_subtypeVal
+    · exact (Ψ i).open_target.measurableSet.preimage measurable_subtypeVal
   have hl : ∀ i, (∃ N ⊆ O i, MeasurableSet N ∧ IsPolar p (Subtype.val '' N) ∧
       βp (O i \ N) = 0 ∧ βm (O i \ N) = 0) ∧ βp.restrict (O i) ⟂ₘ βm.restrict (O i) := by
     rintro (_ | i)

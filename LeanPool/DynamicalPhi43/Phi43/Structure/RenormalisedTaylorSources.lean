@@ -39,8 +39,8 @@ private theorem integrated_low (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)
   have hs : Continuous D.globalPsiSq := (canonicalGlobalPiBasis_smooth N noise .psiSq).continuous
   have hc : Continuous D.globalPsiCube := (canonicalGlobalPiBasis_smooth N noise
     .psiCube).continuous
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
-  have hk0 : 0 < κ.1 := κ.2.1
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
+  have hk0 : 0 < κ.val := κ.property.1
   rcases hτ with rfl | rfl
   · have h0 : 0 < homogeneity κ .iPsiSq := by simp only [homogeneity]; linarith
     have h1 : ¬ 1 < homogeneity κ .iPsiSq := by simp only [homogeneity]; linarith
@@ -99,9 +99,9 @@ theorem renormalisedExtension_integration_shell_sum_sources (N : ℕ) (κ : Kapp
   · rw [integrated_low N κ noise c x y τ hτ]
     apply hairerConvolution_eq_tsum_taylorKernel_low N
       (renormalisedExtensionPi_smooth N noise c x (basis τ)).continuous
-    · have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
+    · have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
       rcases hτ with rfl | rfl <;> simp only [homogeneity] <;> linarith
-    · have hk0 : 0 < κ.1 := κ.2.1
+    · have hk0 : 0 < κ.val := κ.property.1
       rcases hτ with rfl | rfl <;> simp only [homogeneity] <;> linarith
 
 end RegularityStructures.Phi43

@@ -160,7 +160,7 @@ theorem velocityPath_norm_sub_le (U V : Evolution T hT) (K : ℝ) (hK0 : 0 ≤ K
   intro t
   have h := U.l2_stability V K hK t
   simp only [difference,toLp_fieldSub] at h
-  simpa only [ContinuousMap.sub_apply,velocityPath_apply] using h.trans
+  simpa only [sub_apply,velocityPath_apply] using h.trans
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_left t.property.2 hK0)) (norm_nonneg _))
 

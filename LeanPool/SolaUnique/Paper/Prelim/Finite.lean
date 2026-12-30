@@ -20,11 +20,11 @@ import LeanPool.SolaUnique.Paper.Prelim.Finite.Local
 # Consistency and finiteness (`lem:finite`)
 
 The standing assumptions on `Ω`
-are hypotheses of the statement on `closure Ω` only. `ũ` is extended-real
-valued; its truncation `T_k(ũ)` is the clip `max (-k) (min k ũ)` in `EReal`, read back in `ℝ`
+are hypotheses of the statement on `closure Ω` only. `u~` is extended-real
+valued; its truncation `T_k(u~)` is the clip `max (-k) (min k u~)` in `EReal`, read back in `ℝ`
 (it is finite). "`T_k u ∈ W^{1,p}(Ω)`" is the
-existence of a class whose value is `T_k u` a.e. in `Ω`, and "`(T_k u)~ = T_k(ũ)` q.e. on
-`closure Ω`" says that `T_k(ũ)` is the quasi continuous representative of that class on
+existence of a class whose value is `T_k u` a.e. in `Ω`, and "`(T_k u)~ = T_k(u~)` q.e. on
+`closure Ω`" says that `T_k(u~)` is the quasi continuous representative of that class on
 `closure Ω` (`IsQuasiRepOn` with the carrier `closure Ω` of `Problem.neumann`), as in condition
 (R2) of `SatisfiesAbsoluteRenormalizedConditions`. The energy `∫_Ω |DT_k u|^p` is the integral of
 the norm of the gradient of that class. The limit `T_k u / k → 0` is along real `k → ∞`, for every
@@ -42,9 +42,9 @@ open MeasureTheory Filter Topology
 
 namespace PLaplace.Paper
 
-/-- `lem:finite`: an extended-real `ũ`, defined q.e. on `closure Ω`, with
-`(T_k u)~ = T_k(ũ)` for every `k > 0`; under (eq:linear-growth), `T_k u / k → 0` in `W^{1,p}(Ω)`
-and `ũ` is finite q.e. on `closure Ω`; and the local statements on an open set `Q`. -/
+/-- `lem:finite`: an extended-real `u~`, defined q.e. on `closure Ω`, with
+`(T_k u)~ = T_k(u~)` for every `k > 0`; under (eq:linear-growth), `T_k u / k → 0` in `W^{1,p}(Ω)`
+and `u~` is finite q.e. on `closure Ω`; and the local statements on an open set `Q`. -/
 theorem lem_finite {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
     -- the statement on `closure Ω`
@@ -92,7 +92,7 @@ theorem lem_finite {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
             ∀ V : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
               closure (V : Set (Fin n → ℝ)) ⊆ Q →
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
-                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.2 (u x)) (ENNReal.ofReal p)
+                  eLpNorm (fun x => (k : ℝ)⁻¹ * trunc k k.property (u x)) (ENNReal.ofReal p)
                     (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) ∧
               Tendsto (fun k : Set.Ioi (0 : ℝ) =>
                   eLpNorm ((k : ℝ)⁻¹ • G k) (ENNReal.ofReal p)

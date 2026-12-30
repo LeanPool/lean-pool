@@ -84,15 +84,15 @@ theorem lintegral_reward_pow_le_of_isBlockCoupling {X : Setting m} {b : ℝ}
   have hc : 0 < c := by dsimp [c]; positivity
   have hD : 0 < D := mul_pos (mul_pos (by norm_num) (osMomentConst_pos _)) hp
   let g₀ : I := ⟨cellBlockIndex L o 0, isBlockIndex_cellBlockIndex L o 0⟩
-  have hold := (hcpl g₀ g₀.2).measurePreserving_old
+  have hold := (hcpl g₀ g₀.property).measurePreserving_old
   let U : I → Ω' → ℝ≥0∞ := fun g ω =>
     ENNReal.ofReal (X.blockGain b s W i j k (old ω) (new g ω) / Qn)
   have hUm (g : I) : AEMeasurable (U g) P' :=
     ((aemeasurable_blockGain hb hs hW0.le i j k hold
-      (hcpl g g.2).measurePreserving_new).div_const Qn).ennreal_ofReal
+      (hcpl g g.property).measurePreserving_new).div_const Qn).ennreal_ofReal
   have hUnorm (g : I) : eLpNorm (U g) (ENNReal.ofReal (4 * p)) P' ≤ ENNReal.ofReal D :=
     eLpNorm_blockGain_div_le hb hs hW0.le hQ hp (by linarith) i j k hprof hold
-      (hcpl g g.2).measurePreserving_new
+      (hcpl g g.property).measurePreserving_new
   let r : X.Ω → ℝ := hloc.1.mk (pairLocalizationRadius X b s W i j k)
   have hrm : Measurable r := hloc.1.measurable_mk
   have hrae : pairLocalizationRadius X b s W i j k =ᵐ[X.P] r := hloc.1.ae_eq_mk
@@ -129,7 +129,7 @@ theorem lintegral_reward_pow_le_of_isBlockCoupling {X : Setting m} {b : ℝ}
       X.blockGain b s W i j k (old ω) (new g ω) ≠ 0 →
       ∃ z : Fin m → ℤ, cellBlockIndex L o z = g ∧ d z ≤ a + W⁻¹ * D' :=
     ae_all_iff.mpr fun g => IsBlockCoupling.ae_exists_cell_of_blockGain_ne_zero
-      hb hs hW hL o i j k g g.2 (hcpl g g.2)
+      hb hs hW hL o i j k g g.property (hcpl g g.property)
   have hpt : (fun ω => X.Y b s W Qn i j k I old new ω) ≤ᵐ[P']
       fun ω => ∑' z, f z ω := by
     filter_upwards [hnear, hold.quasiMeasurePreserving.ae hrae] with ω hω hrω

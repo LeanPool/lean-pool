@@ -51,7 +51,7 @@ theorem resp_units_of_useful_of_inputs
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
@@ -61,7 +61,7 @@ theorem resp_units_of_useful_of_inputs
       c * ((k : ℝ) ^ 20) ^ (1 / 2 : ℝ) ≤ scaleW μ ((k : ℝ) ^ 20) t ∧
       scaleR μ ((k : ℝ) ^ 19) t ≤ C * ((k : ℝ) ^ 20) ^ (-(1 / 200 : ℝ)) * scaleR μ ((k : ℝ) ^ 20) t
       ∧
-      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.1 (pt2 0 1) - c := by
+      |deriv (slopeCost μ) t| + 1 / scaleR μ ((k : ℝ) ^ 20) t ≤ μ.val (pt2 0 1) - c := by
   obtain ⟨a, ha, hgrowth⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
   obtain ⟨κ, hκ, hderiv⟩ := h_exists_abs_deriv_slopeCost_le_of_useful F hU P hP μ hμ 1
   let c := min (a ^ 2) (κ / 2)

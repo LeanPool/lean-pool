@@ -83,35 +83,35 @@ variable {G J J' K L : Drawing S} {γ : Set S → unitInterval → S} {μ w : �
 theorem central_K_facts [T2Space S] (hS : IsSurface S) (N : Net S)
     (hJ : N.IsSeamGraphFor J) (hγ : EdgePar J γ)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)} ∧ (W e).ncard = 2)
+      W e = {γ e.val (s e), γ e.val (t e)} ∧ (W e).ncard = 2)
     (hsmall : (G.V ∩ bd S).ncard < 2 * μ + w + 2)
-    (hlong : ∀ e : longSeamEdges G J μ w, Disjoint e.1 (bd S))
+    (hlong : ∀ e : longSeamEdges G J μ w, Disjoint e.val (bd S))
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hKsub : K.IsSubdrawing J') (hKV : K.V = ⋃ e, W e)
     (hKE : K.E = centralEdges G J μ w γ s t)
     (hLsub : L.IsSubdrawing J') (hLV : L.V = J'.V)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t)) :
-    IsPairing K ∧ K.IsProper ∧ K.V ⊆ L.U ∧ K.IsNormal L.U ∧ K.U ⊆ ⋃ e, γ e.1 '' Icc (s e) (t e) ∧
+    IsPairing K ∧ K.IsProper ∧ K.V ⊆ L.U ∧ K.IsNormal L.U ∧ K.U ⊆ ⋃ e, γ e.val '' Icc (s e) (t e) ∧
       bd S ∪ L.U ∪ K.U = N.seamU ∧
-      ∀ e : longSeamEdges G J μ w, ∀ r ∈ Ioo (s e) (t e), γ e.1 r ∉ bd S ∪ L.U := by
+      ∀ e : longSeamEdges G J μ w, ∀ r ∈ Ioo (s e) (t e), γ e.val r ∉ bd S ∪ L.U := by
   have hcuts' : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)} := fun e =>
+      W e = {γ e.val (s e), γ e.val (t e)} := fun e =>
     ⟨(hcuts e).1, (hcuts e).2.1, (hcuts e).2.2.1, (hcuts e).2.2.2.1⟩
-  have hclC : ∀ e : longSeamEdges G J μ w, closure (γ e.1 '' Ioo (s e) (t e)) =
-      γ e.1 '' Icc (s e) (t e) := fun e =>
-    closure_image_Ioo_eq_Icc hγ e.2.1 (hcuts e).2.2.1 (.inl (hcuts e).1.1)
-  have hCe : ∀ e : longSeamEdges G J μ w, γ e.1 '' Icc (s e) (t e) ⊆ e.1 := fun e => by
+  have hclC : ∀ e : longSeamEdges G J μ w, closure (γ e.val '' Ioo (s e) (t e)) =
+      γ e.val '' Icc (s e) (t e) := fun e =>
+    closure_image_Ioo_eq_Icc hγ e.property.1 (hcuts e).2.2.1 (.inl (hcuts e).1.1)
+  have hCe : ∀ e : longSeamEdges G J μ w, γ e.val '' Icc (s e) (t e) ⊆ e.val := fun e => by
     rw [← hclC e]
-    exact central_closure_subset_old_edge hγ e.2.1 (hcuts e).1 (hcuts e).2.1 (hcuts e).2.2.1
-  have hWC : ∀ e : longSeamEdges G J μ w, W e ⊆ γ e.1 '' Icc (s e) (t e) := by
+    exact central_closure_subset_old_edge hγ e.property.1 (hcuts e).1 (hcuts e).2.1 (hcuts e).2.2.1
+  have hWC : ∀ e : longSeamEdges G J μ w, W e ⊆ γ e.val '' Icc (s e) (t e) := by
     intro e x hx
     rw [(hcuts e).2.2.2.1] at hx
     have hle := (hcuts e).2.2.1.le
     rcases hx with rfl | rfl
     · exact ⟨s e, ⟨le_rfl, hle⟩, rfl⟩
     · exact ⟨t e, ⟨hle, le_rfl⟩, rfl⟩
-  have hWe : ∀ e : longSeamEdges G J μ w, W e ⊆ e.1 := fun e => (hWC e).trans (hCe e)
-  have hKUsub : K.U ⊆ ⋃ e, γ e.1 '' Icc (s e) (t e) := by
+  have hWe : ∀ e : longSeamEdges G J μ w, W e ⊆ e.val := fun e => (hWC e).trans (hCe e)
+  have hKUsub : K.U ⊆ ⋃ e, γ e.val '' Icc (s e) (t e) := by
     intro x hx
     rcases (mem_U_iff_edge K).mp hx with h | ⟨f, hf, hxf⟩
     · rw [hKV] at h
@@ -122,10 +122,10 @@ theorem central_K_facts [T2Space S] (hS : IsSurface S) (N : Net S)
       exact mem_iUnion.mpr ⟨e, hclC e ▸ subset_closure hxf⟩
   have hclK : ∀ f ∈ K.E, closure f ∩ K.V ⊆ closure f ∩ J'.V := fun f _ x hx =>
     ⟨hx.1, hKsub.1 hx.2⟩
-  have hCE : ∀ e : longSeamEdges G J μ w, γ e.1 '' Ioo (s e) (t e) ∈ K.E := fun e => by
+  have hCE : ∀ e : longSeamEdges G J μ w, γ e.val '' Ioo (s e) (t e) ∈ K.E := fun e => by
     rw [hKE]
     exact ⟨e, rfl⟩
-  have hends : ∀ e, closure (γ e.1 '' Ioo (s e) (t e)) ∩ K.V = W e := by
+  have hends : ∀ e, closure (γ e.val '' Ioo (s e) (t e)) ∩ K.V = W e := by
     intro e
     apply Subset.antisymm
     · rw [← central_edge_ends hγ W hWe hV e (hcuts e).1 (hcuts e).2.1 (hcuts e).2.2.1
@@ -146,9 +146,9 @@ theorem central_K_facts [T2Space S] (hS : IsSurface S) (N : Net S)
       have hf' := hf
       rw [hKE] at hf'
       obtain ⟨e', rfl⟩ := hf'
-      have h1 : v ∈ e'.1 := hCe e' (hclC e' ▸ hvf)
-      have h2 : v ∈ e.1 := hWe e he
-      have hee : e' = e := Subtype.ext (arcComponentsIn_eq_of_mem e'.2.1 e.2.1 h1 h2)
+      have h1 : v ∈ e'.val := hCe e' (hclC e' ▸ hvf)
+      have h2 : v ∈ e.val := hWe e he
+      have hee : e' = e := Subtype.ext (arcComponentsIn_eq_of_mem e'.property.1 e.property.1 h1 h2)
       rw [hee]
   have hprop : K.IsProper := by
     intro x hx
@@ -161,22 +161,22 @@ theorem central_K_facts [T2Space S] (hS : IsSurface S) (N : Net S)
     have hx' := he
     rw [(hcuts e).2.2.2.1] at hx'
     have hs := hcuts e
-    have hL1 : γ e.1 '' Ioo 0 (s e) ∈ L.E := by
+    have hL1 : γ e.val '' Ioo 0 (s e) ∈ L.E := by
       rw [hLE]
       exact linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts' hsmall hU hV (.inl ⟨e, rfl⟩)
-    have hL2 : γ e.1 '' Ioo (t e) 1 ∈ L.E := by
+    have hL2 : γ e.val '' Ioo (t e) 1 ∈ L.E := by
       rw [hLE]
       exact linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts' hsmall hU hV (.inr ⟨e, rfl⟩)
     rcases hx' with rfl | rfl
     · apply L.closure_subset_U hL1
-      rw [closure_image_Ioo_eq_Icc hγ e.2.1 hs.1.1 (.inr hs.1.2)]
+      rw [closure_image_Ioo_eq_Icc hγ e.property.1 hs.1.1 (.inr hs.1.2)]
       exact ⟨s e, ⟨bot_le, le_rfl⟩, rfl⟩
     · apply L.closure_subset_U hL2
-      rw [closure_image_Ioo_eq_Icc hγ e.2.1 hs.2.1.2 (.inl hs.2.1.1)]
+      rw [closure_image_Ioo_eq_Icc hγ e.property.1 hs.2.1.2 (.inl hs.2.1.1)]
       exact ⟨t e, ⟨le_rfl, le_top⟩, rfl⟩
-  have hoffL : ∀ e, ∀ x ∈ γ e.1 '' Ioo (s e) (t e), x ∉ L.U := by
+  have hoffL : ∀ e, ∀ x ∈ γ e.val '' Ioo (s e) (t e), x ∉ L.U := by
     intro e x hx hxL
-    have hC : γ e.1 '' Ioo (s e) (t e) ∈ J'.E := hKsub.2 (hCE e)
+    have hC : γ e.val '' Ioo (s e) (t e) ∈ J'.E := hKsub.2 (hCE e)
     have hxU := hC.2.1 hx
     rcases (mem_U_iff_edge L).mp hxL with h | ⟨f, hf, hxf⟩
     · rw [hLV] at h

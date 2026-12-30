@@ -695,7 +695,7 @@ theorem CFFONNL {V : Set V3} {ul : List V3} {X : Set V3} (hp : Packing V)
     rw [hXeq] at hcon; rw [hXeq, BumpP4.RIJRIED V ul2 i hcon] at he; exact he
   have hXcop : ¬Coplanar X := fun hc => hnullX (pa18_coplanar_measure_null hc subset_rfl)
   simp only [ccA0, List.getElem!_cons_zero, List.getElem!_cons_succ] at hA
-  obtain ⟨p, hpX, hpA⟩ := Set.nonempty_iff_ne_empty.mpr hA
+  obtain ⟨p, hpX, hpA⟩ := Set.ne_empty_iff_nonempty.mp hA
   have hdim2 : affDim ({u0, u1, u2} : Set V3) = 2 :=
     pa18_set3 u0 u1 u2 ▸ MHFTTZN1 V [u0, u1, u2] 2 hp hl'.1
   obtain ⟨q, hqX, hqspan⟩ :
@@ -956,7 +956,7 @@ theorem CC_CELL_INDEPENDENT {V : Set V3} {ul : List V3} {pp : V3}
       (ccUh V ul).getD 2 0, pp} : Set V3) => (x : V3)) := by
   set S : Set V3 := {(ccUh V ul).getD 0 0, (ccUh V ul).getD 1 0, (ccUh V ul).getD 2 0, pp}
   have hcard := CC_CELL_EXTREME_CARD hp hs hl' hpp
-  have hne : S ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨(ccUh V ul).getD 0 0, by simp [S]⟩
+  have hne : S ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨(ccUh V ul).getD 0 0, by simp [S]⟩
   have hfin : S.Finite := ((Set.finite_singleton pp).insert _).insert _ |>.insert _
   let : Fintype ↥S := hfin.fintype
   have hcardfi : Fintype.card ↥S = 4 := by rwa [Nat.card_eq_fintype_card] at hcard
@@ -1313,7 +1313,7 @@ private theorem pa18w3_affsign_mem_affSpan {s t : Set V3} {sgn : ℝ → Prop} {
   by_cases hF : hfin.toFinset = ∅
   · rw [hF, Finset.sum_empty] at hone
     norm_num at hone
-  · obtain ⟨w₀, hw₀F⟩ := Finset.nonempty_iff_ne_empty.mpr hF
+  · obtain ⟨w₀, hw₀F⟩ := Finset.ne_empty_iff_nonempty.mp hF
     have hw₀S : w₀ ∈ (s ∪ t : Set V3) := (Set.Finite.mem_toFinset hfin).1 hw₀F
     have key : v - w₀ = ∑ w ∈ hfin.toFinset, f w • (w - w₀) := by
       have h1 : (∑ w ∈ hfin.toFinset, f w • (w - w₀) : V3)
@@ -1407,8 +1407,8 @@ theorem BDXKHTW_PREP_LEMMA {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
   refine ⟨hconv, h01, hn1, hn2, ?_⟩
   by_contra hcon
   exact hncX'' (COPLANAR_UNION
-    (Set.nonempty_iff_ne_empty.mp ⟨_, hyX'⟩)
-    (Set.nonempty_iff_ne_empty.mp ⟨_, hxX'⟩)
+    (Set.ne_empty_iff_nonempty.mpr ⟨_, hyX'⟩)
+    (Set.ne_empty_iff_nonempty.mpr ⟨_, hxX'⟩)
     (fun p hp hcol => hp.1.2 (hkey p hp.1.1 hcol))
     (fun q hq hcol => hq.1.2 (hkey q hq.1.1 hcol))
     fun p hp q hq => by
@@ -1424,7 +1424,7 @@ theorem WEDGE_SUBSET_WEDGE_GE (u0 u1 u2 u3 : V3) :
 theorem AFF_INTER_IMP_COPLANAR (a b c d : V3)
     (h : (affineSpan ℝ {a, b} : Set V3) ∩ (affineSpan ℝ {c, d} : Set V3) ≠ ∅) :
     Coplanar ({a, b, c, d} : Set V3) := by
-  obtain ⟨x, hx1, hx2⟩ := Set.nonempty_iff_ne_empty.mpr h
+  obtain ⟨x, hx1, hx2⟩ := Set.ne_empty_iff_nonempty.mp h
   refine AFF_DIM_LE_2_IMP_COPLANAR _ ?_
   have hne : ({a, b, c, d} : Set V3).Nonempty := ⟨a, by simp⟩
   rw [affDim_of_nonempty hne]

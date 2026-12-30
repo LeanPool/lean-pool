@@ -32,11 +32,11 @@ lemma TuningData.continuous_comp (T : TuningData) (w : List T.P) : Continuous (T
 lemma TuningData.isCompact_copy (T : TuningData) (w : List T.P) :
     IsCompact (Subtype.val '' T.copy w : Set ℂ) := by
   have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
-  exact (isCompact_range (T.continuous_comp w)).image continuous_subtype_val
+  exact (isCompact_range (T.continuous_comp w)).image continuous_subtypeVal
 
 lemma TuningData.isPreconnected_copy (T : TuningData) (hM : IsPreconnected M) (w : List T.P) :
     IsPreconnected (Subtype.val '' T.copy w : Set ℂ) := by
   have : PreconnectedSpace M := Subtype.preconnectedSpace hM
-  exact (isPreconnected_range (T.continuous_comp w)).image _ continuous_subtype_val.continuousOn
+  exact (isPreconnected_range (T.continuous_comp w)).image _ continuous_subtypeVal.continuousOn
 
 end MLC

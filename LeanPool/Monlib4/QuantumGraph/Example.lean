@@ -169,9 +169,8 @@ theorem Qam.trivialGraph_eq [hA2 : QuantumSetDeltaForm A] :
 theorem Qam.Nontracial.TrivialGraph.qam [hA2 : QuantumSetDeltaForm A] :
     (Qam.trivialGraph A) •ₛ (Qam.trivialGraph A) = Qam.trivialGraph A := by
   rw [Qam.trivialGraph_eq]
-  simp_rw [_root_.map_smul, LinearMap.smul_apply, smul_smul, schurMul]
-  simp only [LinearMap.coe_mk, AddHom.coe_mk]
-  simp_rw [TensorProduct.map_one, Module.End.one_eq_id, LinearMap.id_comp,
+  simp_rw [_root_.map_smul, LinearMap.smul_apply, smul_smul, schurMul_apply_apply,
+    TensorProduct.map_one, Module.End.one_eq_id, LinearMap.id_comp,
     hA2.mul_comp_comul_eq, smul_smul, mul_assoc]
   rw [inv_mul_cancel₀ _, mul_one, Module.End.one_eq_id]
   · exact ne_of_gt hA2.delta_pos
@@ -186,7 +185,7 @@ theorem Qam.Nontracial.TrivialGraph.qam.is_self_adjoint [hA2 : QuantumSetDeltaFo
 theorem Qam.Nontracial.trivialGraph [hA2 : QuantumSetDeltaForm A] :
     (Qam.trivialGraph A) •ₛ 1 = 1 := by
   rw [Qam.trivialGraph_eq, _root_.map_smul, LinearMap.smul_apply]
-  simp only [schurMul, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [schurMul_apply_apply]
   simp_rw [TensorProduct.map_one, Module.End.one_eq_id,
     LinearMap.id_comp, hA2.mul_comp_comul_eq, smul_smul,
     inv_mul_cancel₀ (ne_of_gt hA2.delta_pos), one_smul, Module.End.one_eq_id]

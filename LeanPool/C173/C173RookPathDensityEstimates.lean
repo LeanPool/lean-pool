@@ -59,7 +59,9 @@ private theorem harmonic_path_rn_near_one (G : SimpleGraph Site) [DecidableRel G
   have hu₁ : u ≤ 1 := hU.trans (min_le_left _ _)
   have he : eLpNorm (f-1) p Q ≤ ENNReal.ofReal u * A := hE u hu.le hu₁
   have hfin : ENNReal.ofReal u * A < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hA
-  have heM : MemLp (f-1) p Q := memLp_iff.2 (he.trans_lt hfin)
+  have heM : MemLp (f-1) p Q := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast hp)]
+    exact he.trans_lt hfin
   have hOne : MemLp (1 : Call34.BrightPath H → ℝ) p Q := memLp_const 1
   have hf : MemLp f p Q := by simpa only [sub_add_cancel] using heM.add hOne
   have heN : lpNorm (f-1) p Q ≤ a * u := by

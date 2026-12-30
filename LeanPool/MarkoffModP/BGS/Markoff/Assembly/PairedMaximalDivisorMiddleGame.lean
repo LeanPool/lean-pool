@@ -33,22 +33,22 @@ theorem
     (hpTwo : p ≠ 2)
     {delta : ℝ} (hdelta : delta ≤ (1 : ℝ) / 2)
     (x : NormalizedMarkoffSurface (ZMod p))
-    (hbelow : (maximalCoordinateRotationOrder x.1 : ℝ) <
+    (hbelow : (maximalCoordinateRotationOrder x.val : ℝ) <
       (p : ℝ) ^ ((1 : ℝ) / 2 + delta))
     (hcube :
       (6 *
         (middleGameMaximalOrders p
-          (maximalCoordinateRotationOrder x.1)).card) ^ 3 <
-        maximalCoordinateRotationOrder x.1)
+          (maximalCoordinateRotationOrder x.val)).card) ^ 3 <
+        maximalCoordinateRotationOrder x.val)
     (hlinear :
       24 *
         (middleGameMaximalOrders p
-          (maximalCoordinateRotationOrder x.1)).card *
-        maximalCoordinateRotationOrder x.1 < p) :
+          (maximalCoordinateRotationOrder x.val)).card *
+        maximalCoordinateRotationOrder x.val < p) :
     ∃ y : NormalizedMarkoffSurface (ZMod p),
       SameNormalizedComponent x y ∧
-        maximalCoordinateRotationOrder x.1 <
-          maximalCoordinateRotationOrder y.1 := by
+        maximalCoordinateRotationOrder x.val <
+          maximalCoordinateRotationOrder y.val := by
   apply exists_sameNormalizedComponent_maximalOrder_increase_of_eulerSevenPairedMaximalDivisorBounds
     p hpTwo hdelta x hbelow _ hlinear
   exact lt_of_le_of_lt (eulerSeven_bound_le_six_cube _) hcube

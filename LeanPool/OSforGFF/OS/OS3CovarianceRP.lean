@@ -427,9 +427,7 @@ lemma star_toComplex_eq_compTimeReflection (f : OSforGFF.TestFunction) :
   ext x
   -- star f is defined as starTestFunction f
   -- starTestFunction f x = starRingEnd ℂ ((compTimeReflection f) x)
-  simp only [star, starTestFunction]
-  -- Now goal: starRingEnd ℂ ((compTimeReflection (toComplex f)) x) = (compTimeReflection (toComplex
-  -- f)) x
+  change starRingEnd ℂ ((compTimeReflection (toComplex f)) x) = compTimeReflection (toComplex f) x
   exact compTimeReflection_toComplex_star_eq f x
 
 /-- The rpInnerProduct of a real test function equals the complex bilinear form

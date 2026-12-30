@@ -202,7 +202,7 @@ theorem finite_and_finrank_le :
   let b := Module.Free.chooseBasis (K₀ t) (E₀ F₀ t ht)
   let y : Module.Free.ChooseBasisIndex (K₀ t) (E₀ F₀ t ht) → E L F₀ t ht := fun i => ψ L ht (b i)
   have htop : ∀ x : E L F₀ t ht, x ∈ Submodule.span (K L t) (Set.range y) := fun x => by
-    have hx := mem_span_range L ht b (x : LaurentSeries L) ((mem_extendScalars _).mp x.2)
+    have hx := mem_span_range L ht b (x : LaurentSeries L) ((mem_extendScalars _).mp x.property)
     have hr : (Set.range fun i => ((ψ L ht (b i) : E L F₀ t ht) : LaurentSeries L))
         = (E L F₀ t ht).val.toLinearMap '' (Set.range y) := by
       rw [← Set.range_comp]; rfl
@@ -283,7 +283,7 @@ theorem exists_common_denom {ι : Type*} (s : Finset ι) (g : ι → K L t) :
   | empty => exact ⟨1, by simp, by simp⟩
   | insert a s has ih =>
     obtain ⟨d, hd, hs⟩ := ih
-    obtain ⟨r, q, hrq⟩ := (mem_adjoin_simple_iff L _).mp (g a).2
+    obtain ⟨r, q, hrq⟩ := (mem_adjoin_simple_iff L _).mp (g a).property
     by_cases hq : aeval (coeffEmb L t) q = 0
     · refine ⟨d, hd, ?_⟩
       intro i hi

@@ -41,8 +41,8 @@ structure IsParam (L : Set T) (u v : T) (p : ℝ → T) : Prop where
 omit [T2Space T] in
 theorem exists_isParam {L : Set T} {u v : T} (h : IsLineWithEnds L u v) : ∃ p, IsParam L u v p := by
   obtain ⟨f, h0, h1⟩ := h
-  let p : ℝ → T := fun s => (f (projIcc 0 1 zero_le_one s)).1
-  have hc : Continuous p := continuous_subtype_val.comp (f.continuous.comp continuous_projIcc)
+  let p : ℝ → T := fun s => (f (projIcc 0 1 zero_le_one s)).val
+  have hc : Continuous p := continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc)
   refine ⟨p, hc.continuousOn, fun a ha b hb he => ?_, ?_, ?_, ?_⟩
   · have h2 := f.injective (Subtype.ext he)
     have h3 := congrArg Subtype.val h2
@@ -50,14 +50,14 @@ theorem exists_isParam {L : Set T} {u v : T} (h : IsLineWithEnds L u v) : ∃ p,
   · ext y
     constructor
     · rintro ⟨s, -, rfl⟩
-      exact (f _).2
+      exact (f _).property
     · intro hy
-      refine ⟨(f.symm ⟨y, hy⟩).1, (f.symm ⟨y, hy⟩).2, ?_⟩
+      refine ⟨(f.symm ⟨y, hy⟩).val, (f.symm ⟨y, hy⟩).property, ?_⟩
       simp [p, projIcc_val]
-  · change (f (projIcc 0 1 zero_le_one 0)).1 = u
+  · change (f (projIcc 0 1 zero_le_one 0)).val = u
     rw [projIcc_left]
     exact h0
-  · change (f (projIcc 0 1 zero_le_one 1)).1 = v
+  · change (f (projIcc 0 1 zero_le_one 1)).val = v
     rw [projIcc_right]
     exact h1
 
@@ -291,20 +291,20 @@ theorem exists_cell_chart : ∃ ξ : ℂ → T, ContinuousOn ξ unitSq ∧ InjOn
   obtain ⟨e⟩ := hU.isOArc_discBd
   obtain ⟨h₀, g₀, c₀, hg₀⟩ := exists_chart_extending hU e
   obtain ⟨hR, gR, cR⟩ := h.disc.exists_isChart
-  have hfr : ∀ w : Circle, (e w).1 ∈ frontier unitSq := fun w => hUb ▸ (e w).2
+  have hfr : ∀ w : Circle, (e w).val ∈ frontier unitSq := fun w => hUb ▸ (e w).property
   have hβR : ∀ z ∈ frontier unitSq, cellBd pl pr pb pt z ∈ discBd R := fun z hz
     => cellBd_image h hl hr hb ht ▸ mem_image_of_mem _ hz
   have hsubR := Surface.discBd_subset R
-  let ψ : Circle → ℂ := fun w => hR (cellBd pl pr pb pt (e w).1)
+  let ψ : Circle → ℂ := fun w => hR (cellBd pl pr pb pt (e w).val)
   have hψc : Continuous ψ := by
-    have h1 : Continuous fun w : Circle => cellBd pl pr pb pt (e w).1 :=
-      (continuousOn_cellBd hl hr hb ht).comp_continuous (continuous_subtype_val.comp e.continuous)
+    have h1 : Continuous fun w : Circle => cellBd pl pr pb pt (e w).val :=
+      (continuousOn_cellBd hl hr hb ht).comp_continuous (continuous_subtypeVal.comp e.continuous)
         hfr
     exact cR.hc.comp_continuous h1 fun w => hsubR (hβR _ (hfr w))
   have hψi : Injective ψ := fun w w' he => by
     have h1 := cR.gh (hsubR (hβR _ (hfr w)))
     have h2 := cR.gh (hsubR (hβR _ (hfr w')))
-    have h3 : cellBd pl pr pb pt (e w).1 = cellBd pl pr pb pt (e w').1 := by
+    have h3 : cellBd pl pr pb pt (e w).val = cellBd pl pr pb pt (e w').val := by
       rw [← h1, ← h2]
       exact congrArg gR he
     exact e.injective (Subtype.ext (cellBd_sides h hl hr hb ht (hfr w) (hfr w') h3))
@@ -322,7 +322,7 @@ theorem exists_cell_chart : ∃ ξ : ℂ → T, ContinuousOn ξ unitSq ∧ InjOn
       simp [ψ]
   let φ : Circle ≃ₜ discBd (closedBall (0 : ℂ) 1) := ((hψc.isClosedEmbedding
     hψi).isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hψr)
-  have hφ : ∀ w, (φ w).1 = ψ w := fun w => rfl
+  have hφ : ∀ w, (φ w).val = ψ w := fun w => rfl
   obtain ⟨h₁, g₁, c₁, hg₁⟩ := exists_chart_extending hB φ
   refine ⟨fun z => gR (g₁ (h₀ z)), ?_, ?_, ?_, ?_⟩
   · exact cR.gc.comp (c₁.gc.comp c₀.hc c₀.hm) fun z hz => c₁.gm (c₀.hm hz)
@@ -350,7 +350,7 @@ theorem exists_cell_chart : ∃ ξ : ℂ → T, ContinuousOn ξ unitSq ∧ InjOn
       rw [c₀.hg h2, c₁.gh h1, cR.gh hy]
   · intro z hz
     obtain ⟨θ, hθ⟩ : ∃ θ : ℝ, Circle.exp θ = e.symm ⟨z, hUb ▸ hz⟩ := Circle.exp_surjective _
-    have hzw : z = (e (Circle.exp θ)).1 := by
+    have hzw : z = (e (Circle.exp θ)).val := by
       rw [hθ]
       simp
     have hmem : eC θ ∈ closedBall (0 : ℂ) 1 := by
@@ -360,7 +360,7 @@ theorem exists_cell_chart : ∃ ξ : ℂ → T, ContinuousOn ξ unitSq ∧ InjOn
       rw [hzw, ← hg₀ θ, c₀.hg hmem]
     simp only
     rw [h1, hg₁ θ, hφ]
-    change gR (hR (cellBd pl pr pb pt (e (Circle.exp θ)).1)) = _
+    change gR (hR (cellBd pl pr pb pt (e (Circle.exp θ)).val)) = _
     rw [cR.gh (hsubR (hβR _ (hfr _))), ← hzw]
 
 end Bd

@@ -136,7 +136,7 @@ theorem dc_smulFun_unitForm (f : M → ℝ) (hf : ChartSmooth (n := n) f) :
   simp only [dc, coeff_smul, complexTwist_coeff,
     SmoothRealForm.exteriorDerivative_coeff, hcoeff, extDeriv_constOfIsEmpty,
     ContinuousAlternatingMap.compContinuousLinearMap_apply,
-    ContinuousAlternatingMap.smul_apply, SmoothDDCForm.dcForm_coeff]
+    smul_apply, SmoothDDCForm.dcForm_coeff]
   simp [modelComplexStructure_apply]
 
 /-- The higher-degree construction extends the existing actual scalar `ddᶜ`. -/

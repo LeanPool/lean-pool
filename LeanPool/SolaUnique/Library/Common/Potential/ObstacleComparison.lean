@@ -69,7 +69,7 @@ theorem obstacleVI_of_sol {n : ℕ} {Q B : TopologicalSpace.Opens (Fin n → ℝ
     hF0.add (PLaplace.memLp_gradField _)
   have hwg : HasWeakGradient B h H := by
     have h0 : HasWeakGradient B (⇑(w : SobolevSpace B p).value)
-        (fun y i => (w : SobolevSpace B p).grad y i) := (w : SobolevSpace B p).2
+        (fun y i => (w : SobolevSpace B p).grad y i) := (w : SobolevSpace B p).property
     have h1 := PLaplace.hasWeakGradient_add (PLaplace.hasWeakGradient_of_lipschitz (Ω := B) hK) h0
     exact PLaplace.hasWeakGradient_congr_ae_coord h1 hh.symm (ae_of_all _ fun y i => rfl)
   refine ⟨H, ⟨fun V _ hVB => hhm.mono_measure (Measure.restrict_mono
@@ -209,7 +209,7 @@ theorem obstacle_isSupersolution {n : ℕ} {B : TopologicalSpace.Opens (Fin n �
       (fun y => (fun i => lineDeriv ℝ ψ y (Pi.single i 1)) +
         (EuclideanSpace.equiv (Fin n) ℝ) ((w : SobolevSpace B p).grad y)) := by
     have h0 : HasWeakGradient B (⇑(w : SobolevSpace B p).value)
-        (fun y i => (w : SobolevSpace B p).grad y i) := (w : SobolevSpace B p).2
+        (fun y i => (w : SobolevSpace B p).grad y i) := (w : SobolevSpace B p).property
     exact PLaplace.hasWeakGradient_congr_ae_coord
       (PLaplace.hasWeakGradient_add (PLaplace.hasWeakGradient_of_lipschitz (Ω := B) hψ) h0)
       (ae_of_all _ fun _ => rfl) (ae_of_all _ fun y i => rfl)

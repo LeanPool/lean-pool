@@ -852,7 +852,7 @@ theorem substitute_modes (skew : ∀ x y, k y x = -k x y) (diag : ∀ x, k x x =
     choose v hv he using fun i => ih (p ++ [g i])
     refine ⟨∑ i ∈ s, q i • v i, ?_, ?_⟩
     · intro y hy
-      rw [Finsupp.mem_support_iff, Finsupp.finsetSum_apply] at hy
+      rw [Finsupp.mem_support_iff, sum_apply] at hy
       obtain ⟨i, hi, hy⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
       have hiy : y ∈ (v i).support := by
         rw [Finsupp.mem_support_iff]

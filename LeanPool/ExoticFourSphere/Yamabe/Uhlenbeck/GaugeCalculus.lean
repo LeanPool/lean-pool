@@ -281,8 +281,9 @@ theorem SmoothSection.const_smul (hv : SmoothSection P ρ v s) (r : ℝ) :
 theorem covariantDeriv_const_smul (hn : RegularConnection P A s) (hv : SmoothSection P ρ v s)
     (r : ℝ) (hx : x ∈ s) (a : E4) :
     covariantDeriv P A ρ a (fun x => r • v x) x = r • covariantDeriv P A ρ a v x := by
-  rw [covariantDeriv_smul hn contDiffOn_const hv hx, fderiv_fun_const,
-    Pi.zero_apply, zero_apply, zero_smul, zero_add]
+  rw [covariantDeriv_smul hn contDiffOn_const hv hx, fderiv_fun_const]
+  change (0 : ℝ) • v x + r • covariantDeriv P A ρ a v x = _
+  rw [zero_smul, zero_add]
 
 /-! ### Metric gauge representations -/
 

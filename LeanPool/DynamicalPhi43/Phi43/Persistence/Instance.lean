@@ -73,7 +73,7 @@ theorem enlargedRestartModel_growth_kappa :
     ∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p' q' : ℝ),
       (enlargedRestartModel N κ noise Cg q hg C s).GrowthModel
         (gamma κ + phi43Alpha κ + phi43Alpha κ) C' C'' ρP ρG p' q' := by
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   refine enlargedRestartModel_growth N κ noise Cg q hg C s ?_ ?_ <;>
     simp only [gamma, phi43Alpha] <;> linarith
 

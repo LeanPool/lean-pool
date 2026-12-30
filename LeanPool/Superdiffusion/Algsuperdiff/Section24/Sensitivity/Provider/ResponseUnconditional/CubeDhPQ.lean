@@ -63,7 +63,7 @@ variable {d : ℕ}
 /-- The `D_h` quadratic form at the general loading `P = (p, -q)`. -/
 def dhLoadForm (U : Domain d) (a : CoeffOn U) (h : LInfSkewMatrixFieldOn U)
     (p q : Vec d) : ℝ :=
-  blockVecDot (p, -q) (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q))
+  blockVecDot (p, -q) (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q))
 
 /-! ## The explicit constants -/
 
@@ -182,12 +182,12 @@ theorem abs_dhLoadForm_cube_le [NeZero d]
     p q vAdj v hvAdj hv u hu
   -- Term A as a cube-average pairing against the gradient
   have hTA : vecDot p (Book.Ch02.averageVec (cubeDomain R)
-        (fun x => matVecMul (g.1.1 x) (v.toH1.grad x))) =
+        (fun x => matVecMul (g.val.val x) (v.toH1.grad x))) =
       cubeAverage R (fun x => vecDot (v.toH1.grad x)
-        (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p)) := by
+        (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p)) := by
     rw [← average_vecDot_const_eq_vecDot_averageVec
       (U := cubeDomain R)
-      (G := fun x => matVecMul (g.1.1 x) (v.toH1.grad x))
+      (G := fun x => matVecMul (g.val.val x) (v.toH1.grad x))
       (fun i => (memScalarL2_matVecMul_grad g v.toH1 i).integrable one_le_two) p]
     rw [← average_cubeDomain_eq_cubeAverage]
     exact average_congr_funext (U := cubeDomain R) fun x =>
@@ -211,7 +211,7 @@ theorem abs_dhLoadForm_cube_le [NeZero d]
   set K : ℝ := fluxPairingConst d with hK
   have hKnn : 0 ≤ K := fluxPairingConst_nonneg d
   set SA : ℝ := cubeAverage R (fun x => vecDot (v.toH1.grad x)
-    (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.1.1 x)) p)) with hSA
+    (matVecMul (matTranspose (h.toLInfSkewMatrixFieldOn.val.val x)) p)) with hSA
   set SBC : ℝ := cubeAverage R (fun x => vecDot (v.toH1.grad x)
     (fluxTermBCField h u x)) with hSBC
   have hA : |SA| ≤ K * (termARefinedConst d * vecNorm p *

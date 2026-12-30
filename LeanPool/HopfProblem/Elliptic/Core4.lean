@@ -44,7 +44,7 @@ local infixr:80 " ≫ₚ " => Path.trans
 local notation:100 f " ∣[" k "] " a:100 => SlashAction.map k a f
 
 private def Elliptic.LogGauge.baseOpen : TopologicalSpace.Opens SpecialPeriods.Disc :=
-  ⟨{z | (z : ℂ) ≠ 0}, isOpen_ne_fun continuous_subtype_val continuous_const⟩
+  ⟨{z | (z : ℂ) ≠ 0}, isOpen_ne_fun continuous_subtypeVal continuous_const⟩
 
 private abbrev Elliptic.LogGauge.BaseStar :=
   baseOpen
@@ -52,7 +52,7 @@ private abbrev Elliptic.LogGauge.BaseStar :=
 private def
     Elliptic.LogGauge.familyOpen : TopologicalSpace.Opens (SpecialPeriods.Disc × RealTorus₄) :=
   ⟨{x | (x.1 : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp continuous_fst) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp continuous_fst) continuous_const⟩
 
 private abbrev Elliptic.LogGauge.FamilyStar (_P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) :=
   familyOpen
@@ -60,7 +60,7 @@ private abbrev Elliptic.LogGauge.FamilyStar (_P : HolomorphicPeriodMap ℂ Speci
 private def
     Elliptic.LogGauge.coverOpen : TopologicalSpace.Opens (SpecialPeriods.Disc × ComplexPlane₂) :=
   ⟨{x | (x.1 : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp continuous_fst) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp continuous_fst) continuous_const⟩
 
 private abbrev Elliptic.LogGauge.CoverStar :=
   coverOpen
@@ -68,17 +68,17 @@ private abbrev Elliptic.LogGauge.CoverStar :=
 private def
     Elliptic.LogGauge.project (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (x : CoverStar) :
     FamilyStar P :=
-  ⟨P.quotientMap x, x.2⟩
+  ⟨P.quotientMap x, x.property⟩
 
 private theorem
     Elliptic.LogGauge.project_surjective (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) :
     Function.Surjective (project P) := by
   intro x
-  obtain ⟨y, hy⟩ := P.quotientMap_surjective x.1
+  obtain ⟨y, hy⟩ := P.quotientMap_surjective x.val
   have hy0 : (y.1 : ℂ) ≠ 0 := by
-    have hb : y.1 = x.1.1 := congrArg Prod.fst hy
+    have hb : y.1 = x.val.1 := congrArg Prod.fst hy
     rw [hb]
-    exact x.2
+    exact x.property
   exact ⟨⟨y, hy0⟩, Subtype.ext hy⟩
 
 private def
@@ -143,7 +143,7 @@ private theorem
 private def
     Elliptic.LogGauge.gaugeMap (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (v : Lattice)
     (x : FamilyStar P) : FamilyStar P :=
-  ⟨(x.1.1, x.1.2 + sectionCoordinate P v x.1.1), x.2⟩
+  ⟨(x.val.1, x.val.2 + sectionCoordinate P v x.val.1), x.property⟩
 
 @[simp]
 private theorem
@@ -152,7 +152,7 @@ private theorem
   apply Subtype.ext
   apply Prod.ext
   · rfl
-  · change (x.1.2 + sectionCoordinate P v x.1.1) + sectionCoordinate P (-v) x.1.1 = x.1.2
+  · change (x.val.2 + sectionCoordinate P v x.val.1) + sectionCoordinate P (-v) x.val.1 = x.val.2
     rw [sectionCoordinate_neg, add_neg_cancel_right]
 
 private def
@@ -166,7 +166,7 @@ private def
 private def
     Elliptic.LogGauge.gaugeLift (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (v : Lattice)
     (a : ℂ → ℂ) (x : CoverStar) : CoverStar :=
-  ⟨(x.1.1, x.1.2 + a x.1.1 • periodVector P v x.1.1), x.2⟩
+  ⟨(x.val.1, x.val.2 + a x.val.1 • periodVector P v x.val.1), x.property⟩
 
 @[simp]
 private theorem Elliptic.LogGauge.gaugeMap_project (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc)
@@ -176,13 +176,13 @@ private theorem Elliptic.LogGauge.gaugeMap_project (P : HolomorphicPeriodMap ℂ
   apply Prod.ext
   · rfl
   change
-    standardLattice.mkQ ((P.periodEquiv x.1.1).symm x.1.2) +
+    standardLattice.mkQ ((P.periodEquiv x.val.1).symm x.val.2) +
         standardLattice.mkQ
-          ((P.periodEquiv x.1.1).symm
-            (CuspUniformization.logarithm x.1.1 • periodVector P v x.1.1)) =
+          ((P.periodEquiv x.val.1).symm
+            (CuspUniformization.logarithm x.val.1 • periodVector P v x.val.1)) =
       standardLattice.mkQ
-        ((P.periodEquiv x.1.1).symm
-          (x.1.2 + CuspUniformization.logarithm x.1.1 • periodVector P v x.1.1))
+        ((P.periodEquiv x.val.1).symm
+          (x.val.2 + CuspUniformization.logarithm x.val.1 • periodVector P v x.val.1))
   rw [map_add, map_add]
 
 private theorem Elliptic.LogGauge.gaugeMap_project_localLog
@@ -192,12 +192,12 @@ private theorem Elliptic.LogGauge.gaugeMap_project_localLog
   rw [gaugeMap_project]
   apply Subtype.ext
   exact
-    quotientMap_eq_of_scalar_int P v x.1.1 x.1.2
-      (CuspUniformization.logarithm_eq_localLog_add_int hz₀ x.2)
+    quotientMap_eq_of_scalar_int P v x.val.1 x.val.2
+      (CuspUniformization.logarithm_eq_localLog_add_int hz₀ x.property)
 
 private def Elliptic.LogGauge.zeroSection (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc)
     (z : BaseStar) : FamilyStar P :=
-  ⟨(z.1, 0), z.2⟩
+  ⟨(z.val, 0), z.property⟩
 
 private def
     Elliptic.LogGauge.sectionMap (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (v : Lattice) :
@@ -208,7 +208,7 @@ private theorem
     Elliptic.LogGauge.sectionMap_formula (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc)
     (v : Lattice) (z : BaseStar) :
     (sectionMap P v z : P.TotalSpace) =
-      P.quotientMap (z.1, CuspUniformization.logarithm z.1 • periodVector P v z.1) := by
+      P.quotientMap (z.val, CuspUniformization.logarithm z.val • periodVector P v z.val) := by
   apply Prod.ext
   · rfl
   · exact zero_add _
@@ -230,7 +230,7 @@ private theorem Elliptic.LogGauge.starPermutation_coe {j : Elliptic.Kind}
 private def
     Elliptic.LogGauge.starLift {j : Elliptic.Kind} (D : Elliptic.Equivariant.Data j) (v : Lattice)
     (x : CoverStar) : CoverStar :=
-  ⟨D.complexLift v x, familyRotation_ne_zero j x.1.1 x.2⟩
+  ⟨D.complexLift v x, familyRotation_ne_zero j x.val.1 x.property⟩
 
 @[simp]
 private theorem Elliptic.LogGauge.starPermutation_project {j : Elliptic.Kind}
@@ -280,22 +280,23 @@ private theorem Elliptic.LogGauge.gaugeLift_starLift_project {j : Elliptic.Kind}
   apply Subtype.ext
   change
     D.periods.quotientMap
-        (Elliptic.familyRotation j x.1.1,
-          (D.complexLift v x.1).2 +
-            CuspUniformization.logarithm (Elliptic.familyRotation j x.1.1 : ℂ) •
-              periodVector D.periods v (Elliptic.familyRotation j x.1.1)) =
+        (Elliptic.familyRotation j x.val.1,
+          (D.complexLift v x.val).2 +
+            CuspUniformization.logarithm (Elliptic.familyRotation j x.val.1 : ℂ) •
+              periodVector D.periods v (Elliptic.familyRotation j x.val.1)) =
       D.periods.quotientMap
         (D.complexLift 0
-          (x.1.1,
-            x.1.2 + CuspUniformization.logarithm (x.1.1 : ℂ) • periodVector D.periods v x.1.1))
-  rw [show x.1 = (x.1.1, x.1.2) by rfl, complexLift_formula, complexLift_formula]
+          (x.val.1,
+            x.val.2 + CuspUniformization.logarithm (x.val.1 : ℂ) • periodVector D.periods v
+                x.val.1))
+  rw [show x.val = (x.val.1, x.val.2) by rfl, complexLift_formula, complexLift_formula]
   simp only [periodVector_zero, smul_zero, add_zero, Matrix.mulVec_add, Matrix.mulVec_smul,
     periodVector_covariance D v hv]
   rw [add_assoc, ← add_smul]
   apply
-    quotientMap_eq_of_scalar_int D.periods v (Elliptic.familyRotation j x.1.1)
-      (Elliptic.linearMatrix j (D.periods.point x.1.1) *ᵥ x.1.2)
-  obtain ⟨n, hn⟩ := logarithm_familyRotation j x.1.1 x.2
+    quotientMap_eq_of_scalar_int D.periods v (Elliptic.familyRotation j x.val.1)
+      (Elliptic.linearMatrix j (D.periods.point x.val.1) *ᵥ x.val.2)
+  obtain ⟨n, hn⟩ := logarithm_familyRotation j x.val.1 x.property
   exact ⟨n, by rw [hn]; ring⟩
 
 private theorem Elliptic.LogGauge.gaugeMap_intertwines {j : Elliptic.Kind}
@@ -370,15 +371,15 @@ private theorem
   let := D.action v hv
   have hc : g • (x : D.TotalSpace) = (x : D.TotalSpace) :=
     (starAction_coe D v hv g x).symm.trans (congrArg Subtype.val hx)
-  have hb : (Elliptic.familyRotation j)^[g.toAdd.val] x.1.1 = x.1.1 := by
+  have hb : (Elliptic.familyRotation j)^[g.toAdd.val] x.val.1 = x.val.1 := by
     simpa only [D.action_apply v hv g] using congrArg Prod.fst hc
   have hg : g.toAdd.val = 0 := by
     by_contra hg
     have hz :=
       (Elliptic.familyRotation_iterate_fixed_iff j g.toAdd.val (Nat.pos_of_ne_zero hg)
-            (ZMod.val_lt _) x.1.1).mp
+            (ZMod.val_lt _) x.val.1).mp
         hb
-    exact x.2 (congrArg Subtype.val hz)
+    exact x.property (congrArg Subtype.val hz)
   apply Multiplicative.ext
   exact (ZMod.val_eq_zero _).mp hg
 
@@ -406,7 +407,7 @@ private theorem Elliptic.LogGauge.starAction_holomorphic {j : Elliptic.Kind}
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel)
       (modelWithCornersSelf ℂ Elliptic.FamilyModel) ω
       (fun y : FamilyStar D.periods => g • (y : D.TotalSpace)) :=
-    (D.action_holomorphic v hv g).comp contMDiff_subtype_val
+    (D.action_holomorphic v hv g).comp contMDiff_subtypeVal
   simpa only [starAction_coe] using h x
 
 private theorem Elliptic.LogGauge.starAction_continuous {j : Elliptic.Kind}
@@ -462,49 +463,49 @@ attribute [local instance] Elliptic.LogGauge.gaugeCoveringChartedSpace
     Elliptic.LogGauge.gaugeCoveringManifold in
 private theorem
     Elliptic.LogGauge.gaugeLift_holomorphicAt (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc)
-    (v : Lattice) {a : ℂ → ℂ} {x : CoverStar} (ha : ContDiffAt ℂ ω a (x.1.1 : ℂ)) :
+    (v : Lattice) {a : ℂ → ℂ} {x : CoverStar} (ha : ContDiffAt ℂ ω a (x.val.1 : ℂ)) :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel)
       (modelWithCornersSelf ℂ Elliptic.FamilyModel) ω (gaugeLift P v a) x := by
   have hb :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
-      (fun y : CoverStar => y.1.1) := by
+      (fun y : CoverStar => y.val.1) := by
     have hfst :
       ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
         (Prod.fst : SpecialPeriods.Disc × ComplexPlane₂ → SpecialPeriods.Disc) := by
       rw [modelWithCornersSelf_prod]
       exact contMDiff_fst
-    exact hfst.comp contMDiff_subtype_val
+    exact hfst.comp contMDiff_subtypeVal
   have hw :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ComplexPlane₂)
-      ω (fun y : CoverStar => y.1.2) := by
+      ω (fun y : CoverStar => y.val.2) := by
     have hsnd :
       ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel)
         (modelWithCornersSelf ℂ ComplexPlane₂) ω
         (Prod.snd : SpecialPeriods.Disc × ComplexPlane₂ → ComplexPlane₂) := by
       rw [modelWithCornersSelf_prod]
       exact contMDiff_snd
-    exact hsnd.comp contMDiff_subtype_val
+    exact hsnd.comp contMDiff_subtypeVal
   have hbc :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
-      (fun y : CoverStar => (y.1.1 : ℂ)) :=
-    contMDiff_subtype_val.comp hb
+      (fun y : CoverStar => (y.val.1 : ℂ)) :=
+    contMDiff_subtypeVal.comp hb
   have hscalar :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ℂ) ω
-      (fun y : CoverStar => a y.1.1) x :=
+      (fun y : CoverStar => a y.val.1) x :=
     ha.contMDiffAt.comp x hbc.contMDiffAt
   have hp :
     ContMDiff (modelWithCornersSelf ℂ Elliptic.FamilyModel) (modelWithCornersSelf ℂ ComplexPlane₂)
-      ω (fun y : CoverStar => periodVector P v y.1.1) :=
+      ω (fun y : CoverStar => periodVector P v y.val.1) :=
     (periodVector_holomorphic P v).comp hb
   have hsum :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel)
       (modelWithCornersSelf ℂ ComplexPlane₂) ω
-      (fun y : CoverStar => y.1.2 + a y.1.1 • periodVector P v y.1.1) x :=
+      (fun y : CoverStar => y.val.2 + a y.val.1 • periodVector P v y.val.1) x :=
     hw.contMDiffAt.add (hscalar.smul hp.contMDiffAt)
   have hpair :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel)
       (modelWithCornersSelf ℂ Elliptic.FamilyModel) ω
-      (fun y : CoverStar => (y.1.1, y.1.2 + a y.1.1 • periodVector P v y.1.1)) x := by
+      (fun y : CoverStar => (y.val.1, y.val.2 + a y.val.1 • periodVector P v y.val.1)) x := by
     simpa only [← modelWithCornersSelf_prod] using hb.contMDiffAt.prodMk hsum
   have he :
     ContMDiffAt (modelWithCornersSelf ℂ Elliptic.FamilyModel)
@@ -523,10 +524,11 @@ private theorem Elliptic.LogGauge.gaugeMap_comp_project_holomorphic
       (modelWithCornersSelf ℂ Elliptic.FamilyModel) ω (gaugeMap P v ∘ project P) := by
   let := P.totalChartedSpace
   intro x
-  have hl := gaugeLift_holomorphicAt P v (x := x) (CuspUniformization.localLog_contDiffAt x.2)
+  have hl := gaugeLift_holomorphicAt P v (x :=
+      x) (CuspUniformization.localLog_contDiffAt x.property)
   have h := (project_holomorphic P).contMDiffAt.comp x hl
   apply h.congr_of_eventuallyEq
-  exact Filter.Eventually.of_forall (gaugeMap_project_localLog P v x.2)
+  exact Filter.Eventually.of_forall (gaugeMap_project_localLog P v x.property)
 
 attribute [local instance] Elliptic.LogGauge.gaugeCoveringChartedSpace
     Elliptic.LogGauge.gaugeCoveringManifold in
@@ -565,7 +567,7 @@ private def
       (x : M) ∈
         Elliptic.FiniteQuotient.project G M ⁻¹' (V : Set (Elliptic.FiniteQuotient.Space G M))
     rw [hpre]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem Elliptic.LogGauge.restrictedProject_surjective (G : Type*) [Group G] {M : Type*}
     [TopologicalSpace M] [MulAction G M] (U : TopologicalSpace.Opens M)
@@ -575,12 +577,12 @@ private theorem Elliptic.LogGauge.restrictedProject_surjective (G : Type*) [Grou
         (U : Set M)) :
     Function.Surjective (restrictedProject G U V hpre) := by
   intro y
-  obtain ⟨x, hx⟩ := Elliptic.FiniteQuotient.project_surjective G M y.1
+  obtain ⟨x, hx⟩ := Elliptic.FiniteQuotient.project_surjective G M y.val
   have hxU : x ∈ (U : Set M) := by
     rw [← hpre]
     change Elliptic.FiniteQuotient.project G M x ∈ (V : Set (Elliptic.FiniteQuotient.Space G M))
     rw [hx]
-    exact y.2
+    exact y.property
   exact ⟨⟨x, hxU⟩, Subtype.ext hx⟩
 
 private def
@@ -661,7 +663,7 @@ private theorem Elliptic.LogGauge.subtypeAction_holomorphic (G : Type*) [Group G
     ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
   apply hi.mp
   simpa only [hcompat, Function.comp_def] using
-    ((hM g).comp contMDiff_subtype_val).contMDiffAt (x := x)
+    ((hM g).comp contMDiff_subtypeVal).contMDiffAt (x := x)
 
 public
 theorem
@@ -874,10 +876,10 @@ attribute [local instance] Elliptic.LogGauge.discLocallyCompact
 private def
     Elliptic.LogGauge.starUpstairsProjection {j : Elliptic.Kind} (D : Elliptic.Equivariant.Data j)
     (x : FamilyStar D.periods) : BaseStar :=
-  ⟨Elliptic.discPower j.order j.order_pos x.1.1,
+  ⟨Elliptic.discPower j.order j.order_pos x.val.1,
     by
-    change (x.1.1 : ℂ) ^ j.order ≠ 0
-    exact pow_ne_zero _ x.2⟩
+    change (x.val.1 : ℂ) ^ j.order ≠ 0
+    exact pow_ne_zero _ x.property⟩
 
 attribute [local instance] Elliptic.LogGauge.discLocallyCompact
     Elliptic.LogGauge.familyStarLocallyCompact in
@@ -909,7 +911,7 @@ attribute [local instance] Elliptic.LogGauge.discLocallyCompact
 private def Elliptic.LogGauge.fillingOpen {j : Elliptic.Kind} (D : Elliptic.Equivariant.Data j)
     (v : Lattice) (hv : Elliptic.AdmissibleTwist j v) : TopologicalSpace.Opens (D.Space v hv) :=
   ⟨{x | (D.projection v hv x : ℂ) ≠ 0},
-    isOpen_ne_fun (continuous_subtype_val.comp (D.projection_continuous v hv)) continuous_const⟩
+    isOpen_ne_fun (continuous_subtypeVal.comp (D.projection_continuous v hv)) continuous_const⟩
 
 attribute [local instance] Elliptic.LogGauge.discLocallyCompact
     Elliptic.LogGauge.familyStarLocallyCompact in
@@ -938,7 +940,7 @@ private def
   ⟨D.quotient v hv x, by
     change (D.projection v hv (D.quotient v hv x) : ℂ) ≠ 0
     rw [D.projection_quotient, Elliptic.discPower_coe]
-    exact pow_ne_zero _ x.2⟩
+    exact pow_ne_zero _ x.property⟩
 
 attribute [local instance] Elliptic.LogGauge.discLocallyCompact
     Elliptic.LogGauge.familyStarLocallyCompact in
@@ -955,7 +957,7 @@ attribute [local instance] Elliptic.LogGauge.discLocallyCompact
 private def
     Elliptic.LogGauge.fillingStarProjection {j : Elliptic.Kind} (D : Elliptic.Equivariant.Data j)
     (v : Lattice) (hv : Elliptic.AdmissibleTwist j v) (x : FillingStar D v hv) : BaseStar :=
-  ⟨D.projection v hv x, x.2⟩
+  ⟨D.projection v hv x, x.property⟩
 
 attribute [local instance] Elliptic.LogGauge.discLocallyCompact
     Elliptic.LogGauge.familyStarLocallyCompact in
@@ -1014,24 +1016,24 @@ private theorem Elliptic.LogGauge.fillingToTautologicalBiholomorph_base {j : Ell
 
 private theorem Elliptic.LogGauge.sectionMap_formula_of_exponential
     (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (v : Lattice) (z : BaseStar) (s : ℂ)
-    (hs : CuspUniformization.exponential s = (z.1 : ℂ)) :
-    (sectionMap P v z : P.TotalSpace) = P.quotientMap (z.1, s • periodVector P v z.1) := by
+    (hs : CuspUniformization.exponential s = (z.val : ℂ)) :
+    (sectionMap P v z : P.TotalSpace) = P.quotientMap (z.val, s • periodVector P v z.val) := by
   rw [sectionMap_formula]
-  have hlogs : ∃ n : ℤ, CuspUniformization.logarithm (z.1 : ℂ) = s + n :=
+  have hlogs : ∃ n : ℤ, CuspUniformization.logarithm (z.val : ℂ) = s + n :=
     (CuspUniformization.exponential_eq_iff _ _).mp
-      ((CuspUniformization.exponential_logarithm z.2).trans hs.symm)
-  simpa only [zero_add] using quotientMap_eq_of_scalar_int P v z.1 0 hlogs
+      ((CuspUniformization.exponential_logarithm z.property).trans hs.symm)
+  simpa only [zero_add] using quotientMap_eq_of_scalar_int P v z.val 0 hlogs
 
 private theorem Elliptic.LogGauge.gaugeMap_project_of_exponential
     (P : HolomorphicPeriodMap ℂ SpecialPeriods.Disc) (v : Lattice) (x : CoverStar) (s : ℂ)
-    (hs : CuspUniformization.exponential s = (x.1.1 : ℂ)) :
+    (hs : CuspUniformization.exponential s = (x.val.1 : ℂ)) :
     (gaugeMap P v (project P x) : P.TotalSpace) =
-      P.quotientMap (x.1.1, x.1.2 + s • periodVector P v x.1.1) := by
+      P.quotientMap (x.val.1, x.val.2 + s • periodVector P v x.val.1) := by
   rw [gaugeMap_project]
   exact
-    quotientMap_eq_of_scalar_int P v x.1.1 x.1.2
+    quotientMap_eq_of_scalar_int P v x.val.1 x.val.2
       ((CuspUniformization.exponential_eq_iff _ _).mp
-        ((CuspUniformization.exponential_logarithm x.2).trans hs.symm))
+        ((CuspUniformization.exponential_logarithm x.property).trans hs.symm))
 
 private def Elliptic.LogGauge.mainFillingToTautologicalBiholomorph {j : Elliptic.Kind}
     (D : Elliptic.Equivariant.Data j) :
@@ -1063,8 +1065,8 @@ private def
 
 private theorem Elliptic.discRadial_continuous :
     Continuous (fun p : unitInterval × SpecialPeriods.Disc => discRadial p.1 p.2) :=
-  ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp continuous_snd)).subtype_mk
+  ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+        (continuous_subtypeVal.comp continuous_snd)).subtype_mk
     _
 
 @[simp]
@@ -1181,7 +1183,7 @@ private theorem Elliptic.fillingRadial_fixed (j : Kind) (v : Lattice) (hv : Admi
 private def
     Elliptic.fillingCentralSubtypeInclusion (j : Kind) (v : Lattice) (hv : AdmissibleTwist j v) :
     ContinuousMap (fillingProjection j v hv ⁻¹' { discZero }) (Filling j v hv) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def Elliptic.fillingCentralRetraction (j : Kind) (v : Lattice) (hv : AdmissibleTwist j v) :
     ContinuousMap (Filling j v hv) (fillingProjection j v hv ⁻¹' { discZero }) :=

@@ -70,7 +70,7 @@ theorem PredictableElementary.isStronglyPredictable_provider
   -- Each left-measurable cell is predictable, and finite sums preserve measurability.
   apply Measurable.stronglyMeasurable
   change Measurable[ℱ.predictable] (fun z : ℝ≥0 × Ω =>
-    ∑ k, if (H.left k).1 < z.1 ∧ z.1 ≤ (H.right k).1 then H.coeff k z.2 else 0)
+    ∑ k, if (H.left k).val < z.1 ∧ z.1 ≤ (H.right k).val then H.coeff k z.2 else 0)
   exact Finset.measurable_sum _ fun k _ =>
     predictable_cell_measurable _ _ _ (H.measurable_coeff k)
 
@@ -84,13 +84,13 @@ theorem PredictableElementary.memLp_process_provider
   let μ := Measure.map Real.toNNReal
     (volume.restrict (Set.Icc (0 : ℝ) (T : ℝ)))
   change MemLp (fun z : ℝ≥0 × Ω => ∑ k,
-    if (H.left k).1 < z.1 ∧ z.1 ≤ (H.right k).1 then H.coeff k z.2 else 0)
+    if (H.left k).val < z.1 ∧ z.1 ≤ (H.right k).val then H.coeff k z.2 else 0)
     2 (μ.prod P)
   apply memLp_finsetSum
   intro k _
   have hc := (H.memLp_coeff k).comp_snd μ
   -- Restricting to a deterministic interval preserves L².
-  have hioc : MeasurableSet (Prod.fst ⁻¹' Ioc (H.left k).1 (H.right k).1 : Set (ℝ≥0 × Ω)) :=
+  have hioc : MeasurableSet (Prod.fst ⁻¹' Ioc (H.left k).val (H.right k).val : Set (ℝ≥0 × Ω)) :=
     measurableSet_Ioc.preimage measurable_fst
   convert hc.indicator hioc.nullMeasurableSet using 1
   ext z
@@ -104,7 +104,7 @@ specified filtration, as required in [BI-3.4a] and [BI-4.5]. -/
 theorem PredictableElementary.measurable_brownianSum_provider
     (H : PredictableElementary ℱ T P) (hB : IsBrownianVectorOn ℱ a T B P)
     (i : ι) (u : Set.Iic T) :
-    Measurable[ℱ u.1] (H.brownianSum B i u) := by
+    Measurable[ℱ u.val] (H.brownianSum B i u) := by
   classical
   -- Intervals starting after the endpoint have identically zero increments.
   apply Finset.measurable_sum
@@ -121,7 +121,7 @@ theorem PredictableElementary.measurable_brownianSum_provider
   · have hul : u ≤ H.left k := le_of_not_ge hku
     have hur : u ≤ H.right k := hul.trans (H.left_le_right k)
     simpa only [min_eq_right hul, min_eq_right hur, sub_self, mul_zero] using
-      (measurable_const : Measurable[ℱ u.1] (fun _ : Ω => (0 : ℝ)))
+      (measurable_const : Measurable[ℱ u.val] (fun _ : Ω => (0 : ℝ)))
 
 private theorem memLp_mul_of_indep {X Y : Ω → ℝ}
     (hX : MemLp X 2 P) (hY : MemLp Y 2 P) (hXY : IndepFun X Y P) :
@@ -136,7 +136,7 @@ private theorem memLp_mul_of_indep {X Y : Ω → ℝ}
 theorem memLp_weighted_increment
     (hB : IsBrownianVectorOn ℱ a T B P)
     (s t : Set.Iic T) (hst : s ≤ t) (i : ι)
-    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.1] ξ) (hξ : MemLp ξ 2 P) :
+    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.val] ξ) (hξ : MemLp ξ 2 P) :
     MemLp (fun ω => ξ ω * (B t ω i - B s ω i)) 2 P := by
   -- Gaussian increments have second moments, independently of the left coefficient.
   have hi : IndepFun ξ (fun ω => B t ω - B s ω) P :=
@@ -145,7 +145,7 @@ theorem memLp_weighted_increment
   have hi' := hi.comp measurable_id (EuclideanSpace.proj i).measurable
   have hv := (hB.hasLaw_sub s t hst).memLp
     (IsGaussian.memLp_two_id (μ := multivariateGaussian 0
-      (((t.1 : ℝ) - (s.1 : ℝ)) • a)))
+      (((t.val : ℝ) - (s.val : ℝ)) • a)))
   have hc := (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' hv
   exact memLp_mul_of_indep hξ hc hi'
 
@@ -174,7 +174,7 @@ theorem PredictableElementary.memLp_brownianSum_provider
 theorem integral_weighted_increment
     (hB : IsBrownianVectorOn ℱ a T B P)
     (s t : Set.Iic T) (hst : s ≤ t) (i : ι)
-    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.1] ξ) (hξ : MemLp ξ 2 P) :
+    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.val] ξ) (hξ : MemLp ξ 2 P) :
     (∫ ω, ξ ω * (B t ω i - B s ω i) ∂P) = 0 := by
   have hi : IndepFun ξ (fun ω => B t ω - B s ω) P :=
     (IndepFun_iff_Indep _ _ _).mpr
@@ -182,7 +182,7 @@ theorem integral_weighted_increment
   have hi' := hi.comp measurable_id (EuclideanSpace.proj (𝕜 := ℝ) i).measurable
   have hv := (hB.hasLaw_sub s t hst).memLp
     (IsGaussian.memLp_two_id (μ := multivariateGaussian 0
-      (((t.1 : ℝ) - (s.1 : ℝ)) • a)))
+      (((t.val : ℝ) - (s.val : ℝ)) • a)))
   have hc := (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' hv
   -- Centering of the Gaussian increment survives every coordinate projection.
   have hz : (∫ ω, B t ω i - B s ω i ∂P) = 0 := by
@@ -239,22 +239,22 @@ theorem PredictableElementary.integral_brownianSum_provider
 theorem condExp_weighted_increment_zero
     (hB : IsBrownianVectorOn ℱ a T B P)
     (q s t : Set.Iic T) (hqs : q ≤ s) (hst : s ≤ t) (i : ι)
-    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.1] ξ) (hξ : MemLp ξ 2 P) :
-    P[(fun ω => ξ ω * (B t ω i - B s ω i)) | ℱ q.1] =ᵐ[P] 0 := by
+    (ξ : Ω → ℝ) (hm : Measurable[ℱ s.val] ξ) (hξ : MemLp ξ 2 P) :
+    P[(fun ω => ξ ω * (B t ω i - B s ω i)) | ℱ q.val] =ᵐ[P] 0 := by
   classical
   have : IsProbabilityMeasure P := hB.probability
   -- Test against past events and absorb their indicators into the coefficient.
-  apply (ae_eq_condExp_of_forall_setIntegral_eq (ℱ.le q.1)
+  apply (ae_eq_condExp_of_forall_setIntegral_eq (ℱ.le q.val)
     ((memLp_weighted_increment hB s t hst i ξ hm hξ).integrable one_le_two)
     (fun _ _ _ => (integrable_zero _ _ _).integrableOn) ?_
     stronglyMeasurable_zero.aestronglyMeasurable).symm
   intro A hA _
   have hAs := ℱ.mono hqs A hA
   have hz := integral_weighted_increment hB s t hst i (A.indicator ξ)
-    (hm.indicator hAs) (hξ.indicator (ℱ.le s.1 A hAs).nullMeasurableSet)
+    (hm.indicator hAs) (hξ.indicator (ℱ.le s.val A hAs).nullMeasurableSet)
   simp only [Pi.zero_apply, integral_zero]
   symm
-  rw [← integral_indicator (ℱ.le q.1 A hA)]
+  rw [← integral_indicator (ℱ.le q.val A hA)]
   convert hz using 1
   congr 1
   ext ω
@@ -264,8 +264,8 @@ theorem condExp_weighted_increment_zero
 private theorem condExp_clipped_cell
     (hB : IsBrownianVectorOn ℱ a T B P)
     (l r s t : Set.Iic T) (hlr : l ≤ r) (hst : s ≤ t) (i : ι)
-    (ξ : Ω → ℝ) (hm : Measurable[ℱ l.1] ξ) (hξ : MemLp ξ 2 P) :
-    P[(fun ω => ξ ω * (B (min r t) ω i - B (min l t) ω i)) | ℱ s.1] =ᵐ[P]
+    (ξ : Ω → ℝ) (hm : Measurable[ℱ l.val] ξ) (hξ : MemLp ξ 2 P) :
+    P[(fun ω => ξ ω * (B (min r t) ω i - B (min l t) ω i)) | ℱ s.val] =ᵐ[P]
       fun ω => ξ ω * (B (min r s) ω i - B (min l s) ω i) := by
   classical
   have : IsProbabilityMeasure P := hB.probability
@@ -275,7 +275,7 @@ private theorem condExp_clipped_cell
     simp only [min_eq_left hrs, min_eq_left hls,
       min_eq_left (hrs.trans hst), min_eq_left (hls.trans hst)]
     apply Filter.EventuallyEq.of_eq
-    apply condExp_of_stronglyMeasurable (ℱ.le s.1)
+    apply condExp_of_stronglyMeasurable (ℱ.le s.val)
     · exact ((hm.mono (ℱ.mono hls) le_rfl).mul
         (((EuclideanSpace.proj i).measurable.comp
           ((hB.adapted r).mono (ℱ.mono hrs) le_rfl)).sub
@@ -299,14 +299,14 @@ private theorem condExp_clipped_cell
       rw [heq]
       have hzero := condExp_weighted_increment_zero hB s s (min r t)
         le_rfl hsm i ξ hms hξ
-      have hpast : P[(fun ω => ξ ω * (B s ω i - B l ω i)) | ℱ s.1] =
+      have hpast : P[(fun ω => ξ ω * (B s ω i - B l ω i)) | ℱ s.val] =
           (fun ω => ξ ω * (B s ω i - B l ω i)) := by
-        apply condExp_of_stronglyMeasurable (ℱ.le s.1)
+        apply condExp_of_stronglyMeasurable (ℱ.le s.val)
         · exact (hms.mul (((EuclideanSpace.proj i).measurable.comp (hB.adapted s)).sub
             ((EuclideanSpace.proj i).measurable.comp
               ((hB.adapted l).mono (ℱ.mono hls) le_rfl)))).stronglyMeasurable
         · exact hp.integrable one_le_two
-      have hh := condExp_add (hp.integrable one_le_two) (hf.integrable one_le_two) (ℱ s.1)
+      have hh := condExp_add (hp.integrable one_le_two) (hf.integrable one_le_two) (ℱ s.val)
       rw [hpast] at hh
       filter_upwards [hh, hzero] with ω hω hz
       simpa only [Pi.add_apply, Pi.zero_apply, hz, add_zero,
@@ -323,7 +323,7 @@ private theorem condExp_clipped_cell
         simp only [min_eq_right htl, min_eq_right htr, min_eq_right hsr,
           min_eq_right hsl, sub_self, mul_zero]
         simpa only [Pi.zero_def] using
-          (Filter.EventuallyEq.of_eq (condExp_zero (μ := P) (m := ℱ s.1)))
+          (Filter.EventuallyEq.of_eq (condExp_zero (μ := P) (m := ℱ s.val)))
 
 /-- Conditioning an elementary Brownian sum on an earlier past gives
 the earlier sum. This is the elementary martingale identity used in
@@ -332,7 +332,7 @@ theorem PredictableElementary.condExp_brownianSum_provider
     (H : PredictableElementary ℱ T P) (hB : IsBrownianVectorOn ℱ a T B P)
     (i : ι) (s t : Set.Iic T) (hst : s ≤ t) :
     Integrable (H.brownianSum B i t) P ∧
-      P[H.brownianSum B i t | ℱ s.1] =ᵐ[P] H.brownianSum B i s := by
+      P[H.brownianSum B i t | ℱ s.val] =ᵐ[P] H.brownianSum B i s := by
   classical
   have : IsProbabilityMeasure P := hB.probability
   refine ⟨(H.memLp_brownianSum_provider hB i t).integrable one_le_two, ?_⟩
@@ -355,7 +355,7 @@ theorem PredictableElementary.condExp_brownianSum_provider
     ext ω
     simp only [PredictableElementary.brownianSum, Finset.sum_apply]
   rw [hrepr]
-  have hsum := condExp_finsetSum (s := Finset.univ) (fun k _ => hi k) (ℱ s.1)
+  have hsum := condExp_finsetSum (s := Finset.univ) (fun k _ => hi k) (ℱ s.val)
   refine hsum.trans ?_
   filter_upwards [ae_all_iff.mpr hc] with ω hω
   simp only [Finset.sum_apply]
@@ -402,8 +402,8 @@ theorem process_add (H K : PredictableElementary ℱ T P) (u : ℝ≥0) (ω : Ω
     (elementaryAdd H K).process u ω = H.process u ω + K.process u ω := by
   classical
   change (∑ k : Fin (H.count + K.count),
-    if (Fin.addCases H.left K.left k : Set.Iic T).1 < u ∧ u ≤ (Fin.addCases H.right K.right k :
-      Set.Iic T).1
+    if (Fin.addCases H.left K.left k : Set.Iic T).val < u ∧ u ≤ (Fin.addCases H.right K.right k :
+      Set.Iic T).val
       then Fin.addCases H.coeff K.coeff k ω else (0 : ℝ)) = H.process u ω + K.process u ω
   rw [Fin.sum_univ_add]
   simp only [Fin.addCases_left, Fin.addCases_right, PredictableElementary.process]
@@ -412,12 +412,12 @@ theorem process_add (H K : PredictableElementary ℱ T P) (u : ℝ≥0) (ω : Ω
 theorem process_smul (c : ℝ) (H : PredictableElementary ℱ T P) (u : ℝ≥0) (ω : Ω) :
     (elementarySmul c H).process u ω = c * H.process u ω := by
   classical
-  change (∑ k, if (H.left k).1 < u ∧ u ≤ (H.right k).1 then c * H.coeff k ω else 0) =
-    c * ∑ k, if (H.left k).1 < u ∧ u ≤ (H.right k).1 then H.coeff k ω else 0
+  change (∑ k, if (H.left k).val < u ∧ u ≤ (H.right k).val then c * H.coeff k ω else 0) =
+    c * ∑ k, if (H.left k).val < u ∧ u ≤ (H.right k).val then H.coeff k ω else 0
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
-  by_cases hk : (H.left k).1 < u ∧ u ≤ (H.right k).1 <;> simp only [hk, and_self, ite_true,
+  by_cases hk : (H.left k).val < u ∧ u ≤ (H.right k).val <;> simp only [hk, and_self, ite_true,
     ite_false, mul_zero]
 
 /-- The closed linear span is exactly the sequential `L²` closure of

@@ -80,10 +80,10 @@ private theorem pairField_law (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     rw [hform, ← Measure.map_map E.symm.measurable hq, hqLaw]
     exact hELaw
   have hbox : MeasurableSet (Set.pi (↑S) t) :=
-    MeasurableSet.pi S.countable_toSet (fun z _ => ht z)
+    MeasurableSet.pi S.countable_toSet (fun z hz => ht z hz)
   have hfiniteBox : MeasurableSet
       (Set.pi Set.univ (fun z : {z : Lattice // z ∈ S} => t z.val)) :=
-    MeasurableSet.pi countable_univ (fun z _ => ht z.val)
+    MeasurableSet.pi countable_univ (fun z _ => ht z.val z.property)
   have hpre : pairField ⁻¹' Set.pi (↑S) t =
       (fun p : Environment × Environment => S.restrict (pairField p)) ⁻¹'
         Set.pi Set.univ (fun z : {z : Lattice // z ∈ S} => t z.val) := by

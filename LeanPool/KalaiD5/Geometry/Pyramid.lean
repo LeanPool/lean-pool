@@ -407,7 +407,7 @@ theorem natCard_facets (h : IsPyramid X R a) (hR : R.Nonempty) :
         | ⟨(_, false), _⟩ => none
       invFun := fun o ↦ match o with
         | none => ⟨(T, false), by simpa using hTr⟩
-        | some K => ⟨(K.1, true), by simpa using K.2⟩
+        | some K => ⟨(K.val, true), by simpa using K.property⟩
       left_inv := by
         rintro ⟨⟨K, _ | _⟩, hp⟩
         · obtain rfl : K = T := hT K (by simpa using hp)

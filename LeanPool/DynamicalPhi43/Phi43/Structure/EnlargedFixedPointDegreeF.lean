@@ -26,11 +26,11 @@ public section
 namespace RegularityStructures.Phi43
 
 theorem phi43DegreeTwo_hNgamma (κ : Kappa) (l : Fin 4 →₀ ℕ)
-    (h : (multiDeg l : ℝ) < gamma κ + (-1 / 2 - κ.1) + (-1 / 2 - κ.1) + 2) :
+    (h : (multiDeg l : ℝ) < gamma κ + (-1 / 2 - κ.val) + (-1 / 2 - κ.val) + 2) :
     multiDeg l < 3 := by
-  have hk : κ.1 < 1 := by
-    linarith [κ.2.2]
-  have he : gamma κ + (-1 / 2 - κ.1) + (-1 / 2 - κ.1) + 2 = 2 + κ.1 := by
+  have hk : κ.val < 1 := by
+    linarith [κ.property.2]
+  have he : gamma κ + (-1 / 2 - κ.val) + (-1 / 2 - κ.val) + 2 = 2 + κ.val := by
     dsimp [gamma]
     ring
   rw [he] at h

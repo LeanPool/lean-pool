@@ -56,7 +56,8 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
         r.isSchwartzBruhat hΦ
       erw [H d, ← mul_one x, ← thetaIntegral_pairWeil (1, ↑k⁻¹),
         ← H (Exists₂.imp (by simp_all [pairTheta, pairWeil, rep_apply_apply, ← map_mul]) d),
-        pairWeil_integrated_fin, pairWeil_name_on] <;> simp_all [r.1, spaceChar_rankTwist]
+        pairWeil_integrated_fin, pairWeil_name_on] <;> simp_all [r.disjoint_star,
+        spaceChar_rankTwist]
       rfl)
   let l := e.choose - c • Λ' ∘ₗ localDatumLinearMap W V' v' (star ⁻¹' (𝔠.S : Set _))
     ((evalPlaces 𝔠.S).comp (starRingEnd _)) transpose
@@ -75,13 +76,13 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
     simp only [sub_def, Pi.smul_apply, ← thetaIntegral_pairWeil (_, 1, 1)]
     simp +contextual only [↓pairWeil_integrated_fin, Gf.mem_supportedOn, SetLike.mem_coe,
     not_false_eq_true,
-      Gf.mem_supportedOn.1 hg, implies_true, one_mem, ↓pairWeil_name_on r.1 (hΨ :=
+      Gf.mem_supportedOn.1 hg, implies_true, one_mem, ↓pairWeil_name_on r.disjoint_star (hΨ :=
       r.isSchwartzBruhat q.1.1),
       AutChar.spaceChar, eq_mul_inv_of_mul_eq (spaceChar_rankTwist hn), map_inv, inv_pow,
       inv_inv, mul_inv_cancel_right,
       InvMemClass.coe_inv, OneMemClass.coe_one, map_one, circleChar_inv_apply, inv_one,
       Circle.coe_one, Subgroup.coe_mul,
-      SubmonoidClass.coe_pow, ContinuousMonoidHom.mul_apply, ContinuousMonoidHom.pow_apply,
+      SubmonoidClass.coe_pow, _root_.mul_apply, _root_.pow_apply,
       Circle.coe_mul,
       Circle.coe_inv, Circle.coe_pow, one_div, _root_.mul_inv_rev, Real.sqrt_one,
       Complex.ofReal_one, one_pow, div_one,
@@ -91,7 +92,7 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       Pi.smul_apply, isUnits_det_units,
       mul_nonsing_inv_cancel_right, ← Pi.smul_def, map_smul, smul_apply, Set.star_preimage,
       Set.mem_star, star_star,
-      ↓pairWeil_name_on r'.1 (hΨ := r'.isSchwartzBruhat
+      ↓pairWeil_name_on r'.disjoint_star (hΨ := r'.isSchwartzBruhat
       (Membership.mem.transpose_mem_schwartzBruhat q.1.2)), ↓detOn_star,
       star_one, map_pow, baseChange_upsilonU1, star_inv, υ_star, ideleAbs_star, transpose_mul,
       mul_nonsing_inv_cancel_left, MulChar.inv_apply_eq_inv', localDatum, LinearMap.coe_comp,
@@ -116,11 +117,11 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
     intro k hk hkTrivial
     have levelTrivial : k ∈ Gf.trivialOn n 𝔠.S := Gf.mem_trivialOn.mpr hkTrivial
     have levelTrivialInv : k⁻¹ ∈ Gf.trivialOn n 𝔠.S := inv_mem levelTrivial
-    have kMatrix : k.1.1.map (evalPlaces 𝔠.S) = 1 :=
-      congrArg (fun u : GL n (LocProd 𝔠.S) ↦ u.1) (atPlaces_of_mem_trivialOn levelTrivial)
-    have kStarMatrix : k.1.1.map ((evalPlaces 𝔠.S).comp (starRingEnd _)) = 1 := by
+    have kMatrix : k.val.val.map (evalPlaces 𝔠.S) = 1 :=
+      congrArg (fun u : GL n (LocProd 𝔠.S) ↦ u.val) (atPlaces_of_mem_trivialOn levelTrivial)
+    have kStarMatrix : k.val.val.map ((evalPlaces 𝔠.S).comp (starRingEnd _)) = 1 := by
       rw [← Matrix.transpose_inj, (atPlaces_star k).1, Matrix.transpose_one]
-      exact congrArg (fun u : GL n (LocProd 𝔠.S) ↦ u.1)
+      exact congrArg (fun u : GL n (LocProd 𝔠.S) ↦ u.val)
         (atPlaces_of_mem_trivialOn levelTrivialInv)
     have fixed := r.pairWeil_localDatum_of_mem_Kf (S := W) (T := V) (α := rankTwist 𝔠.ν⁻¹ n)
       (β := rankTwist 𝔠.ν⁻¹ n) (v := v) m.1.1 hk (one_mem (Kf E a))
@@ -129,8 +130,8 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       hk (one_mem (Kf E b))
     simp only [rankTwist, Prod.mk_one_one, Subgroup.coe_mul, InvMemClass.coe_inv,
     SubmonoidClass.coe_pow, detFin,
-      map_one, ContinuousMonoidHom.mul_apply, circleChar_inv_apply, inv_one,
-      ContinuousMonoidHom.pow_apply, one_pow,
+      map_one, _root_.mul_apply, circleChar_inv_apply, inv_one,
+      _root_.pow_apply, one_pow,
       mul_one, hk, upsilonU1_det_of_mem_Kf, inv_inv, one_mul, nu_det_of_mem_Kf, localChar_det,
       zpow_ofNat, pow_zero,
       OneMemClass.coe_one, Units.val_one, one_classical, map_zero, Matrix.map_one,
@@ -138,14 +139,14 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
       Matrix.mul_one] at fixed
     simp only [rankTwist, Prod.mk_one_one, Set.star_preimage, Subgroup.coe_mul,
     SubmonoidClass.coe_pow, detFin,
-      map_one, ContinuousMonoidHom.pow_apply, one_pow, mul_one, hk,
+      map_one, _root_.pow_apply, one_pow, mul_one, hk,
       upsilonU1_det_of_mem_Kf, inv_one, Circle.coe_one, OneMemClass.coe_one, Units.val_one,
       one_classical, coe_comp,
       Function.comp_apply, map_zero, Matrix.map_one, Matrix.one_mul, transpose_mul,
       one_smul] at fixed'
     intro x y
     simp only [localDatum] at fixed fixed'
-    have determinant : detOn (𝔠.S : Set _) k.1 = 1 := by
+    have determinant : detOn (𝔠.S : Set _) k.val = 1 := by
       rw [detOn_eq_prod k 𝔠.S]
       exact Finset.prod_eq_one fun w hw ↦ by simp [hkTrivial w hw]
     erw [fixed, fixed']

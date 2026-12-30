@@ -117,8 +117,8 @@ theorem dirAgrees_of_ne {s e : Set S} {u w x y : S} (hL : IsLineWithEnds (closur
   obtain ⟨f, hf₀, hf₁⟩ := hL
   have hft : f.symm ⟨x, hx⟩ ≠ f.symm ⟨y, hy⟩ := fun h ↦ hne (congrArg Subtype.val
     (f.symm.injective h))
-  have hsx : (f (f.symm ⟨x, hx⟩)).1 = x := by simp
-  have hsy : (f (f.symm ⟨y, hy⟩)).1 = y := by simp
+  have hsx : (f (f.symm ⟨x, hx⟩)).val = x := by simp
+  have hsy : (f (f.symm ⟨y, hy⟩)).val = y := by simp
   rcases lt_or_gt_of_ne hft with h | h
   · refine .inl ⟨f, _, _, h, hes, by simpa using hf₀.symm, by simpa using hf₁.symm, ?_, ?_⟩
     · simp
@@ -139,7 +139,7 @@ theorem arcMarch_true_eq (hS : IsSurface S₁) {e : Set S₁} {C : cuffs S₁} {
     by_contra hne
     have hx : cuffPoint (cuffPar hS C₁) ((a₁ + b₁) / 2) ∈ e :=
       he₁ ▸ ⟨_, ⟨by linarith, by linarith⟩, rfl⟩
-    have h₁ : cuffPoint (cuffPar hS C₁) ((a₁ + b₁) / 2) ∈ C₁.1 := cuffPoint_mem _ _
+    have h₁ : cuffPoint (cuffPar hS C₁) ((a₁ + b₁) / 2) ∈ C₁.val := cuffPoint_mem _ _
     have h₂ := arcOf_subset _ _ _ (he₂ ▸ hx)
     exact disjoint_left.mp (cuffs_disjoint' hne) h₁ h₂
   subst hCC
@@ -181,21 +181,21 @@ theorem image_ends_ne {R : Set S₁} (hR : R ∈ arcComponentsIn (bd S₁ \ pull
   have hc := D.pull.frag.continuous_ψ
   obtain ⟨f, hf₀, hf₁⟩ := hL
   obtain ⟨-, -, ⟨c⟩, -⟩ := Φ.side_shape s hs
-  have hm : ∀ t, ψ (f t).1 ∈ closure s := fun t ↦
-    closure_mono hsub (image_closure_subset_closure_image hc ⟨_, (f t).2, rfl⟩)
-  let G : ℝ → ℝ := fun r ↦ (c.symm ⟨ψ (f (projIcc 0 1 zero_le_one r)).1, hm _⟩ : ℝ)
+  have hm : ∀ t, ψ (f t).val ∈ closure s := fun t ↦
+    closure_mono hsub (image_closure_subset_closure_image hc ⟨_, (f t).property, rfl⟩)
+  let G : ℝ → ℝ := fun r ↦ (c.symm ⟨ψ (f (projIcc 0 1 zero_le_one r)).val, hm _⟩ : ℝ)
   have hGc : Continuous G := by
-    refine continuous_subtype_val.comp (c.symm.continuous.comp (Continuous.subtype_mk ?_ _))
-    exact hc.comp (continuous_subtype_val.comp (f.continuous.comp continuous_projIcc))
-  have hmemR : ∀ t : unitInterval, t ≠ 0 → t ≠ 1 → (f t).1 ∈ R := by
+    refine continuous_subtypeVal.comp (c.symm.continuous.comp (Continuous.subtype_mk ?_ _))
+    exact hc.comp (continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc))
+  have hmemR : ∀ t : unitInterval, t ≠ 0 → t ≠ 1 → (f t).val ∈ R := by
     intro t ht₀ ht₁
     by_contra hn
-    have : (f t).1 ∈ tilde R := ⟨(f t).2, hn⟩
+    have : (f t).val ∈ tilde R := ⟨(f t).property, hn⟩
     rw [ht] at this
     rcases this with h | h
     · exact ht₀ (f.injective (Subtype.ext (h.trans hf₀.symm)))
     · exact ht₁ (f.injective (Subtype.ext (h.trans hf₁.symm)))
-  have hp : ∀ {q : ℝ}, q ∈ Ioo (0 : ℝ) 1 → ∃ t : unitInterval, projIcc 0 1 zero_le_one q = t ∧ t.1
+  have hp : ∀ {q : ℝ}, q ∈ Ioo (0 : ℝ) 1 → ∃ t : unitInterval, projIcc 0 1 zero_le_one q = t ∧ t.val
     = q ∧
       t ≠ 0 ∧ t ≠ 1 := by
     intro q hq
@@ -215,8 +215,8 @@ theorem image_ends_ne {R : Set S₁} (hR : R ∈ arcComponentsIn (bd S₁ \ pull
   refine ne_of_injOn_Ioo hGc hGi ?_
   have e₀ : projIcc 0 1 zero_le_one (0 : ℝ) = (0 : unitInterval) := projIcc_left _
   have e₁ : projIcc 0 1 zero_le_one (1 : ℝ) = (1 : unitInterval) := projIcc_right _
-  have hz : (⟨ψ (f (projIcc 0 1 zero_le_one (0 : ℝ))).1, hm _⟩ : closure s) =
-      ⟨ψ (f (projIcc 0 1 zero_le_one (1 : ℝ))).1, hm _⟩ := by
+  have hz : (⟨ψ (f (projIcc 0 1 zero_le_one (0 : ℝ))).val, hm _⟩ : closure s) =
+      ⟨ψ (f (projIcc 0 1 zero_le_one (1 : ℝ))).val, hm _⟩ := by
     refine Subtype.ext ?_
     simp only [e₀, e₁]
     rw [hf₀, hf₁]
@@ -281,7 +281,7 @@ theorem exists_flip : ∃ flip : Set S₁ → Bool, ∀ R ∈ arcComponentsIn (b
 omit [T2Space S] in
 /-- The march of a side, or of a border edge of `Γ₁`, in the sense given by `flip`. -/
 theorem nodup_arcMarch (flip : Bool) {N : Set S₁} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {e : Set S₁}
+    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {e : Set S₁}
       (he : e ∈ arcComponentsIn (bd S₁ \ N)) :
     (arcMarch D.pull.frag.isSurface flip e).Nodup ∧
       {v | v ∈ arcMarch D.pull.frag.isSurface flip e} = tilde e := by
@@ -334,7 +334,7 @@ end FrameData
 
 /-- `Frame.two_on_cuff` for a larger set. -/
 theorem Frame.two_on_cuff' {A : Set S} (hS : IsSurface S) (Φ : Frame S) (C : cuffs S) :
-    ∃ p ∈ (Φ.V ∪ A) ∩ C.1, ∃ q ∈ (Φ.V ∪ A) ∩ C.1, p ≠ q := by
+    ∃ p ∈ (Φ.V ∪ A) ∩ C.val, ∃ q ∈ (Φ.V ∪ A) ∩ C.val, p ≠ q := by
   obtain ⟨p, hp, q, hq, hpq⟩ := Frame.two_on_cuff hS Φ C
   exact ⟨p, ⟨Or.inl hp.1, hp.2⟩, q, ⟨Or.inl hq.1, hq.2⟩, hpq⟩
 
@@ -348,7 +348,7 @@ theorem exists_frameData (hS : IsSurface S) [ConnectedSpace S] {Φ : Frame S} {�
     (hc : bd S ∪ K.U = ⋃₀ 𝓐 ∪ ⋃₀ 𝓛) :
     ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T2Space Y) (ψ : Y → S), IsSurface Y ∧ IsCutMap ψ K.U
       ∧
-      HasSheets ψ K ∧ ∀ y : Y, FrameData Φ Γ K (fun x : connectedComponent y ↦ ψ x.1) := by
+      HasSheets ψ K ∧ ∀ y : Y, FrameData Φ Γ K (fun x : connectedComponent y ↦ ψ x.val) := by
   have hKbd : K.U ∩ bd S ⊆ K.V := fun x hx ↦ (hinter ⟨Γ.bd_subset hx.2, hx.1⟩).2
   obtain ⟨Y, tY, t2, ψ, hY, hψ, hsheet⟩ := exists_cut_drawing hS hlines hKbd hKne hF hc
   refine ⟨Y, tY, t2, ψ, hY, hψ, hsheet, fun y ↦ ⟨⟨hS, isCuttingFragment_of_cut hS hY hψ (K

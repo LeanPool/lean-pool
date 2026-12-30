@@ -1007,13 +1007,13 @@ theorem setting_tailFluxCoefficient_slow_bound
         exact tailLeftCoefficient_above_order Q Cc N hh n (by omega) m (by omega) α t Z y v u
       rw [he]
       change ‖iteratedFDeriv ℝ j (fun _ : Vec 2 => (0 : h u →L[ℝ] h v)) X‖ ≤ _
-      simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hB
+      simpa only [iteratedFDeriv_fun_zero, norm_zero] using hB
   · have he : (fun Y => tailFluxCoefficient par Q Cc N hh n dir m α t Y z v u) = 0 := by
       funext Y
       exact positiveFluxLiftCoefficient_outside par dir (2 * N + D) _ m hm α t Y z v u
     rw [he]
     change ‖iteratedFDeriv ℝ j (fun _ : Vec 2 => (0 : h u →L[ℝ] h v)) X‖ ≤ _
-    simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hB
+    simpa only [iteratedFDeriv_fun_zero, norm_zero] using hB
 end
 
 /-! Every primitive flux entry obeys its literal uniform-time cell norm estimate. -/

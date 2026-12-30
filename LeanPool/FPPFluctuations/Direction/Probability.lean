@@ -61,7 +61,7 @@ theorem direction_measure_iUnion_dyadic {Ω : Type*} [MeasurableSpace Ω] (P : M
       mul_comm (i : ℝ) σ, Real.rpow_mul_natCast (by norm_num)]
     change Real.exp (-(c * (R ^ σ * b ^ i))) ≤ _
     rw [show q ^ i = Real.exp (-(c * (b - 1)) * (i : ℝ)) by dsimp only [q]; rw [mul_comm (-(c * (b -
-    1))) (i : ℝ), Real.exp_nat_mul],
+    1))) (i : ℝ), Real.exp_natCast_mul],
       ← Real.exp_add, Real.exp_le_exp]
     have hh := mul_le_mul_of_nonneg_left harg hc.le
     linarith only [hh, show -(c * R ^ σ) + -(c * (b - 1)) * (i : ℝ) =

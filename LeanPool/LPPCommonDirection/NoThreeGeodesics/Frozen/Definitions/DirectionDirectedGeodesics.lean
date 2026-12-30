@@ -37,6 +37,6 @@ namespace LPP.NoThreeGeodesics
 def directionDirectedGeodesics (ω : WeightEnvironment) (ξ : ClosedDirection)
     (u : Lattice) : Set (ℕ → Lattice) :=
   {π | π ∈ 𝒢[ω,u] ∧
-    Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.1))}
+    Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.val))}
 
 end LPP.NoThreeGeodesics

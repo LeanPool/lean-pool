@@ -455,7 +455,7 @@ private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_not_mem_cen
 private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_mem_primeCompl (s :
   (v.centerIdeal A hA).primeCompl) :
     IsUnit (v.modelInclusion A hA (s : A)) :=
-  v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.2
+  v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.property
 
 private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
     letI := v.modelAlgebra A hA
@@ -519,20 +519,20 @@ private theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal
   obtain ⟨u, hu⟩ := v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA ha
   have huF : ((u : v.toValuationSubring) : F) = (a : F) :=
     congrArg (Subtype.val : v.toValuationSubring → F) hu
-  have huinvF : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * (a : F) = 1 := by
-    have h1 : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * ((u : v.toValuationSubring) : F)
+  have huinvF : ((u⁻¹ : v.toValuationSubringˣ).val : F) * (a : F) = 1 := by
+    have h1 : ((u⁻¹ : v.toValuationSubringˣ).val : F) * ((u : v.toValuationSubring) : F)
         = ((1 : v.toValuationSubring) : F) :=
       congrArg (Subtype.val : v.toValuationSubring → F) u.inv_mul
     rw [huF] at h1; exact h1
-  have : ((u⁻¹ : v.toValuationSubringˣ).1 : F) = (a : F)⁻¹ :=
+  have : ((u⁻¹ : v.toValuationSubringˣ).val : F) = (a : F)⁻¹ :=
     eq_inv_of_mul_eq_one_left huinvF
-  exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).1 : v.toValuationSubring).2
+  exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).val : v.toValuationSubring).property
 
 private theorem div_mem_of_not_mem_centerIdeal (r : A) {a : A}
     (ha : a ∉ v.centerIdeal A hA) :
     (r : F) / (a : F) ∈ v.toValuationSubring := by
   rw [div_eq_mul_inv]
-  exact v.toValuationSubring.toSubring.mul_mem (hA r.2)
+  exact v.toValuationSubring.toSubring.mul_mem (hA r.property)
     (inv_mem_of_not_mem_centerIdeal v A hA ha)
 
 private theorem _root_.AlgebraicCurve.Place.centerIdeal_ne_bot_of_isFractionRing [IsFractionRing A
@@ -598,8 +598,8 @@ private noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationValuatio
     have := v.centerLocalizationSubalgebra_isDiscreteValuationRing A hA
     rcases ValuationRing.isInteger_or_isInteger (v.centerLocalizationSubalgebra A hA) x with
       ⟨a, ha⟩ | ⟨a, ha⟩
-    · exact Or.inl (ha ▸ a.2)
-    · exact Or.inr (ha ▸ a.2)
+    · exact Or.inl (ha ▸ a.property)
+    · exact Or.inr (ha ▸ a.property)
 
 theorem coe_centerLocalizationValuationSubring [IsDedekindDomain A] [IsFractionRing A F] :
     ((v.centerLocalizationValuationSubring A hA : ValuationSubring F) : Set F)
@@ -642,7 +642,7 @@ private theorem _root_.AlgebraicCurve.Place.isLocalization_centerIdeal_of_isDede
   · exact v.isUnit_modelInclusion_of_mem_primeCompl A hA
   · intro x
     have hxP : (x : F) ∈ (v.centerLocalizationSubalgebra A hA : Subalgebra A F) :=
-      v.mem_centerLocalizationSubalgebra_of_mem A hA (x : F) x.2
+      v.mem_centerLocalizationSubalgebra_of_mem A hA (x : F) x.property
     obtain ⟨a, s, hs, hxeq⟩ := hxP
     refine ⟨⟨a, ⟨s, hs⟩⟩, Subtype.ext ?_⟩
     change (x : F) * ((s : A) : F) = ((a : A) : F)
@@ -693,7 +693,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral {
     (hx : IsIntegral v.toValuationSubring x) :
     x ∈ v.toValuationSubring := by
   obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff F).mp (v.isIntegrallyClosed_toValuationSubring) hx
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 variable (B : Subalgebra K F) (hB : (B : Set F) ⊆ (v.toValuationSubring : Set F))
 
@@ -1133,7 +1133,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg_s12 {f : F} (hf : 
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 end Place
 
@@ -1162,7 +1162,7 @@ theorem hasCanonicalDivisor_of_generator_finiteSupport_s12
   obtain ⟨Dg, hDg, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg
   refine ⟨Dg + Finsupp.onFinset hfin.toFinset (fun v => v.ordDifferential ω₀)
       (fun v hv => hfin.mem_toFinset.mpr hv), fun v => ?_⟩
-  rw [Finsupp.add_apply, Finsupp.onFinset_apply, hDg v]
+  rw [add_apply, Finsupp.onFinset_apply, hDg v]
   have hc : v.differentialCoeff ω₀ ≠ 0 := by
     intro h0; apply hω₀; rw [← v.differentialCoeff_smul_dCoord ω₀, h0, zero_smul]
   exact (v.ordDifferential_smul hg hc).symm
@@ -1211,8 +1211,8 @@ private theorem _root_.AlgebraicCurve.Place.ordDifferential_D_eq_zero_of_span_eq
   have hc'0 : (c' : F) ≠ 0 := fun h => by rw [h, zero_mul] at hcc; exact zero_ne_one hcc
   have hcord : v.ord (c : F) = 0 := by
     have hsum : v.ord (c' : F) + v.ord (c : F) = 0 := by rw [← v.ord_mul hc'0 hc0, hcc, v.ord_one]
-    have h4 := v.ord_nonneg_of_mem_s12 c.2
-    have h5 := v.ord_nonneg_of_mem_s12 c'.2
+    have h4 := v.ord_nonneg_of_mem_s12 c.property
+    have h5 := v.ord_nonneg_of_mem_s12 c'.property
     omega
   have hcoeff : v.differentialCoeff (KaehlerDifferential.D K F (s : F)) = c :=
     v.differentialCoeff_unique h1
@@ -1232,7 +1232,7 @@ theorem mem_span_D_adjoin_s12 (t : F) (ω : Ω[↥(Algebra.adjoin K ({t} : Set F
   refine Submodule.span_le.mpr ?_ htop
   rintro _ ⟨r, rfl⟩
   have hr : (r : F) ∈ (Polynomial.aeval (R := K) t).range := by
-    rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact r.2
+    rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact r.property
   obtain ⟨Q, hQ⟩ := hr
   have hr' : r = Polynomial.aeval (⟨t, Algebra.self_mem_adjoin_singleton K t⟩ : Algebra.adjoin K
     ({t} : Set F)) Q :=
@@ -1412,11 +1412,13 @@ theorem finite_ordDifferential_D_ne_zero_s12 (hspan : ValSubringKaehlerSpanTop K
         {P : IsDedekindDomain.HeightOneSpectrum ↥(transcendentalChart K t) |
           P.asIdeal ∣ differentIdeal ↥(Algebra.adjoin K ({t} : Set F)) ↥(transcendentalChart K t)}
             :=
-      fun x => ⟨⟨x.1.centerIdeal (transcendentalChart K t) (hsub x.1 x.2.1), inferInstance,
-        x.1.centerIdeal_ne_bot_of_isFractionRing (transcendentalChart K t) (hsub x.1 x.2.1)⟩, x.2.2⟩
+      fun x => ⟨⟨x.val.centerIdeal (transcendentalChart K t) (hsub x.val x.property.1),
+          inferInstance,
+        x.val.centerIdeal_ne_bot_of_isFractionRing (transcendentalChart K t)
+            (hsub x.val x.property.1)⟩, x.property.2⟩
     have hg : Function.Injective g := by
       rintro ⟨v₁, hv₁, hd₁⟩ ⟨v₂, hv₂, hd₂⟩ h
-      have hP := congrArg (fun P => P.1.asIdeal) h
+      have hP := congrArg (fun P => P.val.asIdeal) h
       exact Subtype.ext (Place.eq_of_centerIdeal_eq_s12 (transcendentalChart K t) _ _ hP)
     have := Finite.of_injective g hg
     exact Set.toFinite _

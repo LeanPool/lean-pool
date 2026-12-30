@@ -128,27 +128,27 @@ theorem fast_modes_measure_le (d : MeasureData a b) {mu : ℝ} (hmu : mu ∈ Ioc
     exact hk rfl
   have hcover : (⋃ k ∈ fastModes a b mu d.LN d.Lg,
       resonanceSet d mu Q k (alpha1 / l1 k ^ d.tau)) ⊆
-      ⋃ k : {k : Fin (a + b) → ℤ // k ≠ 0}, ⋃ (_ : k.1 ∈ fastModes a b mu d.LN d.Lg),
-        resonanceSet d mu Q k.1 (alpha1 / l1 k.1 ^ d.tau) := by
+      ⋃ k : {k : Fin (a + b) → ℤ // k ≠ 0}, ⋃ (_ : k.val ∈ fastModes a b mu d.LN d.Lg),
+        resonanceSet d mu Q k.val (alpha1 / l1 k.val ^ d.tau) := by
     intro z hz
     simp only [mem_iUnion] at hz ⊢
     obtain ⟨k, hk, hz⟩ := hz
     exact ⟨⟨k, hne k hk⟩, hk, hz⟩
   refine (measure_mono hcover).trans ((measure_iUnion_le _).trans ?_)
   have hterm : ∀ k : {k : Fin (a + b) → ℤ // k ≠ 0},
-      volume (⋃ (_ : k.1 ∈ fastModes a b mu d.LN d.Lg),
-        resonanceSet d mu Q k.1 (alpha1 / l1 k.1 ^ d.tau)) ≤
-      ENNReal.ofReal (c * latticeWeight d.tau k.1) := by
+      volume (⋃ (_ : k.val ∈ fastModes a b mu d.LN d.Lg),
+        resonanceSet d mu Q k.val (alpha1 / l1 k.val ^ d.tau)) ≤
+      ENNReal.ofReal (c * latticeWeight d.tau k.val) := by
     intro k
-    by_cases hk : k.1 ∈ fastModes a b mu d.LN d.Lg
-    · have hl1 : 0 < l1 k.1 := by
+    by_cases hk : k.val ∈ fastModes a b mu d.LN d.Lg
+    · have hl1 : 0 < l1 k.val := by
         obtain ⟨i, hi⟩ := Function.ne_iff.mp hk.1
-        have h1 : (1 : ℝ) ≤ |(k.1 (Fin.castAdd b i) : ℝ)| := by
-          have : (1 : ℤ) ≤ |k.1 (Fin.castAdd b i)| := Int.one_le_abs hi
+        have h1 : (1 : ℝ) ≤ |(k.val (Fin.castAdd b i) : ℝ)| := by
+          have : (1 : ℤ) ≤ |k.val (Fin.castAdd b i)| := Int.one_le_abs hi
           exact_mod_cast this
         exact lt_of_lt_of_le one_pos (h1.trans (Finset.single_le_sum
-          (f := fun i => |(k.1 i : ℝ)|) (fun _ _ => abs_nonneg _) (Finset.mem_univ _)))
-      have hpos : 0 < alpha1 / l1 k.1 ^ d.tau := by positivity
+          (f := fun i => |(k.val i : ℝ)|) (fun _ _ => abs_nonneg _) (Finset.mem_univ _)))
+      have hpos : 0 < alpha1 / l1 k.val ^ d.tau := by positivity
       have := volume_resonanceSet_fast_le d hmu hl hl0 hQm hQsub hk hpos
       simp only [hk, iUnion_true]
       refine this.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
@@ -156,7 +156,7 @@ theorem fast_modes_measure_le (d : MeasureData a b) {mu : ℝ} (hmu : mu ∈ Ioc
       ring
     · simp [hk]
   refine (tsum_le_tsum hterm).trans ?_
-  have hw : ∀ k : {k : Fin (a + b) → ℤ // k ≠ 0}, 0 ≤ latticeWeight d.tau k.1 :=
+  have hw : ∀ k : {k : Fin (a + b) → ℤ // k ≠ 0}, 0 ≤ latticeWeight d.tau k.val :=
     fun k => Real.rpow_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _) _
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => mul_nonneg hc0 (hw k)) (hsumm.mul_left c),
     tsum_mul_left]

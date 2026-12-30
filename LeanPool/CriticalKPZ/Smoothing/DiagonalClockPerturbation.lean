@@ -114,7 +114,7 @@ private theorem eLpNorm_log_short_mass_le
     simpa [hZflatEq] using hZinv
   have hZinvMem : MemLp (fun ω => (smoothedP2Plane β d u x ω)⁻¹)
       1 disorderLaw := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
     exact hZinvBound.trans_lt ENNReal.ofReal_lt_top
   have hZinvInt : Integrable (fun ω => (smoothedP2Plane β d u x ω)⁻¹)
       disorderLaw := hZinvMem.integrable (by norm_num)
@@ -158,18 +158,13 @@ private theorem eLpNorm_log_short_mass_le
       rw [hnormOne]
       norm_num
 
-private theorem eLpNorm_log_short_endpoint_profiles_sub_le
-    (β H F : ℝ) (hβ : 0 ≤ β) (hF : 0 ≤ F)
+private theorem eLpNorm_log_short_endpoint_profiles_sub_le (β H F : ℝ) (hβ : 0 ≤ β) (hF : 0 ≤ F)
     {d u M : ℕ} (hdu : d ≤ u) (huM : u ≤ M) (x : Site) (f : Site → ℝ)
-    (hf : ∀ z, 0 < f z ∧ |Real.log (f z)| ≤ H)
-    (hfb : ∀ z, |f z| ≤ F)
-    (K : ℝ) (hK : 0 ≤ K)
-    (hcollision : (∑ r ∈ Finset.Icc 1 (M - u),
-      Polymer.sigmaSq β *
+    (hf : ∀ z, 0 < f z ∧ |Real.log (f z)| ≤ H) (hfb : ∀ z, |f z| ≤ F) (K : ℝ) (hK : 0 ≤ K)
+    (hcollision : (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
         (∫ ω, pointToPlane β 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw)) ≤ K)
     (Qflat : ℝ) (hQflat : 0 ≤ Qflat)
-    (hflatInt : Integrable
-      (fun ω => profileP2Fun β u M (fun w => srwKernel u (w - x))
+    (hflatInt : Integrable (fun ω => profileP2Fun β u M (fun w => srwKernel u (w - x))
         (fun _ => 1) ω ^ 2) disorderLaw)
     (hflat : (∫ ω, profileP2Fun β u M (fun w => srwKernel u (w - x))
       (fun _ => 1) ω ^ 2 ∂disorderLaw) ≤ Qflat) :
@@ -182,8 +177,7 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
         2 disorderLaw ≤
       ENNReal.ofReal logHolderConstant *
         ENNReal.ofReal (Real.sqrt (F ^ 2 * (T + Ccoord * K))) ^ ((1 : ℝ) / 3) *
-        ((ENNReal.ofReal (Real.exp H * (2 * Qflat + 2 * (T + Ccoord * K)))) ^
-            ((1 : ℝ) / 3) +
+        ((ENNReal.ofReal (Real.exp H * (2 * Qflat + 2 * (T + Ccoord * K)))) ^ ((1 : ℝ) / 3) +
           (ENNReal.ofReal (Real.exp H * Qflat)) ^ ((1 : ℝ) / 3)) := by
   classical
   let A := Polymer.endpoints x u
@@ -207,8 +201,7 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     exact Polymer.srwKernel_eq_zero_of_not_mem u x w (by simpa [A, ν] using hw)
   have hη0 (ω : Disorder) (w : Site) : 0 ≤ η ω w :=
     (smoothedEndpointDist_probability β hdu x ω).2.1 w
-  have hν0 (w : Site) : 0 ≤ ν w :=
-    Polymer.kernel_nonneg u (w - x)
+  have hν0 (w : Site) : 0 ≤ ν w := Polymer.kernel_nonneg u (w - x)
   have hη1 (ω : Disorder) : ∑ w ∈ A, η ω w = 1 := by
     calc
       _ = ∑ w ∈ Aη, η ω w := by
@@ -246,8 +239,7 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     · rw [hηA ω w hw]
       norm_num
   let T : ℝ := (∫ ω, shortClockEndpointTV β d u x ω ^ 2 ∂disorderLaw)
-  let Ccoord : ℝ := (∫ ω, ∑ w ∈ A,
-      (η ω w - ν w) ^ 2 ∂disorderLaw)
+  let Ccoord : ℝ := (∫ ω, ∑ w ∈ A, (η ω w - ν w) ^ 2 ∂disorderLaw)
   let Dflat : ℝ := T + Ccoord * K
   have hTnonneg : 0 ≤ T := by
     dsimp [T]
@@ -265,19 +257,16 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
       (by intro z; simp)
   have hDflatInt : Integrable (fun ω => (X₀ ω - Y₀ ω) ^ 2) disorderLaw := hflatDifference.1
   have hDflatBound : (∫ ω, (X₀ ω - Y₀ ω) ^ 2 ∂disorderLaw) ≤ Dflat := by
-    have hraw : (∫ ω, (X₀ ω - Y₀ ω) ^ 2 ∂disorderLaw) ≤
-        T + Ccoord *
+    have hraw : (∫ ω, (X₀ ω - Y₀ ω) ^ 2 ∂disorderLaw) ≤ T + Ccoord *
           (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
             (∫ ω, pointToPlane β 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw)) := by
       simpa [X₀, Y₀, T, Ccoord, η, ν, shortClockEndpointTV] using hflatDifference.2
     calc
-      _ ≤ T + Ccoord *
-          (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
+      _ ≤ T + Ccoord * (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
             (∫ ω, pointToPlane β 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw)) := hraw
       _ ≤ Dflat := by
         dsimp [Dflat]
-        exact add_le_add le_rfl
-          (mul_le_mul_of_nonneg_left hcollision hCcoordnonneg)
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hcollision hCcoordnonneg)
   have hdata := FutureProfiles.integrableOn_profileP2Fun_sq_eq β huM η A
     (fun ω w hw => hηA ω w hw) hηbdd hηpast' Set.univ
   have hX₀int : Integrable (fun ω => X₀ ω ^ 2) disorderLaw := by
@@ -292,8 +281,7 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     simpa only [X₀, MeasureTheory.setIntegral_univ] using hEnergyEq
   have hX₀bound :=
     integral_square_le_of_difference X₀ Y₀ Qflat Dflat hX₀int hflatInt hDflatInt hflat hDflatBound
-  have hEnergy :
-      (∫ ω, FutureProfiles.futureEnergy β u M (η ω) ∂disorderLaw) ≤
+  have hEnergy : (∫ ω, FutureProfiles.futureEnergy β u M (η ω) ∂disorderLaw) ≤
         2 * Qflat + 2 * Dflat := by
     rw [← hEnergyEq']
     exact hX₀bound
@@ -306,20 +294,16 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     (fun w hw => hνA w hw) hν0 hν1 f H hf Qflat
     ⟨hflatInt, hflat⟩
   have hYinvMem : MemLp (fun ω => (Y ω)⁻¹) 1 disorderLaw := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
     exact hYinv.trans_lt ENNReal.ofReal_lt_top
-  have hYinvInt : Integrable (fun ω => (Y ω)⁻¹) disorderLaw :=
-    hYinvMem.integrable (by norm_num)
+  have hYinvInt : Integrable (fun ω => (Y ω)⁻¹) disorderLaw := hYinvMem.integrable (by norm_num)
   have hXpos (ω : Disorder) : 0 < X ω := by
-    exact profileP2Fun_pos_terminal β u M (η ω) f A (hηA ω) (hη0 ω)
-      (by
+    exact profileP2Fun_pos_terminal β u M (η ω) f A (hηA ω) (hη0 ω) (by
         have hsum : 0 < ∑ w ∈ A, η ω w := by rw [hη1 ω]; norm_num
         exact (Finset.sum_pos_iff_of_nonneg (fun w hw => hη0 ω w)).mp hsum)
       (fun z => (hf z).1) ω
   have hYpos (ω : Disorder) : 0 < Y ω := by
-    exact profileP2Fun_pos_terminal β u M ν f A
-      hνA hν0
-      (by
+    exact profileP2Fun_pos_terminal β u M ν f A hνA hν0 (by
         have hsum : 0 < ∑ w ∈ A, ν w := by rw [hν1]; norm_num
         exact (Finset.sum_pos_iff_of_nonneg (fun w hw => hν0 w)).mp hsum)
       (fun z => (hf z).1) ω
@@ -333,27 +317,22 @@ private theorem eLpNorm_log_short_endpoint_profiles_sub_le
     β huM η (fun _ => ν) A (fun ω w hw => hηA ω w hw)
     (fun _ w hw => hνA w hw) hη0 (fun _ w => hν0 w) hη1 (fun _ => hν1)
     hηpast' hνpast f F hF hfb
-  have hDprofBound :
-      (∫ ω, (X ω - Y ω) ^ 2 ∂disorderLaw) ≤
-        F ^ 2 * ((T + Ccoord * K)) := by
+  have hDprofBound : (∫ ω, (X ω - Y ω) ^ 2 ∂disorderLaw) ≤ F ^ 2 * ((T + Ccoord * K)) := by
     have hraw : (∫ ω, (X ω - Y ω) ^ 2 ∂disorderLaw) ≤
         F ^ 2 * ((∫ ω, shortClockEndpointTV β d u x ω ^ 2 ∂disorderLaw) +
-          (∫ ω, ∑ w ∈ Polymer.endpoints x u,
-            (η ω w - ν w) ^ 2 ∂disorderLaw) *
+          (∫ ω, ∑ w ∈ Polymer.endpoints x u, (η ω w - ν w) ^ 2 ∂disorderLaw) *
             (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
               (∫ ω, pointToPlane β 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw))) := by
       simpa [X, Y, η, ν, shortClockEndpointTV] using hDprof.2
     calc
       _ ≤ F ^ 2 * ((∫ ω, shortClockEndpointTV β d u x ω ^ 2 ∂disorderLaw) +
-          (∫ ω, ∑ w ∈ Polymer.endpoints x u,
-            (η ω w - ν w) ^ 2 ∂disorderLaw) *
+          (∫ ω, ∑ w ∈ Polymer.endpoints x u, (η ω w - ν w) ^ 2 ∂disorderLaw) *
             (∑ r ∈ Finset.Icc 1 (M - u), Polymer.sigmaSq β *
               (∫ ω, pointToPlane β 0 (M - u - r) 0 ω ^ 2 ∂disorderLaw))) := hraw
       _ ≤ F ^ 2 * (T + Ccoord * K) := by
         apply mul_le_mul_of_nonneg_left _ (sq_nonneg F)
         dsimp [T, Ccoord]
-        exact add_le_add le_rfl
-          (mul_le_mul_of_nonneg_left hcollision hCcoordnonneg)
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hcollision hCcoordnonneg)
   have hDprofInt : Integrable (fun ω => (X ω - Y ω) ^ 2) disorderLaw := by
     simpa [X, Y, η, ν] using hDprof.1
   have hDprofNonneg : 0 ≤ F ^ 2 * (T + Ccoord * K) := by positivity

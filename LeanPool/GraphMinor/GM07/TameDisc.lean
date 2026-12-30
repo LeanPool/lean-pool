@@ -149,6 +149,18 @@ private theorem radial_push_avoids_outer_set
     nlinarith [hun z, norm_nonneg z]
   linarith
 
+private theorem exists_disc_push_off_hdir (u : ℂ → ℝ) (hun : ∀ (z : ℂ), 1 ≤ u z) (m : ℂ → ℂ)
+    (hmz : ∀ (z : ℂ), z ≠ 0 → m z = ↑(‖z‖ * u z) * dirOf z) (z : ℂ) (hz : z ≠ 0) :
+    dirOf (m z) = dirOf z := by
+  classical
+  have h1 : 0 < ‖z‖ * u z := by
+    have := hun z
+    have := norm_pos_iff.mpr hz
+    positivity
+  have h5 : dirOf z ≠ 0 := fun h => by simpa [h] using norm_dirOf hz
+  rw [hmz z hz, dirOf_mul_pos h1 h5]
+  exact dirOf_of_norm_one (norm_dirOf hz)
+
 /-- **Pushing a disc off a closed set.** A closed disc `B` inside `E` lies in a slightly larger
 closed disc, which adds no point of `Z`, and whose boundary
 meets `B` only in points of `Z`. -/
@@ -210,14 +222,8 @@ theorem exists_disc_push_off {B E Z : Set T} (hB : IsClosedDisc B) (hE : IsClose
       abs_of_nonneg]
     have := hun z
     positivity
-  have hdir : ∀ z, z ≠ 0 → dirOf (m z) = dirOf z := fun z hz => by
-    have h1 : 0 < ‖z‖ * u z := by
-      have := hun z
-      have := norm_pos_iff.mpr hz
-      positivity
-    have h5 : dirOf z ≠ 0 := fun h => by simpa [h] using norm_dirOf hz
-    rw [hmz z hz, dirOf_mul_pos h1 h5]
-    exact dirOf_of_norm_one (norm_dirOf hz)
+  have hdir : ∀ z, z ≠ 0 → dirOf (m z) = dirOf z := fun z hz =>
+    exists_disc_push_off_hdir u hun m hmz z hz
   have hminj : Injective m := fun a b he => by
     exact radial_push_injective Z₁ m u hu hun hm0 hmne hnorm hdir a b he
   have hmr : ∀ z ∈ closedBall (0 : ℂ) 1, ‖m z‖ ≤ 3 / 2 := fun z hz => by
@@ -330,7 +336,7 @@ theorem exists_disc_push_off {B E Z : Set T} (hB : IsClosedDisc B) (hE : IsClose
     rw [h2]
     exact hZ₁pt z hz1 (hzero z hz1 h1)
   · rintro x ⟨hxb, hxZ⟩
-    obtain ⟨w, rfl⟩ : ∃ w : Circle, (p w).1 = x := by
+    obtain ⟨w, rfl⟩ : ∃ w : Circle, (p w).val = x := by
       obtain ⟨w, hw⟩ := p.surjective ⟨x, hxb⟩
       exact ⟨w, congrArg Subtype.val hw⟩
     have hw1 : ‖(w : ℂ)‖ = 1 := Circle.norm_coe w
@@ -355,7 +361,7 @@ theorem exists_disc_push_off {B E Z : Set T} (hB : IsClosedDisc B) (hE : IsClose
         simpa using h7⟩
       obtain ⟨w, rfl⟩ := hw
       rw [h2, hcp w]
-      exact (p w).2
+      exact (p w).property
     · exact absurd hxZ (disjoint_left.mp hDisj ⟨Surface.discBd_subset _ hxb, hxB⟩)
 
 omit [T2Space T] in
@@ -364,19 +370,19 @@ theorem closure_line_diff_ends {L : Set T} {u v : T} (hL : IsLineWithEnds L u v)
   obtain ⟨f, h0, h1⟩ := hL
   intro x hx
   obtain ⟨z, hz⟩ := f.surjective ⟨x, hx⟩
-  have hx' : x = (f z).1 := by rw [hz]
-  have hc : Continuous fun t : unitInterval => (f t).1 := continuous_subtype_val.comp f.continuous
+  have hx' : x = (f z).val := by rw [hz]
+  have hc : Continuous fun t : unitInterval => (f t).val := continuous_subtypeVal.comp f.continuous
   have hd : closure (Ioo (0 : unitInterval) 1) = univ := by
     rw [closure_Ioo zero_ne_one]
     ext t
     exact ⟨fun _ => trivial, fun _ => ⟨unitInterval.nonneg t, unitInterval.le_one t⟩⟩
-  have h2 : (fun t : unitInterval => (f t).1) z ∈ closure ((fun t : unitInterval =>
-    (f t).1) '' Ioo 0 1) :=
+  have h2 : (fun t : unitInterval => (f t).val) z ∈ closure ((fun t : unitInterval =>
+    (f t).val) '' Ioo 0 1) :=
     image_closure_subset_closure_image hc ⟨z, by rw [hd]; trivial, rfl⟩
   rw [hx']
   refine closure_mono ?_ h2
   rintro _ ⟨t, ht, rfl⟩
-  refine ⟨(f t).2, ?_⟩
+  refine ⟨(f t).property, ?_⟩
   rintro (he | he)
   · have := f.injective (Subtype.ext (he.trans h0.symm))
     exact ht.1.ne' this

@@ -148,12 +148,12 @@ theorem card_filter_isRightPerm :
       exact h _ (by simp)
   have hcard : Fintype.card {a : Fin (t + p) // t ≤ a.val} = p := by
     refine (Fintype.card_congr (α := {a : Fin (t + p) // t ≤ a.val}) (β := Fin p)
-      { toFun := fun a => ⟨a.1.val - t, by have := a.1.isLt; omega⟩
+      { toFun := fun a => ⟨a.val.val - t, by have := a.val.isLt; omega⟩
         invFun := fun r => ⟨Fin.natAdd t r, Nat.le_add_right t r⟩
         left_inv := fun a => by
           ext
           simp only [Fin.val_natAdd]
-          have := a.2
+          have := a.property
           omega
         right_inv := fun r => by
           ext
@@ -189,10 +189,10 @@ theorem symIdemRight_mul_single_mul_eq {K : Finset (Fin t)} {π π' : Perm (Fin 
     intro ρ hρ x y hxy
     rcases x with x | x <;> rcases y with y | y <;> simp only [Sum.elim_inl, Sum.elim_inr] at hxy
     · exact congrArg Sum.inl (Fin.castAdd_injective _ _ hxy)
-    · have := (hρ y).2 y.2
+    · have := (hρ y).2 y.property
       rw [← hxy, Fin.val_castAdd] at this
       exact absurd this (not_le.2 (Fin.is_lt _))
-    · have := (hρ x).2 x.2
+    · have := (hρ x).2 x.property
       rw [hxy, Fin.val_castAdd] at this
       exact absurd this (not_le.2 (Fin.is_lt _))
     · exact congrArg Sum.inr (Subtype.ext (Fin.castAdd_injective _ _ (ρ.injective hxy)))

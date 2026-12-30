@@ -113,7 +113,7 @@ theorem norm_wave_one (r : ℝ) : ‖wave 1 r‖ ≤ 6 := by
          have hu : Λ n ≤ 2 * Real.exp ((n : ℝ) / 2) := by linarith
          unfold amp; rw [div_one]
          apply (mul_le_mul_of_nonneg_right hu (exp_pos _).le).trans_eq
-         dsimp [b]; rw [mul_assoc, ← Real.exp_add, ← Real.exp_nat_mul]
+         dsimp [b]; rw [mul_assoc, ← Real.exp_add, ← Real.exp_natCast_mul]
          congr 2; ring
        _ ≤ 6 := by
          rw [tsum_mul_left, tsum_geometric_of_lt_one hb hlt]

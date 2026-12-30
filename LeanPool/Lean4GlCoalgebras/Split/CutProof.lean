@@ -176,7 +176,7 @@ structure Proof where
     | RuleApp.boxᵣ _ A _ =>
         (p α x).map (fun x ↦ f (r α x)) = [(fₙ (r α x)).D ∪ {Sum.inr A}]
   path : ∀ x, ∀ f : {f : ℕ → X // f 0 = x ∧ ∀ (n : ℕ), edge α (f n) (f (n + 1))},
-    ∀ n, ∃ m, (r α (f.1 (n + m))).isBox
+    ∀ n, ∃ m, (r α (f.val (n + m))).isBox
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def proves (𝕏 : Proof) (Δ : SplitSequent) : Prop := ∃ x : 𝕏.X, f (r 𝕏.α x) = Δ

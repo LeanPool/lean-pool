@@ -34,12 +34,12 @@ variable {M : Type*} [TopologicalSpace M]
 
 /-- The part of the second open submanifold inside the first, with its native subtype. -/
 def openRefinementPiece (U V : Opens M) : Opens U :=
-  ⟨{x : U | x.val ∈ V}, V.isOpen.preimage continuous_subtype_val⟩
+  ⟨{x : U | x.val ∈ V}, V.isOpen.preimage continuous_subtypeVal⟩
 
 /-- Closedness of the original second piece gives closedness of its actual inverse image. -/
 theorem isClosed_openRefinementPiece (U V : Opens M) (hV : IsClosed (V : Set M)) :
     IsClosed (openRefinementPiece U V : Set U) :=
-  hV.preimage continuous_subtype_val
+  hV.preimage continuous_subtypeVal
 
 /-- A closed refinement piece of a compact original piece is compact. -/
 theorem compactSpace_openRefinementPiece (U V : Opens M) [CompactSpace U]
@@ -87,7 +87,7 @@ theorem continuousSMul_openRefinement (U V : Opens M)
     letI := openRefinementMulAction U V hU hV
     ContinuousSMul G (openRefinementPiece U V) := by
   let := openRefinementMulAction U V hU hV
-  exact ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+  exact ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
 
 variable {VG HG : Type*} [NormedAddCommGroup VG] [NormedSpace ℝ VG]
   [TopologicalSpace HG] (IG : ModelWithCorners ℝ VG HG) [ChartedSpace HG G]
@@ -110,7 +110,7 @@ theorem contMDiffSMul_openRefinement (U V : Opens M)
     (fun p : G × openRefinementPiece U V ↦ p.1 • p.2.val)
   have hsub : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
-      (Subtype.val : openRefinementPiece U V → U) := contMDiff_subtype_val
+      (Subtype.val : openRefinementPiece U V → U) := contMDiff_subtypeVal
   exact contMDiff_fst.smul (hsub.comp contMDiff_snd)
 
 /-- Reversing the order of intersection retains the original ambient point. -/
@@ -126,13 +126,13 @@ def openRefinementDiffeomorph (U V : Opens M) :
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun x : openRefinementPiece U V ↦ x.val.val)
-    exact contMDiff_subtype_val.comp contMDiff_subtype_val
+    exact contMDiff_subtypeVal.comp contMDiff_subtypeVal
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun x : openRefinementPiece V U ↦ x.val.val)
-    exact contMDiff_subtype_val.comp contMDiff_subtype_val
+    exact contMDiff_subtypeVal.comp contMDiff_subtypeVal
 
 omit [TopologicalSpace G] in
 /-- The two specified restricted actions agree through the actual refinement diffeomorphism. -/
@@ -168,8 +168,8 @@ theorem cotangentDiffeomorph_openRefinement (U V : Opens M)
       mfderiv I I (fun y : openRefinementPiece A B ↦ y.val.val) x =
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     have h := mfderiv_comp (I := I) (I' := I) (I'' := I) x
-      ((contMDiff_subtype_val (U := A) (n := ∞)).mdifferentiable (by simp) x.val)
-      ((contMDiff_subtype_val (U := openRefinementPiece A B) (n := ∞)).mdifferentiable
+      ((contMDiff_subtypeVal (U := A) (n := ∞)).mdifferentiable (by simp) x.val)
+      ((contMDiff_subtypeVal (U := openRefinementPiece A B) (n := ∞)).mdifferentiable
         (by simp) x)
     rw [mfderiv_openSubtypeVal, mfderiv_openSubtypeVal] at h
     apply ContinuousLinearMap.ext
@@ -178,7 +178,7 @@ theorem cotangentDiffeomorph_openRefinement (U V : Opens M)
   have hderiv (y : Q) : mfderiv I I e.symm y =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     have h := mfderiv_comp (I := I) (I' := I) (I'' := I) y
-      ((contMDiff_subtype_val.comp contMDiff_subtype_val :
+      ((contMDiff_subtypeVal.comp contMDiff_subtypeVal :
         ContMDiff I I ∞ (fun x : P ↦ x.val.val)).mdifferentiable (by simp) (e.symm y))
       (e.symm.mdifferentiable (by simp) y)
     change mfderiv I I (fun x : Q ↦ x.val.val) y =

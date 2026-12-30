@@ -60,7 +60,8 @@ theorem schurLowerJacobian_real_det {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ)
     (hT : ∀ i j, j < i → T i j = 0) :
     ((Matrix.toLin' (schurLowerJacobian T)).restrictScalars ℝ).det =
       vandermondeWeight (fun i => T i i) := by
-  rw [LinearMap.det_restrictScalars, LinearMap.det_toLin', Algebra.norm_complex_eq]
+  rw [LinearMap.det_restrictScalars, Matrix.toLin'_apply', Matrix.det_mulVecLin,
+    Algebra.norm_complex_eq]
   exact schurLowerJacobian_normSq_det T hT
 
 end

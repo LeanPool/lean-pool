@@ -47,7 +47,7 @@ theorem exists_inv_of_isEmbedding {X : Type u} {Y : Type v} [TopologicalSpace X]
     have : (range f).domRestrict (fun z => if hz : z ∈ range f then E.symm ⟨z, hz⟩ else x₀) =
         fun z : range f => E.symm z := by
       ext z
-      simp [Set.domRestrict, z.2]
+      simp [Set.domRestrict, z.property]
     rw [this]
     exact E.symm.continuous
   · have hm : f t ∈ range f := ⟨t, rfl⟩
@@ -161,19 +161,19 @@ theorem exists_inv_of_compact {T : Type v} [TopologicalSpace T] [T2Space T] {K :
   by_cases hne : K.Nonempty
   · have : CompactSpace K := isCompact_iff_compactSpace.mp hK
     have : Nonempty K := hne.to_subtype
-    have hemb : IsEmbedding (fun x : K => f x.1) :=
-      ((hf.comp continuous_subtype_val).isClosedEmbedding
-        fun x y h => Subtype.ext (hinj x.2 y.2 h)).isEmbedding
+    have hemb : IsEmbedding (fun x : K => f x.val) :=
+      ((hf.comp continuous_subtypeVal).isClosedEmbedding
+        fun x y h => Subtype.ext (hinj x.property y.property h)).isEmbedding
     obtain ⟨f', hc, hl⟩ := exists_inv_of_isEmbedding hemb
-    have hr : range (fun x : K => f x.1) = f '' K := by
+    have hr : range (fun x : K => f x.val) = f '' K := by
       ext y
       constructor
       · rintro ⟨x, rfl⟩
-        exact ⟨x.1, x.2, rfl⟩
+        exact ⟨x.val, x.property, rfl⟩
       · rintro ⟨x, hx, rfl⟩
         exact ⟨⟨x, hx⟩, rfl⟩
     rw [hr] at hc
-    exact ⟨fun y => (f' y).1, continuous_subtype_val.comp_continuousOn hc,
+    exact ⟨fun y => (f' y).val, continuous_subtypeVal.comp_continuousOn hc,
       fun x hx => congrArg Subtype.val (hl ⟨x, hx⟩)⟩
   · refine ⟨fun _ => 0, continuousOn_const, fun x hx => absurd ⟨x, hx⟩ hne⟩
 

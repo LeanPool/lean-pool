@@ -97,7 +97,7 @@ lemma meas_exists {m : ℕ} {X : Fin m → ℝ} {Z : Type*} [TopologicalSpace Z]
   let g : Lv X × Icc u v → Z := fun q => f q.1 q.2
   have hg : Continuous g :=
     hf.comp_continuous (f := fun q : Lv X × Icc u v => ((q.1 : Fin m × ℝ), (q.2 : ℝ)))
-      (by fun_prop) fun q => ⟨q.1.2, hu.trans_le q.2.2.1, q.2.2.2.trans_lt hv⟩
+      (by fun_prop) fun q => ⟨q.1.property, hu.trans_le q.2.property.1, q.2.property.2.trans_lt hv⟩
   have h1 : IsClosed (Prod.fst '' (g ⁻¹' C)) :=
     isClosedMap_fst_of_compactSpace _ (hC.preimage hg)
   have h2 :
@@ -228,9 +228,10 @@ theorem exists_kept (E : D.Quads h P) (T : Strips R U h P) {t₀ η₀ : ℝ}
     div_le_self hη₀.le (by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)])
   let G : ℕ → Set (Fin D.m × ℝ) := fun m =>
     ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ (q.1 : ℝ) < q.2 ∧ (q.2 : ℝ) < 1 },
-      Mid E t₀ (ε m) q.1.1 q.1.2
+      Mid E t₀ (ε m) q.val.1 q.val.2
   have hGm : ∀ m, MeasurableSet (G m) := fun m =>
-    .iUnion fun q => meas_Mid E T H (hε m) ((hε' m).trans hη₀') q.2.1 q.2.2.1 q.2.2.2
+    .iUnion fun q => meas_Mid E T H (hε m) ((hε' m).trans hη₀') q.property.1 q.property.2.1
+        q.property.2.2
   have hmono : Monotone G := fun m m' hmm =>
     iUnion_mono fun q ℓ hℓ =>
       ⟨hℓ.1, hℓ.2.1, hℓ.2.2.1, fun y hy j hj =>
@@ -316,7 +317,7 @@ theorem exists_kept (E : D.Quads h P) (T : Strips R U h P) {t₀ η₀ : ℝ}
     ⟨ε m, hε m, hε' m, G m, hGm m, iUnion_subset fun q ℓ hℓ => hℓ.1, ?_, fun ℓ hℓ => ?_⟩
   · exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hm.le)
   · obtain ⟨q, hq⟩ := mem_iUnion.1 hℓ
-    exact ⟨_, _, q.2.1, q.2.2.1, q.2.2.2, hq⟩
+    exact ⟨_, _, q.property.1, q.property.2.1, q.property.2.2, hq⟩
 
 theorem true_end (E : D.Quads h P) (T : Strips R U h P) (hn : (n : ZMod p) = 0)
     {t₀ η t a b y₁ y₂ : ℝ} (H : Fine R hn U h P t₀ η t) {ℓ : Fin D.m × ℝ}
@@ -421,10 +422,10 @@ lemma meas_aT (r : ℝ) : MeasurableSet {ℓ | ℓ ∈ Lv D.XH ∧ r < aT R hn E
       ⋃ a : Fin D.m,
         ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ r < q.1 ∧ (q.2 : ℝ) < 1 },
           {ℓ : Fin D.m × ℝ | ℓ.1 = a} ∩
-            ({ℓ | ℓ ∈ Lv D.XH ∧ ∀ s ∈ Ioc (0 : ℝ) q.1.2, lp D.qh (ℓ, s) ∈ F^[n] ⁻¹' U} ∩
+            ({ℓ | ℓ ∈ Lv D.XH ∧ ∀ s ∈ Ioc (0 : ℝ) q.val.2, lp D.qh (ℓ, s) ∈ F^[n] ⁻¹' U} ∩
               {ℓ |
                 ℓ ∈ Lv D.XH ∧
-                  ∃ y ∈ Icc (q.1.1 : ℝ) q.1.2,
+                  ∃ y ∈ Icc (q.val.1 : ℝ) q.val.2,
                     (lp D.qh (ℓ, y), E.zt ℓ y) ∈ PR R hn P t (D.hs a) ×ˢ (im ⁻¹' Iic η)}) :=
     by
     ext ℓ
@@ -464,10 +465,10 @@ lemma meas_aT (r : ℝ) : MeasurableSet {ℓ | ℓ ∈ Lv D.XH ∧ r < aT R hn E
               ⟨⟨h3.trans_le hy.1, hy.2.trans_lt h5⟩, fun s hs =>
                 h6 s ⟨hs.1, hs.2.trans hy.2⟩, h7, by linarith [H.le_η, H.η_le]⟩)⟩
   rw [h1]
-  refine .iUnion fun a => .iUnion fun q => (hc a).inter ((meas_dom T q.2.2.2).inter ?_)
+  refine .iUnion fun a => .iUnion fun q => (hc a).inter ((meas_dom T q.property.2.2).inter ?_)
   exact
     meas_exists (f := fun ℓ y => (lp D.qh (ℓ, y), E.zt ℓ y)) (cont_lp.prodMk (cont_zt E))
-      ((PR_closed T hn H _).prod (isClosed_Iic.preimage continuous_im)) q.2.1 q.2.2.2
+      ((PR_closed T hn H _).prod (isClosed_Iic.preimage continuous_im)) q.property.1 q.property.2.2
 
 lemma meas_bT (r : ℝ) : MeasurableSet {ℓ | ℓ ∈ Lv D.XH ∧ bT R hn E t₀ t ℓ < r} :=
   by
@@ -480,9 +481,9 @@ lemma meas_bT (r : ℝ) : MeasurableSet {ℓ | ℓ ∈ Lv D.XH ∧ bT R hn E t�
       ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ (q.2 : ℝ) < r ∧ (q.2 : ℝ) < 1 },
         ({ℓ |
             ℓ ∈ Lv D.XH ∧
-              ∃ y ∈ Icc (q.1.1 : ℝ) q.1.2,
+              ∃ y ∈ Icc (q.val.1 : ℝ) q.val.2,
                 lp D.qh (ℓ, y) ∈ (F^[n] ⁻¹' U)ᶜ ∪ ⋃ j, PR R hn P t j} \
-          {ℓ | ℓ ∈ Lv D.XH ∧ ¬aT R hn E t₀ t ℓ < q.1.1}) :=
+          {ℓ | ℓ ∈ Lv D.XH ∧ ¬aT R hn E t₀ t ℓ < q.val.1}) :=
     by
     ext ℓ
     simp only [mem_iUnion]
@@ -507,11 +508,11 @@ lemma meas_bT (r : ℝ) : MeasurableSet {ℓ | ℓ ∈ Lv D.XH ∧ bT R hn E t�
   rw [h1]
   refine
     MeasurableSet.iUnion fun q =>
-      MeasurableSet.diff (meas_exists cont_lp hC q.2.1 q.2.2.2) ?_
+      MeasurableSet.diff (meas_exists cont_lp hC q.property.1 q.property.2.2) ?_
   have h2 :
-    {ℓ | ℓ ∈ Lv D.XH ∧ ¬aT R hn E t₀ t ℓ < q.1.1} =
+    {ℓ | ℓ ∈ Lv D.XH ∧ ¬aT R hn E t₀ t ℓ < q.val.1} =
       Lv D.XH ∩
-        ⋂ m : ℕ, {ℓ | ℓ ∈ Lv D.XH ∧ (q.1.1 : ℝ) - 1 / ((m : ℝ) + 1) < aT R hn E t₀ t ℓ} :=
+        ⋂ m : ℕ, {ℓ | ℓ ∈ Lv D.XH ∧ (q.val.1 : ℝ) - 1 / ((m : ℝ) + 1) < aT R hn E t₀ t ℓ} :=
     by
     ext ℓ; simp only [mem_inter_iff, mem_iInter]
     constructor
@@ -546,16 +547,16 @@ lemma lift_P {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (i : ZMod
   obtain ⟨hm', hcov⟩ := (T.cov i).cover
   obtain ⟨G, h1, h2⟩ :=
     exists_lift₀ hcov hJ hJo
-      ⟨fun y : J => (⟨γ y, hm y y.2⟩ : ↥(U \ ⋃ j, K j)),
+      ⟨fun y : J => (⟨γ y, hm y y.property⟩ : ↥(U \ ⋃ j, K j)),
         (continuousOn_iff_continuous_domRestrict.1 hγ).subtype_mk _⟩
       ⟨c, hc⟩ (e := ⟨z, hz⟩) (Subtype.ext hzc)
   refine
-    ⟨fun y => if hy : y ∈ J then (G ⟨y, hy⟩).1 else z, ?_, fun y hy => ?_, fun y hy => ?_,
+    ⟨fun y => if hy : y ∈ J then (G ⟨y, hy⟩).val else z, ?_, fun y hy => ?_, fun y hy => ?_,
       ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
     exact
-      (continuous_subtype_val.comp G.continuous).congr fun y => by simp [Set.domRestrict]
-  · simp only [hy, dite_true]; exact (G ⟨y, hy⟩).2
+      (continuous_subtypeVal.comp G.continuous).congr fun y => by simp [Set.domRestrict]
+  · simp only [hy, dite_true]; exact (G ⟨y, hy⟩).property
   · simp only [hy, dite_true]; exact congrArg Subtype.val (h2 ⟨y, hy⟩)
   · simp [hc, h1]
 
@@ -568,10 +569,10 @@ lemma P_unique {A : Type*} [TopologicalSpace A] (i : ZMod p) {s : Set A}
   obtain ⟨hm', hcov⟩ := (T.cov i).cover
   have : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.1 hs
   have h3 :=
-    hcov.eq_of_comp_eq (g₁ := fun y : s => (⟨φ y, hφm y y.2⟩ : S (h i))) (g₂ := fun y : s =>
-      ⟨ψ y, hψm y y.2⟩) ((continuousOn_iff_continuous_domRestrict.1 hφ).subtype_mk _)
+    hcov.eq_of_comp_eq (g₁ := fun y : s => (⟨φ y, hφm y y.property⟩ : S (h i))) (g₂ := fun y : s =>
+      ⟨ψ y, hψm y y.property⟩) ((continuousOn_iff_continuous_domRestrict.1 hφ).subtype_mk _)
       ((continuousOn_iff_continuous_domRestrict.1 hψ).subtype_mk _)
-      (by funext y; exact Subtype.ext (he y y.2)) ⟨c, hc⟩ (Subtype.ext h0)
+      (by funext y; exact Subtype.ext (he y y.property)) ⟨c, hc⟩ (Subtype.ext h0)
   exact fun y hy => congrArg Subtype.val (congrFun h3 ⟨y, hy⟩)
 
 theorem exists_covers (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinAt R U h P t₀) :
@@ -583,28 +584,28 @@ theorem exists_covers (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinAt R U h P 
 end Strips
 
 omit [NeZero p] in
-lemma disk_over (Y : R.Disk) {z : ℂ} (hz : z ∈ Y.1.2) : F^[n] z ∈ R.W Y.1.1 := by
-  obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1] at hz;
-  exact (connectedComponentIn_subset _ _ hz : z ∈ F^[n] ⁻¹' R.W Y.1.1)
+lemma disk_over (Y : R.Disk) {z : ℂ} (hz : z ∈ Y.val.2) : F^[n] z ∈ R.W Y.val.1 := by
+  obtain ⟨u, hu, h1⟩ := Y.property; rw [← h1] at hz;
+  exact (connectedComponentIn_subset _ _ hz : z ∈ F^[n] ⁻¹' R.W Y.val.1)
 
 omit [NeZero p] in
-lemma disk_open (Y : R.Disk) : IsOpen Y.1.2 := by
-  obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1]
+lemma disk_open (Y : R.Disk) : IsOpen Y.val.2 := by
+  obtain ⟨u, hu, h1⟩ := Y.property; rw [← h1]
   exact ((R.nbds.cell _).isOpen.preimage (R.dbl.cont.iterate n)).connectedComponentIn
 
 omit [NeZero p] in
-lemma disk_comp (Y : R.Disk) {z : ℂ} (hz : z ∈ Y.1.2) :
-    Y.1.2 = connectedComponentIn (F^[n] ⁻¹' R.W Y.1.1) z :=
+lemma disk_comp (Y : R.Disk) {z : ℂ} (hz : z ∈ Y.val.2) :
+    Y.val.2 = connectedComponentIn (F^[n] ⁻¹' R.W Y.val.1) z :=
   by
-  obtain ⟨u, hu, h1⟩ := Y.2
+  obtain ⟨u, hu, h1⟩ := Y.property
   have h2 := hz
   rw [← h1] at h2
   exact h1.symm.trans (connectedComponentIn_eq h2)
 
 omit [NeZero p] in
 /-- Disks that share a point coincide. -/
-lemma disk_unique {Y Y' : R.Disk} {z : ℂ} (h1 : z ∈ Y.1.2) (h2 : z ∈ Y'.1.2) : Y = Y' := by
-  have h3 : Y.1.1 = Y'.1.1 := by
+lemma disk_unique {Y Y' : R.Disk} {z : ℂ} (h1 : z ∈ Y.val.2) (h2 : z ∈ Y'.val.2) : Y = Y' := by
+  have h3 : Y.val.1 = Y'.val.1 := by
     by_contra hne; exact disjoint_left.1 (R.nbds.disj _ _ hne) (disk_over Y h1) (disk_over Y' h2)
   refine Subtype.ext (Prod.ext h3 ?_)
   rw [disk_comp Y h1, disk_comp Y' h2, h3]
@@ -643,27 +644,27 @@ omit [NeZero p] in
 lemma bdry (C : Covers R h P t₀) {γ : ℝ → ℂ} {y₀ : ℝ} (hγ : ContinuousAt γ y₀) {Y : R.Disk}
     (hY : InDisk R P t Y (γ y₀)) {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝 y₀)
     (hfree : ∀ᶠ y in l, ∀ Y', ¬InDisk R P t Y' (γ y)) :
-    ∃ z ∈ S (h Y.1.1), z.im = t ∧ C.Q Y z = γ y₀ :=
+    ∃ z ∈ S (h Y.val.1), z.im = t ∧ C.Q Y z = γ y₀ :=
   by
   have ht := H.pos
   have h1 := H.le_η
   have h2 := H.η_le
-  have hS0 : S t₀ ⊆ S (h Y.1.1) := S_mono (by linarith [H.thin.lt Y.1.1, H.thin.pos])
-  have hnot : F^[n] (γ y₀) ∉ Vt K P t Y.1.1 := fun h3 =>
+  have hS0 : S t₀ ⊆ S (h Y.val.1) := S_mono (by linarith [H.thin.lt Y.val.1, H.thin.pos])
+  have hnot : F^[n] (γ y₀) ∉ Vt K P t Y.val.1 := fun h3 =>
     by
-    have ho : IsOpen (Y.1.2 ∩ F^[n] ⁻¹' Vt K P t Y.1.1) :=
+    have ho : IsOpen (Y.val.2 ∩ F^[n] ⁻¹' Vt K P t Y.val.1) :=
       (disk_open Y).inter
-        (((T.cov _).collar.nhd t ht (by linarith [H.thin.lt Y.1.1])).preimage
+        (((T.cov _).collar.nhd t ht (by linarith [H.thin.lt Y.val.1])).preimage
           (R.dbl.cont.iterate n))
     obtain ⟨y, hy, hy'⟩ :=
       (hfree.and (hl (hγ.eventually_mem (ho.mem_nhds ⟨hY.1, h3⟩)))).exists
     exact hy Y ⟨hy'.1, Strips.Vt_sub_Vc _ hy'.2⟩
   have hT : γ y₀ ∉ Tn F K n := fun h3 =>
-    hnot (.inl ((R.nbds.inter Y.1.1).subset ⟨disk_over Y hY.1, h3⟩))
+    hnot (.inl ((R.nbds.inter Y.val.1).subset ⟨disk_over Y hY.1, h3⟩))
   have h4 : γ y₀ ∈ C.Q Y '' S t₀ := by
     rw [C.low Y t₀ H.thin.pos le_rfl]; exact ⟨⟨hY.1, Strips.Vc_sub_Vt (by linarith) _ hY.2⟩, hT⟩
   obtain ⟨z, hz, h5⟩ := h4
-  have h6 : P Y.1.1 z = F^[n] (γ y₀) := by rw [← h5, C.g_Q Y z (hS0 hz)]
+  have h6 : P Y.val.1 z = F^[n] (γ y₀) := by rw [← h5, C.g_Q Y z (hS0 hz)]
   have h7 := ((T.low_c H.thin (by linarith) hz).1 (h6 ▸ hY.2)).2
   refine ⟨z, hS0 hz, le_antisymm h7 (le_of_not_gt fun h8 => hnot ?_), h5⟩
   rw [← h6]; exact .inr ⟨z, ⟨hz.1, h8⟩, rfl⟩
@@ -672,11 +673,11 @@ omit [NeZero p] H in
 /-- Lifts of a curve in `U_N \ g⁻¹(𝒦)` to the annular cover at the disk where it starts. -/
 lemma lift_Q (C : Covers R h P t₀) {γ : ℝ → ℂ} {J : Set ℝ} (hJ : Convex ℝ J)
     (hJo : IsOpen J) (hγ : ContinuousOn γ J) (hm : ∀ y ∈ J, F^[n] (γ y) ∈ U \ ⋃ j, K j)
-    {Y : R.Disk} {c : ℝ} (hc : c ∈ J) {z : ℂ} (hz : z ∈ S (h Y.1.1)) (hzc : C.Q Y z = γ c) :
+    {Y : R.Disk} {c : ℝ} (hc : c ∈ J) {z : ℂ} (hz : z ∈ S (h Y.val.1)) (hzc : C.Q Y z = γ c) :
     ∃ φ, LiftOn h C.Q Y γ J φ ∧ φ c = z :=
   by
   obtain ⟨φ, h1, h2, h3, h4⟩ :=
-    T.lift_P Y.1.1 hJ hJo ((R.dbl.cont.iterate n).comp_continuousOn hγ) hm hc hz
+    T.lift_P Y.val.1 hJ hJo ((R.dbl.cont.iterate n).comp_continuousOn hγ) hm hc hz
       (by rw [← C.g_Q Y z hz, hzc]; rfl)
   refine ⟨φ, ⟨h1, h2, ?_⟩, h4⟩
   exact
@@ -692,30 +693,30 @@ same, or it ends high.
 -/
 lemma gap_end (C : Covers R h P t₀) {γ : ℝ → ℂ} {d : ℝ} (hγ : ContinuousAt γ d)
     {Y Y' : R.Disk} (hY' : InDisk R P t Y' (γ d)) {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝 d)
-    (hfree : ∀ᶠ y in l, ∀ Y', ¬InDisk R P t Y' (γ y)) {w : ℂ} (hw : w ∈ S (h Y.1.1))
-    (hwd : C.Q Y w = γ d) : (Y' = Y ∧ w.im = t) ∨ h Y.1.1 - η < w.im :=
+    (hfree : ∀ᶠ y in l, ∀ Y', ¬InDisk R P t Y' (γ y)) {w : ℂ} (hw : w ∈ S (h Y.val.1))
+    (hwd : C.Q Y w = γ d) : (Y' = Y ∧ w.im = t) ∨ h Y.val.1 - η < w.im :=
   by
   have ht := H.pos
   have h1 := H.le_η
   have h2 := H.η_le
-  have hP : P Y.1.1 w = F^[n] (γ d) := by rw [← hwd, C.g_Q Y w hw]
-  have h3 : P Y.1.1 w ∈ Vc K P t Y'.1.1 := hP ▸ hY'.2
+  have hP : P Y.val.1 w = F^[n] (γ d) := by rw [← hwd, C.g_Q Y w hw]
+  have h3 : P Y.val.1 w ∈ Vc K P t Y'.val.1 := hP ▸ hY'.2
   rcases H.sep _ _ w hw (Strips.Vc_sub_Vt (by linarith) _ h3) with h4 | h4
   · left
     have hw0 : w ∈ S t₀ := ⟨hw.1, by linarith⟩
     obtain ⟨h5, h6⟩ := (T.low_c H.thin (by linarith) hw0).1 h3
-    have h7 : γ d ∈ Y.1.2 :=
+    have h7 : γ d ∈ Y.val.2 :=
       by
       have : C.Q Y w ∈ C.Q Y '' S t₀ := ⟨w, hw0, rfl⟩
       rw [C.low Y t₀ H.thin.pos le_rfl, hwd] at this; exact this.1.1
     have h8 := disk_unique hY'.1 h7
     subst h8
     obtain ⟨z, hz, hzt, hzd⟩ := bdry T H C hγ hY' hl hfree
-    have h9 : P Y'.1.1 z = P Y'.1.1 w := by rw [← C.g_Q _ z hz, hzd, hP]
+    have h9 : P Y'.val.1 z = P Y'.val.1 w := by rw [← C.g_Q _ z hz, hzd, hP]
     refine ⟨rfl, ?_⟩
     rw [← hzt];
     exact
-      (T.cov _).collar.height ⟨hz.1, by rw [hzt]; linarith [H.thin.lt Y'.1.1]⟩
+      (T.cov _).collar.height ⟨hz.1, by rw [hzt]; linarith [H.thin.lt Y'.val.1]⟩
         (S_mono (H.thin.lt _).le hw0) h9
   · exact .inr h4
 
@@ -841,7 +842,7 @@ structure Walk (R : Frame F x₀ K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ �
   lift : ℕ → ℝ → ℂ
   lift_on : ∀ i < N, LiftOn h C.Q (src i) γ (J i) (lift i)
   lift_start : ∀ i < N, (lift i (c i)).im = t
-  lift_end : ∀ i < N, (tgt i).isSome → h (src i).1.1 - η < (lift i (d i)).im
+  lift_end : ∀ i < N, (tgt i).isSome → h (src i).val.1 - η < (lift i (d i)).im
 
 /-- `(c, d)` is a gap of the passages in `[a, b]` that is not trivial. -/
 def NT (R : Frame F x₀ K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ → ℂ) {t₀ : ℝ}
@@ -1004,7 +1005,7 @@ lemma finite_NT {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Ioo 0 1)) {a b : ℝ}
             (show t₀ / 2 ∈ Icc _ _ from
               ⟨by simp only [comp_apply]; rw [hφc]; linarith, by
                 simp only [comp_apply]
-                linarith [H.thin.lt Y.1.1]⟩)
+                linarith [H.thin.lt Y.val.1]⟩)
         simp only [comp_apply] at hy'
         refine
           ⟨y, ⟨lt_of_le_of_ne hy.1 (by rintro rfl; rw [hφc] at hy'; linarith), hy.2⟩,

@@ -60,13 +60,13 @@ private theorem iUnion_subtype_subset {d : ℕ} {ι : Type*} {s : Set ι}
     (⋃ i : Subtype (fun j : ι => j ∈ s), U (i : ι)) ⊆ W := by
   intro x hx
   rcases Set.mem_iUnion.mp hx with ⟨i, hxi⟩
-  exact hsub (i : ι) i.2 hxi
+  exact hsub (i : ι) i.property hxi
 
 private theorem pairwiseDisjoint_subtype {d : ℕ} {ι : Type*} {s : Set ι}
     {U : ι → Set (Vec d)} (hdisj : s.PairwiseDisjoint U) :
     Pairwise (Disjoint on fun i : s => U (i : ι)) := by
   intro i j hij
-  exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+  exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
 
 /-- The relative volumes of a countable disjoint family exhausting `W` up to a null set
 sum to one.  This is independent of ellipticity and response values. -/
@@ -76,14 +76,14 @@ theorem tsum_volumeRatio_eq_one {d : ℕ} {ι : Type*} {s : Set ι} (hs : s.Coun
     (hWvol : (volume W).toReal ≠ 0)
     (hmeas : ∀ i ∈ s, MeasurableSet (U i)) (hsub : ∀ i ∈ s, U i ⊆ W)
     (hdisj : s.PairwiseDisjoint U) (hnull : volume (W \ ⋃ i ∈ s, U i) = 0) :
-    ∑' i : s, (volume (U i.1)).toReal / (volume W).toReal = 1 := by
+    ∑' i : s, (volume (U i.val)).toReal / (volume W).toReal = 1 := by
   classical
   have : Countable s := hs.to_subtype
   let S : Set (Vec d) := ⋃ i : Subtype (fun j : ι => j ∈ s), U (i : ι)
   have hSsub : S ⊆ W := by
     dsimp [S]
     exact iUnion_subtype_subset hsub
-  have hSmeas : ∀ i : s, MeasurableSet (U (i : ι)) := fun i => hmeas (i : ι) i.2
+  have hSmeas : ∀ i : s, MeasurableSet (U (i : ι)) := fun i => hmeas (i : ι) i.property
   have hSdisj : Pairwise (Disjoint on fun i : s => U (i : ι)) :=
     pairwiseDisjoint_subtype hdisj
   have hSnull : volume (W \ S) = 0 := by
@@ -105,15 +105,15 @@ theorem tsum_volumeRatio_eq_one {d : ℕ} {ι : Type*} {s : Set ι} (hs : s.Coun
     dsimp [S]
     exact MeasureTheory.measure_iUnion hSdisj hSmeas
   have hfinite : ∀ i : s, volume (U (i : ι)) ≠ ⊤ := fun i =>
-    volume_piece_ne_top_of_subset (W := W) (V := U (i : ι)) (hsub (i : ι) i.2)
+    volume_piece_ne_top_of_subset (W := W) (V := U (i : ι)) (hsub (i : ι) i.property)
   have hvolReal : (volume W).toReal = ∑' i : s, (volume (U (i : ι))).toReal := by
     calc
       (volume W).toReal = (volume S).toReal := by rw [hSvolume]
-      _ = (∑' i : s, volume (U i.1)).toReal := by rw [hUnionMeasure]
+      _ = (∑' i : s, volume (U i.val)).toReal := by rw [hUnionMeasure]
       _ = ∑' i : s, (volume (U (i : ι))).toReal :=
           ENNReal.tsum_toReal_eq hfinite
   calc
-    ∑' i : s, (volume (U i.1)).toReal / (volume W).toReal
+    ∑' i : s, (volume (U i.val)).toReal / (volume W).toReal
         = (∑' i : s, (volume (U (i : ι))).toReal) / (volume W).toReal := by
           rw [tsum_div_const]
     _ = (volume W).toReal / (volume W).toReal := by rw [hvolReal]
@@ -148,11 +148,11 @@ theorem tendsto_remainder_volumeRatio_zero {d : ℕ} {ι : Type*} {s : Set ι}
         (volume (W \ ⋃ i ∈ F, U (i : ι))).toReal / (volume W).toReal =
           1 - ∑ i ∈ F, w i := by
     intro F
-    have hmeasF : ∀ i ∈ F, MeasurableSet (U (i : ι)) := fun i _hi => hmeas (i : ι) i.2
-    have hsubF : ∀ i ∈ F, U (i : ι) ⊆ W := fun i _hi => hsub (i : ι) i.2
+    have hmeasF : ∀ i ∈ F, MeasurableSet (U (i : ι)) := fun i _hi => hmeas (i : ι) i.property
+    have hsubF : ∀ i ∈ F, U (i : ι) ⊆ W := fun i _hi => hsub (i : ι) i.property
     have hdisjF : (F : Set s).PairwiseDisjoint fun i : s => U (i : ι) := by
       intro i _hi j _hj hij
-      exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+      exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
     have hsplit :=
       sum_volumeRatio_add_remainder_eq_one (F := F) (W := W)
         (U := fun i : s => U (i : ι)) hWvol hmeasF hsubF hdisjF
@@ -187,9 +187,9 @@ open scoped BigOperators
 
 private theorem pairwiseDisjoint_subtype_finset {d : ℕ} {ι : Type*} {s : Set ι}
     {U : ι → Set (Vec d)} (hdisj : s.PairwiseDisjoint U) (F : Finset s) :
-    (F : Set s).PairwiseDisjoint fun i : s => U i.1 := by
+    (F : Set s).PairwiseDisjoint fun i : s => U i.val := by
   intro i _hi j _hj hij
-  exact hdisj i.2 j.2 (fun h => hij (Subtype.ext h))
+  exact hdisj i.property j.property (fun h => hij (Subtype.ext h))
 
 /-- Countable subadditivity of the scalar response, proved from the integrated
 summability and finite-defect statements. -/
@@ -204,10 +204,10 @@ theorem responseJ_le_countableWeightedSum {d : ℕ}
       ∑' i : s, (volume (U i)).toReal / (volume W).toReal * ResponseJ (U i) p q a := by
   classical
   let term : s → ℝ :=
-    fun i => (volume (U i.1)).toReal / (volume W).toReal * ResponseJ (U i.1) p q a
+    fun i => (volume (U i.val)).toReal / (volume W).toReal * ResponseJ (U i.val) p q a
   let defect : Finset s → ℝ :=
     fun F =>
-      (volume (W \ ⋃ i ∈ F, U i.1)).toReal / (volume W).toReal *
+      (volume (W \ ⋃ i ∈ F, U i.val)).toReal / (volume W).toReal *
         (lam⁻¹ * (Lam ^ 2 * vecNormSq p + vecNormSq q))
   have htermSummable : Summable term := by
     dsimp [term]
@@ -222,7 +222,7 @@ theorem responseJ_le_countableWeightedSum {d : ℕ}
   have hremLimit :
       Tendsto
         (fun F : Finset s =>
-          (volume (W \ ⋃ i ∈ F, U i.1)).toReal / (volume W).toReal)
+          (volume (W \ ⋃ i ∈ F, U i.val)).toReal / (volume W).toReal)
         atTop (nhds 0) :=
     tendsto_remainder_volumeRatio_zero hs hWvol hmeas hsub hdisj hnull
   have hdefectLimit : Tendsto defect atTop (nhds 0) := by
@@ -238,13 +238,13 @@ theorem responseJ_le_countableWeightedSum {d : ℕ}
   have hfinite :
       ∀ F : Finset s, ResponseJ W p q a ≤ ∑ i ∈ F, term i + defect F := by
     intro F
-    have hopenF : ∀ i ∈ F, IsOpen (U i.1) := fun i _hi => hopen i.1 i.2
-    have hsubF : ∀ i ∈ F, U i.1 ⊆ W := fun i _hi => hsub i.1 i.2
-    have hdisjF : (F : Set s).PairwiseDisjoint fun i : s => U i.1 :=
+    have hopenF : ∀ i ∈ F, IsOpen (U i.val) := fun i _hi => hopen i.val i.property
+    have hsubF : ∀ i ∈ F, U i.val ⊆ W := fun i _hi => hsub i.val i.property
+    have hdisjF : (F : Set s).PairwiseDisjoint fun i : s => U i.val :=
       pairwiseDisjoint_subtype_finset hdisj F
     have h :=
       responseJ_le_weightedSum_add_remainder
-        (F := F) (W := W) (U := fun i : s => U i.1)
+        (F := F) (W := W) (U := fun i : s => U i.val)
         hWopen hWvol hopenF hsubF hdisjF hEll p q
     simpa [term, defect] using h
   have hrightLimit :

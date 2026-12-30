@@ -41,7 +41,7 @@ theorem isEmbedding_realEvaluation [T35Space X] : IsEmbedding (realEvaluation (X
       intro U hxU hU
       obtain ⟨f, hf, hfx, hfU⟩ :=
         CompletelyRegularSpace.completely_regular_isOpen x U hU hxU
-      let g : C(X, ℝ) := ⟨fun y ↦ (f y : ℝ), continuous_subtype_val.comp hf⟩
+      let g : C(X, ℝ) := ⟨fun y ↦ (f y : ℝ), continuous_subtypeVal.comp hf⟩
       refine ⟨{z | z g ≠ 1}, ?_, isOpen_ne_fun (continuous_apply g) continuous_const, ?_⟩
       · change (f x : ℝ) ≠ 1
         rw [hfx]
@@ -80,7 +80,7 @@ theorem continuous_unit : Continuous (unit : X → HewittRealcompactification X)
 /-- A Tychonoff space embeds into its Hewitt realcompactification. -/
 theorem isEmbedding_unit [T35Space X] :
     IsEmbedding (unit : X → HewittRealcompactification X) :=
-  IsEmbedding.of_comp continuous_unit continuous_subtype_val isEmbedding_realEvaluation
+  IsEmbedding.of_comp continuous_unit continuous_subtypeVal isEmbedding_realEvaluation
 
 /-- The canonical image is dense. -/
 theorem denseRange_unit : DenseRange (unit : X → HewittRealcompactification X) := by
@@ -91,7 +91,7 @@ theorem denseRange_unit : DenseRange (unit : X → HewittRealcompactification X)
 
 /-- Real coordinates extend every original continuous real-valued function. -/
 def extend (f : C(X, ℝ)) : C(HewittRealcompactification X, ℝ) :=
-  ⟨fun z ↦ z.val f, (continuous_apply f).comp continuous_subtype_val⟩
+  ⟨fun z ↦ z.val f, (continuous_apply f).comp continuous_subtypeVal⟩
 
 /-- A coordinate extension takes the prescribed values on original points. -/
 theorem extend_unit (f : C(X, ℝ)) (x : X) : extend f (unit x) = f x := rfl

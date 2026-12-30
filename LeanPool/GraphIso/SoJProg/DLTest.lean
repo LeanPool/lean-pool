@@ -177,7 +177,7 @@ theorem domA_eq_none_iff (e : V ≃ Fin v) (c : Array ℕ) (x : List V) (t : ℕ
     exact this
   · intro h u
     rw [card_cls1_comp_equiv, ← cntA_eq]
-    exact h (e u) (e u).2
+    exact h (e u) (e u).isLt
 
 end Arrays
 
@@ -196,7 +196,7 @@ theorem decList_map_val {V : Type*} {v : ℕ} (e : V ≃ Fin v) (y : List (Fin v
   induction y with
   | nil => rfl
   | cons a y ih =>
-    simp only [List.map_cons, decList, List.filterMap_cons, a.2, dite_true] at ih ⊢
+    simp only [List.map_cons, decList, List.filterMap_cons, a.isLt, dite_true] at ih ⊢
     rw [ih]
 
 theorem mem_tuplesLt {β : Type*} [DecidableEq β] {S : Finset β} {d : ℕ} {x : List β} :

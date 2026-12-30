@@ -749,7 +749,7 @@ components of the tree without the disks.
 def blocks : Amp.Blocks.{0, 0} G
     where
   B := { X : Set ℂ // IsX K φ o Y E X }
-  verts X := {v | ∃ q ∈ closure X.1 ∩ E, v = j (cp q)}
+  verts X := {v | ∃ q ∈ closure X.val ∩ E, v = j (cp q)}
   complete := by
     rintro ⟨X, hX⟩ _ ⟨q, hq, rfl⟩ _ ⟨q', hq', rfl⟩ hne
     exact

@@ -263,18 +263,13 @@ theorem QuantizationPatch.globalSymbolFunction_rightProductCutoff
       simp only [QuantizationPatch.rightProductCutoffWeight, QuantizationPatch.weight,
         ite_eq_left hy, ite_eq_left hx]
       congr 1
-      change ((B.input.cutoff (B.chart x) * A.input.cutoff (A.chart y) * τ : ℝ) : ℂ) =
-        ((A.input.cutoff (A.chart y) * B.input.cutoff (B.chart x) * τ : ℝ) : ℂ)
-      congr 1
-      ring
+      exact congrArg (fun k : ℝ ↦ ((k * τ : ℝ) : ℂ)) (mul_comm _ _)
     · have hnot : (x, y) ∉ q.source ∩ C.frame.baseSet ∩ D.frame.baseSet :=
         fun h ↦ hx (hsrc.mp h.1.1).2
-      simp only [ite_eq_right hnot, zero_apply]
-      simp [QuantizationPatch.rightProductCutoffWeight, QuantizationPatch.weight, hx]
+      simp [hnot, QuantizationPatch.rightProductCutoffWeight, QuantizationPatch.weight, hx]
   · have hnot : (x, y) ∉ q.source ∩ C.frame.baseSet ∩ D.frame.baseSet :=
       fun h ↦ hy (hsrc.mp h.1.1).1
-    simp only [ite_eq_right hnot, zero_apply]
-    simp [QuantizationPatch.rightProductCutoffWeight, QuantizationPatch.weight, hy]
+    simp [hnot, QuantizationPatch.rightProductCutoffWeight, QuantizationPatch.weight, hy]
 
 
 /-- The canonical finite cutoff sum has one scalar atlas weight times the given symbol. -/
@@ -328,5 +323,67 @@ theorem QuantizationPresentation.globalSymbolFunction_sum_rightProductCutoff
   -- Every term recovers the same p; only its original scalar weight varies.
   simp only [Finset.sum_apply, sum_apply, QuantizationPatch.globalSymbolFunction_rightProductCutoff]
   simp only [Complex.ofReal_sum, Finset.sum_smul]
+
+/-- The sum of the cutoff symbols acts by the weighted tensor map on each fiber. -/
+theorem QuantizationPresentation.globalSymbol_sum_rightProductCutoff_toLinearMap
+    [T2Space M] [T2Space N]
+    (A : QuantizationPresentation (n := m) (r := s₀) (q := s₁) F₀ F₁)
+    (B : QuantizationPresentation (n := n) (r := r) (q := r) E E)
+    (p : globalSymbolSpace (n := m) (r := s₀) (q := s₁) F₀ F₁ 1)
+    (ε : ℝ) (hε : 0 < ε) :
+    letI := euclideanProductChartedSpace (n := n) (m := m) M N
+    letI := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+    letI := externalTensorFiberNormedAddCommGroup (r := r) (s := s₀) E F₀
+    letI := externalTensorFiberNormedSpace (r := r) (s := s₀) E F₀
+    letI := externalTensorTopology (r := r) (s := s₀) E F₀
+    letI := externalTensorFiberBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+    letI := externalTensorVectorBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+    letI := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+    letI := externalTensorFiberNormedAddCommGroup (r := r) (s := s₁) E F₁
+    letI := externalTensorFiberNormedSpace (r := r) (s := s₁) E F₁
+    letI := externalTensorTopology (r := r) (s := s₁) E F₁
+    letI := externalTensorFiberBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+    letI := externalTensorVectorBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+    letI := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+    ∀ (y : N) (x : M)
+      (ξ : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) (x, y) →L[ℝ] ℝ),
+      let L (z : Fin A.size × Fin B.size) :=
+        (((A.patch z.1).toPiece p).rightProductCutoff
+        ((A.patch z.1).hasCompactSupport_localSymbol p.val) (B.patch z.2).chart
+        (B.patch z.2).chart_mem_atlas (B.patch z.2).input (B.patch z.2).sameFrameOutput
+        rfl ε hε)
+      let weight := ∑ i, ∑ j, (A.patch i).rightProductCutoffWeight (B.patch j) ε y x ξ
+      let η := (ξ.comp EuclideanSpace.finAddEquivProd.symm.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
+      ((∑ z, (L z).globalSymbol).val (x, y) ξ).toLinearMap = TensorProduct.map
+        (LinearMap.id : E x →ₗ[ℂ] E x) ((weight : ℂ) • (p.val y η).toLinearMap) := by
+  classical
+  let := euclideanProductChartedSpace (n := n) (m := m) M N
+  let := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+  let := externalTensorFiberNormedAddCommGroup (r := r) (s := s₀) E F₀
+  let := externalTensorFiberNormedSpace (r := r) (s := s₀) E F₀
+  let := externalTensorTopology (r := r) (s := s₀) E F₀
+  let := externalTensorFiberBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+  let := externalTensorVectorBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r) (s := s₀) E F₀
+  let := externalTensorFiberNormedAddCommGroup (r := r) (s := s₁) E F₁
+  let := externalTensorFiberNormedSpace (r := r) (s := s₁) E F₁
+  let := externalTensorTopology (r := r) (s := s₁) E F₁
+  let := externalTensorFiberBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+  let := externalTensorVectorBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r) (s := s₁) E F₁
+  intro y x ξ L weight η
+  have hsum : (∑ z, (L z).globalSymbol).val = ∑ i, ∑ j, (L (i, j)).globalSymbolFunction := by
+    simp only [Submodule.coe_sum, Fintype.sum_prod_type]
+    rfl
+  apply TensorProduct.ext
+  ext u v
+  change (∑ z, (L z).globalSymbol).val (x, y) ξ (u ⊗ₜ[ℂ] v) =
+    TensorProduct.map LinearMap.id ((weight : ℂ) • (p.val y η).toLinearMap) (u ⊗ₜ[ℂ] v)
+  rw [hsum, A.globalSymbolFunction_sum_rightProductCutoff B p ε hε y x ξ v u]
+  simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
+    TensorProduct.tmul_smul]
+  rfl
+
 
 end AtiyahSinger

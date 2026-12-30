@@ -36,7 +36,7 @@ and −1 on the last p coordinates, with an explicit adelic frame. -/
 @[simps J]
 noncomputable def hypSpace : Space E (p ⊕ p) (hypSigns p) :=
   -- At the finite places, c has norm −1 and traceElement has trace 1.
-  let c := Weil.normNegOne.1.1
+  let c := Weil.normNegOne.val.val
   let traceElement : 𝔸f E := traceOneAdele
   { J := fromBlocks 0 1 1 0
     x := mkAdelicGL
@@ -76,8 +76,8 @@ entries have integral finite part. -/
     (M : Matrix m n _) := (∀ w,
   (M.map (evalInf w))ᴴ * M.map (evalInf w) = 1) ∧ ∀ i k, (M i k).2 ∈ Ô E
 
-lemma isOrthoIntegral_hypSpace : IsOrthoIntegral (hypSpace E p).x.1 ∧ IsOrthoIntegral (hypSpace E
-  p).x⁻¹.1 := by simp [hypSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem]; grind
+lemma isOrthoIntegral_hypSpace : IsOrthoIntegral (hypSpace E p).x.val ∧ IsOrthoIntegral (hypSpace E
+  p).x⁻¹.val := by simp [hypSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem]; grind
 
 omit [WeilData E] in
 lemma IsOrthoIntegral.of_stdForm s :

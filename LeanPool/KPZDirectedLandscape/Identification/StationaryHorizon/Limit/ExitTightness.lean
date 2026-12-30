@@ -177,7 +177,7 @@ theorem exit_tightness (a y : ℝ) {ε : ℝ} (hε : 0 < ε) :
   let E₁ : Set Ω := {ω | ∃ (z : ℝ) (hz : z ≤ T), lppBarrier ((n + 1 : ℕ) : ℝ) m B (T - z) <
     lastPassage (fun i => W i ω) ⟨(z, T), hz⟩}
   let E₂ : Set Ω := {ω | m₂ * (Real.sqrt (T' : ℝ) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-    |lastPassage (fun i => W i ω) (horizontalInterval T' T'.2) -
+    |lastPassage (fun i => W i ω) (horizontalInterval T' T'.val_nonneg) -
       2 * Real.sqrt ((n + 1 : ℝ) * (T' : ℝ))|}
   let E₃ : Set Ω := R ⁻¹' (growthSet a C)ᶜ
   have hsub : {ω | ∃ x : ℝ, exitRadius a C m B m₂ y < |x| ∧
@@ -218,20 +218,21 @@ theorem exit_tightness (a y : ℝ) {ε : ℝ} (hε : 0 < ε) :
     have hguard0 : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ 0 ≤ T := by
       rw [airySheetPhysicalStart_eq_scale, hT]; simp only [mul_zero, zero_div]; linarith
     have hint : (⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ 0, T), hguard0⟩ :
-        TimeInterval) = horizontalInterval T' T'.2 :=
+        TimeInterval) = horizontalInterval T' T'.val_nonneg :=
       Subtype.ext (Prod.ext (by simp [airySheetPhysicalStart, horizontalInterval]) rfl)
     have hS0 : preliminaryAirySheet (fun i => W i ω) (0, y) = s * (lastPassage (fun i => W i ω)
-        (horizontalInterval T' T'.2) - 2 * s ^ 3 - 2 * y * s) := by
+        (horizontalInterval T' T'.val_nonneg) - 2 * s ^ 3 - 2 * y * s) := by
       rw [preliminaryAirySheet_apply (fun i => W i ω) 0 y hguard0]
       simp only [PNat.mk_coe]
       rw [hsqrtN, ← hs_def, hint, sub_zero]
     obtain ⟨hop1, hop2⟩ := onePoint_eq_scale n T
     rw [← hs_def] at hop1 hop2
     have h2' : ¬ m₂ * (Real.sqrt T * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => W i ω) (horizontalInterval T' T'.2) -
+        |lastPassage (fun i => W i ω) (horizontalInterval T' T'.val_nonneg) -
           2 * Real.sqrt ((n + 1 : ℝ) * T)| := h2
     rw [hop1, hop2] at h2'
-    have hS0le := start_lower (ℓ := lastPassage (fun i => W i ω) (horizontalInterval T' T'.2))
+    have hS0le := start_lower (ℓ := lastPassage (fun i => W i ω)
+        (horizontalInterval T' T'.val_nonneg))
       hs1 hm₂ hT (by rw [hT]; exact hTpos) h2'
     -- the initial path
     have hRg : R ω ∈ growthSet a C := by simpa [E₃] using h3

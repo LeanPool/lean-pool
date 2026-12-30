@@ -81,11 +81,11 @@ private theorem sum_toFinset_eq_finsum_rankOne {Z : Set E} (hZ : PolytopeSet Z) 
 /-- The flags `H ≤ G` of ranks `(i, j)`, grouped by the smaller face `H`. -/
 private theorem natCard_flag_eq_finsum_lower {Z : Set E} (hZ : PolytopeSet Z) (i j : ℕ) :
     (Nat.card {p : Face Z × Face Z // p.1.rank = i ∧ p.2.rank = j ∧ p.1 ≤ p.2} : ℤ) =
-      ∑ᶠ H : {H : Face Z // H.rank = i}, (Nat.card {G : Face Z // G.rank = j ∧ H.1 ≤ G} : ℤ) := by
+      ∑ᶠ H : {H : Face Z // H.rank = i}, (Nat.card {G : Face Z // G.rank = j ∧ H.val ≤ G} : ℤ) := by
   have := hZ.finite_face
   have := Fintype.ofFinite {H : Face Z // H.rank = i}
   let f : {p : Face Z × Face Z // p.1.rank = i ∧ p.2.rank = j ∧ p.1 ≤ p.2} →
-      {H : Face Z // H.rank = i} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {H : Face Z // H.rank = i} := fun p ↦ ⟨p.val.1, p.property.1⟩
   have hfib : Nat.card {p : Face Z × Face Z // p.1.rank = i ∧ p.2.rank = j ∧ p.1 ≤ p.2} =
       ∑ᶠ H : {H : Face Z // H.rank = i}, Nat.card {p // f p = H} := by
     rw [finsum_eq_sum_of_fintype, ← Nat.card_sigma]
@@ -93,8 +93,9 @@ private theorem natCard_flag_eq_finsum_lower {Z : Set E} (hZ : PolytopeSet Z) (i
   rw [hfib, Nat.cast_finsum]
   refine finsum_congr fun H ↦ congrArg _ (Nat.card_congr ?_)
   exact
-    { toFun := fun p ↦ ⟨p.1.1.2, p.1.2.2.1, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2⟩
-      invFun := fun G ↦ ⟨⟨(H.1, G.1), H.2, G.2.1, G.2.2⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2, p.val.property.2.1,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2⟩
+      invFun := fun G ↦ ⟨⟨(H.val, G.val), H.property, G.property.1, G.property.2⟩, rfl⟩
       left_inv := fun ⟨⟨⟨H', G⟩, hp⟩, hH⟩ ↦ by subst hH; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -127,8 +128,8 @@ whose edges correspond to the faces of rank `3` of `X` through `w`. -/
 private theorem exists_vertexFigure_edges (hX : PolytopeSet X) (hw : w ∈ extremePoints ℝ X) :
     ∃ Y : Set E, PolytopeSet Y ∧
       ∃ Φ : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ≃ {H : Face Y // H.rank = 1},
-        (∀ K, Nat.card {L : Face Y // L.rank = 2 ∧ (Φ K).1 ≤ L} =
-          Nat.card {G : Face X // G.rank = 3 ∧ (K.1 : Set E) ⊆ G}) ∧
+        (∀ K, Nat.card {L : Face Y // L.rank = 2 ∧ (Φ K).val ≤ L} =
+          Nat.card {G : Face X // G.rank = 3 ∧ (K.val : Set E) ⊆ G}) ∧
         Nat.card {L : Face Y // L.rank = 2} =
           Nat.card {G : Face X // G.rank = 3 ∧ w ∈ (G : Set E)} := by
   let top : Face X := ⟨X, IsFaceOf.self hX.convex⟩
@@ -140,23 +141,24 @@ private theorem exists_vertexFigure_edges (hX : PolytopeSet X) (hw : w ∈ extre
   let hcorr : ∀ k : ℕ, {K : Face X // K.rank = k + 1 ∧ w ∈ (K : Set E)} ≃
       {H : Face Y // H.rank = k} := fun k ↦
     let e₀ : {K : Face X // K.rank = k + 1 ∧ w ∈ (K : Set E)} ≃
-        {H : Set.Icc vf top // H.1.rank = k + 1} :=
+        {H : Set.Icc vf top // H.val.rank = k + 1} :=
       { toFun := fun K ↦
-          ⟨⟨K.1, singleton_subset_iff.2 K.2.2, K.1.isFaceOf.isExtreme.subset⟩, K.2.1⟩
-        invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1 rfl⟩
+          ⟨⟨K.val, singleton_subset_iff.2 K.property.2, K.val.isFaceOf.isExtreme.subset⟩,
+              K.property.1⟩
+        invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1 rfl⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
     e₀.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ by
       have := hΨ H
-      change (Ψ H).rank + vf.rank = H.1.rank at this
-      change H.1.rank = k + 1 ↔ (Ψ H).rank = k
+      change (Ψ H).rank + vf.rank = H.val.rank at this
+      change H.val.rank = k + 1 ↔ (Ψ H).rank = k
       omega)
   refine ⟨Y, hY, hcorr 1, fun K ↦ ?_, Nat.card_congr (hcorr 2).symm⟩
   have h := natCard_rank_ge_orderIso_Icc Ψ hΨ
-    ⟨K.1, singleton_subset_iff.2 K.2.2, K.1.isFaceOf.isExtreme.subset⟩ 2
+    ⟨K.val, singleton_subset_iff.2 K.property.2, K.val.isFaceOf.isExtreme.subset⟩ 2
   refine h.trans (Nat.card_congr (Equiv.subtypeEquivRight fun G ↦ ?_))
-  change G.rank = 2 + vf.rank ∧ (K.1 : Set E) ⊆ G ∧ (G : Set E) ⊆ X ↔
-    G.rank = 3 ∧ (K.1 : Set E) ⊆ G
+  change G.rank = 2 + vf.rank ∧ (K.val : Set E) ⊆ G ∧ (G : Set E) ⊆ X ↔
+    G.rank = 3 ∧ (K.val : Set E) ⊆ G
   rw [hvfrk]
   exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, G.isFaceOf.isExtreme.subset⟩⟩
 
@@ -240,23 +242,23 @@ the edges `K` of the four-polytope `X` through the vertex `w`. -/
 theorem two_mul_facetExcess_sub_degreeExcess (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (hw : w ∈ extremePoints ℝ X) :
     2 * facetExcess X w - degreeExcess X w =
-      ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.1 : Set E) := by
+      ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.val : Set E) := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}
   obtain ⟨Y, hY, Φ, hdeg, hedges⟩ := hX.exists_vertexFigure_edges hw
   -- the number of facets through an edge `K` at `w` is the degree of its vertex in `Y`
   have hφ : ∀ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)},
-      (Nat.card {G : Face X // G.rank = 4 ∧ (K.1 : Set E) ⊆ G} : ℤ) =
-        Nat.card {L : Face Y // L.rank = 2 ∧ (Φ K).1 ≤ L} := fun K ↦ by
-    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.2.1 hw K.2.2
+      (Nat.card {G : Face X // G.rank = 4 ∧ (K.val : Set E) ⊆ G} : ℤ) =
+        Nat.card {L : Face Y // L.rank = 2 ∧ (Φ K).val ≤ L} := fun K ↦ by
+    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.property.1 hw K.property.2
     rw [hdeg, hK, hX.natCard_facets_supset_edge_eq h4 hww']
   -- the degrees in `Y` sum to `2 f_1(Y)`
   have hsum : (∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)},
-      (Nat.card {G : Face X // G.rank = 4 ∧ (K.1 : Set E) ⊆ G} : ℤ)) =
+      (Nat.card {G : Face X // G.rank = 4 ∧ (K.val : Set E) ⊆ G} : ℤ)) =
         2 * Nat.card {L : Face Y // L.rank = 2} := by
     rw [finsum_congr hφ, finsum_comp_equiv Φ (f := fun H : {H : Face Y // H.rank = 1} ↦
-      (Nat.card {L : Face Y // L.rank = 2 ∧ H.1 ≤ L} : ℤ))]
+      (Nat.card {L : Face Y // L.rank = 2 ∧ H.val ≤ L} : ℤ))]
     rw [← hY.sum_toFinset_eq_finsum_rankOne
       (fun y ↦ (Nat.card {L : Face Y // L.rank = 2 ∧ y ∈ (L : Set E)} : ℤ)) _
       fun v ↦ congrArg _ (Nat.card_congr (Equiv.subtypeEquivRight fun L ↦
@@ -275,9 +277,9 @@ theorem degreeExcess_le_two_mul_facetExcess (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (hw : w ∈ extremePoints ℝ X) :
     degreeExcess X w ≤ 2 * facetExcess X w := by
   have h := hX.two_mul_facetExcess_sub_degreeExcess h4 hw
-  have : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.1 : Set E) :=
+  have : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.val : Set E) :=
     finsum_nonneg fun K ↦ by
-      obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.2.1 hw K.2.2
+      obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.property.1 hw K.property.2
       rw [hK]
       exact hX.edgeDefect_nonneg h4 hw hww'
   linarith
@@ -290,10 +292,10 @@ theorem facetExcess_eq_zero_of_degreeExcess_eq_zero (hX : PolytopeSet X)
   have h := hX.two_mul_facetExcess_sub_degreeExcess h4 hw
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}
-  have : ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.1 : Set E) ≤ 0 := by
+  have : ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)}, edgeDefect X (K.val : Set E) ≤ 0 := by
     rw [finsum_eq_sum_of_fintype]
     refine Finset.sum_nonpos fun K _ ↦ ?_
-    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.2.1 hw K.2.2
+    obtain ⟨w', hww', hK⟩ := exists_isEdge_of_mem hX K.property.1 hw K.property.2
     rw [hK, ← h0]
     exact hX.edgeDefect_le_degreeExcess h4 hw hww'
   have := hX.facetExcess_nonneg h4 hw
@@ -308,7 +310,7 @@ theorem sum_degreeExcess (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ 
 
 /-- **Part (d)**: `∑_K δ_K = z` over the edges `K`. -/
 theorem finsum_edgeDefect (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
-    ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.1 : Set E) = flagDefect X :=
+    ∑ᶠ K : {K : Face X // K.rank = 2}, edgeDefect X (K.val : Set E) = flagDefect X :=
   (hX.flagDefect_eq_finsum_edges h4).symm
 
 /-- **Part (d)**: `∑_w β_w = u + z`. The flags (vertex, facet), counted in
@@ -351,7 +353,7 @@ the two vertices of `K`. -/
 theorem finsum_edgeDefect_mul_sum_degreeExcess (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     ∑ᶠ K : {K : Face X // K.rank = 2},
-        edgeDefect X (K.1 : Set E) * (∑ᶠ x ∈ extremePoints ℝ (K.1 : Set E), degreeExcess X x) =
+        edgeDefect X (K.val : Set E) * (∑ᶠ x ∈ extremePoints ℝ (K.val : Set E), degreeExcess X x) =
       ∑ w ∈ hX.extremePoints_finite.toFinset,
         degreeExcess X w * (2 * facetExcess X w - degreeExcess X w) := by
   classical

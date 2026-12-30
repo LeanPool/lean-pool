@@ -91,7 +91,7 @@ theorem eq_zero_of_sum_tensorInclusion_mul_eq_zero (s : Finset ι) (x : ι → S
   have h1 := congrArg (S.tensorBasisRepr B) h
   rw [S.tensorBasisRepr_sum B, map_zero] at h1
   have h2 := congrArg (fun f : ι →₀ (S ⊗[K] L) ↦ f i) h1
-  simp only [Finsupp.finsetSum_apply, Finsupp.coe_zero, Pi.zero_apply] at h2
+  simp only [sum_apply, FunLike.coe_zero, Pi.zero_apply] at h2
   rw [Finset.sum_eq_single i (fun j _ hj ↦ Finsupp.single_eq_of_ne hj.symm)
     (fun hni ↦ absurd hi hni), Finsupp.single_eq_same] at h2
   exact h2

@@ -75,25 +75,25 @@ noncomputable def qamA (hφ : φ.IsFaithfulPosMap)
   letI : φ.IsFaithfulPosMap := hφ
   withMatrixQuantumCtx[φ]
   exact
-    (1 / (‖x.1‖ ^ 2 : ℂ)) •
-      (LinearMap.mulLeft ℂ (x.1 * φ.matrix) *
-        LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.1)))
+    (1 / (‖x.val‖ ^ 2 : ℂ)) •
+      (LinearMap.mulLeft ℂ (x.val * φ.matrix) *
+        LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.val)))
 
 theorem qamA_eq [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
     qamA hφ x =
       withMatrixQuantum[φ]
-        ((1 / (‖x.1‖ ^ 2 : ℂ)) •
-          (LinearMap.mulLeft ℂ (x.1 * φ.matrix) *
-            LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.1)))) := by
+        ((1 / (‖x.val‖ ^ 2 : ℂ)) •
+          (LinearMap.mulLeft ℂ (x.val * φ.matrix) *
+            LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.val)))) := by
   withMatrixQuantumCtx[φ]
   rfl
 
 theorem qamA.toMatrix [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
     withMatrixQuantum[φ]
       (hφ.toMatrix (qamA hφ x) =
-        (1 / ‖x.1‖ ^ 2 : ℂ) •
-          (x.1 * φ.matrix) ⊗ₖ
-            (hφ.matrixIsPosDef.rpow (1 / 2) * x.1 * hφ.matrixIsPosDef.rpow (1 / 2))ᴴᵀ) := by
+        (1 / ‖x.val‖ ^ 2 : ℂ) •
+          (x.val * φ.matrix) ⊗ₖ
+            (hφ.matrixIsPosDef.rpow (1 / 2) * x.val * hφ.matrixIsPosDef.rpow (1 / 2))ᴴᵀ) := by
   withMatrixQuantumCtx[φ]
   simp only [qamA_eq, _root_.map_smul, _root_.map_mul, LinearMap.mulLeft_toMatrix,
     LinearMap.matrix.mulRight_adjoint, LinearMap.mulRight_toMatrix,
@@ -101,20 +101,20 @@ theorem qamA.toMatrix [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
     hφ.matrixIsPosDef.1.eq, ← Matrix.mul_kronecker_mul, Matrix.one_mul,
     Matrix.mul_one]
   have :
-    (hφ.sig (1 / 2 + -1)) (x.1ᴴ * φ.matrix) =
-      (hφ.matrixIsPosDef.rpow (1 / 2) * x.1 *
+    (hφ.sig (1 / 2 + -1)) (x.valᴴ * φ.matrix) =
+      (hφ.matrixIsPosDef.rpow (1 / 2) * x.val *
           hφ.matrixIsPosDef.rpow (1 / 2))ᴴ :=
     calc
-      (hφ.sig (1 / 2 + -1)) (x.1ᴴ * φ.matrix) =
-          hφ.matrixIsPosDef.rpow (1 / 2) * x.1ᴴ * φ.matrix *
+      (hφ.sig (1 / 2 + -1)) (x.valᴴ * φ.matrix) =
+          hφ.matrixIsPosDef.rpow (1 / 2) * x.valᴴ * φ.matrix *
             hφ.matrixIsPosDef.rpow (-(1 / 2)) :=
         by simp only [Module.Dual.IsFaithfulPosMap.sig_apply, Matrix.mul_assoc]; norm_num
       _ =
-          hφ.matrixIsPosDef.rpow (1 / 2) * x.1ᴴ * hφ.matrixIsPosDef.rpow 1 *
+          hφ.matrixIsPosDef.rpow (1 / 2) * x.valᴴ * hφ.matrixIsPosDef.rpow 1 *
             hφ.matrixIsPosDef.rpow (-(1 / 2)) :=
         by simp only [Matrix.PosDef.rpow_one_eq_self]
       _ =
-          (hφ.matrixIsPosDef.rpow (1 / 2) * x.1 *
+          (hφ.matrixIsPosDef.rpow (1 / 2) * x.val *
               hφ.matrixIsPosDef.rpow (1 / 2))ᴴ := by
           simp only [Matrix.PosDef.rpow_mul_rpow, Matrix.conjTranspose_mul,
             (Matrix.PosDef.rpow.isPosDef _ _).1.eq, Matrix.mul_assoc]
@@ -124,13 +124,13 @@ theorem qamA.toMatrix [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
 @[reducible, instance]
 noncomputable def hasSmul.unitsMatrixNeZero : SMul ℂˣ { x : Matrix n n ℂ // x ≠ 0 }
     where smul α x :=
-    (⟨((α : ℂ) • x.1 : Matrix n n ℂ),
+    (⟨((α : ℂ) • x.val : Matrix n n ℂ),
         smul_ne_zero (Units.ne_zero α) x.property⟩ :
       { x : Matrix n n ℂ // x ≠ 0 })
 
 omit [Fintype n] [DecidableEq n] in
 private theorem hasSmul.units_matrix_ne_zero_coe (x : { x : Matrix n n ℂ // x ≠ 0 }) (α : ℂˣ) :
-    (α • x : { x : Matrix n n ℂ // x ≠ 0 }).1 = (α : ℂ) • x.1 :=
+    (α • x : { x : Matrix n n ℂ // x ≠ 0 }).val = (α : ℂ) • x.val :=
   rfl
 
 open Matrix
@@ -171,15 +171,15 @@ theorem qamA.is_idempotent [hφ : φ.IsFaithfulPosMap] (x : { x : Matrix n n ℂ
   simp_rw [Module.Dual.IsFaithfulPosMap.psi, _root_.map_smul, LinearEquiv.apply_symm_apply,
     smul_mul_smul, ← oneMapTranspose_symm_eq, ← _root_.map_mul]
   have hrank :
-      (((rankOne ℂ x.1 x.1 : L(ℍ)) : l(ℍ)) *
-          ((rankOne ℂ x.1 x.1 : L(ℍ)) : l(ℍ)) : l(ℍ)) =
-        (‖x.1‖ ^ 2 : ℂ) • ((rankOne ℂ x.1 x.1 : L(ℍ)) : l(ℍ)) := by
+      (((rankOne ℂ x.val x.val : L(ℍ)) : l(ℍ)) *
+          ((rankOne ℂ x.val x.val : L(ℍ)) : l(ℍ)) : l(ℍ)) =
+        (‖x.val‖ ^ 2 : ℂ) • ((rankOne ℂ x.val x.val : L(ℍ)) : l(ℍ)) := by
     ext y i j
     simp [mul_apply_eq_comp, inner_self_eq_norm_sq_to_K]
     ring
   rw [hrank]
   simp_rw [_root_.map_smul, smul_smul, mul_assoc]
-  have : (‖x.1‖ ^ 2 : ℂ) ≠ 0 :=
+  have : (‖x.val‖ ^ 2 : ℂ) ≠ 0 :=
   by simp_rw [ne_eq, sq_eq_zero_iff, Complex.ofReal_eq_zero, norm_eq_zero]; exact x.property
   simp_all
 
@@ -371,30 +371,30 @@ end Qam
 private theorem qam_A_is_sa_iff_aux5 [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
     withMatrixQuantum[φ]
       ((h :
-        (LinearMap.mulLeft ℂ φ.matrix).comp (|x.1ᴴ⟩⟨x.1ᴴ| : l(ℍ)) =
-          (LinearMap.mulRight ℂ φ.matrix).comp (|x.1⟩⟨x.1| : l(ℍ))) →
-      symmMap ℂ ℍ ℍ |x.1⟩⟨x.1| = |x.1⟩⟨x.1|) := by
+        (LinearMap.mulLeft ℂ φ.matrix).comp (|x.valᴴ⟩⟨x.valᴴ| : l(ℍ)) =
+          (LinearMap.mulRight ℂ φ.matrix).comp (|x.val⟩⟨x.val| : l(ℍ))) →
+      symmMap ℂ ℍ ℍ |x.val⟩⟨x.val| = |x.val⟩⟨x.val|) := by
   withMatrixQuantumCtx[φ]
   intro h
   have := hφ.matrixIsPosDef.invertible
   calc
-    symmMap ℂ ℍ ℍ |x.1⟩⟨x.1| =
-        (hφ.sig (-1)).toLinearMap ∘ₗ (|x.1ᴴ⟩⟨x.1ᴴ| : l(ℍ)) :=
+    symmMap ℂ ℍ ℍ |x.val⟩⟨x.val| =
+        (hφ.sig (-1)).toLinearMap ∘ₗ (|x.valᴴ⟩⟨x.valᴴ| : l(ℍ)) :=
       ?_
     _ =
         LinearMap.mulLeft ℂ φ.matrix ∘ₗ
-          LinearMap.mulRight ℂ φ.matrix⁻¹ ∘ₗ (|x.1ᴴ⟩⟨x.1ᴴ| : l(ℍ)) :=
+          LinearMap.mulRight ℂ φ.matrix⁻¹ ∘ₗ (|x.valᴴ⟩⟨x.valᴴ| : l(ℍ)) :=
       ?_
     _ =
         LinearMap.mulRight ℂ (φ.matrix⁻¹ : ℍ) ∘ₗ
-          LinearMap.mulRight ℂ φ.matrix ∘ₗ (|x.1⟩⟨x.1| : l(ℍ)) :=
+          LinearMap.mulRight ℂ φ.matrix ∘ₗ (|x.val⟩⟨x.val| : l(ℍ)) :=
       ?_
-    _ = (|x.1⟩⟨x.1| : l(ℍ)) := ?_
+    _ = (|x.val⟩⟨x.val| : l(ℍ)) := ?_
   · rw [symmMap_rankOne_apply, LinearMap.comp_rankOne, AlgEquiv.toLinearMap_apply]
     rw [show k ℍ = 0 by rfl]
     simp_rw [star_eq_conjTranspose]
-    rw [show (modAut (-(2 * (0 : ℝ)) - 1) x.1ᴴ) =
-        hφ.sig (-(2 * (0 : ℝ)) - 1) x.1ᴴ by rfl]
+    rw [show (modAut (-(2 * (0 : ℝ)) - 1) x.valᴴ) =
+        hφ.sig (-(2 * (0 : ℝ)) - 1) x.valᴴ by rfl]
     ring_nf
   · simp_rw [sig_eq_lmul_rmul, neg_neg, PosDef.rpow_one_eq_self, PosDef.rpow_neg_one_eq_inv_self,
       LinearMap.comp_assoc]
@@ -470,12 +470,12 @@ private theorem qam_A_is_sa_iff_aux3_aux6 [hφ : φ.IsFaithfulPosMap] (x : ℍ) 
 private theorem qam_A_is_sa_iff_aux4_aux6 [hφ : φ.IsFaithfulPosMap] (x' : { x : ℍ // x ≠ 0 })
     : withMatrixQuantum[φ]
       ((this :
-        inner ℂ x'.1 x'.1 • hφ.sig 1 x'.1 =
-          inner ℂ (hφ.sig 1 x'.1) x'.1 • x'.1) →
-      ∃ α : NNRealˣ, hφ.sig 1 x'.1 = (((α : NNReal) : ℝ) : ℂ) • x'.1) := by
+        inner ℂ x'.val x'.val • hφ.sig 1 x'.val =
+          inner ℂ (hφ.sig 1 x'.val) x'.val • x'.val) →
+      ∃ α : NNRealˣ, hφ.sig 1 x'.val = (((α : NNReal) : ℝ) : ℂ) • x'.val) := by
   withMatrixQuantumCtx[φ]
   intro this
-  let x : ℍ := x'.1
+  let x : ℍ := x'.val
   have hx : x ≠ 0 := x'.property
   let α : ℝ := ‖hφ.sig (1 / 2) x‖ ^ 2 / ‖x‖ ^ 2
   have hα' : 0 ≤ α := by
@@ -523,10 +523,10 @@ theorem sig_eq_self_iff_commute [hφ : φ.IsFaithfulPosMap] (x : ℍ) : hφ.sig 
 
 omit [Fintype n] [DecidableEq n] in
 private theorem qam_A_is_sa_iff_aux7 (x : { x : ℍ // x ≠ 0 }) (α : NNRealˣ) (β : ℂˣ)
-    (hx : x.1 = (star (β : ℂ) * (Real.sqrt ((α : NNReal) : ℝ) : ℂ)) • x.1ᴴ)
-    (hx2 : x.1 = ((β⁻¹ : ℂ) * (((Real.sqrt ((α : NNReal) : ℝ))⁻¹ : ℝ) : ℂ)) • x.1ᴴ) :
+    (hx : x.val = (star (β : ℂ) * (Real.sqrt ((α : NNReal) : ℝ) : ℂ)) • x.valᴴ)
+    (hx2 : x.val = ((β⁻¹ : ℂ) * (((Real.sqrt ((α : NNReal) : ℝ))⁻¹ : ℝ) : ℂ)) • x.valᴴ) :
     ‖(β : ℂ)‖ ^ 2 * ((α : NNReal) : ℝ) = 1 := by
-  have : x.1 - x.1 = 0 := sub_self _
+  have : x.val - x.val = 0 := sub_self _
   nth_rw 1 [hx] at this
   nth_rw 2 [hx2] at this
   simp_rw [← sub_smul, smul_eq_zero, ← star_eq_conjTranspose, star_eq_zero,
@@ -585,14 +585,14 @@ private theorem qam_A_is_sa_iff_aux9 (x : ℍ) (α : NNRealˣ) (β γ : ℂˣ)
 private theorem qam_A_is_sa_iff_aux5_aux6 [hφ : φ.IsFaithfulPosMap] (x' : { x : ℍ // x ≠ 0 })
     : withMatrixQuantum[φ]
       ((this :
-        inner ℂ x'.1 x'.1 • hφ.sig 1 x'.1 =
-          inner ℂ (hφ.sig 1 x'.1) x'.1 • x'.1) →
-      (h : symmMap ℂ ℍ ℍ |x'.1⟩⟨x'.1| = |x'.1⟩⟨x'.1|) →
-      (hh : x'.1.IsAlmostHermitian) → Commute φ.matrix x'.1) := by
+        inner ℂ x'.val x'.val • hφ.sig 1 x'.val =
+          inner ℂ (hφ.sig 1 x'.val) x'.val • x'.val) →
+      (h : symmMap ℂ ℍ ℍ |x'.val⟩⟨x'.val| = |x'.val⟩⟨x'.val|) →
+      (hh : x'.val.IsAlmostHermitian) → Commute φ.matrix x'.val) := by
   withMatrixQuantumCtx[φ]
   intro this h hh
   obtain ⟨α, hα⟩ := qam_A_is_sa_iff_aux4_aux6 x' this
-  have : hφ.sig (-1) x'.1ᴴ = (((α : NNReal) : ℝ) : ℂ) • x'.1ᴴ := by
+  have : hφ.sig (-1) x'.valᴴ = (((α : NNReal) : ℝ) : ℂ) • x'.valᴴ := by
     rw [← Module.Dual.IsFaithfulPosMap.sig_conjTranspose, hα, conjTranspose_smul, Complex.star_def,
       Complex.conj_ofReal]
   rw [Qam.RankOne.symmetric_eq, this] at h
@@ -622,11 +622,11 @@ private theorem qam_A_is_sa_iff_aux5_aux6 [hφ : φ.IsFaithfulPosMap] (x' : { x 
 
 private theorem qam_A_is_sa_iff_aux6 [hφ : φ.IsFaithfulPosMap] (x' : { x : ℍ // x ≠ 0 })
     : withMatrixQuantum[φ]
-      ((h : symmMap ℂ ℍ ℍ |x'.1⟩⟨x'.1| = |x'.1⟩⟨x'.1|) →
-      x'.1.IsAlmostHermitian ∧ Commute φ.matrix x'.1) := by
+      ((h : symmMap ℂ ℍ ℍ |x'.val⟩⟨x'.val| = |x'.val⟩⟨x'.val|) →
+      x'.val.IsAlmostHermitian ∧ Commute φ.matrix x'.val) := by
   withMatrixQuantumCtx[φ]
   intro h
-  let x : ℍ := x'.1
+  let x : ℍ := x'.val
   have hx : x ≠ 0 := x'.property
   have h' := h
   rw [← LinearEquiv.eq_symm_apply] at h'
@@ -678,22 +678,22 @@ private theorem qam_A_is_sa_iff_aux6 [hφ : φ.IsFaithfulPosMap] (x' : { x : ℍ
 theorem qamA.of_is_self_adjoint [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 })
     : withMatrixQuantum[φ]
       ((h : LinearMap.adjoint (qamA hφ x) = qamA hφ x) →
-      x.1.IsAlmostHermitian ∧ Commute φ.matrix x.1) := by
+      x.val.IsAlmostHermitian ∧ Commute φ.matrix x.val) := by
   withMatrixQuantumCtx[φ]
   intro h
   simp_rw [qamA_eq, LinearMap.adjoint_smul, Module.End.mul_eq_comp, LinearMap.adjoint_comp,
     LinearMap.adjoint_adjoint, LinearMap.matrix.mulLeft_adjoint, ← Module.End.mul_eq_comp, ←
     (LinearMap.commute_mulLeft_right _ _).eq, conjTranspose_mul, hφ.matrixIsPosDef.1.eq] at h
   have :
-    LinearMap.mulRight ℂ (φ.matrix * x.1) =
-      LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.1ᴴ)) := by
+    LinearMap.mulRight ℂ (φ.matrix * x.val) =
+      LinearMap.adjoint (LinearMap.mulRight ℂ (φ.matrix * x.valᴴ)) := by
     simp_rw [LinearMap.matrix.mulRight_adjoint, conjTranspose_mul, conjTranspose_conjTranspose,
       hφ.matrixIsPosDef.1.eq, sig_apply_matrix_hMul_posDef']
   nth_rw 1 [this] at h
   simp_rw [← rankOne_psi_transpose_to_lin, ← oneMapTranspose_eq, ← _root_.map_smul] at h
   simp only [(AlgEquiv.injective _).eq_iff, (LinearEquiv.injective _).eq_iff,
     (StarAlgEquiv.injective _).eq_iff] at h
-  have thisss : 1 / (‖x.1‖ : ℂ) ^ 2 ≠ 0 := by
+  have thisss : 1 / (‖x.val‖ : ℂ) ^ 2 ≠ 0 := by
     simp_rw [ne_eq, div_eq_zero_iff, one_ne_zero, false_or, sq_eq_zero_iff,
       Complex.ofReal_eq_zero, norm_eq_zero]
     exact x.property
@@ -710,15 +710,15 @@ theorem qamA.of_is_self_adjoint [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x 
   exact qam_A_is_sa_iff_aux6 x h'
 
 theorem qamA.is_self_adjoint_of [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) (hx₁ :
-    x.1.IsAlmostHermitian)
-    (hx₂ : Commute φ.matrix x.1) : withMatrixQuantum[φ] (LinearMap.adjoint (qamA hφ x) =
+    x.val.IsAlmostHermitian)
+    (hx₂ : Commute φ.matrix x.val) : withMatrixQuantum[φ] (LinearMap.adjoint (qamA hφ x) =
       qamA hφ x) := by
   withMatrixQuantumCtx[φ]
   simp_rw [qamA_eq, LinearMap.adjoint_smul, Module.End.mul_eq_comp, LinearMap.adjoint_comp,
     LinearMap.adjoint_adjoint, LinearMap.matrix.mulLeft_adjoint, ← Module.End.mul_eq_comp, ←
     (LinearMap.commute_mulLeft_right _ _).eq, conjTranspose_mul, hφ.matrixIsPosDef.1.eq]
   obtain ⟨α, y, ⟨hxy, hy⟩⟩ := hx₁
-  have : 1 / (‖x.1‖ : ℂ) ^ 2 ≠ 0 := by
+  have : 1 / (‖x.val‖ : ℂ) ^ 2 ≠ 0 := by
     simp_rw [ne_eq, div_eq_zero_iff, one_ne_zero, false_or, sq_eq_zero_iff,
       Complex.ofReal_eq_zero, norm_eq_zero]
     exact x.property
@@ -732,7 +732,7 @@ theorem qamA.is_self_adjoint_of [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x 
 theorem qamA.is_self_adjoint_iff [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
   withMatrixQuantum[φ]
     (LinearMap.adjoint (qamA hφ x) = qamA hφ x ↔
-      x.1.IsAlmostHermitian ∧ Commute φ.matrix x.1) := by
+      x.val.IsAlmostHermitian ∧ Commute φ.matrix x.val) := by
   withMatrixQuantumCtx[φ]
   exact ⟨fun h => qamA.of_is_self_adjoint x h, fun h => qamA.is_self_adjoint_of x h.1 h.2⟩
 
@@ -765,7 +765,7 @@ theorem qamA.edges [hφ : φ.IsFaithfulPosMap] (x : { x : ℍ // x ≠ 0 }) :
 theorem qamA.is_irreflexive_iff [hφ : φ.IsFaithfulPosMap] [Nontrivial n] (x : { x : ℍ // x ≠ 0 }) :
     withMatrixQuantum[φ]
       letI : Coalgebra ℂ ℍ := Coalgebra.ofFiniteDimensionalHilbertAlgebra
-      (Qam.reflIdempotent hφ (qamA hφ x) 1 = 0 ↔ x.1.trace = 0) := by
+      (Qam.reflIdempotent hφ (qamA hφ x) 1 = 0 ↔ x.val.trace = 0) := by
   withMatrixQuantumCtx[φ]
   let : Coalgebra ℂ ℍ := Coalgebra.ofFiniteDimensionalHilbertAlgebra
   simp_rw [qamA_eq, ← rankOne_toMatrix_transpose_psi_symm]
@@ -786,7 +786,7 @@ theorem qamA.is_irreflexive_iff [hφ : φ.IsFaithfulPosMap] [Nontrivial n] (x : 
 
 theorem qamA.is_almost_injective [hφ : φ.IsFaithfulPosMap] (x y : { x : ℍ // x ≠ 0 }) :
     withMatrixQuantum[φ]
-      (qamA hφ x = qamA hφ y ↔ ∃ α : ℂˣ, x.1 = (α : ℂ) • y.1) := by
+      (qamA hφ x = qamA hφ y ↔ ∃ α : ℂˣ, x.val = (α : ℂ) • y.val) := by
   withMatrixQuantumCtx[φ]
   simp_rw [qamA_eq, ← rankOne_toMatrix_transpose_psi_symm, ← _root_.map_smul, ←
     oneMapTranspose_symm_eq]
@@ -795,28 +795,28 @@ theorem qamA.is_almost_injective [hφ : φ.IsFaithfulPosMap] (x y : { x : ℍ //
     Function.Injective.eq_iff hφ.toMatrix.injective]
   have :
     ∀ x : { x : ℍ // x ≠ 0 },
-      (1 / (‖x.1‖ : ℂ) ^ 2) • (|x.1⟩⟨x.1| : l(ℍ)) =
-        |(1 / (‖x.1‖ : ℂ)) • x.1⟩⟨(1 / (‖x.1‖ : ℂ)) • x.1| := by
+      (1 / (‖x.val‖ : ℂ) ^ 2) • (|x.val⟩⟨x.val| : l(ℍ)) =
+        |(1 / (‖x.val‖ : ℂ)) • x.val⟩⟨(1 / (‖x.val‖ : ℂ)) • x.val| := by
     intro y
     symm
-    rw [show (1 / (‖y.1‖ : ℂ)) • y.1 =
-        star (1 / (‖y.1‖ : ℂ)) • y.1 by
+    rw [show (1 / (‖y.val‖ : ℂ)) • y.val =
+        star (1 / (‖y.val‖ : ℂ)) • y.val by
       simp [Complex.conj_ofReal]]
     rw [rankOne_lm_smul_smul]
     simp [Complex.conj_ofReal, sq]
   simp_rw [this, ContinuousLinearMap.coe_inj]
   constructor
   · intro h
-    have hxnorm : ((1 / (‖x.1‖ : ℂ)) • x.1) ≠ 0 := by
+    have hxnorm : ((1 / (‖x.val‖ : ℂ)) • x.val) ≠ 0 := by
       apply smul_ne_zero
       · simp [norm_ne_zero_iff.mpr x.property]
       · exact x.property
-    have hynorm : ((1 / (‖y.1‖ : ℂ)) • y.1) ≠ 0 := by
+    have hynorm : ((1 / (‖y.val‖ : ℂ)) • y.val) ≠ 0 := by
       apply smul_ne_zero
       · simp [norm_ne_zero_iff.mpr y.property]
       · exact y.property
     obtain ⟨α, hα⟩ := rankOne.ext_iff hxnorm hynorm h
-    let β := (‖x.1‖ : ℂ) * (α : ℂ) * (1 / (‖y.1‖ : ℂ))
+    let β := (‖x.val‖ : ℂ) * (α : ℂ) * (1 / (‖y.val‖ : ℂ))
     have : β ≠ 0 := by
       simp_rw [β, one_div]
       apply mul_ne_zero
@@ -841,7 +841,7 @@ theorem qamA.is_almost_injective [hφ : φ.IsFaithfulPosMap] (x y : { x : ℍ //
 theorem qamA.is_reflexive_iff [hφ : φ.IsFaithfulPosMap] [Nontrivial n] (x : { x : ℍ // x ≠ 0 }) :
     withMatrixQuantum[φ]
       letI : Coalgebra ℂ ℍ := Coalgebra.ofFiniteDimensionalHilbertAlgebra
-      (Qam.reflIdempotent hφ (qamA hφ x) 1 = 1 ↔ ∃ α : ℂˣ, x.1 = (α : ℂ) • φ.matrix⁻¹) := by
+      (Qam.reflIdempotent hφ (qamA hφ x) 1 = 1 ↔ ∃ α : ℂˣ, x.val = (α : ℂ) • φ.matrix⁻¹) := by
   withMatrixQuantumCtx[φ]
   let : Coalgebra ℂ ℍ := Coalgebra.ofFiniteDimensionalHilbertAlgebra
   simp_rw [qamA_eq, ← rankOne_toMatrix_transpose_psi_symm]
@@ -857,9 +857,9 @@ theorem qamA.is_reflexive_iff [hφ : φ.IsFaithfulPosMap] [Nontrivial n] (x : { 
   simp only [smul_smul]
   rw [rankOne.smul_right_to_left]
   have hstar :
-      star (star ((1 : ℂ) / (↑‖x.1‖ : ℂ) ^ 2) *
-          star (inner ℂ x.1 φ.matrix⁻¹)) =
-        ((1 : ℂ) / (↑‖x.1‖ : ℂ) ^ 2) * inner ℂ x.1 φ.matrix⁻¹ := by
+      star (star ((1 : ℂ) / (↑‖x.val‖ : ℂ) ^ 2) *
+          star (inner ℂ x.val φ.matrix⁻¹)) =
+        ((1 : ℂ) / (↑‖x.val‖ : ℂ) ^ 2) * inner ℂ x.val φ.matrix⁻¹ := by
     simp
   rw [hstar, ← rankOne.left_sub, rankOne.eq_zero_iff]
   have := hφ.matrixIsPosDef.invertible
@@ -869,11 +869,11 @@ theorem qamA.is_reflexive_iff [hφ : φ.IsFaithfulPosMap] [Nontrivial n] (x : { 
   constructor
   · intro h
     simp_rw [← h, smul_smul]
-    have : x.1.trace ≠ 0 := by
+    have : x.val.trace ≠ 0 := by
       intro h'
       rw [h', star_zero, MulZeroClass.mul_zero, zero_smul] at h
       exact hφ.matrixIsPosDef.inv.ne_zero h.symm
-    have : 1 / ↑‖x.1‖ ^ 2 * star x.1.trace ≠ 0 := by
+    have : 1 / ↑‖x.val‖ ^ 2 * star x.val.trace ≠ 0 := by
       apply mul_ne_zero
       · simp only [one_div, inv_eq_zero, ne_eq, sq_eq_zero_iff, Complex.ofReal_eq_zero,
           norm_eq_zero]
@@ -952,7 +952,7 @@ theorem qamA.isometric_starAlgEquiv_conj [hφ : φ.IsFaithfulPosMap]
       (∀ {f : ℍ ≃⋆ₐ[ℂ] ℍ}, StarAlgEquiv.IsIsometry f →
         f.toAlgEquiv.toLinearMap ∘ₗ qamA hφ x ∘ₗ f.symm.toAlgEquiv.toLinearMap =
           qamA hφ
-            ⟨f x.1,
+            ⟨f x.val,
               (LinearEquiv.map_ne_zero_iff f.toAlgEquiv.toLinearEquiv).mpr x.property⟩) := by
   withMatrixQuantumCtx[φ]
   intro f hf
@@ -980,28 +980,28 @@ theorem qamA.isometric_starAlgEquiv_conj [hφ : φ.IsFaithfulPosMap]
   have :=
     calc
       ((modAut (-(1 / 2)) : ℍ ≃ₐ[ℂ] ℍ) U) *
-            (rpow (1 / 2) * x.1 * rpow (1 / 2) *
+            (rpow (1 / 2) * x.val * rpow (1 / 2) *
               ((modAut (-(1 / 2)) : ℍ ≃ₐ[ℂ] ℍ) (U⁻¹ : unitaryGroup n ℂ))) =
-          rpow (1 / 2) * U * (rpow (-(1 / 2)) * rpow (1 / 2)) * x.1 *
+          rpow (1 / 2) * U * (rpow (-(1 / 2)) * rpow (1 / 2)) * x.val *
                 (rpow (1 / 2) * rpow (1 / 2)) *
               (U⁻¹ : unitaryGroup n ℂ) *
             rpow (-(1 / 2)) := by
           rw [show (modAut (-(1 / 2)) : ℍ ≃ₐ[ℂ] ℍ) = hφ.sig (-(1 / 2)) from rfl]
           simp only [Module.Dual.IsFaithfulPosMap.sig_apply, Matrix.mul_assoc, rpow, neg_neg]
-      _ = rpow (1 / 2) * U * x.1 * (φ.matrix * (U⁻¹ : unitaryGroup n ℂ)) * rpow (-(1 / 2)) := by
+      _ = rpow (1 / 2) * U * x.val * (φ.matrix * (U⁻¹ : unitaryGroup n ℂ)) * rpow (-(1 / 2)) := by
         rw [PosDef.rpow_mul_rpow, PosDef.rpow_mul_rpow,
           neg_add_cancel, PosDef.rpow_zero, Matrix.mul_one,
           add_halves, PosDef.rpow_one_eq_self, Matrix.mul_assoc]
         simp_rw [mul_assoc]
-      _ = rpow (1 / 2) * U * x.1 * (U⁻¹ : unitaryGroup n ℂ) * (rpow 1 * rpow (-(1 / 2))) := by
+      _ = rpow (1 / 2) * U * x.val * (U⁻¹ : unitaryGroup n ℂ) * (rpow 1 * rpow (-(1 / 2))) := by
         simp_rw [hU.eq, rpow, PosDef.rpow_one_eq_self, mul_assoc]
-      _ = rpow (1 / 2) * U * x.1 * (U⁻¹ : unitaryGroup n ℂ) * rpow (1 / 2) := by
+      _ = rpow (1 / 2) * U * x.val * (U⁻¹ : unitaryGroup n ℂ) * rpow (1 / 2) := by
         simp only [rpow, PosDef.rpow_mul_rpow]
         have : (1 : ℝ) + -(1 / 2 : ℝ) = 1 / 2 := by norm_num
         rw [this]
-  have hnorm : ‖(innerAutStarAlg U) x.1‖ = ‖x.1‖ := by
+  have hnorm : ‖(innerAutStarAlg U) x.val‖ = ‖x.val‖ := by
     rw [StarAlgEquiv.IsIsometry, isometry_iff_norm] at hf'
-    exact hf' x.1
+    exact hf' x.val
   rw [this, hnorm]
   simp_rw [innerAutStarAlg_apply, Matrix.mul_assoc, hU.eq, UnitaryGroup.inv_apply,
     unitaryGroup.star_coe_eq_coe_star]
@@ -1015,7 +1015,7 @@ theorem qamA.iso_iff [hφ : φ.IsFaithfulPosMap]
           (@Qam.Iso
             n _ _ φ (qamA hφ x) (qamA hφ y) ↔
           ∃ U : unitaryGroup n ℂ,
-            (∃ β : ℂˣ, x.1 = innerAut U ((β : ℂ) • y.1)) ∧ Commute φ.matrix U) := by
+            (∃ β : ℂˣ, x.val = innerAut U ((β : ℂ) • y.val)) ∧ Commute φ.matrix U) := by
   withMatrixQuantumCtx[φ]
   rw [Qam.iso_iff]
   simp_rw [← innerAutStarAlg_equiv_toLinearMap]

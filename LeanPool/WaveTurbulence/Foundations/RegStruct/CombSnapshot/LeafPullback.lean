@@ -36,7 +36,7 @@ theorem leafPairPullback_spec (f : GLeaf tree ↪ GLeaf G.tree)
 Sign preservation is literal equality of the node signs at the embedded leaves. -/
 @[expose] noncomputable def gardenOnLeafEmbedding (sig : Fin v → ℤˣ)
     (f : GLeaf tree ↪ GLeaf G.tree) (hc : ∀ ℓ, ∃ ℓ', f ℓ' = G.pair (f ℓ))
-    (hs : ∀ ℓ, nodeSign sig ℓ.1 = nodeSign G.sig (f ℓ).1) : Garden v where
+    (hs : ∀ ℓ, nodeSign sig ℓ.val = nodeSign G.sig (f ℓ).val) : Garden v where
   sig := sig
   tree := tree
   pair := leafPairPullback f hc
@@ -57,17 +57,17 @@ Sign preservation is literal equality of the node signs at the embedded leaves. 
       intro he
       apply hne
       exact f.injective ((leafPairPullback_spec f hc ℓ).trans he)
-    calc nodeSign sig (leafPairPullback f hc ℓ).1 =
-        nodeSign G.sig (f (leafPairPullback f hc ℓ)).1 := hs _
-      _ = nodeSign G.sig (G.pair (f ℓ)).1 :=
-        congrArg (fun a : GLeaf G.tree => nodeSign G.sig a.1) (leafPairPullback_spec f hc ℓ)
-      _ = -nodeSign G.sig (f ℓ).1 := G.pair_sign (f ℓ) ho
-      _ = -nodeSign sig ℓ.1 := congrArg Neg.neg (hs ℓ).symm
+    calc nodeSign sig (leafPairPullback f hc ℓ).val =
+        nodeSign G.sig (f (leafPairPullback f hc ℓ)).val := hs _
+      _ = nodeSign G.sig (G.pair (f ℓ)).val :=
+        congrArg (fun a : GLeaf G.tree => nodeSign G.sig a.val) (leafPairPullback_spec f hc ℓ)
+      _ = -nodeSign G.sig (f ℓ).val := G.pair_sign (f ℓ) ho
+      _ = -nodeSign sig ℓ.val := congrArg Neg.neg (hs ℓ).symm
 
 /-- Restricting a plain pairing-closed garden produces a plain garden. -/
 theorem gardenOnLeafEmbedding_plain (sig : Fin v → ℤˣ)
     (f : GLeaf tree ↪ GLeaf G.tree) (hc : ∀ ℓ, ∃ ℓ', f ℓ' = G.pair (f ℓ))
-    (hs : ∀ ℓ, nodeSign sig ℓ.1 = nodeSign G.sig (f ℓ).1) (hG : G.IsPlain) :
+    (hs : ∀ ℓ, nodeSign sig ℓ.val = nodeSign G.sig (f ℓ).val) (hG : G.IsPlain) :
     (gardenOnLeafEmbedding sig f hc hs).IsPlain := fun ℓ => hG (f ℓ)
 
 end WaveTurbulence.Comb

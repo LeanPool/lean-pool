@@ -159,8 +159,7 @@ lm:orig_space, lines 1069–1092. -/
 theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (P : Measure ProcessSample) [IsProbabilityMeasure P]
     (hMarginal : P.map processEnvironment = environmentLaw μ)
     (hShift : ∀ z : Lattice, P.map (processShift z) = P)
@@ -168,26 +167,19 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
     (hB : IsGeneralizedBusemann P processShift processEnvironment B)
     (hCoal : HasCoalescingRightmostPaths P B)
     (h : ℝ × ℝ)
-    (hPinned : ∀ᵐ a ∂P,
-      invariantCocycleTilt P processShift processEnvironment B hB a = h) :
-    let κ : Lattice → Kernel Environment (ℕ → Lattice) :=
-      fun u => condDistrib
+    (hPinned : ∀ᵐ a ∂P, invariantCocycleTilt P processShift processEnvironment B hB a = h) :
+    let κ : Lattice → Kernel Environment (ℕ → Lattice) := fun u => condDistrib
         (fun a : ProcessSample =>
           rightmostCocyclePath (fun x y => B x y a) u)
         processEnvironment P
-    ∃ q : Lattice → Environment → unitInterval → (ℕ → Lattice),
-      (∀ u : Lattice, Measurable
+    ∃ q : Lattice → Environment → unitInterval → (ℕ → Lattice), (∀ u : Lattice, Measurable
         (fun a : Environment × unitInterval => q u a.1 a.2)) ∧
       (∀ᵐ ω ∂environmentLaw μ, ∀ (u : Lattice) (s : unitInterval),
         IsLocallyRightmostGeodesic ω u (q u ω s) ∧
-        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE (q u ω s) γ ↔
-            ENNReal.ofReal (s : ℝ) ≤
-              (κ u) ω {η : ℕ → Lattice | pathSoutheastLE η γ})) ∧
-      (∀ᵐ (s : unitInterval) ∂(volume : Measure unitInterval),
-        0 < (s : ℝ) ∧
-        ∃ C : Lattice → Lattice → Environment → ℝ,
-          IsGeneralizedBusemann (environmentLaw μ)
+        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (q u ω s) γ ↔
+            ENNReal.ofReal (s : ℝ) ≤ (κ u) ω {η : ℕ → Lattice | pathSoutheastLE η γ})) ∧
+      (∀ᵐ (s : unitInterval) ∂(volume : Measure unitInterval), 0 < (s : ℝ) ∧
+        ∃ C : Lattice → Lattice → Environment → ℝ, IsGeneralizedBusemann (environmentLaw μ)
             (fun z ω => environmentTranslationEquiv z ω)
             (fun ω : Environment => ω) C ∧
           IsForwardMeasurable C ∧
@@ -196,8 +188,7 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
           ∀ᵐ ω ∂environmentLaw μ, ∀ u : Lattice,
             hasPassageDifferenceLimits ω (q u ω s) (fun x y => C x y ω)) := by
   classical
-  let κ : Lattice → Kernel Environment (ℕ → Lattice) :=
-    fun u => condDistrib
+  let κ : Lattice → Kernel Environment (ℕ → Lattice) := fun u => condDistrib
       (fun a : ProcessSample =>
         rightmostCocyclePath (fun x y => B x y a) u)
       processEnvironment P
@@ -216,25 +207,20 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
   let I : MeasurableSpace ProcessSample :=
     ⨅ z : Lattice, @MeasurableSpace.invariants ProcessSample mProc (processShift z)
   let : MeasurableSpace ProcessSample := mProc
-  let u : Fin 2 → ProcessSample → ℝ :=
-    fun i => P[B 0 (finiteEdgeStep i) | I]
+  let u : Fin 2 → ProcessSample → ℝ := fun i => P[B 0 (finiteEdgeStep i) | I]
   let Δ : ℕ → Finset Lattice := fun n =>
-    insert 0 (((Finset.Icc (0 : ℤ) (n : ℤ)).product
-      (Finset.Icc (0 : ℤ) (n : ℤ))).filter
+    insert 0 (((Finset.Icc (0 : ℤ) (n : ℤ)).product (Finset.Icc (0 : ℤ) (n : ℤ))).filter
         (fun x => x.1 + x.2 ≤ (n : ℤ)))
   have hTriangle := ae_uniform_recovering_cocycle_triangle_shape
     μ hmoment P hMarginal hShiftMP B hB.1 hB.2.2 hB.2.1
   change ∀ᵐ b ∂P, Tendsto (fun n : ℕ =>
-    (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _)
-      (fun x => |B 0 x b -
+    (Δ n).sup' (by dsimp [Δ]; exact Finset.insert_nonempty _ _) (fun x => |B 0 x b -
         (u 0 b * (x.1 : ℝ) + u 1 b * (x.2 : ℝ))|) / (n : ℝ))
       atTop (𝓝 0) at hTriangle
   change ∀ᵐ b ∂P, (-(u 0 b), -(u 1 b)) = h at hPinned
-  have hOriginalSlopes : ∀ᵐ b ∂P,
-      Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep 0) b / (n : ℝ))
+  have hOriginalSlopes : ∀ᵐ b ∂P, Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep 0) b / (n : ℝ))
         atTop (𝓝 (-h.1)) ∧
-      Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep 1) b / (n : ℝ))
-        atTop (𝓝 (-h.2)) := by
+      Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep 1) b / (n : ℝ)) atTop (𝓝 (-h.2)) := by
     filter_upwards [hTriangle, hPinned] with b ht hp
     have hu0 : u 0 b = -h.1 := by
       have he := congrArg Prod.fst hp
@@ -244,8 +230,7 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
       have he := congrArg Prod.snd hp
       dsimp at he
       linarith
-    have hAxis (i : Fin 2) :
-        Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep i) b / (n : ℝ))
+    have hAxis (i : Fin 2) : Tendsto (fun n : ℕ => B 0 (n • finiteEdgeStep i) b / (n : ℝ))
           atTop (𝓝 (u i b)) := by
       have hMem (n : ℕ) : n • finiteEdgeStep i ∈ Δ n := by
         have he : ((n : ℤ), (0 : ℤ)) ∈ Δ n :=
@@ -264,21 +249,14 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
   -- Encode the two axial limits as a Borel event before using the joint law.
   let Field := Lattice → Lattice → ℝ
   let E : Set (Environment × Field) :=
-    {a | Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 0) / (n : ℝ))
-        atTop (𝓝 (-h.1)) ∧
-      Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 1) / (n : ℝ))
-        atTop (𝓝 (-h.2))}
-  have hFieldCoord (x y : Lattice) :
-      Measurable (fun a : Environment × Field => a.2 x y) :=
-    (measurable_pi_apply y).comp
-      ((measurable_pi_apply x).comp measurable_snd)
+    {a | Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 0) / (n : ℝ)) atTop (𝓝 (-h.1)) ∧
+      Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 1) / (n : ℝ)) atTop (𝓝 (-h.2))}
+  have hFieldCoord (x y : Lattice) : Measurable (fun a : Environment × Field => a.2 x y) :=
+    (measurable_pi_apply y).comp ((measurable_pi_apply x).comp measurable_snd)
   have hEMeas : MeasurableSet E := by
-    change MeasurableSet
-      {a : Environment × Field |
-        Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 0) / (n : ℝ))
-          atTop (𝓝 (-h.1)) ∧
-        Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 1) / (n : ℝ))
-          atTop (𝓝 (-h.2))}
+    change MeasurableSet {a : Environment × Field |
+        Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 0) / (n : ℝ)) atTop (𝓝 (-h.1)) ∧
+        Tendsto (fun n : ℕ => a.2 0 (n • finiteEdgeStep 1) / (n : ℝ)) atTop (𝓝 (-h.2))}
     exact (measurableSet_tendsto_fun
       (fun n : ℕ => (hFieldCoord 0 (n • finiteEdgeStep 0)).div_const (n : ℝ))
       measurable_const).inter
@@ -298,10 +276,8 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
     apply Measurable.of_eval
     intro y
     exact hBMeas x y
-  have hPairPMeas : Measurable pairP :=
-    measurable_fst.prodMk hFieldPMeas
-  let pairQ : Environment × unitInterval → Environment × Field :=
-    fun a => (a.1, R a)
+  have hPairPMeas : Measurable pairP := measurable_fst.prodMk hFieldPMeas
+  let pairQ : Environment × unitInterval → Environment × Field := fun a => (a.1, R a)
   have hPairQMeas : Measurable pairQ := measurable_fst.prodMk hRMeas
   have hPEvent : ∀ᵐ b ∂P, pairP b ∈ E := by
     filter_upwards [hOriginalSlopes] with b hb
@@ -313,9 +289,7 @@ theorem exists_real_quantile_forward_field_with_pinned_mean_ae_parameter
     exact (ae_map_iff hPairQMeas.aemeasurable hEMeas).mp hMapEvent
   have hProductSlopesMeas : MeasurableSet {a : Environment × unitInterval |
       pairQ a ∈ E} := hEMeas.preimage hPairQMeas
-  have hSlopeSections :
-      ∀ᵐ s ∂(volume : Measure unitInterval),
-        ∀ᵐ ω ∂environmentLaw μ,
+  have hSlopeSections : ∀ᵐ s ∂(volume : Measure unitInterval), ∀ᵐ ω ∂environmentLaw μ,
           Tendsto (fun n : ℕ => R (ω, s) 0 (n • finiteEdgeStep 0) / (n : ℝ))
             atTop (𝓝 (-h.1)) ∧
           Tendsto (fun n : ℕ => R (ω, s) 0 (n • finiteEdgeStep 1) / (n : ℝ))

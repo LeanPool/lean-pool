@@ -286,7 +286,7 @@ theorem sum_inner_mul_indicator_flatDeriv (a y : V) :
     · simp only [indicator_of_notMem hz, mul_zero, Finset.sum_const_zero]
   have h1 := hind LinearMap.id y
   have h2 := hind (halfSpaceReflection Ω.e).toLinearEquiv.toLinearMap (halfSpaceReflection Ω.e y)
-  simp only [LinearMap.id_apply, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv]
+  simp only [LinearMap.id_apply, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
     at h1 h2
   simp only [mul_add, Finset.sum_add_distrib]
   rw [h1, h2]
@@ -344,19 +344,21 @@ theorem eLpNorm_flatDeriv_le {p : ℝ≥0∞} (hp : 1 ≤ p) (w : V) :
 
 /-- **Functions in flat coordinates**: for `f ∈ L_p(Ω)`, `f ∘ F⁻¹ ∈ L_p(H₊)` with
 `‖f ∘ F⁻¹‖_{L_p(H₊)} ≤ ‖f‖_{L_p(Ω)}` (`Rd.eLpNorm_comp_le_of_mapsTo`). -/
-theorem memLp_comp_unflatten {p : ℝ≥0∞} {f : V → ℂ} (hf : MemLp f p (volume.restrict Ω.domain)) :
-    MemLp (f ∘ Ω.unflatten) p (volume.restrict (openHalfSpace Ω.e)) :=
-  memLp_iff.2 ((eLpNorm_comp_le_of_mapsTo Ω.measurePreserving_unflatten Ω.measurableSet_domain
-    Ω.mapsTo_unflatten p).trans_lt hf)
+theorem memLp_comp_unflatten {p : ℝ≥0∞} {f : V → ℂ}
+    (hf : eLpNorm f p (volume.restrict Ω.domain) < ∞) :
+    eLpNorm (f ∘ Ω.unflatten) p (volume.restrict (openHalfSpace Ω.e)) < ∞ :=
+  (eLpNorm_comp_le_of_mapsTo Ω.measurePreserving_unflatten Ω.measurableSet_domain
+    Ω.mapsTo_unflatten p).trans_lt hf
 
 /-- The derivatives in flat coordinates of `L_p` derivatives lie in `L_p(H₊)`
 (`Rd.LipschitzGraph.eLpNorm_flatDeriv_le`). -/
 theorem memLp_flatDeriv {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hg : ∀ i, MemLp (g i) p (volume.restrict Ω.domain)) (w : V) :
     MemLp (Ω.flatDeriv g w) p (volume.restrict (openHalfSpace Ω.e)) :=
-  memLp_iff.2 ((Ω.eLpNorm_flatDeriv_le hp w).trans_lt (ENNReal.mul_lt_top
-    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top)
-    (ENNReal.sum_lt_top.2 fun i _ => hg i)))
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2
+    ((Ω.eLpNorm_flatDeriv_le hp w).trans_lt (ENNReal.mul_lt_top
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top)
+      (ENNReal.sum_lt_top.2 fun i _ => (hg i).eLpNorm_lt_top)))
 
 /-- **Functions in flat coordinates on bounded parts**: if `f` is integrable on every bounded part
 `Ω ∩ B(0, R)` of `Ω`, then `f ∘ F⁻¹` is integrable on every bounded part `H₊ ∩ B(0, R)` of `H₊`
@@ -364,9 +366,11 @@ theorem memLp_flatDeriv {p : ℝ≥0∞} (hp : 1 ≤ p)
 theorem integrableOn_comp_unflatten_inter_ball {f : V → ℂ}
     (hf : ∀ R, IntegrableOn f (Ω.domain ∩ ball 0 R)) (R : ℝ) :
     IntegrableOn (f ∘ Ω.unflatten) ((openHalfSpace Ω.e : Set V) ∩ ball 0 R) :=
-  memLp_one_iff_integrable.1 (memLp_iff.2 ((eLpNorm_comp_le_of_mapsTo Ω.measurePreserving_unflatten
-    (Ω.measurableSet_domain.inter measurableSet_ball) (Ω.mapsTo_unflatten_inter_ball R) 1).trans_lt
-      (memLp_one_iff_integrable.2 (hf _)).eLpNorm_lt_top))
+  memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_pos zero_lt_one).2
+    ((eLpNorm_comp_le_of_mapsTo Ω.measurePreserving_unflatten
+      (Ω.measurableSet_domain.inter measurableSet_ball)
+      (Ω.mapsTo_unflatten_inter_ball R) 1).trans_lt
+        (memLp_one_iff_integrable.2 (hf _)).eLpNorm_lt_top))
 
 /-- **Derivatives in flat coordinates on bounded parts**: if every `g_i` is integrable on every
 bounded part `Ω ∩ B(0, R)` of `Ω`, then every `D_w` is integrable on every bounded part
@@ -377,9 +381,9 @@ theorem integrableOn_flatDeriv_inter_ball
   have h := eLpNorm_sum_inner_fderiv_mul_comp_le le_rfl Ω.lipschitzWith_unflatten
     Ω.measurePreserving_unflatten (Ω.measurableSet_domain.inter measurableSet_ball)
     (Ω.mapsTo_unflatten_inter_ball R) w g
-  exact memLp_one_iff_integrable.1 (memLp_iff.2 (h.trans_lt (ENNReal.mul_lt_top
-    (ENNReal.mul_lt_top ENNReal.coe_lt_top eNorm_lt_top)
-    (ENNReal.sum_lt_top.2 fun i _ => (memLp_one_iff_integrable.2 (hg i _)).eLpNorm_lt_top))))
+  exact memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_pos zero_lt_one).2
+    (h.trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.coe_lt_top eNorm_lt_top)
+      (ENNReal.sum_lt_top.2 fun i _ => (memLp_one_iff_integrable.2 (hg i _)).eLpNorm_lt_top))))
 
 /-- **The extension by reflection is weakly differentiable** (Evans–Gariepy, Section 4.4): if
 `g_i = ∂_{e_i} f` weakly on the graph domain `Ω` and `f` and the `g_i` are integrable on every
@@ -617,11 +621,12 @@ theorem exists_hasWeakLineDeriv_reflectionExtension_mul (j : Fin Ω.N) (hp : 1 �
     (Ω.eLpNorm_mul_add_fderiv_mul_graph_le j hp hχ hχB h1 (hd i)).trans_eq
       (by rw [ENNReal.coe_one, one_mul])
   have hmf : MemLp (fun x => (χ x : ℂ) * f x) p (volume.restrict (Ω.graph j).domain) :=
-    memLp_iff.2 (hF0.trans_lt hf)
+    (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2 (hF0.trans_lt hf.eLpNorm_lt_top)
   have hmg : ∀ i, MemLp (fun x => (χ x : ℂ) * g i x + (fderiv ℝ χ x (gridBasis V i) : ℂ) * f x)
       p (volume.restrict (Ω.graph j).domain) := fun i =>
-    memLp_iff.2 ((hG0 i).trans_lt (ENNReal.add_lt_top.2 ⟨hg i, ENNReal.mul_lt_top
-      ENNReal.coe_lt_top hf⟩))
+    (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2
+      ((hG0 i).trans_lt (ENNReal.add_lt_top.2 ⟨(hg i).eLpNorm_lt_top, ENNReal.mul_lt_top
+        ENNReal.coe_lt_top hf.eLpNorm_lt_top⟩))
   refine ⟨_, fun k => (Ω.graph j).hasWeakLineDeriv_reflectionExtension hp hmf hmg hloc
     (gridBasis V k), ?_⟩
   calc _ ≤ (2 + Fintype.card (Fin (finrank ℝ V)) * (2 * ENNReal.ofReal ((1 + (Ω.graph j).M) ^ 2)) *

@@ -272,7 +272,7 @@ theorem sInf_coatoms_eq_bot_of_isLeftPCIRing (h : IsLeftPCIRing R)
   refine ⟨N, ⟨fun htop => hxN (htop ▸ Submodule.mem_top), fun P hP => ?_⟩, hxN⟩
   have hNP : N ≤ P := hP.le
   have hT : Submodule.map π P ≠ ⊥ := by
-    obtain ⟨y, hyP, hyN⟩ := IsConcreteLE.exists_of_lt hP
+    obtain ⟨y, hyP, hyN⟩ := exists_mem_notMem_of_lt hP
     intro hb
     refine hyN ?_
     have hmem : π y ∈ Submodule.map π P := ⟨y, hyP, rfl⟩

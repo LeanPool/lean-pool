@@ -496,7 +496,8 @@ theorem optimizerFeasibilityRoundingPrecision_eq_explicit
         (rawExplicitOptimizerInnerRadius n
           (rationalMatrixEntryBitBound A)).value := by
     dsimp [T, d]
-    rw [betheThresholdFeasibilityBudget, hRthreshold, pow_two]
+    dsimp only [betheThresholdFeasibilityBudget]
+    rw [hRthreshold, pow_two]
   rw [hp, optimizerFeasibilityRoundingPrecision_eq_explicit, hTthreshold]
 
 theorem optimizerFeasibilityRoundingPrecision_le_guardPolynomial
@@ -569,7 +570,8 @@ theorem optimizerFeasibilityRoundingPrecision_le_guardPolynomial
     machineOptimizerFeasibilityInitialMagnitudeLengthRuler_encode hn1,
     machineOptimizerFeasibilityOuterRadiusLengthRuler_encode hn1]
   simp only [List.length_append, List.length_replicate]
-  rw [betheThresholdFeasibilityBudget, hRthreshold, pow_two]
+  dsimp only [betheThresholdFeasibilityBudget]
+  rw [hRthreshold, pow_two]
   omega
 
 @[simp] theorem machineOptimizerFeasibilityRoundingPrecisionUnary_encode

@@ -45,18 +45,18 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 
 /-- The nominal clock of a copy takes the value `t` at the first cut of level `t`. -/
 theorem clock_copyCut (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (t : ℝ) :
-    (copyWalk π c x).1.2 (copyCut π c x t) = t :=
+    (copyWalk π c x).val.2 (copyCut π c x t) = t :=
   Roads.clock_cutParameter _ _
 
 /-- The first cut of the level `t` is at or before every occurrence of nominal level at least `t`.
 -/
 theorem copyCut_le_of_le_clock (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) {t u : ℝ}
-    (h : t ≤ (copyWalk π c x).1.2 u) : copyCut π c x t ≤ u :=
+    (h : t ≤ (copyWalk π c x).val.2 u) : copyCut π c x t ≤ u :=
   (Roads.cutParameter_le_iff _ _ _).2 h
 
 /-- Every occurrence of nominal level below `t` is before the first cut of the level `t`. -/
 theorem lt_copyCut_of_clock_lt (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) {t u : ℝ}
-    (h : (copyWalk π c x).1.2 u < t) : u < copyCut π c x t := by
+    (h : (copyWalk π c x).val.2 u < t) : u < copyCut π c x t := by
   by_contra hcon
   have := (Roads.cutParameter_le_iff _ _ _).1 (not_lt.1 hcon)
   linarith only [this, h]
@@ -68,8 +68,8 @@ theorem monotone_copyCut (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U
 
 /-- The nominal clock of a copy is monotone. -/
 theorem monotone_clock (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) :
-    Monotone (copyWalk π c x).1.2 :=
-  (copyWalk π c x).2.2.1
+    Monotone (copyWalk π c x).val.2 :=
+  (copyWalk π c x).property.2.1
 
 /-- The marked cuts of the integer levels. -/
 noncomputable def cutSeq (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (k : ℤ) : ℝ :=
@@ -79,7 +79,7 @@ theorem monotone_cutSeq (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U 
     Monotone (cutSeq π c x) := fun _ _ hab => monotone_copyCut π c x (by exact_mod_cast hab)
 
 theorem clock_cutSeq (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (k : ℤ) :
-    (copyWalk π c x).1.2 (cutSeq π c x k) = k :=
+    (copyWalk π c x).val.2 (cutSeq π c x k) = k :=
   clock_copyCut π c x _
 
 /-- The excess of the period `k` is `copyForward π c x k 1`. -/
@@ -90,12 +90,12 @@ theorem excess_period (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ
 
 /-- An occurrence of nominal level in `[k, k + 1)` is after the cut `k`. -/
 theorem cutSeq_le_of_floor (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (u : ℝ) :
-    cutSeq π c x ⌊(copyWalk π c x).1.2 u⌋ ≤ u :=
+    cutSeq π c x ⌊(copyWalk π c x).val.2 u⌋ ≤ u :=
   copyCut_le_of_le_clock π c x (Int.floor_le _)
 
 /-- An occurrence of nominal level in `[k, k + 1)` is before the cut `k + 1`. -/
 theorem le_cutSeq_of_floor (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (u : ℝ) :
-    u ≤ cutSeq π c x (⌊(copyWalk π c x).1.2 u⌋ + 1) := by
+    u ≤ cutSeq π c x (⌊(copyWalk π c x).val.2 u⌋ + 1) := by
   refine (lt_copyCut_of_clock_lt π c x ?_).le
   push_cast
   exact Int.lt_floor_add_one _
@@ -113,12 +113,12 @@ Kr`.
 theorem abs_gaugeAt_le (hKr : 0 ≤ Kr)
     (hK : ∀ a b, G a → G b → a ≤ b → -Kr ≤ forwardExcess f.h n x.1 (copyWalk π c x) a b)
     (hG : ∀ k, L ≤ k → k ≤ H → ∀ y, cutSeq π c x k ≤ y → y ≤ cutSeq π c x (k + 1) → G y)
-    {u : ℝ} (hL : L ≤ ⌊(copyWalk π c x).1.2 u⌋) (hH : ⌊(copyWalk π c x).1.2 u⌋ ≤ H) :
+    {u : ℝ} (hL : L ≤ ⌊(copyWalk π c x).val.2 u⌋) (hH : ⌊(copyWalk π c x).val.2 u⌋ ≤ H) :
     |gaugeAt π c x u| ≤
-      2 * |markedGauge π c x ⌊(copyWalk π c x).1.2 u⌋| +
-        |markedGauge π c x (⌊(copyWalk π c x).1.2 u⌋ + 1)| +
-        2 * |copyForward π c x ⌊(copyWalk π c x).1.2 u⌋ 1| + 2 * Kr := by
-  set t := (copyWalk π c x).1.2 u with ht
+      2 * |markedGauge π c x ⌊(copyWalk π c x).val.2 u⌋| +
+        |markedGauge π c x (⌊(copyWalk π c x).val.2 u⌋ + 1)| +
+        2 * |copyForward π c x ⌊(copyWalk π c x).val.2 u⌋ 1| + 2 * Kr := by
+  set t := (copyWalk π c x).val.2 u with ht
   set i := ⌊t⌋ with hi
   have hu1 : cutSeq π c x i ≤ u := cutSeq_le_of_floor π c x u
   have hu2 : u ≤ cutSeq π c x (i + 1) := le_cutSeq_of_floor π c x u
@@ -168,15 +168,15 @@ periods `L, …, H` of the window. -/
 theorem abs_signedExcess_le_sum (hKr : 0 ≤ Kr)
     (hK : ∀ a b, G a → G b → a ≤ b → -Kr ≤ forwardExcess f.h n x.1 (copyWalk π c x) a b)
     (hG : ∀ k, L ≤ k → k ≤ H → ∀ y, cutSeq π c x k ≤ y → y ≤ cutSeq π c x (k + 1) → G y)
-    {u u' : ℝ} (hL : L ≤ ⌊(copyWalk π c x).1.2 u⌋) (hH : ⌊(copyWalk π c x).1.2 u⌋ ≤ H)
-    (hL' : L ≤ ⌊(copyWalk π c x).1.2 u'⌋) (hH' : ⌊(copyWalk π c x).1.2 u'⌋ ≤ H) :
+    {u u' : ℝ} (hL : L ≤ ⌊(copyWalk π c x).val.2 u⌋) (hH : ⌊(copyWalk π c x).val.2 u⌋ ≤ H)
+    (hL' : L ≤ ⌊(copyWalk π c x).val.2 u'⌋) (hH' : ⌊(copyWalk π c x).val.2 u'⌋ ≤ H) :
     |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤
       ∑ k ∈ Finset.Icc L H, (|copyForward π c x k 1| + 2 * Kr) := by
-  have key : ∀ {a b : ℝ}, a ≤ b → L ≤ ⌊(copyWalk π c x).1.2 a⌋ → ⌊(copyWalk π c x).1.2 b⌋ ≤ H →
+  have key : ∀ {a b : ℝ}, a ≤ b → L ≤ ⌊(copyWalk π c x).val.2 a⌋ → ⌊(copyWalk π c x).val.2 b⌋ ≤ H →
       |forwardExcess f.h n x.1 (copyWalk π c x) a b| ≤
         ∑ k ∈ Finset.Icc L H, (|copyForward π c x k 1| + 2 * Kr) := by
     intro a b hab haL hbH
-    have hij : ⌊(copyWalk π c x).1.2 a⌋ ≤ ⌊(copyWalk π c x).1.2 b⌋ :=
+    have hij : ⌊(copyWalk π c x).val.2 a⌋ ≤ ⌊(copyWalk π c x).val.2 b⌋ :=
       Int.floor_mono (monotone_clock π c x hab)
     have hmain := abs_forwardExcess_le_sum f.h n x.1 (copyWalk π c x) hKr hK (G := G)
       (cutSeq π c x) (monotone_cutSeq π c x) hG haL (cutSeq_le_of_floor π c x a)
@@ -267,14 +267,15 @@ auxiliary sum, for
 a lower deficit `Kx` of the forward excess of every subinterval of the windows. -/
 theorem windowRaw_le_auxSum (π : RoadPair P g n) (S : Finset (RoadCopy Λ))
     (lo hi : RoadCopy Λ → ℝ) (x : World π.U Λ) (Kx : ℝ≥0∞)
-    (hK : ∀ c ∈ S, ∀ y y' : ℝ, lo c - 1 ≤ (copyWalk π c x).1.2 y → (copyWalk π c x).1.2 y ≤ hi c + 1
+    (hK : ∀ c ∈ S, ∀ y y' : ℝ, lo c - 1 ≤ (copyWalk π c x).val.2 y → (copyWalk π c x).val.2 y ≤
+        hi c + 1
     →
-      lo c - 1 ≤ (copyWalk π c x).1.2 y' → (copyWalk π c x).1.2 y' ≤ hi c + 1 → y ≤ y' →
+      lo c - 1 ≤ (copyWalk π c x).val.2 y' → (copyWalk π c x).val.2 y' ≤ hi c + 1 → y ≤ y' →
       ENNReal.ofReal (-forwardExcess f.h n x.1 (copyWalk π c x) y y') ≤ Kx) :
-    (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+    (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
       ENNReal.ofReal |gaugeAt π c x u| ≤ auxSum π S lo hi x Kx) ∧
-    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-      lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+    (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+      lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
       ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ auxSum π S lo hi x Kx) := by
   -- if the deficit is infinite, so is every summand
   have hA_top : ∀ c ∈ S, ∀ i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋, Kx = ⊤ → auxSum π S lo hi x Kx = ⊤ := by
@@ -284,16 +285,16 @@ theorem windowRaw_le_auxSum (π : RoadPair P g n) (S : Finset (RoadCopy Λ))
     simpa [periodTerm] using this
   -- a single copy of the window with a finite deficit
   have hcopy : ∀ c ∈ S, Kx ≠ ⊤ →
-      (∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+      (∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
         ENNReal.ofReal |gaugeAt π c x u| ≤ auxSum π S lo hi x Kx) ∧
-      (∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-        lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+      (∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+        lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
         ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ auxSum π S lo hi x Kx) := by
     intro c hc hKt
     obtain ⟨Kr, hKr, rfl⟩ : ∃ Kr : ℝ, 0 ≤ Kr ∧ ENNReal.ofReal Kr = Kx :=
       ⟨Kx.toReal, ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hKt⟩
     let G : ℝ → Prop := fun y =>
-      lo c - 1 ≤ (copyWalk π c x).1.2 y ∧ (copyWalk π c x).1.2 y ≤ hi c + 1
+      lo c - 1 ≤ (copyWalk π c x).val.2 y ∧ (copyWalk π c x).val.2 y ≤ hi c + 1
     have hK' : ∀ y y' : ℝ, G y → G y' → y ≤ y' →
         -Kr ≤ forwardExcess f.h n x.1 (copyWalk π c x) y y' := by
       intro y y' hy hy' hyy'
@@ -315,8 +316,8 @@ theorem windowRaw_le_auxSum (π : RoadPair P g n) (S : Finset (RoadCopy Λ))
       · linarith only [c2, e2, Int.floor_le (hi c)]
     constructor
     · intro u hu1 hu2
-      have hiL : ⌊lo c⌋ ≤ ⌊(copyWalk π c x).1.2 u⌋ := Int.floor_mono hu1
-      have hiH : ⌊(copyWalk π c x).1.2 u⌋ ≤ ⌊hi c⌋ := Int.floor_mono hu2
+      have hiL : ⌊lo c⌋ ≤ ⌊(copyWalk π c x).val.2 u⌋ := Int.floor_mono hu1
+      have hiH : ⌊(copyWalk π c x).val.2 u⌋ ≤ ⌊hi c⌋ := Int.floor_mono hu2
       have hb := abs_gaugeAt_le π c x hKr hK' hG hiL hiH
       refine le_trans ?_ (periodTerm_le_auxSum π S lo hi x _ hc (Finset.mem_Icc.2 ⟨hiL, hiH⟩))
       refine (ENNReal.ofReal_le_ofReal hb).trans ?_
@@ -332,12 +333,12 @@ theorem windowRaw_le_auxSum (π : RoadPair P g n) (S : Finset (RoadCopy Λ))
       exact Finset.sum_le_sum fun k _ => ofReal_period_le_periodTerm π c x Kr k
   refine ⟨fun c hc u hu1 hu2 => ?_, fun c hc u u' hu1 hu2 hu1' hu2' => ?_⟩
   · by_cases hKt : Kx = ⊤
-    · rw [hA_top c hc ⌊(copyWalk π c x).1.2 u⌋
+    · rw [hA_top c hc ⌊(copyWalk π c x).val.2 u⌋
         (Finset.mem_Icc.2 ⟨Int.floor_mono hu1, Int.floor_mono hu2⟩) hKt]
       exact le_top
     · exact (hcopy c hc hKt).1 u hu1 hu2
   · by_cases hKt : Kx = ⊤
-    · rw [hA_top c hc ⌊(copyWalk π c x).1.2 u⌋
+    · rw [hA_top c hc ⌊(copyWalk π c x).val.2 u⌋
         (Finset.mem_Icc.2 ⟨Int.floor_mono hu1, Int.floor_mono hu2⟩) hKt]
       exact le_top
     · exact (hcopy c hc hKt).2 u u' hu1 hu2 hu1' hu2'
@@ -352,19 +353,20 @@ theorem windowRaw_le_aux_main
       ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤
               C₁ * (n : ℝ))},
-            ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2
+            ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+                (metricGraphPassageTime ω xy.val.1 xy.val.2
             : ℝ))
     let A' : World π.U Λ → ℝ≥0∞ := fun x =>
         ∑ c ∈ S, ∑ i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋,
           (2 * ENNReal.ofReal |markedGauge π c x i| + ENNReal.ofReal |markedGauge π c x (i + 1)| +
             2 * ENNReal.ofReal |copyForward π c x i 1| + 2 * K x.1)
     ∀ x : World π.U Λ,
-      (∀ c ∈ S, ∀ u : ℝ, lo c - 1 ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c + 1 →
+      (∀ c ∈ S, ∀ u : ℝ, lo c - 1 ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c + 1 →
         ∀ i : Fin 2, |walkPoint (copyWalk π c x) u i - a i| ≤ C₁ * (n : ℝ)) →
-      (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+      (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
         ENNReal.ofReal |gaugeAt π c x u| ≤ A' x) ∧
-      (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-        lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+      (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+        lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
         ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ A' x) := by
   intro K A' x hbox
   exact windowRaw_le_auxSum π S lo hi x (K x.1) fun c hc y y' hy1 hy2 hy1' hy2' hyy' =>

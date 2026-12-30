@@ -78,8 +78,8 @@ private theorem configurationOneNorm_omitted_split (i : Fin 4)
 three-particle one-collision operator and contributes one planar heat
 point-evaluation factor. -/
 theorem exists_weightedFormBound_deletedHeadSpatialSlice {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ : ℝ) {p a : ℝ}
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ : ℝ) {p a : ℝ}
     (hp : 2 < p) (ha : 0 < a) :
     ∃ c : ℝ, 0 < c ∧ ∀ r v q : ℝ, 0 < r → 0 < v → 0 < q →
       WeightedFormBound volume volume
@@ -122,7 +122,7 @@ theorem exists_weightedFormBound_deletedHeadSpatialSlice {α β : CollisionPair 
       eY w = omittedFullPart i (collisionEmbedding β w) := by
     funext k
     change omittedBetaConfigurationEquiv i β hβ w (omittedLabelsEquiv i k) =
-      collisionEmbedding β w ((omittedLabelsEquiv i k).1)
+      collisionEmbedding β w ((omittedLabelsEquiv i k).val)
     exact omittedBetaConfigurationEquiv_apply i β hβ w (omittedLabelsEquiv i k)
   have hXi (x : Configuration 4) : (eX x).2 = x i := by
     change (Critical2DKPZ.DeltaBose.splitCoordinate i x).2 = x i

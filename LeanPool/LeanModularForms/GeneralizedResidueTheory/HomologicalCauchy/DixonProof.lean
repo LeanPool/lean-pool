@@ -690,11 +690,11 @@ theorem dixonFunction_differentiable (hU : IsOpen U) (hf : DifferentiableOn ℂ 
       have hwn_cts_sub : Continuous
           (fun w'' : Metric.ball w ε =>
             generalizedWindingNumber' γ.toFun γ.a γ.b w''.val) :=
-        hwn_cts.comp_continuous continuous_subtype_val (fun w'' => w''.2)
-      let wn_Z : Metric.ball w ε → ℤ := fun w'' => (hwn_int w'' w''.2).choose
+        hwn_cts.comp_continuous continuous_subtypeVal (fun w'' => w''.property)
+      let wn_Z : Metric.ball w ε → ℤ := fun w'' => (hwn_int w'' w''.property).choose
       have wn_Z_cast : ∀ w'' : Metric.ball w ε,
           (wn_Z w'' : ℂ) = generalizedWindingNumber' γ.toFun γ.a γ.b w''.val :=
-        fun w'' => (hwn_int w'' w''.2).choose_spec.symm
+        fun w'' => (hwn_int w'' w''.property).choose_spec.symm
       have wn_Z_cont : Continuous wn_Z := by
         rw [← IsLocallyConstant.iff_continuous, IsLocallyConstant.iff_eventually_eq]
         intro ⟨w'', hw''⟩

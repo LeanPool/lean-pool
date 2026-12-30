@@ -169,7 +169,7 @@ private theorem extTuple_apply {n : ℕ} (l : Fin (n + 1) → ℚ) (i : ℕ) (hi
 /-- The variation-sum associated to a finite rational partition `P = ⟨n, l⟩`. -/
 private noncomputable def partSum (slice : ℝ → ℝ → ℝ) {a c : ℝ} (P : RatPart a c) (y : ℝ) : ℝ≥0∞ :=
   ∑ i ∈ Finset.range P.1,
-    edist (slice y ((extTuple P.2.1 (i + 1) : ℝ))) (slice y ((extTuple P.2.1 i : ℝ)))
+    edist (slice y ((extTuple P.2.val (i + 1) : ℝ))) (slice y ((extTuple P.2.val i : ℝ)))
 
 /-- The countable rational variation. -/
 private noncomputable def Vrat (slice : ℝ → ℝ → ℝ) (a c : ℝ) (y : ℝ) : ℝ≥0∞ :=
@@ -381,10 +381,10 @@ private theorem eVariationOn_le_Vrat {slice : ℝ → ℝ → ℝ}
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.mem_range, hPfst] at hi
-    have hPl : P.2.1 = l := rfl
-    have e1 : extTuple P.2.1 (i + 1) = v (i + 1) := by
+    have hPl : P.2.val = l := rfl
+    have e1 : extTuple P.2.val (i + 1) = v (i + 1) := by
       rw [hPl, extTuple_apply l (i + 1) (by omega)]
-    have e2 : extTuple P.2.1 i = v i := by
+    have e2 : extTuple P.2.val i = v i := by
       rw [hPl, extTuple_apply l i (by omega)]
     rw [e1, e2, edist_dist, Real.dist_eq]
   calc ε < ENNReal.ofReal εr := hεr_lt
@@ -697,7 +697,7 @@ theorem encard_le_tsum_inter {A : Set ℝ} {V : ℕ → Set ℝ} (hcov : A ⊆ �
     (A.encard : ℝ≥0∞) ≤ ∑' n, ((A ∩ V n).encard : ℝ≥0∞) := by
   -- surjection (Σ n, ↥(A ∩ V n)) → ↥A.
   have hsurj : Function.Surjective
-      (fun p : (Σ n : ℕ, (A ∩ V n : Set ℝ)) => (⟨p.2.1, p.2.2.1⟩ : A)) := by
+      (fun p : (Σ n : ℕ, (A ∩ V n : Set ℝ)) => (⟨p.2.val, p.2.property.1⟩ : A)) := by
     rintro ⟨x, hx⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hcov hx)
     exact ⟨⟨i, ⟨x, hx, hi⟩⟩, rfl⟩
@@ -932,15 +932,11 @@ private lemma countOn_le_tsum_cover {f : ℝ → ℝ} {a c t : ℝ} {V : ℕ →
       fun ⟨hpre, hslx⟩ => ⟨⟨hsub n hpre, hslx⟩, hpre⟩⟩
   rw [hset]
 
-theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ)
-    (hGcont : Continuous G) (hGdiff : ∀ᵐ w : ℂ, DifferentiableAt ℝ G w)
-    (hΦN : ∀ S : Set ℂ, volume S = 0 →
-      volume ((fun p : ℂ => (P (G p) : ℝ) • (1 : ℂ) + (p.im : ℝ) • Complex.I) '' S) = 0)
-    (a c : ℝ) {Y : Set ℝ} (hY : MeasurableSet Y) :
-    ∫⁻ y in Y, ∫⁻ t,
-        NoWanderingDomains.indicatrix (fun x : ℝ => P (G (Complex.mk x y))) a c t
-      ≤ ∫⁻ y in Y, ∫⁻ x in Set.Icc a c,
-          ‖deriv (fun s : ℝ => P (G (Complex.mk s y))) x‖₊ := by
+theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ) (hGcont : Continuous G) (hGdiff : ∀ᵐ w : ℂ,
+    DifferentiableAt ℝ G w) (hΦN : ∀ S : Set ℂ, volume S = 0 → volume ((fun p : ℂ => (P (G p) : ℝ)
+    • (1 : ℂ) + (p.im : ℝ) • Complex.I) '' S) = 0) (a c : ℝ) {Y : Set ℝ} (hY : MeasurableSet Y) :
+    ∫⁻ y in Y, ∫⁻ t, NoWanderingDomains.indicatrix (fun x : ℝ => P (G (Complex.mk x y))) a c t ≤
+    ∫⁻ y in Y, ∫⁻ x in Set.Icc a c, ‖deriv (fun s : ℝ => P (G (Complex.mk s y))) x‖₊ := by
   classical
   -- Note hΦN says `volume (Φ '' S) = 0` for null S (matching our `Φ`).
   have hΦN' : ∀ S : Set ℂ, volume S = 0 → volume (Φ G P '' S) = 0 := hΦN
@@ -955,12 +951,10 @@ theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ)
     ((hΦdiff z hz.1).hasFDerivAt).hasFDerivWithinAt
   have hdet : ∀ z ∈ Sdet, (f' z).det ≠ 0 := fun z hz => hz.2
   -- injective partition of Sdet.
-  obtain ⟨tp, tp_meas, tp_cover, tp_inj⟩ :=
-    exists_injOn_partition hf'within hdet
+  obtain ⟨tp, tp_meas, tp_cover, tp_inj⟩ := exists_injOn_partition hf'within hdet
   -- disjointify.
   set dt : ℕ → Set ℂ := disjointed tp with hdt
-  have dt_meas : ∀ n, MeasurableSet (dt n) :=
-    MeasurableSet.disjointed tp_meas
+  have dt_meas : ∀ n, MeasurableSet (dt n) := MeasurableSet.disjointed tp_meas
   have dt_disj : Pairwise (Function.onFun Disjoint dt) := disjoint_disjointed tp
   have dt_union : ⋃ n, dt n = ⋃ n, tp n := iUnion_disjointed
   have dt_inj : ∀ n, Set.InjOn (Φ G P) (Sdet ∩ dt n) := by
@@ -1054,8 +1048,7 @@ theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ)
     exact ⟨M, h1, h2, h3⟩
   choose Img hImg_sub hImg_meas hImg_vol using hImg_exists
   -- joint-measurable dominators D n y t.
-  set D : ℕ → ℝ → ℝ → ℝ≥0∞ :=
-    fun n y t => (e '' Img n).indicator (fun _ => cf n) (t, y) with hD
+  set D : ℕ → ℝ → ℝ → ℝ≥0∞ := fun n y t => (e '' Img n).indicator (fun _ => cf n) (t, y) with hD
   have heM_meas : ∀ n, MeasurableSet (e '' Img n) := by
     intro n
     rw [MeasurableEquiv.image_eq_preimage_symm]; exact e.symm.measurable (hImg_meas n)
@@ -1115,8 +1108,7 @@ theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ)
   have hdouble : ∀ n, ∫⁻ y in Y, ∫⁻ t, D n y t
       ≤ ∫⁻ z in V n, ENNReal.ofReal |(fderiv ℝ (Φ G P) z).det| := by
     intro n
-    have hstep1 : ∫⁻ y in Y, ∫⁻ t, D n y t
-        ≤ cf n * volume (e '' Img n) := by
+    have hstep1 : ∫⁻ y in Y, ∫⁻ t, D n y t ≤ cf n * volume (e '' Img n) := by
       calc ∫⁻ y in Y, ∫⁻ t, D n y t
           = ∫⁻ y in Y, cf n * volume ((fun t : ℝ => (t, y)) ⁻¹' (e '' Img n)) := by
             refine lintegral_congr (fun y => ?_); rw [hinnerD]
@@ -1160,8 +1152,7 @@ theorem core_attempt {G : ℂ → ℂ} (P : ℂ →L[ℝ] ℝ)
   have hVdisj := pairwise_disjoint_fiber_partition hBad hZer hSdet hV0 hV1 hVn dt_disj
   calc ∫⁻ y in Y, ∫⁻ t, NoWanderingDomains.indicatrix (slice G P y) a c t
       ≤ ∑' n, ∫⁻ y in Y, ∫⁻ t, D n y t := hLHS_le
-    _ ≤ ∑' n, ∫⁻ z in V n, ENNReal.ofReal |(fderiv ℝ (Φ G P) z).det| :=
-        tsum_le_tsum hdouble
+    _ ≤ ∑' n, ∫⁻ z in V n, ENNReal.ofReal |(fderiv ℝ (Φ G P) z).det| := tsum_le_tsum hdouble
     _ = ∫⁻ z in ⋃ n, V n, ENNReal.ofReal |(fderiv ℝ (Φ G P) z).det| :=
         (lintegral_iUnion hV_meas hVdisj _).symm
     _ ≤ ∫⁻ z in B, ENNReal.ofReal |(fderiv ℝ (Φ G P) z).det| :=

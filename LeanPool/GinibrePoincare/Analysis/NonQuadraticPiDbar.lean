@@ -61,8 +61,8 @@ def planarPiPureWeightedValue {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Contin
   l2PiProductVector (fun _ => (volume : Measure ℂ)) (fun i => planarComplexWeightedValueL2 n V hV (f
       i))
 
-/-- The `i`-th weighted `∂̄` of a pure tensor: the tensor product of the weighted values of the
-tests `f j`, with the `i`-th factor replaced by the weighted `∂̄` of `f i`. -/
+/-- The `i`-th weighted `∂bar` of a pure tensor: the tensor product of the weighted values of the
+tests `f j`, with the `i`-th factor replaced by the weighted `∂bar` of `f i`. -/
 def planarPiPureWeightedDbar {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (f : Fin (m + 1) → PlanarComplexCompactTest) (i : Fin (m + 1)) : PlanarPiLebesgueL2 (m+1) :=
   l2PiProductVector (fun _ => (volume : Measure ℂ))
@@ -108,7 +108,7 @@ def planarPiCoreWeightedValue {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Contin
     (fs : List (ℂ × (Fin (m + 1) → PlanarComplexCompactTest))) : PlanarPiLebesgueL2 (m+1) :=
   (fs.map (fun cf => cf.1 • planarPiPureWeightedValue n V hV cf.2)).sum
 
-/-- The `i`-th weighted `∂̄` of a finite linear combination `∑ c • ⊗ f` of pure tensors of
+/-- The `i`-th weighted `∂bar` of a finite linear combination `∑ c • ⊗ f` of pure tensors of
 tests, given as a list of coefficient–family pairs. -/
 def planarPiCoreWeightedDbar {m : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (fs : List (ℂ × (Fin (m + 1) → PlanarComplexCompactTest))) (i : Fin (m + 1)) :

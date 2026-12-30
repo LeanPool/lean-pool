@@ -87,15 +87,15 @@ theorem lerayHopfLimit_slice_memLp_of_representative
   let I : Set ℝ := {t}
   let χ : Vec3 → ℝ := fun _ => 1
   have hmem : ∀ n (s : I), MemLp
-      (fun y => χ y • (WithLp.toLp 2 (Useq n (y, s.1)) : L2Vec3)) 2 volume := by
+      (fun y => χ y • (WithLp.toLp 2 (Useq n (y, s.val)) : L2Vec3)) 2 volume := by
     intro n s
-    have hs : s.1 = t := s.2
+    have hs : s.val = t := s.property
     rw [hs]
     simpa only [χ, one_smul] using lerayHopfLimit_toLp_memLp (hslice n)
   have hFeq : ∀ n (s : I), (hmem n s).toLp
-      (fun y => χ y • (WithLp.toLp 2 (Useq n (y, s.1)) : L2Vec3)) = F n := by
+      (fun y => χ y • (WithLp.toLp 2 (Useq n (y, s.val)) : L2Vec3)) = F n := by
     intro n s
-    have hs : s.1 = t := s.2
+    have hs : s.val = t := s.property
     refine Lp.ext ?_
     filter_upwards [(hmem n s).coeFn_toLp,
       (lerayHopfLimit_toLp_memLp (hslice n)).coeFn_toLp] with x hx hx'
@@ -105,7 +105,7 @@ theorem lerayHopfLimit_slice_memLp_of_representative
     simp only [χ, one_smul]
   have hweakV : ∀ (s : I) (y : Lp L2Vec3 2 (volume : Measure Vec3)),
       Tendsto (fun k => inner ℝ ((hmem (σ k) s).toLp
-        (fun y => χ y • (WithLp.toLp 2 (Useq (σ k) (y, s.1)) : L2Vec3))) y) atTop
+        (fun y => χ y • (WithLp.toLp 2 (Useq (σ k) (y, s.val)) : L2Vec3))) y) atTop
         (𝓝 (inner ℝ v y)) := by
     intro s y
     simp only [hFeq]

@@ -58,7 +58,7 @@ local notation "fl[" X "," a "," b "]" =>
 of rank `k`: the common value `φ G = φ (-G)`. -/
 noncomputable def pairLift {P : Set E} {k : ℕ} (φ : Set E → ℤ) (hφ : ∀ Y, φ (-Y) = φ Y) :
     AntipodalPairs P k → ℤ :=
-  Quotient.lift (fun G ↦ φ ((G.1 : Face P) : Set E)) fun G H h ↦ by
+  Quotient.lift (fun G ↦ φ ((G.val : Face P) : Set E)) fun G H h ↦ by
     rcases h with h | h
     · rw [h]
     · rw [h, hφ]
@@ -80,33 +80,33 @@ theorem pairCharge_eq_pairLift {k : ℕ} :
 /-- The antipode `G ↦ -G` on the faces of rank `k` of a set centred at `0`. -/
 private def antipode (hc : CentralAt 0 P) {k : ℕ} (G : {G : Face P // G.rank = k}) :
     {G : Face P // G.rank = k} :=
-  ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩,
-    (Face.rank_eq_of_coe_eq_neg (F := G.1) rfl).trans G.2⟩
+  ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+    (Face.rank_eq_of_coe_eq_neg (F := G.val) rfl).trans G.property⟩
 
 private theorem antipode_involutive (hc : CentralAt 0 P) {k : ℕ} :
     Function.Involutive (antipode hc (k := k)) := fun G ↦
-  Subtype.ext (SetLike.coe_injective (neg_neg (G.1 : Set E)))
+  Subtype.ext (SetLike.coe_injective (neg_neg (G.val : Set E)))
 
 private theorem antipode_ne_self (hc : CentralAt 0 P) {k : ℕ} (hk1 : 1 ≤ k)
     (hk : k ≤ finrank ℝ (vectorSpan ℝ P)) (G : {G : Face P // G.rank = k}) :
     antipode hc G ≠ G := by
   intro h
-  have hG : (G.1 : Set E).Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
-      have := (Face.rank_eq_zero_iff G.1).2 h0
+  have hG : (G.val : Set E).Nonempty :=
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
+      have := (Face.rank_eq_zero_iff G.val).2 h0
       omega
-  refine hc.neg_ne_self G.1.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.1 : Set E)) h)
-  have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hG
-  have hGP' : (G.1 : Set E) = P := hGP
+  refine hc.neg_ne_self G.val.isFaceOf hG (fun hGP ↦ ?_) (congrArg (fun K ↦ (K.val : Set E)) h)
+  have := Face.rank_eq_finrank_vectorSpan_add_one G.val hG
+  have hGP' : (G.val : Set E) = P := hGP
   rw [hGP'] at this
   omega
 
 private theorem antipodalSetoid_r_iff (hc : CentralAt 0 P) {k : ℕ}
     (G H : {G : Face P // G.rank = k}) :
     (antipodalSetoid P k).r G H ↔ H = G ∨ H = antipode hc G := by
-  change (H.1 : Set E) = G.1 ∨ (H.1 : Set E) = -(G.1 : Set E) ↔ _
+  change (H.val : Set E) = G.val ∨ (H.val : Set E) = -(G.val : Set E) ↔ _
   rw [Subtype.ext_iff, Subtype.ext_iff, SetLike.coe_set_eq, ← SetLike.coe_set_eq (q := (antipode hc
-    G).1)]
+    G).val)]
   rfl
 
 /-- **The factor of two**: for `1 ≤ k ≤ dim P` and a negation-invariant
@@ -120,7 +120,7 @@ theorem CentralAt.finsum_eq_two_mul_finsum_pairLift (hP : PolytopeSet P) (hc : C
   have := hP.finite_face
   exact finsum_eq_two_mul_finsum_quotient_of_involutive (antipode_involutive hc)
     (antipode_ne_self hc hk1 hk) (antipodalSetoid_r_iff hc)
-    (g := fun G ↦ φ ((G.1 : Face P) : Set E)) (funext fun G ↦ hφ _)
+    (g := fun G ↦ φ ((G.val : Face P) : Set E)) (funext fun G ↦ hφ _)
 
 /-! ### The pair sums of a centred centrally symmetric five-polytope -/
 
@@ -248,15 +248,15 @@ private theorem finsum_pairLift_toricG2_eq {F : Type*} [AddCommGroup F] [Module 
     induction π using Quotient.inductionOn with
     | h G =>
       have hne : ((G : Face X) : Set F).Nonempty :=
-        nonempty_iff_ne_empty.2 fun h0 ↦ by
-          have := G.2
-          simp [(Face.rank_eq_zero_iff G.1).2 h0] at this
+        ne_empty_iff_nonempty.1 fun h0 ↦ by
+          have := G.property
+          simp [(Face.rank_eq_zero_iff G.val).2 h0] at this
       have h4 : finrank ℝ (vectorSpan ℝ ((G : Face X) : Set F)) = 4 := by
-        have := Face.rank_eq_finrank_vectorSpan_add_one G.1 hne
-        have := G.2
+        have := Face.rank_eq_finrank_vectorSpan_add_one G.val hne
+        have := G.property
         omega
       rw [pairCharge_eq_pairLift]
-      exact (G.1.isFaceOf.polytopeSet hX).toricG2_eq_of_finrank_eq_four h4
+      exact (G.val.isFaceOf.polytopeSet hX).toricG2_eq_of_finrank_eq_four h4
   simp only [finsum_eq_sum_of_fintype, hπ, Finset.sum_add_distrib, Finset.sum_sub_distrib,
     Finset.mul_sum]
 

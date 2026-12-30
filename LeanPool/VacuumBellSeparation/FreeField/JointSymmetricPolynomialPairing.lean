@@ -35,7 +35,7 @@ theorem jointCenteredScaledCoordinates_swap (a : EuclideanSpace ℝ (Fin 3)) (s 
 
 theorem integrable_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3)) (s : ℝ)
     (P : MvPolynomial (Fin 6) ℂ) (f g : SpatialTestFunction) :
-    Integrable (fun x : JointKernelSpace => (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+    Integrable (fun x : JointKernelSpace => (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
       eval (jointCenteredScaledCoordinates a s x) P) := by
   have hz : Continuous (jointCenteredScaledCoordinates a s) := by
     apply continuous_pi
@@ -48,28 +48,28 @@ theorem integrable_jointCenteredPolynomial_test (a : EuclideanSpace ℝ (Fin 3))
 
 theorem integral_jointCenteredPolynomial_transpose (a : EuclideanSpace ℝ (Fin 3)) (s : ℝ)
     (P : MvPolynomial (Fin 6) ℂ) (f g : SpatialTestFunction) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
       eval (jointCenteredScaledCoordinates a s x) (rename swapSpatialSix P)) =
-    (∫ x : JointKernelSpace, (g.1 x.fst : ℂ) * (f.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (g.val x.fst : ℂ) * (f.val x.snd : ℂ) *
       eval (jointCenteredScaledCoordinates a s x) P) := by
   simp only [eval_rename]
   simp_rw [← jointCenteredScaledCoordinates_swap]
   calc
     _ = ∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-        (f.1 p.1 : ℂ) * (g.1 p.2 : ℂ) *
+        (f.val p.1 : ℂ) * (g.val p.2 : ℂ) *
           eval (jointCenteredScaledCoordinates a s (WithLp.toLp 2 (p.2, p.1))) P := by
       simpa only [WithLp.fst, WithLp.snd] using
-        (integral_jointKernel_ofLp (fun p => (f.1 p.1 : ℂ) * (g.1 p.2 : ℂ) *
+        (integral_jointKernel_ofLp (fun p => (f.val p.1 : ℂ) * (g.val p.2 : ℂ) *
           eval (jointCenteredScaledCoordinates a s (WithLp.toLp 2 (p.2, p.1))) P))
     _ = ∫ p : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3),
-        (f.1 p.2 : ℂ) * (g.1 p.1 : ℂ) *
+        (f.val p.2 : ℂ) * (g.val p.1 : ℂ) *
           eval (jointCenteredScaledCoordinates a s (WithLp.toLp 2 p)) P :=
-      integral_prod_swap (fun p => (f.1 p.2 : ℂ) * (g.1 p.1 : ℂ) *
+      integral_prod_swap (fun p => (f.val p.2 : ℂ) * (g.val p.1 : ℂ) *
         eval (jointCenteredScaledCoordinates a s (WithLp.toLp 2 p)) P)
-    _ = ∫ x : JointKernelSpace, (f.1 x.snd : ℂ) * (g.1 x.fst : ℂ) *
+    _ = ∫ x : JointKernelSpace, (f.val x.snd : ℂ) * (g.val x.fst : ℂ) *
         eval (jointCenteredScaledCoordinates a s x) P := by
       simpa only [WithLp.fst, WithLp.snd, WithLp.toLp_ofLp] using
-        (integral_jointKernel_ofLp (fun p => (f.1 p.2 : ℂ) * (g.1 p.1 : ℂ) *
+        (integral_jointKernel_ofLp (fun p => (f.val p.2 : ℂ) * (g.val p.1 : ℂ) *
           eval (jointCenteredScaledCoordinates a s (WithLp.toLp 2 p)) P)).symm
     _ = _ := by
       apply integral_congr_ae
@@ -78,7 +78,7 @@ theorem integral_jointCenteredPolynomial_transpose (a : EuclideanSpace ℝ (Fin 
 theorem re_integral_jointCenteredPolynomial_symmetrization
     (a : EuclideanSpace ℝ (Fin 3)) (s : ℝ)
     (P : MvPolynomial (Fin 6) ℂ) (f g : SpatialTestFunction) :
-    (∫ x : JointKernelSpace, (f.1 x.fst : ℂ) * (g.1 x.snd : ℂ) *
+    (∫ x : JointKernelSpace, (f.val x.fst : ℂ) * (g.val x.snd : ℂ) *
       eval (jointCenteredScaledCoordinates a s x) (-(P + rename swapSpatialSix P))).re =
     -(∑ d ∈ P.support, (P.coeff d).re *
       (normalizedCenteredSourceMoment a s f (spatialSixLeftExponent d) *
@@ -136,7 +136,7 @@ theorem weighted_jointSymmetricPolynomial_pairing
     inner ℂ (ofReal (x : SourceHilbert hμ U))
       ((sourceReserve hμ U ^ b * jointSymmetricPolynomialOperator v P * sourceReserve hμ U ^ b)
         (ofReal (y : SourceHilbert hμ U))) =
-      ((∫ z : JointKernelSpace, ((π x).1 z.fst : ℂ) * ((π y).1 z.snd : ℂ) *
+      ((∫ z : JointKernelSpace, ((π x).val z.fst : ℂ) * ((π y).val z.snd : ℂ) *
         eval (jointCenteredScaledCoordinates a s z) (-(P + rename swapSpatialSix P))).re : ℝ) := by
   rw [jointSymmetricPolynomialOperator_sandwich _ (CFC.rpow_nonneg (a := sourceReserve hμ U)
     (y := b)).isSelfAdjoint]

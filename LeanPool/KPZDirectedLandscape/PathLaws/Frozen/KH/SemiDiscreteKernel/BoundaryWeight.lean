@@ -23,7 +23,7 @@ namespace PathLaws.Polymer.SemiDiscrete
 /-- The contribution to the boundary partition integral from entrance time `x`. -/
 noncomputable def boundaryWeight (B : Environment) (β : InverseTemperature) (n : ℤ)
     (hn : 0 ≤ n) (f : ℝ → ℝ) (y : ℝ) (x : Set.Iic y) : ℝ :=
-  f x.1 * (zSd B β ⟨(0, n), hn⟩ ⟨(x.1, y), x.2⟩).1
+  f x.val * (zSd B β ⟨(0, n), hn⟩ ⟨(x.val, y), x.property⟩).val
 
 end PathLaws.Polymer.SemiDiscrete
 

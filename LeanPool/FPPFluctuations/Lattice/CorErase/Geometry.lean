@@ -76,10 +76,10 @@ theorem corErase_point_chart_sub (k : ℤ) (x y : Vertex 1) :
 
 theorem corErase_vertical_le_norm_add (μ : PtNorm 1) (k : ℤ) (x y : Vertex 1) :
     corVertical μ k * |(y.2 0 : ℝ) - x.2 0| ≤
-      μ.1 (point (y - x)) + μ.1 (pt2 1 0) * |(corColumn k y : ℝ) - corColumn k x| := by
+      μ.val (point (y - x)) + μ.val (pt2 1 0) * |(corColumn k y : ℝ) - corColumn k x| := by
   let a := (corColumn k y : ℝ) - corColumn k x
   let b := (y.2 0 : ℝ) - x.2 0
-  have h := map_add_le_add μ.1 (point (y - x)) (-(a • pt2 1 0))
+  have h := map_add_le_add μ.val (point (y - x)) (-(a • pt2 1 0))
   rw [show point (y - x) + -(a • pt2 1 0) = b • point (corVtx k 0 1) by
       rw [corErase_point_chart_sub k x y]
       change a • pt2 1 0 + b • point (corVtx k 0 1) + -(a • pt2 1 0) = _
@@ -92,7 +92,7 @@ theorem corErase_regular_dist_bounds {μ : PtNorm 1} {k N : ℤ} {ε C : ℝ}
     (hK : 2 ≤ K) (hε : 0 ≤ ε) (hC : 0 ≤ C) (hreg : corRegularAbove μ k N ε C K ω p r)
     (hrs : r ≤ s) (hs : 1 ≤ s) (hx : x ∈ corBox k p s) (hy : y ∈ corBox k p s)
     (hxs : corInStrip k 0 N x) (hys : corInStrip k 0 N y) :
-    μ.1 (point (y - x)) - 2 * ε * s ≤ corEraseDist k N ω x y ∧
+    μ.val (point (y - x)) - 2 * ε * s ≤ corEraseDist k N ω x y ∧
       corEraseDist k N ω x y ≤ 2 * C * s := by
   obtain ⟨hl, hu⟩ := corRegularAbove_time_bounds hk hK hε hC hreg hrs hs hx hy hxs hys
   constructor

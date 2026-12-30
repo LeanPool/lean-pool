@@ -32,7 +32,7 @@ theorem edge_revival_at_eight_aux {h : ℝ} (hs : StableBand h)
     dsimp [z]
     rw [core_root_eq_exp hs.1.le (by norm_num : (0 : ℝ) ≤ 425) hk1,
         core_root_eq_exp hs.1.le (by norm_num : (0 : ℝ) ≤ 361) hk0,
-        ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+        ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
     push_cast
     have gap8 : (8 : ℝ) * tickAngle h 425 = 8 * tickAngle h 361 + 2 * Real.pi := by linarith
     have he : (8 : ℂ) * ((tickAngle h 425 : ℂ) * I) =

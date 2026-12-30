@@ -135,20 +135,21 @@ theorem under_contr {q r ε : ℝ} {s : ℝ → ℝ} (hqr : q < r) (hε : 0 < ε
   have hc : c ∈ Ioo q r := ⟨by simp only [c]; linarith, by simp only [c]; linarith⟩
   have m1 :
     ∀ (t : unitInterval) (w : Und q r s),
-      ((w.1.re : ℂ) + ((1 - t) * w.1.im + t * ε : ℝ) * I) ∈ Und q r s :=
+      ((w.val.re : ℂ) + ((1 - t) * w.val.im + t * ε : ℝ) * I) ∈ Und q r s :=
     fun t w => by
-    have h1 := w.2.1; have h2 := w.2.2; have h3 := hs _ h1; have t0 : (0 : ℝ) ≤ t := t.2.1;
-    have t1 : (0 : ℝ) ≤ 1 - t := sub_nonneg.2 t.2.2
+    have h1 := w.property.1; have h2 := w.property.2; have h3 := hs _ h1; have t0 : (0 : ℝ) ≤ t :=
+        t.property.1;
+    have t1 : (0 : ℝ) ≤ 1 - t := sub_nonneg.2 t.property.2
     refine ⟨by rw [re_pt]; exact h1, ?_⟩
     rw [re_pt, im_pt]
-    exact (convex_Ioo 0 (s w.1.re)) h2 ⟨hε, h3⟩ t1 t0 (sub_add_cancel _ _)
+    exact (convex_Ioo 0 (s w.val.re)) h2 ⟨hε, h3⟩ t1 t0 (sub_add_cancel _ _)
   have m2 :
     ∀ (t : unitInterval) (w : Und q r s),
-      ((((1 - t) * w.1.re + t * c : ℝ) : ℂ) + (ε : ℝ) * I) ∈ Und q r s :=
+      ((((1 - t) * w.val.re + t * c : ℝ) : ℂ) + (ε : ℝ) * I) ∈ Und q r s :=
     fun t w => by
-    have h1 := w.2.1; have t0 : (0 : ℝ) ≤ t := t.2.1;
-    have t1 : (0 : ℝ) ≤ 1 - t := sub_nonneg.2 t.2.2
-    have h2 : (1 - (t : ℝ)) * w.1.re + t * c ∈ Ioo q r :=
+    have h1 := w.property.1; have t0 : (0 : ℝ) ≤ t := t.property.1;
+    have t1 : (0 : ℝ) ≤ 1 - t := sub_nonneg.2 t.property.2
+    have h2 : (1 - (t : ℝ)) * w.val.re + t * c ∈ Ioo q r :=
       (convex_Ioo q r) h1 hc t1 t0 (sub_add_cancel _ _)
     exact ⟨by rw [re_pt]; exact h2, by rw [re_pt, im_pt]; exact ⟨hε, hs _ h2⟩⟩
   let mid : C(Und q r s, Und q r s) := ⟨fun w => ⟨_, m1 1 w⟩, by fun_prop⟩
@@ -180,12 +181,12 @@ theorem exists_lift_c {E X E' : Type*} [TopologicalSpace E] [TopologicalSpace X]
   have : LocallyPathConnectedSpace C := hCo.locallyPathConnectedSpace
   obtain ⟨F, ⟨h1, h2⟩, -⟩ :=
     h.isCoveringMap_restrictPreimage.existsUnique_continuousMap_lifts
-      ⟨fun x : C => (⟨f x, hfT x.2⟩ : T),
+      ⟨fun x : C => (⟨f x, hfT x.property⟩ : T),
         (continuousOn_iff_continuous_domRestrict.1 hf).subtype_mk _⟩
       ⟨a, ha⟩ ⟨e, by rw [mem_preimage, he]; exact hfT ha⟩ (Subtype.ext he)
-  refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).1 else e, ?_, ?_, ?_⟩
+  refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).val else e, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp F.continuous).congr fun x => ?_
+    refine (continuous_subtypeVal.comp F.continuous).congr fun x => ?_
     simp [Set.domRestrict]
   · simp [ha, h1]
   · intro x hx; simp only [hx, dite_true]; exact congrArg Subtype.val (congrFun h2 ⟨x, hx⟩)

@@ -123,7 +123,7 @@ lemma mem_image_iff [IsTopologicalGroup G] (χ : Char G) (hf : χ.ker.FiniteInde
   have he : Set.range (χ.restrict S) = χ '' (S : Set G) := Set.range_domRestrict ..
   have : (χ.restrict S).ker.FiniteIndex := finiteIndex_comap hf S.subtype
   rw [← he, mem_range_iff _ this]
-  simp only [restrict_apply, IsConcreteLE.le_iff,mem_ker,pow_apply,Subtype.forall]
+  simp only [restrict_apply, IsMemLE.le_iff_mem_imp_mem,mem_ker,pow_apply,Subtype.forall]
 
 end Char
 

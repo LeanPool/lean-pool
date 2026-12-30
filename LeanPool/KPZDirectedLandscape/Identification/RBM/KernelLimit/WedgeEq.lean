@@ -33,7 +33,7 @@ open KPZDirectedLandscape KPZIdentification.RBM.TasepLimit KPZIdentification.RBM
 theorem klWedgeHeight_coe (h : FiniteWedge) (s : h.sites) :
     nqrWedgeHeight h s = h.height s := by
   unfold nqrWedgeHeight
-  exact dite_eq_left s.2
+  exact dite_eq_left s.property
 
 theorem mem_klSiteList {h : FiniteWedge} {s : ℝ} : s ∈ klSiteList h ↔ s ∈ h.sites := by
   unfold klSiteList

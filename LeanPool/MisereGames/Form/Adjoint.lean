@@ -123,7 +123,7 @@ theorem rootedAdjoint_not_isEnd (r g : G) (p : Player) : ¬(IsEnd p (rootedAdjoi
     simp only [h1, and_self, ↓reduceIte, moves_ofSets, Player.cases]
   all_goals by_cases h2 : moves .left g = ∅ <;> cases p
   all_goals by_cases h3 : moves .right g = ∅ <;>
-    simp only [h2, h3, ↓reduceIte, moves_ofSets, Set.singleton_ne_empty,
+    simp only [h2, h3, ↓reduceIte, moves_ofSets, (Set.singleton_nonempty _).ne_empty,
       not_false_eq_true, Set.range_eq_empty_iff, Set.isEmpty_coe_sort, not_true_eq_false]
   simp_all only [and_self, not_true_eq_false]
 
@@ -140,7 +140,7 @@ theorem rootedAdjoint_not_isEndLike (r g : G) (p : Player) :
   all_goals by_cases h2 : moves .left g = ∅ <;> cases p
   all_goals by_cases h3 : moves .right g = ∅ <;>
     simp only [h2, h3, ↓reduceIte, ofSets_isEndLike_iff, isEnd_def, moves_ofSets,
-      Set.singleton_ne_empty, not_false_eq_true, Set.range_eq_empty_iff,
+      (Set.singleton_nonempty _).ne_empty, not_false_eq_true, Set.range_eq_empty_iff,
       Set.isEmpty_coe_sort, not_true_eq_false]
   simp_all only [and_self, not_true_eq_false]
 

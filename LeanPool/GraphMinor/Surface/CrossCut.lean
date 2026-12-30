@@ -345,11 +345,11 @@ theorem oArc_of_two_arcs {X : Type*} [TopologicalSpace X] [T2Space X] {a b : �
     constructor <;> linarith [this.1, this.2]⟩
   have hτ : Continuous τ := by
     refine Continuous.subtype_mk ?_ _
-    have : Continuous fun w : Circle => (w : ℂ) := continuous_subtype_val
+    have : Continuous fun w : Circle => (w : ℂ) := continuous_subtypeVal
     exact ((continuous_const.sub (Complex.continuous_re.comp this)).div_const 2)
   let g : Circle → X := fun w => if 0 ≤ (w : ℂ).im then a (τ w) else b (τ w)
   have him : Continuous fun w : Circle => (w : ℂ).im :=
-    Complex.continuous_im.comp continuous_subtype_val
+    Complex.continuous_im.comp continuous_subtypeVal
   have hsq : ∀ w : Circle, (w : ℂ).re * (w : ℂ).re + (w : ℂ).im * (w : ℂ).im = 1 := fun w => by
     have h := Complex.sq_norm (w : ℂ)
     rw [Circle.norm_coe, Complex.normSq_apply] at h
@@ -440,8 +440,8 @@ theorem oArc_of_two_arcs {X : Type*} [TopologicalSpace X] [T2Space X] {a b : �
     · have hpt : ∀ t : 𝕀, ∃ w : Circle, τ w = t ∧ 0 ≤ (w : ℂ).im ∧
           ∃ w' : Circle, τ w' = t ∧ (w' : ℂ).im ≤ 0 := by
         intro t
-        have ht0 := t.2.1
-        have ht1 := t.2.2
+        have ht0 := t.property.1
+        have ht1 := t.property.2
         set x : ℝ := 1 - 2 * t with hx
         have hx2 : 0 ≤ 1 - x * x := by rw [hx]; nlinarith
         set y := Real.sqrt (1 - x * x) with hy
@@ -527,14 +527,14 @@ theorem exists_two_arcs {F : Set ℂ} (φ : Circle ≃ₜ F) {p q : ℂ} (hp : p
   have hgap : 0 < 2 * Real.pi - θ := by linarith
   let a : 𝕀 → ℂ := fun s => P (θ * s)
   let b : 𝕀 → ℂ := fun s => P (2 * Real.pi - (2 * Real.pi - θ) * s)
-  have hs0 : ∀ s : 𝕀, 0 ≤ (s : ℝ) ∧ (s : ℝ) ≤ 1 := fun s => ⟨s.2.1, s.2.2⟩
+  have hs0 : ∀ s : 𝕀, 0 ≤ (s : ℝ) ∧ (s : ℝ) ≤ 1 := fun s => ⟨s.property.1, s.property.2⟩
   have hab : ∀ s : 𝕀, 0 ≤ θ * s ∧ θ * s ≤ θ := fun s =>
     ⟨mul_nonneg hθ0 (hs0 s).1, by nlinarith [(hs0 s).2]⟩
   have hbb : ∀ s : 𝕀, θ ≤ 2 * Real.pi - (2 * Real.pi - θ) * s ∧
       2 * Real.pi - (2 * Real.pi - θ) * s ≤ 2 * Real.pi := fun s => by
     constructor <;> nlinarith [(hs0 s).1, (hs0 s).2]
   have hac : IsArcMap a := by
-    refine ⟨hPc.comp (continuous_const.mul continuous_subtype_val), fun s s' h => ?_⟩
+    refine ⟨hPc.comp (continuous_const.mul continuous_subtypeVal), fun s s' h => ?_⟩
     rcases hPinj _ _ (hab s).1 (by linarith [(hab s).2]) (hab s').1 (by linarith [(hab s').2]) h
       with
       h1 | ⟨-, h1⟩ | ⟨h1, -⟩
@@ -542,7 +542,7 @@ theorem exists_two_arcs {F : Set ℂ} (φ : Circle ≃ₜ F) {p q : ℂ} (hp : p
     · linarith [(hab s').2]
     · linarith [(hab s).2]
   have hbc : IsArcMap b := by
-    refine ⟨hPc.comp (continuous_const.sub (continuous_const.mul continuous_subtype_val)),
+    refine ⟨hPc.comp (continuous_const.sub (continuous_const.mul continuous_subtypeVal)),
       fun s s' h => ?_⟩
     rcases hPinj _ _ (by linarith [(hbb s).1]) (hbb s).2 (by linarith [(hbb s').1])
       (hbb s').2 h with
@@ -558,7 +558,7 @@ theorem exists_two_arcs {F : Set ℂ} (φ : Circle ≃ₜ F) {p q : ℂ} (hp : p
   · simp only [b, Icc.coe_one, mul_one, sub_sub_cancel, hθ]
   · ext z
     constructor
-    · rintro (⟨s, rfl⟩ | ⟨s, rfl⟩) <;> exact (φ _).2
+    · rintro (⟨s, rfl⟩ | ⟨s, rfl⟩) <;> exact (φ _).property
     · intro hz
       obtain ⟨r, h1, h2, rfl⟩ := hexp z hz
       by_cases hr : r ≤ θ

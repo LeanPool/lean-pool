@@ -22,8 +22,8 @@ noncomputable def centeredPath :
     ∀ {s t : ℝ}, (h : s < t) →
       C(↥(Set.Icc s t), ℝ) → C(↥(Set.Icc s t), ℝ) :=
   fun {s t} h X =>
-    ⟨fun u => X u - ((t - u.1) / (t - s) * X ⟨s, le_rfl, h.le⟩ +
-      (u.1 - s) / (t - s) * X ⟨t, h.le, le_rfl⟩), by fun_prop⟩
+    ⟨fun u => X u - ((t - u.val) / (t - s) * X ⟨s, le_rfl, h.le⟩ +
+      (u.val - s) / (t - s) * X ⟨t, h.le, le_rfl⟩), by fun_prop⟩
 
 end PathLaws
 

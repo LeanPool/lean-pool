@@ -37,7 +37,7 @@ theorem forward_read (f : H) (hf : Integrable (⇑f) volume) :
 
 private theorem simple_int (f : Lp.simpleFunc ℂ 2 (volume : Measure V)) :
     Integrable (⇑(f : H)) volume :=
-  ((SimpleFunc.memLp_iff_integrable (by norm_num) ENNReal.ofNat_ne_top).mp
+  ((SimpleFunc.memLp_iff_integrable ENNReal.ofNat_ne_top).mp
     (Lp.simpleFunc.memLp f)).congr (Lp.simpleFunc.toSimpleFunc_eq_toFun f)
 
 theorem adjoint_pair (f g : H) :

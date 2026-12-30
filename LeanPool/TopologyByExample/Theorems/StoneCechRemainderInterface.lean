@@ -41,8 +41,8 @@ def cofiniteHomeomorph : StoneCechRemainder ≃ₜ Carrier where
   invFun p := ⟨p.val, (not_mem_range_pure_iff_le_cofinite p.val).mpr p.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 /-- The comparison preserves the ambient ultrafilter. -/
 @[simp] theorem cofiniteHomeomorph_val (p : StoneCechRemainder) :

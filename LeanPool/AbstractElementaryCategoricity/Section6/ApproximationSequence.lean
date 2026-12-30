@@ -85,10 +85,10 @@ theorem WorkingScheme.diagramEq_precomp
   let eα : s ⊕ ↥(sᶜ) ≃ α := Equiv.Set.sumCompl s
   have hRe : W.DiagramEq (X := X) (Y := Y) (fun t => xs (eα t)) (fun t => ys (eα t)) :=
     (W.diagram_reindex X Y eα.symm xs ys).mp h
-  let xsL : s → Occurrence K S (W.asSystem hνX X) := fun i => xs i.1
-  let ysL : s → Occurrence K S (W.asSystem hνY Y) := fun i => ys i.1
-  let xsR : ↥(sᶜ) → Occurrence K S (W.asSystem hνX X) := fun c => xs c.1
-  let ysR : ↥(sᶜ) → Occurrence K S (W.asSystem hνY Y) := fun c => ys c.1
+  let xsL : s → Occurrence K S (W.asSystem hνX X) := fun i => xs i.val
+  let ysL : s → Occurrence K S (W.asSystem hνY Y) := fun i => ys i.val
+  let xsR : ↥(sᶜ) → Occurrence K S (W.asSystem hνX X) := fun c => xs c.val
+  let ysR : ↥(sᶜ) → Occurrence K S (W.asSystem hνY Y) := fun c => ys c.val
   have hEqX : (fun t => xs (eα t)) = Sum.elim xsL xsR := by
     funext t
     cases t with
@@ -120,11 +120,11 @@ theorem WorkingScheme.diagramEq_precomp
   refine (W.diagram_reindex X Y eγ (fun j => xs (ρ j)) (fun j => ys (ρ j))).mpr ?_
   have hX : (fun b : s => xs (ρ (eγ.symm b))) = xsL := by
     funext b
-    have hb : ρ (eγ.symm b) = b.1 := congrFun (Equiv.self_comp_ofInjective_symm hρ) b
+    have hb : ρ (eγ.symm b) = b.val := congrFun (Equiv.self_comp_ofInjective_symm hρ) b
     rw [hb]
   have hY : (fun b : s => ys (ρ (eγ.symm b))) = ysL := by
     funext b
-    have hb : ρ (eγ.symm b) = b.1 := congrFun (Equiv.self_comp_ofInjective_symm hρ) b
+    have hb : ρ (eγ.symm b) = b.val := congrFun (Equiv.self_comp_ofInjective_symm hρ) b
     rw [hb]
   rw [hX, hY]
   exact hL

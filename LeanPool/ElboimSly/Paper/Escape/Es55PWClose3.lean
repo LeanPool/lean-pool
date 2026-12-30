@@ -41,7 +41,7 @@ on `[ξ, t' - r)`, `hQ` that `Ŵ` is in `𝒬` on `[t' - r, t']` (read at `τ +
 and `hK` that every zero at a multiple of `β` is after `ξ`. -/
 theorem pwc_noZero {j : ℕ} {u v w : EscV k} {ξ tp r β' : ℝ} {m : ℤ} (Wh : ℝ → EscV k)
     {Pt : CycPath (k + 2)} (hP : PWPath β j u v w (tp - r - ξ) Pt)
-    (hagree : ∀ s : ℝ≥0, (s : ℝ) < tp - r - ξ → Wh (ξ + s) = Pt.1.fn s)
+    (hagree : ∀ s : ℝ≥0, (s : ℝ) < tp - r - ξ → Wh (ξ + s) = Pt.val.fn s)
     (ht' : tp = β' + m * β)
     (hQ : ∀ τ, β' - r ≤ τ → τ ≤ β' → Wh (τ + m * β) ∈ escQ j u)
     (hzQ : (0 : EscV k) ∉ escQ j u)

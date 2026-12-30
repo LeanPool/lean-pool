@@ -91,19 +91,19 @@ def eqLoads (X : Set E) : Submodule ℝ (E →₀ E) where
     refine ⟨?_, fun x => ?_, ?_, fun φ ψ => ?_⟩
     · exact (Finset.coe_subset.2 Finsupp.support_add).trans
         (by rw [Finset.coe_union]; exact Set.union_subset hfs hgs)
-    · rw [Finsupp.add_apply]
+    · rw [add_apply]
       exact add_mem (hfv x) (hgv x)
     · rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), hff, hgf, add_zero]
     · rw [Finsupp.sum_add_index' (fun _ => by simp) (fun x v w => moment_add φ ψ x v w),
         hfm, hgm, add_zero]
   zero_mem' := by
     refine ⟨by simp, fun x => ?_, Finsupp.sum_zero_index, fun _ _ => Finsupp.sum_zero_index⟩
-    rw [Finsupp.zero_apply]
+    rw [zero_apply]
     exact zero_mem _
   smul_mem' := by
     rintro c f ⟨hfs, hfv, hff, hfm⟩
     refine ⟨(Finset.coe_subset.2 Finsupp.support_smul).trans hfs, fun x => ?_, ?_, fun φ ψ => ?_⟩
-    · rw [Finsupp.smul_apply]
+    · rw [smul_apply]
       exact Submodule.smul_mem _ c (hfv x)
     · rw [Finsupp.sum_smul_index' (fun _ => rfl), ← Finsupp.smul_sum, hff, smul_zero]
     · rw [Finsupp.sum_smul_index' (fun _ => by simp)]

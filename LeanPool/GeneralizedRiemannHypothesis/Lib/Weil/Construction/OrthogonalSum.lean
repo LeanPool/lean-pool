@@ -54,7 +54,8 @@ lemma IsVacuum.wiener_bound [LocallyCompactSpace W]
   _ → X} (hg : Integrable g μ₁) (t : W → _) (h : ∀ z x, ‖T (heisOp (z + κ x) u)‖ₑ = ‖g
   (t z + x)‖ₑ) : ∃ B, IsCompact B ∧ ∃ M : NNReal, ∀ {I} [AddGroup I] (φ : I →+ _) v,
   ∑' i, ‖T (heisOp (κ (φ i)) v)‖ₑ ≤ (φ ⁻¹' B).encard * M * ‖v‖ₑ := by
-  obtain ⟨m, K, k, o⟩ := (continuous u).eNorm.comp κ.2.neg, exists_compact_mem_nhds (0 : W₁)
+  obtain ⟨m, K, k, o⟩ := (continuous u).eNorm.comp κ.continuous_toFun.neg,
+      exists_compact_mem_nhds (0 : W₁)
   let ⟨r, hr⟩ := exists_nat_mul_gt ((setLIntegral_pos_iff m.measurable).2
     (μ₁.measure_pos_of_mem_nhds ((m.continuousAt.eventually_ne (by simpa)).and o))).ne' one_ne_top
   refine ⟨_, k.neg.add k, r * ‖hg.toL1‖₊ + 1, fun φ v ↦ ?_⟩
@@ -68,7 +69,7 @@ lemma IsVacuum.wiener_bound [LocallyCompactSpace W]
     exact (lintegral_add_left_eq_self (‖g ·‖ₑ) (t z)).trans hg.eNorm_toL1.symm
   grw [← le_self_add, mul_assoc, mul_assoc, show _ * ‖v‖ₑ = ∫⁻ z, ∫⁻ x, ‖v z‖ₑ * ‖T (heisOp (z + κ
     x) u)‖ₑ ∂μ₁ ∂μ by
-      have outer : (∫⁻ z : W, ‖v z‖ₑ ∂μ) = ‖v‖ₑ := v.2.1.eNorm_toL1.symm
+      have outer : (∫⁻ z : W, ‖v z‖ₑ ∂μ) = ‖v‖ₑ := v.property.1.eNorm_toL1.symm
       change ‖hg.toL1‖ₑ * ‖v‖ₑ = _
       rw [mul_comm, ← outer, ← lintegral_mul_const _ (by fun_prop)]
       refine lintegral_congr fun z ↦ ?_
@@ -115,13 +116,14 @@ lemma OrthogonalSum.measurePreserving_equiv [LocallyCompactSpace W] :
 omit [CompleteSpace X] in
 lemma OrthogonalSum.integral_eq_integral_prod [LocallyCompactSpace W]
     (f : W → X) : ∫ x, f x ∂μ = ∫ x, f
-  (S.equiv x) ∂μ₁.prod μ₂ := S.measurePreserving_equiv.2 ▸ S.equiv.isClosedEmbedding.integral_map f
+  (S.equiv x) ∂μ₁.prod μ₂ := S.measurePreserving_equiv.map_eq ▸
+      S.equiv.isClosedEmbedding.integral_map f
 
 omit [LocallyCompactSpace W₁] [μ₁.IsAddHaarMeasure] [LocallyCompactSpace W₂]
   [μ₂.IsAddHaarMeasure] in
 @[local simp] lemma OrthogonalSum.tmul_apply : S.tmul v w x =
   v (S.equiv.symm x).1 * w (S.equiv.symm x).2 := by
-  erw [← valueAt_apply, ← v.2.2, ← w.2.2,
+  erw [← valueAt_apply, ← v.property.2, ← w.property.2,
     map_integrated_eq_integral _ (modelEval _ ∘L integrated _ v)]
   revert x; simp [map_integrated_eq_integral, S.equiv.surjective.forall, ← integral_const_mul,
     ← integral_mul_const, S.vac_equiv]; grind
@@ -140,15 +142,16 @@ lemma Rep.integrated_tmul [LocallyCompactSpace W] : R.integrated (S.tmul v w) f 
        ContinuousAddEquiv.symm_apply_apply, ↓map_integrated_eq_integral, left, right, mul,
        OrthogonalSum.beta_equiv, β_zero_right, β_zero_left, mul_one, ← map_add, Prod.mk_add_mk,
        add_zero, zero_add, one_smul, ← integral_smul, smul_smul, mul_comm]
-     exact integral_prod_symm _ ((v.2.1.mul_prod w.2.1).smul_bdd ‖f‖ (by fun_prop) (by simp))
+     exact integral_prod_symm _ ((v.property.1.mul_prod w.property.1).smul_bdd ‖f‖ (by fun_prop) (by
+         simp))
 
 omit [LocallyCompactSpace W₁] [μ₁.IsAddHaarMeasure] [LocallyCompactSpace W₂]
   [μ₂.IsAddHaarMeasure] in
-lemma OrthogonalSum.tmul_vacElem : S.tmul vacElem vacElem = vacElem := by simp [← S.3]
+lemma OrthogonalSum.tmul_vacElem : S.tmul vacElem vacElem = vacElem := by simp [← S.vac_equiv]
 
 omit [LocallyCompactSpace W₁] [LocallyCompactSpace W₂] in
 lemma OrthogonalSum.heisOp_tmul : heisOp x (S.tmul v w) = S.tmul (heisOp (S.equiv.symm x).1 v)
-  (heisOp (S.equiv.symm x).2 w) := by simp [map_sub, mul_mul_mul_comm, ← S.2]
+  (heisOp (S.equiv.symm x).2 w) := by simp [map_sub, mul_mul_mul_comm, ← S.beta_equiv]
 
 end Heisenberg
 

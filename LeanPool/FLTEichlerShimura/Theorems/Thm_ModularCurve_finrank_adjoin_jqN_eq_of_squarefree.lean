@@ -550,7 +550,7 @@ private theorem ModularCurve.finrank_adjoin_jqN_eq_of_squarefree (N : ℕ) [NeZe
     rw [← minpoly.algHom_eq E.val Subtype.val_injective x]
     refine @IntermediateField.splits_of_mem_adjoin ℚ⟮jq⟯ (LaurentSeries ℚ) _ _ _ (LaurentSeries K) _
       _ Sg ?_
-      (x : LaurentSeries ℚ) x.2
+      (x : LaurentSeries ℚ) x.property
     intro y hy
     rcases hy with rfl | ⟨p, hp, _, rfl⟩
     · refine ⟨isIntegral_algebraMap (x := jGen), ?_⟩

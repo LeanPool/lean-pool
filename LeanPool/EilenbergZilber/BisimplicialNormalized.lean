@@ -83,10 +83,10 @@ private lemma shuffleSndHom_zero_left {q : ℕ} (x : Shuffle 0 q) :
   ext r
   simp only [shuffleSndHom, OrderHom.comp_coe, Function.comp_apply,
     SimplexCategory.Hom.toOrderHom_mk, SimplexCategory.eqToHom_toOrderHom]
-  have hfst := Fin.eq_zero ((x.1 r).1)
+  have hfst := Fin.eq_zero ((x.val r).1)
   simp only [Fin.ext_iff, Fin.val_zero] at hfst
   have hsum := Shuffle.coordSum_eq x r
-  have hsnd : ((x.1 r).2 : ℕ) = r.val := by omega
+  have hsnd : ((x.val r).2 : ℕ) = r.val := by omega
   simpa using hsnd
 
 private lemma shuffleFstHom_zero_right {p : ℕ} (x : Shuffle p 0) :
@@ -94,10 +94,10 @@ private lemma shuffleFstHom_zero_right {p : ℕ} (x : Shuffle p 0) :
   ext r
   simp only [shuffleFstHom, OrderHom.comp_coe, Function.comp_apply,
     SimplexCategory.Hom.toOrderHom_mk, SimplexCategory.eqToHom_toOrderHom]
-  have hsnd := Fin.eq_zero ((x.1 r).2)
+  have hsnd := Fin.eq_zero ((x.val r).2)
   simp only [Fin.ext_iff, Fin.val_zero] at hsnd
   have hsum := Shuffle.coordSum_eq x r
-  have hfst : ((x.1 r).1 : ℕ) = r.val := by omega
+  have hfst : ((x.val r).1 : ℕ) = r.val := by omega
   simpa using hfst
 
 private lemma nondiag_sndHom_or_fstHom_comp_δ_not_surjective
@@ -476,7 +476,7 @@ private lemma outer_map_op_comp_retraction_eq_zero (X : BisimplicialObject C) {r
 /-- **Combinatorial core.** Any shuffle other than the staircase `trivialShuffle` has a degenerate
 front face: its outer face `α_x = ιFront ≫ shuffleFstHom x` is non-mono (non-injective). Proved
 from `coordSum_eq`: a mono front face forces the staircase coordinates
-`x.1 k = (min(k,r), k - r)`. -/
+`x.val k = (min(k,r), k - r)`. -/
 private lemma not_mono_ιFront_comp_shuffleFstHom (r m : ℕ) (x : Shuffle r m)
     (hx : x ≠ Shuffle.trivialShuffle r m) :
     ¬ Mono (ιFront r m ≫ shuffleFstHom x) := by
@@ -484,18 +484,18 @@ private lemma not_mono_ιFront_comp_shuffleFstHom (r m : ℕ) (x : Shuffle r m)
   apply hx
   rw [SimplexCategory.mono_iff_injective] at hmono
   set f := (ιFront r m ≫ shuffleFstHom x).toOrderHom with hf
-  have hfi : ∀ i : Fin (r + 1), (f i).val = (x.1 ⟨i.val, by omega⟩).1.val := by
+  have hfi : ∀ i : Fin (r + 1), (f i).val = (x.val ⟨i.val, by omega⟩).1.val := by
     intro i
     simp [hf, shuffleFstHom, ιFront, SimplexCategory.comp_toOrderHom]
     rfl
   have hsm : StrictMono f := f.monotone.strictMono_of_injective hmono
-  have ha : ∀ i : Fin (r + 1), (x.1 ⟨i.val, by omega⟩).1.val = i.val := by
+  have ha : ∀ i : Fin (r + 1), (x.val ⟨i.val, by omega⟩).1.val = i.val := by
     intro i
     have h1 : (i : ℕ) ≤ (f i : ℕ) := hsm.le_apply
     have h2 : (f i : ℕ) ≤ (i : ℕ) := hsm.dual.le_apply
     rw [hfi] at h1 h2
     omega
-  have hmin : ∀ k : Index (r + m), (x.1 k).1.val = min k.val r := by
+  have hmin : ∀ k : Index (r + m), (x.val k).1.val = min k.val r := by
     intro k
     by_cases hk : (k : ℕ) ≤ r
     · rw [min_eq_left hk]
@@ -504,15 +504,15 @@ private lemma not_mono_ιFront_comp_shuffleFstHom (r m : ℕ) (x : Shuffle r m)
         Fin.ext rfl] at h
       exact h
     · rw [min_eq_right (by omega : r ≤ (k : ℕ))]
-      have hr : ((x.1 (⟨r, by omega⟩ : Index (r + m))).1 : ℕ) = r := by
+      have hr : ((x.val (⟨r, by omega⟩ : Index (r + m))).1 : ℕ) = r := by
         have h := ha ⟨r, by omega⟩
         rw [show (⟨(⟨r, by omega⟩ : Fin (r + 1)).val, by omega⟩ : Index (r + m))
           = ⟨r, by omega⟩ from Fin.ext rfl] at h
         exact h
-      have hle : ((x.1 (⟨r, by omega⟩ : Index (r + m))).1 : ℕ) ≤ ((x.1 k).1 : ℕ) :=
-        (x.1.monotone (show (⟨r, by omega⟩ : Index (r + m)) ≤ k by
+      have hle : ((x.val (⟨r, by omega⟩ : Index (r + m))).1 : ℕ) ≤ ((x.val k).1 : ℕ) :=
+        (x.val.monotone (show (⟨r, by omega⟩ : Index (r + m)) ≤ k by
           rw [Fin.le_def]; change r ≤ (k : ℕ); omega)).1
-      have hb : ((x.1 k).1 : ℕ) < r + 1 := (x.1 k).1.isLt
+      have hb : ((x.val k).1 : ℕ) < r + 1 := (x.val k).1.isLt
       omega
   apply Subtype.ext
   ext k
@@ -521,7 +521,7 @@ private lemma not_mono_ιFront_comp_shuffleFstHom (r m : ℕ) (x : Shuffle r m)
   · rw [Shuffle.trivialShuffle_apply]
     have h1 := hmin k
     have h2 := Shuffle.coordSum_eq x k
-    change (x.1 k).2.val = (k : ℕ) - r
+    change (x.val k).2.val = (k : ℕ) - r
     omega
 
 omit [Abelian C] in

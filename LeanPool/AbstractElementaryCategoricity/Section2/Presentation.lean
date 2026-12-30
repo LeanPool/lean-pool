@@ -219,16 +219,16 @@ theorem arityCovered {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (e : Fin m ↪o Fin n
         subIncl (colorWitness (K := K) n hn).mem (colorWitness (K := K) n hn).base (rangeSet hm e)
           ((arityIso (K := K) hm hn e) x) := by
   by_cases hlt : m < n
-  · have hsub : (rangeSet hm e).1 ⊆ (fullSet n hn).1 := fun _ _ => Finset.mem_univ _
-    have hcard : (rangeSet hm e).1.card < (fullSet n hn).1.card := by
-      have hleft : (rangeSet hm e).1.card = m := by
+  · have hsub : (rangeSet hm e).val ⊆ (fullSet n hn).val := fun _ _ => Finset.mem_univ _
+    have hcard : (rangeSet hm e).val.card < (fullSet n hn).val.card := by
+      have hleft : (rangeSet hm e).val.card = m := by
         simp [rangeSet, mapped, fullSet, Finset.card_map, Finset.card_univ, Fintype.card_fin]
-      have hright : (fullSet n hn).1.card = n := by
+      have hright : (fullSet n hn).val.card = n := by
         simp [fullSet, Finset.card_univ, Fintype.card_fin]
       rw [hleft, hright]
       exact hlt
-    have htmem : (rangeSet hm e).1 ∈ properSubs (fullSet n hn).1 :=
-      mem_properSubs.mpr ⟨hsub, (rangeSet hm e).2, hcard⟩
+    have htmem : (rangeSet hm e).val ∈ properSubs (fullSet n hn).val :=
+      mem_properSubs.mpr ⟨hsub, (rangeSet hm e).property, hcard⟩
     have hrange : subIncl (colorWitness (K := K) n hn).mem (colorWitness (K :=
       K) n hn).base (rangeSet hm e)
         ((arityIso (K := K) hm hn e) x) ∈
@@ -238,7 +238,7 @@ theorem arityCovered {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (e : Fin m ↪o Fin n
         K) n hn).base (fullSet n hn)]
       refine Or.inr ?_
       refine Set.mem_iUnion.mpr ?_
-      refine ⟨ULift.up ⟨(rangeSet hm e).1, htmem⟩, ?_⟩
+      refine ⟨ULift.up ⟨(rangeSet hm e).val, htmem⟩, ?_⟩
       exact ⟨(arityIso (K := K) hm hn e) x, rfl⟩
     exact subIncl_covers (colorWitness (K := K) n hn).mem (colorWitness (K := K) n hn).base
       (fullSet n hn) hrange
@@ -494,36 +494,36 @@ theorem placeSucc_trans {I : Type u} [LinearOrder I] {s u t : Finset I}
 noncomputable def emSystem (I : Type u) [LinearOrder I] [Nonempty I] : DirectedSystem K.τ where
   ι := {s : Finset I // s.Nonempty}
   nonempty := ⟨⟨{Classical.choice ‹Nonempty I›}, Finset.singleton_nonempty _⟩⟩
-  rel s t := s.1 ⊆ t.1
-  refl s := Finset.Subset.refl s.1
+  rel s t := s.val ⊆ t.val
+  refl s := Finset.Subset.refl s.val
   trans hsu hut := Finset.Subset.trans hsu hut
   directed s t :=
-    ⟨⟨s.1 ∪ t.1, by
-        obtain ⟨a, ha⟩ := s.2
+    ⟨⟨s.val ∪ t.val, by
+        obtain ⟨a, ha⟩ := s.property
         exact ⟨a, Finset.mem_union.mpr (Or.inl ha)⟩⟩,
       Finset.subset_union_left, Finset.subset_union_right⟩
-  obj s := pieceSucc (K := K) s.1.card.pred
-  map {s t} h := arityMapSucc (K := K) (placeSucc h s.2 t.2)
+  obj s := pieceSucc (K := K) s.val.card.pred
+  map {s t} h := arityMapSucc (K := K) (placeSucc h s.property t.property)
   map_refl s := by
-    have hp : placeSucc (Finset.Subset.refl s.1) s.2 s.2 =
-        idEmb (α := Fin (s.1.card.pred + 1)) :=
-      placeSucc_refl s.1 s.2
-    simpa [hp] using arityMapSucc_refl s.1.card.pred
+    have hp : placeSucc (Finset.Subset.refl s.val) s.property s.property =
+        idEmb (α := Fin (s.val.card.pred + 1)) :=
+      placeSucc_refl s.val s.property
+    simpa [hp] using arityMapSucc_refl s.val.card.pred
   map_trans {s t u} hij hjk := by
-    have hp : placeSucc (Finset.Subset.trans hij hjk) s.2 u.2 =
-        (placeSucc hij s.2 t.2).trans (placeSucc hjk t.2 u.2) :=
-      placeSucc_trans hij hjk s.2 t.2 u.2
+    have hp : placeSucc (Finset.Subset.trans hij hjk) s.property u.property =
+        (placeSucc hij s.property t.property).trans (placeSucc hjk t.property u.property) :=
+      placeSucc_trans hij hjk s.property t.property u.property
     simpa [hp] using
-      arityMapSucc_trans (placeSucc hij s.2 t.2) (placeSucc hjk t.2 u.2)
+      arityMapSucc_trans (placeSucc hij s.property t.property) (placeSucc hjk t.property u.property)
 
 theorem emSystem_mem {I : Type u} [LinearOrder I] [Nonempty I]
     (s : (emSystem (K := K) I).ι) : K.Mem ((emSystem (K := K) I).obj s) :=
-  pieceSucc_mem s.1.card.pred
+  pieceSucc_mem s.val.card.pred
 
 theorem emSystem_strong {I : Type u} [LinearOrder I] [Nonempty I]
     {s t : (emSystem (K := K) I).ι} (h : (emSystem (K := K) I).rel s t) :
     K.Strong ((emSystem (K := K) I).map h) :=
-  arityMapSucc_strong (placeSucc h s.2 t.2)
+  arityMapSucc_strong (placeSucc h s.property t.property)
 
 /-- The direct limit of the finite-support copies. Lemma 2.1 puts it in `K`. -/
 noncomputable def emLimit (I : Type u) [LinearOrder I] [Nonempty I] :
@@ -539,10 +539,10 @@ theorem emLimit_spec (I : Type u) [LinearOrder I] [Nonempty I] :
 /-- The image of a nonempty finite set under an order embedding. -/
 def imageIndex {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
     (s : {t : Finset I // t.Nonempty}) : {t : Finset J // t.Nonempty} :=
-  ⟨s.1.map f.toEmbedding, Finset.map_nonempty.mpr s.2⟩
+  ⟨s.val.map f.toEmbedding, Finset.map_nonempty.mpr s.property⟩
 
 theorem imageIndex_card {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    (s : {t : Finset I // t.Nonempty}) : (imageIndex f s).1.card = s.1.card := by
+    (s : {t : Finset I // t.Nonempty}) : (imageIndex f s).val.card = s.val.card := by
   simp [imageIndex, Finset.card_map]
 
 theorem orderEmbOfFin_orderMap {I J : Type u} [LinearOrder I] [LinearOrder J]
@@ -581,7 +581,7 @@ theorem placeEmb_map {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o 
 /-- The order-isomorphism `Fin (card.pred + 1) ≃o Fin (image.card.pred + 1)`. -/
 noncomputable def indexCast {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
     (s : {t : Finset I // t.Nonempty}) :
-    Fin (s.1.card.pred + 1) ↪o Fin ((imageIndex f s).1.card.pred + 1) :=
+    Fin (s.val.card.pred + 1) ↪o Fin ((imageIndex f s).val.card.pred + 1) :=
   (Fin.castOrderIso (congrArg (fun n : ℕ =>
     n.pred + 1) (imageIndex_card f s)).symm).toOrderEmbedding
 
@@ -600,8 +600,8 @@ theorem placeSucc_map {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o
   exact congrArg Fin.val hnat
 
 theorem imageIndex_mono {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    {s t : {u : Finset I // u.Nonempty}} (h : s.1 ⊆ t.1) :
-    (imageIndex f s).1 ⊆ (imageIndex f t).1 :=
+    {s t : {u : Finset I // u.Nonempty}} (h : s.val ⊆ t.val) :
+    (imageIndex f s).val ⊆ (imageIndex f t).val :=
   Finset.map_subset_map.mpr h
 
 theorem imageIndex_trans {I J P : Type u} [LinearOrder I] [LinearOrder J] [LinearOrder P]
@@ -615,8 +615,8 @@ theorem imageIndex_trans {I J P : Type u} [LinearOrder I] [LinearOrder J] [Linea
 /-- The copy of a finite set, transported along an order embedding to the copy of its image. -/
 noncomputable def componentMap {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
     (s : {t : Finset I // t.Nonempty}) :
-    (pieceSucc (K := K) s.1.card.pred).carrier ↪[K.τ]
-      (pieceSucc (K := K) (imageIndex f s).1.card.pred).carrier :=
+    (pieceSucc (K := K) s.val.card.pred).carrier ↪[K.τ]
+      (pieceSucc (K := K) (imageIndex f s).val.card.pred).carrier :=
   arityMapSucc (K := K) (indexCast f s)
 
 theorem componentMap_strong {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
@@ -626,7 +626,7 @@ theorem componentMap_strong {I J : Type u} [LinearOrder I] [LinearOrder J] (f : 
 /-- The image of a system index, kept at the system’s own index type. -/
 def systemImage {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f : I ↪o J) (s : (emSystem (K := K) I).ι) : (emSystem (K := K) J).ι :=
-  ⟨s.1.map f.toEmbedding, Finset.map_nonempty.mpr s.2⟩
+  ⟨s.val.map f.toEmbedding, Finset.map_nonempty.mpr s.property⟩
 
 theorem systemImage_mono {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I]
     [Nonempty J] (f : I ↪o J) {s t : (emSystem (K := K) I).ι}
@@ -663,16 +663,18 @@ theorem substAt_strong {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty 
     ((emLimit_spec (K := K) J).2.1 (systemImage (K := K) f s))
 
 theorem component_square {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    {s t : {u : Finset I // u.Nonempty}} (h : s.1 ⊆ t.1) :
-    (componentMap (K := K) f t).comp (arityMapSucc (placeSucc h s.2 t.2)) =
-      (arityMapSucc (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2)).comp
+    {s t : {u : Finset I // u.Nonempty}} (h : s.val ⊆ t.val) :
+    (componentMap (K := K) f t).comp (arityMapSucc (placeSucc h s.property t.property)) =
+      (arityMapSucc
+        (placeSucc (imageIndex_mono f h) (imageIndex f s).property (imageIndex f t).property)).comp
         (componentMap (K := K) f s) := by
-  have horder : (placeSucc h s.2 t.2).trans (indexCast f t) =
+  have horder : (placeSucc h s.property t.property).trans (indexCast f t) =
       (indexCast f s).trans
-        (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2) :=
-    placeSucc_map f h s.2 t.2
+        (placeSucc (imageIndex_mono f h) (imageIndex f s).property (imageIndex f t).property) :=
+    placeSucc_map f h s.property t.property
   unfold componentMap
-  rw [← arityMapSucc_trans (placeSucc h s.2 t.2) (indexCast f t), horder, arityMapSucc_trans]
+  rw [← arityMapSucc_trans (placeSucc h s.property t.property) (indexCast f t), horder,
+    arityMapSucc_trans]
 
 theorem system_component_square {I J : Type u} [LinearOrder I] [LinearOrder J]
     [Nonempty I] [Nonempty J] (f : I ↪o J) {s t : (emSystem (K := K) I).ι}
@@ -681,9 +683,11 @@ theorem system_component_square {I J : Type u} [LinearOrder I] [LinearOrder J]
       ((emSystem (K := K) J).map (systemImage_mono (K := K) f h)).comp
         (systemComponent (K := K) f s) := by
   unfold systemComponent
-  rw [show (emSystem (K := K) I).map h = arityMapSucc (placeSucc h s.2 t.2) from rfl]
+  rw [show (emSystem (K := K) I).map h = arityMapSucc (placeSucc h s.property t.property) from rfl]
   rw [show (emSystem (K := K) J).map (systemImage_mono (K := K) f h) =
-      arityMapSucc (placeSucc (imageIndex_mono f h) (imageIndex f s).2 (imageIndex f t).2) from rfl]
+      arityMapSucc
+        (placeSucc (imageIndex_mono f h) (imageIndex f s).property
+          (imageIndex f t).property) from rfl]
   exact component_square (K := K) f h
 
 theorem substAt_compat {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I]
@@ -861,10 +865,10 @@ def EMLab (K : AbstractElementaryClass.{u}) : Type u :=
 
 /-- The finite arity attached to an Ehrenfeucht–Mostowski label. -/
 def emArity (K : AbstractElementaryClass.{u}) (l : EMLab K) : ℕ :=
-  l.1.down.1
+  l.1.down.val
 
 theorem emArity_pos (K : AbstractElementaryClass.{u}) (l : EMLab K) : 0 < emArity K l :=
-  l.1.down.2
+  l.1.down.property
 
 omit [ArbitrarilyLarge K] in
 theorem emLab_small : #(EMLab K) ≤ ls K := by
@@ -892,8 +896,8 @@ def termIndex {I : Type u} [LinearOrder I] [Nonempty I]
 noncomputable def termElem {I : Type u} [LinearOrder I] [Nonempty I]
     (t : SupportTerm (EMLab K) (emArity K) I) :
     ((emSystem (K := K) I).obj (termIndex (K := K) t)).carrier :=
-  (pieceEnum ((termIndex (K := K) t).1.card.pred + 1)
-    (Nat.succ_pos (termIndex (K := K) t).1.card.pred)).enum t.label.2
+  (pieceEnum ((termIndex (K := K) t).val.card.pred + 1)
+    (Nat.succ_pos (termIndex (K := K) t).val.card.pred)).enum t.label.2
 
 /-- The realization of a support term in the direct limit. -/
 noncomputable def emRealize {I : Type u} [LinearOrder I] [Nonempty I]
@@ -919,23 +923,23 @@ theorem emRealize_surjective {I : Type u} [LinearOrder I] [Nonempty I] :
     Function.Surjective (emRealize (K := K) (I := I)) := by
   intro x
   obtain ⟨s, y, rfl⟩ := (emLimit (K := K) I).joint x
-  set k := s.1.card.pred
+  set k := s.val.card.pred
   have hpos : 0 < k + 1 := Nat.succ_pos k
   obtain ⟨η, hη⟩ := (pieceEnum (k + 1) hpos).surj y
-  have hcard : k + 1 = s.1.card := (Nat.succ_pred (Finset.card_pos.mpr s.2).ne')
-  let pos : Fin (k + 1) → I := fun i => s.1.orderEmbOfFin rfl (Fin.cast hcard i)
+  have hcard : k + 1 = s.val.card := (Nat.succ_pred (Finset.card_pos.mpr s.property).ne')
+  let pos : Fin (k + 1) → I := fun i => s.val.orderEmbOfFin rfl (Fin.cast hcard i)
   have hmono : StrictMono pos := fun a b hab =>
-    (s.1.orderEmbOfFin rfl).strictMono ((Fin.castOrderIso hcard).strictMono hab)
+    (s.val.orderEmbOfFin rfl).strictMono ((Fin.castOrderIso hcard).strictMono hab)
   let lab : EMLab K := ⟨ULift.up ⟨k + 1, hpos⟩, η⟩
   let t : SupportTerm (EMLab K) (emArity K) I := ⟨lab, pos, hmono⟩
-  have hrange : Finset.univ.map ⟨pos, hmono.injective⟩ = s.1 := by
+  have hrange : Finset.univ.map ⟨pos, hmono.injective⟩ = s.val := by
     ext a
     simp only [Finset.mem_map, Finset.mem_univ, true_and, Function.Embedding.coeFn_mk, pos]
     constructor
     · rintro ⟨i, rfl⟩
-      exact Finset.orderEmbOfFin_mem s.1 rfl _
+      exact Finset.orderEmbOfFin_mem s.val rfl _
     · intro ha
-      obtain ⟨j, hj⟩ := (s.1.orderIsoOfFin rfl).surjective ⟨a, ha⟩
+      obtain ⟨j, hj⟩ := (s.val.orderIsoOfFin rfl).surjective ⟨a, ha⟩
       refine ⟨(Fin.castOrderIso hcard).symm j, ?_⟩
       have hcast_id : Fin.cast hcard ((Fin.castOrderIso hcard).symm j) = j :=
         OrderIso.apply_symm_apply (Fin.castOrderIso hcard) j
@@ -946,8 +950,8 @@ theorem emRealize_surjective {I : Type u} [LinearOrder I] [Nonempty I] :
   have helem : HEq (termElem (K := K) t) y := by
     rw [← hη]
     unfold termElem
-    have hpred : (termIndex (K := K) t).1.card.pred = k := congrArg (fun u : (emSystem (K :=
-      K) I).ι => u.1.card.pred) hidx
+    have hpred : (termIndex (K := K) t).val.card.pred = k := congrArg (fun u : (emSystem (K :=
+      K) I).ι => u.val.card.pred) hidx
     exact pieceEnum_enum_heq _ _ _ hpos (congrArg (· + 1) hpred) η
   exact canon_congr (emLimit (K := K) I) hidx (termElem (K := K) t) y helem
 
@@ -1062,8 +1066,8 @@ theorem emRealize_mapTerm {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonemp
   have helem : HEq (systemComponent (K := K) f (termIndex (K := K) t) (termElem (K := K) t))
       (termElem (K := K) (mapTerm f t)) := by
     rw [systemComponent_apply]
-    have hcast : (termIndex (K := K) t).1.card.pred =
-        (termIndex (K := K) (mapTerm f t)).1.card.pred := by
+    have hcast : (termIndex (K := K) t).val.card.pred =
+        (termIndex (K := K) (mapTerm f t)).val.card.pred := by
       rw [termIndex_mapTerm]
       simp [systemImage, Finset.card_map]
     have h1 : HEq (Eq.mp (congrArg (fun n => (pieceSucc (K := K) n).carrier)
@@ -1094,9 +1098,9 @@ noncomputable def skeletonTerm {I : Type u} [LinearOrder I] (i : I) :
   label := ⟨ULift.up ⟨1, Nat.succ_pos 0⟩, slot K 1 ⟨0, Nat.succ_pos 0⟩⟩
   pos := fun _ => i
   increasing := fun a b hab => by
-    have ha : a.1 < 1 := a.2
-    have hb : b.1 < 1 := b.2
-    have h : a.1 < b.1 := hab
+    have ha : a.val < 1 := a.isLt
+    have hb : b.val < 1 := b.isLt
+    have h : a.val < b.val := hab
     omega
 
 theorem termIndex_skeletonTerm {I : Type u} [LinearOrder I] [Nonempty I] (i : I) :
@@ -1118,7 +1122,7 @@ theorem emRealize_skeletonTerm {I : Type u} [LinearOrder I] [Nonempty I] (i : I)
     termIndex_skeletonTerm i
   have helem : HEq (termElem (K := K) (skeletonTerm i)) (emSkeletonElem (K := K)) := by
     dsimp [termElem, emSkeletonElem, skeletonTerm]
-    have hcast : (termIndex (K := K) (skeletonTerm i)).1.card.pred = 0 := by
+    have hcast : (termIndex (K := K) (skeletonTerm i)).val.card.pred = 0 := by
       rw [hidx]
       rfl
     exact pieceEnum_enum_heq (K := K) _ _ _ (Nat.succ_pos _) (congrArg (· + 1) hcast) _
@@ -1148,11 +1152,11 @@ def embFin2 {I : Type u} [LinearOrder I] (i j : I) (hij : i < j) : ULift.{u, 0} 
     (fun x => if x.down = 0 then i else j)
     (by
       intro a b hab
-      have ha2 := a.down.2
-      have hb2 := b.down.2
-      have hlt : a.down.1 < b.down.1 := hab
-      have ha_val : a.down.1 = 0 := by omega
-      have hb_val : b.down.1 = 1 := by omega
+      have ha2 := a.down.isLt
+      have hb2 := b.down.isLt
+      have hlt : a.down.val < b.down.val := hab
+      have ha_val : a.down.val = 0 := by omega
+      have hb_val : b.down.val = 1 := by omega
       have ha : a.down = 0 := Fin.ext ha_val
       have hb : b.down = 1 := Fin.ext hb_val
       have ha' : a = ULift.up (0 : Fin 2) := by cases a; congr
@@ -1179,7 +1183,7 @@ lemma subIncl_subsetEnum_slot0 {n : ℕ} (hn : 0 < n) {m : ℕ} (hm : 0 < m) (e 
     (colorWitness (K := K) n hn).base (e ⟨0, hm⟩) := by
   unfold subsetEnum subsetEnumerated
   dsimp only
-  have hc : (rangeSet hm e).1.card = m := by
+  have hc : (rangeSet hm e).val.card = m := by
     simp [rangeSet, mapped, fullSet, Finset.card_map]
   have : Nonempty (subModel (colorWitness (K := K) n hn).mem (colorWitness (K :=
     K) n hn).base (rangeSet hm e)).carrier :=
@@ -1196,25 +1200,25 @@ lemma subIncl_subsetEnum_slot0 {n : ℕ} (hn : 0 < n) {m : ℕ} (hm : 0 < m) (e 
       ⟨0, by rw [hc]; exact hm⟩ :=
     enumOf_slot _ _ _ ⟨0, by rw [hc]; exact hm⟩
   rw [hslot, subsetPreimage_spec]
-  have hpos_full : 0 < (fullSet m hm).1.card := Finset.card_pos.mpr (fullSet m hm).2
-  have hmap := orderEmbOfFin_mapped e (fullSet m hm).1 (fullSet m hm).2 ⟨0, hpos_full⟩
-  have hcast := orderEmbOfFin_cast ((fullSet m hm).1.map e.toEmbedding)
+  have hpos_full : 0 < (fullSet m hm).val.card := Finset.card_pos.mpr (fullSet m hm).property
+  have hmap := orderEmbOfFin_mapped e (fullSet m hm).val (fullSet m hm).property ⟨0, hpos_full⟩
+  have hcast := orderEmbOfFin_cast ((fullSet m hm).val.map e.toEmbedding)
     (Finset.card_map e.toEmbedding) ⟨0, hpos_full⟩
   have huniv := orderEmbOfFin_univ (m := m) ⟨0, hm⟩
   have hidx :
-      ((rangeSet hm e).1.orderEmbOfFin rfl)
+      ((rangeSet hm e).val.orderEmbOfFin rfl)
           (Fin.cast (Finset.card_map e.toEmbedding).symm ⟨0, hpos_full⟩) =
-        (((fullSet m hm).1.map e.toEmbedding).orderEmbOfFin rfl)
+        (((fullSet m hm).val.map e.toEmbedding).orderEmbOfFin rfl)
           (Fin.cast (Finset.card_map e.toEmbedding).symm ⟨0, hpos_full⟩) := rfl
-  have hpos : ((rangeSet hm e).1.orderEmbOfFin rfl ⟨0, by rw [hc]; exact hm⟩) = e ⟨0, hm⟩ := by
-    have h0_eq : (⟨0, by rw [hc]; exact hm⟩ : Fin (rangeSet hm e).1.card) =
+  have hpos : ((rangeSet hm e).val.orderEmbOfFin rfl ⟨0, by rw [hc]; exact hm⟩) = e ⟨0, hm⟩ := by
+    have h0_eq : (⟨0, by rw [hc]; exact hm⟩ : Fin (rangeSet hm e).val.card) =
         Fin.cast (Finset.card_map e.toEmbedding).symm ⟨0, hpos_full⟩ := by
       ext; rfl
-    have hstep0 := congrArg ((rangeSet hm e).1.orderEmbOfFin rfl) h0_eq
+    have hstep0 := congrArg ((rangeSet hm e).val.orderEmbOfFin rfl) h0_eq
     have hstep1 := hidx
     have hstep2 := hcast
     have hstep3 := hmap
-    have hstep4 : e ((fullSet m hm).1.orderEmbOfFin rfl ⟨0, hpos_full⟩) = e ⟨0, hm⟩ :=
+    have hstep4 : e ((fullSet m hm).val.orderEmbOfFin rfl ⟨0, hpos_full⟩) = e ⟨0, hm⟩ :=
       congrArg e huniv
     exact hstep0.trans (hstep1.trans (hstep2.trans (hstep3.trans hstep4)))
   rw [hpos]
@@ -1371,7 +1375,7 @@ theorem emCardUpper {I : Type u} [LinearOrder I] [Nonempty I] :
   · have h_fin : ¬ Infinite I := hI
     have : Finite I := not_infinite_iff_finite.mp h_fin
     have : Fintype I := Fintype.ofFinite I
-    have h_finset : #(Finset I) < aleph0 := Cardinal.lt_aleph0_of_finite (Finset I)
+    have h_finset : #(Finset I) < aleph0 := Cardinal.mk_lt_aleph0 (Finset I)
     have h_finset_le : #(Finset I) ≤ aleph0 := le_of_lt h_finset
     have h_mul : ls K * aleph0 = max (ls K) aleph0 := mul_eq_max h_ls (le_refl _)
     calc
@@ -1518,13 +1522,13 @@ theorem emPatternDetermines {I : Type u} [LinearOrder I] [Nonempty I] {n : ℕ}
     obtain ⟨x0, hx0⟩ := hPt_nonempty
     have : Nonempty J := ⟨⟨x0, hx0⟩⟩
     let f_t : J ↪o I := OrderEmbedding.subtype _
-    let pick (x : J) : Idx := Classical.choose (Finset.mem_image.mp x.2)
-    have pick_spec (x : J) : pos_t (pick x) = x.1 :=
-      (Classical.choose_spec (Finset.mem_image.mp x.2)).2
+    let pick (x : J) : Idx := Classical.choose (Finset.mem_image.mp x.property)
+    have pick_spec (x : J) : pos_t (pick x) = x.val :=
+      (Classical.choose_spec (Finset.mem_image.mp x.property)).2
     let f_s_fun (x : J) : I := pos_s (pick x)
     have f_s_mono : StrictMono f_s_fun := by
       intro x y hxy
-      have hlt_xy : x.1 < y.1 := hxy
+      have hlt_xy : x.val < y.val := hxy
       have hlt_pos : pos_t (pick x) < pos_t (pick y) := by
         rw [pick_spec x, pick_spec y]
         exact hlt_xy

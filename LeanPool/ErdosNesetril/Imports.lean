@@ -1901,6 +1901,7 @@ public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock345.B0117.FirstHa
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock345.B0117.SecondHalf
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock345.B0126
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0000
+public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0000.FirstPart
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0005
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0009
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0013
@@ -1919,6 +1920,7 @@ public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0049
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0053
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock346.B0057
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock347.B0000
+public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock347.B0000.FirstPart
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock347.B0005
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock347.B0009
 public import LeanPool.ErdosNesetril.Replay.Batches.ProofsBlock347.B0013

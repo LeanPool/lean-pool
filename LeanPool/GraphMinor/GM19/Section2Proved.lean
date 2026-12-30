@@ -131,9 +131,9 @@ theorem theorem_2_1_proof
   let x₀ : Ω := φ 0 ∅
   have hshfin : Φ.shortSides.Finite := Φ.finite_sides.subset fun _ h ↦ h.1
   have : Finite Φ.shortSides := hshfin.to_subtype
-  choose e he hEt using fun i (t : Φ.shortSides) ↦ (T i).short t.1 t.2
+  choose e he hEt using fun i (t : Φ.shortSides) ↦ (T i).short t.val t.property
   let L : ℕ → Φ.shortSides → Ω × Prop := fun i t ↦
-    (φ i (e i t), ((Γ' i).γ t.1 = ((Γ i).γ (e i t)).map (h i)))
+    (φ i (e i t), ((Γ' i).γ t.val = ((Γ i).γ (e i t)).map (h i)))
   let r : Ω × Prop → Ω × Prop → Prop := fun a b ↦ a.1 ≤ b.1 ∧ (a.2 ↔ b.2)
   have hr : WellQuasiOrdered r := by
     have h₁ := (wellQuasiOrdered_le (α := Ω)).prod
@@ -154,7 +154,7 @@ theorem theorem_2_1_proof
   rw [IsBadSequence] at hgood
   push Not at hgood
   obtain ⟨n, m, hnm, σv', σe', hσ⟩ := hgood
-  have hunique : ∀ i (t : Φ.shortSides) e', e' ∈ (Γ i).E → h i '' e' = t.1 → e' = e i t :=
+  have hunique : ∀ i (t : Φ.shortSides) e', e' ∈ (Γ i).E → h i '' e' = t.val → e' = e i t :=
     fun i t e' _ he' ↦ image_injective.2 (h i).injective (he'.trans (hEt i t).symm)
   obtain ⟨σv, σe, hlin, hle⟩ := exists_pull hS hc (T (g n)) (T (g m))
     (fun t ht e₁ he₁ e₂ he₂ h₁ h₂ ↦ by

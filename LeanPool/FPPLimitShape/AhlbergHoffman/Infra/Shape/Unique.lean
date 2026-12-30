@@ -135,9 +135,9 @@ theorem isShapeNorm_unique (P : Measure Config) [IsProbabilityMeasure P] {μ ν 
     rw [Nat.cofinite_eq_atTop]
     exact tendsto_add_atTop_nat 1
   have hcomp := hsum.comp (hinj.tendsto_cofinite.comp hsucc)
-  have hconst : ∀ n : ℕ, |μ.1 (toPlane z) - ν.1 (toPlane z)| / ‖toPlane z‖ ≤
-      ((fun z : ℤ × ℤ ↦ |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| / ‖toPlane z‖ +
-        |(passageTime ω 0 z : ℝ) - ν.1 (toPlane z)| / ‖toPlane z‖) ∘
+  have hconst : ∀ n : ℕ, |μ.val (toPlane z) - ν.val (toPlane z)| / ‖toPlane z‖ ≤
+      ((fun z : ℤ × ℤ ↦ |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| / ‖toPlane z‖ +
+        |(passageTime ω 0 z : ℝ) - ν.val (toPlane z)| / ‖toPlane z‖) ∘
         ((fun m : ℕ ↦ m • z) ∘ fun n : ℕ ↦ n + 1)) n := by
     intro n
     have hc : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
@@ -145,7 +145,7 @@ theorem isShapeNorm_unique (P : Measure Config) [IsProbabilityMeasure P] {μ ν 
     rw [toPlane_nsmul, map_smul_eq_mul, map_smul_eq_mul, norm_smul, Real.norm_of_nonneg hc.le]
     exact div_le_add_of_mul hc hn
   have hle := ge_of_tendsto' hcomp hconst
-  have h0 : |μ.1 (toPlane z) - ν.1 (toPlane z)| / ‖toPlane z‖ = 0 :=
+  have h0 : |μ.val (toPlane z) - ν.val (toPlane z)| / ‖toPlane z‖ = 0 :=
     le_antisymm hle (by positivity)
   rw [div_eq_zero_iff, abs_eq_zero, sub_eq_zero] at h0
   rcases h0 with h0 | h0

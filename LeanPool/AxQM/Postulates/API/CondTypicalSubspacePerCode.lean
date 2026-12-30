@@ -122,17 +122,17 @@ theorem State.two_mul_sum_one_sub_re_inner_cfc_sqrt_gram_codebook_le_re_trace
     (hPsa : IsSelfAdjoint P) (hPidem : P.comp P = P) :
     2 * ∑ p : (Σ M : Fin K,
           {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}),
-        (∏ i, (σ p.1 i).eigenvalueDist (p.2.1 i)) *
+        (∏ i, (σ p.1 i).eigenvalueDist (p.2.val i)) *
           (1 - RCLike.re (inner ℂ
             (EuclideanSpace.basisFun (Σ M : Fin K,
               {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) ℂ p)
             ((cfc Real.sqrt ((adjoint (synthesisMap
                 (fun p : (Σ M : Fin K,
                   {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-                  P (State.piTensorEigenbasis (σ p.1) p.2.1)))).comp
+                  P (State.piTensorEigenbasis (σ p.1) p.2.val)))).comp
               (synthesisMap (fun p : (Σ M : Fin K,
                   {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-                  P (State.piTensorEigenbasis (σ p.1) p.2.1)))))
+                  P (State.piTensorEigenbasis (σ p.1) p.2.val)))))
               (EuclideanSpace.basisFun (Σ M : Fin K,
                 {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) ℂ p))))
       ≤ ∑ M : Fin K, (3 * RCLike.re (LinearMap.trace ℂ (QSystem.piTensor S).space
@@ -149,10 +149,10 @@ theorem State.two_mul_sum_one_sub_re_inner_cfc_sqrt_gram_codebook_le_re_trace
   refine (InnerProductSpace.two_mul_sum_one_sub_re_inner_cfc_sqrt_gram_le_sigma
     (fun p : (Σ M : Fin K,
         {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-      P (State.piTensorEigenbasis (σ p.1) p.2.1))
+      P (State.piTensorEigenbasis (σ p.1) p.2.val))
     (fun p : (Σ M : Fin K,
         {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-      ∏ i, (σ p.1 i).eigenvalueDist (p.2.1 i))
+      ∏ i, (σ p.1 i).eigenvalueDist (p.2.val i))
     (fun p => Finset.prod_nonneg fun i _ => State.eigenvalueDist_nonneg _ _)).trans ?_
   refine Finset.sum_le_sum fun M _ => ?_
   -- Convert the inner frame sums over the subtype to `Finset` sums over the typical set.
@@ -160,7 +160,7 @@ theorem State.two_mul_sum_one_sub_re_inner_cfc_sqrt_gram_codebook_le_re_trace
   -- the outer binders of both the same-message and the cross-message blocks.
   have hcoeInner : ∀ (N : Fin K) (v : (QSystem.piTensor S).space),
       (∑ κ' : {κ // κ ∈ Real.condTypicalSeq (fun i => (σ N i).eigenvalueDist) s ε},
-          ‖inner ℂ v (P (State.piTensorEigenbasis (σ N) κ'.1))‖ ^ 2)
+          ‖inner ℂ v (P (State.piTensorEigenbasis (σ N) κ'.val))‖ ^ 2)
         = ∑ κ' ∈ Real.condTypicalSeq (fun i => (σ N i).eigenvalueDist) s ε,
             ‖inner ℂ v (P (State.piTensorEigenbasis (σ N) κ'))‖ ^ 2 :=
     fun N v => Finset.sum_coe_sort _

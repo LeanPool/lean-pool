@@ -107,7 +107,7 @@ theorem decay_le_exp (lam : ℝ) (T : ℕ) (hlammax : lam ≤ 1) :
     (Real.one_sub_le_exp_neg lam) T
   calc
     _ ≤ Real.exp (-lam) ^ T := hpow
-    _ = Real.exp (-lam * (T : ℝ)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = Real.exp (-lam * (T : ℝ)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
 
 /-- A finite-product Chernoff bound before choosing the exponential parameter. -/
 theorem product_decay_le_exp {α : Type*} (indices : Finset α) (p : α → ℝ)

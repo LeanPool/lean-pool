@@ -43,7 +43,7 @@ theorem
       24 * maximalDivisorCountSum p (d + 1) * d < p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured
           (puncturedNormalizationEquiv (ZMod p) c)) z) :

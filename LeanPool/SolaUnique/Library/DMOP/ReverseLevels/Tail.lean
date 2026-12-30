@@ -125,7 +125,7 @@ theorem DR1_norm_rpow_split (hp : 1 < p) {Ω : TopologicalSpace.Opens (Fin n →
     (w : SobolevSpace Ω p) : ‖w‖ ^ p = ‖w.value‖ ^ p + ‖w.grad‖ ^ p := by
   have hp0 : 0 < p := by linarith
   have hpt : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal hp0.le
-  have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.1
+  have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.val
   rw [hpt] at h
   have h' : ‖w‖ = (‖w.value‖ ^ p + ‖w.grad‖ ^ p) ^ (1 / p) := h
   rw [h', one_div, Real.rpow_inv_rpow (by positivity) hp0.ne']
@@ -159,7 +159,7 @@ theorem DR1_exists_max (hp : 1 < p)
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hd : MemSobolev (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p Fact.out ⇑d.value
       (fun x => WithLp.ofLp (d.grad x)) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp' (Lp.memLp _), d.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp' (Lp.memLp _), d.property⟩
   set F : ℝ → ℝ := fun t => max t 0 with hFdef
   have hF : LipschitzWith 1 F := LipschitzWith.of_dist_le_mul fun a b => by
     simpa [F, Real.dist_eq] using abs_max_sub_max_le_abs a b 0
@@ -713,7 +713,7 @@ theorem DR1_ae_of_qe (hp : 1 < p) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (P₀ := fun x => P (x : Fin n → ℝ))
     (isPolar_of_subset hq (by
       rintro _ ⟨x, hx, rfl⟩
-      exact ⟨x.2, hx⟩))
+      exact ⟨x.property, hx⟩))
 
 /-- The restriction to `Ω` of a quasi continuous representative of a zero extension. -/
 theorem DR1_rep_restrict {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (w : zeroTraceSubspace Ω p)
@@ -991,7 +991,7 @@ theorem DR1_grad_eq_on {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (fun x => WithLp.ofLp (w.grad x) - Gq x) :=
     ⟨((Lp.memLp w.value).mono_exponent h1p).sub (hGq.1.mono_exponent h1r),
       (hgw.mono_exponent h1p).sub (hGq.2.1.mono_exponent h1r),
-      DR1_hasWeakGradient_sub w.2 hGq.2.2⟩
+      DR1_hasWeakGradient_sub w.property hGq.2.2⟩
   filter_upwards [DR1_grad_eq_zero hS, hA] with x h0 hx hAx
   exact sub_eq_zero.1 (h0 (sub_eq_zero.2 (hx hAx)))
 
@@ -1028,7 +1028,8 @@ theorem DR1_integrable_flux {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hp : 
       (volume.restrict (Ω : Set (Fin n → ℝ))) := (Lp.memLp w.grad).norm
   have hv : MemLp (fun x => ‖v.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have := (Lp.memLp v.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have := (Lp.memLp v.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal hp0.le, ← ENNReal.ofReal_div_of_pos hp0] at this
   have i1 : Integrable (fun x => k₀ x * ‖w.grad x‖) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     have := hpc.symm.ennrealOfReal
@@ -1101,18 +1102,15 @@ with separately narrowly convergent diffuse level measures) for the capacitary d
 admissible pair of tail partners. -/
 theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
-    (hpn : p ≤ (n : ℝ))
-    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν Λ : ℝ) (k₀ : (Fin n → ℝ) → ℝ)
-    (ha : IsCaratheodory Ω a) (hν : 0 < ν) (hΛ : 0 < Λ)
+    (hpn : p ≤ (n : ℝ)) (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν Λ : ℝ)
+    (k₀ : (Fin n → ℝ) → ℝ) (ha : IsCaratheodory Ω a) (hν : 0 < ν) (hΛ : 0 < Λ)
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hfield : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
-      (∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z) z ∧
-        len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1))) ∧
-      ∀ z y : Fin n → ℝ, z ≠ y → 0 < dot (a x z - a x y) (z - y))
-    (μ μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
+    (hfield : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧ (∀ z : Fin n → ℝ, ν * len
+    z ^ p ≤ dot (a x z) z ∧ len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1))) ∧ ∀ z y : Fin n → ℝ, z ≠ y
+    → 0 < dot (a x z - a x y) (z - y)) (μ μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
     (μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω))
-    (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ μ μd μp μm)
-    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
+    (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ μ μd μp μm) {u : (Fin n → ℝ) → ℝ}
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
     (hL : IsLevel hn Ω hΩ p hp a μd μp μm u G U) :
     IsTail hn Ω hΩ p hp a μd μp μm u G U := by
   -- the Carathéodory property is not needed: measurability of the flux comes from the level laws
@@ -1125,9 +1123,8 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
   have hfinV : IsFiniteMeasure μd.variation := by
     rw [← SignedMeasure.totalVariation_eq_variation]
     infer_instance
-  have hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z) z :=
-    hfield.mono fun x hx z => (hx.2.1 z).1
+  have hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot
+    (a x z) z := hfield.mono fun x hx z => (hx.2.1 z).1
   -- step 1: `U` is finite quasi everywhere, hence `|μd|`-a.e.
   have hinf : ∀ s : EReal, s = ⊤ ∨ s = ⊥ →
       ∀ᵐ (x : ↥(Problem.dirichlet.carrier Ω)) ∂μd.variation, U x ≠ s := by
@@ -1148,26 +1145,23 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have hr1 : (1 : ℝ) < r := by linarith
   -- bounds
-  obtain ⟨M, hM0, hMq⟩ : ∃ M : ℝ, 0 ≤ M ∧
-      QuasiEverywhereOn p (Ω : Set (Fin n → ℝ)) (fun x => |wt x| ≤ M) :=
-    ⟨_, lpNorm_nonneg, DR1_qe_bound hp lpNorm_nonneg hwtq hwtw
-      ((ae_le_lpNorm_exponent_top hwb).mono fun x hx => by rwa [Real.norm_eq_abs] at hx)⟩
+  obtain ⟨M, hM0, hMq⟩ : ∃ M : ℝ, 0 ≤ M ∧ QuasiEverywhereOn p (Ω : Set (Fin n → ℝ))
+    (fun x => |wt x| ≤ M) := ⟨_, lpNorm_nonneg, DR1_qe_bound hp lpNorm_nonneg hwtq hwtw
+    ((ae_le_lpNorm_exponent_top hwb).mono fun x hx => by rwa [Real.norm_eq_abs] at hx)⟩
   have hMd : ∀ᵐ (x : ↥(Problem.dirichlet.carrier Ω)) ∂μd.variation, |wt x| ≤ M :=
     DR1_ae_of_qe hp hdiff hMq
   obtain ⟨Cp, -, hCp⟩ := DR1_bound_of_continuousOn hwpc hwpb
   obtain ⟨Cm, -, hCm⟩ := DR1_bound_of_continuousOn hwmc hwmb
   let φp : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup
-      (fun x : ↥(Problem.dirichlet.carrier Ω) => wp x) hwpc.domRestrict Cp
-      (fun x => by
+      (fun x : ↥(Problem.dirichlet.carrier Ω) => wp x) hwpc.domRestrict Cp (fun x => by
         rw [Real.norm_eq_abs]
-        exact hCp x x.2)
+        exact hCp x x.property)
   let φm : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup
-      (fun x : ↥(Problem.dirichlet.carrier Ω) => wm x) hwmc.domRestrict Cm
-      (fun x => by
+      (fun x : ↥(Problem.dirichlet.carrier Ω) => wm x) hwmc.domRestrict Cm (fun x => by
         rw [Real.norm_eq_abs]
-        exact hCm x x.2)
+        exact hCm x x.property)
   -- the heights `k + 1 + j`
   set kj : ℕ → ℝ := fun j => k + 1 + j with hkjdef
   have hkjk : ∀ j, k < kj j := fun j => by
@@ -1208,8 +1202,7 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
     have hk' := hkjk j
     have hk'0 := hkj0 j
     set k' := kj j
-    have hψ : Continuous fun t : ℝ => max 0 (min 1 ((-t - k) / (k' - k))) :=
-      continuous_const.max
+    have hψ : Continuous fun t : ℝ => max 0 (min 1 ((-t - k) / (k' - k))) := continuous_const.max
         (continuous_const.min ((continuous_neg.sub continuous_const).div_const _))
     have hae : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
         max 0 (min 1 ((-trunc k' hk'0 (u x) - k) / (k' - k))) ≠ 0 → wt x = wm x := by
@@ -1232,9 +1225,8 @@ theorem isTail_of_isLevel {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens 
     tendsto_const_nhds.congr' ((hev |u x|).mono fun j hj =>
       (Set.indicator_of_mem (show x ∈ {x | |u x| < kj j} from hj) _).symm)
   have hmeas : AEStronglyMeasurable (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hlev j).1.aestronglyMeasurable)
-      (ae_of_all _ hind)
+    (volume.restrict (Ω : Set (Fin n → ℝ))) := aestronglyMeasurable_of_tendsto_ae atTop
+    (fun j => (hlev j).1.aestronglyMeasurable) (ae_of_all _ hind)
   obtain ⟨v, -, -, hgrad, -⟩ := hT.2.2.2.2 (k + 1) (by linarith)
   have hDp := DR1_grad_eq_on hΩ _ w hGp hwp
   have hDm := DR1_grad_eq_on hΩ _ w hGm hwm

@@ -88,18 +88,18 @@ private theorem realize_templateSentence_expandSymb {L : Language.{0, 0}}
   have : (symbSublangIncl F R).IsExpansionOn N := by
     constructor
     · intro m f xs
-      change (if h : (⟨m, f.1⟩ : Σ n, L.Functions n) ∈ F then
+      change (if h : (⟨m, f.val⟩ : Σ n, L.Functions n) ∈ F then
           Structure.funMap (L := (symbSublang (L := L) F R)[[J]])
-            (Sum.inl (⟨f.1, h⟩ : (symbSublang (L := L) F R).Functions m)) xs
+            (Sum.inl (⟨f.val, h⟩ : (symbSublang (L := L) F R).Functions m)) xs
         else Classical.arbitrary N) = _
-      rw [dite_eq_left f.2]
+      rw [dite_eq_left f.property]
       rfl
     · intro m r xs
-      change (if h : (⟨m, r.1⟩ : Σ n, L.Relations n) ∈ R then
+      change (if h : (⟨m, r.val⟩ : Σ n, L.Relations n) ∈ R then
           Structure.RelMap (L := (symbSublang (L := L) F R)[[J]])
-            (Sum.inl (⟨r.1, h⟩ : (symbSublang (L := L) F R).Relations m)) xs
+            (Sum.inl (⟨r.val, h⟩ : (symbSublang (L := L) F R).Relations m)) xs
         else False) = _
-      rw [dite_eq_left r.2]
+      rw [dite_eq_left r.property]
       rfl
   have htup : (fun i => (Term.func (Sum.inr (t i) : L[[J]].Functions 0)
         Fin.elim0 : L[[J]].Term Empty).realize (Empty.elim : Empty → N))

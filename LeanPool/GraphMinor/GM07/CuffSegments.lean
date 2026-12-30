@@ -101,14 +101,14 @@ theorem exists_interval_groups {m k v : ℕ} (hk : 0 < k) (hv : 0 < v) (A : Fin 
     simp only [g]
     rw [h1, Nat.mul_div_cancel_left _ hv]
     omega
-  · have hb : ∀ t : Fin v, v * i + t.1 < v * k := fun t => by
+  · have hb : ∀ t : Fin v, v * i + t.val < v * k := fun t => by
       have h1 : v * (i + 1) ≤ v * k := Nat.mul_le_mul_left _ hi
       rw [Nat.mul_succ] at h1
       omega
     let f : Fin v → Fin (v * k) := fun t => (Equiv.ofBijective rank ⟨hrinj, hrbij⟩).symm ⟨v * i +
-      t.1, hb t⟩
-    have hf : ∀ t, c (a (f t)) - 1 = v * i + t.1 := fun t => by
-      have : rank (f t) = ⟨v * i + t.1, hb t⟩ := (Equiv.ofBijective rank ⟨hrinj,
+      t.val, hb t⟩
+    have hf : ∀ t, c (a (f t)) - 1 = v * i + t.val := fun t => by
+      have : rank (f t) = ⟨v * i + t.val, hb t⟩ := (Equiv.ofBijective rank ⟨hrinj,
         hrbij⟩).apply_symm_apply _
       exact congrArg Fin.val this
     refine ⟨f, fun t t' he => ?_, fun t x hx => ?_⟩
@@ -117,7 +117,7 @@ theorem exists_interval_groups {m k v : ℕ} (hk : 0 < k) (hv : 0 < v) (A : Fin 
       rw [he] at h1
       exact Fin.ext (by omega)
     · simp only [g]
-      rw [hconst _ x hx, hf t, Nat.mul_add_div hv, Nat.div_eq_of_lt t.2]
+      rw [hconst _ x hx, hf t, Nat.mul_add_div hv, Nat.div_eq_of_lt t.isLt]
       omega
 
 section Walks
@@ -438,9 +438,9 @@ theorem exists_circuit_groups {N : Drawing S} (hN : N.IsCircuit) {k v : ℕ} (hk
     rintro ι _ ⟨x, hx, rfl⟩
     exact List.idxOf_lt_length_iff.mpr (hA ι x hx)) hint hAdis
   have hex : ∀ i : Fin k, ∃ (x y : S) (M : GraphWalk N.toGraph x y), M.IsSimple
-    ∧ ∀ z, z ∈ M.support ↔ z ∈ L.support ∧ g (L.support.idxOf z) = i.1 := fun i => by
-    obtain ⟨x₀, hx₀, hx₀g⟩ := hgs i.1 i.2
-    let F := (Finset.range m).filter fun p => g p = i.1
+    ∧ ∀ z, z ∈ M.support ↔ z ∈ L.support ∧ g (L.support.idxOf z) = i.val := fun i => by
+    obtain ⟨x₀, hx₀, hx₀g⟩ := hgs i.val i.isLt
+    let F := (Finset.range m).filter fun p => g p = i.val
     have hF : F.Nonempty := ⟨x₀, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hx₀, hx₀g⟩⟩
     have h1 := Finset.mem_filter.mp (F.min'_mem hF)
     have h2 := Finset.mem_filter.mp (F.max'_mem hF)
@@ -471,7 +471,7 @@ theorem exists_circuit_groups {N : Drawing S} (hN : N.IsCircuit) {k v : ℕ} (hk
     refine ⟨⟨g (L.support.idxOf z), hgk _⟩, ?_⟩
     rw [hRV]
     exact (hM _ z).mpr ⟨hz', rfl⟩
-  · obtain ⟨f, hf, hfg⟩ := hgf i.1 i.2
+  · obtain ⟨f, hf, hfg⟩ := hgf i.val i.isLt
     refine ⟨f, hf, fun t z hz => ?_⟩
     rw [hRV]
     exact (hM i z).mpr ⟨hA _ z hz, hfg t _ (mem_image_of_mem _ hz)⟩

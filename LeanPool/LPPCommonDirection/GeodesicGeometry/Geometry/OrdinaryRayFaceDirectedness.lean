@@ -83,23 +83,23 @@ theorem isDirectedInto_supportFace_of_approachesFaceInterval
     funext n
     rw [hLen n]
     exact (hA n).symm
-  have hLeftRatio : (left.1.1 : ℝ) ≤ liminf a atTop := by
+  have hLeftRatio : (left.val.1 : ℝ) ≤ liminf a atTop := by
     simpa only [hRatioIdent] using hApproaches.2.1
-  have hRightRatio : limsup a atTop ≤ (right.1.1 : ℝ) := by
+  have hRightRatio : limsup a atTop ≤ (right.val.1 : ℝ) := by
     simpa only [hRatioIdent] using hApproaches.2.2
   -- The interval limits place each cluster direction between the endpoints.
   have hBetween :
-      (left.1.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.1.1 : ℝ) :=
+      (left.val.1 : ℝ) ≤ η.1 ∧ η.1 ≤ (right.val.1 : ℝ) :=
     ⟨hLeftRatio.trans hClusterBounds.1,
       hClusterBounds.2.1.trans hRightRatio⟩
   -- Positive endpoint coordinates make the cluster point an interior direction.
-  have hleftPosReal : 0 < (left.1.1 : ℝ) := by
-    exact_mod_cast left.2.1
+  have hleftPosReal : 0 < (left.val.1 : ℝ) := by
+    exact_mod_cast left.property.1
   have hη₁Pos : 0 < η.1 := hleftPosReal.trans_le hBetween.1
-  have hright₂Pos : 0 < (right.1.2 : ℝ) := by
-    exact_mod_cast right.2.2.1
-  have hrightSum : (right.1.1 : ℝ) + (right.1.2 : ℝ) = 1 := by
-    exact_mod_cast right.2.2.2
+  have hright₂Pos : 0 < (right.val.2 : ℝ) := by
+    exact_mod_cast right.property.2.1
+  have hrightSum : (right.val.1 : ℝ) + (right.val.2 : ℝ) = 1 := by
+    exact_mod_cast right.property.2.2
   have hη₂Pos : 0 < η.2 := by
     linarith only [hBetween.2, hright₂Pos, hrightSum, hClusterBounds.2.2]
   let ξ : InteriorDirection :=
@@ -109,14 +109,14 @@ theorem isDirectedInto_supportFace_of_approachesFaceInterval
           rw [Real.coe_toNNReal η.1 hη₁Pos.le,
             Real.coe_toNNReal η.2 hη₂Pos.le]
           exact hClusterBounds.2.2⟩⟩
-  have hleftξ : left.1.1 ≤ ξ.1.1 := by
+  have hleftξ : left.val.1 ≤ ξ.val.1 := by
     apply NNReal.coe_le_coe.1
-    change (left.1.1 : ℝ) ≤ (Real.toNNReal η.1 : ℝ)
+    change (left.val.1 : ℝ) ≤ (Real.toNNReal η.1 : ℝ)
     rw [Real.coe_toNNReal η.1 hη₁Pos.le]
     exact hBetween.1
-  have hξright : ξ.1.1 ≤ right.1.1 := by
+  have hξright : ξ.val.1 ≤ right.val.1 := by
     apply NNReal.coe_le_coe.1
-    change (Real.toNNReal η.1 : ℝ) ≤ (right.1.1 : ℝ)
+    change (Real.toNNReal η.1 : ℝ) ≤ (right.val.1 : ℝ)
     rw [Real.coe_toNNReal η.1 hη₁Pos.le]
     exact hBetween.2
   -- Concavity and (2.6) of arXiv:1510.00860v2 keep the interpolated point in this face.
@@ -124,13 +124,13 @@ theorem isDirectedInto_supportFace_of_approachesFaceInterval
     supportFace_mem_of_between g hconc hhom h left right ξ
       hleft hright hleftξ hξright
   -- The constructed direction has the same coordinates as the cluster point.
-  have hCoordinates : quadrantInclusion ξ.1 = η := by
+  have hCoordinates : quadrantInclusion ξ.val = η := by
     apply Prod.ext
     · change (Real.toNNReal η.1 : ℝ) = η.1
       exact Real.coe_toNNReal η.1 hη₁Pos.le
     · change (Real.toNNReal η.2 : ℝ) = η.2
       exact Real.coe_toNNReal η.2 hη₂Pos.le
-  refine ⟨ξ.1, ?_, hCoordinates⟩
+  refine ⟨ξ.val, ?_, hCoordinates⟩
   exact ⟨ξ, hξFace, rfl⟩
 
 end LPP.GeodesicGeometry

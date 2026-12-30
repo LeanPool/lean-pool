@@ -42,17 +42,19 @@ lemma le_maxSegmentDeviation_of_bound {σ : Pt m → ℝ} {S I I' : Set (Pt m)} 
     (hγ : IsOneOptimal σ S u v γ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     infDist (γ.toFun t) (segment ℝ u v) ≤ maxSegmentDeviation σ S I I' := by
   let F (u : I) (v : I') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ})
-      (t : Icc (0 : ℝ) 1) := infDist (γ.1.toFun t) (segment ℝ (u : Pt m) (v : Pt m))
+      (t : Icc (0 : ℝ) 1) := infDist (γ.val.toFun t) (segment ℝ (u : Pt m) (v : Pt m))
   have h1 (u : I) (v : I') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ}) :
-      BddAbove (range (F u v γ)) := ⟨B, by rintro _ ⟨t, rfl⟩; exact hB u u.2 v v.2 γ γ.2 t t.2⟩
+      BddAbove (range (F u v γ)) :=
+    ⟨B, by rintro _ ⟨t, rfl⟩; exact hB u u.property v v.property γ γ.property t t.property⟩
   have h2 (u : I) (v : I') : BddAbove (range fun γ => ⨆ t, F u v γ t) :=
-    ⟨B, by rintro _ ⟨γ, rfl⟩; exact Real.iSup_le (fun t => hB u u.2 v v.2 γ γ.2 t t.2) hB0⟩
+    ⟨B, by rintro _ ⟨γ, rfl⟩; exact Real.iSup_le (fun t =>
+      hB u u.property v v.property γ γ.property t t.property) hB0⟩
   have h3 (u : I) : BddAbove (range fun v => ⨆ γ, ⨆ t, F u v γ t) :=
     ⟨B, by rintro _ ⟨v, rfl⟩; exact Real.iSup_le (fun γ =>
-      Real.iSup_le (fun t => hB u u.2 v v.2 γ γ.2 t t.2) hB0) hB0⟩
+      Real.iSup_le (fun t => hB u u.property v v.property γ γ.property t t.property) hB0) hB0⟩
   have h4 : BddAbove (range fun u => ⨆ v, ⨆ γ, ⨆ t, F u v γ t) :=
     ⟨B, by rintro _ ⟨u, rfl⟩; exact Real.iSup_le (fun v => Real.iSup_le (fun γ =>
-      Real.iSup_le (fun t => hB u u.2 v v.2 γ γ.2 t t.2) hB0) hB0) hB0⟩
+      Real.iSup_le (fun t => hB u u.property v v.property γ γ.property t t.property) hB0) hB0) hB0⟩
   exact (le_ciSup (h1 ⟨u, hu⟩ ⟨v, hv⟩ ⟨γ, hγ⟩) ⟨t, ht⟩).trans
     ((le_ciSup (h2 ⟨u, hu⟩ ⟨v, hv⟩) ⟨γ, hγ⟩).trans
       ((le_ciSup (h3 ⟨u, hu⟩) ⟨v, hv⟩).trans (le_ciSup h4 ⟨u, hu⟩)))

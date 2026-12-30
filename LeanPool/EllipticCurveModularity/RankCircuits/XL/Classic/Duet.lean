@@ -142,7 +142,7 @@ theorem render_hol (f : X → ℂ) (cut : ∀ x, ¬(∀ i, res N x i ≠ 0) → 
   have hr (r : R N) : res N (lift r) = r := by ext; simp [res, lift]
   have he : f = ∑ r : R N, f (lift r) • cell r 0 := by
     ext x
-    simp only [Finset.sum_apply, Pi.smul_apply, cell, Finsupp.coe_zero, Pi.zero_apply, pow_zero,
+    simp only [Finset.sum_apply, Pi.smul_apply, cell, FunLike.coe_zero, Pi.zero_apply, pow_zero,
       Finset.prod_const_one, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
       Finset.mem_univ, ↓reduceIte]
     exact period _ _ (hr _).symm

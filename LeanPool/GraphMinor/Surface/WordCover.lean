@@ -39,7 +39,7 @@ variable {W : ℕ → List Letter} {A : Type} [AddGroup A] {g : ℕ × ℂ → A
 
 /-- The relation on the copies of the discs. -/
 def covRel (W : ℕ → List Letter) (g : ℕ × ℂ → A) (x y : Dsk W × A) : Prop :=
-  PRel W x.1.1 y.1.1 ∧ -g x.1.1 + x.2 = -g y.1.1 + y.2
+  PRel W x.1.val y.1.val ∧ -g x.1.val + x.2 = -g y.1.val + y.2
 
 /-- The relation on the copies of the discs, as a setoid. -/
 def covSetoid (W : ℕ → List Letter) (g : ℕ × ℂ → A) : Setoid (Dsk W × A) :=
@@ -83,20 +83,22 @@ theorem isClosed_covRel [TopologicalSpace A] [DiscreteTopology A] [Finite A] (hW
     exact (h1 _ _).prodMk ((h1 _ _).comp h2)
   let R1 : Set ((Dsk W × A) × (Dsk W × A)) := {p | p.1 = p.2}
   let R2 : Set ((Dsk W × A) × (Dsk W × A)) :=
-    ⋃ d ∈ Ix, {p | (p.1.1.1, p.2.1.1) ∈ E d ∧ p.2.2 - p.1.2 = c d}
+    ⋃ d ∈ Ix, {p | (p.1.1.val, p.2.1.val) ∈ E d ∧ p.2.2 - p.1.2 = c d}
   let R3 : Set ((Dsk W × A) × (Dsk W × A)) :=
-    {p | p.1.1.1 ∈ crn W ∧ p.2.1.1 ∈ crn W ∧ covRel W g p.1 p.2}
+    {p | p.1.1.val ∈ crn W ∧ p.2.1.val ∈ crn W ∧ covRel W g p.1 p.2}
   have hR2 : IsClosed R2 := by
     refine hIx.isClosed_biUnion fun d _ => ?_
-    change IsClosed ({p : (Dsk W × A) × (Dsk W × A) | (p.1.1.1, p.2.1.1) ∈ E d} ∩
+    change IsClosed ({p : (Dsk W × A) × (Dsk W × A) | (p.1.1.val, p.2.1.val) ∈ E d} ∩
       {p : (Dsk W × A) × (Dsk W × A) | p.2.2 - p.1.2 = c d})
     apply IsClosed.inter
-    · have h1 : Continuous fun p : (Dsk W × A) × (Dsk W × A) => (p.1.1.1, p.2.1.1) := by fun_prop
+    · have h1 : Continuous fun p : (Dsk W × A) × (Dsk W × A) => (p.1.1.val, p.2.1.val) := by
+          fun_prop
       exact (hE d).preimage h1
     · have h1 : Continuous fun p : (Dsk W × A) × (Dsk W × A) => (p.1.2, p.2.2) := by fun_prop
       exact (isClosed_discrete {x : A × A | x.2 - x.1 = c d}).preimage h1
   have hR3 : R3.Finite := by
-    have hinj : InjOn (fun p : (Dsk W × A) × (Dsk W × A) => ((p.1.1.1, p.2.1.1), p.1.2, p.2.2)) R3
+    have hinj : InjOn (fun p : (Dsk W × A) × (Dsk W × A) => ((p.1.1.val, p.2.1.val), p.1.2, p.2.2))
+        R3
       := by
       rintro ⟨⟨a, s⟩, ⟨b, t⟩⟩ _ ⟨⟨a', s'⟩, ⟨b', t'⟩⟩ _ he
       simp only [Prod.mk.injEq] at he
@@ -107,7 +109,7 @@ theorem isClosed_covRel [TopologicalSpace A] [DiscreteTopology A] [Finite A] (hW
     rintro _ ⟨p, hp, rfl⟩
     exact ⟨⟨hp.1, hp.2.1⟩, mem_univ _⟩
   have hsym : ∀ x y, Stp W x y → Stp W y x := fun _ _ h => h.symm
-  have hstepmem : ∀ p : (Dsk W × A) × (Dsk W × A), Stp W p.1.1.1 p.2.1.1 → covRel W g p.1 p.2
+  have hstepmem : ∀ p : (Dsk W × A) × (Dsk W × A), Stp W p.1.1.val p.2.1.val → covRel W g p.1 p.2
     → p ∈ R2 := by
     rintro ⟨⟨⟨a, ha⟩, s⟩, ⟨⟨b, hb⟩, t⟩⟩ hs hr
     obtain ⟨i, j, p, q, k, e, e', u, h1, h2, h3, hu, ha', hb'⟩ := stp_iff.mp hs
@@ -126,16 +128,16 @@ theorem isClosed_covRel [TopologicalSpace A] [DiscreteTopology A] [Finite A] (hW
     constructor
     · intro hr
       have hr' : covRel W g x y := hr
-      by_cases ha : x.1.1 ∈ crn W
-      · by_cases hb : y.1.1 ∈ crn W
+      by_cases ha : x.1.val ∈ crn W
+      · by_cases hb : y.1.val ∈ crn W
         · exact .inr ⟨ha, hb, hr'⟩
-        · rcases prel_of_not_crn hP y.1.2 hb (.symm _ _ hr'.1) with h | h
+        · rcases prel_of_not_crn hP y.1.property hb (.symm _ _ hr'.1) with h | h
           · refine .inl (.inl (Prod.ext (Subtype.ext h) ?_))
             have h2 := hr'.2
             rw [h] at h2
             exact add_left_cancel h2
           · exact .inl (.inr (hstepmem (x, y) (hsym _ _ h) hr'))
-      · rcases prel_of_not_crn hP x.1.2 ha hr'.1 with h | h
+      · rcases prel_of_not_crn hP x.1.property ha hr'.1 with h | h
         · refine .inl (.inl (Prod.ext (Subtype.ext h.symm) ?_))
           have h2 := hr'.2
           rw [h] at h2
@@ -148,14 +150,14 @@ theorem isClosed_covRel [TopologicalSpace A] [DiscreteTopology A] [Finite A] (hW
       · obtain ⟨d, hd, ⟨u, hu, he⟩, h3⟩ := mem_iUnion₂.mp h
         obtain ⟨h1, h2⟩ := Prod.mk.inj he
         obtain ⟨k, hk1, hk2, hk3⟩ := hd
-        have hs : Stp W x.1.1 y.1.1 := by
+        have hs : Stp W x.1.val y.1.val := by
           rw [← h1, ← h2]
           exact stp_iff.mpr ⟨_, _, _, _, k, _, _, u, hk1, hk2, hk3, hu, rfl, rfl⟩
         refine ⟨.rel _ _ hs, ?_⟩
         have h4 := hc d ⟨k, hk1, hk2, hk3⟩ u hu
         rw [h1, h2] at h4
         have h5 : y.2 - x.2 = c d := h3
-        change -g x.1.1 + x.2 = -g y.1.1 + y.2
+        change -g x.1.val + x.2 = -g y.1.val + y.2
         rw [h4, ← h5]
         simp only [sub_eq_add_neg, neg_add_rev, neg_neg, add_assoc, neg_add_cancel, add_zero]
       · exact h.2.2
@@ -186,15 +188,16 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
   let Z := Quotient (covSetoid W g)
   let mk : Dsk W × A → Z := Quotient.mk (covSetoid W g)
   have hmk : Continuous mk := continuous_quotient_mk'
-  have hsound : ∀ {x y : Dsk W × A}, PRel W x.1.1 y.1.1 → -g x.1.1 + x.2 = -g y.1.1 + y.2 → mk x
+  have hsound : ∀ {x y : Dsk W × A}, PRel W x.1.val y.1.val → -g x.1.val + x.2 = -g y.1.val + y.2 →
+      mk x
     = mk y :=
     fun h1 h2 => Quotient.sound ⟨h1, h2⟩
-  have hexact : ∀ {x y : Dsk W × A}, mk x = mk y → PRel W x.1.1 y.1.1 ∧ -g x.1.1 + x.2
-    = -g y.1.1 + y.2 :=
+  have hexact : ∀ {x y : Dsk W × A}, mk x = mk y → PRel W x.1.val y.1.val ∧ -g x.1.val + x.2
+    = -g y.1.val + y.2 :=
     fun h => Quotient.exact h
   let τ : A → Z → Z := fun s => Quotient.lift (fun x => mk (x.1, x.2 + s)) (fun x y h => hsound h.1
     (by
-    have h2 : -g x.1.1 + x.2 = -g y.1.1 + y.2 := h.2
+    have h2 : -g x.1.val + x.2 = -g y.1.val + y.2 := h.2
     simp only
     rw [← add_assoc, h2, add_assoc]))
   have hτmk : ∀ s x, τ s (mk x) = mk (x.1, x.2 + s) := fun _ _ => rfl
@@ -216,12 +219,13 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     have h1 := (hexact he).2
     simp only at h1
     exact add_eq_left.mp (add_left_cancel h1)
-  let q : Z → Y := Quotient.lift (fun x => f x.1.1) (fun x y h => (hf.2.2 _ x.1.2 _ y.1.2).mpr h.1)
-  have hqmk : ∀ x, q (mk x) = f x.1.1 := fun _ => rfl
-  have hfc : Continuous fun x : Dsk W => f x.1 := hf.1.comp_continuous continuous_subtype_val fun x
-    => x.2
+  let q : Z → Y := Quotient.lift (fun x => f x.1.val) (fun x y h =>
+      (hf.2.2 _ x.1.property _ y.1.property).mpr h.1)
+  have hqmk : ∀ x, q (mk x) = f x.1.val := fun _ => rfl
+  have hfc : Continuous fun x : Dsk W => f x.val := hf.1.comp_continuous continuous_subtypeVal fun x
+    => x.property
   have hq : Continuous q := Continuous.quotient_lift (hfc.comp continuous_fst) _
-  have hlift : ∀ y : Y, ∃ a : Dsk W, f a.1 = y := fun y => by
+  have hlift : ∀ y : Y, ∃ a : Dsk W, f a.val = y := fun y => by
     have h1 : y ∈ f '' Dsk W := by
       rw [hf.2.1]
       exact mem_univ y
@@ -234,8 +238,8 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     intro z z' he
     obtain ⟨x, rfl⟩ := hexZ z
     obtain ⟨y, rfl⟩ := hexZ z'
-    have h1 : PRel W x.1.1 y.1.1 := (hf.2.2 _ x.1.2 _ y.1.2).mp he
-    refine ⟨-x.2 + (g x.1.1 + (-g y.1.1 + y.2)), ?_⟩
+    have h1 : PRel W x.1.val y.1.val := (hf.2.2 _ x.1.property _ y.1.property).mp he
+    refine ⟨-x.2 + (g x.1.val + (-g y.1.val + y.2)), ?_⟩
     rw [hτmk]
     refine hsound (.symm _ _ h1) ?_
     simp only [add_neg_cancel_left, neg_add_cancel_left]
@@ -244,10 +248,10 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     obtain ⟨x, rfl⟩ := hexZ z
     rfl
   choose l hl using hlift
-  let σ : Y → Z := fun y => mk (l y, g (l y).1)
+  let σ : Y → Z := fun y => mk (l y, g (l y).val)
   have hσ : ∀ y, q (σ y) = y := fun y => hl y
-  have hσf : ∀ a : Dsk W, σ (f a.1) = mk (a, g a.1) := fun a =>
-    hsound ((hf.2.2 _ (l (f a.1)).2 _ a.2).mp (hl _)) (by simp)
+  have hσf : ∀ a : Dsk W, σ (f a.val) = mk (a, g a.val) := fun a =>
+    hsound ((hf.2.2 _ (l (f a.val)).property _ a.property).mp (hl _)) (by simp)
   obtain ⟨φ, V, hV, hφ, hφs, hinv⟩ := cocycle_of_cover τ hτc hτ0 hτa hfree q hq hs hfib hfib' σ hσ
   have hba : ∀ z ∈ closedBall (0 : ℂ) 1, ((0 : ℕ), z) ∈ Dsk W := fun z hz => ⟨h0, by simpa using hz⟩
   have hprim : IsPrim φ (fun z => f (0, z)) (fun z => g (0, z)) := by
@@ -258,9 +262,9 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     have hPc : ContinuousOn P (closedBall 0 1) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have e : (closedBall (0 : ℂ) 1).domRestrict P = mk ∘ fun z : closedBall (0 : ℂ) 1 =>
-        (⟨(0, z.1), hba z.1 z.2⟩, 0) := by
+        (⟨(0, z.val), hba z.val z.property⟩, 0) := by
         funext z
-        exact hP z.1 z.2
+        exact hP z.val z.property
       rw [e]
       refine hmk.comp (Continuous.prodMk (Continuous.subtype_mk ?_ _) continuous_const)
       fun_prop
@@ -304,7 +308,7 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     intro d hd u hu
     refine mem_biUnion hd ⟨u, hu, ?_⟩
     simp only [hm d hd u, dite_eq_left, hc d hd u hu]
-  have hKform : ∀ z ∈ K, ∃ a : Dsk W, z = mk (a, g a.1) := by
+  have hKform : ∀ z ∈ K, ∃ a : Dsk W, z = mk (a, g a.val) := by
     intro z hz
     obtain ⟨d, hd, u, hu, rfl⟩ := mem_iUnion₂.mp hz
     refine ⟨⟨_, hm d hd u⟩, ?_⟩
@@ -315,9 +319,9 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     rw [continuousOn_iff_continuous_domRestrict]
     have e : (Icc (0 : ℝ) 1).domRestrict (fun u : ℝ => if h : spt W d.1 d.2 u ∈ Dsk W then mk
       (⟨_, h⟩, c d)
-        else mk (l (f (0, 0)), 0)) = mk ∘ fun u : Icc (0 : ℝ) 1 => (⟨_, hm d hd u.1⟩, c d) := by
+        else mk (l (f (0, 0)), 0)) = mk ∘ fun u : Icc (0 : ℝ) 1 => (⟨_, hm d hd u.val⟩, c d) := by
       funext u
-      simp only [Set.domRestrict_apply, hm d hd u.1, dite_eq_left, Function.comp]
+      simp only [Set.domRestrict_apply, hm d hd u.val, dite_eq_left, Function.comp]
     rw [e]
     refine hmk.comp (Continuous.prodMk (Continuous.subtype_mk ?_ _) continuous_const)
     unfold spt
@@ -328,7 +332,7 @@ theorem exists_cocycle {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Finite A] 
     intro z hz z' hz' he
     obtain ⟨a, rfl⟩ := hKform z hz
     obtain ⟨b, rfl⟩ := hKform z' hz'
-    exact hsound ((hf.2.2 _ a.2 _ b.2).mp he) (by simp)
+    exact hsound ((hf.2.2 _ a.property _ b.property).mp he) (by simp)
   obtain ⟨q', hq', hql⟩ := exists_inv_of_compactOn hK hq.continuousOn hinj
   have hσK : ∀ x ∈ bd Y, σ x ∈ K := by
     intro x hx

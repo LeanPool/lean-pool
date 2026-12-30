@@ -74,7 +74,7 @@ private theorem preconnected_descendants {S : Set (BiconnectedBridgeTree B)}
       · rw [hz, copy_topPt]
         exact (show topPt n ∈ keep D by simpa only [← hz] using z.property)
       · rw [hz, copy_ord]; exact hchild w.property r⟩
-    have hφ : Continuous φ := ((continuous_copy w.val).comp continuous_subtype_val).subtype_mk _
+    have hφ : Continuous φ := ((continuous_copy w.val).comp continuous_subtypeVal).subtype_mk _
     have h0 : φ ⟨neg, neg_mem_keep D⟩ = w := Subtype.ext (copy_neg _)
     have h := mem_freeU_of_isClopen (D := D) hD (hV.preimage hφ)
       (show φ ⟨neg, neg_mem_keep D⟩ ∈ V by rwa [h0])
@@ -180,7 +180,7 @@ private theorem readNode_continuousOn {T : Type} [TopologicalSpace T] {D : Set �
   · obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hr
     let proj (z : BiconnectedBridge.Space) := z.val.1
     have hpg : Continuous (fun z ↦ g w i (proj z)) :=
-      (hg w i).comp (continuous_fst.comp continuous_subtype_val)
+      (hg w i).comp (continuous_fst.comp continuous_subtypeVal)
     apply hpg.continuousAt.congr_of_eventuallyEq
     filter_upwards [(isClopen_row i).isOpen.mem_nhds hxi] with z hz
     rcases bridge_cases z with rfl | ⟨k, rfl⟩ | ⟨u, rfl⟩

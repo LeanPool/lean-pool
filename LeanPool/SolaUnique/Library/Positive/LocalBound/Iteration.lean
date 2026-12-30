@@ -36,7 +36,7 @@ such that for every weak subsolution `v` of a structural field in `Q` and every 
 
 The levels are measured in `Lᵖ` norms, using the volume bound `|B(x, σ)| ≤ (2σ)^n`.
 1. Cutoffs (`PLaplace.exists_cutoff`): `η = S((R² - |y - x|²)/(R² - r²))` with Mathlib's smooth
-   transition `S` equals `1` on `B̄(x, r)`, vanishes off `B̄(x, R)`, and `|Dη| ≤ M / (R - r)`.
+   transition `S` equals `1` on `B‾(x, r)`, vanishes off `B‾(x, R)`, and `|Dη| ≤ M / (R - r)`.
 2. Jets: the truncated positive part `min((v - l)₊, 2K) = T_K(v - l - K) + K` is a local jet
    (`U3_posPart_min_locJet`, from `trunc_locJet` and constant shifts `PLaplace.add_const_locJet`);
    the product rule with a smooth cutoff (`PLaplace.hasWeakGradient_smooth_mul`) puts `η w` in
@@ -102,32 +102,16 @@ theorem U3_posPart_min_locJet {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → �
 
 /-! ### One step of the iteration -/
 
-private theorem U3_capped_iteration_bound
-    (n : ℕ)
-    (p : ℝ)
-    (hp1 : 1 < p)
-    (CS : ℝ)
-    (M : ℝ)
-    (A : ℝ)
-    (hCS : 0 < CS)
-    (hA : 0 ≤ A)
-    (Q : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem U3_capped_iteration_bound (n : ℕ) (p : ℝ) (hp1 : 1 < p) (CS : ℝ) (M : ℝ) (A : ℝ)
+    (hCS : 0 < CS) (hA : 0 ≤ A) (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (hS : ∀ (w : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → Fin n → ℝ), MemSobolevLoc Q p hp1.le w H → ∀
       (η : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ η → HasCompactSupport η → tsupport η ⊆ ↑Q → eLpNorm (fun
       x => η x * w x) (ENNReal.ofReal (↑n * p / (↑n - p))) (volume.restrict ↑Q) ≤ ENNReal.ofReal
       CS * eLpNorm (fun x => len (η x • H x + w x • fun i => (fderiv ℝ η x) (Pi.single i 1)))
       (ENNReal.ofReal p) (volume.restrict ↑Q))
-    (v : (Fin n → ℝ) → ℝ)
-    (G : (Fin n → ℝ) → Fin n → ℝ)
-    (hv : MemSobolevLoc Q p hp1.le v G)
-    (x : Fin n → ℝ)
-    (r1 : ℝ)
-    (r0 : ℝ)
-    (l0 : ℝ)
-    (l1 : ℝ)
-    (hl : l0 < l1)
-    (hP1 : 1 ≤ ENNReal.ofReal p)
-    (hP0 : ENNReal.ofReal p ≠ 0)
+    (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → Fin n → ℝ) (hv : MemSobolevLoc Q p hp1.le v G)
+    (x : Fin n → ℝ) (r1 : ℝ) (r0 : ℝ) (l0 : ℝ) (l1 : ℝ) (hl : l0 < l1)
+    (hP1 : 1 ≤ ENNReal.ofReal p) (hP0 : ENNReal.ofReal p ≠ 0)
     (hPt : (ENNReal.ofReal p).toReal = p)
     (hps : p ≤ ↑n * p / (↑n - p))
     (hPs : (ENNReal.ofReal (↑n * p / (↑n - p))).toReal = ↑n * p / (↑n - p))
@@ -135,26 +119,16 @@ private theorem U3_capped_iteration_bound
     (B1 : Set (Fin n → ℝ))
     (B1Definition : B1 = ↑(euclidBall x r1))
     (B0 : Set (Fin n → ℝ))
-    (B0Definition : B0 = ↑(euclidBall x r0))
-    (hB1m : MeasurableSet B1)
-    (hB1B0 : B1 ⊆ B0)
+    (B0Definition : B0 = ↑(euclidBall x r0)) (hB1m : MeasurableSet B1) (hB1B0 : B1 ⊆ B0)
     (hB1Q : B1 ⊆ ↑Q)
     (hvB1 : MemLp v (ENNReal.ofReal p) (volume.restrict B1))
-    (η : (Fin n → ℝ) → ℝ)
-    (hη : ContDiff ℝ ∞ η)
-    (hηc : HasCompactSupport η)
-    (hη0 : ∀ (y : Fin n → ℝ), 0 ≤ η y)
-    (L : ℝ)
-    (LDefinition : L = 2 * M / (r0 - r1))
-    (hηQ : tsupport η ⊆ ↑Q)
-    (hK : IsCompact (tsupport η))
-    (hKm : MeasurableSet (tsupport η))
+    (η : (Fin n → ℝ) → ℝ) (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
+    (hη0 : ∀ (y : Fin n → ℝ), 0 ≤ η y) (L : ℝ) (LDefinition : L = 2 * M / (r0 - r1))
+    (hηQ : tsupport η ⊆ ↑Q) (hK : IsCompact (tsupport η)) (hKm : MeasurableSet (tsupport η))
     (hηB1 : ∀ y ∈ B1, η y = 1)
     (Dη : (Fin n → ℝ) → Fin n → ℝ)
     (DηDefinition : Dη = fun y i => (fderiv ℝ η y) (Pi.single i 1))
-    (hDηK : ∀ y ∉ tsupport η, Dη y = 0)
-    (hDηc : Continuous Dη)
-    (g' : (Fin n → ℝ) → ℝ)
+    (hDηK : ∀ y ∉ tsupport η, Dη y = 0) (hDηc : Continuous Dη) (g' : (Fin n → ℝ) → ℝ)
     (g'Definition : g' = fun y => max (v y - l1) 0)
     (g0 : (Fin n → ℝ) → ℝ)
     (g0Definition : g0 = fun y => max (v y - l0) 0)
@@ -611,20 +585,15 @@ end U3Helpers
 `2 < p < n` and `κ ≥ 1` there are `C ≥ 1` and `γ > 0` such that for every structural field, weak
 subsolution `v` in `Q` and radii `0 < ρ < σ` with `closedB x σ ⊆ Q`, `(v₊)^p` is integrable on
 `B(x, σ)` and `ess sup_{B(x, ρ)} v₊ ≤ C (σ / (σ - ρ))^γ (⨍_{B(x, σ)} (v₊)^p)^(1/p)`. -/
-theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
-    (hκ : 1 ≤ κ) :
-    ∃ C γ : ℝ, 1 ≤ C ∧ 0 < γ ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      StructureOn Q p ν (κ * ν) b →
-      ∀ (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution Q p b v G →
-      ∀ (x : Fin n → ℝ) (ρ σ : ℝ), 0 < ρ → ρ < σ →
-        {y : Fin n → ℝ | len (y - x) ≤ σ} ⊆ (Q : Set (Fin n → ℝ)) →
-        IntegrableOn (fun y => max (v y) 0 ^ p) (euclidBall x σ : Set (Fin n → ℝ)) volume ∧
-          essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
-              (volume.restrict (euclidBall x ρ : Set (Fin n → ℝ))) ≤
-            ((C * (σ / (σ - ρ)) ^ γ *
-              (⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p) ^ (1 / p) : ℝ) :
-                EReal) := by
+theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ) : ∃
+    C γ : ℝ, 1 ≤ C ∧ 0 < γ ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀
+    (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSubsolution Q p b v G → ∀
+    (x : Fin n → ℝ) (ρ σ : ℝ), 0 < ρ → ρ < σ → {y : Fin n → ℝ | len (y - x) ≤ σ} ⊆
+    (Q : Set (Fin n → ℝ)) → IntegrableOn (fun y => max (v y) 0 ^ p)
+    (euclidBall x σ : Set (Fin n → ℝ)) volume ∧ essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
+    (volume.restrict (euclidBall x ρ : Set (Fin n → ℝ))) ≤ ((C * (σ / (σ - ρ)) ^ γ *
+    (⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p) ^ (1 / p) : ℝ) : EReal) := by
   obtain ⟨hp2, hpn⟩ := hp
   have hp1 : 1 < p := by linarith
   have hp0 : 0 < p := by linarith
@@ -662,8 +631,7 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
   have hs : 0 < σ - ρ := by linarith
   have hσ : 0 < σ := by linarith
   have hCB : IsCompact {y : Fin n → ℝ | len (y - x) ≤ σ} := PLaplace.isCompact_euclidClosedBall x σ
-  have hvCB : MemLp v (ENNReal.ofReal p)
-      (volume.restrict {y : Fin n → ℝ | len (y - x) ≤ σ}) :=
+  have hvCB : MemLp v (ENNReal.ofReal p) (volume.restrict {y : Fin n → ℝ | len (y - x) ≤ σ}) :=
     PLaplace.memLp_of_isCompact hv.1 hCB hQ
   have hfinCB : IsFiniteMeasure (volume.restrict {y : Fin n → ℝ | len (y - x) ≤ σ}) :=
     isFiniteMeasure_restrict.2 hCB.measure_lt_top.ne
@@ -688,9 +656,8 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
   refine ⟨hint, ?_⟩
   -- the mean and the volume of the ball
   set m : ℝ := ⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p with hm
-  have hVpos : 0 < volume.real (euclidBall x σ : Set (Fin n → ℝ)) :=
-    ENNReal.toReal_pos (PLaplace.volume_euclidBall_ne_zero x hσ)
-      (PLaplace.volume_euclidBall_lt_top x hσ).ne
+  have hVpos : 0 < volume.real (euclidBall x σ : Set (Fin n → ℝ)) := ENNReal.toReal_pos
+    (PLaplace.volume_euclidBall_ne_zero x hσ) (PLaplace.volume_euclidBall_lt_top x hσ).ne
   have hVle := PLaplace.real_volume_euclidBall_le x hσ
   have hInt0 : 0 ≤ ∫ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p :=
     integral_nonneg fun y => Real.rpow_nonneg (le_max_right _ _) _
@@ -706,26 +673,22 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
     rw [PLaplace.eLpNorm_eq_integral hp0 hv0 (fun y => le_max_right _ _),
       ENNReal.toReal_ofReal (Real.rpow_nonneg hInt0 _), hIm]
     have he : ((2 * σ) ^ n) ^ (1 / p) = 2 ^ (1 / δ) * σ ^ (1 / δ) := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity),
-        Real.mul_rpow (by norm_num) hσ.le]
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity), Real.mul_rpow (by norm_num) hσ.le]
       have : (n : ℝ) * (1 / p) = 1 / δ := by
         rw [hδ]
         field_simp
       rw [this]
-    calc (volume.real (euclidBall x σ : Set (Fin n → ℝ)) * m) ^ (1 / p)
-        ≤ ((2 * σ) ^ n * m) ^ (1 / p) :=
-          Real.rpow_le_rpow (mul_nonneg hVpos.le hm0) (mul_le_mul_of_nonneg_right hVle hm0)
-            (by positivity)
-      _ = 2 ^ (1 / δ) * σ ^ (1 / δ) * m ^ (1 / p) := by
-          rw [Real.mul_rpow (by positivity) hm0, he]
+    calc (volume.real (euclidBall x σ : Set (Fin n → ℝ)) * m) ^ (1 / p) ≤
+          ((2 * σ) ^ n * m) ^ (1 / p) := Real.rpow_le_rpow (mul_nonneg hVpos.le hm0)
+            (mul_le_mul_of_nonneg_right hVle hm0) (by positivity)
+      _ = 2 ^ (1 / δ) * σ ^ (1 / δ) * m ^ (1 / p) := by rw [Real.mul_rpow (by positivity) hm0, he]
   -- the level `k` above the right-hand side
   have key : ∀ k : ℝ, C₀ * (σ / (σ - ρ)) ^ (1 / δ) * m ^ (1 / p) < k →
       essSup (fun y => ((max (v y) 0 : ℝ) : EReal))
         (volume.restrict (euclidBall x ρ : Set (Fin n → ℝ))) ≤ (k : EReal) := by
     intro k hk
-    have hT0 : 0 ≤ C₀ * (σ / (σ - ρ)) ^ (1 / δ) * m ^ (1 / p) :=
-      mul_nonneg (mul_nonneg hC₀0 (Real.rpow_nonneg (div_nonneg hσ.le hs.le) _))
-        (Real.rpow_nonneg hm0 _)
+    have hT0 : 0 ≤ C₀ * (σ / (σ - ρ)) ^ (1 / δ) * m ^ (1 / p) := mul_nonneg
+      (mul_nonneg hC₀0 (Real.rpow_nonneg (div_nonneg hσ.le hs.le) _)) (Real.rpow_nonneg hm0 _)
     have hk0 : 0 < k := lt_of_le_of_lt hT0 hk
     set ρj : ℕ → ℝ := fun j => ρ + (σ - ρ) / 2 ^ j with hρj
     set kj : ℕ → ℝ := fun j => k - k / 2 ^ j with hkj
@@ -762,10 +725,9 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
       have hQj : {y : Fin n → ℝ | len (y - x) ≤ ρj j} ⊆ (Q : Set (Fin n → ℝ)) := fun y hy =>
         hQ (le_trans hy (hρj_le j))
       have h := U3_step hp1 hpn hCS hM hA.le hS' hcut hv hE' hr1 hr hQj hl
-      have h' := U3_toReal_step
-        (mul_nonneg (mul_nonneg hCS.le (by linarith [Real.rpow_nonneg hA.le (1 / p)]))
-          (div_nonneg (by linarith) (by linarith)))
-        (sub_pos.2 hl) hp0 hn0 (hNfin j) h
+      have h' := U3_toReal_step (mul_nonneg
+        (mul_nonneg hCS.le (by linarith [Real.rpow_nonneg hA.le (1 / p)]))
+        (div_nonneg (by linarith) (by linarith))) (sub_pos.2 hl) hp0 hn0 (hNfin j) h
       refine h'.trans (le_of_eq ?_)
       have hc := U3_coeff (B := CS * (A ^ (1 / p) + 1)) (M := M) (ρ := ρ) (δ := δ) hs hk0 j
       simp only [hρj, hkj]
@@ -795,16 +757,14 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
       refine (eLpNorm_mono_measure _ (Measure.restrict_mono (fun y hy =>
           PLaplace.mem_euclidBall_iff.2
         (lt_of_lt_of_le (PLaplace.mem_euclidBall_iff.1 hy) (hρ_le j))) le_rfl)).trans ?_
-      refine eLpNorm_mono
-        (((hvCB.sub (memLp_const k)).pos_part).mono_measure
+      refine eLpNorm_mono (((hvCB.sub (memLp_const k)).pos_part).mono_measure
           (Measure.restrict_mono (hballCB (ρj j) (hρj_le j)) le_rfl)).aestronglyMeasurable
         fun y => ?_
       rw [Real.norm_of_nonneg (le_max_right _ _), Real.norm_of_nonneg (le_max_right _ _)]
       have : 0 ≤ k / 2 ^ j := div_nonneg hk0.le (by positivity)
       exact max_le_max (by simp only [hkj]; linarith) le_rfl
     have hTfin : T ≠ ⊤ := ne_top_of_le_ne_top (hNfin 0) (hTj 0)
-    have hTr : T.toReal ≤ 0 :=
-      ge_of_tendsto' hlim fun j => ENNReal.toReal_mono (hNfin j) (hTj j)
+    have hTr : T.toReal ≤ 0 := ge_of_tendsto' hlim fun j => ENNReal.toReal_mono (hNfin j) (hTj j)
     have hTz : T = 0 := by
       rcases (ENNReal.toReal_eq_zero_iff _).1 (le_antisymm hTr ENNReal.toReal_nonneg) with h | h
       · exact h

@@ -95,8 +95,9 @@ lemma familyBihomogeneous_other_mixed (m : ℕ) (α x v : ℂ) :
 theorem familyProjective_affine_iff (m : ℕ) (α x y : ℂ) :
     (sphereProjectiveEquiv (x : Sphere), sphereProjectiveEquiv (y : Sphere)) ∈
       familyProjectiveCurve m α ↔ planeEval x y (familyPolynomial m α) = 0 := by
-  rw [sphereProjectiveEquiv_finite, sphereProjectiveEquiv_finite, familyProjective_mk_iff,
-    familyBihomogeneous_affine]
+  have hfinite (z : ℂ) : sphereProjectiveEquiv (z : Sphere) =
+      Projectivization.mk ℂ ![z, 1] (by simp) := sphereProjectiveEquiv_finite z
+  rw [hfinite, hfinite, familyProjective_mk_iff, familyBihomogeneous_affine]
 
 /-- The real sphere sits in the complexification by `p ↦ (p, conjugate p)`. -/
 noncomputable def sphereRealDiagonal (p : Sphere) : ProjectiveLine × ProjectiveLine :=
@@ -135,19 +136,29 @@ theorem sphereRealDiagonal_anti_action (g : MobiusMatrix) (p : Sphere) :
 lemma familyProjective_infinity_finite {m : ℕ} (hm : 0 < m) (α y : ℂ) :
     (sphereProjectiveEquiv (∞ : Sphere), sphereProjectiveEquiv (y : Sphere)) ∈
       familyProjectiveCurve m α ↔ y = 0 := by
-  rw [sphereProjectiveEquiv_infinity, sphereProjectiveEquiv_finite, familyProjective_mk_iff]
+  have hinfinity : sphereProjectiveEquiv (∞ : Sphere) =
+      Projectivization.mk ℂ ![1, 0] (by simp) := sphereProjectiveEquiv_infinity
+  have hfinite : sphereProjectiveEquiv (y : Sphere) =
+      Projectivization.mk ℂ ![y, 1] (by simp) := sphereProjectiveEquiv_finite y
+  rw [hinfinity, hfinite, familyProjective_mk_iff]
   simp [familyBihomogeneous, hm.ne']
 
 lemma familyProjective_finite_infinity {m : ℕ} (hm : 0 < m) (α x : ℂ) :
     (sphereProjectiveEquiv (x : Sphere), sphereProjectiveEquiv (∞ : Sphere)) ∈
       familyProjectiveCurve m α ↔ x = 0 := by
-  rw [sphereProjectiveEquiv_finite, sphereProjectiveEquiv_infinity, familyProjective_mk_iff]
+  have hinfinity : sphereProjectiveEquiv (∞ : Sphere) =
+      Projectivization.mk ℂ ![1, 0] (by simp) := sphereProjectiveEquiv_infinity
+  have hfinite : sphereProjectiveEquiv (x : Sphere) =
+      Projectivization.mk ℂ ![x, 1] (by simp) := sphereProjectiveEquiv_finite x
+  rw [hfinite, hinfinity, familyProjective_mk_iff]
   simp [familyBihomogeneous, hm.ne']
 
 lemma familyProjective_infinity_infinity {m : ℕ} (hm : 0 < m) (α : ℂ) :
     (sphereProjectiveEquiv (∞ : Sphere), sphereProjectiveEquiv (∞ : Sphere)) ∈
       familyProjectiveCurve m α := by
-  rw [sphereProjectiveEquiv_infinity, familyProjective_mk_iff]
+  have hinfinity : sphereProjectiveEquiv (∞ : Sphere) =
+      Projectivization.mk ℂ ![1, 0] (by simp) := sphereProjectiveEquiv_infinity
+  rw [hinfinity, familyProjective_mk_iff]
   simp [familyBihomogeneous, hm.ne']
 
 /-- The real part of the projective zero locus is exactly the genuine spherical

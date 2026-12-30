@@ -69,7 +69,7 @@ an arbitrary triadic cube. -/
 noncomputable def finiteLowerCutoffFrobeniusMass
     (Q : TriadicCube d) (m : ℤ) (q : ℕ) (omega : CutoffSample d) : ℝ :=
   Book.Ch02.average (Book.Ch02.cubeDomain Q)
-    (fun x => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x))
+    (fun x => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x))
 
 /-- The volume-normalized squared Frobenius mass of the genuine lower-infinite
 cutoff on an arbitrary triadic cube. -/
@@ -124,43 +124,43 @@ theorem measurable_cutoffFrobeniusMass (Q : TriadicCube d) (m : ℤ) :
 private theorem abs_finiteLowerCutoff_entry_le_cutoffLocalControl_on_cube
     (Q : TriadicCube d) (m : ℤ) (q : ℕ) (omega : CutoffSample d)
     {x : Vec d} (hx : x ∈ openCubeSet Q) (i j : Fin d) :
-    |finiteLowerCutoff m q omega.1 x i j| ≤
+    |finiteLowerCutoff m q omega.val x i j| ≤
       cutoffLocalControl (cubeOriginCoverScale Q) m omega := by
   rw [finiteLowerCutoff_apply_entry_eq_sum_range_desc]
   calc
-    |∑ r ∈ Finset.range q, omega.1 (m - (r : ℤ)) x i j| ≤
-        ∑ r ∈ Finset.range q, |omega.1 (m - (r : ℤ)) x i j| :=
+    |∑ r ∈ Finset.range q, omega.val (m - (r : ℤ)) x i j| ≤
+        ∑ r ∈ Finset.range q, |omega.val (m - (r : ℤ)) x i j| :=
       Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ r ∈ Finset.range q,
-        localCubeControl (cubeOriginCoverScale Q) (omega.1 (m - (r : ℤ))) :=
+        localCubeControl (cubeOriginCoverScale Q) (omega.val (m - (r : ℤ))) :=
       Finset.sum_le_sum fun r _ =>
         abs_entry_le_localCubeControl (cubeOriginCoverScale Q)
-          (omega.1 (m - (r : ℤ))) (openCubeSet_subset_originCover Q hx) i j
+          (omega.val (m - (r : ℤ))) (openCubeSet_subset_originCover Q hx) i j
     _ ≤ ∑' r : ℕ,
-        localCubeControl (cubeOriginCoverScale Q) (omega.1 (m - (r : ℤ))) :=
+        localCubeControl (cubeOriginCoverScale Q) (omega.val (m - (r : ℤ))) :=
       (summable_cutoffLocalControl (cubeOriginCoverScale Q) m omega).sum_le_tsum _
         (fun r _ => localCubeControl_nonneg
-          (cubeOriginCoverScale Q) (omega.1 (m - (r : ℤ))))
+          (cubeOriginCoverScale Q) (omega.val (m - (r : ℤ))))
     _ = cutoffLocalControl (cubeOriginCoverScale Q) m omega := rfl
 
 private theorem tendsto_finiteLowerCutoff_entry_on_cube
     (Q : TriadicCube d) (m : ℤ) (omega : CutoffSample d)
     {x : Vec d} (hx : x ∈ openCubeSet Q) (i j : Fin d) :
-    Tendsto (fun q : ℕ => finiteLowerCutoff m q omega.1 x i j) atTop
+    Tendsto (fun q : ℕ => finiteLowerCutoff m q omega.val x i j) atTop
       (nhds (cutoff m omega x i j)) := by
   simpa only [cutoff_apply_entry] using
     (lowerTailGood_tendstoUniformlyOn_finiteLowerCutoff_entry
-      omega.2 (cubeOriginCoverScale Q) m i j).tendsto_at
+      omega.property (cubeOriginCoverScale Q) m i j).tendsto_at
         (openCubeSet_subset_originCover Q hx)
 
 private theorem tendsto_frobeniusMass_finiteLowerCutoff_on_cube
     (Q : TriadicCube d) (m : ℤ) (omega : CutoffSample d)
     {x : Vec d} (hx : x ∈ openCubeSet Q) :
     Tendsto
-      (fun q : ℕ => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x))
+      (fun q : ℕ => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x))
       atTop (nhds (matrixFrobeniusNormSq (cutoff m omega x))) := by
   change Tendsto (fun q : ℕ =>
-      ∑ i : Fin d, ∑ j : Fin d, finiteLowerCutoff m q omega.1 x i j ^ 2)
+      ∑ i : Fin d, ∑ j : Fin d, finiteLowerCutoff m q omega.val x i j ^ 2)
     atTop (nhds (∑ i : Fin d, ∑ j : Fin d, cutoff m omega x i j ^ 2))
   exact tendsto_finsetSum _ fun i _ =>
     tendsto_finsetSum _ fun j _ =>
@@ -177,18 +177,18 @@ theorem tendsto_finiteLowerCutoffFrobeniusMass
       rw [Measure.restrict_apply_univ]
       exact volume_openCubeSet_lt_top Q⟩
   have hmeas : ∀ q : ℕ, AEStronglyMeasurable
-      (fun x : Vec d => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x))
+      (fun x : Vec d => matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x))
       (volume.restrict (openCubeSet Q)) := by
     intro q
     change AEStronglyMeasurable
       (fun x : Vec d => matrixFrobeniusNormSq
-        (finiteShellIncrement omega.1 (m - (q : ℤ)) m x))
+        (finiteShellIncrement omega.val (m - (q : ℤ)) m x))
       (volume.restrict (openCubeSet Q))
     exact (continuous_frobeniusMass_finiteShellIncrement
-      (m - (q : ℤ)) m omega.1).measurable.aestronglyMeasurable
+      (m - (q : ℤ)) m omega.val).measurable.aestronglyMeasurable
   have hint : Tendsto
       (fun q : ℕ => ∫ x in openCubeSet Q,
-        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.1 x) ∂volume)
+        matrixFrobeniusNormSq (finiteLowerCutoff m q omega.val x) ∂volume)
       atTop
       (nhds (∫ x in openCubeSet Q,
         matrixFrobeniusNormSq (cutoff m omega x) ∂volume)) := by
@@ -199,7 +199,7 @@ theorem tendsto_finiteLowerCutoffFrobeniusMass
     · filter_upwards [ae_restrict_mem (measurableSet_openCubeSet Q)] with x hx
       rw [Real.norm_eq_abs,
         abs_of_nonneg (matrixFrobeniusNormSq_nonneg
-          (finiteLowerCutoff m q omega.1 x))]
+          (finiteLowerCutoff m q omega.val x))]
       exact matrixFrobeniusNormSq_le_of_abs_entry_le fun i j =>
         abs_finiteLowerCutoff_entry_le_cutoffLocalControl_on_cube
           Q m q omega hx i j

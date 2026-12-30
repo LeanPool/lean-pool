@@ -64,11 +64,11 @@ lemma intervalSeq_shortExact (i : I) : (intervalSeq (k := k) i).ShortExact where
       funext x
       have htb : t = ⊥ := by
         by_contra hne
-        exact htA ⟨bot_lt_iff_ne_bot.mpr hne, x.2⟩
+        exact htA ⟨bot_lt_iff_ne_bot.mpr hne, x.property⟩
       subst htb
       have h0 := congrFun hx₂ ⟨(), mem_Y.mpr rfl⟩
       change (if h : (⊥ : WithBot I) ∈ (P i).support then x₂ ⟨(), h⟩ else 0) = 0 at h0
-      rw [dite_eq_left x.2] at h0
+      rw [dite_eq_left x.property] at h0
       exact h0.symm
   mono_f := by
     rw [NatTrans.mono_iff_mono_app]
@@ -76,10 +76,10 @@ lemma intervalSeq_shortExact (i : I) : (intervalSeq (k := k) i).ShortExact where
     rw [ModuleCat.mono_iff_injective]
     intro f g hfg
     funext x
-    have h := congrFun hfg ⟨(), x.2.2⟩
+    have h := congrFun hfg ⟨(), x.property.2⟩
     change (if h : t ∈ (A i).support then f ⟨(), h⟩ else 0) =
       (if h : t ∈ (A i).support then g ⟨(), h⟩ else 0) at h
-    rw [dite_eq_left x.2, dite_eq_left x.2] at h
+    rw [dite_eq_left x.property, dite_eq_left x.property] at h
     exact h
   epi_g := by
     rw [NatTrans.epi_iff_epi_app]
@@ -96,6 +96,6 @@ lemma intervalSeq_shortExact (i : I) : (intervalSeq (k := k) i).ShortExact where
       rw [dite_eq_left htP]
     · refine ⟨0, ?_⟩
       funext x
-      exact absurd x.2 ht
+      exact absurd x.property ht
 
 end ExtriangulatedRealization

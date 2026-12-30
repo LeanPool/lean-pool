@@ -287,7 +287,7 @@ instance : PathPreconnectedSpace RadialInterval := by
     · rw [hz]
     · let γ : Path (toRI 0) (toRI z) :=
         { toFun := fun t ↦ lineMap z t
-          continuous_toFun := (continuous_lineMap hz).comp continuous_subtype_val
+          continuous_toFun := (continuous_lineMap hz).comp continuous_subtypeVal
           source' := by simp [lineMap]
           target' := by simp [lineMap] }
       exact ⟨γ.symm⟩

@@ -41,7 +41,7 @@ private theorem natCube_mul_exp_neg_four_log_tendsto_zero :
         (Real.exp (-Real.log (N : ℝ))) ^ 4 := by
       calc
         _ = Real.exp ((4 : ℕ) * (-Real.log (N : ℝ))) := by congr 1; norm_num
-        _ = _ := Real.exp_nat_mul _ _
+        _ = _ := Real.exp_natCast_mul _ _
     rw [hexp, Real.exp_neg, Real.exp_log hNreal]
     field_simp [hNreal.ne']
   exact hinv.congr' heq.symm
@@ -620,6 +620,69 @@ private theorem eventually_criticalRenewalMassProfile_error_box
   have hpoint := hN (ϑ, t) ⟨hϑ, ht'⟩
   simpa [Real.dist_eq, abs_sub_comm] using hpoint
 
+private theorem spatialRenewal_long_error {α N n Ctail H H₀ ε Wlong Tlong : ℝ}
+    (hα : 0 < α) (hαle : α ≤ N) (hNcast : 1 ≤ N) (hnUpper : n ≤ N)
+    (hnNonneg : 0 ≤ n) (hCtail : 0 < Ctail) (hH₀ : 0 < H₀)
+    (hlongErr : |Tlong - H * Wlong| ≤ (N / 4 + H₀) * Wlong)
+    (hWlongTail : α * Wlong ≤ α * (n + 1) * Ctail * Real.exp (-4 * Real.log N))
+    (hdecayN : 2 * Ctail * (1 / 4 + H₀) * N ^ 3 * Real.exp (-4 * Real.log N) < ε / 8) :
+    |α * Tlong - H * (α * Wlong)| < ε / 8 := by
+  let β : ℝ := N / 4
+  let Clong : ℝ := 2 * Ctail * (1 / 4 + H₀)
+  have hNreal : 0 < N := zero_lt_one.trans_le hNcast
+  have hnplus : n + 1 ≤ 2 * N := by linarith only [hnUpper, hNcast]
+  have hH₀leN : H₀ ≤ N * H₀ := by
+    calc
+      H₀ = 1 * H₀ := by ring
+      _ ≤ N * H₀ := mul_le_mul_of_nonneg_right hNcast hH₀.le
+  have hbetaH : β + H₀ ≤ N * (1 / 4 + H₀) := by
+    calc
+      β + H₀ = H₀ + β := by ring
+      _ ≤ N * H₀ + β := add_le_add hH₀leN le_rfl
+      _ = N * (1 / 4 + H₀) := by dsimp [β]; ring
+  have hLongProd :
+      (β + H₀) * (α * Wlong) ≤
+        Clong * N ^ 3 * Real.exp (-4 * Real.log N) := by
+    have hsecond :
+        α * (n + 1) * Ctail * Real.exp (-4 * Real.log N) ≤
+          N * (2 * N) * Ctail *
+            Real.exp (-4 * Real.log N) := by
+      calc
+        _ = ((α * (n + 1)) *
+            (Ctail * Real.exp (-4 * Real.log N))) := by ring
+        _ ≤ ((N * (n + 1)) *
+            (Ctail * Real.exp (-4 * Real.log N))) := by
+              exact mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_right hαle (by positivity)) (by positivity)
+        _ ≤ ((N * (2 * N)) *
+            (Ctail * Real.exp (-4 * Real.log N))) := by
+              exact mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left hnplus hNreal.le) (by positivity)
+        _ = N * (2 * N) * Ctail *
+            Real.exp (-4 * Real.log N) := by ring
+    calc
+      _ ≤ (β + H₀) *
+          (α * (n + 1) * Ctail *
+            Real.exp (-4 * Real.log N)) :=
+            mul_le_mul_of_nonneg_left hWlongTail (by positivity)
+      _ ≤ (N * (1 / 4 + H₀)) *
+          (N * (2 * N) * Ctail *
+            Real.exp (-4 * Real.log N)) := by
+            exact mul_le_mul hbetaH hsecond (by positivity) (by positivity)
+      _ = Clong * N ^ 3 * Real.exp (-4 * Real.log N) := by
+            dsimp [Clong]
+            ring
+  have hfactor :
+      |α * Tlong - H * (α * Wlong)| = α * |Tlong - H * Wlong| := by
+    rw [show α * Tlong - H * (α * Wlong) = α * (Tlong - H * Wlong) by ring,
+      abs_mul, abs_of_nonneg hα.le]
+  calc
+    _ = α * |Tlong - H * Wlong| := hfactor
+    _ ≤ α * ((β + H₀) * Wlong) := mul_le_mul_of_nonneg_left hlongErr hα.le
+    _ = (β + H₀) * (α * Wlong) := by ring
+    _ ≤ Clong * N ^ 3 * Real.exp (-4 * Real.log N) := hLongProd
+    _ < ε / 8 := hdecayN
+
 private theorem spatialRenewal_localLimit_from_split_bounds
     (A : ℝ)
     (t₀ : ℝ)
@@ -703,10 +766,11 @@ private theorem spatialRenewal_localLimit_from_split_bounds
               heatKernel ((↑n : ℝ) / ((2 : ℝ) * (↑N : ℝ))) ((√((↑N : ℝ) / (2 : ℝ)))⁻¹ • siteToPlane
                 z)| ≤
         ε := by
-  intro B D H₀ η ηp Clong hH₀ hη hηp hηpOne hηpH₀ hηmass N hprofileN hlogN hdecayN hNtail hNtwo ϑ
+  intro B D H₀ η ηp Clong _hH₀ hη hηp hηpOne hηpH₀ hηmass N hprofileN hlogN hdecayN hNtail hNtwo ϑ
     hϑ n hnUpper z hNreal hNcast hα hαle hnUpperR htime hnPos j₁ j₂ h₁ h₂ K σ α β H S Wtotal
     Wshort Wlong f Q Tshort Tlong hscalar hHnonneg hHbound hweight hflong hshortPoint
   classical
+  have hH₀ : 0 < H₀ := inv_pos.mpr (mul_pos Real.pi_pos ht₀)
   have hshortErr := abs_sum_short_weight_error
     (P := fun c : Composition n => c.length < K)
     (w := fun c => compositionScalarWeight σ c) (f := f) (H := H) (η := η)
@@ -733,13 +797,6 @@ private theorem spatialRenewal_localLimit_from_split_bounds
     (fun c => compositionScalarWeight σ c)
   have hWtotalSplit : Wtotal = Wshort + Wlong := by
     simpa [Wtotal, Wshort, Wlong, K] using hWsplit
-  have hWshortNonneg : 0 ≤ Wshort := by
-    dsimp [Wshort]
-    apply Finset.sum_nonneg
-    intro c hc
-    split_ifs
-    · exact hweight c
-    · exact le_rfl
   have hWlongNonneg : 0 ≤ Wlong := by
     dsimp [Wlong]
     apply Finset.sum_nonneg
@@ -767,65 +824,13 @@ private theorem spatialRenewal_localLimit_from_split_bounds
       _ ≤ α * (η * Wshort) := mul_le_mul_of_nonneg_left hshortErr hα.le
       _ = η * (α * Wshort) := by ring
       _ ≤ ε / 8 := hηshortMass
-  have htailN' := htail N hNtail ϑ hϑ n hnUpper
   have hWlongTail :
       α * Wlong ≤ α * ((n : ℝ) + 1) * Ctail *
         Real.exp (-4 * Real.log (N : ℝ)) :=
     htail N hNtail ϑ hϑ n hnUpper
-  have hnplus : (n : ℝ) + 1 ≤ 2 * (N : ℝ) := by nlinarith
-  have hH₀leN : H₀ ≤ (N : ℝ) * H₀ := by
-    calc
-      H₀ = 1 * H₀ := by ring
-      _ ≤ (N : ℝ) * H₀ := mul_le_mul_of_nonneg_right hNcast hH₀.le
-  have hbetaH : β + H₀ ≤ (N : ℝ) * (1 / 4 + H₀) := by
-    calc
-      β + H₀ = H₀ + β := by ring
-      _ ≤ (N : ℝ) * H₀ + β := add_le_add hH₀leN le_rfl
-      _ = (N : ℝ) * (1 / 4 + H₀) := by dsimp [β]; ring
-  have hLongProd :
-      (β + H₀) * (α * Wlong) ≤
-        Clong * (N : ℝ) ^ 3 * Real.exp (-4 * Real.log (N : ℝ)) := by
-    have hsecond :
-        α * ((n : ℝ) + 1) * Ctail * Real.exp (-4 * Real.log (N : ℝ)) ≤
-          (N : ℝ) * (2 * (N : ℝ)) * Ctail *
-            Real.exp (-4 * Real.log (N : ℝ)) := by
-      calc
-        _ = ((α * ((n : ℝ) + 1)) *
-            (Ctail * Real.exp (-4 * Real.log (N : ℝ)))) := by ring
-        _ ≤ (((N : ℝ) * ((n : ℝ) + 1)) *
-            (Ctail * Real.exp (-4 * Real.log (N : ℝ)))) := by
-              exact mul_le_mul_of_nonneg_right
-                (mul_le_mul_of_nonneg_right hαle (by positivity)) (by positivity)
-        _ ≤ (((N : ℝ) * (2 * (N : ℝ))) *
-            (Ctail * Real.exp (-4 * Real.log (N : ℝ)))) := by
-              exact mul_le_mul_of_nonneg_right
-                (mul_le_mul_of_nonneg_left hnplus hNreal.le) (by positivity)
-        _ = (N : ℝ) * (2 * (N : ℝ)) * Ctail *
-            Real.exp (-4 * Real.log (N : ℝ)) := by ring
-    calc
-      _ ≤ (β + H₀) *
-          (α * ((n : ℝ) + 1) * Ctail *
-            Real.exp (-4 * Real.log (N : ℝ))) :=
-            mul_le_mul_of_nonneg_left hWlongTail (by positivity)
-      _ ≤ ((N : ℝ) * (1 / 4 + H₀)) *
-          ((N : ℝ) * (2 * (N : ℝ)) * Ctail *
-            Real.exp (-4 * Real.log (N : ℝ))) := by
-            exact mul_le_mul hbetaH hsecond (by positivity) (by positivity)
-      _ = Clong * (N : ℝ) ^ 3 * Real.exp (-4 * Real.log (N : ℝ)) := by
-            dsimp [Clong]
-            ring
-  have hlongErrScaled :
-      |α * Tlong - H * (α * Wlong)| < ε / 8 := by
-    have hfactor :
-        |α * Tlong - H * (α * Wlong)| = α * |Tlong - H * Wlong| := by
-      rw [show α * Tlong - H * (α * Wlong) = α * (Tlong - H * Wlong) by ring,
-        abs_mul, abs_of_nonneg hα.le]
-    calc
-      _ = α * |Tlong - H * Wlong| := hfactor
-      _ ≤ α * ((β + H₀) * Wlong) := mul_le_mul_of_nonneg_left hlongErr hα.le
-      _ = (β + H₀) * (α * Wlong) := by ring
-      _ ≤ Clong * (N : ℝ) ^ 3 * Real.exp (-4 * Real.log (N : ℝ)) := hLongProd
-      _ < ε / 8 := hdecayN
+  have hlongErrScaled : |α * Tlong - H * (α * Wlong)| < ε / 8 :=
+    spatialRenewal_long_error hα hαle hNcast hnUpperR (by positivity) hCtail hH₀
+      hlongErr hWlongTail hdecayN
   have hTsplit := sum_short_long_split
     (fun c : Composition n => c.length) K Q
   have hTsplit' :

@@ -164,7 +164,7 @@ theorem deletePointIsoMap_bijective {k : ZFNat} {ℓ : ZFSet}
           · rw [←lt_le_iff] at L_lt_k
             conv =>
                 enter [1]
-                change s < L
+                · change s < L
             rcases L_lt_k with L_lt_s | rfl
             · rw [ite_eq_right_of_eq_false
                 (h := eq_false (nomatch lt_irrefl <| lt_trans · L_lt_s))]
@@ -233,7 +233,7 @@ theorem deletePointIsoMap_bijective {k : ZFNat} {ℓ : ZFSet}
                     contradiction
                 · conv =>
                     enter [1]
-                    change s < L
+                    · change s < L
                   rw [ite_eq_right_of_eq_false
                     (h := eq_false (nomatch lt_irrefl <| lt_trans · L_lt_s))]
               · subst s
@@ -253,7 +253,7 @@ theorem deletePointIsoMap_bijective {k : ZFNat} {ℓ : ZFSet}
                     contradiction
                 · conv =>
                     enter [1]
-                    change L < L
+                    · change L < L
                   rw [ite_eq_right_of_eq_false (h := eq_false lt_irrefl)]
             · contradiction
         · intro eq_zero

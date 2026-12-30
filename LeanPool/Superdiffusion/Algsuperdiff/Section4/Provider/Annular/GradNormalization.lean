@@ -116,7 +116,7 @@ theorem gradientW1Infinity_centeredShellUnitCube_le (M : ABKModel d) (n : ℤ)
       (3 : ℝ) ^ (2 * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 lowScale L)) := by
+            (Provider.Stream.shellIncrement omega.val lowScale L)) := by
   rw [centeredShellUnitCube_gradientW1Infinity, three_rpow_two_mul_intCast,
     ← Support.cubeOscGauge_mk_eq_zpow_mul_shellW1InfGradNorm n v]
   exact gradientW1Infinity_incrementUnitCube₂_le (⟨n, v⟩ : TriadicCube d) lowScale L
@@ -132,7 +132,7 @@ theorem gradientW1Infinity_centeredShellUnitCube_le_lowScale_sub_two
       (3 : ℝ) ^ (2 * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) L)) :=
+            (Provider.Stream.shellIncrement omega.val (n - 2) L)) :=
   gradientW1Infinity_centeredShellUnitCube_le M n v hle omega C hC
 
 /-! ## Slot monotonicity of `IsUglyJEstimate` -/
@@ -239,8 +239,8 @@ theorem exists_responseJ_ugly_estimate_of_grad_le (d : ℕ) (dimension : 2 ≤ d
   have hg0 : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hcs0 : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hsn0 : (0 : ℝ) < (Annealed.sigmaBar M (n - 2) : ℝ) :=
-    (Annealed.sigmaBar M (n - 2)).2
-  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+    (Annealed.sigmaBar M (n - 2)).property
+  have hsm0 : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hGnn : (0 : ℝ) ≤ h.gradientW1Infinity := gradientW1Infinity_nonneg h
   have h3n : (0 : ℝ) < (3 : ℝ) ^ (2 * (n : ℝ)) := Real.rpow_pos_of_pos (by norm_num) _
   -- the exact witness

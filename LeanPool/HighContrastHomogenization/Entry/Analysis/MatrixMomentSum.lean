@@ -412,7 +412,7 @@ theorem sum_prod_noSingleton_le {N : ℕ} {ι : Type*} [Fintype ι] [DecidableEq
     by_cases hempty : (t.filter (fun f => pat f = q)) = ∅
     · rw [hempty, Finset.sum_empty]
       exact pow_nonneg hσ _
-    obtain ⟨f₀, hf₀⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨f₀, hf₀⟩ := Finset.ne_empty_iff_nonempty.mp hempty
     have hf₀t : f₀ ∈ t := (Finset.mem_filter.mp hf₀).1
     have hf₀q : pat f₀ = q := (Finset.mem_filter.mp hf₀).2
     let B := Set.range q

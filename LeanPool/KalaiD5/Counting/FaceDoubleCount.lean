@@ -37,7 +37,7 @@ namespace Face
 `IsFaceOf.of_subset`. -/
 def faceEquivLE (F : Face X) : Face (F : Set E) ≃ {K : Face X // K ≤ F} where
   toFun K := ⟨F.ofFace K, K.isFaceOf.isExtreme.subset⟩
-  invFun K := ⟨K.1, K.1.isFaceOf.of_subset F.isFaceOf K.2⟩
+  invFun K := ⟨K.val, K.val.isFaceOf.of_subset F.isFaceOf K.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -60,7 +60,7 @@ namespace PolytopeSet
 /-- A sum over a subtype of faces as a sum over all faces of `X`, with an indicator. -/
 private theorem finsum_subtype_face_eq_sum [Fintype (Face X)] (p : Face X → Prop)
     [DecidablePred p] (g : Face X → ℤ) :
-    ∑ᶠ C : {C : Face X // p C}, g C.1 = ∑ C : Face X, if p C then g C else 0 := by
+    ∑ᶠ C : {C : Face X // p C}, g C.val = ∑ C : Face X, if p C then g C else 0 := by
   rw [finsum_eq_sum_of_fintype, ← Finset.sum_filter]
   exact (Finset.sum_subtype (Finset.univ.filter p) (fun C ↦ by simp) g).symm
 
@@ -68,17 +68,17 @@ private theorem finsum_subtype_face_eq_sum [Fintype (Face X)] (p : Face X → Pr
 function `h C F` of both faces summed over `F` first or over `C` first. -/
 theorem finsum_finsum_faces_le_eq (hX : PolytopeSet X) (p q : Face X → Prop)
     (h : Face X → Face X → ℤ) :
-    ∑ᶠ F : {F : Face X // q F}, ∑ᶠ C : {C : Face X // p C ∧ C ≤ F.1}, h C.1 F.1 =
-      ∑ᶠ C : {C : Face X // p C}, ∑ᶠ F : {F : Face X // C.1 ≤ F ∧ q F}, h C.1 F.1 := by
+    ∑ᶠ F : {F : Face X // q F}, ∑ᶠ C : {C : Face X // p C ∧ C ≤ F.val}, h C.val F.val =
+      ∑ᶠ C : {C : Face X // p C}, ∑ᶠ F : {F : Face X // C.val ≤ F ∧ q F}, h C.val F.val := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite (Face X)
-  have hL : ∀ F : {F : Face X // q F}, ∑ᶠ C : {C : Face X // p C ∧ C ≤ F.1}, h C.1 F.1 =
-      ∑ C : Face X, if p C ∧ C ≤ F.1 then h C F.1 else 0 := fun F ↦
-    finsum_subtype_face_eq_sum (fun C ↦ p C ∧ C ≤ F.1) (fun C ↦ h C F.1)
-  have hR : ∀ C : {C : Face X // p C}, ∑ᶠ F : {F : Face X // C.1 ≤ F ∧ q F}, h C.1 F.1 =
-      ∑ F : Face X, if C.1 ≤ F ∧ q F then h C.1 F else 0 := fun C ↦
-    finsum_subtype_face_eq_sum (fun F ↦ C.1 ≤ F ∧ q F) (fun F ↦ h C.1 F)
+  have hL : ∀ F : {F : Face X // q F}, ∑ᶠ C : {C : Face X // p C ∧ C ≤ F.val}, h C.val F.val =
+      ∑ C : Face X, if p C ∧ C ≤ F.val then h C F.val else 0 := fun F ↦
+    finsum_subtype_face_eq_sum (fun C ↦ p C ∧ C ≤ F.val) (fun C ↦ h C F.val)
+  have hR : ∀ C : {C : Face X // p C}, ∑ᶠ F : {F : Face X // C.val ≤ F ∧ q F}, h C.val F.val =
+      ∑ F : Face X, if C.val ≤ F ∧ q F then h C.val F else 0 := fun C ↦
+    finsum_subtype_face_eq_sum (fun F ↦ C.val ≤ F ∧ q F) (fun F ↦ h C.val F)
   rw [finsum_congr hL, finsum_congr hR,
     finsum_subtype_face_eq_sum q (fun F ↦ ∑ C : Face X, if p C ∧ C ≤ F then h C F else 0),
     finsum_subtype_face_eq_sum p (fun C ↦ ∑ F : Face X, if C ≤ F ∧ q F then h C F else 0)]

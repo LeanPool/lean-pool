@@ -217,7 +217,7 @@ theorem colorable_of_good_triple (G : SimpleGraph V) [DecidableRel G.Adj] (v₀ 
       · obtain ⟨p, hp, hplen⟩ := hgood.exists_path_of_dist root ⟨x, hx⟩
         rw [show lvl x = H.dist root ⟨x, hx⟩ by simp [lvl, hx], ← hplen]
         exact lt_of_lt_of_le hp.length_lt
-          (Fintype.card_le_of_injective (fun x : S => x.1) Subtype.val_injective)
+          (Fintype.card_le_of_injective (fun x : S => x.val) Subtype.val_injective)
       · rw [show lvl x = 0 by simp [lvl, hx]]
         exact Fintype.card_pos_iff.mpr ⟨v₀⟩
     · intro u huv hua hub hun
@@ -228,10 +228,10 @@ theorem colorable_of_good_triple (G : SimpleGraph V) [DecidableRel G.Adj] (v₀ 
         intro h
         exact huv (congrArg Subtype.val h)
       obtain ⟨w, huw, hwlt⟩ := exists_closer_neighbor H hgood root ⟨u, huS⟩ huroot
-      refine ⟨w.1, huw, ?_, ?_, ?_, ?_⟩
+      refine ⟨w.val, huw, ?_, ?_, ?_, ?_⟩
       · intro hwv
         apply hun
-        have hGuW : G.Adj u w.1 := huw
+        have hGuW : G.Adj u w.val := huw
         rw [hwv] at hGuW
         exact hGuW.symm
       · exact fun hwa => w.property (by simp [S, hwa])

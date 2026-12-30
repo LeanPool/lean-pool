@@ -65,7 +65,7 @@ theorem ginibreOriginalEquilibriumPathLaw_initial {Ω : Type*} [MeasurableSpace 
     {n : ℕ} (hn : 0 < n) (α : ℝ) (P : Measure Ω) [IsProbabilityMeasure P] [P.IsComplete]
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P) (T : ℝ≥0) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => x ⟨0, ⟨le_rfl, T.property⟩⟩) = ginibreMeasure n := by
+      (fun x => x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩) = ginibreMeasure n := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let ν := γ.prod P
   let w := fun x : (((Fin n × Fin 2) → ℝ) × Ω) => vandermondeDensity
@@ -82,11 +82,11 @@ theorem ginibreOriginalEquilibriumPathLaw_initial {Ω : Type*} [MeasurableSpace 
   have hAC : ν.withDensity w ≪ ν := withDensity_absolutelyContinuous ν w
   have hCFρ : ∀ᵐ x ∂ν.withDensity w, CollisionFree (A x) :=
     hAC.ae_le hCFν
-  have hEq : (fun x => (C x) ⟨0, ⟨le_rfl, T.property⟩⟩) =ᵐ[ν.withDensity w] A := by
+  have hEq : (fun x => (C x) ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩) =ᵐ[ν.withDensity w] A := by
     filter_upwards [hCFρ] with x hx
     change (ginibreCanonicalJointHorizonPath α T
       (ginibreInitialCollisionNormalize n (A x), ginibreBrownianFullContinuousNoise n B α x.2)) ⟨0,
-          ⟨le_rfl, T.property⟩⟩ = A x
+          ⟨le_rfl, T.val_nonneg⟩⟩ = A x
     rw [ginibreCanonicalJointHorizonPath_initial, ginibreInitialCollisionNormalize_of_free _ hx]
   have hInit := ginibre_completed_initial_noise_initial_law hn P
   dsimp only at hInit
@@ -100,7 +100,7 @@ theorem ginibreOriginalEquilibriumPathLaw_initial {Ω : Type*} [MeasurableSpace 
   rw [Measure.map_smul _ (continuous_eval_const _).measurable.aemeasurable,
     Measure.map_map (continuous_eval_const _).measurable hC]
   change (ginibreNormalizingMass n)⁻¹ • (ν.withDensity w).map (fun x => (C x) ⟨0, ⟨le_rfl,
-      T.property⟩⟩) = _
+      T.val_nonneg⟩⟩) = _
   rw [Measure.map_congr hEq]
   exact hInit
 
@@ -111,7 +111,7 @@ theorem ginibreOriginalEquilibriumPathLaw_reverse_all_horizons {Ω : Type*} [Mea
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       ginibreOriginalEquilibriumPathLaw n α T P B := by
   by_cases ht : T = 0
   · subst T
@@ -144,8 +144,8 @@ theorem ginibreOriginalEquilibriumPathLaw_terminal {Ω : Type*} [MeasurableSpace
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => x ⟨(T : ℝ), ⟨T.property, le_rfl⟩⟩) = ginibreMeasure n := by
-  rw [ginibreHamiltonian_reversal_endpoint_marginal n (T : ℝ) T.property _
+      (fun x => x ⟨(T : ℝ), ⟨T.val_nonneg, le_rfl⟩⟩) = ginibreMeasure n := by
+  rw [ginibreHamiltonian_reversal_endpoint_marginal n (T : ℝ) T.val_nonneg _
     (ginibreOriginalEquilibriumPathLaw_reverse_all_horizons hn α P B hB hiB T)]
   exact ginibreOriginalEquilibriumPathLaw_initial hn α P B hB T
 
@@ -155,10 +155,10 @@ theorem ginibreOriginalEquilibriumPathLaw_joint_endpoint_swap {Ω : Type*} [Meas
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => (x ⟨0, ⟨le_rfl, T.property⟩⟩, x ⟨(T : ℝ), ⟨T.property, le_rfl⟩⟩)) =
+      (fun x => (x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩, x ⟨(T : ℝ), ⟨T.val_nonneg, le_rfl⟩⟩)) =
     (ginibreOriginalEquilibriumPathLaw n α T P B).map
-      (fun x => (x ⟨(T : ℝ), ⟨T.property, le_rfl⟩⟩, x ⟨0, ⟨le_rfl, T.property⟩⟩)) :=
-  ginibreHamiltonian_reversal_joint_endpoint n (T : ℝ) T.property _
+      (fun x => (x ⟨(T : ℝ), ⟨T.val_nonneg, le_rfl⟩⟩, x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩)) :=
+  ginibreHamiltonian_reversal_joint_endpoint n (T : ℝ) T.val_nonneg _
     (ginibreOriginalEquilibriumPathLaw_reverse_all_horizons hn α P B hB hiB T)
 
 theorem ginibreOriginalEquilibriumPathLaw_isProbability {Ω : Type*} [MeasurableSpace Ω]
@@ -177,7 +177,7 @@ theorem ginibreOriginalEquilibriumPathLaw_initial_preserving {Ω : Type*} [Measu
     {n : ℕ} (hn : 0 < n) (α : ℝ)
     (P : Measure Ω) [IsProbabilityMeasure P] [P.IsComplete]
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
-    (T : ℝ≥0) : MeasurePreserving (fun x => x ⟨0, ⟨le_rfl, T.property⟩⟩)
+    (T : ℝ≥0) : MeasurePreserving (fun x => x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩)
       (ginibreOriginalEquilibriumPathLaw n α T P B) (ginibreMeasure n) :=
   ⟨(continuous_eval_const _).measurable, ginibreOriginalEquilibriumPathLaw_initial hn α P B hB T⟩
 
@@ -186,7 +186,7 @@ theorem ginibreOriginalEquilibriumPathLaw_terminal_preserving {Ω : Type*} [Meas
     (P : Measure Ω) [IsProbabilityMeasure P] [P.IsComplete]
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
-    MeasurePreserving (fun x => x ⟨(T : ℝ), ⟨T.property, le_rfl⟩⟩)
+    MeasurePreserving (fun x => x ⟨(T : ℝ), ⟨T.val_nonneg, le_rfl⟩⟩)
       (ginibreOriginalEquilibriumPathLaw n α T P B) (ginibreMeasure n) :=
   ⟨(continuous_eval_const _).measurable, ginibreOriginalEquilibriumPathLaw_terminal hn α P B hB hiB
       T⟩

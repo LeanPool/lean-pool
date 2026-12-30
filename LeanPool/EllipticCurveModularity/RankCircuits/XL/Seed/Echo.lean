@@ -51,7 +51,7 @@ lemma wt_mul (s : ℂ) {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
 open scoped Classical in
 lemma wt_pow (s : ℂ) (m n : ℕ) : wt s (m^n) = wt s m ^ n := by
   rw [wt,wt,Nat.cast_pow,Real.log_pow,Complex.ofReal_mul,Complex.ofReal_natCast,
-    mul_left_comm,Complex.exp_nat_mul]
+    mul_left_comm,Complex.exp_natCast_mul]
 
 open scoped Classical in
 lemma norm_wt (s : ℂ) (n : ℕ) : ‖wt s n‖ = Real.exp (-s.re * Real.log n) := by
@@ -86,7 +86,7 @@ open scoped Classical in
 instance : Module ℂ Echo := inferInstanceAs (Module ℂ ↥boundedEcho)
 open scoped Classical in
 instance : FunLike Echo PP ℂ where
-  coe E := E.1
+  coe E := E.val
   coe_injective _ _ := Subtype.ext
 
 namespace Echo
@@ -97,7 +97,7 @@ open scoped Classical in
 @[ext] lemma ext {E F : Echo} (h : ∀ q, E q = F q) : E = F := DFunLike.ext _ _ h
 
 open scoped Classical in
-lemma bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ q, ‖E q‖ ≤ C := E.2
+lemma bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ q, ‖E q‖ ≤ C := E.property
 
 open scoped Classical in
 /-- Evaluation at the prime power `q`, as a linear map. -/

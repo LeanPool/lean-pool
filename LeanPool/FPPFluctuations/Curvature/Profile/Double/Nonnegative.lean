@@ -55,7 +55,7 @@ private theorem double_flat_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ K : ℝ, 0 < K ∧ ∀ᵐ ω ∂P, ∀ M : ℕ, ∀ᶠ j in atTop,
       ∀ z : Vertex 1, ‖point z - point 0‖ ≤ (M : ℝ) * double_flat_count j →
-        |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+        |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
           K * ((M + 1 : ℝ) * double_flat_count j) ^ (3 / 4 : ℝ) := by
   obtain ⟨K, hK, htest⟩ :=
     measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le F hW
@@ -63,7 +63,7 @@ private theorem double_flat_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let S (j : ℕ) := stripCompareBox 0 (M * double_flat_count j)
   let E (j : ℕ) := {ω | ∃ x ∈ S j, ∃ y ∈ S j,
     K * (max (double_flat_count j : ℝ) ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   let g (j : ℕ) := (2 * (M : ℝ) + 1) ^ 4 * ((j : ℝ) + 1) ^ 8 * Real.exp (-(j : ℝ) - 1)
   have hg (j : ℕ) : 0 ≤ g j := by dsimp [g]; positivity
   have hs : Summable g := by
@@ -102,7 +102,7 @@ private theorem double_flat_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have h0 : (0 : Vertex 1) ∈ S j :=
     stripCompare_mem_box (by rw [sub_self, norm_zero]; positivity)
   have hz' : z ∈ S j := stripCompare_mem_box (by simpa only [Nat.cast_mul] using hz)
-  have htest' : |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+  have htest' : |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
       K * (max (double_flat_count j : ℝ) ‖point z - point 0‖) ^ (3 / 4 : ℝ) :=
     le_of_not_gt fun h => hj ⟨0, h0, z, hz', h⟩
   have hk₀ : (0 : ℝ) ≤ double_flat_count j := by positivity
@@ -117,7 +117,8 @@ private theorem double_flat_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
 theorem double_flat_origin_nonneg (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤ μ.1 (pt2 0 1) -
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t b κ : ℝ) (hκ : 0 < κ) (hgap : |b| ≤
+        μ.val (pt2 0 1) -
       κ)
     (hb : ∀ u : ℝ, slopeCost μ t + b * (u - t) ≤ slopeCost μ u)
     (n : ℕ) (hn : 2 ≤ n) :
@@ -179,14 +180,14 @@ theorem double_flat_origin_nonneg (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       simp only [Int.cast_mul, Int.cast_natCast, Int.cast_zero, sub_zero, abs_of_nonneg
         (mul_nonneg (Nat.cast_nonneg (α := ℝ) n) hk₀.le)] at hh
       exact hh.trans (by linarith only [hYbound])
-    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.1 (point z - point 0))).trans'
+    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.val (point z - point 0))).trans'
       (neg_le_neg (hboxj z hd))
     change -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤
-      (passageTime ω 0 z : ℝ) - μ.1 (point z - point 0) at hfree
+      (passageTime ω 0 z : ℝ) - μ.val (point z - point 0) at hfree
     have hlin := regLinear_le_timeConstant μ t b hb 0 ((n : ℤ) * k) 0 (Y k ω)
     have hs : -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤ ∑ j ∈ Finset.range k, X j ω :=
       (show _ ≤ (passageTime ω 0 z : ℝ) - regLinear μ t b 0 z by
-        change regLinear μ t b 0 z ≤ μ.1 (point z - point 0) at hlin
+        change regLinear μ t b 0 z ≤ μ.val (point z - point 0) at hlin
         linarith only [hfree, hlin]).trans (hcmp k hk).2
     change -(K * (M + 1 : ℝ) ^ (3 / 4 : ℝ)) * (k : ℝ) ^ (-(1 / 4 : ℝ)) ≤
       (k : ℝ)⁻¹ * ∑ j ∈ Finset.range k, X j ω

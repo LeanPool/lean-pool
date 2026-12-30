@@ -71,7 +71,7 @@ theorem range_coordinates :
 /-- The intrinsic simplex is equivalent to its coordinate carrier. -/
 def coordinateEquiv : StdSimplex R ι ≃ coordinateSet R ι where
   toFun s := ⟨coordinates s, coordinates_mem s⟩
-  invFun u := ofCoordinates u.1 u.2
+  invFun u := ofCoordinates u.val u.property
   left_inv := ofCoordinates_coordinates
   right_inv _ := rfl
 
@@ -131,7 +131,7 @@ def coordinateHomeomorph : StdSimplex R ι ≃ₜ coordinateSet R ι where
   continuous_toFun := continuous_coordinates.subtype_mk _
   continuous_invFun := by
     apply isEmbedding_coordinates.isInducing.continuous_iff.mpr
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 omit [Fintype ι] in
 theorem isClosedEmbedding_coordinates [Finite ι] [OrderClosedTopology R] :

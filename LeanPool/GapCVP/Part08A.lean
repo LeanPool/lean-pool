@@ -595,7 +595,7 @@ private def fiveIndependentForbiddenSourceClauses
       if specification.allowed symbols = false then
         transitionClause window symbols
       else
-        atLeastOneClause window.1.1 window.1.2
+        atLeastOneClause window.val.1 window.val.2
 
 private def fiveIndependentActualSourceClauses
     {T S : ℕ} (specification : Specification T S) :
@@ -874,11 +874,11 @@ private theorem fiveFamilyIndependentForbiddenGridRank_eq
     (window : Window (rowWidth bound machine original)) :
     window ∈ fiveIndependentForbiddenGridWindows
       bound machine original := by
-  have htime : window.1.1.val < rowWidth bound machine original := by
-    have hwindow := window.2
+  have htime : window.val.1.val < rowWidth bound machine original := by
+    have hwindow := window.property
     omega
-  have hposition : window.1.2.val <
-      rowWidth bound machine original + 1 := window.1.2.isLt
+  have hposition : window.val.2.val <
+      rowWidth bound machine original + 1 := window.val.2.isLt
   have hindex :
       fiveFamilyForbiddenWindowSourceRank window <
         rowWidth bound machine original *
@@ -886,12 +886,12 @@ private theorem fiveFamilyIndependentForbiddenGridRank_eq
     unfold fiveFamilyForbiddenWindowSourceRank
       fiveFamilyFlatSourceRowMajorIndex
     calc
-      window.1.1.val * (rowWidth bound machine original + 1) +
-          window.1.2.val <
-        window.1.1.val * (rowWidth bound machine original + 1) +
+      window.val.1.val * (rowWidth bound machine original + 1) +
+          window.val.2.val <
+        window.val.1.val * (rowWidth bound machine original + 1) +
           (rowWidth bound machine original + 1) :=
         Nat.add_lt_add_left hposition _
-      _ = (window.1.1.val + 1) *
+      _ = (window.val.1.val + 1) *
           (rowWidth bound machine original + 1) := by
         simp only [Nat.add_mul, one_mul]
       _ ≤ rowWidth bound machine original *
@@ -916,14 +916,14 @@ private theorem fiveFamilyIndependentForbiddenGridRank_eq
   apply Prod.ext
   · apply Fin.ext
     change fiveFamilyForbiddenWindowSourceRank window /
-      (rowWidth bound machine original + 1) = window.1.1.val
+      (rowWidth bound machine original + 1) = window.val.1.val
     exact fiveFamilyFlatSourceRowMajorIndex_div
-      window.1.1 window.1.2
+      window.val.1 window.val.2
   · apply Fin.ext
     change fiveFamilyForbiddenWindowSourceRank window %
-      (rowWidth bound machine original + 1) = window.1.2.val
+      (rowWidth bound machine original + 1) = window.val.2.val
     exact fiveFamilyFlatSourceRowMajorIndex_mod
-      window.1.1 window.1.2
+      window.val.1 window.val.2
 
 /-- Internal support shared across GapCVP continuation modules. -/
 theorem fiveFamilyIndependentAtLeastRankWorker_valid
@@ -1094,9 +1094,9 @@ theorem fiveFamilyIndependentForbiddenRankWorker_valid
          else atLeastOneClause
            (S := completePhaseSymbolCount machine.tm)
            (fiveIndependentForbiddenGridWindow
-             bound machine original rank).1.1
+             bound machine original rank).val.1
            (fiveIndependentForbiddenGridWindow
-             bound machine original rank).1.2) := by
+             bound machine original rank).val.2) := by
   by_cases hforbidden :
       paddedAcceptancePhaseSymbolAllowed machine symbols = false
   · simp only [fiveIndependentForbiddenFixedTupleWorker,
@@ -1124,16 +1124,16 @@ theorem fiveFamilyIndependentForbiddenRankWorker_valid
           (completePhaseSymbolCount machine.tm)).eval
             original.length) true)
       (fiveIndependentForbiddenGridWindow
-        bound machine original rank).1.1
+        bound machine original rank).val.1
       (fiveIndependentForbiddenGridWindow
-        bound machine original rank).1.2
+        bound machine original rank).val.2
     have hrank := fiveFamilyIndependentForbiddenGridRank_eq
       bound machine original rank
     change fiveFamilyFlatSourceRowMajorIndex
       (fiveIndependentForbiddenGridWindow
-        bound machine original rank).1.1
+        bound machine original rank).val.1
       (fiveIndependentForbiddenGridWindow
-        bound machine original rank).1.2 = rank.val at hrank
+        bound machine original rank).val.2 = rank.val at hrank
     rw [hrank] at hphysical
     simpa only [fiveFlatOriginalSourceAnchorWord,
       List.append_assoc] using hphysical
@@ -1231,7 +1231,7 @@ theorem fiveFamilyIndependentForbiddenRankWorker_valid
         bound machine original).map fun window =>
           if paddedAcceptancePhaseSymbolAllowed machine symbols = false
           then transitionClause window symbols
-          else atLeastOneClause window.1.1 window.1.2
+          else atLeastOneClause window.val.1 window.val.2
 
 /-- Internal support shared across GapCVP continuation modules. -/
 @[expose] def fiveIndependentPhysicalSourceClauses

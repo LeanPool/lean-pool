@@ -29,8 +29,8 @@ its action on the computational basis computed.
   `permGate` (a classical reversible / basis-permutation matrix) realises that permutation on the
   computational basis, `quditGate (permGate enc σ) |enc x⟩ = |enc (σ x)⟩`. Proved from the column
   action of `Matrix.toEuclideanCLM` on a standard basis vector
-  (`Matrix.toEuclideanCLM_apply_single`) and the entry form of `permGate` (`permGate_apply`): the
-  `enc x`-column of `permGate enc σ` is the indicator of `enc (σ x)`.
+  (`Matrix.toEuclideanCLM_apply_single_eq_sum`) and the entry form of `permGate`
+  (`permGate_apply`): the `enc x`-column of `permGate enc σ` is the indicator of `enc (σ x)`.
 * `qftSwapEvolution n` — the **Figure 5.1 swap (wire-reversal) layer as an `Evolution`**: the
   `quditGate` promotion of the Concrete swap matrix
   `permGate finFunctionFinEquiv (qftBitReversal n)` (the first gate of `Concrete.qftGateSequence`).
@@ -58,7 +58,8 @@ open AxQM.Concrete
 `quditGate (permGate enc σ)` sends the basis ket `|enc x⟩` to `|enc (σ x)⟩` — the
 postulate-`Evolution` realisation of the classical reversible gate whose action on bit-strings is
 `σ`. Proved from the column action of `Matrix.toEuclideanCLM` on a standard basis vector
-(`Matrix.toEuclideanCLM_apply_single`, giving the `enc x`-column `∑ⱼ (permGate enc σ)ⱼ,ₑₙ𝒸ₓ |j⟩`)
+(`Matrix.toEuclideanCLM_apply_single_eq_sum`, giving the `enc x`-column
+`∑ⱼ (permGate enc σ)ⱼ,ₑₙ𝒸ₓ |j⟩`)
 and the entry form `permGate_apply` (that column is the indicator of `enc (σ x)`). Reused by every
 Figure 5.1 basis-permutation gate — here the swap layer `qftSwapEvolution`. -/
 theorem quditGate_permGate_evolvePure_quditBasis {m d : ℕ}
@@ -67,7 +68,7 @@ theorem quditGate_permGate_evolvePure_quditBasis {m d : ℕ}
       = quditBasis (enc (σ x)) := by
   apply PureState.ext
   rw [Evolution.evolvePure_vec, quditGate_op, quditBasis_vec, quditBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single (permGate enc σ) (enc x)).trans ?_
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum (permGate enc σ) (enc x)).trans ?_
   rw [Finset.sum_eq_single (enc (σ x))]
   · rw [permGate_apply, Equiv.symm_apply_apply, ite_eq_left rfl, one_smul]
   · intro j _ hj

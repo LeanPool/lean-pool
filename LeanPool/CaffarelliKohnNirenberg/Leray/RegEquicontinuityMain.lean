@@ -691,26 +691,14 @@ private theorem regEquicontinuity_modulus_for_sequence
   have hw'c : HasCompactSupport w' := hwc.comp_left (g := toVec3) rfl
   have hWdiff : ∀ i, ContDiff ℝ (⊤ : ℕ∞) (W i) := fun i =>
     (contDiff_apply ℝ (fun _ => ℝ) i).comp hw'
-  have hWc : ∀ i, HasCompactSupport (W i) := by
-    intro i
-    apply HasCompactSupport.of_support_subset_isCompact hw'c.isCompact
-    intro x hx
-    have hne : w' x ≠ 0 := by
-      intro hzero
-      exact (Function.mem_support.mp hx) (by simp [W, hzero])
-    exact subset_tsupport w' (Function.mem_support.mpr hne)
+  have hWc : ∀ i, HasCompactSupport (W i) := fun i =>
+    hw'c.comp_left (g := fun v : Vec3 => v i) rfl
   let divW : Vec3 → ℝ := fun x => ∑ i : Fin 3, spatialDeriv (W i) i x
-  have hdivWdiff : ContDiff ℝ (⊤ : ℕ∞) divW := by
-    unfold divW
-    exact ContDiff.sum (s := Finset.univ) (fun i _ =>
-      contDiff_spatialDeriv_smooth (hWdiff i) i)
-  have hdivWc : HasCompactSupport divW := by
-    unfold divW
-    exact HasCompactSupport.finset_sum (s := Finset.univ)
-      (f := fun i : Fin 3 => spatialDeriv (W i) i)
-      (fun i _ => by
-        change HasCompactSupport (fun x => (fderiv ℝ (W i) x) (basisVec i))
-        exact (hWc i).fderiv_apply (𝕜 := ℝ) (basisVec i))
+  have hdivWdiff : ContDiff ℝ (⊤ : ℕ∞) divW :=
+    ContDiff.sum (s := Finset.univ) (fun i _ => contDiff_spatialDeriv_smooth (hWdiff i) i)
+  have hdivWc : HasCompactSupport divW :=
+    HasCompactSupport.finset_sum (s := Finset.univ)
+      (fun i _ => (hWc i).fderiv_apply (𝕜 := ℝ) (basisVec i))
   have hdivWmem : MemLp divW (ENNReal.ofReal (5 / 2 : ℝ)) volume :=
     hdivWdiff.continuous.memLp_of_hasCompactSupport hdivWc
   let Adata : ℝ := (eLpNorm (regUniformSpatialField a) 2 volume).toReal
@@ -731,18 +719,13 @@ private theorem regEquicontinuity_modulus_for_sequence
     ∫ x : Vec3, ∑ i : Fin 3, U n (x, t) i * W i x
   obtain ⟨hSliceBound, hUcomponent, hOperatorBound, hJcomponent⟩ :=
     regEquicontinuity_sequence_coordinate_bounds ρ U a εseq hseq hDataMem hSlice hR5
-  have hPressureIntegralContinuous : ∀ n,
-      ContinuousOn (fun t : ℝ =>
-        ∫ x : Vec3, p n (x, t) * divW x ∂volume) (Ioi (0 : ℝ)) := fun n =>
-    regEquicontinuity_compact_test_integral_continuous
-      (p n) divW (by simpa [p] using hpc n) hdivWdiff hdivWc
   have hHcont : ∀ n, ContinuousOn (H n) (Ioi (0 : ℝ)) := by
     intro n
     exact regEquicontinuity_time_derivative_pairing_continuous
       (U n) W (fun i => hDtc n i) hWdiff hWc
-  have hQcont : ∀ n, ContinuousOn (Q n) (Ioi (0 : ℝ)) := by
-    intro n
-    exact ContinuousOn.congr (hPressureIntegralContinuous n) (fun t ht => rfl)
+  have hQcont (n : ℕ) : ContinuousOn (Q n) (Ioi (0 : ℝ)) :=
+    regEquicontinuity_compact_test_integral_continuous
+      (p n) divW (by simpa [p] using hpc n) hdivWdiff hdivWc
   have hFderiv : ∀ n t, 0 < t → HasDerivAt (F n) (H n t) t := by
     intro n t ht
     simpa [F, H, U, W] using

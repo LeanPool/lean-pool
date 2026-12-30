@@ -177,8 +177,8 @@ private lemma dens_volumeReal_ball {r : ℝ} (hr : 0 < r) :
 /-- The points of `L` in `s`, as a subtype of `s` or of `L`. -/
 private def dens_equiv (L : Submodule ℤ (ι → ℝ)) (s : Set (ι → ℝ)) :
     (s ∩ (L : Set (ι → ℝ)) : Set (ι → ℝ)) ≃ {l : L // (l : ι → ℝ) ∈ s} where
-  toFun x := ⟨⟨x.1, x.2.2⟩, x.2.1⟩
-  invFun l := ⟨l.1.1, l.2, l.1.2⟩
+  toFun x := ⟨⟨x.val, x.property.2⟩, x.property.1⟩
+  invFun l := ⟨l.val.val, l.property, l.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

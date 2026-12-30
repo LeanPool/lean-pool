@@ -161,8 +161,8 @@ theorem machineRationalSupportBitAtUnary_mem_FP :
 @[simp] theorem machineRationalSupportBitAtUnary_encode {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℚ) (i j : Fin n) :
     machineRationalSupportBitAtUnary
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalMatrixBinaryEncoding.encode ⟨n, A⟩))) =
       [decide (A i j ≠ 0)] := by
   rw [machineRationalSupportBitAtUnary,

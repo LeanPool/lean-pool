@@ -163,7 +163,7 @@ theorem squareDyadic_log_modulus :
   let H : SquareUnit → ℝ := fun p => F (p.1, p.2) ω
   let G (n : ℕ) := squareDyadicIncrement n H
   have hH : Continuous H := hc.comp_continuous
-    (continuous_subtype_val.prodMap continuous_subtype_val) (fun p => ⟨p.1.property, p.2.property⟩)
+    (continuous_subtypeVal.prodMap continuous_subtypeVal) (fun p => ⟨p.1.property, p.2.property⟩)
   have huniform := squareDyadicInterpolant_tendstoUniformly H hH
   -- Equation (28) supplies the common-cell norm bound at every level.
   have hnorm (n : ℕ) : ‖G n‖ ≤ 4 * (m * w n * (2 : ℝ) ^ (-(n : ℝ) / 2)) :=

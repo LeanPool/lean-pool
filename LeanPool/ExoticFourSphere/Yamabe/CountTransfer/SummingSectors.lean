@@ -55,13 +55,13 @@ private theorem redundant_piece
   let piece (j : I) : Set X := {x | sol x ∧ part j x}
   let J := Set.range piece
   let idx (j : I) : J := ⟨piece j, j, rfl⟩
-  have coe {x} (hx : sol x) (j : I) : x ∈ (idx j).1 ↔ part j x :=
+  have coe {x} (hx : sol x) (j : I) : x ∈ (idx j).val ↔ part j x :=
     ⟨And.right, fun h => ⟨hx, h⟩⟩
   have same {j k} (h : ∀ x, sol x → (part j x ↔ part k x)) :
       idx j = idx k :=
     Subtype.ext (Set.ext fun x => and_congr_right (h x))
   have reps (j : J) : ∃ k, idx k = j := by
-    obtain ⟨k, h⟩ := j.2
+    obtain ⟨k, h⟩ := j.property
     exact ⟨k, Subtype.ext h⟩
   choose f hf using reps
   have he (j : I) (x) (hx : sol x) : part (f (idx j)) x ↔ part j x := by

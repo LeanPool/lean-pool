@@ -45,7 +45,7 @@ theorem es4_claim2_bad_process {d : ℕ} (hd : 5 ≤ d) :
   rintro ω ⟨q, hq, hqA⟩
   have hb : (0 : ℝ≥0) ≤ ((4 : ℝ) ^ n).toNNReal := bot_le
   have := mem_qSet_Icc hb hq
-  refine ⟨(q : ℝ), q.2, ?_, hqA⟩
+  refine ⟨(q : ℝ), q.val_nonneg, ?_, hqA⟩
   have h2 : (q : ℝ) ≤ ((((4 : ℝ) ^ n).toNNReal : ℝ≥0) : ℝ) := by exact_mod_cast this.2
   rwa [Real.coe_toNNReal _ (by positivity)] at h2
 

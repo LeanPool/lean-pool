@@ -172,8 +172,8 @@ theorem pair_lhDeclumped_le (hc : IsCritical μ) (h1 : μ 1 ≠ 1) :
   set adm : MarkedTree → Set ℕ :=
     fun A => {m | m ≤ k ∧ ∀ S, m ≤ rootLeafHeight S → A.graft S ∈ E} with hadm
   set R : Set MarkedTree := {A | A.pos = ℓ ∧ (adm A).Nonempty} with hR
-  have hmem : ∀ A : R, sInf (adm A.1) ∈ adm A.1 := fun A => Nat.sInf_mem A.2.2
-  let τ : R → Fin (k + 1) := fun A => ⟨sInf (adm A.1), Nat.lt_succ_of_le (hmem A).1⟩
+  have hmem : ∀ A : R, sInf (adm A.val) ∈ adm A.val := fun A => Nat.sInf_mem A.property.2
+  let τ : R → Fin (k + 1) := fun A => ⟨sInf (adm A.val), Nat.lt_succ_of_le (hmem A).1⟩
   have hQpos : ∀ m, 0 < bienayme μ (Q m) := fun m => by
     simp only [hQ]
     rw [bienayme_le_rootLeafHeight hc h1]
@@ -201,7 +201,7 @@ theorem pair_lhDeclumped_le (hc : IsCritical μ) (h1 : μ 1 ≠ 1) :
     ENNReal.toReal_inv, ← measureReal_def, ← measureReal_def, hQm, hinter,
     inv_mul_le_iff₀ hπm]
   calc (bienayme μ).real {T | lhDeclumpedMark μ k T ∧ (m : ℕ) ≤ rootLeafHeight T}
-      ≤ C * piSeq μ k * piSeq μ m := hL m k (Nat.lt_succ_iff.1 m.2)
+      ≤ C * piSeq μ k * piSeq μ m := hL m k (Nat.lt_succ_iff.1 m.isLt)
     _ = piSeq μ m * (C * piSeq μ k) := by ring
 
 /-- **Lemma `lem:C_lh`** (source lines 3183–3236): if `c = 1 - κ μ_κ > 0`, then for every level

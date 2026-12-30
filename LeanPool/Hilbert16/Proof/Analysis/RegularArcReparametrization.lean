@@ -89,7 +89,7 @@ theorem regular_arc_reparametrization {f g : ℝ → (Fin 2 → ℝ)}
     funext r
     exact (heq r r.property).symm
   have hφc : ContinuousOn φ (Ioo (0 : ℝ) 1) := by
-    exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtype_val.comp hp)
+    exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp hp)
   have hφs : ∀ r ∈ Ioo (0 : ℝ) 1, ContDiffAt ℝ ∞ φ r := by
     intro r hr
     have hgs := hg (φ r) (Ioo_subset_Icc_self (hmem r hr))

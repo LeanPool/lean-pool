@@ -40,7 +40,7 @@ theorem polynomialSymbolDilation_repr (b : Basis ι ℚ L) (ω : ι → ℕ)
     F.polynomialSymbolBasis_repr_map]
   change b.repr (coefficients (weightedDilation w r (p : VectorPolynomial σ ℚ L)) z.val.1) z.val.2 =
     _
-  rw [coefficients_weightedDilation, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [coefficients_weightedDilation, map_smul, smul_apply, smul_eq_mul]
 
 /-- Real Lie algebra map dilating the polynomial variables in a symbol. -/
 noncomputable def realPolynomialSymbolDilation (w : σ → ℕ) (r : ℚ) :
@@ -66,7 +66,7 @@ theorem realPolynomialSymbolDilation_repr (b : Basis ι ℚ L) (ω : ι → ℕ)
       Basis.baseChange_repr_tmul, F.polynomialSymbolDilation_repr]
     simp only [Rat.smul_def, Rat.cast_mul, Rat.cast_pow]
     ring
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, mul_add]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, mul_add]
 
 @[simp] theorem realPolynomialSymbolDilation_one (w : σ → ℕ) (x : F.RealPolynomialSymbol w) :
     F.realPolynomialSymbolDilation w 1 x = x := by
@@ -100,7 +100,7 @@ theorem realSymbolOfPolynomial_dilation (b : Basis ι ℚ L) (ω : ι → ℕ)
   ext z
   rw [F.realPolynomialSymbolDilation_repr, F.realSymbolOfPolynomial_coordinate,
     F.realSymbolOfPolynomial_coordinate]
-  simp only [coefficients_weightedDilation, map_rat_smul, Finsupp.smul_apply,
+  simp only [coefficients_weightedDilation, map_rat_smul, smul_apply,
     Rat.smul_def, Rat.cast_pow]
 
 theorem realPolynomialSymbolHom_dilation (b : Basis ι ℚ L) (ω : ι → ℕ)
@@ -274,7 +274,7 @@ theorem monomialScale_le_exp_mul {σ : Type*} (S T : σ → ℝ)
     _ ≤ Real.exp q ^ s * monomialScale S α :=
       mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (Real.one_le_exp hq) hα)
         (monomialScale_pos S hS α).le
-    _ = Real.exp ((s : ℝ) * q) * monomialScale S α := by rw [Real.exp_nat_mul]
+    _ = Real.exp ((s : ℝ) * q) * monomialScale S α := by rw [Real.exp_natCast_mul]
 
 namespace NilpotentLieFiltration
 

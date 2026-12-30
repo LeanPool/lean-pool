@@ -53,8 +53,8 @@ theorem monochromatic_iff_patterns {n : Nat} {two : Sym n} (round : Sym n → Bo
   simpa [Edge.src, Edge.dst, Vertex.a, Vertex.b, Vertex.c, hr_true, hr_false,
     EdgePatterns.Pat0000, EdgePatterns.Pat1111, EdgePatterns.Pat1001, EdgePatterns.Pat0110]
     using
-      (g_eq_iff_patterns (x := round (e.1 0)) (y := round (e.1 1))
-        (z := round (e.1 2)) (w := round (e.1 3)))
+      (g_eq_iff_patterns (x := round (e.val 0)) (y := round (e.val 1))
+        (z := round (e.val 2)) (w := round (e.val 3)))
 
 end LocalRule
 

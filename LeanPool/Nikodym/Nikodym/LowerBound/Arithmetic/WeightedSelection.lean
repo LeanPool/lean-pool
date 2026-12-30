@@ -28,7 +28,7 @@ theorem exists_weighted_index {ι : Type*} (s : Finset ι) (L Δ : ι → ℕ) (
     (hL : 0 < ∑ i ∈ s, L i) (hΔ : ∀ i ∈ s, 0 < Δ i) (hD : ∑ i ∈ s, Δ i ≤ D) :
     ∃ i ∈ s, 0 < L i ∧ (∑ j ∈ s, L j) * Δ i ≤ L i * D := by
   have hs : s.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     simp [h] at hL
   by_contra h

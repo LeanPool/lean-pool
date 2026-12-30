@@ -27,7 +27,7 @@ namespace RegularityStructures.Phi43
 
 theorem blockProj_lowerProj_cube_ansatz (κ : Kappa) (φ : ℝ) (ψ : Fin 3 → ℝ) :
     RegularityStructures.blockProj phi43XiFreeF
-      (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.1
+      (RegularityStructures.lowerProj (phi43RegularityStructureF κ).deg κ.val
         ((phi43ProductF κ).mul (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ)
           ((phi43ProductF κ).mul (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ)
             (phi43AnsatzF 1 φ (-1) (-3 * φ) ψ)))) = -phi43OldEmbF (phi43FDisplayOld φ ψ) := by

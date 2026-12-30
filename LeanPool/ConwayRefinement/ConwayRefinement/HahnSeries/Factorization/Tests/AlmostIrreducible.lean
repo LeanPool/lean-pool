@@ -32,10 +32,10 @@ abbrev RealExponentSeries :=
   HahnSeries.Nonpositive RealExponentSubgroup ℚ
 
 /-- Integer divisibility on the full real exponent subgroup, inherited from the real numbers. -/
-noncomputable local instance : DivisibleBy RealExponentSubgroup ℤ where
-  div a n := ⟨DivisibleBy.div (a : ℝ) n, Set.mem_univ _⟩
-  div_zero a := Subtype.ext (DivisibleBy.div_zero (a : ℝ))
-  div_cancel a hn := Subtype.ext (DivisibleBy.div_cancel (a : ℝ) hn)
+noncomputable local instance : IsDivisibleBy RealExponentSubgroup ℤ where
+  exists_div a {n} hn := by
+    obtain ⟨x, hx⟩ := IsDivisibleBy.exists_div (a : ℝ) (n := n) hn
+    exact ⟨⟨x, Set.mem_univ _⟩, Subtype.ext hx⟩
 
 /-- The printed support-supremum-zero implication in LM24, Remark 6.5.1 is false for the
 multiplicative identity. -/

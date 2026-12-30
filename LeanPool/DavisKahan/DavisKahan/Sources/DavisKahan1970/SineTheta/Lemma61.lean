@@ -114,11 +114,11 @@ theorem projectionBlockPair_same_blockSum
   refine ContinuousLinearMap.ext fun x => ?_
   have hΓfst : Γ.orthogonalProjectionOnto ((x.fst : E) + (x.snd : E)) = x.fst := by
     rw [map_add, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self,
-      Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal x.snd.2, add_zero]
+      Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal x.snd.property, add_zero]
   have hΓsnd : Γᗮ.orthogonalProjectionOnto ((x.fst : E) + (x.snd : E)) = x.snd := by
     rw [map_add,
       Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal
-        (Submodule.le_orthogonal_orthogonal Γ x.fst.2),
+        (Submodule.le_orthogonal_orthogonal Γ x.fst.property),
       Submodule.orthogonalProjectionOnto_mem_subspace_eq_self, zero_add]
   have hz : (projectionBlock Ω Γ K + projectionBlock Ωᗮ Γᗮ L)
       (Γ.orthogonalDecomposition.symm x) =

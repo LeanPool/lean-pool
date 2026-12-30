@@ -45,14 +45,14 @@ def stepB (B : ℝ) : ℝ := max B (max (stepBg B) (stepBd B))
 
 /-- The potential bound of `Ψ(s)`. -/
 def stepLψ (N : ℕ) (κ : Kappa) (B : ℝ) : ℝ :=
-  r4ModelConst (phi43RegularityStructureF κ) κ.1 * (max 1 (chainG B) * B) *
+  r4ModelConst (phi43RegularityStructureF κ) κ.val * (max 1 (chainG B) * B) *
     (potKernelConst (potTail N) + potK1Const N ((phi43RegularityStructureF κ).deg (.old .noise))) +
     2 * B
 
 /-- The bound of the datum `u(s) - Ψ(s)`. -/
 def stepL (N : ℕ) (κ : Kappa) (L B : ℝ) : ℝ := L + stepLψ N κ B
 
-variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - η)
+variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - η)
   (N : ℕ) (hN : 3 ≤ N)
 
 /-- **The time of the local Lipschitz step.** -/

@@ -104,21 +104,21 @@ theorem ActionODEData.IsSolution.invariantProjection {a b : ℝ} {hab : a ≤ b}
     (hA : ∀ s x, Q (D.A s x) = D.A s x) (hf : ∀ s, Q (D.f s) = D.f s)
     (t : Icc a b) : Q (u t) = u t := by
   have hi := D.rhs_intervalIntegrable u
-  have hsub : uIcc a t.1 ⊆ uIcc a b := by
+  have hsub : uIcc a t.val ⊆ uIcc a b := by
     rw [uIcc_of_le t.property.1, uIcc_of_le hab]
     exact Icc_subset_Icc le_rfl t.property.2
   have ht := hi.mono_set hsub
-  have he : u t = D.y₀ + ∫ s in a..t.1, D.rhs u s := by
+  have he : u t = D.y₀ + ∫ s in a..t.val, D.rhs u s := by
     have h := congrArg (fun v : C(Icc a b, E) => v t) hu
     rw [D.volterra_apply] at h
     exact h.symm
   have hr (s : ℝ) : Q (D.rhs u s) = D.rhs u s := by
     simp only [ActionODEData.rhs, map_add, hA, hf]
   calc
-    Q (u t) = Q (D.y₀ + ∫ s in a..t.1, D.rhs u s) := congrArg Q he
-    _ = D.y₀ + ∫ s in a..t.1, Q (D.rhs u s) := by
+    Q (u t) = Q (D.y₀ + ∫ s in a..t.val, D.rhs u s) := congrArg Q he
+    _ = D.y₀ + ∫ s in a..t.val, Q (D.rhs u s) := by
       rw [map_add, hy, Q.intervalIntegral_comp_comm ht]
-    _ = D.y₀ + ∫ s in a..t.1, D.rhs u s := by simp only [hr]
+    _ = D.y₀ + ∫ s in a..t.val, D.rhs u s := by simp only [hr]
     _ = u t := he.symm
 
 end AVRegularity.CoupledEnergyPlane

@@ -137,18 +137,18 @@ omit [Fintype K] in
 theorem finiteExtensionDivisorClassRepresentative_degree
     {n : ℤ} (c : FiniteExtensionDivisorClassOfDegree K L n) :
     finiteExtensionDivisorDegree K L
-        (finiteExtensionDivisorClassRepresentative K L c.1) = n := by
+        (finiteExtensionDivisorClassRepresentative K L c.val) = n := by
   classical
   calc
     finiteExtensionDivisorDegree K L
-        (finiteExtensionDivisorClassRepresentative K L c.1) =
+        (finiteExtensionDivisorClassRepresentative K L c.val) =
         finiteExtensionDivisorClassDegree K L
           (finiteExtensionDivisorClassMap K L
-            (finiteExtensionDivisorClassRepresentative K L c.1)) := by
+            (finiteExtensionDivisorClassRepresentative K L c.val)) := by
           rw [finiteExtensionDivisorClassDegree_mk]
-    _ = finiteExtensionDivisorClassDegree K L c.1 := by
+    _ = finiteExtensionDivisorClassDegree K L c.val := by
       rw [finiteExtensionDivisorClassMap_representative]
-    _ = n := c.2
+    _ = n := c.property
 
 /-- Translation by a divisor of degree `d` identifies the degree-`n` and
 degree-`n+d` class fibers. -/
@@ -157,10 +157,10 @@ def finiteExtensionDivisorClassOfDegreeTranslateEquiv
     (hH : finiteExtensionDivisorDegree K L H = d) :
     FiniteExtensionDivisorClassOfDegree K L n ≃
       FiniteExtensionDivisorClassOfDegree K L (n + d) where
-  toFun c := ⟨c.1 + finiteExtensionDivisorClassMap K L H, by
-    rw [map_add, c.2, finiteExtensionDivisorClassDegree_mk, hH]⟩
-  invFun c := ⟨c.1 - finiteExtensionDivisorClassMap K L H, by
-    rw [map_sub, c.2, finiteExtensionDivisorClassDegree_mk, hH]
+  toFun c := ⟨c.val + finiteExtensionDivisorClassMap K L H, by
+    rw [map_add, c.property, finiteExtensionDivisorClassDegree_mk, hH]⟩
+  invFun c := ⟨c.val - finiteExtensionDivisorClassMap K L H, by
+    rw [map_sub, c.property, finiteExtensionDivisorClassDegree_mk, hH]
     omega⟩
   left_inv c := by
     apply Subtype.ext
@@ -175,9 +175,9 @@ def finiteExtensionEffectiveDivisorClassOfDegree (n : ℕ)
       finiteExtensionEffectiveDivisorDegree K L D = n}) :
     FiniteExtensionDivisorClassOfDegree K L (n : ℤ) := by
   refine ⟨finiteExtensionDivisorClassMap K L
-    (finiteExtensionEffectiveDivisorToDivisor K L D.1), ?_⟩
+    (finiteExtensionEffectiveDivisorToDivisor K L D.val), ?_⟩
   rw [finiteExtensionDivisorClassDegree_mk]
-  rw [← finiteExtensionEffectiveDivisorDegree_cast K L D.1, D.2]
+  rw [← finiteExtensionEffectiveDivisorDegree_cast K L D.val, D.property]
 
 /-- The fixed-degree effective divisors lying in one divisor class. -/
 abbrev FiniteExtensionEffectiveDivisorClassFiber (n : ℕ)
@@ -192,7 +192,7 @@ private theorem finiteExtensionEffectiveDivisorToDivisor_of_symm
     (D : {D : FiniteExtensionDivisor K L // ∀ P, 0 ≤ D P}) :
     finiteExtensionEffectiveDivisorToDivisor K L
         ((finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).symm D) =
-      D.1 := by
+      D.val := by
   classical
   exact congrArg Subtype.val
     ((finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).apply_symm_apply D)
@@ -203,18 +203,18 @@ def finiteExtensionEffectiveDivisorClassFiberEquiv
     (n : ℕ) (c : FiniteExtensionDivisorClassOfDegree K L (n : ℤ)) :
     FiniteExtensionEffectiveDivisorClassFiber K L n c ≃
       EffectiveDivisorInPrincipalClass K L
-        (finiteExtensionDivisorClassRepresentative K L c.1) where
+        (finiteExtensionDivisorClassRepresentative K L c.val) where
   toFun E := by
-    let D := finiteExtensionEffectiveDivisorToDivisor K L E.1.1
-    let R := finiteExtensionDivisorClassRepresentative K L c.1
+    let D := finiteExtensionEffectiveDivisorToDivisor K L E.val.val
+    let R := finiteExtensionDivisorClassRepresentative K L c.val
     have hclass : finiteExtensionDivisorClassMap K L D =
         finiteExtensionDivisorClassMap K L R := by
       calc
-        finiteExtensionDivisorClassMap K L D = c.1 := by
-          exact congrArg Subtype.val E.2
+        finiteExtensionDivisorClassMap K L D = c.val := by
+          exact congrArg Subtype.val E.property
         _ = finiteExtensionDivisorClassMap K L R :=
-          (finiteExtensionDivisorClassMap_representative K L c.1).symm
-    refine ⟨D, finiteExtensionEffectiveDivisorToDivisor_effective K L E.1.1, ?_⟩
+          (finiteExtensionDivisorClassMap_representative K L c.val).symm
+    refine ⟨D, finiteExtensionEffectiveDivisorToDivisor_effective K L E.val.val, ?_⟩
     obtain ⟨x, hx, hdiv⟩ :=
       (QuotientAddGroup.eq_iff_sub_mem.mp hclass :
         D - R ∈ finiteExtensionPrincipalDivisorSubgroup K L)
@@ -224,13 +224,13 @@ def finiteExtensionEffectiveDivisorClassFiberEquiv
   invFun E := by
     let D : FiniteExtensionEffectiveDivisor K L :=
       (finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).symm
-        ⟨E.1, E.2.1⟩
-    have hDcast : finiteExtensionEffectiveDivisorToDivisor K L D = E.1 :=
+        ⟨E.val, E.property.1⟩
+    have hDcast : finiteExtensionEffectiveDivisorToDivisor K L D = E.val :=
       congrArg Subtype.val
         ((finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).apply_symm_apply
-          ⟨E.1, E.2.1⟩)
-    have hdegreeInt : finiteExtensionDivisorDegree K L E.1 = (n : ℤ) := by
-      obtain ⟨x, hx, hE⟩ := E.2.2
+          ⟨E.val, E.property.1⟩)
+    have hdegreeInt : finiteExtensionDivisorDegree K L E.val = (n : ℤ) := by
+      obtain ⟨x, hx, hE⟩ := E.property.2
       rw [hE, finiteExtensionDivisorDegree_add,
         finiteExtensionDivisorDegree_principal K L x hx,
         finiteExtensionDivisorClassRepresentative_degree K L c]
@@ -242,9 +242,9 @@ def finiteExtensionEffectiveDivisorClassFiberEquiv
     refine ⟨⟨D, hdegreeNat⟩, ?_⟩
     apply Subtype.ext
     change finiteExtensionDivisorClassMap K L
-      (finiteExtensionEffectiveDivisorToDivisor K L D) = c.1
+      (finiteExtensionEffectiveDivisorToDivisor K L D) = c.val
     rw [hDcast]
-    obtain ⟨x, hx, hE⟩ := E.2.2
+    obtain ⟨x, hx, hE⟩ := E.property.2
     rw [hE, map_add, finiteExtensionDivisorClassMap_principal K L x hx,
       zero_add, finiteExtensionDivisorClassMap_representative]
   left_inv E := by
@@ -252,11 +252,12 @@ def finiteExtensionEffectiveDivisorClassFiberEquiv
     apply Subtype.ext
     change
       (finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).symm
-        ((finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L) E.1.1) = E.1.1
-    exact (finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).symm_apply_apply E.1.1
+        ((finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L) E.val.val) = E.val.val
+    exact (finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor K L).symm_apply_apply
+        E.val.val
   right_inv E := by
     apply Subtype.ext
-    exact finiteExtensionEffectiveDivisorToDivisor_of_symm K L ⟨E.1, E.2.1⟩
+    exact finiteExtensionEffectiveDivisorToDivisor_of_symm K L ⟨E.val, E.property.1⟩
 
 /-- Uniform eventual Riemann formula for arbitrary exhaustive divisors.
 This is the single geometric input not supplied by the current one-ray
@@ -280,7 +281,7 @@ theorem finiteExtensionEffectiveDivisorClassOfDegree_surjective_of_uniformRieman
     Function.Surjective
       (finiteExtensionEffectiveDivisorClassOfDegree K L n) := by
   intro c
-  let R := finiteExtensionDivisorClassRepresentative K L c.1
+  let R := finiteExtensionDivisorClassRepresentative K L c.val
   have hRdegree : finiteExtensionDivisorDegree K L R = (n : ℤ) :=
     finiteExtensionDivisorClassRepresentative_degree K L c
   have hdata := hRiemann.2 R n hn hRdegree
@@ -296,7 +297,7 @@ theorem finiteExtensionEffectiveDivisorClassOfDegree_surjective_of_uniformRieman
   let E : EffectiveDivisorInPrincipalClass K L R :=
     effectiveDivisorInPrincipalClassOfNonzeroSection K L R ⟨x, hx⟩
   let F := (finiteExtensionEffectiveDivisorClassFiberEquiv K L n c).symm E
-  exact ⟨F.1, F.2⟩
+  exact ⟨F.val, F.property⟩
 
 /-- Hence the set of divisor classes of every sufficiently large admissible
 degree is finite. -/
@@ -321,7 +322,7 @@ theorem finiteExtensionEffectiveDivisorClassFiber_finite_of_uniformRiemann
     (hn : threshold ≤ n)
     (c : FiniteExtensionDivisorClassOfDegree K L (n : ℤ)) :
     Finite (FiniteExtensionEffectiveDivisorClassFiber K L n c) := by
-  let R := finiteExtensionDivisorClassRepresentative K L c.1
+  let R := finiteExtensionDivisorClassRepresentative K L c.val
   have hRdegree : finiteExtensionDivisorDegree K L R = (n : ℤ) :=
     finiteExtensionDivisorClassRepresentative_degree K L c
   have hdata := hRiemann.2 R n hn hRdegree
@@ -345,7 +346,7 @@ theorem finiteExtensionEffectiveDivisorClassFiber_card_eq_geomSum_of_uniformRiem
     (c : FiniteExtensionDivisorClassOfDegree K L (n : ℤ)) :
     Nat.card (FiniteExtensionEffectiveDivisorClassFiber K L n c) =
       ∑ i ∈ Finset.range (n + 1 - genus), Nat.card K ^ i := by
-  let R := finiteExtensionDivisorClassRepresentative K L c.1
+  let R := finiteExtensionDivisorClassRepresentative K L c.val
   have hRdegree : finiteExtensionDivisorDegree K L R = (n : ℤ) :=
     finiteExtensionDivisorClassRepresentative_degree K L c
   have hdata := hRiemann.2 R n hn hRdegree

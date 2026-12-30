@@ -107,9 +107,9 @@ lemma mem_smulPeriodPair_lattice {a : ℂ} (ha : a ≠ 0) (L : PeriodPair) {x : 
 
 def smulLatticeEquiv (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) :
     L.lattice ≃ (smulPeriodPair a ha L).lattice where
-  toFun l := ⟨a * l, (mem_smulPeriodPair_lattice ha L).mpr ⟨l, l.2, rfl⟩⟩
+  toFun l := ⟨a * l, (mem_smulPeriodPair_lattice ha L).mpr ⟨l, l.property, rfl⟩⟩
   invFun l := ⟨a⁻¹ * l, by
-    obtain ⟨y, hy, hxy⟩ := (mem_smulPeriodPair_lattice ha L).mp l.2
+    obtain ⟨y, hy, hxy⟩ := (mem_smulPeriodPair_lattice ha L).mp l.property
     rw [hxy, inv_mul_cancel_left₀ ha]; exact hy⟩
   left_inv l := Subtype.ext (inv_mul_cancel_left₀ ha _)
   right_inv l := Subtype.ext (mul_inv_cancel_left₀ ha _)
@@ -329,7 +329,7 @@ theorem cexp_two_pi_I_mul_add (a b : ℂ) :
 
 theorem cexp_two_pi_I_mul_nat_mul (c : ℕ) (τ : ℂ) :
     cexp (2 * π * I * (c * τ)) = cexp (2 * π * I * τ) ^ c := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   ring_nf
 
 theorem cexp_two_pi_I_mul_neg (z : ℂ) :
@@ -515,14 +515,14 @@ lemma qN_ne_zero (N : ℕ) (τ : ℂ) : qN N τ ≠ 0 := Complex.exp_ne_zero _
 
 lemma qN_pow_self {N : ℕ} (hN : N ≠ 0) (τ : ℂ) : qN N τ ^ N = cexp (2 * π * I * τ) := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  rw [qN, ← Complex.exp_nat_mul]
+  rw [qN, ← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
 lemma cexp_two_pi_I_mul_torsionPt {N : ℕ} (hN : N ≠ 0) (a₁ a₂ : ℕ) (τ : ℂ) :
     cexp (2 * π * I * ((a₁ * τ + a₂) / N)) = zetaN N ^ a₂ * qN N τ ^ a₁ := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  rw [zetaN, qN, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [zetaN, qN, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   field_simp
   ring

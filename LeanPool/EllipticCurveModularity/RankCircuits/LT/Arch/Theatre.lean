@@ -83,6 +83,6 @@ end Arch
 
 lemma Knob.globe_fixed (h : Knob) : h.complex.act globe = globe :=
   funext fun _ ↦ sphere.act_fixed h continuous_globe
-    (fun k _ _ _ ↦ by rw [globe_tri _ _ _ k.2.1, sphere_χ, mul_one]) (mem_pos_complex _)
+    (fun k _ _ _ ↦ by rw [globe_tri _ _ _ k.property.1, sphere_χ, mul_one]) (mem_pos_complex _)
 
 end OAI.NumberTheory.RankCircuits.LT

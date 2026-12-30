@@ -218,7 +218,7 @@ theorem solution
     intro c
     have h1 : (⇑(FS c) : ℍ → ℂ) = ∑ e : ZMod M, ⇑(F ![c, e]) :=
       map_sum (FunLike.coeAddMonoidHom (ModularForm (CongruenceSubgroup.Gamma M : Subgroup (GL (Fin
-        2) ℝ)) 4) ℍ ℂ)
+        2) ℝ)) 4) ℍ (fun _ => ℂ))
         (fun e : ZMod M => F ![c, e]) Finset.univ
     rw [h1, hS]
     exact Finset.sum_congr rfl fun e _ => hF _
@@ -269,7 +269,7 @@ theorem solution
       slash_action_eq' := fun A hA => by
         obtain ⟨β, hβ, rfl⟩ := Subgroup.mem_map.mp hA
         have hβ' := (CongruenceSubgroup.Gamma1_mem M β).mp hβ
-        have hβ0 : β ∈ CongruenceSubgroup.Gamma0 M := CongruenceSubgroup.Gamma1_in_Gamma0 M hβ
+        have hβ0 : β ∈ CongruenceSubgroup.Gamma0 M := CongruenceSubgroup.Gamma1_le_Gamma0 M hβ
         have key : (⇑(FS c) : ℍ → ℂ) ∣[(4 : ℤ)] β = ⇑(FS c) := by
           rw [hcoe_sum, hrow_slash c β hβ0, hβ'.1, mul_one]
         simpa [Matrix.SpecialLinearGroup.mapGL, ← ModularForm.SL_slash] using key

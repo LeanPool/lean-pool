@@ -90,7 +90,7 @@ theorem integral_bsTerminal_pow_gaussianReal (S_0 r σ T : ℝ) (n : ℕ) (hT : 
       (bsTerminal S_0 r σ T z)^n = S_0^n * Real.exp (α + β * z) := by
     intro z
     unfold bsTerminal
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     congr 2
     rw [α_def, β_def]; ring
   rw [integral_gaussianReal_eq_integral_smul (one_ne_zero : (1 : ℝ≥0) ≠ 0)]

@@ -60,18 +60,18 @@ theorem jCoeffP_modelSum_inl_growth (hh : ShellProfile h N) (h₁ : M₁.IsPolyC
     (hVb : ∀ a ∈ V, ∀ j, a j ≠ 0 → (Pi.single j 1 : ι → ℝ) ∈ V)
     (G₁ : M₁.GrowthModel γ CPi₁ CGam₁ ρP ρG p qG) (G₂ : M₂.GrowthModel γ CPi₂ CGam₂ ρP ρG p qG)
     (hdeg : ∀ j, (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j < γ → -4 < 𝒯.deg j) (j : NonPoly P)
-    (hVj : (Pi.single j.1 1 : ι → ℝ) ∈ V) (hj : 𝒯.deg j.1 < γ)
-    (x : ParabolicSpace) {k : Fin 4 →₀ ℕ} (hk : (multiDeg k : ℝ) < 𝒯.deg j.1 + 2) :
+    (hVj : (Pi.single j.val 1 : ι → ℝ) ∈ V) (hj : 𝒯.deg j.val < γ)
+    (x : ParabolicSpace) {k : Fin 4 →₀ ℕ} (hk : (multiDeg k : ℝ) < 𝒯.deg j.val + 2) :
     jCoeffP (modelSum (lam := lam) h₁ h₂) h x (Sum.inl j) k =
-      lam⁻¹ * (jCoeffP M₁ h x j.1 k - jCoeffP M₂ h x j.1 k) := by
+      lam⁻¹ * (jCoeffP M₁ h x j.val k - jCoeffP M₂ h x j.val k) := by
   have hl₁ := G₁.localGrowth_regPi hV hVb hdeg hVj hj x
   have hl₂ := G₂.localGrowth_regPi hV hVb hdeg hVj hj x
   have hterm : ∀ n : ℕ, parabolicSemigroup.pairing
       (fun t y => (modelSum (lam := lam) h₁ h₂).regPi x (Pi.single (Sum.inl j) 1) t y)
       (fun y => lineIter (multiDirs k) (scaledShell h n) (x - y)) =
-      lam⁻¹ * (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.1 1) t y)
+      lam⁻¹ * (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.val 1) t y)
         (fun y => lineIter (multiDirs k) (scaledShell h n) (x - y)) -
-        parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.1 1) t y)
+        parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.val 1) t y)
         (fun y => lineIter (multiDirs k) (scaledShell h n) (x - y))) := by
     intro n
     have hg := contDiff_scaledShell hh.contDiff n
@@ -89,8 +89,8 @@ theorem jCoeffP_modelSum_inl_growth (hh : ShellProfile h N) (h₁ : M₁.IsPolyC
         hl₁.nonneg_exp hl₁.loc k n)
       (tendsto_dShell_centre_growth hl₂.mem hl₂.meas hh.contDiff hh.eq_zero hl₂.exps hl₂.nonneg
         hl₂.nonneg_exp hl₂.loc k n)
-  have s₁ := summable_jCoeff_terms_growthP M₁ hh G₁ x j.1 k hV hVb hVj hj hdeg hk
-  have s₂ := summable_jCoeff_terms_growthP M₂ hh G₂ x j.1 k hV hVb hVj hj hdeg hk
+  have s₁ := summable_jCoeff_terms_growthP M₁ hh G₁ x j.val k hV hVb hVj hj hdeg hk
+  have s₂ := summable_jCoeff_terms_growthP M₂ hh G₂ x j.val k hV hVb hVj hj hdeg hk
   unfold jCoeffP
   rw [tsum_congr hterm, tsum_mul_left, Summable.tsum_sub s₁ s₂]
 
@@ -99,20 +99,20 @@ theorem realGermP_modelSum_inl_growth (hh : ShellProfile h N) (h₁ : M₁.IsPol
     (hVb : ∀ a ∈ V, ∀ j, a j ≠ 0 → (Pi.single j 1 : ι → ℝ) ∈ V)
     (G₁ : M₁.GrowthModel γ CPi₁ CGam₁ ρP ρG p qG) (G₂ : M₂.GrowthModel γ CPi₂ CGam₂ ρP ρG p qG)
     (hdeg : ∀ j, (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j < γ → -2 < 𝒯.deg j) (j : NonPoly P)
-    (hVj : (Pi.single j.1 1 : ι → ℝ) ∈ V) (hj : 𝒯.deg j.1 < γ) (x y : ParabolicSpace) :
+    (hVj : (Pi.single j.val 1 : ι → ℝ) ∈ V) (hj : 𝒯.deg j.val < γ) (x y : ParabolicSpace) :
     realGermP (modelSum (lam := lam) h₁ h₂) h x (Sum.inl j) y =
-      lam⁻¹ * (realGermP M₁ h x j.1 y - realGermP M₂ h x j.1 y) := by
+      lam⁻¹ * (realGermP M₁ h x j.val y - realGermP M₂ h x j.val y) := by
   have hdeg4 : ∀ j, (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j < γ → -4 < 𝒯.deg j :=
     fun j hjV hj => by linarith [hdeg j hjV hj]
   have hl₁ := G₁.localGrowth_regPi hV hVb hdeg4 hVj hj x
   have hl₂ := G₂.localGrowth_regPi hV hVb hdeg4 hVj hj x
   have hterm : ∀ n : ℕ, parabolicSemigroup.pairing
       (fun t z => (modelSum (lam := lam) h₁ h₂).regPi x (Pi.single (Sum.inl j) 1) t z)
-      (taylorKernel h n (𝒯.deg j.1 + 2) x y) =
-      lam⁻¹ * (parabolicSemigroup.pairing (fun t z => M₁.regPi x (Pi.single j.1 1) t z)
-        (taylorKernel h n (𝒯.deg j.1 + 2) x y) -
-        parabolicSemigroup.pairing (fun t z => M₂.regPi x (Pi.single j.1 1) t z)
-        (taylorKernel h n (𝒯.deg j.1 + 2) x y)) := fun n =>
+      (taylorKernel h n (𝒯.deg j.val + 2) x y) =
+      lam⁻¹ * (parabolicSemigroup.pairing (fun t z => M₁.regPi x (Pi.single j.val 1) t z)
+        (taylorKernel h n (𝒯.deg j.val + 2) x y) -
+        parabolicSemigroup.pairing (fun t z => M₂.regPi x (Pi.single j.val 1) t z)
+        (taylorKernel h n (𝒯.deg j.val + 2) x y)) := fun n =>
     pairing_modelSum_inl h₁ h₂ j x
       (fun s hs => G₁.integrable_regPi_single_mul_of_hasCompactSupport hV hVb hdeg4 hVj hj x hs
         (continuous_taylorKernel_right hh.contDiff n _ x y)

@@ -116,23 +116,23 @@ Then so is every path in `Z` between vertices that stays in `U(Γ)` and meets `V
 often. -/
 theorem cl_path_of_edges {Γ : Drawing S} {Z : Set S} {c : Z}
     (hZe : ∀ e ∈ Γ.E, (e ∩ Z).Nonempty → e ⊆ Z)
-    (f : ∀ x : Z, x.1 ∈ Γ.V → Cl x c)
-    (h1 : ∀ e ∈ Γ.E, e ⊆ Z → ∀ (x y : Z) (hx : x.1 ∈ Γ.V) (hy : y.1 ∈ Γ.V) (q : Path x y),
-      (∀ u, (q u).1 ∈ closure e) → Cl.mk q = (f x hx).trans (f y hy).symm)
-    {a b : Z} (γ : Path a b) (hU : ∀ t, (γ t).1 ∈ Γ.U) (hfin : {t : I | (γ t).1 ∈ Γ.V}.Finite)
-    (ha : a.1 ∈ Γ.V) (hb : b.1 ∈ Γ.V) :
+    (f : ∀ x : Z, x.val ∈ Γ.V → Cl x c)
+    (h1 : ∀ e ∈ Γ.E, e ⊆ Z → ∀ (x y : Z) (hx : x.val ∈ Γ.V) (hy : y.val ∈ Γ.V) (q : Path x y),
+      (∀ u, (q u).val ∈ closure e) → Cl.mk q = (f x hx).trans (f y hy).symm)
+    {a b : Z} (γ : Path a b) (hU : ∀ t, (γ t).val ∈ Γ.U) (hfin : {t : I | (γ t).val ∈ Γ.V}.Finite)
+    (ha : a.val ∈ Γ.V) (hb : b.val ∈ Γ.V) :
     Cl.mk γ = (f a ha).trans (f b hb).symm := by
-  refine cl_path_eq (fun x : Z => x.1 ∈ Γ.V) f γ hfin (fun s t hst hs ht hno => ?_) ha hb
-  let g : ℝ → S := fun x => (γ.extend x).1
-  have hg : Continuous g := continuous_subtype_val.comp γ.continuous_extend
-  have hgI : ∀ r : I, g r = (γ r).1 := fun r => by simp [g]
+  refine cl_path_eq (fun x : Z => x.val ∈ Γ.V) f γ hfin (fun s t hst hs ht hno => ?_) ha hb
+  let g : ℝ → S := fun x => (γ.extend x).val
+  have hg : Continuous g := continuous_subtypeVal.comp γ.continuous_extend
+  have hgI : ∀ r : I, g r = (γ r).val := fun r => by simp [g]
   have hst' : (s : ℝ) < t := hst
   let A := g '' Ioo (s : ℝ) t
   have hAc : IsPathConnected A :=
     ((convex_Ioo (s : ℝ) t).isPathConnected (nonempty_Ioo.mpr hst')).image hg
-  have hmem : ∀ x ∈ Ioo (s : ℝ) t, ∃ r : I, s < r ∧ r < t ∧ g x = (γ r).1 := by
+  have hmem : ∀ x ∈ Ioo (s : ℝ) t, ∃ r : I, s < r ∧ r < t ∧ g x = (γ r).val := by
     intro x hx
-    refine ⟨⟨x, s.2.1.trans hx.1.le, hx.2.le.trans t.2.2⟩, hx.1, hx.2, ?_⟩
+    refine ⟨⟨x, s.property.1.trans hx.1.le, hx.2.le.trans t.property.2⟩, hx.1, hx.2, ?_⟩
     rw [← hgI]
   have hAUV : A ⊆ Γ.U \ Γ.V := by
     rintro _ ⟨x, hx, rfl⟩
@@ -150,7 +150,7 @@ theorem cl_path_of_edges {Γ : Drawing S} {Z : Set S} {c : Z}
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨r, -, -, he⟩ := hmem x hx
     rw [he]
-    exact (γ r).2
+    exact (γ r).property
   have heZ : e ⊆ Z := hZe e he ⟨y, hye, hAZ hy⟩
   refine h1 e he heZ _ _ hs ht _ fun u => ?_
   have hu : (γ.subpath s t) u ∈ γ '' Icc s t := by

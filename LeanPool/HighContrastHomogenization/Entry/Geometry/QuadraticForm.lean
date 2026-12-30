@@ -100,14 +100,11 @@ theorem norm_toLp_sq (v : Vec d) :
 /-- `|M v|² ≤ ‖M‖² |v|²` for the Euclidean operator norm. -/
 theorem vecNormSq_mulVec_le_opNorm (M : Mat d) (v : Vec d) :
     vecNormSq (M *ᵥ v) ≤ ‖M‖ ^ 2 * vecNormSq v := by
-  have h := M.l2_opNorm_mulVec (WithLp.toLp 2 v)
-  have h1 : ‖(EuclideanSpace.equiv (Fin d) ℝ).symm
-      (M *ᵥ (WithLp.toLp 2 v : EuclideanSpace ℝ (Fin d)))‖ ^ 2 = vecNormSq (M *ᵥ v) :=
-    norm_toLp_sq (M *ᵥ v)
-  have h2 := norm_toLp_sq v
+  have h : ‖(WithLp.toLp 2 (M *ᵥ v) : EuclideanSpace ℝ (Fin d))‖ ≤
+      ‖M‖ * ‖(WithLp.toLp 2 v : EuclideanSpace ℝ (Fin d))‖ :=
+    M.l2_opNorm_mulVec v
   have := pow_le_pow_left₀ (norm_nonneg _) h 2
-  rw [h1, mul_pow, h2] at this
-  exact this
+  rwa [mul_pow, norm_toLp_sq, norm_toLp_sq] at this
 
 /-- The converse: a uniform bound `|M v|² ≤ K² |v|²` bounds the operator norm. -/
 theorem opNorm_le_of_vecNormSq_mulVec_le {M : Mat d} {K : ℝ} (hK : 0 ≤ K)

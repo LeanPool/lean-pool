@@ -58,13 +58,13 @@ theorem exists_avoid_span [Finite σ] [Infinite K] {I : Ideal A} {F : Set A}
   let V := Submodule.span K F
   let S := associatedPrimes A (A ⧸ I)
   have : Finite S := (associatedPrimes.finite A (A ⧸ I)).to_subtype
-  let p : S → Submodule K V := fun q => (q.1.restrictScalars K).comap V.subtype
+  let p : S → Submodule K V := fun q => (q.val.restrictScalars K).comap V.subtype
   have hp : ∀ q, p q ≠ ⊤ := fun q h => by
-    obtain ⟨f, hfF, hfq⟩ := hF q.1 q.2
+    obtain ⟨f, hfF, hfq⟩ := hF q.val q.property
     have : (⟨f, Submodule.subset_span hfF⟩ : V) ∈ p q := h ▸ Submodule.mem_top
     exact hfq this
   obtain ⟨x, hx⟩ := Submodule.exists_forall_notMem_of_forall_ne_top p hp
-  exact ⟨x.1, x.2, fun q hq => hx ⟨q, hq⟩⟩
+  exact ⟨x.val, x.property, fun q hq => hx ⟨q, hq⟩⟩
 
 omit [DecidableEq σ] [Fintype ι] in
 /-- The bridge with a known height. -/

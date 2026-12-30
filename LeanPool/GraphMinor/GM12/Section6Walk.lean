@@ -168,7 +168,7 @@ theorem exists_spine {K : Drawing S} {k : ℕ} {c : Fin (k + 1) → S} {p : Fin 
     (c₀ : ∀ i, closure (t₀ i) ∩ K.V = {p i, c i.castSucc})
     (c₁ : ∀ i, closure (t₁ i) ∩ K.V = {p i, c i.succ}) (h0V : c 0 ∈ K.V) :
     ∀ (m : ℕ) (hm : m < k + 1), ∃ w : GraphWalk K.toGraph (c 0) (c ⟨m, hm⟩), w.length = 2 * m ∧
-      (∀ e, e ∈ w.edges ↔ ∃ i : Fin k, i.1 < m ∧ (e = t₀ i ∨ e = t₁ i)) ∧
+      (∀ e, e ∈ w.edges ↔ ∃ i : Fin k, i.val < m ∧ (e = t₀ i ∨ e = t₁ i)) ∧
       (∀ x ∈ w.support, (∃ j, x = c j) ∨ ∃ i, x = p i) := by
   intro m
   induction m with
@@ -196,7 +196,7 @@ theorem exists_spine {K : Drawing S} {k : ℕ} {c : Fin (k + 1) → S} {p : Fin 
         · exact ⟨j, by omega, hh⟩
         · exact ⟨i, by simp [i], hh⟩
       · rintro ⟨j, hj, hh⟩
-        by_cases hjm : j.1 < m
+        by_cases hjm : j.val < m
         · exact .inl ⟨j, hjm, hh⟩
         · have : j = i := Fin.ext (by simp [i]; omega)
           exact .inr (this ▸ hh)
@@ -229,10 +229,10 @@ theorem exists_W (sp : Spokes Γ K a b P c α₀ α₁ β₀ β₁) (h0V : c 0 �
       · exact ⟨i, .inr (.inr (.inl h1))⟩
       · exact ⟨i, .inr (.inr (.inr h1))⟩
     · rintro ⟨i, h1 | h1 | h1 | h1⟩
-      · exact .inl ⟨i, i.2, .inl h1⟩
-      · exact .inl ⟨i, i.2, .inr h1⟩
-      · exact .inr ⟨i, i.2, .inl h1⟩
-      · exact .inr ⟨i, i.2, .inr h1⟩
+      · exact .inl ⟨i, i.isLt, .inl h1⟩
+      · exact .inl ⟨i, i.isLt, .inr h1⟩
+      · exact .inr ⟨i, i.isLt, .inl h1⟩
+      · exact .inr ⟨i, i.isLt, .inr h1⟩
   · rcases (GraphWalk.mem_support_append _ _).mp hx with hx | hx
     · rcases hus x hx with h1 | ⟨i, h1⟩
       · exact .inl h1

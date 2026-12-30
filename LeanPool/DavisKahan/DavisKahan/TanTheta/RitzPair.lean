@@ -105,8 +105,8 @@ noncomputable def ofTrialBlock (D : BoundedCompressionTrialBlock A Z) :
         TauCeti.LinearPMap.isSelfAdjoint_toPMap_top D.operator_selfAdjoint
       residual := D.residual
       residual_orthogonal := fun z z' =>
-        (Submodule.mem_orthogonal' _ _).mp (D.residual_mem_orthogonal z) _ z'.2 }
-  mem_domain := fun z => D.domain_le (z : Z).2
+        (Submodule.mem_orthogonal' _ _).mp (D.residual_mem_orthogonal z) _ z'.property }
+  mem_domain := fun z => D.domain_le (z : Z).property
   action_eq := fun z => by
     change ((D.operator (z : Z) : Z) : H) + D.residual ((z : Z)) = _
     rw [D.residual_apply]

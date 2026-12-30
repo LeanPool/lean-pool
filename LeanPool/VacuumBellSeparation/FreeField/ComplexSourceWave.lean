@@ -30,7 +30,7 @@ open scoped InnerProductSpace
 spatialDot z (fun i => (x i : ℂ)))) * (f.1 x : ℂ)`. -/
 noncomputable def complexSpatialFourier (f : SpatialTestFunction) (z : Fin 3 → ℂ) : ℂ :=
   ∫ x : EuclideanSpace ℝ (Fin 3),
-    Complex.exp (-(Complex.I * spatialDot z (fun i => (x i : ℂ)))) * (f.1 x : ℂ)
+    Complex.exp (-(Complex.I * spatialDot z (fun i => (x i : ℂ)))) * (f.val x : ℂ)
 
 /-- Complex source wave given by `complexSpatialFourier u.1 z.2 + Complex.I * z.1 *
 complexSpatialFourier u.2 z.2`. -/

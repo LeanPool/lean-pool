@@ -772,7 +772,7 @@ theorem curveModulus_lineIntegral_not_tendsto_zero {G : ℕ → ℂ → ℝ≥0�
     intro ρ hρmeas
     have hsq_cont : Continuous (fun x : ℝ≥0∞ => x ^ 2) := by continuity
     have hsq_mono : Monotone (fun x : ℝ≥0∞ => x ^ 2) := fun a b hab => by
-      simpa using pow_le_pow_left' hab 2
+      simpa using pow_le_pow_left hab 2
     have hpartialsup : (∫⁻ z, (∑' n, ρ n z) ^ 2)
         = ⨆ N : ℕ, ∫⁻ z, (∑ n ∈ Finset.range N, ρ n z) ^ 2 := by
       have hsq_eq : (fun z => (∑' n, ρ n z) ^ 2)
@@ -912,7 +912,7 @@ theorem curveModulus_iUnion_zero {Γ : ℕ → Set (ℝ → ℂ)}
     -- Squaring on `ℝ≥0∞` is continuous and monotone, hence commutes with directed sups.
     have hsq_cont : Continuous (fun x : ℝ≥0∞ => x ^ 2) := by continuity
     have hsq_mono : Monotone (fun x : ℝ≥0∞ => x ^ 2) := fun a b hab => by
-      simpa using pow_le_pow_left' hab 2
+      simpa using pow_le_pow_left hab 2
     -- Energy of the tsum equals the sup of energies of finite partial sums over
     -- `range N` (monotone convergence applied to `(∑_{range N} ρ)²`, monotone in `N`).
     have hpartialsup : (∫⁻ z, (∑' n, ρ n z) ^ 2)

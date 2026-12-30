@@ -604,7 +604,7 @@ theorem integral_norm_sq_gradCoord_le_of_hasTemperateGrowth {h : V → F}
       linarith
     rw [hC0, zero_mul]
     exact hXle
-  · have hCpos : 0 < (C : ℝ) := lt_of_le_of_ne C.2 (Ne.symm hC0)
+  · have hCpos : 0 < (C : ℝ) := lt_of_le_of_ne C.coe_nonneg (Ne.symm hC0)
     have h1 := key C hCpos
     have h2 : 1 / (2 * (C : ℝ)) * Y ≤ X / 2 := by
       calc
@@ -696,11 +696,11 @@ theorem exists_symm_integral_norm_sq_sub_le_mul {g : V → G}
     refine ⟨fun _ => 0, fun _ _ _ => rfl, (integrable_zero _ _ _).congr hz.symm, ?_⟩
     rw [integral_congr_ae hz]
     simp only [Pi.zero_apply, integral_zero]
-    exact mul_nonneg C.2 (integral_nonneg fun x => by positivity)
+    exact mul_nonneg C.coe_nonneg (integral_nonneg fun x => by positivity)
   · have h1 := one_le_mul_sq_of_poisson m hν hi hνU hU hexp hC hh h30 h33 hX
     have hCpos : 0 < (C : ℝ) := by
       by_contra hc
-      have h0 : (C : ℝ) = 0 := le_antisymm (not_lt.mp hc) C.2
+      have h0 : (C : ℝ) = 0 := le_antisymm (not_lt.mp hc) C.coe_nonneg
       rw [h0, zero_mul] at h1
       linarith
     have hP : IsProbabilityMeasure (m.tilted (-U)) :=
@@ -746,7 +746,7 @@ theorem integral_norm_sq_sub_symmetrizeFirstTwo_le_mul {g : V → G}
       symmetrizeFirstTwo (gradCoord h x - ∫ y, gradCoord h y ∂(ν : Measure V))‖ ^ 2) (ν : Measure V)
   · exact (integral_mono hI hT2 hpt).trans hT3
   · rw [integral_undef hI]
-    exact mul_nonneg C.2 (integral_nonneg fun x => by positivity)
+    exact mul_nonneg C.coe_nonneg (integral_nonneg fun x => by positivity)
 
 end FiniteDimensional
 

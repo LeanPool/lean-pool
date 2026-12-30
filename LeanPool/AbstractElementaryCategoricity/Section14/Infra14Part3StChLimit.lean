@@ -77,14 +77,14 @@ theorem infra_14_3_st_ch_limit (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (ι : Type u) [LinearOrder ι] [WellFoundedLT ι] [Nonempty ι] (hι : #ι < κ.ord.cof)
     (c : ι → LiftStage D PX PY h HX HY A κ) (hmono : ∀ x y, x ≤ y → (c x).Le (c y))
     (hρ : ∀ x s, s ∈ L → A.kappa s < κ → A.kappa s ≤ (c x).rho)
-    (hunif : ∀ x, LiftStage.UniformOver (fun y : {y // y < x} => c y.1) (c x)) :
+    (hunif : ∀ x, LiftStage.UniformOver (fun y : {y // y < x} => c y.val) (c x)) :
     ∃ b : LiftStage D PX PY h HX HY A κ, b.ChainStep c (fun _ => ∅) (fun _ => ∅) := by
   classical
   have hκ0 : ℵ₀ ≤ κ := hγ.trans hκ.le
   obtain ⟨s0, hs0, hk0⟩ := hreach
   obtain ⟨i0⟩ := (inferInstance : Nonempty ι)
   have hU : ∀ {α : Type u} (f : ι → Set α) (i : ι),
-      ⋃ y : {y // y < i}, f y.1 = ⋃ (j) (_ : j < i), f j := by
+      ⋃ y : {y // y < i}, f y.val = ⋃ (j) (_ : j < i), f j := by
     intro α f i
     ext z
     simp only [Set.mem_iUnion, Subtype.exists, exists_prop]

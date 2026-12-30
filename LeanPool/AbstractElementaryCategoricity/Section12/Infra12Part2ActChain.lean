@@ -96,7 +96,7 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
     obtain ⟨s, hs, hscard⟩ := Order.exists_cof_eq μ.ord.ToType
     rw [Ordinal.cof_toType, hcof] at hscard
     have hsne : s.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       rintro rfl
       rw [Cardinal.mk_eq_zero] at hscard
       exact Cardinal.aleph0_ne_zero hscard.symm
@@ -113,7 +113,7 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
         exact (Cardinal.mk_insert_le).trans_lt
           (add_lt_of_lt hμ0 hIio (Cardinal.one_lt_aleph0.trans_le hμ0))
       refine (Cardinal.mk_le_of_injective (f := fun x : {x | eA x ≤ g k} =>
-        (⟨eA x.1, x.2⟩ : Set.Iic (g k))) ?_).trans_lt hIic
+        (⟨eA x.val, x.property⟩ : Set.Iic (g k))) ?_).trans_lt hIic
       intro x y hxy
       exact Subtype.ext (eA.injective (congrArg Subtype.val hxy))
     · obtain ⟨_, ⟨k, rfl⟩, hk⟩ := hs (eA x)
@@ -124,24 +124,27 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
   let St := Σ α : Type u, {p : (α → (X.vertex Finset.univ).carrier) ×
     (α → (Y.vertex Finset.univ).carrier) // #α < μ ∧ BoundaryMatch SD h μ p.1 p.2}
   let fw : ∀ (s : St) (k : ℕ), SX k → (Y.vertex Finset.univ).carrier := fun s k =>
-    Classical.choose (hfwd s.2.1.1 s.2.1.2 s.2.2.1 s.2.2.2 (fun x : SX k => x.1) (hSX k))
-  have hfw : ∀ (s : St) (k : ℕ), BoundaryMatch SD h μ (Sum.elim s.2.1.1 (fun x : SX k => x.1))
-      (Sum.elim s.2.1.2 (fw s k)) := fun s k =>
-    Classical.choose_spec (hfwd s.2.1.1 s.2.1.2 s.2.2.1 s.2.2.2 (fun x : SX k => x.1) (hSX k))
+    Classical.choose
+      (hfwd s.2.val.1 s.2.val.2 s.2.property.1 s.2.property.2 (fun x : SX k => x.val) (hSX k))
+  have hfw : ∀ (s : St) (k : ℕ), BoundaryMatch SD h μ (Sum.elim s.2.val.1 (fun x : SX k => x.val))
+      (Sum.elim s.2.val.2 (fw s k)) := fun s k =>
+    Classical.choose_spec
+      (hfwd s.2.val.1 s.2.val.2 s.2.property.1 s.2.property.2 (fun x : SX k => x.val) (hSX k))
   have hsz1 : ∀ (s : St) (k : ℕ), #(s.1 ⊕ SX k) < μ := fun s k => by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]; exact add_lt_of_lt hμ0 s.2.2.1 (hSX k)
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact add_lt_of_lt hμ0 s.2.property.1 (hSX k)
   let bw : ∀ (s : St) (k : ℕ), SY k → (X.vertex Finset.univ).carrier := fun s k =>
-    Classical.choose (hbwd _ _ (hsz1 s k) (hfw s k) (fun y : SY k => y.1) (hSY k))
+    Classical.choose (hbwd _ _ (hsz1 s k) (hfw s k) (fun y : SY k => y.val) (hSY k))
   have hbw : ∀ (s : St) (k : ℕ), BoundaryMatch SD h μ
-      (Sum.elim (Sum.elim s.2.1.1 (fun x : SX k => x.1)) (bw s k))
-      (Sum.elim (Sum.elim s.2.1.2 (fw s k)) (fun y : SY k => y.1)) := fun s k =>
-    Classical.choose_spec (hbwd _ _ (hsz1 s k) (hfw s k) (fun y : SY k => y.1) (hSY k))
+      (Sum.elim (Sum.elim s.2.val.1 (fun x : SX k => x.val)) (bw s k))
+      (Sum.elim (Sum.elim s.2.val.2 (fw s k)) (fun y : SY k => y.val)) := fun s k =>
+    Classical.choose_spec (hbwd _ _ (hsz1 s k) (hfw s k) (fun y : SY k => y.val) (hSY k))
   have hsz2 : ∀ (s : St) (k : ℕ), #((s.1 ⊕ SX k) ⊕ SY k) < μ := fun s k => by
     rw [Cardinal.mk_sum, Cardinal.lift_id,
       Cardinal.lift_id]; exact add_lt_of_lt hμ0 (hsz1 s k) (hSY k)
   let next : St → ℕ → St := fun s k =>
-    ⟨(s.1 ⊕ SX k) ⊕ SY k, ⟨(Sum.elim (Sum.elim s.2.1.1 (fun x : SX k => x.1)) (bw s k),
-      Sum.elim (Sum.elim s.2.1.2 (fw s k)) (fun y : SY k => y.1)), hsz2 s k, hbw s k⟩⟩
+    ⟨(s.1 ⊕ SX k) ⊕ SY k, ⟨(Sum.elim (Sum.elim s.2.val.1 (fun x : SX k => x.val)) (bw s k),
+      Sum.elim (Sum.elim s.2.val.2 (fw s k)) (fun y : SY k => y.val)), hsz2 s k, hbw s k⟩⟩
   let s0 : St := ⟨PEmpty, ⟨(PEmpty.elim, PEmpty.elim),
     by rw [Cardinal.mk_eq_zero]; exact Cardinal.aleph0_pos.trans_le hμ0, h0⟩⟩
   let stage : ℕ → St := fun k => Nat.rec s0 (fun k s => next s k) k
@@ -150,8 +153,8 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
   let up : ∀ {k m : ℕ}, k ≤ m → (stage k).1 → (stage m).1 := fun {k m} hkm =>
     Nat.leRecOn hkm (fun {j} x => (Sum.inl (Sum.inl x) : (stage (j + 1)).1))
   have hup : ∀ {k m : ℕ} (hkm : k ≤ m) (x : (stage k).1),
-      (stage m).2.1.1 (up hkm x) = (stage k).2.1.1 x ∧
-        (stage m).2.1.2 (up hkm x) = (stage k).2.1.2 x := by
+      (stage m).2.val.1 (up hkm x) = (stage k).2.val.1 x ∧
+        (stage m).2.val.2 (up hkm x) = (stage k).2.val.2 x := by
     intro k m hkm
     induction m, hkm using Nat.le_induction with
     | base => intro x; simp [up, Nat.leRecOn_self]
@@ -162,7 +165,7 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
       rw [this]
       exact ihm x
   let ι := Σ k : ℕ, (stage k).1
-  refine ⟨ι, fun p => (stage p.1).2.1.1 p.2, fun p => (stage p.1).2.1.2 p.2, ?_, ?_, ?_⟩
+  refine ⟨ι, fun p => (stage p.1).2.val.1 p.2, fun p => (stage p.1).2.val.2 p.2, ?_, ?_, ?_⟩
   · intro x
     obtain ⟨k, hk⟩ := hSXc x
     exact ⟨⟨k + 1, (Sum.inl (Sum.inr ⟨x, hk⟩) : (stage (k + 1)).1)⟩, rfl⟩
@@ -172,18 +175,19 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
   · intro F hF
     obtain ⟨M, hM⟩ : ∃ M, ∀ p ∈ F, p.1 ≤ M :=
       ⟨hF.toFinset.sup Sigma.fst, fun p hp => Finset.le_sup (f := Sigma.fst) (hF.mem_toFinset.2 hp)⟩
-    have H : BoundaryMatch SD h μ (fun p : F => (stage M).2.1.1 (up (hM p.1 p.2) p.1.2))
-        (fun p : F => (stage M).2.1.2 (up (hM p.1 p.2) p.1.2)) :=
-      restrict (stage M).2.1.1 (stage M).2.1.2 (stage M).2.2.1 (stage M).2.2.2
-        (fun p : F => up (hM p.1 p.2) p.1.2)
-    have ha : (fun p : F => (stage p.1.1).2.1.1 p.1.2) =
-        fun p : F => (stage M).2.1.1 (up (hM p.1 p.2) p.1.2) :=
-      funext fun p => ((hup (hM p.1 p.2) p.1.2).1).symm
-    have hb : (fun p : F => (stage p.1.1).2.1.2 p.1.2) =
-        fun p : F => (stage M).2.1.2 (up (hM p.1 p.2) p.1.2) :=
-      funext fun p => ((hup (hM p.1 p.2) p.1.2).2).symm
-    change BoundaryMatch SD h μ (fun p : F => (stage p.1.1).2.1.1 p.1.2)
-      (fun p : F => (stage p.1.1).2.1.2 p.1.2)
+    have H : BoundaryMatch SD h μ
+        (fun p : F => (stage M).2.val.1 (up (hM p.val p.property) p.val.2))
+        (fun p : F => (stage M).2.val.2 (up (hM p.val p.property) p.val.2)) :=
+      restrict (stage M).2.val.1 (stage M).2.val.2 (stage M).2.property.1 (stage M).2.property.2
+        (fun p : F => up (hM p.val p.property) p.val.2)
+    have ha : (fun p : F => (stage p.val.1).2.val.1 p.val.2) =
+        fun p : F => (stage M).2.val.1 (up (hM p.val p.property) p.val.2) :=
+      funext fun p => ((hup (hM p.val p.property) p.val.2).1).symm
+    have hb : (fun p : F => (stage p.val.1).2.val.2 p.val.2) =
+        fun p : F => (stage M).2.val.2 (up (hM p.val p.property) p.val.2) :=
+      funext fun p => ((hup (hM p.val p.property) p.val.2).2).symm
+    change BoundaryMatch SD h μ (fun p : F => (stage p.val.1).2.val.1 p.val.2)
+      (fun p : F => (stage p.val.1).2.val.2 p.val.2)
     rw [ha, hb]
     exact H
 

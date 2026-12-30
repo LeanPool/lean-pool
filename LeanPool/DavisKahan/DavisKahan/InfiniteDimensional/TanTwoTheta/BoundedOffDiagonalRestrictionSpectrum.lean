@@ -58,7 +58,7 @@ theorem restrictedSpectrum_eq_realSpectrum_compressOperator
       rw [compressOperator_eq_restrict_of_invariant A U hU]
 
 /-- The real spectrum of a bounded operator is bounded above by its norm. -/
-theorem realSpectrum_bddAbove [Nontrivial E] (T : E →L[ℂ] E) :
+theorem realSpectrum_bddAbove (T : E →L[ℂ] E) :
     BddAbove (realSpectrum T) := by
   refine ⟨‖T‖, ?_⟩
   intro r hr
@@ -71,7 +71,7 @@ theorem realSpectrum_bddAbove [Nontrivial E] (T : E →L[ℂ] E) :
     _ ≤ ‖T‖ := hnorm
 
 /-- The real spectrum of a bounded operator is bounded below by minus its norm. -/
-theorem realSpectrum_bddBelow [Nontrivial E] (T : E →L[ℂ] E) :
+theorem realSpectrum_bddBelow (T : E →L[ℂ] E) :
     BddBelow (realSpectrum T) := by
   refine ⟨-‖T‖, ?_⟩
   intro r hr
@@ -86,7 +86,6 @@ theorem realSpectrum_bddBelow [Nontrivial E] (T : E →L[ℂ] E) :
 subspace is bounded above. -/
 theorem restrictedSpectrum_bddAbove_of_invariant
     (A : E →L[ℂ] E) (U : Submodule ℂ E) [U.HasOrthogonalProjection]
-    [Nontrivial U]
     (hU : InvariantFor A U) :
     BddAbove (restrictedSpectrum A U) := by
   let : CompleteSpace U :=
@@ -98,7 +97,6 @@ theorem restrictedSpectrum_bddAbove_of_invariant
 subspace is bounded below. -/
 theorem restrictedSpectrum_bddBelow_of_invariant
     (A : E →L[ℂ] E) (U : Submodule ℂ E) [U.HasOrthogonalProjection]
-    [Nontrivial U]
     (hU : InvariantFor A U) :
     BddBelow (restrictedSpectrum A U) := by
   let : CompleteSpace U :=

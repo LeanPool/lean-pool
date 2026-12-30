@@ -24,12 +24,13 @@ namespace RegularityStructures.Phi43
 
 /-- Fourier mode on the space-time cylinder with time period `L`. -/
 def globalWindowFourierMode (L : ℝ) (k : Fin 4 → ℤ) (z : SpaceTime) : ℂ :=
-  fourier (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle) *
-    ∏ i : Fin 3, fourier (k i.succ) (z.2 i)
+  AddCircle.fourier (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle) *
+    ∏ i : Fin 3, AddCircle.fourier (k i.succ) (z.2 i)
 
 private theorem fourier_sub (n : ℤ) (x y : UnitAddCircle) :
-    fourier n (x - y) = fourier n x * conj (fourier n y) := by
-  rw [fourier_apply, fourier_apply, fourier_apply, sub_eq_add_neg, zsmul_add,
+    AddCircle.fourier n (x - y) = AddCircle.fourier n x * conj (AddCircle.fourier n y) := by
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply,
+    sub_eq_add_neg, zsmul_add,
     AddCircle.toCircle_add, zsmul_neg, AddCircle.toCircle_neg,
     Circle.coe_mul, Circle.coe_inv_eq_conj]
 
@@ -39,19 +40,19 @@ theorem globalWindowFourierMode_sub {L : ℝ}
       globalWindowFourierMode L k z * conj (globalWindowFourierMode L k w) := by
   unfold globalWindowFourierMode
   have htime :
-      fourier (k 0) ((L⁻¹ * (z.1 - w.1) : ℝ) : UnitAddCircle) =
-        fourier (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle) *
-          conj (fourier (k 0) ((L⁻¹ * w.1 : ℝ) : UnitAddCircle)) := by
+      AddCircle.fourier (k 0) ((L⁻¹ * (z.1 - w.1) : ℝ) : UnitAddCircle) =
+        AddCircle.fourier (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle) *
+          conj (AddCircle.fourier (k 0) ((L⁻¹ * w.1 : ℝ) : UnitAddCircle)) := by
     rw [show L⁻¹ * (z.1 - w.1) = L⁻¹ * z.1 - L⁻¹ * w.1 by ring]
     simpa using
       (fourier_sub (k 0) ((L⁻¹ * z.1 : ℝ) : UnitAddCircle)
         ((L⁻¹ * w.1 : ℝ) : UnitAddCircle))
-  change fourier (k 0) ((L⁻¹ * (z.1 - w.1) : ℝ) : UnitAddCircle) *
-      (∏ i : Fin 3, fourier (k i.succ) (z.2 i - w.2 i)) = _
+  change AddCircle.fourier (k 0) ((L⁻¹ * (z.1 - w.1) : ℝ) : UnitAddCircle) *
+      (∏ i : Fin 3, AddCircle.fourier (k i.succ) (z.2 i - w.2 i)) = _
   rw [htime]
   have hsp : ∀ i : Fin 3,
-      fourier (k i.succ) (z.2 i - w.2 i) =
-        fourier (k i.succ) (z.2 i) * conj (fourier (k i.succ) (w.2 i)) := by
+      AddCircle.fourier (k i.succ) (z.2 i - w.2 i) =
+        AddCircle.fourier (k i.succ) (z.2 i) * conj (AddCircle.fourier (k i.succ) (w.2 i)) := by
     intro i
     exact fourier_sub _ _ _
   simp_rw [hsp]
@@ -70,9 +71,9 @@ theorem windowFourierModeShift_eq_globalWindowFourierMode_mul
       ((b - a)⁻¹ * (z.1 - a) : ℝ) =
         (b - a)⁻¹ * z.1 - (b - a)⁻¹ * a := by ring
   rw [htime]
-  change fourier (k 0)
+  change AddCircle.fourier (k 0)
       (((b - a)⁻¹ * z.1 - (b - a)⁻¹ * a : ℝ) : UnitAddCircle) *
-      (∏ i : Fin 3, fourier (k i.succ) (z.2 i)) = _
+      (∏ i : Fin 3, AddCircle.fourier (k i.succ) (z.2 i)) = _
   rw [show (((b - a)⁻¹ * z.1 - (b - a)⁻¹ * a : ℝ) : UnitAddCircle) =
       ((b - a)⁻¹ * z.1 : ℝ) - ((b - a)⁻¹ * a : ℝ) by
         rw [AddCircle.coe_sub], fourier_sub]

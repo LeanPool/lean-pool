@@ -40,7 +40,7 @@ private theorem sg_C₁_shiftConst (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → �
 /-- **The `gamma` field of `ShiftedBphzInputs`.** -/
 theorem shiftedBphzInputs_gamma.{u} (N : ℕ) (κ : Kappa) :
     ∀ {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → IsMollifier ρ' → ∀ {κbar θ : ℝ},
-    0 ≤ κbar → κbar ≤ κ.1 / 2 → 0 < θ → θ < κ.1 - κbar → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+    0 ≤ κbar → κbar ≤ κ.val / 2 → 0 < θ → θ < κ.val - κbar → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ GammaShiftBounds.{u} N ρ ρ' κ κbar θ q B C₀ := by
   intro ρ ρ' hρ hρ' κbar θ h0 h1 hθ hθκ q hq B hB
   obtain ⟨Cs, hCs, hs⟩ := gammaFull_entryShift_lintegral_le.{u} N hρ h0 h1 hq hB (κ := κ)

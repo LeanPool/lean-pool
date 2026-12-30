@@ -411,7 +411,7 @@ theorem abs_normalWeight_le (v : V) (x' : Ω.hyperplane) :
 
 /-- The normal weight is measurable. -/
 theorem measurable_normalWeight (v : V) : Measurable (Ω.normalWeight v) :=
-  ((continuous_subtype_val.measurable.comp Ω.measurable_gradPhi).inner measurable_const).sub
+  ((continuous_subtypeVal.measurable.comp Ω.measurable_gradPhi).inner measurable_const).sub
     measurable_const
 
 /-! ### The ray integral from the graph -/
@@ -708,8 +708,9 @@ theorem setIntegral_green_ofSchwartz {w₁ : 𝓢(V, ℂ)} (hw₁ : HasCompactSu
       ∫ x in Ω.domain, lineDeriv ℝ (fun y => w₁ y * w₂ y) x v := by
     refine integral_congr_ae (ae_restrict_of_ae ?_)
     rw [weakDerivL2_ofSchwartz, weakDerivL2_ofSchwartz, toL2_ofSchwartz, toL2_ofSchwartz]
-    filter_upwards [(∂_{v} w₁).coeFn_toLp 2 volume, (∂_{v} w₂).coeFn_toLp 2 volume,
-      w₁.coeFn_toLp 2 volume, w₂.coeFn_toLp 2 volume] with x h1 h2 h3 h4
+    filter_upwards [(∂_{v} w₁).coeFn_toLp two_ne_zero volume,
+      (∂_{v} w₂).coeFn_toLp two_ne_zero volume, w₁.coeFn_toLp two_ne_zero volume,
+      w₂.coeFn_toLp two_ne_zero volume] with x h1 h2 h3 h4
     rw [h1, h2, h3, h4, lineDeriv_mul_schwartz]
   have hg : ContDiff ℝ 1 fun y => w₁ y * w₂ y :=
     ((w₁.smooth ⊤).mul (w₂.smooth ⊤)).of_le (by exact_mod_cast le_top)
@@ -740,8 +741,9 @@ theorem setIntegral_green_besselPotentialSpace (U W : H^{1}(V)) (v : V) :
 `∫_Ω f_v g + f g_v = ∫_H Tr f · Tr g · n_v` with the traces of the trace theorem at `s = 1/2` and
 the normal weight `n_v = ⟪∇φ, v⟫ - ⟪v, e⟫`
 (`Rd.LipschitzGraph.setIntegral_green_besselPotentialSpace`). -/
-theorem setIntegral_green (f g : Lp ℂ 2 (volume : Measure V)) (hf : MemSobolev 1 f)
-    (hg : MemSobolev 1 g) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
+theorem setIntegral_green (f g : Lp ℂ 2 (volume : Measure V))
+    (hf : MemSobolev 1 (SeminormLp.ofLp f))
+    (hg : MemSobolev 1 (SeminormLp.ofLp g)) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
     (hfv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) f fv)
     (hgv : HasWeakLineDeriv ⊤ (fun _ : Fin 1 => v) g gv) :
     ∫ x in Ω.domain, fv x * g x + f x * gv x =

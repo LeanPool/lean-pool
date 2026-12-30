@@ -235,7 +235,7 @@ theorem scalarExtension_equiv_matrix [Fintype ι] [DecidableEq ι] [Finite κ]
       (LinearMap.toMatrix e f q).map (Rat.castHom ℝ) := by
   let _ := Fintype.ofFinite κ
   ext i j
-  simp only [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     hu, scalarExtension_basis_coordinates, Matrix.map_apply, Rat.coe_castHom]
 
 theorem scalarExtension_grid_of_height_one [Finite ι] [Finite κ]

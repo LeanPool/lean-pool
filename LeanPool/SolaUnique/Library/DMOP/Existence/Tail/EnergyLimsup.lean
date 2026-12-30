@@ -37,7 +37,7 @@ theorem DE1_int_carrier_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
     (hμ : (μ : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η) :
     ∫ x, φ (x : Fin n → ℝ) ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ η := by
   have hs : MeasurableSet (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ :=
-    (hK.measurableSet.preimage measurable_subtype_coe).compl
+    (hK.measurableSet.preimage measurable_subtypeVal).compl
   calc ∫ x, φ (x : Fin n → ℝ) ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω))
       ≤ ∫ x, (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ.indicator 1 x
           ∂(μ : Measure ↥(Problem.dirichlet.carrier Ω)) := by
@@ -298,12 +298,9 @@ theorem DE1_energy_step {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   rw [he]
   nlinarith
 
-/-- The energy limsup of the truncations: `limsup ∫ a(x, Dv_j)·Dv_j ≤ ∫ a(x, DV)·DV`, `v_j = T_M
-w_j`,
-`V = T_M u`. With cutoffs `ψ⁺, ψ⁻` at compact polar carriers of `μp, μm` and
-`Ψ = ψ⁺ + ψ⁻ - ψ⁺ψ⁻`: near the carriers the energy is small (`DE1_near_lim`, `DE1_near_neg`, and
-`∫ Ψ g·Dv_j → ∫ Ψ g·DV`, small), and away from them `DE1_away_le`. -/
-theorem DE1_energy_limsup {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+section EnergyLimsup
+
+variable {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {ν Λ : ℝ} (hν : 0 < ν) (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
@@ -346,9 +343,18 @@ theorem DE1_energy_limsup {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens 
       Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
     (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       Tendsto (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x)))
-    (hUg : ∀ k : ℝ, 0 < k → ∃ V : SobolevSpace Ω p,
-      (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        {x | |u x| < k}.indicator G)
+
+include hn hΩ hp hpn ha hν hΛ hk₀ hcoer hgrow hf hfjm hfjle hfjlim hg hρPm hρMm hiP hiM hP hM hw0
+  hw hC hu hG
+
+/-- The energy limsup of the truncations: `limsup ∫ a(x, Dv_j)·Dv_j ≤ ∫ a(x, DV)·DV`, `v_j = T_M
+w_j`,
+`V = T_M u`. With cutoffs `ψ⁺, ψ⁻` at compact polar carriers of `μp, μm` and
+`Ψ = ψ⁺ + ψ⁻ - ψ⁺ψ⁻`: near the carriers the energy is small (`DE1_near_lim`, `DE1_near_neg`, and
+`∫ Ψ g·Dv_j → ∫ Ψ g·DV`, small), and away from them `DE1_away_le`. -/
+theorem DE1_energy_limsup
+    (hUg : ∀ k : ℝ, 0 < k → ∃ V : SobolevSpace Ω p, (fun x => WithLp.ofLp (V.grad x))
+      =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] {x | |u x| < k}.indicator G)
     (hcarP : ∀ η : ℝ, 0 < η → ∃ K : Set (Fin n → ℝ), IsCompact K ∧
       K ⊆ (Ω : Set (Fin n → ℝ)) ∧ IsPolar p K ∧
       (μp : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η ∧
@@ -544,6 +550,8 @@ theorem DE1_energy_limsup {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens 
   exact DE1_energy_step hΩ hp ha hk₀ hgrow hg hEg hEg0 hY hpos (w j) (hw0 j) (hw j) (v j)
     (hv0 j) (hvg j) V hΨ.continuous hΨ01 hψa.continuous hψa01 hψb.continuous hψb01 hΨle hM0 hη
     hηε h1 h2 h3 h4 hgΨ hμp1 hμm1
+
+end EnergyLimsup
 
 end PLaplace.DMOP
 

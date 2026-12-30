@@ -104,6 +104,22 @@ private theorem four_le_ncard_extremePoints_of_rank_four (hX : PolytopeSet X) (G
       (G.nonempty_of_rank_eq_add_one (k := 3) hG)
   rwa [G.finrank_vectorSpan_of_rank_eq_add_one (k := 3) hG] at h
 
+/-- A four-dimensional polytope of charge one with seven vertices has type L: it has type E or L,
+and type E has six vertices. -/
+private theorem combEquiv_typeL_of_charge_eq_one {Y : Set E} (hY : PolytopeSet Y)
+    (hY4 : finrank ℝ (vectorSpan ℝ Y) = 4) (hcY : charge Y = 1)
+    (hY7 : (extremePoints ℝ Y).ncard = 7) :
+    CombEquiv Y (pyrModel 1 (simplexModel 2 ×ˢ simplexModel 1)) := by
+  rcases hY.combEquiv_of_charge_eq_one hY4 hcY (by omega) with hE | hL
+  · exfalso
+    have hM : PolytopeSet (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1)) :=
+      polytopeSet_pyrModel ((polytopeSet_simplexModel 1).prod (polytopeSet_simplexModel 1)) 2
+    have h1 := hE.natCard_rank_eq hY hM 1
+    rw [hY.natCard_rank_eq_one, hM.natCard_rank_eq_one,
+      ncard_extremePoints_pyrModel_simplexModel_prod] at h1
+    omega
+  · exact hL
+
 /-- **Part (c), Steps 6-8**. Let `X` be a polytope of dimension `4` with
 eight vertices and charge at most `3`, and `R` a facet of the type of the prism `Δ₂ × Δ₁` such that
 every square `Q` of `R` (a face of rank `3` with four vertices) lies in a facet `G ≠ R` with five
@@ -152,8 +168,7 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
     have hC3 : C.rank = 3 := by
       by_contra hne
       have := Face.ncard_extremePoints_le_two hRpoly C (by omega)
-      change (extremePoints ℝ ((G : Set E) ∩ R)).ncard ≤ 2 at this
-      omega
+      change (extremePoints ℝ ((G : Set E) ∩ R)).ncard ≤ 2 at this; omega
     refine ⟨C, rfl, hC3, ?_⟩
     rcases h34 C hC3 with h | h
     · exact h
@@ -177,10 +192,12 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
     by_contra! hcon
     have hle := Nat.card_le_card_of_injective
       (fun G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} ↦
-        (⟨G.1, G.2.1, G.1.isFaceOf.convex.segment_subset G.2.2 (hcon G.1 G.2.1 G.2.2)⟩ :
+        (⟨G.val, G.property.1,
+            G.val.isFaceOf.convex.segment_subset G.property.2
+                (hcon G.val G.property.1 G.property.2)⟩ :
           {G : Face X // G.rank = 4 ∧ segment ℝ w a ⊆ G}))
       fun G G' h ↦ Subtype.ext
-        (congrArg (fun K : {G : Face X // G.rank = 4 ∧ segment ℝ w a ⊆ G} ↦ K.1) h)
+        (congrArg (fun K : {G : Face X // G.rank = 4 ∧ segment ℝ w a ⊆ G} ↦ K.val) h)
     have h1 : (Nat.card {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)} : ℤ) ≤
         Nat.card {G : Face X // G.rank = 4 ∧ segment ℝ w a ⊆ G} := by exact_mod_cast hle
     rw [hβ, hδ] at h1
@@ -243,8 +260,7 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
             omega
           exact haG₀ (hG₀G ▸ haG)
         · -- `V(T) ∩ V(T') = ∅`: `a` is the only neighbour of `w` in `G`
-          have hN : {z | IsEdge (G : Set E) w z} ⊆ {a} := by
-            intro z hz
+          have hN : {z | IsEdge (G : Set E) w z} ⊆ {a} := fun z hz => by
             have hzV := IsEdge.mem_extremePoints_right hz
             have hwz := (isEdge_face_iff G hwG (mem_extremePoints_face.1 hzV).1).1 hz
             rcases hVG G hzV with h | h | h
@@ -274,12 +290,10 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
         fun v hv ↦ (hVG G hv).resolve_left fun h ↦ haG (h ▸ (mem_extremePoints_face.1 hv).1)
       have hle := (ncard_le_ncard hVG' ((hfin G).insert w)).trans (ncard_insert_le _ _)
       obtain ⟨T, hTG, -, hT3⟩ := htrace G hG hwG (by omega)
-      rw [← hTG, hT3] at hle
-      omega
+      rw [← hTG, hT3] at hle; omega
   -- Step 8: unstack `w`; the remaining polytope `Y` has seven vertices and fifteen edges
   have hns : (extremePoints ℝ X).ncard ≠ finrank ℝ (vectorSpan ℝ X) + 1 := by
-    rw [h8, h4]
-    norm_num
+    rw [h8, h4]; norm_num
   have hsimple : Nat.card {G : Face X // G.rank = 2 ∧ w ∈ (G : Set E)} =
       finrank ℝ (vectorSpan ℝ X) := by
     rw [hdeg, h4]
@@ -313,16 +327,7 @@ theorem exists_isStacking_of_prismPacket (hX : PolytopeSet X)
     unfold charge
     rw [hcount] at hf1
     omega
-  -- `Y` has type E or L, and type E has six vertices
-  rcases hY.combEquiv_of_charge_eq_one hY4 hcY (by omega) with hE | hL
-  · exfalso
-    have hM : PolytopeSet (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1)) :=
-      polytopeSet_pyrModel ((polytopeSet_simplexModel 1).prod (polytopeSet_simplexModel 1)) 2
-    have h1 := hE.natCard_rank_eq hY hM 1
-    rw [hY.natCard_rank_eq_one, hM.natCard_rank_eq_one,
-      ncard_extremePoints_pyrModel_simplexModel_prod] at h1
-    omega
-  · exact hL
+  exact combEquiv_typeL_of_charge_eq_one hY hY4 hcY (by omega)
 
 end PolytopeSet
 

@@ -50,7 +50,7 @@ theorem boundary_components_meet_old_vertices {S : Type*} [TopologicalSpace S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t))
     (hLn : HasNoIsolatedVertices L) :

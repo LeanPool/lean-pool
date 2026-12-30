@@ -363,14 +363,14 @@ private theorem mix_cons (u v w : Mon m) (i : Letter m) :
 theorem mix_high (u v w p q : Mon m) (h : v.card + w.card ≤ q.card) :
     (mix F u v w).coeff (p, q) = if (u, v + w) = (p, q) then 1 else 0 := by
   induction w using Multiset.induction_on generalizing u v with
-  | empty => simp [mix, mon, Finsupp.single_apply]
+  | empty => simp [mix, mon, Finsupp.single_apply, eq_comm (a := p), eq_comm (a := q)]
   | cons i w ih =>
     have hne : (i ::ₘ u, v + w) ≠ (p, q) := by
       intro he
       have he' := congrArg (fun z => z.2.card) he
       simp at he' h
       omega
-    rw [mix_cons, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ih, ih, ite_eq_right hne, zero_add]
+    rw [mix_cons, AddMonoidAlgebra.coeff_add, add_apply, ih, ih, ite_eq_right hne, zero_add]
     · simp
     all_goals simp at h ⊢; omega
 
@@ -381,7 +381,7 @@ theorem mix_low (u v w p q : Mon m) (h : q.card < v.card) :
     have : v ≠ q := by rintro rfl; exact lt_irrefl _ h
     simp [mix, mon, this]
   | cons i w ih =>
-    rw [mix_cons, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ih _ _ h, ih, add_zero]
+    rw [mix_cons, AddMonoidAlgebra.coeff_add, add_apply, ih _ _ h, ih, add_zero]
     simp; omega
 
 /-- Indexes the part by the coordinates of `Word m (a + b - t.val) × Word m t.val`. -/
@@ -449,7 +449,8 @@ private theorem changeVar_spec {a b : ℕ} (z : Word m a × Word m b) :
   (expand_mix F z.1 z.2).choose_spec.symm
 
 private def read (F : Type) [Field F] {a b : ℕ} (z : Word m a × Word m b) : Poly F m →ₗ[F] F :=
-  (Finsupp.lapply (z.1.val, z.2.val)).comp (AddMonoidAlgebra.coeffLinearEquiv F).toLinearMap
+  (FunLike.evalLinearMap F (_ →₀ F) (z.1.val, z.2.val)).comp
+    (AddMonoidAlgebra.coeffLinearEquiv F).toLinearMap
 
 private theorem read_old {a b : ℕ} (z y : Word m a × Word m b) :
     read F z (old F y) = if y = z then 1 else 0 := by

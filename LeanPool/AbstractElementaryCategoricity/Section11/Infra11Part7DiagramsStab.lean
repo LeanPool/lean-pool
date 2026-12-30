@@ -88,8 +88,8 @@ theorem Jump.false (ι₀ : Type u) (J : ∀ θ : Cardinal.{u}, A.Jump ι₀ θ)
     rw [← Cardinal.mk_ne_zero_iff, hΩ]
     exact (pos_of_gt (Order.lt_succ B')).ne'
   let t : Ω → Cardinal.{u} := wellFounded_lt.fix
-    (fun ξ rec => θb ⊔ ⨆ η : {η : Ω // η < ξ}, (J (rec η.1 η.2)).γ)
-  have ht : ∀ ξ, t ξ = θb ⊔ ⨆ η : {η : Ω // η < ξ}, (J (t η.1)).γ :=
+    (fun ξ rec => θb ⊔ ⨆ η : {η : Ω // η < ξ}, (J (rec η.val η.property)).γ)
+  have ht : ∀ ξ, t ξ = θb ⊔ ⨆ η : {η : Ω // η < ξ}, (J (t η.val)).γ :=
     fun ξ => wellFounded_lt.fix_eq _ ξ
   have hθt : ∀ ξ, θb ≤ t ξ := fun ξ => by
     rw [ht ξ]
@@ -97,7 +97,7 @@ theorem Jump.false (ι₀ : Type u) (J : ∀ θ : Cardinal.{u}, A.Jump ι₀ θ)
   have hchain : ∀ η ξ : Ω, η < ξ → (J (t η)).γ ≤ t ξ := by
     intro η ξ h
     rw [ht ξ]
-    exact le_trans (le_ciSup (f := fun η : {η : Ω // η < ξ} => (J (t η.1)).γ)
+    exact le_trans (le_ciSup (f := fun η : {η : Ω // η < ξ} => (J (t η.val)).γ)
       bddAbove_of_small ⟨η, h⟩) le_sup_right
   let Jx : ∀ ξ : Ω, A.Jump ι₀ (t ξ) := fun ξ => J (t ξ)
   obtain ⟨lam, hlam, hlamE⟩ := A.eligible_unbounded (⨆ ξ : Ω, (Jx ξ).γ)
@@ -276,7 +276,7 @@ theorem exists_stab (σ : Cardinal.{u}) :
     have : Nonempty (Set.range xs) := ⟨⟨xs (Classical.arbitrary α), _, rfl⟩⟩
     have hsurj : Function.Surjective (Function.invFun inj) :=
       Function.invFun_surjective inj.injective
-    choose s hs using fun k : ι₀ => (Function.invFun inj k).2
+    choose s hs using fun k : ι₀ => (Function.invFun inj k).property
     choose q hq using fun a : α => hsurj ⟨xs a, a, rfl⟩
     have hxq : ∀ a, xs (s (q a)) = xs a := fun a => by rw [hs, hq]
     have hyq : ∀ a, ys (s (q a)) = ys a := fun a => (hc.ker _ _).mp (hxq a)
@@ -307,15 +307,15 @@ noncomputable def theta1 (σ : Cardinal.{u}) : Cardinal.{u} :=
 /-- **The stabilization bound** (`AEC/Section5/text.md:122`: "take stabilization bounds"),
 made monotone: the supremum of the thresholds at all sizes up to `σ`. -/
 noncomputable def Theta (σ : Cardinal.{u}) : Cardinal.{u} :=
-  ⨆ τ : Set.Iic σ, A.theta1 τ.1
+  ⨆ τ : Set.Iic σ, A.theta1 τ.val
 
 theorem theta1_le_Theta {τ σ : Cardinal.{u}} (h : τ ≤ σ) : A.theta1 τ ≤ A.Theta σ :=
-  le_ciSup (f := fun τ : Set.Iic σ => A.theta1 τ.1) bddAbove_of_small ⟨τ, h⟩
+  le_ciSup (f := fun τ : Set.Iic σ => A.theta1 τ.val) bddAbove_of_small ⟨τ, h⟩
 
 theorem Theta_mono : Monotone A.Theta := by
   intro σ σ' h
   have : Nonempty (Set.Iic σ) := ⟨⟨σ, Set.mem_Iic.mpr le_rfl⟩⟩
-  exact ciSup_le fun τ => A.theta1_le_Theta (le_trans τ.2 h)
+  exact ciSup_le fun τ => A.theta1_le_Theta (le_trans τ.property h)
 
 theorem le_Theta (σ : Cardinal.{u}) : σ ≤ A.Theta σ :=
   (le_sup_left.trans le_sup_left).trans (A.theta1_le_Theta le_rfl)

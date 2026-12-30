@@ -800,7 +800,7 @@ theorem exists_envelope_gridScaleSeries_homogenizationInput
   have hd : d ≠ 0 := (Provider.Orlicz.dim_pos_of_model M).ne'
   have heps0 : 0 < epsilon := hepsilon.1
   have hgamma0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hA1 : (0 : ℝ) < epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma := by positivity
   have hA2 : (0 : ℝ) < epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹)) := by
     positivity

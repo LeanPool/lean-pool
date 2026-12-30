@@ -480,7 +480,7 @@ theorem lieBCH_sub_coordinates_bound {ι L : Type*} [Fintype ι]
     bchCoordinatePolynomial_eval_over e c hstructure s x (-y) k
   have hevalw : aeval w P = e.repr (lieBCH s y (-y)) k :=
     bchCoordinatePolynomial_eval_over e c hstructure s y (-y) k
-  rw [hevalv, hevalw, hyneg, map_zero, Finsupp.zero_apply, sub_zero] at h
+  rw [hevalv, hevalw, hyneg, map_zero, zero_apply, sub_zero] at h
   have hcard := polynomial_support_card_le P hdegree
   apply h.trans
   dsimp only [bchBoxCoordinateBound]
@@ -571,7 +571,7 @@ theorem bchProductCoordinatePolynomial_eval {L : Type*} [LieRing L] [LieAlgebra 
   rw [lieBCHList_bracket_formula s hnil]
   simp only [bchProductCoordinatePolynomial, map_sum, map_mul, aeval_C,
     Algebra.algebraMap_self, RingHom.id_apply, dynkinCoordinatePolynomial_eval,
-    map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]
+    map_smul, FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul]
 
 theorem bchProductCoordinatePolynomial_eval_over {R L : Type*} [CommRing R] [Algebra ℚ R]
     [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]

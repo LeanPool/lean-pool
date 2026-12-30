@@ -30,7 +30,7 @@ namespace PathLaws.Polymer.OCY.TodaBridgeNormalization
 private theorem finite_time (a b : ℝ) :
     IsFiniteMeasure ((volume : Measure ℝ).comap (Subtype.val : Set.Icc a b → ℝ)) := by
   constructor
-  rw [comap_subtype_coe_apply measurableSet_Icc, Subtype.coe_image_univ]
+  rw [comap_subtypeVal_apply measurableSet_Icc, Subtype.coe_image_univ]
   exact measure_Icc_lt_top
 
 /-- Compact-time weight properties via `ContinuousOn.integrableOn_compact` and
@@ -96,7 +96,7 @@ theorem normalized_product {A X : Type*} [MeasurableSpace A] [MeasurableSpace X]
   -- Normalize the positive top weight with the accepted tilted-kernel construction.
   let κ := Kernel.const A ν
   let w : A → X → ℝ≥0 := fun a x => ⟨f a x, (hfp a x).le⟩
-  have hw : Measurable (Function.uncurry w) := hf.subtype_mk
+  have hw : Measurable (Function.uncurry w) := hf.nnreal_mk
   have hwp : ∀ a x, 0 < w a x := fun a x => hfp a x
   have hwb : ∀ a x, w a x ≤ 1 := fun a x => hfb a x
   have hwreal (a x) : (w a x : ℝ≥0∞) = ENNReal.ofReal (f a x) :=

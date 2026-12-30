@@ -109,7 +109,7 @@ theorem ginibreNegativeTest_lipschitz : ∃ K : ℝ≥0, LipschitzWith K ginibre
     hl.comp (LipschitzWith.id.neg : LipschitzWith 1 (fun x : ℝ => -x))
   have he : (⟨max B 0, le_max_right _ _⟩ * (1 : ℝ≥0)) =
       (⟨max B 0, le_max_right _ _⟩ : ℝ≥0) := by
-    apply Subtype.ext
+    apply NNReal.eq
     change max B 0 * 1 = max B 0
     ring
   rw [he] at hcomp

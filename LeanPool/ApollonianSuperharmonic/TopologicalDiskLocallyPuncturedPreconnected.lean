@@ -213,7 +213,7 @@ private theorem disk_locally_punctured_preconnected
     intro x hx
     have hxball : (x : Real × Real) ∈ Metric.ball (d : Real × Real) e :=
       Metric.closedBall_subset_ball hδe (hRball hx)
-    have hximage := heU ⟨hxball, x.2⟩
+    have hximage := heU ⟨hxball, x.property⟩
     rcases hximage with ⟨y, hyU, hyx⟩
     exact Subtype.coe_injective hyx ▸ hyU
   have hVnhds : V ∈ nhds d := by

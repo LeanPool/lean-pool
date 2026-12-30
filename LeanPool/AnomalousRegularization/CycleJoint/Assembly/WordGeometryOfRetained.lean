@@ -616,7 +616,7 @@ theorem wordLevel_rel_source {D : ℕ} (K : ι → ℕ) {a b : ℝ} (ϖ ρ : ℝ
       (Sop x Yc) (s'.F x)) :
     WordLevelRel K a b (blockWordLetters ML SL wd) X₀ δ j s s' := by
   intro x
-  have hjlt : j.val < wd.reverse.length := by rw [List.length_reverse]; exact j.2
+  have hjlt : j.val < wd.reverse.length := by rw [List.length_reverse]; exact j.isLt
   have hlj : blockWordLetters ML SL wd j = SL := by
     simp only [blockWordLetters]
     rw [← List.getD_eq_getElem _ false hjlt, hc, ite_eq_left rfl]
@@ -655,7 +655,7 @@ theorem wordLevel_rel_metric {D : ℕ} (K : ι → ℕ) {a b : ℝ} (ϖ ρ : ℝ
       (Dop x (Yc x)) (s'.F x)) :
     WordLevelRel K a b (blockWordLetters ML SL wd) X₀ δ j s s' := by
   intro x
-  have hjlt : j.val < wd.reverse.length := by rw [List.length_reverse]; exact j.2
+  have hjlt : j.val < wd.reverse.length := by rw [List.length_reverse]; exact j.isLt
   have hlj : blockWordLetters ML SL wd j = ML := by
     simp only [blockWordLetters]
     rw [← List.getD_eq_getElem _ false hjlt, ite_eq_right hc]

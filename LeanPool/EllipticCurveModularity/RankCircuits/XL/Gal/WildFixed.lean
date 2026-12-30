@@ -68,7 +68,8 @@ lemma wild_card (hne : q ≠ p) :
   obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp (wild_p_group hd)
   rw [hn, Nat.cast_pow]
   exact pow_ne_zero _ fun h => hne (Subtype.ext
-    ((Nat.prime_dvd_prime_iff_eq p.2 q.2).mp ((ZMod.natCast_eq_zero_iff ..).mp h)).symm)
+    ((Nat.prime_dvd_prime_iff_eq p.property q.property).mp
+        ((ZMod.natCast_eq_zero_iff ..).mp h)).symm)
 
 lemma fix_average {ι : Type} [Fintype ι] (u : ι → sl p) (hc : (Fintype.card ι : ZMod p) ≠ 0)
     (g : GLoc q) (e : ι → ι) (he : Function.Injective e)

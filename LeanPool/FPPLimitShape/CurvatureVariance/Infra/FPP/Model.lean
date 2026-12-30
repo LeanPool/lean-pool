@@ -117,9 +117,10 @@ theorem walkCost_eq_sum_fun {u v : Vertex m} (p : (latticeGraph m).Walk u v) :
 theorem injective_dartEdge {u v : Vertex m} (p : (latticeGraph m).Walk u v)
     (hnodup : p.edges.Nodup) : Function.Injective (dartEdge p) := by
   intro i j hij
-  have h : (dartEdge p i).1 = (dartEdge p j).1 := congrArg Subtype.val hij
+  have h : (dartEdge p i).val = (dartEdge p j).val := congrArg Subtype.val hij
   have hl : p.edges.length = p.darts.length := by simp
-  have h2 : p.edges[i.1]'(by rw [hl]; exact i.2) = p.edges[j.1]'(by rw [hl]; exact j.2) := by
+  have h2 : p.edges[i.val]'(by rw [hl]; exact i.isLt) = p.edges[j.val]'(by rw [hl]; exact j.isLt) :=
+      by
     simpa [dartEdge, SimpleGraph.Walk.edges] using h
   exact Fin.ext ((hnodup.getElem_inj_iff).1 h2)
 

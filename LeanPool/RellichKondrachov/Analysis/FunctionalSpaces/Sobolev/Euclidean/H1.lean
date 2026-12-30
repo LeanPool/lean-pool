@@ -127,30 +127,30 @@ lemma memLp_grad_of_mem_C1c {f : E → ℝ} (hf : f ∈ C1c (E := E)) :
 
 /-- The `L²` class of a `C¹` compactly supported function. -/
 noncomputable def toL2 (f : ↥(C1c (E := E))) : L2ℝ (μ := μ) :=
-  (memLp_of_mem_C1c (μ := μ) (E := E) f.2).toLp f.1
+  (memLp_of_mem_C1c (μ := μ) (E := E) f.property).toLp f.val
 
 /-- The `L²` class of the gradient of a `C¹` compactly supported function. -/
 noncomputable def toL2Grad (f : ↥(C1c (E := E))) : L2E (μ := μ) :=
-  (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.2).toLp (grad (E := E) f.1)
+  (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.property).toLp (grad (E := E) f.val)
 
 omit [CompleteSpace E] in
 private lemma toL2_add (f g : ↥(C1c (E := E))) :
     toL2 (μ := μ) (E := E) (f + g) =
       toL2 (μ := μ) (E := E) f + toL2 (μ := μ) (E := E) g := by
   apply Lp.ext
-  have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.1 :=
-    (memLp_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
-  have hg : (toL2 (μ := μ) (E := E) g : E → ℝ) =ᵐ[μ] g.1 :=
-    (memLp_of_mem_C1c (μ := μ) (E := E) g.2).coeFn_toLp
-  have hfg : (toL2 (μ := μ) (E := E) (f + g) : E → ℝ) =ᵐ[μ] (f.1 + g.1) :=
-    (memLp_of_mem_C1c (μ := μ) (E := E) (f + g).2).coeFn_toLp
+  have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.val :=
+    (memLp_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
+  have hg : (toL2 (μ := μ) (E := E) g : E → ℝ) =ᵐ[μ] g.val :=
+    (memLp_of_mem_C1c (μ := μ) (E := E) g.property).coeFn_toLp
+  have hfg : (toL2 (μ := μ) (E := E) (f + g) : E → ℝ) =ᵐ[μ] (f.val + g.val) :=
+    (memLp_of_mem_C1c (μ := μ) (E := E) (f + g).property).coeFn_toLp
   -- Both sides agree a.e. with `f + g`.
   refine hfg.trans ?_
   filter_upwards [Lp.coeFn_add (toL2 (μ := μ) (E := E) f) (toL2 (μ := μ) (E := E) g), hf, hg]
     with x hxadd hxf hxg
   -- Rewrite both sides in terms of pointwise evaluation.
   calc
-    f.1 x + g.1 x =
+    f.val x + g.val x =
         (toL2 (μ := μ) (E := E) f : E → ℝ) x +
           (toL2 (μ := μ) (E := E) g : E → ℝ) x := by
       simp [hxf, hxg]
@@ -161,10 +161,10 @@ omit [CompleteSpace E] in
 private lemma toL2_smul (c : ℝ) (f : ↥(C1c (E := E))) :
     toL2 (μ := μ) (E := E) (c • f) = c • toL2 (μ := μ) (E := E) f := by
   apply Lp.ext
-  have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.1 :=
-    (memLp_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
-  have hcf : (toL2 (μ := μ) (E := E) (c • f) : E → ℝ) =ᵐ[μ] (c • f.1) :=
-    (memLp_of_mem_C1c (μ := μ) (E := E) (c • f).2).coeFn_toLp
+  have hf : (toL2 (μ := μ) (E := E) f : E → ℝ) =ᵐ[μ] f.val :=
+    (memLp_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
+  have hcf : (toL2 (μ := μ) (E := E) (c • f) : E → ℝ) =ᵐ[μ] (c • f.val) :=
+    (memLp_of_mem_C1c (μ := μ) (E := E) (c • f).property).coeFn_toLp
   refine hcf.trans ?_
   filter_upwards [Lp.coeFn_smul c (toL2 (μ := μ) (E := E) f), hf] with x hxsmul hxf
   simp [Pi.smul_apply, hxsmul, hxf]
@@ -179,26 +179,26 @@ private lemma toL2Grad_add (f g : ↥(C1c (E := E))) :
     toL2Grad (μ := μ) (E := E) (f + g) =
       toL2Grad (μ := μ) (E := E) f + toL2Grad (μ := μ) (E := E) g := by
   apply Lp.ext
-  have hf : (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.1 :=
-    (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
-  have hg : (toL2Grad (μ := μ) (E := E) g : E → E) =ᵐ[μ] grad (E := E) g.1 :=
-    (memLp_grad_of_mem_C1c (μ := μ) (E := E) g.2).coeFn_toLp
+  have hf : (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.val :=
+    (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
+  have hg : (toL2Grad (μ := μ) (E := E) g : E → E) =ᵐ[μ] grad (E := E) g.val :=
+    (memLp_grad_of_mem_C1c (μ := μ) (E := E) g.property).coeFn_toLp
   have hfg :
-      (toL2Grad (μ := μ) (E := E) (f + g) : E → E) =ᵐ[μ] grad (E := E) (f.1 + g.1) :=
-    (memLp_grad_of_mem_C1c (μ := μ) (E := E) (f + g).2).coeFn_toLp
+      (toL2Grad (μ := μ) (E := E) (f + g) : E → E) =ᵐ[μ] grad (E := E) (f.val + g.val) :=
+    (memLp_grad_of_mem_C1c (μ := μ) (E := E) (f + g).property).coeFn_toLp
   refine hfg.trans ?_
   filter_upwards [Lp.coeFn_add (toL2Grad (μ := μ) (E := E) f) (toL2Grad (μ := μ) (E := E) g), hf,
     hg] with x hxadd hxf hxg
-  have hdf : DifferentiableAt ℝ f.1 x :=
-    (f.2.1.differentiable one_ne_zero).differentiableAt
-  have hdg : DifferentiableAt ℝ g.1 x :=
-    (g.2.1.differentiable one_ne_zero).differentiableAt
+  have hdf : DifferentiableAt ℝ f.val x :=
+    (f.property.1.differentiable one_ne_zero).differentiableAt
+  have hdg : DifferentiableAt ℝ g.val x :=
+    (g.property.1.differentiable one_ne_zero).differentiableAt
   -- Rewrite in terms of pointwise evaluation and use linearity of `grad`.
   have hgrad :
-      grad (E := E) (f.1 + g.1) x = grad (E := E) f.1 x + grad (E := E) g.1 x := by
+      grad (E := E) (f.val + g.val) x = grad (E := E) f.val x + grad (E := E) g.val x := by
     simp [grad, fderiv_add hdf hdg, map_add]
   calc
-    grad (E := E) (f.1 + g.1) x = grad (E := E) f.1 x + grad (E := E) g.1 x := hgrad
+    grad (E := E) (f.val + g.val) x = grad (E := E) f.val x + grad (E := E) g.val x := hgrad
     _ =
         (toL2Grad (μ := μ) (E := E) f : E → E) x +
           (toL2Grad (μ := μ) (E := E) g : E → E) x := by
@@ -211,19 +211,19 @@ private lemma toL2Grad_add (f g : ↥(C1c (E := E))) :
 private lemma toL2Grad_smul (c : ℝ) (f : ↥(C1c (E := E))) :
     toL2Grad (μ := μ) (E := E) (c • f) = c • toL2Grad (μ := μ) (E := E) f := by
   apply Lp.ext
-  have hf : (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.1 :=
-    (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.2).coeFn_toLp
+  have hf : (toL2Grad (μ := μ) (E := E) f : E → E) =ᵐ[μ] grad (E := E) f.val :=
+    (memLp_grad_of_mem_C1c (μ := μ) (E := E) f.property).coeFn_toLp
   have hcf :
-      (toL2Grad (μ := μ) (E := E) (c • f) : E → E) =ᵐ[μ] grad (E := E) (c • f.1) :=
-    (memLp_grad_of_mem_C1c (μ := μ) (E := E) (c • f).2).coeFn_toLp
+      (toL2Grad (μ := μ) (E := E) (c • f) : E → E) =ᵐ[μ] grad (E := E) (c • f.val) :=
+    (memLp_grad_of_mem_C1c (μ := μ) (E := E) (c • f).property).coeFn_toLp
   refine hcf.trans ?_
   filter_upwards [Lp.coeFn_smul c (toL2Grad (μ := μ) (E := E) f), hf] with x hxsmul hxf
-  have hdf : DifferentiableAt ℝ f.1 x :=
-    (f.2.1.differentiable one_ne_zero).differentiableAt
-  have hgrad : grad (E := E) (c • f.1) x = c • grad (E := E) f.1 x := by
+  have hdf : DifferentiableAt ℝ f.val x :=
+    (f.property.1.differentiable one_ne_zero).differentiableAt
+  have hgrad : grad (E := E) (c • f.val) x = c • grad (E := E) f.val x := by
     simp [grad, fderiv_const_smul hdf, map_smul]
   calc
-    grad (E := E) (c • f.1) x = c • grad (E := E) f.1 x := hgrad
+    grad (E := E) (c • f.val) x = c • grad (E := E) f.val x := hgrad
     _ = c • (toL2Grad (μ := μ) (E := E) f : E → E) x := by
       simp [hxf]
     _ = ((c • toL2Grad (μ := μ) (E := E) f : L2E (μ := μ)) : E → E) x := by

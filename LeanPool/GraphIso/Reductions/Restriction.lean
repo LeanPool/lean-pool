@@ -46,7 +46,7 @@ variable (hW : IsInvariant G W) (e : α ≃ W)
 
 /-- The restriction of `g ∈ G` to the invariant window, as a permutation of `W`. -/
 def restrictPermW (g : G) : Perm W :=
-  (g : Perm Ω).subtypePerm fun _ => hW.apply_mem_iff g.2
+  (g : Perm Ω).subtypePerm fun _ => hW.apply_mem_iff g.property
 
 /-- The action of `G` on the invariant window `W`, transported to `α` along `e`. -/
 def restrictHom : G →* Perm α where
@@ -79,10 +79,10 @@ theorem restrictHom_eq_one_iff (g : G) :
   simp only [Perm.coe_one, id_eq]
   constructor
   · intro h
-    refine ⟨g.2, fun u hu => ?_⟩
+    refine ⟨g.property, fun u hu => ?_⟩
     simpa using h (e.symm ⟨u, hu⟩)
   · rintro ⟨-, h⟩ j
-    exact h _ (e j).2
+    exact h _ (e j).property
 
 theorem map_ker_restrictHom :
     (restrictHom hW e).ker.map G.subtype = pointwiseStab G W := by
@@ -101,7 +101,7 @@ theorem matches_restrict (g : G) (x y : Ω → β) :
   simp only [Matches, Set.mem_univ, true_implies, restrictHom_apply]
   constructor
   · intro h j
-    exact h _ (e j).2
+    exact h _ (e j).property
   · intro h u hu
     simpa using h (e.symm ⟨u, hu⟩)
 
@@ -152,7 +152,7 @@ theorem iso_one_eq_of_restrict {τ' : Perm α} {H' : Subgroup (Perm α)}
     ext π
     constructor
     · rintro ⟨g, hg, rfl⟩
-      exact ⟨g, g.2, hg, rfl⟩
+      exact ⟨g, g.property, hg, rfl⟩
     · rintro ⟨l, hl, hlL, rfl⟩
       exact ⟨⟨l, hl⟩, hlL, rfl⟩
   have hH' : H' = (Subgroup.closure LG).map ρ := by
@@ -181,7 +181,7 @@ theorem iso_one_eq_of_restrict {τ' : Perm α} {H' : Subgroup (Perm α)}
     have hg : g ∈ G := by
       have : g = τ * g' := by rw [Subgroup.coe_subtype] at hgg'; rw [hgg']; group
       rw [this]
-      exact mul_mem hτ g'.2
+      exact mul_mem hτ g'.property
     refine ⟨hg, ?_⟩
     rw [mem_leftCoset_iff, SetLike.mem_coe]
     have he : (⟨τ, hτ⟩⁻¹ * ⟨g, hg⟩ : G) = g' := Subtype.ext (by simpa using hgg'.symm)

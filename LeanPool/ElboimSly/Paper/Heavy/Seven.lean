@@ -71,7 +71,7 @@ theorem es6_seven_of_blockprob {Pe : Measure Ω} {t₀ : ℝ} {n : ℕ} (hn : 1 
   set x : ℝ := indDelta d ^ 3 * (n : ℝ) ^ 3 with hx
   have h5 : ((5 ^ (d * (n + 1)) : ℕ) : ℝ) ≤ Real.exp (x / 2) := by
     have : ((5 ^ (d * (n + 1)) : ℕ) : ℝ) = Real.exp (d * ((n : ℝ) + 1) * Real.log 5) := by
-      have h := Real.exp_nat_mul (Real.log 5) (d * (n + 1))
+      have h := Real.exp_natCast_mul (d * (n + 1)) (Real.log 5)
       rw [Real.exp_log (by norm_num)] at h
       push_cast at h ⊢
       rw [h]

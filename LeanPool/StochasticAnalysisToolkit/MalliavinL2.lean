@@ -197,10 +197,11 @@ theorem comap_restrict_congr {p q : ι → Prop} (h : ∀ j, p j ↔ q j) :
       MeasurableSpace.comap (fun (x : ∀ i, Ω i) (j : Subtype p) => x j) MeasurableSpace.pi ≤
         MeasurableSpace.comap (fun (x : ∀ i, Ω i) (j : Subtype q) => x j) MeasurableSpace.pi := by
     intro p q h
-    have he : Measurable fun (y : ∀ j : Subtype q, Ω j) (j : Subtype p) => y ⟨j, h j j.2⟩ :=
+    have he : Measurable
+        (fun (y : ∀ j : Subtype q, Ω j) (j : Subtype p) => y ⟨j, h j j.property⟩) :=
       Measurable.of_eval fun j => measurable_pi_apply _
     rw [show (fun (x : ∀ i, Ω i) (j : Subtype p) => x j) =
-        (fun (y : ∀ j : Subtype q, Ω j) (j : Subtype p) => y ⟨j, h j j.2⟩) ∘
+        (fun (y : ∀ j : Subtype q, Ω j) (j : Subtype p) => y ⟨j, h j j.property⟩) ∘
           (fun (x : ∀ i, Ω i) (j : Subtype q) => x j) from rfl, ← MeasurableSpace.comap_comp]
     exact MeasurableSpace.comap_mono he.comap_le
   exact le_antisymm (key fun j => (h j).1) (key fun j => (h j).2)

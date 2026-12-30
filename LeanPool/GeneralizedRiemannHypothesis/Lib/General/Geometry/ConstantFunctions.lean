@@ -43,7 +43,8 @@ lemma exists_ideal_le_ker_iff_factors {S} [CommRing S] {X Z} i [@IsClosedImmersi
   Algebra.FinitePresentation.ker_fG_of_surjective (mkₐ S I), (e.inv_comp_eq.2 he).subst,
   (LocallyOfFinitePresentation.SpecMap_iff (ofHom _)).1], fun _ _ _ ↦
   le_ker_iff_factors.trans ⟨.imp'
-  (· ≫ e.2 ≫ fst ..) (by grind [condition]), (⟨lift _ _ ·.choose_spec ≫ e.1, by grind [lift_snd]⟩)⟩⟩
+  (· ≫ e.inv ≫ fst ..) (by grind [condition]),
+    (⟨lift _ _ ·.choose_spec ≫ e.hom, by grind [lift_snd]⟩)⟩⟩
 
 open GrothendieckTopology Sheaf Precoverage CartesianMonoidalCategory AddGrpObj
 
@@ -75,14 +76,14 @@ def HasConstFunctions {X S : Scheme} (s : X ⟶ S) := ∀ c B x y, x ≫ s = y �
 /-- Let A be an abelian variety over a field k and X = A ×_k Spec C. A function regular on all
 of X takes equal values at any two ring-valued points with the same image in Spec C. -/
 lemma hasConstFunctions_of_isPullback {k} [Field k] {A} [@IsAbelianScheme (Spec ⟨k⟩) A]
-  [IsIntegral A.1] {X C p s q} (H : IsPullback p s A.hom (Y := Spec C) q) :
+  [IsIntegral A.left] {X C p s q} (H : IsPullback p s A.hom (Y := Spec C) q) :
   @HasConstFunctions X _ s := fun _ _ x y ↦ by
   let := (isField_of_universallyClosed _ A.hom).toField
   grind [(((isIso_pushoutSection_iff H landsIn_top le_rfl (by simp)).1 (by apply_rules
     [isAffineOpen_top, isIso_pushoutSection_of_isQuasiSeparated_of_flat_right, isCompact_preimage,
     isCompact_univ, isQuasiSeparated_preimage, isQuasiSeparated_univ])).epi_inr_of_epi (appLE_eq_app
-    _ ▸ ConcreteCategory.epi_of_surjective _ fun _ ↦ ⟨_, (@appTop (Spec _) ..).1.injective
-    congr(appTop $(ζ[A].w) _)⟩)).1 (evalSection x landsIn_top) (evalSection y _),
+    _ ▸ ConcreteCategory.epi_of_surjective _ fun _ ↦ ⟨_, (@appTop (Spec _) ..).hom'.injective
+    congr(appTop $(ζ[A].w) _)⟩)).left_cancellation (evalSection x landsIn_top) (evalSection y _),
     ofSection_eq landsIn_top, evalSection, appLE_comp_appLE]
 
 end GRH

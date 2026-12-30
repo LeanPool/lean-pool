@@ -29,10 +29,10 @@ theorem treeAuxCode_cross_pair (X : RegChain) (ζ : ℤˣ) :
 /-- The source tree matching determines the exact lone-leaf path of its chain code. -/
 theorem matching_aux_lone_iff (X : RegChain) (G : Garden 1)
     (hM : G.MatchesTreeCouple (treeAuxCode X (G.sig 0)).raw) (ℓ : GLeaf G.tree) :
-    G.IsLone ℓ ↔ ℓ.1.2 = X.lonePath := by
+    G.IsLone ℓ ↔ ℓ.val.2 = X.lonePath := by
   let s : Fin 2 := if G.sig 0 = 1 then 0 else 1
   let C := treeAuxCode X (G.sig 0)
-  have hp : ((s, ℓ.1.2), if G.IsLone ℓ then (1-s, []) else (s, (G.pair ℓ).1.2)) ∈ symmPairs
+  have hp : ((s, ℓ.val.2), if G.IsLone ℓ then (1-s, []) else (s, (G.pair ℓ).val.2)) ∈ symmPairs
     C.raw.2 :=
     hM.2.2 ℓ
   have hc : ((s, X.lonePath), (1-s, [])) ∈ symmPairs C.raw.2 := treeAuxCode_cross_pair X (G.sig 0)

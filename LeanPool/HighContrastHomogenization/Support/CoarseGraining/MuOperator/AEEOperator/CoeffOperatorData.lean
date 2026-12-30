@@ -550,7 +550,7 @@ theorem muCandidate_eq_sInf_quadraticEnergy_denseRange
     apply (quadraticEnergy_continuous H.energyBilin).comp
     have h : Continuous (fun Y : H.correctionSpace.correctionSpace.toSubmodule =>
         H.constantField P + (Y : HilbertBlockL2 U)) :=
-      continuous_const.add continuous_subtype_val
+      continuous_const.add continuous_subtypeVal
     simpa [f] using h
   have ht_subset_closure : t ⊆ closure s := by
     rw [← h_image_eq]
@@ -578,8 +578,8 @@ theorem muCandidate_eq_sInf_quadraticEnergy_denseRange
     exact isGLB_csInf ht_nonempty ht_bddBelow
   have hs_isGLB : IsGLB s (H.muCandidate P) :=
     (isGLB_iff_of_subset_of_subset_closure hs_subset ht_subset_closure).2 ht_isGLB
-  symm
-  exact hs_isGLB.csInf_eq hs_nonempty
+  exact le_antisymm (le_csInf hs_nonempty hs_isGLB.1)
+    (hs_isGLB.2 fun _ hx => csInf_le ⟨_, hs_isGLB.1⟩ hx)
 
 end MuHilbertRealization
 
@@ -606,7 +606,7 @@ theorem continuous_submoduleClosureToMuCorrectionSpace
     (M : PotentialSolenoidalL2Data U) :
     Continuous (M.submoduleClosureToMuCorrectionSpace) := by
   apply Continuous.subtype_mk
-  exact (blockL2ToHilbertBlockL2 (U := U)).continuous.comp continuous_subtype_val
+  exact (blockL2ToHilbertBlockL2 (U := U)).continuous.comp continuous_subtypeVal
 
 theorem surjective_submoduleClosureToMuCorrectionSpace
     (M : PotentialSolenoidalL2Data U) :
@@ -860,7 +860,7 @@ theorem canonicalMuGeneratorAffineField_zeroCorrection_hilbert_eq_const
 theorem continuous_canonicalMuCorrectionGeneratorEmbedding (U : Set (Vec d)) :
     Continuous (canonicalMuCorrectionGeneratorEmbedding U) := by
   apply Continuous.subtype_mk
-  exact (blockL2ToHilbertBlockL2 (U := U)).continuous.comp continuous_subtype_val
+  exact (blockL2ToHilbertBlockL2 (U := U)).continuous.comp continuous_subtypeVal
 
 instance canonicalMuBlockCorrectionGeneratorSubmodule_separable (U : Set (Vec d)) :
     TopologicalSpace.SeparableSpace (canonicalMuBlockCorrectionGeneratorSubmodule U) := by

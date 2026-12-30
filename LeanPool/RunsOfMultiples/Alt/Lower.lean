@@ -353,7 +353,7 @@ lemma add_mem_smallExp {y : ℕ} {g e : ℕ →₀ ℕ} (hg : g ∈ smallExp y (
   rw [mem_range] at h1 h2 ⊢
   have hq : 0 < qq y := card_pos.2 ⟨i, hi⟩
   have hLH : LL y ≤ HH y := Nat.le_mul_of_pos_left (LL y) (by omega)
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   omega
 
 lemma add_single_mem_largeExp {y k x c : ℕ} {f : ℕ →₀ ℕ} (hf : f ∈ largeExp y k)
@@ -362,7 +362,7 @@ lemma add_single_mem_largeExp {y k x c : ℕ} {f : ℕ →₀ ℕ} (hf : f ∈ l
   refine ⟨?_, Finsupp.support_add.trans
     (union_subset hf.2 (Finsupp.support_single_subset.trans (singleton_subset_iff.2 hx)))⟩
   change ∑ i ∈ slack y, (f + Finsupp.single x c) i = k + c
-  simp only [Finsupp.add_apply, sum_add_distrib, Finsupp.single_apply, sum_ite_eq, hx, ↓reduceIte]
+  simp only [add_apply, sum_add_distrib, Finsupp.single_apply, sum_ite_eq', hx, ↓reduceIte]
   rw [← hf.1]
 
 /-- Sanity check of the slack encoding: `largePart y k` is exactly the set of
@@ -476,9 +476,9 @@ lemma card_Sy_le_exp {y : ℕ} (hy : 2 ≤ y) : ((Sy y).card : ℝ) ≤ exp (C�
       _ = 4 ^ mm y := by rw [← two_mul, pow_mul]; norm_num
   have hR : ((Sy y).card : ℝ) ≤ ((y : ℝ) ^ 4) ^ qq y * 4 ^ mm y := by exact_mod_cast hN
   have e1 : ((y : ℝ) ^ 4) ^ qq y = exp (((4 * qq y : ℕ) : ℝ) * log y) := by
-    rw [exp_nat_mul, exp_log hy0, ← pow_mul]
+    rw [exp_natCast_mul, exp_log hy0, ← pow_mul]
   have e2 : (4 : ℝ) ^ mm y = exp ((mm y : ℝ) * log 4) := by
-    rw [exp_nat_mul, exp_log (by norm_num)]
+    rw [exp_natCast_mul, exp_log (by norm_num)]
   rw [e1, e2, ← exp_add] at hR
   refine hR.trans (exp_le_exp.2 ?_)
   have hq : (qq y : ℝ) ≤ √(y : ℝ) :=

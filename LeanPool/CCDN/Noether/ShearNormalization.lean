@@ -98,11 +98,16 @@ private lemma leadingDirectionPolynomial_monomial {R : Type*} [CommRing R]
     have he : m = Finsupp.cons (d - j) (Finsupp.single 0 j) ↔ m 1 = j := by
       rw [eq_comm, bivariate_exponent_eq_iff]
       omega
-    simp only [MvPolynomial.coeff_monomial, he]
+    simp only [MvPolynomial.coeff_monomial]
     by_cases hj : m 1 = j
     · have hjd : j ≤ d := by omega
-      simp [hj, hjd]
-    · simp [hj]
+      have hmeq : m = Finsupp.cons (d - j) (Finsupp.single 0 j) := he.mpr hj
+      rw [ite_eq_left hjd, ite_eq_left hmeq.symm, hj]
+      simp
+    · have hneq : m ≠ Finsupp.cons (d - j) (Finsupp.single 0 j) := by
+        intro h
+        exact hj (he.mp h)
+      simp [hj, Ne.symm hneq]
   · rw [ite_eq_right hsum]
     ext j
     rw [leadingDirectionPolynomial_coeff, bivariatePolynomialEquiv_coeff, coeff_zero]
@@ -111,7 +116,7 @@ private lemma leadingDirectionPolynomial_monomial {R : Type*} [CommRing R]
         intro h
         have hh := (bivariate_exponent_eq_iff m (d - j) j).mp h.symm
         omega
-      simp [MvPolynomial.coeff_monomial, hj, he]
+      simp [MvPolynomial.coeff_monomial, hj, Ne.symm he]
     · simp [hj]
 
 private lemma leadingDirectionPolynomial_add {R : Type*} [CommRing R]
@@ -130,7 +135,9 @@ private theorem directionAxisHom_coeff {R : Type*} [CommRing R]
     simp only [map_add, coeff_add, leadingDirectionPolynomial_add, eval_add, hf, hg]
   | monomial m c =>
     rw [directionAxisHom_monomial, leadingDirectionPolynomial_monomial, coeff_monomial_apply]
-    split_ifs <;> simp [eval_monomial]
+    by_cases h : m 0 + m 1 = d
+    · rw [ite_eq_left h, ite_eq_left h.symm, eval_monomial]
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h), eval_zero]
 
 private lemma bivariateShear_totalDegree {R : Type*} [CommRing R] [Nontrivial R]
     (a : R) (f : R[X][X]) :

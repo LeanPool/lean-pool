@@ -132,7 +132,7 @@ private lemma summable_norm_α (α : BallLp 𝕜 X) :
 private lemma summable_norm_smul_val (α : BallLp 𝕜 X) :
     Summable (fun x : Ball X => ‖α x • (x : X)‖) :=
   (summable_norm_α α).of_nonneg_of_le (fun _ => norm_nonneg _) (fun x => by
-    rw [norm_smul]; exact mul_le_of_le_one_right (norm_nonneg _) x.2)
+    rw [norm_smul]; exact mul_le_of_le_one_right (norm_nonneg _) x.property)
 
 /-- The vector family is summable in `X` (uses completeness). -/
 private lemma summable_smul_val [CompleteSpace X] (α : BallLp 𝕜 X) :
@@ -144,17 +144,17 @@ noncomputable def Q [CompleteSpace X] : BallLp 𝕜 X →L[𝕜] X :=
   LinearMap.mkContinuous
     { toFun := fun α => ∑' x : Ball X, α x • (x : X)
       map_add' := fun α β => by
-        simp only [lp.coeFn_add, Pi.add_apply, add_smul]
+        simp only [FunLike.coe_add, Pi.add_apply, add_smul]
         exact (summable_smul_val α).tsum_add (summable_smul_val β)
       map_smul' := fun c α => by
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
           RingHom.id_apply, mul_smul]
         exact (summable_smul_val α).tsum_const_smul c }
     1 (fun α => by
       rw [one_mul]
       refine (norm_tsum_le_tsum_norm (summable_norm_smul_val α)).trans ?_
       refine (Summable.tsum_le_tsum (fun x => by
-        rw [norm_smul]; exact mul_le_of_le_one_right (norm_nonneg _) x.2)
+        rw [norm_smul]; exact mul_le_of_le_one_right (norm_nonneg _) x.property)
         (summable_norm_smul_val α) (summable_norm_α α)).trans_eq ?_
       have hp1 : (0 : ℝ) < (1 : ℝ≥0∞).toReal := by norm_num
       rw [lp.norm_eq_tsum_rpow hp1 α, show (1 : ℝ≥0∞).toReal = 1 from by norm_num]
@@ -323,7 +323,7 @@ private lemma Aw_in_ball {A : W →L[𝕜] X} {c : 𝕜} (hc : ‖A‖ ≤ ‖c�
   rw [norm_smul, norm_inv, inv_mul_le_iff₀ hc_pos, mul_one]
   refine (A.le_opNorm _).trans ?_
   rw [mul_comm]
-  exact (mul_le_of_le_one_left (norm_nonneg _) w.2).trans hc
+  exact (mul_le_of_le_one_left (norm_nonneg _) w.property).trans hc
 
 /-- The basis-vector image of the lift. -/
 noncomputable def liftBasis {A : W →L[𝕜] X} {c : 𝕜}
@@ -366,11 +366,11 @@ noncomputable def liftA (A : W →L[𝕜] X) {c : 𝕜} (hc : ‖A‖ ≤ ‖c�
   LinearMap.mkContinuous
     { toFun := fun α => ∑' w : Ball W, α w • liftBasis hc hc_ne w
       map_add' := fun α β => by
-        simp only [lp.coeFn_add, Pi.add_apply, add_smul]
+        simp only [FunLike.coe_add, Pi.add_apply, add_smul]
         exact (summable_smul_liftBasis hc hc_ne α).tsum_add
               (summable_smul_liftBasis hc hc_ne β)
       map_smul' := fun k α => by
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
           RingHom.id_apply, mul_smul]
         exact (summable_smul_liftBasis hc hc_ne α).tsum_const_smul k }
     ‖c‖ (fun α => by
@@ -625,7 +625,7 @@ lemma approx_le_kolmogorovNumber (S : X →L[𝕜] Y) (n : ℕ) :
       calc ‖V.mkQL (S (x : X))‖
           = ‖(V.mkQL.comp S) (x : X)‖ := rfl
         _ ≤ ‖V.mkQL.comp S‖ * ‖(x : X)‖ := le_opNorm _ _
-        _ ≤ ‖V.mkQL.comp S‖ * 1 := by gcongr; exact x.2
+        _ ≤ ‖V.mkQL.comp S‖ * 1 := by gcongr; exact x.property
         _ = d := by rw [hd_def]; exact mul_one _
     obtain ⟨y', hy'_mk, hy'_lt⟩ :=
       Submodule.Quotient.norm_mk_lt (V.mkQL (S (x : X))) hε
@@ -639,7 +639,7 @@ lemma approx_le_kolmogorovNumber (S : X →L[𝕜] Y) (n : ℕ) :
   set C : ℝ := ‖S‖ + (d + ε) with hC_def
   have hwC : ∀ x : Ball X, ‖(w x : Y)‖ ≤ C := fun x => by
     have hSx : ‖S (x : X)‖ ≤ ‖S‖ :=
-      (S.le_opNorm _).trans (mul_le_of_le_one_right (norm_nonneg S) x.2)
+      (S.le_opNorm _).trans (mul_le_of_le_one_right (norm_nonneg S) x.property)
     calc ‖(w x : Y)‖
         = ‖S (x : X) - (S (x : X) - (w x : Y))‖ := by rw [sub_sub_cancel]
       _ ≤ ‖S (x : X)‖ + ‖S (x : X) - (w x : Y)‖ := norm_sub_le _ _
@@ -657,10 +657,10 @@ lemma approx_le_kolmogorovNumber (S : X →L[𝕜] Y) (n : ℕ) :
   let L' : BallLp 𝕜 X →L[𝕜] V := LinearMap.mkContinuous
     { toFun := fun α => ∑' x : Ball X, α x • w x
       map_add' := fun α β => by
-        simp only [lp.coeFn_add, Pi.add_apply, add_smul]
+        simp only [FunLike.coe_add, Pi.add_apply, add_smul]
         exact (hsum α).tsum_add (hsum β)
       map_smul' := fun k α => by
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_smul]
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_smul]
         exact (hsum α).tsum_const_smul k }
     C (fun α => by
       refine (norm_tsum_le_tsum_norm (hsumnorm α)).trans ?_
@@ -678,7 +678,7 @@ lemma approx_le_kolmogorovNumber (S : X →L[𝕜] Y) (n : ℕ) :
   have hrank : L.rank ≤ (n : Cardinal) := by
     refine le_trans (Submodule.rank_mono ?_) hV
     rintro y ⟨α, rfl⟩
-    exact (L' α).2
+    exact (L' α).property
   -- The residual `S∘Q − L` is bounded by `d + ε`.
   have hres : ‖S.comp (Q : BallLp 𝕜 X →L[𝕜] X) - L‖ ≤ d + ε := by
     refine opNorm_le_bound _ (by positivity) fun α => ?_

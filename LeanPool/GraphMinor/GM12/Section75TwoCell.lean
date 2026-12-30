@@ -202,7 +202,7 @@ theorem isTwoCell_delete_vertex_of_unique_spokes (hS : IsClosedSurface S)
   have hvCap : v ∈ closure e ∩ Γ.V := hcap.symm ▸ (Or.inr rfl : v ∈ ({u, v} : Set S))
   obtain ⟨b, hb⟩ := exists_end_eq hγ he hv hvCap.1
   let keep : halfEdges Γ γ v := ⟨(e, b), he, hb⟩
-  have hkeep : ∀ k : halfEdges Γ γ v, k.1.1 = keep.1.1 → k = keep :=
+  have hkeep : ∀ k : halfEdges Γ γ v, k.val.1 = keep.val.1 → k = keep :=
     fun k hk => halfedge_eq_of_same_nonloop_edge hγ keep k huv hcap hk
   by_cases h2 : 2 ≤ Nat.card (halfEdges Γ γ v)
   · obtain ⟨next, ρ, P, W, Q, τ, hsec⟩ := exists_sectors hS Γ hγ hv h2
@@ -221,7 +221,7 @@ theorem isTwoCell_delete_vertex_of_unique_spokes (hS : IsClosedSurface S)
       obtain ⟨c, hc⟩ := exists_end_eq hγ hf hv hvf
       let k : α := ⟨(f, c), hf, hc⟩
       have hk : k = keep := Subsingleton.elim _ _
-      exact hfe (congrArg (fun j : α => j.1.1) hk)
+      exact hfe (congrArg (fun j : α => j.val.1) hk)
     exact isTwoCell_delete_leaf hS hK.1 he huv hcap hLine hleaf
 
 end GraphMinor.GM12

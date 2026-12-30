@@ -32,14 +32,14 @@ theorem exists_proper_IArc_subset {S : Type*} [TopologicalSpace S] [T2Space S]
     {L : Drawing S} (hL : L.IsProper) {F : Set S} (hF : IsIArc F) (hFL : F ⊆ L.U) :
     ∃ P : Set S, P ⊆ F ∧ IsProperIArc P := by
   obtain ⟨a, b, habd, hbbd, f, hf0, hf1⟩ := hF
-  let γ : unitInterval → S := fun u => (f u).1
-  have hγc : Continuous γ := continuous_subtype_val.comp f.continuous
+  let γ : unitInterval → S := fun u => (f u).val
+  have hγc : Continuous γ := continuous_subtypeVal.comp f.continuous
   have hγi : Function.Injective γ := Subtype.val_injective.comp f.injective
   let T := γ ⁻¹' bd S
   have hT : T.Finite := (L.finite_V.preimage hγi.injOn).subset fun u hu =>
-    hL ⟨hu, hFL (f u).2⟩
-  have h0 : γ 0 ∈ bd S := by change (f 0).1 ∈ bd S; rw [hf0]; exact habd
-  have h1 : (1 : unitInterval) ∈ T := by change (f 1).1 ∈ bd S; rw [hf1]; exact hbbd
+    hL ⟨hu, hFL (f u).property⟩
+  have h0 : γ 0 ∈ bd S := by change (f 0).val ∈ bd S; rw [hf0]; exact habd
+  have h1 : (1 : unitInterval) ∈ T := by change (f 1).val ∈ bd S; rw [hf1]; exact hbbd
   have hne : (T \ {0}).Nonempty := ⟨1, h1, one_ne_zero⟩
   obtain ⟨t, ht, hmin⟩ := Set.exists_min_image (T \ {0}) id hT.sdiff hne
   have ht0 : (0 : unitInterval) < t := unitInterval.pos_iff_ne_zero.mpr ht.2
@@ -59,6 +59,6 @@ theorem exists_proper_IArc_subset {S : Type*} [TopologicalSpace S] [T2Space S]
       · exact ⟨⟨t, ⟨ht0.le, le_rfl⟩, rfl⟩, ht.1⟩
   refine ⟨P, ?_, γ 0, γ t, (fun h => ht0.ne (hγi h)), hends, hline⟩
   rintro x ⟨u, _, rfl⟩
-  exact (f u).2
+  exact (f u).property
 
 end GraphMinor.GM07

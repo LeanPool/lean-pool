@@ -72,7 +72,7 @@ theorem regPi_iPsiSqPsi_eq_tested {Ω : Type*} {N : ℕ} {κ : Kappa} {Cst : Ren
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ²)Ψ (x)`.** -/
 theorem regPi_iPsiSqPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       {Cst : RenormalisationConstants},
@@ -83,10 +83,10 @@ theorem regPi_iPsiSqPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 →
             (Pi.single Symbol.iPsiSqPsi (1 : ℝ) : Symbol → ℝ) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiSqPsi + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨C₀, hC₀, h2⟩ := productISqPsiField_semigroupPeriodised_second_moment_le.{u} N hρ
-    (δ := 5 * κ.1) (by linarith) (by linarith)
+    (δ := 5 * κ.val) (by linarith) (by linarith)
   obtain ⟨A, hA, hAm⟩ := productISqPsiField_semigroupPeriodised_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₀, by positivity, ?_⟩
   intro Ω _ P W ε ξ Cst hW hε hξ hg t ht x
@@ -103,7 +103,7 @@ theorem regPi_iPsiSqPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 →
   refine Phi43.regPi_lintegral_enorm_pow_le_core
     (F := fun ω => productISqPsiField N ρ ε ξ (spaceTimeProj x) ω)
     (measurable_productISqPsiField_uncurry N hξ (spaceTimeProj x)) ht0 ht1 x hae hq hA hC₀
-    (e := 1 - 5 * κ.1) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
+    (e := 1 - 5 * κ.val) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
   simp only [homogeneity]
   linarith
 

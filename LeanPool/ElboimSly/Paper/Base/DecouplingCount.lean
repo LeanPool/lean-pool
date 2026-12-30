@@ -103,7 +103,7 @@ theorem prob_windows (h : IsPoissonPointProcess Ñ (clockIntensity (Dir d × Fin
         congr 1; push_cast; ring
     _ ≤ _ := by
         refine ENNReal.ofReal_le_ofReal ?_
-        have : (L : ℝ) ≤ T := Nat.floor_le T.2
+        have : (L : ℝ) ≤ T := Nat.floor_le T.val_nonneg
         have hpos := Real.exp_pos (4 * d * (Real.exp 1 - 1) - (n : ℝ) ^ 5)
         nlinarith
 

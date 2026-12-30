@@ -2117,7 +2117,7 @@ theorem local_samplers_of_fixed_point (hFix : TruncatedSimplexFixedPoint.{u})
   have hCont (v : Edge G) : Continuous (fun w => p w v) := by
     unfold p
     exact (continuous_finsetSum _ (fun j _ => continuous_windowShift_output X P g J j Subtype.val
-      hpos (fun v => (continuous_apply v).comp continuous_subtype_val) v)).div_const _
+      hpos (fun v => (continuous_apply v).comp continuous_subtypeVal) v)).div_const _
   have hCap (w : S) (v : Edge G) : p w v ≤ B := by
     apply (div_le_iff₀ hkR).mpr
     have hh := sum_le_sum (s := (univ : Finset (Fin P.shifts)))

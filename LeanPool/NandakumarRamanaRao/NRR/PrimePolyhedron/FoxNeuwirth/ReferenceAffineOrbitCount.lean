@@ -53,7 +53,7 @@ namespace ReferenceAffineOrbitCount
 open MaximalFlagCode TopFlagSubdivision PrimeOrbitCycle
 
 @[simp] theorem stageIndex_val (hp : Nat.Prime p) (i : Fin (p - 1 + 1)) :
-    (stageIndex hp i).1 = i.1 := rfl
+    (stageIndex hp i).val = i.val := rfl
 
 /-- The fixed label omitted from the difference-coordinate model of the diagonal quotient. -/
 def lastLabel (hp : Nat.Prime p) : Fin p :=
@@ -61,7 +61,7 @@ def lastLabel (hp : Nat.Prime p) : Fin p :=
 
 /-- Embed a target coordinate into the label set. -/
 def coordinateLabel (hp : Nat.Prime p) (r : Fin (p - 1)) : Fin p :=
-  ⟨r.1, by have := hp.two_le; omega⟩
+  ⟨r.val, by have := hp.two_le; omega⟩
 
 /-- Triangular numbers.  Their consecutive gaps are `1,2,...`. -/
 def triangular (n : Nat) : Nat := n * (n + 1) / 2
@@ -109,8 +109,8 @@ def blockDifference
 `1,2,...,p-1`. -/
 def topDirection
     (hp : Nat.Prime p) (c : BarredPermutation p) (r : Fin (p - 1)) : Int :=
-  (triangular (c.rank (coordinateLabel hp r)).1 : Int) -
-    (triangular (c.rank (lastLabel hp)).1 : Int)
+  (triangular (c.rank (coordinateLabel hp r)).val : Int) -
+    (triangular (c.rank (lastLabel hp)).val : Int)
 
 /-- Unquotiented scalar attached to one label.  The actual target coordinates are its
 differences from `lastLabel`.  Introducing this lift is essential when comparing two arbitrary
@@ -119,7 +119,7 @@ def liftedVertexValue
     (p : Nat) (epsilon : Real)
     (c : BarredPermutation p) (x : Fin p) : Real :=
   if c.IsTop then
-    -epsilon * (triangular (c.rank x).1 : Real)
+    -epsilon * (triangular (c.rank x).val : Real)
   else
     (c.blockIndex x : Real)
 
@@ -189,17 +189,17 @@ theorem permSignInt_eq_one_or_neg_one
 /-- A coded maximal-flag stage is top-dimensional exactly at the final index. -/
 theorem toSimplex_isTop_iff_last
     (hp : Nat.Prime p) (z : Code p) (i : Fin (p - 1 + 1)) :
-    (toSimplex hp z i).IsTop ↔ i.1 = p - 1 := by
+    (toSimplex hp z i).IsTop ↔ i.val = p - 1 := by
   classical
   rw [toSimplex_apply]
   unfold BarredPermutation.IsTop stageCell
   constructor
   · intro htop
     by_contra hi
-    have hi' : i.1 < p - 1 := by
-      have hib := i.2
+    have hi' : i.val < p - 1 := by
+      have hib := i.isLt
       omega
-    let r : Fin (p - 1) := z.removal ⟨i.1, hi'⟩
+    let r : Fin (p - 1) := z.removal ⟨i.val, hi'⟩
     have hr : r ∈ retainedBars z (stageIndex hp i) := by
       rw [mem_retainedBars_iff]
       simp [r]
@@ -210,13 +210,13 @@ theorem toSimplex_isTop_iff_last
     apply Finset.eq_empty_iff_forall_notMem.2
     intro r hr
     rw [mem_retainedBars_iff] at hr
-    have hrb := (z.removal.symm r).2
+    have hrb := (z.removal.symm r).isLt
     simp only [stageIndex_val, hi] at hr
     omega
 
 /-- Lower-unit cumulative matrix. -/
 def lowerCumulativeMatrix (n : Nat) : Matrix (Fin n) (Fin n) Int :=
-  Matrix.of fun i j => if j.1 ≤ i.1 then 1 else 0
+  Matrix.of fun i j => if j.val ≤ i.val then 1 else 0
 
 /-- The lower cumulative matrix is triangular with diagonal one. -/
 theorem det_lowerCumulativeMatrix (n : Nat) :
@@ -225,7 +225,7 @@ theorem det_lowerCumulativeMatrix (n : Nat) :
   rw [Matrix.det_of_isLowerTriangular (lowerCumulativeMatrix n) (by
     intro i j hij
     have hlt : i < j := by simpa using hij
-    have hval : i.1 < j.1 := hlt
+    have hval : i.val < j.val := hlt
     simp only [lowerCumulativeMatrix, Matrix.of_apply]
     rw [ite_eq_right (by omega)])]
   simp [lowerCumulativeMatrix]
@@ -233,7 +233,7 @@ theorem det_lowerCumulativeMatrix (n : Nat) :
 /-- Cumulative rows ordered by a permutation. -/
 def cumulativePermutationMatrix
     {n : Nat} (rho : Equiv.Perm (Fin n)) : Matrix (Fin n) (Fin n) Int :=
-  Matrix.of fun k j => if j.1 ≤ (rho.symm k).1 then 1 else 0
+  Matrix.of fun k j => if j.val ≤ (rho.symm k).val then 1 else 0
 
 /-- The cumulative-permutation determinant is the permutation sign. -/
 theorem det_cumulativePermutationMatrix
@@ -264,15 +264,15 @@ theorem coordinateLabel_range
   constructor
   · rintro ⟨r, rfl⟩
     simp only [coordinateLabel, lastLabel, Set.mem_ofPred_eq, ne_eq, Fin.mk.injEq]
-    have := r.2; omega
+    have := r.isLt; omega
   · intro hx
-    refine ⟨⟨x.1, ?_⟩, Fin.ext rfl⟩
-    have hxlast : x.1 ≠ p - 1 := by
+    refine ⟨⟨x.val, ?_⟩, Fin.ext rfl⟩
+    have hxlast : x.val ≠ p - 1 := by
       intro h
       apply hx
       apply Fin.ext
       simpa [lastLabel] using h
-    have xb := x.2
+    have xb := x.isLt
     omega
 
 /-- Vanishing of all fixed difference coordinates implies vanishing of the weighted lifted
@@ -321,7 +321,7 @@ theorem stageBlock_adjacent_sub
     (hp : Nat.Prime p) (z : Code p) (j : Fin p) (r : Fin (p - 1)) :
     (stageBlock z j (z.bottom.symm (stageIndex hp r.succ)) : Int) -
         stageBlock z j (z.bottom.symm (stageIndex hp r.castSucc)) =
-      if j.1 ≤ (z.removal.symm r).1 then 1 else 0 := by
+      if j.val ≤ (z.removal.symm r).val then 1 else 0 := by
   classical
   let S := retainedBars z j
   have hbottomSucc : z.bottom (z.bottom.symm (stageIndex hp r.succ)) = stageIndex hp r.succ :=
@@ -331,13 +331,13 @@ theorem stageBlock_adjacent_sub
     z.bottom.apply_symm_apply _
   simp only [stageBlock, hbottomSucc, hbottomCast, stageIndex_succ_val,
     stageIndex_castSucc_val]
-  change ((S.filter fun q => q.1 < r.1 + 1).card : Int) -
-      (S.filter fun q => q.1 < r.1).card =
-        if j.1 ≤ (z.removal.symm r).1 then 1 else 0
+  change ((S.filter fun q => q.val < r.val + 1).card : Int) -
+      (S.filter fun q => q.val < r.val).card =
+        if j.val ≤ (z.removal.symm r).val then 1 else 0
   by_cases hr : r ∈ S
   · have hfilter :
-        S.filter (fun q => q.1 < r.1 + 1) =
-          insert r (S.filter fun q => q.1 < r.1) := by
+        S.filter (fun q => q.val < r.val + 1) =
+          insert r (S.filter fun q => q.val < r.val) := by
       ext q
       simp only [Finset.mem_filter, Finset.mem_insert]
       constructor
@@ -345,7 +345,7 @@ theorem stageBlock_adjacent_sub
         by_cases hqr : q = r
         · exact Or.inl hqr
         · exact Or.inr ⟨hqS, by
-            have hvalne : q.1 ≠ r.1 := fun h => hqr (Fin.ext h)
+            have hvalne : q.val ≠ r.val := fun h => hqr (Fin.ext h)
             omega⟩
       · rintro (rfl | ⟨hqS, hq⟩)
         · exact ⟨hr, by omega⟩
@@ -354,15 +354,15 @@ theorem stageBlock_adjacent_sub
     rw [ite_eq_left ((mem_retainedBars_iff z j r).1 hr)]
     norm_num
   · have hfilter :
-        S.filter (fun q => q.1 < r.1 + 1) =
-          S.filter (fun q => q.1 < r.1) := by
+        S.filter (fun q => q.val < r.val + 1) =
+          S.filter (fun q => q.val < r.val) := by
       ext q
       simp only [Finset.mem_filter]
       constructor
       · rintro ⟨hqS, hq⟩
         refine ⟨hqS, ?_⟩
         by_contra hnot
-        have hval : q.1 = r.1 := by omega
+        have hval : q.val = r.val := by omega
         exact hr (Fin.ext hval ▸ hqS)
       · rintro ⟨hqS, hq⟩
         exact ⟨hqS, by omega⟩
@@ -374,7 +374,7 @@ theorem stageBlock_adjacent_sub
 theorem sum_fin_le_indicator
     {n : Nat} (r : Fin n) :
     (∑ j : Fin n, if j ≤ r then (1 : Int) else 0) =
-      ((r.1 + 1 : Nat) : Int) := by
+      ((r.val + 1 : Nat) : Int) := by
   rw [sum_if_one_zero_eq_card]
   norm_cast
   rw [Fintype.card_subtype]
@@ -390,7 +390,7 @@ theorem selected_stageBlock_sum_rank
     (hp : Nat.Prime p) (sigma : Equiv.Perm (Fin p)) (x : Fin p) :
     (∑ j : Fin (p - 1),
       (stageBlock (selectedCode sigma) (stageIndex hp j.castSucc) x : Int)) =
-      (triangular (sigma x).1 : Int) := by
+      (triangular (sigma x).val : Int) := by
   classical
   have hgeneral : ∀ m : Nat, ∀ hm : m < p,
       (∑ j : Fin (p - 1),
@@ -431,8 +431,8 @@ theorem selected_stageBlock_sum_rank
             rw [hcast]
           rw [e1, e0] at h
           rw [h]
-          have hval : ((selectedCode sigma).removal.symm r).1 = r.1 := by
-            change ((1 : Equiv.Perm (Fin (p - 1))).symm r).1 = r.1
+          have hval : ((selectedCode sigma).removal.symm r).val = r.val := by
+            change ((1 : Equiv.Perm (Fin (p - 1))).symm r).val = r.val
             rfl
           simp only [hval, stageIndex_val, Fin.le_def, Fin.val_castSucc]
         have hsumdiff :
@@ -463,7 +463,7 @@ theorem selected_stageBlock_sum_rank
           _ = (triangular (m + 1) : Int) := by
                 have htri := triangular_succ_sub m
                 omega
-  simpa using hgeneral (sigma x).1 (sigma x).2
+  simpa using hgeneral (sigma x).val (sigma x).isLt
 
 /-- Summing the non-top vertices of a selected flag gives precisely its triangular top direction. -/
 theorem sum_blockDifference_selected
@@ -484,8 +484,8 @@ def cutBasisMatrix
     (hp : Nat.Prime p) (sigma : Equiv.Perm (Fin p)) :
     Matrix (Fin (p - 1)) (Fin (p - 1)) Int :=
   Matrix.of fun r k =>
-    (if (sigma (coordinateLabel hp r)).1 > k.1 then 1 else 0) -
-      (if (sigma (lastLabel hp)).1 > k.1 then 1 else 0)
+    (if (sigma (coordinateLabel hp r)).val > k.val then 1 else 0) -
+      (if (sigma (lastLabel hp)).val > k.val then 1 else 0)
 
 /-- Determinant of the standard type-A cut basis.
 
@@ -499,7 +499,7 @@ theorem det_cutBasisMatrix
   classical
   let : NeZero p := ⟨hp.ne_zero⟩
   let A : Matrix (Fin p) (Fin p) Int := Matrix.of fun x j =>
-    if j.1 ≤ (sigma x).1 then 1 else 0
+    if j.val ≤ (sigma x).val then 1 else 0
   let T : Matrix (Fin p) (Fin p) Int := Matrix.of fun i j =>
     if i = lastLabel hp then
       if j = lastLabel hp then 1 else 0
@@ -507,11 +507,11 @@ theorem det_cutBasisMatrix
   let B : Matrix (Fin p) (Fin p) Int := T * A
   have hTtri : T.BlockTriangular id := by
     intro i j hji
-    have hji2 : j.1 < i.1 := hji
+    have hji2 : j.val < i.val := hji
     have hjlast : j ≠ lastLabel hp := by
       intro h; subst h
-      have hll : (lastLabel hp).1 = p - 1 := rfl
-      have hi2 : i.1 < p := i.2
+      have hll : (lastLabel hp).val = p - 1 := rfl
+      have hi2 : i.val < p := i.isLt
       omega
     simp only [T, Matrix.of_apply]
     by_cases hi : i = lastLabel hp
@@ -587,10 +587,10 @@ theorem det_cutBasisMatrix
     ext r k
     have hlast : coordinateLabel hp r ≠ lastLabel hp := by
       apply Fin.ne_of_val_ne
-      have := r.2
+      have := r.isLt
       simp only [coordinateLabel, lastLabel]
       omega
-    have hval : (e (Fin.succ k)).1 = k.1 + 1 := by
+    have hval : (e (Fin.succ k)).val = k.val + 1 := by
       simp [e, Fin.castOrderIso]
     have her : e ((Fin.last (p - 1)).succAbove r) = coordinateLabel hp r := by
       apply Fin.ext
@@ -621,7 +621,7 @@ theorem det_cutBasisMatrix
     split_ifs <;> omega
   have hsum :
       (∑ i : Fin (p - 1 + 1),
-        (-1 : Int) ^ i.1 * B' i 0 *
+        (-1 : Int) ^ i.val * B' i 0 *
           (B'.submatrix i.succAbove Fin.succ).det) =
         (-1 : Int) ^ (p - 1) *
           Matrix.det (cutBasisMatrix hp sigma) := by
@@ -637,7 +637,7 @@ theorem det_cutBasisMatrix
     calc
       permSignInt sigma = Matrix.det B' := hdetB'.symm
       _ = ∑ i : Fin (p - 1 + 1),
-          (-1 : Int) ^ i.1 * B' i 0 *
+          (-1 : Int) ^ i.val * B' i 0 *
             (B'.submatrix i.succAbove Fin.succ).det :=
         Matrix.det_succ_column_zero B'
       _ = (-1 : Int) ^ (p - 1) *
@@ -673,10 +673,10 @@ theorem selectedSimplex_smul
     apply perm_eq_of_lt_iff
     intro x y
     change
-      (stageRank (selectedCode sigma') (stageIndex hp i) x).1 <
-          (stageRank (selectedCode sigma') (stageIndex hp i) y).1 ↔
-        (stageRank (selectedCode sigma) (stageIndex hp i) (tau.symm x)).1 <
-          (stageRank (selectedCode sigma) (stageIndex hp i) (tau.symm y)).1
+      (stageRank (selectedCode sigma') (stageIndex hp i) x).val <
+          (stageRank (selectedCode sigma') (stageIndex hp i) y).val ↔
+        (stageRank (selectedCode sigma) (stageIndex hp i) (tau.symm x)).val <
+          (stageRank (selectedCode sigma) (stageIndex hp i) (tau.symm y)).val
     rw [stageRank_lt_iff, stageRank_lt_iff]
     simp [stageKey, stageBlock, selectedCode, sigma', tau, retainedBars,
       removedBefore]
@@ -703,9 +703,9 @@ theorem mapAt_zero_value_toSimplex
     (hp : Nat.Prime p) (z : Code p)
     (i : Fin (p - 1 + 1)) (r : Fin (p - 1)) :
     (mapAt hp 0).vertexValue (toSimplex hp z i) r =
-      if i.1 = p - 1 then 0
+      if i.val = p - 1 then 0
       else (blockDifference hp (toSimplex hp z i) r : Real) := by
-  by_cases hi : i.1 = p - 1
+  by_cases hi : i.val = p - 1
   · have htop : (stageCell z (stageIndex hp i)).IsTop :=
       (toSimplex_isTop_iff_last hp z i).2 hi
     simp [mapAt, htop, hi]
@@ -736,7 +736,7 @@ theorem det_blockVertexMatrix
     have hblock (x : Fin p) :
         (stageBlock z (stageIndex hp j.castSucc) x : Int) =
           ∑ k : Fin (p - 1),
-            if j ≤ z.removal.symm k ∧ k.1 < (z.bottom x).1 then 1 else 0 := by
+            if j ≤ z.removal.symm k ∧ k.val < (z.bottom x).val then 1 else 0 := by
       rw [sum_if_one_zero_eq_card]
       norm_cast
       rw [Fintype.card_subtype]
@@ -990,7 +990,7 @@ theorem top_weight_pos_of_zero
     intro j hj
     have h := (toSimplex_isTop_iff_last hp z j.castSucc).1 hj
     simp only [Fin.val_castSucc] at h
-    have := j.2; omega
+    have := j.isLt; omega
   have hmul : A *ᵥ v = 0 := by
     funext r
     have hr := hzero r
@@ -1039,7 +1039,7 @@ theorem strictOrder_eq_of_top_weight_pos
     intro j htop
     have hj := (toSimplex_isTop_iff_last hp z j.castSucc).1 htop
     simp only [Fin.val_castSucc] at hj
-    have := j.2; omega
+    have := j.isLt; omega
   have htopLastT : (toSimplex hp z (Fin.last (p - 1))).IsTop :=
     (toSimplex_isTop_iff_last hp z (Fin.last (p - 1))).2 (by simp)
   have hliftNonTop : ∀ (j : Fin (p - 1)) (u : Fin p),
@@ -1049,7 +1049,7 @@ theorem strictOrder_eq_of_top_weight_pos
     simp only [liftedVertexValue, ite_eq_right (hnotTopT j)]
   have hliftLast : ∀ (u : Fin p),
       liftedVertexValue p (epsilon hp) (toSimplex hp z (Fin.last (p - 1))) u
-        = -(epsilon hp) * (triangular (z.top u).1 : Real) := by
+        = -(epsilon hp) * (triangular (z.top u).val : Real) := by
     intro u
     simp only [liftedVertexValue, ite_eq_left htopLastT]
     have hrank : ((toSimplex hp z (Fin.last (p - 1))).rank u) = z.top u := by
@@ -1061,7 +1061,7 @@ theorem strictOrder_eq_of_top_weight_pos
     intro k
     set x := z.bottom.symm (stageIndex hp k.castSucc) with hxdef
     set y := z.bottom.symm (stageIndex hp k.succ) with hydef
-    have hbottom_xy : (z.bottom x).1 ≤ (z.bottom y).1 := by
+    have hbottom_xy : (z.bottom x).val ≤ (z.bottom y).val := by
       simp only [hxdef, hydef, Equiv.apply_symm_apply, stageIndex_val,
         Fin.val_castSucc, Fin.val_succ]
       omega
@@ -1086,15 +1086,15 @@ theorem strictOrder_eq_of_top_weight_pos
           w j.castSucc * (((toSimplex hp z j.castSucc).blockIndex y : Real) -
             (toSimplex hp z j.castSucc).blockIndex x)) +
           w (Fin.last (p - 1)) *
-            (-(epsilon hp) * (triangular (z.top y).1 : Real) -
-              -(epsilon hp) * (triangular (z.top x).1 : Real)) = 0 := by
+            (-(epsilon hp) * (triangular (z.top y).val : Real) -
+              -(epsilon hp) * (triangular (z.top x).val : Real)) = 0 := by
       have hcongr :
           (∑ j : Fin (p - 1),
             w j.castSucc * (((toSimplex hp z j.castSucc).blockIndex y : Real) -
               (toSimplex hp z j.castSucc).blockIndex x)) +
             w (Fin.last (p - 1)) *
-              (-(epsilon hp) * (triangular (z.top y).1 : Real) -
-                -(epsilon hp) * (triangular (z.top x).1 : Real)) =
+              (-(epsilon hp) * (triangular (z.top y).val : Real) -
+                -(epsilon hp) * (triangular (z.top x).val : Real)) =
           (∑ i : Fin (p - 1),
             w i.castSucc *
               (liftedVertexValue p (epsilon hp) (toSimplex hp z i.castSucc) y -
@@ -1114,29 +1114,29 @@ theorem strictOrder_eq_of_top_weight_pos
           w j.castSucc * (((toSimplex hp z j.castSucc).blockIndex y : Real) -
             (toSimplex hp z j.castSucc).blockIndex x)) =
           epsilon hp * w (Fin.last (p - 1)) *
-            ((triangular (z.top y).1 : Real) - triangular (z.top x).1) := by
+            ((triangular (z.top y).val : Real) - triangular (z.top x).val) := by
       linear_combination hraw2
     have hscale : 0 < epsilon hp * w (Fin.last (p - 1)) :=
       mul_pos (epsilon_pos hp) hwtop
-    have hle : (triangular (z.top x).1 : Real) ≤ triangular (z.top y).1 := by
+    have hle : (triangular (z.top x).val : Real) ≤ triangular (z.top y).val := by
       nlinarith [hnonnegative, hsum_eq, hscale]
     have hxy : x ≠ y := by
       intro hxy
       have hcontra := congrArg z.bottom hxy
       simp only [hxdef, hydef, Equiv.apply_symm_apply] at hcontra
-      have hval : (stageIndex hp k.castSucc).1 = (stageIndex hp k.succ).1 := by
+      have hval : (stageIndex hp k.castSucc).val = (stageIndex hp k.succ).val := by
         rw [hcontra]
       simp only [stageIndex_val, Fin.val_castSucc, Fin.val_succ] at hval
       omega
-    have hne : (z.top x).1 ≠ (z.top y).1 := fun h =>
+    have hne : (z.top x).val ≠ (z.top y).val := fun h =>
       hxy (z.top.injective (Fin.ext h))
-    have hlt : (triangular (z.top x).1 : Real) < triangular (z.top y).1 :=
+    have hlt : (triangular (z.top x).val : Real) < triangular (z.top y).val :=
       lt_of_le_of_ne hle (fun h => hne (triangular_injective (by exact_mod_cast h)))
-    have htriNat : triangular (z.top x).1 < triangular (z.top y).1 := by
+    have htriNat : triangular (z.top x).val < triangular (z.top y).val := by
       exact_mod_cast hlt
     apply Fin.lt_def.mpr
     by_contra hnot
-    have hyx : (z.top y).1 ≤ (z.top x).1 := Nat.le_of_not_gt hnot
+    have hyx : (z.top y).val ≤ (z.top x).val := Nat.le_of_not_gt hnot
     have htriLe := triangular_strictMono.monotone hyx
     omega
   let e : Fin (p - 1 + 1) ≃o Fin p := Fin.castOrderIso (FoxNeuwirthChain.maximalIndex_eq hp)
@@ -1182,7 +1182,7 @@ theorem removal_eq_identity_of_top_weight_pos
   have hprefix : ∀ r : Fin (p - 1),
       (∑ j : Fin (p - 1),
         if j ≤ z.removal.symm r then w j.castSucc else 0) =
-        epsilon hp * w (Fin.last (p - 1)) * (r.1 + 1) := by
+        epsilon hp * w (Fin.last (p - 1)) * (r.val + 1) := by
     intro r
     let x := z.bottom.symm (stageIndex hp r.castSucc)
     let y := z.bottom.symm (stageIndex hp r.succ)
@@ -1210,13 +1210,13 @@ theorem removal_eq_identity_of_top_weight_pos
               (toSimplex hp z (Fin.last (p - 1))) y -
             liftedVertexValue p (epsilon hp)
               (toSimplex hp z (Fin.last (p - 1))) x =
-          -(epsilon hp) * (r.1 + 1) := by
+          -(epsilon hp) * (r.val + 1) := by
       simp only [liftedVertexValue]
       rw [ite_eq_left htopLast, ite_eq_left htopLast]
       simp only [toSimplex_apply, stageIndex_last, stageCell, stageRank_last hp, x, y,
         horder, Equiv.apply_symm_apply, stageIndex_succ_val, stageIndex_castSucc_val]
-      have htri : (triangular (r.1 + 1) : ℝ) - triangular r.1 = (r.1 : ℝ) + 1 := by
-        exact_mod_cast triangular_succ_sub r.1
+      have htri : (triangular (r.val + 1) : ℝ) - triangular r.val = (r.val : ℝ) + 1 := by
+        exact_mod_cast triangular_succ_sub r.val
       linear_combination -(epsilon hp) * htri
     have hraw := weighted_lifted_difference_eq_zero hp (epsilon hp)
       (toSimplex hp z) w hzero y x
@@ -1233,7 +1233,7 @@ theorem removal_eq_identity_of_top_weight_pos
                     (toSimplex hp z (Fin.last (p - 1))) x) =
           (∑ j : Fin (p - 1),
               if j ≤ z.removal.symm r then w j.castSucc else 0) -
-            epsilon hp * w (Fin.last (p - 1)) * (r.1 + 1) := by
+            epsilon hp * w (Fin.last (p - 1)) * (r.val + 1) := by
       rw [htopDiff]
       rw [show (∑ j : Fin (p - 1), w j.castSucc *
               (liftedVertexValue p (epsilon hp) (toSimplex hp z j.castSucc) y -
@@ -1266,8 +1266,8 @@ theorem removal_eq_identity_of_top_weight_pos
     rw [hprefix a, hprefix b] at hsumle
     have heps : 0 < epsilon hp * w (Fin.last (p - 1)) :=
       mul_pos (epsilon_pos hp) hwtop
-    have hab' : (a.1 : ℝ) < (b.1 : ℝ) := by
-      have : a.1 < b.1 := hab
+    have hab' : (a.val : ℝ) < (b.val : ℝ) := by
+      have : a.val < b.val := hab
       exact_mod_cast this
     nlinarith [hsumle, heps, hab', mul_pos heps (sub_pos.mpr hab')]
   have hone : z.removal.symm = 1 :=
@@ -1324,10 +1324,10 @@ theorem hasInteriorZero_toSimplex_iff
       nlinarith
     have hcast : ((p - 1 : ℕ) : ℝ) = (p : ℝ) - 1 := by
       rw [Nat.cast_sub hp.one_le, Nat.cast_one]
-    have hjnot : ∀ j : Fin (p - 1), j.castSucc.1 ≠ p - 1 := by
+    have hjnot : ∀ j : Fin (p - 1), j.castSucc.val ≠ p - 1 := by
       intro j; have := j.isLt; simp only [Fin.val_castSucc]; omega
     let w : StandardSimplex (p - 1) :=
-      ⟨fun i => if i.1 = p - 1 then 1 / denom else epsilon hp / denom, by
+      ⟨fun i => if i.val = p - 1 then 1 / denom else epsilon hp / denom, by
         refine ⟨?_, ?_⟩
         · intro i
           dsimp only
@@ -1342,7 +1342,7 @@ theorem hasInteriorZero_toSimplex_iff
           ring⟩
     refine ⟨w, ?_, ?_⟩
     · intro i
-      change 0 < if i.1 = p - 1 then 1 / denom else epsilon hp / denom
+      change 0 < if i.val = p - 1 then 1 / denom else epsilon hp / denom
       split_ifs
       · exact div_pos (by norm_num) hdenom
       · exact div_pos (epsilon_pos hp) hdenom
@@ -1375,7 +1375,7 @@ theorem hasInteriorZero_toSimplex_iff
                   (topDirection hp
                     (selectedSimplex hp sigma (Fin.last (p - 1))) r : Real)) := by
               rw [AffineVertexMap.value, Fin.sum_univ_castSucc]
-              have hxne : ∀ x : Fin (p - 1), x.1 ≠ p - 1 := fun x => by
+              have hxne : ∀ x : Fin (p - 1), x.val ≠ p - 1 := fun x => by
                 have := x.isLt; omega
               simp [w, referenceMap, mapAt, hnotTop, htopLast,  hxne, Fin.val_last,
                 Finset.mul_sum,  mul_left_comm]
@@ -1501,19 +1501,19 @@ noncomputable def topRepr
 /-- The selected maximal flag associated with a top cell's label ordering. -/
 noncomputable def selectedFlagOfTopCell
     (hp : Nat.Prime p) (c : BarredPermutation.TopCell p) : Simplex p (p - 1) :=
-  selectedSimplex hp c.1.rank
+  selectedSimplex hp c.val.rank
 
 /-- Selected flags are equivariant. -/
 theorem selectedFlagOfTopCell_smul
     (hp : Nat.Prime p) (g : PrimeSymmetry p)
     (c : BarredPermutation.TopCell p) :
     selectedFlagOfTopCell hp (g • c) = g • selectedFlagOfTopCell hp c := by
-  change selectedSimplex hp (g • c).1.rank =
-    g • selectedSimplex hp c.1.rank
-  have hrank : (g • c).1.rank =
-      (PrimeSymmetry.toPerm p g).symm.trans c.1.rank := rfl
+  change selectedSimplex hp (g • c).val.rank =
+    g • selectedSimplex hp c.val.rank
+  have hrank : (g • c).val.rank =
+      (PrimeSymmetry.toPerm p g).symm.trans c.val.rank := rfl
   rw [hrank]
-  exact (selectedSimplex_smul hp g c.1.rank).symm
+  exact (selectedSimplex_smul hp g c.val.rank).symm
 
 /-- Quotient of the selected reference flags. -/
 abbrev SelectedOrbit (p : Nat) :=
@@ -1625,13 +1625,13 @@ noncomputable def selectedOrbitEquivTopSupport
       exact (Equiv.cast (coveringTopCell_eq hp).symm).injective hback
     apply Subtype.ext
     have hterminal (c : BarredPermutation.TopCell p) :
-        selectedFlagOfTopCell hp c (Fin.last (p - 1)) = c.1 := by
-      change stageCell (selectedCode c.1.rank)
-        (stageIndex hp (Fin.last (p - 1))) = c.1
+        selectedFlagOfTopCell hp c (Fin.last (p - 1)) = c.val := by
+      change stageCell (selectedCode c.val.rank)
+        (stageIndex hp (Fin.last (p - 1))) = c.val
       rw [stageIndex_last, stageCell_last]
       apply BarredPermutation.ext
       · simp
-      · simpa [BarredPermutation.IsTop] using c.2.symm
+      · simpa [BarredPermutation.IsTop] using c.property.symm
     have htop := congrArg
       (fun s : Simplex p (p - 1) => s (Fin.last (p - 1))) hflags
     change g • selectedFlagOfTopCell hp b (Fin.last (p - 1)) =
@@ -1640,7 +1640,7 @@ noncomputable def selectedOrbitEquivTopSupport
     have hrank := congrArg BarredPermutation.rank htop
     apply BarredPermutation.ext
     · exact hrank
-    · exact b.2.trans a.2.symm
+    · exact b.property.trans a.property.symm
   · rintro ⟨q, hq⟩
     rcases hq with ⟨sigma, hsigma⟩
     let c : BarredPermutation.TopCell p := BarredPermutation.TopCell.ofPerm sigma
@@ -1671,11 +1671,11 @@ theorem card_selectedOrbit
   -- Relabelling makes the top cells a torsor for the full permutation group.
   let fullPermAction : MulAction (Equiv.Perm (Fin p)) X := {
     smul sigma c :=
-      ⟨c.1.relabel sigma,
-        (BarredPermutation.isTop_relabel sigma c.1).2 c.2⟩
+      ⟨c.val.relabel sigma,
+        (BarredPermutation.isTop_relabel sigma c.val).2 c.property⟩
     one_smul c := by
       apply Subtype.ext
-      exact BarredPermutation.relabel_one c.1
+      exact BarredPermutation.relabel_one c.val
     mul_smul sigma tau c := by
       apply Subtype.ext
       apply BarredPermutation.ext
@@ -1686,23 +1686,24 @@ theorem card_selectedOrbit
   let : MulAction.IsPretransitive (Equiv.Perm (Fin p)) X := by
     constructor
     intro a b
-    refine ⟨a.1.rank.trans b.1.rank.symm, ?_⟩
-    change (⟨a.1.relabel (a.1.rank.trans b.1.rank.symm),
-      (BarredPermutation.isTop_relabel (a.1.rank.trans b.1.rank.symm) a.1).2 a.2⟩ : X) = b
+    refine ⟨a.val.rank.trans b.val.rank.symm, ?_⟩
+    change (⟨a.val.relabel (a.val.rank.trans b.val.rank.symm),
+      (BarredPermutation.isTop_relabel (a.val.rank.trans b.val.rank.symm) a.val).2 a.property⟩ : X)
+          = b
     apply Subtype.ext
     apply BarredPermutation.ext
     · ext i
       simp [BarredPermutation.relabel]
-    · exact a.2.trans b.2.symm
+    · exact a.property.trans b.property.symm
   let : IsCancelSMul (Equiv.Perm (Fin p)) X := {
     toIsLeftCancelSMul := inferInstance
     right_cancel' sigma tau c h := by
-      have hrank := congrArg (fun d : X => d.1.rank) h
-      change sigma.symm.trans c.1.rank = tau.symm.trans c.1.rank at hrank
+      have hrank := congrArg (fun d : X => d.val.rank) h
+      change sigma.symm.trans c.val.rank = tau.symm.trans c.val.rank at hrank
       have hinv : sigma.symm = tau.symm := by
         apply Equiv.ext
         intro i
-        apply c.1.rank.injective
+        apply c.val.rank.injective
         exact congrArg (fun e : Equiv.Perm (Fin p) => e i) hrank
       have h := congrArg (fun e : Equiv.Perm (Fin p) => e.symm) hinv
       simpa using h }

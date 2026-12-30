@@ -53,7 +53,7 @@ private lemma br_right (d e : P) (a : K) :
     ext
     simp [Derivation.commutator_apply, Derivation.leibniz]
     ring
-  have he : P.mkQ e.val = 0 := by rw [← LinearMap.mem_ker, Submodule.ker_mkQ]; exact e.2
+  have he : P.mkQ e.val = 0 := by rw [← LinearMap.mem_ker, Submodule.ker_mkQ]; exact e.property
   rw [h, map_add, map_smul, map_smul, he, smul_zero, add_zero]
 
 private def br : MultilinearMap (RingHom.id K) (fun _ : Bool ↦ ↥P) (Derivation k K K ⧸ P) := .mk'

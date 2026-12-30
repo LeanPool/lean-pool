@@ -152,10 +152,10 @@ theorem proper_subcontinuum_is_arc {K : Set Space} (hK : IsCompact K)
   obtain ⟨n, hn⟩ := exists_injOn_projection hK hconn.2 hne
   apply exists_homeomorph_unitInterval_of_injective_real
     (f := fun x : K ↦ (x.val.val n : ℝ))
-  · exact continuous_subtype_val.comp
+  · exact continuous_subtypeVal.comp
       ((SequentialInverseLimit.projection
         (X := fun _ ↦ unitInterval) (fun _ ↦ tent) n).continuous.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
   · intro x y he
     apply Subtype.ext
     apply hn x.property y.property

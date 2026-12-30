@@ -41,9 +41,9 @@ variable {N : ℕ} {κ : Kappa} {noise : CanonicalNoise} {Cg : ℝ} {q : ℕ}
   {s : ℝ}
 
 /-- The noise symbol has degree `< κ`. -/
-theorem phi43DegreeF_old_noise_lt (κ : Kappa) : phi43DegreeF κ (.old .noise) < κ.1 := by
-  have h0 := κ.2.1
-  change homogeneity κ .noise < κ.1
+theorem phi43DegreeF_old_noise_lt (κ : Kappa) : phi43DegreeF κ (.old .noise) < κ.val := by
+  have h0 := κ.property.1
+  change homogeneity κ .noise < κ.val
   simp only [homogeneity]
   linarith
 
@@ -65,10 +65,10 @@ theorem noiseModelHyp_enlarged
     {f : SpaceTime → ℝ} (hfz : ∀ z : ParabolicSpace, noise.zeta z = f (z.1, torusProj z.2))
     (hgf : Statements.HasPhi43NoiseGrowth f)
     (hgr : ∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q' : ℝ),
-      M'.GrowthModel κ.1 C' C'' ρP ρG p q')
-    {CPi CG : ℝ} (hPi : M'.PiBoundOn κ.1 CPi hairerTimeWindow) (hCPi : 0 ≤ CPi)
-    (hGam : M'.GammaBoundNearOn κ.1 CG 1 hairerTimeWindow) :
-    NoiseModelHyp M' κ.1 CPi (gammaChainConst (Fintype.card SymbolF) CG 16) (.old .noise)
+      M'.GrowthModel κ.val C' C'' ρP ρG p q')
+    {CPi CG : ℝ} (hPi : M'.PiBoundOn κ.val CPi hairerTimeWindow) (hCPi : 0 ≤ CPi)
+    (hGam : M'.GammaBoundNearOn κ.val CG 1 hairerTimeWindow) :
+    NoiseModelHyp M' κ.val CPi (gammaChainConst (Fintype.card SymbolF) CG 16) (.old .noise)
       (potShift s noise.zeta) where
   pi := hPi
   cpi := hCPi

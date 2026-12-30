@@ -78,64 +78,32 @@ private theorem side_ccw_decompose (q v W : Pt 1) (hq : q ≠ 0) (hv : inner ℝ
       rw [smul_add, add_assoc, he', hd']
     _ = _ := by rw [← hv']
 
-/-- The oblique crossing count when the first coordinate of the support dominates
-the second. The local bounds are imposed on vertices within one edge of the cut. -/
-theorem side_transversal_left {ℓ : ℤ → ℤ × ℤ} (hℓ : IsLine squareLattice ℓ)
-    (hfin : ColumnFinite ℓ) (hrow : ∀ a : ℤ, {j : ℤ | (ℓ j).2 = a}.Finite)
-    {k r : ℤ} (hkr : k ≤ r) {z x : ℤ × ℤ} {q v : Pt 1} {B C S δ : ℝ}
-    (hB : 1 ≤ B) (hC : 0 < C) (hS : 1 ≤ S) (hCs : 8 * C ≤ S)
-    (hd : 0 < δ) (hδ : 16 * C * B < δ * S)
-    (hqmin : 1 / B ≤ ‖q‖) (hqmax : ‖q‖ ≤ C) (hqfst : |q.snd 0| ≤ q.fst)
-    (hv : inner ℝ q v = 1) (hvB : ‖v‖ ≤ B)
-    (hxB : ‖powPatchGridPoint x - powPatchGridPoint z‖ ≤ 5 * B * S)
-    (hξx : -(9 / 4) * S ≤ inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) ∧
-      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) ≤ -(3 / 4) * S)
-    (hdx : δ * S / 2 ≤ inner ℝ (ccwNormal q) (powPatchGridPoint x - powPatchGridPoint z) -
-      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) * inner ℝ (ccwNormal q) v)
-    (hstart : inner ℝ q (powPatchGridPoint (ℓ k) - powPatchGridPoint z) <
-      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z))
-    (hfinish : inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) + C <
-      inner ℝ q (powPatchGridPoint (ℓ r) - powPatchGridPoint z))
-    (hlocal : ∀ j, ‖powPatchGridPoint (ℓ j) - powPatchGridPoint z‖ ≤ 20 * B * S →
-      |inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) -
-        inner ℝ q (powPatchGridPoint x - powPatchGridPoint z)| ≤ 2 * C → k ≤ j ∧ j ≤ r)
-    (hprefix : ∀ j, k ≤ j → j ≤ r →
-      |inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) -
-        inner ℝ q (powPatchGridPoint x - powPatchGridPoint z)| ≤ 2 * C →
-      ‖powPatchGridPoint (ℓ j) - powPatchGridPoint z‖ ≤ B * S ∧
-      inner ℝ (ccwNormal q) (powPatchGridPoint (ℓ j) - powPatchGridPoint z) ≤
-        inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) * inner ℝ (ccwNormal q) v) :
+private theorem side_transversal_left_part1 {ℓ : ℤ → ℤ × ℤ} (hℓ : IsLine squareLattice ℓ)
+    (hfin : ColumnFinite ℓ) (hrow : ∀ (a : ℤ), {j : ℤ | (ℓ j).2 = a}.Finite) {k r : ℤ}
+    (hkr : k ≤ r) {z x : ℤ × ℤ} {q v : Pt 1} {B C S δ : ℝ} (hB : 1 ≤ B) (hC : 0 < C) (hS : 1 ≤ S)
+    (hCs : 8 * C ≤ S) (hd : 0 < δ) (hδ : 16 * C * B < δ * S) (hqmin : 1 / B ≤ ‖q‖)
+    (hqmax : ‖q‖ ≤ C) (hqfst : |(WithLp.snd q).ofLp 0| ≤ WithLp.fst q) (hv : inner ℝ q v = 1)
+    (hvB : ‖v‖ ≤ B) (hxB : ‖powPatchGridPoint x - powPatchGridPoint z‖ ≤ 5 * B * S)
+    (hdx : δ * S / 2 ≤ inner ℝ (ccwNormal q) (powPatchGridPoint x - powPatchGridPoint z) - inner ℝ
+        q (powPatchGridPoint x - powPatchGridPoint z) * inner ℝ (ccwNormal q) v)
+    (hlocal : ∀ (j : ℤ), ‖powPatchGridPoint (ℓ j) - powPatchGridPoint z‖ ≤ 20 * B * S → |inner ℝ q
+        (powPatchGridPoint (ℓ j) - powPatchGridPoint z) - inner ℝ q (powPatchGridPoint x -
+        powPatchGridPoint z)| ≤ 2 * C → k ≤ j ∧ j ≤ r)
+    (hprefix : ∀ (j : ℤ), k ≤ j → j ≤ r → |inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint
+        z) - inner ℝ q (powPatchGridPoint x - powPatchGridPoint z)| ≤ 2 * C → ‖powPatchGridPoint
+        (ℓ j) - powPatchGridPoint z‖ ≤ B * S ∧ inner ℝ (ccwNormal q) (powPatchGridPoint (ℓ j) -
+        powPatchGridPoint z) ≤ inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) * inner ℝ
+        (ccwNormal q) v) :
+    let W : ℤ × ℤ → Pt 1 := fun (p : ℤ × ℤ) ↦ powPatchGridPoint p - powPatchGridPoint z
+    let ξ : ℤ × ℤ → ℝ := fun (p : ℤ × ℤ) ↦ inner ℝ q (W p)
+    let ν : Pt 1 := ccwNormal q
+    let _d : ℤ × ℤ → ℝ := fun (p : ℤ × ℤ) ↦ inner ℝ ν (W p) - ξ p * inner ℝ ν v
+    ∀ (_hξx : -(9 / 4) * S ≤ ξ x ∧ ξ x ≤ -(3 / 4) * S) (_hstart : ξ (ℓ k) < ξ x)
+      (_hfinish : ξ x + C < ξ (ℓ r)) (_hBp : 0 < B) (_hqpos : 0 < ‖q‖) (_hq₀ : q ≠ 0)
+      (_hqx : 0 ≤ WithLp.fst q) (_hqnorm : ‖q‖ ≤ 2 * WithLp.fst q) (_hqxp : 0 < WithLp.fst q)
+      (_hqxc : WithLp.fst q ≤ C) (_hνy : 1 / 2 ≤ (WithLp.snd ν).ofLp 0),
     IsLeftOf ℓ x := by
-  let W (p : ℤ × ℤ) := powPatchGridPoint p - powPatchGridPoint z
-  let ξ (p : ℤ × ℤ) := inner ℝ q (W p)
-  let ν := ccwNormal q
-  let d (p : ℤ × ℤ) := inner ℝ ν (W p) - ξ p * inner ℝ ν v
-  change -(9 / 4) * S ≤ ξ x ∧ ξ x ≤ -(3 / 4) * S at hξx
-  change ξ (ℓ k) < ξ x at hstart
-  change ξ x + C < ξ (ℓ r) at hfinish
-  have hBp : 0 < B := by linarith only [hB]
-  have hqpos : 0 < ‖q‖ := (by positivity : 0 < 1 / B).trans_le hqmin
-  have hq₀ := norm_pos_iff.mp hqpos
-  have hqx : 0 ≤ q.fst := (abs_nonneg _).trans hqfst
-  have hqnorm : ‖q‖ ≤ 2 * q.fst := by
-    have hpt : q = pt2 q.fst (q.snd 0) := by
-      apply WithLp.ofLp_injective
-      apply Prod.ext
-      · rfl
-      · apply PiLp.ext
-        intro i
-        fin_cases i
-        rfl
-    calc
-      ‖q‖ = ‖pt2 q.fst (q.snd 0)‖ := congrArg norm hpt
-      _ ≤ |q.fst| + |q.snd 0| := pow_norm_pt2_le _ _
-      _ ≤ 2 * q.fst := by rw [abs_of_nonneg hqx]; linarith only [hqfst]
-  have hqxp : 0 < q.fst := by linarith only [hqnorm, hqpos]
-  have hqxc : q.fst ≤ C := ((le_abs_self _).trans (stripCompare_abs_fst_le_norm q)).trans hqmax
-  have hνy : 1 / 2 ≤ ν.snd 0 := by
-    change 1 / 2 ≤ ‖q‖⁻¹ * q.fst
-    rw [← div_eq_inv_mul]
-    exact (le_div_iff₀ hqpos).mpr (by linarith only [hqnorm])
+  intro W ξ ν d hξx hstart hfinish hBp hqpos hq₀ hqx hqnorm hqxp hqxc hνy
   let t := ξ x + q.fst / 2
   let a (j : ℤ) : ℤ := ⌊(t - q.snd 0 * ((j : ℝ) - z.2)) / q.fst + z.1⌋
   let b := z.2 - ⌈6 * B * S⌉
@@ -304,6 +272,67 @@ theorem side_transversal_left {ℓ : ℤ → ℤ × ℤ} (hℓ : IsLine squareLa
         have h₂ := hrows (j + 1) (by omega) (by omega) hclose'.2
         exact ⟨h₁.1, h₁.2.le, h₂.1, h₂.2.le⟩
     simp only [hw]
+
+/-- The oblique crossing count when the first coordinate of the support dominates
+the second. The local bounds are imposed on vertices within one edge of the cut. -/
+theorem side_transversal_left {ℓ : ℤ → ℤ × ℤ} (hℓ : IsLine squareLattice ℓ)
+    (hfin : ColumnFinite ℓ) (hrow : ∀ a : ℤ, {j : ℤ | (ℓ j).2 = a}.Finite)
+    {k r : ℤ} (hkr : k ≤ r) {z x : ℤ × ℤ} {q v : Pt 1} {B C S δ : ℝ}
+    (hB : 1 ≤ B) (hC : 0 < C) (hS : 1 ≤ S) (hCs : 8 * C ≤ S)
+    (hd : 0 < δ) (hδ : 16 * C * B < δ * S)
+    (hqmin : 1 / B ≤ ‖q‖) (hqmax : ‖q‖ ≤ C) (hqfst : |q.snd 0| ≤ q.fst)
+    (hv : inner ℝ q v = 1) (hvB : ‖v‖ ≤ B)
+    (hxB : ‖powPatchGridPoint x - powPatchGridPoint z‖ ≤ 5 * B * S)
+    (hξx : -(9 / 4) * S ≤ inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) ∧
+      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) ≤ -(3 / 4) * S)
+    (hdx : δ * S / 2 ≤ inner ℝ (ccwNormal q) (powPatchGridPoint x - powPatchGridPoint z) -
+      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) * inner ℝ (ccwNormal q) v)
+    (hstart : inner ℝ q (powPatchGridPoint (ℓ k) - powPatchGridPoint z) <
+      inner ℝ q (powPatchGridPoint x - powPatchGridPoint z))
+    (hfinish : inner ℝ q (powPatchGridPoint x - powPatchGridPoint z) + C <
+      inner ℝ q (powPatchGridPoint (ℓ r) - powPatchGridPoint z))
+    (hlocal : ∀ j, ‖powPatchGridPoint (ℓ j) - powPatchGridPoint z‖ ≤ 20 * B * S →
+      |inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) -
+        inner ℝ q (powPatchGridPoint x - powPatchGridPoint z)| ≤ 2 * C → k ≤ j ∧ j ≤ r)
+    (hprefix : ∀ j, k ≤ j → j ≤ r →
+      |inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) -
+        inner ℝ q (powPatchGridPoint x - powPatchGridPoint z)| ≤ 2 * C →
+      ‖powPatchGridPoint (ℓ j) - powPatchGridPoint z‖ ≤ B * S ∧
+      inner ℝ (ccwNormal q) (powPatchGridPoint (ℓ j) - powPatchGridPoint z) ≤
+        inner ℝ q (powPatchGridPoint (ℓ j) - powPatchGridPoint z) * inner ℝ (ccwNormal q) v) :
+    IsLeftOf ℓ x := by
+  let W (p : ℤ × ℤ) := powPatchGridPoint p - powPatchGridPoint z
+  let ξ (p : ℤ × ℤ) := inner ℝ q (W p)
+  let ν := ccwNormal q
+  let d (p : ℤ × ℤ) := inner ℝ ν (W p) - ξ p * inner ℝ ν v
+  change -(9 / 4) * S ≤ ξ x ∧ ξ x ≤ -(3 / 4) * S at hξx
+  change ξ (ℓ k) < ξ x at hstart
+  change ξ x + C < ξ (ℓ r) at hfinish
+  have hBp : 0 < B := by linarith only [hB]
+  have hqpos : 0 < ‖q‖ := (by positivity : 0 < 1 / B).trans_le hqmin
+  have hq₀ := norm_pos_iff.mp hqpos
+  have hqx : 0 ≤ q.fst := (abs_nonneg _).trans hqfst
+  have hqnorm : ‖q‖ ≤ 2 * q.fst := by
+    have hpt : q = pt2 q.fst (q.snd 0) := by
+      apply WithLp.ofLp_injective
+      apply Prod.ext
+      · rfl
+      · apply PiLp.ext
+        intro i
+        fin_cases i
+        rfl
+    calc
+      ‖q‖ = ‖pt2 q.fst (q.snd 0)‖ := congrArg norm hpt
+      _ ≤ |q.fst| + |q.snd 0| := pow_norm_pt2_le _ _
+      _ ≤ 2 * q.fst := by rw [abs_of_nonneg hqx]; linarith only [hqfst]
+  have hqxp : 0 < q.fst := by linarith only [hqnorm, hqpos]
+  have hqxc : q.fst ≤ C := ((le_abs_self _).trans (stripCompare_abs_fst_le_norm q)).trans hqmax
+  have hνy : 1 / 2 ≤ ν.snd 0 := by
+    change 1 / 2 ≤ ‖q‖⁻¹ * q.fst
+    rw [← div_eq_inv_mul]
+    exact (le_div_iff₀ hqpos).mpr (by linarith only [hqnorm])
+  exact side_transversal_left_part1 hℓ hfin hrow hkr hB hC hS hCs hd hδ hqmin hqmax hqfst hv hvB
+    hxB hdx hlocal hprefix hξx hstart hfinish hBp hqpos hq₀ hqx hqnorm hqxp hqxc hνy
 
 private def side_turn (v : Pt 1) : Pt 1 := pt2 (-(v.snd 0)) v.fst
 

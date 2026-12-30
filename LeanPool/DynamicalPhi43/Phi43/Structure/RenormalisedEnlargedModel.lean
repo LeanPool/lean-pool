@@ -79,7 +79,7 @@ theorem phi43RenormalisedSourceSector_growth
     parabolicPolynomialWeight (m : ℝ), parabolicPolynomialWeight (m : ℝ), ?_⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, hG', hBP⟩
   · dsimp [gamma]
-    linarith [κ.2.1]
+    linarith [κ.property.1]
   · exact isModerateWeight_parabolicPolynomial (by positivity)
   · exact isModerateWeight_parabolicPolynomial (by positivity)
   · exact_mod_cast (Nat.zero_le qG)

@@ -540,6 +540,13 @@ private theorem trimRemainder_spec (row : Array Int) :
       exact DropZerosInvariant.exit h ‹_›
   · exact fun _ ↦ dropZerosInvariant_self row
 
+/-- The weakest precondition of a pure program keeps a fact that does not depend on the value. -/
+private theorem wp_and_of_wp {α : Type} {program : Id α} {fact : Prop} {post : α → Prop}
+    (h : fact) (hpost : Std.WP.wp program post Lean.Order.bot) :
+    Std.WP.wp program (fun value ↦ fact ∧ post value) Lean.Order.bot := by
+  rw [Std.WP.Id.wp_apply_eq] at hpost ⊢
+  exact ⟨h, hpost⟩
+
 private theorem reduceRemainder_spec (divisor dividend : Array Int) :
     ⦃ ReduceInvariant divisor dividend false (none, dividend) ⦄
     (forIn (m := Id) ({} : Lean.Loop) (none, dividend) fun _ state ↦
@@ -560,7 +567,7 @@ private theorem reduceRemainder_spec (divisor dividend : Array Int) :
         DropZerosInvariant (reduce divisor candidate).pop true trimmed) ?_ ?_
     · refine ⟨fun h ↦ ?_⟩
       vc_simp
-      exact ⟨h, (trimRemainder_spec _).le_wp trivial⟩
+      exact wp_and_of_wp h ((trimRemainder_spec _).le_wp trivial)
     · intro trimmed
       split <;> apply Std.WP.Triple.pure
       · rintro ⟨h, trimmedInvariant⟩
@@ -607,8 +614,8 @@ theorem chain_spec (c : List Int) (d : Nat) :
         let dividend := rows[current - 2]!
         refine Std.WP.Triple.bind _ _
           (fun state ↦ previous ∧ ReduceInvariant divisor dividend true state) ?_ ?_
-        · exact ⟨fun h ↦ ⟨h, (reduceRemainder_spec divisor dividend).le_wp
-            (h.reduceInvariant hRange)⟩⟩
+        · exact ⟨fun h ↦ wp_and_of_wp h ((reduceRemainder_spec divisor dividend).le_wp
+            (h.reduceInvariant hRange))⟩
         · rintro ⟨reductionResult, remainder⟩
           cases reductionResult with
           | some result =>
@@ -619,7 +626,7 @@ theorem chain_spec (c : List Int) (d : Nat) :
             let reduced := previous ∧ ReduceInvariant divisor dividend true (none, remainder)
             refine Std.WP.Triple.bind _ _
               (fun value ↦ reduced ∧ ContentInvariant (ForIn.toList negated) value) ?_ ?_
-            · exact ⟨fun h ↦ ⟨h, (contentLoop_spec negated).le_wp trivial⟩⟩
+            · exact ⟨fun h ↦ wp_and_of_wp h ((contentLoop_spec negated).le_wp trivial)⟩
             · intro value
               repeat' first
               | apply Std.WP.Triple.pure
@@ -800,13 +807,14 @@ theorem evalSign_spec (row : Array Int) (num denexp : Int64) :
 theorem run_evalSign {row : Array Int} (num : Int64) {denexp : Int64} (h0 : 0 ≤ denexp.toInt)
     (h : denexp.toInt * row.size < 2 ^ 63) :
     Id.run (evalSign row num denexp) =
-      (hornerValue row num.toInt denexp.toInt.toNat (row.size - 1)).sign :=
-  Std.WP.Id.of_run_eq_wp rfl _ ((evalSign_spec row num denexp).le_wp ⟨h0, h⟩)
+      (hornerValue row num.toInt denexp.toInt.toNat (row.size - 1)).sign := by
+  have specification := (evalSign_spec row num denexp).le_wp ⟨h0, h⟩
+  rwa [Std.WP.Id.wp_apply_eq] at specification
 
 -- The sign of a row at the midpoint, as a value for the contract of `Ratpoints.Sturm.signsAt`.
 private theorem evalSign_value (row : Array Int) (num denexp : Int64) :
     ⦃ True ⦄ evalSign row num denexp ⦃ fun r ↦ r = Id.run (evalSign row num denexp) ⦄ :=
-  ⟨fun _ ↦ rfl⟩
+  ⟨fun _ ↦ by rw [Std.WP.Id.wp_apply_eq]⟩
 
 @[spec]
 theorem signsAt_spec (rows : Array (Array Int)) (k : Nat) (nm dem : Int64) :
@@ -823,7 +831,7 @@ theorem signsAt_spec (rows : Array (Array Int)) (k : Nat) (nm dem : Int64) :
   intro firstSign
   refine Std.WP.Triple.bind _ _
     (fun secondSign ↦ firstSign = signOf 0 ∧ secondSign = signOf 1) ?_ ?_
-  · exact ⟨fun h ↦ ⟨h, rfl⟩⟩
+  · exact ⟨fun h ↦ wp_and_of_wp h ((evalSign_value rows[1]! nm dem).le_wp trivial)⟩
   intro secondSign
   let initialCount := if firstSign * secondSign = -1 then 1 else 0
   let initialSign := if secondSign = 0 then firstSign else secondSign
@@ -840,7 +848,7 @@ theorem signsAt_spec (rows : Array (Array Int)) (k : Nat) (nm dem : Int64) :
       refine Std.WP.Triple.bind _ _
         (fun nextSign ↦ invariant (current :: suffix) (count, lastSign) ∧
           nextSign = signOf current) ?_ ?_
-      · exact ⟨fun h ↦ ⟨h, rfl⟩⟩
+      · exact ⟨fun h ↦ wp_and_of_wp h ((evalSign_value rows[current]! nm dem).le_wp trivial)⟩
       · intro nextSign
         repeat' first
         | apply Std.WP.Triple.pure
@@ -862,8 +870,9 @@ theorem run_signsAt (rows : Array (Array Int)) (k : Nat) (nm dem : Int64) :
       (if Id.run (evalSign rows[0]! nm dem) * Id.run (evalSign rows[1]! nm dem) = -1 then 1 else 0)
         + signCount (if Id.run (evalSign rows[1]! nm dem) = 0 then Id.run (evalSign rows[0]! nm dem)
           else Id.run (evalSign rows[1]! nm dem))
-          ((List.range' 2 (k - 1)).map fun n ↦ Id.run (evalSign rows[n]! nm dem))) :=
-  Std.WP.Id.of_run_eq_wp rfl _ ((signsAt_spec rows k nm dem).le_wp trivial)
+          ((List.range' 2 (k - 1)).map fun n ↦ Id.run (evalSign rows[n]! nm dem))) := by
+  have specification := (signsAt_spec rows k nm dem).le_wp trivial
+  rwa [Std.WP.Id.wp_apply_eq] at specification
 
 @[spec]
 theorem countsAtInfinity_spec (rows : Array (Array Int)) (k : Nat) :
@@ -1027,8 +1036,9 @@ theorem intersect_spec (loc ivs : Array (Double × Double)) :
 
 /-- `Ratpoints.Sturm.intersect_spec` as a plain statement. -/
 theorem toList_run_intersect (loc ivs : Array (Double × Double)) :
-    (Id.run (intersect loc ivs)).toList = intersectList loc.toList ivs.toList :=
-  Std.WP.Id.of_run_eq_wp rfl _ ((intersect_spec loc ivs).le_wp trivial)
+    (Id.run (intersect loc ivs)).toList = intersectList loc.toList ivs.toList := by
+  have specification := (intersect_spec loc ivs).le_wp trivial
+  rwa [Std.WP.Id.wp_apply_eq] at specification
 
 /-! ### The Sturm step -/
 

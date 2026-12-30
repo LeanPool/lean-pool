@@ -31,9 +31,9 @@ theorem carlitzAlpha_norm_eq_sqrt_prime
     (p : ℕ) [Fact p.Prime] (hpodd : Odd p)
     (c : ZMod p) (hc : c ≠ 0)
     (m : {m : ZMod p // m ≠ 0}) :
-    ‖carlitzAlpha p (m.1 ^ 2 * c)‖ = Real.sqrt p := by
-  let A := carlitzAlpha p (m.1 ^ 2 * c)
-  let B := carlitzBeta p (m.1 ^ 2 * c)
+    ‖carlitzAlpha p (m.val ^ 2 * c)‖ = Real.sqrt p := by
+  let A := carlitzAlpha p (m.val ^ 2 * c)
+  let B := carlitzBeta p (m.val ^ 2 * c)
   have hAsq : ‖A‖ ^ 2 ≤ (p : ℝ) :=
     carlitzAlpha_norm_sq_le_prime p hpodd c hc m
   have hBsq : ‖B‖ ^ 2 ≤ (p : ℝ) :=
@@ -50,8 +50,8 @@ theorem carlitzAlpha_norm_eq_sqrt_prime
     (sq_le_sq₀ (norm_nonneg B) (Real.sqrt_nonneg _)).mp (by
       rw [hsqrtSq]
       exact hBsq)
-  have ht : m.1 ^ 2 * c ≠ 0 :=
-    mul_ne_zero (pow_ne_zero 2 m.2) hc
+  have ht : m.val ^ 2 * c ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 m.property) hc
   have hAB : ‖A‖ * ‖B‖ = (p : ℝ) := by
     rw [← norm_mul]
     simpa [A, B] using congrArg norm
@@ -75,12 +75,12 @@ theorem carlitzBeta_norm_eq_sqrt_prime
     (p : ℕ) [Fact p.Prime] (hpodd : Odd p)
     (c : ZMod p) (hc : c ≠ 0)
     (m : {m : ZMod p // m ≠ 0}) :
-    ‖carlitzBeta p (m.1 ^ 2 * c)‖ = Real.sqrt p := by
-  let A := carlitzAlpha p (m.1 ^ 2 * c)
-  let B := carlitzBeta p (m.1 ^ 2 * c)
+    ‖carlitzBeta p (m.val ^ 2 * c)‖ = Real.sqrt p := by
+  let A := carlitzAlpha p (m.val ^ 2 * c)
+  let B := carlitzBeta p (m.val ^ 2 * c)
   have hA := carlitzAlpha_norm_eq_sqrt_prime p hpodd c hc m
-  have ht : m.1 ^ 2 * c ≠ 0 :=
-    mul_ne_zero (pow_ne_zero 2 m.2) hc
+  have ht : m.val ^ 2 * c ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 m.property) hc
   have hAB : ‖A‖ * ‖B‖ = (p : ℝ) := by
     rw [← norm_mul]
     simpa [A, B] using congrArg norm

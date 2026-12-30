@@ -109,12 +109,12 @@ theorem morreyBallNorm_le_two_rpow_mul_morreyNorm {p q : ℝ} (hp : 1 ≤ p)
   unfold morreyBallNorm
   refine iSup_le fun z => iSup_le fun r => ?_
   have hcell := morreyBallCell_le_doubledCylinder (g := g) (z := z)
-    (r := r.1) hp0 hpq r.2
-  let z' : ParabolicPoint := (z.1, z.2 + 2 * r.1 ^ 2)
-  have hnorm : morreyCell p q g z' (2 * r.1) ≤ morreyNorm p q g := by
+    (r := r.val) hp0 hpq r.property
+  let z' : ParabolicPoint := (z.1, z.2 + 2 * r.val ^ 2)
+  have hnorm : morreyCell p q g z' (2 * r.val) ≤ morreyNorm p q g := by
     exact le_iSup_of_le z'
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z' s.1)
-        ⟨2 * r.1, mul_pos (by norm_num) r.2⟩)
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z' s.val)
+        ⟨2 * r.val, mul_pos (by norm_num) r.property⟩)
   simpa [z'] using hcell.trans (mul_le_mul_of_nonneg_left hnorm (by positivity))
 
 theorem morrey_cylinder_ball_bridge {p q : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)

@@ -38,15 +38,16 @@ variable {K} [Field K] [NumberField K] {R S : Set (FinPlace K)} (K' L) [Field K'
 attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
 
-@[ext] lemma fractionalIdeal_count_ext {I J : _ˣ} (h : ∀ v : FinPlace K, count K v I.1 = count K v
+@[ext] lemma fractionalIdeal_count_ext {I J : _ˣ} (h : ∀ v : FinPlace K, count K v I.val = count K v
   J) : I = J := Units.ext ((· K I.ne_zero ▸ by aesop) finprod_heightOneSpectrum_factorization')
 
 private lemma fractionalIdeal_eq_iff_counts_eq {I J : _ˣ} :
-    I = J ↔ ∀ v : FinPlace K, count K v I.1 = count K v J := by
+    I = J ↔ ∀ v : FinPlace K, count K v I.val = count K v J := by
   exact ⟨fun h ↦ h ▸ fun _ ↦ rfl, fractionalIdeal_count_ext⟩
 
-lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 ↔ 0 ≤ count K w (d a)) ∧
-  d.ker = idelesUnitOff ∅ ∧ (∀ v, d (locIdele v (uniformizer v)) = mk0 K ⟨v.1, by simp [ne_bot]⟩) ∧
+lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.val w) ≤ 1 ↔ 0 ≤ count K w (d a)) ∧
+  d.ker = idelesUnitOff ∅ ∧ (∀ v, d (locIdele v (uniformizer v)) = mk0 K ⟨v.asIdeal, by
+      simp [ne_bot]⟩) ∧
   ∀ x, d (principalIdele x) = toPrincipalIdeal _ K x := by
   classical
   -- The divisor of an idele `a` is the fractional ideal `∏ w ^ ord_w(a)`. The claims are
@@ -107,7 +108,7 @@ lemma pow_classNumber_mem_principal_sup a : a ^ classNumber K ∈ (@principalIde
   idelesUnitOff ∅ := exists_idele_classGroup_hom.choose_spec.le (by simp [classNumber])
 
 lemma exists_valuation_eq_of_mem_sup {a} : a ∈ principalIdele.range ⊔ idelesUnitOff S → ∃ x,
-  ∀ w ∉ S, w.valuation K (Units.val x) = v (a.1 w) := by aesop (add simp mem_sup)
+  ∀ w ∉ S, w.valuation K (Units.val x) = v (a.val w) := by aesop (add simp mem_sup)
 
 /-- For finite sets R, R' of finite places there is a finite S ⊃ R, meeting R' only inside R,
 such that every finite idele is a principal idele times a unit outside S. -/
@@ -124,17 +125,19 @@ lemma exists_sup_idelesUnitOff_eq_top (hR : R.Finite) (R' : _ := ∅) (h : Set.F
 
 /-- An open subgroup H of the finite ideles of a number field K that contains the principal
 ideles of all totally positive elements of K^× has finite index. -/
-lemma finiteIndex_idele_subgroup_of_isOpen H (h : H.IsOpen) (h' : ∀ x : Kˣ, IsTotallyPositive x.1 →
+lemma finiteIndex_idele_subgroup_of_isOpen H (h : H.IsOpen) (h' : ∀ x : Kˣ,
+    IsTotallyPositive x.val →
   principalIdele x ∈ H) : FiniteIndex H := ⟨by
   rw [← relIndex_mul_index (le_sup_left (b := principalIdele.range)),
     ← relIndex_mul_index le_sup_left]
   simpa [← index_comap] using ⟨((Units.map (.pi fun φ ↦ signHom.toMonoidHom.comp
-    _)).ker.finiteIndex_of_le (h' · ∘ (sign_eq_one_iff.1 congr($(·).1 ·)))).1,
+    _)).ker.finiteIndex_of_le (h' · ∘ (sign_eq_one_iff.1 congr($(·).val ·)))).index_ne_zero,
     isCompact_idelesUnitOff_empty.relIndex_ne_zero (isOpen_mono le_sup_left h),
-    (finiteIndex_of_le (exists_idele_classGroup_hom.choose_spec.trans_le (by order))).1⟩⟩
+    (finiteIndex_of_le (exists_idele_classGroup_hom.choose_spec.trans_le (by
+    order))).index_ne_zero⟩⟩
 
 instance : NonarchimedeanGroup (𝔸f K)ˣ := have : TotallyDisconnectedSpace (𝔸f K)ˣ := ⟨fun s _ h ↦
-    s.subsingleton_of_image (by aesop_cat) (h.image (·.1 ·) (by fun_prop)).subsingleton⟩
+    s.subsingleton_of_image (by aesop_cat) (h.image (·.val ·) (by fun_prop)).subsingleton⟩
   have := (@isCompact_idelesUnitOff_empty K _ _).compactSpace
   .nonarchimedean_of_emb (idelesUnitOff ∅).subtype
     (isOpen_idelesUnitOff _).isOpenEmbedding_subtypeVal
@@ -142,7 +145,7 @@ instance : NonarchimedeanGroup (𝔸f K)ˣ := have : TotallyDisconnectedSpace (�
 /-- For a finite set S of primes of K there is an integer h ≥ 1 such that, for every d : S → ℤ,
 some S-unit has valuation exp(h·d(v)) at each v in S. -/
 lemma exists_valuation_eq_exp_mul (hS : S.Finite) : ∃ h ≠ (0 : ℕ), ∀ d : S → ℤ, ∃ x :
-    S.unit K, ∀ v, v.1.valuation K x.1.1 = exp (h * d v) := ⟨_, classNumber_ne_zero K, fun d ↦
+    S.unit K, ∀ v, v.val.valuation K x.val.val = exp (h * d v) := ⟨_, classNumber_ne_zero K, fun d ↦
     (exists_idele_eq_uniformizer_zpow (Subtype.val.extend d 0)
   (hS.subset (by_contra (by aesop)))).elim fun a _ ↦ Subtype.exists.2
   ((exists_valuation_eq_of_mem_sup (pow_classNumber_mem_principal_sup a)).imp (by aesop_cat))⟩
@@ -153,17 +156,18 @@ lemma SUnit.dirichlet_unit_theorem (hS : S.Finite) : Module.Finite ℤ (Additive
   finrank ℤ (Additive (S.unit K)) + 1 = S.ncard + Fintype.card (InfinitePlace K) := by
   obtain ⟨_, c, _, k⟩ := hS.fintype, exists_valuation_eq_exp_mul hS
   let g := (AddMonoidHom.mk' (fun (x : Additive (S.unit K)) (v : S) ↦
-    (v.1.valuation K x.toMul.1).log) (by aesop)).toIntLinearMap
+    (v.val.valuation K x.toMul.val).log) (by aesop)).toIntLinearMap
   have e : g.ker ≃ₗ[ℤ] _ := ((MulEquiv.subgroupCongr (H := g.ker.toAddSubgroup.toSubgroup') (by
     ext x
     simp only [AddMonoidHom.coe_toIntLinearMap_ker, AddSubgroup.toIntSubmodule_toAddSubgroup,
       AddSubgroup.mem_toSubgroup', AddMonoidHom.mem_ker, AddMonoidHom.mk'_apply, toMul_ofMul,
       funext_iff, Pi.zero_apply, ← @exp_inj ℤ, ne_eq, map_eq_zero, Units.ne_zero,
       not_false_eq_true, exp_log, exp_zero, Subtype.forall, mem_subgroupOf, g]
-    exact forall_congr' fun v ↦ by grind [x.2 v])).trans ((subgroupOfEquivOfLe (by tauto)).trans
+    exact forall_congr' fun v ↦ by grind [x.property v])).trans ((subgroupOfEquivOfLe (by
+    tauto)).trans
     ((IsDedekindDomain.integer_empty (𝓞 K) K ▸ Set.unitEquivUnitsInteger ..).trans (Units.mapEquiv
     (botEquivOfInjective Subtype.val_injective).toMulEquiv)))).toAdditive.toIntLinearEquiv
-  have := (isNoetherian_of_range_eq_ker (g.ker.subtype ∘ₗ e.symm.1) g (by simp)).finite
+  have := (isNoetherian_of_range_eq_ker (g.ker.subtype ∘ₗ e.symm.toLinearMap) g (by simp)).finite
   simp_all [← g.ker.finrank_quotient_add_finrank, g.quotKerEquivRange.finrank_eq,
     e.finrank_eq, finrank_eq, rank, add_assoc, NeZero.one_le, g.range.finrank_le.eq_of_not_lt
     (mt g.range.exists_of_finrank_lt fun ⟨z, h⟩ ↦ h c (by lia) ((k z).imp' .ofMul (by aesop)))]
@@ -203,7 +207,7 @@ noncomputable def localNorm :=
 
 lemma adeleNorm_mem_Ohat {y} (h : y ∈ Ô L) : adeleNorm K L y ∈ Ô K :=
   Set.MapsTo.closure_left (by simpa using
-  (isIntegral_norm K ·.2)) (by fun_prop) isCompact_Ô.isClosed (Subtype.dense_iff.1 dense_Ô h)
+  (isIntegral_norm K ·.property)) (by fun_prop) isCompact_Ô.isClosed (Subtype.dense_iff.1 dense_Ô h)
 
 /-- For number fields L/K, a finite place w of L and y in L_w^×, the norm to K of the finite
 idele that is y at w and 1 elsewhere is 1 at every place except the one below w. -/
@@ -215,7 +219,7 @@ lemma adeleNorm_locIdele y : (locIdele w y).map (adeleNorm K L) = locIdele _ (lo
       L $(show SemiconjBy (finAdeleIncl K L (idem {v})) _ 1 by
       simp_all [SemiconjBy, DFunLike.ext_iff, ← and_forall_ne w, adeleMap_apply, eq_comm]) v)
 
-lemma v_adeleNorm_eq_one {y} (h : y ∈ idelesUnitOff ∅) v : Valued.v (adeleNorm K L y.1 v) = 1 :=
+lemma v_adeleNorm_eq_one {y} (h : y ∈ idelesUnitOff ∅) v : Valued.v (adeleNorm K L y.val v) = 1 :=
   mem_idelesUnitOff (a := y.map _).1 (coe_idelesUnitOff_empty.ge
   ((coe_idelesUnitOff_empty.le h).imp adeleNorm_mem_Ohat adeleNorm_mem_Ohat)) v id
 

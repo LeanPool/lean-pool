@@ -185,18 +185,18 @@ theorem lintegral_sum_Y_le (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound b)
     (hmom : ∀ (i : Fin K) (j k : Fin m → ℤ), W * zNorm (k - j) ≤ n / 2 →
       ∫⁻ p, X.Y b n W Qn i j k {z | IsBlockIndex L (o i) z} Prod.fst
           (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z)) p ^ (16 * (m + 1))
-        ∂X.blockResampling n W L σ.1 ≤
+        ∂X.blockResampling n W L σ.val ≤
         ENNReal.ofReal ((C * (1 + zNorm (j - k))) ^ (16 * (m + 1)))) :
     ∫⁻ p, ∑ i : Fin K, X.Y b n W Qn i (X.J b K n W 0 p.1 i.castSucc) (X.J b K n W 0 p.1 i.succ)
         {z | IsBlockIndex L (o i) z} Prod.fst
         (fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 ((i : ℕ), z)) p
-      ∂X.blockResampling n W L σ.1 ≤
+      ∂X.blockResampling n W L σ.val ≤
       ENNReal.ofReal (arrayConst m C * (CC * K)) := by
-  set μ := X.blockResampling n W L σ.1 with hμ
+  set μ := X.blockResampling n W L σ.val with hμ
   let blocks : ℕ → Set (Fin m → ℤ) := fun i =>
     if h : i < K then {z | IsBlockIndex L (o ⟨i, h⟩) z} else ∅
   have hblocks : ∀ i : Fin K, blocks i = {z | IsBlockIndex L (o i) z} := fun i => by
-    simp [blocks, i.2]
+    simp [blocks, i.isLt]
   obtain ⟨Y', hY'm, hY'ind, hY'ae⟩ := exists_Y_versions X hb hn hW Qn σ blocks
   let T : Fin K → X.Ω × (BlockIdx m → X.Ω) → (Fin m → ℤ) → (Fin m → ℤ) → ℝ≥0∞ :=
     fun i p j k => Y' i p j k
@@ -239,7 +239,7 @@ theorem lintegral_sum_Y_le (X : Setting.{u} m) {b : ℝ} (hb : X.IsUpperBound b)
     exact (lintegral_mono fun p => pow_le_pow_left₀ bot_le (tsub_le_tsub_left hle _) _).trans
       (h.trans (ENNReal.ofReal_le_ofReal (le_self_pow₀ hD (by omega))))
   have hold : MeasurePreserving Prod.fst μ X.P :=
-    X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.1
+    X.measurePreserving_old (fun p : BlockIdx m => block n W L p.1 p.2) σ.val
   have hsel := Profiles.lintegral_sum_le_of_chainSum hCC hold (by linarith only [hD]) T hTm hind
     Set.univ hmom'' fun _ _ => Set.mem_univ _
   refine le_of_eq_of_le (lintegral_congr_ae ?_) hsel
@@ -270,7 +270,7 @@ theorem blockReplacementStatement_of (hS : BlockSumStatement.{u}) (hM : RewardMo
   obtain ⟨hn₁, hn₄, hn, -, hW⟩ := scales_of_standing hS' hℓ₁ hℓ₂
   have hsel := lintegral_sum_Y_le X hb hn hW hCY.le σ o
     (HNC A N hNC hS' K (ℓ / K) (by omega) hn₁ hn₄)
-    fun i j k hjk => HNY A N hNY hS' ℓ hℓ₁ hℓ₂ L hL σ (o i) i i.2 j k hjk
+    fun i j k hjk => HNY A N hNY hS' ℓ hℓ₁ hℓ₂ L hL σ (o i) i i.isLt j k hjk
   refine (HNS A N hNS hS' ℓ hℓ₁ hℓ₂ L hL σ o).trans ((mul_le_mul_right hsel _).trans ?_)
   rw [← ENNReal.ofReal_mul (by positivity)]
   exact ENNReal.ofReal_le_ofReal (le_of_eq (by ring))

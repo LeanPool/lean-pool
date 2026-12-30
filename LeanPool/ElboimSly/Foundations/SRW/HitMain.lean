@@ -52,7 +52,7 @@ theorem four_d_exp_le {d : ℕ} (hd : 1 ≤ d) : 4 * (d : ℝ) * Real.exp (-(kap
   have e : Real.exp (-(kappa d / 2)) = ((8 * (d : ℝ)) ^ 4)⁻¹ := by
     unfold kappa
     have : -(8 * Real.log (8 * d) / 2) = -((4 : ℕ) * Real.log (8 * d)) := by push_cast; ring
-    rw [this, Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by positivity)]
+    rw [this, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log (by positivity)]
   rw [e]
   rw [← div_eq_mul_inv]
   rw [div_le_div_iff₀ (by positivity) (by norm_num)]
@@ -214,8 +214,8 @@ theorem hit_count (hZ : IsSRW P Z) (x y : Fin d → ℤ) {ρ₁ : ℝ} (h a : �
             have hk2 : (k : ℝ≥0) ≤ t₀ + h := by
               rw [← NNReal.coe_le_coe]
               push_cast
-              have h1 : (⌈t₀⌉₊ : ℝ) < t₀ + 1 := Nat.ceil_lt_add_one t₀.2
-              have h2 : (⌊h⌋₊ : ℝ) ≤ h := Nat.floor_le h.2
+              have h1 : (⌈t₀⌉₊ : ℝ) < t₀ + 1 := Nat.ceil_lt_add_one t₀.val_nonneg
+              have h2 : (⌊h⌋₊ : ℝ) ≤ h := Nat.floor_le h.val_nonneg
               have h3 : (k : ℝ) + 1 ≤ ⌈t₀⌉₊ + ⌊h⌋₊ := by exact_mod_cast hk.2
               linarith
             exact mem_ballVisit_of_G (hZ.2.1 ω) hat hKt hΓ hk1 hk2

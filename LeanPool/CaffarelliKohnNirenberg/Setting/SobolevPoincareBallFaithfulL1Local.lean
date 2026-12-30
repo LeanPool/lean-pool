@@ -1068,15 +1068,9 @@ theorem w1p_euclideanBall_poincareL1_inner_faithful
   let ε : ℕ → ℝ := fun n => ε₀ / ((n : ℝ) + 1)
   let μ : Measure Vec3 := volume.restrict D
   let G : Vec3 → ℝ := w1pGradientNorm u
-  have hBopen : IsOpen B := by
-    change IsOpen (euclideanBall x₀ r)
-    change IsOpen {x : Vec3 | euclideanSqDist x x₀ < r ^ 2}
-    exact isOpen_lt (contDiff_euclideanSqDist_left x₀).continuous continuous_const
+  have hBopen : IsOpen B := isOpen_euclideanBall x₀ r
   have hBmeas : MeasurableSet B := hBopen.measurableSet
-  have hDopen : IsOpen D := by
-    change IsOpen (euclideanBall x₀ s)
-    change IsOpen {x : Vec3 | euclideanSqDist x x₀ < s ^ 2}
-    exact isOpen_lt (contDiff_euclideanSqDist_left x₀).continuous continuous_const
+  have hDopen : IsOpen D := isOpen_euclideanBall x₀ s
   have hDmeas : MeasurableSet D := hDopen.measurableSet
   have hDsubB : D ⊆ B := by
     intro x hx

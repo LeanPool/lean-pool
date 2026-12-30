@@ -26,7 +26,7 @@ abbrev DyadicClock :=
 
 /-- Strict intervals with dyadic endpoints (DOV `L:landscape-S`). -/
 abbrev DyadicInterval :=
-  {p : DyadicClock × DyadicClock // p.1.1 < p.2.1}
+  {p : DyadicClock × DyadicClock // p.1.val < p.2.val}
 
 /-- A dyadic landscape is a whole continuous sheet on every strict dyadic
 interval (DOV `L:landscape-S`). -/
@@ -41,11 +41,11 @@ theorem countable_dyadicClock : Countable DyadicClock := by
       field_simp⟩⟩
   have hsurj : Function.Surjective f := by
     intro t
-    obtain ⟨k, i, hi⟩ := t.2
+    obtain ⟨k, i, hi⟩ := t.property
     refine ⟨(k, i), ?_⟩
     apply Subtype.ext
     have hp : (2 : ℝ)^k ≠ 0 := by positivity
-    change (i : ℝ) / (2 : ℝ)^k = t.1
+    change (i : ℝ) / (2 : ℝ)^k = t.val
     apply (div_eq_iff hp).2
     nlinarith [hi]
   exact hsurj.countable
@@ -64,13 +64,13 @@ def IsDyadicLandscapeLaw (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
   (∀ (I : DyadicInterval),
     P.toMeasure.map (fun f => f I) =
       σ.toMeasure.map (continuumLandscapeScaleSheet
-        (I.1.2.1 - I.1.1.1) (sub_pos.mpr I.2))) ∧
+        (I.val.2.val - I.val.1.val) (sub_pos.mpr I.property))) ∧
   (∀ (k : ℕ) (I : Fin k → DyadicInterval),
-    (∀ i j, i ≠ j → (I i).1.2.1 ≤ (I j).1.1.1 ∨
-      (I j).1.2.1 ≤ (I i).1.1.1) →
+    (∀ i j, i ≠ j → (I i).val.2.val ≤ (I j).val.1.val ∨
+      (I j).val.2.val ≤ (I i).val.1.val) →
     iIndepFun (fun i f => f (I i)) P.toMeasure) ∧
   (∀ᵐ f ∂P.toMeasure, ∀ (t r s : DyadicClock) (x y : ℝ)
-      (htr : t.1 < r.1) (hrs : r.1 < s.1),
+      (htr : t.val < r.val) (hrs : r.val < s.val),
     (∀ z : ℝ,
       f ⟨(t, r), htr⟩ (x, z) + f ⟨(r, s), hrs⟩ (z, y) ≤
         f ⟨(t, s), htr.trans hrs⟩ (x, y)) ∧
@@ -81,12 +81,12 @@ def IsDyadicLandscapeLaw (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
 /-- A finite family of dyadic endpoints admits one common level, with integer
 numerators at that level (DOV `L:landscape-S`). -/
 theorem finite_common_dyadicClockLevel (F : Finset DyadicClock) :
-    ∃ k : ℕ, ∀ t ∈ F, ∃ i : ℤ, (2 : ℝ)^k * t.1 = (i : ℝ) := by
+    ∃ k : ℕ, ∀ t ∈ F, ∃ i : ℤ, (2 : ℝ)^k * t.val = (i : ℝ) := by
   classical
   induction F using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
   | @insert t F ht ih =>
-      obtain ⟨k, i, hi⟩ := t.2
+      obtain ⟨k, i, hi⟩ := t.property
       obtain ⟨l, hl⟩ := ih
       refine ⟨max k l, ?_⟩
       intro u hu
@@ -111,15 +111,15 @@ theorem finite_common_dyadicClockLevel (F : Finset DyadicClock) :
 resolution and integer numerators for both endpoints (DOV `L:landscape-S`). -/
 theorem finite_common_dyadicIntervalLevel (F : Finset DyadicInterval) :
     ∃ k : ℕ, ∀ I ∈ F, ∃ a b : ℤ,
-      (2 : ℝ)^k * I.1.1.1 = (a : ℝ) ∧
-      (2 : ℝ)^k * I.1.2.1 = (b : ℝ) := by
+      (2 : ℝ)^k * I.val.1.val = (a : ℝ) ∧
+      (2 : ℝ)^k * I.val.2.val = (b : ℝ) := by
   classical
-  let E : Finset DyadicClock := F.image (fun I => I.1.1) ∪ F.image (fun I => I.1.2)
+  let E : Finset DyadicClock := F.image (fun I => I.val.1) ∪ F.image (fun I => I.val.2)
   obtain ⟨k, hk⟩ := finite_common_dyadicClockLevel E
   refine ⟨k, ?_⟩
   intro I hI
-  obtain ⟨a, ha⟩ := hk I.1.1 (Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨I, hI, rfl⟩)))
-  obtain ⟨b, hb⟩ := hk I.1.2 (Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨I, hI, rfl⟩)))
+  obtain ⟨a, ha⟩ := hk I.val.1 (Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨I, hI, rfl⟩)))
+  obtain ⟨b, hb⟩ := hk I.val.2 (Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨I, hI, rfl⟩)))
   exact ⟨a, b, ha, hb⟩
 
 end PathLaws.DL

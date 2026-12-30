@@ -33,8 +33,8 @@ private def setHomeomorphInSubspace {S : Type*} [TopologicalSpace S]
   invFun x := ⟨x.val.val, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 /-- A line with its two endpoints remains a line in a subspace that
 contains the whole line. -/

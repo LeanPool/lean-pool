@@ -62,7 +62,7 @@ theorem mem_orbit_stabilizer_iff {x y b : Ω} :
     b ∈ orbit (stabilizer G x) y ↔ (x, b) ∈ orbit G (x, y) := by
   constructor
   · rintro ⟨h, rfl⟩
-    exact ⟨h, Prod.ext h.2 rfl⟩
+    exact ⟨h, Prod.ext h.property rfl⟩
   · rintro ⟨g, hg⟩
     exact ⟨⟨g, (Prod.ext_iff.mp hg).1⟩, (Prod.ext_iff.mp hg).2⟩
 
@@ -110,7 +110,7 @@ theorem ncard_paired_eq [Finite Ω] [IsPretransitive G Ω] (x y : Ω) :
       refine ⟨k * h, Prod.ext ?_ ?_⟩
       · exact mul_smul k h x
       · change (k * h) • y = x
-        rw [mul_smul, show (h : G) • y = y from h.2, hk]
+        rw [mul_smul, show (h : G) • y = y from h.property, hk]
   have : Nonempty Ω := ⟨x⟩
   have hn : ∀ z : Ω, (stabilizer G z).index = Nat.card Ω := fun z =>
     index_stabilizer_of_transitive G z
@@ -277,7 +277,7 @@ theorem prime_dvd_card_range [Finite G] [IsPreprimitive G Ω] (hf : Faithful G �
     have h1 := htriv _ hord _ hb
     change (k⁻¹ * g * k) • k⁻¹ • b = k⁻¹ • b at h1
     rwa [mul_smul, smul_inv_smul, mul_smul, smul_left_cancel_iff] at h1
-  have hall := eq_univ_of_closed hxy (F := {a | (g : G) • a = a}) g.2 hclosed
+  have hall := eq_univ_of_closed hxy (F := {a | (g : G) • a = a}) g.property hclosed
   have h1 : (g : G) = 1 := hf g fun a => by
     have : a ∈ {a | (g : G) • a = a} := hall ▸ Set.mem_univ a
     exact this

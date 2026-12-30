@@ -500,6 +500,12 @@ private theorem sampledGaussianBlockListProbability_nonneg_le_one
               (htailBound (j - k)).1
           · exact hsumUpper
 
+private theorem summable_mul_of_nonneg_le_one {f g : ℤ → ℝ}
+    (hf : Summable f) (hfnonneg : ∀ k, 0 ≤ f k)
+    (hg : ∀ k, 0 ≤ g k ∧ g k ≤ 1) : Summable (fun k => f k * g k) :=
+  hf.of_nonneg_of_le (fun k => mul_nonneg (hfnonneg k) (hg k).1) (fun k => by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left (hg k).2 (hfnonneg k))
+
 /-- Replacing each normalized sampled Gaussian block by its full-lattice law
 changes a composition atom by at most the sum of the one-block `L¹` errors. -/
 theorem sampledGaussianBlockListProbability_profileError_bound
@@ -526,8 +532,6 @@ theorem sampledGaussianBlockListProbability_profileError_bound
         exact hpositive a (by simp [ha])
       have hmden : 0 < ∑ k ∈ Finset.range (m + 1),
           sampledHypergeometricGaussianWeight m k := hden m (by simp)
-      have hmnorm : ∑ k ∈ Finset.range (m + 1),
-          normalizedSampledHypergeometricGaussianWeight m k = 1 := hnorm m (by simp)
       have htailden : ∀ a ∈ ms, 0 < ∑ k ∈ Finset.range (a + 1),
           sampledHypergeometricGaussianWeight a k := by
         intro a ha
@@ -566,8 +570,6 @@ theorem sampledGaussianBlockListProbability_profileError_bound
           (n :: ms) htailPositive
         have hPnonneg (k : ℤ) : 0 ≤ gaussianizedBlockIntProbability m k :=
           gaussianizedBlockIntProbability_nonneg_of_mass m hmden k
-        have hPmass : ∑' k : ℤ, gaussianizedBlockIntProbability m k = 1 :=
-          gaussianizedBlockIntProbability_sum_one m hmnorm
         have hPsum : Summable (gaussianizedBlockIntProbability m) :=
           gaussianizedBlockIntProbability_summable m
         have hQnonneg (k : ℤ) : 0 ≤ fullGaussianBlockProbability m k :=
@@ -578,26 +580,12 @@ theorem sampledGaussianBlockListProbability_profileError_bound
           summable_fullGaussianBlockProbability m hmpos
         have hsampleTermSummable (j : ℤ) :
             Summable (fun k : ℤ => gaussianizedBlockIntProbability m k *
-              sampledGaussianBlockListProbability (n :: ms) (j - k)) := by
-          apply Summable.of_nonneg_of_le
-            (fun k => mul_nonneg (hPnonneg k) (hsampleBounds (j - k)).1)
-            (fun k => by
-              calc
-                _ ≤ gaussianizedBlockIntProbability m k * 1 :=
-                  mul_le_mul_of_nonneg_left (hsampleBounds (j - k)).2 (hPnonneg k)
-                _ = gaussianizedBlockIntProbability m k := by ring)
-            hPsum
+              sampledGaussianBlockListProbability (n :: ms) (j - k)) :=
+          summable_mul_of_nonneg_le_one hPsum hPnonneg (fun k => hsampleBounds (j - k))
         have hfullTermSummable (j : ℤ) :
             Summable (fun k : ℤ => fullGaussianBlockProbability m k *
-              fullGaussianBlockListProbability (n :: ms) (j - k)) := by
-          apply Summable.of_nonneg_of_le
-            (fun k => mul_nonneg (hQnonneg k) (hfullBounds (j - k)).1)
-            (fun k => by
-              calc
-                _ ≤ fullGaussianBlockProbability m k * 1 :=
-                  mul_le_mul_of_nonneg_left (hfullBounds (j - k)).2 (hQnonneg k)
-                _ = fullGaussianBlockProbability m k := by ring)
-            hQsum
+              fullGaussianBlockListProbability (n :: ms) (j - k)) :=
+          summable_mul_of_nonneg_le_one hQsum hQnonneg (fun k => hfullBounds (j - k))
         have hblockDiffSummable : Summable (fun k : ℤ =>
             |gaussianizedBlockIntProbability m k - fullGaussianBlockProbability m k|) := by
           simpa [Real.norm_eq_abs] using (hPsum.sub hQsum).norm
@@ -630,17 +618,9 @@ theorem sampledGaussianBlockListProbability_profileError_bound
                 (mul_le_mul_of_nonneg_left hab (hQnonneg k))
         have hfirstSummable (j : ℤ) : Summable (fun k : ℤ =>
             |gaussianizedBlockIntProbability m k - fullGaussianBlockProbability m k| *
-                sampledGaussianBlockListProbability (n :: ms) (j - k)) := by
-          apply Summable.of_nonneg_of_le
-            (fun k => mul_nonneg (abs_nonneg _) (hsampleBounds (j - k)).1)
-            (fun k => by
-              calc
-                _ ≤ |gaussianizedBlockIntProbability m k -
-                      fullGaussianBlockProbability m k| * 1 :=
-                  mul_le_mul_of_nonneg_left (hsampleBounds (j - k)).2 (abs_nonneg _)
-                _ = |gaussianizedBlockIntProbability m k -
-                    fullGaussianBlockProbability m k| := by ring)
-            hblockDiffSummable
+                sampledGaussianBlockListProbability (n :: ms) (j - k)) :=
+          summable_mul_of_nonneg_le_one hblockDiffSummable (fun _ => abs_nonneg _)
+            (fun k => hsampleBounds (j - k))
         have hsecondSummable : Summable (fun k : ℤ =>
             fullGaussianBlockProbability m k * E₂) := hQsum.mul_right E₂
         have hfirstBound (j : ℤ) :

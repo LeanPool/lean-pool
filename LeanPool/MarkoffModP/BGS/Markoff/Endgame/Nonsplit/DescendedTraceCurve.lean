@@ -52,13 +52,13 @@ theorem quadraticCoefficientTracePolynomial_coeff (P : Polynomial (E p)) (n : �
   · rw [Finset.sum_eq_single n]
     · simp
     · intro b hb hbn
-      rw [Polynomial.coeff_monomial_apply, ite_eq_right hbn]
+      rw [Polynomial.coeff_monomial_apply, ite_eq_right hbn.symm]
     · exact fun h => (h hn).elim
   · rw [Finset.sum_eq_zero]
     · rw [Polynomial.notMem_support_iff.mp hn, map_zero]
     · intro b hb
       rw [Polynomial.coeff_monomial_apply]
-      exact ite_eq_right (fun h : b = n => hn (h ▸ hb))
+      exact ite_eq_right (fun h : n = b => hn (h ▸ hb))
 
 /-- After scalar extension, coefficientwise trace is `P + Frobenius(P)`. -/
 theorem quadraticCoefficientTracePolynomial_map (P : Polynomial (E p)) :
@@ -367,15 +367,15 @@ theorem eval_seededNonsplitDescendedPolynomial_eq_zero_iff
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ)
     (z : F p) (u : (F p)ˣ) :
     MvPolynomial.eval ![z, (u : F p)]
-        (seededNonsplitDescendedPolynomial p s.1 d e) = 0 ↔
+        (seededNonsplitDescendedPolynomial p s.val d e) = 0 ↔
       SeededNonsplitTraceCoverEquation p k s d e (quadraticCayleyPoint p z) u := by
   rw [eval_seededNonsplitDescendedPolynomial]
   rw [seededNonsplitTraceCoverEquation_iff_weightedSplitTraceCover]
   have hmapZero :
-      (seededCayleyTraceNumeratorPolynomial p s.1 d).eval z * (u : F p) ^ e -
+      (seededCayleyTraceNumeratorPolynomial p s.val d).eval z * (u : F p) ^ e -
             (quadraticCayleyNormPolynomial p).eval z ^ d * ((u : F p) ^ (2 * e) + 1) = 0 ↔
         algebraMap (F p) (E p)
-          ((seededCayleyTraceNumeratorPolynomial p s.1 d).eval z * (u : F p) ^ e -
+          ((seededCayleyTraceNumeratorPolynomial p s.val d).eval z * (u : F p) ^ e -
             (quadraticCayleyNormPolynomial p).eval z ^ d *
               ((u : F p) ^ (2 * e) + 1)) = 0 := by
     constructor
@@ -387,9 +387,9 @@ theorem eval_seededNonsplitDescendedPolynomial_eq_zero_iff
     algebraMap_eval_quadraticCayleyNormPolynomial]
   unfold SplitTraceCurveEquation weightedSplitTorusTrace splitTorusTrace
   change
-    (((s.1 : E p) *
+    (((s.val : E p) *
           (algebraMap (F p) (E p) z - quadraticNonbaseElement p ^ p) ^ (2 * d) +
-        (s.1 : E p) ^ p *
+        (s.val : E p) ^ p *
           (algebraMap (F p) (E p) z - quadraticNonbaseElement p) ^ (2 * d)) *
         algebraMap (F p) (E p) (u : F p) ^ e -
       ((algebraMap (F p) (E p) z - quadraticNonbaseElement p ^ p) *
@@ -434,14 +434,14 @@ def seededNonsplitNonidentitySolutions
     Finset ({w : quadraticNormOneTorus p // w ≠ 1} × (F p)ˣ) := by
   classical
   exact Finset.univ.filter fun z =>
-    SeededNonsplitTraceCoverEquation p k s d e z.1.1 z.2
+    SeededNonsplitTraceCoverEquation p k s d e z.1.val z.2
 
 @[simp]
 theorem mem_seededNonsplitNonidentitySolutions_iff
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ)
     (z : {w : quadraticNormOneTorus p // w ≠ 1} × (F p)ˣ) :
     z ∈ seededNonsplitNonidentitySolutions p k s d e ↔
-      SeededNonsplitTraceCoverEquation p k s d e z.1.1 z.2 := by
+      SeededNonsplitTraceCoverEquation p k s d e z.1.val z.2 := by
   classical
   simp [seededNonsplitNonidentitySolutions]
 
@@ -449,7 +449,7 @@ theorem mem_seededNonsplitNonidentitySolutions_iff
 solutions and nonidentity torus solutions. -/
 theorem seededNonsplitDescendedSolutions_card_eq_nonidentity_card
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ) :
-    (seededNonsplitDescendedSolutions p s.1 d e).card =
+    (seededNonsplitDescendedSolutions p s.val d e).card =
       (seededNonsplitNonidentitySolutions p k s d e).card := by
   classical
   apply Finset.card_bij'
@@ -460,7 +460,7 @@ theorem seededNonsplitDescendedSolutions_card_eq_nonidentity_card
     change SeededNonsplitTraceCoverEquation p k s d e
       (quadraticCayleyPoint p z.1) z.2
     rw [← eval_seededNonsplitDescendedPolynomial_eq_zero_iff p k s d e z.1 z.2]
-    exact (mem_seededNonsplitDescendedSolutions_iff p s.1 d e z).mp hz
+    exact (mem_seededNonsplitDescendedSolutions_iff p s.val d e z).mp hz
   · intro z hz
     apply Prod.ext
     · exact (quadraticCayleyParameterEquiv p).symm_apply_apply z.1
@@ -475,7 +475,7 @@ theorem seededNonsplitDescendedSolutions_card_eq_nonidentity_card
     have hzEquation := (mem_seededNonsplitNonidentitySolutions_iff p k s d e z).mp hz
     have hpoint := congrArg Subtype.val
       ((quadraticCayleyParameterEquiv p).apply_symm_apply z.1)
-    change quadraticCayleyPoint p ((quadraticCayleyParameterEquiv p).symm z.1) = z.1.1 at hpoint
+    change quadraticCayleyPoint p ((quadraticCayleyParameterEquiv p).symm z.1) = z.1.val at hpoint
     rw [hpoint]
     exact hzEquation
 
@@ -581,7 +581,7 @@ private theorem nonidentityFilter_card_eq
   classical
   apply Finset.card_bij'
       (fun z hz => (⟨z.1, (Finset.mem_filter.mp hz).2⟩, z.2))
-      (fun z _ => (z.1.1, z.2))
+      (fun z _ => (z.1.val, z.2))
   · intro z hz
     apply Prod.ext <;> rfl
   · intro z hz
@@ -595,7 +595,7 @@ private theorem nonidentityFilter_card_eq
   · intro z hz
     rw [Finset.mem_filter]
     exact ⟨(mem_seededNonsplitTraceCurveSolutions_iff p k s d e _).mpr
-      ((mem_seededNonsplitNonidentitySolutions_iff p k s d e z).mp hz), z.1.2⟩
+      ((mem_seededNonsplitNonidentitySolutions_iff p k s d e z).mp hz), z.1.property⟩
 
 private theorem identityFilter_card_eq
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ) :
@@ -627,7 +627,7 @@ private theorem identityFilter_card_eq
 theorem seededNonsplitTraceCurveSolutions_card_eq_descended_add_identityBoundary
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ) :
     (seededNonsplitTraceCurveSolutions p k s d e).card =
-      (seededNonsplitDescendedSolutions p s.1 d e).card +
+      (seededNonsplitDescendedSolutions p s.val d e).card +
         (seededNonsplitIdentityBoundarySolutions p k s d e).card := by
   classical
   have hsplit := Finset.card_filter_add_card_filter_not
@@ -646,7 +646,7 @@ def seededNonsplitIdentityBoundaryPolynomial
 theorem seededNonsplitIdentityBoundaryEquation_iff
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ) (u : (F p)ˣ) :
     SeededNonsplitTraceCoverEquation p k s d e 1 u ↔
-      (seededNonsplitIdentityBoundaryPolynomial p (s.1 : E p) e).eval (u : F p) = 0 := by
+      (seededNonsplitIdentityBoundaryPolynomial p (s.val : E p) e).eval (u : F p) = 0 := by
   unfold SeededNonsplitTraceCoverEquation seededNonsplitIdentityBoundaryPolynomial
   simp only [one_pow, Subgroup.coe_one, Units.val_one, mul_one, splitTorusTrace,
     Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, Polynomial.eval_add,
@@ -685,7 +685,7 @@ theorem seededNonsplitIdentityBoundarySolutions_card_le
     (k : (F p)ˣ) (s : ↑(quadraticNormFiber p k)) (d e : ℕ) (he : 0 < e) :
     (seededNonsplitIdentityBoundarySolutions p k s d e).card ≤ 2 * e := by
   classical
-  let P := seededNonsplitIdentityBoundaryPolynomial p (s.1 : E p) e
+  let P := seededNonsplitIdentityBoundaryPolynomial p (s.val : E p) e
   have hP : P ≠ 0 := seededNonsplitIdentityBoundaryPolynomial_ne_zero p _ e he
   have hmaps : Set.MapsTo (fun u : (F p)ˣ => (u : F p))
       ↑(seededNonsplitIdentityBoundarySolutions p k s d e) ↑P.roots.toFinset := by
@@ -725,12 +725,12 @@ theorem existingConicSeedNonsplitTraceCurveSolutions_card_eq_affine_add_identity
     (hd : 0 < d) (he : 0 < e) :
     (existingConicSeedNonsplitTraceCurveSolutions p t ht ht0 s d e).card =
       (BGS.External.affinePlaneCurveZeros (F p)
-        (seededNonsplitDescendedPolynomial p s.1 d e)).card +
+        (seededNonsplitDescendedPolynomial p s.val d e)).card +
       (seededNonsplitIdentityBoundarySolutions p
         (quadraticFiberProductUnit p t ht ht0) s d e).card := by
   rw [existingConicSeedNonsplitTraceCurveSolutions_eq_seeded]
   erw [seededNonsplitTraceCurveSolutions_card_eq_descended_add_identityBoundary]
-  rw [← affinePlaneCurveZeros_seededNonsplitDescendedPolynomial_card_eq p s.1 d e hd he]
+  rw [← affinePlaneCurveZeros_seededNonsplitDescendedPolynomial_card_eq p s.val d e hd he]
 
 end
 

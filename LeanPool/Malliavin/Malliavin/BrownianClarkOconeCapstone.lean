@@ -63,7 +63,7 @@ theorem bestNaturalItoIntegrand_eq_predictableProjection_of_generated
     {filtration : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : filtration = Filtration.natural B hsm)
     (F : D12 P) :
-    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
       predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F)) :=
@@ -83,7 +83,7 @@ theorem naturalClarkOcone_of_generated
     {filtration : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : filtration = Filtration.natural B hsm)
     (F : D12 P) :
-    F.1 = expectationL2 F.1 + naturalItoIntegral hB hsm hnat
+    F.val = expectationL2 F.val + naturalItoIntegral hB hsm hnat
       (predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) :=
@@ -101,7 +101,7 @@ theorem sub_expectationL2_eq_naturalItoIntegral_of_generated
     {filtration : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : filtration = Filtration.natural B hsm)
     (F : D12 P) :
-    F.1 - expectationL2 F.1 = naturalItoIntegral hB hsm hnat
+    F.val - expectationL2 F.val = naturalItoIntegral hB hsm hnat
       (predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) :=
@@ -161,7 +161,7 @@ theorem naturalClarkOcone_condExp_of_generated
         (fun w ↦ G (t, w)) =ᵐ[P]
           P[(fun w ↦ (timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F)) (t, w)) | filtration t]) ∧
-      F.1 = expectationL2 F.1 + naturalItoIntegral hB hsm hnat
+      F.val = expectationL2 F.val + naturalItoIntegral hB hsm hnat
         (predictableProjection filtration
           (timeDerivative hB coordinate coordinate_apply generated (mderivD12 P F))) := by
   obtain ⟨G, hG, hGae, hsection⟩ :=

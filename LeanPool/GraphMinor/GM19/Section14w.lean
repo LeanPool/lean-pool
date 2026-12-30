@@ -35,7 +35,7 @@ structure Slice (T : Set S) (D : TangleDatum cap χ) where
   /-- The wheel discs used to make the cuts. -/
   𝒲 : Set (Set Shat)
   /-- The chosen wheel frame on each disc. -/
-  fr : ∀ W : ↥𝒲, WheelFrame D W.1
+  fr : ∀ W : ↥𝒲, WheelFrame D W.val
   /-- The homeomorphism applied before cutting. -/
   f : S ≃ₜ S
   hf : IsFramePreservingHomeo χ.Φ f
@@ -48,7 +48,7 @@ variable {T : Set S} {D : TangleDatum cap χ} (s : Slice T D)
 include s
 
 /-- The map of `Σ'` to `Σ̂`. -/
-def e (x : ↥Tᶜ) : Shat := cap.emb (s.f x.1)
+def e (x : ↥Tᶜ) : Shat := cap.emb (s.f x.val)
 
 theorem isEmbedding : IsEmbedding s.e := by
   have : IsEmbedding (cap.emb ∘ s.f) := s.cut.emb.isEmbedding
@@ -58,9 +58,9 @@ theorem range_e : range s.e = (⋃ W ∈ s.𝒲, discInt W)ᶜ := by
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    have h : x.1 ∉ cutT (cap.emb ∘ s.f) s.𝒲 := by
+    have h : x.val ∉ cutT (cap.emb ∘ s.f) s.𝒲 := by
       rw [s.hT]
-      exact x.2
+      exact x.property
     exact h
   · intro hy
     obtain ⟨x, -, rfl⟩ := s.cut.cover hy
@@ -90,7 +90,7 @@ def cf (W : Set Shat) : Set ↥Tᶜ := s.e ⁻¹' discBd W
 theorem image_cf {W : Set Shat} (hW : W ∈ s.𝒲) : s.e '' s.cf W = discBd W := by
   have h := s.cut.image_cuffAt hW
   have key : ∀ (T' : Set S) (hT' : cutT (cap.emb ∘ s.f) s.𝒲 = T'), (fun x : ↥T'ᶜ ↦ cap.emb
-    (s.f x.1)) '' ((fun x : ↥T'ᶜ ↦ cap.emb (s.f x.1)) ⁻¹' discBd W) = discBd W := by
+    (s.f x.val)) '' ((fun x : ↥T'ᶜ ↦ cap.emb (s.f x.val)) ⁻¹' discBd W) = discBd W := by
     rintro _ rfl
     exact h
   exact key T s.hT
@@ -98,7 +98,7 @@ theorem image_cf {W : Set Shat} (hW : W ∈ s.𝒲) : s.e '' s.cf W = discBd W :
 theorem cuffs_eq : cuffs ↥Tᶜ = s.cf '' s.𝒲 := by
   have := cap.connected
   have key : ∀ (T' : Set S) (hT' : cutT (cap.emb ∘ s.f) s.𝒲 = T'), cuffs ↥T'ᶜ = (fun W ↦
-    (fun x : ↥T'ᶜ ↦ cap.emb (s.f x.1)) ⁻¹' discBd W) '' s.𝒲 := by
+    (fun x : ↥T'ᶜ ↦ cap.emb (s.f x.val)) ⁻¹' discBd W) '' s.𝒲 := by
     rintro _ rfl
     exact s.cut.cuffs_eq cap.isSurface cap.bd_empty
   exact key T s.hT
@@ -134,21 +134,21 @@ theorem cf_sub_bd {W : Set Shat} (hW : W ∈ s.𝒲) : s.cf W ⊆ bd ↥Tᶜ := 
   (mem_iUnion₂.mpr ⟨W, hW, hx⟩)
 
 omit s in
-theorem vert_bd (s : Slice T D) (W : ↥s.𝒲) (i : ℕ) : (s.fr W).R.vert i ∈ discBd W.1 :=
+theorem vert_bd (s : Slice T D) (W : ↥s.𝒲) (i : ℕ) : (s.fr W).R.vert i ∈ discBd W.val :=
   ((s.fr W).R.vert_mem i).2
 
 /-- The point of `Σ'` at the `i`th vertex of the rim of a wheel. -/
-noncomputable def vx (W : ↥s.𝒲) (i : ℕ) : ↥Tᶜ := (s.exists_pt W.2 (s.vert_bd W i)).choose
+noncomputable def vx (W : ↥s.𝒲) (i : ℕ) : ↥Tᶜ := (s.exists_pt W.property (s.vert_bd W i)).choose
 
-theorem e_vx (W : ↥s.𝒲) (i : ℕ) : s.e (s.vx W i) = (s.fr W).R.vert i := (s.exists_pt W.2
+theorem e_vx (W : ↥s.𝒲) (i : ℕ) : s.e (s.vx W i) = (s.fr W).R.vert i := (s.exists_pt W.property
   (s.vert_bd W i)).choose_spec.2
 
-theorem vx_cf (W : ↥s.𝒲) (i : ℕ) : s.vx W i ∈ s.cf W := (s.exists_pt W.2
+theorem vx_cf (W : ↥s.𝒲) (i : ℕ) : s.vx W i ∈ s.cf W := (s.exists_pt W.property
   (s.vert_bd W i)).choose_spec.1
 
 theorem vx_N (W : ↥s.𝒲) (i : ℕ) : s.vx W i ∈ s.Nb :=
   ⟨show s.e _ ∈ D.P.Γ.hatV cap by rw [s.e_vx]; exact ((s.fr W).R.vert_mem i).1,
-    s.cf_sub_bd W.2 (s.vx_cf W i)⟩
+    s.cf_sub_bd W.property (s.vx_cf W i)⟩
 
 theorem vx_inj (W : ↥s.𝒲) {i j : ℕ} (hi : i < (s.fr W).R.k) (hj : j < (s.fr W).R.k) (h : s.vx W i
   = s.vx W j) : i = j :=
@@ -157,7 +157,7 @@ theorem vx_inj (W : ↥s.𝒲) {i j : ℕ} (hi : i < (s.fr W).R.k) (hj : j < (s.
 theorem vx_add_k (W : ↥s.𝒲) (i : ℕ) : s.vx W (i + (s.fr W).R.k) = s.vx W i :=
   s.isEmbedding.injective (by rw [s.e_vx, s.e_vx, (s.fr W).R.vert_add_k])
 
-theorem two (C : cuffs ↥Tᶜ) : ∃ p ∈ s.Nb ∩ C.1, ∃ q ∈ s.Nb ∩ C.1, p ≠ q := by
+theorem two (C : cuffs ↥Tᶜ) : ∃ p ∈ s.Nb ∩ C.val, ∃ q ∈ s.Nb ∩ C.val, p ≠ q := by
   obtain ⟨C, hC⟩ := C
   rw [s.cuffs_eq] at hC
   obtain ⟨W, hW, rfl⟩ := hC
@@ -169,13 +169,13 @@ theorem two (C : cuffs ↥Tᶜ) : ∃ p ∈ s.Nb ∩ C.1, ∃ q ∈ s.Nb ∩ C.1
 theorem exists_arc (W : ↥s.𝒲) (i : ℕ) : ∃ A ∈ arcComponentsIn (bd ↥Tᶜ \ s.Nb), A ⊆ s.cf W ∧ tilde A
   = {s.vx W i, s.vx W (i + 1)} ∧ ∃ x ∈ A, s.e x = (s.fr W).R.reg i := by
   obtain ⟨A, h₁, h₂, h₃, h₄, h₅, h₆⟩ := (s.fr W).R.exists_arc i
-  have hsur := s.image_cf W.2
+  have hsur := s.image_cf W.property
   have hAr : s.e '' (s.e ⁻¹' A) = A := image_preimage_eq_of_subset
     (h₂.trans (by rw [← hsur]; exact image_subset_range _ _))
   have hpc : IsPathConnected (s.e ⁻¹' A) := by
     rw [s.isEmbedding.isInducing.isPathConnected_iff, hAr]
     exact h₁
-  have hsub : s.e ⁻¹' A ⊆ bd ↥Tᶜ \ s.Nb := fun x hx ↦ ⟨s.cf_sub_bd W.2
+  have hsub : s.e ⁻¹' A ⊆ bd ↥Tᶜ \ s.Nb := fun x hx ↦ ⟨s.cf_sub_bd W.property
     (h₂ hx), fun hN ↦ disjoint_left.mp h₃ hx hN.1⟩
   obtain ⟨c, hc, hAc⟩ := exists_arcComp_superset hpc hsub
   have hcl : ∀ i', (s.fr W).R.vert i' ∈ closure A → s.vx W i' ∈ closure (s.e ⁻¹' A)
@@ -202,17 +202,17 @@ theorem exists_arc (W : ↥s.𝒲) (i : ℕ) : ∃ A ∈ arcComponentsIn (bd ↥
       · exact hm₁
       · exact hm₂
     · rw [ht.1, ncard_pair hne]
-  have hrb : (s.fr W).R.reg i ∈ discBd W.1 := ((s.fr W).R.reg_mem i).2
-  obtain ⟨y, hy, hye⟩ : ∃ y ∈ s.cf W, s.e y = (s.fr W).R.reg i := s.exists_pt W.2 hrb
+  have hrb : (s.fr W).R.reg i ∈ discBd W.val := ((s.fr W).R.reg_mem i).2
+  obtain ⟨y, hy, hye⟩ : ∃ y ∈ s.cf W, s.e y = (s.fr W).R.reg i := s.exists_pt W.property hrb
   have hyA : y ∈ c := hAc (by change s.e y ∈ A; rw [hye]; exact h₄)
   refine ⟨c, hc, ?_, htc, y, hyA, hye⟩
-  have hcC : s.cf W.1 ∈ cuffs ↥Tᶜ := s.cf_mem W.2
+  have hcC : s.cf W.val ∈ cuffs ↥Tᶜ := s.cf_mem W.property
   obtain ⟨C, a, b, -, -, rfl, -, -, -⟩ := exists_arc_of_mem s.isSurface
     (cuffPar s.isSurface) s.finite_Nb s.two hc
-  have hyC : y ∈ C.1 := arcOf_subset _ _ _ hyA
-  have hC : C.1 = s.cf W.1 := by
+  have hyC : y ∈ C.val := arcOf_subset _ _ _ hyA
+  have hC : C.val = s.cf W.val := by
     by_contra hne'
-    exact disjoint_left.mp (cuffs_disjoint C.2 hcC hne') hyC hy
+    exact disjoint_left.mp (cuffs_disjoint C.property hcC hne') hyC hy
   rw [← hC]
   exact arcOf_subset _ _ _
 
@@ -258,9 +258,10 @@ theorem arc_cover (W : ↥s.𝒲) {c : Set ↥Tᶜ} (hc : c ∈ arcComponentsIn 
   classical
   obtain ⟨C, a, b, hab, hub, rfl, hdis, ha, hb⟩ := exists_arc_of_mem s.isSurface
     (cuffPar s.isSurface) s.finite_Nb s.two hc
-  have hC : C.1 = s.cf W.1 := by
+  have hC : C.val = s.cf W.val := by
     by_contra hne'
-    exact disjoint_left.mp (cuffs_disjoint C.2 (s.cf_mem W.2) hne') (arcOf_subset _ _ _ hx₀) hx₀W
+    exact disjoint_left.mp (cuffs_disjoint C.property (s.cf_mem W.property) hne')
+        (arcOf_subset _ _ _ hx₀) hx₀W
   have hsub : arcOf (cuffPar s.isSurface C) a b ⊆ s.cf W := hC ▸ arcOf_subset _ _ _
   by_cases hr : ∃ x ∈ arcOf (cuffPar s.isSurface C) a b, s.e x ∈ D.rad.Rstar
   · obtain ⟨x, hx, hxr⟩ := hr
@@ -341,7 +342,7 @@ theorem exists_dir (W : ↥s.𝒲) : ∃ ε : Bool, ∀ i, arcMarch s.isSurface 
     · exact .inl ⟨C, a, b, hab, hub, he, e₁, e₂⟩
     · exact .inr ⟨C, a, b, hab, hub, he, e₁, e₂⟩
     · exact absurd (e₁.trans (mem_singleton_iff.mp e₂).symm) hab'
-  have hcuff : ∀ {C C' : cuffs ↥Tᶜ} {x : ↥Tᶜ}, x ∈ C.1 → x ∈ C'.1 → C = C'
+  have hcuff : ∀ {C C' : cuffs ↥Tᶜ} {x : ↥Tᶜ}, x ∈ C.val → x ∈ C'.val → C = C'
     := fun {C C' x} h₁ h₂ ↦ by
     by_contra hne
     exact disjoint_left.mp (cuffs_disjoint' hne) h₁ h₂

@@ -190,7 +190,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 theorem hasTags_restrict {P : ProvParams} {G : GenStage D hr Dm b j₀} (hG : G.HasTags P)
     (S : Finset Comp) (hS : S ⊆ G.comps) : (G.restrict S hS).HasTags P :=
-  fun v u γ => hG ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩ γ
+  fun v u γ => hG ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩ γ
 
 /-- **Every stage of the cascade has the tags of its provenance.** -/
 theorem hasTags_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed G : GenStage D hr Dm b j₀}
@@ -254,7 +254,7 @@ theorem length_le_eps_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenSta
       obtain ⟨hprov, -⟩ := hall v' u' γ'
       rw [hT.2.2.1, hprov] at hbe'
       rw [hT.2.2.2.1, hprov]
-      generalize (e v' u' γ').1 = s at hbe' ⊢
+      generalize (e v' u' γ').val = s at hbe' ⊢
       cases s with
       | copyDir t v₀ u₀ γ₀ =>
         simp only [SuccSource.prov] at hbe' ⊢
@@ -284,7 +284,8 @@ theorem length_le_eps_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenSta
         simp only [SuccSource.prov, Prov.tags_letter_length]
         rw [hlevR]
         exact hRb _ (by omega) (by omega)
-    exact key ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ hbe
+    exact key ⟨v.val, Finset.filter_subset _ _ v.property⟩
+      ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ hbe
 
 /-! ### Grades along the edges -/
 
@@ -319,10 +320,10 @@ theorem compGrade_succComp_le_append (m : ℕ) {c c' : Comp} (h : compGrade c �
 /-- Along a path whose edges do not lower the grade, the grades of the targets of the steps do
 not decrease. -/
 theorem stagePath_grade_mono {G : GenStage D hr Dm b j₀}
-    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
+    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
     {h : ℕ} (π : StagePath G h) :
     ∀ (i j : ℕ) (hi : i < h) (hj : j < h), i ≤ j →
-      compGrade (π.step ⟨i, hi⟩).1.1 ≤ compGrade (π.step ⟨j, hj⟩).1.1 := by
+      compGrade (π.step ⟨i, hi⟩).1.val ≤ compGrade (π.step ⟨j, hj⟩).1.val := by
   intro i j hi hj hij
   induction j with
   | zero =>
@@ -339,7 +340,7 @@ theorem stagePath_grade_mono {G : GenStage D hr Dm b j₀}
 
 /-- The source of a path has at most the grade of its target. -/
 theorem stagePath_grade_src_le_tgt {G : GenStage D hr Dm b j₀}
-    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
+    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
     {h : ℕ} (π : StagePath G h) (hh : 1 ≤ h) : compGrade π.src ≤ compGrade π.tgt := by
   have h0 : 0 < h := hh
   have h1 := hG (π.step ⟨0, h0⟩).1 (π.step ⟨0, h0⟩).2.1 ⟨(π.step ⟨0, h0⟩).2.2⟩
@@ -349,16 +350,16 @@ theorem stagePath_grade_src_le_tgt {G : GenStage D hr Dm b j₀}
 
 /-- The target of every step of a path has at most the grade of the target of the path. -/
 theorem stagePath_grade_step_le_tgt {G : GenStage D hr Dm b j₀}
-    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
-    {h : ℕ} (π : StagePath G h) (j : Fin h) : compGrade (π.step j).1.1 ≤ compGrade π.tgt := by
-  have h0 : 0 < h := lt_of_le_of_lt (Nat.zero_le _) j.2
-  have h2 := stagePath_grade_mono hG π j.1 (h - 1) j.2 (by omega) (by omega)
+    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
+    {h : ℕ} (π : StagePath G h) (j : Fin h) : compGrade (π.step j).1.val ≤ compGrade π.tgt := by
+  have h0 : 0 < h := lt_of_le_of_lt (Nat.zero_le _) j.isLt
+  have h2 := stagePath_grade_mono hG π j.val (h - 1) j.isLt (by omega) (by omega)
   simp only [StagePath.tgt, h0, ↓reduceDIte]
   exact h2
 
 /-- The source component of a source has at most the grade of its target component. -/
 theorem succSource_grade_src_le_tgt {G : GenStage D hr Dm b j₀}
-    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
+    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
     {A : Finset WordLetter} {J : ℕ} (s : SuccSource G) (hs : s.Valid A J) (m : ℕ) :
     compGrade (s.srcComp m) ≤ compGrade (s.tgtComp m) := by
   cases s with
@@ -374,9 +375,9 @@ theorem succSource_grade_src_le_tgt {G : GenStage D hr Dm b j₀}
 identity has at most the grade of its target component (the seed components have no births; a
 copy keeps the word of both ends, a letter edge appends its letter to the target). -/
 theorem grade_mono_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D hr Dm b j₀}
-    (hseedB : ∀ v : CompIn seed.comps, v.1.births = []) {G : GenStage D hr Dm b j₀}
+    (hseedB : ∀ v : CompIn seed.comps, v.val.births = []) {G : GenStage D hr Dm b j₀}
     (hG : IsCascadeStage D P Mn seed G) :
-    ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1 := by
+    ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val := by
   induction hG with
   | seed =>
     intro v u _
@@ -385,7 +386,8 @@ theorem grade_mono_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenStage 
     intro v u hγ
     obtain ⟨γ⟩ := hγ
     obtain ⟨-, -, -, -, -, -, e, -, -, -, -, -⟩ := hsucc
-    have hs := (e ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ).2
+    have hs := (e ⟨v.val, Finset.filter_subset _ _ v.property⟩ ⟨u.val,
+      Finset.filter_subset _ _ u.property⟩ γ).property
     have := succSource_grade_src_le_tgt ih _ hs.1 G.level
     rw [hs.2.1, hs.2.2] at this
     exact this
@@ -700,10 +702,10 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- Along a path, a function which does not decrease along the edges does not decrease along the
 targets of the steps. -/
 theorem stagePath_mono {G : GenStage D hr Dm b j₀} (f : Comp → ℕ)
-    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → f u.1 ≤ f v.1)
+    (hG : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → f u.val ≤ f v.val)
     {h : ℕ} (π : StagePath G h) :
     ∀ (i j : ℕ) (hi : i < h) (hj : j < h), i ≤ j →
-      f (π.step ⟨i, hi⟩).1.1 ≤ f (π.step ⟨j, hj⟩).1.1 := by
+      f (π.step ⟨i, hi⟩).1.val ≤ f (π.step ⟨j, hj⟩).1.val := by
   intro i j hi hj hij
   induction j with
   | zero =>
@@ -720,7 +722,7 @@ theorem stagePath_mono {G : GenStage D hr Dm b j₀} (f : Comp → ℕ)
 
 /-- A strict rank increases from the source to the target of a path. -/
 theorem stagePath_rank_src_lt_tgt {G : GenStage D hr Dm b j₀} (ρ : Comp → ℕ)
-    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.1 < ρ v.1)
+    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.val < ρ v.val)
     {h : ℕ} (π : StagePath G h) (hh : 1 ≤ h) : ρ π.src < ρ π.tgt := by
   have h0 : 0 < h := hh
   have h1 := hlt (π.step ⟨0, h0⟩).1 (π.step ⟨0, h0⟩).2.1 ⟨(π.step ⟨0, h0⟩).2.2⟩
@@ -733,13 +735,13 @@ theorem stagePath_src_mem {G : GenStage D hr Dm b j₀} {h : ℕ} (π : StagePat
     (hh : 1 ≤ h) : π.src ∈ G.comps := by
   have h0 : 0 < h := hh
   simp only [StagePath.src, h0, ↓reduceDIte]
-  exact (π.step ⟨0, h0⟩).2.1.2
+  exact (π.step ⟨0, h0⟩).2.1.property
 
 theorem stagePath_tgt_mem {G : GenStage D hr Dm b j₀} {h : ℕ} (π : StagePath G h)
     (hh : 1 ≤ h) : π.tgt ∈ G.comps := by
   have h0 : 0 < h := hh
   simp only [StagePath.tgt, h0, ↓reduceDIte]
-  exact (π.step ⟨h - 1, by omega⟩).1.2
+  exact (π.step ⟨h - 1, by omega⟩).1.property
 
 /-- **A path of a stage of depth at most `H` has at most `H` edges.** -/
 theorem stagePath_length_le {G : GenStage D hr Dm b j₀} {H : ℕ}
@@ -747,29 +749,29 @@ theorem stagePath_length_le {G : GenStage D hr Dm b j₀} {H : ℕ}
   by_contra hlt
   have hH : H + 1 ≤ h := by omega
   obtain ⟨k, hk⟩ := hdepth fun k : Fin (H + 2) =>
-    if hk0 : k.1 = 0 then (π.step ⟨0, by omega⟩).2.1 else (π.step ⟨k.1 - 1, by omega⟩).1
+    if hk0 : k.val = 0 then (π.step ⟨0, by omega⟩).2.1 else (π.step ⟨k.val - 1, by omega⟩).1
   refine hk.false ?_
   obtain ⟨k, hkH⟩ := k
   have hstep := (π.step ⟨k, by omega⟩).2.2
-  have h1 : (if hk0 : (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).1 = 0 then
+  have h1 : (if hk0 : (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).val = 0 then
       (π.step ⟨0, by omega⟩).2.1 else
-      (π.step ⟨(Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).1 - 1, by
-        have : (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).1 = k + 1 := rfl
+      (π.step ⟨(Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).val - 1, by
+        have : (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).val = k + 1 := rfl
         omega⟩).1) = (π.step ⟨k, by omega⟩).1 := by
-    have h0 : ¬ (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).1 = 0 := by
+    have h0 : ¬ (Fin.succ (⟨k, hkH⟩ : Fin (H + 1))).val = 0 := by
       change ¬ k + 1 = 0
       omega
     simp only [h0, ↓reduceDIte]
     rfl
-  have h2 : (if hk0 : (Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).1 = 0 then
+  have h2 : (if hk0 : (Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).val = 0 then
       (π.step ⟨0, by omega⟩).2.1 else
-      (π.step ⟨(Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).1 - 1, by
-        have : (Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).1 = k := rfl
+      (π.step ⟨(Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).val - 1, by
+        have : (Fin.castSucc (⟨k, hkH⟩ : Fin (H + 1))).val = k := rfl
         omega⟩).1) = (π.step ⟨k, by omega⟩).2.1 := by
     cases k with
     | zero => rfl
     | succ k =>
-      have h0 : ¬ (Fin.castSucc (⟨k + 1, hkH⟩ : Fin (H + 1))).1 = 0 := by
+      have h0 : ¬ (Fin.castSucc (⟨k + 1, hkH⟩ : Fin (H + 1))).val = 0 := by
         change ¬ k + 1 = 0
         omega
       simp only [h0, ↓reduceDIte]
@@ -783,16 +785,17 @@ theorem stagePath_length_le {G : GenStage D hr Dm b j₀} {H : ℕ}
 /-- **The rank increases along every source** of the next family. -/
 theorem succSource_rank_lt {G : GenStage D hr Dm b j₀} (r₀ J : ℕ) {ρ : Comp → ℕ}
     (hm : 1 ≤ G.level) (hscale : ∀ c ∈ G.comps, ∀ e ∈ c.births, G.level ≤ e.scale)
-    (hgrade : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
-    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.1 < ρ v.1)
+    (hgrade : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
+    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.val < ρ v.val)
     {A : Finset WordLetter} {J' : ℕ} (s : SuccSource G) (hs : s.Valid A J') :
     succRank r₀ J G.level ρ (s.srcComp G.level) <
       succRank r₀ J G.level ρ (s.tgtComp G.level) := by
   cases s with
   | copyDir t v u γ =>
-    change succRank r₀ J G.level ρ (succComp G.level u.1 t) <
-      succRank r₀ J G.level ρ (succComp G.level v.1 t)
-    rw [succRank_succComp r₀ J hm ρ (hscale u.1 u.2), succRank_succComp r₀ J hm ρ (hscale v.1 v.2)]
+    change succRank r₀ J G.level ρ (succComp G.level u.val t) <
+      succRank r₀ J G.level ρ (succComp G.level v.val t)
+    rw [succRank_succComp r₀ J hm ρ (hscale u.val u.property),
+      succRank_succComp r₀ J hm ρ (hscale v.val v.property)]
     exact succRank_lt (hgrade v u ⟨γ⟩) le_rfl (hlt v u ⟨γ⟩).le (Or.inl (hlt v u ⟨γ⟩))
   | copyQuad t h π =>
     have hh : 1 ≤ h := hs.2.2
@@ -803,9 +806,10 @@ theorem succSource_rank_lt {G : GenStage D hr Dm b j₀} (r₀ J : ℕ) {ρ : Co
     exact succRank_lt (stagePath_grade_src_le_tgt hgrade π hh) le_rfl
       (stagePath_rank_src_lt_tgt ρ hlt π hh).le (Or.inl (stagePath_rank_src_lt_tgt ρ hlt π hh))
   | letterDiag t u =>
-    change succRank r₀ J G.level ρ (succComp G.level u.1 t) <
-      succRank r₀ J G.level ρ (succComp G.level u.1 (t ++ [WordLetter.diag]))
-    rw [succRank_succComp r₀ J hm ρ (hscale u.1 u.2), succRank_succComp r₀ J hm ρ (hscale u.1 u.2)]
+    change succRank r₀ J G.level ρ (succComp G.level u.val t) <
+      succRank r₀ J G.level ρ (succComp G.level u.val (t ++ [WordLetter.diag]))
+    rw [succRank_succComp r₀ J hm ρ (hscale u.val u.property),
+      succRank_succComp r₀ J hm ρ (hscale u.val u.property)]
     exact succRank_lt le_rfl (by simp) le_rfl (Or.inr (by simp))
   | letterMean t n h π =>
     have hh : 1 ≤ h := hs.2.2
@@ -828,15 +832,15 @@ theorem succSource_rank_lt {G : GenStage D hr Dm b j₀} (r₀ J : ℕ) {ρ : Co
 at least the new level, `succRank` is at most `r_g` on the components of grade `g`, and it
 increases along the edges. -/
 theorem depthInv_step {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} (r₀ : ℕ)
-    (hgrade : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.1 ≤ compGrade v.1)
+    (hgrade : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → compGrade u.val ≤ compGrade v.val)
     (hsucc : IsActualSuccessor D P Mn G G')
     (hscale : ∀ c ∈ G.comps, ∀ e ∈ c.births, G.level ≤ e.scale) {ρ : Comp → ℕ}
     (hρ : ∀ c ∈ G.comps, ρ c ≤ succSchedR r₀ Mn.J (compGrade c))
-    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.1 < ρ v.1) :
+    (hlt : ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.val < ρ v.val) :
     (∀ c ∈ G'.comps, ∀ e ∈ c.births, G'.level ≤ e.scale) ∧
       (∀ c ∈ G'.comps, succRank r₀ Mn.J G.level ρ c ≤ succSchedR r₀ Mn.J (compGrade c)) ∧
       ∀ (v u : CompIn G'.comps), Nonempty (G'.fam.Γ v u) →
-        succRank r₀ Mn.J G.level ρ u.1 < succRank r₀ Mn.J G.level ρ v.1 := by
+        succRank r₀ Mn.J G.level ρ u.val < succRank r₀ Mn.J G.level ρ v.val := by
   obtain ⟨hm, hlev, hcomps, -, -, -, e, -, -, -, -, -⟩ := hsucc
   refine ⟨fun c hc ev hev => ?_, fun c hc => ?_, fun v u hγ => ?_⟩
   · rw [hcomps] at hc
@@ -865,21 +869,21 @@ theorem depthInv_step {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm 
     · rw [compGrade_succComp_ne G.level v ht]
       exact succRank_bound htl (hρ v hv)
   · obtain ⟨γ'⟩ := hγ
-    have hs := (e v u γ').2
-    have h1 := succSource_rank_lt r₀ Mn.J hm hscale hgrade hlt (e v u γ').1 hs.1
+    have hs := (e v u γ').property
+    have h1 := succSource_rank_lt r₀ Mn.J hm hscale hgrade hlt (e v u γ').val hs.1
     rwa [hs.2.1, hs.2.2] at h1
 
 /-- **The rank invariant of the cascade.** On every stage: the grades are at most `H`, the births
 have scales at least the level, and there is a rank at most `r_g` on the components of grade `g`
 which increases along the edges. -/
 theorem depthInv_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D hr Dm b j₀}
-    {r₀ : ℕ} (hseedB : ∀ v : CompIn seed.comps, v.1.births = [])
+    {r₀ : ℕ} (hseedB : ∀ v : CompIn seed.comps, v.val.births = [])
     (hseedD : seed.fam.HasDepthAtMost r₀) {G : GenStage D hr Dm b j₀}
     (hG : IsCascadeStage D P Mn seed G) :
     (∀ c ∈ G.comps, compGrade c ≤ Mn.H) ∧
       (∀ c ∈ G.comps, ∀ e ∈ c.births, G.level ≤ e.scale) ∧
       ∃ ρ : Comp → ℕ, (∀ c ∈ G.comps, ρ c ≤ succSchedR r₀ Mn.J (compGrade c)) ∧
-        ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.1 < ρ v.1 := by
+        ∀ (v u : CompIn G.comps), Nonempty (G.fam.Γ v u) → ρ u.val < ρ v.val := by
   classical
   induction hG with
   | seed =>
@@ -897,7 +901,7 @@ theorem depthInv_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D 
         simp [compGrade, h0]
       simp only [h1, hc, ↓reduceDIte]
       exact CycleWords.familyDepthRank_le seed.fam r₀ ⟨c, hc⟩
-    · simp only [u.2, v.2, ↓reduceDIte]
+    · simp only [u.property, v.property, ↓reduceDIte]
       exact CycleWords.familyDepthRank_strict seed.fam r₀ hseedD hγ
   | @step G G' hc hsucc ih =>
     obtain ⟨-, hscale, ρ, hρ, hlt⟩ := ih
@@ -906,19 +910,20 @@ theorem depthInv_of_cascade {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D 
     refine ⟨fun c hc' => (Finset.mem_filter.mp hc').2.1,
       fun c hc' => hs' c (Finset.mem_filter.mp hc').1, succRank r₀ Mn.J G.level ρ,
       fun c hc' => hρ' c (Finset.mem_filter.mp hc').1, fun v u hγ =>
-        hlt' ⟨v.1, (Finset.mem_filter.mp v.2).1⟩ ⟨u.1, (Finset.mem_filter.mp u.2).1⟩ hγ⟩
+        hlt' ⟨v.val, (Finset.mem_filter.mp v.property).1⟩ ⟨u.val,
+          (Finset.mem_filter.mp u.property).1⟩ hγ⟩
 
 /-- **The depth of the stages of the cascade** (the depth schedule): every
 stage of the cascade from a seed of depth `r₀` whose components have no births has depth at most
 `r_H = succSchedR r₀ J H`. -/
 theorem cascade_depth {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D hr Dm b j₀} {r₀ : ℕ}
-    (hseedB : ∀ v : CompIn seed.comps, v.1.births = []) (hseedD : seed.fam.HasDepthAtMost r₀)
+    (hseedB : ∀ v : CompIn seed.comps, v.val.births = []) (hseedD : seed.fam.HasDepthAtMost r₀)
     {G : GenStage D hr Dm b j₀} (hG : IsCascadeStage D P Mn seed G) :
     G.fam.HasDepthAtMost (succSchedR r₀ Mn.J Mn.H) := by
   obtain ⟨hgr, -, ρ, hρ, hlt⟩ := depthInv_of_cascade hseedB hseedD hG
-  exact hasDepthAtMost_of_rank G.fam (fun v => ρ v.1)
-    (fun v => (hρ v.1 v.2).trans (AVRegularity.Providers.CascadeInvariants.succSchedR_mono r₀ Mn.J
-      (hgr v.1 v.2))) hlt
+  exact hasDepthAtMost_of_rank G.fam (fun v => ρ v.val)
+    (fun v => (hρ v.val v.property).trans
+      (AVRegularity.Providers.CascadeInvariants.succSchedR_mono r₀ Mn.J (hgr v.val v.property))) hlt
 
 section GeneratedSeed
 

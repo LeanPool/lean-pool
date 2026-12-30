@@ -23,9 +23,9 @@ private theorem exp_bound {p M t : ℝ} (hm : 0 ≤ M) (ht : 0 < t)
     Real.sqrt M * (1 + ((a : ℝ)-b) * Real.log t / 2) ≤ Real.sqrt p := by
   let x := ((a : ℝ)-b) * Real.log t / 2
   have he : Real.exp x ^ 2 = t^a / t^b := by
-    rw [← Real.exp_nat_mul, show ((2 : ℕ) : ℝ) * x =
+    rw [← Real.exp_natCast_mul, show ((2 : ℕ) : ℝ) * x =
         (a : ℝ) * Real.log t - b * Real.log t by unfold x; push_cast; ring,
-      Real.exp_sub, Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log ht]
+      Real.exp_sub, Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log ht]
   apply le_trans (b := Real.sqrt M * Real.exp x)
   · apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
     rw [add_comm]

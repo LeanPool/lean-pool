@@ -11,7 +11,6 @@ public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.SetNotation
 import Mathlib.Algebra.GroupWithZero.Nat
 import Mathlib.Algebra.Order.Group.Nat
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Set.Insert
 import Mathlib.Tactic.SetLike
 import Mathlib.Tactic.Widget.Calc

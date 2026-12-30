@@ -7,6 +7,7 @@ Authors: David Turturean
 module
 
 public import LeanPool.VacuumBellSeparation.FreeField.PositiveEnergyLaplace
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Boundary uniqueness from actual complex derivatives on the closed half-plane

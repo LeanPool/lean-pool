@@ -14,6 +14,7 @@ import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Algebra.DirectSum.LinearMap
 
@@ -58,7 +59,7 @@ theorem le_coeff {x y : SpecCycle K} : x ≤ y ↔ ∀ a, x.coeff a ≤ y.coeff 
 scoped instance : IsOrderedAddMonoid (SpecCycle K) where
   add_le_add_left x y h z := by
     intro a
-    simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [MonoidAlgebra.coeff_add, add_apply]
     exact add_le_add_left (h a) _
 
 variable [Monoid K]
@@ -67,8 +68,13 @@ variable [Monoid K]
 def eAtom : K →* SpecCycle K := MonoidAlgebra.of ℤ K
 
 theorem coeff_eAtom (a b : K) [Decidable (a = b)] :
-    (eAtom a).coeff b = if a = b then 1 else 0 :=
-  Finsupp.single_apply (a := a) (b := (1 : ℤ))
+    (eAtom a).coeff b = if a = b then 1 else 0 := by
+  classical
+  change Finsupp.single a (1 : ℤ) b = _
+  by_cases h : a = b
+  · subst b
+    simp
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm h), ite_eq_right h]
 
 @[simp] theorem eAtom_nonneg (a : K) : 0 ≤ eAtom a := by
   classical
@@ -228,7 +234,7 @@ theorem coeff_rootCycle (p : K[X]) (a : K) :
   | empty => simp
   | cons b s ih =>
     rw [Multiset.map_cons, Multiset.sum_cons, MonoidAlgebra.coeff_add,
-      Finsupp.add_apply, ih, coeff_eAtom, Multiset.count_cons]
+      add_apply, ih, coeff_eAtom, Multiset.count_cons]
     by_cases h : b = a
     · simp [h, add_comm]
     · simp [h, Ne.symm h]
@@ -557,15 +563,15 @@ variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 theorem matrix_charpoly_eq_iff_trace_pow (A : Matrix m m K) (B : Matrix n n K) :
     A.charpoly = B.charpoly ↔ ∀ i : ℕ, (A ^ i).trace = (B ^ i).trace := by
-  rw [← Matrix.charpoly_toLin', ← Matrix.charpoly_toLin', charpoly_eq_iff_trace_pow]
-  simp only [← Matrix.toLin'_pow, Matrix.trace_toLin'_eq]
+  rw [← Matrix.charpoly_mulVecLin, ← Matrix.charpoly_mulVecLin, charpoly_eq_iff_trace_pow]
+  simp only [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq]
 
 theorem matrix_nilpotent_iff_trace_pow (A : Matrix m m K) :
     IsNilpotent A ↔ ∀ i : ℕ, (A ^ (i + 1)).trace = 0 := by
   rw [← IsNilpotent.map_iff Matrix.toLinAlgEquiv'.injective]
-  change IsNilpotent (Matrix.toLin' A) ↔ _
+  change IsNilpotent A.mulVecLin ↔ _
   rw [nilpotent_iff_trace_pow]
-  simp only [← Matrix.toLin'_pow, Matrix.trace_toLin'_eq]
+  simp only [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq]
 
 end Arbitrary
 

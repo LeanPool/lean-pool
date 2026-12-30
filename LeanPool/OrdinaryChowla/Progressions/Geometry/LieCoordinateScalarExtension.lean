@@ -32,7 +32,7 @@ theorem lie_coordinate_formula_over (e : Basis ι R L) (c : ι → ι → ι →
   classical
   conv_lhs => rw [← e.sum_repr a, ← e.sum_repr b]
   simp only [sum_lie, lie_sum, smul_lie, lie_smul, map_sum, map_smul,
-    Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul,
+    FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
     Fintype.sum_prod_type, hc, Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

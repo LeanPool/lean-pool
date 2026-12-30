@@ -96,7 +96,8 @@ theorem martingale_ae_tendsto_and_eLpNorm_two_tendsto
   have hdom : MemLp (LpDominator.dominator f) 2 μ := by
     simpa using LpDominator.dominator_memLp one_lt_two hf hb
   exact ⟨h_ae, tendsto_Lp_finite_of_tendsto_ae one_le_two ENNReal.ofNat_ne_top hmeas
-    (hf.submartingale.memLp_limitProcess ((iSup_le hbdd).trans_lt ENNReal.coe_lt_top))
+    (hf.submartingale.memLp_limitProcess ((iSup_le hbdd).trans_lt ENNReal.coe_lt_top)
+      two_ne_zero)
     (hdom.uniformIntegrable_of_eNorm_le one_le_two ENNReal.ofNat_ne_top hmeas
       (fun n ↦ (LpDominator.norm_le_dominator one_lt_two hf hb n).mono fun _ h ↦ by
         simpa only [← ofReal_norm, Real.norm_eq_abs] using

@@ -66,11 +66,11 @@ abbrev BrownianChamber (n : ℕ) := {x : Fin n → ℝ // x ∈ {y | StrictMono 
 `PathLaws.gaussian_vandermonde_harmonic`. -/
 theorem measurable_brownian_chamber_density {n : ℕ} (t : ℝ≥0) :
     Measurable (fun p : BrownianChamber n × (Fin n → ℝ) =>
-      ENNReal.ofReal (((Matrix.of fun i j => gaussianPDFReal (p.1.1 i) t (p.2 j)).det *
-        (Matrix.vandermonde p.2).det) / (Matrix.vandermonde p.1.1).det)) := by
+      ENNReal.ofReal (((Matrix.of fun i j => gaussianPDFReal (p.1.val i) t (p.2 j)).det *
+        (Matrix.vandermonde p.2).det) / (Matrix.vandermonde p.1.val).det)) := by
   -- The Gaussian and both determinants are continuous in their coordinates.
-  have hx : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.1) :=
-    continuous_subtype_val.comp continuous_fst
+  have hx : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.val) :=
+    continuous_subtypeVal.comp continuous_fst
   apply Measurable.ennreal_ofReal
   apply Measurable.div
   · apply Continuous.measurable
@@ -78,9 +78,10 @@ theorem measurable_brownian_chamber_density {n : ℕ} (t : ℝ≥0) :
     · apply Continuous.matrix_det
       apply continuous_pi; intro i
       apply continuous_pi; intro j
-      change Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => gaussianPDFReal (p.1.1 i) t (p.2
+      change Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => gaussianPDFReal (p.1.val i) t
+          (p.2
         j))
-      have hxi : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.1 i) :=
+      have hxi : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.val i) :=
         (continuous_apply i).comp hx
       unfold gaussianPDFReal
       fun_prop (disch := assumption)
@@ -93,8 +94,8 @@ theorem measurable_brownian_chamber_density {n : ℕ} (t : ℝ≥0) :
     apply Continuous.matrix_det
     apply continuous_pi; intro i
     apply continuous_pi; intro j
-    change Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.1 i ^ (j : ℕ))
-    have hxi : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.1 i) :=
+    change Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.val i ^ (j : ℕ))
+    have hxi : Continuous (fun p : BrownianChamber n × (Fin n → ℝ) => p.1.val i) :=
       (continuous_apply i).comp hx
     fun_prop (disch := assumption)
 
@@ -102,15 +103,15 @@ theorem measurable_brownian_chamber_density {n : ℕ} (t : ℝ≥0) :
 noncomputable def brownianChamberAmbientKernel {n : ℕ} (t : ℝ≥0) :
     Kernel (BrownianChamber n) (Fin n → ℝ) :=
   ((Kernel.const _ (volume : Measure (Fin n → ℝ))).withDensity
-    (fun x y => ENNReal.ofReal (((Matrix.of fun i j => gaussianPDFReal (x.1 i) t (y j)).det *
-      (Matrix.vandermonde y).det) / (Matrix.vandermonde x.1).det))).restrict
+    (fun x y => ENNReal.ofReal (((Matrix.of fun i j => gaussianPDFReal (x.val i) t (y j)).det *
+      (Matrix.vandermonde y).det) / (Matrix.vandermonde x.val).det))).restrict
         (measurableSet_brownian_chamber n)
 
 /-- The positive-time normalized determinant kernel on the ascending chamber. -/
 noncomputable def brownianChamberPositiveKernel {n : ℕ} (t : ℝ≥0) :
     Kernel (BrownianChamber n) (BrownianChamber n) :=
   (brownianChamberAmbientKernel t).comapRight
-    (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n))
+    (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n))
 
 /-- The chamber transition uses the identity at zero. -/
 noncomputable def brownianChamberDoobKernel {n : ℕ} (t : ℝ≥0) :
@@ -121,10 +122,11 @@ noncomputable def brownianChamberDoobKernel {n : ℕ} (t : ℝ≥0) :
 is nonnegative for two chamber points. -/
 theorem brownian_chamber_det_nonneg_unconditional {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     (x y : BrownianChamber n) :
-    0 ≤ (Matrix.of fun i j => gaussianPDFReal (x.1 i) t (y.1 j)).det := by
+    0 ≤ (Matrix.of fun i j => gaussianPDFReal (x.val i) t (y.val j)).det := by
   -- Use the accepted continuous Brownian path law to instantiate the killed-law result.
   obtain ⟨W, hW, _⟩ := existsUnique_isBrownianReal_eval
-  exact brownian_chamber_det_nonneg (fun _ => W) (fun _ => hW) t ht x.1 x.2 y.1 y.2
+  exact brownian_chamber_det_nonneg (fun _ => W) (fun _ => hW) t ht x.val x.property y.val
+      y.property
 
 /-- At positive time the ambient density kernel has unit mass on the chamber,
 by `PathLaws.gaussian_vandermonde_harmonic`. -/
@@ -137,12 +139,12 @@ theorem brownianChamberAmbientKernel_mass {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     Measure.restrict_apply (measurableSet_brownian_chamber n), Set.inter_self,
     withDensity_apply _ (measurableSet_brownian_chamber n)]
   rw [← ofReal_integral_eq_lintegral_ofReal
-    ((gaussian_vandermonde_normalized_integral x.1 x.2 ht).1.integrableOn) ?_,
-    (gaussian_vandermonde_normalized_integral x.1 x.2 ht).2, ENNReal.ofReal_one]
+    ((gaussian_vandermonde_normalized_integral x.val x.property ht).1.integrableOn) ?_,
+    (gaussian_vandermonde_normalized_integral x.val x.property ht).2, ENNReal.ofReal_one]
   filter_upwards [ae_restrict_mem (measurableSet_brownian_chamber n)] with y hy
   exact div_nonneg (mul_nonneg (brownian_chamber_det_nonneg_unconditional t ht x ⟨y, hy⟩)
     (vandermonde_det_pos_of_strictMono y hy).le)
-    (vandermonde_det_pos_of_strictMono x.1 x.2).le
+    (vandermonde_det_pos_of_strictMono x.val x.property).le
 
 /-- The chamber transition is conservative, using `brownianChamberAmbientKernel_mass`. -/
 theorem brownianChamberDoobKernel_isMarkov {n : ℕ} (t : ℝ≥0) :
@@ -158,7 +160,7 @@ theorem brownianChamberDoobKernel_isMarkov {n : ℕ} (t : ℝ≥0) :
     have hr : Set.range (Subtype.val : BrownianChamber n → (Fin n → ℝ)) =
         {y | StrictMono y} := by
       ext y
-      exact ⟨fun ⟨z, hz⟩ => hz ▸ z.2, fun hy => ⟨⟨y, hy⟩, rfl⟩⟩
+      exact ⟨fun ⟨z, hz⟩ => hz ▸ z.property, fun hy => ⟨⟨y, hy⟩, rfl⟩⟩
     change brownianChamberAmbientKernel t x (Set.range (Subtype.val : BrownianChamber n → (Fin n
       → ℝ))) = 1
     rw [hr]
@@ -176,13 +178,13 @@ theorem brownianChamberDoobKernel_map {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     (x : BrownianChamber n) :
     (brownianChamberDoobKernel t x).map (Subtype.val : BrownianChamber n → (Fin n → ℝ)) =
       (volume.withDensity (fun y => ENNReal.ofReal
-        (((Matrix.of fun i j => gaussianPDFReal (x.1 i) t (y j)).det *
-          (Matrix.vandermonde y).det) / (Matrix.vandermonde x.1).det))).restrict
+        (((Matrix.of fun i j => gaussianPDFReal (x.val i) t (y j)).det *
+          (Matrix.vandermonde y).det) / (Matrix.vandermonde x.val).det))).restrict
             {y | StrictMono y} := by
   -- Map the subtype comap back to its measurable ambient support.
   rw [brownianChamberDoobKernel, ite_eq_right (ne_of_gt ht),
     brownianChamberPositiveKernel, Kernel.comapRight_apply,
-    map_comap_subtype_coe (measurableSet_brownian_chamber n),
+    map_comap_subtypeVal (measurableSet_brownian_chamber n),
     brownianChamberAmbientKernel, Kernel.restrict_apply, Kernel.withDensity_apply _
       (measurable_brownian_chamber_density t), Kernel.const_apply, Measure.restrict_restrict,
     Set.inter_self]
@@ -195,33 +197,33 @@ theorem brownianChamberDoobKernel_map_eq_killed_tilt {n : ℕ}
     (W : Fin n → ProbabilityMeasure C(ℝ≥0, ℝ))
     (hW : ∀ i, IsBrownianReal (fun t w => w t) (W i).toMeasure)
     (t : ℝ≥0) (ht : 0 < t) (x : BrownianChamber n) :
-    let Q := fun i => (W i).toMeasure.map (brownianChamberPath t (x.1 i))
+    let Q := fun i => (W i).toMeasure.map (brownianChamberPath t (x.val i))
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) t, ℝ) |
       ∀ u : Set.Icc (0 : ℝ) t, StrictMono (fun i => X i u)}
     let N := ((Measure.pi Q).restrict A).map
-      (fun X => fun i => X i ⟨t, t.2, le_rfl⟩)
+      (fun X => fun i => X i ⟨t, t.val_nonneg, le_rfl⟩)
     (brownianChamberDoobKernel t x).map (Subtype.val : BrownianChamber n → (Fin n → ℝ)) =
       N.withDensity (fun y => ENNReal.ofReal ((Matrix.vandermonde y).det /
-        (Matrix.vandermonde x.1).det)) := by
+        (Matrix.vandermonde x.val).det)) := by
   intro Q A N
   -- Replace the killed endpoint law by its accepted chamber density.
   have hN : N = (volume.withDensity (fun y => ENNReal.ofReal
-      (Matrix.det (fun i j => gaussianPDFReal (x.1 i) t (y j))))).restrict
+      (Matrix.det (fun i j => gaussianPDFReal (x.val i) t (y j))))).restrict
         {y | StrictMono y} :=
-    brownian_chamber_killed_transition_density W hW t ht x.1 x.2
+    brownian_chamber_killed_transition_density W hW t ht x.val x.property
   rw [brownianChamberDoobKernel_map t ht x, hN]
   let C : Set (Fin n → ℝ) := {y | StrictMono y}
   let d : (Fin n → ℝ) → ℝ := fun y =>
-    (Matrix.of fun i j => gaussianPDFReal (x.1 i) t (y j)).det
+    (Matrix.of fun i j => gaussianPDFReal (x.val i) t (y j)).det
   let v : (Fin n → ℝ) → ℝ := fun y =>
-    (Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det
+    (Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det
   change (volume.withDensity (fun y => ENNReal.ofReal (d y * (Matrix.vandermonde y).det /
-    (Matrix.vandermonde x.1).det))).restrict C =
+    (Matrix.vandermonde x.val).det))).restrict C =
     ((volume.withDensity (fun y => ENNReal.ofReal (d y))).restrict C).withDensity
       (fun y => ENNReal.ofReal (v y))
   have hC : MeasurableSet C := measurableSet_brownian_chamber n
   have hd : Measurable (fun y => ENNReal.ofReal (d y)) :=
-    (continuous_brownian_chamber_det t x.1).measurable.ennreal_ofReal
+    (continuous_brownian_chamber_det t x.val).measurable.ennreal_ofReal
   have hv : Measurable (fun y => ENNReal.ofReal (v y)) := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
@@ -236,10 +238,10 @@ theorem brownianChamberDoobKernel_map_eq_killed_tilt {n : ℕ}
   apply withDensity_congr_ae
   filter_upwards [ae_restrict_mem hC] with y hy
   change ENNReal.ofReal (d y * (Matrix.vandermonde y).det /
-    (Matrix.vandermonde x.1).det) = ENNReal.ofReal (d y) * ENNReal.ofReal (v y)
+    (Matrix.vandermonde x.val).det) = ENNReal.ofReal (d y) * ENNReal.ofReal (v y)
   rw [mul_div_assoc, ENNReal.ofReal_mul']
   exact div_nonneg (vandermonde_det_pos_of_strictMono y hy).le
-    (vandermonde_det_pos_of_strictMono x.1 x.2).le
+    (vandermonde_det_pos_of_strictMono x.val x.property).le
 
 /-- The Doob transition is also the endpoint law of the killed compact path
 measure tilted by the endpoint Vandermonde ratio, by
@@ -248,20 +250,20 @@ theorem brownianChamberDoobKernel_map_eq_path_tilt {n : ℕ}
     (W : Fin n → ProbabilityMeasure C(ℝ≥0, ℝ))
     (hW : ∀ i, IsBrownianReal (fun t w => w t) (W i).toMeasure)
     (t : ℝ≥0) (ht : 0 < t) (x : BrownianChamber n) :
-    let Q := fun i => (W i).toMeasure.map (brownianChamberPath t (x.1 i))
+    let Q := fun i => (W i).toMeasure.map (brownianChamberPath t (x.val i))
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) t, ℝ) |
       ∀ u : Set.Icc (0 : ℝ) t, StrictMono (fun i => X i u)}
     let e := fun X : Fin n → C(Set.Icc (0 : ℝ) t, ℝ) =>
-      fun i => X i ⟨t, t.2, le_rfl⟩
+      fun i => X i ⟨t, t.val_nonneg, le_rfl⟩
     (brownianChamberDoobKernel t x).map (Subtype.val : BrownianChamber n → (Fin n → ℝ)) =
       (((Measure.pi Q).restrict A).withDensity (fun X => ENNReal.ofReal
-        ((Matrix.vandermonde (e X)).det / (Matrix.vandermonde x.1).det))).map e := by
+        ((Matrix.vandermonde (e X)).det / (Matrix.vandermonde x.val).det))).map e := by
   intro Q A e
   -- Transfer the terminal weight through the measurable endpoint map.
   have he : Measurable e := measurable_pi_iff.mpr fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   let v : (Fin n → ℝ) → ℝ≥0∞ := fun y => ENNReal.ofReal
-    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)
+    ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)
   have hv : Measurable v := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const

@@ -105,7 +105,7 @@ private theorem level_limit (hp : 1 < p)
   obtain ⟨C, -, hC⟩ := DMOP.DR1_bound_of_continuousOn hq hqb
   let φ : ↥(Problem.dirichlet.carrier Ω) →ᵇ ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup (fun x => q x) hq.domRestrict C
-      (fun x => by rw [Real.norm_eq_abs]; exact hC x x.2)
+      (fun x => by rw [Real.norm_eq_abs]; exact hC x x.property)
   refine small_error (fun j => β j) b (hb.comp tendsto_natCast_atTop_atTop)
     E hE ht (fun x => w x) φ (M := M) ((eventually_gt_atTop 0).mono hi) ?_
   let t := k + 1
@@ -279,7 +279,7 @@ private theorem integrable_cont_tail {q : (Fin n → ℝ) → ℝ} (hq : Continu
           ↥(Problem.dirichlet.carrier Ω)) := by
     obtain ⟨C, -, hC⟩ := DMOP.DR1_bound_of_continuousOn hq hb
     exact (integrable_const C).mono' hq.domRestrict.aestronglyMeasurable
-      (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hC x x.2)
+      (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hC x x.property)
 
 private theorem covers_real (t : EReal) (ht : t ≠ ⊤ ∧ t ≠ ⊥) :
     ∀ᶠ j : ℕ in atTop, ((-(j : ℝ) : ℝ) : EReal) < t ∧ t < ((j : ℝ) : EReal) := by
@@ -377,8 +377,8 @@ theorem step4
   obtain ⟨Gp, hGp⟩ := hGp
   obtain ⟨Gm, hGm⟩ := hGm
   have hi := pairing hΩb hp hpn ha hg hflux htr w hk hr hGp hGm hwp hwm
-  have hlev := fun (j : ℕ) (hj : 0 < j) => hLL.2.2.2.2 _ (Nat.cast_pos.mpr hj) w w.2 hwb wt hwtq
-      hwtw
+  have hlev := fun (j : ℕ) (hj : 0 < j) => hLL.2.2.2.2 _ (Nat.cast_pos.mpr hj) w w.property
+    hwb wt hwtq hwtw
   obtain ⟨M, hMq⟩ : ∃ M : ℝ,
       QuasiEverywhereOn p (Ω : Set (Fin n → ℝ)) (fun x => |wt x| ≤ M) :=
     ⟨_, DMOP.DR1_qe_bound hp1 lpNorm_nonneg hwtq hwtw

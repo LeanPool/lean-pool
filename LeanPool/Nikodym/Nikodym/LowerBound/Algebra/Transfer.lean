@@ -65,7 +65,7 @@ theorem map_mem_minimalPrimes_map_ratFunc {I J : Ideal (MvPolynomial (Fin d) K)}
     have h := Ideal.comap_mono (f := ι) hqJ
     rwa [comap_map_eq_self] at h
   have hJ' : Minimal (fun q ↦ q.IsPrime ∧ I ≤ q) J := hJ
-  have h3 : q.comap ι = J := hJ'.eq_of_le ⟨Ideal.comap_isPrime ι q, h1⟩ h2
+  have h3 : q.comap ι = J := hJ'.eq_of_le ⟨Ideal.IsPrime.comap ι, h1⟩ h2
   calc J.map ι = (q.comap ι).map ι := by rw [h3]
     _ ≤ q := Ideal.map_comap_le
 

@@ -34,7 +34,7 @@ variable {κ : Kappa} (D : CanonicalData κ) (c : RenormalisationConstants) (x :
 
 theorem renormalisedExtensionPi_tensor_iPsi :
     D.renormalisedExtensionPi c x (basis .iPsi) = D.renormalisedPi c x (basis .iPsi) := by
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
   have hJ : 0 < homogeneity κ .iPsi := by
     simp only [homogeneity]
     linarith

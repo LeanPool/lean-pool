@@ -50,10 +50,10 @@ theorem infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnboun
     (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
     (h₁ : PlacedMatch SD h μ Tm.E incl₁ (pY.iso Finset.univ) x z₁ κ)
     (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
-    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier)
     (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
-      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))
     (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
     (hX : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (X.vertex Finset.univ))
     (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :

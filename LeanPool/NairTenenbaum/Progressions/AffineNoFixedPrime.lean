@@ -62,7 +62,7 @@ theorem affine_primPart_noFixedPrimeDivisor {Q : ℤ[X]} (hD : Q.discr ≠ 0) (a
         have H := hp.factorization_pos_of_dvd (Nat.factorial_ne_zero Q.natDegree)
           (Nat.dvd_factorial hp.pos hsmall)
         dsimp [m, M, fixedPrimeRemovalModulus]
-        rw [Nat.factorization_mul (Nat.factorial_ne_zero _) hD₀, Finsupp.add_apply]
+        rw [Nat.factorization_mul (Nat.factorial_ne_zero _) hD₀, add_apply]
         omega
       have hMp : (p : ℤ) ^ m ∣ (M : ℤ) := by
         simpa only [← Nat.cast_pow, Int.natCast_dvd, Int.natAbs_natCast] using Nat.ordProj_dvd M p

@@ -47,7 +47,7 @@ public theorem peeled_heavy_triangle_degree_add_two (G : SimpleGraph V) [Decidab
   have hcard : #(B \ A) ≤ 2 := by
     by_cases hempty : B \ A = ∅
     · simp [hempty]
-    · obtain ⟨y, hy⟩ := nonempty_iff_ne_empty.mpr hempty
+    · obtain ⟨y, hy⟩ := ne_empty_iff_nonempty.mp hempty
       have hxmem : x ∈ ({u, v, w} : Finset V) := by
         have hyadj : G.Adj x y := (G.mem_neighborFinset x y).mp (mem_sdiff.mp hy).1
         by_contra hx

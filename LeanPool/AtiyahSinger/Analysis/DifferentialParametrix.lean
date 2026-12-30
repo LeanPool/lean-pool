@@ -162,7 +162,7 @@ theorem isSmoothOffZeroGlobalSymbol_principalSymbolFunction :
         (a z (EuclideanSpace.single j 1))) Ω := by
     apply ContDiffOn.sum
     intro j _
-    exact ((ContinuousLinearMap.smulRightL ℂ V W (EuclideanSpace.proj j)).restrictScalars
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (EuclideanSpace.proj j)).restrictScalars
       ℝ).contDiff.comp_contDiffOn (hcolumn (EuclideanSpace.single j 1))
   have heq : (fun z ↦ ∑ j : Fin r, (EuclideanSpace.proj (𝕜 := ℂ) j).smulRight
       (a z (EuclideanSpace.single j 1))) = a := by

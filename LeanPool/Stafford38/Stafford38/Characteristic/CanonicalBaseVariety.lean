@@ -60,7 +60,7 @@ theorem reducedOrderBaseIdeal_ne_top_of_support_nonempty
       reducedOrderSupportIdeal k I := by
     simpa [baseLift] using
       (mem_reducedOrderBaseIdeal_iff k I 1).mp honeBase
-  exact p.2.ne_top
+  exact p.isPrime.ne_top
     ((Ideal.eq_top_iff_one p.asIdeal).2 (hpReduced honeReduced))
 
 /-- Over an algebraically closed field, nonempty support therefore produces a

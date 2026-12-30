@@ -22,7 +22,7 @@ open Finset Process LowerBound Rectangles
 
 open Classical in
 theorem sum_sub_filter {Φ : Type} (H : Finset Φ) (P : Φ → Prop) [DecidablePred P] (f : Φ → ℝ) :
-    ∑ x : {ω // ω ∈ H} with P x.1, f x.1 = ∑ ω ∈ H with P ω, f ω := by
+    ∑ x : {ω // ω ∈ H} with P x.val, f x.val = ∑ ω ∈ H with P ω, f ω := by
   rw [Finset.sum_filter, Finset.sum_filter]
   exact Finset.sum_coe_sort H (fun ω => if P ω then f ω else 0)
 

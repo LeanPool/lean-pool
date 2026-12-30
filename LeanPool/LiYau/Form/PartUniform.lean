@@ -58,7 +58,7 @@ theorem part_uniform_bound (o : IsOpen U) {v : U → ℝ} (c : Continuous v)
       · rw [m h',Pi.one_apply,one_mul]
       rw [image_eq_zero_of_notMem_tsupport h',mul_zero]
     rw [← abs_mul,mul_comm _ (ψ x.val), mul_sub,a,extendZero_val,Pi.mul_apply]
-  refine ⟨y,(ψ*g) ∘ Subtype.val,(q.mul cg).comp continuous_subtype_val,?_,
+  refine ⟨y,(ψ*g) ∘ Subtype.val,(q.mul cg).comp continuous_subtypeVal,?_,
     (part_ae _ y).trans ?_,?_,?_⟩
   · have s : IsCompact ((Subtype.val : U → X) ⁻¹' tsupport ψ) := by
       rw [IsEmbedding.subtypeVal.isCompact_iff,image_preimage_eq_of_subset]

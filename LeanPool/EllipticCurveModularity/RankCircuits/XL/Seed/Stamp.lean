@@ -141,7 +141,7 @@ def mintEquiv : Additive (𝓞 K)ˣ ≃+ stamps K :=
   AddEquiv.ofBijective (mintStamp.codRestrict _ mint_stamp)
     ⟨fun _ _ e ↦ Additive.toMul.injective (Units.ext
       (Subtype.ext (congrArg (fun x : stamps K ↦ x.val.raw) e))),
-      fun x ↦ let ⟨a,e⟩ := stamp_cover x.val x.2; ⟨a,Subtype.ext e⟩⟩
+      fun x ↦ let ⟨a,e⟩ := stamp_cover x.val x.property; ⟨a,Subtype.ext e⟩⟩
 
 open scoped Classical in
 lemma token_stable : tokens.Stable (stamps K) := by

@@ -66,10 +66,10 @@ theorem globalHarmonicFourierMode_harmonicOnNhd (c : ℂ) (R : ℝ) (n : ℤ) :
 theorem globalHarmonicFourierMode_param (c : ℂ) {R : ℝ} (hR : R ≠ 0)
     (n : ℤ) (q : AddCircle (2 * Real.pi)) :
     globalHarmonicFourierMode c R n (harmonicCircleParam c R q) =
-      fourier n q := by
+      AddCircle.fourier n q := by
   induction q using QuotientAddGroup.induction_on
   rename_i t
-  rw [harmonicCircleParam_coe, fourier_coe_apply]
+  rw [harmonicCircleParam_coe, AddCircle.fourier_coe_apply]
   have hfourierExponent :
       (2 : ℂ) * Real.pi * Complex.I * (n : ℂ) * (t : ℂ) /
           ((2 * Real.pi : ℝ) : ℂ) =
@@ -82,14 +82,14 @@ theorem globalHarmonicFourierMode_param (c : ℂ) {R : ℝ} (hR : R ≠ 0)
   · have hcoord : (circleMap c R t - c) / (R : ℂ) = Complex.exp (t * Complex.I) := by
       rw [circleMap_sub_center]
       simp [circleMap_zero, hR]
-    rw [hcoord, ← Complex.exp_nat_mul, hfourierExponent]
+    rw [hcoord, ← Complex.exp_natCast_mul, hfourierExponent]
     have hcast : (n.toNat : ℂ) = (n : ℂ) := by
       exact_mod_cast Int.toNat_of_nonneg hn
     rw [hcast]
   · have hcoord : (circleMap c R t - c) / (R : ℂ) = Complex.exp (t * Complex.I) := by
       rw [circleMap_sub_center]
       simp [circleMap_zero, hR]
-    rw [hcoord, ← Complex.exp_nat_mul, ← Complex.exp_conj]
+    rw [hcoord, ← Complex.exp_natCast_mul, ← Complex.exp_conj]
     rw [map_mul, map_natCast, map_mul, Complex.conj_ofReal, Complex.conj_I]
     rw [hfourierExponent]
     congr 1
@@ -105,7 +105,7 @@ to the complex plane. -/
 theorem exists_global_harmonic_extension_of_mem_span_fourier
     (c : ℂ) {R : ℝ} (hR : R ≠ 0)
     (p : C(AddCircle (2 * Real.pi), ℂ))
-    (hp : p ∈ span ℂ (range (@fourier (2 * Real.pi)))) :
+    (hp : p ∈ span ℂ (range (@AddCircle.fourier (2 * Real.pi)))) :
     ∃ H : ℂ → ℂ,
       InnerProductSpace.HarmonicOnNhd H univ ∧
       ∀ q, H (harmonicCircleParam c R q) = p q := by
@@ -141,8 +141,8 @@ theorem exists_global_harmonic_uniformApprox_circleParam
       ∀ q, |h (harmonicCircleParam c R q) - g q| < ε := by
   let G : C(AddCircle (2 * Real.pi), ℂ) :=
     ⟨fun q ↦ (g q : ℂ), by fun_prop⟩
-  have hG : G ∈ (span ℂ (range (@fourier (2 * Real.pi)))).topologicalClosure := by
-    rw [span_fourier_closure_eq_top]
+  have hG : G ∈ (span ℂ (range (@AddCircle.fourier (2 * Real.pi)))).topologicalClosure := by
+    rw [AddCircle.span_fourier_closure_eq_top]
     exact Submodule.mem_top
   obtain ⟨p, hp, hdist⟩ := Metric.mem_closure_iff.mp hG ε hε
   obtain ⟨H, hH, hbdy⟩ :=

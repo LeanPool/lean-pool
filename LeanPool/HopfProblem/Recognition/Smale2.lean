@@ -319,12 +319,12 @@ private def Smale.FlowConstruction.entryRetraction {X : Type*} [TopologicalSpace
     (hentry : ∀ x ∈ A, ∀ t : ℝ, 0 < t → F t x ∈ interior A)
     (hhit : ∀ x ∈ B, ∃ t : ℝ, 0 ≤ t ∧ F t x ∈ A) : C(B, A)
     where
-  toFun x := ⟨F (entryTime F A x.1) x.1, flow_entryTime_mem F hA (hhit x.1 x.2)⟩
+  toFun x := ⟨F (entryTime F A x.val) x.val, flow_entryTime_mem F hA (hhit x.val x.property)⟩
   continuous_toFun :=
     (F.continuous
           (continuousOn_iff_continuous_domRestrict.mp
             (continuousOn_entryTime F hA hforward hentry hhit))
-          continuous_subtype_val).subtype_mk
+          continuous_subtypeVal).subtype_mk
       _
 
 private theorem Smale.FlowConstruction.entryRetraction_inclusion {X : Type*} [TopologicalSpace X]
@@ -334,8 +334,8 @@ private theorem Smale.FlowConstruction.entryRetraction_inclusion {X : Type*} [To
     (hhit : ∀ x ∈ B, ∃ t : ℝ, 0 ≤ t ∧ F t x ∈ A) (hsub : A ⊆ B) (x : A) :
     entryRetraction F hA hforward hentry hhit (ContinuousMap.inclusion hsub x) = x := by
   apply Subtype.ext
-  change F (entryTime F A x.1) x.1 = x.1
-  rw [entryTime_eq_zero F x.2, F.map_zero_apply]
+  change F (entryTime F A x.val) x.val = x.val
+  rw [entryTime_eq_zero F x.property, F.map_zero_apply]
 
 private def Smale.FlowConstruction.entryDeformation {X : Type*} [TopologicalSpace X] (F : Flow ℝ X)
     {A B : Set X} (hA : IsClosed A) (hforward : ∀ x ∈ A, ∀ t : ℝ, 0 ≤ t → F t x ∈ A)
@@ -344,35 +344,36 @@ private def Smale.FlowConstruction.entryDeformation {X : Type*} [TopologicalSpac
     (hregion : ∀ x ∈ B, ∀ t : ℝ, 0 ≤ t → F t x ∈ B) :
     (ContinuousMap.id B).HomotopyRel
       ((ContinuousMap.inclusion hsub).comp (entryRetraction F hA hforward hentry hhit))
-      {x : B | x.1 ∈ A}
+      {x : B | x.val ∈ A}
     where
   toFun
     q :=
-    ⟨F (q.1.1 * entryTime F A q.2.1) q.2.1,
-      hregion q.2.1 q.2.2 _ (mul_nonneg q.1.2.1 (entryTime_nonneg F (hhit q.2.1 q.2.2)))⟩
+    ⟨F (q.1.val * entryTime F A q.2.val) q.2.val,
+      hregion q.2.val q.2.property _
+        (mul_nonneg q.1.property.1 (entryTime_nonneg F (hhit q.2.val q.2.property)))⟩
   continuous_toFun :=
     (F.continuous
-          ((continuous_subtype_val.comp continuous_fst).mul
+          ((continuous_subtypeVal.comp continuous_fst).mul
             ((continuousOn_iff_continuous_domRestrict.mp
                   (continuousOn_entryTime F hA hforward hentry hhit)).comp
               continuous_snd))
-          (continuous_subtype_val.comp continuous_snd)).subtype_mk
+          (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _
   map_zero_left
     x := by
     apply Subtype.ext
-    change F ((0 : ℝ) * entryTime F A x.1) x.1 = x.1
+    change F ((0 : ℝ) * entryTime F A x.val) x.val = x.val
     rw [MulZeroClass.zero_mul, F.map_zero_apply]
   map_one_left
     x := by
     apply Subtype.ext
-    change F ((1 : ℝ) * entryTime F A x.1) x.1 = F (entryTime F A x.1) x.1
+    change F ((1 : ℝ) * entryTime F A x.val) x.val = F (entryTime F A x.val) x.val
     rw [one_mul]
   prop' u x
     hx := by
     apply Subtype.ext
-    change F (u.1 * entryTime F A x.1) x.1 = x.1
-    rw [entryTime_eq_zero F (A := A) (show x.1 ∈ A from hx), MulZeroClass.mul_zero,
+    change F (u.val * entryTime F A x.val) x.val = x.val
+    rw [entryTime_eq_zero F (A := A) (show x.val ∈ A from hx), MulZeroClass.mul_zero,
       F.map_zero_apply]
 
 private def
@@ -677,7 +678,7 @@ private theorem Smale.FlowConstruction.exists_absorbingSublevelHomotopyEquiv {E 
     (hcover : ∀ x ∈ Smale.ManifoldMorse.criticalPoints E f, f x ∈ Set.Icc a b → x ∈ interior A)
     (hforward : ∀ x ∈ A, ∀ t : ℝ, 0 ≤ t → F t x ∈ A)
     (hentry : ∀ x ∈ A, ∀ t : ℝ, 0 < t → F t x ∈ interior A) :
-    ∃ e : A ≃ₕ { x : M // f x ≤ b }, ∀ x, (e x).1 = x.1 := by
+    ∃ e : A ≃ₕ { x : M // f x ≤ b }, ∀ x, (e x).val = x.val := by
   obtain ⟨T, _, hhit⟩ := exists_uniform_absorbing_entry hf hV hdesc F hcurve hmono hlower hcover
   have hfinite : ∀ x ∈ {x | f x ≤ b}, ∃ t : ℝ, 0 ≤ t ∧ F t x ∈ A := by
     intro x hx
@@ -712,7 +713,7 @@ private theorem
     ∃ e :
       ↥({x | f x ≤ f p - ρ ^ 2} ∪ Set.range (c.attachingHandleMap ρ hρ hblock)) ≃ₕ
         { x : M // f x ≤ f p + ρ ^ 2 },
-      ∀ x, (e x).1 = x.1 := by
+      ∀ x, (e x).val = x.val := by
   have hV₁ :
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).tangent) 1 (fun x => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, E) M)) :=
     hV.of_le (by simp only [WithTop.le_coe_top, ne_eq, WithTop.one_ne_top, not_false_eq_true])
@@ -839,18 +840,18 @@ private theorem Smale.FlowConstruction.FlowCollarData.hits_inner {X : Type*} [To
 private def
     Smale.FlowConstruction.FlowCollarData.duration {X : Type*} [TopologicalSpace X] {F : Flow ℝ X}
     {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) : ℝ :=
-  Smale.FlowConstruction.entryTime F d.core x.1
+  Smale.FlowConstruction.entryTime F d.core x.val
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.duration_nonneg {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     0 ≤ d.duration x :=
-  Smale.FlowConstruction.entryTime_nonneg F (d.hits_core x.2)
+  Smale.FlowConstruction.entryTime_nonneg F (d.hits_core x.property)
 
 private theorem Smale.FlowConstruction.FlowCollarData.duration_le {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     d.duration x ≤ d.time :=
-  Smale.FlowConstruction.entryTime_le_of_mem F d.time_pos.le (d.flow_time_mem_core x.2)
+  Smale.FlowConstruction.entryTime_le_of_mem F d.time_pos.le (d.flow_time_mem_core x.property)
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.continuous_duration {X : Type*} [TopologicalSpace X]
@@ -863,40 +864,40 @@ private theorem
 private def
     Smale.FlowConstruction.FlowCollarData.origin {X : Type*} [TopologicalSpace X] {F : Flow ℝ X}
     {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) : B :=
-  ⟨F (d.duration x - d.time) x.1,
+  ⟨F (d.duration x - d.time) x.val,
     by
-    have h := Smale.FlowConstruction.flow_entryTime_mem F d.closed_core (d.hits_core x.2)
-    change F (-d.time) (F (d.duration x) x.1) ∈ B at h
+    have h := Smale.FlowConstruction.flow_entryTime_mem F d.closed_core (d.hits_core x.property)
+    change F (-d.time) (F (d.duration x) x.val) ∈ B at h
     simpa only [← F.map_add, sub_eq_add_neg, add_comm] using h⟩
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.continuous_origin {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) :
     Continuous d.origin :=
-  (F.continuous (d.continuous_duration.sub continuous_const) continuous_subtype_val).subtype_mk _
+  (F.continuous (d.continuous_duration.sub continuous_const) continuous_subtypeVal).subtype_mk _
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.origin_reconstruct {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
-    F (d.time - d.duration x) (d.origin x).1 = x.1 := by
-  change F (d.time - d.duration x) (F (d.duration x - d.time) x.1) = x.1
+    F (d.time - d.duration x) (d.origin x).val = x.val := by
+  change F (d.time - d.duration x) (F (d.duration x - d.time) x.val) = x.val
   rw [← F.map_add, sub_add_sub_cancel, sub_self, F.map_zero_apply]
 
 private def
     Smale.FlowConstruction.FlowCollarData.delay {X : Type*} [TopologicalSpace X] {F : Flow ℝ X}
     {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) : ℝ :=
-  Smale.FlowConstruction.entryTime F A (d.origin x).1
+  Smale.FlowConstruction.entryTime F A (d.origin x).val
 
 private theorem Smale.FlowConstruction.FlowCollarData.delay_nonneg {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     0 ≤ d.delay x :=
-  Smale.FlowConstruction.entryTime_nonneg F (d.hits_inner (d.origin x).2)
+  Smale.FlowConstruction.entryTime_nonneg F (d.hits_inner (d.origin x).property)
 
 private theorem Smale.FlowConstruction.FlowCollarData.delay_lt {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     d.delay x < d.time :=
   Smale.FlowConstruction.entryTime_lt_of_flow_mem_interior F d.time_pos
-    (d.core_inside _ (d.origin x).2)
+    (d.core_inside _ (d.origin x).property)
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.continuous_delay {X : Type*} [TopologicalSpace X]
@@ -938,9 +939,9 @@ private theorem
 
 private theorem Smale.FlowConstruction.FlowCollarData.duration_le_retained {X : Type*}
     [TopologicalSpace X] {F : Flow ℝ X} {A B : Set X}
-    (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) (hx : x.1 ∈ A) :
+    (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) (hx : x.val ∈ A) :
     d.duration x ≤ d.time * d.factor x := by
-  have hhit : F (d.time - d.duration x) (d.origin x).1 ∈ A := by rwa [d.origin_reconstruct]
+  have hhit : F (d.time - d.duration x) (d.origin x).val ∈ A := by rwa [d.origin_reconstruct]
   have h := Smale.FlowConstruction.entryTime_le_of_mem F (sub_nonneg.mpr (d.duration_le x)) hhit
   change d.delay x ≤ d.time - d.duration x at h
   rw [d.time_mul_factor]
@@ -973,14 +974,14 @@ private def
     Smale.FlowConstruction.FlowCollarData.rescale {X : Type*} [TopologicalSpace X] {F : Flow ℝ X}
     {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) : C(B, B)
     where
-  toFun x := ⟨F (d.shift x) x.1, d.forward_outer x.1 x.2 _ (d.shift_nonneg x)⟩
-  continuous_toFun := (F.continuous d.continuous_shift continuous_subtype_val).subtype_mk _
+  toFun x := ⟨F (d.shift x) x.val, d.forward_outer x.val x.property _ (d.shift_nonneg x)⟩
+  continuous_toFun := (F.continuous d.continuous_shift continuous_subtypeVal).subtype_mk _
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.rescale_from_origin {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
-    (d.rescale x).1 = F (d.time - d.duration x * d.factor x) (d.origin x).1 := by
-  change F (d.shift x) x.1 = _
+    (d.rescale x).val = F (d.time - d.duration x * d.factor x) (d.origin x).val := by
+  change F (d.shift x) x.val = _
   conv_lhs => rw [← d.origin_reconstruct x]
   rw [← F.map_add]
   congr 1
@@ -990,7 +991,7 @@ private theorem
 private theorem
     Smale.FlowConstruction.FlowCollarData.rescale_mem_inner {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
-    (d.rescale x).1 ∈ A := by
+    (d.rescale x).val ∈ A := by
   rw [d.rescale_from_origin]
   have hh : d.delay x ≤ d.time - d.duration x * d.factor x := by
     have h := mul_le_mul_of_nonneg_right (d.duration_le x) (d.factor_pos x).le
@@ -998,15 +999,15 @@ private theorem
     linarith only [h]
   exact
     (Smale.FlowConstruction.entryTime_le_iff F d.closed_inner d.forward_inner
-          (d.hits_inner (d.origin x).2) ((d.delay_nonneg x).trans hh)).mp
+          (d.hits_inner (d.origin x).property) ((d.delay_nonneg x).trans hh)).mp
       hh
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.duration_rescale {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     d.duration (d.rescale x) = d.duration x * d.factor x := by
-  change Smale.FlowConstruction.entryTime F d.core (F (d.shift x) x.1) = _
-  rw [Smale.FlowConstruction.entryTime_flow_of_le F d.closed_core (d.hits_core x.2)
+  change Smale.FlowConstruction.entryTime F d.core (F (d.shift x) x.val) = _
+  rw [Smale.FlowConstruction.entryTime_flow_of_le F d.closed_core (d.hits_core x.property)
       (d.shift_nonneg x) (d.shift_le_duration x)]
   change d.duration x - d.shift x = _
   dsimp [shift]
@@ -1017,7 +1018,8 @@ private theorem
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) :
     d.origin (d.rescale x) = d.origin x := by
   apply Subtype.ext
-  change F (d.duration (d.rescale x) - d.time) (F (d.shift x) x.1) = F (d.duration x - d.time) x.1
+  change F (d.duration (d.rescale x) - d.time) (F (d.shift x) x.val) =
+    F (d.duration x - d.time) x.val
   rw [d.duration_rescale, ← F.map_add]
   congr 1
   dsimp [shift]
@@ -1050,13 +1052,13 @@ private theorem
     (d : Smale.FlowConstruction.FlowCollarData F A B) (x : B) (hx : d.duration x = 0) :
     d.rescale x = x := by
   apply Subtype.ext
-  change F (d.shift x) x.1 = x.1
+  change F (d.shift x) x.val = x.val
   simp only [shift, hx, MulZeroClass.zero_mul, F.map_zero_apply]
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.exists_rescale_eq {X : Type*} [TopologicalSpace X]
     {F : Flow ℝ X} {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) (y : B)
-    (hy : y.1 ∈ A) : ∃ x : B, d.rescale x = y := by
+    (hy : y.val ∈ A) : ∃ x : B, d.rescale x = y := by
   by_cases hs : d.duration y = 0
   · exact ⟨y, d.rescale_eq_self_of_duration_eq_zero y hs⟩
   have hspos : 0 < d.duration y := lt_of_le_of_ne (d.duration_nonneg y) (Ne.symm hs)
@@ -1068,24 +1070,25 @@ private theorem
     have hh := mul_le_mul_of_nonneg_left (d.factor_le_one y) hr₀
     rwa [mul_one, hr] at hh
   let x : B :=
-    ⟨F (d.time - r) (d.origin y).1, d.forward_outer _ (d.origin y).2 _ (sub_nonneg.mpr hrT)⟩
-  have hxy : F (r - d.duration y) x.1 = y.1 := by
-    change F (r - d.duration y) (F (d.time - r) (d.origin y).1) = y.1
+    ⟨F (d.time - r) (d.origin y).val,
+      d.forward_outer _ (d.origin y).property _ (sub_nonneg.mpr hrT)⟩
+  have hxy : F (r - d.duration y) x.val = y.val := by
+    change F (r - d.duration y) (F (d.time - r) (d.origin y).val) = y.val
     rw [← F.map_add]
     convert d.origin_reconstruct y using 2
     ring
   have hdx : d.duration x = r := by
     have hh :=
       Smale.FlowConstruction.entryTime_eq_add_of_flow_pos F d.closed_core d.forward_core
-        (d.hits_core x.2) (sub_nonneg.mpr hsr)
-        (show 0 < Smale.FlowConstruction.entryTime F d.core (F (r - d.duration y) x.1) by
+        (d.hits_core x.property) (sub_nonneg.mpr hsr)
+        (show 0 < Smale.FlowConstruction.entryTime F d.core (F (r - d.duration y) x.val) by
           rw [hxy]; exact hspos)
     rw [hxy] at hh
     change d.duration x = r - d.duration y + d.duration y at hh
     linarith only [hh]
   have hox : d.origin x = d.origin y := by
     apply Subtype.ext
-    change F (d.duration x - d.time) (F (d.time - r) (d.origin y).1) = _
+    change F (d.duration x - d.time) (F (d.time - r) (d.origin y).val) = _
     rw [hdx, ← F.map_add, sub_add_sub_cancel, sub_self, F.map_zero_apply]
   have hfx : d.factor x = d.factor y := by
     unfold factor delay
@@ -1097,8 +1100,8 @@ private def
     Smale.FlowConstruction.FlowCollarData.innerMap {X : Type*} [TopologicalSpace X] {F : Flow ℝ X}
     {A B : Set X} (d : Smale.FlowConstruction.FlowCollarData F A B) : C(B, A)
     where
-  toFun x := ⟨(d.rescale x).1, d.rescale_mem_inner x⟩
-  continuous_toFun := (continuous_subtype_val.comp d.rescale.continuous).subtype_mk _
+  toFun x := ⟨(d.rescale x).val, d.rescale_mem_inner x⟩
+  continuous_toFun := (continuous_subtypeVal.comp d.rescale.continuous).subtype_mk _
 
 private theorem
     Smale.FlowConstruction.FlowCollarData.innerMap_bijective {X : Type*} [TopologicalSpace X]
@@ -1109,7 +1112,7 @@ private theorem
     apply d.rescale_injective
     exact Subtype.ext (congrArg (fun z : A => (z : X)) h)
   · intro y
-    obtain ⟨x, hx⟩ := d.exists_rescale_eq ⟨y.1, d.inner_subset y.2⟩ y.2
+    obtain ⟨x, hx⟩ := d.exists_rescale_eq ⟨y.val, d.inner_subset y.property⟩ y.property
     exact ⟨x, Subtype.ext (congrArg (fun z : B => (z : X)) hx)⟩
 
 private def Smale.FlowConstruction.FlowCollarData.homeomorph {X : Type*} [TopologicalSpace X]
@@ -1979,12 +1982,12 @@ private def
     apply Subtype.ext
     exact congrArg (fun z : { x : M // f x ≤ b } => (z : M)) (e.apply_symm_apply (toB y))
   · exact
-      (continuous_subtype_val.comp
-            (e.continuous.comp (continuous_subtype_val.subtype_mk _))).subtype_mk
+      (continuous_subtypeVal.comp
+            (e.continuous.comp (continuous_subtypeVal.subtype_mk _))).subtype_mk
         _
   · exact
-      (continuous_subtype_val.comp
-            (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _))).subtype_mk
+      (continuous_subtypeVal.comp
+            (e.symm.continuous.comp (continuous_subtypeVal.subtype_mk _))).subtype_mk
         _
 
 private theorem Smale.SurgeryBoundaryPair.exchange_preserves_incidence {E F R X Y : Type*}
@@ -2105,7 +2108,7 @@ private def Smale.ManifoldMorse.SignedMorseChart.beltCoreMap {E M : Type*} [Norm
       c.normHandleMap_belt_height ρ hρ hblock v⟩
   continuous_toFun :=
     ((c.normHandleMap ρ hρ hblock).continuous.comp
-          (continuous_const.prodMk (continuous_subtype_val.subtype_mk _))).subtype_mk
+          (continuous_const.prodMk (continuous_subtypeVal.subtype_mk _))).subtype_mk
       _
 
 attribute [local instance 100] Classical.propDecidable in
@@ -2448,7 +2451,7 @@ private def Smale.ManifoldSmoothing.flattenTime (t : unitInterval) : unitInterva
 private theorem Smale.ManifoldSmoothing.continuous_flattenTime : Continuous flattenTime :=
   (continuous_const.max
       (continuous_const.min
-        ((continuous_const.mul continuous_subtype_val).sub continuous_const))) |>.subtype_mk
+        ((continuous_const.mul continuous_subtypeVal).sub continuous_const))) |>.subtype_mk
     _
 
 private theorem
@@ -2495,13 +2498,13 @@ private def
 
 private theorem Smale.ManifoldSmoothing.isClosed_homotopyCollars {X : Type*} [TopologicalSpace X] :
     IsClosed (homotopyCollars X) :=
-  (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const).union
-    (isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst))
+  (isClosed_le (continuous_subtypeVal.comp continuous_fst) continuous_const).union
+    (isClosed_le continuous_const (continuous_subtypeVal.comp continuous_fst))
 
 private theorem Smale.ManifoldSmoothing.isOpen_homotopyCollarNeighborhood {X : Type*}
     [TopologicalSpace X] : IsOpen (homotopyCollarNeighborhood X) :=
-  (isOpen_lt (continuous_subtype_val.comp continuous_fst) continuous_const).union
-    (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_fst))
+  (isOpen_lt (continuous_subtypeVal.comp continuous_fst) continuous_const).union
+    (isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_fst))
 
 private theorem Smale.ManifoldSmoothing.homotopyCollars_subset {X : Type*} :
     homotopyCollars X ⊆ homotopyCollarNeighborhood X := by
@@ -2788,8 +2791,9 @@ private theorem Smale.ChartMapPerturbation.eventually_maps_compact_into_open {E 
 private theorem Smale.ChartMapPerturbation.norm_interval_smul_lt {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ε : ℝ} {a : F} (ha : ‖a‖ < ε) (t : unitInterval) : ‖(t : ℝ) • a‖ < ε := by
   calc
-    ‖(t : ℝ) • a‖ = (t : ℝ) * ‖a‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg t.2.1]
-    _ ≤ ‖a‖ := by nlinarith only [t.2.2, norm_nonneg a]
+    ‖(t : ℝ) • a‖ = (t : ℝ) * ‖a‖ := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg t.property.1]
+    _ ≤ ‖a‖ := by nlinarith only [t.property.2, norm_nonneg a]
     _ < ε := ha
 
 private def Smale.ChartMapPerturbation.homotopyRel {E G F H K X N : Type*} [NormedAddCommGroup E]
@@ -2810,7 +2814,7 @@ private def Smale.ChartMapPerturbation.homotopyRel {E G F H K X N : Type*} [Norm
     intro q
     have hv := hvalid _ (norm_interval_smul_lt ha q.1)
     have hp : Continuous (fun r : unitInterval × X => ((r.1 : ℝ) • a, r.2)) :=
-      ((continuous_subtype_val.comp continuous_fst).smul continuous_const).prodMk continuous_snd
+      ((continuous_subtypeVal.comp continuous_fst).smul continuous_const).prodMk continuous_snd
     exact
       ContinuousAt.comp (f := fun r : unitInterval × X => ((r.1 : ℝ) • a, r.2))
         (contMDiffAt_perturb c hf hβ hsupport (((q.1 : ℝ) • a), q.2) hv).continuousAt
@@ -2875,7 +2879,7 @@ private def
     intro q
     have hv := hvalid _ (norm_interval_smul_lt (hbound q.2) q.1)
     have hp : Continuous (fun r : unitInterval × X => ((r.1 : ℝ) • a r.2, r.2)) :=
-      ((continuous_subtype_val.comp continuous_fst).smul (ha.comp continuous_snd)).prodMk
+      ((continuous_subtypeVal.comp continuous_fst).smul (ha.comp continuous_snd)).prodMk
         continuous_snd
     exact
       (continuousAt_perturb c hf hβ hsupport (((q.1 : ℝ) • a q.2), q.2) hv).comp (f :=
@@ -3389,7 +3393,7 @@ private theorem Smale.ManifoldSmoothing.exists_smooth_map_homotopicRel {E G H K 
     exact Set.mem_iUnion.mpr ⟨x, hpplateau x⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x : X => (p x).plateau) hopen hcover
   apply
-    exists_smoothing_of_finite_patches (fun i : s => p i.1) f (fun i => hpcompatible i.1) hC hU
+    exists_smoothing_of_finite_patches (fun i : s => p i.val) f (fun i => hpcompatible i.val) hC hU
       hCU hfU
   intro x
   obtain ⟨i, hi, hix⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
@@ -3418,7 +3422,7 @@ private theorem Smale.ManifoldSmoothing.contMDiffOn_flattenedHomotopyMap {E G H 
       hf.comp contMDiff_snd
     have heq : flattenedHomotopyMap H =ᶠ[𝓝 q] (fun r => f r.2) := by
       have hn : {r : unitInterval × X | (r.1 : ℝ) < 1 / 3} ∈ 𝓝 q :=
-        (isOpen_lt (continuous_subtype_val.comp continuous_fst) continuous_const).mem_nhds hl
+        (isOpen_lt (continuous_subtypeVal.comp continuous_fst) continuous_const).mem_nhds hl
       filter_upwards [hn] with r hr
       exact flattenedHomotopyMap_lower H r.1 r.2 (le_of_lt hr)
     exact (hs.contMDiffAt.congr_of_eventuallyEq heq).contMDiffWithinAt
@@ -3426,7 +3430,7 @@ private theorem Smale.ManifoldSmoothing.contMDiffOn_flattenedHomotopyMap {E G H 
       hg.comp contMDiff_snd
     have heq : flattenedHomotopyMap H =ᶠ[𝓝 q] (fun r => g r.2) := by
       have hn : {r : unitInterval × X | 2 / 3 < (r.1 : ℝ)} ∈ 𝓝 q :=
-        (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_fst)).mem_nhds hu
+        (isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_fst)).mem_nhds hu
       filter_upwards [hn] with r hr
       exact flattenedHomotopyMap_upper H r.1 r.2 (le_of_lt hr)
     exact (hs.contMDiffAt.congr_of_eventuallyEq heq).contMDiffWithinAt
@@ -3786,8 +3790,8 @@ private theorem Smale.GeneralPosition.exists_disjoint_smooth_map_homotopicRel_of
   classical
   let bad : Set X := f ⁻¹' Set.range g
   have hbad : IsCompact bad := (hclosed.preimage f.continuous).isCompact
-  have hp (x : bad) : ∃ p : MapAvoidancePatch I J (N := N) C, p.Compatible f ∧ p.cutoff x.1 ≠ 0 :=
-    exists_avoidance_patch_at f hC (fun hx => hfixed x.1 hx x.2)
+  have hp (x : bad) : ∃ p : MapAvoidancePatch I J (N := N) C, p.Compatible f ∧ p.cutoff x.val ≠ 0 :=
+    exists_avoidance_patch_at f hC (fun hx => hfixed x.val hx x.property)
   choose p hpcompatible hpactive using hp
   have hopen (x : bad) : IsOpen (Function.support (p x).cutoff) :=
     isOpen_ne_fun (p x).smooth.continuous continuous_const
@@ -3797,8 +3801,8 @@ private theorem Smale.GeneralPosition.exists_disjoint_smooth_map_homotopicRel_of
   obtain ⟨s, hs⟩ :=
     hbad.elim_finite_subcover (fun x : bad => Function.support (p x).cutoff) hopen hcover
   apply
-    exists_avoidance_of_finite_patches (fun i : s => p i.1) f g hf hg (fun i => hpcompatible i.1)
-      hdim
+    exists_avoidance_of_finite_patches (fun i : s => p i.val) f g hf hg
+      (fun i => hpcompatible i.val) hdim
   intro x hx
   obtain ⟨i, hi, hix⟩ := Set.mem_iUnion₂.mp (hs hx)
   exact ⟨⟨i, hi⟩, hix⟩
@@ -3826,7 +3830,7 @@ private def Smale.ImageComplement.domain {Y N : Type*} [TopologicalSpace Y] [Com
 
 private def Smale.ImageComplement.inclusion {Y N : Type*} [TopologicalSpace Y] [CompactSpace Y]
     [TopologicalSpace N] [T2Space N] (g : C(Y, N)) : C(domain g, N) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem Smale.ImageComplement.exists_smooth_homotopy_of_ambient_homotopic {Y N : Type*}
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace N] [T2Space N]
@@ -3847,7 +3851,7 @@ private theorem Smale.ImageComplement.exists_smooth_homotopy_of_ambient_homotopi
         (∀ t : unitInterval, ∀ x, (t : ℝ) ≤ 1 / 4 → H (t, x) = f₀ x) ∧
           (∀ t : unitInterval, ∀ x, 3 / 4 ≤ (t : ℝ) → H (t, x) = f₁ x) := by
   obtain ⟨H⟩ := hambient
-  have hval : ContMDiff J J ∞ (Smale.ImageComplement.inclusion g) := contMDiff_subtype_val
+  have hval : ContMDiff J J ∞ (Smale.ImageComplement.inclusion g) := contMDiff_subtypeVal
   have hf₀val : ContMDiff I J ∞ ((Smale.ImageComplement.inclusion g).comp f₀) := hval.comp hf₀
   have hf₁val : ContMDiff I J ∞ ((Smale.ImageComplement.inclusion g).comp f₁) := hval.comp hf₁
   obtain ⟨H, hH, hlo, hhi⟩ :=
@@ -4033,7 +4037,7 @@ private theorem
   · cases b
     · exact continuous_radius.neg
     · exact continuous_radius
-  · exact (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j).comp continuous_subtype_val
+  · exact (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) j).comp continuous_subtypeVal
 
 private theorem
     Smale.Hemisphere.continuous_point {n : ℕ} (b : Bool) : Continuous (point (n := n) b) :=
@@ -4396,8 +4400,8 @@ private theorem
   let L : V → Y := fun z => H (z.val.1, ⟨z.val.2, z.property⟩)
   have hL : Continuous L :=
     H.continuous.comp
-      ((continuous_fst.comp continuous_subtype_val).prodMk
-        ((continuous_snd.comp continuous_subtype_val).subtype_mk _))
+      ((continuous_fst.comp continuous_subtypeVal).prodMk
+        ((continuous_snd.comp continuous_subtypeVal).subtype_mk _))
   let T : C(unitInterval × X, Y) :=
     ⟨extendFunction V (fun z => f z.2) L,
       continuous_extendFunction V _ L (f.continuous.comp continuous_snd) hL
@@ -4557,7 +4561,7 @@ private noncomputable def NoExotic.RealIntervalProgress.progress (l u t : ℝ) :
 
 private theorem
     NoExotic.RealIntervalProgress.continuous_progress (l u : ℝ) : Continuous (progress l u) :=
-  continuous_subtype_val.comp
+  continuous_subtypeVal.comp
     (continuous_projIcc.comp ((continuous_id.sub continuous_const).div_const _))
 
 private theorem
@@ -4647,7 +4651,7 @@ private noncomputable def NoExotic.ZeroAvoidanceCutoff.homotopy {X F : Type*} [T
   toFun p := f p.2 + (p.1 : ℝ) • (blend f g ε p.2 - f p.2)
   continuous_toFun :=
     (f.continuous.comp continuous_snd).add
-      ((continuous_subtype_val.comp continuous_fst).smul
+      ((continuous_subtypeVal.comp continuous_fst).smul
         (((blend f g ε).continuous.comp continuous_snd).sub (f.continuous.comp continuous_snd)))
   map_zero_left x := by simp
   map_one_left
@@ -4666,10 +4670,10 @@ private theorem NoExotic.ZeroAvoidanceCutoff.homotopy_dist_lt {X F : Type*} [Top
     Dist.dist (homotopy f g ε hε (t, x)) (f x) < ε := by
   rw [dist_eq_norm]
   change ‖f x + (t : ℝ) • (blend f g ε x - f x) - f x‖ < ε
-  rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg t.2.1]
+  rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg t.property.1]
   calc
     (t : ℝ) * ‖blend f g ε x - f x‖ ≤ ‖blend f g ε x - f x‖ :=
-      mul_le_of_le_one_left (norm_nonneg _) t.2.2
+      mul_le_of_le_one_left (norm_nonneg _) t.property.2
     _ ≤ Dist.dist (g x) (f x) := by simpa only [dist_eq_norm] using dist_blend_le f g ε x
     _ < ε := hclose x
 
@@ -4702,8 +4706,8 @@ private theorem Smale.SurgeryBoundaryPair.exists_belt_avoiding_circle {N P R X Y
   let e := d.newInteriorHomeomorph
   let coord : C(U, Smale.PuncturedHandle.OpenUnitBall N × Smale.PuncturedHandle.UnitSphere P) :=
     ⟨fun x => e.symm ⟨g x, x.property⟩,
-      e.symm.continuous.comp ((g.continuous.comp continuous_subtype_val).subtype_mk _)⟩
-  let normal : C(U, N) := ⟨fun x => (coord x).1, continuous_subtype_val.comp coord.continuous.fst⟩
+      e.symm.continuous.comp ((g.continuous.comp continuous_subtypeVal).subtype_mk _)⟩
+  let normal : C(U, N) := ⟨fun x => (coord x).1, continuous_subtypeVal.comp coord.continuous.fst⟩
   have hparam (x : U) : d.newPiece (⟨(coord x).1, (coord x).1.property.le⟩, (coord x).2) = g x :=
     congrArg (fun y : d.NewInterior => (y : Y)) (e.apply_symm_apply ⟨g x, x.property⟩)
   obtain ⟨q, hq, G, hclose⟩ :=
@@ -4723,7 +4727,7 @@ private theorem Smale.SurgeryBoundaryPair.exists_belt_avoiding_circle {N P R X Y
       linarith only [hx, hdist, hbound]
   let H : C(unitInterval × U, Y) :=
     ⟨fun z => (e (⟨G z, hnorm z.1 z.2⟩, (coord z.2).2) : Y),
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         (e.continuous.comp
           ((G.continuous.subtype_mk _).prodMk (coord.continuous.snd.comp continuous_snd)))⟩
   have hreturn (t) (x : U) (hx : G (t, x) = normal x) : H (t, x) = g x := by
@@ -4739,7 +4743,7 @@ private theorem Smale.SurgeryBoundaryPair.exists_belt_avoiding_circle {N P R X Y
         ‖(p.1 : N)‖ ≤ 1 / 2}
   have hK₀ : IsClosed K₀ :=
     d.newPiece_closed.isClosedMap _
-      (isClosed_le (continuous_subtype_val.comp continuous_fst).norm continuous_const)
+      (isClosed_le (continuous_subtypeVal.comp continuous_fst).norm continuous_const)
   have hK₀U : K₀ ⊆ d.NewInterior := by
     rintro _ ⟨p, hp, rfl⟩
     apply (d.newPiece_mem_newInterior_iff p).mpr
@@ -4787,7 +4791,7 @@ private theorem
   obtain ⟨g', havoid, hgg'⟩ := d.exists_belt_avoiding_circle hdim g
   let g₀ : C(Smale.Hemisphere.Sphere 1, d.NewComplement) :=
     ⟨fun x => ⟨g' x, havoid x⟩, g'.continuous.subtype_mk _⟩
-  let inc : C(d.NewComplement, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C(d.NewComplement, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   obtain ⟨q, hq⟩ := hnull g₀
   have hh : (inc.comp g₀).Homotopic (ContinuousMap.const _ (q : Y)) :=
     (ContinuousMap.Homotopic.refl inc).comp hq

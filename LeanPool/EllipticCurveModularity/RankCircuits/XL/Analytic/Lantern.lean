@@ -35,7 +35,7 @@ class Lantern : Prop where
   seed (N : ℕ) [NeZero N] :
     ∃ H : ZMod N → ModularForm (Gamma1 N) 1,
       (∀ (a : ZMod N) (γ : SL(2, ℤ)), γ ∈ Gamma0 N →
-        ((H a : ℍ → ℂ) ∣[(1 : ℤ)] γ) = (H ((γ.1 0 0 : ZMod N) * a) : ℍ → ℂ)) ∧
+        ((H a : ℍ → ℂ) ∣[(1 : ℤ)] γ) = (H ((γ.val 0 0 : ZMod N) * a) : ℍ → ℂ)) ∧
       ∀ (a : ZMod N) (n : ℕ), ∃ z : ℤ,
         2 * ((qExpansion 1 (H a)).coeff n - if n = 0 then (a.val : ℂ) else 0) = (N : ℂ) * z
 

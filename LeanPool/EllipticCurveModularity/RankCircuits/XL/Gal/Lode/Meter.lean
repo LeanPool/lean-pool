@@ -29,7 +29,7 @@ variable (hq : q ≠ p) {r : LRes p q} (Y : Lifting r)
 def last (p q : Nat.Primes) := Nat.card (Mat (ZMod p))ˣ * (q.val^2 - 1)
 
 lemma last_pos : 0 < last p q :=
-  Nat.mul_pos Nat.card_pos (Nat.sub_pos_of_lt (one_lt_pow₀ q.2.one_lt (by decide)))
+  Nat.mul_pos Nat.card_pos (Nat.sub_pos_of_lt (one_lt_pow₀ q.property.one_lt (by decide)))
 
 lemma last_r (r : LRes p q) (g) : r.rho (g ^ last p q) = 1 := by
   have : r.rho.toHomUnits g ^ last p q = 1 := by
@@ -80,10 +80,11 @@ lemma selector (hy : Y.Solid) :
     ∃ P : FreeAlgebra ℤ_[p] (GLoc q), ∀ Z : Lifting r,
       FreeAlgebra.lift ℤ_[p] Z.tr P ≠ 0 ↔ Z.profile = Y.profile := by
   obtain ⟨m,hm⟩ := every fun a => both
-    (test hq Y hy (wild_le_inertia q (sample r a).2))
-    (test hq Y hy (cross q (sample r a).2))
+    (test hq Y hy (wild_le_inertia q (sample r a).property))
+    (test hq Y hy (cross q (sample r a).property))
   refine ⟨m, fun Z => (hm Z).trans ⟨fun h => ?_, fun e a =>
-    ⟨profile Z e (wild_le_inertia q (sample r a).2), profile Z e (cross q (sample r a).2)⟩⟩⟩
+    ⟨profile Z e (wild_le_inertia q (sample r a).property),
+        profile Z e (cross q (sample r a).property)⟩⟩⟩
   exact two_tests hq Z Y fun w hw => by
     simpa only [Lifting.tr, map_mul, sample_rho hq Z hw, sample_rho hq Y hw] using h (r.rho w)
 

@@ -112,7 +112,7 @@ theorem pairedBlock_band {D : Type} (j : ℤ) (k : ℕ → ℝ) (Φ : ℕ → D 
     HarmonicBlock.BandLimited (pairedBlock j k Φ kp a) j.natAbs := by
   refine ⟨fun n i => band_conjugatePair j (fun x => a n x i), ?_⟩
   intro n l hl
-  simp only [pairedBlock, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  simp only [pairedBlock, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
       Pi.zero_apply, ne_eq, not_true_eq_false] at hl
 
 theorem pairedBlock_symmetric {D : Type} (j : ℤ) (k : ℕ → ℝ) (Φ : ℕ → D → ℝ)
@@ -149,7 +149,7 @@ theorem zeroBlock_band {D : Type} (k : ℕ → ℝ) (Φ : ℕ → D → ℝ) (kp
     (a : MeanVector D) : HarmonicBlock.BandLimited (zeroBlock k Φ kp a) 0 := by
   refine ⟨fun n i => band_constantCoefficient _, ?_⟩
   intro n l hl
-  simp only [zeroBlock, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  simp only [zeroBlock, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
       Pi.zero_apply, ne_eq, not_true_eq_false] at hl
 
 theorem zeroBlock_symmetric {D : Type} (k : ℕ → ℝ) (Φ : ℕ → D → ℝ) (kp : ℕ → ℤ)
@@ -371,13 +371,13 @@ theorem pairedBlock_real {D : Type} (j : ℤ) (k : ℕ → ℝ) (Φ : ℕ → D 
     RealBlock (pairedBlock j k Φ kp a) := by
   refine ⟨pairedBlock_symmetric j k Φ kp a, ?_⟩
   intro n l x
-  simp only [pairedBlock, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, map_zero]
+  simp only [pairedBlock, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, map_zero]
 
 theorem zeroBlock_real {D : Type} (k : ℕ → ℝ) (Φ : ℕ → D → ℝ) (kp : ℕ → ℤ)
     (a : MeanVector D) : RealBlock (zeroBlock k Φ kp a) := by
   refine ⟨zeroBlock_symmetric k Φ kp a, ?_⟩
   intro n l x
-  simp only [zeroBlock, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, map_zero]
+  simp only [zeroBlock, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, map_zero]
 
 theorem gaussianBlock_real {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
     (d : LinearWaveBounds.GraphDirections (D × ℝ))
@@ -414,7 +414,7 @@ theorem band_sum {D ι : Type} (s : Finset ι) (a : ι → Coefficients D) (N : 
   classical
   induction s using Finset.induction_on with
   | empty => simp only [BandLimited, Finset.sum_empty, Finsupp.mem_support_iff,
-      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false,
+      AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false,
       IsEmpty.forall_iff, implies_true]
   | @insert l s hl ih =>
     rw [Finset.sum_insert hl]
@@ -426,7 +426,7 @@ theorem symmetric_sum {D ι : Type} (s : Finset ι) (a : ι → Coefficients D)
     ConjugateSymmetric (∑ l ∈ s, a l) := by
   classical
   induction s using Finset.induction_on with
-  | empty => intro j x; simp only [Finset.sum_empty, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  | empty => intro j x; simp only [Finset.sum_empty, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
       Pi.zero_apply, map_zero]
   | @insert l s hl ih =>
     rw [Finset.sum_insert hl]
@@ -665,7 +665,7 @@ theorem accumulatedErrorBlock_band (steps : ℕ) (g : ℕ → GaussianData (Lift
       (((accumulatedAliasBlock_band steps r h c u k Φ kp).1 n i).mono (Nat.zero_le _))
   · intro n j hj
     simp only [accumulatedErrorBlock, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false] at hj
+        FunLike.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false] at hj
 
 theorem accumulatedErrorBlock_real (steps : ℕ) (g : ℕ → GaussianData (Lift S))
     (r : ReconstructionData) (h : ℝ) (c : Context (Lift S)) (u : ℕ → State (Lift S))
@@ -675,7 +675,7 @@ theorem accumulatedErrorBlock_real (steps : ℕ) (g : ℕ → GaussianData (Lift
     ((accumulatedGaussianBlock_real steps g k Φ kp).1 n i)
     ((accumulatedAliasBlock_real steps r h c u k Φ kp).1 n i), ?_⟩
   intro n j x
-  simp only [accumulatedErrorBlock, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply,
+  simp only [accumulatedErrorBlock, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply,
       map_zero]
 
 end AliasStages

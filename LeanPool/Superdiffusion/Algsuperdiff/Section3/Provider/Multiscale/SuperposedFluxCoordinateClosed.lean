@@ -108,7 +108,7 @@ theorem coarseInverseMatrixNorm_le_superposedFluxBasis_ae
       (Percolation.hsepSet M m (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m
           (whitneyScale M m (E : ℝ) b k₀ omega) n,
-        cubeSupBound Q Q.scale L omega.1 ≤
+        cubeSupBound Q Q.scale L omega.val ≤
           whitneyWaveLayerScale M m
             (whitneyScale M m (E : ℝ) b k₀ omega) n L * t) →
       (Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ) *
@@ -125,7 +125,7 @@ theorem coarseInverseMatrixNorm_le_superposedFluxBasis_ae
       (Percolation.hsepSet M m (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m
           (whitneyScale M m (E : ℝ) b k₀ omega) n,
-        cubeSupBound Q Q.scale L omega.1 ≤
+        cubeSupBound Q Q.scale L omega.val ≤
           whitneyWaveLayerScale M m
             (whitneyScale M m (E : ℝ) b k₀ omega) n L * t) →
       |blockVecDot

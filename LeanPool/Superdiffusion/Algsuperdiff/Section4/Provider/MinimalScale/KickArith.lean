@@ -221,7 +221,7 @@ theorem pow_mul_exp_neg_half_le (n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     have h2 : (x / (2 * (n : ℝ))) ^ n ≤ Real.exp (x / (2 * (n : ℝ))) ^ n :=
       pow_le_pow_left₀ ha0.le h1 n
     have h3 : Real.exp (x / (2 * (n : ℝ))) ^ n = Real.exp (x / 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       field_simp
     rwa [h3] at h2
@@ -478,7 +478,7 @@ theorem exp_neg_eighth_le_sqrt {C cstar gam : ℝ} (hC : 0 < C) (hcs : 0 < cstar
     exact mul_nonneg (le_of_lt (inv_pos.2 hcs)) (Real.sqrt_nonneg _)
   have hLexp : Real.exp (-(C⁻¹ * cstar ^ 3 * gam⁻¹ / 8)) ^ 2
       = Real.exp (-(C⁻¹ * cstar ^ 3 * gam⁻¹ / 4)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

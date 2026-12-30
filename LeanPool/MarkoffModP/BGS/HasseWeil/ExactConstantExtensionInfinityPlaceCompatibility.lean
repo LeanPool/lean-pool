@@ -134,7 +134,7 @@ private theorem
         C S N hExact)
       (Algebra.TensorProduct.includeRight
         (R := C) (A := S) (B := integralClosure C[X] N) x) : E) =
-      Algebra.TensorProduct.includeRight (R := C) (A := S) (B := N) x.1 := by
+      Algebra.TensorProduct.includeRight (R := C) (A := S) (B := N) x.val := by
   let E := ExactConstantExtension C N S
   let : Field E := exactConstantExtensionField C N S hExact
   let : Algebra (RatFunc S) E :=
@@ -244,14 +244,14 @@ private theorem exactConstantExtensionInfinityAffineLocalizationSquare_coe
     exactConstantExtensionInfinityNormalizationAlgebra C S N hExact
   calc
     (((algebraMap R2 B) ((algebraMap R0 R2) x) : B) : E) =
-        algebraMap N E x.1 := by
+        algebraMap N E x.val := by
       change
         (((algebraMap R2 B (algebraMap R0 R2 x) : B) : E)) =
           algebraMap N E ((algebraMap R0 R2 x : R2) : N)
       exact exactConstantExtensionInfinityNormalizationAlgebra_coe
         C S N hExact (algebraMap R0 R2 x)
     _ = Algebra.TensorProduct.includeRight
-          (R := C) (A := S) (B := N) x.1 := rfl
+          (R := C) (A := S) (B := N) x.val := rfl
     _ = ((eAff (Algebra.TensorProduct.includeRight
           (R := C) (A := S) (B := R0) x) : AS) : E) := by
       exact
@@ -261,6 +261,8 @@ private theorem exactConstantExtensionInfinityAffineLocalizationSquare_coe
           (eAff (Algebra.TensorProduct.includeRight
             (R := C) (A := S) (B := R0) x)) : B) : E) := rfl
 
+-- Find the scalar action of `S[X]` on the tensor product through its algebra structure first.
+attribute [local instance high] Algebra.toSMul in
 omit [FiniteDimensional (RatFunc C) N] [Algebra.IsSeparable (RatFunc C) N] in
 /-- The extended reciprocal affine prime contracts to the reciprocal affine
 prime obtained from the old normalization. -/
@@ -281,14 +283,14 @@ private theorem exactConstantExtensionInfinityAffinePrime_under
     let eAff := exactConstantExtensionInfinityAffineNormalizationAlgEquiv
       C S N hExact
     let qA : IsDedekindDomain.HeightOneSpectrum AS :=
-      heightOneSpectrumEquivOfAlgEquiv eAff q.1
+      heightOneSpectrumEquivOfAlgEquiv eAff q.val
     let oldToAffine : R0 →+* AS :=
       eAff.toRingEquiv.toRingHom.comp
         (Algebra.TensorProduct.includeRight
           (R := C) (A := S) (B := R0)).toRingHom
     letI : Algebra R0 AS := oldToAffine.toAlgebra
     qA.asIdeal.under R0 =
-      exactConstantExtensionInfinityDownstairsIdeal C S N q.1 := by
+      exactConstantExtensionInfinityDownstairsIdeal C S N q.val := by
   dsimp only
   let E := ExactConstantExtension C N S
   let R0 := integralClosure C[X] N
@@ -303,7 +305,7 @@ private theorem exactConstantExtensionInfinityAffinePrime_under
   let eAff := exactConstantExtensionInfinityAffineNormalizationAlgEquiv
     C S N hExact
   let qA : IsDedekindDomain.HeightOneSpectrum AS :=
-    heightOneSpectrumEquivOfAlgEquiv eAff q.1
+    heightOneSpectrumEquivOfAlgEquiv eAff q.val
   let oldToAffine : R0 →+* AS :=
     eAff.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeRight
@@ -314,13 +316,13 @@ private theorem exactConstantExtensionInfinityAffinePrime_under
       (Algebra.TensorProduct.includeRight
         (R := C) (A := S) (B := R0) x) ∈ qA.asIdeal ↔
     Algebra.TensorProduct.includeRight
-        (R := C) (A := S) (B := R0) x ∈ q.1.asIdeal
-  rw [show qA.asIdeal = q.1.asIdeal.comap eAff.symm by rfl]
+        (R := C) (A := S) (B := R0) x ∈ q.val.asIdeal
+  rw [show qA.asIdeal = q.val.asIdeal.comap eAff.symm by rfl]
   change eAff.symm (eAff
       (Algebra.TensorProduct.includeRight
-        (R := C) (A := S) (B := R0) x)) ∈ q.1.asIdeal ↔
+        (R := C) (A := S) (B := R0) x)) ∈ q.val.asIdeal ↔
     Algebra.TensorProduct.includeRight
-        (R := C) (A := S) (B := R0) x ∈ q.1.asIdeal
+        (R := C) (A := S) (B := R0) x ∈ q.val.asIdeal
   rw [eAff.symm_apply_apply]
 
 omit [FiniteDimensional (RatFunc C) N] [Algebra.IsSeparable (RatFunc C) N]
@@ -333,10 +335,10 @@ private theorem
     letI : Algebra R0 R2 :=
       ratFuncInfinityReciprocalIntegralClosureAlgebra C N
     (Ideal.map (algebraMap R0 R2)
-      (exactConstantExtensionInfinityDownstairsIdeal C S N q.1)).IsMaximal := by
+      (exactConstantExtensionInfinityDownstairsIdeal C S N q.val)).IsMaximal := by
   dsimp only
   change (exactConstantExtensionDownstairsInfinityPlace
-    C S N q.1 q.2).1.IsMaximal
+    C S N q.val q.property).val.IsMaximal
   infer_instance
 
 /-- The explicit upstairs infinity prime of an exact constant extension
@@ -357,8 +359,8 @@ theorem exactConstantExtensionUpstairsInfinityPlace_under
     letI : Algebra R2 B :=
       exactConstantExtensionInfinityNormalizationAlgebra C S N hExact
     (exactConstantExtensionUpstairsInfinityPlace
-      C S N hExact q.1 q.2).1.under R2 =
-      (exactConstantExtensionDownstairsInfinityPlace C S N q.1 q.2).1 := by
+      C S N hExact q.val q.property).val.under R2 =
+      (exactConstantExtensionDownstairsInfinityPlace C S N q.val q.property).val := by
   dsimp only
   let E := ExactConstantExtension C N S
   let R0 := integralClosure C[X] N
@@ -393,8 +395,8 @@ theorem exactConstantExtensionUpstairsInfinityPlace_under
   let eAff := exactConstantExtensionInfinityAffineNormalizationAlgEquiv
     C S N hExact
   let qA : IsDedekindDomain.HeightOneSpectrum AS :=
-    heightOneSpectrumEquivOfAlgEquiv eAff q.1
-  let p := exactConstantExtensionInfinityDownstairsIdeal C S N q.1
+    heightOneSpectrumEquivOfAlgEquiv eAff q.val
+  let p := exactConstantExtensionInfinityDownstairsIdeal C S N q.val
   let oldToAffine : R0 →+* AS :=
     eAff.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeRight
@@ -433,7 +435,7 @@ theorem exactConstantExtensionUpstairsInfinityPlace_under
     exactConstantExtensionDownstairsInfinityMappedIdeal_isMaximal C S N q
   have hUpstairsNe :=
     (exactConstantExtensionUpstairsInfinityPlace
-      C S N hExact q.1 q.2).2.1.ne_top
+      C S N hExact q.val q.property).property.1.ne_top
   change (Ideal.map (algebraMap AS B) qA.asIdeal).under R2 =
     Ideal.map (algebraMap R0 R2) p
   rw [Ideal.under_map_eq_map_under
@@ -441,7 +443,7 @@ theorem exactConstantExtensionUpstairsInfinityPlace_under
     (by rw [hAffine]; exact hMaxExplicit)
     (by
       change (exactConstantExtensionUpstairsInfinityPlace
-        C S N hExact q.1 q.2).1 ≠ ⊤
+        C S N hExact q.val q.property).val ≠ ⊤
       exact hUpstairsNe), hAffine]
 
 end

@@ -69,7 +69,7 @@ lemma linked_of_kernel
   obtain ⟨k,rfl⟩ := Duo.exists_incl ha
   have t : Tendsto (fun j => k⁻¹ * j) (𝓝 k) (𝓝 1) := by
     simpa using (continuous_id'.tendsto k).const_mul k⁻¹
-  have u := (continuous_subtype_val.tendsto k).mul_const g
+  have u := (continuous_subtypeVal.tendsto k).mul_const g
   obtain ⟨_,⟨e,f⟩,γ,rfl⟩ := mem_closure_iff_nhds.mp (dense_ratKer k) _
     ((t.eventually (h (s g))).and (u.eventually (s.locally _)))
   have e' : Duo.incl χ (ratKer γ) • s g = Duo.incl χ k • s g := by

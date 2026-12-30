@@ -112,26 +112,26 @@ variable (C : Wick.Contraction κ)
 /-- The external `Ψ(x)` is paired as in packet 5. -/
 @[simp]
 theorem contractionEquiv_fst_inl (i : Fin 1) :
-    (contractionEquiv κ C).1.1 (.inl i) = optionEquivFinOneSum _ (C.1.1 none) := rfl
+    (contractionEquiv κ C).val.1 (.inl i) = optionEquivFinOneSum _ (C.val.1 none) := rfl
 
 /-- The `Ψ` field of a vertex is paired as in packet 5. -/
 @[simp]
 theorem contractionEquiv_fst_inr (t : Wick.FermionVertex κ) :
-    (contractionEquiv κ C).1.1 (.inr t) = optionEquivFinOneSum _ (C.1.1 (some t)) := rfl
+    (contractionEquiv κ C).val.1 (.inr t) = optionEquivFinOneSum _ (C.val.1 (some t)) := rfl
 
 /-- The external `A(z)` is paired as in packet 5. -/
 @[simp]
 theorem contractionEquiv_snd_inl (i : Fin 1) :
-    (contractionEquiv κ C).1.2 (.inl i) = optionEquivFinOneSum _ (C.1.2 none) := rfl
+    (contractionEquiv κ C).val.2 (.inl i) = optionEquivFinOneSum _ (C.val.2 none) := rfl
 
 /-- A vertex photon field is paired as in packet 5. -/
 @[simp]
 theorem contractionEquiv_snd_inr (a : Wick.PhotonSlot κ) :
-    (contractionEquiv κ C).1.2 (.inr a) = optionEquivFinOneSum _ (C.1.2 (some a)) := rfl
+    (contractionEquiv κ C).val.2 (.inr a) = optionEquivFinOneSum _ (C.val.2 (some a)) := rfl
 
 /-- The fermion pairing of the transported contraction is the conjugate of packet 5's. -/
 theorem contractionEquiv_fst :
-    (contractionEquiv κ C).1.1 = (optionEquivFinOneSum _).permCongr C.1.1 := rfl
+    (contractionEquiv κ C).val.1 = (optionEquivFinOneSum _).permCongr C.val.1 := rfl
 
 /-- The transport preserves the fermionic sign. -/
 theorem fermionSign_contractionEquiv :
@@ -156,11 +156,11 @@ variable {C}
 
 /-- A transported fermion line has the same indexing `Ψ` field. -/
 @[simp]
-theorem fermionLineEquiv_val (f : Wick.FermionLine C) : (fermionLineEquiv C f).1 = f.1 := rfl
+theorem fermionLineEquiv_val (f : Wick.FermionLine C) : (fermionLineEquiv C f).val = f.val := rfl
 
 /-- A transported photon line has the same indexing photon field. -/
 @[simp]
-theorem photonLineEquiv_val (g : Wick.PhotonLine C) : (photonLineEquiv C g).1 = g.1 := rfl
+theorem photonLineEquiv_val (g : Wick.PhotonLine C) : (photonLineEquiv C g).val = g.val := rfl
 
 /-- `lineEquiv` on fermion lines. -/
 @[simp]
@@ -174,27 +174,28 @@ theorem lineEquiv_inr (g : Wick.PhotonLine C) :
 
 /-- The tail of a transported fermion line is the `Ψ_bar` contracted with its `Ψ` in `C`. -/
 theorem some_tail_fermionLineEquiv (f : Wick.FermionLine C) :
-    some (fermionLineEquiv C f).tail = C.1.1 (some f.1) := by
+    some (fermionLineEquiv C f).tail = C.val.1 (some f.val) := by
   apply (optionEquivFinOneSum _).injective
   rw [optionEquivFinOneSum_some, FermionLine.tail, Sum.inr_getRight]
   rfl
 
 /-- The tail of a transported fermion line, as packet 5 writes it. -/
 theorem tail_fermionLineEquiv (f : Wick.FermionLine C) :
-    (fermionLineEquiv C f).tail = (C.1.1 (some f.1)).get (Option.ne_none_iff_isSome.mp f.2) :=
+    (fermionLineEquiv C f).tail = (C.val.1 (some f.val)).get
+        (Option.ne_none_iff_isSome.mp f.property) :=
   (Option.get_of_eq_some _ (some_tail_fermionLineEquiv f).symm).symm
 
 /-- The head of a transported photon line is the photon field contracted with it in `C`. -/
 theorem some_head_photonLineEquiv (g : Wick.PhotonLine C) :
-    some (photonLineEquiv C g).head = C.1.2 (some g.1) := by
+    some (photonLineEquiv C g).head = C.val.2 (some g.val) := by
   apply (optionEquivFinOneSum _).injective
   rw [optionEquivFinOneSum_some, PhotonLine.head, Sum.inr_getRight]
   rfl
 
 /-- The head of a transported photon line, as packet 5 writes it. -/
 theorem head_photonLineEquiv (g : Wick.PhotonLine C) :
-    (photonLineEquiv C g).head = (C.1.2 (some g.1)).get
-      (Option.isSome_iff_exists.mpr (g.2.imp fun _ h => h.1)) :=
+    (photonLineEquiv C g).head = (C.val.2 (some g.val)).get
+      (Option.isSome_iff_exists.mpr (g.property.imp fun _ h => h.1)) :=
   (Option.get_of_eq_some _ (some_head_photonLineEquiv g).symm).symm
 
 /-- The transport preserves the ends of the internal lines. -/
@@ -209,8 +210,8 @@ theorem ends_lineEquiv (f : Wick.Line C) : (lineEquiv C f).ends = f.ends := by
 /-- The transport preserves the labels of the internal lines. -/
 theorem label_lineEquiv_le_iff (f g : Wick.Line C) :
     (lineEquiv C f).label ≤ (lineEquiv C g).label ↔
-      (match f with | .inl f => f.1.1.val | .inr f => N + Wick.photonKey f.1) ≤
-        (match g with | .inl g => g.1.1.val | .inr g => N + Wick.photonKey g.1) := by
+      (match f with | .inl f => f.val.val.val | .inr f => N + Wick.photonKey f.val) ≤
+        (match g with | .inl g => g.val.val.val | .inr g => N + Wick.photonKey g.val) := by
   rcases f with f | f <;> rcases g with g | g <;> rfl
 
 /-- Joining by internal lines outside corresponding sets of lines is the same relation. -/
@@ -280,7 +281,7 @@ theorem isOnePI_contractionEquiv_iff : IsOnePI (contractionEquiv κ C) ↔ Wick.
       rw [← singleton_eq_setOf_some_eq]
       exact reflTransGen_wickJoined_singleton hf hconn'
   · rintro ⟨hext, hconn⟩
-    refine ⟨⟨fun _ _ => by simpa using hext, fun _ _ => by simpa using (C.2 none).2⟩,
+    refine ⟨⟨fun _ _ => by simpa using hext, fun _ _ => by simpa using (C.property none).2⟩,
       fun u w => ?_, fun f hf => hf ?_⟩
     · rw [joined_contractionEquiv (S := ∅) fun g => by simp]
       simpa using hconn none u w

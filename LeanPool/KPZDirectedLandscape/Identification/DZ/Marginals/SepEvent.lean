@@ -94,7 +94,7 @@ theorem measureReal_sepEvent_eq_of_finite {μ ν : FieldLaw} (hμ : IsDLLaw μ) 
     simp only [sepEvent, mem_ofPred_eq, evolveWedge_le_iff]
     constructor
     · intro hK i x
-      have hx : (x : ℝ) ∈ D := hD.mem_toFinset.mp x.2
+      have hx : (x : ℝ) ∈ D := hD.mem_toFinset.mp x.property
       have hy : ξ i ∈ E := by
         have : ξ i ∈ range ξ := mem_range_self i
         rw [hrange] at this

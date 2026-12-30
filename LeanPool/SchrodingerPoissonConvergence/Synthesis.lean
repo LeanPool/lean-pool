@@ -92,7 +92,10 @@ private theorem symbol_complex (k : Momentum) :
 private theorem stencil_sum (f : Profile CubicSite) (i : CubicSite) :
     stencil infiniteC19 f i = 2 * ∑ d : LeanDirac.C19Neighbor,
       (LeanDirac.c19Weight d : ℂ) * (f (infiniteC19Neighbor i d) - f i) := by
-  simp only [stencil, spectralRulerForce, infiniteC19, Complex.real_smul, Complex.ofReal_mul,
+  change (∑ d : LeanDirac.C19Neighbor,
+      (2 * LeanDirac.c19Weight d : ℝ) •
+        (f (infiniteC19Neighbor i d) - f i)) = _
+  simp only [Complex.real_smul, Complex.ofReal_mul,
     Complex.ofReal_ofNat, Finset.mul_sum]
   exact Finset.sum_congr rfl (fun _ _ => by ring)
 

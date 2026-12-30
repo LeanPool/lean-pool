@@ -70,12 +70,12 @@ theorem eventually_mem_place (f : K) :
 
 /-- Reindex an intrinsic adele along the equivalence between chart and intrinsic places. -/
 noncomputable def adeleEquivChart : AdeleSpace k K ≃ₗ[k] Chart.AdeleSpace k K where
-  toFun a := ⟨fun w => a.1 (chartToPlace k K w), by
+  toFun a := ⟨fun w => a.val (chartToPlace k K w), by
     have ha := (chartToPlace k K).injective.tendsto_cofinite.eventually a.property
     filter_upwards [ha] with w hw
     rw [placeValuationSubring, ← Place.ofChart_toValuationSubring]
     exact hw⟩
-  invFun a := ⟨fun v => a.1 ((chartToPlace k K).symm v), by
+  invFun a := ⟨fun v => a.val ((chartToPlace k K).symm v), by
     have ha := (chartToPlace k K).symm.injective.tendsto_cofinite.eventually a.property
     filter_upwards [ha] with v hv
     have hs : v.toValuationSubring =
@@ -88,27 +88,27 @@ noncomputable def adeleEquivChart : AdeleSpace k K ≃ₗ[k] Chart.AdeleSpace k 
   left_inv a := by
     apply Subtype.ext
     funext v
-    exact congrArg a.1 ((chartToPlace k K).apply_symm_apply v)
+    exact congrArg a.val ((chartToPlace k K).apply_symm_apply v)
   right_inv a := by
     apply Subtype.ext
     funext w
-    exact congrArg a.1 ((chartToPlace k K).symm_apply_apply w)
+    exact congrArg a.val ((chartToPlace k K).symm_apply_apply w)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 @[simp]
 theorem adeleEquivChart_apply (a : AdeleSpace k K) (w : PlaceA k K) :
-    (adeleEquivChart k K a).1 w = a.1 (chartToPlace k K w) :=
+    (adeleEquivChart k K a).val w = a.val (chartToPlace k K w) :=
   rfl
 
 @[simp]
 theorem adeleEquivChart_symm_apply (a : Chart.AdeleSpace k K) (v : Place k K) :
-    ((adeleEquivChart k K).symm a).1 v = a.1 ((chartToPlace k K).symm v) :=
+    ((adeleEquivChart k K).symm a).val v = a.val ((chartToPlace k K).symm v) :=
   rfl
 
 /-- Pointwise multiplication of an intrinsic adele by an element of `K`. -/
 def smulAdele (x : K) (a : AdeleSpace k K) : AdeleSpace k K :=
-  ⟨fun v => x * a.1 v, (eventually_mem_place k K x).and a.property |>.mono
+  ⟨fun v => x * a.val v, (eventually_mem_place k K x).and a.property |>.mono
     fun _ h => mul_mem h.1 h.2⟩
 
 instance : SMul K (AdeleSpace k K) := ⟨smulAdele k K⟩
@@ -125,7 +125,7 @@ instance : Module K (AdeleSpace k K) :=
 theorem adeleEquivChart_smul (x : K) (a : AdeleSpace k K) :
     adeleEquivChart k K (x • a) = x • adeleEquivChart k K a := by
   ext w
-  change x * a.1 (chartToPlace k K w) = x * a.1 (chartToPlace k K w)
+  change x * a.val (chartToPlace k K w) = x * a.val (chartToPlace k K w)
   rfl
 
 /-- Multiplication by an element of `K` as a `k`-linear endomorphism of intrinsic adeles. -/
@@ -134,23 +134,23 @@ def mulAdeleLinear (x : K) : AdeleSpace k K →ₗ[k] AdeleSpace k K where
   map_add' _ _ := smul_add x _ _
   map_smul' c a := by
     ext v
-    change x * (c • a.1 v) = c • (x * a.1 v)
+    change x * (c • a.val v) = c • (x * a.val v)
     simp only [Algebra.smul_def]
     ring
 
 /-- An intrinsic adele satisfies the bound prescribed by a divisor. -/
 def memAdeleFilt (D : Divisor k K) (a : AdeleSpace k K) : Prop :=
-  ∀ v, v.valuation (a.1 v) ≤ WithZero.exp (D v)
+  ∀ v, v.valuation (a.val v) ≤ WithZero.exp (D v)
 
 /-- The intrinsic adele filtration piece `A(D)`. -/
 def adeleFilt (D : Divisor k K) : Submodule k (AdeleSpace k K) where
   carrier := {a | memAdeleFilt k K D a}
   zero_mem' := fun _ => by simp
   add_mem' {a b} ha hb := fun v =>
-    (v.valuation.map_add (a.1 v) (b.1 v)).trans (max_le (ha v) (hb v))
+    (v.valuation.map_add (a.val v) (b.val v)).trans (max_le (ha v) (hb v))
   smul_mem' c a ha := by
     intro v
-    change v.valuation (c • a.1 v) ≤ _
+    change v.valuation (c • a.val v) ≤ _
     rw [Algebra.smul_def, map_mul]
     have hc : v.valuation (algebraMap k K c) ≤ 1 := by
       rw [← Valuation.mem_valuationSubring_iff, Place.valuationSubring_valuation]

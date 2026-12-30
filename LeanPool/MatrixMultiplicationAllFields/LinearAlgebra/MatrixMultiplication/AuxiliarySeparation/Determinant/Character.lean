@@ -153,7 +153,14 @@ private theorem value_bool_dot :
 theorem value_determinant_source_le (d e : ℕ) :
     χ.value (sourceTensor K d e) ≤
       (2 : ℝ) ^ χ.pX * χ.value (convolution K (d + 1) (e + 1)) := by
-  rw [sourceTensor_product]
+  have hsource : sourceTensor K d e =
+      Tensor.pullback (fun i : Fin (d + 1) => (i, ())) (originalCoordinate e)
+        (fun k => (Fin.cast (by omega) (originalCoordinate (d + e) k).1,
+          (originalCoordinate (d + e) k).2))
+        (Tensor.product (convolution K (d + 1) (e + 1))
+          (Tensor.cyclic (Tensor.cyclic (Tensor.dotPairing (K := K) Bool)))) :=
+    sourceTensor_product d e
+  rw [hsource]
   apply (χ.value_pullback_le _ _ _ _).trans_eq
   rw [χ.map_product, χ.value_bool_dot]
   ring

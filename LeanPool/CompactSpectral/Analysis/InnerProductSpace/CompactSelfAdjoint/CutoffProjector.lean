@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Complete
 /-- The spectral cutoff subspace spanned by all eigenspaces with `‖μ‖ ≥ ε`. -/
 noncomputable def largeEigenspace (T : E →L[𝕜] E) (ε : ℝ) : Submodule 𝕜 E :=
   let t : Module.End 𝕜 E := (T : E →ₗ[𝕜] E)
-  (⨆ i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ}, t.eigenspace i.1)
+  (⨆ i : {μ : 𝕜 // ε ≤ ‖μ‖ ∧ t.HasEigenvalue μ}, t.eigenspace i.val)
 
 /-- For a compact self-adjoint operator, `largeEigenspace` is finite-dimensional
 (hence complete). -/
@@ -123,12 +123,12 @@ lemma largeEigenspaceProjector_comp
   -- Unfold the cutoff projector as the orthogonal projection onto `U`.
   simp only [largeEigenspaceProjector]
   have hU_invt : U ∈ t.invtSubmodule := by
-    have h_each : ∀ i : ι, t.eigenspace i.1 ∈ t.invtSubmodule := by
+    have h_each : ∀ i : ι, t.eigenspace i.val ∈ t.invtSubmodule := by
       intro i
-      change t.eigenspace i.1 ≤ (t.eigenspace i.1).comap t
+      change t.eigenspace i.val ≤ (t.eigenspace i.val).comap t
       intro x hx
       simp_all
-    have h_sup : (Finset.univ.sup fun i : ι => t.eigenspace i.1) ∈ t.invtSubmodule := by
+    have h_sup : (Finset.univ.sup fun i : ι => t.eigenspace i.val) ∈ t.invtSubmodule := by
       classical
       refine Finset.induction_on (Finset.univ : Finset ι) ?_ ?_
       · simp
@@ -136,7 +136,7 @@ lemma largeEigenspaceProjector_comp
         simpa [Finset.sup_insert] using
           Module.End.invtSubmodule.sup_mem (f := t) (h_each a) hs
     have hU' :
-        (⨆ i : ι, t.eigenspace i.1) ∈ t.invtSubmodule := by
+        (⨆ i : ι, t.eigenspace i.val) ∈ t.invtSubmodule := by
       simpa [Finset.sup_univ_eq_iSup] using h_sup
     simpa [U, largeEigenspace, t, ι] using hU'
   have hSymm : t.IsSymmetric := (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric (A := T)).1 hT

@@ -36,7 +36,7 @@ each row are independent of the grid values, by `assignRows`
 theorem assignRows_eq_of_fiber {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x y : LegalFiber δ a)
     (X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :
     assignRows T a x X = assignRows T a y X := by
   -- The finite component sets depend only on the fixed adjacency matrix;
   -- their nonemptiness and enumeration proofs do not affect the choices.
@@ -46,8 +46,8 @@ theorem assignRows_eq_of_fiber {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0)
 `physicalCells` (DOV Definition D:bridge-rep). -/
 def intervalClock (a b : ℝ) :
     C(Set.Icc a b, Set.Icc (0 : ℝ) (b - a)) where
-  toFun x := ⟨x.1 - a, sub_nonneg.mpr x.2.1, sub_le_sub_right x.2.2 a⟩
-  continuous_toFun := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  toFun x := ⟨x.val - a, sub_nonneg.mpr x.property.1, sub_le_sub_right x.property.2 a⟩
+  continuous_toFun := (continuous_subtypeVal.sub continuous_const).subtype_mk _
 
 /-- Translation of a zero-based path to its physical interval is measurable,
 by `ContinuousMap.continuous_precomp` (DOV Definition D:bridge-rep). -/
@@ -64,7 +64,7 @@ def concatenateRows (n : ℕ) (t : ℝ) (ht : 0 < t) (ℓ : ℕ) (hℓ : 0 < ℓ
       C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
         ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ (f i))}) :
     Fin n → C(Set.Icc (0 : ℝ) t, ℝ) :=
-  fun i => concatenate t ht ℓ hℓ ⟨physicalCells t ht ℓ hℓ (f.1 i), f.2 i⟩
+  fun i => concatenate t ht ℓ hℓ ⟨physicalCells t ht ℓ hℓ (f.val i), f.property i⟩
 
 /-- Rowwise concatenation is measurable on the endpoint-compatible subtype,
 by `measurable_concatenate_physical` (DOV Definition D:bridge-rep). -/
@@ -76,11 +76,11 @@ theorem measurable_concatenateRows (n : ℕ) (t : ℝ) (ht : 0 < t)
   have hrow : Measurable (fun f : {f : Fin n → ∀ r : Fin ℓ,
       C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
         ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ (f i))} =>
-      (⟨f.1 i, f.2 i⟩ : {g : ∀ r : Fin ℓ,
+      (⟨f.val i, f.property i⟩ : {g : ∀ r : Fin ℓ,
         C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) //
           AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ g)})) := by
     apply Measurable.subtype_mk
-    exact (measurable_pi_apply i).comp measurable_subtype_coe
+    exact (measurable_pi_apply i).comp measurable_subtypeVal
   exact (measurable_concatenate_physical t ht ℓ hℓ).comp hrow
 
 /-- Physical cell paths with the same observed grid endpoints match on
@@ -97,12 +97,12 @@ theorem adjacentMatching_of_gridEndpoints (t : ℝ) (ht : 0 < t)
   -- Both restrictions evaluate to the same observed value at the shared node.
   intro r s hrs x hxr hxs hx
   have hi : r.succ = s.castSucc := Fin.ext hrs.symm
-  have hx' : x.1 = meshTime t ℓ r.succ := by rw [hi]; exact hx
-  change f r ⟨x.1, hxr⟩ = f s ⟨x.1, hxs⟩
-  have er : (⟨x.1, hxr⟩ : Set.Icc (meshTime t ℓ r.castSucc)
+  have hx' : x.val = meshTime t ℓ r.succ := by rw [hi]; exact hx
+  change f r ⟨x.val, hxr⟩ = f s ⟨x.val, hxs⟩
+  have er : (⟨x.val, hxr⟩ : Set.Icc (meshTime t ℓ r.castSucc)
       (meshTime t ℓ r.succ)) = ⟨meshTime t ℓ r.succ,
         le_of_lt (meshTime_lt t ht ℓ hℓ r), le_rfl⟩ := Subtype.ext hx'
-  have es : (⟨x.1, hxs⟩ : Set.Icc (meshTime t ℓ s.castSucc)
+  have es : (⟨x.val, hxs⟩ : Set.Icc (meshTime t ℓ s.castSucc)
       (meshTime t ℓ s.succ)) = ⟨meshTime t ℓ s.castSucc, le_rfl,
         le_of_lt (meshTime_lt t ht ℓ hℓ s)⟩ := Subtype.ext hx
   rw [er, es, hr, hl, hi]
@@ -125,17 +125,17 @@ def meshCellClock (t : ℝ) (ℓ : ℕ) (r : Fin ℓ) :
 private theorem assignedRows_matching_of_endpoints {n ℓ : ℕ} {δ : ℝ}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
-    (X : ∀ v : ComponentLabel a, Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ))
+    (X : ∀ v : ComponentLabel a, Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ))
     (hX : ∀ i r,
       assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) ⟨0, le_rfl, (show (0 : ℝ) ≤ t / ℓ by
-        positivity)⟩ = x.1 i r.castSucc ∧
+        positivity)⟩ = x.val i r.castSucc ∧
       assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) ⟨t / ℓ, (show (0 : ℝ) ≤ t / ℓ by positivity),
-        le_rfl⟩ = x.1 i r.succ) :
+        le_rfl⟩ = x.val i r.succ) :
     ∀ i : Fin n, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ
       (fun r => (assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r)).comp
         (meshCellClock t ℓ r))) := by
   intro i
-  apply adjacentMatching_of_gridEndpoints t ht ℓ hℓ (x.1 i)
+  apply adjacentMatching_of_gridEndpoints t ht ℓ hℓ (x.val i)
   -- Translate each physical cell endpoint to the corresponding bridge endpoint.
   · intro r
     let left : Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ) := ⟨meshTime t ℓ r.castSucc,
@@ -144,7 +144,7 @@ private theorem assignedRows_matching_of_endpoints {n ℓ : ℕ} {δ : ℝ}
       := by
       apply Subtype.ext
       exact sub_self _
-    change assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) (meshCellClock t ℓ r left) = x.1 i
+    change assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) (meshCellClock t ℓ r left) = x.val i
       r.castSucc
     rw [hleft]
     exact (hX i r).1
@@ -155,7 +155,8 @@ private theorem assignedRows_matching_of_endpoints {n ℓ : ℕ} {δ : ℝ}
       / ℓ)) := by
       apply Subtype.ext
       exact meshTime_succ_sub_castSucc t ℓ r
-    change assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) (meshCellClock t ℓ r right) = x.1 i r.succ
+    change assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r) (meshCellClock t ℓ r right) =
+        x.val i r.succ
     rw [hright]
     exact (hX i r).2
 
@@ -180,7 +181,7 @@ using `assignRows` and `meshCellClock` (DOV Definition D:bridge-rep). -/
 def assignedPhysicalCells {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t)
     (hℓ : 0 < ℓ) (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ)) :
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ)) :
     Fin n → ∀ r : Fin ℓ,
       C(Set.Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
   fun i r => (assignRows ⟨t / ℓ, by positivity⟩ a x X (i, r)).comp
@@ -207,7 +208,7 @@ theorem assignedPhysicalCells_eq_of_fiber {n ℓ : ℕ} {δ : ℝ}
     (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x y : LegalFiber δ a)
     (X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ)) :
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ)) :
     assignedPhysicalCells t ht hℓ a x X = assignedPhysicalCells t ht hℓ a y X := by
   -- The cell clocks are fixed, and row selection is constant on the fiber.
   funext i r
@@ -220,11 +221,11 @@ using `concatenateRows` (DOV Definition D:bridge-rep). -/
 def compatibleConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t)
     (hℓ : 0 < ℓ) (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (X : {X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ) //
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (t / ℓ), ℝ) //
         ∀ i, AdjacentMatching t ℓ
           (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))}) :
     Fin n → C(Set.Icc (0 : ℝ) t, ℝ) :=
-  concatenateRows n t ht ℓ hℓ ⟨assignedPhysicalCells t ht hℓ a x X.1, X.2⟩
+  concatenateRows n t ht ℓ hℓ ⟨assignedPhysicalCells t ht hℓ a x X.val, X.property⟩
 
 /-- The common compatible-sample concatenation is measurable, by
 `measurable_assignedPhysicalCells` and `measurable_concatenateRows`
@@ -235,7 +236,7 @@ theorem measurable_compatibleConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (h
   -- Map the sample subtype into the compatible physical-cell subtype.
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
-  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtype_coe
+  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtypeVal
 
 /-- The physical cell assignment is almost surely compatible, by
 `ae_assignRows_adjacentMatching` (DOV Definition D:bridge-rep). -/
@@ -260,9 +261,9 @@ theorem concatenateRows_restrict (n : ℕ) (t : ℝ) (ht : 0 < t)
     (i : Fin n) (r : Fin ℓ) :
     (((concatenateRows n t ht ℓ hℓ f i).restrict (cell t ℓ r)).comp
       ⟨(cellHomeomorph t ht ℓ hℓ r).symm,
-        (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩) = f.1 i r := by
+        (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩) = f.val i r := by
   -- The physical gluing theorem recovers each row's original cell path.
-  exact concatenate_physical_restrict t ht ℓ hℓ (f.1 i) (f.2 i) r
+  exact concatenate_physical_restrict t ht ℓ hℓ (f.val i) (f.property i) r
 
 
 /-- Component samples with the observed endpoints on every assigned row
@@ -270,10 +271,10 @@ theorem concatenateRows_restrict (n : ℕ) (t : ℝ) (ht : 0 < t)
 def endpointSamples {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     Set (∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :=
+      Fin (componentRows a v.val).card → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) :=
   {X | ∀ v : Vertex n ℓ,
-    (assignRows T a x X v) ⟨0, le_rfl, hT.le⟩ = x.1 v.1 v.2.castSucc ∧
-    (assignRows T a x X v) ⟨T, T.2, le_rfl⟩ = x.1 v.1 v.2.succ}
+    (assignRows T a x X v) ⟨0, le_rfl, hT.le⟩ = x.val v.1 v.2.castSucc ∧
+    (assignRows T a x X v) ⟨T, T.val_nonneg, le_rfl⟩ = x.val v.1 v.2.succ}
 
 /-- The endpoint event is measurable, by `measurable_assignRows`
 (DOV Definition D:bridge-rep). -/
@@ -302,7 +303,7 @@ theorem map_endpointSampleLaw {n ℓ : ℕ} {δ : ℝ} (T : ℝ≥0) (hT : (0 : 
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     (endpointSampleLaw T hT a x).map Subtype.val = componentProductLaw T hT a x := by
   -- Restricting to the endpoint event loses no mass.
-  rw [endpointSampleLaw, map_comap_subtype_coe (measurableSet_endpointSamples T hT a x)]
+  rw [endpointSampleLaw, map_comap_subtypeVal (measurableSet_endpointSamples T hT a x)]
   exact Measure.restrict_eq_self_of_ae_mem (ae_assignRows_endpoints T hT a x)
 
 /-- Endpoint-compatible samples give compatible physical rows, by
@@ -312,13 +313,13 @@ theorem endpointSamples_matching {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t)
     (X : endpointSamples ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a x) :
     ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ
-      (assignedPhysicalCells t ht hℓ a x X.1 i)) := by
+      (assignedPhysicalCells t ht hℓ a x X.val i)) := by
   -- Endpoint samples instantiate the shared implication on raw component paths.
   change ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ
-    (fun r => (assignRows ⟨t / ℓ, by positivity⟩ a x X.1 (i, r)).comp
+    (fun r => (assignRows ⟨t / ℓ, by positivity⟩ a x X.val (i, r)).comp
       (meshCellClock t ℓ r)))
-  exact assignedRows_matching_of_endpoints t ht hℓ a x X.1
-    (fun i r => ⟨(X.2 (i, r)).1, (X.2 (i, r)).2⟩)
+  exact assignedRows_matching_of_endpoints t ht hℓ a x X.val
+    (fun i r => ⟨(X.property (i, r)).1, (X.property (i, r)).2⟩)
 
 /-- An endpoint-compatible sample for any observation in the fiber belongs to
 the common compatibility event, by `endpointSamples_matching` and
@@ -329,9 +330,9 @@ theorem endpointSamples_common_matching {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht :
     (X : endpointSamples ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a y) :
     ∀ i, AdjacentMatching t ℓ (physicalCells t ht ℓ hℓ
-      (assignedPhysicalCells t ht hℓ a x X.1 i)) := by
+      (assignedPhysicalCells t ht hℓ a x X.val i)) := by
   -- Endpoint support gives matching for y, and the assignment is shared.
-  rw [assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X.1]
+  rw [assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X.val]
   exact endpointSamples_matching t ht hℓ a y X
 
 /-- Concatenate the endpoint-compatible component samples
@@ -340,7 +341,7 @@ def endpointConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t)
     (hℓ : 0 < ℓ) (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a)
     (X : endpointSamples ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a x) : Fin n → C(Set.Icc (0 : ℝ) t, ℝ) :=
-  concatenateRows n t ht ℓ hℓ ⟨assignedPhysicalCells t ht hℓ a x X.1,
+  concatenateRows n t ht ℓ hℓ ⟨assignedPhysicalCells t ht hℓ a x X.val,
     endpointSamples_matching t ht hℓ a x X⟩
 
 /-- Concatenation on the endpoint subtype is measurable, by
@@ -351,7 +352,7 @@ theorem measurable_endpointConcatenation {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht 
   -- Form the compatible physical family and apply measurable concatenation.
   apply (measurable_concatenateRows n t ht ℓ hℓ).comp
   apply Measurable.subtype_mk
-  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtype_coe
+  exact (measurable_assignedPhysicalCells t ht hℓ a x).comp measurable_subtypeVal
 
 /-- The conditional concatenated law on a fixed legal fiber
 (DOV Definition D:bridge-rep). -/
@@ -375,8 +376,8 @@ theorem concatenatedLaw_cell_marginal {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0
           (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩) =
     (varianceTwoBridgeLaw ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity)
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).1
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).2).map
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).1
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).2).map
       (fun Y => (Y (vertexIndex a x (i, r))).comp (meshCellClock t ℓ r)) := by
   let T : ℝ≥0 := ⟨t / ℓ, by positivity⟩
   let hT : (0 : ℝ) < T := by change 0 < t / (ℓ : ℝ); positivity
@@ -384,7 +385,7 @@ theorem concatenatedLaw_cell_marginal {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0
     ((f i).restrict (cell t ℓ r)).comp
       ⟨(cellHomeomorph t ht ℓ hℓ r).symm,
         (cellHomeomorph t ht ℓ hℓ r).continuous_invFun⟩
-  let P := fun Y : Fin (componentRows a (vertexLabel a x (i, r)).1).card →
+  let P := fun Y : Fin (componentRows a (vertexLabel a x (i, r)).val).card →
       C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
     (Y (vertexIndex a x (i, r))).comp (meshCellClock t ℓ r)
   have hR : Measurable R := by
@@ -397,7 +398,7 @@ theorem concatenatedLaw_cell_marginal {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0
     (measurable_pi_apply _)
   -- Restriction of each concatenation recovers the assigned component coordinate.
   have he : (fun X => R (endpointConcatenation t ht hℓ a x X)) =
-      (fun X => P (X.1 (vertexLabel a x (i, r)))) := by
+      (fun X => P (X.val (vertexLabel a x (i, r)))) := by
     funext X
     exact concatenateRows_restrict n t ht ℓ hℓ _ i r
   -- Push forward the full-mass subtype and then the selected product coordinate.
@@ -408,9 +409,9 @@ theorem concatenatedLaw_cell_marginal {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0
   rw [he]
   change Measure.map ((P ∘ (fun X => X (vertexLabel a x (i, r)))) ∘ Subtype.val)
     (endpointSampleLaw T hT a x) = Measure.map P (varianceTwoBridgeLaw T hT
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).1
-      (componentEndpointPair a (vertexLabel a x (i, r)).1 x).2)
-  rw [← Measure.map_map (hP.comp (measurable_pi_apply _)) measurable_subtype_coe,
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).1
+      (componentEndpointPair a (vertexLabel a x (i, r)).val x).2)
+  rw [← Measure.map_map (hP.comp (measurable_pi_apply _)) measurable_subtypeVal,
     map_endpointSampleLaw]
   rw [← Measure.map_map hP (measurable_pi_apply _), componentProductLaw_marginal]
 
@@ -419,12 +420,12 @@ overlap-agreement set on each cell family (DOV Definition D:bridge-rep). -/
 theorem measurableSet_compatibleSamples {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x : LegalFiber δ a) :
     MeasurableSet {X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) |
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) |
         ∀ i, AdjacentMatching t ℓ
           (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))} := by
   -- Adjacent matching implies compatibility on every pair of cells.
   have heq : {X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) |
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) |
         ∀ i, AdjacentMatching t ℓ
           (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))} =
       ⋂ i : Fin n, {X | PathLaws.Compatible (cell t ℓ)
@@ -442,7 +443,7 @@ theorem measurableSet_compatibleSamples {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht :
   apply MeasurableSet.iInter
   intro i
   let rowMap := fun X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) =>
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) =>
     physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i)
   have hrow : Measurable rowMap := by
     exact (measurable_physicalCells t ht ℓ hℓ).comp
@@ -456,7 +457,7 @@ theorem measurableSet_compatibleSamples {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht :
 def compatibleSampleLaw {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (a : Vertex n ℓ → Vertex n ℓ → Bool) (x y : LegalFiber δ a) :
     Measure {X : ∀ v : ComponentLabel a,
-      Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) //
+      Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) //
         ∀ i, AdjacentMatching t ℓ
           (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))} :=
   Measure.comap Subtype.val (componentProductLaw ⟨t / ℓ, by positivity⟩ (by
@@ -472,7 +473,7 @@ theorem measurable_compatibleSampleLaw {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 
   let K : ProbabilityTheory.Kernel (LegalFiber δ a) _ :=
     ⟨_, measurable_componentProductLaw ⟨t / ℓ, by positivity⟩
       (by change 0 < t / (ℓ : ℝ); positivity) a⟩
-  have he := MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a x)
+  have he := MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a x)
   have hK : (K.comapRight he : LegalFiber δ a → Measure _) =
       compatibleSampleLaw t ht hℓ a x :=
     funext (ProbabilityTheory.Kernel.comapRight_apply K he)
@@ -494,7 +495,7 @@ theorem map_compatibleSampleLaw {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 < t) 
     filter_upwards [ae_assignedPhysicalCells_matching t ht hℓ a y] with X hX
     rw [assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X]
     exact hX
-  exact (map_comap_subtype_coe (measurableSet_compatibleSamples t ht hℓ a x) _).trans
+  exact (map_comap_subtypeVal (measurableSet_compatibleSamples t ht hℓ a x) _).trans
     (Measure.restrict_eq_self_of_ae_mem hf)
 
 /-- Common-subtype concatenation is the endpoint construction on every fiber,
@@ -507,23 +508,23 @@ theorem compatibleConcatenation_map {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
   -- Embed the endpoint samples into the common compatible subtype.
   let E := fun X : endpointSamples ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a y =>
-    (⟨X.1, endpointSamples_common_matching t ht hℓ a x y X⟩ :
+    (⟨X.val, endpointSamples_common_matching t ht hℓ a x y X⟩ :
       {X : ∀ v : ComponentLabel a,
-        Fin (componentRows a v.1).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) //
+        Fin (componentRows a v.val).card → C(Icc (0 : ℝ) (t / ℓ), ℝ) //
           ∀ i, AdjacentMatching t ℓ
             (physicalCells t ht ℓ hℓ (assignedPhysicalCells t ht hℓ a x X i))})
   have hE : Measurable E := by
     apply Measurable.subtype_mk
-    exact measurable_subtype_coe
+    exact measurable_subtypeVal
   have hmap : (endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
       change 0 < t / (ℓ : ℝ); positivity) a y).map E =
       compatibleSampleLaw t ht hℓ a x y := by
-    apply (MeasurableEmbedding.subtype_coe (measurableSet_compatibleSamples t ht hℓ a
+    apply (MeasurableEmbedding.subtypeVal (measurableSet_compatibleSamples t ht hℓ a
       x)).map_injective
     calc
       _ = (endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
           change 0 < t / (ℓ : ℝ); positivity) a y).map (Subtype.val ∘ E) :=
-        Measure.map_map measurable_subtype_coe hE
+        Measure.map_map measurable_subtypeVal hE
       _ = _ := by
         change (endpointSampleLaw _ _ a y).map Subtype.val = _
         exact (map_endpointSampleLaw ⟨t / ℓ, by positivity⟩ (by
@@ -536,7 +537,7 @@ theorem compatibleConcatenation_map {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht : 0 <
     unfold compatibleConcatenation endpointConcatenation
     apply congrArg (concatenateRows n t ht ℓ hℓ)
     apply Subtype.ext
-    exact assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X.1
+    exact assignedPhysicalCells_eq_of_fiber t ht hℓ a x y X.val
   unfold concatenatedLaw
   rw [← hmap, Measure.map_map (measurable_compatibleConcatenation t ht hℓ a x) hE]
   exact congrArg (fun f => Measure.map f _) he
@@ -571,12 +572,12 @@ theorem compatibleSampleLaw_isProbability {n ℓ : ℕ} {δ : ℝ} (t : ℝ) (ht
     unfold componentProductLaw
     have : ∀ v : ComponentLabel a, IsProbabilityMeasure (varianceTwoBridgeLaw
         ⟨t / ℓ, by positivity⟩ (by change 0 < t / (ℓ : ℝ); positivity)
-        (componentEndpointPair a v.1 y).1 (componentEndpointPair a v.1 y).2) :=
+        (componentEndpointPair a v.val y).1 (componentEndpointPair a v.val y).2) :=
       fun v => varianceTwoBridgeLaw_isProbability _ _ _ _
     infer_instance
   have hm : IsProbabilityMeasure ((compatibleSampleLaw t ht hℓ a x y).map Subtype.val) :=
     (map_compatibleSampleLaw t ht hℓ a x y).symm ▸ hp
-  exact Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+  exact Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
 
 end
 end PathLaws.LastPassage.AiryBridgeConcatenatedLaw

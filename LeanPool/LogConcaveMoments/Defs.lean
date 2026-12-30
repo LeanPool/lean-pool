@@ -67,8 +67,10 @@ lemma IsLogConcave.swap {f : ℝ → ℝ} (hf : IsLogConcave f) {P Q d : ℝ} (h
 
 lemma IsLogConcave.reflect {f : ℝ → ℝ} (hf : IsLogConcave f) : IsLogConcave fun x => f (-x) := by
   apply (isLogConcave_iff_ofReal fun x => hf.nonneg (-x)).2
-  simpa only [Function.comp_def, LinearMap.neg_apply, LinearMap.id_apply] using
-    ((isLogConcave_iff_ofReal hf.nonneg).1 hf).comp_linearMap (-(LinearMap.id : ℝ →ₗ[ℝ] ℝ))
+  simpa only [Function.comp_def, LinearMap.coe_toAffineMap, LinearMap.neg_apply,
+    LinearMap.id_apply] using
+    ((isLogConcave_iff_ofReal hf.nonneg).1 hf).comp_affineMap
+      (-(LinearMap.id : ℝ →ₗ[ℝ] ℝ)).toAffineMap
 
 lemma IsLogConcave.shift {f : ℝ → ℝ} (hf : IsLogConcave f) (m : ℝ) :
     IsLogConcave fun x => f (x + m) where

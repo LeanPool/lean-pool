@@ -81,7 +81,7 @@ theorem leadCoeff_eq_zero_iff (p : X) (m : ℤ) (ψ : ordGe p m) :
       (tailGerm p (-m) * (ψ : RS.MeroGermOn X ((chartAt ℂ p).source))).ord p := by
     rw [hmul_ord]
     simpa only [← WithTop.coe_add, neg_add_cancel, WithTop.coe_zero] using
-      add_le_add (le_refl (((-m : ℤ) : WithTop ℤ))) ψ.2
+      add_le_add (le_refl (((-m : ℤ) : WithTop ℤ))) ψ.property
   change (tailGerm p (-m) * (ψ : RS.MeroGermOn X ((chartAt ℂ p).source))).evalAt p = 0 ↔ _
   rw [RS.Cech.MeroGermOn.evalAt_eq_zero_iff (chartAt ℂ p).open_source (mem_chart_source ℂ p) _ h0,
     hmul_ord, withTop_lt_neg_add_iff]
@@ -129,8 +129,8 @@ private theorem mem_ordGe_succ_rawCorr (d' : ℤ) (ψ : ordGe p (-d')) :
   have hmem0 : rawCorr p d' ψ ∈ ordGe p (-d') := by
     rw [rawCorr_apply]
     apply Submodule.sub_mem
-    · exact ψ.2
-    · exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ (tailGermElt p d').2)
+    · exact ψ.property
+    · exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ (tailGermElt p d').property)
   have hcongr : (⟨rawCorr p d' ψ, hmem0⟩ : ordGe p (-d')) =
       ψ - (c * lam⁻¹) • tailGermElt p d' := by
     apply Subtype.ext
@@ -191,7 +191,7 @@ private theorem bigMap_surjective (d d' : ℤ) : Function.Surjective (bigMap p d
   have hξmem' : ((-d' : ℤ) : WithTop ℤ) ≤ (ξ : RS.MeroGermOn X ((chartAt ℂ p).source)).ord p := by
     have h1 : ((-d' : ℤ) : WithTop ℤ) ≤ ((-(d' - 1) : ℤ) : WithTop ℤ) := by
       exact_mod_cast (show -d' ≤ -(d' - 1) by omega)
-    exact h1.trans ξ.2
+    exact h1.trans ξ.property
   set ξ' : ordGe p (-d') := ⟨(ξ : RS.MeroGermOn X ((chartAt ℂ p).source)), mem_ordGe_iff.2 hξmem'⟩
     with hξ'_def
   set ψ : ordGe p (-d') := ξ' + (c * lam⁻¹) • tailGermElt p d' with hψ_def
@@ -204,7 +204,7 @@ private theorem bigMap_surjective (d d' : ℤ) : Function.Surjective (bigMap p d
       have h2 : ((-d' + 1 : ℤ) : WithTop ℤ) = ((-(d' - 1) : ℤ) : WithTop ℤ) := by
         congr 1; omega
       rw [h2]
-      exact ξ.2
+      exact ξ.property
     rw [hleadξ', zero_add, smul_eq_mul, mul_assoc, inv_mul_cancel₀ hlam0, mul_one]
   have hcorrψ : corrMap p d' ψ = ξ := by
     apply Subtype.ext
@@ -243,8 +243,8 @@ private theorem finrank_windowAt_aux (p : X) (d : ℤ) (n : ℕ) :
       refine ⟨fun a b => ?_⟩
       obtain ⟨x, rfl⟩ := (Submodule.mkQ_surjective _) a
       obtain ⟨y, rfl⟩ := (Submodule.mkQ_surjective _) b
-      exact ((WindowAt.mk_eq_zero_iff x).2 x.2).trans
-        ((WindowAt.mk_eq_zero_iff y).2 y.2).symm
+      exact ((WindowAt.mk_eq_zero_iff x).2 x.property).trans
+        ((WindowAt.mk_eq_zero_iff y).2 y.property).symm
     exact ⟨by have := hsub; infer_instance, Module.finrank_zero_of_subsingleton⟩
   | succ n ih =>
     obtain ⟨ihFD, ihFR⟩ := ih

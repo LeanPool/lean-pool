@@ -89,7 +89,7 @@ theorem not_misereGE_of_isEnd_left_not_isEnd_left {A : GameForm → Prop} {g h :
     simp only [moves_add, Set.mem_union, Set.mem_image, not_or, not_and, IsEnd.add_iff,
       isEndLike_iff_isEnd]
     apply And.intro (fun h3 => by
-      simp [t, Set.singleton_ne_empty, not_false_eq_true, isEnd_def])
+      simp [t, isEnd_def])
     simp only [Player.neg_right, not_exists, not_and, not_not]
     intro x h3
     apply Or.elim h3 <;> clear h3 <;> intro ⟨hr, h3, h4⟩ <;> rw [<-h4]

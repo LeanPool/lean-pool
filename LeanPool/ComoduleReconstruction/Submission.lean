@@ -103,7 +103,7 @@ public theorem problem_braiding_symmetric_iff.{u} :
       (r : {r : WithConv (H ⊗[k] H →ₗ[k] k) // IsCoquasitriangular r}),
       (∀ M N : FGComoduleCat.{u, u, u} k H,
         ((braidedCategoryEquiv r).braiding M N).hom ≫ ((braidedCategoryEquiv r).braiding N M).hom =
-          𝟙 (M ⊗ N)) ↔ swapForm r.1 * r.1 = 1 :=
+          𝟙 (M ⊗ N)) ↔ swapForm r.val * r.val = 1 :=
   _root_.LeanPool.ComoduleReconstruction.braiding_symmetric_iff
 
 public theorem problem_isCoquasitriangular_one_iff.{u, v} :

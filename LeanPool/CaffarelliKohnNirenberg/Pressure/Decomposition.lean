@@ -1010,30 +1010,18 @@ theorem pressure_laplace_cutoff_identity_ae
       ((tsupport_mul_subset_left (f := ψ) (g := spatialDeriv η i)).trans hψΩ')
   have hfinite {g : Fin 3 → Vec3 → ℝ} (hg : ∀ i, IntegrableOn (g i) Ω volume) :=
     @pressure_laplace_cutoff_identity_ae_hfinite_3 Ω g hg
-  have hpgsum :=
-    hfinite (fun j => hpgrad j)
-  have hUUprodSum :=
-    hfinite (fun i => hfinite (fun j => hUU i j))
-  have hUU0Sum :=
-    hfinite (fun i => hfinite (fun j => hUU0 i j))
-  have hUU1Sum :=
-    hfinite (fun i => hfinite (fun j => hUU1 i j))
-  have hUU2Sum :=
-    hfinite (fun i => hfinite (fun j => hUU2 i j))
-  have hUU3Sum :=
-    hfinite (fun i => hfinite (fun j => hUU3 i j))
-  have hU0Sum :=
-    hfinite (fun i => hfinite (fun j => hU0 i j))
-  have hU1Sum :=
-    hfinite (fun i => hfinite (fun j => hU1 i j))
-  have hU2Sum :=
-    hfinite (fun i => hfinite (fun j => hU2 i j))
-  have hU3Sum :=
-    hfinite (fun i => hfinite (fun j => hU3 i j))
-  have hf0Sum :=
-    hfinite (fun i => hf0 i)
-  have hf1Sum :=
-    hfinite (fun i => hf1 i)
+  have hpgsum := hfinite (fun j => hpgrad j)
+  have hUUprodSum := hfinite (fun i => hfinite (fun j => hUU i j))
+  have hUU0Sum := hfinite (fun i => hfinite (fun j => hUU0 i j))
+  have hUU1Sum := hfinite (fun i => hfinite (fun j => hUU1 i j))
+  have hUU2Sum := hfinite (fun i => hfinite (fun j => hUU2 i j))
+  have hUU3Sum := hfinite (fun i => hfinite (fun j => hUU3 i j))
+  have hU0Sum := hfinite (fun i => hfinite (fun j => hU0 i j))
+  have hU1Sum := hfinite (fun i => hfinite (fun j => hU1 i j))
+  have hU2Sum := hfinite (fun i => hfinite (fun j => hU2 i j))
+  have hU3Sum := hfinite (fun i => hfinite (fun j => hU3 i j))
+  have hf0Sum := hfinite (fun i => hf0 i)
+  have hf1Sum := hfinite (fun i => hf1 i)
   have hgradSum : IntegrableOn
       (fun x => p (x, s) * spatialGradDot η ψ x) Ω volume := by
     apply hpgsum.congr

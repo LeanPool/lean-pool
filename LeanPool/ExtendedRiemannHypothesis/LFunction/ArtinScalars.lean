@@ -89,7 +89,7 @@ theorem map_eulerWith
     apply LinearMap.ext
     intro y
     obtain ⟨x, rfl⟩ := t.surjective y
-    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       t.symm_apply_apply]
     apply Subtype.ext
     change (B.ρ g ∘ₗ F) x = _

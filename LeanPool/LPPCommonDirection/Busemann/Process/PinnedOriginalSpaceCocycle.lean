@@ -96,15 +96,15 @@ theorem exists_original_forward_cocycle_of_pinned_coupled_cocycle
     countable_dense_subset_of_ae_unitInterval G hG
   let : Countable D := hDCount.to_subtype
   let F : D → Lattice → Lattice → Environment → ℝ := fun r =>
-    Classical.choose (hDGood r.1 r.2).2.2
-  have hF (r : D) := Classical.choose_spec (hDGood r.1 r.2).2.2
+    Classical.choose (hDGood r.val r.property).2.2
+  have hF (r : D) := Classical.choose_spec (hDGood r.val r.property).2.2
   have hCanonical (r : D) :
       (∀ᵐ ω ∂environmentLaw μ, ∀ u : Lattice,
-        rightmostCocyclePath (fun x y => F r x y ω) u = q u ω r.1) ∧
+        rightmostCocyclePath (fun x y => F r x y ω) u = q u ω r.val) ∧
       HasCoalescingRightmostPaths (environmentLaw μ) (F r) := by
-    apply ae_quantile_paths_eq_canonical_of_finite_field μ hμ hmoment q r.1
-      (by filter_upwards [hqCDF] with ω hω; exact fun u => (hω u r.1).1)
-      (hDGood r.1 r.2).2.1 (F r) (hF r).1
+    apply ae_quantile_paths_eq_canonical_of_finite_field μ hμ hmoment q r.val
+      (by filter_upwards [hqCDF] with ω hω; exact fun u => (hω u r.val).1)
+      (hDGood r.val r.property).2.1 (F r) (hF r).1
       (hF r).2.2.2.2
   have hParameterOrder (ω : Environment)
       (hω : ∀ (u : Lattice) (s : unitInterval),
@@ -128,7 +128,7 @@ theorem exists_original_forward_cocycle_of_pinned_coupled_cocycle
         (κ u) ω {η : ℕ → Lattice | pathSoutheastLE η (q u ω t)} :=
       (ENNReal.ofReal_le_ofReal hrtReal).trans htCut
     exact ((hω u r).2 (q u ω t) (hω u t).1).mpr hrCut
-  have hOrdered (r t : D) (hrt : r.1 ≤ t.1) :
+  have hOrdered (r t : D) (hrt : r.val ≤ t.val) :
       ∀ᵐ ω ∂environmentLaw μ, ∀ x y : Lattice,
         F r x y ω = F t x y ω := by
     have hPaths : ∀ᵐ ω ∂environmentLaw μ, ∀ u : Lattice,
@@ -139,7 +139,7 @@ theorem exists_original_forward_cocycle_of_pinned_coupled_cocycle
         with ω hω hr ht
       intro u
       rw [hr u, ht u]
-      exact hParameterOrder ω hω r.1 t.1 hrt u
+      exact hParameterOrder ω hω r.val t.val hrt u
     exact ae_eq_of_ordered_coalescing_fields_with_same_edge_means
       μ (F r) (F t) (hF r).1 (hF t).1
       (hCanonical r).2 (hCanonical t).2
@@ -148,7 +148,7 @@ theorem exists_original_forward_cocycle_of_pinned_coupled_cocycle
   have hPairFields (r t : D) :
       ∀ᵐ ω ∂environmentLaw μ, ∀ x y : Lattice,
         F r x y ω = F t x y ω := by
-    rcases le_total r.1 t.1 with hrt | htr
+    rcases le_total r.val t.val with hrt | htr
     · exact hOrdered r t hrt
     · filter_upwards [hOrdered t r htr] with ω hω
       intro x y
@@ -163,23 +163,23 @@ theorem exists_original_forward_cocycle_of_pinned_coupled_cocycle
     exact hPairFields r t
   have hAllCanonical : ∀ᵐ ω ∂environmentLaw μ,
       ∀ r : D, ∀ u : Lattice,
-        rightmostCocyclePath (fun x y => F r x y ω) u = q u ω r.1 := by
+        rightmostCocyclePath (fun x y => F r x y ω) u = q u ω r.val := by
     apply ae_all_iff.mpr
     intro r
     exact (hCanonical r).1
   have hDensePaths : ∀ᵐ ω ∂environmentLaw μ,
       ∀ r t : D, ∀ u : Lattice,
-        q u ω r.1 = q u ω t.1 := by
+        q u ω r.val = q u ω t.val := by
     filter_upwards [hAllFields, hAllCanonical] with ω hFields hPaths
     intro r t u
     calc
-      q u ω r.1 = rightmostCocyclePath (fun x y => F r x y ω) u :=
+      q u ω r.val = rightmostCocyclePath (fun x y => F r x y ω) u :=
         (hPaths r u).symm
       _ = rightmostCocyclePath (fun x y => F t x y ω) u := by
         congr 1
         funext x y
         exact hFields r t x y
-      _ = q u ω t.1 := hPaths t u
+      _ = q u ω t.val := hPaths t u
   obtain ⟨s₀, hs₀⟩ : D.Nonempty := hDDense.nonempty
   let r₀ : D := ⟨s₀, hs₀⟩
   let C := F r₀

@@ -64,19 +64,19 @@ theorem matrixSimpleSpectrum_exists_eigenbasis (n : ℕ) (G : Matrix (Fin n) (Fi
                                                                                hcard)).symm
   let eig : Fin n → ℂ := fun i => e i
   have hinj : Function.Injective eig := Subtype.val_injective.comp e.injective
-  have heigen (i : Fin n) : Module.End.HasEigenvalue G.toLin' (eig i) := by
+  have heigen (i : Fin n) : Module.End.HasEigenvalue G.mulVecLin (eig i) := by
     apply Module.End.hasEigenvalue_iff_mem_spectrum.mpr
-    rw [Matrix.spectrum_toLin', Matrix.mem_spectrum_iff_isRoot_charpoly]
+    rw [Matrix.spectrum_mulVecLin, Matrix.mem_spectrum_iff_isRoot_charpoly]
     exact (Polynomial.mem_roots G.charpoly_monic.ne_zero).mp
       (Multiset.mem_toFinset.mp (e i).property)
   choose r hr using fun i => (heigen i).exists_hasEigenvector
-  have hli := Module.End.eigenvectors_linearIndependent' G.toLin' eig hinj r hr
+  have hli := Module.End.eigenvectors_linearIndependent' G.mulVecLin eig hinj r hr
   let b := basisOfLinearIndependentOfCardEqFinrank' r hli
     (by simp [Module.finrank_fintype_fun_eq_card])
   refine ⟨eig, b, hinj, fun i => ?_⟩
   have hb : ⇑b = r := coe_basisOfLinearIndependentOfCardEqFinrank' r hli _
   rw [congr_fun hb i]
-  simpa only [Matrix.toLin'_apply] using (hr i).apply_eq_smul
+  simpa only [Matrix.mulVecLin_apply] using (hr i).apply_eq_smul
 
 theorem matrixGaussian_exists_eigenbasis_ae (n : ℕ) :
     ∀ᵐ G ∂matrixGaussianMeasure n,
@@ -102,26 +102,32 @@ theorem matrixBasisLeftVector_biorthogonal {n : ℕ}
     (b : Module.Basis (Fin n) ℂ (Fin n → ℂ)) (j k : Fin n) :
     star (matrixBasisLeftVector b j) ⬝ᵥ b k = if j = k then 1 else 0 := by
   rw [matrixBasisLeftVector_dot]
-  simp [Module.Basis.coord_apply, Finsupp.single_apply, eq_comm]
+  simp [Module.Basis.coord_apply, Finsupp.single_apply]
 
 theorem matrixBasisLeftVector_left_eigenvector {n : ℕ}
     (G : Matrix (Fin n) (Fin n) ℂ) (eig : Fin n → ℂ)
     (b : Module.Basis (Fin n) ℂ (Fin n → ℂ))
     (hG : ∀ i, G *ᵥ b i = eig i • b i) (j : Fin n) :
     star (matrixBasisLeftVector b j) ᵥ* G = eig j • star (matrixBasisLeftVector b j) := by
-  have hc : (b.coord j).comp G.toLin' = eig j • b.coord j := by
+  have hc : (b.coord j).comp G.mulVecLin = eig j • b.coord j := by
     apply b.ext
     intro k
-    simp only [LinearMap.comp_apply, Matrix.toLin'_apply, hG, map_smul,
-      LinearMap.smul_apply, smul_eq_mul]
+    change b.coord j (G *ᵥ b k) = eig j * b.coord j (b k)
+    rw [hG k, map_smul, smul_eq_mul]
     by_cases h : j = k
-    · subst k; simp [Module.Basis.coord_apply]
-    · simp [Module.Basis.coord_apply, h]
-  ext k
+    · subst k
+      rfl
+    · have hcoord : b.coord j (b k) = 0 := by
+        simpa only [matrixBasisLeftVector_dot, ite_eq_right h] using
+          matrixBasisLeftVector_biorthogonal b j k
+      simp only [hcoord, mul_zero]
+  funext k
   have he := congrArg (fun f : (Fin n → ℂ) →ₗ[ℂ] ℂ => f (Pi.single k 1)) hc
-  simp only [LinearMap.comp_apply, Matrix.toLin'_apply, LinearMap.smul_apply,
-    smul_eq_mul, ← matrixBasisLeftVector_dot] at he
-  simpa [Matrix.dotProduct_mulVec, Matrix.vecMul, dotProduct, Pi.single_apply] using he
+  change b.coord j (G *ᵥ Pi.single k 1) = eig j * b.coord j (Pi.single k 1) at he
+  rw [← matrixBasisLeftVector_dot b j (G *ᵥ Pi.single k 1),
+    ← matrixBasisLeftVector_dot b j (Pi.single k 1), Matrix.dotProduct_mulVec] at he
+  change (star (matrixBasisLeftVector b j) ᵥ* G) k = eig j * (star (matrixBasisLeftVector b j)) k
+  simpa only [dotProduct_single_one] using he
 
 /-- The normalized biorthogonal left/right eigenvectors used in the matrix
 lift exist for every simple-spectrum matrix. -/

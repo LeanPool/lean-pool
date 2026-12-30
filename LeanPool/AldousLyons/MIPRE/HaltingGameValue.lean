@@ -50,7 +50,7 @@ reduction is Mathlib's `Computable`.
 namespace HaltingGameValue
 
 /- The Loewner order on matrices (`0 ≤ A ↔ A.PosSemidef`) is scoped. -/
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 /-! ## POVMs -/
 

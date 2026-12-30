@@ -288,7 +288,7 @@ theorem wustholz_count {D : Fin 2 → ℕ} {ι : Type*} [DecidableEq ι] (Dv : �
   have hΨ : ∀ f, Ψ f = ∑ a, (f a : B) * qprod Q (idx a) := fun f => by
     simp [Ψ, LinearMap.sum_apply]
   have hEJ : ∀ x : E, (x : B) ∈ J → (x : B) = 0 := fun x hx =>
-    (Submodule.mem_bot K).mp (hpE ▸ ⟨⟨hx, x.2.2⟩, x.2⟩)
+    (Submodule.mem_bot K).mp (hpE ▸ ⟨⟨hx, x.property.2⟩, x.property⟩)
   have hzero : ∀ f, Ψ f ∈ A → f = 0 := fun f hf => by
     have := indep_mod Dv hQ hδ hA idx hidx hcard (fun a => (f a : B)) (fun a => hEJ (f a))
       (hΨ f ▸ hf)
@@ -302,7 +302,7 @@ theorem wustholz_count {D : Fin 2 → ℕ} {ι : Type*} [DecidableEq ι] (Dv : �
     rintro _ ⟨f, rfl⟩
     rw [hΨ]
     refine Submodule.sum_mem _ fun a _ => ?_
-    have h1 : (f a : B) ∈ F := (f a).2.2
+    have h1 : (f a : B) ∈ F := (f a).property.2
     have h2 := qprod_mem_FLE hQdeg (idx a)
     have h3 := mul_mem_FLE K h1 h2
     rw [← add_smul] at h3
@@ -345,7 +345,8 @@ theorem wustholz {D : Fin 2 → ℕ} {ℓ : ℕ} (Dv : Fin ℓ → Derivation K 
     have : Multiset.card (idx a) = ∑ i, (a i : ℕ) := by
       simp only [idx, Multiset.card_sum, Multiset.card_nsmul, Multiset.card_singleton, mul_one]
     rw [this]
-    calc ∑ i, (a i : ℕ) ≤ ∑ _i : Fin ℓ, k := Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.mp (a i).2
+    calc ∑ i, (a i : ℕ) ≤ ∑ _i : Fin ℓ, k :=
+        Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.mp (a i).isLt
       _ = ℓ * k := by simp
       _ ≤ S0 := hk
   have := wustholz_count Dv hQ hδ hQdeg hA idx hidx hcard t

@@ -189,8 +189,8 @@ theorem exists_preRadial_spokes (hR : Γ.R.Finite) :
         refine subset_antisymm (spoke_inter_points hub hhub ρ x L s hρ hLr hjs) ?_
         obtain ⟨φ, hφ0, hφ1⟩ := hL j hjs
         rintro y (rfl | rfl)
-        · exact ⟨hφ0 ▸ (φ 0).2, Or.inr ⟨_, hρ j hjs, rfl⟩⟩
-        · exact ⟨hφ1 ▸ (φ 1).2, Or.inl (hx j hjs)⟩
+        · exact ⟨hφ0 ▸ (φ 0).property, Or.inr ⟨_, hρ j hjs, rfl⟩⟩
+        · exact ⟨hφ1 ▸ (φ 1).property, Or.inl (hx j hjs)⟩
       rw [hcl, hLV, pair_comm] at heq
       have hnot : ∀ r ∈ Γ.R, hub r ∉ Γ.V := fun r hr hv =>
         not_mem_U_of_region hr (hhub r hr) (V_subset_U' hv)

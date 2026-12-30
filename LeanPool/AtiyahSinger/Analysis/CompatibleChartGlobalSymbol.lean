@@ -122,23 +122,6 @@ theorem isAtlasGlobalSymbol_of_mem_maximalAtlas {m : ℝ}
         exact hx ⟨C x, hz, C.left_inv hvalid.1.1⟩
       simp [g, image_eq_zero_of_notMem_tsupport hcut]
     · exact dite_eq_right hvalid
-  -- On an open set, equality of the original functions gives all actual mixed derivatives.
-  have congrSymbol {V : Set X} (hV : IsOpen V) {r q : ℕ} (p q : SymbolFunction n r q)
-      (hp : IsSymbol V m p) (hpq : ∀ x ∈ V, ∀ ξ, p x ξ = q x ξ) :
-      IsSymbol V m q := by
-    refine ⟨hp.1.congr (fun z hz ↦ (hpq z.1 hz.1 z.2).symm), ?_⟩
-    intro C hCV hC i j
-    obtain ⟨B, hB, hbound⟩ := hp.2 C hCV hC i j
-    refine ⟨B, hB, ?_⟩
-    intro x hx ξ
-    have hnear : (fun y ↦ iteratedFDeriv ℝ j (p y) ξ) =ᶠ[nhds x]
-        (fun y ↦ iteratedFDeriv ℝ j (q y) ξ) := by
-      filter_upwards [hV.mem_nhds (hCV hx)] with y hy
-      rw [funext (hpq y hy)]
-    have hder := (hnear.iteratedFDeriv ℝ i).eq_of_nhds
-    change ‖iteratedFDeriv ℝ i _ x‖ ≤ _
-    rw [← hder]
-    exact hbound x hx ξ
   let p₀ : SymbolFunction n (A.rank Din.frameIndex) (B.rank Dout.frameIndex) := fun z ξ ↦
     ((Dout.cutoff z * Din.cutoff z : ℝ) : ℂ) • a z ξ
   have hp₀ : IsSymbol Set.univ m p₀ := by
@@ -197,8 +180,9 @@ theorem isAtlasGlobalSymbol_of_mem_maximalAtlas {m : ℝ}
       A.contDiffOn_coordChangeL_comp e Din.frameIndex V c.symm hcV
         (fun y hy ↦ ⟨hy.1.1.2, hy.2.1.2⟩)
     refine ⟨V, hV, hzV, Set.inter_subset_left,
-      congrSymbol hV _ p (isSymbol_matrixSymbol V hV m _ hpt R₀ S₀ hR hS) ?_⟩
-    intro y hy η
+      IsSymbol.congr_on hV (isSymbol_matrixSymbol V hV m _ hpt R₀ S₀ hR hS) ?_⟩
+    intro y hy
+    funext η
     -- The frequency change is the adjoint derivative of precisely this chart transition.
     have hfreq : covectorInChart C (c.symm y)
         (covectorFromChart c (c.symm y) η) =
@@ -267,7 +251,7 @@ theorem isAtlasGlobalSymbol_of_mem_maximalAtlas {m : ℝ}
     intro u
     simp only [matrixSymbol, ContinuousLinearMap.comp_apply, cotangentSymbol, p₀,
       smul_apply, map_smul, hin, hout]
-    simp only [p, atlasGlobalSymbolInChart, dite_eq_left hframes, g,
+    simp only [atlasGlobalSymbolInChart, dite_eq_left hframes, g,
       dite_eq_left hvalid, hfreq, LinearMap.coe_toContinuousLinearMap',
       LinearMap.comp_apply, LinearMap.smul_apply, map_smul]
     rfl
@@ -277,8 +261,9 @@ theorem isAtlasGlobalSymbol_of_mem_maximalAtlas {m : ℝ}
       (c.continuousOn_symm.mono hUtarget).isOpen_inter_preimage hU
         hK.isClosed.isOpen_compl
     refine ⟨V, hV, ⟨hz, hzK⟩, Set.inter_subset_left,
-      congrSymbol hV 0 p (isSymbol_zero V m) ?_⟩
-    intro y hy η
+      IsSymbol.congr_on hV (isSymbol_zero V m) ?_⟩
+    intro y hy
+    funext η
     change 0 = atlasGlobalSymbolInChart A B g c e f y η
     simp [atlasGlobalSymbolInChart, hzero (c.symm y) hy.2]
 

@@ -23,7 +23,7 @@ private theorem options_shift_inLayer (L : ℕ) (hL : 1 ≤ L) (i k s : ℤ) (e 
     InLayer L (i + k) (edgeShift (vtx (k * L) s) e) ↔ InLayer L i e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change (¬ (x.1 + k * L = y.1 + k * L ∧ (L : ℤ) ∣ min (x.1 + k * L) (y.1 + k * L)) ∧
         min (x.1 + k * L) (y.1 + k * L) / (L : ℤ) = i + k) ↔
       (¬ (x.1 = y.1 ∧ (L : ℤ) ∣ min x.1 y.1) ∧ min x.1 y.1 / (L : ℤ) = i)
@@ -37,7 +37,7 @@ private theorem options_shift_midpoint (a b : ℤ) (e : Edge 1) :
       ((edgeMidpoint e).1 + (a : ℝ), (edgeMidpoint e).2 + (b : ℝ)) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change ((((x.1 + a + (y.1 + a) : ℤ) : ℝ) / 2),
         (((x.2 0 + b + (y.2 0 + b) : ℤ) : ℝ) / 2)) =
       ((((x.1 + y.1 : ℤ) : ℝ) / 2) + a, (((x.2 0 + y.2 0 : ℤ) : ℝ) / 2) + b)
@@ -60,7 +60,7 @@ private theorem options_edgeShift_comp (a b c d : ℤ) (e : Edge 1) :
     edgeShift (vtx a b) (edgeShift (vtx c d) e) = edgeShift (vtx (c + a) (d + b)) e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     apply Subtype.ext
     change s((x + vtx c d) + vtx a b, (y + vtx c d) + vtx a b) =
       s(x + vtx (c + a) (d + b), y + vtx (c + a) (d + b))
@@ -81,7 +81,7 @@ theorem modLayer_edgeShift (L : ℕ) (hL : 1 ≤ L) (t : ℝ) (d : ℕ) (i k s :
     rw [options_edgeShift_comp, add_neg_cancel, add_neg_cancel]
     obtain ⟨f, hf⟩ := f
     induction f using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       apply Subtype.ext
       change s(x + vtx 0 0, y + vtx 0 0) = s(x, y)
       have hzero : vtx 0 0 = 0 := rfl

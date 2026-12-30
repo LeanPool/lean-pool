@@ -77,7 +77,7 @@ half-open interval `(θ, γ']`, because the translated truncation at a residual 
 supremum `0`. -/
 private theorem exists_mem_support_Ioc_of_lt_of_mem_residualPointSet
     (b : SeriesWithOrdinalValueAboveOne K) {θ γ' : ℝ} (hγ' : γ' ∈ residualPointSet b)
-    (hθ : θ < γ') : ∃ y ∈ (b.1 : K⟦ℝ⟧).support, θ < y ∧ y ≤ γ' := by
+    (hθ : θ < γ') : ∃ y ∈ (b.val : K⟦ℝ⟧).support, θ < y ∧ y ≤ γ' := by
   have hsup := supportSup_translatedTruncation_eq_zero_of_mem_residualPointSet hγ'
   have hLUB := (HahnSeries.Nonpositive.supportSup_eq_coe_iff.mp hsup).2
   have hcut : θ - γ' < 0 := sub_neg.mpr hθ
@@ -94,8 +94,8 @@ private theorem exists_mem_support_Ioc_of_lt_of_mem_residualPointSet
 negative support of that truncation has supremum `0`. -/
 private theorem exists_mem_support_Ioo_of_lt_of_one_lt_ordinalValue
     (b : SeriesWithOrdinalValueAboveOne K) {θ γ' : ℝ}
-    (hγ' : 1 < ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ')) (hθ : θ < γ') :
-    ∃ y ∈ (b.1 : K⟦ℝ⟧).support, θ < y ∧ y < γ' := by
+    (hγ' : 1 < ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ')) (hθ : θ < γ') :
+    ∃ y ∈ (b.val : K⟦ℝ⟧).support, θ < y ∧ y < γ' := by
   have hLUB := isLUB_negativeSupport_zero_of_one_lt_ordinalValue hγ'
   have hcut : θ - γ' < 0 := sub_neg.mpr hθ
   obtain ⟨δ, hδ, hδabove, _⟩ := hLUB.exists_between hcut
@@ -113,11 +113,11 @@ order type at least the residual value: it is a final segment of the support bel
 those have order type at least the value of the translated truncation at `γ'`. -/
 private theorem residualValue_le_orderType_of_isRelUpperSet_support_Ioo
     (b : SeriesWithOrdinalValueAboveOne K) {η γ' : ℝ} (hγ' : γ' ∈ residualPointSet b)
-    {C : Set ℝ} (hC : IsRelUpperSet C (· ∈ (b.1 : K⟦ℝ⟧).support ∩ Set.Ioo η γ'))
+    {C : Set ℝ} (hC : IsRelUpperSet C (· ∈ (b.val : K⟦ℝ⟧).support ∩ Set.Ioo η γ'))
     (hCne : C.Nonempty) :
     b.residualValue.val ≤
-      ((b.1 : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType := by
-  have hC' : IsRelUpperSet C (· ∈ (b.1 : K⟦ℝ⟧).support ∩ Set.Iio γ') := by
+      ((b.val : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hC hx).1.1).orderType := by
+  have hC' : IsRelUpperSet C (· ∈ (b.val : K⟦ℝ⟧).support ∩ Set.Iio γ') := by
     intro a ha
     obtain ⟨haB, hup⟩ := hC ha
     refine ⟨⟨haB.1, haB.2.2⟩, ?_⟩
@@ -125,7 +125,7 @@ private theorem residualValue_le_orderType_of_isRelUpperSet_support_Ioo
     exact hup had ⟨hd.1, haB.2.1.trans_le had, hd.2⟩
   have hbound :=
     le_orderType_of_le_ordinalValue_translatedTruncation_of_isRelUpperSet_supportBelow
-      (b.1 : K⟦ℝ⟧) γ' (ρ := b.residualValue.val)
+      (b.val : K⟦ℝ⟧) γ' (ρ := b.residualValue.val)
       (by rw [(mem_residualPointSet_iff.mp hγ').2]; simp) hC' hCne
   exact hbound.trans_eq (Set.IsPWO.orderType_proof_irrel _ _)
 
@@ -139,24 +139,24 @@ private theorem residualValue_mul_le_orderType_negativeSupportTail_of_eq_one
     {l : Ordinal} (hl : Order.IsSuccLimit l) (γ : l.ToType → ℝ) (hγmono : StrictMono γ)
     (hγtail : ∀ i, γ i ∈ residualPointTail b η) :
     b.residualValue.val * l ≤
-      ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType := by
+      ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType := by
   have hγX : ∀ i, γ i ∈ residualPointSet b := fun i ↦
     residualPointTail_subset_residualPointSet b η (hγtail i)
   have hγneg : ∀ i, γ i < 0 := fun i ↦ residualPointSet_subset_Iio b (hγX i)
   have hγη : ∀ i, η < γ i := fun i ↦ (mem_residualPointTail_iff.mp (hγtail i)).2
   set B : l.ToType → Set ℝ :=
-    fun i ↦ (b.1 : K⟦ℝ⟧).support ∩ Set.Ioc η (γ i) with hBdef
+    fun i ↦ (b.val : K⟦ℝ⟧).support ∩ Set.Ioc η (γ i) with hBdef
   have hB : ∀ i, (B i).IsPWO := fun _ ↦
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono Set.inter_subset_left
-  have hUnionSub : (⋃ i, B i) ⊆ negativeSupportTail b.1 η := by
+    (b.val : K⟦ℝ⟧).isPWO_support.mono Set.inter_subset_left
+  have hUnionSub : (⋃ i, B i) ⊆ negativeSupportTail b.val η := by
     intro x hx
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
     exact mem_negativeSupportTail_iff.mpr
       ⟨hi.1, hi.2.1, hi.2.2.trans_lt (hγneg i)⟩
   have hUnion : (⋃ i, B i).IsPWO :=
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono
-      (hUnionSub.trans (negativeSupportTail_subset_support b.1 η))
+    (b.val : K⟦ℝ⟧).isPWO_support.mono
+      (hUnionSub.trans (negativeSupportTail_subset_support b.val η))
   have hsep : ∀ {i j : l.ToType}, i < j → ∃ y ∈ B j, ∀ x ∈ B i, x < y := by
     intro i j hij
     obtain ⟨y, hy, hγiy, hyγj⟩ :=
@@ -177,8 +177,8 @@ private theorem residualValue_mul_le_orderType_negativeSupportTail_of_eq_one
   calc b.residualValue.val * l
       ≤ hUnion.orderType :=
         Set.IsPWO.mul_le_orderType_iUnion_of_isSuccLimit hl B hB hsep hfinal hUnion
-    _ ≤ ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-          (negativeSupportTail_subset_support b.1 η)).orderType :=
+    _ ≤ ((b.val : K⟦ℝ⟧).isPWO_support.mono
+          (negativeSupportTail_subset_support b.val η)).orderType :=
         hUnion.orderType_mono _ hUnionSub
 
 /-- The ordered-union estimate of Berarducci, Lemma 4.7, for residual value above one. Given a
@@ -192,28 +192,28 @@ private theorem residualValue_mul_le_orderType_negativeSupportTail_of_one_lt
     {l : Ordinal} (hl : Order.IsSuccLimit l) (γ : l.ToType → ℝ) (hγmono : StrictMono γ)
     (hγtail : ∀ i, γ i ∈ residualPointTail b η) :
     b.residualValue.val * l ≤
-      ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType := by
+      ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType := by
   have hγX : ∀ i, γ i ∈ residualPointSet b := fun i ↦
     residualPointTail_subset_residualPointSet b η (hγtail i)
   have hγneg : ∀ i, γ i < 0 := fun i ↦ residualPointSet_subset_Iio b (hγX i)
   have hγη : ∀ i, η < γ i := fun i ↦ (mem_residualPointTail_iff.mp (hγtail i)).2
-  have hvalueOne : ∀ i, 1 < ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) (γ i)) := by
+  have hvalueOne : ∀ i, 1 < ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) (γ i)) := by
     intro i
     rw [(mem_residualPointSet_iff.mp (hγX i)).2]
     exact h1ρ
   set B : l.ToType → Set ℝ :=
-    fun i ↦ (b.1 : K⟦ℝ⟧).support ∩ Set.Ioo η (γ i) with hBdef
+    fun i ↦ (b.val : K⟦ℝ⟧).support ∩ Set.Ioo η (γ i) with hBdef
   have hB : ∀ i, (B i).IsPWO := fun _ ↦
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono Set.inter_subset_left
-  have hUnionSub : (⋃ i, B i) ⊆ negativeSupportTail b.1 η := by
+    (b.val : K⟦ℝ⟧).isPWO_support.mono Set.inter_subset_left
+  have hUnionSub : (⋃ i, B i) ⊆ negativeSupportTail b.val η := by
     intro x hx
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
     exact mem_negativeSupportTail_iff.mpr
       ⟨hi.1, hi.2.1, hi.2.2.trans (hγneg i)⟩
   have hUnion : (⋃ i, B i).IsPWO :=
-    (b.1 : K⟦ℝ⟧).isPWO_support.mono
-      (hUnionSub.trans (negativeSupportTail_subset_support b.1 η))
+    (b.val : K⟦ℝ⟧).isPWO_support.mono
+      (hUnionSub.trans (negativeSupportTail_subset_support b.val η))
   have hsep : ∀ {i j : l.ToType}, i < j → ∃ y ∈ B j, ∀ x ∈ B i, x < y := by
     intro i j hij
     obtain ⟨y, hy, hγiy, hyγj⟩ :=
@@ -228,8 +228,8 @@ private theorem residualValue_mul_le_orderType_negativeSupportTail_of_one_lt
   calc b.residualValue.val * l
       ≤ hUnion.orderType :=
         Set.IsPWO.mul_le_orderType_iUnion_of_isSuccLimit hl B hB hsep hfinal hUnion
-    _ ≤ ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-          (negativeSupportTail_subset_support b.1 η)).orderType :=
+    _ ≤ ((b.val : K⟦ℝ⟧).isPWO_support.mono
+          (negativeSupportTail_subset_support b.val η)).orderType :=
         hUnion.orderType_mono _ hUnionSub
 
 /-- The ordered-union estimate for a residual-point tail: the residual value times the ordinary
@@ -239,13 +239,13 @@ private theorem residualValue_mul_residualPointTail_orderType_le
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO)
     {η : ℝ} (hη : η < 0) :
     b.residualValue.val * (residualPointTail_isPWO b η hX).orderType ≤
-      ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType := by
+      ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType := by
   classical
   have hlimit := residualPointTail_orderType_isSuccLimit b hX hη
   obtain ⟨e⟩ := (residualPointTail_isPWO b η hX).nonempty_orderIso_toType
-  have hγmono : StrictMono fun i ↦ (e i).1 := fun i j hij ↦ e.strictMono hij
-  have hγtail : ∀ i, (e i).1 ∈ residualPointTail b η := fun i ↦ (e i).2
+  have hγmono : StrictMono fun i ↦ (e i).val := fun i j hij ↦ e.strictMono hij
+  have hγtail : ∀ i, (e i).val ∈ residualPointTail b η := fun i ↦ (e i).property
   rcases (Order.one_le_iff_ne_zero.mpr b.residualValue_ne_zero).lt_or_eq with hρ | hρ
   · exact residualValue_mul_le_orderType_negativeSupportTail_of_one_lt b hρ hlimit _
       hγmono hγtail
@@ -259,8 +259,8 @@ multiplication by the nonzero residual value is strictly increasing. -/
 theorem residualPointTail_orderType_le
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO)
     {η : ℝ} (hη : η < 0)
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val) :
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val) :
     (residualPointTail_isPWO b η hX).orderType ≤ b.principalValue.val := by
   have hρpos : 0 < b.residualValue.val := by
     rw [pos_iff_ne_zero]
@@ -284,7 +284,7 @@ private theorem exists_isLUB_orderType_inter_Iio_eq_of_isSuccLimit
   set hI := hS.mono (s := I) Set.inter_subset_left with hIpwo
   have hIot : hI.orderType = κ := hxot
   have hIne : I.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hempty
     have hzero : hI.orderType = 0 := hI.orderType_eq_zero.mpr hempty
     rw [hIot] at hzero
@@ -325,15 +325,15 @@ truncation at `γ`. -/
 private theorem ordinalValue_translatedTruncation_val_le_of_orderType_inter_Iio_eq
     (b : SeriesWithOrdinalValueAboveOne K) {η γ : ℝ} {ρ α : Ordinal}
     (hρ0 : 0 < ρ) (hρlimit : Order.IsSuccLimit ρ) (hγ0 : γ ≤ 0)
-    (hIot : (((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).mono
-      (s := negativeSupportTail b.1 η ∩ Set.Iio γ) Set.inter_subset_left).orderType =
+    (hIot : (((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).mono
+      (s := negativeSupportTail b.val η ∩ Set.Iio γ) Set.inter_subset_left).orderType =
         ρ * (α + 1)) :
-    (ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ)).val ≤ ρ := by
+    (ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ)).val ≤ ρ := by
   classical
-  set S := negativeSupportTail b.1 η with hSdef
-  set hS := ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-    (negativeSupportTail_subset_support b.1 η)) with hSpwo
+  set S := negativeSupportTail b.val η with hSdef
+  set hS := ((b.val : K⟦ℝ⟧).isPWO_support.mono
+    (negativeSupportTail_subset_support b.val η)) with hSpwo
   set I := S ∩ Set.Iio γ with hIdef
   set hI := hS.mono (s := I) Set.inter_subset_left with hIpwo
   have hsucc : ρ * α < ρ * (α + 1) :=
@@ -370,7 +370,7 @@ private theorem ordinalValue_translatedTruncation_val_le_of_orderType_inter_Iio_
       (by rw [hIciwot]; exact hρlimit) hwT
     exact ⟨z, by rw [hCeq]; exact ⟨hz.1, hwz⟩⟩
   have hCupper : IsRelUpperSet (S ∩ Set.Ioo w γ)
-      (· ∈ (b.1 : K⟦ℝ⟧).support ∩ Set.Iio γ) := by
+      (· ∈ (b.val : K⟦ℝ⟧).support ∩ Set.Iio γ) := by
     rintro a ⟨haS, hwa, haγ⟩
     refine ⟨⟨(mem_negativeSupportTail_iff.mp haS).1, haγ⟩, ?_⟩
     rintro d had ⟨hdsupp, hdγ⟩
@@ -378,11 +378,11 @@ private theorem ordinalValue_translatedTruncation_val_le_of_orderType_inter_Iio_
       ⟨hdsupp, lt_of_lt_of_le (mem_negativeSupportTail_iff.mp haS).2.1 had,
         lt_of_lt_of_le hdγ hγ0⟩, lt_of_lt_of_le hwa had, hdγ⟩
   refine (ordinalValue_translatedTruncation_le_orderType_of_isRelUpperSet_supportBelow
-    (b.1 : K⟦ℝ⟧) γ hCupper hCne).trans ?_
+    (b.val : K⟦ℝ⟧) γ hCupper hCne).trans ?_
   have hCsub : S ∩ Set.Ioo w γ ⊆ I ∩ Set.Ici w := by
     rw [hCeq]
     exact fun y hy ↦ ⟨hy.1, Set.mem_Ici.mpr (le_of_lt hy.2)⟩
-  calc ((b.1 : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hCupper hx).1.1).orderType
+  calc ((b.val : K⟦ℝ⟧).isPWO_support.mono fun _ hx ↦ (hCupper hx).1.1).orderType
       ≤ (hI.mono (s := I ∩ Set.Ici w) Set.inter_subset_left).orderType :=
         Set.IsPWO.orderType_mono _ _ hCsub
     _ = ρ := hIciwot
@@ -396,16 +396,16 @@ first summand strictly smaller; so the value of the translated truncation at `γ
 private theorem le_ordinalValue_translatedTruncation_of_isLUB_of_orderType_inter_Iio_eq
     (b : SeriesWithOrdinalValueAboveOne K) {η γ : ℝ} {ρ α : Ordinal}
     (hρprin : Ordinal.IsAdditivelyPrincipal ρ)
-    (hLUB : IsLUB (negativeSupportTail b.1 η ∩ Set.Iio γ) γ)
-    (hIot : (((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).mono
-      (s := negativeSupportTail b.1 η ∩ Set.Iio γ) Set.inter_subset_left).orderType =
+    (hLUB : IsLUB (negativeSupportTail b.val η ∩ Set.Iio γ) γ)
+    (hIot : (((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).mono
+      (s := negativeSupportTail b.val η ∩ Set.Iio γ) Set.inter_subset_left).orderType =
         ρ * (α + 1)) :
-    NatOrdinal.of ρ ≤ ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) := by
+    NatOrdinal.of ρ ≤ ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) := by
   classical
-  set S := negativeSupportTail b.1 η with hSdef
-  set hS := ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-    (negativeSupportTail_subset_support b.1 η)) with hSpwo
+  set S := negativeSupportTail b.val η with hSdef
+  set hS := ((b.val : K⟦ℝ⟧).isPWO_support.mono
+    (negativeSupportTail_subset_support b.val η)) with hSpwo
   set I := S ∩ Set.Iio γ with hIdef
   set hI := hS.mono (s := I) Set.inter_subset_left with hIpwo
   let : WellFoundedLT I := hI.isWF
@@ -428,19 +428,19 @@ attained, and the two value bounds at the supremum pin the translated truncation
 exactly `v_J^r(b)`. -/
 theorem exists_residualPoint_orderType_eq
     (b : SeriesWithOrdinalValueAboveOne K) {η : ℝ}
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val)
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val)
     (hρ : 1 < b.residualValue) (i : b.principalValue.val.ToType) :
     ∃ γ : ℝ, γ ∈ residualPointTail b η ∧
-      (((b.1 : K⟦ℝ⟧).isPWO_support.mono
-          (negativeSupportTail_subset_support b.1 η)).mono
-        (s := negativeSupportTail b.1 η ∩ Set.Iio γ) Set.inter_subset_left).orderType
+      (((b.val : K⟦ℝ⟧).isPWO_support.mono
+          (negativeSupportTail_subset_support b.val η)).mono
+        (s := negativeSupportTail b.val η ∩ Set.Iio γ) Set.inter_subset_left).orderType
         = b.residualValue.val *
         (Ordinal.typein (α := b.principalValue.val.ToType) (· < ·) i + 1) := by
   classical
-  set S := negativeSupportTail b.1 η with hSdef
-  set hS := ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-    (negativeSupportTail_subset_support b.1 η)) with hSpwo
+  set S := negativeSupportTail b.val η with hSdef
+  set hS := ((b.val : K⟦ℝ⟧).isPWO_support.mono
+    (negativeSupportTail_subset_support b.val η)) with hSpwo
   set ρ := b.residualValue.val with hρdef
   set α := Ordinal.typein (α := b.principalValue.val.ToType) (· < ·) i with hαdef
   have hρprin : Ordinal.IsAdditivelyPrincipal ρ := b.residualValue_isAdditivelyPrincipal
@@ -461,7 +461,7 @@ theorem exists_residualPoint_orderType_eq
     exists_isLUB_orderType_inter_Iio_eq_of_isSuccLimit hS hκlimit hκlt
   have hγneg : γ < 0 := hγx.trans_lt (mem_negativeSupportTail_iff.mp hxS).2.2
   have hγη : η < γ := lt_of_lt_of_le (mem_negativeSupportTail_iff.mp hy.1).2.1 (hLUB.1 hy)
-  have hveq : ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) = b.residualValue := by
+  have hveq : ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) = b.residualValue := by
     apply NatOrdinal.val.injective
     refine le_antisymm
       (ordinalValue_translatedTruncation_val_le_of_orderType_inter_Iio_eq b hρ0 hρlimit
@@ -477,24 +477,24 @@ private theorem principalValue_le_of_exists_residualPoint
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO) {η : ℝ}
     (g : b.principalValue.val.ToType → Ordinal) (hg : StrictMono g)
     (h : ∀ i, ∃ γ : ℝ, γ ∈ residualPointTail b η ∧
-      ((((b.1 : K⟦ℝ⟧).isPWO_support.mono
-          (negativeSupportTail_subset_support b.1 η)).mono
-        (s := negativeSupportTail b.1 η ∩ Set.Iio γ) Set.inter_subset_left)).orderType = g i) :
+      ((((b.val : K⟦ℝ⟧).isPWO_support.mono
+          (negativeSupportTail_subset_support b.val η)).mono
+        (s := negativeSupportTail b.val η ∩ Set.Iio γ) Set.inter_subset_left)).orderType = g i) :
     b.principalValue.val ≤ (residualPointTail_isPWO b η hX).orderType := by
   classical
   choose f hf hfot using h
-  set hS := ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-    (negativeSupportTail_subset_support b.1 η)) with hSpwo
+  set hS := ((b.val : K⟦ℝ⟧).isPWO_support.mono
+    (negativeSupportTail_subset_support b.val η)) with hSpwo
   have hmono : StrictMono f := by
     intro i j hij
     by_contra hle
     rw [not_lt] at hle
-    have hsub : negativeSupportTail b.1 η ∩ Set.Iio (f j) ⊆
-        negativeSupportTail b.1 η ∩ Set.Iio (f i) :=
+    have hsub : negativeSupportTail b.val η ∩ Set.Iio (f j) ⊆
+        negativeSupportTail b.val η ∩ Set.Iio (f i) :=
       fun y hy ↦ ⟨hy.1, lt_of_lt_of_le hy.2 hle⟩
     have hcmp := Set.IsPWO.orderType_mono
-      (hS.mono (s := negativeSupportTail b.1 η ∩ Set.Iio (f j)) Set.inter_subset_left)
-      (hS.mono (s := negativeSupportTail b.1 η ∩ Set.Iio (f i)) Set.inter_subset_left) hsub
+      (hS.mono (s := negativeSupportTail b.val η ∩ Set.Iio (f j)) Set.inter_subset_left)
+      (hS.mono (s := negativeSupportTail b.val η ∩ Set.Iio (f i)) Set.inter_subset_left) hsub
     rw [hfot i, hfot j] at hcmp
     exact absurd hcmp (not_le.mpr (hg hij))
   have hrange : Set.range f ⊆ residualPointTail b η := by
@@ -510,8 +510,8 @@ private theorem principalValue_le_of_exists_residualPoint
 
 theorem principalValue_le_residualPointTail_orderType_of_one_lt
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO) {η : ℝ}
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val)
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val)
     (hρ : 1 < b.residualValue) :
     b.principalValue.val ≤ (residualPointTail_isPWO b η hX).orderType := by
   have hρ0 : 0 < b.residualValue.val := by
@@ -530,18 +530,18 @@ theorem principalValue_le_residualPointTail_orderType_of_one_lt
 
 theorem exists_residualPoint_orderType_eq_of_residualValue_eq_one
     (b : SeriesWithOrdinalValueAboveOne K) {η : ℝ}
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val)
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val)
     (hρ : b.residualValue = 1) (i : b.principalValue.val.ToType) :
     ∃ γ : ℝ, γ ∈ residualPointTail b η ∧
-      (((b.1 : K⟦ℝ⟧).isPWO_support.mono
-          (negativeSupportTail_subset_support b.1 η)).mono
-        (s := negativeSupportTail b.1 η ∩ Set.Iio γ) Set.inter_subset_left).orderType
+      (((b.val : K⟦ℝ⟧).isPWO_support.mono
+          (negativeSupportTail_subset_support b.val η)).mono
+        (s := negativeSupportTail b.val η ∩ Set.Iio γ) Set.inter_subset_left).orderType
         = Ordinal.typein (α := b.principalValue.val.ToType) (· < ·) i + 1 := by
   classical
-  set S := negativeSupportTail b.1 η with hSdef
-  set hS := ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-    (negativeSupportTail_subset_support b.1 η)) with hSpwo
+  set S := negativeSupportTail b.val η with hSdef
+  set hS := ((b.val : K⟦ℝ⟧).isPWO_support.mono
+    (negativeSupportTail_subset_support b.val η)) with hSpwo
   set α := Ordinal.typein (α := b.principalValue.val.ToType) (· < ·) i with hαdef
   have hαπ : α < b.principalValue.val := Ordinal.typein_lt_self i
   have hπlimit : Order.IsSuccLimit b.principalValue.val :=
@@ -558,7 +558,7 @@ theorem exists_residualPoint_orderType_eq_of_residualValue_eq_one
     by_contra hcon
     push Not at hcon
     have hne : T.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hempty
       have := hT.orderType_eq_zero.mpr hempty
       rw [hTot] at this
@@ -573,19 +573,19 @@ theorem exists_residualPoint_orderType_eq_of_residualValue_eq_one
     exact Order.not_isSuccLimit_succ α this
   obtain ⟨z, hzT, hzmax⟩ := hTmax
   have hzy : z < y := hzT.2
-  have hgap : ∀ u : ℝ, z < u → u < y → u ∉ (b.1 : K⟦ℝ⟧).support := by
+  have hgap : ∀ u : ℝ, z < u → u < y → u ∉ (b.val : K⟦ℝ⟧).support := by
     intro u hzu huy hu
     have huS : u ∈ S := mem_negativeSupportTail_iff.mpr
       ⟨hu, lt_trans (mem_negativeSupportTail_iff.mp hzT.1).2.1 hzu,
         lt_trans huy (mem_negativeSupportTail_iff.mp hyS).2.2⟩
     exact absurd (hzmax u ⟨huS, huy⟩) (not_le.mpr hzu)
-  have hycoeff : (b.1 : K⟦ℝ⟧).coeff y ≠ 0 :=
+  have hycoeff : (b.val : K⟦ℝ⟧).coeff y ≠ 0 :=
     (HahnSeries.mem_support _ _).mp (mem_negativeSupportTail_iff.mp hyS).1
   have hyneg : y < 0 := (mem_negativeSupportTail_iff.mp hyS).2.2
   have hyη : η < y := (mem_negativeSupportTail_iff.mp hyS).2.1
-  have hnear : translatedTruncation (b.1 : K⟦ℝ⟧) y ∈ nearConstantSubgroup K := by
+  have hnear : translatedTruncation (b.val : K⟦ℝ⟧) y ∈ nearConstantSubgroup K := by
     refine mem_nearConstantSubgroup_iff_exists_germ_eq_constant.mpr
-      ⟨(b.1 : K⟦ℝ⟧).coeff y, ?_⟩
+      ⟨(b.val : K⟦ℝ⟧).coeff y, ?_⟩
     refine toGerm_eq_toGerm_iff_exists_coeff_eq.mpr
       ⟨z - y, by linarith, fun δ hδlow hδ0 ↦ ?_⟩
     rw [coeff_translatedTruncation, ite_eq_left hδ0, HahnSeries.Nonpositive.coe_C]
@@ -595,14 +595,14 @@ theorem exists_residualPoint_orderType_eq_of_residualValue_eq_one
       by_contra hne
       exact hgap (y + δ) (by linarith) (by linarith)
         ((HahnSeries.mem_support _ _).mpr hne)
-  have hnotJ : translatedTruncation (b.1 : K⟦ℝ⟧) y ∉
+  have hnotJ : translatedTruncation (b.val : K⟦ℝ⟧) y ∉
       HahnSeries.Nonpositive.negativeMonomialIdeal K := by
     intro hmem
     have hzero := constantCoeff_eq_zero_of_mem_negativeMonomialIdeal hmem
     rw [HahnSeries.Nonpositive.constantCoeff_apply, coeff_translatedTruncation,
       ite_eq_left le_rfl] at hzero
     exact hycoeff (by simpa using hzero)
-  have hveq : ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) y) = b.residualValue := by
+  have hveq : ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) y) = b.residualValue := by
     rw [hρ]
     exact ordinalValue_of_mem_nearConstantSubgroup_of_not_mem_negativeMonomialIdeal hnear hnotJ
   exact ⟨y, mem_residualPointTail_iff.mpr
@@ -610,8 +610,8 @@ theorem exists_residualPoint_orderType_eq_of_residualValue_eq_one
 
 theorem principalValue_le_residualPointTail_orderType_of_eq_one
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO) {η : ℝ}
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val)
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val)
     (hρ : b.residualValue = 1) :
     b.principalValue.val ≤ (residualPointTail_isPWO b η hX).orderType := by
   refine principalValue_le_of_exists_residualPoint b hX
@@ -628,8 +628,8 @@ tail has ordinary order type exactly the principal value. -/
 theorem residualPointTail_orderType_eq
     (b : SeriesWithOrdinalValueAboveOne K) (hX : (residualPointSet b).IsPWO)
     {η : ℝ} (hη : η < 0)
-    (hstable : ((b.1 : K⟦ℝ⟧).isPWO_support.mono
-        (negativeSupportTail_subset_support b.1 η)).orderType = (ordinalValue b.1).val) :
+    (hstable : ((b.val : K⟦ℝ⟧).isPWO_support.mono
+        (negativeSupportTail_subset_support b.val η)).orderType = (ordinalValue b.val).val) :
     (residualPointTail_isPWO b η hX).orderType = b.principalValue.val := by
   refine le_antisymm (residualPointTail_orderType_le b hX hη hstable) ?_
   rcases (Order.one_le_iff_ne_zero.mpr b.residualValue_ne_zero).lt_or_eq with hρ | hρ
@@ -643,7 +643,7 @@ theorem residualPointTail_orderType_eventually
     ∀ᶠ η in nhdsWithin (0 : ℝ) (Set.Iio 0),
       (residualPointTail_isPWO b η hX).orderType = b.principalValue.val := by
   obtain ⟨η₀, hη₀, hstable⟩ :=
-    exists_forall_later_negativeSupportTail_orderType_eq_ordinalValue b.1 b.2
+    exists_forall_later_negativeSupportTail_orderType_eq_ordinalValue b.val b.property
   rw [eventually_nhdsLT_iff_exists]
   exact ⟨η₀, hη₀, fun ξ hlow hhigh ↦
     residualPointTail_orderType_eq b hX hhigh (hstable ξ hlow hhigh)⟩

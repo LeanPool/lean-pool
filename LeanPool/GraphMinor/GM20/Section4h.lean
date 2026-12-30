@@ -472,10 +472,8 @@ theorem replaceSet_succ_subset {𝓕₁ : Set (UnlabeledPatchwork α β)} (ha : 
     have hA₀le : ∀ g (hg : g ∈ F'), A₀.toHypergraph ≤ (complement P₁.G (A g)
         (h.isComplemented (hF'F hg))).toHypergraph := fun g hg ↦
       h.loc.le_complement hA₀mem (mem_image_of_mem A (hF'F hg)) (hdup g hg).symm
-    have hF'G : ∀ g ∈ F', g ∉ P₁.G.edgeSet := fun g hg ↦
-      Set.disjoint_left.mp h.disj (hF'F hg)
-    have hF'A : ∀ g ∈ F', g ∉ A₀.edgeSet := fun g hg hgA ↦
-      hF'G g hg (hA₀.le.edgeSet_subset hgA)
+    have hF'G : ∀ g ∈ F', g ∉ P₁.G.edgeSet := fun g hg ↦ Set.disjoint_left.mp h.disj (hF'F hg)
+    have hF'A : ∀ g ∈ F', g ∉ A₀.edgeSet := fun g hg hgA ↦ hF'G g hg (hA₀.le.edgeSet_subset hgA)
     have hloc' : IsRootedLocation P₁.G (A '' F') := h.loc.mono (image_mono hF'F)
     have hXle : (X.G.toHypergraph.deleteEdges F') ≤ P₁.G.toHypergraph := by
       refine ⟨?_, ?_, ?_⟩

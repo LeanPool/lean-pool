@@ -277,7 +277,7 @@ theorem cubeSetAtOneL2_ae (y : Vec d) (n : ℤ) :
     ∀ᵐ x ∂volumeMeasureOn (cubeSetAt y n), cubeSetAtOneL2 y n x = 1 := by
   filter_upwards [boundedMeasurableToScalarL2_coeFn
       (isOpenBoundedConvexDomain_cubeSetAt y n)
-      ((measurable_cubeSetAtOneDatum y n).comp measurable_subtype_coe)
+      ((measurable_cubeSetAtOneDatum y n).comp measurable_subtypeVal)
       (fun z => abs_cubeSetAtOneDatum_le y n z),
     ae_restrict_mem (isOpen_cubeSetAt y n).measurableSet] with x hx hmem
   rw [cubeSetAtOneL2, partDatumL2, hx, domainExtension_of_mem hmem]

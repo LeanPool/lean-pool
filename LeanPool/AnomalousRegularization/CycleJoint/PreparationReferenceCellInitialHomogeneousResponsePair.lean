@@ -286,7 +286,7 @@ theorem windowCover_constructed_homogeneous_retained_linear_endpoint_all_moments
         (_W : ChartWeights G v ta (tb - ta) ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -436,16 +436,12 @@ theorem windowCover_constructed_homogeneous_retained_linear_endpoint_all_moments
   classical
   subst rstar
   obtain ⟨Z, u0, w0, hbase⟩ := windowCover_frozen_homogeneous_family_linearMap
-    hΛ hζ hφ cov Kslot hKslot ic ta tb ht hwindow hgsmall hg0 hlength ϖ hϖCover V₀
-    hf
+    hΛ hζ hφ cov Kslot hKslot ic ta tb ht hwindow hgsmall hg0 hlength ϖ hϖCover V₀ hf
   have hbase' : ∀ ξ, IsPlaneChainFrom (geometryScalarData 2 (fun t _ => M t))
       (fun _ i => Kslot i) ta tb v (fun _ i => V₀ ξ i) (fun _ _ _ => 0)
-      (fun _ i => u0 ξ i) (fun _ i => w0 ξ i) := by
-    intro ξ
-    simpa only [hMcenter, hGCell, hvCell, windowCoverCellMetric] using (hbase ξ).1
-  have hZ : ∀ ξ i, PlaneTimeAllMomentRepresents (E := h i) (Kslot i + 1) ϖ (ρs / ocEpsilon q Λ m) 0
-      (volume.restrict (Set.Icc ta tb)) (Z ξ i) (w0 ξ i) := by
-    exact fun ξ => (hbase ξ).2.1
+      (fun _ i => u0 ξ i) (fun _ i => w0 ξ i) :=
+    fun ξ => by simpa only [hMcenter, hGCell, hvCell, windowCoverCellMetric] using (hbase ξ).1
+  have hZ (ξ : X) := (hbase ξ).2.1
   refine ⟨u0, w0, Z, hbase', hZ, ?_⟩
   exact hendpoint (ι := ι) (h := h)
     α q Λ m ζfast hζ Φ hφ ν B tA tZ ρs g g0 strain B₀ lam Cb qJ l₀ Pcover y₀ cov

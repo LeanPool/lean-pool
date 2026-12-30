@@ -170,7 +170,7 @@ private theorem simplexOrientation_split (n : ℕ)
   · apply ULift.ext
     funext i
     change _ - _ = _
-    simp only [LinearEquiv.coe_coe, ULift.moduleEquiv_apply]
+    simp only [LinearEquiv.coe_toLinearMap, ULift.moduleEquiv_apply]
     rw [simplexOrientation_coordinates (n + 1) t i.succ,
       simplexOrientation_coordinates (n + 1) t 0]
     simp only [Fin.succ_zero_eq_one]
@@ -230,6 +230,14 @@ private theorem simplexOrientation_faceSuccessor (n : ℕ)
     simp only [Nat.cast_add, Nat.cast_one]
     nlinarith [Nat.cast_nonneg (α := ℝ) n]
   · exact Or.inr (fun h ↦ hz (congrArg ULift.down h))
+
+private theorem relativeSingularChainsProjection_natural_int
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (a : C(X, Y)) {B : Set X} {D : Set Y} (ha : Set.MapsTo a B D) :
+    relativeSingularChainsProjection ℤ B ≫ relativeSingularChainsMap ℤ a ha =
+      (singularChainsFunctor ℤ).map (TopCat.ofHom a) ≫
+        relativeSingularChainsProjection ℤ D := by
+  simp [relativeSingularChainsProjection, relativeSingularChainsMap, cokernel.map]
 
 /-- The actual local suspension sends the original positive simplex to the smaller simplex. -/
 theorem realOrientationCycle_suspension (n : ℕ) :
@@ -295,12 +303,6 @@ theorem realOrientationCycle_suspension (n : ℕ) :
     (realOrientationSimplex b)
   let πA := relativeSingularChainsProjection ℤ A
   let z₂ := πA.f (n + 1) (S.ιChainComplex (R := singularCoefficient ℤ) σ (ULift.up 1))
-  have hprojection {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-      (a : C(X, Y)) {B : Set X} {D : Set Y} (ha : Set.MapsTo a B D) :
-      relativeSingularChainsProjection ℤ B ≫ relativeSingularChainsMap ℤ a ha =
-        (singularChainsFunctor ℤ).map (TopCat.ofHom a) ≫
-          relativeSingularChainsProjection ℤ D := by
-    simp [relativeSingularChainsProjection, relativeSingularChainsMap, cokernel.map]
   have hgen {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
       (a : C(X, Y)) (k : ℕ)
       (τ : (TopCat.toSSet.obj (TopCat.of X)).obj (op ⦋k⦌)) :
@@ -321,7 +323,7 @@ theorem realOrientationCycle_suspension (n : ℕ) :
     have hmap := congrArg (fun a ↦ a.f (n + 1)
       ((TopCat.toSSet.obj (TopCat.of V)).ιChainComplex
         (R := singularCoefficient ℤ) (realOrientationSimplex b) (ULift.up 1)))
-      (hprojection f hf)
+      (relativeSingularChainsProjection_natural_int f hf)
     change F.f (n + 1) ((relativeSingularChainsProjection ℤ _).f (n + 1) _) =
       πP.f (n + 1) (((singularChainsFunctor ℤ).map (TopCat.ofHom f)).f (n + 1) _) at hmap
     rw [hgen] at hmap
@@ -334,7 +336,7 @@ theorem realOrientationCycle_suspension (n : ℕ) :
   -- The zeroth face is the same smaller simplex at height one.
   have hface₀ : S.δ 0 σ =
       (TopCat.toSSet.map (TopCat.ofHom
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, W)).comp g))).app (op ⦋n⦌)
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, W)).comp g))).app (op ⦋n⦌)
           (realOrientationSimplex c) := by
     apply ((TopCat.of W).toSSetObjEquiv (op ⦋n⦌)).injective
     apply ContinuousMap.ext
@@ -360,7 +362,7 @@ theorem realOrientationCycle_suspension (n : ℕ) :
     let τ := ((TopCat.of A).toSSetObjEquiv (op ⦋n⦌)).symm
       (⟨fun t ↦ ⟨face t, hmem t⟩, face.continuous.subtype_mk _⟩ :
         C(StdSimplex ℝ (Fin (n + 1)), A))
-    let a : C(A, W) := ⟨Subtype.val, continuous_subtype_val⟩
+    let a : C(A, W) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hτ : (TopCat.toSSet.map (TopCat.ofHom a)).app (op ⦋n⦌) τ = S.δ i.succ σ := rfl
     rw [← hτ, ← SSet.ι_chainComplexMap_f]
     erw [Category.assoc]
@@ -369,7 +371,7 @@ theorem realOrientationCycle_suspension (n : ℕ) :
     change _ ≫ ((singularSubspaceChains ℤ A).f n ≫ πA.f n) = 0
     erw [hz, comp_zero]
   have hd : T.f.f n z₁.val = T.X₂.d (n + 1) n z₂ := by
-    let a : C(E, W) := (⟨Subtype.val, continuous_subtype_val⟩ : C(U, W)).comp g
+    let a : C(E, W) := (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, W)).comp g
     have ha : Set.MapsTo a (Set.ofPred (fun y : E ↦ y ≠ 0)) A := fun _ hy ↦ Or.inr hy
     have hcomp : G ≫ J ≫ T.f = relativeSingularChainsMap ℤ a ha := by
       dsimp only [G, J, T, euclideanLocalSuspensionTriple, relativeSingularTripleSequence]
@@ -378,7 +380,7 @@ theorem realOrientationCycle_suspension (n : ℕ) :
     have hmap := congrArg (fun l ↦ l.f n
       ((TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
         (R := singularCoefficient ℤ) (realOrientationSimplex c) (ULift.up 1)))
-      (hprojection a ha)
+      (relativeSingularChainsProjection_natural_int a ha)
     change (relativeSingularChainsMap ℤ a ha).f n
       ((relativeSingularChainsProjection ℤ _).f n _) =
         πA.f n (((singularChainsFunctor ℤ).map (TopCat.ofHom a)).f n _) at hmap

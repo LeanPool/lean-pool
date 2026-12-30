@@ -78,7 +78,7 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
     (hcard : m ≤ (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a v).card)
     (hb : 0 ≤ b)
     (hconf : ∀ (q : Fin n) (r : Fin (ℓ + 1)),
-      |x.1 q r + (clock r) ^ 2 +
+      |x.val q r + (clock r) ^ 2 +
         (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| ≤
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) :
     ∃ (s : ℕ) (hs : s + m ≤ n) (r : Fin (ℓ + 1)),
@@ -92,9 +92,9 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
           b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
         let L := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * m * i ^ (-(1 : ℝ) / 3) +
           2 * b * j ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
-        x.1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 ∈ Set.Icc (-A) (-A + L)) ∧
+        x.val ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 ∈ Set.Icc (-A) (-A + L)) ∧
       m ≤ 2 * coordinateJammed
-        (fun q : Fin m => x.1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2) δ := by
+        (fun q : Fin m => x.val ⟨s + q.val, by omega⟩ r + (clock r) ^ 2) δ := by
   -- Select the actual consecutive component rows and one of the cell clocks.
   obtain ⟨s, hs, r, hr, hrows, hjam⟩ := component_has_jammed_block_exact a x v hm hcard
   refine ⟨s, hs, r, hr, hrows, ?_, ?_⟩
@@ -136,19 +136,19 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
       omega
     rw [hfirst] at hf
     rw [hlast] at hl
-    have hlow : x.1 last r ≤ x.1 mid r := by
-      apply (x.2.2 r).antitone
+    have hlow : x.val last r ≤ x.val mid r := by
+      apply (x.property.2 r).antitone
       apply Fin.le_def.mpr
       dsimp [last, mid]
       omega
-    have hupp : x.1 mid r ≤ x.1 first r := by
-      apply (x.2.2 r).antitone
+    have hupp : x.val mid r ≤ x.val first r := by
+      apply (x.property.2 r).antitone
       apply Fin.le_def.mpr
       dsimp [first, mid]
       omega
     change - (K * i ^ ((2 : ℝ) / 3) + b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) ≤
-      x.1 mid r + (clock r) ^ 2 ∧
-      x.1 mid r + (clock r) ^ 2 ≤
+      x.val mid r + (clock r) ^ 2 ∧
+      x.val mid r + (clock r) ^ 2 ≤
       -(K * i ^ ((2 : ℝ) / 3) + b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) +
         (K * m * i ^ (-(1 : ℝ) / 3) + 2 * b * j ^ (-(1 : ℝ) / 3) * Real.log (k + 1))
     dsimp [K, B] at hwidth herr
@@ -167,17 +167,17 @@ open PathLaws.LastPassage.AiryBridgeRepresentationLaw (LegalFiber componentRows)
 of the full restriction in DV Proposition 5.9, (49). -/
 private theorem coordinateJammed_le_intervalConfiguration {m : ℕ} {t lo hi : ℝ}
     (hlohi : lo ≤ hi) (L : AiryIntervalSource t)
-    (labels : Fin m ↪ {j : ℕ // L.1 j t ∈ Icc lo hi}) (hm : 2 ≤ m) (δ : ℝ) :
-    coordinateJammed (fun q => L.1 (labels q).1 t) δ ≤
-      coordinateJammed (intervalConfiguration t lo hi hlohi L).2.1 δ := by
+    (labels : Fin m ↪ {j : ℕ // L.val j t ∈ Icc lo hi}) (hm : 2 ≤ m) (δ : ℝ) :
+    coordinateJammed (fun q => L.val (labels q).val t) δ ≤
+      coordinateJammed (intervalConfiguration t lo hi hlohi L).2.val δ := by
   classical
   let E := intervalRankEquiv t lo hi hlohi L
   let C := intervalConfiguration t lo hi hlohi L
-  let heights : Fin m → ℝ := fun q => L.1 (labels q).1 t
+  let heights : Fin m → ℝ := fun q => L.val (labels q).val t
   have hinj : Function.Injective heights :=
-    L.2.1.injective.comp (Subtype.val_injective.comp labels.injective)
+    L.property.1.injective.comp (Subtype.val_injective.comp labels.injective)
   -- Use the interval rank equivalence to put each selected height in the full restriction.
-  have hpoints : Finset.univ.image heights ⊆ Finset.univ.image C.2.1 := by
+  have hpoints : Finset.univ.image heights ⊆ Finset.univ.image C.2.val := by
     intro y hy
     obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hy
     let : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.mpr hm
@@ -189,14 +189,14 @@ private theorem coordinateJammed_le_intervalConfiguration {m : ℕ} {t lo hi : �
           (Subsingleton.elim p.2 p'.2)⟩
     let e := (pair.trans labels).trans E.symm.toEmbedding
     have hheight := intervalTupleEquiv_height t lo hi hlohi L 1 e (0, 0)
-    change L.1 (E (e (0, 0))).1 t = C.2.1 (e (0, 0)) at hheight
+    change L.val (E (e (0, 0))).val t = C.2.val (e (0, 0)) at hheight
     have hrank : E (e (0, 0)) = labels q := E.apply_symm_apply (labels q)
     rw [hrank] at hheight
     exact Finset.mem_image.mpr ⟨e (0, 0), Finset.mem_univ _, hheight.symm⟩
   -- Each jammed point keeps its distinct close neighbour in the larger set.
-  change coordinateJammed heights δ ≤ coordinateJammed C.2.1 δ
+  change coordinateJammed heights δ ≤ coordinateJammed C.2.val δ
   rw [coordinateJammed_eq_finset_card heights hinj,
-    coordinateJammed_eq_finset_card C.2.1 C.2.2.1.injective]
+    coordinateJammed_eq_finset_card C.2.val C.2.property.1.injective]
   apply Finset.card_le_card
   intro y hy
   obtain ⟨hy', z, hz, hne, hgap⟩ := Finset.mem_filter.mp hy
@@ -212,9 +212,9 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
     (clock : Fin (ℓ + 1) → ℝ)
     (physical : Ω → LineEnsemble)
     (centered : Ω → (r : Fin (ℓ + 1)) → AiryIntervalSource (clock r))
-    (hread : ∀ ω (q : Fin k) r, (x ω).1 q r = physical ω q.val (clock r))
+    (hread : ∀ ω (q : Fin k) r, (x ω).val q r = physical ω q.val (clock r))
     (hcenter : ∀ ω r (j : ℕ),
-      (centered ω r).1 j (clock r) = physical ω j (clock r) + (clock r) ^ 2)
+      (centered ω r).val j (clock r) = physical ω j (clock r) + (clock r) ^ 2)
     (hm : 6 ≤ m) (hb : 0 ≤ b) :
     let κ : ℝ := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3)
     let A (i : ℕ) := κ * (i : ℝ) ^ ((2 : ℝ) / 3) +
@@ -223,23 +223,23 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
       2 * b * (j : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
     {ω | ∃ v : Vertex k ℓ, m ≤ (componentRows (a ω) v).card} ⊆
     {ω | ∀ (q : Fin k) (r : Fin (ℓ + 1)),
-      |(x ω).1 q r + (clock r) ^ 2 + κ * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
+      |(x ω).val q r + (clock r) ^ 2 + κ * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)}ᶜ ∪
       ⋃ (q : {q : Fin k // m ≤ q.val + 1}) (r : Fin (ℓ + 1)),
-        let i := q.1.val + 1
+        let i := q.val.val + 1
         let j := i - m + 1
         {ω | m ≤ 2 * coordinateJammed
           (intervalConfiguration (clock r) (-A i) (-A i + L i j)
             (le_add_of_nonneg_right (by
               have hlog := Real.log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k))
               dsimp [L, κ, i, j]
-              positivity)) (centered ω r)).2.1 δ} := by
+              positivity)) (centered ω r)).2.val δ} := by
   classical
   intro κ A L ω hcomponent
   obtain ⟨v, hcard⟩ := hcomponent
   -- Keep the strict confinement event for the split and weaken only for localization.
   by_cases hconf : ∀ (q : Fin k) (r : Fin (ℓ + 1)),
-      |(x ω).1 q r + (clock r) ^ 2 +
+      |(x ω).val q r + (clock r) ^ 2 +
         (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
   · apply Or.inr
@@ -250,27 +250,27 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
     let last : {q : Fin k // m ≤ q.val + 1} :=
       ⟨⟨s + m - 1, by omega⟩, by change m ≤ s + m - 1 + 1; omega⟩
     refine mem_iUnion.mpr ⟨last, mem_iUnion.mpr ⟨r, ?_⟩⟩
-    let i := last.1.val + 1
+    let i := last.val.val + 1
     let j := i - m + 1
     have hi : i = s + m := by dsimp [i, last]; omega
     have hj : j = s + 1 := by dsimp only [j]; omega
     -- Read the selected coordinates as labels of the full centered ensemble.
     have hheight (q : Fin m) :
-        (centered ω r).1 (s + q.val) (clock r) =
-          (x ω).1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 := by
+        (centered ω r).val (s + q.val) (clock r) =
+          (x ω).val ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 := by
       rw [hcenter, hread]
     have hmem (q : Fin m) :
-        (centered ω r).1 (s + q.val) (clock r) ∈ Icc (-A i) (-A i + L i j) := by
+        (centered ω r).val (s + q.val) (clock r) ∈ Icc (-A i) (-A i + L i j) := by
       simpa only [A, L, κ, hi, hj, hheight] using hwindow q
     let labels (q : Fin m) :
-        {p : ℕ // (centered ω r).1 p (clock r) ∈ Icc (-A i) (-A i + L i j)} :=
+        {p : ℕ // (centered ω r).val p (clock r) ∈ Icc (-A i) (-A i + L i j)} :=
       ⟨s + q.val, hmem q⟩
     have hinj : Function.Injective labels := by
       intro q q' h
       apply Fin.ext
       exact Nat.add_left_cancel (congrArg Subtype.val h)
     have hjam' : m ≤ 2 * coordinateJammed (fun q : Fin m =>
-        (centered ω r).1 (s + q.val) (clock r)) δ := by
+        (centered ω r).val (s + q.val) (clock r)) δ := by
       simpa only [hheight] using hjam
     -- Transfer the count to the full interval and multiply its bound by two.
     exact hjam'.trans (Nat.mul_le_mul_left 2

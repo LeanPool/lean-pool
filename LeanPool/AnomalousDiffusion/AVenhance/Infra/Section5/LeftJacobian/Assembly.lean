@@ -61,59 +61,59 @@ theorem Assembly.asm_piola_mulVec_differentiableAt (hΦ : IsStreamSeq I Φ) (m :
 theorem Assembly.asm_transportFluxPlus_differentiableAt (hΦ : IsStreamSeq I Φ) (m : ℕ)
     (hm : 1 ≤ m) (κm : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hT : ContDiff ℝ 1 (T t)) (x : Vec 2)
     (hG : ∀ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x)
+      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x)
     (hr46 : DifferentiableAt ℝ (r46Flux I hΦ m κm T t) x) :
     DifferentiableAt ℝ (transportFluxPlus I hΦ m κm T t) x := by
   classical
   have hfun : transportFluxPlus I hΦ m κm T t = fun y =>
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          (flowGradK I hΦ m q.1 t y).transpose * (I.flux κm m t - κm • 1)).mulVec
-            (G I hΦ m T (lIdx β I.Λ m q.1) t y))) + r46Flux I hΦ m κm T t y := by
+        I.xiMK m q.val t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
+          (flowGradK I hΦ m q.val t y).transpose * (I.flux κm m t - κm • 1)).mulVec
+            (G I hΦ m T (lIdx β I.Λ m q.val) t y))) + r46Flux I hΦ m κm T t y := by
     funext y
     exact transportFluxPlus_eq_selected I hΦ m hm κm T t hT y
   rw [hfun]
   refine DifferentiableAt.add ?_ hr46
   exact DifferentiableAt.fun_sum fun q hq =>
-    (Assembly.asm_piola_mulVec_differentiableAt I hΦ m q.1 t _ κm _ x (hG q hq)).fun_const_smul _
+    (Assembly.asm_piola_mulVec_differentiableAt I hΦ m q.val t _ κm _ x (hG q hq)).fun_const_smul _
 
 /-- The divergence of the coarse transport flux `V_tr` at `x`: the finite Piola sum of
 `ξ_q (κ I + F_qᵀ P) : ∇G_q` plus the transition remainder `R46`. -/
 theorem Assembly.asm_vecDiv_transportFluxPlus (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m) (κm : ℝ)
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hT : ContDiff ℝ 1 (T t)) (x : Vec 2)
     (hG : ∀ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x)
+      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x)
     (hr46 : DifferentiableAt ℝ (r46Flux I hΦ m κm T t) x) :
     vecDiv (transportFluxPlus I hΦ m κm T t) x =
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t *
+        I.xiMK m q.val t *
           frob (κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-            (flowGradK I hΦ m q.1 t x).transpose *
+            (flowGradK I hΦ m q.val t x).transpose *
               (I.flux κm m t - κm • (1 : Matrix (Fin 2) (Fin 2) ℝ)))
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x)) +
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x)) +
       R46 I hΦ m κm T t x := by
   classical
   set U := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset with hU
   set P : Matrix (Fin 2) (Fin 2) ℝ := I.flux κm m t - κm • 1 with hP
   let W : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun q y =>
     (κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-      (flowGradK I hΦ m q.1 t y).transpose * P).mulVec
-      (G I hΦ m T (lIdx β I.Λ m q.1) t y)
+      (flowGradK I hΦ m q.val t y).transpose * P).mulVec
+      (G I hΦ m T (lIdx β I.Λ m q.val) t y)
   have hW : ∀ q ∈ U, DifferentiableAt ℝ (W q) x := fun q hq =>
-    Assembly.asm_piola_mulVec_differentiableAt I hΦ m q.1 t P κm _ x (hG q hq)
+    Assembly.asm_piola_mulVec_differentiableAt I hΦ m q.val t P κm _ x (hG q hq)
   have hfun : transportFluxPlus I hΦ m κm T t = fun y =>
-      (∑ q ∈ U, I.xiMK m q.1 t • W q y) + r46Flux I hΦ m κm T t y := by
+      (∑ q ∈ U, I.xiMK m q.val t • W q y) + r46Flux I hΦ m κm T t y := by
     funext y
     exact transportFluxPlus_eq_selected I hΦ m hm κm T t hT y
-  have hsum : DifferentiableAt ℝ (fun y => ∑ q ∈ U, I.xiMK m q.1 t • W q y) x :=
+  have hsum : DifferentiableAt ℝ (fun y => ∑ q ∈ U, I.xiMK m q.val t • W q y) x :=
     DifferentiableAt.fun_sum fun q hq => (hW q hq).fun_const_smul _
   rw [hfun, vecDiv_add_of_hasFDerivAt hsum.hasFDerivAt hr46.hasFDerivAt,
-    vecDiv_finite_weighted_sum U (fun q => I.xiMK m q.1 t) W x
+    vecDiv_finite_weighted_sum U (fun q => I.xiMK m q.val t) W x
       (fun q hq => (hW q hq).hasFDerivAt)]
   congr 1
   apply Finset.sum_congr rfl
   intro q hq
-  rw [vecDiv_piola_mulVec I hΦ m q.1 t P κm _ x (hG q hq)]
+  rw [vecDiv_piola_mulVec I hΦ m q.val t P κm _ x (hG q hq)]
   rfl
 
 private theorem variantA_residual_identity_sel_of_expansions_chiErrorSplit1 :
@@ -135,21 +135,21 @@ private theorem variantA_residual_identity_sel_of_expansions_chiErrorSplit1 :
     := by
   intro β I Φ hΦ m hm κ T e t x hgradDivSplit U hchiError'
   have hsplit :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (I.chiTilde hΦ m κ q.1 t x)
-          ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+      (∑ q ∈ U, I.xiMK m q.val t *
+        vecDot (I.chiTilde hΦ m κ q.val t x)
+          ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
             (gradDiv (fun s y =>
               (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                   (spaceGrad (T s) y) + e s y) t x))) =
-        (∑ q ∈ U, I.xiMK m q.1 t *
-          vecDot (I.chiTilde hΦ m κ q.1 t x)
-            ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+        (∑ q ∈ U, I.xiMK m q.val t *
+          vecDot (I.chiTilde hΦ m κ q.val t x)
+            ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
               (gradDiv (fun s y =>
                 (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                     (spaceGrad (T s) y)) t x))) +
-          (∑ q ∈ U, I.xiMK m q.1 t *
-            vecDot (I.chiTilde hΦ m κ q.1 t x)
-              ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+          (∑ q ∈ U, I.xiMK m q.val t *
+            vecDot (I.chiTilde hΦ m κ q.val t x)
+              ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                 (gradDiv e t x))) := by
     rw [hgradDivSplit, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
@@ -157,16 +157,16 @@ private theorem variantA_residual_identity_sel_of_expansions_chiErrorSplit1 :
     simp [Matrix.mulVec_add, vecDot, Fin.sum_univ_two]
     ring
   have hK := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-    (fun q => vecDot (I.chiTilde hΦ m κ q.1 t x)
-      ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+    (fun q => vecDot (I.chiTilde hΦ m κ q.val t x)
+      ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
         (gradDiv (fun s y =>
           (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
               (spaceGrad (T s) y)) t x)))
   rw [hsplit]
   have hK' :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (I.chiTilde hΦ m κ q.1 t x)
-          ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+      (∑ q ∈ U, I.xiMK m q.val t *
+        vecDot (I.chiTilde hΦ m κ q.val t x)
+          ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
             (gradDiv (fun s y =>
               (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                   (spaceGrad (T s) y)) t x))) =
@@ -194,7 +194,7 @@ theorem variantA_residual_identity_sel_of_expansions
     (T : ℝ → Vec 2 → ℝ) (d e : ℝ → Vec 2 → Vec 2)
     (t : ℝ) (x : Vec 2) (S : Finset {k : ℤ // Odd k})
     (hS : S = (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset)
-    (hpartition : ∑ q ∈ S, I.xiMK m q.1 t = 1)
+    (hpartition : ∑ q ∈ S, I.xiMK m q.val t = 1)
     (hgradDivSplit :
       gradDiv (fun s y =>
         (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
@@ -207,13 +207,13 @@ theorem variantA_residual_identity_sel_of_expansions
           vecDot (streamVel (Φ (m - 1)) t x)
             (spaceGrad (I.ansatz hΦ m κ T t) x) =
         cutoff1 I hΦ m κ T t x +
-          (∑ q ∈ S, I.xiMK m q.1 t *
-            vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-              (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-              (G I hΦ m T (lIdx β I.Λ m q.1) t x)) +
-          (∑ q ∈ S, I.xiMK m q.1 t *
-            vecDot (I.chiTilde hΦ m κ q.1 t x)
-              ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+          (∑ q ∈ S, I.xiMK m q.val t *
+            vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+              (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+              (G I hΦ m T (lIdx β I.Λ m q.val) t x)) +
+          (∑ q ∈ S, I.xiMK m q.val t *
+            vecDot (I.chiTilde hΦ m κ q.val t x)
+              ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                 (gradDiv (fun s y =>
                   (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                     (spaceGrad (T s) y) + e s y) t x))) +
@@ -221,24 +221,24 @@ theorem variantA_residual_identity_sel_of_expansions
     (hdiffusion :
       vecDiv (fun y => (diffusionMatrix I hΦ m κ t y).mulVec
           (spaceGrad (I.ansatz hΦ m κ T t) y)) x =
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          frob (correctorFlux I hΦ m κ q.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-            (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m T (lIdx β I.Λ m q.1) t x)) -
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          frob (correctorFlux I hΦ m κ q.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+            (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m T (lIdx β I.Λ m q.val) t x)) -
         twistie3 I hΦ m κ T t x - normie1 I hΦ m κ T t x -
           normie2 I hΦ m κ T t x)
     (hT : ContDiff ℝ 1 (T t))
     (hG : ∀ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x)
+      DifferentiableAt ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x)
     (hr46 : DifferentiableAt ℝ (r46Flux I hΦ m κ T t) x)
     (hde : DifferentiableAt ℝ (fun y => d t y + e t y) x)
     (hAnsatz : ContDiffAt ℝ 2 (I.ansatz hΦ m κ T t) x) :
@@ -247,23 +247,23 @@ theorem variantA_residual_identity_sel_of_expansions
   subst S
   let U := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   have hdefect :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x)
-          (G I hΦ m T (lIdx β I.Λ m q.1) t x)) =
+      (∑ q ∈ U, I.xiMK m q.val t *
+        vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x)
+          (G I hΦ m T (lIdx β I.Λ m q.val) t x)) =
         -twistie4ND I hΦ m κ T t x := by
     have hbridge := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun q => vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-        (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x))
+      (fun q => vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+        (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x))
     calc
-      _ = ∑ q ∈ U, I.xiMK m q.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-            (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x) := by
+      _ = ∑ q ∈ U, I.xiMK m q.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+            (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x) := by
               apply Finset.sum_congr rfl
               intro q hq
               rw [Assembly.vecDot_comm']
-      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-            (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x) := by
+      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+            (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x) := by
               simpa [smul_eq_mul] using hbridge.symm
       _ = -twistie4ND I hΦ m κ T t x := by
         simp only [twistie4ND, neg_neg]
@@ -271,86 +271,67 @@ theorem variantA_residual_identity_sel_of_expansions
         intro q
         rfl
   have hpush :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x)
-          (G I hΦ m T (lIdx β I.Λ m q.1) t x)) =
+      (∑ q ∈ U, I.xiMK m q.val t *
+        vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x)
+          (G I hΦ m T (lIdx β I.Λ m q.val) t x)) =
         -twistie5ND I hΦ m κ T t x := by
     have hbridge := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun q => vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-        (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x))
+      (fun q => vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+        (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x))
     have hterm (q : {k : ℤ // Odd k}) :
-        correctorPushforwardMatrix I hΦ m q.1 t κ = fun y =>
-          (1 - (flowGradK I hΦ m q.1 t y).transpose) *
-            ((I.hatZetaML m (lIdx β I.Λ m q.1) t * I.zetaMK m q.1 t *
-                psi β I.Λ m q.1
-                  (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t y)) • sigmaMat +
-              κ • gradMatrix (fun z => I.chiMK κ m q.1 t z)
-                (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t y)) := by
+        correctorPushforwardMatrix I hΦ m q.val t κ = fun y =>
+          (1 - (flowGradK I hΦ m q.val t y).transpose) *
+            ((I.hatZetaML m (lIdx β I.Λ m q.val) t * I.zetaMK m q.val t *
+                psi β I.Λ m q.val
+                  (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t y)) • sigmaMat +
+              κ • gradMatrix (fun z => I.chiMK κ m q.val t z)
+                (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t y)) := by
       funext y
       simp [correctorPushforwardMatrix, correctorBaseMatrix, flowGradK,
         Ingredients.zetaProd]
     calc
-      _ = ∑ q ∈ U, I.xiMK m q.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-            (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x) := by
+      _ = ∑ q ∈ U, I.xiMK m q.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+            (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x) := by
               apply Finset.sum_congr rfl
               intro q hq
               rw [Assembly.vecDot_comm']
-      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t *
-          vecDot (G I hΦ m T (lIdx β I.Λ m q.1) t x)
-            (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x) := by
+      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t *
+          vecDot (G I hΦ m T (lIdx β I.Λ m q.val) t x)
+            (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x) := by
               simpa [smul_eq_mul] using hbridge.symm
       _ = -twistie5ND I hΦ m κ T t x := by
         simp [twistie5ND, hterm]
   have hchiTime := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-    (fun q => vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-      (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-      (G I hΦ m T (lIdx β I.Λ m q.1) t x))
+    (fun q => vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+      (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+      (G I hΦ m T (lIdx β I.Λ m q.val) t x))
   have hchiError := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-    (fun q => vecDot (I.chiTilde hΦ m κ q.1 t x)
-      ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+    (fun q => vecDot (I.chiTilde hΦ m κ q.val t x)
+      ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
         (gradDiv e t x)))
-  have hchiError' :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (I.chiTilde hΦ m κ q.1 t x)
-          ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
-            (gradDiv e t x))) =
-        ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t *
-          vecDot (I.chiTilde hΦ m κ q.1 t x)
-            ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
-              (gradDiv e t x)) := by
-    simpa [smul_eq_mul] using hchiError.symm
   have hchiErrorSplit :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (I.chiTilde hΦ m κ q.1 t x)
-          ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+      (∑ q ∈ U, I.xiMK m q.val t *
+        vecDot (I.chiTilde hΦ m κ q.val t x)
+          ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
             (gradDiv (fun s y =>
               (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                   (spaceGrad (T s) y) + e s y) t x))) =
         twistie1 I hΦ m κ T t x +
-          ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t *
-            vecDot (I.chiTilde hΦ m κ q.1 t x)
-              ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+          ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t *
+            vecDot (I.chiTilde hΦ m κ q.val t x)
+              ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                 (gradDiv e t x)) := by
     exact @variantA_residual_identity_sel_of_expansions_chiErrorSplit1 β I Φ hΦ m hm κ T e t x
-        hgradDivSplit hchiError'
-  have htimeFin :
-      (∑ q ∈ U, I.xiMK m q.1 t *
-        vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-          (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-          (G I hΦ m T (lIdx β I.Λ m q.1) t x)) =
-      ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t *
-        vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-          (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-          (G I hΦ m T (lIdx β I.Λ m q.1) t x) := by
-    simpa [smul_eq_mul] using hchiTime.symm
+        hgradDivSplit (by simpa only [smul_eq_mul] using hchiError.symm)
+  simp only [smul_eq_mul] at hchiTime
   have hdivSplit :
       vecDiv (fun y => transportFluxPlus I hΦ m κ T t y + d t y + e t y) x =
-        ((∑ q ∈ U, I.xiMK m q.1 t *
+        ((∑ q ∈ U, I.xiMK m q.val t *
           frob (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-            (flowGradK I hΦ m q.1 t x).transpose *
+            (flowGradK I hΦ m q.val t x).transpose *
               (I.flux κ m t - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)))
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x)) +
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x)) +
           R46 I hΦ m κ T t x) + vecDiv (fun y => d t y + e t y) x := by
     have hVtr := Assembly.asm_vecDiv_transportFluxPlus I hΦ m hm κ T t hT x hG hr46
     have hVdiff : DifferentiableAt ℝ (transportFluxPlus I hΦ m κ T t) x := by
@@ -361,28 +342,28 @@ theorem variantA_residual_identity_sel_of_expansions
       exact add_assoc _ _ _
     rw [hfun, vecDiv_add_of_hasFDerivAt hVdiff.hasFDerivAt hde.hasFDerivAt, hVtr]
   have hnorm :
-      (∑ q ∈ U, I.xiMK m q.1 t *
+      (∑ q ∈ U, I.xiMK m q.val t *
           frob (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-            (flowGradK I hΦ m q.1 t x).transpose *
+            (flowGradK I hΦ m q.val t x).transpose *
               (I.flux κ m t - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)))
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x)) -
-        (∑ q ∈ U, I.xiMK m q.1 t *
-          frob (correctorFlux I hΦ m κ q.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x)) =
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x)) -
+        (∑ q ∈ U, I.xiMK m q.val t *
+          frob (correctorFlux I hΦ m κ q.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x)) =
         normie3Sel I hΦ m κ T t x := by
     have hTsum := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
       (fun q => frob (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        (flowGradK I hΦ m q.1 t x).transpose *
+        (flowGradK I hΦ m q.val t x).transpose *
           (I.flux κ m t - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) -
-        correctorFlux I hΦ m κ q.1 t x)
-        (gradG I hΦ m T (lIdx β I.Λ m q.1) t x))
+        correctorFlux I hΦ m κ q.val t x)
+        (gradG I hΦ m T (lIdx β I.Λ m q.val) t x))
     have hfin : normie3Sel I hΦ m κ T t x =
-        ∑ q ∈ U, I.xiMK m q.1 t *
+        ∑ q ∈ U, I.xiMK m q.val t *
           frob (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-            (flowGradK I hΦ m q.1 t x).transpose *
+            (flowGradK I hΦ m q.val t x).transpose *
               (I.flux κ m t - κ • (1 : Matrix (Fin 2) (Fin 2) ℝ)) -
-            correctorFlux I hΦ m κ q.1 t x)
-            (gradG I hΦ m T (lIdx β I.Λ m q.1) t x) := by
+            correctorFlux I hΦ m κ q.val t x)
+            (gradG I hΦ m T (lIdx β I.Λ m q.val) t x) := by
       simpa [normie3Sel, smul_eq_mul] using hTsum
     rw [hfin, ← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
@@ -401,7 +382,7 @@ theorem variantA_residual_identity_sel_of_expansions
   change advDiffOp (streamVel (Φ m)) κ (I.ansatz hΦ m κ T) t x =
       nineTermsSel I hΦ m κ T d e t x + R46 I hΦ m κ T t x
   rw [hoperator', hmaterial, hdiffusion]
-  rw [hdefect, hpush, htimeFin, hchiErrorSplit, hdivSplit]
+  rw [hdefect, hpush, ← hchiTime, hchiErrorSplit, hdivSplit]
   simp only [nineTermsSel, tiny, flowGradK]
   simp only [flowGradK] at hnorm
   linear_combination hnorm

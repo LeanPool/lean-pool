@@ -88,7 +88,7 @@ theorem exists_mem_discInt_off (hS : IsSurface S) [ConnectedSpace S] {Δ : Set S
       obtain ⟨h1, h2⟩ := ih fun L' hL' => h L' (mem_insert_of_mem _ hL')
       obtain ⟨a, b, f, h0, h1'⟩ := h L (mem_insert _ _)
       have hLc : IsCompact L := by
-        have h3 := isCompact_range (continuous_subtype_val.comp f.continuous)
+        have h3 := isCompact_range (continuous_subtypeVal.comp f.continuous)
         rwa [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
       have hline : IsLineWithEnds (j '' L) (j a) (j b) := by
         refine ⟨f.trans (hj.isEmbedding.homeomorphImage L), ?_, ?_⟩
@@ -133,11 +133,11 @@ theorem exists_mem_discInt_off (hS : IsSurface S) [ConnectedSpace S] {Δ : Set S
 theorem exists_two_lines [T2Space S] {F : Set S} (hF : IsOArc F) :
     ∃ A B : Set S, (∃ a b, IsLineWithEnds A a b) ∧ (∃ a b, IsLineWithEnds B a b) ∧ F = A ∪ B := by
   obtain ⟨φ⟩ := id hF
-  have hne : (φ 1).1 ≠ (φ (-1)).1 := fun h => by
+  have hne : (φ 1).val ≠ (φ (-1)).val := fun h => by
     have := φ.injective (Subtype.ext h)
     have h' := congrArg (fun z : Circle => (z : ℂ)) this
     norm_num at h'
-  obtain ⟨A, B, hA, hB, hu, -⟩ := hF.lines (φ 1).2 (φ (-1)).2 hne
+  obtain ⟨A, B, hA, hB, hu, -⟩ := hF.lines (φ 1).property (φ (-1)).property hne
   exact ⟨A, B, ⟨_, _, hA⟩, ⟨_, _, hB⟩, hu.symm⟩
 
 /-- A subset of a finite union of lines. -/
@@ -214,7 +214,7 @@ theorem exists_obstructions (hS : IsSurface S) [ConnectedSpace S] (hns : ¬ IsSp
     ∀ i : Option (cuffs S), ∃ A : Set S, IsOArc A ∧ A ⊆ X ∧ ∃ f : C(Circle, S), range f = A ∧
       ∀ ψ : C(Circle, S), ClosedCurvesHomotopicIn univ f ψ →
         ∃ A' : Set S, IsOArc A' ∧ A' ⊆ range ψ ∧
-          ((i = none ∧ ¬ IsPlanar A') ∨ ∃ C : cuffs S, i = some C ∧ ¬ IsPlanarInCappedCuff C.1 A')
+          ((i = none ∧ ¬ IsPlanar A') ∨ ∃ C : cuffs S, i = some C ∧ ¬ IsPlanarInCappedCuff C.val A')
             := by
   have : CompactSpace S := hS.1
   have : T2Space S := hS.2.1
@@ -265,11 +265,11 @@ theorem isSolid_sUnion_of_finite (hS : IsSurface S) {𝒵 : Set (Set S)} (hf : �
 
 theorem isPathConnected_of_isOArc {F : Set S} (hF : IsOArc F) : IsPathConnected F := by
   obtain ⟨φ⟩ := id hF
-  have hrange : F = range (fun w : Circle => (φ w).1) := by
+  have hrange : F = range (fun w : Circle => (φ w).val) := by
     ext x
-    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).2⟩
+    exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).property⟩
   rw [hrange]
-  exact isPathConnected_range (continuous_subtype_val.comp φ.continuous)
+  exact isPathConnected_range (continuous_subtypeVal.comp φ.continuous)
 
 /-- Join finitely many `O`-arcs of a path-connected set by lines of this set. -/
 theorem exists_solid_join (hS : IsSurface S) {ι : Type*} [Finite ι] {i₀ : ι} {Y : Set S}
@@ -295,10 +295,10 @@ theorem exists_solid_join (hS : IsSurface S) {ι : Type*} [Finite ι] {i₀ : ι
       exact hu (isConnected_of_isOArc (hB i₀)).isPreconnected (.inl hb₀) ⟨hb₀, hb₀⟩
     · obtain ⟨f, h0, h1⟩ := id hl
       have hLc : IsPreconnected L := by
-        have h3 := isPreconnected_range (continuous_subtype_val.comp f.continuous)
+        have h3 := isPreconnected_range (continuous_subtypeVal.comp f.continuous)
         rwa [range_comp, f.surjective.range_eq, image_univ, Subtype.range_coe] at h3
-      have hb0L : b₀ ∈ L := h0 ▸ (f 0).2
-      have hbL : b ∈ L := h1 ▸ (f 1).2
+      have hb0L : b₀ ∈ L := h0 ▸ (f 0).property
+      have hbL : b ∈ L := h1 ▸ (f 1).property
       exact ⟨L, isThin_of_line hl, isSolid_of_isLineWithEnds hS hl, hL, hu hLc (.inl hb0L) ⟨hb0L,
         hbL⟩⟩
   choose P h1 h2 h3 h4 using hP
@@ -377,7 +377,7 @@ theorem exists_candidate_of_prune (hS : IsSurface S) [ConnectedSpace S]
   have hYp : IsPathConnected (m '' X₀) := (isPathConnected_of_solid hS hX₀s hX₀c).image' hmc
   -- The image of each `O`-arc is homotopic to it.
   have hB : ∀ i, ∃ B : Set S, IsOArc B ∧ B ⊆ m '' X₀ ∧
-      ((i = none ∧ ¬ IsPlanar B) ∨ ∃ C : cuffs S, i = some C ∧ ¬ IsPlanarInCappedCuff C.1 B) := by
+      ((i = none ∧ ¬ IsPlanar B) ∨ ∃ C : cuffs S, i = some C ∧ ¬ IsPlanarInCappedCuff C.val B) := by
     intro i
     have hfX : ∀ w, f i w ∈ X₀ := fun w => hAX₀ i (hfr i ▸ mem_range_self w)
     have hHc : Continuous fun q : Circle × 𝕀 => R (q.2, f i q.1) :=

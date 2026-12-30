@@ -113,7 +113,7 @@ private theorem local_continuous :
     ⟨p.val.2, (Set.mem_prod.mp p.property).2⟩
   have hpoint : Continuous point := by
     apply Continuous.subtype_mk
-    exact continuous_snd.comp continuous_subtype_val
+    exact continuous_snd.comp continuous_subtypeVal
   let x : D → ball := fun p => (diskMap r).symm (point p)
   have hx : Continuous x := (diskMap r).symm.continuous.comp hpoint
   let scaled : D → ball := fun p =>
@@ -121,12 +121,12 @@ private theorem local_continuous :
       scale_mem p.val.1 (Set.mem_prod.mp p.property).1 (x p)⟩
   have hscaled : Continuous scaled := by
     apply Continuous.subtype_mk
-    exact (continuous_fst.comp continuous_subtype_val).smul
-      (continuous_subtype_val.comp hx)
+    exact (continuous_fst.comp continuous_subtypeVal).smul
+      (continuous_subtypeVal.comp hx)
   let out : D → TileRealization (P.tile r) := fun p => (diskMap r) (scaled p)
   have hout : Continuous out := (diskMap r).continuous.comp hscaled
   have hval : Continuous (fun p : D => (out p).val) :=
-    continuous_subtype_val.comp hout
+    continuous_subtypeVal.comp hout
   apply hval.congr
   intro p
   have hp := Set.mem_prod.mp p.property
@@ -186,8 +186,8 @@ private theorem homotopy_continuous :
         translated_preimage a p.val.2 (Set.mem_prod.mp p.property).2⟩⟩
   have htoLocal : Continuous toLocal := by
     apply Continuous.subtype_mk
-    exact Continuous.prodMk (continuous_fst.comp continuous_subtype_val)
-      ((continuous_snd.comp continuous_subtype_val).sub continuous_const)
+    exact Continuous.prodMk (continuous_fst.comp continuous_subtypeVal)
+      ((continuous_snd.comp continuous_subtypeVal).sub continuous_const)
   have hlocal : Continuous
       (fun p : Dlocal => localHomotopy (rep a) p.val.1 p.val.2) :=
     continuousOn_iff_continuous_domRestrict.mp (local_continuous (rep a))

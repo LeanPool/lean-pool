@@ -117,38 +117,38 @@ theorem shd_off {j : ℕ} (hj : j ≤ q) {x u : ℝ}
   obtain ⟨i, h2 | h2⟩ := mem_iUnion.1 h1
   · refine hf ?_
     rcases i with i | i
-    · exact bsh_fill C i.1 h2
+    · exact bsh_fill C i.val h2
     · exact lit_fill C (yp_lit C _ h2)
   rcases i with i | i
   · -- a ray at another cusp
     have C' : Chain c (N + 1) n t t' ρ y := pred' C (by omega)
     have hl : Ld (Rb c) (f₁ n N t i) (z₁ c n N y i) := (slt₁ C).land i
-    have e2 : z₁ c n N y i = (f c)^[i.1 + (n (N + 1) - 1)] (y (N + 1)) := by
+    have e2 : z₁ c n N y i = (f c)^[i.val + (n (N + 1) - 1)] (y (N + 1)) := by
       rw [z₁, cu, Function.iterate_add_apply]
     rcases hd with hd | hd
     · have :=
-        L.star_strip hjm (j := i.1 + (n (N + 1) - 1)) (θ := f₁ n N t i) (by rwa [← e2])
+        L.star_strip hjm (j := i.val + (n (N + 1) - 1)) (θ := f₁ n N t i) (by rwa [← e2])
       rw [← e2] at this
       exact disjoint_left.1 this hd h2
     · rw [hd] at h2
-      refine ray_ray X (bsh_fill C i.1 ((slt₁ C).mem i)) (fun e => ?_) hl hα hu' h2
+      refine ray_ray X (bsh_fill C i.val ((slt₁ C).mem i)) (fun e => ?_) hl hα hu' h2
       exact
-        i.2.2
-          ((bsh_mem C' (cu_mem C' i.1)).1
+        i.property.2
+          ((bsh_mem C' (cu_mem C' i.val)).1
             (by change z₁ c n N y i ∈ _; rw [e]; exact (y_mem C).1))
   · -- a ray at the base point of another hole
-    obtain ⟨g1, g2, g3, g4⟩ := z_strip hq S i.1
+    obtain ⟨g1, g2, g3, g4⟩ := z_strip hq S i.val
     have hl : Ld (Rb c) (f₂ n N t i) (z₂ c n N y i) := H.land (Sum.inr i)
     have h3 := L.ray_strip g1.le g3 g2 hl h2
     rcases hd with hd | hd
     · rcases hj.eq_or_lt with rfl | hjq
-      · have h0 : 0 < i.1.val :=
-          Nat.pos_of_ne_zero fun h => i.2 (by rw [(ZMod.val_eq_zero _).1 h]; simp)
+      · have h0 : 0 < i.val.val :=
+          Nat.pos_of_ne_zero fun h => i.property (by rw [(ZMod.val_eq_zero _).1 h]; simp)
         refine disjoint_left.1 (strip_sec L (Nat.mul_pos hp h0) g1 (iter_α C _)) h3 ?_
         obtain ⟨z, hz, hz'⟩ := hd
         rw [← hz', ← hq]; exact L.maps hz
-      · have hne : n N * i.1.val ≠ n N * j := fun h =>
-          i.2
+      · have hne : n N * i.val.val ≠ n N * j := fun h =>
+          i.property
             (by
               have := Nat.eq_of_mul_eq_mul_left hp h
               have h' := congrArg (Nat.cast : ℕ → ZMod q) this

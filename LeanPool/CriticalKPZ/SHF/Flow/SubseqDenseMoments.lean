@@ -531,8 +531,7 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
   classical
   let ν : Measure (Configuration n × Configuration n) :=
     P.bind (fun ω => blockTupleMeasure n (B ω))
-  let κ : Measure (Configuration n × Configuration n) :=
-    volume.withDensity (Function.uncurry
+  let κ : Measure (Configuration n × Configuration n) := volume.withDensity (Function.uncurry
       (momentKernel n (ϑ - Real.eulerMascheroniConstant) (t - s)))
   intro f g
   let χ : C_c(Plane, ℝ) := RandomMeasure.vagueMassTest K m
@@ -549,11 +548,8 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
     exact mul_nonneg (NNReal.coe_nonneg _) ((RandomMeasure.vagueMassTest_spec K m).1 x)
   have hcompact := polymerSubseqLimit_compactTensor_moment_formula_of
     ϑ hPolymerMomentInput hFlatSixthMomentInput D hD hD0 ψ hψ P Z hZ n hn1 hn4 hsD htD hst fC gC
-  have hpairEq :
-      (fun ω => ∏ i : Fin n, ∫ p : Plane × Plane,
-        fC i p.1 * gC i p.2 ∂Z s t ω) =ᵐ[P]
-      fun ω => ∏ i : Fin n, ∫ p : Plane × Plane,
-        fC i p.1 * gC i p.2 ∂B ω := by
+  have hpairEq : (fun ω => ∏ i : Fin n, ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂Z s t ω) =ᵐ[P]
+      fun ω => ∏ i : Fin n, ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω := by
     filter_upwards [hBae] with ω hω
     apply Finset.prod_congr rfl
     intro i hi
@@ -567,11 +563,8 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
   have houterB : Integrable (fun ω => ∏ i : Fin n,
       ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω) P :=
     hcompact.2.1.congr hpairEq
-  have hmomentB :
-      (∫ ω, ∏ i : Fin n, ∫ p : Plane × Plane,
-        fC i p.1 * gC i p.2 ∂B ω ∂P) =
-      ∫ x : Configuration n, ∫ y : Configuration n,
-        (∏ i, fC i (x i)) *
+  have hmomentB : (∫ ω, ∏ i : Fin n, ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω ∂P) =
+      ∫ x : Configuration n, ∫ y : Configuration n, (∏ i, fC i (x i)) *
           (momentKernel n (ϑ - Real.eulerMascheroniConstant) (t - s) x y).toReal *
             ∏ i, gC i (y i) :=
     (integral_congr_ae hpairEq).symm.trans hcompact.2.2
@@ -581,47 +574,38 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
     (∏ i, (f i) (q.1 i) : NNReal) * ∏ i, (g i) (q.2 i)
   have hWmeas : Measurable W := by fun_prop
   have hHmeas : Measurable H := by fun_prop
-  have hfENN (i : Fin n) (x : Plane) :
-      ENNReal.ofReal (fC i x) =
+  have hfENN (i : Fin n) (x : Plane) : ENNReal.ofReal (fC i x) =
         ENNReal.ofReal (χ x) * (f i x : ℝ≥0∞) := by
     rw [hfC, ENNReal.ofReal_mul (NNReal.coe_nonneg (f i x))]
     simp only [ENNReal.ofReal_coe_nnreal, mul_comm]
-  have hgENN (i : Fin n) (x : Plane) :
-      ENNReal.ofReal (gC i x) =
+  have hgENN (i : Fin n) (x : Plane) : ENNReal.ofReal (gC i x) =
         ENNReal.ofReal (χ x) * (g i x : ℝ≥0∞) := by
     rw [hgC, ENNReal.ofReal_mul (NNReal.coe_nonneg (g i x))]
     simp only [ENNReal.ofReal_coe_nnreal, mul_comm]
-  have hfprod (x : Configuration n) :
-      (∏ i, ENNReal.ofReal (χ (x i))) * ∏ i, (f i) (x i) =
+  have hfprod (x : Configuration n) : (∏ i, ENNReal.ofReal (χ (x i))) * ∏ i, (f i) (x i) =
         ∏ i, ENNReal.ofReal (fC i (x i)) := by
     simp only [ENNReal.ofNNReal_finsetProd]
     rw [← Finset.prod_mul_distrib]
     apply Finset.prod_congr rfl
     intro i hi
     exact (hfENN i (x i)).symm
-  have hgprod (x : Configuration n) :
-      (∏ i, ENNReal.ofReal (χ (x i))) * ∏ i, (g i) (x i) =
+  have hgprod (x : Configuration n) : (∏ i, ENNReal.ofReal (χ (x i))) * ∏ i, (g i) (x i) =
         ∏ i, ENNReal.ofReal (gC i (x i)) := by
     simp only [ENNReal.ofNNReal_finsetProd]
     rw [← Finset.prod_mul_distrib]
     apply Finset.prod_congr rfl
     intro i hi
     exact (hgENN i (x i)).symm
-  have hWtimesH (q : Configuration n × Configuration n) :
-      W q * H q =
-        (∏ i, ENNReal.ofReal (fC i (q.1 i))) *
-          ∏ i, ENNReal.ofReal (gC i (q.2 i)) := by
+  have hWtimesH (q : Configuration n × Configuration n) : W q * H q =
+        (∏ i, ENNReal.ofReal (fC i (q.1 i))) * ∏ i, ENNReal.ofReal (gC i (q.2 i)) := by
     dsimp only [W, H]
     calc
-      ((∏ i, ENNReal.ofReal (χ (q.1 i))) *
-          ∏ i, ENNReal.ofReal (χ (q.2 i))) *
-        (((∏ i, (f i) (q.1 i) : NNReal) : ℝ≥0∞) *
-          ((∏ i, (g i) (q.2 i) : NNReal) : ℝ≥0∞)) =
+      ((∏ i, ENNReal.ofReal (χ (q.1 i))) * ∏ i, ENNReal.ofReal (χ (q.2 i))) *
+        (((∏ i, (f i) (q.1 i) : NNReal) : ℝ≥0∞) * ((∏ i, (g i) (q.2 i) : NNReal) : ℝ≥0∞)) =
           ((∏ i, ENNReal.ofReal (χ (q.1 i))) * ∏ i, (f i) (q.1 i)) *
             ((∏ i, ENNReal.ofReal (χ (q.2 i))) * ∏ i, (g i) (q.2 i)) := by ac_rfl
       _ = _ := by rw [hfprod, hgprod]
-  have htupleTest (ω : Ω) :
-      (∫⁻ q : Configuration n × Configuration n, W q * H q
+  have htupleTest (ω : Ω) : (∫⁻ q : Configuration n × Configuration n, W q * H q
         ∂blockTupleMeasure n (B ω)) =
       ∏ i : Fin n, ∫⁻ p : Plane × Plane,
         ENNReal.ofReal (fC i p.1) * ENNReal.ofReal (gC i p.2) ∂B ω := by
@@ -635,19 +619,16 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
       (fun i => (fC i).continuous.measurable.ennreal_ofReal)
       (fun i => (gC i).continuous.measurable.ennreal_ofReal)
     simpa only [blockTupleMeasure] using hfactor
-  have hfiber : ∀ᵐ ω ∂P,
-      (∏ i : Fin n, ∫⁻ p : Plane × Plane,
+  have hfiber : ∀ᵐ ω ∂P, (∏ i : Fin n, ∫⁻ p : Plane × Plane,
         ENNReal.ofReal (fC i p.1) * ENNReal.ofReal (gC i p.2) ∂B ω) =
-      ENNReal.ofReal (∏ i : Fin n, ∫ p : Plane × Plane,
-        fC i p.1 * gC i p.2 ∂B ω) := by
+      ENNReal.ofReal (∏ i : Fin n, ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω) := by
     filter_upwards [hinnerB] with ω hω
     rw [ENNReal.ofReal_prod_of_nonneg (fun i _ => integral_nonneg fun p =>
       mul_nonneg (hfC0 i p.1) (hgC0 i p.2))]
     apply Finset.prod_congr rfl
     intro i hi
     calc
-      (∫⁻ p : Plane × Plane,
-        ENNReal.ofReal (fC i p.1) * ENNReal.ofReal (gC i p.2) ∂B ω) =
+      (∫⁻ p : Plane × Plane, ENNReal.ofReal (fC i p.1) * ENNReal.ofReal (gC i p.2) ∂B ω) =
         ∫⁻ p : Plane × Plane, ENNReal.ofReal (fC i p.1 * gC i p.2) ∂B ω := by
           apply lintegral_congr
           intro p
@@ -655,9 +636,7 @@ private theorem polymerSubseqLimit_cutoff_tensor_tests_eq (ϑ : ℝ)
       _ = ENNReal.ofReal (∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω) :=
         (ofReal_integral_eq_lintegral_ofReal (hω i)
           (Filter.Eventually.of_forall fun p => mul_nonneg (hfC0 i p.1) (hgC0 i p.2))).symm
-  have hleft :
-      (∫⁻ q, H q ∂(ν.withDensity W)) =
-        ENNReal.ofReal (∫ ω, ∏ i : Fin n,
+  have hleft : (∫⁻ q, H q ∂(ν.withDensity W)) = ENNReal.ofReal (∫ ω, ∏ i : Fin n,
           ∫ p : Plane × Plane, fC i p.1 * gC i p.2 ∂B ω ∂P) := by
     calc
       (∫⁻ q, H q ∂(ν.withDensity W)) = ∫⁻ q, W q * H q ∂ν :=

@@ -33,7 +33,7 @@ variable {m : ℕ}
 
 /-- A translation maps an edge `{x, y}` to `{x + a, y + a}`. -/
 @[simp] theorem coe_latticeShift_mapEdgeSet (a : Vertex m) (e : Edge m) :
-    (((latticeShift a).mapEdgeSet e : Edge m) : Sym2 (Vertex m)) = Sym2.map (· + a) e.1 := rfl
+    (((latticeShift a).mapEdgeSet e : Edge m) : Sym2 (Vertex m)) = Sym2.map (· + a) e.val := rfl
 
 /-- The translate `θ_a ω` of a configuration, `(θ_a ω)(e) = ω(e + a)`. -/
 def translate (a : Vertex m) (ω : Config m) : Config m :=
@@ -49,7 +49,7 @@ theorem translate_apply (a : Vertex m) (ω : Config m) (e : Edge m) :
   rw [translate_apply]
   congr 1
   apply Subtype.ext
-  change Sym2.map (fun x : Vertex m => x + 0) e.1 = e.1
+  change Sym2.map (fun x : Vertex m => x + 0) e.val = e.val
   simp only [add_zero, Sym2.map_id', id]
 
 /-- Translations compose: `θ_a θ_b = θ_{a + b}`. -/

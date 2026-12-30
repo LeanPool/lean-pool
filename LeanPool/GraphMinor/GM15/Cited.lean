@@ -314,7 +314,7 @@ def GM12Theorem61Statement : Prop :=
       d →
     IsFreeSet (Γ.interSet (closure (univ \ Δ))).toHypergraph T₁ θ₁
       (F ∩ (Γ.interSet (closure (univ \ Δ))).V) →
-    i₀.1 = 0 → i_last.1 = k - 1 →
+    i₀.val = 0 → i_last.val = k - 1 →
     2 * k ≤ d (e_path i₀) (e_path i_last)
 
 /-- Statement of Graph Minors XII, (7.7) (page 268), used in (4.5) of Graph Minors XV (page 126):

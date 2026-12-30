@@ -148,7 +148,7 @@ theorem mem_tildeSpace_of_dilate {Ω : Opens V} {U : H^{1}(V)} {S : Set V} (hS :
       (integrable_dilate (hηc.toSchwartzMap hη).integrable (hc n)) (toL2 U) := fun n => by
     rw [toL2_ofSchwartz]
     refine Lp.ext ?_
-    filter_upwards [(w n).coeFn_toLp 2 volume, convLp_apply_ae two_ne_top
+    filter_upwards [(w n).coeFn_toLp two_ne_zero volume, convLp_apply_ae two_ne_top
       (integrable_dilate (hηc.toSchwartzMap hη).integrable (hc n)) (toL2 U)] with x h1 h2
     rw [h1, h2, hw n, conv_congr_ae hGae]
     rfl
@@ -358,9 +358,9 @@ theorem zeroBoundarySpace_le_traceKer : zeroBoundarySpace 1 Ω.toOpens ≤ Ω.tr
   rw [← range_tildeToRestriction] at hu
   obtain ⟨U, rfl⟩ := hu
   rw [← Ω.memSobolev_indicatorLp_iff_mem_traceKer]
-  have h := indicatorLp_toL2_restrictProj (toL2_ae_eq_zero_of_mem_tildeSpace U.2)
-  change MemSobolev 1 (indicatorLp Ω.toOpens.isOpen.measurableSet
-    (toL2 (restrictProj 1 Ω.toOpens U : H^{1}(V))))
+  have h := indicatorLp_toL2_restrictProj (toL2_ae_eq_zero_of_mem_tildeSpace U.property)
+  change MemSobolev 1 (SeminormLp.ofLp (indicatorLp Ω.toOpens.isOpen.measurableSet
+    (toL2 (restrictProj 1 Ω.toOpens U : H^{1}(V)))))
   rw [h]
   exact memSobolev_toL2 _
 
@@ -416,7 +416,7 @@ theorem quotientZeroBoundaryEquivTraceSpace_mk (u : Ω.SobolevOne) :
   have hK := Ω.traceKer_eq_zeroBoundarySpace
   have hx : (Ω.trace u : Ω.SobolevOne) ∈ (zeroBoundarySpace 1 Ω.toOpens)ᗮ := by
     rw [← hK]
-    exact (Ω.trace u).2
+    exact (Ω.trace u).property
   have hm : u - Ω.extend (Ω.trace u) ∈ zeroBoundarySpace 1 Ω.toOpens := by
     rw [← hK]
     exact Ω.sub_extend_trace_mem u

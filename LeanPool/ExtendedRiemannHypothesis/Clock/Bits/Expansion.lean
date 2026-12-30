@@ -121,7 +121,7 @@ theorem expansion (K : Type) [Field K] [NumberField K] :
     rw [← sub_add_cancel ((B : ℝ) ^ 2) C, ← zsmul_eq_mul]
     refine WidthLE.of_coord fun j => le_trans ?_ hB.2.2
     change |(b.repr (_ • b _) j : ℝ)| ≤ _
-    rw [map_smul, Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
+    rw [map_smul, Basis.repr_self, smul_apply, Finsupp.single_apply]
     split
     · rw [smul_eq_mul, mul_one]
       exact_mod_cast coeff_abs i.2

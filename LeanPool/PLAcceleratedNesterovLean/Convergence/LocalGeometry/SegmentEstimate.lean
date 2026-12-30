@@ -148,7 +148,7 @@ theorem fiber_path_second_deriv {d : ℕ} (f : E d → ℝ) (m v : E d)
       exact hle.differentiableAt.comp _ hfderiv_diff
     simp only [hessianQuadForm]
     rw [fderiv_inner_apply (𝕜 := ℝ) hgrad_diffAt (differentiableAt_const v)]
-    simp only [fderiv_fun_const, Pi.zero_apply,
+    simp only [fderiv_fun_const,
       zero_apply, inner_zero_right, zero_add]
   rw [hderiv2_eq, hderiv2, hval_eq]
 

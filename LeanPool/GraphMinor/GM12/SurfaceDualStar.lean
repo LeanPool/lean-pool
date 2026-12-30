@@ -317,22 +317,22 @@ omit hS hmax hE in
 omit [ConnectedSpace S] in
 /-- An edge at `v` has just one half-edge at `v`, since it is not a loop. -/
 theorem half_inj (hγ : EdgePar (radialUnion hrad) γ) (hv : v ∈ V₀)
-    {k k' : halfEdges (radialUnion hrad) γ v} (h' : k.1.1 = k'.1.1) : k = k' := by
-  have hg := k.2.1
-  have hvg : v ∈ closure k.1.1 := by
-    have := end_mem_closure hγ k.2.1 k.1.2
-    rwa [k.2.2] at this
+    {k k' : halfEdges (radialUnion hrad) γ v} (h' : k.val.1 = k'.val.1) : k = k' := by
+  have hg := k.property.1
+  have hvg : v ∈ closure k.val.1 := by
+    have := end_mem_closure hγ k.property.1 k.val.2
+    rwa [k.property.2] at this
   obtain ⟨w, hwv, -, -, hcap, -⟩ := hX.arm hrad hg hv hvg
-  have hw : w ∈ closure k.1.1 ∩ (radialUnion hrad).V := by rw [hcap]; simp
+  have hw : w ∈ closure k.val.1 ∩ (radialUnion hrad).V := by rw [hcap]; simp
   obtain ⟨b, hb⟩ := exists_end_eq hγ hg hw.2 hw.1
   refine Subtype.ext (Prod.ext h' ?_)
   by_contra hne
-  have h₁ := k.2.2
-  have h₂ := k'.2.2
+  have h₁ := k.property.2
+  have h₂ := k'.property.2
   rw [← h'] at h₂
-  have hbc : b = k.1.2 ∨ b = k'.1.2 := by
+  have hbc : b = k.val.2 ∨ b = k'.val.2 := by
     revert hne
-    cases b <;> cases k.1.2 <;> cases k'.1.2 <;> simp
+    cases b <;> cases k.val.2 <;> cases k'.val.2 <;> simp
   rcases hbc with hb' | hb'
   · rw [hb'] at hb
     exact hwv (hb.symm.trans h₁)
@@ -352,10 +352,10 @@ theorem corner_inj (hγ : EdgePar (radialUnion hrad) γ) (hv : v ∈ V₀)
   have hcor := IsSectors.corners hsec
   have hvD := hX.sub_V hv
   have hbes : ∀ c : halfEdges (radialUnion hrad) γ v,
-      ∃ j, (j = c ∨ j = next c) ∧ j.1.1 ∈ D.E ∧ j.1.1 ⊆ closure (ρ c) := by
+      ∃ j, (j = c ∨ j = next c) ∧ j.val.1 ∈ D.E ∧ j.val.1 ⊆ closure (ρ c) := by
     intro c
     obtain ⟨c', hc'⟩ := next_surjective hcor c
-    have hl : c.1.1 ⊆ closure (ρ c) := by
+    have hl : c.val.1 ⊆ closure (ρ c) := by
       have := IsCorners.right hcor c'
       rwa [hc'] at this
     rcases corner_alternates hrad hS hmax hE hγ hvD hsec c with h₁ | h₁
@@ -368,7 +368,7 @@ theorem corner_inj (hγ : EdgePar (radialUnion hrad) γ) (hv : v ∈ V₀)
     exact hX.half_inj hrad hγ hv
       ((heu _ hjD hjc).trans (heu _ hjD' (h'.symm ▸ hjc')).symm)
   subst hjj
-  have hne : ∀ c : halfEdges (radialUnion hrad) γ v, (next c).1.1 ∈ D.E → ρ c ≠ ρ (next c) := by
+  have hne : ∀ c : halfEdges (radialUnion hrad) γ v, (next c).val.1 ∈ D.E → ρ c ≠ ρ (next c) := by
     intro c hc heq
     obtain ⟨p, hp, q, hq, hpq, hep, heq', -⟩ := exists_two_faces hrad hS hmax hE hc
     have h₁ := IsCorners.sides hcor c p hp hep

@@ -218,12 +218,14 @@ end Span
 
 section Rank
 
-variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] {m : ℕ}
+variable {K : Type*} [Field K] {ι : Type*} [Finite ι] {m : ℕ}
 
 /-- **Full row rank**, in the form Mathlib's `Matrix.rank` takes. -/
 theorem linearIndependent_row_iff_rank_eq (A : Matrix (Fin m) ι K) :
     LinearIndependent K A.row ↔ A.rank = m := by
-  rw [rank_eq_finrank_span_row, linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin,
+  classical
+  let := Fintype.ofFinite ι
+  rw [← Matrix.finrank_span_range_row, linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin,
     Set.finrank]
   exact eq_comm
 
@@ -236,6 +238,7 @@ theorem exists_submatrix_row_linearIndependent (A : Matrix (Fin m) ι K) :
       LinearIndependent K (A.submatrix f id).row ∧
       span K (Set.range (A.submatrix f id).row) = span K (Set.range A.row) := by
   classical
+  let := Fintype.ofFinite ι
   obtain ⟨b, -, -, hsp, hind⟩ :=
     exists_linearIndepOn_extension (K := K) (v := A.row) (linearIndepOn_empty K A.row)
       (Set.empty_subset (Set.univ : Set (Fin m)))
@@ -261,13 +264,16 @@ theorem exists_submatrix_row_linearIndependent (A : Matrix (Fin m) ι K) :
     · rw [← Set.image_univ]
       exact hsp
   refine ⟨R, fun i ↦ (E i : Fin m), ?_, hindB, hspanB⟩
-  rw [rank_eq_finrank_span_row, ← hspanB, finrank_span_eq_card hindB, Fintype.card_fin]
+  rw [← Matrix.finrank_span_range_row, ← hspanB, finrank_span_eq_card hindB, Fintype.card_fin]
 
+omit [Finite ι] in
 /-- **Full row rank, in minors**: a matrix has independent rows exactly when some maximal minor is
 nonzero. This is `exteriorPower.plucker_eq_zero_iff` of Layer 3.1, and it is what makes the height
 of the row space a statement about a nonzero tuple. -/
-theorem linearIndependent_row_iff_plucker_row_ne_zero [LinearOrder ι] (A : Matrix (Fin m) ι K) :
+theorem linearIndependent_row_iff_plucker_row_ne_zero [Fintype ι] [LinearOrder ι]
+    (A : Matrix (Fin m) ι K) :
     LinearIndependent K A.row ↔ plucker m A.row ≠ 0 := by
+  classical
   rw [ne_eq, plucker_eq_zero_iff, not_not]
 
 end Rank

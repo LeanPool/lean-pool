@@ -477,7 +477,7 @@ theorem pauliZObservable_inner_qubitBasis (i j : Fin 2) :
 
 The single-qubit trace facts underlying two-qubit Hilbert–Schmidt orthogonality: the Paulis are
 traceless (`tr X = tr Y = tr Z = 0`), `tr 1 = 2`, and the product `X Y = i Z` (hence `tr(XY) = 0`).
-Each operator trace reduces to the matrix trace through `Matrix.trace_toEuclideanCLM`. -/
+Each operator trace reduces to the matrix trace through `Matrix.axqm_trace_toEuclideanCLM`. -/
 
 /-- The identity on a single qubit has **trace `2`** (`= dim`). -/
 theorem trace_one_qubit :
@@ -486,15 +486,15 @@ theorem trace_one_qubit :
 
 /-- The Pauli `X` observable is **traceless**: `tr X = 0`. -/
 theorem trace_pauliXObservable : LinearMap.trace ℂ qubit.space ↑pauliXObservable.op = 0 := by
-  rw [pauliXObservable_op]; exact (Matrix.trace_toEuclideanCLM _).trans Concrete.pauliX_trace
+  rw [pauliXObservable_op]; exact (Matrix.axqm_trace_toEuclideanCLM _).trans Concrete.pauliX_trace
 
 /-- The Pauli `Y` observable is **traceless**: `tr Y = 0`. -/
 theorem trace_pauliYObservable : LinearMap.trace ℂ qubit.space ↑pauliYObservable.op = 0 := by
-  rw [pauliYObservable_op]; exact (Matrix.trace_toEuclideanCLM _).trans Concrete.pauliY_trace
+  rw [pauliYObservable_op]; exact (Matrix.axqm_trace_toEuclideanCLM _).trans Concrete.pauliY_trace
 
 /-- The Pauli `Z` observable is **traceless**: `tr Z = 0`. -/
 theorem trace_pauliZObservable : LinearMap.trace ℂ qubit.space ↑pauliZObservable.op = 0 := by
-  rw [pauliZObservable_op]; exact (Matrix.trace_toEuclideanCLM _).trans Concrete.pauliZ_trace
+  rw [pauliZObservable_op]; exact (Matrix.axqm_trace_toEuclideanCLM _).trans Concrete.pauliZ_trace
 
 /-- **`X Y = i Z`** in the qubit operator ring (N&C eq. 2.40), lifted through
 `Matrix.toEuclideanCLM`. -/

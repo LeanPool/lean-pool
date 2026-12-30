@@ -104,7 +104,7 @@ theorem amalgClass_wellBehaved
     · rintro ⟨⟨θ, hθ⟩, rfl⟩; exact ⟨θ, hθ, rfl⟩
   have he : Measurable (fun p : ↥(agreementRel π₁ π₂) × X =>
       (fun θ : ↥(agreementRel π₁ π₂) => merge θ.val) p.1 p.2) :=
-    hmerge.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+    hmerge.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
   rw [hrange]
   exact borel_param_wellBehavedVCMeasTarget _ he
 

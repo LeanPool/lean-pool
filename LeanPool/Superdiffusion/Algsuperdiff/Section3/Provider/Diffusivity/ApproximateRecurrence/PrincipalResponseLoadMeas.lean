@@ -576,10 +576,10 @@ theorem gaugedPrincipalLoadShell_val (sigma : PositiveScalar) {Q : TriadicCube d
     (wD : Cutoff.ShellSeq d → H10Function (openCubeSet Q))
     (wN : Cutoff.ShellSeq d → H1MeanZeroFunction (openCubeSet Q))
     (omega : CutoffSample d) :
-    gaugedPrincipalLoadShell sigma R lowScale highScale e e' wD wN omega.1 =
+    gaugedPrincipalLoadShell sigma R lowScale highScale e e' wD wN omega.val =
       gaugedSwitchLoad R omega lowScale highScale
-        (principalPz sigma omega.1 lowScale highScale e e' R (wD omega.1)
-          (wN omega.1)) :=
+        (principalPz sigma omega.val lowScale highScale e e' R (wD omega.val)
+          (wN omega.val)) :=
   rfl
 
 /-- **The `hWmeas` input of `integral_blockQuadratic_shellSplit_eq`, at the exact
@@ -705,7 +705,7 @@ theorem integrable_blockMatEntry_of_representative [NeZero d]
     exact congrArg (fun A => blockMatEntry A alpha beta)
       (coarseBlockMatrix_cubeSet_coefficientCutoff_eq M lowScale w R)
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   rw [← map_cutoffSampleLaw_val M, hemb.integrable_map_iff]
   refine hcs.congr ?_
   filter_upwards [hBrep] with w hw

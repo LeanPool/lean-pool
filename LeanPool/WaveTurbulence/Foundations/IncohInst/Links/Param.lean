@@ -52,7 +52,7 @@ theorem paramFun_chosen (Q : RegCpl) (θ : Fin Q.links.length → V × V) (j : F
     have := (chosen_nodup Q).idxOf_getElem j (by simp)
     simpa [chosenNode] using this
   unfold paramFun
-  rw [dite_eq_left_of_eq_true (eq_true (by rw [hidx]; exact j.2))]
+  rw [dite_eq_left_of_eq_true (eq_true (by rw [hidx]; exact j.isLt))]
   congr 1
   exact Fin.ext hidx
 
@@ -75,21 +75,21 @@ theorem mem_nodes_iff_endpoints (hQ : Q.Decodes G) (x : Fin 2 × Path) :
 /-- `x_𝔫` and `y_𝔫` of `extend` of a restriction only read node values. -/
 theorem xv_extend_restrict (g : Fin 2 × Path → V) {x : Fin 2 × Path}
     (hx : x.2 ∈ (G.tree x.1).branching) :
-    xv (extend (fun a : GNode G.tree => g a.1)) x = xv g x ∧
-      yv (extend (fun a : GNode G.tree => g a.1)) x = yv g x := by
+    xv (extend (fun a : GNode G.tree => g a.val)) x = xv g x ∧
+      yv (extend (fun a : GNode G.tree => g a.val)) x = yv g x := by
   constructor
-  · have := xv_extend (fun a : GNode G.tree => g a.1) ⟨x, hx⟩
+  · have := xv_extend (fun a : GNode G.tree => g a.val) ⟨x, hx⟩
     rw [this]; rfl
-  · have := yv_extend (fun a : GNode G.tree => g a.1) ⟨x, hx⟩
+  · have := yv_extend (fun a : GNode G.tree => g a.val) ⟨x, hx⟩
     rw [this]; rfl
 
 /-- The link parameters of a decoration. -/
 def decParams (_hQ : Q.Decodes G) {r : V} (κ : DecR G V r) : Fin Q.links.length → V × V :=
-  fun j => (xv (extend κ.1) (chosenNode Q j), yv (extend κ.1) (chosenNode Q j))
+  fun j => (xv (extend κ.val) (chosenNode Q j), yv (extend κ.val) (chosenNode Q j))
 
 /-- The decoration with root value `r` and given link parameters. -/
 def decOfParams (hQ : Q.Decodes G) (r : V) (θ : Fin Q.links.length → V × V) : DecR G V r :=
-  ⟨fun a => cplVal (paramFun Q θ) Q (0, []) (1, []) r a.1,
+  ⟨fun a => cplVal (paramFun Q θ) Q (0, []) (1, []) r a.val,
     isDecoration_of_cplDec hQ (cplDec_cplVal _ Q _ _ r indep_roots), fun j => by
       fin_cases j
       · exact (cplVal_root _ Q _ _ r indep_roots).1
@@ -104,18 +104,18 @@ def decEquiv (hQ : Q.Decodes G) (r : V) :
   left_inv κ := by
     apply Subtype.ext
     funext a
-    have hd := cplDec_of_decoration hQ κ.2.1
-    have hr : extend κ.1 ((0 : Fin 2), ([] : Path)) = r :=
-      (extend_node κ.1 (GNode.root G.tree 0)).trans (κ.2.2 0)
-    have hθ : ∀ l ∈ Q.links, xv (extend κ.1) l.1 = (paramFun Q (decParams hQ κ) l.1).1 ∧
-        yv (extend κ.1) l.1 = (paramFun Q (decParams hQ κ) l.1).2 := by
+    have hd := cplDec_of_decoration hQ κ.property.1
+    have hr : extend κ.val ((0 : Fin 2), ([] : Path)) = r :=
+      (extend_node κ.val (GNode.root G.tree 0)).trans (κ.property.2 0)
+    have hθ : ∀ l ∈ Q.links, xv (extend κ.val) l.1 = (paramFun Q (decParams hQ κ) l.1).1 ∧
+        yv (extend κ.val) l.1 = (paramFun Q (decParams hQ κ) l.1).2 := by
       intro l hl
       obtain ⟨j, rfl⟩ := List.get_of_mem hl
       rw [show (Q.links.get j).1 = chosenNode Q j from rfl, paramFun_chosen]
       exact ⟨rfl, rfl⟩
-    have := cplDec_determined (paramFun Q (decParams hQ κ)) Q _ _ r indep_roots (extend κ.1)
+    have := cplDec_determined (paramFun Q (decParams hQ κ)) Q _ _ r indep_roots (extend κ.val)
       hd hr hθ
-      a.1 ((mem_nodes_iff_endpoints hQ a.1).1 a.2)
+      a.val ((mem_nodes_iff_endpoints hQ a.val).1 a.property)
     rw [extend_node] at this
     exact this.symm
   right_inv θ := by

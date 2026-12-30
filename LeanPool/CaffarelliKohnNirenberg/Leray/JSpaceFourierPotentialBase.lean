@@ -271,12 +271,12 @@ private theorem regularizedPotentialComponentLp_real_schwartz_weakDeriv
       _ = _ := hnegint
   have hIntLeft : Integrable
       (fun x : L2Vec3 => ψC x * regularizedPotentialDerivativeComponentLp ha δ hδ i k x)
-      volume := (ψC.memLp (2 : ℝ≥0∞) volume).integrable_mul
+      volume := (ψC.memLp (2 : ℝ≥0∞) (by norm_num) volume).integrable_mul
         (Lp.memLp (regularizedPotentialDerivativeComponentLp ha δ hδ i k))
   have hIntRight : Integrable
       (fun x : L2Vec3 => (∂_{l2BasisVec3 k} ψC) x *
         regularizedPotentialComponentLp ha δ hδ i x) volume :=
-    ((∂_{l2BasisVec3 k} ψC).memLp (2 : ℝ≥0∞) volume).integrable_mul
+    ((∂_{l2BasisVec3 k} ψC).memLp (2 : ℝ≥0∞) (by norm_num) volume).integrable_mul
       (Lp.memLp (regularizedPotentialComponentLp ha δ hδ i))
   have hPairRe := congrArg Complex.re hPair
   have hRealPair :

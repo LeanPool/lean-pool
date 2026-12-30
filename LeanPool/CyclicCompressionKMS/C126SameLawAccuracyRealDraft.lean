@@ -85,7 +85,7 @@ theorem law_real_integral (f : G × Y → ℝ) (hf : Continuous f) :
     exact real_integrable_of_compact_continuous _ _ hf
   have hwi (z : Y) : Integrable (fun g => (w z g : ℝ) * f (g,z)) ν := by
     exact real_integrable_of_compact_continuous ν _
-      ((continuous_subtype_val.comp (hwc z)).mul
+      ((NNReal.continuous_coe.comp (hwc z)).mul
         (hf.comp (continuous_id.prodMk continuous_const)))
   rw [law, integral_finsetSum_measure (fun z _ => hi z)]
   calc
@@ -148,7 +148,7 @@ theorem common_error_bound_from_source_risk (a : G → Y → ℝ)
       change Continuous (fun g : G => C126TraceNormCore.traceNorm (theta V σ h g z - σ) / 2)
       exact (C126TraceNormContinuity.continuous_traceNorm.comp
         (htc.sub continuous_const)).div_const 2
-    exact (continuous_subtype_val.comp (bornWeight_continuous U E ρ hE hρ z)).mul hloss
+    exact (NNReal.continuous_coe.comp (bornWeight_continuous U E ρ hE hρ z)).mul hloss
   have hb : ∀ g : G, (∑ z, (bornWeight U E ρ hE hρ z g : ℝ) *
       distance (theta V σ h g z) σ) ≤ η + B / δ := by
     intro g

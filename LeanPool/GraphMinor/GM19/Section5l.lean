@@ -35,7 +35,7 @@ theorem side_subset_cuff (hS : IsSurface S) (Φ : Frame S) {s : Set S}
     (hsΘ : (s ∩ Θ).Nonempty) : s ⊆ Θ := by
   obtain ⟨C, a, b, -, -, hsC, -, -, -⟩ := exists_arc_of_mem hS (cuffPar hS) Φ.finite_V
     (Frame.two_on_cuff hS Φ) hs
-  have hCC : C.1 = Θ := by
+  have hCC : C.val = Θ := by
     by_contra hne
     obtain ⟨x, hx₁, hx₂⟩ := hsΘ
     have hne' : C ≠ ⟨Θ, hΘ⟩ := fun h ↦ hne (congrArg Subtype.val h)
@@ -123,9 +123,10 @@ theorem glue_connected {v : S} (hv : v ∈ Γ.V) : (Γ'.skAdj.induce (glueV ψ �
     have hVy : ψ t y ∈ Γ.V := hy ▸ hv
     have hyp : y ∈ pullV Γ K (ψ t) := Or.inl hVy
     refine reachable_map (G := ((D' t).paint (flip t)).skAdj.induce (σv t y))
-      (fun c : ↥(σv t y) ↦ (⟨ψ t c.1, hmem t y c.1 hy c.2⟩ : ↥T)) (fun c d hadj ↦ ?_)
+      (fun c : ↥(σv t y) ↦ (⟨ψ t c.val, hmem t y c.val hy c.property⟩ : ↥T)) (fun c d hadj ↦ ?_)
       ((G t).inflation.vertex_connected y hyp ⟨a, ha⟩ ⟨b, hb⟩)
-    rcases (G t).sk_step hyp c.2 d.2 (piece_subset G hVy c.2) (piece_subset G hVy d.2) hadj with h
+    rcases (G t).sk_step hyp c.property d.property (piece_subset G hVy c.property)
+        (piece_subset G hVy d.property) hadj with h
       | h
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr h

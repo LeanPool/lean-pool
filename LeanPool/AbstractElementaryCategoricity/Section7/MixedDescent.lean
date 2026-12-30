@@ -267,22 +267,22 @@ theorem infra_78_stationary_high_cof (ρ l : Cardinal.{u}) (hl : ℵ₀ ≤ l) (
     (Order.lt_succ_of_not_isMax (not_isMax l)).trans_le' (one_le_aleph0.trans hl)
   have hyl : Order.IsSuccLimit y := by
     refine ⟨fun hmin => ?_, fun b hb => ?_⟩
-    · have : IsEmpty (Set.Iio y) := ⟨fun z => hmin.not_lt z.2⟩
+    · have : IsEmpty (Set.Iio y) := ⟨fun z => hmin.not_lt z.property⟩
       have h0 := Order.cof_le_cardinalMk (α := Set.Iio y)
       rw [Cardinal.mk_eq_zero, hcy] at h0
       exact absurd h0 (not_le.2 (hone.trans_le' zero_le_one))
     · have : Nonempty (Set.Iio y) := ⟨⟨b, hb.lt⟩⟩
       have h1 : Order.cof (Set.Iio y) ≤ 1 :=
-        Order.cof_le_one_iff.2 ⟨⟨b, hb.lt⟩, fun z => hb.le_of_lt z.2⟩
+        Order.cof_le_one_iff.2 ⟨⟨b, hb.lt⟩, fun z => hb.le_of_lt z.property⟩
       rw [hcy] at h1
       exact absurd h1 (not_le.2 hone)
-  refine ⟨e y, ?_, (Order.enum C hC.isCofinal y).2⟩
+  refine ⟨e y, ?_, (Order.enum C hC.isCofinal y).property⟩
   change l < Order.cof (Set.Iio (e y))
-  let f : Set.Iio y → Set.Iio (e y) := fun z => ⟨e z, he.strictMono z.2⟩
+  let f : Set.Iio y → Set.Iio (e y) := fun z => ⟨e z, he.strictMono z.property⟩
   have hf : StrictMono f := fun _ _ h => he.strictMono h
   have hf' : IsCofinal (Set.range f) := by
     intro t
-    obtain ⟨a, ha, hta⟩ := (he.lt_iff_exists_lt hyl).1 t.2
+    obtain ⟨a, ha, hta⟩ := (he.lt_iff_exists_lt hyl).1 t.property
     exact ⟨f ⟨a, ha⟩, ⟨_, rfl⟩, hta.le⟩
   have := Order.lift_cof_congr_of_strictMono hf hf'
   simp only [Cardinal.lift_id] at this
@@ -298,9 +298,9 @@ theorem infra_78_bounded_in_earlier_stage {α : Type u} [LinearOrder α]
     {d : Set E} (hd : d ⊆ S i) {l : Cardinal.{u}} (hdl : #d ≤ l)
     (hcof : l < Order.cof (Set.Iio i)) :
     ∃ j < i, d ⊆ S j := by
-  have H : ∀ e : d, ∃ j : Set.Iio i, e.1 ∈ S j := by
+  have H : ∀ e : d, ∃ j : Set.Iio i, e.val ∈ S j := by
     intro e
-    have := hi (hd e.2)
+    have := hi (hd e.property)
     simp only [Set.mem_iUnion, Set.mem_Iio] at this
     obtain ⟨j, hj, he⟩ := this
     exact ⟨⟨j, hj⟩, he⟩
@@ -310,8 +310,8 @@ theorem infra_78_bounded_in_earlier_stage {α : Type u} [LinearOrder α]
   rw [IsCofinal] at hnc
   push Not at hnc
   obtain ⟨j, hj⟩ := hnc
-  refine ⟨j.1, j.2, fun e he => hS ?_ (hg ⟨e, he⟩)⟩
-  exact (le_of_lt (hj _ ⟨⟨e, he⟩, rfl⟩) : (g ⟨e, he⟩ : α) ≤ j.1)
+  refine ⟨j.val, j.property, fun e he => hS ?_ (hg ⟨e, he⟩)⟩
+  exact (le_of_lt (hj _ ⟨⟨e, he⟩, rfl⟩) : (g ⟨e, he⟩ : α) ≤ j.val)
 
 open Classical in
 /-- **One fixed failing list on a stationary set (Prop 7.8 proof, proved).** Suppose at every
@@ -335,7 +335,7 @@ theorem infra_78_stationary_fixed_list (ρ : Cardinal.{u}) (hρ : ℵ₀ ≤ ρ)
   have hg : ∀ i ∈ T, g i < i := fun i hi => by
     rw [hgT i hi]; exact (Classical.choose_spec (hd i hi)).1
   obtain ⟨j, hj⟩ := infra_78_fodor ρ hρ hT hg
-  have hsub : T ∩ g ⁻¹' {j} ⊆ ⋃ x : {x : L // inS j x}, T ∩ {i | d i = x.1} := by
+  have hsub : T ∩ g ⁻¹' {j} ⊆ ⋃ x : {x : L // inS j x}, T ∩ {i | d i = x.val} := by
     rintro i ⟨hiT, hij⟩
     have hij' : g i = j := hij
     have : inS j (d i) := by
@@ -345,7 +345,7 @@ theorem infra_78_stationary_fixed_list (ρ : Cardinal.{u}) (hρ : ℵ₀ ≤ ρ)
   obtain ⟨x, hx⟩ := (isStationary_iUnion_iff hne (by
     simp only [Cardinal.lift_id]; rw [hcof]
     exact (hcount j).trans_lt (Order.lt_succ_of_not_isMax (not_isMax ρ)))).1 (hj.mono hsub)
-  exact ⟨j, x.1, x.2, hx⟩
+  exact ⟨j, x.val, x.property, hx⟩
 
 /-! ### Bookkeeping closure (Prop 7.8, "close the sets under these operations for `λ⁺` steps")
 
@@ -358,14 +358,14 @@ open Classical in
 /-- Choose a stage closed under the enumerated comparison data required by the recursion. -/
 noncomputable def infra78ClosureStage {E : Type u} {W : Type u} [LinearOrder W] [WellFoundedLT W]
     (R₀ : Set E) (ℓ : Cardinal.{u}) (F : Set E → Set E) : W → Set E :=
-  (wellFounded_lt (α := W)).fix (fun i rec => R₀ ∪ ⋃ j : Set.Iio i, (rec j.1 j.2 ∪
-    ⋃ s : {s : Set E // s ⊆ rec j.1 j.2 ∧ #s ≤ ℓ}, F s.1))
+  (wellFounded_lt (α := W)).fix (fun i rec => R₀ ∪ ⋃ j : Set.Iio i, (rec j.val j.property ∪
+    ⋃ s : {s : Set E // s ⊆ rec j.val j.property ∧ #s ≤ ℓ}, F s.val))
 
 open Classical in
 theorem infra_78_closureStage_eq {E W : Type u} [LinearOrder W] [WellFoundedLT W]
     (R₀ : Set E) (ℓ : Cardinal.{u}) (F : Set E → Set E) (i : W) :
-    infra78ClosureStage R₀ ℓ F i = R₀ ∪ ⋃ j : Set.Iio i, (infra78ClosureStage R₀ ℓ F j.1 ∪
-      ⋃ s : {s : Set E // s ⊆ infra78ClosureStage R₀ ℓ F j.1 ∧ #s ≤ ℓ}, F s.1) := by
+    infra78ClosureStage R₀ ℓ F i = R₀ ∪ ⋃ j : Set.Iio i, (infra78ClosureStage R₀ ℓ F j.val ∪
+      ⋃ s : {s : Set E // s ⊆ infra78ClosureStage R₀ ℓ F j.val ∧ #s ≤ ℓ}, F s.val) := by
   unfold infra78ClosureStage
   rw [WellFounded.fix_eq]
 
@@ -375,8 +375,8 @@ theorem infra_78_small_subsets_card {E : Type u} (A : Set E) {ℓ ρ : Cardinal.
     #{s : Set E // s ⊆ A ∧ #s ≤ ℓ} ≤ ρ := by
   classical
   have hinj : Function.Injective (fun s : {s : Set E // s ⊆ A ∧ #s ≤ ℓ} =>
-      (⟨Subtype.val ⁻¹' s.1, (Cardinal.mk_preimage_of_injective _ _ Subtype.val_injective).trans
-        s.2.2⟩ : {t : Set A // #t ≤ ℓ})) := by
+      (⟨Subtype.val ⁻¹' s.val, (Cardinal.mk_preimage_of_injective _ _ Subtype.val_injective).trans
+        s.property.2⟩ : {t : Set A // #t ≤ ℓ})) := by
     intro t1 t2 hE
     obtain ⟨s1, h1, k1⟩ := t1
     obtain ⟨s2, h2, k2⟩ := t2
@@ -430,8 +430,9 @@ theorem infra_78_cardinal_closure {E : Type u} (R₀ : Set E) {ℓ ρ : Cardinal
     intro i ih
     change #(infra78ClosureStage R₀ ℓ F i) ≤ ρ
     rw [infra_78_closureStage_eq]
-    refine h2 _ _ hR₀ (hU _ ((mk_set_le _).trans hWρ) fun j => h2 _ _ (ih j.1 j.2) ?_)
-    exact hU _ (infra_78_small_subsets_card _ hρ hpow (ih j.1 j.2)) fun s => hF _ s.2.2
+    refine h2 _ _ hR₀ (hU _ ((mk_set_le _).trans hWρ) fun j => h2 _ _ (ih j.val j.property) ?_)
+    exact hU _ (infra_78_small_subsets_card _ hρ hpow (ih j.val j.property))
+      fun s => hF _ s.property.2
   have hmono : ∀ {j i : W}, j < i → st j ⊆ st i := by
     intro j i hji x hx
     change x ∈ infra78ClosureStage R₀ ℓ F i
@@ -454,7 +455,7 @@ theorem infra_78_cardinal_closure {E : Type u} (R₀ : Set E) {ℓ ρ : Cardinal
   refine ⟨⋃ i, st i, fun x hx => Set.mem_iUnion.2 ⟨i0, hR0st i0 hx⟩,
     hU _ hWρ hst, ?_⟩
   intro s hs hsl
-  have hmem : ∀ x : s, ∃ i, x.1 ∈ st i := fun x => Set.mem_iUnion.1 (hs x.2)
+  have hmem : ∀ x : s, ∃ i, x.val ∈ st i := fun x => Set.mem_iUnion.1 (hs x.property)
   choose g hg using hmem
   obtain ⟨a, ha⟩ := hbound (Set.range g) (Cardinal.mk_range_le.trans hsl)
   obtain ⟨k, hk⟩ := hbound {a} (by rw [Cardinal.mk_singleton]; exact one_le_aleph0.trans hℓ)

@@ -1078,20 +1078,9 @@ theorem caccioppoli_rhs_terms_bound
   let Q : Set ParabolicPoint := parabolicCylinder x₀ t₀ ρ
   let F : Vec3 × ℝ → ℝ := fun z => backwardHeatCutoff
     (caccioppoliHeatCutoff x₀ t₀ ρ ε hρ hε) x₀ t₀ r z
-  let g1 : ParabolicPoint → ℝ := fun z =>
-    (vec3EuclideanNorm (u z)) ^ 2 *
-      (timePartial F z + ∑ i, spatialSecondPartial F i i z)
-  let g2 : ParabolicPoint → ℝ := fun z =>
-    ((vec3EuclideanNorm (u z)) ^ 2 - c z) *
-      (∑ i, u z i * spatialPartial F i z)
-  let g3 : ParabolicPoint → ℝ := fun z =>
-    2 * (p z - 0) * (∑ i, u z i * spatialPartial F i z)
-  let g4 : ParabolicPoint → ℝ := fun z =>
-    2 * (∑ i, f z i * u z i) * F z
   have htest := caccioppoli_heat_cutoff_testFunction hsol hρ hε hr hεr
     hsub hfuture
-  have hFcont : ContDiff ℝ (⊤ : ℕ∞) F := by
-    simpa only [F] using htest.1.1
+  have hFcont : ContDiff ℝ (⊤ : ℕ∞) F := htest.1.1
   have hFsupp : tsupport F ⊆ euclideanClosedBall x₀ (3 * ρ / 4) ×ˢ
       Icc (t₀ - ρ ^ 2) (t₀ + ε) := by
     simpa only [F] using caccioppoli_heat_cutoff_tsupport_subset hρ hε hFcont
@@ -1136,14 +1125,6 @@ theorem caccioppoli_rhs_terms_bound
   have hg2 := @caccioppoli_rhs_terms_bound_hg2_1 u x₀ t₀ ρ r ε hρ hε c hcm huNormStrong hD
   have hg3 := @caccioppoli_rhs_terms_bound_hg3_2 u p x₀ t₀ ρ r ε hρ hε hp hD
   have hg4 := @caccioppoli_rhs_terms_bound_hg4_2 u f x₀ t₀ ρ r ε hρ hε hFcont huStrong hfStrong
-  have hg1' : AEMeasurable g1 (volume.restrict Q) := by
-    simpa only [g1] using hg1
-  have hg2' : AEMeasurable g2 (volume.restrict Q) := by
-    simpa only [g2] using hg2
-  have hg3' : AEMeasurable g3 (volume.restrict Q) := by
-    simpa only [g3] using hg3
-  have hg4' : AEMeasurable g4 (volume.restrict Q) := by
-    simpa only [g4] using hg4
   have hne1 := caccioppoli_I1_heat_cutoff_raw_ne_top hsol hρ hε hr hscale
     hεr hsub hfuture
   have hne2 := caccioppoli_I2_heat_cutoff_raw_ne_top hsol hρ hε hr hscale
@@ -1156,14 +1137,10 @@ theorem caccioppoli_rhs_terms_bound
   have hraw2 := @caccioppoli_rhs_terms_bound_hraw2_4 u x₀ t₀ ρ r ε hρ hε c hne2
   have hraw3 := @caccioppoli_rhs_terms_bound_hraw3_5 u p x₀ t₀ ρ r ε hρ hε hne3
   have hraw4 := @caccioppoli_rhs_terms_bound_hraw4_6 Ω I u f x₀ t₀ ρ r ε hρ hε htest hne4
-  have hi1 : IntegrableOn g1 Q volume :=
-    caccioppoli_integrable_of_lintegral_abs_ne_top hg1' hraw1
-  have hi2 : IntegrableOn g2 Q volume :=
-    caccioppoli_integrable_of_lintegral_abs_ne_top hg2' hraw2
-  have hi3 : IntegrableOn g3 Q volume :=
-    caccioppoli_integrable_of_lintegral_abs_ne_top hg3' hraw3
-  have hi4 : IntegrableOn g4 Q volume :=
-    caccioppoli_integrable_of_lintegral_abs_ne_top hg4' hraw4
+  have hi1 := caccioppoli_integrable_of_lintegral_abs_ne_top hg1 hraw1
+  have hi2 := caccioppoli_integrable_of_lintegral_abs_ne_top hg2 hraw2
+  have hi3 := caccioppoli_integrable_of_lintegral_abs_ne_top hg3 hraw3
+  have hi4 := caccioppoli_integrable_of_lintegral_abs_ne_top hg4 hraw4
   intro t ht
   let S : Set ParabolicPoint := Ω ×ˢ Iio t
   have hS : MeasurableSet S := hΩ.prod measurableSet_Iio
@@ -1174,14 +1151,10 @@ theorem caccioppoli_rhs_terms_bound
   have hz2 := @caccioppoli_rhs_terms_bound_hz2_2 Ω u p f x₀ t₀ ρ r ε hρ hε c t hzero
   have hz3 := @caccioppoli_rhs_terms_bound_hz3_4 Ω u p f x₀ t₀ ρ r ε hρ hε t hzero
   have hz4 := @caccioppoli_rhs_terms_bound_hz4_5 Ω u p f x₀ t₀ ρ r ε hρ hε t hzero
-  have hi1S : IntegrableOn g1 S volume :=
-    caccioppoli_integrable_term_on hS hi1 hz1
-  have hi2S : IntegrableOn g2 S volume :=
-    caccioppoli_integrable_term_on hS hi2 hz2
-  have hi3S : IntegrableOn g3 S volume :=
-    caccioppoli_integrable_term_on hS hi3 hz3
-  have hi4S : IntegrableOn g4 S volume :=
-    caccioppoli_integrable_term_on hS hi4 hz4
+  have hi1S := caccioppoli_integrable_term_on hS hi1 hz1
+  have hi2S := caccioppoli_integrable_term_on hS hi2 hz2
+  have hi3S := caccioppoli_integrable_term_on hS hi3 hz3
+  have hi4S := caccioppoli_integrable_term_on hS hi4 hz4
   have hterm1 := caccioppoli_integral_term_le_raw hS
     (measurableSet_parabolicCylinder x₀ t₀ ρ) hi1 hz1
   have hterm2 := caccioppoli_integral_term_le_raw hS
@@ -1194,14 +1167,10 @@ theorem caccioppoli_rhs_terms_bound
     c z * (∑ i, u z i * spatialPartial F i z)
   have hRint := (suitableWeakSolution_energy_integrable hsol htest.1 htest.2).2.1
   have hRS := @caccioppoli_rhs_terms_bound_hRS_7 Ω u p f x₀ t₀ ρ r ε hρ hε t hRint
-  have hsumS : IntegrableOn (fun z : ParabolicPoint =>
-      g1 z + g2 z + g3 z + g4 z) S volume := by
-    exact ((hi1S.add hi2S).add hi3S).add hi4S
+  have hsumS := ((hi1S.add hi2S).add hi3S).add hi4S
   have hgc := @caccioppoli_rhs_terms_bound_hgc_8 Ω I u p f x₀ t₀ ρ r ε hρ hε hsub c t hRS hsumS
   let K : Set Vec3 := euclideanClosedBall x₀ (3 * ρ / 4)
-  have hKcompact : IsCompact K := by
-    dsimp [K]
-    exact isCompact_euclideanClosedBall x₀ (by positivity)
+  have hKcompact : IsCompact K := isCompact_euclideanClosedBall x₀ (by positivity)
   have hKΩ := @caccioppoli_rhs_terms_bound_hKΩ_9 Ω I x₀ t₀ ρ hρ hsub
   obtain ⟨R, Ω₁, J, hρR, hbox, hball, hT, _⟩ :=
     caccioppoli_slice_poincare_ae hsol hρ hsub

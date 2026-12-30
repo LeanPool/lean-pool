@@ -72,7 +72,7 @@ theorem infra_613s_pull_exceptions {K : AbstractElementaryClass.{u}} {S : System
     (seq : ApproximationSequence p)
     {T : Set seq.κIndex}
     (family' : ↥T → p.idx → Occurrence K S (W.asSystem hμ A))
-    (hpush : ∀ s j, f.mapOcc (family' s j) = seq.family s.1 j)
+    (hpush : ∀ s j, f.mapOcc (family' s j) = seq.family s.val j)
     (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
     {β : Type u}
     (Z0 : β → Occurrence K S (W.asSystem hμ A))
@@ -92,11 +92,11 @@ theorem infra_613s_pull_exceptions {K : AbstractElementaryClass.{u}} {S : System
     cases t <;> rfl
   have hpres : ∀ s : ↥T,
       W.DiagramEq (X := A) (Y := B)
-        (seqJoint (family' s) Z0) (seqJoint (seq.family s.1) Zb) := by
+        (seqJoint (family' s) Z0) (seqJoint (seq.family s.val) Zb) := by
     intro s
     have hraw := W.diagram_preserved A B f hf (seqJoint (family' s) Z0) hjoint hjoint
     have hform : (fun i => f.mapOcc (seqJoint (family' s) Z0 i)) =
-        seqJoint (seq.family s.1) Zb := by
+        seqJoint (seq.family s.val) Zb := by
       funext t
       cases t with
       | inl j => exact hpush s j
@@ -110,20 +110,20 @@ theorem infra_613s_pull_exceptions {K : AbstractElementaryClass.{u}} {S : System
           (typeJoint (p := pR) Z0) (seqJoint (family' s) Z0)} →
       {k : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := B)
           (typeJoint (p := p) Zb) (seqJoint (seq.family k) Zb)} :=
-    fun ⟨s, hs⟩ => ⟨s.1, by
+    fun ⟨s, hs⟩ => ⟨s.val, by
       intro hgood
       apply hs
       have hback : W.DiagramEq (X := p.host) (Y := A)
           (typeJoint (p := p) Zb) (seqJoint (family' s) Z0) :=
         W.diagram_trans p.host B A
-          (typeJoint (p := p) Zb) (seqJoint (seq.family s.1) Zb)
+          (typeJoint (p := p) Zb) (seqJoint (seq.family s.val) Zb)
           (seqJoint (family' s) Z0) hgood
           (W.diagram_symm A B _ _ (hpres s))
       rw [← htype] at hback
       exact hback⟩
   have hφ : Injective φ := by
     rintro ⟨s, hs⟩ ⟨s', hs'⟩ h
-    have hv : (φ ⟨s, hs⟩).1 = (φ ⟨s', hs'⟩).1 := congrArg Subtype.val h
+    have hv : (φ ⟨s, hs⟩).val = (φ ⟨s', hs'⟩).val := congrArg Subtype.val h
     exact Subtype.ext (Subtype.ext hv)
   exact (Cardinal.mk_le_of_injective hφ).trans (seq.few_exceptions Zb hβ)
 
@@ -156,14 +156,14 @@ theorem infra_613s_trap {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   choose rI rHi rPre rPush using hrow
   -- a set `T` of rows, of full size, and a stage `i` above all their stages
   have hsel : ∃ (T : Set seq.κIndex) (i : Ordinal.{u}) (hi : i < C.δ),
-      #↥T = #seq.κIndex ∧ ∀ s : ↥T, rI s.1 ≤ i := by
+      #↥T = #seq.κIndex ∧ ∀ s : ↥T, rI s.val ≤ i := by
     rcases hside with hsmall | hbig
     · have hs : iSup rI < C.δ := Ordinal.iSup_lt_of_lt_cof hsmall rHi
-      exact ⟨univ, iSup rI, hs, Cardinal.mk_univ, fun s => Ordinal.le_iSup rI s.1⟩
+      exact ⟨univ, iSup rI, hs, Cardinal.mk_univ, fun s => Ordinal.le_iSup rI s.val⟩
     · obtain ⟨spineSet, hcofSet, hcardSet⟩ := Order.exists_cof_eq C.δ.ToType
       have hcardCof : #spineSet = C.δ.cof := by
         rw [hcardSet, cof_toType]
-      have hreach : ∀ x : C.δ.ToType, ∃ y : ↥spineSet, x ≤ y.1 := fun x => by
+      have hreach : ∀ x : C.δ.ToType, ∃ y : ↥spineSet, x ≤ y.val := fun x => by
         obtain ⟨y, hy, hle⟩ := hcofSet x
         exact ⟨⟨y, hy⟩, hle⟩
       choose spine hge using fun k => hreach (ToType.mk ⟨rI k, rHi k⟩)
@@ -171,25 +171,25 @@ theorem infra_613s_trap {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         rw [hcardCof, hreg.cof_ord]
         exact hbig
       obtain ⟨a, ha⟩ := infinite_pigeonhole spine hreg.aleph0_le hspineCard
-      refine ⟨spine ⁻¹' {a}, (a.1 : Ordinal), infra_613_toType_lt a.1, ha, fun s => ?_⟩
-      have hsp : spine s.1 = a := s.2
-      have hord : ((spine s.1).1 : Ordinal) = (a.1 : Ordinal) := by
-        have hv : (spine s.1).1 = a.1 := congrArg Subtype.val hsp
+      refine ⟨spine ⁻¹' {a}, (a.val : Ordinal), infra_613_toType_lt a.val, ha, fun s => ?_⟩
+      have hsp : spine s.val = a := s.property
+      have hord : ((spine s.val).val : Ordinal) = (a.val : Ordinal) := by
+        have hv : (spine s.val).val = a.val := congrArg Subtype.val hsp
         exact congrArg (fun z : C.δ.ToType => (z : Ordinal)) hv
-      have hcoe := infra_613_toType_le (hge s.1)
-      have hmk := infra_613_mk_coe ⟨rI s.1, rHi s.1⟩
-      calc rI s.1
-          = ((ToType.mk ⟨rI s.1, rHi s.1⟩ : C.δ.ToType) : Ordinal) := hmk.symm
-        _ ≤ ((spine s.1).1 : Ordinal) := hcoe
-        _ = (a.1 : Ordinal) := hord
+      have hcoe := infra_613_toType_le (hge s.val)
+      have hmk := infra_613_mk_coe ⟨rI s.val, rHi s.val⟩
+      calc rI s.val
+          = ((ToType.mk ⟨rI s.val, rHi s.val⟩ : C.δ.ToType) : Ordinal) := hmk.symm
+        _ ≤ ((spine s.val).val : Ordinal) := hcoe
+        _ = (a.val : Ordinal) := hord
   obtain ⟨T, i, hi, hTmk, hle⟩ := hsel
   let family' : ↥T → p.idx → Occurrence K S (W.asSystem hμ (C.obj i hi)) :=
-    fun s j => (C.le (rHi s.1) hi (hle s)).mapOcc (rPre s.1 j)
-  have hpush : ∀ s j, (C.toUnion i hi).mapOcc (family' s j) = seq.family s.1 j := by
+    fun s j => (C.le (rHi s.val) hi (hle s)).mapOcc (rPre s.val j)
+  have hpush : ∀ s j, (C.toUnion i hi).mapOcc (family' s j) = seq.family s.val j := by
     intro s j
-    change (C.toUnion i hi).mapOcc ((C.le (rHi s.1) hi (hle s)).mapOcc (rPre s.1 j)) = _
-    rw [infra_613s_toUnion_le_apply C (rHi s.1) hi (hle s)]
-    exact rPush s.1 j
+    change (C.toUnion i hi).mapOcc ((C.le (rHi s.val) hi (hle s)).mapOcc (rPre s.val j)) = _
+    rw [infra_613s_toUnion_le_apply C (rHi s.val) hi (hle s)]
+    exact rPush s.val j
   let seq' : ApproximationSequence (p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi)) :=
     { τ := seq.τ
       κIndex := ↥T

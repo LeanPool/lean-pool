@@ -387,7 +387,7 @@ theorem coordinateWedge_one_one_apply (α β : RealForm n 1) (v : Fin (1 + 1) �
 theorem coordinateWedge_comm_one (α β : RealForm n 1) :
     coordinateWedge α β = -coordinateWedge β α := by
   ext v
-  rw [ContinuousAlternatingMap.neg_apply, coordinateWedge_one_one_apply,
+  rw [_root_.neg_apply, coordinateWedge_one_one_apply,
     coordinateWedge_one_one_apply]
   ring
 
@@ -410,13 +410,13 @@ variable {p q : ℕ}
 theorem coordinateWedge_neg_left (A : RealForm n p) (B : RealForm n q) :
     coordinateWedge (-A) B = -coordinateWedge A B := by
   ext v
-  simp only [coordinateWedge_apply, coordinateWedgeSum_apply, ContinuousAlternatingMap.neg_apply,
+  simp only [coordinateWedge_apply, coordinateWedgeSum_apply, _root_.neg_apply,
     neg_mul, mul_neg, Finset.sum_neg_distrib]
 
 theorem coordinateWedge_neg_right (A : RealForm n p) (B : RealForm n q) :
     coordinateWedge A (-B) = -coordinateWedge A B := by
   ext v
-  simp only [coordinateWedge_apply, coordinateWedgeSum_apply, ContinuousAlternatingMap.neg_apply,
+  simp only [coordinateWedge_apply, coordinateWedgeSum_apply, _root_.neg_apply,
     mul_neg, Finset.sum_neg_distrib]
 
 /-- Associativity for a two-form and two one-forms, as an equality of four-forms. -/
@@ -502,18 +502,18 @@ theorem sum_coordinateWedge_wedge_eq_zero {ι : Type*} [Fintype ι] (γ : RealFo
     (h : ∑ i, (coordinateWedge (Q i) (P i) : RealForm n (2 + 2)) = 0) :
     ∑ i, coordinateWedge (coordinateWedge γ (Q i)) (P i) = 0 := by
   ext v
-  rw [ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.coe_zero, Pi.zero_apply]
+  rw [sum_apply, FunLike.coe_zero, Pi.zero_apply]
   simp_rw [coordinateWedge_assoc_apply]
   have hsum : ∑ i, coordinateWedge γ (coordinateWedge (Q i) (P i)) =
       coordinateWedge γ (∑ i, (coordinateWedge (Q i) (P i) : RealForm n (2 + 2))) :=
     (map_sum (wedgeLeftLM n γ (2 + 2)) _ _).symm
   have := congrArg (fun F : RealForm n (p + (2 + 2)) =>
     F (v ∘ Fin.cast (Nat.add_assoc p 2 2).symm)) hsum
-  simp only [h, ContinuousAlternatingMap.sum_apply] at this
+  simp only [h, sum_apply] at this
   rw [this]
   have h0 : coordinateWedge γ (0 : RealForm n (2 + 2)) = 0 :=
     map_zero (wedgeLeftLM n γ (2 + 2))
-  rw [h0, ContinuousAlternatingMap.coe_zero, Pi.zero_apply]
+  rw [h0, FunLike.coe_zero, Pi.zero_apply]
 
 end Vanishing
 

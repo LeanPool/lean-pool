@@ -126,7 +126,7 @@ theorem dvd_iff_dvdFS (a b : (HahnSeries.finiteSupportSubring : Subring K⟦G⟧
   constructor
   · rintro ⟨c, rfl⟩
     exact dvdFS_iff.mpr
-      ⟨(c : K⟦G⟧), (HahnSeries.mem_finiteSupportSubring_iff _).mp c.2, rfl⟩
+      ⟨(c : K⟦G⟧), (HahnSeries.mem_finiteSupportSubring_iff _).mp c.property, rfl⟩
   · intro h
     obtain ⟨w, hwf, hw⟩ := dvdFS_iff.mp h
     exact ⟨⟨w, (HahnSeries.mem_finiteSupportSubring_iff w).mpr hwf⟩, Subtype.ext hw⟩
@@ -139,17 +139,17 @@ theorem exists_gcd_dvdFS (x z : K⟦G⟧) (hx : x.support.Finite) (hz : z.suppor
   let : GCDMonoid (HahnSeries.finiteSupportSubring : Subring K⟦G⟧) := by
     refine gcdMonoidOfExistsLCM fun a b ↦ ?_
     obtain ⟨h, hhf, hh⟩ := exists_lcm_dvdFS (a : K⟦G⟧) (b : K⟦G⟧)
-      ((HahnSeries.mem_finiteSupportSubring_iff _).mp a.2)
-      ((HahnSeries.mem_finiteSupportSubring_iff _).mp b.2)
+      ((HahnSeries.mem_finiteSupportSubring_iff _).mp a.property)
+      ((HahnSeries.mem_finiteSupportSubring_iff _).mp b.property)
     refine ⟨⟨h, (HahnSeries.mem_finiteSupportSubring_iff h).mpr hhf⟩, fun d ↦ ?_⟩
     rw [dvd_iff_dvdFS, dvd_iff_dvdFS, dvd_iff_dvdFS]
-    exact hh (d : K⟦G⟧) ((HahnSeries.mem_finiteSupportSubring_iff _).mp d.2)
+    exact hh (d : K⟦G⟧) ((HahnSeries.mem_finiteSupportSubring_iff _).mp d.property)
   set a : (HahnSeries.finiteSupportSubring : Subring K⟦G⟧) :=
     ⟨x, (HahnSeries.mem_finiteSupportSubring_iff x).mpr hx⟩ with ha
   set b : (HahnSeries.finiteSupportSubring : Subring K⟦G⟧) :=
     ⟨z, (HahnSeries.mem_finiteSupportSubring_iff z).mpr hz⟩ with hb
   set d : (HahnSeries.finiteSupportSubring : Subring K⟦G⟧) := gcd a b with hd
-  refine ⟨(d : K⟦G⟧), (HahnSeries.mem_finiteSupportSubring_iff _).mp d.2, fun e hef ↦ ?_⟩
+  refine ⟨(d : K⟦G⟧), (HahnSeries.mem_finiteSupportSubring_iff _).mp d.property, fun e hef ↦ ?_⟩
   set c : (HahnSeries.finiteSupportSubring : Subring K⟦G⟧) :=
     ⟨e, (HahnSeries.mem_finiteSupportSubring_iff e).mpr hef⟩ with hc
   rw [show x = (a : K⟦G⟧) from rfl, show z = (b : K⟦G⟧) from rfl,
@@ -165,8 +165,8 @@ theorem dvd_iff_dvdNP (a b : (finiteSupportSubring : Subring (Nonpositive G K)))
   constructor
   · rintro ⟨c, rfl⟩
     exact dvdNP_iff.mpr ⟨((c : Nonpositive G K) : K⟦G⟧),
-      (mem_finiteSupportSubring_iff _).mp c.2,
-      (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (c : Nonpositive G K).2, rfl⟩
+      (mem_finiteSupportSubring_iff _).mp c.property,
+      (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (c : Nonpositive G K).property, rfl⟩
   · intro h
     obtain ⟨w, hwf, hws, hw⟩ := dvdNP_iff.mp h
     refine ⟨⟨⟨w, (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mpr hws⟩,
@@ -205,15 +205,15 @@ theorem finiteSupport_pairwise_gcd_exists
         e ∣ p ∧ e ∣ q ↔ e ∣ d := by
   obtain ⟨d, hdf, hds, hd⟩ := exists_gcd_nonpositive_of_exists_gcd
     (fun x z hx hz ↦ exists_gcd_dvdFS x z hx hz)
-    ((mem_finiteSupportSubring_iff _).mp p.2)
-    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (p : Nonpositive G K).2)
-    ((mem_finiteSupportSubring_iff _).mp q.2)
-    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (q : Nonpositive G K).2)
+    ((mem_finiteSupportSubring_iff _).mp p.property)
+    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (p : Nonpositive G K).property)
+    ((mem_finiteSupportSubring_iff _).mp q.property)
+    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (q : Nonpositive G K).property)
   refine ⟨⟨⟨d, (HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mpr hds⟩,
     (mem_finiteSupportSubring_iff _).mpr hdf⟩, fun e ↦ ?_⟩
   rw [dvd_iff_dvdNP, dvd_iff_dvdNP, dvd_iff_dvdNP]
-  exact hd _ ((mem_finiteSupportSubring_iff _).mp e.2)
-    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (e : Nonpositive G K).2)
+  exact hd _ ((mem_finiteSupportSubring_iff _).mp e.property)
+    ((HahnSeries.mem_nonpositiveSubring (Γ := G) (R := K)).mp (e : Nonpositive G K).property)
 
 end Nonpositive
 

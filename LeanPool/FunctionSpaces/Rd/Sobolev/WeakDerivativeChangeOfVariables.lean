@@ -290,7 +290,8 @@ theorem HasWeakLineDeriv.sum_smul_dir {ι : Type*} (s : Finset ι) {v : ι → V
     (h : ∀ i ∈ s, HasWeakLineDeriv Ω (fun _ : Fin 1 => v i) f (g i)) :
     HasWeakLineDeriv Ω (fun _ : Fin 1 => ∑ i ∈ s, c i • v i) f (∑ i ∈ s, (c i : ℂ) • g i) := by
   refine (hasWeakLineDeriv_iff_integral hf
-    (locallyIntegrableOn_sum_smul s (fun i => (c i : ℂ)) fun i hi => (h i hi).2)).2 fun φ => ?_
+    (locallyIntegrableOn_sum_smul s (fun i => (c i : ℂ))
+      fun i hi => (h i hi).locallyIntegrableOn_deriv)).2 fun φ => ?_
   have hL : ∀ x, (∂^{fun _ : Fin 1 => ∑ i ∈ s, c i • v i} φ) x =
       ∑ i ∈ s, c i * (∂^{fun _ : Fin 1 => v i} φ) x := fun x => by
     simp only [LineDeriv.iteratedLineDerivOp_one, lineDerivOp_testFunction_apply, map_sum,
@@ -307,7 +308,8 @@ theorem HasWeakLineDeriv.sum_smul_dir {ι : Type*} (s : Finset ι) {v : ι → V
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [Complex.real_smul, Complex.ofReal_mul]
     ring
-  rw [e1, e2, integral_finsetSum _ fun i hi => (φ.integrable_smul (h i hi).2).const_mul _,
+  rw [e1, e2, integral_finsetSum _ fun i hi =>
+    (φ.integrable_smul (h i hi).locallyIntegrableOn_deriv).const_mul _,
     integral_finsetSum _ fun i _ => ((∂^{fun _ : Fin 1 => v i} φ).integrable_smul hf).const_mul _,
     Finset.smul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
@@ -353,7 +355,8 @@ derivative along `v` is the class of `∑_i ⟪v, e_i⟫ G_i`
 (`Rd.hasWeakLineDeriv_of_forall_gridBasis`, `Rd.memSobolev_one_of_forall_hasWeakLineDeriv`). -/
 theorem memSobolev_one_of_forall_gridBasis {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {F : Lp ℂ p (volume : Measure V)} {G : Fin (finrank ℝ V) → Lp ℂ p (volume : Measure V)}
-    (h : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) F (G i)) : MemSobolev 1 F := by
+    (h : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) F (G i)) :
+    MemSobolev 1 (SeminormLp.ofLp F) := by
   refine memSobolev_one_of_forall_hasWeakLineDeriv fun v => ?_
   have hm : MemLp (fun x => ∑ i, (inner ℝ v (gridBasis V i) : ℂ) * G i x) p volume :=
     memLp_finsetSum Finset.univ fun i _ => (Lp.memLp (G i)).const_mul _
@@ -371,14 +374,14 @@ theorem memWeakSobolev_one_of_forall_gridBasis {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hg : ∀ i, MemLp (g i) p (volume.restrict Ω))
     (h : ∀ i, HasWeakLineDeriv Ω (fun _ : Fin 1 => gridBasis V i) f (g i)) :
     MemWeakSobolev Ω 1 p f := by
-  refine ⟨hf, fun k hk v => ?_⟩
+  refine ⟨hf.eLpNorm_lt_top, fun k hk v => ?_⟩
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hk with rfl | rfl
-  · exact ⟨f, hf, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp hf)⟩
+  · exact ⟨f, hf.eLpNorm_lt_top, hasWeakLineDeriv_fin_zero v (locallyIntegrableOn_of_memLp hp hf)⟩
   have hv : v = fun _ => v 0 := funext fun i => congrArg v (Subsingleton.elim i 0)
   rw [hv]
   refine ⟨fun x => ∑ i, (inner ℝ (v 0) (gridBasis V i) : ℂ) * g i x, ?_,
     hasWeakLineDeriv_of_forall_gridBasis h (v 0)⟩
-  exact memLp_finsetSum Finset.univ fun i _ => (hg i).const_mul _
+  exact (memLp_finsetSum Finset.univ fun i _ => (hg i).const_mul _).eLpNorm_lt_top
 
 end Directions
 
@@ -754,8 +757,8 @@ theorem hasWeakLineDeriv_of_forall_isCompact {U : Opens V} {k : ℕ} {v : Fin k 
     have h' := hu U' hU' x hx'
     rwa [nhdsWithin_eq_nhds.2 (U'.isOpen.mem_nhds hx'),
       ← nhdsWithin_eq_nhds.2 (U.isOpen.mem_nhds hx)] at h'
-  refine (hasWeakLineDeriv_iff_integral (hloc fun _ h' => h'.1) (hloc fun _ h' => h'.2)).2
-    fun φ => ?_
+  refine (hasWeakLineDeriv_iff_integral (hloc fun _ h' => h'.locallyIntegrableOn)
+    (hloc fun _ h' => h'.locallyIntegrableOn_deriv)).2 fun φ => ?_
   obtain ⟨U', hKU', hU'⟩ := h (tsupport φ) φ.tsupport_subset φ.hasCompactSupport
   let ψ : 𝓓(U', ℝ) := ⟨φ, φ.contDiff, φ.hasCompactSupport, hKU'⟩
   have hψ : (ψ : V → ℝ) = φ := rfl
@@ -782,13 +785,16 @@ theorem HasWeakLineDeriv.comp_lipschitzWith_of_mapsTo_isCompact {O U : Opens V} 
   have hfL : MemLp f 1 (volume.restrict L) :=
     memLp_one_iff_integrable.2 (hf.integrableOn_compact_subset hLO hL)
   have hgL : ∀ i, MemLp (g i) 1 (volume.restrict L) := fun i =>
-    memLp_one_iff_integrable.2 ((hfg i).2.integrableOn_compact_subset hLO hL)
+    memLp_one_iff_integrable.2
+      ((hfg i).locallyIntegrableOn_deriv.integrableOn_compact_subset hLO hL)
   have hKv : (K : ℝ≥0∞) * ‖v‖ₑ ≠ ∞ := ENNReal.mul_ne_top ENNReal.coe_ne_top eNorm_ne_top
   refine HasWeakLineDeriv.of_tendsto le_rfl le_rfl (l := atTop)
-    (fun k => hasWeakLineDeriv_comp_of_contDiff (hu k) (huc k) hΦ U v)
-    ((eLpNorm_comp_le_of_mapsTo hmp hLm hUL 1).trans_lt hfL)
-    ((eLpNorm_sum_inner_fderiv_mul_comp_le le_rfl hΦ hmp hLm hUL v g).trans_lt
-      (ENNReal.mul_lt_top hKv.lt_top (ENNReal.sum_lt_top.2 fun i _ => hgL i))) ?_ ?_
+    (fun k => hasWeakLineDeriv_comp_of_contDiff (hu k) (huc k) hΦ U v) ?_ ?_ ?_ ?_
+  · exact (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+      ((eLpNorm_comp_le_of_mapsTo hmp hLm hUL 1).trans_lt hfL.eLpNorm_lt_top)
+  · refine (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+      ((eLpNorm_sum_inner_fderiv_mul_comp_le le_rfl hΦ hmp hLm hUL v g).trans_lt ?_)
+    exact ENNReal.mul_lt_top hKv.lt_top (ENNReal.sum_lt_top.2 fun i _ => (hgL i).eLpNorm_lt_top)
   · refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ => bot_le)
       fun k => ?_
     exact eLpNorm_comp_le_of_mapsTo (h := u k - f) hmp hLm hUL 1

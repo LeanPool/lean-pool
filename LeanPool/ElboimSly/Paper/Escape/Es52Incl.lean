@@ -125,10 +125,10 @@ theorem escX_subset_Y {tn : ℝ} {n : ℕ} {u : Fin (k + 2) → ℤ} {β' i : �
         (4 : ℝ≥0∞) ^ (escRP n β u 0).n := by
     rw [Nat.sub_add_cancel hi1]; exact hlen
   obtain ⟨H1, H2, H6⟩ := inclusion_hyps_of_stopLen hR hlog _ _ hlen'
-  have hfn : (envPath ν (0, escPoint n (escJ n) u i, (β' : ℝ), true)).1.fn =
+  have hfn : (envPath ν (0, escPoint n (escJ n) u i, (β' : ℝ), true)).val.fn =
       envFn ν (0, escPoint n (escJ n) u i, (β' : ℝ), true) :=
     (envPath_len (δ := (0, escPoint n (escJ n) u i, (β' : ℝ), true)) (hν _)).2
-  have hfn' : (envPath ν (0, escPoint n (escJ n) u (i - 1 + 1), (β' : ℝ), true)).1.fn =
+  have hfn' : (envPath ν (0, escPoint n (escJ n) u (i - 1 + 1), (β' : ℝ), true)).val.fn =
       envFn ν (0, escPoint n (escJ n) u i, (β' : ℝ), true) := by
     rw [Nat.sub_add_cancel hi1]; exact hfn
   have hPi : (escRP n β u 0).P (i - 1 + 1) = escPoint n (escJ n) u i := by

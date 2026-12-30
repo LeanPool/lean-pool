@@ -124,7 +124,7 @@ theorem finitePrincipalDivisor_mul
     finitePrincipalDivisor (R := R) (x * y) =
       finitePrincipalDivisor (R := R) x + finitePrincipalDivisor (R := R) y := by
   ext v
-  simp only [finitePrincipalDivisor_apply, Finsupp.add_apply, finitePlaceOrder]
+  simp only [finitePrincipalDivisor_apply, add_apply, finitePlaceOrder]
   rw [map_mul,
     FractionalIdeal.count_mul L v]
   · exact FractionalIdeal.spanSingleton_ne_zero_iff.mpr hx

@@ -187,131 +187,61 @@ private def BaseRootHsubrootStatement : Prop :=
   A.SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))
 
 open scoped Classical in
-private def BaseRootStage2Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (G : RealDyadicGrid)
-    (J : ℤ × ℤ)
-    (N : ℕ)
-    (c₀ : ℕ)
-    (c₁ : ℕ)
-    (H : ℝ)
-    (Xi : LowList G J N J c₀ H)
-    (Xk : LowList G J N J c₀ H)
-    (a : Fin (4 : ℕ))
-    (i : Fin (4 : ℕ))
-    (k : Fin (4 : ℕ))
-    (b : Fin (4 : ℕ))
-    (Bp : ℝ)
-    (D : ℝ)
-    (pkga : (K K' : ℤ × ℤ) → (li : Xi.Λ) → (lk : Xk.Λ) → PredictorPackage κ (Xi.chart K li)
-      (Xk.chart K' lk) a i k b Bp D c₁)
-    (pkgb : (K K' : ℤ × ℤ) → (li : Xi.Λ) → (lk : Xk.Λ) → PredictorPackage κ (Xi.chart K li)
-      (Xk.chart K' lk) b i k a Bp D c₁)
-    (ε : ℝ)
-    (hε0 : (0 : ℝ) < ε)
-    (hε1 : ε ≤ (1 : ℝ))
-    (hai : a ≠ i)
-    (hak : a ≠ k)
-    (hab : a ≠ b)
-    (hik : i ≠ k)
-    (hib : i ≠ b)
-    (hkb : k ≠ b)
-    (_ : (1 : ℝ) ≤ D)
-    (K₀ : ℕ)
-    (Ma : ℕ)
-    (Mb : ℕ)
-    (f : Fin (4 : ℕ) → ℝ → ℂ)
-    (w : ℤ × ℤ → ℝ × ℝ → ℂ)
-    (q : ℝ)
-    (ka : ℕ)
-    (kb : ℕ)
-    (c₂ : ℕ)
-    (Ba : ℝ)
-    (Bb : ℝ)
-    (_ : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Hyp)
-    (_ : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).Hyp)
-    (hw : ∀ (I : ℤ × ℤ), IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2)
-      (dyadicGridLength G I.1) (w I))
-    (Ka : ℤ × ℤ)
-    (Kb : ℤ × ℤ)
-    (_ : Ka ∈ (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂
-      Ba).tree.roots)
-    (_ : Kb ∈ (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
-      Bb).tree.roots)
-    (R : ℤ × ℤ)
-    (_ : R ∈ dyadicFiniteTree G J N)
-    (Xga : LowList G J N J c₀ H)
-    (Xgb : LowList G J N J c₀ H)
-    (zga : ℤ × ℤ → ℝ → ℂ)
-    (zgb : ℤ × ℤ → ℝ → ℂ)
-    (Cga : ℝ)
-    (Cgb : ℝ)
-    (_ : (0 : ℝ) ≤ Cga)
-    (_ : (0 : ℝ) ≤ Cgb)
-    (_ : (∀ (I : ℤ × ℤ), Measurable (zga I) ∧ MemLp (zga I) (2 : ℝ≥0∞) (volume.restrict
-      (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G
-      J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f a) zga Cga ∧
-      HasDepthEnergy G J' (f a) zga (1 : ℝ))
-    (_ : (∀ (I : ℤ × ℤ), Measurable (zgb I) ∧ MemLp (zgb I) (2 : ℝ≥0∞) (volume.restrict
-      (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G
-      J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f b) zgb Cgb ∧
-      HasDepthEnergy G J' (f b) zgb (1 : ℝ))
-    (T : Finset (ℤ × ℤ))
-    (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree G J (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀
-      Ma (f a) w q ka c₂ Ba).Nc ∧ (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma
-      (f a) w q ka c₂ Ba).tree.seg I = Ka ∧ (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0
-      hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.seg I = Kb ∧ dyadicGridCell G I.1 I.2 ⊆
-      dyadicGridCell G R.1 R.2 ∧ (∀ᵐ (y : ℝ), y ∈ dyadicGridCell G I.1 I.2 → zga I y =
-      Xga.val I y) ∧ ∀ᵐ (y : ℝ), y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y)
-    (_ : ∀ I ∈ T, kernelHull G J N w I)
-    (_ : (2 : ℝ) ≤ q)
-    (_ : ∀ (l : Fin (4 : ℕ)), Measurable (f l))
-    (_ : ∀ I ∈ T, ∀ (l : Fin (4 : ℕ)), eLpNorm (f l) (ENNReal.ofReal q)
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-      (1 : ℝ≥0∞))
-    (_ : ∀ I ∈ T, eLpNorm (Xi.val I) (2 : ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G
-      I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal (2 : ℝ))
-    (_ : ∀ I ∈ T, eLpNorm (Xk.val I) (2 : ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G
-      I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal (2 : ℝ))
-    (η₀ : ℝ)
-    (δa : ℝ)
-    (δb : ℝ)
-    (_ : (0 : ℝ) ≤ η₀)
-    (_ : (0 : ℝ) ≤ δa)
-    (_ : (0 : ℝ) ≤ δb)
-    (_ : ∀ I ∈ T, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-      (dyadicGridLength G I.1) (w I) s s' (slots4 a i k (f a - Xga.val I) (Xi.val I)
-      (Xk.val I) (f b - Xgb.val I) s) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val
-      I) (f b - Xgb.val I) s') η₀)
-    (_ : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) a q (f
-      a - (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).phys
-      I ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂
-      Ba).tree.st I).1 ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q
-      ka c₂ Ba).tree.st I).2) δa)
-    (_ : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) b q (f
-      b - (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).phys
-      I ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
-      Bb).tree.st I).1 ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q
-      kb c₂ Bb).tree.st I).2) δb)
-    (c' : ℕ)
-    (H' : ℝ)
-    (Bd : ℝ)
-    (cB : ℕ)
-    (HB : ℝ)
-    (_ : ∃ (z₁ : ℤ × ℤ → ℝ → ℂ) (z₂ : ℤ × ℤ → ℝ → ℂ), IsBasicOn G J N (1 : ℝ) Bd cB HB w z₁ ∧
-      IsBasicOn G J N (1 : ℝ) Bd cB HB w z₂ ∧ ∀ I ∈ T, ∀ᵐ (y : ℝ), y ∈ dyadicGridCell G
-      I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y)
-    (_ : ∃ (z₁ : ℤ × ℤ → ℝ → ℂ) (z₂ : ℤ × ℤ → ℝ → ℂ), IsBasicOn G J N (1 : ℝ) Bd cB HB w z₁ ∧
-      IsBasicOn G J N (1 : ℝ) Bd cB HB w z₂ ∧ ∀ I ∈ T, ∀ᵐ (y : ℝ), y ∈ dyadicGridCell G
-      I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y)
-    (_ : IsBasicOn G J N (1 : ℝ) Bd cB HB w zga)
-    (_ : IsBasicOn G J N (1 : ℝ) Bd cB HB w zgb)
-    (_ : cB ≤ c')
-    (_ : HB ≤ H'),
-  let Sa : AccSetup :=
-    predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
-  let Sb : AccSetup :=
-    predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
+private def BaseRootStage2Statement : Prop := ∀ (κ : LocalKernelClass) (G : RealDyadicGrid) (J : ℤ
+    × ℤ) (N : ℕ) (c₀ : ℕ) (c₁ : ℕ) (H : ℝ) (Xi : LowList G J N J c₀ H) (Xk : LowList G J N J c₀ H)
+    (a : Fin (4 : ℕ)) (i : Fin (4 : ℕ)) (k : Fin (4 : ℕ)) (b : Fin (4 : ℕ)) (Bp : ℝ) (D : ℝ) (pkga
+    : (K K' : ℤ × ℤ) → (li : Xi.Λ) → (lk : Xk.Λ) → PredictorPackage κ (Xi.chart K li) (Xk.chart K'
+    lk) a i k b Bp D c₁) (pkgb : (K K' : ℤ × ℤ) → (li : Xi.Λ) → (lk : Xk.Λ) → PredictorPackage κ
+    (Xi.chart K li) (Xk.chart K' lk) b i k a Bp D c₁) (ε : ℝ) (hε0 : (0 : ℝ) < ε) (hε1 : ε ≤ (1 :
+    ℝ)) (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b) (hkb : k ≠ b) (_ :
+    (1 : ℝ) ≤ D) (K₀ : ℕ) (Ma : ℕ) (Mb : ℕ) (f : Fin (4 : ℕ) → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ) (q :
+    ℝ) (ka : ℕ) (kb : ℕ) (c₂ : ℕ) (Ba : ℝ) (Bb : ℝ) (_ : (predAccSetup κ Xi Xk a i k b Bp D pkga
+    hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Hyp) (_ : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀
+    Mb (f b) w q kb c₂ Bb).Hyp) (hw : ∀ (I : ℤ × ℤ), IsAdmissibleLocalKernel κ (dyadicGridLeft G
+    I.1 I.2) (dyadicGridLength G I.1) (w I)) (Ka : ℤ × ℤ) (Kb : ℤ × ℤ) (_ : Ka ∈ (predAccSetup κ
+    Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.roots) (_ : Kb ∈ (predAccSetup
+    κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.roots) (R : ℤ × ℤ) (_ : R ∈
+    dyadicFiniteTree G J N) (Xga : LowList G J N J c₀ H) (Xgb : LowList G J N J c₀ H) (zga : ℤ × ℤ
+    → ℝ → ℂ) (zgb : ℤ × ℤ → ℝ → ℂ) (Cga : ℝ) (Cgb : ℝ) (_ : (0 : ℝ) ≤ Cga) (_ : (0 : ℝ) ≤ Cgb) (_
+    : (∀ (I : ℤ × ℤ), Measurable (zga I) ∧ MemLp (zga I) (2 : ℝ≥0∞) (volume.restrict
+    (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆
+    dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f a) zga Cga ∧ HasDepthEnergy G J' (f a)
+    zga (1 : ℝ)) (_ : (∀ (I : ℤ × ℤ), Measurable (zgb I) ∧ MemLp (zgb I) (2 : ℝ≥0∞)
+    (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell
+    G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f b) zgb Cgb ∧
+    HasDepthEnergy G J' (f b) zgb (1 : ℝ)) (T : Finset (ℤ × ℤ)) (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree
+    G J (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Nc ∧
+    (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.seg I = Ka ∧
+    (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.seg I = Kb ∧
+    dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2 ∧ (∀ᵐ (y : ℝ), y ∈ dyadicGridCell G I.1
+    I.2 → zga I y = Xga.val I y) ∧ ∀ᵐ (y : ℝ), y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I
+    y) (_ : ∀ I ∈ T, kernelHull G J N w I) (_ : (2 : ℝ) ≤ q) (_ : ∀ (l : Fin (4 : ℕ)), Measurable
+    (f l)) (_ : ∀ I ∈ T, ∀ (l : Fin (4 : ℕ)), eLpNorm (f l) (ENNReal.ofReal q)
+    (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ (1 : ℝ≥0∞))
+    (_ : ∀ I ∈ T, eLpNorm (Xi.val I) (2 : ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G I.1
+    I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal (2 : ℝ)) (_ : ∀ I ∈ T, eLpNorm (Xk.val I) (2 :
+    ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
+    ENNReal.ofReal (2 : ℝ)) (η₀ : ℝ) (δa : ℝ) (δb : ℝ) (_ : (0 : ℝ) ≤ η₀) (_ : (0 : ℝ) ≤ δa) (_ :
+    (0 : ℝ) ≤ δb) (_ : ∀ I ∈ T, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft G I.1
+    I.2) (dyadicGridLength G I.1) (w I) s s' (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I)
+    (f b - Xgb.val I) s) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I)
+    s') η₀) (_ : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) a q
+    (f a - (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).phys I
+    ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).1
+    ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).2) δa)
+    (_ : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) b q (f b -
+    (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).phys I
+    ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).1
+    ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).2) δb)
+    (c' : ℕ) (H' : ℝ) (Bd : ℝ) (cB : ℕ) (HB : ℝ) (_ : ∃ (z₁ : ℤ × ℤ → ℝ → ℂ) (z₂ : ℤ × ℤ → ℝ → ℂ),
+    IsBasicOn G J N (1 : ℝ) Bd cB HB w z₁ ∧ IsBasicOn G J N (1 : ℝ) Bd cB HB w z₂ ∧ ∀ I ∈ T, ∀ᵐ (y
+    : ℝ), y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y) (_ : ∃ (z₁ : ℤ × ℤ → ℝ → ℂ)
+    (z₂ : ℤ × ℤ → ℝ → ℂ), IsBasicOn G J N (1 : ℝ) Bd cB HB w z₁ ∧ IsBasicOn G J N (1 : ℝ) Bd cB HB
+    w z₂ ∧ ∀ I ∈ T, ∀ᵐ (y : ℝ), y ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y) (_ :
+    IsBasicOn G J N (1 : ℝ) Bd cB HB w zga) (_ : IsBasicOn G J N (1 : ℝ) Bd cB HB w zgb) (_ : cB ≤
+    c') (_ : HB ≤ H'),
+  let Sa : AccSetup := predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
+  let Sb : AccSetup := predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
   let Ea : ℝ :=
     (2 : ℝ) * Real.exp (-Bp) * ((2 : ℝ) * (compressionOneConst ((Sa.system Ka).rooted R)
       + (↑K₀ : ℝ)) + (1 : ℝ)) + D ^ (2 : ℕ) * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + ((1 : ℝ)
@@ -323,46 +253,34 @@ private def BaseRootStage2Statement : Prop :=
   let S₀ : ℝ :=
     (1 : ℝ) + (↑(Fintype.card Xi.Λ) : ℝ) + (↑(Fintype.card Xk.Λ) : ℝ) + (↑(Fintype.card
       Xga.Λ) : ℝ) + (↑(Fintype.card Xgb.Λ) : ℝ)
-  let Sp : ℝ :=
-    (↑(Fintype.card Sa.W) : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
-  let Pa : PathColumnSystem Sa.G Sa.J Sa.N Sa.W :=
-    Sa.system Ka
+  let Sp : ℝ := (↑(Fintype.card Sa.W) : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
+  let Pa : PathColumnSystem Sa.G Sa.J Sa.N Sa.W := Sa.system Ka
   ∀ (_ : Pa = Sa.system Ka),
-  let Pb : PathColumnSystem Sb.G Sb.J Sb.N Sb.W :=
-    Sb.system Kb
-  ∀ (_ : Pb = Sb.system Kb)
-    (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree G J N)
-    (_ : (0 : ℝ) < S₀),
+  let Pb : PathColumnSystem Sb.G Sb.J Sb.N Sb.W := Sb.system Kb
+  ∀ (_ : Pb = Sb.system Kb) (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree G J N) (_ : (0 : ℝ) < S₀),
   let Ya : ℤ × ℤ → ℝ → ℂ :=
     fun (I : ℤ × ℤ) => if I ∈ T then Sa.phys I (Sa.tree.st I).1 (Sa.tree.st I).2 -
-      Xga.val I else baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom
-      I l) I
+      Xga.val I else baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom I l) I
   ∀ (_ : Ya = fun (I : ℤ × ℤ) => if I ∈ T then Sa.phys I (Sa.tree.st I).1 (Sa.tree.st I).2 -
-      Xga.val I else baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom
-      I l) I),
+      Xga.val I else baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom I l) I),
   let Yb : ℤ × ℤ → ℝ → ℂ :=
     fun (I : ℤ × ℤ) => if I ∈ T then Sb.phys I (Sb.tree.st I).1 (Sb.tree.st I).2 -
-      Xgb.val I else baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom
-      I l) I
+      Xgb.val I else baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom I l) I
   ∀ (_ : Yb = fun (I : ℤ × ℤ) => if I ∈ T then Sb.phys I (Sb.tree.st I).1 (Sb.tree.st I).2 -
-      Xgb.val I else baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom
-      I l) I)
+      Xgb.val I else baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom I l) I)
     (_ : ∀ (I : ℤ × ℤ), baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom I
       l) I = fun (y : ℝ) => Sa.cur Ka I y - Xga.val I y)
     (_ : ∀ (I : ℤ × ℤ), baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom I
       l) I = fun (y : ℝ) => Sb.cur Kb I y - Xgb.val I y)
     (_ : ∀ I ∈ T, Ya I - baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom
-      I l) I = fun (y : ℝ) => Sa.phys I (Sa.tree.st I).1 (Sa.tree.st I).2 y - Sa.cur Ka
-      I y)
+      I l) I = fun (y : ℝ) => Sa.phys I (Sa.tree.st I).1 (Sa.tree.st I).2 y - Sa.cur Ka I y)
     (_ : ∀ I ∈ T, Yb I - baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom
-      I l) I = fun (y : ℝ) => Sb.phys I (Sb.tree.st I).1 (Sb.tree.st I).2 y - Sb.cur Kb
-      I y)
+      I l) I = fun (y : ℝ) => Sb.phys I (Sb.tree.st I).1 (Sb.tree.st I).2 y - Sb.cur Kb I y)
     (_ : ∀ I ∉ T, Ya I - baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom
       I l) I = (0 : ℝ → ℂ))
     (_ : ∀ I ∉ T, Yb I - baseHighB Pb Sb.Z Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom
       I l) I = (0 : ℝ → ℂ))
-    (hYam : ∀ (I : ℤ × ℤ), Measurable (Ya I))
-    (hYbm : ∀ (I : ℤ × ℤ), Measurable (Yb I))
+    (hYam : ∀ (I : ℤ × ℤ), Measurable (Ya I)) (hYbm : ∀ (I : ℤ × ℤ), Measurable (Yb I))
     (hUa : ∀ (I : ℤ × ℤ), MemLp (Ya I - baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ)
       => Xga.atom I l) I) (2 : ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G I.1
       I.2) (dyadicGridLength G I.1)))
@@ -399,9 +317,7 @@ private def BaseRootStage2Statement : Prop :=
       Sa.W) => v ∈ Pa.avail I) c' H')
     (hPbc' : PathCharts G T (fun (I : ℤ × ℤ) (v : Sb.W) => Pb.scalarAt I v) (fun (I : ℤ × ℤ) (v :
       Sb.W) => v ∈ Pb.avail I) c' H')
-    (hDc : (1 : ℝ) ≤ √ε⁻¹)
-    (_ : ∀ (v : Sa.W), ε ≤ Sa.wt v)
-    (_ : ∀ (v : Sb.W), ε ≤ Sb.wt v)
+    (hDc : (1 : ℝ) ≤ √ε⁻¹) (_ : ∀ (v : Sa.W), ε ≤ Sa.wt v) (_ : ∀ (v : Sb.W), ε ≤ Sb.wt v)
     (hPac : ∀ I ∈ T, ∀ (v : Sa.W), ‖Pa.coef I Sa.Z v‖ ≤ √ε⁻¹)
     (hPbc : ∀ I ∈ T, ∀ (v : Sb.W), ‖Pb.coef I Sb.Z v‖ ≤ √ε⁻¹)
     (hsub : ∀ I ∈ T, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2),
@@ -412,8 +328,7 @@ private def BaseRootStage2Statement : Prop :=
         (fun I m => Xgb.atom_measurable I m) (fun I m y => Xgb.atom_bound I m y) H'
         (hlowc Xi) (hlowc Xk) hPac' hPbc' (hlowc Xga) (hlowc Xgb) hdefc (Real.sqrt ε⁻¹) hDc hPac
           hPbc
-        Xga.coef_le Xgb.coef_le Ya Yb hYam hYbm 2 (by norm_num) hUa hUb hUa' hUb'
-        (4 * η₀) hsmall
+        Xga.coef_le Xgb.coef_le Ya Yb hYam hYbm 2 (by norm_num) hUa hUb hUa' hUb' (4 * η₀) hsmall
   ∀ (_ : A = baseActiveSetup κ Xi Xk Pa Pb Sa.Z Sb.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) =>
       Xga.atom I l) Xgb.coef (fun (I : ℤ × ℤ) (l : Xgb.Λ) => Xgb.atom I l) R T hsub w
       (fun (I : ℤ × ℤ) (x : I ∈ T) => hw I) hik (Ne.symm hai) hib (Ne.symm hak) hkb hab
@@ -436,18 +351,12 @@ private def BaseRootStage2Statement : Prop :=
     (_ : dyadicGridCell G R.1 R.2 ⊆ dyadicGridCell G J.1 J.2)
     (_ : ∀ I ∈ T, dyadicGridLength G I.1 * ‖A.Hf I (A.z (3 : Fin (4 : ℕ)) I)‖ ≤ η₀ / (2 : ℝ)
       * (dyadicGridLength G I.1 * (eLpNorm (A.U a I) (2 : ℝ≥0∞) (A.μ I)).toReal ^ (2 :
-      ℕ) + dyadicGridLength G I.1 * (eLpNorm (A.U b I) (2 : ℝ≥0∞) (A.μ I)).toReal ^ (2 :
-      ℕ))),
-  let XB : ℝ :=
-    (2 : ℝ) + (↑(Fintype.card Xi.Λ + Fintype.card Xk.Λ + (Fintype.card Sa.W +
-      Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ)) : ℝ) * ((1 : ℝ) +
-      √ε⁻¹)
+      ℕ) + dyadicGridLength G I.1 * (eLpNorm (A.U b I) (2 : ℝ≥0∞) (A.μ I)).toReal ^ (2 : ℕ))),
+  let XB : ℝ := (2 : ℝ) + (↑(Fintype.card Xi.Λ + Fintype.card Xk.Λ + (Fintype.card Sa.W +
+      Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ)) : ℝ) * ((1 : ℝ) + √ε⁻¹)
   ∀ (_ : XB = (2 : ℝ) + (↑(Fintype.card Xi.Λ + Fintype.card Xk.Λ + (Fintype.card Sa.W +
-      Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ)) : ℝ) * ((1 : ℝ) +
-      √ε⁻¹))
-    (_ : (0 : ℝ) ≤ √ε⁻¹)
-    (_ : Bd ≤ XB)
-    (_ : Pa.budget ≤ XB),
+      Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ)) : ℝ) * ((1 : ℝ) + √ε⁻¹))
+    (_ : (0 : ℝ) ≤ √ε⁻¹) (_ : Bd ≤ XB) (_ : Pa.budget ≤ XB),
   ∃ (A : ActiveSetup κ c'), A.G = G ∧ A.R = R ∧ A.cells = T ∧ A.w = w ∧ A.a = a ∧ A.b
     = b ∧ A.H = H' ∧ A.Dc = √ε⁻¹ ∧ A.S = (2 : ℝ) ∧ A.η = (4 : ℝ) * η₀ ∧ Fintype.card
     A.L = Fintype.card Xi.Λ + Fintype.card Xk.Λ + (Fintype.card Sa.W + Fintype.card
@@ -473,15 +382,8 @@ private def BaseRootStage2Statement : Prop :=
     A.SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))
 
 open scoped Classical in
-private def BaseRootStage1Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (G : RealDyadicGrid)
-    (J : ℤ × ℤ)
-    (N : ℕ)
-    (c₀ : ℕ)
-    (c₁ : ℕ)
-    (H : ℝ)
-    (Xi : LowList G J N J c₀ H)
+private def BaseRootStage1Statement : Prop := ∀ (κ : LocalKernelClass) (G : RealDyadicGrid)
+    (J : ℤ × ℤ) (N : ℕ) (c₀ : ℕ) (c₁ : ℕ) (H : ℝ) (Xi : LowList G J N J c₀ H)
     (Xk : LowList G J N J c₀ H)
     (a : Fin (4 : ℕ))
     (i : Fin (4 : ℕ))
@@ -493,26 +395,9 @@ private def BaseRootStage1Statement : Prop :=
       (Xk.chart K' lk) a i k b Bp D c₁)
     (pkgb : (K K' : ℤ × ℤ) → (li : Xi.Λ) → (lk : Xk.Λ) → PredictorPackage κ (Xi.chart K li)
       (Xk.chart K' lk) b i k a Bp D c₁)
-    (ε : ℝ)
-    (hε0 : (0 : ℝ) < ε)
-    (hε1 : ε ≤ (1 : ℝ))
-    (_ : a ≠ i)
-    (_ : a ≠ k)
-    (_ : a ≠ b)
-    (_ : i ≠ k)
-    (_ : i ≠ b)
-    (_ : k ≠ b)
-    (_ : (1 : ℝ) ≤ D)
-    (K₀ : ℕ)
-    (Ma : ℕ)
-    (Mb : ℕ)
-    (f : Fin (4 : ℕ) → ℝ → ℂ)
-    (w : ℤ × ℤ → ℝ × ℝ → ℂ)
-    (q : ℝ)
-    (ka : ℕ)
-    (kb : ℕ)
-    (c₂ : ℕ)
-    (Ba : ℝ)
+    (ε : ℝ) (hε0 : (0 : ℝ) < ε) (hε1 : ε ≤ (1 : ℝ)) (_ : a ≠ i) (_ : a ≠ k) (_ : a ≠ b)
+    (_ : i ≠ k) (_ : i ≠ b) (_ : k ≠ b) (_ : (1 : ℝ) ≤ D) (K₀ : ℕ) (Ma : ℕ) (Mb : ℕ)
+    (f : Fin (4 : ℕ) → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ) (q : ℝ) (ka : ℕ) (kb : ℕ) (c₂ : ℕ) (Ba : ℝ)
     (Bb : ℝ)
     (_ : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Hyp)
     (_ : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).Hyp)
@@ -559,12 +444,7 @@ private def BaseRootStage1Statement : Prop :=
       I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal (2 : ℝ))
     (_ : ∀ I ∈ T, eLpNorm (Xk.val I) (2 : ℝ≥0∞) (normalizedIntervalMeasure (dyadicGridLeft G
       I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal (2 : ℝ))
-    (η₀ : ℝ)
-    (δa : ℝ)
-    (δb : ℝ)
-    (_ : (0 : ℝ) ≤ η₀)
-    (_ : (0 : ℝ) ≤ δa)
-    (_ : (0 : ℝ) ≤ δb)
+    (η₀ : ℝ) (δa : ℝ) (δb : ℝ) (_ : (0 : ℝ) ≤ η₀) (_ : (0 : ℝ) ≤ δa) (_ : (0 : ℝ) ≤ δb)
     (_ : ∀ I ∈ T, ∀ (s s' : Fin (4 : ℕ)), s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
       (dyadicGridLength G I.1) (w I) s s' (slots4 a i k (f a - Xga.val I) (Xi.val I)
       (Xk.val I) (f b - Xgb.val I) s) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val
@@ -579,13 +459,7 @@ private def BaseRootStage1Statement : Prop :=
       I ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
       Bb).tree.st I).1 ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q
       kb c₂ Bb).tree.st I).2) δb)
-    (c' : ℕ)
-    (H' : ℝ)
-    (_ : c₀ ≤ c')
-    (_ : c₁ ≤ c')
-    (_ : c₂ ≤ c')
-    (_ : H ≤ H')
-    (_ : D ≤ H')
+    (c' : ℕ) (H' : ℝ) (_ : c₀ ≤ c') (_ : c₁ ≤ c') (_ : c₂ ≤ c') (_ : H ≤ H') (_ : D ≤ H')
     (_ : Ba ≤ H')
     (_ : Bb ≤ H')
     (_ : ∃ (d : ℕ) (Φ : QuadraticChartData d), QuadraticChartComplexity c₀ H Φ ∧
@@ -605,10 +479,8 @@ private def BaseRootStage1Statement : Prop :=
       Fintype.card Xgb.Λ) : ℝ))
     (_ : cB ≤ c')
     (_ : HB ≤ H'),
-  let Sa : AccSetup :=
-    predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
-  let Sb : AccSetup :=
-    predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
+  let Sa : AccSetup := predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
+  let Sb : AccSetup := predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
   let Ea : ℝ :=
     (2 : ℝ) * Real.exp (-Bp) * ((2 : ℝ) * (compressionOneConst ((Sa.system Ka).rooted R)
       + (↑K₀ : ℝ)) + (1 : ℝ)) + D ^ (2 : ℕ) * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + ((1 : ℝ)
@@ -620,16 +492,11 @@ private def BaseRootStage1Statement : Prop :=
   let S₀ : ℝ :=
     (1 : ℝ) + (↑(Fintype.card Xi.Λ) : ℝ) + (↑(Fintype.card Xk.Λ) : ℝ) + (↑(Fintype.card
       Xga.Λ) : ℝ) + (↑(Fintype.card Xgb.Λ) : ℝ)
-  let Sp : ℝ :=
-    (↑(Fintype.card Sa.W) : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
-  let Pa : PathColumnSystem Sa.G Sa.J Sa.N Sa.W :=
-    Sa.system Ka
+  let Sp : ℝ := (↑(Fintype.card Sa.W) : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
+  let Pa : PathColumnSystem Sa.G Sa.J Sa.N Sa.W := Sa.system Ka
   ∀ (_ : Pa = Sa.system Ka),
-  let Pb : PathColumnSystem Sb.G Sb.J Sb.N Sb.W :=
-    Sb.system Kb
-  ∀ (_ : Pb = Sb.system Kb)
-    (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree G J N)
-    (_ : (0 : ℝ) < S₀),
+  let Pb : PathColumnSystem Sb.G Sb.J Sb.N Sb.W := Sb.system Kb
+  ∀ (_ : Pb = Sb.system Kb) (_ : ∀ I ∈ T, I ∈ dyadicFiniteTree G J N) (_ : (0 : ℝ) < S₀),
   let Ya : ℤ × ℤ → ℝ → ℂ :=
     fun (I : ℤ × ℤ) => if I ∈ T then Sa.phys I (Sa.tree.st I).1 (Sa.tree.st I).2 -
       Xga.val I else baseHighB Pa Sa.Z Xga.coef (fun (I : ℤ × ℤ) (l : Xga.Λ) => Xga.atom
@@ -1083,80 +950,57 @@ private theorem baseRoot_stage_1 : BaseRootStage1Statement := by
 common root `R`, the replaced tuple `eq:Y` is packaged as an active setup: the replacement error of
 `replaceTuple`, pair smallness of every pair of `Y`, bounded normalized sizes, the basic-side
 estimate `eq:basic-side` and the two-`U` term. -/
-theorem baseRoot (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b)
-    (hkb : k ≠ b) (hD1 : 1 ≤ D) (K₀ Ma Mb : ℕ) (f : Fin 4 → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ)
-    (q : ℝ) (ka kb c₂ : ℕ) (Ba Bb : ℝ)
-    (hSa : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Hyp)
-    (hSb : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).Hyp)
-    (hw : ∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)
-      (w I))
-    {Ka Kb : ℤ × ℤ}
-    (hKa : Ka ∈ (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂
-      Ba).tree.roots)
-    (hKb : Kb ∈ (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
-      Bb).tree.roots)
-    {R : ℤ × ℤ} (hR : R ∈ dyadicFiniteTree G J N)
-    (Xga Xgb : LowList G J N J c₀ H) (zga zgb : ℤ × ℤ → ℝ → ℂ) {Cga Cgb : ℝ} (hCga : 0 ≤ Cga)
-    (hCgb : 0 ≤ Cgb)
-    (hzga : (∀ I, Measurable (zga I) ∧ MemLp (zga I) 2 (volume.restrict (dyadicGridCell G I.1
-        I.2))) ∧
-      ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
-        IsAdmissibleOpponent G J' (f a) zga Cga ∧ HasDepthEnergy G J' (f a) zga 1)
-    (hzgb : (∀ I, Measurable (zgb I) ∧ MemLp (zgb I) 2 (volume.restrict (dyadicGridCell G I.1
-        I.2))) ∧
-      ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
-        IsAdmissibleOpponent G J' (f b) zgb Cgb ∧ HasDepthEnergy G J' (f b) zgb 1)
-    (T : Finset (ℤ × ℤ))
-    (hT : ∀ I ∈ T, I ∈ dyadicFiniteTree G J
-        (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Nc ∧
-      (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.seg I = Ka ∧
-      (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.seg I = Kb ∧
-      dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2 ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zga I y = Xga.val I y) ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y))
-    (hTH : ∀ I ∈ T, kernelHull G J N w I) (hRH : kernelHull G J N w R)
-    (hq : 2 ≤ q) (hfm : ∀ l, Measurable (f l))
-    (hfq : ∀ I ∈ T, ∀ l, eLpNorm (f l) (ENNReal.ofReal q)
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ 1)
-    (hLi : ∀ I ∈ T, eLpNorm (Xi.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2)
-    (hLk : ∀ I ∈ T, eLpNorm (Xk.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2)
-    (hLga : ∀ I ∈ T, eLpNorm (Xga.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1)
-    (hLgb : ∀ I ∈ T, eLpNorm (Xgb.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1)
-    {η₀ δa δb : ℝ} (hη₀ : 0 ≤ η₀) (hδa : 0 ≤ δa) (hδb : 0 ≤ δb)
-    (hpairs : ∀ I ∈ T, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-      (dyadicGridLength G I.1) (w I) s s'
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s)
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s') η₀)
-    (hsa : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) a q
-      (f a - (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).phys I
-        ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).1
-        ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).2)
-      δa)
-    (hsb : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) b q
-      (f b - (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).phys I
-        ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).1
-        ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).2)
-      δb)
-    {c' : ℕ} {H' : ℝ} (hc₀ : c₀ ≤ c') (hc₁ : c₁ ≤ c') (hc₂ : c₂ ≤ c') (hHH : H ≤ H')
-    (hDH : D ≤ H') (hBa : Ba ≤ H') (hBb : Bb ≤ H')
-    (hdef₀ : ∃ (d : ℕ) (Φ : QuadraticChartData d), QuadraticChartComplexity c₀ H Φ ∧
-      IsBoundedQuadraticChart Φ)
-    {Bd : ℝ} {cB : ℕ} {HB : ℝ}
-    (hri : ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧
-      ∀ I ∈ T, ∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y)
-    (hrk : ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧
-      ∀ I ∈ T, ∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y)
-    (hrga : IsBasicOn G J N 1 Bd cB HB w zga) (hrgb : IsBasicOn G J N 1 Bd cB HB w zgb)
-    (hBd : Bd ≤ 2 + ((Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
-      Fintype.card Xgb.Λ : ℕ) : ℝ)) (hcB : cB ≤ c') (hHB : HB ≤ H') :
+theorem baseRoot (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b) (hkb : k ≠
+    b) (hD1 : 1 ≤ D) (K₀ Ma Mb : ℕ) (f : Fin 4 → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ) (q : ℝ) (ka kb c₂
+    : ℕ) (Ba Bb : ℝ) (hSa : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂
+    Ba).Hyp) (hSb : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).Hyp)
+    (hw : ∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w
+    I)) {Ka Kb : ℤ × ℤ} (hKa : Ka ∈ (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w
+    q ka c₂ Ba).tree.roots) (hKb : Kb ∈ (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f
+    b) w q kb c₂ Bb).tree.roots) {R : ℤ × ℤ} (hR : R ∈ dyadicFiniteTree G J N) (Xga Xgb : LowList
+    G J N J c₀ H) (zga zgb : ℤ × ℤ → ℝ → ℂ) {Cga Cgb : ℝ} (hCga : 0 ≤ Cga) (hCgb : 0 ≤ Cgb) (hzga
+    : (∀ I, Measurable (zga I) ∧ MemLp (zga I) 2 (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀
+    J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
+    IsAdmissibleOpponent G J' (f a) zga Cga ∧ HasDepthEnergy G J' (f a) zga 1) (hzgb : (∀ I,
+    Measurable (zgb I) ∧ MemLp (zgb I) 2 (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈
+    dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
+    IsAdmissibleOpponent G J' (f b) zgb Cgb ∧ HasDepthEnergy G J' (f b) zgb 1) (T : Finset (ℤ ×
+    ℤ)) (hT : ∀ I ∈ T, I ∈ dyadicFiniteTree G J (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀
+    Ma (f a) w q ka c₂ Ba).Nc ∧ (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka
+    c₂ Ba).tree.seg I = Ka ∧ (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
+    Bb).tree.seg I = Kb ∧ dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2 ∧ (∀ᵐ y ∂volume, y ∈
+    dyadicGridCell G I.1 I.2 → zga I y = Xga.val I y) ∧ (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1
+    I.2 → zgb I y = Xgb.val I y)) (hTH : ∀ I ∈ T, kernelHull G J N w I) (hRH : kernelHull G J N w
+    R) (hq : 2 ≤ q) (hfm : ∀ l, Measurable (f l)) (hfq : ∀ I ∈ T, ∀ l, eLpNorm (f l)
+    (ENNReal.ofReal q) (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G
+    I.1)) ≤ 1) (hLi : ∀ I ∈ T, eLpNorm (Xi.val I) 2 (normalizedIntervalMeasure (dyadicGridLeft G
+    I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 2) (hLk : ∀ I ∈ T, eLpNorm (Xk.val I) 2
+    (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
+    ENNReal.ofReal 2) (hLga : ∀ I ∈ T, eLpNorm (Xga.val I) 2 (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 1) (hLgb : ∀ I ∈ T,
+    eLpNorm (Xgb.val I) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength
+    G I.1)) ≤ ENNReal.ofReal 1) {η₀ δa δb : ℝ} (hη₀ : 0 ≤ η₀) (hδa : 0 ≤ δa) (hδb : 0 ≤ δb)
+    (hpairs : ∀ I ∈ T, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G
+    I.1) (w I) s s' (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s)
+    (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s') η₀) (hsa : ∀ I ∈
+    T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) a q (f a -
+    (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).phys I
+    ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).1
+    ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).2) δa)
+    (hsb : ∀ I ∈ T, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) b q (f b -
+    (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).phys I
+    ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).1
+    ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).2) δb)
+    {c' : ℕ} {H' : ℝ} (hc₀ : c₀ ≤ c') (hc₁ : c₁ ≤ c') (hc₂ : c₂ ≤ c') (hHH : H ≤ H') (hDH : D ≤
+    H') (hBa : Ba ≤ H') (hBb : Bb ≤ H') (hdef₀ : ∃ (d : ℕ) (Φ : QuadraticChartData d),
+    QuadraticChartComplexity c₀ H Φ ∧ IsBoundedQuadraticChart Φ) {Bd : ℝ} {cB : ℕ} {HB : ℝ} (hri :
+    ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧ ∀ I ∈ T, ∀ᵐ y
+    ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y) (hrk : ∃ z₁ z₂,
+    IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧ ∀ I ∈ T, ∀ᵐ y ∂volume, y ∈
+    dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y) (hrga : IsBasicOn G J N 1 Bd cB HB w
+    zga) (hrgb : IsBasicOn G J N 1 Bd cB HB w zgb) (hBd : Bd ≤ 2 + ((Fintype.card Xi.Λ +
+    Fintype.card Xk.Λ + Fintype.card Xga.Λ + Fintype.card Xgb.Λ : ℕ) : ℝ)) (hcB : cB ≤ c') (hHB :
+    HB ≤ H') :
     let Sa := predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
     let Sb := predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
     let Ea := 2 * Real.exp (-Bp) * (2 * (compressionOneConst ((Sa.system Ka).rooted R) + K₀) + 1)
@@ -1166,31 +1010,23 @@ theorem baseRoot (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k)
     let S₀ : ℝ := 1 + Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
       Fintype.card Xgb.Λ
     let Sp : ℝ := Fintype.card Sa.W * Real.sqrt (2 ^ K₀ / ε) + 1
-    ∃ A : ActiveSetup κ c', A.G = G ∧ A.R = R ∧ A.cells = T ∧ A.w = w ∧ A.a = a ∧ A.b = b ∧
-      A.H = H' ∧ A.Dc = Real.sqrt ε⁻¹ ∧ A.S = 2 ∧ A.η = 4 * η₀ ∧
-      Fintype.card A.L = Fintype.card Xi.Λ + Fintype.card Xk.Λ +
-        (Fintype.card Sa.W + Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ) ∧
-      ∑ I ∈ T, dyadicGridLength G I.1 *
-        ‖localProgressionForm (dyadicGridLength G I.1) (w I)
-            (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I)) -
-          A.Hf I (A.Y I)‖ ≤
-        (Fintype.card Xi.Λ * Fintype.card Xk.Λ) * (Ea * (2 * (1 + Cgb) + 4)) *
-            Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(Sa.input : ℝ → ℂ) y‖ ^ 2) *
-            Real.sqrt (∫ y in dyadicGridCell G R.1 R.2,
-              ‖(dyadicGridCell G J.1 J.2).indicator (f b) y‖ ^ 2) +
-          (Fintype.card Xi.Λ * Fintype.card Xk.Λ) *
-            (Eb * (2 * (2 * (compressionOneConst ((Sa.system Ka).rooted R) + K₀) + Cga) + 4)) *
-            Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(Sb.input : ℝ → ℂ) y‖ ^ 2) *
-            Real.sqrt (∫ y in dyadicGridCell G R.1 R.2,
-              ‖(dyadicGridCell G J.1 J.2).indicator (f a) y‖ ^ 2) ∧
-      (∀ I ∈ T, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)
-        (w I) s s' (A.Y I s) (A.Y I s') (η₀ + (2 + 2 * S₀) * (δa + δb) + (1 + Sp) * δb)) ∧
-      (∀ I ∈ T, ∀ l, (eLpNorm (A.Y I l) 2 (A.μ I)).toReal ≤ 2) ∧
-      (∀ l, ∑ I ∈ T, dyadicGridLength G I.1 * (eLpNorm (A.U l I) 2 (A.μ I)).toReal ^ 2 ≤
-        (K₀ : ℝ) ^ 2 * dyadicGridLength G R.1) ∧
-      ∑ I ∈ T, dyadicGridLength G I.1 * ‖A.Hf I (A.z 3 I)‖ ≤
-        η₀ * ((K₀ : ℝ) ^ 2 * dyadicGridLength G R.1) ∧
-      A.HasColumnRep 1 ∧ A.SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
+    ∃ A : ActiveSetup κ c', A.G = G ∧ A.R = R ∧ A.cells = T ∧ A.w = w ∧ A.a = a ∧ A.b = b ∧ A.H =
+      H' ∧ A.Dc = Real.sqrt ε⁻¹ ∧ A.S = 2 ∧ A.η = 4 * η₀ ∧ Fintype.card A.L = Fintype.card Xi.Λ +
+      Fintype.card Xk.Λ + (Fintype.card Sa.W + Fintype.card Xga.Λ) + (Fintype.card Sb.W +
+      Fintype.card Xgb.Λ) ∧ ∑ I ∈ T, dyadicGridLength G I.1 * ‖localProgressionForm
+      (dyadicGridLength G I.1) (w I) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b -
+      Xgb.val I)) - A.Hf I (A.Y I)‖ ≤ (Fintype.card Xi.Λ * Fintype.card Xk.Λ) * (Ea * (2 * (1 +
+      Cgb) + 4)) * Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(Sa.input : ℝ → ℂ) y‖ ^ 2) *
+      Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(dyadicGridCell G J.1 J.2).indicator (f b) y‖ ^
+      2) + (Fintype.card Xi.Λ * Fintype.card Xk.Λ) * (Eb * (2 * (2 * (compressionOneConst
+      ((Sa.system Ka).rooted R) + K₀) + Cga) + 4)) * Real.sqrt (∫ y in dyadicGridCell G R.1 R.2,
+      ‖(Sb.input : ℝ → ℂ) y‖ ^ 2) * Real.sqrt (∫ y in dyadicGridCell G R.1 R.2, ‖(dyadicGridCell G
+      J.1 J.2).indicator (f a) y‖ ^ 2) ∧ (∀ I ∈ T, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G
+      I.1 I.2) (dyadicGridLength G I.1) (w I) s s' (A.Y I s) (A.Y I s') (η₀ + (2 + 2 * S₀) * (δa +
+      δb) + (1 + Sp) * δb)) ∧ (∀ I ∈ T, ∀ l, (eLpNorm (A.Y I l) 2 (A.μ I)).toReal ≤ 2) ∧ (∀ l, ∑ I
+      ∈ T, dyadicGridLength G I.1 * (eLpNorm (A.U l I) 2 (A.μ I)).toReal ^ 2 ≤ (K₀ : ℝ) ^ 2 *
+      dyadicGridLength G R.1) ∧ ∑ I ∈ T, dyadicGridLength G I.1 * ‖A.Hf I (A.z 3 I)‖ ≤ η₀ * ((K₀ :
+      ℝ) ^ 2 * dyadicGridLength G R.1) ∧ A.HasColumnRep 1 ∧ A.SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
   intro Sa Sb Ea Eb S₀ Sp
   classical
   set Pa := Sa.system Ka with hPa_def
@@ -1294,17 +1130,13 @@ theorem baseRoot (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k)
     simp only [hYb_def, hI, ↓reduceIte]
     exact hsize Sb hSb Xgb I rfl (hT I hI).1 (hTH I hI) (hLgb I hI)
   -- the full form on a cell is small by pair smallness of the low pair
-  have hlowpair : ∀ I ∈ T, ∀ (Fa Fb : ℝ → ℂ), Measurable Fa → Measurable Fb →
-      eLpNorm Fa 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
-        (dyadicGridLength G I.1)) ≠ ⊤ →
-      eLpNorm Fb 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
-        (dyadicGridLength G I.1)) ≠ ⊤ →
-      ‖localProgressionForm (dyadicGridLength G I.1) (w I)
-        (slots4 a i k Fa (Xi.val I) (Xk.val I) Fb)‖ ≤
-        (eLpNorm Fa 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
-          (dyadicGridLength G I.1))).toReal *
-        (eLpNorm Fb 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
-          (dyadicGridLength G I.1))).toReal * η₀ := by
+  have hlowpair : ∀ I ∈ T, ∀ (Fa Fb : ℝ → ℂ), Measurable Fa → Measurable Fb → eLpNorm Fa 2
+      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≠ ⊤ →
+      eLpNorm Fb 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1))
+      ≠ ⊤ → ‖localProgressionForm (dyadicGridLength G I.1) (w I) (slots4 a i k Fa (Xi.val I)
+      (Xk.val I) Fb)‖ ≤ (eLpNorm Fa 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
+      (dyadicGridLength G I.1))).toReal * (eLpNorm Fb 2 (normalizedIntervalMeasure (dyadicGridLeft
+      G I.1 I.2) (dyadicGridLength G I.1))).toReal * η₀ := by
     intro I hI Fa Fb hFa hFb hfa hfb
     have hp := hpairs I hI i k hik
     rw [slots4_i hai, slots4_k hak hik] at hp
@@ -1493,6 +1325,18 @@ theorem sqrt_mul_sqrt_le_of_le {x y r : ℝ} (hx : x ≤ r) (hy : y ≤ r) (hr :
 
 section BaseSegments
 
+/-- The replacement error of one side in prop:base is nonnegative. -/
+theorem base_error_nonneg (κ : LocalKernelClass) (Bp D ε : ℝ) (K₀ : ℕ) {c : ℝ} (hc : 0 ≤ c)
+    (hD : 0 ≤ 1 + D) :
+    0 ≤ 2 * Real.exp (-Bp) * (2 * (c + K₀) + 1) +
+      D ^ 2 * (delayConst κ * ((2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε) * (1 + D) ^ 4) := by
+  have hdel := delayConst_nonneg κ
+  have hK : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
+  have hε : 0 ≤ (2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε :=
+    add_nonneg (pow_nonneg (by norm_num) _) (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
+  exact add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le) (by linarith))
+    (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε) (pow_nonneg hD _)))
+
 theorem arith_two_terms {c Ea Eb X Y s1 s2 s3 s4 r : ℝ} (hc : 0 ≤ c) (hEa : 0 ≤ Ea)
     (hEb : 0 ≤ Eb) (hX : 0 ≤ X) (hY : 0 ≤ Y) (h1 : s1 * s2 ≤ r) (h2 : s3 * s4 ≤ r) :
     c * (Ea * X) * s1 * s2 + c * (Eb * Y) * s3 * s4 ≤ c * (Ea * X + Eb * Y) * r := by
@@ -1515,69 +1359,50 @@ variable (κ : LocalKernelClass) {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ}
 partitioned by their pairs of accurate-fit segments; on each pair, rooted at the deeper of the
 two segment roots, `baseRoot` gives an active setup. The roots have total length at most
 `8/3 |J|`. -/
-theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b)
-    (hkb : k ≠ b) (hD1 : 1 ≤ D) (K₀ Ma Mb : ℕ) (f : Fin 4 → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ)
-    (q : ℝ) (ka kb c₂ : ℕ) (Ba Bb : ℝ)
-    (hSa : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Hyp)
-    (hSb : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).Hyp)
-    (hw : ∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)
-      (w I))
-    (Xga Xgb : LowList G J N J c₀ H) (zga zgb : ℤ × ℤ → ℝ → ℂ) {Cga Cgb : ℝ} (hCga : 0 ≤ Cga)
-    (hCgb : 0 ≤ Cgb)
-    (hzga : (∀ I, Measurable (zga I) ∧ MemLp (zga I) 2 (volume.restrict (dyadicGridCell G I.1
-        I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N,
-        IsAdmissibleOpponent G J' (f a) zga Cga ∧ HasDepthEnergy G J' (f a) zga 1)
-    (hzgb : (∀ I, Measurable (zgb I) ∧ MemLp (zgb I) 2 (volume.restrict (dyadicGridCell G I.1
-        I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N,
-        IsAdmissibleOpponent G J' (f b) zgb Cgb ∧ HasDepthEnergy G J' (f b) zgb 1)
-    (Tc : Finset (ℤ × ℤ))
-    (hTc : ∀ I ∈ Tc, I ∈ dyadicFiniteTree G J
-        (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).Nc ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zga I y = Xga.val I y) ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y))
-    (hTcH : ∀ I ∈ Tc, kernelHull G J N w I)
-    (hq : 2 ≤ q) (hfm : ∀ l, Measurable (f l))
-    (hfq : ∀ I ∈ Tc, ∀ l, eLpNorm (f l) (ENNReal.ofReal q)
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ 1)
-    (hLi : ∀ I ∈ Tc, eLpNorm (Xi.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2)
-    (hLk : ∀ I ∈ Tc, eLpNorm (Xk.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2)
-    (hLga : ∀ I ∈ Tc, eLpNorm (Xga.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1)
-    (hLgb : ∀ I ∈ Tc, eLpNorm (Xgb.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1)
-    {η₀ δa δb : ℝ} (hη₀ : 0 ≤ η₀) (hδa : 0 ≤ δa) (hδb : 0 ≤ δb)
-    (hpairs : ∀ I ∈ Tc, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-      (dyadicGridLength G I.1) (w I) s s'
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s)
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s') η₀)
-    (hsa : ∀ I ∈ Tc, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) a q
-      (f a - (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).phys I
-        ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).1
-        ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba).tree.st I).2)
-      δa)
-    (hsb : ∀ I ∈ Tc, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) b q
-      (f b - (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).phys I
-        ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).1
-        ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).2)
-      δb)
-    {c' : ℕ} {H' : ℝ} (hc₀ : c₀ ≤ c') (hc₁ : c₁ ≤ c') (hc₂ : c₂ ≤ c') (hHH : H ≤ H')
-    (hDH : D ≤ H') (hBa : Ba ≤ H') (hBb : Bb ≤ H')
-    (hdef₀ : ∃ (d : ℕ) (Φ : QuadraticChartData d), QuadraticChartComplexity c₀ H Φ ∧
-      IsBoundedQuadraticChart Φ)
-    {Bd : ℝ} {cB : ℕ} {HB : ℝ}
-    (hri : ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧
-      ∀ I ∈ Tc, ∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y)
-    (hrk : ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧
-      ∀ I ∈ Tc, ∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y)
-    (hrga : IsBasicOn G J N 1 Bd cB HB w zga) (hrgb : IsBasicOn G J N 1 Bd cB HB w zgb)
-    (hBd : Bd ≤ 2 + ((Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
-      Fintype.card Xgb.Λ : ℕ) : ℝ)) (hcB : cB ≤ c') (hHB : HB ≤ H') :
+theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i ≠ k) (hib : i ≠ b) (hkb :
+    k ≠ b) (hD1 : 1 ≤ D) (K₀ Ma Mb : ℕ) (f : Fin 4 → ℝ → ℂ) (w : ℤ × ℤ → ℝ × ℝ → ℂ) (q : ℝ) (ka kb
+    c₂ : ℕ) (Ba Bb : ℝ) (hSa : (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka
+    c₂ Ba).Hyp) (hSb : (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
+    Bb).Hyp) (hw : ∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G
+    I.1) (w I)) (Xga Xgb : LowList G J N J c₀ H) (zga zgb : ℤ × ℤ → ℝ → ℂ) {Cga Cgb : ℝ} (hCga : 0
+    ≤ Cga) (hCgb : 0 ≤ Cgb) (hzga : (∀ I, Measurable (zga I) ∧ MemLp (zga I) 2 (volume.restrict
+    (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, IsAdmissibleOpponent G J' (f a)
+    zga Cga ∧ HasDepthEnergy G J' (f a) zga 1) (hzgb : (∀ I, Measurable (zgb I) ∧ MemLp (zgb I) 2
+    (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N,
+    IsAdmissibleOpponent G J' (f b) zgb Cgb ∧ HasDepthEnergy G J' (f b) zgb 1) (Tc : Finset (ℤ ×
+    ℤ)) (hTc : ∀ I ∈ Tc, I ∈ dyadicFiniteTree G J (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1
+    K₀ Ma (f a) w q ka c₂ Ba).Nc ∧ (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zga I y = Xga.val
+    I y) ∧ (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y)) (hTcH : ∀ I ∈ Tc,
+    kernelHull G J N w I) (hq : 2 ≤ q) (hfm : ∀ l, Measurable (f l)) (hfq : ∀ I ∈ Tc, ∀ l, eLpNorm
+    (f l) (ENNReal.ofReal q) (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2)
+    (dyadicGridLength G I.1)) ≤ 1) (hLi : ∀ I ∈ Tc, eLpNorm (Xi.val I) 2
+    (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
+    ENNReal.ofReal 2) (hLk : ∀ I ∈ Tc, eLpNorm (Xk.val I) 2 (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 2) (hLga : ∀ I ∈ Tc,
+    eLpNorm (Xga.val I) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength
+    G I.1)) ≤ ENNReal.ofReal 1) (hLgb : ∀ I ∈ Tc, eLpNorm (Xgb.val I) 2 (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 1) {η₀ δa δb : ℝ} (hη₀ :
+    0 ≤ η₀) (hδa : 0 ≤ δa) (hδb : 0 ≤ δb) (hpairs : ∀ I ∈ Tc, ∀ s s', s ≠ s' → PairSmall
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) s s' (slots4 a i k (f a - Xga.val I)
+    (Xi.val I) (Xk.val I) (f b - Xgb.val I) s) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val
+    I) (f b - Xgb.val I) s') η₀) (hsa : ∀ I ∈ Tc, FormSmall (dyadicGridLeft G I.1 I.2)
+    (dyadicGridLength G I.1) (w I) a q (f a - (predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀
+    Ma (f a) w q ka c₂ Ba).phys I ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q
+    ka c₂ Ba).tree.st I).1 ((predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂
+    Ba).tree.st I).2) δa) (hsb : ∀ I ∈ Tc, FormSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength
+    G I.1) (w I) b q (f b - (predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂
+    Bb).phys I ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st
+    I).1 ((predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb).tree.st I).2)
+    δb) {c' : ℕ} {H' : ℝ} (hc₀ : c₀ ≤ c') (hc₁ : c₁ ≤ c') (hc₂ : c₂ ≤ c') (hHH : H ≤ H') (hDH : D
+    ≤ H') (hBa : Ba ≤ H') (hBb : Bb ≤ H') (hdef₀ : ∃ (d : ℕ) (Φ : QuadraticChartData d),
+    QuadraticChartComplexity c₀ H Φ ∧ IsBoundedQuadraticChart Φ) {Bd : ℝ} {cB : ℕ} {HB : ℝ} (hri :
+    ∃ z₁ z₂, IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y
+    ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y) (hrk : ∃ z₁ z₂,
+    IsBasicOn G J N 1 Bd cB HB w z₁ ∧ IsBasicOn G J N 1 Bd cB HB w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y ∂volume, y
+    ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y) (hrga : IsBasicOn G J N 1 Bd cB HB
+    w zga) (hrgb : IsBasicOn G J N 1 Bd cB HB w zgb) (hBd : Bd ≤ 2 + ((Fintype.card Xi.Λ +
+    Fintype.card Xk.Λ + Fintype.card Xga.Λ + Fintype.card Xgb.Λ : ℕ) : ℝ)) (hcB : cB ≤ c') (hHB :
+    HB ≤ H') :
     let Sa := predAccSetup κ Xi Xk a i k b Bp D pkga hε0 hε1 K₀ Ma (f a) w q ka c₂ Ba
     let Sb := predAccSetup κ Xi Xk b i k a Bp D pkgb hε0 hε1 K₀ Mb (f b) w q kb c₂ Bb
     let Ea := 2 * Real.exp (-Bp) * (2 * (compressionOneConst ((Sa.system J).rooted J) + K₀) + 1)
@@ -1589,74 +1414,58 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     let S₀ : ℝ := 1 + Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
       Fintype.card Xgb.Λ
     let Sp : ℝ := Fintype.card Sa.W * Real.sqrt (2 ^ K₀ / ε) + 1
-    ∃ (P : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (A : P → ActiveSetup κ c'),
-      ∑ p : P, dyadicGridLength G (A p).R.1 ≤ 8 / 3 * dyadicGridLength G J.1 ∧
-      (∀ I ∈ Tc, ∃ p : P, I ∈ (A p).cells) ∧
-      (∀ p p' : P, ∀ I, I ∈ (A p).cells → I ∈ (A p').cells → p = p') ∧
-      ∀ p : P, (A p).cells ⊆ Tc ∧
-        (∀ I ∈ (A p).cells, ∀ J' ∈ Tc, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 →
-          dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G (A p).R.1 (A p).R.2 → J' ∈ (A p).cells) ∧
-        (A p).G = G ∧ (A p).w = w ∧ (A p).a = a ∧ (A p).b = b ∧
-        (A p).R ∈ dyadicFiniteTree G J N ∧
-        (A p).H = H' ∧ (A p).Dc = Real.sqrt ε⁻¹ ∧ (A p).S = 2 ∧ (A p).η = 4 * η₀ ∧
-        Fintype.card (A p).L = Fintype.card Xi.Λ + Fintype.card Xk.Λ +
-          (Fintype.card Sa.W + Fintype.card Xga.Λ) + (Fintype.card Sb.W + Fintype.card Xgb.Λ) ∧
-        ∑ I ∈ (A p).cells, dyadicGridLength G I.1 *
-          ‖localProgressionForm (dyadicGridLength G I.1) (w I)
-              (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I)) -
-            (A p).Hf I ((A p).Y I)‖ ≤ E * dyadicGridLength G (A p).R.1 ∧
-        (∀ I ∈ (A p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-          (dyadicGridLength G I.1) (w I) s s' ((A p).Y I s) ((A p).Y I s')
-          (η₀ + (2 + 2 * S₀) * (δa + δb) + (1 + Sp) * δb)) ∧
-        (∀ I ∈ (A p).cells, ∀ l, (eLpNorm ((A p).Y I l) 2 ((A p).μ I)).toReal ≤ 2) ∧
-        (∀ l, ∑ I ∈ (A p).cells, dyadicGridLength G I.1 *
-          (eLpNorm ((A p).U l I) 2 ((A p).μ I)).toReal ^ 2 ≤
-            (K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧
-        ∑ I ∈ (A p).cells, dyadicGridLength G I.1 * ‖(A p).Hf I ((A p).z 3 I)‖ ≤
-          η₀ * ((K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧
-        (A p).HasColumnRep 1 ∧ (A p).SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
+    ∃ (P : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (A : P → ActiveSetup κ c'), ∑ p : P, dyadicGridLength G (A
+      p).R.1 ≤ 8 / 3 * dyadicGridLength G J.1 ∧ (∀ I ∈ Tc, ∃ p : P, I ∈ (A p).cells) ∧ (∀ p p' :
+      P, ∀ I, I ∈ (A p).cells → I ∈ (A p').cells → p = p') ∧ ∀ p : P, (A p).cells ⊆ Tc ∧ (∀ I ∈ (A
+      p).cells, ∀ J' ∈ Tc, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 → dyadicGridCell
+      G J'.1 J'.2 ⊆ dyadicGridCell G (A p).R.1 (A p).R.2 → J' ∈ (A p).cells) ∧ (A p).G = G ∧ (A
+      p).w = w ∧ (A p).a = a ∧ (A p).b = b ∧ (A p).R ∈ dyadicFiniteTree G J N ∧ (A p).H = H' ∧ (A
+      p).Dc = Real.sqrt ε⁻¹ ∧ (A p).S = 2 ∧ (A p).η = 4 * η₀ ∧ Fintype.card (A p).L = Fintype.card
+      Xi.Λ + Fintype.card Xk.Λ + (Fintype.card Sa.W + Fintype.card Xga.Λ) + (Fintype.card Sb.W +
+      Fintype.card Xgb.Λ) ∧ ∑ I ∈ (A p).cells, dyadicGridLength G I.1 * ‖localProgressionForm
+      (dyadicGridLength G I.1) (w I) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b -
+      Xgb.val I)) - (A p).Hf I ((A p).Y I)‖ ≤ E * dyadicGridLength G (A p).R.1 ∧ (∀ I ∈ (A
+      p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w
+      I) s s' ((A p).Y I s) ((A p).Y I s') (η₀ + (2 + 2 * S₀) * (δa + δb) + (1 + Sp) * δb)) ∧ (∀ I
+      ∈ (A p).cells, ∀ l, (eLpNorm ((A p).Y I l) 2 ((A p).μ I)).toReal ≤ 2) ∧ (∀ l, ∑ I ∈ (A
+      p).cells, dyadicGridLength G I.1 * (eLpNorm ((A p).U l I) 2 ((A p).μ I)).toReal ^ 2 ≤ (K₀ :
+      ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧ ∑ I ∈ (A p).cells, dyadicGridLength G I.1 * ‖(A
+      p).Hf I ((A p).z 3 I)‖ ≤ η₀ * ((K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧ (A
+      p).HasColumnRep 1 ∧ (A p).SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
   intro Sa Sb Ea Eb E S₀ Sp
   classical
   have hthA := hSa.treeHyp
   have hthB := hSb.treeHyp
-  have hspecA : ∀ I ∈ Tc, Sa.tree.seg I ∈ Sa.tree.roots ∧
-      dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G (Sa.tree.seg I).1 (Sa.tree.seg I).2 ∧
-      ∀ L ∈ Sa.tree.roots, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 →
-        L.1 ≤ (Sa.tree.seg I).1 := fun I hI => by
-    obtain ⟨h1, h2, -, h4⟩ := hthA.seg_spec (hTc I hI).1
-    exact ⟨h1, h2, h4⟩
-  have hspecB : ∀ I ∈ Tc, Sb.tree.seg I ∈ Sb.tree.roots ∧
-      dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G (Sb.tree.seg I).1 (Sb.tree.seg I).2 ∧
-      ∀ L ∈ Sb.tree.roots, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 →
-        L.1 ≤ (Sb.tree.seg I).1 := fun I hI => by
-    obtain ⟨h1, h2, -, h4⟩ := hthB.seg_spec (hTc I hI).1
-    exact ⟨h1, h2, h4⟩
+  have hspecA : ∀ I ∈ Tc, Sa.tree.seg I ∈ Sa.tree.roots ∧ dyadicGridCell G I.1 I.2 ⊆
+      dyadicGridCell G (Sa.tree.seg I).1 (Sa.tree.seg I).2 ∧ ∀ L ∈ Sa.tree.roots, dyadicGridCell G
+      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sa.tree.seg I).1 := fun I hI =>
+    (hthA.seg_spec (hTc I hI).1).imp_right fun h => ⟨h.1, h.2.2⟩
+  have hspecB : ∀ I ∈ Tc, Sb.tree.seg I ∈ Sb.tree.roots ∧ dyadicGridCell G I.1 I.2 ⊆
+      dyadicGridCell G (Sb.tree.seg I).1 (Sb.tree.seg I).2 ∧ ∀ L ∈ Sb.tree.roots, dyadicGridCell G
+      I.1 I.2 ⊆ dyadicGridCell G L.1 L.2 → L.1 ≤ (Sb.tree.seg I).1 := fun I hI =>
+    (hthB.seg_spec (hTc I hI).1).imp_right fun h => ⟨h.1, h.2.2⟩
   set! P := Tc.image (fun I => (Sa.tree.seg I, Sb.tree.seg I)) with hP_def
   have hPmem : ∀ p ∈ P, ∃ I ∈ Tc, (Sa.tree.seg I, Sb.tree.seg I) = p := fun p hp => by
     simpa [hP_def] using hp
-  set! T : P → Finset (ℤ × ℤ) := fun p => Tc.filter (fun I => (Sa.tree.seg I, Sb.tree.seg I) = p.1)
+  set! T : P → Finset (ℤ × ℤ) := fun p =>
+      Tc.filter (fun I => (Sa.tree.seg I, Sb.tree.seg I) = p.val)
     with hT_def
-  have hTmem : ∀ p : P, ∀ I ∈ T p, I ∈ Tc ∧ Sa.tree.seg I = p.1.1 ∧ Sb.tree.seg I = p.1.2 :=
+  have hTmem : ∀ p : P, ∀ I ∈ T p, I ∈ Tc ∧ Sa.tree.seg I = p.val.1 ∧ Sb.tree.seg I = p.val.2 :=
     fun p I hI => by
       obtain ⟨hI1, hI2⟩ := Finset.mem_filter.mp hI
       exact ⟨hI1, by rw [← hI2], by rw [← hI2]⟩
-  have hroot : ∀ p : P, p.1.1 ∈ Sa.tree.roots ∧ p.1.2 ∈ Sb.tree.roots := fun p => by
-    obtain ⟨I, hI, he⟩ := hPmem p.1 p.2
+  have hroot : ∀ p : P, p.val.1 ∈ Sa.tree.roots ∧ p.val.2 ∈ Sb.tree.roots := fun p => by
+    obtain ⟨I, hI, he⟩ := hPmem p.val p.property
     rw [← he]
     exact ⟨(hspecA I hI).1, (hspecB I hI).1⟩
-  have hRtree : ∀ p : P, deeperRoot p.1.1 p.1.2 ∈ dyadicFiniteTree G J N := fun p => by
+  have hRtree : ∀ p : P, deeperRoot p.val.1 p.val.2 ∈ dyadicFiniteTree G J N := fun p => by
     unfold deeperRoot; split_ifs
     · exact AccSetup.coarse_tree hSa (hthA.roots_mem (hroot p).1)
     · exact AccSetup.coarse_tree hSb (hthB.roots_mem (hroot p).2)
-  have hRH : ∀ p : P, kernelHull G J N w (deeperRoot p.1.1 p.1.2) := fun p => by
-    obtain ⟨I, hI, he⟩ := hPmem p.1 p.2
-    have h1 := (hspecA I hI).2.1
-    have h2 := (hspecB I hI).2.1
-    have hIa : Sa.tree.seg I = p.1.1 := by rw [← he]
-    have hIb : Sb.tree.seg I = p.1.2 := by rw [← he]
-    rw [hIa] at h1
-    rw [hIb] at h2
-    exact (hTcH I hI).mono (cell_subset_deeperRoot G h1 h2)
+  have hRH : ∀ p : P, kernelHull G J N w (deeperRoot p.val.1 p.val.2) := fun p => by
+    obtain ⟨I, hI, he⟩ := hPmem p.val p.property
+    rw [← he]
+    exact (hTcH I hI).mono (cell_subset_deeperRoot G (hspecA I hI).2.1 (hspecB I hI).2.1)
   have hex := fun p : P => baseRoot κ Xi Xk Bp D pkga pkgb hε0 hε1 hai hak hab hik hib hkb hD1
     K₀ Ma Mb f w q ka kb c₂ Ba Bb hSa hSb hw (hroot p).1 (hroot p).2 (hRtree p) Xga Xgb zga zgb
     hCga hCgb ⟨hzga.1, fun J' hJ' _ => hzga.2 J' hJ'⟩ ⟨hzgb.1, fun J' hJ' _ => hzgb.2 J' hJ'⟩
@@ -1674,21 +1483,18 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     (fun I hI => hLgb I (hTmem p I hI).1) hη₀ hδa hδb
     (fun I hI => hpairs I (hTmem p I hI).1) (fun I hI => hsa I (hTmem p I hI).1)
     (fun I hI => hsb I (hTmem p I hI).1) hc₀ hc₁ hc₂ hHH hDH hBa hBb hdef₀
-    (by
-      obtain ⟨z₁, z₂, h₁, h₂, h₃⟩ := hri
-      exact ⟨z₁, z₂, h₁, h₂, fun I hI => h₃ I (hTmem p I hI).1⟩)
-    (by
-      obtain ⟨z₁, z₂, h₁, h₂, h₃⟩ := hrk
-      exact ⟨z₁, z₂, h₁, h₂, fun I hI => h₃ I (hTmem p I hI).1⟩)
+    (hri.imp fun _ h => h.imp fun _ h' =>
+      ⟨h'.1, h'.2.1, fun I hI => h'.2.2 I (hTmem p I hI).1⟩)
+    (hrk.imp fun _ h => h.imp fun _ h' =>
+      ⟨h'.1, h'.2.1, fun I hI => h'.2.2 I (hTmem p I hI).1⟩)
     hrga hrgb hBd hcB hHB
   dsimp only at hex
   choose A hA using hex
   refine ⟨P, A, ?_, ?_, ?_, fun p => ?_⟩
   · -- packing
-    have hRl : ∀ p : P, (A p).R = deeperRoot p.1.1 p.1.2 := fun p => (hA p).2.1
-    calc ∑ p : P, dyadicGridLength G (A p).R.1
-        = ∑ p : P, dyadicGridLength G (deeperRoot p.1.1 p.1.2).1 :=
-          Finset.sum_congr rfl fun p _ => by rw [hRl p]
+    have hRl : ∀ p : P, (A p).R = deeperRoot p.val.1 p.val.2 := fun p => (hA p).2.1
+    calc ∑ p : P, dyadicGridLength G (A p).R.1 = ∑ p : P, dyadicGridLength G (deeperRoot p.val.1
+        p.val.2).1 := Finset.sum_congr rfl fun p _ => by rw [hRl p]
       _ = ∑ p ∈ P, dyadicGridLength G (deeperRoot p.1 p.2).1 :=
           Finset.sum_coe_sort P (fun p => dyadicGridLength G (deeperRoot p.1 p.2).1)
       _ ≤ dyadicRootLength G Sa.tree.roots + dyadicRootLength G Sb.tree.roots :=
@@ -1732,42 +1538,21 @@ theorem baseSegments (hai : a ≠ i) (hak : a ≠ k) (hab : a ≠ b) (hik : i �
     refine hrep.trans ?_
     have hRR := hRtree p
     have hRRH := hRH p
-    have hRa : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2, ‖(Sa.input : ℝ → ℂ) y‖ ^ 2 ≤
-        dyadicGridLength G (A p).R.1 := by rw [hR]; exact hSa.input_sq_le hRR hRRH
-    have hRb : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2, ‖(Sb.input : ℝ → ℂ) y‖ ^ 2 ≤
-        dyadicGridLength G (A p).R.1 := by rw [hR]; exact hSb.input_sq_le hRR hRRH
-    have hFa : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2,
-        ‖(dyadicGridCell G J.1 J.2).indicator (f a) y‖ ^ 2 ≤ dyadicGridLength G (A p).R.1 := by
-      rw [hR]; exact hSa.indicator_sq_le hRR hRRH
-    have hFb : ∫ y in dyadicGridCell G (A p).R.1 (A p).R.2,
-        ‖(dyadicGridCell G J.1 J.2).indicator (f b) y‖ ^ 2 ≤ dyadicGridLength G (A p).R.1 := by
-      rw [hR]; exact hSb.indicator_sq_le hRR hRRH
+    rw [← hR] at hRR hRRH
     have hr0 := (dyadicGridLength_pos G (A p).R.1).le
-    have h1 := sqrt_mul_sqrt_le_of_le hRa hFb hr0
-    have h2 := sqrt_mul_sqrt_le_of_le hRb hFa hr0
-    have hca : compressionOneConst ((Sa.system p.1.1).rooted (A p).R) =
+    have h1 := sqrt_mul_sqrt_le_of_le (hSa.input_sq_le hRR hRRH) (hSb.indicator_sq_le hRR hRRH) hr0
+    have h2 := sqrt_mul_sqrt_le_of_le (hSb.input_sq_le hRR hRRH) (hSa.indicator_sq_le hRR hRRH) hr0
+    have hca : compressionOneConst ((Sa.system p.val.1).rooted (A p).R) =
         compressionOneConst ((Sa.system J).rooted J) := rfl
-    have hcb : compressionOneConst ((Sb.system p.1.2).rooted (A p).R) =
+    have hcb : compressionOneConst ((Sb.system p.val.2).rooted (A p).R) =
         compressionOneConst ((Sb.system J).rooted J) := rfl
     rw [hca, hcb] at hrep ⊢
-    have hcomp : ∀ (V : Type) [Fintype V] (D' : ColumnTreeData V), 0 ≤ compressionOneConst D' := by
-      intro V _ D'
-      unfold compressionOneConst
-      exact pow_nonneg (mul_nonneg (by positivity)
-        (Real.log_nonneg (by linarith only [D'.two_le_budget]))) _
-    have hxa := hcomp _ ((Sa.system J).rooted J)
-    have hxb := hcomp _ ((Sb.system J).rooted J)
-    have hdel := delayConst_nonneg κ
+    have hxa := compressionOneConst_nonneg ((Sa.system J).rooted J)
+    have hxb := compressionOneConst_nonneg ((Sb.system J).rooted J)
     have hD0 : (0 : ℝ) ≤ 1 + D := by linarith
-    have hε' : 0 ≤ (2 : ℝ)⁻¹ ^ K₀ + (1 + K₀) * Real.sqrt ε :=
-      add_nonneg (pow_nonneg (by norm_num) _) (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
     have hK : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
-    have hEa : 0 ≤ Ea := add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le)
-      (by linarith)) (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε')
-        (pow_nonneg hD0 _)))
-    have hEb : 0 ≤ Eb := add_nonneg (mul_nonneg (mul_nonneg zero_le_two (Real.exp_pos _).le)
-      (by linarith)) (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hdel hε')
-        (pow_nonneg hD0 _)))
+    have hEa : 0 ≤ Ea := base_error_nonneg κ Bp D ε K₀ hxa hD0
+    have hEb : 0 ≤ Eb := base_error_nonneg κ Bp D ε K₀ hxb hD0
     have hX : 0 ≤ 2 * (1 + Cgb) + 4 := by linarith
     have hY : 0 ≤ 2 * (2 * (compressionOneConst ((Sa.system J).rooted J) + K₀) + Cga) + 4 := by
       linarith
@@ -2100,98 +1885,70 @@ packages of lem:predictors (precision `B_p`, budget `D`), and tuple-specific acc
 accuracies `k_a, k_b` (AccSetup.accurateFit) rooted at `R`, the cells `T_c` below `R` are covered
 by active setups on roots of total length at most `8/3 |R|`, with the replacement error
 `baseErr`, pair smallness, sizes, basic sides and the two-`U` term. -/
-theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) :
-    ∃ (c₁ C₁ c₂ Ca : ℕ), 1 ≤ c₁ ∧ 1 ≤ c₂ ∧ ∀ q : ℝ, 2 < q → ∃ (Cqa : ℝ), 0 < Cqa ∧
-    ∀ {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ} {H : ℝ} {R : ℤ × ℤ},
-    R ∈ dyadicFiniteTree G J N → 1 ≤ H →
-    ∀ {a i k b : Fin 4}, a ≠ i → a ≠ k → a ≠ b → i ≠ k → i ≠ b → k ≠ b →
-    ∀ (w : ℤ × ℤ → ℝ × ℝ → ℂ),
-    (∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I)) →
-    ∀ (f : Fin 4 → ℝ → ℂ), (∀ l, Measurable (f l)) →
-    (∀ l, ∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → eLpNorm (f l) (ENNReal.ofReal q)
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ 1) →
-    ∀ (Xi Xk Xga Xgb : LowList G J N R c₀ H),
-    (∃ (d : ℕ) (Φ : QuadraticChartData d), 1 ≤ d ∧ QuadraticChartComplexity c₀ H Φ ∧
-      IsBoundedQuadraticChart Φ) →
-    ∀ (zga zgb : ℤ × ℤ → ℝ → ℂ) {Cga Cgb : ℝ}, 0 ≤ Cga → 0 ≤ Cgb →
-    ((∀ I, Measurable (zga I) ∧ MemLp (zga I) 2 (volume.restrict (dyadicGridCell G I.1 I.2))) ∧
-      ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
-        IsAdmissibleOpponent G J' (f a) zga Cga ∧ HasDepthEnergy G J' (f a) zga 1) →
-    ((∀ I, Measurable (zgb I) ∧ MemLp (zgb I) 2 (volume.restrict (dyadicGridCell G I.1 I.2))) ∧
-      ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 →
-        IsAdmissibleOpponent G J' (f b) zgb Cgb ∧ HasDepthEnergy G J' (f b) zgb 1) →
-    ∀ (K₀ : ℕ) (Tc : Finset (ℤ × ℤ)),
-    (∀ I ∈ Tc, I ∈ dyadicFiniteTree G J N ∧
-      dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2 ∧ I.1 + K₀ ≤ J.1 + N ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zga I y = Xga.val I y) ∧
-      (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y)) →
-    (∀ I ∈ Tc, kernelHull G J N w I) → ∀ {Bd : ℝ},
-    (∃ z₁ z₂, IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₁ ∧
-      IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y ∂volume,
-        y ∈ dyadicGridCell G I.1 I.2 → Xi.val I y = z₁ I y - z₂ I y) →
-    (∃ z₁ z₂, IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₁ ∧
-      IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y ∂volume,
-        y ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y) →
-    IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w zga →
-    IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w zgb →
-    Bd ≤ 2 + ((Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
-      Fintype.card Xgb.Λ : ℕ) : ℝ) →
-    (∀ I ∈ Tc, eLpNorm (Xi.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2) →
-    (∀ I ∈ Tc, eLpNorm (Xk.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 2) →
-    (∀ I ∈ Tc, eLpNorm (Xga.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1) →
-    (∀ I ∈ Tc, eLpNorm (Xgb.val I) 2
-      (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
-        ENNReal.ofReal 1) →
-    ∀ {η₀ : ℝ}, 0 ≤ η₀ →
-    (∀ I ∈ Tc, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-      (dyadicGridLength G I.1) (w I) s s'
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s)
-      (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I) s') η₀) →
-    ∀ (Bp ε : ℝ) (ka kb Ma Mb : ℕ), 1 ≤ Bp → 0 < ε → ε ≤ 1 → 1 ≤ ka → 1 ≤ kb →
-    16 * fitBudget Cqa Ca ka ^ 2 < Ma → 16 * fitBudget Cqa Ca kb ^ 2 < Mb →
+theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) : ∃ (c₁ C₁ c₂ Ca : ℕ), 1 ≤ c₁
+    ∧ 1 ≤ c₂ ∧ ∀ q : ℝ, 2 < q → ∃ (Cqa : ℝ), 0 < Cqa ∧ ∀ {G : RealDyadicGrid} {J : ℤ × ℤ} {N : ℕ}
+    {H : ℝ} {R : ℤ × ℤ}, R ∈ dyadicFiniteTree G J N → 1 ≤ H → ∀ {a i k b : Fin 4}, a ≠ i → a ≠ k →
+    a ≠ b → i ≠ k → i ≠ b → k ≠ b → ∀ (w : ℤ × ℤ → ℝ × ℝ → ℂ), (∀ I, IsAdmissibleLocalKernel κ
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I)) → ∀ (f : Fin 4 → ℝ → ℂ), (∀ l,
+    Measurable (f l)) → (∀ l, ∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → eLpNorm (f l)
+    (ENNReal.ofReal q) (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G
+    I.1)) ≤ 1) → ∀ (Xi Xk Xga Xgb : LowList G J N R c₀ H), (∃ (d : ℕ) (Φ : QuadraticChartData d),
+    1 ≤ d ∧ QuadraticChartComplexity c₀ H Φ ∧ IsBoundedQuadraticChart Φ) → ∀ (zga zgb : ℤ × ℤ → ℝ
+    → ℂ) {Cga Cgb : ℝ}, 0 ≤ Cga → 0 ≤ Cgb → ((∀ I, Measurable (zga I) ∧ MemLp (zga I) 2
+    (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell
+    G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f a) zga Cga ∧
+    HasDepthEnergy G J' (f a) zga 1) → ((∀ I, Measurable (zgb I) ∧ MemLp (zgb I) 2
+    (volume.restrict (dyadicGridCell G I.1 I.2))) ∧ ∀ J' ∈ dyadicFiniteTree G J N, dyadicGridCell
+    G J'.1 J'.2 ⊆ dyadicGridCell G R.1 R.2 → IsAdmissibleOpponent G J' (f b) zgb Cgb ∧
+    HasDepthEnergy G J' (f b) zgb 1) → ∀ (K₀ : ℕ) (Tc : Finset (ℤ × ℤ)), (∀ I ∈ Tc, I ∈
+    dyadicFiniteTree G J N ∧ dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G R.1 R.2 ∧ I.1 + K₀ ≤ J.1
+    + N ∧ (∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1 I.2 → zga I y = Xga.val I y) ∧ (∀ᵐ y ∂volume, y
+    ∈ dyadicGridCell G I.1 I.2 → zgb I y = Xgb.val I y)) → (∀ I ∈ Tc, kernelHull G J N w I) → ∀
+    {Bd : ℝ}, (∃ z₁ z₂, IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₁ ∧ IsBasicOn G R
+    (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y ∂volume, y ∈ dyadicGridCell G I.1
+    I.2 → Xi.val I y = z₁ I y - z₂ I y) → (∃ z₁ z₂, IsBasicOn G R (dyadicRemainingDepth J N R) 1
+    Bd c₀ H w z₁ ∧ IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd c₀ H w z₂ ∧ ∀ I ∈ Tc, ∀ᵐ y
+    ∂volume, y ∈ dyadicGridCell G I.1 I.2 → Xk.val I y = z₁ I y - z₂ I y) → IsBasicOn G R
+    (dyadicRemainingDepth J N R) 1 Bd c₀ H w zga → IsBasicOn G R (dyadicRemainingDepth J N R) 1 Bd
+    c₀ H w zgb → Bd ≤ 2 + ((Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
+    Fintype.card Xgb.Λ : ℕ) : ℝ) → (∀ I ∈ Tc, eLpNorm (Xi.val I) 2 (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 2) → (∀ I ∈ Tc, eLpNorm
+    (Xk.val I) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
+    ENNReal.ofReal 2) → (∀ I ∈ Tc, eLpNorm (Xga.val I) 2 (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ ENNReal.ofReal 1) → (∀ I ∈ Tc, eLpNorm
+    (Xgb.val I) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1))
+    ≤ ENNReal.ofReal 1) → ∀ {η₀ : ℝ}, 0 ≤ η₀ → (∀ I ∈ Tc, ∀ s s', s ≠ s' → PairSmall
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) s s' (slots4 a i k (f a - Xga.val I)
+    (Xi.val I) (Xk.val I) (f b - Xgb.val I) s) (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val
+    I) (f b - Xgb.val I) s') η₀) → ∀ (Bp ε : ℝ) (ka kb Ma Mb : ℕ), 1 ≤ Bp → 0 < ε → ε ≤ 1 → 1 ≤ ka
+    → 1 ≤ kb → 16 * fitBudget Cqa Ca ka ^ 2 < Ma → 16 * fitBudget Cqa Ca kb ^ 2 < Mb →
     let D := max H (Real.exp (C₁ * (1 + Bp + Real.log H) ^ C₁))
     let Wa := Fintype.card Xi.Λ * Fintype.card Xk.Λ * ⌊D⌋₊ + Ma
     let Wb := Fintype.card Xi.Λ * Fintype.card Xk.Λ * ⌊D⌋₊ + Mb
     let S₀ : ℝ := 1 + Fintype.card Xi.Λ + Fintype.card Xk.Λ + Fintype.card Xga.Λ +
       Fintype.card Xgb.Λ
     let Sp : ℝ := Wa * Real.sqrt (2 ^ K₀ / ε) + 1
-    ∃ (P : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (A : P → ActiveSetup κ (max (max c₁ c₀) c₂)),
-      ∑ p : P, dyadicGridLength G (A p).R.1 ≤ 8 / 3 * dyadicGridLength G R.1 ∧
-      (∀ I ∈ Tc, ∃ p : P, I ∈ (A p).cells) ∧
-      (∀ p p' : P, ∀ I, I ∈ (A p).cells → I ∈ (A p').cells → p = p') ∧
-      ∀ p : P, (A p).cells ⊆ Tc ∧
-        (∀ I ∈ (A p).cells, ∀ J' ∈ Tc, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 →
-          dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G (A p).R.1 (A p).R.2 → J' ∈ (A p).cells) ∧
-        (A p).G = G ∧ (A p).w = w ∧ (A p).a = a ∧ (A p).b = b ∧
-        (A p).R ∈ dyadicFiniteTree G J N ∧
-        dyadicGridCell G (A p).R.1 (A p).R.2 ⊆ dyadicGridCell G R.1 R.2 ∧
-        (A p).H = max D (max (fitBudget Cqa Ca ka) (fitBudget Cqa Ca kb)) ∧
-        (A p).Dc = Real.sqrt ε⁻¹ ∧ (A p).S = 2 ∧ (A p).η = 4 * η₀ ∧
-        Fintype.card (A p).L = Fintype.card Xi.Λ + Fintype.card Xk.Λ +
-          (Wa + Fintype.card Xga.Λ) + (Wb + Fintype.card Xgb.Λ) ∧
-        ∑ I ∈ (A p).cells, dyadicGridLength G I.1 *
-          ‖localProgressionForm (dyadicGridLength G I.1) (w I)
-              (slots4 a i k (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I)) -
-            (A p).Hf I ((A p).Y I)‖ ≤
-          baseErr κ (Fintype.card Xi.Λ) (Fintype.card Xk.Λ) D Bp ε K₀ Wa Wb Cga Cgb *
-            dyadicGridLength G (A p).R.1 ∧
-        (∀ I ∈ (A p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-          (dyadicGridLength G I.1) (w I) s s' ((A p).Y I s) ((A p).Y I s')
-          (η₀ + (2 + 2 * S₀) * (Real.exp (-(ka : ℝ)) + Real.exp (-(kb : ℝ))) +
-            (1 + Sp) * Real.exp (-(kb : ℝ)))) ∧
-        (∀ I ∈ (A p).cells, ∀ l, (eLpNorm ((A p).Y I l) 2 ((A p).μ I)).toReal ≤ 2) ∧
-        (∀ l, ∑ I ∈ (A p).cells, dyadicGridLength G I.1 *
-          (eLpNorm ((A p).U l I) 2 ((A p).μ I)).toReal ^ 2 ≤
-            (K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧
-        ∑ I ∈ (A p).cells, dyadicGridLength G I.1 * ‖(A p).Hf I ((A p).z 3 I)‖ ≤
-          η₀ * ((K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧
-        (A p).HasColumnRep 1 ∧ (A p).SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
+    ∃ (P : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (A : P → ActiveSetup κ (max (max c₁ c₀) c₂)), ∑ p : P,
+      dyadicGridLength G (A p).R.1 ≤ 8 / 3 * dyadicGridLength G R.1 ∧ (∀ I ∈ Tc, ∃ p : P, I ∈ (A
+      p).cells) ∧ (∀ p p' : P, ∀ I, I ∈ (A p).cells → I ∈ (A p').cells → p = p') ∧ ∀ p : P, (A
+      p).cells ⊆ Tc ∧ (∀ I ∈ (A p).cells, ∀ J' ∈ Tc, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G
+      J'.1 J'.2 → dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G (A p).R.1 (A p).R.2 → J' ∈ (A
+      p).cells) ∧ (A p).G = G ∧ (A p).w = w ∧ (A p).a = a ∧ (A p).b = b ∧ (A p).R ∈
+      dyadicFiniteTree G J N ∧ dyadicGridCell G (A p).R.1 (A p).R.2 ⊆ dyadicGridCell G R.1 R.2 ∧
+      (A p).H = max D (max (fitBudget Cqa Ca ka) (fitBudget Cqa Ca kb)) ∧ (A p).Dc = Real.sqrt ε⁻¹
+      ∧ (A p).S = 2 ∧ (A p).η = 4 * η₀ ∧ Fintype.card (A p).L = Fintype.card Xi.Λ + Fintype.card
+      Xk.Λ + (Wa + Fintype.card Xga.Λ) + (Wb + Fintype.card Xgb.Λ) ∧ ∑ I ∈ (A p).cells,
+      dyadicGridLength G I.1 * ‖localProgressionForm (dyadicGridLength G I.1) (w I) (slots4 a i k
+      (f a - Xga.val I) (Xi.val I) (Xk.val I) (f b - Xgb.val I)) - (A p).Hf I ((A p).Y I)‖ ≤
+      baseErr κ (Fintype.card Xi.Λ) (Fintype.card Xk.Λ) D Bp ε K₀ Wa Wb Cga Cgb * dyadicGridLength
+      G (A p).R.1 ∧ (∀ I ∈ (A p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
+      (dyadicGridLength G I.1) (w I) s s' ((A p).Y I s) ((A p).Y I s') (η₀ + (2 + 2 * S₀) *
+      (Real.exp (-(ka : ℝ)) + Real.exp (-(kb : ℝ))) + (1 + Sp) * Real.exp (-(kb : ℝ)))) ∧ (∀ I ∈
+      (A p).cells, ∀ l, (eLpNorm ((A p).Y I l) 2 ((A p).μ I)).toReal ≤ 2) ∧ (∀ l, ∑ I ∈ (A
+      p).cells, dyadicGridLength G I.1 * (eLpNorm ((A p).U l I) 2 ((A p).μ I)).toReal ^ 2 ≤ (K₀ :
+      ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧ ∑ I ∈ (A p).cells, dyadicGridLength G I.1 * ‖(A
+      p).Hf I ((A p).z 3 I)‖ ≤ η₀ * ((K₀ : ℝ) ^ 2 * dyadicGridLength G (A p).R.1) ∧ (A
+      p).HasColumnRep 1 ∧ (A p).SubRootProps η₀ ((K₀ : ℝ) ^ 2) := by
   obtain ⟨c₁, C₁, hc₁, hpkg⟩ := predictorPackage_nonempty c₀ hc₀ κ
   obtain ⟨c₂, Ca, hc₂, -, hacc⟩ := AccSetup.accurateFit κ
   refine ⟨c₁, C₁, c₂, Ca, hc₁, hc₂, fun q hq => ?_⟩
@@ -2199,20 +1956,18 @@ theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) 
   refine ⟨Cqa, hCqa, ?_⟩
   intro G J N H R hR hH a i k b hai hak hab hik hib hkb w hw f hfm hfq Xi Xk Xga Xgb hdef₀ zga zgb
     Cga Cgb hCga hCgb hzga hzgb K₀ Tc hTc hTcH Bd hri hrk hrga hrgb hBd hLi hLk hLga hLgb η₀ hη₀
-    hpairs
-    Bp ε
-    ka kb Ma Mb hBp hε0 hε1 hka1 hkb1 hMa hMb D Wa Wb S₀ Sp
+    hpairs Bp ε ka kb Ma Mb hBp hε0 hε1 hka1 hkb1 hMa hMb D Wa Wb S₀ Sp
   classical
   -- the empty case
   by_cases hTe : Tc = ∅
   · subst hTe
-    refine ⟨∅, fun p => absurd p.2 (Finset.notMem_empty _), ?_, ?_, ?_, ?_⟩
+    refine ⟨∅, fun p => absurd p.property (Finset.notMem_empty _), ?_, ?_, ?_, ?_⟩
     · simp only [Finset.univ_eq_empty, Finset.sum_empty]
       exact mul_nonneg (by norm_num) (dyadicGridLength_pos G R.1).le
     · intro I hI; exact absurd hI (Finset.notMem_empty _)
-    · intro p; exact absurd p.2 (Finset.notMem_empty _)
-    · intro p; exact absurd p.2 (Finset.notMem_empty _)
-  obtain ⟨I₀, hI₀⟩ := Finset.nonempty_iff_ne_empty.mpr hTe
+    · intro p; exact absurd p.property (Finset.notMem_empty _)
+    · intro p; exact absurd p.property (Finset.notMem_empty _)
+  obtain ⟨I₀, hI₀⟩ := Finset.ne_empty_iff_nonempty.mp hTe
   set N' := dyadicRemainingDepth J N R with hN'
   have hK₀ : K₀ ≤ N' := (mem_coarse_below hR (hTc I₀ hI₀).2.1 (hTc I₀ hI₀).2.2.1).1
   have hbelow : ∀ c, c ∈ dyadicFiniteTree G R N' ↔
@@ -2241,8 +1996,7 @@ theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) 
       hak.symm)).mono hD₀ hc₁'
   -- the accurate fits
   have hRH : kernelHull G J N w R := (hTcH I₀ hI₀).mono (hTc I₀ hI₀).2.1
-  have hfn : ∀ l, ∀ c ∈ dyadicFiniteTree G R N', (c = R ∨ kernelHull G R N' w c) →
-      eLpNorm (f l) 2
+  have hfn : ∀ l, ∀ c ∈ dyadicFiniteTree G R N', (c = R ∨ kernelHull G R N' w c) → eLpNorm (f l) 2
         (normalizedIntervalMeasure (dyadicGridLeft G c.1 c.2) (dyadicGridLength G c.1)) ≤ 1 :=
     fun l c hc hcH => eLpNorm_two_le_of_q (dyadicGridLength_pos G c.1) hq.le
       (hfq l c ((hbelow c).mp hc).1 (by
@@ -2294,8 +2048,7 @@ theorem baseFirstRoot (κ : LocalKernelClass) (c₀ : ℕ) (hc₀ : 1 ≤ c₀) 
   obtain ⟨hcells, hclos, hG, hw', ha, hb, hRp, hH', hDc, hS, hη, hcard, hrep, hpair, hsize,
     hside, htwo, hcol, hsr⟩ := hA p
   refine ⟨hcells, hclos, hG, hw', ha, hb, ((hbelow _).mp hRp).1, ((hbelow _).mp hRp).2, hH',
-    hDc, hS,
-    hη, ?_, ?_, ?_, hsize, hside, htwo, hcol, hsr⟩
+    hDc, hS, hη, ?_, ?_, ?_, hsize, hside, htwo, hcol, hsr⟩
   · rw [hcard, hWa, hWb]; rfl
   · refine hrep.trans (mul_le_mul_of_nonneg_right ?_ (dyadicGridLength_pos G _).le)
     have hcomp : ∀ (V : Type) [Fintype V] (D' : ColumnTreeData V),

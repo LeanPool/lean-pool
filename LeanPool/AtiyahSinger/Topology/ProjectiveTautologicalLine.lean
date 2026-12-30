@@ -70,7 +70,7 @@ theorem isFiniteRank_tautologicalLine : IsFiniteRank (TautologicalLine V) := by
     (affineChart e ⟨P, hP⟩).property
   have hs : ContinuousOn (fun P : Q ↦ (s P).val) U := by
     rw [continuousOn_iff_continuous_domRestrict]
-    exact continuous_subtype_val.comp (affineChart e).continuous
+    exact continuous_subtypeVal.comp (affineChart e).continuous
   have hnonzero (P : Q) (hP : P ∈ U) : s P ≠ 0 := by
     intro hz
     have hi := hinner P hP

@@ -34,7 +34,7 @@ theorem hasSum_exp_int_abs {δ : ℝ} (hδ : 0 < δ) :
       (1 - Real.exp (-δ))⁻¹ := by
     convert hasSum_geometric_of_abs_lt_one hr using 1
     funext m
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     simp only [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
     ring

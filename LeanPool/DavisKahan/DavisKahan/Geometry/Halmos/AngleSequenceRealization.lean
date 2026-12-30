@@ -196,7 +196,7 @@ noncomputable def angleSequenceDatum :
         show Real.cos (θ n) * Real.cos (θ n) + Real.sin (θ n) * Real.sin (θ n) = 1 by
           nlinarith [Real.sin_sq_add_cos_sq (θ n)],
         RCLike.ofReal_one]
-    simp only [add_apply, lp.coeFn_add, Pi.add_apply,
+    simp only [add_apply,
       ContinuousLinearMap.comp_apply, angleCosOp_apply, angleSinOp_apply,
       one_apply_eq_self]
     calc angleCosSeq 𝕜 θ n * (angleCosSeq 𝕜 θ n * x n) +
@@ -213,7 +213,7 @@ noncomputable def angleSequenceDatum :
         show Real.cos (θ n) * Real.cos (θ n) + Real.sin (θ n) * Real.sin (θ n) = 1 by
           nlinarith [Real.sin_sq_add_cos_sq (θ n)],
         RCLike.ofReal_one]
-    simp only [add_apply, lp.coeFn_add, Pi.add_apply,
+    simp only [add_apply,
       ContinuousLinearMap.comp_apply, angleCosOp_apply, angleSinOp_apply,
       one_apply_eq_self]
     calc angleCosSeq 𝕜 θ n * (angleCosSeq 𝕜 θ n * x n) +
@@ -499,7 +499,7 @@ theorem angleSinOp_eq_zero_iff (hsin : ∀ n, Real.sin (θ n) ≠ 0)
     (x : AngleSequenceSpace 𝕜) : angleSinOp 𝕜 θ x = 0 ↔ x = 0 := by
   refine ⟨fun hx => lp.ext (funext fun n => ?_), fun hx => by rw [hx, map_zero]⟩
   have h := congrArg (fun w : AngleSequenceSpace 𝕜 => (w : ∀ _ : ℕ, 𝕜) n) hx
-  simp only [angleSinOp_apply, lp.coeFn_zero, Pi.zero_apply] at h
+  simp only [angleSinOp_apply, FunLike.coe_zero, Pi.zero_apply] at h
   have hne : angleSinSeq 𝕜 θ n ≠ 0 := by
     simp only [angleSinSeq, ne_eq, RCLike.ofReal_eq_zero]
     exact hsin n
@@ -518,7 +518,7 @@ theorem angleCosOp_eq_zero_iff (hcos : ∀ n, Real.cos (θ n) ≠ 0)
     (x : AngleSequenceSpace 𝕜) : angleCosOp 𝕜 θ x = 0 ↔ x = 0 := by
   refine ⟨fun hx => lp.ext (funext fun n => ?_), fun hx => by rw [hx, map_zero]⟩
   have h := congrArg (fun w : AngleSequenceSpace 𝕜 => (w : ∀ _ : ℕ, 𝕜) n) hx
-  simp only [angleCosOp_apply, lp.coeFn_zero, Pi.zero_apply] at h
+  simp only [angleCosOp_apply, FunLike.coe_zero, Pi.zero_apply] at h
   have hne : angleCosSeq 𝕜 θ n ≠ 0 := by
     simp only [angleCosSeq, ne_eq, RCLike.ofReal_eq_zero]
     exact hcos n

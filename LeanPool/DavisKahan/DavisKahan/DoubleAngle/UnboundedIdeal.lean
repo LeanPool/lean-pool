@@ -364,12 +364,8 @@ theorem sinTwoTheta_reflectionResidual_block_gauge_of_spectrum_gap
           TauCeti.LinearPMap.addBounded A R q) hsub
       _ = V.reflectionOperator (A za) := hJintertwines za
       _ = F₁ (ΛJ y) := hright
-  have hXiso : IsometricEmbedding X := by
-    intro x
-    rfl
-  have hFiso : IsometricEmbedding F₁ := by
-    intro y
-    rfl
+  have hXiso : IsometricEmbedding X := fun _ => rfl
+  have hFiso : IsometricEmbedding F₁ := fun _ => rfl
   have hΛJspec : ∀ lam ∈ Set.Ioo (β - δ) (α + δ),
       (lam : ℂ) ∉ TauCeti.LinearPMap.spectrum ΛJ := by
     intro lam hlam
@@ -400,8 +396,7 @@ theorem sinTwoTheta_reflectionResidual_block_gauge_of_spectrum_gap
   have hblock :
       sinTwoThetaIdealBlock U V =
         U.starProjection ∘L Wc.starProjection := by
-    unfold sinTwoThetaIdealBlock
-    rw [hWcProjection]
+    rw [sinTwoThetaIdealBlock, hWcProjection]
   have hRadj : R.adjoint = R :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr hR
   have hUadjProj : U.subtypeL.adjoint ∘L U.starProjection = U.subtypeL.adjoint := by

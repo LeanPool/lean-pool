@@ -24,6 +24,67 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice SimpleGraph
 
+private theorem sep_half_cut_window {L : ℕ} (hL : 0 < L) (o : Site) {r B η : ℝ}
+    (hr : 0 < r) (hB : 16 ≤ B) (hratio : (L : ℝ) / r ≤ η) (hη : η ≤ 1 / 128) :
+    let s := scaledCut L r o (1 / 2)
+    let τ (a : ℤ) := (((a - o.1 : ℤ) : ℝ) * (L : ℝ)) / r
+    1 / B ≤ τ s ∧ |τ s| ≤ 8 ∧ (o.1 : ℤ) ≤ s := by
+  intro s τ
+  obtain ⟨hlo, hhi⟩ := sep_scaledCut_bounds hL o hr (1 / 2)
+  have hpos : 1 / B ≤ τ s := calc
+    _ ≤ 1 / 16 := one_div_le_one_div_of_le (by norm_num) hB
+    _ ≤ _ := by change 1 / 2 - (L : ℝ) / r < τ s at hlo; linarith only [hlo, hratio, hη]
+  have hτ : 0 ≤ τ s := (one_div_pos.mpr (by linarith : 0 < B)).le.trans hpos
+  have habs : |τ s| ≤ 8 := by
+    rw [abs_of_nonneg hτ]
+    exact (show τ s ≤ 1 / 2 from hhi).trans (by norm_num)
+  have hsub := nonneg_of_mul_nonneg_left (by simpa only [zero_mul] using (le_div_iff₀ hr).mp hτ)
+    (by exact_mod_cast hL : 0 < (L : ℝ))
+  exact ⟨hpos, habs, sub_nonneg.mp (by exact_mod_cast hsub : 0 ≤ (s - o.1 : ℤ))⟩
+
+private theorem sep_suffix_difference_bound {L d : ℕ} {pr : LayerProblem}
+    (μ : PtNorm 1) (t : ℝ) (o : Site) (ω : RSample) (π : Cls → FullWalk L pr.m)
+    (J : Cls) (c : ℤ) {r D : ℝ}
+    (htangent : ∀ v, kernelPrice μ t v = tangentLine μ t (deriv (slopeCost μ) t) v)
+    (htimeC : |scaledU (siteVertex L d o) r (cutPoint L c (π J).walk)| ≤ 8)
+    (htimeO : |scaledU (siteVertex L d o) r (cutPoint L o.1 (π J).walk)| ≤ 8)
+    (hcost : ∀ i j : ℕ, i ≤ j → j ≤ (π J).walk.length →
+      |scaledU (siteVertex L d o) r ((π J).walk.getVert i)| ≤ 8 →
+      |scaledU (siteVertex L d o) r ((π J).walk.getVert j)| ≤ 8 →
+      |segmentReduced μ t (primaryField ω) (π J).walk i j| ≤ D * scaleR μ r t) :
+    |witZ μ t L pr o ω π J c - witZ μ t L pr o ω π J o.1| ≤ D * scaleR μ r t := by
+  simp only [witZ, sub_sub_sub_cancel_right]
+  rcases le_total c (o.1 : ℤ) with h | h
+  · have hidx := sep_cutIndex_mono (L := L) (π J).walk h
+    rw [sep_witSuffix_sub μ t (primaryField ω) (π J) hidx htangent]
+    exact hcost _ _ hidx (sep_cutIndex_le_length _ _) htimeC htimeO
+  · have hidx := sep_cutIndex_mono (L := L) (π J).walk h
+    rw [abs_sub_comm, sep_witSuffix_sub μ t (primaryField ω) (π J) hidx htangent]
+    exact hcost _ _ hidx (sep_cutIndex_le_length _ _) htimeO htimeC
+
+private theorem sep_sum_of_witness_bounds {Y X Z Z₀ D Q : ℝ} (hQ : 0 < Q) (hD : 1 ≤ D)
+    (hY : |Y| ≤ D) (hZ₀ : |Z₀| ≤ 3 * Q) (hZ : |Z - Z₀| ≤ D * Q) (hXZ : |X + Z| ≤ Q) :
+    |Y| + |X| / Q + |Z| / Q ≤ 10 * D + 10 := by
+  have hs := abs_add_le (Z - Z₀) Z₀
+  rw [sub_add_cancel] at hs
+  have hz : |Z| ≤ (D + 3) * Q := by linarith only [hs, hZ, hZ₀]
+  have hh := abs_sub (X + Z) Z
+  rw [add_sub_cancel_right] at hh
+  have hx : |X| ≤ (D + 4) * Q := by linarith only [hh, hXZ, hz]
+  linarith only [hY, (div_le_iff₀ hQ).2 hx, (div_le_iff₀ hQ).2 hz, hD]
+
+private theorem sep_change_of_cut_cost {S S' Q C η ρ : ℝ} (hQ : 0 < Q) (hC : 0 < C)
+    (hρ₀ : 0 ≤ ρ) (hρ : ρ ≤ η) (hη : 0 ≤ η)
+    (hsmall : C * (3 * η) ^ (1 / 20 : ℝ) ≤ 1)
+    (hdiff : |S' - S| ≤ C * (2 * η + ρ) ^ (1 / 20 : ℝ) * Q) :
+    S' - S ≤ Q := by
+  have hE : C * (2 * η + ρ) ^ (1 / 20 : ℝ) ≤ 1 := calc
+    _ ≤ C * (3 * η) ^ (1 / 20 : ℝ) :=
+      mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow (by positivity) (by linarith only [hρ]) (by norm_num)) hC.le
+    _ ≤ _ := hsmall
+  exact (le_abs_self _).trans (hdiff.trans (mul_le_of_le_one_left hQ.le hE))
+
 /-- The witness estimates for one original sample. -/
 theorem witness_bounds_of_useful_of_inputs
     (h_compact_and_short_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -123,14 +184,8 @@ theorem witness_bounds_of_useful_of_inputs
   intro Cpl Bpl hCpl _hBpl
   have herr := sep_mark_polylog μ h₀ Cpl Bpl η g hh₀ hh₀' hCpl hη hg
     (fun t ht l s hl hls => ⟨(hgrowth t ht l s hl hls).1, (hgrowth t ht l s hl hls).2.2⟩)
-  have he : ∀ᶠ k : ℕ in atTop, kC ≤ k ∧
-      (2 ≤ k ∧ ∀ r ∈ markRadii h₀ k, ((k : ℝ) ^ 19) ≤ r ∧
-        ((k : ℝ) ^ 19) / r ≤ η ∧
-        r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) ∧
-        ∀ (m d : ℕ) (o : Site), o ∈ siteSet h₀ (k ^ 20) (k ^ 19) d m →
-          8 * r ≤ (o.1 : ℝ) * ((k : ℝ) ^ 19) ∧
-          (o.1 : ℝ) * ((k : ℝ) ^ 19) + 8 * r ≤ (m : ℝ) * ((k : ℝ) ^ 19)) ∧ _ :=
-    (eventually_ge_atTop kC).and ((sep_mark_window h₀ B η hh₀ hh₀' (by linarith) hη).and herr)
+  have he := (eventually_ge_atTop kC).and
+    ((sep_mark_window h₀ B η hh₀ hh₀' (by linarith) hη).and herr)
   obtain ⟨k₀, hk₀⟩ := eventually_atTop.mp he
   refine ⟨k₀, ?_⟩
   intro k hk t ht r hr pr _hm _hm' o ho D₀ ξ ξ' b ω π hInput hπ J c hc
@@ -161,26 +216,16 @@ theorem witness_bounds_of_useful_of_inputs
   let y (K : Cls) (a : ℤ) := walkCutHeight L a (π K).walk
   have htime (a z : ℤ) : scaledU x r (cutSite L a z) = τ a := sep_scaledU_cutSite o r a z
   have hcenterTime : τ o.1 = 0 := by simp [τ]
-  have hsp := sep_scaledCut_bounds hL o hrp (1 / 2)
-  change 1 / 2 - (L : ℝ) / r < τ s ∧ τ s ≤ 1 / 2 at hsp
-  have hspos : 1 / B ≤ τ s := calc
-    _ ≤ 1 / 16 := one_div_le_one_div_of_le (by norm_num) hB
-    _ ≤ _ := by linarith only [hsp.1, hratio, hηle]
-  have hτc : |τ c| ≤ 3 := by
+  obtain ⟨hspos, hs8, hos⟩ := sep_half_cut_window hL o hrp hB hratio hηle
+  have hc8 : |τ c| ≤ 8 := by
     change |(((c - o.1 : ℤ) : ℝ) * (L : ℝ)) / (r : ℝ)| ≤ _
-    rwa [abs_div, abs_of_pos hrp, div_le_iff₀ hrp]
-  have hτs : |τ s| ≤ 1 := abs_le.mpr ⟨by linarith only [hspos, one_div_pos.mpr (by linarith : 0 <
-    B)], by linarith only [hsp.2]⟩
+    rw [abs_div, abs_of_pos hrp, div_le_iff₀ hrp]
+    exact hc.trans (by linarith)
   have hin (a : ℤ) (h : |τ a| ≤ 8) := sep_cut_in_problem hL o hrp ha hb h
-  have hoin := hin o.1 (by rw [hcenterTime, abs_zero]; norm_num)
+  have ho8 : |τ o.1| ≤ 8 := by rw [hcenterTime, abs_zero]; norm_num
+  have hoin := hin o.1 ho8
   have hom : o.1 ≤ pr.m := by exact_mod_cast hoin.2
-  have hsin := hin s (hτs.trans (by norm_num))
-  have hcin := hin c (hτc.trans (by norm_num))
-  have hos : (o.1 : ℤ) ≤ s := by
-    have hτ : 0 ≤ τ s := (one_div_pos.mpr (by linarith : 0 < B)).le.trans hspos
-    have hsub := nonneg_of_mul_nonneg_left (by simpa only [zero_mul] using (le_div_iff₀ hrp).mp hτ)
-      (by exact_mod_cast hL : 0 < (L : ℝ))
-    exact sub_nonneg.mp (by exact_mod_cast hsub : 0 ≤ (s - o.1 : ℤ))
+  have hsin := hin s hs8
   have hpoint (K : Cls) (a : ℤ) (h : |τ a| ≤ 8) :
       cutPoint L a (π K).walk = cutSite L a (y K a) :=
     sep_cutPoint_eq hL' (π K) (hin a h).1 (hin a h).2
@@ -207,9 +252,6 @@ theorem witness_bounds_of_useful_of_inputs
       |scaledU x r (cutSite L a (y K a))| ≤ B ∧
         |scaledY μ t x r (cutSite L a (y K a))| ≤ B :=
     ⟨(htime a _ ▸ h).trans (by linarith), (hpoint K a h ▸ hh K a h).trans (le_max_right ..)⟩
-  have ho8 : |τ o.1| ≤ 8 := by rw [hcenterTime, abs_zero]; norm_num
-  have hs8 := hτs.trans (by norm_num : (1 : ℝ) ≤ 8)
-  have hc8 := hτc.trans (by norm_num : (3 : ℝ) ≤ 8)
   have hgap (K K' : Cls) :
       |scaledY μ t x r (cutSite L o.1 (y K o.1)) -
         scaledY μ t x r (cutSite L o.1 (y K' o.1))| ≤ 2 * η :=
@@ -227,14 +269,8 @@ theorem witness_bounds_of_useful_of_inputs
     have hdiff := hbase.2 (y K o.1) (y K' s) (hbox K _ ho8) (hbox K' _ hs8)
       (2 * η) (by linarith only [hηle]) (hgap K K') (by rw [sub_self, abs_zero]; positivity)
       S S' hS hS'
-    have hE : C * (2 * η + (L : ℝ) / r) ^ (1 / 20 : ℝ) ≤ 1 := calc
-      _ ≤ C * (3 * η) ^ (1 / 20 : ℝ) := by
-        gcongr
-        linarith only [hratio]
-      _ ≤ _ := hsmall
-    rw [hLr'] at hE
-    have hchange : S' - S ≤ Q :=
-      (le_abs_self _).trans (hdiff.trans (mul_le_of_le_one_left hQ.le hE))
+    have hchange := sep_change_of_cut_cost hQ hC (by positivity) hratio hη.le hsmall
+      (by simpa only [← hLr'] using hdiff)
     obtain ⟨V, hV, _, _, hv⟩ := sep_exchange_cut hL' μ t pr K w (π K) (π K')
       hoin.1 hos hsin.2 htangent hQ hS hS' hchange
     have hVmem : V.y₀ ∈ pr.grp K := hV ▸ hstart K
@@ -245,35 +281,10 @@ theorem witness_bounds_of_useful_of_inputs
   have hZ0 : |witZ μ t L pr o ω π J o.1| ≤ 3 * Q := by
     unfold witZ witC0
     exact abs_le.mpr ⟨by linarith only [hex .A J], hex J .A⟩
-  have hZc : |witZ μ t L pr o ω π J c - witZ μ t L pr o ω π J o.1| ≤ D₁ * Q := by
-    have htimeC : |scaledU x r (cutPoint L c (π J).walk)| ≤ 8 :=
-      htpoint J c hc8 ▸ hc8
-    have htimeO : |scaledU x r (cutPoint L o.1 (π J).walk)| ≤ 8 :=
-      htpoint J o.1 ho8 ▸ ho8
-    simp only [witZ, sub_sub_sub_cancel_right]
-    rcases le_total c (o.1 : ℤ) with h | h
-    · have hidx := sep_cutIndex_mono (L := L) (π J).walk h
-      rw [sep_witSuffix_sub μ t w (π J) hidx htangent]
-      exact (hctr J).2 _ _ hidx (sep_cutIndex_le_length _ _) htimeC htimeO
-    · have hidx := sep_cutIndex_mono (L := L) (π J).walk h
-      rw [abs_sub_comm, sep_witSuffix_sub μ t w (π J) hidx htangent]
-      exact (hctr J).2 _ _ hidx (sep_cutIndex_le_length _ _) htimeO htimeC
-  have hZbound : |witZ μ t L pr o ω π J c| ≤ (D₁ + 3) * Q := by
-    have hs := abs_add_le (witZ μ t L pr o ω π J c - witZ μ t L pr o ω π J o.1)
-      (witZ μ t L pr o ω π J o.1)
-    rw [sub_add_cancel] at hs
-    linarith only [hs, hZc, hZ0]
-  have hXB : |witX μ t L pr o ω π J c| ≤ (D₁ + 4) * Q := by
-    have hsum := sep_wit_sum μ t pr o ω π J c
-    have habs : |witX μ t L pr o ω π J c + witZ μ t L pr o ω π J c| ≤ Q := by
-      rw [hsum, abs_of_nonneg (hreal J).1]
-      exact (hnear J).trans (mul_le_of_le_one_left hQ.le (hηle.trans (by norm_num)))
-    have hh := abs_sub (witX μ t L pr o ω π J c + witZ μ t L pr o ω π J c) (witZ μ t L pr o ω π J c)
-    rw [add_sub_cancel_right] at hh
-    linarith only [hh, habs, hZbound]
-  have hy : |witY μ t L d pr o r π J c| ≤ D₁ := hh J c hc8
-  have hx := (div_le_iff₀ hQ).2 hXB
-  have hz := (div_le_iff₀ hQ).2 hZbound
-  linarith only [hy, hx, hz, hD₁]
+  have hZc := sep_suffix_difference_bound μ t o ω π J c htangent
+    (htpoint J c hc8 ▸ hc8) (htpoint J o.1 ho8 ▸ ho8) (hctr J).2
+  refine sep_sum_of_witness_bounds hQ hD₁ (hh J c hc8) hZ0 hZc ?_
+  rw [sep_wit_sum μ t pr o ω π J c, abs_of_nonneg (hreal J).1]
+  exact (hnear J).trans (mul_le_of_le_one_left hQ.le (hηle.trans (by norm_num)))
 
 end FPPCurvature

@@ -200,7 +200,7 @@ theorem IsFinitePlace.inv_mem {v : AlgebraicCurve.Place F W.FunctionField}
   have ht' : algebraMap W.CoordinateRing W.FunctionField r * (t : W.FunctionField) = 1 := by
     simpa using congrArg (fun a : v.toValuationSubring => (a : W.FunctionField)) ht
   rw [inv_eq_of_mul_eq_one_right ht']
-  exact t.2
+  exact t.property
 
 theorem IsFinitePlace.centre_ne_bot {v : AlgebraicCurve.Place F W.FunctionField}
     (hv : IsFinitePlace v) : hv.centre ≠ ⊥ := by
@@ -4113,7 +4113,8 @@ theorem fractionRing_span_and_independent
       (nonZeroDivisors T') (Finset.univ.image d)
     choose p hp using fun i => hq (d i) (Finset.mem_image_of_mem d (Finset.mem_univ i))
     have hq0 : (algebraMap T' FrT' (q : T')) ≠ 0 :=
-      (map_ne_zero_iff _ (IsFractionRing.injective T' FrT')).mpr (nonZeroDivisors.ne_zero q.2)
+      (map_ne_zero_iff _ (IsFractionRing.injective T' FrT')).mpr
+          (nonZeroDivisors.ne_zero q.property)
     have hp' : ∀ i, algebraMap T' FrT' (p i) = algebraMap T' FrT' (q : T') * d i := fun i => by
       rw [hp i, Algebra.smul_def]
     have hd' : algebraMap T FrT (∑ i, ιT (p i) * e i) = 0 := by

@@ -55,13 +55,13 @@ theorem cycWalk_beta_eq_zero_of_treg {ν : Measure (RingSpace d β)}
     rw [h]; exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 (by linarith)
   unfold cycTreg at hlt
   obtain ⟨k, hk⟩ := iInf_lt_iff.1 hlt
-  have hk' : (k.1 : ℝ) * β < 2 * β := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).1 hk
-  have hk1 : k.1 = 1 := by
-    have : (k.1 : ℝ) < 2 := by nlinarith
-    have : k.1 < 2 := by exact_mod_cast this
-    have := k.2.1
+  have hk' : (k.val : ℝ) * β < 2 * β := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).1 hk
+  have hk1 : k.val = 1 := by
+    have : (k.val : ℝ) < 2 := by nlinarith
+    have : k.val < 2 := by exact_mod_cast this
+    have := k.property.1
     omega
-  have := k.2.2
+  have := k.property.2
   rw [hk1] at this
   simpa using this
 

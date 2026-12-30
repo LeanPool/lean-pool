@@ -321,9 +321,11 @@ private theorem intTest_linear_change (μ : PtNorm 1) {t b B w M q g : ℝ}
     _ = _ := by field_simp [hq.ne']; ring
   linarith only [heq, hprod]
 
-theorem int_local_variance_tests_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_int_measure_windowed_cheap_crossing : ∀
+/-- The statement assumed as `h_int_measure_windowed_cheap_crossing` in
+`int_local_variance_tests_of_inputs`. -/
+private abbrev IntMeasureWindowedCheapCrossingInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
       (_hatom : Adm F)
@@ -341,8 +343,12 @@ theorem int_local_variance_tests_of_inputs
           |v - i - round ((m : ℝ) * t j)| ≤ 1 →
           ENNReal.ofReal p ≤ P (intWindowLinks μ (t j) (symmSecant μ (t j) (w / n j)) w hw
             a (a + m) (intSpace (t j) w hw a i) R (-(η / 4) * q) {i} {v})
-    )
-    (h_int_measure_windowed_caps : ∀
+
+/-- The statement assumed as `h_int_measure_windowed_caps` in
+`int_local_variance_tests_of_inputs`. -/
+private abbrev IntMeasureWindowedCapsInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
       (_hatom : Adm F)
@@ -364,20 +370,10 @@ theorem int_local_variance_tests_of_inputs
             (|intSpace t w hw a u - s| ≤ 1 →
               ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
                 {u} {i | |intSpace t w hw (a + m) i - s| ≤ D / 4}))
-    )
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
-    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
-        j))
-    (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j))
-    (h : ℚ) (hh : 0 < h) (η : ℝ) (hη : 0 < η)
-    (hcheap : ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n j) (t j) h η))
-    (M : ℝ) (hM : 0 < M) :
+
+/-- The conclusion of `int_local_variance_tests_of_inputs`. -/
+private abbrev IntLocalVarianceTestsOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (n : ℕ → ℕ) (t : ℕ → ℝ) (M : ℝ) : Prop :=
     ∃ L₀ : ℕ, 1 ≤ L₀ ∧ ∀ L : ℕ, L₀ ≤ L →
       ∃ R p : ℝ, 0 < R ∧ 0 < p ∧
         ∀ᶠ j in atTop, ∀ a i : ℤ,
@@ -386,7 +382,128 @@ theorem int_local_variance_tests_of_inputs
           ∃ w : ℝ, ∃ hw : 0 < w,
             (N : ℝ) * secondDiff μ (t j) (w / N) = Q ∧
             ENNReal.ofReal p ≤ P (intLocalTest μ (t j)
-              (symmSecant μ (t j) (w / N)) Q w M R hw a (a + N) i) := by
+              (symmSecant μ (t j) (w / N)) Q w M R hw a (a + N) i)
+
+private theorem int_local_variance_tests_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (n : ℕ → ℕ)
+    (t : ℕ → ℝ) (h : ℚ) (η : ℝ) (hη : (0 : ℝ) < η) (M : ℝ) (hM : (0 : ℝ) < M) (Rm C : ℝ) :
+    let H : ℝ := (↑h : ℝ)
+    let A : ℝ := max ((12 : ℝ) + H) ((16 : ℝ) * (M + (1 : ℝ)))
+    let B : ℝ := (2 : ℝ) * C * A + (12 : ℝ) * M + (2 : ℝ) * (M + (2 : ℝ))
+    ∀ (_hAr : (16 : ℝ) * (M + (1 : ℝ)) ≤ max ((12 : ℝ) + H) ((16 : ℝ) * (M + (1 : ℝ)))) (L₀ : ℕ)
+      (_hL₀ : (1 : ℕ) ≤ L₀)
+      (_hlarge : ∀ (L : ℕ), L₀ ≤ L → (8 : ℝ) * (A * (↑L : ℝ) ^ (1 / 5 : ℝ)) ≤ (↑L : ℝ) ∧ B * (↑L :
+          ℝ) ^ (1 / 5 : ℝ) ≤ η / ((16 : ℝ) * H) * (↑L : ℝ)) (L : ℕ) (_hL : L₀ ≤ L)
+      (_hL₁ : (1 : ℕ) ≤ L) (_hLR : (1 : ℝ) ≤ (↑L : ℝ)),
+    let f : ℝ := (↑L : ℝ) ^ (1 / 10 : ℝ)
+    let g : ℝ := (↑L : ℝ) ^ (1 / 5 : ℝ)
+    let D : ℝ := A * g
+    ∀ (_hf₁ : (1 : ℝ) ≤ f) (_hfL : f ≤ (↑L : ℝ)) (_hg₁ : (1 : ℝ) ≤ g) (_hf₂ : f ^ (2 : ℕ) = g)
+      (_hfg : f ≤ g) (Rc : ℝ) (n₀ : ℕ) (_hn₀ : (1 : ℕ) ≤ n₀),
+    let R : ℝ := max Rc (Rm + (1 : ℝ))
+    ∀ (j : ℕ)
+      (_hnear' : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j) ≤ (2 : ℝ) * scaleR μ (↑(n j) :
+          ℝ) (t j))
+      (_hrecord : envelopeB μ (1 / 10 : ℝ) (1 : ℝ) ((↑L : ℝ) * (↑(n j) : ℝ)) (t j) = (↑L : ℝ) ^ (1
+          / 10 : ℝ) * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑(n j) : ℝ) (t j)) (_hn' : n₀ ≤ n j)
+      (_hq' : max (1 : ℝ) ((1 : ℝ) / M) ≤ scaleR μ (↑(n j) : ℝ) (t j)),
+    let n' : ℕ := n j
+    let t' : ℝ := t j
+    let N : ℕ := L * n'
+    let q : ℝ := scaleR μ (↑n' : ℝ) t'
+    let W : ℝ := q ^ (2 : ℕ)
+    let Q : ℝ := envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) t'
+    ∀ (_hn₁ : (1 : ℕ) ≤ n') (_hn₁R : (1 : ℝ) ≤ (↑n' : ℝ)) (_hnpos : (0 : ℝ) < (↑n' : ℝ))
+      (_hcast : (↑N : ℝ) = (↑L : ℝ) * (↑n' : ℝ)) (_hN₁ : (1 : ℝ) ≤ (↑N : ℝ))
+      (_hNpos : (0 : ℝ) < (↑N : ℝ)) (_hq₁ : (1 : ℝ) ≤ q) (_hq : (0 : ℝ) < q)
+      (hW : (0 : ℝ) < scaleR μ (↑(n j) : ℝ) (t j) ^ (2 : ℕ))
+      (_hrecord' : Q = f * envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑n' : ℝ) t') (_hQlo : f * q ≤ Q)
+      (_hQhi : Q ≤ (2 : ℝ) * f * q) (_hQ : (0 : ℝ) < Q),
+    let w : ℝ := scWidth μ (↑N : ℝ) t' Q
+    ∀ (hw : (0 : ℝ) < scWidth μ (↑N : ℝ) t' Q)
+      (_hweq : (↑N : ℝ) * secondDiff μ t' (scWidth μ (↑N : ℝ) t' Q / (↑N : ℝ)) = Q)
+      (_hbase : (↑n' : ℝ) * secondDiff μ t' (scaleR μ (↑n' : ℝ) t' ^ (2 : ℕ) / (↑n' : ℝ)) = scaleR
+          μ (↑n' : ℝ) t') (_hwlo : f * W ≤ w) (_hWw : W ≤ w)
+      (_hwidth : scaleR μ (↑N : ℝ) t' ^ (2 : ℕ) ≤ scWidth μ (↑N : ℝ) t' Q ∧ scWidth μ (↑N : ℝ) t' Q
+          ≤ envelopeB μ (1 / 10 : ℝ) (1 : ℝ) (↑N : ℝ) t' * scaleR μ (↑N : ℝ) t' ∧ envelopeB μ (1 /
+          10 : ℝ) (1 : ℝ) (↑N : ℝ) t' * scaleR μ (↑N : ℝ) t' ≤ envelopeB μ (1 / 10 : ℝ) (1 : ℝ)
+          (↑N : ℝ) t' ^ (2 : ℕ)) (_hwhi : w ≤ (4 : ℝ) * g * W)
+      (_hsecant : |symmSecant μ t' (q ^ (2 : ℕ) / (↑n' : ℝ)) - symmSecant μ t' (scWidth μ (↑N : ℝ)
+          t' Q / (↑N : ℝ))| ≤ (3 : ℝ) / q) (k : ℕ) (_hk₁ : (↑L : ℝ) / ((4 : ℝ) * H) ≤ (↑k : ℝ))
+      (a : ℤ) (i : ℤ),
+    let b : ℝ := symmSecant μ t' (W / (↑n' : ℝ))
+    let _b' : ℝ := symmSecant μ t' (w / (↑N : ℝ))
+    let z : ℝ := (↑i : ℝ) + (1 / 2 : ℝ)
+    let s : ℝ := w / W * z
+    let a₃ : ℤ := a + (↑N : ℤ)
+    let U : Set ℤ := {u : ℤ | |intSpace t' W hW a u - s| ≤ D / (4 : ℝ)}
+    let V : Set ℤ := {v : ℤ | |intSpace t' W hW a₃ v - s| ≤ D / (4 : ℝ)}
+    intWindowLinks μ t' b W hW a a₃ s R (C * D * q + (↑k : ℝ) * (-(η / (4 : ℝ)) * q) + C * D * q)
+        U V ⊆ intLocalTest μ (t j) (symmSecant μ (t j) (w / (↑(L * n j) : ℝ))) (envelopeB μ (1 /
+        10 : ℝ) (1 : ℝ) (↑(L * n j) : ℝ) (t j)) w M R hw a (a + (↑(L * n j) : ℤ)) i := by
+  intro H A B hAr L₀ hL₀ hlarge L hL hL₁ hLR f g D hf₁ hfL hg₁ hf₂ hfg Rc n₀ hn₀ R j hnear'
+    hrecord hn' hq' n' t' N q W Q hn₁ hn₁R hnpos hcast hN₁ hNpos hq₁ hq hW hrecord' hQlo hQhi hQ w
+      hw hweq hbase hwlo hWw hwidth hwhi hsecant k hk₁ a i b b' z s a₃ U V ω hω u v hu hv
+  have huz : |intSpace t' w hw a u - z| ≤ 1 / 2 := by
+    exact abs_le.mpr ⟨by dsimp [z]; linarith only [hu.1], by dsimp [z]; linarith only [hu.2]⟩
+  have hvz : |intSpace t' w hw a₃ v - z| ≤ M + 1 / 2 :=
+    (abs_sub_le _ (intSpace t' w hw a u) z).trans (add_le_add hv huz)
+  have hband (x y : ℤ) (hxy : |intSpace t' w hw x y - z| ≤ M + 1 / 2) :
+      |intSpace t' W hW x y - s| ≤ D / 4 := by
+    have hratio : w / W ≤ 4 * g := (div_le_iff₀ hW).mpr hwhi
+    rw [intTest_coord_scale t' W w hW hw, show s = w / W * z from rfl, ← mul_sub, abs_mul,
+      abs_of_nonneg (div_nonneg hw.le hW.le)]
+    calc
+      _ ≤ (4 * g) * (M + 1 / 2) := mul_le_mul hratio hxy (abs_nonneg _) (by positivity)
+      _ ≤ D / 4 := by
+        have hh := mul_le_mul_of_nonneg_right hAr (zero_lt_one.trans_le hg₁).le
+        change 16 * (M + 1) * g ≤ D at hh
+        linarith only [hh, hg₁]
+  obtain ⟨γ, hγ, ⟨hstrip, hwindow⟩, hcost⟩ := hω u
+    (hband a u (huz.trans (by linarith only [hM]))) v (hband a₃ v hvz)
+  have htilt := intTest_linear_change μ hw hq hM.le hwhi hsecant hv
+  -- The linear number of cheap pieces pays for both caps and the change of secant.
+  have hsave₁ : η / (16 * H) * L ≤ (k : ℝ) * (η / 4) := calc
+    _ = ((L : ℝ) / (4 * H)) * (η / 4) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hk₁ (by positivity)
+  have hsave₂ : 2 * (C * D * q) + (12 * M * g) * q + (M + 2) * Q ≤
+      (k : ℝ) * (η / 4) * q := calc
+    _ ≤ 2 * (C * D * q) + (12 * M * g) * q + (M + 2) * (2 * g * q) := by
+      have hh := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hfg (by norm_num : (0 : ℝ) ≤
+        2)) hq.le
+      exact add_le_add_right (mul_le_mul_of_nonneg_left (hQhi.trans hh)
+        (show 0 ≤ M + 2 by positivity)) _
+    _ = B * g * q := by dsimp only [B, D]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right ((hlarge L hL).2.trans hsave₁) hq.le
+  refine ⟨γ, hγ, ⟨hstrip, ?_⟩, ?_⟩
+  · intro x hx
+    have hh := hwindow x hx
+    rw [intTest_coord_scale t' W w hW hw, show s = w / W * z from rfl, ← mul_sub, abs_mul,
+      abs_of_nonneg (div_nonneg hw.le hW.le)] at hh
+    exact (le_mul_of_one_le_left (abs_nonneg _) ((le_div_iff₀ hW).mpr (by simpa using hWw))).trans
+      hh
+  · change (walkCost ω γ : ℝ) ≤
+      scLinear μ t' b' (vtx a₃ v - vtx a u) - (M + 2) * Q
+    linarith only [hcost, htilt, hsave₂]
+
+/-- The proof of `int_local_variance_tests_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem int_local_variance_tests_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_measure_windowed_cheap_crossing : IntMeasureWindowedCheapCrossingInput Adm)
+    (h_int_measure_windowed_caps : IntMeasureWindowedCapsInput Adm) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop)
+    (ht : ∀ j, |t j| ≤ 1)
+    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
+        j)) (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j))
+    (h : ℚ) (hh : 0 < h) (η : ℝ) (hη : 0 < η)
+    (hcheap : ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n j) (t j) h η)) (M : ℝ)
+    (hM : 0 < M) :
+    IntLocalVarianceTestsOfInputsConclusion P μ n t M := by
+  unfold IntLocalVarianceTestsOfInputsConclusion
   obtain ⟨Rm, pm, hRm, hpm, hmiddle⟩ :=
     h_int_measure_windowed_cheap_crossing F hexp hatom P hP μ hμ n t hn ht hnear h hh η hη hcheap
   obtain ⟨C, hC, hcaps⟩ := h_int_measure_windowed_caps F hexp hatom P hP μ hμ 2 (by norm_num)
@@ -539,53 +656,84 @@ theorem int_local_variance_tests_of_inputs
         P (intWindowLinks μ t' b W hW a a₃ s R
           (C * D * q + (k : ℝ) * (-(η / 4) * q) + C * D * q) U V) := by
     rw [ENNReal.ofReal_pow hr.le]
-    refine (pow_le_pow_right_of_le_one' (by simpa using ENNReal.ofReal_le_ofReal hr₁)
+    refine (pow_le_pow_right_of_le_one (by simpa using ENNReal.ofReal_le_ofReal hr₁)
       (Nat.add_le_add_right hkK 2)).trans ?_
     rw [pow_succ, pow_succ, mul_comm ((ENNReal.ofReal r) ^ k) (ENNReal.ofReal r)]
     exact hjoin
   refine hp.trans (measure_mono ?_)
-  intro ω hω u v hu hv
-  have huz : |intSpace t' w hw a u - z| ≤ 1 / 2 := by
-    exact abs_le.mpr ⟨by dsimp [z]; linarith only [hu.1], by dsimp [z]; linarith only [hu.2]⟩
-  have hvz : |intSpace t' w hw a₃ v - z| ≤ M + 1 / 2 :=
-    (abs_sub_le _ (intSpace t' w hw a u) z).trans (add_le_add hv huz)
-  have hband (x y : ℤ) (hxy : |intSpace t' w hw x y - z| ≤ M + 1 / 2) :
-      |intSpace t' W hW x y - s| ≤ D / 4 := by
-    have hratio : w / W ≤ 4 * g := (div_le_iff₀ hW).mpr hwhi
-    rw [intTest_coord_scale t' W w hW hw, show s = w / W * z from rfl, ← mul_sub, abs_mul,
-      abs_of_nonneg (div_nonneg hw.le hW.le)]
-    calc
-      _ ≤ (4 * g) * (M + 1 / 2) := mul_le_mul hratio hxy (abs_nonneg _) (by positivity)
-      _ ≤ D / 4 := by
-        have hh := mul_le_mul_of_nonneg_right hAr (zero_lt_one.trans_le hg₁).le
-        change 16 * (M + 1) * g ≤ D at hh
-        linarith only [hh, hg₁]
-  obtain ⟨γ, hγ, ⟨hstrip, hwindow⟩, hcost⟩ := hω u
-    (hband a u (huz.trans (by linarith only [hM]))) v (hband a₃ v hvz)
-  have htilt := intTest_linear_change μ hw hq hM.le hwhi hsecant hv
-  -- The linear number of cheap pieces pays for both caps and the change of secant.
-  have hsave₁ : η / (16 * H) * L ≤ (k : ℝ) * (η / 4) := calc
-    _ = ((L : ℝ) / (4 * H)) * (η / 4) := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right hk₁ (by positivity)
-  have hsave₂ : 2 * (C * D * q) + (12 * M * g) * q + (M + 2) * Q ≤
-      (k : ℝ) * (η / 4) * q := calc
-    _ ≤ 2 * (C * D * q) + (12 * M * g) * q + (M + 2) * (2 * g * q) := by
-      have hh := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hfg (by norm_num : (0 : ℝ) ≤
-        2)) hq.le
-      exact add_le_add_right (mul_le_mul_of_nonneg_left (hQhi.trans hh)
-        (show 0 ≤ M + 2 by positivity)) _
-    _ = B * g * q := by dsimp only [B, D]; ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right ((hlarge L hL).2.trans hsave₁) hq.le
-  refine ⟨γ, hγ, ⟨hstrip, ?_⟩, ?_⟩
-  · intro x hx
-    have hh := hwindow x hx
-    rw [intTest_coord_scale t' W w hW hw, show s = w / W * z from rfl, ← mul_sub, abs_mul,
-      abs_of_nonneg (div_nonneg hw.le hW.le)] at hh
-    exact (le_mul_of_one_le_left (abs_nonneg _) ((le_div_iff₀ hW).mpr (by simpa using hWw))).trans
-      hh
-  · change (walkCost ω γ : ℝ) ≤
-      scLinear μ t' b' (vtx a₃ v - vtx a u) - (M + 2) * Q
-    linarith only [hcost, htilt, hsave₂]
+  exact int_local_variance_tests_of_inputs_core_part1 μ n t h η hη M hM Rm C hAr L₀ hL₀ hlarge L
+    hL hL₁ hLR hf₁ hfL hg₁ hf₂ hfg Rc n₀ hn₀ j hnear' hrecord hn' hq' hn₁ hn₁R hnpos hcast hN₁
+    hNpos hq₁ hq hW hrecord' hQlo hQhi hQ hw hweq hbase hwlo hWw hwidth hwhi hsecant k hk₁ a i
+
+theorem int_local_variance_tests_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_measure_windowed_cheap_crossing : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
+      (_hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j))
+      (h : ℚ) (_hh : 0 < h) (η : ℝ) (_hη : 0 < η)
+      (_hcheap : ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n j) (t j) h η)),
+      ∃ R p : ℝ, 0 < R ∧ 0 < p ∧ ∀ᶠ j in atTop,
+        let m := intDuration h (n j)
+        let q := scaleR μ (n j) (t j)
+        let w := q ^ 2
+        ∃ hw : 0 < w, ∀ a i v : ℤ,
+          |v - i - round ((m : ℝ) * t j)| ≤ 1 →
+          ENNReal.ofReal p ≤ P (intWindowLinks μ (t j) (symmSecant μ (t j) (w / n j)) w hw
+            a (a + m) (intSpace (t j) w hw a i) R (-(η / 4) * q) {i} {v})
+    )
+    (h_int_measure_windowed_caps : ∀
+      (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
+      (_hatom : Adm F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (K : ℝ) (_hK : 1 ≤ K),
+      ∃ C : ℝ, 0 < C ∧ ∀ D : ℝ, 12 ≤ D →
+        ∃ R p : ℝ, 0 < R ∧ 0 < p ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧
+          ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
+          envelopeB μ (1 / 10) 1 n t ≤ K * scaleR μ n t →
+          let q := scaleR μ n t
+          let w := q ^ 2
+          let b := symmSecant μ t (w / n)
+          ∃ hw : 0 < w, ∀ (a u v : ℤ) (m : ℕ) (s : ℝ),
+            D * n ≤ (m : ℝ) → (m : ℝ) ≤ 2 * D * n →
+            (|intSpace t w hw (a + m) v - s| ≤ 1 →
+              ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
+                {i | |intSpace t w hw a i - s| ≤ D / 4} {v})) ∧
+            (|intSpace t w hw a u - s| ≤ 1 →
+              ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
+                {u} {i | |intSpace t w hw (a + m) i - s| ≤ D / 4}))
+    )
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hplateau : ∀ k : ℝ, 1 ≤ k → ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (k * n j) (t j) = k ^ (1 / 10 : ℝ) * envelopeB μ (1 / 10) 1 (n j) (t
+        j))
+    (hnear : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ 2 * scaleR μ (n j) (t j))
+    (h : ℚ) (hh : 0 < h) (η : ℝ) (hη : 0 < η)
+    (hcheap : ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n j) (t j) h η))
+    (M : ℝ) (hM : 0 < M) :
+    ∃ L₀ : ℕ, 1 ≤ L₀ ∧ ∀ L : ℕ, L₀ ≤ L →
+      ∃ R p : ℝ, 0 < R ∧ 0 < p ∧
+        ∀ᶠ j in atTop, ∀ a i : ℤ,
+          let N := L * n j
+          let Q := envelopeB μ (1 / 10) 1 N (t j)
+          ∃ w : ℝ, ∃ hw : 0 < w,
+            (N : ℝ) * secondDiff μ (t j) (w / N) = Q ∧
+            ENNReal.ofReal p ≤ P (intLocalTest μ (t j)
+              (symmSecant μ (t j) (w / N)) Q w M R hw a (a + N) i) :=
+  int_local_variance_tests_of_inputs_core h_int_measure_windowed_cheap_crossing
+    h_int_measure_windowed_caps F hexp hatom P hP μ hμ n t hn ht hplateau hnear h hh η hη hcheap M
+    hM
 
 end FPPLattice
 

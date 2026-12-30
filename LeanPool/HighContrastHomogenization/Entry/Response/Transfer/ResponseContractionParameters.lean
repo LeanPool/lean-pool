@@ -294,28 +294,21 @@ because `gamma < 3/2`.
 Premises `_hε`, `_hσ`: without them `1 ≤ B` and `jStar ≤ s` are unavailable.  The binder
 *names* are underscore-prefixed because they do not occur in the statement's own type; the
 proof uses them. -/
-theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
-    (_hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S : SelectionData) (_hS : S.Selects d γ)
-    (Cc Cs Cl : ℝ) (_hCc : 0 < Cc) (_hCs : 0 < Cs) (_hCl : 0 < Cl) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧
-      ∀ (ε σ : ℝ) (_hε : ε ∈ Set.Ioc (0 : ℝ) S.eps0) (_hσ : σ ∈ Set.Ioc (0 : ℝ) ε)
-        (Cglob Cprof Bresp : ℝ) (_hCglob : 0 ≤ Cglob) (H : ℕ) (P : Measure (CoeffSpace d))
-        (E : BlockMat d) (Ψ : ℝ → ℝ) (Kg : ℝ) (Src : CoeffSpace d → ℝ) (B : ℝ) (jStar : ℕ)
-        (F : BlockMat d) (s t : ℤ),
-        RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ Kg Src B jStar F s t →
-        RespCalibrated Cc P jStar F s t →
-        ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2) →
-          Cprof * σ ^ ((1 - γ) / 8) ≤ η →
-          RespSourceSmall d γ Cs η E F jStar s t →
-          ∀ e : Vec d, vecDot e e = 1 →
-            RespLoadMean Cl P jStar F s t e → RespLoadBound C P jStar F s t e := by
+theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ) (_hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S
+    : SelectionData) (_hS : S.Selects d γ) (Cc Cs Cl : ℝ) (_hCc : 0 < Cc) (_hCs : 0 < Cs) (_hCl :
+    0 < Cl) : ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧ ∀ (ε σ : ℝ) (_hε : ε ∈ Set.Ioc (0 : ℝ)
+    S.eps0) (_hσ : σ ∈ Set.Ioc (0 : ℝ) ε) (Cglob Cprof Bresp : ℝ) (_hCglob : 0 ≤ Cglob) (H : ℕ) (P
+    : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (Kg : ℝ) (Src : CoeffSpace d → ℝ) (B :
+    ℝ) (jStar : ℕ) (F : BlockMat d) (s t : ℤ), RawOutput d γ S ε σ Cglob Cprof Csrc H Bresp P E Ψ
+    Kg Src B jStar F s t → RespCalibrated Cc P jStar F s t → ∀ η : ℝ, η ∈ Set.Ioo (0 : ℝ) (1 / 2)
+    → Cprof * σ ^ ((1 - γ) / 8) ≤ η → RespSourceSmall d γ Cs η E F jStar s t → ∀ e : Vec d, vecDot
+    e e = 1 → RespLoadMean Cl P jStar F s t e → RespLoadBound C P jStar F s t e := by
   obtain ⟨Csrc0, Csc, hCsrc0, hCsc, hcell⟩ := annealedBlock_le_adaptedMean d _hd γ _hγ
   have hrho0 : (0 : ℝ) ≤ Quenched.contrastRho γ := by
     have : Quenched.contrastRho γ = (1 + γ) / 2 := rfl
     rw [this]; linarith only [_hγ.1]
   have hboundPos := responseSourceBoundConstantPos γ Cc Cs Cl Csc _hγ _hCc _hCs _hCl hCsc
-  refine ⟨Csrc0, hCsrc0,
-    Cc * Cl * (6 * (1 - (3 : ℝ) ^ (Quenched.contrastRho γ - 3 / 2))⁻¹ +
+  refine ⟨Csrc0, hCsrc0, Cc * Cl * (6 * (1 - (3 : ℝ) ^ (Quenched.contrastRho γ - 3 / 2))⁻¹ +
       4 * Csc * Cs⁻¹ * (1 - (3 : ℝ) ^ (γ - 3 / 2))⁻¹), hboundPos, ?_⟩
   intro ε σ hε hσ Cglob Cprof Bresp hCglob H P E Ψ Kg Src B jStar F s t raw hcal η hη hprof
     hsmall e he hload
@@ -323,15 +316,13 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
   let : NeZero d := ⟨by omega⟩
   have hmF : (explicitCanonicalMetric F).PosDef := Geometry.explicitCanonicalMetric_posDef
     raw.symm raw.pos
-  have hFfull : (toFullBlockMat F).PosDef :=
-    posDef_toFullBlockMat raw.symm raw.pos
+  have hFfull : (toFullBlockMat F).PosDef := posDef_toFullBlockMat raw.symm raw.pos
   have hM0pd : Book.Ch02.BlockPosDef (respM0 F) := respM0_blockPosDef_of_canonicalMetric_posDef hmF
   have hM0full : (toFullBlockMat (respM0 F)).PosDef :=
     posDef_toFullBlockMat (respM0_isSymm_of_canonicalMetric_posDef hmF) hM0pd
   have hqU : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid raw.hj hmF
-  have hjs : (jStar : ℤ) ≤ s :=
-    le_of_lt (jStar_lt_s_of_raw d _hd γ _hγ S ε σ Cglob Cprof Csrc0 Bresp hε hσ H P E Ψ Kg
-      Src B jStar F s t raw)
+  have hjs : (jStar : ℤ) ≤ s := le_of_lt (jStar_lt_s_of_raw d _hd γ _hγ S ε σ Cglob Cprof Csrc0
+    Bresp hε hσ H P E Ψ Kg Src B jStar F s t raw)
   have hwin : HighContrast.adaptedCell (respGrid jStar F) s ⊆
       HighContrast.centeredCube d (2 * (jStar : ℤ)) :=
     subset_trans (adaptedCell_subset (respGrid jStar F) (le_of_lt raw.hst)) raw.cube
@@ -352,17 +343,14 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
   have hA0 : 0 ≤ A := mul_nonneg (le_of_lt hPi.1) (by positivity)
   have h3rho : (1 : ℝ) ≤ (3 : ℝ) ^ Quenched.contrastRho γ := by
     simpa using Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 3) hrho0
-  have hkey : ∀ (G' : BlockMat d) (b : CoeffSpace d → CoeffField d) (Y : BlockVec d),
-      (∀ (k : ℤ) (z : Fin d → ℤ),
-          annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) k z) b
-            = blockCongr G' (annealedBlock P (adaptedCellAtCenter (respGrid jStar F) k z))) →
-      BlockMatLoewnerLE (blockCongr G' (adaptedMean P (respGrid jStar F) s))
-        (blockScale (Cc * Real.sqrt κ) (respM0 F)) →
-      blockVecDot Y (blockMatVecMul (respM0 F) Y) ≤ Cl * κ →
-      Summable (respSourceLoadSummand P jStar F s b Y) ∧
-        respSourceLoad P jStar F s b Y ≤
-          Cc * Cl * (6 * (1 - (3 : ℝ) ^ (Quenched.contrastRho γ - 3 / 2))⁻¹ +
-            4 * Csc * Cs⁻¹ * (1 - (3 : ℝ) ^ (γ - 3 / 2))⁻¹) * Real.sqrt κ ^ 3 := by
+  have hkey : ∀ (G' : BlockMat d) (b : CoeffSpace d → CoeffField d) (Y : BlockVec d), (∀ (k : ℤ)
+      (z : Fin d → ℤ), annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) k z) b =
+      blockCongr G' (annealedBlock P (adaptedCellAtCenter (respGrid jStar F) k z))) →
+      BlockMatLoewnerLE (blockCongr G' (adaptedMean P (respGrid jStar F) s)) (blockScale (Cc *
+      Real.sqrt κ) (respM0 F)) → blockVecDot Y (blockMatVecMul (respM0 F) Y) ≤ Cl * κ → Summable
+      (respSourceLoadSummand P jStar F s b Y) ∧ respSourceLoad P jStar F s b Y ≤ Cc * Cl * (6 * (1
+      - (3 : ℝ) ^ (Quenched.contrastRho γ - 3 / 2))⁻¹ + 4 * Csc * Cs⁻¹ * (1 - (3 : ℝ) ^ (γ - 3 /
+      2))⁻¹) * Real.sqrt κ ^ 3 := by
     intro G' b Y hb hEs hY
     set cfun : ℕ → ℝ := fun n => responseSourceLoadCoefficient γ κ Cc Csc A N n with hcfun
     have hpow1 : ∀ n : ℕ, (0 : ℝ) ≤ ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n := fun n =>
@@ -378,8 +366,7 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
         exact mul_nonneg (mul_nonneg (mul_nonneg hCsc.le hA0) (hpow2 (n - N)))
           (mul_nonneg _hCc.le hsqκ)
     -- the per-cell Loewner bound, in both regimes
-    have hcellb : ∀ n : ℕ, ∀ z ∈ triadicIndexBox d n,
-        BlockMatLoewnerLE
+    have hcellb : ∀ n : ℕ, ∀ z ∈ triadicIndexBox d n, BlockMatLoewnerLE
           (annealedBlockOf P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z) b)
           (blockScale (cfun n) (respM0 F)) := by
       intro n z _
@@ -390,8 +377,7 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
         have h1 : annealedBlock P (adaptedCellAtCenter (respGrid jStar F) (s - (n : ℤ)) z)
             = adaptedMean P (respGrid jStar F) (s - (n : ℤ)) :=
           Annealed.annealedBlock_adaptedCellAtCenter P raw.stat jStar raw.hj
-            (explicitCanonicalMetric F)
-            hmF (s - (n : ℤ)) hk z
+            (explicitCanonicalMetric F) hmF (s - (n : ℤ)) hk z
         rw [h1]
         have h2 := adaptedMean_le_of_drift d _hd γ _hγ P E Ψ Kg Src raw.stat raw.ell
           jStar raw.hj (explicitCanonicalMetric F) hmF (s - (n : ℤ)) s hk (by omega)
@@ -400,13 +386,11 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
         set D : ℝ := determinantDrift P γ (respGrid jStar F) jStar s with hDdef
         have hXge : (1 : ℝ) ≤ ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n := one_le_pow₀ h3rho
         have hDle : D ≤ 1 / 2 := le_trans hD (le_of_lt hη.2)
-        have hD0' : 0 ≤ D :=
-          determinantDrift_nonneg d _hd γ P E Ψ Kg Src raw.prob raw.stat raw.unit raw.ell
-            jStar raw.hj (explicitCanonicalMetric F) hmF s
+        have hD0' : 0 ≤ D := determinantDrift_nonneg d _hd γ P E Ψ Kg Src raw.prob raw.stat
+          raw.unit raw.ell jStar raw.hj (explicitCanonicalMetric F) hmF s
         have hX0 : (0 : ℝ) ≤ ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n := le_trans zero_le_one hXge
         have hXD : ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n * D ≤ ((3 : ℝ) ^ Quenched.contrastRho
-          γ) ^ n * (1 / 2) :=
-          mul_le_mul_of_nonneg_left hDle hX0
+          γ) ^ n * (1 / 2) := mul_le_mul_of_nonneg_left hDle hX0
         have hXD0 : (0 : ℝ) ≤ ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n * D := mul_nonneg hX0 hD0'
         have hscal : 1 + ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n * D ≤
             3 / 2 * ((3 : ℝ) ^ Quenched.contrastRho γ) ^ n := by linarith only [hXD, hXge]
@@ -459,10 +443,9 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
       rw [hw] at h
       have hmul : A * ((3 : ℝ) ^ (-((3 : ℝ) / 2))) ^ N * Cs ≤ 1 := by
         dsimp [A]
-        calc aspectRatio E * (‖explicitCanonicalMetric F‖ * ‖(explicitCanonicalMetric F)⁻¹‖) *
-                ((3 : ℝ) ^ (-((3 : ℝ) / 2))) ^ N * Cs
-            = Cs * aspectRatio E * (‖explicitCanonicalMetric F‖ * ‖(explicitCanonicalMetric F)⁻¹‖) *
-                ((3 : ℝ) ^ (-((3 : ℝ) / 2))) ^ N := by ring
+        calc aspectRatio E * (‖explicitCanonicalMetric F‖ * ‖(explicitCanonicalMetric F)⁻¹‖) * ((3
+            : ℝ) ^ (-((3 : ℝ) / 2))) ^ N * Cs = Cs * aspectRatio E * (‖explicitCanonicalMetric F‖
+            * ‖(explicitCanonicalMetric F)⁻¹‖) * ((3 : ℝ) ^ (-((3 : ℝ) / 2))) ^ N := by ring
           _ ≤ 1 := h
       have h2 := (le_div_iff₀ _hCs).mpr hmul
       rwa [one_div] at h2
@@ -476,10 +459,9 @@ theorem response_source_load_bound (d : ℕ) (_hd : 2 ≤ d) (γ : ℝ)
     refine ⟨hfinal.1, le_trans hfinal.2 ?_⟩
     simpa only [hcfun, responseSourceLoadCoefficient, hMsc] using hseries.2
   -- integrability of the coarse block at every adapted cell
-  have hint : ∀ (k : ℤ) (y : Vec d),
-      HasIntegrableCoarseBlock P (HighContrast.adaptedCellTranslate (respGrid jStar F) k y) :=
-    fun k y => Annealed.hasIntegrableCoarseBlock_adapted d _hd P γ E Ψ Kg Src raw.stat raw.ell
-      jStar raw.hj (explicitCanonicalMetric F) hmF k y
+  have hint : ∀ (k : ℤ) (y : Vec d), HasIntegrableCoarseBlock P (HighContrast.adaptedCellTranslate
+    (respGrid jStar F) k y) := fun k y => Annealed.hasIntegrableCoarseBlock_adapted d _hd P γ E Ψ
+    Kg Src raw.stat raw.ell jStar raw.hj (explicitCanonicalMetric F) hmF k y
   obtain ⟨Gplus, hbMinus, hbPlus⟩ := responseSourceCoefficientIdentities d γ S ε σ Cglob Cprof
     Csrc0 Bresp H P E Ψ Kg Src B jStar F s t raw hqU hFfull hmF hint
   have hEsPlus : BlockMatLoewnerLE (blockCongr Gplus (adaptedMean P (respGrid jStar F) s))

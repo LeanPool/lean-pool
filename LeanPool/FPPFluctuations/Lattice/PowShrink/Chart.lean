@@ -26,8 +26,8 @@ namespace FPPLattice
 open CurvatureVariance Set
 
 private theorem pow_shrink_rotate_to_chart (μ : PtNorm 1)
-    (hs : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hr : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (z : ℂ) :
+    (hs : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hr : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (z : ℂ) :
     ∃ R : ℂ ≃ₗᵢ[ℝ] ℂ, latticeComplexNorm μ ∘ R = latticeComplexNorm μ ∧ |(R z).im| ≤ (R z).re := by
   have hn (w : ℂ) : latticeComplexNorm μ (-w) = latticeComplexNorm μ w := by
     rw [← neg_one_smul ℝ w, latticeComplexNorm_smul, abs_neg, abs_one, one_mul]
@@ -114,13 +114,13 @@ private theorem pow_shrink_norm_sub_le_of_slopes {z w : ℂ}
 /-- At sufficiently close supports, the distance of unit directions is bounded by twice the width
 in a common slope chart. -/
 theorem pow_shrink_circle_le_width (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hs : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hr : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) :
+    (hs : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hr : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-      ∀ l : ℝ, ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ θ →
-      ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ Real.exp (-l) →
+      ∀ l : ℝ, ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ θ →
+      ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ Real.exp (-l) →
       ∃ t : Icc (-1 : ℝ) 1, ‖e - e'‖ ≤ 2 * powWidth μ t l := by
   obtain ⟨θ, hθ, hinv⟩ := exists_norm_sub_le_of_norm_fderiv_sub_le μ hS hC1.1
     (by norm_num : (0 : ℝ) < 1 / 16)

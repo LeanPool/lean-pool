@@ -97,23 +97,23 @@ theorem segment_ne_zero_of_norm_sub_lt
     {v w : Fin p → Real} {m : Real}
     (hm : m ≤ ‖v‖) (hclose : ‖w - v‖ < m)
     (t : Set.Icc (0 : Real) 1) :
-    (1 - t.1) • v + t.1 • w ≠ 0 := by
+    (1 - t.val) • v + t.val • w ≠ 0 := by
   intro hzero
-  have hbase : (1 - t.1) • v = -t.1 • w := by
+  have hbase : (1 - t.val) • v = -t.val • w := by
     calc
-      (1 - t.1) • v = (1 - t.1) • v + t.1 • w - t.1 • w := by module
-      _ = -t.1 • w := by rw [hzero]; module
-  have hrewrite : v = -t.1 • (w - v) := by
+      (1 - t.val) • v = (1 - t.val) • v + t.val • w - t.val • w := by module
+      _ = -t.val • w := by rw [hzero]; module
+  have hrewrite : v = -t.val • (w - v) := by
     calc
-      v = (1 - t.1) • v + t.1 • v := by module
-      _ = -t.1 • w + t.1 • v := by rw [hbase]
-      _ = -t.1 • (w - v) := by module
-  have ht0 : 0 ≤ t.1 := t.2.1
-  have ht1 : t.1 ≤ 1 := t.2.2
+      v = (1 - t.val) • v + t.val • v := by module
+      _ = -t.val • w + t.val • v := by rw [hbase]
+      _ = -t.val • (w - v) := by module
+  have ht0 : 0 ≤ t.val := t.property.1
+  have ht1 : t.val ≤ 1 := t.property.2
   have hvle : ‖v‖ ≤ ‖w - v‖ := by
     calc
-      ‖v‖ = ‖-t.1 • (w - v)‖ := congrArg norm hrewrite
-      _ = t.1 * ‖w - v‖ := by
+      ‖v‖ = ‖-t.val • (w - v)‖ := congrArg norm hrewrite
+      _ = t.val * ‖w - v‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg ht0]
       _ ≤ ‖w - v‖ := mul_le_of_le_one_left (norm_nonneg _) ht1
   exact (not_lt_of_ge (le_trans hm hvle)) hclose

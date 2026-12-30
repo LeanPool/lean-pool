@@ -92,7 +92,7 @@ lemma hasAlgebraicRealization_of_projectionsSurjective
   · obtain ⟨y, hy, hyi⟩ := hP i x
     exact ⟨⟨y, (mem_compatibleFamilies_iff D y).mpr fun h => hy h⟩, hyi⟩
   · ext y
-    exact (mem_compatibleFamilies_iff D y.1).mp y.2 h
+    exact (mem_compatibleFamilies_iff D y.val).mp y.property h
 
 /-- **Theorem B (= Theorem 3.1).** -/
 theorem theoremB : TheoremB.{u} := by

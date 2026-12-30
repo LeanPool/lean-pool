@@ -96,14 +96,14 @@ omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] in
 private theorem empty_frame : Nonempty (Frame a b) := by
   refine ⟨0, fun _ => 0, contDiff_const, fun _ _ _ => (map_zero _).symm, ?_⟩
   intro p x
-  simp only [zero_apply, fderiv_fun_const, Pi.zero_apply, FunLike.coe_zero]
+  simp only [zero_apply, fderiv_fun_const, FunLike.coe_zero]
   exact isCompactOperator_zero
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 private theorem covers (ha : a.Regular) (hb : b.CompactDerivative) {x : X} (hx : a.Free x)
     (y : Y) : ∃ i : Frame a b, y ∈ space i x := by
   obtain ⟨ψ, sm, equiv, value, comp⟩ := exists_column ha b hx y
-  let L := ContinuousLinearMap.smulRightL ℝ ℝ Y (ContinuousLinearMap.id ℝ ℝ)
+  let L := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ Y (ContinuousLinearMap.id ℝ ℝ)
   have good : Perturbation a b (fun x => L (ψ x)) := by
     constructor
     · exact L.contDiff.comp sm

@@ -271,16 +271,16 @@ theorem localSlope_le_mul_intrinsicCovariance {μ : ProbabilityMeasure E} (hμ :
     ∀ f :
       (FunctionalInequalities.Energy.LipschitzGradient.relaxation
           (Probability.intrinsicMeasure μ) Measure.addHaar hac).domain,
-      Energy.CovarianceGradient.relaxation (Probability.intrinsicMeasure μ) f.1 ≤
+      Energy.CovarianceGradient.relaxation (Probability.intrinsicMeasure μ) f.val ≤
         (‖Covariance.operator
                 (Probability.intrinsicMeasure μ : Measure (affineSupport μ).direction)‖₊ :
             ENNReal) *
           FunctionalInequalities.Energy.LipschitzGradient.relaxation
-            (Probability.intrinsicMeasure μ) Measure.addHaar hac f.1 :=
+            (Probability.intrinsicMeasure μ) Measure.addHaar hac f.val :=
     fun f ↦
     FunctionalInequalities.Energy.CovarianceGradient.relaxation_le_mul_lipschitz
-      (Probability.intrinsicMeasure μ) Measure.addHaar hac hfr f.1
-      ((Energy.Functional.mem_domain _ _).mp f.2)
+      (Probability.intrinsicMeasure μ) Measure.addHaar hac hfr f.val
+      ((Energy.Functional.mem_domain _ _).mp f.property)
   have hle := Poincare.L2Energy.constant_le_mul_of_energy_le_mul hholds hcmp
   rw [hlit]
   refine hle.trans (le_of_eq ?_)
@@ -301,7 +301,7 @@ theorem one_le_localSlope_constant [Nontrivial E] {μ : ProbabilityMeasure E}
   obtain ⟨x, hx⟩ := exists_ne (0 : E)
   have h1 : ∀ y : {y : E // y ≠ 0}, (ContinuousLinearMap.id ℝ E).rayleighQuotient y = 1 := by
     intro y
-    have hy : ‖(y : E)‖ ≠ 0 := norm_ne_zero_iff.mpr y.2
+    have hy : ‖(y : E)‖ ≠ 0 := norm_ne_zero_iff.mpr y.property
     simp only [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf,
       ContinuousLinearMap.id_apply, RCLike.re_to_real, real_inner_self_eq_norm_sq]
     field_simp

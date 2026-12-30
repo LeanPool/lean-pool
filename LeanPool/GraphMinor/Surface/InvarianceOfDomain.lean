@@ -46,7 +46,7 @@ theorem hasLogOn_closedBall {c : ℂ} {r : ℝ} (hr : 0 ≤ r) {f : ℂ → ℂ}
   have hc : c ∈ closedBall c r := mem_closedBall_self hr
   have hmem : ∀ (t : 𝕀), ∀ z ∈ closedBall c r, c + (t : ℝ) • (z - c) ∈ closedBall c r := by
     intro t z hz
-    have := (convex_closedBall c r).add_smul_sub_mem hc hz t.2
+    have := (convex_closedBall c r).add_smul_sub_mem hc hz t.property
     exact this
   have h := hasLogOn_of_homotopy (K := closedBall c r)
     (fun t z => f (c + (t : ℝ) • (z - c)) / f c) ?_ (fun z _ => by simp [hne c hc])
@@ -241,58 +241,59 @@ theorem mem_bd_homeomorph_iff {X : Type u} {Y : Type v} [TopologicalSpace X] [To
 /-- The points of the closed disc in the open disc form a copy of the open disc. -/
 noncomputable def openPartHomeomorph :
     (Subtype.val ⁻¹' OpenUnitDisc : Set ClosedUnitDisc) ≃ₜ OpenUnitDisc where
-  toFun y := ⟨y.1.1, y.2⟩
-  invFun z := ⟨⟨z.1, ball_subset_closedBall z.2⟩, z.2⟩
+  toFun y := ⟨y.val.val, y.property⟩
+  invFun z := ⟨⟨z.val, ball_subset_closedBall z.property⟩, z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by fun_prop
   continuous_invFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 /-- The manifold boundary of the closed unit disc is the unit circle. Points of the open disc are
 interior points. A point of the circle has no neighbourhood homeomorphic to an open disc, since by
 invariance of domain the neighbourhood would be open in the plane. -/
-theorem bd_closedUnitDisc : bd (ClosedUnitDisc) = {x | x.1 ∈ UnitCircle} := by
+theorem bd_closedUnitDisc : bd (ClosedUnitDisc) = {x | x.val ∈ UnitCircle} := by
   classical
   ext x
-  have hxn : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
+  have hxn : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
   constructor
   · intro hx
-    change x.1 ∈ UnitCircle
+    change x.val ∈ UnitCircle
     rw [UnitCircle, mem_sphere_zero_iff_norm]
     by_contra hne
     apply hx
-    have hlt : ‖x.1‖ < 1 := lt_of_le_of_ne hxn hne
-    exact ⟨Subtype.val ⁻¹' OpenUnitDisc, isOpen_ball.preimage continuous_subtype_val,
+    have hlt : ‖x.val‖ < 1 := lt_of_le_of_ne hxn hne
+    exact ⟨Subtype.val ⁻¹' OpenUnitDisc, isOpen_ball.preimage continuous_subtypeVal,
       mem_ball_zero_iff.mpr hlt, ⟨openPartHomeomorph⟩⟩
   · intro hx hint
-    have hx1 : ‖x.1‖ = 1 := mem_sphere_zero_iff_norm.mp hx
+    have hx1 : ‖x.val‖ = 1 := mem_sphere_zero_iff_norm.mp hx
     obtain ⟨U, hU, hxU, ⟨f⟩⟩ := hint
     have hmem : ∀ z : ℂ, ‖z‖ < 1 → complexPlane z ∈ OpenUnitDisc := fun z hz => by
       refine mem_ball_zero_iff.mpr ?_
       rwa [LinearIsometryEquiv.norm_map]
     let g : ℂ → ℂ := fun z =>
-      if h : ‖z‖ < 1 then complexPlane.symm (f.symm ⟨complexPlane z, hmem z h⟩).1.1 else 0
+      if h : ‖z‖ < 1 then complexPlane.symm (f.symm ⟨complexPlane z, hmem z h⟩).val.val else 0
     have hgb : ∀ z (h : z ∈ ball (0 : ℂ) 1), g z =
-        complexPlane.symm (f.symm ⟨complexPlane z, hmem z (by simpa using h)⟩).1.1 := by
+        complexPlane.symm (f.symm ⟨complexPlane z, hmem z (by simpa using h)⟩).val.val := by
       intro z h
       have h' : ‖z‖ < 1 := by simpa using h
       simp only [g, h', dite_true]
     have hgc : ContinuousOn g (ball (0 : ℂ) 1) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have : (ball (0 : ℂ) 1).domRestrict g = fun z : ball (0 : ℂ) 1 =>
-          complexPlane.symm (f.symm ⟨complexPlane z.1, hmem z.1 (mem_ball_zero_iff.mp z.2)⟩).1.1
+          complexPlane.symm (f.symm ⟨complexPlane z.val,
+              hmem z.val (mem_ball_zero_iff.mp z.property)⟩).val.val
             := by
         ext z
-        exact hgb z.1 z.2
+        exact hgb z.val z.property
       rw [this]
       have h2 : Continuous fun z : ball (0 : ℂ) 1 =>
-          (⟨complexPlane z.1, hmem z.1 (mem_ball_zero_iff.mp z.2)⟩ : OpenUnitDisc) := by
+          (⟨complexPlane z.val, hmem z.val (mem_ball_zero_iff.mp z.property)⟩ : OpenUnitDisc) := by
         refine Continuous.subtype_mk ?_ _
-        exact complexPlane.continuous.comp continuous_subtype_val
+        exact complexPlane.continuous.comp continuous_subtypeVal
       exact complexPlane.symm.continuous.comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp (f.symm.continuous.comp h2)))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp (f.symm.continuous.comp h2)))
     have hgi : InjOn g (ball (0 : ℂ) 1) := by
       intro a ha b hb hab
       rw [hgb a ha, hgb b hb] at hab
@@ -300,19 +301,20 @@ theorem bd_closedUnitDisc : bd (ClosedUnitDisc) = {x | x.1 ∈ UnitCircle} := by
       have h2 := f.symm.injective (Subtype.ext (Subtype.ext h1))
       exact complexPlane.injective (congr_arg Subtype.val h2)
     have hopen := isOpen_image_of_injOn isOpen_ball hgc hgi
-    have hy : complexPlane.symm x.1 ∈ g '' ball (0 : ℂ) 1 := by
-      have hn : ‖complexPlane.symm (f ⟨x, hxU⟩).1‖ < 1 := by
+    have hy : complexPlane.symm x.val ∈ g '' ball (0 : ℂ) 1 := by
+      have hn : ‖complexPlane.symm (f ⟨x, hxU⟩).val‖ < 1 := by
         rw [LinearIsometryEquiv.norm_map]
-        exact mem_ball_zero_iff.mp (f ⟨x, hxU⟩).2
-      refine ⟨complexPlane.symm (f ⟨x, hxU⟩).1, by simpa using hn, ?_⟩
+        exact mem_ball_zero_iff.mp (f ⟨x, hxU⟩).property
+      refine ⟨complexPlane.symm (f ⟨x, hxU⟩).val, by simpa using hn, ?_⟩
       rw [hgb _ (by simpa using hn)]
       simp
     have hsmall : ∀ w ∈ g '' ball (0 : ℂ) 1, ‖w‖ ≤ 1 := by
       rintro _ ⟨z, hz, rfl⟩
       rw [hgb z hz, LinearIsometryEquiv.norm_map]
-      exact mem_closedBall_zero_iff.mp (f.symm ⟨complexPlane z, hmem z (by simpa using hz)⟩).1.2
+      exact mem_closedBall_zero_iff.mp (f.symm ⟨complexPlane z,
+          hmem z (by simpa using hz)⟩).val.property
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen _ hy
-    set y := complexPlane.symm x.1 with hydef
+    set y := complexPlane.symm x.val with hydef
     have hyn : ‖y‖ = 1 := by rw [hydef, LinearIsometryEquiv.norm_map, hx1]
     have h1 : y + ((ε / 2 : ℝ) : ℂ) * y ∈ ball y ε := by
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, hyn, mul_one, norm_real,
@@ -337,11 +339,11 @@ theorem IsClosedDisc.isOArc_discBd {S : Type u} [TopologicalSpace S] {Δ : Set S
   have hmem : ∀ w : Circle, complexPlane (w : ℂ) ∈ ClosedUnitDisc := fun w => by
     refine mem_closedBall_zero_iff.mpr ?_
     rw [LinearIsometryEquiv.norm_map, Circle.norm_coe]
-  let c : Circle → S := fun w => (φ ⟨complexPlane w, hmem w⟩).1
+  let c : Circle → S := fun w => (φ ⟨complexPlane w, hmem w⟩).val
   have hc : IsEmbedding c := by
     have h1 : IsEmbedding fun w : Circle => (⟨complexPlane w, hmem w⟩ : ClosedUnitDisc) := by
-      refine IsEmbedding.of_comp ?_ continuous_subtype_val ?_
-      · exact Continuous.subtype_mk (complexPlane.continuous.comp continuous_subtype_val) _
+      refine IsEmbedding.of_comp ?_ continuous_subtypeVal ?_
+      · exact Continuous.subtype_mk (complexPlane.continuous.comp continuous_subtypeVal) _
       · exact complexPlane.isometry.isEmbedding.comp IsEmbedding.subtypeVal
     exact IsEmbedding.subtypeVal.comp (φ.isEmbedding.comp h1)
   have hrange : range c = discBd Δ := by
@@ -353,11 +355,11 @@ theorem IsClosedDisc.isOArc_discBd {S : Type u} [TopologicalSpace S] {Δ : Set S
       change complexPlane (w : ℂ) ∈ UnitCircle
       rw [UnitCircle, mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, Circle.norm_coe]
     · rintro ⟨x, hx, rfl⟩
-      have hn : ‖complexPlane.symm x.1‖ = 1 := by
+      have hn : ‖complexPlane.symm x.val‖ = 1 := by
         rw [LinearIsometryEquiv.norm_map]
         exact mem_sphere_zero_iff_norm.mp hx
-      refine ⟨⟨complexPlane.symm x.1, mem_sphere_zero_iff_norm.mpr hn⟩, ?_⟩
-      change (φ ⟨complexPlane (complexPlane.symm x.1), _⟩).1 = _
+      refine ⟨⟨complexPlane.symm x.val, mem_sphere_zero_iff_norm.mpr hn⟩, ?_⟩
+      change (φ ⟨complexPlane (complexPlane.symm x.val), _⟩).val = _
       simp
   exact ⟨hc.toHomeomorph.trans (Homeomorph.setCongr hrange)⟩
 

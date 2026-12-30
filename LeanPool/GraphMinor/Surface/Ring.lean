@@ -95,7 +95,7 @@ theorem exists_ring {T : Type} [TopologicalSpace T] (hT : IsSurface T) {B Z : Se
   obtain ⟨c, c', hcc, hc'c, hmc, hmc', hl, -, hcB, -, hcp⟩ := exists_disc_collar hB hΔ' hin p
   have hsph : ∀ w : ℂ, ‖w‖ = 1 → c w ∈ discBd B := fun w hw => by
     have h1 := hcp ⟨w, by simpa [Submonoid.unitSphere] using hw⟩
-    exact h1 ▸ (p _).2
+    exact h1 ▸ (p _).property
   have hball : ∀ {z : ℂ}, ‖z‖ ≤ 1 → c z ∈ B := fun {z} hz => hcB ▸ mem_image_of_mem _
     (by simpa using hz)
   have hsub12 : closedBall (0 : ℂ) 1 ⊆ closedBall (0 : ℂ) 2 := closedBall_subset_closedBall

@@ -24,15 +24,15 @@ namespace ApollonianSuperharmonic
 
 theorem ParentVectorsInTilingLattice
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (i : Fin 3) (Cᵢ : BandCircle) (hCᵢ : q i.succ = Cᵢ.1.1) :
+    (i : Fin 3) (Cᵢ : BandCircle) (hCᵢ : q i.succ = Cᵢ.val.val) :
     BandVectors.1 (q ((i + 1).succ)) (q i.succ) ∈ TilingLattice Cᵢ ∧
     BandVectors.1 (q ((i + 2).succ)) (q i.succ) ∈ TilingLattice Cᵢ := by
 -- BODY
   induction hq.1 generalizing i Cᵢ with
   | base z =>
-      have positive := Cᵢ.2
+      have positive := Cᵢ.property
       fin_cases i
-      · have unit : Cᵢ.1.1.1 = 1 := by
+      · have unit : Cᵢ.val.val.1 = 1 := by
           simpa using (congrArg (fun x => x.1) hCᵢ).symm
         simp [TilingLattice, unit]
       · rw [← hCᵢ] at positive
@@ -64,28 +64,28 @@ theorem ParentVectorsInTilingLattice
       rcases SemiProperForestClassification predecessor semi with ⟨nonnegative, alternatives⟩
       rcases alternatives with root | root | root | previous
       · rcases root with ⟨z, rfl⟩
-        have alternatives : Cᵢ.1.1.1 = 1 ∨ Cᵢ.1.1.1 = 0 := by
+        have alternatives : Cᵢ.val.val.1 = 1 ∨ Cᵢ.val.val.1 = 0 := by
           have coordinate := congrArg (fun x => x.1) hCᵢ
           fin_cases i <;> simp at coordinate ⊢ <;> omega
         rcases alternatives with unit | zero
         · simp [TilingLattice, unit]
-        · have positive := Cᵢ.2
+        · have positive := Cᵢ.property
           omega
       · rcases root with ⟨z, rfl⟩
-        have alternatives : Cᵢ.1.1.1 = 1 ∨ Cᵢ.1.1.1 = 0 := by
+        have alternatives : Cᵢ.val.val.1 = 1 ∨ Cᵢ.val.val.1 = 0 := by
           have coordinate := congrArg (fun x => x.1) hCᵢ
           fin_cases i <;> simp at coordinate ⊢ <;> omega
         rcases alternatives with unit | zero
         · simp [TilingLattice, unit]
-        · have positive := Cᵢ.2
+        · have positive := Cᵢ.property
           omega
       · rcases root with ⟨z, rfl⟩
-        have alternatives : Cᵢ.1.1.1 = 1 ∨ Cᵢ.1.1.1 = 0 := by
+        have alternatives : Cᵢ.val.val.1 = 1 ∨ Cᵢ.val.val.1 = 0 := by
           have coordinate := congrArg (fun x => x.1) hCᵢ
           fin_cases i <;> simp at coordinate ⊢ <;> omega
         rcases alternatives with unit | zero
         · simp [TilingLattice, unit]
-        · have positive := Cᵢ.2
+        · have positive := Cᵢ.property
           omega
       · have previousProper : ProperBandQuadruple predecessor := previous
         have childRelation : ∀ a b : CircleCoordinates, BandTangency a b →
@@ -103,8 +103,8 @@ theorem ParentVectorsInTilingLattice
             left
             norm_num [Zsqrtd.ext_iff]
         fin_cases i
-        · have rootEquality : predecessor 0 = Cᵢ.1.1 := by simpa using hCᵢ
-          by_cases unit : Cᵢ.1.1.1 = 1
+        · have rootEquality : predecessor 0 = Cᵢ.val.val := by simpa using hCᵢ
+          by_cases unit : Cᵢ.val.val.1 = 1
           · simp [TilingLattice, unit]
           · unfold TilingLattice
             simp only [unit, ↓reduceIte]

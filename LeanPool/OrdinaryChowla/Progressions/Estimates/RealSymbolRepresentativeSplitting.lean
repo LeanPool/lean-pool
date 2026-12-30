@@ -323,14 +323,14 @@ theorem realSymbolOfPolynomial_eq_zero_iff
     intro i hi
     by_cases he : Finsupp.weight w α = ω i
     · have hc := F.realSymbolOfPolynomial_coordinate b ω hlayers w p ⟨(α, i), he⟩
-      rw [hp, map_zero, Finsupp.zero_apply] at hc
+      rw [hp, map_zero, zero_apply] at hc
       exact hc.symm
     · exact (F.real_mem_layer_iff_basis_coordinates b ω hlayers _ _).mp
         (p.property α) i (by omega)
   · intro hp
     apply ((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).repr.injective
     ext z
-    rw [map_zero, Finsupp.zero_apply, F.realSymbolOfPolynomial_coordinate]
+    rw [map_zero, zero_apply, F.realSymbolOfPolynomial_coordinate]
     exact (F.real_mem_layer_iff_basis_coordinates b ω hlayers _ _).mp
       (hp z.val.1) z.val.2 (by have hz := z.property; omega)
 
@@ -386,7 +386,7 @@ theorem dualAdjoint_realBasis_coordinate (g : F.realification.Group) (i k : ι)
     (F.realBasis_mem_layer b ω hF i)
   have hz := (F.real_mem_layer_iff_basis_coordinates b ω hF (ω i + 1) _).mp hd k
     (by omega)
-  simpa only [map_sub, Finsupp.sub_apply, sub_eq_zero] using hz
+  simpa only [map_sub, sub_apply, sub_eq_zero] using hz
 
 theorem dualAdjoint_realMatrix_entry [Fintype ι] [DecidableEq ι]
     (g : F.realification.Group) (i k : ι) (hki : ω k ≤ ω i) :
@@ -479,7 +479,7 @@ theorem gradedBasisSplitting_real_coordinate (x : ℝ ⊗[ℚ] F.AssociatedGrade
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       Basis.baseChange_repr_tmul]
     exact congrArg (fun q : ℚ => q • a) (F.gradedBasisSplitting_coordinate b ω hlayers x i)
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 variable (w : σ → ℕ)
 

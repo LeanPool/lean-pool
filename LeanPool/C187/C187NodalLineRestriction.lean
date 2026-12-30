@@ -34,7 +34,7 @@ theorem mem_nodalUnion_endpoints_iff_of_zeroFree (hψ : Continuous ψ) (hγ : Co
   let : PreconnectedSpace (uIcc x y) := Subtype.preconnectedSpace isPreconnected_uIcc
   let lifted (t : uIcc x y) : {w : X // ψ w ≠ 0} := ⟨γ t, hfree t t.property⟩
   have hlifted : Continuous lifted :=
-    (hγ.comp continuous_subtype_val).subtype_mk (fun t ↦ hfree t t.property)
+    (hγ.comp continuous_subtypeVal).subtype_mk (fun t ↦ hfree t t.property)
   have heq := (ConnectedComponents.continuous_coe.comp hlifted).isConst_of_preconnectedSpace
     ⟨x, left_mem_uIcc⟩ ⟨y, right_mem_uIcc⟩
   simp only [Function.comp_apply] at heq

@@ -120,9 +120,9 @@ Bochner identity. The original existence theorem remains available; this record
 lets clients refer to the derivative laws and energy identity by field name. -/
 structure GaussianNumberBochnerData (n : ℕ)
     (u v : Lp ℂ 2 (complexGaussianMeasure n)) where
-  /-- The first weak `∂̄`-derivatives of `u`, one for each coordinate. -/
+  /-- The first weak `∂bar`-derivatives of `u`, one for each coordinate. -/
   first : Fin n → Lp ℂ 2 (complexGaussianMeasure n)
-  /-- The second weak derivatives: `second j k` is the weak `∂̄`-derivative of `first j` in
+  /-- The second weak derivatives: `second j k` is the weak `∂bar`-derivative of `first j` in
   coordinate `k`. -/
   second : Fin n → Fin n → Lp ℂ 2 (complexGaussianMeasure n)
   first_weak : ∀ j, IsGaussianWeakDbar n u (first j) j

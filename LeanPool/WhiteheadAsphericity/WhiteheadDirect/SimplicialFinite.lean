@@ -59,7 +59,7 @@ theorem continuous_ofNerve : Continuous D.ofNerve := by
     refine isClosed_iInter fun i => ?_
     rw [Set.ofPred_forall]
     exact isClosed_iInter fun _ =>
-      isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
+      isClosed_eq ((continuous_apply i).comp continuous_subtypeVal) continuous_const
   have cov : (⋃ a, piece a) = univ := by
     apply Set.iUnion_eq_univ_iff.mpr
     intro y
@@ -71,7 +71,7 @@ theorem continuous_ofNerve : Continuous D.ofNerve := by
   apply continuousOn_iff_continuous_domRestrict.mpr
   let r (y : piece ⟨D.face t,t,rfl⟩) : D.simplex t :=
     ⟨y.val.val,D.supported y.val t y.property⟩
-  have h : Continuous r := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  have h : Continuous r := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   exact (D.continuous_chart t).comp h
 
 /-- Identify the finite realization with the nerve of the vertex-incidence cover. -/

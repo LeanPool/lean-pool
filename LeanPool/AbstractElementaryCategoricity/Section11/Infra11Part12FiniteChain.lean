@@ -39,11 +39,11 @@ theorem infra_11_12_finite_chain {K : AbstractElementaryClass.{u}} {n : ℕ}
     rw [Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0]
     exact hκ
   obtain ⟨seq⟩ := (Cardinal.le_def (ULift.{u} ℕ) (↥(extra s hs))).mp hle
-  refine ⟨fun i => (seq (ULift.up i)).1, fun i => (seq (ULift.up i)).2,
+  refine ⟨fun i => (seq (ULift.up i)).val, fun i => (seq (ULift.up i)).property,
     ⟨extra, fun t ht => (hpiece t ht).1, fun t ht => (hpiece t ht).2,
-      fun i => (seq (ULift.up i)).2⟩, ?_⟩
+      fun i => (seq (ULift.up i)).property⟩, ?_⟩
   intro i j hij
-  have h2 : (seq (ULift.up i)).1 = (seq (ULift.up j)).1 := eq_of_heq (Sigma.mk.inj hij).2
+  have h2 : (seq (ULift.up i)).val = (seq (ULift.up j)).val := eq_of_heq (Sigma.mk.inj hij).2
   have := seq.injective (Subtype.ext h2)
   exact congrArg ULift.down this
 

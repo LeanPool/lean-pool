@@ -37,23 +37,23 @@ def ofPerm (σ : Equiv.Perm (Fin p)) : TopCell p :=
   ⟨⟨σ, ∅⟩, rfl⟩
 
 @[simp] theorem ofPerm_rank (σ : Equiv.Perm (Fin p)) :
-    (ofPerm σ).1.rank = σ :=
+    (ofPerm σ).val.rank = σ :=
   rfl
 
 @[simp] theorem ofPerm_bars (σ : Equiv.Perm (Fin p)) :
-    (ofPerm σ).1.bars = ∅ :=
+    (ofPerm σ).val.bars = ∅ :=
   rfl
 
 /-- Top symbols are canonically the permutation torsor. -/
 def equivPerm : TopCell p ≃ Equiv.Perm (Fin p) where
-  toFun c := c.1.rank
+  toFun c := c.val.rank
   invFun := ofPerm
   left_inv := by
     intro c
     apply Subtype.ext
     apply BarredPermutation.ext
     · rfl
-    · simpa [IsTop] using c.2.symm
+    · simpa [IsTop] using c.property.symm
   right_inv := by
     intro σ
     rfl
@@ -72,9 +72,9 @@ instance : Coe (TopCell p) (BarredPermutation p) :=
 instance primeSymmetryAction (p : Nat) :
     MulAction (PrimeSymmetry p) (TopCell p) where
   smul g c :=
-    ⟨g • c.1,
+    ⟨g • c.val,
       (BarredPermutation.isTop_relabel
-        (PrimeSymmetry.toPerm p g) c.1).2 c.2⟩
+        (PrimeSymmetry.toPerm p g) c.val).2 c.property⟩
   one_smul c := by
     apply Subtype.ext
     exact one_smul _ _
@@ -84,7 +84,7 @@ instance primeSymmetryAction (p : Nat) :
 
 @[simp] theorem smul_coe
     (p : Nat) (g : PrimeSymmetry p) (c : TopCell p) :
-    (g • c : TopCell p).1 = g • c.1 :=
+    (g • c : TopCell p).val = g • c.val :=
   rfl
 
 /-- Distinguished even top-cell representative. -/
@@ -98,8 +98,8 @@ def transpositionRepresentative
 
 theorem dimension
     (hp : Nat.Prime p) (c : TopCell p) :
-    c.1.dualDimension = p - 1 :=
-  BarredPermutation.dualDimension_top c.1 hp.pos c.2
+    c.val.dualDimension = p - 1 :=
+  BarredPermutation.dualDimension_top c.val hp.pos c.property
 
 end TopCell
 

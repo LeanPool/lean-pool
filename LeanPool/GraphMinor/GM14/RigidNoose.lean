@@ -195,7 +195,7 @@ theorem Frame.twoCell [ConnectedSpace S] (f : Frame H J Δ a) (hS : IsClosedSurf
       have hxH : x ∈ H.U := f.rest ⟨hxU, hDΔ hxD, disjoint_left.mp hDb hxD⟩
       exact disjoint_left.mp hFU (hDH ⟨hxD, hxH⟩) hxU
     have hbdF : discBd D = F := (IsClosedDisc.subBd_eq_discBd hS hd).symm.trans hbd
-    obtain ⟨x, hx⟩ := id hF |> fun ⟨φ⟩ => (⟨(φ 1).1, (φ 1).2⟩ : ∃ x, x ∈ F)
+    obtain ⟨x, hx⟩ := id hF |> fun ⟨φ⟩ => (⟨(φ 1).val, (φ 1).property⟩ : ∃ x, x ∈ F)
     have hxD : x ∈ D := Surface.discBd_subset D (hbdF.symm ▸ hx)
     exact ⟨D, subset_region hr' hd.isPathConnected.isConnected.isPreconnected hDJ hxD (hFr hx), hd,
       hbdF⟩
@@ -206,7 +206,7 @@ theorem Frame.twoCell [ConnectedSpace S] (f : Frame H J Δ a) (hS : IsClosedSurf
       · exact disjoint_left.mp hFU hxF hx
     obtain ⟨D, hd, hbdF, hdis⟩ := exists_disc_missing hS hsph hF f.conn hT
     have hDJ : Disjoint D J.U := hdis.mono_right subset_union_right
-    obtain ⟨x, hx⟩ := id hF |> fun ⟨φ⟩ => (⟨(φ 1).1, (φ 1).2⟩ : ∃ x, x ∈ F)
+    obtain ⟨x, hx⟩ := id hF |> fun ⟨φ⟩ => (⟨(φ 1).val, (φ 1).property⟩ : ∃ x, x ∈ F)
     have hxD : x ∈ D := Surface.discBd_subset D (hbdF.symm ▸ hx)
     exact ⟨D, subset_region hr' hd.isPathConnected.isConnected.isPreconnected hDJ hxD (hFr hx), hd,
       hbdF⟩

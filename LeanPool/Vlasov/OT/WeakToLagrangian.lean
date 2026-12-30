@@ -241,6 +241,72 @@ lemma hasDerivAt_integral_sub_of_uniform_linearization
   simp only [smul_eq_mul]
   ring
 
+open Filter Topology in
+omit [NeZero d] in
+private lemma transportedTest_uniform_linearization
+    (ψ DQ : ℝ → PhaseSpace d → ℝ) (s a b T : ℝ) (K : Set (PhaseSpace d))
+    (hs_ab : s ∈ Set.Ioo a b) (hab_sub : Set.Icc a b ⊆ Set.Ioo (0 : ℝ) T)
+    (hψ_deriv : ∀ r ∈ Set.Ioo (0 : ℝ) T, ∀ z,
+      HasDerivAt (fun r' => ψ r' z) (DQ r z) r)
+    (hDQ_contOn : ContinuousOn (fun p : ℝ × PhaseSpace d => DQ p.1 p.2)
+      (Set.Ioo 0 T ×ˢ Set.univ))
+    (hDQ_uc : UniformContinuousOn (fun p : ℝ × PhaseSpace d => DQ p.1 p.2)
+      (Set.Icc a b ×ˢ K))
+    (hsupp : ∀ r ∈ Set.Icc a b, ∀ z, ψ r z ≠ 0 → z ∈ K)
+    (hDQ_zero : ∀ z ∉ K, DQ s z = 0) :
+    ∀ ε > 0, ∀ᶠ σ in 𝓝 s,
+      ∀ z, |ψ σ z - ψ s z - (σ - s) * DQ s z| ≤ ε * |σ - s| := by
+  rw [Metric.uniformContinuousOn_iff] at hDQ_uc
+  intro ε hε
+  obtain ⟨δ, hδpos, hδ⟩ := hDQ_uc ε hε
+  filter_upwards [Metric.ball_mem_nhds s hδpos, isOpen_Ioo.mem_nhds hs_ab] with σ hσδ hσab
+  rw [Metric.mem_ball] at hσδ
+  intro z
+  have hσab' : σ ∈ Set.Icc a b := ⟨le_of_lt hσab.1, le_of_lt hσab.2⟩
+  have hs_ab' : s ∈ Set.Icc a b := ⟨le_of_lt hs_ab.1, le_of_lt hs_ab.2⟩
+  have hseg : Set.uIcc s σ ⊆ Set.Ioo (0 : ℝ) T := fun r hr =>
+    hab_sub (Set.uIcc_subset_Icc hs_ab' hσab' hr)
+  by_cases hzK : z ∈ K
+  · -- FTC route via `abs_linearization_remainder_le`; the ε-closeness of `DQ · z`
+    -- along the segment comes from uniform continuity on `[a,b] × K`.
+    have hD_close : ∀ r ∈ Set.uIoc s σ, |DQ r z - DQ s z| ≤ ε := by
+      intro r hr
+      have hr_uIcc : r ∈ Set.uIcc s σ := Set.uIoc_subset_uIcc hr
+      have hrab : r ∈ Set.Icc a b := Set.uIcc_subset_Icc hs_ab' hσab' hr_uIcc
+      have habs : |r - s| ≤ |σ - s| := by
+        rcases le_total s σ with hsσ | hσs
+        · rw [Set.uIcc_of_le hsσ] at hr_uIcc
+          rw [abs_of_nonneg (by linarith [hr_uIcc.1] : (0 : ℝ) ≤ r - s),
+              abs_of_nonneg (by linarith : (0 : ℝ) ≤ σ - s)]
+          linarith [hr_uIcc.2]
+        · rw [Set.uIcc_of_ge hσs] at hr_uIcc
+          rw [abs_of_nonpos (by linarith [hr_uIcc.2] : r - s ≤ 0),
+              abs_of_nonpos (by linarith : σ - s ≤ 0)]
+          linarith [hr_uIcc.1]
+      have hdist : dist ((r, z) : ℝ × PhaseSpace d) (s, z) < δ := by
+        rw [Prod.dist_eq, dist_self, max_eq_left dist_nonneg, Real.dist_eq]
+        calc |r - s| ≤ |σ - s| := habs
+          _ = dist σ s := (Real.dist_eq σ s).symm
+          _ < δ := hσδ
+      have hlt := hδ (r, z) ⟨hrab, hzK⟩ (s, z) ⟨hs_ab', hzK⟩ hdist
+      rw [Real.dist_eq] at hlt
+      exact le_of_lt hlt
+    have hmapsTo : Set.MapsTo (fun r => ((r, z) : ℝ × PhaseSpace d)) (Set.uIcc s σ)
+        (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := fun r hr => ⟨hseg hr, Set.mem_univ _⟩
+    exact abs_linearization_remainder_le (fun r => ψ r z) (fun r => DQ r z) s σ ε
+      (fun r hr => hψ_deriv r (hseg hr) z)
+      (hDQ_contOn.comp (continuous_id.prodMk continuous_const).continuousOn hmapsTo)
+      hD_close
+  · have hψσ : ψ σ z = 0 := by
+      by_contra h
+      exact hzK (hsupp σ ⟨le_of_lt hσab.1, le_of_lt hσab.2⟩ z h)
+    have hψs0 : ψ s z = 0 := by
+      by_contra h
+      exact hzK (hsupp s ⟨le_of_lt hs_ab.1, le_of_lt hs_ab.2⟩ z h)
+    rw [hψσ, hψs0, hDQ_zero z hzK]
+    simp only [sub_zero, mul_zero, abs_zero]
+    positivity
+
 open Filter Topology Asymptotics in
 omit [NeZero d] in
 /-- **#6a (Step 6, the diagonal chain rule) — `s ↦ ∫ ψ_s d(f s)` has zero `σ`-derivative.**
@@ -363,7 +429,6 @@ theorem transportedIntegral_hasDerivAt_zero
       (Set.Icc a b ×ˢ K) :=
     (isCompact_Icc.prod hK_compact).uniformContinuousOn_of_continuous
       (hDQ_contOn.mono (fun p hp => ⟨hab_sub hp.1, Set.mem_univ _⟩))
-  rw [Metric.uniformContinuousOn_iff] at hDQ_uc
   -- DQ s vanishes off K
   have hDQ_zero : ∀ z ∉ K, DQ s z = 0 := by
     intro z hzK
@@ -453,58 +518,9 @@ theorem transportedIntegral_hasDerivAt_zero
       integral_congr_ae (Eventually.of_forall hpt)
     rw [heq, integral_neg, ← hVb_def, neg_neg]
   ---------------------------------------------------------------------------
-  -- uniform differentiability of ψ in r over K, near s
-  have hunif : ∀ ε > 0, ∀ᶠ σ in 𝓝 s,
-      ∀ z, |ψ σ z - ψ s z - (σ - s) * DQ s z| ≤ ε * |σ - s| := by
-    intro ε hε
-    obtain ⟨δ, hδpos, hδ⟩ := hDQ_uc ε hε
-    filter_upwards [Metric.ball_mem_nhds s hδpos, isOpen_Ioo.mem_nhds hs_ab] with σ hσδ hσab
-    rw [Metric.mem_ball] at hσδ
-    intro z
-    have hσab' : σ ∈ Set.Icc a b := ⟨le_of_lt hσab.1, le_of_lt hσab.2⟩
-    have hs_ab' : s ∈ Set.Icc a b := ⟨le_of_lt hs_ab.1, le_of_lt hs_ab.2⟩
-    have hseg : Set.uIcc s σ ⊆ Set.Ioo (0 : ℝ) T := fun r hr =>
-      hab_sub (Set.uIcc_subset_Icc hs_ab' hσab' hr)
-    by_cases hzK : z ∈ K
-    · -- FTC route via `abs_linearization_remainder_le`; the ε-closeness of `DQ · z`
-      -- along the segment comes from uniform continuity on `[a,b] × K`.
-      have hD_close : ∀ r ∈ Set.uIoc s σ, |DQ r z - DQ s z| ≤ ε := by
-        intro r hr
-        have hr_uIcc : r ∈ Set.uIcc s σ := Set.uIoc_subset_uIcc hr
-        have hrab : r ∈ Set.Icc a b := Set.uIcc_subset_Icc hs_ab' hσab' hr_uIcc
-        have habs : |r - s| ≤ |σ - s| := by
-          rcases le_total s σ with hsσ | hσs
-          · rw [Set.uIcc_of_le hsσ] at hr_uIcc
-            rw [abs_of_nonneg (by linarith [hr_uIcc.1] : (0 : ℝ) ≤ r - s),
-                abs_of_nonneg (by linarith : (0 : ℝ) ≤ σ - s)]
-            linarith [hr_uIcc.2]
-          · rw [Set.uIcc_of_ge hσs] at hr_uIcc
-            rw [abs_of_nonpos (by linarith [hr_uIcc.2] : r - s ≤ 0),
-                abs_of_nonpos (by linarith : σ - s ≤ 0)]
-            linarith [hr_uIcc.1]
-        have hdist : dist ((r, z) : ℝ × PhaseSpace d) (s, z) < δ := by
-          rw [Prod.dist_eq, dist_self, max_eq_left dist_nonneg, Real.dist_eq]
-          calc |r - s| ≤ |σ - s| := habs
-            _ = dist σ s := (Real.dist_eq σ s).symm
-            _ < δ := hσδ
-        have hlt := hδ (r, z) ⟨hrab, hzK⟩ (s, z) ⟨hs_ab', hzK⟩ hdist
-        rw [Real.dist_eq] at hlt
-        exact le_of_lt hlt
-      have hmapsTo : Set.MapsTo (fun r => ((r, z) : ℝ × PhaseSpace d)) (Set.uIcc s σ)
-          (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := fun r hr => ⟨hseg hr, Set.mem_univ _⟩
-      exact abs_linearization_remainder_le (fun r => ψ r z) (fun r => DQ r z) s σ ε
-        (fun r hr => hψ_deriv r (hseg hr) z)
-        (hDQ_contOn.comp (continuous_id.prodMk continuous_const).continuousOn hmapsTo)
-        hD_close
-    · have hψσ : ψ σ z = 0 := by
-        by_contra h
-        exact hzK (hsupp σ ⟨le_of_lt hσab.1, le_of_lt hσab.2⟩ z h)
-      have hψs0 : ψ s z = 0 := by
-        by_contra h
-        exact hzK (hsupp s ⟨le_of_lt hs_ab.1, le_of_lt hs_ab.2⟩ z h)
-      rw [hψσ, hψs0, hDQ_zero z hzK]
-      simp only [sub_zero, mul_zero, abs_zero]
-      positivity
+  have hunif :=
+    transportedTest_uniform_linearization ψ DQ s a b T K hs_ab hab_sub hψ_deriv
+      hDQ_contOn hDQ_uc hsupp hDQ_zero
   ---------------------------------------------------------------------------
   -- the q-derivative  q σ = ∫ ψ_σ d(f σ) - ∫ ψ_s d(f σ)  has derivative  -Vb
   have hq : HasDerivAt (fun σ => (∫ z, ψ σ z ∂(f σ)) - ∫ z, ψ s z ∂(f σ)) (-Vb) s :=
@@ -520,6 +536,91 @@ theorem transportedIntegral_hasDerivAt_zero
 
 -- #6b: the transported integral (with the s=0 endpoint patched to the RHS value) is
 -- continuous on the closed interval [0,t].
+open Filter Topology in
+omit [NeZero d] in
+private lemma continuousAt_clampedTransportedTest_zero
+    (charX charV : ℝ → PhaseSpace d → PhysSpace d) (Ψ : ℝ → PhaseSpace d → PhaseSpace d)
+    (g : PhaseSpace d → ℝ) (G' : ℝ → PhaseSpace d → ℝ) (u : ℝ → ℝ)
+    (T t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (L : NNReal)
+    (hG'_def : G' = fun s z => if s ≤ 0 then g z else g (Ψ (min s t) z))
+    (hg_unif : UniformContinuous g) (hu_cont : Continuous u) (hu0 : u 0 = 0)
+    (hu_pos_of_pos : ∀ s, 0 < s → u s = min s t)
+    (hΦu_tendsto : ∀ z₀ : PhaseSpace d,
+      Tendsto (fun p : ℝ × PhaseSpace d => (charX (u p.1) p.2, charV (u p.1) p.2))
+        (𝓝 (0, z₀)) (𝓝 z₀))
+    (hΨ_right : ∀ s ∈ Set.Ioo (0 : ℝ) T,
+      Function.RightInverse (Ψ s) (fun z => (charX s z, charV s z)))
+    (hanti : ∀ s ∈ Set.Ioo (0 : ℝ) T, ∀ z₁ z₂ : PhaseSpace d,
+      dist z₁ z₂ ≤ dist ((charX s z₁, charV s z₁) : PhaseSpace d) (charX s z₂, charV s z₂)
+        * Real.exp (((max 1 L : NNReal) : ℝ) * s))
+    (z₀ : PhaseSpace d) :
+    ContinuousAt (fun p : ℝ × PhaseSpace d => G' p.1 p.2) (0, z₀) := by
+  rw [ContinuousAt]
+  have hval0 : G' (0 : ℝ) z₀ = g z₀ := by simp [hG'_def]
+  change Tendsto (fun p : ℝ × PhaseSpace d => G' p.1 p.2) (𝓝 ((0 : ℝ), z₀)) (𝓝 (G' 0 z₀))
+  rw [hval0, Metric.tendsto_nhds]
+  intro ε hε
+  obtain ⟨δ, hδ, hδg⟩ := Metric.uniformContinuous_iff.mp hg_unif ε hε
+  -- eventually: dist(p.2, z₀) < δ/2  and  exp(K u p.1)·dist(p.2, Φ_{u p.1} p.2) < δ/2
+  have hKpos : (0 : ℝ) < δ/2 := by positivity
+  have hfact1 : ∀ᶠ p : ℝ × PhaseSpace d in 𝓝 (0, z₀), dist p.2 z₀ < δ/2 := by
+    have : Tendsto (fun p : ℝ × PhaseSpace d => p.2) (𝓝 (0, z₀)) (𝓝 z₀) :=
+      continuous_snd.continuousAt
+    exact (Metric.tendsto_nhds.mp this) (δ/2) hKpos
+  have hfact2 : ∀ᶠ p : ℝ × PhaseSpace d in 𝓝 (0, z₀),
+      Real.exp (((max 1 L : NNReal) : ℝ) * u p.1) *
+        dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)
+        < δ/2 := by
+    have hd : Tendsto (fun p : ℝ × PhaseSpace d =>
+        Real.exp (((max 1 L : NNReal) : ℝ) * u p.1)
+          * dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)) (𝓝 (0, z₀)) (𝓝 0) := by
+      have hexp : Tendsto (fun p : ℝ × PhaseSpace d =>
+          Real.exp (((max 1 L : NNReal) : ℝ) * u p.1)) (𝓝 (0, z₀))
+          (𝓝 (Real.exp (((max 1 L : NNReal) : ℝ) * u 0))) :=
+        ((Real.continuous_exp.comp (continuous_const.mul (hu_cont.comp continuous_fst))))
+          |>.continuousAt.tendsto
+      have hdist : Tendsto (fun p : ℝ × PhaseSpace d =>
+          dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)) (𝓝 (0, z₀)) (𝓝 0) := by
+        have h2 : Tendsto (fun p : ℝ × PhaseSpace d => p.2) (𝓝 (0, z₀)) (𝓝 z₀) :=
+          continuous_snd.continuousAt
+        have := (h2.dist (hΦu_tendsto z₀))
+        simpa using this
+      have := hexp.mul hdist
+      simpa [hu0] using this
+    filter_upwards [(Metric.tendsto_nhds.mp hd) (δ/2) hKpos] with p hp
+    rwa [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at hp
+  filter_upwards [hfact1, hfact2] with p hp1 hp2
+  by_cases hps : p.1 ≤ 0
+  · -- branch g p.2
+    simp only [hG'_def, ite_eq_left hps]
+    exact hδg (lt_of_lt_of_le hp1 (by linarith))
+  · -- branch g (Ψ (min p.1 t) p.2)
+    rw [not_le] at hps
+    have humin : u p.1 = min p.1 t := hu_pos_of_pos p.1 hps
+    have hminIoo : min p.1 t ∈ Set.Ioo (0 : ℝ) T :=
+      ⟨lt_min hps ht.1, lt_of_le_of_lt (min_le_right _ _) ht.2⟩
+    simp only [hG'_def, ite_eq_right (not_le.mpr hps)]
+    apply hδg
+    -- dist (Ψ (min p.1 t) p.2) z₀ < δ
+    have hright : (charX (min p.1 t) (Ψ (min p.1 t) p.2),
+        charV (min p.1 t) (Ψ (min p.1 t) p.2)) = p.2 := hΨ_right (min p.1 t) hminIoo p.2
+    have hbound : dist (Ψ (min p.1 t) p.2) p.2
+        ≤ dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)
+          * Real.exp (((max 1 L : NNReal) : ℝ) * (min p.1 t)) := by
+      have hkey := hanti (min p.1 t) hminIoo (Ψ (min p.1 t) p.2) p.2
+      rw [hright] at hkey
+      rw [humin]
+      exact hkey
+    calc dist (Ψ (min p.1 t) p.2) z₀
+        ≤ dist (Ψ (min p.1 t) p.2) p.2 + dist p.2 z₀ := dist_triangle _ _ _
+      _ < δ/2 + δ/2 := by
+          refine add_lt_add_of_le_of_lt ?_ hp1
+          refine le_of_lt (lt_of_le_of_lt hbound ?_)
+          rw [humin] at hp2 ⊢
+          rw [mul_comm] at hp2
+          exact hp2
+      _ = δ := by ring
+
 open Filter Topology in
 omit [NeZero d] in
 theorem transportedIntegral_continuousOn
@@ -628,73 +729,9 @@ theorem transportedIntegral_continuousOn
         filter_upwards [hmem] with p hp
         simp only [hG'_def, ite_eq_left hp.le]
       exact (hg_cont.comp continuous_snd).continuousAt.congr heq.symm
-    · -- s₀ = 0: the confinement seam
-      subst hs₀
-      rw [ContinuousAt]
-      have hval0 : G' (0 : ℝ) z₀ = g z₀ := by simp [hG'_def]
-      change Tendsto (fun p : ℝ × PhaseSpace d => G' p.1 p.2) (𝓝 ((0 : ℝ), z₀)) (𝓝 (G' 0 z₀))
-      rw [hval0, Metric.tendsto_nhds]
-      intro ε hε
-      obtain ⟨δ, hδ, hδg⟩ := Metric.uniformContinuous_iff.mp hg_unif ε hε
-      -- eventually: dist(p.2, z₀) < δ/2  and  exp(K u p.1)·dist(p.2, Φ_{u p.1} p.2) < δ/2
-      have hKpos : (0 : ℝ) < δ/2 := by positivity
-      have hfact1 : ∀ᶠ p : ℝ × PhaseSpace d in 𝓝 (0, z₀), dist p.2 z₀ < δ/2 := by
-        have : Tendsto (fun p : ℝ × PhaseSpace d => p.2) (𝓝 (0, z₀)) (𝓝 z₀) :=
-          continuous_snd.continuousAt
-        exact (Metric.tendsto_nhds.mp this) (δ/2) hKpos
-      have hfact2 : ∀ᶠ p : ℝ × PhaseSpace d in 𝓝 (0, z₀),
-          Real.exp (((max 1 L : NNReal) : ℝ) * u p.1) *
-            dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)
-            < δ/2 := by
-        have hd : Tendsto (fun p : ℝ × PhaseSpace d =>
-            Real.exp (((max 1 L : NNReal) : ℝ) * u p.1)
-              * dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)) (𝓝 (0, z₀)) (𝓝 0) := by
-          have hexp : Tendsto (fun p : ℝ × PhaseSpace d =>
-              Real.exp (((max 1 L : NNReal) : ℝ) * u p.1)) (𝓝 (0, z₀))
-              (𝓝 (Real.exp (((max 1 L : NNReal) : ℝ) * u 0))) :=
-            ((Real.continuous_exp.comp (continuous_const.mul (hu_cont.comp continuous_fst))))
-              |>.continuousAt.tendsto
-          have hdist : Tendsto (fun p : ℝ × PhaseSpace d =>
-              dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)) (𝓝 (0, z₀)) (𝓝 0) := by
-            have h2 : Tendsto (fun p : ℝ × PhaseSpace d => p.2) (𝓝 (0, z₀)) (𝓝 z₀) :=
-              continuous_snd.continuousAt
-            have := (h2.dist (hΦu_tendsto z₀))
-            simpa using this
-          have := hexp.mul hdist
-          simpa [hu0] using this
-        filter_upwards [(Metric.tendsto_nhds.mp hd) (δ/2) hKpos] with p hp
-        rwa [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at hp
-      filter_upwards [hfact1, hfact2] with p hp1 hp2
-      by_cases hps : p.1 ≤ 0
-      · -- branch g p.2
-        simp only [hG'_def, ite_eq_left hps]
-        exact hδg (lt_of_lt_of_le hp1 (by linarith))
-      · -- branch g (Ψ (min p.1 t) p.2)
-        rw [not_le] at hps
-        have humin : u p.1 = min p.1 t := hu_pos_of_pos p.1 hps
-        have hminIoo : min p.1 t ∈ Set.Ioo (0 : ℝ) T :=
-          ⟨lt_min hps ht.1, lt_of_le_of_lt (min_le_right _ _) ht.2⟩
-        simp only [hG'_def, ite_eq_right (not_le.mpr hps)]
-        apply hδg
-        -- dist (Ψ (min p.1 t) p.2) z₀ < δ
-        have hright : (charX (min p.1 t) (Ψ (min p.1 t) p.2),
-            charV (min p.1 t) (Ψ (min p.1 t) p.2)) = p.2 := hΨ_right (min p.1 t) hminIoo p.2
-        have hbound : dist (Ψ (min p.1 t) p.2) p.2
-            ≤ dist p.2 (charX (u p.1) p.2, charV (u p.1) p.2)
-              * Real.exp (((max 1 L : NNReal) : ℝ) * (min p.1 t)) := by
-          have hkey := hanti (min p.1 t) hminIoo (Ψ (min p.1 t) p.2) p.2
-          rw [hright] at hkey
-          rw [humin]
-          exact hkey
-        calc dist (Ψ (min p.1 t) p.2) z₀
-            ≤ dist (Ψ (min p.1 t) p.2) p.2 + dist p.2 z₀ := dist_triangle _ _ _
-          _ < δ/2 + δ/2 := by
-              refine add_lt_add_of_le_of_lt ?_ hp1
-              refine le_of_lt (lt_of_le_of_lt hbound ?_)
-              rw [humin] at hp2 ⊢
-              rw [mul_comm] at hp2
-              exact hp2
-          _ = δ := by ring
+    · subst hs₀
+      exact continuousAt_clampedTransportedTest_zero charX charV Ψ g G' u T t ht L
+        hG'_def hg_unif hu_cont hu0 hu_pos_of_pos hΦu_tendsto hΨ_right hanti z₀
     · -- s₀ > 0: locally G' = g (Ψ (min · t) ·)
       have heq : (fun p : ℝ × PhaseSpace d => G' p.1 p.2) =ᶠ[𝓝 (s₀, z₀)]
           (fun p => g (Ψ (min p.1 t) p.2)) := by

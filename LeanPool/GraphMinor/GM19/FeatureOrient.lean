@@ -212,14 +212,15 @@ theorem sign_of_inner (ω ω' : SurfaceOrientation S) {D Δ : Set S} (hD : IsClo
       have hw := hp ⟨z, hz⟩
       simp only at hw
       rw [hw]
-      exact (p _).2
+      exact (p _).property
   have hline : ∀ r : ℝ, 0 < r → r ≤ 2 → ∃ F : Set S, F = c '' {z : ℂ | z.im = 0 ∧ |z.re| ≤ r}
     ∧ IsLineWithEnds F (c ((-r : ℝ) : ℂ)) (c ((r : ℝ) : ℂ)) := by
     intro r hr0 hr2
     let a : 𝕀 → ℂ := fun u ↦ (((2 * (u : ℝ) - 1) * r : ℝ) : ℂ)
     have hab : ∀ u, ‖a u‖ ≤ 2 := fun u ↦ by
       simp only [a, Complex.norm_real, Real.norm_eq_abs, abs_mul]
-      have h1 : |2 * (u : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [u.2.1], by linarith [u.2.2]⟩
+      have h1 : |2 * (u : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [u.property.1],
+          by linarith [u.property.2]⟩
       rw [abs_of_pos hr0]
       nlinarith [abs_nonneg (2 * (u : ℝ) - 1)]
     have hac : Continuous a := by
@@ -247,7 +248,8 @@ theorem sign_of_inner (ω ω' : SurfaceOrientation S) {D Δ : Set S} (hD : IsClo
     constructor
     · rintro ⟨u, rfl⟩
       simp only [a, mem_ofPred_eq, Complex.ofReal_re, Complex.ofReal_im, true_and, abs_mul]
-      have h1 : |2 * (u : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [u.2.1], by linarith [u.2.2]⟩
+      have h1 : |2 * (u : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [u.property.1],
+          by linarith [u.property.2]⟩
       rw [abs_of_pos hr0]
       nlinarith [abs_nonneg (2 * (u : ℝ) - 1)]
     · rintro ⟨h1, h2⟩
@@ -435,7 +437,7 @@ theorem isPreconnected_compl_bd (hS : IsSurface S) [ConnectedSpace S] : IsPrecon
         refine ⟨(w, t), ⟨mem_univ _, fun h3 ↦ h2 (by
           have h3' : t = 0 := h3
           rw [h3', hb0]
-          exact (φ w).2), fun h3 ↦ h1 ⟨(w, t), h3, rfl⟩⟩, rfl⟩
+          exact (φ w).property), fun h3 ↦ h1 ⟨(w, t), h3, rfl⟩⟩, rfl⟩
       · rintro ⟨⟨w, t⟩, ⟨-, h0, h1⟩, rfl⟩
         refine ⟨⟨⟨_, rfl⟩, ?_⟩, fun h' ↦ h0 (hbC w t h')⟩
         rintro ⟨⟨w', t'⟩, h2, h3⟩

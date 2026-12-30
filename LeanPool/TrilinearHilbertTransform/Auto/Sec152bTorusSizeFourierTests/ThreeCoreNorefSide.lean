@@ -409,7 +409,7 @@ private theorem three_core_noref_side_conclusion_9 : ThreeCoreNorefSideConclusio
       (torusAnnihilatorHaar (rationalIntegerIntersection
         (⊥ : Submodule ℚ (Fin (D.Ms 0 G).zc.dim → ℚ))))).toReal ≤
       (1 + cutTail (D.Ms 0 G).zc.dim δ Kt) *
-        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖ := fun j hj' => by
+        ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖ := fun j hj' => by
     have hj := Finset.ne_of_mem_erase hj'
     have hτ0 := cutTail_nonneg (D.Ms 0 G).zc.dim hδ Kt
     have h1 := coreG_eLpNorm_le (⊥ : Submodule ℚ (Fin (D.Ms 0 G).zc.dim → ℚ))
@@ -518,14 +518,14 @@ theorem three_core_noref_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid 
     (a : Fin 4 → ℝ)
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ j, j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
           (Real.fourierChar (a j * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)
     (hnoref : D.threeRefSet G I xs (h - D.SP.Δ) l a = ∅)
     (X : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
     (Aw : ℕ) (hAw : 1 ≤ Aw) :

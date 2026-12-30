@@ -32,7 +32,7 @@ private theorem subgroup_count {p : ℝ} (hp : 2 ≤ p) (hd : (d : ℝ) ≤ p) :
   have he : 6 ≤ exp (p + 4) := by linarith [add_one_le_exp (p + 4)]
   have h₁ := Forbidden.formBound_le (m:=d * d) he
     ((Nat.floor_le (exp_pos p).le).trans (exp_le_exp.mpr (by linarith)))
-  rw [← exp_nat_mul] at h₁
+  rw [← exp_natCast_mul] at h₁
   refine h₁.trans (exp_le_exp.mpr ?_)
   push_cast
   calc

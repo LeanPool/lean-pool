@@ -53,14 +53,14 @@ coordinate `⟪b k, x⟫` of `x` along any basis vector `b k` whose index fails 
 the coordinate form of "`x` is orthogonal to the complementary eigenspace". -/
 theorem inner_eq_zero_of_mem_span_subtype {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
     {p : ι → Prop} {x : E} {k : ι}
-    (hx : x ∈ Submodule.span 𝕜 (Set.range fun j : {j // p j} => b j.1)) (hk : ¬ p k) :
+    (hx : x ∈ Submodule.span 𝕜 (Set.range fun j : {j // p j} => b j.val)) (hk : ¬ p k) :
     inner 𝕜 (b k) x = 0 := by
   classical
   rw [Submodule.mem_span_range_iff_exists_fun] at hx
   obtain ⟨c, rfl⟩ := hx
   rw [inner_sum]
   refine Finset.sum_eq_zero fun j _ => ?_
-  have hkj : k ≠ (j : ι) := by rintro rfl; exact hk j.2
+  have hkj : k ≠ (j : ι) := by rintro rfl; exact hk j.property
   rw [inner_smul_right, b.orthonormal.2 hkj, mul_zero]
 
 end OrthonormalBasis
@@ -123,9 +123,9 @@ hypothesis chains these, and `‖x‖² > 0` cancels. -/
 theorem eigenvalues_mono {A B : E →ₗ[𝕜] E} (hA : A.IsSymmetric) (hB : B.IsSymmetric)
     (hle : ∀ x, re (inner 𝕜 (A x) x) ≤ re (inner 𝕜 (B x) x)) (hn : Module.finrank 𝕜 E = n)
     (i : Fin n) : hA.eigenvalues hn i ≤ hB.eigenvalues hn i := by
-  set U := Submodule.span 𝕜 (Set.range fun j : {j : Fin n // j ≤ i} => hA.eigenvectorBasis hn j.1)
+  set U := Submodule.span 𝕜 (Set.range fun j : {j : Fin n // j ≤ i} => hA.eigenvectorBasis hn j.val)
     with hU
-  set W := Submodule.span 𝕜 (Set.range fun j : {j : Fin n // i ≤ j} => hB.eigenvectorBasis hn j.1)
+  set W := Submodule.span 𝕜 (Set.range fun j : {j : Fin n // i ≤ j} => hB.eigenvectorBasis hn j.val)
     with hW
   -- The two eigenspaces have dimensions `i+1` and `n-i` respectively.
   have hUfr : Module.finrank 𝕜 U = Fintype.card {j : Fin n // j ≤ i} :=

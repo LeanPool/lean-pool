@@ -252,30 +252,40 @@ theorem isOpen_old_preimage_collar (U : Set D) (ε s : ℝ) :
     ext z
     simp [collar, mem_iUnion]
   rw [heq]
-  refine (Metric.isOpen_ball.inter ?_).preimage continuous_subtype_val
+  refine (Metric.isOpen_ball.inter ?_).preimage continuous_subtypeVal
   exact isOpen_iUnion fun n ↦ isOpen_iUnion fun _ ↦ isOpen_iUnion fun k ↦ Metric.isOpen_ball
 
+/-- The open sets of `MillerAttach hCH D`: the trace on the punctured Miller set is open, and
+every remainder point has a collar inside the set. -/
+abbrev IsOpenSet (W : Set (MillerAttach hCH D)) : Prop :=
+  IsOpen (MillerAttach.old ⁻¹' W) ∧
+  ∀ d : D, MillerAttach.rem d ∈ W →
+    ∃ (U : Set D) (ε s : ℝ), IsOpen U ∧ d ∈ U ∧ 0 < ε ∧ 0 < s ∧ s ≤ 1 ∧
+      collar (hCH := hCH) U ε s ⊆ W
+
+theorem IsOpenSet.inter {W₁ W₂ : Set (MillerAttach hCH D)} (h₁ : IsOpenSet W₁)
+    (h₂ : IsOpenSet W₂) : IsOpenSet (W₁ ∩ W₂) := by
+  refine ⟨h₁.1.inter h₂.1, fun d ⟨hd₁, hd₂⟩ ↦ ?_⟩
+  obtain ⟨U₁, ε₁, s₁, hU₁, hdU₁, hε₁, hs₁, hs₁le, hsub₁⟩ := h₁.2 d hd₁
+  obtain ⟨U₂, ε₂, s₂, hU₂, hdU₂, hε₂, hs₂, hs₂le, hsub₂⟩ := h₂.2 d hd₂
+  refine ⟨U₁ ∩ U₂, min ε₁ ε₂, min s₁ s₂, hU₁.inter hU₂, ⟨hdU₁, hdU₂⟩,
+    lt_min hε₁ hε₂, lt_min hs₁ hs₂, (min_le_left _ _).trans hs₁le, ?_⟩
+  rw [← collar_inter hs₁le hs₂le]
+  exact inter_subset_inter hsub₁ hsub₂
+
+theorem isOpenSet_sUnion {S : Set (Set (MillerAttach hCH D))} (hS : ∀ W ∈ S, IsOpenSet W) :
+    IsOpenSet (⋃₀ S) := by
+  refine ⟨by rw [preimage_sUnion]; exact isOpen_biUnion fun W hW ↦ (hS W hW).1, ?_⟩
+  rintro d ⟨W, hWS, hdW⟩
+  obtain ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub⟩ := (hS W hWS).2 d hdW
+  exact ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub.trans (subset_sUnion_of_mem hWS)⟩
+
 instance instTopologicalSpace : TopologicalSpace (MillerAttach hCH D) where
-  IsOpen W :=
-    IsOpen (MillerAttach.old ⁻¹' W) ∧
-    ∀ d : D, MillerAttach.rem d ∈ W →
-      ∃ (U : Set D) (ε s : ℝ), IsOpen U ∧ d ∈ U ∧ 0 < ε ∧ 0 < s ∧ s ≤ 1 ∧
-        collar (hCH := hCH) U ε s ⊆ W
+  IsOpen := IsOpenSet
   isOpen_univ := ⟨isOpen_univ, fun _ _ ↦
     ⟨Set.univ, 1, 1, isOpen_univ, trivial, zero_lt_one, zero_lt_one, le_rfl, subset_univ _⟩⟩
-  isOpen_inter W₁ W₂ h₁ h₂ := by
-    refine ⟨h₁.1.inter h₂.1, fun d ⟨hd₁, hd₂⟩ ↦ ?_⟩
-    obtain ⟨U₁, ε₁, s₁, hU₁, hdU₁, hε₁, hs₁, hs₁le, hsub₁⟩ := h₁.2 d hd₁
-    obtain ⟨U₂, ε₂, s₂, hU₂, hdU₂, hε₂, hs₂, hs₂le, hsub₂⟩ := h₂.2 d hd₂
-    refine ⟨U₁ ∩ U₂, min ε₁ ε₂, min s₁ s₂, hU₁.inter hU₂, ⟨hdU₁, hdU₂⟩,
-      lt_min hε₁ hε₂, lt_min hs₁ hs₂, (min_le_left _ _).trans hs₁le, ?_⟩
-    rw [← collar_inter hs₁le hs₂le]
-    exact inter_subset_inter hsub₁ hsub₂
-  isOpen_sUnion S hS := by
-    refine ⟨by rw [preimage_sUnion]; exact isOpen_biUnion fun W hW ↦ (hS W hW).1, ?_⟩
-    rintro d ⟨W, hWS, hdW⟩
-    obtain ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub⟩ := (hS W hWS).2 d hdW
-    exact ⟨U, ε, s, hU, hdU, hε, hs, hsle, hsub.trans (subset_sUnion_of_mem hWS)⟩
+  isOpen_inter _ _ := IsOpenSet.inter
+  isOpen_sUnion _ := isOpenSet_sUnion
 
 /-- Characterisation of open sets in `MillerAttach hCH D`. -/
 theorem isOpen_iff {W : Set (MillerAttach hCH D)} :
@@ -382,7 +392,7 @@ def proj : MillerAttach hCH D → MillerBiconnectedSet
 /-- `proj` is continuous. -/
 theorem continuous_proj : Continuous (proj (hCH := hCH) (D := D)) := by
   refine continuous_def.mpr fun V hV ↦ isOpen_iff.mpr ⟨?_, fun d hd ↦ ?_⟩
-  · exact hV.preimage continuous_subtype_val
+  · exact hV.preimage continuous_subtypeVal
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hV (millerOffSeedPoint hCH) hd
     refine ⟨Set.univ, ε, 1, isOpen_univ, trivial, hε, zero_lt_one, le_rfl, fun w hw ↦ ?_⟩
     cases w with
@@ -574,7 +584,7 @@ theorem old_mem_closure_collar {U : Set D} {ε s : ℝ}
       Subtype.val ⁻¹' {w : MillerBiconnectedSet | ε < dist w (millerOffSeedPoint hCH)}
     have hGo : IsOpen G :=
       (isOpen_lt continuous_const (continuous_id.dist continuous_const)).preimage
-        continuous_subtype_val
+        continuous_subtypeVal
     obtain ⟨w, ⟨v, hvG, rfl⟩, hvC⟩ :=
       mem_closure_iff.mp hz (MillerAttach.old '' G) (isOpenEmbedding_old.isOpenMap _ hGo)
         ⟨z, hgt, rfl⟩
@@ -593,7 +603,7 @@ theorem old_mem_closure_collar {U : Set D} {ε s : ℝ}
       (Finset.finite_toSet I).isClosed_biUnion fun _ _ ↦ isClosed_closure
     let G : Set (Punctured hCH) :=
       Subtype.val ⁻¹' (Metric.ball z.val δ \ F)
-    have hGo : IsOpen G := (Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtype_val
+    have hGo : IsOpen G := (Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtypeVal
     have hzG : z ∈ G := by
       refine ⟨Metric.mem_ball_self hδ, ?_⟩
       simp only [F, mem_iUnion, exists_prop, not_exists, not_and]
@@ -648,7 +658,7 @@ theorem t2Space [T2Space D] : T2Space (MillerAttach hCH D) := by
       MillerAttach.old '' (Subtype.val ⁻¹' Metric.ball z.val ε)
     let V : Set (MillerAttach hCH D) := collar (hCH := hCH) Set.univ ε 1
     refine ⟨U, V,
-      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
       isOpen_collar isOpen_univ hε zero_lt_one le_rfl,
       ⟨z, Metric.mem_ball_self hε, rfl⟩, trivial, ?_⟩
     refine disjoint_left.mpr fun w hwU hwV ↦ ?_
@@ -706,7 +716,7 @@ theorem t25Space [T25Space D] : T25Space (MillerAttach hCH D) := by
       MillerAttach.old '' (Subtype.val ⁻¹' Metric.ball z.val ε)
     let V : Set (MillerAttach hCH D) := collar (hCH := hCH) Set.univ ε 1
     refine ⟨U, V,
-      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtype_val),
+      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtypeVal),
       isOpen_collar isOpen_univ hε zero_lt_one le_rfl,
       ⟨z, Metric.mem_ball_self hε, rfl⟩, trivial, ?_⟩
     refine disjoint_left.mpr fun w hwU hwV ↦ ?_
@@ -732,7 +742,7 @@ theorem t25Space [T25Space D] : T25Space (MillerAttach hCH D) := by
           Subtype.val ⁻¹' {u : MillerBiconnectedSet | ε < dist u z.val}
         have hGo : IsOpen G :=
           (isOpen_lt continuous_const (continuous_id.dist continuous_const)).preimage
-            continuous_subtype_val
+            continuous_subtypeVal
         obtain ⟨w, ⟨u, huG, rfl⟩, ⟨u', hu'B, hu'eq⟩⟩ :=
           mem_closure_iff.mp hwU (MillerAttach.old '' G)
             (isOpenEmbedding_old.isOpenMap _ hGo) ⟨v, hgt, rfl⟩
@@ -806,7 +816,7 @@ theorem regularSpace [RegularSpace D] : RegularSpace (MillerAttach hCH D) := by
     let B : Set (MillerAttach hCH D) :=
       MillerAttach.old '' (Subtype.val ⁻¹' Metric.ball z.val r)
     have hBo : IsOpen B :=
-      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtype_val)
+      isOpenEmbedding_old.isOpenMap _ (Metric.isOpen_ball.preimage continuous_subtypeVal)
     have hBnhds : B ∈ 𝓝 (MillerAttach.old z) := hBo.mem_nhds ⟨z, Metric.mem_ball_self hr, rfl⟩
     refine ⟨closure B, Filter.mem_of_superset hBnhds subset_closure, isClosed_closure, ?_⟩
     intro x hx
@@ -832,7 +842,7 @@ theorem regularSpace [RegularSpace D] : RegularSpace (MillerAttach hCH D) := by
           Subtype.val ⁻¹' {u : MillerBiconnectedSet | r < dist u z.val}
         have hGo : IsOpen G :=
           (isOpen_lt continuous_const (continuous_id.dist continuous_const)).preimage
-            continuous_subtype_val
+            continuous_subtypeVal
         obtain ⟨w', ⟨u, huG, rfl⟩, ⟨u', hu'B, hu'eq⟩⟩ :=
           mem_closure_iff.mp hx (MillerAttach.old '' G)
             (isOpenEmbedding_old.isOpenMap _ hGo) ⟨v, hgt, rfl⟩
@@ -946,7 +956,7 @@ theorem continuous_bumpLift (f : C(D, ℝ)) {ε s : ℝ} (hε : 0 < ε) (hs : 0 
       let G : Set (MillerAttach hCH D) :=
         MillerAttach.old '' (Subtype.val ⁻¹' (ann hCH).annulus (Nat.pair n k))
       have hGo : IsOpen G := isOpenEmbedding_old.isOpenMap _
-        (((ann hCH).isOpen_annulus _).preimage continuous_subtype_val)
+        (((ann hCH).isOpen_annulus _).preimage continuous_subtypeVal)
       have hzG : MillerAttach.old z ∈ G := ⟨z, hzA, rfl⟩
       let g : MillerAttach hCH D → ℝ := fun u ↦
         evalDense f n *
@@ -980,7 +990,7 @@ theorem continuous_bumpLift (f : C(D, ℝ)) {ε s : ℝ} (hε : 0 < ε) (hs : 0 
       let G : Set (MillerAttach hCH D) :=
         MillerAttach.old '' (Subtype.val ⁻¹' (Metric.ball z.val δ \ F))
       have hGo : IsOpen G := isOpenEmbedding_old.isOpenMap _
-        ((Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtype_val)
+        ((Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtypeVal)
       have hzG : MillerAttach.old z ∈ G := ⟨z, ⟨Metric.mem_ball_self hδ, hzF⟩, rfl⟩
       refine (continuousAt_const (y := (0 : ℝ))).congr
         (Filter.eventuallyEq_of_mem (hGo.mem_nhds hzG) ?_)
@@ -1145,7 +1155,7 @@ theorem completelyRegularSpace [CompletelyRegularSpace D] :
       obtain ⟨f₀, hf₀c, hf₀d, hf₀Uc⟩ :=
         CompletelyRegularSpace.completely_regular d Uᶜ hUo.isClosed_compl (not_not.mpr hdU)
       let f : C(D, ℝ) :=
-        ⟨fun y ↦ 1 - (f₀ y : ℝ), continuous_const.sub (continuous_subtype_val.comp hf₀c)⟩
+        ⟨fun y ↦ 1 - (f₀ y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hf₀c)⟩
       let h : MillerAttach hCH D → ℝ := fun w ↦ 1 - bumpLift f ε s w
       have hh_cont : Continuous h :=
         continuous_const.sub (continuous_bumpLift f hε hs hsle)
@@ -1327,7 +1337,7 @@ private theorem exists_open_cover_rem_disjoint_closure {A B : Set (MillerAttach 
         MillerAttach.old ''
           (Subtype.val ⁻¹' ((ann hCH).annulus (Nat.pair n k) ∩ Metric.ball z.val ρ))
       have hGo : IsOpen G := isOpenEmbedding_old.isOpenMap _
-        ((((ann hCH).isOpen_annulus _).inter Metric.isOpen_ball).preimage continuous_subtype_val)
+        ((((ann hCH).isOpen_annulus _).inter Metric.isOpen_ball).preimage continuous_subtypeVal)
       obtain ⟨w, ⟨v, ⟨hvA, hvρ⟩, rfl⟩, hvW⟩ :=
         mem_closure_iff.mp hwcl G hGo ⟨z, ⟨hzA, Metric.mem_ball_self hρ⟩, rfl⟩
       obtain ⟨d, hd, hvd⟩ := mem_iUnion₂.mp hvW
@@ -1350,7 +1360,7 @@ private theorem exists_open_cover_rem_disjoint_closure {A B : Set (MillerAttach 
       let G : Set (MillerAttach hCH D) :=
         MillerAttach.old '' (Subtype.val ⁻¹' (Metric.ball z.val δ \ F))
       have hGo : IsOpen G := isOpenEmbedding_old.isOpenMap _
-        ((Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtype_val)
+        ((Metric.isOpen_ball.sdiff hFcl).preimage continuous_subtypeVal)
       obtain ⟨w, ⟨v, ⟨hvδ, hvF⟩, rfl⟩, hvW⟩ :=
         mem_closure_iff.mp hwcl G hGo ⟨z, ⟨Metric.mem_ball_self hδ, hzF⟩, rfl⟩
       obtain ⟨d, hd, -, n, k, -, hvb⟩ := mem_iUnion₂.mp hvW
@@ -1454,7 +1464,7 @@ private theorem exists_countable_cover_old_disjoint_closure {A B : Set (MillerAt
           Subtype.val ⁻¹' {u : MillerBiconnectedSet | r < dist u z.val}
         have hGo : IsOpen G :=
           (isOpen_lt continuous_const (continuous_id.dist continuous_const)).preimage
-            continuous_subtype_val
+            continuous_subtypeVal
         obtain ⟨w', ⟨u, huG, rfl⟩, ⟨u', hu'B, hu'eq⟩⟩ :=
           mem_closure_iff.mp hwcl (MillerAttach.old '' G)
             (isOpenEmbedding_old.isOpenMap _ hGo) ⟨v, hgt, rfl⟩
@@ -1471,7 +1481,7 @@ private theorem exists_countable_cover_old_disjoint_closure {A B : Set (MillerAt
     intro z hzA
     obtain ⟨r, hr, -, hdis⟩ := hpt z hzA
     exact ⟨Subtype.val ⁻¹' Metric.ball z.val r,
-      ⟨Metric.isOpen_ball.preimage continuous_subtype_val, hdis⟩, Metric.mem_ball_self hr⟩
+      ⟨Metric.isOpen_ball.preimage continuous_subtypeVal, hdis⟩, Metric.mem_ball_self hr⟩
   obtain ⟨𝒞, h𝒞cnt, h𝒞sub, h𝒞eq⟩ :=
     TopologicalSpace.isOpen_sUnion_countable ℬ (fun _ h ↦ h.1)
   rcases 𝒞.eq_empty_or_nonempty with rfl | h𝒞ne

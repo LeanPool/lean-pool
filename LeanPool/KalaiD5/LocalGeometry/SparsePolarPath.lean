@@ -250,50 +250,50 @@ private theorem isEdge_of_nonEdges_of_seven_eighteen (hX : PolytopeSet X)
   rw [hcnt] at kq kx ky
   -- each facet contains at most `1 + [kind Z]` of `q, x, y`
   have hle : ∀ R : {R : Face X // R.rank = 4},
-      ((if q ∈ (R.1 : Set E) then 1 else 0) + (if x ∈ (R.1 : Set E) then 1 else 0) +
-        (if y ∈ (R.1 : Set E) then 1 else 0) : ℕ) ≤
-      1 + if (extremePoints ℝ (R.1 : Set E)).ncard = 5 ∧
-        Nat.card {K : Face (R.1 : Set E) // K.rank = 2} = 9 then 1 else 0 := by
+      ((if q ∈ (R.val : Set E) then 1 else 0) + (if x ∈ (R.val : Set E) then 1 else 0) +
+        (if y ∈ (R.val : Set E) then 1 else 0) : ℕ) ≤
+      1 + if (extremePoints ℝ (R.val : Set E)).ncard = 5 ∧
+        Nat.card {K : Face (R.val : Set E) // K.rank = 2} = 9 then 1 else 0 := by
     intro R
-    have hRp : PolytopeSet (R.1 : Set E) := R.1.isFaceOf.polytopeSet hX
-    rcases hTZ R.1 R.2 with h | ⟨h5, h9⟩
+    have hRp : PolytopeSet (R.val : Set E) := R.val.isFaceOf.polytopeSet hX
+    rcases hTZ R.val R.property with h | ⟨h5, h9⟩
     · -- kind T: the vertices of `R` are pairwise adjacent
-      have h3 : finrank ℝ (vectorSpan ℝ (R.1 : Set E)) = 3 :=
-        Face.finrank_vectorSpan_of_rank_eq_add_one R.1 R.2
+      have h3 : finrank ℝ (vectorSpan ℝ (R.val : Set E)) = 3 :=
+        Face.finrank_vectorSpan_of_rank_eq_add_one R.val R.property
       have key : ∀ u w : E, (u, w) ∈ nonEdges X (extremePoints ℝ X) →
-          ¬ (u ∈ (R.1 : Set E) ∧ w ∈ (R.1 : Set E)) := fun u w huw ⟨huR, hwR⟩ ↦
-        huw.2.2.2 ((isEdge_face_iff R.1 huR hwR).1 (hRp.isEdge_of_ncard_extremePoints_eq
-          (by rw [h, h3]) (mem_extremePoints_face_of_mem R.1 huw.1 huR)
-          (mem_extremePoints_face_of_mem R.1 huw.2.1 hwR) huw.2.2.1))
-      have hne : (if (extremePoints ℝ (R.1 : Set E)).ncard = 5 ∧
-          Nat.card {K : Face (R.1 : Set E) // K.rank = 2} = 9 then 1 else 0) = 0 := by simp [h]
+          ¬ (u ∈ (R.val : Set E) ∧ w ∈ (R.val : Set E)) := fun u w huw ⟨huR, hwR⟩ ↦
+        huw.2.2.2 ((isEdge_face_iff R.val huR hwR).1 (hRp.isEdge_of_ncard_extremePoints_eq
+          (by rw [h, h3]) (mem_extremePoints_face_of_mem R.val huw.1 huR)
+          (mem_extremePoints_face_of_mem R.val huw.2.1 hwR) huw.2.2.1))
+      have hne : (if (extremePoints ℝ (R.val : Set E)).ncard = 5 ∧
+          Nat.card {K : Face (R.val : Set E) // K.rank = 2} = 9 then 1 else 0) = 0 := by simp [h]
       rw [hne]
-      by_cases hqR : q ∈ (R.1 : Set E) <;> by_cases hxR : x ∈ (R.1 : Set E) <;>
-        by_cases hyR : y ∈ (R.1 : Set E) <;> simp only [hqR, hxR, hyR, ↓reduceIte] <;>
+      by_cases hqR : q ∈ (R.val : Set E) <;> by_cases hxR : x ∈ (R.val : Set E) <;>
+        by_cases hyR : y ∈ (R.val : Set E) <;> simp only [hqR, hxR, hyR, ↓reduceIte] <;>
         first
         | omega
         | exact (key q x hx ⟨hqR, hxR⟩).elim
         | exact (key q y hy ⟨hqR, hyR⟩).elim
         | exact (key x y hxy' ⟨hxR, hyR⟩).elim
     · -- kind Z: its only nonedge is the apex pair
-      have hnot : ¬ (q ∈ (R.1 : Set E) ∧ x ∈ (R.1 : Set E) ∧ y ∈ (R.1 : Set E)) := by
+      have hnot : ¬ (q ∈ (R.val : Set E) ∧ x ∈ (R.val : Set E) ∧ y ∈ (R.val : Set E)) := by
         rintro ⟨hqR, hxR, hyR⟩
         obtain ⟨x₀, -, y₀, -, -, -, huniq⟩ := exists_apexPair_of_bipyramid hX h5 h9
-        have hq' := mem_extremePoints_face_of_mem R.1 hx.1 hqR
-        rcases huniq q hq' x (mem_extremePoints_face_of_mem R.1 hx.2.1 hxR) hx.2.2.1
+        have hq' := mem_extremePoints_face_of_mem R.val hx.1 hqR
+        rcases huniq q hq' x (mem_extremePoints_face_of_mem R.val hx.2.1 hxR) hx.2.2.1
             hx.2.2.2 with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-          rcases huniq q hq' y (mem_extremePoints_face_of_mem R.1 hy.2.1 hyR) hy.2.2.1
+          rcases huniq q hq' y (mem_extremePoints_face_of_mem R.val hy.2.1 hyR) hy.2.2.1
             hy.2.2.2 with ⟨h3, h4⟩ | ⟨h3, h4⟩
         · exact hxy (h2.trans h4.symm)
         · exact hx.2.2.1 (h3.trans h2.symm)
         · exact hx.2.2.1 (h3.trans h2.symm)
         · exact hxy (h2.trans h4.symm)
-      have hZ : (if (extremePoints ℝ (R.1 : Set E)).ncard = 5 ∧
-          Nat.card {K : Face (R.1 : Set E) // K.rank = 2} = 9 then 1 else 0) = 1 := by
+      have hZ : (if (extremePoints ℝ (R.val : Set E)).ncard = 5 ∧
+          Nat.card {K : Face (R.val : Set E) // K.rank = 2} = 9 then 1 else 0) = 1 := by
         simp [h5, h9]
       rw [hZ]
-      by_cases hqR : q ∈ (R.1 : Set E) <;> by_cases hxR : x ∈ (R.1 : Set E) <;>
-        by_cases hyR : y ∈ (R.1 : Set E) <;> simp only [hqR, hxR, hyR, ↓reduceIte] <;>
+      by_cases hqR : q ∈ (R.val : Set E) <;> by_cases hxR : x ∈ (R.val : Set E) <;>
+        by_cases hyR : y ∈ (R.val : Set E) <;> simp only [hqR, hxR, hyR, ↓reduceIte] <;>
         first
         | omega
         | exact (hnot ⟨hqR, hxR, hyR⟩).elim

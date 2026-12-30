@@ -578,8 +578,8 @@ lemma shifted_time_hasDerivAt
     have hinr : ContinuousLinearMap.inr ℝ Vec3 ℝ =
         (0 : ℝ →L[ℝ] Vec3).prod (ContinuousLinearMap.id ℝ ℝ) := by
       ext s <;> rfl
-    convert (hasFDerivAt_const (x := r) (c := x - y)).prodMk
-      ((hasFDerivAt_const (x := r) (c := t)).add (hasFDerivAt_id r)) using 1
+    convert (hasFDerivAt_const (𝕜 := ℝ) (x := r) (c := x - y)).prodMk
+      ((hasFDerivAt_const (𝕜 := ℝ) (x := r) (c := t)).add (hasFDerivAt_id r)) using 1
     · ext s <;> simp [inner]
     · simpa only [zero_add] using hinr
   have houter : HasFDerivAt ζ (fderiv ℝ ζ (x - y, t + r))

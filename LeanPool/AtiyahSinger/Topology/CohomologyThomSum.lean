@@ -32,6 +32,46 @@ open Bundle CategoryTheory
 
 universe u
 
+private def restrictedRelativeCup (R : Type) [CommRing R]
+    {X : Type u} [TopologicalSpace X]
+    (A B P : Set X) (hA : IsOpen A) (hB : IsOpen B)
+    (hP : Set.MapsTo (ContinuousMap.id X) P (A ∪ B))
+    (p q s : ℕ) (hdegree : p + q = s)
+    (a : relativeSingularCohomology R A p) (b : relativeSingularCohomology R B q) :
+    relativeSingularCohomology R P s :=
+  cast (congrArg (fun k ↦ ↥(relativeSingularCohomology R P k)) hdegree)
+    (relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q)
+      (relativeSingularCohomologyUnionCup R A B hA hB p q a b))
+
+private theorem restrictedRelativeCup_naturality (R : Type) [CommRing R]
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y))
+    (A B P : Set X) (A' B' P' : Set Y)
+    (hA : IsOpen A) (hB : IsOpen B) (hA' : IsOpen A') (hB' : IsOpen B')
+    (hP : Set.MapsTo (ContinuousMap.id X) P (A ∪ B))
+    (hP' : Set.MapsTo (ContinuousMap.id Y) P' (A' ∪ B'))
+    (hfA : Set.MapsTo f A A') (hfB : Set.MapsTo f B B') (hfP : Set.MapsTo f P P')
+    (p q s : ℕ) (hdegree : p + q = s)
+    (a : relativeSingularCohomology R A' p) (b : relativeSingularCohomology R B' q) :
+    relativeSingularCohomologyPullback R f hfP s
+      (restrictedRelativeCup R A' B' P' hA' hB' hP' p q s hdegree a b) =
+    restrictedRelativeCup R A B P hA hB hP p q s hdegree
+      (relativeSingularCohomologyPullback R f hfA p a)
+      (relativeSingularCohomologyPullback R f hfB q b) := by
+  subst s
+  let hfU : Set.MapsTo f (A ∪ B) (A' ∪ B') :=
+    fun _ hx ↦ hx.elim (fun ha ↦ Or.inl (hfA ha)) (fun hb ↦ Or.inr (hfB hb))
+  have hcomp (c : relativeSingularCohomology R (A' ∪ B') (p + q)) :
+      relativeSingularCohomologyPullback R f hfP (p + q)
+        (relativeSingularCohomologyPullback R (ContinuousMap.id Y) hP' (p + q) c) =
+      relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q)
+        (relativeSingularCohomologyPullback R f hfU (p + q) c) := by
+    rw [← ModuleCat.comp_apply, ← relativeSingularCohomologyPullback_comp,
+      ← ModuleCat.comp_apply, ← relativeSingularCohomologyPullback_comp]
+    rfl
+  exact (hcomp _).trans (congrArg
+    (relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q))
+    (relativeSingularCohomologyPullback_unionCup R f hA hB hA' hB' hfA hfB p q a b))
+
 -- All three native bundle models and the actual relative pair maps are retained.
 /-- The original relative Thom cup carries exactly its specified fiber orientation unit. -/
 theorem cohomologyThomClass_prod_of_fiberClass (R : Type) [CommRing R]
@@ -94,44 +134,6 @@ theorem cohomologyThomClass_prod_of_fiberClass (R : Type) [CommRing R]
   subst s
   dsimp only
   intro hA hB hN
-  let restrictedRelativeCup
-      {X : Type u} [TopologicalSpace X]
-      (A B P : Set X) (hA : IsOpen A) (hB : IsOpen B)
-      (hP : Set.MapsTo (ContinuousMap.id X) P (A ∪ B))
-      (p q s : ℕ) (hdegree : p + q = s)
-      (a : relativeSingularCohomology R A p) (b : relativeSingularCohomology R B q) :
-      relativeSingularCohomology R P s :=
-    cast (congrArg (fun k ↦ ↥(relativeSingularCohomology R P k)) hdegree)
-      (relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q)
-        (relativeSingularCohomologyUnionCup R A B hA hB p q a b))
-  have restrictedRelativeCup_naturality
-      {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y))
-      (A B P : Set X) (A' B' P' : Set Y)
-      (hA : IsOpen A) (hB : IsOpen B) (hA' : IsOpen A') (hB' : IsOpen B')
-      (hP : Set.MapsTo (ContinuousMap.id X) P (A ∪ B))
-      (hP' : Set.MapsTo (ContinuousMap.id Y) P' (A' ∪ B'))
-      (hfA : Set.MapsTo f A A') (hfB : Set.MapsTo f B B') (hfP : Set.MapsTo f P P')
-      (p q s : ℕ) (hdegree : p + q = s)
-      (a : relativeSingularCohomology R A' p) (b : relativeSingularCohomology R B' q) :
-      relativeSingularCohomologyPullback R f hfP s
-        (restrictedRelativeCup A' B' P' hA' hB' hP' p q s hdegree a b) =
-      restrictedRelativeCup A B P hA hB hP p q s hdegree
-        (relativeSingularCohomologyPullback R f hfA p a)
-        (relativeSingularCohomologyPullback R f hfB q b) := by
-    subst s
-    let hfU : Set.MapsTo f (A ∪ B) (A' ∪ B') :=
-      fun _ hx ↦ hx.elim (fun ha ↦ Or.inl (hfA ha)) (fun hb ↦ Or.inr (hfB hb))
-    have hcomp (c : relativeSingularCohomology R (A' ∪ B') (p + q)) :
-        relativeSingularCohomologyPullback R f hfP (p + q)
-          (relativeSingularCohomologyPullback R (ContinuousMap.id Y) hP' (p + q) c) =
-        relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q)
-          (relativeSingularCohomologyPullback R f hfU (p + q) c) := by
-      rw [← ModuleCat.comp_apply, ← relativeSingularCohomologyPullback_comp,
-        ← ModuleCat.comp_apply, ← relativeSingularCohomologyPullback_comp]
-      rfl
-    exact (hcomp _).trans (congrArg
-      (relativeSingularCohomologyPullback R (ContinuousMap.id X) hP (p + q))
-      (relativeSingularCohomologyPullback_unionCup R f hA hB hA' hB' hfA hfB p q a b))
   let TE := TotalSpace (EuclideanSpace ℝ (Fin p)) E
   let TF := TotalSpace (EuclideanSpace ℝ (Fin q)) F
   let TG := TotalSpace (EuclideanSpace ℝ (Fin (p + q))) G
@@ -146,7 +148,7 @@ theorem cohomologyThomClass_prod_of_fiberClass (R : Type) [CommRing R]
     relativeSingularCohomologyPullback R qE hqEA p tE
   let b : relativeSingularCohomology R B q :=
     relativeSingularCohomologyPullback R qF hqFB q tF
-  let t := restrictedRelativeCup A B N hA hB hN p q (p + q) rfl a b
+  let t := restrictedRelativeCup R A B N hA hB hN p q (p + q) rfl a b
   -- The same two global Thom factors restrict to the specified product class on each fiber.
   have hfiber (x : X) : relativeSingularCohomologyPullback R
       (bundleFiberInclusion (p + q) G x)
@@ -210,7 +212,7 @@ theorem cohomologyThomClass_prod_of_fiberClass (R : Type) [CommRing R]
         (fun _ hv ↦ hv) (fun _ hv ↦ hv), ModuleCat.comp_apply]
       exact congrArg (relativeSingularCohomologyPullback R g (fun _ hv ↦ hv) q)
         ((existsUnique_cohomologyThomClass R q F oF).exists.choose_spec x)
-    have hleft := restrictedRelativeCup_naturality j U V P A B N
+    have hleft := restrictedRelativeCup_naturality R j U V P A B N
       (isOpen_ne_fun f.continuous continuous_const) (isOpen_ne_fun g.continuous continuous_const)
       hA hB hP hN hjU hjV (fun _ hv ↦ hv) p q (p + q) rfl a b
     let a' : relativeSingularCohomology R U' p :=
@@ -237,11 +239,11 @@ theorem cohomologyThomClass_prod_of_fiberClass (R : Type) [CommRing R]
         (relativeSingularCohomologyPullback R (ContinuousMap.snd : C(E x × F x, F x))
           (A := V') (B := {v : F x | v ≠ 0}) (fun _ hv ↦ hv) q _) = _
       erw [← ModuleCat.comp_apply, ← relativeSingularCohomologyPullback_comp]
-    have hright := restrictedRelativeCup_naturality k U V P U' V' P'
+    have hright := restrictedRelativeCup_naturality R k U V P U' V' P'
       (isOpen_ne_fun f.continuous continuous_const) (isOpen_ne_fun g.continuous continuous_const)
       (isOpen_ne_fun continuous_fst continuous_const)
       (isOpen_ne_fun continuous_snd continuous_const) hP hP' hkU hkV hkP p q (p + q) rfl a' b'
-    have hcommon := congrArg₂ (restrictedRelativeCup U V P
+    have hcommon := congrArg₂ (restrictedRelativeCup R U V P
       (isOpen_ne_fun f.continuous continuous_const) (isOpen_ne_fun g.continuous continuous_const)
       hP p q (p + q) rfl) (hfactorE.trans hprodE.symm) (hfactorF.trans hprodF.symm)
     exact hleft.trans (hcommon.trans (hright.symm.trans (ho x hP')))

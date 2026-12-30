@@ -80,7 +80,7 @@ theorem measurePreserving_rawTorusPoint :
   have hs : MeasurableSet
       {x : RawPlane | ∀ j, x j ∈ Set.Ioc (a j) (a j + 1)} :=
     MeasurableSet.univ_pi' (fun _ ↦ measurableSet_Ioc)
-  have hcoe := measurePreserving_subtype_coe
+  have hcoe := measurePreserving_subtypeVal
     (μa := (volume : Measure RawPlane)) hs
   have he := (UnitAddTorus.measurePreserving_equivPiIoc a).symm
   refine ⟨measurable_rawTorusPoint, ?_⟩
@@ -269,19 +269,19 @@ def wholePlaneTorusPoint (x : WholePlane) : TransverseTorus :=
 /-- The canonical `(0,1]²` representative of a transverse-torus point,
 written in `WholePlane` coordinates. -/
 def torusWholePlaneRepresentative (q : TransverseTorus) : WholePlane :=
-  @WithLp.toLp 2 RawPlane (rawFundamentalRepresentative q).1
+  @WithLp.toLp 2 RawPlane (rawFundamentalRepresentative q).val
 
 /-- The canonical representative of a torus point lies in the fundamental rectangle. -/
 theorem torusWholePlaneRepresentative_mem (q : TransverseTorus) :
     torusWholePlaneRepresentative q ∈ wholePlaneFundamentalBox := by
-  exact (rawFundamentalRepresentative q).2
+  exact (rawFundamentalRepresentative q).property
 
 /-- Taking the canonical representative and projecting back to the torus is the identity on the
 torus. -/
 theorem wholePlaneTorusPoint_torusWholePlaneRepresentative
     (q : TransverseTorus) :
     wholePlaneTorusPoint (torusWholePlaneRepresentative q) = q := by
-  change rawTorusPoint (rawFundamentalRepresentative q).1 = q
+  change rawTorusPoint (rawFundamentalRepresentative q).val = q
   exact (UnitAddTorus.measurableEquivPiIoc
     (fun _ : Fin 2 ↦ (0 : ℝ))).symm_apply_apply q
 
@@ -292,7 +292,7 @@ theorem torusWholePlaneRepresentative_wholePlaneTorusPoint
     torusWholePlaneRepresentative (wholePlaneTorusPoint x) = x := by
   apply WithLp.ofLp_injective (p := 2)
   change (rawFundamentalRepresentative
-    (rawTorusPoint (wholePlaneRawCoordinate x))).1 = wholePlaneRawCoordinate x
+    (rawTorusPoint (wholePlaneRawCoordinate x))).val = wholePlaneRawCoordinate x
   let xs : rawFundamentalBox := ⟨wholePlaneRawCoordinate x, hx⟩
   exact congrArg Subtype.val
     ((UnitAddTorus.measurableEquivPiIoc
@@ -320,11 +320,11 @@ theorem measurePreserving_toLp_restricted :
 onto Lebesgue volume restricted to the fundamental rectangle. -/
 theorem measurePreserving_rawFundamentalRepresentativeVal :
     MeasurePreserving (fun q : TransverseTorus ↦
-      (rawFundamentalRepresentative q).1)
+      (rawFundamentalRepresentative q).val)
       transverseMeasure (volume.restrict rawFundamentalBox) := by
   rw [show transverseMeasure = torusHaarMeasure (Fin 2) from
     volume_unitAddTorus_eq_haar]
-  have hcoe := measurePreserving_subtype_coe
+  have hcoe := measurePreserving_subtypeVal
     (μa := (volume : Measure RawPlane)) measurableSet_rawFundamentalBox
   have he := UnitAddTorus.measurePreserving_equivPiIoc
     (fun _ : Fin 2 ↦ (0 : ℝ))

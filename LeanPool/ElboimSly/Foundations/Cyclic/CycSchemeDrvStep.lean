@@ -51,16 +51,16 @@ theorem step_marked_drv (hj : ∀ k, Measurable (jx k))
     (h : GAt P (drl P jx Ñ) k r ρ) (hg : DrvGood jx j0 P sc Ñ (ρ, false) o')
     (hns : ¬ CycScheme.stops P sc (ρ, false) 𝒪)
     (hfl : ((𝔰 : ℝ≥0) : ℝ≥0∞) ≠ CycScheme.hGl sc ρ (CycScheme.cur P (ρ, false))) :
-    0 < 𝔰 ∧ ((r + 𝔰) ∈ CDisc (gpth P (drl P jx Ñ) k).1.fn ∨
+    0 < 𝔰 ∧ ((r + 𝔰) ∈ CDisc (gpth P (drl P jx Ñ) k).val.fn ∨
       ∃ m : ℕ, ((r + 𝔰 : ℝ≥0) : ℝ) = β * m) := by
   obtain ⟨hs, hsh, hsβ, hsFr⟩ := sStar_facts j0 hg
   have hstep := drv_hstep j0 hgood h hg
-  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).1.fn r := h.pos false
+  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).val.fn r := h.pos false
   set s := 𝔰 with hsdef
-  have hleft : 0 < s → (gpth P (drl P jx Ñ) k).1.left (r + s) =
-      (gpth P (drl P jx Ñ) k).1.fn r := fun hs0 => left_eq_of_step hs0 hstep
-  have hdisc : (gpth P (drl P jx Ñ) k).1.fn (r + s) ≠ (gpth P (drl P jx Ñ) k).1.fn r →
-      0 < s ∧ (r + s) ∈ CDisc (gpth P (drl P jx Ñ) k).1.fn := by
+  have hleft : 0 < s → (gpth P (drl P jx Ñ) k).val.left (r + s) =
+      (gpth P (drl P jx Ñ) k).val.fn r := fun hs0 => left_eq_of_step hs0 hstep
+  have hdisc : (gpth P (drl P jx Ñ) k).val.fn (r + s) ≠ (gpth P (drl P jx Ñ) k).val.fn r →
+      0 < s ∧ (r + s) ∈ CDisc (gpth P (drl P jx Ñ) k).val.fn := by
     intro hfn
     have hs0 : 0 < s := by
       rcases eq_zero_or_pos s with h0 | h0
@@ -68,7 +68,7 @@ theorem step_marked_drv (hj : ∀ k, Measurable (jx k))
       · exact h0
     refine ⟨hs0, ?_⟩
     have hp : 0 < r + s := lt_of_le_of_lt bot_le (lt_add_of_pos_right r hs0)
-    rw [(gpth P (drl P jx Ñ) k).1.mem_CDisc_iff hp, hleft hs0]
+    rw [(gpth P (drl P jx Ñ) k).val.mem_CDisc_iff hp, hleft hs0]
     exact fun hh => hfn hh.symm
   rcases step_end j0 hj hgood h hg with ⟨hF, hs0, e1, he1, hn, hf⟩ | ⟨hF, hz, hs0, v, hn, hf⟩ |
     ⟨hF, hz, hn, hf⟩

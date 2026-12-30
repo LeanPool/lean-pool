@@ -108,8 +108,8 @@ theorem constituentPhysical_actualFamily (G : GenStage D hr Dm b j₀) (ν e E :
   by_cases ht : t ∈ (G.fam.piece p).output
   · simp only [G.actualFamily_dimFlux_apply_of_mem ν e E p () v u γ _ _ ht]
     rfl
-  · have h0 : ∀ X : (PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)), G.fam.weight p t • X = 0 := fun X => by
+  · have h0 : ∀ X : (PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)), G.fam.weight p t • X = 0 := fun X => by
       rw [G.fam.weight_zero p t ht]
       exact zero_smul ℝ X
     change G.fam.weight p t • _ = G.fam.weight p t • _
@@ -127,7 +127,7 @@ theorem edgeCoefficient_actualFamily (G : GenStage D hr Dm b j₀) (ν e E : ℝ
 section Transfer
 
 variable (G : GenStage D hr Dm b j₀) {W W' : Set ℝ} (hW : W ⊆ W') (mres : ℝ)
-  (hact : ∀ p, (G.actual p).1 = nativeChain G.level p.1) (hi : 1 ≤ G.level) (hjl : j₀ ≤ G.level)
+  (hact : ∀ p, (G.actual p).val = nativeChain G.level p.val) (hi : 1 ≤ G.level) (hjl : j₀ ≤ G.level)
 include hW hact hi hjl
 
 /-- **The window domain of the actual-context family lies in the stage's inner domain** at the
@@ -398,19 +398,19 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 measurable in time.** -/
 theorem isTimeMeasurable_actualFamily_of_certified (G : GenStage D hr Dm b j₀) {k : InvConsts}
     (hcert : G.IsContextCertified k)
-    (hout : ∀ p, (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1) :
+    (hout : ∀ p, (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val) :
     G.actualFamily.IsTimeMeasurable := by
   intro p c v u γ d I X z
   rw [measurable_pi_iff]
   intro κ
-  set W := ocPulseWindow D.α D.q D.Λ G.level p.1 with hWdef
+  set W := ocPulseWindow D.α D.q D.Λ G.level p.val with hWdef
   have hW : MeasurableSet W := measurableSet_Icc
   refine measurable_of_restrict_of_restrict_compl hW ?_ ?_
   · -- on the window: the stage's flux at the actual context
     have e : W.domRestrict (fun t => G.actualFamily.flux p c v u γ d I t X z κ) =
         fun t : W => G.fam.flux p (G.actual p) v u γ d I t X z κ := by
       funext t
-      have ht : (t : ℝ) ∈ (G.fam.piece p).output := (hout p).symm ▸ t.2
+      have ht : (t : ℝ) ∈ (G.fam.piece p).output := (hout p).symm ▸ t.property
       change G.actualFamily.flux p c v u γ d I t X z κ = _
       rw [G.actualFamily_flux_of_mem p c v u γ d I ht]
     rw [e]
@@ -420,7 +420,7 @@ theorem isTimeMeasurable_actualFamily_of_certified (G : GenStage D hr Dm b j₀)
     have e : Wᶜ.domRestrict (fun t => G.actualFamily.flux p c v u γ d I t X z κ) =
         fun _ : (Wᶜ : Set ℝ) => 0 := by
       funext t
-      have ht : (t : ℝ) ∉ (G.fam.piece p).output := by rw [hout p]; exact t.2
+      have ht : (t : ℝ) ∉ (G.fam.piece p).output := by rw [hout p]; exact t.property
       change G.actualFamily.flux p c v u γ d I t X z κ = _
       simp only [actualFamily, ht, ↓reduceIte, Pi.zero_apply]
     rw [e]

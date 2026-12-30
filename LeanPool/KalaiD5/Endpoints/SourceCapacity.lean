@@ -59,28 +59,29 @@ theorem source_capacity (hX : PolytopeSet X) (hfull : FullDim X)
       Nat.card_coe_set_eq {π : AntipodalPairs X 5 | IsSourcePair π}]
     omega
   · obtain ⟨F, rfl, hF⟩ := hs
-    have h4 := (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hF).1
+    have h4 := (prismNeighbours_of_source hX hfull hc h5 h18 F.property hF).1
     rw [← Nat.card_coe_set_eq]
     exact h4.ge
   · exact not_isPrismAdjacent_of_isSourcePair hX hfull hc h5 h18 hu huv hux
   · exact (ncard_add_five_le_of_connected hX hfull hc h5 h18 (fun π hπ ↦ hKS hπ) h3
       hconn).imp_right fun h b hb hbK hbK' ↦ h b hb hbK hbK'
   · obtain ⟨F, rfl, hF⟩ := hs
-    have hFX := F.1.isFaceOf.polytopeSet hX
+    have hFX := F.val.isFaceOf.polytopeSet hX
     obtain ⟨h8, -⟩ := exists_omittedPair_of_source hX hc h18 hF
-    obtain ⟨x, hx⟩ : (extremePoints ℝ (F.1 : Set E)).Nonempty :=
+    obtain ⟨x, hx⟩ : (extremePoints ℝ (F.val : Set E)).Nonempty :=
       Set.nonempty_of_ncard_ne_zero (by omega)
     obtain ⟨T', hT', hT4, -⟩ := (CombEquiv.typeA_tetrahedra hFX hF).1 x hx
-    set T : Face X := F.1.ofFace T' with hTdef
-    have hTF : T ≤ F.1 := fun y hy ↦ T'.isFaceOf.isExtreme.subset hy
+    set T : Face X := F.val.ofFace T' with hTdef
+    have hTF : T ≤ F.val := fun y hy ↦ T'.isFaceOf.isExtreme.subset hy
     have hT : T.rank = 4 := hT'
     obtain ⟨H, ⟨hH, hTH, hHF⟩, -⟩ := existsUnique_ridge_neighbour hX hfull (by omega)
-      (F.2.trans h5.symm) (by rw [h5]; omega) hTF
+      (F.property.trans h5.symm) (by rw [h5]; omega) hTF
     rw [h5] at hH
-    obtain ⟨hne, hnadj⟩ := mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.2 hF hT
+    obtain ⟨hne, hnadj⟩ :=
+        mk_ne_and_not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 F.property hF hT
       hT4 hTF hH hTH hHF
     refine ⟨Quotient.mk _ ⟨H, hH⟩, hne, fun h ↦ hnadj h, fun hτ y hy ↦ ?_⟩
-    exact not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 h18 F.2 hF hT hT4 hTF hH hTH hHF
+    exact not_isPrismAdjacent_of_tetraRidge hX hfull hc h5 h18 F.property hF hT hT4 hTF hH hTH hHF
       ((isSourcePair_mk_iff ⟨H, hH⟩).1 hτ) hy
 
 end CentralAt

@@ -265,7 +265,7 @@ private lemma aezeroOfOrth (hBmeas : ∀ t, Measurable (B t))
     have hgn0 : (gₙ : ℝ≥0 × Ω → ℝ)
         =ᵐ[ItoIntegralCLM.trimMeasure (μ := μ) ((n : ℝ≥0) + 1) hBmeas] 0 :=
       Lp.ae_eq_zero_of_forall_setIntegral_eq_zero gₙ
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+        (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
         (fun _ _ _ ↦ ((Lp.memLp gₙ).integrable one_le_two).integrableOn)
         (fun s hs _ ↦ ItoIntegralCLM.setIntegral_eq_zero_of_orthogonal_pred
           (μ := μ) ((n : ℝ≥0) + 1) hBmeas ((Lp.memLp gₙ).integrable one_le_two)

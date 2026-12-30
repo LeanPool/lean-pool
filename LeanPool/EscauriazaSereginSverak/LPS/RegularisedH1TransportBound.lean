@@ -192,6 +192,7 @@ theorem lps_gradNorm_memLp_and_integral {g : Vec3 → ℝ} (hg : ContDiff ℝ (�
 theorem lps_smooth_memLp_six {g : Vec3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (hg2 : MemLp g 2 volume) (hgd : ∀ k, MemLp (spatialDeriv g k) 2 volume) :
     MemLp g 6 volume := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (lps_smooth_eLpNorm_six_le hg hg2 hgd).trans_lt
     (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top)
       (lps_gradNorm_memLp_and_integral hg hgd).1.eLpNorm_lt_top)
@@ -244,7 +245,8 @@ theorem lps_transport_term_le {V d L : Vec3 → ℝ}
     lps_eLpNorm_mul_two_le hVm hdm
   have hVdfin : eLpNorm (fun x => V x * d x) 2 volume ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.mul_ne_top hV6.eLpNorm_ne_top hd3fin) hVd2
-  have hVdmem : MemLp (fun x => V x * d x) 2 volume := lt_top_iff_ne_top.mpr hVdfin
+  have hVdmem : MemLp (fun x => V x * d x) 2 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hVdfin)
   -- pairing bound
   have hpair : |∫ x, V x * d x * L x| ≤
       Real.sqrt (∫ x, (V x * d x) ^ 2) * Real.sqrt (∫ x, L x ^ 2) := by

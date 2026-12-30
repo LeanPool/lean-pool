@@ -920,13 +920,13 @@ Special cases: `K = 0` (the `L²` norm); `L = 0`; one component. -/
 open AVRegularity.ChartTransport
 
 theorem discCoarse_contDiff_compField {S : Finset Comp} (π : CompIn S → ℝ) {n : ℕ∞}
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (ha : ∀ v, ContDiff ℝ n (fun x => a x v)) : ContDiff ℝ n (compField π a) := by
   refine (contDiff_piLp 2).2 fun v => ?_
   exact contDiff_const.mul (ha v)
 
 theorem discCoarse_orderedDerivative_compField_coord {S : Finset Comp} (π : CompIn S → ℝ)
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) {j : ℕ} (w : DerivativeWord2 j)
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) {j : ℕ} (w : DerivativeWord2 j)
     (ha : ∀ v, ContDiff ℝ (j : ℕ∞) (fun x => a x v)) (x : Vec 2) (v : CompIn S) :
     (orderedDerivative w (compField π a) x).ofLp v =
       (Real.sqrt (π v))⁻¹ * orderedDerivative w (fun y => a y v) x := by
@@ -945,7 +945,7 @@ theorem discCoarse_orderedDerivative_compField_coord {S : Finset Comp} (π : Com
 
 theorem discCoarse_orderedDerivative_compField_normSq {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀
   v, 0 < π v)
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) {j : ℕ} (w : DerivativeWord2 j)
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) {j : ℕ} (w : DerivativeWord2 j)
     (ha : ∀ v, ContDiff ℝ (j : ℕ∞) (fun x => a x v)) (x : Vec 2) :
     ‖orderedDerivative w (compField π a) x‖ ^ 2 =
       ∑ v, (π v)⁻¹ * (orderedDerivative w (fun y => a y v) x) ^ 2 := by
@@ -960,7 +960,7 @@ theorem discCoarse_enorm_sq {F : Type*} [NormedAddCommGroup F] (y : F) :
   rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
 theorem discCoarse_energy_compField {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (ρ : ℝ) (K : ℕ) (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (ρ : ℝ) (K : ℕ) (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (ha : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => a x v)) :
     ∑ v, ENNReal.ofReal (π v)⁻¹ * classicalFactorialSq ρ K (fun x => a x v) =
       classicalFactorialSq ρ K (compField π a) := by
@@ -1057,8 +1057,8 @@ def SobolevProfileStatement : Prop :=
   ∀ K : ℕ, ∃ CK : ℝ, 0 ≤ CK ∧
     ∀ {S : Finset Comp} (π : CompIn S → ℝ), (∀ v, 0 < π v) →
     ∀ (ρ lam s : ℝ), 0 < ρ → ρ ≤ 1 → 0 < lam →
-    ∀ (X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.1.root))
-      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root),
+    ∀ (X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.val.root))
+      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root),
       ContDiff ℝ (K : ℕ) (compField π g) → IsZ2Periodic (compField π g) →
       (∀ v, (X v).toFunction.jet (valueIndex2 (K + 2)) =ᵐ[volume.restrict AVenhance.unitCube]
         fun x => g x v) →

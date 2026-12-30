@@ -38,7 +38,8 @@ private def candidate27BinaryMask224Option0 :
   candidate27NaturalWord1820D910D4Criterion.naturalPair 256 9
     ![![1, 0, 0, 3], ![0, 1, 0, 1], ![0, 0, 1, -1], ![0, 0, 0, 1]] (by decide +kernel)
 
-private def candidate27BinaryMask224Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27BinaryMask224Masks`. -/
+private def candidate27BinaryMask224MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0x42a2000,
@@ -154,8 +155,11 @@ private def candidate27BinaryMask224Masks : List ShiftMaskRow :=
       freelyPackedNat%[
           0x4000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨258,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27BinaryMask224Masks`. -/
+private def candidate27BinaryMask224MasksChunk1 : List ShiftMaskRow :=
+  [⟨258,
       freelyPackedNat%[
           0x2,
           0x2200000040042020000204006202000400400620200042040020000000002006,
@@ -275,8 +279,11 @@ private def candidate27BinaryMask224Masks : List ShiftMaskRow :=
           0x0000000000000000004000000000000000000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000400000000000000000000000000000000000000000
-        ]⟩,
-    ⟨775,
+        ]⟩]
+
+/-- Chunk 2 of the table `candidate27BinaryMask224Masks`. -/
+private def candidate27BinaryMask224MasksChunk2 : List ShiftMaskRow :=
+  [⟨775,
       freelyPackedNat%[
           0x40000000000000000000000000000000000,
           0x0000000000000000000000000000004000000000000000000000000000000000,
@@ -392,6 +399,10 @@ private def candidate27BinaryMask224Masks : List ShiftMaskRow :=
           0x40000000000000000000000000000000000000,
           5 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27BinaryMask224Masks : List ShiftMaskRow :=
+  candidate27BinaryMask224MasksChunk0 ++ candidate27BinaryMask224MasksChunk1 ++
+    candidate27BinaryMask224MasksChunk2
 private def candidate27BinaryMask224Rows (r : Fin 1820) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27BinaryMask224Masks r.val)
 private def candidate27BinaryMask224Tail :=

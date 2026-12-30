@@ -81,7 +81,7 @@ theorem measurable_scalarSectionDerivative_provider [MeasurableSpace R]
   have hC : MeasurableSet C := measurableSet_exists_tendsto hf
   apply measurable_of_restrict_of_restrict_compl hC
   · apply measurable_of_tendsto_metrizable (fun n =>
-      (hf n).comp measurable_subtype_coe)
+      (hf n).comp measurable_subtypeVal)
     apply tendsto_pi_nhds.mpr
     intro z
     have hz : ∃ l : ℝ, Tendsto (fun n => f n z.val) atTop (𝓝 l) := z.property

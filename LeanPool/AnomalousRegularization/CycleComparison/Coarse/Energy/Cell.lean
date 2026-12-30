@@ -250,9 +250,9 @@ omit [DecidableEq ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableS
 /-- **The response-flux identity for one component.** -/
 theorem responseFlux_component {t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Hcov : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {K : ℕ}
     {G : ∀ v, ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => h v))} {U' U'' : ∀ v, ℝ → Vec 2 → h v}
@@ -263,7 +263,7 @@ theorem responseFlux_component {t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2} {
       cellInner (U' v s) (fun x => -(coarseFluxAdjoint D b AD (Hcov s) p s
           (covPolyQ (Hcov s) p ψ) x)) +
         ∑ u, cellInner (U'' u s) (covPolyP (Hcov s) p (fun x =>
-          ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.1 - 1)
+          ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.val - 1)
             (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (covPolyQ (Hcov s) p ψ y)) x))
               := by
   classical
@@ -301,7 +301,7 @@ theorem responseFlux_component {t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2} {
     · intro h; exact absurd (Finset.mem_univ v) h
   -- the edge part
   have hE : ∀ u, edgeFluxAdjoint D H CE s (fun w => covPolyQ (Hcov s) p (Ψ w)) u =
-      fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.1 - 1)
+      fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.val - 1)
         (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (covPolyQ (Hcov s) p ψ y)) x := by
     intro u
     funext x
@@ -407,9 +407,9 @@ end Sup
 /-- The real form of the sum `∑_d 𝒜_d (B ρ^{d-2})⁻¹` of finite seminorms. -/
 theorem toReal_sum_sem_div {D : ℕ} {B ρ : ℝ} (hB : 0 < B) (hρ : 0 < ρ)
     (S : Finset.Icc 2 D → ℝ≥0∞) (hS : ∀ d, S d ≠ ⊤) :
-    (∑ d : Finset.Icc 2 D, S d * (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal =
-      ∑ d : Finset.Icc 2 D, (S d).toReal / (B * ρ ^ (d.1 - 2)) := by
-  have hpos : ∀ d : Finset.Icc 2 D, 0 < B * ρ ^ (d.1 - 2) := fun d => by positivity
+    (∑ d : Finset.Icc 2 D, S d * (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal =
+      ∑ d : Finset.Icc 2 D, (S d).toReal / (B * ρ ^ (d.val - 2)) := by
+  have hpos : ∀ d : Finset.Icc 2 D, 0 < B * ρ ^ (d.val - 2) := fun d => by positivity
   rw [ENNReal.toReal_sum fun d _ => ENNReal.mul_ne_top (hS d)
     (ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 (hpos d)).ne')]
   refine Finset.sum_congr rfl fun d _ => ?_
@@ -427,9 +427,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 variable (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -481,7 +481,7 @@ theorem drift_bound_explicit {l : ℕ} (hl : l + 1 ≤ N) {s : ℝ} (hs : s ∈ 
 theorem edge_mean_real {r : ℕ} (hr : r ∈ Finset.Icc 1 H) (v u : ι)
     (hx : 0 ≤ Cstar ^ r * (Aedge ^ r) v u) :
     Real.sqrt (π u / π v) * ∑ d : Finset.Icc 2 D,
-      (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.1 - 2)) ≤
+      (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.val - 2)) ≤
         Cstar ^ r * (Aedge ^ r) v u := by
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top (P.edge_mean r hr v u)
   rw [ENNReal.toReal_ofReal hx, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
@@ -505,22 +505,22 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- Window suprema of the derivative arrays of the diagonal coefficients. -/
 def diagSup (t₀ t₁ : ℝ) {D : ℕ}
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (dn l : ℕ) : ℝ :=
   if hd : dn ∈ Finset.Icc 2 D then coeffSup t₀ t₁ (AD ⟨dn, hd⟩) l else 0
 
 /-- Window suprema of the derivative arrays of the edge coefficients. -/
 def edgeSup (t₀ t₁ : ℝ) {D : ℕ} (H : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (r dn l : ℕ) : ℝ :=
   if hd : r ∈ Finset.Icc 1 H ∧ dn ∈ Finset.Icc 2 D then
     coeffSup t₀ t₁ (CE r v u ⟨dn, hd.2⟩) l else 0
@@ -541,19 +541,19 @@ theorem edgeSup_nonneg (v u : ι) (r dn l : ℕ) : 0 ≤ edgeSup t₀ t₁ H CE 
 /-- The diagonal gradient constant of a cell. -/
 def cellCgD (ρ a B₀ σ : ℝ) (Kc D p : ℕ) (t₀ t₁ : ℝ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
   gfbD Kc D p * (4 * σ * a * B₀ + ∑ d : Finset.Icc 2 D,
-    (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.1 l) /
-      ρ ^ (d.1 - 2))
+    (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.val l) /
+      ρ ^ (d.val - 2))
 
 /-- The edge gradient constant of a cell. -/
 def cellCgE (ρ : ℝ) (Kc D H p : ℕ) (t₀ t₁ : ℝ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) : ℝ :=
   gfbE Kc D H p * ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-    (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * edgeSup t₀ t₁ H CE v u r d.1 l) /
-      ρ ^ (d.1 - 2)
+    (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * edgeSup t₀ t₁ H CE v u r d.val l) /
+      ρ ^ (d.val - 2)
 
 section
 variable (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)
@@ -580,7 +580,7 @@ def diagGAdj (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (driftB a B₀ lam) (fun l hl x => drift_bound_explicit P (by omega) hs x)
     (fun d => P.AD_smooth d s hs) (fun d => P.AD_per d s hs) (diagSup t₀ t₁ AD)
     (fun d l hl x => by
-      simp only [diagSup, d.2, ↓reduceDIte]
+      simp only [diagSup, d.property, ↓reduceDIte]
       exact coeffSup_bound P.rho_pos (P.AD_fin d) (by omega) hs x)
     ρ P.rho_pos).mono
     (gfbCoarseCg_le P.rho_pos _ Kc D p (covBound_le P hs) (covBound_le_supNorm P hs)
@@ -590,7 +590,7 @@ def diagGAdj (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def edgeGAdj {Kc : ℕ} (hKc : Kc ≤ N) (v u : ι) {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) :
     GAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p (fun x =>
-        ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+        ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
             (AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p ψ y)) x)) (4 * p + D - 1) Kc ρ
       (cellCgE ρ Kc D H p t₀ t₁ CE v u) :=
@@ -610,11 +610,11 @@ def edgeGAdj {Kc : ℕ} (hKc : Kc ≤ N) (v u : ι) {s : ℝ} (hs : s ∈ Set.Ic
     (edgeSup t₀ t₁ H CE v u)
     (fun r d l hl x => by
       by_cases hr : r ∈ Finset.Icc 1 H
-      · simp only [edgeExt_of_mem hr, edgeSup, hr, d.2, and_self, ↓reduceDIte]
+      · simp only [edgeExt_of_mem hr, edgeSup, hr, d.property, and_self, ↓reduceDIte]
         exact coeffSup_bound P.rho_pos (P.CE_fin r hr v u d) (by omega) hs x
       · have he : edgeExt (D := D) H CE r v u d s = 0 := by simp [edgeExt, hr]
         rw [he, coefficientDerivativeArray_zero_coefficient, ContinuousLinearMap.opNorm_zero]
-        exact edgeSup_nonneg v u r d.1 l)
+        exact edgeSup_nonneg v u r d.val l)
     ρ P.rho_pos).mono
     (gfbEdgeCg_le P.rho_pos _ Kc D H p (covBound_le P hs) (edgeSup_nonneg v u))).ofOp
     (fun ψ _ _ => by
@@ -636,9 +636,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 theorem sqrt_48_le : Real.sqrt 48 ≤ 7 := by
@@ -654,24 +654,24 @@ theorem cellCgD_nonneg {σ : ℝ} (hσ : 0 ≤ σ) (Kc : ℕ) :
   have : 0 ≤ B₀ := zero_le_one.trans P.B₀_ge
   have := P.rho_pos
   have hS : 0 ≤ ∑ d : Finset.Icc 2 D, (∑ l ∈ Finset.range (Kc + 1),
-      ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.1 l) / ρ ^ (d.1 - 2) :=
+      ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.val l) / ρ ^ (d.val - 2) :=
     Finset.sum_nonneg fun d _ => div_nonneg (Finset.sum_nonneg fun l _ =>
-      mul_nonneg (by positivity) (diagSup_nonneg d.1 l)) (by positivity)
+      mul_nonneg (by positivity) (diagSup_nonneg d.val l)) (by positivity)
   unfold cellCgD
   exact mul_nonneg (gfbD_nonneg _ _ _) (add_nonneg (by positivity) hS)
 
 theorem cellCgD_le {σ : ℝ} (hσ : 0 ≤ σ) {Kc : ℕ} (hKc : Kc ≤ N) :
     cellCgD ρ a B₀ σ Kc D p t₀ t₁ AD ≤ 4 * gfbD Kc D p * (a * B₀ * σ +
-      ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.1 - 2)) := by
+      ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.val - 2)) := by
   have hρ := P.rho_pos
   have hS : ∑ d : Finset.Icc 2 D, (∑ l ∈ Finset.range (Kc + 1),
-      ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.1 l) / ρ ^ (d.1 - 2) ≤
-      ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.1 - 2) :=
+      ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.val l) / ρ ^ (d.val - 2) ≤
+      ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.val - 2) :=
     Finset.sum_le_sum fun d _ => div_le_div_of_nonneg_right (by
-      simp only [diagSup, d.2, ↓reduceDIte]
+      simp only [diagSup, d.property, ↓reduceDIte]
       exact sum_coeffSup_le hρ (P.AD_fin d) hKc) (by positivity)
   have hS0 : 0 ≤ ∑ d : Finset.Icc 2 D,
-      (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.1 - 2) :=
+      (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.val - 2) :=
     Finset.sum_nonneg fun d _ => div_nonneg ENNReal.toReal_nonneg (by positivity)
   have hX : 0 ≤ a * B₀ * σ := by
     have := P.a_nonneg
@@ -682,9 +682,9 @@ theorem cellCgD_le {σ : ℝ} (hσ : 0 ≤ σ) {Kc : ℕ} (hKc : Kc ≤ N) :
   unfold cellCgD
   rw [e]
   calc gfbD Kc D p * (4 * (a * B₀ * σ) + ∑ d : Finset.Icc 2 D, (∑ l ∈ Finset.range (Kc + 1),
-        ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.1 l) / ρ ^ (d.1 - 2)) ≤
+        ρ ^ l / (l.factorial : ℝ) * diagSup t₀ t₁ AD d.val l) / ρ ^ (d.val - 2)) ≤
       gfbD Kc D p * (4 * (a * B₀ * σ + ∑ d : Finset.Icc 2 D,
-        (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.1 - 2))) :=
+        (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.val - 2))) :=
         mul_le_mul_of_nonneg_left (by linarith) hg
     _ = _ := by ring
 
@@ -692,16 +692,17 @@ theorem cellCgD_le {σ : ℝ} (hσ : 0 ≤ σ) {Kc : ℕ} (hKc : Kc ≤ N) :
 theorem letterD_le {σ : ℝ} (hσ : 0 ≤ σ) {Kc : ℕ} (hKc : Kc ≤ N) :
     Real.sqrt 48 * cellCgD ρ a B₀ σ Kc D p t₀ t₁ AD / B ≤
       28 * gfbD Kc D p * (a * B₀ * σ / B + (∑ d : Finset.Icc 2 D,
-        coefficientSeminorm ρ N t₀ t₁ (AD d) * (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) := by
+        coefficientSeminorm ρ N t₀ t₁ (AD d)
+          * (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) := by
   have hB := P.B_pos
   have hρ := P.rho_pos
   rw [toReal_sum_sem_div hB hρ _ fun d => P.AD_fin d]
-  set T := ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.1 - 2)
+  set T := ∑ d : Finset.Icc 2 D, (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / ρ ^ (d.val - 2)
   have hT : T / B = ∑ d : Finset.Icc 2 D,
-      (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / (B * ρ ^ (d.1 - 2)) := by
+      (coefficientSeminorm ρ N t₀ t₁ (AD d)).toReal / (B * ρ ^ (d.val - 2)) := by
     simp only [T]
     rw [Finset.sum_div]
-    exact Finset.sum_congr rfl fun d _ => by rw [div_div, mul_comm (ρ ^ (d.1 - 2)) B]
+    exact Finset.sum_congr rfl fun d _ => by rw [div_div, mul_comm (ρ ^ (d.val - 2)) B]
   have h0 := cellCgD_nonneg P hσ Kc
   have h1 := cellCgD_le P hσ hKc
   calc Real.sqrt 48 * cellCgD ρ a B₀ σ Kc D p t₀ t₁ AD / B ≤
@@ -721,25 +722,26 @@ theorem edge_weighted_le {Kc : ℕ} (hKc : Kc ≤ N) (hC : 0 ≤ Cstar) (hΘ : 0
     (matrix_pow_row_sum_le Aedge P.edge_nonneg hΘ P.edge_row r).1
   have hr : ∀ r ∈ Finset.Icc 1 H, Real.sqrt (π u / π v) * ∑ d : Finset.Icc 2 D,
       (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) *
-        edgeSup t₀ t₁ H CE v u r d.1 l) / ρ ^ (d.1 - 2) ≤ B * (Cstar ^ r * (Aedge ^ r) v u) := by
+        edgeSup t₀ t₁ H CE v u r d.val l) / ρ ^ (d.val - 2)
+          ≤ B * (Cstar ^ r * (Aedge ^ r) v u) := by
     intro r hr
     have hX : ∑ d : Finset.Icc 2 D, (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) *
-        edgeSup t₀ t₁ H CE v u r d.1 l) / ρ ^ (d.1 - 2) ≤
+        edgeSup t₀ t₁ H CE v u r d.val l) / ρ ^ (d.val - 2) ≤
         B * ∑ d : Finset.Icc 2 D,
-          (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.1 - 2)) := by
+          (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.val - 2)) := by
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun d _ => ?_
       rw [mul_div_assoc', mul_div_mul_left _ _ hB0]
       refine div_le_div_of_nonneg_right ?_ (by positivity)
-      simp only [edgeSup, hr, d.2, and_self, ↓reduceDIte]
+      simp only [edgeSup, hr, d.property, and_self, ↓reduceDIte]
       exact sum_coeffSup_le hρ (P.CE_fin r hr v u d) hKc
     calc Real.sqrt (π u / π v) * ∑ d : Finset.Icc 2 D, (∑ l ∈ Finset.range (Kc + 1),
-          ρ ^ l / (l.factorial : ℝ) * edgeSup t₀ t₁ H CE v u r d.1 l) / ρ ^ (d.1 - 2) ≤
+          ρ ^ l / (l.factorial : ℝ) * edgeSup t₀ t₁ H CE v u r d.val l) / ρ ^ (d.val - 2) ≤
           Real.sqrt (π u / π v) * (B * ∑ d : Finset.Icc 2 D,
-            (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.1 - 2))) :=
+            (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.val - 2))) :=
           mul_le_mul_of_nonneg_left hX (Real.sqrt_nonneg _)
       _ = B * (Real.sqrt (π u / π v) * ∑ d : Finset.Icc 2 D,
-            (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.1 - 2))) := by
+            (coefficientSeminorm ρ N t₀ t₁ (CE r v u d)).toReal / (B * ρ ^ (d.val - 2))) := by
           ring
       _ ≤ B * (Cstar ^ r * (Aedge ^ r) v u) :=
           mul_le_mul_of_nonneg_left (edge_mean_real P hr v u
@@ -749,7 +751,7 @@ theorem edge_weighted_le {Kc : ℕ} (hKc : Kc ≤ N) (hC : 0 ≤ Cstar) (hΘ : 0
   rw [mul_left_comm, Finset.mul_sum]
   calc gfbE Kc D H p * ∑ r ∈ Finset.Icc 1 H, Real.sqrt (π u / π v) * ∑ d : Finset.Icc 2 D,
         (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) *
-          edgeSup t₀ t₁ H CE v u r d.1 l) / ρ ^ (d.1 - 2) ≤
+          edgeSup t₀ t₁ H CE v u r d.val l) / ρ ^ (d.val - 2) ≤
         gfbE Kc D H p * ∑ r ∈ Finset.Icc 1 H, B * (Cstar ^ r * (Aedge ^ r) v u) :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum hr) hg
     _ = _ := by rw [← Finset.mul_sum]; ring
@@ -817,9 +819,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [DecidableEq ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i :
@@ -860,9 +862,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- The flux mass norm of one time. -/

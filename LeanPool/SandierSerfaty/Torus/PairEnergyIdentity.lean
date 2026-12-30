@@ -441,10 +441,10 @@ theorem tsum_cell_gradDot (x : ℂ) :
       := (∑ i, ‖a i‖) + 2 * ρ) (fun y hy => ?_) x
     exact fderiv_eq_zero_of_far (fun z hz => h.bumpSum_far hz) hy v
   have hper : ∀ γ : Γ, greenSum Γ a ((γ : ℂ) + x) = greenSum Γ a x := fun γ => by
-    rw [add_comm]; exact u_periodic γ γ.2 x
+    rw [add_comm]; exact u_periodic γ γ.property x
   have hpd : ∀ (γ : Γ) (v : ℂ), fderiv ℝ (greenSum Γ a) ((γ : ℂ) + x) v =
       fderiv ℝ (greenSum Γ a) x v := fun γ v => by
-    rw [add_comm]; exact pd_u_periodic v γ γ.2 x
+    rw [add_comm]; exact pd_u_periodic v γ γ.property x
   have hterm : ∀ γ : Γ, greenSum Γ a ((γ : ℂ) + x) *
       gradDot (bumpSum ρ h.pos a) (greenSum Γ a) ((γ : ℂ) + x) =
       (greenSum Γ a x * fderiv ℝ (greenSum Γ a) x 1) * fderiv ℝ (bumpSum ρ h.pos a) ((γ : ℂ) + x) 1

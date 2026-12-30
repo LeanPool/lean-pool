@@ -36,7 +36,7 @@ open RegularityStructures
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ)Ψ (x)`.** -/
 theorem regPi_iPsiPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (_hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (_hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -48,7 +48,8 @@ theorem regPi_iPsiPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
             (Pi.single Symbol.iPsiPsi (1 : ℝ) : Symbol → ℝ) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiPsi + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  obtain ⟨C₂, hC₂, h2⟩ := hairerIPsiPsiField_semigroup_second_moment_le.{u} N hρ κ.2.1 κ.2.2
+  obtain ⟨C₂, hC₂, h2⟩ :=
+    hairerIPsiPsiField_semigroup_second_moment_le.{u} N hρ κ.property.1 κ.property.2
   obtain ⟨A, hA, hAm⟩ := hairerIPsiPsiField_semigroup_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₂, by positivity, ?_⟩
   intro Ω _ P W ε ξ Cst hW hε hξ hg t ht x
@@ -61,7 +62,7 @@ theorem regPi_iPsiPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
     exact regPi_iPsiPsi_eq_integral_field (hξ.1 ω) hgω ht0 x
   obtain ⟨hint, hmom⟩ := hAm N hρ hW hε.1 hξ ht0 x
   have h2' : ∫ ω, |∫ y, parabolicSemigroup.kernel t x y * hairerIPsiPsiField N ξ x ω y| ^ 2 ∂P ≤
-      C₂ * (t ^ (1 / 4 : ℝ)) ^ (2 * (1 - 2 * κ.1) + κ.1) := by
+      C₂ * (t ^ (1 / 4 : ℝ)) ^ (2 * (1 - 2 * κ.val) + κ.val) := by
     simpa only [sq_abs] using h2 hW hε hξ ht0 ht1 x
   refine regPi_lintegral_enorm_pow_le_core_real
     (F := fun ω => hairerIPsiPsiField N ξ x ω) (measurable_hairerIPsiPsiField_uncurry N hξ x)
@@ -69,11 +70,11 @@ theorem regPi_iPsiPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκb, κ.2.1]
+  linarith [hκb, κ.property.1]
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ)Ψ² (x)`.** -/
 theorem regPi_iPsiPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (_hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (_hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -86,7 +87,8 @@ theorem regPi_iPsiPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 →
             (Pi.single Symbol.iPsiPsiSq (1 : ℝ) : Symbol → ℝ) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiPsiSq + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  obtain ⟨C₂, hC₂, h2⟩ := hairerIPsiPsiSqField_semigroup_second_moment_le.{u} N hρ κ.2.1 κ.2.2
+  obtain ⟨C₂, hC₂, h2⟩ :=
+    hairerIPsiPsiSqField_semigroup_second_moment_le.{u} N hρ κ.property.1 κ.property.2
   obtain ⟨A, hA, hAm⟩ := hairerIPsiPsiSqField_semigroup_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₂, by positivity, ?_⟩
   intro Ω _ P W ε ξ Cst hW hε hξ hC1 hg t ht x
@@ -102,7 +104,7 @@ theorem regPi_iPsiPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 →
   obtain ⟨hint, hmom⟩ := hAm N (hairerWickConstant N ρ ε) hρ hW hε.1 hξ ht0 x
   have h2' : ∫ ω, |∫ y, parabolicSemigroup.kernel t x y *
       hairerIPsiPsiSqField N ξ (hairerWickConstant N ρ ε) x ω y| ^ 2 ∂P ≤
-      C₂ * (t ^ (1 / 4 : ℝ)) ^ (2 * (1 / 2 - 3 * κ.1) + κ.1) := by
+      C₂ * (t ^ (1 / 4 : ℝ)) ^ (2 * (1 / 2 - 3 * κ.val) + κ.val) := by
     simpa only [sq_abs] using h2 hW hε hξ ht0 ht1 x
   refine regPi_lintegral_enorm_pow_le_core_real
     (F := fun ω => hairerIPsiPsiSqField N ξ (hairerWickConstant N ρ ε) x ω)
@@ -110,7 +112,7 @@ theorem regPi_iPsiPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 →
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκb, κ.2.1]
+  linarith [hκb, κ.property.1]
 
 end RegularityStructures.Phi43
 

@@ -59,7 +59,7 @@ theorem isRCPath_envWalk {I : Type*} [MeasurableSpace I]
   · rw [ite_eq_left h]
     have hlen := envPath_len (δ := δ) (ν := ν) (h δ.copy)
     rw [← hlen.2]
-    exact (envPath ν δ).1.rc
+    exact (envPath ν δ).val.rc
   · rw [ite_eq_right h]
     intro t
     exact Filter.Eventually.of_forall fun s => rfl

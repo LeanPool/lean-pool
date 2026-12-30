@@ -63,6 +63,18 @@ Mathlib provides this as `finRotate`. Key properties we need:
 def longCycle (n : ℕ) : Perm (Fin (2 * n)) :=
   finRotate (2 * n)
 
+private theorem contractZeroOne_apply_val_local {n : ℕ} {π : Perm (Fin (2 * n + 2))}
+    (h₀ : π ⟨0, by omega⟩ = ⟨1, by omega⟩)
+    (h₁ : π ⟨1, by omega⟩ = ⟨0, by omega⟩) (x : Fin (2 * n)) :
+    (SemicircleCore.contractZeroOne π h₀ h₁ x).val =
+      (π ⟨x.val + 2, by omega⟩).val - 2 := by
+  rfl
+
+private theorem finRotate_val_local {m : ℕ} (_hm : 0 < m) (z : Fin m) :
+    (finRotate m z).val = (z.val + 1) % m := by
+  rw [finRotate_apply]
+  simp [Fin.add_def]
+
 /-- For n ≥ 1, the long cycle is a single cycle of length 2n. -/
 theorem longCycle_isCycle {n : ℕ} (hn : 1 ≤ n) :
     (longCycle n).IsCycle := by
@@ -136,7 +148,7 @@ private lemma numCycles_le_card {α : Type*} [Fintype α] [DecidableEq α] (σ :
   have h_ge := @multiset_sum_ge_two_card' σ.cycleType
     (fun c hc => Equiv.Perm.two_le_of_mem_cycleType hc)
   rw [Equiv.Perm.sum_cycleType] at h_ge
-  have h_supp : σ.support.card ≤ Fintype.card α :=
+  have h_supp : σ.supportFinset.card ≤ Fintype.card α :=
     (Finset.card_le_card (Finset.subset_univ _)).trans (by simp)
   omega
 
@@ -157,9 +169,9 @@ private lemma numCycles_eq_card_imp_one {α : Type*} [Fintype α] [DecidableEq �
   have h_ge := @multiset_sum_ge_two_card' σ.cycleType
     (fun c hc => Equiv.Perm.two_le_of_mem_cycleType hc)
   rw [Equiv.Perm.sum_cycleType] at h_ge
-  have h_supp : σ.support.card ≤ Fintype.card α :=
+  have h_supp : σ.supportFinset.card ≤ Fintype.card α :=
     (Finset.card_le_card (Finset.subset_univ _)).trans (by simp)
-  exact Equiv.Perm.support_eq_empty_iff.mp (Finset.card_eq_zero.mp (by omega))
+  exact Equiv.Perm.supportFinset_eq_empty_iff.mp (Finset.card_eq_zero.mp (by omega))
 
 /-- Swap identity: for distinct a, b, c, swap(a,c) * swap(a,b) = swap(c,b) * swap(a,c).
     This is the key conjugation identity for three-element transpositions. -/
@@ -188,10 +200,10 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
   rw [Equiv.Perm.card_fixedPoints, Equiv.Perm.card_fixedPoints,
       Equiv.Perm.sum_cycleType, Equiv.Perm.sum_cycleType]
   set τ := swap a (σ a) * σ
-  have ha_supp : a ∈ σ.support := Equiv.Perm.mem_support.mpr ha
-  have hσ_le : σ.support.card ≤ Fintype.card α :=
+  have ha_supp : a ∈ σ.supportFinset := Equiv.Perm.mem_supportFinset_iff.mpr ha
+  have hσ_le : σ.supportFinset.card ≤ Fintype.card α :=
     (Finset.card_le_card (Finset.subset_univ _)).trans (by simp)
-  have hτ_le : τ.support.card ≤ Fintype.card α :=
+  have hτ_le : τ.supportFinset.card ≤ Fintype.card α :=
     (Finset.card_le_card (Finset.subset_univ _)).trans (by simp)
   -- The cycleOf a in σ
   set c := σ.cycleOf a
@@ -201,9 +213,9 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
   have hca : c a = σ a := Equiv.Perm.cycleOf_apply_self σ a
   have ha_ne_sa : a ≠ σ a := Ne.symm ha
   -- Useful: a ∈ c.support, c a ∈ c.support
-  have ha_c_supp : a ∈ c.support := by
-    rw [Equiv.Perm.mem_support, hca]; exact ha
-  have hca_c_supp : c a ∈ c.support := Equiv.Perm.apply_mem_support.mpr ha_c_supp
+  have ha_c_supp : a ∈ c.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_iff, hca]; exact ha
+  have hca_c_supp : c a ∈ c.supportFinset := Equiv.Perm.apply_mem_supportFinset.mpr ha_c_supp
   -- Case split on σ(σ(a)) = a
   by_cases hffa : σ (σ a) = a
   · -- CASE 1: a is in a 2-cycle
@@ -228,21 +240,21 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
       have : (swap a (σ a)).IsCycle := by rw [swap_comm]; exact isCycle_swap ha
       rw [this.cycleType]
       congr 1
-      rw [swap_comm]; exact card_support_swap ha
+      rw [swap_comm]; exact card_supportFinset_swap ha
     have h2_mem : 2 ∈ σ.cycleType :=
       Multiset.mem_of_le (hc_ct ▸ Equiv.Perm.cycleType_le_of_mem_cycleFactorsFinset hc_mem)
         (Multiset.mem_singleton_self 2)
     rw [hτ_ct, hc_ct, Multiset.sub_singleton, Multiset.card_erase_of_mem h2_mem]
-    have hsa_supp : σ a ∈ σ.support := by
-      rw [Equiv.Perm.mem_support]; intro h; rw [h] at hffa; exact ha hffa
-    have hτ_support : τ.support = σ.support \ {a, σ a} := by
+    have hsa_supp : σ a ∈ σ.supportFinset := by
+      rw [Equiv.Perm.mem_supportFinset_iff]; intro h; rw [h] at hffa; exact ha hffa
+    have hτ_support : τ.supportFinset = σ.supportFinset \ {a, σ a} := by
       ext x; simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton,
-                         Equiv.Perm.mem_support]
+                         Equiv.Perm.mem_supportFinset_iff]
       constructor
       · intro hx
-        have ⟨hxs, hxne⟩ := Equiv.Perm.mem_support_swap_mul_imp_mem_support_ne
-          (Equiv.Perm.mem_support.mpr hx)
-        exact ⟨Equiv.Perm.mem_support.mp hxs,
+        have ⟨hxs, hxne⟩ := Equiv.Perm.mem_supportFinset_swap_mul_imp_mem_supportFinset_ne
+          (Equiv.Perm.mem_supportFinset_iff.mpr hx)
+        exact ⟨Equiv.Perm.mem_supportFinset_iff.mp hxs,
                fun h => h.elim (fun hxa => hxne hxa)
                                (fun hxsa => hx (show τ x = x from by
                                  subst hxsa
@@ -256,21 +268,21 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
         · rw [hσx_a, swap_apply_left]; exact Ne.symm hx_ne.2
         · rw [swap_apply_of_ne_of_ne hσx_a hσx_ne_σa]; exact hx_supp
     rw [hτ_support]
-    have hpair_sub : {a, σ a} ⊆ σ.support := by
+    have hpair_sub : {a, σ a} ⊆ σ.supportFinset := by
       intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl <;> [exact ha_supp; exact hsa_supp]
     rw [Finset.card_sdiff_of_subset hpair_sub, Finset.card_pair ha_ne_sa]
     have h1_ct : 1 ≤ σ.cycleType.card :=
       Nat.one_le_iff_ne_zero.mpr (Equiv.Perm.card_cycleType_eq_zero.not.mpr (by
         intro h; rw [h] at ha; simp at ha))
-    have h2_supp : 2 ≤ σ.support.card := by
+    have h2_supp : 2 ≤ σ.supportFinset.card := by
       calc 2 = ({a, σ a} : Finset α).card := (Finset.card_pair ha_ne_sa).symm
-        _ ≤ σ.support.card := Finset.card_le_card hpair_sub
+        _ ≤ σ.supportFinset.card := Finset.card_le_card hpair_sub
     have hpred : σ.cycleType.card.pred = σ.cycleType.card - 1 := rfl
     omega
   · -- CASE 2: a is in a cycle of length ≥ 3
-    have hτ_support : τ.support = σ.support \ {a} :=
-      Equiv.Perm.support_swap_mul_eq σ a hffa
+    have hτ_support : τ.supportFinset = σ.supportFinset \ {a} :=
+      Equiv.Perm.supportFinset_swap_mul_eq σ a hffa
     rw [hτ_support, Finset.sdiff_singleton_eq_erase, Finset.card_erase_of_mem ha_supp]
     set rest := σ * c⁻¹
     have hrest_disjoint_c : Equiv.Perm.Disjoint c rest :=
@@ -280,26 +292,26 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
       rw [hca, Equiv.Perm.cycleOf_apply_apply_self]; exact hffa
     set c' := swap a (c a) * c
     have hc'_cycle : c'.IsCycle := hc_cycle.swap_mul (by rwa [hca]) hcca
-    have hc'_support : c'.support = c.support \ {a} :=
-      Equiv.Perm.support_swap_mul_eq c a (by rwa [hca, Equiv.Perm.cycleOf_apply_apply_self])
-    have hswap_supp : (swap a (c a)).support ≤ c.support := by
+    have hc'_support : c'.supportFinset = c.supportFinset \ {a} :=
+      Equiv.Perm.supportFinset_swap_mul_eq c a (by rwa [hca, Equiv.Perm.cycleOf_apply_apply_self])
+    have hswap_supp : (swap a (c a)).supportFinset ≤ c.supportFinset := by
       intro x hx
-      rw [Equiv.Perm.mem_support] at hx
+      rw [Equiv.Perm.mem_supportFinset_iff] at hx
       by_cases hxa : x = a
       · exact hxa ▸ ha_c_supp
       · by_cases hxca : x = c a
         · exact hxca ▸ hca_c_supp
         · exact absurd (swap_apply_of_ne_of_ne hxa hxca) hx
     have hswap_rest_disjoint : Equiv.Perm.Disjoint (swap a (c a)) rest :=
-      hrest_disjoint_c.mono hswap_supp (le_refl _)
+      hrest_disjoint_c.mono_supportFinset hswap_supp (le_refl _)
     have hτ_eq : τ = rest * c' := by
       change swap a (σ a) * σ = rest * c'
       conv_lhs => rw [show σ a = c a from hca.symm]
       rw [hσ_eq, ← mul_assoc, hswap_rest_disjoint.commute.eq, mul_assoc]
     have hrest_c'_disjoint : Equiv.Perm.Disjoint rest c' := by
-      rw [Equiv.Perm.disjoint_iff_disjoint_support, hc'_support]
+      rw [Equiv.Perm.disjoint_iff_disjoint_supportFinset, hc'_support]
       exact Finset.disjoint_of_subset_right Finset.sdiff_subset
-        hrest_disjoint_c.symm.disjoint_support
+        hrest_disjoint_c.symm.disjoint_supportFinset
     have hτ_ct : τ.cycleType = rest.cycleType + c'.cycleType := by
       rw [hτ_eq]; exact hrest_c'_disjoint.cycleType_mul
     have hσ_ct : σ.cycleType = rest.cycleType + c.cycleType := by
@@ -307,7 +319,7 @@ private theorem numCycles_swap_mul_of_apply {α : Type*} [Fintype α] [Decidable
     rw [hτ_ct, hσ_ct, Multiset.card_add, Multiset.card_add,
         Equiv.Perm.card_cycleType_eq_one.mpr hc'_cycle,
         Equiv.Perm.card_cycleType_eq_one.mpr hc_cycle]
-    have h1 : 1 ≤ σ.support.card := Finset.one_le_card.mpr ⟨a, ha_supp⟩
+    have h1 : 1 ≤ σ.supportFinset.card := Finset.one_le_card.mpr ⟨a, ha_supp⟩
     omega
 
 /-- Multiplying by a transposition changes numCycles by at most 1.
@@ -400,13 +412,13 @@ private lemma numCycles_longCycle {n : ℕ} (hn : 1 ≤ n) :
     change (finRotate (2 * k + 2)).IsCycle; exact isCycle_finRotate
   rw [hcyc.cycleType, Multiset.card_singleton,
       Equiv.Perm.card_fixedPoints, hcyc.cycleType, Multiset.sum_singleton]
-  have hsup : (finRotate (2 * (k + 1))).support = Finset.univ := by
-    change (finRotate (2 * k + 2)).support = Finset.univ; exact support_finRotate
+  have hsup : (finRotate (2 * (k + 1))).supportFinset = Finset.univ := by
+    change (finRotate (2 * k + 2)).supportFinset = Finset.univ; exact supportFinset_finRotate
   rw [hsup, Finset.card_univ]; omega
 
 private lemma support_eq_univ_of_fpf {α : Type*} [Fintype α] [DecidableEq α]
-    (π : Perm α) (hfpf : ∀ x, π x ≠ x) : π.support = Finset.univ := by
-  ext x; simp only [mem_support, ne_eq, hfpf, not_false_eq_true, Finset.mem_univ]
+    (π : Perm α) (hfpf : ∀ x, π x ≠ x) : π.supportFinset = Finset.univ := by
+  ext x; simp only [mem_supportFinset_iff, ne_eq, hfpf, not_false_eq_true, Finset.mem_univ]
 
 private lemma multiset_sum_const {s : Multiset ℕ} {k : ℕ}
     (h : ∀ c ∈ s, c = k) : s.sum = k * s.card := by
@@ -443,10 +455,10 @@ private lemma pairing_swap_factorization {n : ℕ} (p : Pairing n) :
   -- Each cycle factor is a swap (support.card = 2)
   have hswap : ∀ c ∈ p.val.cycleFactorsFinset, Equiv.Perm.IsSwap c := by
     intro c hc
-    rw [← Equiv.Perm.card_support_eq_two]
+    rw [← Equiv.Perm.card_supportFinset_eq_two]
     have hc_mem := Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc
     -- c.support.card is in p.val.cycleType
-    have : c.support.card ∈ p.val.cycleType := by
+    have : c.supportFinset.card ∈ p.val.cycleType := by
       simp only [Equiv.Perm.cycleType_def, Multiset.mem_map]
       exact ⟨c, hc, rfl⟩
     exact (hall _ this).symm ▸ rfl
@@ -517,7 +529,7 @@ private lemma sign_longCycle (n : ℕ) (hn : 1 ≤ n) :
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   have h2k : 2 * (k + 1) = 2 * k + 2 := by ring
   conv_lhs => rw [h2k]
-  rw [(@isCycle_finRotate (2 * k)).sign, support_finRotate, Finset.card_univ, card_fin]
+  rw [(@isCycle_finRotate (2 * k)).sign, supportFinset_finRotate, Finset.card_univ, card_fin]
   simp only [pow_add, pow_mul, even_two, Even.neg_pow, one_pow, mul_one]
 
 private lemma sign_pairing {n : ℕ} (p : Pairing n) :
@@ -538,11 +550,11 @@ private theorem numCycles_parity_even {n : ℕ} (p : Pairing n) (hn : 1 ≤ n) :
   rw [hsign] at hct
   have hmod := neg_one_pow_parity hct.symm
   rw [Equiv.Perm.sum_cycleType] at hmod
-  have hnc_eq : numCycles σ = σ.cycleType.card + (2 * n - σ.support.card) := by
+  have hnc_eq : numCycles σ = σ.cycleType.card + (2 * n - σ.supportFinset.card) := by
     unfold Equiv.Perm.numCycles
     rw [Equiv.Perm.card_fixedPoints, card_fin, Equiv.Perm.sum_cycleType]
-  have hsupp_le : σ.support.card ≤ 2 * n :=
-    calc σ.support.card ≤ Finset.univ.card := Finset.card_le_card (Finset.subset_univ _)
+  have hsupp_le : σ.supportFinset.card ≤ 2 * n :=
+    calc σ.supportFinset.card ≤ Finset.univ.card := Finset.card_le_card (Finset.subset_univ _)
       _ = 2 * n := by simp only [Finset.card_univ, card_fin]
   have hle := p.numCycles_le
   omega
@@ -575,6 +587,58 @@ formulation because:
 /-- An adjacent pair in a pairing: a point i such that π(i) = i + 1 mod 2n. -/
 def Pairing.hasAdjacentAt {n : ℕ} (p : Pairing n) (i : Fin (2 * n)) : Prop :=
   p.val i = finRotate (2 * n) i
+
+private theorem contractZeroOne_isPairing_local {n : ℕ}
+    {π : Equiv.Perm (Fin (2 * n + 2))}
+    (h₀ : π ⟨0, by omega⟩ = ⟨1, by omega⟩)
+    (h₁ : π ⟨1, by omega⟩ = ⟨0, by omega⟩)
+    (hinv : π ^ 2 = 1)
+    (hfpf : ∀ x, π x ≠ x) :
+    let π' := SemicircleCore.contractZeroOne π h₀ h₁
+    π' ^ 2 = 1 ∧ ∀ x, π' x ≠ x := by
+  have hππ : ∀ x, π (π x) = x := by
+    intro x
+    have h : π * π = 1 := by rwa [← sq]
+    change (π * π) x = x
+    simp only [h, Equiv.Perm.coe_one, id_eq]
+  dsimp
+  have hmaps := SemicircleCore.mapsTo_remaining h₀ h₁
+  constructor
+  · apply Equiv.Perm.ext
+    intro x
+    apply Fin.ext
+    let X : Fin (2 * n + 2) := ⟨x.val + 2, by omega⟩
+    have hX : 2 ≤ (π X).val := hmaps (show X ∈ SemicircleCore.RemainingDomain n by
+      change 2 ≤ X.val
+      simp [X])
+    have hqX := contractZeroOne_apply_val_local h₀ h₁ x
+    have hqqX := contractZeroOne_apply_val_local h₀ h₁
+      (SemicircleCore.contractZeroOne π h₀ h₁ x)
+    have harg : (⟨(SemicircleCore.contractZeroOne π h₀ h₁ x).val + 2, by omega⟩ :
+        Fin (2 * n + 2)) = π X := by
+      apply Fin.ext
+      change (SemicircleCore.contractZeroOne π h₀ h₁ x).val + 2 = (π X).val
+      rw [hqX]
+      rw [show (⟨x.val + 2, by omega⟩ : Fin (2 * n + 2)) = X by rfl]
+      omega
+    rw [sq, Equiv.Perm.coe_mul, Function.comp_apply, Equiv.Perm.coe_one, id_eq]
+    rw [hqqX, harg, hππ]
+    simp [X]
+  · intro x hfix
+    let X : Fin (2 * n + 2) := ⟨x.val + 2, by omega⟩
+    have hqX := contractZeroOne_apply_val_local h₀ h₁ x
+    have hXeq : π X = X := by
+      apply Fin.ext
+      have hfixval := congrArg Fin.val hfix
+      rw [hqX] at hfixval
+      have hfixval' : (π X).val - 2 = x.val := by
+        simpa only [show (⟨x.val + 2, by omega⟩ : Fin (2 * n + 2)) = X by rfl] using hfixval
+      have hXval : X.val = x.val + 2 := by rfl
+      have hXge : 2 ≤ (π X).val := hmaps (show X ∈ SemicircleCore.RemainingDomain n by
+        change 2 ≤ X.val
+        simp [X])
+      omega
+    exact hfpf X hXeq
 
 /-- Deletion of an adjacent pair: given a pairing with π(i) = i+1,
     remove the pair {i, i+1} and reindex to get a pairing on 2(n-1) points.
@@ -633,7 +697,7 @@ noncomputable def Pairing.deleteAdjacent {n : ℕ} (p : Pairing (n + 1))
           have := congr_arg ρ.symm hfix'
           simpa [Equiv.symm_apply_apply] using this
         exact p.property.2 (ρ⁻¹ x) this
-      exact SemicircleCore.contractZeroOne_isPairing h₀' h₁' hinv hfpf⟩
+      exact contractZeroOne_isPairing_local h₀' h₁' hinv hfpf⟩
 
 /-- Recursive noncrossing predicate. -/
 def Pairing.IsNoncrossing : {n : ℕ} → Pairing n → Prop
@@ -817,26 +881,30 @@ private theorem numCycles_orbit_absorption {n : ℕ} (hn : 1 ≤ n)
         -- Compute contractZeroOne val
         have hczo_val : (SemicircleCore.contractZeroOne p' h₀ h₁ (e.symm ⟨x, hxge2⟩)).val =
             (p' x).val - 2 := by
-          unfold SemicircleCore.contractZeroOne
-          simp only [Equiv.trans_apply]
-          rw [show (SemicircleCore.shiftTwoEquiv n)
-              ((SemicircleCore.shiftTwoEquiv n).symm ⟨x, hxge2⟩) = ⟨x, hxge2⟩ from
-            (SemicircleCore.shiftTwoEquiv n).apply_symm_apply ⟨x, hxge2⟩]
-          simp [SemicircleCore.shiftTwoEquiv]
+          rw [contractZeroOne_apply_val_local]
+          have he := congr_arg Subtype.val (e.apply_symm_apply ⟨x, hxge2⟩)
+          have he' : (e.symm ⟨x, hxge2⟩).val + 2 = x.val := by
+            calc
+              (e.symm ⟨x, hxge2⟩).val + 2 =
+                  (e (e.symm ⟨x, hxge2⟩)).val.val := by rfl
+              _ = x.val := congr_arg Fin.val he
+          have harg : (⟨(e.symm ⟨x, hxge2⟩).val + 2, by omega⟩ :
+              Fin (2 * (n + 1))) = x := Fin.ext he'
+          rw [harg]
         -- Compute τ val
         have hτ_val : (τ (e.symm ⟨x, hxge2⟩)).val = ((p' x).val - 1) % (2 * n) := by
-          simp only [τ, mul_apply]
-          have hlc := finRotate_pow_apply' (show 0 < 2 * n by omega) 1
-            (SemicircleCore.contractZeroOne p' h₀ h₁ (e.symm ⟨x, hxge2⟩))
-          simp only [pow_one] at hlc
-          rw [show (longCycle n) = finRotate (2 * n) from rfl]
-          rw [congr_arg Fin.val hlc, hczo_val]
-          change ((p' x).val - 2 + 1) % (2 * n) = ((p' x).val - 1) % (2 * n)
+          change ((longCycle n * SemicircleCore.contractZeroOne p' h₀ h₁)
+              (e.symm ⟨x, hxge2⟩)).val = _
+          rw [Equiv.Perm.mul_apply]
+          rw [show longCycle n = finRotate (2 * n) from rfl,
+            finRotate_val_local (by omega : 0 < 2 * n), hczo_val]
           congr 1; omega
         -- e(z) coercion gives z.val + 2
         have he_coe : (↑(e (τ (e.symm ⟨x, hxge2⟩))) : Fin (2 * (n + 1))).val =
             (τ (e.symm ⟨x, hxge2⟩)).val + 2 := by
-          simp [SemicircleCore.shiftTwoEquiv, e]
+          change ((SemicircleCore.shiftTwoEquiv n)
+              (τ (e.symm ⟨x, hxge2⟩))).val.val = _
+          rfl
         rw [he_coe, hτ_val]
   -- Step 4: numCycles(extendDomain) = numCycles(τ) + 2
   have hext_nc : numCycles (τ.extendDomain e) = numCycles τ + 2 := by
@@ -852,7 +920,7 @@ private theorem numCycles_orbit_absorption {n : ℕ} (hn : 1 ≤ n)
     rw [hfp_ext, hfp_τ, hct]; simp only [card_fin]
     have hle : τ.cycleType.sum ≤ 2 * n := by
       rw [Equiv.Perm.sum_cycleType]
-      have := τ.support.card_le_univ; simp only [card_fin] at this; exact this
+      have := τ.supportFinset.card_le_univ; simp only [card_fin] at this; exact this
     omega
   -- Step 5: Combine
   -- From hperm_eq: numCycles(swap*σ') = numCycles(τ.extendDomain e) = numCycles(τ) + 2
@@ -989,8 +1057,8 @@ private lemma has_fixedPoint_of_maxCycles {n : ℕ} (p : Pairing (n + 1))
   have hsum := Equiv.Perm.sum_cycleType σ
   have hsum_ge := multiset_sum_ge_two_card
     (fun c hc => Equiv.Perm.two_le_of_mem_cycleType hc : ∀ c ∈ σ.cycleType, 2 ≤ c)
-  have hsupp_le : σ.support.card ≤ 2 * (n + 1) := by
-    calc σ.support.card ≤ Finset.univ.card := Finset.card_le_card (Finset.subset_univ _)
+  have hsupp_le : σ.supportFinset.card ≤ 2 * (n + 1) := by
+    calc σ.supportFinset.card ≤ Finset.univ.card := Finset.card_le_card (Finset.subset_univ _)
       _ = 2 * (n + 1) := by simp only [Finset.card_univ, card_fin]
   unfold Equiv.Perm.numCycles at h
   rw [hfp_card, card_fin, hsum] at h

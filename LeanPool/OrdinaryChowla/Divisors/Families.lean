@@ -144,7 +144,7 @@ lemma Ready.space (H : Ready D γ δ x) (hQ : 1 < Q) (hx : x = log (log Q)) :
     _ ≤ exp (7 * x / 10) * exp (3 * x / 10) := by
       have he : 50 ≤ exp (7 * x / 10) := by linarith only [H.xbig, add_one_le_exp (7 * x / 10)]
       have he' : (m : ℝ) ^ 3 ≤ exp (3 * x / 10) := by
-        rw [show 3 * x / 10 = (↑(3 : ℕ) : ℝ) * (x / 10) by norm_num; ring, exp_nat_mul]
+        rw [show 3 * x / 10 = (↑(3 : ℕ) : ℝ) * (x / 10) by norm_num; ring, exp_natCast_mul]
         exact pow_le_pow_left₀ (Nat.cast_nonneg m) (order_bound x) 3
       exact mul_le_mul he he' (by positivity) (by positivity)
     _ = log Q := by

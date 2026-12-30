@@ -196,7 +196,7 @@ theorem theorem_3_4_proof {E : Set β} {κ : Set β → ℤ} {𝒜 : Set (Set β
         have hA_eq : A = ∅ := Set.eq_empty_of_subset (h𝒜 A hA).1 hE_empty
         exact (heff_empty (hA_eq ▸ h𝒜 A hA)).elim
   -- Now `E` is nonempty.
-  have hE_ne : E.Nonempty := Set.nonempty_iff_ne_empty.2 hE_empty
+  have hE_ne : E.Nonempty := Set.ne_empty_iff_nonempty.1 hE_empty
   -- Induction on the number `N` of uncovered efficient sets.
   have hmain : ∀ (N : ℕ) (𝒜 : Set (Set β)),
       (∀ A ∈ 𝒜, IsEfficient E κ A) →
@@ -304,7 +304,7 @@ theorem theorem_3_4_proof {E : Set β} {κ : Set β → ℤ} {𝒜 : Set (Set β
                 Walk.mem_support_of_mem_edges hmem (Sym2.mem_mk_right s t₀)
               rw [Walk.support_map] at ht₀_mem
               obtain ⟨z', _, hz'_eq⟩ := List.mem_map.1 ht₀_mem
-              exact z'.2 hz'_eq
+              exact z'.property hz'_eq
             have hreach_del : (T₁.deleteEdges {s(s, t₀)}).Reachable s u :=
               ⟨(p'.map (Embedding.induce {t₀}ᶜ).toHom).toDeleteEdges {s(s, t₀)}
                 (fun e he ↦ by simp only [Set.mem_singleton_iff]; rintro rfl; exact hp_not_edge he)⟩

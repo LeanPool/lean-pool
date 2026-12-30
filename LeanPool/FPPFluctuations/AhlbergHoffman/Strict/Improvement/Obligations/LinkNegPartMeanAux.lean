@@ -40,21 +40,21 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 def Tracks (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ) (x : World π.U Λ) : Prop :=
   ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift
     -
-    (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+    (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
 
 /-- The accounting inequality of `accounting`, for the walls `W₀ = gridRoad g n 0 (true, 0)` and
 `W₁ = gridRoad g n 0 (true, 0 + 1)`, the cell `cell g k` and the square of size `3K`,
   with right side `B`. -/
 def Accounted (π : RoadPair P g n) (k : ℤ) (K : ℕ) (B : ℝ) (x : World π.U (Bool × ℤ)) : Prop :=
   ∀ (a a' : ℤ) (x₀ y₀ : ℝ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 (true, 0)) x).1.1 a)
-      ((copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).1.1 a')),
+    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 (true, 0)) x).val.1 a)
+      ((copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).val.1 a')),
     (∀ v ∈ γ.support, ∀ i : Fin 2,
       |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord (cell g k) i| ≤ 3 * (K : ℝ)) →
-    |(copyWalk π (gridRoad g n 0 (true, 0)) x).1.2 x₀ -
-      (copyWalk π (gridRoad g n 0 (true, 0)) x).1.2 a| ≤ 3 →
-    |(copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).1.2 y₀ -
-      (copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).1.2 a'| ≤ 3 →
+    |(copyWalk π (gridRoad g n 0 (true, 0)) x).val.2 x₀ -
+      (copyWalk π (gridRoad g n 0 (true, 0)) x).val.2 a| ≤ 3 →
+    |(copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).val.2 y₀ -
+      (copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).val.2 a'| ≤ 3 →
     max (-((correctedCost π (gridRoad g n 0 (true, 0)) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ +
         gaugeAt π (gridRoad g n 0 (true, 0)) x (a : ℝ) -
         gaugeAt π (gridRoad g n 0 (true, 0 + 1)) x (a' : ℝ) +
@@ -68,8 +68,8 @@ theorem negPart_link_le (π : RoadPair P g n) (k : ℤ) (x : World π.U (Bool ×
     (hx0 : Tracks π (gridRoad g n 0 (true, 0)) x) (hx1 : Tracks π (gridRoad g n 0 (true, 0 + 1)) x)
     (hβ : 0 < π.value) (B : ℝ) (hacc : Accounted π k K B x) :
     (-(link π 0 0 k x)).toENNReal ≤ ENNReal.ofReal (π.value * B) := by
-  have hcost : ∀ (a a' : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n 0 (true, 0)) x).1.1 a)
-      ((copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).1.1 a')),
+  have hcost : ∀ (a a' : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n 0 (true, 0)) x).val.1 a)
+      ((copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).val.1 a')),
       IsAdmissibleCrossing g n 0 0 k γ → -(π.value * B) ≤ linkCost π 0 0 k x a a' γ := by
     intro a a' γ hγ
     have hs := hγ.1 _ γ.start_mem_support
@@ -78,9 +78,9 @@ theorem negPart_link_le (π : RoadPair P g n) (k : ℤ) (x : World π.U (Bool ×
       (copyWalk π (gridRoad g n 0 (true, 0)) x) hx0 a hs.1
     obtain ⟨hl1, hl1'⟩ := LinkLocalityAux.band_level g n 0 (0 + 1) k hr
       (copyWalk π (gridRoad g n 0 (true, 0 + 1)) x) hx1 a' he.1
-    have hc0 : (copyWalk π (gridRoad g n 0 (true, 0)) x).1.2 (wallCenter π 0 0 k x) =
+    have hc0 : (copyWalk π (gridRoad g n 0 (true, 0)) x).val.2 (wallCenter π 0 0 k x) =
         LinkLocalityAux.wallLevel g 0 0 k := Roads.clock_cutParameter _ _
-    have hc1 : (copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).1.2 (wallCenter π 0 (0 + 1) k x) =
+    have hc1 : (copyWalk π (gridRoad g n 0 (true, 0 + 1)) x).val.2 (wallCenter π 0 (0 + 1) k x) =
         LinkLocalityAux.wallLevel g 0 (0 + 1) k := Roads.clock_cutParameter _ _
     have h := hacc a a' (wallCenter π 0 0 k x) (wallCenter π 0 (0 + 1) k x) γ
       (band_cell g n 0 k γ hγ K hK)

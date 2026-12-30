@@ -62,10 +62,10 @@ theorem tendsto_moments_compactCriticalLaw (ϑ : ℝ) (a : {a : ℝ // 0 < a})
       (nhds (∫ x : Set.Icc (0 : ℝ) 1, (x : ℝ) ^ k
         ∂(compactScalarRenewalLaw (ϑ - Real.eulerMascheroniConstant) a (by linarith) : Measure
           _))) := by
-  let b : {b : ℝ // 0 < b} := ⟨a + k, add_pos_of_pos_of_nonneg a.2 (Nat.cast_nonneg _)⟩
+  let b : {b : ℝ // 0 < b} := ⟨a + k, add_pos_of_pos_of_nonneg a.property (Nat.cast_nonneg _)⟩
   have hb : ϑ < Real.log b + Real.eulerMascheroniConstant := by
     have hlog : Real.log a ≤ Real.log b :=
-      Real.log_le_log a.2 (le_add_of_nonneg_right (Nat.cast_nonneg k))
+      Real.log_le_log a.property (le_add_of_nonneg_right (Nat.cast_nonneg k))
     linarith only [ha, hlog]
   have h := ((tendsto_log_mul_critical_gap ϑ a).mul
     (tendsto_damped_criticalRenewalMass ϑ b hb)).comp (tendsto_add_atTop_nat (renewalStart ϑ a ha))

@@ -78,8 +78,8 @@ theorem regularPiece
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (c c' tp tp' : ℕ) (v v' u u' kk : ℤ), c < c' →
           c' < γ.support.length →
-          (copyWalk π (gridRoad g n 0 (true, v)) x).1.1 u = γ.support.getD c 0 →
-          (copyWalk π (gridRoad g n 0 (true, v')) x).1.1 u' = γ.support.getD c' 0 →
+          (copyWalk π (gridRoad g n 0 (true, v)) x).val.1 u = γ.support.getD c 0 →
+          (copyWalk π (gridRoad g n 0 (true, v')) x).val.1 u' = γ.support.getD c' 0 →
           (∀ k, c ≤ k → k ≤ c' → |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 -
             rowHeight g kk| ≤ bandWidth g / 2) →
           (∀ k k', c ≤ k → k ≤ k' → k' ≤ c' →
@@ -114,8 +114,8 @@ theorem regularPiece
   subst hv'
   have hs := WallSplitIndicesAux.s_lt_real g
   have hstrip : ∀ (w : ℤ) (z : ℤ × ℤ) (b : ℤ),
-      (copyWalk π (gridRoad g n 0 (true, w)) x).1.1 b = z →
-      |abPos g n z 1 - (copyWalk π (gridRoad g n 0 (true, w)) x).1.2 (b : ℝ)| ≤ 1 := by
+      (copyWalk π (gridRoad g n 0 (true, w)) x).val.1 b = z →
+      |abPos g n z 1 - (copyWalk π (gridRoad g n 0 (true, w)) x).val.2 (b : ℝ)| ≤ 1 := by
     intro w z b hb
     have h := (hx₂ w b).2
     rw [hb] at h

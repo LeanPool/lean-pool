@@ -1393,7 +1393,7 @@ instance RFunctor.toOFunctor [R : RFunctor F] : COFE.OFunctor F where
 
 instance RFunctorContractive.toOFunctorContractive
     [RFunctorContractive F] : COFE.OFunctorContractive F where
-  map_contractive.1 := map_contractive.1
+  map_contractive.1 := map_contractive.distLater_dist
 
 end rFunctor
 
@@ -1450,14 +1450,14 @@ theorem RFunctorContractive.map_distLater {F : (∀ (α : Type _) (β : Type _),
     [COFE α₁] [COFE α₂] [COFE β₁] [COFE β₂] {n} {f₁ f₂ : α₂ -n> α₁} {g₁ g₂ : β₁ -n> β₂}
     (hf : DistLater n f₁ f₂) (hg : DistLater n g₁ g₂) (x : F α₁ β₁) :
     RFunctor.map f₁ g₁ x ≡{n}≡ RFunctor.map f₂ g₂ x :=
-  map_contractive.1 (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
+  map_contractive.distLater_dist (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
 
 theorem URFunctorContractive.map_distLater {F : (∀ (α : Type _) (β : Type _), [Iris.COFE α] →
     [Iris.COFE β] → Type _)} [URFunctorContractive F]
     [COFE α₁] [COFE α₂] [COFE β₁] [COFE β₂] {n} {f₁ f₂ : α₂ -n> α₁} {g₁ g₂ : β₁ -n> β₂}
     (hf : DistLater n f₁ f₂) (hg : DistLater n g₁ g₂) (x : F α₁ β₁) :
     URFunctor.map f₁ g₁ x ≡{n}≡ URFunctor.map f₂ g₂ x :=
-  map_contractive.1 (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
+  map_contractive.distLater_dist (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
 
 variable {F₁ F₂ : (∀ (α : Type _) (β : Type _), [Iris.COFE α] → [Iris.COFE β] → Type _)} [OFunctor
     F₂] [∀ α β, [COFE α] → [COFE β] → IsCOFE (F₂ α β)]
@@ -2997,8 +2997,8 @@ instance instRFunctorContractiveProdOF
     [RFunctorContractive F1] [RFunctorContractive F2] :
     RFunctorContractive (ProdOF F1 F2) where
   map_contractive.1 H _ :=
-    Prod.map_ne (fun _ => RFunctorContractive.map_contractive.1 H _)
-      (fun _ => RFunctorContractive.map_contractive.1 H _)
+    Prod.map_ne (fun _ => RFunctorContractive.map_contractive.distLater_dist H _)
+      (fun _ => RFunctorContractive.map_contractive.distLater_dist H _)
 
 instance instURFunctorProdOF [URFunctor F1] [URFunctor F2] : URFunctor (ProdOF F1 F2) where
   map f g := Prod.mapC (URFunctor.map f g) (URFunctor.map f g)
@@ -3012,8 +3012,8 @@ instance instURFunctorContractiveProdOF
     [URFunctorContractive F1] [URFunctorContractive F2] :
     URFunctorContractive (ProdOF F1 F2) where
   map_contractive.1 H _ :=
-    Prod.map_ne (fun _ => URFunctorContractive.map_contractive.1 H _)
-      (fun _ => URFunctorContractive.map_contractive.1 H _)
+    Prod.map_ne (fun _ => URFunctorContractive.map_contractive.distLater_dist H _)
+      (fun _ => URFunctorContractive.map_contractive.distLater_dist H _)
 
 end ProdRF
 
@@ -3034,7 +3034,7 @@ instance instRFunctorAffineOptionOF [RFunctor F] [RFunctorAffine F] :
 
 instance urFunctorContractiveOptionOF
     [RFunctorContractive F] : URFunctorContractive (OptionOF F) where
-  map_contractive.1 := COFE.OFunctorContractive.map_contractive.1
+  map_contractive.1 := COFE.OFunctorContractive.map_contractive.distLater_dist
 
 end optionOF
 

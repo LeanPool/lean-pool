@@ -171,16 +171,14 @@ theorem
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)]
     (hpThree : 3 < p)
     (c : PuncturedMarkoffSurface (ZMod p))
-    (hcube : ∀ d : ℕ, 0 < d →
-      8 * p ≤
-        (d * maximalDivisorCountSum p (d + 1)) ^ 2 →
+    (hcube : ∀ d : ℕ, 0 < d → 8 * p ≤ (d * maximalDivisorCountSum p (d + 1)) ^ 2 →
       (6 * maximalDivisorCountSum p (d + 1)) ^ 3 < d)
     (hlinear : ∀ d : ℕ,
       (d : ℝ) < (p : ℝ) ^ (5 / 6 : ℝ) →
       24 * maximalDivisorCountSum p (d + 1) * d < p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z)
     (hsign : ∀ (s : EvenSign)
@@ -204,7 +202,7 @@ theorem
       exact (by simpa [bad] using (hsign (1 : EvenSign) x).2 hxBad)
     let orderMeasure : PuncturedMarkoffSurface (ZMod p) → ℕ := fun w =>
       maximalCoordinateRotationOrder
-        (normalizedPuncturedPointNonparabolicComplement w).1
+        (normalizedPuncturedPointNonparabolicComplement w).val
     obtain ⟨z, hzBad, hzMax⟩ :=
       Finset.exists_max_image bad orderMeasure hbadNonempty
     let d := orderMeasure z
@@ -217,12 +215,12 @@ theorem
     have hdPos : 0 < d := by
       have hfirstPos : 0 <
           rotationOrder
-            (normalizedPuncturedPointNonparabolicComplement z).1.u1 :=
+            (normalizedPuncturedPointNonparabolicComplement z).val.u1 :=
         rotationOrder_pos _
       exact hfirstPos.trans_le <| by
         simpa [d, orderMeasure] using
           rotationOrder_first_le_maximalCoordinateRotationOrder
-            (normalizedPuncturedPointNonparabolicComplement z).1
+            (normalizedPuncturedPointNonparabolicComplement z).val
     have hnotBaseZ : ¬ SameNormalizedComponent
         (normalizedPuncturedPointNonparabolicComplement c)
         (normalizedPuncturedPointNonparabolicComplement z) := by
@@ -235,9 +233,7 @@ theorem
       apply hnotBaseZ
       apply hlarge (normalizedPuncturedPointNonparabolicComplement z)
       simpa [d, orderMeasure] using le_of_not_gt hd
-    have hbadSmall :
-        bad.card ≤
-          (puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
+    have hbadSmall : bad.card ≤ (puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
             p (d + 1)).card := by
       apply Finset.card_le_card
       intro w hwBad
@@ -257,19 +253,15 @@ theorem
           (normalizedPuncturedPointNonparabolicComplement w)
           hlarge hwNotBase
       have hwMax := hmax w hwBad
-      have hfirst :
-          rotationOrder
-              (normalizedPuncturedPointNonparabolicComplement w).1.u1 ≤ d :=
+      have hfirst : rotationOrder (normalizedPuncturedPointNonparabolicComplement w).val.u1 ≤ d :=
         (rotationOrder_first_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointNonparabolicComplement w).1).trans hwMax
+          (normalizedPuncturedPointNonparabolicComplement w).val).trans hwMax
       have hsecond :
           rotationOrder
-              (normalizedPuncturedPointNonparabolicComplement w).1.u2 ≤ d :=
+              (normalizedPuncturedPointNonparabolicComplement w).val.u2 ≤ d :=
         (rotationOrder_second_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointNonparabolicComplement w).1).trans hwMax
-      change w ∈
-        puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
-          p (d + 1)
+          (normalizedPuncturedPointNonparabolicComplement w).val).trans hwMax
+      change w ∈ puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders p (d + 1)
       rw [
         puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders,
         mem_originalPuncturedFinsetOfNormalized_iff,
@@ -355,9 +347,9 @@ theorem
       exact hg
     have hwMax := hmax w hwBad
     change maximalCoordinateRotationOrder
-      (normalizedPuncturedPointNonparabolicComplement w).1 ≤ d at hwMax
+      (normalizedPuncturedPointNonparabolicComplement w).val ≤ d at hwMax
     rw [hwNormalized] at hwMax
-    have hincrease' : d < maximalCoordinateRotationOrder y.1 := by
+    have hincrease' : d < maximalCoordinateRotationOrder y.val := by
       simpa [d, orderMeasure] using hincrease
     exact (not_lt_of_ge hwMax) hincrease'
   intro a b

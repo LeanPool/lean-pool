@@ -57,21 +57,21 @@ theorem segment_ne_zero_of_coordinatewise_neg
     (hp : Nat.Prime p) {v w : Fin p → Real}
     (hv : ∀ i, v i < 0) (hw : ∀ i, w i < 0)
     (t : Set.Icc (0 : Real) 1) :
-    (1 - t.1) • v + t.1 • w ≠ 0 := by
+    (1 - t.val) • v + t.val • w ≠ 0 := by
   intro hzero
   let i : Fin p := ⟨0, hp.pos⟩
-  have ht0 : 0 ≤ t.1 := t.2.1
-  have ht1 : t.1 ≤ 1 := t.2.2
-  have hcoord : ((1 - t.1) • v + t.1 • w) i < 0 := by
-    change (1 - t.1) * v i + t.1 * w i < 0
-    by_cases ht : t.1 = 0
+  have ht0 : 0 ≤ t.val := t.property.1
+  have ht1 : t.val ≤ 1 := t.property.2
+  have hcoord : ((1 - t.val) • v + t.val • w) i < 0 := by
+    change (1 - t.val) * v i + t.val * w i < 0
+    by_cases ht : t.val = 0
     · rw [ht]
       simpa using hv i
-    · by_cases ht' : t.1 = 1
+    · by_cases ht' : t.val = 1
       · rw [ht']
         simpa using hw i
-      · have h0 : 0 < t.1 := lt_of_le_of_ne ht0 (Ne.symm ht)
-        have h1 : 0 < 1 - t.1 := sub_pos.mpr (lt_of_le_of_ne ht1 ht')
+      · have h0 : 0 < t.val := lt_of_le_of_ne ht0 (Ne.symm ht)
+        have h1 : 0 < 1 - t.val := sub_pos.mpr (lt_of_le_of_ne ht1 ht')
         exact add_neg (mul_neg_of_pos_of_neg h1 (hv i))
           (mul_neg_of_pos_of_neg h0 (hw i))
   have hi := congrFun hzero i
@@ -83,21 +83,21 @@ theorem segment_ne_zero_of_coordinatewise_pos
     (hp : Nat.Prime p) {v w : Fin p → Real}
     (hv : ∀ i, 0 < v i) (hw : ∀ i, 0 < w i)
     (t : Set.Icc (0 : Real) 1) :
-    (1 - t.1) • v + t.1 • w ≠ 0 := by
+    (1 - t.val) • v + t.val • w ≠ 0 := by
   intro hzero
   let i : Fin p := ⟨0, hp.pos⟩
-  have ht0 : 0 ≤ t.1 := t.2.1
-  have ht1 : t.1 ≤ 1 := t.2.2
-  have hcoord : 0 < ((1 - t.1) • v + t.1 • w) i := by
-    change 0 < (1 - t.1) * v i + t.1 * w i
-    by_cases ht : t.1 = 0
+  have ht0 : 0 ≤ t.val := t.property.1
+  have ht1 : t.val ≤ 1 := t.property.2
+  have hcoord : 0 < ((1 - t.val) • v + t.val • w) i := by
+    change 0 < (1 - t.val) * v i + t.val * w i
+    by_cases ht : t.val = 0
     · rw [ht]
       simpa using hv i
-    · by_cases ht' : t.1 = 1
+    · by_cases ht' : t.val = 1
       · rw [ht']
         simpa using hw i
-      · have h0 : 0 < t.1 := lt_of_le_of_ne ht0 (Ne.symm ht)
-        have h1 : 0 < 1 - t.1 := sub_pos.mpr (lt_of_le_of_ne ht1 ht')
+      · have h0 : 0 < t.val := lt_of_le_of_ne ht0 (Ne.symm ht)
+        have h1 : 0 < 1 - t.val := sub_pos.mpr (lt_of_le_of_ne ht1 ht')
         exact add_pos (mul_pos h1 (hv i)) (mul_pos h0 (hw i))
   have hi := congrFun hzero i
   simp only [Pi.zero_apply] at hi

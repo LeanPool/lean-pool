@@ -45,13 +45,13 @@ instance : ContractibleSpace 𝕀 := (convex_Icc (0 : ℝ) 1).contractibleSpace 
 
 /-- The straight path from `s` to `t` in the unit interval. -/
 noncomputable def seg (s t : 𝕀) : Path s t where
-  toFun x := ⟨(1 - x.1) * s.1 + x.1 * t.1, by
-    have h1 := x.2.1
-    have h2 := x.2.2
-    have h3 := s.2.1
-    have h4 := s.2.2
-    have h5 := t.2.1
-    have h6 := t.2.2
+  toFun x := ⟨(1 - x.val) * s.val + x.val * t.val, by
+    have h1 := x.property.1
+    have h2 := x.property.2
+    have h3 := s.property.1
+    have h4 := s.property.2
+    have h5 := t.property.1
+    have h6 := t.property.2
     constructor <;> nlinarith [mul_nonneg h1 h5, mul_nonneg (sub_nonneg.mpr h2) h3, mul_nonneg h1
       (sub_nonneg.mpr h6), mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr h4)]⟩
   continuous_toFun := by fun_prop
@@ -59,13 +59,13 @@ noncomputable def seg (s t : 𝕀) : Path s t where
   target' := by simp
 
 theorem seg_mem {s t : 𝕀} (hst : s ≤ t) (x : 𝕀) : seg s t x ∈ Icc s t := by
-  have h1 := x.2.1
-  have h2 := x.2.2
-  have hst' : s.1 ≤ t.1 := hst
+  have h1 := x.property.1
+  have h2 := x.property.2
+  have hst' : s.val ≤ t.val := hst
   constructor
-  · change s.1 ≤ (1 - x.1) * s.1 + x.1 * t.1
+  · change s.val ≤ (1 - x.val) * s.val + x.val * t.val
     nlinarith [mul_nonneg h1 (sub_nonneg.mpr hst')]
-  · change (1 - x.1) * s.1 + x.1 * t.1 ≤ t.1
+  · change (1 - x.val) * s.val + x.val * t.val ≤ t.val
     nlinarith [mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr hst')]
 
 /-- The part of a map of the interval from `s` to `t`. -/
@@ -232,11 +232,11 @@ theorem paths_homotopic_in_disc {Δ : Set T} (hΔ : IsClosedDisc Δ) {a b : T} (
   let q' : Path (⟨a, ha⟩ : Δ) ⟨b, hb⟩ := ⟨⟨fun t => ⟨q t, hq ⟨t, rfl⟩⟩, by fun_prop⟩, by simp, by
     simp⟩
   have h : p'.Homotopic q' := SimplyConnectedSpace.paths_homotopic _ _
-  have h2 := h.map ⟨Subtype.val, continuous_subtype_val⟩
-  have e1 : p'.map continuous_subtype_val = p := by
+  have h2 := h.map ⟨Subtype.val, continuous_subtypeVal⟩
+  have e1 : p'.map continuous_subtypeVal = p := by
     ext t
     rfl
-  have e2 : q'.map continuous_subtype_val = q := by
+  have e2 : q'.map continuous_subtypeVal = q := by
     ext t
     rfl
   have e3 := h2
@@ -264,13 +264,14 @@ theorem homotopic_of_trans_symm {a b : T} {p q : Path a b} (h : (p.trans q.symm)
   exact h2.symm.trans (h1.trans (Path.Homotopic.refl_trans q))
 
 theorem seg_injective {s t : 𝕀} (hst : s < t) : Function.Injective (seg s t) := fun x y h => by
-  have h1 : (1 - x.1) * s.1 + x.1 * t.1 = (1 - y.1) * s.1 + y.1 * t.1 := congrArg Subtype.val h
-  have h2 : (x.1 - y.1) * (t.1 - s.1) = 0 := by linarith
-  have h3 : t.1 - s.1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hst)
+  have h1 : (1 - x.val) * s.val + x.val * t.val = (1 - y.val) * s.val + y.val * t.val :=
+      congrArg Subtype.val h
+  have h2 : (x.val - y.val) * (t.val - s.val) = 0 := by linarith
+  have h3 : t.val - s.val ≠ 0 := sub_ne_zero.mpr (ne_of_gt hst)
   exact Subtype.ext (sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right h3))
 
 theorem seg_zero_one (t : 𝕀) : seg 0 1 t = t := Subtype.ext (by
-  change (1 - t.1) * (0 : ℝ) + t.1 * 1 = t.1
+  change (1 - t.val) * (0 : ℝ) + t.val * 1 = t.val
   ring)
 
 variable [T2Space T]
@@ -289,18 +290,18 @@ theorem exists_reroute (hT : IsClosedSurface T) {D F : Set T} (hD : IsClosedDisc
   obtain ⟨p₀, hp₀F, hp₀D⟩ := hm
   obtain ⟨φ₀⟩ := id hF
   let φ : Circle ≃ₜ F := (Homeomorph.mulLeft (φ₀.symm ⟨p₀, hp₀F⟩)).trans φ₀
-  have hφ1 : (φ 1).1 = p₀ := by
+  have hφ1 : (φ 1).val = p₀ := by
     simp [φ]
-  let f : C(𝕀, T) := ⟨fun x => (φ (arcParam 1 x)).1, by fun_prop⟩
+  let f : C(𝕀, T) := ⟨fun x => (φ (arcParam 1 x)).val, by fun_prop⟩
   have hf0 : f 0 = p₀ := by
-    change (φ (arcParam 1 0)).1 = p₀
+    change (φ (arcParam 1 0)).val = p₀
     rw [arcParam_zero, hφ1]
   have hf1 : f 1 = p₀ := by
-    change (φ (arcParam 1 1)).1 = p₀
+    change (φ (arcParam 1 1)).val = p₀
     rw [arcParam_one, hφ1]
   have hfinj : ∀ {s t}, f s = f t → s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0) := fun {s t} h =>
     arcParam_eq_iff 1 (φ.injective (Subtype.ext h))
-  have hfF : ∀ t, f t ∈ F := fun t => (φ (arcParam 1 t)).2
+  have hfF : ∀ t, f t ∈ F := fun t => (φ (arcParam 1 t)).property
   have hfr : ∀ x ∈ F, ∃ t, f t = x := fun x hx => by
     obtain ⟨t, ht⟩ := arcParam_surjective 1 (φ.symm ⟨x, hx⟩)
     exact ⟨t, by simp [f, ht]⟩
@@ -400,7 +401,7 @@ theorem exists_reroute (hT : IsClosedSurface T) {D F : Set T} (hD : IsClosedDisc
           exact h2 ▸ ⟨g4 ⟨h3, h4⟩, hfF _⟩
       have hend : ∀ {L : Set T} {u v : T}, IsLineWithEnds L u v → u ∈ L ∧ v ∈ L := by
         rintro L u v ⟨k, h0, h1⟩
-        exact ⟨h0 ▸ (k 0).2, h1 ▸ (k 1).2⟩
+        exact ⟨h0 ▸ (k 0).property, h1 ▸ (k 1).property⟩
       have hinter : range e ∩ P (f g.1) (f g.2) = {f g.1, f g.2} := by
         ext y
         constructor

@@ -40,7 +40,7 @@ theorem continuous_sampled_normal {m : ℕ} (ν : Space (m + 2)) :
     i) := by
     simp only [haarFrameCoordinates_apply]
     exact continuous_finsetSum _ fun j _ =>
-      (continuous_subtype_val.matrix_elem j i).mul continuous_const
+      (continuous_subtypeVal.matrix_elem j i).mul continuous_const
   exact Real.continuous_sqrt.comp (((hc (Fin.last m).castSucc).pow 2).add
     ((hc (Fin.last (m + 1))).pow 2))
 

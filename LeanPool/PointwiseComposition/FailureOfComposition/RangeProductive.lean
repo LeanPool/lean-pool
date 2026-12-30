@@ -34,6 +34,10 @@ private theorem eval_numeral_substitution {M : Type*} [ORingStructure M] [M↓[�
     (P : ArithmeticSemisentence 1) (n : ℕ) : (P/[n]).Evalb (M := M) ![] ↔ P.Evalb ![(n : M)] :=
   by simp [Semiformula.eval_substs, numeral_eq_natCast]
 
+private theorem historyPositiveFormula_val (d : ℕ) :
+    (historyPositiveFormula d).val = “s. ∃ z, 0 < z ∧ !(historyGraph d).val s z” :=
+  rfl
+
 /-- True diagonal divergence refutes the positive-history test at each standard stage. -/
 theorem historyPositive_refutable_of_divergence (d : ℕ)
     (hdiv : ¬diagonalHistoryFormula.Evalb ![d]) (n : ℕ) :
@@ -51,7 +55,7 @@ theorem historyPositive_refutable_of_divergence (d : ℕ)
     have hzero := ((guardGraph_eval d _).mp hg).1
     have hn := (history_zero_iff_no_positive d (n : M)).mp hzero
     have hP : ¬(historyPositiveFormula d).val.Evalb ![(n : M)] := by
-      simpa [historyPositiveFormula] using hn
+      simpa [historyPositiveFormula_val] using hn
     exact fun hp => hP ((eval_numeral_substitution (historyPositiveFormula d).val n).mp hp)
   exact Entailment.mdp hi (guard_pointwise_identity 𝐏𝐀 d hdiv n)
 
@@ -65,7 +69,7 @@ theorem history_absence_iff_divergence (d : ℕ) :
   simp only [models_iff, LogicalConnective.HomClass.map_iff, LogicalConnective.HomClass.map_neg,
     absenceSentence_eval]
   rw [diagonalHistory_iff d]
-  simp [historyPositiveFormula]
+  simp [historyPositiveFormula_val]
 
 theorem history_absence_unprovable (T : ArithmeticTheory) [𝐏𝐀 ≼ T] (d : ℕ)
     (hnot : T ⊬ ∼diagonalHistoryFormula/[d]) : T ⊬ absenceSentence (historyPositiveFormula d) :=

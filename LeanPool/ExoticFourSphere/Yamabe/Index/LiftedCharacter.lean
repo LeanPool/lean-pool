@@ -175,9 +175,9 @@ lemma rep_ss : Representation.IsSemisimpleRepresentation (rep k r) := by
 
 /-- The base used in `Character`, with type `E ≃L[ℝ] F`. -/
 def base : E ≃L[ℝ] F :=
-  .equivOfInverse (r.σ (unitVec 1)) (-r.ς (unitVec 1))
-    (fun _ => by simp [r.cliff _])
-    (fun _ => by simp [r.cliff' _])
+  .ofContinuousLinearMap (r.σ (unitVec 1)) (-r.ς (unitVec 1))
+    (ContinuousLinearMap.ext fun _ => by simp [r.cliff' _])
+    (ContinuousLinearMap.ext fun _ => by simp [r.cliff _])
 
 variable {r k} {χ : U → ℝ}
 

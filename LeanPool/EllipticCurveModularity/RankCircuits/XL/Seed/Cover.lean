@@ -157,7 +157,7 @@ lemma hoist_split [Fintype Q] (g : Glassy L p) (w : V L) (hp : w.p = p)
     (s : Split i (w.below i)) :
     hoist i (w.below i).atom = ∑ τ : Q, (ports τ.val w).atom := by
   ext v
-  rw [hoist_apply,V.atom_apply,Finsupp.finsetSum_apply]
+  rw [hoist_apply,V.atom_apply,sum_apply]
   split
   next e =>
     obtain ⟨τ,ht,rfl⟩ := h.ports_trans e

@@ -47,15 +47,15 @@ theorem sum_inner_deriv_eq_zero_of_weakDerivative
     have ht := hweak (testFunctionToH10 ψ)
     simp only [inner_deriv_testFunction_data_eq_integral] at ht
     have hparts (i : Fin n) :
-        (∫ x, Q i x * (∂[i] ψ.1.toFun) x ∂domainMeasure n Ω) =
+        (∫ x, Q i x * (∂[i] ψ.val.toFun) x ∂domainMeasure n Ω) =
           (-1 : ℝ) ^ α.length *
-            ∫ x, DQ i x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
-      have hcomm : ∂[i] ψ.1.toFun =
-          iteratedPartialDeriv α (φ.iteratedPartialDeriv [i]).1.toFun := by
+            ∫ x, DQ i x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
+      have hcomm : ∂[i] ψ.val.toFun =
+          iteratedPartialDeriv α (φ.iteratedPartialDeriv [i]).val.toFun := by
         have hperm : (i :: α).Perm (α ++ [i]) := by
           simpa only [List.singleton_append] using (List.perm_append_comm (l₁ := [i]) (l₂ := α))
-        have h := iteratedPartialDeriv_congr_perm_smooth φ.1.contDiff hperm
-        change (∂[i] (φ.iteratedPartialDeriv α).1.toFun) = _
+        have h := iteratedPartialDeriv_congr_perm_smooth φ.val.contDiff hperm
+        change (∂[i] (φ.iteratedPartialDeriv α).val.toFun) = _
         rw [TestFunctionOn.iteratedPartialDeriv_toFun,
           TestFunctionOn.iteratedPartialDeriv_toFun]
         simpa only [PDE.iteratedPartialDeriv_append_single, iteratedPartialDeriv,
@@ -63,7 +63,7 @@ theorem sum_inner_deriv_eq_zero_of_weakDerivative
       rw [hcomm]
       simpa only [TestFunctionOn.iteratedPartialDeriv_toFun,
         iteratedPartialDeriv] using
-          hQ i (φ.iteratedPartialDeriv [i]).1 (φ.iteratedPartialDeriv [i]).2
+          hQ i (φ.iteratedPartialDeriv [i]).val (φ.iteratedPartialDeriv [i]).property
     simp_rw [hparts] at ht
     rw [← Finset.mul_sum] at ht
     have hz := (mul_eq_zero.mp ht).resolve_left (pow_ne_zero _ (by norm_num))

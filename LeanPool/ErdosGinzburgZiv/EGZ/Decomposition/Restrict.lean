@@ -59,20 +59,20 @@ open Classical in
 /-- The convex flag obtained by retaining just the reduced nodes. -/
 noncomputable abbrev reducedFlag (Φ : FlagDecomposition p d f) : ConvexFlag where
   Node := Φ.ReducedNode
-  rank x := Φ.flag.rank x.1
-  polytope x := Φ.flag.polytope x.1
-  lattice x := Φ.flag.lattice x.1
+  rank x := Φ.flag.rank x.val
+  polytope x := Φ.flag.polytope x.val
+  lattice x := Φ.flag.lattice x.val
   transition h := Φ.flag.transition h
   transition_mem h := Φ.flag.transition_mem h
   transition_lattice h := Φ.flag.transition_lattice h
-  transition_refl x := Φ.flag.transition_refl x.1
+  transition_refl x := Φ.flag.transition_refl x.val
   transition_trans hxy hyz := Φ.flag.transition_trans hxy hyz
 
 open Classical in
 /-- The inclusion of points of the restricted flag in the original flag. -/
 def reducedPointInclusion (Φ : FlagDecomposition p d f)
     (q : Φ.reducedFlag.Point) : Φ.flag.Point :=
-  ⟨q.base.1, q.val, q.val_mem⟩
+  ⟨q.base.val, q.val, q.val_mem⟩
 
 open Classical in
 /-- A point whose base is reduced can be viewed in the restricted flag. -/
@@ -121,16 +121,16 @@ theorem convexCombination_reducedPointInclusion (Φ : FlagDecomposition p d f)
     have hs := hcomb.sum_eq_one
     simp [hz] at hs
   let s := (Finset.univ.filter fun i ↦ 0 < weight i).image
-    (fun i ↦ (points i).base.1)
+    (fun i ↦ (points i).base.val)
   have hs : s.Nonempty := by
     obtain ⟨i, hi⟩ := hpos
-    exact ⟨(points i).base.1, Finset.mem_image.mpr
+    exact ⟨(points i).base.val, Finset.mem_image.mpr
       ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩, rfl⟩⟩
   have hred : Φ.IsReducedElement (s.sup' hs id) := by
     apply Φ.isReducedElement_sup'
     intro x hx
     obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
-    exact (points i).base.2
+    exact (points i).base.property
   refine ⟨hcomb.nonnegative, hcomb.sum_eq_one, ?_, hcomb.val_eq⟩
   constructor
   · intro i hi
@@ -139,10 +139,10 @@ theorem convexCombination_reducedPointInclusion (Φ : FlagDecomposition p d f)
     have hqle : q.base ≤ (⟨s.sup' hs id, hred⟩ : Φ.ReducedNode) := by
       apply hcomb.base_isLUB.2
       intro i hi
-      exact Finset.le_sup' id (show (points i).base.1 ∈ s from
+      exact Finset.le_sup' id (show (points i).base.val ∈ s from
         Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr
           ⟨Finset.mem_univ i, hi⟩, rfl⟩)
-    apply le_trans (show q.base.1 ≤ s.sup' hs id from hqle)
+    apply le_trans (show q.base.val ≤ s.sup' hs id from hqle)
     apply Finset.sup'_le
     intro y hy
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hy
@@ -152,48 +152,48 @@ open Classical in
 /-- The original representation restricted to the reduced nodes. -/
 noncomputable def reducedRepresentation (Φ : FlagDecomposition p d f) :
     FpRepresentation p d Φ.reducedFlag where
-  space x := Φ.representation.space x.1
-  map x := Φ.representation.map x.1
+  space x := Φ.representation.space x.val
+  map x := Φ.representation.map x.val
   space_mono h := Φ.representation.space_mono h
-  map_surjective x := Φ.representation.map_surjective x.1
+  map_surjective x := Φ.representation.map_surjective x.val
   compatible h := Φ.representation.compatible h
-  lattice_eq_standard x := Φ.representation.lattice_eq_standard x.1
+  lattice_eq_standard x := Φ.representation.lattice_eq_standard x.val
 
 open Classical in
 theorem sum_reducedNode_eq (Φ : FlagDecomposition p d f) (hp : Odd p)
     (v : FpCoord p d) :
-    ∑ x : Φ.ReducedNode, Φ.localWeight x.1 v = ∑ x, Φ.localWeight x v := by
+    ∑ x : Φ.ReducedNode, Φ.localWeight x.val v = ∑ x, Φ.localWeight x v := by
   have h := Fintype.sum_subtype_add_sum_subtype
     (fun x ↦ Φ.IsReducedElement x) (fun x ↦ Φ.localWeight x v)
-  have hz : (∑ x : {x // ¬ Φ.IsReducedElement x}, Φ.localWeight x.1 v) = 0 := by
+  have hz : (∑ x : {x // ¬ Φ.IsReducedElement x}, Φ.localWeight x.val v) = 0 := by
     apply Finset.sum_eq_zero
     intro x _
-    exact Φ.localWeight_eq_zero_of_not_isReducedElement hp x.2 v
+    exact Φ.localWeight_eq_zero_of_not_isReducedElement hp x.property v
   simpa only [hz, add_zero] using h
 
 open Classical in
 theorem cumulativeWeight_reducedNode (Φ : FlagDecomposition p d f) (hp : Odd p)
     (x : Φ.ReducedNode) (v : FpCoord p d) :
     FlagDecompositionRaw.cumulativeWeight (F := Φ.reducedFlag)
-      (fun y ↦ Φ.localWeight y.1) x v = Φ.cumulativeWeight x.1 v := by
+      (fun y ↦ Φ.localWeight y.val) x v = Φ.cumulativeWeight x.val v := by
   have h := Fintype.sum_subtype_add_sum_subtype
-    (fun y ↦ Φ.IsReducedElement y) (fun y ↦ if y ≤ x.1 then Φ.localWeight y v else 0)
+    (fun y ↦ Φ.IsReducedElement y) (fun y ↦ if y ≤ x.val then Φ.localWeight y v else 0)
   have hz : (∑ y : {y // ¬ Φ.IsReducedElement y},
-      if y.1 ≤ x.1 then Φ.localWeight y.1 v else 0) = 0 := by
+      if y.val ≤ x.val then Φ.localWeight y.val v else 0) = 0 := by
     apply Finset.sum_eq_zero
     intro y _
-    simp [Φ.localWeight_eq_zero_of_not_isReducedElement hp y.2 v]
+    simp [Φ.localWeight_eq_zero_of_not_isReducedElement hp y.property v]
   simpa only [cumulativeWeight, FlagDecompositionRaw.cumulativeWeight,
     hz, add_zero, Subtype.coe_le_coe] using h
 
 open Classical in
 theorem hat_reducedNode (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (z : IntCoord (Φ.flag.rank x.1)) :
+    (x : Φ.ReducedNode) (z : IntCoord (Φ.flag.rank x.val)) :
     FlagDecompositionRaw.hat Φ.reducedRepresentation
-      (fun y ↦ Φ.localWeight y.1) x z = Φ.hat x.1 z := by
+      (fun y ↦ Φ.localWeight y.val) x z = Φ.hat x.val z := by
   unfold FlagDecompositionRaw.hat hat
   have hw : FlagDecompositionRaw.cumulativeWeight (F := Φ.reducedFlag)
-      (fun y ↦ Φ.localWeight y.1) x = Φ.cumulativeWeight x.1 :=
+      (fun y ↦ Φ.localWeight y.val) x = Φ.cumulativeWeight x.val :=
     funext (Φ.cumulativeWeight_reducedNode hp x)
   rw [hw]
   rfl
@@ -202,7 +202,7 @@ open Classical in
 theorem omegaZero_reducedPointInclusion_iff (Φ : FlagDecomposition p d f)
     (q : Φ.reducedFlag.Point) :
     q ∈ FlagDecompositionRaw.omegaZero Φ.reducedRepresentation
-        (fun x ↦ Φ.localWeight x.1) ↔
+        (fun x ↦ Φ.localWeight x.val) ↔
       Φ.reducedPointInclusion q ∈ Φ.omegaZero := Iff.rfl
 
 open Classical in
@@ -211,7 +211,7 @@ the original proper points whose bases lie in the restriction. -/
 theorem omega_reducedPointInclusion_iff (Φ : FlagDecomposition p d f)
     (q : Φ.reducedFlag.Point) :
     q ∈ FlagDecompositionRaw.omega Φ.reducedRepresentation
-        (fun x ↦ Φ.localWeight x.1) ↔
+        (fun x ↦ Φ.localWeight x.val) ↔
       Φ.reducedPointInclusion q ∈ Φ.omega := by
   constructor
   · rintro ⟨n, points, weight, hpoints, hcomb⟩
@@ -225,7 +225,7 @@ theorem omega_reducedPointInclusion_iff (Φ : FlagDecomposition p d f)
     · intro i
       exact hpoints i
     · exact Φ.convexCombination_toReducedPoint points weight
-        (Φ.reducedPointInclusion q) hred q.base.2 hcomb
+        (Φ.reducedPointInclusion q) hred q.base.property hcomb
 
 open Classical in
 /-- Restrict a decomposition to its reduced nodes.  No local mass is lost.
@@ -235,20 +235,20 @@ noncomputable abbrev reduced (Φ : FlagDecomposition p d f) (hp : Odd p) :
     FlagDecomposition p d f where
   flag := Φ.reducedFlag
   representation := Φ.reducedRepresentation
-  localWeight x := Φ.localWeight x.1
-  local_supported x := Φ.local_supported x.1
+  localWeight x := Φ.localWeight x.val
+  local_supported x := Φ.local_supported x.val
   retained_le v := by
-    change (∑ x : Φ.ReducedNode, Φ.localWeight x.1 v) ≤ f v
+    change (∑ x : Φ.ReducedNode, Φ.localWeight x.val v) ≤ f v
     rw [Φ.sum_reducedNode_eq hp]
     exact Φ.retained_le v
-  liftedSupport x := Φ.liftedSupport x.1
+  liftedSupport x := Φ.liftedSupport x.val
   liftedSupport_spec x z := by
     rw [Φ.hat_reducedNode hp]
-    exact Φ.liftedSupport_spec x.1 z
-  liftedSupport_nonempty x := Φ.liftedSupport_nonempty x.1
-  polytope_eq_liftedSupport x := Φ.polytope_eq_liftedSupport x.1
+    exact Φ.liftedSupport_spec x.val z
+  liftedSupport_nonempty x := Φ.liftedSupport_nonempty x.val
+  polytope_eq_liftedSupport x := Φ.polytope_eq_liftedSupport x.val
   faces_visible x Γ := by
-    obtain ⟨q, hq, hbase, hcoord⟩ := Φ.faces_visible x.1 Γ
+    obtain ⟨q, hq, hbase, hcoord⟩ := Φ.faces_visible x.val Γ
     have hred : Φ.IsReducedElement q.base := ⟨q, hq, rfl⟩
     refine ⟨Φ.toReducedPoint q hred, ?_, hbase, hcoord⟩
     exact (Φ.omega_reducedPointInclusion_iff _).mpr hq
@@ -256,13 +256,13 @@ noncomputable abbrev reduced (Φ : FlagDecomposition p d f) (hp : Odd p) :
 open Classical in
 @[simp]
 theorem reduced_localWeight (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) : (Φ.reduced hp).localWeight x = Φ.localWeight x.1 := rfl
+    (x : Φ.ReducedNode) : (Φ.reduced hp).localWeight x = Φ.localWeight x.val := rfl
 
 open Classical in
 @[simp]
 theorem reduced_cumulativeWeight (Φ : FlagDecomposition p d f) (hp : Odd p)
     (x : Φ.ReducedNode) :
-    (Φ.reduced hp).cumulativeWeight x = Φ.cumulativeWeight x.1 :=
+    (Φ.reduced hp).cumulativeWeight x = Φ.cumulativeWeight x.val :=
   funext (Φ.cumulativeWeight_reducedNode hp x)
 
 open Classical in
@@ -286,13 +286,13 @@ theorem card_reduced_le (Φ : FlagDecomposition p d f) (hp : Odd p) :
 open Classical in
 @[simp]
 theorem reduced_hat (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) : (Φ.reduced hp).hat x = Φ.hat x.1 :=
+    (x : Φ.ReducedNode) : (Φ.reduced hp).hat x = Φ.hat x.val :=
   funext (Φ.hat_reducedNode hp x)
 
 open Classical in
 @[simp]
 theorem reduced_gap (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) : (Φ.reduced hp).gap x = Φ.gap x.1 := by
+    (x : Φ.ReducedNode) : (Φ.reduced hp).gap x = Φ.gap x.val := by
   simp only [gap, Φ.reduced_hat hp]
 
 open Classical in
@@ -320,7 +320,7 @@ open Classical in
 theorem reduced_isReduced (Φ : FlagDecomposition p d f) (hp : Odd p) :
     (Φ.reduced hp).IsReduced := by
   intro x
-  obtain ⟨q, hq, hbase⟩ := x.2
+  obtain ⟨q, hq, hbase⟩ := x.property
   have hred : Φ.IsReducedElement q.base := ⟨q, hq, rfl⟩
   refine ⟨Φ.toReducedPoint q hred, (Φ.reduced_omega_iff hp _).mpr hq, ?_⟩
   exact Subtype.ext hbase
@@ -329,14 +329,14 @@ open Classical in
 /-- Restriction preserves the same coordinate bound at every retained node. -/
 theorem reduced_isKBounded (Φ : FlagDecomposition p d f) (hp : Odd p)
     {K : Φ.flag.Node → ℕ} (hK : Φ.IsKBounded K) :
-    (Φ.reduced hp).IsKBounded (fun x ↦ K x.1) :=
-  fun x z hz ↦ hK x.1 z hz
+    (Φ.reduced hp).IsKBounded (fun x ↦ K x.val) :=
+  fun x z hz ↦ hK x.val z hz
 
 open Classical in
 @[simp]
 theorem reduced_liftedMassOn (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (S : Set (RealCoord (Φ.flag.rank x.1))) :
-    (Φ.reduced hp).liftedMassOn x S = Φ.liftedMassOn x.1 S := by
+    (x : Φ.ReducedNode) (S : Set (RealCoord (Φ.flag.rank x.val))) :
+    (Φ.reduced hp).liftedMassOn x S = Φ.liftedMassOn x.val S := by
   unfold liftedMassOn
   rw [Φ.reduced_hat hp]
 
@@ -344,21 +344,21 @@ open Classical in
 @[simp]
 theorem reduced_isLargeElement_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
     (ε : ℝ) (x : Φ.ReducedNode) :
-    (Φ.reduced hp).IsLargeElement ε x ↔ Φ.IsLargeElement ε x.1 := by
+    (Φ.reduced hp).IsLargeElement ε x ↔ Φ.IsLargeElement ε x.val := by
   simp only [IsLargeElement, Φ.reduced_liftedMassOn hp, Φ.reduced_retainedMass hp]
 
 open Classical in
 @[simp]
 theorem reduced_isLargeFace_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (ε : ℝ) (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face) :
-    (Φ.reduced hp).IsLargeFace ε x Γ ↔ Φ.IsLargeFace ε x.1 Γ := by
+    (ε : ℝ) (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face) :
+    (Φ.reduced hp).IsLargeFace ε x Γ ↔ Φ.IsLargeFace ε x.val Γ := by
   simp only [IsLargeFace, Φ.reduced_liftedMassOn hp, Φ.reduced_retainedMass hp]
 
 open Classical in
 @[simp]
 theorem reduced_isCompleteElement_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
     (x : Φ.ReducedNode) (t : ℕ) (δ : ℝ) :
-    (Φ.reduced hp).IsCompleteElement x t δ ↔ Φ.IsCompleteElement x.1 t δ := by
+    (Φ.reduced hp).IsCompleteElement x t δ ↔ Φ.IsCompleteElement x.val t δ := by
   simp only [IsCompleteElement, Φ.reduced_cumulativeWeight hp]
   rfl
 
@@ -368,28 +368,28 @@ nodes are unchanged, so minimality is preserved. -/
 theorem reduced_isMinimal (Φ : FlagDecomposition p d f) (hp : Odd p)
     (hmin : Φ.IsMinimal) : (Φ.reduced hp).IsMinimal := by
   intro x
-  obtain ⟨hspace, hspan⟩ := hmin x.1
+  obtain ⟨hspace, hspan⟩ := hmin x.val
   refine ⟨?_, hspan⟩
   rw [Φ.reduced_cumulativeWeight hp]
   exact hspace
 
 open Classical in
 theorem reduced_pointsOnFace_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face)
+    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face)
     (q : Φ.reducedFlag.Point) :
     q ∈ (Φ.reduced hp).pointsOnFace x Γ ↔
-      Φ.reducedPointInclusion q ∈ Φ.pointsOnFace x.1 Γ := by
+      Φ.reducedPointInclusion q ∈ Φ.pointsOnFace x.val Γ := by
   change (q ∈ (Φ.reduced hp).omega ∧
       ∃ h : q.base ≤ x, q.coord h ∈ Γ.carrier) ↔
     (Φ.reducedPointInclusion q ∈ Φ.omega ∧
-      ∃ h : q.base.1 ≤ x.1, (Φ.reducedPointInclusion q).coord h ∈ Γ.carrier)
+      ∃ h : q.base.val ≤ x.val, (Φ.reducedPointInclusion q).coord h ∈ Γ.carrier)
   rw [Φ.reduced_omega_iff hp]
   rfl
 
 open Classical in
 theorem reduced_faceBases_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x y : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face) :
-    y ∈ (Φ.reduced hp).faceBases x Γ ↔ y.1 ∈ Φ.faceBases x.1 Γ := by
+    (x y : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face) :
+    y ∈ (Φ.reduced hp).faceBases x Γ ↔ y.val ∈ Φ.faceBases x.val Γ := by
   simp only [faceBases, Finset.mem_filter, Finset.mem_univ, true_and]
   constructor
   · rintro ⟨q, hq, hbase⟩
@@ -406,11 +406,11 @@ open Classical in
 /-- The face index computed after restriction is the same original node.
 Every face index is reduced, which makes it available in the restriction. -/
 theorem reduced_faceIndex_val (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face) :
-    ((Φ.reduced hp).faceIndex x Γ).1 = Φ.faceIndex x.1 Γ := by
+    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face) :
+    ((Φ.reduced hp).faceIndex x Γ).val = Φ.faceIndex x.val Γ := by
   apply le_antisymm
   · have hle : (Φ.reduced hp).faceIndex x Γ ≤
-        (⟨Φ.faceIndex x.1 Γ, Φ.isReducedElement_faceIndex x.1 Γ⟩ : Φ.ReducedNode) := by
+        (⟨Φ.faceIndex x.val Γ, Φ.isReducedElement_faceIndex x.val Γ⟩ : Φ.ReducedNode) := by
       unfold faceIndex
       apply Finset.sup'_le
       intro y hy
@@ -430,23 +430,23 @@ theorem reduced_faceIndex_val (Φ : FlagDecomposition p d f) (hp : Odd p)
 
 open Classical in
 theorem reduced_faceIndex (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face) :
+    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face) :
     (Φ.reduced hp).faceIndex x Γ =
-      (⟨Φ.faceIndex x.1 Γ, Φ.isReducedElement_faceIndex x.1 Γ⟩ : Φ.ReducedNode) :=
+      (⟨Φ.faceIndex x.val Γ, Φ.isReducedElement_faceIndex x.val Γ⟩ : Φ.ReducedNode) :=
   Subtype.ext (Φ.reduced_faceIndex_val hp x Γ)
 
 open Classical in
 @[simp]
 theorem reduced_isRealizedFace_iff (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.1).Face) :
-    (Φ.reduced hp).IsRealizedFace x Γ ↔ Φ.IsRealizedFace x.1 Γ := by
-  have hcongr (a b : Φ.flag.Node) (ha : a ≤ x.1) (hb : b ≤ x.1)
+    (x : Φ.ReducedNode) (Γ : (Φ.flag.polytope x.val).Face) :
+    (Φ.reduced hp).IsRealizedFace x Γ ↔ Φ.IsRealizedFace x.val Γ := by
+  have hcongr (a b : Φ.flag.Node) (ha : a ≤ x.val) (hb : b ≤ x.val)
       (hab : a = b) :
       (∀ q ∈ (Φ.flag.polytope a).carrier, (Φ.flag.transition ha).real q ∈ Γ.carrier) ↔
       (∀ q ∈ (Φ.flag.polytope b).carrier, (Φ.flag.transition hb).real q ∈ Γ.carrier) := by
     subst b
     rfl
-  exact hcongr _ _ ((Φ.reduced hp).faceIndex_le x Γ) (Φ.faceIndex_le x.1 Γ)
+  exact hcongr _ _ ((Φ.reduced hp).faceIndex_le x Γ) (Φ.faceIndex_le x.val Γ)
     (Φ.reduced_faceIndex_val hp x Γ)
 
 open Classical in
@@ -454,13 +454,13 @@ open Classical in
 retained node and the same parameters. -/
 theorem reduced_isComplete (Φ : FlagDecomposition p d f) (hp : Odd p)
     {T : Φ.flag.Node → ℕ} {ε δ : ℝ} (hcomplete : Φ.IsComplete T ε δ) :
-    (Φ.reduced hp).IsComplete (fun x ↦ T x.1) ε δ := by
+    (Φ.reduced hp).IsComplete (fun x ↦ T x.val) ε δ := by
   refine ⟨Φ.reduced_isMinimal hp hcomplete.1, Φ.reduced_isReduced hp, ?_, ?_⟩
   · intro x hx
-    exact (Φ.reduced_isCompleteElement_iff hp x (T x.1) δ).mpr
-      (hcomplete.2.2.1 x.1 ((Φ.reduced_isLargeElement_iff hp ε x).mp hx))
+    exact (Φ.reduced_isCompleteElement_iff hp x (T x.val) δ).mpr
+      (hcomplete.2.2.1 x.val ((Φ.reduced_isLargeElement_iff hp ε x).mp hx))
   · intro x Γ hΓ
     exact (Φ.reduced_isRealizedFace_iff hp x Γ).mpr
-      (hcomplete.2.2.2 x.1 Γ ((Φ.reduced_isLargeFace_iff hp ε x Γ).mp hΓ))
+      (hcomplete.2.2.2 x.val Γ ((Φ.reduced_isLargeFace_iff hp ε x Γ).mp hΓ))
 
 end EGZ.FlagDecomposition

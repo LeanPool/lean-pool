@@ -308,25 +308,26 @@ theorem staircase_family_event_tendsto (μ : Measure ℝ) [IsProbabilityMeasure 
     fun ω k => by
       ext y; simp only [reachBack, Wf, reachBackM, Set.mem_ofPred_eq, maskOf_false, maskOf_true]
   obtain ⟨act, hact⟩ : ∃ act : ∀ k, (Lattice → Bool) → ↥(F k) → Bool, ∀ k b j,
-      act k b j = true ↔ ((k1 ≤ k ∧ ((j.1.2.2.2.2 : ℕ) : ℝ) ≤
+      act k b j = true ↔ ((k1 ≤ k ∧ ((j.val.2.2.2.2 : ℕ) : ℝ) ≤
           8 * cstar * (k : ℝ) ^ 2 * (2 : ℝ) ^ k) ∧
-        ∀ i < j.1.2.2.2.2, b (stream a W0 L b j.1 i) = false ∧ stream a W0 L b j.1 i ∈ Qf k) :=
+        ∀ i < j.val.2.2.2.2, b (stream a W0 L b j.val i) = false ∧
+            stream a W0 L b j.val i ∈ Qf k) :=
     ⟨fun k b j => decide _, fun k b j => decide_eq_true_iff⟩
   obtain ⟨sit, hsit⟩ : ∃ sit : ∀ k, (Lattice → Bool) → ↥(F k) → Finset Lattice, ∀ k b j,
-      sit k b j = (Finset.range j.1.2.2.2.2).image (stream a W0 L b j.1) :=
-    ⟨fun k b j => (Finset.range j.1.2.2.2.2).image (stream a W0 L b j.1), fun _ _ _ => rfl⟩
+      sit k b j = (Finset.range j.val.2.2.2.2).image (stream a W0 L b j.val) :=
+    ⟨fun k b j => (Finset.range j.val.2.2.2.2).image (stream a W0 L b j.val), fun _ _ _ => rfl⟩
   have hmeas : ∀ k (j : ↥(F k)) (s : Finset Lattice),
       MeasurableSet {b : Lattice → Bool | act k b j = true ∧ sit k b j = s} := by
     intro k j s
-    by_cases hc : k1 ≤ k ∧ ((j.1.2.2.2.2 : ℕ) : ℝ) ≤ 8 * cstar * (k : ℝ) ^ 2 * (2 : ℝ) ^ k
+    by_cases hc : k1 ≤ k ∧ ((j.val.2.2.2.2 : ℕ) : ℝ) ≤ 8 * cstar * (k : ℝ) ^ 2 * (2 : ℝ) ^ k
     · have e : {b : Lattice → Bool | act k b j = true ∧ sit k b j = s} =
-          {b | (∀ i < j.1.2.2.2.2, b (stream a W0 L b j.1 i) = false ∧
-              stream a W0 L b j.1 i ∈ Qf k) ∧
-            (Finset.range j.1.2.2.2.2).image (fun i => stream a W0 L b j.1 i) = s} :=
+          {b | (∀ i < j.val.2.2.2.2, b (stream a W0 L b j.val i) = false ∧
+              stream a W0 L b j.val i ∈ Qf k) ∧
+            (Finset.range j.val.2.2.2.2).image (fun i => stream a W0 L b j.val i) = s} :=
         Set.ext fun b => by simp [hact, hsit, hc]
       rw [e]
-      exact measurableSet_stream_family (fun i b => stream a W0 L b j.1 i)
-        (fun i => measurable_stream a W0 L j.1 i) _ _ s
+      exact measurableSet_stream_family (fun i b => stream a W0 L b j.val i)
+        (fun i => measurable_stream a W0 L j.val i) _ _ s
     · have e : {b : Lattice → Bool | act k b j = true ∧ sit k b j = s} = ∅ :=
         Set.ext fun b => by simp [hact, hc]
       rw [e]; exact MeasurableSet.empty

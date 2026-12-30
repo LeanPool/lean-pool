@@ -33,13 +33,9 @@ def candidate32CompactAuxiliary2562Q6KernelsBasis (r : Fin 10) :
         Array (Matrix (Fin 3) (Fin 3) ℤ)).getD
     r.val 0
 
-/-- The candidate 32 compact auxiliary 2562 q 6 kernels weight data used in the quadratic-form
-certificates.
--/
-def candidate32CompactAuxiliary2562Q6KernelsWeight (r : Fin 204) :
-    Matrix (Fin 3) (Fin 3) ℤ :=
-  (if r.val < 102 then
-    (if r.val < 51 then
+/-- Chunk 0 of the table `candidate32CompactAuxiliary2562Q6KernelsWeight`. -/
+def candidate32CompactAuxiliary2562Q6KernelsWeightChunk0 (r : Fin 204) : Matrix (Fin 3) (Fin 3) ℤ :=
+  if r.val < 51 then
       (if r.val < 25 then
         (#[![![0, 2, 1], ![0, 1, 0], ![0, 0, 1]], ![![0, 2, 1], ![0, 1, 0], ![0, 0, 1]],
                 ![![0, 2, 1], ![0, 1, 0], ![0, 0, 1]],
@@ -150,9 +146,11 @@ def candidate32CompactAuxiliary2562Q6KernelsWeight (r : Fin 204) :
                 ![![0, 2, 4], ![0, 2, 5], ![0, 1, 3]],
                 ![![0, 2, 4], ![0, 2, 5], ![0, 1, 3]]] :
               Array (Matrix (Fin 3) (Fin 3) ℤ)).getD
-          (r.val - 76) 0))
-  else
-    (if r.val < 153 then
+          (r.val - 76) 0)
+
+/-- Chunk 1 of the table `candidate32CompactAuxiliary2562Q6KernelsWeight`. -/
+def candidate32CompactAuxiliary2562Q6KernelsWeightChunk1 (r : Fin 204) : Matrix (Fin 3) (Fin 3) ℤ :=
+  if r.val < 153 then
       (if r.val < 127 then
         (#[![![0, 1, 2], ![0, 1, 1], ![0, 2, 0]], ![![0, 1, 2], ![0, 1, 1], ![0, 2, 0]],
                 ![![0, 1, 2], ![0, 0, 2], ![0, 1, 1]],
@@ -263,7 +261,15 @@ def candidate32CompactAuxiliary2562Q6KernelsWeight (r : Fin 204) :
                 ![![0, 1, 5], ![0, 0, 2], ![0, 1, 1]],
                 ![![0, 1, 5], ![0, 0, 2], ![0, 1, 1]]] :
               Array (Matrix (Fin 3) (Fin 3) ℤ)).getD
-          (r.val - 178) 0)))
+          (r.val - 178) 0)
+
+/-- The candidate 32 compact auxiliary 2562 q 6 kernels weight data used in the quadratic-form
+certificates.
+-/
+def candidate32CompactAuxiliary2562Q6KernelsWeight (r : Fin 204) :
+    Matrix (Fin 3) (Fin 3) ℤ :=
+  (if r.val < 102 then candidate32CompactAuxiliary2562Q6KernelsWeightChunk0 r else
+    candidate32CompactAuxiliary2562Q6KernelsWeightChunk1 r)
 
 /-- The candidate 32 compact auxiliary 2562 q 6 kernels labels part 0 entry in the finite
 verification table.

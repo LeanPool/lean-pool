@@ -114,7 +114,7 @@ theorem lintegral_sq_le_measure_sq_mul_partialDeriv
       have hx := hs (subset_tsupport f ht)
       change (joinCoordinate i (y, t)) i ∈ Icc a b at hx
       simpa only [joinCoordinate_apply_same] using hx
-    have h := pow_le_pow_left'
+    have h := pow_le_pow_left
       (eLpNorm_le_measure_mul_eLpNorm_deriv hslice
         (coordinateSlice_hasCompactSupport i hc y) hsupp) 2
     rw [mul_pow, eLpNorm_two_sq hslice.continuous.aestronglyMeasurable,
@@ -196,11 +196,11 @@ noncomputable def poincareConstOne (Ω : Set (ℝ^1)) : ℝ≥0 :=
 
 private theorem poincare_testFunction (hn : 2 < n)
     (hΩbounded : Bornology.IsBounded Ω) (φΩ : TestFunctionOn n Ω) :
-    eLpNorm φΩ.1.toFun 2 volume ≤ (poincareConst n Ω : ℝ≥0∞) *
-      ∑ i : Fin n, eLpNorm (∂[i] φΩ.1.toFun) 2 volume := by
-  let u : ℝ^n → ℝ := φΩ.1.toFun
-  have hu : ContDiff ℝ 1 u := φΩ.1.contDiff.of_le (by simp)
-  have hsupp : u.support ⊆ Ω := (subset_tsupport u).trans φΩ.2
+    eLpNorm φΩ.val.toFun 2 volume ≤ (poincareConst n Ω : ℝ≥0∞) *
+      ∑ i : Fin n, eLpNorm (∂[i] φΩ.val.toFun) 2 volume := by
+  let u : ℝ^n → ℝ := φΩ.val.toFun
+  have hu : ContDiff ℝ 1 u := φΩ.val.contDiff.of_le (by simp)
+  have hsupp : u.support ⊆ Ω := (subset_tsupport u).trans φΩ.property
   have hn0 : 0 < n := lt_trans (by decide : 0 < 2) hn
   have hp_lt : ((2 : NNReal) : ℝ) < (n : ℝ) := by exact_mod_cast hn
   have hpq : ((2 : NNReal)⁻¹ : ℝ) - (n : ℝ)⁻¹ ≤ ((2 : NNReal) : ℝ)⁻¹ := by
@@ -213,22 +213,22 @@ private theorem poincare_testFunction (hn : 2 < n)
 private theorem poincare_testFunction_two {Ω : Set (ℝ^2)}
     (hΩbounded : Bornology.IsBounded Ω)
     (φΩ : TestFunctionOn 2 Ω) :
-    eLpNorm φΩ.1.toFun 2 volume ≤ (poincareConstTwo Ω : ℝ≥0∞) *
-      ∑ i : Fin 2, eLpNorm (∂[i] φΩ.1.toFun) 2 volume := by
-  let u : ℝ^2 → ℝ := φΩ.1.toFun
+    eLpNorm φΩ.val.toFun 2 volume ≤ (poincareConstTwo Ω : ℝ≥0∞) *
+      ∑ i : Fin 2, eLpNorm (∂[i] φΩ.val.toFun) 2 volume := by
+  let u : ℝ^2 → ℝ := φΩ.val.toFun
   let A : ℝ≥0∞ :=
     eLpNormLESNormFDerivOfLeConst ℝ (volume : Measure (ℝ^2)) Ω (1 : NNReal) (2 : NNReal)
   let M : ℝ≥0∞ := volume Ω ^ (1 / 2 : ℝ)
-  have hu : ContDiff ℝ 1 u := φΩ.1.contDiff.of_le (by simp)
+  have hu : ContDiff ℝ 1 u := φΩ.val.contDiff.of_le (by simp)
   have hGNS : eLpNorm u 2 volume ≤ A * ∑ i : Fin 2, eLpNorm (∂[i] u) 1 volume := by
     simpa [A, u] using SobolevSpace.Inequalities.eLpNorm_le_sum_eLpNorm_partialDeriv_of_le
-      (n := 2) (u := u) (s := Ω) hu ((subset_tsupport u).trans φΩ.2) (p := (1 : NNReal))
+      (n := 2) (u := u) (s := Ω) hu ((subset_tsupport u).trans φΩ.property) (p := (1 : NNReal))
       (q := (2 : NNReal)) (hp := by norm_num) (hp_lt := by norm_num) (hpq := by norm_num)
       (hs := hΩbounded)
   have hderiv (i : Fin 2) : eLpNorm (∂[i] u) 1 volume ≤ M * eLpNorm (∂[i] u) 2 volume := by
     have hd := hu.continuous_partialDeriv i
     have hs : (∂[i] u).support ⊆ Ω :=
-      (subset_tsupport _).trans ((PDE.tsupport_partialDeriv_subset i).trans φΩ.2)
+      (subset_tsupport _).trans ((PDE.tsupport_partialDeriv_subset i).trans φΩ.property)
     rw [← eLpNorm_restrict_eq_of_support_subset (p := 1) hd.aestronglyMeasurable hs,
       ← eLpNorm_restrict_eq_of_support_subset (p := 2) hd.aestronglyMeasurable hs]
     convert eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := volume.restrict Ω) (p := 1) (q := 2)
@@ -243,16 +243,16 @@ private theorem poincare_testFunction_two {Ω : Set (ℝ^2)}
 private theorem poincare_testFunction_one {Ω : Set (ℝ^1)}
     (hΩbounded : Bornology.IsBounded Ω)
     (φΩ : TestFunctionOn 1 Ω) :
-    eLpNorm φΩ.1.toFun 2 volume ≤ (poincareConstOne Ω : ℝ≥0∞) *
-      ∑ i : Fin 1, eLpNorm (∂[i] φΩ.1.toFun) 2 volume := by
-  let u : ℝ^1 → ℝ := φΩ.1.toFun
+    eLpNorm φΩ.val.toFun 2 volume ≤ (poincareConstOne Ω : ℝ≥0∞) *
+      ∑ i : Fin 1, eLpNorm (∂[i] φΩ.val.toFun) 2 volume := by
+  let u : ℝ^1 → ℝ := φΩ.val.toFun
   let d : ℝ^1 → ℝ := ∂[0] u
   let μΩ : Measure (ℝ^1) := domainMeasure 1 Ω
   let M : ℝ≥0∞ := volume Ω ^ (1 / 2 : ℝ)
-  have hu : ContDiff ℝ 1 u := φΩ.1.contDiff.of_le (by simp)
+  have hu : ContDiff ℝ 1 u := φΩ.val.contDiff.of_le (by simp)
   have hdcont : Continuous d := hu.continuous_partialDeriv 0
   have hdsupp : d.support ⊆ Ω :=
-    (subset_tsupport d).trans ((PDE.tsupport_partialDeriv_subset 0).trans φΩ.2)
+    (subset_tsupport d).trans ((PDE.tsupport_partialDeriv_subset 0).trans φΩ.property)
   have he := (PiLp.volume_preserving_toLp (Fin 1)).comp
     ((MeasureTheory.volume_preserving_funUnique (Fin 1) ℝ).symm _)
   have hpoint (x : ℝ^1) : ‖u x‖ₑ ≤ eLpNorm d 1 volume := by
@@ -263,7 +263,7 @@ private theorem poincare_testFunction_one {Ω : Set (ℝ^1)}
       _ ≤ ∫⁻ y in Set.Iic t, ‖deriv (u ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) y‖ₑ :=
         HasCompactSupport.eNorm_le_lintegral_Ici_deriv
           (hu.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff)
-          (φΩ.1.hasCompactSupport.comp_homeomorph
+          (φΩ.val.hasCompactSupport.comp_homeomorph
             (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.toHomeomorph) t
       _ ≤ ∫⁻ y, ‖deriv (u ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) y‖ₑ :=
         lintegral_mono' Measure.restrict_le_self le_rfl
@@ -282,7 +282,7 @@ private theorem poincare_testFunction_one {Ω : Set (ℝ^1)}
   rw [poincareConstOne, ENNReal.coe_toNNReal hΩbounded.measure_lt_top.ne, Fin.sum_univ_one]
   change eLpNorm u 2 volume ≤ volume Ω * eLpNorm d 2 volume
   calc eLpNorm u 2 volume = eLpNorm u 2 μΩ :=
-        hrestrict hu.continuous ((subset_tsupport u).trans φΩ.2) 2
+        hrestrict hu.continuous ((subset_tsupport u).trans φΩ.property) 2
     _ ≤ eLpNormEssSup u μΩ * M := by
         simpa [eLpNorm_exponent_top hu.continuous.aestronglyMeasurable, M, μΩ, domainMeasure]
           using eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := μΩ) (p := 2) (q := ∞) (by simp)
@@ -372,27 +372,27 @@ theorem norm_baseCoord_le_measure_mul_derivCoord_of_slab
   intro φ
   let U := testFunctionToH10 φ
   change ‖baseCoordCLM U‖ ≤ (volume (Icc a b)).toReal * ‖derivCoordCLM i U‖
-  have hbase : eLpNorm φ.1.toFun 2 volume = eLpNorm (baseCoordCLM U) 2
+  have hbase : eLpNorm φ.val.toFun 2 volume = eLpNorm (baseCoordCLM U) 2
       (domainMeasure (n + 1) Ω) := by
     calc
-      _ = eLpNorm φ.1.toFun 2 (domainMeasure (n + 1) Ω) :=
+      _ = eLpNorm φ.val.toFun 2 (domainMeasure (n + 1) Ω) :=
         (eLpNorm_restrict_eq_of_support_subset (μ := volume) (p := 2)
-          (f := φ.1.toFun) φ.1.contDiff.continuous.aestronglyMeasurable
-          ((subset_tsupport _).trans φ.2)).symm
+          (f := φ.val.toFun) φ.val.contDiff.continuous.aestronglyMeasurable
+          ((subset_tsupport _).trans φ.property)).symm
       _ = _ := (eLpNorm_congr_ae (baseCoordCLM_testFunction_apply_ae φ)).symm
-  have hderiv : eLpNorm (∂[i] φ.1.toFun) 2 volume = eLpNorm (derivCoordCLM i U) 2
+  have hderiv : eLpNorm (∂[i] φ.val.toFun) 2 volume = eLpNorm (derivCoordCLM i U) 2
       (domainMeasure (n + 1) Ω) := by
-    have hs : Function.support (∂[i] φ.1.toFun) ⊆ Ω :=
-      (subset_tsupport _).trans ((PDE.tsupport_partialDeriv_subset i).trans φ.2)
-    have hd : Continuous (∂[i] φ.1.toFun) :=
-      (φ.1.contDiff.of_le (by simp) : ContDiff ℝ 1 φ.1.toFun).continuous_partialDeriv i
+    have hs : Function.support (∂[i] φ.val.toFun) ⊆ Ω :=
+      (subset_tsupport _).trans ((PDE.tsupport_partialDeriv_subset i).trans φ.property)
+    have hd : Continuous (∂[i] φ.val.toFun) :=
+      (φ.val.contDiff.of_le (by simp) : ContDiff ℝ 1 φ.val.toFun).continuous_partialDeriv i
     calc
-      _ = eLpNorm (∂[i] φ.1.toFun) 2 (domainMeasure (n + 1) Ω) :=
+      _ = eLpNorm (∂[i] φ.val.toFun) 2 (domainMeasure (n + 1) Ω) :=
         (eLpNorm_restrict_eq_of_support_subset (μ := volume) (p := 2)
-          (f := ∂[i] φ.1.toFun) hd.aestronglyMeasurable hs).symm
+          (f := ∂[i] φ.val.toFun) hd.aestronglyMeasurable hs).symm
       _ = _ := (eLpNorm_congr_ae (derivCoordCLM_testFunction_apply_ae i φ)).symm
   have h := Inequalities.eLpNorm_le_measure_mul_eLpNorm_partialDeriv i
-    (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport (φ.2.trans hΩ)
+    (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport (φ.property.trans hΩ)
   simp only [← TestFunction.toFun_eq_coe] at h
   rw [hbase, hderiv] at h
   have hreal := ENNReal.toReal_mono

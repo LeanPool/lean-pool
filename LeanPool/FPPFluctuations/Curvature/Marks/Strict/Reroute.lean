@@ -136,16 +136,16 @@ LayerProblem}
       y₁ := a
       y₂ := W.y₁
       y₃ := W.y₃
-      pre := pre.1
-      mid := p.1.copy (congrArg (cutSite L j) (sub_zero a).symm) rfl
+      pre := pre.val
+      mid := p.val.copy (congrArg (cutSite L j) (sub_zero a).symm) rfl
       post := (q.append post).copy (congrArg (cutSite L ((j : ℤ) + 1)) (sub_zero W.y₁).symm) rfl
-      pre_layered := pre.2
-      mid_layered := by simpa only [IsLayeredWalk, Walk.darts_copy] using p.2
+      pre_layered := pre.property
+      mid_layered := by simpa only [IsLayeredWalk, Walk.darts_copy] using p.property
       post_layered := by
         simpa only [IsLayeredWalk, Walk.darts_copy] using
           hq.append (by omega) (by omega) hpost }
-  have hpre : kernelCost μ t ω W.pre = kernelCost μ t ω pre.1 + kernelCost μ t ω p.1 := by
-    rw [show W.pre = pre.1.append p.1 from hsplit, options_kernelCost_append]
+  have hpre : kernelCost μ t ω W.pre = kernelCost μ t ω pre.val + kernelCost μ t ω p.val := by
+    rw [show W.pre = pre.val.append p.val from hsplit, options_kernelCost_append]
   have hU : optionValue μ t L d pr J ω aux U = optionValue μ t L d pr J ω aux W := by
     simp only [U, optionValue, OptionKind.field, strict_reroute_copy_cost,
     options_kernelCost_append,
@@ -162,12 +162,13 @@ LayerProblem}
     have hh := abs_le.mp hqR
     have hz' := abs_le.mp hnear
     exact abs_le.mpr ⟨by linarith only [hh.1, hz'.1], by linarith only [hh.2, hz'.2]⟩
-  have hcut := strict_reroute_cut_le b hj p.1 q p.2 hq
+  have hcut := strict_reroute_cut_le b hj p.val q p.property hq
     (hkernel j hj' a W.y₁ ha (hpR.trans (le_add_of_nonneg_right hT))).1
     (hkernel (j + 1) hj W.y₁ W.y₂ hy (hqR.trans (le_add_of_nonneg_right hT))).1
     (hkernel j hj' a z ha hpR').2
     (hkernel (j + 1) hj z W.y₂ hz hqR').2
-  have hA := strict_arrival_le_walk (μ := μ) (t := t) (pr := pr) (J := J) (ω := ω) pre.1 pre.2
+  have hA :=
+    strict_arrival_le_walk (μ := μ) (t := t) (pr := pr) (J := J) (ω := ω) pre.val pre.property
   have hC := strict_classMin_le_charge (μ := μ) (t := t) (L := L) (pr := pr)
     (ω := ω) (i := j) (b := b) (y := a) J
   have hpost' := strict_continuation_le_walk (μ := μ) (t := t) (pr := pr) (ω := ω)

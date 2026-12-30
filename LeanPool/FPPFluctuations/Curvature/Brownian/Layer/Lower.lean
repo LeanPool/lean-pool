@@ -34,7 +34,7 @@ theorem measure_exists_layered_exit_lt_of_useful (F : Measure ℝ≥0) [IsProbab
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ c A : ℝ, 0 < c ∧ 0 < A ∧
-      ∀ (L m : ℕ), 1 ≤ L → 1 ≤ m → ∀ q : ℝ, |q| ≤ μ.1 (pt2 0 1) - 2 * ε →
+      ∀ (L m : ℕ), 1 ≤ L → 1 ≤ m → ∀ q : ℝ, |q| ≤ μ.val (pt2 0 1) - 2 * ε →
       ∀ y : ℤ, ∀ v : ℝ, 0 ≤ v →
         P {ω | ∃ w : ℤ,
           (layeredTime L 0 m ω y w : EReal) + ((-(q * ((w : ℝ) - y)) : ℝ) : EReal) <
@@ -42,7 +42,7 @@ theorem measure_exists_layered_exit_lt_of_useful (F : Measure ℝ≥0) [IsProbab
           ENNReal.ofReal (A * Real.exp (-(c * ((m : ℝ) * (L : ℝ) + v)))) := by
   obtain ⟨B, K, δ, hB, hK, hδ, htail⟩ :=
     pow_measure_exists_lower_failure F hU.assumptionW P hP μ hμ ε hε
-  let H := μ.1 (pt2 1 0)
+  let H := μ.val (pt2 1 0)
   have hH : 0 ≤ H := apply_nonneg _ _
   let A := max K (H + ε + 2 * B)
   let c := δ * min 1 B⁻¹
@@ -57,7 +57,7 @@ theorem measure_exists_layered_exit_lt_of_useful (F : Measure ℝ≥0) [IsProbab
   refine (measure_mono ?_).trans ((htail y u hu).trans ?_)
   · rintro ω ⟨w, hw⟩
     let d := (w : ℝ) - y
-    have hg : q * d ≤ (μ.1 (pt2 0 1) - 2 * ε) * |d| :=
+    have hg : q * d ≤ (μ.val (pt2 0 1) - 2 * ε) * |d| :=
       (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_right hq (abs_nonneg _))
     have ht := EReal.coe_lt_coe_iff.mp
       ((layeredProfile_ge_tilted_passageTime q ω y w).trans_lt hw)
@@ -69,13 +69,13 @@ theorem measure_exists_layered_exit_lt_of_useful (F : Measure ℝ≥0) [IsProbab
       nlinarith only [hvB, mul_le_mul_of_nonneg_left hN hB.le]
     refine ⟨((m : ℤ) * L, w - y), ?_⟩
     change (passageTime ω (vtx 0 y) (vtx ((m : ℤ) * L) (y + (w - y))) : ℝ) <
-      μ.1 (pt2 (↑((m : ℤ) * L) : ℝ) (↑(w - y) : ℝ)) -
+      μ.val (pt2 (↑((m : ℤ) * L) : ℝ) (↑(w - y) : ℝ)) -
         ε * (|(↑((m : ℤ) * L) : ℝ)| + |(↑(w - y) : ℝ)|) - B * (1 + u)
     rw [show y + (w - y) = w by ring, Int.cast_mul, Int.cast_natCast, Int.cast_natCast,
       Int.cast_sub, ← show N = (m : ℝ) * (L : ℝ) from rfl, abs_of_nonneg (zero_le_one.trans hN)]
     rw [show vtx 0 y = cutSite L 0 y by simp only [cutSite, zero_mul]]
     change (passageTime ω (cutSite L 0 y) (cutSite L m w) : ℝ) <
-      μ.1 (pt2 N d) - ε * (N + |d|) - B * (1 + u)
+      μ.val (pt2 N d) - ε * (N + |d|) - B * (1 + u)
     change (passageTime ω (cutSite L 0 y) (cutSite L m w) : ℝ) - q * d <
       ε * |d| - (A * N + v) at ht
     rw [abs_of_nonneg (zero_le_one.trans hN)] at hμlo

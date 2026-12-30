@@ -62,10 +62,10 @@ def coordSub (J : Finset (Fin n)) : Submodule F (Fin n → F) where
 
 /-- The projection onto the coordinates in `J`. -/
 def projTo (J : Finset (Fin n)) : (Fin n → F) →ₗ[F] (J → F) :=
-  LinearMap.pi fun j => LinearMap.proj (R := F) (φ := fun _ : Fin n => F) j.1
+  LinearMap.pi fun j => LinearMap.proj (R := F) (φ := fun _ : Fin n => F) j.val
 
 @[simp] theorem projTo_apply (J : Finset (Fin n)) (x : Fin n → F) (j : J) :
-    projTo J x j = x j.1 := rfl
+    projTo J x j = x j.val := rfl
 
 theorem ker_projTo (J : Finset (Fin n)) : ker (projTo (F := F) J) = coordSub J := by
   ext x
@@ -76,7 +76,7 @@ theorem surjective_projTo (J : Finset (Fin n)) : Function.Surjective (projTo (F 
   classical
   refine ⟨fun i => if h : i ∈ J then y ⟨i, h⟩ else 0, ?_⟩
   funext j
-  simp [projTo, j.2]
+  simp [projTo, j.property]
 
 theorem finrank_coordSub (J : Finset (Fin n)) :
     finrank F (coordSub (F := F) J) = n - J.card := by
@@ -149,9 +149,9 @@ theorem dimTail_le_succ (S : Submodule F (Fin n → F)) (j : ℕ) :
     have hker : ker g = Submodule.comap (S ⊓ tail (F := F) n j).subtype
         (S ⊓ tail n (j + 1)) := by
       ext x
-      have hxS : (x : Fin n → F) ∈ S := (Submodule.mem_inf.mp x.2).1
+      have hxS : (x : Fin n → F) ∈ S := (Submodule.mem_inf.mp x.property).1
       have hxT : ∀ i : Fin n, i.val < j → (x : Fin n → F) i = 0 :=
-        mem_tail.mp (Submodule.mem_inf.mp x.2).2
+        mem_tail.mp (Submodule.mem_inf.mp x.property).2
       simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.coe_subtype,
         Submodule.mem_inf, mem_tail, g, LinearMap.coe_mk, AddHom.coe_mk]
       refine ⟨fun h => ⟨hxS, fun i hi => ?_⟩, fun h => ?_⟩

@@ -26,15 +26,15 @@ namespace AVRegularity
 def classicalGradeFlux {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, NormedSpace ℝ (h i)] (D r : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (a : ℝ → Vec 2 → ∀ i, h i) (v : ι) (t : ℝ) (x : Vec 2)
     (k : Fin 2) : h v :=
   if r = 0 then
     (∑ l : Fin 2, Jm t k l • fderiv ℝ (fun y => a t y v) x (basisVec l))
-      + ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.1 - 1),
+      + ∑ d : Finset.Icc 2 D, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d t x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k) •
             orderedDerivative α (fun y => a t y v) x
   else

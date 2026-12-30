@@ -109,8 +109,8 @@ def candidate21FastShiftMask170Unit :
 def candidate21FastShiftMask170MultipleGuard (r : Fin 5244) : Bool :=
   decide (r.val % 4 ≠ 0 ∧ r.val % 23 ≠ 0)
 
-/-- The packed integer data used for candidate 21 fast shift mask 170 multiple masks. -/
-def candidate21FastShiftMask170MultipleMasks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate21FastShiftMask170MultipleMasks`. -/
+def candidate21FastShiftMask170MultipleMasksChunk0 : List ShiftMaskRow :=
   [⟨0,
       freelyPackedNat%[0xa62ac04cc68288ae04220e0a64ac00,
         0xcc680888e04224e0a668c04cc48288ae04224e0a46ac04c868288ae00224e0a6,
@@ -242,8 +242,11 @@ def candidate21FastShiftMask170MultipleMasks : List ShiftMaskRow :=
         0x0000000000000400000000000002000000000000000400000000000000000000,
         0x0000000000000000000000000000000000000000000000000000000000000000,
         0x0000000000000200000000000000000000000000000200000000040000000000,
-        0x0400002000000000000000000000400000002000000002000000000000000000]⟩,
-    ⟨6,
+        0x0400002000000000000000000000400000002000000002000000000000000000]⟩]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask170MultipleMasks`. -/
+def candidate21FastShiftMask170MultipleMasksChunk1 : List ShiftMaskRow :=
+  [⟨6,
       freelyPackedNat%[0x40000000000000000000000000000000000000000000000000000000000,
         0x0000000000000000002000000000000000400000000000000000000000000000,
         0x0000000000000000000000000000000004000000000000000020000000000000,
@@ -359,6 +362,10 @@ def candidate21FastShiftMask170MultipleMasks : List ShiftMaskRow :=
         14 × 0x0000000000000000000000000000000000000000000000000000000000000000,
         0x0000000000000000000000000002000000000000000000000000000000000000
   ]⟩]
+
+/-- The packed integer data used for candidate 21 fast shift mask 170 multiple masks. -/
+def candidate21FastShiftMask170MultipleMasks : List ShiftMaskRow :=
+  candidate21FastShiftMask170MultipleMasksChunk0 ++ candidate21FastShiftMask170MultipleMasksChunk1
 private def candidate21FastShiftMask170MultipleShiftCost (w : ℕ) :=
   168 * w ^ 2
 /-- The finite residue data for candidate 21 fast shift mask 170 multiple. -/

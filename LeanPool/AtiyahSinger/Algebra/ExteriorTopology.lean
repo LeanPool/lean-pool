@@ -88,7 +88,7 @@ theorem continuous_cliffordSymbolParity (i : ZMod 2) :
     cliffordSymbol p.1 p.2.val)
   have hinput : Continuous (fun p : V × CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i ↦
       (p.1, (p.2 : ExteriorAlgebra ℂ V))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   have hcomp := hamb.comp hinput
   apply hcomp.congr
   intro p
@@ -114,7 +114,7 @@ theorem continuous_cliffordSymbolParityEquiv_symm (i : ZMod 2) :
   simp_rw [cliffordSymbolParityEquiv_symm_apply]
   have hvec : Continuous (fun p : {v : V // v ≠ 0} ×
       CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) (i + 1) ↦ p.1.val) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hnorm : Continuous (fun p : {v : V // v ≠ 0} ×
       CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) (i + 1) ↦ (‖p.1.val‖ ^ 2 : ℂ)) :=
     (Complex.continuous_ofReal.comp hvec.norm).pow 2
@@ -125,6 +125,6 @@ theorem continuous_cliffordSymbolParityEquiv_symm (i : ZMod 2) :
   -- The same parity action is continuous before multiplying by the nonvanishing scalar.
   have haction := (continuous_cliffordSymbolParity (i + 1)).comp
     (hvec.prodMk continuous_snd)
-  exact (hnorm.inv₀ hnonzero).neg.smul (continuous_subtype_val.comp haction)
+  exact (hnorm.inv₀ hnonzero).neg.smul (continuous_subtypeVal.comp haction)
 
 end AtiyahSinger

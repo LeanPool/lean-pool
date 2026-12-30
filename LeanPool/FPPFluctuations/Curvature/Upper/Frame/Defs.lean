@@ -44,6 +44,6 @@ noncomputable def upperPenalty (μ : PtNorm 1) (mode : ScPenaltyChoice) (lam p w
     (s : ℝ) : ℝ :=
   match mode with
   | .symm M => scPenSym M lam s
-  | .asymm δ => scPenAsym (μ.1 (pt2 0 1)) δ lam p wQ (if i = 0 then 1 else -1) s
+  | .asymm δ => scPenAsym (μ.val (pt2 0 1)) δ lam p wQ (if i = 0 then 1 else -1) s
 
 end FPPCurvature
