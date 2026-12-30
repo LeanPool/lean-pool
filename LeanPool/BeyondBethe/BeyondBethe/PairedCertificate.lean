@@ -90,16 +90,26 @@ theorem selectorExponent_eq_sum_single
   ext ⟨c, j⟩
   simp only [selectorExponent_apply, FunLike.coe_sum, Finset.sum_apply,
     Finsupp.single_apply, Prod.mk.injEq, Finset.sum_boole, Nat.cast_id]
-  have hs : ({x : ι | c = h x ∧ j = x} : Finset ι) =
-      if c = h j then {j} else ∅ := by
-    ext x
-    by_cases hx : x = j
-    · subst x
-      by_cases hc : c = h j <;> simp [hc]
-    · have hjx : j ≠ x := Ne.symm hx
-      split <;> simp_all
-  rw [hs]
-  split <;> simp
+  by_cases hc : c = h j
+  · subst c
+    have hs : ({x : ι | h j = h x ∧ j = x} : Finset ι) = {j} := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      constructor
+      · intro hx
+        exact hx.2.symm
+      · intro hx
+        subst x
+        exact ⟨rfl, rfl⟩
+    rw [hs, ite_eq_left rfl, Finset.card_singleton]
+  · have hs : ({x : ι | c = h x ∧ j = x} : Finset ι) = ∅ := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+      intro hx
+      have hjx : j = x := hx.2
+      subst x
+      exact hc hx.1
+    rw [hs, ite_eq_right hc, Finset.card_empty]
 
 theorem selectorExponent_degree
     {κ ι : Type*} [Fintype κ] [DecidableEq κ]
