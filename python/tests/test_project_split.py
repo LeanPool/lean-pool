@@ -4,7 +4,13 @@ import random
 
 import pytest
 
-from lean_pool.project_split import BUILD_RATE, Split, split_project
+from lean_pool.project_split import (
+    BUILD_RATE,
+    SHARED_SECONDS,
+    Split,
+    build_items,
+    split_project,
+)
 
 HOUR = 3600.0
 
@@ -71,3 +77,46 @@ def test_random_graphs_are_divided_completely_and_repeatably(seed: int) -> None:
     assert split == split_project({n: imports[n] for n in shuffled}, seconds, 4 * HOUR)
     if split is not None:
         _check(imports, split)
+
+
+def test_projects_are_grouped_by_the_work_they_share() -> None:
+    """A cheap import may be compiled twice; an expensive one is compiled once."""
+    projects = {
+        "Library": ["Library.Heavy", "Library.Light"],
+        "Reader": ["Reader.Main"],
+        "Far": ["Far.Main"],
+        "Alone": ["Alone.Main"],
+    }
+    imports = {
+        "Library.Heavy": [],
+        "Library.Light": ["Mathlib.Order"],
+        "Reader.Main": ["Library.Heavy"],
+        "Far.Main": ["Library.Light"],
+        "Alone.Main": [],
+    }
+    seconds = dict.fromkeys(imports, 100.0) | {"Library.Heavy": SHARED_SECONDS + 1}
+    items, tail = build_items(projects, imports, seconds, dict.fromkeys(projects, HOUR))
+    assert tail == 0
+    assert {item.projects: item.seconds for item in items} == {
+        ("Library", "Reader"): SHARED_SECONDS + 201,
+        # A job with `Far` also compiles the light module.
+        ("Far",): 200,
+        ("Alone",): 100,
+    }
+    assert all(item.part == 0 for item in items)
+
+
+def test_a_large_group_is_divided_across_its_projects() -> None:
+    """Parts may hold modules of several projects, and lose none."""
+    library = [f"Library.Cert{index:02d}" for index in range(30)]
+    reader = [f"Reader.Cert{index:02d}" for index in range(30)]
+    imports: dict[str, list[str]] = {name: [] for name in library}
+    imports |= {name: [library[index]] for index, name in enumerate(reader)}
+    seconds = dict.fromkeys(imports, HOUR / 2)
+    projects = {"Library": library, "Reader": reader}
+    limits = dict.fromkeys(projects, 12 * HOUR)
+    items, tail = build_items(projects, imports, seconds, limits)
+    assert len(items) == 3 and tail == 0
+    assert {module for item in items for module in item.modules} == set(imports)
+    # Nothing is compiled twice: each reader is with the certificate it imports.
+    assert sum(item.seconds for item in items) == pytest.approx(30 * HOUR)

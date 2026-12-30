@@ -159,6 +159,14 @@ runners would not make it faster.
 | Freely290 | 210 min | 121 min | 14% |
 | TernaryGoldbach | 199 min | 104 min | 0% |
 
+Projects that import each other had a hidden cost too. A shard compiles what its
+projects import from other shards, and the planner did not count that:
+TernaryGoldbachCompletion has 6 hours of files, but imports another 12 hours' worth.
+Its shard was planned at 11 hours and would have taken 24, or 384 minutes. Projects
+that share more than 10 minutes of files are now planned as one item, which is
+divided when it is too large. For the pool of that day (265 hours) this gives 22
+shards of 188 minutes each, where the old plan had 19 with up to 384.
+
 These are predictions from the file times of CI runs, not measured jobs. Compiling a
 module twice is safe: in the last cold run
 ([46969653516](https://github.com/LeanPool/lean-pool/actions/runs/46969653516)) two

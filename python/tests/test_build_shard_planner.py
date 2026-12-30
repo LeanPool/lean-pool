@@ -706,7 +706,7 @@ def giant_pool(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     files |= {"Giant/Base": ["Mathlib.Order.Basic"]}
     files["Giant/Imports"] = [f"LeanPool.Giant.{name}" for name in certificates]
     files |= {f"Small{index}/Main": [] for index in range(6)}
-    files["Reader/Main"] = ["LeanPool.Giant.Cert00"]
+    files["Reader/Main"] = ["LeanPool.Giant.Base"]
     seconds = dict.fromkeys(files, 60.0)
     seconds |= {f"Giant/{name}": HOUR / 2 for name in certificates}
     for name, imports in files.items():
@@ -797,7 +797,7 @@ def test_projects_stay_whole_when_they_cannot_be_divided(
     [
         # Everything in the project imports it: 20 hours of compilation.
         ("LeanPool/Giant/Base.lean", "sharded"),
-        # Only the index and one other project import it.
+        # Only the index imports it.
         ("LeanPool/Giant/Cert00.lean", "single"),
         ("LeanPool/Giant/Imports.lean", "single"),
     ],
@@ -893,3 +893,24 @@ def test_recorded_times_replace_the_checked_in_cost(
     recorded.write_text(json.dumps(document))
     after = PLANNER["predicted_costs"](PLANNER["unit_sources"]())
     assert after["Giant"] == pytest.approx(42 * 60)
+
+
+def test_projects_that_share_much_work_are_planned_together(
+    giant_pool: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """TernaryGoldbachCompletion: 6 hours of its own, 12 in what it imports."""
+    follower = giant_pool / "LeanPool/Small0/Main.lean"
+    follower.write_text(
+        "".join(f"import LeanPool.Giant.Cert{index:02d}\n" for index in range(3))
+    )
+    plan = _plan(monkeypatch, capsys, root=giant_pool, COLD="true")
+    include = plan["matrix"]["include"]
+    parts = [entry["parts"] for entry in include if entry["parts"]]
+    assert sorted(parts) == [f"Giant, Small0 (part {part} of 2)" for part in (1, 2)]
+    # Its imports are in the same part, so one shard builds and validates it.
+    [holder] = [entry for entry in include if "Small0" in entry["projects"].split()]
+    built = _shard_modules(giant_pool)[holder["shard"]]
+    assert {f"LeanPool.Giant.Cert{index:02d}" for index in range(3)} <= set(built)
+    assert max(plan["shard_seconds"]) <= PLANNER["SHARD_SECONDS"]

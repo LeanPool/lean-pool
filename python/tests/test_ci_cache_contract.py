@@ -620,10 +620,11 @@ def test_shards_build_the_modules_that_the_plan_lists() -> None:
     assert handed["if"] == "steps.plan.outputs.mode == 'sharded'"
     assert handed["with"]["if-no-files-found"] == "error"
     assert names.index("Plan the build") < names.index("Hand the shards their modules")
-    # Dividing needs the imports: in every cold build, and on request.
+    # Dividing needs the imports: in every cold build, and in a dispatched run,
+    # which builds the whole pool because it has no diff.
     parser = plan["Install the pinned Lean import parser"]
     assert "cache-matched-key == ''" in parser["if"]
-    assert "inputs.force_full == true" in parser["if"]
+    assert "github.event_name == 'workflow_dispatch'" in parser["if"]
     assert names.index("Check for a warm build cache") < names.index(
         "Install the pinned Lean import parser"
     )

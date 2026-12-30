@@ -1,10 +1,12 @@
-"""Divide one large project between parallel build jobs.
+"""Divide the pool's projects into work for parallel build jobs.
 
-A job can compile a module only together with everything it imports, so a part is
-a set of modules closed under imports. Modules that two parts import are compiled
-in both. The modules near the root of the project import most of it: a part with
-one of them would be the whole project again. They form the tail, which the job
-that assembles the pool compiles once it has the parts.
+A job can compile a module only together with everything it imports, from other
+projects too. Projects that share much of that are therefore planned as one item,
+so that one job compiles the shared modules once. An item too large for a job is
+divided into parts, each a set of modules closed under imports. Modules that two
+parts import are compiled in both. The modules near the root of a project import
+most of it: a part with one of them would be the whole project again. They form the
+tail, which the job that assembles the pool compiles once it has the parts.
 """
 
 from collections.abc import Iterator, Mapping, Sequence
@@ -16,8 +18,26 @@ BUILD_RATE = 3.7
 # A module goes to the tail when it and its imports cost more than this share of
 # the project. The best share differs between projects, so each is tried.
 TAIL_SHARES = (0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 0.95)
+# Projects are planned together when one makes a job spend this many summed seconds
+# on modules of the other. Below it, compiling them twice costs less than the
+# freedom to place the projects apart.
+SHARED_SECONDS = 600.0
 # Another part takes another runner. It must shorten the build by this much.
 WORTHWHILE = 0.9
+
+
+@dataclass(frozen=True)
+class Item:
+    """Work for one job: whole projects, or one part of projects divided together.
+
+    `seconds` includes modules of other projects that the job compiles as imports.
+    """
+
+    projects: tuple[str, ...]
+    modules: tuple[str, ...]
+    seconds: float
+    part: int = 0
+    parts: int = 1
 
 
 @dataclass(frozen=True)
@@ -160,3 +180,95 @@ def split_project(
         if max(best.part_seconds) <= limit:
             break
     return best
+
+
+def _with_imports(
+    modules: Sequence[str], imports: Mapping[str, Sequence[str]]
+) -> set[str]:
+    """These modules and all that they import, directly or not."""
+    seen, queue = set(modules), list(modules)
+    while queue:
+        for name in imports[queue.pop()]:
+            if name in imports and name not in seen:
+                seen.add(name)
+                queue.append(name)
+    return seen
+
+
+def _groups(
+    projects: Mapping[str, Sequence[str]],
+    owners: Mapping[str, str],
+    closures: Mapping[str, set[str]],
+    seconds: Mapping[str, float],
+) -> list[list[str]]:
+    """Put projects together that make a job compile much of each other."""
+    leader = {name: name for name in projects}
+
+    def lead(name: str) -> str:
+        while leader[name] != name:
+            name = leader[name]
+        return name
+
+    for project in sorted(projects):
+        shared: dict[str, float] = {}
+        for module in closures[project]:
+            owner = owners.get(module, project)
+            if owner != project:
+                shared[owner] = shared.get(owner, 0.0) + seconds[module]
+        for owner in sorted(shared):
+            if shared[owner] > SHARED_SECONDS:
+                first, second = sorted((lead(project), lead(owner)))
+                leader[second] = first
+    groups: dict[str, list[str]] = {}
+    for name in sorted(projects):
+        groups.setdefault(lead(name), []).append(name)
+    return list(groups.values())
+
+
+def build_items(
+    projects: Mapping[str, Sequence[str]],
+    imports: Mapping[str, Sequence[str]],
+    seconds: Mapping[str, float],
+    limits: Mapping[str, float],
+) -> tuple[list[Item], float]:
+    """Divide projects into items that a job can build within its share.
+
+    Args:
+        projects: The modules of each project to build.
+        imports: What each module of the pool imports.
+        seconds: The build time of each module of the pool.
+        limits: For each project, the summed build seconds one job should carry.
+
+    Returns:
+        The items, and the summed seconds left to the job that assembles the pool.
+    """
+    owners = {name: project for project, names in projects.items() for name in names}
+    closures = {name: _with_imports(m, imports) for name, m in projects.items()}
+    items: list[Item] = []
+    tail = 0.0
+    for group in _groups(projects, owners, closures, seconds):
+        names = tuple(group)
+        needed = set().union(*(closures[name] for name in group))
+        graph = {module: imports[module] for module in needed}
+        limit = min(limits[name] for name in group)
+        split = split_project(graph, {m: seconds[m] for m in needed}, limit)
+        if split is None:
+            modules = tuple(module for name in group for module in projects[name])
+            total = sum(seconds[module] for module in needed)
+            items.append(Item(names, modules, total))
+            continue
+        own = {module for name in group for module in projects[name]}
+        tail += split.tail_seconds
+        items.extend(
+            Item(
+                names,
+                tuple(module for module in part if module in own),
+                cost,
+                index,
+                len(split.parts),
+            )
+            for index, (part, cost) in enumerate(
+                zip(split.parts, split.part_seconds, strict=True), start=1
+            )
+        )
+    return items, tail

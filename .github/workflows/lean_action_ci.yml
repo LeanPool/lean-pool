@@ -227,11 +227,12 @@ jobs:
           revision: ${{ steps.build-identity.outputs.revision }}
           lookup-only: true
 
-      # The planner reads the imports of a changed project, and of a large one
-      # that it divides when the whole pool is built.
+      # The planner reads the imports of a changed project, and those of the
+      # pool to divide large projects in a run that builds all of it.
       - name: Install the pinned Lean import parser
         if: >-
-          steps.build-identity.outputs.project-inputs == 'true' || inputs.force_full == true ||
+          steps.build-identity.outputs.project-inputs == 'true' ||
+          github.event_name == 'workflow_dispatch' ||
           steps.lake-cache.outputs.cache-matched-key == ''
         continue-on-error: true
         uses: ./.github/actions/install-lean

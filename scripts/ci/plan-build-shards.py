@@ -35,10 +35,11 @@ its queue group, planned from saved results, will not run those jobs.
 Everything is computed at run time from the repository tree and the diff,
 so there is no static shard assignment to maintain as the pool grows.
 Projects are the shard unit because few pool projects import each other;
-a shard compiles again what its projects import from another shard. A project
-that must compile for longer than one job should (`SHARD_SECONDS`) is divided
-into parts by its import graph (`lean_pool.project_split`), and the few modules
-that need several parts are left to the job that assembles the pool. A pull
+a shard compiles again what its projects import from another shard. Projects that
+share much of what they compile are kept together, and work that takes longer than
+one job should (`SHARD_SECONDS`) is divided into parts by its import graph
+(`lean_pool.project_split`). The few modules that need several parts are left to
+the job that assembles the pool. A pull
 request that changes a single project is sharded too when one job would take
 that long.
 Shards are balanced by predicted build cost using greedy
@@ -89,7 +90,7 @@ try:
     from yaml import YAMLError
 
     from lean_pool.build_times import load as load_build_times
-    from lean_pool.project_split import split_project
+    from lean_pool.project_split import Item, build_items
     from lean_pool.registry import combine
     from lean_pool.validation_cache import read_receipts, unvalidated_units
 except ImportError:  # The Lake cache workflow plans without the Python tooling.
@@ -644,20 +645,16 @@ def planned_shards(files: int, costs: list[float], in_seconds: bool) -> int:
     return min(SHARD_LIMIT, max(2, by_files, by_cost))
 
 
-def divided(
-    paths: list[Path], imports: dict[Path, list[str]], seconds: dict, limit: float
-) -> tuple[list[list[str]], float] | None:
-    """Divide a project's modules into parts of at most `limit` seconds.
-
-    Returns the parts and the seconds left to the assembling job, or None when
-    the project stays whole.
-    """
-    split = split_project(
-        {module_name(path): imports[path] for path in paths},
-        {module_name(path): seconds[path] for path in paths},
-        limit,
+def job_items(
+    sources: PoolSources, targets: set[str], seconds: dict[Path, float], limits: dict
+) -> tuple[list[Item], float]:
+    """Divide these units into items that a job can build within its share."""
+    return build_items(
+        {name: [module_name(path) for path in sources[name]] for name in targets},
+        {module_name(path): names for path, names in sources.imports.items()},
+        {module_name(path): cost for path, cost in seconds.items()},
+        limits,
     )
-    return split and ([list(part) for part in split.parts], split.tail_seconds)
 
 
 def sharded_plan(
@@ -674,8 +671,8 @@ def sharded_plan(
         sources: Every unit's sources.
         targets: The units to build.
         reason: Why the build is sharded.
-        limits: The units that may be divided, each with the summed build
-            seconds one job should carry.
+        limits: For each unit, the summed build seconds one job should carry.
+            None: assign whole units, whatever they cost and import.
         recompiled: The sources that Lake compiles again, by unit; the others
             cost nothing. None: all of them.
     """
@@ -684,34 +681,38 @@ def sharded_plan(
     if recompiled is not None:
         stale = {path for paths in recompiled.values() for path in paths}
         seconds = {path: cost * (path in stale) for path, cost in seconds.items()}
-    unit_costs = {n: math.fsum(seconds[p] for p in sources[n]) for n in targets}
-    modules = {name: [module_name(path) for path in sources[name]] for name in targets}
-    parts: set[str] = set()
-    tail = 0.0
-    large = [n for n in sorted(limits or {}) if unit_costs[n] > limits[n]]
-    if large and costs.in_seconds and os.environ.get("SHARD_MODULES"):
+    items, tail = None, 0.0
+    if limits and costs.in_seconds and os.environ.get("SHARD_MODULES"):
         try:
-            imports = sources.imports
+            items, tail = job_items(sources, targets, seconds, limits)
         except IMPORT_ERRORS as error:
             print(f"warning: dividing no project: {error}", file=sys.stderr)
-            large = []
-        for name in large:
-            split = divided(sources[name], imports, seconds, limits[name])
-            if split is None:
-                continue
-            del modules[name], unit_costs[name]
-            cost_of = {module_name(path): seconds[path] for path in sources[name]}
-            for index, part in enumerate(split[0], start=1):
-                label = f"{name} (part {index} of {len(split[0])})"
-                parts.add(label)
-                modules[label] = part
-                unit_costs[label] = math.fsum(cost_of[module] for module in part)
-            tail += split[1]
-            reason += f"; {name} in {len(split[0])} parts"
+    if items is None:
+        items = [
+            Item(
+                (name,),
+                tuple(module_name(path) for path in sources[name]),
+                math.fsum(seconds[path] for path in sources[name]),
+            )
+            for name in sorted(targets)
+        ]
+    labels = {item_label(item): item for item in items}
     files = sum(len(sources[name]) for name in targets)
-    count = planned_shards(files, list(unit_costs.values()), costs.in_seconds)
-    shards = assign_shards(unit_costs, count)
-    members = {f"{i:02d}": sorted(names) for i, (_, names) in enumerate(shards)}
+    count = planned_shards(files, [item.seconds for item in items], costs.in_seconds)
+    shards = assign_shards({name: i.seconds for name, i in labels.items()}, count)
+    members = {
+        f"{index:02d}": [labels[name] for name in sorted(names)]
+        for index, (_, names) in enumerate(shards)
+    }
+    # A shard validates the projects that it has completely, each project once.
+    complete: dict[str, str] = {}
+    for shard, held in members.items():
+        for item in held:
+            modules = set(item.modules)
+            for name in item.projects:
+                if modules.issuperset(module_name(path) for path in sources[name]):
+                    complete.setdefault(name, shard)
+    divided = [item for item in items if item.part == 1]
     return {
         "mode": "sharded",
         "shard_count": len(shards),
@@ -719,20 +720,31 @@ def sharded_plan(
             "include": [
                 {
                     "shard": shard,
-                    "projects": " ".join(name for name in names if name not in parts),
-                    "parts": ", ".join(name for name in names if name in parts),
+                    "projects": " ".join(
+                        sorted(name for name in complete if complete[name] == shard)
+                    ),
+                    "parts": "; ".join(item_label(i) for i in held if i.part),
                 }
-                for shard, names in members.items()
+                for shard, held in members.items()
             ]
         },
         "shard_seconds": [round(load) for load, _ in shards],
         "tail_seconds": round(tail),
-        "reason": f"sharded ({len(shards)}): {reason}",
+        "reason": "; ".join(
+            [f"sharded ({len(shards)}): {reason}"]
+            + [f"{', '.join(i.projects)} in {i.parts} parts" for i in divided]
+        ),
         "modules": {
-            shard: sorted({module for name in names for module in modules[name]})
-            for shard, names in members.items()
+            shard: sorted({module for item in held for module in item.modules})
+            for shard, held in members.items()
         },
     }
+
+
+def item_label(item: Item) -> str:
+    """Name an item in the plan and the job log."""
+    names = ", ".join(item.projects)
+    return f"{names} (part {item.part} of {item.parts})" if item.part else names
 
 
 def trial_plan(sources: PoolSources) -> dict:
@@ -745,11 +757,10 @@ def trial_plan(sources: PoolSources) -> dict:
             limits = divisible(sources, costs, cheap[2:])
         except IMPORT_ERRORS as error:
             print(f"warning: trying no divided project: {error}", file=sys.stderr)
+    # The two cheapest stay whole; an item never costs more than this.
+    limits |= dict.fromkeys(cheap[:2], math.inf)
     return sharded_plan(
-        sources,
-        {*cheap[:2], *limits},
-        "try the edited workflow's jobs",
-        limits=limits,
+        sources, set(limits), "try the edited workflow's jobs", limits=limits
     )
 
 
@@ -762,7 +773,8 @@ def divisible(
     """
     for name in names:
         limit = 0.75 * costs[name]
-        if divided(sources[name], sources.imports, sources.costs.sources, limit):
+        items, _ = job_items(sources, {name}, sources.costs.sources, {name: limit})
+        if len(items) > 1:
             return {name: limit}
     return {}
 
@@ -815,7 +827,6 @@ def plan_build(changed_files: list[str]) -> dict:
     slow = recompiled is not None and not sources.costs.fits_one_job(recompiled)
     if slow or needs_shards(targets, file_counts):
         targets |= (recompiled or {}).keys()
-        limits = {name: limits[name] for name in targets}
         return sharded_plan(
             sources, targets, reason, limits=limits, recompiled=recompiled
         )
