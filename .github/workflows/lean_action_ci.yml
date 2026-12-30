@@ -929,7 +929,7 @@ jobs:
       # so the toolchain and the compiled dependencies (about 15 GiB) go first.
       - name: Remove Lean dependencies before saving the pool build
         id: remove-lean-dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.image-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
       - name: Save pool build
@@ -938,7 +938,7 @@ jobs:
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
-          && steps.cache.outputs.cache-hit != 'true'
+          && steps.cache.outputs.image-hit != 'true'
         uses: ./.github/actions/save-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
@@ -1554,7 +1554,7 @@ jobs:
       # so the toolchain and the compiled dependencies (about 15 GiB) go first.
       - name: Remove Lean dependencies before saving the pool build
         id: remove-lean-dependencies
-        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success' && steps.cache.outputs.image-hit != 'true'
         run: rm -rf .lake/packages ~/.elan
 
       - name: Save pool build
@@ -1563,7 +1563,7 @@ jobs:
           always() && steps.remove-build-archive.outcome == 'success'
           && steps.remove-lean-dependencies.outcome == 'success'
           && github.ref == 'refs/heads/main' && steps.compilation.outcome == 'success'
-          && steps.cache.outputs.cache-hit != 'true'
+          && steps.cache.outputs.image-hit != 'true'
         uses: ./.github/actions/save-pool-build
         with:
           revision: ${{ needs.plan.outputs.build_revision }}
