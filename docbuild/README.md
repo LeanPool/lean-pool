@@ -23,6 +23,19 @@ until API documentation and exposition both pass validation. `/SOURCE_SHA` and
 `/deployments/<commit>.txt` identify the published revision. A manual dispatch
 on another branch produces build artifacts but cannot publish Pages.
 
+Daily exposition may omit up to three projects that exceed the two-hour
+per-project limit or return unusable output after Lean exits successfully.
+Omitted projects are named in the run warnings and retried on the next run.
+Their declarations and commands are withheld even when another project imports
+them. A nonzero Lean exit or a publication-wide extraction deadline fails
+the run and leaves the previous site online.
+
+The 330-minute exposition job stops extraction by minute 285 from the start
+of its steps. The remaining 45 minutes allow the runner to save completed
+project generations and, on success, generate and upload the site. The
+two-worker allowance assumes that most projects are already cached. A cold
+run can require a retry with the saved generations.
+
 ## Incremental analysis
 
 The pinned doc-gen fork implements interproject linking from upstream

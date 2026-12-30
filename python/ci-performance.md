@@ -357,7 +357,9 @@ under `.lake/exposition-cache/v1/<project>/<fingerprint>/`. Each key covers:
 
 - All Lean sources under the project, including its entry module.
 - Local transitive imports from the entry module's Lake `.setup.json` inventory.
-- The toolchain, dependency manifest, Lake configuration, extractor, and driver.
+- The toolchain, dependency manifest, Lake configuration, and extractor.
+- The driver's version, `DRIVER_DIGEST` in `extract.py`. Editing the driver keeps the
+  saved outputs, unless the edit also changes this value.
 
 Run after `lake build LeanPool` so compiler inventories reflect the current
 source tree. A missing or malformed inventory conservatively hashes the entire
@@ -376,7 +378,30 @@ CI uploads `exposition-extraction-diagnostics`, containing per-project wall time
 cache-hit flags, and extraction logs. Local timings are in
 `.lake/exposition-timings.json`; failed process logs are retained next to the
 project's cache generations. This makes cold-run hotspots measurable without
-changing extraction semantics or skipping projects.
+changing extraction semantics.
+
+By default every project must be extracted, with no time limit; the
+verification workflow runs this way. `--project-seconds` (or
+`EXTRACT_PROJECT_SECONDS`) sets a positive, finite limit for one Lean process.
+`--max-omitted` (or `EXTRACT_MAX_OMITTED`) lets daily publication omit a limited
+number of projects that time out or return unusable output after a successful
+Lean exit. Their records are excluded from both assembled streams, including
+records produced by a successful transitive importer. Each omission appears
+in the run warnings and in the `failed` timings, and is retried on the next run.
+A nonzero Lean exit fails the run because the status alone cannot distinguish
+a project error from an extractor I/O error. Strict verification requires every
+project to succeed.
+
+The daily publisher sets a two-hour project limit and uses two workers. On a
+warm run, three stalled projects can occupy two two-hour groups; a cold run
+also has to extract the rest of the pool. On December 28, setup took 21 minutes
+and cancelled extraction was followed by a one-minute cache save. The successful
+December 22 job used roughly 17 minutes after extraction for cache saving, site
+generation, and uploads. The 330-minute job ends extraction by minute 285 from
+the start of its steps, with setup counted against that budget. If this deadline
+expires, the job saves completed generations for the next run and leaves the
+deployed site online. [December 28 job](https://github.com/LeanPool/lean-pool/actions/runs/52208052149/job/161445766033)
+[December 22 job](https://github.com/LeanPool/lean-pool/actions/runs/50952122729/job/157294482118)
 
 The local SumDifferenceExponent smoke test produced identical SHA-256 hashes
 for both output files on cold extraction, cache reuse, and forced refresh.
