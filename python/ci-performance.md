@@ -144,8 +144,10 @@ The shards of a queue run now restore what the green runs of the queued PRs
 compiled (`queue_build`, as `build` and `finalize` already did). The v4.37.0 bump
 changes 551 of 672 projects, which hold 98% of the predicted compile time.
 Lake checks every restored file against its inputs, and every check still runs.
-This needs the PR's artifact `rebase-project-build`, and no change on main to a
-project of the PR after its last green run.
+This needs the PR's artifact `rebase-project-build`, and the same pinned inputs as
+in its last green run. A project of the PR may have changed on main since: its
+edited files and those that import them are compiled again. Until December 30, 2026
+one such edit made the queue discard the PR's whole build.
 
 Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
 a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`

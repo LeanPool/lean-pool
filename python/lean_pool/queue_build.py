@@ -36,9 +36,7 @@ def candidate_runs(root: Path, repository: str, base: str, head: str) -> list[di
         if not rebase_fastpath._exists_at(root, previous, "lakefile.toml"):
             subprocess.run(["git", "fetch", "origin", previous], cwd=root, check=True)
         run = ci_validation_artifacts.successful_pr_run(repository, number, previous)
-        if run is not None and ci_pr_build.sources_match(
-            root, previous, pull["base"]["sha"]
-        ):
+        if run is not None and ci_pr_build.inputs_match(root, previous):
             result.append({"run": run, "head": previous, "base": pull["base"]["sha"]})
     return result
 
@@ -95,12 +93,14 @@ def merged_runs(root: Path, repository: str, base: str, head: str) -> list[dict]
 
 
 def reuse_build(
-    root: Path, repository: str, candidate: dict, projects: list[str], *, merged: bool
+    root: Path, repository: str, candidate: dict, projects: list[str]
 ) -> bool:
     """Install the compiled files of a run's projects, if it changed any.
 
-    A later merge can have edited a project again. Only the modules that are still
-    the same are then taken over.
+    Another merge can have edited one of the projects since. Only the modules that
+    are still the same are then taken over, and Lake compiles the edited ones and
+    those that import them. One edit must not cost a toolchain bump, which changes
+    almost every project, its whole build.
     """
     if projects:
         rebase_fastpath.restore(
@@ -108,7 +108,7 @@ def reuse_build(
             repository,
             candidate["run"],
             candidate["head"],
-            changed_sources=merged,
+            changed_sources=True,
         )
     return bool(projects)
 
@@ -163,9 +163,7 @@ def main() -> int:
             if args.receipts:
                 found = reuse_receipts(root, args.repository, candidate, projects)
             else:
-                found = reuse_build(
-                    root, args.repository, candidate, projects, merged=merged
-                )
+                found = reuse_build(root, args.repository, candidate, projects)
             reused += found
             if found:
                 LOGGER.info("Recovered queued PR outputs from run %s", candidate["run"])
