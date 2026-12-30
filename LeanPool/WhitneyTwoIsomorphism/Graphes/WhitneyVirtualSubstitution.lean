@@ -483,7 +483,7 @@ theorem whitneySubstituteVirtual_identify
             Sum.inl (α := V) (β := {w : W // w ≠ a ∧ w ≠ b}) y) ↔
             G.head (some e) = y := by
         simp only [Sum.inl.injEq]
-      split_ifs; simp_all
+      simp only [htail, hhead, ht, hh, reduceDIte]
   | inr e =>
     unfold whitneyGlueRight
     dsimp only [Sum.elim]
