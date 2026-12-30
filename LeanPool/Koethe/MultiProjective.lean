@@ -135,7 +135,8 @@ theorem IsMultiHomogeneous.smul {p : MvPolynomial (Vars N) k} {r : Fin N → ℕ
     (hp : IsMultiHomogeneous p r) (a : k) : IsMultiHomogeneous (a • p) r := by
   intro d hd
   apply hp d
-  exact right_ne_zero_of_mul (by simpa using hd)
+  exact right_ne_zero_of_mul
+    (by simpa only [ne_eq, AddMonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul] using hd)
 
 theorem IsMultiHomogeneous.mul {p q : MvPolynomial (Vars N) k} {r s : Fin N → ℕ}
     (hp : IsMultiHomogeneous p r) (hq : IsMultiHomogeneous q s) :
