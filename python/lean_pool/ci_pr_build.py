@@ -68,26 +68,6 @@ def is_ancestor(root: Path, previous: str, head: str) -> bool:
     )
 
 
-def sources_match(root: Path, previous: str, base: str) -> bool:
-    """Avoid downloading large artifacts whose tracked Lean inputs already differ."""
-    projects = rebase_fastpath._projects(root, base, previous)
-    if not all(rebase_fastpath.PROJECT.fullmatch(project) for project in projects):
-        return False
-    inputs = list(rebase_fastpath.PINNED_INPUTS)
-    for project in projects:
-        inputs.extend(
-            [f"LeanPool/{project}.lean", f":(glob)LeanPool/{project}/**/*.lean"]
-        )
-    return (
-        subprocess.run(
-            ["git", "diff", "--quiet", previous, "--", *inputs],
-            cwd=root,
-            check=False,
-        ).returncode
-        == 0
-    )
-
-
 def inputs_match(root: Path, previous: str) -> bool:
     """Avoid downloading artifacts compiled under other pinned build inputs."""
     return (

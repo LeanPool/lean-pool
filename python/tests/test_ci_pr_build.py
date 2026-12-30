@@ -18,6 +18,7 @@ from lean_pool import (
     challenges,
     ci_artifacts,
     ci_pr_build,
+    queue_build,
     rebase_fastpath,
     slim_setup,
 )
@@ -392,6 +393,26 @@ def test_changed_sources_restore_only_unchanged_modules(
     head = _commit(root, "edit source")
     _download(monkeypatch, archive, previous)
     assert ci_pr_build.restore_prior_build(root, "owner/repo", 42, "pr", head, base)
+    assert compiled.exists() == reused
+
+
+@pytest.mark.parametrize(
+    ("path", "reused"),
+    [("LeanPool/B.lean", False), ("LeanPool/B/Added.lean", True)],
+)
+def test_a_queue_group_keeps_what_another_merge_left_unchanged(
+    repository, monkeypatch, path, reused
+):
+    """One edit on main must not cost a queued toolchain bump its whole build."""
+    root, base, previous = repository
+    archive, compiled = _archive(root, base, previous)
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("module\n-- edited by another pull request\n")
+    _commit(root, "another pull request")
+    _download(monkeypatch, archive, previous)
+    candidate = {"run": 7, "head": previous, "base": base}
+    assert queue_build.reuse_build(root, "owner/repo", candidate, ["B"])
     assert compiled.exists() == reused
 
 

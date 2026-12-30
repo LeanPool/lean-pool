@@ -38,13 +38,13 @@ def test_only_owned_project_receipts_are_promoted(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "same_sources,green_run,expected",
+    "same_inputs,green_run,expected",
     [(False, 9, []), (True, None, []), (True, 9, [9])],
 )
-def test_reuse_requires_current_sources_and_a_green_pr_head(
-    tmp_path, monkeypatch, same_sources, green_run, expected
+def test_reuse_requires_current_inputs_and_a_green_pr_head(
+    tmp_path, monkeypatch, same_inputs, green_run, expected
 ):
-    """A changed proof or failed prior CI falls back to the complete ordinary build."""
+    """Changed pins or failed prior CI fall back to the complete ordinary build."""
     monkeypatch.setattr(
         queue_build.rebase_fastpath, "git", lambda *args: "Project (#123)\n"
     )
@@ -55,7 +55,7 @@ def test_reuse_requires_current_sources_and_a_green_pr_head(
     monkeypatch.setattr(queue_build.rebase_fastpath, "github_json", lambda _: pull)
     monkeypatch.setattr(queue_build.rebase_fastpath, "_exists_at", lambda *args: True)
     monkeypatch.setattr(
-        queue_build.ci_pr_build, "sources_match", lambda *args: same_sources
+        queue_build.ci_pr_build, "inputs_match", lambda *args: same_inputs
     )
     calls = []
 

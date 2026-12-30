@@ -174,7 +174,12 @@ that share more than 10 minutes of files are now planned as one item, which is
 divided when it is too large. For the pool of that day (265 hours) this gives 22
 shards of 188 minutes each, where the old plan had 19 with up to 384.
 
-These are predictions from the file times of CI runs, not measured jobs. Compiling a
+These are predictions from the file times of CI runs. One division was measured:
+BlaschkeLebesgue, 119 minutes of file times, forced into two parts. They compiled for
+11 and 20 minutes (runs
+[52650437988](https://github.com/LeanPool/lean-pool/actions/runs/52650437988) and
+[52657394637](https://github.com/LeanPool/lean-pool/actions/runs/52657394637)), and
+`finalize` compiled the 23 files left, none of them again. Compiling a
 module twice is safe: in the last cold run
 ([46969653516](https://github.com/LeanPool/lean-pool/actions/runs/46969653516)) two
 shards each compiled 3,088 modules, and `finalize` compiled nothing again.
@@ -217,8 +222,10 @@ The shards of a queue run now restore what the green runs of the queued PRs
 compiled (`queue_build`, as `build` and `finalize` already did). The v4.37.0 bump
 changes 551 of 672 projects, which hold 98% of the predicted compile time.
 Lake checks every restored file against its inputs, and every check still runs.
-This needs the PR's artifact `rebase-project-build`, and no change on main to a
-project of the PR after its last green run.
+This needs the PR's artifact `rebase-project-build`, and the same pinned inputs as
+in its last green run. A project of the PR may have changed on main since: its
+edited files and those that import them are compiled again. Until December 30, 2026
+one such edit made the queue discard the PR's whole build.
 
 Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
 a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`
