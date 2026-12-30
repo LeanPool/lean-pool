@@ -149,9 +149,10 @@ run.
 
 A push to main usually builds because it replaces a pending main run. A cold
 merge group builds even for a README-only change, so main can restore its build
-after a toolchain bump. Lean CI uses Exposition Verify's event-base comparison
-to detect when it needs to publish a PR artifact. The tested merge commit's
-first-parent diff still determines what Lean CI builds and validates.
+after a toolchain bump. The tested merge commit's first-parent diff determines
+what Lean CI builds and validates, and whether Exposition Verify runs in full.
+Lean CI also compares with the event's base when it decides whether to publish a
+PR artifact, so it can publish one that Exposition Verify does not need.
 
 ### Reading the pool once
 
@@ -354,6 +355,53 @@ for both output files on cold extraction, cache reuse, and forced refresh.
 Cache reuse took under a millisecond, versus 5–13 seconds for extraction on that
 machine. This is a small-project correctness check, not a whole-pool timing claim.
 Measure full-run savings after the main-branch extraction cache has been seeded.
+
+## Exposition verification
+
+`Verify minimal Lean files` compiles the minimal file of every main declaration.
+Until December 29, 2026 one job did all of it. The
+[last such run](https://github.com/LeanPool/lean-pool/actions/runs/52410300042)
+took 5 hours 35 minutes for 3,595 files: 43 minutes to generate the site data,
+then 4 hours 24 minutes to assemble the files one after another and compile them
+two at a time. The merge queue then did the same again.
+
+The work is now split over three jobs:
+
+- `prepare` generates the site, assembles every file, and plans the shards. It
+  is the only job that restores the pool build.
+- `compile` runs up to ten shards of about equal predicted time. The files
+  import Mathlib and other dependencies but no pool module, so a shard restores
+  only the Lean dependencies. A file's last compile time predicts its next one;
+  a new file's size does.
+- `verify` keeps the required check's name. It lists the registry's main
+  declarations itself and fails unless the plan and the shards' reports cover
+  each of them exactly once. It also fails if an earlier job failed, was
+  cancelled, or was skipped while there were files to compile.
+
+A file keeps its earlier outcome, passed or failed, while its text, the
+toolchain, `lake-manifest.json`, `lakefile.toml`, and
+`python/lean_pool/exposition/minimal_compile.py` stay the same. The commit named
+in the file's comment does not count. Timeouts, killed compilers, and import
+errors are never kept, and a file that imports `LeanPoolLinters` is always
+compiled. The weekly run on main compiles everything and saves the outcomes in
+the Actions cache, where pull requests find them. The merge queue cannot read a
+pull request's cache, so every run also uploads the `exposition-verify-receipts`
+artifact, and the queue reads those of the pull requests that it merges.
+
+Two single-threaded steps before the compilation became faster without changing
+their output, measured on another machine:
+
+- The builder tried each identifier with every namespace that any earlier
+  module had opened, and listed a namespace once for each module that opened it.
+  Listing it once took all 3,619 files of the site from 8,047 to 682 seconds of
+  processor time. All of them stayed byte-identical.
+- The site generator walked every source one character at a time.
+  `source_reader.py` skips to the next comment or string instead, which took a
+  site of 92 projects from 353 to 215 seconds. It is separate from
+  `source_text.py` because an edit to that file extracts every project again.
+
+A sample of 240 files took 5 seconds of processor time per file to compile, so
+the ten shards of a run that reuses nothing compile for about ten minutes each.
 
 ## Pull-request scheduling and project validation
 
