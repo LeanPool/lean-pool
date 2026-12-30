@@ -109,6 +109,32 @@ def test_main_recovers_the_pairs_passes_beside_the_others(tmp_path, monkeypatch)
     assert artifacts.saved_receipts(others) == {"lint:A": "new"}
 
 
+def test_recovery_goes_on_until_the_pairs_passes_are_found(tmp_path, monkeypatch):
+    """A run that checked no pair saved only the lint and quality passes."""
+    lint = tmp_path / artifacts.DIRECTORY / artifacts.PASSES
+    lint.parent.mkdir(parents=True)
+    lint.write_text('{"version": 1, "receipts": {"lint:A": "saved"}}')
+    files = {
+        1: {artifacts.PASSES: {"lint:A": "main", "lint:B": "main"}},
+        2: {artifacts.PASSES: {}, artifacts.PAIR_PASSES: {"challenge:A": "main"}},
+    }
+    warm = []
+
+    def runs(repository, event, head, has_cache):
+        warm.append(has_cache)
+        return [(1, False), (2, False), (3, False)]
+
+    monkeypatch.setattr(artifacts, "source_runs", runs)
+    monkeypatch.setattr(
+        artifacts, "download_receipt_files", lambda repository, run: files[run]
+    )
+    assert artifacts.restore_receipts(tmp_path, "owner/repo", "push", "head")
+    assert warm == [False]
+    assert artifacts.saved_receipts(lint) == {"lint:A": "saved", "lint:B": "main"}
+    pairs = tmp_path / artifacts.DIRECTORY / artifacts.PAIR_PASSES
+    assert artifacts.saved_receipts(pairs) == {"challenge:A": "main"}
+
+
 def test_jobs_that_check_pairs_upload_their_passes():
     """The artifact's layout is what `download_receipt_files` accepts."""
     jobs = yaml.safe_load(WORKFLOW.read_text())["jobs"]
