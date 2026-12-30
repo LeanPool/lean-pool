@@ -454,6 +454,33 @@ def test_restore_installs_nothing_from_a_damaged_archive(
     assert _restored(root) == set()
 
 
+@pytest.mark.parametrize("missing_only", [False, True])
+def test_deleted_file_does_not_count_as_missing(
+    rebased: tuple[Path, str, str, str, str],
+    monkeypatch: pytest.MonkeyPatch,
+    missing_only: bool,
+) -> None:
+    """After a bump that deletes a file, every older PR would fetch its 37 GB."""
+    root, _, previous, base, _ = rebased
+    compiled = root / ".lake/build/lib/lean/LeanPool"
+    _run(root, "checkout", "-q", base)
+    (root / "LeanPool/C.lean").unlink()
+    merged = _commit(root, "delete C, whose compiled output main never had")
+    compiled.mkdir(parents=True)
+    asked = []
+
+    def read(endpoint: str) -> list[dict]:
+        asked.append(endpoint)
+        return []
+
+    monkeypatch.setattr(rebase_fastpath, "github_json", read)
+    rebase_fastpath.restore_new_main_projects(
+        root, "owner/repo", previous, merged, missing_only=missing_only
+    )
+    commits = [] if missing_only else [base, merged]
+    assert asked == [f"repos/owner/repo/commits/{commit}/pulls" for commit in commits]
+
+
 @pytest.mark.parametrize("already_present", [False, True])
 def test_new_main_project_reuses_its_merged_pr_artifact(
     rebased: tuple[Path, str, str, str, str],

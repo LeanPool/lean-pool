@@ -548,7 +548,11 @@ def restore(
 def restore_new_main_projects(
     root: Path, repository: str, previous: str, base: str, *, missing_only: bool = False
 ) -> None:
-    """Overlay merged PR artifacts before main's own large cache is published."""
+    """Overlay merged PR artifacts before main's own large cache is published.
+
+    With ``missing_only``, a merge counts if a Lean file it changed is here without
+    its compiled output. A file that is gone since never has one.
+    """
     old_base = git(root, "merge-base", previous, base)
     commits = git(
         root, "rev-list", "--first-parent", "--reverse", f"{old_base}..{base}"
@@ -561,7 +565,8 @@ def restore_new_main_projects(
             and path.endswith(".lean")
             and (
                 not missing_only
-                or not (root / ".lake/build/lib/lean" / path)
+                or (root / path).is_file()
+                and not (root / ".lake/build/lib/lean" / path)
                 .with_suffix(".olean")
                 .is_file()
             )
