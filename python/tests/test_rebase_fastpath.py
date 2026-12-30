@@ -390,6 +390,8 @@ def packed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path,
     root = tmp_path / "checkout"
     _write(root, dict.fromkeys(rebase_fastpath.PINNED_INPUTS, "pinned"))
     _run(root, "init", "-q")
+    _run(root, "config", "user.name", "Test")
+    _run(root, "config", "user.email", "test@example.com")
     base = _commit(root, "base")
     names = ("A", "A/Part", "AA", "B")
     _write(root, {f"LeanPool/{name}.lean": f"module -- {name}\n" for name in names})
