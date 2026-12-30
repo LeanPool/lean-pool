@@ -19,7 +19,7 @@ namespace EN.Certificate.ReplayGluingRows.Block334
 
 
 /-- Consecutive flag keys, part 0. -/
-def blockChunk0 : Array FlagKey := #[
+def blockChunk0 : List FlagKey := [
   ⟨0, 127, 31, 0⟩,
   ⟨0, 127, 31, 1⟩,
   ⟨0, 127, 31, 2⟩,
@@ -214,7 +214,7 @@ def blockChunk0 : Array FlagKey := #[
 ]
 
 /-- Consecutive flag keys, part 1. -/
-def blockChunk1 : Array FlagKey := #[
+def blockChunk1 : List FlagKey := [
   ⟨1, 16639, 63, 4⟩,
   ⟨1, 16639, 63, 5⟩,
   ⟨1, 16639, 63, 6⟩,
@@ -367,7 +367,7 @@ def blockChunk1 : Array FlagKey := #[
 
 /-- The root size and ordered flag specifications of this certificate block. -/
 def block : CertificateBlock :=
-  ⟨5, blockChunk0 ++ blockChunk1, #[]⟩
+  ⟨5, ⟨blockChunk0 ++ blockChunk1⟩, #[]⟩
 
 /-- The zero flag used by total indexing into this block's flag array. -/
 local instance : Inhabited FlagKey := ⟨⟨0, 0, 0, 0⟩⟩
