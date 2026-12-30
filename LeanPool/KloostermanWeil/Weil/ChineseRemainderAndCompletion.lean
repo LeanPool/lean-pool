@@ -282,7 +282,7 @@ theorem kloostermanUnitSum_prime_le_two_sqrt_of_not_both_zero
 
 
 lemma crtLeftCoeff_isUnit
-    {m n : ℕ} [NeZero m] (hcop : m.Coprime n) :
+    {m n : ℕ} (hcop : m.Coprime n) :
     IsUnit (((crtLeftCoeff m n : ℤ) : ZMod m)) := by
   have hmul :
       (n : ZMod m) * (((crtLeftCoeff m n : ℤ) : ZMod m)) = 1 := by
@@ -292,7 +292,7 @@ lemma crtLeftCoeff_isUnit
   exact IsUnit.of_mul_eq_one (n : ZMod m) (by simpa [mul_comm] using hmul)
 
 lemma crtRightCoeff_isUnit
-    {m n : ℕ} [NeZero n] (hcop : m.Coprime n) :
+    {m n : ℕ} (hcop : m.Coprime n) :
     IsUnit (((crtRightCoeff m n : ℤ) : ZMod n)) := by
   have hbez := crt_bezout hcop
   have hbezZ :
@@ -306,7 +306,7 @@ lemma crtRightCoeff_isUnit
   exact IsUnit.of_mul_eq_one (m : ZMod n) (by simpa [mul_comm] using hmul)
 
 lemma crt_local_left_isUnit
-    {m n : ℕ} [NeZero m]
+    {m n : ℕ}
     (hcop : m.Coprime n) {a : ZMod (m * n)} (ha : IsUnit a) :
     IsUnit
       ((((crtLeftCoeff m n : ℤ) : ZMod m) *
@@ -318,7 +318,7 @@ lemma crt_local_left_isUnit
   exact (crtLeftCoeff_isUnit hcop).mul hproj
 
 lemma crt_local_right_isUnit
-    {m n : ℕ} [NeZero n]
+    {m n : ℕ}
     (hcop : m.Coprime n) {a : ZMod (m * n)} (ha : IsUnit a) :
     IsUnit
       ((((crtRightCoeff m n : ℤ) : ZMod n) *
