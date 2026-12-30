@@ -836,12 +836,14 @@ theorem piMat_isRealQuantumGraph_iff_forall_conj_adjoint_proj_comp_proj
     simp only [LinearMap.real_sum,
       LinearMap.comp_assoc, LinearMap.real_of_isReal (h _).isReal]
 
+omit [DecidableEq n] in
 theorem Pi.single_zero_piFinTwo_same_apply (x : Matrix n n ℂ) :
   (Pi.single 0 x : PiMat ℂ (Fin 2) _) =
   MatProdAlgEquivPiMat (PiFinTwoSame n) (x, 0) := by
   ext1
   simp [MatProdAlgEquivPiMat, Pi.single, Function.update]
   rfl
+omit [DecidableEq n] in
 theorem Pi.single_one_piFinTwo_same_apply (x : Matrix n n ℂ) :
   (Pi.single 1 x : PiMat ℂ (Fin 2) _) =
   MatProdAlgEquivPiMat (PiFinTwoSame n) (0, x) := by
