@@ -41,6 +41,7 @@ from lean_pool.build_time_limits import (
     free_memory,
     process_memory,
 )
+from lean_pool.documentation_compression import compress_largest_pages
 from lean_pool.documentation_pages import compact_pages
 from lean_pool.documentation_search import PARTS, publish_search_data
 from lean_pool.exposition.source_text import code_view
@@ -819,6 +820,7 @@ def render(root: Path, lake: str) -> None:
         )
     compact_pages(build / "doc")
     publish_search_data(build / "doc")
+    compress_largest_pages(build / "doc")
     validate_site(root)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True)
     (build / "doc" / "SOURCE_SHA").write_text(commit)
